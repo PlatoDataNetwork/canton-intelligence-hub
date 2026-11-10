@@ -206,7 +206,7 @@ function repoTable(repos, period) {
 const seg = (cur, opts, id) => `<div class="seg" id="${id}">${opts.map(([v, l]) => `<button data-v="${v}" class="${v === cur ? 'on' : ''}">${l}</button>`).join('')}</div>`;
 const PERIODS = [['7d', '7D'], ['30d', '30D'], ['90d', '90D'], ['365d', '1Y'], ['all', 'All']];
 
-function project(id) {
+function legacyProject(id) {
   const p = P[id]; if (!p) { view.innerHTML = `<h1>Unknown project</h1><p class="lede"><a href="#/registry">Back to the registry</a></p>`; return; }
   const g = projGh(id), v = VERIF[p.verification], rel = R.relationships.filter(e => e.a === id || e.b === id), f = p.facts;
   const fact = (k, label) => `<dt>${label || k}</dt><dd>${f[k] ? `${esc(f[k].value)} <span class="src">· ${ext(f[k].url, f[k].source)}</span>` : na()}</dd>`;
