@@ -166,6 +166,7 @@
   }
   async function loadMarket(asset, mount, version) {
     const { id, state, h } = C, days = Number(state.marketDays || 30), key = asset.id;
+    const valid = () => version === renderVersion && mount.isConnected && C.id === id && Number(C.state.marketDays || 30) === days && (selectedAssets[C.id] || MARKET_ASSETS[C.id])?.id === key;
     try {
       let m = cache.market.get(key);
       if (!m || Date.now() - m.fetched > 5 * 60e3) {
@@ -174,20 +175,22 @@
         m = { data: rows[0], fetched: Date.now() }; cache.market.set(key, m);
       }
       const chartKey = `${key}:${days}`;
-      if (version !== renderVersion || !mount.isConnected) return;
+      if (!valid()) return;
       mount.innerHTML = marketHtml(m.data, cache.chart.get(chartKey)?.data, asset, days);
       bindMarketPeriod();
       if (!cache.chart.has(chartKey) || Date.now() - cache.chart.get(chartKey).fetched > 15 * 60e3) {
         try {
           const chart = await fetchJson(`https://api.coingecko.com/api/v3/coins/${encodeURIComponent(key)}/market_chart?vs_currency=usd&days=${days}&interval=daily`);
           cache.chart.set(chartKey, { data: chart, fetched: Date.now() });
-          if (version === renderVersion && mount.isConnected && C.id === id) { mount.innerHTML = marketHtml(m.data, chart, asset, days); bindMarketPeriod(); }
+          if (valid()) { mount.innerHTML = marketHtml(m.data, chart, asset, days); bindMarketPeriod(); }
         } catch (chartError) {
+          if (!valid()) return;
           const el = mount.querySelector('.research-loading'); if (el) el.outerHTML = `<p class="src">Historical chart unavailable: ${h.esc(chartError.message)} Current metrics above remain available.</p>`;
         }
       }
     } catch (e) {
-      if (version === renderVersion && mount.isConnected) mount.innerHTML = errorState('Live market data is temporarily unavailable', e.message, 'retryMarket');
+      if (!valid()) return;
+      mount.innerHTML = errorState('Live market data is temporarily unavailable', e.message, 'retryMarket');
       const b = document.getElementById('retryMarket'); if (b) b.onclick = () => { cache.market.delete(key); drawBody(); };
     }
   }
@@ -257,11 +260,12 @@
     return coins.map(c => {
       const name = c.name.toLowerCase(), symbol = c.symbol.toLowerCase();
       let rank = 99;
-      if (name === needle || symbol === needle) rank = 0;
-      else if (name.startsWith(needle)) rank = 1;
-      else if (symbol.startsWith(needle)) rank = 2;
-      else if (name.includes(needle)) rank = 3;
-      else if (symbol.includes(needle)) rank = 4;
+      if (name === needle) rank = 0;
+      else if (symbol === needle) rank = 1;
+      else if (name.startsWith(needle)) rank = 2;
+      else if (symbol.startsWith(needle)) rank = 3;
+      else if (name.includes(needle)) rank = 4;
+      else if (symbol.includes(needle)) rank = 5;
       return { ...c, rank };
     }).filter(c => c.rank < 99).sort((a, b) => a.rank - b.rank || a.name.length - b.name.length || a.name.localeCompare(b.name)).slice(0, 8);
   }
