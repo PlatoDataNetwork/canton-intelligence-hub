@@ -257,6 +257,16 @@ function legacyProject(id) {
   <div class="card"><h2>Record provenance</h2><table><tr><th>Source</th><th>Kind</th><th>Fetched</th><th>Source last modified</th></tr>${p.sources.map(s => `<tr><td>${ext(s.url, s.url.replace(/^https?:\/\//, ''))}</td><td>${esc(s.kind)}</td><td class="mono">${esc(s.fetched_at)}</td><td class="mono">${s.source_modified ? esc(s.source_modified.slice(0, 10)) : '—'}</td></tr>`).join('')}</table></div>`;
 }
 
+function project(id) {
+  const p = P[id];
+  if (!p) { view.innerHTML = `<h1>Unknown project</h1><p class="lede"><a href="#/registry">Back to the registry</a></p>`; return; }
+  if (!window.CompanyDashboard) { legacyProject(id); return; }
+  window.CompanyDashboard.render({
+    id, p, g: projGh(id), R, G, P, view, state, repoBy,
+    h: { esc, num, na, host, ext, logo, pill, dot, scoreHtml, bars, columns, series, repoTable, seg, PERIODS, STAGE_LABEL, VERIF, LINK_STATUS, COMP_LABEL },
+  });
+}
+
 function github() {
   const scopeRepos = G.repos.filter(inScope), an = analysed(scopeRepos), per = state.period;
   const tot = an.reduce((a, r) => a + r.analysis.windows[per].commits, 0), act = an.filter(r => r.analysis.windows[per].commits > 0);

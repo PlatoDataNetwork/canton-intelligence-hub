@@ -178,7 +178,7 @@
       bindMarketPeriod();
       if (!cache.chart.has(chartKey) || Date.now() - cache.chart.get(chartKey).fetched > 15 * 60e3) {
         try {
-          const chart = await fetchJson(`https://api.coingecko.com/api/v3/coins/${encodeURIComponent(key)}/market_chart?vs_currency=usd&days=${days}&interval=${days <= 90 ? 'daily' : 'weekly'}`);
+          const chart = await fetchJson(`https://api.coingecko.com/api/v3/coins/${encodeURIComponent(key)}/market_chart?vs_currency=usd&days=${days}&interval=daily`);
           cache.chart.set(chartKey, { data: chart, fetched: Date.now() });
           if (version === renderVersion && mount.isConnected && C.id === id) { mount.innerHTML = marketHtml(m.data, chart, asset, days); bindMarketPeriod(); }
         } catch (chartError) {
