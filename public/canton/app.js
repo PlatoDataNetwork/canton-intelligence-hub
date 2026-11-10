@@ -119,8 +119,9 @@ function overview() {
   const f = R.community.forum.stats;
   const caps = [
     ['Project registry', 'live', `${num(c.canonical_projects)} canonical records merged from ${num(c.official_extracted)} official and ${num(c.wiki_extracted)} independent listings`, 'registry'],
-    ['Project pages', 'live', 'Identity, descriptions per source, checked links, adoption evidence, repositories, relationships, news', 'registry'],
+    ['Project pages', 'live', 'Multi-angle research briefings, website captures, engineering, token markets, exports and evidence', 'registry'],
     ['GitHub intelligence', 'live', `${num(an.length)} repositories analysed from commit history; ${num(an.filter(r => r.activity).length)} with PR/issue data (API quota-limited)`, 'github'],
+    ['Website & market intelligence', 'partial', 'On-demand public metadata, screenshots and verified token markets; provider limits and site embedding policies apply', 'registry'],
     ['Intelligence graph', 'live', `${num(R.relationships.length)} evidence-cited relationships + repository ownership`, 'graph'],
     ['Institutional adoption index', 'partial', 'Evidence ladder from official directory text and news; claims are quoted, not independently verified', 'adoption'],
     ['Divergence monitor', 'partial', 'Engineering trend vs official-announcement trend. Social engagement is not connected', 'divergence'],

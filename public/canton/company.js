@@ -26,6 +26,7 @@
   const TABS = [['brief', 'Intelligence'], ['engineering', 'Engineering'], ['market', 'Market'], ['web', 'Web presence'], ['evidence', 'Evidence & sources']];
   const cache = { web: new Map(), market: new Map(), chart: new Map() };
   const selectedAssets = {};
+  let assetCatalog;
   let C, renderVersion = 0;
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
