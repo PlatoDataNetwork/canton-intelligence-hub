@@ -1,23 +1,28 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "Canton Intelligence" },
+      { name: "description", content: "Canton Intelligence — Ecosystem Command Center." },
+      { property: "og:title", content: "Canton Intelligence" },
+      { property: "og:description", content: "Canton Intelligence — Ecosystem Command Center." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
+    <>
+      <style>{`html,body{margin:0;padding:0;overflow:hidden;background:#0b0b0c;}`}</style>
+      <iframe
+        src="/canton/index.html"
+        title="Canton Intelligence"
+        style={{ position: "fixed", inset: 0, width: "100vw", height: "100vh", border: "none", margin: 0, display: "block", background: "#0b0b0c" }}
       />
-    </div>
+    </>
   );
 }
