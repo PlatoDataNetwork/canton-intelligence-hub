@@ -251,15 +251,28 @@
       <section class="card"><div class="section-label">Announcement corpus</div><h2>News & announcements</h2>${newsBlock(15)}</section>
       <section class="card"><div class="section-label">Audit trail</div><h2>Record provenance</h2><div class="scroll"><table><tr><th>Source</th><th>Kind</th><th>Fetched</th><th>Source last modified</th></tr>${p.sources.map(s => `<tr><td>${h.ext(s.url, s.url.replace(/^https?:\/\//, ''))}</td><td>${h.esc(s.kind)}</td><td class="mono">${h.esc(s.fetched_at)}</td><td class="mono">${s.source_modified ? h.esc(s.source_modified.slice(0, 10)) : '—'}</td></tr>`).join('')}</table></div></section>`;
   }
+  async function searchAssetCatalog(q) {
+    if (!assetCatalog) assetCatalog = fetchJson('data/assets.json').catch(e => { assetCatalog = null; throw e; });
+    const coins = await assetCatalog, needle = q.toLowerCase();
+    return coins.map(c => {
+      const name = c.name.toLowerCase(), symbol = c.symbol.toLowerCase();
+      let rank = 99;
+      if (name === needle || symbol === needle) rank = 0;
+      else if (name.startsWith(needle)) rank = 1;
+      else if (symbol.startsWith(needle)) rank = 2;
+      else if (name.includes(needle)) rank = 3;
+      else if (symbol.includes(needle)) rank = 4;
+      return { ...c, rank };
+    }).filter(c => c.rank < 99).sort((a, b) => a.rank - b.rank || a.name.length - b.name.length || a.name.localeCompare(b.name)).slice(0, 8);
+  }
   function bindAssetSearch() {
     const form = document.getElementById('assetSearch'); if (!form) return;
     form.onsubmit = async e => {
       e.preventDefault(); const out = document.getElementById('assetResults'), q = document.getElementById('assetQuery').value.trim(); if (!q) return;
       out.innerHTML = loading('Searching public asset catalog', 'Matching is not saved until you explicitly select a result.');
       try {
-        const data = await fetchJson(`https://api.coingecko.com/api/v3/search?query=${encodeURIComponent(q)}`);
-        const coins = (data.coins || []).slice(0, 8);
-        out.innerHTML = coins.length ? `<div class="asset-results">${coins.map(c => `<button data-asset="${C.h.esc(c.id)}" data-name="${C.h.esc(c.name)} (${C.h.esc((c.symbol || '').toUpperCase())})"><span><b>${C.h.esc(c.name)}</b><small>${C.h.esc((c.symbol || '').toUpperCase())} · rank ${c.market_cap_rank ? '#' + c.market_cap_rank : 'unranked'}</small></span><span>Use asset →</span></button>`).join('')}</div>` : '<p class="src">No public assets matched this search.</p>';
+        const coins = await searchAssetCatalog(q);
+        out.innerHTML = coins.length ? `<div class="asset-results">${coins.map(c => `<button data-asset="${C.h.esc(c.id)}" data-name="${C.h.esc(c.name)} (${C.h.esc((c.symbol || '').toUpperCase())})"><span><b>${C.h.esc(c.name)}</b><small>${C.h.esc((c.symbol || '').toUpperCase())} · CoinGecko catalog match</small></span><span>Use asset →</span></button>`).join('')}</div><p class="src" style="margin-top:10px">Catalog snapshot contains ${num(coins.length)} best matches from 22,793 assets. Selection is session-only and fetches live market data separately.</p>` : '<p class="src">No public assets matched this search.</p>';
         out.querySelectorAll('[data-asset]').forEach(b => b.onclick = () => { selectedAssets[C.id] = { id: b.dataset.asset, note: b.dataset.name + ' · analyst-selected for this session' }; drawBody(); });
       } catch (err) { out.innerHTML = `<p class="src">${C.h.esc(err.message)}</p>`; }
     };
