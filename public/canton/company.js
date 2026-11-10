@@ -48,10 +48,10 @@
     } finally { clearTimeout(timer); }
   }
   function loading(title, text) {
-    return `<div class="research-loading"><span class="loader"></span><div><b>${C.esc(title)}</b><p>${C.esc(text)}</p></div></div>`;
+    return `<div class="research-loading"><span class="loader"></span><div><b>${esc(title)}</b><p>${esc(text)}</p></div></div>`;
   }
   function errorState(title, text, retry) {
-    return `<div class="empty-research"><h3>${C.esc(title)}</h3><p>${C.esc(text)}</p>${retry ? `<button class="more" id="${retry}">Retry live request</button>` : ''}</div>`;
+    return `<div class="empty-research"><h3>${esc(title)}</h3><p>${esc(text)}</p>${retry ? `<button class="more" id="${retry}">Retry live request</button>` : ''}</div>`;
   }
   function projectHeader() {
     const { p, g, h, id } = C, v = h.VERIF[p.verification], website = p.links.find(l => l.type === 'website');
