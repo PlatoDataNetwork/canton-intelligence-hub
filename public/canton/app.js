@@ -1,0 +1,457 @@
+/* Canton Intelligence — static client over data/registry.json + data/github.json.
+   Every number on screen is read from those two files. Nothing is generated here
+   except sums, sorts and the layouts. A value that was not collected renders as
+   "not collected" / "unavailable" with the reason, never as 0. */
+(() => {
+const $ = (s, el = document) => el.querySelector(s);
+const view = $('#view'), nav = $('#nav'), tip = $('#tip');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num = n => n == null ? '—' : Number(n).toLocaleString('en-US');
+const na = why => `<span class="na" data-tip="${esc(why || 'Not published by any crawled source')}">unavailable</span>`;
+const host = u => { try { return new URL(u).host.replace(/^www\./, ''); } catch { return u; } };
+const ext = (u, t) => `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(t || host(u))}</a>`;
+let R, G, P = {}, repoBy = {}, state = { period: '90d', regN: 60, regQ: '', regSrc: '', regRole: '', regUtil: '', regStage: '', regSort: 'name', ghSort: 'score', ghScope: 'canton' };
+
+const STAGE_LABEL = { listed: 'Listed', announced: 'Announced', pilot: 'Pilot claimed', production: 'Production claimed', measurable: 'Measurable volume claimed', recurring: 'Recurring volume claimed' };
+const VERIF = { listed_by_both: ['Official + independent', 'good'], official_only: ['Official directory', 'blue'], independent_only: ['Independent directory only', 'warn'] };
+const LINK_STATUS = {
+  reachable: ['Reachable', 'good', 'The URL answered when checked'],
+  blocked: ['Refuses bots', 'warn', 'The site returned 401/403/429 to an automated request. This says nothing about whether the link works in a browser.'],
+  broken: ['Broken', 'bad', 'The URL returned 404/410 or the domain did not resolve'],
+  error: ['Check failed', 'warn', 'Timeout, TLS error or 5xx during the check'],
+  published_by_source_not_checked: ['Not checked', '', 'Published by the source directory. Social platforms answer automated requests with login walls, so the link is not machine-checked.'],
+};
+const COMP_LABEL = { activity: 'Development activity', contributors: 'Contributor breadth & retention', releases: 'Release consistency', responsiveness: 'Issue & PR responsiveness', process: 'Engineering process', docs_integration: 'Docs & ecosystem integration' };
+const MISSING_WHY = { releases: 'Not applicable: the repository has never tagged a release', responsiveness: 'Not collected: PR/issue data needs GitHub API quota (unauthenticated limit reached, or repo outside the active set)', process: 'Not collected: tree snapshot unavailable', docs_integration: 'Not collected: tree snapshot unavailable', activity: 'Not applicable: repository younger than 30 days' };
+
+/* ---------- tooltip ---------- */
+document.addEventListener('mousemove', e => {
+  const t = e.target.closest('[data-tip]');
+  if (!t) { tip.style.display = 'none'; return; }
+  tip.innerHTML = t.dataset.tip; tip.style.display = 'block';
+  const w = tip.offsetWidth, hh = tip.offsetHeight;
+  tip.style.left = Math.min(window.innerWidth - w - 8, e.clientX + 14) + 'px';
+  tip.style.top = (e.clientY + hh + 24 > window.innerHeight ? e.clientY - hh - 10 : e.clientY + 16) + 'px';
+});
+
+/* ---------- small components ---------- */
+const logo = (p, cls = '') => p.logo
+  ? `<img class="logo ${cls}" src="${esc(p.logo)}" alt="" loading="lazy" onerror="this.outerHTML='<span class=&quot;logo ph ${cls}&quot;>${esc(p.name[0])}</span>'">`
+  : `<span class="logo ph ${cls}">${esc(p.name[0])}</span>`;
+const pill = (t, cls = '', tipText = '') => `<span class="pill ${cls}"${tipText ? ` data-tip="${esc(tipText)}"` : ''}>${t}</span>`;
+const dot = c => `<i class="dot ${c}"></i>`;
+const scoreHtml = m => m && m.score != null
+  ? `<span class="score" data-tip="${esc(`Momentum ${m.score} / 100 · ${m.weight_covered}% of weight measured${m.missing.length ? ' · missing: ' + m.missing.map(k => COMP_LABEL[k]).join(', ') : ''}`)}">${m.score.toFixed(1)}${m.weight_covered < 100 ? `<small>${m.weight_covered}%</small>` : ''}</span>`
+  : `<span class="na" data-tip="${esc(m && m.excluded ? 'Not scored: ' + m.excluded : 'Not scored')}">n/a</span>`;
+function bars(rows, { max, unit = '' } = {}) {
+  const m = max || Math.max(1, ...rows.map(r => r.v));
+  return `<div class="bars">${rows.map(r => `<div class="l">${r.href ? `<a href="${r.href}" style="color:inherit">${esc(r.label)}</a>` : esc(r.label)}</div>
+    <div class="t" data-tip="<b>${esc(r.label)}</b><br><span>${num(r.v)} ${esc(unit)}</span>${r.note ? '<br><span>' + esc(r.note) + '</span>' : ''}"><div class="b" style="width:${(100 * r.v / m).toFixed(1)}%"></div></div>
+    <div class="v">${num(r.v)}</div>`).join('')}</div>`;
+}
+function columns(points, { h = 150, unit = 'commits' } = {}) {
+  const W = 760, pad = 26, m = Math.max(1, ...points.map(p => p.v)), bw = (W - pad) / points.length;
+  const ticks = [0, .5, 1].map(f => Math.round(m * f));
+  const every = Math.ceil(points.length / 12);
+  return `<svg viewBox="0 0 ${W} ${h + 22}" width="100%" role="img" aria-label="${esc(unit)} over time">
+    ${ticks.map(t => { const y = h - (t / m) * (h - 8); return `<line x1="${pad}" x2="${W}" y1="${y}" y2="${y}" stroke="#232327"/><text x="${pad - 5}" y="${y + 3}" fill="#7d7d86" font-size="10" text-anchor="end">${t >= 1000 ? (t / 1000).toFixed(1) + 'k' : t}</text>`; }).join('')}
+    ${points.map((p, i) => { const bh = (p.v / m) * (h - 8), x = pad + i * bw; return `<g data-tip="<b>${esc(p.label)}</b><br><span>${num(p.v)} ${esc(unit)}${p.extra ? ' · ' + esc(p.extra) : ''}</span>">
+      <rect x="${x}" y="0" width="${bw}" height="${h}" fill="transparent"/>
+      <rect x="${x + Math.min(2, bw * .15)}" y="${h - bh}" width="${Math.max(1, bw - 2 * Math.min(2, bw * .15))}" height="${bh}" rx="${Math.min(3, bw / 3)}" fill="#2f6bd6"/>
+      ${i % every === 0 ? `<text x="${x + bw / 2}" y="${h + 15}" fill="#7d7d86" font-size="10" text-anchor="middle">${esc(p.tick ?? p.label)}</text>` : ''}</g>`; }).join('')}
+  </svg>`;
+}
+function heat(daily) {
+  const m = Math.max(1, ...daily), end = new Date(G.generated_at * 1000);
+  const shade = v => v === 0 ? '#17171a' : ['#16305f', '#1f4b9c', '#2f6bd6', '#6f9df0'][Math.min(3, Math.floor(4 * Math.sqrt(v / m) - 1e-9))];
+  const pad = (new Date(end - 370 * 864e5)).getUTCDay();
+  return `<div class="scroll"><div class="heat">${'<i style="visibility:hidden"></i>'.repeat(pad)}${daily.map((v, i) => {
+    const d = new Date(end - (370 - i) * 864e5).toISOString().slice(0, 10);
+    return `<i style="background:${shade(v)}" data-tip="<b>${d}</b><br><span>${v} human commits</span>"></i>`; }).join('')}</div></div>`;
+}
+function series(repos, period) {
+  if (period === 'all' || period === '365d') {
+    const n = period === 'all' ? 36 : 12, out = [];
+    for (let i = 36 - n; i < 36; i++) {
+      let v = 0, label = '';
+      repos.forEach(r => { const m = r.analysis.monthly[i]; v += m.commits; label = m.m; });
+      out.push({ label, v, tick: label.slice(2) });
+    }
+    return out;
+  }
+  const n = { '7d': 7, '30d': 30, '90d': 90 }[period], end = G.generated_at * 1000, out = [];
+  for (let i = 371 - n; i < 371; i++) {
+    let v = 0; repos.forEach(r => v += r.analysis.daily_371[i]);
+    const d = new Date(end - (370 - i) * 864e5).toISOString().slice(0, 10);
+    out.push({ label: d, v, tick: d.slice(5) });
+  }
+  return out;
+}
+const analysed = rs => rs.filter(r => r.analysis);
+const inScope = r => state.ghScope === 'all' || r.seed || r.canton_reference;
+function projGh(id) {
+  const repos = repoBy[id] || [], an = analysed(repos), sc = an.filter(r => r.momentum.score != null);
+  let w = 0, s = 0; sc.forEach(r => { const k = Math.log1p(r.analysis.windows['365d'].commits) + 1; w += k; s += k * r.momentum.score; });
+  const sum = p => an.reduce((a, r) => a + r.analysis.windows[p].commits, 0);
+  return { repos, an, score: sc.length ? s / w : null, c90: sum('90d'), prev90: an.reduce((a, r) => a + r.analysis.commits_prev_90d, 0), sum,
+    canton: repos.filter(r => r.canton_reference || r.seed).length };
+}
+
+/* ---------- navigation ---------- */
+const ROUTES = [
+  ['Overview', [['', 'Command center'], ['registry', 'Project registry'], ['github', 'GitHub intelligence']]],
+  ['Research signals', [['graph', 'Intelligence graph'], ['adoption', 'Institutional adoption'], ['divergence', 'Divergence monitor'], ['community', 'Community']]],
+  ['Provenance', [['coverage', 'Sources & coverage'], ['method', 'Methodology']]],
+];
+function drawNav(cur) {
+  const counts = { registry: R.projects.length, github: G.repos.length, graph: R.relationships.length, coverage: R.coverage.sources.length };
+  nav.innerHTML = `<div class="brand">Canton Intelligence<b>Ecosystem Command Center</b></div>` +
+    ROUTES.map(([h, items]) => `<h6>${h}</h6>` + items.map(([k, l]) => `<a href="#/${k}" class="${cur === k ? 'on' : ''}">${l}${counts[k] != null ? `<span>${num(counts[k])}</span>` : ''}</a>`).join('')).join('') +
+    `<div class="stamp">Registry snapshot ${esc(R.generated)}<br>GitHub snapshot ${esc(G.generated)}<br>${G.authenticated ? 'GitHub API: authenticated' : 'GitHub API: unauthenticated (60 calls/h)'}</div>`;
+}
+
+/* ---------- views ---------- */
+function overview() {
+  const c = R.coverage.records, util = {}, roles = {}, st = {};
+  R.projects.forEach(p => { p.utilities.forEach(u => util[u] = (util[u] || 0) + 1); p.roles.forEach(u => roles[u] = (roles[u] || 0) + 1); st[p.adoption.stage] = (st[p.adoption.stage] || 0) + 1; });
+  const an = analysed(G.repos), c90 = an.filter(r => r.seed || r.canton_reference).reduce((a, r) => a + r.analysis.windows['90d'].commits, 0);
+  const top = an.filter(r => r.momentum.score != null && (r.seed || r.canton_reference)).sort((a, b) => b.momentum.score - a.momentum.score).slice(0, 8);
+  const f = R.community.forum.stats;
+  const caps = [
+    ['Project registry', 'live', `${num(c.canonical_projects)} canonical records merged from ${num(c.official_extracted)} official and ${num(c.wiki_extracted)} independent listings`, 'registry'],
+    ['Project pages', 'live', 'Identity, descriptions per source, checked links, adoption evidence, repositories, relationships, news', 'registry'],
+    ['GitHub intelligence', 'live', `${num(an.length)} repositories analysed from commit history; ${num(an.filter(r => r.activity).length)} with PR/issue data (API quota-limited)`, 'github'],
+    ['Intelligence graph', 'live', `${num(R.relationships.length)} evidence-cited relationships + repository ownership`, 'graph'],
+    ['Institutional adoption index', 'partial', 'Evidence ladder from official directory text and news; claims are quoted, not independently verified', 'adoption'],
+    ['Divergence monitor', 'partial', 'Engineering trend vs official-announcement trend. Social engagement is not connected', 'divergence'],
+    ['Community intelligence', 'partial', 'Canton Forum statistics only. X, LinkedIn, Discord, Telegram, YouTube need authorised API access', 'community'],
+    ['Network data (validators, Canton Coin)', 'off', 'Explorers are client-rendered or refuse automated access; no figures shown', 'coverage'],
+    ['AI research & alerts', 'off', 'Not built in this phase', 'coverage'],
+  ];
+  const capDot = { live: 'good', partial: 'warn', off: '' }, capWord = { live: 'Live', partial: 'Partial', off: 'Not connected' };
+  view.innerHTML = `
+  <div class="eyebrow">Canton Intelligence</div><h1>Ecosystem Command Center</h1>
+  <p class="lede">A sourced registry of the Canton Network ecosystem. Every figure below is extracted from a public source on ${esc(R.generated)}; where a source could not be read, the gap is shown instead of a number.</p>
+  <div class="card"><div class="kpis">
+    <div class="kpi"><b>${num(c.canonical_projects)}</b><span>Projects in registry</span><small>${num(c.listed_by_both)} listed by both directories</small></div>
+    <div class="kpi"><b>${num(c.official_extracted)}</b><span>Official listings</span><small>canton.network/ecosystem</small></div>
+    <div class="kpi"><b>${num(c.wiki_extracted)}</b><span>Independent listings</span><small>canton.wiki/projects</small></div>
+    <div class="kpi"><b>${num(G.repos.length)}</b><span>Repositories tracked</span><small>${num(an.length)} analysed · ${num(Object.keys(G.orgs).length)} organisations</small></div>
+    <div class="kpi"><b>${num(c90)}</b><span>Human commits, 90 days</span><small>seed orgs + Canton-referencing repos; bots excluded</small></div>
+    <div class="kpi"><b>${num(R.news.length)}</b><span>News items indexed</span><small>canton.network news, press, blog</small></div>
+  </div></div>
+  <div class="grid g2">
+    <div class="card"><h2>Projects by network utility</h2><p class="sub">Tags assigned by the official directory. A project can carry several.</p>${bars(Object.entries(util).sort((a, b) => b[1] - a[1]).map(([label, v]) => ({ label, v, href: '#/registry?util=' + encodeURIComponent(label) })), { unit: 'projects' })}</div>
+    <div class="card"><h2>Projects by Canton role</h2><p class="sub">Roles assigned by the official directory.</p>${bars(Object.entries(roles).sort((a, b) => b[1] - a[1]).map(([label, v]) => ({ label, v, href: '#/registry?role=' + encodeURIComponent(label) })), { unit: 'projects' })}
+      <h2 style="margin-top:22px">Adoption evidence ladder</h2><p class="sub">Highest stage for which a source sentence exists. Claims, not verification.</p>${bars(R.stages.map(s => ({ label: STAGE_LABEL[s], v: st[s] || 0, href: '#/adoption' })), { unit: 'projects' })}</div>
+  </div>
+  <div class="grid g2">
+    <div class="card"><h2>Developer momentum — Canton repositories</h2><p class="sub">Top scored repositories. Small figure = share of score weight actually measured.</p>
+      <table><tr><th>Repository</th><th class="n">Commits 90d</th><th class="n">Contributors</th><th class="n">Momentum</th></tr>
+      ${top.map(r => `<tr class="row" onclick="location.hash='#/repo/${esc(r.full_name)}'"><td>${esc(r.full_name)}</td><td class="n">${num(r.analysis.windows['90d'].commits)}</td><td class="n">${num(r.analysis.windows['90d'].contributors)}</td><td class="n">${scoreHtml(r.momentum)}</td></tr>`).join('')}</table></div>
+    <div class="card"><h2>Canton Forum</h2><p class="sub">forum.canton.network public statistics, fetched ${esc((R.community.forum.fetched_at || '').slice(0, 10))}.</p>
+      ${f ? `<div class="kpis"><div class="kpi"><b>${num(f.active_users_30_days)}</b><span>Active users, 30d</span></div><div class="kpi"><b>${num(f.posts_30_days)}</b><span>Posts, 30d</span></div><div class="kpi"><b>${num(f.topics_30_days)}</b><span>New topics, 30d</span></div><div class="kpi"><b>${num(f.users_count)}</b><span>Registered users</span></div></div>` : na('Forum statistics endpoint did not answer')}
+      <p class="src" style="margin-top:14px">No other community platform is connected. <a href="#/community">Details</a></p></div>
+  </div>
+  <div class="card"><h2>What is live in this build</h2><p class="sub">Status of each module against the build brief.</p>
+    <table>${caps.map(([n, s, d, r]) => `<tr class="row" onclick="location.hash='#/${r}'"><td style="width:260px">${esc(n)}</td><td style="width:140px">${dot(capDot[s])} ${capWord[s]}</td><td style="color:var(--ink2)">${esc(d)}</td></tr>`).join('')}</table></div>`;
+}
+
+function registry(q) {
+  ['util', 'role', 'stage', 'src'].forEach(k => { if (q.get(k) != null) state[{ util: 'regUtil', role: 'regRole', stage: 'regStage', src: 'regSrc' }[k]] = q.get(k); });
+  const utils = [...new Set(R.projects.flatMap(p => p.utilities))].sort(), roles = [...new Set(R.projects.flatMap(p => p.roles))].sort();
+  const opt = (v, l, cur) => `<option value="${esc(v)}"${v === cur ? ' selected' : ''}>${esc(l)}</option>`;
+  view.innerHTML = `<div class="eyebrow">Master ecosystem database</div><h1>Project registry</h1>
+  <p class="lede">One canonical record per project, merged from the official directory and the independent Canton Wiki. Records merge only on identical names, or same website domain plus a name prefix; everything else stays separate and is linked in the graph.</p>
+  <div class="tools">
+    <input type="search" id="q" placeholder="Search name, description, legal entity…" value="${esc(state.regQ)}">
+    <select id="fsrc">${opt('', 'All sources', state.regSrc)}${Object.entries(VERIF).map(([k, v]) => opt(k, v[0], state.regSrc)).join('')}</select>
+    <select id="frole">${opt('', 'All roles', state.regRole)}${roles.map(r => opt(r, r, state.regRole)).join('')}</select>
+    <select id="futil">${opt('', 'All utilities', state.regUtil)}${utils.map(r => opt(r, r, state.regUtil)).join('')}</select>
+    <select id="fstage">${opt('', 'Any adoption stage', state.regStage)}${R.stages.map(s => opt(s, STAGE_LABEL[s], state.regStage)).join('')}</select>
+    <select id="fsort">${[['name', 'Sort: name'], ['complete', 'Sort: record completeness'], ['stage', 'Sort: adoption stage'], ['gh', 'Sort: momentum'], ['rel', 'Sort: relationships']].map(([v, l]) => opt(v, l, state.regSort)).join('')}</select>
+  </div><div class="card" style="padding:6px 8px"><div class="scroll" id="regTable"></div></div>`;
+  const draw = () => {
+    const ql = state.regQ.toLowerCase();
+    let rows = R.projects.filter(p => (!state.regSrc || p.verification === state.regSrc) && (!state.regRole || p.roles.includes(state.regRole)) &&
+      (!state.regUtil || p.utilities.includes(state.regUtil)) && (!state.regStage || p.adoption.stage === state.regStage) &&
+      (!ql || (p.name + ' ' + (p.tagline?.text || '') + ' ' + p.descriptions.map(d => d.text).join(' ') + ' ' + (p.facts['Legal Name']?.value || '') + ' ' + (p.aliases || []).map(a => a.name).join(' ')).toLowerCase().includes(ql)));
+    const gh = Object.fromEntries(rows.map(p => [p.id, projGh(p.id)]));
+    const sorts = { name: (a, b) => a.name.localeCompare(b.name), complete: (a, b) => b.completeness - a.completeness, stage: (a, b) => b.adoption.stage_index - a.adoption.stage_index || b.adoption.news_mentions - a.adoption.news_mentions,
+      gh: (a, b) => (gh[b.id].score ?? -1) - (gh[a.id].score ?? -1), rel: (a, b) => b.relationship_count - a.relationship_count };
+    rows.sort(sorts[state.regSort]);
+    $('#regTable').innerHTML = `<table><tr><th>Project <span style="text-transform:none;letter-spacing:0">· ${num(rows.length)} of ${num(R.projects.length)}</span></th><th>Roles & utilities</th><th>Listed by</th><th>Adoption evidence</th><th class="n">Public code</th><th class="n">Record</th></tr>
+    ${rows.slice(0, state.regN).map(p => { const g = gh[p.id], v = VERIF[p.verification]; return `<tr class="row" onclick="location.hash='#/project/${p.id}'">
+      <td><div class="namecell">${logo(p)}<div><b style="font-weight:600">${esc(p.name)}</b><small>${esc(p.tagline?.text || p.descriptions[0]?.text || '')}</small></div></div></td>
+      <td>${[...p.roles.filter(r => !r.startsWith('Apps (')), ...p.utilities].slice(0, 3).map(t => pill(esc(t))).join(' ') || (p.categories[0] ? pill(esc(p.categories[0]), '', 'Category per canton.wiki') : '<span class="na">none tagged</span>')}</td>
+      <td>${dot(v[1])} ${v[0]}</td>
+      <td>${STAGE_LABEL[p.adoption.stage]}${p.adoption.news_mentions ? ` <span class="src">· ${p.adoption.news_mentions} news</span>` : ''}</td>
+      <td class="n">${g.repos.length ? `${g.score != null ? g.score.toFixed(1) : '—'} <span class="src">· ${g.repos.length} repos</span>` : '<span class="na" data-tip="No code repository is linked from either directory profile. This is common for institutions and is not a negative signal.">none linked</span>'}</td>
+      <td class="n" data-tip="${p.completeness}% of ${R.schema_fields.length} tracked schema fields have a sourced value">${p.completeness}%</td></tr>`; }).join('')}</table>
+    ${rows.length > state.regN ? `<div style="padding:0 10px 12px"><button class="more" id="more">Show ${Math.min(60, rows.length - state.regN)} more</button></div>` : ''}`;
+    const m = $('#more'); if (m) m.onclick = () => { state.regN += 60; draw(); };
+  };
+  $('#q').oninput = e => { state.regQ = e.target.value; state.regN = 60; draw(); };
+  [['fsrc', 'regSrc'], ['frole', 'regRole'], ['futil', 'regUtil'], ['fstage', 'regStage'], ['fsort', 'regSort']].forEach(([id, k]) => $('#' + id).onchange = e => { state[k] = e.target.value; state.regN = 60; draw(); });
+  draw();
+}
+
+function repoTable(repos, period) {
+  return `<div class="scroll"><table><tr><th>Repository</th><th>State</th><th class="n">Commits ${period}</th><th class="n">Contributors</th><th class="n">Stars</th><th>Last human commit</th><th>Latest tag</th><th class="n">Momentum</th></tr>
+  ${repos.map(r => { const a = r.analysis; return `<tr class="row" onclick="location.hash='#/repo/${esc(r.full_name)}'"><td><b style="font-weight:500">${esc(r.full_name)}</b>${r.canton_reference ? ' ' + pill('Canton ref', 'blue', 'Name, description or topics mention Canton / Daml / Splice') : ''}<div class="src" style="max-width:420px">${esc(r.description || '')}</div></td>
+    <td>${a ? `${dot({ active: 'good', slowing: 'warn', dormant: 'bad', archived: '' }[r.state])} ${r.state}` : `<span class="na" data-tip="${esc(r.unavailable_reason)}">${r.state.replace(/_/g, ' ')}</span>`}</td>
+    <td class="n">${a ? num(a.windows[period].commits) : '—'}</td><td class="n">${a ? num(a.windows[period].contributors) : '—'}</td><td class="n">${num(r.stars)}</td>
+    <td class="mono">${a ? esc(a.last_human_commit || '—') : esc((r.pushed_at || '').slice(0, 10))}</td><td class="mono">${a?.tags.latest ? esc(a.tags.latest.date) : '<span class="na">no tags</span>'}</td><td class="n">${scoreHtml(r.momentum)}</td></tr>`; }).join('')}</table></div>`;
+}
+const seg = (cur, opts, id) => `<div class="seg" id="${id}">${opts.map(([v, l]) => `<button data-v="${v}" class="${v === cur ? 'on' : ''}">${l}</button>`).join('')}</div>`;
+const PERIODS = [['7d', '7D'], ['30d', '30D'], ['90d', '90D'], ['365d', '1Y'], ['all', 'All']];
+
+function project(id) {
+  const p = P[id]; if (!p) { view.innerHTML = `<h1>Unknown project</h1><p class="lede"><a href="#/registry">Back to the registry</a></p>`; return; }
+  const g = projGh(id), v = VERIF[p.verification], rel = R.relationships.filter(e => e.a === id || e.b === id), f = p.facts;
+  const fact = (k, label) => `<dt>${label || k}</dt><dd>${f[k] ? `${esc(f[k].value)} <span class="src">· ${ext(f[k].url, f[k].source)}</span>` : na()}</dd>`;
+  const KIND = { same_legal_entity: 'Same legal entity', shares_domain: 'Shares website domain', mentioned_in_profile: 'Mentioned in profile', co_announced: 'Named together in news' };
+  const typeOrder = ['website', 'docs', 'github', 'gitlab', 'x', 'linkedin', 'discord', 'telegram', 'youtube', 'medium'];
+  const links = [...p.links].sort((a, b) => typeOrder.indexOf(a.type) - typeOrder.indexOf(b.type));
+  const missingLinks = ['website', 'docs', 'github', 'x', 'linkedin', 'discord', 'telegram', 'youtube'].filter(t => !p.links.some(l => l.type === t));
+  const an = g.an.slice().sort((a, b) => b.analysis.windows['365d'].commits - a.analysis.windows['365d'].commits);
+  view.innerHTML = `<div class="crumb"><a href="#/registry">Project registry</a> / ${esc(p.name)}</div>
+  <div style="display:flex;gap:18px;align-items:flex-start;margin-bottom:20px">${logo(p, 'lg')}<div>
+    <h1 style="margin:0">${esc(p.name)}</h1>
+    <p class="lede" style="margin:4px 0 10px">${esc(p.tagline?.text || '')}${p.tagline ? ` <span class="src">· ${esc(p.tagline.source)}</span>` : ''}</p>
+    <div style="display:flex;gap:6px;flex-wrap:wrap">${pill(dot(v[1]) + ' ' + v[0], '', 'Which directory lists this project')}${p.roles.map(r => pill(esc(r), 'blue', 'Role per canton.network')).join('')}${p.utilities.map(r => pill(esc(r), '', 'Utility tag per canton.network')).join('')}${p.categories.map(r => pill(esc(r), '', 'Category per canton.wiki')).join('')}
+    ${pill('Last verified ' + esc(p.last_verified))} <a class="pill" href="#/graph?focus=${id}">Open in graph →</a></div>
+    ${(p.aliases || []).map(a => `<p class="src" style="margin:8px 0 0">Also listed as “${esc(a.name)}” on ${esc(a.source)} — merged on ${esc(a.merge_basis)}.</p>`).join('')}
+  </div></div>
+  <div class="grid g2">
+    <div>
+      <div class="card"><h2>Description</h2>${p.descriptions.length ? p.descriptions.map(d => `<p style="margin:10px 0 2px">${esc(d.text)}</p><p class="src" style="margin:0">Source: ${ext(d.url, d.source)} — the source's own wording</p>`).join('') : `<p>${na('Neither directory publishes a description for this project')}</p>`}</div>
+      <div class="card"><h2>Institutional adoption evidence</h2><p class="sub">Highest stage with a supporting sentence: <b style="color:var(--ink)">${STAGE_LABEL[p.adoption.stage]}</b>. These are claims made by the source, classified by rule; none is independently verified.</p>
+        <div class="stage">${R.stages.map((s, i) => `<i class="${i <= p.adoption.stage_index && p.adoption.evidence[s] ? 'on' : ''}" data-tip="${STAGE_LABEL[s]}${p.adoption.evidence[s] ? '' : ' — no evidence found'}"></i>`).join('')}</div>
+        ${R.stages.slice(1).reverse().filter(s => p.adoption.evidence[s]).map(s => `<h3 style="margin-top:14px">${STAGE_LABEL[s]}</h3>${p.adoption.evidence[s].slice(0, 4).map(e => `<div class="quote">“${esc(e.quote)}”<div class="src">${e.date ? esc(e.date) + ' · ' : ''}${ext(e.url, e.source)}</div></div>`).join('')}`).join('') || '<p class="src">No announcement, pilot or production statement found in the official directory text or canton.network news.</p>'}</div>
+      ${p.wiki_sections ? `<div class="card"><h2>Product notes</h2><p class="sub">As written by canton.wiki — ${ext(p.sources.find(s => s.name === 'canton.wiki').url, 'profile')}. Not independently checked.</p>${Object.entries(p.wiki_sections).map(([k, t]) => `<h3 style="margin-top:12px">${esc(k)}</h3><p style="color:var(--ink2);margin:0;font-size:13px">${esc(t)}</p>`).join('')}</div>` : ''}
+    </div>
+    <div>
+      <div class="card"><h2>Identity</h2><p class="sub">Each value cites the directory that published it.</p><dl class="kv">
+        ${fact('Legal Name', 'Legal entity')}${fact('Headquarters')}${fact('Founded')}${fact('Founders')}${fact('Team Size', 'Team size')}${fact('Status')}${f.Chains ? fact('Chains') : ''}
+        <dt>Canton roles</dt><dd>${p.roles.length ? esc(p.roles.join(', ')) + ' <span class="src">· canton.network</span>' : na('Not in the official directory, which is the only source of role tags')}</dd>
+        <dt>Alternatives listed</dt><dd>${p.alternatives_listed ? esc(p.alternatives_listed.value.join(', ')) + ' <span class="src">· canton.wiki</span>' : na()}</dd>
+        <dt>Record completeness</dt><dd>${p.completeness}% of ${R.schema_fields.length} tracked fields</dd>
+      </dl><p class="src" style="margin:14px 0 0">No sourced value for: ${p.unavailable.map(u => u.replace(/_/g, ' ')).join(', ') || '—'}.</p></div>
+      <div class="card"><h2>Links</h2><p class="sub">Published by the cited directory; website, docs and code links are machine-checked.</p><div class="links">
+        ${links.map(l => { const s = LINK_STATUS[l.status]; return `<div><span class="ty">${esc(l.type)}</span>${ext(l.url, l.url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '').slice(0, 46))}<span class="pill" data-tip="${esc(s[2])}${l.checked_at ? '<br>Checked ' + esc(l.checked_at) : ''}${l.http ? ' · HTTP ' + l.http : ''}">${dot(s[1])} ${s[0]}</span><span class="src">via ${esc(l.source)}</span></div>`; }).join('')}
+        ${missingLinks.length ? `<div class="src">Not published by either directory: ${missingLinks.join(', ')}.</div>` : ''}</div></div>
+      <div class="card"><h2>Relationships</h2><p class="sub">${rel.length} evidence-cited link${rel.length === 1 ? '' : 's'}. <a href="#/graph?focus=${id}">View as graph</a></p>
+        ${rel.slice(0, 14).map(e => { const o = P[e.a === id ? e.b : e.a]; return `<div style="margin:10px 0"><a href="#/project/${o.id}"><b style="font-weight:600">${esc(o.name)}</b></a> ${pill(KIND[e.kind])}<div class="src">${esc(e.evidence)}${e.url ? ' · ' + ext(e.url, 'source') : ''}</div></div>`; }).join('') || '<p class="src">No relationship found in the crawled sources.</p>'}
+        ${rel.length > 14 ? `<p class="src">+ ${rel.length - 14} more in the graph.</p>` : ''}</div>
+    </div>
+  </div>
+  <div class="card"><h2>Public code</h2>
+    ${g.repos.length ? `<p class="sub">${g.repos.length} repositories attributed through ${[...new Set(g.repos.flatMap(r => r.evidence.filter(e => e.project === id).map(e => e.evidence)))].map(esc).join('; ')}. ${g.canton} reference Canton or Daml by name, description or topic${g.repos.length > g.canton ? '; the rest are the organisation\'s general repositories' : ''}.</p>
+      <div class="kpis"><div class="kpi"><b>${g.score != null ? g.score.toFixed(1) : '—'}</b><span>Momentum (commit-weighted)</span></div><div class="kpi"><b>${num(g.c90)}</b><span>Human commits, 90d</span><small>${num(g.prev90)} in the prior 90d</small></div><div class="kpi"><b>${num(g.sum('365d'))}</b><span>Human commits, 1y</span></div><div class="kpi"><b>${g.an.length}</b><span>Repositories analysed</span><small>${g.repos.length - g.an.length} listed with metadata only</small></div></div>
+      ${g.an.length ? `<h3 style="margin-top:16px">Monthly human commits, 36 months</h3>${columns(series(g.an, 'all'))}` : ''}
+      ${repoTable([...an, ...g.repos.filter(r => !r.analysis)].slice(0, 25), '90d')}${g.repos.length > 25 ? `<p class="src">Showing 25 of ${g.repos.length}. <a href="#/github">All repositories</a></p>` : ''}`
+    : `<p class="sub">No code repository is linked from this project's directory profiles, so none is attributed. Repositories are never matched by name similarity. For banks and market infrastructure this is expected and is not a negative signal.</p>`}</div>
+  <div class="card"><h2>News & announcements</h2><p class="sub">canton.network items that name this project in the title, or at least twice in the body. Automatic match.</p>
+    ${p.news.length ? `<table>${p.news.slice(0, 15).map(i => R.news[i]).map(a => `<tr><td class="mono" style="width:100px">${esc(a.published || '—')}</td><td>${ext(a.url, a.title)}</td><td style="width:120px" class="src">${a.kind.replace('_', ' ')}</td></tr>`).join('')}</table>` : '<p class="src">No matching item in the 280 indexed.</p>'}</div>
+  <div class="card"><h2>Record provenance</h2><table><tr><th>Source</th><th>Kind</th><th>Fetched</th><th>Source last modified</th></tr>${p.sources.map(s => `<tr><td>${ext(s.url, s.url.replace(/^https?:\/\//, ''))}</td><td>${esc(s.kind)}</td><td class="mono">${esc(s.fetched_at)}</td><td class="mono">${s.source_modified ? esc(s.source_modified.slice(0, 10)) : '—'}</td></tr>`).join('')}</table></div>`;
+}
+
+function github() {
+  const scopeRepos = G.repos.filter(inScope), an = analysed(scopeRepos), per = state.period;
+  const tot = an.reduce((a, r) => a + r.analysis.windows[per].commits, 0), act = an.filter(r => r.analysis.windows[per].commits > 0);
+  const sortF = { score: (a, b) => (b.momentum.score ?? -1) - (a.momentum.score ?? -1), commits: (a, b) => (b.analysis?.windows[per].commits ?? -1) - (a.analysis?.windows[per].commits ?? -1), stars: (a, b) => (b.stars || 0) - (a.stars || 0), recent: (a, b) => (b.analysis?.last_human_commit || '').localeCompare(a.analysis?.last_human_commit || '') };
+  const byProj = {}; an.forEach(r => (r.projects.length ? r.projects : ['~' + r.org]).forEach(k => { (byProj[k] ||= []).push(r); }));
+  const board = Object.entries(byProj).map(([k, rs]) => ({ k, name: k[0] === '~' ? k.slice(1) + ' (organisation)' : P[k]?.name || k, href: k[0] === '~' ? null : '#/project/' + k, v: rs.reduce((a, r) => a + r.analysis.windows[per].commits, 0), note: rs.length + ' repositories' })).filter(x => x.v > 0).sort((a, b) => b.v - a.v).slice(0, 15);
+  const langs = {}; an.forEach(r => Object.entries(r.analysis.tree?.languages_by_file_count || {}).forEach(([l, n]) => langs[l] = (langs[l] || 0) + n));
+  const tags = an.flatMap(r => r.analysis.tags.recent.map(t => ({ ...t, repo: r.full_name }))).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 14);
+  const dormant = an.filter(r => (r.state === 'dormant' || r.state === 'slowing') && r.analysis.commits_total - r.analysis.commits_bot >= 20).sort((a, b) => b.idle_days - a.idle_days).slice(0, 12);
+  const alerts = an.filter(r => !r.archived).map(r => { const c = r.analysis.windows['90d'].commits, p = r.analysis.commits_prev_90d; return { r, c, p, d: p ? (c - p) / p : null }; })
+    .filter(x => (x.p >= 15 && x.d <= -0.6) || (x.c >= 30 && (x.p === 0 || x.d >= 1))).sort((a, b) => Math.abs(b.c - b.p) - Math.abs(a.c - a.p)).slice(0, 12);
+  const daily = Array(371).fill(0); an.forEach(r => r.analysis.daily_371.forEach((v, i) => daily[i] += v));
+  const shared = {}; const idx = {};
+  an.forEach(r => r.analysis.contributors.filter(c => c.commits_365d > 0).forEach(c => (idx[c.id] ||= []).push(r.full_name)));
+  Object.values(idx).forEach(rs => { for (let i = 0; i < rs.length; i++) for (let j = i + 1; j < rs.length; j++) { const k = [rs[i], rs[j]].sort().join(' ↔ '); shared[k] = (shared[k] || 0) + 1; } });
+  const pairs = Object.entries(shared).sort((a, b) => b[1] - a[1]).slice(0, 12);
+  const pend = Object.entries(G.orgs).filter(([, o]) => o.status !== 'ok');
+  const prAn = an.filter(r => r.activity && r.activity.prs_opened_90d != null).sort((a, b) => b.activity.prs_opened_90d - a.activity.prs_opened_90d).slice(0, 20);
+  view.innerHTML = `<div class="eyebrow">Developer intelligence</div><h1>GitHub intelligence</h1>
+  <p class="lede">Commit, contributor and release metrics computed from each repository's public git history; stars and descriptions from the GitHub API. A repository belongs to a project only when that project's directory profile links to it or its organisation.</p>
+  <div class="tools">${seg(per, PERIODS, 'per')}${seg(state.ghScope, [['canton', 'Canton-referencing + seed orgs'], ['all', 'All tracked repositories']], 'scope')}</div>
+  <div class="card"><div class="kpis">
+    <div class="kpi"><b>${num(tot)}</b><span>Human commits · ${per}</span></div><div class="kpi"><b>${num(act.length)}</b><span>Active repositories</span><small>of ${num(an.length)} analysed</small></div>
+    <div class="kpi"><b>${num(scopeRepos.length)}</b><span>Repositories in view</span><small>${num(scopeRepos.length - an.length)} metadata only</small></div>
+    <div class="kpi"><b>${num(an.reduce((a, r) => a + r.analysis.tags.last_365d, 0))}</b><span>Tags in 12 months</span></div>
+    <div class="kpi"><b>${num(an.filter(r => r.momentum.score != null).length)}</b><span>Repositories scored</span><small>method ${esc(G.method)}</small></div></div>
+    <h3 style="margin-top:18px">Human commits · ${per === 'all' ? '36-month chart window' : per}</h3>${columns(series(an, per))}
+    <h3 style="margin-top:14px">Daily commit heatmap · 53 weeks</h3>${heat(daily)}</div>
+  <div class="grid g2">
+    <div class="card"><h2>Developer activity leaderboard</h2><p class="sub">Human commits by attributed project · ${per}. Seed organisations with no directory profile are shown as organisations.</p>${board.length ? bars(board.map(b => ({ label: b.name, v: b.v, href: b.href, note: b.note })), { unit: 'commits' }) : '<p class="src">No commits in this window.</p>'}</div>
+    <div class="card"><h2>Language distribution</h2><p class="sub">Source files at HEAD by extension, summed over analysed repositories. File counts, not bytes.</p>${bars(Object.entries(langs).sort((a, b) => b[1] - a[1]).slice(0, 12).map(([label, v]) => ({ label, v })), { unit: 'files' })}</div>
+  </div>
+  <div class="card"><h2>Repositories</h2><div class="tools" style="margin-top:8px">${seg(state.ghSort, [['score', 'Momentum'], ['commits', 'Commits'], ['recent', 'Most recent'], ['stars', 'Stars']], 'ghs')}</div>
+    <div id="ghTable"></div></div>
+  <div class="grid g2">
+    <div class="card"><h2>Momentum alerts</h2><p class="sub">90 days vs the prior 90: down ≥60% from at least 15 commits, or up ≥100% to at least 30.</p>
+      ${alerts.length ? `<table><tr><th>Repository</th><th class="n">Prior 90d</th><th class="n">Last 90d</th><th class="n">Change</th></tr>${alerts.map(x => `<tr class="row" onclick="location.hash='#/repo/${esc(x.r.full_name)}'"><td>${esc(x.r.full_name)}</td><td class="n">${num(x.p)}</td><td class="n">${num(x.c)}</td><td class="n">${x.d == null ? 'new' : (x.d > 0 ? '▲ +' : '▼ ') + Math.round(100 * x.d) + '%'}</td></tr>`).join('')}</table>` : '<p class="src">No repository crosses either threshold.</p>'}</div>
+    <div class="card"><h2>Dormant & slowing</h2><p class="sub">No human commit in 90+ days (slowing) or 365+ (dormant); at least 20 lifetime commits. Archived repositories excluded.</p>
+      ${dormant.length ? `<table><tr><th>Repository</th><th>State</th><th class="n">Idle days</th><th>Last human commit</th></tr>${dormant.map(r => `<tr class="row" onclick="location.hash='#/repo/${esc(r.full_name)}'"><td>${esc(r.full_name)}</td><td>${dot(r.state === 'dormant' ? 'bad' : 'warn')} ${r.state}</td><td class="n">${num(r.idle_days)}</td><td class="mono">${esc(r.analysis.last_human_commit)}</td></tr>`).join('')}</table>` : '<p class="src">None.</p>'}</div>
+  </div>
+  <div class="grid g2">
+    <div class="card"><h2>Release timeline</h2><p class="sub">Most recent git tags across analysed repositories.</p><table>${tags.map(t => `<tr><td class="mono" style="width:100px">${esc(t.date)}</td><td>${esc(t.repo)}</td><td class="mono">${esc(t.name)}</td></tr>`).join('') || '<tr><td class="src">No tags.</td></tr>'}</table></div>
+    <div class="card"><h2>Contributor collaboration</h2><p class="sub">Repository pairs sharing contributors active in the last year (matched on commit e-mail, stored only as a hash; top 40 contributors per repository).</p><table><tr><th>Pair</th><th class="n">Shared</th></tr>${pairs.map(([k, v]) => `<tr><td>${esc(k)}</td><td class="n">${v}</td></tr>`).join('') || '<tr><td class="src">No shared contributors found.</td></tr>'}</table></div>
+  </div>
+  <div class="card"><h2>Pull requests & issues · 90 days</h2><p class="sub">From the GitHub search API. Collected for the most active repositories only while the API is unauthenticated; the rest read “not collected”.</p>
+    ${prAn.length ? `<div class="scroll"><table><tr><th>Repository</th><th class="n">PRs opened</th><th class="n">PRs merged</th><th class="n">Median merge time</th><th class="n">Issues opened</th><th class="n">Issues closed</th><th class="n">Open issues</th></tr>${prAn.map(r => { const a = r.activity; return `<tr class="row" onclick="location.hash='#/repo/${esc(r.full_name)}'"><td>${esc(r.full_name)}</td><td class="n">${num(a.prs_opened_90d)}</td><td class="n">${num(a.prs_merged_90d)}</td><td class="n">${a.pr_merge_hours_median != null ? (a.pr_merge_hours_median < 48 ? a.pr_merge_hours_median + ' h' : (a.pr_merge_hours_median / 24).toFixed(1) + ' d') : '—'}</td><td class="n">${num(a.issues_opened_90d)}</td><td class="n">${num(a.issues_closed_90d)}</td><td class="n">${num(a.issues_open_now)}</td></tr>`; }).join('')}</table></div>` : `<p>${na('GitHub search API quota not yet spent on this pass')} — not collected yet.</p>`}</div>
+  ${pend.length ? `<div class="banner"><b>${pend.length} linked organisation${pend.length === 1 ? '' : 's'} not listed.</b> ${pend.map(([o, v]) => `${esc(o)} (${esc(v.status.replace(/_/g, ' '))})`).join(', ')}.</div>` : ''}`;
+  const drawT = () => { const rows = scopeRepos.slice().sort((a, b) => (!!b.analysis - !!a.analysis) || sortF[state.ghSort](a, b)); $('#ghTable').innerHTML = repoTable(rows.slice(0, 60), per) + (rows.length > 60 ? `<p class="src">Showing 60 of ${rows.length}.</p>` : ''); };
+  drawT();
+  const bind = (id, k, full) => $('#' + id).onclick = e => { const b = e.target.closest('button'); if (!b) return; state[k] = b.dataset.v; full ? github() : (document.querySelectorAll('#' + id + ' button').forEach(x => x.classList.toggle('on', x === b)), drawT()); };
+  bind('per', 'period', true); bind('scope', 'ghScope', true); bind('ghs', 'ghSort', false);
+}
+
+function repo(full) {
+  const r = G.repos.find(x => x.full_name === full); if (!r) { view.innerHTML = '<h1>Unknown repository</h1>'; return; }
+  const a = r.analysis, m = r.momentum, t = a?.tree, yes = b => b ? `${dot('good')} yes` : `${dot('')} not found`;
+  view.innerHTML = `<div class="crumb"><a href="#/github">GitHub intelligence</a> / ${esc(r.full_name)}</div>
+  <h1>${esc(r.full_name)}</h1><p class="lede">${esc(r.description || 'No description on GitHub.')} ${ext(r.url, 'Open on GitHub')}</p>
+  <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px">${r.projects.map(id => `<a class="pill blue" href="#/project/${id}">${esc(P[id]?.name || id)}</a>`).join('')}${pill(esc(r.language || 'language n/a'))}${pill(esc(r.license || 'no licence detected'))}${pill('★ ' + num(r.stars))}${pill(num(r.forks) + ' forks')}${r.archived ? pill('archived') : ''}${r.fork ? pill('fork') : ''}${a ? pill('type: ' + a.type, '', 'Inferred from name and file mix; sets the activity scale used in the score') : ''}</div>
+  <div class="card"><h2>Attribution</h2>${r.evidence.map(e => `<p class="src" style="margin:4px 0">${e.project ? `<a href="#/project/${e.project}">${esc(P[e.project]?.name || e.project)}</a> — ` : ''}${esc(e.evidence)} · ${ext(e.url, 'source')}</p>`).join('')}</div>
+  ${!a ? `<div class="banner"><b>History not analysed.</b> ${esc(r.unavailable_reason)}. Listed with GitHub metadata only; last push ${esc((r.pushed_at || '').slice(0, 10))}.</div>` : `
+  <div class="grid g2"><div class="card"><h2>Developer momentum ${m.score != null ? `<span style="float:right;font-size:22px">${m.score.toFixed(1)}<small style="color:var(--ink3);font-size:12px"> / 100</small></span>` : ''}</h2>
+    <p class="sub">${m.score != null ? `${m.weight_covered}% of the score weight is measured; missing components are left out and the rest re-weighted, never counted as zero. Method ${esc(m.method)}, calculated ${esc(m.calculated)}.` : 'Not scored: ' + esc(m.excluded)}</p>
+    ${m.components ? `<div class="comp">${Object.entries(m.components).map(([k, v]) => `<div>${COMP_LABEL[k]} <span class="src">${G.weights[k]}%</span></div><div class="t">${v != null ? `<i style="width:${100 * v}%"></i>` : ''}</div><div class="mono" style="text-align:right">${v != null ? Math.round(100 * v) : `<span class="na" data-tip="${esc(MISSING_WHY[k])}">n/a</span>`}</div>`).join('')}</div>` : ''}</div>
+  <div class="card"><h2>Activity</h2><table><tr><th>Window</th><th class="n">Human commits</th><th class="n">Contributors</th></tr>${PERIODS.map(([k, l]) => `<tr><td>${l}</td><td class="n">${num(a.windows[k].commits)}</td><td class="n">${num(a.windows[k].contributors)}</td></tr>`).join('')}</table>
+    <dl class="kv" style="margin-top:14px"><dt>First / last commit</dt><dd class="mono">${esc(a.first_commit)} → ${esc(a.last_commit)}</dd><dt>Bot commits excluded</dt><dd>${num(a.commits_bot)} of ${num(a.commits_total)}</dd>
+    <dt>Contributor retention</dt><dd>${a.retention_90d != null ? Math.round(100 * a.retention_90d) + '% of the prior quarter\'s contributors committed again' : na('No contributors in the prior 90 days')}</dd>
+    <dt>Concentration (1y)</dt><dd>${a.concentration ? `top contributor ${Math.round(100 * a.concentration.top1_share)}%, top three ${Math.round(100 * a.concentration.top3_share)}%; ${a.concentration.contributors_for_half} account for half` : na('No commits in the last year')}</dd>
+    <dt>Tags</dt><dd>${a.tags.total ? `${num(a.tags.total)} total, ${a.tags.last_365d} in 12 months; latest ${esc(a.tags.latest.name)} (${a.tags.latest.days_ago} days ago)` : 'none'}</dd></dl></div></div>
+  <div class="card"><h3>Monthly human commits · 36 months</h3>${columns(series([r], 'all'))}<h3 style="margin-top:14px">Daily heatmap · 53 weeks</h3>${heat(a.daily_371)}</div>
+  <div class="grid g2"><div class="card"><h2>Engineering signals</h2><p class="sub">Presence of files at HEAD. A signal found is not proof of quality; a signal missing is not proof of absence. No repository is described as secure.</p>
+    ${t ? `<dl class="kv">${[['ci', 'CI configuration'], ['tests', 'Test files'], ['codeowners', 'CODEOWNERS'], ['dependency_bot', 'Dependency update bot'], ['lockfile', 'Dependency lockfile'], ['security_policy', 'Security policy'], ['license_file', 'Licence file'], ['readme', 'README'], ['docs_dir', 'docs/ directory'], ['contributing', 'CONTRIBUTING'], ['daml_project', 'Daml sources / daml.yaml'], ['container', 'Container / Helm']].map(([k, l]) => `<dt>${l}</dt><dd>${yes(t[k])}</dd>`).join('')}<dt>Files at HEAD</dt><dd>${num(t.files)}</dd></dl>` : na('Tree snapshot could not be fetched')}
+    <p class="src" style="margin-top:12px">Not collected: test coverage, static analysis, dependency vulnerabilities, published audits, security advisories.</p></div>
+  <div class="card"><h2>Contributors</h2><p class="sub">${num(a.contributors_total)} human commit authors. Names are as written in public commits; no identity or employer is inferred.</p>
+    <table><tr><th>Author</th><th class="n">Commits</th><th class="n">1y</th><th class="n">Active months</th><th>First → last</th></tr>${a.contributors.slice(0, 15).map(c => `<tr><td>${esc(c.name)}</td><td class="n">${num(c.commits)}</td><td class="n">${num(c.commits_365d)}</td><td class="n">${c.active_months}</td><td class="mono">${esc(c.first)} → ${esc(c.last)}</td></tr>`).join('')}</table></div></div>
+  <div class="card"><h2>Pull requests & issues · 90 days</h2>${r.activity && r.activity.prs_opened_90d != null ? `<div class="kpis">${[['prs_opened_90d', 'PRs opened'], ['prs_merged_90d', 'PRs merged'], ['issues_opened_90d', 'Issues opened'], ['issues_closed_90d', 'Issues closed'], ['prs_open_now', 'Open PRs now'], ['issues_open_now', 'Open issues now']].map(([k, l]) => `<div class="kpi"><b>${num(r.activity[k])}</b><span>${l}</span></div>`).join('')}<div class="kpi"><b>${r.activity.pr_merge_hours_median != null ? r.activity.pr_merge_hours_median + ' h' : '—'}</b><span>Median time to merge</span><small>${r.activity.pr_merge_sample || 0} merged PRs sampled</small></div></div>` : `<p>${na(MISSING_WHY.responsiveness)} — not collected for this repository.</p>`}</div>`}`;
+}
+
+function graph(q) {
+  const id = P[q.get('focus')] ? q.get('focus') : 'digital-asset', p = P[id] || R.projects[0];
+  const KIND = { same_legal_entity: 'Same legal entity', shares_domain: 'Shares website domain', mentioned_in_profile: 'Mentioned in profile', co_announced: 'Named together in news' };
+  const rel = R.relationships.filter(e => e.a === p.id || e.b === p.id);
+  const neigh = {}; rel.forEach(e => { const o = e.a === p.id ? e.b : e.a; (neigh[o] ||= []).push(e); });
+  const projs = Object.keys(neigh).sort((a, b) => neigh[b].length - neigh[a].length).slice(0, 26);
+  const repos = analysed(repoBy[p.id] || []).sort((a, b) => b.analysis.windows['365d'].commits - a.analysis.windows['365d'].commits).slice(0, 10);
+  const attrs = [...p.roles.filter(r => !r.startsWith('Apps (')).map(r => ['role', r]), ...p.utilities.map(u => ['util', u])].slice(0, 8);
+  const nodes = [...projs.map(o => ({ t: 'p', id: o, label: P[o].name, n: neigh[o].length })), ...repos.map(r => ({ t: 'r', id: r.full_name, label: r.name })), ...attrs.map(([k, v]) => ({ t: 'a', k, label: v }))];
+  const W = 900, H = 600, cx = W / 2, cy = H / 2, RX = 330, RY = 235;
+  const svg = nodes.map((n, i) => { const ang = -Math.PI / 2 + 2 * Math.PI * i / Math.max(1, nodes.length), x = cx + RX * Math.cos(ang), y = cy + RY * Math.sin(ang), right = Math.cos(ang) > 0.25, left = Math.cos(ang) < -0.25;
+    const col = { p: '#2f6bd6', r: '#8a8a94', a: 'none' }[n.t], href = n.t === 'p' ? `#/graph?focus=${n.id}` : n.t === 'r' ? `#/repo/${n.id}` : `#/registry?${n.k}=${encodeURIComponent(n.label)}`;
+    const tipT = n.t === 'p' ? `<b>${esc(n.label)}</b><br><span>${neigh[n.id].map(e => KIND[e.kind]).join(' · ')}</span>` : n.t === 'r' ? `<b>${esc(n.id)}</b><br><span>Repository linked from the project's directory profile</span>` : `<b>${esc(n.label)}</b><br><span>${n.k === 'role' ? 'Canton role' : 'Network utility'} per canton.network</span>`;
+    return `<a href="${href}"><g data-tip="${esc(tipT)}"><line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="#2e2e34" stroke-width="${n.t === 'p' ? Math.min(3, n.n) : 1}" ${n.t === 'a' ? 'stroke-dasharray="3 4"' : ''}/>
+      ${n.t === 'r' ? `<rect x="${x - 6}" y="${y - 6}" width="12" height="12" rx="2" fill="${col}" stroke="#0b0b0c" stroke-width="2"/>` : `<circle cx="${x}" cy="${y}" r="${n.t === 'p' ? 7 : 5}" fill="${col}" stroke="${n.t === 'a' ? '#8a8a94' : '#0b0b0c'}" stroke-width="2"/>`}
+      <text x="${x + (right ? 12 : left ? -12 : 0)}" y="${y + (right || left ? 4 : Math.sin(ang) > 0 ? 22 : -14)}" fill="#b4b4ba" font-size="11.5" text-anchor="${right ? 'start' : left ? 'end' : 'middle'}">${esc(n.label.length > 26 ? n.label.slice(0, 25) + '…' : n.label)}</text></g></a>`; }).join('');
+  view.innerHTML = `<div class="eyebrow">Project intelligence graph</div><h1>${esc(p.name)}</h1>
+  <p class="lede">Related projects, attributed repositories and Canton roles around one entity. Every edge is backed by a quoted source below — nothing is inferred from name similarity. Click a project to re-centre.</p>
+  <div class="tools"><input type="search" id="gq" list="gl" placeholder="Centre on a project…"><datalist id="gl">${R.projects.map(x => `<option value="${esc(x.name)}">`).join('')}</datalist>
+    <a class="pill" href="#/project/${p.id}">Open ${esc(p.name)} profile →</a>
+    <span class="src"><i class="dot blue"></i> project &nbsp; <i class="dot" style="border-radius:2px;background:#8a8a94"></i> repository &nbsp; <i class="dot" style="background:none;border:1.5px solid #8a8a94"></i> role / utility</span></div>
+  <div class="card">${nodes.length ? `<svg viewBox="0 0 ${W} ${H}" width="100%">${svg}<circle cx="${cx}" cy="${cy}" r="13" fill="#5b8fe8" stroke="#0b0b0c" stroke-width="3"/><text x="${cx}" y="${cy + 32}" fill="#f2f2f3" font-size="13" font-weight="600" text-anchor="middle">${esc(p.name)}</text></svg>` : '<p class="src">No relationships, repositories or roles found for this project in the crawled sources.</p>'}</div>
+  <div class="card"><h2>Evidence</h2><p class="sub">${rel.length} relationship${rel.length === 1 ? '' : 's'}${Object.keys(neigh).length > 26 ? ` · graph shows the 26 most-connected of ${Object.keys(neigh).length} projects` : ''}.</p>
+    <table><tr><th>Related project</th><th>Relationship</th><th>Evidence</th></tr>${rel.map(e => { const o = P[e.a === p.id ? e.b : e.a]; return `<tr><td style="white-space:nowrap"><a href="#/graph?focus=${o.id}">${esc(o.name)}</a></td><td style="white-space:nowrap">${KIND[e.kind]}</td><td style="color:var(--ink2)">${esc(e.evidence)}${e.url ? ' · ' + ext(e.url, 'source') : ''}</td></tr>`; }).join('') || '<tr><td class="src" colspan="3">None.</td></tr>'}</table></div>`;
+  $('#gq').onchange = e => { const hit = R.projects.find(x => x.name.toLowerCase() === e.target.value.toLowerCase()); if (hit) location.hash = '#/graph?focus=' + hit.id; };
+}
+
+function adoption() {
+  const st = {}; R.projects.forEach(p => st[p.adoption.stage] = (st[p.adoption.stage] || 0) + 1);
+  const rows = R.projects.filter(p => p.adoption.stage_index >= 1).sort((a, b) => b.adoption.stage_index - a.adoption.stage_index || b.adoption.news_mentions - a.adoption.news_mentions);
+  view.innerHTML = `<div class="eyebrow">Institutional adoption index</div><h1>Adoption evidence ladder</h1>
+  <p class="lede">Each project is placed at the highest stage for which a sentence exists in the official directory or canton.network news. Stages are assigned by published keyword rules and quote the sentence that triggered them.</p>
+  <div class="banner"><b>Read this as “what has been claimed”, not “what is true”.</b> No transaction volume, deployment or commercial activity is independently verified in this build, and no on-chain data is connected. A “production” or “volume” stage means a source used that language about the project.</div>
+  <div class="card"><h2>Projects by highest evidenced stage</h2>${bars(R.stages.map(s => ({ label: STAGE_LABEL[s], v: st[s] || 0 })), { unit: 'projects' })}</div>
+  <div class="card" style="padding:6px 8px"><div class="scroll"><table><tr><th>Project</th><th>Stage</th><th>Strongest supporting sentence</th><th class="n">News</th></tr>
+  ${rows.map(p => { const e = p.adoption.evidence[p.adoption.stage][0]; return `<tr class="row" onclick="location.hash='#/project/${p.id}'"><td><div class="namecell">${logo(p)}<b style="font-weight:600">${esc(p.name)}</b></div></td><td style="white-space:nowrap"><div class="stage" style="width:110px;margin:4px 0">${R.stages.map((s, i) => `<i class="${i <= p.adoption.stage_index && p.adoption.evidence[s] ? 'on' : ''}"></i>`).join('')}</div>${STAGE_LABEL[p.adoption.stage]}</td><td style="color:var(--ink2);max-width:520px">“${esc(e.quote.slice(0, 260))}${e.quote.length > 260 ? '…' : ''}” <span class="src">· ${esc(e.source)}${e.date ? ' · ' + esc(e.date) : ''}</span></td><td class="n">${p.adoption.news_mentions}</td></tr>`; }).join('')}</table></div></div>`;
+}
+
+function divergence() {
+  const now = R.generated_at * 1000, d180 = 180 * 864e5;
+  const rows = R.projects.map(p => { const g = projGh(p.id); let recent = 0, prior = 0;
+    p.news.forEach(i => { const t = Date.parse(R.news[i].published || ''); if (!t) return; if (now - t <= d180) recent++; else if (now - t <= 2 * d180) prior++; });
+    const dev = g.an.length ? (g.c90 || g.prev90 ? (g.c90 - g.prev90) / Math.max(g.c90, g.prev90) : 0) : null;
+    const att = recent || prior ? (recent - prior) / Math.max(recent, prior) : null;
+    let sig = null;
+    if (dev != null && recent >= 2 && att > 0 && dev <= -0.4 && g.prev90 >= 15) sig = ['Announcements up, engineering down', 'warn'];
+    else if (dev != null && g.c90 >= 40 && dev >= 0 && recent === 0) sig = ['Engineering strong, no recent announcements', 'blue'];
+    else if (dev == null && recent >= 3) sig = ['Announcements, no public code linked', ''];
+    return { p, g, recent, prior, dev, att, sig }; }).filter(x => x.sig).sort((a, b) => (b.recent + b.g.c90 / 40) - (a.recent + a.g.c90 / 40));
+  const pct = v => v == null ? '—' : (v > 0 ? '▲ +' : v < 0 ? '▼ ' : '') + Math.round(100 * v) + '%';
+  view.innerHTML = `<div class="eyebrow">Developer vs community</div><h1>Divergence monitor</h1>
+  <p class="lede">Flags projects where public attention and engineering activity move in different directions. These are prompts for research, not evidence of commercial success or of misconduct.</p>
+  <div class="banner"><b>Community side is a proxy.</b> Social engagement (X, LinkedIn, Discord, Telegram) is not connected, so “attention” here is the count of canton.network news items naming the project in the last 180 days against the 180 before. Engineering is human commits in the last 90 days against the prior 90, across repositories linked from the project's profile. Many institutions build in private repositories — absent public code is not a negative signal.</div>
+  <div class="card" style="padding:6px 8px"><div class="scroll"><table><tr><th>Project</th><th>Signal</th><th class="n">News 180d</th><th class="n">Prior 180d</th><th class="n">Commits 90d</th><th class="n">Prior 90d</th><th class="n">Engineering trend</th></tr>
+  ${rows.map(x => `<tr class="row" onclick="location.hash='#/project/${x.p.id}'"><td><div class="namecell">${logo(x.p)}<b style="font-weight:600">${esc(x.p.name)}</b></div></td><td>${dot(x.sig[1])} ${x.sig[0]}</td><td class="n">${x.recent}</td><td class="n">${x.prior}</td><td class="n">${x.g.an.length ? num(x.g.c90) : '<span class="na">no public code</span>'}</td><td class="n">${x.g.an.length ? num(x.g.prev90) : '—'}</td><td class="n">${pct(x.dev)}</td></tr>`).join('') || '<tr><td colspan="7" class="src">No project crosses a threshold in this snapshot.</td></tr>'}</table></div></div>
+  <div class="card"><h2>Rules</h2><p class="sub" style="margin:0">Announcements up, engineering down: ≥2 news items in 180 days and more than the prior 180, with commits down ≥40% from at least 15. · Engineering strong, no recent announcements: ≥40 commits in 90 days, not declining, zero news items in 180 days. · Announcements, no public code linked: ≥3 news items in 180 days and no repository linked from either directory profile.</p></div>`;
+}
+
+function community() {
+  const f = R.community.forum, s = f.stats, miss = R.coverage.not_crawled.find(x => x.status === 'restricted');
+  const soc = {}; R.projects.forEach(p => p.links.forEach(l => { if (['x', 'linkedin', 'discord', 'telegram', 'youtube', 'medium'].includes(l.type)) soc[l.type] = (soc[l.type] || 0) + 1; }));
+  view.innerHTML = `<div class="eyebrow">Community intelligence</div><h1>Community</h1>
+  <p class="lede">What is measurable today without authorised platform APIs: the public Canton Forum, and which channels each project publishes. Follower counts, engagement, sentiment and the Community Health Score are not shown because their inputs are not connected.</p>
+  <div class="card"><h2>Canton Forum</h2><p class="sub">${ext(f.url)} · public statistics endpoint, fetched ${esc(f.fetched_at || '')}. Forum online since ${esc(f.created || '—')}.</p>
+    ${s ? `<table><tr><th></th><th class="n">Last day</th><th class="n">7 days</th><th class="n">30 days</th><th class="n">All time</th></tr>
+    ${[['Active users', 'active_users', null], ['Participating users', 'participating_users', null], ['New users', 'users', 'users_count'], ['New topics', 'topics', 'topics_count'], ['Posts', 'posts', 'posts_count'], ['Likes', 'likes', 'likes_count']].map(([l, k, all]) => `<tr><td>${l}</td><td class="n">${num(s[k + '_last_day'])}</td><td class="n">${num(s[k + '_7_days'])}</td><td class="n">${num(s[k + '_30_days'])}</td><td class="n">${all ? num(s[all]) : '—'}</td></tr>`).join('')}</table>
+    <h3 style="margin-top:18px">Topics by category</h3>${bars(f.categories.filter(c => c.topics).sort((a, b) => b.topics - a.topics).map(c => ({ label: c.name, v: c.topics, note: num(c.posts) + ' posts' })), { unit: 'topics' })}` : na('Statistics endpoint did not answer')}</div>
+  <div class="grid g2"><div class="card"><h2>Published community channels</h2><p class="sub">Projects whose directory profile links to each platform. Presence of a link only — no audience figures.</p>${bars(Object.entries(soc).sort((a, b) => b[1] - a[1]).map(([label, v]) => ({ label, v })), { unit: 'projects' })}</div>
+  <div class="card"><h2>Not connected</h2><table>${[['X / Twitter', 'followers, posting frequency, engagement'], ['LinkedIn', 'followers, post engagement'], ['Discord', 'members, active contributors'], ['Telegram', 'members, message volume'], ['YouTube', 'subscribers, views'], ['Sentiment & themes', 'needs the message text above'], ['Community Health Score', 'all six components depend on the above']].map(([a, b]) => `<tr><td>${a}</td><td class="src">${b}</td><td>${dot('')} restricted</td></tr>`).join('')}</table><p class="src" style="margin-top:12px">${esc(miss?.reason || '')}</p></div></div>`;
+}
+
+function coverage() {
+  const c = R.coverage, lc = {}; R.projects.forEach(p => p.links.forEach(l => lc[l.status] = (lc[l.status] || 0) + 1));
+  const SRC = { official: 'canton.network/ecosystem (all pages)', wiki: 'canton.wiki/projects + profiles', official_news: 'canton.network news, press, blog', forum: 'forum.canton.network statistics' };
+  view.innerHTML = `<div class="eyebrow">Provenance</div><h1>Sources & crawl coverage</h1>
+  <p class="lede">What was fetched, what was not, and why. robots.txt is honoured, each host is hit at most once a second, and no access control is bypassed.</p>
+  <div class="card"><h2>Crawl coverage</h2><div class="scroll"><table><tr><th>Source</th><th class="n">Pages discovered</th><th class="n">Processed</th><th class="n">Skipped (robots)</th><th class="n">Inaccessible</th><th class="n">Failed</th><th>Last success</th></tr>
+    ${c.sources.map(s => `<tr><td>${esc(SRC[s.source] || s.source)}</td><td class="n">${num(s.discovered)}</td><td class="n">${num(s.processed)}</td><td class="n">${num(s.skipped)}</td><td class="n">${num(s.inaccessible)}</td><td class="n">${num(s.failed)}</td><td class="mono">${esc(s.last_success || '—')}</td></tr>`).join('')}</table></div></div>
+  <div class="grid g2"><div class="card"><h2>Records</h2><dl class="kv">${[['official_extracted', 'Official listings extracted'], ['wiki_extracted', 'Independent listings extracted'], ['news_extracted', 'News items extracted'], ['canonical_projects', 'Canonical projects after merge'], ['listed_by_both', 'Corroborated by both directories'], ['official_only', 'Official directory only'], ['independent_only', 'Independent directory only'], ['requiring_review', 'Flagged for analyst review']].map(([k, l]) => `<dt style="grid-column:1">${l}</dt><dd>${num(c.records[k])}</dd>`).join('')}</dl>
+    <p class="src" style="margin-top:12px">Flagged for review = listed only by the independent directory, or no description from any source.</p></div>
+  <div class="card"><h2>Link checks</h2><p class="sub">${num(Object.values(lc).reduce((a, b) => a + b, 0))} links across all projects.</p>${bars(Object.entries(lc).sort((a, b) => b[1] - a[1]).map(([k, v]) => ({ label: LINK_STATUS[k][0], v, note: LINK_STATUS[k][2] })), { unit: 'links' })}</div></div>
+  <div class="card"><h2>Sources in the brief not yet providing data</h2><table><tr><th>Source</th><th>Status</th><th>Reason</th></tr>${c.not_crawled.map(s => `<tr><td>${s.source.startsWith('http') ? ext(s.source) : esc(s.source)}</td><td>${dot(s.status === 'pending' ? 'warn' : '')} ${esc(s.status)}</td><td style="color:var(--ink2)">${esc(s.reason)}</td></tr>`).join('')}</table></div>
+  <div class="card"><h2>GitHub organisations</h2><p class="sub">Seed organisations from the brief, plus every organisation or repository linked from a project profile.</p><div class="scroll"><table><tr><th>Organisation</th><th>Status</th><th class="n">Repos tracked</th><th>Scope</th><th>Attributed to</th></tr>
+    ${Object.entries(G.orgs).sort((a, b) => b[1].repo_count - a[1].repo_count).map(([o, v]) => `<tr><td>${ext('https://github.com/' + o, o)}</td><td>${dot(v.status === 'ok' ? 'good' : 'warn')} ${esc(v.status.replace(/_/g, ' '))}</td><td class="n">${num(v.repo_count)}</td><td class="src">${esc(v.scope || 'seed organisation: all public repositories')}</td><td>${[...new Set(v.evidence.map(e => e.project).filter(Boolean))].map(id => `<a href="#/project/${id}">${esc(P[id]?.name || id)}</a>`).join(', ') || '<span class="src">network-level</span>'}</td></tr>`).join('')}
+    ${Object.entries(G.unlisted || {}).map(([o, v]) => `<tr><td>${esc(o)}</td><td>${dot('warn')} ${esc(v.status.replace(/_/g, ' '))}</td><td class="n">—</td><td class="src">single repository link</td><td>${[...new Set(v.evidence.map(e => e.project).filter(Boolean))].map(id => `<a href="#/project/${id}">${esc(P[id]?.name || id)}</a>`).join(', ')}</td></tr>`).join('')}</table></div></div>
+  ${c.failures.length ? `<div class="card"><h2>Crawl failures</h2><table>${c.failures.map(f => `<tr><td class="mono">${esc(f.url)}</td><td>${esc(f.outcome)}</td><td class="n">${f.status}</td><td class="mono">${esc(f.at)}</td></tr>`).join('')}</table></div>` : ''}`;
+}
+
+function method() {
+  view.innerHTML = `<div class="eyebrow">Provenance</div><h1>Methodology</h1><p class="lede">How records are merged, attributed, scored and staged. Version ${esc(G.method)}.</p>
+  <div class="card"><h2>Developer Momentum Score (0–100)</h2><div class="comp" style="margin:12px 0">${Object.entries(G.weights).map(([k, w]) => `<div>${COMP_LABEL[k]}</div><div class="t"><i style="width:${w * 4}%"></i></div><div class="mono" style="text-align:right">${w}%</div>`).join('')}</div>
+    <dl class="kv"><dt>Activity</dt><dd>Human commits in 90 days on a log scale (ceiling 300 for software, 80 for docs, 60 for examples), blended 75/25 with the change against the prior 90 days.</dd>
+    <dt>Contributors</dt><dd>Mean of: distinct authors in 90 days (log scale, ceiling 20), share of last quarter's authors who returned, and one minus the top author's share of the year's commits.</dd>
+    <dt>Releases</dt><dd>Git tags in 12 months (12 = full marks) and recency of the latest tag. Not applicable to repositories that have never tagged.</dd>
+    <dt>Responsiveness</dt><dd>PRs merged ÷ opened, issues closed ÷ opened, and median time-to-merge, all over 90 days. Requires API data.</dd>
+    <dt>Process</dt><dd>Share of six signals present at HEAD: CI, tests, CODEOWNERS, dependency bot, lockfile, security policy.</dd>
+    <dt>Docs & integration</dt><dd>README, docs directory, CONTRIBUTING, Daml sources, and a link from an ecosystem directory.</dd>
+    <dt>Missing data</dt><dd>A component that is not collected or not applicable is dropped and the remaining weights are rescaled. The share of weight actually measured is shown beside every score; below 50% no score is given.</dd>
+    <dt>Exclusions</dt><dd>Forks, archived repositories, meta repositories and repositories with fewer than five human commits are not scored. Commits by identifiable bots and automation accounts are excluded throughout; merge commits are not counted.</dd>
+    <dt>Limits</dt><dd>Public history only. Organisations that publish periodic bulk syncs of private work will read as less active than they are. A score describes public engineering cadence, not product quality, security or commercial traction.</dd></dl></div>
+  <div class="card"><h2>Repository attribution</h2><p style="color:var(--ink2);margin:0">A repository is attached to a project only when that project's directory profile links to the repository or to its organisation, or when the organisation is one of the three seed organisations named in the brief. For organisations with more than 100 public repositories, only repositories whose name, description or topics mention Canton or Daml are tracked. For smaller organisations all repositories are listed, and commit history is analysed for those referencing Canton plus the twelve most recently pushed.</p></div>
+  <div class="card"><h2>Registry merge</h2><p style="color:var(--ink2);margin:0">Listings merge when their normalised names or directory slugs are identical, or when they share a website domain and one name is a prefix of the other. A shared domain alone becomes a relationship, not a merge. Where sources disagree both values are kept with their source.</p></div>
+  <div class="card"><h2>Adoption stages</h2><p style="color:var(--ink2);margin:0">Announced: named in a canton.network news item. Pilot: a source sentence about the project uses pilot, proof-of-concept, testnet or trial language. Production: live, mainnet, launched, processes or settles. Measurable volume: production language with a figure. Recurring volume: a figure with daily or monthly cadence. Sentences are quoted; none is verified against on-chain or third-party data.</p></div>
+  <div class="card"><h2>Privacy</h2><p style="color:var(--ink2);margin:0">Contributor metrics use the author name written in public commits. E-mail addresses are used only to de-duplicate authors and are stored as salted hashes. No real-world identity or employer is inferred from a handle or from commit volume.</p></div>`;
+}
+
+/* ---------- router ---------- */
+function route() {
+  const [path, qs] = location.hash.replace(/^#\/?/, '').split('?'), q = new URLSearchParams(qs || ''), seg0 = path.split('/')[0];
+  drawNav({ project: 'registry', repo: 'github' }[seg0] || seg0);
+  tip.style.display = 'none';
+  ({ '': overview, registry: () => registry(q), project: () => project(decodeURIComponent(path.slice(8))), github, repo: () => repo(decodeURIComponent(path.slice(5))),
+     graph: () => graph(q), adoption, divergence, community, coverage, method }[seg0] || overview)();
+  window.scrollTo(0, 0);
+}
+Promise.all(['data/registry.json', 'data/github.json'].map(u => fetch(u, { cache: 'no-store' }).then(r => { if (!r.ok) throw new Error(u + ' → HTTP ' + r.status); return r.json(); })))
+  .then(([r, g]) => { R = r; G = g; R.projects.forEach(p => P[p.id] = p); G.repos.forEach(x => x.projects.forEach(id => (repoBy[id] ||= []).push(x)));
+    window.addEventListener('hashchange', route); route(); })
+  .catch(e => { view.innerHTML = `<h1>Data not loaded</h1><p class="lede">${esc(e.message)}. Run the pipeline (see README) and serve the project folder over HTTP.</p>`; });
+})();
