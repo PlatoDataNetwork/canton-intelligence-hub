@@ -119,8 +119,9 @@ function overview() {
   const f = R.community.forum.stats;
   const caps = [
     ['Project registry', 'live', `${num(c.canonical_projects)} canonical records merged from ${num(c.official_extracted)} official and ${num(c.wiki_extracted)} independent listings`, 'registry'],
-    ['Project pages', 'live', 'Identity, descriptions per source, checked links, adoption evidence, repositories, relationships, news', 'registry'],
+    ['Project pages', 'live', 'Multi-angle research briefings, website captures, engineering, token markets, exports and evidence', 'registry'],
     ['GitHub intelligence', 'live', `${num(an.length)} repositories analysed from commit history; ${num(an.filter(r => r.activity).length)} with PR/issue data (API quota-limited)`, 'github'],
+    ['Website & market intelligence', 'partial', 'On-demand public metadata, screenshots and verified token markets; provider limits and site embedding policies apply', 'registry'],
     ['Intelligence graph', 'live', `${num(R.relationships.length)} evidence-cited relationships + repository ownership`, 'graph'],
     ['Institutional adoption index', 'partial', 'Evidence ladder from official directory text and news; claims are quoted, not independently verified', 'adoption'],
     ['Divergence monitor', 'partial', 'Engineering trend vs official-announcement trend. Social engagement is not connected', 'divergence'],
@@ -206,7 +207,7 @@ function repoTable(repos, period) {
 const seg = (cur, opts, id) => `<div class="seg" id="${id}">${opts.map(([v, l]) => `<button data-v="${v}" class="${v === cur ? 'on' : ''}">${l}</button>`).join('')}</div>`;
 const PERIODS = [['7d', '7D'], ['30d', '30D'], ['90d', '90D'], ['365d', '1Y'], ['all', 'All']];
 
-function project(id) {
+function legacyProject(id) {
   const p = P[id]; if (!p) { view.innerHTML = `<h1>Unknown project</h1><p class="lede"><a href="#/registry">Back to the registry</a></p>`; return; }
   const g = projGh(id), v = VERIF[p.verification], rel = R.relationships.filter(e => e.a === id || e.b === id), f = p.facts;
   const fact = (k, label) => `<dt>${label || k}</dt><dd>${f[k] ? `${esc(f[k].value)} <span class="src">· ${ext(f[k].url, f[k].source)}</span>` : na()}</dd>`;
@@ -255,6 +256,16 @@ function project(id) {
   <div class="card"><h2>News & announcements</h2><p class="sub">canton.network items that name this project in the title, or at least twice in the body. Automatic match.</p>
     ${p.news.length ? `<table>${p.news.slice(0, 15).map(i => R.news[i]).map(a => `<tr><td class="mono" style="width:100px">${esc(a.published || '—')}</td><td>${ext(a.url, a.title)}</td><td style="width:120px" class="src">${a.kind.replace('_', ' ')}</td></tr>`).join('')}</table>` : '<p class="src">No matching item in the 280 indexed.</p>'}</div>
   <div class="card"><h2>Record provenance</h2><table><tr><th>Source</th><th>Kind</th><th>Fetched</th><th>Source last modified</th></tr>${p.sources.map(s => `<tr><td>${ext(s.url, s.url.replace(/^https?:\/\//, ''))}</td><td>${esc(s.kind)}</td><td class="mono">${esc(s.fetched_at)}</td><td class="mono">${s.source_modified ? esc(s.source_modified.slice(0, 10)) : '—'}</td></tr>`).join('')}</table></div>`;
+}
+
+function project(id) {
+  const p = P[id];
+  if (!p) { view.innerHTML = `<h1>Unknown project</h1><p class="lede"><a href="#/registry">Back to the registry</a></p>`; return; }
+  if (!window.CompanyDashboard) { legacyProject(id); return; }
+  window.CompanyDashboard.render({
+    id, p, g: projGh(id), R, G, P, view, state, repoBy,
+    h: { esc, num, na, host, ext, logo, pill, dot, scoreHtml, bars, columns, series, repoTable, seg, PERIODS, STAGE_LABEL, VERIF, LINK_STATUS, COMP_LABEL },
+  });
 }
 
 function github() {
