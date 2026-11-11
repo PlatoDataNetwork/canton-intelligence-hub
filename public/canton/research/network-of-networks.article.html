@@ -1,0 +1,156 @@
+<p class="rs-byline"><em>By Infiniti Research · Published November 11, 2026</em></p>
+<p>Canton is a network of networks: independent, privacy-preserving ledgers that interoperate through a shared coordination layer. That separates it from most distributed ledger technology (DLT), where every participant replicates one global state. Canton's own materials describe <a href="https://www.canton.network/protocol">sub-transaction privacy</a>, so each party sees only the part of a transaction that concerns it.</p>
+<h2>What does "network of networks" actually mean for Canton?</h2>
+<p>Canton is a modular architecture in which applications and bandwidth scale horizontally. <a href="https://www.canton.network/why-canton">Canton's why-Canton page</a> says capacity grows each time a participant or operator spins up a subnetwork, which isolates resources while keeping shared trust and interoperability. Most generic DLTs work the other way: all participants compete for the same global bandwidth. The publisher's FAQ describes this as an upper limit to scale.</p>
+<p>The division of labor matters to experts. Daml, the open-source smart-contract language, defines who may see and who may change any contract. The Canton protocol enforces those rules and transaction integrity, even against malicious actors. Think of a hotel with a master key system: every guest holds a working key, but each key opens only that guest's door. The front desk keeps the lock logic consistent.</p>
+<p>Participant nodes connect through synchronization domains, called sync domains. A sync domain orders messages and confirms commits, and its operator never learns transaction contents, since data between nodes is end-to-end encrypted. Nodes can join several domains and move workflows between them. The protocol page describes a virtual global ledger with no single physical chain behind it. That ledger is a concept rather than a stored object.</p>
+<h2>How do Daml, sub-transaction privacy and the Global Synchronizer work together?</h2>
+<p>The <a href="https://www.canton.network/global-synchronizer">Global Synchronizer</a> coordinates activity between independently run ledgers, enabling atomic cross-chain transactions while each institution keeps its own privacy and permissioning. Its operators, called Super Validators, run a 2/3 majority Byzantine Fault Tolerant (BFT) consensus protocol for message ordering and for votes on governance changes. The Canton Foundation coordinates that governance.</p>
+<h3>A worked example: delivery versus payment</h3>
+<p>The publisher's FAQ walks through a securities trade settled against cash. The bank sees only the cash leg, and the securities registrar sees only the asset transfer. Both legs still commit together or not at all. The FAQ says bridges or custom protocols do not guarantee synchronous settlement.</p>
+<p>An independent example comes from TradingStack's institutional DLT comparison. It says Canton is <a href="https://www.tradingstack.io/blog/institutional-dlt">designed to support synchronized collateral workflows</a> across counterparties, clearing members and custodians while preserving selective data visibility. The same analysis says Canton works as a coordination fabric and is less suited to trade finance.</p>
+<h3>Why consensus is split in two</h3>
+<p>Canton separates agreement on whether a smart contract is valid from agreement on transaction ordering. Per the publisher's FAQ, only the parties to a transaction validate it, while sync domains handle sequencing and confirmation. The FAQ contrasts Canton's modular, horizontally scaling architecture with Solana's monolithic design, where all participants share global bandwidth.</p>
+<h3>Where Canton Coin fits</h3>
+<p>Canton Coin pays for use of the Global Synchronizer and can be minted by those providing utility to the network, according to the <a href="https://www.canton.network/blog/canton-coin-a-canton-network-native-payment-application">Canton Coin whitepaper</a>. The publisher states there is no pre-mine and no venture-capital allocation. Talos's research report on Canton describes supply as <a href="https://www.talos.com/insights/inside-the-canton-network-a-special-insights-report">expanding through scheduled rewards</a> to validators, Super Validators and app developers. Treat the token model as the publisher's design claim, one that Talos's report broadly corroborates.</p>
+<p>One mistake experts make is assuming the Synchronizer is a mandatory shared ledger. The publisher says participants choose infrastructure to suit their requirements and use the Synchronizer according to its value for their use case. It is opt-in coordination, and no central chain sits behind it.</p>
+<h2>How does Canton compare with Ethereum, Corda, Hyperledger Fabric, Hedera and XDC?</h2>
+<p>Canton and R3 Corda are often shortlisted together for institutional use, while public chains trade privacy for open composability. The table separates what Canton's <a href="https://www.canton.network/vs-competitors">competitor comparison page</a> claims from what independent sources report, so read the first two columns as the publisher's view.</p>
+<table>
+<thead>
+<tr>
+<th>Network</th>
+<th>Privacy granularity</th>
+<th>Composability</th>
+<th>Smart-contract language</th>
+<th>Source basis</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Canton</td>
+<td>Sub-transaction</td>
+<td>Atomic across subnets and apps via sync domains</td>
+<td>Daml</td>
+<td>Publisher</td>
+</tr>
+<tr>
+<td>R3 Corda</td>
+<td>Transaction level</td>
+<td>Within a single Corda business network</td>
+<td>Corda flows and contracts</td>
+<td>Publisher's description</td>
+</tr>
+<tr>
+<td>Hyperledger Fabric</td>
+<td>Channel level</td>
+<td>Within a single channel</td>
+<td>Chaincode</td>
+<td>Publisher's description</td>
+</tr>
+<tr>
+<td>Ethereum</td>
+<td>Full replication; no native privacy</td>
+<td>Open, public composability</td>
+<td>Solidity (not covered in sources)</td>
+<td>Publisher's description</td>
+</tr>
+<tr>
+<td>Hedera</td>
+<td>Not covered in sources</td>
+<td>Not covered in sources</td>
+<td>Not covered in sources</td>
+<td>Included in TradingStack's unranked institutional-adoption comparison</td>
+</tr>
+<tr>
+<td>XDC Network</td>
+<td>Not covered in sources</td>
+<td>Not covered in sources</td>
+<td>Not covered in sources</td>
+<td>Included in TradingStack's unranked institutional-adoption comparison</td>
+</tr>
+</tbody></table>
+<p>On the publisher's page, Besu, Polygon and Avalanche are examples that Canton's comparison groups with Ethereum under full replication. Those are the publisher's characterizations, not neutral findings. TradingStack's six-platform comparison deliberately avoids ranking the networks and treats each as structurally relevant to institutional adoption.</p>
+<h3>The real trade-offs</h3>
+<p>Canton's pitch is that applications keep privacy and permissioning without a private chain bolted on. <a href="https://blog.digitalasset.com/blog/declarative-smartcontacts-daml-ethereum-corda-hyperledgerfabric">Digital Asset's own comparison of Daml-era platforms</a> describes Daml 2.x, enhanced with Canton, as supporting participant-level message encryption and both centralized and decentralized topologies. The cost is a new programming model: Daml is a functional language, so teams used to Solidity face a genuine learning curve.</p>
+<p>Public chains keep one advantage. A single shared state gives open composability that any developer can build on without onboarding a counterparty. If privacy does not matter to your workflow, that simplicity is worth keeping.</p>
+<h2>When should you pick a private network, a public permissioned one, or Canton's hybrid model?</h2>
+<p>The decision turns on who participates, how much each party may see, and whether workflows must cross institutional boundaries. Canton describes itself as a public network that keeps privacy and independent controls, with <a href="https://www.canton.network/faq">anyone able to request a validator node</a>, currently via sponsorship.</p>
+<table>
+<thead>
+<tr>
+<th>Scenario</th>
+<th>Likely fit</th>
+<th>Signal</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Single-bank internal ledger</td>
+<td>Private network</td>
+<td>Fixed participants, one operator, no outside counterparties</td>
+</tr>
+<tr>
+<td>Closed consortium with a stable member list</td>
+<td>Private network such as Corda or Fabric</td>
+<td>Membership rarely changes; composability stays inside one network or channel</td>
+</tr>
+<tr>
+<td>Open ecosystem where privacy is optional</td>
+<td>Public chain</td>
+<td>Broad access matters more than data confidentiality</td>
+</tr>
+<tr>
+<td>Collateral mobilization across counterparties and custodians</td>
+<td>Canton</td>
+<td>Several firms must see different slices of one atomic workflow</td>
+</tr>
+<tr>
+<td>Cross-institution securities-versus-cash settlement</td>
+<td>Canton</td>
+<td>Both legs must commit together while each party's data stays hidden</td>
+</tr>
+</tbody></table>
+<p>Treat these as heuristics. Do not default to a hybrid because it sounds safer, since a one-bank ledger gains little from synchronization infrastructure it will never use.</p>
+<p>Digital Asset, the creator of Canton, says it helps institutions <a href="https://www.digitalasset.com/">build, connect and scale on the network</a> with go-to-market support and network expertise. Scope one workflow that spans at least two institutions and map which party must see which data. <a href="https://www.canton.network/contact-us">Speak with a Canton expert</a> about connecting a validator or bringing an application or tokenized asset to the network.</p>
+<h2>FAQs</h2>
+<h3>Is Canton a blockchain or a DLT?</h3>
+<p>Canton calls itself a blockchain network. In practice it is a network of interoperable ledgers, so no single chain holds every participant's data.</p>
+<h3>Does Canton replace the need for a private chain?</h3>
+<p>For many workflows, yes. Canton integrates permissioned apps and subnets directly into the protocol, so a separate private chain is unnecessary. A single-bank ledger may not need Canton at all.</p>
+<h3>What does a Super Validator do?</h3>
+<p>Super Validators are independently run organizations operating the Global Synchronizer's decentralized infrastructure. They coordinate through an on-chain governance application, so no single party controls it.</p>
+<h3>How private is a transaction if infrastructure operators sit in the middle?</h3>
+<p>Operators of network infrastructure cannot see transaction data, only limited metadata used for ordering and consistency. Transaction data between participant nodes is end-to-end encrypted.</p>
+<h3>Can I scale Canton by adding hardware to one node?</h3>
+<p>Scale comes from adding subnetworks rather than enlarging a single shared ledger. The protocol page says there is no upper bound on transactions per second. To <a href="https://www.canton.network/faq">request a validator node</a>, sponsorship is currently needed.</p>
+<h3>Would a trade finance team pick Canton?</h3>
+<p>Probably not first. TradingStack calls Canton less suited to trade finance because its design centers on capital markets.</p>
+<h3>Which tokenized assets does Canton support today?</h3>
+<p>Canton offers access to the DTCC Tokenization Service on Canton, covering DTC-custodied tokenized U.S. Treasuries, equities and ETFs. See the <a href="https://www.canton.network/dtcc-tokenization-service-on-canton">DTCC tokenization page</a> for implementation resources.</p>
+<h2>Key takeaways</h2>
+<ul>
+<li>Canton scales by adding independent subnetworks, and no one global state has to grow.</li>
+<li>Daml sets who sees and changes each contract, and the protocol enforces it.</li>
+<li>The Global Synchronizer is opt-in coordination that allows atomic transactions across ledgers.</li>
+<li>Corda and Fabric suit closed groups; public chains suit open composability without privacy.</li>
+<li>Pick Canton when several institutions must share one atomic workflow while seeing different data, and skip it for a one-bank ledger.</li>
+</ul>
+<h2>Sources</h2>
+<ul>
+<li><a href="https://www.canton.network/protocol">Canton: A privacy-enabled blockchain protocol</a></li>
+<li><a href="https://www.canton.network/why-canton">Bringing Trillions Onchain</a>, Canton</li>
+<li><a href="https://www.canton.network/global-synchronizer">The Global Synchronizer</a>, Canton</li>
+<li><a href="https://www.tradingstack.io/blog/institutional-dlt">TradingStack.io</a></li>
+<li><a href="https://www.canton.network/blog/canton-coin-a-canton-network-native-payment-application">Canton Coin: A Canton-Network-native payment application</a></li>
+<li><a href="https://www.talos.com/insights/inside-the-canton-network-a-special-insights-report">Special Report: Inside the Canton Network</a>, Talos</li>
+<li><a href="https://www.canton.network/vs-competitors">Canton Network competitor comparison</a></li>
+<li><a href="https://blog.digitalasset.com/blog/declarative-smartcontacts-daml-ethereum-corda-hyperledgerfabric">Comparing Daml, Ethereum, Corda, and Hyperledger Fabric</a>, Digital Asset</li>
+<li><a href="https://www.canton.network/faq">Frequently asked questions for the Canton Network</a></li>
+<li><a href="https://www.digitalasset.com/">Use Digital Asset to Build, Connect, &amp; Scale on Canton | DA</a></li>
+<li><a href="https://www.canton.network/contact-us">Contact Us</a>, Canton</li>
+<li><a href="https://www.canton.network/dtcc-tokenization-service-on-canton">DTCC tokenization page</a>, Canton</li>
+</ul>
+<h2>About the author</h2>
+<p><strong>Infiniti Research</strong></p>
+<p><em>This article was last reviewed on November 11, 2026.</em></p>
+<p><a href="https://www.canton.network">Learn more about Canton</a></p>
+<aside class="rs-disclaimer"><strong>Disclaimer</strong><p>This research was prepared with the assistance of artificial intelligence and reviewed by Infiniti Research. It is provided for informational purposes only and does not constitute financial, investment, legal or tax advice, or an offer or solicitation to buy or sell any security or digital asset. AI-assisted content may contain errors or omissions; verify all information with the original sources before making any decision.</p></aside>

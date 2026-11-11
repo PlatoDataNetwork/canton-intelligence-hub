@@ -1,0 +1,124 @@
+<p class="rs-byline"><em>By Infiniti Research · Published November 11, 2026</em></p>
+
+<p>Canton is native synchronized delivery versus payment (DvP): both legs commit together in one transaction. Chainlink is messaging-based DvP: it verifies one leg across separate ledgers before releasing the other. Both reach atomic outcomes. They differ in where the risk lives and what each needs from your existing infrastructure.</p>
+<h2>What does DvP actually require, and where do Canton and Chainlink each sit?</h2>
+<p>DvP means the asset moves only if the payment moves, and the reverse. Chainlink's <a href="https://chain.link/article/cross-chain-delivery-vs-payment-dvp">cross-chain DvP model</a> transfers an asset on one blockchain only after the corresponding payment on another is verified. Canton instead treats both legs as parts of one transaction that commits together.</p>
+<p>Chainlink builds a bridge between two shops that each keep their own till. Canton puts both parties at one counter. Terms like Daml, sync domain and Global Synchronizer are covered in the <a href="https://www.canton.network/blog/canton-network-primer-8-terms">Canton Network primer</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th>Canton</th>
+<th>Chainlink</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Settlement model</td>
+<td>Native synchronized transaction</td>
+<td>Messaging-based, cross-chain verification</td>
+</tr>
+<tr>
+<td>Ledger topology</td>
+<td>Network of subnets linked by sync domains</td>
+<td>Separate public and private chains</td>
+</tr>
+<tr>
+<td>Privacy</td>
+<td>Sub-transaction privacy by design</td>
+<td>Policy enforcement via its compliance engine</td>
+</tr>
+<tr>
+<td>Coordination layer</td>
+<td>Global Synchronizer</td>
+<td>CCIP plus Chainlink Runtime Environment</td>
+</tr>
+<tr>
+<td>Intermediate state</td>
+<td>None, single atomic commit</td>
+<td>Locked assets awaiting verification</td>
+</tr>
+</tbody></table>
+<h2>How does each architecture settle a trade, step by step?</h2>
+<p>Take one trade: a tokenized fund share against a stablecoin payment.</p>
+<h3>Canton</h3>
+<p>Daml defines <a href="https://www.canton.network/protocol">who may see and who may change any contract</a>, and Canton enforces those rules even among malicious actors. In the fund-share trade, the asset registry and the cash application are separate Daml applications, possibly on different subnets. One transaction touches both.</p>
+<p>Each party sees only the sub-transaction that concerns it. Transaction data is end-to-end encrypted and shared on a need-to-know basis.</p>
+<p>The Canton protocol page explains how sync domains route messages, give a consistent transaction order and confirm commits. Canton says its <a href="https://www.canton.network/vs-competitors">late-2023 pilot</a> demonstrated atomic composability across 22 independent apps, using the Global Synchronizer for coordination. A simple DvP between independent assets is the minimum composability requirement.</p>
+<p>Because both legs commit together, there is no window where one party holds a payment and the other holds nothing.</p>
+<h3>Chainlink</h3>
+<p>In Chainlink's workflow, the seller locks the asset in a smart contract on Chain A and the buyer locks funds on Chain B. The Chainlink Runtime Environment (CRE) then coordinates CCIP messages and compliance checks through the Automated Compliance Engine, and executes the atomic swap. If verification fails or the time limit expires, the contracts return assets to their owners.</p>
+<p>Chainlink's CCIP page lets you choose full finality for high-value settlement or shorter confirmation thresholds for eligible transfers. That choice is where an expert should focus.</p>
+<p>Finality on the cash chain and on the asset chain can differ. Your risk sits in the lock, verify and release window and in the timeout logic.</p>
+<p>Chainlink has demonstrated this with institutions. In one demonstration, CRE <a href="https://chain.link/article/institutional-cross-chain-settlement">coordinated a DvP exchanging Ondo's OUSG on one chain for JPM Coin on another</a>. Chainlink also has a <a href="https://www.canton.network/canton-network-press-releases/canton-network-and-chainlink-enter-into-strategic-partnership-to-accelerate-institutional-blockchain-adoption-">strategic partnership with Canton</a>, so the two are not strictly rivals.</p>
+<h2>Which approach fits which institutional requirements?</h2>
+<p>Match each requirement to the architecture.</p>
+<h3>Chainlink</h3>
+<p>Chainlink fits when assets already live on separate chains and you need to connect them without migrating. Its CCIP page reports <a href="https://chain.link/cross-chain">80+ networks connected</a>, a figure the page itself states without a date.</p>
+<p>Ondo's OUSG tokenized asset moved on one chain against JPM Coin on another. This is the shape of trade this model suits. CCIP (Cross-Chain Interoperability Protocol) is the transport layer. The strategic partnership announcement describes Canton joining Chainlink's program for data and cross-chain connectivity.</p>
+<h3>Canton</h3>
+<p>Canton fits when privacy between counterparties and a single atomic commit are the design goals, and when you can build on one network. Sub-transaction privacy means the asset registry operator and the cash application see only their own part. Atomic calls across independent apps keep both legs together.</p>
+<p>It targets <a href="https://www.canton.network">capital markets, payments and institutional crypto</a>, and its own site names DTC-custodied tokenized U.S. Treasuries, equities and ETFs available through the DTCC Tokenization Service. If you want to start building, the <a href="https://www.canton.network/build">build page</a> and <a href="https://www.canton.network/connect">connect page</a> outline the routes.</p>
+<h3>Requirement by requirement</h3>
+<ul>
+<li><strong>Privacy and data minimization:</strong> Canton is built around it, with parties seeing only their own sub-transaction. Chainlink relies on issuer-defined policies enforced through the Automated Compliance Engine (ACE) for KYC, AML and transaction limits.</li>
+<li><strong>Existing banking rails:</strong> Chainlink's edge is reach. Its homepage names Swift, Euroclear, Mastercard and UBS among adopters. A demonstration with Swift and over a dozen institutions showed existing Swift messaging standards instructing onchain transfers. Canton's sync domains instead route messages, order transactions consistently and confirm commits. Its protocol supports atomic smart-contract calls across independent apps. Where deeply established relationships and legacy messaging matter, Chainlink's route counts.</li>
+<li><strong>Integration scope:</strong> Chainlink says institutions integrate once with CCIP to reach many public and private chains. Canton's model suits parties willing to host applications on its network, which carries Daml skill requirements.</li>
+<li><strong>Fees and dependencies:</strong> Canton Coin is used to pay for the Global Synchronizer from day one. On Chainlink's side, you depend on the connected chains and their finality. Canton's <a href="https://www.canton.network/blog/canton-coin-a-responsible-approach-to-digital-tokens">responsible-token overview</a> explains how participants mint Canton Coin for providing infrastructure.</li>
+<li><strong>Time to settle:</strong> Chainlink's DvP article describes onchain DvP as T+0 against the traditional T+2 cycle. Canton does not publish a comparable figure in the sources I can cite, so benchmark it in your own pilot.</li>
+</ul>
+<p><strong>Decision rule:</strong> pick messaging-based bridging when the pragmatic route is linking ledgers you already have. Pick native synchronization when you are designing new tokenized workflows and want no intermediate state.</p>
+<h2>How to pilot a DvP deployment</h2>
+<ol>
+<li><strong>Fix the legs.</strong> Choose the asset (a tokenized fund share) and the cash instrument (a stablecoin or tokenized deposit).</li>
+<li><strong>Decide topology.</strong> One network, or two chains linked by messages. This sets which model you test.</li>
+<li><strong>Map controls.</strong> Finality rules, custody, KYC and AML checks, and who may see which leg.</li>
+<li><strong>Run a limited pilot.</strong> Two or three known counterparties, small notional.</li>
+<li><strong>Break it on purpose.</strong> Test payment verified but delivery failing, timeouts, and reversals before scaling.</li>
+<li><strong>Confirm atomicity.</strong> After each run, check that either both legs moved or neither did, and that no party held a half-settled position.</li>
+</ol>
+<p>For a concrete model, use the institutional example above: CRE coordinated an exchange of Ondo's OUSG on one chain for JPM Coin on another. Those are the asset and cash legs your own pilot would define.</p>
+<p>Test both the successful path and the failure paths, including timeout and failed delivery.</p>
+<p>For a direct answer on your topology, <a href="https://www.canton.network/contact-us">talk to the Canton team</a>. Bring your asset and cash legs, and they will tell you how synchronized DvP would map to them.</p>
+<h2>FAQs</h2>
+<h3>Is Chainlink DvP truly atomic?</h3>
+<p>Chainlink describes its cross-chain DvP as atomic, all-or-nothing, with contracts returning assets if verification fails or time expires. The atomicity is enforced through locks and coordination rather than a single shared ledger.</p>
+<h3>What does Canton use instead of cross-chain messages?</h3>
+<p>A synchronization layer. Sync domains route messages among participant nodes, give a consistent transaction order and confirm commits, with the Global Synchronizer coordinating across apps.</p>
+<h3>Do Canton and Chainlink compete or work together?</h3>
+<p>Both. Canton announced a strategic partnership with Chainlink to give Canton access to its data and cross-chain connectivity.</p>
+<h3>What does Canton Coin do in a DvP flow?</h3>
+<p>It pays for use of the Global Synchronizer and can be minted by those who provide utility to the network.</p>
+<h3>Can Chainlink DvP use existing Swift messaging?</h3>
+<p>Yes. Chainlink demonstrated, with Swift and over a dozen institutions, using existing Swift messaging standards to instruct onchain token transfers.</p>
+<h3>Can CCIP connect public and private blockchains?</h3>
+<p>Yes. Chainlink's CCIP page presents CCIP as connecting public and private blockchains with financial-market systems, assets and counterparties.</p>
+<h3>What can institutions use Canton to build?</h3>
+<p>Privacy-enabled, interoperable applications and tokenized assets for capital markets, payments and institutional crypto, per Canton's homepage.</p>
+<h2>Key takeaways</h2>
+<ul>
+<li>Canton commits both DvP legs in one synchronized transaction; Chainlink verifies one leg by message before releasing the other.</li>
+<li>Chainlink's risk sits in the lock-and-verify window across chains with differing finality; Canton uses a synchronized transaction, so no intermediate state exists.</li>
+<li>Chainlink coordinates across chains and names Swift-style messaging reach among its adopters; Canton offers built-in sub-transaction privacy and atomic calls across independent apps.</li>
+<li>The two firms have a partnership, so hybrid designs are plausible.</li>
+<li>If you are building new tokenized settlement workflows, start your pilot on Canton; if you are bridging existing ledgers, start with CCIP.</li>
+</ul>
+<h2>Sources</h2>
+<ul>
+<li><a href="https://chain.link/article/cross-chain-delivery-vs-payment-dvp">Cross-Chain Delivery vs Payment (DvP) Explained | Chainlink</a></li>
+<li><a href="https://www.canton.network/blog/canton-network-primer-8-terms">Canton Network Primer: 8 Terms to Get You Started</a></li>
+<li><a href="https://www.canton.network">The Canton Network</a></li>
+<li><a href="https://www.canton.network/protocol">Canton: A privacy-enabled blockchain protocol</a></li>
+<li><a href="https://www.canton.network/vs-competitors">Canton Network competitor comparison</a></li>
+<li><a href="https://chain.link/article/institutional-cross-chain-settlement">Institutional Cross-Chain Settlement: Standards and Mechanisms | Chainlink</a></li>
+<li><a href="https://www.canton.network/canton-network-press-releases/canton-network-and-chainlink-enter-into-strategic-partnership-to-accelerate-institutional-blockchain-adoption-">Canton Network and Chainlink Enter Into Strategic Partnership To Accelerate Institutional Blockchain Adoption</a></li>
+<li><a href="https://chain.link/cross-chain">Cross-Chain Interoperability Protocol (CCIP) | Chainlink</a></li>
+<li><a href="https://www.canton.network/build">Unlock exponential growth with the Canton Network</a></li>
+<li><a href="https://www.canton.network/connect">Create valuable connections on the Canton Network</a></li>
+<li><a href="https://www.canton.network/blog/canton-coin-a-responsible-approach-to-digital-tokens">Canton Coin: A Responsible Approach to Digital Tokens</a></li>
+<li><a href="https://www.canton.network/contact-us">Contact Us</a>, Canton</li>
+</ul>
+<h2>About the author</h2>
+<p><strong>Infiniti Research</strong></p>
+<p><em>Sources: figures from other organisations link to the pages they come from. Last reviewed November 11, 2026.</em></p>
+<p><a href="https://www.canton.network">Learn more about Canton</a></p>
+<aside class="rs-disclaimer"><strong>Disclaimer</strong><p>This research was prepared with the assistance of artificial intelligence and reviewed by Infiniti Research. It is provided for informational purposes only and does not constitute financial, investment, legal or tax advice, or an offer or solicitation to buy or sell any security or digital asset. AI-assisted content may contain errors or omissions; verify all information with the original sources before making any decision.</p></aside>

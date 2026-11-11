@@ -523,6 +523,8 @@ function feed() {
 }
 function research(sub) {
   const docs = [
+    { id: 'canton-vs-chainlink-dvp', href: '#/research/canton-vs-chainlink-dvp', kind: 'Research article', date: 'November 11, 2026', author: 'Infiniti Research', title: 'Canton vs. Chainlink: Messaging-Based vs. Synchronized DvP', desc: 'How Canton and Chainlink approach cross-chain delivery versus payment, atomic settlement, privacy and institutional deployment.', file: 'research/canton-vs-chainlink-dvp.article.html' },
+    { id: 'network-of-networks', href: '#/research/network-of-networks', kind: 'Research article', date: 'November 11, 2026', author: 'Infiniti Research', title: "Canton's Network of Networks: Not Another Generic DLT", desc: 'How Canton connects independent, privacy-preserving ledgers through shared coordination, and the trade-offs for institutional workflows.', file: 'research/network-of-networks.article.html' },
     { id: 'tokenization-platforms-2026', href: '#/research/tokenization-platforms-2026', kind: 'Research article', date: 'November 11, 2026', author: 'Infiniti Research', title: 'The Top 5 Institutional Tokenization Platforms for Regulated Securities in 2026', desc: 'A comparison of the leading platforms institutions use to issue and settle tokenized regulated securities.', file: 'research/tokenization-platforms-2026.article.html' },
   ];
   const d = docs.find(x => x.id === sub && x.file);
