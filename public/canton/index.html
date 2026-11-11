@@ -141,6 +141,42 @@ body{top:0!important}.skiptranslate iframe,#goog-gt-tt,.goog-te-banner-frame{dis
 .bubble{position:fixed;z-index:100;border-radius:50%;pointer-events:none;background:radial-gradient(circle at 30% 30%,#fff9,#e6ff6a 45%,#e6ff6a33);animation:bub var(--d) ease-out forwards}
 @keyframes bub{0%{transform:translate(0,0) scale(.3);opacity:1}100%{transform:translate(var(--x),var(--y)) scale(1);opacity:0}}
 ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+
+.reg-tools{flex-wrap:nowrap;gap:8px}
+.reg-tools input[type=search]{flex:2 1 260px;min-width:200px}
+.reg-tools select{flex:1 1 0;min-width:0;max-width:160px;text-overflow:ellipsis}
+.vswitch{display:inline-flex;flex:none;border:1px solid var(--line2);border-radius:10px;padding:3px;gap:2px;background:var(--panel)}
+.vswitch button{width:32px;height:28px;display:grid;place-items:center;border:0;border-radius:7px;background:transparent;color:var(--ink2);cursor:pointer;transition:background .2s,color .2s}
+.vswitch button svg{width:16px;height:16px}
+.vswitch button.on{background:var(--lime);color:#0b0b0c}
+.reg-list{padding:6px 8px}
+.reg-more{padding:4px 10px 12px}
+.reg-count{font-size:12px;color:var(--ink3);margin:0 0 10px}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.pcard{position:relative;display:flex;flex-direction:column;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;color:inherit;text-decoration:none;transition:transform .25s,border-color .25s,box-shadow .25s;animation:pcIn .45s both;animation-delay:calc(var(--i)*18ms)}
+.pcard,.pcard *{text-decoration:none!important}
+.pgrid{align-items:start}
+.pcard:hover,.pcard:focus-visible{transform:translateY(-3px);border-color:color-mix(in oklab,var(--lime) 45%,var(--line));box-shadow:0 14px 34px -18px color-mix(in oklab,var(--lime) 40%,transparent)}
+.pc-top{display:flex;align-items:center;gap:10px;min-width:0}
+.pc-top img,.pc-top .logo{width:40px;height:40px;flex:none;border-radius:10px}
+.pc-id{min-width:0}.pc-id b{display:block;font-weight:600;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pc-id span{font-size:12px;color:var(--ink2)}
+.pc-desc{margin:0;font-size:13px;color:var(--ink2);line-height:1.45;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;min-height:3.9em}
+.pc-tags{display:flex;flex-wrap:wrap;gap:5px}
+.pc-more{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-height:0;opacity:0;overflow:hidden;transition:max-height .35s,opacity .3s,margin .3s;border-top:1px solid transparent}
+.pcard:hover .pc-more,.pcard:focus-visible .pc-more{max-height:140px;opacity:1;padding-top:10px;border-top-color:var(--line)}
+.pc-more span{display:block;font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink3)}
+.pc-more b{font-size:12.5px;font-weight:500}
+@media (hover:none){.pc-more{max-height:none;opacity:1;padding-top:10px;border-top-color:var(--line)}}
+@keyframes pcIn{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+#regTable{transition:opacity .18s,transform .18s}
+#regTable.vs-out{opacity:0;transform:translateY(8px) scale(.99)}
+#regTable.vs-in{animation:vsIn .4s both}
+@keyframes vsIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (max-width:900px){.reg-tools{flex-wrap:wrap}.reg-tools input[type=search]{flex:1 1 100%}.reg-tools select{flex:1 1 calc(50% - 8px);max-width:none}}
+@media (max-width:900px){.reg-tools input[type=search]{flex:1 1 calc(100% - 90px)}}
+@media (max-width:520px){.reg-tools select{flex:1 1 calc(50% - 8px);font-size:13px}.pgrid{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.pcard,#regTable{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -177,6 +213,6 @@ window.gtranslateSettings={default_language:"en",languages:["en","fr","de","es",
 </script>
 <script src="https://cdn.gtranslate.net/widgets/latest/dropdown.js" defer></script>
 <script src="company.js?v=1"></script>
-<script src="app.js?v=8"></script>
+<script src="app.js?v=10"></script>
 </body>
 </html>
