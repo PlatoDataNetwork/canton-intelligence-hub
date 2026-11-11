@@ -40,10 +40,10 @@ function extractPrompts(text: string) {
     return parsed
       .filter((p): p is Record<string, unknown> => !!p && typeof p === "object")
       .map((p) => ({
-        category: typeof p.category === "string" ? p.category.slice(0, 40) : "Suggested",
-        tag: typeof p.tag === "string" ? p.tag.slice(0, 24) : "Suggested",
-        text: typeof p.text === "string" ? p.text.slice(0, 300) : "",
-        tab: TAB_KEYS.includes(String(p.tab)) ? String(p.tab) : "overview",
+        category: typeof p["category"] === "string" ? p["category"].slice(0, 40) : "Suggested",
+        tag: typeof p["tag"] === "string" ? p["tag"].slice(0, 24) : "Suggested",
+        text: typeof p["text"] === "string" ? p["text"].slice(0, 300) : "",
+        tab: TAB_KEYS.includes(String(p["tab"])) ? String(p["tab"]) : "overview",
       }))
       .filter((p) => p.text.length > 8)
       .slice(0, 3);
