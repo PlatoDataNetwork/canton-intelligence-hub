@@ -40,7 +40,16 @@ function canonical(url: string) {
   }
 }
 
-function textOf(raw: Record<string, unknown>) {
+type YouItem = {
+  url?: string;
+  title?: string;
+  page_age?: string;
+  favicon_url?: string;
+  description?: string;
+  snippets?: unknown[];
+};
+
+function textOf(raw: YouItem) {
   const direct = typeof raw.description === "string" ? raw.description.trim() : "";
   if (direct) return direct;
   const snippets = Array.isArray(raw.snippets) ? raw.snippets : [];
@@ -50,7 +59,7 @@ function textOf(raw: Record<string, unknown>) {
 
 function normalise(raw: unknown, kind: "web" | "news"): ResearchSource | null {
   if (!raw || typeof raw !== "object") return null;
-  const r = raw as Record<string, unknown>;
+  const r = raw as YouItem;
   const url = typeof r.url === "string" ? r.url.trim() : "";
   if (!/^https?:\/\//i.test(url)) return null;
   const title = typeof r.title === "string" && r.title.trim() ? r.title.trim() : hostOf(url);
