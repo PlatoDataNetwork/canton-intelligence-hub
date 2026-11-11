@@ -9,3 +9,8 @@
 - [x] Stream analyst answers incrementally without rebuilding the run view.
 - [x] Match the wide answer/right sources layout and functional reference footer actions.
 - [x] Verify streaming, feedback, sources, follow-ups, export, and mobile layout end to end.
+- [x] Remove the past-research panel from the bottom of run pages.
+- [x] Keep the ask-anything composer visible while research is streaming.
+- [x] Prevent research completion from reloading or redirecting away from the active run.
+- [x] Remove the orb beside the Canton Intelligence wordmark.
+- [x] Set the dashboard secondary color to the Infiniti orange (#FF6A00).

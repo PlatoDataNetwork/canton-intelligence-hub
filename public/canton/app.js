@@ -106,7 +106,7 @@ const ROUTES = [
 ];
 function drawNav(cur) {
   const counts = { registry: R.projects.length, github: G.repos.length, graph: R.relationships.length, coverage: R.coverage.sources.length };
-  nav.innerHTML = `<div class="brand"><img class="brand-orb" src="orb.svg" alt="" aria-hidden="true"><b class="notranslate" translate="no">Canton Intelligence</b></div>` +
+  nav.innerHTML = `<div class="brand"><b class="notranslate" translate="no">Canton Intelligence</b></div>` +
     ROUTES.map(([h, items]) => `<h6>${h}</h6>` + items.map(([k, l]) => `<a href="#/${k}" class="${cur === k ? 'on' : ''}">${l}${counts[k] != null ? `<span>${num(counts[k])}</span>` : ''}</a>`).join('')).join('') +
     `<div class="stamp">Registry snapshot ${esc(R.generated)}<br>GitHub snapshot ${esc(G.generated)}<br>${G.authenticated ? 'GitHub API: authenticated' : 'GitHub API: unauthenticated (60 calls/h)'}</div>`;
 }
@@ -421,7 +421,7 @@ function graph(q) {
   <div class="tools"><input type="search" id="gq" list="gl" placeholder="Centre on a project…"><datalist id="gl">${R.projects.map(x => `<option value="${esc(x.name)}">`).join('')}</datalist>
     <a class="pill" href="#/project/${p.id}">Open ${esc(p.name)} profile →</a>
     <span class="src"><i class="dot blue"></i> project &nbsp; <i class="dot" style="border-radius:2px;background:#8a8a94"></i> repository &nbsp; <i class="dot" style="background:none;border:1.5px solid #8a8a94"></i> role / utility</span></div>
-  <div class="card">${nodes.length ? `<svg viewBox="0 0 ${W} ${H}" width="100%">${svg}<circle cx="${cx}" cy="${cy}" r="13" fill="#5b8fe8" stroke="#0b0b0c" stroke-width="3"/><text x="${cx}" y="${cy + 32}" fill="#f2f2f3" font-size="13" font-weight="600" text-anchor="middle">${esc(p.name)}</text></svg>` : '<p class="src">No relationships, repositories or roles found for this project in the crawled sources.</p>'}</div>
+  <div class="card">${nodes.length ? `<svg viewBox="0 0 ${W} ${H}" width="100%">${svg}<circle cx="${cx}" cy="${cy}" r="13" fill="#FF6A00" stroke="#0b0b0c" stroke-width="3"/><text x="${cx}" y="${cy + 32}" fill="#f2f2f3" font-size="13" font-weight="600" text-anchor="middle">${esc(p.name)}</text></svg>` : '<p class="src">No relationships, repositories or roles found for this project in the crawled sources.</p>'}</div>
   <div class="card"><h2>Evidence</h2><p class="sub">${rel.length} relationship${rel.length === 1 ? '' : 's'}${Object.keys(neigh).length > 26 ? ` · graph shows the 26 most-connected of ${Object.keys(neigh).length} projects` : ''}.</p>
     <table><tr><th>Related project</th><th>Relationship</th><th>Evidence</th></tr>${rel.map(e => { const o = P[e.a === p.id ? e.b : e.a]; return `<tr><td style="white-space:nowrap"><a href="#/graph?focus=${o.id}">${esc(o.name)}</a></td><td style="white-space:nowrap">${KIND[e.kind]}</td><td style="color:var(--ink2)">${esc(e.evidence)}${e.url ? ' · ' + ext(e.url, 'source') : ''}</td></tr>`; }).join('') || '<tr><td class="src" colspan="3">None.</td></tr>'}</table></div>`;
   $('#gq').onchange = e => { const hit = R.projects.find(x => x.name.toLowerCase() === e.target.value.toLowerCase()); if (hit) location.hash = '#/graph?focus=' + hit.id; };

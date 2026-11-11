@@ -121,7 +121,7 @@
     return `<div class="an-subtabs" role="tablist" aria-label="Research angles">${TABS()
       .map((t) => {
         const st = run?.results[t.key]?.status;
-        return `<button role="tab" aria-selected="${t.key === tabKey}" class="${t.key === tabKey ? "on" : ""}" data-subtab="${esc(t.key)}">${esc(t.label)}${st === "running" ? '<i class="an-spin"></i>' : st === "error" ? '<i class="an-dot bad"></i>' : ""}</button>`;
+        return `<button type="button" role="tab" aria-selected="${t.key === tabKey}" class="${t.key === tabKey ? "on" : ""}" data-subtab="${esc(t.key)}">${esc(t.label)}${st === "running" ? '<i class="an-spin"></i>' : st === "error" ? '<i class="an-dot bad"></i>' : ""}</button>`;
       })
       .join("")}</div>`;
   }
@@ -151,10 +151,10 @@
       return `<div class="an-answer" id="anAnswer" aria-live="polite"><p class="an-thinking"><span class="an-stream-pulse"></span>${esc(message)}<i class="an-caret"></i></p></div>`;
     }
     if (!slot.answer && slot.status === "error")
-      return `<div class="an-answer an-bad" id="anAnswer"><h3>Could not finish</h3><p>${esc(slot.error || "The research model did not answer.")}</p><button class="an-btn" data-act="regen">Try again</button></div>`;
+      return `<div class="an-answer an-bad" id="anAnswer"><h3>Could not finish</h3><p>${esc(slot.error || "The research model did not answer.")}</p><button type="button" class="an-btn" data-act="regen">Try again</button></div>`;
     if (!slot.answer)
       return `<div class="an-answer" id="anAnswer"><p class="an-none">Nothing has been written for this angle yet.</p></div>`;
-    const interrupted = slot.status === "error" ? `<div class="an-inline-error"><p>${esc(slot.error)}</p><button class="an-btn" data-act="regen">Regenerate</button></div>` : "";
+    const interrupted = slot.status === "error" ? `<div class="an-inline-error"><p>${esc(slot.error)}</p><button type="button" class="an-btn" data-act="regen">Regenerate</button></div>` : "";
     return `<div class="an-answer" id="anAnswer" aria-live="polite">${markdown(slot.answer, slot.sources)}${slot.status === "running" ? '<i class="an-caret"></i>' : ""}${interrupted}</div>`;
   }
 
@@ -171,13 +171,13 @@
       <div class="an-signature"><span>— <b>infiniti</b> research.</span><time>Generated ${esc(when)}</time></div>
       <div class="an-report-toolbar">
         <div class="an-report-actions">
-          <button class="an-icon-btn ${slot.feedback === "up" ? "selected" : ""}" data-act="like" aria-label="Helpful answer" title="Helpful answer" aria-pressed="${slot.feedback === "up"}">${icons.up}</button>
-          <button class="an-icon-btn ${slot.feedback === "down" ? "selected" : ""}" data-act="dislike" aria-label="Unhelpful answer" title="Unhelpful answer" aria-pressed="${slot.feedback === "down"}">${icons.down}</button>
-          <button class="an-icon-btn" data-act="copy" aria-label="Copy answer" title="Copy answer">${icons.copy}</button>
-          <button class="an-icon-btn" data-act="regen" aria-label="Regenerate answer" title="Regenerate answer">${icons.regen}</button>
+          <button type="button" class="an-icon-btn ${slot.feedback === "up" ? "selected" : ""}" data-act="like" aria-label="Helpful answer" title="Helpful answer" aria-pressed="${slot.feedback === "up"}">${icons.up}</button>
+          <button type="button" class="an-icon-btn ${slot.feedback === "down" ? "selected" : ""}" data-act="dislike" aria-label="Unhelpful answer" title="Unhelpful answer" aria-pressed="${slot.feedback === "down"}">${icons.down}</button>
+          <button type="button" class="an-icon-btn" data-act="copy" aria-label="Copy answer" title="Copy answer">${icons.copy}</button>
+          <button type="button" class="an-icon-btn" data-act="regen" aria-label="Regenerate answer" title="Regenerate answer">${icons.regen}</button>
           <span class="an-action-status" role="status">${esc(C.state.analystActionNote || "")}</span>
         </div>
-        <button class="an-sources-toggle" data-act="sources" aria-expanded="${expanded}" aria-controls="anSourceCollection">${icons.globe}${num(slot.sources.length)} source${slot.sources.length === 1 ? "" : "s"}</button>
+        <button type="button" class="an-sources-toggle" data-act="sources" aria-expanded="${expanded}" aria-controls="anSourceCollection">${icons.globe}${num(slot.sources.length)} source${slot.sources.length === 1 ? "" : "s"}</button>
       </div>
       ${sourceChips(slot, expanded)}
     </footer>`;
@@ -188,7 +188,7 @@
     return `<div class="an-ask-wrap ${kind === "run" ? "an-run-ask" : ""}">
       <div class="an-ask">
         <input type="search" maxlength="500" placeholder="Ask me anything about ${esc(f.name)}…" aria-label="Ask a research question about ${esc(f.name)}">
-        <button class="an-send" aria-label="Run research">${icons.send}</button>
+        <button type="button" class="an-send" aria-label="Run research">${icons.send}</button>
       </div>
       <p class="an-disclaimer">AI-generated research is for informational purposes only · Not investment advice</p>
     </div>`;
@@ -200,7 +200,7 @@
     return `<details class="an-history" ${C.state.analystHistory ? "open" : ""}><summary>Past research for ${esc(C.p.name)} <span>(${runs.length})</span></summary>
       <ul>${runs
         .map(
-          (r) => `<li><button class="${r.id === activeId ? "on" : ""}" data-run="${esc(r.id)}"><b>${esc(r.question)}</b><span>${new Date(r.createdAt).toLocaleString("en-GB", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" })} · #${esc(r.id)}</span></button></li>`,
+          (r) => `<li><button type="button" class="${r.id === activeId ? "on" : ""}" data-run="${esc(r.id)}"><b>${esc(r.question)}</b><span>${new Date(r.createdAt).toLocaleString("en-GB", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" })} · #${esc(r.id)}</span></button></li>`,
         )
         .join("")}</ul></details>`;
   }
@@ -220,7 +220,7 @@
     };
     return `<div class="an-lib">
       <div class="an-lib-top">
-        <button class="an-history-btn" data-act="history" ${s.order.length ? "" : "disabled"} aria-label="Show research history">
+        <button type="button" class="an-history-btn" data-act="history" ${s.order.length ? "" : "disabled"} aria-label="Show research history">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
           History${s.order.length ? ` <span>${s.order.length}</span>` : ""}
         </button>
@@ -230,26 +230,26 @@
         <span class="an-lib-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M8 3h8M8 21h8M9 3c0 5 6 5 6 9s-6 4-6 9M15 3c0 5-6 5-6 9s6 4 6 9"></path></svg></span>
         <p>Source-cited intelligence on ${esc(f.name)}, its market and its competitors.<br>Pick a research area, launch a prompt, or ask your own question below.</p>
       </div>
-      <div class="an-areas" role="tablist" aria-label="Research areas">${TABS().map((t) => `<button role="tab" aria-selected="${t.key === active}" class="${t.key === active ? "on" : ""}" data-library-tab="${esc(t.key)}">${esc(t.label)}</button>`).join("")}</div>
+      <div class="an-areas" role="tablist" aria-label="Research areas">${TABS().map((t) => `<button type="button" role="tab" aria-selected="${t.key === active}" class="${t.key === active ? "on" : ""}" data-library-tab="${esc(t.key)}">${esc(t.label)}</button>`).join("")}</div>
       <p class="an-area-note">${esc(notes[active] || `Research ${f.name}`)}</p>
-      <div class="an-cards">${prompts.map((p) => `<button class="an-card" data-prompt="${esc(p.id)}" style="--i:${(cfg.prompts || []).indexOf(p)}">
+      <div class="an-cards">${prompts.map((p) => `<button type="button" class="an-card" data-prompt="${esc(p.id)}" style="--i:${(cfg.prompts || []).indexOf(p)}">
         <span class="an-tag">${esc(f.name)} · ${esc(p.tag)}</span><span class="an-text">${esc(fill(p.text, f))}</span><span class="an-card-foot">Generate analysis <span>→</span></span></button>`).join("")}</div>
       ${cfg.generateAiPrompts ? `<section class="an-suggestions" id="anAiGroup"><div class="an-cards" id="anAiCards">${[0, 1, 2].map(() => '<div class="an-card skel"><i class="an-skel-line"></i><i class="an-skel-line w"></i></div>').join("")}</div></section>` : ""}
-      ${cfg.generateAiPrompts ? `<div class="an-lib-actions"><button class="an-btn" data-act="refresh-prompts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.9-4M4 4v5h5M4 13a8 8 0 0 0 14.9 4M20 20v-5h-5"></path></svg>Regenerate prompts</button></div>` : ""}
+      ${cfg.generateAiPrompts ? `<div class="an-lib-actions"><button type="button" class="an-btn" data-act="refresh-prompts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.9-4M4 4v5h5M4 13a8 8 0 0 0 14.9 4M20 20v-5h-5"></path></svg>Regenerate prompts</button></div>` : ""}
       ${askComposer(C, "library")}
     </div>`;
   }
 
   function runView(C, run, tabKey) {
-    const s = store(C.id), slot = slotOf(run, tabKey);
+    const slot = slotOf(run, tabKey);
     return `<div class="an-run">
       <div class="an-head">
         <div class="an-q"><span class="an-eyebrow">Research #${esc(run.id)}</span><h2>${esc(run.question)}</h2></div>
         <div class="an-actions">
-          <button class="an-btn" data-act="new">Start new research</button>
-          <button class="an-btn" data-act="copy">Copy</button>
-          <button class="an-btn" data-act="regen" ${slot.status === "running" ? "disabled" : ""}>Regenerate</button>
-          <button class="an-btn" data-act="export">Export markdown</button>
+          <button type="button" class="an-btn" data-act="new">Start new research</button>
+          <button type="button" class="an-btn" data-act="copy">Copy</button>
+          <button type="button" class="an-btn" data-act="regen" ${slot.status === "running" ? "disabled" : ""}>Regenerate</button>
+          <button type="button" class="an-btn" data-act="export">Export markdown</button>
         </div>
       </div>
       ${subTabs(C, run, tabKey)}
@@ -258,11 +258,10 @@
           <div id="anAnswerMount">${answerPane(run, tabKey, slot)}</div>
           ${reportFooter(C, run, tabKey, slot)}
           ${slot.status === "done" && slot.answer ? followUps(C, run) : ""}
-          ${slot.status === "done" ? askComposer(C, "run") : ""}
+          ${askComposer(C, "run")}
         </div>
         <aside class="an-col an-col-src" aria-label="Research sources"><h3 class="an-col-h">Sources <span>${num(slot.sources.length)}</span></h3><div id="anSourceRail">${sourcesRail(slot)}</div></aside>
       </div>
-      ${historyPanel(C, s, run.id)}
     </div>`;
   }
 
@@ -274,7 +273,7 @@
       .slice(0, 3);
     if (!next.length) return "";
     return `<section class="an-follow"><h3>You may also want to ask</h3><div class="an-follow-list">${next
-      .map((p) => `<button class="an-follow-row" data-prompt="${esc(p.id)}"><span>${esc(fill(p.text, f))}</span><span class="an-follow-ask">Ask <b>→</b></span></button>`)
+      .map((p) => `<button type="button" class="an-follow-row" data-prompt="${esc(p.id)}"><span>${esc(fill(p.text, f))}</span><span class="an-follow-ask">Ask <b>→</b></span></button>`)
       .join("")}</div></section>`;
   }
 
@@ -445,7 +444,9 @@
     C.state.analystTab = run.tab;
     C.state.analystMode = "run";
     const hash = `#/project/${encodeURIComponent(C.id)}?tab=analyst&r=${run.id}`;
-    if (location.hash !== hash) location.hash = hash;
+    /* Update the deep link without a second hash-route render. The run view is
+       painted by runTab, and no navigation is needed when streaming finishes. */
+    if (location.hash !== hash) history.replaceState(null, "", hash);
     runTab(C, run, run.tab);
   }
 
@@ -466,7 +467,7 @@
       if (!prompts.length) { group.remove(); return; }
       cards.innerHTML = prompts
         .map(
-          (p, i) => `<button class="an-card ai" data-ai="${i}" style="--i:${i}"><span class="an-tag">${esc(fields(C).name)} · ${esc(p.tag || p.category || "Suggested")}</span><span class="an-text">${esc(p.text)}</span><span class="an-card-foot">Generate analysis <span>→</span></span></button>`,
+          (p, i) => `<button type="button" class="an-card ai" data-ai="${i}" style="--i:${i}"><span class="an-tag">${esc(fields(C).name)} · ${esc(p.tag || p.category || "Suggested")}</span><span class="an-text">${esc(p.text)}</span><span class="an-card-foot">Generate analysis <span>→</span></span></button>`,
         )
         .join("");
       const holder = document.getElementById("anAiCards");
