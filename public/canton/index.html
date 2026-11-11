@@ -183,10 +183,11 @@ body{top:0!important}.skiptranslate iframe,#goog-gt-tt,.goog-te-banner-frame{dis
 .pa-orb{width:9px;height:9px;border-radius:50%;flex:none;background:radial-gradient(circle at 32% 30%,#fff,var(--lime) 55%,color-mix(in oklab,var(--lime) 60%,#0b0b0c));box-shadow:0 0 8px color-mix(in oklab,var(--lime) 85%,transparent);animation:paOrb 2.8s ease-in-out infinite}
 @keyframes paGlow{0%,100%{box-shadow:0 0 10px -5px color-mix(in oklab,var(--lime) 50%,transparent)}50%{box-shadow:0 0 18px -2px color-mix(in oklab,var(--lime) 85%,transparent)}}
 @keyframes paOrb{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.28);opacity:1}}
-html[data-theme=light] .pc-analyse{background:linear-gradient(135deg,var(--lime),color-mix(in oklab,var(--lime) 72%,#fff));color:#0b0b0c;border-color:color-mix(in oklab,var(--lime) 70%,#0b0b0c)}
-html[data-theme=light] .pa-orb{background:radial-gradient(circle at 32% 30%,#fff,#f4ff9e 42%,#7d8f00 100%);box-shadow:0 0 0 1px rgba(11,11,12,.22),0 0 8px color-mix(in oklab,var(--lime) 75%,transparent)}
-@keyframes paGlowL{0%,100%{box-shadow:0 0 8px -4px color-mix(in oklab,var(--lime) 75%,transparent)}50%{box-shadow:0 0 16px -2px color-mix(in oklab,var(--lime) 95%,transparent)}}
+html[data-theme=light] .pc-analyse{background:linear-gradient(135deg,#e6ff6a,#c3e000);color:#0b0b0c;border-color:#a3bf00}
+html[data-theme=light] .pa-orb{background:radial-gradient(circle at 32% 30%,#fff,#f8ffb0 34%,#4f5d00 100%);box-shadow:0 0 0 1px rgba(11,11,12,.3)}
+@keyframes paGlowL{0%,100%{box-shadow:0 1px 6px -1px rgba(140,170,0,.5),0 0 0 1px rgba(140,170,0,.22)}50%{box-shadow:0 2px 14px 0 rgba(150,185,0,.72),0 0 0 1px rgba(140,170,0,.35)}}
 html[data-theme=light] .pc-analyse{animation-name:paGlowL}
+html[data-theme=light] .pc-analyse:hover{background:#e6ff6a;box-shadow:0 3px 18px 1px rgba(150,185,0,.8),0 0 0 3px color-mix(in oklab,var(--lime) 45%,transparent)}
 @keyframes pcIn{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
 #regTable{transition:opacity .18s,transform .18s}
 #regTable.vs-out{opacity:0;transform:translateY(8px) scale(.99)}
