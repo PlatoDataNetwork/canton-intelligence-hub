@@ -101,7 +101,7 @@ function projGh(id) {
 /* ---------- navigation ---------- */
 const ROUTES = [
   ['Overview', [['', 'Overview'], ['registry', 'Project registry'], ['github', 'GitHub intelligence']]],
-  ['Research signals', [['graph', 'Intelligence graph'], ['adoption', 'Institutional adoption'], ['divergence', 'Divergence monitor'], ['community', 'Community']]],
+  ['Research signals', [['feed', 'Canton Signal Feed'], ['graph', 'Intelligence graph'], ['adoption', 'Institutional adoption'], ['divergence', 'Divergence monitor'], ['community', 'Community']]],
   ['Provenance', [['coverage', 'Sources & coverage'], ['method', 'Methodology']]],
 ];
 function drawNav(cur) {
@@ -128,7 +128,7 @@ function overview() {
     ['Divergence monitor', 'partial', 'Engineering trend vs official-announcement trend. Social engagement is not connected', 'divergence'],
     ['Community intelligence', 'partial', 'Canton Forum statistics only. X, LinkedIn, Discord, Telegram, YouTube need authorised API access', 'community'],
     ['Network data (validators, Canton Coin)', 'off', 'Explorers are client-rendered or refuse automated access; no figures shown', 'coverage'],
-    ['AI research & alerts', 'off', 'Not built in this phase', 'coverage'],
+    ['Canton Signal Feed', 'live', 'Official network news plus rotating live discovery across every registry company', 'feed'],
   ];
   const capDot = { live: 'good', partial: 'warn', off: '' }, capWord = { live: 'Live', partial: 'Partial', off: 'Not connected' };
   view.innerHTML = `
@@ -507,12 +507,18 @@ function method() {
 }
 
 /* ---------- router ---------- */
+function feed() {
+  if (window.CantonFeed) window.CantonFeed.render({ view, R, P, esc });
+  else view.innerHTML = '<h1>Canton Signal Feed</h1><p class="lede">The feed module could not be loaded. Refresh the page to try again.</p>';
+}
+
 function route() {
   const [path, qs] = location.hash.replace(/^#\/?/, '').split('?'), q = new URLSearchParams(qs || ''), seg0 = path.split('/')[0];
+  if (window.CantonFeed) window.CantonFeed.destroy();
   drawNav({ project: 'registry', repo: 'github' }[seg0] || seg0);
   tip.style.display = 'none';
   ({ '': overview, registry: () => registry(q), project: () => project(decodeURIComponent(path.slice(8)), q), github, repo: () => repo(decodeURIComponent(path.slice(5))),
-     graph: () => graph(q), adoption, divergence, community, coverage, method }[seg0] || overview)();
+     feed, graph: () => graph(q), adoption, divergence, community, coverage, method }[seg0] || overview)();
   window.scrollTo(0, 0);
 }
 Promise.all(['data/registry.json', 'data/github.json'].map(u => fetch(u, { cache: 'no-store' }).then(r => { if (!r.ok) throw new Error(u + ' → HTTP ' + r.status); return r.json(); })))
