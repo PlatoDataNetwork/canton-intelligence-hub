@@ -112,7 +112,6 @@ function RootShell({ children }: { children: ReactNode }) {
         <HeadContent />
       </head>
       <body>
-        <PartnerBar />
         {children}
         <Scripts />
       </body>
