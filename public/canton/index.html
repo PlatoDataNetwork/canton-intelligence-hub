@@ -360,6 +360,12 @@ html[data-theme=light] .pc-analyse:hover{background:#e6ff6a;box-shadow:0 3px 18p
 @media (max-width:600px){.an-lib-intro{padding-top:18px}.an-lib-intro p{font-size:13px}.an-areas{justify-content:flex-start;border-radius:14px}.an-areas button{flex:none}.an-cards{grid-template-columns:1fr}.an-card{min-height:158px}.an-area-note{text-align:left}.an-lib .an-ask,.an-run .an-ask{height:54px}.an-disclaimer{font-size:10px}.an-source-chips{grid-template-columns:1fr}.an-report-toolbar{align-items:flex-start}.an-action-status{display:none}.an-follow-row{padding:12px 13px;font-size:12px}.an-answer{font-size:13.5px}.an-head{gap:12px}.an-actions{width:100%}.an-actions .an-btn{flex:1 1 auto}}
 @media (prefers-reduced-motion:reduce){.an-card,.an-src,.an-skel i,.an-skel-line,.an-spin,.an-caret,.an-stream-pulse{animation:none!important;transition:none!important}}
 /* ---------- Canton Signal Feed ---------- */
+.rs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+.rs-card{display:flex;flex-direction:column;gap:8px;padding:20px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);text-decoration:none;transition:border-color .16s,transform .16s}
+.rs-card:hover{border-color:var(--blue2);transform:translateY(-2px);text-decoration:none}
+.rs-card h2{margin:0;font-size:17px;line-height:1.35}.rs-card p{margin:0;color:var(--ink2);font-size:12.5px;flex:1}
+.rs-kind{color:var(--ink3);font:10px var(--mono);letter-spacing:.08em;text-transform:uppercase}.rs-read{color:var(--blue2);font-size:12px}
+.rs-doc{display:block;width:100%;min-height:80vh;border:1px solid var(--line);border-radius:12px;background:#fff}
 .feed-page{animation:companyIn .25s ease}
 .feed-head{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;margin-bottom:14px}
 .feed-head .lede{margin-bottom:0}
@@ -518,6 +524,6 @@ window.gtranslateSettings={default_language:"en",languages:["en","fr","de","es",
 <script src="company.js?v=95"></script>
 <script src="feed.js?v=3"></script>
 <script src="whitepaper.js?v=2"></script>
-<script src="app.js?v=22"></script>
+<script src="app.js?v=23"></script>
 </body>
 </html>

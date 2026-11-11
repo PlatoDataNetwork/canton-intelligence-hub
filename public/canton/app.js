@@ -101,7 +101,7 @@ function projGh(id) {
 /* ---------- navigation ---------- */
 const ROUTES = [
   ['Overview', [['', 'Overview'], ['registry', 'Project registry'], ['github', 'GitHub intelligence']]],
-  ['Research signals', [['feed', 'Canton Signal Feed'], ['graph', 'Intelligence graph'], ['adoption', 'Institutional adoption'], ['divergence', 'Divergence monitor'], ['community', 'Community']]],
+  ['Research signals', [['feed', 'Canton Signal Feed'], ['research', 'Research'], ['graph', 'Intelligence graph'], ['adoption', 'Institutional adoption'], ['divergence', 'Divergence monitor'], ['community', 'Community']]],
   ['Provenance', [['coverage', 'Sources & coverage'], ['whitepaper', 'Canton Deep Dive'], ['method', 'Methodology']]],
 ];
 function drawNav(cur) {
@@ -520,6 +520,23 @@ function feed() {
   if (window.CantonFeed) window.CantonFeed.render({ view, R, P, esc });
   else view.innerHTML = '<h1>Canton Signal Feed</h1><p class="lede">The feed module could not be loaded. Refresh the page to try again.</p>';
 }
+function research(sub) {
+  const docs = [
+    { id: 'canton-deep-dive', href: '#/whitepaper', kind: 'White paper', date: 'Nov 11, 2026', author: '@Bryan', title: 'The Canton Network Ecosystem: A Deep Dive White Paper', desc: 'Fee revenue, institutional backing, governance, tokenomics and the critics’ case — eight sections with 36 cited sources.' },
+    { id: 'tokenization-platforms-2026', href: '#/research/tokenization-platforms-2026', kind: 'Report', date: '2026', author: 'Infiniti Signals', title: 'The Top 5 Institutional Tokenization Platforms for Regulated Securities in 2026', desc: 'A comparison of the leading platforms institutions use to issue and settle tokenized regulated securities.', file: 'research/tokenization-platforms-2026.html' },
+  ];
+  const d = docs.find(x => x.id === sub && x.file);
+  if (d) {
+    view.innerHTML = `<div class="eyebrow"><a href="#/research">Research</a> / ${esc(d.kind)}</div><h1>${esc(d.title)}</h1>
+    <p class="lede">${esc(d.author)} · ${esc(d.date)} · <a href="${d.file}" target="_blank" rel="noopener">Open full page ↗</a></p>
+    <iframe class="rs-doc" src="${d.file}" title="${esc(d.title)}" sandbox="allow-popups allow-popups-to-escape-sandbox allow-same-origin"></iframe>`;
+    const f = view.querySelector('.rs-doc');
+    f.onload = () => { try { f.style.height = (f.contentDocument.documentElement.scrollHeight + 20) + 'px'; f.contentDocument.querySelectorAll('a[href^="http"]').forEach(a => { a.target = '_blank'; a.rel = 'noopener noreferrer'; }); } catch (e) {} };
+    return;
+  }
+  view.innerHTML = `<div class="eyebrow">Research signals</div><h1>Research</h1><p class="lede">Published long-form research on the Canton Network and institutional tokenization.</p>
+  <div class="rs-grid">${docs.map(x => `<a class="rs-card" href="${x.href}"><span class="rs-kind">${esc(x.kind)} · ${esc(x.date)}</span><h2>${esc(x.title)}</h2><p>${esc(x.desc)}</p><span class="rs-read">Read →</span></a>`).join('')}</div>`;
+}
 function whitepaper() {
   if (window.CantonWhitePaper) window.CantonWhitePaper.render({ view, esc });
   else view.innerHTML = '<h1>Canton Deep Dive</h1><p class="lede">The document reader could not be loaded. Refresh the page to try again.</p>';
@@ -532,7 +549,7 @@ function route() {
   drawNav({ project: 'registry', repo: 'github' }[seg0] || seg0);
   tip.style.display = 'none';
   ({ '': overview, registry: () => registry(q), project: () => project(decodeURIComponent(path.slice(8)), q), github, repo: () => repo(decodeURIComponent(path.slice(5))),
-     feed, graph: () => graph(q), adoption, divergence, community, coverage, whitepaper, method }[seg0] || overview)();
+     feed, research: () => research(path.split('/')[1]), graph: () => graph(q), adoption, divergence, community, coverage, whitepaper, method }[seg0] || overview)();
   if (window.__ciKeepScroll) window.__ciKeepScroll = false; else window.scrollTo(0, 0);
   try { if (parent !== window) parent.postMessage({ type: 'ci:route', path: location.hash.replace(/^#\/?/, '') }, location.origin); } catch (e) {}
 }
