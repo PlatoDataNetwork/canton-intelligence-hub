@@ -126,7 +126,7 @@ export async function searchYou(
       include_news: true,
       time_range: freshness,
     }),
-    signal: options.signal,
+    signal: options.signal ?? null,
   });
 
   if (!response.ok) {

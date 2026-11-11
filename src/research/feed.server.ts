@@ -55,7 +55,7 @@ export function selectFeedProjects(projects: FeedProject[], cursor: number, batc
   if (!projects.length) return [];
   const size = Math.max(1, Math.min(batchSize, projects.length));
   const start = ((Math.floor(cursor) % projects.length) + projects.length) % projects.length;
-  return Array.from({ length: size }, (_, index) => projects[(start + index) % projects.length]);
+  return Array.from({ length: size }, (_, index) => projects[(start + index) % projects.length]!);
 }
 
 export function mergeFeedItems(items: FeedItem[]) {
@@ -101,7 +101,7 @@ export async function scanCantonFeed(projects: FeedProject[], cursor: number) {
   const worker = async () => {
     while (next < tasks.length) {
       const index = next++;
-      const task = tasks[index];
+      const task = tasks[index]!;
       try {
         const sources = await searchYou(task.query, {
           count: task.project ? 5 : 10,

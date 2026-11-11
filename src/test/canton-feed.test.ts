@@ -47,7 +47,7 @@ describe("Canton Signal Feed relevance", () => {
 describe("Canton Signal Feed rotation and de-duplication", () => {
   it("wraps around the registry so every company remains in the scan rotation", () => {
     const all = ["p0", "p1", "p2", "p3", "p4"].map((id) => ({ id, name: id, website: "" }));
-    expect(selectFeedProjects(all, 3, 3).map((project) => project.id)).toEqual(["p3", "p4", "p0"]);
+    expect(selectFeedProjects(all, 3, 3).map((project) => project!.id)).toEqual(["p3", "p4", "p0"]);
   });
 
   it("merges duplicate URLs and preserves all matched registry companies", () => {
@@ -56,7 +56,7 @@ describe("Canton Signal Feed rotation and de-duplication", () => {
       source({ projectIds: ["tradeweb"], description: "A fuller source snippet." }),
     ]);
     expect(items).toHaveLength(1);
-    expect(items[0].projectIds).toEqual(["fireblocks", "tradeweb"]);
-    expect(items[0].description).toBe("A fuller source snippet.");
+    expect(items[0]!.projectIds).toEqual(["fireblocks", "tradeweb"]);
+    expect(items[0]!.description).toBe("A fuller source snippet.");
   });
 });
