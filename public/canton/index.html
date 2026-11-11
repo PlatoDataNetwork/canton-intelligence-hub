@@ -217,10 +217,13 @@ html[data-theme=light] .pc-analyse:hover{background:#e6ff6a;box-shadow:0 3px 18p
 @keyframes anSpin{to{transform:rotate(360deg)}}
 .an-dot{width:6px;height:6px;border-radius:50%;display:inline-block;background:var(--ink3)}
 .an-dot.bad{background:#e0524d}
-.an-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:18px;align-items:start}
+.an-grid{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(270px,.78fr);gap:30px;align-items:start}
 .an-col{min-width:0}
-.an-col-h{margin:0 0 8px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3);font-weight:600}
-.an-srcs{display:flex;flex-direction:column;gap:8px;max-height:560px;overflow-y:auto;padding-right:4px;scrollbar-width:thin}
+.an-col-report{min-width:0}
+.an-col-src{position:sticky;top:70px;min-width:0}
+.an-col-h{margin:0 0 10px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);font-weight:600}
+.an-col-h span{margin-left:5px;color:var(--ink2);font-variant-numeric:tabular-nums}
+.an-srcs{display:flex;flex-direction:column;gap:8px;max-height:calc(100vh - 285px);overflow-y:auto;padding-right:4px;scrollbar-width:thin}
 .an-src{border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:10px 12px;animation:anIn .3s both}
 .an-src.pulse{border-color:var(--lime);box-shadow:0 0 0 3px color-mix(in oklab,var(--lime) 22%,transparent)}
 .an-src header{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--ink3);margin-bottom:4px}
@@ -231,12 +234,12 @@ html[data-theme=light] .pc-analyse:hover{background:#e6ff6a;box-shadow:0 3px 18p
 .an-age{margin-left:auto;white-space:nowrap}
 .an-src-title{display:block;font-size:13px;font-weight:600;color:var(--ink);text-decoration:none;line-height:1.4}
 .an-src-title:hover{color:var(--lime)}
-.an-src p{margin:4px 0 0;font-size:12px;color:var(--ink2);line-height:1.5}
+.an-src p{margin:4px 0 0;font-size:11.5px;color:var(--ink2);line-height:1.5;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .an-skel{border:1px solid var(--line);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:7px}
 .an-skel i{height:9px;border-radius:5px;background:linear-gradient(90deg,var(--panel2) 25%,var(--line) 37%,var(--panel2) 63%);background-size:400% 100%;animation:anShim 1.4s ease infinite}
 .an-skel i:nth-child(2){width:70%}.an-skel i:nth-child(3){width:45%}
 @keyframes anShim{0%{background-position:100% 0}100%{background-position:0 0}}
-.an-answer{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:16px 18px;min-height:180px;font-size:13.5px;line-height:1.65;color:var(--ink)}
+.an-answer{border:0;background:transparent;padding:0 0 24px;min-height:220px;font-size:14px;line-height:1.75;color:var(--ink);overflow-wrap:anywhere}
 .an-answer h3{margin:0 0 6px;font-size:15px}
 .an-answer h4{margin:14px 0 6px;font-size:13.5px}
 .an-answer p{margin:0 0 10px}
@@ -245,8 +248,12 @@ html[data-theme=light] .pc-analyse:hover{background:#e6ff6a;box-shadow:0 3px 18p
 .an-answer code{background:var(--panel2);border-radius:4px;padding:1px 4px;font-size:12px}
 .an-cite{color:var(--lime);text-decoration:none;font-weight:600;font-size:11.5px;vertical-align:super;padding:0 1px}
 .an-cite:hover{text-decoration:underline}
-.an-thinking{color:var(--ink3);display:flex;align-items:center;gap:8px}
+.an-thinking{color:var(--ink3);display:flex;align-items:center;gap:9px;min-height:120px;margin:0}
+.an-stream-pulse{width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 0 color-mix(in oklab,var(--lime) 35%,transparent);animation:anPulse 1.8s ease-out infinite;flex:none}
+@keyframes anPulse{70%{box-shadow:0 0 0 8px transparent}100%{box-shadow:0 0 0 0 transparent}}
 .an-caret{display:inline-block;width:7px;height:15px;background:var(--lime);animation:anBlink 1s steps(2,start) infinite;vertical-align:-2px}
+.an-inline-error{display:flex;align-items:center;justify-content:space-between;gap:14px;border-top:1px solid var(--line);padding-top:16px;margin-top:16px;color:var(--bad)}
+.an-inline-error p{margin:0;font-size:12.5px}
 @keyframes anBlink{50%{opacity:0}}
 .an-bad h3{color:#e0524d}
 .an-none{color:var(--ink3);font-size:12.5px;margin:0}
