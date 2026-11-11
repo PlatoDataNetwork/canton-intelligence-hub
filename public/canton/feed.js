@@ -107,7 +107,7 @@
       <span class="feed-item-meta"><time>${esc(formatDate(item))}</time><b>${esc(item.host)}</b><i>${esc(topicOf(item))}</i></span>
       <span class="feed-item-title">${esc(item.title)}</span>
       ${item.description ? `<span class="feed-item-desc">${esc(item.description)}</span>` : ''}
-      <span class="feed-item-projects">${projectChips(item, 2)}</span>
+      <span class="feed-item-projects">${projectChips(item, 2, false)}</span>
     </button>`;
   }
   function paint() {
