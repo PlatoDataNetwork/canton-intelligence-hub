@@ -145,6 +145,8 @@ function overview() {
     <div class="kpi"><b>${num(G.repos.length)}</b><span>Repositories tracked</span><small>${num(an.length)} analysed · ${num(Object.keys(G.orgs).length)} organisations</small></div>
     <div class="kpi"><b>${num(c90)}</b><span>Human commits, 90 days</span><small>seed orgs + Canton-referencing repos; bots excluded</small></div>
     <div class="kpi"><b>${num(R.news.length)}</b><span>News items indexed</span><small>canton.network news, press, blog</small></div>
+    <a class="kpi kpi-link" href="#/github" aria-label="Open GitHub Stats"><b>${num(Object.keys(G.orgs).length)}</b><span>GitHub Stats</span><small>organisations tracked · open intelligence →</small></a>
+    <a class="kpi kpi-link" href="#/community" aria-label="Open Social Stats"><b>${num(socialLinks.length)}</b><span>Social Stats</span><small>${num(socialProjects)} projects · ${num(socialPlatforms)} platforms · explore →</small></a>
   </div></div>
   <div class="grid g2">
     <div class="card"><h2>Projects by network utility</h2><p class="sub">Tags assigned by the official directory. A project can carry several.</p>${bars(Object.entries(util).sort((a, b) => b[1] - a[1]).map(([label, v]) => ({ label, v, href: '#/registry?util=' + encodeURIComponent(label) })), { unit: 'projects' })}</div>
