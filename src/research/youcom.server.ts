@@ -16,6 +16,7 @@ export type YouSearchOptions = {
   count?: number;
   maxPerSite?: number;
   freshness?: string;
+  signal?: AbortSignal;
 };
 
 const QUOTE_PAGES = /\/(quote|symbol|price|market)\//i;
@@ -125,6 +126,7 @@ export async function searchYou(
       include_news: true,
       time_range: freshness,
     }),
+    signal: options.signal ?? null,
   });
 
   if (!response.ok) {
