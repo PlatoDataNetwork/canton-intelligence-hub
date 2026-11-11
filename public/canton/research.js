@@ -145,14 +145,53 @@
 
   function answerPane(run, tabKey, slot) {
     if (tabKey === "sources")
-      return `<div class="an-answer"><h3>What was found</h3><p class="an-none">${slot.sources.length} source${slot.sources.length === 1 ? "" : "s"} collected for this question. Each card links to the original page.</p></div>`;
-    if (!slot.answer && slot.status === "running")
-      return `<div class="an-answer" aria-live="polite"><p class="an-thinking">Reading the sources…<i class="an-caret"></i></p></div>`;
+      return `<div class="an-answer" id="anAnswer"><h3>What was found</h3><p class="an-none">${slot.sources.length} source${slot.sources.length === 1 ? "" : "s"} collected for this question. Each card links to the original page.</p></div>`;
+    if (!slot.answer && slot.status === "running") {
+      const message = slot.phase === "searching" ? "Finding public sources…" : `Reading ${slot.sources.length || "the"} sources and preparing the analysis…`;
+      return `<div class="an-answer" id="anAnswer" aria-live="polite"><p class="an-thinking"><span class="an-stream-pulse"></span>${esc(message)}<i class="an-caret"></i></p></div>`;
+    }
     if (!slot.answer && slot.status === "error")
-      return `<div class="an-answer an-bad"><h3>Could not finish</h3><p>${esc(slot.error || "The research model did not answer.")}</p><button class="an-btn" data-act="regen">Try again</button></div>`;
+      return `<div class="an-answer an-bad" id="anAnswer"><h3>Could not finish</h3><p>${esc(slot.error || "The research model did not answer.")}</p><button class="an-btn" data-act="regen">Try again</button></div>`;
     if (!slot.answer)
-      return `<div class="an-answer"><p class="an-none">Nothing has been written for this angle yet.</p></div>`;
-    return `<div class="an-answer" aria-live="polite">${markdown(slot.answer, slot.sources)}${slot.status === "running" ? '<i class="an-caret"></i>' : ""}</div>`;
+      return `<div class="an-answer" id="anAnswer"><p class="an-none">Nothing has been written for this angle yet.</p></div>`;
+    const interrupted = slot.status === "error" ? `<div class="an-inline-error"><p>${esc(slot.error)}</p><button class="an-btn" data-act="regen">Regenerate</button></div>` : "";
+    return `<div class="an-answer" id="anAnswer" aria-live="polite">${markdown(slot.answer, slot.sources)}${slot.status === "running" ? '<i class="an-caret"></i>' : ""}${interrupted}</div>`;
+  }
+
+  function sourceChips(slot, expanded) {
+    if (!expanded || !slot.sources.length) return "";
+    return `<section class="an-source-collection" id="anSourceCollection"><h3>Sources</h3><div class="an-source-chips">${slot.sources.map((s) => `<a class="an-source-chip" href="${esc(s.url)}" target="_blank" rel="noopener noreferrer" title="${esc(s.title || s.host)}">${s.favicon ? `<img src="${esc(s.favicon)}" alt="" loading="lazy" onerror="this.remove()">` : '<span class="an-src-glyph"></span>'}<span>${esc(s.title || s.host)}</span></a>`).join("")}</div></section>`;
+  }
+
+  function reportFooter(C, run, tabKey, slot) {
+    if (slot.status !== "done") return "";
+    const expanded = C.state.analystSourceList !== false;
+    const when = new Date(slot.completedAt || run.createdAt).toLocaleString("en-US", { year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit" });
+    return `<footer class="an-report-footer">
+      <div class="an-signature"><span>— <b>infiniti</b> research.</span><time>Generated ${esc(when)}</time></div>
+      <div class="an-report-toolbar">
+        <div class="an-report-actions">
+          <button class="an-icon-btn ${slot.feedback === "up" ? "selected" : ""}" data-act="like" aria-label="Helpful answer" title="Helpful answer" aria-pressed="${slot.feedback === "up"}">${icons.up}</button>
+          <button class="an-icon-btn ${slot.feedback === "down" ? "selected" : ""}" data-act="dislike" aria-label="Unhelpful answer" title="Unhelpful answer" aria-pressed="${slot.feedback === "down"}">${icons.down}</button>
+          <button class="an-icon-btn" data-act="copy" aria-label="Copy answer" title="Copy answer">${icons.copy}</button>
+          <button class="an-icon-btn" data-act="regen" aria-label="Regenerate answer" title="Regenerate answer">${icons.regen}</button>
+          <span class="an-action-status" role="status">${esc(C.state.analystActionNote || "")}</span>
+        </div>
+        <button class="an-sources-toggle" data-act="sources" aria-expanded="${expanded}" aria-controls="anSourceCollection">${icons.globe}${num(slot.sources.length)} source${slot.sources.length === 1 ? "" : "s"}</button>
+      </div>
+      ${sourceChips(slot, expanded)}
+    </footer>`;
+  }
+
+  function askComposer(C, kind) {
+    const f = fields(C);
+    return `<div class="an-ask-wrap ${kind === "run" ? "an-run-ask" : ""}">
+      <div class="an-ask">
+        <input type="search" maxlength="500" placeholder="Ask me anything about ${esc(f.name)}…" aria-label="Ask a research question about ${esc(f.name)}">
+        <button class="an-send" aria-label="Run research">${icons.send}</button>
+      </div>
+      <p class="an-disclaimer">AI-generated research is for informational purposes only · Not investment advice</p>
+    </div>`;
   }
 
   function historyPanel(C, s, activeId) {
