@@ -4,11 +4,13 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "Canton Intelligence" },
-      { name: "description", content: "Canton Intelligence — Ecosystem Command Center." },
+      { name: "description", content: "Research and analytics across the Canton ecosystem." },
       { property: "og:title", content: "Canton Intelligence" },
-      { property: "og:description", content: "Canton Intelligence — Ecosystem Command Center." },
+      { property: "og:description", content: "Research and analytics across the Canton ecosystem." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { property: "og:image", content: "https://canton-ecosystem-compass.lovable.app/og-image.png" },
+      { name: "twitter:image", content: "https://canton-ecosystem-compass.lovable.app/og-image.png" },
     ],
   }),
   component: Index,
