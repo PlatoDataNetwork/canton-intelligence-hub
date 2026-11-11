@@ -84,7 +84,7 @@
     const current = ++renderId;
     controller = new AbortController();
     root = view;
-    view.innerHTML = `<div class="wp-loading"><span class="loader"></span><div><b>Opening the Canton white paper</b><p>Loading the complete paper and both PDF editions…</p></div></div>`;
+    view.innerHTML = `<div class="wp-loading"><span class="loader"></span><div><b>Opening the Canton Deep Dive</b><p>Loading the complete paper and both PDF editions…</p></div></div>`;
     try {
       const [markdownResponse, dark, light] = await Promise.all([
         fetch('data/whitepaper.md', { signal: controller.signal }),
@@ -112,7 +112,7 @@
         </header>
         <div class="wp-layout">
           <aside class="wp-toc"><details open><summary>Contents <span>${document.headings.length} sections</span></summary><nav aria-label="White-paper contents">${contents(document.headings, esc)}</nav></details><div class="wp-toc-note">Research as of November 2026<br>Infiniti Signals</div></aside>
-          <div class="wp-document"><div class="wp-reading-label">White Paper on Canton <span>Full text</span></div><div class="wp-article">${document.html}</div>
+          <div class="wp-document"><div class="wp-reading-label">Canton Deep Dive <span>Full text</span></div><div class="wp-article">${document.html}</div>
             <footer class="wp-footer"><div class="wp-footer-brand notranslate" translate="no">Infiniti Signals</div><p>This brief is prepared by Infiniti Signals for the Canton Community Dashboard. It synthesizes publicly available data and reporting as of November 2026 and should not be construed as financial, investment, or legal advice. Figures cited from third-party and self-reported sources may be revised; see Sources for provenance.</p><button type="button" class="action-btn" id="wpTop">Back to top ↑</button></footer>
           </div>
         </div>
@@ -136,7 +136,7 @@
       view.querySelector('#wpTop').onclick = () => window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     } catch (error) {
       if (error.name === 'AbortError' || current !== renderId) return;
-      view.innerHTML = `<div class="wp-error"><div class="eyebrow">Provenance</div><h1>White Paper on Canton</h1><p>The document could not be loaded. ${esc(error.message)}</p><button type="button" class="action-btn" id="wpRetry">Try again</button></div>`;
+      view.innerHTML = `<div class="wp-error"><div class="eyebrow">Provenance</div><h1>Canton Deep Dive</h1><p>The document could not be loaded. ${esc(error.message)}</p><button type="button" class="action-btn" id="wpRetry">Try again</button></div>`;
       view.querySelector('#wpRetry').onclick = () => render({ view, esc });
     }
   }
