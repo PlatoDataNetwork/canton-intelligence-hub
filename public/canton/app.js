@@ -101,6 +101,7 @@ function projGh(id) {
 /* ---------- navigation ---------- */
 const ROUTES = [
   ['Overview', [['', 'Overview'], ['registry', 'Project registry'], ['github', 'GitHub intelligence']]],
+  ['Canton Universe', [['universe', '3D Universe']]],
   ['Research signals', [['feed', 'Canton Signal Feed'], ['research', 'Research'], ['graph', 'Intelligence graph'], ['adoption', 'Institutional adoption'], ['divergence', 'Divergence monitor'], ['community', 'Community']]],
   ['Provenance', [['coverage', 'Sources & coverage'], ['whitepaper', 'Canton Deep Dive'], ['method', 'Methodology']]],
 ];
@@ -545,10 +546,11 @@ function route() {
   const [path, qs] = location.hash.replace(/^#\/?/, '').split('?'), q = new URLSearchParams(qs || ''), seg0 = path.split('/')[0];
   if (window.CantonFeed) window.CantonFeed.destroy();
   if (window.CantonWhitePaper) window.CantonWhitePaper.destroy();
+  if (window.CantonUniverse) window.CantonUniverse.destroy();
   drawNav({ project: 'registry', repo: 'github' }[seg0] || seg0);
   tip.style.display = 'none';
   ({ '': overview, registry: () => registry(q), project: () => project(decodeURIComponent(path.slice(8)), q), github, repo: () => repo(decodeURIComponent(path.slice(5))),
-     feed, research: () => research(path.split('/')[1]), graph: () => graph(q), adoption, divergence, community, coverage, whitepaper, method }[seg0] || overview)();
+     feed, research: () => research(path.split('/')[1]), graph: () => graph(q), adoption, divergence, community, coverage, whitepaper, method, universe: () => window.CantonUniverse ? window.CantonUniverse.render({ view, esc }) : (view.innerHTML = '<h1>Canton Universe</h1><p class="lede">Refresh to load.</p>') }[seg0] || overview)();
   if (window.__ciKeepScroll) window.__ciKeepScroll = false; else window.scrollTo(0, 0);
   try { if (parent !== window) parent.postMessage({ type: 'ci:route', path: location.hash.replace(/^#\/?/, '') }, location.origin); } catch (e) {}
 }
