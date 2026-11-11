@@ -13,7 +13,7 @@
 - [x] Keep the ask-anything composer visible while research is streaming.
 - [x] Prevent research completion from reloading or redirecting away from the active run.
 - [x] Remove the orb beside the Canton Intelligence wordmark.
-- [x] Set the dashboard secondary color to the Infiniti orange (#FF6A00).
+- [x] Set the dashboard secondary color to the lime base color (#e6ff6a); GitHub-intelligence charts use the same lime.
 - [x] Keep the left sidebar dark when the dashboard uses light mode.
 - [x] Brand the social thumbnail as Infiniti Signals with the orange orb and Canton Network messaging.
 - [x] Audit all 383 unique registry company website URLs for reachability and Interactive Live View embedding restrictions.
