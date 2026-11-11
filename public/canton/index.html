@@ -504,6 +504,7 @@ var L={en:'English',fr:'Français',de:'Deutsch',es:'Español',it:'Italiano',pt:'
 function applyLang(c){var sel=document.querySelector('.gtranslate_wrapper select');if(sel){var op=[].find.call(sel.options,function(o){return o.value===c||o.value.split('|')[1]===c});if(op)sel.value=op.value;sel.dispatchEvent(new Event('change'))}else if(window.doGTranslate)doGTranslate('en|'+c)}
 window.addEventListener('message',function(e){if(e.origin!==location.origin||!e.data||e.data.type!=='ci:cmd')return;var c=e.data.cmd;
 if(c==='sidebar')toggleSidebar();
+else if(c==='close-drawer')mob(false);
 else if(c==='theme'){var n=e.data.theme==='light'?'light':'dark';if(n!==r.getAttribute('data-theme'))applyTheme(n)}
 else if(c==='lang'&&L[e.data.code])applyLang(e.data.code)});})();
 window.gtranslateSettings={default_language:"en",languages:["en","fr","de","es","it","pt","ru","zh-CN","ja","ko","ar","hi","ur","tr","nl","pl","sv","da","no","fi","el","cs","ro","hu","uk","iw","fa","bn","id","ms","th","vi","tl","zh-TW","sw"],wrapper_selector:".gtranslate_wrapper"};

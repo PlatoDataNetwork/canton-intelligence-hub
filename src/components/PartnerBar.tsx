@@ -151,7 +151,10 @@ export function PartnerBar() {
   };
 
   return (
-    <div className="partner-bar notranslate" translate="no">
+    <div
+      className={`partner-bar notranslate${sideHidden ? " sb-collapsed" : ""}`}
+      translate="no"
+    >
       <style>{CSS}</style>
       <div className="pb-in">
         <a
@@ -170,6 +173,7 @@ export function PartnerBar() {
         <button
           className="pb-btn"
           type="button"
+          data-ci="sidebar"
           aria-label="Show or hide the menu"
           onClick={toggleSidebar}
         >
@@ -181,6 +185,7 @@ export function PartnerBar() {
             <button
               className="pb-btn"
               type="button"
+              data-ci="lang"
               aria-label="Choose language"
               aria-expanded={langOpen}
               onClick={() => setLangOpen((open) => !open)}
@@ -200,6 +205,7 @@ export function PartnerBar() {
           <button
             className="pb-btn"
             type="button"
+            data-ci="theme"
             aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
             onClick={toggleTheme}
           >
