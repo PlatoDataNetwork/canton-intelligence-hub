@@ -1,3 +1,4 @@
+import { PartnerBar } from "../components/PartnerBar";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
@@ -112,6 +113,7 @@ function RootShell({ children }: { children: ReactNode }) {
         <HeadContent />
       </head>
       <body>
+        <PartnerBar />
         {children}
         <Scripts />
       </body>
