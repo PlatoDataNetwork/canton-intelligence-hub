@@ -31,7 +31,7 @@ const cantonDevEntry = (): Plugin => ({
       if (url !== "/api/public/research" || req?.method !== "POST" || !req || !res) return next();
       try {
         const module = await server.ssrLoadModule("/src/routes/api/public/research.ts");
-        const route = module.Route as unknown as {
+        const route = module["Route"] as unknown as {
           options: { server: { handlers: { POST: (args: { request: Request }) => Promise<Response> } } };
         };
         const headers = new Headers();
