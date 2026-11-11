@@ -25,7 +25,7 @@ const cantonDevEntry = (): Plugin => ({
   configureServer(server) {
     server.middlewares.use((req, res, next) => {
       const url = (req.url || "").split("?")[0].replace(/\/+$/, "") || "/";
-      if (!CANTON_PATHS.has(url)) return next();
+      if (!CANTON_PATHS.has(url) || !res) return next();
       res.setHeader("Content-Type", "text/html; charset=utf-8");
       res.end(readFileSync(cantonEntry));
     });
@@ -33,7 +33,7 @@ const cantonDevEntry = (): Plugin => ({
   configurePreviewServer(server) {
     server.middlewares.use((req, res, next) => {
       const url = (req.url || "").split("?")[0].replace(/\/+$/, "") || "/";
-      if (!CANTON_PATHS.has(url)) return next();
+      if (!CANTON_PATHS.has(url) || !res) return next();
       res.setHeader("Content-Type", "text/html; charset=utf-8");
       res.end(readFileSync(cantonEntry));
     });

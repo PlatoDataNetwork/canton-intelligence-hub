@@ -55,7 +55,7 @@ function normalise(raw: unknown, kind: "web" | "news"): ResearchSource | null {
   if (!/^https?:\/\//i.test(url)) return null;
   const title = typeof r.title === "string" && r.title.trim() ? r.title.trim() : hostOf(url);
   const age = typeof r.page_age === "string" && r.page_age.trim() ? r.page_age.trim() : "";
-  const favicon = typeof r.favicon_url === "string" && r.favicon_url.trim() ? r.favicon_url.trim() : "";
+  const favicon = typeof r["favicon_url"] === "string" && r["favicon_url"].trim() ? r["favicon_url"].trim() : "";
   return {
     kind,
     url,
