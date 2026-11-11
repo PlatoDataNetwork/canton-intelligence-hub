@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as ApiPublicResearchRouteImport } from './routes/api/public/research'
 import { Route as ApiPublicResearchSearchRouteImport } from './routes/api/public/research-search'
 import { Route as ApiPublicResearchSuggestRouteImport } from './routes/api/public/research-suggest'
+import { Route as ApiPublicAiProxySplatRouteImport } from './routes/api/public/ai-proxy.$'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -35,18 +36,25 @@ const ApiPublicResearchSuggestRoute =
     path: '/api/public/research-suggest',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiPublicAiProxySplatRoute = ApiPublicAiProxySplatRouteImport.update({
+  id: '/api/public/ai-proxy/$',
+  path: '/api/public/ai-proxy/$',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/api/public/research': typeof ApiPublicResearchRoute
   '/api/public/research-search': typeof ApiPublicResearchSearchRoute
   '/api/public/research-suggest': typeof ApiPublicResearchSuggestRoute
+  '/api/public/ai-proxy/$': typeof ApiPublicAiProxySplatRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/api/public/research': typeof ApiPublicResearchRoute
   '/api/public/research-search': typeof ApiPublicResearchSearchRoute
   '/api/public/research-suggest': typeof ApiPublicResearchSuggestRoute
+  '/api/public/ai-proxy/$': typeof ApiPublicAiProxySplatRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -54,6 +62,7 @@ export interface FileRoutesById {
   '/api/public/research': typeof ApiPublicResearchRoute
   '/api/public/research-search': typeof ApiPublicResearchSearchRoute
   '/api/public/research-suggest': typeof ApiPublicResearchSuggestRoute
+  '/api/public/ai-proxy/$': typeof ApiPublicAiProxySplatRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -62,18 +71,21 @@ export interface FileRouteTypes {
     | '/api/public/research'
     | '/api/public/research-search'
     | '/api/public/research-suggest'
+    | '/api/public/ai-proxy/$'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/api/public/research'
     | '/api/public/research-search'
     | '/api/public/research-suggest'
+    | '/api/public/ai-proxy/$'
   id:
     | '__root__'
     | '/'
     | '/api/public/research'
     | '/api/public/research-search'
     | '/api/public/research-suggest'
+    | '/api/public/ai-proxy/$'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -81,6 +93,7 @@ export interface RootRouteChildren {
   ApiPublicResearchRoute: typeof ApiPublicResearchRoute
   ApiPublicResearchSearchRoute: typeof ApiPublicResearchSearchRoute
   ApiPublicResearchSuggestRoute: typeof ApiPublicResearchSuggestRoute
+  ApiPublicAiProxySplatRoute: typeof ApiPublicAiProxySplatRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -113,6 +126,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicResearchSuggestRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/ai-proxy/$': {
+      id: '/api/public/ai-proxy/$'
+      path: '/api/public/ai-proxy/$'
+      fullPath: '/api/public/ai-proxy/$'
+      preLoaderRoute: typeof ApiPublicAiProxySplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -121,6 +141,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicResearchRoute: ApiPublicResearchRoute,
   ApiPublicResearchSearchRoute: ApiPublicResearchSearchRoute,
   ApiPublicResearchSuggestRoute: ApiPublicResearchSuggestRoute,
+  ApiPublicAiProxySplatRoute: ApiPublicAiProxySplatRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
