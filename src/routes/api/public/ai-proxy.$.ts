@@ -1,5 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { createFileRoute } from "@tanstack/react-start/server";
+import { createFileRoute } from "@tanstack/react-router";
 
 /* AI proxy for externally hosted copies (e.g. Vercel).
    Callers must send `Authorization: Bearer <AI_PROXY_SECRET>`.
