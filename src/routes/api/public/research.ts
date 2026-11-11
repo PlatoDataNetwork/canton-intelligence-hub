@@ -1,0 +1,153 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { z } from "zod";
+
+/* Streaming research endpoint for the Canton Intelligence analyst workspace.
+   Runs a You.com web search, then streams a cited answer from the Lovable AI
+   Gateway as NDJSON: one `sources` event, then `delta` events, then `done`.
+   Public by prefix, so the caller is verified here: same-origin only. */
+
+const bodySchema = z.object({
+  projectId: z.string().min(1).max(120),
+  tab: z.string().min(1).max(40),
+  question: z.string().min(1).max(500),
+  project: z
+    .object({
+      name: z.string().min(1).max(200),
+      ticker: z.string().max(40).default(""),
+      website: z.string().max(300).default(""),
+      sector: z.string().max(200).default(""),
+    })
+    .default({ name: "" }),
+});
+
+function sameOrigin(request: Request) {
+  const host = new URL(request.url).host;
+  const from = request.headers.get("origin") || request.headers.get("referer") || "";
+  if (!from) return false;
+  try {
+    return new URL(from).host === host;
+  } catch {
+    return false;
+  }
+}
+
+function jsonError(message: string, status: number) {
+  return Response.json({ error: message }, { status });
+}
+
+function friendlyModelError(error: unknown) {
+  const status = (error as { statusCode?: number })?.statusCode;
+  const raw = error instanceof Error ? error.message : String(error);
+  if (status === 429) return "The research service is rate-limiting requests. Wait a moment and try again.";
+  if (status === 402) return "AI credits are unavailable for this workspace, so the answer could not be written.";
+  if (status === 403) return "This workspace is not allowed to run the research model.";
+  if (status === 401) return "The research model is not configured for this workspace.";
+  console.error(`Research model failed [${status ?? "?"}]: ${raw.slice(0, 400)}`);
+  return "The research model could not finish this answer. Try again in a moment.";
+}
+
+function sourceBlock(sources: { title: string; host: string; age: string; url: string; description: string }[]) {
+  return sources
+    .map((s, i) => `[${i + 1}] ${s.title} — ${s.host}${s.age ? ` (${s.age})` : ""}\n${s.url}\n${s.description}`)
+    .join("\n\n");
+}
+
+export const Route = createFileRoute("/api/public/research")({
+  server: {
+    handlers: {
+      POST: async ({ request }) => {
+        if (!sameOrigin(request)) return jsonError("This endpoint only serves requests from the site itself.", 403);
+
+        const parsed = bodySchema.safeParse(await request.json().catch(() => null));
+        if (!parsed.success) return jsonError("The research request was incomplete.", 400);
+
+        const { tab: tabKey, question, project } = parsed.data;
+        const { RESEARCH_TABS } = await import("@/research/tabs");
+        const tab = RESEARCH_TABS[tabKey];
+        if (!tab) return jsonError("Unknown research tab.", 400);
+
+        const { searchYou, SearchUnavailableError } = await import("@/research/youcom.server");
+        let sources;
+        try {
+          sources = await searchYou(question, { count: 10, freshness: "month", maxPerSite: 2 });
+        } catch (error) {
+          if (error instanceof SearchUnavailableError) return jsonError(error.message, 503);
+          console.error(`Research search failed: ${error instanceof Error ? error.message : error}`);
+          return jsonError("Web search could not be reached. Try again in a moment.", 502);
+        }
+
+        const encoder = new TextEncoder();
+        const line = (value: unknown) => encoder.encode(`${JSON.stringify(value)}\n`);
+
+        const stream = new ReadableStream<Uint8Array>({
+          async start(controller) {
+            controller.enqueue(line({ type: "sources", sources }));
+            if (!tab.needsAnswer) {
+              controller.enqueue(line({ type: "done" }));
+              controller.close();
+              return;
+            }
+            if (!sources.length) {
+              controller.enqueue(
+                line({ type: "error", message: "No web results came back for this question. Try rewording it." }),
+              );
+              controller.close();
+              return;
+            }
+
+            const apiKey = process.env["LOVABLE_API_KEY"];
+            if (!apiKey) {
+              controller.enqueue(line({ type: "error", message: "The research model is not configured." }));
+              controller.close();
+              return;
+            }
+
+            try {
+              const { createResponsesCall, LOVABLE_AI_GATEWAY, RESEARCH_MODEL } = await import(
+                "@/research/responses"
+              );
+              const { result } = createResponsesCall(
+                request,
+                { baseURL: LOVABLE_AI_GATEWAY, apiKey, model: RESEARCH_MODEL },
+                [
+                  {
+                    role: "user",
+                    content:
+                      `Organisation: ${project.name}` +
+                      (project.ticker ? ` (${project.ticker})` : "") +
+                      (project.website ? ` — ${project.website}` : "") +
+                      (project.sector ? ` — ${project.sector}` : "") +
+                      `\n\nQuestion: ${question}\n\nSources:\n${sourceBlock(sources)}\n\n` +
+                      `Answer using only these sources. Cite every claim with its bracketed number, for example [1] or [2][3]. ` +
+                      `If the sources do not answer the question, say "not found in sources" and name what is missing.`,
+                  },
+                ],
+                tab.systemPrompt,
+              );
+
+              for await (const text of result.textStream) {
+                if (text) controller.enqueue(line({ type: "delta", text }));
+              }
+              controller.enqueue(line({ type: "done" }));
+            } catch (error) {
+              controller.enqueue(line({ type: "error", message: friendlyModelError(error) }));
+            }
+            controller.close();
+          },
+        });
+
+        const { withLovableAiGatewayRunIdHeader } = await import("@/research/responses");
+        const { createLovableAiGatewayRunIdFetch, getLovableAiGatewayRunId } = await import("@/research/run-id");
+        // The run id is captured by the wrapper created inside createResponsesCall;
+        // re-create the same wrapper here only to attach the header when present.
+        const gateway = createLovableAiGatewayRunIdFetch(getLovableAiGatewayRunId(request));
+        return withLovableAiGatewayRunIdHeader(
+          new Response(stream, {
+            headers: { "Content-Type": "application/x-ndjson", "Cache-Control": "no-cache, no-transform" },
+          }),
+          gateway,
+        );
+      },
+    },
+  },
+});
