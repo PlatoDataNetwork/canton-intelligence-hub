@@ -78,10 +78,12 @@
     if (hours < 1) return 'Just now'; if (hours < 24) return `${hours}h ago`;
     const days = Math.floor(hours / 24); return days < 31 ? `${days}d ago` : formatDate(item);
   }
-  function projectChips(item, limit = 3) {
+  function projectChips(item, limit = 3, linked = true) {
     const ids = (item.projectIds || []).filter(id => C.P[id]);
     if (!ids.length) return '<span class="feed-network-chip">Canton Network</span>';
-    return ids.slice(0, limit).map(id => `<a href="#/project/${encodeURIComponent(id)}" class="feed-project-chip">${esc(C.P[id].name)}</a>`).join('') + (ids.length > limit ? `<span class="feed-more-projects">+${ids.length - limit}</span>` : '');
+    return ids.slice(0, limit).map(id => linked
+      ? `<a href="#/project/${encodeURIComponent(id)}" class="feed-project-chip">${esc(C.P[id].name)}</a>`
+      : `<span class="feed-project-chip">${esc(C.P[id].name)}</span>`).join('') + (ids.length > limit ? `<span class="feed-more-projects">+${ids.length - limit}</span>` : '');
   }
   function detail(item) {
     if (!item) return '<div class="feed-detail-empty"><span class="feed-empty-mark">◎</span><h2>Select a signal</h2><p>Choose a headline to read its source snippet, registry matches and provenance.</p></div>';
