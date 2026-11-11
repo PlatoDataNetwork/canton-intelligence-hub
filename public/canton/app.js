@@ -106,9 +106,9 @@ const ROUTES = [
   ['Provenance', [['coverage', 'Sources & coverage'], ['whitepaper', 'Canton Deep Dive'], ['method', 'Methodology']]],
 ];
 function drawNav(cur) {
-  const counts = { registry: R.projects.length, github: G.repos.length, graph: R.relationships.length, coverage: R.coverage.sources.length };
   nav.innerHTML = `<div class="brand"><b class="notranslate" translate="no">Canton Intelligence</b></div>` +
-    ROUTES.map(([h, items]) => `<h6>${h}</h6>` + items.map(([k, l]) => `<a href="#/${k}" class="${cur === k ? 'on' : ''}">${l}${counts[k] != null ? `<span>${num(counts[k])}</span>` : ''}</a>`).join('')).join('') +
+    `<form class="side-search" role="search" onsubmit="event.preventDefault();var v=this.q.value.trim();location.hash='#/search?q='+encodeURIComponent(v)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input name="q" type="search" placeholder="Search…" aria-label="Search" value="${esc(cur === 'search' ? new URLSearchParams(location.hash.split('?')[1] || '').get('q') || '' : '')}"></form>` +
+    ROUTES.map(([h, items]) => `<h6>${h}</h6>` + items.map(([k, l]) => `<a href="#/${k}" class="${cur === k ? 'on' : ''}">${l}</a>`).join('')).join('') +
     `<div class="stamp">Registry snapshot ${esc(R.generated)}<br>GitHub snapshot ${esc(G.generated)}<br>${G.authenticated ? 'GitHub API: authenticated' : 'GitHub API: unauthenticated (60 calls/h)'}</div>`;
 }
 
@@ -121,6 +121,9 @@ function overview() {
   const socialLinks = R.projects.flatMap(p => p.links).filter(l => socialTypes.has(l.type));
   const socialProjects = R.projects.filter(p => p.links.some(l => socialTypes.has(l.type))).length;
   const socialPlatforms = new Set(socialLinks.map(l => l.type)).size;
+  const ghOwner = u => (u.match(/github\.com\/([^/?#]+)/i) || [])[1]?.toLowerCase();
+  const ghSet = new Set(Object.keys(G.orgs).map(o => o.toLowerCase())); R.projects.forEach(p => p.links.forEach(l => { const o = l.type === 'github' && ghOwner(l.url); if (o) ghSet.add(o); }));
+  const ghAccounts = ghSet.size, ghProjects = R.projects.filter(p => p.links.some(l => l.type === 'github') || repoBy[p.id]).length;
   const top = an.filter(r => r.momentum.score != null && (r.seed || r.canton_reference)).sort((a, b) => b.momentum.score - a.momentum.score).slice(0, 8);
   const f = R.community.forum.stats;
   const caps = [
@@ -139,15 +142,17 @@ function overview() {
   view.innerHTML = `
   <h1 class="notranslate" translate="no">Canton Intelligence</h1>
   <p class="lede">A sourced registry of the Canton Network ecosystem. Every figure below is extracted from a public source on ${esc(R.generated)}; where a source could not be read, the gap is shown instead of a number.</p>
-  <div class="card"><div class="kpis">
-    <div class="kpi"><b>${num(c.canonical_projects)}</b><span>Projects in registry</span><small>${num(c.listed_by_both)} listed by both directories</small></div>
-    <div class="kpi"><b>${num(c.official_extracted)}</b><span>Official listings</span><small>canton.network/ecosystem</small></div>
-    <div class="kpi"><b>${num(c.wiki_extracted)}</b><span>Independent listings</span><small>canton.wiki/projects</small></div>
-    <div class="kpi"><b>${num(G.repos.length)}</b><span>Repositories tracked</span><small>${num(an.length)} analysed · ${num(Object.keys(G.orgs).length)} organisations</small></div>
-    <div class="kpi"><b>${num(c90)}</b><span>Human commits, 90 days</span><small>seed orgs + Canton-referencing repos; bots excluded</small></div>
-    <div class="kpi"><b>${num(R.news.length)}</b><span>News items indexed</span><small>canton.network news, press, blog</small></div>
-    <a class="kpi kpi-link" href="#/github" aria-label="Open GitHub Stats"><b>${num(Object.keys(G.orgs).length)}</b><span>GitHub Stats</span><small>organisations tracked · open intelligence →</small></a>
+  <div class="card"><div class="kpis kpis-overview">
+    <a class="kpi kpi-link" href="#/registry"><b>${num(R.projects.length)}</b><span>Projects in registry</span></a>
+    <a class="kpi kpi-link" href="#/registry"><b>${num(R.projects.filter(p => p.sources.some(s => s.kind === 'official directory')).length)}</b><span>Official listings</span></a>
+    <a class="kpi kpi-link" href="#/registry"><b>${num(R.projects.filter(p => p.sources.some(s => s.kind === 'independent directory')).length)}</b><span>Independent listings</span></a>
+    <a class="kpi kpi-link" href="#/github"><b>${num(G.repos.length)}</b><span>Repositories tracked</span></a>
+    <div class="kpi"><b>${num(c90)}</b><span>Human commits, 90 days</span></div>
+    <a class="kpi kpi-link" href="#/feed"><b>${num(R.news.length)}</b><span>News items indexed</span><small>canton.network news, press, blog</small></a>
+    <a class="kpi kpi-link" href="#/github" aria-label="Open GitHub Stats"><b>${num(ghAccounts)}</b><span>GitHub Stats</span><small>accounts across ${num(ghProjects)} projects · open →</small></a>
     <a class="kpi kpi-link" href="#/community" aria-label="Open Social Stats"><b>${num(socialLinks.length)}</b><span>Social Stats</span><small>${num(socialProjects)} projects · ${num(socialPlatforms)} platforms · explore →</small></a>
+    <a class="kpi kpi-link" href="#/graph"><b>${num(R.relationships.length)}</b><span>Relationships mapped</span><small>evidence-cited links · open graph →</small></a>
+    <a class="kpi kpi-link" href="#/research"><b>${num(RESEARCH_DOCS.length)}</b><span>Research articles</span><small>Infiniti Research · read →</small></a>
   </div></div>
   <div class="grid g2">
     <div class="card"><h2>Projects by network utility</h2><p class="sub">Tags assigned by the official directory. A project can carry several.</p>${bars(Object.entries(util).sort((a, b) => b[1] - a[1]).map(([label, v]) => ({ label, v, href: '#/registry?util=' + encodeURIComponent(label) })), { unit: 'projects' })}</div>
@@ -521,13 +526,14 @@ function feed() {
   if (window.CantonFeed) window.CantonFeed.render({ view, R, P, esc });
   else view.innerHTML = '<h1>Canton Signal Feed</h1><p class="lede">The feed module could not be loaded. Refresh the page to try again.</p>';
 }
-function research(sub) {
-  const docs = [
-    { id: 'canton-vs-chainlink-dvp', href: '#/research/canton-vs-chainlink-dvp', kind: 'Research article', date: 'November 11, 2026', author: 'Infiniti Research', title: 'Canton vs. Chainlink: Messaging-Based vs. Synchronized DvP', desc: 'How Canton and Chainlink approach cross-chain delivery versus payment, atomic settlement, privacy and institutional deployment.', file: 'research/canton-vs-chainlink-dvp.article.html' },
-    { id: 'network-of-networks', href: '#/research/network-of-networks', kind: 'Research article', date: 'November 11, 2026', author: 'Infiniti Research', title: "Canton's Network of Networks: Not Another Generic DLT", desc: 'How Canton connects independent, privacy-preserving ledgers through shared coordination, and the trade-offs for institutional workflows.', file: 'research/network-of-networks.article.html' },
-    { id: 'canton-vs-r3-corda', href: '#/research/canton-vs-r3-corda', kind: 'Research article', date: 'November 11, 2026', author: 'Infiniti Research', title: 'Canton vs. R3 Corda: Which Network Fits Global Banking?', desc: 'How Canton and R3 Corda compare for global banks: synchronized settlement, shared liquidity, privacy and consortium deployment.', file: 'research/canton-vs-r3-corda.article.html' },
-    { id: 'tokenization-platforms-2026', href: '#/research/tokenization-platforms-2026', kind: 'Research article', date: 'November 11, 2026', author: 'Infiniti Research', title: 'The Top 5 Institutional Tokenization Platforms for Regulated Securities in 2026', desc: 'A comparison of the leading platforms institutions use to issue and settle tokenized regulated securities.', file: 'research/tokenization-platforms-2026.article.html' },
+const RESEARCH_DOCS = [
+  { id: 'canton-vs-chainlink-dvp', href: '#/research/canton-vs-chainlink-dvp', kind: 'Research article', date: 'November 11, 2026', author: 'Infiniti Research', title: 'Canton vs. Chainlink: Messaging-Based vs. Synchronized DvP', desc: 'How Canton and Chainlink approach cross-chain delivery versus payment, atomic settlement, privacy and institutional deployment.', file: 'research/canton-vs-chainlink-dvp.article.html' },
+  { id: 'network-of-networks', href: '#/research/network-of-networks', kind: 'Research article', date: 'November 11, 2026', author: 'Infiniti Research', title: "Canton's Network of Networks: Not Another Generic DLT", desc: 'How Canton connects independent, privacy-preserving ledgers through shared coordination, and the trade-offs for institutional workflows.', file: 'research/network-of-networks.article.html' },
+  { id: 'canton-vs-r3-corda', href: '#/research/canton-vs-r3-corda', kind: 'Research article', date: 'November 11, 2026', author: 'Infiniti Research', title: 'Canton vs. R3 Corda: Which Network Fits Global Banking?', desc: 'How Canton and R3 Corda compare for global banks: synchronized settlement, shared liquidity, privacy and consortium deployment.', file: 'research/canton-vs-r3-corda.article.html' },
+  { id: 'tokenization-platforms-2026', href: '#/research/tokenization-platforms-2026', kind: 'Research article', date: 'November 11, 2026', author: 'Infiniti Research', title: 'The Top 5 Institutional Tokenization Platforms for Regulated Securities in 2026', desc: 'A comparison of the leading platforms institutions use to issue and settle tokenized regulated securities.', file: 'research/tokenization-platforms-2026.article.html' },
   ];
+function research(sub) {
+  const docs = RESEARCH_DOCS;
   const d = docs.find(x => x.id === sub && x.file);
   if (d) {
     view.innerHTML = `<div class="eyebrow"><a href="#/research">Research</a> / ${esc(d.kind)}</div><h1>${esc(d.title)}</h1>
@@ -539,6 +545,26 @@ function research(sub) {
   }
   view.innerHTML = `<div class="eyebrow">Research signals</div><h1>Research</h1><p class="lede">Published long-form research on the Canton Network and institutional tokenization.</p>
   <div class="rs-grid">${docs.map(x => `<a class="rs-card" href="${x.href}"><span class="rs-kind">${esc(x.kind)} · ${esc(x.date)}</span><h2>${esc(x.title)}</h2><p>${esc(x.desc)}</p><span class="rs-read">Read →</span></a>`).join('')}</div>`;
+}
+function search(q) {
+  const raw = (q.get('q') || '').trim(), t = raw.toLowerCase();
+  const hit = s => String(s || '').toLowerCase().includes(t);
+  const pages = ROUTES.flatMap(([g, items]) => items.map(([k, l]) => ({ k, l, g }))).filter(x => hit(x.l) || hit(x.g));
+  const projects = t ? R.projects.filter(p => hit(p.name) || hit(p.id) || p.descriptions.some(d => hit(d.text)) || p.utilities.some(hit) || p.roles.some(hit)).sort((a, b) => (hit(b.name) - hit(a.name)) || a.name.localeCompare(b.name)) : [];
+  const docs = t ? RESEARCH_DOCS.filter(d => hit(d.title) || hit(d.desc)) : [];
+  const repos = t ? G.repos.filter(r => hit(r.full_name) || hit(r.description)).sort((a, b) => (b.stars || 0) - (a.stars || 0)) : [];
+  const news = t ? R.news.filter(n => hit(n.title)) : [];
+  const total = pages.length * !!t + projects.length + docs.length + repos.length + news.length;
+  const sec = (title, n, body) => n ? `<div class="card"><div class="section-heading"><h2>${title}</h2><span class="pill">${num(n)}</span></div>${body}</div>` : '';
+  const desc = p => (p.descriptions[0]?.text || '').slice(0, 140);
+  view.innerHTML = `<div class="eyebrow">Search</div><h1>${raw ? `Results for “${esc(raw)}”` : 'Search'}</h1>
+  <form class="search-page" role="search" onsubmit="event.preventDefault();location.hash='#/search?q='+encodeURIComponent(this.q.value.trim())"><input name="q" type="search" value="${esc(raw)}" placeholder="Search projects, repositories, research, news and pages" autofocus><button class="action-btn primary">Search</button></form>
+  ${!t ? '<p class="lede">Type a company, repository, topic or page name.</p>' : !total ? `<p class="lede">Nothing matched “${esc(raw)}”. Try a shorter word.</p>` : `<p class="lede">${num(total)} results</p>`}
+  ${t ? sec('Pages', pages.length, `<div class="relation-list">${pages.map(x => `<a href="#/${x.k}"><span><b>${esc(x.l)}</b><small>${esc(x.g)}</small></span><span>→</span></a>`).join('')}</div>`) : ''}
+  ${sec('Projects', projects.length, `<div class="relation-list">${projects.slice(0, 50).map(p => `<a href="#/project/${esc(p.id)}"><span><b>${esc(p.name)}</b><small>${esc(desc(p))}</small></span><span>→</span></a>`).join('')}</div>${projects.length > 50 ? `<p class="src">Showing 50 of ${num(projects.length)}. <a href="#/registry">Open the registry</a> to filter further.</p>` : ''}`)}
+  ${sec('Research', docs.length, `<div class="relation-list">${docs.map(d => `<a href="${d.href}"><span><b>${esc(d.title)}</b><small>${esc(d.desc)}</small></span><span>→</span></a>`).join('')}</div>`)}
+  ${sec('Repositories', repos.length, `<div class="relation-list">${repos.slice(0, 30).map(r => `<a href="#/repo/${esc(r.full_name)}"><span><b>${esc(r.full_name)}</b><small>${esc((r.description || '').slice(0, 140))}</small></span><span>${num(r.stars || 0)} ★</span></a>`).join('')}</div>`)}
+  ${sec('News', news.length, `<div class="news-list">${news.slice(0, 20).map(a => `<a href="${esc(a.url)}" target="_blank" rel="noopener noreferrer"><time>${esc(a.published || 'Undated')}</time><span>${esc(a.title)}</span><small>${esc(String(a.kind || '').replace('_', ' '))} ↗</small></a>`).join('')}</div>`)}`;
 }
 function whitepaper() {
   if (window.CantonWhitePaper) window.CantonWhitePaper.render({ view, esc });
@@ -553,7 +579,7 @@ function route() {
   drawNav({ project: 'registry', repo: 'github' }[seg0] || seg0);
   tip.style.display = 'none';
   ({ '': overview, registry: () => registry(q), project: () => project(decodeURIComponent(path.slice(8)), q), github, repo: () => repo(decodeURIComponent(path.slice(5))),
-     feed, research: () => research(path.split('/')[1]), graph: () => graph(q), adoption, divergence, community, coverage, whitepaper, method, universe: () => window.CantonUniverse ? window.CantonUniverse.render({ view, esc }) : (view.innerHTML = '<h1>Canton Universe</h1><p class="lede">Refresh to load.</p>') }[seg0] || overview)();
+     search: () => search(q), feed, research: () => research(path.split('/')[1]), graph: () => graph(q), adoption, divergence, community, coverage, whitepaper, method, universe: () => window.CantonUniverse ? window.CantonUniverse.render({ view, esc }) : (view.innerHTML = '<h1>Canton Universe</h1><p class="lede">Refresh to load.</p>') }[seg0] || overview)();
   if (window.__ciKeepScroll) window.__ciKeepScroll = false; else window.scrollTo(0, 0);
   try { if (parent !== window) parent.postMessage({ type: 'ci:route', path: location.hash.replace(/^#\/?/, '') }, location.origin); } catch (e) {}
 }

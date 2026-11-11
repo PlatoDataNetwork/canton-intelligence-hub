@@ -47,6 +47,10 @@ const CSS = `
 .partner-bar a:focus-visible{outline:2px solid #e6ff6a}
 .partner-bar img{display:block;height:25px;width:auto}
 .pb-spacer{flex:1}
+.pb-search{display:flex;align-items:center;gap:8px;flex:0 1 340px;min-width:0;height:34px;padding:0 12px;border:1px solid #2e2e34;border-radius:8px;background:#111113;color:#7d7d86}
+.pb-search:focus-within{border-color:#e6ff6a}
+.pb-search svg{width:14px;height:14px;flex:none}
+.pb-search input{flex:1;min-width:0;background:none;border:0;outline:0;color:#f2f2f3;font:inherit;font-size:13px}
 .pb-btn{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;flex:none;border:1px solid #2e2e34;border-radius:8px;background:#111113;color:#b4b4ba;cursor:pointer;padding:0}
 .pb-btn:hover{border-color:#e6ff6a;color:#f2f2f3}
 .pb-btn:focus-visible{outline:2px solid #e6ff6a;outline-offset:2px}
@@ -64,6 +68,8 @@ const CSS = `
   .partner-bar img{height:20px}
   .pb-btn{width:30px;height:30px}
   .pb-lang-menu{top:38px}
+  .pb-search{height:30px;padding:0 9px;flex-basis:auto}
+  .partner-bar img{max-width:110px}
 }
 @media print{.partner-bar{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 `;
@@ -180,6 +186,21 @@ export function PartnerBar() {
           />
         </a>
         <span className="pb-spacer" />
+        <form
+          className="pb-search"
+          role="search"
+          onSubmit={(e) => {
+            e.preventDefault();
+            const q = new FormData(e.currentTarget).get("q");
+            sendCiCommand({ type: "ci:cmd", cmd: "search", q: String(q ?? "").trim() });
+          }}
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden="true">
+            <circle cx="11" cy="11" r="7" />
+            <path d="m20 20-3.5-3.5" />
+          </svg>
+          <input name="q" type="search" placeholder="Search" aria-label="Search the dashboard" />
+        </form>
         <div className="pb-group">
           <div className="pb-lang" ref={langRef}>
             <button
