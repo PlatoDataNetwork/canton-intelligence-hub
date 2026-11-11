@@ -241,7 +241,7 @@
   }
 
   function runView(C, run, tabKey) {
-    const s = store(C.id), slot = slotOf(run, tabKey);
+    const slot = slotOf(run, tabKey);
     return `<div class="an-run">
       <div class="an-head">
         <div class="an-q"><span class="an-eyebrow">Research #${esc(run.id)}</span><h2>${esc(run.question)}</h2></div>
@@ -258,11 +258,10 @@
           <div id="anAnswerMount">${answerPane(run, tabKey, slot)}</div>
           ${reportFooter(C, run, tabKey, slot)}
           ${slot.status === "done" && slot.answer ? followUps(C, run) : ""}
-          ${slot.status === "done" ? askComposer(C, "run") : ""}
+          ${askComposer(C, "run")}
         </div>
         <aside class="an-col an-col-src" aria-label="Research sources"><h3 class="an-col-h">Sources <span>${num(slot.sources.length)}</span></h3><div id="anSourceRail">${sourcesRail(slot)}</div></aside>
       </div>
-      ${historyPanel(C, s, run.id)}
     </div>`;
   }
 
@@ -445,7 +444,9 @@
     C.state.analystTab = run.tab;
     C.state.analystMode = "run";
     const hash = `#/project/${encodeURIComponent(C.id)}?tab=analyst&r=${run.id}`;
-    if (location.hash !== hash) location.hash = hash;
+    /* Update the deep link without a second hash-route render. The run view is
+       painted by runTab, and no navigation is needed when streaming finishes. */
+    if (location.hash !== hash) history.replaceState(null, "", hash);
     runTab(C, run, run.tab);
   }
 
