@@ -20,32 +20,25 @@ const cantonEntry = path.join(path.dirname(fileURLToPath(import.meta.url)), "pub
 const CANTON_PATHS = new Set(["/canton", "/canton/index.html"]);
 
 const serveCantonEntry = (server: {
-  middlewares: {
-    use: (
-      fn: (
-        req: { url?: string },
-        res: { setHeader: (k: string, v: string) => void; end: (b: Buffer) => void },
-        next: () => void,
-      ) => void,
-    ) => void;
-  };
+  middlewares: { use: (fn: (req: { url?: string }, res: { setHeader: (k: string, v: string) => void; end: (b: Buffer) => void }, next: () => void) => void) => void };
 }) => {
   server.middlewares.use((req, res, next) => {
     const url = (req.url || "").split("?")[0].replace(/\/+$/, "") || "/";
-    if (CANTON_PATHS.has(url)) {
-      res.setHeader("Content-Type", "text/html; charset=utf-8");
-      res.end(readFileSync(cantonEntry));
-      return;
-    }
-    next();
+    if (!CANTON_PATHS.has(url)) return next();
+    res.setHeader("Content-Type", "text/html; charset=utf-8");
+    res.end(readFileSync(cantonEntry));
   });
 };
 
 const cantonDevEntry = (): Plugin => ({
   name: "canton-dev-entry",
   enforce: "pre",
-  configureServer: serveCantonEntry,
-  configurePreviewServer: serveCantonEntry,
+  configureServer(server) {
+    serveCantonEntry(server);
+  },
+  configurePreviewServer(server) {
+    serveCantonEntry(server);
+  },
 });
 
 export default defineConfig({
