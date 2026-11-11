@@ -106,7 +106,7 @@ const ROUTES = [
 ];
 function drawNav(cur) {
   const counts = { registry: R.projects.length, github: G.repos.length, graph: R.relationships.length, coverage: R.coverage.sources.length };
-  nav.innerHTML = `<div class="brand"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#e6ff6a" opacity=".12"/><ellipse cx="50" cy="50" rx="44" ry="17" fill="#e6ff6a" opacity=".32" transform="rotate(0 50 50)"/><ellipse cx="50" cy="50" rx="44" ry="17" fill="#e6ff6a" opacity=".32" transform="rotate(30 50 50)"/><ellipse cx="50" cy="50" rx="44" ry="17" fill="#e6ff6a" opacity=".32" transform="rotate(60 50 50)"/><ellipse cx="50" cy="50" rx="44" ry="17" fill="#e6ff6a" opacity=".32" transform="rotate(90 50 50)"/><ellipse cx="50" cy="50" rx="44" ry="17" fill="#e6ff6a" opacity=".32" transform="rotate(120 50 50)"/><ellipse cx="50" cy="50" rx="44" ry="17" fill="#e6ff6a" opacity=".32" transform="rotate(150 50 50)"/></svg><b class="notranslate" translate="no">Canton Intelligence</b></div>` +
+  nav.innerHTML = `<div class="brand"><img class="brand-orb" src="orb.svg" alt="" aria-hidden="true"><b class="notranslate" translate="no">Canton Intelligence</b></div>` +
     ROUTES.map(([h, items]) => `<h6>${h}</h6>` + items.map(([k, l]) => `<a href="#/${k}" class="${cur === k ? 'on' : ''}">${l}${counts[k] != null ? `<span>${num(counts[k])}</span>` : ''}</a>`).join('')).join('') +
     `<div class="stamp">Registry snapshot ${esc(R.generated)}<br>GitHub snapshot ${esc(G.generated)}<br>${G.authenticated ? 'GitHub API: authenticated' : 'GitHub API: unauthenticated (60 calls/h)'}</div>`;
 }
