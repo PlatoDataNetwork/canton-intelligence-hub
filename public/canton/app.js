@@ -102,7 +102,7 @@ function projGh(id) {
 const ROUTES = [
   ['Overview', [['', 'Overview'], ['registry', 'Project registry'], ['github', 'GitHub intelligence']]],
   ['Research signals', [['feed', 'Canton Signal Feed'], ['graph', 'Intelligence graph'], ['adoption', 'Institutional adoption'], ['divergence', 'Divergence monitor'], ['community', 'Community']]],
-  ['Provenance', [['coverage', 'Sources & coverage'], ['whitepaper', 'White Paper on Canton'], ['method', 'Methodology']]],
+  ['Provenance', [['coverage', 'Sources & coverage'], ['whitepaper', 'Canton Deep Dive'], ['method', 'Methodology']]],
 ];
 function drawNav(cur) {
   const counts = { registry: R.projects.length, github: G.repos.length, graph: R.relationships.length, coverage: R.coverage.sources.length };
@@ -513,7 +513,7 @@ function feed() {
 }
 function whitepaper() {
   if (window.CantonWhitePaper) window.CantonWhitePaper.render({ view, esc });
-  else view.innerHTML = '<h1>White Paper on Canton</h1><p class="lede">The document reader could not be loaded. Refresh the page to try again.</p>';
+  else view.innerHTML = '<h1>Canton Deep Dive</h1><p class="lede">The document reader could not be loaded. Refresh the page to try again.</p>';
 }
 
 function route() {
