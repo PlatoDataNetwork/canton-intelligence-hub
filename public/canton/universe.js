@@ -1,0 +1,91 @@
+/* Canton Universe — 3D solar-system navigation of canton.network content */
+(function () {
+  let raf = 0, cleanup = [];
+  const ORBITS = [
+    { k: 'network', label: 'Canton Network', r: 150, color: '#e6ff6a' },
+    { k: 'usecase', label: 'Use cases', r: 225, color: '#7cf2c9' },
+    { k: 'resource', label: 'Resources', r: 300, color: '#8fb4ff' },
+    { k: 'press', label: 'Press releases', r: 390, color: '#ffc46b' },
+    { k: 'blog', label: 'Insights & blog', r: 500, color: '#c8a6ff' },
+    { k: 'news', label: 'In the news', r: 620, color: '#ff8fa3' },
+  ];
+  const OB = Object.fromEntries(ORBITS.map(o => [o.k, o]));
+  function destroy() { cancelAnimationFrame(raf); cleanup.forEach(f => f()); cleanup = []; }
+  async function render({ view, esc }) {
+    destroy();
+    view.innerHTML = `<div class="eyebrow">Canton Universe</div><h1>Canton Universe</h1>
+    <p class="lede">Every page, article and press release on canton.network, arranged as a solar system. Drag to rotate, scroll to zoom, click a planet to read it.</p>
+    <div class="uv-bar"><input class="uv-q" type="search" placeholder="Search titles and text…" aria-label="Search"><div class="uv-chips"></div><select class="uv-year" aria-label="Year"><option value="">All years</option></select></div>
+    <div class="uv-wrap"><div class="uv-stage"><canvas></canvas><div class="uv-hint">Drag · Scroll · Click</div><div class="uv-count"></div></div><aside class="uv-side"><p class="muted">Loading the universe…</p></aside></div>`;
+    let D;
+    try { D = await fetch('data/universe.json?v=1').then(r => r.json()); } catch (e) { view.querySelector('.uv-side').innerHTML = '<p>Could not load the content. Refresh to try again.</p>'; return; }
+    const items = D.items, cv = view.querySelector('canvas'), ctx = cv.getContext('2d'), side = view.querySelector('.uv-side');
+    const on = new Set(ORBITS.map(o => o.k)); let q = '', year = '', sel = null, hov = null;
+    const byOrbit = {}; items.forEach(it => (byOrbit[it.orbit] ||= []).push(it));
+    ORBITS.forEach(o => (byOrbit[o.k] || []).forEach((it, i, a) => { it.a0 = (i / a.length) * Math.PI * 2; it.rr = o.r + ((i * 37) % 3 - 1) * (a.length > 30 ? 14 : 0); it.y0 = ((i * 53) % 7 - 3) * 3; it.size = o.k === 'news' || o.k === 'blog' ? 4 : 7; it.speed = 9 / o.r; }));
+    view.querySelector('.uv-chips').innerHTML = ORBITS.map(o => `<button class="uv-chip on" data-k="${o.k}"><i style="background:${o.color}"></i>${o.label} <span>${(byOrbit[o.k] || []).length}</span></button>`).join('');
+    const yrs = [...new Set(items.map(i => (i.date || '').slice(0, 4)).filter(Boolean))].sort().reverse();
+    view.querySelector('.uv-year').innerHTML += yrs.map(y => `<option>${y}</option>`).join('');
+    const match = it => on.has(it.orbit) && (!year || (it.date || '').startsWith(year)) && (!q || (it.title + ' ' + it.desc + ' ' + it.text).toLowerCase().includes(q));
+    const upd = () => { view.querySelector('.uv-count').textContent = items.filter(match).length + ' of ' + items.length + ' shown'; if (!sel) list(); };
+    view.querySelectorAll('.uv-chip').forEach(b => b.onclick = () => { on.has(b.dataset.k) ? on.delete(b.dataset.k) : on.add(b.dataset.k); b.classList.toggle('on'); upd(); });
+    view.querySelector('.uv-q').oninput = e => { q = e.target.value.trim().toLowerCase(); upd(); };
+    view.querySelector('.uv-year').onchange = e => { year = e.target.value; upd(); };
+    function list() {
+      const m = items.filter(match);
+      side.innerHTML = `<h3>${m.length} items</h3><p class="muted small">Pulled from canton.network on ${esc(D.generated)}. Pick a planet or an item below.</p>` +
+        ORBITS.filter(o => on.has(o.k)).map(o => { const xs = m.filter(i => i.orbit === o.k); return xs.length ? `<h6 class="uv-h"><i style="background:${o.color}"></i>${o.label}</h6>` + xs.slice(0, 40).map(i => `<button class="uv-li" data-id="${i.id}">${esc(i.title)}${i.date ? `<small>${esc(i.date)}</small>` : ''}</button>`).join('') : ''; }).join('');
+      side.querySelectorAll('.uv-li').forEach(b => b.onclick = () => pick(items.find(i => i.id === b.dataset.id)));
+    }
+    function pick(it) {
+      sel = it; if (!it) return list(); const o = OB[it.orbit];
+      side.innerHTML = `<button class="uv-back">← All items</button><div class="uv-kind"><i style="background:${o.color}"></i>${o.label}${it.date ? ' · ' + esc(it.date) : ''}</div>
+      <h2>${esc(it.title)}</h2>${it.image ? `<img class="uv-hero" src="${esc(it.image)}" alt="" loading="lazy" onerror="this.remove()">` : ''}
+      ${it.desc ? `<p class="uv-desc">${esc(it.desc)}</p>` : ''}
+      <div class="uv-text">${it.text.split(/\n{2,}/).slice(0, 14).map(p => `<p>${esc(p)}</p>`).join('')}</div>
+      ${it.media && it.media.length ? `<h6 class="uv-h">Media</h6><div class="uv-media">${it.media.slice(0, 8).map(m => `<a href="${esc(m)}" target="_blank" rel="noopener noreferrer"><img src="${esc(m)}" alt="" loading="lazy" onerror="this.parentNode.remove()"></a>`).join('')}</div>` : ''}
+      ${it.links && it.links.length ? `<h6 class="uv-h">Documents & links</h6>${it.links.slice(0, 10).map(l => `<a class="uv-doc" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.label)}</a>`).join('')}` : ''}
+      <div class="uv-src">Source: <a href="${esc(it.url)}" target="_blank" rel="noopener noreferrer">${esc(it.url.replace('https://', ''))}</a><br>Content © Canton Network / its publishers, shown as an excerpt with attribution. Read the full original at the link above.</div>`;
+      side.querySelector('.uv-back').onclick = () => { sel = null; list(); };
+      side.scrollTop = 0;
+    }
+    upd();
+    // camera
+    let yaw = 0.4, pitch = 0.55, zoom = 1, t = 0, drag = null, moved = 0, W = 0, H = 0, dpr = 1;
+    const size = () => { const r = cv.parentNode.getBoundingClientRect(); dpr = Math.min(2, devicePixelRatio || 1); W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr; };
+    size(); const ro = new ResizeObserver(size); ro.observe(cv.parentNode); cleanup.push(() => ro.disconnect());
+    const proj = (x, y, z) => { const cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
+      const x1 = x * cy - z * sy, z1 = x * sy + z * cy, y1 = y * cp - z1 * sp, z2 = y * cp * 0 + y * sp + z1 * cp;
+      const f = 900 / (900 + z2), s = Math.min(W, H) / 1400 * zoom * f; return [W / 2 + x1 * s, H / 2 + y1 * s, f, z2]; };
+    cv.onpointerdown = e => { drag = [e.clientX, e.clientY]; moved = 0; cv.setPointerCapture(e.pointerId); };
+    cv.onpointermove = e => { const r = cv.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top;
+      if (drag) { const dx = e.clientX - drag[0], dy = e.clientY - drag[1]; moved += Math.abs(dx) + Math.abs(dy); yaw += dx * 0.006; pitch = Math.max(0.05, Math.min(1.45, pitch + dy * 0.004)); drag = [e.clientX, e.clientY]; }
+      hov = hit(mx, my); cv.style.cursor = hov ? 'pointer' : drag ? 'grabbing' : 'grab'; };
+    cv.onpointerup = e => { drag = null; if (moved < 6) { const r = cv.getBoundingClientRect(), h = hit(e.clientX - r.left, e.clientY - r.top); if (h) pick(h); } };
+    const wheel = e => { e.preventDefault(); const dy = e.deltaY * (e.deltaMode === 1 ? 16 : 1); zoom = Math.max(0.5, Math.min(4, zoom * Math.exp(-dy * 0.0015))); };
+    cv.addEventListener('wheel', wheel, { passive: false });
+    let pts = [];
+    const hit = (x, y) => { let b = null, bd = 14; pts.forEach(p => { const d = Math.hypot(p.x - x, p.y - y); if (d < Math.max(bd, p.s + 3) && match(p.it)) { bd = d; b = p.it; } }); return b; };
+    const light = () => document.documentElement.classList.contains('light') || document.body.classList.contains('light');
+    function frame() {
+      t += sel ? 0.002 : 0.006; if (!drag) yaw += 0.0006;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+      const L = light();
+      // stars
+      ctx.fillStyle = L ? 'rgba(0,0,0,.25)' : 'rgba(255,255,255,.5)';
+      for (let i = 0; i < 140; i++) ctx.fillRect((i * 997 % 1000) / 1000 * W, (i * 613 % 1000) / 1000 * H, 1, 1);
+      ORBITS.forEach(o => { if (!on.has(o.k)) return; ctx.beginPath(); for (let a = 0; a <= 64; a++) { const p = proj(Math.cos(a / 64 * 6.283) * o.r, 0, Math.sin(a / 64 * 6.283) * o.r); a ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]); } ctx.strokeStyle = o.color + '33'; ctx.lineWidth = 1; ctx.stroke();
+        const lp = proj(o.r, 0, 0); ctx.fillStyle = o.color + 'aa'; ctx.font = '11px Inter,sans-serif'; ctx.fillText(o.label, lp[0] + 6, lp[1] - 6); });
+      const sun = proj(0, 0, 0), g = ctx.createRadialGradient(sun[0], sun[1], 0, sun[0], sun[1], 70 * zoom);
+      g.addColorStop(0, '#e6ff6a'); g.addColorStop(.25, 'rgba(230,255,106,.5)'); g.addColorStop(1, 'rgba(230,255,106,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(sun[0], sun[1], 70 * zoom, 0, 7); ctx.fill();
+      ctx.fillStyle = '#0b0b0c'; ctx.font = '600 12px Inter,sans-serif'; ctx.textAlign = 'center'; ctx.fillText('CANTON', sun[0], sun[1] + 4); ctx.textAlign = 'left';
+      pts = items.map(it => { const a = it.a0 + t * it.speed, p = proj(Math.cos(a) * it.rr, it.y0, Math.sin(a) * it.rr); return { it, x: p[0], y: p[1], z: p[3], s: it.size * p[2] * Math.sqrt(zoom) }; }).sort((a, b) => b.z - a.z);
+      pts.forEach(p => { const m = match(p.it), o = OB[p.it.orbit], act = p.it === sel || p.it === hov;
+        ctx.globalAlpha = m ? 1 : 0.08; ctx.beginPath(); ctx.arc(p.x, p.y, act ? p.s + 3 : p.s, 0, 7); ctx.fillStyle = o.color; ctx.fill();
+        if (act) { ctx.strokeStyle = L ? '#000' : '#fff'; ctx.lineWidth = 1.5; ctx.stroke(); ctx.globalAlpha = 1; ctx.fillStyle = L ? '#111' : '#fff'; ctx.font = '12px Inter,sans-serif'; ctx.fillText(p.it.title.slice(0, 60), p.x + p.s + 8, p.y + 4); } });
+      ctx.globalAlpha = 1; raf = requestAnimationFrame(frame);
+    }
+    frame();
+  }
+  window.CantonUniverse = { render, destroy };
+})();
