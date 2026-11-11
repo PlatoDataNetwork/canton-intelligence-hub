@@ -116,6 +116,10 @@ function overview() {
   const c = R.coverage.records, util = {}, roles = {}, st = {};
   R.projects.forEach(p => { p.utilities.forEach(u => util[u] = (util[u] || 0) + 1); p.roles.forEach(u => roles[u] = (roles[u] || 0) + 1); st[p.adoption.stage] = (st[p.adoption.stage] || 0) + 1; });
   const an = analysed(G.repos), c90 = an.filter(r => r.seed || r.canton_reference).reduce((a, r) => a + r.analysis.windows['90d'].commits, 0);
+  const socialTypes = new Set(['x', 'linkedin', 'discord', 'telegram', 'youtube', 'medium']);
+  const socialLinks = R.projects.flatMap(p => p.links).filter(l => socialTypes.has(l.type));
+  const socialProjects = R.projects.filter(p => p.links.some(l => socialTypes.has(l.type))).length;
+  const socialPlatforms = new Set(socialLinks.map(l => l.type)).size;
   const top = an.filter(r => r.momentum.score != null && (r.seed || r.canton_reference)).sort((a, b) => b.momentum.score - a.momentum.score).slice(0, 8);
   const f = R.community.forum.stats;
   const caps = [
