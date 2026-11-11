@@ -18,7 +18,7 @@
     <div class="uv-bar"><input class="uv-q" type="search" placeholder="Search titles and text…" aria-label="Search"><div class="uv-chips"></div><select class="uv-year" aria-label="Year"><option value="">All years</option></select></div>
     <div class="uv-wrap"><div class="uv-stage"><canvas></canvas><div class="uv-hint">Drag · Scroll · Click</div><div class="uv-count"></div></div><aside class="uv-side"><p class="muted">Loading the universe…</p></aside></div>`;
     let D;
-    try { D = await fetch('data/universe.json?v=1').then(r => r.json()); } catch (e) { view.querySelector('.uv-side').innerHTML = '<p>Could not load the content. Refresh to try again.</p>'; return; }
+    try { D = await fetch('data/universe.json?v=2').then(r => r.json()); } catch (e) { view.querySelector('.uv-side').innerHTML = '<p>Could not load the content. Refresh to try again.</p>'; return; }
     const items = D.items, cv = view.querySelector('canvas'), ctx = cv.getContext('2d'), side = view.querySelector('.uv-side');
     const on = new Set(ORBITS.map(o => o.k)); let q = '', year = '', sel = null, hov = null;
     const byOrbit = {}; items.forEach(it => (byOrbit[it.orbit] ||= []).push(it));
