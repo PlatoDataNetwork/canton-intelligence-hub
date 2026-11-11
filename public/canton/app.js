@@ -105,7 +105,7 @@ const ROUTES = [
 ];
 function drawNav(cur) {
   const counts = { registry: R.projects.length, github: G.repos.length, graph: R.relationships.length, coverage: R.coverage.sources.length };
-  nav.innerHTML = `<div class="brand"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#e6ff6a" opacity=".12"/><ellipse cx="50" cy="50" rx="44" ry="17" fill="#e6ff6a" opacity=".32" transform="rotate(0 50 50)"/><ellipse cx="50" cy="50" rx="44" ry="17" fill="#e6ff6a" opacity=".32" transform="rotate(30 50 50)"/><ellipse cx="50" cy="50" rx="44" ry="17" fill="#e6ff6a" opacity=".32" transform="rotate(60 50 50)"/><ellipse cx="50" cy="50" rx="44" ry="17" fill="#e6ff6a" opacity=".32" transform="rotate(90 50 50)"/><ellipse cx="50" cy="50" rx="44" ry="17" fill="#e6ff6a" opacity=".32" transform="rotate(120 50 50)"/><ellipse cx="50" cy="50" rx="44" ry="17" fill="#e6ff6a" opacity=".32" transform="rotate(150 50 50)"/></svg><b>Canton Intelligence</b></div>` +
+  nav.innerHTML = `<div class="brand"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#e6ff6a" opacity=".12"/><ellipse cx="50" cy="50" rx="44" ry="17" fill="#e6ff6a" opacity=".32" transform="rotate(0 50 50)"/><ellipse cx="50" cy="50" rx="44" ry="17" fill="#e6ff6a" opacity=".32" transform="rotate(30 50 50)"/><ellipse cx="50" cy="50" rx="44" ry="17" fill="#e6ff6a" opacity=".32" transform="rotate(60 50 50)"/><ellipse cx="50" cy="50" rx="44" ry="17" fill="#e6ff6a" opacity=".32" transform="rotate(90 50 50)"/><ellipse cx="50" cy="50" rx="44" ry="17" fill="#e6ff6a" opacity=".32" transform="rotate(120 50 50)"/><ellipse cx="50" cy="50" rx="44" ry="17" fill="#e6ff6a" opacity=".32" transform="rotate(150 50 50)"/></svg><b class="notranslate" translate="no">Canton Intelligence</b></div>` +
     ROUTES.map(([h, items]) => `<h6>${h}</h6>` + items.map(([k, l]) => `<a href="#/${k}" class="${cur === k ? 'on' : ''}">${l}${counts[k] != null ? `<span>${num(counts[k])}</span>` : ''}</a>`).join('')).join('') +
     `<div class="stamp">Registry snapshot ${esc(R.generated)}<br>GitHub snapshot ${esc(G.generated)}<br>${G.authenticated ? 'GitHub API: authenticated' : 'GitHub API: unauthenticated (60 calls/h)'}</div>`;
 }
@@ -131,7 +131,7 @@ function overview() {
   ];
   const capDot = { live: 'good', partial: 'warn', off: '' }, capWord = { live: 'Live', partial: 'Partial', off: 'Not connected' };
   view.innerHTML = `
-  <h1>Canton Intelligence</h1>
+  <h1 class="notranslate" translate="no">Canton Intelligence</h1>
   <p class="lede">A sourced registry of the Canton Network ecosystem. Every figure below is extracted from a public source on ${esc(R.generated)}; where a source could not be read, the gap is shown instead of a number.</p>
   <div class="card"><div class="kpis">
     <div class="kpi"><b>${num(c.canonical_projects)}</b><span>Projects in registry</span><small>${num(c.listed_by_both)} listed by both directories</small></div>
