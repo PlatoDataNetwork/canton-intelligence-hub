@@ -148,7 +148,7 @@ function overview() {
   </div>
   <div class="grid g2">
     <div class="card"><h2>Developer momentum — Canton repositories</h2><p class="sub">Top scored repositories. Small figure = share of score weight actually measured.</p>
-      <table><tr><th>Repository</th><th class="n">Commits 90d</th><th class="n">Contributors</th><th class="n">Momentum</th></tr>
+      <div class="scroll"><table><tr><th>Repository</th><th class="n">Commits 90d</th><th class="n">Contributors</th><th class="n">Momentum</th></tr>
       ${top.map(r => `<tr class="row" onclick="location.hash='#/repo/${esc(r.full_name)}'"><td>${esc(r.full_name)}</td><td class="n">${num(r.analysis.windows['90d'].commits)}</td><td class="n">${num(r.analysis.windows['90d'].contributors)}</td><td class="n">${scoreHtml(r.momentum)}</td></tr>`).join('')}</table></div>
     <div class="card"><h2>Canton Forum</h2><p class="sub">forum.canton.network public statistics, fetched ${esc((R.community.forum.fetched_at || '').slice(0, 10))}.</p>
       ${f ? `<div class="kpis"><div class="kpi"><b>${num(f.active_users_30_days)}</b><span>Active users, 30d</span></div><div class="kpi"><b>${num(f.posts_30_days)}</b><span>Posts, 30d</span></div><div class="kpi"><b>${num(f.topics_30_days)}</b><span>New topics, 30d</span></div><div class="kpi"><b>${num(f.users_count)}</b><span>Registered users</span></div></div>` : na('Forum statistics endpoint did not answer')}
