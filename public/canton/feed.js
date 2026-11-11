@@ -85,6 +85,8 @@
     const flushList = () => { if (items.length) { out.push(`<${listType}>${items.map(item => `<li>${inlineMarkdown(item)}</li>`).join('')}</${listType}>`); items = []; listType = ''; seenContent = true; } };
     const cleanTitle = value => String(value || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
     for (const line of lines) {
+      if (/^#{1,6}\s+Keep Reading\b/i.test(line.trim()) || /^\*\*Stay connected with .*Subscribe/i.test(line.trim())) break;
+      if (/^#{1,6}\s+Share this article\b/i.test(line.trim()) || /^\s*[-*+]\s+\[Share via /i.test(line)) continue;
       if (/^\s*```/.test(line)) {
         flushParagraph(); flushList();
         if (inCode) { out.push(`<pre><code>${esc(code.join('\n'))}</code></pre>`); code = []; seenContent = true; }
@@ -95,7 +97,7 @@
       const heading = line.match(/^(#{1,6})\s+(.+)$/);
       if (heading) {
         flushParagraph(); flushList();
-        const level = Math.min(4, heading[1].length + 1), duplicate = !seenContent && heading[1].length === 1 && cleanTitle(heading[2]) === cleanTitle(articleTitle);
+        const level = Math.min(4, heading[1].length + 1), duplicate = heading[1].length === 1 && cleanTitle(heading[2]) === cleanTitle(articleTitle);
         if (!duplicate) { out.push(`<h${level}>${inlineMarkdown(heading[2])}</h${level}>`); seenContent = true; }
         continue;
       }
