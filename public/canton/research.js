@@ -240,33 +240,46 @@
        away pauses the redraw, not the stream — coming back resumes it. */
     const same = () => C.state.companyTab === "analyst" && C.state.analystRun === run.id && C.state.analystTab === tabKey;
     try {
-      const res = await fetch("/api/public/research", {
+      // Sources first: the reader sees what is being read while the answer is written.
+      const sres = await fetch("/api/public/research-search", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ projectId: C.id, tab: tabKey, question: run.question, project: fields(C) }),
+        body: JSON.stringify({ question: run.question }),
       });
-      if (!res.ok || !res.body) {
-        const j = await res.json().catch(() => null);
-        throw new Error(j?.error || `Research request failed (HTTP ${res.status}).`);
-      }
-      const reader = res.body.getReader(), dec = new TextDecoder();
-      let buf = "";
-      for (;;) {
-        const { done, value } = await reader.read();
-        if (done) break;
-        buf += dec.decode(value, { stream: true });
-        let nl;
-        while ((nl = buf.indexOf("\n")) >= 0) {
-          const line = buf.slice(0, nl).trim();
-          buf = buf.slice(nl + 1);
-          if (!line) continue;
-          let ev;
-          try { ev = JSON.parse(line); } catch { continue; }
-          if (ev.type === "sources") slot.sources = Array.isArray(ev.sources) ? ev.sources : [];
-          else if (ev.type === "delta") slot.answer += ev.text || "";
-          else if (ev.type === "error") { slot.error = ev.message || "Research failed."; slot.status = "error"; }
-          else if (ev.type === "done") slot.status = "done";
-          if (same()) paint(C);
+      const sj = await sres.json().catch(() => null);
+      if (!sres.ok || !Array.isArray(sj?.sources)) throw new Error(sj?.error || "Web search could not be reached. Try again in a moment.");
+      slot.sources = sj.sources;
+      if (same()) paint(C);
+
+      if (TABS().find((t) => t.key === tabKey)?.answer !== false) {
+        const res = await fetch("/api/public/research", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ projectId: C.id, tab: tabKey, question: run.question, project: fields(C), sources: sj.sources }),
+        });
+        if (!res.ok || !res.body) {
+          const j = await res.json().catch(() => null);
+          throw new Error(j?.error || `Research request failed (HTTP ${res.status}).`);
+        }
+        const reader = res.body.getReader(), dec = new TextDecoder();
+        let buf = "";
+        for (;;) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          buf += dec.decode(value, { stream: true });
+          let nl;
+          while ((nl = buf.indexOf("\n")) >= 0) {
+            const line = buf.slice(0, nl).trim();
+            buf = buf.slice(nl + 1);
+            if (!line) continue;
+            let ev;
+            try { ev = JSON.parse(line); } catch { continue; }
+            if (ev.type === "sources") slot.sources = Array.isArray(ev.sources) ? ev.sources : slot.sources;
+            else if (ev.type === "delta") slot.answer += ev.text || "";
+            else if (ev.type === "error") { slot.error = ev.message || "Research failed."; slot.status = "error"; }
+            else if (ev.type === "done") slot.status = "done";
+            if (same()) paint(C);
+          }
         }
       }
       if (slot.status === "running") slot.status = "done";

@@ -19,12 +19,12 @@ window.CIResearchConfig = {
   generateAiPrompts: true,
 
   tabs: [
-    { key: "overview", label: "Overview", icon: "book-open", searchTemplate: "{name} what is it, how it works, who uses it" },
-    { key: "news", label: "News", icon: "newspaper", searchTemplate: "{name} latest news announcements" },
-    { key: "financials", label: "Financials", icon: "chart-line", searchTemplate: "{name} funding valuation revenue token economics" },
-    { key: "competitors", label: "Competitors", icon: "users", searchTemplate: "{name} competitors alternatives comparison" },
-    { key: "risks", label: "Risks", icon: "shield", searchTemplate: "{name} risks criticism outages security incidents regulation" },
-    { key: "sources", label: "Sources", icon: "link", searchTemplate: "{name} {website}" },
+    { key: "overview", label: "Overview", icon: "book-open", answer: true, searchTemplate: "{name} what is it, how it works, who uses it" },
+    { key: "news", label: "News", icon: "newspaper", answer: true, searchTemplate: "{name} latest news announcements" },
+    { key: "financials", label: "Financials", icon: "chart-line", answer: true, searchTemplate: "{name} funding valuation revenue token economics" },
+    { key: "competitors", label: "Competitors", icon: "users", answer: true, searchTemplate: "{name} competitors alternatives comparison" },
+    { key: "risks", label: "Risks", icon: "shield", answer: true, searchTemplate: "{name} risks criticism outages security incidents regulation" },
+    { key: "sources", label: "Sources", icon: "link", answer: false, searchTemplate: "{name} {website}" },
   ],
 
   prompts: [

@@ -6,6 +6,16 @@ import { z } from "zod";
    Gateway as NDJSON: one `sources` event, then `delta` events, then `done`.
    Public by prefix, so the caller is verified here: same-origin only. */
 
+const sourceSchema = z.object({
+  url: z.string().max(600),
+  title: z.string().max(300).default(""),
+  description: z.string().max(1500).default(""),
+  host: z.string().max(200).default(""),
+  age: z.string().max(60).default(""),
+  favicon: z.string().max(600).default(""),
+  kind: z.enum(["web", "news"]).default("web"),
+});
+
 const bodySchema = z.object({
   projectId: z.string().min(1).max(120),
   tab: z.string().min(1).max(40),
@@ -16,6 +26,7 @@ const bodySchema = z.object({
     website: z.string().max(300).default(""),
     sector: z.string().max(200).default(""),
   }),
+  sources: z.array(sourceSchema).max(20).default([]),
 });
 
 function sameOrigin(request: Request) {
@@ -66,15 +77,9 @@ export const Route = createFileRoute("/api/public/research")({
         const tab = RESEARCH_TABS[tabKey];
         if (!tab) return jsonError("Unknown research tab.", 400);
 
-        const { searchYou, SearchUnavailableError } = await import("@/research/youcom.server");
-        let sources;
-        try {
-          sources = await searchYou(question, { count: 10, freshness: "month", maxPerSite: 2 });
-        } catch (error) {
-          if (error instanceof SearchUnavailableError) return jsonError(error.message, 503);
-          console.error(`Research search failed: ${error instanceof Error ? error.message : error}`);
-          return jsonError("Web search could not be reached. Try again in a moment.", 502);
-        }
+        // The source cards arrive from the search step, so the bracketed numbers
+        // the answer cites are the same cards the reader is looking at.
+        const sources = parsed.data.sources.filter((s) => s.url.startsWith("https://"));
 
         const encoder = new TextEncoder();
         const line = (value: unknown) => encoder.encode(`${JSON.stringify(value)}\n`);

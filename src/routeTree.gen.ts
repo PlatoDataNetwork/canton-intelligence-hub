@@ -10,8 +10,8 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as ApiPublicEchoRouteImport } from './routes/api/public/echo'
 import { Route as ApiPublicResearchRouteImport } from './routes/api/public/research'
+import { Route as ApiPublicResearchSearchRouteImport } from './routes/api/public/research-search'
 import { Route as ApiPublicResearchSuggestRouteImport } from './routes/api/public/research-suggest'
 
 const IndexRoute = IndexRouteImport.update({
@@ -19,14 +19,14 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiPublicEchoRoute = ApiPublicEchoRouteImport.update({
-  id: '/api/public/echo',
-  path: '/api/public/echo',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const ApiPublicResearchRoute = ApiPublicResearchRouteImport.update({
   id: '/api/public/research',
   path: '/api/public/research',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicResearchSearchRoute = ApiPublicResearchSearchRouteImport.update({
+  id: '/api/public/research-search',
+  path: '/api/public/research-search',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiPublicResearchSuggestRoute =
@@ -38,48 +38,48 @@ const ApiPublicResearchSuggestRoute =
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/api/public/echo': typeof ApiPublicEchoRoute
   '/api/public/research': typeof ApiPublicResearchRoute
+  '/api/public/research-search': typeof ApiPublicResearchSearchRoute
   '/api/public/research-suggest': typeof ApiPublicResearchSuggestRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/api/public/echo': typeof ApiPublicEchoRoute
   '/api/public/research': typeof ApiPublicResearchRoute
+  '/api/public/research-search': typeof ApiPublicResearchSearchRoute
   '/api/public/research-suggest': typeof ApiPublicResearchSuggestRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/api/public/echo': typeof ApiPublicEchoRoute
   '/api/public/research': typeof ApiPublicResearchRoute
+  '/api/public/research-search': typeof ApiPublicResearchSearchRoute
   '/api/public/research-suggest': typeof ApiPublicResearchSuggestRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
-    | '/api/public/echo'
     | '/api/public/research'
+    | '/api/public/research-search'
     | '/api/public/research-suggest'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
-    | '/api/public/echo'
     | '/api/public/research'
+    | '/api/public/research-search'
     | '/api/public/research-suggest'
   id:
     | '__root__'
     | '/'
-    | '/api/public/echo'
     | '/api/public/research'
+    | '/api/public/research-search'
     | '/api/public/research-suggest'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  ApiPublicEchoRoute: typeof ApiPublicEchoRoute
   ApiPublicResearchRoute: typeof ApiPublicResearchRoute
+  ApiPublicResearchSearchRoute: typeof ApiPublicResearchSearchRoute
   ApiPublicResearchSuggestRoute: typeof ApiPublicResearchSuggestRoute
 }
 
@@ -92,18 +92,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/public/echo': {
-      id: '/api/public/echo'
-      path: '/api/public/echo'
-      fullPath: '/api/public/echo'
-      preLoaderRoute: typeof ApiPublicEchoRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/api/public/research': {
       id: '/api/public/research'
       path: '/api/public/research'
       fullPath: '/api/public/research'
       preLoaderRoute: typeof ApiPublicResearchRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/research-search': {
+      id: '/api/public/research-search'
+      path: '/api/public/research-search'
+      fullPath: '/api/public/research-search'
+      preLoaderRoute: typeof ApiPublicResearchSearchRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/public/research-suggest': {
@@ -118,8 +118,8 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  ApiPublicEchoRoute: ApiPublicEchoRoute,
   ApiPublicResearchRoute: ApiPublicResearchRoute,
+  ApiPublicResearchSearchRoute: ApiPublicResearchSearchRoute,
   ApiPublicResearchSuggestRoute: ApiPublicResearchSuggestRoute,
 }
 export const routeTree = rootRouteImport
