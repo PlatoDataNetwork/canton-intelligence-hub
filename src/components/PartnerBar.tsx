@@ -157,6 +157,15 @@ export function PartnerBar() {
     >
       <style>{CSS}</style>
       <div className="pb-in">
+        <button
+          className="pb-btn"
+          type="button"
+          data-ci="sidebar"
+          aria-label="Show or hide the menu"
+          onClick={toggleSidebar}
+        >
+          {SidebarIcon}
+        </button>
         <a
           href="https://infiniti.w3ai.io/"
           target="_blank"
@@ -170,15 +179,6 @@ export function PartnerBar() {
             height={25}
           />
         </a>
-        <button
-          className="pb-btn"
-          type="button"
-          data-ci="sidebar"
-          aria-label="Show or hide the menu"
-          onClick={toggleSidebar}
-        >
-          {SidebarIcon}
-        </button>
         <span className="pb-spacer" />
         <div className="pb-group">
           <div className="pb-lang" ref={langRef}>
