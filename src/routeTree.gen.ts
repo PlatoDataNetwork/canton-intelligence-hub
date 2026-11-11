@@ -10,33 +10,150 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AnalystRouteImport } from './routes/analyst'
+import { Route as IntelligenceRouteImport } from './routes/intelligence'
+import { Route as AnalystIndexRouteImport } from './routes/analyst.index'
+import { Route as AnalystChatIdRouteImport } from './routes/analyst.$chatId'
+import { Route as ApiAnalystRouteImport } from './routes/api/analyst'
+import { Route as ApiMarketChatRouteImport } from './routes/api/market-chat'
+import { Route as ApiWebRouteImport } from './routes/api/web'
+import { Route as PrCampaignRouteImport } from './routes/pr.$campaign'
+import { Route as ApiPublicAiProxyV1SplatRouteImport } from './routes/api/public/ai-proxy/v1/$'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AnalystRoute = AnalystRouteImport.update({
+  id: '/analyst',
+  path: '/analyst',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const IntelligenceRoute = IntelligenceRouteImport.update({
+  id: '/intelligence',
+  path: '/intelligence',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AnalystIndexRoute = AnalystIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AnalystRoute,
+} as any)
+const AnalystChatIdRoute = AnalystChatIdRouteImport.update({
+  id: '/$chatId',
+  path: '/$chatId',
+  getParentRoute: () => AnalystRoute,
+} as any)
+const ApiAnalystRoute = ApiAnalystRouteImport.update({
+  id: '/api/analyst',
+  path: '/api/analyst',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiMarketChatRoute = ApiMarketChatRouteImport.update({
+  id: '/api/market-chat',
+  path: '/api/market-chat',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiWebRoute = ApiWebRouteImport.update({
+  id: '/api/web',
+  path: '/api/web',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrCampaignRoute = PrCampaignRouteImport.update({
+  id: '/pr/$campaign',
+  path: '/pr/$campaign',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicAiProxyV1SplatRoute = ApiPublicAiProxyV1SplatRouteImport.update({
+  id: '/api/public/ai-proxy/v1/$',
+  path: '/api/public/ai-proxy/v1/$',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/analyst': typeof AnalystRouteWithChildren
+  '/intelligence': typeof IntelligenceRoute
+  '/analyst/$chatId': typeof AnalystChatIdRoute
+  '/api/analyst': typeof ApiAnalystRoute
+  '/api/market-chat': typeof ApiMarketChatRoute
+  '/api/web': typeof ApiWebRoute
+  '/pr/$campaign': typeof PrCampaignRoute
+  '/analyst/': typeof AnalystIndexRoute
+  '/api/public/ai-proxy/v1/$': typeof ApiPublicAiProxyV1SplatRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/intelligence': typeof IntelligenceRoute
+  '/analyst/$chatId': typeof AnalystChatIdRoute
+  '/api/analyst': typeof ApiAnalystRoute
+  '/api/market-chat': typeof ApiMarketChatRoute
+  '/api/web': typeof ApiWebRoute
+  '/pr/$campaign': typeof PrCampaignRoute
+  '/analyst': typeof AnalystIndexRoute
+  '/api/public/ai-proxy/v1/$': typeof ApiPublicAiProxyV1SplatRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/analyst': typeof AnalystRouteWithChildren
+  '/intelligence': typeof IntelligenceRoute
+  '/analyst/$chatId': typeof AnalystChatIdRoute
+  '/api/analyst': typeof ApiAnalystRoute
+  '/api/market-chat': typeof ApiMarketChatRoute
+  '/api/web': typeof ApiWebRoute
+  '/pr/$campaign': typeof PrCampaignRoute
+  '/analyst/': typeof AnalystIndexRoute
+  '/api/public/ai-proxy/v1/$': typeof ApiPublicAiProxyV1SplatRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/analyst'
+    | '/intelligence'
+    | '/analyst/$chatId'
+    | '/api/analyst'
+    | '/api/market-chat'
+    | '/api/web'
+    | '/pr/$campaign'
+    | '/analyst/'
+    | '/api/public/ai-proxy/v1/$'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/intelligence'
+    | '/analyst/$chatId'
+    | '/api/analyst'
+    | '/api/market-chat'
+    | '/api/web'
+    | '/pr/$campaign'
+    | '/analyst'
+    | '/api/public/ai-proxy/v1/$'
+  id:
+    | '__root__'
+    | '/'
+    | '/analyst'
+    | '/intelligence'
+    | '/analyst/$chatId'
+    | '/api/analyst'
+    | '/api/market-chat'
+    | '/api/web'
+    | '/pr/$campaign'
+    | '/analyst/'
+    | '/api/public/ai-proxy/v1/$'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AnalystRoute: typeof AnalystRouteWithChildren
+  IntelligenceRoute: typeof IntelligenceRoute
+  ApiAnalystRoute: typeof ApiAnalystRoute
+  ApiMarketChatRoute: typeof ApiMarketChatRoute
+  ApiWebRoute: typeof ApiWebRoute
+  PrCampaignRoute: typeof PrCampaignRoute
+  ApiPublicAiProxyV1SplatRoute: typeof ApiPublicAiProxyV1SplatRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +165,94 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/analyst': {
+      id: '/analyst'
+      path: '/analyst'
+      fullPath: '/analyst'
+      preLoaderRoute: typeof AnalystRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/intelligence': {
+      id: '/intelligence'
+      path: '/intelligence'
+      fullPath: '/intelligence'
+      preLoaderRoute: typeof IntelligenceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/analyst/': {
+      id: '/analyst/'
+      path: '/'
+      fullPath: '/analyst/'
+      preLoaderRoute: typeof AnalystIndexRouteImport
+      parentRoute: typeof AnalystRoute
+    }
+    '/analyst/$chatId': {
+      id: '/analyst/$chatId'
+      path: '/$chatId'
+      fullPath: '/analyst/$chatId'
+      preLoaderRoute: typeof AnalystChatIdRouteImport
+      parentRoute: typeof AnalystRoute
+    }
+    '/api/analyst': {
+      id: '/api/analyst'
+      path: '/api/analyst'
+      fullPath: '/api/analyst'
+      preLoaderRoute: typeof ApiAnalystRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/market-chat': {
+      id: '/api/market-chat'
+      path: '/api/market-chat'
+      fullPath: '/api/market-chat'
+      preLoaderRoute: typeof ApiMarketChatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/web': {
+      id: '/api/web'
+      path: '/api/web'
+      fullPath: '/api/web'
+      preLoaderRoute: typeof ApiWebRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pr/$campaign': {
+      id: '/pr/$campaign'
+      path: '/pr/$campaign'
+      fullPath: '/pr/$campaign'
+      preLoaderRoute: typeof PrCampaignRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/ai-proxy/v1/$': {
+      id: '/api/public/ai-proxy/v1/$'
+      path: '/api/public/ai-proxy/v1/$'
+      fullPath: '/api/public/ai-proxy/v1/$'
+      preLoaderRoute: typeof ApiPublicAiProxyV1SplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
+interface AnalystRouteChildren {
+  AnalystChatIdRoute: typeof AnalystChatIdRoute
+  AnalystIndexRoute: typeof AnalystIndexRoute
+}
+
+const AnalystRouteChildren: AnalystRouteChildren = {
+  AnalystChatIdRoute: AnalystChatIdRoute,
+  AnalystIndexRoute: AnalystIndexRoute,
+}
+
+const AnalystRouteWithChildren =
+  AnalystRoute._addFileChildren(AnalystRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AnalystRoute: AnalystRouteWithChildren,
+  IntelligenceRoute: IntelligenceRoute,
+  ApiAnalystRoute: ApiAnalystRoute,
+  ApiMarketChatRoute: ApiMarketChatRoute,
+  ApiWebRoute: ApiWebRoute,
+  PrCampaignRoute: PrCampaignRoute,
+  ApiPublicAiProxyV1SplatRoute: ApiPublicAiProxyV1SplatRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
