@@ -2,9 +2,9 @@
    Official registry news renders immediately; live web scans rotate through every
    registry company and persist locally so each visit builds on earlier scans. */
 (() => {
-  const CACHE_KEY = 'ci-canton-feed-v1';
-  let C = null, root = null, controller = null;
-  const state = { items: [], q: '', source: '', project: '', topic: '', time: '', selected: '', limit: 60, loading: false, error: '', cursor: 0, lastRefresh: 0, scanned: 0, total: 0 };
+  const CACHE_KEY = 'ci-canton-feed-v1', ARTICLE_CACHE_KEY = 'ci-canton-articles-v1';
+  let C = null, root = null, controller = null, articleController = null, articleFor = '';
+  const state = { items: [], q: '', source: '', project: '', topic: '', time: '', selected: '', limit: 60, loading: false, error: '', cursor: 0, lastRefresh: 0, scanned: 0, total: 0, article: null, articleLoading: false, articleError: '' };
   const $ = (s, el = root) => el && el.querySelector(s);
   const esc = value => C.esc(value);
   const canon = url => { try { const u = new URL(url); u.hash = ''; u.search = ''; return u.href.replace(/\/$/, '').toLowerCase(); } catch { return String(url || '').toLowerCase(); } };
@@ -55,6 +55,102 @@
   function saveCache() {
     try { localStorage.setItem(CACHE_KEY, JSON.stringify({ cursor: state.cursor, lastRefresh: state.lastRefresh, scanned: state.scanned, total: state.total, items: state.items.filter(i => i.origin === 'live').slice(0, 250) })); } catch { /* storage can be unavailable in private browsing */ }
   }
+  function articleStore() {
+    try { const value = JSON.parse(localStorage.getItem(ARTICLE_CACHE_KEY) || '{}'); return value && typeof value === 'object' ? value : {}; } catch { return {}; }
+  }
+  function cachedArticle(url) {
+    const entry = articleStore()[canon(url)];
+    if (!entry || !entry.article?.markdown || Date.now() - Number(entry.savedAt) > 864e5) return null;
+    return entry.article;
+  }
+  function cacheArticle(article) {
+    try {
+      const store = articleStore();
+      store[canon(article.sourceUrl)] = { savedAt: Date.now(), article };
+      const keep = Object.entries(store).sort((a, b) => Number(b[1].savedAt) - Number(a[1].savedAt)).slice(0, 4);
+      localStorage.setItem(ARTICLE_CACHE_KEY, JSON.stringify(Object.fromEntries(keep)));
+    } catch { /* large articles and private browsing can exceed storage limits */ }
+  }
+  function inlineMarkdown(value) {
+    let text = esc(value);
+    text = text.replace(/!\[([^\]]*)\]\((https?:\/\/[^\s)]+)(?:\s+&quot;[^\n]*?&quot;)?\)/g, '<img src="$2" alt="$1" loading="lazy" referrerpolicy="no-referrer">');
+    text = text.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)(?:\s+&quot;[^\n]*?&quot;)?\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+    text = text.replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>').replace(/__([^_]+)__/g, '<strong>$1</strong>').replace(/\*([^*]+)\*/g, '<em>$1</em>');
+    return text;
+  }
+  function renderMarkdown(markdown, articleTitle) {
+    const lines = String(markdown || '').replace(/\r/g, '').split('\n'), out = [];
+    let paragraph = [], items = [], listType = '', code = [], inCode = false, seenContent = false;
+    const flushParagraph = () => { if (paragraph.length) { out.push(`<p>${inlineMarkdown(paragraph.join(' '))}</p>`); paragraph = []; seenContent = true; } };
+    const flushList = () => { if (items.length) { out.push(`<${listType}>${items.map(item => `<li>${inlineMarkdown(item)}</li>`).join('')}</${listType}>`); items = []; listType = ''; seenContent = true; } };
+    const cleanTitle = value => String(value || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+    for (const line of lines) {
+      if (/^#{1,6}\s+Keep Reading\b/i.test(line.trim()) || /^(?:#{1,6}\s+|\*\*)Stay connected with .*Subscribe/i.test(line.trim())) break;
+      if (/^#{1,6}\s+Share this article\b/i.test(line.trim()) || /^\s*[-*+]\s+\[Share via /i.test(line)) continue;
+      if (/^\s*```/.test(line)) {
+        flushParagraph(); flushList();
+        if (inCode) { out.push(`<pre><code>${esc(code.join('\n'))}</code></pre>`); code = []; seenContent = true; }
+        inCode = !inCode; continue;
+      }
+      if (inCode) { code.push(line); continue; }
+      if (!line.trim()) { flushParagraph(); flushList(); continue; }
+      const heading = line.match(/^(#{1,6})\s+(.+)$/);
+      if (heading) {
+        flushParagraph(); flushList();
+        const level = Math.min(4, heading[1].length + 1), duplicate = cleanTitle(heading[2]) === cleanTitle(articleTitle);
+        if (!duplicate) { out.push(`<h${level}>${inlineMarkdown(heading[2])}</h${level}>`); seenContent = true; }
+        continue;
+      }
+      const unordered = line.match(/^\s*[-*+]\s+(.+)$/), ordered = line.match(/^\s*\d+[.)]\s+(.+)$/);
+      if (unordered || ordered) {
+        flushParagraph();
+        const wanted = ordered ? 'ol' : 'ul'; if (listType && listType !== wanted) flushList(); listType = wanted;
+        items.push((unordered || ordered)[1]); continue;
+      }
+      if (/^\s*>/.test(line)) { flushParagraph(); flushList(); out.push(`<blockquote>${inlineMarkdown(line.replace(/^\s*>\s?/, ''))}</blockquote>`); seenContent = true; continue; }
+      if (/^\s*(---+|___+|\*\*\*+)\s*$/.test(line)) { flushParagraph(); flushList(); out.push('<hr>'); continue; }
+      flushList(); paragraph.push(line.trim());
+    }
+    flushParagraph(); flushList();
+    if (inCode && code.length) out.push(`<pre><code>${esc(code.join('\n'))}</code></pre>`);
+    return out.join('');
+  }
+  function renderArticle(item) {
+    const body = $('#feedArticleBody'); if (!body || !item) return;
+    if (state.articleLoading) {
+      body.innerHTML = '<div class="feed-article-loading"><span class="loader"></span><div><b>Retrieving the full article</b><p>Reading the public source page and preserving its original links…</p></div></div>';
+      return;
+    }
+    if (state.articleError) {
+      body.innerHTML = `<div class="feed-article-error"><b>Full article unavailable</b><p>${esc(state.articleError)}</p><div><button type="button" class="action-btn" data-article-retry>Retry full article</button><a class="action-btn" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">Read at source ↗</a></div></div>`;
+      return;
+    }
+    if (!state.article) { body.innerHTML = '<p class="feed-article-placeholder">Full-article retrieval will begin when this story is selected.</p>'; return; }
+    body.innerHTML = `<div class="feed-article-markdown">${renderMarkdown(state.article.markdown, item.title)}</div>${state.article.truncated ? '<p class="feed-article-truncated">This source exceeded the reader’s size limit. Open the original for the complete page.</p>' : ''}`;
+    const canonical = state.article.sourceUrl || item.url, link = $('#feedCanonicalUrl');
+    if (link) { link.href = canonical; link.textContent = canonical; }
+    const author = $('#feedArticleAuthor'); if (author) author.textContent = state.article.author || 'Not listed by the source';
+  }
+  async function loadArticle(item, force = false) {
+    if (!item) return;
+    if (articleController) articleController.abort();
+    articleFor = item.id; state.article = null; state.articleError = '';
+    const cached = force ? null : cachedArticle(item.url);
+    if (cached) { state.article = cached; state.articleLoading = false; renderArticle(item); return; }
+    state.articleLoading = true; renderArticle(item);
+    articleController = new AbortController();
+    try {
+      const response = await fetch('/api/public/canton-article', { method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: articleController.signal, body: JSON.stringify({ url: item.url }) });
+      const data = await response.json().catch(() => null);
+      if (!response.ok) throw new Error(data?.error || 'The article source could not be retrieved.');
+      if (!data?.article?.markdown) throw new Error('The source returned no readable article text.');
+      if (articleFor !== item.id) return;
+      state.article = data.article; state.articleLoading = false; cacheArticle(data.article); renderArticle(item);
+    } catch (error) {
+      if (error?.name === 'AbortError' || articleFor !== item.id) return;
+      state.articleLoading = false; state.articleError = error.message || 'The full article could not be retrieved.'; renderArticle(item);
+    }
+  }
   function filtered() {
     const q = state.q.trim().toLowerCase(), now = Date.now(), span = { day: 864e5, week: 7 * 864e5, month: 30 * 864e5 }[state.time];
     return state.items.filter(item => {
@@ -95,11 +191,14 @@
       <div class="feed-story-top"><span>CANTON SIGNAL FEED</span><span>${esc(formatDate(item, true))}</span></div>
       <h2>${esc(item.title)}</h2>
       <div class="feed-story-byline"><span class="feed-source-dot"></span><b>${esc(item.host)}</b><span>·</span><span>${esc(kindLabel(item))}</span><span>·</span><span>${esc(relative(item) || 'Source date unavailable')}</span></div>
+      <div class="feed-attribution-strip">Originally published by <a href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">${esc(item.host)}</a>. <a href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">View the canonical source article ↗</a></div>
       <p class="feed-summary">${esc(summary)}</p>
       <div class="feed-story-actions"><a class="action-btn primary" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">Read original ↗</a>${first ? `<button type="button" class="action-btn" data-feed-analyse="${esc(first)}">Analyse ${esc(C.P[first].name)}</button>` : ''}</div>
+      <section class="feed-full-article"><div class="feed-republish-head"><span>FULL ARTICLE</span><span>Republished with attribution</span></div><div id="feedArticleBody"><div class="feed-article-loading"><span class="loader"></span><div><b>Preparing the full article</b><p>The original source remains canonical.</p></div></div></div></section>
       <section class="feed-context"><h3>Signal context</h3><dl><div><dt>Topic</dt><dd>${esc(topicOf(item))}</dd></div><div><dt>Provenance</dt><dd>${esc(provenance)}</dd></div><div><dt>Registry relevance</dt><dd>${projects.length ? `${projects.length} matched ${projects.length === 1 ? 'company' : 'companies'}` : 'Canton Network — network-wide story'}</dd></div></dl></section>
       <section class="feed-related"><h3>${projects.length ? 'Related registry projects' : 'Scope'}</h3><div>${projectChips(item, 12)}</div></section>
-      <p class="feed-source-note">${item.description ? 'The summary above is the source-provided snippet, not an AI-written conclusion.' : 'The registry index does not duplicate the article body; use the original source for the full report.'} Reporting remains with the original publisher.</p>
+      <section class="feed-attribution"><h3>Sources &amp; attribution</h3><dl><div><dt>Published</dt><dd>${esc(formatDate(item, true))}</dd></div><div><dt>Source / publisher</dt><dd><a href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">${esc(item.host)}</a></dd></div><div><dt>Original author</dt><dd id="feedArticleAuthor">Not listed by the source</dd></div><div><dt>Canonical article</dt><dd><a id="feedCanonicalUrl" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">${esc(item.url)}</a></dd></div></dl><a class="action-btn" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">Backlink to the original article ↗</a></section>
+      <section class="feed-dmca"><h3>DMCA &amp; content rights</h3><p>Copyright and related rights remain with the original author and publisher. Canton Intelligence republishes publicly accessible article text for research and informational purposes, with prominent attribution and a canonical backlink; no ownership or endorsement is claimed. Attribution does not replace copyright permission.</p><p>Rights holders may request correction, update or removal. DMCA notices should identify the copyrighted work, the exact URL on this site, the requester’s contact details, a good-faith belief statement, an accuracy statement under penalty of perjury, and a physical or electronic signature. Valid requests will be reviewed promptly.</p></section>
     </article>`;
   }
   function listItem(item) {
@@ -118,6 +217,8 @@
     $('#feedCount').textContent = `${rows.length} of ${state.items.length} stories · showing ${Math.min(state.limit, rows.length)}`;
     $('#feedList').innerHTML = rows.length ? rows.slice(0, state.limit).map(listItem).join('') + (rows.length > state.limit ? `<button type="button" class="feed-show-more" data-feed-more>Show ${Math.min(60, rows.length - state.limit)} more stories</button>` : '') : '<div class="feed-no-results"><h3>No signals match these filters</h3><p>Try a wider time range or clear the company and topic filters.</p><button type="button" class="action-btn" data-feed-clear>Clear filters</button></div>';
     $('#feedDetail').innerHTML = detail(selected);
+    const nextArticle = selected?.id || '';
+    if (nextArticle !== articleFor) loadArticle(selected); else renderArticle(selected);
     const ticker = rows.slice(0, 12);
     $('#feedTicker').innerHTML = `<span class="feed-ticker-label">LATEST SIGNALS</span><div>${ticker.map(i => `<button type="button" data-feed-id="${esc(i.id)}">${esc(i.title)}</button>`).join('<i>◆</i>') || '<span>No matching headlines</span>'}</div>`;
     paintChrome();
@@ -171,6 +272,7 @@
       if (e.target.closest('[data-feed-more]')) { state.limit += 60; paint(); return; }
       if (e.target.closest('[data-feed-clear]')) { state.q = ''; state.source = ''; state.project = ''; state.topic = ''; state.time = ''; $('#feedSearch').value = ''; $('#feedSource').value = ''; $('#feedProject').value = ''; $('#feedTopic').value = ''; $('#feedTime').value = ''; paint(); return; }
       if (e.target.closest('#feedRefresh')) { refresh(); return; }
+      if (e.target.closest('[data-article-retry]')) { loadArticle(state.items.find(i => i.id === state.selected), true); return; }
       const analyse = e.target.closest('[data-feed-analyse]');
       if (analyse) location.hash = `#/project/${encodeURIComponent(analyse.dataset.feedAnalyse)}?tab=analyst&new=1`;
     });
@@ -194,6 +296,6 @@
     bind(); paint();
     if (Date.now() - state.lastRefresh > 10 * 60 * 1000) refresh();
   }
-  function destroy() { if (controller) controller.abort(); controller = null; state.loading = false; root = null; }
+  function destroy() { if (controller) controller.abort(); if (articleController) articleController.abort(); controller = null; articleController = null; articleFor = ''; state.article = null; state.articleLoading = false; state.articleError = ''; state.loading = false; root = null; }
   window.CantonFeed = { render, destroy };
 })();
