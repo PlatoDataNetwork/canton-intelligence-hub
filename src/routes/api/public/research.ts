@@ -157,6 +157,7 @@ export const Route = createFileRoute("/api/public/research")({
               controller.enqueue(line({ type: "error", message: friendlyModelError(error) }));
             }
             controller.close();
+            })().catch((error) => controller.error(error));
           },
         });
 

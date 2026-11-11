@@ -123,6 +123,7 @@ export async function withLovableAiGatewayRunIdHeader(
       } catch (error) {
         controller.error(error);
       }
+      })();
     },
     cancel(reason?: unknown) {
       return reader.cancel(reason);
