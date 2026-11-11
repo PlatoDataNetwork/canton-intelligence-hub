@@ -28,3 +28,11 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+# FGC dashboard architecture
+
+- Keep the imported TanStack Start application and its existing route structure; do not replace it with a single-page wrapper, because the dashboard, analyst, and API routes share the same application.
+- Treat `src/dashboard.data.json` as the versioned research snapshot and `public.dashboard_docs` as its read-only live replica, so visitors always have a complete fallback during backend outages.
+- Keep dashboard records as `(collection, id, data)` documents with literal seed SQL, preserving source IDs and JSON payloads instead of splitting research into lossy relational columns.
+- Keep analyst and market-assistant work in streamed server routes with validated inputs and server-held credentials, because browser code must never receive private provider keys.
+- Preserve public read-only dashboard access: browser roles may select records but cannot insert, update, or delete them.

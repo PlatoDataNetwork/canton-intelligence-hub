@@ -1,0 +1,25 @@
+{
+  "width": 1280,
+  "campaign": {
+    "schedule": 323,
+    "social": 19,
+    "investors": 100,
+    "investors#2": 352,
+    "visibility": 1854,
+    "geo-sources": 304,
+    "seo": 187,
+    "actions": 2229,
+    "backlinks": 292,
+    "outreach": 19
+  },
+  "intelligence": {
+    "i-pr": 145,
+    "peers": 79,
+    "i-social": 34,
+    "i-supply": 151,
+    "capital": 1980,
+    "company": 48,
+    "risks": 30,
+    "i-strategy": 1909
+  }
+}
