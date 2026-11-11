@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 
 /** Hosts the static dashboard and mirrors its in-frame page to the address bar. */
 export function CantonFrame({ initialPath }: { initialPath: string }) {
-  const [src] = useState(() => `/canton/index.html?v=33#/${initialPath.replace(/^\//, "")}`);
+  const [src] = useState(() => `/canton/index.html?v=34#/${initialPath.replace(/^\//, "")}`);
   useEffect(() => {
     const onMessage = (e: MessageEvent) => {
       if (e.origin !== window.location.origin || e.data?.type !== "ci:route") return;
