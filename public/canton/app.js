@@ -1,4 +1,4 @@
-/* Canton Intelligence — static client over data/registry.json + data/github.json.
+/* Canton Open Intelligence — static client over data/registry.json + data/github.json.
    Every number on screen is read from those two files. Nothing is generated here
    except sums, sorts and the layouts. A value that was not collected renders as
    "not collected" / "unavailable" with the reason, never as 0. */
@@ -106,8 +106,7 @@ const ROUTES = [
   ['Provenance', [['coverage', 'Sources & coverage'], ['whitepaper', 'Canton Deep Dive'], ['method', 'Methodology']]],
 ];
 function drawNav(cur) {
-  nav.innerHTML = `<div class="brand"><b class="notranslate" translate="no">Canton Intelligence</b></div>` +
-    `<form class="side-search" role="search" onsubmit="event.preventDefault();var v=this.q.value.trim();location.hash='#/search?q='+encodeURIComponent(v)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input name="q" type="search" placeholder="Search…" aria-label="Search" value="${esc(cur === 'search' ? new URLSearchParams(location.hash.split('?')[1] || '').get('q') || '' : '')}"></form>` +
+  nav.innerHTML = `<div class="brand"><b class="notranslate" translate="no">Canton Open Intelligence</b></div>` +
     ROUTES.map(([h, items]) => `<h6>${h}</h6>` + items.map(([k, l]) => `<a href="#/${k}" class="${cur === k ? 'on' : ''}">${l}</a>`).join('')).join('') +
     `<div class="stamp">Registry snapshot ${esc(R.generated)}<br>GitHub snapshot ${esc(G.generated)}<br>GitHub dashboards: authenticated API</div>`;
 }
@@ -140,7 +139,7 @@ function overview() {
   ];
   const capDot = { live: 'good', partial: 'warn', off: '' }, capWord = { live: 'Live', partial: 'Partial', off: 'Not connected' };
   view.innerHTML = `
-  <h1 class="notranslate" translate="no">Canton Intelligence</h1>
+  <h1 class="notranslate" translate="no">Canton Open Intelligence</h1>
   <p class="lede">A sourced registry of the Canton Network ecosystem. Every figure below is extracted from a public source on ${esc(R.generated)}; where a source could not be read, the gap is shown instead of a number.</p>
   <div class="card"><div class="kpis kpis-overview">
     <a class="kpi kpi-link" href="#/registry"><b>${num(R.projects.length)}</b><span>Projects in registry</span></a>

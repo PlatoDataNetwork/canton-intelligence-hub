@@ -1,4 +1,4 @@
-/* Canton Intelligence — Infiniti Signals white-paper reader. */
+/* Canton Open Intelligence — Infiniti Signals white-paper reader. */
 (() => {
   let controller = null, observer = null, root = null, renderId = 0;
 

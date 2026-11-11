@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { z } from "zod";
 
-/* Streaming research endpoint for the Canton Intelligence analyst workspace.
+/* Streaming research endpoint for the Canton Open Intelligence analyst workspace.
    Runs a You.com web search, then streams a cited answer from the Lovable AI
    Gateway as NDJSON: one `sources` event, then `delta` events, then `done`.
    Public by prefix, so the caller is verified here: same-origin only. */

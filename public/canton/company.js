@@ -1,4 +1,4 @@
-/* Canton Intelligence — company research workspace.
+/* Canton Open Intelligence — company research workspace.
    Uses the registry/git snapshots plus on-demand public website and market APIs.
    Live services are optional: failures leave the sourced local research intact. */
 (() => {
@@ -57,6 +57,9 @@
   function companyTabs() {
     return `<div class="company-tabs" role="tablist" aria-label="Company research views">${TABS.map(([k, l]) => `<button role="tab" aria-selected="${k === C.state.companyTab}" class="${k === C.state.companyTab ? 'on' : ''}" data-tab="${k}">${l}</button>`).join('')}</div>`;
   }
+  let WP = null, wpLoading = null;
+  const wpBtn = id => { const w = WP && WP.projects[id]; return w ? `<a class="action-btn" href="${esc(w[0].url)}" target="_blank" rel="noopener noreferrer" title="${w[0].kind === 'document' ? 'Whitepaper' : 'Whitepaper library'} · found via ${esc(w[0].source)}">${w[0].kind === 'document' ? 'Whitepaper' : 'Whitepapers'} ↗</a>` : ''; };
+  function loadWP() { return wpLoading ||= fetch('data/whitepapers.json?v=1').then(r => r.ok ? r.json() : null).catch(() => null).then(d => { WP = d || { projects: {} }; const b = document.getElementById('exportResearch'); if (C && b) b.insertAdjacentHTML('beforebegin', wpBtn(C.id)); }); }
   function projectHeader() {
     const { p, g, h, id } = C, v = h.VERIF[p.verification], website = p.links.find(l => l.type === 'website');
     const gh = g.repos[0]?.url;
@@ -68,7 +71,7 @@
           <p>${esc(p.tagline?.text || p.descriptions[0]?.text || 'No public summary has been collected.')}</p>
           <div class="company-tags">${h.pill(h.dot(v[1]) + ' ' + v[0])}${p.roles.slice(0, 2).map(r => h.pill(esc(r), 'blue')).join('')}${p.utilities.slice(0, 2).map(r => h.pill(esc(r))).join('')}${p.categories.slice(0, 2).map(r => h.pill(esc(r))).join('')}</div>
         </div></div>
-        <div class="company-actions">${website ? `<a class="action-btn primary" href="${esc(website.url)}" target="_blank" rel="noopener noreferrer">Visit website ↗</a>` : ''}${gh ? `<a class="action-btn" href="${esc(gh)}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>` : ''}<button class="action-btn" id="exportResearch">Export research</button></div>
+        <div class="company-actions">${website ? `<a class="action-btn primary" href="${esc(website.url)}" target="_blank" rel="noopener noreferrer">Visit website ↗</a>` : ''}${gh ? `<a class="action-btn" href="${esc(gh)}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>` : ''}${WP ? wpBtn(id) : (loadWP(), '')}<button class="action-btn" id="exportResearch">Export research</button></div>
       </header>
       <div class="company-kpis">
         <div><span>Adoption evidence</span><b>${esc(h.STAGE_LABEL[p.adoption.stage])}</b><small>${p.adoption.news_mentions} indexed news mentions</small></div>
@@ -402,7 +405,7 @@
     };
   }
   function exportResearch() {
-    const { p, g, R, h, id } = C, lines = [`# ${p.name} — Canton Intelligence research`, '', `Exported: ${new Date().toISOString()}`, `Registry snapshot: ${R.generated}`, `GitHub snapshot: ${C.G.generated}`, '', '## Research briefing', '', ...researchNarrative(), '', '## Registry', '', `- Adoption evidence: ${h.STAGE_LABEL[p.adoption.stage]} (source claims, not independent verification)`, `- Record completeness: ${p.completeness}%`, `- Relationships: ${p.relationship_count}`, `- Website: ${p.website || 'not published'}`, '', '## Public engineering', '', g.repos.length ? `- ${g.repos.length} attributed repositories; ${g.an.length} analysed\n- ${g.c90} human commits in the last 90 days; ${g.prev90} in the prior 90 days\n- Momentum: ${g.score == null ? 'not scored' : g.score.toFixed(1) + '/100'}` : 'No public repository is asserted by the source profiles.', '', '### Largest repositories by annual activity', ''];
+    const { p, g, R, h, id } = C, lines = [`# ${p.name} — Canton Open Intelligence research`, '', `Exported: ${new Date().toISOString()}`, `Registry snapshot: ${R.generated}`, `GitHub snapshot: ${C.G.generated}`, '', '## Research briefing', '', ...researchNarrative(), '', '## Registry', '', `- Adoption evidence: ${h.STAGE_LABEL[p.adoption.stage]} (source claims, not independent verification)`, `- Record completeness: ${p.completeness}%`, `- Relationships: ${p.relationship_count}`, `- Website: ${p.website || 'not published'}`, '', '## Public engineering', '', g.repos.length ? `- ${g.repos.length} attributed repositories; ${g.an.length} analysed\n- ${g.c90} human commits in the last 90 days; ${g.prev90} in the prior 90 days\n- Momentum: ${g.score == null ? 'not scored' : g.score.toFixed(1) + '/100'}` : 'No public repository is asserted by the source profiles.', '', '### Largest repositories by annual activity', ''];
     g.an.sort((a, b) => b.analysis.windows['365d'].commits - a.analysis.windows['365d'].commits).slice(0, 20).forEach(r => lines.push(`- ${r.full_name}: ${r.analysis.windows['365d'].commits} human commits (1y), ${r.stars} stars — ${r.url}`));
     lines.push('', '## Source descriptions', ''); p.descriptions.forEach(d => lines.push(`- ${d.text} (${d.url})`));
     lines.push('', '## Indexed news', ''); p.news.slice(0, 20).forEach(i => { const a = R.news[i]; lines.push(`- ${a.published || 'undated'} — ${a.title} — ${a.url}`); });

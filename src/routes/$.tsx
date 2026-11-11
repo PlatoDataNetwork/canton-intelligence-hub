@@ -4,7 +4,7 @@ import { CantonFrame } from "@/components/CantonFrame";
 export const Route = createFileRoute("/$")({
   head: () => ({
     meta: [
-      { title: "Canton Intelligence" },
+      { title: "Canton Open Intelligence" },
       { name: "description", content: "Research and analytics across the Canton ecosystem." },
       { property: "og:title", content: "Infiniti Signals — Vertical Intelligence for Canton Network" },
       { property: "og:description", content: "Vertical Intelligence. Vertical AI. Canton Network." },

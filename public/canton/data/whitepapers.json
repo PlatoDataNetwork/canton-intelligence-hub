@@ -1,0 +1,271 @@
+{
+"generated": "2026-11-11",
+"projects": {
+"21shares": [
+{
+"url": "https://github.com/amun/Whitepapers",
+"source": "github",
+"label": "Whitepapers",
+"kind": "document"
+}
+],
+"agora-survey-vote": [
+{
+"url": "https://www.agorasurveyvote.com/whitepaper",
+"source": "registry",
+"label": "docs",
+"kind": "document"
+}
+],
+"amberdata": [
+{
+"url": "https://www.kaiko.com/resources/categories/quantitative-white-papers",
+"source": "website",
+"label": "Kaiko Quantitative White Papers   Independently-published white papers.",
+"kind": "library"
+}
+],
+"bitgo": [
+{
+"url": "https://www.bitgo.com/resources/white-papers/",
+"source": "website",
+"label": "White Papers",
+"kind": "library"
+}
+],
+"bitwave": [
+{
+"url": "https://www.bitwave.io/whitepapers",
+"source": "website",
+"label": "Whitepapers, Guides, and Playbooks From email courses to industry playbooks, bro",
+"kind": "library"
+}
+],
+"calastone": [
+{
+"url": "https://www.calastone.com/category/research-and-white-papers/",
+"source": "website",
+"label": "Research and white papers",
+"kind": "library"
+},
+{
+"url": "https://www2.calastone.com/etfshareclasseswhitepaper",
+"source": "website",
+"label": "Read more",
+"kind": "library"
+}
+],
+"ceth-by-onrails": [
+{
+"url": "https://www.ceth.network/whitepaper",
+"source": "website",
+"label": "Whitepaper",
+"kind": "document"
+}
+],
+"chainlink": [
+{
+"url": "https://research.chain.link/whitepaper-v2.pdf",
+"source": "website",
+"label": "Whitepaper",
+"kind": "document"
+}
+],
+"gate": [
+{
+"url": "https://github.com/gateio/hiposwap-whitepaper",
+"source": "github",
+"label": "hiposwap-whitepaper",
+"kind": "document"
+}
+],
+"global-synchronizer-foundation": [
+{
+"url": "https://www.canton.network/whitepapers",
+"source": "website",
+"label": "White Papers",
+"kind": "library"
+}
+],
+"kaiko": [
+{
+"url": "https://www.kaiko.com/resources/categories/quantitative-white-papers",
+"source": "website",
+"label": "Kaiko Quantitative White Papers   Independently-published white papers.",
+"kind": "library"
+}
+],
+"kaiko-data-services": [
+{
+"url": "https://www.kaiko.com/resources/categories/quantitative-white-papers",
+"source": "website",
+"label": "Kaiko Quantitative White Papers   Independently-published white papers.",
+"kind": "library"
+}
+],
+"knova": [
+{
+"url": "https://www.knova.finance/white-paper",
+"source": "website",
+"label": "Learn More",
+"kind": "document"
+}
+],
+"layerzero": [
+{
+"url": "https://layerzero.network/publications/LayerZero_Whitepaper_V2.1.1.pdf",
+"source": "website",
+"label": "Whitepaper",
+"kind": "document"
+}
+],
+"ledger": [
+{
+"url": "https://github.com/LedgerHQ/ledger-key-ring-protocol-whitepaper",
+"source": "github",
+"label": "ledger-key-ring-protocol-whitepaper",
+"kind": "document"
+},
+{
+"url": "https://github.com/LedgerHQ/recover-whitepaper",
+"source": "github",
+"label": "recover-whitepaper",
+"kind": "document"
+}
+],
+"limechain": [
+{
+"url": "https://github.com/LimeChain/whitepaper",
+"source": "github",
+"label": "whitepaper",
+"kind": "document"
+}
+],
+"longview-compute": [
+{
+"url": "https://longviewcompute.com/LVC-Whitepaper.pdf",
+"source": "registry",
+"label": "docs",
+"kind": "document"
+}
+],
+"monerium": [
+{
+"url": "https://monerium.com/whitepapers/eure-whitepaper.xhtml",
+"source": "website",
+"label": "Whitepaper",
+"kind": "document"
+}
+],
+"nodeops": [
+{
+"url": "https://nodeops-public.hel1.your-objectstorage.com/eu-whitepaper?utm_source=footer&utm_medium=website&utm_campaign=resources&utm_content=eu-whitepaper",
+"source": "website",
+"label": "EU whitepaper",
+"kind": "document"
+}
+],
+"okx": [
+{
+"url": "https://www.canton.network/hubfs/Canton%20Network%20Files/whitepapers/Canton%20Coin%20%20-%20MiCA%20Whitepaper.pdf",
+"source": "website",
+"label": "White Paper",
+"kind": "document"
+}
+],
+"ownera": [
+{
+"url": "https://143965173.fs1.hubspotusercontent-eu1.net/hubfs/143965173/External%20Share/Ownera_Multi-Chain_Need-to-Know_Privacy_White_Paper.pdf",
+"source": "website",
+"label": "Ownera  Multi-Chain  Need-to-Know Privacy White Paper",
+"kind": "document"
+}
+],
+"t-rize": [
+{
+"url": "https://github.com/T-RIZE-Group/rize-whitepaper",
+"source": "github",
+"label": "rize-whitepaper",
+"kind": "document"
+}
+],
+"talos": [
+{
+"url": "https://whitepapers.talos.com/financial-advisors",
+"source": "website",
+"label": "10 minute read",
+"kind": "library"
+}
+],
+"trail-of-bits": [
+{
+"url": "https://trailofbits.com/library/yon-labs-white-paper/",
+"source": "website",
+"label": "PDF   2026       Trail of Bits   Security Review       Yon Labs White Paper   Ot",
+"kind": "library"
+}
+],
+"trm-labs": [
+{
+"url": "https://www.trmlabs.com/resources/reports-and-whitepapers",
+"source": "website",
+"label": "Reports and White Papers Data-driven research on emerging threats",
+"kind": "library"
+},
+{
+"url": "https://www.trmlabs.com/reports-and-whitepapers/the-capacity-gap-why-todays-crime-fighters-are-falling-behind-and-what-to-do-about-it",
+"source": "website",
+"label": "The Capacity Gap: Why Today\u2019s Crime Fighters Are Falling Behind and What to Do A",
+"kind": "library"
+},
+{
+"url": "https://www.trmlabs.com/reports-and-whitepapers/the-2026-ai-in-crime-adoption-index",
+"source": "website",
+"label": "The 2026 AI-in-Crime Adoption Index",
+"kind": "library"
+},
+{
+"url": "https://www.trmlabs.com/reports-and-whitepapers/2026-crypto-crime-report",
+"source": "website",
+"label": "2026 Crypto Crime Report Analysis of the scale, methods, and financial infrastru",
+"kind": "library"
+}
+],
+"ubyx": [
+{
+"url": "https://www.ubyx.xyz/ubyx-whitepaper.pdf",
+"source": "website",
+"label": "Read the Whitepaper",
+"kind": "document"
+},
+{
+"url": "https://www.ubyx.xyz/whitepaper",
+"source": "website",
+"label": "Whitepaper",
+"kind": "document"
+}
+],
+"usdm1": [
+{
+"url": "https://usdm1.com/whitepaper",
+"source": "website",
+"label": "Whitepaper",
+"kind": "document"
+}
+],
+"walletconnect": [
+{
+"url": "https://github.com/WalletConnect/wcn-2.0-technical-whitepaper",
+"source": "github",
+"label": "wcn-2.0-technical-whitepaper",
+"kind": "document"
+},
+{
+"url": "https://github.com/WalletConnect/wcn-technical-whitepaper",
+"source": "github",
+"label": "wcn-technical-whitepaper",
+"kind": "document"
+}
+]
+}
+}
