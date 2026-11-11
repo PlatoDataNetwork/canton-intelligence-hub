@@ -2,7 +2,7 @@ const CSS = `
 .partner-bar{background:#0a0a0a;border-bottom:1px solid #232327;color-scheme:dark}
 .partner-bar .pb-in{display:flex;align-items:center;height:52px;padding:0 24px;max-width:1600px;margin:0 auto}
 .partner-bar a{display:inline-flex;align-items:center;border-radius:6px;outline-offset:4px}
-.partner-bar a:focus-visible{outline:2px solid #ff6a00}
+.partner-bar a:focus-visible{outline:2px solid #e6ff6a}
 .partner-bar img{display:block;height:25px;width:auto}
 @media (max-width:640px){
   .partner-bar .pb-in{height:44px;padding:0 16px}

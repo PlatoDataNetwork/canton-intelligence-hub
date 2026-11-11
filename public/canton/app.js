@@ -58,13 +58,13 @@ function columns(points, { h = 150, unit = 'commits' } = {}) {
     ${ticks.map(t => { const y = h - (t / m) * (h - 8); return `<line x1="${pad}" x2="${W}" y1="${y}" y2="${y}" stroke="#232327"/><text x="${pad - 5}" y="${y + 3}" fill="#7d7d86" font-size="10" text-anchor="end">${t >= 1000 ? (t / 1000).toFixed(1) + 'k' : t}</text>`; }).join('')}
     ${points.map((p, i) => { const bh = (p.v / m) * (h - 8), x = pad + i * bw; return `<g data-tip="<b>${esc(p.label)}</b><br><span>${num(p.v)} ${esc(unit)}${p.extra ? ' · ' + esc(p.extra) : ''}</span>">
       <rect x="${x}" y="0" width="${bw}" height="${h}" fill="transparent"/>
-      <rect x="${x + Math.min(2, bw * .15)}" y="${h - bh}" width="${Math.max(1, bw - 2 * Math.min(2, bw * .15))}" height="${bh}" rx="${Math.min(3, bw / 3)}" fill="#2f6bd6"/>
+      <rect x="${x + Math.min(2, bw * .15)}" y="${h - bh}" width="${Math.max(1, bw - 2 * Math.min(2, bw * .15))}" height="${bh}" rx="${Math.min(3, bw / 3)}" fill="#e6ff6a"/>
       ${i % every === 0 ? `<text x="${x + bw / 2}" y="${h + 15}" fill="#7d7d86" font-size="10" text-anchor="middle">${esc(p.tick ?? p.label)}</text>` : ''}</g>`; }).join('')}
   </svg>`;
 }
 function heat(daily) {
   const m = Math.max(1, ...daily), end = new Date(G.generated_at * 1000);
-  const shade = v => v === 0 ? '#17171a' : ['#16305f', '#1f4b9c', '#2f6bd6', '#6f9df0'][Math.min(3, Math.floor(4 * Math.sqrt(v / m) - 1e-9))];
+  const shade = v => v === 0 ? '#17171a' : ['#2a3000', '#566600', '#9db800', '#e6ff6a'][Math.min(3, Math.floor(4 * Math.sqrt(v / m) - 1e-9))];
   const pad = (new Date(end - 370 * 864e5)).getUTCDay();
   return `<div class="scroll"><div class="heat">${'<i style="visibility:hidden"></i>'.repeat(pad)}${daily.map((v, i) => {
     const d = new Date(end - (370 - i) * 864e5).toISOString().slice(0, 10);
@@ -414,7 +414,7 @@ function graph(q) {
   const nodes = [...projs.map(o => ({ t: 'p', id: o, label: P[o].name, n: neigh[o].length })), ...repos.map(r => ({ t: 'r', id: r.full_name, label: r.name })), ...attrs.map(([k, v]) => ({ t: 'a', k, label: v }))];
   const W = 900, H = 600, cx = W / 2, cy = H / 2, RX = 330, RY = 235;
   const svg = nodes.map((n, i) => { const ang = -Math.PI / 2 + 2 * Math.PI * i / Math.max(1, nodes.length), x = cx + RX * Math.cos(ang), y = cy + RY * Math.sin(ang), right = Math.cos(ang) > 0.25, left = Math.cos(ang) < -0.25;
-    const col = { p: '#2f6bd6', r: '#8a8a94', a: 'none' }[n.t], href = n.t === 'p' ? `#/graph?focus=${n.id}` : n.t === 'r' ? `#/repo/${n.id}` : `#/registry?${n.k}=${encodeURIComponent(n.label)}`;
+    const col = { p: '#e6ff6a', r: '#8a8a94', a: 'none' }[n.t], href = n.t === 'p' ? `#/graph?focus=${n.id}` : n.t === 'r' ? `#/repo/${n.id}` : `#/registry?${n.k}=${encodeURIComponent(n.label)}`;
     const tipT = n.t === 'p' ? `<b>${esc(n.label)}</b><br><span>${neigh[n.id].map(e => KIND[e.kind]).join(' · ')}</span>` : n.t === 'r' ? `<b>${esc(n.id)}</b><br><span>Repository linked from the project's directory profile</span>` : `<b>${esc(n.label)}</b><br><span>${n.k === 'role' ? 'Canton role' : 'Network utility'} per canton.network</span>`;
     return `<a href="${href}"><g data-tip="${esc(tipT)}"><line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="#2e2e34" stroke-width="${n.t === 'p' ? Math.min(3, n.n) : 1}" ${n.t === 'a' ? 'stroke-dasharray="3 4"' : ''}/>
       ${n.t === 'r' ? `<rect x="${x - 6}" y="${y - 6}" width="12" height="12" rx="2" fill="${col}" stroke="#0b0b0c" stroke-width="2"/>` : `<circle cx="${x}" cy="${y}" r="${n.t === 'p' ? 7 : 5}" fill="${col}" stroke="${n.t === 'a' ? '#8a8a94' : '#0b0b0c'}" stroke-width="2"/>`}
@@ -424,7 +424,7 @@ function graph(q) {
   <div class="tools"><input type="search" id="gq" list="gl" placeholder="Centre on a project…"><datalist id="gl">${R.projects.map(x => `<option value="${esc(x.name)}">`).join('')}</datalist>
     <a class="pill" href="#/project/${p.id}">Open ${esc(p.name)} profile →</a>
     <span class="src"><i class="dot blue"></i> project &nbsp; <i class="dot" style="border-radius:2px;background:#8a8a94"></i> repository &nbsp; <i class="dot" style="background:none;border:1.5px solid #8a8a94"></i> role / utility</span></div>
-  <div class="card">${nodes.length ? `<svg viewBox="0 0 ${W} ${H}" width="100%">${svg}<circle cx="${cx}" cy="${cy}" r="13" fill="#FF6A00" stroke="#0b0b0c" stroke-width="3"/><text x="${cx}" y="${cy + 32}" fill="#f2f2f3" font-size="13" font-weight="600" text-anchor="middle">${esc(p.name)}</text></svg>` : '<p class="src">No relationships, repositories or roles found for this project in the crawled sources.</p>'}</div>
+  <div class="card">${nodes.length ? `<svg viewBox="0 0 ${W} ${H}" width="100%">${svg}<circle cx="${cx}" cy="${cy}" r="13" fill="#e6ff6a" stroke="#0b0b0c" stroke-width="3"/><text x="${cx}" y="${cy + 32}" fill="#f2f2f3" font-size="13" font-weight="600" text-anchor="middle">${esc(p.name)}</text></svg>` : '<p class="src">No relationships, repositories or roles found for this project in the crawled sources.</p>'}</div>
   <div class="card"><h2>Evidence</h2><p class="sub">${rel.length} relationship${rel.length === 1 ? '' : 's'}${Object.keys(neigh).length > 26 ? ` · graph shows the 26 most-connected of ${Object.keys(neigh).length} projects` : ''}.</p>
     <table><tr><th>Related project</th><th>Relationship</th><th>Evidence</th></tr>${rel.map(e => { const o = P[e.a === p.id ? e.b : e.a]; return `<tr><td style="white-space:nowrap"><a href="#/graph?focus=${o.id}">${esc(o.name)}</a></td><td style="white-space:nowrap">${KIND[e.kind]}</td><td style="color:var(--ink2)">${esc(e.evidence)}${e.url ? ' · ' + ext(e.url, 'source') : ''}</td></tr>`; }).join('') || '<tr><td class="src" colspan="3">None.</td></tr>'}</table></div>`;
   $('#gq').onchange = e => { const hit = R.projects.find(x => x.name.toLowerCase() === e.target.value.toLowerCase()); if (hit) location.hash = '#/graph?focus=' + hit.id; };
