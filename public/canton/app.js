@@ -40,6 +40,7 @@ const logo = (p, cls = '') => p.logo
   : `<span class="logo ph ${cls}">${esc(p.name[0])}</span>`;
 const pill = (t, cls = '', tipText = '') => `<span class="pill ${cls}"${tipText ? ` data-tip="${esc(tipText)}"` : ''}>${t}</span>`;
 const dot = c => `<i class="dot ${c}"></i>`;
+const analyseBtn = p => `<button class="pc-analyse" type="button" data-analyse="${esc(p.id)}" aria-label="Analyse ${esc(p.name)}" title="Run a deeper analysis of ${esc(p.name)}"><i class="pa-orb"></i>Analyse</button>`;
 const scoreHtml = m => m && m.score != null
   ? `<span class="score" data-tip="${esc(`Momentum ${m.score} / 100 · ${m.weight_covered}% of weight measured${m.missing.length ? ' · missing: ' + m.missing.map(k => COMP_LABEL[k]).join(', ') : ''}`)}">${m.score.toFixed(1)}${m.weight_covered < 100 ? `<small>${m.weight_covered}%</small>` : ''}</span>`
   : `<span class="na" data-tip="${esc(m && m.excluded ? 'Not scored: ' + m.excluded : 'Not scored')}">n/a</span>`;
@@ -193,13 +194,13 @@ function registry(q) {
         const tags = [...p.roles.filter(r => !r.startsWith('Apps (')), ...p.utilities].slice(0, 3);
         return `<div class="pcard" tabindex="0" role="button" aria-label="${esc(p.name)} — show details" style="--i:${Math.min(i, 24)}"><div class="pc-inner">
         <div class="pc-face pc-front">
-          <div class="pc-top">${logo(p)}<div class="pc-id"><b>${esc(p.name)}</b><span>${dot(v[1])} ${v[0]}</span></div></div>
+          <div class="pc-top">${logo(p)}<div class="pc-id"><b>${esc(p.name)}</b><span>${dot(v[1])} ${v[0]}</span></div>${analyseBtn(p)}</div>
           <p class="pc-desc">${esc(p.tagline?.text || p.descriptions[0]?.text || 'No description in the source directories.')}</p>
           <div class="pc-tags">${tags.map(t => pill(esc(t))).join(' ') || (p.categories[0] ? pill(esc(p.categories[0])) : '<span class="na">none tagged</span>')}</div>
           <div class="pc-hint">Tap for details ↻</div>
         </div>
         <div class="pc-face pc-back">
-          <div class="pc-top">${logo(p)}<div class="pc-id"><b>${esc(p.name)}</b><span>${STAGE_LABEL[p.adoption.stage]}</span></div></div>
+          <div class="pc-top">${logo(p)}<div class="pc-id"><b>${esc(p.name)}</b><span>${STAGE_LABEL[p.adoption.stage]}</span></div>${analyseBtn(p)}</div>
           <div class="pc-more">
             <div><span>Adoption</span><b>${STAGE_LABEL[p.adoption.stage]}${p.adoption.news_mentions ? ` · ${p.adoption.news_mentions} news` : ''}</b></div>
             <div><span>Public code</span><b>${g.repos.length ? `${g.score != null ? g.score.toFixed(1) : '—'} · ${g.repos.length} repos` : 'none linked'}</b></div>
@@ -213,6 +214,11 @@ function registry(q) {
         const flip = () => c.classList.toggle('flipped');
         c.onclick = e => { if (e.target.closest('a,button')) { e.stopPropagation(); const a = e.target.closest('a'); if (a) { e.preventDefault(); location.hash = a.getAttribute('href'); } return; } flip(); };
         c.onkeydown = e => { if ((e.key === 'Enter' || e.key === ' ') && e.target === c) { e.preventDefault(); flip(); } };
+        c.querySelectorAll('.pc-analyse').forEach(b => { b.onclick = e => { e.stopPropagation(); e.preventDefault();
+          const id = b.dataset.analyse, pr = R.projects.find(x => x.id === id);
+          window.dispatchEvent(new CustomEvent('ci:analyse', { detail: { id, name: pr ? pr.name : id } }));
+          if (typeof window.CIAnalyse === 'function') window.CIAnalyse(id, pr);
+        }; });
       });
       const m = $('#more'); if (m) m.onclick = () => { state.regN += 60; draw(); };
       return;
