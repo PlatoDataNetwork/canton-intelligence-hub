@@ -74,8 +74,7 @@
       // stars
       ctx.fillStyle = L ? 'rgba(0,0,0,.25)' : 'rgba(255,255,255,.5)';
       for (let i = 0; i < 140; i++) ctx.fillRect((i * 997 % 1000) / 1000 * W, (i * 613 % 1000) / 1000 * H, 1, 1);
-      ORBITS.forEach(o => { if (!on.has(o.k)) return; ctx.beginPath(); for (let a = 0; a <= 64; a++) { const p = proj(Math.cos(a / 64 * 6.283) * o.r, 0, Math.sin(a / 64 * 6.283) * o.r); a ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]); } ctx.strokeStyle = o.color + '33'; ctx.lineWidth = 1; ctx.stroke();
-        const lp = proj(o.r, 0, 0); ctx.fillStyle = o.color + 'aa'; ctx.font = '11px Inter,sans-serif'; ctx.fillText(o.label, lp[0] + 6, lp[1] - 6); });
+      ORBITS.forEach(o => { if (!on.has(o.k)) return; ctx.beginPath(); for (let a = 0; a <= 64; a++) { const p = proj(Math.cos(a / 64 * 6.283) * o.r, 0, Math.sin(a / 64 * 6.283) * o.r); a ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]); } ctx.strokeStyle = o.color + '33'; ctx.lineWidth = 1; ctx.stroke(); });
       const sun = proj(0, 0, 0), g = ctx.createRadialGradient(sun[0], sun[1], 0, sun[0], sun[1], 70 * zoom);
       g.addColorStop(0, '#e6ff6a'); g.addColorStop(.25, 'rgba(230,255,106,.5)'); g.addColorStop(1, 'rgba(230,255,106,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(sun[0], sun[1], 70 * zoom, 0, 7); ctx.fill();
       ctx.fillStyle = '#0b0b0c'; ctx.font = '600 12px Inter,sans-serif'; ctx.textAlign = 'center'; ctx.fillText('CANTON', sun[0], sun[1] + 4); ctx.textAlign = 'left';
