@@ -154,7 +154,14 @@
     const active = TABS().some((t) => t.key === C.state.analystLibraryTab) ? C.state.analystLibraryTab : "overview";
     C.state.analystLibraryTab = active;
     const prompts = (cfg.prompts || []).filter((p) => p.tab === active);
-    const area = TABS().find((t) => t.key === active);
+    const notes = {
+      overview: `Where ${f.name} stands, what it does, and who uses it.`,
+      news: `Recent announcements, partnerships and product changes from ${f.name}.`,
+      financials: `Funding, valuation, revenue and token economics for ${f.name}.`,
+      competitors: `The alternatives buyers compare with ${f.name}.`,
+      risks: `Technical, commercial, regulatory and security risks around ${f.name}.`,
+      sources: `Primary documents and official evidence for reviewing ${f.name}.`,
+    };
     return `<div class="an-lib">
       <div class="an-lib-top">
         <button class="an-history-btn" data-act="history" ${s.order.length ? "" : "disabled"} aria-label="Show research history">
@@ -168,7 +175,7 @@
         <p>Source-cited intelligence on ${esc(f.name)}, its market and its competitors.<br>Pick a research area, launch a prompt, or ask your own question below.</p>
       </div>
       <div class="an-areas" role="tablist" aria-label="Research areas">${TABS().map((t) => `<button role="tab" aria-selected="${t.key === active}" class="${t.key === active ? "on" : ""}" data-library-tab="${esc(t.key)}">${esc(t.label)}</button>`).join("")}</div>
-      <p class="an-area-note">${esc(area?.searchTemplate ? fill(area.searchTemplate, f) : `Research ${f.name}`)}</p>
+      <p class="an-area-note">${esc(notes[active] || `Research ${f.name}`)}</p>
       <div class="an-cards">${prompts.map((p) => `<button class="an-card" data-prompt="${esc(p.id)}" style="--i:${(cfg.prompts || []).indexOf(p)}">
         <span class="an-tag">${esc(f.name)} · ${esc(p.tag)}</span><span class="an-text">${esc(fill(p.text, f))}</span><span class="an-card-foot">Generate analysis <span>→</span></span></button>`).join("")}</div>
       ${cfg.generateAiPrompts ? `<section class="an-suggestions" id="anAiGroup"><div class="an-cards" id="anAiCards">${[0, 1, 2].map(() => '<div class="an-card skel"><i class="an-skel-line"></i><i class="an-skel-line w"></i></div>').join("")}</div></section>` : ""}
