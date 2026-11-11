@@ -14,3 +14,4 @@
 - [x] Prevent research completion from reloading or redirecting away from the active run.
 - [x] Remove the orb beside the Canton Intelligence wordmark.
 - [x] Set the dashboard secondary color to the Infiniti orange (#FF6A00).
+- [x] Keep the left sidebar dark when the dashboard uses light mode.
