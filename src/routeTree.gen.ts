@@ -13,7 +13,6 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as ApiPublicResearchRouteImport } from './routes/api/public/research'
 import { Route as ApiPublicResearchSearchRouteImport } from './routes/api/public/research-search'
 import { Route as ApiPublicResearchSuggestRouteImport } from './routes/api/public/research-suggest'
-import { Route as ApiPublicStreamProbeRouteImport } from './routes/api/public/stream-probe'
 import { Route as ApiPublicAiProxySplatRouteImport } from './routes/api/public/ai-proxy/$'
 
 const IndexRoute = IndexRouteImport.update({
@@ -37,11 +36,6 @@ const ApiPublicResearchSuggestRoute =
     path: '/api/public/research-suggest',
     getParentRoute: () => rootRouteImport,
   } as any)
-const ApiPublicStreamProbeRoute = ApiPublicStreamProbeRouteImport.update({
-  id: '/api/public/stream-probe',
-  path: '/api/public/stream-probe',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const ApiPublicAiProxySplatRoute = ApiPublicAiProxySplatRouteImport.update({
   id: '/api/public/ai-proxy/$',
   path: '/api/public/ai-proxy/$',
@@ -53,7 +47,6 @@ export interface FileRoutesByFullPath {
   '/api/public/research': typeof ApiPublicResearchRoute
   '/api/public/research-search': typeof ApiPublicResearchSearchRoute
   '/api/public/research-suggest': typeof ApiPublicResearchSuggestRoute
-  '/api/public/stream-probe': typeof ApiPublicStreamProbeRoute
   '/api/public/ai-proxy/$': typeof ApiPublicAiProxySplatRoute
 }
 export interface FileRoutesByTo {
@@ -61,7 +54,6 @@ export interface FileRoutesByTo {
   '/api/public/research': typeof ApiPublicResearchRoute
   '/api/public/research-search': typeof ApiPublicResearchSearchRoute
   '/api/public/research-suggest': typeof ApiPublicResearchSuggestRoute
-  '/api/public/stream-probe': typeof ApiPublicStreamProbeRoute
   '/api/public/ai-proxy/$': typeof ApiPublicAiProxySplatRoute
 }
 export interface FileRoutesById {
@@ -70,7 +62,6 @@ export interface FileRoutesById {
   '/api/public/research': typeof ApiPublicResearchRoute
   '/api/public/research-search': typeof ApiPublicResearchSearchRoute
   '/api/public/research-suggest': typeof ApiPublicResearchSuggestRoute
-  '/api/public/stream-probe': typeof ApiPublicStreamProbeRoute
   '/api/public/ai-proxy/$': typeof ApiPublicAiProxySplatRoute
 }
 export interface FileRouteTypes {
@@ -80,7 +71,6 @@ export interface FileRouteTypes {
     | '/api/public/research'
     | '/api/public/research-search'
     | '/api/public/research-suggest'
-    | '/api/public/stream-probe'
     | '/api/public/ai-proxy/$'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -88,7 +78,6 @@ export interface FileRouteTypes {
     | '/api/public/research'
     | '/api/public/research-search'
     | '/api/public/research-suggest'
-    | '/api/public/stream-probe'
     | '/api/public/ai-proxy/$'
   id:
     | '__root__'
@@ -96,7 +85,6 @@ export interface FileRouteTypes {
     | '/api/public/research'
     | '/api/public/research-search'
     | '/api/public/research-suggest'
-    | '/api/public/stream-probe'
     | '/api/public/ai-proxy/$'
   fileRoutesById: FileRoutesById
 }
@@ -105,7 +93,6 @@ export interface RootRouteChildren {
   ApiPublicResearchRoute: typeof ApiPublicResearchRoute
   ApiPublicResearchSearchRoute: typeof ApiPublicResearchSearchRoute
   ApiPublicResearchSuggestRoute: typeof ApiPublicResearchSuggestRoute
-  ApiPublicStreamProbeRoute: typeof ApiPublicStreamProbeRoute
   ApiPublicAiProxySplatRoute: typeof ApiPublicAiProxySplatRoute
 }
 
@@ -139,13 +126,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicResearchSuggestRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/public/stream-probe': {
-      id: '/api/public/stream-probe'
-      path: '/api/public/stream-probe'
-      fullPath: '/api/public/stream-probe'
-      preLoaderRoute: typeof ApiPublicStreamProbeRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/api/public/ai-proxy/$': {
       id: '/api/public/ai-proxy/$'
       path: '/api/public/ai-proxy/$'
@@ -161,7 +141,6 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicResearchRoute: ApiPublicResearchRoute,
   ApiPublicResearchSearchRoute: ApiPublicResearchSearchRoute,
   ApiPublicResearchSuggestRoute: ApiPublicResearchSuggestRoute,
-  ApiPublicStreamProbeRoute: ApiPublicStreamProbeRoute,
   ApiPublicAiProxySplatRoute: ApiPublicAiProxySplatRoute,
 }
 export const routeTree = rootRouteImport
