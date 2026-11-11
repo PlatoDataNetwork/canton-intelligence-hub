@@ -248,7 +248,7 @@
         <div class="an-actions">
           <button class="an-btn" data-act="new">Start new research</button>
           <button class="an-btn" data-act="copy">Copy</button>
-          <button class="an-btn" data-act="regen">Regenerate</button>
+          <button class="an-btn" data-act="regen" ${slot.status === "running" ? "disabled" : ""}>Regenerate</button>
           <button class="an-btn" data-act="export">Export markdown</button>
         </div>
       </div>
@@ -496,6 +496,36 @@
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   }
 
+  async function copyText(text) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return;
+    } catch {
+      const area = document.createElement("textarea");
+      area.value = text;
+      area.style.cssText = "position:fixed;opacity:0;pointer-events:none";
+      document.body.appendChild(area);
+      area.select();
+      const ok = document.execCommand("copy");
+      area.remove();
+      if (!ok) throw new Error("Copy failed");
+    }
+  }
+
+  function actionResult(button, message) {
+    if (button.classList.contains("an-icon-btn")) {
+      const status = document.querySelector(".an-action-status");
+      if (status) {
+        status.textContent = message;
+        setTimeout(() => { if (status.isConnected) status.textContent = ""; }, 1600);
+      }
+      return;
+    }
+    const original = button.textContent;
+    button.textContent = message;
+    setTimeout(() => { if (button.isConnected) button.textContent = original; }, 1400);
+  }
+
   function bind(C) {
     const mount = document.getElementById("companyContent");
     if (!mount) return;
@@ -526,12 +556,13 @@
       };
     });
 
-    const ask = document.getElementById("anAsk"), go = document.getElementById("anAskGo");
-    if (ask && go) {
+    mount.querySelectorAll(".an-ask").forEach((box) => {
+      const ask = box.querySelector("input"), go = box.querySelector(".an-send");
+      if (!ask || !go) return;
       const submit = () => { const q = ask.value.trim(); if (q) startRun(C, q, "overview"); };
       go.onclick = submit;
       ask.onkeydown = (e) => { if (e.key === "Enter") { e.preventDefault(); submit(); } };
-    }
+    });
 
     const s = store(C.id), run = s.runs[C.state.analystRun];
     mount.querySelectorAll("[data-run]").forEach((b) => {
