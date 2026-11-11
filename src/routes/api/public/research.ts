@@ -10,14 +10,12 @@ const bodySchema = z.object({
   projectId: z.string().min(1).max(120),
   tab: z.string().min(1).max(40),
   question: z.string().min(1).max(500),
-  project: z
-    .object({
-      name: z.string().min(1).max(200),
-      ticker: z.string().max(40).default(""),
-      website: z.string().max(300).default(""),
-      sector: z.string().max(200).default(""),
-    })
-    .default({ name: "" }),
+  project: z.object({
+    name: z.string().min(1).max(200),
+    ticker: z.string().max(40).default(""),
+    website: z.string().max(300).default(""),
+    sector: z.string().max(200).default(""),
+  }),
 });
 
 function sameOrigin(request: Request) {
@@ -46,7 +44,9 @@ function friendlyModelError(error: unknown) {
   return "The research model could not finish this answer. Try again in a moment.";
 }
 
-function sourceBlock(sources: { title: string; host: string; age: string; url: string; description: string }[]) {
+function sourceBlock(
+  sources: { title: string; host: string; age: string; url: string; description: string }[],
+) {
   return sources
     .map((s, i) => `[${i + 1}] ${s.title} — ${s.host}${s.age ? ` (${s.age})` : ""}\n${s.url}\n${s.description}`)
     .join("\n\n");
@@ -79,9 +79,49 @@ export const Route = createFileRoute("/api/public/research")({
         const encoder = new TextEncoder();
         const line = (value: unknown) => encoder.encode(`${JSON.stringify(value)}\n`);
 
+        // Start the model call before the response body so its gateway run id is
+        // available to attach to the response headers.
+        let result: Awaited<ReturnType<typeof import("@/research/responses").createResponsesCall>>["result"] | null =
+          null;
+        let runIdFetch: ReturnType<typeof import("@/research/responses").createResponsesCall>["runIdFetch"] | null =
+          null;
+        let modelUnavailable = "";
+
+        if (tab.needsAnswer && sources.length) {
+          const apiKey = process.env["LOVABLE_API_KEY"];
+          if (!apiKey) {
+            modelUnavailable = "The research model is not configured for this workspace.";
+          } else {
+            const { createResponsesCall, LOVABLE_AI_GATEWAY, RESEARCH_MODEL } = await import(
+              "@/research/responses"
+            );
+            const call = createResponsesCall(
+              request,
+              { baseURL: LOVABLE_AI_GATEWAY, apiKey, model: RESEARCH_MODEL },
+              [
+                {
+                  role: "user",
+                  content:
+                    `Organisation: ${project.name}` +
+                    (project.ticker ? ` (${project.ticker})` : "") +
+                    (project.website ? ` — ${project.website}` : "") +
+                    (project.sector ? ` — ${project.sector}` : "") +
+                    `\n\nQuestion: ${question}\n\nSources:\n${sourceBlock(sources)}\n\n` +
+                    `Answer using only these sources. Cite every claim with its bracketed number, for example [1] or [2][3]. ` +
+                    `If the sources do not answer the question, say "not found in sources" and name what is missing.`,
+                },
+              ],
+              tab.systemPrompt,
+            );
+            result = call.result;
+            runIdFetch = call.runIdFetch;
+          }
+        }
+
         const stream = new ReadableStream<Uint8Array>({
           async start(controller) {
             controller.enqueue(line({ type: "sources", sources }));
+
             if (!tab.needsAnswer) {
               controller.enqueue(line({ type: "done" }));
               controller.close();
@@ -94,38 +134,14 @@ export const Route = createFileRoute("/api/public/research")({
               controller.close();
               return;
             }
-
-            const apiKey = process.env["LOVABLE_API_KEY"];
-            if (!apiKey) {
-              controller.enqueue(line({ type: "error", message: "The research model is not configured." }));
+            if (modelUnavailable) {
+              controller.enqueue(line({ type: "error", message: modelUnavailable }));
               controller.close();
               return;
             }
 
             try {
-              const { createResponsesCall, LOVABLE_AI_GATEWAY, RESEARCH_MODEL } = await import(
-                "@/research/responses"
-              );
-              const { result } = createResponsesCall(
-                request,
-                { baseURL: LOVABLE_AI_GATEWAY, apiKey, model: RESEARCH_MODEL },
-                [
-                  {
-                    role: "user",
-                    content:
-                      `Organisation: ${project.name}` +
-                      (project.ticker ? ` (${project.ticker})` : "") +
-                      (project.website ? ` — ${project.website}` : "") +
-                      (project.sector ? ` — ${project.sector}` : "") +
-                      `\n\nQuestion: ${question}\n\nSources:\n${sourceBlock(sources)}\n\n` +
-                      `Answer using only these sources. Cite every claim with its bracketed number, for example [1] or [2][3]. ` +
-                      `If the sources do not answer the question, say "not found in sources" and name what is missing.`,
-                  },
-                ],
-                tab.systemPrompt,
-              );
-
-              for await (const text of result.textStream) {
+              for await (const text of result!.textStream) {
                 if (text) controller.enqueue(line({ type: "delta", text }));
               }
               controller.enqueue(line({ type: "done" }));
@@ -136,17 +152,13 @@ export const Route = createFileRoute("/api/public/research")({
           },
         });
 
+        const response = new Response(stream, {
+          headers: { "Content-Type": "application/x-ndjson", "Cache-Control": "no-cache, no-transform" },
+        });
+        if (!runIdFetch) return response;
+
         const { withLovableAiGatewayRunIdHeader } = await import("@/research/responses");
-        const { createLovableAiGatewayRunIdFetch, getLovableAiGatewayRunId } = await import("@/research/run-id");
-        // The run id is captured by the wrapper created inside createResponsesCall;
-        // re-create the same wrapper here only to attach the header when present.
-        const gateway = createLovableAiGatewayRunIdFetch(getLovableAiGatewayRunId(request));
-        return withLovableAiGatewayRunIdHeader(
-          new Response(stream, {
-            headers: { "Content-Type": "application/x-ndjson", "Cache-Control": "no-cache, no-transform" },
-          }),
-          gateway,
-        );
+        return withLovableAiGatewayRunIdHeader(response, runIdFetch);
       },
     },
   },
