@@ -26,8 +26,9 @@ export function createResponsesCall(
   config: ResponsesConfig,
   messages: ModelMessage[],
   instructions?: string,
+  existingRunIdFetch?: ReturnType<typeof createLovableAiGatewayRunIdFetch>,
 ) {
-  const runIdFetch = createLovableAiGatewayRunIdFetch(getLovableAiGatewayRunId(request));
+  const runIdFetch = existingRunIdFetch ?? createLovableAiGatewayRunIdFetch(getLovableAiGatewayRunId(request));
   const provider = createOpenAI({
     baseURL: `${config.baseURL.replace(/\/+$/, "").replace(/\/v1$/, "")}/v1`,
     apiKey: config.apiKey,

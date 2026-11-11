@@ -95,15 +95,32 @@ export async function withLovableAiGatewayRunIdHeader(
     });
   }
 
+  if (options.waitForUpstreamHeaders === false) {
+    // Pass the original body straight through. Reading and re-enqueuing it in a
+    // second ReadableStream can hold small first chunks until upstream completes.
+    const headers = getLovableAiGatewayResponseHeaders(undefined, response.headers);
+    new Headers(init).forEach((value, name) => headers.set(name, value));
+    const runId = gateway.getRunId();
+    if (runId) headers.set(LOVABLE_AIG_RUN_ID_HEADER, runId);
+    return new Response(response.body, {
+      status: response.status,
+      statusText: response.statusText,
+      headers: getLovableAiGatewayResponseHeaders(undefined, headers),
+    });
+  }
+
   const reader = response.body.getReader();
   const firstChunk = reader.read();
-  const runId = options.waitForUpstreamHeaders === false ? gateway.getRunId() : await gateway.waitForRunId();
+  const runId = await gateway.waitForRunId();
   const headers = getLovableAiGatewayResponseHeaders(undefined, response.headers);
   new Headers(init).forEach((value, name) => headers.set(name, value));
   if (runId) headers.set(LOVABLE_AIG_RUN_ID_HEADER, runId);
 
   const body = new ReadableStream({
-    async start(controller) {
+    start(controller) {
+      // Return from start immediately; an async start pending on the upstream
+      // answer prevents some runtimes from flushing the already-read chunks.
+      void (async () => {
       try {
         const first = await firstChunk;
         if (first.done) {
@@ -120,6 +137,7 @@ export async function withLovableAiGatewayRunIdHeader(
       } catch (error) {
         controller.error(error);
       }
+      })();
     },
     cancel(reason?: unknown) {
       return reader.cancel(reason);

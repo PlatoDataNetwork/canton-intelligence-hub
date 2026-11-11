@@ -7,6 +7,14 @@
   const TABS = () => CFG().tabs || [];
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const num = (n) => (n == null ? "—" : Number(n).toLocaleString("en-US"));
+  const icons = {
+    up: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M7 10v11H3V10h4Zm0 9h10.2a2 2 0 0 0 2-1.6l1.1-6A2 2 0 0 0 18.3 9H14l.7-3.3A2.4 2.4 0 0 0 12.3 3L7 10Z"/></svg>',
+    down: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M7 14V3H3v11h4Zm0-9h10.2a2 2 0 0 1 2 1.6l1.1 6a2 2 0 0 1-2 2.4H14l.7 3.3a2.4 2.4 0 0 1-2.4 2.7L7 14Z"/></svg>',
+    copy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>',
+    regen: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.9-4M4 4v5h5M4 13a8 8 0 0 0 14.9 4M20 20v-5h-5"/></svg>',
+    globe: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>',
+    send: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m5 12 14-7-4 14-3-5-7-2Z"/><path d="m12 14 7-9"/></svg>',
+  };
 
   /* ---------- store: runs survive tab switches, reloads and navigation ---------- */
   const mem = {};
@@ -22,6 +30,12 @@
       if (parsed && parsed.runs) s = { runs: parsed.runs, order: Array.isArray(parsed.order) ? parsed.order : Object.keys(parsed.runs) };
     } catch { /* corrupt or unavailable storage: start clean */ }
     s.order = s.order.filter((r) => s.runs[r]);
+    Object.values(s.runs).forEach((run) => Object.values(run.results || {}).forEach((slot) => {
+      if (slot.status === "running") {
+        slot.status = "error";
+        slot.error = "The stream was interrupted. Your partial research is saved; choose Regenerate to run it again.";
+      }
+    }));
     return (mem[pid] = s);
   }
 
@@ -39,8 +53,11 @@
   const rid = () => Math.random().toString(36).slice(2, 7) + Date.now().toString(36).slice(-4);
 
   function slotOf(run, tabKey) {
-    run.results[tabKey] ||= { sources: [], answer: "", status: "idle", error: "" };
-    return run.results[tabKey];
+    const slot = run.results[tabKey] ||= { sources: [], answer: "", status: "idle", error: "", phase: "searching" };
+    slot.sources ||= [];
+    slot.answer ||= "";
+    slot.error ||= "";
+    return slot;
   }
 
   function newRun(pid, question, tabKey) {
@@ -128,14 +145,53 @@
 
   function answerPane(run, tabKey, slot) {
     if (tabKey === "sources")
-      return `<div class="an-answer"><h3>What was found</h3><p class="an-none">${slot.sources.length} source${slot.sources.length === 1 ? "" : "s"} collected for this question. Each card links to the original page.</p></div>`;
-    if (!slot.answer && slot.status === "running")
-      return `<div class="an-answer" aria-live="polite"><p class="an-thinking">Reading the sources…<i class="an-caret"></i></p></div>`;
+      return `<div class="an-answer" id="anAnswer"><h3>What was found</h3><p class="an-none">${slot.sources.length} source${slot.sources.length === 1 ? "" : "s"} collected for this question. Each card links to the original page.</p></div>`;
+    if (!slot.answer && slot.status === "running") {
+      const message = slot.phase === "searching" ? "Finding public sources…" : `Reading ${slot.sources.length || "the"} sources and preparing the analysis…`;
+      return `<div class="an-answer" id="anAnswer" aria-live="polite"><p class="an-thinking"><span class="an-stream-pulse"></span>${esc(message)}<i class="an-caret"></i></p></div>`;
+    }
     if (!slot.answer && slot.status === "error")
-      return `<div class="an-answer an-bad"><h3>Could not finish</h3><p>${esc(slot.error || "The research model did not answer.")}</p><button class="an-btn" data-act="regen">Try again</button></div>`;
+      return `<div class="an-answer an-bad" id="anAnswer"><h3>Could not finish</h3><p>${esc(slot.error || "The research model did not answer.")}</p><button class="an-btn" data-act="regen">Try again</button></div>`;
     if (!slot.answer)
-      return `<div class="an-answer"><p class="an-none">Nothing has been written for this angle yet.</p></div>`;
-    return `<div class="an-answer" aria-live="polite">${markdown(slot.answer, slot.sources)}${slot.status === "running" ? '<i class="an-caret"></i>' : ""}</div>`;
+      return `<div class="an-answer" id="anAnswer"><p class="an-none">Nothing has been written for this angle yet.</p></div>`;
+    const interrupted = slot.status === "error" ? `<div class="an-inline-error"><p>${esc(slot.error)}</p><button class="an-btn" data-act="regen">Regenerate</button></div>` : "";
+    return `<div class="an-answer" id="anAnswer" aria-live="polite">${markdown(slot.answer, slot.sources)}${slot.status === "running" ? '<i class="an-caret"></i>' : ""}${interrupted}</div>`;
+  }
+
+  function sourceChips(slot, expanded) {
+    if (!expanded || !slot.sources.length) return "";
+    return `<section class="an-source-collection" id="anSourceCollection"><h3>Sources</h3><div class="an-source-chips">${slot.sources.map((s) => `<a class="an-source-chip" href="${esc(s.url)}" target="_blank" rel="noopener noreferrer" title="${esc(s.title || s.host)}">${s.favicon ? `<img src="${esc(s.favicon)}" alt="" loading="lazy" onerror="this.remove()">` : '<span class="an-src-glyph"></span>'}<span>${esc(s.title || s.host)}</span></a>`).join("")}</div></section>`;
+  }
+
+  function reportFooter(C, run, tabKey, slot) {
+    if (slot.status !== "done") return "";
+    const expanded = C.state.analystSourceList !== false;
+    const when = new Date(slot.completedAt || run.createdAt).toLocaleString("en-US", { year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit" });
+    return `<footer class="an-report-footer">
+      <div class="an-signature"><span>— <b>infiniti</b> research.</span><time>Generated ${esc(when)}</time></div>
+      <div class="an-report-toolbar">
+        <div class="an-report-actions">
+          <button class="an-icon-btn ${slot.feedback === "up" ? "selected" : ""}" data-act="like" aria-label="Helpful answer" title="Helpful answer" aria-pressed="${slot.feedback === "up"}">${icons.up}</button>
+          <button class="an-icon-btn ${slot.feedback === "down" ? "selected" : ""}" data-act="dislike" aria-label="Unhelpful answer" title="Unhelpful answer" aria-pressed="${slot.feedback === "down"}">${icons.down}</button>
+          <button class="an-icon-btn" data-act="copy" aria-label="Copy answer" title="Copy answer">${icons.copy}</button>
+          <button class="an-icon-btn" data-act="regen" aria-label="Regenerate answer" title="Regenerate answer">${icons.regen}</button>
+          <span class="an-action-status" role="status">${esc(C.state.analystActionNote || "")}</span>
+        </div>
+        <button class="an-sources-toggle" data-act="sources" aria-expanded="${expanded}" aria-controls="anSourceCollection">${icons.globe}${num(slot.sources.length)} source${slot.sources.length === 1 ? "" : "s"}</button>
+      </div>
+      ${sourceChips(slot, expanded)}
+    </footer>`;
+  }
+
+  function askComposer(C, kind) {
+    const f = fields(C);
+    return `<div class="an-ask-wrap ${kind === "run" ? "an-run-ask" : ""}">
+      <div class="an-ask">
+        <input type="search" maxlength="500" placeholder="Ask me anything about ${esc(f.name)}…" aria-label="Ask a research question about ${esc(f.name)}">
+        <button class="an-send" aria-label="Run research">${icons.send}</button>
+      </div>
+      <p class="an-disclaimer">AI-generated research is for informational purposes only · Not investment advice</p>
+    </div>`;
   }
 
   function historyPanel(C, s, activeId) {
@@ -180,13 +236,7 @@
         <span class="an-tag">${esc(f.name)} · ${esc(p.tag)}</span><span class="an-text">${esc(fill(p.text, f))}</span><span class="an-card-foot">Generate analysis <span>→</span></span></button>`).join("")}</div>
       ${cfg.generateAiPrompts ? `<section class="an-suggestions" id="anAiGroup"><div class="an-cards" id="anAiCards">${[0, 1, 2].map(() => '<div class="an-card skel"><i class="an-skel-line"></i><i class="an-skel-line w"></i></div>').join("")}</div></section>` : ""}
       ${cfg.generateAiPrompts ? `<div class="an-lib-actions"><button class="an-btn" data-act="refresh-prompts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.9-4M4 4v5h5M4 13a8 8 0 0 0 14.9 4M20 20v-5h-5"></path></svg>Regenerate prompts</button></div>` : ""}
-      <div class="an-ask-wrap">
-        <div class="an-ask">
-          <input id="anAsk" type="search" maxlength="500" placeholder="Ask me anything about ${esc(f.name)}…" aria-label="Ask a research question about ${esc(f.name)}">
-          <button class="an-send" id="anAskGo" aria-label="Run research"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m5 12 14-7-4 14-3-5-7-2Z"></path><path d="m12 14 7-9"></path></svg></button>
-        </div>
-        <p class="an-disclaimer">AI-generated research is for informational purposes only · Not investment advice</p>
-      </div>
+      ${askComposer(C, "library")}
     </div>`;
   }
 
@@ -198,27 +248,34 @@
         <div class="an-actions">
           <button class="an-btn" data-act="new">Start new research</button>
           <button class="an-btn" data-act="copy">Copy</button>
-          <button class="an-btn" data-act="regen">Regenerate</button>
+          <button class="an-btn" data-act="regen" ${slot.status === "running" ? "disabled" : ""}>Regenerate</button>
           <button class="an-btn" data-act="export">Export markdown</button>
         </div>
       </div>
       ${subTabs(C, run, tabKey)}
       <div class="an-grid">
-        <div class="an-col an-col-src"><h3 class="an-col-h">Sources</h3>${sourcesRail(slot)}</div>
-        <div class="an-col">${answerPane(run, tabKey, slot)}</div>
+        <div class="an-col an-col-report">
+          <div id="anAnswerMount">${answerPane(run, tabKey, slot)}</div>
+          ${reportFooter(C, run, tabKey, slot)}
+          ${slot.status === "done" && slot.answer ? followUps(C, run) : ""}
+          ${slot.status === "done" ? askComposer(C, "run") : ""}
+        </div>
+        <aside class="an-col an-col-src" aria-label="Research sources"><h3 class="an-col-h">Sources <span>${num(slot.sources.length)}</span></h3><div id="anSourceRail">${sourcesRail(slot)}</div></aside>
       </div>
-      ${slot.status === "done" && slot.answer ? followUps(C, run) : ""}
       ${historyPanel(C, s, run.id)}
     </div>`;
   }
 
   function followUps(C, run) {
     const f = fields(C), used = new Set(store(C.id).order.map((id) => store(C.id).runs[id].question));
-    const next = (CFG().prompts || []).filter((p) => !used.has(fill(p.text, f)) && p.tab !== run.tab).slice(0, 3);
+    const next = (CFG().prompts || [])
+      .filter((p) => !used.has(fill(p.text, f)) && p.tab !== "sources")
+      .sort((a, b) => Number(b.tab === run.tab) - Number(a.tab === run.tab))
+      .slice(0, 3);
     if (!next.length) return "";
-    return `<div class="an-follow"><span>Follow up</span>${next
-      .map((p) => `<button class="an-chip" data-prompt="${esc(p.id)}">${esc(fill(p.text, f))}</button>`)
-      .join("")}</div>`;
+    return `<section class="an-follow"><h3>You may also want to ask</h3><div class="an-follow-list">${next
+      .map((p) => `<button class="an-follow-row" data-prompt="${esc(p.id)}"><span>${esc(fill(p.text, f))}</span><span class="an-follow-ask">Ask <b>→</b></span></button>`)
+      .join("")}</div></section>`;
   }
 
   function view(C) {
@@ -232,6 +289,7 @@
   /* ---------- streaming ---------- */
   let version = 0;
   const running = new Set();
+  const streamPaints = new Map(), streamSaves = new Map();
 
   function paint(C) {
     const mount = document.getElementById("companyContent");
@@ -240,19 +298,65 @@
     bind(C);
   }
 
+  function bindCitations(mount) {
+    mount.querySelectorAll(".an-cite").forEach((a) => {
+      a.onmouseenter = () => document.getElementById(`an-src-${a.dataset.i}`)?.classList.add("pulse");
+      a.onmouseleave = () => document.getElementById(`an-src-${a.dataset.i}`)?.classList.remove("pulse");
+      a.onclick = (e) => e.stopPropagation();
+    });
+  }
+
+  function paintStreamAnswer(C, run, tabKey, slot) {
+    const mount = document.getElementById("anAnswerMount");
+    if (!mount) return;
+    mount.innerHTML = answerPane(run, tabKey, slot);
+    bindCitations(mount);
+  }
+
+  function paintStreamSources(slot) {
+    const rail = document.getElementById("anSourceRail");
+    if (rail) rail.innerHTML = sourcesRail(slot);
+    const count = document.querySelector(".an-col-h span");
+    if (count) count.textContent = num(slot.sources.length);
+  }
+
+  function queueStreamPaint(C, run, tabKey, slot, same) {
+    const key = run.id + tabKey;
+    if (!streamPaints.has(key)) {
+      streamPaints.set(key, setTimeout(() => {
+        streamPaints.delete(key);
+        if (same()) paintStreamAnswer(C, run, tabKey, slot);
+      }, 40));
+    }
+    if (!streamSaves.has(key)) {
+      streamSaves.set(key, setTimeout(() => {
+        streamSaves.delete(key);
+        persist(C.id);
+      }, 500));
+    }
+  }
+
+  function clearStreamTimers(key) {
+    clearTimeout(streamPaints.get(key));
+    clearTimeout(streamSaves.get(key));
+    streamPaints.delete(key);
+    streamSaves.delete(key);
+  }
+
   async function runTab(C, run, tabKey) {
-    const slot = slotOf(run, tabKey);
-    if (running.has(run.id + tabKey)) return;
-    running.add(run.id + tabKey);
+    const slot = slotOf(run, tabKey), key = run.id + tabKey;
+    if (running.has(key)) return;
+    running.add(key);
     slot.status = "running";
+    slot.phase = "searching";
     slot.error = "";
+    delete slot.completedAt;
+    persist(C.id);
     paint(C);
 
-    /* Keep painting while this run+angle is what the user is looking at. Switching
-       away pauses the redraw, not the stream — coming back resumes it. */
+    /* Switching tabs only pauses painting. The stream and its saved run continue. */
     const same = () => C.state.companyTab === "analyst" && C.state.analystRun === run.id && C.state.analystTab === tabKey;
     try {
-      // Sources first: the reader sees what is being read while the answer is written.
       const sres = await fetch("/api/public/research-search", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -261,7 +365,12 @@
       const sj = await sres.json().catch(() => null);
       if (!sres.ok || !Array.isArray(sj?.sources)) throw new Error(sj?.error || "Web search could not be reached. Try again in a moment.");
       slot.sources = sj.sources;
-      if (same()) paint(C);
+      slot.phase = "reading";
+      persist(C.id);
+      if (same()) {
+        paintStreamSources(slot);
+        paintStreamAnswer(C, run, tabKey, slot);
+      }
 
       if (TABS().find((t) => t.key === tabKey)?.answer !== false) {
         const res = await fetch("/api/public/research", {
@@ -275,31 +384,54 @@
         }
         const reader = res.body.getReader(), dec = new TextDecoder();
         let buf = "";
+        const consume = (line) => {
+          if (!line.trim()) return;
+          let ev;
+          try { ev = JSON.parse(line); } catch { return; }
+          if (ev.type === "sources") {
+            slot.sources = Array.isArray(ev.sources) ? ev.sources : slot.sources;
+            if (same()) paintStreamSources(slot);
+          } else if (ev.type === "status") slot.phase = ev.status || "reading";
+          else if (ev.type === "delta") { slot.answer += ev.text || ""; slot.phase = "writing"; }
+          else if (ev.type === "error") {
+            slot.error = ev.message || "Research failed.";
+            slot.status = "error";
+            slot.completedAt = new Date().toISOString();
+          } else if (ev.type === "done") {
+            slot.status = "done";
+            slot.completedAt = new Date().toISOString();
+          }
+          if (same()) queueStreamPaint(C, run, tabKey, slot, same);
+        };
         for (;;) {
           const { done, value } = await reader.read();
           if (done) break;
           buf += dec.decode(value, { stream: true });
           let nl;
           while ((nl = buf.indexOf("\n")) >= 0) {
-            const line = buf.slice(0, nl).trim();
+            const line = buf.slice(0, nl);
             buf = buf.slice(nl + 1);
-            if (!line) continue;
-            let ev;
-            try { ev = JSON.parse(line); } catch { continue; }
-            if (ev.type === "sources") slot.sources = Array.isArray(ev.sources) ? ev.sources : slot.sources;
-            else if (ev.type === "delta") slot.answer += ev.text || "";
-            else if (ev.type === "error") { slot.error = ev.message || "Research failed."; slot.status = "error"; }
-            else if (ev.type === "done") slot.status = "done";
-            if (same()) paint(C);
+            consume(line);
           }
         }
+        buf += dec.decode();
+        if (buf.trim()) consume(buf);
       }
-      if (slot.status === "running") slot.status = "done";
+      if (slot.status === "running") {
+        slot.status = "done";
+        slot.completedAt = new Date().toISOString();
+      }
+      if (slot.status === "done" && TABS().find((t) => t.key === tabKey)?.answer !== false && !slot.answer.trim()) {
+        slot.status = "error";
+        slot.error = "The research model returned an empty answer. Choose Regenerate to try again.";
+      }
     } catch (e) {
       slot.error = e instanceof Error ? e.message : "Research failed.";
       slot.status = "error";
+      slot.completedAt = new Date().toISOString();
     }
-    running.delete(run.id + tabKey);
+    running.delete(key);
+    clearStreamTimers(key);
     persist(C.id);
     if (same()) paint(C);
   }
@@ -364,6 +496,36 @@
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   }
 
+  async function copyText(text) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return;
+    } catch {
+      const area = document.createElement("textarea");
+      area.value = text;
+      area.style.cssText = "position:fixed;opacity:0;pointer-events:none";
+      document.body.appendChild(area);
+      area.select();
+      const ok = document.execCommand("copy");
+      area.remove();
+      if (!ok) throw new Error("Copy failed");
+    }
+  }
+
+  function actionResult(button, message) {
+    if (button.classList.contains("an-icon-btn")) {
+      const status = document.querySelector(".an-action-status");
+      if (status) {
+        status.textContent = message;
+        setTimeout(() => { if (status.isConnected) status.textContent = ""; }, 1600);
+      }
+      return;
+    }
+    const original = button.textContent;
+    button.textContent = message;
+    setTimeout(() => { if (button.isConnected) button.textContent = original; }, 1400);
+  }
+
   function bind(C) {
     const mount = document.getElementById("companyContent");
     if (!mount) return;
@@ -394,12 +556,13 @@
       };
     });
 
-    const ask = document.getElementById("anAsk"), go = document.getElementById("anAskGo");
-    if (ask && go) {
+    mount.querySelectorAll(".an-ask").forEach((box) => {
+      const ask = box.querySelector("input"), go = box.querySelector(".an-send");
+      if (!ask || !go) return;
       const submit = () => { const q = ask.value.trim(); if (q) startRun(C, q, "overview"); };
       go.onclick = submit;
       ask.onkeydown = (e) => { if (e.key === "Enter") { e.preventDefault(); submit(); } };
-    }
+    });
 
     const s = store(C.id), run = s.runs[C.state.analystRun];
     mount.querySelectorAll("[data-run]").forEach((b) => {
@@ -417,29 +580,48 @@
         const act = b.dataset.act;
         if (act === "history") { C.state.analystHistory = !C.state.analystHistory; paint(C); return; }
         if (act === "refresh-prompts") { version++; paint(C); return; }
-        if (act === "new") { C.state.analystMode = "library"; paint(C); return; }
+        if (act === "new") {
+          C.state.analystMode = "library";
+          C.state.analystRun = null;
+          const hash = `#/project/${encodeURIComponent(C.id)}?tab=analyst&new=1`;
+          if (location.hash !== hash) location.hash = hash; else paint(C);
+          return;
+        }
         if (!run) return;
-        if (act === "export") return exportRun(C, run);
+        const key = C.state.analystTab, slot = slotOf(run, key);
+        if (act === "export") { exportRun(C, run); actionResult(b, "Exported"); return; }
+        if (act === "sources") { C.state.analystSourceList = C.state.analystSourceList === false; paint(C); return; }
+        if (act === "like" || act === "dislike") {
+          const value = act === "like" ? "up" : "down";
+          slot.feedback = slot.feedback === value ? "" : value;
+          slot.feedbackAt = new Date().toISOString();
+          C.state.analystActionNote = slot.feedback ? "Feedback saved" : "Feedback removed";
+          persist(C.id);
+          paint(C);
+          setTimeout(() => {
+            C.state.analystActionNote = "";
+            const status = document.querySelector(".an-action-status");
+            if (status) status.textContent = "";
+          }, 1600);
+          return;
+        }
         if (act === "copy") {
-          const slot = run.results[C.state.analystTab];
-          try { await navigator.clipboard.writeText(`${run.question}\n\n${slot?.answer || ""}`); b.textContent = "Copied"; setTimeout(() => (b.textContent = "Copy"), 1400); }
-          catch { b.textContent = "Copy failed"; setTimeout(() => (b.textContent = "Copy"), 1400); }
+          const sourceText = slot.sources.map((s, i) => `[${i + 1}] ${s.title} — ${s.url}`).join("\n");
+          try {
+            await copyText(`${run.question}\n\n${slot.answer || sourceText}`);
+            actionResult(b, "Copied");
+          } catch { actionResult(b, "Copy failed"); }
           return;
         }
         if (act === "regen") {
-          const key = C.state.analystTab;
-          run.results[key] = { sources: [], answer: "", status: "idle", error: "" };
+          if (running.has(run.id + key)) return;
+          run.results[key] = { sources: [], answer: "", status: "idle", error: "", phase: "searching" };
           runTab(C, run, key);
         }
       };
     });
 
-    // citation hover → pulse the matching source card
-    mount.querySelectorAll(".an-cite").forEach((a) => {
-      a.onmouseenter = () => document.getElementById(`an-src-${a.dataset.i}`)?.classList.add("pulse");
-      a.onmouseleave = () => document.getElementById(`an-src-${a.dataset.i}`)?.classList.remove("pulse");
-      a.onclick = (e) => e.stopPropagation();
-    });
+    bindCitations(mount);
 
     if (document.getElementById("anAiGroup")) loadSuggestions(C);
   }
