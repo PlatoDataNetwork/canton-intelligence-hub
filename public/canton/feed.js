@@ -99,7 +99,7 @@
       <div class="feed-story-actions"><a class="action-btn primary" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">Read original ↗</a>${first ? `<button type="button" class="action-btn" data-feed-analyse="${esc(first)}">Analyse ${esc(C.P[first].name)}</button>` : ''}</div>
       <section class="feed-context"><h3>Signal context</h3><dl><div><dt>Topic</dt><dd>${esc(topicOf(item))}</dd></div><div><dt>Provenance</dt><dd>${esc(provenance)}</dd></div><div><dt>Registry relevance</dt><dd>${projects.length ? `${projects.length} matched ${projects.length === 1 ? 'company' : 'companies'}` : 'Canton Network — network-wide story'}</dd></div></dl></section>
       <section class="feed-related"><h3>${projects.length ? 'Related registry projects' : 'Scope'}</h3><div>${projectChips(item, 12)}</div></section>
-      <p class="feed-source-note">The summary above is the source-provided snippet, not an AI-written conclusion. Reporting remains with the original publisher.</p>
+      <p class="feed-source-note">${item.description ? 'The summary above is the source-provided snippet, not an AI-written conclusion.' : 'The registry index does not duplicate the article body; use the original source for the full report.'} Reporting remains with the original publisher.</p>
     </article>`;
   }
   function listItem(item) {
