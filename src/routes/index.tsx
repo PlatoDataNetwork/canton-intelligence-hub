@@ -26,7 +26,7 @@ function Index() {
       `}</style>
       <iframe
         className="canton-frame"
-        src="/canton/index.html?v=17"
+        src="/canton/index.html?v=18"
         title="Canton Intelligence"
       />
     </>
