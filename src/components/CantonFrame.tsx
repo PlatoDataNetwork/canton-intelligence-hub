@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { AnalystChat } from "./AnalystChat";
 
 /** Hosts the static dashboard and mirrors its in-frame page to the address bar. */
 export function CantonFrame({ initialPath }: { initialPath: string }) {
@@ -26,6 +27,7 @@ export function CantonFrame({ initialPath }: { initialPath: string }) {
         @media (max-width:640px){.canton-frame{top:calc(45px * var(--z));height:calc(100vh - 45px * var(--z));height:calc(100dvh - 45px * var(--z));}}
       `}</style>
       <iframe className="canton-frame" src={src} title="Canton Intelligence" />
+      <AnalystChat page={() => window.location.pathname} />
     </>
   );
 }

@@ -29,3 +29,4 @@ use the editor.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
 - The outer `/` and `/$` routes host the static dashboard in an iframe; the dashboard posts `ci:route` messages and the parent mirrors them into the address bar with replaceState (the iframe's hash changes already create history entries, so pushing would double Back).
+- Analyst chat and MCP server share `src/lib/analyst/search.ts` over the static snapshot `src/lib/analyst/knowledge.json` (rebuilt from `public/canton/data/*`, incl. scraped homepages in `sites.json`); keeps answers grounded and the Worker free of runtime scraping.

@@ -12,6 +12,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import type { Plugin } from "vite";
+import { mcpPlugin } from "@lovable.dev/mcp-js/stacks/tanstack/vite";
 
 /* The static Canton app is hosted byte-for-byte at public/canton/index.html.
    Production serves that file directly; in dev, TanStack's SPA fallback claims
@@ -28,9 +29,13 @@ const cantonDevEntry = (): Plugin => ({
     // incremental behaviour as the Worker response used in production.
     server.middlewares.use(async (req, res, next) => {
       const url = ((req?.url || "").split("?")[0] || "").replace(/\/+$/, "") || "/";
-      if (url !== "/api/public/research" || req?.method !== "POST" || !req || !res) return next();
+      const STREAM_ROUTES: Record<string, string> = {
+        "/api/public/research": "/src/routes/api/public/research.ts",
+        "/api/public/analyst-chat": "/src/routes/api/public/analyst-chat.ts",
+      };
+      if (!STREAM_ROUTES[url] || req?.method !== "POST" || !req || !res) return next();
       try {
-        const module = await server.ssrLoadModule("/src/routes/api/public/research.ts");
+        const module = await server.ssrLoadModule(STREAM_ROUTES[url]!);
         const route = module["Route"] as unknown as {
           options: { server: { handlers: { POST: (args: { request: Request }) => Promise<Response> } } };
         };
@@ -100,6 +105,6 @@ export default defineConfig({
     server: { entry: "server" },
   },
   vite: {
-    plugins: [cantonDevEntry()],
+    plugins: [cantonDevEntry(), mcpPlugin()],
   },
 });

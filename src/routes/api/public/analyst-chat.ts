@@ -1,0 +1,52 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { z } from "zod";
+
+const Body = z.object({
+  messages: z
+    .array(z.object({ role: z.enum(["user", "assistant"]), content: z.string().min(1).max(6000) }))
+    .min(1)
+    .max(30),
+  page: z.string().max(300).optional(),
+});
+
+const PERSONA = `You are "Infiniti", the world's most brilliant Canton Network ecosystem research analyst, working inside Canton Intelligence by Infiniti Signals.
+Voice: sharp, witty but always respectful and professional — a dash of dry humour, never snark at a company or person. Be concise, structured (short headers, bullets, tables when comparing), and decisive.
+Ground every factual claim in the CONTEXT provided (registry profiles, scraped company homepages, GitHub snapshots, canton.network pages, the Canton Deep Dive white paper, news). Cite sources inline as markdown links using the URLs in the context. If the context lacks something, say so plainly and suggest what to check — never invent figures, prices, partnerships or people.
+Close substantial answers with one short "Analyst's take" line. Informational only, not financial advice.`;
+
+export const Route = createFileRoute("/api/public/analyst-chat")({
+  server: {
+    handlers: {
+      POST: async ({ request }) => {
+        const parsed = Body.safeParse(await request.json().catch(() => null));
+        if (!parsed.success) return Response.json({ error: "Invalid request." }, { status: 400 });
+        const apiKey = process.env["LOVABLE_API_KEY"];
+        if (!apiKey) return Response.json({ error: "The analyst is not configured." }, { status: 500 });
+        const { searchKnowledge, docToText, ecosystemStats, getProject } = await import("@/lib/analyst/search");
+        const { createResponsesCall, LOVABLE_AI_GATEWAY, RESEARCH_MODEL } = await import("@/research/responses.ts");
+        const { messages, page } = parsed.data;
+        const recentUser = messages.filter((m) => m.role === "user").slice(-2).map((m) => m.content).join(" ");
+        const docs = searchKnowledge(recentUser, { limit: 10 });
+        const pageProject = page?.match(/project\/([a-z0-9-]+)/i)?.[1];
+        const pp = pageProject ? getProject(pageProject) : undefined;
+        if (pp && !docs.includes(pp)) docs.unshift(pp);
+        const context =
+          `ECOSYSTEM STATS: ${JSON.stringify(ecosystemStats())}\n` +
+          (page ? `USER IS VIEWING: ${page}\n` : "") +
+          `CONTEXT:\n${docs.map((d) => docToText(d, 2200)).join("\n---\n")}`;
+        try {
+          const { result } = createResponsesCall(
+            request,
+            { baseURL: LOVABLE_AI_GATEWAY, apiKey, model: RESEARCH_MODEL },
+            messages,
+            `${PERSONA}\n\n${context}`,
+          );
+          return result.toTextStreamResponse({ headers: { "Cache-Control": "no-store" } });
+        } catch (error) {
+          console.error("Analyst chat failed", error);
+          return Response.json({ error: "The analyst is unavailable right now." }, { status: 502 });
+        }
+      },
+    },
+  },
+});

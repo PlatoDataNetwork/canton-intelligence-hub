@@ -11,6 +11,9 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as SplatRouteImport } from './routes/$'
+import { Route as McpRouteImport } from './routes/mcp'
+import { Route as Char91DotwellKnownChar93OauthProtectedResourceRouteImport } from './routes/[.well-known]/oauth-protected-resource'
+import { Route as ApiPublicAnalystChatRouteImport } from './routes/api/public/analyst-chat'
 import { Route as ApiPublicCantonArticleRouteImport } from './routes/api/public/canton-article'
 import { Route as ApiPublicCantonFeedRouteImport } from './routes/api/public/canton-feed'
 import { Route as ApiPublicResearchRouteImport } from './routes/api/public/research'
@@ -26,6 +29,22 @@ const IndexRoute = IndexRouteImport.update({
 const SplatRoute = SplatRouteImport.update({
   id: '/$',
   path: '/$',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const McpRoute = McpRouteImport.update({
+  id: '/mcp',
+  path: '/mcp',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const Char91DotwellKnownChar93OauthProtectedResourceRoute =
+  Char91DotwellKnownChar93OauthProtectedResourceRouteImport.update({
+    id: '/.well-known/oauth-protected-resource',
+    path: '/.well-known/oauth-protected-resource',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiPublicAnalystChatRoute = ApiPublicAnalystChatRouteImport.update({
+  id: '/api/public/analyst-chat',
+  path: '/api/public/analyst-chat',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiPublicCantonArticleRoute = ApiPublicCantonArticleRouteImport.update({
@@ -63,6 +82,9 @@ const ApiPublicAiProxySplatRoute = ApiPublicAiProxySplatRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/$': typeof SplatRoute
+  '/mcp': typeof McpRoute
+  '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
+  '/api/public/analyst-chat': typeof ApiPublicAnalystChatRoute
   '/api/public/canton-article': typeof ApiPublicCantonArticleRoute
   '/api/public/canton-feed': typeof ApiPublicCantonFeedRoute
   '/api/public/research': typeof ApiPublicResearchRoute
@@ -73,6 +95,9 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/$': typeof SplatRoute
+  '/mcp': typeof McpRoute
+  '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
+  '/api/public/analyst-chat': typeof ApiPublicAnalystChatRoute
   '/api/public/canton-article': typeof ApiPublicCantonArticleRoute
   '/api/public/canton-feed': typeof ApiPublicCantonFeedRoute
   '/api/public/research': typeof ApiPublicResearchRoute
@@ -84,6 +109,9 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/$': typeof SplatRoute
+  '/mcp': typeof McpRoute
+  '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
+  '/api/public/analyst-chat': typeof ApiPublicAnalystChatRoute
   '/api/public/canton-article': typeof ApiPublicCantonArticleRoute
   '/api/public/canton-feed': typeof ApiPublicCantonFeedRoute
   '/api/public/research': typeof ApiPublicResearchRoute
@@ -96,6 +124,9 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/$'
+    | '/mcp'
+    | '/.well-known/oauth-protected-resource'
+    | '/api/public/analyst-chat'
     | '/api/public/canton-article'
     | '/api/public/canton-feed'
     | '/api/public/research'
@@ -106,6 +137,9 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/$'
+    | '/mcp'
+    | '/.well-known/oauth-protected-resource'
+    | '/api/public/analyst-chat'
     | '/api/public/canton-article'
     | '/api/public/canton-feed'
     | '/api/public/research'
@@ -116,6 +150,9 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/$'
+    | '/mcp'
+    | '/.well-known/oauth-protected-resource'
+    | '/api/public/analyst-chat'
     | '/api/public/canton-article'
     | '/api/public/canton-feed'
     | '/api/public/research'
@@ -127,6 +164,9 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   SplatRoute: typeof SplatRoute
+  McpRoute: typeof McpRoute
+  Char91DotwellKnownChar93OauthProtectedResourceRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
+  ApiPublicAnalystChatRoute: typeof ApiPublicAnalystChatRoute
   ApiPublicCantonArticleRoute: typeof ApiPublicCantonArticleRoute
   ApiPublicCantonFeedRoute: typeof ApiPublicCantonFeedRoute
   ApiPublicResearchRoute: typeof ApiPublicResearchRoute
@@ -149,6 +189,27 @@ declare module '@tanstack/react-router' {
       path: '/$'
       fullPath: '/$'
       preLoaderRoute: typeof SplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mcp': {
+      id: '/mcp'
+      path: '/mcp'
+      fullPath: '/mcp'
+      preLoaderRoute: typeof McpRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/.well-known/oauth-protected-resource': {
+      id: '/.well-known/oauth-protected-resource'
+      path: '/.well-known/oauth-protected-resource'
+      fullPath: '/.well-known/oauth-protected-resource'
+      preLoaderRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/analyst-chat': {
+      id: '/api/public/analyst-chat'
+      path: '/api/public/analyst-chat'
+      fullPath: '/api/public/analyst-chat'
+      preLoaderRoute: typeof ApiPublicAnalystChatRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/public/canton-article': {
@@ -199,6 +260,10 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   SplatRoute: SplatRoute,
+  McpRoute: McpRoute,
+  Char91DotwellKnownChar93OauthProtectedResourceRoute:
+    Char91DotwellKnownChar93OauthProtectedResourceRoute,
+  ApiPublicAnalystChatRoute: ApiPublicAnalystChatRoute,
   ApiPublicCantonArticleRoute: ApiPublicCantonArticleRoute,
   ApiPublicCantonFeedRoute: ApiPublicCantonFeedRoute,
   ApiPublicResearchRoute: ApiPublicResearchRoute,
