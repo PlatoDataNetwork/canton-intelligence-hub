@@ -41,7 +41,8 @@ const LANGUAGES: Array<[string, string]> = [
 
 const CSS = `
 .partner-bar{background:#0a0a0a;border-bottom:1px solid #232327;color-scheme:dark;zoom:var(--z,1)}
-.partner-bar .pb-in{display:flex;align-items:center;gap:14px;height:52px;padding:0 24px;max-width:1440px;margin:0 auto}
+.partner-bar .pb-in{display:flex;align-items:center;gap:14px;height:52px;padding:0 24px;padding-right:max(24px,calc((100% - 1672px)/2 + 24px));margin:0 auto}
+.partner-bar.sb-collapsed .pb-in{padding-right:max(24px,calc((100% - 1440px)/2 + 24px))}
 .partner-bar a{display:inline-flex;align-items:center;border-radius:6px;outline-offset:4px}
 .partner-bar a:focus-visible{outline:2px solid #e6ff6a}
 .partner-bar img{display:block;height:25px;width:auto}
@@ -55,8 +56,11 @@ const CSS = `
 .pb-lang-menu{position:absolute;right:0;top:42px;z-index:30;display:grid;min-width:170px;max-height:360px;overflow:auto;padding:6px;background:#111113;border:1px solid #2e2e34;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
 .pb-lang-menu button{background:none;border:0;text-align:left;padding:7px 10px;border-radius:6px;color:#b4b4ba;cursor:pointer;font-size:12.5px;white-space:nowrap}
 .pb-lang-menu button:hover{background:#17171a;color:#f2f2f3}
+@media (max-width:900px){
+  .partner-bar .pb-in,.partner-bar.sb-collapsed .pb-in{padding-inline:16px}
+}
 @media (max-width:640px){
-  .partner-bar .pb-in{height:44px;padding:0 16px;gap:10px}
+  .partner-bar .pb-in{height:44px;gap:10px}
   .partner-bar img{height:20px}
   .pb-btn{width:30px;height:30px}
   .pb-lang-menu{top:38px}
@@ -95,12 +99,14 @@ const MoonIcon = (
 export function PartnerBar() {
   const [theme, setTheme] = useState<"dark" | "light">("dark");
   const [langOpen, setLangOpen] = useState(false);
+  const [sideHidden, setSideHidden] = useState(false);
   const langRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     try {
       const stored = localStorage.getItem("ci-theme");
       if (stored === "light" || stored === "dark") setTheme(stored);
+      setSideHidden(localStorage.getItem("ci-side") === "1");
     } catch {
       /* storage unavailable */
     }
@@ -111,7 +117,9 @@ export function PartnerBar() {
       if (langRef.current && !langRef.current.contains(e.target as Node)) setLangOpen(false);
     };
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setLangOpen(false);
+      if (e.key !== "Escape") return;
+      setLangOpen(false);
+      sendCiCommand({ type: "ci:cmd", cmd: "close-drawer" });
     };
     document.addEventListener("pointerdown", onPointerDown);
     document.addEventListener("keydown", onKeyDown);
@@ -121,7 +129,10 @@ export function PartnerBar() {
     };
   }, []);
 
-  const toggleSidebar = () => sendCiCommand({ type: "ci:cmd", cmd: "sidebar" });
+  const toggleSidebar = () => {
+    setSideHidden((hidden) => !hidden);
+    sendCiCommand({ type: "ci:cmd", cmd: "sidebar" });
+  };
 
   const toggleTheme = () => {
     const next = theme === "dark" ? "light" : "dark";
