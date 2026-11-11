@@ -12,3 +12,4 @@
 - [ ] Remove the past-research panel from the bottom of run pages.
 - [ ] Keep the ask-anything composer visible while research is streaming.
 - [ ] Prevent research completion from reloading or redirecting away from the active run.
+- [ ] Remove the orb beside the Canton Intelligence wordmark.
