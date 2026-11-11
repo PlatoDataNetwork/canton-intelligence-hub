@@ -158,7 +158,11 @@ export const Route = createFileRoute("/api/public/research")({
         if (!runIdFetch) return response;
 
         const { withLovableAiGatewayRunIdHeader } = await import("@/research/responses");
-        return withLovableAiGatewayRunIdHeader(response, runIdFetch);
+        // Never await the gateway run id here: the stream must reach the browser
+        // while the answer is still being written.
+        return await withLovableAiGatewayRunIdHeader(response, runIdFetch, undefined, {
+          waitForUpstreamHeaders: false,
+        });
       },
     },
   },
