@@ -102,8 +102,6 @@
   /* ---------- views ---------- */
   function subTabs(C, run, tabKey) {
     return `<div class="an-subtabs" role="tablist" aria-label="Research angles">${TABS()
-      .map(([k, l]) => "")
-      .join("")}${TABS()
       .map((t) => {
         const st = run?.results[t.key]?.status;
         return `<button role="tab" aria-selected="${t.key === tabKey}" class="${t.key === tabKey ? "on" : ""}" data-subtab="${esc(t.key)}">${esc(t.label)}${st === "running" ? '<i class="an-spin"></i>' : st === "error" ? '<i class="an-dot bad"></i>' : ""}</button>`;
