@@ -191,16 +191,29 @@ function registry(q) {
     if (!lv) {
       box.innerHTML = `<div class="reg-count">${num(rows.length)} of ${num(R.projects.length)} projects</div><div class="pgrid">${rows.slice(0, state.regN).map((p, i) => { const g = gh[p.id], v = VERIF[p.verification];
         const tags = [...p.roles.filter(r => !r.startsWith('Apps (')), ...p.utilities].slice(0, 3);
-        return `<a class="pcard" href="#/project/${p.id}" style="--i:${Math.min(i, 24)}">
-        <div class="pc-top">${logo(p)}<div class="pc-id"><b>${esc(p.name)}</b><span>${dot(v[1])} ${v[0]}</span></div></div>
-        <p class="pc-desc">${esc(p.tagline?.text || p.descriptions[0]?.text || 'No description in the source directories.')}</p>
-        <div class="pc-tags">${tags.map(t => pill(esc(t))).join(' ') || (p.categories[0] ? pill(esc(p.categories[0])) : '<span class="na">none tagged</span>')}</div>
-        <div class="pc-more">
-          <div><span>Adoption</span><b>${STAGE_LABEL[p.adoption.stage]}${p.adoption.news_mentions ? ` · ${p.adoption.news_mentions} news` : ''}</b></div>
-          <div><span>Public code</span><b>${g.repos.length ? `${g.score != null ? g.score.toFixed(1) : '—'} · ${g.repos.length} repos` : 'none linked'}</b></div>
-          <div><span>Record</span><b>${p.completeness}% complete</b></div>
-          <div><span>Relationships</span><b>${num(p.relationship_count)}</b></div>
-        </div></a>`; }).join('')}</div>${moreBtn}`;
+        return `<div class="pcard" tabindex="0" role="button" aria-label="${esc(p.name)} — show details" style="--i:${Math.min(i, 24)}"><div class="pc-inner">
+        <div class="pc-face pc-front">
+          <div class="pc-top">${logo(p)}<div class="pc-id"><b>${esc(p.name)}</b><span>${dot(v[1])} ${v[0]}</span></div></div>
+          <p class="pc-desc">${esc(p.tagline?.text || p.descriptions[0]?.text || 'No description in the source directories.')}</p>
+          <div class="pc-tags">${tags.map(t => pill(esc(t))).join(' ') || (p.categories[0] ? pill(esc(p.categories[0])) : '<span class="na">none tagged</span>')}</div>
+          <div class="pc-hint">Tap for details ↻</div>
+        </div>
+        <div class="pc-face pc-back">
+          <div class="pc-top">${logo(p)}<div class="pc-id"><b>${esc(p.name)}</b><span>${STAGE_LABEL[p.adoption.stage]}</span></div></div>
+          <div class="pc-more">
+            <div><span>Adoption</span><b>${STAGE_LABEL[p.adoption.stage]}${p.adoption.news_mentions ? ` · ${p.adoption.news_mentions} news` : ''}</b></div>
+            <div><span>Public code</span><b>${g.repos.length ? `${g.score != null ? g.score.toFixed(1) : '—'} · ${g.repos.length} repos` : 'none linked'}</b></div>
+            <div><span>Record</span><b>${p.completeness}% complete</b></div>
+            <div><span>Relationships</span><b>${num(p.relationship_count)}</b></div>
+          </div>
+          <a class="pc-open" href="#/project/${p.id}">Open project →</a>
+        </div>
+      </div></div>`; }).join('')}</div>${moreBtn}`;
+      box.querySelectorAll('.pcard').forEach(c => {
+        const flip = () => c.classList.toggle('flipped');
+        c.onclick = e => { if (e.target.closest('a,button')) { e.stopPropagation(); const a = e.target.closest('a'); if (a) { e.preventDefault(); location.hash = a.getAttribute('href'); } return; } flip(); };
+        c.onkeydown = e => { if ((e.key === 'Enter' || e.key === ' ') && e.target === c) { e.preventDefault(); flip(); } };
+      });
       const m = $('#more'); if (m) m.onclick = () => { state.regN += 60; draw(); };
       return;
     }
