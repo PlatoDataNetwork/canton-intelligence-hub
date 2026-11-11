@@ -289,6 +289,7 @@
   /* ---------- streaming ---------- */
   let version = 0;
   const running = new Set();
+  const streamPaints = new Map(), streamSaves = new Map();
 
   function paint(C) {
     const mount = document.getElementById("companyContent");
@@ -297,19 +298,65 @@
     bind(C);
   }
 
+  function bindCitations(mount) {
+    mount.querySelectorAll(".an-cite").forEach((a) => {
+      a.onmouseenter = () => document.getElementById(`an-src-${a.dataset.i}`)?.classList.add("pulse");
+      a.onmouseleave = () => document.getElementById(`an-src-${a.dataset.i}`)?.classList.remove("pulse");
+      a.onclick = (e) => e.stopPropagation();
+    });
+  }
+
+  function paintStreamAnswer(C, run, tabKey, slot) {
+    const mount = document.getElementById("anAnswerMount");
+    if (!mount) return;
+    mount.innerHTML = answerPane(run, tabKey, slot);
+    bindCitations(mount);
+  }
+
+  function paintStreamSources(slot) {
+    const rail = document.getElementById("anSourceRail");
+    if (rail) rail.innerHTML = sourcesRail(slot);
+    const count = document.querySelector(".an-col-h span");
+    if (count) count.textContent = num(slot.sources.length);
+  }
+
+  function queueStreamPaint(C, run, tabKey, slot, same) {
+    const key = run.id + tabKey;
+    if (!streamPaints.has(key)) {
+      streamPaints.set(key, setTimeout(() => {
+        streamPaints.delete(key);
+        if (same()) paintStreamAnswer(C, run, tabKey, slot);
+      }, 40));
+    }
+    if (!streamSaves.has(key)) {
+      streamSaves.set(key, setTimeout(() => {
+        streamSaves.delete(key);
+        persist(C.id);
+      }, 500));
+    }
+  }
+
+  function clearStreamTimers(key) {
+    clearTimeout(streamPaints.get(key));
+    clearTimeout(streamSaves.get(key));
+    streamPaints.delete(key);
+    streamSaves.delete(key);
+  }
+
   async function runTab(C, run, tabKey) {
-    const slot = slotOf(run, tabKey);
-    if (running.has(run.id + tabKey)) return;
-    running.add(run.id + tabKey);
+    const slot = slotOf(run, tabKey), key = run.id + tabKey;
+    if (running.has(key)) return;
+    running.add(key);
     slot.status = "running";
+    slot.phase = "searching";
     slot.error = "";
+    delete slot.completedAt;
+    persist(C.id);
     paint(C);
 
-    /* Keep painting while this run+angle is what the user is looking at. Switching
-       away pauses the redraw, not the stream — coming back resumes it. */
+    /* Switching tabs only pauses painting. The stream and its saved run continue. */
     const same = () => C.state.companyTab === "analyst" && C.state.analystRun === run.id && C.state.analystTab === tabKey;
     try {
-      // Sources first: the reader sees what is being read while the answer is written.
       const sres = await fetch("/api/public/research-search", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -318,7 +365,12 @@
       const sj = await sres.json().catch(() => null);
       if (!sres.ok || !Array.isArray(sj?.sources)) throw new Error(sj?.error || "Web search could not be reached. Try again in a moment.");
       slot.sources = sj.sources;
-      if (same()) paint(C);
+      slot.phase = "reading";
+      persist(C.id);
+      if (same()) {
+        paintStreamSources(slot);
+        paintStreamAnswer(C, run, tabKey, slot);
+      }
 
       if (TABS().find((t) => t.key === tabKey)?.answer !== false) {
         const res = await fetch("/api/public/research", {
@@ -332,31 +384,54 @@
         }
         const reader = res.body.getReader(), dec = new TextDecoder();
         let buf = "";
+        const consume = (line) => {
+          if (!line.trim()) return;
+          let ev;
+          try { ev = JSON.parse(line); } catch { return; }
+          if (ev.type === "sources") {
+            slot.sources = Array.isArray(ev.sources) ? ev.sources : slot.sources;
+            if (same()) paintStreamSources(slot);
+          } else if (ev.type === "status") slot.phase = ev.status || "reading";
+          else if (ev.type === "delta") { slot.answer += ev.text || ""; slot.phase = "writing"; }
+          else if (ev.type === "error") {
+            slot.error = ev.message || "Research failed.";
+            slot.status = "error";
+            slot.completedAt = new Date().toISOString();
+          } else if (ev.type === "done") {
+            slot.status = "done";
+            slot.completedAt = new Date().toISOString();
+          }
+          if (same()) queueStreamPaint(C, run, tabKey, slot, same);
+        };
         for (;;) {
           const { done, value } = await reader.read();
           if (done) break;
           buf += dec.decode(value, { stream: true });
           let nl;
           while ((nl = buf.indexOf("\n")) >= 0) {
-            const line = buf.slice(0, nl).trim();
+            const line = buf.slice(0, nl);
             buf = buf.slice(nl + 1);
-            if (!line) continue;
-            let ev;
-            try { ev = JSON.parse(line); } catch { continue; }
-            if (ev.type === "sources") slot.sources = Array.isArray(ev.sources) ? ev.sources : slot.sources;
-            else if (ev.type === "delta") slot.answer += ev.text || "";
-            else if (ev.type === "error") { slot.error = ev.message || "Research failed."; slot.status = "error"; }
-            else if (ev.type === "done") slot.status = "done";
-            if (same()) paint(C);
+            consume(line);
           }
         }
+        buf += dec.decode();
+        if (buf.trim()) consume(buf);
       }
-      if (slot.status === "running") slot.status = "done";
+      if (slot.status === "running") {
+        slot.status = "done";
+        slot.completedAt = new Date().toISOString();
+      }
+      if (slot.status === "done" && TABS().find((t) => t.key === tabKey)?.answer !== false && !slot.answer.trim()) {
+        slot.status = "error";
+        slot.error = "The research model returned an empty answer. Choose Regenerate to try again.";
+      }
     } catch (e) {
       slot.error = e instanceof Error ? e.message : "Research failed.";
       slot.status = "error";
+      slot.completedAt = new Date().toISOString();
     }
-    running.delete(run.id + tabKey);
+    running.delete(key);
+    clearStreamTimers(key);
     persist(C.id);
     if (same()) paint(C);
   }
