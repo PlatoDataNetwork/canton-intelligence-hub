@@ -101,7 +101,7 @@ function projGh(id) {
 /* ---------- navigation ---------- */
 const ROUTES = [
   ['Overview', [['', 'Overview'], ['registry', 'Project registry'], ['github', 'GitHub intelligence']]],
-  ['Research signals', [['feed', 'Canton Signal Feed'], ['graph', 'Intelligence graph'], ['adoption', 'Institutional adoption'], ['divergence', 'Divergence monitor'], ['community', 'Community']]],
+  ['Research signals', [['graph', 'Intelligence graph'], ['adoption', 'Institutional adoption'], ['divergence', 'Divergence monitor'], ['community', 'Community']]],
   ['Provenance', [['coverage', 'Sources & coverage'], ['whitepaper', 'Canton Deep Dive'], ['method', 'Methodology']]],
 ];
 function drawNav(cur) {
