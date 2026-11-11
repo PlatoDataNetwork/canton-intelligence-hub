@@ -524,7 +524,8 @@ function route() {
   tip.style.display = 'none';
   ({ '': overview, registry: () => registry(q), project: () => project(decodeURIComponent(path.slice(8)), q), github, repo: () => repo(decodeURIComponent(path.slice(5))),
      feed, graph: () => graph(q), adoption, divergence, community, coverage, whitepaper, method }[seg0] || overview)();
-  window.scrollTo(0, 0);
+  if (window.__ciKeepScroll) window.__ciKeepScroll = false; else window.scrollTo(0, 0);
+  try { if (parent !== window) parent.postMessage({ type: 'ci:route', path: location.hash.replace(/^#\/?/, '') }, location.origin); } catch (e) {}
 }
 Promise.all(['data/registry.json', 'data/github.json'].map(u => fetch(u, { cache: 'no-store' }).then(r => { if (!r.ok) throw new Error(u + ' → HTTP ' + r.status); return r.json(); })))
   .then(([r, g]) => { R = r; G = g; R.projects.forEach(p => P[p.id] = p); G.repos.forEach(x => x.projects.forEach(id => (repoBy[id] ||= []).push(x)));

@@ -309,7 +309,7 @@
     C = context; C.state.companyTab = TABS.some(t => t[0] === C.state.companyTab) ? C.state.companyTab : 'brief'; C.state.companyPeriod ||= '90d'; C.state.marketDays ||= '30';
     const version = ++renderVersion;
     C.view.innerHTML = (C.state.companyTab === 'analyst' ? companyTabs() : projectHeader()) + '<div id="companyContent" class="company-content"></div>';
-    document.querySelectorAll('.company-tabs button').forEach(b => b.onclick = () => { C.state.companyTab = b.dataset.tab; render(context); });
+    document.querySelectorAll('.company-tabs button').forEach(b => b.onclick = () => { C.state.companyTab = b.dataset.tab; const h = location.hash.split('?')[0] + '?tab=' + b.dataset.tab; if (location.hash !== h && /^#\/project\//.test(location.hash)) { window.__ciKeepScroll = true; location.hash = h; } else render(context); });
     const exportButton = document.getElementById('exportResearch');
     if (exportButton) exportButton.onclick = exportResearch;
     drawBody(version);

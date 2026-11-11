@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as SplatRouteImport } from './routes/$'
 import { Route as ApiPublicCantonArticleRouteImport } from './routes/api/public/canton-article'
 import { Route as ApiPublicCantonFeedRouteImport } from './routes/api/public/canton-feed'
 import { Route as ApiPublicResearchRouteImport } from './routes/api/public/research'
@@ -20,6 +21,11 @@ import { Route as ApiPublicAiProxySplatRouteImport } from './routes/api/public/a
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SplatRoute = SplatRouteImport.update({
+  id: '/$',
+  path: '/$',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiPublicCantonArticleRoute = ApiPublicCantonArticleRouteImport.update({
@@ -56,6 +62,7 @@ const ApiPublicAiProxySplatRoute = ApiPublicAiProxySplatRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/$': typeof SplatRoute
   '/api/public/canton-article': typeof ApiPublicCantonArticleRoute
   '/api/public/canton-feed': typeof ApiPublicCantonFeedRoute
   '/api/public/research': typeof ApiPublicResearchRoute
@@ -65,6 +72,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/$': typeof SplatRoute
   '/api/public/canton-article': typeof ApiPublicCantonArticleRoute
   '/api/public/canton-feed': typeof ApiPublicCantonFeedRoute
   '/api/public/research': typeof ApiPublicResearchRoute
@@ -75,6 +83,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/$': typeof SplatRoute
   '/api/public/canton-article': typeof ApiPublicCantonArticleRoute
   '/api/public/canton-feed': typeof ApiPublicCantonFeedRoute
   '/api/public/research': typeof ApiPublicResearchRoute
@@ -86,6 +95,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/$'
     | '/api/public/canton-article'
     | '/api/public/canton-feed'
     | '/api/public/research'
@@ -95,6 +105,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/$'
     | '/api/public/canton-article'
     | '/api/public/canton-feed'
     | '/api/public/research'
@@ -104,6 +115,7 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/$'
     | '/api/public/canton-article'
     | '/api/public/canton-feed'
     | '/api/public/research'
@@ -114,6 +126,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  SplatRoute: typeof SplatRoute
   ApiPublicCantonArticleRoute: typeof ApiPublicCantonArticleRoute
   ApiPublicCantonFeedRoute: typeof ApiPublicCantonFeedRoute
   ApiPublicResearchRoute: typeof ApiPublicResearchRoute
@@ -129,6 +142,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/$': {
+      id: '/$'
+      path: '/$'
+      fullPath: '/$'
+      preLoaderRoute: typeof SplatRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/public/canton-article': {
@@ -178,6 +198,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  SplatRoute: SplatRoute,
   ApiPublicCantonArticleRoute: ApiPublicCantonArticleRoute,
   ApiPublicCantonFeedRoute: ApiPublicCantonFeedRoute,
   ApiPublicResearchRoute: ApiPublicResearchRoute,

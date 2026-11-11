@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { CantonFrame } from "@/components/CantonFrame";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -17,18 +18,5 @@ export const Route = createFileRoute("/")({
 });
 
 function Index() {
-  return (
-    <>
-      <style>{`
-        html,body{margin:0;padding:0;overflow:hidden;background:#0b0b0c;}
-        .canton-frame{position:fixed;top:53px;left:0;width:100vw;height:calc(100vh - 53px);height:calc(100dvh - 53px);border:0;margin:0;display:block;background:#0b0b0c;}
-        @media (max-width:640px){.canton-frame{top:45px;height:calc(100vh - 45px);height:calc(100dvh - 45px);}}
-      `}</style>
-      <iframe
-        className="canton-frame"
-        src="/canton/index.html?v=18"
-        title="Canton Intelligence"
-      />
-    </>
-  );
+  return <CantonFrame initialPath="" />;
 }
