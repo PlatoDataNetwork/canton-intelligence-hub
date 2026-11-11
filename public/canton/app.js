@@ -511,14 +511,19 @@ function feed() {
   if (window.CantonFeed) window.CantonFeed.render({ view, R, P, esc });
   else view.innerHTML = '<h1>Canton Signal Feed</h1><p class="lede">The feed module could not be loaded. Refresh the page to try again.</p>';
 }
+function whitepaper() {
+  if (window.CantonWhitePaper) window.CantonWhitePaper.render({ view, esc });
+  else view.innerHTML = '<h1>White Paper on Canton</h1><p class="lede">The document reader could not be loaded. Refresh the page to try again.</p>';
+}
 
 function route() {
   const [path, qs] = location.hash.replace(/^#\/?/, '').split('?'), q = new URLSearchParams(qs || ''), seg0 = path.split('/')[0];
   if (window.CantonFeed) window.CantonFeed.destroy();
+  if (window.CantonWhitePaper) window.CantonWhitePaper.destroy();
   drawNav({ project: 'registry', repo: 'github' }[seg0] || seg0);
   tip.style.display = 'none';
   ({ '': overview, registry: () => registry(q), project: () => project(decodeURIComponent(path.slice(8)), q), github, repo: () => repo(decodeURIComponent(path.slice(5))),
-     feed, graph: () => graph(q), adoption, divergence, community, coverage, method }[seg0] || overview)();
+     feed, graph: () => graph(q), adoption, divergence, community, coverage, whitepaper, method }[seg0] || overview)();
   window.scrollTo(0, 0);
 }
 Promise.all(['data/registry.json', 'data/github.json'].map(u => fetch(u, { cache: 'no-store' }).then(r => { if (!r.ok) throw new Error(u + ' → HTTP ' + r.status); return r.json(); })))
