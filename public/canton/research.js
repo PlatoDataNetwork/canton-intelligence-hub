@@ -580,29 +580,48 @@
         const act = b.dataset.act;
         if (act === "history") { C.state.analystHistory = !C.state.analystHistory; paint(C); return; }
         if (act === "refresh-prompts") { version++; paint(C); return; }
-        if (act === "new") { C.state.analystMode = "library"; paint(C); return; }
+        if (act === "new") {
+          C.state.analystMode = "library";
+          C.state.analystRun = null;
+          const hash = `#/project/${encodeURIComponent(C.id)}?tab=analyst&new=1`;
+          if (location.hash !== hash) location.hash = hash; else paint(C);
+          return;
+        }
         if (!run) return;
-        if (act === "export") return exportRun(C, run);
+        const key = C.state.analystTab, slot = slotOf(run, key);
+        if (act === "export") { exportRun(C, run); actionResult(b, "Exported"); return; }
+        if (act === "sources") { C.state.analystSourceList = C.state.analystSourceList === false; paint(C); return; }
+        if (act === "like" || act === "dislike") {
+          const value = act === "like" ? "up" : "down";
+          slot.feedback = slot.feedback === value ? "" : value;
+          slot.feedbackAt = new Date().toISOString();
+          C.state.analystActionNote = slot.feedback ? "Feedback saved" : "Feedback removed";
+          persist(C.id);
+          paint(C);
+          setTimeout(() => {
+            C.state.analystActionNote = "";
+            const status = document.querySelector(".an-action-status");
+            if (status) status.textContent = "";
+          }, 1600);
+          return;
+        }
         if (act === "copy") {
-          const slot = run.results[C.state.analystTab];
-          try { await navigator.clipboard.writeText(`${run.question}\n\n${slot?.answer || ""}`); b.textContent = "Copied"; setTimeout(() => (b.textContent = "Copy"), 1400); }
-          catch { b.textContent = "Copy failed"; setTimeout(() => (b.textContent = "Copy"), 1400); }
+          const sourceText = slot.sources.map((s, i) => `[${i + 1}] ${s.title} — ${s.url}`).join("\n");
+          try {
+            await copyText(`${run.question}\n\n${slot.answer || sourceText}`);
+            actionResult(b, "Copied");
+          } catch { actionResult(b, "Copy failed"); }
           return;
         }
         if (act === "regen") {
-          const key = C.state.analystTab;
-          run.results[key] = { sources: [], answer: "", status: "idle", error: "" };
+          if (running.has(run.id + key)) return;
+          run.results[key] = { sources: [], answer: "", status: "idle", error: "", phase: "searching" };
           runTab(C, run, key);
         }
       };
     });
 
-    // citation hover → pulse the matching source card
-    mount.querySelectorAll(".an-cite").forEach((a) => {
-      a.onmouseenter = () => document.getElementById(`an-src-${a.dataset.i}`)?.classList.add("pulse");
-      a.onmouseleave = () => document.getElementById(`an-src-${a.dataset.i}`)?.classList.remove("pulse");
-      a.onclick = (e) => e.stopPropagation();
-    });
+    bindCitations(mount);
 
     if (document.getElementById("anAiGroup")) loadSuggestions(C);
   }
