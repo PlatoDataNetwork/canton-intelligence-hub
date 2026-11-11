@@ -63,8 +63,8 @@
     return { html: out.join(''), headings };
   }
 
-  function contents(headings) {
-    return headings.map((heading, index) => `<button type="button" data-wp-target="${heading.id}"><span>${String(index + 1).padStart(2, '0')}</span>${heading.title}</button>`).join('');
+  function contents(headings, esc) {
+    return headings.map((heading, index) => `<button type="button" data-wp-target="${heading.id}"><span>${String(index + 1).padStart(2, '0')}</span>${esc(heading.title)}</button>`).join('');
   }
 
   async function getJson(url, signal) {

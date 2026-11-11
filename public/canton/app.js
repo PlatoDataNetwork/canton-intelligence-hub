@@ -102,7 +102,7 @@ function projGh(id) {
 const ROUTES = [
   ['Overview', [['', 'Overview'], ['registry', 'Project registry'], ['github', 'GitHub intelligence']]],
   ['Research signals', [['feed', 'Canton Signal Feed'], ['graph', 'Intelligence graph'], ['adoption', 'Institutional adoption'], ['divergence', 'Divergence monitor'], ['community', 'Community']]],
-  ['Provenance', [['coverage', 'Sources & coverage'], ['method', 'Methodology']]],
+  ['Provenance', [['coverage', 'Sources & coverage'], ['whitepaper', 'White Paper on Canton'], ['method', 'Methodology']]],
 ];
 function drawNav(cur) {
   const counts = { registry: R.projects.length, github: G.repos.length, graph: R.relationships.length, coverage: R.coverage.sources.length };
