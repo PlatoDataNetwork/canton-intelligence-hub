@@ -82,7 +82,7 @@
       pts = items.map(it => { const a = it.a0 + t * it.speed, p = proj(Math.cos(a) * it.rr, it.y0, Math.sin(a) * it.rr); return { it, x: p[0], y: p[1], z: p[3], s: it.size * p[2] * Math.sqrt(zoom) }; }).sort((a, b) => b.z - a.z);
       pts.forEach(p => { const m = match(p.it), o = OB[p.it.orbit], act = p.it === sel || p.it === hov;
         ctx.globalAlpha = m ? 1 : 0.08; ctx.beginPath(); ctx.arc(p.x, p.y, act ? p.s + 3 : p.s, 0, 7); ctx.fillStyle = o.color; ctx.fill();
-        if (act) { ctx.strokeStyle = L ? '#000' : '#fff'; ctx.lineWidth = 1.5; ctx.stroke(); ctx.globalAlpha = 1; ctx.fillStyle = L ? '#111' : '#fff'; ctx.font = '12px Inter,sans-serif'; ctx.fillText(p.it.title.slice(0, 60), p.x + p.s + 8, p.y + 4); } });
+        if (act) { ctx.strokeStyle = L ? '#000' : '#fff'; ctx.lineWidth = 1.5; ctx.stroke(); ctx.globalAlpha = 1; } });
       ctx.globalAlpha = 1; raf = requestAnimationFrame(frame);
     }
     frame();
