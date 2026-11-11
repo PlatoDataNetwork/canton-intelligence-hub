@@ -421,6 +421,35 @@ html[data-theme=light] .pc-analyse:hover{background:#e6ff6a;box-shadow:0 3px 18p
 @media (max-width:900px){.feed-head{display:block}.feed-head-actions{justify-content:space-between;padding-top:14px}.feed-workspace{grid-template-columns:1fr;min-height:0}.feed-stream{border-right:0;border-bottom:1px solid var(--line)}.feed-list{max-height:520px}.feed-detail{scroll-margin-top:62px}.feed-story{min-height:360px}.feed-ticker{margin-bottom:20px}}
 @media (max-width:520px){.feed-filter-grid{grid-template-columns:1fr}.feed-provenance{display:grid}.feed-story{padding:20px 16px}.feed-story-top{display:grid}.feed-story h2{font-size:21px}.feed-context dl>div{grid-template-columns:1fr;gap:2px}.feed-item-meta i{display:none}.feed-workspace{border-radius:10px}.feed-head-actions .action-btn{font-size:11px}}
 @media (prefers-reduced-motion:reduce){.feed-page,.feed-story,.feed-live i,.feed-mini-spin{animation:none!important;transition:none!important}}
+/* ---------- White Paper on Canton ---------- */
+.wp-page{max-width:1180px;margin:0 auto;animation:companyIn .3s ease}
+.wp-cover{position:relative;overflow:hidden;padding:42px 46px 38px;border:1px solid var(--line);border-radius:14px;background:radial-gradient(circle at 92% 8%,color-mix(in oklab,var(--blue2) 10%,transparent),transparent 36%),var(--panel)}
+.wp-cover::after{content:"";position:absolute;right:-80px;bottom:-180px;width:360px;height:360px;border:1px solid color-mix(in oklab,var(--blue2) 18%,transparent);border-radius:50%;box-shadow:0 0 0 45px color-mix(in oklab,var(--blue2) 3%,transparent),0 0 0 90px color-mix(in oklab,var(--blue2) 2%,transparent);pointer-events:none}
+.wp-brand{position:relative;z-index:1;display:flex;align-items:center;gap:10px;margin-bottom:64px;color:var(--ink);font-size:21px;letter-spacing:-.04em}
+.wp-brand b{font-weight:500;color:var(--ink3)}.wp-brand-mark{color:var(--blue2);font:500 50px/20px Inter,sans-serif;letter-spacing:-.16em;width:45px}
+.wp-kicker{position:relative;z-index:1;margin-bottom:15px;color:var(--blue2);font:500 10px var(--mono);letter-spacing:.14em;text-transform:uppercase}
+.wp-cover h1{position:relative;z-index:1;max-width:760px;margin:0;font-size:clamp(40px,5.2vw,66px);font-weight:600;line-height:1.02;letter-spacing:-.045em}
+.wp-subtitle{position:relative;z-index:1;margin:20px 0 30px;color:var(--ink2);font-size:20px}
+.wp-cover-rule{position:relative;z-index:1;width:100%;height:2px;background:var(--blue2)}
+.wp-prepared{position:relative;z-index:1;margin:16px 0 0;color:var(--ink3);font-size:12px}
+.wp-meta{position:relative;z-index:1;display:flex;gap:8px 20px;flex-wrap:wrap;margin-top:24px;color:var(--ink3);font:10.5px var(--mono);text-transform:uppercase;letter-spacing:.05em}
+.wp-meta span+span::before{content:"·";margin-right:20px;color:var(--blue2)}
+.wp-actions{position:relative;z-index:1;display:flex;gap:9px;flex-wrap:wrap;margin-top:26px}.wp-actions .action-btn{text-decoration:none}
+.wp-layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:38px;align-items:start;margin-top:34px}
+.wp-toc{position:sticky;top:70px;min-width:0}.wp-toc details{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0}
+.wp-toc summary{display:flex;justify-content:space-between;gap:8px;cursor:pointer;list-style:none;color:var(--ink);font-size:12px;font-weight:600}.wp-toc summary::-webkit-details-marker{display:none}.wp-toc summary span{color:var(--ink3);font:9px var(--mono);text-transform:uppercase;letter-spacing:.06em}
+.wp-toc nav{display:grid;gap:2px;margin-top:13px}.wp-toc button{display:grid;grid-template-columns:23px minmax(0,1fr);gap:6px;width:100%;padding:7px 6px;border:0;border-left:2px solid transparent;border-radius:0 6px 6px 0;background:transparent;color:var(--ink3);text-align:left;font:11px/1.45 Inter,sans-serif;cursor:pointer}.wp-toc button>span{padding-top:1px;color:var(--ink3);font:9px var(--mono)}.wp-toc button:hover{background:var(--panel);color:var(--ink)}.wp-toc button.on{border-left-color:var(--blue2);background:var(--panel);color:var(--ink)}.wp-toc button.on>span{color:var(--blue2)}
+.wp-toc-note{margin-top:14px;color:var(--ink3);font:9.5px/1.7 var(--mono);text-transform:uppercase;letter-spacing:.04em}
+.wp-document{min-width:0}.wp-reading-label{display:flex;justify-content:space-between;gap:12px;margin-bottom:24px;padding-bottom:10px;border-bottom:1px solid var(--line);color:var(--ink3);font:10px var(--mono);letter-spacing:.08em;text-transform:uppercase}.wp-reading-label span{color:var(--blue2)}
+.wp-article{max-width:800px;color:var(--ink2);font-size:15px;line-height:1.85;overflow-wrap:anywhere}.wp-article p{margin:0 0 22px}.wp-article h2.wp-section-heading{scroll-margin-top:76px;margin:58px 0 24px;padding-bottom:13px;border-bottom:2px solid var(--blue2);color:var(--ink);font-size:25px;line-height:1.28;letter-spacing:-.025em}.wp-article h2.wp-section-heading:first-child{margin-top:0}.wp-article h3{margin:32px 0 12px;color:var(--ink);font-size:18px}.wp-article a{color:var(--blue2);text-decoration:underline;text-decoration-color:color-mix(in oklab,var(--blue2) 38%,transparent);text-underline-offset:3px}.wp-article strong{color:var(--ink)}.wp-article em{color:var(--ink)}.wp-article code{padding:2px 5px;border-radius:4px;background:var(--panel2);color:var(--ink);font:12px var(--mono)}
+.wp-table-scroll{max-width:100%;margin:26px 0 30px;overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--panel)}.wp-table-scroll table{min-width:520px;font-size:12.5px;line-height:1.55}.wp-table-scroll th{padding:12px 14px;background:var(--panel2);color:var(--ink2)}.wp-table-scroll td{padding:12px 14px}.wp-table-scroll tr:last-child td{border-bottom:0}
+.wp-source-list{margin:0;padding-left:26px;color:var(--ink3);font-size:12px;line-height:1.6}.wp-source-list li{margin-bottom:12px;padding-left:5px}.wp-source-list li::marker{color:var(--blue2);font-family:var(--mono)}
+.wp-footer{margin-top:64px;padding:24px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}.wp-footer-brand{margin-bottom:10px;color:var(--ink);font-size:15px;font-weight:600}.wp-footer p{margin:0 0 18px;color:var(--ink3);font-size:11.5px;line-height:1.75}
+.wp-loading{display:flex;align-items:center;gap:14px;min-height:300px;color:var(--ink2)}.wp-loading b{font-size:14px}.wp-loading p{margin:3px 0 0;color:var(--ink3);font-size:12px}.wp-error{max-width:700px;margin:60px auto}.wp-error p{color:var(--ink2)}
+@media (max-width:1050px){.wp-layout{grid-template-columns:190px minmax(0,1fr);gap:26px}.wp-cover{padding:36px}.wp-brand{margin-bottom:48px}.wp-article{font-size:14px}}
+@media (max-width:900px){.wp-layout{grid-template-columns:1fr;margin-top:22px}.wp-toc{position:static}.wp-toc-note{display:none}.wp-toc nav{grid-template-columns:repeat(2,minmax(0,1fr))}.wp-cover{padding:32px}.wp-cover h1{font-size:48px}.wp-brand{margin-bottom:42px}.wp-reading-label{margin-top:8px}.wp-article{max-width:none}}
+@media (max-width:600px){.wp-cover{padding:26px 22px}.wp-cover::after{opacity:.55}.wp-brand{margin-bottom:40px;font-size:18px}.wp-kicker{font-size:8.5px;line-height:1.7}.wp-cover h1{font-size:38px}.wp-subtitle{font-size:17px}.wp-prepared{line-height:1.7}.wp-meta{display:grid;grid-template-columns:1fr 1fr;gap:8px}.wp-meta span+span::before{display:none}.wp-actions{display:grid;grid-template-columns:1fr}.wp-actions .action-btn{width:100%}.wp-toc nav{grid-template-columns:1fr}.wp-article h2.wp-section-heading{margin-top:44px;font-size:21px}.wp-article{font-size:14px;line-height:1.8}.wp-footer{padding:20px}}
+@media print{.topbar,.wp-actions,.wp-toc,.wp-reading-label,.wp-footer .action-btn{display:none!important}.wp-page,.wp-layout,.wp-document,.wp-article{display:block;max-width:none;margin:0}.wp-cover{min-height:90vh;border:0;background:#fff;color:#141416}.wp-cover h1,.wp-brand,.wp-article h2.wp-section-heading,.wp-article strong,.wp-footer-brand{color:#141416}.wp-brand{margin-bottom:180px}.wp-layout{margin-top:30px}.wp-article{color:#333;font-size:11pt}.wp-article p{orphans:3;widows:3}.wp-article h2.wp-section-heading{break-after:avoid;margin-top:34px;font-size:18pt}.wp-table-scroll{break-inside:avoid;overflow:visible}.wp-table-scroll table{min-width:0}.wp-source-list{font-size:9pt}.wp-footer{break-inside:avoid;background:#fff}.wp-footer p{color:#555}}
 </style>
 </head>
 <body>
@@ -460,6 +489,7 @@ window.gtranslateSettings={default_language:"en",languages:["en","fr","de","es",
 <script src="research.js?v=4"></script>
 <script src="company.js?v=3"></script>
 <script src="feed.js?v=3"></script>
-<script src="app.js?v=16"></script>
+<script src="whitepaper.js?v=1"></script>
+<script src="app.js?v=17"></script>
 </body>
 </html>
