@@ -1,0 +1,127 @@
+{
+  "version": 1,
+  "sdk_version": "3.5.0",
+  "path": "/mcp",
+  "auth": {
+    "type": "none"
+  },
+  "mcp": {
+    "server": {
+      "name": "canton-infiniti",
+      "version": "0.1.0",
+      "title": "Canton Infiniti"
+    },
+    "tools": [
+      {
+        "name": "search_ecosystem",
+        "title": "Search the Canton ecosystem",
+        "description": "Keyword search over registry companies, their scraped homepages and GitHub summaries, canton.network pages, the Canton Deep Dive white paper and news.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200,
+              "description": "Search words, e.g. 'tokenized treasuries custody'."
+            },
+            "kind": {
+              "description": "Restrict to one source type.",
+              "type": "string",
+              "enum": [
+                "project",
+                "canton",
+                "whitepaper",
+                "news"
+              ]
+            },
+            "limit": {
+              "description": "Max results (default 8).",
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 20
+            }
+          },
+          "required": [
+            "query"
+          ],
+          "additionalProperties": false
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "get_project",
+        "title": "Get project profile",
+        "description": "Full profile for one registry company: description, categories, scraped homepage content, GitHub organisations and top repositories, social links.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "project": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 120,
+              "description": "Project id or name, e.g. 'digital-asset' or 'Euroclear'."
+            }
+          },
+          "required": [
+            "project"
+          ],
+          "additionalProperties": false
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "list_projects",
+        "title": "List registry projects",
+        "description": "List Canton registry companies (id, name, categories), optionally filtered by category text.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "category": {
+              "description": "Category filter, e.g. 'wallet' or 'NaaS'.",
+              "type": "string",
+              "maxLength": 80
+            }
+          },
+          "additionalProperties": false
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "ecosystem_stats",
+        "title": "Ecosystem statistics",
+        "description": "Headline counts for the Canton ecosystem snapshot: projects, GitHub coverage, Canton pages, news and category breakdown.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {},
+          "additionalProperties": false
+        },
+        "outputSchema": null
+      }
+    ]
+  }
+}
