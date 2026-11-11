@@ -19,8 +19,8 @@ const cors = {
 };
 
 async function handle({ request, params }: { request: Request; params: { _splat?: string } }) {
-  const secret = process.env.AI_PROXY_SECRET;
-  const key = process.env.LOVABLE_API_KEY;
+  const secret = process.env["AI_PROXY_SECRET"];
+  const key = process.env["LOVABLE_API_KEY"];
   if (!secret || !key) return new Response("Proxy not configured", { status: 503, headers: cors });
   const auth = request.headers.get("authorization") || "";
   const token = auth.replace(/^Bearer\s+/i, "");
@@ -35,7 +35,7 @@ async function handle({ request, params }: { request: Request; params: { _splat?
       Authorization: `Bearer ${key}`,
       "Lovable-API-Key": key,
     },
-    body: request.method === "GET" ? undefined : await request.text(),
+    body: request.method === "GET" ? null : await request.text(),
   });
   const headers = new Headers(cors);
   headers.set("Content-Type", upstream.headers.get("content-type") || "application/json");
