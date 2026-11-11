@@ -19,11 +19,11 @@ export const Route = createFileRoute("/")({
 function Index() {
   return (
     <>
-      <style>{`html,body{margin:0;padding:0;overflow:hidden;background:#0b0b0c;}`}</style>
+      <style>{`html,body{margin:0;padding:0;overflow:hidden;background:#0b0b0c;} :root{--pb-h:52px} @media (max-width:640px){:root{--pb-h:44px}}`}</style>
       <iframe
         src="/canton/index.html"
         title="Canton Intelligence"
-        style={{ position: "fixed", inset: 0, width: "100vw", height: "100vh", border: "none", margin: 0, display: "block", background: "#0b0b0c" }}
+        style={{ position: "fixed", top: "var(--pb-h, 52px)", left: 0, width: "100vw", height: "calc(100vh - var(--pb-h, 52px))", border: "none", margin: 0, display: "block", background: "#0b0b0c" }}
       />
     </>
   );
