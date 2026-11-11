@@ -103,7 +103,10 @@ export async function withLovableAiGatewayRunIdHeader(
   if (runId) headers.set(LOVABLE_AIG_RUN_ID_HEADER, runId);
 
   const body = new ReadableStream({
-    async start(controller) {
+    start(controller) {
+      // Return from start immediately; an async start pending on the upstream
+      // answer prevents some runtimes from flushing the already-read chunks.
+      void (async () => {
       try {
         const first = await firstChunk;
         if (first.done) {

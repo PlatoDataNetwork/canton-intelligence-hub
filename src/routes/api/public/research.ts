@@ -124,9 +124,11 @@ export const Route = createFileRoute("/api/public/research")({
         }
 
         const stream = new ReadableStream<Uint8Array>({
-          async start(controller) {
+          start(controller) {
             controller.enqueue(line({ type: "sources", sources }));
-
+            // Do not return the model's lifetime as the stream start promise:
+            // dev servers and worker runtimes may wait for it before flushing.
+            void (async () => {
             if (!tab.needsAnswer) {
               controller.enqueue(line({ type: "done" }));
               controller.close();
