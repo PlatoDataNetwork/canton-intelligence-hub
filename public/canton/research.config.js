@@ -40,6 +40,7 @@ window.CIResearchConfig = {
     { id: "p-grow", category: "Growth", tag: "Traction", text: "What has {name} shipped or announced in the last six months?", tab: "news" },
     { id: "p-part", category: "Growth", tag: "Partners", text: "Which institutions or vendors have publicly partnered with {name}?", tab: "news" },
     { id: "p-tech", category: "Technology", tag: "Stack", text: "How is {name} built, and what is unusual about its architecture?", tab: "overview" },
+    { id: "p-sources", category: "Evidence", tag: "Primary sources", text: "Which official websites, filings, repositories and primary documents best support an independent review of {name}?", tab: "sources" },
   ],
 
   youSearch: { count: 10, freshness: "month", maxPerSite: 2 },

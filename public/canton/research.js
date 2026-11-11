@@ -140,7 +140,7 @@
 
   function historyPanel(C, s, activeId) {
     const runs = s.order.slice().reverse().map((id) => s.runs[id]).filter(Boolean);
-    if (runs.length < 2) return "";
+    if (!runs.length) return "";
     return `<details class="an-history" ${C.state.analystHistory ? "open" : ""}><summary>Past research for ${esc(C.p.name)} <span>(${runs.length})</span></summary>
       <ul>${runs
         .map(
@@ -150,31 +150,43 @@
   }
 
   function libraryView(C) {
-    const f = fields(C), cfg = CFG(), groups = {};
-    (cfg.prompts || []).forEach((p) => {
-      groups[p.category] ||= [];
-      groups[p.category].push(p);
-    });
+    const f = fields(C), cfg = CFG(), s = store(C.id);
+    const active = TABS().some((t) => t.key === C.state.analystLibraryTab) ? C.state.analystLibraryTab : "overview";
+    C.state.analystLibraryTab = active;
+    const prompts = (cfg.prompts || []).filter((p) => p.tab === active);
+    const notes = {
+      overview: `Where ${f.name} stands, what it does, and who uses it.`,
+      news: `Recent announcements, partnerships and product changes from ${f.name}.`,
+      financials: `Funding, valuation, revenue and token economics for ${f.name}.`,
+      competitors: `The alternatives buyers compare with ${f.name}.`,
+      risks: `Technical, commercial, regulatory and security risks around ${f.name}.`,
+      sources: `Primary documents and official evidence for reviewing ${f.name}.`,
+    };
     return `<div class="an-lib">
-      <div class="an-ask">
-        <input id="anAsk" type="search" maxlength="500" placeholder="Ask anything about ${esc(f.name)}…" aria-label="Ask a research question about ${esc(f.name)}">
-        <button class="an-btn primary" id="anAskGo">Run research</button>
+      <div class="an-lib-top">
+        <button class="an-history-btn" data-act="history" ${s.order.length ? "" : "disabled"} aria-label="Show research history">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
+          History${s.order.length ? ` <span>${s.order.length}</span>` : ""}
+        </button>
+        ${C.state.analystHistory ? historyPanel(C, s, null) : ""}
       </div>
-      ${Object.keys(groups)
-        .map(
-          (cat) => `<section class="an-group"><h3>${esc(cat)}</h3><div class="an-cards">${groups[cat]
-            .map(
-              (p) => `<button class="an-card" data-prompt="${esc(p.id)}" style="--i:${(cfg.prompts || []).indexOf(p)}">
-                <span class="an-tag">${esc(p.tag)}</span><span class="an-text">${esc(fill(p.text, f))}</span><span class="an-arrow">→</span></button>`,
-            )
-            .join("")}</div></section>`,
-        )
-        .join("")}
-      ${cfg.generateAiPrompts
-        ? `<section class="an-group" id="anAiGroup"><h3>Suggested for ${esc(f.name)}</h3><div class="an-cards" id="anAiCards">${[0, 1, 2]
-            .map(() => '<div class="an-card skel"><i class="an-skel-line"></i><i class="an-skel-line w"></i></div>')
-            .join("")}</div></section>`
-        : ""}
+      <div class="an-lib-intro">
+        <span class="an-lib-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M8 3h8M8 21h8M9 3c0 5 6 5 6 9s-6 4-6 9M15 3c0 5-6 5-6 9s6 4 6 9"></path></svg></span>
+        <p>Source-cited intelligence on ${esc(f.name)}, its market and its competitors.<br>Pick a research area, launch a prompt, or ask your own question below.</p>
+      </div>
+      <div class="an-areas" role="tablist" aria-label="Research areas">${TABS().map((t) => `<button role="tab" aria-selected="${t.key === active}" class="${t.key === active ? "on" : ""}" data-library-tab="${esc(t.key)}">${esc(t.label)}</button>`).join("")}</div>
+      <p class="an-area-note">${esc(notes[active] || `Research ${f.name}`)}</p>
+      <div class="an-cards">${prompts.map((p) => `<button class="an-card" data-prompt="${esc(p.id)}" style="--i:${(cfg.prompts || []).indexOf(p)}">
+        <span class="an-tag">${esc(f.name)} · ${esc(p.tag)}</span><span class="an-text">${esc(fill(p.text, f))}</span><span class="an-card-foot">Generate analysis <span>→</span></span></button>`).join("")}</div>
+      ${cfg.generateAiPrompts ? `<section class="an-suggestions" id="anAiGroup"><div class="an-cards" id="anAiCards">${[0, 1, 2].map(() => '<div class="an-card skel"><i class="an-skel-line"></i><i class="an-skel-line w"></i></div>').join("")}</div></section>` : ""}
+      ${cfg.generateAiPrompts ? `<div class="an-lib-actions"><button class="an-btn" data-act="refresh-prompts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.9-4M4 4v5h5M4 13a8 8 0 0 0 14.9 4M20 20v-5h-5"></path></svg>Regenerate prompts</button></div>` : ""}
+      <div class="an-ask-wrap">
+        <div class="an-ask">
+          <input id="anAsk" type="search" maxlength="500" placeholder="Ask me anything about ${esc(f.name)}…" aria-label="Ask a research question about ${esc(f.name)}">
+          <button class="an-send" id="anAskGo" aria-label="Run research"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m5 12 14-7-4 14-3-5-7-2Z"></path><path d="m12 14 7-9"></path></svg></button>
+        </div>
+        <p class="an-disclaimer">AI-generated research is for informational purposes only · Not investment advice</p>
+      </div>
     </div>`;
   }
 
@@ -316,12 +328,13 @@
         body: JSON.stringify({ projectId: C.id, project: fields(C) }),
       });
       const data = await res.json().catch(() => null);
-      const prompts = Array.isArray(data?.prompts) ? data.prompts : [];
-      if (version !== v || !document.getElementById("anAiCards")) return;
+      const active = C.state.analystLibraryTab || "overview";
+      const prompts = (Array.isArray(data?.prompts) ? data.prompts : []).filter((p) => (p.tab || "overview") === active);
+      if (version !== v || active !== (C.state.analystLibraryTab || "overview") || !document.getElementById("anAiCards")) return;
       if (!prompts.length) { group.remove(); return; }
       cards.innerHTML = prompts
         .map(
-          (p, i) => `<button class="an-card ai" data-ai="${i}" style="--i:${i}"><span class="an-tag">${esc(p.tag || p.category)}</span><span class="an-text">${esc(p.text)}</span><span class="an-arrow">→</span></button>`,
+          (p, i) => `<button class="an-card ai" data-ai="${i}" style="--i:${i}"><span class="an-tag">${esc(fields(C).name)} · ${esc(p.tag || p.category || "Suggested")}</span><span class="an-text">${esc(p.text)}</span><span class="an-card-foot">Generate analysis <span>→</span></span></button>`,
         )
         .join("");
       const holder = document.getElementById("anAiCards");
@@ -366,6 +379,14 @@
       };
     });
 
+    mount.querySelectorAll("[data-library-tab]").forEach((b) => {
+      b.onclick = () => {
+        C.state.analystLibraryTab = b.dataset.libraryTab;
+        version++;
+        paint(C);
+      };
+    });
+
     mount.querySelectorAll("[data-prompt]").forEach((b) => {
       b.onclick = () => {
         const p = (CFG().prompts || []).find((x) => x.id === b.dataset.prompt);
@@ -394,6 +415,8 @@
     mount.querySelectorAll("[data-act]").forEach((b) => {
       b.onclick = async () => {
         const act = b.dataset.act;
+        if (act === "history") { C.state.analystHistory = !C.state.analystHistory; paint(C); return; }
+        if (act === "refresh-prompts") { version++; paint(C); return; }
         if (act === "new") { C.state.analystMode = "library"; paint(C); return; }
         if (!run) return;
         if (act === "export") return exportRun(C, run);
