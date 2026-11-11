@@ -8,6 +8,45 @@
 // hosting already compresses at the edge.
 // You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
+import { readFileSync } from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import type { Plugin } from "vite";
+
+/* The static Canton app is hosted byte-for-byte at public/canton/index.html.
+   Production serves that file directly; in dev, TanStack's SPA fallback claims
+   the path first, so serve it from a pre-enforced middleware. */
+const cantonEntry = path.join(path.dirname(fileURLToPath(import.meta.url)), "public", "canton", "index.html");
+const CANTON_PATHS = new Set(["/canton", "/canton/index.html"]);
+
+const serveCantonEntry = (server: {
+  middlewares: {
+    use: (
+      fn: (
+        req: { url?: string },
+        res: { setHeader: (k: string, v: string) => void; end: (b: Buffer) => void },
+        next: () => void,
+      ) => void,
+    ) => void;
+  };
+}) => {
+  server.middlewares.use((req, res, next) => {
+    const url = (req.url || "").split("?")[0].replace(/\/+$/, "") || "/";
+    if (CANTON_PATHS.has(url)) {
+      res.setHeader("Content-Type", "text/html; charset=utf-8");
+      res.end(readFileSync(cantonEntry));
+      return;
+    }
+    next();
+  });
+};
+
+const cantonDevEntry = (): Plugin => ({
+  name: "canton-dev-entry",
+  enforce: "pre",
+  configureServer: serveCantonEntry,
+  configurePreviewServer: serveCantonEntry,
+});
 
 export default defineConfig({
   tanstackStart: {
