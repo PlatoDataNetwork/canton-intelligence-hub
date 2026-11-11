@@ -97,7 +97,7 @@
       const heading = line.match(/^(#{1,6})\s+(.+)$/);
       if (heading) {
         flushParagraph(); flushList();
-        const level = Math.min(4, heading[1].length + 1), duplicate = heading[1].length === 1 && cleanTitle(heading[2]) === cleanTitle(articleTitle);
+        const level = Math.min(4, heading[1].length + 1), duplicate = cleanTitle(heading[2]) === cleanTitle(articleTitle);
         if (!duplicate) { out.push(`<h${level}>${inlineMarkdown(heading[2])}</h${level}>`); seenContent = true; }
         continue;
       }
