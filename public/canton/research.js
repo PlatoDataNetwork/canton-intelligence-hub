@@ -234,10 +234,11 @@
     running.add(run.id + tabKey);
     slot.status = "running";
     slot.error = "";
-    const v = ++version;
     paint(C);
 
-    const same = () => C.state.analystRun === run.id && C.state.analystTab === tabKey && version === v;
+    /* Keep painting while this run+angle is what the user is looking at. Switching
+       away pauses the redraw, not the stream — coming back resumes it. */
+    const same = () => C.state.companyTab === "analyst" && C.state.analystRun === run.id && C.state.analystTab === tabKey;
     try {
       const res = await fetch("/api/public/research", {
         method: "POST",
