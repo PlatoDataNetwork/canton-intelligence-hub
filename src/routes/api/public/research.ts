@@ -144,10 +144,17 @@ export const Route = createFileRoute("/api/public/research")({
                   }
                   controller.enqueue(line({ type: "done" }));
                 } catch (error) {
+                  const name = (error as { name?: string })?.name;
+                  const message = error instanceof Error ? error.message : String(error);
+                  // Navigating away cancels the downstream reader. The response is
+                  // already open, so there is no useful error event left to send.
+                  if (request.signal.aborted || name === "AbortError" || message.includes("stream controller cannot")) return;
                   controller.enqueue(line({ type: "error", message: friendlyModelError(error) }));
                 }
-                controller.close();
-              })().catch((error) => controller.error(error));
+                if (!request.signal.aborted) controller.close();
+              })().catch((error) => {
+                if (!request.signal.aborted) controller.error(error);
+              });
             }, 0);
           },
         });
