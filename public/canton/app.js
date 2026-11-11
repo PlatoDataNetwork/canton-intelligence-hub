@@ -109,7 +109,7 @@ function drawNav(cur) {
   nav.innerHTML = `<div class="brand"><b class="notranslate" translate="no">Canton Intelligence</b></div>` +
     `<form class="side-search" role="search" onsubmit="event.preventDefault();var v=this.q.value.trim();location.hash='#/search?q='+encodeURIComponent(v)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input name="q" type="search" placeholder="Search…" aria-label="Search" value="${esc(cur === 'search' ? new URLSearchParams(location.hash.split('?')[1] || '').get('q') || '' : '')}"></form>` +
     ROUTES.map(([h, items]) => `<h6>${h}</h6>` + items.map(([k, l]) => `<a href="#/${k}" class="${cur === k ? 'on' : ''}">${l}</a>`).join('')).join('') +
-    `<div class="stamp">Registry snapshot ${esc(R.generated)}<br>GitHub snapshot ${esc(G.generated)}<br>${G.authenticated ? 'GitHub API: authenticated' : 'GitHub API: unauthenticated (60 calls/h)'}</div>`;
+    `<div class="stamp">Registry snapshot ${esc(R.generated)}<br>GitHub snapshot ${esc(G.generated)}<br>GitHub dashboards: authenticated API</div>`;
 }
 
 /* ---------- views ---------- */
