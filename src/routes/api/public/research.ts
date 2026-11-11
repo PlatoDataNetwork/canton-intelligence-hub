@@ -85,8 +85,7 @@ export const Route = createFileRoute("/api/public/research")({
         const line = (value: unknown) => encoder.encode(`${JSON.stringify(value)}\n`);
 
         const apiKey = process.env["LOVABLE_API_KEY"];
-        const { createLovableAiGatewayRunIdFetch, getLovableAiGatewayRunId, withLovableAiGatewayRunIdHeader } =
-          await import("@/research/run-id");
+        const { createLovableAiGatewayRunIdFetch, getLovableAiGatewayRunId } = await import("@/research/run-id");
         const runIdFetch = createLovableAiGatewayRunIdFetch(getLovableAiGatewayRunId(request));
 
         const stream = new ReadableStream<Uint8Array>({
