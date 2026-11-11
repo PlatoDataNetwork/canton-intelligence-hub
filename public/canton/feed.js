@@ -85,7 +85,7 @@
     const flushList = () => { if (items.length) { out.push(`<${listType}>${items.map(item => `<li>${inlineMarkdown(item)}</li>`).join('')}</${listType}>`); items = []; listType = ''; seenContent = true; } };
     const cleanTitle = value => String(value || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
     for (const line of lines) {
-      if (/^#{1,6}\s+Keep Reading\b/i.test(line.trim()) || /^\*\*Stay connected with .*Subscribe/i.test(line.trim())) break;
+      if (/^#{1,6}\s+Keep Reading\b/i.test(line.trim()) || /^(?:#{1,6}\s+|\*\*)Stay connected with .*Subscribe/i.test(line.trim())) break;
       if (/^#{1,6}\s+Share this article\b/i.test(line.trim()) || /^\s*[-*+]\s+\[Share via /i.test(line)) continue;
       if (/^\s*```/.test(line)) {
         flushParagraph(); flushList();
