@@ -13,7 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as ApiPublicResearchRouteImport } from './routes/api/public/research'
 import { Route as ApiPublicResearchSearchRouteImport } from './routes/api/public/research-search'
 import { Route as ApiPublicResearchSuggestRouteImport } from './routes/api/public/research-suggest'
-import { Route as ApiPublicAiProxySplatRouteImport } from './routes/api/public/ai-proxy.$'
+import { Route as ApiPublicAiProxySplatRouteImport } from './routes/api/public/ai-proxy/$'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
