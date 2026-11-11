@@ -30,3 +30,4 @@ use the editor.
 <!-- LOVABLE:END -->
 - The outer `/` and `/$` routes host the static dashboard in an iframe; the dashboard posts `ci:route` messages and the parent mirrors them into the address bar with replaceState (the iframe's hash changes already create history entries, so pushing would double Back).
 - Analyst chat and MCP server share `src/lib/analyst/search.ts` over the static snapshot `src/lib/analyst/knowledge.json` (rebuilt from `public/canton/data/*`, incl. scraped homepages in `sites.json`); keeps answers grounded and the Worker free of runtime scraping.
+- GitHub data is refreshed by `scripts/github-sync.py` (resumable, rate-limit aware); each repo carries `sync` timestamps per data set so dashboards show "not synced" instead of a misleading 0.
