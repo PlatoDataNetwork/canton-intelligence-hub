@@ -511,7 +511,7 @@ function route() {
   const [path, qs] = location.hash.replace(/^#\/?/, '').split('?'), q = new URLSearchParams(qs || ''), seg0 = path.split('/')[0];
   drawNav({ project: 'registry', repo: 'github' }[seg0] || seg0);
   tip.style.display = 'none';
-  ({ '': overview, registry: () => registry(q), project: () => project(decodeURIComponent(path.slice(8))), github, repo: () => repo(decodeURIComponent(path.slice(5))),
+  ({ '': overview, registry: () => registry(q), project: () => project(decodeURIComponent(path.slice(8)), q), github, repo: () => repo(decodeURIComponent(path.slice(5))),
      graph: () => graph(q), adoption, divergence, community, coverage, method }[seg0] || overview)();
   window.scrollTo(0, 0);
 }
