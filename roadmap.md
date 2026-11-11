@@ -22,3 +22,7 @@
 - [x] Restrict live stories to Canton Network and registry companies, with rotating website scans and source provenance.
 - [x] Add working search, filters, story detail, project actions, refresh, and persistent feed results.
 - [x] Test relevance rules and verify the feed end to end on desktop and mobile.
+- [ ] Add on-demand full-article scraping for Signal Feed stories.
+- [ ] Republish readable articles with canonical source backlinks and clear attribution.
+- [ ] Add a visible DMCA and content-rights disclaimer.
+- [ ] Verify article loading, fallback states, attribution, and mobile reading end to end.
