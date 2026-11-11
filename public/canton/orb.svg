@@ -1,21 +1,21 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
   
   <defs>
-    <clipPath id="mc-ff6a00circletransparent"><circle cx="256" cy="256" r="240"/></clipPath>
-    <radialGradient id="mg-ff6a00circletransparent" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#FF6A00" stop-opacity="0.20"/>
-      <stop offset="100%" stop-color="#FF6A00" stop-opacity="0.06"/>
+    <clipPath id="mc-limecircletransparent"><circle cx="256" cy="256" r="240"/></clipPath>
+    <radialGradient id="mg-limecircletransparent" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#e6ff6a" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#e6ff6a" stop-opacity="0.06"/>
     </radialGradient>
   </defs>
-  <circle cx="256" cy="256" r="240" fill="url(#mg-ff6a00circletransparent)"/>
-  <g clip-path="url(#mc-ff6a00circletransparent)" style="mix-blend-mode:screen">
-  <ellipse cx="256" cy="256" rx="72" ry="224" fill="#FF6A00" fill-opacity="0.3" transform="rotate(0 256 256)"/>
-  <ellipse cx="256" cy="256" rx="72" ry="224" fill="#FF6A00" fill-opacity="0.3" transform="rotate(22.5 256 256)"/>
-  <ellipse cx="256" cy="256" rx="72" ry="224" fill="#FF6A00" fill-opacity="0.3" transform="rotate(45 256 256)"/>
-  <ellipse cx="256" cy="256" rx="72" ry="224" fill="#FF6A00" fill-opacity="0.3" transform="rotate(67.5 256 256)"/>
-  <ellipse cx="256" cy="256" rx="72" ry="224" fill="#FF6A00" fill-opacity="0.3" transform="rotate(90 256 256)"/>
-  <ellipse cx="256" cy="256" rx="72" ry="224" fill="#FF6A00" fill-opacity="0.3" transform="rotate(112.5 256 256)"/>
-  <ellipse cx="256" cy="256" rx="72" ry="224" fill="#FF6A00" fill-opacity="0.3" transform="rotate(135 256 256)"/>
-  <ellipse cx="256" cy="256" rx="72" ry="224" fill="#FF6A00" fill-opacity="0.3" transform="rotate(157.5 256 256)"/>
+  <circle cx="256" cy="256" r="240" fill="url(#mg-limecircletransparent)"/>
+  <g clip-path="url(#mc-limecircletransparent)" style="mix-blend-mode:screen">
+  <ellipse cx="256" cy="256" rx="72" ry="224" fill="#e6ff6a" fill-opacity="0.3" transform="rotate(0 256 256)"/>
+  <ellipse cx="256" cy="256" rx="72" ry="224" fill="#e6ff6a" fill-opacity="0.3" transform="rotate(22.5 256 256)"/>
+  <ellipse cx="256" cy="256" rx="72" ry="224" fill="#e6ff6a" fill-opacity="0.3" transform="rotate(45 256 256)"/>
+  <ellipse cx="256" cy="256" rx="72" ry="224" fill="#e6ff6a" fill-opacity="0.3" transform="rotate(67.5 256 256)"/>
+  <ellipse cx="256" cy="256" rx="72" ry="224" fill="#e6ff6a" fill-opacity="0.3" transform="rotate(90 256 256)"/>
+  <ellipse cx="256" cy="256" rx="72" ry="224" fill="#e6ff6a" fill-opacity="0.3" transform="rotate(112.5 256 256)"/>
+  <ellipse cx="256" cy="256" rx="72" ry="224" fill="#e6ff6a" fill-opacity="0.3" transform="rotate(135 256 256)"/>
+  <ellipse cx="256" cy="256" rx="72" ry="224" fill="#e6ff6a" fill-opacity="0.3" transform="rotate(157.5 256 256)"/>
   </g>
 </svg>
