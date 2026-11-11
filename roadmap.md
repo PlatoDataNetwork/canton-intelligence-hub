@@ -29,3 +29,5 @@
 - [x] Obtain and review the White Paper on Canton source files.
 - [x] Add the white paper to the Provenance navigation and render its full content.
 - [x] Verify navigation, source attribution, document interactions, and mobile reading.
+- [x] Consolidate every GitHub data set into one snapshot and publish it on the GitHub Intelligence page.
+- [ ] Finish the design cleanup pass started by /unslop: KPI hierarchy on Overview, momentum table header clipping, registry card rhythm, Research orphan card, Universe dead space, supporting-text contrast.
