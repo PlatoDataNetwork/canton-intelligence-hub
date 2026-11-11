@@ -7,7 +7,7 @@ import cantonOrb from "@/assets/canton-orb.svg.asset.json";
  * header and its measured --top-h are unchanged.
  */
 const CSS = `
-.partner-bar{background:#0a0a0a;border-bottom:1px solid rgba(255,255,255,.08);color-scheme:dark}
+.partner-bar{background:#0a0a0a;border-bottom:1px solid rgba(255,255,255,.08);color:var(--sidebar-primary-foreground);color-scheme:dark}
 .partner-bar .pb-in{display:flex;align-items:center;justify-content:space-between;gap:16px;height:52px;padding:0 24px;max-width:1600px;margin:0 auto}
 .partner-bar a{display:inline-flex;align-items:center;border-radius:6px;outline-offset:4px}
 .partner-bar a:focus-visible{outline:2px solid #ff6a00}
