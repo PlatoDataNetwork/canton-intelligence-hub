@@ -522,8 +522,7 @@ function feed() {
 }
 function research(sub) {
   const docs = [
-    { id: 'canton-deep-dive', href: '#/whitepaper', kind: 'White paper', date: 'Nov 11, 2026', author: '@Bryan', title: 'The Canton Network Ecosystem: A Deep Dive White Paper', desc: 'Fee revenue, institutional backing, governance, tokenomics and the critics’ case — eight sections with 36 cited sources.' },
-    { id: 'tokenization-platforms-2026', href: '#/research/tokenization-platforms-2026', kind: 'Report', date: '2026', author: 'Infiniti Signals', title: 'The Top 5 Institutional Tokenization Platforms for Regulated Securities in 2026', desc: 'A comparison of the leading platforms institutions use to issue and settle tokenized regulated securities.', file: 'research/tokenization-platforms-2026.html' },
+    { id: 'tokenization-platforms-2026', href: '#/research/tokenization-platforms-2026', kind: 'Research article', date: '2026', author: 'Infiniti Signals', title: 'The Top 5 Institutional Tokenization Platforms for Regulated Securities in 2026', desc: 'A comparison of the leading platforms institutions use to issue and settle tokenized regulated securities.', file: 'research/tokenization-platforms-2026.html' },
   ];
   const d = docs.find(x => x.id === sub && x.file);
   if (d) {
