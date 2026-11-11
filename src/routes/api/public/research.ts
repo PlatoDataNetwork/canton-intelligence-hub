@@ -160,9 +160,9 @@ export const Route = createFileRoute("/api/public/research")({
             "X-Content-Type-Options": "nosniff",
           },
         });
-        return await withLovableAiGatewayRunIdHeader(response, runIdFetch, undefined, {
-          waitForUpstreamHeaders: false,
-        });
+        const existingRunId = runIdFetch.getRunId();
+        if (existingRunId) response.headers.set("X-Lovable-AIG-Run-ID", existingRunId);
+        return response;
       },
     },
   },
