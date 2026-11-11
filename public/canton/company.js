@@ -201,19 +201,31 @@
     const seg = document.getElementById('marketPeriod'); if (!seg) return;
     seg.onclick = e => { const b = e.target.closest('button'); if (!b) return; C.state.marketDays = b.dataset.v; const mount = document.getElementById('marketMount'), asset = selectedAssets[C.id] || MARKET_ASSETS[C.id]; if (mount && asset) { mount.innerHTML = loading('Loading selected price window', 'Fetching historical prices…'); loadMarket(asset, mount, renderVersion); } };
   }
+  const normUrl = u => String(u || '').trim().toLowerCase().replace(/^https?:\/\/(www\.)?/, '').replace(/\/+$/, '');
+  /** Live view only for sites the audit confirmed load inside an iframe. */
+  function canEmbed(url) { const E = window.CI_EMBED; if (!E) return false; return E.ids.includes(C.id) || E.urls.includes(normUrl(url)); }
+  function liveHtml(url, title) { const { h } = C; return canEmbed(url) ? `<div class="lv-layer" id="liveSite" hidden><div class="lv-scrim" data-close></div><aside class="lv-panel" role="dialog" aria-modal="true" aria-label="Interactive live view of ${h.esc(title)}"><header class="lv-head"><div><span class="lv-dot"></span><strong>${h.esc(title)}</strong><small>${h.esc(h.host(url))}</small></div><a class="action-btn" href="${h.esc(url)}" target="_blank" rel="noopener noreferrer">Open ↗</a><button class="lv-close" data-close aria-label="Close live view">×</button></header><iframe data-src="${h.esc(url)}" title="Interactive live view of ${h.esc(title)}" referrerpolicy="no-referrer"></iframe></aside></div>` : ''; }
   function websiteHtml(data, url, compact) {
     const { h } = C, shot = safeUrl(data.screenshot?.url), title = data.title || h.host(url), desc = data.description || 'No meta description was published or detected.';
     return `<div class="web-heading"><div><div class="section-label">Live web research</div><h2>${h.esc(title)}</h2><p>${h.esc(desc)}</p></div><span class="live-badge"><i></i> public capture</span></div>
-      ${shot ? `<button class="site-shot ${compact ? 'compact' : ''}" id="expandShot" aria-label="Expand website screenshot"><img src="${h.esc(shot)}" alt="Captured homepage of ${h.esc(title)}" loading="lazy"><span>Click to inspect screenshot</span></button>` : `<div class="empty-research"><p>No screenshot was returned. Metadata below is still available.</p></div>`}
-      <div class="web-actions"><button class="action-btn" id="toggleLive">Open interactive live view</button><a class="action-btn" href="${h.esc(url)}" target="_blank" rel="noopener noreferrer">Open original site ↗</a>${data.screenshot?.url ? `<a class="action-btn" href="${h.esc(data.screenshot.url)}" target="_blank" rel="noopener noreferrer">Full capture ↗</a>` : ''}</div>
-      <div id="liveSite" hidden><p class="src">The site may refuse embedding for security reasons. If this panel stays blank, use “Open original site”.</p><iframe src="${h.esc(url)}" title="Interactive live view of ${h.esc(title)}" loading="lazy" referrerpolicy="no-referrer"></iframe></div>
+      ${shot ? `<button class="site-shot ${compact ? 'compact' : ''}" id="expandShot" aria-label="Expand website screenshot"><img src="${h.esc(shot)}" alt="Captured homepage of ${h.esc(title)}" loading="lazy"><span>Click to inspect screenshot</span></button>` : `<div class="empty-research"><p>No screenshot was returned. Metadata below is still available.</p></div>`}</div>
+      <div class="web-actions">${canEmbed(url) ? '<button class="action-btn" id="toggleLive">Open interactive live view</button>' : ''}<a class="action-btn" href="${h.esc(url)}" target="_blank" rel="noopener noreferrer">Open original site ↗</a>${data.screenshot?.url ? `<a class="action-btn" href="${h.esc(data.screenshot.url)}" target="_blank" rel="noopener noreferrer">Full capture ↗</a>` : ''}</div>
+      ${liveHtml(url, title)}}
       <dl class="site-meta"><div><dt>Publisher</dt><dd>${h.esc(data.publisher || 'Not detected')}</dd></div><div><dt>Canonical URL</dt><dd>${data.url ? h.ext(data.url, h.host(data.url)) : h.ext(url, h.host(url))}</dd></div><div><dt>Author</dt><dd>${h.esc(data.author || 'Not detected')}</dd></div><div><dt>Published / updated</dt><dd>${h.esc((data.date || '').slice(0, 10) || 'Not detected')}</dd></div></dl>
       <p class="src">Metadata and screenshot requested on demand from Microlink. Capture reflects the public page at request time; site claims are not independently verified.</p>
       <dialog class="shot-dialog" id="shotDialog"><button class="dialog-close" id="closeShot" aria-label="Close screenshot">×</button><img src="${h.esc(shot)}" alt="Expanded homepage capture of ${h.esc(title)}"></dialog>`;
   }
   function bindWebsite(url) {
     const toggle = document.getElementById('toggleLive'), live = document.getElementById('liveSite'), expand = document.getElementById('expandShot'), dialog = document.getElementById('shotDialog'), close = document.getElementById('closeShot');
-    if (toggle && live) toggle.onclick = () => { live.hidden = !live.hidden; toggle.textContent = live.hidden ? 'Open interactive live view' : 'Close interactive live view'; };
+    if (toggle && live) {
+      document.querySelectorAll('body > .lv-layer').forEach(n => n.remove());
+      document.body.appendChild(live);
+      const fr = live.querySelector('iframe');
+      const shut = () => { live.classList.remove('open'); document.removeEventListener('keydown', esc); setTimeout(() => { live.hidden = true; }, 380); };
+      const esc = e => { if (e.key === 'Escape') shut(); };
+      toggle.onclick = () => { if (!fr.src) fr.src = fr.dataset.src; live.hidden = false; requestAnimationFrame(() => requestAnimationFrame(() => live.classList.add('open'))); document.addEventListener('keydown', esc); };
+      live.querySelectorAll('[data-close]').forEach(b => b.onclick = shut);
+    }
     if (expand && dialog) expand.onclick = () => dialog.showModal();
     if (close && dialog) close.onclick = () => dialog.close();
     if (dialog) dialog.onclick = e => { if (e.target === dialog) dialog.close(); };
@@ -231,7 +243,8 @@
       mount.innerHTML = websiteHtml(entry.data, url, compact); bindWebsite(url);
     } catch (e) {
       if (version !== renderVersion || !mount.isConnected) return;
-      mount.innerHTML = errorState('Website capture is temporarily unavailable', e.message, 'retryWeb') + `<div class="web-actions"><a class="action-btn" href="${h.esc(url)}" target="_blank" rel="noopener noreferrer">Open original website ↗</a></div><p class="src">The directory metadata and all other company research remain available.</p>`;
+      mount.innerHTML = errorState('Website capture is temporarily unavailable', e.message, 'retryWeb') + `<div class="web-actions"><a class="action-btn" href="${h.esc(url)}" target="_blank" rel="noopener noreferrer">Open original website ↗</a>${canEmbed(url) ? '<button class="action-btn" id="toggleLive">Open interactive live view</button>' : ''}</div><p class="src">The directory metadata and all other company research remain available.</p>` + liveHtml(url, h.host(url));
+      bindWebsite(url);
       const b = document.getElementById('retryWeb'); if (b) b.onclick = () => { cache.web.delete(key); drawBody(); };
     }
   }
