@@ -348,10 +348,11 @@ html[data-theme=light] .pc-analyse:hover{background:#e6ff6a;box-shadow:0 3px 18p
 .an-send svg{width:19px;height:19px}
 .an-disclaimer{margin:9px 0 0;text-align:center;color:var(--ink3);font-size:10.5px}
 @keyframes anIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (max-width:1100px){.an-grid{grid-template-columns:minmax(0,1.65fr) minmax(245px,.75fr);gap:22px}.an-source-chips{grid-template-columns:1fr}}
 @media (max-width:1000px){.an-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:900px){.an-grid{grid-template-columns:1fr}.an-srcs{max-height:300px}.an-lib{min-height:calc(100vh - 180px)}}
-@media (max-width:600px){.an-lib-intro{padding-top:18px}.an-lib-intro p{font-size:13px}.an-areas{justify-content:flex-start;border-radius:14px}.an-areas button{flex:none}.an-cards{grid-template-columns:1fr}.an-card{min-height:158px}.an-area-note{text-align:left}.an-lib .an-ask{height:54px}.an-disclaimer{font-size:10px}}
-@media (prefers-reduced-motion:reduce){.an-card,.an-src,.an-skel i,.an-skel-line,.an-spin,.an-caret{animation:none!important;transition:none!important}}
+@media (max-width:900px){.an-grid{grid-template-columns:1fr}.an-col-src{position:static;order:2}.an-srcs{max-height:340px}.an-lib{min-height:calc(100vh - 180px)}.an-source-chips{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.an-lib-intro{padding-top:18px}.an-lib-intro p{font-size:13px}.an-areas{justify-content:flex-start;border-radius:14px}.an-areas button{flex:none}.an-cards{grid-template-columns:1fr}.an-card{min-height:158px}.an-area-note{text-align:left}.an-lib .an-ask,.an-run .an-ask{height:54px}.an-disclaimer{font-size:10px}.an-source-chips{grid-template-columns:1fr}.an-report-toolbar{align-items:flex-start}.an-action-status{display:none}.an-follow-row{padding:12px 13px;font-size:12px}.an-answer{font-size:13.5px}.an-head{gap:12px}.an-actions{width:100%}.an-actions .an-btn{flex:1 1 auto}}
+@media (prefers-reduced-motion:reduce){.an-card,.an-src,.an-skel i,.an-skel-line,.an-spin,.an-caret,.an-stream-pulse{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
