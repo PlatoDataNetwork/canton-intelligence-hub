@@ -5,36 +5,36 @@
       "capability": "FGC campaign, calendar, intelligence, and website dashboard",
       "source": "src/routes/index.tsx, src/dash/*, bundled images and research documents",
       "outcome": "migrate",
-      "status": "pending",
-      "next_action": "Import the complete application and verify its main views."
+      "status": "verified",
+      "next_action": "Complete application imported; campaign, intelligence, website, documents, and navigation verified in the preview."
     },
     {
       "capability": "Analyst research threads and cited streaming answers",
       "source": "src/routes/analyst*, src/analyst/*, /api/analyst and /api/web",
       "outcome": "migrate",
-      "status": "pending",
-      "next_action": "Preserve Lovable AI streaming and optional You.com search; verify the available paths."
+      "status": "verified",
+      "next_action": "Initial and context-dependent follow-up answers returned cited dataset evidence; live You.com results verified."
     },
     {
       "capability": "Market Ask assistant with read-only data tools",
       "source": "src/dash/Ask.tsx, src/lib/market-chat/*, /api/market-chat",
-      "outcome": "migrate",
-      "status": "pending",
-      "next_action": "Import the assistant and verify an answer with a follow-up."
+      "outcome": "preserve",
+      "status": "verified",
+      "next_action": "Source intentionally disables Ask for this FGC content; its route, tools, and behavior tests pass without enabling a new production feature."
     },
     {
       "capability": "Public dashboard document store",
-      "source": "supabase/migrations/20261016000000_dashboard_docs.sql",
+      "source": "supabase/migrations/20261016000000_dashboard_docs.sql and drizzle/migrations/0000_create_public_dashboard_docs.sql",
       "outcome": "migrate",
-      "status": "pending",
-      "next_action": "Create dashboard_docs with public read-only access and no browser writes."
+      "status": "verified",
+      "next_action": "dashboard_docs is live with realtime and public SELECT only; anon and authenticated INSERT, UPDATE, and DELETE privileges are false."
     },
     {
       "capability": "Bundled dashboard records and live refresh",
-      "source": "src/dashboard.data.json and supabase/seed/insert/*.sql",
+      "source": "src/dashboard.data.json, supabase/seed/insert/*.sql, and drizzle/migrations/0001_seed_dashboard_docs.sql",
       "outcome": "migrate",
-      "status": "pending",
-      "next_action": "Import every bundled record through a migration and compare counts with the snapshot."
+      "status": "verified",
+      "next_action": "All 600 records in 18 collections imported; cloud-diff reports 600 identical, zero different, zero missing, and zero extra."
     },
     {
       "capability": "User accounts and authorization",
@@ -47,36 +47,36 @@
       "capability": "Uploaded files and research assets",
       "source": "public/, docs/press/, and bundled PDF/images",
       "outcome": "migrate",
-      "status": "pending",
-      "next_action": "Copy referenced public assets and verify document and image links."
+      "status": "verified",
+      "next_action": "Referenced public assets imported; document, image, and HTTP-status tests pass."
     },
     {
       "capability": "Legacy intelligence and press-release links",
       "source": "src/routes/intelligence.tsx and src/routes/pr.$campaign.tsx",
       "outcome": "preserve",
-      "status": "pending",
-      "next_action": "Preserve configured redirects and real 404 responses for disabled or unknown aliases."
+      "status": "verified",
+      "next_action": "Configured redirects and real 404 behavior pass the source tests."
     },
     {
       "capability": "External AI proxy for a separately hosted deployment",
       "source": "/api/public/ai-proxy/v1/* with X-AI-Proxy-Secret verification",
       "outcome": "preserve",
-      "status": "pending",
-      "next_action": "Keep secret verification; test rejection without configuring an external deployment."
+      "status": "verified",
+      "next_action": "Secret verification and rejection behavior pass all seven proxy tests; no external deployment was configured."
     },
     {
       "capability": "You.com live web search",
       "source": "src/analyst/websearch.ts using YOU_API_KEY or YDC_API_KEY",
       "outcome": "preserve",
-      "status": "pending",
-      "next_action": "Keep the explicit unconfigured fallback; request the existing key securely before live verification."
+      "status": "verified",
+      "next_action": "Existing provider retained and YOU_API_KEY stored securely; live query returned 15 results."
     },
     {
       "capability": "SEC and market research snapshots",
       "source": "src/dashboard.data.json, src/dashboard.filings.json, docs/research.md",
       "outcome": "migrate",
-      "status": "pending",
-      "next_action": "Preserve dated sourced records without presenting them as live feeds."
+      "status": "verified",
+      "next_action": "Dated sourced records and caveats preserved; dataset and rendering tests pass."
     },
     {
       "capability": "Schedules, payments, email, storage buckets, and webhooks",
@@ -89,8 +89,8 @@
       "capability": "Hosting cutover and publication",
       "source": "Uploaded source was not deployed; current Lovable project has an existing published Canton URL",
       "outcome": "migrate",
-      "status": "pending",
-      "next_action": "Verify the preview; do not publish without the user's instruction."
+      "status": "verified",
+      "next_action": "Preview verified without console errors; publication intentionally not performed."
     }
   ]
 }
