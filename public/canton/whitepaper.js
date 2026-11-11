@@ -133,7 +133,7 @@
       }, { rootMargin: '-12% 0px -72% 0px', threshold: 0 });
       view.querySelectorAll('.wp-section-heading').forEach(heading => observer.observe(heading));
       view.querySelector('#wpPrint').onclick = () => window.print();
-      view.querySelector('#wpTop').onclick = () => view.querySelector('.wp-cover').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      view.querySelector('#wpTop').onclick = () => window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     } catch (error) {
       if (error.name === 'AbortError' || current !== renderId) return;
       view.innerHTML = `<div class="wp-error"><div class="eyebrow">Provenance</div><h1>White Paper on Canton</h1><p>The document could not be loaded. ${esc(error.message)}</p><button type="button" class="action-btn" id="wpRetry">Try again</button></div>`;
