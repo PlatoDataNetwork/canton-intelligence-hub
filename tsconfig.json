@@ -2,8 +2,11 @@
   "include": [
     "src/**/*.ts",
     "src/**/*.tsx",
+    "examples/**/*.ts",
     "vite.config.ts",
     "vitest.config.ts",
+    "vite.pages.config.ts",
+    "pages/**/*.tsx",
     "eslint.config.js"
   ],
   "compilerOptions": {

@@ -1,0 +1,4935 @@
+{
+ "metrics": [],
+ "backlinks": [
+  {
+   "id": "b01",
+   "campaign": "cumo12",
+   "date": "2026-10-14",
+   "domain": "globenewswire.com",
+   "note": "Original release",
+   "outlet": "GlobeNewswire",
+   "status": "pending",
+   "type": "wire",
+   "updated": "2026-10-14T18:00:00Z"
+  },
+  {
+   "id": "b02",
+   "campaign": "cumo12",
+   "date": "2026-10-14",
+   "domain": "manilatimes.net",
+   "note": "GlobeNewswire syndication",
+   "outlet": "The Manila Times",
+   "status": "live",
+   "type": "syndication",
+   "updated": "2026-10-14T18:00:00Z",
+   "url": "https://www.manilatimes.net/2026/10/14/tmt-newswire/globenewswire/idaho-copper-announces-results-of-updated-preliminary-economic-assessment-for-the-cumo-project-after-tax-npv-of-us188-billion-185-irr-and-a-46-year-mine-life/2445599"
+  },
+  {
+   "id": "b03",
+   "campaign": "cumo12",
+   "date": "2026-10-14",
+   "domain": "ir.idaho-copper.com",
+   "note": "Press releases page",
+   "outlet": "Idaho Copper IR",
+   "status": "live",
+   "type": "owned",
+   "updated": "2026-10-14T18:00:00Z",
+   "url": "https://ir.idaho-copper.com/press-releases/"
+  },
+  {
+   "id": "b04",
+   "campaign": "cumo12",
+   "date": "2026-10-14",
+   "domain": "sec.gov",
+   "note": "8-K with the release",
+   "outlet": "SEC EDGAR",
+   "status": "pending",
+   "type": "filing",
+   "updated": "2026-10-14T18:00:00Z"
+  }
+ ],
+ "campaigns": [
+  {
+   "id": "cumo12",
+   "current": true,
+   "date": "2026-10-12",
+   "end": "2027-01-03",
+   "headline": "A very different CuMo.",
+   "headlineTail": "Twelve weeks to explain it plainly.",
+   "kicker": "Investor awareness program",
+   "name": "CuMo, redesigned: 12-week program",
+   "partner": "MZ Group (IR)",
+   "short": "CuMo 12-week program",
+   "status": "progress",
+   "summary": "Content, investor engagement and social distribution for Idaho Copper Corporation (NYSE American: COPR) after the updated Preliminary Economic Assessment for the CuMo copper-molybdenum-silver project in Boise County, Idaho, released October 14, 2026.",
+   "updated": "2026-10-14T18:00:00Z",
+   "url": "https://ir.idaho-copper.com",
+   "urlLabel": "Investor site",
+   "wire": "GlobeNewswire"
+  }
+ ],
+ "channels": [
+  {
+   "id": "ceo",
+   "account": "Andrew Brodkey (CEO)",
+   "cadence": "Reshare launch posts",
+   "followers": null,
+   "note": "Profile URL to confirm with the company.",
+   "order": 6,
+   "platform": "LinkedIn",
+   "role": "Reshares, CEO clips",
+   "scheduler": "not-connected",
+   "updated": "2026-10-14T18:00:00Z",
+   "url": null,
+   "verified": "verify"
+  },
+  {
+   "id": "email",
+   "account": "IR email alerts",
+   "cadence": "On each release",
+   "followers": null,
+   "note": "",
+   "order": 7,
+   "platform": "Email",
+   "role": "Every release and filing; the conversion goal",
+   "scheduler": "not-connected",
+   "updated": "2026-10-14T18:00:00Z",
+   "url": "https://ir.idaho-copper.com/resources/email-alerts/",
+   "verified": "official"
+  },
+  {
+   "id": "facebook",
+   "account": "Idaho Copper",
+   "cadence": "2 a week",
+   "followers": null,
+   "note": "",
+   "order": 4,
+   "platform": "Facebook",
+   "role": "Idaho community, explainers",
+   "scheduler": "not-connected",
+   "updated": "2026-10-14T18:00:00Z",
+   "url": "https://www.facebook.com/idahocoppercorp",
+   "verified": "official"
+  },
+  {
+   "id": "ir",
+   "account": "ir.idaho-copper.com",
+   "cadence": "Always on",
+   "followers": null,
+   "note": "Tagged links from the link builder land here.",
+   "order": 8,
+   "platform": "Web",
+   "role": "Investor site (MZ); every post links here",
+   "scheduler": "not-connected",
+   "updated": "2026-10-14T18:00:00Z",
+   "url": "https://ir.idaho-copper.com",
+   "verified": "official"
+  },
+  {
+   "id": "linkedin",
+   "account": "Idaho Copper",
+   "cadence": "3 a week",
+   "followers": null,
+   "note": "",
+   "order": 2,
+   "platform": "LinkedIn",
+   "role": "Main investor and industry channel",
+   "scheduler": "not-connected",
+   "updated": "2026-10-14T18:00:00Z",
+   "url": "https://www.linkedin.com/company/idahocopper/",
+   "verified": "official"
+  },
+  {
+   "id": "stocktwits",
+   "account": "$COPR stream",
+   "cadence": "On each release",
+   "followers": null,
+   "note": "Symbol page; confirm it shows the NYSE American issuer, not Coppernico.",
+   "order": 5,
+   "platform": "StockTwits",
+   "role": "Release notes only",
+   "scheduler": "not-connected",
+   "updated": "2026-10-14T18:00:00Z",
+   "url": "https://stocktwits.com/symbol/COPR",
+   "verified": "verify"
+  },
+  {
+   "id": "x",
+   "account": "@idahocoppercorp",
+   "cadence": "Weekdays, 1–2 a day in launch weeks",
+   "followers": null,
+   "note": "",
+   "order": 1,
+   "platform": "X",
+   "role": "Releases, threads, AMA",
+   "scheduler": "not-connected",
+   "updated": "2026-10-14T18:00:00Z",
+   "url": "https://twitter.com/idahocoppercorp",
+   "verified": "official"
+  },
+  {
+   "id": "youtube",
+   "account": "@idahocoppercorp",
+   "cadence": "2 a month",
+   "followers": null,
+   "note": "",
+   "order": 3,
+   "platform": "YouTube",
+   "role": "CEO clips, explainers, webinar replays",
+   "scheduler": "not-connected",
+   "updated": "2026-10-14T18:00:00Z",
+   "url": "https://www.youtube.com/@idahocoppercorp",
+   "verified": "official"
+  }
+ ],
+ "events": [
+  {
+   "id": "e01",
+   "campaign": "cumo12",
+   "date": "2026-06-23",
+   "detail": "Planned move from OTC to the NYSE American.",
+   "kind": "release",
+   "title": "Uplisting announced",
+   "updated": "2026-10-14T18:00:00Z",
+   "url": "https://www.globenewswire.com/news-release/2026/06/23/3315897/0/en/Idaho-Copper-Corp-Announces-Anticipated-Uplisting-to-the-NYSE-American-Stock-Exchange.html"
+  },
+  {
+   "id": "e02",
+   "campaign": "cumo12",
+   "date": "2026-07-01",
+   "detail": "$18M public offering and NYSE American listing.",
+   "kind": "release",
+   "title": "Offering priced",
+   "updated": "2026-10-14T18:00:00Z",
+   "url": "https://www.globenewswire.com/news-release/2026/07/01/3321056/0/en/idaho-copper-corporation-announces-pricing-of-18-million-public-offering-and-nyse-american-listing.html"
+  },
+  {
+   "id": "e03",
+   "campaign": "cumo12",
+   "date": "2026-07-02",
+   "detail": "COPR and COPR WS.",
+   "kind": "milestone",
+   "title": "Trading on NYSE American",
+   "updated": "2026-10-14T18:00:00Z"
+  },
+  {
+   "id": "e04",
+   "campaign": "cumo12",
+   "date": "2026-07-06",
+   "detail": "About $18.0M gross at $4.85; ThinkEquity.",
+   "kind": "release",
+   "title": "Offering closed",
+   "updated": "2026-10-14T18:00:00Z",
+   "url": "https://www.globenewswire.com/news-release/2026/07/06/3322801/0/en/Idaho-Copper-Corporation-Announces-Closing-of-Offering.html"
+  },
+  {
+   "id": "e05",
+   "campaign": "cumo12",
+   "date": "2026-08-27",
+   "detail": "Corporate-access event.",
+   "kind": "investor",
+   "title": "ThinkEquity roadshow",
+   "updated": "2026-10-14T18:00:00Z"
+  },
+  {
+   "id": "e06",
+   "campaign": "cumo12",
+   "date": "2026-09-01",
+   "detail": "Quarter ended Jul 31: cash $12.1M; board and team changes.",
+   "kind": "filing",
+   "title": "10-Q + Q2 corporate update",
+   "updated": "2026-10-14T18:00:00Z",
+   "url": "https://finviz.com/news/387430/idaho-copper-provides-second-quarter-2026-corporate-update"
+  },
+  {
+   "id": "e07",
+   "campaign": "cumo12",
+   "date": "2026-09-22",
+   "detail": "Up to 15,000 ft of drilling targeted this season. Exploration only; the approval is being challenged in court.",
+   "kind": "release",
+   "title": "USFS exploration approval",
+   "updated": "2026-10-14T18:00:00Z"
+  },
+  {
+   "id": "e08",
+   "campaign": "cumo12",
+   "date": "2026-10-02",
+   "detail": "Announced Sep 28.",
+   "kind": "investor",
+   "title": "Noble conference presentation",
+   "updated": "2026-10-14T18:00:00Z"
+  },
+  {
+   "id": "e09",
+   "campaign": "cumo12",
+   "date": "2026-10-12",
+   "detail": "Program start.",
+   "kind": "report",
+   "title": "Week 1 report",
+   "updated": "2026-10-14T18:00:00Z"
+  },
+  {
+   "id": "e10",
+   "campaign": "cumo12",
+   "date": "2026-10-12",
+   "detail": "Case 1:25-cv-00329 (D. Idaho). Summary-judgment motion pending; watch for orders.",
+   "end": "2027-01-03",
+   "kind": "watch",
+   "tbc": true,
+   "title": "Litigation: USFS exploration approval",
+   "updated": "2026-10-14T18:00:00Z"
+  },
+  {
+   "id": "e11",
+   "campaign": "cumo12",
+   "date": "2026-10-14",
+   "detail": "After-tax NPV8 US$1.88B, IRR 18.5%, 46-year mine life.",
+   "kind": "release",
+   "title": "Updated CuMo PEA",
+   "updated": "2026-10-14T18:00:00Z",
+   "url": "https://www.manilatimes.net/2026/10/14/tmt-newswire/globenewswire/idaho-copper-announces-results-of-updated-preliminary-economic-assessment-for-the-cumo-project-after-tax-npv-of-us188-billion-185-irr-and-a-46-year-mine-life/2445599"
+  },
+  {
+   "id": "e12",
+   "campaign": "cumo12",
+   "date": "2026-10-16",
+   "detail": "YouTube + LinkedIn.",
+   "kind": "video",
+   "title": "CEO clip: a very different project",
+   "updated": "2026-10-14T18:00:00Z"
+  },
+  {
+   "id": "e13",
+   "campaign": "cumo12",
+   "date": "2026-10-19",
+   "detail": "Monday numbers snapshot in this dashboard.",
+   "kind": "report",
+   "title": "Week 2 report",
+   "updated": "2026-10-14T18:00:00Z"
+  },
+  {
+   "id": "e14",
+   "campaign": "cumo12",
+   "date": "2026-10-22",
+   "detail": "Live walk-through and Q&A. Date and platform to set with MZ.",
+   "kind": "investor",
+   "tbc": true,
+   "title": "PEA webinar with the CEO",
+   "updated": "2026-10-14T18:00:00Z"
+  },
+  {
+   "id": "e15",
+   "campaign": "cumo12",
+   "date": "2026-10-26",
+   "detail": "Monday numbers snapshot in this dashboard.",
+   "kind": "report",
+   "title": "Week 3 report",
+   "updated": "2026-10-14T18:00:00Z"
+  },
+  {
+   "id": "e16",
+   "campaign": "cumo12",
+   "date": "2026-10-27",
+   "detail": "YouTube Short / Reel.",
+   "kind": "video",
+   "title": "Sorting in 30 seconds",
+   "updated": "2026-10-14T18:00:00Z"
+  },
+  {
+   "id": "e17",
+   "campaign": "cumo12",
+   "date": "2026-11-02",
+   "detail": "Monday numbers snapshot in this dashboard.",
+   "kind": "report",
+   "title": "Week 4 report",
+   "updated": "2026-10-14T18:00:00Z"
+  },
+  {
+   "id": "e18",
+   "campaign": "cumo12",
+   "date": "2026-11-05",
+   "detail": "Questions on the study, sorting, molybdenum.",
+   "kind": "investor",
+   "tbc": true,
+   "title": "Ask the CEO on X Spaces",
+   "updated": "2026-10-14T18:00:00Z"
+  },
+  {
+   "id": "e19",
+   "campaign": "cumo12",
+   "date": "2026-11-09",
+   "detail": "Monday numbers snapshot in this dashboard.",
+   "kind": "report",
+   "title": "Week 5 report",
+   "updated": "2026-10-14T18:00:00Z"
+  },
+  {
+   "id": "e20",
+   "campaign": "cumo12",
+   "date": "2026-11-16",
+   "detail": "Monday numbers snapshot in this dashboard.",
+   "kind": "report",
+   "title": "Week 6 report",
+   "updated": "2026-10-14T18:00:00Z"
+  },
+  {
+   "id": "e21",
+   "campaign": "cumo12",
+   "date": "2026-11-23",
+   "detail": "Monday numbers snapshot in this dashboard.",
+   "kind": "report",
+   "title": "Week 7 report",
+   "updated": "2026-10-14T18:00:00Z"
+  },
+  {
+   "id": "e22",
+   "campaign": "cumo12",
+   "date": "2026-11-26",
+   "detail": "Reduced posting; no investor posts.",
+   "end": "2026-11-27",
+   "kind": "quiet",
+   "title": "U.S. Thanksgiving",
+   "updated": "2026-10-14T18:00:00Z"
+  },
+  {
+   "id": "e23",
+   "campaign": "cumo12",
+   "date": "2026-11-28",
+   "detail": "NI 43-101 filing within 45 days of the Oct 14 disclosure; 8-K on EDGAR.",
+   "kind": "filing",
+   "tbc": true,
+   "title": "Technical report due",
+   "updated": "2026-10-14T18:00:00Z"
+  },
+  {
+   "id": "e24",
+   "campaign": "cumo12",
+   "date": "2026-11-30",
+   "detail": "Monday numbers snapshot in this dashboard.",
+   "kind": "report",
+   "title": "Week 8 report",
+   "updated": "2026-10-14T18:00:00Z"
+  },
+  {
+   "id": "e25",
+   "campaign": "cumo12",
+   "date": "2026-12-04",
+   "detail": "",
+   "kind": "investor",
+   "tbc": true,
+   "title": "Investor FAQ live on the IR site",
+   "updated": "2026-10-14T18:00:00Z"
+  },
+  {
+   "id": "e26",
+   "campaign": "cumo12",
+   "date": "2026-12-07",
+   "detail": "Monday numbers snapshot in this dashboard.",
+   "kind": "report",
+   "title": "Week 9 report",
+   "updated": "2026-10-14T18:00:00Z"
+  },
+  {
+   "id": "e27",
+   "campaign": "cumo12",
+   "date": "2026-12-14",
+   "detail": "Monday numbers snapshot in this dashboard.",
+   "kind": "report",
+   "title": "Week 10 report",
+   "updated": "2026-10-14T18:00:00Z"
+  },
+  {
+   "id": "e28",
+   "campaign": "cumo12",
+   "date": "2026-12-15",
+   "detail": "Quarter ended Oct 31. Expected by about Dec 15.",
+   "kind": "filing",
+   "tbc": true,
+   "title": "Fiscal Q3 10-Q",
+   "updated": "2026-10-14T18:00:00Z"
+  },
+  {
+   "id": "e29",
+   "campaign": "cumo12",
+   "date": "2026-12-21",
+   "detail": "Monday numbers snapshot in this dashboard.",
+   "kind": "report",
+   "title": "Week 11 report",
+   "updated": "2026-10-14T18:00:00Z"
+  },
+  {
+   "id": "e30",
+   "campaign": "cumo12",
+   "date": "2026-12-24",
+   "detail": "Reduced posting.",
+   "end": "2027-01-01",
+   "kind": "quiet",
+   "title": "Holidays",
+   "updated": "2026-10-14T18:00:00Z"
+  },
+  {
+   "id": "e31",
+   "campaign": "cumo12",
+   "date": "2026-12-28",
+   "detail": "Monday numbers snapshot in this dashboard.",
+   "kind": "report",
+   "title": "Week 12 report",
+   "updated": "2026-10-14T18:00:00Z"
+  },
+  {
+   "id": "e32",
+   "campaign": "cumo12",
+   "date": "2026-12-29",
+   "detail": "LinkedIn article + IR email.",
+   "kind": "post",
+   "title": "CEO year-end letter",
+   "updated": "2026-10-14T18:00:00Z"
+  }
+ ],
+ "intel": [
+  {
+   "id": "meta",
+   "asof": "2026-10-15T11:45:19Z",
+   "calendar": [
+    {
+     "date": "2026-10-04",
+     "done": true,
+     "kind": "supply",
+     "title": "90-day issuer lockup from the July offering ended"
+    },
+    {
+     "date": "2026-10-15",
+     "kind": "data",
+     "title": "FINRA short-interest settlement (published ~Oct 24)"
+    },
+    {
+     "date": "2026-10-30",
+     "kind": "data",
+     "title": "FINRA short-interest settlement (published ~Nov 10)"
+    },
+    {
+     "date": "2026-10-31",
+     "kind": "filing",
+     "title": "Fiscal Q3 ends"
+    },
+    {
+     "date": "2026-11-28",
+     "kind": "filing",
+     "tbc": true,
+     "title": "Technical report due (NI 43-101, 45 days)"
+    },
+    {
+     "date": "2026-12-15",
+     "kind": "filing",
+     "tbc": true,
+     "title": "Fiscal Q3 10-Q expected"
+    },
+    {
+     "date": "2027-01-06",
+     "kind": "supply",
+     "tbc": true,
+     "title": "ThinkEquity 18-month right of first refusal runs to about here (24-month wording also appears)"
+    },
+    {
+     "date": "2027-04-30",
+     "kind": "index",
+     "tbc": true,
+     "title": "Russell reconstitution rank day (typical; confirm FTSE Russell's 2027 schedule)"
+    }
+   ],
+   "float": 8420000,
+   "floatSrc": "StockAnalysis (S&P Global), Oct 15, 2026",
+   "insiderPct": 22.81,
+   "instPct": 0,
+   "notes": [
+    "The updated PEA is the largest negative event since listing: −14.9% on Oct 14 (−10.7 pts against COPX, which fell 4.2% the same day) on 3.7× normal volume. The headline economics did not offset the market's focus on US$1.17B of initial capital against a ~$50M company.",
+    "Company news has not produced durable gains. The two highest-volume up days (Aug 24, +18% on 5.3× volume; Sep 8, +5%) had no company release; Sep 8 tracked a 4% COPX rally.",
+    "The one release with a sustained positive reaction was governance: the Aug 5 leadership appointments (+13% day 0, +13.6 pts vs COPX over ten days).",
+    "The post-offering slide was the largest drawdown: from the Jul 6 close the stock fell ~32 pts against COPX in ten sessions, including the worst single day since listing (Jul 14, −20% against COPX) with no company news. The pattern is consistent with offering buyers selling shares and keeping the warrants.",
+    "Since the first trade the stock is −35% while COPX is +5%; against the $4.85 unit price it is −45%.",
+    "Liquidity is thin: about 99K shares (~$0.31M) a day over 20 sessions, about 1.2% of the estimated 8.4M float. Short interest is small (110K shares, ~1 day to cover), so there is no short-squeeze story and none should be told.",
+    "Retail attention is minimal: 137 StockTwits watchers, about a dozen retail messages since July, and the platform still lists COPR as an OTC stock. Several historical $COPR posts are about Coppernico Metals."
+   ],
+   "offerPrice": 4.85,
+   "options": [
+    [
+     2.5,
+     1356750
+    ],
+    [
+     8,
+     804000
+    ]
+   ],
+   "ownSrc": "StockAnalysis, Oct 15, 2026",
+   "sharesBasic": 18778604,
+   "sharesBasicSrc": "10-Q, Jul 31 / Aug 31, 2026",
+   "short": [
+    {
+     "date": "2026-09-15",
+     "shares": 75667,
+     "src": "StockAnalysis (prior month)"
+    },
+    {
+     "date": "2026-09-30",
+     "dtc": 1.07,
+     "shares": 110349,
+     "src": "StockAnalysis / Equibles (deep dive C18, C19)"
+    }
+   ],
+   "sources": [
+    "Yahoo Finance chart API (daily OHLCV, COPR, COPX, HG=F, COPR-WT)",
+    "StockAnalysis.com (cross-check of Aug 5 – Oct 14 rows; statistics)",
+    "Investing.com (cross-check Sep 15 – Oct 14)",
+    "StockTwits public stream",
+    "Company releases and the Oct 14, 2026 consolidated deep dive"
+   ],
+   "warrantSrc": "10-Q, Jul 31, 2026 (deep dive p.8); the $5.75 tranche includes the public COPR WS warrants",
+   "warrants": [
+    [
+     3,
+     1726777
+    ],
+    [
+     4.24375,
+     257165
+    ],
+    [
+     4.6,
+     54674
+    ],
+    [
+     4.8,
+     577094
+    ],
+    [
+     5.75,
+     4723287,
+     "incl. COPR WS"
+    ],
+    [
+     7.5,
+     266958
+    ],
+    [
+     8,
+     283350
+    ]
+   ],
+   "capital": [
+    [
+     "Cash",
+     "US$12.1M",
+     "10-Q, Jul 31, 2026"
+    ],
+    [
+     "Six-month net loss",
+     "US$3.7M",
+     "10-Q, Jul 31, 2026"
+    ],
+    [
+     "Funding need",
+     "US$20M+ over 12 months",
+     "10-Q, Jul 31, 2026"
+    ],
+    [
+     "July offering",
+     "~US$18.0M gross at $4.85",
+     "Closing release, Jul 6, 2026"
+    ],
+    [
+     "Float",
+     "~8.4M shares",
+     "StockAnalysis (S&P Global), Oct 15, 2026"
+    ],
+    [
+     "Insiders · institutions",
+     "22.81% · 0%",
+     "StockAnalysis, Oct 15, 2026"
+    ]
+   ]
+  }
+ ],
+ "intel_events": [
+  {
+   "id": "ie01",
+   "date": "2026-05-04",
+   "note": "Traded OTC; no NYSE series yet.",
+   "session": "pre",
+   "title": "Shareholder letter: PEA expected mid-2026",
+   "type": "pr",
+   "url": "https://www.globenewswire.com/news-release/2026/05/04/3286807/0/en/Idaho-Copper-Issues-Shareholder-Letter-and-Provides-Corporate-Update.html"
+  },
+  {
+   "id": "ie02",
+   "date": "2026-06-23",
+   "note": "Traded OTC; no NYSE series yet.",
+   "session": "pre",
+   "title": "Uplisting to NYSE American announced",
+   "type": "pr",
+   "url": "https://www.globenewswire.com/news-release/2026/06/23/3315897/0/en/Idaho-Copper-Corp-Announces-Anticipated-Uplisting-to-the-NYSE-American-Stock-Exchange.html"
+  },
+  {
+   "id": "ie03",
+   "date": "2026-06-29",
+   "note": "Streetwise Reports publishes issuer-sponsored content; check each article's disclosure for who paid.",
+   "session": "pre",
+   "title": "Streetwise Reports: two uplisting articles",
+   "type": "sponsored"
+  },
+  {
+   "id": "ie04",
+   "date": "2026-07-02",
+   "note": "Priced after the close on Jul 1 (share + warrant unit). Day-0 return is measured from the $4.85 unit price, so it overstates the fall of the share alone.",
+   "ref": 4.85,
+   "session": "pre",
+   "title": "Offering priced at $4.85; first NYSE American trade",
+   "type": "financing",
+   "url": "https://www.globenewswire.com/news-release/2026/07/01/3321056/0/en/idaho-copper-corporation-announces-pricing-of-18-million-public-offering-and-nyse-american-listing.html"
+  },
+  {
+   "id": "ie05",
+   "date": "2026-07-06",
+   "session": "pre",
+   "title": "Offering closed, ~$18.0M gross",
+   "type": "financing",
+   "url": "https://www.globenewswire.com/news-release/2026/07/06/3322801/0/en/Idaho-Copper-Corporation-Announces-Closing-of-Offering.html"
+  },
+  {
+   "id": "ie06",
+   "date": "2026-07-09",
+   "note": "Company pays $50,000 a year. Valuation not cited.",
+   "session": "pre",
+   "title": "Diamond Equity initiation (paid research)",
+   "type": "research"
+  },
+  {
+   "id": "ie07",
+   "date": "2026-08-05",
+   "session": "pre",
+   "title": "Scannell Executive Chairman, Harmon CFO",
+   "type": "governance",
+   "url": "https://www.finanznachrichten.de/nachrichten-2026-08/69224739-idaho-copper-corporation-idaho-copper-appoints-robert-scannell-executive-chairman-and-bruce-harmon-chief-financial-officer-399.htm"
+  },
+  {
+   "id": "ie08",
+   "date": "2026-08-11",
+   "session": "pre",
+   "title": "Four independent directors, board committees",
+   "type": "governance",
+   "url": "https://finviz.com/news/380567/idaho-copper-appoints-four-independent-directors-and-establishes-board-committees"
+  },
+  {
+   "id": "ie09",
+   "date": "2026-08-27",
+   "note": "Banker corporate-access event.",
+   "session": "pre",
+   "title": "ThinkEquity roadshow",
+   "type": "investor"
+  },
+  {
+   "id": "ie10",
+   "date": "2026-09-01",
+   "note": "Cash $12.1M; at least $20M more needed.",
+   "session": "pre",
+   "title": "10-Q + Q2 corporate update",
+   "type": "filing",
+   "url": "https://www.globenewswire.com/news-release/2026/09/01/3354169/0/en/idaho-copper-provides-second-quarter-2026-corporate-update.html"
+  },
+  {
+   "id": "ie11",
+   "date": "2026-09-10",
+   "session": "pre",
+   "title": "Diamond Equity update (paid research)",
+   "type": "research"
+  },
+  {
+   "id": "ie12",
+   "date": "2026-09-22",
+   "note": "Exploration approval only; under legal challenge.",
+   "session": "pre",
+   "title": "USFS approval to commence drilling",
+   "type": "pr",
+   "url": "https://www.globenewswire.com/news-release/2026/09/22/3366350/0/en/idaho-copper-receives-u-s-forest-service-approval-to-commence-drilling-at-flagship-cumo-copper-molybdenum-project.html"
+  },
+  {
+   "id": "ie13",
+   "date": "2026-09-24",
+   "session": "pre",
+   "title": "Idaho Mining Panel (Oct 1 expo) announced",
+   "type": "investor"
+  },
+  {
+   "id": "ie14",
+   "date": "2026-09-28",
+   "session": "pre",
+   "title": "Noble conference presentation announced",
+   "type": "investor"
+  },
+  {
+   "id": "ie15",
+   "date": "2026-10-02",
+   "session": "pre",
+   "title": "Noble conference presentation",
+   "type": "investor"
+  },
+  {
+   "id": "ie16",
+   "date": "2026-10-14",
+   "note": "Released before the open.",
+   "session": "pre",
+   "title": "Updated CuMo PEA: NPV8 US$1.88B, IRR 18.5%",
+   "type": "pr",
+   "url": "https://www.stocktitan.net/news/COPR/idaho-copper-announces-results-of-updated-preliminary-economic-8u12ev985mcq.html"
+  }
+ ],
+ "library": [
+  {
+   "id": "c01",
+   "campaign": "cumo12",
+   "copy": "Idaho Copper has released the results of an updated Preliminary Economic Assessment for the CuMo copper-molybdenum-silver project in Boise County, Idaho.\n\nBase case, after tax, 8% discount rate:\n• NPV US$1.88 billion, IRR 18.5%\n• Initial capital US$1.17 billion, plus US$658 million of expansion capital in Year 5\n• Payback 5.9 years from the start of production; 46-year mine life\n• First 21 years, average per year: 41.6 million lb copper, 30.5 million lb molybdenum, 1.36 million oz silver\n\nWhat changed: a smaller first-phase plant, sensor-based ore sorting ahead of the mill, and a re-sequenced mine plan. Barr Engineering Co. directed the study, which supersedes the 2020 PEA.\n\nNext: the full technical report will be filed, and the focus moves to the Prefeasibility Study.\n\nRead the release: https://ir.idaho-copper.com/press-releases/\n\nA PEA is preliminary. It includes inferred resources, which are too speculative geologically to be classified as reserves, and its results may not be realized. Price deck: copper $5.00/lb, molybdenum $25/lb, silver $50/oz.",
+   "flags": [
+    "Post only after the release is live on GlobeNewswire."
+   ],
+   "order": 1,
+   "pillar": "The new CuMo",
+   "platforms": [
+    "LinkedIn",
+    "Facebook"
+   ],
+   "source": "Updated PEA release, Oct 14, 2026",
+   "status": "approved",
+   "title": "Updated PEA results",
+   "updated": "2026-10-14T18:00:00Z",
+   "week": 1,
+   "when": "2026-10-14"
+  },
+  {
+   "id": "c02",
+   "campaign": "cumo12",
+   "copy": "1/ Idaho Copper (NYSE American: COPR) released an updated PEA for the CuMo project in Idaho today. After-tax NPV (8%) US$1.88B, IRR 18.5%, 46-year mine life.\n\n2/ Initial capital US$1.17B, with US$658M of expansion capital in Year 5. Payback 5.9 years.\n\n3/ First 21 years, average per year: 41.6M lb copper, 30.5M lb molybdenum, 1.36M oz silver.\n\n4/ Three changes drive the new design: a smaller first plant, XRF ore sorting before the mill, and a re-sequenced mine plan. Barr Engineering Co. directed the study.\n\n5/ Next: the full technical report, then the Prefeasibility Study. Most PFS work is planned for 2027, with completion targeted for 2028.\n\n6/ Preliminary study; includes inferred resources; not reserves. Price deck Cu $5/lb, Mo $25/lb, Ag $50/oz. Release: https://ir.idaho-copper.com/press-releases/",
+   "flags": [
+    "Keep tweet 6 attached to the thread; never post 1–5 alone."
+   ],
+   "order": 2,
+   "pillar": "The new CuMo",
+   "platforms": [
+    "X"
+   ],
+   "source": "Updated PEA release, Oct 14, 2026",
+   "status": "approved",
+   "title": "PEA thread",
+   "updated": "2026-10-14T18:00:00Z",
+   "week": 1,
+   "when": "2026-10-14"
+  },
+  {
+   "id": "c03",
+   "campaign": "cumo12",
+   "copy": "$COPR Idaho Copper (NYSE American) released an updated PEA for CuMo, Idaho: after-tax NPV8 US$1.88B, IRR 18.5%, initial capital US$1.17B, 46-year mine life. Preliminary study that includes inferred resources. Release and email alerts: https://ir.idaho-copper.com/resources/email-alerts/",
+   "flags": [
+    "No replies about price. Coppernico Metals also trades as COPR in Canada; always write NYSE American."
+   ],
+   "order": 3,
+   "pillar": "The new CuMo",
+   "platforms": [
+    "StockTwits"
+   ],
+   "source": "Updated PEA release, Oct 14, 2026",
+   "status": "review",
+   "title": "StockTwits release note",
+   "updated": "2026-10-14T18:00:00Z",
+   "week": 1,
+   "when": "2026-10-14"
+  },
+  {
+   "id": "c04",
+   "campaign": "cumo12",
+   "copy": "[45-second clip · CEO Andrew Brodkey · captioned]\n\nOn screen: \"This is a very different project from the one that was described in 2020.\"\n\nVO / captions:\n• The updated study starts with a smaller first-phase plant.\n• Sensors sort the rock before it reaches the mill, so less waste is processed.\n• The mine plan brings higher-value material forward.\n• \"Our focus now is the Prefeasibility Study.\"\n\nEnd card: Read the updated PEA results · ir.idaho-copper.com\nLower third: Preliminary Economic Assessment. Includes inferred resources. Results may not be realized.",
+   "flags": [
+    "Any words beyond the two release quotes need company and counsel approval before filming."
+   ],
+   "order": 4,
+   "pillar": "The new CuMo",
+   "platforms": [
+    "YouTube",
+    "LinkedIn"
+   ],
+   "source": "CEO quotes from the Oct 14, 2026 release",
+   "status": "review",
+   "title": "CEO clip: a very different project",
+   "updated": "2026-10-14T18:00:00Z",
+   "week": 1,
+   "when": "2026-10-16"
+  },
+  {
+   "id": "c05",
+   "campaign": "cumo12",
+   "copy": "Subject: Idaho Copper releases updated CuMo PEA\n\nIdaho Copper Corporation (NYSE American: COPR) has released the results of an updated Preliminary Economic Assessment for the CuMo project in Boise County, Idaho.\n\nHighlights (after tax, 8% discount rate): NPV US$1.88 billion · IRR 18.5% · initial capital US$1.17 billion · payback 5.9 years · 46-year mine life.\n\nRead the full release and sign up for future updates: https://ir.idaho-copper.com\n\nA PEA is preliminary. It includes inferred resources, which are too speculative geologically to be classified as reserves, and its results may not be realized. Price deck: copper $5.00/lb, molybdenum $25/lb, silver $50/oz.",
+   "flags": [
+    "Sent by the IR platform on release day; this is the follow-up for new subscribers."
+   ],
+   "order": 5,
+   "pillar": "The new CuMo",
+   "platforms": [
+    "Email"
+   ],
+   "source": "Updated PEA release, Oct 14, 2026",
+   "status": "review",
+   "title": "IR email: the updated PEA",
+   "updated": "2026-10-14T18:00:00Z",
+   "week": 1,
+   "when": "2026-10-17"
+  },
+  {
+   "id": "c06",
+   "campaign": "cumo12",
+   "copy": "Slide 1 · CuMo, then and now\nSlide 2 · 2020 PEA (SRK): after-tax NPV8 about US$356M; initial capital about US$3.07B\nSlide 3 · 2026 PEA (Barr): after-tax NPV8 US$1.88B; initial capital US$1.17B, plus US$658M in Year 5\nSlide 4 · What changed in the design: a smaller first plant, ore sorting ahead of the mill, a re-sequenced mine plan\nSlide 5 · Why it is staged: a smaller first plant, then an expansion in Year 5 that needs its own funding\nSlide 6 · What to read the two studies with: different price assumptions, cost years and scope. The 2026 study supersedes the 2020 one.\nSlide 7 · Read the release: ir.idaho-copper.com · Preliminary; includes inferred resources.",
+   "flags": [
+    "Slide 6 is required. The deep dive warns that the gap between the studies is not all savings from sorting.",
+    "Confirm the 2020 figures against the 2020 technical report before design."
+   ],
+   "order": 6,
+   "pillar": "The new CuMo",
+   "platforms": [
+    "LinkedIn"
+   ],
+   "source": "Updated PEA release, Oct 14, 2026; 2020 PEA as reported by Mining Weekly, Jun 3, 2020",
+   "status": "review",
+   "title": "2020 vs 2026 carousel",
+   "updated": "2026-10-14T18:00:00Z",
+   "week": 2,
+   "when": "2026-10-20"
+  },
+  {
+   "id": "c07",
+   "campaign": "cumo12",
+   "copy": "Join Idaho Copper CEO Andrew Brodkey for a live walk-through of the updated CuMo PEA: the new plant design, ore sorting, molybdenum, and the road to the Prefeasibility Study.\n\n[Day, date, time ET] · Live Q&A\nRegister: [registration link]\nSend questions in advance: [IR email]\n\nA replay will be posted on the investor site.",
+   "flags": [
+    "Date, platform and registration link to be set with MZ Group.",
+    "Questions read on air must be answered from public information only."
+   ],
+   "order": 7,
+   "pillar": "Investor access",
+   "platforms": [
+    "LinkedIn",
+    "X",
+    "Email"
+   ],
+   "source": "Program plan",
+   "status": "review",
+   "title": "Webinar invitation",
+   "updated": "2026-10-14T18:00:00Z",
+   "week": 2,
+   "when": "2026-10-21"
+  },
+  {
+   "id": "c08",
+   "campaign": "cumo12",
+   "copy": "Why does the updated CuMo study start smaller?\n\nA smaller first-phase plant cuts the initial build. Expansion capital of US$658M in Year 5 adds capacity once the operation is running. That second stage is a separate decision and needs its own funding.\n\nInitial capital: US$1.17B. Payback: 5.9 years.\nRelease: https://ir.idaho-copper.com/press-releases/",
+   "flags": [
+    "Keep the sentence on separate funding for the expansion."
+   ],
+   "order": 8,
+   "pillar": "The new CuMo",
+   "platforms": [
+    "X"
+   ],
+   "source": "Updated PEA release, Oct 14, 2026",
+   "status": "review",
+   "title": "Why a smaller first plant?",
+   "updated": "2026-10-14T18:00:00Z",
+   "week": 2,
+   "when": "2026-10-22"
+  },
+  {
+   "id": "c09",
+   "campaign": "cumo12",
+   "copy": "What is ore sorting, and why does it matter for CuMo?\n\nSensors scan broken rock on a conveyor and push aside low-value pieces before they reach the mill. Less waste goes through crushing and grinding, which are the expensive steps.\n\nOne drill interval the company has published (hole 11-59, 1,630–1,640 ft) shows the idea:\n• Unsorted: 0.175% MoS₂\n• 22.5% of the rock became mill feed at 0.583% MoS₂\n• 30.5% went to a stockpile at 0.134% MoS₂\n• 47% was rejected as waste\n\nThat is one test interval, not a project average. In 2024, MineSense XRF testwork confirmed that sorting applies to CuMo. The next step is pilot-scale testing, which has to show how much metal stays with the mill feed, not only how much rock is rejected.\n\nMore on the project: idaho-copper.com/cumo-project",
+   "flags": [
+    "Never call this interval typical or the project grade.",
+    "Keep the last paragraph: metal recovery is the test that matters (deep dive p.5)."
+   ],
+   "order": 9,
+   "pillar": "Ore sorting",
+   "platforms": [
+    "LinkedIn",
+    "Facebook"
+   ],
+   "source": "idaho-copper.com/cumo-project; MineSense testwork release, Sep 19, 2024; Oct 14, 2026 release (pilot work planned)",
+   "status": "review",
+   "title": "What is ore sorting?",
+   "updated": "2026-10-14T18:00:00Z",
+   "week": 3,
+   "when": "2026-10-27"
+  },
+  {
+   "id": "c10",
+   "campaign": "cumo12",
+   "copy": "[30-second Short / Reel · motion graphics]\n\n0–5s  Rock on a conveyor. \"Most of a mine is moving rock.\"\n5–12s A sensor reads each piece. \"X-ray fluorescence measures what's in it.\"\n12–20s Air jets push low-grade pieces aside. \"Waste goes aside before the mill.\"\n20–26s Smaller pile into the mill. \"Less rock to grind means a smaller plant to start.\"\n26–30s End card: \"Idaho Copper · CuMo, Idaho · ir.idaho-copper.com\"\nCaption: Illustration of the sorting concept in the updated PEA. Pilot-scale testing is planned.",
+   "flags": [
+    "Animation is a concept illustration; label it so."
+   ],
+   "order": 10,
+   "pillar": "Ore sorting",
+   "platforms": [
+    "YouTube",
+    "Facebook"
+   ],
+   "source": "Updated PEA release, Oct 14, 2026",
+   "status": "review",
+   "title": "Sorting in 30 seconds",
+   "updated": "2026-10-14T18:00:00Z",
+   "week": 3,
+   "when": "2026-10-28"
+  },
+  {
+   "id": "c11",
+   "campaign": "cumo12",
+   "copy": "The next proof point for CuMo: pilot-scale ore sorting.\n\nA sorting test has two numbers that matter. How much rock it rejects, and how much metal it keeps. The updated PEA plans pilot-scale work to confirm both at commercial scale before the Prefeasibility Study is finished.",
+   "flags": [],
+   "order": 11,
+   "pillar": "Ore sorting",
+   "platforms": [
+    "X"
+   ],
+   "source": "Updated PEA release, Oct 14, 2026; deep dive p.5",
+   "status": "review",
+   "title": "The test that matters next",
+   "updated": "2026-10-14T18:00:00Z",
+   "week": 3,
+   "when": "2026-10-30"
+  },
+  {
+   "id": "c12",
+   "campaign": "cumo12",
+   "copy": "Most people have never heard of molybdenum. Steel makers have.\n\nMolybdenum makes steel stronger and more resistant to heat and corrosion. It goes into stainless steel, pipelines, power plants and high-strength alloys.\n\nSupply is concentrated: China produces about 56% of the world's molybdenum and the United States about 18% (company-cited).\n\nCuMo is a copper-molybdenum-silver project. In the updated PEA, the first 21 years average 30.5 million lb of molybdenum a year alongside 41.6 million lb of copper, and at the assumed $25/lb molybdenum carries much of the project's modeled value.\n\nIdaho Copper supports adding molybdenum to the U.S. Critical Minerals List.",
+   "flags": [
+    "Say plainly that molybdenum drives much of the value. The deep dive estimates about 73% of gross metal value at the PEA prices; do not post that figure without the company's sign-off.",
+    "Cite USGS for the production shares before posting."
+   ],
+   "order": 12,
+   "pillar": "Molybdenum",
+   "platforms": [
+    "LinkedIn",
+    "Facebook"
+   ],
+   "source": "idaho-copper.com/about-idaho-copper; Oct 14, 2026 release; deep dive p.3",
+   "status": "review",
+   "title": "The metal in the middle: molybdenum",
+   "updated": "2026-10-14T18:00:00Z",
+   "week": 4,
+   "when": "2026-11-03"
+  },
+  {
+   "id": "c13",
+   "campaign": "cumo12",
+   "copy": "Questions about the updated CuMo study, ore sorting or molybdenum?\n\nIdaho Copper CEO Andrew Brodkey takes questions live on X Spaces.\n[Day, date, time ET] · Set a reminder: [Spaces link]\n\nReply with your questions. We answer from public information only.",
+   "flags": [
+    "Date to confirm. Counsel briefs the CEO on Reg FD before the session.",
+    "No questions on share price or financing terms."
+   ],
+   "order": 13,
+   "pillar": "Investor access",
+   "platforms": [
+    "X",
+    "StockTwits"
+   ],
+   "source": "Program plan",
+   "status": "review",
+   "title": "Ask the CEO on X",
+   "updated": "2026-10-14T18:00:00Z",
+   "week": 4,
+   "when": "2026-11-05"
+  },
+  {
+   "id": "c14",
+   "campaign": "cumo12",
+   "copy": "The United States imported 46% of the copper it used in 2023, up from 37% in 2019 (company-cited).\n\nDemand keeps rising with electrification. An electric vehicle uses about four times the copper of a conventional car, and a wind turbine uses nearly five tons.\n\nCuMo, in Boise County, Idaho, is planned to produce an average of 41.6 million lb of copper a year over its first 21 years, according to the updated PEA.\n\nCopper you can mine at home is copper you don't have to ship in.",
+   "flags": [
+    "Replace 'company-cited' with the USGS Mineral Commodity Summaries citation before posting.",
+    "Production figures are PEA estimates: add 'preliminary' if the post is shortened."
+   ],
+   "order": 14,
+   "pillar": "Supply",
+   "platforms": [
+    "LinkedIn"
+   ],
+   "source": "idaho-copper.com/about-idaho-copper; Oct 14, 2026 release",
+   "status": "review",
+   "title": "America's copper gap",
+   "updated": "2026-10-14T18:00:00Z",
+   "week": 5,
+   "when": "2026-11-10"
+  },
+  {
+   "id": "c15",
+   "campaign": "cumo12",
+   "copy": "[Infographic · 1080×1080]\nWhere copper goes: wiring and power grids · electric vehicles (about 4× a conventional car) · wind turbines (nearly 5 tons each) · solar · buildings\nU.S. import reliance: 37% (2019) → 46% (2023)\nFooter: Idaho Copper · CuMo project, Idaho · Sources on the card",
+   "flags": [
+    "Print sources on the image itself."
+   ],
+   "order": 15,
+   "pillar": "Supply",
+   "platforms": [
+    "X",
+    "Facebook"
+   ],
+   "source": "idaho-copper.com/about-idaho-copper",
+   "status": "review",
+   "title": "Where copper goes",
+   "updated": "2026-10-14T18:00:00Z",
+   "week": 5,
+   "when": "2026-11-12"
+  },
+  {
+   "id": "c16",
+   "campaign": "cumo12",
+   "copy": "CuMo sits in Boise County, in the Boise National Forest, about 2,640 acres covered by 126 unpatented federal lode claims and six patented claims.\n\nThe company is headquartered in Boise. In 2026 it added a Director of Environmental, Governmental and Community Affairs, Phil Bandy Ogden, and a Director of Technical Studies, Ryan Mauser.\n\nIn a Boise State University survey cited by the company, 80.4% of respondents supported responsible mining.",
+   "flags": [
+    "Name the survey year and question wording before posting.",
+    "Do not describe the USFS exploration approval as a mine permit."
+   ],
+   "order": 16,
+   "pillar": "Idaho",
+   "platforms": [
+    "LinkedIn",
+    "Facebook"
+   ],
+   "source": "Sep 1, 2026 corporate update; idaho-copper.com/cumo-project",
+   "status": "review",
+   "title": "Built in Idaho",
+   "updated": "2026-10-14T18:00:00Z",
+   "week": 6,
+   "when": "2026-11-17"
+  },
+  {
+   "id": "c17",
+   "campaign": "cumo12",
+   "copy": "Take a tour of the CuMo project site in Boise County, Idaho.\n\n[Link to the video on youtube.com/@idahocoppercorp]\n\nThe updated PEA's next step is the Prefeasibility Study. Exploration drilling is planned under the U.S. Forest Service approval announced September 22, 2026.",
+   "flags": [
+    "The USFS exploration approval is being challenged in federal court (case 1:25-cv-00329). Mention it if the post discusses permits."
+   ],
+   "order": 17,
+   "pillar": "Idaho",
+   "platforms": [
+    "YouTube",
+    "LinkedIn"
+   ],
+   "source": "idaho-copper.com/cumo-project (Video Tours); Sep 22, 2026 release",
+   "status": "review",
+   "title": "Site video tour",
+   "updated": "2026-10-14T18:00:00Z",
+   "week": 6,
+   "when": "2026-11-19"
+  },
+  {
+   "id": "c18",
+   "campaign": "cumo12",
+   "copy": "How to read a mining study in five lines:\n\nNPV (8%): today's value of the project's future cash flows, after costs, at an 8% discount rate.\nIRR: the return rate at which that NPV would be zero.\nInitial capital: what it costs to build before production starts.\nPayback: years of production to earn back the initial capital.\nPrice deck: the metal prices assumed. Change them and every number above changes.\n\nAnd one rule: a PEA is the first study. Then come the Prefeasibility Study and the Feasibility Study, each with more drilling, engineering and confidence.",
+   "flags": [
+    "Education post: no CuMo numbers needed. If added, add the PEA caveat."
+   ],
+   "order": 18,
+   "pillar": "Education",
+   "platforms": [
+    "LinkedIn",
+    "X"
+   ],
+   "source": "General education; Oct 14, 2026 release for CuMo context",
+   "status": "review",
+   "title": "How to read a PEA",
+   "updated": "2026-10-14T18:00:00Z",
+   "week": 7,
+   "when": "2026-11-24"
+  },
+  {
+   "id": "c19",
+   "campaign": "cumo12",
+   "copy": "Idaho Copper has filed the technical report for the updated CuMo PEA.\n\nRead it here: [EDGAR 8-K link] · [SEDAR+ link]\n\nThe report sets out the resource, mine plan, sorting assumptions, costs and sensitivities behind the headline results released October 14.",
+   "flags": [
+    "Do not post until the filing is public; fill both links.",
+    "Filing date to confirm (NI 43-101 allows 45 days, about Nov 28)."
+   ],
+   "order": 19,
+   "pillar": "The new CuMo",
+   "platforms": [
+    "LinkedIn",
+    "X",
+    "StockTwits",
+    "Email"
+   ],
+   "source": "Template: post only once filed",
+   "status": "review",
+   "title": "Technical report filed",
+   "updated": "2026-10-14T18:00:00Z",
+   "week": 7,
+   "when": "2026-11-26"
+  },
+  {
+   "id": "c20",
+   "campaign": "cumo12",
+   "copy": "What moves CuMo's numbers? The filed technical report shows the after-tax NPV under different metal prices and costs:\n\n• Molybdenum at [lower price]: NPV [value]\n• Copper at [lower price]: NPV [value]\n• Capital costs +[x]%: NPV [value]\n\nRead the full report: [link]",
+   "flags": [
+    "Include the downside cases, not only the upside.",
+    "Do not post until the report is filed."
+   ],
+   "order": 20,
+   "pillar": "Inside the numbers",
+   "platforms": [
+    "LinkedIn"
+   ],
+   "source": "Template: fill from the filed technical report only",
+   "status": "review",
+   "title": "What moves the result",
+   "updated": "2026-10-14T18:00:00Z",
+   "week": 8,
+   "when": "2026-12-01"
+  },
+  {
+   "id": "c21",
+   "campaign": "cumo12",
+   "copy": "The updated CuMo PEA shows a negative copper cash cost (C1, by-product basis: −US$4.30/lb). What does that mean?\n\nIt is an accounting convention. Revenue from molybdenum and silver is credited against the cost of producing copper. Mining, sorting and milling still cost money. The figure shows how much the by-products are expected to contribute, at the PEA's assumed prices.",
+   "flags": [
+    "Never write 'free copper' or 'costs nothing'."
+   ],
+   "order": 21,
+   "pillar": "Inside the numbers",
+   "platforms": [
+    "X"
+   ],
+   "source": "Oct 14, 2026 release; deep dive p.3",
+   "status": "review",
+   "title": "Why copper's cash cost is negative",
+   "updated": "2026-10-14T18:00:00Z",
+   "week": 8,
+   "when": "2026-12-03"
+  },
+  {
+   "id": "c22",
+   "campaign": "cumo12",
+   "copy": "2026 at Idaho Copper, in governance terms:\n\n• Listed on the NYSE American since July 2 (COPR, warrants COPR WS)\n• Five independent directors joined the board\n• An all-independent audit committee\n• Bruce Harmon as CFO and Robert Scannell as Executive Chairman, alongside CEO Andrew Brodkey\n• New directors of Technical Studies and of Environmental, Governmental and Community Affairs\n\nThe team now takes CuMo into the Prefeasibility Study.",
+   "flags": [
+    "No financing terms or share counts in this post."
+   ],
+   "order": 22,
+   "pillar": "Company",
+   "platforms": [
+    "LinkedIn",
+    "X"
+   ],
+   "source": "Sep 1, 2026 corporate update",
+   "status": "review",
+   "title": "Built for the next stage",
+   "updated": "2026-10-14T18:00:00Z",
+   "week": 9,
+   "when": "2026-12-08"
+  },
+  {
+   "id": "c23",
+   "campaign": "cumo12",
+   "copy": "Where CuMo goes from here, as the company has set it out:\n\n2026 · Updated PEA released (Oct 14) · technical report filing · exploration drilling under the USFS approval\n2027 · Most Prefeasibility Study work · pilot-scale ore sorting\n2028 · PFS completion targeted\n\nEach step adds drilling, engineering and confidence to the study.",
+   "flags": [
+    "Dates are company targets; keep 'targeted'.",
+    "Drilling depends on the approval, which is being challenged in court."
+   ],
+   "order": 23,
+   "pillar": "Company",
+   "platforms": [
+    "LinkedIn"
+   ],
+   "source": "Oct 14, 2026 release; Sep 22, 2026 release",
+   "status": "review",
+   "title": "The road to PFS",
+   "updated": "2026-10-14T18:00:00Z",
+   "week": 9,
+   "when": "2026-12-10"
+  },
+  {
+   "id": "c24",
+   "campaign": "cumo12",
+   "copy": "Idaho Copper has filed its quarterly report for the fiscal quarter ended October 31, 2026.\n\n• Cash at October 31: [from 10-Q]\n• Net loss for the quarter: [from 10-Q]\n• Operating cash used: [from 10-Q]\n• Work in the quarter: updated PEA released; [drilling status]\n\nFull 10-Q: [EDGAR link]",
+   "flags": [
+    "Cash, net loss and the stated funding need go together, always.",
+    "Filing date to confirm (the last 10-Q came 31 days after quarter end)."
+   ],
+   "order": 24,
+   "pillar": "Company",
+   "platforms": [
+    "LinkedIn",
+    "X",
+    "StockTwits",
+    "Email"
+   ],
+   "source": "Template: fill from the 10-Q only",
+   "status": "review",
+   "title": "Quarter in review",
+   "updated": "2026-10-14T18:00:00Z",
+   "week": 10,
+   "when": "2026-12-16"
+  },
+  {
+   "id": "c25",
+   "campaign": "cumo12",
+   "copy": "Idaho Copper's 2026:\n\nJun 23 · Uplisting announced\nJul 2 · COPR and COPR WS begin trading on the NYSE American\nJul 6 · About US$18.0 million gross raised in an underwritten offering\nSep 1 · Independent board and audit committee in place\nSep 22 · U.S. Forest Service approval to start exploration drilling\nOct 14 · Updated PEA for CuMo released\n\nThank you to everyone who followed along. On to the Prefeasibility Study.",
+   "flags": [
+    "Add to the Sep 22 line: 'the approval is being challenged in court' if the post leads with permits."
+   ],
+   "order": 25,
+   "pillar": "Company",
+   "platforms": [
+    "LinkedIn",
+    "X",
+    "Facebook"
+   ],
+   "source": "Company releases, Jun 23 – Oct 14, 2026",
+   "status": "review",
+   "title": "2026 in review",
+   "updated": "2026-10-14T18:00:00Z",
+   "week": 11,
+   "when": "2026-12-22"
+  },
+  {
+   "id": "c26",
+   "campaign": "cumo12",
+   "copy": "[LinkedIn article and IR email · CEO Andrew Brodkey · about 600 words]\n\n1. What 2026 changed: the NYSE American listing, the offering, a stronger board, the updated PEA.\n2. What the updated study says, in two sentences, with its caveat.\n3. What 2027 holds: the technical program, pilot-scale sorting, the Prefeasibility Study.\n4. What we will report and when: quarterly filings and releases.\n5. Thank you to shareholders, the Idaho team and Boise County.",
+   "flags": [
+    "Forward-looking statements need the standard safe-harbor paragraph.",
+    "Counsel review required."
+   ],
+   "order": 26,
+   "pillar": "Company",
+   "platforms": [
+    "LinkedIn",
+    "Email"
+   ],
+   "source": "Outline: drafted by the campaign team, written and approved by the company",
+   "status": "review",
+   "title": "CEO year-end letter",
+   "updated": "2026-10-14T18:00:00Z",
+   "week": 12,
+   "when": "2026-12-29"
+  },
+  {
+   "id": "c27",
+   "campaign": "cumo12",
+   "copy": "What Idaho Copper has said comes next for CuMo:\n\n• Pilot-scale ore-sorting test work\n• Exploration drilling under the USFS approval\n• Prefeasibility Study work, most of it in 2027\n\nUpdates arrive by release and filing. Sign up: ir.idaho-copper.com",
+   "flags": [
+    "No dates the company has not published."
+   ],
+   "order": 27,
+   "pillar": "Company",
+   "platforms": [
+    "X"
+   ],
+   "source": "Oct 14, 2026 release",
+   "status": "review",
+   "title": "What to watch in 2027",
+   "updated": "2026-10-14T18:00:00Z",
+   "week": 12,
+   "when": "2026-12-31"
+  }
+ ],
+ "market": [
+  {
+   "id": "copr",
+   "asof": "2026-10-14T20:00:00Z",
+   "currency": "USD",
+   "exchange": "NYSE American",
+   "last": 2.68,
+   "name": "Idaho Copper Corporation",
+   "rows": [
+    [
+     "2026-07-02",
+     3.8,
+     4.25,
+     3.78,
+     4.15,
+     579300
+    ],
+    [
+     "2026-07-06",
+     4,
+     4.1,
+     3.9,
+     4.01,
+     123700
+    ],
+    [
+     "2026-07-07",
+     4.1,
+     4.16,
+     3.88,
+     4.1,
+     142500
+    ],
+    [
+     "2026-07-08",
+     4.09,
+     4.09,
+     3.85,
+     3.85,
+     12900
+    ],
+    [
+     "2026-07-09",
+     3.8,
+     4.06,
+     3.8,
+     3.86,
+     10500
+    ],
+    [
+     "2026-07-10",
+     3.87,
+     4,
+     3.7,
+     3.75,
+     17700
+    ],
+    [
+     "2026-07-13",
+     4.05,
+     4.05,
+     3.5,
+     3.5,
+     17100
+    ],
+    [
+     "2026-07-14",
+     3.22,
+     3.53,
+     2.93,
+     2.99,
+     74700
+    ],
+    [
+     "2026-07-15",
+     3,
+     3,
+     2.6,
+     2.86,
+     174100
+    ],
+    [
+     "2026-07-16",
+     2.8,
+     2.9,
+     2.7,
+     2.7,
+     10200
+    ],
+    [
+     "2026-07-17",
+     2.55,
+     2.95,
+     2.55,
+     2.78,
+     13800
+    ],
+    [
+     "2026-07-20",
+     2.81,
+     2.94,
+     2.67,
+     2.67,
+     7400
+    ],
+    [
+     "2026-07-21",
+     2.83,
+     3,
+     2.67,
+     2.67,
+     27000
+    ],
+    [
+     "2026-07-22",
+     2.75,
+     2.94,
+     2.69,
+     2.69,
+     6200
+    ],
+    [
+     "2026-07-23",
+     2.85,
+     2.85,
+     2.68,
+     2.68,
+     18600
+    ],
+    [
+     "2026-07-24",
+     2.72,
+     2.75,
+     2.63,
+     2.63,
+     19800
+    ],
+    [
+     "2026-07-27",
+     2.7,
+     2.75,
+     2.56,
+     2.56,
+     11100
+    ],
+    [
+     "2026-07-28",
+     2.57,
+     2.65,
+     2.46,
+     2.46,
+     20100
+    ],
+    [
+     "2026-07-29",
+     2.49,
+     2.5,
+     2.16,
+     2.16,
+     16500
+    ],
+    [
+     "2026-07-30",
+     2.24,
+     2.33,
+     2.15,
+     2.24,
+     36800
+    ],
+    [
+     "2026-07-31",
+     2.68,
+     2.68,
+     2.05,
+     2.2,
+     367300
+    ],
+    [
+     "2026-08-03",
+     2.21,
+     2.33,
+     2.21,
+     2.27,
+     17700
+    ],
+    [
+     "2026-08-04",
+     2.24,
+     2.35,
+     2.18,
+     2.3,
+     32100
+    ],
+    [
+     "2026-08-05",
+     2.5,
+     2.8,
+     2.3,
+     2.6,
+     110200
+    ],
+    [
+     "2026-08-06",
+     2.61,
+     2.7,
+     2.43,
+     2.55,
+     28200
+    ],
+    [
+     "2026-08-07",
+     2.76,
+     2.76,
+     2.56,
+     2.6,
+     57400
+    ],
+    [
+     "2026-08-10",
+     2.89,
+     2.9,
+     2.65,
+     2.73,
+     29300
+    ],
+    [
+     "2026-08-11",
+     2.95,
+     2.95,
+     2.61,
+     2.71,
+     36700
+    ],
+    [
+     "2026-08-12",
+     2.63,
+     2.75,
+     2.63,
+     2.69,
+     25600
+    ],
+    [
+     "2026-08-13",
+     2.7,
+     2.85,
+     2.5,
+     2.52,
+     95800
+    ],
+    [
+     "2026-08-14",
+     2.65,
+     2.67,
+     2.43,
+     2.58,
+     36500
+    ],
+    [
+     "2026-08-17",
+     2.42,
+     2.6,
+     2.42,
+     2.54,
+     22800
+    ],
+    [
+     "2026-08-18",
+     2.65,
+     2.89,
+     2.6,
+     2.73,
+     45900
+    ],
+    [
+     "2026-08-19",
+     2.54,
+     2.81,
+     2.52,
+     2.73,
+     39800
+    ],
+    [
+     "2026-08-20",
+     2.73,
+     2.77,
+     2.65,
+     2.7,
+     17000
+    ],
+    [
+     "2026-08-21",
+     2.73,
+     2.98,
+     2.66,
+     2.67,
+     60600
+    ],
+    [
+     "2026-08-24",
+     2.78,
+     3.29,
+     2.77,
+     3.16,
+     293000
+    ],
+    [
+     "2026-08-25",
+     3.11,
+     3.3,
+     2.9,
+     3.1,
+     92600
+    ],
+    [
+     "2026-08-26",
+     3.16,
+     3.49,
+     3.07,
+     3.2,
+     195100
+    ],
+    [
+     "2026-08-27",
+     3.27,
+     3.39,
+     3.04,
+     3.16,
+     81100
+    ],
+    [
+     "2026-08-28",
+     3.21,
+     3.53,
+     3.11,
+     3.38,
+     121600
+    ],
+    [
+     "2026-08-31",
+     3.36,
+     3.51,
+     3.27,
+     3.51,
+     82300
+    ],
+    [
+     "2026-09-01",
+     3.4,
+     3.49,
+     3.31,
+     3.31,
+     74300
+    ],
+    [
+     "2026-09-02",
+     3.39,
+     3.54,
+     3.24,
+     3.29,
+     153500
+    ],
+    [
+     "2026-09-03",
+     3.38,
+     3.51,
+     3.3,
+     3.39,
+     132100
+    ],
+    [
+     "2026-09-04",
+     3.5,
+     3.5,
+     3.33,
+     3.41,
+     96100
+    ],
+    [
+     "2026-09-08",
+     3.6,
+     3.75,
+     3.44,
+     3.58,
+     232100
+    ],
+    [
+     "2026-09-09",
+     3.58,
+     3.69,
+     3.39,
+     3.53,
+     131000
+    ],
+    [
+     "2026-09-10",
+     3.46,
+     3.53,
+     3.31,
+     3.5,
+     90100
+    ],
+    [
+     "2026-09-11",
+     3.53,
+     3.53,
+     3.35,
+     3.45,
+     132100
+    ],
+    [
+     "2026-09-14",
+     3.44,
+     3.55,
+     3.31,
+     3.51,
+     84000
+    ],
+    [
+     "2026-09-15",
+     3.5,
+     3.5,
+     3.27,
+     3.38,
+     106400
+    ],
+    [
+     "2026-09-16",
+     3.33,
+     3.44,
+     3.22,
+     3.24,
+     101900
+    ],
+    [
+     "2026-09-17",
+     3.22,
+     3.44,
+     3.21,
+     3.3,
+     110300
+    ],
+    [
+     "2026-09-18",
+     3.34,
+     3.5,
+     3.22,
+     3.22,
+     386300
+    ],
+    [
+     "2026-09-21",
+     3.28,
+     3.4,
+     3.12,
+     3.14,
+     71000
+    ],
+    [
+     "2026-09-22",
+     3.3,
+     3.3,
+     3.1,
+     3.11,
+     87500
+    ],
+    [
+     "2026-09-23",
+     3.11,
+     3.34,
+     3.05,
+     3.13,
+     23100
+    ],
+    [
+     "2026-09-24",
+     3.17,
+     3.22,
+     3.03,
+     3.08,
+     58100
+    ],
+    [
+     "2026-09-25",
+     3.1,
+     3.14,
+     3,
+     3.07,
+     28800
+    ],
+    [
+     "2026-09-28",
+     3.09,
+     3.22,
+     3.03,
+     3.07,
+     30900
+    ],
+    [
+     "2026-09-29",
+     3.13,
+     3.22,
+     3,
+     3,
+     26000
+    ],
+    [
+     "2026-09-30",
+     3.03,
+     3.19,
+     3.03,
+     3.16,
+     26900
+    ],
+    [
+     "2026-10-01",
+     3.22,
+     3.22,
+     3.09,
+     3.19,
+     36100
+    ],
+    [
+     "2026-10-02",
+     3.33,
+     3.39,
+     3.09,
+     3.2,
+     118000
+    ],
+    [
+     "2026-10-05",
+     3.19,
+     3.35,
+     3.07,
+     3.27,
+     80500
+    ],
+    [
+     "2026-10-06",
+     3.27,
+     3.39,
+     3.14,
+     3.36,
+     64000
+    ],
+    [
+     "2026-10-07",
+     3.35,
+     3.45,
+     3.21,
+     3.36,
+     107500
+    ],
+    [
+     "2026-10-08",
+     3.3,
+     3.52,
+     3.3,
+     3.39,
+     137600
+    ],
+    [
+     "2026-10-09",
+     3.42,
+     3.5,
+     3.3,
+     3.37,
+     133000
+    ],
+    [
+     "2026-10-12",
+     3.43,
+     3.52,
+     3.24,
+     3.35,
+     54200
+    ],
+    [
+     "2026-10-13",
+     3.33,
+     3.41,
+     3.04,
+     3.15,
+     77400
+    ],
+    [
+     "2026-10-14",
+     3.21,
+     3.22,
+     2.45,
+     2.68,
+     322000
+    ]
+   ],
+   "source": "Yahoo Finance chart API (daily)",
+   "symbol": "COPR"
+  },
+  {
+   "id": "coprws",
+   "asof": "2026-10-14T19:59:57Z",
+   "currency": "USD",
+   "exchange": "NYSE American",
+   "last": 1.68,
+   "name": "Idaho Copper Corporation",
+   "rows": [
+    [
+     "2026-10-14",
+     1.52,
+     1.69,
+     1.37,
+     1.68,
+     17232
+    ]
+   ],
+   "source": "Yahoo Finance chart API (daily)",
+   "symbol": "COPR-WT"
+  },
+  {
+   "id": "copx",
+   "asof": "2026-10-14T20:00:00Z",
+   "currency": "USD",
+   "exchange": "NYSEArca",
+   "last": 80.82,
+   "name": "Global X Copper Miners ETF",
+   "rows": [
+    [
+     "2026-06-01",
+     87.46,
+     90.37,
+     86.61,
+     90.06,
+     4065400
+    ],
+    [
+     "2026-06-02",
+     91.42,
+     93.89,
+     91.2,
+     93.66,
+     4070100
+    ],
+    [
+     "2026-06-03",
+     91.81,
+     92,
+     89.84,
+     90.25,
+     4311000
+    ],
+    [
+     "2026-06-04",
+     89.7,
+     90.75,
+     89.2,
+     90.22,
+     1796100
+    ],
+    [
+     "2026-06-05",
+     86.82,
+     87.06,
+     80.51,
+     80.64,
+     6743300
+    ],
+    [
+     "2026-06-08",
+     82.39,
+     83,
+     80.92,
+     81.29,
+     3280100
+    ],
+    [
+     "2026-06-09",
+     82.8,
+     83.2,
+     77.68,
+     80.14,
+     4314300
+    ],
+    [
+     "2026-06-10",
+     79.23,
+     80.25,
+     77.42,
+     77.45,
+     3984500
+    ],
+    [
+     "2026-06-11",
+     79.03,
+     83.28,
+     79.03,
+     83.16,
+     3190100
+    ],
+    [
+     "2026-06-12",
+     84,
+     86.57,
+     84,
+     85.97,
+     4247500
+    ],
+    [
+     "2026-06-15",
+     90.33,
+     91.68,
+     89.49,
+     89.81,
+     3534200
+    ],
+    [
+     "2026-06-16",
+     89.37,
+     90.65,
+     88.83,
+     89.79,
+     3671600
+    ],
+    [
+     "2026-06-17",
+     89.33,
+     90.8,
+     86.59,
+     86.76,
+     3416700
+    ],
+    [
+     "2026-06-18",
+     87.3,
+     87.82,
+     85.34,
+     85.48,
+     4625200
+    ],
+    [
+     "2026-06-22",
+     84.84,
+     85.22,
+     83.98,
+     84.89,
+     2181100
+    ],
+    [
+     "2026-06-23",
+     79.94,
+     80.84,
+     79.01,
+     79.48,
+     4007200
+    ],
+    [
+     "2026-06-24",
+     76.98,
+     77.08,
+     74.88,
+     75.7,
+     5555900
+    ],
+    [
+     "2026-06-25",
+     76.89,
+     77.43,
+     75.12,
+     76.48,
+     5494500
+    ],
+    [
+     "2026-06-26",
+     75.71,
+     77.07,
+     75.57,
+     76.18,
+     2484900
+    ],
+    [
+     "2026-06-29",
+     76.03,
+     76.05,
+     74.04,
+     75.74,
+     1940400
+    ],
+    [
+     "2026-06-30",
+     76.75,
+     77.55,
+     76.25,
+     76.97,
+     2591100
+    ],
+    [
+     "2026-07-01",
+     75.88,
+     77.22,
+     75.23,
+     75.29,
+     4564100
+    ],
+    [
+     "2026-07-02",
+     76.65,
+     78.61,
+     75.43,
+     76.65,
+     2635300
+    ],
+    [
+     "2026-07-06",
+     78.34,
+     78.63,
+     77.4,
+     78.48,
+     2335800
+    ],
+    [
+     "2026-07-07",
+     76.66,
+     77,
+     74.13,
+     74.63,
+     2167400
+    ],
+    [
+     "2026-07-08",
+     72.74,
+     73.5,
+     71.05,
+     73.04,
+     2735900
+    ],
+    [
+     "2026-07-09",
+     74.14,
+     75.87,
+     74.13,
+     75.4,
+     3997800
+    ],
+    [
+     "2026-07-10",
+     75.67,
+     76.81,
+     75.24,
+     76.54,
+     1244400
+    ],
+    [
+     "2026-07-13",
+     75.73,
+     76.11,
+     74.07,
+     74.35,
+     1740700
+    ],
+    [
+     "2026-07-14",
+     77.99,
+     79.18,
+     77.42,
+     78.72,
+     5014900
+    ],
+    [
+     "2026-07-15",
+     78.39,
+     79.03,
+     76.06,
+     77.26,
+     1485700
+    ],
+    [
+     "2026-07-16",
+     75.78,
+     76.12,
+     74.22,
+     74.68,
+     3430300
+    ],
+    [
+     "2026-07-17",
+     72.21,
+     74.1,
+     71.76,
+     73.35,
+     2234500
+    ],
+    [
+     "2026-07-20",
+     73.58,
+     74.39,
+     73.45,
+     73.86,
+     1550800
+    ],
+    [
+     "2026-07-21",
+     76.12,
+     78.48,
+     76.02,
+     78.24,
+     3561100
+    ],
+    [
+     "2026-07-22",
+     79.25,
+     80.44,
+     79.19,
+     79.99,
+     2974800
+    ],
+    [
+     "2026-07-23",
+     78.48,
+     79.51,
+     77.58,
+     78.37,
+     2421900
+    ],
+    [
+     "2026-07-24",
+     78.19,
+     78.85,
+     77.38,
+     77.72,
+     2120900
+    ],
+    [
+     "2026-07-27",
+     78.71,
+     78.8,
+     76.33,
+     77.9,
+     2225900
+    ],
+    [
+     "2026-07-28",
+     76.29,
+     76.96,
+     75.02,
+     76.52,
+     2440000
+    ],
+    [
+     "2026-07-29",
+     76.33,
+     78.5,
+     74.85,
+     76.14,
+     2943400
+    ],
+    [
+     "2026-07-30",
+     78.83,
+     79.65,
+     77.9,
+     79.5,
+     3078500
+    ],
+    [
+     "2026-07-31",
+     79.26,
+     79.45,
+     77.24,
+     78.86,
+     1574900
+    ],
+    [
+     "2026-08-03",
+     78.33,
+     79.55,
+     77.64,
+     79.36,
+     1996600
+    ],
+    [
+     "2026-08-04",
+     82.69,
+     84.18,
+     82.33,
+     83.99,
+     3942600
+    ],
+    [
+     "2026-08-05",
+     86.17,
+     87.4,
+     86.01,
+     86.72,
+     3738800
+    ],
+    [
+     "2026-08-06",
+     86.67,
+     87.44,
+     85.45,
+     86.09,
+     3171800
+    ],
+    [
+     "2026-08-07",
+     87.95,
+     88.56,
+     87.12,
+     88.03,
+     4404400
+    ],
+    [
+     "2026-08-10",
+     88.93,
+     89.82,
+     88.17,
+     89.51,
+     2145500
+    ],
+    [
+     "2026-08-11",
+     89.26,
+     89.48,
+     87.63,
+     88.59,
+     1690500
+    ],
+    [
+     "2026-08-12",
+     89.92,
+     90.25,
+     88.24,
+     88.3,
+     2021900
+    ],
+    [
+     "2026-08-13",
+     86.76,
+     87.13,
+     85,
+     85.52,
+     4882800
+    ],
+    [
+     "2026-08-14",
+     85.47,
+     86.58,
+     85.47,
+     85.7,
+     1626500
+    ],
+    [
+     "2026-08-17",
+     86.35,
+     87.58,
+     86.22,
+     87.34,
+     2302900
+    ],
+    [
+     "2026-08-18",
+     86.42,
+     87.06,
+     84.93,
+     85.57,
+     3183900
+    ],
+    [
+     "2026-08-19",
+     88.11,
+     89.07,
+     87.29,
+     88.28,
+     3437400
+    ],
+    [
+     "2026-08-20",
+     87.24,
+     89.96,
+     87.2,
+     89.93,
+     2541800
+    ],
+    [
+     "2026-08-21",
+     93.09,
+     94.85,
+     92.83,
+     94.59,
+     5556400
+    ],
+    [
+     "2026-08-24",
+     95.58,
+     96.09,
+     93.57,
+     94.53,
+     4030200
+    ],
+    [
+     "2026-08-25",
+     93.93,
+     96.34,
+     93.63,
+     96.32,
+     3035100
+    ],
+    [
+     "2026-08-26",
+     96.38,
+     97.15,
+     95.31,
+     95.54,
+     3252000
+    ],
+    [
+     "2026-08-27",
+     95.07,
+     96.5,
+     94.75,
+     96.45,
+     2142700
+    ],
+    [
+     "2026-08-28",
+     97.11,
+     97.59,
+     93.83,
+     94.42,
+     2591200
+    ],
+    [
+     "2026-08-31",
+     94.4,
+     94.65,
+     92.28,
+     92.86,
+     2752600
+    ],
+    [
+     "2026-09-01",
+     91.2,
+     92.44,
+     89.15,
+     89.24,
+     5080700
+    ],
+    [
+     "2026-09-02",
+     90.24,
+     91.3,
+     89.05,
+     89.9,
+     3660400
+    ],
+    [
+     "2026-09-03",
+     92,
+     92.38,
+     90.1,
+     91.25,
+     3371000
+    ],
+    [
+     "2026-09-04",
+     90.05,
+     91.18,
+     89.76,
+     90.66,
+     1357900
+    ],
+    [
+     "2026-09-08",
+     93.86,
+     95.81,
+     93.52,
+     94.38,
+     4478900
+    ],
+    [
+     "2026-09-09",
+     95.67,
+     96.5,
+     94.2,
+     95.27,
+     2935900
+    ],
+    [
+     "2026-09-10",
+     89.66,
+     89.7,
+     88.2,
+     88.61,
+     5834700
+    ],
+    [
+     "2026-09-11",
+     89.67,
+     90.05,
+     87.99,
+     88.53,
+     3050900
+    ],
+    [
+     "2026-09-14",
+     84.96,
+     86.37,
+     84.25,
+     85.62,
+     3769400
+    ],
+    [
+     "2026-09-15",
+     85.51,
+     85.56,
+     83.66,
+     84.59,
+     2577900
+    ],
+    [
+     "2026-09-16",
+     86.13,
+     86.13,
+     83.1,
+     84.19,
+     2304200
+    ],
+    [
+     "2026-09-17",
+     86.65,
+     87.24,
+     86.1,
+     86.61,
+     2029800
+    ],
+    [
+     "2026-09-18",
+     86.9,
+     87.42,
+     85.92,
+     87.28,
+     2064100
+    ],
+    [
+     "2026-09-21",
+     87.94,
+     88.39,
+     86.54,
+     87.49,
+     2136100
+    ],
+    [
+     "2026-09-22",
+     88.47,
+     90.39,
+     88.17,
+     89.98,
+     2134700
+    ],
+    [
+     "2026-09-23",
+     87.34,
+     87.77,
+     86.17,
+     87.03,
+     2317000
+    ],
+    [
+     "2026-09-24",
+     86,
+     86.62,
+     85.2,
+     86.25,
+     1302200
+    ],
+    [
+     "2026-09-25",
+     86.11,
+     87.05,
+     85.44,
+     86.73,
+     938200
+    ],
+    [
+     "2026-09-28",
+     83.87,
+     85.73,
+     83.45,
+     85.26,
+     1776400
+    ],
+    [
+     "2026-09-29",
+     85.53,
+     86.04,
+     84.64,
+     85.48,
+     1682800
+    ],
+    [
+     "2026-09-30",
+     86.44,
+     86.85,
+     84.55,
+     84.7,
+     2484700
+    ],
+    [
+     "2026-10-01",
+     83.2,
+     84.14,
+     82.58,
+     83.4,
+     2673600
+    ],
+    [
+     "2026-10-02",
+     84.43,
+     86.36,
+     84.43,
+     85.91,
+     2541200
+    ],
+    [
+     "2026-10-05",
+     86,
+     86.8,
+     85.16,
+     86.33,
+     1901900
+    ],
+    [
+     "2026-10-06",
+     86.44,
+     87.14,
+     84.84,
+     86.28,
+     2249000
+    ],
+    [
+     "2026-10-07",
+     84.14,
+     84.26,
+     83.36,
+     83.58,
+     1989300
+    ],
+    [
+     "2026-10-08",
+     82.71,
+     83.5,
+     81.46,
+     82.22,
+     2872100
+    ],
+    [
+     "2026-10-09",
+     85.05,
+     86.1,
+     84.71,
+     85.75,
+     2427500
+    ],
+    [
+     "2026-10-12",
+     85.29,
+     85.69,
+     84.94,
+     85.35,
+     828100
+    ],
+    [
+     "2026-10-13",
+     85.13,
+     85.13,
+     83.65,
+     84.4,
+     1275900
+    ],
+    [
+     "2026-10-14",
+     82.5,
+     82.8,
+     80.15,
+     80.82,
+     2594400
+    ]
+   ],
+   "source": "Yahoo Finance chart API (daily)",
+   "symbol": "COPX"
+  },
+  {
+   "id": "hg",
+   "asof": "2026-10-15T11:35:14Z",
+   "currency": "USD",
+   "exchange": "COMEX",
+   "last": 6.581,
+   "name": "Copper Dec 26",
+   "rows": [
+    [
+     "2026-06-01",
+     6.544,
+     6.55,
+     6.494,
+     6.524,
+     1053
+    ],
+    [
+     "2026-06-02",
+     6.6525,
+     6.6525,
+     6.634,
+     6.6495,
+     651
+    ],
+    [
+     "2026-06-03",
+     6.5525,
+     6.553,
+     6.4755,
+     6.481,
+     1180
+    ],
+    [
+     "2026-06-04",
+     6.505,
+     6.525,
+     6.4985,
+     6.511,
+     541
+    ],
+    [
+     "2026-06-05",
+     6.3915,
+     6.4165,
+     6.2525,
+     6.2635,
+     564
+    ],
+    [
+     "2026-06-08",
+     6.364,
+     6.364,
+     6.3295,
+     6.3295,
+     608
+    ],
+    [
+     "2026-06-09",
+     6.292,
+     6.406,
+     6.292,
+     6.3025,
+     373
+    ],
+    [
+     "2026-06-10",
+     6.255,
+     6.2555,
+     6.249,
+     6.249,
+     509
+    ],
+    [
+     "2026-06-11",
+     6.259,
+     6.259,
+     6.259,
+     6.259,
+     569
+    ],
+    [
+     "2026-06-12",
+     6.405,
+     6.4305,
+     6.405,
+     6.4305,
+     414
+    ],
+    [
+     "2026-06-15",
+     6.5,
+     6.5,
+     6.4825,
+     6.4825,
+     525
+    ],
+    [
+     "2026-06-16",
+     6.498,
+     6.498,
+     6.4735,
+     6.489,
+     1828
+    ],
+    [
+     "2026-06-17",
+     6.472,
+     6.4815,
+     6.3355,
+     6.4815,
+     1446
+    ],
+    [
+     "2026-06-18",
+     6.3745,
+     6.3745,
+     6.3745,
+     6.3745,
+     1031
+    ],
+    [
+     "2026-06-22",
+     6.3565,
+     6.3565,
+     6.3565,
+     6.3565,
+     1163
+    ],
+    [
+     "2026-06-23",
+     6.178,
+     6.1785,
+     6.123,
+     6.141,
+     1012
+    ],
+    [
+     "2026-06-24",
+     6.0395,
+     6.0395,
+     5.9285,
+     5.943,
+     507
+    ],
+    [
+     "2026-06-25",
+     6.038,
+     6.0705,
+     6.038,
+     6.0705,
+     660
+    ],
+    [
+     "2026-06-26",
+     6.1415,
+     6.1415,
+     6.1415,
+     6.1415,
+     16018
+    ],
+    [
+     "2026-06-29",
+     6.121,
+     6.175,
+     6.0715,
+     6.0975,
+     11357
+    ],
+    [
+     "2026-06-30",
+     6.1125,
+     6.252,
+     6.05,
+     6.1925,
+     1742
+    ],
+    [
+     "2026-07-01",
+     6.194,
+     6.196,
+     6.0715,
+     6.1235,
+     1240
+    ],
+    [
+     "2026-07-02",
+     6.104,
+     6.1545,
+     6.07,
+     6.1145,
+     1080
+    ],
+    [
+     "2026-07-06",
+     6.1545,
+     6.2005,
+     6.147,
+     6.178,
+     1021
+    ],
+    [
+     "2026-07-07",
+     6.169,
+     6.205,
+     6.117,
+     6.1715,
+     603
+    ],
+    [
+     "2026-07-08",
+     6.1105,
+     6.1125,
+     6.0155,
+     6.0545,
+     649
+    ],
+    [
+     "2026-07-09",
+     6.0695,
+     6.237,
+     6.0695,
+     6.215,
+     663
+    ],
+    [
+     "2026-07-10",
+     6.2305,
+     6.2405,
+     6.217,
+     6.2335,
+     561
+    ],
+    [
+     "2026-07-13",
+     6.28,
+     6.2955,
+     6.231,
+     6.233,
+     560
+    ],
+    [
+     "2026-07-14",
+     6.301,
+     6.387,
+     6.301,
+     6.33,
+     773
+    ],
+    [
+     "2026-07-15",
+     6.317,
+     6.339,
+     6.2935,
+     6.2935,
+     941
+    ],
+    [
+     "2026-07-16",
+     6.342,
+     6.347,
+     6.245,
+     6.296,
+     1289
+    ],
+    [
+     "2026-07-17",
+     6.2095,
+     6.229,
+     6.15,
+     6.22,
+     1819
+    ],
+    [
+     "2026-07-20",
+     6.181,
+     6.311,
+     6.174,
+     6.299,
+     821
+    ],
+    [
+     "2026-07-21",
+     6.4455,
+     6.521,
+     6.4455,
+     6.511,
+     812
+    ],
+    [
+     "2026-07-22",
+     6.511,
+     6.517,
+     6.436,
+     6.451,
+     1105
+    ],
+    [
+     "2026-07-23",
+     6.415,
+     6.416,
+     6.2755,
+     6.305,
+     1155
+    ],
+    [
+     "2026-07-24",
+     6.304,
+     6.32,
+     6.3025,
+     6.32,
+     1164
+    ],
+    [
+     "2026-07-27",
+     6.34,
+     6.3645,
+     6.337,
+     6.339,
+     865
+    ],
+    [
+     "2026-07-28",
+     6.283,
+     6.322,
+     6.266,
+     6.322,
+     817
+    ],
+    [
+     "2026-07-29",
+     6.2765,
+     6.2765,
+     6.2535,
+     6.2735,
+     4649
+    ],
+    [
+     "2026-07-30",
+     6.343,
+     6.474,
+     6.315,
+     6.4445,
+     3459
+    ],
+    [
+     "2026-07-31",
+     6.4515,
+     6.5155,
+     6.4095,
+     6.436,
+     1669
+    ],
+    [
+     "2026-08-03",
+     6.5295,
+     6.5295,
+     6.434,
+     6.514,
+     833
+    ],
+    [
+     "2026-08-04",
+     6.528,
+     6.639,
+     6.528,
+     6.6185,
+     952
+    ],
+    [
+     "2026-08-05",
+     6.609,
+     6.723,
+     6.609,
+     6.703,
+     1603
+    ],
+    [
+     "2026-08-06",
+     6.7235,
+     6.728,
+     6.687,
+     6.687,
+     987
+    ],
+    [
+     "2026-08-07",
+     6.716,
+     6.716,
+     6.5705,
+     6.5705,
+     1449
+    ],
+    [
+     "2026-08-10",
+     6.5985,
+     6.62,
+     6.593,
+     6.5945,
+     1049
+    ],
+    [
+     "2026-08-11",
+     6.6125,
+     6.6125,
+     6.6105,
+     6.612,
+     1564
+    ],
+    [
+     "2026-08-12",
+     6.6065,
+     6.633,
+     6.597,
+     6.597,
+     638
+    ],
+    [
+     "2026-08-13",
+     6.55,
+     6.5925,
+     6.5,
+     6.5925,
+     592
+    ],
+    [
+     "2026-08-14",
+     6.58,
+     6.5995,
+     6.58,
+     6.5995,
+     507
+    ],
+    [
+     "2026-08-17",
+     6.604,
+     6.604,
+     6.595,
+     6.604,
+     395
+    ],
+    [
+     "2026-08-18",
+     6.549,
+     6.549,
+     6.45,
+     6.4825,
+     599
+    ],
+    [
+     "2026-08-19",
+     6.459,
+     6.4875,
+     6.459,
+     6.4875,
+     445
+    ],
+    [
+     "2026-08-20",
+     6.406,
+     6.4615,
+     6.406,
+     6.46,
+     896
+    ],
+    [
+     "2026-08-21",
+     6.5685,
+     6.5815,
+     6.564,
+     6.5795,
+     557
+    ],
+    [
+     "2026-08-24",
+     6.618,
+     6.618,
+     6.599,
+     6.599,
+     1261
+    ],
+    [
+     "2026-08-25",
+     6.7095,
+     6.7095,
+     6.7005,
+     6.7095,
+     506
+    ],
+    [
+     "2026-08-26",
+     6.75,
+     6.75,
+     6.5895,
+     6.5945,
+     748
+    ],
+    [
+     "2026-08-27",
+     6.587,
+     6.587,
+     6.587,
+     6.587,
+     23340
+    ],
+    [
+     "2026-08-28",
+     6.59,
+     6.6445,
+     6.534,
+     6.562,
+     5968
+    ],
+    [
+     "2026-08-31",
+     6.5185,
+     6.6175,
+     6.517,
+     6.5935,
+     2535
+    ],
+    [
+     "2026-09-01",
+     6.6025,
+     6.6395,
+     6.429,
+     6.5065,
+     1967
+    ],
+    [
+     "2026-09-02",
+     6.439,
+     6.542,
+     6.415,
+     6.501,
+     1659
+    ],
+    [
+     "2026-09-03",
+     6.537,
+     6.58,
+     6.5365,
+     6.577,
+     890
+    ],
+    [
+     "2026-09-04",
+     6.5955,
+     6.5985,
+     6.5705,
+     6.597,
+     655
+    ],
+    [
+     "2026-09-08",
+     6.587,
+     6.7825,
+     6.587,
+     6.739,
+     675
+    ],
+    [
+     "2026-09-09",
+     6.663,
+     6.8055,
+     6.663,
+     6.8035,
+     933
+    ],
+    [
+     "2026-09-10",
+     6.7525,
+     6.7525,
+     6.4415,
+     6.467,
+     1731
+    ],
+    [
+     "2026-09-11",
+     6.4475,
+     6.484,
+     6.4475,
+     6.4695,
+     2019
+    ],
+    [
+     "2026-09-14",
+     6.41,
+     6.41,
+     6.281,
+     6.33,
+     1458
+    ],
+    [
+     "2026-09-15",
+     6.3195,
+     6.387,
+     6.3195,
+     6.3685,
+     1266
+    ],
+    [
+     "2026-09-16",
+     6.412,
+     6.4385,
+     6.35,
+     6.4315,
+     746
+    ],
+    [
+     "2026-09-17",
+     6.57,
+     6.5905,
+     6.545,
+     6.5865,
+     783
+    ],
+    [
+     "2026-09-18",
+     6.5905,
+     6.639,
+     6.583,
+     6.615,
+     739
+    ],
+    [
+     "2026-09-21",
+     6.6605,
+     6.743,
+     6.6595,
+     6.6865,
+     900
+    ],
+    [
+     "2026-09-22",
+     6.781,
+     6.83,
+     6.757,
+     6.7595,
+     720
+    ],
+    [
+     "2026-09-23",
+     6.7595,
+     6.7595,
+     6.663,
+     6.678,
+     1042
+    ],
+    [
+     "2026-09-24",
+     6.7,
+     6.7185,
+     6.7,
+     6.7185,
+     1239
+    ],
+    [
+     "2026-09-25",
+     6.697,
+     6.706,
+     6.6855,
+     6.6955,
+     653
+    ],
+    [
+     "2026-09-28",
+     6.566,
+     6.566,
+     6.566,
+     6.566,
+     653
+    ],
+    [
+     "2026-09-29",
+     6.561,
+     6.599,
+     6.519,
+     6.5435,
+     3288
+    ],
+    [
+     "2026-09-30",
+     6.5895,
+     6.5895,
+     6.5495,
+     6.559,
+     1377
+    ],
+    [
+     "2026-10-01",
+     6.46,
+     6.533,
+     6.46,
+     6.482,
+     1453
+    ],
+    [
+     "2026-10-02",
+     6.4995,
+     6.535,
+     6.4915,
+     6.492,
+     1129
+    ],
+    [
+     "2026-10-05",
+     6.54,
+     6.5905,
+     6.54,
+     6.5855,
+     864
+    ],
+    [
+     "2026-10-06",
+     6.5775,
+     6.6135,
+     6.5775,
+     6.5945,
+     464
+    ],
+    [
+     "2026-10-07",
+     6.58,
+     6.6135,
+     6.58,
+     6.5965,
+     1157
+    ],
+    [
+     "2026-10-08",
+     6.53,
+     6.53,
+     6.519,
+     6.519,
+     1137
+    ],
+    [
+     "2026-10-09",
+     6.5345,
+     6.653,
+     6.534,
+     6.6425,
+     820
+    ],
+    [
+     "2026-10-12",
+     6.6895,
+     6.7255,
+     6.6875,
+     6.6985,
+     910
+    ],
+    [
+     "2026-10-13",
+     6.6775,
+     6.712,
+     6.6595,
+     6.678,
+     707
+    ],
+    [
+     "2026-10-14",
+     6.675,
+     6.675,
+     6.599,
+     6.6115,
+     707
+    ],
+    [
+     "2026-10-15",
+     6.633,
+     6.638,
+     6.535,
+     6.581,
+     30204
+    ]
+   ],
+   "source": "Yahoo Finance chart API (daily)",
+   "symbol": "HG=F"
+  }
+ ],
+ "posts": [
+  {
+   "id": "c01-facebook",
+   "account": "Idaho Copper",
+   "campaign": "cumo12",
+   "date": "2026-10-14",
+   "item": "Updated PEA results",
+   "library": "c01",
+   "paid": false,
+   "platform": "Facebook",
+   "status": "planned",
+   "updated": "2026-10-14T18:00:00Z",
+   "week": 1
+  },
+  {
+   "id": "c01-linkedin",
+   "account": "Idaho Copper",
+   "campaign": "cumo12",
+   "date": "2026-10-14",
+   "item": "Updated PEA results",
+   "library": "c01",
+   "paid": false,
+   "platform": "LinkedIn",
+   "status": "planned",
+   "updated": "2026-10-14T18:00:00Z",
+   "week": 1
+  },
+  {
+   "id": "c02-x",
+   "account": "@idahocoppercorp",
+   "campaign": "cumo12",
+   "date": "2026-10-14",
+   "item": "PEA thread",
+   "library": "c02",
+   "paid": false,
+   "platform": "X",
+   "status": "planned",
+   "updated": "2026-10-14T18:00:00Z",
+   "week": 1
+  },
+  {
+   "id": "c03-stocktwits",
+   "account": "$COPR stream",
+   "campaign": "cumo12",
+   "date": "2026-10-14",
+   "item": "StockTwits release note",
+   "library": "c03",
+   "paid": false,
+   "platform": "StockTwits",
+   "status": "planned",
+   "updated": "2026-10-14T18:00:00Z",
+   "week": 1
+  },
+  {
+   "id": "c04-linkedin",
+   "account": "Idaho Copper",
+   "campaign": "cumo12",
+   "date": "2026-10-16",
+   "item": "CEO clip: a very different project",
+   "library": "c04",
+   "paid": false,
+   "platform": "LinkedIn",
+   "status": "planned",
+   "updated": "2026-10-14T18:00:00Z",
+   "week": 1
+  },
+  {
+   "id": "c04-youtube",
+   "account": "@idahocoppercorp",
+   "campaign": "cumo12",
+   "date": "2026-10-16",
+   "item": "CEO clip: a very different project",
+   "library": "c04",
+   "paid": false,
+   "platform": "YouTube",
+   "status": "planned",
+   "updated": "2026-10-14T18:00:00Z",
+   "week": 1
+  },
+  {
+   "id": "c05-email",
+   "account": "IR email alerts",
+   "campaign": "cumo12",
+   "date": "2026-10-17",
+   "item": "IR email: the updated PEA",
+   "library": "c05",
+   "paid": false,
+   "platform": "Email",
+   "status": "planned",
+   "updated": "2026-10-14T18:00:00Z",
+   "week": 1
+  },
+  {
+   "id": "c06-linkedin",
+   "account": "Idaho Copper",
+   "campaign": "cumo12",
+   "date": "2026-10-20",
+   "item": "2020 vs 2026 carousel",
+   "library": "c06",
+   "paid": false,
+   "platform": "LinkedIn",
+   "status": "planned",
+   "updated": "2026-10-14T18:00:00Z",
+   "week": 2
+  },
+  {
+   "id": "c07-email",
+   "account": "IR email alerts",
+   "campaign": "cumo12",
+   "date": "2026-10-21",
+   "item": "Webinar invitation",
+   "library": "c07",
+   "paid": false,
+   "platform": "Email",
+   "status": "planned",
+   "updated": "2026-10-14T18:00:00Z",
+   "week": 2
+  },
+  {
+   "id": "c07-linkedin",
+   "account": "Idaho Copper",
+   "campaign": "cumo12",
+   "date": "2026-10-21",
+   "item": "Webinar invitation",
+   "library": "c07",
+   "paid": false,
+   "platform": "LinkedIn",
+   "status": "planned",
+   "updated": "2026-10-14T18:00:00Z",
+   "week": 2
+  },
+  {
+   "id": "c07-x",
+   "account": "@idahocoppercorp",
+   "campaign": "cumo12",
+   "date": "2026-10-21",
+   "item": "Webinar invitation",
+   "library": "c07",
+   "paid": false,
+   "platform": "X",
+   "status": "planned",
+   "updated": "2026-10-14T18:00:00Z",
+   "week": 2
+  },
+  {
+   "id": "c08-x",
+   "account": "@idahocoppercorp",
+   "campaign": "cumo12",
+   "date": "2026-10-22",
+   "item": "Why a smaller first plant?",
+   "library": "c08",
+   "paid": false,
+   "platform": "X",
+   "status": "planned",
+   "updated": "2026-10-14T18:00:00Z",
+   "week": 2
+  },
+  {
+   "id": "c09-facebook",
+   "account": "Idaho Copper",
+   "campaign": "cumo12",
+   "date": "2026-10-27",
+   "item": "What is ore sorting?",
+   "library": "c09",
+   "paid": false,
+   "platform": "Facebook",
+   "status": "planned",
+   "updated": "2026-10-14T18:00:00Z",
+   "week": 3
+  },
+  {
+   "id": "c09-linkedin",
+   "account": "Idaho Copper",
+   "campaign": "cumo12",
+   "date": "2026-10-27",
+   "item": "What is ore sorting?",
+   "library": "c09",
+   "paid": false,
+   "platform": "LinkedIn",
+   "status": "planned",
+   "updated": "2026-10-14T18:00:00Z",
+   "week": 3
+  },
+  {
+   "id": "c10-facebook",
+   "account": "Idaho Copper",
+   "campaign": "cumo12",
+   "date": "2026-10-28",
+   "item": "Sorting in 30 seconds",
+   "library": "c10",
+   "paid": false,
+   "platform": "Facebook",
+   "status": "planned",
+   "updated": "2026-10-14T18:00:00Z",
+   "week": 3
+  },
+  {
+   "id": "c10-youtube",
+   "account": "@idahocoppercorp",
+   "campaign": "cumo12",
+   "date": "2026-10-28",
+   "item": "Sorting in 30 seconds",
+   "library": "c10",
+   "paid": false,
+   "platform": "YouTube",
+   "status": "planned",
+   "updated": "2026-10-14T18:00:00Z",
+   "week": 3
+  },
+  {
+   "id": "c11-x",
+   "account": "@idahocoppercorp",
+   "campaign": "cumo12",
+   "date": "2026-10-30",
+   "item": "The test that matters next",
+   "library": "c11",
+   "paid": false,
+   "platform": "X",
+   "status": "planned",
+   "updated": "2026-10-14T18:00:00Z",
+   "week": 3
+  },
+  {
+   "id": "c12-facebook",
+   "account": "Idaho Copper",
+   "campaign": "cumo12",
+   "date": "2026-11-03",
+   "item": "The metal in the middle: molybdenum",
+   "library": "c12",
+   "paid": false,
+   "platform": "Facebook",
+   "status": "planned",
+   "updated": "2026-10-14T18:00:00Z",
+   "week": 4
+  },
+  {
+   "id": "c12-linkedin",
+   "account": "Idaho Copper",
+   "campaign": "cumo12",
+   "date": "2026-11-03",
+   "item": "The metal in the middle: molybdenum",
+   "library": "c12",
+   "paid": false,
+   "platform": "LinkedIn",
+   "status": "planned",
+   "updated": "2026-10-14T18:00:00Z",
+   "week": 4
+  },
+  {
+   "id": "c13-stocktwits",
+   "account": "$COPR stream",
+   "campaign": "cumo12",
+   "date": "2026-11-05",
+   "item": "Ask the CEO on X",
+   "library": "c13",
+   "paid": false,
+   "platform": "StockTwits",
+   "status": "planned",
+   "updated": "2026-10-14T18:00:00Z",
+   "week": 4
+  },
+  {
+   "id": "c13-x",
+   "account": "@idahocoppercorp",
+   "campaign": "cumo12",
+   "date": "2026-11-05",
+   "item": "Ask the CEO on X",
+   "library": "c13",
+   "paid": false,
+   "platform": "X",
+   "status": "planned",
+   "updated": "2026-10-14T18:00:00Z",
+   "week": 4
+  },
+  {
+   "id": "c14-linkedin",
+   "account": "Idaho Copper",
+   "campaign": "cumo12",
+   "date": "2026-11-10",
+   "item": "America's copper gap",
+   "library": "c14",
+   "paid": false,
+   "platform": "LinkedIn",
+   "status": "planned",
+   "updated": "2026-10-14T18:00:00Z",
+   "week": 5
+  },
+  {
+   "id": "c15-facebook",
+   "account": "Idaho Copper",
+   "campaign": "cumo12",
+   "date": "2026-11-12",
+   "item": "Where copper goes",
+   "library": "c15",
+   "paid": false,
+   "platform": "Facebook",
+   "status": "planned",
+   "updated": "2026-10-14T18:00:00Z",
+   "week": 5
+  },
+  {
+   "id": "c15-x",
+   "account": "@idahocoppercorp",
+   "campaign": "cumo12",
+   "date": "2026-11-12",
+   "item": "Where copper goes",
+   "library": "c15",
+   "paid": false,
+   "platform": "X",
+   "status": "planned",
+   "updated": "2026-10-14T18:00:00Z",
+   "week": 5
+  },
+  {
+   "id": "c16-facebook",
+   "account": "Idaho Copper",
+   "campaign": "cumo12",
+   "date": "2026-11-17",
+   "item": "Built in Idaho",
+   "library": "c16",
+   "paid": false,
+   "platform": "Facebook",
+   "status": "planned",
+   "updated": "2026-10-14T18:00:00Z",
+   "week": 6
+  },
+  {
+   "id": "c16-linkedin",
+   "account": "Idaho Copper",
+   "campaign": "cumo12",
+   "date": "2026-11-17",
+   "item": "Built in Idaho",
+   "library": "c16",
+   "paid": false,
+   "platform": "LinkedIn",
+   "status": "planned",
+   "updated": "2026-10-14T18:00:00Z",
+   "week": 6
+  },
+  {
+   "id": "c17-linkedin",
+   "account": "Idaho Copper",
+   "campaign": "cumo12",
+   "date": "2026-11-19",
+   "item": "Site video tour",
+   "library": "c17",
+   "paid": false,
+   "platform": "LinkedIn",
+   "status": "planned",
+   "updated": "2026-10-14T18:00:00Z",
+   "week": 6
+  },
+  {
+   "id": "c17-youtube",
+   "account": "@idahocoppercorp",
+   "campaign": "cumo12",
+   "date": "2026-11-19",
+   "item": "Site video tour",
+   "library": "c17",
+   "paid": false,
+   "platform": "YouTube",
+   "status": "planned",
+   "updated": "2026-10-14T18:00:00Z",
+   "week": 6
+  },
+  {
+   "id": "c18-linkedin",
+   "account": "Idaho Copper",
+   "campaign": "cumo12",
+   "date": "2026-11-24",
+   "item": "How to read a PEA",
+   "library": "c18",
+   "paid": false,
+   "platform": "LinkedIn",
+   "status": "planned",
+   "updated": "2026-10-14T18:00:00Z",
+   "week": 7
+  },
+  {
+   "id": "c18-x",
+   "account": "@idahocoppercorp",
+   "campaign": "cumo12",
+   "date": "2026-11-24",
+   "item": "How to read a PEA",
+   "library": "c18",
+   "paid": false,
+   "platform": "X",
+   "status": "planned",
+   "updated": "2026-10-14T18:00:00Z",
+   "week": 7
+  },
+  {
+   "id": "c19-email",
+   "account": "IR email alerts",
+   "campaign": "cumo12",
+   "date": "2026-11-26",
+   "item": "Technical report filed",
+   "library": "c19",
+   "paid": false,
+   "platform": "Email",
+   "status": "planned",
+   "updated": "2026-10-14T18:00:00Z",
+   "week": 7
+  },
+  {
+   "id": "c19-linkedin",
+   "account": "Idaho Copper",
+   "campaign": "cumo12",
+   "date": "2026-11-26",
+   "item": "Technical report filed",
+   "library": "c19",
+   "paid": false,
+   "platform": "LinkedIn",
+   "status": "planned",
+   "updated": "2026-10-14T18:00:00Z",
+   "week": 7
+  },
+  {
+   "id": "c19-stocktwits",
+   "account": "$COPR stream",
+   "campaign": "cumo12",
+   "date": "2026-11-26",
+   "item": "Technical report filed",
+   "library": "c19",
+   "paid": false,
+   "platform": "StockTwits",
+   "status": "planned",
+   "updated": "2026-10-14T18:00:00Z",
+   "week": 7
+  },
+  {
+   "id": "c19-x",
+   "account": "@idahocoppercorp",
+   "campaign": "cumo12",
+   "date": "2026-11-26",
+   "item": "Technical report filed",
+   "library": "c19",
+   "paid": false,
+   "platform": "X",
+   "status": "planned",
+   "updated": "2026-10-14T18:00:00Z",
+   "week": 7
+  },
+  {
+   "id": "c20-linkedin",
+   "account": "Idaho Copper",
+   "campaign": "cumo12",
+   "date": "2026-12-01",
+   "item": "What moves the result",
+   "library": "c20",
+   "paid": false,
+   "platform": "LinkedIn",
+   "status": "planned",
+   "updated": "2026-10-14T18:00:00Z",
+   "week": 8
+  },
+  {
+   "id": "c21-x",
+   "account": "@idahocoppercorp",
+   "campaign": "cumo12",
+   "date": "2026-12-03",
+   "item": "Why copper's cash cost is negative",
+   "library": "c21",
+   "paid": false,
+   "platform": "X",
+   "status": "planned",
+   "updated": "2026-10-14T18:00:00Z",
+   "week": 8
+  },
+  {
+   "id": "c22-linkedin",
+   "account": "Idaho Copper",
+   "campaign": "cumo12",
+   "date": "2026-12-08",
+   "item": "Built for the next stage",
+   "library": "c22",
+   "paid": false,
+   "platform": "LinkedIn",
+   "status": "planned",
+   "updated": "2026-10-14T18:00:00Z",
+   "week": 9
+  },
+  {
+   "id": "c22-x",
+   "account": "@idahocoppercorp",
+   "campaign": "cumo12",
+   "date": "2026-12-08",
+   "item": "Built for the next stage",
+   "library": "c22",
+   "paid": false,
+   "platform": "X",
+   "status": "planned",
+   "updated": "2026-10-14T18:00:00Z",
+   "week": 9
+  },
+  {
+   "id": "c23-linkedin",
+   "account": "Idaho Copper",
+   "campaign": "cumo12",
+   "date": "2026-12-10",
+   "item": "The road to PFS",
+   "library": "c23",
+   "paid": false,
+   "platform": "LinkedIn",
+   "status": "planned",
+   "updated": "2026-10-14T18:00:00Z",
+   "week": 9
+  },
+  {
+   "id": "c24-email",
+   "account": "IR email alerts",
+   "campaign": "cumo12",
+   "date": "2026-12-16",
+   "item": "Quarter in review",
+   "library": "c24",
+   "paid": false,
+   "platform": "Email",
+   "status": "planned",
+   "updated": "2026-10-14T18:00:00Z",
+   "week": 10
+  },
+  {
+   "id": "c24-linkedin",
+   "account": "Idaho Copper",
+   "campaign": "cumo12",
+   "date": "2026-12-16",
+   "item": "Quarter in review",
+   "library": "c24",
+   "paid": false,
+   "platform": "LinkedIn",
+   "status": "planned",
+   "updated": "2026-10-14T18:00:00Z",
+   "week": 10
+  },
+  {
+   "id": "c24-stocktwits",
+   "account": "$COPR stream",
+   "campaign": "cumo12",
+   "date": "2026-12-16",
+   "item": "Quarter in review",
+   "library": "c24",
+   "paid": false,
+   "platform": "StockTwits",
+   "status": "planned",
+   "updated": "2026-10-14T18:00:00Z",
+   "week": 10
+  },
+  {
+   "id": "c24-x",
+   "account": "@idahocoppercorp",
+   "campaign": "cumo12",
+   "date": "2026-12-16",
+   "item": "Quarter in review",
+   "library": "c24",
+   "paid": false,
+   "platform": "X",
+   "status": "planned",
+   "updated": "2026-10-14T18:00:00Z",
+   "week": 10
+  },
+  {
+   "id": "c25-facebook",
+   "account": "Idaho Copper",
+   "campaign": "cumo12",
+   "date": "2026-12-22",
+   "item": "2026 in review",
+   "library": "c25",
+   "paid": false,
+   "platform": "Facebook",
+   "status": "planned",
+   "updated": "2026-10-14T18:00:00Z",
+   "week": 11
+  },
+  {
+   "id": "c25-linkedin",
+   "account": "Idaho Copper",
+   "campaign": "cumo12",
+   "date": "2026-12-22",
+   "item": "2026 in review",
+   "library": "c25",
+   "paid": false,
+   "platform": "LinkedIn",
+   "status": "planned",
+   "updated": "2026-10-14T18:00:00Z",
+   "week": 11
+  },
+  {
+   "id": "c25-x",
+   "account": "@idahocoppercorp",
+   "campaign": "cumo12",
+   "date": "2026-12-22",
+   "item": "2026 in review",
+   "library": "c25",
+   "paid": false,
+   "platform": "X",
+   "status": "planned",
+   "updated": "2026-10-14T18:00:00Z",
+   "week": 11
+  },
+  {
+   "id": "c26-email",
+   "account": "IR email alerts",
+   "campaign": "cumo12",
+   "date": "2026-12-29",
+   "item": "CEO year-end letter",
+   "library": "c26",
+   "paid": false,
+   "platform": "Email",
+   "status": "planned",
+   "updated": "2026-10-14T18:00:00Z",
+   "week": 12
+  },
+  {
+   "id": "c26-linkedin",
+   "account": "Idaho Copper",
+   "campaign": "cumo12",
+   "date": "2026-12-29",
+   "item": "CEO year-end letter",
+   "library": "c26",
+   "paid": false,
+   "platform": "LinkedIn",
+   "status": "planned",
+   "updated": "2026-10-14T18:00:00Z",
+   "week": 12
+  },
+  {
+   "id": "c27-x",
+   "account": "@idahocoppercorp",
+   "campaign": "cumo12",
+   "date": "2026-12-31",
+   "item": "What to watch in 2027",
+   "library": "c27",
+   "paid": false,
+   "platform": "X",
+   "status": "planned",
+   "updated": "2026-10-14T18:00:00Z",
+   "week": 12
+  }
+ ],
+ "social": [
+  {
+   "id": "stocktwits",
+   "asof": "2026-10-15T11:45:19Z",
+   "listedAs": "OTC",
+   "messages": [
+    {
+     "date": "2026-10-14",
+     "followers": 3,
+     "kind": "retail",
+     "likes": 1,
+     "text": "$COPR this should be ripping",
+     "url": "https://stocktwits.com/anonbull42/message/666461663",
+     "user": "anonbull42"
+    },
+    {
+     "date": "2026-09-30",
+     "followers": 38,
+     "kind": "retail",
+     "likes": 0,
+     "text": "$COPR starter position$1,500 shares",
+     "url": "https://stocktwits.com/Czechmeout99/message/665461769",
+     "user": "Czechmeout99"
+    },
+    {
+     "date": "2026-09-29",
+     "followers": 19,
+     "kind": "retail",
+     "likes": 0,
+     "text": "$COPR",
+     "url": "https://stocktwits.com/MingChoo/message/665391283",
+     "user": "MingChoo"
+    },
+    {
+     "date": "2026-09-24",
+     "followers": 138,
+     "kind": "retail",
+     "likes": 0,
+     "text": "$COPR joins Idaho Mining Panel at the 2026 Mining and Energy Expo on Oct. 1.",
+     "url": "https://stocktwits.com/focafoca99/message/664996313",
+     "user": "focafoca99"
+    },
+    {
+     "date": "2026-09-22",
+     "followers": 272,
+     "kind": "news",
+     "likes": 0,
+     "text": "$COPR Idaho Copper Receives U.S. Forest Service Approval to Commence Drilling at Flagship CuMo Copper-Molybdenum Project    https://marketwi",
+     "url": "https://stocktwits.com/LewisDaKat/message/664818506",
+     "user": "LewisDaKat"
+    },
+    {
+     "date": "2026-09-22",
+     "followers": 933,
+     "kind": "news",
+     "likes": 0,
+     "text": "$COPR Great piece that accurately captures COPR's current position. So if you want to refresh your understanding of COPR or learn about COPR",
+     "url": "https://stocktwits.com/NVDAMillionaire/message/664812805",
+     "user": "NVDAMillionaire"
+    },
+    {
+     "date": "2026-09-11",
+     "followers": 1146,
+     "kind": "retail",
+     "likes": 0,
+     "text": "$COPR New position - new holder - 10k shares here for toe dip.",
+     "url": "https://stocktwits.com/Maverick11/message/664100054",
+     "user": "Maverick11"
+    },
+    {
+     "date": "2026-09-04",
+     "followers": 285,
+     "kind": "retail",
+     "likes": 1,
+     "text": "$COPR i am watching for an entry this will be a long term hold.",
+     "url": "https://stocktwits.com/Black_Jerry_Seinfeld/message/663689041",
+     "user": "Black_Jerry_Seinfeld"
+    },
+    {
+     "date": "2026-08-25",
+     "followers": 94,
+     "kind": "retail",
+     "likes": 1,
+     "text": "$COPR Looks promising in for 2500 shares.",
+     "url": "https://stocktwits.com/TheDrunkTrader69/message/662781314",
+     "user": "TheDrunkTrader69"
+    },
+    {
+     "date": "2026-08-21",
+     "followers": 0,
+     "kind": "news",
+     "likes": 0,
+     "text": "$COPR I am looking forward to this company putting our their PEA.  Their May 2026 shareholder communications says their PEA should be coming",
+     "url": "https://stocktwits.com/JulianWoodstone/message/662594408",
+     "user": "JulianWoodstone"
+    },
+    {
+     "date": "2026-07-03",
+     "followers": 8,
+     "kind": "retail",
+     "likes": 0,
+     "text": "$COPR is this a buy?",
+     "url": "https://stocktwits.com/BigCat6000/message/658236412",
+     "user": "BigCat6000"
+    },
+    {
+     "date": "2026-07-02",
+     "followers": 82704,
+     "kind": "news",
+     "likes": 2,
+     "text": "US IPO Weekly Recap: Bending Spoons shines in IPO, while Cumberland Farms and Jersey Mike’s join the pipeline $BSP $ITG $LIME $COPR $AAC.U",
+     "url": "https://stocktwits.com/IPOtweet/message/658227489",
+     "user": "IPOtweet"
+    },
+    {
+     "date": "2026-07-02",
+     "followers": 6,
+     "kind": "retail",
+     "likes": 1,
+     "text": "$COPR buy of a lifetime",
+     "url": "https://stocktwits.com/TG_XCIII/message/658225595",
+     "user": "TG_XCIII"
+    },
+    {
+     "date": "2026-07-02",
+     "followers": 82704,
+     "kind": "news",
+     "likes": 0,
+     "text": "Miner Idaho Copper raises $18 million, pricing NYSE American listing at $4.85 $COPR  $IPO #IPO https://zpr.io/cs7TgbhYfQdX",
+     "url": "https://stocktwits.com/IPOtweet/message/658197027",
+     "user": "IPOtweet"
+    },
+    {
+     "date": "2026-07-02",
+     "followers": 286,
+     "kind": "retail",
+     "likes": 0,
+     "text": "$COPR they snuck that offering in, 7:58 pm",
+     "url": "https://stocktwits.com/YearOfTheRabbit/message/658111826",
+     "user": "YearOfTheRabbit"
+    },
+    {
+     "date": "2026-06-29",
+     "followers": 23694,
+     "kind": "sponsored",
+     "likes": 0,
+     "text": "Idaho Copper Corp Uplists to NYSE American Amid Copper Boom  https://ow.ly/SNTT50ZipHC    Idaho Copper Corp advances its major CuMo copper-m",
+     "url": "https://stocktwits.com/StreetwiseReports/message/657827777",
+     "user": "StreetwiseReports"
+    },
+    {
+     "date": "2026-06-29",
+     "followers": 23694,
+     "kind": "sponsored",
+     "likes": 1,
+     "text": "Copper Co. Launches NYSE Trading with Critical Minerals Deposit  https://ow.ly/v48r50ZijtL    Idaho Copper Corp. ( $COPR ) officially lists ",
+     "url": "https://stocktwits.com/StreetwiseReports/message/657808456",
+     "user": "StreetwiseReports"
+    },
+    {
+     "date": "2026-05-22",
+     "followers": 23694,
+     "kind": "sponsored",
+     "likes": 0,
+     "text": "Idaho Copper Belt Sees Surge in Activity Amid Rising Copper Prices  https://ow.ly/TbmW50Z3iGQ    Idaho Copper Corp.'s ( $COPR ) CuMo project",
+     "url": "https://stocktwits.com/StreetwiseReports/message/654193753",
+     "user": "StreetwiseReports"
+    },
+    {
+     "date": "2026-05-20",
+     "followers": 23694,
+     "kind": "sponsored",
+     "likes": 0,
+     "text": "Mining Co. Finds Massive Idaho Copper Buyout Opportunity  https://ow.ly/yLWt50Z2k8R    Idaho Copper Corp.'s ( $COPR ) CuMo project could fol",
+     "url": "https://stocktwits.com/StreetwiseReports/message/653936280",
+     "user": "StreetwiseReports"
+    },
+    {
+     "date": "2026-05-11",
+     "followers": 82704,
+     "kind": "news",
+     "likes": 0,
+     "text": "Mineral exploration company Idaho Copper revises terms, adds warrants ahead of $18 million NYSE American uplisting $COPR  $IPO #IPO https:/",
+     "url": "https://stocktwits.com/IPOtweet/message/652954235",
+     "user": "IPOtweet"
+    },
+    {
+     "date": "2026-05-11",
+     "followers": 82704,
+     "kind": "news",
+     "likes": 0,
+     "text": "Mineral exploration company Idaho Copper ups shares, offers warrants, and raised price to $6.50 ahead of $18 million IPO $COPR  $IPO #IPO h",
+     "url": "https://stocktwits.com/IPOtweet/message/652951885",
+     "user": "IPOtweet"
+    },
+    {
+     "date": "2026-02-19",
+     "followers": 82704,
+     "kind": "news",
+     "likes": 0,
+     "text": "Mineral exploration company Idaho Copper triples shares offered ahead of $15 million IPO $COPR  $IPO #IPO https://zpr.io/Y7h83XFBiF7X",
+     "url": "https://stocktwits.com/IPOtweet/message/645340966",
+     "user": "IPOtweet"
+    },
+    {
+     "date": "2026-02-19",
+     "followers": 82704,
+     "kind": "news",
+     "likes": 0,
+     "text": "Mineral exploration company Idaho Copper triples shares offered ahead of $15 million IPO $COPR  $IPO #IPO https://zpr.io/RpYANJQs5csz",
+     "url": "https://stocktwits.com/IPOtweet/message/645319267",
+     "user": "IPOtweet"
+    },
+    {
+     "date": "2026-01-28",
+     "followers": 121,
+     "kind": "retail",
+     "likes": 1,
+     "text": "$COPR",
+     "url": "https://stocktwits.com/Elledoeshair/message/643102780",
+     "user": "Elledoeshair"
+    },
+    {
+     "date": "2026-01-21",
+     "followers": 121,
+     "kind": "retail",
+     "likes": 0,
+     "text": "$COPR added",
+     "url": "https://stocktwits.com/Elledoeshair/message/642449397",
+     "user": "Elledoeshair"
+    },
+    {
+     "date": "2025-10-07",
+     "followers": 82704,
+     "kind": "news",
+     "likes": 1,
+     "text": "Mineral exploration company Idaho Copper files and sets terms for a $5 million NYSE American uplisting $COPR  $IPO #IPO https://zpr.io/uxam",
+     "url": "https://stocktwits.com/IPOtweet/message/631297303",
+     "user": "IPOtweet"
+    },
+    {
+     "date": "2025-07-31",
+     "followers": 135170,
+     "kind": "news",
+     "likes": 9,
+     "text": "King Copper is likely trapped here under 4.4 until there is some change on Brazil tariffs.  But it is also at the same price it was on the d",
+     "url": "https://stocktwits.com/Dr_Stoxx/message/623230156",
+     "user": "Dr_Stoxx"
+    },
+    {
+     "date": "2025-01-29",
+     "followers": 23694,
+     "kind": "other-issuer",
+     "likes": 2,
+     "text": "Copper Explorer Sets Sights on Premium Targets in Peru: https://ow.ly/V2jO50UPI2J      Coppernico Metals Inc. highlights its achievements in",
+     "url": "https://stocktwits.com/StreetwiseReports/message/602002463",
+     "user": "StreetwiseReports"
+    },
+    {
+     "date": "2024-09-17",
+     "followers": 23694,
+     "kind": "other-issuer",
+     "likes": 0,
+     "text": "Dream of Hitting Best Discovery Jackpot Could Come True: https://ow.ly/Uemh50TptLI      Exploration is underway at two areas in Peru, among ",
+     "url": "https://stocktwits.com/StreetwiseReports/message/586313366",
+     "user": "StreetwiseReports"
+    },
+    {
+     "date": "2024-08-15",
+     "followers": 23694,
+     "kind": "other-issuer",
+     "likes": 0,
+     "text": "Copper Exploration Co. Starts Trading on TSX: https://ow.ly/B04j50SYQZn      Meanwhile, the drill program continues at its flagship copper-g",
+     "url": "https://stocktwits.com/StreetwiseReports/message/583101031",
+     "user": "StreetwiseReports"
+    }
+   ],
+   "source": "StockTwits public symbol stream (history kept since Oct 15, 2026)",
+   "symbol": "COPR",
+   "title": "Idaho Copper Corp",
+   "watchers": [
+    {
+     "date": "2026-10-15",
+     "value": 137
+    }
+   ]
+  }
+ ],
+ "weeks": [
+  {
+   "id": "w01",
+   "anchors": [
+    "Oct 14 · Updated PEA release (GlobeNewswire)"
+   ],
+   "campaign": "cumo12",
+   "end": "2026-10-18",
+   "goal": "Put the updated PEA in front of every existing follower and IR subscriber within 48 hours, with the caveats in the same post.",
+   "hero": "Results card (1200×630) + CEO clip quoting the release",
+   "investor": "IR email alert on the release; deck refresh on the IR site",
+   "kpi": "Reach, IR visits, alert sign-ups",
+   "line": "An updated study, a different project.",
+   "mix": {
+    "Email": 1,
+    "Facebook": 1,
+    "LinkedIn": 2,
+    "StockTwits": 1,
+    "X": 2,
+    "YouTube": 1
+   },
+   "n": 1,
+   "start": "2026-10-12",
+   "theme": "Launch: the new CuMo",
+   "updated": "2026-10-14T18:00:00Z"
+  },
+  {
+   "id": "w02",
+   "anchors": [
+    "Webinar (TBC)"
+   ],
+   "campaign": "cumo12",
+   "end": "2026-10-25",
+   "goal": "Explain the three design changes and why the study supersedes the 2020 PEA, without claiming the whole difference comes from sorting.",
+   "hero": "2020 vs 2026 carousel, with the comparison caveats on the last slide",
+   "investor": "Live PEA walk-through webinar with the CEO (date to confirm)",
+   "kpi": "Webinar registrations, carousel saves",
+   "line": "Smaller first plant. Sorting before the mill. A new mine sequence.",
+   "mix": {
+    "Email": 1,
+    "LinkedIn": 2,
+    "X": 2
+   },
+   "n": 2,
+   "start": "2026-10-19",
+   "theme": "What changed since 2020",
+   "updated": "2026-10-14T18:00:00Z"
+  },
+  {
+   "id": "w03",
+   "anchors": [
+    "Webinar replay"
+   ],
+   "campaign": "cumo12",
+   "end": "2026-11-01",
+   "goal": "Make the sorting idea simple and show the one test interval the company has published, with what still has to be proven at pilot scale.",
+   "hero": "30-second sorting explainer (YouTube Short / Reel)",
+   "investor": "Webinar replay posted to YouTube and the IR site",
+   "kpi": "Video views, completion rate",
+   "line": "Reject waste rock before it reaches the mill.",
+   "mix": {
+    "Facebook": 1,
+    "LinkedIn": 1,
+    "X": 2,
+    "YouTube": 1
+   },
+   "n": 3,
+   "start": "2026-10-26",
+   "theme": "Ore sorting, explained",
+   "updated": "2026-10-14T18:00:00Z"
+  },
+  {
+   "id": "w04",
+   "anchors": [
+    "X Spaces AMA (TBC)"
+   ],
+   "campaign": "cumo12",
+   "end": "2026-11-08",
+   "goal": "Introduce molybdenum to generalist investors: what it does, where it comes from, and how much of CuMo's modeled value depends on it.",
+   "hero": "Moly explainer card + supply map (China 56%, U.S. 18%)",
+   "investor": "Ask-the-CEO session on X (date to confirm)",
+   "kpi": "AMA attendance, questions received",
+   "line": "The metal in the middle of the economics.",
+   "mix": {
+    "Facebook": 1,
+    "LinkedIn": 1,
+    "StockTwits": 1,
+    "X": 2
+   },
+   "n": 4,
+   "start": "2026-11-02",
+   "theme": "The molybdenum story",
+   "updated": "2026-10-14T18:00:00Z"
+  },
+  {
+   "id": "w05",
+   "anchors": [],
+   "campaign": "cumo12",
+   "end": "2026-11-15",
+   "goal": "Connect CuMo to the domestic supply story with sourced import and demand figures.",
+   "hero": "Infographic: where copper goes",
+   "investor": "Investor deck one-pager on supply and demand",
+   "kpi": "Shares, link clicks to the IR site",
+   "line": "Electrification needs copper the U.S. imports.",
+   "mix": {
+    "Facebook": 1,
+    "LinkedIn": 1,
+    "X": 2
+   },
+   "n": 5,
+   "start": "2026-11-09",
+   "theme": "America's copper gap",
+   "updated": "2026-10-14T18:00:00Z"
+  },
+  {
+   "id": "w06",
+   "anchors": [],
+   "campaign": "cumo12",
+   "end": "2026-11-22",
+   "goal": "Show the place and the people: the land position, the local team and the community-affairs role.",
+   "hero": "Site video tour (from the company's video library) + team card",
+   "investor": "Community and environmental page refresh on the IR site",
+   "kpi": "Video views, LinkedIn follower growth",
+   "line": "Boise County, Boise National Forest, an Idaho team.",
+   "mix": {
+    "Facebook": 1,
+    "LinkedIn": 2,
+    "YouTube": 1
+   },
+   "n": 6,
+   "start": "2026-11-16",
+   "theme": "Built in Idaho",
+   "updated": "2026-10-14T18:00:00Z"
+  },
+  {
+   "id": "w07",
+   "anchors": [
+    "Technical report filing (due by about Nov 28, TBC)",
+    "Thanksgiving Nov 26"
+   ],
+   "campaign": "cumo12",
+   "end": "2026-11-29",
+   "goal": "Announce the technical report filing and teach investors how to read a PEA. Light week for U.S. Thanksgiving.",
+   "hero": "How to read a PEA explainer card",
+   "investor": "IR email alert when the report is filed",
+   "kpi": "Report downloads, IR visits",
+   "line": "The technical report behind the headline numbers.",
+   "mix": {
+    "Email": 1,
+    "LinkedIn": 2,
+    "StockTwits": 1,
+    "X": 1
+   },
+   "n": 7,
+   "start": "2026-11-23",
+   "theme": "Read the full report",
+   "updated": "2026-10-14T18:00:00Z"
+  },
+  {
+   "id": "w08",
+   "anchors": [],
+   "campaign": "cumo12",
+   "end": "2026-12-06",
+   "goal": "Walk through sensitivities and the by-product accounting from the filed report, so investors see the downside cases too.",
+   "hero": "Sensitivity chart (only from the filed report)",
+   "investor": "Investor FAQ page published on the IR site",
+   "kpi": "FAQ visits, saves",
+   "line": "What moves the result, from the report itself.",
+   "mix": {
+    "LinkedIn": 1,
+    "X": 2
+   },
+   "n": 8,
+   "start": "2026-11-30",
+   "theme": "Inside the numbers",
+   "updated": "2026-10-14T18:00:00Z"
+  },
+  {
+   "id": "w09",
+   "anchors": [],
+   "campaign": "cumo12",
+   "end": "2026-12-13",
+   "goal": "Present the corporate milestones of 2026 and the team taking the project into the Prefeasibility Study.",
+   "hero": "Leadership and governance card",
+   "investor": "Conference and one-on-one requests through MZ Group",
+   "kpi": "Meeting requests, LinkedIn engagement",
+   "line": "A listed company with an independent board.",
+   "mix": {
+    "LinkedIn": 2,
+    "X": 1
+   },
+   "n": 9,
+   "start": "2026-12-07",
+   "theme": "Built for the next stage",
+   "updated": "2026-10-14T18:00:00Z"
+  },
+  {
+   "id": "w10",
+   "anchors": [
+    "Fiscal Q3 10-Q (expected by about Dec 15, TBC)"
+   ],
+   "campaign": "cumo12",
+   "end": "2026-12-20",
+   "goal": "Summarise the 10-Q for the quarter ended October 31, with cash, net loss and funding needs side by side.",
+   "hero": "Quarter summary card (from the 10-Q only)",
+   "investor": "IR email alert; corporate update release",
+   "kpi": "IR visits, alert sign-ups",
+   "line": "The fiscal third quarter, as filed.",
+   "mix": {
+    "Email": 1,
+    "LinkedIn": 1,
+    "StockTwits": 1,
+    "X": 1
+   },
+   "n": 10,
+   "start": "2026-12-14",
+   "theme": "Quarter in review",
+   "updated": "2026-10-14T18:00:00Z"
+  },
+  {
+   "id": "w11",
+   "anchors": [
+    "Christmas Dec 25"
+   ],
+   "campaign": "cumo12",
+   "end": "2026-12-27",
+   "goal": "Recap the year in one timeline. Holiday week: reduced cadence.",
+   "hero": "Year timeline graphic",
+   "investor": "Holiday note to IR subscribers",
+   "kpi": "Shares, follower growth",
+   "line": "Uplisting, financing, approval, study.",
+   "mix": {
+    "Facebook": 1,
+    "LinkedIn": 1,
+    "X": 1
+   },
+   "n": 11,
+   "start": "2026-12-21",
+   "theme": "2026 in review",
+   "updated": "2026-10-14T18:00:00Z"
+  },
+  {
+   "id": "w12",
+   "anchors": [],
+   "campaign": "cumo12",
+   "end": "2027-01-03",
+   "goal": "Set expectations for 2027 with what the company has said it will do, and nothing it has not.",
+   "hero": "CEO year-end letter (LinkedIn article + email)",
+   "investor": "Year-end letter to IR subscribers",
+   "kpi": "Article reads, alert sign-ups",
+   "line": "Pilot sorting, drilling, and the Prefeasibility Study.",
+   "mix": {
+    "Email": 1,
+    "LinkedIn": 2,
+    "X": 1
+   },
+   "n": 12,
+   "start": "2026-12-28",
+   "theme": "2027: the road to PFS",
+   "updated": "2026-10-14T18:00:00Z"
+  }
+ ],
+ "company": [
+  {
+   "id": "profile",
+   "facts": [
+    [
+     "Project",
+     "CuMo copper-molybdenum-silver deposit, Boise County, Idaho"
+    ],
+    [
+     "Land",
+     "~2,640 acres: 126 unpatented federal lode claims and 6 patented claims"
+    ],
+    [
+     "Listing",
+     "NYSE American since Jul 2, 2026: COPR (common), COPR WS (warrants)"
+    ],
+    [
+     "Stage",
+     "Updated PEA, Oct 14, 2026; Prefeasibility Study targeted for 2028"
+    ],
+    [
+     "Study engineer",
+     "Barr Engineering Co. directed the updated PEA"
+    ],
+    [
+     "Cash",
+     "US$12.1M at Jul 31, 2026; revenue $0"
+    ],
+    [
+     "Website",
+     "https://www.idaho-copper.com"
+    ],
+    [
+     "Investor site",
+     "https://ir.idaho-copper.com"
+    ]
+   ],
+   "products": [
+    {
+     "name": "CuMo project",
+     "kicker": "Flagship",
+     "text": "A large copper-molybdenum-silver deposit discovered in the 1960s and last drilled in 2012, redesigned in the 2026 PEA around a smaller first plant and ore sorting.",
+     "url": "https://www.idaho-copper.com/cumo-project/"
+    },
+    {
+     "name": "Ore sorting",
+     "kicker": "Process",
+     "text": "Sensor-based sorting rejects waste rock before the mill. MineSense XRF testwork confirmed applicability in 2024; pilot-scale testing is planned next.",
+     "url": "https://www.idaho-copper.com/white-papers/"
+    },
+    {
+     "name": "Molybdenum",
+     "kicker": "By-product",
+     "text": "30.5M lb of molybdenum a year in the first 21 years of the updated PEA; much of the project value. The company backs adding Mo to the Critical Minerals List.",
+     "url": "https://www.idaho-copper.com/cumo-project/"
+    },
+    {
+     "name": "Exploration drilling",
+     "kicker": "2026 season",
+     "text": "Up to 15,000 ft of exploration drilling targeted under the U.S. Forest Service approval. Exploration only; not a mine permit.",
+     "url": "https://ir.idaho-copper.com/press-releases/"
+    }
+   ],
+   "proof": [
+    {
+     "client": "Barr Engineering Co.",
+     "what": "Directed the updated PEA",
+     "grade": "Company study",
+     "tone": "good"
+    },
+    {
+     "client": "MineSense",
+     "what": "XRF ore-sorting testwork (2024): 0.175% → 0.583% MoS₂ on a test interval",
+     "grade": "Test interval",
+     "tone": "warn"
+    },
+    {
+     "client": "U.S. Forest Service",
+     "what": "Approved exploration drilling under a Plan of Operations",
+     "grade": "Exploration only",
+     "tone": "warn"
+    },
+    {
+     "client": "Diamond Equity Research",
+     "what": "Valuation report; the company pays $50,000 a year",
+     "grade": "Sponsored research",
+     "tone": "bad"
+    }
+   ],
+   "deadline": {
+    "date": "2026-11-28",
+    "label": "Technical report due"
+   },
+   "sources": [
+    "Releases of Jul 6, Sep 1, Sep 22 and Oct 14, 2026",
+    "10-Q for the quarter ended Jul 31, 2026",
+    "idaho-copper.com",
+    "COPR consolidated deep dive, Oct 14, 2026"
+   ]
+  }
+ ],
+ "timeline": [
+  {
+   "id": "t1",
+   "group": "Listing",
+   "name": "NYSE American listing (COPR, COPR WS)",
+   "start": "2026-07-02",
+   "status": "active",
+   "note": "Jul 1, 2026 release",
+   "order": 0
+  },
+  {
+   "id": "t2",
+   "group": "Financing",
+   "name": "Underwritten offering, ~US$18.0M at $4.85",
+   "start": "2026-07-02",
+   "end": "2026-07-06",
+   "status": "done",
+   "note": "Closing release, Jul 6, 2026",
+   "order": 1
+  },
+  {
+   "id": "t3",
+   "group": "Financing",
+   "name": "ThinkEquity right of first refusal (about 18 months)",
+   "start": "2026-07-06",
+   "end": "2027-01-06",
+   "status": "active",
+   "note": "Deep dive; 24-month wording also appears",
+   "order": 2
+  },
+  {
+   "id": "t4",
+   "group": "Permit",
+   "name": "USFS exploration approval (challenged in court)",
+   "start": "2026-09-22",
+   "status": "active",
+   "note": "Sep 22, 2026 release; court records",
+   "order": 3
+  },
+  {
+   "id": "t5",
+   "group": "Study",
+   "name": "Updated PEA",
+   "start": "2026-06-23",
+   "end": "2026-10-14",
+   "status": "done",
+   "note": "Release, Oct 14, 2026",
+   "order": 4
+  },
+  {
+   "id": "t6",
+   "group": "Study",
+   "name": "Technical report (NI 43-101, 45 days)",
+   "start": "2026-10-14",
+   "end": "2026-11-28",
+   "status": "pending",
+   "note": "Due date per the 45-day limit",
+   "order": 5
+  },
+  {
+   "id": "t7",
+   "group": "Field",
+   "name": "Exploration drilling and pilot-scale sorting",
+   "start": "2026-10-15",
+   "end": "2027-12-31",
+   "status": "target",
+   "note": "Company targets, 2026–2027",
+   "order": 6
+  },
+  {
+   "id": "t8",
+   "group": "Study",
+   "name": "Prefeasibility Study",
+   "start": "2027-01-01",
+   "end": "2028-12-31",
+   "status": "target",
+   "note": "Most work in 2027, completion targeted for 2028",
+   "order": 7
+  }
+ ],
+ "catalogue": [],
+ "samples": [],
+ "partners": [],
+ "sites": [],
+ "risks": [
+  {
+   "id": "r1",
+   "risk": "Funding",
+   "level": "high",
+   "found": "US$12.1M cash at Jul 31, 2026, no revenue, and at least US$20M more needed over 12 months (10-Q).",
+   "response": "Put cash, the net loss and the stated funding need together whenever money comes up.",
+   "order": 0
+  },
+  {
+   "id": "r2",
+   "risk": "Construction capital",
+   "level": "high",
+   "found": "Initial capital of US$1.17B plus US$658M in Year 5, against a company worth about $50M (deep dive).",
+   "response": "Explain the financing path; never imply financing is done.",
+   "order": 1
+  },
+  {
+   "id": "r3",
+   "risk": "Permit litigation",
+   "level": "medium",
+   "found": "The USFS exploration approval is being challenged in federal court.",
+   "response": "Never 'permitted mine'; mention the court challenge when permits are the topic.",
+   "order": 2
+  },
+  {
+   "id": "r4",
+   "risk": "By-product dependence",
+   "level": "medium",
+   "found": "Economics lean on molybdenum and by-product credits (deep dive).",
+   "response": "Explain the credits. Never 'free copper'.",
+   "order": 3
+  },
+  {
+   "id": "r5",
+   "risk": "Unproven sorting at scale",
+   "level": "medium",
+   "found": "Commercial-scale sorting is not yet proven; resource data dates to 2012 drilling (deep dive).",
+   "response": "One test interval, not a project average; pilot-scale proof is still to come.",
+   "order": 4
+  },
+  {
+   "id": "r6",
+   "risk": "Disclosure and cap table",
+   "level": "medium",
+   "found": "Cap-table reconciliation questions and ineffective disclosure controls (deep dive).",
+   "response": "Publish one reconciled share, warrant and option table.",
+   "order": 5
+  },
+  {
+   "id": "r7",
+   "risk": "Symbol collision",
+   "level": "low",
+   "found": "Coppernico Metals uses COPR in Canada; StockTwits lists COPR as OTC.",
+   "response": "Write 'NYSE American: COPR' and request vendor corrections.",
+   "order": 6
+  }
+ ]
+}

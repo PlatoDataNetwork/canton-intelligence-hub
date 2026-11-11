@@ -1,28 +1,25 @@
 import { createFileRoute } from "@tanstack/react-router";
 
+import { Dashboard } from "@/dash/Dashboard";
+import type { Data } from "@/dash/types";
+import config from "@/dashboard.config";
+import content from "@/dashboard.content";
+import snapshot from "@/dashboard.data.json";
+
 export const Route = createFileRoute("/")({
+  // The dashboard reads today's date, the viewer's saved colour and view from the browser.
+  ssr: false,
   head: () => ({
     meta: [
-      { title: "Canton Intelligence" },
-      { name: "description", content: "Canton Intelligence — Ecosystem Command Center." },
-      { property: "og:title", content: "Canton Intelligence" },
-      { property: "og:description", content: "Canton Intelligence — Ecosystem Command Center." },
+      { title: config.title },
+      { name: "description", content: config.description },
+      { property: "og:title", content: config.title },
+      { property: "og:description", content: config.description },
       { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
-  component: Index,
+  component: () => (
+    <Dashboard config={config} content={content} snapshot={snapshot as unknown as Data} />
+  ),
 });
-
-function Index() {
-  return (
-    <>
-      <style>{`html,body{margin:0;padding:0;overflow:hidden;background:#0b0b0c;}`}</style>
-      <iframe
-        src="/canton/index.html"
-        title="Canton Intelligence"
-        style={{ position: "fixed", inset: 0, width: "100vw", height: "100vh", border: "none", margin: 0, display: "block", background: "#0b0b0c" }}
-      />
-    </>
-  );
-}
