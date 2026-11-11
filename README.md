@@ -1,82 +1,39 @@
-# FG Communities Holdings (Nasdaq: FGC) — campaign and market-intelligence dashboard
+# Canton Intelligence Hub
 
-- **Live:** not deployed yet (Vercel project to be created)
-- **GitHub:** https://github.com/PlatoDataNetwork/fgc-infiniti
-- **Lovable:** project "FGC", connected to this repo
-- **Company:** FG Communities Holdings Inc., Nasdaq **FGC** (common) and **FGCPP** (8.00% Series A
-  preferred). SEC filer **CIK 0001591890**, commission file 001-36366, Nevada, Charlotte NC.
+Project name: "Canton Infiniti" (Canton Intelligence — Ecosystem Command Center).
 
-Built from **PlatoDataNetwork/dashboard-template v1.11.1 (`ee52305`)**.
+I am attaching a finished, self-contained static web app as four files. Do NOT redesign it, rewrite it, or convert it to React components. Host it byte-for-byte:
 
----
+1. Copy the attached files, unchanged, to:
+   - public/canton/index.html   (attached index.html)
+   - public/canton/app.js       (attached app.js)
+   - public/canton/data/registry.json  (attached registry.json)
+   - public/canton/data/github.json    (attached github.json)
+   The app loads "app.js?v=3", "data/registry.json" and "data/github.json" with relative paths, so that folder layout must be exact. Do not minify, reformat, truncate or summarise the JSON files — they are about 2 MB and 3 MB and must be copied whole.
 
-## Read this first: which company this is
+2. Make the site's index route render only a full-viewport iframe (100vw x 100vh, no border, no margin, no scrollbars on the outer page) whose src is "/canton/index.html". Set the document title to "Canton Intelligence". Dark background #0b0b0c on the outer page so there is no white flash.
 
-This dashboard is **not** about FG Group Holdings, and **not** about FG Nexus. Both names are retired.
+3. No backend, no database, no auth, no extra pages, no extra dependencies. Do not publish the project.
 
-One SEC filer, CIK 0001591890, has carried five names: 1347 Property Insurance Holdings → FG Financial
-Group → Fundamental Global → FG Nexus → **FG Communities Holdings** (since 2026-09-25). Tickers became
-**FGC** and **FGCPP** at market open on 2026-09-28.
+When done, confirm the four files exist at those paths with their byte sizes.
 
-**FG Group Holdings** (CIK 0000946454, formerly Ballantyne Strong, NYSE American: FGH) is a *different*
-filer. It merged into a subsidiary of FG Financial Group on 2024-02-29 and filed **Form 15-12G on
-2024-03-14**. It has no ticker and no exchange on EDGAR today. Its website, fg.group, is still live and
-still describes it in the present tense — its own structured data says it was last modified
-**2024-02-02**, 27 days before the merger that ended it. That gap is one of the things this dashboard
-measures.
+This project was built with [Lovable](https://lovable.dev).
 
-**The five holdings fg.group lists are not assets of current common shareholders.** In August 2025 a
-significant portion of legacy assets was transferred to a **CVR Trust** for stockholders of record as
-of 2025-08-08, as a pro rata right to net proceeds on future disposition, *if any*.
+## Build with Lovable
 
-**The Ethereum treasury is gone.** The board authorised exiting the digital-asset business in June 2026
-and the company sold all of it before 2026-06-30. It is reported as discontinued operations.
+Continue developing this project in the [Lovable editor](https://lovable.dev/projects/0010867a-6723-40dc-979c-6835a3042bf7).
 
----
-
-## What is in it
-
-Four views, all data-gated:
-
-- **Campaign** — a 12-week investor-communications programme from 2026-10-26, anchored on the Q3
-  results, the annual meeting of 2026-11-30 and the preferred dividend of 2026-12-15.
-- **Calendar** — filings, the meeting, the dividend and campaign items.
-- **Intelligence** — FGC daily bars with FGCPP alongside, event study across four corporate eras,
-  capital structure, peers (ELS, SUI, UMH, LEGH, CVCO), risk register, corporate timeline.
-- **Website** — fg.group, fgcommunities.com and ir.fgcommunities.com, described rather than reproduced.
-
-The Reporting view is gated off: there is no reading or report yet.
-
-## Sourcing
-
-Every figure carries the filing, release, feed or audit it came from. **`docs/research.md` lists every
-source with its retrieval date**, including the figures deliberately *not* stated (total institutional
-ownership, float, follower counts, FG Communities' financials, any single NAV-per-share number) and
-why.
-
-Judgement is tagged, not blended: risk rows, pillars and strategy phases carry `basis: "sourced"` or
-`basis: "editorial"`. Everything from the analyst report of 2026-10-24 — which rates the company
-**NOT RATED** and calls itself preliminary — is `editorial`.
+- **Ship faster**: describe what you want to build and Lovable handles the code.
+- **Stay in sync**: every change made in Lovable is committed straight to this repository.
+- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
 
 ## Development
 
-```bash
-bun install
+Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+
+```sh
+git clone <this-repository-url>
+cd <repository-name>
+npm i
 npm run dev
-npx tsc --noEmit
-npm test
-bun run build
 ```
-
-Update from the template with `node scripts/template-sync.mjs`.
-
-## Data and Lovable Cloud
-
-The page renders from the bundled snapshot in `src/dashboard.data.json`, then Lovable Cloud replaces it
-once a fetch returns, so the two must agree. The seed is in `supabase/seed/` (regenerate with
-`node scripts/cloud-seed-sql.mjs` whenever the snapshot changes — `seed-sql.test.ts` fails if the
-committed seed differs by a byte).
-
-## Screenshots
-
-`docs/screenshots/` — campaign-dark, campaign-white, intelligence-dark, intelligence-phone.

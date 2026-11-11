@@ -15,7 +15,6 @@ const buttonVariants = cva(
           "border border-input bg-background shadow-sm hover:bg-accent hover:text-accent-foreground",
         secondary: "bg-secondary text-secondary-foreground shadow-sm hover:bg-secondary/80",
         ghost: "hover:bg-accent hover:text-accent-foreground",
-        "dashboard-tab": "",
         link: "text-primary underline-offset-4 hover:underline",
       },
       size: {
@@ -23,7 +22,6 @@ const buttonVariants = cva(
         sm: "h-8 rounded-md px-3 text-xs",
         lg: "h-10 rounded-md px-8",
         icon: "h-9 w-9",
-        "icon-sm": "h-8 w-8",
       },
     },
     defaultVariants: {
