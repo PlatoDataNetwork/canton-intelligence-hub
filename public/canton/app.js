@@ -100,8 +100,8 @@ function projGh(id) {
 
 /* ---------- navigation ---------- */
 const ROUTES = [
-  ['Canton Universe', [['universe', '3D Universe']]],
   ['Overview', [['', 'Overview'], ['registry', 'Project registry'], ['github', 'GitHub intelligence']]],
+  ['Canton Universe', [['universe', '3D Universe']]],
   ['Research signals', [['feed', 'Canton Signal Feed'], ['research', 'Research'], ['graph', 'Intelligence graph'], ['adoption', 'Institutional adoption'], ['divergence', 'Divergence monitor'], ['community', 'Community']]],
   ['Provenance', [['coverage', 'Sources & coverage'], ['whitepaper', 'Canton Deep Dive'], ['method', 'Methodology']]],
 ];
