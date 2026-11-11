@@ -18,7 +18,7 @@
 - [x] Brand the social thumbnail as Infiniti Signals with the orange orb and Canton Network messaging.
 - [x] Audit all 383 unique registry company website URLs for reachability and Interactive Live View embedding restrictions.
 - [x] Verify allowed and restricted sites in the actual dashboard and provide the complete URL-by-URL audit report.
-- [ ] Add a Canton Signal Feed under Research Signals, modelled on the Infiniti feed.
-- [ ] Restrict live stories to Canton Network and registry companies, with rotating website scans and source provenance.
-- [ ] Add working search, filters, story detail, project actions, refresh, and persistent feed results.
-- [ ] Test relevance rules and verify the feed end to end on desktop and mobile.
+- [x] Add a Canton Signal Feed under Research Signals, modelled on the Infiniti feed.
+- [x] Restrict live stories to Canton Network and registry companies, with rotating website scans and source provenance.
+- [x] Add working search, filters, story detail, project actions, refresh, and persistent feed results.
+- [x] Test relevance rules and verify the feed end to end on desktop and mobile.
