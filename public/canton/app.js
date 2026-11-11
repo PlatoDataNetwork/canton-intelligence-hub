@@ -166,14 +166,17 @@ function registry(q) {
   view.innerHTML = `<div class="eyebrow">Master ecosystem database</div><h1>Project registry</h1>
   <p class="lede">One canonical record per project, merged from the official directory and the independent Canton Wiki. Records merge only on identical names, or same website domain plus a name prefix; everything else stays separate and is linked in the graph.</p>
   <div class="tools reg-tools">
-    <input type="search" id="q" placeholder="Search name, description, legal entity…" value="${esc(state.regQ)}">
-    <div class="vswitch" role="group" aria-label="Layout"><button type="button" data-v="list" aria-label="List view" title="List view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></button><button type="button" data-v="grid" aria-label="Grid view" title="Grid view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></button></div>
-    <select id="fsrc">${opt('', 'All sources', state.regSrc)}${Object.entries(VERIF).map(([k, v]) => opt(k, v[0], state.regSrc)).join('')}</select>
-    <select id="frole">${opt('', 'All roles', state.regRole)}${roles.map(r => opt(r, r, state.regRole)).join('')}</select>
-    <select id="futil">${opt('', 'All utilities', state.regUtil)}${utils.map(r => opt(r, r, state.regUtil)).join('')}</select>
-    <select id="fstage">${opt('', 'Any adoption stage', state.regStage)}${R.stages.map(s => opt(s, STAGE_LABEL[s], state.regStage)).join('')}</select>
-    <select id="fsort">${[['name', 'Sort: name'], ['complete', 'Sort: record completeness'], ['stage', 'Sort: adoption stage'], ['gh', 'Sort: momentum'], ['rel', 'Sort: relationships']].map(([v, l]) => opt(v, l, state.regSort)).join('')}</select>
-    
+    <div class="reg-search">
+      <input type="search" id="q" placeholder="Search name, description, legal entity…" value="${esc(state.regQ)}">
+      <div class="vswitch" role="group" aria-label="Layout"><button type="button" data-v="list" aria-label="List view" title="List view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></button><button type="button" data-v="grid" aria-label="Grid view" title="Grid view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></button></div>
+    </div>
+    <div class="reg-filters">
+      <select id="fsrc" aria-label="Filter by source">${opt('', 'All sources', state.regSrc)}${Object.entries(VERIF).map(([k, v]) => opt(k, v[0], state.regSrc)).join('')}</select>
+      <select id="frole" aria-label="Filter by role">${opt('', 'All roles', state.regRole)}${roles.map(r => opt(r, r, state.regRole)).join('')}</select>
+      <select id="futil" aria-label="Filter by utility">${opt('', 'All utilities', state.regUtil)}${utils.map(r => opt(r, r, state.regUtil)).join('')}</select>
+      <select id="fstage" aria-label="Filter by adoption stage">${opt('', 'Any adoption stage', state.regStage)}${R.stages.map(s => opt(s, STAGE_LABEL[s], state.regStage)).join('')}</select>
+      <select id="fsort" aria-label="Sort projects">${[['name', 'Sort: name'], ['complete', 'Sort: record completeness'], ['stage', 'Sort: adoption stage'], ['gh', 'Sort: momentum'], ['rel', 'Sort: relationships']].map(([v, l]) => opt(v, l, state.regSort)).join('')}</select>
+    </div>
   </div><div id="regTable"></div>`;
   if (!state.regView) state.regView = localStorage.getItem('ci-regview') || 'grid';
   const draw = () => {
