@@ -184,7 +184,9 @@ body{top:0!important}.skiptranslate iframe,#goog-gt-tt,.goog-te-banner-frame{dis
 @keyframes paGlow{0%,100%{box-shadow:0 0 10px -5px color-mix(in oklab,var(--lime) 50%,transparent)}50%{box-shadow:0 0 18px -2px color-mix(in oklab,var(--lime) 85%,transparent)}}
 @keyframes paOrb{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.28);opacity:1}}
 html[data-theme=light] .pc-analyse{background:linear-gradient(135deg,var(--lime),color-mix(in oklab,var(--lime) 72%,#fff));color:#0b0b0c;border-color:color-mix(in oklab,var(--lime) 70%,#0b0b0c)}
-html[data-theme=light] .pa-orb{background:radial-gradient(circle at 32% 30%,#fff,var(--lime) 55%,#8ea300)}
+html[data-theme=light] .pa-orb{background:radial-gradient(circle at 32% 30%,#fff,#f4ff9e 42%,#7d8f00 100%);box-shadow:0 0 0 1px rgba(11,11,12,.22),0 0 8px color-mix(in oklab,var(--lime) 75%,transparent)}
+@keyframes paGlowL{0%,100%{box-shadow:0 0 8px -4px color-mix(in oklab,var(--lime) 75%,transparent)}50%{box-shadow:0 0 16px -2px color-mix(in oklab,var(--lime) 95%,transparent)}}
+html[data-theme=light] .pc-analyse{animation-name:paGlowL}
 @keyframes pcIn{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
 #regTable{transition:opacity .18s,transform .18s}
 #regTable.vs-out{opacity:0;transform:translateY(8px) scale(.99)}
