@@ -30,6 +30,12 @@
       if (parsed && parsed.runs) s = { runs: parsed.runs, order: Array.isArray(parsed.order) ? parsed.order : Object.keys(parsed.runs) };
     } catch { /* corrupt or unavailable storage: start clean */ }
     s.order = s.order.filter((r) => s.runs[r]);
+    Object.values(s.runs).forEach((run) => Object.values(run.results || {}).forEach((slot) => {
+      if (slot.status === "running") {
+        slot.status = "error";
+        slot.error = "The stream was interrupted. Your partial research is saved; choose Regenerate to run it again.";
+      }
+    }));
     return (mem[pid] = s);
   }
 
@@ -47,8 +53,11 @@
   const rid = () => Math.random().toString(36).slice(2, 7) + Date.now().toString(36).slice(-4);
 
   function slotOf(run, tabKey) {
-    run.results[tabKey] ||= { sources: [], answer: "", status: "idle", error: "" };
-    return run.results[tabKey];
+    const slot = run.results[tabKey] ||= { sources: [], answer: "", status: "idle", error: "", phase: "searching" };
+    slot.sources ||= [];
+    slot.answer ||= "";
+    slot.error ||= "";
+    return slot;
   }
 
   function newRun(pid, question, tabKey) {
