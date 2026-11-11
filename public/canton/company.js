@@ -23,7 +23,7 @@
     'houdini-swap': { id: 'houdini-swap', note: 'LOCK — Houdini Swap' },
     'monerium': { id: 'monerium-eur-money-2', note: 'EURe — Monerium EUR emoney' },
   };
-  const TABS = [['brief', 'Intelligence'], ['engineering', 'Engineering'], ['market', 'Market'], ['web', 'Web presence'], ['evidence', 'Evidence & sources'], ['analyst', 'Analyst']];
+  const TABS = [['brief', 'Intelligence'], ['github', 'GitHub'], ['market', 'Market'], ['web', 'Web'], ['social', 'Social'], ['evidence', 'Evidence & sources'], ['analyst', 'Analyst']];
   const cache = { web: new Map(), market: new Map(), chart: new Map() };
   const selectedAssets = {};
   let assetCatalog;
@@ -132,7 +132,7 @@
     const repos = [...an].sort((a, b) => b.analysis.windows[per].commits - a.analysis.windows[per].commits);
     const responsive = an.filter(r => r.activity?.prs_opened_90d != null).sort((a, b) => b.activity.prs_opened_90d - a.activity.prs_opened_90d).slice(0, 10);
     const devChange = g.prev90 ? (g.c90 - g.prev90) / g.prev90 * 100 : null;
-    return `<div class="tools" style="justify-content:space-between"><div><div class="section-label">Engineering intelligence</div><h2 style="font-size:20px;margin:0">Public code, cadence and collaboration</h2></div>${h.seg(per, h.PERIODS, 'companyPeriod')}</div>
+    return `<div class="tools" style="justify-content:space-between"><div><div class="section-label">GitHub intelligence</div><h2 style="font-size:20px;margin:0">Public code, cadence and collaboration</h2>${ghOrgs()}</div>${h.seg(per, h.PERIODS, 'companyPeriod')}</div>
       <section class="card"><div class="kpis engineering-kpis"><div class="kpi"><b>${h.num(commits)}</b><span>Human commits · ${per}</span><small>${per === '90d' && devChange != null ? `${pct(devChange)} vs prior quarter` : 'merge commits and identified bots excluded'}</small></div><div class="kpi"><b>${active}</b><span>Active repositories</span><small>of ${an.length} analysed · ${g.repos.length - an.length} metadata only</small></div><div class="kpi"><b>${h.num(contributors)}</b><span>Repo-contributor pairs</span><small>authors can contribute to multiple repos</small></div><div class="kpi"><b>${h.num(stars)}</b><span>GitHub stars</span><small>${h.num(forks)} forks across attributed repos</small></div><div class="kpi"><b>${g.score != null ? g.score.toFixed(1) : '—'}</b><span>Momentum</span><small>commit-weighted public activity</small></div></div>
       ${an.length ? `<div class="chart-heading"><h3>Human commits · ${per === 'all' ? '36 months' : per}</h3><span class="src">Hover any bar for exact values</span></div>${h.columns(an.length ? h.series(an, per) : [])}` : ''}</section>
       ${!an.length ? '<div class="banner"><b>Metadata only.</b> Repository histories were not analysed in this snapshot; unavailable values are not treated as zero.</div>' : ''}
@@ -295,18 +295,63 @@
     lines.push('', '---', 'Generated from sourced public records. Missing data is not zero. Adoption labels classify published claims and are not independent verification.');
     const blob = new Blob([lines.join('\n')], { type: 'text/markdown;charset=utf-8' }), a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `${p.id}-canton-research.md`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   }
+  function ghOrgs() {
+    const { p, g, h } = C, set = new Map();
+    p.links.filter(l => l.type === 'github' || l.type === 'gitlab').forEach(l => set.set(l.url, l.url));
+    g.repos.forEach(r => { const o = String(r.full_name || '').split('/')[0]; if (o) set.set('https://github.com/' + o, 'https://github.com/' + o); });
+    return set.size ? `<div class="src" style="margin-top:6px">Accounts: ${[...set.keys()].slice(0, 6).map(u => h.ext(u, u.replace(/^https?:\/\/(www\.)?/, ''))).join(' · ')}</div>` : '';
+  }
+  const SOCIAL = {
+    x: ['X / Twitter', 'Social network', 'Announcements, product updates and public conversation'],
+    linkedin: ['LinkedIn', 'Social network', 'Corporate identity, hiring and partnership posts'],
+    youtube: ['YouTube', 'Content', 'Talks, demos and video explainers'],
+    medium: ['Medium', 'Content', 'Long-form blog posts and research'],
+    discord: ['Discord', 'Community', 'Developer and user community chat'],
+    telegram: ['Telegram', 'Community', 'Community channel and announcements'],
+    docs: ['Documentation', 'Content', 'Technical documentation and developer guides'],
+    github: ['GitHub', 'Developer', 'Open-source code — see the GitHub tab for analytics'],
+  };
+  const socialCache = new Map();
+  function handleOf(l) { try { const u = new URL(l.url), parts = u.pathname.split('/').filter(Boolean); if (l.type === 'x') return '@' + (parts[0] || ''); if (l.type === 'linkedin') return parts.slice(-1)[0] || u.host; return u.host.replace(/^www\./, '') + (parts.length ? '/' + parts.join('/') : ''); } catch { return l.url; } }
+  function drawSocial() {
+    const { p, h, R } = C, links = p.links.filter(l => SOCIAL[l.type]);
+    const groups = {}; links.forEach(l => (groups[SOCIAL[l.type][1]] ||= []).push(l));
+    const mentions = (p.news || []).filter(n => /x\.com|twitter|linkedin|medium|youtube/i.test(n.url || ''));
+    const forum = R.community?.forum;
+    const kpis = `<section class="card"><div class="kpis"><div class="kpi"><b>${links.length}</b><span>Public channels</span><small>published by source profiles</small></div><div class="kpi"><b>${links.filter(l => ['x', 'linkedin', 'youtube', 'medium'].includes(l.type)).length}</b><span>Social networks</span><small>X, LinkedIn, video & blogs</small></div><div class="kpi"><b>${links.filter(l => ['discord', 'telegram'].includes(l.type)).length}</b><span>Community chats</span><small>Discord & Telegram</small></div><div class="kpi"><b>${(p.news || []).length}</b><span>Indexed announcements</span><small>${mentions.length} from social platforms</small></div></div></section>`;
+    if (!links.length) return kpis + `<section class="card">${errorState('No public social channels are published', 'Neither source profile lists social accounts for this company. No accounts are guessed from the name.', '')}</section>`;
+    const order = ['Social network', 'Community', 'Content', 'Developer'];
+    return kpis + order.filter(k => groups[k]).map(k => `<section class="card"><div class="section-heading"><div><div class="section-label">${k === 'Social network' ? 'Social networks' : k}</div><h2>${k === 'Social network' ? 'Social profiles' : k === 'Community' ? 'Community channels' : k === 'Content' ? 'Content & docs' : 'Developer presence'}</h2></div><span class="pill">${groups[k].length}</span></div><div class="grid g2">${groups[k].map(l => { const s = h.LINK_STATUS[l.status] || ['Unchecked', 'gray', '']; const i = p.links.indexOf(l); return `<div class="card" style="margin:0" data-social="${i}"><div class="section-label">${SOCIAL[l.type][0]}</div><h3 style="margin:4px 0">${h.ext(l.url, h.esc(handleOf(l)))}</h3><p class="sub" data-social-meta>${SOCIAL[l.type][2]}</p><div class="src">Source: ${h.ext(l.source_url || l.url, l.source || 'profile')} · <span data-tip="${h.esc(s[2])}">${h.dot(s[1])} ${s[0]}</span></div><div style="margin-top:10px"><a class="action-btn" href="${h.esc(l.url)}" target="_blank" rel="noopener">Open ${SOCIAL[l.type][0]} ↗</a></div></div>`; }).join('')}</div></section>`).join('')
+      + (mentions.length ? `<section class="card"><div class="section-label">Social posts</div><h2>Recent posts indexed</h2>${mentions.slice(0, 10).map(n => `<div style="margin:10px 0"><b>${h.ext(n.url, h.esc(n.title || n.url))}</b><div class="src">${h.esc(n.date || '')}</div></div>`).join('')}</section>` : '')
+      + (forum && p.roles?.length ? `<section class="card"><div class="section-label">Ecosystem community</div><h2>Canton Network forum activity</h2><p class="sub">${h.esc(p.name)} participates in the Canton Network; shared ecosystem forum statistics.</p><div class="kpis"><div class="kpi"><b>${h.num(forum.stats.active_users_30_days)}</b><span>Active users · 30d</span></div><div class="kpi"><b>${h.num(forum.stats.posts_30_days)}</b><span>Posts · 30d</span></div><div class="kpi"><b>${h.num(forum.stats.users_count)}</b><span>Members</span></div></div><p class="src">${h.ext(forum.url, 'forum.canton.network')}</p></section>` : '')
+      + `<div class="banner"><b>Public data only.</b> Follower counts and post feeds are not available without platform sign-in; profile titles and descriptions are read live from each public page where the platform allows it.</div>`;
+  }
+  async function loadSocial(version) {
+    const { p } = C;
+    for (const el of document.querySelectorAll('[data-social]')) {
+      const l = p.links[+el.dataset.social]; if (!l || l.type === 'github') continue;
+      try {
+        let d = socialCache.get(l.url);
+        if (!d) { d = (await fetchJson(`https://api.microlink.io/?url=${encodeURIComponent(l.url)}`, 20000))?.data || {}; socialCache.set(l.url, d); }
+        if (version !== renderVersion || !el.isConnected) return;
+        const m = el.querySelector('[data-social-meta]'), t = d.title && !/log ?in|sign ?in|^x$/i.test(d.title) ? d.title : null;
+        if (m && (t || d.description)) m.innerHTML = `${d.logo?.url || d.image?.url ? `<img src="${esc(d.logo?.url || d.image?.url)}" alt="" style="width:28px;height:28px;border-radius:6px;object-fit:cover;vertical-align:middle;margin-right:8px">` : ''}${t ? `<b>${esc(t)}</b><br>` : ''}${esc((d.description || '').slice(0, 220))}`;
+      } catch {}
+    }
+  }
   function drawBody() {
     const mount = document.getElementById('companyContent'); if (!mount) return;
     const tab = C.state.companyTab;
     if (tab === 'analyst') { if (window.CIResearch) window.CIResearch.render(C); else mount.innerHTML = '<div class="empty-research"><h3>Analyst workspace unavailable</h3><p>The research module did not load.</p></div>'; return; }
-    mount.innerHTML = tab === 'engineering' ? drawEngineering() : tab === 'market' ? drawMarket() : tab === 'web' ? drawWeb() : tab === 'evidence' ? drawEvidence() : drawBrief();
+    mount.innerHTML = tab === 'github' ? drawEngineering() : tab === 'social' ? drawSocial() : tab === 'market' ? drawMarket() : tab === 'web' ? drawWeb() : tab === 'evidence' ? drawEvidence() : drawBrief();
     document.querySelectorAll('.company-tabs button').forEach(b => { b.classList.toggle('on', b.dataset.tab === tab); b.setAttribute('aria-selected', b.dataset.tab === tab); });
-    if (tab === 'engineering') { const s = document.getElementById('companyPeriod'); if (s) s.onclick = e => { const b = e.target.closest('button'); if (!b) return; C.state.companyPeriod = b.dataset.v; drawBody(); }; }
+    if (tab === 'social') loadSocial(renderVersion);
+    if (tab === 'github') { const s = document.getElementById('companyPeriod'); if (s) s.onclick = e => { const b = e.target.closest('button'); if (!b) return; C.state.companyPeriod = b.dataset.v; drawBody(); }; }
     if (tab === 'market') { bindAssetSearch(); const asset = selectedAssets[C.id] || MARKET_ASSETS[C.id], m = document.getElementById('marketMount'); if (asset && m) loadMarket(asset, m, renderVersion); }
     if (tab === 'brief' || tab === 'web') { const website = C.p.links.find(l => l.type === 'website'), m = document.getElementById('webMount'); if (website && m) loadWebsite(m, website.url, tab === 'brief', renderVersion); }
   }
   function render(context) {
-    C = context; C.state.companyTab = TABS.some(t => t[0] === C.state.companyTab) ? C.state.companyTab : 'brief'; C.state.companyPeriod ||= '90d'; C.state.marketDays ||= '30';
+    C = context; if (C.state.companyTab === 'engineering') C.state.companyTab = 'github'; C.state.companyTab = TABS.some(t => t[0] === C.state.companyTab) ? C.state.companyTab : 'brief'; C.state.companyPeriod ||= '90d'; C.state.marketDays ||= '30';
     const version = ++renderVersion;
     C.view.innerHTML = (C.state.companyTab === 'analyst' ? companyTabs() : projectHeader()) + '<div id="companyContent" class="company-content"></div>';
     document.querySelectorAll('.company-tabs button').forEach(b => b.onclick = () => { C.state.companyTab = b.dataset.tab; const h = location.hash.split('?')[0] + '?tab=' + b.dataset.tab; if (location.hash !== h && /^#\/project\//.test(location.hash)) { window.__ciKeepScroll = true; location.hash = h; } else render(context); });
