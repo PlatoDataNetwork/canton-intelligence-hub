@@ -164,14 +164,16 @@ function registry(q) {
   const opt = (v, l, cur) => `<option value="${esc(v)}"${v === cur ? ' selected' : ''}>${esc(l)}</option>`;
   view.innerHTML = `<div class="eyebrow">Master ecosystem database</div><h1>Project registry</h1>
   <p class="lede">One canonical record per project, merged from the official directory and the independent Canton Wiki. Records merge only on identical names, or same website domain plus a name prefix; everything else stays separate and is linked in the graph.</p>
-  <div class="tools">
+  <div class="tools reg-tools">
     <input type="search" id="q" placeholder="Search name, description, legal entity…" value="${esc(state.regQ)}">
     <select id="fsrc">${opt('', 'All sources', state.regSrc)}${Object.entries(VERIF).map(([k, v]) => opt(k, v[0], state.regSrc)).join('')}</select>
     <select id="frole">${opt('', 'All roles', state.regRole)}${roles.map(r => opt(r, r, state.regRole)).join('')}</select>
     <select id="futil">${opt('', 'All utilities', state.regUtil)}${utils.map(r => opt(r, r, state.regUtil)).join('')}</select>
     <select id="fstage">${opt('', 'Any adoption stage', state.regStage)}${R.stages.map(s => opt(s, STAGE_LABEL[s], state.regStage)).join('')}</select>
     <select id="fsort">${[['name', 'Sort: name'], ['complete', 'Sort: record completeness'], ['stage', 'Sort: adoption stage'], ['gh', 'Sort: momentum'], ['rel', 'Sort: relationships']].map(([v, l]) => opt(v, l, state.regSort)).join('')}</select>
-  </div><div class="card" style="padding:6px 8px"><div class="scroll" id="regTable"></div></div>`;
+    <div class="vswitch" role="group" aria-label="Layout"><button type="button" data-v="list" aria-label="List view" title="List view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></button><button type="button" data-v="grid" aria-label="Grid view" title="Grid view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></button></div>
+  </div><div id="regTable"></div>`;
+  if (!state.regView) state.regView = localStorage.getItem('ci-regview') || 'grid';
   const draw = () => {
     const ql = state.regQ.toLowerCase();
     let rows = R.projects.filter(p => (!state.regSrc || p.verification === state.regSrc) && (!state.regRole || p.roles.includes(state.regRole)) &&
@@ -181,17 +183,41 @@ function registry(q) {
     const sorts = { name: (a, b) => a.name.localeCompare(b.name), complete: (a, b) => b.completeness - a.completeness, stage: (a, b) => b.adoption.stage_index - a.adoption.stage_index || b.adoption.news_mentions - a.adoption.news_mentions,
       gh: (a, b) => (gh[b.id].score ?? -1) - (gh[a.id].score ?? -1), rel: (a, b) => b.relationship_count - a.relationship_count };
     rows.sort(sorts[state.regSort]);
-    $('#regTable').innerHTML = `<table><tr><th>Project <span style="text-transform:none;letter-spacing:0">· ${num(rows.length)} of ${num(R.projects.length)}</span></th><th>Roles & utilities</th><th>Listed by</th><th>Adoption evidence</th><th class="n">Public code</th><th class="n">Record</th></tr>
+    const box = $('#regTable'), lv = state.regView === 'list';
+    box.className = lv ? 'card reg-list' : 'reg-grid';
+    document.querySelectorAll('.vswitch button').forEach(b => b.classList.toggle('on', b.dataset.v === state.regView));
+    const moreBtn = rows.length > state.regN ? `<div class="reg-more"><button class="more" id="more">Show ${Math.min(60, rows.length - state.regN)} more</button></div>` : '';
+    if (!lv) {
+      box.innerHTML = `<div class="reg-count">${num(rows.length)} of ${num(R.projects.length)} projects</div><div class="pgrid">${rows.slice(0, state.regN).map((p, i) => { const g = gh[p.id], v = VERIF[p.verification];
+        const tags = [...p.roles.filter(r => !r.startsWith('Apps (')), ...p.utilities].slice(0, 3);
+        return `<a class="pcard" href="#/project/${p.id}" style="--i:${Math.min(i, 24)}">
+        <div class="pc-top">${logo(p)}<div class="pc-id"><b>${esc(p.name)}</b><span>${dot(v[1])} ${v[0]}</span></div></div>
+        <p class="pc-desc">${esc(p.tagline?.text || p.descriptions[0]?.text || 'No description in the source directories.')}</p>
+        <div class="pc-tags">${tags.map(t => pill(esc(t))).join(' ') || (p.categories[0] ? pill(esc(p.categories[0])) : '<span class="na">none tagged</span>')}</div>
+        <div class="pc-more">
+          <div><span>Adoption</span><b>${STAGE_LABEL[p.adoption.stage]}${p.adoption.news_mentions ? ` · ${p.adoption.news_mentions} news` : ''}</b></div>
+          <div><span>Public code</span><b>${g.repos.length ? `${g.score != null ? g.score.toFixed(1) : '—'} · ${g.repos.length} repos` : 'none linked'}</b></div>
+          <div><span>Record</span><b>${p.completeness}% complete</b></div>
+          <div><span>Relationships</span><b>${num(p.relationship_count)}</b></div>
+        </div></a>`; }).join('')}</div>${moreBtn}`;
+      const m = $('#more'); if (m) m.onclick = () => { state.regN += 60; draw(); };
+      return;
+    }
+    box.innerHTML = `<div class="scroll"><table><tr><th>Project <span style="text-transform:none;letter-spacing:0">· ${num(rows.length)} of ${num(R.projects.length)}</span></th><th>Roles & utilities</th><th>Listed by</th><th>Adoption evidence</th><th class="n">Public code</th><th class="n">Record</th></tr>
     ${rows.slice(0, state.regN).map(p => { const g = gh[p.id], v = VERIF[p.verification]; return `<tr class="row" onclick="location.hash='#/project/${p.id}'">
       <td><div class="namecell">${logo(p)}<div><b style="font-weight:600">${esc(p.name)}</b><small>${esc(p.tagline?.text || p.descriptions[0]?.text || '')}</small></div></div></td>
       <td>${[...p.roles.filter(r => !r.startsWith('Apps (')), ...p.utilities].slice(0, 3).map(t => pill(esc(t))).join(' ') || (p.categories[0] ? pill(esc(p.categories[0]), '', 'Category per canton.wiki') : '<span class="na">none tagged</span>')}</td>
       <td>${dot(v[1])} ${v[0]}</td>
       <td>${STAGE_LABEL[p.adoption.stage]}${p.adoption.news_mentions ? ` <span class="src">· ${p.adoption.news_mentions} news</span>` : ''}</td>
       <td class="n">${g.repos.length ? `${g.score != null ? g.score.toFixed(1) : '—'} <span class="src">· ${g.repos.length} repos</span>` : '<span class="na" data-tip="No code repository is linked from either directory profile. This is common for institutions and is not a negative signal.">none linked</span>'}</td>
-      <td class="n" data-tip="${p.completeness}% of ${R.schema_fields.length} tracked schema fields have a sourced value">${p.completeness}%</td></tr>`; }).join('')}</table>
-    ${rows.length > state.regN ? `<div style="padding:0 10px 12px"><button class="more" id="more">Show ${Math.min(60, rows.length - state.regN)} more</button></div>` : ''}`;
+      <td class="n" data-tip="${p.completeness}% of ${R.schema_fields.length} tracked schema fields have a sourced value">${p.completeness}%</td></tr>`; }).join('')}</table></div>${moreBtn}`;
     const m = $('#more'); if (m) m.onclick = () => { state.regN += 60; draw(); };
   };
+  document.querySelectorAll('.vswitch button').forEach(b => b.onclick = () => {
+    if (state.regView === b.dataset.v) return; state.regView = b.dataset.v; localStorage.setItem('ci-regview', b.dataset.v);
+    const box = $('#regTable'); box.classList.add('vs-out');
+    setTimeout(() => { draw(); box.classList.remove('vs-out'); box.classList.add('vs-in'); setTimeout(() => box.classList.remove('vs-in'), 450); }, 180);
+  });
   $('#q').oninput = e => { state.regQ = e.target.value; state.regN = 60; draw(); };
   [['fsrc', 'regSrc'], ['frole', 'regRole'], ['futil', 'regUtil'], ['fstage', 'regStage'], ['fsort', 'regSort']].forEach(([id, k]) => $('#' + id).onchange = e => { state[k] = e.target.value; state.regN = 60; draw(); });
   draw();
