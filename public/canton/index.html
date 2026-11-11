@@ -453,7 +453,8 @@ html[data-theme=light] .pc-analyse:hover{background:#e6ff6a;box-shadow:0 3px 18p
 @media (max-width:900px){
 .shell,.shell.collapsed{grid-template-columns:1fr}
 nav.side,.shell.collapsed nav.side{position:fixed;z-index:60;top:0;left:0;bottom:0;width:min(84vw,300px);height:100%;padding:18px 14px calc(24px + env(safe-area-inset-bottom));border-right:1px solid var(--line);border-bottom:0;background:var(--bg);overflow-y:auto;overscroll-behavior:contain;transform:translateX(-102%);transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s;visibility:hidden}
-.shell.m-open nav.side{transform:none;visibility:visible;box-shadow:0 0 0 100vmax rgba(0,0,0,.55)}
+.shell.m-open nav.side{transform:none;visibility:visible;box-shadow:12px 0 40px rgba(0,0,0,.4)}
+.shell.m-open::after{content:"";position:fixed;inset:0;z-index:55;background:rgba(0,0,0,.55);backdrop-filter:blur(2px)}
 nav.side a{padding-top:11px!important;padding-bottom:11px!important}
 .side-close{display:grid!important}
 body.m-lock{overflow:hidden}
