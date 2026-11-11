@@ -26,6 +26,6 @@
 - [x] Republish readable articles with canonical source backlinks and clear attribution.
 - [x] Add a visible DMCA and content-rights disclaimer.
 - [x] Verify article loading, fallback states, attribution, and mobile reading end to end.
-- [ ] Obtain the White Paper on Canton source (blocked: the Claude artifact requires sign-in; waiting for an upload, pasted content, or public no-sign-in link).
+- [x] Obtain and review the White Paper on Canton source files.
 - [ ] Add the white paper to the Provenance navigation and render its full content.
 - [ ] Verify navigation, source attribution, document interactions, and mobile reading.
