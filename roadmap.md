@@ -9,3 +9,6 @@
 - [x] Stream analyst answers incrementally without rebuilding the run view.
 - [x] Match the wide answer/right sources layout and functional reference footer actions.
 - [x] Verify streaming, feedback, sources, follow-ups, export, and mobile layout end to end.
+- [ ] Remove the past-research panel from the bottom of run pages.
+- [ ] Keep the ask-anything composer visible while research is streaming.
+- [ ] Prevent research completion from reloading or redirecting away from the active run.
