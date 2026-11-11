@@ -10,13 +10,7 @@ const num = n => n == null ? '—' : Number(n).toLocaleString('en-US');
 const na = why => `<span class="na" data-tip="${esc(why || 'Not published by any crawled source')}">unavailable</span>`;
 const host = u => { try { return new URL(u).host.replace(/^www\./, ''); } catch { return u; } };
 const ext = (u, t) => `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(t || host(u))}</a>`;
-let R, G, P = {}, repoBy = {}, state = { period: '90d', regN: 60, regQ: '', regSrc: '', regRole: '', regUtil: '', regStage: '', regSort: 'name', ghSort: 'score', ghScope: 'canton', ghF: { q: '', owner: '', lang: '', lic: '', flag: '', sort: 'stars', page: 1 } };
-/* Consolidated GitHub snapshot: the full repository inventory plus the git-history
-   analysis, merged by scripts/github-consolidate.py. Fetched once, on first use. */
-let A = null, Aload = null;
-const loadAll = () => Aload ||= fetch('data/github-all.json', { cache: 'no-store' })
-  .then(r => { if (!r.ok) throw new Error('data/github-all.json → HTTP ' + r.status); return r.json(); })
-  .then(j => { A = j; return j; });
+let R, G, P = {}, repoBy = {}, state = { period: '90d', regN: 60, regQ: '', regSrc: '', regRole: '', regUtil: '', regStage: '', regSort: 'name', ghSort: 'score', ghScope: 'canton' };
 
 const STAGE_LABEL = { listed: 'Listed', announced: 'Announced', pilot: 'Pilot claimed', production: 'Production claimed', measurable: 'Measurable volume claimed', recurring: 'Recurring volume claimed' };
 const VERIF = { listed_by_both: ['Official + independent', 'good'], official_only: ['Official directory', 'blue'], independent_only: ['Independent directory only', 'warn'] };
@@ -61,11 +55,11 @@ function columns(points, { h = 150, unit = 'commits' } = {}) {
   const ticks = [0, .5, 1].map(f => Math.round(m * f));
   const every = Math.ceil(points.length / 12);
   return `<svg viewBox="0 0 ${W} ${h + 22}" width="100%" role="img" aria-label="${esc(unit)} over time">
-    ${ticks.map(t => { const y = h - (t / m) * (h - 8); return `<line x1="${pad}" x2="${W}" y1="${y}" y2="${y}" stroke="#232327"/><text x="${pad - 5}" y="${y + 3}" fill="#c9c9d0" font-size="11" text-anchor="end">${t >= 1000 ? (t / 1000).toFixed(1) + 'k' : t}</text>`; }).join('')}
+    ${ticks.map(t => { const y = h - (t / m) * (h - 8); return `<line x1="${pad}" x2="${W}" y1="${y}" y2="${y}" stroke="#232327"/><text x="${pad - 5}" y="${y + 3}" fill="#7d7d86" font-size="10" text-anchor="end">${t >= 1000 ? (t / 1000).toFixed(1) + 'k' : t}</text>`; }).join('')}
     ${points.map((p, i) => { const bh = (p.v / m) * (h - 8), x = pad + i * bw; return `<g data-tip="<b>${esc(p.label)}</b><br><span>${num(p.v)} ${esc(unit)}${p.extra ? ' · ' + esc(p.extra) : ''}</span>">
       <rect x="${x}" y="0" width="${bw}" height="${h}" fill="transparent"/>
       <rect x="${x + Math.min(2, bw * .15)}" y="${h - bh}" width="${Math.max(1, bw - 2 * Math.min(2, bw * .15))}" height="${bh}" rx="${Math.min(3, bw / 3)}" fill="#e6ff6a"/>
-      ${i % every === 0 ? `<text x="${x + bw / 2}" y="${h + 15}" fill="#c9c9d0" font-size="11" text-anchor="middle">${esc(p.tick ?? p.label)}</text>` : ''}</g>`; }).join('')}
+      ${i % every === 0 ? `<text x="${x + bw / 2}" y="${h + 15}" fill="#7d7d86" font-size="10" text-anchor="middle">${esc(p.tick ?? p.label)}</text>` : ''}</g>`; }).join('')}
   </svg>`;
 }
 function heat(daily) {
@@ -343,175 +337,56 @@ function project(id, q) {
 window.CIAnalyse = (id) => { location.hash = `#/project/${encodeURIComponent(id)}?tab=analyst&new=1`; };
 
 function github() {
-  if (!A) {
-    view.innerHTML = `<div class="eyebrow">Developer intelligence</div><h1>GitHub intelligence</h1>
-      <p class="lede">Consolidating every repository this project has collected&hellip;</p>`;
-    loadAll().then(() => github()).catch(e => { view.innerHTML = `<h1>GitHub data not loaded</h1><p class="lede">${esc(e.message)}. Refresh to try again.</p>`; });
-    return;
-  }
-  const T = A.totals, CO = A.coverage, AC = A.activity, N = A.repos.length, f = state.ghF;
-  const pass = r => {
-    if (f.q && !r[0].toLowerCase().includes(f.q)) return false;
-    if (f.owner && r[1] !== f.owner) return false;
-    if (f.lang && (r[2] || '') !== f.lang) return false;
-    if (f.lic && (r[6] || '') !== f.lic) return false;
-    if (f.flag === 'canton' && !r[15]) return false;
-    if (f.flag === 'active' && !(r[13] > 0)) return false;
-    if (f.flag === 'archived' && !r[7]) return false;
-    if (f.flag === 'fork' && !r[8]) return false;
-    if (f.flag === 'deep' && !r[12]) return false;
-    if (f.flag === 'live' && (r[7] || r[8])) return false;
-    return true;
-  };
-  const SORTS = {
-    stars: (a, b) => b[3] - a[3], forks: (a, b) => b[4] - a[4], issues: (a, b) => b[5] - a[5],
-    commits: (a, b) => (b[13] ?? -1) - (a[13] ?? -1), momentum: (a, b) => (b[14] ?? -1) - (a[14] ?? -1),
-    pushed: (a, b) => (b[10] || '').localeCompare(a[10] || ''), created: (a, b) => (b[9] || '').localeCompare(a[9] || ''),
-    size: (a, b) => b[11] - a[11], name: (a, b) => a[0].localeCompare(b[0]),
-  };
-  const SORT_LABEL = { stars: 'Stars', forks: 'Forks', issues: 'Open issues', commits: 'Commits 90d', momentum: 'Momentum', pushed: 'Last push', created: 'Created', size: 'Repository size', name: 'Name' };
-  const compute = () => {
-    const filtered = A.repos.filter(pass);
-    const sorted = filtered.slice().sort(SORTS[f.sort] || SORTS.stars);
-    const pages = Math.max(1, Math.ceil(sorted.length / 100));
-    f.page = Math.min(Math.max(1, f.page || 1), pages);
-    return { filtered, sorted, pages, slice: sorted.slice((f.page - 1) * 100, f.page * 100) };
-  };
-  let cur = compute();
-  const top = A.owners[0], skew = top && top.repos / N > .2;
-  const cov = (k, label, why) => {
-    const v = CO[k] ?? T[k] ?? 0, pct = Math.round(100 * v / N);
-    return `<div class="gh-cov"><div class="l">${esc(label)}</div><div class="t" data-tip="<b>${esc(label)}</b><br><span>${num(v)} of ${num(N)} repositories${why ? '<br>' + esc(why) : ''}</span>"><i style="width:${pct}%"></i></div><div class="v">${num(v)}</div></div>`;
-  };
-  const split = `<div class="gh-split" data-tip="<b>Activity split</b><br><span>${num(AC.active_90d || 0)} committed in 90 days · ${num(AC.quiet || 0)} pushed since 2025 with no commit · ${num(AC.stale || 0)} untouched since 2024</span>">
-    <i style="flex:${AC.active_90d || 0};background:var(--blue)"></i><i style="flex:${AC.quiet || 0};background:var(--warn)"></i><i style="flex:${AC.stale || 0};background:var(--line2)"></i></div>`;
-  const opt = (v, l, cur2) => `<option value="${esc(v)}"${v === cur2 ? ' selected' : ''}>${esc(l)}</option>`;
-  const ownerOpts = A.owners.map(o => opt(o.login, `${o.login} (${num(o.repos)})`, f.owner)).join('');
-  const langOpts = A.langs.slice(0, 30).map(([l, n]) => opt(l, `${l} (${num(n)})`, f.lang)).join('');
-  const licOpts = A.licenses.slice(0, 16).map(([l, n]) => opt(l, `${l} (${num(n)})`, f.lic)).join('');
-  const flagOpts = [['', 'Any repository'], ['live', 'Not archived, not a fork'], ['active', 'Committed in 90 days'],
-    ['canton', 'Names Canton, Daml or Splice'], ['deep', 'Has collected history'], ['archived', 'Archived'], ['fork', 'Fork']].map(([v, l]) => opt(v, l, f.flag)).join('');
-  const sortOpts = Object.keys(SORTS).map(k => opt(k, SORT_LABEL[k], f.sort)).join('');
-
+  const scopeRepos = G.repos.filter(inScope), an = analysed(scopeRepos), per = state.period;
+  const tot = an.reduce((a, r) => a + r.analysis.windows[per].commits, 0), act = an.filter(r => r.analysis.windows[per].commits > 0);
+  const sortF = { score: (a, b) => (b.momentum.score ?? -1) - (a.momentum.score ?? -1), commits: (a, b) => (b.analysis?.windows[per].commits ?? -1) - (a.analysis?.windows[per].commits ?? -1), stars: (a, b) => (b.stars || 0) - (a.stars || 0), recent: (a, b) => (b.analysis?.last_human_commit || '').localeCompare(a.analysis?.last_human_commit || '') };
+  const byProj = {}; an.forEach(r => (r.projects.length ? r.projects : ['~' + r.org]).forEach(k => { (byProj[k] ||= []).push(r); }));
+  const board = Object.entries(byProj).map(([k, rs]) => ({ k, name: k[0] === '~' ? k.slice(1) + ' (organisation)' : P[k]?.name || k, href: k[0] === '~' ? null : '#/project/' + k, v: rs.reduce((a, r) => a + r.analysis.windows[per].commits, 0), note: rs.length + ' repositories' })).filter(x => x.v > 0).sort((a, b) => b.v - a.v).slice(0, 15);
+  const langs = {}; an.forEach(r => Object.entries(r.analysis.tree?.languages_by_file_count || {}).forEach(([l, n]) => langs[l] = (langs[l] || 0) + n));
+  const tags = an.flatMap(r => r.analysis.tags.recent.map(t => ({ ...t, repo: r.full_name }))).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 14);
+  const dormant = an.filter(r => (r.state === 'dormant' || r.state === 'slowing') && r.analysis.commits_total - r.analysis.commits_bot >= 20).sort((a, b) => b.idle_days - a.idle_days).slice(0, 12);
+  const alerts = an.filter(r => !r.archived).map(r => { const c = r.analysis.windows['90d'].commits, p = r.analysis.commits_prev_90d; return { r, c, p, d: p ? (c - p) / p : null }; })
+    .filter(x => (x.p >= 15 && x.d <= -0.6) || (x.c >= 30 && (x.p === 0 || x.d >= 1))).sort((a, b) => Math.abs(b.c - b.p) - Math.abs(a.c - a.p)).slice(0, 12);
+  const daily = Array(371).fill(0); an.forEach(r => r.analysis.daily_371.forEach((v, i) => daily[i] += v));
+  const shared = {}; const idx = {};
+  an.forEach(r => r.analysis.contributors.filter(c => c.commits_365d > 0).forEach(c => (idx[c.id] ||= []).push(r.full_name)));
+  Object.values(idx).forEach(rs => { for (let i = 0; i < rs.length; i++) for (let j = i + 1; j < rs.length; j++) { const k = [rs[i], rs[j]].sort().join(' ↔ '); shared[k] = (shared[k] || 0) + 1; } });
+  const pairs = Object.entries(shared).sort((a, b) => b[1] - a[1]).slice(0, 12);
+  const pend = Object.entries(G.orgs).filter(([, o]) => o.status !== 'ok');
+  const prAn = an.filter(r => r.activity && r.activity.prs_opened_90d != null).sort((a, b) => b.activity.prs_opened_90d - a.activity.prs_opened_90d).slice(0, 20);
   view.innerHTML = `<div class="eyebrow">Developer intelligence</div><h1>GitHub intelligence</h1>
-  <p class="lede">Every repository this project has collected, from every account its registry companies publish under, consolidated onto one page: the full inventory, the git history analysed from it, and the account and project roll-ups computed from both.</p>
-
-  <div class="card gh-hero">
-    <div><div class="gh-big">${num(N)}</div><span>repositories consolidated</span>
-      <p class="src" style="margin-top:10px">From ${num(A.owners.length)} GitHub accounts mapped to ${num(A.projects.filter(p => p.owners.length).length)} registry projects.
-      Snapshot ${esc(A.generated)} · inventory synced ${esc((A.sync.last_sync || '').replace('T', ' ').slice(0, 16))} UTC.</p></div>
-    <div><div class="kpis">
-      <div class="kpi"><b>${num(T.stars)}</b><span>Stars</span></div>
-      <div class="kpi"><b>${num(T.forks)}</b><span>Forks</span></div>
-      <div class="kpi"><b>${num(T.open_issues)}</b><span>Open issues &amp; PRs</span></div>
-      <div class="kpi"><b>${num(T.active_90d)}</b><span>Committed in 90 days</span><small>${(100 * (T.active_90d || 0) / N).toFixed(1)}% of the inventory</small></div>
-      <div class="kpi"><b>${num(T.archived)}</b><span>Archived</span></div>
-      <div class="kpi"><b>${num(T.forks_flag)}</b><span>Forked repositories</span></div>
-      <div class="kpi"><b>${num(T.canton_repos)}</b><span>Name Canton, Daml or Splice</span><small>${num(T.canton_active_90d || 0)} of those committed in 90 days</small></div>
-      <div class="kpi"><b>${num(T.with_deep)}</b><span>Have collected history</span></div></div>
-      ${split}</div>
-  </div>
-
-  ${skew ? `<div class="banner"><b>${esc(top.login)} is ${(100 * top.repos / N).toFixed(0)}% of this inventory.</b> ${esc(top.login)} publishes ${num(top.repos)} public repositories as one account, so the whole-estate totals below are dominated by it. Narrow to ${esc(top.login)} alone, or to the ${num(T.canton_repos)} repositories that name Canton, Daml or Splice, using the filters on the repository table.</div>` : ''}
-
-  <div class="card"><h2>Data coverage</h2><p class="sub">How much of the inventory each collection pass reached. A repository missing from a row was never fetched for that field — it is not a zero.</p>
-    ${cov('languages', 'Languages', 'File bytes per language at the default branch')}
-    ${cov('weekly', 'Weekly commits', '52 weeks of commit counts per repository')}
-    ${cov('contributors', 'Contributors', 'Top contributors by commit count')}
-    ${cov('pulls_total', 'Pull requests', 'Total pull requests opened against the default branch')}
-    ${cov('releases', 'Releases', 'Published release records')}
-    ${cov('codefreq', 'Code churn', 'Lines added and removed per week')}
-    ${cov('analysed', 'Git-history analysis', 'Commit history read directly from the repository, with momentum scoring')}
-    <p class="src" style="margin-top:12px">${A.sync.complete ? 'Collection pass complete.' : `Collection is resumable and unfinished: ${num((A.sync.pending || {}).languages || 0)} repositories still need language data and ${num((A.sync.pending || {}).deep || 0)} still need history.`}</p></div>
-
+  <p class="lede">Commit, contributor and release metrics computed from each repository's public git history; stars and descriptions from the GitHub API. A repository belongs to a project only when that project's directory profile links to it or its organisation.</p>
+  <div class="tools">${seg(per, PERIODS, 'per')}${seg(state.ghScope, [['canton', 'Canton-referencing + seed orgs'], ['all', 'All tracked repositories']], 'scope')}</div>
+  <div class="card"><div class="kpis">
+    <div class="kpi"><b>${num(tot)}</b><span>Human commits · ${per}</span></div><div class="kpi"><b>${num(act.length)}</b><span>Active repositories</span><small>of ${num(an.length)} analysed</small></div>
+    <div class="kpi"><b>${num(scopeRepos.length)}</b><span>Repositories in view</span><small>${num(scopeRepos.length - an.length)} metadata only</small></div>
+    <div class="kpi"><b>${num(an.reduce((a, r) => a + r.analysis.tags.last_365d, 0))}</b><span>Tags in 12 months</span></div>
+    <div class="kpi"><b>${num(an.filter(r => r.momentum.score != null).length)}</b><span>Repositories scored</span><small>method ${esc(G.method)}</small></div></div>
+    <h3 style="margin-top:18px">Human commits · ${per === 'all' ? '36-month chart window' : per}</h3>${columns(series(an, per))}
+    <h3 style="margin-top:14px">Daily commit heatmap · 53 weeks</h3>${heat(daily)}</div>
   <div class="grid g2">
-    <div class="card"><h2>Languages</h2><p class="sub">Repositories by primary language, across the whole inventory.</p>
-      ${bars(A.langs.slice(0, 14).map(([label, v]) => ({ label, v })), { unit: 'repositories' })}</div>
-    <div class="card"><h2>Licences</h2><p class="sub">Repositories by detected licence. A blank licence is not a licence.</p>
-      ${bars(A.licenses.slice(0, 12).map(([label, v]) => ({ label, v })), { unit: 'repositories' })}</div>
+    <div class="card"><h2>Developer activity leaderboard</h2><p class="sub">Human commits by attributed project · ${per}. Seed organisations with no directory profile are shown as organisations.</p>${board.length ? bars(board.map(b => ({ label: b.name, v: b.v, href: b.href, note: b.note })), { unit: 'commits' }) : '<p class="src">No commits in this window.</p>'}</div>
+    <div class="card"><h2>Language distribution</h2><p class="sub">Source files at HEAD by extension, summed over analysed repositories. File counts, not bytes.</p>${bars(Object.entries(langs).sort((a, b) => b[1] - a[1]).slice(0, 12).map(([label, v]) => ({ label, v })), { unit: 'files' })}</div>
   </div>
-
+  <div class="card"><h2>Repositories</h2><div class="tools" style="margin-top:8px">${seg(state.ghSort, [['score', 'Momentum'], ['commits', 'Commits'], ['recent', 'Most recent'], ['stars', 'Stars']], 'ghs')}</div>
+    <div id="ghTable"></div></div>
   <div class="grid g2">
-    <div class="card"><h2>Created by year</h2><p class="sub">When each repository in the inventory was opened on GitHub.</p>
-      ${columns(A.created_year.map(([label, v]) => ({ label, v, tick: label })), { unit: 'repositories', h: 120 })}</div>
-    <div class="card"><h2>Last push by month</h2><p class="sub">Repositories grouped by the month of their most recent push.</p>
-      ${columns(A.pushed_month.map(([label, v]) => ({ label, v, tick: label.slice(2) })), { unit: 'repositories', h: 120 })}</div>
+    <div class="card"><h2>Momentum alerts</h2><p class="sub">90 days vs the prior 90: down ≥60% from at least 15 commits, or up ≥100% to at least 30.</p>
+      ${alerts.length ? `<table><tr><th>Repository</th><th class="n">Prior 90d</th><th class="n">Last 90d</th><th class="n">Change</th></tr>${alerts.map(x => `<tr class="row" onclick="location.hash='#/repo/${esc(x.r.full_name)}'"><td>${esc(x.r.full_name)}</td><td class="n">${num(x.p)}</td><td class="n">${num(x.c)}</td><td class="n">${x.d == null ? 'new' : (x.d > 0 ? '▲ +' : '▼ ') + Math.round(100 * x.d) + '%'}</td></tr>`).join('')}</table>` : '<p class="src">No repository crosses either threshold.</p>'}</div>
+    <div class="card"><h2>Dormant & slowing</h2><p class="sub">No human commit in 90+ days (slowing) or 365+ (dormant); at least 20 lifetime commits. Archived repositories excluded.</p>
+      ${dormant.length ? `<table><tr><th>Repository</th><th>State</th><th class="n">Idle days</th><th>Last human commit</th></tr>${dormant.map(r => `<tr class="row" onclick="location.hash='#/repo/${esc(r.full_name)}'"><td>${esc(r.full_name)}</td><td>${dot(r.state === 'dormant' ? 'bad' : 'warn')} ${r.state}</td><td class="n">${num(r.idle_days)}</td><td class="mono">${esc(r.analysis.last_human_commit)}</td></tr>`).join('')}</table>` : '<p class="src">None.</p>'}</div>
   </div>
-
   <div class="grid g2">
-    <div class="card"><h2>Star spread</h2><p class="sub">Repositories by star count. Most of an ecosystem is unstarred; the tail is where new work appears.</p>
-      ${bars(A.stars_buckets.map(([label, v]) => ({ label: label + ' ★', v })), { unit: 'repositories' })}</div>
-    <div class="card"><h2>Topics</h2><p class="sub">Most used GitHub topics across the inventory.</p>
-      ${bars(A.topics.slice(0, 12).map(([label, v]) => ({ label, v })), { unit: 'repositories' })}</div>
+    <div class="card"><h2>Release timeline</h2><p class="sub">Most recent git tags across analysed repositories.</p><table>${tags.map(t => `<tr><td class="mono" style="width:100px">${esc(t.date)}</td><td>${esc(t.repo)}</td><td class="mono">${esc(t.name)}</td></tr>`).join('') || '<tr><td class="src">No tags.</td></tr>'}</table></div>
+    <div class="card"><h2>Contributor collaboration</h2><p class="sub">Repository pairs sharing contributors active in the last year (matched on commit e-mail, stored only as a hash; top 40 contributors per repository).</p><table><tr><th>Pair</th><th class="n">Shared</th></tr>${pairs.map(([k, v]) => `<tr><td>${esc(k)}</td><td class="n">${v}</td></tr>`).join('') || '<tr><td class="src">No shared contributors found.</td></tr>'}</table></div>
   </div>
-
-  <div class="card"><h2>Accounts</h2><p class="sub">Every GitHub account in the consolidated set that publishes at least one repository, ordered by repositories published. The projects column lists the registry entries whose profile links to the account; click a row to filter the table below to it.</p>
-    <div class="scroll"><table><tr><th>Account</th><th class="n">Repositories</th><th class="n">Stars</th><th class="n">Committed 90d</th><th class="n">Archived</th><th class="n">Canton-named</th><th>Registry projects</th></tr>
-    ${A.owners.filter(o => o.repos).map(o => `<tr class="row" data-owner="${esc(o.login)}"><td>${ext(o.url, o.login)} <span class="src">${esc(o.type)}</span></td>
-      <td class="n">${num(o.repos)}</td><td class="n">${num(o.stars)}</td><td class="n">${num(o.active_90d)}</td><td class="n">${num(o.archived)}</td><td class="n">${o.canton_repos ? num(o.canton_repos) : '—'}</td>
-      <td>${(o.projects || []).slice(0, 4).map(id => `<a href="#/project/${esc(id)}">${esc((A.projects.find(p => p.id === id) || {}).name || id)}</a>`).join(', ') || '<span class="src">none linked</span>'}${(o.projects || []).length > 4 ? `<span class="src"> +${o.projects.length - 4}</span>` : ''}</td></tr>`).join('')}</table></div>
-    ${A.owners.filter(o => !o.repos).length ? `<p class="src" style="margin-top:10px"><b>${num(A.owners.filter(o => !o.repos).length)} accounts publish nothing.</b> ${A.owners.filter(o => !o.repos).map(o => ext(o.url, o.login)).join(', ')} — linked to a registry profile, but the account returned no public repositories.</p>` : ''}</div>
-
-  <div class="card"><h2>Repositories</h2>
-    <div class="tools gh-filters">
-      <input type="search" id="ghq" placeholder="Filter by repository name" value="${esc(f.q)}">
-      <select id="ghowner"><option value="">All accounts</option>${ownerOpts}</select>
-      <select id="ghlang"><option value="">Any language</option>${langOpts}</select>
-      <select id="ghlic"><option value="">Any licence</option>${licOpts}</select>
-      <select id="ghflag">${flagOpts}</select>
-      <select id="ghsortsel">${sortOpts}</select>
-      <button class="more" id="ghcsv" type="button">Export as CSV</button>
-    </div>
-    <p class="src" id="ghCount" style="margin:-4px 0 10px"></p>
-    <div id="ghTable"></div>
-    <div class="gh-pager"><button class="more" id="ghPrev" type="button">Previous</button>
-      <span class="src" id="ghPage"></span>
-      <button class="more" id="ghNext" type="button">Next</button></div></div>
-
-  <div class="card"><h2>Registry projects by repository count</h2><p class="sub">Registry entries with a confirmed GitHub account, ordered by repositories published under it.</p>
-    <div class="scroll"><table><tr><th>Project</th><th>GitHub accounts</th><th class="n">Repositories</th></tr>
-    ${A.projects.filter(p => p.owners.length && p.repos).sort((a, b) => b.repos - a.repos).slice(0, 40).map(p => `<tr class="row" onclick="location.hash='#/project/${esc(p.id)}'"><td><b style="font-weight:500">${esc(p.name)}</b></td><td>${p.owners.map(o => ext('https://github.com/' + o, o)).join(', ')}</td><td class="n">${num(p.repos)}</td></tr>`).join('')}
-    </table></div></div>`;
-
-  const drawT = () => {
-    $('#ghTable').innerHTML = `<div class="scroll"><table>
-      <tr><th>Repository</th><th>Language</th><th class="n">Stars</th><th class="n">Forks</th><th class="n">Open issues</th><th class="n">Commits 90d</th><th class="n">Momentum</th><th>Last push</th><th>History</th></tr>
-      ${cur.slice.map(r => `<tr class="row" onclick="location.hash='#/repo/${esc(r[0])}'">
-        <td><b style="font-weight:500">${esc(r[0])}</b>${r[15] ? ' ' + pill('Canton', 'blue', 'Name, description or topics mention Canton, Daml or Splice') : ''}${r[7] ? ' ' + pill('archived') : ''}${r[8] ? ' ' + pill('fork') : ''}</td>
-        <td>${esc(r[2] || '')}</td><td class="n">${num(r[3])}</td><td class="n">${num(r[4])}</td><td class="n">${num(r[5])}</td>
-        <td class="n">${r[13] != null ? num(r[13]) : '<span class="na" data-tip="Commit history was never fetched for this repository">not collected</span>'}</td>
-        <td class="n">${r[14] != null ? `<span class="score">${Number(r[14]).toFixed(1)}</span>` : '<span class="na">not scored</span>'}</td>
-        <td class="mono">${esc(r[10] || '—')}</td>
-        <td>${r[12] ? dot('good') + ' collected' : dot('') + ' <span class="src">metadata only</span>'}</td></tr>`).join('') || '<tr><td class="src" colspan="9">No repository matches these filters.</td></tr>'}</table></div>`;
-    $('#ghCount').innerHTML = `${num(cur.filtered.length)} of ${num(N)} repositories match · sorted by ${esc(SORT_LABEL[f.sort] || 'stars')}`;
-    $('#ghPage').textContent = `Page ${f.page} of ${num(cur.pages)}`;
-    $('#ghPrev').disabled = f.page <= 1;
-    $('#ghNext').disabled = f.page >= cur.pages;
-    $('#ghcsv').textContent = `Export ${num(cur.filtered.length)} as CSV`;
-  };
+  <div class="card"><h2>Pull requests & issues · 90 days</h2><p class="sub">From the GitHub search API. Collected for the most active repositories only while the API is unauthenticated; the rest read “not collected”.</p>
+    ${prAn.length ? `<div class="scroll"><table><tr><th>Repository</th><th class="n">PRs opened</th><th class="n">PRs merged</th><th class="n">Median merge time</th><th class="n">Issues opened</th><th class="n">Issues closed</th><th class="n">Open issues</th></tr>${prAn.map(r => { const a = r.activity; return `<tr class="row" onclick="location.hash='#/repo/${esc(r.full_name)}'"><td>${esc(r.full_name)}</td><td class="n">${num(a.prs_opened_90d)}</td><td class="n">${num(a.prs_merged_90d)}</td><td class="n">${a.pr_merge_hours_median != null ? (a.pr_merge_hours_median < 48 ? a.pr_merge_hours_median + ' h' : (a.pr_merge_hours_median / 24).toFixed(1) + ' d') : '—'}</td><td class="n">${num(a.issues_opened_90d)}</td><td class="n">${num(a.issues_closed_90d)}</td><td class="n">${num(a.issues_open_now)}</td></tr>`; }).join('')}</table></div>` : `<p>${na('GitHub search API quota not yet spent on this pass')} — not collected yet.</p>`}</div>
+  ${pend.length ? `<div class="banner"><b>${pend.length} linked organisation${pend.length === 1 ? '' : 's'} not listed.</b> ${pend.map(([o, v]) => `${esc(o)} (${esc(v.status.replace(/_/g, ' '))})`).join(', ')}.</div>` : ''}`;
+  const drawT = () => { const rows = scopeRepos.slice().sort((a, b) => (!!b.analysis - !!a.analysis) || sortF[state.ghSort](a, b)); $('#ghTable').innerHTML = repoTable(rows.slice(0, 60), per) + (rows.length > 60 ? `<p class="src">Showing 60 of ${rows.length}.</p>` : ''); };
   drawT();
-
-  const apply = () => { f.page = 1; cur = compute(); drawT(); };
-  $('#ghq').oninput = e => { f.q = e.target.value.trim().toLowerCase(); apply(); };
-  $('#ghowner').onchange = e => { f.owner = e.target.value; apply(); };
-  $('#ghlang').onchange = e => { f.lang = e.target.value; apply(); };
-  $('#ghlic').onchange = e => { f.lic = e.target.value; apply(); };
-  $('#ghflag').onchange = e => { f.flag = e.target.value; apply(); };
-  $('#ghsortsel').onchange = e => { f.sort = e.target.value; apply(); };
-  $('#ghPrev').onclick = () => { if (f.page > 1) { f.page--; cur = compute(); drawT(); } };
-  $('#ghNext').onclick = () => { if (f.page < cur.pages) { f.page++; cur = compute(); drawT(); } };
-  document.querySelectorAll('[data-owner]').forEach(tr => tr.onclick = e => {
-    if (e.target.closest('a')) return;
-    f.owner = tr.dataset.owner; f.page = 1; cur = compute(); drawT();
-    const s = $('#ghowner'); if (s) s.value = f.owner;
-    $('#ghq').scrollIntoView({ behavior: 'smooth', block: 'center' });
-  });
-  $('#ghcsv').onclick = () => {
-    const head = A.columns.join(',');
-    const body = cur.filtered.slice(0, 20000).map(r => r.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')).join('\n');
-    const url = URL.createObjectURL(new Blob([head + '\n' + body], { type: 'text/csv' }));
-    const a = document.createElement('a'); a.href = url; a.download = 'canton-github-repositories.csv'; a.click(); URL.revokeObjectURL(url);
-  };
+  const bind = (id, k, full) => $('#' + id).onclick = e => { const b = e.target.closest('button'); if (!b) return; state[k] = b.dataset.v; full ? github() : (document.querySelectorAll('#' + id + ' button').forEach(x => x.classList.toggle('on', x === b)), drawT()); };
+  bind('per', 'period', true); bind('scope', 'ghScope', true); bind('ghs', 'ghSort', false);
 }
 
 function repo(full) {
