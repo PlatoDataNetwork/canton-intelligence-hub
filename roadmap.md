@@ -16,3 +16,5 @@
 - [x] Set the dashboard secondary color to the Infiniti orange (#FF6A00).
 - [x] Keep the left sidebar dark when the dashboard uses light mode.
 - [x] Brand the social thumbnail as Infiniti Signals with the orange orb and Canton Network messaging.
+- [ ] Audit every registry company website for reachability and Interactive Live View embedding restrictions.
+- [ ] Verify representative allowed and restricted sites in the actual dashboard and report unresolved third-party blocks.
