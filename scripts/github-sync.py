@@ -38,6 +38,8 @@ def get(path):
                 if time.time() + wait > DEADLINE: raise Stop()
                 print(f"rate limited, sleeping {wait}s", flush=True); time.sleep(wait); continue
             if e.code in (502, 503, 504): time.sleep(5); continue
+            if e.code in (401, 403) and not e.headers.get("x-github-request-id"):
+                print("gateway refused the GitHub connection:", e.read()[:200], flush=True); raise Stop()
             return e.code, None, e.headers
         except (urllib.error.URLError, TimeoutError):
             time.sleep(5)
