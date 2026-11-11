@@ -1,0 +1,134 @@
+<p class="rs-byline"><em>By Infiniti Research · Published November 11, 2026</em></p>
+<p>Canton and R3 Corda fit different global banking needs. Canton is the stronger fit for synchronized settlement across independent applications, while Corda suits workflows kept inside a consortium a bank already belongs to. Canton may suit banks prioritizing shared liquidity. Corda may suit banks extending existing consortium workflows. Both vendors&#39; claims come from their own materials.</p>
+<h2>Canton or Corda: which fits a global bank&#39;s mandate?</h2>
+<p>Canton fits banks that want assets and data to move between independent applications on one shared network. Corda fits banks that want a controlled deployment inside a consortium they already trust. The criteria below explain why.</p>
+<p>Canton says it <a href="https://www.canton.network">combines public-blockchain decentralization with the privacy and controls financial markets require</a>, moving assets and data across applications with real-time synchronization. Corda&#39;s 5.1 documentation describes <a href="https://docs.r3.com/en/platform/corda/5.1/key-concepts.html">a distributed application platform</a> where application state crosses trust boundaries without a central point of control.</p>
+<p>We rank on three criteria: privacy granularity, interoperability across applications, and evidence of banking adoption. Canton goes first because it leads on the first two and shows live bank activity on the third. Corda wins where a bank wants a consortium-scoped deployment and long-standing documentation.</p>
+<h2>How do Canton and Corda each handle privacy and data sharing?</h2>
+<p>Corda&#39;s privacy model is permissioned by design. Identity validation happens when a participant is onboarded to a business network (a permissioned group of members that sets its own rules). R3&#39;s documentation says each network sets its own attestation rules and that only the parties involved can see the details of a given state. Information is shared only with those who need to know.</p>
+<p><strong>Privacy granularity</strong>: the smallest unit of data a platform can hide from parties that are not involved in it.</p>
+<p>Canton&#39;s own comparison page puts its privacy at <a href="https://www.canton.network/vs-competitors">sub-transaction level, against transaction level for Corda</a>. Take a repo where a cash leg and a securities leg settle together. A bank with sub-transaction privacy can let each counterparty see only its own leg. Under transaction-level privacy, every party to the transaction sees the whole thing. Treat that as Canton&#39;s reading of its own protocol. The <a href="https://www.canton.network/protocol">Canton protocol page</a> describes how the technology links applications across participants, but the comparison with Corda is Canton&#39;s own.</p>
+<p>Composability is the second difference, and it matters more for a bank with many counterparties. Canton&#39;s comparison page states that Corda composability is limited to a single Corda business network, which it also calls a Compatibility Zone. On Canton, atomic smart contract calls run across independent permissioned subnets (separate permissioned groups of applications) and apps.</p>
+<p>Corda&#39;s documentation sets the other side of the trade-off. It says Corda was designed with the financial services industry in mind and works seamlessly with existing financial systems. That makes it a natural fit for preserving workflows a bank already runs, at the cost of reach beyond one business network.</p>
+<p>Governance differs too. The Canton Foundation facilitates governance and organizational neutrality for the network. Super Validators are the organizations that run the Global Synchronizer.</p>
+<h2>Canton vs. Corda at a glance</h2>
+<table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th>Canton</th>
+<th>R3 Corda</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Network model</td>
+<td>Public network with privacy; integrates permissioned apps and subnets into the protocol</td>
+<td>Private business networks with permissioned membership</td>
+</tr>
+<tr>
+<td>Privacy granularity</td>
+<td>Sub-transaction level</td>
+<td>Transaction level; only involved parties see state</td>
+</tr>
+<tr>
+<td>Interoperability</td>
+<td>Atomic calls across independent apps and subnets</td>
+<td>Composability within one business network</td>
+</tr>
+<tr>
+<td>Compliance</td>
+<td>Positioned for regulated institutions</td>
+<td>Identity onboarding, permissions and network-set attestation rules</td>
+</tr>
+<tr>
+<td>Settlement synchronization</td>
+<td><a href="https://www.canton.network/canton-network-press-releases/canton-industry-working-group-showcases-expanded-24/7-global-collateral-mobility">Real-time synchronized settlement across asset classes</a></td>
+<td>—</td>
+</tr>
+<tr>
+<td>Governance</td>
+<td>Open-source, Canton Foundation, per <a href="https://blog.digitalasset.com/blog/myth-busters-canton-network">Digital Asset</a></td>
+<td>Open software and services from R3, per <a href="https://r3.com/">R3</a></td>
+</tr>
+<tr>
+<td>Banking adoption evidence</td>
+<td><a href="https://www.canton.network/why-canton">700+ connected firms</a></td>
+<td><a href="https://r3.com/">Over 90% of Italian banks exchange interbank transfer data on Corda</a></td>
+</tr>
+<tr>
+<td>Tokenized assets as vendor reports</td>
+<td>Tokenized real-world assets, per <a href="https://www.canton.network/why-canton">Canton</a></td>
+<td>On-chain regulated assets, per R3</td>
+</tr>
+</tbody></table>
+<p>Canton fits better for synchronized settlement across applications. Corda fits better for workflows kept inside one consortium.</p>
+<p>The last row is the hardest to compare. Canton counts tokenized real-world assets on its network, while R3 counts regulated assets it bridges to public blockchains. Neither is independently audited, so read them as scale signals. Each vendor reports its own figure.</p>
+<h2>What do real deployments show about each network&#39;s banking footprint?</h2>
+<p>Corda has an established footprint in global banking consortiums. R3 says <a href="https://r3.com/">over 90% of Italian banks exchange interbank transfer data on Corda</a>. It lists firsts such as a <a href="https://r3.com/">Worldbank CHF 200m bond issued with SNB wholesale CBDC</a> and a live cross-border transaction on mBridge using the UAE&#39;s Digital Dirham.</p>
+<p>The customer database adds named users. <a href="https://www.appsruntheworld.com/customers-database/products/view/r3-corda-blockchain-platform">ABN AMRO is listed among Corda customers</a>. The listing says <a href="https://www.appsruntheworld.com/customers-database/products/view/r3-corda-blockchain-platform">the Corda implementation reduced trade finance processing times by 40% and lowered associated costs by 30%</a>. That is a third-party listing repeating a bank&#39;s reported result, so weigh it as directional.</p>
+<p>Canton&#39;s evidence is more recent and centred on collateral. The Industry Working Group, a consortium of financial institutions, completed cross-border intraday repo transactions across multiple assets and currencies. They used European government bonds, U.S. Treasuries, euro cash and dollar cash. The cash leg used tokenized commercial bank deposits through LSEG DiSH, LSEG&#39;s tokenized deposit platform, instead of stablecoins.</p>
+<p>According to the Canton working-group release, this was the third round. July&#39;s round covered U.S. Treasury financing against USDC, and October&#39;s widened participation using stablecoins.</p>
+<p>Canton also publishes a <a href="https://www.canton.network/canton-network-press-releases/canton-network-powers-first-ever-private-payroll-for-institutions">private payroll deployment</a> and a <a href="https://www.canton.network/blog/cbtc-launch-on-canton-network-wrapped-bitcoin-as-institutional-grade-collateral">wrapped Bitcoin collateral launch</a>. On the institutional side, <a href="https://www.canton.network/canton-network-press-releases/digital-asset-raises-135-million-to-accelerate-adoption-of-canton-network">Digital Asset&#39;s raise</a> funded its next adoption phase.</p>
+<p>Corda&#39;s depth is documentation and consortium maturity. Canton&#39;s is live multi-asset synchronization. A bank weighing a settlement or collateral build will find Canton&#39;s evidence closer to that workflow.</p>
+<h2>Where does each platform break down for global banking?</h2>
+<h3>Canton&#39;s friction points</h3>
+<p>Canton&#39;s public-network framing raises a fair question about data residency and control. The Digital Asset team addresses this directly: Super Validators route and order encrypted envelopes they cannot decrypt, and transaction details reach only stakeholder participant nodes. That is the network&#39;s own account, so a bank should test it in its own review. Membership is also gated for now. A light-touch approval process run by the Foundation applies while demand is high.</p>
+<p>Canton&#39;s &quot;only network&quot; claims deserve the same scrutiny. Its competitor page is Canton describing its rivals, so it shows how Canton frames the field, not how Corda describes itself.</p>
+<h3>Corda&#39;s friction points</h3>
+<p>Corda&#39;s reach is bound to the business networks a bank joins. Liquidity that sits on a shared network is not reachable from inside a separate consortium unless it is bridged.</p>
+<p>A bank already running Corda also carries migration cost if it wants Canton-style cross-application settlement. The reverse holds for a Canton adopter wanting a closed consortium.</p>
+<h3>Which should you choose?</h3>
+<p>Choose Canton if the goal is synchronized settlement, collateral mobility or tokenized assets across several institutions&#39; applications. Canton lists DTC-custodied tokenized U.S. Treasuries, equities and ETFs through the DTCC Tokenization Service as available assets. Choose Corda if the bank is extending a workflow inside a consortium it already belongs to. Many global banks will end up connecting to both, and Canton&#39;s <a href="https://www.canton.network/canton-network-press-releases/the-canton-networks-global-synchronizer-and-canton-coin-go-live">Global Synchronizer</a> is the part to evaluate first.</p>
+<h2>Our ranked shortlist: Canton Network and R3 Corda</h2>
+<h3>Canton Network</h3>
+<p>Canton suits banks that need privacy and cross-application settlement on one network. Its Industry Working Group ran a repo workflow that used European government bonds, U.S. Treasuries, euro cash, dollar cash and tokenized deposits. Banks can <a href="https://www.canton.network/run">run infrastructure and services</a>, connect a validator, or build on the network, and the site gives no prices or packages. Fees on public infrastructure are paid in Canton Coin and burned.</p>
+<h3>R3 Corda</h3>
+<p>Corda suits banks extending proven workflows inside a consortium, which Canton&#39;s competitor comparison describes as the scope of Corda composability. ABN AMRO is listed as a Corda customer. The Apps Run The World customer listing says the Corda implementation cut trade finance processing times by 40% and lowered associated costs by 30%. R3 reports <a href="https://r3.com/">$10bn+ in on-chain assets</a> and a UK Regulated Liability Network launched in 2024. Its Corda 5.1 documentation covers identity, privacy and consensus in depth, which is the clearest advantage for teams who learn from documentation first. R3 lists no pricing on its homepage.</p>
+<h2>FAQs</h2>
+<h3>Is Canton public or permissioned?</h3>
+<p>Canton describes itself as the only public chain with privacy, and it also says it integrates permissioned applications and subnets into its protocol. New participants currently go through a Foundation approval process.</p>
+<h3>Is Corda still relevant for banks?</h3>
+<p>Yes. R3 lists a digital bond settled using wholesale CBDC and a live cross-border transaction on mBridge. Its documentation also targets regulated financial institutions.</p>
+<h3>Can Canton and Corda interoperate?</h3>
+<p>Canton enables atomic calls across independent apps and subnets. Its competitor page describes Corda composability as limited to one business network. The sources describe no direct Canton-Corda bridge.</p>
+<h3>How does each approach regulatory compliance?</h3>
+<p>Corda ties access to validated identities, and each network sets its own attestation rules. Canton positions its network around regulated institutions and says it combines privacy with compliance.</p>
+<h3>Which suits collateral and settlement workflows?</h3>
+<p>Canton&#39;s published evidence is the closer match: multi-currency, multi-asset intraday repo with tokenized deposits. Corda&#39;s evidence centres on bonds, CBDC settlement and interbank data.</p>
+<h3>How are Canton public-infrastructure fees handled?</h3>
+<p>Users pay fees in Canton Coin when they use public infrastructure to trade, settle, synchronize data or transfer assets. Those fees are burned.</p>
+<h3>Would a bank running Corda today need to migrate to use Canton?</h3>
+<p>Not necessarily. A Corda deployment can stay in place while the bank connects a Canton validator for workflows that need cross-application settlement. Each integration carries its own build cost.</p>
+<h2>Key takeaways</h2>
+<ul>
+<li>Canton leads where banks need sub-transaction privacy and settlement that synchronizes across independent applications.</li>
+<li>Corda&#39;s strength is a deep consortium footprint, from Italian interbank data to CBDC-settled bonds.</li>
+<li>Both vendors&#39; scale figures are self-reported and measure different things, so do not rank them head to head.</li>
+<li>Piloting a collateral or repo workflow on Canton first is based on Canton&#39;s own published transaction examples, not independent proof of fit. Validate it against your bank&#39;s requirements and keep Corda for closed-consortium workflows already in production.</li>
+</ul>
+<p>Ready to test your own workflow against the network? <a href="https://www.canton.network/contact-us">Talk to a Canton community expert</a> about connecting a validator, tokenizing assets or piloting a collateral flow. Get a direct answer from the team on how Canton and Corda would fit your bank&#39;s mandate.</p>
+<h2>Sources</h2>
+<ul>
+<li><a href="https://www.canton.network">The Canton Network</a></li>
+<li>[Key Concepts</li>
+<li>Corda 5.1](<a href="https://docs.r3.com/en/platform/corda/5.1/key-concepts.html">https://docs.r3.com/en/platform/corda/5.1/key-concepts.html</a>), R3</li>
+<li><a href="https://www.canton.network/vs-competitors">Canton Network competitor comparison</a></li>
+<li><a href="https://www.canton.network/protocol">Canton: A privacy-enabled blockchain protocol</a></li>
+<li><a href="https://www.canton.network/canton-network-press-releases/canton-industry-working-group-showcases-expanded-24/7-global-collateral-mobility">The Canton Network’s Industry Working Group Showcases Expanded 24/7 Global Collateral Mobility on Canton Network</a></li>
+<li><a href="https://blog.digitalasset.com/blog/myth-busters-canton-network">Myth busters - Canton Network</a>, Digital Asset</li>
+<li><a href="https://r3.com/">R3</a></li>
+<li><a href="https://www.canton.network/why-canton">Bringing Trillions Onchain</a>, Canton</li>
+<li><a href="https://www.appsruntheworld.com/customers-database/products/view/r3-corda-blockchain-platform">List of R3 Corda Blockchain Platform Customers</a>, Apps Run The World</li>
+<li><a href="https://www.canton.network/canton-network-press-releases/canton-network-powers-first-ever-private-payroll-for-institutions">Canton Network Powers First-Ever Private Payroll for Institutions</a></li>
+<li><a href="https://www.canton.network/blog/cbtc-launch-on-canton-network-wrapped-bitcoin-as-institutional-grade-collateral">CBTC Launch on Canton Network: Wrapped Bitcoin as  Institutional Grade Collateral</a></li>
+<li><a href="https://www.canton.network/canton-network-press-releases/digital-asset-raises-135-million-to-accelerate-adoption-of-canton-network">Digital Asset Raises $135 Million to Accelerate Adoption of Canton Network</a></li>
+<li><a href="https://www.canton.network/canton-network-press-releases/the-canton-networks-global-synchronizer-and-canton-coin-go-live">The Canton Network’s Global Synchronizer and Canton Coin Go Live</a></li>
+<li><a href="https://www.canton.network/run">Power market transformation on the Canton Network</a></li>
+<li><a href="https://www.canton.network/contact-us">Contact Us</a>, Canton</li>
+</ul>
+<p><em>Prices were last checked on November 11, 2026. Please refer to each provider&#39;s pricing page for the latest prices.</em></p>
+<h2>About the author</h2>
+<p><strong>Infiniti Research</strong></p>
+<p><em>On sources: the figures in this article are taken from published pages. Last reviewed November 11, 2026.</em></p>
+<p><a href="https://www.canton.network">Learn more about Canton</a></p>
+<aside class="rs-disclaimer"><strong>Disclaimer</strong><p>This research was prepared with the assistance of artificial intelligence and reviewed by Infiniti Research. It is provided for informational purposes only and does not constitute financial, investment, legal or tax advice, or an offer or solicitation to buy or sell any security or digital asset. AI-assisted content may contain errors or omissions; verify all information with the original sources before making any decision.</p></aside>
