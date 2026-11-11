@@ -23,7 +23,7 @@
     'houdini-swap': { id: 'houdini-swap', note: 'LOCK — Houdini Swap' },
     'monerium': { id: 'monerium-eur-money-2', note: 'EURe — Monerium EUR emoney' },
   };
-  const TABS = [['brief', 'Intelligence'], ['engineering', 'Engineering'], ['market', 'Market'], ['web', 'Web presence'], ['evidence', 'Evidence & sources']];
+  const TABS = [['brief', 'Intelligence'], ['engineering', 'Engineering'], ['market', 'Market'], ['web', 'Web presence'], ['evidence', 'Evidence & sources'], ['analyst', 'Analyst']];
   const cache = { web: new Map(), market: new Map(), chart: new Map() };
   const selectedAssets = {};
   let assetCatalog;
@@ -295,6 +295,7 @@
   function drawBody() {
     const mount = document.getElementById('companyContent'); if (!mount) return;
     const tab = C.state.companyTab;
+    if (tab === 'analyst') { if (window.CIResearch) window.CIResearch.render(C); else mount.innerHTML = '<div class="empty-research"><h3>Analyst workspace unavailable</h3><p>The research module did not load.</p></div>'; return; }
     mount.innerHTML = tab === 'engineering' ? drawEngineering() : tab === 'market' ? drawMarket() : tab === 'web' ? drawWeb() : tab === 'evidence' ? drawEvidence() : drawBrief();
     document.querySelectorAll('.company-tabs button').forEach(b => { b.classList.toggle('on', b.dataset.tab === tab); b.setAttribute('aria-selected', b.dataset.tab === tab); });
     if (tab === 'engineering') { const s = document.getElementById('companyPeriod'); if (s) s.onclick = e => { const b = e.target.closest('button'); if (!b) return; C.state.companyPeriod = b.dataset.v; drawBody(); }; }

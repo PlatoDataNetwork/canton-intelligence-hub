@@ -10,33 +10,77 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ApiPublicResearchRouteImport } from './routes/api/public/research'
+import { Route as ApiPublicResearchSearchRouteImport } from './routes/api/public/research-search'
+import { Route as ApiPublicResearchSuggestRouteImport } from './routes/api/public/research-suggest'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicResearchRoute = ApiPublicResearchRouteImport.update({
+  id: '/api/public/research',
+  path: '/api/public/research',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicResearchSearchRoute = ApiPublicResearchSearchRouteImport.update({
+  id: '/api/public/research-search',
+  path: '/api/public/research-search',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicResearchSuggestRoute =
+  ApiPublicResearchSuggestRouteImport.update({
+    id: '/api/public/research-suggest',
+    path: '/api/public/research-suggest',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/api/public/research': typeof ApiPublicResearchRoute
+  '/api/public/research-search': typeof ApiPublicResearchSearchRoute
+  '/api/public/research-suggest': typeof ApiPublicResearchSuggestRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/api/public/research': typeof ApiPublicResearchRoute
+  '/api/public/research-search': typeof ApiPublicResearchSearchRoute
+  '/api/public/research-suggest': typeof ApiPublicResearchSuggestRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/api/public/research': typeof ApiPublicResearchRoute
+  '/api/public/research-search': typeof ApiPublicResearchSearchRoute
+  '/api/public/research-suggest': typeof ApiPublicResearchSuggestRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/api/public/research'
+    | '/api/public/research-search'
+    | '/api/public/research-suggest'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/api/public/research'
+    | '/api/public/research-search'
+    | '/api/public/research-suggest'
+  id:
+    | '__root__'
+    | '/'
+    | '/api/public/research'
+    | '/api/public/research-search'
+    | '/api/public/research-suggest'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ApiPublicResearchRoute: typeof ApiPublicResearchRoute
+  ApiPublicResearchSearchRoute: typeof ApiPublicResearchSearchRoute
+  ApiPublicResearchSuggestRoute: typeof ApiPublicResearchSuggestRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +92,35 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/research': {
+      id: '/api/public/research'
+      path: '/api/public/research'
+      fullPath: '/api/public/research'
+      preLoaderRoute: typeof ApiPublicResearchRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/research-search': {
+      id: '/api/public/research-search'
+      path: '/api/public/research-search'
+      fullPath: '/api/public/research-search'
+      preLoaderRoute: typeof ApiPublicResearchSearchRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/research-suggest': {
+      id: '/api/public/research-suggest'
+      path: '/api/public/research-suggest'
+      fullPath: '/api/public/research-suggest'
+      preLoaderRoute: typeof ApiPublicResearchSuggestRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ApiPublicResearchRoute: ApiPublicResearchRoute,
+  ApiPublicResearchSearchRoute: ApiPublicResearchSearchRoute,
+  ApiPublicResearchSuggestRoute: ApiPublicResearchSuggestRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

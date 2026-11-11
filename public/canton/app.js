@@ -304,15 +304,23 @@ function legacyProject(id) {
   <div class="card"><h2>Record provenance</h2><table><tr><th>Source</th><th>Kind</th><th>Fetched</th><th>Source last modified</th></tr>${p.sources.map(s => `<tr><td>${ext(s.url, s.url.replace(/^https?:\/\//, ''))}</td><td>${esc(s.kind)}</td><td class="mono">${esc(s.fetched_at)}</td><td class="mono">${s.source_modified ? esc(s.source_modified.slice(0, 10)) : '—'}</td></tr>`).join('')}</table></div>`;
 }
 
-function project(id) {
+function project(id, q) {
   const p = P[id];
   if (!p) { view.innerHTML = `<h1>Unknown project</h1><p class="lede"><a href="#/registry">Back to the registry</a></p>`; return; }
+  if (q) {
+    const t = q.get('tab'); if (t) state.companyTab = t;
+    const r = q.get('r'); if (r && state.analystRun !== r) { state.analystRun = r; state.analystMode = 'run'; }
+    if (q.get('new')) state.analystMode = 'library';
+  }
   if (!window.CompanyDashboard) { legacyProject(id); return; }
   window.CompanyDashboard.render({
     id, p, g: projGh(id), R, G, P, view, state, repoBy,
     h: { esc, num, na, host, ext, logo, pill, dot, scoreHtml, bars, columns, series, repoTable, seg, PERIODS, STAGE_LABEL, VERIF, LINK_STATUS, COMP_LABEL },
   });
 }
+
+/* Card "Analyse" button → open the project on the Analyst tab with the prompt library. */
+window.CIAnalyse = (id) => { location.hash = `#/project/${encodeURIComponent(id)}?tab=analyst&new=1`; };
 
 function github() {
   const scopeRepos = G.repos.filter(inScope), an = analysed(scopeRepos), per = state.period;
@@ -503,7 +511,7 @@ function route() {
   const [path, qs] = location.hash.replace(/^#\/?/, '').split('?'), q = new URLSearchParams(qs || ''), seg0 = path.split('/')[0];
   drawNav({ project: 'registry', repo: 'github' }[seg0] || seg0);
   tip.style.display = 'none';
-  ({ '': overview, registry: () => registry(q), project: () => project(decodeURIComponent(path.slice(8))), github, repo: () => repo(decodeURIComponent(path.slice(5))),
+  ({ '': overview, registry: () => registry(q), project: () => project(decodeURIComponent(path.slice(8)), q), github, repo: () => repo(decodeURIComponent(path.slice(5))),
      graph: () => graph(q), adoption, divergence, community, coverage, method }[seg0] || overview)();
   window.scrollTo(0, 0);
 }

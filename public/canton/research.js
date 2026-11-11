@@ -1,0 +1,440 @@
+/* Canton Intelligence — analyst research workspace.
+   Renders the Analyst tab on a project page: a prompt library, a live research
+   run (You.com sources + a streamed cited answer), and the history of runs.
+   Results live in a store keyed by run id, so switching tabs never loses them. */
+(() => {
+  const CFG = () => window.CIResearchConfig || { tabs: [], prompts: [], entityLabel: "company" };
+  const TABS = () => CFG().tabs || [];
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const num = (n) => (n == null ? "—" : Number(n).toLocaleString("en-US"));
+
+  /* ---------- store: runs survive tab switches, reloads and navigation ---------- */
+  const mem = {};
+  const keyOf = (id) => "ci-research:" + id;
+  const MAX_RUNS = 20;
+
+  function store(pid) {
+    if (mem[pid]) return mem[pid];
+    let s = { runs: {}, order: [] };
+    try {
+      const raw = localStorage.getItem(keyOf(pid));
+      const parsed = raw ? JSON.parse(raw) : null;
+      if (parsed && parsed.runs) s = { runs: parsed.runs, order: Array.isArray(parsed.order) ? parsed.order : Object.keys(parsed.runs) };
+    } catch { /* corrupt or unavailable storage: start clean */ }
+    s.order = s.order.filter((r) => s.runs[r]);
+    return (mem[pid] = s);
+  }
+
+  function persist(pid) {
+    const s = mem[pid];
+    if (!s) return;
+    if (s.order.length > MAX_RUNS) {
+      const drop = s.order.slice(0, s.order.length - MAX_RUNS);
+      drop.forEach((r) => delete s.runs[r]);
+      s.order = s.order.slice(-MAX_RUNS);
+    }
+    try { localStorage.setItem(keyOf(pid), JSON.stringify(s)); } catch { /* quota: keep in memory */ }
+  }
+
+  const rid = () => Math.random().toString(36).slice(2, 7) + Date.now().toString(36).slice(-4);
+
+  function slotOf(run, tabKey) {
+    run.results[tabKey] ||= { sources: [], answer: "", status: "idle", error: "" };
+    return run.results[tabKey];
+  }
+
+  function newRun(pid, question, tabKey) {
+    const s = store(pid), id = rid();
+    s.runs[id] = { id, question, tab: tabKey, createdAt: new Date().toISOString(), results: {} };
+    s.order.push(id);
+    persist(pid);
+    return s.runs[id];
+  }
+
+  /* ---------- project fields, mapped through the config ---------- */
+  function fields(C) {
+    const p = C.p, cfg = CFG(), f = cfg.fields || {};
+    const site = (p.links || []).find((l) => l.type === "website");
+    return {
+      name: String(p[(f.name || "name")] || p.name || "this project"),
+      ticker: String(p[(f.ticker || "ticker")] || p.ticker || ""),
+      website: String(site?.url || p[(f.website || "website")] || p.website || ""),
+      sector: String(p[(f.sector || "sector")] || (p.categories && p.categories[0]) || (p.roles && p.roles[0]) || ""),
+      summary: String(p[(f.summary || "summary")] || p.tagline?.text || (p.descriptions && p.descriptions[0]?.text) || ""),
+    };
+  }
+
+  function fill(text, f) {
+    return String(text)
+      .replace(/\{name\}/g, f.name)
+      .replace(/\{ticker\}/g, f.ticker)
+      .replace(/\{website\}/g, f.website)
+      .replace(/\{sector\}/g, f.sector)
+      .trim();
+  }
+
+  /* ---------- tiny markdown + citation renderer ---------- */
+  function inline(text, sources) {
+    return esc(text)
+      .replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")
+      .replace(/`(.+?)`/g, "<code>$1</code>")
+      .replace(/\[(\d+)\]/g, (m, n) => {
+        const src = sources[Number(n) - 1];
+        return src
+          ? `<a class="an-cite" data-i="${Number(n) - 1}" href="${esc(src.url)}" target="_blank" rel="noopener noreferrer">[${n}]</a>`
+          : m;
+      });
+  }
+
+  function markdown(text, sources) {
+    return String(text || "")
+      .split(/\n{2,}/)
+      .map((block) => {
+        const lines = block.split("\n");
+        if (/^#{1,4}\s/.test(block)) return `<h4>${inline(lines[0].replace(/^#{1,4}\s/, ""), sources)}</h4>`;
+        if (lines.length && lines.every((l) => /^\s*[-*•]\s+/.test(l)))
+          return `<ul>${lines.map((l) => `<li>${inline(l.replace(/^\s*[-*•]\s+/, ""), sources)}</li>`).join("")}</ul>`;
+        return `<p>${inline(block, sources).replace(/\n/g, "<br>")}</p>`;
+      })
+      .join("");
+  }
+
+  /* ---------- views ---------- */
+  function subTabs(C, run, tabKey) {
+    return `<div class="an-subtabs" role="tablist" aria-label="Research angles">${TABS()
+      .map((t) => {
+        const st = run?.results[t.key]?.status;
+        return `<button role="tab" aria-selected="${t.key === tabKey}" class="${t.key === tabKey ? "on" : ""}" data-subtab="${esc(t.key)}">${esc(t.label)}${st === "running" ? '<i class="an-spin"></i>' : st === "error" ? '<i class="an-dot bad"></i>' : ""}</button>`;
+      })
+      .join("")}</div>`;
+  }
+
+  function sourceCard(s, i) {
+    const host = s.host || "source";
+    return `<article class="an-src" id="an-src-${i}" data-i="${i}">
+      <header>${s.favicon ? `<img src="${esc(s.favicon)}" alt="" loading="lazy" onerror="this.remove()">` : '<span class="an-src-glyph"></span>'}
+        <b>${esc(host)}</b>${s.kind === "news" ? '<span class="an-kind">news</span>' : ""}${s.age ? `<span class="an-age">${esc(s.age)}</span>` : ""}</header>
+      <a class="an-src-title" href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.title || host)}</a>
+      <p>${esc(s.description || "")}</p>
+    </article>`;
+  }
+
+  function sourcesRail(slot) {
+    if (slot.status === "idle" || (slot.status === "running" && !slot.sources.length))
+      return `<div class="an-srcs">${[0, 1, 2, 3].map(() => '<div class="an-skel"><i></i><i></i><i></i></div>').join("")}</div>`;
+    if (!slot.sources.length) return `<p class="an-none">No web results came back for this question.</p>`;
+    return `<div class="an-srcs">${slot.sources.map(sourceCard).join("")}</div>`;
+  }
+
+  function answerPane(run, tabKey, slot) {
+    if (tabKey === "sources")
+      return `<div class="an-answer"><h3>What was found</h3><p class="an-none">${slot.sources.length} source${slot.sources.length === 1 ? "" : "s"} collected for this question. Each card links to the original page.</p></div>`;
+    if (!slot.answer && slot.status === "running")
+      return `<div class="an-answer" aria-live="polite"><p class="an-thinking">Reading the sources…<i class="an-caret"></i></p></div>`;
+    if (!slot.answer && slot.status === "error")
+      return `<div class="an-answer an-bad"><h3>Could not finish</h3><p>${esc(slot.error || "The research model did not answer.")}</p><button class="an-btn" data-act="regen">Try again</button></div>`;
+    if (!slot.answer)
+      return `<div class="an-answer"><p class="an-none">Nothing has been written for this angle yet.</p></div>`;
+    return `<div class="an-answer" aria-live="polite">${markdown(slot.answer, slot.sources)}${slot.status === "running" ? '<i class="an-caret"></i>' : ""}</div>`;
+  }
+
+  function historyPanel(C, s, activeId) {
+    const runs = s.order.slice().reverse().map((id) => s.runs[id]).filter(Boolean);
+    if (runs.length < 2) return "";
+    return `<details class="an-history" ${C.state.analystHistory ? "open" : ""}><summary>Past research for ${esc(C.p.name)} <span>(${runs.length})</span></summary>
+      <ul>${runs
+        .map(
+          (r) => `<li><button class="${r.id === activeId ? "on" : ""}" data-run="${esc(r.id)}"><b>${esc(r.question)}</b><span>${new Date(r.createdAt).toLocaleString("en-GB", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" })} · #${esc(r.id)}</span></button></li>`,
+        )
+        .join("")}</ul></details>`;
+  }
+
+  function libraryView(C) {
+    const f = fields(C), cfg = CFG(), groups = {};
+    (cfg.prompts || []).forEach((p) => {
+      groups[p.category] ||= [];
+      groups[p.category].push(p);
+    });
+    return `<div class="an-lib">
+      <div class="an-ask">
+        <input id="anAsk" type="search" maxlength="500" placeholder="Ask anything about ${esc(f.name)}…" aria-label="Ask a research question about ${esc(f.name)}">
+        <button class="an-btn primary" id="anAskGo">Run research</button>
+      </div>
+      ${Object.keys(groups)
+        .map(
+          (cat) => `<section class="an-group"><h3>${esc(cat)}</h3><div class="an-cards">${groups[cat]
+            .map(
+              (p) => `<button class="an-card" data-prompt="${esc(p.id)}" style="--i:${(cfg.prompts || []).indexOf(p)}">
+                <span class="an-tag">${esc(p.tag)}</span><span class="an-text">${esc(fill(p.text, f))}</span><span class="an-arrow">→</span></button>`,
+            )
+            .join("")}</div></section>`,
+        )
+        .join("")}
+      ${cfg.generateAiPrompts
+        ? `<section class="an-group" id="anAiGroup"><h3>Suggested for ${esc(f.name)}</h3><div class="an-cards" id="anAiCards">${[0, 1, 2]
+            .map(() => '<div class="an-card skel"><i class="an-skel-line"></i><i class="an-skel-line w"></i></div>')
+            .join("")}</div></section>`
+        : ""}
+    </div>`;
+  }
+
+  function runView(C, run, tabKey) {
+    const s = store(C.id), slot = slotOf(run, tabKey);
+    return `<div class="an-run">
+      <div class="an-head">
+        <div class="an-q"><span class="an-eyebrow">Research #${esc(run.id)}</span><h2>${esc(run.question)}</h2></div>
+        <div class="an-actions">
+          <button class="an-btn" data-act="new">Start new research</button>
+          <button class="an-btn" data-act="copy">Copy</button>
+          <button class="an-btn" data-act="regen">Regenerate</button>
+          <button class="an-btn" data-act="export">Export markdown</button>
+        </div>
+      </div>
+      ${subTabs(C, run, tabKey)}
+      <div class="an-grid">
+        <div class="an-col an-col-src"><h3 class="an-col-h">Sources</h3>${sourcesRail(slot)}</div>
+        <div class="an-col">${answerPane(run, tabKey, slot)}</div>
+      </div>
+      ${slot.status === "done" && slot.answer ? followUps(C, run) : ""}
+      ${historyPanel(C, s, run.id)}
+    </div>`;
+  }
+
+  function followUps(C, run) {
+    const f = fields(C), used = new Set(store(C.id).order.map((id) => store(C.id).runs[id].question));
+    const next = (CFG().prompts || []).filter((p) => !used.has(fill(p.text, f)) && p.tab !== run.tab).slice(0, 3);
+    if (!next.length) return "";
+    return `<div class="an-follow"><span>Follow up</span>${next
+      .map((p) => `<button class="an-chip" data-prompt="${esc(p.id)}">${esc(fill(p.text, f))}</button>`)
+      .join("")}</div>`;
+  }
+
+  function view(C) {
+    const s = store(C.id);
+    if (C.state.analystMode === "library" || !C.state.analystRun || !s.runs[C.state.analystRun]) return libraryView(C);
+    const run = s.runs[C.state.analystRun];
+    const tabKey = TABS().some((t) => t.key === C.state.analystTab) ? C.state.analystTab : run.tab;
+    return runView(C, run, tabKey);
+  }
+
+  /* ---------- streaming ---------- */
+  let version = 0;
+  const running = new Set();
+
+  function paint(C) {
+    const mount = document.getElementById("companyContent");
+    if (!mount || C.state.companyTab !== "analyst") return;
+    mount.innerHTML = view(C);
+    bind(C);
+  }
+
+  async function runTab(C, run, tabKey) {
+    const slot = slotOf(run, tabKey);
+    if (running.has(run.id + tabKey)) return;
+    running.add(run.id + tabKey);
+    slot.status = "running";
+    slot.error = "";
+    paint(C);
+
+    /* Keep painting while this run+angle is what the user is looking at. Switching
+       away pauses the redraw, not the stream — coming back resumes it. */
+    const same = () => C.state.companyTab === "analyst" && C.state.analystRun === run.id && C.state.analystTab === tabKey;
+    try {
+      // Sources first: the reader sees what is being read while the answer is written.
+      const sres = await fetch("/api/public/research-search", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ question: run.question }),
+      });
+      const sj = await sres.json().catch(() => null);
+      if (!sres.ok || !Array.isArray(sj?.sources)) throw new Error(sj?.error || "Web search could not be reached. Try again in a moment.");
+      slot.sources = sj.sources;
+      if (same()) paint(C);
+
+      if (TABS().find((t) => t.key === tabKey)?.answer !== false) {
+        const res = await fetch("/api/public/research", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ projectId: C.id, tab: tabKey, question: run.question, project: fields(C), sources: sj.sources }),
+        });
+        if (!res.ok || !res.body) {
+          const j = await res.json().catch(() => null);
+          throw new Error(j?.error || `Research request failed (HTTP ${res.status}).`);
+        }
+        const reader = res.body.getReader(), dec = new TextDecoder();
+        let buf = "";
+        for (;;) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          buf += dec.decode(value, { stream: true });
+          let nl;
+          while ((nl = buf.indexOf("\n")) >= 0) {
+            const line = buf.slice(0, nl).trim();
+            buf = buf.slice(nl + 1);
+            if (!line) continue;
+            let ev;
+            try { ev = JSON.parse(line); } catch { continue; }
+            if (ev.type === "sources") slot.sources = Array.isArray(ev.sources) ? ev.sources : slot.sources;
+            else if (ev.type === "delta") slot.answer += ev.text || "";
+            else if (ev.type === "error") { slot.error = ev.message || "Research failed."; slot.status = "error"; }
+            else if (ev.type === "done") slot.status = "done";
+            if (same()) paint(C);
+          }
+        }
+      }
+      if (slot.status === "running") slot.status = "done";
+    } catch (e) {
+      slot.error = e instanceof Error ? e.message : "Research failed.";
+      slot.status = "error";
+    }
+    running.delete(run.id + tabKey);
+    persist(C.id);
+    if (same()) paint(C);
+  }
+
+  /* ---------- actions ---------- */
+  function startRun(C, question, tabKey) {
+    const q = String(question || "").trim().slice(0, 500);
+    if (!q) return;
+    const run = newRun(C.id, q, tabKey || "overview");
+    C.state.analystRun = run.id;
+    C.state.analystTab = run.tab;
+    C.state.analystMode = "run";
+    const hash = `#/project/${encodeURIComponent(C.id)}?tab=analyst&r=${run.id}`;
+    if (location.hash !== hash) location.hash = hash;
+    runTab(C, run, run.tab);
+  }
+
+  async function loadSuggestions(C) {
+    const group = document.getElementById("anAiGroup"), cards = document.getElementById("anAiCards");
+    if (!group || !cards) return;
+    const v = version;
+    try {
+      const res = await fetch("/api/public/research-suggest", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ projectId: C.id, project: fields(C) }),
+      });
+      const data = await res.json().catch(() => null);
+      const prompts = Array.isArray(data?.prompts) ? data.prompts : [];
+      if (version !== v || !document.getElementById("anAiCards")) return;
+      if (!prompts.length) { group.remove(); return; }
+      cards.innerHTML = prompts
+        .map(
+          (p, i) => `<button class="an-card ai" data-ai="${i}" style="--i:${i}"><span class="an-tag">${esc(p.tag || p.category)}</span><span class="an-text">${esc(p.text)}</span><span class="an-arrow">→</span></button>`,
+        )
+        .join("");
+      const holder = document.getElementById("anAiCards");
+      holder.querySelectorAll(".an-card.ai").forEach((b) => {
+        const p = prompts[Number(b.dataset.ai)];
+        b.onclick = () => startRun(C, p.text, p.tab || "overview");
+      });
+    } catch {
+      if (document.getElementById("anAiGroup")) document.getElementById("anAiGroup").remove();
+    }
+  }
+
+  function exportRun(C, run) {
+    const lines = [`# ${C.p.name} — research #${run.id}`, "", `Question: ${run.question}`, `Run: ${run.createdAt}`, ""];
+    TABS().forEach((t) => {
+      const slot = run.results[t.key];
+      if (!slot || (!slot.answer && !slot.sources.length)) return;
+      lines.push(`## ${t.label}`, "", slot.answer || "(no answer)", "", "### Sources", "");
+      slot.sources.forEach((s, i) => lines.push(`[${i + 1}] ${s.title} — ${s.url}`));
+      lines.push("");
+    });
+    const blob = new Blob([lines.join("\n")], { type: "text/markdown;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `${C.p.id}-research-${run.id}.md`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  }
+
+  function bind(C) {
+    const mount = document.getElementById("companyContent");
+    if (!mount) return;
+
+    mount.querySelectorAll("[data-subtab]").forEach((b) => {
+      b.onclick = () => {
+        const key = b.dataset.subtab;
+        if (key === C.state.analystTab) return;
+        C.state.analystTab = key;
+        const run = store(C.id).runs[C.state.analystRun];
+        paint(C);
+        if (run && !run.results[key]) runTab(C, run, key);
+      };
+    });
+
+    mount.querySelectorAll("[data-prompt]").forEach((b) => {
+      b.onclick = () => {
+        const p = (CFG().prompts || []).find((x) => x.id === b.dataset.prompt);
+        if (p) startRun(C, fill(p.text, fields(C)), p.tab);
+      };
+    });
+
+    const ask = document.getElementById("anAsk"), go = document.getElementById("anAskGo");
+    if (ask && go) {
+      const submit = () => { const q = ask.value.trim(); if (q) startRun(C, q, "overview"); };
+      go.onclick = submit;
+      ask.onkeydown = (e) => { if (e.key === "Enter") { e.preventDefault(); submit(); } };
+    }
+
+    const s = store(C.id), run = s.runs[C.state.analystRun];
+    mount.querySelectorAll("[data-run]").forEach((b) => {
+      b.onclick = () => {
+        C.state.analystRun = b.dataset.run;
+        C.state.analystMode = "run";
+        const r = s.runs[b.dataset.run];
+        C.state.analystTab = r?.tab || "overview";
+        location.hash = `#/project/${encodeURIComponent(C.id)}?tab=analyst&r=${b.dataset.run}`;
+      };
+    });
+
+    mount.querySelectorAll("[data-act]").forEach((b) => {
+      b.onclick = async () => {
+        const act = b.dataset.act;
+        if (act === "new") { C.state.analystMode = "library"; paint(C); return; }
+        if (!run) return;
+        if (act === "export") return exportRun(C, run);
+        if (act === "copy") {
+          const slot = run.results[C.state.analystTab];
+          try { await navigator.clipboard.writeText(`${run.question}\n\n${slot?.answer || ""}`); b.textContent = "Copied"; setTimeout(() => (b.textContent = "Copy"), 1400); }
+          catch { b.textContent = "Copy failed"; setTimeout(() => (b.textContent = "Copy"), 1400); }
+          return;
+        }
+        if (act === "regen") {
+          const key = C.state.analystTab;
+          run.results[key] = { sources: [], answer: "", status: "idle", error: "" };
+          runTab(C, run, key);
+        }
+      };
+    });
+
+    // citation hover → pulse the matching source card
+    mount.querySelectorAll(".an-cite").forEach((a) => {
+      a.onmouseenter = () => document.getElementById(`an-src-${a.dataset.i}`)?.classList.add("pulse");
+      a.onmouseleave = () => document.getElementById(`an-src-${a.dataset.i}`)?.classList.remove("pulse");
+      a.onclick = (e) => e.stopPropagation();
+    });
+
+    if (document.getElementById("anAiGroup")) loadSuggestions(C);
+  }
+
+  function render(context) {
+    const C = context;
+    const s = store(C.id);
+    const wanted = C.state.analystRun && s.runs[C.state.analystRun] ? C.state.analystRun : null;
+    C.state.analystRun = wanted || (C.state.analystMode === "library" ? null : s.order[s.order.length - 1] || null);
+    if (!C.state.analystRun) C.state.analystMode = "library";
+    const run = C.state.analystRun ? s.runs[C.state.analystRun] : null;
+    if (run && !TABS().some((t) => t.key === C.state.analystTab)) C.state.analystTab = run.tab;
+    const mount = document.getElementById("companyContent");
+    if (!mount) return;
+    version++;
+    mount.innerHTML = view(C);
+    bind(C);
+  }
+
+  window.CIResearch = { render, start: startRun, store };
+})();
