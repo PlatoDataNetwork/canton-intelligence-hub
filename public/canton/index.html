@@ -149,11 +149,12 @@ body{top:0!important}.skiptranslate iframe,#goog-gt-tt,.goog-te-banner-frame{dis
 .vswitch button{width:32px;height:28px;display:grid;place-items:center;border:0;border-radius:7px;background:transparent;color:var(--ink2);cursor:pointer;transition:background .2s,color .2s}
 .vswitch button svg{width:16px;height:16px}
 .vswitch button.on{background:var(--lime);color:#0b0b0c}
-@media (max-width:1280px){.reg-tools{display:grid;grid-template-columns:minmax(0,1fr) auto repeat(3,minmax(0,1fr));}
- .reg-tools input[type=search]{grid-column:1/-3;min-width:0}.reg-tools .vswitch{grid-column:-3/-1;justify-self:end}
- .reg-tools select{width:100%}}
-@media (max-width:1280px){.reg-tools{grid-template-columns:repeat(6,minmax(0,1fr))}.reg-tools input[type=search]{grid-column:1/6}.reg-tools .vswitch{grid-column:6/7}.reg-tools select{grid-column:span 2}.reg-tools select:nth-of-type(n+4){grid-column:span 3}}
-@media (max-width:640px){.reg-tools{grid-template-columns:repeat(2,minmax(0,1fr))}.reg-tools input[type=search]{grid-column:1/2}.reg-tools .vswitch{grid-column:2/3}.reg-tools select,.reg-tools select:nth-of-type(n+4){grid-column:span 1;font-size:13px}.reg-tools select:last-of-type{grid-column:1/-1}.reg-tools{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.reg-tools input[type=search]{grid-column:1/2}}
+@media (max-width:1280px){.reg-tools{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+ .reg-tools input[type=search]{grid-column:1/6;min-width:0}.reg-tools .vswitch{grid-column:6;justify-self:end}
+ .reg-tools select{width:100%;grid-column:span 2}.reg-tools select:nth-of-type(n+4){grid-column:span 3}}
+@media (max-width:640px){.reg-tools{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto}
+ .reg-tools input[type=search]{grid-column:1/3}.reg-tools .vswitch{grid-column:3}
+ .reg-tools select{grid-column:span 1!important;font-size:13px}.reg-tools select:nth-of-type(1),.reg-tools select:nth-of-type(3){grid-column:1/2!important}.reg-tools select:nth-of-type(2),.reg-tools select:nth-of-type(4){grid-column:2/4!important}.reg-tools select:last-of-type{grid-column:1/-1!important}}
 .reg-list{padding:6px 8px}
 .reg-more{padding:14px 0 12px}
 .reg-count{font-size:12px;color:var(--ink3);margin:0 0 10px}
