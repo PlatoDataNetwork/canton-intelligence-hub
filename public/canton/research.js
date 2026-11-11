@@ -236,13 +236,7 @@
         <span class="an-tag">${esc(f.name)} · ${esc(p.tag)}</span><span class="an-text">${esc(fill(p.text, f))}</span><span class="an-card-foot">Generate analysis <span>→</span></span></button>`).join("")}</div>
       ${cfg.generateAiPrompts ? `<section class="an-suggestions" id="anAiGroup"><div class="an-cards" id="anAiCards">${[0, 1, 2].map(() => '<div class="an-card skel"><i class="an-skel-line"></i><i class="an-skel-line w"></i></div>').join("")}</div></section>` : ""}
       ${cfg.generateAiPrompts ? `<div class="an-lib-actions"><button class="an-btn" data-act="refresh-prompts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.9-4M4 4v5h5M4 13a8 8 0 0 0 14.9 4M20 20v-5h-5"></path></svg>Regenerate prompts</button></div>` : ""}
-      <div class="an-ask-wrap">
-        <div class="an-ask">
-          <input id="anAsk" type="search" maxlength="500" placeholder="Ask me anything about ${esc(f.name)}…" aria-label="Ask a research question about ${esc(f.name)}">
-          <button class="an-send" id="anAskGo" aria-label="Run research"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m5 12 14-7-4 14-3-5-7-2Z"></path><path d="m12 14 7-9"></path></svg></button>
-        </div>
-        <p class="an-disclaimer">AI-generated research is for informational purposes only · Not investment advice</p>
-      </div>
+      ${askComposer(C, "library")}
     </div>`;
   }
 
@@ -260,21 +254,28 @@
       </div>
       ${subTabs(C, run, tabKey)}
       <div class="an-grid">
-        <div class="an-col an-col-src"><h3 class="an-col-h">Sources</h3>${sourcesRail(slot)}</div>
-        <div class="an-col">${answerPane(run, tabKey, slot)}</div>
+        <div class="an-col an-col-report">
+          <div id="anAnswerMount">${answerPane(run, tabKey, slot)}</div>
+          ${reportFooter(C, run, tabKey, slot)}
+          ${slot.status === "done" && slot.answer ? followUps(C, run) : ""}
+          ${slot.status === "done" ? askComposer(C, "run") : ""}
+        </div>
+        <aside class="an-col an-col-src" aria-label="Research sources"><h3 class="an-col-h">Sources <span>${num(slot.sources.length)}</span></h3><div id="anSourceRail">${sourcesRail(slot)}</div></aside>
       </div>
-      ${slot.status === "done" && slot.answer ? followUps(C, run) : ""}
       ${historyPanel(C, s, run.id)}
     </div>`;
   }
 
   function followUps(C, run) {
     const f = fields(C), used = new Set(store(C.id).order.map((id) => store(C.id).runs[id].question));
-    const next = (CFG().prompts || []).filter((p) => !used.has(fill(p.text, f)) && p.tab !== run.tab).slice(0, 3);
+    const next = (CFG().prompts || [])
+      .filter((p) => !used.has(fill(p.text, f)) && p.tab !== "sources")
+      .sort((a, b) => Number(b.tab === run.tab) - Number(a.tab === run.tab))
+      .slice(0, 3);
     if (!next.length) return "";
-    return `<div class="an-follow"><span>Follow up</span>${next
-      .map((p) => `<button class="an-chip" data-prompt="${esc(p.id)}">${esc(fill(p.text, f))}</button>`)
-      .join("")}</div>`;
+    return `<section class="an-follow"><h3>You may also want to ask</h3><div class="an-follow-list">${next
+      .map((p) => `<button class="an-follow-row" data-prompt="${esc(p.id)}"><span>${esc(fill(p.text, f))}</span><span class="an-follow-ask">Ask <b>→</b></span></button>`)
+      .join("")}</div></section>`;
   }
 
   function view(C) {
