@@ -54,6 +54,9 @@
   function errorState(title, text, retry) {
     return `<div class="empty-research"><h3>${esc(title)}</h3><p>${esc(text)}</p>${retry ? `<button class="more" id="${retry}">Retry live request</button>` : ''}</div>`;
   }
+  function companyTabs() {
+    return `<div class="company-tabs" role="tablist" aria-label="Company research views">${TABS.map(([k, l]) => `<button role="tab" aria-selected="${k === C.state.companyTab}" class="${k === C.state.companyTab ? 'on' : ''}" data-tab="${k}">${l}</button>`).join('')}</div>`;
+  }
   function projectHeader() {
     const { p, g, h, id } = C, v = h.VERIF[p.verification], website = p.links.find(l => l.type === 'website');
     const gh = g.repos[0]?.url;
@@ -74,7 +77,7 @@
         <div><span>Ecosystem graph</span><b>${h.num(p.relationship_count)}</b><small>evidence-cited relationships</small></div>
         <div><span>Research coverage</span><b>${p.completeness}%</b><small>of tracked registry fields</small></div>
       </div>
-      <div class="company-tabs" role="tablist" aria-label="Company research views">${TABS.map(([k, l]) => `<button role="tab" aria-selected="${k === C.state.companyTab}" class="${k === C.state.companyTab ? 'on' : ''}" data-tab="${k}">${l}</button>`).join('')}</div>`;
+      ${companyTabs()}`;
   }
   function researchNarrative() {
     const { p, g } = C, parts = [];
@@ -305,9 +308,10 @@
   function render(context) {
     C = context; C.state.companyTab = TABS.some(t => t[0] === C.state.companyTab) ? C.state.companyTab : 'brief'; C.state.companyPeriod ||= '90d'; C.state.marketDays ||= '30';
     const version = ++renderVersion;
-    C.view.innerHTML = projectHeader() + '<div id="companyContent" class="company-content"></div>';
-    document.querySelectorAll('.company-tabs button').forEach(b => b.onclick = () => { C.state.companyTab = b.dataset.tab; drawBody(); });
-    document.getElementById('exportResearch').onclick = exportResearch;
+    C.view.innerHTML = (C.state.companyTab === 'analyst' ? companyTabs() : projectHeader()) + '<div id="companyContent" class="company-content"></div>';
+    document.querySelectorAll('.company-tabs button').forEach(b => b.onclick = () => { C.state.companyTab = b.dataset.tab; render(context); });
+    const exportButton = document.getElementById('exportResearch');
+    if (exportButton) exportButton.onclick = exportResearch;
     drawBody(version);
   }
   window.CompanyDashboard = { render };
