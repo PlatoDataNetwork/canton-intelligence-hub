@@ -530,7 +530,7 @@ function research(sub) {
     <p class="lede">${esc(d.author)} · ${esc(d.date)}</p>
     <article class="rs-article"><p class="src">Loading article…</p></article>`;
     const art = view.querySelector('.rs-article');
-    fetch(d.file + '?v=2').then(r => { if (!r.ok) throw 0; return r.text(); }).then(h => { art.innerHTML = h; art.querySelectorAll('a[href^="http"]').forEach(a => { a.target = '_blank'; a.rel = 'noopener noreferrer'; }); }).catch(() => { art.innerHTML = '<p class="src">The article could not be loaded. Refresh to try again.</p>'; });
+    fetch(d.file + '?v=3').then(r => { if (!r.ok) throw 0; return r.text(); }).then(h => { art.innerHTML = h; art.querySelectorAll('a[href^="http"]').forEach(a => { a.target = '_blank'; a.rel = 'noopener noreferrer'; }); }).catch(() => { art.innerHTML = '<p class="src">The article could not be loaded. Refresh to try again.</p>'; });
     return;
   }
   view.innerHTML = `<div class="eyebrow">Research signals</div><h1>Research</h1><p class="lede">Published long-form research on the Canton Network and institutional tokenization.</p>
