@@ -27,5 +27,5 @@
 - [x] Add a visible DMCA and content-rights disclaimer.
 - [x] Verify article loading, fallback states, attribution, and mobile reading end to end.
 - [x] Obtain and review the White Paper on Canton source files.
-- [ ] Add the white paper to the Provenance navigation and render its full content.
-- [ ] Verify navigation, source attribution, document interactions, and mobile reading.
+- [x] Add the white paper to the Provenance navigation and render its full content.
+- [x] Verify navigation, source attribution, document interactions, and mobile reading.
