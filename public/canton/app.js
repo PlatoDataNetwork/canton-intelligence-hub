@@ -116,6 +116,10 @@ function overview() {
   const c = R.coverage.records, util = {}, roles = {}, st = {};
   R.projects.forEach(p => { p.utilities.forEach(u => util[u] = (util[u] || 0) + 1); p.roles.forEach(u => roles[u] = (roles[u] || 0) + 1); st[p.adoption.stage] = (st[p.adoption.stage] || 0) + 1; });
   const an = analysed(G.repos), c90 = an.filter(r => r.seed || r.canton_reference).reduce((a, r) => a + r.analysis.windows['90d'].commits, 0);
+  const socialTypes = new Set(['x', 'linkedin', 'discord', 'telegram', 'youtube', 'medium']);
+  const socialLinks = R.projects.flatMap(p => p.links).filter(l => socialTypes.has(l.type));
+  const socialProjects = R.projects.filter(p => p.links.some(l => socialTypes.has(l.type))).length;
+  const socialPlatforms = new Set(socialLinks.map(l => l.type)).size;
   const top = an.filter(r => r.momentum.score != null && (r.seed || r.canton_reference)).sort((a, b) => b.momentum.score - a.momentum.score).slice(0, 8);
   const f = R.community.forum.stats;
   const caps = [
@@ -141,6 +145,8 @@ function overview() {
     <div class="kpi"><b>${num(G.repos.length)}</b><span>Repositories tracked</span><small>${num(an.length)} analysed · ${num(Object.keys(G.orgs).length)} organisations</small></div>
     <div class="kpi"><b>${num(c90)}</b><span>Human commits, 90 days</span><small>seed orgs + Canton-referencing repos; bots excluded</small></div>
     <div class="kpi"><b>${num(R.news.length)}</b><span>News items indexed</span><small>canton.network news, press, blog</small></div>
+    <a class="kpi kpi-link" href="#/github" aria-label="Open GitHub Stats"><b>${num(Object.keys(G.orgs).length)}</b><span>GitHub Stats</span><small>organisations tracked · open intelligence →</small></a>
+    <a class="kpi kpi-link" href="#/community" aria-label="Open Social Stats"><b>${num(socialLinks.length)}</b><span>Social Stats</span><small>${num(socialProjects)} projects · ${num(socialPlatforms)} platforms · explore →</small></a>
   </div></div>
   <div class="grid g2">
     <div class="card"><h2>Projects by network utility</h2><p class="sub">Tags assigned by the official directory. A project can carry several.</p>${bars(Object.entries(util).sort((a, b) => b[1] - a[1]).map(([label, v]) => ({ label, v, href: '#/registry?util=' + encodeURIComponent(label) })), { unit: 'projects' })}</div>
