@@ -13,7 +13,7 @@ const config: Config = {
     site: "ir.fgcommunities.com",
     tagline: "Merchant banking, real estate and a stake in manufactured housing.",
   },
-  title: "FG Communities Holdings FGC Campaign",
+  title: "Canton Intelligence",
   description:
     "Campaign and market-intelligence dashboard for FG Communities Holdings Inc. (Nasdaq: FGC), the successor to FG Nexus, Fundamental Global, FG Financial Group and FG Group Holdings.",
   // The three things the company is today, per Note 1 of the 10-Q filed Aug 12, 2026: a manufactured
