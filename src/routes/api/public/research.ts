@@ -155,7 +155,7 @@ export const Route = createFileRoute("/api/public/research")({
 
         const response = new Response(stream, {
           headers: {
-            "Content-Type": "application/x-ndjson; charset=utf-8",
+            "Content-Type": "text/event-stream; charset=utf-8",
             "Cache-Control": "no-cache, no-transform",
             "X-Accel-Buffering": "no",
             "X-Content-Type-Options": "nosniff",
