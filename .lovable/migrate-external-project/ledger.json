@@ -1,0 +1,96 @@
+{
+  "source": "fgc-dashboard-source.zip",
+  "capabilities": [
+    {
+      "capability": "FGC campaign, calendar, intelligence, and website dashboard",
+      "source": "src/routes/index.tsx, src/dash/*, bundled images and research documents",
+      "outcome": "migrate",
+      "status": "pending",
+      "next_action": "Import the complete application and verify its main views."
+    },
+    {
+      "capability": "Analyst research threads and cited streaming answers",
+      "source": "src/routes/analyst*, src/analyst/*, /api/analyst and /api/web",
+      "outcome": "migrate",
+      "status": "pending",
+      "next_action": "Preserve Lovable AI streaming and optional You.com search; verify the available paths."
+    },
+    {
+      "capability": "Market Ask assistant with read-only data tools",
+      "source": "src/dash/Ask.tsx, src/lib/market-chat/*, /api/market-chat",
+      "outcome": "migrate",
+      "status": "pending",
+      "next_action": "Import the assistant and verify an answer with a follow-up."
+    },
+    {
+      "capability": "Public dashboard document store",
+      "source": "supabase/migrations/20261016000000_dashboard_docs.sql",
+      "outcome": "migrate",
+      "status": "pending",
+      "next_action": "Create dashboard_docs with public read-only access and no browser writes."
+    },
+    {
+      "capability": "Bundled dashboard records and live refresh",
+      "source": "src/dashboard.data.json and supabase/seed/insert/*.sql",
+      "outcome": "migrate",
+      "status": "pending",
+      "next_action": "Import every bundled record through a migration and compare counts with the snapshot."
+    },
+    {
+      "capability": "User accounts and authorization",
+      "source": "No sign-in flow, user table, ownership checks, or user export detected",
+      "outcome": "not_detected",
+      "status": "not_applicable",
+      "next_action": "No user migration is required; analyst threads remain in each reader's browser."
+    },
+    {
+      "capability": "Uploaded files and research assets",
+      "source": "public/, docs/press/, and bundled PDF/images",
+      "outcome": "migrate",
+      "status": "pending",
+      "next_action": "Copy referenced public assets and verify document and image links."
+    },
+    {
+      "capability": "Legacy intelligence and press-release links",
+      "source": "src/routes/intelligence.tsx and src/routes/pr.$campaign.tsx",
+      "outcome": "preserve",
+      "status": "pending",
+      "next_action": "Preserve configured redirects and real 404 responses for disabled or unknown aliases."
+    },
+    {
+      "capability": "External AI proxy for a separately hosted deployment",
+      "source": "/api/public/ai-proxy/v1/* with X-AI-Proxy-Secret verification",
+      "outcome": "preserve",
+      "status": "pending",
+      "next_action": "Keep secret verification; test rejection without configuring an external deployment."
+    },
+    {
+      "capability": "You.com live web search",
+      "source": "src/analyst/websearch.ts using YOU_API_KEY or YDC_API_KEY",
+      "outcome": "preserve",
+      "status": "pending",
+      "next_action": "Keep the explicit unconfigured fallback; request the existing key securely before live verification."
+    },
+    {
+      "capability": "SEC and market research snapshots",
+      "source": "src/dashboard.data.json, src/dashboard.filings.json, docs/research.md",
+      "outcome": "migrate",
+      "status": "pending",
+      "next_action": "Preserve dated sourced records without presenting them as live feeds."
+    },
+    {
+      "capability": "Schedules, payments, email, storage buckets, and webhooks",
+      "source": "No production schedule, payment, email, bucket, or webhook call sites detected",
+      "outcome": "not_detected",
+      "status": "not_applicable",
+      "next_action": "No cutover is required."
+    },
+    {
+      "capability": "Hosting cutover and publication",
+      "source": "Uploaded source was not deployed; current Lovable project has an existing published Canton URL",
+      "outcome": "migrate",
+      "status": "pending",
+      "next_action": "Verify the preview; do not publish without the user's instruction."
+    }
+  ]
+}

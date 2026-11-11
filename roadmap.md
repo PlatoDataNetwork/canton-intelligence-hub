@@ -1,8 +1,7 @@
-# Company intelligence dashboards
+# FGC dashboard import
 
-- [x] Rebuild every project page as a tabbed, research-led intelligence workspace.
-- [x] Add interactive website capture, live-site preview, and sourced site metadata.
-- [x] Add deeper per-company GitHub analytics with interactive periods and comparisons.
-- [x] Add verified token market mapping, live pricing, charts, supply and liquidity metrics.
-- [x] Add research export, responsive states, provenance, and unavailable-data handling.
-- [x] Verify several company types end to end and check the preview build.
+- [ ] Import the complete FGC campaign, calendar, intelligence, website, and analyst application.
+- [ ] Move the bundled dashboard records into Lovable Cloud with public read-only access.
+- [ ] Preserve the AI analyst, market assistant, document assets, legacy links, and optional web search.
+- [ ] Run the source tests and verify the main dashboard and AI flows in the preview.
+- [ ] Report any credentials or verification still needed; do not publish.
