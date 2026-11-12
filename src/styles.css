@@ -162,11 +162,11 @@
 }
 .site a { color: inherit; text-decoration: none; }
 .site-nav { position: sticky; top: 0; z-index: 20; background: var(--s-bg); border-bottom: 1px solid var(--s-line); }
-.site-nav-in { max-width: none; margin: 0 auto; height: 92px; padding-inline: 36px !important; padding: 0 24px; display: flex; align-items: center; gap: 28px; }
+.site-nav-in { max-width: none; margin: 0 auto; height: 76px; padding-inline: 32px !important; font-family: Helvetica, "Helvetica Neue", Arial, system-ui, sans-serif; padding: 0 24px; display: flex; align-items: center; gap: 28px; }
 .site-brand { font-weight: 600; letter-spacing: 0; font-size: 16px; line-height: 24px; white-space: nowrap; color: var(--s-ink); }
-.site-links { display: flex; gap: 40px; margin: 0 auto; font-size: 16px; color: var(--s-ink2); }
+.site-links { display: flex; gap: 32px; margin: 0 auto; font-size: 13px; color: var(--s-ink2); }
 .site-links a:hover, .site-links a.active { color: var(--s-ink); }
-.site-pill { display: inline-flex; align-items: center; gap: 9px; border: 1px solid var(--s-line); border-radius: 999px; padding: 12px 20px; font: 600 13px "JetBrains Mono", monospace; letter-spacing: .16em; text-transform: uppercase; }
+.site-pill { display: inline-flex; align-items: center; gap: 9px; border: 1px solid var(--s-line); border-radius: 999px; height: 36px; padding: 0 16px; font: 500 11px Helvetica, "Helvetica Neue", Arial, system-ui, sans-serif; letter-spacing: .16em; text-transform: uppercase; }
 .site-pill:hover { border-color: var(--s-lime); }
 .site-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--s-lime); box-shadow: 0 0 10px var(--s-lime); }
 .site-hero { position: relative; overflow: hidden; min-height: calc(100vh - 68px); display: grid; place-items: center; text-align: center; padding: 80px 24px; background-size: cover; background-position: center; }
