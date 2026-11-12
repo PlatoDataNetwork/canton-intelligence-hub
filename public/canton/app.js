@@ -100,10 +100,10 @@ function projGh(id) {
 
 /* ---------- navigation ---------- */
 const ROUTES = [
-  ['Overview', [['', 'Overview'], ['registry', 'Project registry'], ['github', 'GitHub intelligence']]],
-  ['Canton Universe', [['universe', '3D Universe']]],
-  ['Research signals', [['feed', 'Canton Signal Feed'], ['research', 'Research'], ['graph', 'Intelligence graph'], ['adoption', 'Institutional adoption'], ['divergence', 'Divergence monitor'], ['community', 'Community']]],
-  ['Provenance', [['coverage', 'Sources & coverage'], ['whitepaper', 'Canton Deep Dive'], ['method', 'Methodology']]],
+  ['Intelligence', [['', 'Overview'], ['registry', 'Registry'], ['github', 'GitHub']]],
+  ['Signals', [['feed', 'Feed'], ['research', 'Research'], ['universe', 'Universe']]],
+  ['Analysis', [['graph', 'Graph'], ['adoption', 'Adoption'], ['divergence', 'Divergence'], ['community', 'Community']]],
+  ['Provenance', [['coverage', 'Sources'], ['whitepaper', 'Whitepaper'], ['method', 'Methodology']]],
 ];
 function drawNav(cur) {
   nav.innerHTML = `<div class="brand"><span class="brand-kicker notranslate" translate="no">Canton</span><b class="notranslate" translate="no">Open Intelligence</b></div>` +
