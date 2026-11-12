@@ -13,6 +13,9 @@
   const idFor = url => { let h = 2166136261; const s = canon(url); for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return 'f' + (h >>> 0).toString(36); };
   const dateOf = item => Date.parse(item.published || item.age || '') || 0;
   const hostOf = url => { try { return new URL(url).hostname.replace(/^www\./, ''); } catch { return ''; } };
+  // Capitalize the first letter, plus any letter that follows a digit ("21shares" -> "21Shares"),
+  // while leaving brand-internal casing alone ("BitGo", "BNY", "ACME").
+  const capLabel = value => value.replace(/(^|[0-9])([a-z])/g, (m, p, c) => p + c.toUpperCase());
   const kindLabel = item => item.kind === 'github' ? 'GitHub activity' : item.origin === 'registry' ? ({ press_release: 'Press release', blog: 'Blog', news: 'News' }[item.kind] || 'Network update') : item.kind === 'news' ? 'News' : 'Web story';
   const topicOf = item => {
     const t = `${item.title} ${item.description}`.toLowerCase();
@@ -270,9 +273,9 @@
     if (state.source && !sources.includes(state.source)) state.source = '';
     if (state.project && state.project !== '__network' && !projectIds.includes(state.project)) state.project = '';
     const opt = (v, label) => `<option value="${esc(v)}"${v === state.source ? ' selected' : ''}>${esc(label)}</option>`;
-    $('#feedSource').innerHTML = opt('', 'All sources') + opt('type:web', 'All websites & news') + opt('type:github', 'All GitHub activity') + opt('host:canton.network', 'canton.network')
-      + `<optgroup label="Registry websites">${webProjects.map(p => opt('web:' + p.id, `${p.name} — ${hostOf(p.website)}`)).join('')}</optgroup>`
-      + `<optgroup label="GitHub repositories">${ghProjects.map(p => opt('gh:' + p.id, `${p.name} — GitHub`)).join('')}</optgroup>`;
+    $('#feedSource').innerHTML = opt('', 'All sources') + opt('type:web', 'All websites & news') + opt('type:github', 'All GitHub activity') + opt('host:canton.network', 'Canton Network')
+      + `<optgroup label="Registry websites">${webProjects.map(p => opt('web:' + p.id, capLabel(p.name))).join('')}</optgroup>`
+      + `<optgroup label="GitHub repositories">${ghProjects.map(p => opt('gh:' + p.id, `${capLabel(p.name)} — GitHub`)).join('')}</optgroup>`;
     $('#feedProject').innerHTML = '<option value="">Canton Registry</option><option value="__network">Canton</option>' + projectIds.map(id => `<option value="${esc(id)}"${id === state.project ? ' selected' : ''}>${esc(C.P[id].name)}</option>`).join('');
   }
   async function refresh() {
