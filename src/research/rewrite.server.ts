@@ -35,7 +35,7 @@ export async function rewriteAndStore(request: Request, url: string) {
 
 const BATCH = 5;
 const MAX_ATTEMPTS = 3;
-type RewriteState = { lockUntil?: number; pausedReason?: string; pausedAt?: string; lastRun?: string; lastResult?: unknown };
+type RewriteState = { lockUntil?: number; pausedReason?: string | undefined; pausedAt?: string | undefined; lastRun?: string; lastResult?: unknown };
 
 function statusOf(e: unknown): number | undefined {
   const x = e as { statusCode?: number; status?: number; cause?: { statusCode?: number } };
