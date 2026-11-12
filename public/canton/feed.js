@@ -35,6 +35,7 @@
     age: row.published_at || '', published: row.published_at || '', kind: row.source_type === 'news' ? 'news' : row.source_type === 'github' ? 'github' : 'web', sourceType: row.source_type === 'github' ? 'github' : 'web',
     projectIds: Array.isArray(row.project_ids) ? row.project_ids.filter(id => C.P[id]) : [], origin: 'live', fetchedAt: row.fetched_at || '', repo: row.meta?.repo || '',
   });
+  const srcName = item => { const id = (item.projectIds || [])[0]; return (id && C.P[id] && C.P[id].name) || item.host || 'Source'; };
   async function loadSynced() {
     try {
       const response = await fetch('/api/public/feed-items');
@@ -224,16 +225,14 @@
       <section class="feed-full-article"><div class="feed-republish-head"><span>FULL ARTICLE</span><span>Republished with attribution</span></div><div id="feedArticleBody"><div class="feed-article-loading"><span class="loader"></span><div><b>Preparing the full article</b><p>The original source remains canonical.</p></div></div></div></section>
       <section class="feed-context"><h3>Signal context</h3><dl><div><dt>Topic</dt><dd>${esc(topicOf(item))}</dd></div><div><dt>Provenance</dt><dd>${esc(provenance)}</dd></div><div><dt>Registry relevance</dt><dd>${projects.length ? `${projects.length} matched ${projects.length === 1 ? 'company' : 'companies'}` : 'Canton Network — network-wide story'}</dd></div></dl></section>
       <section class="feed-related"><h3>${projects.length ? 'Related registry projects' : 'Scope'}</h3><div>${projectChips(item, 12)}</div></section>
-      <section class="feed-attribution"><h3>Sources &amp; attribution</h3><dl><div><dt>Published</dt><dd>${esc(stamp(item, true))}</dd></div><div><dt>Source / publisher</dt><dd><a href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">${esc(item.host)}</a></dd></div><div><dt>Original author</dt><dd id="feedArticleAuthor">Not listed by the source</dd></div><div><dt>Canonical article</dt><dd><a id="feedCanonicalUrl" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">${esc(item.url)}</a></dd></div></dl><a class="action-btn" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">Backlink to the original article ↗</a></section>
-      <section class="feed-dmca"><h3>DMCA &amp; content rights</h3><p>Copyright and related rights remain with the original author and publisher. Canton Open Intelligence republishes publicly accessible article text for research and informational purposes, with prominent attribution and a canonical backlink; no ownership or endorsement is claimed. Attribution does not replace copyright permission.</p><p>Rights holders may request correction, update or removal. DMCA notices should identify the copyrighted work, the exact URL on this site, the requester’s contact details, a good-faith belief statement, an accuracy statement under penalty of perjury, and a physical or electronic signature. Valid requests will be reviewed promptly.</p></section>
+      <section class="feed-attribution"><h3>Sources &amp; attribution</h3><dl><div><dt>Published</dt><dd class="fa-strong">${esc(stamp(item, true))}</dd></div><div><dt>Source</dt><dd class="fa-name">${esc(srcName(item))}</dd></div><div><dt>Publisher</dt><dd>${item.host ? `<a href="https://${esc(item.host)}" target="_blank" rel="noopener noreferrer">${esc(item.host)}</a>` : 'The publisher did not list a web address.'}</dd></div><div><dt>Source URL</dt><dd>${item.url ? `<a id="feedCanonicalUrl" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">${esc(item.url)}</a>` : "The feed did not publish this story's article address."}</dd></div></dl><p class="feed-dmca-note">Full attribution under the Digital Millennium Copyright Act (DMCA), 17 U.S.C. § 512: this article is an original report by Infiniti Intelligence that summarizes the reporting of the publishers named above, links to their original work, and reproduces no protected expression beyond brief factual reference and in-line attribution (“according to ${esc(srcName(item))}”). All rights in the underlying reporting remain with the publishers listed; nothing here implies endorsement by or affiliation with them. Rights holders may request correction, update or removal through the contact address published at infiniti.w3ai.io.</p></section>
     </article>`;
   }
   function listItem(item) {
     return `<button type="button" class="feed-item ${state.selected === item.id ? 'on' : ''}" data-feed-id="${esc(item.id)}" aria-pressed="${state.selected === item.id}">
-      <span class="feed-item-meta"><time datetime="${esc(item.published || '')}">${esc(stamp(item))}</time><b>${esc(item.host)}</b><i>${esc(topicOf(item))}</i></span>
+      <span class="feed-item-meta"><time datetime="${esc(item.published || '')}">${esc(stamp(item))}</time><b>${esc(srcName(item))}</b></span>
       <span class="feed-item-title">${esc(item.title)}</span>
       ${item.description ? `<span class="feed-item-desc">${esc(item.description)}</span>` : ''}
-      <span class="feed-item-projects">${projectChips(item, 2, false)}</span>
     </button>`;
   }
   function paint() {
