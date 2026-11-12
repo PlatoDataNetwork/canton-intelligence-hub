@@ -7,6 +7,8 @@
   const state = { items: [], q: '', source: '', project: '', topic: '', time: '', selected: '', limit: 60, loading: false, error: '', cursor: 0, lastRefresh: 0, scanned: 0, total: 0, article: null, articleLoading: false, articleError: '' };
   const $ = (s, el = root) => el && el.querySelector(s);
   const esc = value => C.esc(value);
+  /* Inline SVG so the refresh mark never depends on a system glyph fallback. */
+  const REFRESH_ICON = '<svg class="feed-refresh-icon" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="21 4 21 10 15 10"></polyline><path d="M19.06 14.5a8 8 0 1 1-1.88-8.31L21 10"></path></svg>';
   const canon = url => { try { const u = new URL(url); u.hash = ''; u.search = ''; return u.href.replace(/\/$/, '').toLowerCase(); } catch { return String(url || '').toLowerCase(); } };
   const idFor = url => { let h = 2166136261; const s = canon(url); for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return 'f' + (h >>> 0).toString(36); };
   const dateOf = item => Date.parse(item.published || item.age || '') || 0;
@@ -252,7 +254,7 @@
     live.classList.toggle('scanning', state.loading);
     live.innerHTML = `<i></i>${state.loading ? 'SCANNING' : 'LIVE'}`;
     button.disabled = state.loading;
-    button.innerHTML = state.loading ? '<span class="feed-mini-spin"></span>Scanning registry…' : '<span aria-hidden="true">↻</span> Refresh feed';
+    button.innerHTML = state.loading ? '<span class="feed-mini-spin"></span><span>Scanning registry…</span>' : `${REFRESH_ICON}<span>Refresh feed</span>`;
     notice.hidden = !state.error;
     notice.textContent = state.error;
     $('#feedCoverage').textContent = state.scanned ? `Last live scan: ${state.scanned} of ${state.total || C.R.projects.length} registry companies · every refresh advances through the full registry` : `${C.R.projects.length} registry companies in the live-scan rotation · ${C.R.news.length} official stories indexed`;
@@ -314,7 +316,7 @@
     state.total = state.total || C.R.projects.length;
     state.items = merge([...staticItems(), ...cached]);
     root.innerHTML = `<section class="feed-page">
-      <header class="feed-head"><div><div class="eyebrow">Research signals</div><h1>Canton Signal Feed</h1><p class="lede">Network and registry-company intelligence, discovered from official sites and the live web.</p></div><div class="feed-head-actions"><span class="feed-live" id="feedLive"><i></i>LIVE</span><button type="button" class="action-btn" id="feedRefresh"><span aria-hidden="true">↻</span> Refresh feed</button></div></header>
+      <header class="feed-head"><div><div class="eyebrow">Research signals</div><h1>Canton Signal Feed</h1><p class="lede">Network and registry-company intelligence, discovered from official sites and the live web.</p></div><div class="feed-head-actions"><span class="feed-live" id="feedLive"><i></i>LIVE</span><button type="button" class="action-btn" id="feedRefresh">${REFRESH_ICON}<span>Refresh feed</span></button></div></header>
       <div class="feed-provenance"><span id="feedCoverage"></span><span>Only Canton Network and project-registry matches are included.</span></div>
       <div class="feed-notice" id="feedNotice" role="status" hidden></div>
       <div class="feed-workspace">
