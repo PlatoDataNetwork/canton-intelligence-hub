@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
+import { AnalystChat } from "@/components/AnalystChat";
 
 const LINKS = [
   { to: "/about", label: "Mission" },
@@ -55,6 +56,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
           </nav>
         </div>
       </footer>
+      <AnalystChat page={() => (typeof window !== "undefined" ? window.location.pathname : "/")} />
     </div>
   );
 }
