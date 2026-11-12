@@ -234,7 +234,7 @@
     return `<article class="feed-story">
       <div class="feed-story-top"><span>CANTON SIGNAL FEED</span><span class="feed-story-when"><span>${esc(stamp(item, true))}</span>${fullBtn()}</span></div>
       <h2>${esc(item.title)}</h2>
-      <div class="feed-story-byline"><span class="feed-source-dot"></span><b>${esc(srcName(item))}</b><span>·</span><span>${esc(kindLabel(item))}</span><span>·</span><span>${esc(relative(item) || 'Date unavailable')}</span><a class="feed-source-link" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">Source ↗</a></div>
+      <div class="feed-story-byline"><span class="feed-source-dot"></span><b>${esc(srcName(item))}</b><span>·</span><span>${esc(kindLabel(item))}</span><span>·</span><span>${esc(relative(item) || 'Date unavailable')}</span><span class="feed-story-links"><a class="feed-source-link" href="${esc(location.origin + '/feed/' + slugOf(item) + '/')}" target="_blank" rel="noopener" title="Open this story on its own page">Story page ↗</a><a class="feed-source-link" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">Source ↗</a></span></div>
       ${item.description ? `<p class="feed-summary">${esc(summary)}</p>` : ''}
       <section class="feed-full-article"><div id="feedArticleBody"><div class="feed-article-loading"><span class="loader"></span><div><b>Preparing the full article</b><p>The original source remains canonical.</p></div></div></div></section>
       <section class="feed-meta-grid"><div><span>Topic</span><b>${esc(topicOf(item))}</b></div><div><span>Provenance</span><b>${esc(provenance)}</b></div><div class="wide"><span>${projects.length ? 'Related projects' : 'Scope'}</span><div class="feed-meta-chips">${projectChips(item, 12)}</div></div></section>
