@@ -106,7 +106,7 @@ const ROUTES = [
   ['Provenance', [['coverage', 'Sources & coverage'], ['whitepaper', 'Canton Deep Dive'], ['method', 'Methodology']]],
 ];
 function drawNav(cur) {
-  nav.innerHTML = `<div class="brand"><b class="notranslate" translate="no">Open Intelligence</b></div>` +
+  nav.innerHTML = `<div class="brand"><span class="brand-kicker notranslate" translate="no">Canton</span><b class="notranslate" translate="no">Open Intelligence</b></div>` +
     ROUTES.map(([h, items]) => `<h6>${h}</h6>` + items.map(([k, l]) => `<a href="#/${k}" class="${cur === k ? 'on' : ''}">${l}</a>`).join('')).join('') +
     `<div class="stamp">Registry snapshot ${esc(R.generated)}<br>GitHub snapshot ${esc(G.generated)}<br>GitHub dashboards: authenticated API</div>`;
 }
