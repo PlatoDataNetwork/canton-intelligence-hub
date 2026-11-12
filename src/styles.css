@@ -209,7 +209,7 @@
 /* API & disclaimer pages */
 .site-id { display: flex; align-items: center; gap: 14px; flex: none; }
 .site-partner { display: inline-flex; align-items: center; flex: none; }
-.site-partner img { display: block; height: 22px; width: auto; }
+.site-partner img { display: block; height: 28px; width: auto; }
 .site-vr { width: 1px; height: 26px; background: var(--s-line); flex: none; }
 .site-inline { font: 500 13px/1.6 "JetBrains Mono", monospace; color: var(--s-ink); background: var(--s-panel); border: 1px solid var(--s-line); border-radius: 6px; padding: 2px 7px; white-space: nowrap; }
 .site-link { color: var(--s-lime); border-bottom: 1px solid color-mix(in oklab, var(--s-lime) 40%, transparent); }
