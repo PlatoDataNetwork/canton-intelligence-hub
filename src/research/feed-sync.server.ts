@@ -78,8 +78,12 @@ export async function runFeedSync() {
   if ((state.lockUntil ?? 0) > now) return { skipped: "another sync is running" };
   await db.from("feed_sync_state").upsert({ key: "main", value: { ...state, lockUntil: now + 10 * 60_000 } as never, updated_at: new Date().toISOString() });
 
-  const report = { web: 0, github: 0, owners: 0, errors: 0 };
+  const report = { web: 0, github: 0, owners: 0, muse: 0, errors: 0 };
   try {
+    // 0. Muse briefings, stored verbatim (never rewritten).
+    try { const { syncMuse } = await import("./muse-sync.server"); report.muse = await syncMuse(db, hashId); }
+    catch (e) { console.error("Muse sync failed", (e as Error).message); report.errors++; }
+
     // 1. Registry websites + Canton Network news, one rotating batch per run.
     const web = await scanCantonFeed(PROJECTS, state.webCursor ?? 0);
     const webRows: Row[] = web.items.map((i) => ({ id: hashId(i.url.split("#")[0]!.split("?")[0]!.replace(/\/$/, "").toLowerCase()), url: i.url, title: i.title, description: i.description, host: i.host, source_type: i.kind === "news" ? "news" : "web", project_ids: i.projectIds, published_at: Date.parse(i.age) ? new Date(i.age).toISOString() : null, meta: { favicon: i.favicon } }));
