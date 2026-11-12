@@ -438,6 +438,10 @@ html[data-theme=light] .pc-analyse:hover{background:#e6ff6a;box-shadow:0 3px 18p
 @media (max-width:900px){.feed-head{display:block}.feed-head-actions{justify-content:space-between;padding-top:14px}.feed-workspace{grid-template-columns:1fr;height:auto;min-height:0}.feed-stream{border-right:0;border-bottom:1px solid var(--line)}.feed-list{max-height:520px}.feed-detail{scroll-margin-top:62px;max-height:80vh}.feed-story{min-height:360px}.feed-ticker{margin-bottom:20px}}
 @media (max-width:520px){.feed-filter-grid{grid-template-columns:1fr}.feed-provenance{display:grid}.feed-story{padding:20px 16px}.feed-story-top{display:grid}.feed-story h2{font-size:21px}.feed-context dl>div{grid-template-columns:1fr;gap:2px}.feed-item-meta i{display:none}.feed-workspace{border-radius:10px}.feed-head-actions .action-btn{font-size:11px}}
 .feed-story{padding:24px 28px 28px}.feed-story h2{margin:14px 0 10px}
+.feed-story-top{align-items:center}.feed-story-when{display:inline-flex;align-items:center;gap:10px}
+.feed-full-btn{display:inline-grid;place-items:center;width:28px;height:28px;padding:0;border:1px solid var(--line2);border-radius:50%;background:var(--panel);color:var(--ink2);cursor:pointer;transition:color .15s,border-color .15s,background .15s}.feed-full-btn:hover{color:var(--blue2);border-color:var(--blue2);background:var(--panel2)}
+.feed-detail.feed-detail-full{position:fixed;inset:0;z-index:900;max-height:none;animation:companyIn .2s ease}.feed-detail-full .feed-story{max-width:900px;margin:0 auto;padding:32px 32px 48px}.feed-detail-full .feed-story h2{font-size:32px}
+body.feed-full-open{overflow:hidden}
 .feed-story-byline{padding-bottom:16px;border-bottom:1px solid var(--line)}
 .feed-source-link{margin-left:auto;padding:5px 11px;border:1px solid var(--line2);border-radius:999px;color:var(--ink);font-size:11.5px;text-decoration:none;transition:background .15s,border-color .15s}.feed-source-link:hover{border-color:var(--blue2);background:var(--panel2);color:var(--blue2)}
 .feed-story .feed-summary{margin:16px 0 0;font-size:15px;line-height:1.6;color:var(--ink)}
@@ -576,7 +580,7 @@ window.gtranslateSettings={default_language:"en",languages:["en","fr","de","es",
 <script src="research.js?v=4"></script>
 <script src="embeddable.js?v=1"></script>
 <script src="company.js?v=105"></script>
-<script src="feed.js?v=20"></script>
+<script src="feed.js?v=21"></script>
 <script src="whitepaper.js?v=2"></script>
 <script src="universe.js?v=4"></script>
 <script src="app.js?v=32"></script>

@@ -12,6 +12,12 @@
   const esc = value => C.esc(value);
   /* Inline SVG so the refresh mark never depends on a system glyph fallback. */
   const REFRESH_ICON = '<svg class="feed-refresh-icon" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="21 4 21 10 15 10"></polyline><path d="M19.06 14.5a8 8 0 1 1-1.88-8.31L21 10"></path></svg>';
+  const EXPAND_ICON = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>';
+  const COLLAPSE_ICON = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 14 10 14 10 20"></polyline><polyline points="20 10 14 10 14 4"></polyline><line x1="14" y1="10" x2="21" y2="3"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>';
+  let fullView = false;
+  const fullBtn = () => `<button type="button" class="feed-full-btn" data-feed-full aria-label="${fullView ? 'Exit full screen' : 'Open story in full screen'}" title="${fullView ? 'Exit full screen (Esc)' : 'Open in full screen'}">${fullView ? COLLAPSE_ICON : EXPAND_ICON}</button>`;
+  function setFull(on) { fullView = on; const d = $('#feedDetail'); if (!d) return; d.classList.toggle('feed-detail-full', on); document.body.classList.toggle('feed-full-open', on); const b = $('[data-feed-full]'); if (b) b.outerHTML = fullBtn(); if (on) d.scrollTop = 0; }
+  const onKey = e => { if (e.key === 'Escape' && fullView) setFull(false); };
   const canon = url => { try { const u = new URL(url); u.hash = ''; u.search = ''; return u.href.replace(/\/$/, '').toLowerCase(); } catch { return String(url || '').toLowerCase(); } };
   const idFor = url => { let h = 2166136261; const s = canon(url); for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return 'f' + (h >>> 0).toString(36); };
   const dateOf = item => Date.parse(item.published || item.age || '') || 0;
@@ -226,7 +232,7 @@
     const provenance = item.origin === 'registry' ? 'Official Canton Network registry index' : 'Live web scan, matched against the project registry';
     const first = projects[0];
     return `<article class="feed-story">
-      <div class="feed-story-top"><span>CANTON SIGNAL FEED</span><span>${esc(stamp(item, true))}</span></div>
+      <div class="feed-story-top"><span>CANTON SIGNAL FEED</span><span class="feed-story-when"><span>${esc(stamp(item, true))}</span>${fullBtn()}</span></div>
       <h2>${esc(item.title)}</h2>
       <div class="feed-story-byline"><span class="feed-source-dot"></span><b>${esc(srcName(item))}</b><span>·</span><span>${esc(kindLabel(item))}</span><span>·</span><span>${esc(relative(item) || 'Date unavailable')}</span><a class="feed-source-link" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">Source ↗</a></div>
       ${item.description ? `<p class="feed-summary">${esc(summary)}</p>` : ''}
@@ -325,6 +331,7 @@
       if (story) { wantSlug = ''; state.selected = story.dataset.feedId; paint(); if (window.innerWidth < 900) $('#feedDetail').scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
       if (e.target.closest('[data-feed-more]')) { state.limit += 60; paint(); return; }
       if (e.target.closest('[data-feed-clear]')) { state.q = ''; state.source = ''; state.project = ''; state.topic = ''; state.time = ''; $('#feedSearch').value = ''; $('#feedSource').value = ''; $('#feedProject').value = ''; $('#feedTopic').value = ''; $('#feedTime').value = ''; paint(); return; }
+      if (e.target.closest('[data-feed-full]')) { setFull(!fullView); return; }
       if (e.target.closest('#feedRefresh')) { refresh(); return; }
       if (e.target.closest('[data-article-retry]')) { loadArticle(state.items.find(i => i.id === state.selected), true); return; }
       const analyse = e.target.closest('[data-feed-analyse]');
@@ -349,9 +356,9 @@
       <div class="feed-ticker" id="feedTicker"></div>
     </section>`;
     syncOptions(); $('#feedSearch').value = state.q; $('#feedSource').value = state.source; $('#feedProject').value = state.project;
-    bind(); paint(); loadSynced();
+    bind(); paint(); loadSynced(); document.addEventListener('keydown', onKey);
     if (Date.now() - state.lastRefresh > 10 * 60 * 1000) refresh();
   }
-  function destroy() { if (controller) controller.abort(); if (articleController) articleController.abort(); controller = null; articleController = null; articleFor = ''; state.article = null; state.articleLoading = false; state.articleError = ''; state.loading = false; root = null; }
+  function destroy() { document.removeEventListener('keydown', onKey); fullView = false; document.body.classList.remove('feed-full-open'); if (controller) controller.abort(); if (articleController) articleController.abort(); controller = null; articleController = null; articleFor = ''; state.article = null; state.articleLoading = false; state.articleError = ''; state.loading = false; root = null; }
   window.CantonFeed = { render, destroy };
 })();
