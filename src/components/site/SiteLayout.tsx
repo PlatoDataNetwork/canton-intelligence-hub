@@ -6,10 +6,11 @@ import { AnalystChat } from "@/components/AnalystChat";
 
 const LINKS = [
   { to: "/about", label: "Mission" },
-  { to: "/ecosystem", label: "Ecosystem & Research" },
-  { to: "/api-docs", label: "API" },
+  { to: "/ecosystem", label: "Ecosystem" },
+  { to: "/research", label: "Research" },
   { to: "/community", label: "Community" },
   { to: "/disclaimer", label: "Disclaimer" },
+  { to: "/api-docs", label: "API" },
 ] as const;
 
 export function SiteLayout({ children }: { children: ReactNode }) {

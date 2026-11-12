@@ -17,6 +17,7 @@ import { Route as CommunityRouteImport } from './routes/community'
 import { Route as DisclaimerRouteImport } from './routes/disclaimer'
 import { Route as EcosystemRouteImport } from './routes/ecosystem'
 import { Route as McpRouteImport } from './routes/mcp'
+import { Route as ResearchRouteImport } from './routes/research'
 import { Route as Char91DotwellKnownChar93OauthProtectedResourceRouteImport } from './routes/[.well-known]/oauth-protected-resource'
 import { Route as AppIndexRouteImport } from './routes/app.index'
 import { Route as AppSplatRouteImport } from './routes/app.$'
@@ -69,6 +70,11 @@ const EcosystemRoute = EcosystemRouteImport.update({
 const McpRoute = McpRouteImport.update({
   id: '/mcp',
   path: '/mcp',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResearchRoute = ResearchRouteImport.update({
+  id: '/research',
+  path: '/research',
   getParentRoute: () => rootRouteImport,
 } as any)
 const Char91DotwellKnownChar93OauthProtectedResourceRoute =
@@ -148,6 +154,7 @@ export interface FileRoutesByFullPath {
   '/disclaimer': typeof DisclaimerRoute
   '/ecosystem': typeof EcosystemRoute
   '/mcp': typeof McpRoute
+  '/research': typeof ResearchRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/app/$': typeof AppSplatRoute
   '/app/': typeof AppIndexRoute
@@ -171,6 +178,7 @@ export interface FileRoutesByTo {
   '/disclaimer': typeof DisclaimerRoute
   '/ecosystem': typeof EcosystemRoute
   '/mcp': typeof McpRoute
+  '/research': typeof ResearchRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/app/$': typeof AppSplatRoute
   '/app': typeof AppIndexRoute
@@ -195,6 +203,7 @@ export interface FileRoutesById {
   '/disclaimer': typeof DisclaimerRoute
   '/ecosystem': typeof EcosystemRoute
   '/mcp': typeof McpRoute
+  '/research': typeof ResearchRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/app/$': typeof AppSplatRoute
   '/app/': typeof AppIndexRoute
@@ -220,6 +229,7 @@ export interface FileRouteTypes {
     | '/disclaimer'
     | '/ecosystem'
     | '/mcp'
+    | '/research'
     | '/.well-known/oauth-protected-resource'
     | '/app/$'
     | '/app/'
@@ -243,6 +253,7 @@ export interface FileRouteTypes {
     | '/disclaimer'
     | '/ecosystem'
     | '/mcp'
+    | '/research'
     | '/.well-known/oauth-protected-resource'
     | '/app/$'
     | '/app'
@@ -266,6 +277,7 @@ export interface FileRouteTypes {
     | '/disclaimer'
     | '/ecosystem'
     | '/mcp'
+    | '/research'
     | '/.well-known/oauth-protected-resource'
     | '/app/$'
     | '/app/'
@@ -290,6 +302,7 @@ export interface RootRouteChildren {
   DisclaimerRoute: typeof DisclaimerRoute
   EcosystemRoute: typeof EcosystemRoute
   McpRoute: typeof McpRoute
+  ResearchRoute: typeof ResearchRoute
   Char91DotwellKnownChar93OauthProtectedResourceRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   AppSplatRoute: typeof AppSplatRoute
   AppIndexRoute: typeof AppIndexRoute
@@ -361,6 +374,13 @@ declare module '@tanstack/react-router' {
       path: '/mcp'
       fullPath: '/mcp'
       preLoaderRoute: typeof McpRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/research': {
+      id: '/research'
+      path: '/research'
+      fullPath: '/research'
+      preLoaderRoute: typeof ResearchRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/.well-known/oauth-protected-resource': {
@@ -466,6 +486,7 @@ const rootRouteChildren: RootRouteChildren = {
   DisclaimerRoute: DisclaimerRoute,
   EcosystemRoute: EcosystemRoute,
   McpRoute: McpRoute,
+  ResearchRoute: ResearchRoute,
   Char91DotwellKnownChar93OauthProtectedResourceRoute:
     Char91DotwellKnownChar93OauthProtectedResourceRoute,
   AppSplatRoute: AppSplatRoute,

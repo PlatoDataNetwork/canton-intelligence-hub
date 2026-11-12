@@ -82,7 +82,7 @@ function Home() {
         </p>
         <div className="site-ctas" style={{ justifyContent: "flex-start" }}>
           <Link to="/community" className="site-btn primary">Join the community</Link>
-          <Link to="/ecosystem" className="site-btn ghost">Explore the research</Link>
+          <Link to="/research" className="site-btn ghost">Explore the research</Link>
         </div>
       </section>
     </SiteLayout>
