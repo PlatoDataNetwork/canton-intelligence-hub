@@ -432,6 +432,20 @@ html[data-theme=light] .pc-analyse:hover{background:#e6ff6a;box-shadow:0 3px 18p
 @media (max-width:1100px){.feed-workspace{grid-template-columns:minmax(340px,.9fr) minmax(0,1.1fr)}.feed-story{padding:22px}.feed-story h2{font-size:22px}}
 @media (max-width:900px){.feed-head{display:block}.feed-head-actions{justify-content:space-between;padding-top:14px}.feed-workspace{grid-template-columns:1fr;height:auto;min-height:0}.feed-stream{border-right:0;border-bottom:1px solid var(--line)}.feed-list{max-height:520px}.feed-detail{scroll-margin-top:62px;max-height:80vh}.feed-story{min-height:360px}.feed-ticker{margin-bottom:20px}}
 @media (max-width:520px){.feed-filter-grid{grid-template-columns:1fr}.feed-provenance{display:grid}.feed-story{padding:20px 16px}.feed-story-top{display:grid}.feed-story h2{font-size:21px}.feed-context dl>div{grid-template-columns:1fr;gap:2px}.feed-item-meta i{display:none}.feed-workspace{border-radius:10px}.feed-head-actions .action-btn{font-size:11px}}
+.feed-story{padding:24px 28px 28px}.feed-story h2{margin:14px 0 10px}
+.feed-story-byline{padding-bottom:16px;border-bottom:1px solid var(--line)}
+.feed-source-link{margin-left:auto;padding:5px 11px;border:1px solid var(--line2);border-radius:999px;color:var(--ink);font-size:11.5px;text-decoration:none;transition:background .15s,border-color .15s}.feed-source-link:hover{border-color:var(--blue2);background:var(--panel2);color:var(--blue2)}
+.feed-story .feed-summary{margin:16px 0 0;font-size:15px;line-height:1.6;color:var(--ink)}
+.feed-story .feed-full-article{margin-top:16px;padding-top:0;border-top:0}
+#feedArticleBody p{margin:0 0 12px}#feedArticleBody img{max-height:320px;width:auto;max-width:100%;margin:8px auto 14px;display:block;border-radius:10px}
+#feedArticleBody a{color:var(--blue2);text-underline-offset:3px;overflow-wrap:anywhere}
+.feed-meta-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;margin-top:22px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--line)}
+.feed-meta-grid>div{padding:11px 14px;background:var(--panel);min-width:0}.feed-meta-grid .wide{grid-column:1/-1}
+.feed-meta-grid span{display:block;margin-bottom:4px;color:var(--ink3);font:9.5px var(--mono);letter-spacing:.1em;text-transform:uppercase}.feed-meta-grid b{color:var(--ink2);font-size:12.5px;font-weight:500}
+.feed-meta-chips{display:flex;flex-wrap:wrap;gap:6px}
+.feed-story .feed-attribution{margin-top:16px}
+.feed-attribution dl{grid-template-columns:1fr 1fr;column-gap:20px}.feed-attribution dl>div:last-child{grid-column:1/-1}
+@media (max-width:520px){.feed-meta-grid,.feed-attribution dl{grid-template-columns:1fr}.feed-source-link{margin-left:0}}
 @media (prefers-reduced-motion:reduce){.feed-page,.feed-story,.feed-live i,.feed-mini-spin{animation:none!important;transition:none!important}}
 /* ---------- Canton Deep Dive ---------- */
 .wp-page{max-width:1180px;margin:0 auto;animation:companyIn .3s ease}
@@ -557,7 +571,7 @@ window.gtranslateSettings={default_language:"en",languages:["en","fr","de","es",
 <script src="research.js?v=4"></script>
 <script src="embeddable.js?v=1"></script>
 <script src="company.js?v=105"></script>
-<script src="feed.js?v=8"></script>
+<script src="feed.js?v=9"></script>
 <script src="whitepaper.js?v=2"></script>
 <script src="universe.js?v=4"></script>
 <script src="app.js?v=32"></script>
