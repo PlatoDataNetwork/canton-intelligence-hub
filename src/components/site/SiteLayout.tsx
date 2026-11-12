@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
+import { ThemeToggle } from "@/components/site/ThemeToggle";
 import { LangMenu } from "@/components/site/LangMenu";
 import { AnalystChat } from "@/components/AnalystChat";
 
@@ -25,7 +26,8 @@ export function SiteLayout({ children }: { children: ReactNode }) {
               translate="no"
               aria-label="Infiniti Signals, opens in a new tab"
             >
-              <img src="/partners/infiniti-signals.svg" alt="Infiniti Signals" width={163} height={25} />
+              <img className="logo-dark" src="/partners/infiniti-signals.svg" alt="Infiniti Signals" width={163} height={25} />
+              <img className="logo-light" src="/partners/infiniti-signals-light.svg" alt="" aria-hidden="true" width={163} height={25} />
             </a>
           </div>
           <nav className="site-links">
@@ -42,6 +44,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
             <a href="/app" className="site-pill">
               Dashboard <i className="site-dot" />
             </a>
+            <ThemeToggle />
             <LangMenu />
           </div>
         </div>
