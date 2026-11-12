@@ -30,33 +30,14 @@ export const Route = createFileRoute("/api/public/canton-article")({
         if (!parsed.success) return Response.json({ error: "A valid HTTPS article URL is required." }, { status: 400 });
 
         const url = parsed.data.url;
-        const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-        const db = supabaseAdmin;
+        const { getCachedArticle, rewriteAndStore } = await import("@/research/rewrite.server");
         try {
-          const { data: cached } = await db.from("feed_articles").select("article").eq("url", url).maybeSingle();
-          if (cached?.article) return Response.json({ article: cached.article, cached: true }, { headers: { "Cache-Control": "private, max-age=900" } });
+          const cached = await getCachedArticle(url);
+          if (cached) return Response.json({ article: cached, cached: true }, { headers: { "Cache-Control": "private, max-age=900" } });
         } catch (e) { console.error("feed_articles read failed", e); }
 
         try {
-          const { scrapeArticle } = await import("@/research/article.server");
-          const source = await scrapeArticle(parsed.data.url);
-          const apiKey = process.env["LOVABLE_API_KEY"];
-          if (!apiKey) return Response.json({ error: "Article rewriting is not configured." }, { status: 503 });
-          const { createResponsesCall, LOVABLE_AI_GATEWAY, RESEARCH_MODEL } = await import("@/research/responses");
-          const { result } = createResponsesCall(
-            request,
-            { baseURL: LOVABLE_AI_GATEWAY, apiKey, model: RESEARCH_MODEL },
-            [{ role: "user", content: `Source title: ${source.title}\nSource URL: ${source.sourceUrl}\n\nSource article:\n${source.markdown.slice(0, 60_000)}` }],
-            "You are an editor at Canton Open Intelligence. Rewrite the source article as an original news story in your own words: " +
-              "do not copy sentences, keep every fact, figure, name and date accurate, add nothing that is not in the source. " +
-              "Use a neutral, professional tone, a short lede paragraph, then 3-6 sections with '## ' headings, and short bullet lists where useful. " +
-              "Drop navigation, ads, cookie text, author bios and image captions. Do not repeat the headline. Return markdown only.",
-          );
-          const markdown = (await result.text).trim();
-          if (!markdown) return Response.json({ error: "The article could not be rewritten." }, { status: 502 });
-          const article = { ...source, markdown, truncated: false, rewritten: true };
-          const { error: saveError } = await db.from("feed_articles").upsert({ url, article });
-          if (saveError) console.error("feed_articles save failed", saveError.message);
+          const article = await rewriteAndStore(request, url);
           return Response.json({ article }, { headers: { "Cache-Control": "private, max-age=900" } });
         } catch (error) {
           const { ArticleScrapeError } = await import("@/research/article.server");

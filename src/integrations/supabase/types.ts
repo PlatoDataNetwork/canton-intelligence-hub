@@ -38,17 +38,26 @@ export type Database = {
       feed_articles: {
         Row: {
           article: Json
+          attempts: number
           created_at: string
+          error: string | null
+          status: string
           url: string
         }
         Insert: {
           article: Json
+          attempts?: number
           created_at?: string
+          error?: string | null
+          status?: string
           url: string
         }
         Update: {
           article?: Json
+          attempts?: number
           created_at?: string
+          error?: string | null
+          status?: string
           url?: string
         }
         Relationships: []

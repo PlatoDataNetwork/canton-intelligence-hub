@@ -17,6 +17,7 @@ import { Route as ApiPublicAnalystChatRouteImport } from './routes/api/public/an
 import { Route as ApiPublicCantonArticleRouteImport } from './routes/api/public/canton-article'
 import { Route as ApiPublicCantonFeedRouteImport } from './routes/api/public/canton-feed'
 import { Route as ApiPublicFeedItemsRouteImport } from './routes/api/public/feed-items'
+import { Route as ApiPublicFeedRewriteRouteImport } from './routes/api/public/feed-rewrite'
 import { Route as ApiPublicFeedSyncRouteImport } from './routes/api/public/feed-sync'
 import { Route as ApiPublicResearchRouteImport } from './routes/api/public/research'
 import { Route as ApiPublicResearchSearchRouteImport } from './routes/api/public/research-search'
@@ -64,6 +65,11 @@ const ApiPublicFeedItemsRoute = ApiPublicFeedItemsRouteImport.update({
   path: '/api/public/feed-items',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicFeedRewriteRoute = ApiPublicFeedRewriteRouteImport.update({
+  id: '/api/public/feed-rewrite',
+  path: '/api/public/feed-rewrite',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicFeedSyncRoute = ApiPublicFeedSyncRouteImport.update({
   id: '/api/public/feed-sync',
   path: '/api/public/feed-sync',
@@ -100,6 +106,7 @@ export interface FileRoutesByFullPath {
   '/api/public/canton-article': typeof ApiPublicCantonArticleRoute
   '/api/public/canton-feed': typeof ApiPublicCantonFeedRoute
   '/api/public/feed-items': typeof ApiPublicFeedItemsRoute
+  '/api/public/feed-rewrite': typeof ApiPublicFeedRewriteRoute
   '/api/public/feed-sync': typeof ApiPublicFeedSyncRoute
   '/api/public/research': typeof ApiPublicResearchRoute
   '/api/public/research-search': typeof ApiPublicResearchSearchRoute
@@ -115,6 +122,7 @@ export interface FileRoutesByTo {
   '/api/public/canton-article': typeof ApiPublicCantonArticleRoute
   '/api/public/canton-feed': typeof ApiPublicCantonFeedRoute
   '/api/public/feed-items': typeof ApiPublicFeedItemsRoute
+  '/api/public/feed-rewrite': typeof ApiPublicFeedRewriteRoute
   '/api/public/feed-sync': typeof ApiPublicFeedSyncRoute
   '/api/public/research': typeof ApiPublicResearchRoute
   '/api/public/research-search': typeof ApiPublicResearchSearchRoute
@@ -131,6 +139,7 @@ export interface FileRoutesById {
   '/api/public/canton-article': typeof ApiPublicCantonArticleRoute
   '/api/public/canton-feed': typeof ApiPublicCantonFeedRoute
   '/api/public/feed-items': typeof ApiPublicFeedItemsRoute
+  '/api/public/feed-rewrite': typeof ApiPublicFeedRewriteRoute
   '/api/public/feed-sync': typeof ApiPublicFeedSyncRoute
   '/api/public/research': typeof ApiPublicResearchRoute
   '/api/public/research-search': typeof ApiPublicResearchSearchRoute
@@ -148,6 +157,7 @@ export interface FileRouteTypes {
     | '/api/public/canton-article'
     | '/api/public/canton-feed'
     | '/api/public/feed-items'
+    | '/api/public/feed-rewrite'
     | '/api/public/feed-sync'
     | '/api/public/research'
     | '/api/public/research-search'
@@ -163,6 +173,7 @@ export interface FileRouteTypes {
     | '/api/public/canton-article'
     | '/api/public/canton-feed'
     | '/api/public/feed-items'
+    | '/api/public/feed-rewrite'
     | '/api/public/feed-sync'
     | '/api/public/research'
     | '/api/public/research-search'
@@ -178,6 +189,7 @@ export interface FileRouteTypes {
     | '/api/public/canton-article'
     | '/api/public/canton-feed'
     | '/api/public/feed-items'
+    | '/api/public/feed-rewrite'
     | '/api/public/feed-sync'
     | '/api/public/research'
     | '/api/public/research-search'
@@ -194,6 +206,7 @@ export interface RootRouteChildren {
   ApiPublicCantonArticleRoute: typeof ApiPublicCantonArticleRoute
   ApiPublicCantonFeedRoute: typeof ApiPublicCantonFeedRoute
   ApiPublicFeedItemsRoute: typeof ApiPublicFeedItemsRoute
+  ApiPublicFeedRewriteRoute: typeof ApiPublicFeedRewriteRoute
   ApiPublicFeedSyncRoute: typeof ApiPublicFeedSyncRoute
   ApiPublicResearchRoute: typeof ApiPublicResearchRoute
   ApiPublicResearchSearchRoute: typeof ApiPublicResearchSearchRoute
@@ -259,6 +272,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicFeedItemsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/feed-rewrite': {
+      id: '/api/public/feed-rewrite'
+      path: '/api/public/feed-rewrite'
+      fullPath: '/api/public/feed-rewrite'
+      preLoaderRoute: typeof ApiPublicFeedRewriteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/feed-sync': {
       id: '/api/public/feed-sync'
       path: '/api/public/feed-sync'
@@ -307,6 +327,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicCantonArticleRoute: ApiPublicCantonArticleRoute,
   ApiPublicCantonFeedRoute: ApiPublicCantonFeedRoute,
   ApiPublicFeedItemsRoute: ApiPublicFeedItemsRoute,
+  ApiPublicFeedRewriteRoute: ApiPublicFeedRewriteRoute,
   ApiPublicFeedSyncRoute: ApiPublicFeedSyncRoute,
   ApiPublicResearchRoute: ApiPublicResearchRoute,
   ApiPublicResearchSearchRoute: ApiPublicResearchSearchRoute,
