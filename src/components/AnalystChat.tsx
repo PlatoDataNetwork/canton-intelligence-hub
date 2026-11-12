@@ -167,7 +167,7 @@ export function AnalystChat({ page }: { page: () => string }) {
 }
 
 const CSS = `
-.ac-fab{position:fixed;right:22px;bottom:22px;z-index:60;width:60px;height:60px;border-radius:50%;border:1px solid rgba(230,255,106,.5);background:#111214;cursor:pointer;display:grid;place-items:center;box-shadow:0 0 0 0 rgba(230,255,106,.5),0 10px 30px rgba(0,0,0,.45);transition:transform .25s,box-shadow .25s,opacity .25s}
+.ac-fab{position:fixed;right:22px;bottom:22px;z-index:60;width:60px;height:60px;border-radius:50%;border:0;background:#111214;cursor:pointer;display:grid;place-items:center;box-shadow:0 0 0 0 rgba(230,255,106,.5),0 10px 30px rgba(0,0,0,.45);transition:transform .25s,box-shadow .25s,opacity .25s}
 .ac-fab:hover{transform:translateY(-2px) scale(1.05);box-shadow:0 0 28px rgba(230,255,106,.45),0 10px 30px rgba(0,0,0,.45)}
 .ac-fab img{width:34px;height:34px;transition:transform .6s}
 .ac-fab:hover img,.ac-fab.is-open img{transform:rotate(90deg)}
