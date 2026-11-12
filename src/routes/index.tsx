@@ -31,7 +31,7 @@ function Home() {
       <section className="site-hero" style={{ backgroundImage: `url(${hero.url})` }}>
         <div>
           <span className="site-badge"><i className="site-dot" /> Open to everyone — no login, no paywall</span>
-          <h1 className="site-h1">See the Canton Network.<br /><em>Clearly.</em></h1>
+          <h1 className="site-h1">Canton Open Intelligence.<br /><em>Community Centric.</em></h1>
           <p className="site-lead">
             Canton is where the world's institutions are quietly putting real assets on-chain. Canton Open
             Intelligence turns that ecosystem into something anyone can explore, understand and build on.
