@@ -173,10 +173,8 @@ export function PartnerBar() {
           {SidebarIcon}
         </button>
         <a
-          href="https://infiniti.w3ai.io/"
-          target="_blank"
-          rel="noreferrer"
-          aria-label="Infiniti Signals, opens in a new tab"
+          href="/"
+          aria-label="Infiniti Signals — home"
         >
           <img
             src="/partners/infiniti-signals.svg"

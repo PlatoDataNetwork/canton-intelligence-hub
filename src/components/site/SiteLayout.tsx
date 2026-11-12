@@ -20,12 +20,10 @@ export function SiteLayout({ children }: { children: ReactNode }) {
         <div className="site-nav-in">
           <div className="site-id">
             <a
-              href="https://infiniti.w3ai.io/"
-              target="_blank"
-              rel="noreferrer"
+              href="/"
               className="site-partner notranslate"
               translate="no"
-              aria-label="Infiniti Signals, opens in a new tab"
+              aria-label="Infiniti Signals — home"
             >
               <img className="logo-dark" src="/partners/infiniti-signals.svg" alt="Infiniti Signals" width={163} height={25} />
               <img className="logo-light" src="/partners/infiniti-signals-light.svg" alt="" aria-hidden="true" width={163} height={25} />
