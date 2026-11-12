@@ -356,9 +356,10 @@
       <div class="feed-ticker" id="feedTicker"></div>
     </section>`;
     syncOptions(); $('#feedSearch').value = state.q; $('#feedSource').value = state.source; $('#feedProject').value = state.project;
-    bind(); paint(); loadSynced(); document.addEventListener('keydown', onKey);
+    bind(); paint(); loadSynced(); autoTimer = setInterval(() => { if (!document.hidden) loadSynced(); }, 5 * 60 * 1000); document.addEventListener('keydown', onKey);
     if (Date.now() - state.lastRefresh > 10 * 60 * 1000) refresh();
   }
-  function destroy() { document.removeEventListener('keydown', onKey); fullView = false; if (controller) controller.abort(); if (articleController) articleController.abort(); controller = null; articleController = null; articleFor = ''; state.article = null; state.articleLoading = false; state.articleError = ''; state.loading = false; root = null; }
+  let autoTimer = null;
+  function destroy() { clearInterval(autoTimer); autoTimer = null; document.removeEventListener('keydown', onKey); fullView = false; if (controller) controller.abort(); if (articleController) articleController.abort(); controller = null; articleController = null; articleFor = ''; state.article = null; state.articleLoading = false; state.articleError = ''; state.loading = false; root = null; }
   window.CantonFeed = { render, destroy };
 })();
