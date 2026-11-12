@@ -14,9 +14,22 @@ export function SiteLayout({ children }: { children: ReactNode }) {
     <div className="site">
       <header className="site-nav">
         <div className="site-nav-in">
-          <Link to="/" className="site-brand notranslate">
-            Canton Open Intelligence
-          </Link>
+          <div className="site-id">
+            <a
+              href="https://infiniti.w3ai.io/"
+              target="_blank"
+              rel="noreferrer"
+              className="site-partner notranslate"
+              translate="no"
+              aria-label="Infiniti Signals, opens in a new tab"
+            >
+              <img src="/partners/infiniti-signals.svg" alt="Infiniti Signals" width={163} height={25} />
+            </a>
+            <span className="site-vr" aria-hidden="true" />
+            <Link to="/" className="site-brand notranslate">
+              Canton Open Intelligence
+            </Link>
+          </div>
           <nav className="site-links">
             {LINKS.map((l) => (
               <Link key={l.to} to={l.to} activeProps={{ className: "active" }}>
