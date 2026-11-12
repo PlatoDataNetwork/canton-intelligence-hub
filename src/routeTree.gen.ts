@@ -12,7 +12,9 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as SplatRouteImport } from './routes/$'
 import { Route as AboutRouteImport } from './routes/about'
+import { Route as ApiDocsRouteImport } from './routes/api-docs'
 import { Route as CommunityRouteImport } from './routes/community'
+import { Route as DisclaimerRouteImport } from './routes/disclaimer'
 import { Route as EcosystemRouteImport } from './routes/ecosystem'
 import { Route as McpRouteImport } from './routes/mcp'
 import { Route as Char91DotwellKnownChar93OauthProtectedResourceRouteImport } from './routes/[.well-known]/oauth-protected-resource'
@@ -44,9 +46,19 @@ const AboutRoute = AboutRouteImport.update({
   path: '/about',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiDocsRoute = ApiDocsRouteImport.update({
+  id: '/api-docs',
+  path: '/api-docs',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CommunityRoute = CommunityRouteImport.update({
   id: '/community',
   path: '/community',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DisclaimerRoute = DisclaimerRouteImport.update({
+  id: '/disclaimer',
+  path: '/disclaimer',
   getParentRoute: () => rootRouteImport,
 } as any)
 const EcosystemRoute = EcosystemRouteImport.update({
@@ -131,7 +143,9 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/$': typeof SplatRoute
   '/about': typeof AboutRoute
+  '/api-docs': typeof ApiDocsRoute
   '/community': typeof CommunityRoute
+  '/disclaimer': typeof DisclaimerRoute
   '/ecosystem': typeof EcosystemRoute
   '/mcp': typeof McpRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
@@ -152,7 +166,9 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/$': typeof SplatRoute
   '/about': typeof AboutRoute
+  '/api-docs': typeof ApiDocsRoute
   '/community': typeof CommunityRoute
+  '/disclaimer': typeof DisclaimerRoute
   '/ecosystem': typeof EcosystemRoute
   '/mcp': typeof McpRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
@@ -174,7 +190,9 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/$': typeof SplatRoute
   '/about': typeof AboutRoute
+  '/api-docs': typeof ApiDocsRoute
   '/community': typeof CommunityRoute
+  '/disclaimer': typeof DisclaimerRoute
   '/ecosystem': typeof EcosystemRoute
   '/mcp': typeof McpRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
@@ -197,7 +215,9 @@ export interface FileRouteTypes {
     | '/'
     | '/$'
     | '/about'
+    | '/api-docs'
     | '/community'
+    | '/disclaimer'
     | '/ecosystem'
     | '/mcp'
     | '/.well-known/oauth-protected-resource'
@@ -218,7 +238,9 @@ export interface FileRouteTypes {
     | '/'
     | '/$'
     | '/about'
+    | '/api-docs'
     | '/community'
+    | '/disclaimer'
     | '/ecosystem'
     | '/mcp'
     | '/.well-known/oauth-protected-resource'
@@ -239,7 +261,9 @@ export interface FileRouteTypes {
     | '/'
     | '/$'
     | '/about'
+    | '/api-docs'
     | '/community'
+    | '/disclaimer'
     | '/ecosystem'
     | '/mcp'
     | '/.well-known/oauth-protected-resource'
@@ -261,7 +285,9 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   SplatRoute: typeof SplatRoute
   AboutRoute: typeof AboutRoute
+  ApiDocsRoute: typeof ApiDocsRoute
   CommunityRoute: typeof CommunityRoute
+  DisclaimerRoute: typeof DisclaimerRoute
   EcosystemRoute: typeof EcosystemRoute
   McpRoute: typeof McpRoute
   Char91DotwellKnownChar93OauthProtectedResourceRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
@@ -302,11 +328,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AboutRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api-docs': {
+      id: '/api-docs'
+      path: '/api-docs'
+      fullPath: '/api-docs'
+      preLoaderRoute: typeof ApiDocsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/community': {
       id: '/community'
       path: '/community'
       fullPath: '/community'
       preLoaderRoute: typeof CommunityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/disclaimer': {
+      id: '/disclaimer'
+      path: '/disclaimer'
+      fullPath: '/disclaimer'
+      preLoaderRoute: typeof DisclaimerRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/ecosystem': {
@@ -421,7 +461,9 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   SplatRoute: SplatRoute,
   AboutRoute: AboutRoute,
+  ApiDocsRoute: ApiDocsRoute,
   CommunityRoute: CommunityRoute,
+  DisclaimerRoute: DisclaimerRoute,
   EcosystemRoute: EcosystemRoute,
   McpRoute: McpRoute,
   Char91DotwellKnownChar93OauthProtectedResourceRoute:

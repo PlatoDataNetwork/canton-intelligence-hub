@@ -217,7 +217,7 @@
 .site-method.get { color: var(--s-lime); border-color: color-mix(in oklab, var(--s-lime) 45%, var(--s-line)); }
 .site-method.post { color: var(--s-orange); border-color: color-mix(in oklab, var(--s-orange) 45%, var(--s-line)); }
 .site-tool { font: 600 17px "JetBrains Mono", monospace !important; letter-spacing: -.01em; }
-.site-args { margin-top: 14px; font: 500 11px "JetBrains Mono", monospace; letter-spacing: .06em; color: var(--s-ink3); text-transform: uppercase; }
+.site-args { margin-top: 14px; font: 500 11px "JetBrains Mono", monospace; letter-spacing: .06em; color: var(--s-ink2); text-transform: uppercase; }
 .site-block { border: 1px solid var(--s-line); background: var(--s-panel); border-radius: 14px; padding: 24px 26px; }
 .site-block h3 { font-size: 18px; letter-spacing: -.02em; margin: 0; }
 .site-block p { color: var(--s-ink2); font-size: 15px; line-height: 1.7; margin: 10px 0 0; }
