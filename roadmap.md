@@ -30,3 +30,4 @@
 - [x] Add the white paper to the Provenance navigation and render its full content.
 - [x] Verify navigation, source attribution, document interactions, and mobile reading.
 - [x] Signal Feed: dated/timestamped cards, hourly scheduled sync of registry websites + daily GitHub contributions, per-project source dropdown.
+- [x] Add GitHub and social link chips to every company spotlight article, generated from the registry snapshot.
