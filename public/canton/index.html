@@ -375,8 +375,8 @@ html[data-theme=light] .pc-analyse:hover{background:#e6ff6a;box-shadow:0 3px 18p
 .feed-live.scanning{color:var(--blue2)}.feed-live.scanning i{background:var(--blue2);animation:feedPulse 1s ease-in-out infinite}
 .feed-provenance{display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;margin-bottom:14px;color:var(--ink3);font-size:11.5px}
 .feed-notice{margin-bottom:14px;padding:10px 13px;border:1px solid color-mix(in oklab,var(--warn) 45%,var(--line));border-radius:9px;background:color-mix(in oklab,var(--warn) 8%,var(--panel));color:var(--ink2);font-size:12px}
-.feed-workspace{display:grid;grid-template-columns:minmax(390px,1fr) minmax(0,1fr);min-height:680px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--panel)}
-.feed-stream{min-width:0;border-right:1px solid var(--line)}
+.feed-workspace{display:grid;grid-template-columns:minmax(390px,1fr) minmax(0,1fr);height:clamp(560px,calc(100vh - 210px),900px);border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--panel)}
+.feed-stream{min-width:0;min-height:0;display:flex;flex-direction:column;border-right:1px solid var(--line)}
 .feed-controls{padding:12px;border-bottom:1px solid var(--line);background:var(--bg)}
 .feed-search{display:flex;align-items:center;gap:8px;height:36px;padding:0 11px;border:1px solid var(--line2);border-radius:8px;background:var(--panel);color:var(--ink3)}
 .feed-search:focus-within{border-color:var(--ink3)}
@@ -384,7 +384,7 @@ html[data-theme=light] .pc-analyse:hover{background:#e6ff6a;box-shadow:0 3px 18p
 .feed-filter-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:8px}
 .feed-filter-grid select{width:100%;min-width:0;height:34px;padding:5px 26px 5px 9px;font-size:11.5px;text-overflow:ellipsis}
 .feed-count{padding:10px 2px 0;color:var(--ink3);font:10px var(--mono);letter-spacing:.07em;text-transform:uppercase}
-.feed-list{max-height:720px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--line2) transparent}
+.feed-list{flex:1;min-height:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--line2) transparent}
 .feed-item{display:block;width:100%;min-height:64px;padding:12px 16px;border:0;border-bottom:1px solid var(--line);border-left:2px solid transparent;background:transparent;color:var(--ink);text-align:left;cursor:pointer;transition:background .16s,border-color .16s}
 .feed-item:hover{background:var(--panel2)}.feed-item.on{border-left-color:var(--blue2);background:var(--panel2)}
 .feed-item-meta{display:flex;align-items:center;gap:8px;min-width:0;color:var(--ink3);font:11px var(--mono);letter-spacing:.12em;text-transform:uppercase}
@@ -402,7 +402,7 @@ html[data-theme=light] .pc-analyse:hover{background:#e6ff6a;box-shadow:0 3px 18p
 .feed-no-results,.feed-detail-empty{display:grid;place-content:center;min-height:300px;padding:30px;text-align:center;color:var(--ink3)}
 .feed-no-results h3,.feed-detail-empty h2{color:var(--ink);font-size:16px}.feed-no-results p,.feed-detail-empty p{max-width:340px;margin:0 0 16px;font-size:12px}
 .feed-no-results .action-btn{justify-self:center}.feed-empty-mark{margin-bottom:12px;color:var(--blue2);font-size:34px}
-.feed-detail{min-width:0;background:var(--bg)}
+.feed-detail{min-width:0;min-height:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--line2) transparent;background:var(--bg)}
 .feed-story{padding:26px 28px 32px;animation:companyIn .2s ease}
 .feed-story-top{display:flex;justify-content:space-between;gap:14px;color:var(--ink3);font:9.5px var(--mono);letter-spacing:.1em}
 .feed-story h2{margin:20px 0 12px;font-size:25px;line-height:1.22;letter-spacing:-.025em}
@@ -430,7 +430,7 @@ html[data-theme=light] .pc-analyse:hover{background:#e6ff6a;box-shadow:0 3px 18p
 .feed-mini-spin{display:inline-block;width:11px;height:11px;border:1.5px solid var(--line2);border-top-color:var(--blue2);border-radius:50%;animation:spin .8s linear infinite}
 @keyframes feedPulse{50%{transform:scale(1.35);opacity:.55}}
 @media (max-width:1100px){.feed-workspace{grid-template-columns:minmax(340px,.9fr) minmax(0,1.1fr)}.feed-story{padding:22px}.feed-story h2{font-size:22px}}
-@media (max-width:900px){.feed-head{display:block}.feed-head-actions{justify-content:space-between;padding-top:14px}.feed-workspace{grid-template-columns:1fr;min-height:0}.feed-stream{border-right:0;border-bottom:1px solid var(--line)}.feed-list{max-height:520px}.feed-detail{scroll-margin-top:62px}.feed-story{min-height:360px}.feed-ticker{margin-bottom:20px}}
+@media (max-width:900px){.feed-head{display:block}.feed-head-actions{justify-content:space-between;padding-top:14px}.feed-workspace{grid-template-columns:1fr;height:auto;min-height:0}.feed-stream{border-right:0;border-bottom:1px solid var(--line)}.feed-list{max-height:520px}.feed-detail{scroll-margin-top:62px;max-height:80vh}.feed-story{min-height:360px}.feed-ticker{margin-bottom:20px}}
 @media (max-width:520px){.feed-filter-grid{grid-template-columns:1fr}.feed-provenance{display:grid}.feed-story{padding:20px 16px}.feed-story-top{display:grid}.feed-story h2{font-size:21px}.feed-context dl>div{grid-template-columns:1fr;gap:2px}.feed-item-meta i{display:none}.feed-workspace{border-radius:10px}.feed-head-actions .action-btn{font-size:11px}}
 @media (prefers-reduced-motion:reduce){.feed-page,.feed-story,.feed-live i,.feed-mini-spin{animation:none!important;transition:none!important}}
 /* ---------- Canton Deep Dive ---------- */
@@ -557,7 +557,7 @@ window.gtranslateSettings={default_language:"en",languages:["en","fr","de","es",
 <script src="research.js?v=4"></script>
 <script src="embeddable.js?v=1"></script>
 <script src="company.js?v=105"></script>
-<script src="feed.js?v=6"></script>
+<script src="feed.js?v=7"></script>
 <script src="whitepaper.js?v=2"></script>
 <script src="universe.js?v=4"></script>
 <script src="app.js?v=32"></script>
