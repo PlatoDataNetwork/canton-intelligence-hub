@@ -8,12 +8,21 @@ const bodySchema = z.object({
   url: z.string().url().max(1500).refine((value) => new URL(value).protocol === "https:", "Only HTTPS article URLs are supported."),
 });
 
+const PARTNER_ORIGINS = ["https://canton.w3ai.io"];
+function corsHeaders(request: Request): Record<string, string> {
+  const origin = request.headers.get("origin") || "";
+  return PARTNER_ORIGINS.includes(origin)
+    ? { "Access-Control-Allow-Origin": origin, "Access-Control-Allow-Methods": "POST, OPTIONS", "Access-Control-Allow-Headers": "Content-Type", Vary: "Origin" }
+    : {};
+}
+
 function sameOrigin(request: Request) {
   const host = new URL(request.url).host;
   const from = request.headers.get("origin") || request.headers.get("referer") || "";
   if (!from) return false;
   try {
-    return new URL(from).host === host;
+    const f = new URL(from);
+    return f.host === host || PARTNER_ORIGINS.includes(f.origin);
   } catch {
     return false;
   }
@@ -22,7 +31,17 @@ function sameOrigin(request: Request) {
 export const Route = createFileRoute("/api/public/canton-article")({
   server: {
     handlers: {
+      OPTIONS: async ({ request }) => new Response(null, { status: 204, headers: corsHeaders(request) }),
       POST: async ({ request }) => {
+        const res = await handle(request);
+        for (const [k, v] of Object.entries(corsHeaders(request))) res.headers.set(k, v);
+        return res;
+      },
+    },
+  },
+});
+
+async function handle(request: Request): Promise<Response> {
         if (!sameOrigin(request)) {
           return Response.json({ error: "This endpoint only serves requests from the site itself." }, { status: 403 });
         }
@@ -48,7 +67,4 @@ export const Route = createFileRoute("/api/public/canton-article")({
           console.error(`Article scrape failed: ${error instanceof Error ? error.message : error}`);
           return Response.json({ error: "The full article could not be retrieved. The source link and snippet remain available." }, { status: 502 });
         }
-      },
-    },
-  },
-});
+}

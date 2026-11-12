@@ -2,6 +2,8 @@
    Official registry news renders immediately; live web scans rotate through every
    registry company and persist locally so each visit builds on earlier scans. */
 (() => {
+  /* canton.w3ai.io (Vercel) has no backend keys, so stories come from the Lovable deployment there. */
+  const ARTICLE_API = /(^|\.)w3ai\.io$/.test(location.hostname) ? 'https://canton-ecosystem-compass.lovable.app/api/public/canton-article' : '/api/public/canton-article';
   const CACHE_KEY = 'ci-canton-feed-v1', ARTICLE_CACHE_KEY = 'ci-canton-articles-v2';
   let C = null, root = null, controller = null, articleController = null, articleFor = '';
   const state = { items: [], q: '', source: '', project: '', topic: '', time: '', selected: '', limit: 60, loading: false, error: '', cursor: 0, lastRefresh: 0, scanned: 0, total: 0, article: null, articleLoading: false, articleError: '' };
@@ -162,7 +164,7 @@
     state.articleLoading = true; renderArticle(item);
     articleController = new AbortController();
     try {
-      const ask = () => fetch('/api/public/canton-article', { method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: articleController.signal, body: JSON.stringify({ url: item.url }) });
+      const ask = () => fetch(ARTICLE_API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: articleController.signal, body: JSON.stringify({ url: item.url }) });
       let response = await ask();
       if (response.status === 429 || response.status >= 500) { await new Promise((r) => setTimeout(r, 4000)); if (articleFor !== item.id) return; response = await ask(); }
       const data = await response.json().catch(() => null);
