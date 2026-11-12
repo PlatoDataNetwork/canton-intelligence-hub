@@ -3,6 +3,7 @@
    registry company and persist locally so each visit builds on earlier scans. */
 (() => {
   /* canton.w3ai.io (Vercel) has no backend keys, so stories come from the Lovable deployment there. */
+  const API_BASE = /(^|\.)w3ai\.io$/.test(location.hostname) ? 'https://canton-ecosystem-compass.lovable.app' : '';
   const ARTICLE_API = /(^|\.)w3ai\.io$/.test(location.hostname) ? 'https://canton-ecosystem-compass.lovable.app/api/public/canton-article' : '/api/public/canton-article';
   const CACHE_KEY = 'ci-canton-feed-v1', ARTICLE_CACHE_KEY = 'ci-canton-articles-v2';
   let C = null, root = null, controller = null, articleController = null, articleFor = '';
@@ -45,7 +46,7 @@
   const srcName = item => { const id = (item.projectIds || [])[0]; return (id && C.P[id] && C.P[id].name) || item.host || 'Source'; };
   async function loadSynced() {
     try {
-      const response = await fetch('/api/public/feed-items');
+      const response = await fetch(API_BASE + '/api/public/feed-items');
       const data = await response.json().catch(() => null);
       if (!response.ok || !Array.isArray(data?.items)) return;
       if (Array.isArray(data.githubProjects)) C.GH_PROJECTS = data.githubProjects;
@@ -289,7 +290,7 @@
     state.loading = true; state.error = ''; paintChrome(); loadSynced();
     controller = new AbortController();
     try {
-      const response = await fetch('/api/public/canton-feed', { method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: controller.signal,
+      const response = await fetch(API_BASE + '/api/public/canton-feed', { method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: controller.signal,
         body: JSON.stringify({ cursor: state.cursor, projects: C.R.projects.map(p => ({ id: p.id, name: p.name, website: p.website || '' })) }) });
       const data = await response.json().catch(() => null);
       if (!response.ok) throw new Error(data?.error || 'Live news search could not be reached.');
