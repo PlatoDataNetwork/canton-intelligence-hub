@@ -4,7 +4,9 @@ import type { ReactNode } from "react";
 const LINKS = [
   { to: "/about", label: "Mission" },
   { to: "/ecosystem", label: "Ecosystem & Research" },
+  { to: "/api-docs", label: "API" },
   { to: "/community", label: "Community" },
+  { to: "/disclaimer", label: "Disclaimer" },
 ] as const;
 
 export function SiteLayout({ children }: { children: ReactNode }) {
