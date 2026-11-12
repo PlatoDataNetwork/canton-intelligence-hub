@@ -162,7 +162,9 @@
     state.articleLoading = true; renderArticle(item);
     articleController = new AbortController();
     try {
-      const response = await fetch('/api/public/canton-article', { method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: articleController.signal, body: JSON.stringify({ url: item.url }) });
+      const ask = () => fetch('/api/public/canton-article', { method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: articleController.signal, body: JSON.stringify({ url: item.url }) });
+      let response = await ask();
+      if (response.status === 429 || response.status >= 500) { await new Promise((r) => setTimeout(r, 4000)); if (articleFor !== item.id) return; response = await ask(); }
       const data = await response.json().catch(() => null);
       if (!response.ok) throw new Error(data?.error || 'The article source could not be retrieved.');
       if (!data?.article?.markdown) throw new Error('The source returned no readable article text.');

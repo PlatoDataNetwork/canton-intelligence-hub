@@ -40,6 +40,9 @@ export const Route = createFileRoute("/api/public/canton-article")({
           const article = await rewriteAndStore(request, url);
           return Response.json({ article }, { headers: { "Cache-Control": "private, max-age=900" } });
         } catch (error) {
+          // The background job may have saved this story meanwhile.
+          const saved = await getCachedArticle(url).catch(() => null);
+          if (saved) return Response.json({ article: saved, cached: true });
           const { ArticleScrapeError } = await import("@/research/article.server");
           if (error instanceof ArticleScrapeError) return Response.json({ error: error.message }, { status: error.status });
           console.error(`Article scrape failed: ${error instanceof Error ? error.message : error}`);
