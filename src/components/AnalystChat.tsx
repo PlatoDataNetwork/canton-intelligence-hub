@@ -167,9 +167,9 @@ export function AnalystChat({ page }: { page: () => string }) {
 }
 
 const CSS = `
-.ac-fab{position:fixed;right:22px;bottom:22px;z-index:60;width:60px;height:60px;border-radius:50%;border:0;background:#111214;cursor:pointer;display:grid;place-items:center;box-shadow:0 0 0 0 rgba(230,255,106,.5),0 10px 30px rgba(0,0,0,.45);transition:transform .25s,box-shadow .25s,opacity .25s}
-.ac-fab:hover{transform:translateY(-2px) scale(1.05);box-shadow:0 0 28px rgba(230,255,106,.45),0 10px 30px rgba(0,0,0,.45)}
-.ac-fab img{width:34px;height:34px;transition:transform .6s}
+.ac-fab{position:fixed;right:22px;bottom:22px;z-index:60;width:52px;height:52px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center;box-shadow:none;transition:transform .25s,box-shadow .25s,opacity .25s}
+.ac-fab:hover{transform:translateY(-2px) scale(1.05)}
+.ac-fab img{width:52px;height:52px;display:block;transition:transform .6s}
 .ac-fab:hover img,.ac-fab.is-open img{transform:rotate(90deg)}
 .ac-fab.is-open{opacity:0;pointer-events:none;transform:scale(.6)}
 .ac-scrim{position:fixed;inset:0;z-index:58;background:rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .3s}
