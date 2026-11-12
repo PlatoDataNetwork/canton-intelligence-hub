@@ -13,7 +13,7 @@
   function destroy() { cancelAnimationFrame(raf); cleanup.forEach(f => f()); cleanup = []; }
   async function render({ view, esc }) {
     destroy();
-    view.innerHTML = `<div class="eyebrow">Canton Universe</div><h1>Canton Universe</h1>
+    view.innerHTML = `<div class="eyebrow">Canton Galaxy</div><h1>Canton Galaxy</h1>
     <p class="lede">Every page, article and press release on canton.network, arranged as a solar system. Drag to rotate, scroll to zoom, click a planet to read it.</p>
     <div class="uv-bar"><input class="uv-q" type="search" placeholder="Search titles and text…" aria-label="Search"><div class="uv-chips"></div><select class="uv-year" aria-label="Year"><option value="">All years</option></select></div>
     <div class="uv-wrap"><div class="uv-stage"><canvas></canvas><div class="uv-hint">Drag · Scroll · Click</div><div class="uv-count"></div></div><aside class="uv-side"><p class="muted">Loading the universe…</p></aside></div>`;

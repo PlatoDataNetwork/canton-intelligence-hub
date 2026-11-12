@@ -101,7 +101,7 @@ function projGh(id) {
 /* ---------- navigation ---------- */
 const ROUTES = [
   ['Intelligence', [['', 'Overview'], ['registry', 'Registry'], ['github', 'GitHub']]],
-  ['Signals', [['feed', 'Feed'], ['research', 'Research'], ['universe', 'Universe']]],
+  ['Signals', [['feed', 'Feed'], ['research', 'Research'], ['universe', 'Galaxy']]],
   ['Analysis', [['graph', 'Graph'], ['adoption', 'Adoption'], ['divergence', 'Divergence'], ['community', 'Community']]],
   ['Provenance', [['coverage', 'Sources'], ['whitepaper', 'Whitepaper'], ['method', 'Methodology']]],
 ];
