@@ -2,7 +2,7 @@
    Official registry news renders immediately; live web scans rotate through every
    registry company and persist locally so each visit builds on earlier scans. */
 (() => {
-  const CACHE_KEY = 'ci-canton-feed-v1', ARTICLE_CACHE_KEY = 'ci-canton-articles-v1';
+  const CACHE_KEY = 'ci-canton-feed-v1', ARTICLE_CACHE_KEY = 'ci-canton-articles-v2';
   let C = null, root = null, controller = null, articleController = null, articleFor = '';
   const state = { items: [], q: '', source: '', project: '', topic: '', time: '', selected: '', limit: 60, loading: false, error: '', cursor: 0, lastRefresh: 0, scanned: 0, total: 0, article: null, articleLoading: false, articleError: '' };
   const $ = (s, el = root) => el && el.querySelector(s);
