@@ -16,7 +16,7 @@
   const COLLAPSE_ICON = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 14 10 14 10 20"></polyline><polyline points="20 10 14 10 14 4"></polyline><line x1="14" y1="10" x2="21" y2="3"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>';
   let fullView = false;
   const fullBtn = () => `<button type="button" class="feed-full-btn" data-feed-full aria-label="${fullView ? 'Exit full screen' : 'Open story in full screen'}" title="${fullView ? 'Exit full screen (Esc)' : 'Open in full screen'}">${fullView ? COLLAPSE_ICON : EXPAND_ICON}</button>`;
-  function setFull(on) { fullView = on; const d = $('#feedDetail'); if (!d) return; d.classList.toggle('feed-detail-full', on); document.body.classList.toggle('feed-full-open', on); const b = $('[data-feed-full]'); if (b) b.outerHTML = fullBtn(); if (on) d.scrollTop = 0; }
+  function setFull(on) { fullView = on; const d = $('#feedDetail'); if (!d) return; d.classList.toggle('feed-detail-full', on); const b = $('[data-feed-full]'); if (b) b.outerHTML = fullBtn(); if (on) d.scrollTop = 0; }
   const onKey = e => { if (e.key === 'Escape' && fullView) setFull(false); };
   const canon = url => { try { const u = new URL(url); u.hash = ''; u.search = ''; return u.href.replace(/\/$/, '').toLowerCase(); } catch { return String(url || '').toLowerCase(); } };
   const idFor = url => { let h = 2166136261; const s = canon(url); for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return 'f' + (h >>> 0).toString(36); };
@@ -359,6 +359,6 @@
     bind(); paint(); loadSynced(); document.addEventListener('keydown', onKey);
     if (Date.now() - state.lastRefresh > 10 * 60 * 1000) refresh();
   }
-  function destroy() { document.removeEventListener('keydown', onKey); fullView = false; document.body.classList.remove('feed-full-open'); if (controller) controller.abort(); if (articleController) articleController.abort(); controller = null; articleController = null; articleFor = ''; state.article = null; state.articleLoading = false; state.articleError = ''; state.loading = false; root = null; }
+  function destroy() { document.removeEventListener('keydown', onKey); fullView = false; if (controller) controller.abort(); if (articleController) articleController.abort(); controller = null; articleController = null; articleFor = ''; state.article = null; state.articleLoading = false; state.articleError = ''; state.loading = false; root = null; }
   window.CantonFeed = { render, destroy };
 })();
