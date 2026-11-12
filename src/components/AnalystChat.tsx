@@ -124,7 +124,6 @@ export function AnalystChat({ page }: { page: () => string }) {
         onMouseLeave={() => window.clearTimeout(hoverTimer.current)}
       >
         <img src="/favicon.svg" alt="" />
-        <span className="ac-pulse" />
       </button>
       <div className={"ac-scrim" + (open ? " show" : "")} onClick={() => setOpen(false)} />
       <aside className={"ac-panel" + (open ? " show" : "")} aria-label="Infiniti analyst" aria-hidden={!open} translate="no">
@@ -172,9 +171,7 @@ const CSS = `
 .ac-fab:hover{transform:translateY(-2px) scale(1.05);box-shadow:0 0 28px rgba(230,255,106,.45),0 10px 30px rgba(0,0,0,.45)}
 .ac-fab img{width:34px;height:34px;transition:transform .6s}
 .ac-fab:hover img,.ac-fab.is-open img{transform:rotate(90deg)}
-.ac-pulse{position:absolute;inset:-1px;border-radius:50%;border:2px solid #e6ff6a;animation:acp 2.4s infinite;pointer-events:none}
 .ac-fab.is-open{opacity:0;pointer-events:none;transform:scale(.6)}
-@keyframes acp{0%{opacity:.7;transform:scale(1)}100%{opacity:0;transform:scale(1.55)}}
 .ac-scrim{position:fixed;inset:0;z-index:58;background:rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .3s}
 .ac-scrim.show{opacity:1;pointer-events:auto}
 .ac-panel{position:fixed;z-index:59;top:12px;right:12px;bottom:12px;width:min(440px,calc(100vw - 24px));display:flex;flex-direction:column;background:#0f1012;color:#e9e9ea;border:1px solid #26272b;border-radius:18px;box-shadow:0 24px 80px rgba(0,0,0,.6);transform:translateX(calc(100% + 24px));transition:transform .38s cubic-bezier(.2,.8,.2,1);font:14px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden}
@@ -213,5 +210,5 @@ const CSS = `
 .ac-input button:disabled{opacity:.4;cursor:default}
 .ac-panel footer{padding:0 12px 10px;color:#6f7076;font-size:11px;text-align:center}
 @media (max-width:640px){.ac-panel{top:0;right:0;bottom:0;width:100vw;border-radius:0;border:0}.ac-fab{right:14px;bottom:14px;width:54px;height:54px}}
-@media (prefers-reduced-motion:reduce){.ac-panel,.ac-fab,.ac-fab img{transition:none}.ac-pulse{animation:none}}
+@media (prefers-reduced-motion:reduce){.ac-panel,.ac-fab,.ac-fab img{transition:none}}
 `;
