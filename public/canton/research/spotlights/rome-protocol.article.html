@@ -1,0 +1,40 @@
+<p class="rs-byline"><em>By Infiniti Research · Published November 12, 2026</em></p>
+<p>Rome Protocol is a infrastructure provider that integrates Canton Network assets with the Solana and EVM ecosystems. By utilizing an EVM chain that operates as a sidecar to a Canton participant via external calls, Rome Protocol enables Canton-native assets to interact with Solana’s users, wallets, and liquidity pools. This architecture is significant for the Canton Network because it allows issuers to maintain strict control over asset rules, eligibility, and records on the Canton ledger while extending those assets into broader public blockchain markets.</p>
+
+<h2>What does Rome Protocol do?</h2>
+<p><a href="https://www.rome.builders/">Rome Protocol</a> provides a technical bridge that makes EVM and Solana one market. It allows developers to deploy EVM-compatible applications that can be accessed directly by Solana wallets and call Solana programs from within Solidity code. Through its "Janus Rome Solana EVM for Canton," the protocol creates a pathway where Canton assets are represented in external environments while the underlying <a href="https://www.canton.network/ecosystem">issuance and release</a> remains anchored to the Canton ledger.</p>
+<p>The protocol operates several live testnet applications, including Solgate, which connects Solana assets to AggLayer EVM chains, and the Rome Bridge, which facilitates the movement of USDC and SOL. For developers, the platform provides the "Rome Stack," which includes an oracle gateway and the ability to launch sovereign chains that use custom tokens for gas fees while settling transactions atomically on Solana.</p>
+
+<h2>How does Rome Protocol fit into the Canton Network?</h2>
+<p>Rome Protocol serves as a critical interoperability layer for the Canton ecosystem. According to directory data, the protocol's validator, identified as party <em>rome-protocol</em>, is already <a href="https://www.canton.network/ecosystem">onboarded to the Canton DevNet</a>. The integration ensures that Canton orders every Rome transaction, providing a synchronized ordering service for assets that cross between the private and public domains.</p>
+<p>The system utilizes the <a href="https://www.canton.network/ecosystem">CIP-0056 Canton token standard</a> as the backing mechanism for these interactions. When a transaction occurs, each confirmer recomputes the state on its own replica, and the result is only applied to the Solana side after Canton has committed the transaction. This ensures that the privacy and regulatory compliance features inherent to Canton are not bypassed when assets move into the Solana or EVM liquidity pools.</p>
+
+<h2>Who is Rome Protocol built for?</h2>
+<p>The platform is designed for asset issuers on the Canton Network who require access to public market liquidity without sacrificing the governance and eligibility rules of their native ledger. By using Rome, these issuers can reach Solana users and utilize <a href="https://www.rome.builders/">USDC on Solana</a> as a cash leg for transactions. It is also built for EVM developers who wish to serve Solana wallets from a single deployment without rewriting their entire codebase in Rust.</p>
+<p>Additionally, the protocol supports teams looking to launch their own sovereign chains. These teams can maintain their own fee policies and <a href="https://www.rome.builders/">keep 100% of gas fees</a> in their own treasury, while still benefiting from the built-in plumbing of the Rome ecosystem, such as explorers, oracle feeds, and compliance hooks.</p>
+
+<h2>What should readers watch?</h2>
+<p>Readers should monitor the development of the Solana wallet integration and the use of USDC on Solana as a cash leg, which are currently noted as being in development. While the "Janus" sidecar is currently live on devnet and functional from EVM wallets, the full expansion into the Solana ecosystem will mark a significant milestone for <a href="https://www.canton.network/ecosystem">Canton-to-public-chain</a> interoperability.</p>
+<p>Furthermore, the protocol is expanding its "Sovereign Chains" initiative. With two teams already committed to launching chains that feed into the Solana L1, the growth of this sub-ecosystem will demonstrate how Canton-governed assets can scale across multiple specialized execution environments.</p>
+
+<p><strong>CIP-0056</strong>: A Canton-specific token standard used as the backing mechanism for assets being bridged or represented across the Rome Protocol infrastructure.</p>
+
+<h2>Key facts</h2>
+<ul>
+  <li><strong>Roles</strong>: Validator</li>
+  <li><strong>Utilities</strong>: Interoperability</li>
+  <li><strong>Status</strong>: Live on DevNet</li>
+  <li><strong>Validator ID</strong>: rome-protocol</li>
+  <li><strong>Supported Environments</strong>: Canton, Solana, EVM, AggLayer</li>
+</ul>
+
+<h2>Sources</h2>
+<ul>
+  <li><a href="https://www.rome.builders/">Rome Protocol Official Website</a></li>
+  <li><a href="https://www.canton.network/ecosystem">Canton Network Ecosystem Directory</a></li>
+</ul>
+<h2>About the author</h2>
+<p><strong>Infiniti Research</strong></p>
+<p><em>On sources: this spotlight is based on Rome Protocol&#39;s public website and the Canton ecosystem directory. Last reviewed November 12, 2026.</em></p>
+<p><a href="https://www.rome.builders/">Visit Rome Protocol</a></p>
+<aside class="rs-disclaimer"><strong>Disclaimer</strong><p>This research was prepared with the assistance of artificial intelligence and reviewed by Infiniti Research. It is provided for informational purposes only and does not constitute financial, investment, legal or tax advice, or an offer or solicitation to buy or sell any security or digital asset. AI-assisted content may contain errors or omissions; verify all information with the original sources before making any decision.</p></aside>
