@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
+import { LangMenu } from "@/components/site/LangMenu";
 import { AnalystChat } from "@/components/AnalystChat";
 
 const LINKS = [
@@ -41,6 +42,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
             <a href="/app" className="site-pill">
               Dashboard <i className="site-dot" />
             </a>
+            <LangMenu />
           </div>
         </div>
       </header>

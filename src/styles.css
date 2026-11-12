@@ -230,3 +230,12 @@
 .site-actions { display: flex; gap: 14px; flex: none; }
 .site-actions .site-dot { background: oklch(0.78 0.2 150); box-shadow: none; }
 @media (max-width: 820px) { .site-nav-in { height: 68px; padding-inline: 16px !important; } .site-actions .site-pill:first-child { display: none; } }
+
+.site-actions { align-items: center; }
+.site-lang { position: relative; }
+.site-globe { width: 36px; height: 36px; display: grid; place-items: center; border-radius: 999px; border: 1px solid var(--s-line); background: transparent; color: var(--s-ink); cursor: pointer; }
+.site-globe:hover { border-color: var(--s-lime); }
+.site-lang-menu { position: absolute; right: 0; top: 46px; display: grid; min-width: 180px; max-height: 360px; overflow: auto; padding: 6px; border: 1px solid var(--s-line); border-radius: 12px; background: var(--s-bg); box-shadow: 0 12px 30px color-mix(in oklab, var(--s-bg) 60%, transparent); z-index: 30; }
+.site-lang-menu button { background: none; border: 0; text-align: left; padding: 7px 10px; border-radius: 6px; color: var(--s-ink2); cursor: pointer; font-size: 13px; }
+.site-lang-menu button:hover { color: var(--s-ink); background: color-mix(in oklab, var(--s-ink) 8%, transparent); }
+.gtranslate_wrapper { position: absolute; width: 1px; height: 1px; overflow: hidden; opacity: 0; pointer-events: none; }
