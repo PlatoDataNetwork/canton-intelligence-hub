@@ -3,7 +3,7 @@ import { AnalystChat } from "./AnalystChat";
 
 /** Hosts the static dashboard and mirrors its in-frame page to the address bar. */
 export function CantonFrame({ initialPath }: { initialPath: string }) {
-  const [src] = useState(() => `/canton/index.html?v=39#/${initialPath.replace(/^\//, "")}`);
+  const [src] = useState(() => `/canton/index.html?v=40#/${initialPath.replace(/^\//, "")}`);
   useEffect(() => {
     const onMessage = (e: MessageEvent) => {
       if (e.origin !== window.location.origin || e.data?.type !== "ci:route") return;
