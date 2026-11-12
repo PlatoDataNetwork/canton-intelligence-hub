@@ -163,8 +163,7 @@
 .site a { color: inherit; text-decoration: none; }
 .site-nav { position: sticky; top: 0; z-index: 20; background: color-mix(in oklab, var(--s-bg) 85%, transparent); backdrop-filter: blur(12px); border-bottom: 1px solid var(--s-line); }
 .site-nav-in { max-width: 1240px; margin: 0 auto; height: 68px; padding: 0 24px; display: flex; align-items: center; gap: 28px; }
-.site-brand { font-weight: 700; letter-spacing: -.02em; font-size: 17px; white-space: nowrap; }
-.site-brand span { color: var(--s-lime); }
+.site-brand { font-weight: 600; letter-spacing: 0; font-size: 16px; line-height: 24px; white-space: nowrap; color: var(--s-ink); }
 .site-links { display: flex; gap: 26px; margin: 0 auto; font-size: 14px; color: var(--s-ink2); }
 .site-links a:hover, .site-links a.active { color: var(--s-ink); }
 .site-pill { display: inline-flex; align-items: center; gap: 9px; border: 1px solid var(--s-line); border-radius: 999px; padding: 9px 18px; font: 600 11px "JetBrains Mono", monospace; letter-spacing: .14em; text-transform: uppercase; }

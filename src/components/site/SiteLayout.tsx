@@ -13,7 +13,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
       <header className="site-nav">
         <div className="site-nav-in">
           <Link to="/" className="site-brand notranslate">
-            Canton <span>Open</span> Intelligence
+            Canton Open Intelligence
           </Link>
           <nav className="site-links">
             {LINKS.map((l) => (
