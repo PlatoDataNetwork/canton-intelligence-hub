@@ -300,7 +300,7 @@
     $('#feedSource').innerHTML = opt('', 'All sources') + opt('type:web', 'All websites & news') + opt('type:github', 'All GitHub activity') + opt('host:canton.network', 'Canton Network')
       + `<optgroup label="Registry websites">${webProjects.map(p => opt('web:' + p.id, capLabel(p.name))).join('')}</optgroup>`
       + `<optgroup label="GitHub repositories">${ghProjects.map(p => opt('gh:' + p.id, `${capLabel(p.name)} — GitHub`)).join('')}</optgroup>`;
-    $('#feedProject').innerHTML = '<option value="">Canton Registry</option><option value="__network">Canton</option>' + projectIds.map(id => `<option value="${esc(id)}"${id === state.project ? ' selected' : ''}>${esc(C.P[id].name)}</option>`).join('');
+    $('#feedProject').innerHTML = '<option value="">Registry</option><option value="__network">Canton</option>' + projectIds.map(id => `<option value="${esc(id)}"${id === state.project ? ' selected' : ''}>${esc(C.P[id].name)}</option>`).join('');
   }
   async function refresh() {
     if (state.loading || !root) return;
