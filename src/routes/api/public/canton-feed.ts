@@ -45,6 +45,12 @@ export const Route = createFileRoute("/api/public/canton-feed")({
           if (!result.items.length && result.meta.failed === result.meta.scannedProjects.length + 1) {
             return Response.json({ error: "Live news search is unavailable right now. Registry stories are still shown." }, { status: 502 });
           }
+          try {
+            const { hashId } = await import("@/research/feed-sync.server");
+            const { supabaseAdmin: db } = await import("@/integrations/supabase/client.server");
+            const rows = result.items.map((i) => ({ id: hashId(i.url.split("#")[0]!.split("?")[0]!.replace(/\/$/, "").toLowerCase()), url: i.url, title: i.title, description: i.description, host: i.host, source_type: i.kind === "news" ? "news" : "web", project_ids: i.projectIds, published_at: Date.parse(i.age) ? new Date(i.age).toISOString() : null, meta: { favicon: i.favicon } }));
+            if (rows.length) await db.from("feed_items").upsert(rows as never, { onConflict: "id" });
+          } catch (e) { console.error(`Feed save failed: ${e instanceof Error ? e.message : e}`); }
           return Response.json(result, { headers: { "Cache-Control": "no-store" } });
         } catch (error) {
           console.error(`Canton feed failed: ${error instanceof Error ? error.message : error}`);

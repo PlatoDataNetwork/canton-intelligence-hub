@@ -15,7 +15,7 @@ export const Route = createFileRoute("/api/public/feed-items")({
         const { data, error } = await db.from("feed_items").select("id,url,title,description,host,source_type,project_ids,published_at,fetched_at,meta").order("published_at", { ascending: false, nullsFirst: false }).limit(1500);
         if (error) return Response.json({ error: "Feed is unavailable right now." }, { status: 502 });
         const githubProjects = [...new Set((sources as { github: { projectIds: string[] }[] }).github.flatMap((g) => g.projectIds))];
-        return Response.json({ items: data, githubProjects }, { headers: { "Cache-Control": "public, max-age=120" } });
+        return Response.json({ items: data, githubProjects }, { headers: { "Cache-Control": "public, max-age=30" } });
       },
     },
   },

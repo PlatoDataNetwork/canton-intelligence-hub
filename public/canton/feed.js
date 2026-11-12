@@ -77,7 +77,7 @@
     } catch { return []; }
   }
   function saveCache() {
-    try { localStorage.setItem(CACHE_KEY, JSON.stringify({ cursor: state.cursor, lastRefresh: state.lastRefresh, scanned: state.scanned, total: state.total, items: state.items.filter(i => i.origin === 'live').slice(0, 250) })); } catch { /* storage can be unavailable in private browsing */ }
+    try { localStorage.setItem(CACHE_KEY, JSON.stringify({ cursor: state.cursor, lastRefresh: state.lastRefresh, scanned: state.scanned, total: state.total, items: [] })); } catch { /* storage can be unavailable in private browsing */ }
   }
   function articleStore() {
     try { const value = JSON.parse(localStorage.getItem(ARTICLE_CACHE_KEY) || '{}'); return value && typeof value === 'object' ? value : {}; } catch { return {}; }
@@ -321,7 +321,8 @@
   }
   function render(context) {
     destroy(); C = context; root = C.view;
-    const cached = state.items.some(i => i.origin === 'live') ? state.items.filter(i => i.origin === 'live') : readCache();
+    readCache();
+    const cached = [];
     state.total = state.total || C.R.projects.length;
     state.items = merge([...staticItems(), ...cached]);
     root.innerHTML = `<section class="feed-page">
