@@ -242,8 +242,18 @@
       ${item.description ? `<span class="feed-item-desc">${esc(item.description)}</span>` : ''}
     </button>`;
   }
+  function slugOf(item) { return String(item?.title || '').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 90).replace(/-+$/, '') || 'story'; }
+  function slugFromHash() { const m = location.hash.match(/^#\/?feed\/([^/?]+)/); return m ? decodeURIComponent(m[1]) : ''; }
+  let wantSlug = '';
+  function syncSlug(item) {
+    const path = item ? `feed/${slugOf(item)}/` : 'feed';
+    if (location.hash.replace(/^#\/?/, '') === path) return;
+    history.replaceState(history.state, '', '#/' + path);
+    try { if (parent !== window) parent.postMessage({ type: 'ci:route', path }, location.origin); } catch (e) {}
+  }
   function paint() {
     if (!root || !root.isConnected) return;
+    if (wantSlug) { const hit = state.items.find(i => slugOf(i) === wantSlug); if (hit) { state.selected = hit.id; if (!filtered().some(i => i.id === hit.id)) { state.q = state.source = state.project = state.topic = state.time = ''; } wantSlug = ''; } }
     const rows = filtered();
     if (!rows.some(i => i.id === state.selected)) state.selected = rows[0]?.id || '';
     const selected = rows.find(i => i.id === state.selected) || null;
@@ -254,6 +264,7 @@
     $('#feedDetail').innerHTML = detail(selected);
     const nextArticle = selected?.id || '';
     if (nextArticle !== articleFor) loadArticle(selected); else renderArticle(selected);
+    if (!wantSlug) syncSlug(selected);
     const ticker = rows.slice(0, 12);
     $('#feedTicker').innerHTML = `<span class="feed-ticker-label">LATEST SIGNALS</span><div>${ticker.map(i => `<button type="button" data-feed-id="${esc(i.id)}">${esc(i.title)}</button>`).join('<i>◆</i>') || '<span>No matching headlines</span>'}</div>`;
     paintChrome();
@@ -311,7 +322,7 @@
     [['feedSource', 'source'], ['feedProject', 'project'], ['feedTopic', 'topic'], ['feedTime', 'time']].forEach(([id, key]) => $('#' + id).addEventListener('change', e => { state[key] = e.target.value; state.limit = 60; paint(); }));
     root.addEventListener('click', e => {
       const story = e.target.closest('[data-feed-id]');
-      if (story) { state.selected = story.dataset.feedId; paint(); if (window.innerWidth < 900) $('#feedDetail').scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+      if (story) { wantSlug = ''; state.selected = story.dataset.feedId; paint(); if (window.innerWidth < 900) $('#feedDetail').scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
       if (e.target.closest('[data-feed-more]')) { state.limit += 60; paint(); return; }
       if (e.target.closest('[data-feed-clear]')) { state.q = ''; state.source = ''; state.project = ''; state.topic = ''; state.time = ''; $('#feedSearch').value = ''; $('#feedSource').value = ''; $('#feedProject').value = ''; $('#feedTopic').value = ''; $('#feedTime').value = ''; paint(); return; }
       if (e.target.closest('#feedRefresh')) { refresh(); return; }
@@ -323,6 +334,7 @@
   function render(context) {
     destroy(); C = context; root = C.view;
     readCache();
+    wantSlug = slugFromHash();
     const cached = [];
     state.total = state.total || C.R.projects.length;
     state.items = merge([...staticItems(), ...cached]);
