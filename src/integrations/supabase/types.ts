@@ -35,6 +35,63 @@ export type Database = {
         }
         Relationships: []
       }
+      feed_items: {
+        Row: {
+          description: string
+          fetched_at: string
+          host: string
+          id: string
+          meta: Json
+          project_ids: string[]
+          published_at: string | null
+          source_type: string
+          title: string
+          url: string
+        }
+        Insert: {
+          description?: string
+          fetched_at?: string
+          host?: string
+          id: string
+          meta?: Json
+          project_ids?: string[]
+          published_at?: string | null
+          source_type?: string
+          title: string
+          url: string
+        }
+        Update: {
+          description?: string
+          fetched_at?: string
+          host?: string
+          id?: string
+          meta?: Json
+          project_ids?: string[]
+          published_at?: string | null
+          source_type?: string
+          title?: string
+          url?: string
+        }
+        Relationships: []
+      }
+      feed_sync_state: {
+        Row: {
+          key: string
+          updated_at: string
+          value: Json
+        }
+        Insert: {
+          key: string
+          updated_at?: string
+          value?: Json
+        }
+        Update: {
+          key?: string
+          updated_at?: string
+          value?: Json
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never

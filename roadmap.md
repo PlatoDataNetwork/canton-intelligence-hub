@@ -29,3 +29,4 @@
 - [x] Obtain and review the White Paper on Canton source files.
 - [x] Add the white paper to the Provenance navigation and render its full content.
 - [x] Verify navigation, source attribution, document interactions, and mobile reading.
+- [x] Signal Feed: dated/timestamped cards, hourly scheduled sync of registry websites + daily GitHub contributions, per-project source dropdown.

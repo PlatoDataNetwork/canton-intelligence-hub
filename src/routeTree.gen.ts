@@ -16,6 +16,8 @@ import { Route as Char91DotwellKnownChar93OauthProtectedResourceRouteImport } fr
 import { Route as ApiPublicAnalystChatRouteImport } from './routes/api/public/analyst-chat'
 import { Route as ApiPublicCantonArticleRouteImport } from './routes/api/public/canton-article'
 import { Route as ApiPublicCantonFeedRouteImport } from './routes/api/public/canton-feed'
+import { Route as ApiPublicFeedItemsRouteImport } from './routes/api/public/feed-items'
+import { Route as ApiPublicFeedSyncRouteImport } from './routes/api/public/feed-sync'
 import { Route as ApiPublicResearchRouteImport } from './routes/api/public/research'
 import { Route as ApiPublicResearchSearchRouteImport } from './routes/api/public/research-search'
 import { Route as ApiPublicResearchSuggestRouteImport } from './routes/api/public/research-suggest'
@@ -57,6 +59,16 @@ const ApiPublicCantonFeedRoute = ApiPublicCantonFeedRouteImport.update({
   path: '/api/public/canton-feed',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicFeedItemsRoute = ApiPublicFeedItemsRouteImport.update({
+  id: '/api/public/feed-items',
+  path: '/api/public/feed-items',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicFeedSyncRoute = ApiPublicFeedSyncRouteImport.update({
+  id: '/api/public/feed-sync',
+  path: '/api/public/feed-sync',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicResearchRoute = ApiPublicResearchRouteImport.update({
   id: '/api/public/research',
   path: '/api/public/research',
@@ -87,6 +99,8 @@ export interface FileRoutesByFullPath {
   '/api/public/analyst-chat': typeof ApiPublicAnalystChatRoute
   '/api/public/canton-article': typeof ApiPublicCantonArticleRoute
   '/api/public/canton-feed': typeof ApiPublicCantonFeedRoute
+  '/api/public/feed-items': typeof ApiPublicFeedItemsRoute
+  '/api/public/feed-sync': typeof ApiPublicFeedSyncRoute
   '/api/public/research': typeof ApiPublicResearchRoute
   '/api/public/research-search': typeof ApiPublicResearchSearchRoute
   '/api/public/research-suggest': typeof ApiPublicResearchSuggestRoute
@@ -100,6 +114,8 @@ export interface FileRoutesByTo {
   '/api/public/analyst-chat': typeof ApiPublicAnalystChatRoute
   '/api/public/canton-article': typeof ApiPublicCantonArticleRoute
   '/api/public/canton-feed': typeof ApiPublicCantonFeedRoute
+  '/api/public/feed-items': typeof ApiPublicFeedItemsRoute
+  '/api/public/feed-sync': typeof ApiPublicFeedSyncRoute
   '/api/public/research': typeof ApiPublicResearchRoute
   '/api/public/research-search': typeof ApiPublicResearchSearchRoute
   '/api/public/research-suggest': typeof ApiPublicResearchSuggestRoute
@@ -114,6 +130,8 @@ export interface FileRoutesById {
   '/api/public/analyst-chat': typeof ApiPublicAnalystChatRoute
   '/api/public/canton-article': typeof ApiPublicCantonArticleRoute
   '/api/public/canton-feed': typeof ApiPublicCantonFeedRoute
+  '/api/public/feed-items': typeof ApiPublicFeedItemsRoute
+  '/api/public/feed-sync': typeof ApiPublicFeedSyncRoute
   '/api/public/research': typeof ApiPublicResearchRoute
   '/api/public/research-search': typeof ApiPublicResearchSearchRoute
   '/api/public/research-suggest': typeof ApiPublicResearchSuggestRoute
@@ -129,6 +147,8 @@ export interface FileRouteTypes {
     | '/api/public/analyst-chat'
     | '/api/public/canton-article'
     | '/api/public/canton-feed'
+    | '/api/public/feed-items'
+    | '/api/public/feed-sync'
     | '/api/public/research'
     | '/api/public/research-search'
     | '/api/public/research-suggest'
@@ -142,6 +162,8 @@ export interface FileRouteTypes {
     | '/api/public/analyst-chat'
     | '/api/public/canton-article'
     | '/api/public/canton-feed'
+    | '/api/public/feed-items'
+    | '/api/public/feed-sync'
     | '/api/public/research'
     | '/api/public/research-search'
     | '/api/public/research-suggest'
@@ -155,6 +177,8 @@ export interface FileRouteTypes {
     | '/api/public/analyst-chat'
     | '/api/public/canton-article'
     | '/api/public/canton-feed'
+    | '/api/public/feed-items'
+    | '/api/public/feed-sync'
     | '/api/public/research'
     | '/api/public/research-search'
     | '/api/public/research-suggest'
@@ -169,6 +193,8 @@ export interface RootRouteChildren {
   ApiPublicAnalystChatRoute: typeof ApiPublicAnalystChatRoute
   ApiPublicCantonArticleRoute: typeof ApiPublicCantonArticleRoute
   ApiPublicCantonFeedRoute: typeof ApiPublicCantonFeedRoute
+  ApiPublicFeedItemsRoute: typeof ApiPublicFeedItemsRoute
+  ApiPublicFeedSyncRoute: typeof ApiPublicFeedSyncRoute
   ApiPublicResearchRoute: typeof ApiPublicResearchRoute
   ApiPublicResearchSearchRoute: typeof ApiPublicResearchSearchRoute
   ApiPublicResearchSuggestRoute: typeof ApiPublicResearchSuggestRoute
@@ -226,6 +252,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicCantonFeedRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/feed-items': {
+      id: '/api/public/feed-items'
+      path: '/api/public/feed-items'
+      fullPath: '/api/public/feed-items'
+      preLoaderRoute: typeof ApiPublicFeedItemsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/feed-sync': {
+      id: '/api/public/feed-sync'
+      path: '/api/public/feed-sync'
+      fullPath: '/api/public/feed-sync'
+      preLoaderRoute: typeof ApiPublicFeedSyncRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/research': {
       id: '/api/public/research'
       path: '/api/public/research'
@@ -266,6 +306,8 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicAnalystChatRoute: ApiPublicAnalystChatRoute,
   ApiPublicCantonArticleRoute: ApiPublicCantonArticleRoute,
   ApiPublicCantonFeedRoute: ApiPublicCantonFeedRoute,
+  ApiPublicFeedItemsRoute: ApiPublicFeedItemsRoute,
+  ApiPublicFeedSyncRoute: ApiPublicFeedSyncRoute,
   ApiPublicResearchRoute: ApiPublicResearchRoute,
   ApiPublicResearchSearchRoute: ApiPublicResearchSearchRoute,
   ApiPublicResearchSuggestRoute: ApiPublicResearchSuggestRoute,

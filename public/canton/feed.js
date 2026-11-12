@@ -11,7 +11,7 @@
   const idFor = url => { let h = 2166136261; const s = canon(url); for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return 'f' + (h >>> 0).toString(36); };
   const dateOf = item => Date.parse(item.published || item.age || '') || 0;
   const hostOf = url => { try { return new URL(url).hostname.replace(/^www\./, ''); } catch { return ''; } };
-  const kindLabel = item => item.origin === 'registry' ? ({ press_release: 'Press release', blog: 'Blog', news: 'News' }[item.kind] || 'Network update') : item.kind === 'news' ? 'News' : 'Web story';
+  const kindLabel = item => item.kind === 'github' ? 'GitHub activity' : item.origin === 'registry' ? ({ press_release: 'Press release', blog: 'Blog', news: 'News' }[item.kind] || 'Network update') : item.kind === 'news' ? 'News' : 'Web story';
   const topicOf = item => {
     const t = `${item.title} ${item.description}`.toLowerCase();
     if (/sec\b|regulat|commodity|compliance|legal|policy/.test(t)) return 'Regulation';
@@ -30,6 +30,22 @@
     id: idFor(item.url), url: item.url, title: item.title.trim(), description: String(item.description || ''), host: String(item.host || hostOf(item.url)), favicon: String(item.favicon || ''), age: String(item.age || ''), published: String(item.age || ''),
     kind: item.kind === 'news' ? 'news' : 'web', projectIds: Array.isArray(item.projectIds) ? item.projectIds.filter(id => C.P[id]) : [], origin: 'live', fetchedAt: new Date().toISOString(),
   });
+  const normaliseSynced = row => ({
+    id: idFor(row.url), url: row.url, title: String(row.title || '').trim(), description: String(row.description || ''), host: String(row.host || hostOf(row.url)), favicon: String(row.meta?.favicon || ''),
+    age: row.published_at || '', published: row.published_at || '', kind: row.source_type === 'news' ? 'news' : row.source_type === 'github' ? 'github' : 'web', sourceType: row.source_type === 'github' ? 'github' : 'web',
+    projectIds: Array.isArray(row.project_ids) ? row.project_ids.filter(id => C.P[id]) : [], origin: 'live', fetchedAt: row.fetched_at || '', repo: row.meta?.repo || '',
+  });
+  async function loadSynced() {
+    try {
+      const response = await fetch('/api/public/feed-items');
+      const data = await response.json().catch(() => null);
+      if (!response.ok || !Array.isArray(data?.items)) return;
+      if (Array.isArray(data.githubProjects)) C.GH_PROJECTS = data.githubProjects;
+      const rows = data.items.map(normaliseSynced).filter(validLive);
+      state.items = merge([...state.items, ...rows]);
+      if (root) { syncOptions(); paint(); }
+    } catch { /* registry stories remain */ }
+  }
   function merge(items) {
     const map = new Map();
     items.filter(validLive).forEach(raw => {
@@ -155,7 +171,13 @@
     const q = state.q.trim().toLowerCase(), now = Date.now(), span = { day: 864e5, week: 7 * 864e5, month: 30 * 864e5 }[state.time];
     return state.items.filter(item => {
       if (q && !`${item.title} ${item.description} ${item.host} ${(item.projectIds || []).map(id => C.P[id]?.name || '').join(' ')}`.toLowerCase().includes(q)) return false;
-      if (state.source && item.host !== state.source) return false;
+      if (state.source) {
+        const [kind, val] = state.source.split(':'), gh = item.sourceType === 'github' || item.kind === 'github';
+        if (kind === 'type' && (val === 'github') !== gh) return false;
+        if (kind === 'gh' && !(gh && (item.projectIds || []).includes(val))) return false;
+        if (kind === 'web' && (gh || !(item.projectIds || []).includes(val))) return false;
+        if (kind === 'host' && item.host !== val) return false;
+      }
       if (state.project === '__network' && (item.projectIds || []).length) return false;
       if (state.project && state.project !== '__network' && !(item.projectIds || []).includes(state.project)) return false;
       if (state.topic && topicOf(item) !== state.topic) return false;
@@ -167,6 +189,11 @@
     const d = dateOf(item);
     if (!d) return item.origin === 'registry' ? 'Undated' : 'Recently indexed';
     return new Date(d).toLocaleDateString('en-US', long ? { month: 'long', day: 'numeric', year: 'numeric' } : { month: 'short', day: 'numeric' });
+  }
+  function stamp(item, long = false) {
+    const d = dateOf(item); if (!d) return formatDate(item, long);
+    const dt = new Date(d), time = dt.toLocaleTimeString('en-US', long ? { hour: 'numeric', minute: '2-digit', timeZoneName: 'short' } : { hour: '2-digit', minute: '2-digit', hour12: false });
+    return `${dt.toLocaleDateString('en-US', long ? { month: 'short', day: 'numeric', year: 'numeric' } : { month: 'short', day: 'numeric' })} · ${time}`;
   }
   function relative(item) {
     const d = dateOf(item); if (!d) return '';
@@ -188,7 +215,7 @@
     const provenance = item.origin === 'registry' ? 'Official Canton Network registry index' : 'Live web scan, matched against the project registry';
     const first = projects[0];
     return `<article class="feed-story">
-      <div class="feed-story-top"><span>CANTON SIGNAL FEED</span><span>${esc(formatDate(item, true))}</span></div>
+      <div class="feed-story-top"><span>CANTON SIGNAL FEED</span><span>${esc(stamp(item, true))}</span></div>
       <h2>${esc(item.title)}</h2>
       <div class="feed-story-byline"><span class="feed-source-dot"></span><b>${esc(item.host)}</b><span>·</span><span>${esc(kindLabel(item))}</span><span>·</span><span>${esc(relative(item) || 'Source date unavailable')}</span></div>
       <div class="feed-attribution-strip">Originally published by <a href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">${esc(item.host)}</a>. <a href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">View the canonical source article ↗</a></div>
@@ -197,13 +224,13 @@
       <section class="feed-full-article"><div class="feed-republish-head"><span>FULL ARTICLE</span><span>Republished with attribution</span></div><div id="feedArticleBody"><div class="feed-article-loading"><span class="loader"></span><div><b>Preparing the full article</b><p>The original source remains canonical.</p></div></div></div></section>
       <section class="feed-context"><h3>Signal context</h3><dl><div><dt>Topic</dt><dd>${esc(topicOf(item))}</dd></div><div><dt>Provenance</dt><dd>${esc(provenance)}</dd></div><div><dt>Registry relevance</dt><dd>${projects.length ? `${projects.length} matched ${projects.length === 1 ? 'company' : 'companies'}` : 'Canton Network — network-wide story'}</dd></div></dl></section>
       <section class="feed-related"><h3>${projects.length ? 'Related registry projects' : 'Scope'}</h3><div>${projectChips(item, 12)}</div></section>
-      <section class="feed-attribution"><h3>Sources &amp; attribution</h3><dl><div><dt>Published</dt><dd>${esc(formatDate(item, true))}</dd></div><div><dt>Source / publisher</dt><dd><a href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">${esc(item.host)}</a></dd></div><div><dt>Original author</dt><dd id="feedArticleAuthor">Not listed by the source</dd></div><div><dt>Canonical article</dt><dd><a id="feedCanonicalUrl" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">${esc(item.url)}</a></dd></div></dl><a class="action-btn" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">Backlink to the original article ↗</a></section>
+      <section class="feed-attribution"><h3>Sources &amp; attribution</h3><dl><div><dt>Published</dt><dd>${esc(stamp(item, true))}</dd></div><div><dt>Source / publisher</dt><dd><a href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">${esc(item.host)}</a></dd></div><div><dt>Original author</dt><dd id="feedArticleAuthor">Not listed by the source</dd></div><div><dt>Canonical article</dt><dd><a id="feedCanonicalUrl" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">${esc(item.url)}</a></dd></div></dl><a class="action-btn" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">Backlink to the original article ↗</a></section>
       <section class="feed-dmca"><h3>DMCA &amp; content rights</h3><p>Copyright and related rights remain with the original author and publisher. Canton Open Intelligence republishes publicly accessible article text for research and informational purposes, with prominent attribution and a canonical backlink; no ownership or endorsement is claimed. Attribution does not replace copyright permission.</p><p>Rights holders may request correction, update or removal. DMCA notices should identify the copyrighted work, the exact URL on this site, the requester’s contact details, a good-faith belief statement, an accuracy statement under penalty of perjury, and a physical or electronic signature. Valid requests will be reviewed promptly.</p></section>
     </article>`;
   }
   function listItem(item) {
     return `<button type="button" class="feed-item ${state.selected === item.id ? 'on' : ''}" data-feed-id="${esc(item.id)}" aria-pressed="${state.selected === item.id}">
-      <span class="feed-item-meta"><time>${esc(formatDate(item))}</time><b>${esc(item.host)}</b><i>${esc(topicOf(item))}</i></span>
+      <span class="feed-item-meta"><time datetime="${esc(item.published || '')}">${esc(stamp(item))}</time><b>${esc(item.host)}</b><i>${esc(topicOf(item))}</i></span>
       <span class="feed-item-title">${esc(item.title)}</span>
       ${item.description ? `<span class="feed-item-desc">${esc(item.description)}</span>` : ''}
       <span class="feed-item-projects">${projectChips(item, 2, false)}</span>
@@ -235,16 +262,24 @@
     $('#feedCoverage').textContent = state.scanned ? `Last live scan: ${state.scanned} of ${state.total || C.R.projects.length} registry companies · every refresh advances through the full registry` : `${C.R.projects.length} registry companies in the live-scan rotation · ${C.R.news.length} official stories indexed`;
   }
   function syncOptions() {
-    const sources = [...new Set(state.items.map(i => i.host).filter(Boolean))].sort();
+    const byName = (a, b) => a.name.localeCompare(b.name);
+    const webProjects = C.R.projects.filter(p => p.website).sort(byName);
+    const ghIds = new Set(state.items.filter(i => i.kind === 'github').flatMap(i => i.projectIds || []));
+    (C.GH_PROJECTS || []).forEach(id => ghIds.add(id));
+    const ghProjects = [...ghIds].filter(id => C.P[id]).map(id => C.P[id]).sort(byName);
+    const sources = ['type:web', 'type:github', 'host:canton.network', ...webProjects.map(p => 'web:' + p.id), ...ghProjects.map(p => 'gh:' + p.id)];
     const projectIds = [...new Set(state.items.flatMap(i => i.projectIds || []))].filter(id => C.P[id]).sort((a, b) => C.P[a].name.localeCompare(C.P[b].name));
     if (state.source && !sources.includes(state.source)) state.source = '';
     if (state.project && state.project !== '__network' && !projectIds.includes(state.project)) state.project = '';
-    $('#feedSource').innerHTML = '<option value="">All sources</option>' + sources.map(s => `<option value="${esc(s)}"${s === state.source ? ' selected' : ''}>${esc(s)}</option>`).join('');
+    const opt = (v, label) => `<option value="${esc(v)}"${v === state.source ? ' selected' : ''}>${esc(label)}</option>`;
+    $('#feedSource').innerHTML = opt('', 'All sources') + opt('type:web', 'All websites & news') + opt('type:github', 'All GitHub activity') + opt('host:canton.network', 'canton.network')
+      + `<optgroup label="Registry websites">${webProjects.map(p => opt('web:' + p.id, `${p.name} — ${hostOf(p.website)}`)).join('')}</optgroup>`
+      + `<optgroup label="GitHub repositories">${ghProjects.map(p => opt('gh:' + p.id, `${p.name} — GitHub`)).join('')}</optgroup>`;
     $('#feedProject').innerHTML = '<option value="">All Canton & registry companies</option><option value="__network">Canton Network only</option>' + projectIds.map(id => `<option value="${esc(id)}"${id === state.project ? ' selected' : ''}>${esc(C.P[id].name)}</option>`).join('');
   }
   async function refresh() {
     if (state.loading || !root) return;
-    state.loading = true; state.error = ''; paintChrome();
+    state.loading = true; state.error = ''; paintChrome(); loadSynced();
     controller = new AbortController();
     try {
       const response = await fetch('/api/public/canton-feed', { method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: controller.signal,
@@ -293,7 +328,7 @@
       <div class="feed-ticker" id="feedTicker"></div>
     </section>`;
     syncOptions(); $('#feedSearch').value = state.q; $('#feedSource').value = state.source; $('#feedProject').value = state.project;
-    bind(); paint();
+    bind(); paint(); loadSynced();
     if (Date.now() - state.lastRefresh > 10 * 60 * 1000) refresh();
   }
   function destroy() { if (controller) controller.abort(); if (articleController) articleController.abort(); controller = null; articleController = null; articleFor = ''; state.article = null; state.articleLoading = false; state.articleError = ''; state.loading = false; root = null; }
