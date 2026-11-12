@@ -29,6 +29,14 @@ export const Route = createFileRoute("/api/public/canton-article")({
         const parsed = bodySchema.safeParse(await request.json().catch(() => null));
         if (!parsed.success) return Response.json({ error: "A valid HTTPS article URL is required." }, { status: 400 });
 
+        const url = parsed.data.url;
+        const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+        const db = supabaseAdmin;
+        try {
+          const { data: cached } = await db.from("feed_articles").select("article").eq("url", url).maybeSingle();
+          if (cached?.article) return Response.json({ article: cached.article, cached: true }, { headers: { "Cache-Control": "private, max-age=900" } });
+        } catch (e) { console.error("feed_articles read failed", e); }
+
         try {
           const { scrapeArticle } = await import("@/research/article.server");
           const source = await scrapeArticle(parsed.data.url);
@@ -47,6 +55,8 @@ export const Route = createFileRoute("/api/public/canton-article")({
           const markdown = (await result.text).trim();
           if (!markdown) return Response.json({ error: "The article could not be rewritten." }, { status: 502 });
           const article = { ...source, markdown, truncated: false, rewritten: true };
+          const { error: saveError } = await db.from("feed_articles").upsert({ url, article });
+          if (saveError) console.error("feed_articles save failed", saveError.message);
           return Response.json({ article }, { headers: { "Cache-Control": "private, max-age=900" } });
         } catch (error) {
           const { ArticleScrapeError } = await import("@/research/article.server");

@@ -35,6 +35,24 @@ export type Database = {
         }
         Relationships: []
       }
+      feed_articles: {
+        Row: {
+          article: Json
+          created_at: string
+          url: string
+        }
+        Insert: {
+          article: Json
+          created_at?: string
+          url: string
+        }
+        Update: {
+          article?: Json
+          created_at?: string
+          url?: string
+        }
+        Relationships: []
+      }
       feed_items: {
         Row: {
           description: string
