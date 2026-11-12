@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteLayout } from "@/components/site/SiteLayout";
-import hero from "@/assets/infiniti-loop.jpg.asset.json";
+import hero from "@/assets/infinity-mark.png.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
