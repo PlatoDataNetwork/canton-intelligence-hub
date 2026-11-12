@@ -25,10 +25,6 @@ export function SiteLayout({ children }: { children: ReactNode }) {
             >
               <img src="/partners/infiniti-signals.svg" alt="Infiniti Signals" width={163} height={25} />
             </a>
-            <span className="site-vr" aria-hidden="true" />
-            <Link to="/" className="site-brand notranslate">
-              Canton Open Intelligence
-            </Link>
           </div>
           <nav className="site-links">
             {LINKS.map((l) => (
