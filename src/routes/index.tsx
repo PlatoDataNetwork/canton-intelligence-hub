@@ -1,11 +1,12 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { CantonFrame } from "@/components/CantonFrame";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { SiteLayout } from "@/components/site/SiteLayout";
+import hero from "@/assets/infiniti-loop.jpg.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Canton Open Intelligence" },
-      { name: "description", content: "Research and analytics across the Canton ecosystem." },
+      { title: "Canton Open Intelligence — Open research for the Canton Network" },
+      { name: "description", content: "Free, open intelligence on every project building on the Canton Network: registry, GitHub activity, signals and research." },
       { property: "og:title", content: "Infiniti Signals — Vertical Intelligence for Canton Network" },
       { property: "og:description", content: "Vertical Intelligence. Vertical AI. Canton Network." },
       { property: "og:type", content: "website" },
@@ -14,9 +15,76 @@ export const Route = createFileRoute("/")({
       { name: "twitter:image", content: "https://canton-ecosystem-compass.lovable.app/og-image.png?v=3" },
     ],
   }),
-  component: Index,
+  component: Home,
 });
 
-function Index() {
-  return <CantonFrame initialPath="" />;
+const PILLARS = [
+  ["01", "The Registry", "Close to 400 Canton projects mapped in one place — what they build, who backs them and where to find them."],
+  ["02", "Code, not claims", "Thousands of public GitHub repositories tracked for commits, contributors and releases, so activity speaks for itself."],
+  ["03", "Signal Feed", "News from Canton and every registry company, gathered hourly and rewritten into clear, sourced briefings."],
+  ["04", "Research", "White papers, deep dives and comparisons written for builders, institutions and the curious alike."],
+];
+
+function Home() {
+  return (
+    <SiteLayout>
+      <section className="site-hero" style={{ backgroundImage: `url(${hero.url})` }}>
+        <div>
+          <span className="site-badge"><i className="site-dot" /> Open to everyone — no login, no paywall</span>
+          <h1 className="site-h1">See the Canton Network.<br /><em>Clearly.</em></h1>
+          <p className="site-lead">
+            Canton is where the world's institutions are quietly putting real assets on-chain. Canton Open
+            Intelligence turns that ecosystem into something anyone can explore, understand and build on.
+          </p>
+          <div className="site-ctas">
+            <a href="/app" className="site-btn primary">Open the dashboard →</a>
+            <Link to="/about" className="site-btn ghost">Read our mission</Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="site-sec">
+        <div className="site-eyebrow">Why it matters</div>
+        <h2 className="site-h2">The most important network in finance is also the hardest to see.</h2>
+        <p className="site-p">
+          Banks, exchanges and asset managers are tokenizing treasuries, equities and funds on Canton. But
+          the picture is scattered across press releases, private repos and hundreds of company websites.
+          We bring it together — openly, with every claim linked back to its source.
+        </p>
+        <div className="site-stats">
+          <div className="site-stat"><b>392</b><span>projects in the registry</span></div>
+          <div className="site-stat"><b>16k+</b><span>GitHub repositories tracked</span></div>
+          <div className="site-stat"><b>300+</b><span>Canton pages mapped</span></div>
+          <div className="site-stat"><b>Hourly</b><span>signal feed updates</span></div>
+        </div>
+      </section>
+
+      <section className="site-band">
+        <div className="site-sec">
+          <div className="site-eyebrow">What you get</div>
+          <h2 className="site-h2">Four lenses on one ecosystem.</h2>
+          <div className="site-grid">
+            {PILLARS.map(([n, t, d]) => (
+              <div className="site-card" key={n}>
+                <span className="site-num">{n}</span>
+                <h3>{t}</h3>
+                <p>{d}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="site-sec">
+        <p className="site-quote">
+          Intelligence should be <span>shared</span>, not hoarded. The more people who understand Canton,
+          the stronger it becomes.
+        </p>
+        <div className="site-ctas" style={{ justifyContent: "flex-start" }}>
+          <Link to="/community" className="site-btn primary">Join the community</Link>
+          <Link to="/ecosystem" className="site-btn ghost">Explore the research</Link>
+        </div>
+      </section>
+    </SiteLayout>
+  );
 }

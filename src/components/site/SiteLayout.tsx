@@ -1,0 +1,57 @@
+import { Link } from "@tanstack/react-router";
+import type { ReactNode } from "react";
+
+const LINKS = [
+  { to: "/about", label: "Mission" },
+  { to: "/ecosystem", label: "Ecosystem & Research" },
+  { to: "/community", label: "Community" },
+] as const;
+
+export function SiteLayout({ children }: { children: ReactNode }) {
+  return (
+    <div className="site">
+      <header className="site-nav">
+        <div className="site-nav-in">
+          <Link to="/" className="site-brand notranslate">
+            Canton <span>Open</span> Intelligence
+          </Link>
+          <nav className="site-links">
+            {LINKS.map((l) => (
+              <Link key={l.to} to={l.to} activeProps={{ className: "active" }}>
+                {l.label}
+              </Link>
+            ))}
+          </nav>
+          <a href="/app" className="site-pill">
+            Dashboard <i className="site-dot" />
+          </a>
+        </div>
+      </header>
+      <main>{children}</main>
+      <footer className="site-foot">
+        <div className="site-foot-in">
+          <span>© {new Date().getFullYear()} Canton Open Intelligence · by Infiniti Signals</span>
+          <nav>
+            {LINKS.map((l) => (
+              <Link key={l.to} to={l.to}>{l.label}</Link>
+            ))}
+            <a href="/app">Dashboard</a>
+          </nav>
+        </div>
+      </footer>
+    </div>
+  );
+}
+
+export function meta(title: string, description: string) {
+  return {
+    meta: [
+      { title },
+      { name: "description", content: description },
+      { property: "og:title", content: title },
+      { property: "og:description", content: description },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  };
+}

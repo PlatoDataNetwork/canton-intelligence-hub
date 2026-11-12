@@ -153,3 +153,56 @@
     color: var(--color-foreground);
   }
 }
+
+/* Community website */
+.site {
+  --s-bg: #0b0b0c; --s-panel: #111113; --s-line: #232327; --s-ink: #f2f2ee; --s-ink2: #a8a8b0; --s-ink3: #6e6e76;
+  --s-lime: #e6ff6a; --s-orange: #ff6a00;
+  background: var(--s-bg); color: var(--s-ink); min-height: 100vh; font-family: Inter, system-ui, sans-serif;
+}
+.site a { color: inherit; text-decoration: none; }
+.site-nav { position: sticky; top: 0; z-index: 20; background: color-mix(in oklab, var(--s-bg) 85%, transparent); backdrop-filter: blur(12px); border-bottom: 1px solid var(--s-line); }
+.site-nav-in { max-width: 1240px; margin: 0 auto; height: 68px; padding: 0 24px; display: flex; align-items: center; gap: 28px; }
+.site-brand { font-weight: 700; letter-spacing: -.02em; font-size: 17px; white-space: nowrap; }
+.site-brand span { color: var(--s-lime); }
+.site-links { display: flex; gap: 26px; margin: 0 auto; font-size: 14px; color: var(--s-ink2); }
+.site-links a:hover, .site-links a.active { color: var(--s-ink); }
+.site-pill { display: inline-flex; align-items: center; gap: 9px; border: 1px solid var(--s-line); border-radius: 999px; padding: 9px 18px; font: 600 11px "JetBrains Mono", monospace; letter-spacing: .14em; text-transform: uppercase; }
+.site-pill:hover { border-color: var(--s-lime); }
+.site-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--s-lime); box-shadow: 0 0 10px var(--s-lime); }
+.site-hero { position: relative; overflow: hidden; min-height: calc(100vh - 68px); display: grid; place-items: center; text-align: center; padding: 80px 24px; background-size: cover; background-position: center; }
+.site-hero::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at center, color-mix(in oklab, var(--s-bg) 55%, transparent), color-mix(in oklab, var(--s-bg) 30%, transparent) 70%), linear-gradient(180deg, transparent 60%, var(--s-bg)); }
+.site-hero > * { position: relative; z-index: 1; }
+.site-badge { display: inline-flex; gap: 10px; align-items: center; border: 1px solid color-mix(in oklab, var(--s-ink) 22%, transparent); border-radius: 999px; padding: 7px 16px; font-size: 13px; color: var(--s-ink2); background: color-mix(in oklab, var(--s-bg) 35%, transparent); }
+.site-h1 { font-size: clamp(40px, 7vw, 84px); line-height: 1.02; letter-spacing: -.045em; font-weight: 700; margin: 26px 0 0; }
+.site-h1 em { font-style: normal; color: color-mix(in oklab, var(--s-ink) 62%, transparent); }
+.site-lead { max-width: 720px; margin: 24px auto 0; font-size: clamp(16px, 1.6vw, 20px); line-height: 1.6; color: color-mix(in oklab, var(--s-ink) 78%, transparent); }
+.site-ctas { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-top: 38px; }
+.site-btn { display: inline-flex; align-items: center; gap: 10px; border-radius: 999px; padding: 15px 28px; font-weight: 600; font-size: 15px; transition: transform .2s, box-shadow .2s; }
+.site-btn:hover { transform: translateY(-2px); }
+.site-btn.primary { background: var(--s-lime); color: var(--s-bg); box-shadow: 0 10px 40px -10px var(--s-lime); }
+.site-btn.ghost { border: 1px solid color-mix(in oklab, var(--s-ink) 30%, transparent); background: color-mix(in oklab, var(--s-bg) 40%, transparent); }
+.site-sec { max-width: 1240px; margin: 0 auto; padding: 100px 24px; }
+.site-eyebrow { font: 600 11px "JetBrains Mono", monospace; letter-spacing: .18em; text-transform: uppercase; color: var(--s-lime); }
+.site-h2 { font-size: clamp(30px, 4vw, 52px); letter-spacing: -.035em; line-height: 1.08; margin: 14px 0 0; font-weight: 700; max-width: 820px; }
+.site-p { color: var(--s-ink2); font-size: 17px; line-height: 1.7; max-width: 720px; margin-top: 18px; }
+.site-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; margin-top: 48px; }
+.site-card { border: 1px solid var(--s-line); background: var(--s-panel); border-radius: 18px; padding: 28px; transition: border-color .2s, transform .2s; }
+.site-card:hover { border-color: color-mix(in oklab, var(--s-lime) 45%, var(--s-line)); transform: translateY(-3px); }
+.site-card h3 { font-size: 19px; margin: 14px 0 8px; letter-spacing: -.02em; }
+.site-card p { color: var(--s-ink2); line-height: 1.6; font-size: 15px; margin: 0; }
+.site-num { font: 600 12px "JetBrains Mono", monospace; color: var(--s-orange); }
+.site-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); border: 1px solid var(--s-line); border-radius: 18px; overflow: hidden; margin-top: 48px; }
+.site-stat { padding: 30px; border-right: 1px solid var(--s-line); }
+.site-stat:last-child { border-right: 0; }
+.site-stat b { display: block; font-size: 42px; letter-spacing: -.04em; color: var(--s-lime); }
+.site-stat span { color: var(--s-ink2); font-size: 14px; }
+.site-band { border-top: 1px solid var(--s-line); border-bottom: 1px solid var(--s-line); background: var(--s-panel); }
+.site-quote { font-size: clamp(24px, 3vw, 38px); line-height: 1.3; letter-spacing: -.025em; max-width: 920px; }
+.site-quote span { color: var(--s-lime); }
+.site-page-head { padding: 120px 24px 40px; max-width: 1240px; margin: 0 auto; }
+.site-foot { border-top: 1px solid var(--s-line); }
+.site-foot-in { max-width: 1240px; margin: 0 auto; padding: 40px 24px; display: flex; gap: 24px; justify-content: space-between; flex-wrap: wrap; color: var(--s-ink3); font-size: 13px; }
+.site-foot-in nav { display: flex; gap: 20px; }
+.site-foot-in a:hover { color: var(--s-ink); }
+@media (max-width: 820px) { .site-links { display: none; } .site-nav-in { justify-content: space-between; } }

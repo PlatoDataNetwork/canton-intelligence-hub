@@ -2,18 +2,18 @@ import { useEffect, useState } from "react";
 import { AnalystChat } from "./AnalystChat";
 
 /** Hosts the static dashboard and mirrors its in-frame page to the address bar. */
-export function CantonFrame({ initialPath }: { initialPath: string }) {
+export function CantonFrame({ initialPath, base = "" }: { initialPath: string; base?: string }) {
   const [src] = useState(() => `/canton/index.html?v=41#/${initialPath.replace(/^\//, "")}`);
   useEffect(() => {
     const onMessage = (e: MessageEvent) => {
       if (e.origin !== window.location.origin || e.data?.type !== "ci:route") return;
-      const next = "/" + String(e.data.path || "");
+      const next = base + "/" + String(e.data.path || "");
       if (next !== window.location.pathname + window.location.search)
         window.history.replaceState(window.history.state, "", next);
     };
     window.addEventListener("message", onMessage);
     return () => window.removeEventListener("message", onMessage);
-  }, []);
+  }, [base]);
   return (
     <>
       <style>{`
