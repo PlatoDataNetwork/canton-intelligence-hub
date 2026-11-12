@@ -33,9 +33,14 @@ export function SiteLayout({ children }: { children: ReactNode }) {
               </Link>
             ))}
           </nav>
-          <a href="/app" className="site-pill">
-            Dashboard <i className="site-dot" />
-          </a>
+          <div className="site-actions">
+            <a href="/app/feed" className="site-pill">
+              Canton Feed <i className="site-dot" />
+            </a>
+            <a href="/app" className="site-pill">
+              Dashboard <i className="site-dot" />
+            </a>
+          </div>
         </div>
       </header>
       <main>{children}</main>
