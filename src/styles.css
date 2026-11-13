@@ -266,3 +266,26 @@ html[data-theme=light] .site-hero::after { background: radial-gradient(ellipse a
   .site-nav-in { flex-wrap: wrap; height: auto; padding-block: 12px; row-gap: 10px; justify-content: space-between; }
   .site-links { order: 3; width: 100%; justify-content: center; margin: 0; }
 }
+
+/* Mobile menu */
+.site-burger, .site-drawer { display: none; }
+@media (max-width: 820px) {
+  .site-nav-in { flex-wrap: nowrap !important; height: 64px !important; min-height: 0 !important; padding-block: 0 !important; gap: 10px; }
+  .site-id { min-width: 0; flex: 1; }
+  .site-partner img { width: 132px; height: auto; }
+  .site-actions { gap: 8px; }
+  .site-actions > .site-pill:not(.owa-btn) { display: none !important; }
+  .site-actions .owa-btn { display: inline-flex !important; }
+  .site-actions .owa-btn { height: 36px; padding: 0 12px; }
+  .site-burger { display: grid; }
+  .site-drawer { display: grid; position: absolute; left: 0; right: 0; top: 64px; padding: 8px 16px 20px; background: var(--s-bg); border-bottom: 1px solid var(--s-line); z-index: 25; animation: owa-in .2s ease; }
+  .site-drawer > a { padding: 14px 4px; font-size: 17px; color: var(--s-ink2); border-bottom: 1px solid var(--s-line); }
+  .site-drawer > a.active { color: var(--s-ink); }
+  .site-drawer-pills { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
+  .site-drawer-pills .site-pill { justify-content: center; display: inline-flex !important; }
+}
+@media (max-width: 380px) { .site-actions .site-lang { display: none; } }
+.site-nav { position: sticky; top: 0; }
+.site-theme-slot { display: contents; }
+.site-drawer-theme { display: flex; align-items: center; justify-content: space-between; margin-top: 14px; color: var(--s-ink2); font-size: 14px; }
+@media (max-width: 820px) { .site-theme-slot { display: none; } }

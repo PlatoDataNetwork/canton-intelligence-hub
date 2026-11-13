@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
+import { Menu, X } from "lucide-react";
 import { ThemeToggle } from "@/components/site/ThemeToggle";
 import { LangMenu } from "@/components/site/LangMenu";
 import { AnalystChat } from "@/components/AnalystChat";
@@ -18,6 +19,7 @@ const LINKS = [
 ] as const;
 
 export function SiteLayout({ children }: { children: ReactNode }) {
+  const [menu, setMenu] = useState(false);
   return (
     <div className="site">
       <header className="site-nav">
@@ -53,10 +55,25 @@ export function SiteLayout({ children }: { children: ReactNode }) {
             <a href="/app" className="site-pill">
               Dashboard <i className="site-dot" />
             </a>
-            <ThemeToggle />
+            <span className="site-theme-slot"><ThemeToggle /></span>
             <AgentButton />
             <LangMenu />
+            <button type="button" className="site-globe site-burger" aria-label={menu ? "Close menu" : "Open menu"} aria-expanded={menu} onClick={() => setMenu((m) => !m)}>
+              {menu ? <X size={18} /> : <Menu size={18} />}
+            </button>
           </div>
+          {menu && (
+            <nav className="site-drawer" onClick={(e) => (e.target as Element).closest("a") && setMenu(false)}>
+              {LINKS.map((l) =>
+                "app" in l ? <a key={l.to} href={l.to}>{l.label}</a> : <Link key={l.to} to={l.to} activeProps={{ className: "active" }}>{l.label}</Link>,
+              )}
+              <div className="site-drawer-pills">
+                <a href="/app/feed" className="site-pill">Canton Feed <i className="site-dot" /></a>
+                <a href="/app" className="site-pill">Dashboard <i className="site-dot" /></a>
+              </div>
+              <div className="site-drawer-theme">Theme <ThemeToggle /></div>
+            </nav>
+          )}
         </div>
       </header>
       <main>{children}</main>
