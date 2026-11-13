@@ -7,6 +7,7 @@ import { AnalystChat } from "@/components/AnalystChat";
 const LINKS = [
   { to: "/about", label: "Mission" },
   { to: "/ecosystem", label: "Ecosystem" },
+  { to: "/cip-index", label: "CIP Index" },
   { to: "/research", label: "Research" },
   { to: "/app/community", label: "Community", app: true },
   { to: "/disclaimer", label: "Disclaimer" },
