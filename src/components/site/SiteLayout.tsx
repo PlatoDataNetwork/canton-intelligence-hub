@@ -7,8 +7,8 @@ import { AnalystChat } from "@/components/AnalystChat";
 const LINKS = [
   { to: "/about", label: "Mission" },
   { to: "/ecosystem", label: "Ecosystem" },
-  { to: "/research", label: "Research" },
-  { to: "/community", label: "Community" },
+  { to: "/app/research", label: "Research", app: true },
+  { to: "/app/community", label: "Community", app: true },
   { to: "/disclaimer", label: "Disclaimer" },
   { to: "/api-docs", label: "API" },
 ] as const;
@@ -30,11 +30,17 @@ export function SiteLayout({ children }: { children: ReactNode }) {
             </a>
           </div>
           <nav className="site-links">
-            {LINKS.map((l) => (
-              <Link key={l.to} to={l.to} activeProps={{ className: "active" }}>
-                {l.label}
-              </Link>
-            ))}
+            {LINKS.map((l) =>
+              "app" in l ? (
+                <a key={l.to} href={l.to}>
+                  {l.label}
+                </a>
+              ) : (
+                <Link key={l.to} to={l.to} activeProps={{ className: "active" }}>
+                  {l.label}
+                </Link>
+              ),
+            )}
           </nav>
           <div className="site-actions">
             <a href="/app/feed" className="site-pill">
@@ -53,9 +59,13 @@ export function SiteLayout({ children }: { children: ReactNode }) {
         <div className="site-foot-in">
           <span>© {new Date().getFullYear()} Canton Open Intelligence · by Infiniti Signals</span>
           <nav>
-            {LINKS.map((l) => (
-              <Link key={l.to} to={l.to}>{l.label}</Link>
-            ))}
+            {LINKS.map((l) =>
+              "app" in l ? (
+                <a key={l.to} href={l.to}>{l.label}</a>
+              ) : (
+                <Link key={l.to} to={l.to}>{l.label}</Link>
+              ),
+            )}
             <a href="/app">Dashboard</a>
           </nav>
         </div>

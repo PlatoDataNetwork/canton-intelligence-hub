@@ -11,6 +11,10 @@ const VALUES = [
   ["Sourced, always", "Every story, figure and profile links back to where it came from, so you can check it yourself."],
   ["Signal over noise", "We track what projects ship, not just what they announce."],
   ["Built with the community", "Corrections, tips and new projects come from people like you."],
+  ["Independent", "No project pays for coverage. Rankings and spotlights follow the evidence, not sponsorships."],
+  ["Free forever", "The registry, the feed and the research stay free. Open intelligence only works if everyone can read it."],
+  ["Facts you can check", "Every claim carries its source and date, so you never have to take our word for it."],
+  ["For every audience", "Builder, institution, journalist or newcomer — the same facts, explained at your level."],
 ];
 
 function About() {
