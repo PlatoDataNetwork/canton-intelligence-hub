@@ -1,9 +1,19 @@
 import { useEffect, useState } from "react";
 import { AgentFab } from "@/agent/AgentFab";
 
+/** Dashboard pages that were renamed: old path -> current path. */
+const LEGACY_PATHS: Record<string, string> = { "/showcase": "/spotlight" };
+
 /** Hosts the static dashboard and mirrors its in-frame page to the address bar. */
 export function CantonFrame({ initialPath, base = "" }: { initialPath: string; base?: string }) {
-  const [src] = useState(() => `/canton/index.html?v=70#/${initialPath.replace(/^\//, "")}`);
+  const [src] = useState(() => {
+    const p = initialPath.replace(/^\//, "");
+    const [path = "", qs] = p.split("?");
+    const seg = path.split("/")[0] ?? "";
+    const alias = LEGACY_PATHS["/" + seg];
+    const canon = alias ? alias.replace(/^\//, "") + path.slice(seg.length) : path;
+    return `/canton/index.html?v=71#/${canon}${qs ? "?" + qs : ""}`;
+  });
   useEffect(() => {
     const onMessage = (e: MessageEvent) => {
       if (e.origin !== window.location.origin || e.data?.type !== "ci:route") return;
