@@ -41,3 +41,4 @@ use the editor.
 - CIP uses pure tested math in `src/research/cip-math.ts`, durable observed daily market snapshots in `cip_market_snapshots`, and an authenticated midnight UTC `/api/public/cip-sync` callback; intraday quotes mark the last basket without rewriting historical weights. Committed legacy prices are only a CC benchmark, not reconstructed CIP performance.
 - CIP reserve and token-supply figures remain unverified until real custody and issuance are connected; model notional holdings separately to avoid presenting simulated backing as actual assets.
 - The website's `/cip-index` page introduces CIP and links to the existing `/app/index` dashboard; keep calculations in the shared protocol implementation rather than duplicating them in website copy.
+- CIP chart comparisons use published constituent price histories independently normalized to 100; never infer historical CIP basket performance from those comparison lines.

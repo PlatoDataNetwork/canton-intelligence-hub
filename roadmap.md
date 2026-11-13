@@ -7,3 +7,4 @@
 - [x] Durable daily market snapshots, math tests, and live page verification
 - [x] Website header: CIP Index after Ecosystem, linking to a dedicated CIP page and the index dashboard
 - [x] CIP dashboard: chart beneath summary cards, SIP-style benchmark comparison, contribution bars and observed daily data
+- [x] CIP chart: constituent dropdown, category filter, distinct series colors, hover/pinned details and keyboard navigation
