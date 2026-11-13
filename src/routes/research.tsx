@@ -28,12 +28,12 @@ function Research() {
       </section>
       <section className="site-sec" style={{ paddingTop: 20 }}>
         <div className="site-grid">
-          {ARTICLES.map(([t, k, d, href], i) => (
+          {ARTICLES.map(([t, k, d, href]) => (
             <a className="site-card" key={href} href={href}>
-              <span className="site-num">{String(i + 1).padStart(2, "0")}</span>
-              <h3>{t} →</h3>
-              <p><strong style={{ fontWeight: 600 }}>{k}</strong></p>
+              <span className="site-kind">{k}</span>
+              <h3>{t}</h3>
               <p>{d}</p>
+              <span className="site-read">Read →</span>
             </a>
           ))}
         </div>

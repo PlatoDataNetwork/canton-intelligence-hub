@@ -29,8 +29,9 @@ function Community() {
           {WAYS.map(([t, d, href], i) => (
             <a className="site-card" key={t} href={href}>
               <span className="site-num">0{i + 1}</span>
-              <h3>{t} →</h3>
+              <h3>{t}</h3>
               <p>{d}</p>
+              <span className="site-read">Open →</span>
             </a>
           ))}
         </div>
