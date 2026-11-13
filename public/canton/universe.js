@@ -19,7 +19,7 @@
     view.innerHTML = `<div class="eyebrow">Canton Galaxy</div><h1>Canton Galaxy</h1>
     <p class="lede">Every page, article and press release on canton.network, arranged as a solar system. Drag to rotate, scroll to zoom, click a planet to read it.</p>
     <div class="uv-bar"><input class="uv-q" type="search" placeholder="Search titles and text…" aria-label="Search"><div class="uv-chips"></div><select class="uv-year" aria-label="Year"><option value="">All years</option></select></div>
-    <div class="uv-modes" role="tablist" aria-label="Galaxy view"><button class="uv-mode on" data-m="orbit">Solar orbits</button><button class="uv-mode" data-m="spiral">Spiral arms</button><button class="uv-mode" data-m="cluster">Nebula clusters</button></div><div class="uv-wrap"><div class="uv-stage"><canvas></canvas><button type="button" class="feed-full-btn uv-stage-x" title="Expand galaxy" aria-label="Expand galaxy"></button><div class="uv-hint">Drag · Scroll · Click</div><div class="uv-count"></div></div><aside class="uv-side"><p class="muted">Loading the universe…</p></aside></div>`;
+    <div class="uv-modes" role="tablist" aria-label="Galaxy view"><button class="uv-mode on" data-m="orbit">Solar orbits</button><button class="uv-mode" data-m="spiral">Spiral arms</button><button class="uv-mode" data-m="cluster">Nebula clusters</button><button class="uv-mode" data-m="dna">Canton DNA</button></div><div class="uv-wrap"><div class="uv-stage"><canvas></canvas><button type="button" class="feed-full-btn uv-stage-x" title="Expand galaxy" aria-label="Expand galaxy"></button><div class="uv-hint">Drag · Scroll · Click</div><div class="uv-count"></div></div><aside class="uv-side"><p class="muted">Loading the universe…</p></aside></div>`;
     let D;
     try { D = await fetch('data/universe.json?v=2').then(r => r.json()); } catch (e) { view.querySelector('.uv-side').innerHTML = '<p>Could not load the content. Refresh to try again.</p>'; return; }
     try { const R = await fetch('data/registry.json').then(r => r.json()); R.projects.filter(p => (p.roles || []).some(r => /validator/i.test(r))).forEach(p => { const d = ((p.descriptions || [])[0] || {}).text || ''; D.items.push({ id: 'v-' + p.id, orbit: 'validator', title: p.name, desc: d.slice(0, 220), text: [d, 'Roles: ' + (p.roles || []).join(', '), (p.categories || []).length ? 'Categories: ' + p.categories.join(', ') : ''].filter(Boolean).join('\n\n'), url: p.website || 'https://www.canton.network/ecosystem', image: '', media: [], links: [{ label: 'Open registry profile →', url: '#/project/' + encodeURIComponent(p.id) }], date: '' }); }); } catch (e) {}
@@ -81,7 +81,7 @@
     const hit = (x, y) => { let b = null, bd = 14; pts.forEach(p => { const d = Math.hypot(p.x - x, p.y - y); if (d < Math.max(bd, p.s + 3) && match(p.it)) { bd = d; b = p.it; } }); return b; };
     const light = () => document.documentElement.classList.contains('light') || document.body.classList.contains('light');
     function frame() {
-      t += sel ? 0.002 : 0.006; if (!drag) yaw += 0.0006;
+      t += sel ? 0.002 : 0.006; if (!drag && mode !== 'dna') yaw += 0.0006;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
       const L = light();
       // stars
@@ -99,6 +99,20 @@
         pts = []; ORBITS.forEach((o, k) => { const xs = byOrbit[o.k] || [], off = k / ORBITS.length * 6.283;
           ctx.beginPath(); for (let i = 0; i <= 80; i++) { const r = 30 + i * 4.6, a = off + rot + r * 0.012; const x = cx + Math.cos(a) * r * sc, y = cy + Math.sin(a) * r * sc * sq; i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); } ctx.strokeStyle = o.color + (on.has(o.k) ? '2a' : '0a'); ctx.lineWidth = 10 * sc; ctx.stroke();
           xs.forEach((it, i) => { const r = 40 + (i / Math.max(1, xs.length)) * 360 + ((i * 29) % 11 - 5), a = off + rot + r * 0.012 + ((i * 17) % 9 - 4) * 0.012; pts.push({ it, x: cx + Math.cos(a) * r * sc, y: cy + Math.sin(a) * r * sc * sq, z: -Math.sin(a) * r, s: (it.size * 0.7 + 1) * Math.sqrt(zoom) }); }); });
+        pts.sort((a, b) => b.z - a.z);
+      } else if (mode === 'dna') {
+        // genome: a double helix; each category is a "gene" segment, each item a base on one strand
+        const seq = ORBITS.flatMap(o => (byOrbit[o.k] || []).map(it => ({ it, o }))), n = seq.length, pairs = Math.ceil(n / 2);
+        const len = (W - 80) * zoom, step = len / pairs, x0 = W / 2 - len / 2 + (yaw - 0.4) * 120, cy = H / 2, A = Math.min(H * 0.2, 120), ph = t * 0.6 + pitch;
+        pts = []; let gi = 0;
+        ORBITS.forEach(o => { const c = (byOrbit[o.k] || []).length; if (!c) return; const sx = x0 + Math.floor(gi / 2) * step, ex = x0 + Math.floor((gi + c) / 2) * step; gi += c;
+          ctx.fillStyle = o.color + (on.has(o.k) ? '14' : '05'); ctx.fillRect(sx, cy - A - 34, ex - sx, A * 2 + 68);
+          if (ex - sx > 50) { ctx.fillStyle = on.has(o.k) ? o.color : (L ? '#999' : '#555'); ctx.font = '600 10.5px Inter,sans-serif'; ctx.textAlign = 'center'; ctx.fillText(o.label.toUpperCase(), (sx + ex) / 2, cy - A - 44); ctx.textAlign = 'left'; } });
+        for (let k = 0; k < pairs; k++) { const x = x0 + k * step + step / 2, a = k * 0.11 + ph, y1 = cy + Math.sin(a) * A, y2 = cy - Math.sin(a) * A, d = Math.cos(a);
+          ctx.strokeStyle = L ? 'rgba(0,0,0,.12)' : 'rgba(255,255,255,.12)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x, y1); ctx.lineTo(x, y2); ctx.stroke();
+          [[2 * k, y1, d], [2 * k + 1, y2, -d]].forEach(([i, y, z]) => { if (i >= n) return; const e = seq[i]; pts.push({ it: e.it, x, y, z: -z, s: Math.max(2.4, Math.min(7, step * 0.8)) * (0.75 + 0.35 * (z + 1) / 2) }); }); }
+        ['#e6ff6a', '#ff6a00'].forEach((c, j) => { ctx.beginPath(); for (let k = 0; k <= pairs; k++) { const x = x0 + k * step + step / 2, a = k * 0.11 + ph, y = cy + (j ? -1 : 1) * Math.sin(a) * A; k ? ctx.lineTo(x, y) : ctx.moveTo(x, y); } ctx.strokeStyle = c + '55'; ctx.lineWidth = 2; ctx.stroke(); });
+        ctx.fillStyle = L ? '#555' : '#888'; ctx.font = '10px ui-monospace,monospace'; ctx.fillText(n + ' bases · ' + ORBITS.filter(o => byOrbit[o.k]).length + ' genes · drag to slide, scroll to zoom', 14, 22);
         pts.sort((a, b) => b.z - a.z);
       } else {
         // nebula clusters: each category is its own glowing cloud, items packed sunflower-style
