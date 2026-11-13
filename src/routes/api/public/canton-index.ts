@@ -4,11 +4,11 @@ import { createFileRoute } from "@tanstack/react-router";
 export const Route = createFileRoute("/api/public/canton-index")({
   server: {
     handlers: {
-      GET: async () => {
+      GET: async ({ request }) => {
         const h = { "Access-Control-Allow-Origin": "*", "Cache-Control": "public, max-age=900" };
         try {
           const { cantonIndex } = await import("@/research/canton-index.server");
-          return Response.json(await cantonIndex(), { headers: h });
+          return Response.json(await cantonIndex(new URL(request.url).origin), { headers: h });
         } catch (e) {
           console.error(`Canton Index failed: ${e instanceof Error ? e.message : e}`);
           return Response.json({ error: "Market prices could not be loaded. Try again in a minute." }, { status: 502, headers: h });

@@ -9,11 +9,11 @@
   const ago = t => { const s = Math.max(0, (Date.now() - new Date(t)) / 1000); return s < 60 ? Math.round(s) + 's ago' : s < 3600 ? Math.round(s / 60) + 'm ago' : Math.round(s / 3600) + 'h ago'; };
   const get = async (p, extra = '') => { const r = await fetch(`${API}?p=${p}${extra}`); const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.error || 'Unavailable'); return j; };
 
-  const CSS = `.cx-stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;margin:8px 0 18px}
+  const CSS = `.cx-stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:8px 0 18px}
   .cx-stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
   .cx-stat small{display:block;font:600 10px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink3)}
   .cx-stat b{display:block;font-size:22px;margin-top:6px;color:var(--ink)}
-  .cx-spark{display:flex;align-items:flex-end;gap:4px;height:70px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:18px}
+  .cx-spark{display:flex;align-items:flex-end;gap:2px;height:240px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:18px}
   .cx-spark i{flex:1;background:var(--blue);opacity:.75;border-radius:3px 3px 0 0;min-height:3px}
   .cx-spark i:hover{opacity:1}
   .cx-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
@@ -25,7 +25,7 @@
   .cx-live.off i{background:var(--neutral);animation:none}
   @keyframes cxp{0%{box-shadow:0 0 0 0 rgba(63,180,124,.6)}100%{box-shadow:0 0 0 9px rgba(63,180,124,0)}}
   .cx-wrap{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:14px}
-  @media(max-width:1000px){.cx-wrap{grid-template-columns:1fr}}
+  @media(max-width:1000px){.cx-wrap{grid-template-columns:1fr}.cx-stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
   .cx-feed{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;max-height:620px;overflow-y:auto}
   .cx-row{display:grid;grid-template-columns:90px 1fr 1fr 110px;gap:10px;padding:11px 14px;border-bottom:1px solid var(--line);font:12px var(--mono);color:var(--ink2);cursor:pointer;align-items:center}
   .cx-row:hover,.cx-row.sel{background:var(--panel2)}
@@ -53,17 +53,24 @@
   .cx-spark{position:relative} .cx-sparkl{display:flex;justify-content:space-between;font:10px var(--mono);color:var(--ink3);margin:-12px 2px 18px}
   .cx-round b{display:block;color:var(--ink);font-size:14px}`;
 
+  let hist14 = [], hist6m = null, span = 30;
+  function drawSpark() {
+    const el = document.getElementById('cxSpark'); if (!el) return;
+    const src = span <= 14 || !hist6m ? hist14 : hist6m, h = src.slice(-span), mx = Math.max(1, ...h.map(d => d.tx_count));
+    el.innerHTML = h.map(d => `<i style="height:${Math.round(d.tx_count / mx * 100)}%" title="${d.day}: ${n(d.tx_count)} transactions"></i>`).join('') || '<span class="src">Loading history…</span>';
+    const full = span > (hist6m || []).length && hist6m;
+    document.getElementById('cxSparkL').innerHTML = h.length ? `<span>${h[0].day}</span><span>Transactions per day · peak ${n(mx)}${full ? ' · full available history (' + hist6m.length + ' days)' : ''}</span><span>${h[h.length - 1].day}</span>` : '';
+    document.querySelectorAll('[data-span]').forEach(b => b.classList.toggle('on', +b.dataset.span === span));
+  }
   function stats(s) {
     const el = document.getElementById('cxStats'); if (!el) return;
     const hh = (s.history_tx_14d || []).filter(d => d.tx_count > 0), full = hh.slice(0, -1).length ? hh.slice(0, -1) : hh;
     const avg = full.length ? full.reduce((a, d) => a + d.tx_count, 0) / full.length : null;
     const half = Math.floor(full.length / 2), a1 = full.slice(0, half), a2 = full.slice(half), m = x => x.reduce((a, d) => a + d.tx_count, 0) / (x.length || 1);
     const tp = a1.length && a2.length ? (m(a2) / m(a1) - 1) * 100 : null, trend = tp == null ? '—' : `<span style="color:var(--${tp >= 0 ? 'good' : 'bad'})">${tp >= 0 ? '▲' : '▼'} ${Math.abs(tp).toFixed(1)}%</span>`;
-    const t = [['Transactions', n(s.total_transaction)], ['Validators', n(s.total_validator)], ['Super Validators', n(s.total_sv)], ['Parties', n(s.total_parties)], ['CC price', s.cc_price ? '$' + s.cc_price : '—'], ['CC supply', cc(s.total_cc)], ['Rewards paid', cc(s.total_reward) + ' CC'], ['Market cap', s.cc_price ? '$' + cc(s.cc_price * s.total_cc) : '—'], ['Featured apps', n(s.featured_app_count)], ['Avg tx / day (14d)', n(Math.round(avg))], ['14-day trend', trend], ['Tx per party', n(Math.round(s.total_transaction / s.total_parties))], ['Network version', esc(s.version || '—') + ' · mig ' + n(s.migration)]];
+    const t = [['Transactions', n(s.total_transaction)], ['Validators', n(s.total_validator)], ['Super Validators', n(s.total_sv)], ['Parties', n(s.total_parties)], ['CC price', s.cc_price ? '$' + s.cc_price : '—'], ['CC supply', cc(s.total_cc)], ['Rewards paid', cc(s.total_reward) + ' CC'], ['Market cap', s.cc_price ? '$' + cc(s.cc_price * s.total_cc) : '—'], ['Featured apps', n(s.featured_app_count)], ['Avg tx / day (14d)', n(Math.round(avg))], ['14-day trend', trend], ['Tx per party', n(Math.round(s.total_transaction / s.total_parties))], ['Network version', esc(s.version || '—') + ' · mig ' + n(s.migration)], ['Busiest day (6M)', '<span id="cxPeak">…</span>'], ['Canton Index', '<a href="#/index" id="cxIdx" style="color:var(--blue)">…</a>']];
     el.innerHTML = t.map(([k, v]) => `<div class="cx-stat"><small>${k}</small><b>${v}</b></div>`).join('');
-    const h = s.history_tx_14d || [], mx = Math.max(1, ...h.map(d => d.tx_count));
-    document.getElementById('cxSpark').innerHTML = h.map(d => `<i style="height:${Math.round(d.tx_count / mx * 100)}%" title="${d.day}: ${n(d.tx_count)} transactions"></i>`).join('') || '<span class="src">No daily history</span>';
-    document.getElementById('cxSparkL').innerHTML = h.length ? `<span>${h[0].day}</span><span>Transactions per day · peak ${n(mx)}</span><span>${h[h.length - 1].day} (today, partial)</span>` : '';
+    hist14 = s.history_tx_14d || []; drawSpark();
   }
   const norm = (t, x) => t === 'transfers'
     ? { id: 'f' + x.id, time: x.created_at, a: x.sender_address, b: x.receiver_address, amt: cc(x.amount) + ' CC', raw: x }
@@ -144,8 +151,8 @@
       esc = e; alive = true; paused = false; rows = []; seen.clear(); filt = '';
       if (!document.getElementById('cxCss')) document.head.insertAdjacentHTML('beforeend', `<style id="cxCss">${CSS}</style>`);
       view.innerHTML = `<div class="eyebrow">Intelligence</div><h1>Canton Explorer</h1><p class="lede">Live activity on the Canton Network: totals, the last 14 days, and every new transfer and ledger update as it lands.</p>
-      <div class="cx-stats" id="cxStats">${'<div class="cx-stat"><small>Loading</small><b>…</b></div>'.repeat(13)}</div>
-      <div class="cx-spark" id="cxSpark" title="Transactions per day, last 14 days"></div><div class="cx-sparkl" id="cxSparkL"></div>
+      <div class="cx-stats" id="cxStats">${'<div class="cx-stat"><small>Loading</small><b>…</b></div>'.repeat(15)}</div>
+      <div class="cx-bar" style="margin:0 0 8px"><h3 style="margin:0 auto 0 0">Transactions per day</h3>${[[30, '30D'], [60, '60D'], [90, '90D'], [365, '1Y'], [1825, '5Y']].map(([v, l]) => `<button class="cx-tab" data-span="${v}">${l}</button>`).join('')}</div><div class="cx-spark" id="cxSpark" title="Transactions per day, last 14 days"></div><div class="cx-sparkl" id="cxSparkL"></div>
       <div class="cx-bar"><input id="cxQ" type="search" placeholder="Filter the live feed, or press Enter to search the network (party, update ID, name)" aria-label="Search transactions">
       <button class="cx-tab on" data-t="transfers">Transfers</button><button class="cx-tab" data-t="transactions">Updates</button>
       <button class="cx-tab" id="cxPause">Pause</button><span class="cx-live" id="cxLive"><i></i>LIVE</span><span class="pill" id="cxCount"></span><span class="src" id="cxMsg"></span></div>
@@ -155,6 +162,10 @@
       <p class="src" style="margin-top:14px">Network data from Lighthouse by CantonLoop. Refreshes about every 12 seconds.</p>`;
       draw();
       get('stats').then(j => { price = Number(j.cc_price) || 0; stats(j); feedStats(); }).catch(err => setMsg(err.message));
+      view.querySelectorAll('[data-span]').forEach(b => b.onclick = () => { span = +b.dataset.span; drawSpark(); });
+      const loadHist = (tries) => get('stats/tx-history', '&window=6m').then(j => { hist6m = j.history || []; drawSpark(); const pk = hist6m.reduce((a, d) => d.tx_count > a.tx_count ? d : a, { tx_count: 0 }); const e = document.getElementById('cxPeak'); if (e) e.innerHTML = n(pk.tx_count) + '<small style="display:block;margin-top:4px;font-size:10px;color:var(--ink3)">' + (pk.day || '') + '</small>'; }).catch(() => { if (tries && alive) setTimeout(() => loadHist(tries - 1), 5000); });
+      setTimeout(() => loadHist(3), 800);
+      if (window.CantonIndex) window.CantonIndex.load().then(d => { const v = d.series[d.series.length - 1], p = d.series[d.series.length - 2]; const e = document.getElementById('cxIdx'); if (e) e.innerHTML = v.v.toFixed(1) + `<small style="display:inline;margin-left:6px;color:var(--${v.v >= p.v ? 'good' : 'bad'})">${v.v >= p.v ? '▲' : '▼'} ${Math.abs((v.v / p.v - 1) * 100).toFixed(2)}%</small>`; }).catch(() => {});
       setTimeout(() => get('validators', '&limit=200').then(validators).catch(() => { const e = document.getElementById('cxVal'); if (e) e.innerHTML = '<h3>Validators</h3><p class="src">Validator data is busy. Refresh in a minute.</p>'; }), 1500);
       setTimeout(() => get('governance', '&limit=20').then(governance).catch(() => { const e = document.getElementById('cxGov'); if (e) e.innerHTML = '<h3>Governance</h3><p class="src">Governance data is busy. Refresh in a minute.</p>'; }), 3000);
       get('rounds', '&limit=12').then(j => { document.getElementById('cxRounds').innerHTML = (j.rounds || []).map(r => `<div class="cx-round"><b>#${n(r.round)}</b>${ago(r.open_at)}<br>validator coupon ${r.issuance_per_validator_reward_coupon ?? '—'}</div>`).join(''); }).catch(() => {});

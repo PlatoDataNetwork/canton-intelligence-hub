@@ -67,15 +67,18 @@ export function buildSeries(series: Record<string, [number, number][]>, ids: str
 }
 
 let memo: { at: number; data: unknown } | null = null;
-export async function cantonIndex() {
+/* History comes from the committed daily snapshot (scripts/canton-index-history.py);
+   only today's prices are fetched live, one request per hour. */
+export async function cantonIndex(origin: string) {
   if (memo && Date.now() - memo.at < 3600_000) return memo.data;
   try {
+    const hist = (await (await fetch(new URL("/canton/data/canton-index-history.json", origin))).json()) as { prices: Record<string, [number, number][]> };
     const mk = await cg<Mkt[]>(`/coins/markets?vs_currency=usd&ids=${CANDIDATES.map((c) => c.id).join(",")}&price_change_percentage=24h,7d,30d`);
     const byId = Object.fromEntries(mk.map((m) => [m.id, m]));
     const rows = CANDIDATES.map((c) => ({ ...c, market: byId[c.id] || null, excluded: eligibility(c, byId[c.id]) }));
-    const ids = rows.filter((r) => !r.excluded).map((r) => r.id);
+    const ids = rows.filter((r) => !r.excluded && hist.prices[r.id]?.length).map((r) => r.id);
     const series: Record<string, [number, number][]> = {};
-    for (const id of ids) { await new Promise((s) => setTimeout(s, 1200)); series[id] = (await cg<{ prices: [number, number][] }>(`/coins/${id}/market_chart?vs_currency=usd&days=${RULES.days}&interval=daily`)).prices; }
+    for (const id of ids) series[id] = [...hist.prices[id], [Date.now(), byId[id].current_price]];
     const built = buildSeries(series, ids);
     const cc = (series["canton-network"] || []).map(([t, p]) => ({ d: new Date(t).toISOString().slice(0, 10), p }));
     const now = new Date(), next = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() + 1, 1)).toISOString().slice(0, 10);

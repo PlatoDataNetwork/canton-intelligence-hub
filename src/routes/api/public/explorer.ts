@@ -5,7 +5,7 @@ import { createFileRoute } from "@tanstack/react-router";
    dashboard's live feed stays under the plan's rate limit. Public chain data only. */
 
 const BASE = "https://lighthouse.cantonloop.com/api";
-const ALLOW: Record<string, number> = { stats: 60, transactions: 10, transfers: 10, rounds: 30, validators: 300, search: 60, governance: 300, prices: 60 };
+const ALLOW: Record<string, number> = { stats: 60, transactions: 10, transfers: 10, rounds: 30, validators: 300, search: 60, governance: 300, prices: 60, "stats/tx-history": 1800 };
 const cache = new Map<string, { at: number; body: string; status: number }>();
 const CORS = { "Access-Control-Allow-Origin": "*", "Content-Type": "application/json" };
 
@@ -18,7 +18,7 @@ export const Route = createFileRoute("/api/public/explorer")({
         const ttl = ALLOW[p];
         if (!ttl) return Response.json({ error: "Unknown data set." }, { status: 400, headers: CORS });
         const qs = new URLSearchParams();
-        for (const k of ["limit", "cursor", "q"]) { const v = u.searchParams.get(k); if (v) qs.set(k, v.slice(0, 200)); }
+        for (const k of ["limit", "cursor", "q", "window"]) { const v = u.searchParams.get(k); if (v) qs.set(k, v.slice(0, 200)); }
         const key = p + "?" + qs.toString();
         const hit = cache.get(key);
         if (hit && Date.now() - hit.at < ttl * 1000) return new Response(hit.body, { status: hit.status, headers: { ...CORS, "Cache-Control": `public, max-age=${ttl}` } });
