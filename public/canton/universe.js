@@ -90,6 +90,15 @@
       ORBITS.forEach(o => { if (!on.has(o.k)) return; ctx.beginPath(); for (let a = 0; a <= 64; a++) { const p = proj(Math.cos(a / 64 * 6.283) * o.r, 0, Math.sin(a / 64 * 6.283) * o.r); a ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]); } ctx.strokeStyle = o.color + '33'; ctx.lineWidth = 1; ctx.stroke(); });
       const sun = proj(0, 0, 0), g = ctx.createRadialGradient(sun[0], sun[1], 0, sun[0], sun[1], 70 * zoom);
       g.addColorStop(0, '#e6ff6a'); g.addColorStop(.25, 'rgba(230,255,106,.5)'); g.addColorStop(1, 'rgba(230,255,106,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(sun[0], sun[1], 70 * zoom, 0, 7); ctx.fill();
+      { const R = 34 * zoom, cx = sun[0], cy = sun[1], og = ctx.createRadialGradient(cx - R * .35, cy - R * .4, R * .1, cx, cy, R);
+        og.addColorStop(0, 'rgba(255,255,255,.55)'); og.addColorStop(.35, 'rgba(230,255,106,.35)'); og.addColorStop(1, 'rgba(20,24,10,.85)'); ctx.fillStyle = og; ctx.beginPath(); ctx.arc(cx, cy, R, 0, 7); ctx.fill();
+        ctx.strokeStyle = 'rgba(230,255,106,.6)'; ctx.lineWidth = 1; ctx.stroke();
+        const N = 120, ry = performance.now() / 2600, cr = Math.cos(ry), sr = Math.sin(ry), A = R * .78, seg = [];
+        for (let i = 0; i < N; i++) { const u = i / N * 6.283, d = 1 + Math.sin(u) ** 2, x = A * Math.cos(u) / d, y = A * Math.sin(u) * Math.cos(u) / d, z = A * .35 * Math.sin(u);
+          seg.push({ x: cx + x * cr + z * sr, y: cy + y, z: -x * sr + z * cr }); }
+        const ord = seg.map((p, i) => [p, seg[(i + 1) % N]]).sort((a, b) => a[0].z - b[0].z);
+        ctx.lineCap = 'round'; ord.forEach(([p, q]) => { const k = (p.z / A + 1) / 2; ctx.strokeStyle = `rgba(${200 + 55 * k | 0},255,${90 + 140 * k | 0},${.45 + .55 * k})`; ctx.lineWidth = (2.5 + 3.5 * k) * Math.sqrt(zoom); ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke(); });
+        ctx.lineCap = 'butt'; }
       pts = items.map(it => { const a = it.a0 + t * it.speed, p = proj(Math.cos(a) * it.rr, it.y0, Math.sin(a) * it.rr); return { it, x: p[0], y: p[1], z: p[3], s: it.size * p[2] * Math.sqrt(zoom) }; }).sort((a, b) => b.z - a.z);
       } else if (mode === 'spiral') {
         // flat spiral galaxy: one arm per category, newest items nearest the core
