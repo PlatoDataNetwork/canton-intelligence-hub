@@ -467,7 +467,7 @@ function divergence() {
     else if (dev == null && recent >= 3) sig = ['Announcements, no public code linked', ''];
     return { p, g, recent, prior, dev, att, sig }; }).filter(x => x.sig).sort((a, b) => (b.recent + b.g.c90 / 40) - (a.recent + a.g.c90 / 40));
   const pct = v => v == null ? '—' : (v > 0 ? '▲ +' : v < 0 ? '▼ ' : '') + Math.round(100 * v) + '%';
-  view.innerHTML = `<div class="eyebrow">Analysis</div><h1>Developer and community divergence</h1>
+  view.innerHTML = `<div class="eyebrow">Analysis</div><h1>Divergence Monitor</h1>
   <p class="lede">Flags projects where public attention and engineering activity move in different directions. These are prompts for research, not evidence of commercial success or of misconduct.</p>
   <div class="banner"><b>Community side is a proxy.</b> Social engagement (X, LinkedIn, Discord, Telegram) is not connected, so “attention” here is the count of canton.network news items naming the project in the last 180 days against the 180 before. Engineering is human commits in the last 90 days against the prior 90, across repositories linked from the project's profile. Many institutions build in private repositories — absent public code is not a negative signal.</div>
   <div class="card" style="padding:6px 8px"><div class="scroll"><table><tr><th>Project</th><th>Signal</th><th class="n">News 180d</th><th class="n">Prior 180d</th><th class="n">Commits 90d</th><th class="n">Prior 90d</th><th class="n">Engineering trend</th></tr>
