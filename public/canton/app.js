@@ -611,6 +611,38 @@ let WP_LIB = null;
 const wpHas = x => x.text || x.pdf;
 const wpAsset = u => /lovable\.app$|localhost/.test(location.hostname) ? u : 'https://canton-ecosystem-compass.lovable.app' + u;
 const wpCard = x => `<a class="rs-card" href="${wpHas(x) ? '#/whitepapers/' + esc(x.slug) : esc(x.url)}"${wpHas(x) ? '' : ' target="_blank" rel="noopener noreferrer"'} data-cat="${esc(x.category)}" data-q="${esc((x.company + ' ' + x.title + ' ' + x.desc + ' ' + x.host).toLowerCase())}"><span class="rs-kind">${esc(x.pdf ? 'PDF' : x.text ? 'Full text' : 'External')} · ${esc(x.company)}</span><h2>${esc(x.title)}</h2><p>${esc(x.desc)}</p><span class="rs-read">${wpHas(x) ? 'Read →' : esc(x.host) + ' ↗'}</span></a>`;
+function wpFormat(paras, x) {
+  // Normalize auto-extracted text into research-article structure: headings, merged page breaks, lists, footnotes.
+  const norm = t => String(t).replace(/\s+/g, ' ').replace(/([a-z])- ([a-z])/g, '$1$2').trim();
+  const inl = t => esc(t).replace(/([A-Za-z\)\.,;:”"’])(\d{1,2})(?=[\s,.;:]|$)/g, '$1<sup>$2</sup>').replace(/(https?:\/\/[^\s<]+[^\s<.,;:)])/g, '<a href="$1" target="_blank" rel="noopener noreferrer">$1</a>');
+  const title = norm(x.title).toLowerCase(), out = [], notes = []; let by = '', list = null;
+  const flush = () => { if (list) { out.push('<ul>' + list.map(l => `<li>${inl(l)}</li>`).join('') + '</ul>'); list = null; } };
+  const list0 = [];
+  paras.map(norm).forEach(p => {
+    const bm = p.match(/^(By [A-Z][^.]{2,120}\.(?:\s*(?:Paper )?(?:updated|published)[^.]*\d{4}\.)?)\s*(.*)$/);
+    if (bm && !by) { by = bm[1]; p = bm[2]; }
+    p.split(/\s(?=(?:II|III|IV|V|VI|VII|VIII|IX|X|XI|XII)\.\s[A-Z])/).forEach(q => list0.push(q));
+  });
+  list0.filter(Boolean).forEach((p, i) => {
+    if (p.startsWith('## ')) { flush(); out.push(`<h2>${esc(p.slice(3))}</h2>`); return; }
+    if (/^(\*{3}|-{3,}|_{3,})$/.test(p)) { flush(); out.push('<hr>'); return; }
+    if (/^\d{1,3}$/.test(p) || /^page \d+/i.test(p)) return;
+    if (i < 4 && p.replace(/\d+$/, '').toLowerCase() === title) return;
+    if (!by && /^by [A-Z]/.test(p) && p.length < 220) { by = p; return; }
+    if (/^\d{1,3} \S/.test(p) && (/https?:\/\//.test(p) || p.length < 260) && !/^\d{1,3} (percent|%|million|billion|years?)/i.test(p)) { flush(); notes.push(p); return; }
+    const m = p.match(/^[•▪●◦·\-–]\s*(.+)/); if (m) { (list ||= []).push(m[1]); return; }
+    flush();
+    const last = out[out.length - 1] || '';
+    if (last.startsWith("<p>") && !/^[IVX]+\.\s/.test(p) && (/^[a-z(“"]/.test(p) || !/[.!?:”"’)]<\/p>$/.test(last.replace(/<sup>\d+<\/sup>/g, '')))) { out[out.length - 1] = out[out.length - 1].slice(0, -4) + ' ' + inl(p) + '</p>'; return; }
+    const rn = p.match(/^((?:[IVX]+|\d{1,2})\.)\s+(.{4,140}?)(?:\s+(?=(?:We|The|In|This|Our|A|As|At|To|For|On|Over|Since|Today|When|While|Unlike|With|It|If|Although|Digital|Canton)\s[a-z])|$)/);
+    if (rn && rn[0].length < p.length) { out.push(`<h2>${esc(rn[1] + ' ' + rn[2])}</h2>`, `<p>${inl(p.slice(rn[0].length).trim())}</p>`); return; }
+    if (p.length < 170 && !/[.,;:]$/.test(p) && !/^\d/.test(p.replace(/^[IVX]+\./, ''))) { out.push(rn || /^[IVX]+\.\s/.test(p) ? `<h2>${esc(p)}</h2>` : `<h3>${esc(p)}</h3>`); return; }
+    out.push(`<p>${inl(p)}</p>`);
+  });
+  flush();
+  const head = `<p class="src" style="margin-bottom:1.6em">${esc(by || 'Published by ' + x.company)}</p>`;
+  return head + out.join('') + (notes.length ? `<h2>Notes</h2><ol style="font-size:13.5px">${notes.map(n => `<li value="${parseInt(n)}">${inl(n.replace(/^\d{1,3}\s+/, ''))}</li>`).join('')}</ol>` : '');
+}
 function wpReader(x) {
   view.innerHTML = `<p class="src"><a href="#/whitepapers">← Whitepapers</a></p><div class="eyebrow">${esc(x.company)} · White paper</div><h1>${esc(x.title)}</h1>
   <p style="display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 22px">${x.pdf ? `<a class="action-btn primary" href="${esc(wpAsset(x.pdf))}" target="_blank" rel="noopener" download>Download PDF</a>` : ''}<a class="action-btn" href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">Original on ${esc(x.host)} ↗</a></p>
@@ -619,7 +651,7 @@ function wpReader(x) {
   if (!x.text) return;
   fetch('data/wp/' + x.slug + '.json?v=1').then(r => r.json()).then(j => {
     const b = document.getElementById('wpBody'); if (!b) return;
-    b.innerHTML = j.paras.map(p => p.startsWith('## ') ? `<h2>${esc(p.slice(3))}</h2>` : `<p>${esc(p)}</p>`).join('') + (x.truncated ? '<p class="src">The rest of this paper is in the PDF or original.</p>' : '');
+    b.innerHTML = wpFormat(j.paras, x) + (x.truncated ? '<p class="src">The rest of this paper is in the PDF or original.</p>' : '');
   }).catch(() => { const b = document.getElementById('wpBody'); if (b) b.innerHTML = '<p class="src">Could not load the text. Refresh to try again.</p>'; });
 }
 function whitepapers(sub) {
