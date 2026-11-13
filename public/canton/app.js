@@ -561,7 +561,7 @@ const filterBar = (cats, label) => `<div class="rs-filter" style="display:flex;f
   <select id="rsCat" aria-label="Filter by category" style="padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit"><option value="">All categories</option>${cats.map(c => `<option>${esc(c)}</option>`).join('')}</select>
   <span id="rsCount" class="pill"></span></div>`;
 const spotFilter = () => { const q = document.getElementById('rsQ'), c = document.getElementById('rsCat'), n = document.getElementById('rsCount'); if (!q) return;
-  const run = () => { const t = q.value.trim().toLowerCase(), k = c.value; let shown = 0; document.querySelectorAll('#rsSpots .rs-card').forEach(el => { const ok = (!t || el.dataset.q.includes(t)) && (!k || el.dataset.cat === k); el.style.display = ok ? '' : 'none'; shown += ok; }); n.textContent = num(shown) + ' results'; let e = document.getElementById('rsEmpty'); if (!shown && !e) document.getElementById('rsSpots').insertAdjacentHTML('afterend', '<p id="rsEmpty" class="lede">Nothing matched. Try a shorter word or another category.</p>'); else if (shown && e) e.remove(); };
+  const run = () => { const t = q.value.trim().toLowerCase(), k = c.value; let shown = 0; document.querySelectorAll('#rsSpots .rs-card, #rsSpots .pcard').forEach(el => { const ok = (!t || el.dataset.q.includes(t)) && (!k || el.dataset.cat === k); el.style.display = ok ? '' : 'none'; shown += ok; }); n.textContent = num(shown) + ' results'; let e = document.getElementById('rsEmpty'); if (!shown && !e) document.getElementById('rsSpots').insertAdjacentHTML('afterend', '<p id="rsEmpty" class="lede">Nothing matched. Try a shorter word or another category.</p>'); else if (shown && e) e.remove(); };
   q.addEventListener('input', run); c.addEventListener('change', run); run(); };
 function loadSpotlights() {
   if (SPOTLIGHTS) return true;
@@ -663,7 +663,23 @@ const WHITEPAPERS = [{ slug: WP_SLUG, kind: 'Deep dive', date: 'Nov 11, 2026', t
 let WP_LIB = null;
 const wpHas = x => x.text || x.pdf;
 const wpAsset = u => /lovable\.app$|localhost/.test(location.hostname) ? u : 'https://canton-ecosystem-compass.lovable.app' + u;
-const wpCard = x => `<a class="rs-card" href="${wpHas(x) ? '#/whitepapers/' + esc(x.slug) : esc(x.url)}"${wpHas(x) ? '' : ' target="_blank" rel="noopener noreferrer"'} data-cat="${esc(x.category)}" data-q="${esc((x.company + ' ' + x.title + ' ' + x.desc + ' ' + x.host).toLowerCase())}"><span class="rs-kind">${esc(x.pdf ? 'PDF' : x.text ? 'Full text' : 'External')} · ${esc(x.company)}</span><h2>${esc(x.title)}</h2><p>${esc(x.desc)}</p><span class="rs-read">${wpHas(x) ? 'Read →' : esc(x.host) + ' ↗'}</span></a>`;
+const wpCard = (x, i) => `<div class="pcard" tabindex="0" role="button" aria-label="${esc(x.title)} — show details" style="--i:${Math.min(i, 24)}" data-cat="${esc(x.category)}" data-q="${esc((x.company + ' ' + x.title + ' ' + x.desc + ' ' + x.host).toLowerCase())}"><div class="pc-inner">
+  <div class="pc-face pc-front">
+    <div class="pc-top"><div class="pc-id"><b>${esc(x.title)}</b><span>${esc(x.company)}</span></div></div>
+    <p class="pc-desc">${esc(x.desc)}</p>
+    <div class="pc-tags">${pill(esc(x.category || 'White paper'))} ${pill(x.pdf ? 'PDF' : 'External')}</div>
+    <div class="pc-foot"><span class="na">${esc(x.host)}</span><span class="pc-hint">Tap for details ↻</span></div>
+  </div>
+  <div class="pc-face pc-back">
+    <div class="pc-top"><div class="pc-id"><b>${esc(x.title)}</b><span>${esc(x.company)}</span></div></div>
+    <div class="pc-more">
+      <div><span>Company</span><b>${esc(x.company)}</b></div>
+      <div><span>Category</span><b>${esc(x.category || '—')}</b></div>
+      <div><span>Source</span><b><a class="pc-url" href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${esc(x.host)}</a></b></div>
+    </div>
+    ${x.pdf ? `<a class="pc-open" href="${esc(wpAsset(x.pdf))}" target="_blank" rel="noopener" download>Download PDF ↓</a>` : `<a class="pc-open" href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">View original ↗</a>`}
+  </div>
+</div></div>`;
 function wpFormat(paras, x) {
   // Normalize auto-extracted text into research-article structure: headings, merged page breaks, lists, footnotes.
   const norm = t => String(t).replace(/\s+/g, ' ').replace(/([a-z])- ([a-z])/g, '$1$2').trim();
@@ -709,15 +725,18 @@ function wpReader(x) {
 }
 function whitepapers(sub) {
   if (sub) { const w = WHITEPAPERS.find(x => x.slug === sub); if (w) return whitepaper(); }
-  if (sub && WP_LIB) { const x = WP_LIB.find(y => y.slug === sub); if (x) return wpReader(x); }
+  if (sub && WP_LIB) { location.replace('#/whitepapers'); return; }
   if (!WP_LIB) { view.innerHTML = '<p class="src">Loading whitepapers…</p>'; fetch('data/whitepaper-library.json?v=2').then(r => r.json()).then(j => { WP_LIB = j.items || []; if ((location.hash || '').startsWith('#/whitepapers')) whitepapers(sub); }).catch(() => { WP_LIB = []; whitepapers(); }); return; }
   const cos = new Set(WP_LIB.map(x => x.pid)).size;
   view.innerHTML = `<div class="eyebrow">Signals</div><h1>Whitepapers</h1><p class="lede">Canton research plus ${num(WP_LIB.length)} white papers from Canton and ${num(cos - 1)} registry companies — ${num(WP_LIB.filter(wpHas).length)} readable here.</p>
   <div class="rs-grid" style="margin-bottom:28px">${WHITEPAPERS.map(x => `<a class="rs-card" href="#/whitepapers/${x.slug}"><span class="rs-kind">${esc(x.kind)} · ${esc(x.date)}</span><h2>${esc(x.title)}</h2><p>${esc(x.desc)}</p><span class="rs-read">Read →</span></a>`).join('')}</div>
   <h2 style="margin:0 0 10px">Canton and registry company white papers</h2>
   ${filterBar([...new Set(WP_LIB.map(x => x.category))].sort(), 'companies or papers')}
-  <div class="rs-grid" id="rsSpots">${WP_LIB.map(wpCard).join('')}</div>`;
+  <div class="pgrid" id="rsSpots">${WP_LIB.map(wpCard).join('')}</div>`;
   spotFilter();
+  view.querySelectorAll('#rsSpots .pcard').forEach(c => { const flip = () => c.classList.toggle('flipped');
+    c.onclick = e => { if (e.target.closest('a')) { e.stopPropagation(); return; } flip(); };
+    c.onkeydown = e => { if ((e.key === 'Enter' || e.key === ' ') && e.target === c) { e.preventDefault(); flip(); } }; });
 }
 function whitepaper() {
   if (window.CantonWhitePaper) window.CantonWhitePaper.render({ view, esc });
