@@ -608,14 +608,28 @@ function search(q) {
 const WP_SLUG = 'canton-network-ecosystem-deep-dive';
 const WHITEPAPERS = [{ slug: WP_SLUG, kind: 'Deep dive', date: 'Nov 11, 2026', title: 'The Canton Network Ecosystem', desc: 'A deep dive white paper on the Canton Network, its participants and institutional tokenization — with full text and dark/light PDF editions.' }];
 let WP_LIB = null;
-const wpCard = x => `<a class="rs-card" href="${esc(x.url)}" target="_blank" rel="noopener noreferrer" data-cat="${esc(x.category)}" data-q="${esc((x.company + ' ' + x.title + ' ' + x.desc + ' ' + x.host).toLowerCase())}"><span class="rs-kind">${esc(x.kind)} · ${esc(x.company)}</span><h2>${esc(x.title)}</h2><p>${esc(x.desc)}</p><span class="rs-read">${esc(x.host)} ↗</span></a>`;
+const wpHas = x => x.text || x.pdf;
+const wpAsset = u => /lovable\.app$|localhost/.test(location.hostname) ? u : 'https://canton-ecosystem-compass.lovable.app' + u;
+const wpCard = x => `<a class="rs-card" href="${wpHas(x) ? '#/whitepapers/' + esc(x.slug) : esc(x.url)}"${wpHas(x) ? '' : ' target="_blank" rel="noopener noreferrer"'} data-cat="${esc(x.category)}" data-q="${esc((x.company + ' ' + x.title + ' ' + x.desc + ' ' + x.host).toLowerCase())}"><span class="rs-kind">${esc(x.pdf ? 'PDF' : x.text ? 'Full text' : 'External')} · ${esc(x.company)}</span><h2>${esc(x.title)}</h2><p>${esc(x.desc)}</p><span class="rs-read">${wpHas(x) ? 'Read →' : esc(x.host) + ' ↗'}</span></a>`;
+function wpReader(x) {
+  view.innerHTML = `<p class="src"><a href="#/whitepapers">← Whitepapers</a></p><div class="eyebrow">${esc(x.company)} · White paper</div><h1>${esc(x.title)}</h1>
+  <p style="display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 22px">${x.pdf ? `<a class="action-btn primary" href="${esc(wpAsset(x.pdf))}" target="_blank" rel="noopener" download>Download PDF</a>` : ''}<a class="action-btn" href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">Original on ${esc(x.host)} ↗</a></p>
+  <p class="src">Published by ${esc(x.company)}. Reproduced for reference with attribution; all rights remain with the publisher. Text was extracted automatically, so tables and figures may not appear — use the PDF or original for the authoritative version.</p>
+  <article class="rs-article" id="wpBody"><p class="src">${x.text ? 'Loading full text…' : 'Full text is not available for this paper — open the PDF above.'}</p></article>`;
+  if (!x.text) return;
+  fetch('data/wp/' + x.slug + '.json?v=1').then(r => r.json()).then(j => {
+    const b = document.getElementById('wpBody'); if (!b) return;
+    b.innerHTML = j.paras.map(p => p.startsWith('## ') ? `<h2>${esc(p.slice(3))}</h2>` : `<p>${esc(p)}</p>`).join('') + (x.truncated ? '<p class="src">The rest of this paper is in the PDF or original.</p>' : '');
+  }).catch(() => { const b = document.getElementById('wpBody'); if (b) b.innerHTML = '<p class="src">Could not load the text. Refresh to try again.</p>'; });
+}
 function whitepapers(sub) {
   if (sub) { const w = WHITEPAPERS.find(x => x.slug === sub); if (w) return whitepaper(); }
-  if (!WP_LIB) { view.innerHTML = '<p class="src">Loading whitepapers…</p>'; fetch('data/whitepaper-library.json?v=1').then(r => r.json()).then(j => { WP_LIB = j.items || []; if ((location.hash || '').startsWith('#/whitepapers')) whitepapers(); }).catch(() => { WP_LIB = []; whitepapers(); }); return; }
+  if (sub && WP_LIB) { const x = WP_LIB.find(y => y.slug === sub); if (x) return wpReader(x); }
+  if (!WP_LIB) { view.innerHTML = '<p class="src">Loading whitepapers…</p>'; fetch('data/whitepaper-library.json?v=2').then(r => r.json()).then(j => { WP_LIB = j.items || []; if ((location.hash || '').startsWith('#/whitepapers')) whitepapers(sub); }).catch(() => { WP_LIB = []; whitepapers(); }); return; }
   const cos = new Set(WP_LIB.map(x => x.pid)).size;
-  view.innerHTML = `<div class="eyebrow">Signals</div><h1>Whitepapers</h1><p class="lede">Canton research plus ${num(WP_LIB.length)} white papers published by ${num(cos)} registry companies.</p>
+  view.innerHTML = `<div class="eyebrow">Signals</div><h1>Whitepapers</h1><p class="lede">Canton research plus ${num(WP_LIB.length)} white papers from Canton and ${num(cos - 1)} registry companies — ${num(WP_LIB.filter(wpHas).length)} readable here.</p>
   <div class="rs-grid" style="margin-bottom:28px">${WHITEPAPERS.map(x => `<a class="rs-card" href="#/whitepapers/${x.slug}"><span class="rs-kind">${esc(x.kind)} · ${esc(x.date)}</span><h2>${esc(x.title)}</h2><p>${esc(x.desc)}</p><span class="rs-read">Read →</span></a>`).join('')}</div>
-  <h2 style="margin:0 0 10px">Registry company white papers</h2>
+  <h2 style="margin:0 0 10px">Canton and registry company white papers</h2>
   ${filterBar([...new Set(WP_LIB.map(x => x.category))].sort(), 'companies or papers')}
   <div class="rs-grid" id="rsSpots">${WP_LIB.map(wpCard).join('')}</div>`;
   spotFilter();
