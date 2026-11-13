@@ -11,3 +11,4 @@
 - [x] CIP NAV: fixed 100,000,000 modeled token float, composition-based valuation and per-token holdings
 - [x] Published logo check: logo loads on both live domains; disappearance not reproduced
 - [x] CIP modeled token gains, token comparison entry and compact market-style chart layout
+- [x] Home hero headline: Canton Open Intelligence / Network Index Protocol
