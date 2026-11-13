@@ -1,0 +1,134 @@
+<p class="rs-byline"><em>By Infiniti Research · Published November 12, 2026</em></p>
+<p>Hyperledger Fabric and Canton begin from the same premise: regulated institutions should not put confidential data on a public chain. They part company on what happens after a consortium is up and running. Fabric's <a href="https://www.hyperledger.org/projects/fabric">project page</a> describes it as "a modular, enterprise-grade distributed ledger platform" built for "high-trust solutions", with interchangeable components and identity and access management for permissioned networks. The <a href="https://www.canton.network/protocol">Canton protocol page</a> describes a "blockchain protocol for linking Daml applications across participants and organizations", where visibility rules travel with the contract instead of with the network. That difference decides most of the shortlist.</p>
+<h2>What is each network actually built to do?</h2>
+<p>Fabric is consortium-first. A known set of members joins, opens a channel, deploys chaincode to it, and an ordering service sequences what happens on that channel. The project page says the framework powers "thousands of production deployments across supply chain, trade finance, and healthcare" — a footprint built on closed groups with a fixed member list and one shared process.</p>
+<p>Canton is counterparty-first. Daml, the open-source smart-contract language, defines who is entitled to see and who is authorized to change a contract, and the protocol enforces those rules. Participant nodes connect through synchronization domains that route messages, provide a consistent order and confirm commits. The protocol page says all transaction data between participant nodes is end-to-end encrypted and only selectively shared, so "the sync domains, therefore, do not learn the transaction contents." One workflow can therefore stretch across several independently run ledgers.</p>
+<p>The distinction is where trust sits. In Fabric it sits in the membership of a channel: if you are in the channel, you see the channel. In Canton it sits in the contract's visibility rules plus the infrastructure that orders messages. Consortium boundary versus contract boundary — that is the whole argument.</p>
+<h2>How do Fabric's channels and Canton's sub-transaction privacy differ?</h2>
+<p>A Fabric channel is a separate ledger slice shared by its members. Everyone in the channel sees channel data. For narrower confidentiality, Fabric's own <a href="https://hyperledger-fabric.readthedocs.io/en/latest/private_data_tutorial.html">private data documentation</a> describes private data collections: in the asset-transfer sample, public asset details including the owner's identity go into one collection, while the appraised value is stored only in the owner organization's collection, and a hash on the channel ledger is used to confirm that value when the asset transfers. Confidentiality there is an explicit layer you configure, collection by collection.</p>
+<p>Canton's default is narrower. The protocol page says Canton "supports sub-transaction privacy, meaning that parties can only see the part of a transaction that specifically applies to them", built around data minimization. There is no separate collection to stand up: the split is the shape of the transaction.</p>
+<p>Canton's <a href="https://www.canton.network/vs-competitors">competitor comparison page</a> puts Fabric in a "full replication model" with "channel level" privacy and says "composability is only possible within a single channel and the validators of each channel are shared by all applications." Read that as a publisher describing a competitor, not a neutral finding. Fabric's private data collections show the gap is narrower than that one-line summary implies. What the collections do not change is the boundary: private data stays inside the channel's member set, and a party outside the channel never becomes a counterparty to it.</p>
+<table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>Hyperledger Fabric</th>
+<th>Canton</th>
+<th>Where this comes from</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Privacy unit</td>
+<td>Channel, plus private data collections configured per use case</td>
+<td>Sub-transaction: each party sees only the part that applies to it</td>
+<td>Fabric docs; Canton protocol page</td>
+</tr>
+<tr>
+<td>Membership</td>
+<td>Permissioned consortium; channel members are known and onboarded</td>
+<td>Public network; "anyone can request a validator node (currently sponsorship is needed)"</td>
+<td>Fabric project page; Canton FAQ</td>
+</tr>
+<tr>
+<td>Cross-network composability</td>
+<td>Data and private data stay within the channel and its collection owners</td>
+<td>Atomic transactions across ledgers through sync domains and the Global Synchronizer</td>
+<td>Fabric docs; Canton Global Synchronizer page</td>
+</tr>
+<tr>
+<td>Contract model</td>
+<td>Chaincode deployed to a channel</td>
+<td>Daml contracts carry visibility and authorization rules</td>
+<td>Fabric project page; Canton protocol page</td>
+</tr>
+<tr>
+<td>Governance</td>
+<td>Linux Foundation project governance</td>
+<td>Canton Foundation coordination; Super Validators vote on governance changes through an on-chain governance application</td>
+<td>Linux Foundation; Canton Global Synchronizer page</td>
+</tr>
+<tr>
+<td>Production record</td>
+<td>Graduated Linux Foundation project; "thousands of production deployments"</td>
+<td>Newer network; DTCC tokenization service and named institutional pilots</td>
+<td>Fabric project page; Canton DTCC page</td>
+</tr>
+</tbody></table>
+<h2>Where Fabric's model pays off</h2>
+<p>Pick Fabric when the group is stable and the process is shared. A trade-finance consortium, a pharmaceutical provenance network or a ports documentation group has a member list that changes slowly, a common process everyone agreed to, and no need to settle against counterparties outside the room. In that case a channel is simpler than a synchronization layer: one member list, one governance forum, fewer moving parts, and a long record of deployments behind it.</p>
+<p>Fabric's modularity also helps when you want to swap components rather than re-platform. Its project page emphasizes "interchangeable components, such as consensus, membership services" and a flexible, "plug-and-play" environment. If your constraint is internal integration rather than counterparty reach, that is a real advantage.</p>
+<h2>Where Canton's model pays off</h2>
+<p>Pick Canton when counterparties do not share a consortium. A bank settling securities against cash with a registrar, a custodian mobilizing collateral for several investment managers, a repo desk transacting around the clock — none of those workflows can be confined to one member list, and none of them want the other side to see the whole trade. The <a href="https://www.canton.network/dtcc-tokenization-service-on-canton">DTCC tokenization page</a> carries quotes from institutions doing exactly this: Steven Hood of Marex describes doing "a repo for four hours" or "a repo over the weekend," and Stephane Pellerin of BNP Paribas describes acting as lender in an intraday securities lending transaction with tokenized U.S. Treasuries by connecting its own node.</p>
+<p>The Canton <a href="https://www.canton.network/faq">FAQ</a> is explicit that permissioning is decided per application — "as permissioned, or permissionless as the app provider wants" — with the analogy of the internet as a public network whose bank portal is still permissioned. That is a different unit of control from a channel.</p>
+<h2>When should you pick one over the other?</h2>
+<table>
+<thead>
+<tr>
+<th>Scenario</th>
+<th>Likely fit</th>
+<th>Signal</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Fixed consortium, one shared process</td>
+<td>Fabric</td>
+<td>Member list changes slowly; everyone in the group is also a user of the same process</td>
+</tr>
+<tr>
+<td>Supply chain, provenance or document workflows</td>
+<td>Fabric</td>
+<td>Read access across the group is acceptable; confidentiality needs are handled by channels</td>
+</tr>
+<tr>
+<td>Settlement between institutions that never joined the same group</td>
+<td>Canton</td>
+<td>Counterparties must transact without a shared membership list</td>
+</tr>
+<tr>
+<td>Collateral or securities versus cash, atomically</td>
+<td>Canton</td>
+<td>Both legs must commit together while each party sees only its own leg</td>
+</tr>
+<tr>
+<td>One bank's internal ledger</td>
+<td>Neither, necessarily</td>
+<td>A single-tenant database or private chain may beat both</td>
+</tr>
+</tbody></table>
+<p>Do not choose a hybrid because it sounds safer. A consortium with a fixed member list gains little from synchronization infrastructure it will never use, and a settlement desk gains little from a channel it cannot invite its counterparties into.</p>
+<h2>FAQs</h2>
+<h3>Is Fabric a blockchain?</h3>
+<p>It is a permissioned distributed ledger framework hosted by the Linux Foundation, not a public chain with a native token. Members are known and onboarded.</p>
+<h3>Can Fabric be private enough for a bank?</h3>
+<p>Yes, within its boundary. Channels plus private data collections let you keep, say, an appraisal value inside one organization while the rest of the network sees a hash. The constraint is that the data and the parties stay inside the channel's membership.</p>
+<h3>Does Canton require a consortium?</h3>
+<p>No. The FAQ says anyone can request a validator node, currently with sponsorship, and permissioning is set application by application. You do not have to form a group first.</p>
+<h3>Do the two compete for the same budget?</h3>
+<p>Sometimes. They compete directly when a single consortium process could be built either way. They rarely compete when the requirement is settling against institutions outside the group.</p>
+<h3>Which has more production history?</h3>
+<p>Fabric. It is a graduated Linux Foundation project whose page cites thousands of production deployments. Canton is newer, with named institutional work such as the DTCC tokenization service.</p>
+<h3>Should I trust Canton's competitor comparison page?</h3>
+<p>Use it as a statement of what Canton believes, not as a description of Fabric. Fabric's own documentation is the place to check what channels and private data collections actually do.</p>
+<h2>Key takeaways</h2>
+<ul>
+<li>Fabric protects data at the channel boundary; Canton protects it inside the transaction.</li>
+<li>Fabric's private data collections narrow confidentiality but keep it inside the channel's members.</li>
+<li>Canton's permissioning is per application, and validator nodes are requestable, currently by sponsorship.</li>
+<li>Fabric has the longer production record; Canton's institutional proof points are settlement and tokenized-treasury workflows.</li>
+<li>Choose on the boundary question: is your counterparty inside your member list, or is it the whole point of the trade?</li>
+</ul>
+<h2>Sources</h2>
+<ul>
+<li><a href="https://www.hyperledger.org/projects/fabric">Hyperledger Fabric</a>, Linux Foundation</li>
+<li><a href="https://hyperledger-fabric.readthedocs.io/en/latest/private_data_tutorial.html">Private data tutorial</a>, Hyperledger Fabric documentation</li>
+<li><a href="https://www.canton.network/protocol">Canton: A privacy-enabled blockchain protocol</a></li>
+<li><a href="https://www.canton.network/vs-competitors">Canton Network competitor comparison</a></li>
+<li><a href="https://www.canton.network/faq">Frequently asked questions for the Canton Network</a></li>
+<li><a href="https://www.canton.network/global-synchronizer">The Global Synchronizer</a>, Canton</li>
+<li><a href="https://www.canton.network/dtcc-tokenization-service-on-canton">DTCC Tokenization Service on Canton</a></li>
+</ul>
+<h2>About the author</h2>
+<p><strong>Infiniti Research</strong></p>
+<p><em>This article was last reviewed on November 12, 2026.</em></p>
+<p><a href="https://www.canton.network">Learn more about Canton</a></p>
+<aside class="rs-disclaimer"><strong>Disclaimer</strong><p>This research was prepared with the assistance of artificial intelligence and reviewed by Infiniti Research. It is provided for informational purposes only and does not constitute financial, investment, legal or tax advice, or an offer or solicitation to buy or sell any security or digital asset. AI-assisted content may contain errors or omissions; verify all information with the original sources before making any decision.</p></aside>

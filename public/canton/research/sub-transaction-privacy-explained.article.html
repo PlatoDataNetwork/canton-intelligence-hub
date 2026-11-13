@@ -1,0 +1,90 @@
+<p class="rs-byline"><em>By Infiniti Research · Published November 12, 2026</em></p>
+<p>Most blockchains make privacy an add-on: publish everything, then encrypt, hash or hide the parts you regret. Canton starts the other way round. Its <a href="https://www.canton.network/protocol">protocol page</a> says the network "supports sub-transaction privacy, meaning that parties can only see the part of a transaction that specifically applies to them", and that this is "built around the principle of data minimization." This article walks through what each party actually receives, what the infrastructure in the middle learns, and where the guarantees stop.</p>
+<h2>What does sub-transaction privacy mean?</h2>
+<p>The unit of privacy is not the transaction and not the block. It is a piece of a transaction. Daml, the open-source smart-contract language, defines who is entitled to see and who is authorized to change any given contract; the Canton protocol enforces those visibility and authorization rules, "even in the presence of malicious actors," according to the protocol page.</p>
+<p>A useful image is a trade confirmation split into sealed envelopes. Each party receives only the envelope addressed to it: the bank gets the cash instruction, the registrar gets the asset transfer, the market operator gets nothing at all. The postal service that carries the envelopes sees how many there are and where they are going, not what is inside them. That is the architecture in one line.</p>
+<p>The consequence for a trade is that no single party holds a complete record of the whole workflow, and no party needs to. Each holds its own leg, and the protocol guarantees the legs commit together.</p>
+<h2>A worked example: a repo settled against tokenized treasuries</h2>
+<p>Take a repurchase agreement — one firm sells securities and agrees to buy them back later at a fixed price, in effect borrowing cash against collateral. On a conventional rail the cash leg, the securities leg and the collateral valuation are visible to whoever runs the shared ledger, and the trade only settles if every step succeeds.</p>
+<p>On Canton, the same workflow is one atomic transaction whose parts are distributed by entitlement. The cash provider sees the cash leg and the terms that bind it. The securities side sees the asset movement. The infrastructure that orders the messages does not see either. Both legs commit together or not at all, which is what removes the settlement risk that bridges and custom protocols leave behind.</p>
+<p>This is not hypothetical. The <a href="https://www.canton.network/dtcc-tokenization-service-on-canton">DTCC tokenization page</a> quotes Steven Hood, Head of Clearing at Marex: "With tokenization and repo done on the Canton Network, you can do a repo for four hours. You can do a repo over the weekend." Stephane Pellerin of BNP Paribas describes acting as lender in an intraday securities lending transaction involving U.S. Treasuries tokenized by the DTCC Tokenization Service, having connected its own node. The same page describes $10M of tokenized U.S. Treasuries moved as part of the service.</p>
+<h3>What the sync domain learns</h3>
+<p>Sync domains route messages between participant nodes, provide a consistent transaction order and confirm commits. The protocol page states that "all transaction data transferred between participant nodes is end-to-end encrypted and only selectively shared with other participant nodes, on a strict need to know basis," and concludes that "the sync domains, therefore, do not learn the transaction contents." Operators of network infrastructure see limited metadata used for ordering and consistency, not the trade.</p>
+<h3>What private sync domains hide</h3>
+<p>Sync domains can also be run privately, by a single entity, restricting which participant nodes may connect. The protocol page is blunt about the effect: "No outsider will know that a private sync domain even exists." A confidential workflow can therefore sit on infrastructure the parties control, and still reach the wider network later — the same page notes participants are not locked in, since they can transfer their smart contracts to other domains.</p>
+<h2>What is not private</h2>
+<p>The honest version of this story has four edges.</p>
+<p><strong>Token-level activity is published.</strong> The Canton <a href="https://www.canton.network/faq">FAQ</a> states that although transactions are private by default, "reward distributions and Canton Coin fees are published, providing insight into what's driving value without compromising privacy." Participation in the token economy is therefore observable even when individual trades are not.</p>
+<p><strong>Metadata remains.</strong> Ordering requires knowing that something happened, when, and between which endpoints. The protocol's claim is that operators see limited metadata rather than contents, which is a real guarantee but not the same as anonymity.</p>
+<p><strong>Application permissioning is a separate decision.</strong> The FAQ says permissioning "is defined on an application by application basis - as permissioned, or permissionless as the app provider wants." Privacy of a transaction does not mean you can transact with anyone; the application decides who may join.</p>
+<p><strong>Endpoints and disclosures are yours to manage.</strong> A party that is entitled to see its leg can still record it, export it, or tell someone. Protocol guarantees do not extend to what a counterparty does after the fact.</p>
+<h2>How does this compare with the usual alternatives?</h2>
+<p>Canton's own <a href="https://www.canton.network/vs-competitors">comparison page</a> argues that competitors "typically use Zero-Knowledge Proofs (ZKP) for tokens and private chains, which does not fully address privacy concerns in complex environments." Treat that as the publisher's characterization of a rival approach, not a neutral finding — zero-knowledge systems are a serious privacy tool and the comparison is contested.</p>
+<table>
+<thead>
+<tr>
+<th>Approach</th>
+<th>What it hides</th>
+<th>What it costs</th>
+<th>Source basis</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Public chain, no privacy layer</td>
+<td>Nothing; state is replicated to all</td>
+<td>Confidentiality is unavailable, so regulated workflows need a separate rail</td>
+<td>Publisher's description</td>
+</tr>
+<tr>
+<td>Zero-knowledge proofs</td>
+<td>Transaction contents behind proofs</td>
+<td>Proving complexity, and per Canton's page limits in "complex environments"</td>
+<td>Canton's characterization of competitors</td>
+</tr>
+<tr>
+<td>Channel-based privacy (e.g. consortium ledgers)</td>
+<td>Everything outside the channel</td>
+<td>Counterparties outside the member set cannot be reached</td>
+<td>Publisher's description</td>
+</tr>
+<tr>
+<td>Canton sub-transaction privacy</td>
+<td>Each party sees only its own part of a transaction</td>
+<td>Daml programming model; dependence on sync domain infrastructure</td>
+<td>Canton protocol page</td>
+</tr>
+</tbody></table>
+<h3>The GDPR argument</h3>
+<p>The protocol page links sub-transaction privacy to data minimization and says it "enables adhering to the right to be forgotten regulations." Data minimization is a genuine architectural property: less data is replicated in the first place. The right-to-be-forgotten claim is the publisher's, and any real deployment still has to handle copies held by parties, backups and legal retention duties. Treat it as a design claim to be tested with counsel, not a compliance conclusion.</p>
+<h2>FAQs</h2>
+<h3>Does anyone see the complete transaction?</h3>
+<p>No party needs to. Each entitled party sees its own part, and the protocol guarantees the parts commit together. That is the point of splitting the unit of privacy below the transaction.</p>
+<h3>Can the infrastructure operator read my trade?</h3>
+<p>According to the protocol page it cannot: data between participant nodes is end-to-end encrypted and sync domains do not learn transaction contents. They see limited metadata needed for ordering and consistency.</p>
+<h3>Is a Canton transaction anonymous?</h3>
+<p>No. Privacy here means selective visibility, not anonymity. Participants are permissioned at application level, and published Canton Coin reward and fee data makes some activity observable.</p>
+<h3>Can I keep a workflow completely off the public network?</h3>
+<p>You can run a private sync domain and restrict which nodes connect; the protocol page says no outsider will know it exists. You are not locked in — contracts can be transferred to other domains later.</p>
+<h3>Does this satisfy data-protection law?</h3>
+<p>It helps by minimizing replication, and the publisher links it to data minimization and the right to be forgotten. That is an architectural property, not a legal opinion. Get counsel to review the actual data flows.</p>
+<h2>Key takeaways</h2>
+<ul>
+<li>Sub-transaction privacy makes the unit of confidentiality a piece of a transaction, not the whole ledger.</li>
+<li>Daml sets who sees and who changes each contract; the protocol enforces it, including against malicious actors.</li>
+<li>Sync domains order and confirm commits without learning transaction contents, per the protocol page.</li>
+<li>Private sync domains can exist invisibly, and contracts can move between domains later.</li>
+<li>Token reward and fee data is published, permissioning is per application, and metadata survives — the limits are real and checkable.</li>
+</ul>
+<h2>Sources</h2>
+<ul>
+<li><a href="https://www.canton.network/protocol">Canton: A privacy-enabled blockchain protocol</a></li>
+<li><a href="https://www.canton.network/dtcc-tokenization-service-on-canton">DTCC Tokenization Service on Canton</a></li>
+<li><a href="https://www.canton.network/faq">Frequently asked questions for the Canton Network</a></li>
+<li><a href="https://www.canton.network/vs-competitors">Canton Network competitor comparison</a></li>
+<li><a href="https://www.canton.network/global-synchronizer">The Global Synchronizer</a>, Canton</li>
+</ul>
+<h2>About the author</h2>
+<p><strong>Infiniti Research</strong></p>
+<p><em>This article was last reviewed on November 12, 2026.</em></p>
+<p><a href="https://www.canton.network">Learn more about Canton</a></p>
+<aside class="rs-disclaimer"><strong>Disclaimer</strong><p>This research was prepared with the assistance of artificial intelligence and reviewed by Infiniti Research. It is provided for informational purposes only and does not constitute financial, investment, legal or tax advice, or an offer or solicitation to buy or sell any security or digital asset. AI-assisted content may contain errors or omissions; verify all information with the original sources before making any decision.</p></aside>
