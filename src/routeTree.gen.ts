@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as SplatRouteImport } from './routes/$'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as ApiDocsRouteImport } from './routes/api-docs'
+import { Route as CipIndexRouteImport } from './routes/cip-index'
 import { Route as CommunityRouteImport } from './routes/community'
 import { Route as DisclaimerRouteImport } from './routes/disclaimer'
 import { Route as EcosystemRouteImport } from './routes/ecosystem'
@@ -53,6 +54,11 @@ const AboutRoute = AboutRouteImport.update({
 const ApiDocsRoute = ApiDocsRouteImport.update({
   id: '/api-docs',
   path: '/api-docs',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CipIndexRoute = CipIndexRouteImport.update({
+  id: '/cip-index',
+  path: '/cip-index',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CommunityRoute = CommunityRouteImport.update({
@@ -168,6 +174,7 @@ export interface FileRoutesByFullPath {
   '/$': typeof SplatRoute
   '/about': typeof AboutRoute
   '/api-docs': typeof ApiDocsRoute
+  '/cip-index': typeof CipIndexRoute
   '/community': typeof CommunityRoute
   '/disclaimer': typeof DisclaimerRoute
   '/ecosystem': typeof EcosystemRoute
@@ -195,6 +202,7 @@ export interface FileRoutesByTo {
   '/$': typeof SplatRoute
   '/about': typeof AboutRoute
   '/api-docs': typeof ApiDocsRoute
+  '/cip-index': typeof CipIndexRoute
   '/community': typeof CommunityRoute
   '/disclaimer': typeof DisclaimerRoute
   '/ecosystem': typeof EcosystemRoute
@@ -223,6 +231,7 @@ export interface FileRoutesById {
   '/$': typeof SplatRoute
   '/about': typeof AboutRoute
   '/api-docs': typeof ApiDocsRoute
+  '/cip-index': typeof CipIndexRoute
   '/community': typeof CommunityRoute
   '/disclaimer': typeof DisclaimerRoute
   '/ecosystem': typeof EcosystemRoute
@@ -252,6 +261,7 @@ export interface FileRouteTypes {
     | '/$'
     | '/about'
     | '/api-docs'
+    | '/cip-index'
     | '/community'
     | '/disclaimer'
     | '/ecosystem'
@@ -279,6 +289,7 @@ export interface FileRouteTypes {
     | '/$'
     | '/about'
     | '/api-docs'
+    | '/cip-index'
     | '/community'
     | '/disclaimer'
     | '/ecosystem'
@@ -306,6 +317,7 @@ export interface FileRouteTypes {
     | '/$'
     | '/about'
     | '/api-docs'
+    | '/cip-index'
     | '/community'
     | '/disclaimer'
     | '/ecosystem'
@@ -334,6 +346,7 @@ export interface RootRouteChildren {
   SplatRoute: typeof SplatRoute
   AboutRoute: typeof AboutRoute
   ApiDocsRoute: typeof ApiDocsRoute
+  CipIndexRoute: typeof CipIndexRoute
   CommunityRoute: typeof CommunityRoute
   DisclaimerRoute: typeof DisclaimerRoute
   EcosystemRoute: typeof EcosystemRoute
@@ -385,6 +398,13 @@ declare module '@tanstack/react-router' {
       path: '/api-docs'
       fullPath: '/api-docs'
       preLoaderRoute: typeof ApiDocsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cip-index': {
+      id: '/cip-index'
+      path: '/cip-index'
+      fullPath: '/cip-index'
+      preLoaderRoute: typeof CipIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/community': {
@@ -542,6 +562,7 @@ const rootRouteChildren: RootRouteChildren = {
   SplatRoute: SplatRoute,
   AboutRoute: AboutRoute,
   ApiDocsRoute: ApiDocsRoute,
+  CipIndexRoute: CipIndexRoute,
   CommunityRoute: CommunityRoute,
   DisclaimerRoute: DisclaimerRoute,
   EcosystemRoute: EcosystemRoute,
