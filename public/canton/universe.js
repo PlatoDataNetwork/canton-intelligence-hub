@@ -1,6 +1,8 @@
 /* Canton Universe — 3D solar-system navigation of canton.network content */
 (function () {
-  let raf = 0, cleanup = [];
+  let raf = 0, cleanup = [], full = false;
+  const EXP = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>';
+  const COL = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 14 10 14 10 20"></polyline><polyline points="20 10 14 10 14 4"></polyline><line x1="14" y1="10" x2="21" y2="3"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>';
   const ORBITS = [
     { k: 'network', label: 'Canton Network', r: 150, color: '#e6ff6a' },
     { k: 'usecase', label: 'Use cases', r: 225, color: '#7cf2c9' },
@@ -34,19 +36,23 @@
     function list() {
       const m = items.filter(match);
       side.innerHTML = `<h3>${m.length} items</h3><p class="muted small">Pulled from canton.network on ${esc(D.generated)}. Pick a planet or an item below.</p>` +
-        ORBITS.filter(o => on.has(o.k)).map(o => { const xs = m.filter(i => i.orbit === o.k); return xs.length ? `<h6 class="uv-h"><i style="background:${o.color}"></i>${o.label}</h6>` + xs.slice(0, 40).map(i => `<button class="uv-li" data-id="${i.id}">${esc(i.title)}${i.date ? `<small>${esc(i.date)}</small>` : ''}</button>`).join('') : ''; }).join('');
-      side.querySelectorAll('.uv-li').forEach(b => b.onclick = () => pick(items.find(i => i.id === b.dataset.id)));
+        ORBITS.filter(o => on.has(o.k)).map(o => { const xs = m.filter(i => i.orbit === o.k); return xs.length ? `<h6 class="uv-h"><i style="background:${o.color}"></i>${o.label}</h6>` + xs.slice(0, 40).map(i => `<div class="uv-li" role="button" tabindex="0" data-id="${i.id}"><span class="uv-li-t">${esc(i.title)}</span>${i.date ? `<small>${esc(i.date)}</small>` : ''}${i.desc ? `<em>${esc(i.desc.slice(0, 130))}${i.desc.length > 130 ? '…' : ''}</em>` : ''}<button type="button" class="feed-full-btn uv-li-x" data-x="${i.id}" title="Open in full screen" aria-label="Open in full screen">${EXP}</button></div>`).join('') : ''; }).join('');
+      side.querySelectorAll('.uv-li').forEach(b => { const go = e => { const x = !!e.target.closest('.uv-li-x'); pick(items.find(i => i.id === b.dataset.id), x); }; b.onclick = go; b.onkeydown = e => { if (e.key === 'Enter') go(e); }; });
     }
-    function pick(it) {
-      sel = it; if (!it) return list(); const o = OB[it.orbit];
-      side.innerHTML = `<button class="uv-back">← All items</button><div class="uv-kind"><i style="background:${o.color}"></i>${o.label}${it.date ? ' · ' + esc(it.date) : ''}</div>
+    function setFull(v) { full = v; side.classList.toggle('uv-side-full', v); if (sel) pick(sel, v); }
+    const key = e => { if (e.key === 'Escape' && full) setFull(false); }; addEventListener('keydown', key); cleanup.push(() => removeEventListener('keydown', key));
+    function pick(it, fv) {
+      if (fv !== undefined) { full = fv; side.classList.toggle('uv-side-full', fv); }
+      sel = it; if (!it) { full = false; side.classList.remove('uv-side-full'); return list(); } const o = OB[it.orbit];
+      side.innerHTML = `<div class="uv-top"><button class="uv-back">← All items</button><button type="button" class="feed-full-btn uv-full" title="${full ? 'Exit full screen (Esc)' : 'Open in full screen'}" aria-label="${full ? 'Exit full screen' : 'Open in full screen'}">${full ? COL : EXP}</button></div><div class="uv-kind"><i style="background:${o.color}"></i>${o.label}${it.date ? ' · ' + esc(it.date) : ''}</div>
       <h2>${esc(it.title)}</h2>${it.image ? `<img class="uv-hero" src="${esc(it.image)}" alt="" loading="lazy" onerror="this.remove()">` : ''}
       ${it.desc ? `<p class="uv-desc">${esc(it.desc)}</p>` : ''}
-      <div class="uv-text">${it.text.split(/\n{2,}/).slice(0, 14).map(p => `<p>${esc(p)}</p>`).join('')}</div>
+      <div class="uv-text">${it.text.split(/\n{2,}/).slice(0, full ? 999 : 14).map(p => `<p>${esc(p)}</p>`).join('')}</div>
       ${it.media && it.media.length ? `<h6 class="uv-h">Media</h6><div class="uv-media">${it.media.slice(0, 8).map(m => `<a href="${esc(m)}" target="_blank" rel="noopener noreferrer"><img src="${esc(m)}" alt="" loading="lazy" onerror="this.parentNode.remove()"></a>`).join('')}</div>` : ''}
       ${it.links && it.links.length ? `<h6 class="uv-h">Documents & links</h6>${it.links.slice(0, 10).map(l => `<a class="uv-doc" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.label)}</a>`).join('')}` : ''}
       <div class="uv-src">Source: <a href="${esc(it.url)}" target="_blank" rel="noopener noreferrer">${esc(it.url.replace('https://', ''))}</a><br>Content © Canton Network / its publishers, shown as an excerpt with attribution. Read the full original at the link above.</div>`;
-      side.querySelector('.uv-back').onclick = () => { sel = null; list(); };
+      side.querySelector('.uv-back').onclick = () => pick(null);
+      side.querySelector('.uv-full').onclick = () => setFull(!full);
       side.scrollTop = 0;
     }
     upd();

@@ -526,6 +526,9 @@ main{max-width:var(--ci-max);margin-inline:auto}
 .uv-desc{color:var(--ink2);font-weight:500}.uv-text p{font-size:13px;color:var(--ink2);line-height:1.6}
 .uv-media{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.uv-media img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px}
 .uv-doc{display:block;font-size:13px;padding:4px 0}.uv-src{margin-top:16px;padding-top:12px;border-top:1px solid var(--line);font-size:11.5px;color:var(--ink3)}
+.uv-li{position:relative;padding:10px 40px 10px 2px}.uv-li-t{display:block}.uv-li em{display:block;font-style:normal;font-size:12px;color:var(--ink3);margin-top:3px;line-height:1.45}.uv-li-x{position:absolute;top:9px;right:2px;opacity:.55}.uv-li:hover .uv-li-x,.uv-li:focus .uv-li-x{opacity:1}
+.uv-top{display:flex;justify-content:space-between;align-items:center}
+.uv-wrap:has(.uv-side-full){grid-template-columns:1fr;height:auto}.uv-wrap:has(.uv-side-full) .uv-stage{display:none}.uv-side.uv-side-full{animation:companyIn .2s ease;overflow:visible}.uv-side-full>*:not(.uv-top){max-width:900px;margin-left:auto;margin-right:auto}.uv-side-full h2{font-size:32px;margin-top:14px}.uv-side-full .uv-hero{display:block;max-height:420px}.uv-side-full .uv-text p{font-size:16px;line-height:1.7}.uv-side-full .uv-desc{font-size:17px}
 @media(max-width:900px){.uv-wrap{grid-template-columns:1fr;height:auto}.uv-stage{height:62vh}.uv-side{max-height:none}}
 .ghd-owners{display:grid;gap:10px;margin:14px 0}.ghd-owner{display:flex;gap:12px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:12px;color:inherit;text-decoration:none}.ghd-owner:hover{border-color:var(--blue)}.ghd-owner img{width:44px;height:44px;border-radius:10px}.ghd-owner span{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}.ghd-owner small{color:var(--ink3)}.ghd-owner em{font-size:12px;color:var(--ink3)}
 .ghd-langbar{display:flex;height:12px;border-radius:6px;overflow:hidden;gap:2px;margin:6px 0 14px}.ghd-langbar span{background:var(--blue);min-width:3px}
@@ -589,7 +592,7 @@ window.gtranslateSettings={default_language:"en",languages:["en","fr","de","es",
 <script src="company.js?v=105"></script>
 <script src="feed.js?v=26"></script>
 <script src="whitepaper.js?v=2"></script>
-<script src="universe.js?v=5"></script>
+<script src="universe.js?v=95"></script>
 <script src="app.js?v=37"></script>
 </body>
 </html>
