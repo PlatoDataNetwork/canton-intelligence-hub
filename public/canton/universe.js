@@ -19,7 +19,7 @@
     view.innerHTML = `<div class="eyebrow">Canton Galaxy</div><h1>Canton Galaxy</h1>
     <p class="lede">Every page, article and press release on canton.network, arranged as a solar system. Drag to rotate, scroll to zoom, click a planet to read it.</p>
     <div class="uv-bar"><input class="uv-q" type="search" placeholder="Search titles and text…" aria-label="Search"><div class="uv-chips"></div><select class="uv-year" aria-label="Year"><option value="">All years</option></select></div>
-    <div class="uv-wrap"><div class="uv-stage"><canvas></canvas><div class="uv-hint">Drag · Scroll · Click</div><div class="uv-count"></div></div><aside class="uv-side"><p class="muted">Loading the universe…</p></aside></div>`;
+    <div class="uv-modes" role="tablist" aria-label="Galaxy view"><button class="uv-mode on" data-m="orbit">Solar orbits</button><button class="uv-mode" data-m="spiral">Spiral arms</button><button class="uv-mode" data-m="cluster">Nebula clusters</button></div><div class="uv-wrap"><div class="uv-stage"><canvas></canvas><button type="button" class="feed-full-btn uv-stage-x" title="Expand galaxy" aria-label="Expand galaxy"></button><div class="uv-hint">Drag · Scroll · Click</div><div class="uv-count"></div></div><aside class="uv-side"><p class="muted">Loading the universe…</p></aside></div>`;
     let D;
     try { D = await fetch('data/universe.json?v=2').then(r => r.json()); } catch (e) { view.querySelector('.uv-side').innerHTML = '<p>Could not load the content. Refresh to try again.</p>'; return; }
     try { const R = await fetch('data/registry.json').then(r => r.json()); R.projects.filter(p => (p.roles || []).some(r => /validator/i.test(r))).forEach(p => { const d = ((p.descriptions || [])[0] || {}).text || ''; D.items.push({ id: 'v-' + p.id, orbit: 'validator', title: p.name, desc: d.slice(0, 220), text: [d, 'Roles: ' + (p.roles || []).join(', '), (p.categories || []).length ? 'Categories: ' + p.categories.join(', ') : ''].filter(Boolean).join('\n\n'), url: p.website || 'https://www.canton.network/ecosystem', image: '', media: [], links: [{ label: 'Open registry profile →', url: '#/project/' + encodeURIComponent(p.id) }], date: '' }); }); } catch (e) {}
@@ -58,6 +58,11 @@
       side.scrollTop = 0;
     }
     upd();
+    let mode = localStorage.getItem('ci-galaxy-mode') || 'orbit';
+    const modeBtns = view.querySelectorAll('.uv-mode'); const setMode = m => { mode = m; try { localStorage.setItem('ci-galaxy-mode', m); } catch (e) {} modeBtns.forEach(b => b.classList.toggle('on', b.dataset.m === m)); }; modeBtns.forEach(b => b.onclick = () => setMode(b.dataset.m)); setMode(mode);
+    const wrap = view.querySelector('.uv-wrap'), sx = view.querySelector('.uv-stage-x'); let big = false;
+    const setBig = v => { big = v; wrap.classList.toggle('uv-big', v); sx.innerHTML = v ? COL : EXP; sx.title = v ? 'Exit expanded view (Esc)' : 'Expand galaxy'; }; setBig(false); sx.onclick = () => setBig(!big);
+    const key2 = e => { if (e.key === 'Escape' && big && !full) setBig(false); }; addEventListener('keydown', key2); cleanup.push(() => removeEventListener('keydown', key2));
     // camera
     let yaw = 0.4, pitch = 0.55, zoom = 1, t = 0, drag = null, moved = 0, W = 0, H = 0, dpr = 1;
     const size = () => { const r = cv.parentNode.getBoundingClientRect(); dpr = Math.min(2, devicePixelRatio || 1); W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr; };
@@ -69,7 +74,7 @@
     cv.onpointermove = e => { const r = cv.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top;
       if (drag) { const dx = e.clientX - drag[0], dy = e.clientY - drag[1]; moved += Math.abs(dx) + Math.abs(dy); yaw += dx * 0.006; pitch = Math.max(0.05, Math.min(1.45, pitch + dy * 0.004)); drag = [e.clientX, e.clientY]; }
       hov = hit(mx, my); cv.style.cursor = hov ? 'pointer' : drag ? 'grabbing' : 'grab'; };
-    cv.onpointerup = e => { drag = null; if (moved < 6) { const r = cv.getBoundingClientRect(), h = hit(e.clientX - r.left, e.clientY - r.top); if (h) pick(h); } };
+    cv.onpointerup = e => { drag = null; if (moved < 6) { const r = cv.getBoundingClientRect(), h = hit(e.clientX - r.left, e.clientY - r.top); if (h) pick(h, big ? true : undefined); } };
     const wheel = e => { e.preventDefault(); const dy = e.deltaY * (e.deltaMode === 1 ? 16 : 1); zoom = Math.max(0.5, Math.min(4, zoom * Math.exp(-dy * 0.0015))); };
     cv.addEventListener('wheel', wheel, { passive: false });
     let pts = [];
@@ -82,11 +87,27 @@
       // stars
       ctx.fillStyle = L ? 'rgba(0,0,0,.25)' : 'rgba(255,255,255,.5)';
       for (let i = 0; i < 140; i++) ctx.fillRect((i * 997 % 1000) / 1000 * W, (i * 613 % 1000) / 1000 * H, 1, 1);
+      if (mode === 'orbit') {
       ORBITS.forEach(o => { if (!on.has(o.k)) return; ctx.beginPath(); for (let a = 0; a <= 64; a++) { const p = proj(Math.cos(a / 64 * 6.283) * o.r, 0, Math.sin(a / 64 * 6.283) * o.r); a ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]); } ctx.strokeStyle = o.color + '33'; ctx.lineWidth = 1; ctx.stroke(); });
       const sun = proj(0, 0, 0), g = ctx.createRadialGradient(sun[0], sun[1], 0, sun[0], sun[1], 70 * zoom);
       g.addColorStop(0, '#e6ff6a'); g.addColorStop(.25, 'rgba(230,255,106,.5)'); g.addColorStop(1, 'rgba(230,255,106,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(sun[0], sun[1], 70 * zoom, 0, 7); ctx.fill();
-      
       pts = items.map(it => { const a = it.a0 + t * it.speed, p = proj(Math.cos(a) * it.rr, it.y0, Math.sin(a) * it.rr); return { it, x: p[0], y: p[1], z: p[3], s: it.size * p[2] * Math.sqrt(zoom) }; }).sort((a, b) => b.z - a.z);
+      } else if (mode === 'spiral') {
+        // flat spiral galaxy: one arm per category, newest items nearest the core
+        const sc = Math.min(W, H) / 900 * zoom, rot = yaw * 0.6 + t * 0.15, cx = W / 2, cy = H / 2, sq = 0.45 + pitch * 0.35;
+        const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, 120 * sc); g.addColorStop(0, 'rgba(255,240,200,.9)'); g.addColorStop(.3, 'rgba(230,255,106,.25)'); g.addColorStop(1, 'rgba(230,255,106,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.ellipse(cx, cy, 120 * sc, 120 * sc * sq, 0, 0, 7); ctx.fill();
+        pts = []; ORBITS.forEach((o, k) => { const xs = byOrbit[o.k] || [], off = k / ORBITS.length * 6.283;
+          ctx.beginPath(); for (let i = 0; i <= 80; i++) { const r = 30 + i * 4.6, a = off + rot + r * 0.012; const x = cx + Math.cos(a) * r * sc, y = cy + Math.sin(a) * r * sc * sq; i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); } ctx.strokeStyle = o.color + (on.has(o.k) ? '2a' : '0a'); ctx.lineWidth = 10 * sc; ctx.stroke();
+          xs.forEach((it, i) => { const r = 40 + (i / Math.max(1, xs.length)) * 360 + ((i * 29) % 11 - 5), a = off + rot + r * 0.012 + ((i * 17) % 9 - 4) * 0.012; pts.push({ it, x: cx + Math.cos(a) * r * sc, y: cy + Math.sin(a) * r * sc * sq, z: -Math.sin(a) * r, s: (it.size * 0.7 + 1) * Math.sqrt(zoom) }); }); });
+        pts.sort((a, b) => b.z - a.z);
+      } else {
+        // nebula clusters: each category is its own glowing cloud, items packed sunflower-style
+        const sc = Math.min(W, H) / 900 * zoom, cx = W / 2, cy = H / 2, vis = ORBITS.filter(o => on.has(o.k)); pts = [];
+        vis.forEach((o, k) => { const xs = (byOrbit[o.k] || []), ang = k / vis.length * 6.283 + yaw * 0.3 - 1.57, R = vis.length > 1 ? 330 : 0, ox = cx + Math.cos(ang) * R * sc, oy = cy + Math.sin(ang) * R * sc * 0.82, rad = (Math.sqrt(xs.length) * 7.5 + 30) * sc;
+          const g = ctx.createRadialGradient(ox, oy, 0, ox, oy, rad * 1.5); g.addColorStop(0, o.color + '40'); g.addColorStop(1, o.color + '00'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(ox, oy, rad * 1.5, 0, 7); ctx.fill();
+          ctx.fillStyle = L ? '#333' : '#ddd'; ctx.font = '600 11px Inter,sans-serif'; ctx.textAlign = 'center'; ctx.fillText(o.label.toUpperCase() + ' · ' + xs.length, ox, oy - rad * 1.15 - 6); ctx.textAlign = 'left';
+          xs.forEach((it, i) => { const a = i * 2.39996 + t * 0.05, r = Math.sqrt(i + 0.5) * 7.5 * sc, br = 1 + Math.sin(t * 2 + i) * 0.04; pts.push({ it, x: ox + Math.cos(a) * r * br, y: oy + Math.sin(a) * r * br, z: 0, s: (it.size * 0.6 + 1.5) * Math.sqrt(zoom) }); }); });
+      }
       pts.forEach(p => { const m = match(p.it), o = OB[p.it.orbit], act = p.it === sel || p.it === hov;
         ctx.globalAlpha = m ? 1 : 0.08; ctx.beginPath(); ctx.arc(p.x, p.y, act ? p.s + 3 : p.s, 0, 7); ctx.fillStyle = o.color; ctx.fill();
         if (act) { ctx.strokeStyle = L ? '#000' : '#fff'; ctx.lineWidth = 1.5; ctx.stroke(); ctx.globalAlpha = 1; } });
