@@ -14,6 +14,24 @@ export type Database = {
   }
   public: {
     Tables: {
+      cip_market_snapshots: {
+        Row: {
+          captured_at: string
+          day: string
+          markets: Json
+        }
+        Insert: {
+          captured_at?: string
+          day: string
+          markets: Json
+        }
+        Update: {
+          captured_at?: string
+          day?: string
+          markets?: Json
+        }
+        Relationships: []
+      }
       dashboard_docs: {
         Row: {
           collection: string

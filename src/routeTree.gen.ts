@@ -25,6 +25,7 @@ import { Route as ApiPublicAnalystChatRouteImport } from './routes/api/public/an
 import { Route as ApiPublicCantonArticleRouteImport } from './routes/api/public/canton-article'
 import { Route as ApiPublicCantonFeedRouteImport } from './routes/api/public/canton-feed'
 import { Route as ApiPublicCantonIndexRouteImport } from './routes/api/public/canton-index'
+import { Route as ApiPublicCipSyncRouteImport } from './routes/api/public/cip-sync'
 import { Route as ApiPublicExplorerRouteImport } from './routes/api/public/explorer'
 import { Route as ApiPublicFeedItemsRouteImport } from './routes/api/public/feed-items'
 import { Route as ApiPublicFeedRewriteRouteImport } from './routes/api/public/feed-rewrite'
@@ -115,6 +116,11 @@ const ApiPublicCantonIndexRoute = ApiPublicCantonIndexRouteImport.update({
   path: '/api/public/canton-index',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicCipSyncRoute = ApiPublicCipSyncRouteImport.update({
+  id: '/api/public/cip-sync',
+  path: '/api/public/cip-sync',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicExplorerRoute = ApiPublicExplorerRouteImport.update({
   id: '/api/public/explorer',
   path: '/api/public/explorer',
@@ -174,6 +180,7 @@ export interface FileRoutesByFullPath {
   '/api/public/canton-article': typeof ApiPublicCantonArticleRoute
   '/api/public/canton-feed': typeof ApiPublicCantonFeedRoute
   '/api/public/canton-index': typeof ApiPublicCantonIndexRoute
+  '/api/public/cip-sync': typeof ApiPublicCipSyncRoute
   '/api/public/explorer': typeof ApiPublicExplorerRoute
   '/api/public/feed-items': typeof ApiPublicFeedItemsRoute
   '/api/public/feed-rewrite': typeof ApiPublicFeedRewriteRoute
@@ -200,6 +207,7 @@ export interface FileRoutesByTo {
   '/api/public/canton-article': typeof ApiPublicCantonArticleRoute
   '/api/public/canton-feed': typeof ApiPublicCantonFeedRoute
   '/api/public/canton-index': typeof ApiPublicCantonIndexRoute
+  '/api/public/cip-sync': typeof ApiPublicCipSyncRoute
   '/api/public/explorer': typeof ApiPublicExplorerRoute
   '/api/public/feed-items': typeof ApiPublicFeedItemsRoute
   '/api/public/feed-rewrite': typeof ApiPublicFeedRewriteRoute
@@ -227,6 +235,7 @@ export interface FileRoutesById {
   '/api/public/canton-article': typeof ApiPublicCantonArticleRoute
   '/api/public/canton-feed': typeof ApiPublicCantonFeedRoute
   '/api/public/canton-index': typeof ApiPublicCantonIndexRoute
+  '/api/public/cip-sync': typeof ApiPublicCipSyncRoute
   '/api/public/explorer': typeof ApiPublicExplorerRoute
   '/api/public/feed-items': typeof ApiPublicFeedItemsRoute
   '/api/public/feed-rewrite': typeof ApiPublicFeedRewriteRoute
@@ -255,6 +264,7 @@ export interface FileRouteTypes {
     | '/api/public/canton-article'
     | '/api/public/canton-feed'
     | '/api/public/canton-index'
+    | '/api/public/cip-sync'
     | '/api/public/explorer'
     | '/api/public/feed-items'
     | '/api/public/feed-rewrite'
@@ -281,6 +291,7 @@ export interface FileRouteTypes {
     | '/api/public/canton-article'
     | '/api/public/canton-feed'
     | '/api/public/canton-index'
+    | '/api/public/cip-sync'
     | '/api/public/explorer'
     | '/api/public/feed-items'
     | '/api/public/feed-rewrite'
@@ -307,6 +318,7 @@ export interface FileRouteTypes {
     | '/api/public/canton-article'
     | '/api/public/canton-feed'
     | '/api/public/canton-index'
+    | '/api/public/cip-sync'
     | '/api/public/explorer'
     | '/api/public/feed-items'
     | '/api/public/feed-rewrite'
@@ -334,6 +346,7 @@ export interface RootRouteChildren {
   ApiPublicCantonArticleRoute: typeof ApiPublicCantonArticleRoute
   ApiPublicCantonFeedRoute: typeof ApiPublicCantonFeedRoute
   ApiPublicCantonIndexRoute: typeof ApiPublicCantonIndexRoute
+  ApiPublicCipSyncRoute: typeof ApiPublicCipSyncRoute
   ApiPublicExplorerRoute: typeof ApiPublicExplorerRoute
   ApiPublicFeedItemsRoute: typeof ApiPublicFeedItemsRoute
   ApiPublicFeedRewriteRoute: typeof ApiPublicFeedRewriteRoute
@@ -458,6 +471,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicCantonIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/cip-sync': {
+      id: '/api/public/cip-sync'
+      path: '/api/public/cip-sync'
+      fullPath: '/api/public/cip-sync'
+      preLoaderRoute: typeof ApiPublicCipSyncRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/explorer': {
       id: '/api/public/explorer'
       path: '/api/public/explorer'
@@ -535,6 +555,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicCantonArticleRoute: ApiPublicCantonArticleRoute,
   ApiPublicCantonFeedRoute: ApiPublicCantonFeedRoute,
   ApiPublicCantonIndexRoute: ApiPublicCantonIndexRoute,
+  ApiPublicCipSyncRoute: ApiPublicCipSyncRoute,
   ApiPublicExplorerRoute: ApiPublicExplorerRoute,
   ApiPublicFeedItemsRoute: ApiPublicFeedItemsRoute,
   ApiPublicFeedRewriteRoute: ApiPublicFeedRewriteRoute,

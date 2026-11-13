@@ -22,6 +22,13 @@
       "when": 1794500565965,
       "tag": "0002_feed_articles_status",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1794535719536,
+      "tag": "0003_cip_daily_market_snapshots",
+      "breakpoints": true
     }
   ]
 }
