@@ -662,7 +662,7 @@ const WP_SLUG = 'canton-network-ecosystem-deep-dive';
 const WHITEPAPERS = [{ slug: WP_SLUG, kind: 'Deep dive', date: 'Nov 11, 2026', title: 'The Canton Network Ecosystem', desc: 'A deep dive white paper on the Canton Network, its participants and institutional tokenization — with full text and dark/light PDF editions.' }];
 let WP_LIB = null;
 const wpHas = x => x.text || x.pdf;
-const wpAsset = u => /lovable\.app$|localhost/.test(location.hostname) ? u : 'https://canton-ecosystem-compass.lovable.app' + u;
+const wpPdf = x => '/api/public/whitepaper-pdf?slug=' + encodeURIComponent(x.slug);
 const wpCard = (x, i) => `<div class="pcard" tabindex="0" role="button" aria-label="${esc(x.title)} — show details" style="--i:${Math.min(i, 24)}" data-cat="${esc(x.category)}" data-q="${esc((x.company + ' ' + x.title + ' ' + x.desc + ' ' + x.host).toLowerCase())}"><div class="pc-inner">
   <div class="pc-face pc-front">
     <div class="pc-top"><div class="pc-id"><b>${esc(x.title)}</b><span>${esc(x.company)}</span></div></div>
@@ -677,7 +677,7 @@ const wpCard = (x, i) => `<div class="pcard" tabindex="0" role="button" aria-lab
       <div><span>Category</span><b>${esc(x.category || '—')}</b></div>
       <div><span>Source</span><b><a class="pc-url" href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${esc(x.host)}</a></b></div>
     </div>
-    ${x.pdf ? `<a class="pc-open" href="${esc(wpAsset(x.pdf))}" target="_blank" rel="noopener" download>Download PDF ↓</a>` : `<a class="pc-open" href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">View original ↗</a>`}
+    ${x.pdf ? `<a class="pc-open" href="${esc(wpPdf(x))}" target="_blank" rel="noopener" download>Download PDF ↓</a>` : `<a class="pc-open" href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">View original ↗</a>`}
   </div>
 </div></div>`;
 function wpFormat(paras, x) {
@@ -714,9 +714,9 @@ function wpFormat(paras, x) {
 }
 function wpReader(x) {
   view.innerHTML = `<p class="src"><a href="#/whitepapers">← Whitepapers</a></p><div class="eyebrow">${esc(x.company)} · White paper</div><h1>${esc(x.title)}</h1>
-  <p style="display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 22px">${x.pdf ? `<a class="action-btn primary" href="${esc(wpAsset(x.pdf))}" target="_blank" rel="noopener" download>Download PDF</a>` : ''}<a class="action-btn" href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">Original on ${esc(x.host)} ↗</a></p>
+  <p style="display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 22px">${x.pdf ? `<a class="action-btn primary" href="${esc(wpPdf(x))}" target="_blank" rel="noopener" download>Download PDF</a>` : ''}<a class="action-btn" href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">Original on ${esc(x.host)} ↗</a></p>
   <p class="src">Published by ${esc(x.company)}. Reproduced for reference with attribution; all rights remain with the publisher. Text was extracted automatically, so tables and figures may not appear — use the PDF or original for the authoritative version.</p>
-  <article class="rs-article" id="wpBody"><p class="src">${x.text ? 'Loading full text…' : 'Full text is not available for this paper — open the PDF above.'}</p></article><section class="feed-attribution" style="max-width:780px;margin-top:2.5em"><h3>Sources &amp; attribution</h3><dl><div><dt>Publisher</dt><dd class="fa-name">${esc(x.company)}</dd></div><div><dt>Website</dt><dd><a href="https://${esc(x.host)}" target="_blank" rel="noopener noreferrer">${esc(x.host)}</a></dd></div><div><dt>Source URL</dt><dd><a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${esc(x.url)}</a></dd></div>${x.pdf ? `<div><dt>PDF copy</dt><dd><a href="${esc(wpAsset(x.pdf))}" target="_blank" rel="noopener">Download PDF</a></dd></div>` : ''}</dl><p class="feed-dmca-note">Full attribution under the Digital Millennium Copyright Act (DMCA), 17 U.S.C. § 512: this white paper was written and published by ${esc(x.company)}. It is reproduced here for reference and research, with its source linked above; all rights remain with ${esc(x.company)}, and nothing here implies endorsement by or affiliation with them. Rights holders may request correction, update or removal through the contact address published at infiniti.w3ai.io.</p></section>`;
+  <article class="rs-article" id="wpBody"><p class="src">${x.text ? 'Loading full text…' : 'Full text is not available for this paper — open the PDF above.'}</p></article><section class="feed-attribution" style="max-width:780px;margin-top:2.5em"><h3>Sources &amp; attribution</h3><dl><div><dt>Publisher</dt><dd class="fa-name">${esc(x.company)}</dd></div><div><dt>Website</dt><dd><a href="https://${esc(x.host)}" target="_blank" rel="noopener noreferrer">${esc(x.host)}</a></dd></div><div><dt>Source URL</dt><dd><a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${esc(x.url)}</a></dd></div>${x.pdf ? `<div><dt>PDF copy</dt><dd><a href="${esc(wpPdf(x))}" target="_blank" rel="noopener">Download PDF</a></dd></div>` : ''}</dl><p class="feed-dmca-note">Full attribution under the Digital Millennium Copyright Act (DMCA), 17 U.S.C. § 512: this white paper was written and published by ${esc(x.company)}. It is reproduced here for reference and research, with its source linked above; all rights remain with ${esc(x.company)}, and nothing here implies endorsement by or affiliation with them. Rights holders may request correction, update or removal through the contact address published at infiniti.w3ai.io.</p></section>`;
   if (!x.text) return;
   fetch('data/wp/' + x.slug + '.json?v=1').then(r => r.json()).then(j => {
     const b = document.getElementById('wpBody'); if (!b) return;

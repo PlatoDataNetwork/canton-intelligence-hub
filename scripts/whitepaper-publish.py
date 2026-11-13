@@ -26,4 +26,5 @@ for r in res:
 items.sort(key=lambda x:(x['pid']!='canton',not x['text'],x['company'].lower()))
 json.dump({'generated':'2026-11-13','items':items},open('/dev-server/public/canton/data/whitepaper-library.json','w'),ensure_ascii=False,indent=0)
 json.dump(A,open('/dev-server/scripts/whitepaper-assets.json','w'),indent=1)
+os.system('python3 /dev-server/scripts/whitepaper-files.py')  # keep the same-origin download route's allow-list in sync
 import collections;print(len(items),collections.Counter((x['text'],bool(x['pdf'])) for x in items),len(set(x['pid'] for x in items)))

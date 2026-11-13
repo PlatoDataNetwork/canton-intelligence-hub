@@ -67,12 +67,6 @@
     return headings.map((heading, index) => `<button type="button" data-wp-target="${heading.id}"><span>${String(index + 1).padStart(2, '0')}</span>${esc(heading.title)}</button>`).join('');
   }
 
-  async function getJson(url, signal) {
-    const response = await fetch(url, { signal });
-    if (!response.ok) throw new Error(`${url} returned HTTP ${response.status}`);
-    return response.json();
-  }
-
   function destroy() {
     if (controller) controller.abort();
     if (observer) observer.disconnect();
@@ -86,11 +80,7 @@
     root = view;
     view.innerHTML = `<div class="wp-loading"><span class="loader"></span><div><b>Opening the Canton Deep Dive</b><p>Loading the complete paper and both PDF editions…</p></div></div>`;
     try {
-      const [markdownResponse, dark, light] = await Promise.all([
-        fetch('data/whitepaper.md', { signal: controller.signal }),
-        getJson('assets/canton-whitepaper-dark.pdf.asset.json', controller.signal),
-        getJson('assets/canton-whitepaper-light.pdf.asset.json', controller.signal),
-      ]);
+      const markdownResponse = await fetch('data/whitepaper.md', { signal: controller.signal });
       if (!markdownResponse.ok) throw new Error(`White-paper source returned HTTP ${markdownResponse.status}`);
       const source = await markdownResponse.text();
       if (current !== renderId || root !== view) return;
@@ -105,8 +95,8 @@
           <p class="wp-prepared">Prepared for the Canton Community Dashboard · November 2026</p>
           <div class="wp-meta"><span>Nov 11, 2026</span><span>@Bryan</span><span>14-page PDF</span><span>${sourceCount} sources</span></div>
           <div class="wp-actions">
-            <a class="action-btn primary" href="${esc(dark.url)}" target="_blank" rel="noopener" download="Canton-Ecosystem-Whitepaper-Dark.pdf">Download dark PDF ↓</a>
-            <a class="action-btn" href="${esc(light.url)}" target="_blank" rel="noopener" download="Canton-Ecosystem-Whitepaper-Light.pdf">Download light PDF ↓</a>
+            <a class="action-btn primary" href="/api/public/whitepaper-pdf?slug=canton-deep-dive-dark" target="_blank" rel="noopener" download="Canton-Ecosystem-Whitepaper-Dark.pdf">Download dark PDF ↓</a>
+            <a class="action-btn" href="/api/public/whitepaper-pdf?slug=canton-deep-dive-light" target="_blank" rel="noopener" download="Canton-Ecosystem-Whitepaper-Light.pdf">Download light PDF ↓</a>
             <button class="action-btn" type="button" id="wpPrint">Print / save</button>
           </div>
         </header>
