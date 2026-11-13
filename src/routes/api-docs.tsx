@@ -48,7 +48,7 @@ function ApiDocs() {
         <h2 className="site-h2">Four tools, one address.</h2>
         <p className="site-p">
           Point any MCP client at{" "}
-          <code className="site-inline">https://canton-ecosystem-compass.lovable.app/mcp</code> and your
+          <code className="site-inline">https://canton.w3ai.io/mcp</code> and your
           agent can search the Canton ecosystem the way our analyst does.
         </p>
         <div className="site-grid">
@@ -67,7 +67,7 @@ function ApiDocs() {
         <div className="site-eyebrow">Endpoints</div>
         <h2 className="site-h2">Plain HTTP, plain JSON.</h2>
         <p className="site-p">
-          Base address: <code className="site-inline">https://canton-ecosystem-compass.lovable.app</code>.
+          Base address: <code className="site-inline">https://canton.w3ai.io</code>.
           Every one of these is public by design — they only ever return information we already publish.
         </p>
         <div className="site-list">
@@ -82,9 +82,9 @@ function ApiDocs() {
           ))}
         </div>
         <div className="site-code">
-          {`curl -s https://canton-ecosystem-compass.lovable.app/api/public/feed-items | head -c 400
+          {`curl -s https://canton.w3ai.io/api/public/feed-items | head -c 400
 
-curl -s -X POST https://canton-ecosystem-compass.lovable.app/api/public/analyst-chat \\
+curl -s -X POST https://canton.w3ai.io/api/public/analyst-chat \\
   -H 'content-type: application/json' \\
   -d '{"messages":[{"role":"user","content":"Who is building custody on Canton?"}]}'`}
         </div>
