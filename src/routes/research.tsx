@@ -7,7 +7,7 @@ export const Route = createFileRoute("/research")({
 });
 
 const TOOLS = [
-  ["Canton Deep Dive", "Our white paper on how Canton works, who uses it and where it is going.", "/app/whitepaper"],
+  ["Canton Deep Dive", "Our white paper on how Canton works, who uses it and where it is going.", "/app/whitepapers/canton-network-ecosystem-deep-dive"],
   ["Research Library", "Long-form analysis: tokenization platforms, Canton vs. Chainlink, Canton vs. R3 Corda and more.", "/app/research"],
 ];
 

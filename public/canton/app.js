@@ -101,9 +101,9 @@ function projGh(id) {
 /* ---------- navigation ---------- */
 const ROUTES = [
   ['Intelligence', [['', 'Overview'], ['registry', 'Registry'], ['github', 'GitHub']]],
-  ['Signals', [['feed', 'Feed'], ['research', 'Research'], ['showcase', 'Showcase'], ['universe', 'Galaxy']]],
+  ['Signals', [['feed', 'Feed'], ['research', 'Research'], ['showcase', 'Showcase'], ['whitepapers', 'Whitepapers'], ['universe', 'Galaxy']]],
   ['Analysis', [['graph', 'Graph'], ['adoption', 'Adoption'], ['divergence', 'Divergence'], ['community', 'Community']]],
-  ['Provenance', [['coverage', 'Sources'], ['whitepaper', 'Whitepaper'], ['method', 'Methodology']]],
+  ['Provenance', [['coverage', 'Sources'], ['method', 'Methodology']]],
 ];
 function drawNav(cur) {
   nav.innerHTML = `<div class="brand"><span class="brand-kicker notranslate" translate="no">Canton</span><b class="notranslate" translate="no">Open Intelligence</b></div>` +
@@ -595,6 +595,13 @@ function search(q) {
   ${sec('Repositories', repos.length, `<div class="relation-list">${repos.slice(0, 30).map(r => `<a href="#/repo/${esc(r.full_name)}"><span><b>${esc(r.full_name)}</b><small>${esc((r.description || '').slice(0, 140))}</small></span><span>${num(r.stars || 0)} ★</span></a>`).join('')}</div>`)}
   ${sec('News', news.length, `<div class="news-list">${news.slice(0, 20).map(a => `<a href="${esc(a.url)}" target="_blank" rel="noopener noreferrer"><time>${esc(a.published || 'Undated')}</time><span>${esc(a.title)}</span><small>${esc(String(a.kind || '').replace('_', ' '))} ↗</small></a>`).join('')}</div>`)}`;
 }
+const WP_SLUG = 'canton-network-ecosystem-deep-dive';
+const WHITEPAPERS = [{ slug: WP_SLUG, kind: 'Deep dive', date: 'Nov 11, 2026', title: 'The Canton Network Ecosystem', desc: 'A deep dive white paper on the Canton Network, its participants and institutional tokenization — with full text and dark/light PDF editions.' }];
+function whitepapers(sub) {
+  if (sub) { const w = WHITEPAPERS.find(x => x.slug === sub); if (w) return whitepaper(); }
+  view.innerHTML = `<div class="eyebrow">Signals</div><h1>Whitepapers</h1><p class="lede">Long-form white papers on the Canton Network ecosystem.</p>
+  <div class="rs-grid">${WHITEPAPERS.map(x => `<a class="rs-card" href="#/whitepapers/${x.slug}"><span class="rs-kind">${esc(x.kind)} · ${esc(x.date)}</span><h2>${esc(x.title)}</h2><p>${esc(x.desc)}</p><span class="rs-read">Read →</span></a>`).join('')}</div>`;
+}
 function whitepaper() {
   if (window.CantonWhitePaper) window.CantonWhitePaper.render({ view, esc });
   else view.innerHTML = '<h1>Canton Deep Dive</h1><p class="lede">The document reader could not be loaded. Refresh the page to try again.</p>';
@@ -605,10 +612,11 @@ function route() {
   if (window.CantonFeed) window.CantonFeed.destroy();
   if (window.CantonWhitePaper) window.CantonWhitePaper.destroy();
   if (window.CantonUniverse) window.CantonUniverse.destroy();
+  if (seg0 === 'whitepaper') { location.replace('#/whitepapers/' + WP_SLUG); return; }
   drawNav({ project: 'registry', repo: 'github' }[seg0] || seg0);
   tip.style.display = 'none';
   ({ '': overview, registry: () => registry(q), project: () => project(decodeURIComponent(path.slice(8)), q), github, repo: () => repo(decodeURIComponent(path.slice(5))),
-     search: () => search(q), feed, research: () => research(path.split('/')[1]), showcase, graph: () => graph(q), adoption, divergence, community, coverage, whitepaper, method, universe: () => window.CantonUniverse ? window.CantonUniverse.render({ view, esc }) : (view.innerHTML = '<h1>Canton Universe</h1><p class="lede">Refresh to load.</p>') }[seg0] || overview)();
+     search: () => search(q), feed, research: () => research(path.split('/')[1]), showcase, graph: () => graph(q), adoption, divergence, community, coverage, whitepapers: () => whitepapers(path.split('/')[1]), method, universe: () => window.CantonUniverse ? window.CantonUniverse.render({ view, esc }) : (view.innerHTML = '<h1>Canton Universe</h1><p class="lede">Refresh to load.</p>') }[seg0] || overview)();
   if (window.__ciKeepScroll) window.__ciKeepScroll = false; else window.scrollTo(0, 0);
   try { if (parent !== window) parent.postMessage({ type: 'ci:route', path: location.hash.replace(/^#\/?/, '') }, location.origin); } catch (e) {}
 }
