@@ -206,6 +206,9 @@ function registry(q) {
     if (!lv) {
       box.innerHTML = `<div class="reg-count">${num(rows.length)} of ${num(R.projects.length)} projects</div><div class="pgrid">${rows.slice(0, state.regN).map((p, i) => { const g = gh[p.id], v = VERIF[p.verification];
         const tags = [...p.roles.filter(r => !r.startsWith('Apps (')), ...p.utilities].slice(0, 3);
+        const site = p.website || (p.links.find(l => l.type === 'website') || {}).url;
+        const ghUrl = (p.links.find(l => l.type === 'github') || {}).url;
+        const host = u => u.replace(/^https?:\/\//, '').replace(/\/.*$/, '');
         return `<div class="pcard" tabindex="0" role="button" aria-label="${esc(p.name)} — show details" style="--i:${Math.min(i, 24)}"><div class="pc-inner">
         <div class="pc-face pc-front">
           <div class="pc-top">${logo(p)}<div class="pc-id"><b>${esc(p.name)}</b><span>${dot(v[1])} ${v[0]}</span></div>${analyseBtn(p)}</div>
@@ -218,15 +221,15 @@ function registry(q) {
           <div class="pc-more">
             <div><span>Adoption</span><b>${STAGE_LABEL[p.adoption.stage]}${p.adoption.news_mentions ? ` · ${p.adoption.news_mentions} news` : ''}</b></div>
             <div><span>Public code</span><b>${g.repos.length ? `${g.score != null ? g.score.toFixed(1) : '—'} · ${g.repos.length} repos` : 'none linked'}</b></div>
-            <div><span>Record</span><b>${p.completeness}% complete</b></div>
-            <div><span>Relationships</span><b>${num(p.relationship_count)}</b></div>
+            <div><span>Company URL</span><b>${site ? `<a class="pc-url" href="${esc(site)}" target="_blank" rel="noopener noreferrer">${esc(host(site))}</a>` : 'none'}</b></div>
+            <div><span>GitHub URL</span><b>${ghUrl ? `<a class="pc-url" href="${esc(ghUrl)}" target="_blank" rel="noopener noreferrer">${esc(ghUrl.replace(/^https?:\/\/(www\.)?github\.com\//, ''))}</a>` : 'none'}</b></div>
           </div>
           <a class="pc-open" href="#/project/${p.id}">Open project →</a>
         </div>
       </div></div>`; }).join('')}</div>${moreBtn}`;
       box.querySelectorAll('.pcard').forEach(c => {
         const flip = () => c.classList.toggle('flipped');
-        c.onclick = e => { if (e.target.closest('a,button')) { e.stopPropagation(); const a = e.target.closest('a'); if (a) { e.preventDefault(); location.hash = a.getAttribute('href'); } return; } flip(); };
+        c.onclick = e => { const a0 = e.target.closest('a'); if (a0 && /^https?:/.test(a0.getAttribute('href') || '')) { e.stopPropagation(); return; } if (e.target.closest('a,button')) { e.stopPropagation(); const a = e.target.closest('a'); if (a) { e.preventDefault(); location.hash = a.getAttribute('href'); } return; } flip(); };
         c.onkeydown = e => { if ((e.key === 'Enter' || e.key === ' ') && e.target === c) { e.preventDefault(); flip(); } };
         c.querySelectorAll('.pc-analyse').forEach(b => { b.onclick = e => { e.stopPropagation(); e.preventDefault();
           const id = b.dataset.analyse, pr = R.projects.find(x => x.id === id);
