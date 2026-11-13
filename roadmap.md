@@ -6,3 +6,4 @@
 - [x] SIP-reference methodology, constituent cards, and theoretical CIP token NAV; distinguish modeled backing from actual reserves
 - [x] Durable daily market snapshots, math tests, and live page verification
 - [x] Website header: CIP Index after Ecosystem, linking to a dedicated CIP page and the index dashboard
+- [x] CIP dashboard: chart beneath summary cards, SIP-style benchmark comparison, contribution bars and observed daily data
