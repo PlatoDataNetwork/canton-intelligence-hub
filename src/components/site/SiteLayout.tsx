@@ -3,6 +3,9 @@ import type { ReactNode } from "react";
 import { ThemeToggle } from "@/components/site/ThemeToggle";
 import { LangMenu } from "@/components/site/LangMenu";
 import { AnalystChat } from "@/components/AnalystChat";
+import { AgentButton } from "@/agent/AgentButton";
+import { AgentLauncher } from "@/agent/AgentLauncher";
+import "@/agent/agent.css";
 
 const LINKS = [
   { to: "/about", label: "Mission" },
@@ -51,6 +54,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
               Dashboard <i className="site-dot" />
             </a>
             <ThemeToggle />
+            <AgentButton />
             <LangMenu />
           </div>
         </div>
@@ -71,6 +75,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
           </nav>
         </div>
       </footer>
+      <AgentLauncher />
       <AnalystChat page={() => (typeof window !== "undefined" ? window.location.pathname : "/")} />
     </div>
   );

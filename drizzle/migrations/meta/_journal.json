@@ -36,6 +36,13 @@
       "when": 1794537680006,
       "tag": "0004_lock_dashboard_docs",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1794567725318,
+      "tag": "0005_agent_exchanges",
+      "breakpoints": true
     }
   ]
 }

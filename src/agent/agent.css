@@ -1,0 +1,53 @@
+/* Canton Agent: layout only, painted with the site's own tokens (--s-*). */
+.site { --owa-dock: 380px; transition: margin-right .28s ease; }
+body.owa-docked .site { margin-right: var(--owa-dock); }
+.owa { position: fixed; inset: 0 0 0 auto; width: var(--owa-dock); z-index: 60; }
+.owa.owa-wide { width: 100%; }
+.owa-panel { height: 100%; display: flex; flex-direction: column; background: var(--s-panel); color: var(--s-ink); border-left: 1px solid var(--s-line); animation: owa-in .28s ease; }
+.owa-panel > header { display: flex; align-items: center; gap: 4px; padding: 14px 12px 14px 18px; border-bottom: 1px solid var(--s-line); }
+.owa-panel > header > div { flex: 1; display: grid; gap: 2px; }
+.owa-panel > header b { font-size: 15px; }
+.owa-panel > header span { font-size: 12px; color: var(--s-ink3); }
+.owa-chat { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.owa-wide .owa-chat { width: min(820px, 100%); margin: 0 auto; }
+.owa-log { flex: 1; overflow-y: auto; padding: 18px; display: grid; align-content: start; gap: 14px; font-size: 14px; line-height: 1.6; }
+.owa-intro p { color: var(--s-ink2); margin: 0 0 12px; }
+.owa-starters { display: grid; gap: 8px; }
+.owa-starters button { text-align: left; background: transparent; border: 1px solid var(--s-line); border-radius: 10px; padding: 9px 12px; color: var(--s-ink); font-size: 13px; cursor: pointer; }
+.owa-starters button:hover { border-color: var(--s-lime); }
+.owa-q { justify-self: end; max-width: 85%; background: color-mix(in oklab, var(--s-ink) 8%, transparent); border-radius: 12px; padding: 9px 13px; white-space: pre-wrap; }
+.owa-a { min-width: 0; overflow-wrap: anywhere; }
+.owa-a a { color: var(--s-accent, var(--s-lime)); }
+.owa-a p, .owa-a ul, .owa-a ol { margin: 0 0 10px; }
+.owa-a h3, .owa-a h4 { font-size: 14px; margin: 12px 0 6px; }
+.owa-dim, .owa-status { color: var(--s-ink3); font-size: 13px; }
+.owa-status { display: flex; gap: 8px; align-items: center; }
+.owa-status i { width: 7px; height: 7px; border-radius: 50%; background: var(--s-lime); animation: owa-pulse 1s infinite alternate; }
+.owa-err { color: var(--s-orange, #ff6a00); font-size: 13px; }
+.owa-src { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; font-size: 12px; }
+.owa-src span { width: 100%; color: var(--s-ink3); text-transform: uppercase; letter-spacing: .12em; font-size: 10px; }
+.owa-src a { border: 1px solid var(--s-line); border-radius: 999px; padding: 3px 10px; color: var(--s-ink2); text-decoration: none; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.owa-form { border-top: 1px solid var(--s-line); padding: 12px 14px; display: grid; gap: 8px; }
+.owa-form textarea { resize: none; width: 100%; background: var(--s-bg); color: var(--s-ink); border: 1px solid var(--s-line); border-radius: 10px; padding: 10px 12px; font: inherit; font-size: 14px; }
+.owa-form textarea:focus { outline: none; border-color: var(--s-lime); }
+.owa-actions { display: flex; justify-content: flex-end; gap: 8px; }
+.owa-send, .owa-ghost { height: 34px; padding: 0 16px; border-radius: 999px; font-size: 13px; cursor: pointer; border: 1px solid var(--s-line); background: transparent; color: var(--s-ink); }
+.owa-send { background: var(--s-lime); color: #0b0b0c; border-color: var(--s-lime); font-weight: 600; }
+html[data-theme=light] .owa-send { background: var(--s-accent); border-color: var(--s-accent); color: #fff; }
+.owa-send:disabled { opacity: .45; cursor: default; }
+.owa-note { padding: 0 14px 12px; font-size: 11px; color: var(--s-ink3); }
+.owa-note summary { cursor: pointer; }
+.owa-note p { margin: 6px 0 0; line-height: 1.5; }
+@media (min-width: 768px) and (max-width: 1100px) { .site { --owa-dock: 340px; } }
+@media (max-width: 767px) {
+  body.owa-docked { overflow: hidden; }
+  body.owa-docked .site { margin-right: 0; }
+  .owa { width: 100%; }
+}
+@keyframes owa-in { from { transform: translateX(24px); opacity: 0; } }
+@keyframes owa-pulse { to { opacity: .3; } }
+@media (prefers-reduced-motion: reduce) { .owa-panel, .site { animation: none; transition: none; } }
+body.owa-docked, body.owa-expanded { background: #0b0b0c; }
+html[data-theme=light] body.owa-docked { background: #f6f6f2; }
+body.owa-docked .ac-fab, body.owa-expanded .ac-fab, body.owa-docked .ac-launch, body.owa-expanded .ac-launch { display: none; }
+@media (max-width: 1560px) { body.owa-docked .site-links { display: none; } }

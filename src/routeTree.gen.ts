@@ -20,8 +20,10 @@ import { Route as EcosystemRouteImport } from './routes/ecosystem'
 import { Route as McpRouteImport } from './routes/mcp'
 import { Route as ResearchRouteImport } from './routes/research'
 import { Route as Char91DotwellKnownChar93OauthProtectedResourceRouteImport } from './routes/[.well-known]/oauth-protected-resource'
+import { Route as ApiAgentRouteImport } from './routes/api/agent'
 import { Route as AppIndexRouteImport } from './routes/app.index'
 import { Route as AppSplatRouteImport } from './routes/app.$'
+import { Route as ApiPublicAgentProxyRouteImport } from './routes/api/public/agent-proxy'
 import { Route as ApiPublicAnalystChatRouteImport } from './routes/api/public/analyst-chat'
 import { Route as ApiPublicCantonArticleRouteImport } from './routes/api/public/canton-article'
 import { Route as ApiPublicCantonFeedRouteImport } from './routes/api/public/canton-feed'
@@ -92,6 +94,11 @@ const Char91DotwellKnownChar93OauthProtectedResourceRoute =
     path: '/.well-known/oauth-protected-resource',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiAgentRoute = ApiAgentRouteImport.update({
+  id: '/api/agent',
+  path: '/api/agent',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AppIndexRoute = AppIndexRouteImport.update({
   id: '/app/',
   path: '/app/',
@@ -100,6 +107,11 @@ const AppIndexRoute = AppIndexRouteImport.update({
 const AppSplatRoute = AppSplatRouteImport.update({
   id: '/app/$',
   path: '/app/$',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicAgentProxyRoute = ApiPublicAgentProxyRouteImport.update({
+  id: '/api/public/agent-proxy',
+  path: '/api/public/agent-proxy',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiPublicAnalystChatRoute = ApiPublicAnalystChatRouteImport.update({
@@ -181,8 +193,10 @@ export interface FileRoutesByFullPath {
   '/mcp': typeof McpRoute
   '/research': typeof ResearchRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
+  '/api/agent': typeof ApiAgentRoute
   '/app/$': typeof AppSplatRoute
   '/app/': typeof AppIndexRoute
+  '/api/public/agent-proxy': typeof ApiPublicAgentProxyRoute
   '/api/public/analyst-chat': typeof ApiPublicAnalystChatRoute
   '/api/public/canton-article': typeof ApiPublicCantonArticleRoute
   '/api/public/canton-feed': typeof ApiPublicCantonFeedRoute
@@ -209,8 +223,10 @@ export interface FileRoutesByTo {
   '/mcp': typeof McpRoute
   '/research': typeof ResearchRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
+  '/api/agent': typeof ApiAgentRoute
   '/app/$': typeof AppSplatRoute
   '/app': typeof AppIndexRoute
+  '/api/public/agent-proxy': typeof ApiPublicAgentProxyRoute
   '/api/public/analyst-chat': typeof ApiPublicAnalystChatRoute
   '/api/public/canton-article': typeof ApiPublicCantonArticleRoute
   '/api/public/canton-feed': typeof ApiPublicCantonFeedRoute
@@ -238,8 +254,10 @@ export interface FileRoutesById {
   '/mcp': typeof McpRoute
   '/research': typeof ResearchRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
+  '/api/agent': typeof ApiAgentRoute
   '/app/$': typeof AppSplatRoute
   '/app/': typeof AppIndexRoute
+  '/api/public/agent-proxy': typeof ApiPublicAgentProxyRoute
   '/api/public/analyst-chat': typeof ApiPublicAnalystChatRoute
   '/api/public/canton-article': typeof ApiPublicCantonArticleRoute
   '/api/public/canton-feed': typeof ApiPublicCantonFeedRoute
@@ -268,8 +286,10 @@ export interface FileRouteTypes {
     | '/mcp'
     | '/research'
     | '/.well-known/oauth-protected-resource'
+    | '/api/agent'
     | '/app/$'
     | '/app/'
+    | '/api/public/agent-proxy'
     | '/api/public/analyst-chat'
     | '/api/public/canton-article'
     | '/api/public/canton-feed'
@@ -296,8 +316,10 @@ export interface FileRouteTypes {
     | '/mcp'
     | '/research'
     | '/.well-known/oauth-protected-resource'
+    | '/api/agent'
     | '/app/$'
     | '/app'
+    | '/api/public/agent-proxy'
     | '/api/public/analyst-chat'
     | '/api/public/canton-article'
     | '/api/public/canton-feed'
@@ -324,8 +346,10 @@ export interface FileRouteTypes {
     | '/mcp'
     | '/research'
     | '/.well-known/oauth-protected-resource'
+    | '/api/agent'
     | '/app/$'
     | '/app/'
+    | '/api/public/agent-proxy'
     | '/api/public/analyst-chat'
     | '/api/public/canton-article'
     | '/api/public/canton-feed'
@@ -353,8 +377,10 @@ export interface RootRouteChildren {
   McpRoute: typeof McpRoute
   ResearchRoute: typeof ResearchRoute
   Char91DotwellKnownChar93OauthProtectedResourceRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
+  ApiAgentRoute: typeof ApiAgentRoute
   AppSplatRoute: typeof AppSplatRoute
   AppIndexRoute: typeof AppIndexRoute
+  ApiPublicAgentProxyRoute: typeof ApiPublicAgentProxyRoute
   ApiPublicAnalystChatRoute: typeof ApiPublicAnalystChatRoute
   ApiPublicCantonArticleRoute: typeof ApiPublicCantonArticleRoute
   ApiPublicCantonFeedRoute: typeof ApiPublicCantonFeedRoute
@@ -449,6 +475,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/agent': {
+      id: '/api/agent'
+      path: '/api/agent'
+      fullPath: '/api/agent'
+      preLoaderRoute: typeof ApiAgentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/app/': {
       id: '/app/'
       path: '/app'
@@ -461,6 +494,13 @@ declare module '@tanstack/react-router' {
       path: '/app/$'
       fullPath: '/app/$'
       preLoaderRoute: typeof AppSplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/agent-proxy': {
+      id: '/api/public/agent-proxy'
+      path: '/api/public/agent-proxy'
+      fullPath: '/api/public/agent-proxy'
+      preLoaderRoute: typeof ApiPublicAgentProxyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/public/analyst-chat': {
@@ -570,8 +610,10 @@ const rootRouteChildren: RootRouteChildren = {
   ResearchRoute: ResearchRoute,
   Char91DotwellKnownChar93OauthProtectedResourceRoute:
     Char91DotwellKnownChar93OauthProtectedResourceRoute,
+  ApiAgentRoute: ApiAgentRoute,
   AppSplatRoute: AppSplatRoute,
   AppIndexRoute: AppIndexRoute,
+  ApiPublicAgentProxyRoute: ApiPublicAgentProxyRoute,
   ApiPublicAnalystChatRoute: ApiPublicAnalystChatRoute,
   ApiPublicCantonArticleRoute: ApiPublicCantonArticleRoute,
   ApiPublicCantonFeedRoute: ApiPublicCantonFeedRoute,

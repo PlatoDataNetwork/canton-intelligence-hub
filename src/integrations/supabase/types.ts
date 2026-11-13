@@ -14,6 +14,33 @@ export type Database = {
   }
   public: {
     Tables: {
+      agent_exchanges: {
+        Row: {
+          answer: string
+          created_at: string
+          id: string
+          outcome: string
+          question: string
+          sources: Json
+        }
+        Insert: {
+          answer?: string
+          created_at?: string
+          id?: string
+          outcome?: string
+          question: string
+          sources?: Json
+        }
+        Update: {
+          answer?: string
+          created_at?: string
+          id?: string
+          outcome?: string
+          question?: string
+          sources?: Json
+        }
+        Relationships: []
+      }
       cip_market_snapshots: {
         Row: {
           captured_at: string
@@ -142,7 +169,15 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      log_agent_exchange: {
+        Args: {
+          p_answer: string
+          p_outcome: string
+          p_question: string
+          p_sources: Json
+        }
+        Returns: undefined
+      }
     }
     Enums: {
       [_ in never]: never

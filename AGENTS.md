@@ -43,3 +43,4 @@ use the editor.
 - The website's `/cip-index` page introduces CIP and links to the existing `/app/index` dashboard; keep calculations in the shared protocol implementation rather than duplicating them in website copy.
 - CIP chart comparisons use published constituent price histories independently normalized to 100; never infer historical CIP basket performance from those comparison lines.
 - CIP modeled NAV scales the protocol's unit holdings by an explicit initial-capital assumption, marks each constituent at current prices and divides net value by the modeled float; never derive dollar NAV from index points alone.
+- The website Agent (`src/agent/`, POST `/api/agent`) answers from `src/lib/analyst/search.ts` plus Firecrawl web search/read, logs to `agent_exchanges` via the `log_agent_exchange` RPC, and on external hosts forwards to `/api/public/agent-proxy` when `AI_PROXY_URL` is set (never set it on Lovable) to avoid proxy loops.
