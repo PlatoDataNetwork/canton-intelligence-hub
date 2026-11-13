@@ -51,16 +51,16 @@ export function eligibility(c: Candidate, m?: Mkt) {
 export function buildSeries(series: Record<string, [number, number][]>, ids: string[], base = RULES.base) {
   const days = new Map<string, Record<string, number>>();
   for (const id of ids) for (const [t, p] of series[id] || []) { const d = new Date(t).toISOString().slice(0, 10); (days.get(d) || days.set(d, {}).get(d)!)[id] = p; }
-  const dates = [...days.keys()].sort().filter((d) => ids.every((id) => days.get(d)![id] > 0));
+  const dates = [...days.keys()].sort().filter((d) => ids.every((id) => (days.get(d)![id] ?? 0) > 0));
   const out: { d: string; v: number }[] = [], rebalances: string[] = [];
   let units: Record<string, number> = {}, level = base, month = "";
   for (const d of dates) {
     const px = days.get(d)!;
-    if (out.length) level = ids.reduce((a, id) => a + units[id] * px[id], 0);
-    if (d.slice(0, 7) !== month) { month = d.slice(0, 7); units = Object.fromEntries(ids.map((id) => [id, level / ids.length / px[id]])); rebalances.push(d); }
+    if (out.length) level = ids.reduce((a, id) => a + (units[id] ?? 0) * (px[id] ?? 0), 0);
+    if (d.slice(0, 7) !== month) { month = d.slice(0, 7); units = Object.fromEntries(ids.map((id) => [id, level / ids.length / (px[id] ?? 1)])); rebalances.push(d); }
     out.push({ d, v: Math.round(level * 100) / 100 });
   }
-  const last = dates.length ? days.get(dates[dates.length - 1])! : {};
+  const last = dates.length ? days.get(dates[dates.length - 1]!)! : ({} as Record<string, number>);
   const total = ids.reduce((a, id) => a + (units[id] || 0) * (last[id] || 0), 0) || 1;
   const weights = Object.fromEntries(ids.map((id) => [id, ((units[id] || 0) * (last[id] || 0)) / total]));
   return { series: out, rebalances, weights };
@@ -78,7 +78,7 @@ export async function cantonIndex(origin: string) {
     const rows = CANDIDATES.map((c) => ({ ...c, market: byId[c.id] || null, excluded: eligibility(c, byId[c.id]) }));
     const ids = rows.filter((r) => !r.excluded && hist.prices[r.id]?.length).map((r) => r.id);
     const series: Record<string, [number, number][]> = {};
-    for (const id of ids) series[id] = [...hist.prices[id], [Date.now(), byId[id].current_price]];
+    for (const id of ids) series[id] = [...(hist.prices[id] ?? []), [Date.now(), byId[id]?.current_price ?? 0]];
     const built = buildSeries(series, ids);
     const cc = (series["canton-network"] || []).map(([t, p]) => ({ d: new Date(t).toISOString().slice(0, 10), p }));
     const now = new Date(), next = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() + 1, 1)).toISOString().slice(0, 10);
