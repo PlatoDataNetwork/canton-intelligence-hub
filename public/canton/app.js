@@ -565,8 +565,8 @@ const spotFilter = () => { const q = document.getElementById('rsQ'), c = documen
   q.addEventListener('input', run); c.addEventListener('change', run); run(); };
 function loadSpotlights() {
   if (SPOTLIGHTS) return true;
-  fetch('research/spotlights.json?v=1').then(r => r.json()).then(j => {
-    SPOTLIGHTS = j.map(x => ({ ...x, href: '#/research/' + x.id, kind: 'Company spotlight', date: 'November 12, 2026', author: 'Infiniti Research' }));
+  fetch('research/spotlights.json?v=2').then(r => r.json()).then(j => {
+    SPOTLIGHTS = j.map(x => ({ ...x, href: '#/research/' + x.id, kind: 'Spotlight', date: 'November 12, 2026', author: 'Infiniti Research' }));
     const h = location.hash || '';
     if (h.startsWith('#/research')) research(h.split('/')[2]);
     else if (h.startsWith('#/showcase')) showcase();
