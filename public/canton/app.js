@@ -603,10 +603,18 @@ function search(q) {
 }
 const WP_SLUG = 'canton-network-ecosystem-deep-dive';
 const WHITEPAPERS = [{ slug: WP_SLUG, kind: 'Deep dive', date: 'Nov 11, 2026', title: 'The Canton Network Ecosystem', desc: 'A deep dive white paper on the Canton Network, its participants and institutional tokenization — with full text and dark/light PDF editions.' }];
+let WP_LIB = null;
+const wpCard = x => `<a class="rs-card" href="${esc(x.url)}" target="_blank" rel="noopener noreferrer" data-cat="${esc(x.category)}" data-q="${esc((x.company + ' ' + x.title + ' ' + x.desc + ' ' + x.host).toLowerCase())}"><span class="rs-kind">${esc(x.kind)} · ${esc(x.company)}</span><h2>${esc(x.title)}</h2><p>${esc(x.desc)}</p><span class="rs-read">${esc(x.host)} ↗</span></a>`;
 function whitepapers(sub) {
   if (sub) { const w = WHITEPAPERS.find(x => x.slug === sub); if (w) return whitepaper(); }
-  view.innerHTML = `<div class="eyebrow">Signals</div><h1>Whitepapers</h1><p class="lede">Long-form white papers on the Canton Network ecosystem.</p>
-  <div class="rs-grid">${WHITEPAPERS.map(x => `<a class="rs-card" href="#/whitepapers/${x.slug}"><span class="rs-kind">${esc(x.kind)} · ${esc(x.date)}</span><h2>${esc(x.title)}</h2><p>${esc(x.desc)}</p><span class="rs-read">Read →</span></a>`).join('')}</div>`;
+  if (!WP_LIB) { view.innerHTML = '<p class="src">Loading whitepapers…</p>'; fetch('data/whitepaper-library.json?v=1').then(r => r.json()).then(j => { WP_LIB = j.items || []; if ((location.hash || '').startsWith('#/whitepapers')) whitepapers(); }).catch(() => { WP_LIB = []; whitepapers(); }); return; }
+  const cos = new Set(WP_LIB.map(x => x.pid)).size;
+  view.innerHTML = `<div class="eyebrow">Signals</div><h1>Whitepapers</h1><p class="lede">Canton research plus ${num(WP_LIB.length)} white papers published by ${num(cos)} registry companies.</p>
+  <div class="rs-grid" style="margin-bottom:28px">${WHITEPAPERS.map(x => `<a class="rs-card" href="#/whitepapers/${x.slug}"><span class="rs-kind">${esc(x.kind)} · ${esc(x.date)}</span><h2>${esc(x.title)}</h2><p>${esc(x.desc)}</p><span class="rs-read">Read →</span></a>`).join('')}</div>
+  <h2 style="margin:0 0 10px">Registry company white papers</h2>
+  ${filterBar([...new Set(WP_LIB.map(x => x.category))].sort(), 'companies or papers')}
+  <div class="rs-grid" id="rsSpots">${WP_LIB.map(wpCard).join('')}</div>`;
+  spotFilter();
 }
 function whitepaper() {
   if (window.CantonWhitePaper) window.CantonWhitePaper.render({ view, esc });
