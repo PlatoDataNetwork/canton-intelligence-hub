@@ -101,7 +101,7 @@ function projGh(id) {
 /* ---------- navigation ---------- */
 const ROUTES = [
   ['Intelligence', [['', 'Overview'], ['registry', 'Registry'], ['github', 'GitHub']]],
-  ['Signals', [['feed', 'Feed'], ['research', 'Research'], ['universe', 'Galaxy']]],
+  ['Signals', [['feed', 'Feed'], ['research', 'Research'], ['showcase', 'Showcase'], ['universe', 'Galaxy']]],
   ['Analysis', [['graph', 'Graph'], ['adoption', 'Adoption'], ['divergence', 'Divergence'], ['community', 'Community']]],
   ['Provenance', [['coverage', 'Sources'], ['whitepaper', 'Whitepaper'], ['method', 'Methodology']]],
 ];
@@ -535,8 +535,28 @@ const RESEARCH_DOCS = [
   { id: 'tokenization-platforms-2026', href: '#/research/tokenization-platforms-2026', kind: 'Research article', date: 'November 11, 2026', author: 'Infiniti Research', title: 'The Top 5 Institutional Tokenization Platforms for Regulated Securities in 2026', desc: 'A comparison of the leading platforms institutions use to issue and settle tokenized regulated securities.', file: 'research/tokenization-platforms-2026.article.html' },
   ];
 let SPOTLIGHTS = null;
+const spotCard = x => `<a class="rs-card" href="${x.href}" data-q="${esc((x.name + ' ' + x.title + ' ' + x.desc).toLowerCase())}"><span class="rs-kind">${esc(x.kind)} · ${esc(x.name)}</span><h2>${esc(x.title)}</h2><p>${esc(x.desc)}</p><span class="rs-read">Read →</span></a>`;
+const spotFilter = () => { const q = document.getElementById('rsSpotQ'); if (q) q.addEventListener('input', () => { const t = q.value.trim().toLowerCase(); document.querySelectorAll('#rsSpots .rs-card').forEach(c => { c.style.display = t && !c.dataset.q.includes(t) ? 'none' : ''; }); }); };
+function loadSpotlights() {
+  if (SPOTLIGHTS) return true;
+  fetch('research/spotlights.json?v=1').then(r => r.json()).then(j => {
+    SPOTLIGHTS = j.map(x => ({ ...x, href: '#/research/' + x.id, kind: 'Company spotlight', date: 'November 12, 2026', author: 'Infiniti Research' }));
+    const h = location.hash || '';
+    if (h.startsWith('#/research')) research(h.split('/')[2]);
+    else if (h.startsWith('#/showcase')) showcase();
+  }).catch(() => { SPOTLIGHTS = []; });
+  return false;
+}
+function showcase() {
+  if (!loadSpotlights()) { view.innerHTML = '<p class="src">Loading showcase…</p>'; return; }
+  const spots = SPOTLIGHTS || [];
+  view.innerHTML = `<div class="eyebrow">Signals</div><h1>Canton Showcase</h1><p class="lede">Every ecosystem company, profiled.</p>
+  <input id="rsSpotQ" class="search-page" type="search" placeholder="Filter by company or topic" aria-label="Filter company showcase" style="width:100%;max-width:420px;padding:10px 14px;margin:6px 0 16px;border-radius:10px;border:1px solid var(--line, #333);background:transparent;color:inherit">
+  <div class="rs-grid" id="rsSpots">${spots.map(spotCard).join('')}</div>`;
+  spotFilter();
+}
 function research(sub) {
-  if (!SPOTLIGHTS) { fetch('research/spotlights.json?v=1').then(r => r.json()).then(j => { SPOTLIGHTS = j.map(x => ({ ...x, href: '#/research/' + x.id, kind: 'Company spotlight', date: 'November 12, 2026', author: 'Infiniti Research' })); if ((location.hash || '').startsWith('#/research')) research(sub); }).catch(() => { SPOTLIGHTS = []; }); if (sub && sub.startsWith('spotlight-')) { view.innerHTML = '<p class="src">Loading article…</p>'; return; } }
+  if (!loadSpotlights() && sub && sub.startsWith('spotlight-')) { view.innerHTML = '<p class="src">Loading article…</p>'; return; }
   const spots = SPOTLIGHTS || [];
   const docs = RESEARCH_DOCS;
   const d = docs.concat(spots).find(x => x.id === sub && x.file);
@@ -550,12 +570,10 @@ function research(sub) {
   }
   view.innerHTML = `<div class="eyebrow">Research signals</div><h1>Research</h1><p class="lede">Published long-form research on the Canton Network and institutional tokenization.</p>
   <div class="rs-grid">${docs.map(x => `<a class="rs-card" href="${x.href}"><span class="rs-kind">${esc(x.kind)} · ${esc(x.date)}</span><h2>${esc(x.title)}</h2><p>${esc(x.desc)}</p><span class="rs-read">Read →</span></a>`).join('')}</div>
-  ${spots.length ? `<div class="section-heading" style="margin-top:36px"><h2>Company Spotlights</h2><span class="pill">${num(spots.length)}</span></div>
-  <p class="lede">One article per ecosystem company, built from each company's own website and directory listing.</p>
+  ${spots.length ? `<div class="section-heading" style="margin-top:36px"><h2>Canton Showcase</h2><span class="pill">${num(spots.length)}</span></div>
   <input id="rsSpotQ" class="search-page" type="search" placeholder="Filter spotlights by company or topic" aria-label="Filter company spotlights" style="width:100%;max-width:420px;padding:10px 14px;margin:6px 0 16px;border-radius:10px;border:1px solid var(--line, #333);background:transparent;color:inherit">
-  <div class="rs-grid" id="rsSpots">${spots.map(x => `<a class="rs-card" href="${x.href}" data-q="${esc((x.name + ' ' + x.title + ' ' + x.desc).toLowerCase())}"><span class="rs-kind">${esc(x.kind)} · ${esc(x.name)}</span><h2>${esc(x.title)}</h2><p>${esc(x.desc)}</p><span class="rs-read">Read →</span></a>`).join('')}</div>` : ''}`;
-  const q = document.getElementById('rsSpotQ');
-  if (q) q.addEventListener('input', () => { const t = q.value.trim().toLowerCase(); document.querySelectorAll('#rsSpots .rs-card').forEach(c => { c.hidden = !!t && !c.dataset.q.includes(t); }); });
+  <div class="rs-grid" id="rsSpots">${spots.map(spotCard).join('')}</div>` : ''}`;
+  spotFilter();
 }
 function search(q) {
   const raw = (q.get('q') || '').trim(), t = raw.toLowerCase();
@@ -590,7 +608,7 @@ function route() {
   drawNav({ project: 'registry', repo: 'github' }[seg0] || seg0);
   tip.style.display = 'none';
   ({ '': overview, registry: () => registry(q), project: () => project(decodeURIComponent(path.slice(8)), q), github, repo: () => repo(decodeURIComponent(path.slice(5))),
-     search: () => search(q), feed, research: () => research(path.split('/')[1]), graph: () => graph(q), adoption, divergence, community, coverage, whitepaper, method, universe: () => window.CantonUniverse ? window.CantonUniverse.render({ view, esc }) : (view.innerHTML = '<h1>Canton Universe</h1><p class="lede">Refresh to load.</p>') }[seg0] || overview)();
+     search: () => search(q), feed, research: () => research(path.split('/')[1]), showcase, graph: () => graph(q), adoption, divergence, community, coverage, whitepaper, method, universe: () => window.CantonUniverse ? window.CantonUniverse.render({ view, esc }) : (view.innerHTML = '<h1>Canton Universe</h1><p class="lede">Refresh to load.</p>') }[seg0] || overview)();
   if (window.__ciKeepScroll) window.__ciKeepScroll = false; else window.scrollTo(0, 0);
   try { if (parent !== window) parent.postMessage({ type: 'ci:route', path: location.hash.replace(/^#\/?/, '') }, location.origin); } catch (e) {}
 }
