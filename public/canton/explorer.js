@@ -40,14 +40,30 @@
   .cx-kv span{color:var(--ink3)} .cx-kv code{color:var(--ink);word-break:break-all;white-space:pre-wrap}
   .cx-rounds{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-top:18px}
   .cx-round{flex:0 0 auto;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:12px var(--mono);color:var(--ink2)}
+  .cx-grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:14px;margin-top:18px}
+  .cx-card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+  .cx-card h3{margin:0 0 4px;font-size:15px} .cx-card .src{margin:0 0 12px}
+  .cx-hb{display:grid;grid-template-columns:140px 1fr 70px;gap:8px;align-items:center;font:12px var(--mono);color:var(--ink2);margin:6px 0}
+  .cx-hb span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .cx-hb div{height:8px;background:var(--line);border-radius:4px;overflow:hidden} .cx-hb div i{display:block;height:100%;background:var(--blue)}
+  .cx-hb b{text-align:right;color:var(--ink);font-weight:600}
+  .cx-mini{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+  .cx-mini div{background:var(--panel2);border-radius:10px;padding:10px} .cx-mini small{display:block;font:600 9.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink3)} .cx-mini b{font-size:16px}
+  .cx-vote{border-top:1px solid var(--line);padding:10px 0;font-size:13px;color:var(--ink2)} .cx-vote b{color:var(--ink)} .cx-vote a{color:var(--blue)}
+  .cx-spark{position:relative} .cx-sparkl{display:flex;justify-content:space-between;font:10px var(--mono);color:var(--ink3);margin:-12px 2px 18px}
   .cx-round b{display:block;color:var(--ink);font-size:14px}`;
 
   function stats(s) {
     const el = document.getElementById('cxStats'); if (!el) return;
-    const t = [['Transactions', n(s.total_transaction)], ['Validators', n(s.total_validator)], ['Super Validators', n(s.total_sv)], ['Parties', n(s.total_parties)], ['CC price', s.cc_price ? '$' + s.cc_price : '—'], ['CC supply', cc(s.total_cc)], ['Rewards paid', cc(s.total_reward) + ' CC']];
+    const hh = (s.history_tx_14d || []).filter(d => d.tx_count > 0), full = hh.slice(0, -1).length ? hh.slice(0, -1) : hh;
+    const avg = full.length ? full.reduce((a, d) => a + d.tx_count, 0) / full.length : null;
+    const half = Math.floor(full.length / 2), a1 = full.slice(0, half), a2 = full.slice(half), m = x => x.reduce((a, d) => a + d.tx_count, 0) / (x.length || 1);
+    const tp = a1.length && a2.length ? (m(a2) / m(a1) - 1) * 100 : null, trend = tp == null ? '—' : `<span style="color:var(--${tp >= 0 ? 'good' : 'bad'})">${tp >= 0 ? '▲' : '▼'} ${Math.abs(tp).toFixed(1)}%</span>`;
+    const t = [['Transactions', n(s.total_transaction)], ['Validators', n(s.total_validator)], ['Super Validators', n(s.total_sv)], ['Parties', n(s.total_parties)], ['CC price', s.cc_price ? '$' + s.cc_price : '—'], ['CC supply', cc(s.total_cc)], ['Rewards paid', cc(s.total_reward) + ' CC'], ['Market cap', s.cc_price ? '$' + cc(s.cc_price * s.total_cc) : '—'], ['Featured apps', n(s.featured_app_count)], ['Avg tx / day (14d)', n(Math.round(avg))], ['14-day trend', trend], ['Tx per party', n(Math.round(s.total_transaction / s.total_parties))], ['Network version', esc(s.version || '—') + ' · mig ' + n(s.migration)]];
     el.innerHTML = t.map(([k, v]) => `<div class="cx-stat"><small>${k}</small><b>${v}</b></div>`).join('');
     const h = s.history_tx_14d || [], mx = Math.max(1, ...h.map(d => d.tx_count));
     document.getElementById('cxSpark').innerHTML = h.map(d => `<i style="height:${Math.round(d.tx_count / mx * 100)}%" title="${d.day}: ${n(d.tx_count)} transactions"></i>`).join('') || '<span class="src">No daily history</span>';
+    document.getElementById('cxSparkL').innerHTML = h.length ? `<span>${h[0].day}</span><span>Transactions per day · peak ${n(mx)}</span><span>${h[h.length - 1].day} (today, partial)</span>` : '';
   }
   const norm = (t, x) => t === 'transfers'
     ? { id: 'f' + x.id, time: x.created_at, a: x.sender_address, b: x.receiver_address, amt: cc(x.amount) + ' CC', raw: x }
@@ -60,6 +76,40 @@
       (list.map(r => `<div class="cx-row${r.fresh ? ' new' : ''}" data-id="${esc(r.id)}"><span class="t">${ago(r.time)}</span><span title="${esc(r.a)}">${esc(short(r.a))}</span><span title="${esc(r.b)}">${esc(short(r.b))}</span><span class="amt">${esc(r.amt)}</span></div>`).join('') || `<p class="src" style="padding:16px">${rows.length ? 'Nothing in the live feed matches that.' : 'Loading live activity…'}</p>`);
     rows.forEach(r => r.fresh = false);
     document.getElementById('cxCount').textContent = list.length + ' shown';
+    feedStats();
+  }
+  const bars = (pairs, fmt) => { const mx = Math.max(1, ...pairs.map(p => p[1])); return pairs.map(([k, v]) => `<div class="cx-hb"><span title="${esc(k)}">${esc(k)}</span><div><i style="width:${v / mx * 100}%"></i></div><b>${fmt(v)}</b></div>`).join(''); };
+  const owner = a => (a || '').split('::')[0] || '—';
+  function feedStats() {
+    const el = document.getElementById('cxFlow'); if (!el) return;
+    if (tab !== 'transfers') { el.innerHTML = '<h3>Live flow</h3><p class="src">Switch to Transfers to see volume analytics for the live feed.</p>'; return; }
+    const t = rows.map(r => r.raw).filter(x => x.amount != null); if (!t.length) { el.innerHTML = '<h3>Live flow</h3><p class="src">Waiting for transfers…</p>'; return; }
+    const vol = t.reduce((a, x) => a + Number(x.amount), 0), big = Math.max(...t.map(x => Number(x.amount)));
+    const span = (new Date(t[0].created_at) - new Date(t[t.length - 1].created_at)) / 60000 || 1;
+    const recv = {}; t.forEach(x => recv[owner(x.receiver_address)] = (recv[owner(x.receiver_address)] || 0) + Number(x.amount));
+    const send = new Set(t.map(x => x.sender_address)).size;
+    const bk = [['< 1 CC', 0, 1], ['1–10', 1, 10], ['10–100', 10, 100], ['100–1K', 100, 1e3], ['1K–100K', 1e3, 1e5], ['100K+', 1e5, Infinity]].map(([k, lo, hi]) => [k, t.filter(x => x.amount >= lo && x.amount < hi).length]);
+    el.innerHTML = `<h3>Live flow</h3><p class="src">From the ${t.length} transfers in the feed (${span.toFixed(1)} min).</p>
+    <div class="cx-mini"><div><small>Volume</small><b>${cc(vol)} CC</b></div><div><small>Avg size</small><b>${cc(vol / t.length)}</b></div><div><small>Largest</small><b>${cc(big)}</b></div>
+    <div><small>Per minute</small><b>${n(t.length / span)}</b></div><div><small>Senders</small><b>${n(send)}</b></div><div><small>Value</small><b>${price ? '$' + cc(vol * price) : '—'}</b></div></div>
+    <h3 style="font-size:13px;margin-top:6px">Transfer sizes</h3>${bars(bk, n)}
+    <h3 style="font-size:13px;margin-top:12px">Top receivers by volume</h3>${bars(Object.entries(recv).sort((a, b) => b[1] - a[1]).slice(0, 6), v => cc(v))}`;
+  }
+  let price = 0;
+  function validators(j) {
+    const el = document.getElementById('cxVal'); if (!el) return;
+    const v = j.validators || [], sp = {}; v.forEach(x => { const k = owner(x.sponsor); sp[k] = (sp[k] || 0) + 1; });
+    const yr = {}; v.forEach(x => { const y = (x.created_at || '').slice(0, 7); if (y) yr[y] = (yr[y] || 0) + 1; });
+    const months = Object.entries(yr).sort().slice(-8);
+    el.innerHTML = `<h3>Validators</h3><p class="src">${n(j.count)} licensed validators. ${v.length >= j.count ? "Breakdown across all of them." : `Breakdown from the ${v.length} most recent records.`}</p>
+    <h3 style="font-size:13px">Top sponsors (Super Validators)</h3>${bars(Object.entries(sp).sort((a, b) => b[1] - a[1]).slice(0, 7), n)}
+    <h3 style="font-size:13px;margin-top:12px">Onboarded by month</h3>${bars(months, n)}`;
+  }
+  function governance(j) {
+    const el = document.getElementById('cxGov'); if (!el) return;
+    const v = j.vote_requests || [], open = v.filter(x => new Date(x.vote_before) > Date.now());
+    el.innerHTML = `<h3>Governance</h3><p class="src">${open.length} open vote${open.length === 1 ? '' : 's'} among the latest ${v.length} Super Validator proposals.</p>` +
+      v.slice(0, 5).map(x => `<div class="cx-vote"><b>${esc(x.requester || 'Unknown')}</b> · ${new Date(x.vote_before) > Date.now() ? '<span style="color:var(--good)">open until ' : 'closed '}${esc((x.vote_before || '').slice(0, 10))}${new Date(x.vote_before) > Date.now() ? '</span>' : ''}<br>${esc((x.reason_body || '').slice(0, 180))}${(x.reason_body || '').length > 180 ? '…' : ''}${x.reason_url ? ` <a href="${esc(x.reason_url)}" target="_blank" rel="noopener">Details</a>` : ''}</div>`).join('');
   }
   function detail(r) {
     const s = document.getElementById('cxSide');
@@ -94,16 +144,19 @@
       esc = e; alive = true; paused = false; rows = []; seen.clear(); filt = '';
       if (!document.getElementById('cxCss')) document.head.insertAdjacentHTML('beforeend', `<style id="cxCss">${CSS}</style>`);
       view.innerHTML = `<div class="eyebrow">Intelligence</div><h1>Canton Explorer</h1><p class="lede">Live activity on the Canton Network: totals, the last 14 days, and every new transfer and ledger update as it lands.</p>
-      <div class="cx-stats" id="cxStats">${'<div class="cx-stat"><small>Loading</small><b>…</b></div>'.repeat(7)}</div>
-      <div class="cx-spark" id="cxSpark" title="Transactions per day, last 14 days"></div>
+      <div class="cx-stats" id="cxStats">${'<div class="cx-stat"><small>Loading</small><b>…</b></div>'.repeat(13)}</div>
+      <div class="cx-spark" id="cxSpark" title="Transactions per day, last 14 days"></div><div class="cx-sparkl" id="cxSparkL"></div>
       <div class="cx-bar"><input id="cxQ" type="search" placeholder="Filter the live feed, or press Enter to search the network (party, update ID, name)" aria-label="Search transactions">
       <button class="cx-tab on" data-t="transfers">Transfers</button><button class="cx-tab" data-t="transactions">Updates</button>
       <button class="cx-tab" id="cxPause">Pause</button><span class="cx-live" id="cxLive"><i></i>LIVE</span><span class="pill" id="cxCount"></span><span class="src" id="cxMsg"></span></div>
       <div class="cx-wrap"><div class="cx-feed" id="cxFeed"></div><aside class="cx-side" id="cxSide"><h3>Details</h3><p class="src">Click a row to see the full record, or search for a party or update ID.</p></aside></div>
+      <div class="cx-grid2"><div class="cx-card" id="cxFlow"></div><div class="cx-card" id="cxVal"><h3>Validators</h3><p class="src">Loading…</p></div><div class="cx-card" id="cxGov"><h3>Governance</h3><p class="src">Loading…</p></div></div>
       <h3 style="margin-top:22px">Recent rounds</h3><div class="cx-rounds" id="cxRounds"></div>
       <p class="src" style="margin-top:14px">Network data from Lighthouse by CantonLoop. Refreshes about every 12 seconds.</p>`;
       draw();
-      get('stats').then(stats).catch(err => setMsg(err.message));
+      get('stats').then(j => { price = Number(j.cc_price) || 0; stats(j); feedStats(); }).catch(err => setMsg(err.message));
+      setTimeout(() => get('validators', '&limit=200').then(validators).catch(() => { const e = document.getElementById('cxVal'); if (e) e.innerHTML = '<h3>Validators</h3><p class="src">Validator data is busy. Refresh in a minute.</p>'; }), 1500);
+      setTimeout(() => get('governance', '&limit=20').then(governance).catch(() => { const e = document.getElementById('cxGov'); if (e) e.innerHTML = '<h3>Governance</h3><p class="src">Governance data is busy. Refresh in a minute.</p>'; }), 3000);
       get('rounds', '&limit=12').then(j => { document.getElementById('cxRounds').innerHTML = (j.rounds || []).map(r => `<div class="cx-round"><b>#${n(r.round)}</b>${ago(r.open_at)}<br>validator coupon ${r.issuance_per_validator_reward_coupon ?? '—'}</div>`).join(''); }).catch(() => {});
       view.querySelectorAll('.cx-tab[data-t]').forEach(b => b.onclick = () => switchTab(b.dataset.t));
       document.getElementById('cxPause').onclick = ev => { paused = !paused; ev.target.textContent = paused ? 'Resume' : 'Pause'; document.getElementById('cxLive').classList.toggle('off', paused); };
