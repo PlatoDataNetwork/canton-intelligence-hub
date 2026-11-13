@@ -55,9 +55,9 @@ export function SiteLayout({ children }: { children: ReactNode }) {
             <a href="/app" className="site-pill">
               Dashboard <i className="site-dot" />
             </a>
-            <span className="site-theme-slot"><ThemeToggle /></span>
             <AgentButton />
             <LangMenu />
+            <span className="site-theme-slot"><ThemeToggle /></span>
             <button type="button" className="site-globe site-burger" aria-label={menu ? "Close menu" : "Open menu"} aria-expanded={menu} onClick={() => setMenu((m) => !m)}>
               {menu ? <X size={18} /> : <Menu size={18} />}
             </button>
