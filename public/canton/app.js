@@ -535,8 +535,16 @@ const RESEARCH_DOCS = [
   { id: 'tokenization-platforms-2026', href: '#/research/tokenization-platforms-2026', kind: 'Research article', date: 'November 11, 2026', author: 'Infiniti Research', title: 'The Top 5 Institutional Tokenization Platforms for Regulated Securities in 2026', desc: 'A comparison of the leading platforms institutions use to issue and settle tokenized regulated securities.', file: 'research/tokenization-platforms-2026.article.html' },
   ];
 let SPOTLIGHTS = null;
-const spotCard = x => `<a class="rs-card" href="${x.href}" data-q="${esc((x.name + ' ' + x.title + ' ' + x.desc).toLowerCase())}"><span class="rs-kind">${esc(x.kind)} · ${esc(x.name)}</span><h2>${esc(x.title)}</h2><p>${esc(x.desc)}</p><span class="rs-read">Read →</span></a>`;
-const spotFilter = () => { const q = document.getElementById('rsSpotQ'); if (q) q.addEventListener('input', () => { const t = q.value.trim().toLowerCase(); document.querySelectorAll('#rsSpots .rs-card').forEach(c => { c.style.display = t && !c.dataset.q.includes(t) ? 'none' : ''; }); }); };
+const spotCat = x => { const p = R.projects.find(p => p.id === x.pid); return (p && (p.categories || [])[0]) || 'Other'; };
+const spotCard = x => `<a class="rs-card" href="${x.href}" data-cat="${esc(spotCat(x))}" data-q="${esc((x.name + ' ' + x.title + ' ' + x.desc).toLowerCase())}"><span class="rs-kind">${esc(spotCat(x))} · ${esc(x.name)}</span><h2>${esc(x.title)}</h2><p>${esc(x.desc)}</p><span class="rs-read">Read →</span></a>`;
+const docCard = x => `<a class="rs-card" href="${x.href}" data-cat="${esc(x.kind)}" data-q="${esc((x.title + ' ' + x.desc + ' ' + x.kind).toLowerCase())}"><span class="rs-kind">${esc(x.kind)} · ${esc(x.date)}</span><h2>${esc(x.title)}</h2><p>${esc(x.desc)}</p><span class="rs-read">Read →</span></a>`;
+const filterBar = (cats, label) => `<div class="rs-filter" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:6px 0 18px">
+  <input id="rsQ" type="search" placeholder="Search ${label}" aria-label="Search ${label}" style="flex:1 1 320px;padding:11px 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit">
+  <select id="rsCat" aria-label="Filter by category" style="padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit"><option value="">All categories</option>${cats.map(c => `<option>${esc(c)}</option>`).join('')}</select>
+  <span id="rsCount" class="pill"></span></div>`;
+const spotFilter = () => { const q = document.getElementById('rsQ'), c = document.getElementById('rsCat'), n = document.getElementById('rsCount'); if (!q) return;
+  const run = () => { const t = q.value.trim().toLowerCase(), k = c.value; let shown = 0; document.querySelectorAll('#rsSpots .rs-card').forEach(el => { const ok = (!t || el.dataset.q.includes(t)) && (!k || el.dataset.cat === k); el.style.display = ok ? '' : 'none'; shown += ok; }); n.textContent = num(shown) + ' results'; let e = document.getElementById('rsEmpty'); if (!shown && !e) document.getElementById('rsSpots').insertAdjacentHTML('afterend', '<p id="rsEmpty" class="lede">Nothing matched. Try a shorter word or another category.</p>'); else if (shown && e) e.remove(); };
+  q.addEventListener('input', run); c.addEventListener('change', run); run(); };
 function loadSpotlights() {
   if (SPOTLIGHTS) return true;
   fetch('research/spotlights.json?v=1').then(r => r.json()).then(j => {
@@ -551,7 +559,7 @@ function showcase() {
   if (!loadSpotlights()) { view.innerHTML = '<p class="src">Loading showcase…</p>'; return; }
   const spots = SPOTLIGHTS || [];
   view.innerHTML = `<div class="eyebrow">Signals</div><h1>Canton Showcase</h1><p class="lede">Every ecosystem company, profiled.</p>
-  <input id="rsSpotQ" class="search-page" type="search" placeholder="Filter by company or topic" aria-label="Filter company showcase" style="width:100%;max-width:420px;padding:10px 14px;margin:6px 0 16px;border-radius:10px;border:1px solid var(--line, #333);background:transparent;color:inherit">
+  ${filterBar([...new Set(spots.map(spotCat))].sort(), 'companies or topics')}
   <div class="rs-grid" id="rsSpots">${spots.map(spotCard).join('')}</div>`;
   spotFilter();
 }
@@ -569,10 +577,8 @@ function research(sub) {
     return;
   }
   view.innerHTML = `<div class="eyebrow">Research signals</div><h1>Research</h1><p class="lede">Published long-form research on the Canton Network and institutional tokenization.</p>
-  <div class="rs-grid">${docs.map(x => `<a class="rs-card" href="${x.href}"><span class="rs-kind">${esc(x.kind)} · ${esc(x.date)}</span><h2>${esc(x.title)}</h2><p>${esc(x.desc)}</p><span class="rs-read">Read →</span></a>`).join('')}</div>
-  ${spots.length ? `<div class="section-heading" style="margin-top:36px"><h2>Canton Showcase</h2><span class="pill">${num(spots.length)}</span></div>
-  <input id="rsSpotQ" class="search-page" type="search" placeholder="Filter spotlights by company or topic" aria-label="Filter company spotlights" style="width:100%;max-width:420px;padding:10px 14px;margin:6px 0 16px;border-radius:10px;border:1px solid var(--line, #333);background:transparent;color:inherit">
-  <div class="rs-grid" id="rsSpots">${spots.map(spotCard).join('')}</div>` : ''}`;
+  ${filterBar([...new Set(docs.map(x => x.kind))], 'research')}
+  <div class="rs-grid" id="rsSpots">${docs.map(docCard).join('')}</div>`;
   spotFilter();
 }
 function search(q) {
