@@ -73,13 +73,6 @@
         </div></div>
         <div class="company-actions">${website ? `<a class="action-btn primary" href="${esc(website.url)}" target="_blank" rel="noopener noreferrer">Visit website ↗</a>` : ''}${gh ? `<a class="action-btn" href="${esc(gh)}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>` : ''}${WP ? wpBtn(id) : (loadWP(), '')}<button class="action-btn" id="exportResearch">Export research</button></div>
       </header>
-      <div class="company-kpis">
-        <div><span>Adoption evidence</span><b>${esc(h.STAGE_LABEL[p.adoption.stage])}</b><small>${p.adoption.news_mentions} indexed news mentions</small></div>
-        <div><span>Public engineering</span><b>${g.repos.length ? h.num(g.c90) : ghLinked() ? ghLinked() + ' repos' : 'Not linked'}</b><small>${g.repos.length ? `human commits · 90 days · ${g.repos.length} repos` : ghLinked() ? 'public GitHub repositories · see GitHub tab' : 'No repository asserted by a source'}</small></div>
-        <div><span>Momentum</span><b>${g.score != null ? g.score.toFixed(1) : '—'}</b><small>${g.score != null ? 'commit-weighted / 100' : 'insufficient public data'}</small></div>
-        <div><span>Ecosystem graph</span><b>${h.num(p.relationship_count)}</b><small>evidence-cited relationships</small></div>
-        <div><span>Research coverage</span><b>${p.completeness}%</b><small>of tracked registry fields</small></div>
-      </div>
       ${companyTabs()}`;
   }
   function researchNarrative() {
