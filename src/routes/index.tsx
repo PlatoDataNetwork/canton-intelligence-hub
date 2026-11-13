@@ -32,7 +32,7 @@ const PILLARS = [
 function Home() {
   return (
     <SiteLayout>
-      <section className="site-hero" style={{ backgroundImage: `url(${hero.url})` }}>
+      <section className="site-hero" style={{ backgroundImage: `url(https://canton-ecosystem-compass.lovable.app${hero.url})` }}>
         <div>
           <span className="site-badge"><i className="site-dot" /> Open to everyone — no login, no paywall</span>
           <h1 className="site-h1">Canton Open Intelligence<br /><em>Network Index Protocol</em></h1>
