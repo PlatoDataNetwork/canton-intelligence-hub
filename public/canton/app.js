@@ -601,23 +601,62 @@ function research(sub) {
 }
 function search(q) {
   const raw = (q.get('q') || '').trim(), t = raw.toLowerCase();
-  const hit = s => String(s || '').toLowerCase().includes(t);
-  const pages = ROUTES.flatMap(([g, items]) => items.map(([k, l]) => ({ k, l, g }))).filter(x => hit(x.l) || hit(x.g));
-  const projects = t ? R.projects.filter(p => hit(p.name) || hit(p.id) || p.descriptions.some(d => hit(d.text)) || p.utilities.some(hit) || p.roles.some(hit)).sort((a, b) => (hit(b.name) - hit(a.name)) || a.name.localeCompare(b.name)) : [];
-  const docs = t ? RESEARCH_DOCS.filter(d => hit(d.title) || hit(d.desc)) : [];
-  const repos = t ? G.repos.filter(r => hit(r.full_name) || hit(r.description)).sort((a, b) => (b.stars || 0) - (a.stars || 0)) : [];
-  const news = t ? R.news.filter(n => hit(n.title)) : [];
-  const total = pages.length * !!t + projects.length + docs.length + repos.length + news.length;
-  const sec = (title, n, body) => n ? `<div class="card"><div class="section-heading"><h2>${title}</h2><span class="pill">${num(n)}</span></div>${body}</div>` : '';
-  const desc = p => (p.descriptions[0]?.text || '').slice(0, 140);
+  const F = { type: q.get('type') || 'all', cat: q.get('cat') || '', git: q.get('git') || '', field: q.get('field') || 'any', sort: q.get('sort') || 'rel', kind: q.get('kind') || '', exact: q.get('exact') === '1' };
+  const words = F.exact ? [t] : t.split(/\s+/).filter(Boolean);
+  const hit = s => { const v = String(s || '').toLowerCase(); return words.every(w => v.includes(w)); };
+  const any = (...xs) => hit(xs.flat().join(' '));
+  const nameOnly = F.field === 'name';
+  const pages = t ? ROUTES.flatMap(([g, items]) => items.map(([k, l]) => ({ k, l, g }))).filter(x => any(x.l, x.g)) : [];
+  let projects = t ? R.projects.filter(p => nameOnly ? any(p.name, p.id) : any(p.name, p.id, p.descriptions.map(d => d.text), p.utilities, p.roles, p.categories || [])) : [];
+  if (F.cat) projects = projects.filter(p => (p.categories || []).includes(F.cat) || p.roles.includes(F.cat));
+  if (F.git) projects = projects.filter(p => !!projGh(p.id).repos.length === (F.git === 'yes'));
+  const nm = p => hit(p.name) ? 1 : 0;
+  projects.sort(F.sort === 'name' ? (a, b) => a.name.localeCompare(b.name) : F.sort === 'stars' ? (a, b) => projGh(b.id).repos.length - projGh(a.id).repos.length : (a, b) => (nm(b) - nm(a)) || a.name.localeCompare(b.name));
+  const docs = t ? RESEARCH_DOCS.filter(d => nameOnly ? hit(d.title) : any(d.title, d.desc)) : [];
+  let repos = t ? G.repos.filter(r => nameOnly ? hit(r.full_name) : any(r.full_name, r.description)) : [];
+  repos.sort(F.sort === 'name' ? (a, b) => a.full_name.localeCompare(b.full_name) : (a, b) => (b.stars || 0) - (a.stars || 0));
+  let news = t ? R.news.filter(n => hit(n.title)) : [];
+  const kinds = [...new Set(R.news.map(n => n.kind).filter(Boolean))].sort();
+  if (F.kind) news = news.filter(n => n.kind === F.kind);
+  news.sort((a, b) => F.sort === 'name' ? String(a.title).localeCompare(b.title) : String(b.published || '').localeCompare(String(a.published || '')));
+  const counts = { pages: pages.length, projects: projects.length, research: docs.length, repos: repos.length, news: news.length };
+  const total = Object.values(counts).reduce((x, y) => x + y, 0);
+  const show = k => F.type === 'all' || F.type === k;
+  const cats = [...new Set(R.projects.flatMap(p => [...(p.categories || []), ...p.roles]))].filter(Boolean).sort();
+  const url = ch => { const o = { q: raw, type: F.type, cat: F.cat, git: F.git, field: F.field, sort: F.sort, kind: F.kind, exact: F.exact ? '1' : '', ...ch }; const u = new URLSearchParams(); Object.entries(o).forEach(([k, v]) => { if (v && !(k === 'type' && v === 'all') && !(k === 'field' && v === 'any') && !(k === 'sort' && v === 'rel')) u.set(k, v); }); return '#/search?' + u; };
+  const lim = F.type === 'all' ? 8 : 100;
+  const more = (k, n) => n > lim ? `<a class="srch-more" href="${url({ type: k })}">Show all ${num(n)} →</a>` : '';
+  const sec = (k, title, n, body) => show(k) && n ? `<section class="card srch-sec"><div class="section-heading"><h2>${title}</h2><span class="pill">${num(n)}</span></div>${body}${more(k, n)}</section>` : '';
+  const desc = p => (p.descriptions[0]?.text || '').slice(0, 160);
+  const tabs = [['all', 'All', total], ['projects', 'Projects', counts.projects], ['research', 'Research', counts.research], ['repos', 'Repositories', counts.repos], ['news', 'News', counts.news], ['pages', 'Pages', counts.pages]];
+  const opt = (v, l, cur) => `<option value="${esc(v)}"${v === cur ? ' selected' : ''}>${esc(l)}</option>`;
+  const active = [F.cat && ['cat', F.cat], F.git && ['git', F.git === 'yes' ? 'Git connected' : 'No Git data'], F.kind && ['kind', String(F.kind).replace('_', ' ')], F.field === 'name' && ['field', 'Titles only'], F.exact && ['exact', 'Exact phrase']].filter(Boolean);
   view.innerHTML = `<div class="eyebrow">Search</div><h1>${raw ? `Results for “${esc(raw)}”` : 'Search'}</h1>
-  <form class="search-page" role="search" onsubmit="event.preventDefault();location.hash='#/search?q='+encodeURIComponent(this.q.value.trim())"><input name="q" type="search" value="${esc(raw)}" placeholder="Search projects, repositories, research, news and pages" autofocus><button class="action-btn primary">Search</button></form>
-  ${!t ? '<p class="lede">Type a company, repository, topic or page name.</p>' : !total ? `<p class="lede">Nothing matched “${esc(raw)}”. Try a shorter word.</p>` : `<p class="lede">${num(total)} results</p>`}
-  ${t ? sec('Pages', pages.length, `<div class="relation-list">${pages.map(x => `<a href="#/${x.k}"><span><b>${esc(x.l)}</b><small>${esc(x.g)}</small></span><span>→</span></a>`).join('')}</div>`) : ''}
-  ${sec('Projects', projects.length, `<div class="relation-list">${projects.slice(0, 50).map(p => `<a href="#/project/${esc(p.id)}"><span><b>${esc(p.name)}</b><small>${esc(desc(p))}</small></span><span>→</span></a>`).join('')}</div>${projects.length > 50 ? `<p class="src">Showing 50 of ${num(projects.length)}. <a href="#/registry">Open the registry</a> to filter further.</p>` : ''}`)}
-  ${sec('Research', docs.length, `<div class="relation-list">${docs.map(d => `<a href="${d.href}"><span><b>${esc(d.title)}</b><small>${esc(d.desc)}</small></span><span>→</span></a>`).join('')}</div>`)}
-  ${sec('Repositories', repos.length, `<div class="relation-list">${repos.slice(0, 30).map(r => `<a href="#/repo/${esc(r.full_name)}"><span><b>${esc(r.full_name)}</b><small>${esc((r.description || '').slice(0, 140))}</small></span><span>${num(r.stars || 0)} ★</span></a>`).join('')}</div>`)}
-  ${sec('News', news.length, `<div class="news-list">${news.slice(0, 20).map(a => `<a href="${esc(a.url)}" target="_blank" rel="noopener noreferrer"><time>${esc(a.published || 'Undated')}</time><span>${esc(a.title)}</span><small>${esc(String(a.kind || '').replace('_', ' '))} ↗</small></a>`).join('')}</div>`)}`;
+  <form class="search-page" role="search" id="srchForm"><input name="q" type="search" value="${esc(raw)}" placeholder="Search projects, repositories, research, news and pages" autofocus><button class="action-btn primary">Search</button></form>
+  <div class="srch-tabs" role="tablist">${tabs.map(([k, l, n]) => `<a role="tab" class="${F.type === k ? 'on' : ''}" href="${url({ type: k })}">${l}<span>${num(n)}</span></a>`).join('')}</div>
+  <div class="srch-layout">
+    <aside class="card srch-filters" id="srchFilters"><div class="srch-fh"><b>Advanced filters</b>${active.length ? `<a href="${url({ cat: '', git: '', kind: '', field: 'any', exact: '' })}">Reset</a>` : ''}</div>
+      <label>Match in<select data-f="field">${opt('any', 'All fields', F.field)}${opt('name', 'Titles & names only', F.field)}</select></label>
+      <label class="srch-check"><input type="checkbox" data-f="exact"${F.exact ? ' checked' : ''}> Exact phrase</label>
+      <label>Sort by<select data-f="sort">${opt('rel', 'Relevance', F.sort)}${opt('name', 'Name A–Z', F.sort)}${opt('stars', 'Most GitHub activity', F.sort)}</select></label>
+      <div class="srch-grp">Projects</div>
+      <label>Category<select data-f="cat">${opt('', 'Any category', F.cat)}${cats.map(c => opt(c, c, F.cat)).join('')}</select></label>
+      <label>GitHub<select data-f="git">${opt('', 'Any', F.git)}${opt('yes', 'Git connected', F.git)}${opt('no', 'No Git data', F.git)}</select></label>
+      <div class="srch-grp">News</div>
+      <label>Source type<select data-f="kind">${opt('', 'Any source', F.kind)}${kinds.map(k => opt(k, String(k).replace('_', ' '), F.kind)).join('')}</select></label>
+    </aside>
+    <div class="srch-results">
+      ${active.length ? `<div class="srch-chips">${active.map(([k, l]) => `<a href="${url({ [k]: k === 'field' ? 'any' : '' })}">${esc(l)} ×</a>`).join('')}</div>` : ''}
+      ${!t ? '<p class="lede">Type a company, repository, topic or page name. Use the filters to narrow results.</p>' : !total ? `<div class="card srch-empty"><b>Nothing matched “${esc(raw)}”.</b><p>Try a shorter word, turn off “Exact phrase”, or reset the filters.</p></div>` : `<p class="srch-total">${num(total)} results${F.type !== 'all' ? ` · showing ${tabs.find(x => x[0] === F.type)[1]}` : ''}</p>`}
+      ${sec('projects', 'Projects', projects.length, `<div class="relation-list">${projects.slice(0, lim).map(p => `<a href="#/project/${esc(p.id)}"><span><b>${esc(p.name)}</b><small>${esc(desc(p))}</small></span><span class="srch-meta">${gitTag(projGh(p.id))}</span></a>`).join('')}</div>`)}
+      ${sec('research', 'Research', docs.length, `<div class="relation-list">${docs.slice(0, lim).map(d => `<a href="${d.href}"><span><b>${esc(d.title)}</b><small>${esc(d.desc)}</small></span><span>→</span></a>`).join('')}</div>`)}
+      ${sec('repos', 'Repositories', repos.length, `<div class="relation-list">${repos.slice(0, lim).map(r => `<a href="#/repo/${esc(r.full_name)}"><span><b>${esc(r.full_name)}</b><small>${esc((r.description || '').slice(0, 160))}</small></span><span>${num(r.stars || 0)} ★</span></a>`).join('')}</div>`)}
+      ${sec('news', 'News', news.length, `<div class="news-list">${news.slice(0, lim).map(a => `<a href="${esc(a.url)}" target="_blank" rel="noopener noreferrer"><time>${esc(a.published || 'Undated')}</time><span>${esc(a.title)}</span><small>${esc(String(a.kind || '').replace('_', ' '))} ↗</small></a>`).join('')}</div>`)}
+      ${sec('pages', 'Pages', pages.length, `<div class="relation-list">${pages.slice(0, lim).map(x => `<a href="#/${x.k}"><span><b>${esc(x.l)}</b><small>${esc(x.g)}</small></span><span>→</span></a>`).join('')}</div>`)}
+    </div>
+  </div>`;
+  $('#srchForm').onsubmit = e => { e.preventDefault(); location.hash = url({ q: e.target.q.value.trim() }).slice(1); };
+  $('#srchFilters').onchange = e => { const f = e.target.dataset.f; if (f) location.hash = url({ [f]: e.target.type === 'checkbox' ? (e.target.checked ? '1' : '') : e.target.value }).slice(1); };
 }
 const WP_SLUG = 'canton-network-ecosystem-deep-dive';
 const WHITEPAPERS = [{ slug: WP_SLUG, kind: 'Deep dive', date: 'Nov 11, 2026', title: 'The Canton Network Ecosystem', desc: 'A deep dive white paper on the Canton Network, its participants and institutional tokenization — with full text and dark/light PDF editions.' }];
