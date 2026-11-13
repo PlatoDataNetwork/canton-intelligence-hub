@@ -3,8 +3,8 @@ import { useState, type ReactNode } from "react";
 import { Menu, X } from "lucide-react";
 import { ThemeToggle } from "@/components/site/ThemeToggle";
 import { LangMenu } from "@/components/site/LangMenu";
-import { AnalystChat } from "@/components/AnalystChat";
 import { AgentButton } from "@/agent/AgentButton";
+import { AgentFab } from "@/agent/AgentFab";
 import { AgentLauncher } from "@/agent/AgentLauncher";
 import "@/agent/agent.css";
 
@@ -93,7 +93,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
         </div>
       </footer>
       <AgentLauncher />
-      <AnalystChat page={() => (typeof window !== "undefined" ? window.location.pathname : "/")} />
+      <AgentFab />
     </div>
   );
 }
