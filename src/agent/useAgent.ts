@@ -23,7 +23,9 @@ function load(): Turn[] {
   }
 }
 
-export function useAgent() {
+export type Focus = { id: string; name: string; website: string; category: string; summary: string; git: number };
+
+export function useAgent(focus?: Focus | null) {
   const [turns, setTurns] = useState<Turn[]>([]);
   const [busy, setBusy] = useState(false);
   const [status, setStatus] = useState("");
@@ -67,6 +69,7 @@ export function useAgent() {
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             messages: history.map(({ role, content }) => ({ role, content })),
+            ...(focus ? { focus } : {}),
           }),
           signal: ctrl.signal,
         });
@@ -116,7 +119,7 @@ export function useAgent() {
         abort.current = null;
       }
     },
-    [busy, turns],
+    [busy, turns, focus],
   );
 
   const stop = useCallback(() => abort.current?.abort(), []);

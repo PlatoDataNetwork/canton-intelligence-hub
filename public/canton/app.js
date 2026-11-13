@@ -40,6 +40,9 @@ const logo = (p, cls = '') => p.logo
   : `<span class="logo ph ${cls}">${esc(p.name[0])}</span>`;
 const pill = (t, cls = '', tipText = '') => `<span class="pill ${cls}"${tipText ? ` data-tip="${esc(tipText)}"` : ''}>${t}</span>`;
 const dot = c => `<i class="dot ${c}"></i>`;
+const gitTag = g => g.repos.length
+  ? `<span class="git-tag on" data-tip="${g.repos.length} public repo${g.repos.length > 1 ? 's' : ''} tracked — see the Git tab on the details page"><i></i>Git connected</span>`
+  : `<span class="git-tag" data-tip="No public GitHub repositories are linked to this project yet"><i></i>No Git data</span>`;
 const analyseBtn = p => `<button class="pc-analyse" type="button" data-analyse="${esc(p.id)}" aria-label="Analyse ${esc(p.name)}" title="Run a deeper analysis of ${esc(p.name)}"><i class="pa-orb"></i>Analyse</button>`;
 const scoreHtml = m => m && m.score != null
   ? `<span class="score" data-tip="${esc(`Momentum ${m.score} / 100 · ${m.weight_covered}% of weight measured${m.missing.length ? ' · missing: ' + m.missing.map(k => COMP_LABEL[k]).join(', ') : ''}`)}">${m.score.toFixed(1)}${m.weight_covered < 100 ? `<small>${m.weight_covered}%</small>` : ''}</span>`
@@ -214,7 +217,7 @@ function registry(q) {
           <div class="pc-top">${logo(p)}<div class="pc-id"><b>${esc(p.name)}</b><span>${dot(v[1])} ${v[0]}</span></div>${analyseBtn(p)}</div>
           <p class="pc-desc">${esc(p.tagline?.text || p.descriptions[0]?.text || 'No description in the source directories.')}</p>
           <div class="pc-tags">${tags.map(t => pill(esc(t))).join(' ') || (p.categories[0] ? pill(esc(p.categories[0])) : '<span class="na">none tagged</span>')}</div>
-          <div class="pc-hint">Tap for details ↻</div>
+          <div class="pc-foot">${gitTag(g)}<span class="pc-hint">Tap for details ↻</span></div>
         </div>
         <div class="pc-face pc-back">
           <div class="pc-top">${logo(p)}<div class="pc-id"><b>${esc(p.name)}</b><span>${STAGE_LABEL[p.adoption.stage]}</span></div>${analyseBtn(p)}</div>
@@ -337,7 +340,18 @@ function project(id, q) {
 }
 
 /* Card "Analyse" button → open the project on the Analyst tab with the prompt library. */
-window.CIAnalyse = (id) => { location.hash = `#/project/${encodeURIComponent(id)}?tab=analyst&new=1`; };
+/* Inside the site frame, the Analyse button opens the Canton Agent focused on this project instead. */
+window.CIAnalyse = (id, p) => {
+  if (parent !== window && p) {
+    const site = p.website || (p.links.find(l => l.type === 'website') || {}).url || '';
+    const g = projGh(p.id);
+    parent.postMessage({ type: 'ci:analyse', project: { id: p.id, name: p.name, website: site,
+      category: [...(p.categories || []), ...(p.roles || [])].slice(0, 3).join(', '),
+      summary: (p.tagline?.text || p.descriptions[0]?.text || '').slice(0, 600), git: g.repos.length } }, location.origin);
+    return;
+  }
+  location.hash = `#/project/${encodeURIComponent(id)}?tab=analyst&new=1`;
+};
 
 function github() {
   const scopeRepos = G.repos.filter(inScope), an = analysed(scopeRepos), per = state.period;

@@ -52,12 +52,26 @@ async function log(question: string, answer: string, sources: unknown[], outcome
 
 export async function handleAgent(request: Request): Promise<Response> {
         const ip = (request.headers.get("x-forwarded-for") ?? "local").split(",")[0]?.trim() ?? "local";
+        const body = (await request.json().catch(() => null)) as Record<string, unknown> | null;
+        const { parseFocus, focusNote, suggestQuestions } = await import("./suggest.server");
+        const focus = parseFocus(body?.["focus"]);
+        if (body?.["mode"] === "suggest") {
+          if (!focus) return Response.json({ questions: [], error: "No project selected." }, { status: 400 });
+          if (!allowed("s:" + ip)) return Response.json({ questions: [], error: "Too many requests." }, { status: 429 });
+          const avoid = Array.isArray(body["avoid"]) ? body["avoid"].slice(-40).map((q) => String(q).slice(0, 200)) : [];
+          try {
+            return Response.json(await suggestQuestions(request, focus, avoid, String(body["lastAnswer"] ?? "")));
+          } catch (e) {
+            console.error("Agent suggestions failed:", e instanceof Error ? e.message : e);
+            return Response.json({ questions: [], error: "Suggestions are unavailable right now." });
+          }
+        }
         if (!allowed(ip))
           return Response.json(
             { error: "Too many questions. Please wait a minute." },
             { status: 429 },
           );
-        const turns = parse(await request.json().catch(() => null));
+        const turns = parse(body);
         if (!turns)
           return Response.json(
             { error: "Ask a question of up to 2,000 characters." },
@@ -82,7 +96,7 @@ export async function handleAgent(request: Request): Promise<Response> {
               controller.enqueue(enc.encode(`data: ${JSON.stringify(e)}\n\n`));
             };
             try {
-              await runAgent(turns, emit, request.signal);
+              await runAgent(turns, emit, request.signal, focus ? focusNote(focus) : undefined);
             } catch {
               emit({
                 type: "error",

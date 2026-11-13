@@ -4,6 +4,7 @@ import { Maximize2, Minimize2, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 import { AgentChat } from "./AgentChat";
+import type { Focus } from "./useAgent";
 import "./agent.css";
 
 // The filings assistant's panel, opened from the header's "Agent" button (any [data-ow-agent] element). On /ask
@@ -15,6 +16,7 @@ export function AgentLauncher() {
   const path = useRouterState({ select: (state) => state.location.pathname });
   const [open, setOpen] = useState(false);
   const [expanded, setExpanded] = useState(false);
+  const [focus, setFocus] = useState<Focus | null>(null);
   const visible = open && !HIDDEN.test(path);
 
   useEffect(() => {
@@ -27,8 +29,18 @@ export function AgentLauncher() {
       }
       setOpen((o) => !o);
     };
+    // the dashboard frame's registry "Analyse" button: open the Agent focused on that project
+    const onMessage = (e: MessageEvent) => {
+      if (e.origin !== window.location.origin || e.data?.type !== "ci:analyse" || !e.data.project?.id) return;
+      setFocus(e.data.project as Focus);
+      setOpen(true);
+    };
     document.addEventListener("click", onClick);
-    return () => document.removeEventListener("click", onClick);
+    window.addEventListener("message", onMessage);
+    return () => {
+      document.removeEventListener("click", onClick);
+      window.removeEventListener("message", onMessage);
+    };
   }, []);
 
   useEffect(() => {
@@ -63,7 +75,7 @@ export function AgentLauncher() {
             <X />
           </Button>
         </header>
-        <AgentChat compact />
+        <AgentChat compact focus={focus} onClearFocus={() => setFocus(null)} />
       </section>
     </div>
   );

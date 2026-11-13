@@ -107,7 +107,7 @@ async function runTool(
   }
 }
 
-export async function runAgent(history: ChatTurn[], emit: (e: AgentEvent) => void, signal?: AbortSignal): Promise<void> {
+export async function runAgent(history: ChatTurn[], emit: (e: AgentEvent) => void, signal?: AbortSignal, focus?: string): Promise<void> {
   const apiKey = process.env["LOVABLE_API_KEY"];
   if (!apiKey) {
     emit({
@@ -132,6 +132,7 @@ export async function runAgent(history: ChatTurn[], emit: (e: AgentEvent) => voi
       system: [
         { type: "text", text: SYSTEM, cache_control: { type: "ephemeral" } },
         { type: "text", text: `Today is ${today}.` },
+        ...(focus ? [{ type: "text" as const, text: focus }] : []),
       ],
       tools: TOOLS,
       messages,

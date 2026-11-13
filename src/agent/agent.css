@@ -63,3 +63,9 @@ body.owa-docked .canton-frame { width: calc(100vw - 380px) !important; }
   body.owa-docked .canton-frame { width: calc(100vw - 340px) !important; }
 }
 @media (max-width: 767px) { .owa-dash .owa { width: 100%; } body.owa-docked .partner-bar { margin-right: 0; } body.owa-docked .canton-frame { width: 100vw !important; } .pb-agent { padding: 0 10px; } }
+.owa-focus { display: flex; align-items: center; gap: 8px; padding: 8px 12px; margin-bottom: 12px; border: 1px solid var(--s-lime); border-radius: 10px; font-size: 12px; }
+.owa-focus span { color: var(--s-ink2, var(--s-ink)); opacity: .7; text-transform: uppercase; letter-spacing: .12em; font-size: 10px; }
+.owa-focus b { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.owa-focus em { font-style: normal; font-size: 11px; opacity: .75; }
+.owa-focus button { background: transparent; border: 0; color: inherit; font-size: 16px; cursor: pointer; line-height: 1; }
+.owa-follow { margin-top: 14px; }
