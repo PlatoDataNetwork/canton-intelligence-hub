@@ -1,6 +1,6 @@
 /* Canton Universe — 3D solar-system navigation of canton.network content */
 (function () {
-  let raf = 0, cleanup = [], full = false;
+  let raf = 0, cleanup = [], full = false, globeEdges = null;
   const EXP = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>';
   const COL = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 14 10 14 10 20"></polyline><polyline points="20 10 14 10 14 4"></polyline><line x1="14" y1="10" x2="21" y2="3"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>';
   const ORBITS = [
@@ -15,7 +15,7 @@
   const OB = Object.fromEntries(ORBITS.map(o => [o.k, o]));
   function destroy() { cancelAnimationFrame(raf); cleanup.forEach(f => f()); cleanup = []; }
   async function render({ view, esc }) {
-    destroy();
+    destroy(); globeEdges = null;
     view.innerHTML = `<div class="eyebrow">Canton Galaxy</div><h1>Canton Galaxy</h1>
     <p class="lede">Every page, article and press release on canton.network, arranged as a solar system. Drag to rotate, scroll to zoom, click a planet to read it.</p>
     <div class="uv-bar"><input class="uv-q" type="search" placeholder="Search titles and text…" aria-label="Search"><div class="uv-chips"></div><select class="uv-year" aria-label="Year"><option value="">All years</option></select></div>
@@ -81,7 +81,7 @@
     const hit = (x, y) => { let b = null, bd = 14; pts.forEach(p => { const d = Math.hypot(p.x - x, p.y - y); if (d < Math.max(bd, p.s + 3) && match(p.it)) { bd = d; b = p.it; } }); return b; };
     const light = () => document.documentElement.classList.contains('light') || document.body.classList.contains('light');
     function frame() {
-      t += sel ? 0.002 : 0.006; if (!drag && mode !== 'dna') yaw += mode === 'globe' ? 0.0025 : 0.0006;
+      t += sel ? 0.002 : 0.006; if (!drag && mode !== 'dna') yaw += mode === 'globe' ? 0 : 0.0006;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
       const L = light();
       // stars
@@ -111,9 +111,16 @@
         for (let lo = 0; lo < 360; lo += 30) { ctx.beginPath(); for (let i = 0; i <= 48; i++) { const p = P((i / 48 - .5) * Math.PI, lo * Math.PI / 180); p[2] < 0 ? ctx.moveTo(p[0], p[1]) : ctx.lineTo(p[0], p[1]); } ctx.strokeStyle = grid; ctx.stroke(); }
         const tot = items.length; let acc = 0; pts = [];
         ORBITS.forEach(o => { const xs = byOrbit[o.k] || []; if (!xs.length) return; const l0 = Math.asin(1 - 2 * acc / tot), l1 = Math.asin(1 - 2 * (acc + xs.length) / tot);
-          xs.forEach((it, i) => { const f = (acc + i + .5) / tot, lat = Math.asin(1 - 2 * f), lon = (acc + i) * 2.39996, p = P(lat, lon); pts.push({ it, x: p[0], y: p[1], z: -p[2], s: (2.2 + (it.size > 5 ? 1.6 : 0)) * Math.sqrt(zoom) * (0.55 + 0.45 * (p[2] + 1) / 2), back: p[2] < 0 }); });
+          xs.forEach((it, i) => { const f = (acc + i + .5) / tot, lat = Math.asin(1 - 2 * f), lon = (acc + i) * 2.39996, p = P(lat, lon); it.gu = [Math.cos(lat) * Math.sin(lon), Math.sin(lat), Math.cos(lat) * Math.cos(lon)]; pts.push({ it, x: p[0], y: p[1], z: -p[2], s: (2.2 + (it.size > 5 ? 1.6 : 0)) * Math.sqrt(zoom) * (0.55 + 0.45 * (p[2] + 1) / 2), back: p[2] < 0 }); });
           const lm = (l0 + l1) / 2, lp = P(lm, -yaw + 1.2); if (lp[2] > 0 && on.has(o.k)) { ctx.fillStyle = o.color; ctx.font = '600 10.5px Inter,sans-serif'; ctx.fillText(o.label.toUpperCase(), lp[0] + 8, lp[1] + 3); }
           acc += xs.length; });
+        // mesh: every node links to its nearest neighbours on the sphere (computed once), with packets travelling the links
+        if (!globeEdges) { const U = items.map(it => it.gu || [0, 0, 0]); globeEdges = [];
+          U.forEach((a, i) => { const d = U.map((b, j) => [j, (a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2 + (a[2] - b[2]) ** 2]).filter(x => x[0] !== i).sort((x, y) => x[1] - y[1]); d.slice(0, 4).forEach(([j]) => { if (i < j || !globeEdges.some(e => e[0] === j && e[1] === i)) globeEdges.push([i, j]); }); }); }
+        const pi = new Map(pts.map(p => [p.it, p])), PP = items.map(it => pi.get(it));
+        ctx.lineWidth = 0.8; globeEdges.forEach(([i, j], n) => { const a = PP[i], b = PP[j]; if (!a || !b || (a.back && b.back)) return; const lit = match(a.it) && match(b.it);
+          ctx.strokeStyle = lit ? (a.it.orbit === b.it.orbit ? OB[a.it.orbit].color : (L ? '#000000' : '#e6ff6a')) + (a.back || b.back ? '14' : '40') : (L ? '#0000000a' : '#ffffff08'); ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+          if (lit && !a.back && !b.back && n % 5 === 0) { const u = ((t * 0.9 + n * 0.137) % 1); ctx.fillStyle = L ? '#000' : '#fff'; ctx.globalAlpha = Math.sin(u * Math.PI); ctx.beginPath(); ctx.arc(a.x + (b.x - a.x) * u, a.y + (b.y - a.y) * u, 1.3, 0, 7); ctx.fill(); ctx.globalAlpha = 1; } });
         pts.sort((a, b) => b.z - a.z);
         // links: thin arcs from the selected item to its category neighbours
         if (sel) { const sp0 = pts.find(p => p.it === sel); if (sp0) pts.filter(p => p.it.orbit === sel.orbit && p !== sp0 && !p.back).slice(0, 12).forEach(p => { ctx.beginPath(); ctx.moveTo(sp0.x, sp0.y); ctx.quadraticCurveTo((sp0.x + p.x) / 2, (sp0.y + p.y) / 2 - 30, p.x, p.y); ctx.strokeStyle = OB[sel.orbit].color + '66'; ctx.stroke(); }); }
