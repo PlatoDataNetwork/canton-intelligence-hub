@@ -253,3 +253,16 @@ html[data-theme=light] .site-lang-menu { box-shadow: 0 12px 30px rgb(0 0 0 / .12
 html[data-theme=light] .site-btn.primary { box-shadow: 0 10px 30px -12px #8fa300; }
 html[data-theme=light] .site-hero::after { background: radial-gradient(ellipse at center, rgb(11 11 12 / .55), rgb(11 11 12 / .3) 70%), linear-gradient(180deg, transparent 70%, #0b0b0c); }
 .ac-panel:not(.show) { box-shadow: none; }
+
+/* Header fit: tighten, then move menu links to their own row so nothing overflows the page */
+.site { overflow-x: clip; }
+@media (max-width: 1440px) {
+  .site-nav-in { gap: 18px; padding-inline: 24px !important; }
+  .site-links { gap: 18px; }
+  .site-actions { gap: 10px; }
+  .site-actions .site-pill { padding: 0 12px; letter-spacing: .1em; }
+}
+@media (min-width: 821px) and (max-width: 1240px) {
+  .site-nav-in { flex-wrap: wrap; height: auto; padding-block: 12px; row-gap: 10px; justify-content: space-between; }
+  .site-links { order: 3; width: 100%; justify-content: center; margin: 0; }
+}
