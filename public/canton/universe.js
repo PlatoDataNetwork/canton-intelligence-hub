@@ -19,7 +19,7 @@
     view.innerHTML = `<div class="eyebrow">Canton Galaxy</div><h1>Canton Galaxy</h1>
     <p class="lede">Every page, article and press release on canton.network, arranged as a solar system. Drag to rotate, scroll to zoom, click a planet to read it.</p>
     <div class="uv-bar"><input class="uv-q" type="search" placeholder="Search titles and text…" aria-label="Search"><div class="uv-chips"></div><select class="uv-year" aria-label="Year"><option value="">All years</option></select></div>
-    <div class="uv-modes" role="tablist" aria-label="Galaxy view"><button class="uv-mode on" data-m="orbit">Solar orbits</button><button class="uv-mode" data-m="spiral">Spiral arms</button><button class="uv-mode" data-m="cluster">Nebula clusters</button><button class="uv-mode" data-m="dna">Canton DNA</button></div><div class="uv-wrap"><div class="uv-stage"><canvas></canvas><button type="button" class="feed-full-btn uv-stage-x" title="Expand galaxy" aria-label="Expand galaxy"></button><div class="uv-hint">Drag · Scroll · Click</div><div class="uv-count"></div></div><aside class="uv-side"><p class="muted">Loading the universe…</p></aside></div>`;
+    <div class="uv-modes" role="tablist" aria-label="Galaxy view"><button class="uv-mode" data-m="globe">Globe</button><button class="uv-mode on" data-m="orbit">Solar orbits</button><button class="uv-mode" data-m="spiral">Spiral arms</button><button class="uv-mode" data-m="cluster">Nebula clusters</button><button class="uv-mode" data-m="dna">Canton DNA</button></div><div class="uv-wrap"><div class="uv-stage"><canvas></canvas><button type="button" class="feed-full-btn uv-stage-x" title="Expand galaxy" aria-label="Expand galaxy"></button><div class="uv-hint">Drag · Scroll · Click</div><div class="uv-count"></div></div><aside class="uv-side"><p class="muted">Loading the universe…</p></aside></div>`;
     let D;
     try { D = await fetch('data/universe.json?v=2').then(r => r.json()); } catch (e) { view.querySelector('.uv-side').innerHTML = '<p>Could not load the content. Refresh to try again.</p>'; return; }
     try { const R = await fetch('data/registry.json').then(r => r.json()); R.projects.filter(p => (p.roles || []).some(r => /validator/i.test(r))).forEach(p => { const d = ((p.descriptions || [])[0] || {}).text || ''; D.items.push({ id: 'v-' + p.id, orbit: 'validator', title: p.name, desc: d.slice(0, 220), text: [d, 'Roles: ' + (p.roles || []).join(', '), (p.categories || []).length ? 'Categories: ' + p.categories.join(', ') : ''].filter(Boolean).join('\n\n'), url: p.website || 'https://www.canton.network/ecosystem', image: '', media: [], links: [{ label: 'Open registry profile →', url: '#/project/' + encodeURIComponent(p.id) }], date: '' }); }); } catch (e) {}
@@ -58,7 +58,7 @@
       side.scrollTop = 0;
     }
     upd();
-    let mode = localStorage.getItem('ci-galaxy-mode') || 'orbit';
+    let mode = localStorage.getItem('ci-galaxy-mode') || 'globe';
     const modeBtns = view.querySelectorAll('.uv-mode'); const setMode = m => { mode = m; try { localStorage.setItem('ci-galaxy-mode', m); } catch (e) {} modeBtns.forEach(b => b.classList.toggle('on', b.dataset.m === m)); }; modeBtns.forEach(b => b.onclick = () => setMode(b.dataset.m)); setMode(mode);
     const wrap = view.querySelector('.uv-wrap'), sx = view.querySelector('.uv-stage-x'); let big = false;
     const setBig = v => { big = v; wrap.classList.toggle('uv-big', v); sx.innerHTML = v ? COL : EXP; sx.title = v ? 'Exit expanded view (Esc)' : 'Expand galaxy'; }; setBig(false); sx.onclick = () => setBig(!big);
@@ -81,7 +81,7 @@
     const hit = (x, y) => { let b = null, bd = 14; pts.forEach(p => { const d = Math.hypot(p.x - x, p.y - y); if (d < Math.max(bd, p.s + 3) && match(p.it)) { bd = d; b = p.it; } }); return b; };
     const light = () => document.documentElement.classList.contains('light') || document.body.classList.contains('light');
     function frame() {
-      t += sel ? 0.002 : 0.006; if (!drag && mode !== 'dna') yaw += 0.0006;
+      t += sel ? 0.002 : 0.006; if (!drag && mode !== 'dna') yaw += mode === 'globe' ? 0.0025 : 0.0006;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
       const L = light();
       // stars
@@ -100,6 +100,23 @@
           ctx.beginPath(); for (let i = 0; i <= 80; i++) { const r = 30 + i * 4.6, a = off + rot + r * 0.012; const x = cx + Math.cos(a) * r * sc, y = cy + Math.sin(a) * r * sc * sq; i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); } ctx.strokeStyle = o.color + (on.has(o.k) ? '2a' : '0a'); ctx.lineWidth = 10 * sc; ctx.stroke();
           xs.forEach((it, i) => { const r = 40 + (i / Math.max(1, xs.length)) * 360 + ((i * 29) % 11 - 5), a = off + rot + r * 0.012 + ((i * 17) % 9 - 4) * 0.012; pts.push({ it, x: cx + Math.cos(a) * r * sc, y: cy + Math.sin(a) * r * sc * sq, z: -Math.sin(a) * r, s: (it.size * 0.7 + 1) * Math.sqrt(zoom) }); }); });
         pts.sort((a, b) => b.z - a.z);
+      } else if (mode === 'globe') {
+        // globe: categories are latitude bands, items spread evenly within their band; drag to spin, scroll to zoom
+        const R = Math.min(W, H) * 0.33 * zoom, cx = W / 2, cy = H / 2, cyw = Math.cos(yaw), syw = Math.sin(yaw), tp = pitch - 0.55, cp = Math.cos(tp), sp = Math.sin(tp);
+        const P = (lat, lon) => { const x = Math.cos(lat) * Math.sin(lon), y = Math.sin(lat), z = Math.cos(lat) * Math.cos(lon); const x1 = x * cyw + z * syw, z1 = -x * syw + z * cyw, y1 = y * cp - z1 * sp, z2 = y * sp + z1 * cp; return [cx + x1 * R, cy - y1 * R, z2]; };
+        const ag = ctx.createRadialGradient(cx, cy, R * 0.85, cx, cy, R * 1.25); ag.addColorStop(0, 'rgba(230,255,106,.10)'); ag.addColorStop(1, 'rgba(230,255,106,0)'); ctx.fillStyle = ag; ctx.beginPath(); ctx.arc(cx, cy, R * 1.25, 0, 7); ctx.fill();
+        const bg = ctx.createRadialGradient(cx - R * .35, cy - R * .35, R * .1, cx, cy, R); bg.addColorStop(0, L ? 'rgba(0,0,0,.04)' : 'rgba(230,255,106,.07)'); bg.addColorStop(1, L ? 'rgba(0,0,0,.10)' : 'rgba(4,6,6,.96)'); ctx.fillStyle = bg; ctx.beginPath(); ctx.arc(cx, cy, R, 0, 7); ctx.fill();
+        ctx.lineWidth = 1; const grid = L ? 'rgba(0,0,0,.10)' : 'rgba(230,255,106,.10)';
+        for (let la = -60; la <= 60; la += 30) { ctx.beginPath(); for (let i = 0; i <= 72; i++) { const p = P(la * Math.PI / 180, i / 72 * 6.283); p[2] < 0 ? ctx.moveTo(p[0], p[1]) : ctx.lineTo(p[0], p[1]); } ctx.strokeStyle = grid; ctx.stroke(); }
+        for (let lo = 0; lo < 360; lo += 30) { ctx.beginPath(); for (let i = 0; i <= 48; i++) { const p = P((i / 48 - .5) * Math.PI, lo * Math.PI / 180); p[2] < 0 ? ctx.moveTo(p[0], p[1]) : ctx.lineTo(p[0], p[1]); } ctx.strokeStyle = grid; ctx.stroke(); }
+        const tot = items.length; let acc = 0; pts = [];
+        ORBITS.forEach(o => { const xs = byOrbit[o.k] || []; if (!xs.length) return; const l0 = Math.asin(1 - 2 * acc / tot), l1 = Math.asin(1 - 2 * (acc + xs.length) / tot);
+          xs.forEach((it, i) => { const f = (acc + i + .5) / tot, lat = Math.asin(1 - 2 * f), lon = (acc + i) * 2.39996, p = P(lat, lon); pts.push({ it, x: p[0], y: p[1], z: -p[2], s: (2.2 + (it.size > 5 ? 1.6 : 0)) * Math.sqrt(zoom) * (0.55 + 0.45 * (p[2] + 1) / 2), back: p[2] < 0 }); });
+          const lm = (l0 + l1) / 2, lp = P(lm, -yaw + 1.2); if (lp[2] > 0 && on.has(o.k)) { ctx.fillStyle = o.color; ctx.font = '600 10.5px Inter,sans-serif'; ctx.fillText(o.label.toUpperCase(), lp[0] + 8, lp[1] + 3); }
+          acc += xs.length; });
+        pts.sort((a, b) => b.z - a.z);
+        // links: thin arcs from the selected item to its category neighbours
+        if (sel) { const sp0 = pts.find(p => p.it === sel); if (sp0) pts.filter(p => p.it.orbit === sel.orbit && p !== sp0 && !p.back).slice(0, 12).forEach(p => { ctx.beginPath(); ctx.moveTo(sp0.x, sp0.y); ctx.quadraticCurveTo((sp0.x + p.x) / 2, (sp0.y + p.y) / 2 - 30, p.x, p.y); ctx.strokeStyle = OB[sel.orbit].color + '66'; ctx.stroke(); }); }
       } else if (mode === 'dna') {
         // genome: a double helix; each category is a "gene" segment, each item a base on one strand
         const seq = ORBITS.flatMap(o => (byOrbit[o.k] || []).map(it => ({ it, o }))), n = seq.length, pairs = Math.ceil(n / 2);
@@ -123,7 +140,7 @@
           xs.forEach((it, i) => { const a = i * 2.39996 + t * 0.05, r = Math.sqrt(i + 0.5) * 7.5 * sc, br = 1 + Math.sin(t * 2 + i) * 0.04; pts.push({ it, x: ox + Math.cos(a) * r * br, y: oy + Math.sin(a) * r * br, z: 0, s: (it.size * 0.6 + 1.5) * Math.sqrt(zoom) }); }); });
       }
       pts.forEach(p => { const m = match(p.it), o = OB[p.it.orbit], act = p.it === sel || p.it === hov;
-        ctx.globalAlpha = m ? 1 : 0.08; ctx.beginPath(); ctx.arc(p.x, p.y, act ? p.s + 3 : p.s, 0, 7); ctx.fillStyle = o.color; ctx.fill();
+        ctx.globalAlpha = (m ? 1 : 0.08) * (p.back ? 0.25 : 1); ctx.beginPath(); ctx.arc(p.x, p.y, act ? p.s + 3 : p.s, 0, 7); ctx.fillStyle = o.color; ctx.fill();
         if (act) { ctx.strokeStyle = L ? '#000' : '#fff'; ctx.lineWidth = 1.5; ctx.stroke(); ctx.globalAlpha = 1; } });
       ctx.globalAlpha = 1; raf = requestAnimationFrame(frame);
     }
