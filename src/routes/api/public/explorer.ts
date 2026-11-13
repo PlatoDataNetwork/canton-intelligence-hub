@@ -22,7 +22,7 @@ export const Route = createFileRoute("/api/public/explorer")({
         const key = p + "?" + qs.toString();
         const hit = cache.get(key);
         if (hit && Date.now() - hit.at < ttl * 1000) return new Response(hit.body, { status: hit.status, headers: { ...CORS, "Cache-Control": `public, max-age=${ttl}` } });
-        const apiKey = process.env.LIGHTHOUSE_API_KEY;
+        const apiKey = process.env["LIGHTHOUSE_API_KEY"];
         if (!apiKey) return Response.json({ error: "Live network data is not connected yet." }, { status: 503, headers: CORS });
         try {
           const r = await fetch(`${BASE}/${p}?${qs}`, { headers: { Authorization: `Bearer ${apiKey}` } });
