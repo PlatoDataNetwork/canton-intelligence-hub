@@ -42,3 +42,4 @@ use the editor.
 - CIP reserve and token-supply figures remain unverified until real custody and issuance are connected; model notional holdings separately to avoid presenting simulated backing as actual assets.
 - The website's `/cip-index` page introduces CIP and links to the existing `/app/index` dashboard; keep calculations in the shared protocol implementation rather than duplicating them in website copy.
 - CIP chart comparisons use published constituent price histories independently normalized to 100; never infer historical CIP basket performance from those comparison lines.
+- CIP modeled NAV scales the protocol's unit holdings by an explicit initial-capital assumption, marks each constituent at current prices and divides net value by the modeled float; never derive dollar NAV from index points alone.

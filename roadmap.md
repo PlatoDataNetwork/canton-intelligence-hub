@@ -8,3 +8,4 @@
 - [x] Website header: CIP Index after Ecosystem, linking to a dedicated CIP page and the index dashboard
 - [x] CIP dashboard: chart beneath summary cards, SIP-style benchmark comparison, contribution bars and observed daily data
 - [x] CIP chart: constituent dropdown, category filter, distinct series colors, hover/pinned details and keyboard navigation
+- [x] CIP NAV: fixed 100,000,000 modeled token float, composition-based valuation and per-token holdings
