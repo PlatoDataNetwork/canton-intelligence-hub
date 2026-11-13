@@ -5,6 +5,7 @@
   const COL = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 14 10 14 10 20"></polyline><polyline points="20 10 14 10 14 4"></polyline><line x1="14" y1="10" x2="21" y2="3"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>';
   const ORBITS = [
     { k: 'network', label: 'Canton Network', r: 150, color: '#e6ff6a' },
+    { k: 'validator', label: 'Validators', r: 185, color: '#ff6a00' },
     { k: 'usecase', label: 'Use cases', r: 225, color: '#7cf2c9' },
     { k: 'resource', label: 'Resources', r: 300, color: '#8fb4ff' },
     { k: 'press', label: 'Press releases', r: 390, color: '#ffc46b' },
@@ -21,10 +22,11 @@
     <div class="uv-wrap"><div class="uv-stage"><canvas></canvas><div class="uv-hint">Drag · Scroll · Click</div><div class="uv-count"></div></div><aside class="uv-side"><p class="muted">Loading the universe…</p></aside></div>`;
     let D;
     try { D = await fetch('data/universe.json?v=2').then(r => r.json()); } catch (e) { view.querySelector('.uv-side').innerHTML = '<p>Could not load the content. Refresh to try again.</p>'; return; }
+    try { const R = await fetch('data/registry.json').then(r => r.json()); R.projects.filter(p => (p.roles || []).some(r => /validator/i.test(r))).forEach(p => { const d = ((p.descriptions || [])[0] || {}).text || ''; D.items.push({ id: 'v-' + p.id, orbit: 'validator', title: p.name, desc: d.slice(0, 220), text: [d, 'Roles: ' + (p.roles || []).join(', '), (p.categories || []).length ? 'Categories: ' + p.categories.join(', ') : ''].filter(Boolean).join('\n\n'), url: p.website || 'https://www.canton.network/ecosystem', image: '', media: [], links: [{ label: 'Open registry profile →', url: '#/project/' + encodeURIComponent(p.id) }], date: '' }); }); } catch (e) {}
     const items = D.items, cv = view.querySelector('canvas'), ctx = cv.getContext('2d'), side = view.querySelector('.uv-side');
     const on = new Set(ORBITS.map(o => o.k)); let q = '', year = '', sel = null, hov = null;
     const byOrbit = {}; items.forEach(it => (byOrbit[it.orbit] ||= []).push(it));
-    ORBITS.forEach(o => (byOrbit[o.k] || []).forEach((it, i, a) => { it.a0 = (i / a.length) * Math.PI * 2; it.rr = o.r + ((i * 37) % 3 - 1) * (a.length > 30 ? 14 : 0); it.y0 = ((i * 53) % 7 - 3) * 3; it.size = o.k === 'news' || o.k === 'blog' ? 4 : 7; it.speed = 9 / o.r; }));
+    ORBITS.forEach(o => (byOrbit[o.k] || []).forEach((it, i, a) => { it.a0 = (i / a.length) * Math.PI * 2; it.rr = o.r + ((i * 37) % 3 - 1) * (a.length > 30 ? 14 : 0); it.y0 = ((i * 53) % 7 - 3) * 3; it.size = o.k === 'news' || o.k === 'blog' || o.k === 'validator' ? 4 : 7; it.speed = 9 / o.r; }));
     view.querySelector('.uv-chips').innerHTML = ORBITS.map(o => `<button class="uv-chip on" data-k="${o.k}"><i style="background:${o.color}"></i>${o.label} <span>${(byOrbit[o.k] || []).length}</span></button>`).join('');
     const yrs = [...new Set(items.map(i => (i.date || '').slice(0, 4)).filter(Boolean))].sort().reverse();
     view.querySelector('.uv-year').innerHTML += yrs.map(y => `<option>${y}</option>`).join('');
@@ -49,7 +51,7 @@
       ${it.desc ? `<p class="uv-desc">${esc(it.desc)}</p>` : ''}
       <div class="uv-text">${it.text.split(/\n{2,}/).slice(0, full ? 999 : 14).map(p => `<p>${esc(p)}</p>`).join('')}</div>
       ${it.media && it.media.length ? `<h6 class="uv-h">Media</h6><div class="uv-media">${it.media.slice(0, 8).map(m => `<a href="${esc(m)}" target="_blank" rel="noopener noreferrer"><img src="${esc(m)}" alt="" loading="lazy" onerror="this.parentNode.remove()"></a>`).join('')}</div>` : ''}
-      ${it.links && it.links.length ? `<h6 class="uv-h">Documents & links</h6>${it.links.slice(0, 10).map(l => `<a class="uv-doc" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.label)}</a>`).join('')}` : ''}
+      ${it.links && it.links.length ? `<h6 class="uv-h">Documents & links</h6>${it.links.slice(0, 10).map(l => `<a class="uv-doc" href="${esc(l.url)}"${l.url.startsWith('#') ? '' : ' target="_blank" rel="noopener noreferrer"'}>${esc(l.label)}</a>`).join('')}` : ''}
       <div class="uv-src">Source: <a href="${esc(it.url)}" target="_blank" rel="noopener noreferrer">${esc(it.url.replace('https://', ''))}</a><br>Content © Canton Network / its publishers, shown as an excerpt with attribution. Read the full original at the link above.</div>`;
       side.querySelector('.uv-back').onclick = () => pick(null);
       side.querySelector('.uv-full').onclick = () => setFull(!full);
@@ -83,7 +85,7 @@
       ORBITS.forEach(o => { if (!on.has(o.k)) return; ctx.beginPath(); for (let a = 0; a <= 64; a++) { const p = proj(Math.cos(a / 64 * 6.283) * o.r, 0, Math.sin(a / 64 * 6.283) * o.r); a ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]); } ctx.strokeStyle = o.color + '33'; ctx.lineWidth = 1; ctx.stroke(); });
       const sun = proj(0, 0, 0), g = ctx.createRadialGradient(sun[0], sun[1], 0, sun[0], sun[1], 70 * zoom);
       g.addColorStop(0, '#e6ff6a'); g.addColorStop(.25, 'rgba(230,255,106,.5)'); g.addColorStop(1, 'rgba(230,255,106,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(sun[0], sun[1], 70 * zoom, 0, 7); ctx.fill();
-      ctx.fillStyle = '#0b0b0c'; ctx.font = '600 12px Inter,sans-serif'; ctx.textAlign = 'center'; ctx.fillText('CANTON', sun[0], sun[1] + 4); ctx.textAlign = 'left';
+      
       pts = items.map(it => { const a = it.a0 + t * it.speed, p = proj(Math.cos(a) * it.rr, it.y0, Math.sin(a) * it.rr); return { it, x: p[0], y: p[1], z: p[3], s: it.size * p[2] * Math.sqrt(zoom) }; }).sort((a, b) => b.z - a.z);
       pts.forEach(p => { const m = match(p.it), o = OB[p.it.orbit], act = p.it === sel || p.it === hov;
         ctx.globalAlpha = m ? 1 : 0.08; ctx.beginPath(); ctx.arc(p.x, p.y, act ? p.s + 3 : p.s, 0, 7); ctx.fillStyle = o.color; ctx.fill();
