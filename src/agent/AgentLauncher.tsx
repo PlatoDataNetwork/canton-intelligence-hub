@@ -4,11 +4,12 @@ import { Maximize2, Minimize2, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 import { AgentChat } from "./AgentChat";
+import "./agent.css";
 
 // The filings assistant's panel, opened from the header's "Agent" button (any [data-ow-agent] element). On /ask
 // the page is the chat, so the button focuses its question box instead. Not shown on the admin and unlock pages.
 
-const HIDDEN = /^\/app(\/|$)/;
+const HIDDEN = /^\/__none__$/;
 
 export function AgentLauncher() {
   const path = useRouterState({ select: (state) => state.location.pathname });

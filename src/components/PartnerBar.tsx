@@ -47,6 +47,9 @@ const CSS = `
 .partner-bar a:focus-visible{outline:2px solid #e6ff6a}
 .partner-bar img{display:block;height:25px;width:auto}
 .pb-spacer{flex:1}
+.pb-agent{display:inline-flex;align-items:center;gap:8px;height:34px;flex:none;padding:0 14px;border:1px solid #2e2e34;border-radius:999px;background:#111113;color:#f2f2f3;font:500 11px Helvetica,Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+.pb-agent:hover{border-color:#e6ff6a}
+.pb-agent i{width:7px;height:7px;border-radius:50%;background:oklch(0.78 0.2 150)}
 .pb-search{display:flex;align-items:center;gap:8px;flex:0 1 340px;min-width:0;height:34px;padding:0 12px;border:1px solid #2e2e34;border-radius:8px;background:#111113;color:#7d7d86}
 .pb-search:focus-within{border-color:#e6ff6a}
 .pb-search svg{width:14px;height:14px;flex:none}
@@ -199,6 +202,7 @@ export function PartnerBar() {
           </svg>
           <input name="q" type="search" placeholder="Search" aria-label="Search the dashboard" />
         </form>
+        <button type="button" className="pb-agent" data-ow-agent="" aria-haspopup="dialog" aria-expanded="false" title="Ask the Canton Agent">Agent <i aria-hidden="true" /></button>
         <div className="pb-group">
           <div className="pb-lang" ref={langRef}>
             <button
