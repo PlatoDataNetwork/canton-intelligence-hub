@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
 
 type Row = { symbol: string; units: number; value: number; unitsPerToken: number };
-type Result = { float: number; nav: number; gross: number; rows: Row[] };
+type Result = { float: number; nav: number; gross: number; rows: Row[]; gain: number; gainPercent: number | null };
 const context = {window:{} as { CipNav?: { FLOAT:number; model:(assets:unknown[],base:number,capital:number,liabilities:number)=>Result|null } }};
 runInNewContext(readFileSync('public/canton/cip-nav.js','utf8'),context);
 const nav=context.window.CipNav;
@@ -22,6 +22,11 @@ describe('CIP modeled token NAV',()=>{
   });
   it('deducts liabilities from the modeled basket value',()=>{
     expect(nav.model(assets,1000,1_000_000,100_000)?.nav).toBe(.009);
+  });
+  it('shows modeled token gains against the initial NAV',()=>{
+    const result=nav.model([{...assets[0],price:.2},assets[1]],1000,1_000_000,0);
+    expect(result?.gain).toBeCloseTo(.0025);
+    expect(result?.gainPercent).toBe(25);
   });
   it('does not publish a NAV when constituent pricing is missing',()=>{
     expect(nav.model([{...assets[0],price:null},assets[1]],1000,1_000_000,0)).toBeNull();

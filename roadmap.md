@@ -9,3 +9,5 @@
 - [x] CIP dashboard: chart beneath summary cards, SIP-style benchmark comparison, contribution bars and observed daily data
 - [x] CIP chart: constituent dropdown, category filter, distinct series colors, hover/pinned details and keyboard navigation
 - [x] CIP NAV: fixed 100,000,000 modeled token float, composition-based valuation and per-token holdings
+- [x] Published logo check: logo loads on both live domains; disappearance not reproduced
+- [x] CIP modeled token gains, token comparison entry and compact market-style chart layout

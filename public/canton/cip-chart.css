@@ -1,5 +1,6 @@
 :root {
   --cip-line: var(--blue);
+  --cip-token-line: oklch(0.82 0.14 55);
   --cip-asset-0: oklch(0.78 0.15 210);
   --cip-asset-1: oklch(0.78 0.17 65);
   --cip-asset-2: oklch(0.72 0.17 265);
@@ -58,3 +59,18 @@ html[data-theme="light"] { --cip-line: oklch(0.57 0.15 120); }
 .ix-filter { display:flex; gap:8px; align-items:center; font:11px var(--mono); color:var(--ink3); }
 .ix-filter select { background:var(--panel); color:var(--ink); border:1px solid var(--line2); border-radius:6px; padding:8px; }
 @media(max-width:650px) { .ix-plot { min-height:190px; } .ix-tooltip { top:0; right:0; font-size:10px; padding:8px; max-width:170px; } }
+#ixBody .ix-summary { gap:0; border-block:1px solid var(--line); padding:18px 0; }
+#ixBody .ix-stat { background:none; border:0; border-radius:0; padding:0 20px; border-right:1px solid var(--line); }
+#ixBody .ix-stat:first-child { padding-left:0; }
+#ixBody .ix-stat:last-child { border-right:0; }
+#ixBody .ix-stat b { font-size:22px; font-variant-numeric:tabular-nums; }
+#ixBody .ix-stat b small { font-size:10px; margin:8px 0 0; line-height:1.5; text-transform:none; font-weight:400; }
+#ixBody .ix-chart-title { font-size:18px; margin:6px 0; font-weight:600; }
+#ixBody .ix-chart { border-top:0; padding-top:8px; }
+#ixBody .ix-chart-tools { margin:10px 0; }
+#ixBody .ix-picker-menu .ix-filter { margin:12px 0; }
+#ixBody .ix-legend button { background:none; border:0; padding:4px 10px 4px 0; }
+#ixBody .ix-analytics { border-top:1px solid var(--line); margin-top:18px; }
+#ixBody .ix-notice { border-left:0; padding:8px 0; color:var(--ink3); font-size:11px; }
+#ixBody .ix-stat small { letter-spacing:0; }
+@media(max-width:650px) { #ixBody .ix-summary { grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px 0; } #ixBody .ix-stat { padding:0 10px; } #ixBody .ix-stat:nth-child(odd) { padding-left:0; } #ixBody .ix-stat b { font-size:19px; } #ixBody .ix-stat:last-child { grid-column:1/-1; border-right:0; } }

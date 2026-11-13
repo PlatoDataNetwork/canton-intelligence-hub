@@ -10,7 +10,9 @@
       return { id:c.id, symbol:c.symbol, target:c.target, price:c.price, units, value:units*c.price, unitsPerToken:units/FLOAT };
     });
     const gross = rows.reduce((sum,c)=>sum+c.value,0);
-    return { float:FLOAT, rows, gross, net:gross-liabilities, nav:(gross-liabilities)/FLOAT };
+    const initialNav = (initialCapital-liabilities)/FLOAT;
+    const nav = (gross-liabilities)/FLOAT;
+    return { float:FLOAT, rows, gross, net:gross-liabilities, nav, initialNav, gain:nav-initialNav, gainPercent:initialNav>0?(nav/initialNav-1)*100:null };
   }
   window.CipNav = { FLOAT, model };
 })();
