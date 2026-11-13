@@ -49,6 +49,12 @@ async function handle(request: Request): Promise<Response> {
         if (!parsed.success) return Response.json({ error: "A valid HTTPS article URL is required." }, { status: 400 });
 
         const url = parsed.data.url;
+        // Only scrape stories that are already in the Canton feed; arbitrary URLs are refused.
+        const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+        const { data: known } = await supabaseAdmin.from("feed_items").select("id").eq("url", url).limit(1);
+        if (!known || known.length === 0) {
+          return Response.json({ error: "Only stories listed in the Canton feed can be retrieved." }, { status: 404 });
+        }
         const { getCachedArticle, rewriteAndStore } = await import("@/research/rewrite.server");
         try {
           const cached = await getCachedArticle(url);
