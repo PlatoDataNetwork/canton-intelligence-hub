@@ -6,7 +6,7 @@ type Nav = { push: (href: string) => void; replace: (href: string) => void };
 type CIHT = { host: boolean; hash: string; replace: (v: string) => void; quiet: (v: string) => void; listen: (f: () => void) => void; abs: (u: string) => string; scroller: HTMLElement | null };
 declare global { interface Window { CIH?: CIHT } }
 
-const SCRIPTS = ["research.config.js?v=2", "research.js?v=5", "embeddable.js?v=1", "company.js?v=107", "feed.js?v=28", "whitepaper.js?v=7", "deck.js?v=2", "universe.js?v=orb2", "explorer.js?v=6", "cip-chart.js?v=2", "cip-nav.js?v=2", "canton-index.js?v=8", "calendar.js?v=4", "app.js?v=54"];
+const SCRIPTS = ["research.config.js?v=2", "research.js?v=5", "embeddable.js?v=1", "company.js?v=107", "feed.js?v=28", "whitepaper.js?v=7", "deck.js?v=2", "universe.js?v=orb2", "explorer.js?v=6", "cip-chart.js?v=2", "cip-nav.js?v=2", "canton-index.js?v=8", "calendar.js?v=4", "app.js?v=55"];
 const STYLES = ["host.css?v=1", "cip-chart.css?v=2", "calendar.css?v=3"];
 
 let current = "";
