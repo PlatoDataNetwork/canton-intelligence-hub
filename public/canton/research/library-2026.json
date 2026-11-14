@@ -1,0 +1,202 @@
+[
+  {
+    "id": "dtcc-tokenization-institutional-adoption",
+    "title": "DTCC Tokenization on Canton: What Institutional Adoption Actually Means",
+    "desc": "DTCC’s Canton launch marks service availability, not proven adoption at scale. Understand what access agreements, eligible assets, and operational evidence actually establish for institutional readers.",
+    "kind": "Research article",
+    "date": "November 14, 2026",
+    "author": "Infiniti Research",
+    "file": "research/dtcc-tokenization-institutional-adoption.article.html",
+    "wordCount": 1000
+  },
+  {
+    "id": "broadridge-dlr-repo-market",
+    "title": "Broadridge DLR: Repo Infrastructure and the Meaning of Market Scale",
+    "desc": "Canton’s reported Broadridge repo settlement volume signals substantial activity, but institutional analysis must distinguish throughput from asset backing, deployment scope, operational resilience and measurable benefits.",
+    "kind": "Research article",
+    "date": "November 14, 2026",
+    "author": "Infiniti Research",
+    "file": "research/broadridge-dlr-repo-market.article.html",
+    "wordCount": 1000
+  },
+  {
+    "id": "canton-institutional-adoption-scorecard",
+    "title": "Measuring Institutional Adoption Across Canton",
+    "desc": "Measuring Institutional Adoption Across Canton separates reported ecosystem breadth from operational evidence, explaining how connections, pilots, production trades, and recurring activity support different research conclusions.",
+    "kind": "Research article",
+    "date": "November 14, 2026",
+    "author": "Infiniti Research",
+    "file": "research/canton-institutional-adoption-scorecard.article.html",
+    "wordCount": 1000
+  },
+  {
+    "id": "canton-tokenized-treasury-collateral",
+    "title": "Tokenized Treasuries on Canton: From Custody to Usable Collateral",
+    "desc": "An institutional framework for assessing tokenized Treasuries on Canton, separating retained custody entitlements, token movement, collateral eligibility, actual financing use, and verified settlement operating hours.",
+    "kind": "Research article",
+    "date": "November 14, 2026",
+    "author": "Infiniti Research",
+    "file": "research/canton-tokenized-treasury-collateral.article.html",
+    "wordCount": 1000
+  },
+  {
+    "id": "canton-securities-lending",
+    "title": "Securities Lending on Canton: Intraday Loans and Lifecycle Control",
+    "desc": "Explore intraday securities lending on Canton, distinguishing demonstrated transfers from proposed lifecycle controls, collateral safeguards, and the evidence institutions need before committing assets to deployment.",
+    "kind": "Research article",
+    "date": "November 14, 2026",
+    "author": "Infiniti Research",
+    "file": "research/canton-securities-lending.article.html",
+    "wordCount": 1000
+  },
+  {
+    "id": "canton-stablecoins-cash-leg",
+    "title": "Canton’s Cash Leg: USDCx and Institutional Settlement",
+    "desc": "USDCx brings dollar settlement possibilities to Canton. Institutional analysis must distinguish USDC backing, transfer support, conversion access, and verified evidence of actual production settlement use.",
+    "kind": "Research article",
+    "date": "November 14, 2026",
+    "author": "Infiniti Research",
+    "file": "research/canton-stablecoins-cash-leg.article.html",
+    "wordCount": 1000
+  },
+  {
+    "id": "canton-tokenized-deposits",
+    "title": "Tokenized Deposits on Canton: Commercial-Bank Money and Access",
+    "desc": "Tokenized Deposits on Canton: Commercial-Bank Money and Access. Reported execution, technical launches, and planned availability demand distinct assessments of institutional access and operational settlement readiness.",
+    "kind": "Research article",
+    "date": "November 14, 2026",
+    "author": "Infiniti Research",
+    "file": "research/canton-tokenized-deposits.article.html",
+    "wordCount": 1000
+  },
+  {
+    "id": "canton-cross-border-collateral",
+    "title": "Cross-Border Collateral on Canton: Bonds, Currencies and Financing",
+    "desc": "Cross-Border Collateral on Canton: Bonds, Currencies and Financing examines demonstrated workflows, currency haircuts, custody risks and institutional requirements without overstating product availability or production readiness.",
+    "kind": "Research article",
+    "date": "November 14, 2026",
+    "author": "Infiniti Research",
+    "file": "research/canton-cross-border-collateral.article.html",
+    "wordCount": 1000
+  },
+  {
+    "id": "canton-asset-manager-tokenization",
+    "title": "Asset Managers on Canton: Fund Issuance, Distribution and Transfer Agency",
+    "desc": "How Canton could reshape fund issuance, distribution and transfer agency, with Benji evidence, ownership safeguards and clear distinctions between platform integration and deployed fund products.",
+    "kind": "Research article",
+    "date": "November 14, 2026",
+    "author": "Infiniti Research",
+    "file": "research/canton-asset-manager-tokenization.article.html",
+    "wordCount": 1000
+  },
+  {
+    "id": "canton-dvp-settlement-design",
+    "title": "Designing DvP on Canton: Atomicity, Timing and Liquidity",
+    "desc": "Designing delivery versus payment on Canton requires separating atomicity from speed, mapping synchronizer dependencies, and balancing settlement timing against funding needs and potential netting benefits.",
+    "kind": "Research article",
+    "date": "November 14, 2026",
+    "author": "Infiniti Research",
+    "file": "research/canton-dvp-settlement-design.article.html",
+    "wordCount": 1000
+  },
+  {
+    "id": "canton-daml-contract-engineering",
+    "title": "Daml Contract Engineering: Authority, Lifecycle and Financial Workflows",
+    "desc": "An institutional guide to Daml authority, contract lifecycles and hypothetical financial workflows, distinguishing visibility from control and archival from data erasure without implying production deployment.",
+    "kind": "Research article",
+    "date": "November 14, 2026",
+    "author": "Infiniti Research",
+    "file": "research/canton-daml-contract-engineering.article.html",
+    "wordCount": 1000
+  },
+  {
+    "id": "canton-global-synchronizer",
+    "title": "The Global Synchronizer: Shared Coordination Without Shared Trade Data",
+    "desc": "An institutional analysis of how Canton’s Global Synchronizer separates private execution from shared coordination, while preserving scrutiny of metadata, governance, resilience, and deployment status claims.",
+    "kind": "Research article",
+    "date": "November 14, 2026",
+    "author": "Infiniti Research",
+    "file": "research/canton-global-synchronizer.article.html",
+    "wordCount": 1000
+  },
+  {
+    "id": "canton-token-standard-interoperability",
+    "title": "Canton Token Standards: Interfaces, Versions and Practical Interoperability",
+    "desc": "A practical examination of Canton token holdings, transfer instruction versions, context retrieval, and the checks needed to assess interoperability without overstating settlement guarantees or deployment.",
+    "kind": "Research article",
+    "date": "November 14, 2026",
+    "author": "Infiniti Research",
+    "file": "research/canton-token-standard-interoperability.article.html",
+    "wordCount": 1000
+  },
+  {
+    "id": "canton-node-custody-key-management",
+    "title": "Participant Custody on Canton: Keys, Hosting and Recoverable Control",
+    "desc": "An institutional guide to Canton custody, separating key authority, hosting, encryption and authentication while examining versioned repair guidance, product recovery boundaries and evidence of control.",
+    "kind": "Research article",
+    "date": "November 14, 2026",
+    "author": "Infiniti Research",
+    "file": "research/canton-node-custody-key-management.article.html",
+    "wordCount": 1000
+  },
+  {
+    "id": "canton-smart-contract-upgrades",
+    "title": "Upgrading Canton Applications Without Stranding Existing Agreements",
+    "desc": "Canton upgrades require separate judgments about compatibility, readiness, activation, and recovery, with existing agreements and unfinished workflows remaining central to institutional release decisions and controls.",
+    "kind": "Research article",
+    "date": "November 14, 2026",
+    "author": "Infiniti Research",
+    "file": "research/canton-smart-contract-upgrades.article.html",
+    "wordCount": 1000
+  },
+  {
+    "id": "canton-compliance-selective-disclosure",
+    "title": "Selective Disclosure on Canton: Regulatory Access and Evidence Governance",
+    "desc": "Selective Disclosure on Canton: Regulatory Access and Evidence Governance examines privacy, supervisory authority, reporting completeness, and retention boundaries without equating technical access with legal compliance.",
+    "kind": "Research article",
+    "date": "November 14, 2026",
+    "author": "Infiniti Research",
+    "file": "research/canton-compliance-selective-disclosure.article.html",
+    "wordCount": 1000
+  },
+  {
+    "id": "canton-oracles-market-data",
+    "title": "Oracles on Canton: External Prices, NAV and Integration Evidence",
+    "desc": "An evidence based assessment of Canton's oracle integrations, distinguishing external prices, fund NAV, reserve evidence and connectivity from unverified claims of widespread institutional production adoption.",
+    "kind": "Research article",
+    "date": "November 14, 2026",
+    "author": "Infiniti Research",
+    "file": "research/canton-oracles-market-data.article.html",
+    "wordCount": 1000
+  },
+  {
+    "id": "canton-institutional-defi",
+    "title": "Institutional DeFi on Canton: Controlled Composability and Connected Risk",
+    "desc": "Canton connects institutional workflows without removing permissions. Explore how collateral mobility changes lifecycle, credit, cash, and upgrade dependencies, and why completed transactions require careful institutional interpretation.",
+    "kind": "Research article",
+    "date": "November 14, 2026",
+    "author": "Infiniti Research",
+    "file": "research/canton-institutional-defi.article.html",
+    "wordCount": 1000
+  },
+  {
+    "id": "canton-operational-resilience",
+    "title": "Operational Resilience on Canton: Recovery for Always-On Finance",
+    "desc": "Canton recovery guidance highlights backup dependencies, conditional validator recovery, and repair risks, showing institutions why continuous finance requires disciplined preparation rather than assumptions about uptime.",
+    "kind": "Research article",
+    "date": "November 14, 2026",
+    "author": "Infiniti Research",
+    "file": "research/canton-operational-resilience.article.html",
+    "wordCount": 1000
+  },
+  {
+    "id": "canton-collateral-risk-management",
+    "title": "Collateral Risk on Canton: Haircuts, Margin and Default Enforcement",
+    "desc": "An institutional analysis of Canton collateral risk, separating reported milestones from hypothetical haircut design, margin controls, currency exposure, concentration limits and legal default enforcement requirements.",
+    "kind": "Research article",
+    "date": "November 14, 2026",
+    "author": "Infiniti Research",
+    "file": "research/canton-collateral-risk-management.article.html",
+    "wordCount": 1000
+  }
+]

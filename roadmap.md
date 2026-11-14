@@ -13,4 +13,4 @@
 - [x] CIP modeled token gains, token comparison entry and compact market-style chart layout
 - [x] Home hero headline: Canton Open Intelligence / Network Index Protocol
 - [x] Canton Calendar: official live sources, month/agenda views, filters, event details and calendar export
-- [ ] Add 20 source-backed, 1,000-word Canton research articles in the existing format to both research lists; verify readers and search.
+- [x] Add 20 source-backed, 1,000-word Canton research articles in the existing format to both research lists; verify readers and search.
