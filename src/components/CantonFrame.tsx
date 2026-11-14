@@ -12,7 +12,7 @@ export function CantonFrame({ initialPath, base = "" }: { initialPath: string; b
     const seg = path.split("/")[0] ?? "";
     const alias = LEGACY_PATHS["/" + seg];
     const canon = alias ? alias.replace(/^\//, "") + path.slice(seg.length) : path;
-    return `/canton/index.html?v=75#/${canon}${qs ? "?" + qs : ""}`;
+    return `/canton/index.html?v=76#/${canon}${qs ? "?" + qs : ""}`;
   });
   useEffect(() => {
     const onMessage = (e: MessageEvent) => {

@@ -1,0 +1,17 @@
+import { createClient } from '@supabase/supabase-js';
+import { deduplicateEvents, type CalendarEvent } from './calendar-data';
+
+export async function readCalendarSnapshot() {
+  const key = process.env['SUPABASE_PUBLISHABLE_KEY'];
+  const url = process.env['SUPABASE_URL'];
+  if (!key || !url) throw new Error('Calendar unavailable');
+  const db = createClient(url, key, { auth: { persistSession: false }, global: { fetch: (input, init) => {
+    const headers = new Headers(init?.headers);
+    if (key.startsWith('sb_') && headers.get('Authorization') === `Bearer ${key}`) headers.delete('Authorization');
+    headers.set('apikey', key); return fetch(input, { ...init, headers });
+  } } });
+  const { data, error } = await db.from('calendar_source_snapshots').select('*');
+  if (error || !data?.length) throw new Error('Official schedules have not been loaded yet');
+  const sources = data.map(row => ({ name: row.source, url: row.url, ok: row.ok, checkedAt: row.checked_at, lastSuccessAt: row.last_success_at, count: Array.isArray(row.events) ? row.events.length : 0 }));
+  return { checkedAt: sources.map(s => s.checkedAt).sort().at(-1), sources, events: deduplicateEvents(data.flatMap(row => row.events as unknown as CalendarEvent[])) };
+}

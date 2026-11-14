@@ -28,6 +28,7 @@ import { Route as ApiPublicAgentProxyRouteImport } from './routes/api/public/age
 import { Route as ApiPublicAnalystChatRouteImport } from './routes/api/public/analyst-chat'
 import { Route as ApiPublicCalendarEventsRouteImport } from './routes/api/public/calendar-events'
 import { Route as ApiPublicCalendarSyncRouteImport } from './routes/api/public/calendar-sync'
+import { Route as ApiPublicCalendarDoticsRouteImport } from './routes/api/public/calendar[.]ics'
 import { Route as ApiPublicCantonArticleRouteImport } from './routes/api/public/canton-article'
 import { Route as ApiPublicCantonFeedRouteImport } from './routes/api/public/canton-feed'
 import { Route as ApiPublicCantonIndexRouteImport } from './routes/api/public/canton-index'
@@ -138,6 +139,11 @@ const ApiPublicCalendarSyncRoute = ApiPublicCalendarSyncRouteImport.update({
   path: '/api/public/calendar-sync',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicCalendarDoticsRoute = ApiPublicCalendarDoticsRouteImport.update({
+  id: '/api/public/calendar.ics',
+  path: '/api/public/calendar.ics',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicCantonArticleRoute = ApiPublicCantonArticleRouteImport.update({
   id: '/api/public/canton-article',
   path: '/api/public/canton-article',
@@ -225,6 +231,7 @@ export interface FileRoutesByFullPath {
   '/api/public/analyst-chat': typeof ApiPublicAnalystChatRoute
   '/api/public/calendar-events': typeof ApiPublicCalendarEventsRoute
   '/api/public/calendar-sync': typeof ApiPublicCalendarSyncRoute
+  '/api/public/calendar.ics': typeof ApiPublicCalendarDoticsRoute
   '/api/public/canton-article': typeof ApiPublicCantonArticleRoute
   '/api/public/canton-feed': typeof ApiPublicCantonFeedRoute
   '/api/public/canton-index': typeof ApiPublicCantonIndexRoute
@@ -259,6 +266,7 @@ export interface FileRoutesByTo {
   '/api/public/analyst-chat': typeof ApiPublicAnalystChatRoute
   '/api/public/calendar-events': typeof ApiPublicCalendarEventsRoute
   '/api/public/calendar-sync': typeof ApiPublicCalendarSyncRoute
+  '/api/public/calendar.ics': typeof ApiPublicCalendarDoticsRoute
   '/api/public/canton-article': typeof ApiPublicCantonArticleRoute
   '/api/public/canton-feed': typeof ApiPublicCantonFeedRoute
   '/api/public/canton-index': typeof ApiPublicCantonIndexRoute
@@ -294,6 +302,7 @@ export interface FileRoutesById {
   '/api/public/analyst-chat': typeof ApiPublicAnalystChatRoute
   '/api/public/calendar-events': typeof ApiPublicCalendarEventsRoute
   '/api/public/calendar-sync': typeof ApiPublicCalendarSyncRoute
+  '/api/public/calendar.ics': typeof ApiPublicCalendarDoticsRoute
   '/api/public/canton-article': typeof ApiPublicCantonArticleRoute
   '/api/public/canton-feed': typeof ApiPublicCantonFeedRoute
   '/api/public/canton-index': typeof ApiPublicCantonIndexRoute
@@ -330,6 +339,7 @@ export interface FileRouteTypes {
     | '/api/public/analyst-chat'
     | '/api/public/calendar-events'
     | '/api/public/calendar-sync'
+    | '/api/public/calendar.ics'
     | '/api/public/canton-article'
     | '/api/public/canton-feed'
     | '/api/public/canton-index'
@@ -364,6 +374,7 @@ export interface FileRouteTypes {
     | '/api/public/analyst-chat'
     | '/api/public/calendar-events'
     | '/api/public/calendar-sync'
+    | '/api/public/calendar.ics'
     | '/api/public/canton-article'
     | '/api/public/canton-feed'
     | '/api/public/canton-index'
@@ -398,6 +409,7 @@ export interface FileRouteTypes {
     | '/api/public/analyst-chat'
     | '/api/public/calendar-events'
     | '/api/public/calendar-sync'
+    | '/api/public/calendar.ics'
     | '/api/public/canton-article'
     | '/api/public/canton-feed'
     | '/api/public/canton-index'
@@ -433,6 +445,7 @@ export interface RootRouteChildren {
   ApiPublicAnalystChatRoute: typeof ApiPublicAnalystChatRoute
   ApiPublicCalendarEventsRoute: typeof ApiPublicCalendarEventsRoute
   ApiPublicCalendarSyncRoute: typeof ApiPublicCalendarSyncRoute
+  ApiPublicCalendarDoticsRoute: typeof ApiPublicCalendarDoticsRoute
   ApiPublicCantonArticleRoute: typeof ApiPublicCantonArticleRoute
   ApiPublicCantonFeedRoute: typeof ApiPublicCantonFeedRoute
   ApiPublicCantonIndexRoute: typeof ApiPublicCantonIndexRoute
@@ -583,6 +596,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicCalendarSyncRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/calendar.ics': {
+      id: '/api/public/calendar.ics'
+      path: '/api/public/calendar.ics'
+      fullPath: '/api/public/calendar.ics'
+      preLoaderRoute: typeof ApiPublicCalendarDoticsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/canton-article': {
       id: '/api/public/canton-article'
       path: '/api/public/canton-article'
@@ -698,6 +718,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicAnalystChatRoute: ApiPublicAnalystChatRoute,
   ApiPublicCalendarEventsRoute: ApiPublicCalendarEventsRoute,
   ApiPublicCalendarSyncRoute: ApiPublicCalendarSyncRoute,
+  ApiPublicCalendarDoticsRoute: ApiPublicCalendarDoticsRoute,
   ApiPublicCantonArticleRoute: ApiPublicCantonArticleRoute,
   ApiPublicCantonFeedRoute: ApiPublicCantonFeedRoute,
   ApiPublicCantonIndexRoute: ApiPublicCantonIndexRoute,

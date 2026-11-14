@@ -18,3 +18,4 @@
 - [x] Verify Calendar desktop/mobile views, filters, details and downloads; fix stale selection and crowded-day expansion.
 - [x] Test duplicate events, cancellations, reschedules and source outages while preserving last successful listings.
 - [x] Implement protected server-side five-minute refresh; create schedule, store official snapshots and verify callback/readback in preview. Publish/redeploy activates the new callback on the live hosts.
+- [x] Add Google Calendar, Apple Calendar and Outlook subscription options backed by a same-origin ICS feed; verify feed, stable identities, cancellations and mobile controls. Provider-account subscription completion remains external.
