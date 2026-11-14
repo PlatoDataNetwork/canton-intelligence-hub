@@ -1,0 +1,37 @@
+import { useEffect, useRef } from "react";
+import { useRouter } from "@tanstack/react-router";
+import { esc, hashToApp, loadLegacy } from "./LegacyMount";
+
+type Reg = { projects: { id: string; name: string }[]; news: unknown[] };
+declare global { interface Window { CantonFeed?: { render: (c: Record<string, unknown>) => void; destroy: () => void } } }
+
+let reg: Promise<Reg> | null = null;
+const loadReg = () => (reg ??= fetch("/canton/data/registry.json").then((r) => { if (!r.ok) { reg = null; throw new Error("registry"); } return r.json(); }));
+
+/** Mounts the static Signal Feed natively; story slugs map to /app/feed/<slug>. */
+export function FeedMount({ slug }: { slug?: string }) {
+  const ref = useRef<HTMLElement>(null);
+  const router = useRouter();
+  useEffect(() => {
+    let live = true;
+    const el = ref.current!;
+    const onClick = (e: MouseEvent) => {
+      const a = (e.target as HTMLElement).closest("a");
+      const h = a?.getAttribute("href");
+      if (h && h.startsWith("#/")) { e.preventDefault(); router.history.push(hashToApp(h)); }
+    };
+    el.addEventListener("click", onClick);
+    Promise.all([loadReg(), loadLegacy("/canton/feed.js?v=27", "/canton/feed.css?v=1")]).then(([R]) => {
+      if (!live || !window.CantonFeed) return;
+      const P = Object.fromEntries(R.projects.map((p) => [p.id, p]));
+      window.CantonFeed.render({
+        view: el, R, P, esc, slug: slug ?? "",
+        route: (path: string) => { const next = "/app/" + path.replace(/\/$/, ""); if (window.location.pathname !== next) window.history.replaceState(window.history.state, "", next); },
+        go: (h: string) => router.history.push(hashToApp(h)),
+      });
+    }).catch(() => { el.innerHTML = '<h1>Canton Signal Feed</h1><p class="lede">The feed could not load. Refresh to try again.</p>'; });
+    return () => { live = false; el.removeEventListener("click", onClick); window.CantonFeed?.destroy(); };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  return <main ref={ref}><p className="src">Loading feed…</p></main>;
+}

@@ -249,10 +249,11 @@
     </button>`;
   }
   function slugOf(item) { return String(item?.title || '').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 90).replace(/-+$/, '') || 'story'; }
-  function slugFromHash() { const m = location.hash.match(/^#\/?feed\/([^/?]+)/); return m ? decodeURIComponent(m[1]) : ''; }
+  function slugFromHash() { if (C && C.slug !== undefined) return C.slug || ''; const m = location.hash.match(/^#\/?feed\/([^/?]+)/); return m ? decodeURIComponent(m[1]) : ''; }
   let wantSlug = '';
   function syncSlug(item) {
     const path = item ? `feed/${slugOf(item)}/` : 'feed';
+    if (C && C.route) { C.route(path); return; }
     if (location.hash.replace(/^#\/?/, '') === path) return;
     history.replaceState(history.state, '', '#/' + path);
     try { if (parent !== window) parent.postMessage({ type: 'ci:route', path }, location.origin); } catch (e) {}
@@ -335,7 +336,7 @@
       if (e.target.closest('#feedRefresh')) { refresh(); return; }
       if (e.target.closest('[data-article-retry]')) { loadArticle(state.items.find(i => i.id === state.selected), true); return; }
       const analyse = e.target.closest('[data-feed-analyse]');
-      if (analyse) location.hash = `#/project/${encodeURIComponent(analyse.dataset.feedAnalyse)}?tab=analyst&new=1`;
+      if (analyse) { const h = `#/project/${encodeURIComponent(analyse.dataset.feedAnalyse)}?tab=analyst&new=1`; if (C.go) C.go(h); else location.hash = h; }
     });
   }
   function render(context) {

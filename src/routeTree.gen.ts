@@ -42,6 +42,8 @@ import { Route as ApiPublicResearchRouteImport } from './routes/api/public/resea
 import { Route as ApiPublicResearchSearchRouteImport } from './routes/api/public/research-search'
 import { Route as ApiPublicResearchSuggestRouteImport } from './routes/api/public/research-suggest'
 import { Route as ApiPublicWhitepaperPdfRouteImport } from './routes/api/public/whitepaper-pdf'
+import { Route as AppFeedIndexRouteImport } from './routes/app.feed.index'
+import { Route as AppFeedSlugRouteImport } from './routes/app.feed.$slug'
 import { Route as AppResearchIndexRouteImport } from './routes/app.research.index'
 import { Route as AppSpotlightIndexRouteImport } from './routes/app.spotlight.index'
 import { Route as AppWhitepapersIndexRouteImport } from './routes/app.whitepapers.index'
@@ -214,6 +216,16 @@ const ApiPublicWhitepaperPdfRoute = ApiPublicWhitepaperPdfRouteImport.update({
   path: '/api/public/whitepaper-pdf',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AppFeedIndexRoute = AppFeedIndexRouteImport.update({
+  id: '/feed/',
+  path: '/feed/',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppFeedSlugRoute = AppFeedSlugRouteImport.update({
+  id: '/feed/$slug',
+  path: '/feed/$slug',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppResearchIndexRoute = AppResearchIndexRouteImport.update({
   id: '/research/',
   path: '/research/',
@@ -269,6 +281,8 @@ export interface FileRoutesByFullPath {
   '/api/public/research-search': typeof ApiPublicResearchSearchRoute
   '/api/public/research-suggest': typeof ApiPublicResearchSuggestRoute
   '/api/public/whitepaper-pdf': typeof ApiPublicWhitepaperPdfRoute
+  '/app/feed/$slug': typeof AppFeedSlugRoute
+  '/app/feed/': typeof AppFeedIndexRoute
   '/app/research/': typeof AppResearchIndexRoute
   '/app/spotlight/': typeof AppSpotlightIndexRoute
   '/app/whitepapers/': typeof AppWhitepapersIndexRoute
@@ -307,6 +321,8 @@ export interface FileRoutesByTo {
   '/api/public/research-search': typeof ApiPublicResearchSearchRoute
   '/api/public/research-suggest': typeof ApiPublicResearchSuggestRoute
   '/api/public/whitepaper-pdf': typeof ApiPublicWhitepaperPdfRoute
+  '/app/feed/$slug': typeof AppFeedSlugRoute
+  '/app/feed': typeof AppFeedIndexRoute
   '/app/research': typeof AppResearchIndexRoute
   '/app/spotlight': typeof AppSpotlightIndexRoute
   '/app/whitepapers': typeof AppWhitepapersIndexRoute
@@ -347,6 +363,8 @@ export interface FileRoutesById {
   '/api/public/research-search': typeof ApiPublicResearchSearchRoute
   '/api/public/research-suggest': typeof ApiPublicResearchSuggestRoute
   '/api/public/whitepaper-pdf': typeof ApiPublicWhitepaperPdfRoute
+  '/app/feed/$slug': typeof AppFeedSlugRoute
+  '/app/feed/': typeof AppFeedIndexRoute
   '/app/research/': typeof AppResearchIndexRoute
   '/app/spotlight/': typeof AppSpotlightIndexRoute
   '/app/whitepapers/': typeof AppWhitepapersIndexRoute
@@ -388,6 +406,8 @@ export interface FileRouteTypes {
     | '/api/public/research-search'
     | '/api/public/research-suggest'
     | '/api/public/whitepaper-pdf'
+    | '/app/feed/$slug'
+    | '/app/feed/'
     | '/app/research/'
     | '/app/spotlight/'
     | '/app/whitepapers/'
@@ -426,6 +446,8 @@ export interface FileRouteTypes {
     | '/api/public/research-search'
     | '/api/public/research-suggest'
     | '/api/public/whitepaper-pdf'
+    | '/app/feed/$slug'
+    | '/app/feed'
     | '/app/research'
     | '/app/spotlight'
     | '/app/whitepapers'
@@ -465,6 +487,8 @@ export interface FileRouteTypes {
     | '/api/public/research-search'
     | '/api/public/research-suggest'
     | '/api/public/whitepaper-pdf'
+    | '/app/feed/$slug'
+    | '/app/feed/'
     | '/app/research/'
     | '/app/spotlight/'
     | '/app/whitepapers/'
@@ -738,6 +762,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicWhitepaperPdfRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/app/feed/': {
+      id: '/app/feed/'
+      path: '/feed'
+      fullPath: '/app/feed/'
+      preLoaderRoute: typeof AppFeedIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/feed/$slug': {
+      id: '/app/feed/$slug'
+      path: '/feed/$slug'
+      fullPath: '/app/feed/$slug'
+      preLoaderRoute: typeof AppFeedSlugRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/app/research/': {
       id: '/app/research/'
       path: '/research'
@@ -773,6 +811,8 @@ interface AppRouteChildren {
   AppSplatRoute: typeof AppSplatRoute
   AppCalendarRoute: typeof AppCalendarRoute
   AppIndexRoute: typeof AppIndexRoute
+  AppFeedSlugRoute: typeof AppFeedSlugRoute
+  AppFeedIndexRoute: typeof AppFeedIndexRoute
   AppResearchIndexRoute: typeof AppResearchIndexRoute
   AppSpotlightIndexRoute: typeof AppSpotlightIndexRoute
   AppWhitepapersIndexRoute: typeof AppWhitepapersIndexRoute
@@ -782,6 +822,8 @@ const AppRouteChildren: AppRouteChildren = {
   AppSplatRoute: AppSplatRoute,
   AppCalendarRoute: AppCalendarRoute,
   AppIndexRoute: AppIndexRoute,
+  AppFeedSlugRoute: AppFeedSlugRoute,
+  AppFeedIndexRoute: AppFeedIndexRoute,
   AppResearchIndexRoute: AppResearchIndexRoute,
   AppSpotlightIndexRoute: AppSpotlightIndexRoute,
   AppWhitepapersIndexRoute: AppWhitepapersIndexRoute,
