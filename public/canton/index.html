@@ -27,14 +27,22 @@ html,body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,sys
 a{color:var(--blue2);text-decoration:none} a:hover{text-decoration:underline}
 button{font:inherit;color:inherit}
 .shell{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:100vh}
-nav.side{border-right:1px solid var(--line);padding:22px 14px;position:sticky;top:0;height:100vh;overflow:auto}
+nav.side{border-right:1px solid var(--line);padding:22px 14px 14px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;overflow:hidden}
+.nav-scroll{flex:1;min-height:0;overflow-y:auto}
+.nav-sep{border:0;border-top:1px solid var(--line);margin:13px 4px}
+.nav-account{display:flex;align-items:center;gap:11px;padding:13px 10px 2px;border-top:1px solid var(--line);margin-top:12px}
+.nav-avatar{width:36px;height:36px;flex:none;border-radius:50%;background:#3a3d1c;color:var(--blue);display:grid;place-items:center;font-weight:700;font-size:15px}
+.nav-account-meta{min-width:0}
+.nav-account-meta b{display:block;font-size:13.5px;color:var(--ink);font-weight:600}
+.nav-account-meta span{display:block;font-size:11.5px;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .brand{font-size:11px;letter-spacing:.12em;color:var(--ink2);text-transform:uppercase;padding:0 10px}
 .brand b{display:block;font-size:17px;letter-spacing:0;text-transform:none;color:var(--ink);font-weight:600;margin-top:4px}
-nav.side h6{margin:22px 10px 6px;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);font-weight:500}
-nav.side a{display:flex;justify-content:space-between;gap:8px;padding:7px 10px;border-radius:7px;color:var(--ink2);font-size:13.5px}
+nav.side a{display:flex;align-items:center;gap:11px;padding:8px 10px;border-radius:7px;color:var(--ink2);font-size:13.5px}
 nav.side a:hover{background:var(--panel2);text-decoration:none;color:var(--ink)}
 nav.side a.on{background:var(--panel2);color:var(--ink)}
-nav.side a span{color:var(--ink3);font:12px var(--mono)}
+nav.side a svg{width:17px;height:17px;flex:none;color:var(--ink3)}
+nav.side a:hover svg{color:var(--ink2)}
+nav.side a.on svg{color:var(--blue)}
 .stamp{margin:22px 10px 0;font-size:11.5px;color:var(--ink3);line-height:1.6}
 main{padding:28px 24px 80px;width:100%;min-width:0}
 .eyebrow{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2)}
@@ -507,7 +515,7 @@ html[data-theme=light] .pc-analyse:hover{background:#e6ff6a;box-shadow:0 3px 18p
 @media print{.topbar,.wp-actions,.wp-toc,.wp-reading-label,.wp-footer .action-btn{display:none!important}.wp-page,.wp-layout,.wp-document,.wp-article{display:block;max-width:none;margin:0}.wp-cover{min-height:90vh;border:0;background:#fff;color:#141416}.wp-cover h1,.wp-brand,.wp-article h2.wp-section-heading,.wp-article strong,.wp-footer-brand{color:#141416}.wp-brand{margin-bottom:180px}.wp-layout{margin-top:30px}.wp-article{color:#333;font-size:11pt}.wp-article p{orphans:3;widows:3}.wp-article h2.wp-section-heading{break-after:avoid;margin-top:34px;font-size:18pt}.wp-table-scroll{break-inside:avoid;overflow:visible}.wp-table-scroll table{min-width:0}.wp-source-list{font-size:9pt}.wp-footer{break-inside:avoid;background:#fff}.wp-footer p{color:#555}}
 @media (max-width:900px){
 .shell,.shell.collapsed{grid-template-columns:1fr}
-nav.side,.shell.collapsed nav.side{position:fixed;z-index:60;top:0;left:0;bottom:0;width:min(84vw,300px);height:100%;padding:18px 14px calc(24px + env(safe-area-inset-bottom));border-right:1px solid var(--line);border-bottom:0;background:var(--bg);overflow-y:auto;overscroll-behavior:contain;transform:translateX(-102%);transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s;visibility:hidden}
+nav.side,.shell.collapsed nav.side{position:fixed;z-index:60;top:0;left:0;bottom:0;width:min(84vw,300px);height:100%;padding:18px 14px calc(24px + env(safe-area-inset-bottom));border-right:1px solid var(--line);border-bottom:0;background:var(--bg);overflow:hidden;overscroll-behavior:contain;transform:translateX(-102%);transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s;visibility:hidden}
 .shell.m-open nav.side{transform:none;visibility:visible;box-shadow:12px 0 40px rgba(0,0,0,.4)}
 .shell.m-open::after{content:"";position:fixed;inset:0;z-index:55;background:rgba(0,0,0,.55);backdrop-filter:blur(2px)}
 nav.side a{padding-top:11px!important;padding-bottom:11px!important}
@@ -626,6 +634,6 @@ window.gtranslateSettings={default_language:"en",languages:["en","fr","de","es",
 <script src="canton-index.js?v=7"></script>
 <link rel="stylesheet" href="calendar.css?v=3">
 <script src="calendar.js?v=4"></script>
-<script src="app.js?v=48"></script>
+<script src="app.js?v=49"></script>
 </body>
 </html>
