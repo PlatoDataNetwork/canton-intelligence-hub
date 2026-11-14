@@ -9,6 +9,7 @@ const schedule = z.array(z.object({
 export type CalendarEvent = {
   id: string; title: string; start: string; end: string; description: string;
   status: string; network: string; type: string; source: string; url: string; minimumVersion?: string | null;
+  aliases?: string[]; sources?: { name: string; url: string }[]; previousStart?: string;
 };
 // The Foundation board enters unzoned times in US Eastern, including DST.
 export function foundationDate(value: string): string {
@@ -46,7 +47,29 @@ export function normalizeLuma(html: string): CalendarEvent[] {
   return upcoming.entries.map(({ event: e }) => ({
     id: 'luma-' + e.api_id, title: e.name, start: e.start_at, end: e.end_at,
     description: 'Published on the Canton Network official events calendar. Registration and venue details are available from the organizer.',
-    status: 'Confirmed', network: 'Community', type: 'Events & conferences', source: 'Canton Network',
+    status: e['is_cancelled'] === true || e['is_canceled'] === true || /cancel/i.test(String(e['status'] ?? '')) ? 'Cancelled' : /tentative|pending|unconfirmed/i.test(String(e['status'] ?? '')) ? 'Tentative' : 'Confirmed', network: 'Community', type: 'Events & conferences', source: 'Canton Network',
     url: e.url.startsWith('https://luma.com/') || e.url.startsWith('https://lu.ma/') ? e.url : 'https://luma.com/' + e.url.replace(/^\//, ''),
   }));
+}
+
+export function deduplicateEvents(events: CalendarEvent[]): CalendarEvent[] {
+  const result: CalendarEvent[] = [];
+  for (const event of events) {
+    const title = event.title.trim().replace(/\s+/g, ' ').toLowerCase();
+    const existing = result.find(e => e.id === event.id || (e.title.trim().replace(/\s+/g, ' ').toLowerCase() === title && Date.parse(e.start) === Date.parse(event.start) && (e.network === event.network || e.network === 'Community' || event.network === 'Community')));
+    if (!existing) { result.push({ ...event, aliases: [event.id], sources: [{ name: event.source, url: event.url }] }); continue; }
+    existing.aliases = [...new Set([...(existing.aliases ?? []), event.id])];
+    if (!existing.sources?.some(s => s.url === event.url)) existing.sources?.push({ name: event.source, url: event.url });
+    if (event.status === 'Cancelled') existing.status = 'Cancelled';
+  }
+  return result.sort((a, b) => a.start.localeCompare(b.start));
+}
+
+// Missing listings are not evidence of cancellation; only publisher status is authoritative.
+export function reconcileEvents(previous: CalendarEvent[], incoming: CalendarEvent[]): CalendarEvent[] {
+  return incoming.map(event => {
+    const old = previous.find(e => e.id === event.id || e.aliases?.some(id => event.aliases?.includes(id)));
+    const previousStart = old && old.start !== event.start ? old.start : old?.previousStart;
+    return previousStart ? { ...event, previousStart } : event;
+  });
 }

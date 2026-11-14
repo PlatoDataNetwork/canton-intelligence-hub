@@ -1,5 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router';
-import { normalizeSchedule, normalizeLuma } from '@/research/calendar-data';
+import { normalizeSchedule, normalizeLuma, deduplicateEvents } from '@/research/calendar-data';
 
 export const Route = createFileRoute('/api/public/calendar-events')({
   server: { handlers: { GET: async () => {
@@ -9,11 +9,11 @@ export const Route = createFileRoute('/api/public/calendar-events')({
     ];
     const results = await Promise.all(sources.map(async source => {
       try {
-        const r = await fetch(source.feed, { signal: AbortSignal.timeout(15000) });
+        const r = await fetch(source.feed, { signal: AbortSignal.timeout(15000), cache: 'no-store' });
         if (!r.ok) throw new Error('Source unavailable');
-        return { name: source.name, url: source.url, ok: true, events: await source.parse(r) };
-      } catch { return { name: source.name, url: source.url, ok: false, events: [] }; }
+        return { name: source.name, url: source.url, ok: true, checkedAt: new Date().toISOString(), events: await source.parse(r) };
+      } catch { return { name: source.name, url: source.url, ok: false, checkedAt: new Date().toISOString(), events: [] }; }
     }));
-    return Response.json({ checkedAt: new Date().toISOString(), sources: results.map(({ events, ...s }) => ({ ...s, count: events.length })), events: results.flatMap(s => s.events) }, { status: results.some(s => s.ok) ? 200 : 502, headers: { 'Cache-Control': 'public, max-age=300, s-maxage=300' } });
+    return Response.json({ checkedAt: new Date().toISOString(), sources: results.map(({ events, ...s }) => ({ ...s, count: events.length })), events: deduplicateEvents(results.flatMap(s => s.events)) }, { status: results.some(s => s.ok) ? 200 : 502, headers: { 'Cache-Control': 'public, max-age=300, s-maxage=300' } });
   } } },
 });
