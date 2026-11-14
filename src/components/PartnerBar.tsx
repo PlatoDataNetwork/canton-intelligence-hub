@@ -63,6 +63,15 @@ const CSS = `
 .pb-lang-menu{position:absolute;right:0;top:42px;z-index:30;display:grid;min-width:170px;max-height:360px;overflow:auto;padding:6px;background:#111113;border:1px solid #2e2e34;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
 .pb-lang-menu button{background:none;border:0;text-align:left;padding:7px 10px;border-radius:6px;color:#b4b4ba;cursor:pointer;font-size:12.5px;white-space:nowrap}
 .pb-lang-menu button:hover{background:#17171a;color:#f2f2f3}
+.pb-logo-light{display:none!important}
+html[data-theme=light] .pb-logo-light{display:block!important}
+html[data-theme=light] .pb-logo-dark{display:none!important}
+html[data-theme=light] .partner-bar{background:#fff;border-bottom-color:#e2e2dc;color-scheme:light}
+html[data-theme=light] .pb-agent,html[data-theme=light] .pb-btn,html[data-theme=light] .pb-search,html[data-theme=light] .pb-lang-menu{background:#f6f6f2;border-color:#d2d2ca;color:#4a4a52}
+html[data-theme=light] .pb-agent,html[data-theme=light] .pb-search input{color:#141416}
+html[data-theme=light] .pb-agent:hover,html[data-theme=light] .pb-btn:hover,html[data-theme=light] .pb-search:focus-within{border-color:#8fa300;color:#141416}
+html[data-theme=light] .pb-lang-menu button{color:#4a4a52}
+html[data-theme=light] .pb-lang-menu button:hover{background:#efefea;color:#141416}
 @media (max-width:900px){
   .partner-bar .pb-in,.partner-bar.sb-collapsed .pb-in{padding-inline:16px}
 }
@@ -180,8 +189,17 @@ export function PartnerBar() {
           aria-label="Infiniti Signals — home"
         >
           <img
+            className="pb-logo-dark"
             src="/partners/infiniti-signals.svg"
             alt="Infiniti Signals"
+            width={174}
+            height={25}
+          />
+          <img
+            className="pb-logo-light"
+            src="/partners/infiniti-signals-light.svg"
+            alt=""
+            aria-hidden="true"
             width={174}
             height={25}
           />

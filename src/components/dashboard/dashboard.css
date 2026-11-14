@@ -210,3 +210,14 @@ html[data-theme=light] .ci-main .pc-analyse:hover{background:#e6ff6a;box-shadow:
   .ci-side-scroll::-webkit-scrollbar-thumb{background:#2e2e34;border-radius:4px}
   .ci-side-scroll::-webkit-scrollbar-thumb:hover{background:#45454d}
 }
+
+/* Light theme: left panel */
+html[data-theme=light] .ci-side{background:#fff;border-right-color:#e2e2dc;color:#141416;scrollbar-color:#d2d2ca #fff}
+html[data-theme=light] .ci-side a.ci-nav{color:#4a4a52}
+html[data-theme=light] .ci-side a.ci-nav:hover,html[data-theme=light] .ci-side a.ci-nav.on{background:#efefea;color:#141416}
+html[data-theme=light] .ci-side a.ci-nav svg{color:#7a7a82}
+html[data-theme=light] .ci-side a.ci-nav.on svg{color:#6d7a00}
+html[data-theme=light] .ci-side hr,html[data-theme=light] .ci-acct{border-color:#e2e2dc}
+html[data-theme=light] .ci-acct span{color:#7a7a82}
+html[data-theme=light] .ci-side-scroll::-webkit-scrollbar-thumb{background:#d2d2ca}
+html[data-theme=light] .ci-side-scroll::-webkit-scrollbar-thumb:hover{background:#b4b4ac}

@@ -72,7 +72,7 @@ export function AppShell({ children }: { children: ReactNode }) {
 
   return (
     <div className={`ci-dash${collapsed ? " collapsed" : ""}${mobileOpen ? " m-open" : ""}`}>
-      <style>{"html,body{margin:0;overflow:hidden;background:#0b0b0c}"}</style>
+      <style>{"html,body{margin:0;overflow:hidden;background:#0b0b0c}html[data-theme=light],html[data-theme=light] body{background:#f6f6f2}"}</style>
       <nav className="ci-side" aria-label="Dashboard">
         <div className="ci-side-scroll">
           {NAV_GROUPS.map(([group, items], gi) => (
