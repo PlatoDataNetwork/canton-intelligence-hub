@@ -6,7 +6,7 @@ type Reg = { projects: { id: string; name: string }[]; news: unknown[] };
 declare global { interface Window { CantonFeed?: { render: (c: Record<string, unknown>) => void; destroy: () => void } } }
 
 let reg: Promise<Reg> | null = null;
-const loadReg = () => (reg ??= fetch("/canton/data/registry.json").then((r) => { if (!r.ok) { reg = null; throw new Error("registry"); } return r.json(); }));
+const loadReg = (): Promise<Reg> => (reg ??= fetch("/canton/data/registry.json").then((r) => { if (!r.ok) { reg = null; throw new Error("registry"); } return r.json(); }));
 
 /** Mounts the static Signal Feed natively; story slugs map to /app/feed/<slug>. */
 export function FeedMount({ slug }: { slug?: string }) {
@@ -23,7 +23,7 @@ export function FeedMount({ slug }: { slug?: string }) {
     el.addEventListener("click", onClick);
     Promise.all([loadReg(), loadLegacy("/canton/feed.js?v=27", "/canton/feed.css?v=1")]).then(([R]) => {
       if (!live || !window.CantonFeed) return;
-      const P = Object.fromEntries(R.projects.map((p) => [p.id, p]));
+      const P = Object.fromEntries(R.projects.map((p: Reg["projects"][number]) => [p.id, p]));
       window.CantonFeed.render({
         view: el, R, P, esc, slug: slug ?? "",
         route: (path: string) => { const next = "/app/" + path.replace(/\/$/, ""); if (window.location.pathname !== next) window.history.replaceState(window.history.state, "", next); },
