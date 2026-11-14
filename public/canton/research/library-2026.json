@@ -198,5 +198,15 @@
     "author": "Infiniti Research",
     "file": "research/canton-collateral-risk-management.article.html",
     "wordCount": 1000
+  },
+  {
+    "id": "canton-security-model",
+    "title": "Canton Security: How Privacy, Authorization and Finality Protect Institutional Transactions",
+    "desc": "Canton's security model combines sub-transaction privacy, party-based authorization and deterministic finality. Understand what each layer actually guarantees and where institutional responsibilities remain.",
+    "kind": "Research article",
+    "date": "November 14, 2026",
+    "author": "Infiniti Research",
+    "file": "research/canton-security-model.article.html",
+    "wordCount": 926
   }
 ]
