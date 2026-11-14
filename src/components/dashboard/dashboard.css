@@ -206,8 +206,8 @@ html[data-theme=light] .ci-main .pc-analyse:hover{background:#e6ff6a;box-shadow:
 @supports selector(::-webkit-scrollbar){
   .ci-side,.ci-side-scroll{scrollbar-width:auto;scrollbar-color:auto}
   .ci-side-scroll::-webkit-scrollbar{width:4px}
-  .ci-side-scroll::-webkit-scrollbar-track{background:transparent}
-  .ci-side-scroll::-webkit-scrollbar-thumb{background:#26262b;border-radius:4px}
+  .ci-side-scroll::-webkit-scrollbar-track{background:#0b0b0c}
+  .ci-side-scroll::-webkit-scrollbar-thumb{background:#26262b;border-radius:4px;border:0}
   .ci-side-scroll::-webkit-scrollbar-thumb:hover{background:#3a3a40}
 }
 
@@ -221,3 +221,4 @@ html[data-theme=light] .ci-side hr,html[data-theme=light] .ci-acct{border-color:
 html[data-theme=light] .ci-acct span{color:#7a7a82}
 html[data-theme=light] .ci-side-scroll::-webkit-scrollbar-thumb{background:#8a8a90}
 html[data-theme=light] .ci-side-scroll::-webkit-scrollbar-thumb:hover{background:#5a5a60}
+html[data-theme=light] .ci-side-scroll::-webkit-scrollbar-track{background:#fff}
