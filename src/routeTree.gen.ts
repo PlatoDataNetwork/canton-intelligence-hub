@@ -25,6 +25,7 @@ import { Route as ApiAgentRouteImport } from './routes/api/agent'
 import { Route as AppIndexRouteImport } from './routes/app.index'
 import { Route as AppSplatRouteImport } from './routes/app.$'
 import { Route as AppCalendarRouteImport } from './routes/app.calendar'
+import { Route as AppSearchRouteImport } from './routes/app.search'
 import { Route as ApiPublicAgentProxyRouteImport } from './routes/api/public/agent-proxy'
 import { Route as ApiPublicAnalystChatRouteImport } from './routes/api/public/analyst-chat'
 import { Route as ApiPublicCalendarEventsRouteImport } from './routes/api/public/calendar-events'
@@ -128,6 +129,11 @@ const AppSplatRoute = AppSplatRouteImport.update({
 const AppCalendarRoute = AppCalendarRouteImport.update({
   id: '/calendar',
   path: '/calendar',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppSearchRoute = AppSearchRouteImport.update({
+  id: '/search',
+  path: '/search',
   getParentRoute: () => AppRoute,
 } as any)
 const ApiPublicAgentProxyRoute = ApiPublicAgentProxyRouteImport.update({
@@ -263,6 +269,7 @@ export interface FileRoutesByFullPath {
   '/api/agent': typeof ApiAgentRoute
   '/app/$': typeof AppSplatRoute
   '/app/calendar': typeof AppCalendarRoute
+  '/app/search': typeof AppSearchRoute
   '/app/': typeof AppIndexRoute
   '/api/public/agent-proxy': typeof ApiPublicAgentProxyRoute
   '/api/public/analyst-chat': typeof ApiPublicAnalystChatRoute
@@ -303,6 +310,7 @@ export interface FileRoutesByTo {
   '/api/agent': typeof ApiAgentRoute
   '/app/$': typeof AppSplatRoute
   '/app/calendar': typeof AppCalendarRoute
+  '/app/search': typeof AppSearchRoute
   '/app': typeof AppIndexRoute
   '/api/public/agent-proxy': typeof ApiPublicAgentProxyRoute
   '/api/public/analyst-chat': typeof ApiPublicAnalystChatRoute
@@ -345,6 +353,7 @@ export interface FileRoutesById {
   '/api/agent': typeof ApiAgentRoute
   '/app/$': typeof AppSplatRoute
   '/app/calendar': typeof AppCalendarRoute
+  '/app/search': typeof AppSearchRoute
   '/app/': typeof AppIndexRoute
   '/api/public/agent-proxy': typeof ApiPublicAgentProxyRoute
   '/api/public/analyst-chat': typeof ApiPublicAnalystChatRoute
@@ -388,6 +397,7 @@ export interface FileRouteTypes {
     | '/api/agent'
     | '/app/$'
     | '/app/calendar'
+    | '/app/search'
     | '/app/'
     | '/api/public/agent-proxy'
     | '/api/public/analyst-chat'
@@ -428,6 +438,7 @@ export interface FileRouteTypes {
     | '/api/agent'
     | '/app/$'
     | '/app/calendar'
+    | '/app/search'
     | '/app'
     | '/api/public/agent-proxy'
     | '/api/public/analyst-chat'
@@ -469,6 +480,7 @@ export interface FileRouteTypes {
     | '/api/agent'
     | '/app/$'
     | '/app/calendar'
+    | '/app/search'
     | '/app/'
     | '/api/public/agent-proxy'
     | '/api/public/analyst-chat'
@@ -643,6 +655,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppCalendarRouteImport
       parentRoute: typeof AppRoute
     }
+    '/app/search': {
+      id: '/app/search'
+      path: '/search'
+      fullPath: '/app/search'
+      preLoaderRoute: typeof AppSearchRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/api/public/agent-proxy': {
       id: '/api/public/agent-proxy'
       path: '/api/public/agent-proxy'
@@ -810,6 +829,7 @@ declare module '@tanstack/react-router' {
 interface AppRouteChildren {
   AppSplatRoute: typeof AppSplatRoute
   AppCalendarRoute: typeof AppCalendarRoute
+  AppSearchRoute: typeof AppSearchRoute
   AppIndexRoute: typeof AppIndexRoute
   AppFeedSlugRoute: typeof AppFeedSlugRoute
   AppFeedIndexRoute: typeof AppFeedIndexRoute
@@ -821,6 +841,7 @@ interface AppRouteChildren {
 const AppRouteChildren: AppRouteChildren = {
   AppSplatRoute: AppSplatRoute,
   AppCalendarRoute: AppCalendarRoute,
+  AppSearchRoute: AppSearchRoute,
   AppIndexRoute: AppIndexRoute,
   AppFeedSlugRoute: AppFeedSlugRoute,
   AppFeedIndexRoute: AppFeedIndexRoute,
