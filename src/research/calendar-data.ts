@@ -19,7 +19,7 @@ export function foundationDate(value: string): string {
   const format = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' });
   for (let i = 0; i < 2; i++) {
     const parts = Object.fromEntries(format.formatToParts(new Date(instant)).map(p => [p.type, p.value]));
-    const eastern = Date.parse(`${parts.year}-${parts.month}-${parts.day}T${parts.hour}:${parts.minute}:${parts.second}Z`);
+    const eastern = Date.parse(`${parts['year']}-${parts['month']}-${parts['day']}T${parts['hour']}:${parts['minute']}:${parts['second']}Z`);
     instant += wall - eastern;
   }
   return new Date(instant).toISOString();
