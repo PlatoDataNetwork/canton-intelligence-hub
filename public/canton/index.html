@@ -23,11 +23,17 @@
   --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
 }
 *{box-sizing:border-box}
+html{scrollbar-width:thin;scrollbar-color:var(--line2) var(--bg)}
+*::-webkit-scrollbar{width:10px;height:10px}
+*::-webkit-scrollbar-track{background:var(--bg)}
+*::-webkit-scrollbar-thumb{background:var(--line2);border-radius:8px;border:2px solid var(--bg)}
+*::-webkit-scrollbar-thumb:hover{background:var(--ink3)}
 html,body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:var(--blue2);text-decoration:none} a:hover{text-decoration:underline}
 button{font:inherit;color:inherit}
 .shell{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:100vh}
-nav.side{border-right:1px solid var(--line);padding:22px 14px 14px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;overflow:hidden}
+ nav.side{border-right:1px solid var(--line);padding:22px 14px 14px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;overflow:hidden;scrollbar-color:var(--line2) #0b0b0c}
+nav.side ::-webkit-scrollbar-track{background:#0b0b0c}
 .nav-scroll{flex:1;min-height:0;overflow-y:auto}
 .nav-sep{border:0;border-top:1px solid var(--line);margin:13px 4px}
 .nav-account{display:flex;align-items:center;gap:11px;padding:13px 10px 2px;border-top:1px solid var(--line);margin-top:12px}

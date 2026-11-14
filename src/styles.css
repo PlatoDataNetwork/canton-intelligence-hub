@@ -154,6 +154,27 @@
   }
 }
 
+/* Scrollbars blend with the site background (light & dark) */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) var(--background);
+}
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+*::-webkit-scrollbar-track {
+  background: var(--background);
+}
+*::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 8px;
+  border: 2px solid var(--background);
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: var(--muted-foreground);
+}
+
 /* Community website */
 .site {
   --s-bg: #0b0b0c; --s-panel: #111113; --s-line: #232327; --s-ink: #f2f2ee; --s-ink2: #a8a8b0; --s-ink3: #6e6e76;
