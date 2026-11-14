@@ -69,3 +69,5 @@ body.owa-docked .canton-frame { width: calc(100vw - 380px) !important; }
 .owa-focus em { font-style: normal; font-size: 11px; opacity: .75; }
 .owa-focus button { background: transparent; border: 0; color: inherit; font-size: 16px; cursor: pointer; line-height: 1; }
 .owa-follow { margin-top: 14px; }
+html[data-theme=light] .owa-dash { --s-bg: #f6f6f2; --s-panel: #ffffff; --s-line: #dcdcd4; --s-ink: #141416; --s-ink2: #4a4a52; --s-ink3: #7a7a82; --s-accent: #6d7a00; }
+html[data-theme=light] body.owa-expanded { background: #f6f6f2; }
