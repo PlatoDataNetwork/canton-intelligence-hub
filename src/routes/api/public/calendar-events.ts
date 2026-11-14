@@ -1,19 +1,21 @@
 import { createFileRoute } from '@tanstack/react-router';
-import { normalizeSchedule, normalizeLuma, deduplicateEvents } from '@/research/calendar-data';
+import { createClient } from '@supabase/supabase-js';
+import { deduplicateEvents, type CalendarEvent } from '@/research/calendar-data';
 
 export const Route = createFileRoute('/api/public/calendar-events')({
   server: { handlers: { GET: async () => {
-    const sources = [
-      { name: 'Canton Foundation', url: 'https://sv-cal.canton.foundation/', feed: 'https://sv-cal.canton.foundation/schedule.json', parse: async (r: Response) => normalizeSchedule(await r.json()) },
-      { name: 'Canton Network', url: 'https://luma.com/cantonnetwork', feed: 'https://luma.com/cantonnetwork', parse: async (r: Response) => normalizeLuma(await r.text()) },
-    ];
-    const results = await Promise.all(sources.map(async source => {
-      try {
-        const r = await fetch(source.feed, { signal: AbortSignal.timeout(15000), cache: 'no-store' });
-        if (!r.ok) throw new Error('Source unavailable');
-        return { name: source.name, url: source.url, ok: true, checkedAt: new Date().toISOString(), events: await source.parse(r) };
-      } catch { return { name: source.name, url: source.url, ok: false, checkedAt: new Date().toISOString(), events: [] }; }
-    }));
-    return Response.json({ checkedAt: new Date().toISOString(), sources: results.map(({ events, ...s }) => ({ ...s, count: events.length })), events: deduplicateEvents(results.flatMap(s => s.events)) }, { status: results.some(s => s.ok) ? 200 : 502, headers: { 'Cache-Control': 'public, max-age=300, s-maxage=300' } });
+    const key = process.env['SUPABASE_PUBLISHABLE_KEY'];
+    const url = process.env['SUPABASE_URL'];
+    if (!key || !url) return Response.json({ error: 'Calendar unavailable' }, { status: 503 });
+    const db = createClient(url, key, { auth: { persistSession: false }, global: { fetch: (input, init) => {
+      const headers = new Headers(init?.headers);
+      if (key.startsWith('sb_') && headers.get('Authorization') === `Bearer ${key}`) headers.delete('Authorization');
+      headers.set('apikey', key); return fetch(input, { ...init, headers });
+    } } });
+    const { data, error } = await db.from('calendar_source_snapshots').select('*');
+    if (error || !data?.length) return Response.json({ error: 'Official schedules have not been loaded yet.' }, { status: 503 });
+    const sources = data.map(row => ({ name: row.source, url: row.url, ok: row.ok, checkedAt: row.checked_at, lastSuccessAt: row.last_success_at, count: Array.isArray(row.events) ? row.events.length : 0 }));
+    const events = deduplicateEvents(data.flatMap(row => row.events as unknown as CalendarEvent[]));
+    return Response.json({ checkedAt: sources.map(s => s.checkedAt).sort().at(-1), sources, events }, { headers: { 'Cache-Control': 'public, max-age=30, s-maxage=30' } });
   } } },
 });

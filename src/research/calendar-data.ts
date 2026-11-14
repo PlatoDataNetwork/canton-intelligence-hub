@@ -73,3 +73,9 @@ export function reconcileEvents(previous: CalendarEvent[], incoming: CalendarEve
     return previousStart ? { ...event, previousStart } : event;
   });
 }
+
+export type CalendarSourceSnapshot = { name: string; url: string; ok: boolean; checkedAt: string; lastSuccessAt: string | null; events: CalendarEvent[] };
+export function updateCalendarSource(previous: CalendarSourceSnapshot | undefined, current: { name: string; url: string; ok: boolean; checkedAt: string; events: CalendarEvent[] }): CalendarSourceSnapshot {
+  return { ...current, lastSuccessAt: current.ok ? current.checkedAt : previous?.lastSuccessAt ?? null,
+    events: current.ok ? reconcileEvents(previous?.events ?? [], current.events) : previous?.events ?? [] };
+}

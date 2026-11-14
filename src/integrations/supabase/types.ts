@@ -41,6 +41,36 @@ export type Database = {
         }
         Relationships: []
       }
+      calendar_source_snapshots: {
+        Row: {
+          checked_at: string
+          error: string | null
+          events: Json
+          last_success_at: string | null
+          ok: boolean
+          source: string
+          url: string
+        }
+        Insert: {
+          checked_at: string
+          error?: string | null
+          events?: Json
+          last_success_at?: string | null
+          ok?: boolean
+          source: string
+          url: string
+        }
+        Update: {
+          checked_at?: string
+          error?: string | null
+          events?: Json
+          last_success_at?: string | null
+          ok?: boolean
+          source?: string
+          url?: string
+        }
+        Relationships: []
+      }
       cip_market_snapshots: {
         Row: {
           captured_at: string

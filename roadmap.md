@@ -15,3 +15,6 @@
 - [x] Canton Calendar: official live sources, month/agenda views, filters, event details and calendar export
 - [x] Calendar: five-minute automatic refresh while open, duplicate removal, observed reschedules, official cancellations and per-source check timestamps
 - [x] Add 20 source-backed, 1,000-word Canton research articles in the existing format to both research lists; verify readers and search.
+- [x] Verify Calendar desktop/mobile views, filters, details and downloads; fix stale selection and crowded-day expansion.
+- [x] Test duplicate events, cancellations, reschedules and source outages while preserving last successful listings.
+- [x] Implement protected server-side five-minute refresh; create schedule, store official snapshots and verify callback/readback in preview. Publish/redeploy activates the new callback on the live hosts.

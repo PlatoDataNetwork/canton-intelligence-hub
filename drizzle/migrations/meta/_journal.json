@@ -43,6 +43,13 @@
       "when": 1794567725318,
       "tag": "0005_agent_exchanges",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1794658920902,
+      "tag": "0006_calendar_source_snapshots",
+      "breakpoints": true
     }
   ]
 }

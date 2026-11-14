@@ -35,6 +35,7 @@ window.CantonCalendar = {
       const events = data.events.filter(e=>(!query || (e.title+' '+e.description+' '+e.source).toLowerCase().includes(query.toLowerCase()))&&(!network||e.network===network)&&(!type||e.type===type)&&(status?e.status===status:e.status!=='Cancelled')).sort((a,b)=>a.start.localeCompare(b.start));
       const start = dayKey(month), end = dayKey(new Date(Date.UTC(month.getUTCFullYear(),month.getUTCMonth()+1,1)));
       const visible = events.filter(e=>e.start.slice(0,10)>=start&&e.start.slice(0,10)<end);
+      if(selected && !visible.some(e=>e.id===selected.id))selected=null;
       const upcoming = data.events.filter(e=>e.start.slice(0,10)>=today&&e.status!=='Cancelled');
       const next = [...upcoming].sort((a,b)=>a.start.localeCompare(b.start))[0];
       const eventButton = (e, agenda=false) => `<button class="cal-event ${esc(e.network.toLowerCase().replace(/\s+/g,'-'))} ${e.status.toLowerCase()} ${selected?.id===e.id?'selected':''}" data-event="${esc(e.id)}" title="${esc(e.title)}"><span>${esc(e.title)}${e.previousStart?' · Rescheduled':''}</span>${agenda?`<small>${esc(e.network)} · ${esc(e.status)} · ${timeLabel(e)}</small>`:''}</button>`;
@@ -57,15 +58,16 @@ window.CantonCalendar = {
       sourceFooter.innerHTML = `<b>Official sources</b>${data.sources.map(s=>`<p><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.name)} ↗</a> · <span class="${s.ok?'':'cal-error'}">${s.ok?s.count+' listings':'Unavailable — previous listings may be stale'}</span><br>Last checked: ${esc(new Date(s.checkedAt||data.checkedAt).toLocaleString('en-US',{timeZone:'UTC'}))} UTC${s.lastSuccessAt?` · Last successful check: ${esc(new Date(s.lastSuccessAt).toLocaleString('en-US',{timeZone:'UTC'}))} UTC`:''}</p>`).join('')}<p>Updates every five minutes while open. Dates and statuses come from the organizers; coverage is limited to these official calendars.</p>`;
       if(e?.previousStart) find('#calDetail').insertAdjacentHTML('afterbegin',`<p>Rescheduled · Previously ${esc(dateLabel(e.previousStart,{year:'numeric'}))}</p>`);
       if(e?.sources?.length>1) find('#calDetail').insertAdjacentHTML('beforeend',`<p>${e.sources.map(s=>`<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.name)} ↗</a>`).join(' · ')}</p>`);
-      find('#calQ').oninput = ev => {const pos=ev.target.selectionStart;query=ev.target.value;draw();const input=find('#calQ');input.focus();if(input.type!=='search') input.setSelectionRange(pos,pos);};
+      find('#calQ').oninput = ev => {const pos=ev.target.selectionStart;query=ev.target.value;draw();const input=find('#calQ');input.focus();input.setSelectionRange(pos,pos);};
       [['#calNetwork',v=>network=v],['#calType',v=>type=v],['#calStatus',v=>status=v]].forEach(([id,set])=>{find(id).onchange=ev=>{set(ev.target.value);selected=null;draw();};});
       find('#calPrev').onclick=()=>{month.setUTCMonth(month.getUTCMonth()-1);draw();};
       find('#calNext').onclick=()=>{month.setUTCMonth(month.getUTCMonth()+1);draw();};
       find('#calToday').onclick=()=>{month=new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),1));draw();};
       view.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;draw();});
       view.querySelectorAll('[data-event]').forEach(b=>b.onclick=()=>{selected=data.events.find(e=>e.id===b.dataset.event);draw();if(innerWidth<1200)find('#calDetail').scrollIntoView({block:'start'});});
-      view.querySelectorAll('[data-day]').forEach(b=>b.onclick=()=>{mode='agenda';draw();});
+      view.querySelectorAll('[data-day]').forEach(b=>b.onclick=()=>{const day=b.dataset.day;month=new Date(day+'T00:00:00Z');month.setUTCDate(1);mode='agenda';draw();const section=[...view.querySelectorAll('.cal-agenda-day')].find(s=>s.querySelector('[data-event]')&&data.events.find(e=>e.id===s.querySelector('[data-event]').dataset.event)?.start.slice(0,10)===day);section?.scrollIntoView({block:'start'});});
       find('#calExport').onclick=()=>exportEvents(visible);
+      find('#calExport').disabled=visible.length===0;
       if(e)find('#calSave').onclick=()=>exportEvents([e]);
       find('#calRefresh').onclick=load;
     }
@@ -79,12 +81,12 @@ window.CantonCalendar = {
         const checked=next.checkedAt;
         for(const source of next.sources){
           const old=data?.sources.find(s=>s.name===source.name);
-          source.lastSuccessAt=source.ok?(source.checkedAt||checked):old?.lastSuccessAt;
-          if(!source.ok) next.events.push(...(data?.events||[]).filter(e=>e.source===source.name));
+          source.lastSuccessAt=source.lastSuccessAt||(source.ok?(source.checkedAt||checked):old?.lastSuccessAt);
+          if(!source.ok && !next.events.some(e=>e.source===source.name)) next.events.push(...(data?.events||[]).filter(e=>e.source===source.name));
         }
         next.events=next.events.map(e=>{
           const ids=e.aliases||[e.id];const old=ids.map(id=>observations.get(id)).find(Boolean);
-          const updated={...e,previousStart:old&&old.start!==e.start?old.start:old?.previousStart};
+          const updated={...e,previousStart:e.previousStart||(old&&old.start!==e.start?old.start:old?.previousStart)};
           ids.forEach(id=>observations.set(id,updated));return updated;
         });
         data=next;
