@@ -175,6 +175,15 @@ html {
   background: var(--muted-foreground);
 }
 
+/* Scrollbars follow the site's light/dark switch (data-theme), not the default tokens */
+html[data-theme=dark] { scrollbar-color: #2a2a2f #0b0b0c; }
+html[data-theme=dark] *::-webkit-scrollbar-track { background: #0b0b0c; }
+html[data-theme=dark] *::-webkit-scrollbar-thumb { background: #2a2a2f; border-color: #0b0b0c; }
+html[data-theme=dark] *::-webkit-scrollbar-thumb:hover { background: #3a3a40; }
+html[data-theme=light] { scrollbar-color: #d2d2ca #f6f6f2; }
+html[data-theme=light] *::-webkit-scrollbar-track { background: #f6f6f2; }
+html[data-theme=light] *::-webkit-scrollbar-thumb { background: #d2d2ca; border-color: #f6f6f2; }
+
 /* Community website */
 .site {
   --s-bg: #0b0b0c; --s-panel: #111113; --s-line: #232327; --s-ink: #f2f2ee; --s-ink2: #a8a8b0; --s-ink3: #6e6e76;
