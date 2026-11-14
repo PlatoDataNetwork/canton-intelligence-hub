@@ -12,7 +12,8 @@ const researchQuery = queryOptions({
       if (!r.ok) throw new Error("Could not load research.");
       return (await r.json()) as Doc[];
     }));
-    return lists.flat().map((d) => ({ id: d.id, kind: `${d.kind} · ${d.date}`, title: d.title, desc: d.desc, cat: d.kind, q: `${d.title} ${d.desc} ${d.kind}`.toLowerCase() }));
+    // Newest first: the library catalog is appended in publication order, so reverse it ahead of the core set.
+    return [lists[1].slice().reverse(), lists[0]].flat().map((d) => ({ id: d.id, kind: `${d.kind} · ${d.date}`, title: d.title, desc: d.desc, cat: d.kind, q: `${d.title} ${d.desc} ${d.kind}`.toLowerCase() }));
   },
   staleTime: 60 * 60_000,
 });

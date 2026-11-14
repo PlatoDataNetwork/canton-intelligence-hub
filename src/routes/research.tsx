@@ -8,6 +8,8 @@ export const Route = createFileRoute("/research")({
 });
 
 const ARTICLES: Array<[string, string, string, string]> = [
+  // Newest first: the library catalog is appended in publication order, so reverse it ahead of the curated cards.
+  ...researchBatch.slice().reverse().map((article): [string, string, string, string] => [article.title, `${article.kind} · ${article.date}`, article.desc, `/app/research/${article.id}`]),
   ["Canton Deep Dive", "White paper", "Our white paper on how Canton works, who uses it and where it is going.", "/app/whitepapers/canton-network-ecosystem-deep-dive"],
   ["Canton vs. Chainlink: Messaging-Based vs. Synchronized DvP", "Research article · November 11, 2026", "How Canton and Chainlink approach cross-chain delivery versus payment, atomic settlement, privacy and institutional deployment.", "/app/research/canton-vs-chainlink-dvp"],
   ["Canton's Network of Networks: Not Another Generic DLT", "Research article · November 11, 2026", "How Canton connects independent, privacy-preserving ledgers through shared coordination, and the trade-offs for institutional workflows.", "/app/research/network-of-networks"],
@@ -17,7 +19,6 @@ const ARTICLES: Array<[string, string, string, string]> = [
   ["Sub-Transaction Privacy on Canton: What Each Party Actually Sees", "Research article · November 12, 2026", "How one transaction splits across counterparties, what sync-domain operators can and cannot learn, and where the privacy guarantees stop.", "/app/research/sub-transaction-privacy-explained"],
   ["Canton Coin Economics: Burn-and-Mint, Earned Supply and What Fees Pay For", "Research article · November 12, 2026", "Where Canton Coin comes from, how usage fees are burned, and what the no-pre-mine design means for institutions evaluating the network.", "/app/research/canton-coin-economics-explained"],
   ["Canton's Ecosystem by the Numbers: 392 Companies, 1,408 Repositories", "Research article · November 12, 2026", "A snapshot of the registry: what companies do, how far along they claim to be, and where the open-source activity actually sits.", "/app/research/canton-ecosystem-by-the-numbers"],
-  ...researchBatch.map((article): [string, string, string, string] => [article.title, `${article.kind} · ${article.date}`, article.desc, `/app/research/${article.id}`]),
 ];
 
 function Research() {
