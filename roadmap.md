@@ -1,7 +1,7 @@
 # Roadmap
 - [x] Native /app layout + sidebar; Whitepapers list native
 - [x] Port Research, Spotlight lists (articles still open in legacy reader)
-- [ ] Port Calendar
+- [x] Port Calendar
 - [ ] Port Feed, Search
 - [ ] Port Registry + company pages
 - [ ] Port Overview, GitHub, Explorer, Index, Graph, Adoption, Divergence, Community, Sources, Methodology

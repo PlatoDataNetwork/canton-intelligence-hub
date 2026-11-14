@@ -54,3 +54,13 @@ html[data-theme=light] .ci-dash{--bg:#f6f6f2;--panel:#fff;--panel2:#efefea;--lin
 .pc-more a{color:var(--blue);word-break:break-all}
 .pc-open{margin-top:auto;display:flex;justify-content:center;align-items:center;height:36px;border-radius:9px;background:var(--lime);color:#0b0b0c!important;font-weight:600;font-size:13px;text-decoration:none}
 @media (max-width:520px){.pgrid{grid-template-columns:1fr}}
+/* Shared controls used by mounted legacy widgets (Calendar) */
+.ci-main .seg{display:inline-flex;border:1px solid var(--line2);border-radius:8px;overflow:hidden}
+.ci-main .seg button{background:none;border:0;padding:6px 11px;font-size:12.5px;color:var(--ink2);cursor:pointer;border-right:1px solid var(--line2)}
+.ci-main .seg button:last-child{border-right:0}
+.ci-main .seg button.on{background:var(--blue-bg);color:var(--ink)}
+.ci-main .action-btn{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line2);background:var(--panel);border-radius:8px;padding:8px 12px;color:var(--ink2);font:500 12px Inter,sans-serif;cursor:pointer;white-space:nowrap;text-decoration:none}
+.ci-main .action-btn:hover{border-color:var(--ink3);color:var(--ink)}
+.ci-main .action-btn.primary{background:var(--lime);border-color:var(--lime);color:#0b0b0c;font-weight:600}
+.ci-main select{background:var(--panel2);border:1px solid var(--line2);color:var(--ink);border-radius:8px;padding:7px 10px;font:inherit;font-size:13px}
+.ci-main input[type=search]{background:var(--panel2);border:1px solid var(--line2);color:var(--ink);border-radius:8px;padding:7px 10px;font:inherit;font-size:13px}
