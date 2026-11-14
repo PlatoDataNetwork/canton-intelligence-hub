@@ -1,0 +1,74 @@
+[
+ {
+  "id": "canton-vs-chainlink-dvp",
+  "kind": "Research article",
+  "date": "November 11, 2026",
+  "author": "Infiniti Research",
+  "title": "Canton vs. Chainlink: Messaging-Based vs. Synchronized DvP",
+  "desc": "How Canton and Chainlink approach cross-chain delivery versus payment, atomic settlement, privacy and institutional deployment.",
+  "file": "research/canton-vs-chainlink-dvp.article.html"
+ },
+ {
+  "id": "network-of-networks",
+  "kind": "Research article",
+  "date": "November 11, 2026",
+  "author": "Infiniti Research",
+  "title": "Canton's Network of Networks: Not Another Generic DLT",
+  "desc": "How Canton connects independent, privacy-preserving ledgers through shared coordination, and the trade-offs for institutional workflows.",
+  "file": "research/network-of-networks.article.html"
+ },
+ {
+  "id": "canton-vs-r3-corda",
+  "kind": "Research article",
+  "date": "November 11, 2026",
+  "author": "Infiniti Research",
+  "title": "Canton vs. R3 Corda: Which Network Fits Global Banking?",
+  "desc": "How Canton and R3 Corda compare for global banks: synchronized settlement, shared liquidity, privacy and consortium deployment.",
+  "file": "research/canton-vs-r3-corda.article.html"
+ },
+ {
+  "id": "tokenization-platforms-2026",
+  "kind": "Research article",
+  "date": "November 11, 2026",
+  "author": "Infiniti Research",
+  "title": "The Top 5 Institutional Tokenization Platforms for Regulated Securities in 2026",
+  "desc": "A comparison of the leading platforms institutions use to issue and settle tokenized regulated securities.",
+  "file": "research/tokenization-platforms-2026.article.html"
+ },
+ {
+  "id": "canton-vs-hyperledger-fabric",
+  "kind": "Research article",
+  "date": "November 12, 2026",
+  "author": "Infiniti Research",
+  "title": "Canton vs. Hyperledger Fabric: Channels, Private Data and Consortium Boundaries",
+  "desc": "How Canton and Hyperledger Fabric differ on privacy granularity, membership, governance and cross-network composability, and which constraint decides the shortlist.",
+  "file": "research/canton-vs-hyperledger-fabric.article.html"
+ },
+ {
+  "id": "sub-transaction-privacy-explained",
+  "kind": "Research article",
+  "date": "November 12, 2026",
+  "author": "Infiniti Research",
+  "title": "Sub-Transaction Privacy on Canton: What Each Party Actually Sees",
+  "desc": "How one transaction splits across counterparties, what sync-domain operators can and cannot learn, and where the privacy guarantees stop.",
+  "file": "research/sub-transaction-privacy-explained.article.html"
+ },
+ {
+  "id": "canton-coin-economics-explained",
+  "kind": "Research article",
+  "date": "November 12, 2026",
+  "author": "Infiniti Research",
+  "title": "Canton Coin Economics: Burn-and-Mint, Earned Supply and What Fees Pay For",
+  "desc": "Where Canton Coin comes from, how usage fees are burned, and what the no-pre-mine design means for institutions evaluating the network.",
+  "file": "research/canton-coin-economics-explained.article.html"
+ },
+ {
+  "id": "canton-ecosystem-by-the-numbers",
+  "kind": "Research article",
+  "date": "November 12, 2026",
+  "author": "Infiniti Research",
+  "title": "Canton's Ecosystem by the Numbers: 392 Companies, 1,408 Repositories",
+  "desc": "A snapshot of the registry: what companies do, how far along they claim to be, and where the open-source activity actually sits.",
+  "file": "research/canton-ecosystem-by-the-numbers.article.html"
+ }
+]

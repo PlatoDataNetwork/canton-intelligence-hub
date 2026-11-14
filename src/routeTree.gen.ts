@@ -42,6 +42,8 @@ import { Route as ApiPublicResearchRouteImport } from './routes/api/public/resea
 import { Route as ApiPublicResearchSearchRouteImport } from './routes/api/public/research-search'
 import { Route as ApiPublicResearchSuggestRouteImport } from './routes/api/public/research-suggest'
 import { Route as ApiPublicWhitepaperPdfRouteImport } from './routes/api/public/whitepaper-pdf'
+import { Route as AppResearchIndexRouteImport } from './routes/app.research.index'
+import { Route as AppSpotlightIndexRouteImport } from './routes/app.spotlight.index'
 import { Route as AppWhitepapersIndexRouteImport } from './routes/app.whitepapers.index'
 import { Route as ApiPublicAiProxySplatRouteImport } from './routes/api/public/ai-proxy/$'
 
@@ -212,6 +214,16 @@ const ApiPublicWhitepaperPdfRoute = ApiPublicWhitepaperPdfRouteImport.update({
   path: '/api/public/whitepaper-pdf',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AppResearchIndexRoute = AppResearchIndexRouteImport.update({
+  id: '/research/',
+  path: '/research/',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppSpotlightIndexRoute = AppSpotlightIndexRouteImport.update({
+  id: '/spotlight/',
+  path: '/spotlight/',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppWhitepapersIndexRoute = AppWhitepapersIndexRouteImport.update({
   id: '/whitepapers/',
   path: '/whitepapers/',
@@ -257,6 +269,8 @@ export interface FileRoutesByFullPath {
   '/api/public/research-search': typeof ApiPublicResearchSearchRoute
   '/api/public/research-suggest': typeof ApiPublicResearchSuggestRoute
   '/api/public/whitepaper-pdf': typeof ApiPublicWhitepaperPdfRoute
+  '/app/research/': typeof AppResearchIndexRoute
+  '/app/spotlight/': typeof AppSpotlightIndexRoute
   '/app/whitepapers/': typeof AppWhitepapersIndexRoute
   '/api/public/ai-proxy/$': typeof ApiPublicAiProxySplatRoute
 }
@@ -293,6 +307,8 @@ export interface FileRoutesByTo {
   '/api/public/research-search': typeof ApiPublicResearchSearchRoute
   '/api/public/research-suggest': typeof ApiPublicResearchSuggestRoute
   '/api/public/whitepaper-pdf': typeof ApiPublicWhitepaperPdfRoute
+  '/app/research': typeof AppResearchIndexRoute
+  '/app/spotlight': typeof AppSpotlightIndexRoute
   '/app/whitepapers': typeof AppWhitepapersIndexRoute
   '/api/public/ai-proxy/$': typeof ApiPublicAiProxySplatRoute
 }
@@ -331,6 +347,8 @@ export interface FileRoutesById {
   '/api/public/research-search': typeof ApiPublicResearchSearchRoute
   '/api/public/research-suggest': typeof ApiPublicResearchSuggestRoute
   '/api/public/whitepaper-pdf': typeof ApiPublicWhitepaperPdfRoute
+  '/app/research/': typeof AppResearchIndexRoute
+  '/app/spotlight/': typeof AppSpotlightIndexRoute
   '/app/whitepapers/': typeof AppWhitepapersIndexRoute
   '/api/public/ai-proxy/$': typeof ApiPublicAiProxySplatRoute
 }
@@ -370,6 +388,8 @@ export interface FileRouteTypes {
     | '/api/public/research-search'
     | '/api/public/research-suggest'
     | '/api/public/whitepaper-pdf'
+    | '/app/research/'
+    | '/app/spotlight/'
     | '/app/whitepapers/'
     | '/api/public/ai-proxy/$'
   fileRoutesByTo: FileRoutesByTo
@@ -406,6 +426,8 @@ export interface FileRouteTypes {
     | '/api/public/research-search'
     | '/api/public/research-suggest'
     | '/api/public/whitepaper-pdf'
+    | '/app/research'
+    | '/app/spotlight'
     | '/app/whitepapers'
     | '/api/public/ai-proxy/$'
   id:
@@ -443,6 +465,8 @@ export interface FileRouteTypes {
     | '/api/public/research-search'
     | '/api/public/research-suggest'
     | '/api/public/whitepaper-pdf'
+    | '/app/research/'
+    | '/app/spotlight/'
     | '/app/whitepapers/'
     | '/api/public/ai-proxy/$'
   fileRoutesById: FileRoutesById
@@ -714,6 +738,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicWhitepaperPdfRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/app/research/': {
+      id: '/app/research/'
+      path: '/research'
+      fullPath: '/app/research/'
+      preLoaderRoute: typeof AppResearchIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/spotlight/': {
+      id: '/app/spotlight/'
+      path: '/spotlight'
+      fullPath: '/app/spotlight/'
+      preLoaderRoute: typeof AppSpotlightIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/app/whitepapers/': {
       id: '/app/whitepapers/'
       path: '/whitepapers'
@@ -735,6 +773,8 @@ interface AppRouteChildren {
   AppSplatRoute: typeof AppSplatRoute
   AppCalendarRoute: typeof AppCalendarRoute
   AppIndexRoute: typeof AppIndexRoute
+  AppResearchIndexRoute: typeof AppResearchIndexRoute
+  AppSpotlightIndexRoute: typeof AppSpotlightIndexRoute
   AppWhitepapersIndexRoute: typeof AppWhitepapersIndexRoute
 }
 
@@ -742,6 +782,8 @@ const AppRouteChildren: AppRouteChildren = {
   AppSplatRoute: AppSplatRoute,
   AppCalendarRoute: AppCalendarRoute,
   AppIndexRoute: AppIndexRoute,
+  AppResearchIndexRoute: AppResearchIndexRoute,
+  AppSpotlightIndexRoute: AppSpotlightIndexRoute,
   AppWhitepapersIndexRoute: AppWhitepapersIndexRoute,
 }
 

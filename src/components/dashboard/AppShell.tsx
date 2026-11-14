@@ -31,7 +31,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const frameRef = useRef<HTMLIFrameElement>(null);
   const framePathRef = useRef<string | null>(native ? null : current);
-  const [frameSrc, setFrameSrc] = useState<string | null>(native ? null : `/canton/index.html?v=78&embed=1#/${current}`);
+  const [frameSrc, setFrameSrc] = useState<string | null>(native ? null : `/canton/index.html?v=79&embed=1#/${current}`);
 
   useEffect(() => {
     try { setCollapsed(localStorage.getItem("ci-side") === "1"); } catch { /* storage unavailable */ }
@@ -48,7 +48,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   // Keep the legacy view on the current page; load it lazily the first time a legacy page opens.
   useEffect(() => {
     if (native) return;
-    if (!frameSrc) { framePathRef.current = current; setFrameSrc(`/canton/index.html?v=78&embed=1#/${current}`); return; }
+    if (!frameSrc) { framePathRef.current = current; setFrameSrc(`/canton/index.html?v=79&embed=1#/${current}`); return; }
     if (framePathRef.current !== current) {
       framePathRef.current = current;
       frameRef.current?.contentWindow?.postMessage({ type: "ci:cmd", cmd: "go", path: current }, window.location.origin);
