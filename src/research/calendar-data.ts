@@ -12,14 +12,14 @@ export type CalendarEvent = {
   aliases?: string[]; sources?: { name: string; url: string }[]; previousStart?: string;
 };
 // The Foundation board enters unzoned times in US Eastern, including DST.
+const easternDateFormat = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' });
 export function foundationDate(value: string): string {
   const match = value.match(/^(\d{4}-\d{2}-\d{2}) (\d{2}):(\d{2})$/);
   if (!match) return value;
   const wall = Date.parse(match[1] + 'T' + match[2] + ':' + match[3] + ':00Z');
   let instant = wall;
-  const format = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' });
   for (let i = 0; i < 2; i++) {
-    const parts = Object.fromEntries(format.formatToParts(new Date(instant)).map(p => [p.type, p.value]));
+    const parts = Object.fromEntries(easternDateFormat.formatToParts(new Date(instant)).map(p => [p.type, p.value]));
     const eastern = Date.parse(`${parts['year']}-${parts['month']}-${parts['day']}T${parts['hour']}:${parts['minute']}:${parts['second']}Z`);
     instant += wall - eastern;
   }
