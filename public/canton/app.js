@@ -759,8 +759,8 @@ function route() {
   if (window.__ciKeepScroll) window.__ciKeepScroll = false; else window.scrollTo(0, 0);
   try { if (parent !== window) parent.postMessage({ type: 'ci:route', path: location.hash.replace(/^#\/?/, '') }, location.origin); } catch (e) {}
 }
-Promise.all(['data/registry.json', 'data/github.json'].map(u => fetch(u, { cache: 'no-store' }).then(r => { if (!r.ok) throw new Error(u + ' → HTTP ' + r.status); return r.json(); })))
-  .then(([r, g]) => { R = r; G = g; R.projects.forEach(p => P[p.id] = p); G.repos.forEach(x => x.projects.forEach(id => (repoBy[id] ||= []).push(x)));
+Promise.all(['data/registry.json', 'data/github.json', 'research/library-2026.json'].map(u => fetch(u, { cache: 'no-store' }).then(r => { if (!r.ok) throw new Error(u + ' → HTTP ' + r.status); return r.json(); })))
+  .then(([r, g, articles]) => { R = r; G = g; RESEARCH_DOCS.push(...articles.map(a => ({ ...a, href: '#/research/' + a.id }))); R.projects.forEach(p => P[p.id] = p); G.repos.forEach(x => x.projects.forEach(id => (repoBy[id] ||= []).push(x)));
     window.addEventListener('hashchange', route); route(); })
   .catch(e => { view.innerHTML = `<h1>Data not loaded</h1><p class="lede">${esc(e.message)}. Run the pipeline (see README) and serve the project folder over HTTP.</p>`; });
 })();
