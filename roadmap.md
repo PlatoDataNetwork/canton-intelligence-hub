@@ -21,3 +21,4 @@
 - [x] Add Google Calendar, Apple Calendar and Outlook subscription options backed by a same-origin ICS feed; verify feed, stable identities, cancellations and mobile controls. Provider-account subscription completion remains external.
 - [ ] Deploy the Calendar callback and verify two consecutive production five-minute runs without a browser.
 - [ ] Verify failed-source retention through the full refresh/persistence path and check the public production readback.
+- [ ] Diagnose and fix the Calendar loading failure reported during deployment.
