@@ -43,8 +43,7 @@ function Home() {
           </p>
           <div className="site-ctas">
             <a href="/app" className="site-btn primary">Open the dashboard →</a>
-            <Link to="/about" className="site-btn ghost">Read our mission</Link>
-            <a href="/app/calendar" className="site-btn ghost">Canton Calendar →</a>
+            <a href="/app/calendar" className="site-btn ghost">← Canton Calendar</a>
           </div>
         </div>
       </section>
