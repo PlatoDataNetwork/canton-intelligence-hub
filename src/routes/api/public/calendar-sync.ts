@@ -7,7 +7,12 @@ export const Route = createFileRoute('/api/public/calendar-sync')({
     if (denied) return denied;
     try {
       const { runCalendarSync } = await import('@/research/calendar-sync.server');
-      return Response.json(await runCalendarSync());
-    } catch { return Response.json({ error: 'Calendar refresh failed; saved events are unchanged.' }, { status: 502 }); }
-  } } },
+      const result = await runCalendarSync();
+      console.info('Calendar scheduled refresh', JSON.stringify(result));
+      return Response.json(result, { headers: { 'Cache-Control': 'no-store' } });
+    } catch (error) {
+      console.error('Calendar scheduled refresh failed', error instanceof Error ? error.message : 'Unknown error');
+      return Response.json({ error: 'Calendar refresh failed; previously saved events remain available.' }, { status: 502 });
+    }
+  }, GET: async () => Response.json({ error: 'Use authenticated POST for Calendar refresh.' }, { status: 405, headers: { Allow: 'POST', 'Cache-Control': 'no-store' } }) } },
 });
