@@ -1,5 +1,4 @@
-import { createFileRoute, useLocation } from "@tanstack/react-router";
-import { CantonFrame } from "@/components/CantonFrame";
+import { createFileRoute } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/app/$")({
   head: ({ params }) => ({
@@ -12,11 +11,7 @@ export const Route = createFileRoute("/app/$")({
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
-  component: Page,
+  // Rendered by the /app layout's legacy view until this page is ported.
+  component: () => null,
 });
 
-function Page() {
-  const location = useLocation();
-  const path = location.pathname.replace(/^\/app/, "") + (location.searchStr || "");
-  return <CantonFrame initialPath={path} base="/app" />;
-}

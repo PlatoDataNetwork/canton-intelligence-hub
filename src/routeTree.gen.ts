@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as SplatRouteImport } from './routes/$'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as ApiDocsRouteImport } from './routes/api-docs'
+import { Route as AppRouteImport } from './routes/app'
 import { Route as CipIndexRouteImport } from './routes/cip-index'
 import { Route as CommunityRouteImport } from './routes/community'
 import { Route as DisclaimerRouteImport } from './routes/disclaimer'
@@ -41,6 +42,7 @@ import { Route as ApiPublicResearchRouteImport } from './routes/api/public/resea
 import { Route as ApiPublicResearchSearchRouteImport } from './routes/api/public/research-search'
 import { Route as ApiPublicResearchSuggestRouteImport } from './routes/api/public/research-suggest'
 import { Route as ApiPublicWhitepaperPdfRouteImport } from './routes/api/public/whitepaper-pdf'
+import { Route as AppWhitepapersIndexRouteImport } from './routes/app.whitepapers.index'
 import { Route as ApiPublicAiProxySplatRouteImport } from './routes/api/public/ai-proxy/$'
 
 const IndexRoute = IndexRouteImport.update({
@@ -61,6 +63,11 @@ const AboutRoute = AboutRouteImport.update({
 const ApiDocsRoute = ApiDocsRouteImport.update({
   id: '/api-docs',
   path: '/api-docs',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AppRoute = AppRouteImport.update({
+  id: '/app',
+  path: '/app',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CipIndexRoute = CipIndexRouteImport.update({
@@ -105,19 +112,19 @@ const ApiAgentRoute = ApiAgentRouteImport.update({
   getParentRoute: () => rootRouteImport,
 } as any)
 const AppIndexRoute = AppIndexRouteImport.update({
-  id: '/app/',
-  path: '/app/',
-  getParentRoute: () => rootRouteImport,
+  id: '/',
+  path: '/',
+  getParentRoute: () => AppRoute,
 } as any)
 const AppSplatRoute = AppSplatRouteImport.update({
-  id: '/app/$',
-  path: '/app/$',
-  getParentRoute: () => rootRouteImport,
+  id: '/$',
+  path: '/$',
+  getParentRoute: () => AppRoute,
 } as any)
 const AppCalendarRoute = AppCalendarRouteImport.update({
-  id: '/app/calendar',
-  path: '/app/calendar',
-  getParentRoute: () => rootRouteImport,
+  id: '/calendar',
+  path: '/calendar',
+  getParentRoute: () => AppRoute,
 } as any)
 const ApiPublicAgentProxyRoute = ApiPublicAgentProxyRouteImport.update({
   id: '/api/public/agent-proxy',
@@ -205,6 +212,11 @@ const ApiPublicWhitepaperPdfRoute = ApiPublicWhitepaperPdfRouteImport.update({
   path: '/api/public/whitepaper-pdf',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AppWhitepapersIndexRoute = AppWhitepapersIndexRouteImport.update({
+  id: '/whitepapers/',
+  path: '/whitepapers/',
+  getParentRoute: () => AppRoute,
+} as any)
 const ApiPublicAiProxySplatRoute = ApiPublicAiProxySplatRouteImport.update({
   id: '/api/public/ai-proxy/$',
   path: '/api/public/ai-proxy/$',
@@ -216,6 +228,7 @@ export interface FileRoutesByFullPath {
   '/$': typeof SplatRoute
   '/about': typeof AboutRoute
   '/api-docs': typeof ApiDocsRoute
+  '/app': typeof AppRouteWithChildren
   '/cip-index': typeof CipIndexRoute
   '/community': typeof CommunityRoute
   '/disclaimer': typeof DisclaimerRoute
@@ -244,6 +257,7 @@ export interface FileRoutesByFullPath {
   '/api/public/research-search': typeof ApiPublicResearchSearchRoute
   '/api/public/research-suggest': typeof ApiPublicResearchSuggestRoute
   '/api/public/whitepaper-pdf': typeof ApiPublicWhitepaperPdfRoute
+  '/app/whitepapers/': typeof AppWhitepapersIndexRoute
   '/api/public/ai-proxy/$': typeof ApiPublicAiProxySplatRoute
 }
 export interface FileRoutesByTo {
@@ -279,6 +293,7 @@ export interface FileRoutesByTo {
   '/api/public/research-search': typeof ApiPublicResearchSearchRoute
   '/api/public/research-suggest': typeof ApiPublicResearchSuggestRoute
   '/api/public/whitepaper-pdf': typeof ApiPublicWhitepaperPdfRoute
+  '/app/whitepapers': typeof AppWhitepapersIndexRoute
   '/api/public/ai-proxy/$': typeof ApiPublicAiProxySplatRoute
 }
 export interface FileRoutesById {
@@ -287,6 +302,7 @@ export interface FileRoutesById {
   '/$': typeof SplatRoute
   '/about': typeof AboutRoute
   '/api-docs': typeof ApiDocsRoute
+  '/app': typeof AppRouteWithChildren
   '/cip-index': typeof CipIndexRoute
   '/community': typeof CommunityRoute
   '/disclaimer': typeof DisclaimerRoute
@@ -315,6 +331,7 @@ export interface FileRoutesById {
   '/api/public/research-search': typeof ApiPublicResearchSearchRoute
   '/api/public/research-suggest': typeof ApiPublicResearchSuggestRoute
   '/api/public/whitepaper-pdf': typeof ApiPublicWhitepaperPdfRoute
+  '/app/whitepapers/': typeof AppWhitepapersIndexRoute
   '/api/public/ai-proxy/$': typeof ApiPublicAiProxySplatRoute
 }
 export interface FileRouteTypes {
@@ -324,6 +341,7 @@ export interface FileRouteTypes {
     | '/$'
     | '/about'
     | '/api-docs'
+    | '/app'
     | '/cip-index'
     | '/community'
     | '/disclaimer'
@@ -352,6 +370,7 @@ export interface FileRouteTypes {
     | '/api/public/research-search'
     | '/api/public/research-suggest'
     | '/api/public/whitepaper-pdf'
+    | '/app/whitepapers/'
     | '/api/public/ai-proxy/$'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -387,6 +406,7 @@ export interface FileRouteTypes {
     | '/api/public/research-search'
     | '/api/public/research-suggest'
     | '/api/public/whitepaper-pdf'
+    | '/app/whitepapers'
     | '/api/public/ai-proxy/$'
   id:
     | '__root__'
@@ -394,6 +414,7 @@ export interface FileRouteTypes {
     | '/$'
     | '/about'
     | '/api-docs'
+    | '/app'
     | '/cip-index'
     | '/community'
     | '/disclaimer'
@@ -422,6 +443,7 @@ export interface FileRouteTypes {
     | '/api/public/research-search'
     | '/api/public/research-suggest'
     | '/api/public/whitepaper-pdf'
+    | '/app/whitepapers/'
     | '/api/public/ai-proxy/$'
   fileRoutesById: FileRoutesById
 }
@@ -430,6 +452,7 @@ export interface RootRouteChildren {
   SplatRoute: typeof SplatRoute
   AboutRoute: typeof AboutRoute
   ApiDocsRoute: typeof ApiDocsRoute
+  AppRoute: typeof AppRouteWithChildren
   CipIndexRoute: typeof CipIndexRoute
   CommunityRoute: typeof CommunityRoute
   DisclaimerRoute: typeof DisclaimerRoute
@@ -438,9 +461,6 @@ export interface RootRouteChildren {
   ResearchRoute: typeof ResearchRoute
   Char91DotwellKnownChar93OauthProtectedResourceRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   ApiAgentRoute: typeof ApiAgentRoute
-  AppSplatRoute: typeof AppSplatRoute
-  AppCalendarRoute: typeof AppCalendarRoute
-  AppIndexRoute: typeof AppIndexRoute
   ApiPublicAgentProxyRoute: typeof ApiPublicAgentProxyRoute
   ApiPublicAnalystChatRoute: typeof ApiPublicAnalystChatRoute
   ApiPublicCalendarEventsRoute: typeof ApiPublicCalendarEventsRoute
@@ -489,6 +509,13 @@ declare module '@tanstack/react-router' {
       path: '/api-docs'
       fullPath: '/api-docs'
       preLoaderRoute: typeof ApiDocsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/app': {
+      id: '/app'
+      path: '/app'
+      fullPath: '/app'
+      preLoaderRoute: typeof AppRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/cip-index': {
@@ -549,24 +576,24 @@ declare module '@tanstack/react-router' {
     }
     '/app/': {
       id: '/app/'
-      path: '/app'
+      path: '/'
       fullPath: '/app/'
       preLoaderRoute: typeof AppIndexRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof AppRoute
     }
     '/app/$': {
       id: '/app/$'
-      path: '/app/$'
+      path: '/$'
       fullPath: '/app/$'
       preLoaderRoute: typeof AppSplatRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof AppRoute
     }
     '/app/calendar': {
       id: '/app/calendar'
-      path: '/app/calendar'
+      path: '/calendar'
       fullPath: '/app/calendar'
       preLoaderRoute: typeof AppCalendarRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof AppRoute
     }
     '/api/public/agent-proxy': {
       id: '/api/public/agent-proxy'
@@ -687,6 +714,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicWhitepaperPdfRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/app/whitepapers/': {
+      id: '/app/whitepapers/'
+      path: '/whitepapers'
+      fullPath: '/app/whitepapers/'
+      preLoaderRoute: typeof AppWhitepapersIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/api/public/ai-proxy/$': {
       id: '/api/public/ai-proxy/$'
       path: '/api/public/ai-proxy/$'
@@ -697,11 +731,28 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface AppRouteChildren {
+  AppSplatRoute: typeof AppSplatRoute
+  AppCalendarRoute: typeof AppCalendarRoute
+  AppIndexRoute: typeof AppIndexRoute
+  AppWhitepapersIndexRoute: typeof AppWhitepapersIndexRoute
+}
+
+const AppRouteChildren: AppRouteChildren = {
+  AppSplatRoute: AppSplatRoute,
+  AppCalendarRoute: AppCalendarRoute,
+  AppIndexRoute: AppIndexRoute,
+  AppWhitepapersIndexRoute: AppWhitepapersIndexRoute,
+}
+
+const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   SplatRoute: SplatRoute,
   AboutRoute: AboutRoute,
   ApiDocsRoute: ApiDocsRoute,
+  AppRoute: AppRouteWithChildren,
   CipIndexRoute: CipIndexRoute,
   CommunityRoute: CommunityRoute,
   DisclaimerRoute: DisclaimerRoute,
@@ -711,9 +762,6 @@ const rootRouteChildren: RootRouteChildren = {
   Char91DotwellKnownChar93OauthProtectedResourceRoute:
     Char91DotwellKnownChar93OauthProtectedResourceRoute,
   ApiAgentRoute: ApiAgentRoute,
-  AppSplatRoute: AppSplatRoute,
-  AppCalendarRoute: AppCalendarRoute,
-  AppIndexRoute: AppIndexRoute,
   ApiPublicAgentProxyRoute: ApiPublicAgentProxyRoute,
   ApiPublicAnalystChatRoute: ApiPublicAnalystChatRoute,
   ApiPublicCalendarEventsRoute: ApiPublicCalendarEventsRoute,

@@ -114,7 +114,7 @@ export function PartnerBar() {
   useEffect(() => {
     try {
       const stored = localStorage.getItem("ci-theme");
-      if (stored === "light" || stored === "dark") setTheme(stored);
+      if (stored === "light" || stored === "dark") { setTheme(stored); document.documentElement.setAttribute("data-theme", stored); }
       setSideHidden(localStorage.getItem("ci-side") === "1");
     } catch {
       /* storage unavailable */

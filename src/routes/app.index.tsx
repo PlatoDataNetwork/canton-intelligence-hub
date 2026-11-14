@@ -1,5 +1,4 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { CantonFrame } from "@/components/CantonFrame";
 
 export const Route = createFileRoute("/app/")({
   head: () => ({
@@ -14,5 +13,5 @@ export const Route = createFileRoute("/app/")({
       { name: "twitter:image", content: "https://canton.w3ai.io/og-image.png?v=3" },
     ],
   }),
-  component: () => <CantonFrame initialPath="" base="/app" />,
+  component: () => null,
 });

@@ -1,5 +1,4 @@
 import { createFileRoute } from '@tanstack/react-router';
-import { CantonFrame } from '@/components/CantonFrame';
 
 export const Route = createFileRoute('/app/calendar')({
   head: () => ({ meta: [
@@ -10,5 +9,5 @@ export const Route = createFileRoute('/app/calendar')({
     { property: 'og:type', content: 'website' },
     { name: 'twitter:card', content: 'summary_large_image' },
   ] }),
-  component: () => <CantonFrame initialPath='/calendar' base='/app' />,
+  component: () => null,
 });
