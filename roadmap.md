@@ -12,3 +12,4 @@
 - [x] Published logo check: logo loads on both live domains; disappearance not reproduced
 - [x] CIP modeled token gains, token comparison entry and compact market-style chart layout
 - [x] Home hero headline: Canton Open Intelligence / Network Index Protocol
+- [x] Canton Calendar: official live sources, month/agenda views, filters, event details and calendar export

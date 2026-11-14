@@ -23,8 +23,10 @@ import { Route as Char91DotwellKnownChar93OauthProtectedResourceRouteImport } fr
 import { Route as ApiAgentRouteImport } from './routes/api/agent'
 import { Route as AppIndexRouteImport } from './routes/app.index'
 import { Route as AppSplatRouteImport } from './routes/app.$'
+import { Route as AppCalendarRouteImport } from './routes/app.calendar'
 import { Route as ApiPublicAgentProxyRouteImport } from './routes/api/public/agent-proxy'
 import { Route as ApiPublicAnalystChatRouteImport } from './routes/api/public/analyst-chat'
+import { Route as ApiPublicCalendarEventsRouteImport } from './routes/api/public/calendar-events'
 import { Route as ApiPublicCantonArticleRouteImport } from './routes/api/public/canton-article'
 import { Route as ApiPublicCantonFeedRouteImport } from './routes/api/public/canton-feed'
 import { Route as ApiPublicCantonIndexRouteImport } from './routes/api/public/canton-index'
@@ -110,6 +112,11 @@ const AppSplatRoute = AppSplatRouteImport.update({
   path: '/app/$',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AppCalendarRoute = AppCalendarRouteImport.update({
+  id: '/app/calendar',
+  path: '/app/calendar',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicAgentProxyRoute = ApiPublicAgentProxyRouteImport.update({
   id: '/api/public/agent-proxy',
   path: '/api/public/agent-proxy',
@@ -118,6 +125,11 @@ const ApiPublicAgentProxyRoute = ApiPublicAgentProxyRouteImport.update({
 const ApiPublicAnalystChatRoute = ApiPublicAnalystChatRouteImport.update({
   id: '/api/public/analyst-chat',
   path: '/api/public/analyst-chat',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicCalendarEventsRoute = ApiPublicCalendarEventsRouteImport.update({
+  id: '/api/public/calendar-events',
+  path: '/api/public/calendar-events',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiPublicCantonArticleRoute = ApiPublicCantonArticleRouteImport.update({
@@ -201,9 +213,11 @@ export interface FileRoutesByFullPath {
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/api/agent': typeof ApiAgentRoute
   '/app/$': typeof AppSplatRoute
+  '/app/calendar': typeof AppCalendarRoute
   '/app/': typeof AppIndexRoute
   '/api/public/agent-proxy': typeof ApiPublicAgentProxyRoute
   '/api/public/analyst-chat': typeof ApiPublicAnalystChatRoute
+  '/api/public/calendar-events': typeof ApiPublicCalendarEventsRoute
   '/api/public/canton-article': typeof ApiPublicCantonArticleRoute
   '/api/public/canton-feed': typeof ApiPublicCantonFeedRoute
   '/api/public/canton-index': typeof ApiPublicCantonIndexRoute
@@ -232,9 +246,11 @@ export interface FileRoutesByTo {
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/api/agent': typeof ApiAgentRoute
   '/app/$': typeof AppSplatRoute
+  '/app/calendar': typeof AppCalendarRoute
   '/app': typeof AppIndexRoute
   '/api/public/agent-proxy': typeof ApiPublicAgentProxyRoute
   '/api/public/analyst-chat': typeof ApiPublicAnalystChatRoute
+  '/api/public/calendar-events': typeof ApiPublicCalendarEventsRoute
   '/api/public/canton-article': typeof ApiPublicCantonArticleRoute
   '/api/public/canton-feed': typeof ApiPublicCantonFeedRoute
   '/api/public/canton-index': typeof ApiPublicCantonIndexRoute
@@ -264,9 +280,11 @@ export interface FileRoutesById {
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/api/agent': typeof ApiAgentRoute
   '/app/$': typeof AppSplatRoute
+  '/app/calendar': typeof AppCalendarRoute
   '/app/': typeof AppIndexRoute
   '/api/public/agent-proxy': typeof ApiPublicAgentProxyRoute
   '/api/public/analyst-chat': typeof ApiPublicAnalystChatRoute
+  '/api/public/calendar-events': typeof ApiPublicCalendarEventsRoute
   '/api/public/canton-article': typeof ApiPublicCantonArticleRoute
   '/api/public/canton-feed': typeof ApiPublicCantonFeedRoute
   '/api/public/canton-index': typeof ApiPublicCantonIndexRoute
@@ -297,9 +315,11 @@ export interface FileRouteTypes {
     | '/.well-known/oauth-protected-resource'
     | '/api/agent'
     | '/app/$'
+    | '/app/calendar'
     | '/app/'
     | '/api/public/agent-proxy'
     | '/api/public/analyst-chat'
+    | '/api/public/calendar-events'
     | '/api/public/canton-article'
     | '/api/public/canton-feed'
     | '/api/public/canton-index'
@@ -328,9 +348,11 @@ export interface FileRouteTypes {
     | '/.well-known/oauth-protected-resource'
     | '/api/agent'
     | '/app/$'
+    | '/app/calendar'
     | '/app'
     | '/api/public/agent-proxy'
     | '/api/public/analyst-chat'
+    | '/api/public/calendar-events'
     | '/api/public/canton-article'
     | '/api/public/canton-feed'
     | '/api/public/canton-index'
@@ -359,9 +381,11 @@ export interface FileRouteTypes {
     | '/.well-known/oauth-protected-resource'
     | '/api/agent'
     | '/app/$'
+    | '/app/calendar'
     | '/app/'
     | '/api/public/agent-proxy'
     | '/api/public/analyst-chat'
+    | '/api/public/calendar-events'
     | '/api/public/canton-article'
     | '/api/public/canton-feed'
     | '/api/public/canton-index'
@@ -391,9 +415,11 @@ export interface RootRouteChildren {
   Char91DotwellKnownChar93OauthProtectedResourceRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   ApiAgentRoute: typeof ApiAgentRoute
   AppSplatRoute: typeof AppSplatRoute
+  AppCalendarRoute: typeof AppCalendarRoute
   AppIndexRoute: typeof AppIndexRoute
   ApiPublicAgentProxyRoute: typeof ApiPublicAgentProxyRoute
   ApiPublicAnalystChatRoute: typeof ApiPublicAnalystChatRoute
+  ApiPublicCalendarEventsRoute: typeof ApiPublicCalendarEventsRoute
   ApiPublicCantonArticleRoute: typeof ApiPublicCantonArticleRoute
   ApiPublicCantonFeedRoute: typeof ApiPublicCantonFeedRoute
   ApiPublicCantonIndexRoute: typeof ApiPublicCantonIndexRoute
@@ -509,6 +535,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppSplatRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/app/calendar': {
+      id: '/app/calendar'
+      path: '/app/calendar'
+      fullPath: '/app/calendar'
+      preLoaderRoute: typeof AppCalendarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/agent-proxy': {
       id: '/api/public/agent-proxy'
       path: '/api/public/agent-proxy'
@@ -521,6 +554,13 @@ declare module '@tanstack/react-router' {
       path: '/api/public/analyst-chat'
       fullPath: '/api/public/analyst-chat'
       preLoaderRoute: typeof ApiPublicAnalystChatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/calendar-events': {
+      id: '/api/public/calendar-events'
+      path: '/api/public/calendar-events'
+      fullPath: '/api/public/calendar-events'
+      preLoaderRoute: typeof ApiPublicCalendarEventsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/public/canton-article': {
@@ -632,9 +672,11 @@ const rootRouteChildren: RootRouteChildren = {
     Char91DotwellKnownChar93OauthProtectedResourceRoute,
   ApiAgentRoute: ApiAgentRoute,
   AppSplatRoute: AppSplatRoute,
+  AppCalendarRoute: AppCalendarRoute,
   AppIndexRoute: AppIndexRoute,
   ApiPublicAgentProxyRoute: ApiPublicAgentProxyRoute,
   ApiPublicAnalystChatRoute: ApiPublicAnalystChatRoute,
+  ApiPublicCalendarEventsRoute: ApiPublicCalendarEventsRoute,
   ApiPublicCantonArticleRoute: ApiPublicCantonArticleRoute,
   ApiPublicCantonFeedRoute: ApiPublicCantonFeedRoute,
   ApiPublicCantonIndexRoute: ApiPublicCantonIndexRoute,

@@ -104,7 +104,7 @@ function projGh(id) {
 /* ---------- navigation ---------- */
 const ROUTES = [
   ['Intelligence', [['', 'Overview'], ['registry', 'Registry'], ['github', 'GitHub'], ['explorer', 'Explorer'], ['index', 'Index']]],
-  ['Signals', [['feed', 'Feed'], ['research', 'Research'], ['spotlight', 'Spotlight'], ['whitepapers', 'Whitepapers'], ['universe', 'Galaxy']]],
+  ['Signals', [['feed', 'Feed'], ['calendar', 'Calendar'], ['research', 'Research'], ['spotlight', 'Spotlight'], ['whitepapers', 'Whitepapers'], ['universe', 'Galaxy']]],
   ['Analysis', [['graph', 'Graph'], ['adoption', 'Adoption'], ['divergence', 'Divergence'], ['community', 'Community']]],
   ['Provenance', [['coverage', 'Sources'], ['method', 'Methodology']]],
 ];
@@ -749,12 +749,13 @@ function route() {
   if (window.CantonWhitePaper) window.CantonWhitePaper.destroy();
   if (window.CantonUniverse) window.CantonUniverse.destroy();
   if (window.CantonExplorer) window.CantonExplorer.destroy();
+  if (window.CantonCalendar) window.CantonCalendar.destroy();
   if (seg0 === 'whitepaper') { location.replace('#/whitepapers/' + WP_SLUG); return; }
   if (seg0 === 'showcase') { location.replace('#/spotlight'); return; }
   drawNav({ project: 'registry', repo: 'github' }[seg0] || seg0);
   tip.style.display = 'none';
   ({ '': overview, registry: () => registry(q), project: () => project(decodeURIComponent(path.slice(8)), q), github, repo: () => repo(decodeURIComponent(path.slice(5))),
-     search: () => search(q), feed, research: () => research(path.split('/')[1]), spotlight, graph: () => graph(q), adoption, divergence, community, coverage, whitepapers: () => whitepapers(path.split('/')[1]), method, index: () => window.CantonIndex ? window.CantonIndex.render({ view, esc }) : (view.innerHTML = '<h1>Canton Index</h1><p class="lede">Refresh to load.</p>'), explorer: () => window.CantonExplorer ? window.CantonExplorer.render({ view, esc }) : (view.innerHTML = '<h1>Canton Explorer</h1><p class="lede">Refresh to load.</p>'), universe: () => window.CantonUniverse ? window.CantonUniverse.render({ view, esc }) : (view.innerHTML = '<h1>Canton Universe</h1><p class="lede">Refresh to load.</p>') }[seg0] || overview)();
+     search: () => search(q), feed, calendar: () => window.CantonCalendar?.render({ view, esc }), research: () => research(path.split('/')[1]), spotlight, graph: () => graph(q), adoption, divergence, community, coverage, whitepapers: () => whitepapers(path.split('/')[1]), method, index: () => window.CantonIndex ? window.CantonIndex.render({ view, esc }) : (view.innerHTML = '<h1>Canton Index</h1><p class="lede">Refresh to load.</p>'), explorer: () => window.CantonExplorer ? window.CantonExplorer.render({ view, esc }) : (view.innerHTML = '<h1>Canton Explorer</h1><p class="lede">Refresh to load.</p>'), universe: () => window.CantonUniverse ? window.CantonUniverse.render({ view, esc }) : (view.innerHTML = '<h1>Canton Universe</h1><p class="lede">Refresh to load.</p>') }[seg0] || overview)();
   if (window.__ciKeepScroll) window.__ciKeepScroll = false; else window.scrollTo(0, 0);
   try { if (parent !== window) parent.postMessage({ type: 'ci:route', path: location.hash.replace(/^#\/?/, '') }, location.origin); } catch (e) {}
 }
