@@ -28,4 +28,4 @@ export const NAV_ICONS: Record<string, string> = {
 };
 
 /** Dashboard pages rendered natively in React; everything else still loads the legacy view. */
-export const NATIVE_PAGES = new Set(["whitepapers", "research", "spotlight", "calendar", "feed", "search"]);
+export const NATIVE_PAGES = new Set(["whitepapers", "research", "spotlight", "calendar", "feed", "search", "registry"]);
