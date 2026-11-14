@@ -27,6 +27,7 @@ const PILLARS = [
   ["06", "Canton Galaxy", "The whole ecosystem rendered as an interactive 3D map — browse by category and open any company's details."],
   ["07", "Whitepapers", "The actual papers from Canton and registry companies, collected in one library you can read or download."],
   ["08", "Ask the Analyst", "A built-in research assistant that answers questions about the ecosystem from our own data, with sources."],
+  ["09", "Canton Calendar", "Official Canton events, network upgrades and community gatherings, with dates from the official calendars."],
 ];
 
 function Home() {
@@ -43,6 +44,7 @@ function Home() {
           <div className="site-ctas">
             <a href="/app" className="site-btn primary">Open the dashboard →</a>
             <Link to="/about" className="site-btn ghost">Read our mission</Link>
+            <a href="/app/calendar" className="site-btn ghost">Canton Calendar →</a>
           </div>
         </div>
       </section>
@@ -66,13 +68,14 @@ function Home() {
       <section className="site-band">
         <div className="site-sec">
           <div className="site-eyebrow">What you get</div>
-          <h2 className="site-h2">Eight lenses on one ecosystem.</h2>
+          <h2 className="site-h2">Nine lenses on one ecosystem.</h2>
           <div className="site-grid">
             {PILLARS.map(([n, t, d]) => (
               <div className="site-card" key={n}>
                 <span className="site-num">{n}</span>
                 <h3>{t}</h3>
                 <p>{d}</p>
+                {n === "09" && <a href="/app/calendar" className="site-btn ghost">Open Calendar →</a>}
               </div>
             ))}
           </div>
