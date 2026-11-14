@@ -11,7 +11,7 @@ import "@/agent/agent.css";
 const LINKS = [
   { to: "/about", label: "Mission" },
   { to: "/ecosystem", label: "Ecosystem" },
-  { to: "/cip-index", label: "CIP Index" },
+  { to: "https://canton.index.w3ai.io/", label: "Canton Index", app: true, ext: true },
   { to: "/research", label: "Research" },
   { to: "/app/calendar", label: "Calendar", app: true },
   { to: "/app/community", label: "Community", app: true },
@@ -39,7 +39,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
           <nav className="site-links">
             {LINKS.map((l) =>
               "app" in l ? (
-                <a key={l.to} href={l.to}>
+                <a key={l.to} href={l.to} {...("ext" in l ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
                   {l.label}
                 </a>
               ) : (
@@ -66,7 +66,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
           {menu && (
             <nav className="site-drawer" onClick={(e) => (e.target as Element).closest("a") && setMenu(false)}>
               {LINKS.map((l) =>
-                "app" in l ? <a key={l.to} href={l.to}>{l.label}</a> : <Link key={l.to} to={l.to} activeProps={{ className: "active" }}>{l.label}</Link>,
+                "app" in l ? <a key={l.to} href={l.to} {...("ext" in l ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{l.label}</a> : <Link key={l.to} to={l.to} activeProps={{ className: "active" }}>{l.label}</Link>,
               )}
               <div className="site-drawer-pills">
                 <a href="/app/feed" className="site-pill">Canton Feed <i className="site-dot" /></a>
@@ -84,7 +84,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
           <nav>
             {LINKS.map((l) =>
               "app" in l ? (
-                <a key={l.to} href={l.to}>{l.label}</a>
+                <a key={l.to} href={l.to} {...("ext" in l ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{l.label}</a>
               ) : (
                 <Link key={l.to} to={l.to}>{l.label}</Link>
               ),
