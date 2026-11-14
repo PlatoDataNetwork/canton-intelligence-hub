@@ -13,6 +13,7 @@ const LINKS = [
   { to: "/ecosystem", label: "Ecosystem" },
   { to: "/cip-index", label: "CIP Index" },
   { to: "/research", label: "Research" },
+  { to: "/app/calendar", label: "Calendar", app: true },
   { to: "/app/community", label: "Community", app: true },
   { to: "/disclaimer", label: "Disclaimer" },
   { to: "/api-docs", label: "API" },
