@@ -83,7 +83,7 @@
       $('dkFrame').innerHTML = html; $('dkZFrame').innerHTML = html;
       view.querySelectorAll('.dk-dots button').forEach((b, j) => b.classList.toggle('on', j === i));
       const h = `#/whitepapers/${key}/deck/${i + 1}`;
-      if (location.hash !== h) history.replaceState(null, '', h);
+      if (CIH.hash !== h) CIH.quiet(h);
       try { if (parent !== window) parent.postMessage({ type: 'ci:route', path: h.replace(/^#\/?/, '') }, location.origin); } catch (e) {}
     };
     const go = d => { i = Math.min(Math.max(i + d, 0), total - 1); draw(); };
@@ -118,4 +118,4 @@
 
   window.CantonDeck = { render, destroy, has: s => !!DECKS[s] };
 })();
-document.addEventListener('click', e => { const d = e.target.closest && e.target.closest('[data-deck]'); if (d) { e.preventDefault(); e.stopPropagation(); location.hash = '#/whitepapers/' + d.dataset.deck + '/deck'; } }, true);
+document.addEventListener('click', e => { const d = e.target.closest && e.target.closest('[data-deck]'); if (d) { e.preventDefault(); e.stopPropagation(); CIH.hash = '#/whitepapers/' + d.dataset.deck + '/deck'; } }, true);

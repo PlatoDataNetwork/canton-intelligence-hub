@@ -446,7 +446,7 @@
     const hash = `#/project/${encodeURIComponent(C.id)}?tab=analyst&r=${run.id}`;
     /* Update the deep link without a second hash-route render. The run view is
        painted by runTab, and no navigation is needed when streaming finishes. */
-    if (location.hash !== hash) history.replaceState(null, "", hash);
+    if (CIH.hash !== hash) CIH.quiet(hash);
     runTab(C, run, run.tab);
   }
 
@@ -572,7 +572,7 @@
         C.state.analystMode = "run";
         const r = s.runs[b.dataset.run];
         C.state.analystTab = r?.tab || "overview";
-        location.hash = `#/project/${encodeURIComponent(C.id)}?tab=analyst&r=${b.dataset.run}`;
+        CIH.hash = `#/project/${encodeURIComponent(C.id)}?tab=analyst&r=${b.dataset.run}`;
       };
     });
 
@@ -585,7 +585,7 @@
           C.state.analystMode = "library";
           C.state.analystRun = null;
           const hash = `#/project/${encodeURIComponent(C.id)}?tab=analyst&new=1`;
-          if (location.hash !== hash) location.hash = hash; else paint(C);
+          if (CIH.hash !== hash) CIH.hash = hash; else paint(C);
           return;
         }
         if (!run) return;

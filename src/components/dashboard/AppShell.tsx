@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useLocation, useRouter } from "@tanstack/react-router";
 import { AgentFab } from "@/agent/AgentFab";
+import { installBridge, startLegacy, goLegacy } from "./legacy-host";
 import { NAV_GROUPS, NAV_ICONS, NATIVE_PAGES } from "./nav";
 import "./dashboard.css";
 
@@ -29,55 +30,44 @@ export function AppShell({ children }: { children: ReactNode }) {
   const active = current.split(/[/?]/)[0] ?? "";
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const frameRef = useRef<HTMLIFrameElement>(null);
-  const framePathRef = useRef<string | null>(native ? null : current);
-  const [frameSrc, setFrameSrc] = useState<string | null>(native ? null : `/canton/index.html?v=80&embed=1#/${current}`);
+  const hostRef = useRef<HTMLDivElement>(null);
+  const [legacyOn, setLegacyOn] = useState(!native);
 
   useEffect(() => {
-    try { setCollapsed(localStorage.getItem("ci-side") === "1"); } catch { /* storage unavailable */ }
+    installBridge({ push: (h) => router.history.push(h), replace: (h) => router.history.replace(h) });
     const onToggle = () => {
       if (window.matchMedia("(max-width:900px)").matches) { setMobileOpen((o) => !o); return; }
       setCollapsed((c) => { try { localStorage.setItem("ci-side", c ? "0" : "1"); } catch { /* ignore */ } return !c; });
     };
+    try { setCollapsed(localStorage.getItem("ci-side") === "1"); } catch { /* storage unavailable */ }
     const onClose = () => setMobileOpen(false);
     window.addEventListener("ci:sidebar", onToggle);
     window.addEventListener("ci:close-drawer", onClose);
     return () => { window.removeEventListener("ci:sidebar", onToggle); window.removeEventListener("ci:close-drawer", onClose); };
-  }, []);
+  }, [router]);
 
-  // Keep the legacy view on the current page; load it lazily the first time a legacy page opens.
+  // Legacy pages render in-page; start the static dashboard the first time one opens.
   useEffect(() => {
     if (native) return;
-    if (!frameSrc) { framePathRef.current = current; setFrameSrc(`/canton/index.html?v=80&embed=1#/${current}`); return; }
-    if (framePathRef.current !== current) {
-      framePathRef.current = current;
-      frameRef.current?.contentWindow?.postMessage({ type: "ci:cmd", cmd: "go", path: current }, window.location.origin);
-    }
-  }, [native, current, frameSrc]);
+    if (!legacyOn) { setLegacyOn(true); return; }
+    if (hostRef.current) { startLegacy(current, hostRef.current); goLegacy(current); }
+  }, [native, current, legacyOn]);
 
-  // Legacy view navigations are mirrored into the address bar (replace: its own hash history already records Back).
-  useEffect(() => {
-    const onMessage = (e: MessageEvent) => {
-      if (e.origin !== window.location.origin || e.data?.type !== "ci:route") return;
-      const p = String(e.data.path || "");
-      framePathRef.current = p;
-      const next = "/app" + (p ? "/" + p : "");
-      if (next !== window.location.pathname + window.location.search) router.history.replace(next);
-    };
-    window.addEventListener("message", onMessage);
-    return () => window.removeEventListener("message", onMessage);
-  }, [router]);
+  // Old in-dashboard "#/path" links become normal /app navigation.
+  const onHostClick = (e: React.MouseEvent) => {
+    const a = (e.target as HTMLElement).closest("a");
+    const h = a?.getAttribute("href");
+    if (!h || !h.startsWith("#/") || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+    e.preventDefault();
+    router.history.push("/app/" + h.slice(2));
+  };
 
   const go = (key: string) => (e: React.MouseEvent) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
     e.preventDefault();
     setMobileOpen(false);
     const href = "/app" + (key ? "/" + key : "");
-    if (!NATIVE_PAGES.has(key) && !native && frameSrc) {
-      framePathRef.current = key;
-      frameRef.current?.contentWindow?.postMessage({ type: "ci:cmd", cmd: "go", path: key }, window.location.origin);
-      router.history.replace(href);
-    } else router.history.push(href);
+    router.history.push(href);
   };
 
   return (
@@ -101,7 +91,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       </nav>
       <div className="ci-scrim" onClick={() => setMobileOpen(false)} />
       <div className="ci-main">
-        {frameSrc && <iframe ref={frameRef} className="canton-frame" src={frameSrc} title="Canton Open Intelligence" style={{ visibility: native ? "hidden" : "visible" }} />}
+        {legacyOn && <div ref={hostRef} className="ci-page ci-host" onClick={onHostClick} style={{ display: native ? "none" : undefined }}><main id="view"><p className="lede">Loading…</p></main><div className="tip" id="tip" /></div>}
         {native && <div className="ci-page">{children}</div>}
       </div>
       <AgentFab />

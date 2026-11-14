@@ -1,0 +1,59 @@
+/**
+ * Runs the static dashboard (public/canton/*.js) inside the /app document instead of an iframe.
+ * Its scripts read/write routes through window.CIH; here CIH maps "#/path" to "/app/path".
+ */
+type Nav = { push: (href: string) => void; replace: (href: string) => void };
+type CIHT = { host: boolean; hash: string; replace: (v: string) => void; quiet: (v: string) => void; listen: (f: () => void) => void; abs: (u: string) => string; scroller: HTMLElement | null };
+declare global { interface Window { CIH?: CIHT } }
+
+const SCRIPTS = ["research.config.js?v=2", "research.js?v=5", "embeddable.js?v=1", "company.js?v=107", "feed.js?v=28", "whitepaper.js?v=7", "deck.js?v=2", "universe.js?v=orb2", "explorer.js?v=6", "cip-chart.js?v=2", "cip-nav.js?v=2", "canton-index.js?v=8", "calendar.js?v=4", "app.js?v=54"];
+const STYLES = ["host.css?v=1", "cip-chart.css?v=2", "calendar.css?v=3"];
+
+let current = "";
+let listeners: Array<() => void> = [];
+let nav: Nav | null = null;
+let started = false;
+
+const toApp = (h: string) => { const p = h.replace(/^#\/?/, ""); return "/app" + (p ? "/" + p : ""); };
+
+/** Defines the host bridge; safe to call repeatedly. */
+export function installBridge(n: Nav) {
+  nav = n;
+  if (window.CIH?.host) return;
+  window.CIH = {
+    host: true,
+    get hash() { return "#/" + current; },
+    set hash(v: string) { nav?.push(toApp(v)); },
+    replace(v: string) { nav?.replace(toApp(v)); },
+    quiet(v: string) { const next = toApp(v); current = v.replace(/^#\/?/, ""); if (window.location.pathname + window.location.search !== next) window.history.replaceState(window.history.state, "", next); },
+    listen(f: () => void) { listeners.push(f); },
+    abs(u: string) { return /^(https?:|\/)/.test(u) ? u : "/canton/" + u; },
+    scroller: null,
+  };
+}
+
+const load = (src: string) => new Promise<void>((resolve, reject) => {
+  const s = document.createElement("script");
+  s.src = "/canton/" + src; s.async = false; s.onload = () => resolve(); s.onerror = () => reject(new Error(src));
+  document.body.appendChild(s);
+});
+
+/** Loads the dashboard scripts once; app.js renders the current path when its data is ready. */
+export function startLegacy(path: string, scroller: HTMLElement) {
+  current = path;
+  window.CIH!.scroller = scroller;
+  if (started) { if (listeners.length) listeners.forEach((f) => f()); return; }
+  started = true;
+  for (const href of STYLES) { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/canton/" + href; document.head.appendChild(l); }
+  SCRIPTS.reduce((p, s) => p.then(() => load(s)), Promise.resolve()).catch(() => {
+    const v = document.getElementById("view");
+    if (v) v.innerHTML = '<h1>Dashboard not loaded</h1><p class="lede">Refresh the page to try again.</p>';
+  });
+}
+
+/** Re-renders the legacy view for a new path (no-op until app.js has registered its router). */
+export function goLegacy(path: string) {
+  if (path === current && started) return;
+  current = path;
+  listeners.forEach((f) => f());
+}

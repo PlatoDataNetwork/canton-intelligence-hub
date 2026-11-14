@@ -129,6 +129,7 @@ const NAV_ICONS = {
 };
 const navIcon = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${NAV_ICONS[k] || ''}</svg>`;
 function drawNav(cur) {
+  if (!nav) return;
   nav.innerHTML = '<div class="nav-scroll">' + ROUTES.map(([, items]) => items.map(([k, l]) => `<a href="#/${k}" class="${cur === k ? 'on' : ''}">${navIcon(k)}<span class="nav-label">${l}</span></a>`).join('')).join('<hr class="nav-sep">') +
     `<div class="stamp">Registry snapshot ${esc(R.generated)}<br>GitHub snapshot ${esc(G.generated)}<br>GitHub dashboards: authenticated API</div></div>` +
     `<div class="nav-account"><span class="nav-avatar">G</span><span class="nav-account-meta"><b>Guest</b><span>Connect wallet to sign in</span></span></div>`;
@@ -184,13 +185,13 @@ function overview() {
   <div class="grid g2">
     <div class="card"><h2>Developer momentum — Canton repositories</h2><p class="sub">Top scored repositories. Small figure = share of score weight actually measured.</p>
       <div class="scroll"><table><tr><th>Repository</th><th class="n">Commits 90d</th><th class="n">Contributors</th><th class="n">Momentum</th></tr>
-      ${top.map(r => `<tr class="row" onclick="location.hash='#/repo/${esc(r.full_name)}'"><td>${esc(r.full_name)}</td><td class="n">${num(r.analysis.windows['90d'].commits)}</td><td class="n">${num(r.analysis.windows['90d'].contributors)}</td><td class="n">${scoreHtml(r.momentum)}</td></tr>`).join('')}</table></div></div>
+      ${top.map(r => `<tr class="row" onclick="CIH.hash='#/repo/${esc(r.full_name)}'"><td>${esc(r.full_name)}</td><td class="n">${num(r.analysis.windows['90d'].commits)}</td><td class="n">${num(r.analysis.windows['90d'].contributors)}</td><td class="n">${scoreHtml(r.momentum)}</td></tr>`).join('')}</table></div></div>
     <div class="card"><h2>Canton Forum</h2><p class="sub">forum.canton.network public statistics, fetched ${esc((R.community.forum.fetched_at || '').slice(0, 10))}.</p>
       ${f ? `<div class="kpis"><div class="kpi"><b>${num(f.active_users_30_days)}</b><span>Active users, 30d</span></div><div class="kpi"><b>${num(f.posts_30_days)}</b><span>Posts, 30d</span></div><div class="kpi"><b>${num(f.topics_30_days)}</b><span>New topics, 30d</span></div><div class="kpi"><b>${num(f.users_count)}</b><span>Registered users</span></div></div>` : na('Forum statistics endpoint did not answer')}
       <p class="src" style="margin-top:14px">No other community platform is connected. <a href="#/community">Details</a></p></div>
   </div>
   <div class="card"><h2>What is live in this build</h2><p class="sub">Status of each module against the build brief.</p>
-    <table>${caps.map(([n, s, d, r]) => `<tr class="row" onclick="location.hash='#/${r}'"><td style="width:260px">${esc(n)}</td><td style="width:140px">${dot(capDot[s])} ${capWord[s]}</td><td style="color:var(--ink2)">${esc(d)}</td></tr>`).join('')}</table></div>`;
+    <table>${caps.map(([n, s, d, r]) => `<tr class="row" onclick="CIH.hash='#/${r}'"><td style="width:260px">${esc(n)}</td><td style="width:140px">${dot(capDot[s])} ${capWord[s]}</td><td style="color:var(--ink2)">${esc(d)}</td></tr>`).join('')}</table></div>`;
 }
 
 function registry(q) {
@@ -252,7 +253,7 @@ function registry(q) {
       </div></div>`; }).join('')}</div>${moreBtn}`;
       box.querySelectorAll('.pcard').forEach(c => {
         const flip = () => c.classList.toggle('flipped');
-        c.onclick = e => { const a0 = e.target.closest('a'); if (a0 && /^https?:/.test(a0.getAttribute('href') || '')) { e.stopPropagation(); return; } if (e.target.closest('a,button')) { e.stopPropagation(); const a = e.target.closest('a'); if (a) { e.preventDefault(); location.hash = a.getAttribute('href'); } return; } flip(); };
+        c.onclick = e => { const a0 = e.target.closest('a'); if (a0 && /^https?:/.test(a0.getAttribute('href') || '')) { e.stopPropagation(); return; } if (e.target.closest('a,button')) { e.stopPropagation(); const a = e.target.closest('a'); if (a) { e.preventDefault(); CIH.hash = a.getAttribute('href'); } return; } flip(); };
         c.onkeydown = e => { if ((e.key === 'Enter' || e.key === ' ') && e.target === c) { e.preventDefault(); flip(); } };
         c.querySelectorAll('.pc-analyse').forEach(b => { b.onclick = e => { e.stopPropagation(); e.preventDefault();
           const id = b.dataset.analyse, pr = R.projects.find(x => x.id === id);
@@ -264,7 +265,7 @@ function registry(q) {
       return;
     }
     box.innerHTML = `<div class="scroll"><table><tr><th>Project <span style="text-transform:none;letter-spacing:0">· ${num(rows.length)} of ${num(R.projects.length)}</span></th><th>Roles & utilities</th><th>Listed by</th><th>Adoption evidence</th><th class="n">Public code</th><th class="n">Record</th></tr>
-    ${rows.slice(0, state.regN).map(p => { const g = gh[p.id], v = VERIF[p.verification]; return `<tr class="row" onclick="location.hash='#/project/${p.id}'">
+    ${rows.slice(0, state.regN).map(p => { const g = gh[p.id], v = VERIF[p.verification]; return `<tr class="row" onclick="CIH.hash='#/project/${p.id}'">
       <td><div class="namecell">${logo(p)}<div><b style="font-weight:600">${esc(p.name)}</b><small>${esc(p.tagline?.text || p.descriptions[0]?.text || '')}</small></div></div></td>
       <td>${[...p.roles.filter(r => !r.startsWith('Apps (')), ...p.utilities].slice(0, 3).map(t => pill(esc(t))).join(' ') || (p.categories[0] ? pill(esc(p.categories[0]), '', 'Category per canton.wiki') : '<span class="na">none tagged</span>')}</td>
       <td>${dot(v[1])} ${v[0]}</td>
@@ -285,7 +286,7 @@ function registry(q) {
 
 function repoTable(repos, period) {
   return `<div class="scroll"><table><tr><th>Repository</th><th>State</th><th class="n">Commits ${period}</th><th class="n">Contributors</th><th class="n">Stars</th><th>Last human commit</th><th>Latest tag</th><th class="n">Momentum</th></tr>
-  ${repos.map(r => { const a = r.analysis; return `<tr class="row" onclick="location.hash='#/repo/${esc(r.full_name)}'"><td><b style="font-weight:500">${esc(r.full_name)}</b>${r.canton_reference ? ' ' + pill('Canton ref', 'blue', 'Name, description or topics mention Canton / Daml / Splice') : ''}<div class="src" style="max-width:420px">${esc(r.description || '')}</div></td>
+  ${repos.map(r => { const a = r.analysis; return `<tr class="row" onclick="CIH.hash='#/repo/${esc(r.full_name)}'"><td><b style="font-weight:500">${esc(r.full_name)}</b>${r.canton_reference ? ' ' + pill('Canton ref', 'blue', 'Name, description or topics mention Canton / Daml / Splice') : ''}<div class="src" style="max-width:420px">${esc(r.description || '')}</div></td>
     <td>${a ? `${dot({ active: 'good', slowing: 'warn', dormant: 'bad', archived: '' }[r.state])} ${r.state}` : `<span class="na" data-tip="${esc(r.unavailable_reason)}">${r.state.replace(/_/g, ' ')}</span>`}</td>
     <td class="n">${a ? num(a.windows[period].commits) : '—'}</td><td class="n">${a ? num(a.windows[period].contributors) : '—'}</td><td class="n">${num(r.stars)}</td>
     <td class="mono">${a ? esc(a.last_human_commit || '—') : esc((r.pushed_at || '').slice(0, 10))}</td><td class="mono">${a?.tags.latest ? esc(a.tags.latest.date) : '<span class="na">no tags</span>'}</td><td class="n">${scoreHtml(r.momentum)}</td></tr>`; }).join('')}</table></div>`;
@@ -362,15 +363,16 @@ function project(id, q) {
 /* Card "Analyse" button → open the project on the Analyst tab with the prompt library. */
 /* Inside the site frame, the Analyse button opens the Canton Agent focused on this project instead. */
 window.CIAnalyse = (id, p) => {
-  if (parent !== window && p) {
+  const agentTarget = parent !== window ? parent : (CIH.host ? window : null);
+  if (agentTarget && p) {
     const site = p.website || (p.links.find(l => l.type === 'website') || {}).url || '';
     const g = projGh(p.id);
-    parent.postMessage({ type: 'ci:analyse', project: { id: p.id, name: p.name, website: site,
+    agentTarget.postMessage({ type: 'ci:analyse', project: { id: p.id, name: p.name, website: site,
       category: [...(p.categories || []), ...(p.roles || [])].slice(0, 3).join(', '),
       summary: (p.tagline?.text || p.descriptions[0]?.text || '').slice(0, 600), git: g.repos.length } }, location.origin);
     return;
   }
-  location.hash = `#/project/${encodeURIComponent(id)}?tab=analyst&new=1`;
+  CIH.hash = `#/project/${encodeURIComponent(id)}?tab=analyst&new=1`;
 };
 
 function github() {
@@ -409,16 +411,16 @@ function github() {
     <div id="ghTable"></div></div>
   <div class="grid g2">
     <div class="card"><h2>Momentum alerts</h2><p class="sub">90 days vs the prior 90: down ≥60% from at least 15 commits, or up ≥100% to at least 30.</p>
-      ${alerts.length ? `<table><tr><th>Repository</th><th class="n">Prior 90d</th><th class="n">Last 90d</th><th class="n">Change</th></tr>${alerts.map(x => `<tr class="row" onclick="location.hash='#/repo/${esc(x.r.full_name)}'"><td>${esc(x.r.full_name)}</td><td class="n">${num(x.p)}</td><td class="n">${num(x.c)}</td><td class="n">${x.d == null ? 'new' : (x.d > 0 ? '▲ +' : '▼ ') + Math.round(100 * x.d) + '%'}</td></tr>`).join('')}</table>` : '<p class="src">No repository crosses either threshold.</p>'}</div>
+      ${alerts.length ? `<table><tr><th>Repository</th><th class="n">Prior 90d</th><th class="n">Last 90d</th><th class="n">Change</th></tr>${alerts.map(x => `<tr class="row" onclick="CIH.hash='#/repo/${esc(x.r.full_name)}'"><td>${esc(x.r.full_name)}</td><td class="n">${num(x.p)}</td><td class="n">${num(x.c)}</td><td class="n">${x.d == null ? 'new' : (x.d > 0 ? '▲ +' : '▼ ') + Math.round(100 * x.d) + '%'}</td></tr>`).join('')}</table>` : '<p class="src">No repository crosses either threshold.</p>'}</div>
     <div class="card"><h2>Dormant & slowing</h2><p class="sub">No human commit in 90+ days (slowing) or 365+ (dormant); at least 20 lifetime commits. Archived repositories excluded.</p>
-      ${dormant.length ? `<table><tr><th>Repository</th><th>State</th><th class="n">Idle days</th><th>Last human commit</th></tr>${dormant.map(r => `<tr class="row" onclick="location.hash='#/repo/${esc(r.full_name)}'"><td>${esc(r.full_name)}</td><td>${dot(r.state === 'dormant' ? 'bad' : 'warn')} ${r.state}</td><td class="n">${num(r.idle_days)}</td><td class="mono">${esc(r.analysis.last_human_commit)}</td></tr>`).join('')}</table>` : '<p class="src">None.</p>'}</div>
+      ${dormant.length ? `<table><tr><th>Repository</th><th>State</th><th class="n">Idle days</th><th>Last human commit</th></tr>${dormant.map(r => `<tr class="row" onclick="CIH.hash='#/repo/${esc(r.full_name)}'"><td>${esc(r.full_name)}</td><td>${dot(r.state === 'dormant' ? 'bad' : 'warn')} ${r.state}</td><td class="n">${num(r.idle_days)}</td><td class="mono">${esc(r.analysis.last_human_commit)}</td></tr>`).join('')}</table>` : '<p class="src">None.</p>'}</div>
   </div>
   <div class="grid g2">
     <div class="card"><h2>Release timeline</h2><p class="sub">Most recent git tags across analysed repositories.</p><table>${tags.map(t => `<tr><td class="mono" style="width:100px">${esc(t.date)}</td><td>${esc(t.repo)}</td><td class="mono">${esc(t.name)}</td></tr>`).join('') || '<tr><td class="src">No tags.</td></tr>'}</table></div>
     <div class="card"><h2>Contributor collaboration</h2><p class="sub">Repository pairs sharing contributors active in the last year (matched on commit e-mail, stored only as a hash; top 40 contributors per repository).</p><table><tr><th>Pair</th><th class="n">Shared</th></tr>${pairs.map(([k, v]) => `<tr><td>${esc(k)}</td><td class="n">${v}</td></tr>`).join('') || '<tr><td class="src">No shared contributors found.</td></tr>'}</table></div>
   </div>
   <div class="card"><h2>Pull requests & issues · 90 days</h2><p class="sub">From the GitHub search API. Collected for the most active repositories only while the API is unauthenticated; the rest read “not collected”.</p>
-    ${prAn.length ? `<div class="scroll"><table><tr><th>Repository</th><th class="n">PRs opened</th><th class="n">PRs merged</th><th class="n">Median merge time</th><th class="n">Issues opened</th><th class="n">Issues closed</th><th class="n">Open issues</th></tr>${prAn.map(r => { const a = r.activity; return `<tr class="row" onclick="location.hash='#/repo/${esc(r.full_name)}'"><td>${esc(r.full_name)}</td><td class="n">${num(a.prs_opened_90d)}</td><td class="n">${num(a.prs_merged_90d)}</td><td class="n">${a.pr_merge_hours_median != null ? (a.pr_merge_hours_median < 48 ? a.pr_merge_hours_median + ' h' : (a.pr_merge_hours_median / 24).toFixed(1) + ' d') : '—'}</td><td class="n">${num(a.issues_opened_90d)}</td><td class="n">${num(a.issues_closed_90d)}</td><td class="n">${num(a.issues_open_now)}</td></tr>`; }).join('')}</table></div>` : `<p>${na('GitHub search API quota not yet spent on this pass')} — not collected yet.</p>`}</div>
+    ${prAn.length ? `<div class="scroll"><table><tr><th>Repository</th><th class="n">PRs opened</th><th class="n">PRs merged</th><th class="n">Median merge time</th><th class="n">Issues opened</th><th class="n">Issues closed</th><th class="n">Open issues</th></tr>${prAn.map(r => { const a = r.activity; return `<tr class="row" onclick="CIH.hash='#/repo/${esc(r.full_name)}'"><td>${esc(r.full_name)}</td><td class="n">${num(a.prs_opened_90d)}</td><td class="n">${num(a.prs_merged_90d)}</td><td class="n">${a.pr_merge_hours_median != null ? (a.pr_merge_hours_median < 48 ? a.pr_merge_hours_median + ' h' : (a.pr_merge_hours_median / 24).toFixed(1) + ' d') : '—'}</td><td class="n">${num(a.issues_opened_90d)}</td><td class="n">${num(a.issues_closed_90d)}</td><td class="n">${num(a.issues_open_now)}</td></tr>`; }).join('')}</table></div>` : `<p>${na('GitHub search API quota not yet spent on this pass')} — not collected yet.</p>`}</div>
   ${pend.length ? `<div class="banner"><b>${pend.length} linked organisation${pend.length === 1 ? '' : 's'} not listed.</b> ${pend.map(([o, v]) => `${esc(o)} (${esc(v.status.replace(/_/g, ' '))})`).join(', ')}.</div>` : ''}`;
   const drawT = () => { const rows = scopeRepos.slice().sort((a, b) => (!!b.analysis - !!a.analysis) || sortF[state.ghSort](a, b)); $('#ghTable').innerHTML = repoTable(rows.slice(0, 60), per) + (rows.length > 60 ? `<p class="src">Showing 60 of ${rows.length}.</p>` : ''); };
   drawT();
@@ -475,7 +477,7 @@ function graph(q) {
   <div class="card">${nodes.length ? `<svg viewBox="0 0 ${W} ${H}" width="100%">${svg}<circle cx="${cx}" cy="${cy}" r="13" fill="#e6ff6a" stroke="#0b0b0c" stroke-width="3"/><text x="${cx}" y="${cy + 32}" fill="#f2f2f3" font-size="13" font-weight="600" text-anchor="middle">${esc(p.name)}</text></svg>` : '<p class="src">No relationships, repositories or roles found for this project in the crawled sources.</p>'}</div>
   <div class="card"><h2>Evidence</h2><p class="sub">${rel.length} relationship${rel.length === 1 ? '' : 's'}${Object.keys(neigh).length > 26 ? ` · graph shows the 26 most-connected of ${Object.keys(neigh).length} projects` : ''}.</p>
     <table><tr><th>Related project</th><th>Relationship</th><th>Evidence</th></tr>${rel.map(e => { const o = P[e.a === p.id ? e.b : e.a]; return `<tr><td style="white-space:nowrap"><a href="#/graph?focus=${o.id}">${esc(o.name)}</a></td><td style="white-space:nowrap">${KIND[e.kind]}</td><td style="color:var(--ink2)">${esc(e.evidence)}${e.url ? ' · ' + ext(e.url, 'source') : ''}</td></tr>`; }).join('') || '<tr><td class="src" colspan="3">None.</td></tr>'}</table></div>`;
-  $('#gq').onchange = e => { const hit = R.projects.find(x => x.name.toLowerCase() === e.target.value.toLowerCase()); if (hit) location.hash = '#/graph?focus=' + hit.id; };
+  $('#gq').onchange = e => { const hit = R.projects.find(x => x.name.toLowerCase() === e.target.value.toLowerCase()); if (hit) CIH.hash = '#/graph?focus=' + hit.id; };
 }
 
 function adoption() {
@@ -486,7 +488,7 @@ function adoption() {
   <div class="banner"><b>Read this as “what has been claimed”, not “what is true”.</b> No transaction volume, deployment or commercial activity is independently verified in this build, and no on-chain data is connected. A “production” or “volume” stage means a source used that language about the project.</div>
   <div class="card"><h2>Projects by highest evidenced stage</h2>${bars(R.stages.map(s => ({ label: STAGE_LABEL[s], v: st[s] || 0 })), { unit: 'projects' })}</div>
   <div class="card" style="padding:6px 8px"><div class="scroll"><table><tr><th>Project</th><th>Stage</th><th>Strongest supporting sentence</th><th class="n">News</th></tr>
-  ${rows.map(p => { const e = p.adoption.evidence[p.adoption.stage][0]; return `<tr class="row" onclick="location.hash='#/project/${p.id}'"><td><div class="namecell">${logo(p)}<b style="font-weight:600">${esc(p.name)}</b></div></td><td style="white-space:nowrap"><div class="stage" style="width:110px;margin:4px 0">${R.stages.map((s, i) => `<i class="${i <= p.adoption.stage_index && p.adoption.evidence[s] ? 'on' : ''}"></i>`).join('')}</div>${STAGE_LABEL[p.adoption.stage]}</td><td style="color:var(--ink2);max-width:520px">“${esc(e.quote.slice(0, 260))}${e.quote.length > 260 ? '…' : ''}” <span class="src">· ${esc(e.source)}${e.date ? ' · ' + esc(e.date) : ''}</span></td><td class="n">${p.adoption.news_mentions}</td></tr>`; }).join('')}</table></div></div>`;
+  ${rows.map(p => { const e = p.adoption.evidence[p.adoption.stage][0]; return `<tr class="row" onclick="CIH.hash='#/project/${p.id}'"><td><div class="namecell">${logo(p)}<b style="font-weight:600">${esc(p.name)}</b></div></td><td style="white-space:nowrap"><div class="stage" style="width:110px;margin:4px 0">${R.stages.map((s, i) => `<i class="${i <= p.adoption.stage_index && p.adoption.evidence[s] ? 'on' : ''}"></i>`).join('')}</div>${STAGE_LABEL[p.adoption.stage]}</td><td style="color:var(--ink2);max-width:520px">“${esc(e.quote.slice(0, 260))}${e.quote.length > 260 ? '…' : ''}” <span class="src">· ${esc(e.source)}${e.date ? ' · ' + esc(e.date) : ''}</span></td><td class="n">${p.adoption.news_mentions}</td></tr>`; }).join('')}</table></div></div>`;
 }
 
 function divergence() {
@@ -505,7 +507,7 @@ function divergence() {
   <p class="lede">Flags projects where public attention and engineering activity move in different directions. These are prompts for research, not evidence of commercial success or of misconduct.</p>
   <div class="banner"><b>Community side is a proxy.</b> Social engagement (X, LinkedIn, Discord, Telegram) is not connected, so “attention” here is the count of canton.network news items naming the project in the last 180 days against the 180 before. Engineering is human commits in the last 90 days against the prior 90, across repositories linked from the project's profile. Many institutions build in private repositories — absent public code is not a negative signal.</div>
   <div class="card" style="padding:6px 8px"><div class="scroll"><table><tr><th>Project</th><th>Signal</th><th class="n">News 180d</th><th class="n">Prior 180d</th><th class="n">Commits 90d</th><th class="n">Prior 90d</th><th class="n">Engineering trend</th></tr>
-  ${rows.map(x => `<tr class="row" onclick="location.hash='#/project/${x.p.id}'"><td><div class="namecell">${logo(x.p)}<b style="font-weight:600">${esc(x.p.name)}</b></div></td><td>${dot(x.sig[1])} ${x.sig[0]}</td><td class="n">${x.recent}</td><td class="n">${x.prior}</td><td class="n">${x.g.an.length ? num(x.g.c90) : '<span class="na">no public code</span>'}</td><td class="n">${x.g.an.length ? num(x.g.prev90) : '—'}</td><td class="n">${pct(x.dev)}</td></tr>`).join('') || '<tr><td colspan="7" class="src">No project crosses a threshold in this snapshot.</td></tr>'}</table></div></div>
+  ${rows.map(x => `<tr class="row" onclick="CIH.hash='#/project/${x.p.id}'"><td><div class="namecell">${logo(x.p)}<b style="font-weight:600">${esc(x.p.name)}</b></div></td><td>${dot(x.sig[1])} ${x.sig[0]}</td><td class="n">${x.recent}</td><td class="n">${x.prior}</td><td class="n">${x.g.an.length ? num(x.g.c90) : '<span class="na">no public code</span>'}</td><td class="n">${x.g.an.length ? num(x.g.prev90) : '—'}</td><td class="n">${pct(x.dev)}</td></tr>`).join('') || '<tr><td colspan="7" class="src">No project crosses a threshold in this snapshot.</td></tr>'}</table></div></div>
   <div class="card"><h2>Rules</h2><p class="sub" style="margin:0">Announcements up, engineering down: ≥2 news items in 180 days and more than the prior 180, with commits down ≥40% from at least 15. · Engineering strong, no recent announcements: ≥40 commits in 90 days, not declining, zero news items in 180 days. · Announcements, no public code linked: ≥3 news items in 180 days and no repository linked from either directory profile.</p></div>`;
 }
 
@@ -576,9 +578,9 @@ const spotFilter = () => { const q = document.getElementById('rsQ'), c = documen
   q.addEventListener('input', run); c.addEventListener('change', run); run(); };
 function loadSpotlights() {
   if (SPOTLIGHTS) return true;
-  fetch('research/spotlights.json?v=2').then(r => r.json()).then(j => {
+  fetch(CIH.abs('research/spotlights.json?v=2')).then(r => r.json()).then(j => {
     SPOTLIGHTS = j.map(x => ({ ...x, href: '#/research/' + x.id, kind: 'Spotlight', date: 'November 12, 2026', author: 'Infiniti Research' }));
-    const h = location.hash || '';
+    const h = CIH.hash || '';
     if (h.startsWith('#/research')) research(h.split('/')[2]);
     else if (h.startsWith('#/spotlight')) spotlight();
   }).catch(() => { SPOTLIGHTS = []; });
@@ -602,7 +604,7 @@ function research(sub) {
     <p class="lede">${esc(d.author)} · ${esc(d.date)}</p>
     <article class="rs-article"><p class="src">Loading article…</p></article>`;
     const art = view.querySelector('.rs-article');
-    fetch(d.file + '?v=3').then(r => { if (!r.ok) throw 0; return r.text(); }).then(h => { art.innerHTML = h; art.querySelectorAll('a[href^="http"]').forEach(a => { a.target = '_blank'; a.rel = 'noopener noreferrer'; }); }).catch(() => { art.innerHTML = '<p class="src">The article could not be loaded. Refresh to try again.</p>'; });
+    fetch(CIH.abs(d.file) + '?v=3').then(r => { if (!r.ok) throw 0; return r.text(); }).then(h => { art.innerHTML = h; art.querySelectorAll('a[href^="http"]').forEach(a => { a.target = '_blank'; a.rel = 'noopener noreferrer'; }); }).catch(() => { art.innerHTML = '<p class="src">The article could not be loaded. Refresh to try again.</p>'; });
     return;
   }
   view.innerHTML = `<div class="eyebrow">Research signals</div><h1>Research</h1><p class="lede">Published long-form research on the Canton Network and institutional tokenization.</p>
@@ -694,8 +696,8 @@ function search(q) {
     </aside>
     <div class="srch-results" id="srchResults">${t ? '<p class="lede">Searching…</p>' : '<p class="lede">Type a company, repository, topic or page name. Use the filters to narrow results.</p>'}</div>
   </div>`;
-  $('#srchForm').onsubmit = e => { e.preventDefault(); location.hash = url({ q: e.target.q.value.trim() }).slice(1); };
-  $('#srchFilters').onchange = e => { const f = e.target.dataset.f; if (f) location.hash = url({ [f]: e.target.type === 'checkbox' ? (e.target.checked ? '1' : '') : e.target.value }).slice(1); };
+  $('#srchForm').onsubmit = e => { e.preventDefault(); CIH.hash = url({ q: e.target.q.value.trim() }).slice(1); };
+  $('#srchFilters').onchange = e => { const f = e.target.dataset.f; if (f) CIH.hash = url({ [f]: e.target.type === 'checkbox' ? (e.target.checked ? '1' : '') : e.target.value }).slice(1); };
   if (!t) { $('#srchTabs').innerHTML = [['all', 'All', 0], ['projects', 'Projects', 0], ['research', 'Research', 0], ['repos', 'Repositories', 0], ['news', 'News', 0], ['pages', 'Pages', 0]].map(([k, l]) => `<a role="tab" class="${F.type === k ? 'on' : ''}" href="${url({ type: k })}">${l}<span>0</span></a>`).join(''); return; }
 
   const render = data => {
@@ -789,15 +791,15 @@ function wpReader(x) {
   <p class="src">Published by ${esc(x.company)}. Reproduced for reference with attribution; all rights remain with the publisher. Text was extracted automatically, so tables and figures may not appear — use the PDF or original for the authoritative version.</p>
   <article class="rs-article" id="wpBody"><p class="src">${x.text ? 'Loading full text…' : 'Full text is not available for this paper — open the PDF above.'}</p></article><section class="feed-attribution" style="max-width:780px;margin-top:2.5em"><h3>Sources &amp; attribution</h3><dl><div><dt>Publisher</dt><dd class="fa-name">${esc(x.company)}</dd></div><div><dt>Website</dt><dd><a href="https://${esc(x.host)}" target="_blank" rel="noopener noreferrer">${esc(x.host)}</a></dd></div><div><dt>Source URL</dt><dd><a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${esc(x.url)}</a></dd></div>${x.pdf ? `<div><dt>PDF copy</dt><dd><a href="${esc(wpPdf(x))}" target="_blank" rel="noopener">Download PDF</a></dd></div>` : ''}</dl><p class="feed-dmca-note">Full attribution under the Digital Millennium Copyright Act (DMCA), 17 U.S.C. § 512: this white paper was written and published by ${esc(x.company)}. It is reproduced here for reference and research, with its source linked above; all rights remain with ${esc(x.company)}, and nothing here implies endorsement by or affiliation with them. Rights holders may request correction, update or removal through the contact address published at infiniti.w3ai.io.</p></section>`;
   if (!x.text) return;
-  fetch('data/wp/' + x.slug + '.json?v=1').then(r => r.json()).then(j => {
+  fetch(CIH.abs('data/wp/') + x.slug + '.json?v=1').then(r => r.json()).then(j => {
     const b = document.getElementById('wpBody'); if (!b) return;
     b.innerHTML = wpFormat(j.paras, x) + (x.truncated ? '<p class="src">The rest of this paper is in the PDF or original.</p>' : '');
   }).catch(() => { const b = document.getElementById('wpBody'); if (b) b.innerHTML = '<p class="src">Could not load the text. Refresh to try again.</p>'; });
 }
 function whitepapers(sub) {
   if (sub) { const w = WHITEPAPERS.find(x => x.slug === sub); if (w) return whitepaper(w.slug); }
-  if (sub && WP_LIB) { location.replace('#/whitepapers'); return; }
-  if (!WP_LIB) { view.innerHTML = '<p class="src">Loading whitepapers…</p>'; fetch('data/whitepaper-library.json?v=2').then(r => r.json()).then(j => { WP_LIB = j.items || []; if ((location.hash || '').startsWith('#/whitepapers')) whitepapers(sub); }).catch(() => { WP_LIB = []; whitepapers(); }); return; }
+  if (sub && WP_LIB) { CIH.replace('#/whitepapers'); return; }
+  if (!WP_LIB) { view.innerHTML = '<p class="src">Loading whitepapers…</p>'; fetch(CIH.abs('data/whitepaper-library.json?v=2')).then(r => r.json()).then(j => { WP_LIB = j.items || []; if ((CIH.hash || '').startsWith('#/whitepapers')) whitepapers(sub); }).catch(() => { WP_LIB = []; whitepapers(); }); return; }
   const cos = new Set(WP_LIB.map(x => x.pid)).size;
   view.innerHTML = `<div class="eyebrow">Signals</div><h1>Whitepapers</h1><p class="lede">Canton research plus ${num(WP_LIB.length)} white papers from Canton and ${num(cos - 1)} registry companies — ${num(WP_LIB.filter(wpHas).length)} readable here.</p>
   <div class="rs-grid" style="margin-bottom:28px">${WHITEPAPERS.map(x => `<a class="rs-card" href="#/whitepapers/${x.slug}"><span class="rs-kind">${esc(x.kind)} · ${esc(x.date)}</span><h2>${esc(x.title)}</h2><p>${esc(x.desc)}</p><span class="rs-read">Read →</span>${window.CantonDeck?.has(x.slug) ? `<span class="rs-read" data-deck="${x.slug}">View 15-slide deck →</span>` : ''}</a>`).join('')}</div>
@@ -815,24 +817,24 @@ function whitepaper(slug) {
 }
 
 function route() {
-  const [path, qs] = location.hash.replace(/^#\/?/, '').split('?'), q = new URLSearchParams(qs || ''), seg0 = path.split('/')[0];
+  const [path, qs] = CIH.hash.replace(/^#\/?/, '').split('?'), q = new URLSearchParams(qs || ''), seg0 = path.split('/')[0];
   if (window.CantonFeed) window.CantonFeed.destroy();
   if (window.CantonWhitePaper) window.CantonWhitePaper.destroy();
   if (window.CantonUniverse) window.CantonUniverse.destroy();
   if (window.CantonExplorer) window.CantonExplorer.destroy();
   if (window.CantonCalendar) window.CantonCalendar.destroy();
   if (window.CantonDeck) window.CantonDeck.destroy();
-  if (seg0 === 'whitepaper') { location.replace('#/whitepapers/' + WP_SLUG); return; }
-  if (seg0 === 'showcase') { location.replace('#/spotlight'); return; }
+  if (seg0 === 'whitepaper') { CIH.replace('#/whitepapers/' + WP_SLUG); return; }
+  if (seg0 === 'showcase') { CIH.replace('#/spotlight'); return; }
   drawNav({ project: 'registry', repo: 'github' }[seg0] || seg0);
   tip.style.display = 'none';
   ({ '': overview, registry: () => registry(q), project: () => project(decodeURIComponent(path.slice(8)), q), github, repo: () => repo(decodeURIComponent(path.slice(5))),
      search: () => search(q), feed, calendar: () => window.CantonCalendar?.render({ view, esc }), research: () => research(path.split('/')[1]), spotlight, graph: () => graph(q), adoption, divergence, community, coverage, whitepapers: () => (path.split('/')[2] === 'deck' && window.CantonDeck) ? window.CantonDeck.render({ view, esc, slug: path.split('/')[1], n: path.split('/')[3] }) : whitepapers(path.split('/')[1]), method, index: () => window.CantonIndex ? window.CantonIndex.render({ view, esc }) : (view.innerHTML = '<h1>Canton Index</h1><p class="lede">Refresh to load.</p>'), explorer: () => window.CantonExplorer ? window.CantonExplorer.render({ view, esc }) : (view.innerHTML = '<h1>Canton Explorer</h1><p class="lede">Refresh to load.</p>'), universe: () => window.CantonUniverse ? window.CantonUniverse.render({ view, esc }) : (view.innerHTML = '<h1>Canton Universe</h1><p class="lede">Refresh to load.</p>') }[seg0] || overview)();
-  if (window.__ciKeepScroll) window.__ciKeepScroll = false; else window.scrollTo(0, 0);
-  try { if (parent !== window) parent.postMessage({ type: 'ci:route', path: location.hash.replace(/^#\/?/, '') }, location.origin); } catch (e) {}
+  if (window.__ciKeepScroll) window.__ciKeepScroll = false; else if (CIH.scroller) CIH.scroller.scrollTo(0, 0); else window.scrollTo(0, 0);
+  try { if (parent !== window) parent.postMessage({ type: 'ci:route', path: CIH.hash.replace(/^#\/?/, '') }, location.origin); } catch (e) {}
 }
-Promise.all(['data/registry.json', 'data/github.json', 'research/core-2026.json', 'research/library-2026.json'].map(u => fetch(u, { cache: 'no-store' }).then(r => { if (!r.ok) throw new Error(u + ' → HTTP ' + r.status); return r.json(); })))
+Promise.all(['data/registry.json', 'data/github.json', 'research/core-2026.json', 'research/library-2026.json'].map(u => fetch(CIH.abs(u), { cache: 'no-store' }).then(r => { if (!r.ok) throw new Error(u + ' → HTTP ' + r.status); return r.json(); })))
   .then(([r, g, core, articles]) => { R = r; G = g; RESEARCH_DOCS.push(...core.concat(articles).map(a => ({ ...a, href: '#/research/' + a.id }))); R.projects.forEach(p => P[p.id] = p); G.repos.forEach(x => x.projects.forEach(id => (repoBy[id] ||= []).push(x)));
-    window.addEventListener('hashchange', route); route(); })
+    CIH.listen(route); route(); })
   .catch(e => { view.innerHTML = `<h1>Data not loaded</h1><p class="lede">${esc(e.message)}. Run the pipeline (see README) and serve the project folder over HTTP.</p>`; });
 })();

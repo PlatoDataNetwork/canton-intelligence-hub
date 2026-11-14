@@ -85,7 +85,7 @@
     root = view;
     view.innerHTML = `<div class="wp-loading"><span class="loader"></span><div><b>Opening the ${D.short}</b><p>Loading the complete paper…</p></div></div>`;
     try {
-      const markdownResponse = await fetch(D.src, { signal: controller.signal });
+      const markdownResponse = await fetch(CIH.abs(D.src), { signal: controller.signal });
       if (!markdownResponse.ok) throw new Error(`White-paper source returned HTTP ${markdownResponse.status}`);
       const source = await markdownResponse.text();
       if (current !== renderId || root !== view) return;
