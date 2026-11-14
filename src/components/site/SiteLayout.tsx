@@ -32,8 +32,8 @@ export function SiteLayout({ children }: { children: ReactNode }) {
               translate="no"
               aria-label="Infiniti Signals — home"
             >
-              <img className="logo-dark" src="/partners/infiniti-signals.svg" alt="Infiniti Signals" width={163} height={25} />
-              <img className="logo-light" src="/partners/infiniti-signals-light.svg" alt="" aria-hidden="true" width={163} height={25} />
+              <img className="logo-dark" src="/partners/infiniti-signals.svg" alt="Infiniti Signals" width={174} height={25} />
+              <img className="logo-light" src="/partners/infiniti-signals-light.svg" alt="" aria-hidden="true" width={174} height={25} />
             </a>
           </div>
           <nav className="site-links">

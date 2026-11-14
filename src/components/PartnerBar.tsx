@@ -182,7 +182,7 @@ export function PartnerBar() {
           <img
             src="/partners/infiniti-signals.svg"
             alt="Infiniti Signals"
-            width={163}
+            width={174}
             height={25}
           />
         </a>
