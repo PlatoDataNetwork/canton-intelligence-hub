@@ -25,12 +25,12 @@ describe('Calendar refresh persistence during official-source outages', () => {
 
     await runCalendarSync();
 
-    const failed = state.writes.find(row => row.source === 'Canton Foundation');
-    const healthy = state.writes.find(row => row.source === 'Canton Network');
+    const failed = state.writes.find(row => row['source'] === 'Canton Foundation');
+    const healthy = state.writes.find(row => row['source'] === 'Canton Network');
     expect(failed).toMatchObject({ ok: false, events: savedEvents, last_success_at: previousTime, error: 'Official source unavailable or incomplete' });
-    expect(Date.parse(String(failed?.checked_at))).toBeGreaterThan(Date.parse(previousTime));
+    expect(Date.parse(String(failed?.['checked_at']))).toBeGreaterThan(Date.parse(previousTime));
     expect(healthy).toMatchObject({ ok: true, events: [], error: null });
-    expect(healthy?.last_success_at).toBe(healthy?.checked_at);
+    expect(healthy?.['last_success_at']).toBe(healthy?.['checked_at']);
     expect(state.writes).toHaveLength(2);
   });
 });
