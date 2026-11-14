@@ -102,6 +102,7 @@
           <div class="wp-actions">
             ${D.pdfs ? `<a class="action-btn primary" href="/api/public/whitepaper-pdf?slug=canton-deep-dive-dark" target="_blank" rel="noopener" download="Canton-Ecosystem-Whitepaper-Dark.pdf">Download dark PDF ↓</a>
             <a class="action-btn" href="/api/public/whitepaper-pdf?slug=canton-deep-dive-light" target="_blank" rel="noopener" download="Canton-Ecosystem-Whitepaper-Light.pdf">Download light PDF ↓</a>` : ''}
+            <a class="action-btn primary" href="#/whitepapers/${key in DOCS ? key : 'canton-network-ecosystem-deep-dive'}/deck">View 15-slide deck ⤢</a>
             <button class="action-btn" type="button" id="wpPrint">Print / save</button>
           </div>
         </header>

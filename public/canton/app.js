@@ -809,7 +809,7 @@ function whitepapers(sub) {
   if (!WP_LIB) { view.innerHTML = '<p class="src">Loading whitepapers…</p>'; fetch('data/whitepaper-library.json?v=2').then(r => r.json()).then(j => { WP_LIB = j.items || []; if ((location.hash || '').startsWith('#/whitepapers')) whitepapers(sub); }).catch(() => { WP_LIB = []; whitepapers(); }); return; }
   const cos = new Set(WP_LIB.map(x => x.pid)).size;
   view.innerHTML = `<div class="eyebrow">Signals</div><h1>Whitepapers</h1><p class="lede">Canton research plus ${num(WP_LIB.length)} white papers from Canton and ${num(cos - 1)} registry companies — ${num(WP_LIB.filter(wpHas).length)} readable here.</p>
-  <div class="rs-grid" style="margin-bottom:28px">${WHITEPAPERS.map(x => `<a class="rs-card" href="#/whitepapers/${x.slug}"><span class="rs-kind">${esc(x.kind)} · ${esc(x.date)}</span><h2>${esc(x.title)}</h2><p>${esc(x.desc)}</p><span class="rs-read">Read →</span></a>`).join('')}</div>
+  <div class="rs-grid" style="margin-bottom:28px">${WHITEPAPERS.map(x => `<a class="rs-card" href="#/whitepapers/${x.slug}"><span class="rs-kind">${esc(x.kind)} · ${esc(x.date)}</span><h2>${esc(x.title)}</h2><p>${esc(x.desc)}</p><span class="rs-read">Read →</span>${window.CantonDeck?.has(x.slug) ? `<span class="rs-read" data-deck="${x.slug}">View 15-slide deck →</span>` : ''}</a>`).join('')}</div>
   <h2 style="margin:0 0 10px">Canton and registry company white papers</h2>
   ${filterBar([...new Set(WP_LIB.map(x => x.category))].sort(), 'companies or papers')}
   <div class="pgrid" id="rsSpots">${WP_LIB.map(wpCard).join('')}</div>`;
@@ -830,12 +830,13 @@ function route() {
   if (window.CantonUniverse) window.CantonUniverse.destroy();
   if (window.CantonExplorer) window.CantonExplorer.destroy();
   if (window.CantonCalendar) window.CantonCalendar.destroy();
+  if (window.CantonDeck) window.CantonDeck.destroy();
   if (seg0 === 'whitepaper') { location.replace('#/whitepapers/' + WP_SLUG); return; }
   if (seg0 === 'showcase') { location.replace('#/spotlight'); return; }
   drawNav({ project: 'registry', repo: 'github' }[seg0] || seg0);
   tip.style.display = 'none';
   ({ '': overview, registry: () => registry(q), project: () => project(decodeURIComponent(path.slice(8)), q), github, repo: () => repo(decodeURIComponent(path.slice(5))),
-     search: () => search(q), feed, calendar: () => window.CantonCalendar?.render({ view, esc }), research: () => research(path.split('/')[1]), spotlight, graph: () => graph(q), adoption, divergence, community, coverage, whitepapers: () => whitepapers(path.split('/')[1]), method, index: () => window.CantonIndex ? window.CantonIndex.render({ view, esc }) : (view.innerHTML = '<h1>Canton Index</h1><p class="lede">Refresh to load.</p>'), explorer: () => window.CantonExplorer ? window.CantonExplorer.render({ view, esc }) : (view.innerHTML = '<h1>Canton Explorer</h1><p class="lede">Refresh to load.</p>'), universe: () => window.CantonUniverse ? window.CantonUniverse.render({ view, esc }) : (view.innerHTML = '<h1>Canton Universe</h1><p class="lede">Refresh to load.</p>') }[seg0] || overview)();
+     search: () => search(q), feed, calendar: () => window.CantonCalendar?.render({ view, esc }), research: () => research(path.split('/')[1]), spotlight, graph: () => graph(q), adoption, divergence, community, coverage, whitepapers: () => (path.split('/')[2] === 'deck' && window.CantonDeck) ? window.CantonDeck.render({ view, esc, slug: path.split('/')[1], n: path.split('/')[3] }) : whitepapers(path.split('/')[1]), method, index: () => window.CantonIndex ? window.CantonIndex.render({ view, esc }) : (view.innerHTML = '<h1>Canton Index</h1><p class="lede">Refresh to load.</p>'), explorer: () => window.CantonExplorer ? window.CantonExplorer.render({ view, esc }) : (view.innerHTML = '<h1>Canton Explorer</h1><p class="lede">Refresh to load.</p>'), universe: () => window.CantonUniverse ? window.CantonUniverse.render({ view, esc }) : (view.innerHTML = '<h1>Canton Universe</h1><p class="lede">Refresh to load.</p>') }[seg0] || overview)();
   if (window.__ciKeepScroll) window.__ciKeepScroll = false; else window.scrollTo(0, 0);
   try { if (parent !== window) parent.postMessage({ type: 'ci:route', path: location.hash.replace(/^#\/?/, '') }, location.origin); } catch (e) {}
 }
