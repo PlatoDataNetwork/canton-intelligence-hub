@@ -739,7 +739,7 @@ function search(q) {
   algoliaSearch(raw, F).then(render).catch(() => render(localSearch(raw, F)));
 }
 const WP_SLUG = 'canton-network-ecosystem-deep-dive';
-const WHITEPAPERS = [{ slug: WP_SLUG, kind: 'Deep dive', date: 'Nov 11, 2026', title: 'The Canton Network Ecosystem', desc: 'A deep dive white paper on the Canton Network, its participants and institutional tokenization — with full text and dark/light PDF editions.' }];
+const WHITEPAPERS = [{ slug: 'canton-index-protocol', kind: 'Protocol', date: 'Nov 13, 2026', title: 'Canton Index Protocol (CIP)', desc: 'Design, mathematics and economics of CIP: a daily-rebalanced basket holding Canton Coin at 50% and screened Canton ecosystem tokens at the other 50%.' }, { slug: WP_SLUG, kind: 'Deep dive', date: 'Nov 11, 2026', title: 'The Canton Network Ecosystem', desc: 'A deep dive white paper on the Canton Network, its participants and institutional tokenization — with full text and dark/light PDF editions.' }];
 let WP_LIB = null;
 const wpHas = x => x.text || x.pdf;
 const wpPdf = x => '/api/public/whitepaper-pdf?slug=' + encodeURIComponent(x.slug);
@@ -804,7 +804,7 @@ function wpReader(x) {
   }).catch(() => { const b = document.getElementById('wpBody'); if (b) b.innerHTML = '<p class="src">Could not load the text. Refresh to try again.</p>'; });
 }
 function whitepapers(sub) {
-  if (sub) { const w = WHITEPAPERS.find(x => x.slug === sub); if (w) return whitepaper(); }
+  if (sub) { const w = WHITEPAPERS.find(x => x.slug === sub); if (w) return whitepaper(w.slug); }
   if (sub && WP_LIB) { location.replace('#/whitepapers'); return; }
   if (!WP_LIB) { view.innerHTML = '<p class="src">Loading whitepapers…</p>'; fetch('data/whitepaper-library.json?v=2').then(r => r.json()).then(j => { WP_LIB = j.items || []; if ((location.hash || '').startsWith('#/whitepapers')) whitepapers(sub); }).catch(() => { WP_LIB = []; whitepapers(); }); return; }
   const cos = new Set(WP_LIB.map(x => x.pid)).size;
@@ -818,8 +818,8 @@ function whitepapers(sub) {
     c.onclick = e => { if (e.target.closest('a')) { e.stopPropagation(); return; } flip(); };
     c.onkeydown = e => { if ((e.key === 'Enter' || e.key === ' ') && e.target === c) { e.preventDefault(); flip(); } }; });
 }
-function whitepaper() {
-  if (window.CantonWhitePaper) window.CantonWhitePaper.render({ view, esc });
+function whitepaper(slug) {
+  if (window.CantonWhitePaper) window.CantonWhitePaper.render({ view, esc, slug });
   else view.innerHTML = '<h1>Canton Deep Dive</h1><p class="lede">The document reader could not be loaded. Refresh the page to try again.</p>';
 }
 

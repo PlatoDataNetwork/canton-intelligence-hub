@@ -4,14 +4,14 @@ const candidates: Candidate[] = [{ id: "canton-network", name: "CC", symbol: "CC
 const external: Candidate = { id: "a", name: "A", symbol: "A", pid: null };
 const market = (id: string, price: number): Market => ({ id, current_price: price, total_volume: 200000, market_cap: 2000000, price_change_percentage_24h: 0 });
 describe("Canton Index Protocol", () => {
-  it("targets 25% CC and divides 75% equally among the other constituents", () => {
-    expect(targetWeights(["canton-network", "a", "b"])).toEqual({ "canton-network": .25, a: .375, b: .375 });
+  it("targets 50% CC and divides 50% equally among the other constituents", () => {
+    expect(targetWeights(["canton-network", "a", "b"])).toEqual({ "canton-network": .5, a: .25, b: .25 });
   });
   it("rebalances every day, preserves value on reset, and compounds daily returns", () => {
     const result = buildProtocol([1, 2, 3].map(day => ({ day: `2026-11-0${day}`, captured_at: "", markets: [market("canton-network", 2 ** (day - 1)), market("a", 1), market("b", 1)] })), candidates);
     expect(result.rebalances).toEqual(["2026-11-01", "2026-11-02", "2026-11-03"]);
-    expect(result.series.map(x => x.v)).toEqual([1000, 1250, 1562.5]);
-    expect((result.units["canton-network"] ?? 0) * 4).toBe(1562.5 * .25);
+    expect(result.series.map(x => x.v)).toEqual([1000, 1500, 2250]);
+    expect((result.units["canton-network"] ?? 0) * 4).toBe(2250 * .5);
   });
   it("excludes stablecoins", () => { expect(eligibility({ ...external, stable: true }, market("a", 1))).not.toBeNull(); });
   it("requires at least $100,000 daily volume", () => {

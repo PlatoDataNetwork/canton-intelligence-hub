@@ -1,5 +1,5 @@
 export const CC_ID = "canton-network";
-export const RULES = { minVolume: 100_000, minMarketCap: 1_000_000, base: 1000, ccWeight: 0.25, rebalance: "daily", timezone: "UTC" };
+export const RULES = { minVolume: 100_000, minMarketCap: 1_000_000, base: 1000, ccWeight: 0.5, rebalance: "daily", timezone: "UTC" };
 export type Market = { id: string; current_price: number; market_cap: number; total_volume: number; price_change_percentage_24h: number | null };
 export type Candidate = { id: string; pid: string | null; name: string; symbol: string; native?: boolean; stable?: boolean; source?: string; connection?: string };
 export function eligibility(c: Candidate, m?: Market) {
@@ -13,7 +13,7 @@ export function targetWeights(ids: string[]) {
   const unique = [...new Set(ids)];
   const others = unique.filter(id => id !== CC_ID);
   if (!unique.includes(CC_ID) || !others.length) return {} as Record<string, number>;
-  return Object.fromEntries(unique.map(id => [id, id === CC_ID ? 0.25 : 0.75 / others.length]));
+  return Object.fromEntries(unique.map(id => [id, id === CC_ID ? 0.5 : 0.5 / others.length]));
 }
 export function tokenNav(reserveUsd: number, liabilitiesUsd: number, circulatingSupply: number) {
   return circulatingSupply > 0 ? (reserveUsd - liabilitiesUsd) / circulatingSupply : null;

@@ -2,12 +2,12 @@ import { createFileRoute } from "@tanstack/react-router";
 import { SiteLayout, meta } from "@/components/site/SiteLayout";
 
 export const Route = createFileRoute("/cip-index")({
-  head: () => meta("Canton Index Protocol — CIP Index", "Explore CIP: a daily-rebalanced Canton ecosystem reference basket with 25% Canton Coin, constituent prices, transparent methodology and modeled token NAV."),
+  head: () => meta("Canton Index Protocol — CIP Index", "Explore CIP: a daily-rebalanced Canton ecosystem reference basket with 50% Canton Coin, constituent prices, transparent methodology and modeled token NAV."),
   component: CipIndex,
 });
 
 const SECTIONS = [
-  ["Allocation", "25% Canton Coin", "Canton Coin anchors the basket at each daily reset. The remaining 75% is divided equally among eligible Canton-connected project tokens."],
+  ["Allocation", "50% Canton Coin", "Canton Coin anchors the basket at each daily reset. The remaining 50% is divided equally among eligible Canton-connected project tokens."],
   ["Rebalancing", "A daily reset", "Each day’s observed prices first value the existing basket, then reset its allocations. Between resets, weights drift with prices; rebalancing alone creates no profit."],
   ["Constituents", "Public prices, clear eligibility", "Review prices, 24-hour changes, market caps, volumes and source links. Stablecoins are excluded; candidates must pass the stated liquidity screens."],
   ["Methodology", "Math you can inspect", "Follow the weighted daily returns, compounding and modeled unit counts. Historical CIP levels use observed baskets, not today’s membership projected backward."],
@@ -21,7 +21,7 @@ function CipIndex() {
       <section className="site-page-head">
         <div className="site-eyebrow">CIP Index</div>
         <h1 className="site-h2">Canton Index Protocol</h1>
-        <p className="site-p">25% Canton Coin. 75% Canton-connected projects. A transparent basket, balanced daily.</p>
+        <p className="site-p">50% Canton Coin. 50% Canton-connected projects. A transparent basket, balanced daily.</p>
         <div className="site-ctas">
           <a href="/app/index" className="site-btn primary">Open CIP Index →</a>
         </div>

@@ -73,14 +73,19 @@
     controller = null; observer = null; root = null;
   }
 
-  async function render({ view, esc }) {
+  const DOCS = {
+    'canton-network-ecosystem-deep-dive': { src: 'data/whitepaper.md', short: 'Canton Deep Dive', kicker: 'Infiniti Signals · Community Intelligence Brief', title: 'The Canton Network<br>Ecosystem', subtitle: 'A Deep Dive White Paper', prepared: 'Prepared for the Canton Community Dashboard · November 2026', meta: ['Nov 11, 2026', '@Bryan', '14-page PDF'], pdfs: true },
+    'canton-index-protocol': { src: 'data/cip-whitepaper.md?v=1', short: 'CIP Whitepaper', kicker: 'Canton Index Protocol · Whitepaper', title: 'Canton Index Protocol<br>(CIP)', subtitle: 'Open Intelligence for the Canton Network', prepared: 'Reference basket · token not issued · CC-BY-4.0', meta: ['Nov 13, 2026', '50% Canton Coin', '13 constituents'], pdfs: false },
+  };
+  async function render({ view, esc, slug: key }) {
+    const D = DOCS[key] || DOCS['canton-network-ecosystem-deep-dive'];
     destroy();
     const current = ++renderId;
     controller = new AbortController();
     root = view;
-    view.innerHTML = `<div class="wp-loading"><span class="loader"></span><div><b>Opening the Canton Deep Dive</b><p>Loading the complete paper and both PDF editions…</p></div></div>`;
+    view.innerHTML = `<div class="wp-loading"><span class="loader"></span><div><b>Opening the ${D.short}</b><p>Loading the complete paper…</p></div></div>`;
     try {
-      const markdownResponse = await fetch('data/whitepaper.md', { signal: controller.signal });
+      const markdownResponse = await fetch(D.src, { signal: controller.signal });
       if (!markdownResponse.ok) throw new Error(`White-paper source returned HTTP ${markdownResponse.status}`);
       const source = await markdownResponse.text();
       if (current !== renderId || root !== view) return;
@@ -88,21 +93,21 @@
       view.innerHTML = `<article class="wp-page">
         <header class="wp-cover">
           <div class="wp-brand notranslate" translate="no"><span class="wp-brand-mark">∞</span><span>Infiniti <b>Signals</b></span></div>
-          <div class="wp-kicker">Infiniti Signals · Community Intelligence Brief</div>
-          <h1>The Canton Network<br>Ecosystem</h1>
-          <p class="wp-subtitle">A Deep Dive White Paper</p>
+          <div class="wp-kicker">${D.kicker}</div>
+          <h1>${D.title}</h1>
+          <p class="wp-subtitle">${D.subtitle}</p>
           <div class="wp-cover-rule"></div>
-          <p class="wp-prepared">Prepared for the Canton Community Dashboard · November 2026</p>
-          <div class="wp-meta"><span>Nov 11, 2026</span><span>@Bryan</span><span>14-page PDF</span><span>${sourceCount} sources</span></div>
+          <p class="wp-prepared">${D.prepared}</p>
+          <div class="wp-meta">${D.meta.map(m => `<span>${m}</span>`).join('')}${sourceCount ? `<span>${sourceCount} sources</span>` : ''}</div>
           <div class="wp-actions">
-            <a class="action-btn primary" href="/api/public/whitepaper-pdf?slug=canton-deep-dive-dark" target="_blank" rel="noopener" download="Canton-Ecosystem-Whitepaper-Dark.pdf">Download dark PDF ↓</a>
-            <a class="action-btn" href="/api/public/whitepaper-pdf?slug=canton-deep-dive-light" target="_blank" rel="noopener" download="Canton-Ecosystem-Whitepaper-Light.pdf">Download light PDF ↓</a>
+            ${D.pdfs ? `<a class="action-btn primary" href="/api/public/whitepaper-pdf?slug=canton-deep-dive-dark" target="_blank" rel="noopener" download="Canton-Ecosystem-Whitepaper-Dark.pdf">Download dark PDF ↓</a>
+            <a class="action-btn" href="/api/public/whitepaper-pdf?slug=canton-deep-dive-light" target="_blank" rel="noopener" download="Canton-Ecosystem-Whitepaper-Light.pdf">Download light PDF ↓</a>` : ''}
             <button class="action-btn" type="button" id="wpPrint">Print / save</button>
           </div>
         </header>
         <div class="wp-layout">
           <aside class="wp-toc"><details open><summary>Contents <span>${document.headings.length} sections</span></summary><nav aria-label="White-paper contents">${contents(document.headings, esc)}</nav></details><div class="wp-toc-note">Research as of November 2026<br>Infiniti Signals</div></aside>
-          <div class="wp-document"><div class="wp-reading-label">Canton Deep Dive <span>Full text</span></div><div class="wp-article">${document.html}</div>
+          <div class="wp-document"><div class="wp-reading-label">${D.short} <span>Full text</span></div><div class="wp-article">${document.html}</div>
             <footer class="wp-footer"><div class="wp-footer-brand notranslate" translate="no">Infiniti Signals</div><p>This brief is prepared by Infiniti Signals for the Canton Community Dashboard. It synthesizes publicly available data and reporting as of November 2026 and should not be construed as financial, investment, or legal advice. Figures cited from third-party and self-reported sources may be revised; see Sources for provenance.</p><button type="button" class="action-btn" id="wpTop">Back to top ↑</button></footer>
           </div>
         </div>
@@ -126,8 +131,8 @@
       view.querySelector('#wpTop').onclick = () => window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     } catch (error) {
       if (error.name === 'AbortError' || current !== renderId) return;
-      view.innerHTML = `<div class="wp-error"><div class="eyebrow">Provenance</div><h1>Canton Deep Dive</h1><p>The document could not be loaded. ${esc(error.message)}</p><button type="button" class="action-btn" id="wpRetry">Try again</button></div>`;
-      view.querySelector('#wpRetry').onclick = () => render({ view, esc });
+      view.innerHTML = `<div class="wp-error"><div class="eyebrow">Provenance</div><h1>${D.short}</h1><p>The document could not be loaded. ${esc(error.message)}</p><button type="button" class="action-btn" id="wpRetry">Try again</button></div>`;
+      view.querySelector('#wpRetry').onclick = () => render({ view, esc, slug: key });
     }
   }
 
