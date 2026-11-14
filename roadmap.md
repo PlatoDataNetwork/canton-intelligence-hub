@@ -1,24 +1,8 @@
 # Roadmap
-- [x] Canton Index section (equal-dollar, monthly rebalanced, SIP logic) + Explorer card
-- [x] Explorer: taller tx/day chart with 30D/60D/90D/1Y/5Y views
-- [x] Explorer: stat cards 5 across, 3 rows (15 cards)
-- [x] Canton Index Protocol: 25% CC, daily rebalance, five additional token candidates
-- [x] SIP-reference methodology, constituent cards, and theoretical CIP token NAV; distinguish modeled backing from actual reserves
-- [x] Durable daily market snapshots, math tests, and live page verification
-- [x] Website header: CIP Index after Ecosystem, linking to a dedicated CIP page and the index dashboard
-- [x] CIP dashboard: chart beneath summary cards, SIP-style benchmark comparison, contribution bars and observed daily data
-- [x] CIP chart: constituent dropdown, category filter, distinct series colors, hover/pinned details and keyboard navigation
-- [x] CIP NAV: fixed 100,000,000 modeled token float, composition-based valuation and per-token holdings
-- [x] Published logo check: logo loads on both live domains; disappearance not reproduced
-- [x] CIP modeled token gains, token comparison entry and compact market-style chart layout
-- [x] Home hero headline: Canton Open Intelligence / Network Index Protocol
-- [x] Canton Calendar: official live sources, month/agenda views, filters, event details and calendar export
-- [x] Calendar: five-minute automatic refresh while open, duplicate removal, observed reschedules, official cancellations and per-source check timestamps
-- [x] Add 20 source-backed, 1,000-word Canton research articles in the existing format to both research lists; verify readers and search.
-- [x] Verify Calendar desktop/mobile views, filters, details and downloads; fix stale selection and crowded-day expansion.
-- [x] Test duplicate events, cancellations, reschedules and source outages while preserving last successful listings.
-- [x] Implement protected server-side five-minute refresh; create schedule, store official snapshots and verify callback/readback in preview. Publish/redeploy activates the new callback on the live hosts.
-- [x] Add Google Calendar, Apple Calendar and Outlook subscription options backed by a same-origin ICS feed; verify feed, stable identities, cancellations and mobile controls. Provider-account subscription completion remains external.
-- [x] Deploy the Calendar callback and verify two consecutive production five-minute runs without a browser (12:45 and 12:50 UTC).
-- [x] Verify failed-source retention through the full refresh/persistence test and public production readback; real Network failure retained its empty snapshot and success time at 12:45, then recovered at 12:50.
-- [ ] Calendar loading fix is deployed on Lovable; canton.w3ai.io awaits the owner's Vercel redeployment with the latest committed code.
+
+- [ ] Switch dashboard search (/app/search) to Algolia
+  - [ ] Link Algolia connection via connect card (user pastes API key securely; app ID QJ6HNLBSO1)
+  - [ ] Resolve index name, create index settings in code
+  - [ ] Build indexing path (server-side, via gateway) for registry/research/feed/whitepaper records
+  - [ ] Replace /app/search frontend querying with algoliasearch/lite using the public search key
+  - [ ] Verify search end-to-end in preview
