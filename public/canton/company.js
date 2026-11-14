@@ -207,7 +207,7 @@
     root.onclick = e => {
       const t = e.target.closest('[data-lang],[data-repo],[data-sort],[data-q],#ghdCsv'); if (!t) return;
       if (t.id === 'ghdCsv') { const owners = (GHP.projects[C.id] || []).map(o => GHP.owners[o]).filter(Boolean), rows = owners.flatMap(o => o.repos), cols = ['full', 'desc', 'lang', 'stars', 'forks', 'watchers', 'issues', 'size', 'license', 'fork', 'archived', 'created', 'pushed', 'homepage'];
-        const csv = [cols.join(','), ...rows.map(r => cols.map(c => `"${String(r[c] ?? '').replace(/"/g, '""')}"`).join(','))].join('\n'); const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = C.id + '-github-repositories.csv'; a.click(); return; }
+        const csv = [cols.join(','), ...rows.map(r => cols.map(c => { let v = String(r[c] ?? ''); if (/^[=+\-@\t\r]/.test(v)) v = "'" + v; return `"${v.replace(/"/g, '""')}"`; }).join(','))].join('\n'); const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = C.id + '-github-repositories.csv'; a.click(); return; }
       e.preventDefault();
       if (t.dataset.lang != null) ghUI.lang = ghUI.lang === t.dataset.lang ? '' : t.dataset.lang;
       else if (t.dataset.repo != null) ghUI.repo = t.dataset.repo;
