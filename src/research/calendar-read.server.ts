@@ -4,8 +4,8 @@ import { deduplicateEvents, type CalendarEvent } from './calendar-data';
 export async function readCalendarSnapshot() {
   // External deployments can use the same public configuration as the browser;
   // these credentials still read only rows permitted by the anonymous policy.
-  const key = process.env['SUPABASE_PUBLISHABLE_KEY'] || import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
-  const url = process.env['SUPABASE_URL'] || import.meta.env.VITE_SUPABASE_URL;
+  const key = process.env['SUPABASE_PUBLISHABLE_KEY'] || import.meta.env['VITE_SUPABASE_PUBLISHABLE_KEY'];
+  const url = process.env['SUPABASE_URL'] || import.meta.env['VITE_SUPABASE_URL'];
   if (!key || !url) throw new Error('Calendar unavailable');
   const db = createClient(url, key, { auth: { persistSession: false }, global: { fetch: (input, init) => {
     const headers = new Headers(init?.headers);
