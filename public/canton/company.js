@@ -431,7 +431,8 @@
     const groups = {}; links.forEach(l => (groups[SOCIAL[l.type][1]] ||= []).push(l));
     const mentions = (p.news || []).filter(n => /x\.com|twitter|linkedin|medium|youtube/i.test(n.url || ''));
     const forum = R.community?.forum;
-    const kpis = `<section class="card"><div class="kpis"><div class="kpi"><b>${links.length}</b><span>Public channels</span><small>published by source profiles</small></div><div class="kpi"><b>${links.filter(l => ['x', 'linkedin', 'youtube', 'medium'].includes(l.type)).length}</b><span>Social networks</span><small>X, LinkedIn, video & blogs</small></div><div class="kpi"><b>${links.filter(l => ['discord', 'telegram'].includes(l.type)).length}</b><span>Community chats</span><small>Discord & Telegram</small></div><div class="kpi"><b>${(p.news || []).length}</b><span>Indexed announcements</span><small>${mentions.length} from social platforms</small></div></div></section>`;
+    const intel = `<section class="card" id="socialIntel"><div class="section-label">Community intelligence</div><h2>Consolidated social & signal activity</h2><p class="sub">Loading activity across ${h.esc(p.name)}'s channels and the Canton Signal Feed…</p></section>`;
+    const kpis = intel + `<section class="card"><div class="kpis"><div class="kpi"><b>${links.length}</b><span>Public channels</span><small>published by source profiles</small></div><div class="kpi"><b>${links.filter(l => ['x', 'linkedin', 'youtube', 'medium'].includes(l.type)).length}</b><span>Social networks</span><small>X, LinkedIn, video & blogs</small></div><div class="kpi"><b>${links.filter(l => ['discord', 'telegram'].includes(l.type)).length}</b><span>Community chats</span><small>Discord & Telegram</small></div><div class="kpi"><b>${(p.news || []).length}</b><span>Indexed announcements</span><small>${mentions.length} from social platforms</small></div></div></section>`;
     if (!links.length) return kpis + `<section class="card">${errorState('No public social channels are published', 'Neither source profile lists social accounts for this company. No accounts are guessed from the name.', '')}</section>`;
     const order = ['Social network', 'Community', 'Content', 'Developer'];
     return kpis + order.filter(k => groups[k]).map(k => `<section class="card"><div class="section-heading"><div><div class="section-label">${k === 'Social network' ? 'Social networks' : k}</div><h2>${k === 'Social network' ? 'Social profiles' : k === 'Community' ? 'Community channels' : k === 'Content' ? 'Content & docs' : 'Developer presence'}</h2></div><span class="pill">${groups[k].length}</span></div><div class="grid g2">${groups[k].map(l => { const s = h.LINK_STATUS[l.status] || ['Unchecked', 'gray', '']; const i = p.links.indexOf(l); return `<div class="card" style="margin:0" data-social="${i}"><div class="section-label">${SOCIAL[l.type][0]}</div><h3 style="margin:4px 0">${h.ext(l.url, h.esc(handleOf(l)))}</h3><p class="sub" data-social-meta>${SOCIAL[l.type][2]}</p><div class="src">Source: ${h.ext(l.source_url || l.url, l.source || 'profile')} · <span data-tip="${h.esc(s[2])}">${h.dot(s[1])} ${s[0]}</span></div><div style="margin-top:10px"><a class="action-btn" href="${h.esc(l.url)}" target="_blank" rel="noopener">Open ${SOCIAL[l.type][0]} ↗</a></div></div>`; }).join('')}</div></section>`).join('')
@@ -439,7 +440,44 @@
       + (forum && p.roles?.length ? `<section class="card"><div class="section-label">Ecosystem community</div><h2>Canton Network forum activity</h2><p class="sub">${h.esc(p.name)} participates in the Canton Network; shared ecosystem forum statistics.</p><div class="kpis"><div class="kpi"><b>${h.num(forum.stats.active_users_30_days)}</b><span>Active users · 30d</span></div><div class="kpi"><b>${h.num(forum.stats.posts_30_days)}</b><span>Posts · 30d</span></div><div class="kpi"><b>${h.num(forum.stats.users_count)}</b><span>Members</span></div></div><p class="src">${h.ext(forum.url, 'forum.canton.network')}</p></section>` : '')
       + `<div class="banner"><b>Public data only.</b> Follower counts and post feeds are not available without platform sign-in; profile titles and descriptions are read live from each public page where the platform allows it.</div>`;
   }
+  let feedCache = null;
+  async function loadSocialIntel(version) {
+    const { p, h, R } = C, el = document.getElementById('socialIntel'); if (!el) return;
+    const SOC = ['x', 'linkedin', 'discord', 'telegram', 'youtube', 'medium'];
+    const chOf = q => new Set(q.links.filter(l => SOC.includes(l.type)).map(l => l.type)).size;
+    const ord = n => n + (n % 100 >= 11 && n % 100 <= 13 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th');
+    const dec = t => { const x = document.createElement('textarea'); x.innerHTML = t; return x.value; };
+    const pct = (arr, v) => arr.length ? Math.round(100 * arr.filter(x => x < v).length / arr.length + 50 * arr.filter(x => x === v).length / arr.length) : 0;
+    try {
+      feedCache ||= await fetchJson('/api/public/feed-items', 20000);
+      if (version !== renderVersion || !el.isConnected) return;
+      const items = feedCache?.items || [], now = Date.now(), D = 864e5;
+      const byProj = {}; items.forEach(i => (i.project_ids || []).forEach(id => (byProj[id] ||= []).push(i)));
+      const mine = (byProj[p.id] || []).slice().sort((a, b) => String(b.published_at || '').localeCompare(String(a.published_at || '')));
+      const in90 = q => (byProj[q.id] || []).filter(i => i.published_at && now - Date.parse(i.published_at) < 90 * D).length;
+      const all = R.projects, chans = all.map(chOf), acts = all.map(in90);
+      const myCh = chOf(p), myAct = in90(p), chP = pct(chans, myCh), actP = pct(acts, myAct), score = Math.round((chP + actP) / 2);
+      const bySrc = {}; mine.forEach(i => bySrc[i.source_type] = (bySrc[i.source_type] || 0) + 1);
+      const SRC = { news: 'News', web: 'Website', github: 'GitHub', muse: 'Infiniti briefing' };
+      const weeks = Array.from({ length: 12 }, () => 0); mine.forEach(i => { const w = Math.floor((now - Date.parse(i.published_at)) / (7 * D)); if (w >= 0 && w < 12) weeks[11 - w]++; });
+      const wMax = Math.max(1, ...weeks), last = mine.find(i => i.published_at), days = last ? Math.floor((now - Date.parse(last.published_at)) / D) : null;
+      const plat = SOC.map(t => ({ t, n: all.filter(q => q.links.some(l => l.type === t)).length, has: p.links.some(l => l.type === t) }));
+      const label = { x: 'X', linkedin: 'LinkedIn', discord: 'Discord', telegram: 'Telegram', youtube: 'YouTube', medium: 'Medium' };
+      el.innerHTML = `<div class="section-heading"><div><div class="section-label">Community intelligence</div><h2>Consolidated social & signal activity</h2></div><span class="pill" data-tip="Average of the channel-footprint and 90-day activity percentiles against all ${all.length} registry projects.">Reach ${score}/100</span></div>
+        <p class="sub">${h.esc(p.name)}'s published channels and every Canton Signal Feed item tagged to it, ranked against the whole registry.</p>
+        <div class="kpis"><div class="kpi" data-tip="Distinct social platforms (X, LinkedIn, Discord, Telegram, YouTube, Medium) linked from the source profiles. Percentile vs every registry project."><b>${myCh}/6</b><span>Platforms Covered</span><small>${ord(chP)} percentile</small></div>
+        <div class="kpi" data-tip="Signal Feed items (news, website, GitHub, briefings) tagged to this company and published in the last 90 days. Percentile vs every registry project."><b>${h.num(myAct)}</b><span>Signals · 90 Days</span><small>${ord(actP)} percentile</small></div>
+        <div class="kpi" data-tip="All Signal Feed items tagged to this company in the stored feed window."><b>${h.num(mine.length)}</b><span>Total Signals</span><small>${Object.keys(bySrc).length} source types</small></div>
+        <div class="kpi" data-tip="Days since the most recent dated Signal Feed item tagged to this company."><b>${days == null ? '—' : days + 'd'}</b><span>Last Signal</span><small>${last ? h.esc(String(last.published_at).slice(0, 10)) : 'no dated item'}</small></div></div>
+        <div class="grid g2" style="margin-top:14px"><div><h3>Weekly activity · 12 weeks</h3><div style="display:flex;align-items:flex-end;gap:4px;height:90px;margin-top:8px">${weeks.map((v, i) => `<div data-tip="${11 - i === 0 ? 'This week' : (11 - i) + ' weeks ago'}: ${v} signal${v === 1 ? '' : 's'}" style="flex:1;background:#e6ff6a;opacity:${v ? 1 : .15};height:${Math.max(4, v / wMax * 100)}%;border-radius:3px"></div>`).join('')}</div>
+          <h3 style="margin-top:16px">By source</h3>${Object.keys(bySrc).length ? Object.entries(bySrc).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid var(--line)"><span>${SRC[k] || h.esc(k)}</span><b>${v}</b></div>`).join('') : '<p class="src">No feed items tagged yet.</p>'}</div>
+        <div><h3>Platform footprint vs ecosystem</h3>${plat.map(x => `<div data-tip="${x.n} of ${all.length} registry projects publish a ${label[x.t]} link." style="display:grid;grid-template-columns:90px 1fr 54px;gap:8px;align-items:center;padding:5px 0"><span>${x.has ? '●' : '○'} ${label[x.t]}</span><div style="height:8px;background:var(--line);border-radius:4px;overflow:hidden"><i style="display:block;height:100%;width:${x.n / all.length * 100}%;background:${x.has ? '#e6ff6a' : 'var(--ink3,#888)'}"></i></div><small style="text-align:right">${Math.round(x.n / all.length * 100)}%</small></div>`).join('')}<p class="src">● = ${h.esc(p.name)} publishes this channel. Bar = share of the registry that does.</p></div></div>
+        ${mine.length ? `<h3 style="margin-top:16px">Latest signals</h3>${mine.slice(0, 6).map(i => `<div style="margin:8px 0"><b>${h.ext(i.url, h.esc(dec(i.title || i.host || 'Signal')))}</b><div class="src">${SRC[i.source_type] || h.esc(i.source_type)} · ${h.esc(i.host || '')} · ${h.esc(String(i.published_at || '').slice(0, 10))}</div></div>`).join('')}<a class="action-btn" href="/feed">Open Signals →</a>` : ''}
+        <p class="src" style="margin-top:10px">Follower and engagement counts are not included; platforms do not expose them publicly.</p>`;
+    } catch { if (el.isConnected) el.querySelector('.sub').textContent = 'Signal activity is unavailable right now.'; }
+  }
   async function loadSocial(version) {
+    loadSocialIntel(version);
     const { p } = C;
     for (const el of document.querySelectorAll('[data-social]')) {
       const l = p.links[+el.dataset.social]; if (!l || l.type === 'github') continue;
