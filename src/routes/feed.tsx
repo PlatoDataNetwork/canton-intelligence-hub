@@ -10,7 +10,7 @@ export const Route = createFileRoute("/feed")({
 type Item = { id: string; url: string; title: string; description: string | null; host: string | null; source_type: string; published_at: string | null; fetched_at: string | null };
 
 const KIND: Record<string, string> = { github: "GitHub", muse: "INFINITI BRIEFING", search: "News", site: "Website" };
-const slugOf = (t: string) => t.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/&/g, " and ").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 90).replace(/-+$/, "") || "story";
+import { feedSlug as slugOf } from "@/lib/feed-slug";
 const fmt = (d: string | null) => (d ? new Date(d).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" }) : "Date unavailable");
 
 function Feed() {
@@ -44,7 +44,7 @@ function Feed() {
         {!items && !err && <p className="site-p">Loading signals…</p>}
         <div className="site-grid">
           {shown.slice(0, count).map((i) => (
-            <a className="site-card" key={i.id} href={`/app/feed/${slugOf(i.title)}`}>
+            <a className="site-card" key={i.id} href={`/feed/${slugOf(i.title)}`}>
               <span className="site-kind">{KIND[i.source_type] || i.source_type} · {fmt(i.published_at || i.fetched_at)}</span>
               <h3>{i.title}</h3>
               {i.description && <p>{i.description.length > 180 ? i.description.slice(0, 177) + "…" : i.description}</p>}

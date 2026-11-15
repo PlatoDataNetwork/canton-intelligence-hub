@@ -7,7 +7,7 @@ const BASE_URL = "https://canton.w3ai.io";
 const PATHS = [
   "/", "/about", "/ecosystem", "/cip-index", "/research", "/community", "/disclaimer", "/api-docs",
   "/app", "/app/registry", "/app/research", "/app/spotlight", "/app/whitepapers",
-  "/app/feed", "/app/calendar", "/app/backtest", "/app/search",
+  "/app/calendar", "/app/backtest", "/app/search",
 ];
 
 export const Route = createFileRoute("/sitemap.xml")({
