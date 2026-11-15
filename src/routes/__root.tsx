@@ -91,12 +91,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Canton Open Intelligence" },
       { name: "description", content: "Canton Open Intelligence — research and analytics across the Canton ecosystem" },
-      { name: "author", content: "Lovable" },
       { property: "og:title", content: "Canton Open Intelligence" },
       { property: "og:description", content: "Canton Open Intelligence — research and analytics across the Canton ecosystem" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
     ],
     links: [
       ...canonicalLinks(matches[matches.length - 1]?.pathname),

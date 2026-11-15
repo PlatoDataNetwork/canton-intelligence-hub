@@ -14,7 +14,7 @@ export const Route = createFileRoute("/app/search")({
     for (const k of ["q", "type", "cat", "git", "field", "sort", "kind", "exact"] as const) if (str(s[k])) o[k] = str(s[k]);
     return o;
   },
-  head: () => ({ meta: [{ title: T }, { name: "description", content: D }, { property: "og:title", content: T }, { property: "og:description", content: D }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }] }),
+  head: () => ({ meta: [{ title: T }, { name: "description", content: D }, { property: "og:title", content: T }, { property: "og:description", content: D }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }, { name: "robots", content: "noindex,follow" }] }),
   ssr: false,
   component: SearchPage,
 });
