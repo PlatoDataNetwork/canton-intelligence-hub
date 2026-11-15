@@ -7,8 +7,8 @@ export const Route = createFileRoute("/api/public/feed-items")({
   server: {
     handlers: {
       GET: async () => {
-        const key = process.env["SUPABASE_PUBLISHABLE_KEY"] || import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
-        const url = process.env["SUPABASE_URL"] || import.meta.env.VITE_SUPABASE_URL;
+        const key = process.env["SUPABASE_PUBLISHABLE_KEY"] || import.meta.env["VITE_SUPABASE_PUBLISHABLE_KEY"];
+        const url = process.env["SUPABASE_URL"] || import.meta.env["VITE_SUPABASE_URL"];
         const db = createClient(url, key, {
           auth: { persistSession: false },
           global: { fetch: (input, init) => { const h = new Headers(init?.headers); if (key.startsWith("sb_") && h.get("Authorization") === `Bearer ${key}`) h.delete("Authorization"); h.set("apikey", key); return fetch(input, { ...init, headers: h }); } },
