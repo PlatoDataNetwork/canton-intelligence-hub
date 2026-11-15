@@ -43,8 +43,8 @@ html[data-theme="light"] { --cip-line: oklch(0.57 0.15 120); }
 .ix-chart .ix-legend button { display:flex; align-items:center; gap:6px; background:var(--panel); color:var(--ink2); border:1px solid var(--line2); border-radius:4px; padding:6px 9px; font:11px var(--mono); cursor:pointer; }
 .ix-chart .ix-legend button[aria-pressed="false"] { opacity:.45; }
 .ix-chart .ix-legend button:hover { border-color:var(--asset-color); }
-.ix-plot { position:relative; min-height:280px; }
-.ix-plot svg { touch-action:pan-y; cursor:crosshair; outline-offset:3px; }
+.ix-plot { position:relative; min-height:280px; overflow-x:clip; }
+.ix-plot svg { touch-action:pan-y; cursor:crosshair; outline-offset:3px; max-width:100%; }
 .ix-plot svg:focus-visible { outline:2px solid var(--blue); }
 .ix-chart .ix-plot svg { min-height:0; }
 .ix-tooltip { position:absolute; top:20px; right:15px; max-width:240px; pointer-events:none; background:var(--panel); color:var(--ink); border:1px solid var(--line2); border-radius:6px; padding:12px; font:11px var(--mono); z-index:3; }
