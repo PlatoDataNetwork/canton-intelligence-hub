@@ -46,6 +46,26 @@
       {
         "heading": "How to read the data",
         "text": "Every article cites its sources. Announcements establish that a service exists or a transaction occurred; they do not establish adoption at scale. Programme sizes are caps, not money raised. Monthly repo totals are cumulative flow. Where a figure comes from a project's own marketing we say so. Our registry tracks 392 ecosystem companies, of which 32 are tagged Tokenized Assets and 6 Payments, which gives a rough sense of how many teams are building directly on RWA workflows."
+      },
+      {
+        "heading": "What Canton actually adds",
+        "text": "Tokenization is not new; banks have run private ledgers and pilots for a decade. The recurring failure mode was isolation. A bond issued on one bank's platform could not settle against cash on another's, so every pilot became its own walled garden and the efficiency case never compounded. Canton's design answer is a network of independently operated applications that can still commit a single atomic transaction across them through the Global Synchronizer. Each party sees only the parts of the transaction it is entitled to see, while the synchronizer orders and confirms the whole without learning its contents.\n\nFor regulated institutions this matters more than throughput. A dealer will not post its repo book to a public chain, a fund administrator cannot expose investor registers, and a transfer agent must remain the legal source of truth. Canton lets each of those actors keep its role and its data boundary while still sharing a common settlement layer. That is why the evidence in this series clusters in collateral, financing and regulated issuance rather than in open retail markets."
+      },
+      {
+        "heading": "Where the evidence is strongest",
+        "text": "Ranking the ten sectors by the quality of public evidence, rather than by the size of their addressable markets, gives a useful map. Repo financing leads because Broadridge publishes monthly flow figures for a live production service [6]. U.S. Treasuries follow, because DTCC operates under an SEC no-action letter and has named participants moving tokenized collateral [5]. Stablecoin settlement cash, money market fund tokens and digital bonds sit in a middle tier: products are live and transactions are documented, but outstanding balances on Canton are rarely disclosed. Private credit, public equities, energy, precious metals and 24/7 trading are earlier still, typically one issuer, one programme or one venue.\n\nThis ordering is deliberately conservative. It rewards disclosed, repeatable activity over announcements, and it treats a pilot transaction as proof that a workflow functions, not proof that a market exists."
+      },
+      {
+        "heading": "Why sectors, not tokens",
+        "text": "Much tokenization coverage tracks the market value of tokens. That metric suits public chains, where every balance is visible. On Canton, privacy is the point, so outstanding token supply for most institutional instruments is not public. A sector lens asks better questions: which workflow is being replaced, who are the counterparties, what is the cash leg, and which regulated party remains accountable. Those questions can be answered from issuer and infrastructure disclosures even when balances are private."
+      },
+      {
+        "heading": "Three conditions for the next phase",
+        "text": "Scaling from today's flows toward even the low end of the forecasts requires three things. First, collateral acceptance: central counterparties, prime brokers and regulators must treat tokenized Treasuries and fund shares as eligible on the same terms as their conventional forms. Second, cash: a deep, regulated on-chain dollar, whether stablecoin, tokenized deposit or central bank money, so that delivery versus payment does not depend on off-chain wires. Third, repeat issuance: issuers returning to the network for second and third deals, with multiple investors and secondary trading, rather than one-off showcases.\n\nEach spotlight in this series reports progress on those three conditions where evidence exists, and says plainly where it does not."
+      },
+      {
+        "heading": "How this series fits Canton Intelligence",
+        "text": "The spotlights complement the registry, the Signal Feed and the company pages on this site. Where a company named here has a registry profile, readers can open it for links, repositories and news. We will revise individual articles as new disclosures appear, and every revision keeps the original sources so changes can be traced. Nothing in this series is an endorsement of any product or a recommendation to buy any asset."
       }
     ]
   },
@@ -80,6 +100,26 @@
       {
         "heading": "Supporting data",
         "text": "DTCC cites more than $100 trillion in asset inventory that could feed the tokenized pool [3]. The live examples quoted are measured in millions, not billions, which is the honest scale of the pilot today."
+      },
+      {
+        "heading": "How the workflow runs",
+        "text": "In DTCC's model, the security does not leave the custodian. A participant holding Treasuries at DTC instructs that a subset be represented as tokens on Canton. DTC remains the custodian and record-keeper of the underlying position, and the token carries the same entitlements, investor protections and ownership rights as the conventional holding [2]. Tokens then move between Canton participants, for example as collateral against a repo or securities loan, and can be converted back into conventional DTC positions.\n\nThe no-action letter is narrow by design. It covers a preliminary base version of the service and addresses specific obligations under Regulation SCI, the rule-filing process under Section 19(b) and clearing agency standards [1]. In practice that gives DTC room to operate a pilot in production while it gathers operational evidence, rather than a blanket approval for tokenized securities."
+      },
+      {
+        "heading": "Why this matters more than any single issuance",
+        "text": "Most tokenized Treasury products to date are funds that buy Treasuries and issue their own shares. DTCC's service is different: it represents the Treasury itself, held at the central securities depository that already sits at the centre of U.S. settlement. If it scales, institutions would not need a new fund wrapper or a new custodian to put Treasuries on-chain. They would use the positions they already hold.\n\nThe governance signal is also significant. DTCC's co-chair role at the Canton Foundation, alongside Euroclear, places two of the largest post-trade institutions in the world inside the network's standards process [2]. That is not proof of adoption, but it changes who shapes the rules."
+      },
+      {
+        "heading": "What the early participants show",
+        "text": "The participant quotes on DTCC's Canton page describe three distinct uses [3]. BNP Paribas connected its own node and acted as lender in an intraday securities lending transaction, showing that a bank can participate directly rather than through an intermediary. Société Générale moved $10 million of tokenized Treasuries as collateral, describing it as a continuation of earlier work on Canton. Marex highlighted repo terms of four hours or over a weekend, which conventional infrastructure cannot easily support.\n\nTogether these show the service functioning across lending, collateral and financing. None of them yet shows sustained volume."
+      },
+      {
+        "heading": "Risks and open questions",
+        "text": "Several questions remain. Conversion between tokenized and conventional forms must be reliable under stress, when demand for Treasuries spikes and operational teams are stretched. Legal finality on Canton needs to be recognised by counterparties in every relevant jurisdiction. Operational resilience obligations that apply to DTC as systemically important infrastructure extend to any production use of the token layer. And the pilot's scope, a subset of securities in a controlled environment, means early results may not generalise to the full Treasury market."
+      },
+      {
+        "heading": "What institutions should evaluate",
+        "text": "Firms considering participation should check which CUSIPs are eligible, how conversion requests are processed and on what schedule, which Canton node arrangements are acceptable, how tokenized positions are reported for regulatory capital and liquidity purposes, and whether their own counterparties, especially central counterparties and tri-party agents, will accept the tokens. Those answers will determine whether participation reduces cost or simply adds a parallel workflow."
       },
       {
         "heading": "What to watch",
@@ -128,6 +168,26 @@
         "text": "Broadridge's Finadium study found that using intraday DLR for 15% of activity could cut intraday liquidity buffer needs by 8–17% [1]. ValueExchange research cited by HIFI found 30% of firms rank repo as their top tokenization priority [4]."
       },
       {
+        "heading": "How DLR works",
+        "text": "Broadridge's Distributed Ledger Repo replaces the bilateral messaging and reconciliation that normally sit behind a repo trade with a shared record on Canton. When two counterparties agree a trade, both sides see the same terms, collateral allocation and lifecycle events, so confirmations, substitutions and maturities do not need to be matched after the fact. The cash and collateral themselves may still move on existing rails; the gain is that the parties never disagree about the state of the trade.\n\nThe strongest use is intraday repo, where a firm borrows cash for hours rather than overnight. Conventional intraday repo is hard because settlement windows and reconciliation overhead make short tenors uneconomic. A shared ledger with precise timestamps makes an eight-hour or two-hour loan practical."
+      },
+      {
+        "heading": "Reading the growth numbers",
+        "text": "Broadridge reported year-on-year growth of 392% in March 2026 average daily volume [1], and The DESK reported 508% for January [3]. Growth from a smaller base will naturally slow, and the October figures, with monthly volume up slightly and daily average down from September, suggest volumes are stabilising around $345 billion to $365 billion a day [2]. For context, that daily figure is roughly 7–8% of the $4.6 trillion of primary dealer repo outstanding that SIFMA reported for January [3], but the comparison is imperfect because one is a daily flow and the other a stock of open positions."
+      },
+      {
+        "heading": "Stablecoin repo as a second model",
+        "text": "The weekend trades of 2025 and the HIFI transaction of June 2026 show a different architecture [4][5]. Here both legs live on Canton: tokenized Treasuries as collateral and a stablecoin or USDCx as cash. Settlement is atomic, so neither side is exposed to the other failing to deliver. Funding was available within seconds of the trade closing, and at maturity the flow reversed automatically through the same path from USDCx back to USDC and fiat [4].\n\nThis model matters because it works when traditional payment systems are closed. ValueExchange notes that collateral movement stops at Fedwire's Friday evening cut-off [5]. A weekend repo against stablecoins lets a treasurer deploy cash that arrives late on Friday rather than letting it sit idle until Monday."
+      },
+      {
+        "heading": "Why Canton for repo",
+        "text": "Repo is a relationship business with sensitive information: who is borrowing, how much, against what collateral and at what rate. Publishing that on a transparent chain would expose positions to competitors. HIFI emphasised that payment flows, counterparty relationships and amounts were not exposed to the network [4]. Canton's sub-transaction privacy is what makes it acceptable for dealers to put this business on a shared ledger at all."
+      },
+      {
+        "heading": "Risks and open questions",
+        "text": "The Financial Stability Board, as reported by The DESK, observed that tokenized repo activity remains low relative to the overall market and that scaling faces reliance on legacy systems and back-office upgrade costs [3]. Stablecoin repo also introduces stablecoin issuer and redemption risk into a market that normally settles in central bank or commercial bank money. Netting, default management and close-out under legal agreements such as the GMRA must work on-chain as they do off-chain, and that has not yet been tested in a market stress event."
+      },
+      {
         "heading": "Caveat",
         "text": "DLR totals are cumulative transaction flow, not assets held on Canton. Repeated overnight and intraday trades on the same collateral are counted each time [2]."
       }
@@ -168,6 +228,22 @@
       {
         "heading": "Supporting data",
         "text": "Calastone's own research estimates tokenisation could save asset managers up to $135 billion, a 23% reduction in operating costs [3]. That is a vendor estimate, not an observed saving."
+      },
+      {
+        "heading": "How a tokenized fund share works",
+        "text": "A tokenized money market fund is a conventional regulated fund whose shares are recorded as tokens. Investors subscribe in cash or stablecoins, the fund buys short-term government paper or enters reverse repo, and the token represents a claim on the fund's net asset value. Hashnote's fact sheet lists subscription in fiat USD and major stablecoins, a $100,000 investment minimum and support from custodians including Anchorage, BitGo, Fireblocks and Komainu [1]. The token can be held, transferred and pledged without redeeming the underlying shares.\n\nOn Canton, the transfer of that token is visible only to the parties involved. Hashnote's founder framed this as the reason the product suits trading use cases: firms can reduce counterparty and settlement risk without revealing positions [1]."
+      },
+      {
+        "heading": "Why collateral is the killer application",
+        "text": "The appeal for institutions is not yield alone; they can already buy a money market fund. It is that the same asset can earn the short-term rate while sitting as margin, then move in minutes when a margin call arrives. Conventionally, firms hold cash for margin because redeeming fund shares takes time. If a fund token can itself be delivered as collateral, that trade-off disappears.\n\nFranklin Templeton's arrival extends the menu. Its Benji platform tokenizes shares of a U.S. government money fund, and connecting it to Canton lets participants hold and trade those shares alongside other Canton assets [2]. Calastone approaches the same problem from distribution: its network already connects asset managers with distributors, and tokenised distribution lets existing funds reach on-chain treasurers and stablecoin issuers without restructuring [3]."
+      },
+      {
+        "heading": "The interoperability test",
+        "text": "The July 2026 Tradeweb trade, in which Franklin Templeton delivered a tokenized Treasury to Virtu against USDCx, illustrates how these pieces connect [4]. A fund manager acted as seller, an electronic market maker as buyer, a regulated trading venue provided execution and Canton synchronized both legs. That is a template for how fund tokens, Treasuries and on-chain cash could trade in the same session."
+      },
+      {
+        "heading": "Risks and open questions",
+        "text": "Tokenized funds keep the risks of the underlying fund, including the possibility of losing value; Hashnote's own materials state funds are not insured [1]. Redemption timing still depends on the fund's dealing schedule, so a token that moves 24/7 may represent a claim that only redeems on business days. Eligibility rules vary: many funds restrict holders to qualified or non-U.S. investors. And acceptance as collateral depends on haircuts set by each counterparty, which may be higher for a token than for the underlying shares until track records build."
       },
       {
         "heading": "What to watch",
@@ -212,6 +288,26 @@
         "text": "Every other spotlight in this series depends on a cash leg. Canton Token Standard (CIP-56) compatibility means the same dollar instrument can settle repo, fund shares, bonds or commodities atomically [2]."
       },
       {
+        "heading": "How xReserve minting works",
+        "text": "Circle's xReserve sits on Ethereum. When a user deposits USDC there, the protocol initiates a mint of USDCx on Canton; redemptions reverse the path [1]. Circle states that xReserve works with Circle Gateway and its Cross-Chain Transfer Protocol so USDCx remains interoperable with USDC on other supported chains without third-party bridges [1]. In effect, Canton gains a dollar instrument backed one-for-one by USDC held in a reserve contract, rather than a separately issued stablecoin.\n\nThe instrument is identified on mainnet by a published instrument ID and administrator party [1], so applications can recognise it consistently across Canton."
+      },
+      {
+        "heading": "Why a private dollar matters",
+        "text": "On transparent chains, every stablecoin transfer reveals sender, receiver and amount. That is acceptable for many crypto use cases and unacceptable for most corporate treasury and dealer flows. Canton's announcement describes USDCx as the first USDC-backed stablecoin operating with institutional-grade privacy and cross-application composability on a public L1 [2]. A company paying a supplier, or a dealer funding a repo, can settle on-chain without exposing the payment to competitors."
+      },
+      {
+        "heading": "Composability through the token standard",
+        "text": "Canton's token standard, CIP-56, lets any compliant application recognise and move USDCx [2]. That is what allows the same dollar to fund a repo in one application, buy a fund token in another and settle a commodity trade in a third, each as an atomic transaction. Without a shared standard, every venue would need bespoke integrations, recreating the fragmentation tokenization is meant to remove."
+      },
+      {
+        "heading": "Where USDCx has been used",
+        "text": "Beyond the launch list, two documented trades show USDCx as the cash leg of institutional activity. HIFI's June 2026 repo routed cash from fiat via real-time payments into USDC and then USDCx, settling atomically against Treasuries supplied by DRW [3]. Tradeweb's July 2026 transaction settled Franklin Templeton's tokenized Treasury against USDCx paid by Virtu [4]. These are the first signs of a functioning on-chain cash leg for regulated assets on Canton."
+      },
+      {
+        "heading": "Risks and open questions",
+        "text": "USDCx inherits USDC's issuer and reserve risk and adds dependence on the xReserve contracts and the minting protocol. Institutions will also want clarity on how stablecoin settlement is treated for regulatory capital, whether it satisfies settlement-finality requirements, and how it compares with tokenized bank deposits or future central bank digital money. The long-term cash leg for the largest markets may combine several of these forms rather than relying on a single stablecoin."
+      },
+      {
         "heading": "Caveat",
         "text": "USDCx is a USDC-backed representation minted by a protocol; its supply on Canton and redemption performance under stress should be checked directly rather than assumed."
       }
@@ -248,6 +344,26 @@
       {
         "heading": "Why Canton",
         "text": "Société Générale said the network let the issuer and registrar keep traditional capital-markets practices while enabling instant on-chain transfer [1]. That combination, issuer control plus private transfers, is the institutional requirement public chains struggle to meet."
+      },
+      {
+        "heading": "How a native digital bond differs",
+        "text": "A tokenized bond can be a digital twin of a conventionally issued security, or it can be native, where the digital record is the legal register from day one. Société Générale's notes were issued as security tokens registered by SG-FORGE, its digital assets subsidiary [1]. That makes the Canton record part of the legal infrastructure rather than a mirror of an off-chain register.\n\nThe benefits accrue across the bond's life. Settlement at issuance can be atomic against cash. Coupon calculations for a floating-rate note linked to SOFR can be automated against a published rate. Transfers update the register immediately, and the issuer and registrar see a single, authoritative holder list."
+      },
+      {
+        "heading": "The roles in the transaction",
+        "text": "Each participant had a distinct function. Société Générale was the issuer. SG-FORGE acted as registrar. Broadridge provided the tokenization capability, making these the first securities issued with its new service. DRW was the buyer. IntellectEU operated nodes for Broadridge and SG-FORGE through its blockchain manager software [1][2]. This division of labour mirrors conventional bond markets, which is the point: the digital version keeps familiar accountabilities while changing the plumbing."
+      },
+      {
+        "heading": "SG-FORGE's track record",
+        "text": "Société Générale describes a series of tokenized issuances in Europe since 2019 through SG-FORGE [1]. The U.S. deal therefore represents an established digital issuer choosing Canton for its first American offering, rather than a newcomer testing the technology. The same bank's later collateral movement of tokenized Treasuries under the DTCC service, quoted on DTCC's Canton page, shows continued activity on the network."
+      },
+      {
+        "heading": "Scale in context",
+        "text": "The bond market is the largest single pool in the $100 trillion frame, with $160.7 trillion outstanding and almost $30 trillion of long-term issuance in 2025 [3]. Digital issuance remains a tiny share. The constraint is less technology than market structure: investors need custodians, trading venues and index providers that support digital securities, and issuers need a pricing advantage to justify a new process."
+      },
+      {
+        "heading": "Risks and open questions",
+        "text": "Short-dated institutional notes are the easiest starting point, with few holders and simple lifecycles. Longer-dated bonds with broad investor bases raise harder questions about secondary market liquidity, custody across many holders, corporate actions and cross-border recognition of the digital register. Repeat issuance by Société Générale and by other issuers will be the clearest sign the model works beyond a first transaction."
       },
       {
         "heading": "What to watch",
@@ -292,6 +408,26 @@
         "text": "T-RIZE describes the control plane: participants must be permissioned, transfers fail closed when eligibility is not met, reserved actions need approval thresholds, operations can pause or freeze, and every material action leaves an auditable record [3]. It also notes that one separate private-credit programme it built remained pre-issuance with no token minted [3], a useful reminder that technology readiness is not issuance."
       },
       {
+        "heading": "Why private credit is a natural fit",
+        "text": "Private credit sits between public bonds and bank loans. Instruments are bespoke, investors are restricted, transfers need approval and servicing involves frequent cash flows and reporting. Those features make it expensive to administer and hard to trade. They are also exactly what programmable, permissioned records are good at: encoding who may hold the instrument, what approvals a transfer needs and how payments flow."
+      },
+      {
+        "heading": "Anatomy of the Kairos programme",
+        "text": "The Kairos structure separates responsibilities clearly. Kairos Litigation Limited, a UK bankruptcy-remote special purpose vehicle, is the issuer. Horizon Group is programme manager. T-RIZE structured the programme and built its digital architecture, covering tokenization design, governance and control logic, on-chain instrument creation, lifecycle management and reporting [2]. Regulated broker-dealers, Texture Capital in the United States and Black Manta Capital Partners in Europe, handle distribution to eligible investors [1].\n\nThe underlying exposure is a granular portfolio of UK litigation finance receivables. The release describes litigation finance as a high-volume, underfinanced segment in which law firms need capital to advance claims [1]."
+      },
+      {
+        "heading": "What the controls look like",
+        "text": "T-RIZE's description of permissioned private credit on Canton is one of the more concrete public accounts of how a rulebook becomes code [3]. Eligibility is checked at the point of transfer, and transfers fail if the recipient does not qualify. Defined actions require approval from a set threshold of parties. Operators can pause or freeze activity. Signing passes through an institutional policy engine. Selected off-chain facts are brought on-chain at defined monitoring points. And issuance itself remains an issuer-controlled action.\n\nThis matters because many tokenized credit products have been criticised for behaving like freely transferable bearer tokens when the legal instrument does not permit that. A design that fails closed is closer to how private credit actually works."
+      },
+      {
+        "heading": "Reading the numbers carefully",
+        "text": "Three figures need context. The $3.5 trillion private credit market size is an industry estimate for the whole asset class [1]. The $500 million is a programme capacity, and the $50 million an initial tranche [1][2]; neither confirms money raised. The 15% fixed coupon reflects the credit profile of litigation finance and a B+ assessment, which is below investment grade [1]. Investors should treat this as a high-yield instrument with concentrated legal and recovery risk."
+      },
+      {
+        "heading": "Risks and open questions",
+        "text": "Litigation outcomes are uncertain and can take years. Liquidity for investors depends on secondary trading among eligible holders, which may be thin. Valuation of receivables relies on the programme manager's reporting. And the T-RIZE case study of a separate programme that completed technology implementation but remained pre-issuance is a reminder that readiness does not guarantee a deal [3]."
+      },
+      {
         "heading": "Caveat",
         "text": "$500 million is a programme cap and $50 million an initial tranche size; neither is confirmed capital raised. A 15% coupon reflects high credit risk."
       }
@@ -328,6 +464,26 @@
       {
         "heading": "Why it matters",
         "text": "The transfer agent is the legal source of truth for U.S. shares. Putting that function on a shared ledger is the structural change; trading venues come second."
+      },
+      {
+        "heading": "Why the transfer agent is the key",
+        "text": "In the United States, a public company's official shareholder register is kept by a transfer agent, while most investors hold shares indirectly through brokers and DTC. Tokenizing equity in a legally meaningful way therefore depends on the transfer agent recognising the token as part of the official ledger. Fairmint's role is exactly that: its SEC-registered subsidiary maintains the on-chain ownership record of CNTN's tokenized shares as part of the company's official stock ledger [1]."
+      },
+      {
+        "heading": "How the CNTN trade worked",
+        "text": "Fairmint provided the tokenization infrastructure and transfer agency. TSV provided the trading venue, built on the Tradecraft protocol running on Canton. The trade settled atomically, with shares and payment moving together [1]. Fairmint emphasises that holders retain the same rights and privileges as Nasdaq common stockholders, so the token is not a derivative or depositary receipt but a form of the same share class."
+      },
+      {
+        "heading": "The Open Cap Table Protocol",
+        "text": "Fairmint's earlier announcement explains the groundwork. Its Open Cap Table Protocol, built on the Open Cap Table Format, embeds transfer-agent oversight into smart contracts so compliance rules are enforced at transfer [2]. Fairmint listed four benefits of moving it to Canton: settlement in seconds rather than weeks, sub-transaction privacy so institutions see only relevant cap-table data, interoperability with other Canton assets, and programmable compliance [2]. It also suggested future uses, including funds rebalancing programmatically, broker-dealers creating equity-linked products and private companies offering liquidity to employees [2]."
+      },
+      {
+        "heading": "Private and public equity",
+        "text": "Most tokenized equity activity globally has involved private companies, where cap tables are small and transfers infrequent. A Nasdaq-listed company is a harder case because the token must coexist with the conventional market, its price discovery and its corporate actions. CNTN's example is therefore valuable as a template, and Fairmint describes it as establishing a path for other public companies [1]."
+      },
+      {
+        "heading": "Risks and open questions",
+        "text": "Key questions include how tokenized and conventional shares are kept fungible and convertible, how dividends, splits and votes flow to token holders, which brokers can custody and route orders to the token form, and how best-execution and market-structure rules apply when the same share trades on two venues with different settlement cycles. The equity market's $157.8 trillion scale [3] means even a small shift would be significant, but this sector is at the single-issuer stage."
       },
       {
         "heading": "Caveat",
@@ -368,6 +524,26 @@
         "text": "Competing traders will not share positions on a public ledger. Canton's party-level privacy lets two counterparties agree a confirmation without exposing it to the other founders."
       },
       {
+        "heading": "The problem in physical gas",
+        "text": "Physical natural gas trading is operationally intense. Each trade needs a confirmation agreed between counterparties. Volumes must be nominated to pipelines, often daily, through standardised electronic data interchange. Actual flows are then reconciled against scheduled quantities, and invoices are matched at month end. Each counterparty runs its own energy trading and risk management system with its own naming conventions, so the same trade can look different in each system. Disputes and manual reconciliation are routine."
+      },
+      {
+        "heading": "How Eleox addresses it",
+        "text": "Eleox's modules map onto that lifecycle [3]. A data standardisation layer translates each firm's internal names into a shared vocabulary so counterparties can communicate through smart contracts while keeping their own systems. Confirmation matching compares trade details in real time, flags differences and records agreed trades on each party's private ledger as binding confirmations. A nomination module supports U.S. and Canadian pipelines, including position summaries and tariff validation. Invoice reconciliation aggregates pipeline and trading system data to surface discrepancies.\n\nCastleton's use of Ox Pair for pairing gas trades shows the confirmation workflow in operation by a founding member [2]."
+      },
+      {
+        "heading": "Why a trader-owned joint venture",
+        "text": "The founding group, bp, Castleton, Koch Energy Services, Macquarie, Mercuria and Shell Energy North America [3], competes daily in the same markets. A shared utility only works if no member can see another's book. Canton's model, where each party's data lives on its own permissioned ledger and only counterparties to a trade see it, provides that boundary while still giving both sides a single agreed record."
+      },
+      {
+        "heading": "Why this counts as RWA",
+        "text": "Eleox does not issue a token representing gas. Its contribution is to put the legal and operational record of a real-world commodity trade on shared infrastructure. That is a quieter form of tokenization than issuing tradable tokens, but it addresses where most cost actually sits: post-trade processing. It also shows Canton's applicability beyond financial securities."
+      },
+      {
+        "heading": "Risks and open questions",
+        "text": "Eleox does not publish volumes or user counts, and an independent profile notes the absence of public traction data [3]. Adoption depends on counterparties beyond the founders joining, because a confirmation network has value only when both sides of a trade are on it. Extending from post-trade records to settlement of payment for gas would require an on-chain cash leg acceptable to energy firms' treasuries."
+      },
+      {
         "heading": "Caveat",
         "text": "Volume and active-user figures are not public, so the scale of Eleox's on-ledger activity cannot be verified here."
       }
@@ -400,6 +576,26 @@
       {
         "heading": "Supporting data",
         "text": "Ember reports six external audits by OtterSec and Asymptotic with formally verified core invariants [1]."
+      },
+      {
+        "heading": "How allocated bullion tokens work",
+        "text": "There are two broad ways to tokenize gold. Unallocated or synthetic tokens give price exposure or a general claim on a pool. Allocated tokens represent specific bars held for the holder. Ember describes eXAU and eXAG as fully allocated, with no synthetic or unallocated exposure, each token equal to one troy ounce of LBMA Good Delivery metal [1]. The metal sits in a bankruptcy-remote structure segregated from operating entities, and token holders keep a direct interest in it [1]."
+      },
+      {
+        "heading": "Issuance, custody and redemption",
+        "text": "Ember works with partners for issuance, custody, legal structuring and redemption, and says it operates with a financial services platform holding more than $5 billion in assets under management [1]. Bullion is stored in LBMA-approved vaults, minting and redemption are controlled, and token supply is continuously reconciled against vaulted reserves, with independent verification and on-chain supply visibility [1]. These are the controls that distinguish an allocated product from a claim on an issuer's balance sheet."
+      },
+      {
+        "heading": "Why trade metals on Canton",
+        "text": "Temple's pitch is that commodities can settle privately and around the clock alongside tokenized equities and Treasuries [1]. For a fund or treasury desk, that enables combinations that are awkward today: swapping tokenized Treasuries for gold over a weekend, posting gold as collateral in a Canton application, or rebalancing a multi-asset portfolio in a single atomic transaction. Privacy also matters, since large holders do not want positions visible on a public chain."
+      },
+      {
+        "heading": "Security posture",
+        "text": "Ember reports six external audits by OtterSec and Asymptotic across its codebase, with core protocol invariants formally verified [1]. Audits reduce but do not eliminate smart contract risk, and they do not address custodial or legal risk in the physical chain."
+      },
+      {
+        "heading": "Risks and open questions",
+        "text": "TradingView's summary is blunt: the launch confirms availability, not adoption, and no user counts, volume or fee data were published [2]. Investors should check redemption minimums and fees, jurisdictions where redemption is possible, the identity of vault operators and auditors, and how frequently reserve attestations are published. Liquidity on a single new venue may be thin compared with established bullion markets."
       },
       {
         "heading": "Caveat",
@@ -440,6 +636,30 @@
         "text": "Broadridge and Finadium estimate that using intraday DLR for 15% of activity could reduce intraday liquidity buffers by 8–17% [3]."
       },
       {
+        "heading": "Why collateral mobility is the core economic case",
+        "text": "Many of the cost savings promised by tokenization come down to one idea: assets that can move faster need to be held in smaller buffers. Banks and dealers keep excess cash and securities at various custodians and counterparties because moving them takes time and can only happen within operating hours. Every dollar held in a buffer is capital not deployed. If collateral can move in seconds at any time, firms can hold less of it in reserve."
+      },
+      {
+        "heading": "How intraday securities lending works on Canton",
+        "text": "In a conventional securities loan, a lender transfers securities to a borrower against collateral and receives them back later, typically on a daily cycle. BNP Paribas' DTCC service transaction compressed that into an intraday window, with tokenized Treasuries moving from its own Canton node to a borrower and back [1]. Direct node operation matters: it means a bank can participate without routing through another firm's infrastructure, keeping control of keys and data.\n\nSociété Générale's movement of $10 million of tokenized Treasuries as collateral shows the complementary use: posting high-quality liquid assets to a counterparty and recalling them on demand [1]."
+      },
+      {
+        "heading": "Hours instead of days",
+        "text": "Marex's description of repos lasting four hours or over a weekend captures what changes [1]. Treasurers who receive cash late in the day can lend it immediately rather than leaving it idle overnight, and borrowers can fund intraday needs without committing to overnight terms. ValueExchange describes the current constraint precisely: at Fedwire's Friday evening cut-off, all that collateral stops moving [2]."
+      },
+      {
+        "heading": "Quantifying the benefit",
+        "text": "The best public estimate comes from Broadridge and Finadium: if 15% of activity used intraday DLR, intraday liquidity buffer needs could fall by 8–17% [3]. That is a modelled result, but it gives institutions a way to size the benefit against the cost of connecting nodes and changing processes. Applied to large global banks with intraday liquidity needs measured in tens of billions, even the low end is material."
+      },
+      {
+        "heading": "How the pieces connect",
+        "text": "Collateral mobility links several sectors in this series. Tokenized Treasuries from DTCC provide the assets. Stablecoins such as USDCx provide cash. Repo and securities lending applications such as Broadridge DLR provide the workflow. Money market fund tokens add a yield-bearing alternative to cash. Canton's role is to let these move together atomically and privately across independently operated applications."
+      },
+      {
+        "heading": "Risks and open questions",
+        "text": "Regulators must accept that tokenized collateral and faster movement reduce, rather than shift, risk before firms can lower buffers in their liquidity calculations. Operational incidents at 2 a.m. on a Sunday need staffing and controls that traditional operations do not assume. And benefits depend on network effects: collateral mobility only helps if the counterparties a firm needs to reach are also connected."
+      },
+      {
         "heading": "What to watch",
         "text": "Acceptance of tokenized collateral by central counterparties and in regulatory liquidity calculations will decide how much balance sheet is actually released."
       }
@@ -476,6 +696,26 @@
       {
         "heading": "Retail-style derivatives",
         "text": "Canborsa launched a beta in May 2026 billed as the first perpetual RWA DEX on Canton, offering perpetuals with up to 20x leverage on tokenized Apple, Nvidia and Tesla, gold, silver, Brent oil and crypto, with a self-custodial wallet and swaps [2][3]. Its release says this runs without KYC requirements or market-hour restrictions [2]."
+      },
+      {
+        "heading": "Why trading follows settlement",
+        "text": "Markets close partly because settlement systems close. Once assets and cash can settle on a network that runs continuously, the constraint shifts from infrastructure to liquidity and regulation. Canton is beginning to host both regulated institutional trading of tokenized assets and open, crypto-style trading of tokenized exposures. They share settlement infrastructure but serve different users."
+      },
+      {
+        "heading": "How the Tradeweb trade worked",
+        "text": "Tradeweb provided execution and price discovery, as it does for conventional Treasuries. Franklin Templeton sold a tokenized Treasury; Virtu bought it and paid in USDCx; Canton synchronised settlement so both moved in real time [1]. Tradeweb's head of market structure said participants moved security and cash in real time without the timing and settlement constraints of traditional infrastructure [1]. Tradeweb described the trade as progress toward the launch of DTCC's tokenization services [1], linking it to the Treasury spotlight in this series.\n\nThe significance is that an established regulated venue, rather than a new crypto exchange, executed it. Institutions can access tokenized assets through workflows and counterparties they already use."
+      },
+      {
+        "heading": "How Canborsa works",
+        "text": "Canborsa takes the opposite approach. It is a non-custodial platform where users hold their own keys and access swaps and perpetual futures [2]. Perpetuals have no expiry; positions are kept aligned with the underlying price through periodic funding payments between longs and shorts. Canborsa offers them on tokenized Apple, Nvidia and Tesla, gold, silver and Brent oil, plus Bitcoin and Ethereum, with leverage up to 20x [2][3]. Its stated aim is to give crypto-native traders access to real-world markets without brokerage accounts or market-hour restrictions [3]."
+      },
+      {
+        "heading": "Two models, one network",
+        "text": "The contrast is instructive. The Tradeweb model brings existing regulated participants onto new settlement rails, keeps eligibility controls and trades the actual tokenized security. The Canborsa model offers derivative exposure to tokenized assets to anyone, with leverage. Both rely on Canton's atomic settlement and on-chain dollars, but they carry very different risks for users and attract different regulatory treatment."
+      },
+      {
+        "heading": "What to watch",
+        "text": "For institutional trading, the indicators are repeat transactions, more dealers quoting tokenized instruments and integration with DTCC's service as it expands. For open derivatives venues, the indicators are disclosed volume, the transparency of price oracles and funding rates, insurance or default fund arrangements and how the platform responds to regulators."
       },
       {
         "heading": "Caveat",
