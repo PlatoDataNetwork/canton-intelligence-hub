@@ -376,3 +376,44 @@ html[data-theme] .ci-host .dk2 .dk-rail button[data-j] { min-width:0; width:auto
 html[data-theme] .ci-host .dk2 .dk-rail button[data-j].on { background:var(--primary-soft); border-color:var(--primary); color:var(--foreground); }
 @media(max-width:1023px) { html[data-theme] .ci-host .dk2 .dk-rail button[data-j] { flex:0 0 150px; } }
 html[data-theme] .ci-host .uv-toolbar .uv-modes { border:0; border-bottom:1px solid var(--border); border-radius:0; background:none; padding:0 0 12px; width:auto; }
+
+html[data-theme] .ci-host { --brand-ink: var(--brand); }
+html[data-theme=light] .ci-host { --brand-ink: oklch(0.5 0.13 120); }
+/* Phase 5E: project workspace (/app/project/:id?tab=…) aligned with the native profile (rd-prof). Presentation only. */
+html[data-theme] .ci-host .crumb { font-size:12px; color:var(--muted-foreground); margin-bottom:14px; }
+html[data-theme] .ci-host .crumb a { color:var(--brand-ink); text-decoration:none; font-weight:600; }
+html[data-theme] .ci-host .crumb a::before { content:"← "; }
+html[data-theme] .ci-host .company-head { position:relative; padding:22px; margin-bottom:16px; border:1px solid var(--border); border-radius:8px; background:var(--card); overflow:hidden; }
+html[data-theme] .ci-host .company-head::before { content:""; position:absolute; inset:0 auto 0 0; width:3px; background:var(--brand); }
+html[data-theme] .ci-host .company-identity .eyebrow { font:600 10.5px/1.4 var(--font-sans); text-transform:uppercase; letter-spacing:.08em; color:var(--muted-foreground); }
+html[data-theme] .ci-host .company-identity h1 { letter-spacing:-.02em; }
+html[data-theme] .ci-host .company-identity p { color:var(--muted-foreground); font-size:14px; line-height:1.6; }
+html[data-theme] .ci-host .company-actions { align-items:flex-start; }
+html[data-theme] .ci-host :is(.action-btn,.more) { min-height:36px; border-radius:6px; border:1px solid var(--border); background:var(--background); color:var(--foreground); font:500 12.5px var(--font-sans); }
+html[data-theme] .ci-host :is(.action-btn,.more):hover { border-color:var(--brand); }
+html[data-theme] .ci-host .action-btn.primary { background:var(--brand); border-color:var(--brand); color:oklch(0.18 0.02 117); font-weight:600; }
+html[data-theme] .ci-host .company-tabs { display:flex; gap:4px; padding:4px; border:1px solid var(--border); border-radius:8px; background:color-mix(in oklab, var(--card) 92%, transparent); scrollbar-width:none; scroll-snap-type:x proximity; }
+html[data-theme] .ci-host .company-tabs::-webkit-scrollbar { display:none; }
+html[data-theme] .ci-host .company-tabs button { border:1px solid transparent; border-radius:6px; padding:8px 14px; scroll-snap-align:start; font-weight:500; }
+html[data-theme] .ci-host .company-tabs button:hover { color:var(--foreground); background:color-mix(in oklab, var(--foreground) 5%, transparent); }
+html[data-theme] .ci-host .company-tabs button.on { color:var(--foreground); background:color-mix(in oklab, var(--brand) 12%, transparent); border-color:color-mix(in oklab, var(--brand) 55%, transparent); box-shadow:inset 0 -2px 0 var(--brand); font-weight:600; }
+html[data-theme] .ci-host .company-tabs button:focus-visible { outline:2px solid var(--brand); outline-offset:1px; }
+html[data-theme] .ci-host .company-kpis { border-radius:8px; border-color:var(--border); background:var(--card); }
+html[data-theme] .ci-host .company-kpis span { font:600 10.5px/1.4 var(--font-sans); text-transform:uppercase; letter-spacing:.06em; }
+html[data-theme] .ci-host .company-kpis b { font-size:20px; font-variant-numeric:tabular-nums; }
+html[data-theme] .ci-host .company-content .card { border-radius:8px; border-color:var(--border); background:var(--card); padding:18px; }
+html[data-theme] .ci-host .company-content :is(.section-label,.eyebrow) { font:600 10.5px/1.4 var(--font-sans); text-transform:uppercase; letter-spacing:.08em; color:var(--muted-foreground); }
+html[data-theme] .ci-host .company-content .card h2 { font-size:17px; letter-spacing:-.01em; }
+html[data-theme] .ci-host .company-content a:not(.action-btn) { color:var(--brand-ink); }
+html[data-theme] .ci-host .briefing-card .brief-lead { font-size:15px; }
+html[data-theme] .ci-host .research-caveat { border-left:3px solid var(--brand); border-radius:6px; background:color-mix(in oklab, var(--brand) 12%, transparent); }
+html[data-theme] .ci-host .research-matrix { border-radius:8px; border-color:var(--border); }
+html[data-theme] .ci-host .research-matrix span { font:600 10.5px/1.4 var(--font-sans); text-transform:uppercase; letter-spacing:.06em; color:var(--muted-foreground); }
+html[data-theme] .ci-host .research-matrix b { color:var(--foreground); }
+html[data-theme] .ci-host :is(.news-list a,.relation-list a) { border-radius:6px; border-color:var(--border); }
+html[data-theme] .ci-host :is(.news-list a,.relation-list a):hover { border-color:var(--brand); }
+@media (max-width:760px) {
+ html[data-theme] .ci-host .company-head { padding:16px; }
+ html[data-theme] .ci-host .company-tabs { margin-inline:0; }
+}
+html[data-theme] .ci-host .company-head .company-actions .action-btn.primary { background:var(--brand); border-color:var(--brand); color:oklch(0.18 0.02 117); }
