@@ -166,16 +166,16 @@ function overview() {
   <h1 class="notranslate" translate="no">Canton Open Intelligence</h1>
   <p class="lede">A sourced registry of the Canton Network ecosystem. Every figure below is extracted from a public source on ${esc(R.generated)}; where a source could not be read, the gap is shown instead of a number.</p>
   <div class="card"><div class="kpis kpis-overview">
-    <a class="kpi kpi-link" href="#/registry"><b>${num(R.projects.length)}</b><span>Projects in registry</span></a>
-    <a class="kpi kpi-link" href="#/registry"><b>${num(R.projects.filter(p => p.sources.some(s => s.kind === 'official directory')).length)}</b><span>Official listings</span></a>
-    <a class="kpi kpi-link" href="#/registry"><b>${num(R.projects.filter(p => p.sources.some(s => s.kind === 'independent directory')).length)}</b><span>Independent listings</span></a>
-    <a class="kpi kpi-link" href="#/github"><b>${num(G.repos.length)}</b><span>Repositories tracked</span></a>
-    <div class="kpi"><b>${num(c90)}</b><span>Human commits, 90 days</span></div>
-    <a class="kpi kpi-link" href="#/feed"><b>${num(R.news.length)}</b><span>News items indexed</span><small>canton.network news, press, blog</small></a>
+    <a class="kpi kpi-link" href="#/registry"><b>${num(R.projects.length)}</b><span>Projects in Registry</span></a>
+    <a class="kpi kpi-link" href="#/registry"><b>${num(R.projects.filter(p => p.sources.some(s => s.kind === 'official directory')).length)}</b><span>Official Listings</span></a>
+    <a class="kpi kpi-link" href="#/registry"><b>${num(R.projects.filter(p => p.sources.some(s => s.kind === 'independent directory')).length)}</b><span>Independent Listings</span></a>
+    <a class="kpi kpi-link" href="#/github"><b>${num(G.repos.length)}</b><span>Repositories Tracked</span></a>
+    <div class="kpi"><b>${num(c90)}</b><span>Human Commits, 90 Days</span></div>
+    <a class="kpi kpi-link" href="#/feed"><b>${num(R.news.length)}</b><span>News Items Indexed</span></a>
     <a class="kpi kpi-link" href="#/github" aria-label="Open GitHub Stats"><b>${num(ghAccounts)}</b><span>GitHub Stats</span><small>accounts across ${num(ghProjects)} projects · open →</small></a>
     <a class="kpi kpi-link" href="#/community" aria-label="Open Social Stats"><b>${num(socialLinks.length)}</b><span>Social Stats</span><small>${num(socialProjects)} projects · ${num(socialPlatforms)} platforms · explore →</small></a>
-    <a class="kpi kpi-link" href="#/graph"><b>${num(R.relationships.length)}</b><span>Relationships mapped</span><small>evidence-cited links · open graph →</small></a>
-    <a class="kpi kpi-link" href="#/research"><b>${num(RESEARCH_DOCS.length)}</b><span>Research articles</span><small>Infiniti Research · read →</small></a>
+    <a class="kpi kpi-link" href="#/graph"><b>${num(R.relationships.length)}</b><span>Relationships Mapped</span><small>evidence-cited links · open graph →</small></a>
+    <a class="kpi kpi-link" href="#/research"><b>${num(RESEARCH_DOCS.length)}</b><span>Research Articles</span><small>Infiniti Research · read →</small></a>
   </div></div>
   <div class="grid g2">
     <div class="card"><h2>Projects by network utility</h2><p class="sub">Tags assigned by the official directory. A project can carry several.</p>${bars(Object.entries(util).sort((a, b) => b[1] - a[1]).map(([label, v]) => ({ label, v, href: '#/registry?util=' + encodeURIComponent(label) })), { unit: 'projects' })}</div>
