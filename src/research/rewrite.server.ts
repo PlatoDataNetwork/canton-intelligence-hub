@@ -33,7 +33,7 @@ export async function rewriteAndStore(request: Request, url: string) {
   return article;
 }
 
-const BATCH = 5;
+const BATCH = 10;
 const MAX_ATTEMPTS = 3;
 type RewriteState = { lockUntil?: number; pausedReason?: string | undefined; pausedAt?: string | undefined; lastRun?: string; lastResult?: unknown };
 
@@ -59,8 +59,13 @@ export async function runRewriteBatch(request: Request, opts: { resume?: boolean
     for (const r of data ?? []) if (r.status === "ok" || r.attempts >= MAX_ATTEMPTS) done.add(r.url);
     if (!data || data.length < 1000) break;
   }
-  const { data: items } = await db.from("feed_items").select("url").order("published_at", { ascending: false, nullsFirst: false }).limit(5000);
-  const todo = (items ?? []).map((i) => i.url).filter((u) => u.startsWith("https://") && !done.has(u));
+  const items: { url: string }[] = [];
+  for (let from = 0; from < 10000; from += 1000) {
+    const { data } = await db.from("feed_items").select("url").order("published_at", { ascending: false, nullsFirst: false }).order("id").range(from, from + 999);
+    items.push(...(data ?? []));
+    if (!data || data.length < 1000) break;
+  }
+  const todo = items.map((i) => i.url).filter((u) => u.startsWith("https://") && !done.has(u));
   const batch = todo.slice(0, BATCH);
 
   let ok = 0, failed = 0, pausedReason: string | undefined;

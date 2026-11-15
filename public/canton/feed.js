@@ -7,7 +7,7 @@
   const ARTICLE_API = /(^|\.)w3ai\.io$/.test(location.hostname) ? 'https://canton-ecosystem-compass.lovable.app/api/public/canton-article' : '/api/public/canton-article';
   const CACHE_KEY = 'ci-canton-feed-v1', ARTICLE_CACHE_KEY = 'ci-canton-articles-v2';
   let C = null, root = null, controller = null, articleController = null, articleFor = '';
-  const state = { sort: 'new', density: (() => { try { return localStorage.getItem('ci-feed-density') || 'cozy'; } catch { return 'cozy'; } })(), items: [], q: '', source: '', project: '', topic: '', time: '', selected: '', limit: 60, loading: false, error: '', cursor: 0, lastRefresh: 0, scanned: 0, total: 0, article: null, articleLoading: false, articleError: '' };
+  const state = { sort: 'new', density: (() => { try { return localStorage.getItem('ci-feed-density') || 'cozy'; } catch { return 'cozy'; } })(), items: [], q: '', source: '', project: '', topic: '', time: '', selected: '', limit: 60, loading: false, error: '', cursor: 0, lastRefresh: 0, scanned: 0, total: 0, article: null, articleLoading: false, articleError: '', synced: false };
   const $ = (s, el = root) => el && el.querySelector(s);
   const esc = value => C.esc(value);
   /* Inline SVG so the refresh mark never depends on a system glyph fallback. */
@@ -57,7 +57,7 @@
       if (!response.ok || !Array.isArray(data?.items)) return;
       if (Array.isArray(data.githubProjects)) C.GH_PROJECTS = data.githubProjects;
       const rows = data.items.map(normaliseSynced).filter(validLive);
-      state.items = merge([...state.items, ...rows]);
+      state.items = merge([...state.items, ...rows]); state.synced = true;
       if (root) { syncOptions(); paint(); }
     } catch { /* registry stories remain */ }
   }
@@ -149,7 +149,7 @@
   function renderArticle(item) {
     const body = $('#feedArticleBody'); if (!body || !item) return;
     if (state.articleLoading) {
-      body.innerHTML = '<div class="feed-article-loading"><span class="loader"></span><div><b>Retrieving the full article</b><p>Reading the public source page and preserving its original links…</p></div></div>';
+      body.innerHTML = '<div class="feed-article-loading"><span class="loader"></span><div><b>Loading the article</b><p>Preparing this story for the first time…</p></div></div>';
       return;
     }
     if (state.articleError) {
@@ -168,7 +168,7 @@
     articleFor = item.id; state.article = null; state.articleError = '';
     const cached = force ? null : cachedArticle(item.url);
     if (cached) { state.article = cached; state.articleLoading = false; renderArticle(item); return; }
-    state.articleLoading = true; renderArticle(item);
+    state.articleLoading = true; const slow = setTimeout(() => { if (articleFor === item.id && state.articleLoading) renderArticle(item); }, 700);
     articleController = new AbortController();
     try {
       const ask = () => fetch(ARTICLE_API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: articleController.signal, body: JSON.stringify({ url: item.url }) });
@@ -178,9 +178,9 @@
       if (!response.ok) throw new Error(data?.error || 'The article source could not be retrieved.');
       if (!data?.article?.markdown) throw new Error('The source returned no readable article text.');
       if (articleFor !== item.id) return;
-      state.article = data.article; state.articleLoading = false; cacheArticle(data.article); renderArticle(item);
+      clearTimeout(slow); state.article = data.article; state.articleLoading = false; cacheArticle(data.article); renderArticle(item);
     } catch (error) {
-      if (error?.name === 'AbortError' || articleFor !== item.id) return;
+      clearTimeout(slow); if (error?.name === 'AbortError' || articleFor !== item.id) return;
       state.articleLoading = false; state.articleError = error.message || 'The full article could not be retrieved.'; renderArticle(item);
     }
   }
@@ -272,10 +272,10 @@
     const rows = filtered();
     if (!rows.some(i => i.id === state.selected)) state.selected = rows[0]?.id || '';
     const selected = rows.find(i => i.id === state.selected) || null;
-    $('#feedCount').textContent = `${rows.length} of ${state.items.length} stories · showing ${Math.min(state.limit, rows.length)}`;
+    $('#feedCount').textContent = !state.synced ? 'Loading stories…' : `${rows.length} of ${state.items.length} stories · showing ${Math.min(state.limit, rows.length)}`;
     const filteredView = state.q || state.source || state.project || state.topic || state.time || state.sort !== 'new';
     const lead = $('#feedLead'); if (lead) { lead.hidden = !!filteredView || rows.length < 3; lead.innerHTML = filteredView ? '' : rows.slice(0, 3).map(leadCard).join(''); }
-    const stats = $('#feedStats'); if (stats) { const newest = rows[0] || state.items[0]; stats.innerHTML = `<div><span>Stories</span><b>${state.items.length}</b></div><div><span>Official registry</span><b>${state.items.filter(i => i.origin === 'registry').length}</b></div><div><span>Live &amp; synced</span><b>${state.items.filter(i => i.origin === 'live').length}</b></div><div><span>Newest</span><b class="sm">${newest ? esc(relative(newest) || formatDate(newest)) : '—'}</b></div>`; }
+    const stats = $('#feedStats'); if (stats) { const newest = rows[0] || state.items[0]; stats.innerHTML = `<div><span>Stories</span><b>${state.synced ? state.items.length : '—'}</b></div><div><span>Official registry</span><b>${state.synced ? state.items.filter(i => i.origin === 'registry').length : '—'}</b></div><div><span>Live &amp; synced</span><b>${state.synced ? state.items.filter(i => i.origin === 'live').length : '—'}</b></div><div><span>Newest</span><b class="sm">${newest ? esc(relative(newest) || formatDate(newest)) : '—'}</b></div>`; }
     const list = $('#feedList'); if (list) list.classList.toggle('feed-compact', state.density === 'compact');
     root.querySelectorAll('[data-feed-density]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.feedDensity === state.density)));
     const clearBtn = $('.feed-clear-btn');
