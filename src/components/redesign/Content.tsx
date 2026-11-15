@@ -1,3 +1,4 @@
+import { printWithDisclosure } from "@/lib/disclosure";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { queryOptions, useQuery, useSuspenseQuery } from "@tanstack/react-query";
@@ -263,7 +264,7 @@ export function WhitepaperReader({ slug }: { slug: string }) {
           <div className="rd-doc-acts">
             {D.pdfs && <><a className="rd-doc-act is-primary" href={pdfHref("canton-deep-dive-dark")} target="_blank" rel="noopener" download="Canton-Ecosystem-Whitepaper-Dark.pdf">Download dark PDF ↓</a><a className="rd-doc-act" href={pdfHref("canton-deep-dive-light")} target="_blank" rel="noopener" download="Canton-Ecosystem-Whitepaper-Light.pdf">Download light PDF ↓</a></>}
             <Link className={`rd-doc-act${D.pdfs ? "" : " is-primary"}`} to="/app/$" params={{ _splat: `whitepapers/${key}/deck` }}>View 15-slide deck ⤢</Link>
-            <button type="button" className="rd-doc-act" onClick={() => window.print()}>Print / save</button>
+            <button type="button" className="rd-doc-act" onClick={() => printWithDisclosure()}>Print / save</button>
           </div>
         </div>
       </header>

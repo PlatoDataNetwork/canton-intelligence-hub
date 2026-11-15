@@ -1,3 +1,4 @@
+import { disclosureCsvRows, disclosureMarkdown, printWithDisclosure } from "@/lib/disclosure";
 /**
  * Runs the static dashboard (public/canton/*.js) inside the /app document instead of an iframe.
  * Its scripts read/write routes through window.CIH; here CIH maps "#/path" to "/app/path".
@@ -22,6 +23,7 @@ const toApp = (h: string) => { const p = h.replace(/^#\/?/, ""); return "/app" +
 export function installBridge(n: Nav) {
   nav = n;
   window.CIMarkdown = { toHtml };
+  (window as unknown as { CIDisclosure: unknown }).CIDisclosure = { markdown: disclosureMarkdown, csvRows: disclosureCsvRows, print: printWithDisclosure };
   if (window.CIH?.host) return;
   window.CIH = {
     host: true,

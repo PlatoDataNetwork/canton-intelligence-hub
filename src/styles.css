@@ -353,3 +353,14 @@ svg text, .recharts-wrapper, .recharts-tooltip-wrapper { font-family: var(--font
 .md hr, .an-answer hr { border: 0; border-top: 1px solid var(--border); margin: 16px 0; }
 .md-cite, .an-answer .an-cite { display: inline-flex; align-items: center; justify-content: center; min-width: 18px; height: 18px; padding: 0 4px; margin: 0 1px; border-radius: 4px; font: 600 10.5px/1 var(--font-sans); vertical-align: 2px; text-decoration: none !important; background: color-mix(in oklab, var(--brand) 18%, transparent); color: var(--foreground) !important; border: 1px solid color-mix(in oklab, var(--brand) 45%, transparent); }
 .md-cite:hover, .md-cite:focus-visible, .an-answer .an-cite:hover { background: var(--brand); color: #0b0d05 !important; }
+
+/* Research disclosure added to printed exports: hidden on screen, full text on the last page, short notice on every page. */
+.ci-print-only { display: none; }
+@media print {
+  .ci-print-only { display: block; }
+  .ci-print-disclosure { break-before: page; font-size: 10pt; line-height: 1.45; padding-bottom: 60px; }
+  .ci-print-disclosure h2 { font-size: 14pt; margin: 0 0 4px; }
+  .ci-print-disclosure h3 { font-size: 11pt; margin: 0 0 8px; }
+  .ci-print-disclosure h4 { font-size: 10pt; margin: 12px 0 2px; }
+  .ci-print-footer { position: fixed; left: 0; right: 0; bottom: 0; font-size: 7pt; line-height: 1.3; padding: 4px 0; border-top: 1px solid currentColor; background: var(--background, #fff); }
+}

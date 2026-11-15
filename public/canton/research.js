@@ -524,6 +524,7 @@
       slot.sources.forEach((s, i) => lines.push(`[${i + 1}] ${s.title} — ${s.url}`));
       lines.push("");
     });
+    if (window.CIDisclosure) lines.push(window.CIDisclosure.markdown());
     const blob = new Blob([lines.join("\n")], { type: "text/markdown;charset=utf-8" });
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);

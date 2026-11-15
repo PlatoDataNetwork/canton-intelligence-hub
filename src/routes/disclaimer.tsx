@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SiteLayout, meta } from "@/components/site/SiteLayout";
 import { PageHead, DocLayout } from "@/components/site/SiteKit";
+import { DISCLOSURE_CLOSING, DISCLOSURE_SECTIONS, DISCLOSURE_SHORT, DISCLOSURE_SUBTITLE, DISCLOSURE_TAGLINE, DISCLOSURE_TITLE } from "@/lib/disclosure";
 
 export const Route = createFileRoute("/disclaimer")({
   head: () =>
@@ -49,7 +50,23 @@ function Disclaimer() {
         </p>
             </PageHead>
 
-      <DocLayout sections={[["points", "What this is"], ["dmca", "DMCA notice"], ["contact", "Contact"]]}>
+      <DocLayout sections={[["research-disclosures", "Research disclosures"], ["points", "What this is"], ["dmca", "DMCA notice"], ["contact", "Contact"]]}>
+      <section id="research-disclosures" className="site-sec">
+        <div className="site-eyebrow">{DISCLOSURE_TAGLINE}</div>
+        <h2 className="site-h2">{DISCLOSURE_TITLE}<br />{DISCLOSURE_SUBTITLE}</h2>
+        <div className="site-list">
+          {DISCLOSURE_SECTIONS.map(([title, body]) => (
+            <div className="site-block" key={title}>
+              <h3>{title}</h3>
+              <p>{body}</p>
+            </div>
+          ))}
+        </div>
+        <hr />
+        {DISCLOSURE_CLOSING.map((l) => <p className="site-p" key={l}>{l}</p>)}
+        <p className="site-p"><em>{DISCLOSURE_SHORT}</em></p>
+      </section>
+
       <section id="points" className="site-sec">
         <div className="site-list">
           {POINTS.map(([title, body]) => (
