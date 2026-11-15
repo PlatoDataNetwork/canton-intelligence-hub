@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
-import { useSuspenseQuery } from "@tanstack/react-query";
+import { useQuery, useSuspenseQuery } from "@tanstack/react-query";
 import { STAGE_LABEL } from "@/components/dashboard/registry-data";
-import { analysed, monthlyCommits, num, snapshotQuery } from "./data";
+import { analysed, feedCountLabel, feedCountQuery, monthlyCommits, num, snapshotQuery } from "./data";
 import { Chip, ColumnChart, Donut, Kpi, Meter, Panel, RankBars, Seg, Source, TrendChart } from "./kit";
 import "./redesign.css";
 
@@ -11,6 +11,7 @@ const day = (s?: unknown) => String(s ?? "").slice(0, 10);
 /** Overview dashboard. Every figure is computed exactly as the static dashboard's overview() did. */
 export function Overview() {
   const { R, G, docs } = useSuspenseQuery(snapshotQuery).data;
+  const { data: feedTotal } = useQuery(feedCountQuery);
   const [comp, setComp] = useState<"util" | "role">("util");
   const [range, setRange] = useState<"12" | "24" | "all">("24");
   const m = useMemo(() => {
@@ -72,7 +73,7 @@ export function Overview() {
       <div className="rd-strip" aria-label="Secondary metrics">
         <Kpi size="sm" label="Official listings" value={num(m.official)} href="/app/registry?src=official_only" />
         <Kpi size="sm" label="Independent listings" value={num(m.independent)} href="/app/registry?src=independent_only" />
-        <Kpi size="sm" label="News indexed" value={num(R.news.length)} href="/app/feed" />
+        <Kpi size="sm" label="Signal stories" value={feedCountLabel(feedTotal)} href="/app/feed" />
         <Kpi size="sm" label="GitHub accounts" value={num(m.ghAccounts)} note={`${num(m.ghProjects)} projects`} href="/app/github" />
         <Kpi size="sm" label="Social links" value={num(m.social)} note={`${num(m.socialProjects)} projects · ${m.socialPlatforms} platforms`} href="/app/community" />
         <Kpi size="sm" label="Research articles" value={num(docs.length)} href="/app/research" />

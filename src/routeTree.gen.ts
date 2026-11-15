@@ -51,6 +51,7 @@ import { Route as ApiPublicCantonFeedRouteImport } from './routes/api/public/can
 import { Route as ApiPublicCantonIndexRouteImport } from './routes/api/public/canton-index'
 import { Route as ApiPublicCipSyncRouteImport } from './routes/api/public/cip-sync'
 import { Route as ApiPublicExplorerRouteImport } from './routes/api/public/explorer'
+import { Route as ApiPublicFeedCountRouteImport } from './routes/api/public/feed-count'
 import { Route as ApiPublicFeedItemsRouteImport } from './routes/api/public/feed-items'
 import { Route as ApiPublicFeedRewriteRouteImport } from './routes/api/public/feed-rewrite'
 import { Route as ApiPublicFeedSyncRouteImport } from './routes/api/public/feed-sync'
@@ -281,6 +282,11 @@ const ApiPublicExplorerRoute = ApiPublicExplorerRouteImport.update({
   path: '/api/public/explorer',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicFeedCountRoute = ApiPublicFeedCountRouteImport.update({
+  id: '/api/public/feed-count',
+  path: '/api/public/feed-count',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicFeedItemsRoute = ApiPublicFeedItemsRouteImport.update({
   id: '/api/public/feed-items',
   path: '/api/public/feed-items',
@@ -417,6 +423,7 @@ export interface FileRoutesByFullPath {
   '/api/public/canton-index': typeof ApiPublicCantonIndexRoute
   '/api/public/cip-sync': typeof ApiPublicCipSyncRoute
   '/api/public/explorer': typeof ApiPublicExplorerRoute
+  '/api/public/feed-count': typeof ApiPublicFeedCountRoute
   '/api/public/feed-items': typeof ApiPublicFeedItemsRoute
   '/api/public/feed-rewrite': typeof ApiPublicFeedRewriteRoute
   '/api/public/feed-sync': typeof ApiPublicFeedSyncRoute
@@ -478,6 +485,7 @@ export interface FileRoutesByTo {
   '/api/public/canton-index': typeof ApiPublicCantonIndexRoute
   '/api/public/cip-sync': typeof ApiPublicCipSyncRoute
   '/api/public/explorer': typeof ApiPublicExplorerRoute
+  '/api/public/feed-count': typeof ApiPublicFeedCountRoute
   '/api/public/feed-items': typeof ApiPublicFeedItemsRoute
   '/api/public/feed-rewrite': typeof ApiPublicFeedRewriteRoute
   '/api/public/feed-sync': typeof ApiPublicFeedSyncRoute
@@ -541,6 +549,7 @@ export interface FileRoutesById {
   '/api/public/canton-index': typeof ApiPublicCantonIndexRoute
   '/api/public/cip-sync': typeof ApiPublicCipSyncRoute
   '/api/public/explorer': typeof ApiPublicExplorerRoute
+  '/api/public/feed-count': typeof ApiPublicFeedCountRoute
   '/api/public/feed-items': typeof ApiPublicFeedItemsRoute
   '/api/public/feed-rewrite': typeof ApiPublicFeedRewriteRoute
   '/api/public/feed-sync': typeof ApiPublicFeedSyncRoute
@@ -605,6 +614,7 @@ export interface FileRouteTypes {
     | '/api/public/canton-index'
     | '/api/public/cip-sync'
     | '/api/public/explorer'
+    | '/api/public/feed-count'
     | '/api/public/feed-items'
     | '/api/public/feed-rewrite'
     | '/api/public/feed-sync'
@@ -666,6 +676,7 @@ export interface FileRouteTypes {
     | '/api/public/canton-index'
     | '/api/public/cip-sync'
     | '/api/public/explorer'
+    | '/api/public/feed-count'
     | '/api/public/feed-items'
     | '/api/public/feed-rewrite'
     | '/api/public/feed-sync'
@@ -728,6 +739,7 @@ export interface FileRouteTypes {
     | '/api/public/canton-index'
     | '/api/public/cip-sync'
     | '/api/public/explorer'
+    | '/api/public/feed-count'
     | '/api/public/feed-items'
     | '/api/public/feed-rewrite'
     | '/api/public/feed-sync'
@@ -776,6 +788,7 @@ export interface RootRouteChildren {
   ApiPublicCantonIndexRoute: typeof ApiPublicCantonIndexRoute
   ApiPublicCipSyncRoute: typeof ApiPublicCipSyncRoute
   ApiPublicExplorerRoute: typeof ApiPublicExplorerRoute
+  ApiPublicFeedCountRoute: typeof ApiPublicFeedCountRoute
   ApiPublicFeedItemsRoute: typeof ApiPublicFeedItemsRoute
   ApiPublicFeedRewriteRoute: typeof ApiPublicFeedRewriteRoute
   ApiPublicFeedSyncRoute: typeof ApiPublicFeedSyncRoute
@@ -1083,6 +1096,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicExplorerRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/feed-count': {
+      id: '/api/public/feed-count'
+      path: '/api/public/feed-count'
+      fullPath: '/api/public/feed-count'
+      preLoaderRoute: typeof ApiPublicFeedCountRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/feed-items': {
       id: '/api/public/feed-items'
       path: '/api/public/feed-items'
@@ -1297,6 +1317,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicCantonIndexRoute: ApiPublicCantonIndexRoute,
   ApiPublicCipSyncRoute: ApiPublicCipSyncRoute,
   ApiPublicExplorerRoute: ApiPublicExplorerRoute,
+  ApiPublicFeedCountRoute: ApiPublicFeedCountRoute,
   ApiPublicFeedItemsRoute: ApiPublicFeedItemsRoute,
   ApiPublicFeedRewriteRoute: ApiPublicFeedRewriteRoute,
   ApiPublicFeedSyncRoute: ApiPublicFeedSyncRoute,

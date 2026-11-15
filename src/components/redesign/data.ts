@@ -44,6 +44,25 @@ export const snapshotQuery = queryOptions({
   },
 });
 
+/** Total stories held in the database. Null while loading or when the count cannot be read. */
+export const feedCountQuery = queryOptions({
+  queryKey: ["feed-count"],
+  staleTime: 5 * 60_000,
+  queryFn: async (): Promise<number | null> => {
+    try {
+      const r = await fetch("/api/public/feed-count");
+      if (!r.ok) return null;
+      const d = (await r.json()) as { total?: unknown };
+      return typeof d.total === "number" && Number.isFinite(d.total) ? d.total : null;
+    } catch {
+      return null;
+    }
+  },
+});
+
+/** A missing count is shown as a dash, never as a smaller or guessed number. */
+export const feedCountLabel = (n: number | null | undefined) => (n == null || !Number.isFinite(n) ? "—" : num(n));
+
 export const analysed = (rs: Repo[]) => rs.filter((r) => r.analysis);
 export const num = (n: number) => n.toLocaleString("en-US");
 export const host = (u: string) => u.replace(/^https?:\/\/(www\.)?/, "").replace(/\/.*$/, "");
