@@ -2,7 +2,7 @@
 export const NAV_GROUPS: Array<[string, Array<[string, string]>]> = [
   ['Intelligence', [['', 'Overview'], ['registry', 'Registry'], ['github', 'GitHub'], ['explorer', 'Explorer'], ['index', 'Index']]],
   ['Signals', [['feed', 'Signals'], ['calendar', 'Calendar'], ['research', 'Research'], ['spotlight', 'Spotlight'], ['whitepapers', 'Whitepapers'], ['universe', 'Galaxy']]],
-  ['Analysis', [['graph', 'Graph'], ['adoption', 'Adoption'], ['divergence', 'Divergence'], ['community', 'Community']]],
+  ['Analysis', [['graph', 'MindMap'], ['adoption', 'Adoption'], ['divergence', 'Divergence'], ['community', 'Community']]],
   ['Provenance', [['coverage', 'Sources'], ['method', 'Methodology']]],
 ];
 

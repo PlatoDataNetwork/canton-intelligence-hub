@@ -634,6 +634,18 @@ html.embed nav.side{display:none!important}html.embed .shell,html.embed .shell.c
 select:not(.gt_selector){-webkit-appearance:none;appearance:none;padding-right:30px;background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(135deg,var(--ink) 50%,transparent 50%);background-position:calc(100% - 16px) 50%,calc(100% - 11px) 50%;background-size:5px 5px;background-repeat:no-repeat}select option{background:var(--panel);color:var(--ink)}
 .dv-wrap{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:16px;align-items:start}.dv-detail{border:1px solid var(--line);border-radius:10px;padding:14px}.dv-chip.on{border-color:var(--blue);color:var(--ink);background:color-mix(in srgb,var(--blue) 14%,transparent)}.dv-bar{display:block;position:relative;height:4px;margin-top:4px;background:var(--line);border-radius:2px}.dv-bar i{position:absolute;top:0;height:4px;border-radius:2px}.dv-table tr.on td{background:color-mix(in srgb,var(--blue) 10%,transparent)}@media(max-width:760px){.dv-wrap{grid-template-columns:1fr}}
 .dv-fb{display:block;height:12px;border-radius:3px;min-width:2px}
+.mm-wrap{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;align-items:start}
+.mm-stage{padding:6px;overflow:hidden}.mm-side{position:sticky;top:16px;max-height:80vh;overflow:auto}
+@media(max-width:900px){.mm-wrap{grid-template-columns:1fr}.mm-side{position:static;max-height:none}}
+#mmsvg g{cursor:pointer;transition:opacity .2s}#mmsvg .dim{opacity:.12}
+#mmsvg .mm-lt{opacity:0;transition:opacity .2s;pointer-events:none}#mmsvg.mm-zoomed .mm-lt,#mmsvg .mm-lf:hover .mm-lt,#mmsvg .mm-lf.nb .mm-lt,#mmsvg .mm-lf.sel .mm-lt{opacity:1}
+#mmsvg .mm-lf:hover circle,#mmsvg .mm-lf.sel circle{stroke:#e6ff6a;stroke-width:3}
+#mmsvg .mm-ln{opacity:.05;pointer-events:none;transition:opacity .2s}#mmsvg .mm-ln.on{opacity:.9;stroke-width:2}
+#mmsvg.mm-hl .mm-lf:not(.nb):not(:hover):not(.sel){opacity:.3}
+.mm-legend{display:flex;flex-direction:column;gap:2px}.mm-legend button{display:flex;align-items:center;gap:8px;background:none;border:0;color:var(--ink2);font:inherit;font-size:12.5px;padding:6px;border-radius:6px;cursor:pointer;text-align:left}
+.mm-legend button:hover,.mm-legend button.on{background:var(--line);color:var(--ink)}.mm-legend i{width:10px;height:10px;border-radius:50%;flex:none}.mm-legend span{flex:1}
+.mm-side .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.mm-side .kpi b{font-size:20px}
+.mm-rel{display:flex;flex-direction:column;gap:4px}.mm-rel a{display:flex;flex-direction:column;padding:6px 8px;border:1px solid var(--line);border-radius:6px;text-decoration:none}.mm-rel small{color:var(--ink2);font-size:11px}
 </style>
 </head>
 <body>

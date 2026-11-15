@@ -141,7 +141,7 @@ function projGh(id) {
 const ROUTES = [
   ['Intelligence', [['', 'Overview'], ['registry', 'Registry'], ['github', 'GitHub'], ['explorer', 'Explorer'], ['index', 'Index']]],
   ['Signals', [['feed', 'Signals'], ['calendar', 'Calendar'], ['research', 'Research'], ['spotlight', 'Spotlight'], ['whitepapers', 'Whitepapers'], ['universe', 'Galaxy']]],
-  ['Analysis', [['graph', 'Graph'], ['adoption', 'Adoption'], ['divergence', 'Divergence'], ['community', 'Community']]],
+  ['Analysis', [['graph', 'MindMap'], ['adoption', 'Adoption'], ['divergence', 'Divergence'], ['community', 'Community']]],
   ['Provenance', [['coverage', 'Sources'], ['method', 'Methodology']]],
 ];
 const NAV_ICONS = {
@@ -194,7 +194,7 @@ function overview() {
     ['Project pages', 'live', 'Multi-angle research briefings, website captures, engineering, token markets, exports and evidence', 'registry'],
     ['GitHub intelligence', 'live', `${num(an.length)} repositories analysed from commit history; ${num(an.filter(r => r.activity).length)} with PR/issue data (API quota-limited)`, 'github'],
     ['Website & market intelligence', 'live', 'On-demand public metadata, screenshots and verified token markets for every registry project', 'registry'],
-    ['Intelligence graph', 'live', `${num(R.relationships.length)} evidence-cited relationships + repository ownership`, 'graph'],
+    ['Ecosystem MindMap', 'live', `${num(R.relationships.length)} evidence-cited relationships + repository ownership`, 'graph'],
     ['Institutional adoption index', 'live', 'Evidence ladder from official directory text and news; each stage quotes its source sentence', 'adoption'],
     ['Divergence monitor', 'live', 'Engineering trend vs official-announcement trend, per project', 'divergence'],
     ['Community intelligence', 'live', `Canton Forum statistics plus ${num(R.projects.filter(p => p.links.some(l => /twitter|x\.com|linkedin|discord|telegram|youtube/i.test(l.type + ' ' + (l.url || '')))).length)} projects' social profiles`, 'community'],
@@ -498,30 +498,74 @@ function repo(full) {
 }
 
 function graph(q) {
-  const id = P[q.get('focus')] ? q.get('focus') : 'digital-asset', p = P[id] || R.projects[0];
   const KIND = { same_legal_entity: 'Same legal entity', shares_domain: 'Shares website domain', mentioned_in_profile: 'Mentioned in profile', co_announced: 'Named together in news' };
-  const rel = R.relationships.filter(e => e.a === p.id || e.b === p.id);
-  const neigh = {}; rel.forEach(e => { const o = e.a === p.id ? e.b : e.a; (neigh[o] ||= []).push(e); });
-  const projs = Object.keys(neigh).sort((a, b) => neigh[b].length - neigh[a].length).slice(0, 26);
-  const repos = analysed(repoBy[p.id] || []).sort((a, b) => b.analysis.windows['365d'].commits - a.analysis.windows['365d'].commits).slice(0, 10);
-  const attrs = [...p.roles.filter(r => !r.startsWith('Apps (')).map(r => ['role', r]), ...p.utilities.map(u => ['util', u])].slice(0, 8);
-  const nodes = [...projs.map(o => ({ t: 'p', id: o, label: P[o].name, n: neigh[o].length })), ...repos.map(r => ({ t: 'r', id: r.full_name, label: r.name })), ...attrs.map(([k, v]) => ({ t: 'a', k, label: v }))];
-  const W = 900, H = 600, cx = W / 2, cy = H / 2, RX = 330, RY = 235;
-  const svg = nodes.map((n, i) => { const ang = -Math.PI / 2 + 2 * Math.PI * i / Math.max(1, nodes.length), x = cx + RX * Math.cos(ang), y = cy + RY * Math.sin(ang), right = Math.cos(ang) > 0.25, left = Math.cos(ang) < -0.25;
-    const col = { p: '#e6ff6a', r: '#8a8a94', a: 'none' }[n.t], href = n.t === 'p' ? `#/graph?focus=${n.id}` : n.t === 'r' ? `#/repo/${n.id}` : `#/registry?${n.k}=${encodeURIComponent(n.label)}`;
-    const tipT = n.t === 'p' ? `<b>${esc(n.label)}</b><br><span>${neigh[n.id].map(e => KIND[e.kind]).join(' · ')}</span>` : n.t === 'r' ? `<b>${esc(n.id)}</b><br><span>Repository linked from the project's directory profile</span>` : `<b>${esc(n.label)}</b><br><span>${n.k === 'role' ? 'Canton role' : 'Network utility'} per canton.network</span>`;
-    return `<a href="${href}"><g data-tip="${esc(tipT)}"><line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="#2e2e34" stroke-width="${n.t === 'p' ? Math.min(3, n.n) : 1}" ${n.t === 'a' ? 'stroke-dasharray="3 4"' : ''}/>
-      ${n.t === 'r' ? `<rect x="${x - 6}" y="${y - 6}" width="12" height="12" rx="2" fill="${col}" stroke="#0b0b0c" stroke-width="2"/>` : `<circle cx="${x}" cy="${y}" r="${n.t === 'p' ? 7 : 5}" fill="${col}" stroke="${n.t === 'a' ? '#8a8a94' : '#0b0b0c'}" stroke-width="2"/>`}
-      <text x="${x + (right ? 12 : left ? -12 : 0)}" y="${y + (right || left ? 4 : Math.sin(ang) > 0 ? 22 : -14)}" fill="#b4b4ba" font-size="11.5" text-anchor="${right ? 'start' : left ? 'end' : 'middle'}">${esc(n.label.length > 26 ? n.label.slice(0, 25) + '…' : n.label)}</text></g></a>`; }).join('');
-  view.innerHTML = `<div class="eyebrow">Project intelligence graph</div><h1>${esc(p.name)}</h1>
-  <p class="lede">Related projects, attributed repositories and Canton roles around one entity. Every edge is backed by a quoted source below — nothing is inferred from name similarity. Click a project to re-centre.</p>
-  <div class="tools"><input type="search" id="gq" list="gl" placeholder="Centre on a project…"><datalist id="gl">${R.projects.map(x => `<option value="${esc(x.name)}">`).join('')}</datalist>
-    <a class="pill" href="#/project/${p.id}">Open ${esc(p.name)} profile →</a>
-    <span class="src"><i class="dot blue"></i> project &nbsp; <i class="dot" style="border-radius:2px;background:#8a8a94"></i> repository &nbsp; <i class="dot" style="background:none;border:1.5px solid #8a8a94"></i> role / utility</span></div>
-  <div class="card">${nodes.length ? `<svg viewBox="0 0 ${W} ${H}" width="100%">${svg}<circle cx="${cx}" cy="${cy}" r="13" fill="#e6ff6a" stroke="#0b0b0c" stroke-width="3"/><text x="${cx}" y="${cy + 32}" fill="#f2f2f3" font-size="13" font-weight="600" text-anchor="middle">${esc(p.name)}</text></svg>` : '<p class="src">No relationships, repositories or roles found for this project in the crawled sources.</p>'}</div>
-  <div class="card"><h2>Evidence</h2><p class="sub">${rel.length} relationship${rel.length === 1 ? '' : 's'}${Object.keys(neigh).length > 26 ? ` · graph shows the 26 most-connected of ${Object.keys(neigh).length} projects` : ''}.</p>
-    <table><tr><th>Related project</th><th>Relationship</th><th>Evidence</th></tr>${rel.map(e => { const o = P[e.a === p.id ? e.b : e.a]; return `<tr><td style="white-space:nowrap"><a href="#/graph?focus=${o.id}">${esc(o.name)}</a></td><td style="white-space:nowrap">${KIND[e.kind]}</td><td style="color:var(--ink2)">${esc(e.evidence)}${e.url ? ' · ' + ext(e.url, 'source') : ''}</td></tr>`; }).join('') || '<tr><td class="src" colspan="3">None.</td></tr>'}</table></div>`;
-  $('#gq').onchange = e => { const hit = R.projects.find(x => x.name.toLowerCase() === e.target.value.toLowerCase()); if (hit) CIH.hash = '#/graph?focus=' + hit.id; };
+  const M = state.mm || (state.mm = { by: 'categories', branch: '', q: '' });
+  const sel = P[q.get('focus')] ? q.get('focus') : '';
+  const keyOf = p => M.by === 'stage' ? [STAGE_LABEL[p.adoption.stage] || p.adoption.stage] : M.by === 'roles' ? p.roles.filter(r => !r.startsWith('Apps (')) : p.categories || [];
+  const cnt = {}; R.projects.forEach(p => keyOf(p).forEach(k => cnt[k] = (cnt[k] || 0) + 1));
+  const groups = {}; R.projects.forEach(p => { const k = keyOf(p).filter(k => cnt[k] >= 4).sort((a, b) => cnt[b] - cnt[a])[0] || 'Other / unclassified'; (groups[k] ||= []).push(p); });
+  const names = Object.keys(groups).sort((a, b) => a.startsWith('Other') ? 1 : b.startsWith('Other') ? -1 : groups[b].length - groups[a].length);
+  const S = 1400, C = S / 2, RB = 230, RL = 560, GAP = 0.018, tot = R.projects.length;
+  const usable = 2 * Math.PI - GAP * names.length; let a0 = -Math.PI / 2;
+  const pos = {}, br = names.map((n, i) => { const span = usable * groups[n].length / tot, mid = a0 + span / 2, hue = Math.round(i * 360 / names.length + 70) % 360;
+    groups[n].sort((x, y) => (y.relationship_count || 0) - (x.relationship_count || 0)).forEach((p, j) => { const ang = a0 + span * (j + 0.5) / groups[n].length, rr = RL - (j % 3) * 46; pos[p.id] = { x: C + rr * Math.cos(ang), y: C + rr * Math.sin(ang), ang, rr, hue, g: n }; });
+    const o = { n, i, mid, a0, span, hue, x: C + RB * Math.cos(mid), y: C + RB * Math.sin(mid) }; a0 += span + GAP; return o; });
+  const col = (h, l = 68) => `hsl(${h} 85% ${l}%)`;
+  const deg = r => r * 180 / Math.PI;
+  const branches = br.map(b => { const lx = C + (RB + 0) * Math.cos(b.mid), flip = Math.cos(b.mid) < 0;
+    return `<g class="mm-br" data-b="${esc(b.n)}" data-tip="${esc(`<b>${esc(b.n)}</b><br><span>${groups[b.n].length} projects · click to isolate this branch</span>`)}">
+      <path d="M${C},${C} Q${C + RB * 0.5 * Math.cos(b.mid - 0.25)},${C + RB * 0.5 * Math.sin(b.mid - 0.25)} ${b.x},${b.y}" stroke="${col(b.hue)}" stroke-width="${2 + Math.sqrt(groups[b.n].length)}" fill="none" stroke-linecap="round" opacity=".75"/>
+      <circle cx="${b.x}" cy="${b.y}" r="${8 + Math.sqrt(groups[b.n].length) * 1.6}" fill="${col(b.hue)}" stroke="var(--bg)" stroke-width="3"/>
+      <text transform="translate(${b.x},${b.y}) rotate(${flip ? deg(b.mid) + 180 : deg(b.mid)})" x="${flip ? -22 : 22}" dy="4" text-anchor="${flip ? 'end' : 'start'}" font-size="13" font-weight="600" fill="var(--ink)" paint-order="stroke" stroke="var(--bg)" stroke-width="4">${esc(b.n.length > 28 ? b.n.slice(0, 27) + '…' : b.n)} · ${groups[b.n].length}</text></g>`; }).join('');
+  const leaves = br.map(b => groups[b.n].map(p => { const o = pos[p.id], flip = Math.cos(o.ang) < 0, r = 3 + Math.min(7, Math.sqrt(p.relationship_count || 0) * 1.4);
+    return `<g class="mm-lf" data-id="${p.id}" data-g="${esc(b.n)}" data-name="${esc(p.name.toLowerCase())}" data-tip="${esc(`<b>${esc(p.name)}</b><br><span>${esc(b.n)} · ${STAGE_LABEL[p.adoption.stage] || p.adoption.stage} · ${p.relationship_count || 0} links · ${(repoBy[p.id] || []).length} repos</span>`)}">
+      <path d="M${b.x},${b.y} Q${C + (o.rr - 120) * Math.cos(o.ang)},${C + (o.rr - 120) * Math.sin(o.ang)} ${o.x},${o.y}" stroke="${col(b.hue)}" stroke-width=".8" fill="none" opacity=".28"/>
+      <circle cx="${o.x}" cy="${o.y}" r="${r}" fill="${col(b.hue, 72)}" stroke="var(--bg)" stroke-width="1.5"/>
+      <text class="mm-lt" transform="translate(${o.x},${o.y}) rotate(${flip ? deg(o.ang) + 180 : deg(o.ang)})" x="${flip ? -(r + 4) : r + 4}" dy="3" text-anchor="${flip ? 'end' : 'start'}" font-size="8.5" fill="var(--ink2)">${esc(p.name.length > 22 ? p.name.slice(0, 21) + '…' : p.name)}</text></g>`; }).join('')).join('');
+  const links = R.relationships.filter(e => pos[e.a] && pos[e.b]).map(e => { const A = pos[e.a], B = pos[e.b];
+    return `<path class="mm-ln" data-a="${e.a}" data-b="${e.b}" d="M${A.x},${A.y} Q${C},${C} ${B.x},${B.y}" fill="none" stroke="var(--accent,#e6ff6a)" stroke-width="1.4"/>`; }).join('');
+  const opt = (v, l) => `<option value="${v}"${M.by === v ? ' selected' : ''}>${l}</option>`;
+  view.innerHTML = `<div class="eyebrow">Ecosystem MindMap</div><h1>The Canton ecosystem, mapped</h1>
+  <p class="lede">All ${num(tot)} projects branch from the network by ${M.by === 'stage' ? 'adoption stage' : M.by === 'roles' ? 'Canton role' : 'category'}. Dot size is evidence-cited relationships. Hover a project to light up its connections, click to inspect, click a branch to isolate it. Scroll or pinch to zoom, drag to pan.</p>
+  <div class="tools"><select id="mmby" aria-label="Branch by">${opt('categories', 'Branch by category')}${opt('roles', 'Branch by Canton role')}${opt('stage', 'Branch by adoption stage')}</select>
+    <input type="search" id="mmq" placeholder="Find a project…" value="${esc(M.q)}">
+    <button class="pill" id="mmreset" type="button">Reset view</button>
+    <span class="src" id="mmstat"></span></div>
+  <div class="mm-wrap"><div class="card mm-stage"><svg id="mmsvg" viewBox="0 0 ${S} ${S}" width="100%" style="touch-action:none;cursor:grab;display:block;aspect-ratio:1">
+    <defs><radialGradient id="mmglow"><stop offset="0" stop-color="#e6ff6a" stop-opacity=".35"/><stop offset="1" stop-color="#e6ff6a" stop-opacity="0"/></radialGradient></defs>
+    <g id="mmvp"><circle cx="${C}" cy="${C}" r="${RL + 60}" fill="none" stroke="var(--line)" stroke-dasharray="2 6"/><circle cx="${C}" cy="${C}" r="${RB}" fill="none" stroke="var(--line)" stroke-dasharray="2 6"/>
+    <g id="mmlinks">${links}</g>${leaves}${branches}
+    <circle cx="${C}" cy="${C}" r="90" fill="url(#mmglow)"/><circle cx="${C}" cy="${C}" r="34" fill="#e6ff6a" stroke="var(--bg)" stroke-width="4"/><text x="${C}" y="${C + 4}" text-anchor="middle" font-size="11" font-weight="700" fill="#0b0b0c">CANTON</text></g></svg></div>
+    <aside class="card mm-side" id="mmside"></aside></div>`;
+  const svg = $('#mmsvg'), vp = $('#mmvp'); let tf = { k: 1, x: 0, y: 0 };
+  const apply = () => { vp.setAttribute('transform', `translate(${tf.x},${tf.y}) scale(${tf.k})`); svg.classList.toggle('mm-zoomed', tf.k > 1.7); };
+  const zoomTo = (x, y, k) => { tf = { k, x: C - x * k, y: C - y * k }; vp.style.transition = 'transform .5s'; apply(); setTimeout(() => vp.style.transition = '', 520); };
+  const pt = e => { const r = svg.getBoundingClientRect(); return { x: (e.clientX - r.left) * S / r.width, y: (e.clientY - r.top) * S / r.height }; };
+  svg.addEventListener('wheel', e => { e.preventDefault(); const p = pt(e), k = Math.min(8, Math.max(.6, tf.k * (e.deltaY < 0 ? 1.15 : 1 / 1.15))); tf.x = p.x - (p.x - tf.x) * k / tf.k; tf.y = p.y - (p.y - tf.y) * k / tf.k; tf.k = k; apply(); }, { passive: false });
+  const ptrs = new Map(); let drag = null, pinch = null, moved = false;
+  svg.onpointerdown = e => { ptrs.set(e.pointerId, pt(e)); moved = false; if (ptrs.size === 1) drag = { ...pt(e), tx: tf.x, ty: tf.y }; else { const [a, b] = [...ptrs.values()]; pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), k: tf.k }; } };
+  svg.onpointermove = e => { if (!ptrs.has(e.pointerId)) return; ptrs.set(e.pointerId, pt(e)); if (pinch && ptrs.size === 2) { const [a, b] = [...ptrs.values()], m = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }, k = Math.min(8, Math.max(.6, pinch.k * Math.hypot(a.x - b.x, a.y - b.y) / pinch.d)); tf.x = m.x - (m.x - tf.x) * k / tf.k; tf.y = m.y - (m.y - tf.y) * k / tf.k; tf.k = k; apply(); moved = true; } else if (drag) { const p = pt(e); if (Math.hypot(p.x - drag.x, p.y - drag.y) > 6) { moved = true; svg.setPointerCapture(e.pointerId); svg.style.cursor = 'grabbing'; } tf.x = drag.tx + p.x - drag.x; tf.y = drag.ty + p.y - drag.y; if (moved) apply(); } };
+  svg.onpointerup = svg.onpointercancel = e => { ptrs.delete(e.pointerId); if (ptrs.size < 2) pinch = null; if (!ptrs.size) drag = null; svg.style.cursor = 'grab'; };
+  const lf = [...svg.querySelectorAll('.mm-lf')], ln = [...svg.querySelectorAll('.mm-ln')];
+  const lightUp = id => { ln.forEach(l => l.classList.toggle('on', !!id && (l.dataset.a === id || l.dataset.b === id))); const nb = new Set(id ? ln.filter(l => l.classList.contains('on')).flatMap(l => [l.dataset.a, l.dataset.b]) : []); lf.forEach(g => g.classList.toggle('nb', nb.has(g.dataset.id))); svg.classList.toggle('mm-hl', !!id); };
+  const refresh = () => { const qq = M.q.trim().toLowerCase(); let hits = 0;
+    lf.forEach(g => { const dim = (M.branch && g.dataset.g !== M.branch) || (qq && !g.dataset.name.includes(qq)); g.classList.toggle('dim', !!dim); if (!dim) hits++; g.classList.toggle('sel', g.dataset.id === sel); });
+    svg.querySelectorAll('.mm-br').forEach(g => g.classList.toggle('dim', !!M.branch && g.dataset.b !== M.branch));
+    $('#mmstat').textContent = `${hits} of ${tot} projects · ${names.length} branches · ${R.relationships.length} links`; };
+  const side = () => { const p = P[sel]; if (!p) { $('#mmside').innerHTML = `<h2>Branches</h2><p class="sub">Click to isolate.</p><div class="mm-legend">${br.map(b => `<button type="button" data-b="${esc(b.n)}" class="${M.branch === b.n ? 'on' : ''}"><i style="background:${col(b.hue)}"></i><span>${esc(b.n)}</span><b>${groups[b.n].length}</b></button>`).join('')}</div>`; $('#mmside').querySelectorAll('button').forEach(x => x.onclick = () => isolate(x.dataset.b)); return; }
+    const rel = R.relationships.filter(e => e.a === p.id || e.b === p.id);
+    $('#mmside').innerHTML = `<div class="eyebrow">${esc(pos[p.id].g)}</div><h2>${esc(p.name)}</h2><p class="sub">${esc((p.tagline && p.tagline.text) || (p.descriptions[0] && p.descriptions[0].text.slice(0, 180)) || '')}</p>
+      <div class="kpis"><div class="kpi"><b>${rel.length}</b><span>Links</span></div><div class="kpi"><b>${(repoBy[p.id] || []).length}</b><span>Repos</span></div><div class="kpi"><b>${(p.news || []).length}</b><span>News</span></div></div>
+      <p class="src">${STAGE_LABEL[p.adoption.stage] || p.adoption.stage}${p.roles.length ? ' · ' + esc(p.roles.slice(0, 3).join(', ')) : ''}</p>
+      <h3 style="margin:14px 0 6px;font-size:13px">Connections</h3><div class="mm-rel">${rel.slice(0, 14).map(e => { const o = P[e.a === p.id ? e.b : e.a]; return `<a href="#/graph?focus=${o.id}" title="${esc(e.evidence)}"><b>${esc(o.name)}</b><small>${KIND[e.kind]}</small></a>`; }).join('') || '<p class="src">No evidence-cited links yet.</p>'}</div>
+      <p style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><a class="pill" href="#/project/${p.id}">Open profile →</a><a class="pill" href="#/graph">Clear</a></p>`; };
+  const isolate = n => { M.branch = M.branch === n ? '' : n; const b = br.find(x => x.n === M.branch); b ? zoomTo(C + (RB + RL) / 2 * Math.cos(b.mid), C + (RB + RL) / 2 * Math.sin(b.mid), Math.min(3.2, Math.max(1.4, 2.4 / Math.sqrt(b.span)))) : zoomTo(C, C, 1); refresh(); side(); };
+  lf.forEach(g => { g.onmouseenter = () => lightUp(g.dataset.id); g.onmouseleave = () => lightUp(sel); g.onclick = () => { if (!moved) CIH.hash = '#/graph?focus=' + g.dataset.id; }; });
+  svg.querySelectorAll('.mm-br').forEach(g => g.onclick = () => { if (!moved) isolate(g.dataset.b); });
+  $('#mmby').onchange = e => { M.by = e.target.value; M.branch = ''; graph(q); };
+  $('#mmq').oninput = e => { M.q = e.target.value; refresh(); const hit = M.q.length > 1 && R.projects.find(x => x.name.toLowerCase().startsWith(M.q.toLowerCase())); if (hit) { lightUp(hit.id); zoomTo(pos[hit.id].x, pos[hit.id].y, 2.6); } };
+  $('#mmreset').onclick = () => { M.branch = ''; M.q = ''; $('#mmq').value = ''; zoomTo(C, C, 1); refresh(); side(); };
+  refresh(); side(); lightUp(sel); if (sel) zoomTo(pos[sel].x, pos[sel].y, 2.2);
 }
 
 function adoption() {
