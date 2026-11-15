@@ -17,7 +17,7 @@ html[data-theme] .partner-bar :is(.pb-btn,.pb-agent){border-radius:999px}
 .pb-logo-light{display:none!important}html[data-theme=light] .pb-logo-light{display:block!important}html[data-theme=light] .pb-logo-dark{display:none!important}
 @media(max-width:639px){.pb-in{gap:8px;grid-template-columns:auto minmax(0,1fr) auto}.pb-in>a{max-width:130px}.pb-in>a img{width:130px;height:auto}.pb-search{grid-column:1/-1;grid-row:2;width:100%;justify-self:stretch;margin-bottom:8px}.pb-in{height:104px;grid-template-rows:56px 48px}.pb-agent{display:none}.pb-group{grid-column:3}.partner-bar{--shell-header-height:104px}}
 /* Dashboard shell follows the same breakpoint as the navigation sheet. */
-html[data-theme] body .ci-side{top:var(--shell-header-height);width:var(--shell-sidebar-width);background:var(--sidebar);border-color:var(--border);color:var(--foreground);transition:none}
+html[data-theme] body .ci-side{top:var(--shell-header-height);width:var(--shell-sidebar-width);background:var(--sidebar);border-color:var(--border);border-top:1px solid var(--border);color:var(--foreground);transition:none}
 html[data-theme] body .ci-side-scroll{padding:16px 12px;scrollbar-color:var(--scroll-thumb) var(--background)}
 html[data-theme] body .ci-side a.ci-nav{min-height:40px;padding:8px 12px;gap:12px;color:var(--muted-foreground);font-size:14px;border-radius:var(--radius-control)}
 html[data-theme] body .ci-side a.ci-nav:hover{background:var(--secondary);color:var(--foreground)}
