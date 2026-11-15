@@ -62,7 +62,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
             <span className="site-pill">
               Genesis <i className="site-dot" />
             </span>
-            <a href="/feed" className="site-pill">
+            <a href="/app/feed" className="site-pill">
               Signals <i className="site-dot" />
             </a>
             <LangMenu />
@@ -74,7 +74,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
               <SheetTitle>Navigation</SheetTitle><SheetDescription className="sr-only">Canton website pages</SheetDescription>
               <nav aria-label="Website mobile" className="mt-6 grid" onClick={e => { if ((e.target as Element).closest("a")) setMenu(false); }}>
                 {HEADER_LINKS.map(l => "app" in l ? <a className="flex min-h-11 items-center border-b border-border text-sm text-foreground" key={l.to} href={l.to} {...("ext" in l ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{l.label}</a> : <Link className="flex min-h-11 items-center border-b border-border text-sm text-foreground" key={l.to} to={l.to} activeProps={{ className: "text-primary" }}>{l.label}</Link>)}
-                <Button variant="outline" asChild className="mt-4"><a href="/feed">Signals</a></Button>
+                <Button variant="outline" asChild className="mt-4"><a href="/app/feed">Signals</a></Button>
                 <Button asChild className="mt-2"><a href="/app">Dashboard</a></Button>
                 <div className="mt-4 flex items-center justify-between"><span className="text-sm text-muted-foreground">Theme</span><ThemeToggle /></div>
               </nav>
