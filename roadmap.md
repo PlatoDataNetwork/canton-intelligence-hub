@@ -6,4 +6,5 @@
 - [x] Remove the iframe: all remaining /app pages render in-page via the host bridge
 - [ ] Optional: rewrite company pages, Overview, GitHub, Explorer, Index, Graph, Adoption, Divergence, Community, Sources, Methodology, Galaxy as React components (needed only for visual-builder editing of those pages)
 
-- [ ] Add subscription products + checkout (waiting on plan details and business rules from user)
+- [x] Genesis Lifetime Access ($29.95, 1,000 cap) checkout + badge
+- [ ] Terms, Refund and Privacy pages for going live (waiting on legal business name)
