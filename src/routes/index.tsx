@@ -1,6 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteLayout } from "@/components/site/SiteLayout";
-import hero from "@/assets/infinity-mark.png.asset.json";
+import hero from "@/assets/infinity-mark.webp.asset.json";
+
+// Absolute: external hosts (canton.w3ai.io) proxy pages but not the asset path.
+const HERO_URL = `https://canton-ecosystem-compass.lovable.app${hero.url}`;
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -13,6 +16,9 @@ export const Route = createFileRoute("/")({
       { name: "twitter:card", content: "summary_large_image" },
       { property: "og:image", content: "https://canton.w3ai.io/og-image.png?v=3" },
       { name: "twitter:image", content: "https://canton.w3ai.io/og-image.png?v=3" },
+    ],
+    links: [
+      { rel: "preload", as: "image", type: "image/webp", href: HERO_URL, fetchPriority: "high" },
     ],
   }),
   component: Home,
@@ -33,7 +39,7 @@ const PILLARS = [
 function Home() {
   return (
     <SiteLayout>
-      <section className="site-hero" style={{ backgroundImage: `url(https://canton-ecosystem-compass.lovable.app${hero.url})` }}>
+      <section className="site-hero" style={{ backgroundImage: `url(${HERO_URL})` }}>
         <div>
           <span className="site-badge"><i className="site-dot" /> Open to everyone — no login, no paywall</span>
           <h1 className="site-h1">Canton Open Intelligence<br /><em>Network Index Protocol</em></h1>
