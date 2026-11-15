@@ -15,10 +15,10 @@ export const Route = createFileRoute("/app/$")({
     };
     return {
     meta: [
-      { title: params._splat === "index" ? "Canton Index Protocol — Daily Canton ecosystem basket" : "Canton Open Intelligence — Ecosystem dashboard" },
-      { name: "description", content: params._splat === "index" ? "CIP methodology, public token prices, daily 50% Canton Coin weighting and modeled token NAV." : "Research and analytics across the Canton ecosystem." },
-      { property: "og:title", content: params._splat === "index" ? "Canton Index Protocol" : "Canton Open Intelligence — Ecosystem dashboard" },
-      { property: "og:description", content: params._splat === "index" ? "Daily Canton ecosystem basket: 50% Canton Coin and 50% eligible ecosystem tokens." : "Research and analytics across the Canton ecosystem." },
+      { title: params._splat === "index" ? "Canton Index Protocol — Daily Canton ecosystem basket" : params._splat === "explorer" ? "Canton Explorer — Network and ledger analytics" : "Canton Open Intelligence — Ecosystem dashboard" },
+      { name: "description", content: params._splat === "index" ? "CIP methodology, public token prices, daily 50% Canton Coin weighting and modeled token NAV." : params._splat === "explorer" ? "Canton network metrics, daily transaction observations and searchable transfers and ledger updates." : "Research and analytics across the Canton ecosystem." },
+      { property: "og:title", content: params._splat === "index" ? "Canton Index Protocol" : params._splat === "explorer" ? "Canton Explorer — Network and ledger analytics" : "Canton Open Intelligence — Ecosystem dashboard" },
+      { property: "og:description", content: params._splat === "index" ? "Daily Canton ecosystem basket: 50% Canton Coin and 50% eligible ecosystem tokens." : params._splat === "explorer" ? "Public Canton network observations, entity records and ledger activity." : "Research and analytics across the Canton ecosystem." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],

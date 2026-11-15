@@ -23,12 +23,21 @@ import { Route as McpRouteImport } from './routes/mcp'
 import { Route as ProposalRouteImport } from './routes/proposal'
 import { Route as ResearchRouteImport } from './routes/research'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as AppChar91indexChar93RouteImport } from './routes/app.[index]'
 import { Route as Char91DotwellKnownChar93OauthProtectedResourceRouteImport } from './routes/[.well-known]/oauth-protected-resource'
 import { Route as ApiAgentRouteImport } from './routes/api/agent'
 import { Route as AppIndexRouteImport } from './routes/app.index'
 import { Route as AppSplatRouteImport } from './routes/app.$'
+import { Route as AppAdoptionRouteImport } from './routes/app.adoption'
 import { Route as AppBacktestRouteImport } from './routes/app.backtest'
 import { Route as AppCalendarRouteImport } from './routes/app.calendar'
+import { Route as AppCommunityRouteImport } from './routes/app.community'
+import { Route as AppCoverageRouteImport } from './routes/app.coverage'
+import { Route as AppDivergenceRouteImport } from './routes/app.divergence'
+import { Route as AppExplorerRouteImport } from './routes/app.explorer'
+import { Route as AppGithubRouteImport } from './routes/app.github'
+import { Route as AppGraphRouteImport } from './routes/app.graph'
+import { Route as AppMethodRouteImport } from './routes/app.method'
 import { Route as AppRegistryRouteImport } from './routes/app.registry'
 import { Route as AppSearchRouteImport } from './routes/app.search'
 import { Route as FeedSlugRouteImport } from './routes/feed_.$slug'
@@ -51,9 +60,13 @@ import { Route as ApiPublicResearchSuggestRouteImport } from './routes/api/publi
 import { Route as ApiPublicWhitepaperPdfRouteImport } from './routes/api/public/whitepaper-pdf'
 import { Route as AppFeedIndexRouteImport } from './routes/app.feed.index'
 import { Route as AppFeedSlugRouteImport } from './routes/app.feed.$slug'
+import { Route as AppProjectIdRouteImport } from './routes/app.project.$id'
+import { Route as AppRepoSplatRouteImport } from './routes/app.repo.$'
 import { Route as AppResearchIndexRouteImport } from './routes/app.research.index'
+import { Route as AppResearchIdRouteImport } from './routes/app.research.$id'
 import { Route as AppSpotlightIndexRouteImport } from './routes/app.spotlight.index'
 import { Route as AppWhitepapersIndexRouteImport } from './routes/app.whitepapers.index'
+import { Route as AppWhitepapersSlugRouteImport } from './routes/app.whitepapers.$slug'
 import { Route as ApiPublicAiProxySplatRouteImport } from './routes/api/public/ai-proxy/$'
 import { Route as ApiPublicPaymentsWebhookRouteImport } from './routes/api/public/payments/webhook'
 
@@ -127,6 +140,11 @@ const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AppChar91indexChar93Route = AppChar91indexChar93RouteImport.update({
+  id: '/index',
+  path: '/index',
+  getParentRoute: () => AppRoute,
+} as any)
 const Char91DotwellKnownChar93OauthProtectedResourceRoute =
   Char91DotwellKnownChar93OauthProtectedResourceRouteImport.update({
     id: '/.well-known/oauth-protected-resource',
@@ -148,6 +166,11 @@ const AppSplatRoute = AppSplatRouteImport.update({
   path: '/$',
   getParentRoute: () => AppRoute,
 } as any)
+const AppAdoptionRoute = AppAdoptionRouteImport.update({
+  id: '/adoption',
+  path: '/adoption',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppBacktestRoute = AppBacktestRouteImport.update({
   id: '/backtest',
   path: '/backtest',
@@ -156,6 +179,41 @@ const AppBacktestRoute = AppBacktestRouteImport.update({
 const AppCalendarRoute = AppCalendarRouteImport.update({
   id: '/calendar',
   path: '/calendar',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppCommunityRoute = AppCommunityRouteImport.update({
+  id: '/community',
+  path: '/community',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppCoverageRoute = AppCoverageRouteImport.update({
+  id: '/coverage',
+  path: '/coverage',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppDivergenceRoute = AppDivergenceRouteImport.update({
+  id: '/divergence',
+  path: '/divergence',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppExplorerRoute = AppExplorerRouteImport.update({
+  id: '/explorer',
+  path: '/explorer',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppGithubRoute = AppGithubRouteImport.update({
+  id: '/github',
+  path: '/github',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppGraphRoute = AppGraphRouteImport.update({
+  id: '/graph',
+  path: '/graph',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppMethodRoute = AppMethodRouteImport.update({
+  id: '/method',
+  path: '/method',
   getParentRoute: () => AppRoute,
 } as any)
 const AppRegistryRoute = AppRegistryRouteImport.update({
@@ -269,9 +327,24 @@ const AppFeedSlugRoute = AppFeedSlugRouteImport.update({
   path: '/feed/$slug',
   getParentRoute: () => AppRoute,
 } as any)
+const AppProjectIdRoute = AppProjectIdRouteImport.update({
+  id: '/project/$id',
+  path: '/project/$id',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppRepoSplatRoute = AppRepoSplatRouteImport.update({
+  id: '/repo/$',
+  path: '/repo/$',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppResearchIndexRoute = AppResearchIndexRouteImport.update({
   id: '/research/',
   path: '/research/',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppResearchIdRoute = AppResearchIdRouteImport.update({
+  id: '/research/$id',
+  path: '/research/$id',
   getParentRoute: () => AppRoute,
 } as any)
 const AppSpotlightIndexRoute = AppSpotlightIndexRouteImport.update({
@@ -282,6 +355,11 @@ const AppSpotlightIndexRoute = AppSpotlightIndexRouteImport.update({
 const AppWhitepapersIndexRoute = AppWhitepapersIndexRouteImport.update({
   id: '/whitepapers/',
   path: '/whitepapers/',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppWhitepapersSlugRoute = AppWhitepapersSlugRouteImport.update({
+  id: '/whitepapers/$slug',
+  path: '/whitepapers/$slug',
   getParentRoute: () => AppRoute,
 } as any)
 const ApiPublicAiProxySplatRoute = ApiPublicAiProxySplatRouteImport.update({
@@ -314,8 +392,17 @@ export interface FileRoutesByFullPath {
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/api/agent': typeof ApiAgentRoute
   '/app/$': typeof AppSplatRoute
+  '/app/adoption': typeof AppAdoptionRoute
   '/app/backtest': typeof AppBacktestRoute
   '/app/calendar': typeof AppCalendarRoute
+  '/app/community': typeof AppCommunityRoute
+  '/app/coverage': typeof AppCoverageRoute
+  '/app/divergence': typeof AppDivergenceRoute
+  '/app/explorer': typeof AppExplorerRoute
+  '/app/github': typeof AppGithubRoute
+  '/app/graph': typeof AppGraphRoute
+  '/app/index': typeof AppChar91indexChar93Route
+  '/app/method': typeof AppMethodRoute
   '/app/registry': typeof AppRegistryRoute
   '/app/search': typeof AppSearchRoute
   '/feed/$slug': typeof FeedSlugRoute
@@ -338,6 +425,10 @@ export interface FileRoutesByFullPath {
   '/api/public/research-suggest': typeof ApiPublicResearchSuggestRoute
   '/api/public/whitepaper-pdf': typeof ApiPublicWhitepaperPdfRoute
   '/app/feed/$slug': typeof AppFeedSlugRoute
+  '/app/project/$id': typeof AppProjectIdRoute
+  '/app/repo/$': typeof AppRepoSplatRoute
+  '/app/research/$id': typeof AppResearchIdRoute
+  '/app/whitepapers/$slug': typeof AppWhitepapersSlugRoute
   '/app/feed/': typeof AppFeedIndexRoute
   '/app/research/': typeof AppResearchIndexRoute
   '/app/spotlight/': typeof AppSpotlightIndexRoute
@@ -362,8 +453,17 @@ export interface FileRoutesByTo {
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/api/agent': typeof ApiAgentRoute
   '/app/$': typeof AppSplatRoute
+  '/app/adoption': typeof AppAdoptionRoute
   '/app/backtest': typeof AppBacktestRoute
   '/app/calendar': typeof AppCalendarRoute
+  '/app/community': typeof AppCommunityRoute
+  '/app/coverage': typeof AppCoverageRoute
+  '/app/divergence': typeof AppDivergenceRoute
+  '/app/explorer': typeof AppExplorerRoute
+  '/app/github': typeof AppGithubRoute
+  '/app/graph': typeof AppGraphRoute
+  '/app/index': typeof AppChar91indexChar93Route
+  '/app/method': typeof AppMethodRoute
   '/app/registry': typeof AppRegistryRoute
   '/app/search': typeof AppSearchRoute
   '/feed/$slug': typeof FeedSlugRoute
@@ -386,6 +486,10 @@ export interface FileRoutesByTo {
   '/api/public/research-suggest': typeof ApiPublicResearchSuggestRoute
   '/api/public/whitepaper-pdf': typeof ApiPublicWhitepaperPdfRoute
   '/app/feed/$slug': typeof AppFeedSlugRoute
+  '/app/project/$id': typeof AppProjectIdRoute
+  '/app/repo/$': typeof AppRepoSplatRoute
+  '/app/research/$id': typeof AppResearchIdRoute
+  '/app/whitepapers/$slug': typeof AppWhitepapersSlugRoute
   '/app/feed': typeof AppFeedIndexRoute
   '/app/research': typeof AppResearchIndexRoute
   '/app/spotlight': typeof AppSpotlightIndexRoute
@@ -412,8 +516,17 @@ export interface FileRoutesById {
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/api/agent': typeof ApiAgentRoute
   '/app/$': typeof AppSplatRoute
+  '/app/adoption': typeof AppAdoptionRoute
   '/app/backtest': typeof AppBacktestRoute
   '/app/calendar': typeof AppCalendarRoute
+  '/app/community': typeof AppCommunityRoute
+  '/app/coverage': typeof AppCoverageRoute
+  '/app/divergence': typeof AppDivergenceRoute
+  '/app/explorer': typeof AppExplorerRoute
+  '/app/github': typeof AppGithubRoute
+  '/app/graph': typeof AppGraphRoute
+  '/app/index': typeof AppChar91indexChar93Route
+  '/app/method': typeof AppMethodRoute
   '/app/registry': typeof AppRegistryRoute
   '/app/search': typeof AppSearchRoute
   '/feed_/$slug': typeof FeedSlugRoute
@@ -436,6 +549,10 @@ export interface FileRoutesById {
   '/api/public/research-suggest': typeof ApiPublicResearchSuggestRoute
   '/api/public/whitepaper-pdf': typeof ApiPublicWhitepaperPdfRoute
   '/app/feed/$slug': typeof AppFeedSlugRoute
+  '/app/project/$id': typeof AppProjectIdRoute
+  '/app/repo/$': typeof AppRepoSplatRoute
+  '/app/research/$id': typeof AppResearchIdRoute
+  '/app/whitepapers/$slug': typeof AppWhitepapersSlugRoute
   '/app/feed/': typeof AppFeedIndexRoute
   '/app/research/': typeof AppResearchIndexRoute
   '/app/spotlight/': typeof AppSpotlightIndexRoute
@@ -463,8 +580,17 @@ export interface FileRouteTypes {
     | '/.well-known/oauth-protected-resource'
     | '/api/agent'
     | '/app/$'
+    | '/app/adoption'
     | '/app/backtest'
     | '/app/calendar'
+    | '/app/community'
+    | '/app/coverage'
+    | '/app/divergence'
+    | '/app/explorer'
+    | '/app/github'
+    | '/app/graph'
+    | '/app/index'
+    | '/app/method'
     | '/app/registry'
     | '/app/search'
     | '/feed/$slug'
@@ -487,6 +613,10 @@ export interface FileRouteTypes {
     | '/api/public/research-suggest'
     | '/api/public/whitepaper-pdf'
     | '/app/feed/$slug'
+    | '/app/project/$id'
+    | '/app/repo/$'
+    | '/app/research/$id'
+    | '/app/whitepapers/$slug'
     | '/app/feed/'
     | '/app/research/'
     | '/app/spotlight/'
@@ -511,8 +641,17 @@ export interface FileRouteTypes {
     | '/.well-known/oauth-protected-resource'
     | '/api/agent'
     | '/app/$'
+    | '/app/adoption'
     | '/app/backtest'
     | '/app/calendar'
+    | '/app/community'
+    | '/app/coverage'
+    | '/app/divergence'
+    | '/app/explorer'
+    | '/app/github'
+    | '/app/graph'
+    | '/app/index'
+    | '/app/method'
     | '/app/registry'
     | '/app/search'
     | '/feed/$slug'
@@ -535,6 +674,10 @@ export interface FileRouteTypes {
     | '/api/public/research-suggest'
     | '/api/public/whitepaper-pdf'
     | '/app/feed/$slug'
+    | '/app/project/$id'
+    | '/app/repo/$'
+    | '/app/research/$id'
+    | '/app/whitepapers/$slug'
     | '/app/feed'
     | '/app/research'
     | '/app/spotlight'
@@ -560,8 +703,17 @@ export interface FileRouteTypes {
     | '/.well-known/oauth-protected-resource'
     | '/api/agent'
     | '/app/$'
+    | '/app/adoption'
     | '/app/backtest'
     | '/app/calendar'
+    | '/app/community'
+    | '/app/coverage'
+    | '/app/divergence'
+    | '/app/explorer'
+    | '/app/github'
+    | '/app/graph'
+    | '/app/index'
+    | '/app/method'
     | '/app/registry'
     | '/app/search'
     | '/feed_/$slug'
@@ -584,6 +736,10 @@ export interface FileRouteTypes {
     | '/api/public/research-suggest'
     | '/api/public/whitepaper-pdf'
     | '/app/feed/$slug'
+    | '/app/project/$id'
+    | '/app/repo/$'
+    | '/app/research/$id'
+    | '/app/whitepapers/$slug'
     | '/app/feed/'
     | '/app/research/'
     | '/app/spotlight/'
@@ -731,6 +887,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/app/index': {
+      id: '/app/index'
+      path: '/index'
+      fullPath: '/app/index'
+      preLoaderRoute: typeof AppChar91indexChar93RouteImport
+      parentRoute: typeof AppRoute
+    }
     '/.well-known/oauth-protected-resource': {
       id: '/.well-known/oauth-protected-resource'
       path: '/.well-known/oauth-protected-resource'
@@ -759,6 +922,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppSplatRouteImport
       parentRoute: typeof AppRoute
     }
+    '/app/adoption': {
+      id: '/app/adoption'
+      path: '/adoption'
+      fullPath: '/app/adoption'
+      preLoaderRoute: typeof AppAdoptionRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/app/backtest': {
       id: '/app/backtest'
       path: '/backtest'
@@ -771,6 +941,55 @@ declare module '@tanstack/react-router' {
       path: '/calendar'
       fullPath: '/app/calendar'
       preLoaderRoute: typeof AppCalendarRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/community': {
+      id: '/app/community'
+      path: '/community'
+      fullPath: '/app/community'
+      preLoaderRoute: typeof AppCommunityRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/coverage': {
+      id: '/app/coverage'
+      path: '/coverage'
+      fullPath: '/app/coverage'
+      preLoaderRoute: typeof AppCoverageRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/divergence': {
+      id: '/app/divergence'
+      path: '/divergence'
+      fullPath: '/app/divergence'
+      preLoaderRoute: typeof AppDivergenceRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/explorer': {
+      id: '/app/explorer'
+      path: '/explorer'
+      fullPath: '/app/explorer'
+      preLoaderRoute: typeof AppExplorerRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/github': {
+      id: '/app/github'
+      path: '/github'
+      fullPath: '/app/github'
+      preLoaderRoute: typeof AppGithubRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/graph': {
+      id: '/app/graph'
+      path: '/graph'
+      fullPath: '/app/graph'
+      preLoaderRoute: typeof AppGraphRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/method': {
+      id: '/app/method'
+      path: '/method'
+      fullPath: '/app/method'
+      preLoaderRoute: typeof AppMethodRouteImport
       parentRoute: typeof AppRoute
     }
     '/app/registry': {
@@ -927,11 +1146,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppFeedSlugRouteImport
       parentRoute: typeof AppRoute
     }
+    '/app/project/$id': {
+      id: '/app/project/$id'
+      path: '/project/$id'
+      fullPath: '/app/project/$id'
+      preLoaderRoute: typeof AppProjectIdRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/repo/$': {
+      id: '/app/repo/$'
+      path: '/repo/$'
+      fullPath: '/app/repo/$'
+      preLoaderRoute: typeof AppRepoSplatRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/app/research/': {
       id: '/app/research/'
       path: '/research'
       fullPath: '/app/research/'
       preLoaderRoute: typeof AppResearchIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/research/$id': {
+      id: '/app/research/$id'
+      path: '/research/$id'
+      fullPath: '/app/research/$id'
+      preLoaderRoute: typeof AppResearchIdRouteImport
       parentRoute: typeof AppRoute
     }
     '/app/spotlight/': {
@@ -946,6 +1186,13 @@ declare module '@tanstack/react-router' {
       path: '/whitepapers'
       fullPath: '/app/whitepapers/'
       preLoaderRoute: typeof AppWhitepapersIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/whitepapers/$slug': {
+      id: '/app/whitepapers/$slug'
+      path: '/whitepapers/$slug'
+      fullPath: '/app/whitepapers/$slug'
+      preLoaderRoute: typeof AppWhitepapersSlugRouteImport
       parentRoute: typeof AppRoute
     }
     '/api/public/ai-proxy/$': {
@@ -967,12 +1214,25 @@ declare module '@tanstack/react-router' {
 
 interface AppRouteChildren {
   AppSplatRoute: typeof AppSplatRoute
+  AppAdoptionRoute: typeof AppAdoptionRoute
   AppBacktestRoute: typeof AppBacktestRoute
   AppCalendarRoute: typeof AppCalendarRoute
+  AppCommunityRoute: typeof AppCommunityRoute
+  AppCoverageRoute: typeof AppCoverageRoute
+  AppDivergenceRoute: typeof AppDivergenceRoute
+  AppExplorerRoute: typeof AppExplorerRoute
+  AppGithubRoute: typeof AppGithubRoute
+  AppGraphRoute: typeof AppGraphRoute
+  AppChar91indexChar93Route: typeof AppChar91indexChar93Route
+  AppMethodRoute: typeof AppMethodRoute
   AppRegistryRoute: typeof AppRegistryRoute
   AppSearchRoute: typeof AppSearchRoute
   AppIndexRoute: typeof AppIndexRoute
   AppFeedSlugRoute: typeof AppFeedSlugRoute
+  AppProjectIdRoute: typeof AppProjectIdRoute
+  AppRepoSplatRoute: typeof AppRepoSplatRoute
+  AppResearchIdRoute: typeof AppResearchIdRoute
+  AppWhitepapersSlugRoute: typeof AppWhitepapersSlugRoute
   AppFeedIndexRoute: typeof AppFeedIndexRoute
   AppResearchIndexRoute: typeof AppResearchIndexRoute
   AppSpotlightIndexRoute: typeof AppSpotlightIndexRoute
@@ -981,12 +1241,25 @@ interface AppRouteChildren {
 
 const AppRouteChildren: AppRouteChildren = {
   AppSplatRoute: AppSplatRoute,
+  AppAdoptionRoute: AppAdoptionRoute,
   AppBacktestRoute: AppBacktestRoute,
   AppCalendarRoute: AppCalendarRoute,
+  AppCommunityRoute: AppCommunityRoute,
+  AppCoverageRoute: AppCoverageRoute,
+  AppDivergenceRoute: AppDivergenceRoute,
+  AppExplorerRoute: AppExplorerRoute,
+  AppGithubRoute: AppGithubRoute,
+  AppGraphRoute: AppGraphRoute,
+  AppChar91indexChar93Route: AppChar91indexChar93Route,
+  AppMethodRoute: AppMethodRoute,
   AppRegistryRoute: AppRegistryRoute,
   AppSearchRoute: AppSearchRoute,
   AppIndexRoute: AppIndexRoute,
   AppFeedSlugRoute: AppFeedSlugRoute,
+  AppProjectIdRoute: AppProjectIdRoute,
+  AppRepoSplatRoute: AppRepoSplatRoute,
+  AppResearchIdRoute: AppResearchIdRoute,
+  AppWhitepapersSlugRoute: AppWhitepapersSlugRoute,
   AppFeedIndexRoute: AppFeedIndexRoute,
   AppResearchIndexRoute: AppResearchIndexRoute,
   AppSpotlightIndexRoute: AppSpotlightIndexRoute,

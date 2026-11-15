@@ -67,21 +67,23 @@
     const key = DECKS[slug] ? slug : 'canton-network-ecosystem-deep-dive';
     const total = D.slides.length;
     let i = Math.min(Math.max((parseInt(n, 10) || 1) - 1, 0), total - 1);
-    view.innerHTML = `<div class="dk-page">
-      <div class="dk-top"><a class="src" href="#/whitepapers/${key}">← ${esc(D.paper)}</a><div class="eyebrow">${esc(D.kicker)}</div></div>
+    view.innerHTML = `<div class="dk-page dk2">
+      <header class="dk-head"><div class="dk-head-l"><a class="src" href="#/whitepapers/${key}">← ${esc(D.paper)}</a><div class="eyebrow">${esc(D.kicker)}</div><h1 class="dk-title">${esc(D.short)}</h1></div>
+        <div class="dk-head-r"><span class="dk-count" id="dkCount" aria-live="polite"></span><a class="action-btn" href="#/whitepapers/${key}">Read paper</a><button class="action-btn primary" id="dkZoom">Zoom ⤢</button></div></header>
+      <div class="dk-prog" aria-hidden="true"><i id="dkProg"></i></div>
+      <div class="dk-layout"><div class="dk-main">
       <div class="dk-stage" id="dkStage" title="Click to zoom"><div class="dk-frame" id="dkFrame"></div>
         <button class="dk-arrow l" id="dkPrev" aria-label="Previous slide">‹</button><button class="dk-arrow r" id="dkNext" aria-label="Next slide">›</button></div>
-      <div class="dk-bar"><button class="action-btn" id="dkPrev2">← Prev</button>
-        <div class="dk-dots">${D.slides.map((_, j) => `<button data-j="${j}" aria-label="Slide ${j + 1}">${j + 1}</button>`).join('')}</div>
-        <button class="action-btn" id="dkNext2">Next →</button><button class="action-btn primary" id="dkZoom">Zoom ⤢</button></div>
-      <p class="dk-hint">Use ← → keys, swipe, or the numbers. Click the slide to zoom in; click any point on it to focus. Esc to close.</p>
+      <div class="dk-bar"><button class="action-btn" id="dkPrev2">← Prev</button><p class="dk-hint">← → keys, swipe, or pick a slide. Click the slide to zoom; Esc closes.</p><button class="action-btn" id="dkNext2">Next →</button></div>
+      </div><nav class="dk-dots dk-rail" aria-label="Slides">${D.slides.map((s, j) => `<button data-j="${j}" aria-label="Slide ${j + 1}"><b>${String(j + 1).padStart(2, '0')}</b><span>${esc((s.k || 'Cover').replace(/<br>/g, ' '))}</span><em>${esc(s.t.replace(/<br>/g, ' '))}</em></button>`).join('')}</nav></div>
     </div><div class="dk-zoom" id="dkZoomLayer" hidden><div class="dk-zframe" id="dkZFrame"></div><button class="dk-close" id="dkClose" aria-label="Close zoom">✕</button>
       <button class="dk-arrow l" id="dkZPrev" aria-label="Previous slide">‹</button><button class="dk-arrow r" id="dkZNext" aria-label="Next slide">›</button></div>`;
     const $ = id => view.querySelector('#' + id), layer = $('dkZoomLayer');
     const draw = () => {
       const html = slideHTML(D, D.slides[i], i, total, esc, key);
       $('dkFrame').innerHTML = html; $('dkZFrame').innerHTML = html;
-      view.querySelectorAll('.dk-dots button').forEach((b, j) => b.classList.toggle('on', j === i));
+      view.querySelectorAll('.dk-dots button').forEach((b, j) => { b.classList.toggle('on', j === i); if (j === i) { b.setAttribute('aria-current', 'step'); const r = b.parentElement; if (r.scrollWidth > r.clientWidth) r.scrollLeft = b.offsetLeft - r.clientWidth / 2 + b.offsetWidth / 2; else r.scrollTop = b.offsetTop - r.clientHeight / 2; } else b.removeAttribute('aria-current'); });
+      $('dkCount').textContent = `Slide ${i + 1} of ${total}`; $('dkProg').style.width = ((i + 1) / total * 100) + '%';
       const h = `#/whitepapers/${key}/deck/${i + 1}`;
       if (CIH.hash !== h) CIH.quiet(h);
       try { if (parent !== window) parent.postMessage({ type: 'ci:route', path: h.replace(/^#\/?/, '') }, location.origin); } catch (e) {}

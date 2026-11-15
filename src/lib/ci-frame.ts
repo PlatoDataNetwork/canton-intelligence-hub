@@ -1,4 +1,5 @@
 /** Commands the host header sends into the dashboard frame. */
+import { applyTheme } from "./theme";
 export type CiCommand =
   | { type: "ci:cmd"; cmd: "sidebar" }
   | { type: "ci:cmd"; cmd: "close-drawer" }
@@ -11,7 +12,7 @@ export type CiCommand =
 export function sendCiCommand(cmd: CiCommand) {
   // The sidebar is native React in the /app layout; it listens for these window events.
   if (cmd.cmd === "sidebar" || cmd.cmd === "close-drawer") window.dispatchEvent(new Event("ci:" + cmd.cmd));
-  if (cmd.cmd === "theme") document.documentElement.setAttribute("data-theme", cmd.theme);
+  if (cmd.cmd === "theme") applyTheme(cmd.theme);
   const frame = document.querySelector<HTMLIFrameElement>(".canton-frame");
   frame?.contentWindow?.postMessage(cmd, window.location.origin);
 }

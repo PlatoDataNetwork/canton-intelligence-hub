@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SiteLayout, meta } from "@/components/site/SiteLayout";
+import { PageHead, LinkPanel } from "@/components/site/SiteKit";
 
 export const Route = createFileRoute("/about")({
   head: () => meta("Our Mission — Canton Open Intelligence", "Why we are building free, open, sourced intelligence for the Canton Network community."),
@@ -20,9 +21,7 @@ const VALUES = [
 function About() {
   return (
     <SiteLayout>
-      <section className="site-page-head">
-        <div className="site-eyebrow">Our mission</div>
-        <h1 className="site-h1" style={{ textAlign: "left" }}>Make Canton understandable<br /><em>to everyone.</em></h1>
+      <PageHead eyebrow="Our mission" title={<>Make Canton understandable<br /><em>to everyone.</em></>} aside={<LinkPanel label="Related" links={[["Explore the ecosystem", "/ecosystem"], ["Read the research", "/research"], ["Join the community", "/app/community"], ["Open the dashboard", "/app"]]} />}>
         <p className="site-p">
           Canton Network connects institutions that would never share a single ledger — and lets them
           transact privately, together. It is quietly becoming the backbone of tokenized finance. Yet for
@@ -33,15 +32,16 @@ function About() {
           living registry, code activity, a news feed and long-form research into one place, so builders,
           investors, journalists and newcomers can all start from the same facts.
         </p>
-      </section>
-      <section className="site-sec" style={{ paddingTop: 40 }}>
-        <div className="site-eyebrow">What we stand for</div>
-        <div className="site-grid">
+            </PageHead>
+      <section className="sk-wrap">
+        <div className="sk-sec-head"><div className="site-eyebrow">What we stand for</div><h2 className="site-h2">Eight principles.</h2></div>
+        <div className="sk-rows">
           {VALUES.map(([t, d], i) => (
-            <div className="site-card" key={t}>
-              <span className="site-num">0{i + 1}</span>
+            <div className="sk-row" key={t}>
+              <span className="n">0{i + 1}</span>
               <h3>{t}</h3>
               <p>{d}</p>
+              <span />
             </div>
           ))}
         </div>

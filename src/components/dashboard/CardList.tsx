@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import { Link } from "@tanstack/react-router";
+import { ViewToggle } from "@/components/foundation/controls";
 
 export type ListCard = { id: string; kind: string; title: string; desc: string; cat: string; q: string };
 
@@ -7,11 +8,12 @@ export type ListCard = { id: string; kind: string; title: string; desc: string; 
 export function CardList({ eyebrow, title, lede, items, label }: { eyebrow: string; title: string; lede: string; items: ListCard[]; label: string }) {
   const [q, setQ] = useState("");
   const [cat, setCat] = useState("");
+  const [mode, setMode] = useState<"grid" | "list">("grid");
   const cats = useMemo(() => [...new Set(items.map((x) => x.cat))].sort(), [items]);
   const t = q.trim().toLowerCase();
   const shown = items.filter((x) => (!t || x.q.includes(t)) && (!cat || x.cat === cat));
   return (
-    <main>
+    <main className="catalog-modern">
       <div className="eyebrow">{eyebrow}</div>
       <h1>{title}</h1>
       <p className="lede">{lede}</p>
@@ -22,8 +24,9 @@ export function CardList({ eyebrow, title, lede, items, label }: { eyebrow: stri
           {cats.map((c) => <option key={c}>{c}</option>)}
         </select>
         <span className="pill">{shown.length.toLocaleString()} results</span>
+        <ViewToggle value={mode} onValueChange={setMode} />
       </div>
-      <div className="rs-grid">
+      <div className={`rs-grid${mode === "list" ? " rs-list" : ""}`}>
         {shown.map((x) => (
           <Link key={x.id} className="rs-card" to="/app/$" params={{ _splat: `research/${x.id}` }}>
             <span className="rs-kind">{x.kind}</span>

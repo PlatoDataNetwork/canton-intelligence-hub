@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SiteLayout, meta } from "@/components/site/SiteLayout";
+import { PageHead, DocLayout } from "@/components/site/SiteKit";
 
 export const Route = createFileRoute("/disclaimer")({
   head: () =>
@@ -40,19 +41,16 @@ const POINTS = [
 function Disclaimer() {
   return (
     <SiteLayout>
-      <section className="site-page-head">
-        <div className="site-eyebrow">Disclaimer</div>
-        <h1 className="site-h1" style={{ textAlign: "left" }}>
-          Read this before<br />
-          <em>you act on anything.</em>
-        </h1>
+      <PageHead eyebrow="Disclaimer" title={<>Read this before<br />
+          <em>you act on anything.</em></>}>
         <p className="site-p">
           Canton Open Intelligence is an open research project, not a financial service. Here is exactly
           what it is, what it is not, and how to get something corrected or removed.
         </p>
-      </section>
+            </PageHead>
 
-      <section className="site-sec" style={{ paddingTop: 20 }}>
+      <DocLayout sections={[["points", "What this is"], ["dmca", "DMCA notice"], ["contact", "Contact"]]}>
+      <section id="points" className="site-sec">
         <div className="site-list">
           {POINTS.map(([title, body]) => (
             <div className="site-block" key={title}>
@@ -63,8 +61,8 @@ function Disclaimer() {
         </div>
       </section>
 
-      <section className="site-band">
-        <div className="site-sec" style={{ padding: "72px 24px" }}>
+      <section id="dmca">
+        <div className="site-sec">
           <div className="site-eyebrow">Copyright &amp; takedowns</div>
           <h2 className="site-h2">DMCA notice — 17 U.S.C. § 512</h2>
           <p className="site-p">
@@ -83,7 +81,7 @@ function Disclaimer() {
         </div>
       </section>
 
-      <section className="site-sec">
+      <section id="contact" className="site-sec">
         <div className="site-eyebrow">Contact</div>
         <h2 className="site-h2">Spotted an error?</h2>
         <p className="site-p">
@@ -99,6 +97,7 @@ function Disclaimer() {
           <a href="/api-docs" className="site-btn ghost">API</a>
         </div>
       </section>
+      </DocLayout>
     </SiteLayout>
   );
 }

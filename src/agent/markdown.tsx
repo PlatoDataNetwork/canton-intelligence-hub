@@ -1,80 +1,62 @@
 import type { ReactNode } from "react";
+import { headingTag, parse, safeHref, topLevel, type Block, type Inline } from "@/lib/markdown";
 
-// A small markdown reader for the agent's answers: headings, bullets, numbered lists, paragraphs, **bold**, `code`
-// and [links](https://…). It builds React elements (never raw HTML), and only http(s) links become anchors.
+// Agent answers: rendered from the shared safe Markdown tree as React elements (never raw HTML).
+// `[n]` citations link to the matching source; headings start at h3 under the turn header.
 
-const INLINE = /\*\*([^*]+)\*\*|`([^`]+)`|\[([^\]]+)\]\(([^)\s]+)\)/g;
+type Src = { title: string; url: string };
 
-function inline(text: string, key = ""): ReactNode[] {
-  const out: ReactNode[] = [];
-  let last = 0;
-  let n = 0;
-  for (const m of text.matchAll(INLINE)) {
-    if (m.index > last) out.push(text.slice(last, m.index));
-    const k = `${key}-${n++}`;
-    if (m[1] !== undefined) out.push(<strong key={k}>{m[1]}</strong>);
-    else if (m[2] !== undefined) out.push(<code key={k}>{m[2]}</code>);
-    else if (m[3] !== undefined && m[4] !== undefined)
-      out.push(
-        /^https?:\/\//.test(m[4]) ? (
-          <a key={k} href={m[4]} target="_blank" rel="nofollow noopener noreferrer">
-            {m[3]}
-          </a>
-        ) : (
-          m[3]
-        ),
-      );
-    last = m.index + m[0].length;
-  }
-  if (last < text.length) out.push(text.slice(last));
-  return out;
+function inl(c: Inline[], s: Src[] | undefined, key: string): ReactNode[] {
+  return c.map((n, i) => {
+    const k = `${key}.${i}`;
+    switch (n.t) {
+      case "text": return n.v;
+      case "strong": return <strong key={k}>{inl(n.c, s, k)}</strong>;
+      case "em": return <em key={k}>{inl(n.c, s, k)}</em>;
+      case "code": return <code key={k}>{n.v}</code>;
+      case "link": return <a key={k} href={n.href} target="_blank" rel="nofollow noopener noreferrer">{inl(n.c, s, k)}</a>;
+      case "cite": {
+        const src = s?.[n.n - 1];
+        const href = src && safeHref(src.url);
+        return href ? (
+          <a key={k} className="md-cite" href={href} target="_blank" rel="nofollow noopener noreferrer" aria-label={`Source ${n.n}: ${src.title}`}>{n.n}</a>
+        ) : `[${n.n}]`;
+      }
+    }
+  });
 }
 
-export function Markdown({ text }: { text: string }) {
-  const blocks: ReactNode[] = [];
-  let list: { ordered: boolean; items: string[] } | null = null;
-  let para: string[] = [];
-  const flushPara = () => {
-    if (para.length)
-      blocks.push(<p key={blocks.length}>{inline(para.join(" "), `p${blocks.length}`)}</p>);
-    para = [];
-  };
-  const flushList = () => {
-    if (!list) return;
-    const items = list.items.map((it, i) => (
-      <li key={i}>{inline(it, `l${blocks.length}-${i}`)}</li>
-    ));
-    blocks.push(
-      list.ordered ? <ol key={blocks.length}>{items}</ol> : <ul key={blocks.length}>{items}</ul>,
-    );
-    list = null;
-  };
-  for (const raw of text.split("\n")) {
-    const line = raw.trimEnd();
-    const bullet = /^\s*[-*•]\s+(.*)$/.exec(line);
-    const num = /^\s*\d+[.)]\s+(.*)$/.exec(line);
-    const head = /^(#{1,4})\s+(.*)$/.exec(line);
-    if (bullet || num) {
-      flushPara();
-      const ordered = !!num;
-      if (list && list.ordered !== ordered) flushList();
-      list ??= { ordered, items: [] };
-      list.items.push((bullet ?? num)![1]!);
-    } else if (head) {
-      flushPara();
-      flushList();
-      blocks.push(<h4 key={blocks.length}>{inline(head[2]!, `h${blocks.length}`)}</h4>);
-    } else if (!line.trim()) {
-      flushPara();
-      flushList();
-    } else if (list && /^\s{2,}\S/.test(raw)) {
-      list.items[list.items.length - 1] += ` ${line.trim()}`;
-    } else {
-      flushList();
-      para.push(line.trim());
+function blocks(list: Block[], s: Src[] | undefined, key: string, top = 1): ReactNode[] {
+  return list.map((b, i) => {
+    const k = `${key}-${i}`;
+    switch (b.t) {
+      case "h": {
+        const H = `h${headingTag(b.level, top, 3)}` as "h3" | "h4" | "h5" | "h6";
+        return <H key={k}>{inl(b.c, s, k)}</H>;
+      }
+      case "p": return <p key={k}>{inl(b.c, s, k)}</p>;
+      case "hr": return <hr key={k} />;
+      case "quote": return <blockquote key={k}>{blocks(b.c, s, k, top)}</blockquote>;
+      case "code": return <pre key={k} className="md-pre" data-lang={b.lang || undefined}><code>{b.v}</code></pre>;
+      case "list": {
+        const items = b.items.map((it, j) => <li key={j}>{inl(it.c, s, `${k}.${j}`)}{blocks(it.sub, s, `${k}.${j}`, top)}</li>);
+        return b.ordered ? <ol key={k} start={b.start !== 1 ? b.start : undefined}>{items}</ol> : <ul key={k}>{items}</ul>;
+      }
+      case "table":
+        return (
+          <div key={k} className="md-table" role="region" aria-label="Table" tabIndex={0}>
+            <table>
+              <thead><tr>{b.head.map((h, j) => <th key={j} scope="col" style={b.align[j] ? { textAlign: b.align[j]! } : undefined}>{inl(h, s, `${k}h${j}`)}</th>)}</tr></thead>
+              <tbody>{b.rows.map((r, ri) => <tr key={ri}>{r.map((c, j) => <td key={j} style={b.align[j] ? { textAlign: b.align[j]! } : undefined}>{inl(c, s, `${k}r${ri}c${j}`)}</td>)}</tr>)}</tbody>
+            </table>
+          </div>
+        );
     }
-  }
-  flushPara();
-  flushList();
-  return <>{blocks}</>;
+  });
+}
+
+export function Markdown({ text, sources }: { text: string; sources?: Src[] | undefined }) {
+  let tree: Block[];
+  try { tree = parse(text); } catch { return <p>{text}</p>; }
+  return <div className="md">{blocks(tree, sources, "b", topLevel(tree))}</div>;
 }

@@ -1,11 +1,15 @@
 import { Link } from "@tanstack/react-router";
 import { useState, type ReactNode } from "react";
-import { Menu, X } from "lucide-react";
+import { Menu } from "lucide-react";
 import { ThemeToggle } from "@/components/site/ThemeToggle";
 import { LangMenu } from "@/components/site/LangMenu";
 import { AgentFab } from "@/agent/AgentFab";
 import { AgentLauncher } from "@/agent/AgentLauncher";
 import "@/agent/agent.css";
+import "@/components/shell.css";
+import "./site-kit.css";
+import { Button } from "@/components/ui/button";
+import { Sheet, SheetContent, SheetTitle, SheetDescription } from "@/components/ui/sheet";
 
 const HEADER_LINKS = [
   { to: "/about", label: "Mission" },
@@ -41,7 +45,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
               <img className="logo-light" src="/partners/infiniti-signals-light.svg" alt="" aria-hidden="true" width={174} height={25} />
             </a>
           </div>
-          <nav className="site-links">
+          <nav className="site-links" aria-label="Website">
             {HEADER_LINKS.map((l) =>
               "app" in l ? (
                 <a key={l.to} href={l.to} {...("ext" in l ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
@@ -63,39 +67,49 @@ export function SiteLayout({ children }: { children: ReactNode }) {
             </a>
             <LangMenu />
             <span className="site-theme-slot"><ThemeToggle /></span>
-            <button type="button" className="site-globe site-burger" aria-label={menu ? "Close menu" : "Open menu"} aria-expanded={menu} onClick={() => setMenu((m) => !m)}>
-              {menu ? <X size={18} /> : <Menu size={18} />}
-            </button>
+            <Button variant="outline" size="icon" type="button" className="site-globe site-burger" aria-label="Open menu" aria-expanded={menu} onClick={() => setMenu(true)}><Menu size={18} /></Button>
           </div>
-          {menu && (
-            <nav className="site-drawer" onClick={(e) => (e.target as Element).closest("a") && setMenu(false)}>
-              {HEADER_LINKS.map((l) =>
-                "app" in l ? <a key={l.to} href={l.to} {...("ext" in l ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{l.label}</a> : <Link key={l.to} to={l.to} activeProps={{ className: "active" }}>{l.label}</Link>,
-              )}
-              <div className="site-drawer-pills">
-                <span className="site-pill">Genesis</span>
-                <a href="/feed" className="site-pill">Signals <i className="site-dot" /></a>
-              </div>
-              <div className="site-drawer-theme">Theme <ThemeToggle /></div>
-            </nav>
-          )}
+          <Sheet open={menu} onOpenChange={setMenu}>
+            <SheetContent side="right" className="w-[min(90vw,360px)] overflow-y-auto">
+              <SheetTitle>Navigation</SheetTitle><SheetDescription className="sr-only">Canton website pages</SheetDescription>
+              <nav aria-label="Website mobile" className="mt-6 grid" onClick={e => { if ((e.target as Element).closest("a")) setMenu(false); }}>
+                {HEADER_LINKS.map(l => "app" in l ? <a className="flex min-h-11 items-center border-b border-border text-sm text-foreground" key={l.to} href={l.to} {...("ext" in l ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{l.label}</a> : <Link className="flex min-h-11 items-center border-b border-border text-sm text-foreground" key={l.to} to={l.to} activeProps={{ className: "text-primary" }}>{l.label}</Link>)}
+                <Button variant="outline" asChild className="mt-4"><a href="/feed">Signals</a></Button>
+                <Button asChild className="mt-2"><a href="/app">Dashboard</a></Button>
+                <div className="mt-4 flex items-center justify-between"><span className="text-sm text-muted-foreground">Theme</span><ThemeToggle /></div>
+              </nav>
+            </SheetContent>
+          </Sheet>
         </div>
       </header>
-      <main>{children}</main>
+      <main id="application-content" tabIndex={-1}>{children}</main>
       <footer className="site-foot">
-        <div className="site-foot-in">
-          <span>© {new Date().getFullYear()} Canton Open Intelligence · by Infiniti Signals</span>
-          <nav>
-            {LINKS.map((l) =>
-              "app" in l ? (
-                <a key={l.to} href={l.to} {...("ext" in l ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{l.label}</a>
-              ) : (
-                <Link key={l.to} to={l.to}>{l.label}</Link>
-              ),
-            )}
-            <a href="/app">Dashboard</a>
-          </nav>
+        <div className="sk-foot">
+          <div>
+            <img className="logo-dark" src="/partners/infiniti-signals.svg" alt="Infiniti Signals" width={140} height={20} />
+            <img className="logo-light" src="/partners/infiniti-signals-light.svg" alt="" aria-hidden="true" width={140} height={20} />
+            <p>Canton Open Intelligence — free, open and sourced research on the Canton Network.</p>
+          </div>
+          <div>
+            <h4>Website</h4>
+            <nav aria-label="Footer website">
+              {LINKS.map((l) =>
+                "app" in l ? (
+                  <a key={l.to} href={l.to} {...("ext" in l ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{l.label}</a>
+                ) : (
+                  <Link key={l.to} to={l.to}>{l.label}</Link>
+                ),
+              )}
+            </nav>
+          </div>
+          <div>
+            <h4>Dashboard</h4>
+            <nav aria-label="Footer dashboard">
+              <a href="/app">Overview</a><a href="/app/registry">Registry</a><a href="/app/feed">Signal Feed</a><a href="/app/index">CIP Index</a><a href="/app/whitepapers">Whitepapers</a>
+            </nav>
+          </div>
         </div>
+        <div className="sk-foot-base">© {new Date().getFullYear()} Canton Open Intelligence · by Infiniti Signals</div>
       </footer>
       <AgentLauncher />
       <AgentFab />

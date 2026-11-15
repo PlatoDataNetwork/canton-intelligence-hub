@@ -5,6 +5,13 @@ import { Markdown } from "./markdown";
 import { useAgent, type Focus } from "./useAgent";
 
 
+const hostOf = (u: string) => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch { return ""; } };
+
+function CopyButton({ text }: { text: string }) {
+  const [done, setDone] = useState(false);
+  return <button type="button" className="owa-ghost owa-copy" onClick={async () => { try { await navigator.clipboard.writeText(text); setDone(true); setTimeout(() => setDone(false), 1500); } catch { /* clipboard unavailable */ } }}>{done ? "Copied" : "Copy answer"}</button>;
+}
+
 // The filings assistant's chat panel, shared by the /ask page and the floating launcher.
 
 export function AgentChat({ compact = false, focus = null, onClearFocus }: { compact?: boolean; focus?: Focus | null; onClearFocus?: () => void }) {
@@ -68,7 +75,7 @@ export function AgentChat({ compact = false, focus = null, onClearFocus }: { com
 
   return (
     <div className={`owa-chat${compact ? " compact" : ""}`}>
-      <div className="owa-log" aria-live="polite" ref={log}>
+      <div className="owa-log" role="log" aria-live="polite" ref={log} tabIndex={0} aria-label="Conversation">
         {focus && (
           <div className="owa-focus">
             <span>Analysing</span>
@@ -79,6 +86,7 @@ export function AgentChat({ compact = false, focus = null, onClearFocus }: { com
         )}
         {!turns.length && !focus && (
           <div className="owa-intro">
+            <div className="owa-hero"><span className="owa-mark" aria-hidden>∞</span><div><b>Canton research assistant</b><small>Answers cite the Canton snapshot and live web sources.</small></div></div>
             <p>
               Ask about the Canton Network: companies, validators, apps, GitHub activity,
               white papers, news and the CIP index.
@@ -94,34 +102,52 @@ export function AgentChat({ compact = false, focus = null, onClearFocus }: { com
         )}
         {turns.map((t, i) =>
           t.role === "user" ? (
-            <div key={i} className="owa-q">
-              {t.content}
+            <div key={i} className="owa-turn owa-turn-q">
+              <span className="owa-who" aria-hidden>You</span>
+              <div className="owa-q">{t.content}</div>
             </div>
           ) : (
-            <div key={i} className="owa-a">
-              {t.content ? (
-                <Markdown text={t.content} />
-              ) : busy && i === turns.length - 1 ? null : t.error ? null : (
-                <p className="owa-dim">No answer.</p>
-              )}
-              {busy && i === turns.length - 1 && (
-                <p className="owa-status">
-                  <i />
-                  {status || "Writing"}
-                </p>
-              )}
-              {t.error && <p className="owa-err">{t.error}</p>}
-              {!!t.sources?.length && (
-                <div className="owa-src">
-                  <span>Sources</span>
-                  {t.sources.map((s) => (
-                    <a key={s.url} href={s.url} target="_blank" rel="nofollow noopener noreferrer">
-                      {s.title}
-                    </a>
-                  ))}
-                </div>
-              )}
-            </div>
+            <article key={i} className="owa-turn owa-turn-a" aria-busy={busy && i === turns.length - 1}>
+              <header className="owa-who"><span className="owa-mark" aria-hidden>∞</span><b>Canton Agent</b>{!!t.sources?.length && <em>{t.sources.length} sources</em>}</header>
+              <div className="owa-a">
+                {t.content ? (
+                  <Markdown text={t.content} sources={t.sources} />
+                ) : busy && i === turns.length - 1 ? (
+                  <div className="owa-skel" aria-hidden><i /><i /><i /></div>
+                ) : t.error ? null : (
+                  <p className="owa-dim">No answer.</p>
+                )}
+                {busy && i === turns.length - 1 && (
+                  <p className="owa-status" role="status">
+                    <i />
+                    {status || "Writing"}
+                  </p>
+                )}
+                {t.error && (
+                  <div className="owa-err" role="alert">
+                    <p>{t.error}</p>
+                    {!busy && turns[i - 1]?.role === "user" && <button type="button" className="owa-ghost" onClick={() => void ask(turns[i - 1]!.content)}>Retry</button>}
+                  </div>
+                )}
+                {!!t.sources?.length && (
+                  <section className="owa-src" aria-label="Sources">
+                    <span>Sources</span>
+                    <ol>
+                      {t.sources.map((s, n) => (
+                        <li key={s.url}>
+                          <a href={s.url} target="_blank" rel="nofollow noopener noreferrer">
+                            <i>{n + 1}</i><b>{s.title}</b><small>{hostOf(s.url)}</small>
+                          </a>
+                        </li>
+                      ))}
+                    </ol>
+                  </section>
+                )}
+                {t.content && !(busy && i === turns.length - 1) && (
+                  <div className="owa-tools"><CopyButton text={t.content} /></div>
+                )}
+              </div>
+            </article>
           ),
         )}
         {focus && !busy && (ideasBusy || ideas.length > 0) && (

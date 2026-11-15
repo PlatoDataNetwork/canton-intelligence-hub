@@ -2,6 +2,20 @@
 - [x] CIP backtesting: current basket and genuine history coverage; pure cost-aware engine; charts/tables/export; tests and desktop/mobile verification (draft only).
 - [x] Expand the CIP whitepaper with short-position dynamics, self-financing accounting, costs and risk mathematics; verify the reader without publishing.
 - [x] Redesign CIP whitepaper equations and explain self-financing assumptions; verify desktop/mobile and portfolio identities.
+- [x] Phase 1: draft-only redesign audit, route inventory, reference analysis, design-system proposal and safety assessment
+- [x] Phase 2: shared tokens/components, theme bootstrap, accessible shell and compatibility bridge; disconnected checks complete
+- [x] Phase 3: Overview hierarchy, Explorer presentation, CIP presentation and reusable analytical styles; disconnected validation complete; connected Explorer/CIP flows unverified by safety restriction; awaiting review
+- [x] Phase 4 A: Registry mobile sheet/cards/list; Research/Spotlight catalogs; Whitepapers presentation; disconnected validation
+- [x] Phase 4 B: GitHub, company/repository details and developer analytics presentation; disconnected validation
+- [x] Phase 4 C: Feed, Calendar, Agent presentation; disconnected validation; connected calendar/AI flows and separate Analyst unavailable for safe testing
+- [x] Phase 4 D: Galaxy, Graph, Adoption, Divergence, Community, Sources, Methodology, readers and decks styling; engines preserved
+- [x] Phase 4 E: public website visual alignment, 168 disconnected page checks, filter parity and review deliverables; awaiting review
+- [x] Phase 4B structural redesign: Overview, Registry, project profile, Research listing, article (draft only); awaiting review
+- [x] Phase 4C Batch 1: GitHub, repo, Graph, Adoption, Divergence, Community, Sources, Methodology native redesign; awaiting review
+- [x] Phase 4C Batch 1B: Explorer + Index native redesign with parity tests; awaiting review
+- [ ] Phase 4C Batches 2–5 — each blocked on approval of the previous batch
+- [ ] Phase 5–6: awaiting separate explicit approval
+- [ ] Separate CIP correctness review: stale ecosystem summary says 75%; preserve it during Phase 3 and await approval to correct
 - [x] Native /app layout + sidebar; Whitepapers, Research, Spotlight, Calendar, Feed, Search, Registry native
 - [x] Remove the iframe: all remaining /app pages render in-page via the host bridge
 - [ ] Optional: rewrite company pages, Overview, GitHub, Explorer, Index, Graph, Adoption, Divergence, Community, Sources, Methodology, Galaxy as React components (needed only for visual-builder editing of those pages)

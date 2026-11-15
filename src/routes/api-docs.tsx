@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SiteLayout, meta } from "@/components/site/SiteLayout";
+import { PageHead, DocLayout, CopyCode } from "@/components/site/SiteKit";
 
 export const Route = createFileRoute("/api-docs")({
   head: () =>
@@ -30,20 +31,17 @@ const ENDPOINTS: [string, string, string][] = [
 function ApiDocs() {
   return (
     <SiteLayout>
-      <section className="site-page-head">
-        <div className="site-eyebrow">API</div>
-        <h1 className="site-h1" style={{ textAlign: "left" }}>
-          Ask the ecosystem.<br />
-          <em>Programmatically.</em>
-        </h1>
+      <PageHead eyebrow="API" title={<>Ask the ecosystem.<br />
+          <em>Programmatically.</em></>}>
         <p className="site-p">
           Everything Canton Open Intelligence shows on screen is available to you as well — the registry,
           the Signal Feed, the analyst. No key, no signup, no rate-limit games. Just ask politely and cite
           the source when you publish.
         </p>
-      </section>
+            </PageHead>
 
-      <section className="site-sec" style={{ paddingTop: 20 }}>
+      <DocLayout sections={[["mcp", "MCP server"], ["endpoints", "Endpoints"], ["examples", "Examples"], ["rules", "Ground rules"]]}>
+      <section id="mcp" className="site-sec">
         <div className="site-eyebrow">MCP server</div>
         <h2 className="site-h2">Four tools, one address.</h2>
         <p className="site-p">
@@ -63,7 +61,7 @@ function ApiDocs() {
         </div>
       </section>
 
-      <section className="site-sec" style={{ paddingTop: 20 }}>
+      <section id="endpoints" className="site-sec">
         <div className="site-eyebrow">Endpoints</div>
         <h2 className="site-h2">Plain HTTP, plain JSON.</h2>
         <p className="site-p">
@@ -81,16 +79,17 @@ function ApiDocs() {
             </div>
           ))}
         </div>
-        <div className="site-code">
-          {`curl -s https://canton.w3ai.io/api/public/feed-items | head -c 400
+      </section>
+      <section id="examples" className="site-sec">
+        <div className="site-eyebrow">Examples</div>
+        <CopyCode label="curl" code={`curl -s https://canton.w3ai.io/api/public/feed-items | head -c 400
 
 curl -s -X POST https://canton.w3ai.io/api/public/analyst-chat \\
   -H 'content-type: application/json' \\
-  -d '{"messages":[{"role":"user","content":"Who is building custody on Canton?"}]}'`}
-        </div>
+  -d '{"messages":[{"role":"user","content":"Who is building custody on Canton?"}]}'`} />
       </section>
 
-      <section className="site-sec" style={{ paddingTop: 20 }}>
+      <section id="rules" className="site-sec">
         <div className="site-eyebrow">Ground rules</div>
         <div className="site-grid">
           <div className="site-card">
@@ -123,6 +122,7 @@ curl -s -X POST https://canton.w3ai.io/api/public/analyst-chat \\
           <a href="/disclaimer" className="site-btn ghost">Read the disclaimer</a>
         </div>
       </section>
+      </DocLayout>
     </SiteLayout>
   );
 }

@@ -15,6 +15,8 @@ import appCss from "../styles.css?url";
 import { PartnerBar } from "../components/PartnerBar";
 import { AgentLauncher } from "../agent/AgentLauncher";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { THEME_BOOTSTRAP } from "@/lib/theme";
+import { TooltipProvider } from "@/components/ui/tooltip";
 
 function NotFoundComponent() {
   return (
@@ -98,9 +100,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" },
       { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
       { rel: "icon", href: "/favicon.png", type: "image/png" },
     ],
@@ -120,8 +119,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" data-theme="dark" className="dark" suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_BOOTSTRAP }} />
         <HeadContent />
       </head>
       <body>
@@ -142,10 +142,13 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
+      <TooltipProvider delayDuration={300}>
+      <a className="skip-link" href="#application-content">Skip to content</a>
       {!isSite && <PartnerBar />}
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Outlet />
       {!isSite && <div className="owa-dash"><AgentLauncher /></div>}
+      </TooltipProvider>
     </QueryClientProvider>
   );
 }

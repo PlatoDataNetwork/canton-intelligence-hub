@@ -56,3 +56,10 @@ use the editor.
 - Share candidates via `cip-candidates.ts`; the native `/app/backtest` uses dated public snapshots and the pure `cip-backtest.ts` engine, separate from durable observed CIP. Freeze current screened membership, accept only exact UTC price observations, pause gaps, and solve proportional execution costs from available capital to avoid look-ahead and external funding.
 - CIP candidate definitions live in browser-safe `cip-basket.ts`, shared by the protocol server and research tools; `cip-candidates.ts` re-exports them for backtesting compatibility to prevent membership drift without importing server code into the client.
 - Fixed-basket short simulations use pure `cip-short-math.ts` with immutable entry units, restricted proceeds and explicit cost ledgers; scenario marks must never be labelled historical, and saved quotes carry source/capture timestamps.- RWA Spotlight series lives in `scripts/rwa-series.json`, published by `scripts/publish-rwa.py` into its own `research/rwa-2026.json` catalog (read by website and dashboard research lists); keeps it separate from the fixed 20-article editorial batch rules.
+- Tokens live in `src/foundation.css`; legacy/site palettes alias them with higher specificity so late CSS cannot override themes.
+- Theme bootstrap runs pre-render from `ci-theme` to avoid flashes.
+- Presentation-only primitives: `src/components/foundation/`, chrome `shell.css`; no calculations or API calls there.
+- Legacy analytics pages share `public/canton/analytics.js`/`analytics.css` (scope reset per route) and `internal-pages.css`; styling never touches mounting or geometry.
+- Structural redesign pages live in `src/components/redesign/`; ported calculations stay verbatim in `analytics-data.ts`/`explorer-model.ts` with parity tests.
+- Typography is one token pair (`--font-sans`/`--font-mono`, legacy `--mono`); never hardcode font families.
+- AI answers (Agent and legacy Analyst via `window.CIMarkdown`) render through `src/lib/markdown.ts`, which never interprets raw HTML and keeps only http(s)/mailto links.

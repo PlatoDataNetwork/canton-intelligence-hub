@@ -2,12 +2,14 @@
  * Runs the static dashboard (public/canton/*.js) inside the /app document instead of an iframe.
  * Its scripts read/write routes through window.CIH; here CIH maps "#/path" to "/app/path".
  */
+import { toHtml } from "@/lib/markdown";
+
 type Nav = { push: (href: string) => void; replace: (href: string) => void };
 type CIHT = { host: boolean; hash: string; replace: (v: string) => void; quiet: (v: string) => void; listen: (f: () => void) => void; abs: (u: string) => string; scroller: HTMLElement | null };
-declare global { interface Window { CIH?: CIHT } }
+declare global { interface Window { CIH?: CIHT; CIMarkdown?: { toHtml: typeof toHtml } } }
 
-const SCRIPTS = ["research.config.js?v=2", "research.js?v=5", "embeddable.js?v=1", "company.js?v=107", "feed.js?v=28", "math/katex.min.js", "whitepaper.js?v=11", "deck.js?v=3", "universe.js?v=orb2", "explorer.js?v=6", "cip-chart.js?v=2", "cip-nav.js?v=2", "canton-index.js?v=12", "calendar.js?v=4", "app.js?v=55"];
-const STYLES = ["host.css?v=2", "math/katex.min.css", "cip-chart.css?v=4", "calendar.css?v=3"];
+const SCRIPTS = ["analytics.js?v=1", "research.config.js?v=2", "research.js?v=6", "embeddable.js?v=1", "company.js?v=107", "feed.js?v=28", "math/katex.min.js", "whitepaper.js?v=11", "deck.js?v=4", "universe.js?v=orb3", "explorer.js?v=7", "cip-chart.js?v=2", "cip-nav.js?v=2", "canton-index.js?v=13", "calendar.js?v=4", "app.js?v=57"];
+const STYLES = ["host.css?v=3", "math/katex.min.css", "cip-chart.css?v=4", "calendar.css?v=3"];
 
 let current = "";
 let listeners: Array<() => void> = [];
@@ -19,6 +21,7 @@ const toApp = (h: string) => { const p = h.replace(/^#\/?/, ""); return "/app" +
 /** Defines the host bridge; safe to call repeatedly. */
 export function installBridge(n: Nav) {
   nav = n;
+  window.CIMarkdown = { toHtml };
   if (window.CIH?.host) return;
   window.CIH = {
     host: true,
@@ -41,7 +44,9 @@ const load = (src: string) => new Promise<void>((resolve, reject) => {
 /** Loads the dashboard scripts once; app.js renders the current path when its data is ready. */
 export function startLegacy(path: string, scroller: HTMLElement) {
   current = path;
-  window.CIH!.scroller = scroller;
+  const bridge = window.CIH;
+  if (!bridge) return;
+  bridge.scroller = scroller;
   if (started) { if (listeners.length) listeners.forEach((f) => f()); return; }
   started = true;
   for (const href of STYLES) { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/canton/" + href; document.head.appendChild(l); }

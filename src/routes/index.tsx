@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteLayout } from "@/components/site/SiteLayout";
+import "@/components/site/site-kit.css";
 import hero from "@/assets/infinity-mark.webp.asset.json";
 
 // Absolute: external hosts (canton.w3ai.io) proxy pages but not the asset path.
@@ -54,32 +55,39 @@ function Home() {
         </div>
       </section>
 
-      <section className="site-sec">
-        <div className="site-eyebrow">Why it matters</div>
-        <h2 className="site-h2">The most important network in finance is also the hardest to see.</h2>
-        <p className="site-p">
-          Banks, exchanges and asset managers are tokenizing treasuries, equities and funds on Canton. But
-          the picture is scattered across press releases, private repos and hundreds of company websites.
-          We bring it together — openly, with every claim linked back to its source.
-        </p>
-        <div className="site-stats">
-          <div className="site-stat"><b>392</b><span>Projects in the Registry</span></div>
-          <div className="site-stat"><b>16k+</b><span>GitHub Repositories Tracked</span></div>
-          <div className="site-stat"><b>300+</b><span>On Demand Agents</span></div>
-          <div className="site-stat"><b>400+</b><span>Verified Data Sources</span></div>
+      <section className="sk-wrap">
+        <div className="sk-sec-head">
+          <div className="site-eyebrow">Why it matters</div>
+          <h2 className="site-h2">The most important network in finance is also the hardest to see.</h2>
+        </div>
+        <div className="sk-head" style={{ padding: 0, border: 0, alignItems: "start" }}>
+          <p className="site-p" style={{ margin: 0 }}>
+            Banks, exchanges and asset managers are tokenizing treasuries, equities and funds on Canton. But
+            the picture is scattered across press releases, private repos and hundreds of company websites.
+            We bring it together — openly, with every claim linked back to its source.
+          </p>
+          <div className="sk-facts" aria-label="Coverage">
+            <div><b>392</b><span>Projects in the Registry</span></div>
+            <div><b>16k+</b><span>GitHub Repositories Tracked</span></div>
+            <div><b>300+</b><span>On Demand Agents</span></div>
+            <div><b>400+</b><span>Verified Data Sources</span></div>
+          </div>
         </div>
       </section>
 
       <section className="site-band">
-        <div className="site-sec">
-          <div className="site-eyebrow">What you get</div>
-          <h2 className="site-h2">Nine lenses on one ecosystem.</h2>
-          <div className="site-grid">
+        <div className="sk-wrap">
+          <div className="sk-sec-head">
+            <div className="site-eyebrow">What you get</div>
+            <h2 className="site-h2">Nine lenses on one ecosystem.</h2>
+          </div>
+          <div className="sk-bento">
             {PILLARS.map(([n, t, d]) => (
-              <div className="site-card" key={n}>
+              <div className={`site-card${(n === "01" || n === "05" || n === "09") ? " sk-feature" : ""}`} key={n}>
                 <span className="site-num">{n}</span>
                 <h3>{t}</h3>
                 <p>{d}</p>
+                {n === "01" && <a href="/app/registry" className="site-btn ghost">Open the Registry →</a>}
                 {n === "09" && <a href="/app/calendar" className="site-btn ghost">Open Calendar →</a>}
               </div>
             ))}

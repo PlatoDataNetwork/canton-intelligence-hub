@@ -173,6 +173,7 @@ function drawNav(cur) {
 
 /* ---------- views ---------- */
 function overview() {
+  window.CantonAnalytics?.prepare(view, 'overview');
   const c = R.coverage.records, util = {}, roles = {}, st = {};
   R.projects.forEach(p => { p.utilities.forEach(u => util[u] = (util[u] || 0) + 1); p.roles.forEach(u => roles[u] = (roles[u] || 0) + 1); st[p.adoption.stage] = (st[p.adoption.stage] || 0) + 1; });
   const an = analysed(G.repos), c90 = an.filter(r => r.seed || r.canton_reference).reduce((a, r) => a + r.analysis.windows['90d'].commits, 0);
@@ -205,37 +206,45 @@ function overview() {
   ];
   const capDot = { live: 'good', partial: 'warn', off: '' }, capWord = { live: 'Live', partial: 'Partial', off: 'Not connected' };
   view.innerHTML = `
-  <h1 class="notranslate" translate="no">Canton Open Intelligence</h1>
-  <p class="lede">A sourced registry of the Canton Network ecosystem. Every figure below is extracted from a public source on ${esc(R.generated)}; where a source could not be read, the gap is shown instead of a number.</p>
-  <div class="card"><div class="kpis kpis-overview">
-    <a class="kpi kpi-link" href="#/registry"><b>${num(R.projects.length)}</b><span>Projects in Registry</span></a>
-    <a class="kpi kpi-link" href="#/registry"><b>${num(R.projects.filter(p => p.sources.some(s => s.kind === 'official directory')).length)}</b><span>Official Listings</span></a>
-    <a class="kpi kpi-link" href="#/registry"><b>${num(R.projects.filter(p => p.sources.some(s => s.kind === 'independent directory')).length)}</b><span>Independent Listings</span></a>
-    <a class="kpi kpi-link" href="#/github"><b>${num(G.repos.length)}</b><span>Repositories Tracked</span></a>
-    <div class="kpi"><b>${num(c90)}</b><span>Human Commits, 90 Days</span></div>
-    <a class="kpi kpi-link" href="#/feed"><b>${num(R.news.length)}</b><span>News Items Indexed</span></a>
-    <a class="kpi kpi-link" href="#/github" aria-label="Open GitHub Stats"><b>${num(ghAccounts)}</b><span>GitHub Stats</span><small>across ${num(ghProjects)} projects</small></a>
-    <a class="kpi kpi-link" href="#/community" aria-label="Open Social Stats"><b>${num(socialLinks.length)}</b><span>Social Stats</span><small>${num(socialProjects)} projects · ${num(socialPlatforms)} platforms</small></a>
-    <a class="kpi kpi-link" href="#/graph"><b>${num(R.relationships.length)}</b><span>Relationships Mapped</span><small>evidence-cited links</small></a>
-    <a class="kpi kpi-link" href="#/research"><b>${num(RESEARCH_DOCS.length)}</b><span>Research Papers</span><small>Infiniti Research</small></a>
-    <a class="kpi kpi-link" href="#/index"><b>${ixIn != null ? num(ixIn) : '—'}</b><span>Index Constituents</span><small>50% CC · 50% ecosystem</small></a>
-    <a class="kpi kpi-link" href="#/index"><b>${ixObs != null ? num(ixObs) : '—'}</b><span>Market Observations</span><small>${ixAssets != null ? num(ixAssets) + ' assets · daily prices' : 'daily prices'}</small></a>
-  </div></div>
-  <div class="grid g2">
-    <div class="card"><h2>Projects by network utility</h2><p class="sub">Tags assigned by the official directory. A project can carry several.</p>${bars(Object.entries(util).sort((a, b) => b[1] - a[1]).map(([label, v]) => ({ label, v, href: '#/registry?util=' + encodeURIComponent(label) })), { unit: 'projects' })}</div>
-    <div class="card"><h2>Projects by Canton role</h2><p class="sub">Roles assigned by the official directory.</p>${bars(Object.entries(roles).sort((a, b) => b[1] - a[1]).map(([label, v]) => ({ label, v, href: '#/registry?role=' + encodeURIComponent(label) })), { unit: 'projects' })}
-      <h2 style="margin-top:22px">Adoption evidence ladder</h2><p class="sub">Highest stage for which a source sentence exists. Claims, not verification.</p>${bars(R.stages.map(s => ({ label: STAGE_LABEL[s], v: st[s] || 0, href: '#/adoption' })), { unit: 'projects' })}</div>
+  <header class="an-header"><div><div class="eyebrow">Intelligence / Overview</div><h1 class="notranslate" translate="no">Canton Open Intelligence</h1>
+  <p class="lede">A sourced view of the Canton Network ecosystem. Public-source observations, with gaps disclosed rather than estimated.</p>
+  ${window.CantonAnalytics?.source('Registry · public directories', R.generated) || ''}${window.CantonAnalytics?.source('GitHub · repository observations', G.generated) || ''}</div><span class="an-tag">Snapshot data</span></header>
+  <div class="ov-primary">
+    <a class="kpi kpi-link" href="#/registry"><b>${num(R.projects.length)}</b><span>Projects in registry</span><small>Canonical ecosystem records</small></a>
+    <a class="kpi kpi-link" href="#/github"><b>${num(G.repos.length)}</b><span>Repositories tracked</span><small>Public engineering coverage</small></a>
+    <div class="kpi"><b>${num(c90)}</b><span>Human commits, 90 days</span><small>Canton-scoped repositories</small></div>
+    <a class="kpi kpi-link" href="#/graph"><b>${num(R.relationships.length)}</b><span>Relationships mapped</span><small>Evidence-cited connections</small></a>
   </div>
-  <div class="grid g2">
-    <div class="card"><h2>Developer momentum — Canton repositories</h2><p class="sub">Top scored repositories. Small figure = share of score weight actually measured.</p>
+  <div class="ov-secondary">
+    <a class="kpi kpi-link" href="#/registry"><b>${num(R.projects.filter(p => p.sources.some(s => s.kind === 'official directory')).length)}</b><span>Official listings</span></a>
+    <a class="kpi kpi-link" href="#/registry"><b>${num(R.projects.filter(p => p.sources.some(s => s.kind === 'independent directory')).length)}</b><span>Independent listings</span></a>
+    <a class="kpi kpi-link" href="#/feed"><b>${num(R.news.length)}</b><span>News items indexed</span><small>canton.network news, press, blog</small></a>
+    <a class="kpi kpi-link" href="#/github" aria-label="Open GitHub Stats"><b>${num(ghAccounts)}</b><span>GitHub Stats</span><small>accounts across ${num(ghProjects)} projects · open →</small></a>
+    <a class="kpi kpi-link" href="#/community" aria-label="Open Social Stats"><b>${num(socialLinks.length)}</b><span>Social Stats</span><small>${num(socialProjects)} projects · ${num(socialPlatforms)} platforms · explore →</small></a>
+    <a class="kpi kpi-link" href="#/research"><b>${num(RESEARCH_DOCS.length)}</b><span>Research articles</span><small>Infiniti Research · read →</small></a>
+  </div>
+  <div class="an-section-head"><h2>Ecosystem composition</h2><span class="an-unit">Unit · projects</span></div>
+  <div class="ov-charts">
+    <section class="an-panel" aria-label="Projects by network utility"><h2>Projects by network utility</h2><p class="sub">Tags assigned by the official directory. A project can carry several.</p>${bars(Object.entries(util).sort((a, b) => b[1] - a[1]).map(([label, v]) => ({ label, v, href: '#/registry?util=' + encodeURIComponent(label) })), { unit: 'projects' })}</section>
+    <section class="an-panel" aria-label="Projects by Canton role"><h2>Projects by Canton role</h2><p class="sub">Roles assigned by the official directory.</p>${bars(Object.entries(roles).sort((a, b) => b[1] - a[1]).map(([label, v]) => ({ label, v, href: '#/registry?role=' + encodeURIComponent(label) })), { unit: 'projects' })}
+      <h2 style="margin-top:22px">Adoption evidence ladder</h2><p class="sub">Highest stage for which a source sentence exists. Claims, not verification.</p>${bars(R.stages.map(s => ({ label: STAGE_LABEL[s], v: st[s] || 0, href: '#/adoption' })), { unit: 'projects' })}</section>
+  </div>
+  <div class="grid g2 ov-support">
+    <div class="an-panel"><h2>Developer momentum — Canton repositories</h2><p class="sub">Top scored repositories. Small figure = share of score weight actually measured.</p>
       <div class="scroll"><table><tr><th>Repository</th><th class="n">Commits 90d</th><th class="n">Contributors</th><th class="n">Momentum</th></tr>
-      ${top.map(r => `<tr class="row" onclick="CIH.hash='#/repo/${esc(r.full_name)}'"><td>${esc(r.full_name)}</td><td class="n">${num(r.analysis.windows['90d'].commits)}</td><td class="n">${num(r.analysis.windows['90d'].contributors)}</td><td class="n">${scoreHtml(r.momentum)}</td></tr>`).join('')}</table></div></div>
-    <div class="card"><h2>Canton Forum</h2><p class="sub">forum.canton.network public statistics, fetched ${esc((R.community.forum.fetched_at || '').slice(0, 10))}.</p>
+      ${top.map(r => `<tr class="row" onclick="CIH.hash='#/repo/${esc(r.full_name)}'"><td><a href="#/repo/${esc(r.full_name)}">${esc(r.full_name)}</a></td><td class="n">${num(r.analysis.windows['90d'].commits)}</td><td class="n">${num(r.analysis.windows['90d'].contributors)}</td><td class="n">${scoreHtml(r.momentum)}</td></tr>`).join('')}</table></div></div>
+    <div class="an-panel"><h2>Canton Forum</h2><p class="sub">forum.canton.network public statistics, fetched ${esc((R.community.forum.fetched_at || '').slice(0, 10))}.</p>
       ${f ? `<div class="kpis"><div class="kpi"><b>${num(f.active_users_30_days)}</b><span>Active users, 30d</span></div><div class="kpi"><b>${num(f.posts_30_days)}</b><span>Posts, 30d</span></div><div class="kpi"><b>${num(f.topics_30_days)}</b><span>New topics, 30d</span></div><div class="kpi"><b>${num(f.users_count)}</b><span>Registered users</span></div></div>` : na('Forum statistics endpoint did not answer')}
       <p class="src" style="margin-top:14px">No other community platform is connected. <a href="#/community">Details</a></p></div>
   </div>
-  <div class="card"><h2>What is live in this build</h2><p class="sub">Status of each module against the build brief.</p>
-    <table>${caps.map(([n, s, d, r]) => `<tr class="row" onclick="CIH.hash='#/${r}'"><td style="width:260px">${esc(n)}</td><td style="width:140px">${dot(capDot[s])} ${capWord[s]}</td><td style="color:var(--ink2)">${esc(d)}</td></tr>`).join('')}</table></div>`;
+  <section class="ov-coverage"><h2>Sources & coverage</h2><p class="sub">Existing module availability and source limitations.</p>
+    <div class="scroll"><table>${caps.map(([n, s, d, r]) => `<tr class="row" onclick="CIH.hash='#/${r}'"><td style="width:260px"><a href="#/${r}">${esc(n)}</a></td><td style="width:140px">${dot(capDot[s])} ${capWord[s]}</td><td style="color:var(--ink2)">${esc(d)}</td></tr>`).join('')}</table></div></section>`;
+  view.querySelectorAll('.bars .t[data-tip]').forEach(el => {
+    el.tabIndex = 0; el.setAttribute('role', 'img');
+    el.setAttribute('aria-label', el.dataset.tip.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim());
+    el.onfocus = () => { const rect = el.getBoundingClientRect(); tip.innerHTML = el.dataset.tip; tip.style.display = 'block'; tip.style.left = Math.min(innerWidth - tip.offsetWidth - 8, rect.left) + 'px'; tip.style.top = Math.max(8, rect.top - tip.offsetHeight - 8) + 'px'; };
+    el.onblur = () => { tip.style.display = 'none'; };
+  });
 }
 
 function registry(q) {
@@ -1011,6 +1020,7 @@ function route() {
   if (seg0 === 'showcase') { CIH.replace('#/spotlight'); return; }
   drawNav({ project: 'registry', repo: 'github' }[seg0] || seg0);
   tip.style.display = 'none';
+  view.classList.remove('analytics-view'); delete view.dataset.analytics;
   ({ '': overview, registry: () => registry(q), project: () => project(decodeURIComponent(path.slice(8)), q), github, repo: () => repo(decodeURIComponent(path.slice(5))),
      search: () => search(q), feed, calendar: () => window.CantonCalendar?.render({ view, esc }), research: () => research(path.split('/')[1]), spotlight, graph: () => graph(q), adoption, divergence, community, coverage, whitepapers: () => (path.split('/')[2] === 'deck' && window.CantonDeck) ? window.CantonDeck.render({ view, esc, slug: path.split('/')[1], n: path.split('/')[3] }) : whitepapers(path.split('/')[1]), method, index: () => window.CantonIndex ? window.CantonIndex.render({ view, esc }) : (view.innerHTML = '<h1>Canton Index</h1><p class="lede">Refresh to load.</p>'), explorer: () => window.CantonExplorer ? window.CantonExplorer.render({ view, esc }) : (view.innerHTML = '<h1>Canton Explorer</h1><p class="lede">Refresh to load.</p>'), galaxy: () => window.CantonUniverse?.render({ view, esc }), universe: () => window.CantonUniverse ? window.CantonUniverse.render({ view, esc }) : (view.innerHTML = '<h1>Canton Universe</h1><p class="lede">Refresh to load.</p>') }[seg0] || overview)();
   if (window.__ciKeepScroll) window.__ciKeepScroll = false; else if (CIH.scroller) CIH.scroller.scrollTo(0, 0); else window.scrollTo(0, 0);

@@ -27,14 +27,9 @@ export function CantonFrame({ initialPath, base = "" }: { initialPath: string; b
   return (
     <>
       <style>{`
-        html,body{margin:0;padding:0;overflow:hidden;background:#0b0b0c;}
-        :root{--z:1}
-        @media (min-width:1600px){:root{--z:1.08}}
-        @media (min-width:1900px){:root{--z:1.18}}
-        @media (min-width:2300px){:root{--z:1.32}}
-        @media (min-width:2800px){:root{--z:1.5}}
-        .canton-frame{position:fixed;top:calc(53px * var(--z));left:0;width:100vw;height:calc(100vh - 53px * var(--z));height:calc(100dvh - 53px * var(--z));border:0;margin:0;display:block;background:#0b0b0c;}
-        @media (max-width:640px){.canton-frame{top:calc(45px * var(--z));height:calc(100vh - 45px * var(--z));height:calc(100dvh - 45px * var(--z));}}
+        html,body{margin:0;padding:0;overflow:hidden;background:var(--background);}
+        .canton-frame{position:fixed;top:var(--shell-header-height);left:0;width:100%;height:calc(100dvh - var(--shell-header-height));border:0;margin:0;display:block;background:var(--background);}
+        @media(max-width:639px){.canton-frame{top:104px;height:calc(100dvh - 104px);}}
       `}</style>
       <iframe className="canton-frame" src={src} title="Canton Open Intelligence" />
       <AgentFab />

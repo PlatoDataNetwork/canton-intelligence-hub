@@ -57,10 +57,10 @@
   function drawSpark() {
     const el = document.getElementById('cxSpark'); if (!el) return;
     const src = span <= 14 || !hist6m ? hist14 : hist6m, h = src.slice(-span), mx = Math.max(1, ...h.map(d => d.tx_count));
-    el.innerHTML = h.map(d => `<i style="height:${Math.round(d.tx_count / mx * 100)}%" title="${d.day}: ${n(d.tx_count)} transactions"></i>`).join('') || '<span class="src">Loading history…</span>';
+    el.innerHTML = h.map(d => `<i tabindex="0" role="img" aria-label="${d.day}: ${n(d.tx_count)} transactions" style="height:${Math.round(d.tx_count / mx * 100)}%" title="${d.day}: ${n(d.tx_count)} transactions"></i>`).join('') || (window.CantonAnalytics?.state('Transaction history unavailable', 'No observations returned for this period.') || '<span class="src">History unavailable</span>');
     const full = span > (hist6m || []).length && hist6m;
     document.getElementById('cxSparkL').innerHTML = h.length ? `<span>${h[0].day}</span><span>Transactions per day · peak ${n(mx)}${full ? ' · full available history (' + hist6m.length + ' days)' : ''}</span><span>${h[h.length - 1].day}</span>` : '';
-    document.querySelectorAll('[data-span]').forEach(b => b.classList.toggle('on', +b.dataset.span === span));
+    document.querySelectorAll('[data-span]').forEach(b => (b.classList.toggle('on', +b.dataset.span === span), b.setAttribute('aria-pressed', String(+b.dataset.span === span))));
   }
   function stats(s) {
     const el = document.getElementById('cxStats'); if (!el) return;
@@ -80,9 +80,10 @@
     const f = filt.toLowerCase();
     const list = rows.filter(r => !f || JSON.stringify(r.raw).toLowerCase().includes(f));
     el.innerHTML = `<div class="cx-row cx-head"><span>Time</span><span>${tab === 'transfers' ? 'Sender' : 'Update ID'}</span><span>${tab === 'transfers' ? 'Receiver' : 'Type'}</span><span style="text-align:right">${tab === 'transfers' ? 'Amount' : 'Round'}</span></div>` +
-      (list.map(r => `<div class="cx-row${r.fresh ? ' new' : ''}" data-id="${esc(r.id)}"><span class="t">${ago(r.time)}</span><span title="${esc(r.a)}">${esc(short(r.a))}</span><span title="${esc(r.b)}">${esc(short(r.b))}</span><span class="amt">${esc(r.amt)}</span></div>`).join('') || `<p class="src" style="padding:16px">${rows.length ? 'Nothing in the live feed matches that.' : 'Loading live activity…'}</p>`);
+      (list.map(r => `<div class="cx-row${r.fresh ? ' new' : ''}" data-id="${esc(r.id)}" tabindex="0" role="button" aria-label="${esc((tab === 'transfers' ? 'Transfer ' : 'Update ') + r.amt + ', ' + short(r.a) + ' to ' + short(r.b))}"><span class="t">${ago(r.time)}</span><span title="${esc(r.a)}">${esc(short(r.a))}</span><span title="${esc(r.b)}">${esc(short(r.b))}</span><span class="amt">${esc(r.amt)}</span></div>`).join('') || `<p class="src" style="padding:16px">${rows.length ? 'Nothing in the live feed matches that.' : 'Loading live activity…'}</p>`);
     rows.forEach(r => r.fresh = false);
     document.getElementById('cxCount').textContent = list.length + ' shown';
+    if (feedError && !rows.length) el.innerHTML = window.CantonAnalytics?.state('Activity unavailable', feedError, 'error') || feedError;
     feedStats();
   }
   const bars = (pairs, fmt) => { const mx = Math.max(1, ...pairs.map(p => p[1])); return pairs.map(([k, v]) => `<div class="cx-hb"><span title="${esc(k)}">${esc(k)}</span><div><i style="width:${v / mx * 100}%"></i></div><b>${fmt(v)}</b></div>`).join(''); };
@@ -102,7 +103,7 @@
     <h3 style="font-size:13px;margin-top:6px">Transfer sizes</h3>${bars(bk, n)}
     <h3 style="font-size:13px;margin-top:12px">Top receivers by volume</h3>${bars(Object.entries(recv).sort((a, b) => b[1] - a[1]).slice(0, 6), v => cc(v))}`;
   }
-  let price = 0;
+  let price = 0, feedError = '';
   function validators(j) {
     const el = document.getElementById('cxVal'); if (!el) return;
     const v = j.validators || [], sp = {}; v.forEach(x => { const k = owner(x.sponsor); sp[k] = (sp[k] || 0) + 1; });
@@ -130,13 +131,13 @@
         const t = tab, list = (j[t] || []).map(x => norm(t, x));
         const first = !rows.length;
         list.reverse().forEach(r => { if (!seen.has(r.id)) { seen.add(r.id); r.fresh = !first; rows.unshift(r); } });
-        rows = rows.slice(0, 200); draw(); setMsg('');
-      } catch (e) { setMsg(e.message); }
+        rows = rows.slice(0, 200); feedError = ''; draw(); setMsg(''); const status = document.getElementById('cxLive'); if (status) { status.classList.remove('off'); status.innerHTML = '<i></i>LIVE'; }
+      } catch (e) { feedError = e.message; setMsg(e.message); const el = document.getElementById('cxFeed'); if (el && !rows.length) el.innerHTML = window.CantonAnalytics?.state('Activity unavailable', e.message, 'error') || e.message; const status = document.getElementById('cxLive'); if (status) { status.classList.add('off'); status.innerHTML = '<i></i>UNAVAILABLE'; } }
     }
     timer = setTimeout(poll, 12000);
   }
   const setMsg = m => { const e = document.getElementById('cxMsg'); if (e) e.textContent = m; };
-  function switchTab(t) { tab = t; rows = []; seen.clear(); document.querySelectorAll('.cx-tab').forEach(b => b.classList.toggle('on', b.dataset.t === t)); draw(); clearTimeout(timer); poll(); }
+  function switchTab(t) { tab = t; rows = []; seen.clear(); feedError = ''; document.querySelectorAll('.cx-tab[data-t]').forEach(b => (b.classList.toggle('on', b.dataset.t === t), b.setAttribute('aria-pressed', String(b.dataset.t === t)))); draw(); clearTimeout(timer); poll(); }
   async function lookup(q) {
     const s = document.getElementById('cxSide'); s.innerHTML = '<p class="src">Searching the network…</p>';
     try {
@@ -148,32 +149,33 @@
 
   window.CantonExplorer = {
     render({ view, esc: e }) {
-      esc = e; alive = true; paused = false; rows = []; seen.clear(); filt = '';
+      esc = e; window.CantonAnalytics?.prepare(view, 'explorer'); feedError = ''; alive = true; paused = false; rows = []; seen.clear(); filt = '';
       if (!document.getElementById('cxCss')) document.head.insertAdjacentHTML('beforeend', `<style id="cxCss">${CSS}</style>`);
-      view.innerHTML = `<div class="eyebrow">Intelligence</div><h1>Canton Explorer</h1><p class="lede">Live activity on the Canton Network: totals, the last 14 days, and every new transfer and ledger update as it lands.</p>
-      <div class="cx-stats" id="cxStats">${'<div class="cx-stat"><small>Loading</small><b>…</b></div>'.repeat(15)}</div>
-      <div class="cx-bar" style="margin:0 0 8px"><h3 style="margin:0 auto 0 0">Transactions per day</h3>${[[30, '30D'], [60, '60D'], [90, '90D'], [365, '1Y'], [1825, '5Y']].map(([v, l]) => `<button class="cx-tab" data-span="${v}">${l}</button>`).join('')}</div><div class="cx-spark" id="cxSpark" title="Transactions per day, last 14 days"></div><div class="cx-sparkl" id="cxSparkL"></div>
-      <div class="cx-bar"><input id="cxQ" type="search" placeholder="Filter the live feed, or press Enter to search the network (party, update ID, name)" aria-label="Search transactions">
-      <button class="cx-tab on" data-t="transfers">Transfers</button><button class="cx-tab" data-t="transactions">Updates</button>
-      <button class="cx-tab" id="cxPause">Pause</button><span class="cx-live" id="cxLive"><i></i>LIVE</span><span class="pill" id="cxCount"></span><span class="src" id="cxMsg"></span></div>
-      <div class="cx-wrap"><div class="cx-feed" id="cxFeed"></div><aside class="cx-side" id="cxSide"><h3>Details</h3><p class="src">Click a row to see the full record, or search for a party or update ID.</p></aside></div>
+      view.innerHTML = `<header class="an-header"><div><div class="eyebrow">Intelligence / Explorer</div><h1>Canton Explorer</h1><p class="lede">Network activity, Canton Coin and ledger observations.</p></div><span class="an-tag">Lighthouse · CantonLoop</span></header><div class="an-source cx-source"><span>Public network observations</span><span id="cxChecked">Awaiting source response</span></div>
+      <div class="cx-stats" id="cxStats">${Array.from({length:15}, () => '<div class="cx-stat"><small>Loading observation</small>' + (window.CantonAnalytics?.skeleton() || '<b>…</b>') + '</div>').join('')}</div>
+      <section class="cx-chart-panel" aria-label="Transactions per day"><div class="cx-bar" style="margin:0 0 8px"><h2 style="margin:0 auto 0 0">Transactions per day</h2>${[[30, '30D'], [60, '60D'], [90, '90D'], [365, '1Y'], [1825, '5Y']].map(([v, l]) => `<button class="cx-tab" data-span="${v}" aria-pressed="${span === v}">${l}</button>`).join('')}</div><div class="cx-spark" id="cxSpark" aria-label="Transaction history">${window.CantonAnalytics?.skeleton("Loading transaction history") || ""}</div><div class="cx-sparkl" id="cxSparkL"></div><p class="src">Source · Lighthouse daily transaction observations. Longer ranges show only available history.</p></section>
+      <div class="cx-bar"><input id="cxQ" type="search" placeholder="Search party, update ID or name" aria-label="Search transactions">
+      <button class="cx-tab on" aria-pressed="true" data-t="transfers">Transfers</button><button class="cx-tab" aria-pressed="false" data-t="transactions">Updates</button>
+      <button class="cx-tab" id="cxPause">Pause</button><span class="cx-live" id="cxLive"><i></i>LIVE</span><span class="pill" id="cxCount"></span><span class="src" id="cxMsg" role="status"></span></div>
+      <div class="cx-wrap"><div class="cx-feed" id="cxFeed"></div><aside class="cx-side" id="cxSide"><h3>Details</h3><p class="src">No record selected.</p></aside></div>
       <div class="cx-grid2"><div class="cx-card" id="cxFlow"></div><div class="cx-card" id="cxVal"><h3>Validators</h3><p class="src">Loading…</p></div><div class="cx-card" id="cxGov"><h3>Governance</h3><p class="src">Loading…</p></div></div>
       <h3 style="margin-top:22px">Recent rounds</h3><div class="cx-rounds" id="cxRounds"></div>
       <p class="src" style="margin-top:14px">Network data from Lighthouse by CantonLoop. Refreshes about every 12 seconds.</p>`;
       draw();
-      get('stats').then(j => { price = Number(j.cc_price) || 0; stats(j); feedStats(); }).catch(err => setMsg(err.message));
+      get('stats').then(j => { price = Number(j.cc_price) || 0; stats(j); feedStats(); document.getElementById('cxChecked').textContent = 'Response received · ' + new Date().toISOString().replace('T', ' ').slice(0, 19) + ' UTC'; }).catch(err => { setMsg(err.message); const el = document.getElementById('cxStats'); if (el) el.innerHTML = Array.from({length:15}, (_, i) => `<div class="cx-stat"><small>${['Market cap', 'Transactions', 'Validators', 'Super Validators', 'Parties', 'CC price', 'CC supply', 'Rewards paid', 'Featured apps', 'Avg tx / day (14d)', '14-day trend', 'Tx per party', 'Network version', 'Busiest day (6M)', 'Canton Index'][i]}</small><b>—</b><small>Unavailable</small></div>`).join(''); document.getElementById('cxChecked').textContent = 'Source unavailable'; });
       view.querySelectorAll('[data-span]').forEach(b => b.onclick = () => { span = +b.dataset.span; drawSpark(); });
-      const loadHist = (tries) => get('stats/tx-history', '&window=6m').then(j => { hist6m = j.history || []; drawSpark(); const pk = hist6m.reduce((a, d) => d.tx_count > a.tx_count ? d : a, { tx_count: 0 }); const e = document.getElementById('cxPeak'); if (e) e.innerHTML = n(pk.tx_count) + '<small style="display:block;margin-top:4px;font-size:10px;color:var(--ink3)">' + (pk.day || '') + '</small>'; }).catch(() => { if (tries && alive) setTimeout(() => loadHist(tries - 1), 5000); });
+      const loadHist = (tries) => get('stats/tx-history', '&window=6m').then(j => { hist6m = j.history || []; drawSpark(); const pk = hist6m.reduce((a, d) => d.tx_count > a.tx_count ? d : a, { tx_count: 0 }); const e = document.getElementById('cxPeak'); if (e) e.innerHTML = n(pk.tx_count) + '<small style="display:block;margin-top:4px;font-size:10px;color:var(--ink3)">' + (pk.day || '') + '</small>'; }).catch(() => { const el = document.getElementById('cxSpark'); if (el && !hist14.length) el.innerHTML = window.CantonAnalytics?.state('Transaction history unavailable', 'Source observations could not be loaded.') || 'History unavailable'; if (tries && alive) setTimeout(() => loadHist(tries - 1), 5000); });
       setTimeout(() => loadHist(3), 800);
-      if (window.CantonIndex) window.CantonIndex.load().then(d => { const v = d.series[d.series.length - 1], p = d.series[d.series.length - 2]; const e = document.getElementById('cxIdx'); if (e) e.innerHTML = v.v.toFixed(1) + `<small style="display:inline;margin-left:6px;color:var(--${v.v >= p.v ? 'good' : 'bad'})">${v.v >= p.v ? '▲' : '▼'} ${Math.abs((v.v / p.v - 1) * 100).toFixed(2)}%</small>`; }).catch(() => {});
+      if (window.CantonIndex) window.CantonIndex.load().then(d => { const v = d.series[d.series.length - 1], p = d.series[d.series.length - 2]; const e = document.getElementById('cxIdx'); if (e) e.innerHTML = v.v.toFixed(1) + `<small style="display:inline;margin-left:6px;color:var(--${v.v >= p.v ? 'good' : 'bad'})">${v.v >= p.v ? '▲' : '▼'} ${Math.abs((v.v / p.v - 1) * 100).toFixed(2)}%</small>`; }).catch(() => { const el = document.getElementById('cxIdx'); if (el) el.textContent = 'Unavailable'; });
       setTimeout(() => get('validators', '&limit=200').then(validators).catch(() => { const e = document.getElementById('cxVal'); if (e) e.innerHTML = '<h3>Validators</h3><p class="src">Validator data is busy. Refresh in a minute.</p>'; }), 1500);
       setTimeout(() => get('governance', '&limit=20').then(governance).catch(() => { const e = document.getElementById('cxGov'); if (e) e.innerHTML = '<h3>Governance</h3><p class="src">Governance data is busy. Refresh in a minute.</p>'; }), 3000);
-      get('rounds', '&limit=12').then(j => { document.getElementById('cxRounds').innerHTML = (j.rounds || []).map(r => `<div class="cx-round"><b>#${n(r.round)}</b>${ago(r.open_at)}<br>validator coupon ${r.issuance_per_validator_reward_coupon ?? '—'}</div>`).join(''); }).catch(() => {});
+      get('rounds', '&limit=12').then(j => { document.getElementById('cxRounds').innerHTML = (j.rounds || []).map(r => `<div class="cx-round"><b>#${n(r.round)}</b>${ago(r.open_at)}<br>validator coupon ${r.issuance_per_validator_reward_coupon ?? '—'}</div>`).join(''); }).catch(() => { const el = document.getElementById('cxRounds'); if (el) el.innerHTML = window.CantonAnalytics?.state('Rounds unavailable') || 'Unavailable'; });
       view.querySelectorAll('.cx-tab[data-t]').forEach(b => b.onclick = () => switchTab(b.dataset.t));
       document.getElementById('cxPause').onclick = ev => { paused = !paused; ev.target.textContent = paused ? 'Resume' : 'Pause'; document.getElementById('cxLive').classList.toggle('off', paused); };
       const q = document.getElementById('cxQ');
       q.oninput = () => { filt = q.value.trim(); draw(); };
       q.onkeydown = ev => { if (ev.key === 'Enter' && q.value.trim()) lookup(q.value.trim()); };
+      document.getElementById('cxFeed').onkeydown = ev => { if (['Enter', ' '].includes(ev.key) && ev.target.matches('[data-id]')) { ev.preventDefault(); ev.target.click(); } };
       document.getElementById('cxFeed').onclick = ev => { const row = ev.target.closest('.cx-row[data-id]'); if (!row) return; document.querySelectorAll('.cx-row.sel').forEach(x => x.classList.remove('sel')); row.classList.add('sel'); const r = rows.find(x => x.id === row.dataset.id); if (r) detail(r); };
       poll();
     },

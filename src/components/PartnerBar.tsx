@@ -1,6 +1,10 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { sendCiCommand } from "@/lib/ci-frame";
+import { useTheme } from "@/hooks/use-theme";
 import { Button } from "@/components/ui/button";
+import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem } from "@/components/ui/dropdown-menu";
+import { IconButton } from "@/components/foundation/controls";
+import "./shell.css";
 
 const LANGUAGES: Array<[string, string]> = [
   ["en", "English"],
@@ -40,45 +44,6 @@ const LANGUAGES: Array<[string, string]> = [
   ["sw", "Kiswahili"],
 ];
 
-const CSS = `
-.partner-bar{background:#0a0a0a;border-bottom:1px solid #232327;color-scheme:dark;zoom:var(--z,1)}
-.partner-bar .pb-in{display:flex;align-items:center;gap:14px;height:52px;padding:0 24px;padding-right:max(24px,calc((100% - 1672px)/2 + 24px));margin:0 auto}
-.partner-bar.sb-collapsed .pb-in{padding-right:max(24px,calc((100% - 1440px)/2 + 24px))}
-.partner-bar a{display:inline-flex;align-items:center;border-radius:6px;outline-offset:4px}
-.partner-bar a:focus-visible{outline:2px solid #e6ff6a}
-.partner-bar img{display:block;height:25px;width:auto}
-.pb-spacer{flex:1}
-.pb-agent{display:inline-flex;align-items:center;gap:8px;height:34px;flex:none;padding:0 14px;border:1px solid #2e2e34;border-radius:999px;background:#111113;color:#f2f2f3;font:500 11px Helvetica,Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
-.pb-agent:hover{border-color:#e6ff6a}
-.pb-agent i{width:7px;height:7px;border-radius:50%;background:oklch(0.78 0.2 150)}
-.pb-search{display:flex;align-items:center;gap:8px;flex:0 1 340px;min-width:0;height:34px;padding:0 12px;border:1px solid #2e2e34;border-radius:8px;background:#111113;color:#7d7d86}
-.pb-search:focus-within{border-color:#e6ff6a}
-.pb-search svg{width:14px;height:14px;flex:none}
-.pb-search input{flex:1;min-width:0;background:none;border:0;outline:0;color:#f2f2f3;font:inherit;font-size:13px}
-.pb-btn{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;flex:none;border:1px solid #2e2e34;border-radius:8px;background:#111113;color:#b4b4ba;cursor:pointer;padding:0}
-.pb-btn:hover{border-color:#e6ff6a;color:#f2f2f3}
-.pb-btn:focus-visible{outline:2px solid #e6ff6a;outline-offset:2px}
-.pb-btn svg{width:15px;height:15px}
-.pb-group{display:flex;align-items:center;gap:10px}
-.pb-lang{position:relative}
-.pb-lang-menu{position:absolute;right:0;top:42px;z-index:30;display:grid;min-width:170px;max-height:360px;overflow:auto;padding:6px;background:#111113;border:1px solid #2e2e34;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
-.pb-lang-menu button{background:none;border:0;text-align:left;padding:7px 10px;border-radius:6px;color:#b4b4ba;cursor:pointer;font-size:12.5px;white-space:nowrap}
-.pb-lang-menu button:hover{background:#17171a;color:#f2f2f3}
-.pb-logo-light{display:none!important}
-@media (max-width:900px){
-  .partner-bar .pb-in,.partner-bar.sb-collapsed .pb-in{padding-inline:16px}
-}
-@media (max-width:640px){
-  .partner-bar .pb-in{height:44px;gap:10px}
-  .partner-bar img{height:20px}
-  .pb-btn{width:30px;height:30px}
-  .pb-lang-menu{top:38px}
-  .pb-search{height:30px;padding:0 9px;flex-basis:auto}
-  .partner-bar img{max-width:110px}
-}
-@media print{.partner-bar{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
-`;
-
 const SidebarIcon = (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden="true">
     <rect x="3" y="4" width="18" height="16" rx="2" />
@@ -108,36 +73,17 @@ const MoonIcon = (
 
 /** Global header: brand on the left, menu / language / theme controls on the right. */
 export function PartnerBar() {
-  const [theme, setTheme] = useState<"dark" | "light">("dark");
+  const { theme } = useTheme();
   const [langOpen, setLangOpen] = useState(false);
   const [sideHidden, setSideHidden] = useState(false);
-  const langRef = useRef<HTMLDivElement>(null);
+
 
   useEffect(() => {
     try {
-      const stored = localStorage.getItem("ci-theme");
-      if (stored === "light" || stored === "dark") { setTheme(stored); document.documentElement.setAttribute("data-theme", stored); }
       setSideHidden(localStorage.getItem("ci-side") === "1");
     } catch {
       /* storage unavailable */
     }
-  }, []);
-
-  useEffect(() => {
-    const onPointerDown = (e: PointerEvent) => {
-      if (langRef.current && !langRef.current.contains(e.target as Node)) setLangOpen(false);
-    };
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key !== "Escape") return;
-      setLangOpen(false);
-      sendCiCommand({ type: "ci:cmd", cmd: "close-drawer" });
-    };
-    document.addEventListener("pointerdown", onPointerDown);
-    document.addEventListener("keydown", onKeyDown);
-    return () => {
-      document.removeEventListener("pointerdown", onPointerDown);
-      document.removeEventListener("keydown", onKeyDown);
-    };
   }, []);
 
   const toggleSidebar = () => {
@@ -147,12 +93,6 @@ export function PartnerBar() {
 
   const toggleTheme = () => {
     const next = theme === "dark" ? "light" : "dark";
-    setTheme(next);
-    try {
-      localStorage.setItem("ci-theme", next);
-    } catch {
-      /* storage unavailable */
-    }
     sendCiCommand({ type: "ci:cmd", cmd: "theme", theme: next });
   };
 
@@ -166,20 +106,16 @@ export function PartnerBar() {
       className={`partner-bar notranslate${sideHidden ? " sb-collapsed" : ""}`}
       translate="no"
     >
-      <style>{CSS}</style>
       <div className="pb-in">
-        <Button
-          variant="ghost"
-          size="icon"
-          className="pb-btn pb-menu-toggle"
+        <IconButton label="Show or hide the menu"
+          className="pb-btn"
           type="button"
           data-ci="sidebar"
           aria-label="Show or hide the menu"
           onClick={toggleSidebar}
         >
-          <span className="pb-sidebar-icon">{SidebarIcon}</span>
-          <svg className="pb-hamburger-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" /></svg>
-        </Button>
+          {SidebarIcon}
+        </IconButton>
         <a
           href="/"
           aria-label="Infiniti Signals — home"
@@ -216,30 +152,15 @@ export function PartnerBar() {
           </svg>
           <input name="q" type="search" placeholder="Search" aria-label="Search the dashboard" />
         </form>
-        <button type="button" className="pb-agent" data-ow-agent="" aria-haspopup="dialog" aria-expanded="false" title="Ask the Canton Agent">Agent <i aria-hidden="true" /></button>
+        <Button variant="outline" type="button" className="pb-agent" data-ow-agent="" aria-haspopup="dialog" aria-expanded="false" title="Ask the Canton Agent">Agent <i aria-hidden="true" /></Button>
         <div className="pb-group">
-          <div className="pb-lang" ref={langRef}>
-            <button
-              className="pb-btn"
-              type="button"
-              data-ci="lang"
-              aria-label="Choose language"
-              aria-expanded={langOpen}
-              onClick={() => setLangOpen((open) => !open)}
-            >
-              {GlobeIcon}
-            </button>
-            {langOpen && (
-              <div className="pb-lang-menu">
-                {LANGUAGES.map(([code, label]) => (
-                  <button key={code} type="button" onClick={() => pickLanguage(code)}>
-                    {label}
-                  </button>
-                ))}
-              </div>
-            )}
-          </div>
-          <button
+          <DropdownMenu open={langOpen} onOpenChange={setLangOpen}>
+            <DropdownMenuTrigger asChild><Button variant="outline" size="icon" className="pb-btn" aria-label="Choose language" title="Choose language">{GlobeIcon}</Button></DropdownMenuTrigger>
+            <DropdownMenuContent align="end" className="max-h-80 overflow-y-auto">
+              {LANGUAGES.map(([code, label]) => <DropdownMenuItem key={code} onSelect={() => pickLanguage(code)}>{label}</DropdownMenuItem>)}
+            </DropdownMenuContent>
+          </DropdownMenu>
+          <IconButton label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
             className="pb-btn"
             type="button"
             data-ci="theme"
@@ -247,7 +168,7 @@ export function PartnerBar() {
             onClick={toggleTheme}
           >
             {theme === "dark" ? SunIcon : MoonIcon}
-          </button>
+          </IconButton>
         </div>
       </div>
     </div>

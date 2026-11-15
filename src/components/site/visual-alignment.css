@@ -1,0 +1,33 @@
+/* Phase 4 public-site alignment: preserve copy, imagery, destinations and page structure. */
+html[data-theme] .site :is(.site-card,.site-endpoint,.site-block) { border-radius:8px; padding:20px; border-color:var(--border); }
+html[data-theme] .site :is(.site-card:hover,.site-btn:hover) { transform:none; box-shadow:none; }
+html[data-theme] .site .site-grid { grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr)); gap:16px; margin-top:32px; }
+html[data-theme] .site .site-sec,html[data-theme] .site .site-sec-in { min-width:0; }
+html[data-theme] .site .site-sec { padding:64px 24px; }
+html[data-theme] .site :is(.site-h1,.site-h2,.site-quote,.site-stat b,.site-tool) { letter-spacing:0; }
+html[data-theme] .site .site-h1 { font-size:72px; line-height:1.1; }
+html[data-theme] .site .site-h2 { font-size:44px; line-height:1.2; }
+html[data-theme] .site .site-lead { font-size:18px; }
+html[data-theme] .site .site-page-head { padding-top:64px; }
+html[data-theme] .site :is(.site-btn,.site-pill,.site-method,.site-badge) { border-radius:6px; box-shadow:none; letter-spacing:0; }
+html[data-theme] .site .site-stats { border-radius:8px; margin-top:32px; }
+html[data-theme] .site .site-stat { padding:24px; }
+html[data-theme] .site .site-stat b { font:500 36px var(--font-mono); }
+html[data-theme] .site :is(.site-code,.site-inline) { border-radius:6px; max-width:100%; }
+html[data-theme] .site .site-card h3 { font-size:18px; }
+html[data-theme] .site .site-card p { font-size:13px; }
+html[data-theme] .site .site-kind { color:var(--muted-foreground); letter-spacing:0; }
+html[data-theme] .site .site-hero { min-height:calc(100dvh - 160px); }
+@media(max-width:767px) {
+ html[data-theme] .site .site-h1 { font-size:40px; }
+ html[data-theme] .site .site-h2 { font-size:30px; }
+ html[data-theme] .site .site-quote { font-size:24px; }
+ html[data-theme] .site .site-lead { font-size:16px; }
+ html[data-theme] .site .site-sec { padding:48px 16px; }
+ html[data-theme] .site .site-page-head { padding:40px 16px 24px; }
+ html[data-theme] .site .site-card { padding:16px; }
+ html[data-theme] .site .site-stats { grid-template-columns:repeat(2,minmax(0,1fr)); }
+ html[data-theme] .site .site-stat b { font-size:28px; }
+ html[data-theme] .site .site-inline { white-space:normal; overflow-wrap:anywhere; }
+}
+@media(prefers-reduced-motion:reduce) { html[data-theme] .site :is(.site-card,.site-btn) { transition:none; } }

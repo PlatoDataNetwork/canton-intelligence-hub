@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SiteLayout, meta } from "@/components/site/SiteLayout";
+import { PageHead, LinkPanel } from "@/components/site/SiteKit";
 
 export const Route = createFileRoute("/ecosystem")({
   head: () => meta("Ecosystem — Canton Open Intelligence", "Explore the Canton project registry, GitHub analytics, the Signal Feed and the 3D Canton Universe."),
@@ -20,19 +21,17 @@ const TOOLS = [
 function Ecosystem() {
   return (
     <SiteLayout>
-      <section className="site-page-head">
-        <div className="site-eyebrow">Ecosystem</div>
-        <h1 className="site-h1" style={{ textAlign: "left" }}>Everything Canton,<br /><em>in one place.</em></h1>
+      <PageHead eyebrow="Ecosystem" title={<>Everything Canton,<br /><em>in one place.</em></>} aside={<LinkPanel label="Related pages" links={[["Mission", "/about"], ["Research", "/research"], ["Community", "/app/community"]]} />}>
         <p className="site-p">Pick a starting point. Each opens inside the dashboard, free for everyone.</p>
-      </section>
-      <section className="site-sec" style={{ paddingTop: 20 }}>
-        <div className="site-grid">
+            </PageHead>
+      <section className="sk-wrap">
+        <div className="sk-rows">
           {TOOLS.map(([t, d, href], i) => (
-            <a className="site-card" key={t} href={href}>
-              <span className="site-num">0{i + 1}</span>
+            <a className="sk-row" key={t} href={href}>
+              <span className="n">0{i + 1}</span>
               <h3>{t}</h3>
               <p>{d}</p>
-              <span className="site-read">Open →</span>
+              <span className="go">Open →</span>
             </a>
           ))}
         </div>
