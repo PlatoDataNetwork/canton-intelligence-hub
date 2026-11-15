@@ -12,16 +12,17 @@ const HEADER_LINKS = [
   { to: "/ecosystem", label: "Ecosystem" },
   { to: "https://canton.index.w3ai.io/", label: "Canton Index", app: true, ext: true },
   { to: "/research", label: "Research" },
+  { to: "/feed", label: "Feed" },
   { to: "/app/calendar", label: "Calendar", app: true },
   { to: "/api-docs", label: "API" },
 ] as const;
 
 const LINKS = [
-  ...HEADER_LINKS.slice(0, 5),
+  ...HEADER_LINKS.slice(0, 6),
   { to: "/app/community", label: "Community", app: true },
   { to: "/disclaimer", label: "Disclaimer" },
   { to: "/genesis", label: "Genesis Access" },
-  ...HEADER_LINKS.slice(5),
+  ...HEADER_LINKS.slice(6),
 ] as const;
 
 export function SiteLayout({ children }: { children: ReactNode }) {

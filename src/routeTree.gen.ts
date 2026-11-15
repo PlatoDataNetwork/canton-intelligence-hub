@@ -18,6 +18,7 @@ import { Route as CipIndexRouteImport } from './routes/cip-index'
 import { Route as CommunityRouteImport } from './routes/community'
 import { Route as DisclaimerRouteImport } from './routes/disclaimer'
 import { Route as EcosystemRouteImport } from './routes/ecosystem'
+import { Route as FeedRouteImport } from './routes/feed'
 import { Route as GenesisRouteImport } from './routes/genesis'
 import { Route as McpRouteImport } from './routes/mcp'
 import { Route as ResearchRouteImport } from './routes/research'
@@ -98,6 +99,11 @@ const DisclaimerRoute = DisclaimerRouteImport.update({
 const EcosystemRoute = EcosystemRouteImport.update({
   id: '/ecosystem',
   path: '/ecosystem',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FeedRoute = FeedRouteImport.update({
+  id: '/feed',
+  path: '/feed',
   getParentRoute: () => rootRouteImport,
 } as any)
 const GenesisRoute = GenesisRouteImport.update({
@@ -294,6 +300,7 @@ export interface FileRoutesByFullPath {
   '/community': typeof CommunityRoute
   '/disclaimer': typeof DisclaimerRoute
   '/ecosystem': typeof EcosystemRoute
+  '/feed': typeof FeedRoute
   '/genesis': typeof GenesisRoute
   '/mcp': typeof McpRoute
   '/research': typeof ResearchRoute
@@ -340,6 +347,7 @@ export interface FileRoutesByTo {
   '/community': typeof CommunityRoute
   '/disclaimer': typeof DisclaimerRoute
   '/ecosystem': typeof EcosystemRoute
+  '/feed': typeof FeedRoute
   '/genesis': typeof GenesisRoute
   '/mcp': typeof McpRoute
   '/research': typeof ResearchRoute
@@ -388,6 +396,7 @@ export interface FileRoutesById {
   '/community': typeof CommunityRoute
   '/disclaimer': typeof DisclaimerRoute
   '/ecosystem': typeof EcosystemRoute
+  '/feed': typeof FeedRoute
   '/genesis': typeof GenesisRoute
   '/mcp': typeof McpRoute
   '/research': typeof ResearchRoute
@@ -437,6 +446,7 @@ export interface FileRouteTypes {
     | '/community'
     | '/disclaimer'
     | '/ecosystem'
+    | '/feed'
     | '/genesis'
     | '/mcp'
     | '/research'
@@ -483,6 +493,7 @@ export interface FileRouteTypes {
     | '/community'
     | '/disclaimer'
     | '/ecosystem'
+    | '/feed'
     | '/genesis'
     | '/mcp'
     | '/research'
@@ -530,6 +541,7 @@ export interface FileRouteTypes {
     | '/community'
     | '/disclaimer'
     | '/ecosystem'
+    | '/feed'
     | '/genesis'
     | '/mcp'
     | '/research'
@@ -578,6 +590,7 @@ export interface RootRouteChildren {
   CommunityRoute: typeof CommunityRoute
   DisclaimerRoute: typeof DisclaimerRoute
   EcosystemRoute: typeof EcosystemRoute
+  FeedRoute: typeof FeedRoute
   GenesisRoute: typeof GenesisRoute
   McpRoute: typeof McpRoute
   ResearchRoute: typeof ResearchRoute
@@ -668,6 +681,13 @@ declare module '@tanstack/react-router' {
       path: '/ecosystem'
       fullPath: '/ecosystem'
       preLoaderRoute: typeof EcosystemRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/feed': {
+      id: '/feed'
+      path: '/feed'
+      fullPath: '/feed'
+      preLoaderRoute: typeof FeedRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/genesis': {
@@ -965,6 +985,7 @@ const rootRouteChildren: RootRouteChildren = {
   CommunityRoute: CommunityRoute,
   DisclaimerRoute: DisclaimerRoute,
   EcosystemRoute: EcosystemRoute,
+  FeedRoute: FeedRoute,
   GenesisRoute: GenesisRoute,
   McpRoute: McpRoute,
   ResearchRoute: ResearchRoute,
