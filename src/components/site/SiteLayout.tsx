@@ -56,7 +56,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
           </nav>
           <div className="site-actions">
             <a href="/app/feed" className="site-pill">
-              Canton Signal Feed <i className="site-dot" />
+              Signals <i className="site-dot" />
             </a>
             <LangMenu />
             <span className="site-theme-slot"><ThemeToggle /></span>
@@ -70,7 +70,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
                 "app" in l ? <a key={l.to} href={l.to} {...("ext" in l ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{l.label}</a> : <Link key={l.to} to={l.to} activeProps={{ className: "active" }}>{l.label}</Link>,
               )}
               <div className="site-drawer-pills">
-                <a href="/app/feed" className="site-pill">Canton Signal Feed <i className="site-dot" /></a>
+                <a href="/app/feed" className="site-pill">Signals <i className="site-dot" /></a>
               </div>
               <div className="site-drawer-theme">Theme <ThemeToggle /></div>
             </nav>
