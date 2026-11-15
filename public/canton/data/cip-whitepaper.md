@@ -302,6 +302,156 @@ V_{0}&=S_{\mathrm{CIPX}}\times P_{0}=\$1{,}000{,}000
 
 Two cautions apply with full force here. First, **no CIPX token has been issued**: there is no mint, no custody, no verified reserve and no circulating supply — the figures above are design parameters and modelled values, not observed market facts. Second, the starting price is a *reference* price: it fixes the arithmetic starting point of the model, and says nothing about what a freely trading token would be worth. The fixed 100,000,000 CIPX supply matches the float assumed by the NAV calculator in Section 4.1, so the modelled NAV per CIPX and the CIPX reference value share one consistent supply figure.
 
+### 4.5 Whole-basket short-position research model
+
+**Status: hypothetical simulation, not live short trading.** This section explains the economics of shorting the current CIP basket through modelled constituent liabilities. It does not establish that any constituent can actually be borrowed, that a venue offers this basket, or that a short CIPX instrument exists. No orders are submitted, loans arranged or reserves verified. The long reference index remains unchanged; a short account is a separate research overlay, not a change to CIPX's fixed design supply.
+
+### 4.5.1 Exposure and economic purpose
+
+A whole-basket short seeks to gain when the weighted ecosystem falls and loses when it rises. In a physical implementation, a trader would borrow each constituent, sell it, and later purchase units to return to the lender. The sale creates **cash and an equal obligation**, not an immediate profit. A research simulator records those two sides without pretending that lending or execution took place.
+
+Let **A₀** be initial short notional in USD, **E₀** the trader's separately supplied model collateral, and **M** the number of eligible ecosystem constituents. Short quantities **sᵢ** are positive units owed; the corresponding signed portfolio holdings are negative. At opening, the native asset carries 50% of short notional, and every ecosystem constituent carries 50% / M. These percentages describe liabilities, not positive investments of account equity.
+
+:::equation Allocate the opening whole-basket short
+\begin{aligned}
+w_{\mathrm{CC}}&=0.50,\qquad w_i=\frac{0.50}{M},\qquad \sum_i w_i=1\\
+s_{i,0}&=\frac{A_0 w_i}{P_{i,0}},\qquad h_{i,0}=-s_{i,0}\\
+L_0&=\sum_i s_{i,0}P_{i,0}=A_0
+\end{aligned}
+:::
+
+**Pᵢ,₀** must be a positive observed opening price. With twelve ecosystem assets, each initially represents 1/24 of short notional, alongside the 1/2 Canton Coin allocation. A quoted spot price or the long basket's liquidity eligibility is not evidence of borrow availability. If even one required loan cannot be sourced, a physically replicated whole-basket short cannot be opened as specified; silently dropping that asset creates a different strategy.
+
+The short may be studied as a downside view or as a hedge against an existing long exposure. A hedge is imperfect whenever membership, weights, timing, price sources or execution instruments differ. Shorting an unrelated perpetual contract instead introduces funding and basis risk and is not equivalent to physically borrowing the constituent.
+
+### 4.5.2 Balance sheet, collateral and profit
+
+Let **Cₜ** be account cash and **Lₜ** the marked cost of purchasing all units owed. Account equity is cash minus liabilities. Sale proceeds are normally restricted collateral in a real lending arrangement; their presence in the cash ledger does not mean they are withdrawable or can be counted twice as investor capital.
+
+:::equation Opening cash and marked account equity
+\begin{aligned}
+C_0&=E_0+A_0-K_{\mathrm{open}}\\
+L_t&=\sum_i s_{i,t}P_{i,t}\\
+E_t&=C_t-L_t\\
+E_{0,\mathrm{after\ opening}}&=E_0-K_{\mathrm{open}}
+\end{aligned}
+:::
+
+**Kopen** is the assumed opening execution cost. Opening at the valuation prices exchanges an asset liability for sale proceeds; absent costs, it leaves the originally contributed equity unchanged. Leverage should be stated as short notional divided by equity, with the denominator and whether it is pre- or post-cost identified. Margin rules can additionally restrict usable cash, and are not inferred from this accounting identity.
+
+For fixed opening quantities and zero cash yield, marked net profit before closing is the weighted price gain from selling high and covering lower, less opening/intermediate trading costs and accrued carrying charges. Terminal profit must also deduct the actual or assumed closing cost.
+
+:::equation Fixed-quantity short profit and equity return
+\begin{aligned}
+\Pi_{t,\mathrm{net}}&=\sum_i s_{i,0}(P_{i,0}-P_{i,t})-K_{\mathrm{to\ date}}-B_{\mathrm{to\ date}}-D_{\mathrm{to\ date}}\\
+\Pi_{t,\mathrm{closed}}&=\Pi_{t,\mathrm{net}}-K_{\mathrm{close}}\\
+R_{E,t}&=\frac{E_t-E_0}{E_0},\qquad E_0>0
+\end{aligned}
+:::
+
+**B** is borrow cost and **D** is any separately modelled lender compensation, such as distributions owed. An open position's marked equity is not its liquidation proceeds. Report return on initial collateral separately from profit divided by opening notional; they coincide only in special cases. A leveraged gain on equity is not the basket's index return.
+
+### 4.5.3 Self-financing rebalancing of a short account
+
+Between resets, the existing units owed must first be marked to new prices. Borrow charges accrue over the elapsed period. Only then may quantities be changed. No trade can manufacture equity by counting the new short sale proceeds as a gain.
+
+Let **Δsᵢ,d** be the change in units owed at reset d: positive means an additional short sale, negative means a purchase to cover. At common valuation/execution prices, with costs charged once to cash, the cash and equity update is:
+
+:::equation Short-account self-financing identity
+\begin{aligned}
+\Delta s_{i,d}&=s_{i,d}^{+}-s_{i,d}^{-}\\
+C_d^{+}&=C_d^{-}+\sum_i\Delta s_{i,d}P_{i,d}-K_d\\
+L_d^{+}&=\sum_i s_{i,d}^{+}P_{i,d}\\
+E_d^{+}&=C_d^{+}-L_d^{+}=E_d^{-}-K_d
+\end{aligned}
+:::
+
+Superscripts **−** and **+** mean immediately before and after the trade, not negative and positive quantities. Increasing the short raises both cash and liability by the same dollar amount. Covering reduces both. Costs reduce equity without external funding, exactly as in the long self-financing model. Actual execution at prices different from the marks produces an additional execution loss or gain; a slippage haircut must not be charged again if already included in fill prices.
+
+There are three different exposure policies. They must not be described interchangeably:
+
+| Research policy | Quantity or notional rule | Economic consequence |
+| --- | --- | --- |
+| Fixed opening quantities | Keep sᵢ equal to opening units | Liability weights drift; it no longer follows the daily-reset long basket exactly. |
+| Reset to fixed dollar notional | Allocate a specified A at each reset | Restores liability weights, but leverage changes as equity gains or losses accumulate. |
+| Reset to target equity leverage | Allocate A equal to leverage times post-trade equity | Resizes the entire position after gains, losses and costs; returns are path-dependent. |
+
+For a specified reset notional **A_d**, the target units owed are **A_d wᵢ,d / Pᵢ,d**. The long basket's valuation **V_d** cannot be substituted for the short account's equity: they are different balance sheets. If the chosen policy sets notional from post-cost equity, the quantities and costs must be solved jointly.
+
+:::equation Cost-consistent target-equity leverage reset
+\begin{aligned}
+s_{i,d}^{+}&=\frac{\lambda E_d^{+}w_{i,d}}{P_{i,d}}\\
+K_d&=\sum_i k_{i,d}\left|\lambda E_d^{+}w_{i,d}-s_{i,d}^{-}P_{i,d}\right|\\
+E_d^{+}&=E_d^{-}-K_d
+\end{aligned}
+:::
+
+**λ** is the target gross short leverage and **kᵢ,d** the assumed proportional execution cost. This is an implicit equity equation, not permission to spend an unknown balance. A numerical implementation must find a positive feasible solution, check the equity reconciliation and reject infeasible resets. Fixed-notional and fixed-quantity policies do not require this particular solve. These equations describe the policy alternatives; the selected simulator's controls and ledger determine which policy is actually run.
+
+### 4.5.4 Trading and carrying economics
+
+Execution costs apply to **absolute traded notional**, including both sells and buys. The borrow bill applies to outstanding liabilities over elapsed calendar time, including intervals spanning gaps; it is not charged only on days with a rebalance. A simple illustrative convention is annual simple accrual using ACT/365 and the liability value at the previous priced observation. Other conventions produce different results and must be disclosed.
+
+:::equation Illustrative transaction and borrow charges
+\begin{aligned}
+T_d&=\sum_i |\Delta s_{i,d}|P_{i,d}\\
+K_d&=\sum_i |\Delta s_{i,d}|P_{i,d}\frac{f_{i,d}+u_{i,d}}{10{,}000}\\
+B_d&=\sum_i s_{i,d-1}^{+}P_{i,d-1}b_{i,d}\frac{\Delta t_d}{365}
+\end{aligned}
+:::
+
+**f** and **u** are assumed fee and slippage basis points, **b** an annual borrow rate expressed as a decimal, and **Δt** elapsed days. The formula's turnover is the full sum of absolute buys and sells, not half that sum. A single portfolio-wide rate is a simplifying sensitivity assumption, not a sourced offer to lend every token at that rate. No borrow-rate history, interest rebate, yield on restricted cash, taxes, funding or distribution compensation should be implied unless explicitly included.
+
+Thin constituents can set the short basket's capacity even more severely than the long basket's capacity: spot volume does not measure loan inventory, collateral haircuts, recall terms or executable cover depth. Borrow costs can rise abruptly during stress, and a loan recall can force a purchase when liquidity is worst. Counterparty default, custody, collateral depegging, cross-venue transfers and settlement timing remain outside a simple price-and-cost simulation.
+
+### 4.5.5 Risk, margin and daily inverse dynamics
+
+For fixed borrowed quantities and non-negative constituent prices, gross trading profit cannot exceed the opening sale notional: prices cannot fall below zero. Losses, in contrast, have no finite mathematical upper bound as liability prices rise. Finite collateral therefore does not cap loss; it only limits how long a lender might allow the position to remain open. A simulated equity balance can become negative after a price gap.
+
+:::equation A margin ratio is not a guarantee against loss
+\begin{aligned}
+m_t&=\frac{E_t}{L_t},\qquad L_t>0\\
+\text{illustrative breach}&:\quad E_t<\mu L_t
+\end{aligned}
+:::
+
+**μ** is a user-assumed maintenance ratio, not a verified exchange requirement. Some venues define margin against a different denominator. Daily marks cannot identify the intraday time of a breach or a realistic liquidation fill. Without observed lending terms and intraday prices, an equity chart is a collateral stress indicator, not proof that the position would have survived. Any assumed stop or forced close must state its execution convention and residual debt; it must not erase losses at zero equity.
+
+An idealised reset short targeting constant leverage has a different multi-day path from simply negating the long basket's cumulative return. Ignoring costs and interest, and assuming complete daily observations and feasible resets, its daily equity return is minus leverage times that interval's weighted basket return.
+
+:::equation Idealised daily inverse exposure compounds by interval
+\begin{aligned}
+r_{B,d}&=\sum_i w_{i,d-1}\left(\frac{P_{i,d}}{P_{i,d-1}}-1\right)\\
+\frac{E_D}{E_0}&=\prod_{d=1}^{D}(1-\lambda r_{B,d})\\
+\prod_d(1-\lambda r_{B,d})-1&\ne-\lambda\left[\prod_d(1+r_{B,d})-1\right]\quad\text{in general}
+\end{aligned}
+:::
+
+This product applies only while the account remains viable and each factor is positive. It does not describe fixed borrowed units, and a missing-day interval cannot silently be treated as a sequence of observed daily resets. With +10% followed by −9.0909%, the long basket approximately returns to its starting value. An idealised 1× daily reset short instead compounds 0.90 × 1.090909, losing about 1.8182% before costs. Volatility, leverage and reset timing explain the difference; there is no guaranteed inverse token payoff.
+
+### 4.5.6 Worked economics and required reporting
+
+Consider an **illustrative**, fixed-quantity short with $100,000 initial notional, $100,000 initial collateral, and a common 10% price decline across every constituent over 30 days. Assume 10 basis points fee plus 10 basis points slippage on both opening and closing, and a simple 10% annual borrow rate charged on opening notional for this example only. This opening-notional borrow convention is not a claim about the simulator's interval-mark convention or a real lending market.
+
+| Illustrative item | Calculation | USD |
+| --- | --- | --- |
+| Opening CC short | 50% × $100,000 | $50,000 |
+| Each of twelve ecosystem shorts | $50,000 / 12 | $4,166.67 approximately |
+| Gross trading gain | $100,000 − $90,000 cover liability | $10,000 |
+| Opening execution cost | 0.20% × $100,000 | $200 |
+| Closing execution cost | 0.20% × $90,000 | $180 |
+| Assumed borrow charge | $100,000 × 10% × 30 / 365 | $821.92 approximately |
+| Net closed profit | $10,000 − $200 − $180 − $821.92 | $8,798.08 approximately |
+| Final closed account equity | $100,000 + net profit | $108,798.08 approximately |
+
+The 8.7981% return is on initial collateral, not an observed CIP return. Equal dollar allocations should retain full precision internally; the displayed per-asset rounding is not an extra allocation. A 10% common rise reverses the gross gain into a $10,000 loss, and borrowing and execution charges still apply.
+
+Research output should show gross versus net account equity, dollar profit, return on initial collateral, outstanding short notional and liability weights, cumulative trading and borrow costs, and drawdown from the equity high-water mark. The ledger should reconcile previous cash, trades, costs, new cash, marked liabilities and resulting equity for every observation. It should distinguish an open terminal mark from an assumed full close. If equity becomes non-positive, log returns, annualised volatility and some percentage performance measures cease to be meaningful and must be flagged rather than manufactured.
+
+**Historical simulations and data limitations.** Running today's eligible basket over earlier observations is a hypothetical retrospective current-basket simulation, not historical CIP performance or evidence that those loans were available then. It has survivorship and selection bias because membership is chosen with current information. Dates, exact price coverage, current membership snapshot, missing observations, skipped resets, elapsed borrow-accrual days, terminal-close treatment and all cost inputs must accompany charts and tables. Never interpolate a missing held-asset price, set it to zero, or continue with the remaining names while still calling the result the whole basket. An unpriced interval cannot establish daily collateral sufficiency; separate subsequent observed marks from unobserved paths.
+
+**CIPX remains separate.** Its design supply is fixed at 100,000,000 tokens. The $0.01 starting reference price is a hypothetical design assumption, not a market price or guaranteed redemption value. The implied $1,000,000 is a hypothetical modelled value, not funds raised, market capitalization or verified reserves. None of those figures supplies collateral to a simulated short account or creates a live borrowing/redemption mechanism.
+
 ## Data, feeds and programmatic access
 
 ### 5 Architecture
@@ -494,7 +644,7 @@ At the time of audit the index held a single print (1,000.00 at inception), so s
 
 ### Not assessed
 
-Reserve verification, custody and redemption are out of scope because none exists: the token is unissued by design. Fees, slippage, taxes, staking yield and custody costs are excluded from the index by construction and are not modelled here either.
+Reserve verification, custody and redemption are out of scope because none exists: the token is unissued by design. Fees, slippage, taxes, staking yield and custody costs are excluded from the reference index by construction. Section 4.5 separately describes assumed trading and borrow charges in a hypothetical short account; it does not validate live execution or lending.
 
 ## 9 Limitations, caveats and open questions
 
@@ -518,7 +668,7 @@ To be clear, the CIP basket is not a hedged product and not a diversified one. H
 
 **Status.** Reference basket. No CIP token has been issued; no custody, verified reserve, circulating supply, mint or redemption is connected to this index. Index points are not a token market price, and the modelled NAV in Section 4 rests on an assumed basket capital.
 
-**Data.** Public CoinGecko USD quotes, observed 13 November 2026. Constituent figures and rules retrieved from the live Canton Index Protocol endpoint and reconciled against the published rules block. Weights re-derived at a 50% Canton Coin anchor. No backfill, no simulated history, no invented sentiment scores.
+**Data.** Public CoinGecko USD quotes, observed 13 November 2026. Constituent figures and rules retrieved from the live Canton Index Protocol endpoint and reconciled against the published rules block. Weights re-derived at a 50% Canton Coin anchor. The reference index has no backfill or simulated history. Section 4.5 contains explicitly hypothetical short-account equations and worked assumptions, not observed CIP performance or invented prices.
 
 **Disclaimer.** Independent open-source project. Not affiliated with, endorsed by, or sponsored by the Canton Network, Digital Asset, or any constituent issuer. Research and measurement only. Not investment advice, not an offer, and not a recommendation to buy or sell any asset.
 
