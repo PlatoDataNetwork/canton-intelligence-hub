@@ -322,6 +322,7 @@ html[data-theme=light] .site-hero::after { background: radial-gradient(ellipse a
 .fd-count { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 18px; color: var(--s-ink2); font-size: 13px; }
 .fd-clear { background: none; border: 1px solid var(--s-line); color: var(--s-ink2); border-radius: 999px; padding: 4px 12px; font: inherit; font-size: 12px; cursor: pointer; }
 .fd-grid { margin-top: 18px; }
+.fd-kinds .site-pill { text-transform: none; }
 .fd-list { display: flex; flex-direction: column; gap: 10px; margin-top: 18px; }
 .fd-list .site-card { padding: 16px 20px; }
 .fd-list .site-card:hover { transform: none; }

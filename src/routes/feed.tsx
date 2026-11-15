@@ -9,7 +9,7 @@ export const Route = createFileRoute("/feed")({
 
 type Item = { id: string; url: string; title: string; description: string | null; host: string | null; source_type: string; published_at: string | null; fetched_at: string | null };
 
-const KIND: Record<string, string> = { github: "GitHub", muse: "INFINITI BRIEFING", search: "News", site: "Website" };
+const KIND: Record<string, string> = { github: "GitHub", muse: "Infiniti Briefing", search: "News", site: "Website", web: "Web" };
 import { feedSlug as slugOf } from "@/lib/feed-slug";
 const fmt = (d: string | null) => (d ? new Date(d).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" }) : "Date unavailable");
 
@@ -79,7 +79,7 @@ function Feed() {
           </div>
         </div>
         {kinds.length > 1 && (
-          <div style={{ display: "flex", gap: 8, flexWrap: "wrap", margin: "16px 0 0" }}>
+          <div className="fd-kinds" style={{ display: "flex", gap: 8, flexWrap: "wrap", margin: "16px 0 0" }}>
             {["", ...kinds].map((k) => (
               <button key={k || "all"} type="button" className={`site-pill${kind === k ? " active" : ""}`} style={kind === k ? { borderColor: "var(--s-accent)" } : undefined} onClick={() => { setKind(k); setPage(1); }}>
                 {k ? KIND[k] || k : "All"}
