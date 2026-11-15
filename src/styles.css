@@ -211,7 +211,7 @@ html[data-theme=light] *::-webkit-scrollbar-thumb { background: #d2d2ca; border-
 .site-btn:hover { transform: translateY(-2px); }
 .site-btn.primary { background: var(--s-lime); color: #0b0b0c; box-shadow: 0 10px 40px -10px var(--s-lime); }
 .site-btn.ghost { border: 1px solid color-mix(in oklab, var(--s-ink) 30%, transparent); background: color-mix(in oklab, var(--s-bg) 40%, transparent); }
-.site-btn.yellow { --s-yellow: #ffd400; background: var(--s-yellow); color: #0b0b0c; border: 1px solid var(--s-yellow); box-shadow: 0 10px 40px -12px var(--s-yellow); }
+.site-btn.yellow { --s-yellow: #e6ff6a; background: var(--s-yellow); color: #0b0b0c; border: 1px solid var(--s-yellow); box-shadow: 0 10px 40px -12px var(--s-yellow); }
 .site-sec { max-width: 1240px; margin: 0 auto; padding: 100px 24px; }
 .site-eyebrow { font: 600 11px "JetBrains Mono", monospace; letter-spacing: .18em; text-transform: uppercase; color: var(--s-accent); }
 .site-h2 { font-size: clamp(30px, 4vw, 52px); letter-spacing: -.035em; line-height: 1.08; margin: 14px 0 0; font-weight: 700; max-width: 820px; }
