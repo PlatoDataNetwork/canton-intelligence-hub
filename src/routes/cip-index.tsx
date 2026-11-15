@@ -31,13 +31,13 @@ function CipIndex() {
         <div className="site-grid">
           <div className="site-card">
             <span className="site-kind">Fixed supply</span>
-            <h3>10,000,000 CIPX</h3>
-            <p>The total supply is fixed at ten million tokens. No further issuance is part of the design.</p>
+            <h3>100,000,000 CIPX</h3>
+            <p>The total supply is fixed at one hundred million tokens. No further issuance is part of the design.</p>
           </div>
           <div className="site-card">
             <span className="site-kind">Starting reference price</span>
             <h3>$0.01 per CIPX</h3>
-            <p>The model starts CIPX at one cent, implying an initial modelled value of $100,000 across the full fixed supply.</p>
+            <p>The model starts CIPX at one cent, implying an initial modelled value of $1,000,000 across the full fixed supply.</p>
           </div>
           <div className="site-card">
             <span className="site-kind">Status</span>

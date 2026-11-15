@@ -287,20 +287,20 @@ LINK alone is 51% of the included basket's aggregate market capitalisation but r
 
 The protocol's native token is **CIPX**. Its design parameters are deliberately simple:
 
-- **Fixed supply: 10,000,000 CIPX.** No further issuance is part of the design; the supply cap is a constant, not a policy that can be revisited.
-- **Starting reference price: $0.01 per CIPX.** At the fixed supply this implies an initial modelled token value of **$100,000** across the full 10,000,000 tokens.
+- **Fixed supply: 100,000,000 CIPX.** No further issuance is part of the design; the supply cap is a constant, not a policy that can be revisited.
+- **Starting reference price: $0.01 per CIPX.** At the fixed supply this implies an initial modelled token value of **$1,000,000** across the full 100,000,000 tokens.
 
 :::equation CIPX starting value from fixed supply and starting price
 \begin{aligned}
-S_{\mathrm{CIPX}}&=10{,}000{,}000\\
+S_{\mathrm{CIPX}}&=100{,}000{,}000\\
 P_{0}&=\$0.01\\
-V_{0}&=S_{\mathrm{CIPX}}\times P_{0}=\$100{,}000
+V_{0}&=S_{\mathrm{CIPX}}\times P_{0}=\$1{,}000{,}000
 \end{aligned}
 :::
 
-**S** is the fixed total supply, **P₀** the starting reference price and **V₀** the resulting initial modelled value of the full supply. Because the supply never changes, any later modelled value per token is simply the modelled basket net value divided by the same 10,000,000.
+**S** is the fixed total supply, **P₀** the starting reference price and **V₀** the resulting initial modelled value of the full supply. Because the supply never changes, any later modelled value per token is simply the modelled basket net value divided by the same 100,000,000.
 
-Two cautions apply with full force here. First, **no CIPX token has been issued**: there is no mint, no custody, no verified reserve and no circulating supply — the figures above are design parameters and modelled values, not observed market facts. Second, the starting price is a *reference* price: it fixes the arithmetic starting point of the model, and says nothing about what a freely trading token would be worth. The 100,000,000-token float used in Section 4.1 is a separate, earlier modelling assumption for the NAV calculator; where the two differ, CIPX's fixed 10,000,000 supply is the protocol's native-token design and the NAV calculator's float is an interface assumption that rescales per-token figures without changing total modelled value.
+Two cautions apply with full force here. First, **no CIPX token has been issued**: there is no mint, no custody, no verified reserve and no circulating supply — the figures above are design parameters and modelled values, not observed market facts. Second, the starting price is a *reference* price: it fixes the arithmetic starting point of the model, and says nothing about what a freely trading token would be worth. The fixed 100,000,000 CIPX supply matches the float assumed by the NAV calculator in Section 4.1, so the modelled NAV per CIPX and the CIPX reference value share one consistent supply figure.
 
 ## Data, feeds and programmatic access
 
