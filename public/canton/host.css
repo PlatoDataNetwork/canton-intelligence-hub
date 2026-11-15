@@ -129,14 +129,18 @@
 .ci-host .company-content{animation:companyIn .2s ease}
 @keyframes companyIn{from{opacity:.5;transform:translateY(3px)}to{opacity:1;transform:none}}
 .ci-host .intel-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:18px}
-.ci-host .briefing-card p{color:var(--ink2);font-size:14px;line-height:1.7}
+.ci-host .briefing-card{display:flex;flex-direction:column;gap:10px}
+.ci-host .briefing-card .section-label{margin-bottom:0}
+.ci-host .briefing-card h2{margin:0 0 4px;font-size:18px;letter-spacing:-.01em}
+.ci-host .briefing-card p{margin:0;color:var(--ink2);font-size:14px;line-height:1.7}
+.ci-host .briefing-card .brief-lead{color:var(--ink);font-size:15px;line-height:1.65}
 .ci-host .section-label{font:500 10px var(--mono);letter-spacing:.11em;text-transform:uppercase;color:var(--blue2);margin-bottom:6px}
 .ci-host .section-heading,.ci-host .chart-heading,.ci-host .market-head,.ci-host .web-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
 .ci-host .section-heading{margin-bottom:12px}
 .ci-host .section-heading h2,.ci-host .chart-heading h3{margin-bottom:0}
-.ci-host .research-caveat{display:grid;grid-template-columns:90px 1fr;gap:14px;border-top:1px solid var(--line);margin-top:18px;padding-top:16px;font-size:12px}
-.ci-host .research-caveat b{color:var(--ink)}
-.ci-host .research-caveat span{color:var(--ink3)}
+.ci-host .research-caveat{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;border-top:1px solid var(--line);margin-top:6px;padding-top:14px;font-size:12px;line-height:1.6}
+.ci-host .research-caveat b{color:var(--ink);flex:none}
+.ci-host .research-caveat span{color:var(--ink2)}
 .ci-host .research-matrix{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);border-radius:10px;overflow:hidden}
 .ci-host .research-matrix>div{padding:15px 16px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);min-width:0}
 .ci-host .research-matrix>div:nth-child(3n){border-right:0}
@@ -216,7 +220,7 @@
 .ci-host .asset-results small{color:var(--ink3);font-size:11px;margin-top:2px}
 .ci-host .asset-results button>span:last-child{color:var(--blue2);font-size:11px}
 @media (max-width:1100px){.ci-host .company-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.ci-host .company-kpis>div:nth-child(3){border-right:0}.ci-host .company-kpis>div:nth-child(-n+3){border-bottom:1px solid var(--line)}.ci-host .company-kpis>div:nth-child(4){border-right:1px solid var(--line)}.ci-host .intel-grid,.ci-host .web-layout{grid-template-columns:1fr}.ci-host .research-matrix{grid-template-columns:repeat(2,minmax(0,1fr))}.ci-host .research-matrix>div:nth-child(3n){border-right:1px solid var(--line)}.ci-host .research-matrix>div:nth-child(2n){border-right:0}.ci-host .research-matrix>div:nth-last-child(-n+2){border-bottom:1px solid var(--line)}.ci-host .research-matrix>div:nth-last-child(-n+1){border-bottom:0}.ci-host .engineering-kpis,.ci-host .market-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (max-width:900px){.ci-host main{padding:20px 16px 60px}.ci-host .g2,.ci-host .g3{grid-template-columns:1fr}.ci-host .kv{grid-template-columns:120px minmax(0,1fr)}.ci-host input[type=search]{min-width:0;width:100%}.ci-host .company-head{display:block}.ci-host .company-actions{justify-content:flex-start;margin-top:16px}.ci-host .company-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.ci-host .company-kpis>div{border-bottom:1px solid var(--line)!important}.ci-host .company-kpis>div:nth-child(2n){border-right:0}.ci-host .company-kpis>div:last-child{border-bottom:0!important}.ci-host .research-matrix{grid-template-columns:1fr}.ci-host .research-matrix>div{border-right:0!important;border-bottom:1px solid var(--line)!important}.ci-host .research-matrix>div:last-child{border-bottom:0!important}.ci-host .engineering-kpis,.ci-host .market-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.ci-host .site-meta{grid-template-columns:1fr}.ci-host .company-identity h1{font-size:25px}.ci-host .company-identity{gap:12px}.ci-host .company-identity .logo.lg{width:44px;height:44px}.ci-host .research-caveat{grid-template-columns:1fr}.ci-host .market-head{display:block}.ci-host .market-price{text-align:left;margin-top:12px}.ci-host .web-layout .site-shot img{height:300px}.ci-host .asset-search{display:grid}}
+@media (max-width:900px){.ci-host main{padding:20px 16px 60px}.ci-host .g2,.ci-host .g3{grid-template-columns:1fr}.ci-host .kv{grid-template-columns:120px minmax(0,1fr)}.ci-host input[type=search]{min-width:0;width:100%}.ci-host .company-head{display:block}.ci-host .company-actions{justify-content:flex-start;margin-top:16px}.ci-host .company-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.ci-host .company-kpis>div{border-bottom:1px solid var(--line)!important}.ci-host .company-kpis>div:nth-child(2n){border-right:0}.ci-host .company-kpis>div:last-child{border-bottom:0!important}.ci-host .research-matrix{grid-template-columns:1fr}.ci-host .research-matrix>div{border-right:0!important;border-bottom:1px solid var(--line)!important}.ci-host .research-matrix>div:last-child{border-bottom:0!important}.ci-host .engineering-kpis,.ci-host .market-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.ci-host .site-meta{grid-template-columns:1fr}.ci-host .company-identity h1{font-size:25px}.ci-host .company-identity{gap:12px}.ci-host .company-identity .logo.lg{width:44px;height:44px}.ci-host .market-head{display:block}.ci-host .market-price{text-align:left;margin-top:12px}.ci-host .web-layout .site-shot img{height:300px}.ci-host .asset-search{display:grid}}
 @media print{.ci-host .company-tabs,.ci-host .company-actions,.ci-host .web-actions{display:none!important}.ci-host main{max-width:none;padding:0}.ci-host .card{break-inside:avoid}.ci-host .company-kpis{grid-template-columns:repeat(5,1fr)}}
 html[data-theme=light] .ci-host{--bg:#f6f6f2;--panel:#ffffff;--panel2:#efefea;--line:#e2e2dc;--line2:#d2d2ca;--ink:#141416;--ink2:#4a4a52;--ink3:#7a7a82;--blue:#8fa300;--blue2:#6d7a00;--blue-dim:#b9c85a;--blue-bg:rgba(230,255,106,.30)}
 .ci-host{--lime:#e6ff6a}

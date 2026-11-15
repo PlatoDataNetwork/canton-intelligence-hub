@@ -110,7 +110,7 @@
   function drawBrief() {
     const { p, h } = C;
     return `<div class="intel-grid brief-grid">
-      <section class="card briefing-card"><div class="section-label">Research briefing</div><h2>What the public record says</h2>${researchNarrative().map(t => `<p>${h.esc(t)}</p>`).join('')}<div class="research-caveat"><b>Analyst lens</b><span>Separate three questions: what the organisation claims, what public engineering shows, and what an independently traded market prices. This dashboard does not merge them into a single score.</span></div></section>
+      <section class="card briefing-card"><div class="section-label">Research briefing</div><h2>${h.esc(p.name)}</h2>${(() => { const parts = researchNarrative(); return `<p class="brief-lead">${h.esc(parts[0])}</p>${parts.slice(1).map(t => `<p>${h.esc(t)}</p>`).join('')}`; })()}<div class="research-caveat"><b>Analyst lens</b><span>Separate three questions: what the organisation claims, what public engineering shows, and what an independently traded market prices. This dashboard does not merge them into a single score.</span></div></section>
       <section class="card web-mini" id="webMount">${loading('Website intelligence queued', 'Preparing public metadata and a fresh visual capture…')}</section>
     </div>
     <section class="card"><div class="section-heading"><div><div class="section-label">Multi-angle view</div><h2>Research matrix</h2></div><span class="src">Live and snapshot evidence, clearly separated</span></div>${researchMatrix()}</section>
