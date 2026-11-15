@@ -10,8 +10,8 @@ export const Route = createFileRoute("/")({
     meta: [
       { title: "Canton Open Intelligence — Open research for the Canton Network" },
       { name: "description", content: "Free, open intelligence on every project building on the Canton Network: registry, GitHub activity, signals and research." },
-      { property: "og:title", content: "Infiniti Signals — Vertical Intelligence for Canton Network" },
-      { property: "og:description", content: "Vertical Intelligence. Vertical AI. Canton Network." },
+      { property: "og:title", content: "Canton Open Intelligence — Open research for the Canton Network" },
+      { property: "og:description", content: "A free registry of every project building on the Canton Network, with GitHub activity, live ecosystem signals and in-depth research." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { property: "og:image", content: "https://canton.w3ai.io/og-image.png?v=3" },

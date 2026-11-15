@@ -20,6 +20,7 @@ import { Route as DisclaimerRouteImport } from './routes/disclaimer'
 import { Route as EcosystemRouteImport } from './routes/ecosystem'
 import { Route as McpRouteImport } from './routes/mcp'
 import { Route as ResearchRouteImport } from './routes/research'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as Char91DotwellKnownChar93OauthProtectedResourceRouteImport } from './routes/[.well-known]/oauth-protected-resource'
 import { Route as ApiAgentRouteImport } from './routes/api/agent'
 import { Route as AppIndexRouteImport } from './routes/app.index'
@@ -105,6 +106,11 @@ const McpRoute = McpRouteImport.update({
 const ResearchRoute = ResearchRouteImport.update({
   id: '/research',
   path: '/research',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
 const Char91DotwellKnownChar93OauthProtectedResourceRoute =
@@ -277,6 +283,7 @@ export interface FileRoutesByFullPath {
   '/ecosystem': typeof EcosystemRoute
   '/mcp': typeof McpRoute
   '/research': typeof ResearchRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/api/agent': typeof ApiAgentRoute
   '/app/$': typeof AppSplatRoute
@@ -320,6 +327,7 @@ export interface FileRoutesByTo {
   '/ecosystem': typeof EcosystemRoute
   '/mcp': typeof McpRoute
   '/research': typeof ResearchRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/api/agent': typeof ApiAgentRoute
   '/app/$': typeof AppSplatRoute
@@ -365,6 +373,7 @@ export interface FileRoutesById {
   '/ecosystem': typeof EcosystemRoute
   '/mcp': typeof McpRoute
   '/research': typeof ResearchRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/api/agent': typeof ApiAgentRoute
   '/app/$': typeof AppSplatRoute
@@ -411,6 +420,7 @@ export interface FileRouteTypes {
     | '/ecosystem'
     | '/mcp'
     | '/research'
+    | '/sitemap.xml'
     | '/.well-known/oauth-protected-resource'
     | '/api/agent'
     | '/app/$'
@@ -454,6 +464,7 @@ export interface FileRouteTypes {
     | '/ecosystem'
     | '/mcp'
     | '/research'
+    | '/sitemap.xml'
     | '/.well-known/oauth-protected-resource'
     | '/api/agent'
     | '/app/$'
@@ -498,6 +509,7 @@ export interface FileRouteTypes {
     | '/ecosystem'
     | '/mcp'
     | '/research'
+    | '/sitemap.xml'
     | '/.well-known/oauth-protected-resource'
     | '/api/agent'
     | '/app/$'
@@ -543,6 +555,7 @@ export interface RootRouteChildren {
   EcosystemRoute: typeof EcosystemRoute
   McpRoute: typeof McpRoute
   ResearchRoute: typeof ResearchRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   Char91DotwellKnownChar93OauthProtectedResourceRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   ApiAgentRoute: typeof ApiAgentRoute
   ApiPublicAgentProxyRoute: typeof ApiPublicAgentProxyRoute
@@ -642,6 +655,13 @@ declare module '@tanstack/react-router' {
       path: '/research'
       fullPath: '/research'
       preLoaderRoute: typeof ResearchRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/.well-known/oauth-protected-resource': {
@@ -906,6 +926,7 @@ const rootRouteChildren: RootRouteChildren = {
   EcosystemRoute: EcosystemRoute,
   McpRoute: McpRoute,
   ResearchRoute: ResearchRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
   Char91DotwellKnownChar93OauthProtectedResourceRoute:
     Char91DotwellKnownChar93OauthProtectedResourceRoute,
   ApiAgentRoute: ApiAgentRoute,
