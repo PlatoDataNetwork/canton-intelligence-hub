@@ -25,7 +25,6 @@ function CipIndex() {
         <p className="site-p">50% Canton Coin. 50% Canton-connected projects. A transparent basket, balanced daily.</p>
         <div className="site-ctas">
           <a href="/app/index" className="site-btn primary">Open CIP Index →</a>
-          <Button asChild variant="outline" className="site-btn ghost"><a href="/app/short-simulator">Short-position simulator →</a></Button>
         </div>
       </section>
       <section className="site-sec">

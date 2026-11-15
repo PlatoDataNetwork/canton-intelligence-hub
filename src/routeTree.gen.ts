@@ -28,7 +28,6 @@ import { Route as AppBacktestRouteImport } from './routes/app.backtest'
 import { Route as AppCalendarRouteImport } from './routes/app.calendar'
 import { Route as AppRegistryRouteImport } from './routes/app.registry'
 import { Route as AppSearchRouteImport } from './routes/app.search'
-import { Route as AppShortSimulatorRouteImport } from './routes/app.short-simulator'
 import { Route as ApiPublicAgentProxyRouteImport } from './routes/api/public/agent-proxy'
 import { Route as ApiPublicAnalystChatRouteImport } from './routes/api/public/analyst-chat'
 import { Route as ApiPublicCalendarEventsRouteImport } from './routes/api/public/calendar-events'
@@ -147,11 +146,6 @@ const AppRegistryRoute = AppRegistryRouteImport.update({
 const AppSearchRoute = AppSearchRouteImport.update({
   id: '/search',
   path: '/search',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppShortSimulatorRoute = AppShortSimulatorRouteImport.update({
-  id: '/short-simulator',
-  path: '/short-simulator',
   getParentRoute: () => AppRoute,
 } as any)
 const ApiPublicAgentProxyRoute = ApiPublicAgentProxyRouteImport.update({
@@ -290,7 +284,6 @@ export interface FileRoutesByFullPath {
   '/app/calendar': typeof AppCalendarRoute
   '/app/registry': typeof AppRegistryRoute
   '/app/search': typeof AppSearchRoute
-  '/app/short-simulator': typeof AppShortSimulatorRoute
   '/app/': typeof AppIndexRoute
   '/api/public/agent-proxy': typeof ApiPublicAgentProxyRoute
   '/api/public/analyst-chat': typeof ApiPublicAnalystChatRoute
@@ -334,7 +327,6 @@ export interface FileRoutesByTo {
   '/app/calendar': typeof AppCalendarRoute
   '/app/registry': typeof AppRegistryRoute
   '/app/search': typeof AppSearchRoute
-  '/app/short-simulator': typeof AppShortSimulatorRoute
   '/app': typeof AppIndexRoute
   '/api/public/agent-proxy': typeof ApiPublicAgentProxyRoute
   '/api/public/analyst-chat': typeof ApiPublicAnalystChatRoute
@@ -380,7 +372,6 @@ export interface FileRoutesById {
   '/app/calendar': typeof AppCalendarRoute
   '/app/registry': typeof AppRegistryRoute
   '/app/search': typeof AppSearchRoute
-  '/app/short-simulator': typeof AppShortSimulatorRoute
   '/app/': typeof AppIndexRoute
   '/api/public/agent-proxy': typeof ApiPublicAgentProxyRoute
   '/api/public/analyst-chat': typeof ApiPublicAnalystChatRoute
@@ -427,7 +418,6 @@ export interface FileRouteTypes {
     | '/app/calendar'
     | '/app/registry'
     | '/app/search'
-    | '/app/short-simulator'
     | '/app/'
     | '/api/public/agent-proxy'
     | '/api/public/analyst-chat'
@@ -471,7 +461,6 @@ export interface FileRouteTypes {
     | '/app/calendar'
     | '/app/registry'
     | '/app/search'
-    | '/app/short-simulator'
     | '/app'
     | '/api/public/agent-proxy'
     | '/api/public/analyst-chat'
@@ -516,7 +505,6 @@ export interface FileRouteTypes {
     | '/app/calendar'
     | '/app/registry'
     | '/app/search'
-    | '/app/short-simulator'
     | '/app/'
     | '/api/public/agent-proxy'
     | '/api/public/analyst-chat'
@@ -712,13 +700,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppSearchRouteImport
       parentRoute: typeof AppRoute
     }
-    '/app/short-simulator': {
-      id: '/app/short-simulator'
-      path: '/short-simulator'
-      fullPath: '/app/short-simulator'
-      preLoaderRoute: typeof AppShortSimulatorRouteImport
-      parentRoute: typeof AppRoute
-    }
     '/api/public/agent-proxy': {
       id: '/api/public/agent-proxy'
       path: '/api/public/agent-proxy'
@@ -889,7 +870,6 @@ interface AppRouteChildren {
   AppCalendarRoute: typeof AppCalendarRoute
   AppRegistryRoute: typeof AppRegistryRoute
   AppSearchRoute: typeof AppSearchRoute
-  AppShortSimulatorRoute: typeof AppShortSimulatorRoute
   AppIndexRoute: typeof AppIndexRoute
   AppFeedSlugRoute: typeof AppFeedSlugRoute
   AppFeedIndexRoute: typeof AppFeedIndexRoute
@@ -904,7 +884,6 @@ const AppRouteChildren: AppRouteChildren = {
   AppCalendarRoute: AppCalendarRoute,
   AppRegistryRoute: AppRegistryRoute,
   AppSearchRoute: AppSearchRoute,
-  AppShortSimulatorRoute: AppShortSimulatorRoute,
   AppIndexRoute: AppIndexRoute,
   AppFeedSlugRoute: AppFeedSlugRoute,
   AppFeedIndexRoute: AppFeedIndexRoute,
