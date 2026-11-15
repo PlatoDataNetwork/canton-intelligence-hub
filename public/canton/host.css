@@ -100,6 +100,21 @@
 .ci-host .tip span{color:var(--ink2)}
 .ci-host .banner{border:1px solid var(--line2);background:var(--panel2);border-radius:10px;padding:11px 14px;color:var(--ink2);font-size:13px;margin-bottom:18px}
 .ci-host .banner b{color:var(--ink)}
+.ci-host .note{border:1px solid var(--line2);background:var(--panel2);border-radius:10px;padding:12px 15px;margin-bottom:18px}
+.ci-host .note>b{display:block;color:var(--ink);font-size:12.5px;margin-bottom:5px}
+.ci-host .note p{margin:0;color:var(--ink2);font-size:12.5px;line-height:1.65;max-width:86ch}
+.ci-host .dv-lede{color:var(--ink);font-size:15px;line-height:1.65}
+.ci-host .dv-table td.dv-sig{min-width:180px}
+.ci-host .dv-table th{white-space:normal}
+.ci-host .dv-table th.n{text-align:right;min-width:46px}
+.ci-host .dv-table td,.ci-host .dv-table th{padding-left:6px;padding-right:6px}
+.ci-host .dv-table .na{font-style:normal}
+.ci-host .rule-list{display:flex;flex-direction:column}
+.ci-host .rule-list .rule{display:grid;grid-template-columns:16px minmax(0,1fr);gap:10px;align-items:start;padding:12px 0;border-top:1px solid var(--line)}
+.ci-host .rule-list .rule:first-child{border-top:0;padding-top:2px}
+.ci-host .rule-list .rule>i{margin-top:6px}
+.ci-host .rule-list b{display:block;color:var(--ink);font-size:13px;font-weight:600;margin-bottom:3px}
+.ci-host .rule-list p{margin:0;color:var(--ink2);font-size:12.5px;line-height:1.6}
 .ci-host .links{display:grid;gap:6px}
 .ci-host .links div{display:flex;gap:10px;align-items:center;font-size:13px;flex-wrap:wrap}
 .ci-host .links .ty{width:72px;color:var(--ink3);font-size:11.5px;text-transform:uppercase;letter-spacing:.05em}
