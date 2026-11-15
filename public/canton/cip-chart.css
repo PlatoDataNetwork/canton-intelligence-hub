@@ -25,6 +25,11 @@
   --cip-asset-21: oklch(0.9 0.08 200);
 }
 html[data-theme="light"] { --cip-line: oklch(0.57 0.15 120); }
+.ix-swipe-hint { display:none; }
+@media(max-width:650px) {
+  .ix-swipe-hint:not([hidden]) { display:flex; justify-content:flex-end; align-items:center; gap:6px; min-height:24px; color:var(--ink3); font:10px var(--mono); }
+  .ix-swipe-hint span:first-child { color:var(--cip-line); font-size:16px; }
+}
 .ix-chart-tools { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:16px 0; }
 .ix-picker { position:relative; }
 .ix-picker summary { list-style:none; cursor:pointer; border:1px solid var(--line2); border-radius:6px; background:var(--panel); padding:8px 12px; font-size:12px; }
