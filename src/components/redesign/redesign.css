@@ -3,6 +3,11 @@
 html[data-theme="dark"], :root { --brand-ink: var(--brand); --brand-fg: #0b0d05; --brand-soft: color-mix(in oklab, var(--brand) 14%, transparent); --chart-violet: #a98bff; --rd-fill: color-mix(in oklab, var(--foreground) 7%, transparent); }
 html[data-theme="light"] { --brand-ink: oklch(0.52 0.13 122); --brand-fg: #11140a; --brand-soft: color-mix(in oklab, var(--brand) 38%, transparent); --chart-violet: #7656d6; --rd-fill: color-mix(in oklab, var(--foreground) 6%, transparent); }
 
+/* Sticky rows pin below the header. Inside the dashboard the scroll area already starts
+   under the header, so its sticky rows pin to its own top edge instead of adding the header again. */
+:root { --rd-sticky-top: var(--shell-header-height, 56px); }
+.ci-page { --rd-sticky-top: 0px; }
+
 .rd { --g: 16px; max-width: 1480px; margin: 0 auto; padding: 24px clamp(14px, 2.4vw, 32px) 64px; display: flex; flex-direction: column; gap: var(--g); color: var(--foreground); font-family: var(--font-sans); min-width: 0; }
 .rd h1, .rd h2, .rd h3 { margin: 0; letter-spacing: -0.01em; color: var(--foreground); }
 .rd p { margin: 0; }
@@ -124,7 +129,7 @@ th[aria-sort] .rd-th { color: var(--brand-ink); }
 .rd-headstats { display: flex; gap: 0; margin: 0; border: 1px solid var(--border); border-radius: 8px; background: var(--card); }
 .rd-headstats div { padding: 10px 16px; border-left: 1px solid var(--border); } .rd-headstats div:first-child { border-left: 0; }
 .rd-headstats dt { font-size: 11px; color: var(--muted-foreground); } .rd-headstats dd { margin: 4px 0 0; font: 600 20px var(--font-mono); } .rd-headstats dd.sm { font-size: 13px; } .rd-headstats small { color: var(--muted-foreground); font-size: 12px; }
-.rd-toolbar { position: sticky; top: calc(var(--shell-header-height, 56px)); z-index: 5; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px; padding: 10px; border: 1px solid var(--border); border-radius: 8px; background: color-mix(in oklab, var(--card) 92%, transparent); backdrop-filter: blur(10px); }
+.rd-toolbar { position: sticky; top: var(--rd-sticky-top); z-index: 5; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px; padding: 10px; border: 1px solid var(--border); border-radius: 8px; background: color-mix(in oklab, var(--card) 92%, transparent); backdrop-filter: blur(10px); }
 .rd-search { flex: 1 1 240px; min-width: 0; height: 36px; padding: 0 12px 0 34px; border-radius: 6px; border: 1px solid var(--border); background: var(--background) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23889' stroke-width='2'%3E%3Ccircle cx='7' cy='7' r='5'/%3E%3Cpath d='m11 11 3 3'/%3E%3C/svg%3E") 11px 50% no-repeat; color: var(--foreground); font-size: 13px; }
 .rd-search:focus { border-color: var(--brand-ink); outline: none; box-shadow: 0 0 0 3px var(--brand-soft); }
 .rd-toolbar-filters { display: flex; gap: 8px; flex-wrap: wrap; }
@@ -185,7 +190,7 @@ th[aria-sort] .rd-th { color: var(--brand-ink); }
 .rd-primary { background: var(--brand) !important; color: var(--brand-fg) !important; border: 0; font-weight: 650; gap: 8px; height: 38px; }
 .rd-primary:hover { filter: brightness(1.05); }
 .rd-prof-body { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: var(--g); align-items: start; }
-.rd-prof-nav { position: sticky; top: calc(var(--shell-header-height, 56px) + 16px); display: flex; flex-direction: column; gap: 14px; }
+.rd-prof-nav { position: sticky; top: calc(var(--rd-sticky-top) + 16px); display: flex; flex-direction: column; gap: 14px; }
 .rd-secnav { display: flex; flex-direction: column; gap: 2px; padding: 8px; border: 1px solid var(--border); border-radius: 8px; background: var(--card); }
 .rd-secnav a { padding: 8px 10px; border-radius: 6px; font-size: 13px; text-decoration: none; color: var(--muted-foreground); border-left: 2px solid transparent; }
 .rd-secnav a:hover { color: var(--foreground); background: var(--rd-fill); }
@@ -246,7 +251,7 @@ th[aria-sort] .rd-th { color: var(--brand-ink); }
 
 /* article */
 .rd-article { max-width: 1180px; }
-.rd-progress { position: sticky; top: var(--shell-header-height, 56px); z-index: 6; height: 3px; margin: -24px calc(-1 * clamp(14px, 2.4vw, 32px)) 0; background: transparent; }
+.rd-progress { position: sticky; top: var(--rd-sticky-top); z-index: 6; height: 3px; margin: -24px calc(-1 * clamp(14px, 2.4vw, 32px)) 0; background: transparent; }
 .rd-progress i { display: block; height: 100%; background: var(--brand); transform-origin: 0 50%; }
 .rd-art-h { display: flex; flex-direction: column; gap: 16px; padding: 12px 0 24px; border-bottom: 1px solid var(--border); max-width: 860px; }
 .rd-art-h h1 { font-size: clamp(28px, 3.6vw, 46px); line-height: 1.1; font-weight: 700; letter-spacing: -0.02em; }
@@ -254,7 +259,7 @@ th[aria-sort] .rd-th { color: var(--brand-ink); }
 .rd-byline { display: flex; gap: 12px; align-items: center; } .rd-byline .rd-ava { width: 38px; height: 38px; border-radius: 50%; font-size: 12px; }
 .rd-byline div { display: flex; flex-direction: column; font-size: 13px; } .rd-byline span { color: var(--muted-foreground); font-size: 12px; }
 .rd-art-body { display: grid; grid-template-columns: 240px minmax(0, 720px); gap: 48px; justify-content: start; padding-top: 12px; }
-.rd-toc { position: sticky; top: calc(var(--shell-header-height, 56px) + 20px); align-self: start; max-height: calc(100vh - 120px); overflow: auto; }
+.rd-toc { position: sticky; top: calc(var(--rd-sticky-top) + 20px); align-self: start; max-height: calc(100vh - 120px); overflow: auto; }
 .rd-toc b { display: block; font: 600 10.5px var(--font-mono); text-transform: uppercase; letter-spacing: .12em; color: var(--muted-foreground); margin-bottom: 10px; }
 .rd-toc ol { list-style: none; margin: 0; padding: 0; border-left: 1px solid var(--border); }
 .rd-toc a { display: block; padding: 6px 12px; margin-left: -1px; border-left: 2px solid transparent; font-size: 13px; line-height: 1.4; color: var(--muted-foreground); text-decoration: none; }
@@ -297,7 +302,7 @@ th[aria-sort] .rd-th { color: var(--brand-ink); }
   .rd-toolbar-filters { display: none; } .rd-filterbtn { display: inline-flex; }
   .rd-toolbar { align-items: center; } .rd-toolbar .rd-sort { flex-direction: row; align-items: center; gap: 0; font-size: 0; }
   .rd-prof-body { grid-template-columns: 1fr; }
-  .rd-prof-nav { top: var(--shell-header-height, 56px); z-index: 4; margin: 0 -4px; }
+  .rd-prof-nav { top: var(--rd-sticky-top); z-index: 4; margin: 0 -4px; }
   .rd-secnav { flex-direction: row; overflow-x: auto; padding: 6px; background: color-mix(in oklab, var(--card) 94%, transparent); backdrop-filter: blur(10px); }
   .rd-secnav a { white-space: nowrap; border-left: 0; border-bottom: 2px solid transparent; }
   .rd-secnav a[aria-current="true"] { border-bottom-color: var(--brand); }
@@ -429,7 +434,7 @@ th[aria-sort] .rd-th { color: var(--brand-ink); }
 .rd-offgrid span { color: var(--muted-foreground); font-size: 12px; line-height: 1.5; }
 .rd-table-tall { max-height: 560px; overflow-y: auto; }
 .rd-method { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: var(--g); align-items: start; }
-.rd-method .rd-toc { position: sticky; top: calc(var(--shell-header-height, 56px) + 16px); }
+.rd-method .rd-toc { position: sticky; top: calc(var(--rd-sticky-top) + 16px); }
 .rd-method-main { display: flex; flex-direction: column; gap: var(--g); min-width: 0; }
 .rd-weights { display: flex; gap: 4px; margin-bottom: 6px; }
 .rd-weights div { min-width: 0; display: flex; flex-direction: column; gap: 4px; padding: 10px; border-radius: 6px; background: color-mix(in oklab, var(--brand) 14%, var(--card)); border-top: 3px solid var(--brand); }
@@ -463,7 +468,7 @@ th[aria-sort] .rd-th { color: var(--brand-ink); }
 .rd-cx-feed tbody tr { cursor: pointer; } .rd-cx-feed tr.is-sel td { background: var(--brand-soft); }
 .rd-cx-feed tr.is-new td { animation: rdin .9s ease; } @keyframes rdin { from { background: var(--brand-soft); } }
 .rd-cx-amt { color: var(--brand-ink); font-weight: 600; white-space: nowrap; }
-.rd-cx-detail { border: 1px solid var(--border); border-radius: 8px; padding: 14px; background: var(--background); align-self: start; position: sticky; top: calc(var(--shell-header-height, 56px) + 12px); max-height: 560px; overflow: auto; }
+.rd-cx-detail { border: 1px solid var(--border); border-radius: 8px; padding: 14px; background: var(--background); align-self: start; position: sticky; top: calc(var(--rd-sticky-top) + 12px); max-height: 560px; overflow: auto; }
 .rd-cx-detail h3 { margin: 0 0 10px; font-size: 14px; }
 .rd-kv { display: grid; gap: 0; margin: 0 0 10px; } .rd-kv div { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 10px; padding: 6px 0; border-top: 1px solid var(--border); }
 .rd-kv dt { font: 11px var(--font-mono); color: var(--muted-foreground); text-transform: capitalize; } .rd-kv dd { margin: 0; } .rd-kv code { font-size: 11.5px; word-break: break-all; white-space: pre-wrap; }
@@ -674,7 +679,7 @@ th[aria-sort] .rd-th { color: var(--brand-ink); }
 .rd-cal-agenda li { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 14px; padding: 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--card); }
 .rd-cal-agenda time { display: flex; flex-direction: column; align-items: center; } .rd-cal-agenda time b { font: 650 24px/1 var(--font-mono); } .rd-cal-agenda time span { font-size: 11px; text-transform: uppercase; color: var(--muted-foreground); letter-spacing: .06em; }
 .rd-cal-agenda li > div { display: grid; gap: 6px; } .rd-cal-agenda .rd-cal-ev { padding: 8px 10px; font-size: 13.5px; } .rd-cal-agenda .rd-cal-ev span { white-space: normal; }
-.rd-cal-detail { position: sticky; top: calc(var(--shell-header-height, 56px) + 16px); display: grid; gap: 12px; }
+.rd-cal-detail { position: sticky; top: calc(var(--rd-sticky-top) + 16px); display: grid; gap: 12px; }
 .rd-cal-detail h2 { font-size: 18px; line-height: 1.3; } .rd-cal-detail > p { font-size: 13.5px; line-height: 1.6; color: var(--muted-foreground); }
 .rd-cal-dtags { display: flex; gap: 6px; flex-wrap: wrap; } .rd-cal-resched { font-size: 12px; color: var(--warning); }
 .rd-cal-srcs { display: flex; gap: 12px; flex-wrap: wrap; font-size: 12.5px; } .rd-cal-srcs a, .rd-cal-sources a { color: var(--brand-ink); }
