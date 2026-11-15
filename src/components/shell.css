@@ -33,7 +33,7 @@ html[data-theme] .ci-dash.collapsed .ci-main{left:0}html[data-theme] .ci-dash.co
 @media(max-width:639px){html[data-theme] .ci-dash{--shell-header-height:104px}}
 /* Website navigation shares tokens without changing page content. */
 html[data-theme] .site-nav-in{font-family:var(--font-sans);height:64px;min-height:64px;padding:0 var(--page-gutter)!important;gap:16px;flex-wrap:nowrap}
-html[data-theme] .site-links{gap:16px;font-size:13px;min-width:0}.site-links a{min-height:44px;display:inline-flex;align-items:center}
+html[data-theme] .site-links{gap:16px;font-size:14px;min-width:0}.site-links a{min-height:44px;display:inline-flex;align-items:center}
 html[data-theme] .site-actions{gap:8px;align-items:center;flex:none}
 html[data-theme] .site-pill{font:500 12px var(--font-sans);letter-spacing:0;height:40px;border-radius:var(--radius-control)}
 html[data-theme] .site-globe{width:44px;height:44px;border-radius:var(--radius-control);border-color:var(--border);background:var(--card);color:var(--muted-foreground)}
