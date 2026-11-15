@@ -211,17 +211,7 @@ html[data-theme=light] .ci-main .pc-analyse:hover{background:#e6ff6a;box-shadow:
   .ci-side-scroll::-webkit-scrollbar-thumb:hover{background:#3a3a40}
 }
 
-/* Light theme: left panel */
-html[data-theme=light] .ci-side{background:#fff;border-right-color:#e2e2dc;color:#141416;scrollbar-color:#8a8a90 #fff}
-html[data-theme=light] .ci-side a.ci-nav{color:#4a4a52}
-html[data-theme=light] .ci-side a.ci-nav:hover,html[data-theme=light] .ci-side a.ci-nav.on{background:#efefea;color:#141416}
-html[data-theme=light] .ci-side a.ci-nav svg{color:#7a7a82}
-html[data-theme=light] .ci-side a.ci-nav.on svg{color:#6d7a00}
-html[data-theme=light] .ci-side hr,html[data-theme=light] .ci-acct{border-color:#e2e2dc}
-html[data-theme=light] .ci-acct span{color:#7a7a82}
-html[data-theme=light] .ci-side-scroll::-webkit-scrollbar-thumb{background:#8a8a90}
-html[data-theme=light] .ci-side-scroll::-webkit-scrollbar-thumb:hover{background:#5a5a60}
-html[data-theme=light] .ci-side-scroll::-webkit-scrollbar-track{background:#fff}
+/* Left panel stays dark in both themes; light/dark only affects the content area. */
 /* Safari/Firefox ignore select backgrounds under native appearance: draw our own */
 .ci-main select:not(.gt_selector),.ci-host select:not(.gt_selector),.ci-filter select{-webkit-appearance:none;appearance:none;padding-right:30px;background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(135deg,var(--ink) 50%,transparent 50%);background-position:calc(100% - 16px) 50%,calc(100% - 11px) 50%;background-size:5px 5px;background-repeat:no-repeat}
 .ci-main select option,.ci-host select option,.ci-filter select option{background:var(--panel);color:var(--ink)}
