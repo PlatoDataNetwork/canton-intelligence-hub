@@ -49,7 +49,7 @@ function Home() {
           </p>
           <div className="site-ctas">
             <a href="/app" className="site-btn yellow">100% Free Access →</a>
-            <a href="/genesis" className="site-btn ghost">Read Our Mission →</a>
+            <a href="/genesis" className="site-btn ghost">← Read Our Mission</a>
           </div>
         </div>
       </section>
