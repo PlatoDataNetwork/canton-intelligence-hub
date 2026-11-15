@@ -63,3 +63,4 @@ use the editor.
 - Structural redesign pages live in `src/components/redesign/`; ported calculations stay verbatim in `analytics-data.ts`/`explorer-model.ts` with parity tests.
 - Typography is one token pair (`--font-sans`/`--font-mono`, legacy `--mono`); never hardcode font families.
 - AI answers (Agent and legacy Analyst via `window.CIMarkdown`) render through `src/lib/markdown.ts`, which never interprets raw HTML and keeps only http(s)/mailto links.
+- Static dashboard files under public/canton are loaded through `withBuild()` (LegacyMount.ts), which tags URLs with the current build so browsers never reuse stale cached copies after an update; manual ?v= bumps are optional.

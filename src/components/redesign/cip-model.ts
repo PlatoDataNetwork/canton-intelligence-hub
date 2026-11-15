@@ -1,4 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
+import { withBuild } from "@/components/dashboard/LegacyMount";
 /* CIP presentation model. Summary derivations are verbatim ports of public/canton/canton-index.js; the NAV
    model and comparison series come from the unchanged engines (cip-nav.js, cip-chart.js) loaded at runtime. */
 export const cipApi = () => (typeof location !== "undefined" && /(^|\.)w3ai\.io$/.test(location.hostname) ? "https://canton-ecosystem-compass.lovable.app" : "") + "/api/public/canton-index";
@@ -30,7 +31,7 @@ export const assetColor = (d: any, id: string) => `var(--cip-asset-${d.constitue
 let engines: Promise<{ CipChart: any; CipNav: any }> | null = null;
 export function cipEngines() {
   const w = window as any;
-  const add = (src: string) => new Promise<void>((res, rej) => { const s = document.createElement("script"); s.src = src; s.async = true; s.onload = () => res(); s.onerror = () => rej(new Error("Index model could not be loaded")); document.head.appendChild(s); });
+  const add = (src: string) => new Promise<void>((res, rej) => { const s = document.createElement("script"); s.src = withBuild(src); s.async = true; s.onload = () => res(); s.onerror = () => rej(new Error("Index model could not be loaded")); document.head.appendChild(s); });
   return engines ||= (async () => { if (!w.CipChart) await add("/canton/cip-chart.js?v=2"); if (!w.CipNav) await add("/canton/cip-nav.js?v=2"); return { CipChart: w.CipChart, CipNav: w.CipNav }; })().catch((e) => { engines = null; throw e; });
 }
 

@@ -1,3 +1,4 @@
+import { withBuild } from "./LegacyMount";
 import { disclosureCsvRows, disclosureMarkdown, printWithDisclosure } from "@/lib/disclosure";
 /**
  * Runs the static dashboard (public/canton/*.js) inside the /app document instead of an iframe.
@@ -39,7 +40,7 @@ export function installBridge(n: Nav) {
 
 const load = (src: string) => new Promise<void>((resolve, reject) => {
   const s = document.createElement("script");
-  s.src = "/canton/" + src; s.async = false; s.onload = () => resolve(); s.onerror = () => reject(new Error(src));
+  s.src = withBuild("/canton/" + src); s.async = false; s.onload = () => resolve(); s.onerror = () => reject(new Error(src));
   document.body.appendChild(s);
 });
 
@@ -51,7 +52,7 @@ export function startLegacy(path: string, scroller: HTMLElement) {
   bridge.scroller = scroller;
   if (started) { if (listeners.length) listeners.forEach((f) => f()); return; }
   started = true;
-  for (const href of STYLES) { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/canton/" + href; document.head.appendChild(l); }
+  for (const href of STYLES) { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = withBuild("/canton/" + href); document.head.appendChild(l); }
   // async=false keeps execution order while all files download in parallel.
   Promise.all(SCRIPTS.map(load)).catch(() => {
     const v = document.getElementById("view");
