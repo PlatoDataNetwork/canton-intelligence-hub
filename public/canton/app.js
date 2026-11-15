@@ -490,14 +490,57 @@ function graph(q) {
 }
 
 function adoption() {
-  const st = {}; R.projects.forEach(p => st[p.adoption.stage] = (st[p.adoption.stage] || 0) + 1);
-  const rows = R.projects.filter(p => p.adoption.stage_index >= 1).sort((a, b) => b.adoption.stage_index - a.adoption.stage_index || b.adoption.news_mentions - a.adoption.news_mentions);
+  const A = state.adopt || (state.adopt = { cat: '', stage: '', q: '', news: false });
+  const cats = [...new Set(R.projects.flatMap(p => p.categories || []))].sort();
+  const opt = (v, l, cur) => `<option value="${esc(v)}"${v === cur ? ' selected' : ''}>${esc(l)}</option>`;
+  const match = p => (!A.cat || (p.categories || []).includes(A.cat)) && (!A.stage || p.adoption.stage === A.stage) && (!A.news || p.adoption.news_mentions > 0) && (!A.q || p.name.toLowerCase().includes(A.q.toLowerCase()));
   view.innerHTML = `<div class="eyebrow">Institutional adoption index</div><h1>Adoption evidence ladder</h1>
   <p class="lede">Each project is placed at the highest stage for which a sentence exists in the official directory or canton.network news. Stages are assigned by published keyword rules and quote the sentence that triggered them.</p>
   <div class="banner"><b>Read this as “what has been claimed”, not “what is true”.</b> No transaction volume, deployment or commercial activity is independently verified in this build, and no on-chain data is connected. A “production” or “volume” stage means a source used that language about the project.</div>
-  <div class="card"><h2>Projects by highest evidenced stage</h2>${bars(R.stages.map(s => ({ label: STAGE_LABEL[s], v: st[s] || 0 })), { unit: 'projects' })}</div>
-  <div class="card" style="padding:6px 8px"><div class="scroll"><table><tr><th>Project</th><th>Stage</th><th>Strongest supporting sentence</th><th class="n">News</th></tr>
-  ${rows.map(p => { const e = p.adoption.evidence[p.adoption.stage][0]; return `<tr class="row" onclick="CIH.hash='#/project/${p.id}'"><td><div class="namecell">${logo(p)}<b style="font-weight:600">${esc(p.name)}</b></div></td><td style="white-space:nowrap"><div class="stage" style="width:110px;margin:4px 0">${R.stages.map((s, i) => `<i class="${i <= p.adoption.stage_index && p.adoption.evidence[s] ? 'on' : ''}"></i>`).join('')}</div>${STAGE_LABEL[p.adoption.stage]}</td><td style="color:var(--ink2);max-width:520px">“${esc(e.quote.slice(0, 260))}${e.quote.length > 260 ? '…' : ''}” <span class="src">· ${esc(e.source)}${e.date ? ' · ' + esc(e.date) : ''}</span></td><td class="n">${p.adoption.news_mentions}</td></tr>`; }).join('')}</table></div></div>`;
+  <div class="card" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+    <input id="aq" type="search" placeholder="Search projects" aria-label="Search projects" value="${esc(A.q)}" style="flex:1;min-width:160px">
+    <select id="acat" aria-label="Filter by category">${opt('', 'All categories', A.cat)}${cats.map(c => opt(c, c, A.cat)).join('')}</select>
+    <select id="astage" aria-label="Filter by stage">${opt('', 'All stages', A.stage)}${R.stages.map(s => opt(s, STAGE_LABEL[s], A.stage)).join('')}</select>
+    <label style="display:flex;gap:6px;align-items:center;font-size:13px"><input id="anews" type="checkbox"${A.news ? ' checked' : ''}> With news only</label>
+    <button id="areset" class="btn">Reset</button><span id="acount" class="src"></span>
+  </div>
+  <div id="aout"></div>`;
+  const out = document.getElementById('aout');
+  const draw = () => {
+    const P = R.projects.filter(match);
+    document.getElementById('acount').textContent = `${P.length} of ${R.projects.length} projects`;
+    const st = {}; P.forEach(p => st[p.adoption.stage] = (st[p.adoption.stage] || 0) + 1);
+    // Visual 1: category × stage heatmap
+    const catRows = (A.cat ? [A.cat] : cats).map(c => { const ps = P.filter(p => (p.categories || []).includes(c)); return { c, n: ps.length, by: R.stages.map(s => ps.filter(p => p.adoption.stage === s).length) }; }).filter(r => r.n).sort((x, y) => y.n - x.n);
+    const hmax = Math.max(1, ...catRows.flatMap(r => r.by));
+    const heat = `<div class="scroll"><table style="font-size:12.5px"><tr><th>Category</th>${R.stages.map(s => `<th class="n" style="white-space:nowrap">${esc(STAGE_LABEL[s])}</th>`).join('')}<th class="n">Total</th></tr>
+      ${catRows.map(r => `<tr><td style="white-space:nowrap">${esc(r.c)}</td>${r.by.map((v, i) => `<td class="n" data-hc="${esc(r.c)}" data-hs="${R.stages[i]}" style="cursor:${v ? 'pointer' : 'default'};background:${v ? `color-mix(in srgb, var(--blue) ${Math.round(12 + 78 * v / hmax)}%, transparent)` : 'transparent'};color:${v / hmax > .5 ? '#111' : 'var(--ink)'}" title="${esc(r.c)} · ${esc(STAGE_LABEL[R.stages[i]])}: ${v}">${v || '·'}</td>`).join('')}<td class="n"><b>${r.n}</b></td></tr>`).join('') || `<tr><td colspan="${R.stages.length + 2}" class="src">No projects match.</td></tr>`}</table></div>`;
+    // Visual 2: stage vs news-mentions scatter
+    const W = 720, H = 300, L = 40, B = 34, nmax = Math.max(1, ...P.map(p => p.adoption.news_mentions));
+    const ys = v => H - B - (Math.log1p(v) / Math.log1p(nmax)) * (H - B - 14);
+    const xs = i => L + (i + .5) * (W - L - 10) / R.stages.length;
+    const hash = s => { let h = 0; for (const c of s) h = (h * 31 + c.charCodeAt(0)) | 0; return (Math.abs(h) % 1000) / 1000 - .5; };
+    const ticks = [0, 1, 3, 10, 30, 100, 300].filter(t => t <= nmax);
+    const scatter = `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto" role="img" aria-label="Projects by adoption stage and news mentions">
+      ${ticks.map(t => `<line x1="${L}" x2="${W - 10}" y1="${ys(t)}" y2="${ys(t)}" stroke="var(--line)"/><text x="${L - 6}" y="${ys(t) + 4}" text-anchor="end" font-size="10" fill="var(--ink2)">${t}</text>`).join('')}
+      ${R.stages.map((s, i) => `<text x="${xs(i)}" y="${H - 12}" text-anchor="middle" font-size="10.5" fill="var(--ink2)">${esc(STAGE_LABEL[s].replace(' claimed', ''))}</text>`).join('')}
+      ${P.map(p => { const i = p.adoption.stage_index, w = (W - L - 10) / R.stages.length; return `<circle cx="${(xs(i) + hash(p.id) * w * .8).toFixed(1)}" cy="${(ys(p.adoption.news_mentions) + hash(p.name + 'y') * 6).toFixed(1)}" r="${3 + Math.min(5, p.adoption.news_mentions / 2)}" fill="var(--blue)" fill-opacity=".6" stroke="var(--ink)" stroke-opacity=".35" style="cursor:pointer" data-pid="${esc(p.id)}"><title>${esc(p.name)} — ${esc(STAGE_LABEL[p.adoption.stage])}, ${p.adoption.news_mentions} news</title></circle>`; }).join('')}
+    </svg><p class="src">Vertical axis: news mentions (log scale). Each dot is a project; click to open it.</p>`;
+    const rows = P.filter(p => p.adoption.stage_index >= 1).sort((a, b) => b.adoption.stage_index - a.adoption.stage_index || b.adoption.news_mentions - a.adoption.news_mentions);
+    out.innerHTML = `<div class="card"><h2>Projects by highest evidenced stage</h2>${bars(R.stages.map(s => ({ label: STAGE_LABEL[s], v: st[s] || 0 })), { unit: 'projects' })}</div>
+    <div class="card"><h2>Sector heatmap</h2><p class="sub">Projects per category at each stage. Click a cell to filter. A project can sit in several categories.</p>${heat}</div>
+    <div class="card"><h2>Evidence vs. news coverage</h2><p class="sub">Where each project sits on the ladder against how often it appears in news.</p>${scatter}</div>
+    <div class="card" style="padding:6px 8px"><div class="scroll"><table><tr><th>Project</th><th>Stage</th><th>Strongest supporting sentence</th><th class="n">News</th></tr>
+    ${rows.map(p => { const e = p.adoption.evidence[p.adoption.stage][0]; return `<tr class="row" onclick="CIH.hash='#/project/${p.id}'"><td><div class="namecell">${logo(p)}<b style="font-weight:600">${esc(p.name)}</b></div></td><td style="white-space:nowrap"><div class="stage" style="width:110px;margin:4px 0">${R.stages.map((s, i) => `<i class="${i <= p.adoption.stage_index && p.adoption.evidence[s] ? 'on' : ''}"></i>`).join('')}</div>${STAGE_LABEL[p.adoption.stage]}</td><td style="color:var(--ink2);max-width:520px">“${esc(e.quote.slice(0, 260))}${e.quote.length > 260 ? '…' : ''}” <span class="src">· ${esc(e.source)}${e.date ? ' · ' + esc(e.date) : ''}</span></td><td class="n">${p.adoption.news_mentions}</td></tr>`; }).join('') || '<tr><td colspan="4" class="src">No projects beyond “Listed” match these filters.</td></tr>'}</table></div></div>`;
+    out.querySelectorAll('[data-hc]').forEach(td => td.onclick = () => { if (td.textContent === '·') return; A.cat = td.dataset.hc; A.stage = td.dataset.hs; adoption(); });
+    out.querySelectorAll('[data-pid]').forEach(c => c.onclick = () => CIH.hash = '#/project/' + c.dataset.pid);
+  };
+  document.getElementById('aq').oninput = e => { A.q = e.target.value; draw(); };
+  document.getElementById('acat').onchange = e => { A.cat = e.target.value; draw(); };
+  document.getElementById('astage').onchange = e => { A.stage = e.target.value; draw(); };
+  document.getElementById('anews').onchange = e => { A.news = e.target.checked; draw(); };
+  document.getElementById('areset').onclick = () => { state.adopt = null; adoption(); };
+  draw();
 }
 
 function divergence() {
