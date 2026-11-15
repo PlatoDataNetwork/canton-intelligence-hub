@@ -25,9 +25,44 @@ const LINK_STATUS = {
 const COMP_LABEL = { activity: 'Development activity', contributors: 'Contributor breadth & retention', releases: 'Release consistency', responsiveness: 'Issue & PR responsiveness', process: 'Engineering process', docs_integration: 'Docs & ecosystem integration' };
 const MISSING_WHY = { releases: 'Not applicable: the repository has never tagged a release', responsiveness: 'Not collected: PR/issue data needs GitHub API quota (unauthenticated limit reached, or repo outside the active set)', process: 'Not collected: tree snapshot unavailable', docs_integration: 'Not collected: tree snapshot unavailable', activity: 'Not applicable: repository younger than 30 days' };
 
+/* ---------- automatic rollover explainers (every KPI, chart point and column header) ---------- */
+const TIP_DICT = [
+  [/momentum/i, 'Developer Momentum Score, 0–100: weighted blend of development activity, contributor breadth and retention, release cadence, PR/issue responsiveness, engineering process and docs. Missing parts are re-weighted, never counted as zero.'],
+  [/human commits|commits/i, 'Commits written by people in the stated window, summed across attributed public GitHub repositories. Bot and automation commits and merge commits are excluded.'],
+  [/contributor/i, 'Distinct human commit authors in public repositories over the stated window, de-duplicated by hashed e-mail.'],
+  [/repositor/i, 'Public GitHub repositories attributed to the project via its directory profile or seed organisation.'],
+  [/tags|releases/i, 'Git tags (releases) created in the stated window across attributed repositories.'],
+  [/stars/i, 'GitHub stars summed across attributed repositories, as reported by the GitHub API.'],
+  [/news|announcement/i, 'News items from canton.network news, press and blog that mention the project, matched by name.'],
+  [/projects in registry|projects scored|projects/i, 'Canonical projects after merging the official canton.network directory and the independent canton.wiki listing.'],
+  [/constituent/i, 'Assets in the CIP basket: Canton Coin holds 50%, eligible ecosystem tokens split the other 50% equally.'],
+  [/observation/i, 'Dated daily price observations stored for index assets; used for index history and backtests.'],
+  [/market cap/i, 'Circulating supply × current price, as reported by the market data source. Not verified on-chain.'],
+  [/volume/i, 'Trading volume reported by the market data source over the stated window. Exchange-reported, not verified.'],
+  [/diluted/i, 'Maximum supply × current price, as reported by the market data source.'],
+  [/supply/i, 'Circulating supply as a share of total supply, from the market data source.'],
+  [/all-time high/i, 'Percentage change between the current price and the highest recorded price.'],
+  [/active users|posts|topics|members|registered/i, 'Public Canton Forum statistics endpoint, counted over the stated window.'],
+  [/channels|social|chats/i, 'Count of community links published on the project directory profile. Presence only, no audience figures.'],
+  [/merge/i, 'Median hours from PR opened to merged, across PRs merged in the last 90 days.'],
+  [/research|papers|spotlight|whitepaper/i, 'Articles published in the Canton Intelligence research library.'],
+];
+const tipFor = l => { for (const [re, d] of TIP_DICT) if (re.test(l)) return d; return ''; };
+function autoTip(el) {
+  if (!el || !el.closest) return null;
+  const svgEl = el.closest('circle,rect,path,g');
+  if (svgEl && svgEl.closest('svg')) { const ti = svgEl.querySelector(':scope > title'); if (ti) { svgEl.dataset.tip = esc(ti.textContent).replace(' — ', '<br><span>') + (ti.textContent.includes(' — ') ? '</span>' : ''); ti.remove(); return svgEl; } }
+  const k = el.closest('.kpi');
+  if (k) { const l = k.querySelector('span')?.textContent || '', v = k.querySelector('b')?.textContent || '', sm = k.querySelector('small')?.textContent || '';
+    k.dataset.tip = `<b>${esc(l)}: ${esc(v)}</b><br><span>${esc(tipFor(l) || 'Calculated from the public sources listed on the Sources page.')}${sm ? ' ' + esc(sm) + '.' : ''}</span>`; return k; }
+  const th = el.closest('th');
+  if (th && th.textContent.trim()) { const l = th.textContent.trim(), d = tipFor(l); if (!d) return null; th.dataset.tip = `<b>${esc(l)}</b><br><span>${esc(d)}</span>`; return th; }
+  return null;
+}
 /* ---------- tooltip ---------- */
 document.addEventListener('mousemove', e => {
-  const t = e.target.closest('[data-tip]');
+  let t = e.target.closest('[data-tip]');
+  if (!t) t = autoTip(e.target);
   if (!t) { tip.style.display = 'none'; return; }
   tip.innerHTML = t.dataset.tip; tip.style.display = 'block';
   const w = tip.offsetWidth, hh = tip.offsetHeight;
