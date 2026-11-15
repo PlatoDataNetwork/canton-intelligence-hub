@@ -39,7 +39,7 @@ function Markdown({ text, skip }: { text: string; skip: string }) {
     <>
       {blocks.map((b, i) => {
         const h = b.match(/^(#{1,6})\s+(.*)$/);
-        if (h) { if (h[2].trim() === skip.trim()) return null; return h[1].length <= 2 ? <h2 key={i} className="site-h2" style={{ fontSize: 22, marginTop: 28 }}>{inline(h[2])}</h2> : <h3 key={i} style={{ marginTop: 20 }}>{inline(h[2])}</h3>; }
+        if (h) { if ((h[2] ?? "").trim() === skip.trim()) return null; return (h[1] ?? "").length <= 2 ? <h2 key={i} className="site-h2" style={{ fontSize: 22, marginTop: 28 }}>{inline(h[2] ?? "")}</h2> : <h3 key={i} style={{ marginTop: 20 }}>{inline(h[2] ?? "")}</h3>; }
         const lines = b.split("\n");
         if (lines.every((l) => /^\s*([-*]|\d+\.)\s+/.test(l))) return <ul key={i} className="site-p">{lines.map((l, j) => <li key={j}>{inline(l.replace(/^\s*([-*]|\d+\.)\s+/, ""))}</li>)}</ul>;
         return <p key={i} className="site-p">{lines.map((l, j) => <Fragment key={j}>{j > 0 && " "}{inline(l)}</Fragment>)}</p>;
