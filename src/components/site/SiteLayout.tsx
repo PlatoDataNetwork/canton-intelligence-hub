@@ -3,7 +3,6 @@ import { useState, type ReactNode } from "react";
 import { Menu, X } from "lucide-react";
 import { ThemeToggle } from "@/components/site/ThemeToggle";
 import { LangMenu } from "@/components/site/LangMenu";
-import { AgentButton } from "@/agent/AgentButton";
 import { AgentFab } from "@/agent/AgentFab";
 import { AgentLauncher } from "@/agent/AgentLauncher";
 import "@/agent/agent.css";
@@ -59,10 +58,6 @@ export function SiteLayout({ children }: { children: ReactNode }) {
             <a href="/app/feed" className="site-pill">
               Canton Feed <i className="site-dot" />
             </a>
-            <a href="/app" className="site-pill">
-              Dashboard <i className="site-dot" />
-            </a>
-            <AgentButton />
             <LangMenu />
             <span className="site-theme-slot"><ThemeToggle /></span>
             <button type="button" className="site-globe site-burger" aria-label={menu ? "Close menu" : "Open menu"} aria-expanded={menu} onClick={() => setMenu((m) => !m)}>
@@ -76,7 +71,6 @@ export function SiteLayout({ children }: { children: ReactNode }) {
               )}
               <div className="site-drawer-pills">
                 <a href="/app/feed" className="site-pill">Canton Feed <i className="site-dot" /></a>
-                <a href="/app" className="site-pill">Dashboard <i className="site-dot" /></a>
               </div>
               <div className="site-drawer-theme">Theme <ThemeToggle /></div>
             </nav>

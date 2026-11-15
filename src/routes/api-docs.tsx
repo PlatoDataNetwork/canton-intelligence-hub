@@ -119,7 +119,7 @@ curl -s -X POST https://canton.w3ai.io/api/public/analyst-chat \\
           </div>
         </div>
         <div className="site-ctas" style={{ justifyContent: "flex-start", marginTop: 56 }}>
-          <a href="/app" className="site-btn primary">Open the dashboard →</a>
+          <a href="/app" className="site-btn primary">100% Free Access →</a>
           <a href="/disclaimer" className="site-btn ghost">Read the disclaimer</a>
         </div>
       </section>

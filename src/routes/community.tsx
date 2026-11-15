@@ -36,7 +36,7 @@ function Community() {
           ))}
         </div>
         <div className="site-ctas" style={{ justifyContent: "flex-start", marginTop: 56 }}>
-          <a href="/app" className="site-btn primary">Open the dashboard →</a>
+          <a href="/app" className="site-btn primary">100% Free Access →</a>
         </div>
       </section>
     </SiteLayout>
