@@ -194,11 +194,48 @@ export type Database = {
         }
         Relationships: []
       }
+      genesis_passes: {
+        Row: {
+          created_at: string
+          environment: string
+          id: string
+          paddle_customer_id: string | null
+          paddle_transaction_id: string
+          price_id: string
+          status: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          environment: string
+          id?: string
+          paddle_customer_id?: string | null
+          paddle_transaction_id: string
+          price_id: string
+          status?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          environment?: string
+          id?: string
+          paddle_customer_id?: string | null
+          paddle_transaction_id?: string
+          price_id?: string
+          status?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
+      genesis_passes_sold: { Args: { check_env?: string }; Returns: number }
       log_agent_exchange: {
         Args: {
           p_answer: string

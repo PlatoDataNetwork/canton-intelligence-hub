@@ -18,6 +18,7 @@ import { Route as CipIndexRouteImport } from './routes/cip-index'
 import { Route as CommunityRouteImport } from './routes/community'
 import { Route as DisclaimerRouteImport } from './routes/disclaimer'
 import { Route as EcosystemRouteImport } from './routes/ecosystem'
+import { Route as GenesisRouteImport } from './routes/genesis'
 import { Route as McpRouteImport } from './routes/mcp'
 import { Route as ResearchRouteImport } from './routes/research'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
@@ -52,6 +53,7 @@ import { Route as AppResearchIndexRouteImport } from './routes/app.research.inde
 import { Route as AppSpotlightIndexRouteImport } from './routes/app.spotlight.index'
 import { Route as AppWhitepapersIndexRouteImport } from './routes/app.whitepapers.index'
 import { Route as ApiPublicAiProxySplatRouteImport } from './routes/api/public/ai-proxy/$'
+import { Route as ApiPublicPaymentsWebhookRouteImport } from './routes/api/public/payments/webhook'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -96,6 +98,11 @@ const DisclaimerRoute = DisclaimerRouteImport.update({
 const EcosystemRoute = EcosystemRouteImport.update({
   id: '/ecosystem',
   path: '/ecosystem',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GenesisRoute = GenesisRouteImport.update({
+  id: '/genesis',
+  path: '/genesis',
   getParentRoute: () => rootRouteImport,
 } as any)
 const McpRoute = McpRouteImport.update({
@@ -270,6 +277,12 @@ const ApiPublicAiProxySplatRoute = ApiPublicAiProxySplatRouteImport.update({
   path: '/api/public/ai-proxy/$',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicPaymentsWebhookRoute =
+  ApiPublicPaymentsWebhookRouteImport.update({
+    id: '/api/public/payments/webhook',
+    path: '/api/public/payments/webhook',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -281,6 +294,7 @@ export interface FileRoutesByFullPath {
   '/community': typeof CommunityRoute
   '/disclaimer': typeof DisclaimerRoute
   '/ecosystem': typeof EcosystemRoute
+  '/genesis': typeof GenesisRoute
   '/mcp': typeof McpRoute
   '/research': typeof ResearchRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -315,6 +329,7 @@ export interface FileRoutesByFullPath {
   '/app/spotlight/': typeof AppSpotlightIndexRoute
   '/app/whitepapers/': typeof AppWhitepapersIndexRoute
   '/api/public/ai-proxy/$': typeof ApiPublicAiProxySplatRoute
+  '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -325,6 +340,7 @@ export interface FileRoutesByTo {
   '/community': typeof CommunityRoute
   '/disclaimer': typeof DisclaimerRoute
   '/ecosystem': typeof EcosystemRoute
+  '/genesis': typeof GenesisRoute
   '/mcp': typeof McpRoute
   '/research': typeof ResearchRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -359,6 +375,7 @@ export interface FileRoutesByTo {
   '/app/spotlight': typeof AppSpotlightIndexRoute
   '/app/whitepapers': typeof AppWhitepapersIndexRoute
   '/api/public/ai-proxy/$': typeof ApiPublicAiProxySplatRoute
+  '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -371,6 +388,7 @@ export interface FileRoutesById {
   '/community': typeof CommunityRoute
   '/disclaimer': typeof DisclaimerRoute
   '/ecosystem': typeof EcosystemRoute
+  '/genesis': typeof GenesisRoute
   '/mcp': typeof McpRoute
   '/research': typeof ResearchRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -405,6 +423,7 @@ export interface FileRoutesById {
   '/app/spotlight/': typeof AppSpotlightIndexRoute
   '/app/whitepapers/': typeof AppWhitepapersIndexRoute
   '/api/public/ai-proxy/$': typeof ApiPublicAiProxySplatRoute
+  '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -418,6 +437,7 @@ export interface FileRouteTypes {
     | '/community'
     | '/disclaimer'
     | '/ecosystem'
+    | '/genesis'
     | '/mcp'
     | '/research'
     | '/sitemap.xml'
@@ -452,6 +472,7 @@ export interface FileRouteTypes {
     | '/app/spotlight/'
     | '/app/whitepapers/'
     | '/api/public/ai-proxy/$'
+    | '/api/public/payments/webhook'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -462,6 +483,7 @@ export interface FileRouteTypes {
     | '/community'
     | '/disclaimer'
     | '/ecosystem'
+    | '/genesis'
     | '/mcp'
     | '/research'
     | '/sitemap.xml'
@@ -496,6 +518,7 @@ export interface FileRouteTypes {
     | '/app/spotlight'
     | '/app/whitepapers'
     | '/api/public/ai-proxy/$'
+    | '/api/public/payments/webhook'
   id:
     | '__root__'
     | '/'
@@ -507,6 +530,7 @@ export interface FileRouteTypes {
     | '/community'
     | '/disclaimer'
     | '/ecosystem'
+    | '/genesis'
     | '/mcp'
     | '/research'
     | '/sitemap.xml'
@@ -541,6 +565,7 @@ export interface FileRouteTypes {
     | '/app/spotlight/'
     | '/app/whitepapers/'
     | '/api/public/ai-proxy/$'
+    | '/api/public/payments/webhook'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -553,6 +578,7 @@ export interface RootRouteChildren {
   CommunityRoute: typeof CommunityRoute
   DisclaimerRoute: typeof DisclaimerRoute
   EcosystemRoute: typeof EcosystemRoute
+  GenesisRoute: typeof GenesisRoute
   McpRoute: typeof McpRoute
   ResearchRoute: typeof ResearchRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
@@ -576,6 +602,7 @@ export interface RootRouteChildren {
   ApiPublicResearchSuggestRoute: typeof ApiPublicResearchSuggestRoute
   ApiPublicWhitepaperPdfRoute: typeof ApiPublicWhitepaperPdfRoute
   ApiPublicAiProxySplatRoute: typeof ApiPublicAiProxySplatRoute
+  ApiPublicPaymentsWebhookRoute: typeof ApiPublicPaymentsWebhookRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -641,6 +668,13 @@ declare module '@tanstack/react-router' {
       path: '/ecosystem'
       fullPath: '/ecosystem'
       preLoaderRoute: typeof EcosystemRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/genesis': {
+      id: '/genesis'
+      path: '/genesis'
+      fullPath: '/genesis'
+      preLoaderRoute: typeof GenesisRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/mcp': {
@@ -881,6 +915,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicAiProxySplatRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/payments/webhook': {
+      id: '/api/public/payments/webhook'
+      path: '/api/public/payments/webhook'
+      fullPath: '/api/public/payments/webhook'
+      preLoaderRoute: typeof ApiPublicPaymentsWebhookRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -924,6 +965,7 @@ const rootRouteChildren: RootRouteChildren = {
   CommunityRoute: CommunityRoute,
   DisclaimerRoute: DisclaimerRoute,
   EcosystemRoute: EcosystemRoute,
+  GenesisRoute: GenesisRoute,
   McpRoute: McpRoute,
   ResearchRoute: ResearchRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
@@ -948,6 +990,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicResearchSuggestRoute: ApiPublicResearchSuggestRoute,
   ApiPublicWhitepaperPdfRoute: ApiPublicWhitepaperPdfRoute,
   ApiPublicAiProxySplatRoute: ApiPublicAiProxySplatRoute,
+  ApiPublicPaymentsWebhookRoute: ApiPublicPaymentsWebhookRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

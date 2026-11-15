@@ -50,6 +50,13 @@
       "when": 1794658920902,
       "tag": "0006_calendar_source_snapshots",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1794753669506,
+      "tag": "0007_migration",
+      "breakpoints": true
     }
   ]
 }

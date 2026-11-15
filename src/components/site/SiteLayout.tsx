@@ -21,6 +21,7 @@ const LINKS = [
   ...HEADER_LINKS.slice(0, 5),
   { to: "/app/community", label: "Community", app: true },
   { to: "/disclaimer", label: "Disclaimer" },
+  { to: "/genesis", label: "Genesis Access" },
   ...HEADER_LINKS.slice(5),
 ] as const;
 
