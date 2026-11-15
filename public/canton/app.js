@@ -495,8 +495,8 @@ function adoption() {
   const opt = (v, l, cur) => `<option value="${esc(v)}"${v === cur ? ' selected' : ''}>${esc(l)}</option>`;
   const match = p => (!A.cat || (p.categories || []).includes(A.cat)) && (!A.stage || p.adoption.stage === A.stage) && (!A.news || p.adoption.news_mentions > 0) && (!A.q || p.name.toLowerCase().includes(A.q.toLowerCase()));
   view.innerHTML = `<div class="eyebrow">Institutional adoption index</div><h1>Adoption evidence ladder</h1>
-  <p class="lede">Each project is placed at the highest stage for which a sentence exists in the official directory or canton.network news. Stages are assigned by published keyword rules and quote the sentence that triggered them.</p>
-  <div class="banner"><b>Read this as “what has been claimed”, not “what is true”.</b> No transaction volume, deployment or commercial activity is independently verified in this build, and no on-chain data is connected. A “production” or “volume” stage means a source used that language about the project.</div>
+  <p class="lede dv-lede">Each project is placed at the highest stage for which a sentence exists in the official directory or canton.network news. Stages are assigned by published keyword rules and quote the sentence that triggered them.</p>
+  <div class="note"><b>Read this as “what has been claimed”, not “what is true”.</b><p>No transaction volume, deployment or commercial activity is independently verified in this build, and no on-chain data is connected. A “production” or “volume” stage means a source used that language about the project.</p></div>
   <div class="card" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
     <input id="aq" type="search" placeholder="Search projects" aria-label="Search projects" value="${esc(A.q)}" style="flex:1;min-width:160px">
     <select id="acat" aria-label="Filter by category">${opt('', 'All categories', A.cat)}${cats.map(c => opt(c, c, A.cat)).join('')}</select>
