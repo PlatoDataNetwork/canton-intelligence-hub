@@ -1,26 +1,2 @@
-import type { Candidate } from "./cip-math";
-
-export const CANDIDATES: Candidate[] = [
-  { id: "canton-network", pid: null, name: "Canton Coin", symbol: "CC", native: true },
-  { id: "bitsafe-bridged-wrapped-bitcoin-canton", pid: "cbtc", name: "CBTC (BitSafe)", symbol: "CBTC", native: true },
-  { id: "chainlink", pid: "chainlink", name: "Chainlink", symbol: "LINK" },
-  { id: "layerzero", pid: "layerzero", name: "LayerZero", symbol: "ZRO" },
-  { id: "pyth-network", pid: "pyth", name: "Pyth Network", symbol: "PYTH" },
-  { id: "redstone-oracles", pid: "redstone", name: "RedStone", symbol: "RED" },
-  { id: "wormhole", pid: "wormhole", name: "Wormhole", symbol: "W" },
-  { id: "solv-protocol", pid: "solv-protocol", name: "Solv Protocol", symbol: "SOLV" },
-  { id: "frax-share", pid: "frax", name: "Frax", symbol: "FRAX" },
-  { id: "connect-token-wct", pid: "walletconnect", name: "WalletConnect", symbol: "WCT" },
-  { id: "goat-network", pid: "goat-network", name: "GOAT Network", symbol: "GOATED" },
-  { id: "thetanuts-finance", pid: "thetanuts", name: "Thetanuts Finance", symbol: "NUTS" },
-  { id: "node-2", pid: "nodeops", name: "NodeOps", symbol: "NODE" },
-  { id: "houdini-swap", pid: "houdini-swap", name: "Houdini Swap", symbol: "LOCK" },
-  { id: "trakx", pid: "trakx", name: "Trakx", symbol: "TRKX" },
-  { id: "rize", pid: "t-rize", name: "T-RIZE", symbol: "RIZE", connection: "Canton validator and tokenization builder", source: "https://www.canton.network/news/t-rize-group-strengthens-leadership-with-institutional-tokenization-of-structured-financial-products-on-canton-network" },
-  { id: "lombard-protocol", pid: null, name: "Lombard", symbol: "BARD", connection: "Canton validator; BARD is on Ethereum", source: "https://www.lombard.finance/blog/lombard-joins-canton-network-as-validator-expanding-institutional-bitcoin-use-cases-in-the-canton-ecosystem/" },
-  { id: "hackenai", pid: "hacken", name: "Hacken", symbol: "HAI", connection: "Canton security audit provider", source: "https://hacken.io/network/canton/" },
-  { id: "mintify", pid: "mintify", name: "Mintify", symbol: "MINT", connection: "Validator participation announced; public price feed unverified", source: "https://mintify.com/news/mintify-joins-canton-network-as-a-validator" },
-  { id: "crypto-com-chain", pid: "crypto-com", name: "Cronos / Crypto.com", symbol: "CRO", connection: "Crypto.com is directory-listed as a Canton validator; CRO is not Canton-native", source: "https://www.canton.network/ecosystem" },
-  { id: "xreserve-bridged-usdc-canton", pid: "usdc", name: "USDCx", symbol: "USDCX", stable: true },
-  { id: "usd1-wlfi", pid: "usd1", name: "USD1", symbol: "USD1", stable: true },
-];
+/** Backtesting compatibility entry; candidates are shared with the protocol and short tools. */
+export { CANDIDATES } from "./cip-basket";

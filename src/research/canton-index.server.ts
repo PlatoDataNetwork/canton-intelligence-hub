@@ -2,8 +2,8 @@ import { createClient } from "@supabase/supabase-js";
 import { buildProtocol, eligibility, RULES, type Market, type Snapshot } from "./cip-math";
 export { RULES } from "./cip-math";
 
-import { CANDIDATES } from "./cip-candidates";
-export { CANDIDATES } from "./cip-candidates";
+import { CANDIDATES } from "./cip-basket";
+export { CANDIDATES } from "./cip-basket";
 
 
 function publicClient() {

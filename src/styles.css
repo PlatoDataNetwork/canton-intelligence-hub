@@ -334,3 +334,44 @@ html[data-theme=light] .site-hero::after { background: radial-gradient(ellipse a
 }
 .site-drawer-theme { display: flex; align-items: center; justify-content: space-between; margin-top: 14px; color: var(--s-ink2); font-size: 14px; }
 @media (max-width: 820px) { .site-theme-slot { display: none; } }
+
+/* CIP fixed-entry short tool uses the dashboard's inherited theme tokens. */
+.ci-main .short-sim { min-width: 0; letter-spacing: 0; }
+.short-sim * { min-width: 0; letter-spacing: 0; }
+.short-sim h1 { letter-spacing: 0; }
+.short-links { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; color: var(--ink2); }
+.short-links > span { flex: 1; font-size: 12px; }
+.short-links a { color: var(--blue2); }
+.short-sim p { color: var(--ink2); line-height: 1.65; }
+.short-warning { display: flex; align-items: flex-start; gap: 12px; border-left: 3px solid var(--warn); background: var(--panel2); padding: 14px 18px; margin: 18px 0; }
+.short-warning svg { flex: none; width: 21px; color: var(--warn); margin-top: 3px; }
+.short-warning p { margin: 0; font-size: 13px; }
+.short-warning strong { color: var(--ink); }
+.short-controls { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 16px; border-block: 1px solid var(--line); padding: 22px 0; margin-top: 24px; }
+.short-controls label { display: grid; gap: 8px; font-size: 12px; color: var(--ink2); }
+.short-controls input { width: 100%; height: 42px; border: 1px solid var(--line2); background: var(--panel); color: var(--ink); border-radius: 6px; padding: 8px 12px; font: 14px var(--mono); }
+.short-controls input:focus { outline: 2px solid var(--blue2); outline-offset: 1px; }
+.short-actions { display: flex; gap: 10px; grid-column: 1/-1; }
+.short-sim .short-button { border: 1px solid var(--line2); background: var(--panel); color: var(--ink); box-shadow: none; }
+.short-sim .short-button:hover { background: var(--panel2); }
+.short-sim .short-button.primary { background: var(--blue-bg); color: var(--blue2); border-color: var(--blue2); }
+.short-note { font-size: 12px; }
+.short-metrics { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 12px; margin: 24px 0; }
+.short-metrics > div { border: 1px solid var(--line); border-radius: 8px; background: var(--panel); padding: 18px; }
+.short-metrics span { display: block; color: var(--ink2); font-size: 12px; }
+.short-metrics strong { display: block; font: 500 22px var(--mono); margin-top: 10px; overflow-wrap: anywhere; }
+.short-section { border-top: 1px solid var(--line); padding: 24px 0 10px; }
+.short-section h2 { font-size: 18px; font-weight: 600; margin: 0; }
+.short-section > p { font-size: 13px; margin: 10px 0 18px; }
+.short-plot { width: 100%; max-width: 100%; height: 310px; overflow: hidden; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; }
+.short-tooltip .recharts-default-tooltip { background: var(--panel2) !important; border-color: var(--line2) !important; border-radius: 6px; color: var(--ink); font-size: 12px; }
+.short-tooltip .recharts-tooltip-label { color: var(--ink); }
+.short-sim .recharts-legend-wrapper { font-size: 12px; }
+.short-table { max-width: 100%; overflow-x: auto; overscroll-behavior-x: contain; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); }
+.short-table table { min-width: 780px; }
+.short-table small { display: block; color: var(--ink3); font-size: 11px; }
+.short-table td { font-variant-numeric: tabular-nums; }
+.short-assumptions dt { font-weight: 600; font-size: 14px; margin-top: 18px; }
+.short-assumptions dd { color: var(--ink2); font-size: 13px; line-height: 1.7; margin: 6px 0 0; }
+@media (max-width: 1100px) { .short-controls, .short-metrics { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media (max-width: 520px) { .short-controls { grid-template-columns: minmax(0,1fr); } .short-links > span { flex-basis: 100%; order: 3; } .short-metrics > div { padding: 12px; } .short-metrics strong { font-size: 17px; } .short-plot { height: 280px; } .short-warning { padding: 12px; } }
