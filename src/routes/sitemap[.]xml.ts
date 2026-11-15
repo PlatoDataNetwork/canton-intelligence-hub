@@ -1,14 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-// Visitor-facing host (see project memory: links stay on canton.w3ai.io).
-const BASE_URL = "https://canton.w3ai.io";
-
-// Public, indexable pages. Add new public pages here.
-const PATHS = [
-  "/", "/about", "/ecosystem", "/cip-index", "/research", "/community", "/disclaimer", "/api-docs",
-  "/app", "/app/registry", "/app/research", "/app/spotlight", "/app/whitepapers",
-  "/app/calendar", "/app/backtest", "/app/search",
-];
+import { INDEXABLE_PATHS as PATHS, SITE_URL as BASE_URL } from "@/lib/seo";
 
 export const Route = createFileRoute("/sitemap.xml")({
   server: {

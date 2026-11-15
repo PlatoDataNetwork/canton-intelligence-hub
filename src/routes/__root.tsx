@@ -1,3 +1,4 @@
+import { canonicalFor } from "@/lib/seo";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
@@ -78,8 +79,10 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
   );
 }
 
+const canonicalLinks = (p?: string) => { const c = canonicalFor(p); return c ? [{ rel: "canonical", href: c }] : []; };
+
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
-  head: () => ({
+  head: ({ matches }) => ({
     // Replace these placeholders with the app's name and description when first building the app.
     // Each content route, / included, must still set its own head(). Never add og:image or
     // twitter:image here: every page without its own would inherit the root's preview image.
@@ -96,6 +99,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:site", content: "@Lovable" },
     ],
     links: [
+      ...canonicalLinks(matches[matches.length - 1]?.pathname),
       {
         rel: "stylesheet",
         href: appCss,
