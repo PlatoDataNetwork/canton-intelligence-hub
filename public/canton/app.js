@@ -579,7 +579,7 @@ function adoption() {
 }
 
 function divergence() {
-  const D = state.dv2 || (state.dv2 = { x: 'vis', y: 'build', side: 'all', q: '', sel: '' });
+  const D = state.dv2 || (state.dv2 = { x: 'vis', y: 'build', side: 'all', qside: 'all', q: '', sel: '' });
   const now = R.generated_at * 1000, day = 864e5;
   const base = R.projects.map(p => { const g = projGh(p.id), an = g.an;
     const dates = p.news.map(i => Date.parse(R.news[i].published || '')).filter(Boolean);
@@ -611,7 +611,8 @@ function divergence() {
   <div class="note"><b>Percentiles, not verdicts.</b><p>Indices rank projects against each other using public sources only (canton.network news, the official directory and linked GitHub repositories). Private repositories, social media and on-chain activity are not measured, so a gap is a research prompt, not evidence of performance or misconduct.</p></div>
   <div class="kpis">${ins('Projects scored', scored.length, `${base.length - scored.length} more have visibility only`, 'Projects with at least one linked public GitHub repository, so both a Visibility and a Build index can be computed. The rest have news or an adoption stage but no public code.')}${ins('Visibility ahead', louder.length, 'gap of 25+ points', 'Count of projects whose Visibility index exceeds their Build index by 25 percentile points or more (Gap = Visibility − Build ≥ 25).')}${ins('Build ahead', builders.length, 'gap of 25+ points', 'Count of projects whose Build index exceeds their Visibility index by 25 points or more (Gap ≤ −25).')}${ins('Aligned', aligned.length, 'within 25 points', 'Projects whose two indices are within 25 percentile points of each other.')}${louder[0] ? ins('Largest visibility lead', esc(louder[0].p.name), `+${r0(louder[0].gap)} pts`, 'The scored project with the highest positive Gap: its news and adoption percentiles sit furthest above its engineering percentiles.') : ''}${builders[0] ? ins('Largest build lead', esc(builders[0].p.name), `${r0(builders[0].gap)} pts`, 'The scored project with the most negative Gap: its engineering percentiles sit furthest above its public visibility.') : ''}</div>
   <div class="grid g2">
-    <div class="card" style="display:flex;flex-direction:column"><h2>Quadrant map</h2><p class="sub">Every scored project placed by its two indices, split at the 50th percentile. Hover a quadrant for its rule; click a name.</p><div id="dvfly" style="flex:1;display:flex"></div></div>
+    <div class="card" style="display:flex;flex-direction:column"><h2>Quadrant map</h2><p class="sub">Pick a signal to filter. Each project sits by its two indices, split at 50.</p>
+      <div style="display:flex;gap:8px;margin-bottom:8px"><select id="dvqside" aria-label="Filter quadrant map" style="flex:1;min-width:0">${[['all', 'All signals', scored.length], ['vis', 'Visibility ahead', louder.length], ['build', 'Build ahead', builders.length], ['aligned', 'Aligned', aligned.length]].map(([k, l, n]) => `<option value="${k}"${D.qside === k ? ' selected' : ''}>${l} (${n})</option>`).join('')}</select></div><div id="dvfly" style="flex:1;display:flex"></div></div>
     <div class="card"><h2>Indicator explorer</h2><p class="sub">Pick any two indicators. Values are percentiles (0–100).</p>
       <div style="display:flex;gap:8px;margin-bottom:8px">${['x', 'y'].map(a => `<select id="dv${a}" aria-label="${a} axis" style="flex:1;min-width:0;width:50%">${Object.entries(AX).map(([k, l]) => `<option value="${k}"${D[a] === k ? ' selected' : ''}>${a.toUpperCase()}: ${l}</option>`).join('')}</select>`).join('')}</div><div id="dvplot"></div></div>
   </div>
@@ -622,13 +623,14 @@ function divergence() {
   <div id="dvtable"></div>
   <div class="card"><h2>How the indices work</h2><div class="rule-list">${[['warn', 'Visibility index', 'Average percentile of news items in 180 days, days since the latest news item (fewer is better) and highest evidenced adoption stage.'], ['blue', 'Build index', 'Average percentile of weighted developer momentum, contributors and human commits in 90 days, tagged releases in 12 months and days since the last commit (fewer is better).'], ['good', 'Gap', 'Visibility minus Build. 25 points or more in either direction is flagged; missing indicators are skipped, never counted as zero.']].map(([k, n, d]) => `<div class="rule">${dot(k)}<div><b>${n}</b><p>${d}</p></div></div>`).join('')}</div></div>`;
   const sel = () => base.find(x => x.p.id === D.sel) || louder[0] || builders[0] || base[0];
-  const fly = () => { const Q = [
+  const fly = () => { const qf = { all: () => true, vis: x => x.gap >= 25, build: x => x.gap <= -25, aligned: x => Math.abs(x.gap) < 25 }[D.qside || 'all'];
+    const qscored = scored.filter(qf); const Q = [
       ['Leaders', 'good', x => x.vis >= 50 && x.build >= 50, 'Visibility ≥ 50 and Build ≥ 50: well covered in news and adoption evidence, and above-median public engineering.'],
       ['Louder than built', 'warn', x => x.vis >= 50 && x.build < 50, 'Visibility ≥ 50 but Build < 50: public profile is above median while measurable engineering is below. Development may be private or partner-led.'],
       ['Quiet builders', 'blue', x => x.vis < 50 && x.build >= 50, 'Visibility < 50 but Build ≥ 50: above-median commits, contributors and releases with little news — a possible early signal.'],
       ['Early / low signal', '', x => x.vis < 50 && x.build < 50, 'Both indices below 50: limited public news and limited public engineering in the measured windows.']];
-    const cell = ([t, c, f, d]) => { const ps = scored.filter(f).sort((a, b) => (b.vis + b.build) - (a.vis + a.build)), n = ps.length;
-      return `<div data-tip="${tip(t, d + ` ${n} of ${scored.length} scored projects (${scored.length ? Math.round(100 * n / scored.length) : 0}%).`)}" style="border:1px solid var(--line);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:6px;background:color-mix(in srgb, ${c === 'warn' ? 'var(--warn, #f5a524)' : c === 'blue' ? 'var(--blue)' : c === 'good' ? 'var(--good, #3ecf8e)' : 'var(--ink3)'} 8%, transparent);min-width:0">
+    const cell = ([t, c, f, d]) => { const ps = qscored.filter(f).sort((a, b) => (b.vis + b.build) - (a.vis + a.build)), n = ps.length;
+      return `<div data-tip="${tip(t, d + ` ${n} of ${qscored.length} shown projects (${qscored.length ? Math.round(100 * n / qscored.length) : 0}%).`)}" style="border:1px solid var(--line);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:6px;background:color-mix(in srgb, ${c === 'warn' ? 'var(--warn, #f5a524)' : c === 'blue' ? 'var(--blue)' : c === 'good' ? 'var(--good, #3ecf8e)' : 'var(--ink3)'} 8%, transparent);min-width:0">
         <div style="display:flex;justify-content:space-between;align-items:baseline;gap:6px"><span style="font-size:12.5px;color:var(--ink2)">${dot(c)} ${t}</span><b style="font-size:22px">${n}</b></div>
         <div style="display:flex;flex-direction:column;gap:3px">${ps.slice(0, 5).map(x => `<span data-sel="${esc(x.p.id)}" data-tip="${tip(x.p.name, `Visibility ${r0(x.vis)} · Build ${r0(x.build)} · Gap ${(x.gap > 0 ? '+' : '') + r0(x.gap)}`)}" style="cursor:pointer;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;${D.sel === x.p.id ? 'font-weight:700;color:var(--ink)' : 'color:var(--ink2)'}">${esc(x.p.name)}</span>`).join('') || '<span class="src">None</span>'}${n > 5 ? `<span class="src">+${n - 5} more</span>` : ''}</div></div>`; };
     document.getElementById('dvfly').innerHTML = `<div style="flex:1;display:grid;grid-template-columns:auto 1fr 1fr;grid-template-rows:1fr 1fr auto;gap:8px;width:100%">
@@ -658,6 +660,7 @@ function divergence() {
   const bind = () => view.querySelectorAll('[data-sel]').forEach(e => e.onclick = () => { D.sel = e.dataset.sel; redraw(); document.getElementById('dvdetail').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); });
   const redraw = () => { fly(); plot(); detail(); table(); bind(); };
   document.getElementById('dvside').onchange = e => { D.side = e.target.value; divergence(); };
+  document.getElementById('dvqside').onchange = e => { D.qside = e.target.value; fly(); bind(); };
   ['x', 'y'].forEach(a => document.getElementById('dv' + a).onchange = e => { D[a] = e.target.value; plot(); bind(); });
   document.getElementById('dvq').oninput = e => { D.q = e.target.value; table(); bind(); };
   redraw();
