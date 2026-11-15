@@ -9,7 +9,7 @@ type Nav = { push: (href: string) => void; replace: (href: string) => void };
 type CIHT = { host: boolean; hash: string; replace: (v: string) => void; quiet: (v: string) => void; listen: (f: () => void) => void; abs: (u: string) => string; scroller: HTMLElement | null };
 declare global { interface Window { CIH?: CIHT; CIMarkdown?: { toHtml: typeof toHtml } } }
 
-const SCRIPTS = ["analytics.js?v=1", "research.config.js?v=2", "research.js?v=6", "embeddable.js?v=1", "company.js?v=107", "feed.js?v=28", "math/katex.min.js", "whitepaper.js?v=11", "deck.js?v=4", "universe.js?v=orb3", "explorer.js?v=7", "cip-chart.js?v=2", "cip-nav.js?v=2", "canton-index.js?v=13", "calendar.js?v=4", "app.js?v=57"];
+const SCRIPTS = ["analytics.js?v=1", "research.config.js?v=2", "research.js?v=7", "embeddable.js?v=1", "company.js?v=108", "feed.js?v=30", "math/katex.min.js", "whitepaper.js?v=12", "deck.js?v=4", "universe.js?v=orb3", "explorer.js?v=8", "cip-chart.js?v=2", "cip-nav.js?v=2", "canton-index.js?v=13", "calendar.js?v=4", "app.js?v=57"];
 const STYLES = ["host.css?v=3", "math/katex.min.css", "cip-chart.css?v=4", "calendar.css?v=3"];
 
 let current = "";
