@@ -45,7 +45,8 @@ export function startLegacy(path: string, scroller: HTMLElement) {
   if (started) { if (listeners.length) listeners.forEach((f) => f()); return; }
   started = true;
   for (const href of STYLES) { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/canton/" + href; document.head.appendChild(l); }
-  SCRIPTS.reduce((p, s) => p.then(() => load(s)), Promise.resolve()).catch(() => {
+  // async=false keeps execution order while all files download in parallel.
+  Promise.all(SCRIPTS.map(load)).catch(() => {
     const v = document.getElementById("view");
     if (v) v.innerHTML = '<h1>Dashboard not loaded</h1><p class="lede">Refresh the page to try again.</p>';
   });
