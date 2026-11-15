@@ -288,7 +288,7 @@ LINK alone is 51% of the included basket's aggregate market capitalisation but r
 The protocol's native token is **CIPX**. Its design parameters are deliberately simple:
 
 - **Fixed supply: 100,000,000 CIPX.** No further issuance is part of the design; the supply cap is a constant, not a policy that can be revisited.
-- **Starting reference price: $0.01 per CIPX.** At the fixed supply this implies an initial modelled token value of **$1,000,000** across the full 100,000,000 tokens.
+- **Starting reference price: $0.01 per CIPX — a hypothetical design assumption.** This figure is an arbitrary modelling starting point, not a market price and not a guaranteed redemption value. At the fixed supply it implies an initial modelled token value of **$1,000,000** across the full 100,000,000 tokens.
 
 :::equation CIPX starting value from fixed supply and starting price
 \begin{aligned}

@@ -37,7 +37,7 @@ function CipIndex() {
           <div className="site-card">
             <span className="site-kind">Starting reference price</span>
             <h3>$0.01 per CIPX</h3>
-            <p>The model starts CIPX at one cent, implying an initial modelled value of $1,000,000 across the full fixed supply.</p>
+            <p>A hypothetical design assumption — not a market price and not a guaranteed redemption value. It implies an initial modelled value of $1,000,000 across the full fixed supply.</p>
           </div>
           <div className="site-card">
             <span className="site-kind">Status</span>
