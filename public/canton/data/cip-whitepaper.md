@@ -10,7 +10,7 @@ Canton Index Protocol (CIP) is an open-source reference basket and research fram
 
 The CIP Index is a daily-rebalanced basket of 13 assets — Canton Coin plus 12 screened ecosystem tokens — anchored to a base value of 1,000 on **13 November 2026**. Canton Coin resets to 50.0000% at every observation; each eligible ecosystem asset resets to 4.1667%. The basket is rebalanced every day at 00:00 UTC, so weights drift intraday and are restored at the next reset. The modelled CIP token NAV in USD equals the index value divided by 100,000.
 
-*The Canton Index Protocol treats Canton Coin and the tokens of Canton-connected projects as a single ecosystem basket — one benchmark in which the native asset carries half the net asset value and the connected economy carries the other half. — CIP Whitepaper, § 2.1*
+*The Canton Index Protocol treats Canton Coin and the tokens of Canton-connected projects as a single ecosystem basket — one benchmark in which the native asset carries half the net asset value and the connected economy carries the other half. — CIP Whitepaper, Section 2.1*
 
 ## Coverage universe
 
@@ -42,7 +42,7 @@ CIP publishes machine-readable endpoints so LLM-powered assistants and MCP-compa
 - `/canton/data/registry.json` — Canton project registry
 - `llms.txt` · `robots.txt` — crawler and assistant guidance
 
-A public Model Context Protocol (MCP) server exposes index state as typed tools rather than prose. The figures in this paper were produced through it; see §5.
+A public Model Context Protocol (MCP) server exposes index state as typed tools rather than prose. The figures in this paper were produced through it; see Section 5.
 
 ## External references
 
@@ -65,11 +65,11 @@ By the Canton Open Intelligence research desk. Reviewed by the CIP contributor w
 
 The Canton Network has a measurement problem. Its native asset, Canton Coin, is one instrument among a growing set of tokens whose issuers build on, bridge to, or settle through Canton. No single number tells you how that ecosystem is doing.
 
-CIP is a daily-rebalanced, self-financing reference basket that fixes Canton Coin at 50% of net asset value and spreads the remaining 50% equally across every registry token clearing a published liquidity screen. It is a **measurement instrument, not a product**: no token has been issued, no reserves are custodied, and the economic model in §4 is explicitly a model.
+CIP is a daily-rebalanced, self-financing reference basket that fixes Canton Coin at 50% of net asset value and spreads the remaining 50% equally across every registry token clearing a published liquidity screen. It is a **measurement instrument, not a product**: no token has been issued, no reserves are custodied, and the economic model in Section 4 is explicitly a model.
 
 Index level**1,000.00***at inception* Canton Coin**50.0000%***of net asset value* Ecosystem assets**12 × 4.1667%***equal-dollar* Screened out**9***of 22 candidates* Rebalance**Daily***00:00 UTC*
 
-### §1 The approach
+### 1 The approach
 
 Three design commitments separate CIP from a conventional crypto index.
 
@@ -87,9 +87,9 @@ The index starts at 1,000 on its first live observation and compounds forward fr
 
 ### What this buys
 
-A reading that answers "how is the Canton ecosystem trading, with the native asset carrying half the weight?" rather than "how is the largest Canton-adjacent token trading?" — at the capacity cost quantified in §4.2.
+A reading that answers "how is the Canton ecosystem trading, with the native asset carrying half the weight?" rather than "how is the largest Canton-adjacent token trading?" — at the capacity cost quantified in Section 4.2.
 
-### §2 Methodology of the CIP basket
+### 2 Methodology of the CIP basket
 
 ### 2.1 Universe
 
@@ -106,7 +106,7 @@ A candidate enters the basket only if it clears all four tests at the daily obse
 | 3 | Size | ≥ $1,000,000 mkt cap | Excludes assets where a single trade sets the price. |
 | 4 | Not a stablecoin | excluded by class | A pegged asset carries no ecosystem signal and dampens the index mechanically. |
 
-Tests 2 and 3 apply to non-native assets only. Assets issued natively on Canton are exempt, on the reasoning that an on-ledger native asset's economic relevance to Canton does not depend on secondary-market depth at a third-party venue. §8 reports the one live consequence of that exemption.
+Tests 2 and 3 apply to non-native assets only. Assets issued natively on Canton are exempt, on the reasoning that an on-ledger native asset's economic relevance to Canton does not depend on secondary-market depth at a third-party venue. Section 8 reports the one live consequence of that exemption.
 
 ### 2.3 Target weights
 
@@ -124,7 +124,7 @@ The daily rebalance. Step 3 is self-financing: value is re-divided, never added.
 
 If a *held* asset has no price at the observation, the reset pauses for that day rather than marking the asset to zero. The day is recorded as skipped. Pricing a held asset at zero would book a fictitious −100% and then re-enter the position at an invented level.
 
-### §3 Mathematics
+### 3 Mathematics
 
 ### 3.1 Index recursion
 
@@ -167,7 +167,7 @@ Each constituent's contribution to the move since the last reset, in index point
 
 `c_i = q_i × P_i,t − I_reset × w_i        Σ_i c_i = I_t − I_reset`
 
-### §4 Economic model
+### 4 Economic model
 
 This section describes a hypothetical token. **No CIP token has been issued.** There is no custody, no verified reserve, no circulating supply, no mint and no redemption. Index points are not a market price.
 
@@ -197,7 +197,7 @@ The 50% anchor moves Canton Coin itself into third place among the constraints: 
 
 ### Implication
 
-CIP is sound as a *measurement* instrument at any size, because observation does not consume liquidity. As a *replicable portfolio* it is capacity-constrained to roughly single-digit millions before the daily reset itself would move the prices being measured. Note that the implied $1M basket capital of §4.1 sits just under the $1.62M ceiling: the published model is self-consistent, with little headroom.
+CIP is sound as a *measurement* instrument at any size, because observation does not consume liquidity. As a *replicable portfolio* it is capacity-constrained to roughly single-digit millions before the daily reset itself would move the prices being measured. Note that the implied $1M basket capital of Section 4.1 sits just under the $1.62M ceiling: the published model is self-consistent, with little headroom.
 
 ### 4.3 Weight is independent of size
 
@@ -209,7 +209,7 @@ LINK alone is 51% of the included basket's aggregate market capitalisation but r
 
 ## Data, feeds and programmatic access
 
-### §5 Architecture
+### 5 Architecture
 
 CIP separates four concerns: observation, computation, archival and distribution. Each boundary is a published artefact, so a third party can reproduce the index from the same inputs.
 
@@ -258,7 +258,7 @@ The protocol's primary distribution channel is a public MCP server. Index state 
 - **Adoption & divergence** network analytics
 - **MCP server docs** programmatic access
 
-## §6 Interface
+## 6 Interface
 
 The interface has one obligation above all others: never let a reader mistake a model for a measurement. Every figure is labelled by epistemic status — observed, modelled, or assumed.
 
@@ -296,7 +296,7 @@ The palette is the Canton Open Intelligence system: acid lime on near-black, inv
 - **Type** — Inter 400/500/600/700 · JetBrains Mono 400/500/600
 - **Series** — OKLCH ramp, L ≈ 0.64–0.90, 22 hues
 
-## §7 Constituents
+## 7 Constituents
 
 Twenty-two candidates assessed at the 13 November 2026 observation. Thirteen included; nine screened out.
 
@@ -373,7 +373,7 @@ A capitalisation-weighted basket of the same 13 assets would put roughly 51% in 
 - The thinnest constituents still cap replication in the low single-digit millions.
 - Not a substitute for holding Canton Coin directly, and no token exists to hold.
 
-## §8 Audit
+## 8 Audit
 
 The live index was reconciled against the rules it publishes, then re-derived at the 50% anchor. Weights, screening verdicts and the worked example reproduce exactly. Four observations qualify the reading.
 
@@ -383,7 +383,7 @@ Target weights sum to 1.0000000000. All twelve ecosystem targets equal 0.50/12 t
 
 ### Finding 1 — CBTC enters on the native exemption with a $0 market cap
 
-CBTC is included at 4.1667% while the provider reports a market capitalisation of zero. This is consistent with §2.2, which exempts native assets from the size test, but it means one twenty-fourth of the index is allocated to an asset whose size the protocol cannot currently measure. The exemption is defensible; the unmeasurable input should be disclosed at the constituent level rather than rendered as `$0.00`.
+CBTC is included at 4.1667% while the provider reports a market capitalisation of zero. This is consistent with Section 2.2, which exempts native assets from the size test, but it means one twenty-fourth of the index is allocated to an asset whose size the protocol cannot currently measure. The exemption is defensible; the unmeasurable input should be disclosed at the constituent level rather than rendered as `$0.00`.
 
 ### Finding 2 — Three exclusions are labelled with one of two failed tests
 
@@ -401,15 +401,15 @@ At the time of audit the index held a single print (1,000.00 at inception), so s
 
 Reserve verification, custody and redemption are out of scope because none exists: the token is unissued by design. Fees, slippage, taxes, staking yield and custody costs are excluded from the index by construction and are not modelled here either.
 
-## §9 Limitations, caveats and open questions
+## 9 Limitations, caveats and open questions
 
-To be clear, the CIP basket is not a hedged product and not a diversified one. However, the 50% anchor is a deliberate statement about what is being measured rather than an attempt to spread risk. It is worth noting that the basket is rebalanced daily, so weights are restored rather than allowed to ratchet — but that discipline is also what makes the capacity ceiling in §4.2 binding, since every reset trades. It depends on the reader whether these trade-offs are acceptable; nothing here is investment advice.
+To be clear, the CIP basket is not a hedged product and not a diversified one. However, the 50% anchor is a deliberate statement about what is being measured rather than an attempt to spread risk. It is worth noting that the basket is rebalanced daily, so weights are restored rather than allowed to ratchet — but that discipline is also what makes the capacity ceiling in Section 4.2 binding, since every reset trades. It depends on the reader whether these trade-offs are acceptable; nothing here is investment advice.
 
 - **Single-asset concentration.** Half the net asset value is Canton Coin. Index volatility is substantially Canton Coin volatility, and a native-asset shock passes through at 50 cents on the dollar.
 - **Single-ecosystem correlation.** Constituents are selected for a shared relation to one network. Diversification across thirteen names is not diversification across thirteen risks.
 - **Daily granularity.** One observation per day. Intraday moves between resets are invisible to the index and to every statistic derived from it.
 - **Provider dependence.** Prices are one public provider's near-midnight observations, not certified closes. Provider outages become skipped days.
-- **Frictionless assumption.** No fees, slippage, spread, tax or custody cost. §4.2 shows slippage is material at even modest size.
+- **Frictionless assumption.** No fees, slippage, spread, tax or custody cost. Section 4.2 shows slippage is material at even modest size.
 - **Membership instability.** A small-cap constituent can fail the screen on a quiet day and re-enter later, producing turnover unrelated to any change in the project.
 - **No yield.** Staking rewards and token emissions are not accrued. Constituents with meaningful emissions are understated on a total-return basis.
 - **Equal weight amplifies the tail.** Within the ecosystem sleeve the smallest constituent carries the same weight as the largest and will dominate that sleeve's realised volatility.
@@ -421,7 +421,7 @@ To be clear, the CIP basket is not a hedged product and not a diversified one. H
 - CoinGecko — public USD quote provider for all constituent prices
 - Bitcoin Whitepaper — Satoshi Nakamoto, 2008
 
-**Status.** Reference basket. No CIP token has been issued; no custody, verified reserve, circulating supply, mint or redemption is connected to this index. Index points are not a token market price, and the modelled NAV in §4 rests on an assumed basket capital.
+**Status.** Reference basket. No CIP token has been issued; no custody, verified reserve, circulating supply, mint or redemption is connected to this index. Index points are not a token market price, and the modelled NAV in Section 4 rests on an assumed basket capital.
 
 **Data.** Public CoinGecko USD quotes, observed 13 November 2026. Constituent figures and rules retrieved from the live Canton Index Protocol endpoint and reconciled against the published rules block. Weights re-derived at a 50% Canton Coin anchor. No backfill, no simulated history, no invented sentiment scores.
 

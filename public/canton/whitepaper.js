@@ -75,7 +75,7 @@
 
   const DOCS = {
     'canton-network-ecosystem-deep-dive': { src: 'data/whitepaper.md', short: 'Canton Deep Dive', kicker: 'Infiniti Signals · Community Intelligence Brief', title: 'The Canton Network<br>Ecosystem', subtitle: 'A Deep Dive White Paper', prepared: 'Prepared for the Canton Community Dashboard · November 2026', meta: ['Nov 11, 2026', '@Bryan', '14-page PDF'], pdfs: true },
-    'canton-index-protocol': { src: 'data/cip-whitepaper.md?v=1', short: 'CIP Whitepaper', kicker: 'Canton Index Protocol · Whitepaper', title: 'Canton Index Protocol<br>(CIP)', subtitle: 'Open Intelligence for the Canton Network', prepared: 'Reference basket · token not issued · CC-BY-4.0', meta: ['Nov 13, 2026', '50% Canton Coin', '13 constituents'], pdfs: false },
+    'canton-index-protocol': { src: 'data/cip-whitepaper.md?v=2', short: 'CIP Whitepaper', kicker: 'Canton Index Protocol · Whitepaper', title: 'Canton Index Protocol<br>(CIP)', subtitle: 'Open Intelligence for the Canton Network', prepared: 'Reference basket · token not issued · CC-BY-4.0', meta: ['Nov 13, 2026', '50% Canton Coin', '13 constituents'], pdfs: false },
   };
   async function render({ view, esc, slug: key }) {
     const D = DOCS[key] || DOCS['canton-network-ecosystem-deep-dive'];
