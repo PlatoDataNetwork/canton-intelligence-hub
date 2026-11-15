@@ -11,6 +11,7 @@ const na = why => `<span class="na" data-tip="${esc(why || 'Not published by any
 const host = u => { try { return new URL(u).host.replace(/^www\./, ''); } catch { return u; } };
 const ext = (u, t) => `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(t || host(u))}</a>`;
 let R, G, P = {}, repoBy = {}, state = { period: '90d', regN: 60, regQ: '', regSrc: '', regRole: '', regUtil: '', regStage: '', regSort: 'name', ghSort: 'score', ghScope: 'canton' };
+let IX = null, IXH = null;
 
 const STAGE_LABEL = { listed: 'Listed', announced: 'Announced', pilot: 'Pilot claimed', production: 'Production claimed', measurable: 'Measurable volume claimed', recurring: 'Recurring volume claimed' };
 const VERIF = { listed_by_both: ['Official + independent', 'good'], official_only: ['Official directory', 'blue'], independent_only: ['Independent directory only', 'warn'] };
@@ -148,6 +149,10 @@ function overview() {
   const ghSet = new Set(Object.keys(G.orgs).map(o => o.toLowerCase())); R.projects.forEach(p => p.links.forEach(l => { const o = l.type === 'github' && ghOwner(l.url); if (o) ghSet.add(o); }));
   const ghAccounts = ghSet.size, ghProjects = R.projects.filter(p => p.links.some(l => l.type === 'github') || repoBy[p.id]).length;
   const top = an.filter(r => r.momentum.score != null && (r.seed || r.canton_reference)).sort((a, b) => b.momentum.score - a.momentum.score).slice(0, 8);
+  const ixIn = IX && Array.isArray(IX.constituents) ? IX.constituents.filter(c => c.target > 0).length : null;
+  const ixPrices = IXH && IXH.prices ? IXH.prices : null;
+  const ixObs = ixPrices ? Object.values(ixPrices).reduce((a, v) => a + (Array.isArray(v) ? v.length : 0), 0) : null;
+  const ixAssets = ixPrices ? Object.keys(ixPrices).length : null;
   const f = R.community.forum.stats;
   const caps = [
     ['Project registry', 'live', `${num(c.canonical_projects)} canonical records merged from ${num(c.official_extracted)} official and ${num(c.wiki_extracted)} independent listings`, 'registry'],
@@ -172,10 +177,12 @@ function overview() {
     <a class="kpi kpi-link" href="#/github"><b>${num(G.repos.length)}</b><span>Repositories Tracked</span></a>
     <div class="kpi"><b>${num(c90)}</b><span>Human Commits, 90 Days</span></div>
     <a class="kpi kpi-link" href="#/feed"><b>${num(R.news.length)}</b><span>News Items Indexed</span></a>
-    <a class="kpi kpi-link" href="#/github" aria-label="Open GitHub Stats"><b>${num(ghAccounts)}</b><span>GitHub Stats</span><small>accounts across ${num(ghProjects)} projects · open →</small></a>
-    <a class="kpi kpi-link" href="#/community" aria-label="Open Social Stats"><b>${num(socialLinks.length)}</b><span>Social Stats</span><small>${num(socialProjects)} projects · ${num(socialPlatforms)} platforms · explore →</small></a>
-    <a class="kpi kpi-link" href="#/graph"><b>${num(R.relationships.length)}</b><span>Relationships Mapped</span><small>evidence-cited links · open graph →</small></a>
-    <a class="kpi kpi-link" href="#/research"><b>${num(RESEARCH_DOCS.length)}</b><span>Research Papers</span><small>Infiniti Research · read →</small></a>
+    <a class="kpi kpi-link" href="#/github" aria-label="Open GitHub Stats"><b>${num(ghAccounts)}</b><span>GitHub Stats</span><small>across ${num(ghProjects)} projects</small></a>
+    <a class="kpi kpi-link" href="#/community" aria-label="Open Social Stats"><b>${num(socialLinks.length)}</b><span>Social Stats</span><small>${num(socialProjects)} projects · ${num(socialPlatforms)} platforms</small></a>
+    <a class="kpi kpi-link" href="#/graph"><b>${num(R.relationships.length)}</b><span>Relationships Mapped</span><small>evidence-cited links</small></a>
+    <a class="kpi kpi-link" href="#/research"><b>${num(RESEARCH_DOCS.length)}</b><span>Research Papers</span><small>Infiniti Research</small></a>
+    <a class="kpi kpi-link" href="#/index"><b>${ixIn != null ? num(ixIn) : '—'}</b><span>Index Constituents</span><small>50% CC · 50% ecosystem</small></a>
+    <a class="kpi kpi-link" href="#/index"><b>${ixObs != null ? num(ixObs) : '—'}</b><span>Market Observations</span><small>${ixAssets != null ? num(ixAssets) + ' assets · daily prices' : 'daily prices'}</small></a>
   </div></div>
   <div class="grid g2">
     <div class="card"><h2>Projects by network utility</h2><p class="sub">Tags assigned by the official directory. A project can carry several.</p>${bars(Object.entries(util).sort((a, b) => b[1] - a[1]).map(([label, v]) => ({ label, v, href: '#/registry?util=' + encodeURIComponent(label) })), { unit: 'projects' })}</div>
@@ -833,8 +840,10 @@ function route() {
   if (window.__ciKeepScroll) window.__ciKeepScroll = false; else if (CIH.scroller) CIH.scroller.scrollTo(0, 0); else window.scrollTo(0, 0);
   try { if (parent !== window) parent.postMessage({ type: 'ci:route', path: CIH.hash.replace(/^#\/?/, '') }, location.origin); } catch (e) {}
 }
-Promise.all(['data/registry.json', 'data/github.json', 'research/core-2026.json', 'research/library-2026.json'].map(u => fetch(CIH.abs(u), { cache: 'no-store' }).then(r => { if (!r.ok) throw new Error(u + ' → HTTP ' + r.status); return r.json(); })))
-  .then(([r, g, core, articles]) => { R = r; G = g; RESEARCH_DOCS.push(...core.concat(articles).map(a => ({ ...a, href: '#/research/' + a.id }))); R.projects.forEach(p => P[p.id] = p); G.repos.forEach(x => x.projects.forEach(id => (repoBy[id] ||= []).push(x)));
+const IX_API = (/(^|\.)w3ai\.io$/.test(location.hostname) ? 'https://canton-ecosystem-compass.lovable.app' : '') + '/api/public/canton-index';
+const softJson = u => fetch(u, { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).catch(() => null);
+Promise.all(['data/registry.json', 'data/github.json', 'research/core-2026.json', 'research/library-2026.json'].map(u => fetch(CIH.abs(u), { cache: 'no-store' }).then(r => { if (!r.ok) throw new Error(u + ' → HTTP ' + r.status); return r.json(); })).concat([softJson(IX_API), softJson('/canton/data/canton-index-history.json')]))
+  .then(([r, g, core, articles, ix, ixh]) => { R = r; G = g; IX = ix; IXH = ixh; RESEARCH_DOCS.push(...core.concat(articles).map(a => ({ ...a, href: '#/research/' + a.id }))); R.projects.forEach(p => P[p.id] = p); G.repos.forEach(x => x.projects.forEach(id => (repoBy[id] ||= []).push(x)));
     CIH.listen(route); route(); })
   .catch(e => { view.innerHTML = `<h1>Data not loaded</h1><p class="lede">${esc(e.message)}. Run the pipeline (see README) and serve the project folder over HTTP.</p>`; });
 })();
