@@ -617,7 +617,7 @@ function divergence() {
   </div>
   <div class="card" id="dvdetail"></div>
   <div class="card" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
-    ${[['all', 'All', base.length], ['vis', 'Visibility ahead', louder.length], ['build', 'Build ahead', builders.length], ['aligned', 'Aligned', aligned.length], ['nocode', 'No public code', base.length - scored.length]].map(([k, l, n]) => `<button class="btn dv-chip${D.side === k ? ' on' : ''}" data-side="${k}">${l} <span class="src">${n}</span></button>`).join('')}
+    <select id="dvside" aria-label="Filter projects" style="flex:1;min-width:180px">${[['all', 'All', base.length], ['vis', 'Visibility ahead', louder.length], ['build', 'Build ahead', builders.length], ['aligned', 'Aligned', aligned.length], ['nocode', 'No public code', base.length - scored.length]].map(([k, l, n]) => `<option value="${k}"${D.side === k ? ' selected' : ''}>${l} (${n})</option>`).join('')}</select>
     <input id="dvq" type="search" placeholder="Search projects" aria-label="Search projects" value="${esc(D.q)}" style="flex:1;min-width:150px"></div>
   <div id="dvtable"></div>
   <div class="card"><h2>How the indices work</h2><div class="rule-list">${[['warn', 'Visibility index', 'Average percentile of news items in 180 days, days since the latest news item (fewer is better) and highest evidenced adoption stage.'], ['blue', 'Build index', 'Average percentile of weighted developer momentum, contributors and human commits in 90 days, tagged releases in 12 months and days since the last commit (fewer is better).'], ['good', 'Gap', 'Visibility minus Build. 25 points or more in either direction is flagged; missing indicators are skipped, never counted as zero.']].map(([k, n, d]) => `<div class="rule">${dot(k)}<div><b>${n}</b><p>${d}</p></div></div>`).join('')}</div></div>`;
@@ -657,7 +657,7 @@ function divergence() {
     ${rows.map(x => { const [t, c] = gapTag(x.gap); return `<tr class="row${D.sel === x.p.id ? ' on' : ''}" data-sel="${esc(x.p.id)}"><td><div class="namecell">${logo(x.p)}<b style="font-weight:600">${esc(x.p.name)}</b></div></td><td class="dv-sig">${dot(c)} ${t}</td><td class="n">${r0(x.vis)}</td><td class="n">${r0(x.build)}</td><td class="n"><b>${x.gap == null ? '—' : (x.gap > 0 ? '+' : '') + r0(x.gap)}</b></td><td class="n">${x.has ? x.ind.contrib : '—'}</td><td class="n">${x.has ? x.ind.tags : '—'}</td><td class="n">${x.ind.fresh == null ? '—' : x.ind.fresh + 'd'}</td></tr>`; }).join('') || '<tr><td colspan="8" class="src">No project matches.</td></tr>'}</table></div>${rows.length === 80 ? '<p class="src" style="margin:6px">Showing the 80 largest gaps — search to find others.</p>' : ''}</div>`; };
   const bind = () => view.querySelectorAll('[data-sel]').forEach(e => e.onclick = () => { D.sel = e.dataset.sel; redraw(); document.getElementById('dvdetail').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); });
   const redraw = () => { fly(); plot(); detail(); table(); bind(); };
-  view.querySelectorAll('[data-side]').forEach(b => b.onclick = () => { D.side = b.dataset.side; divergence(); });
+  document.getElementById('dvside').onchange = e => { D.side = e.target.value; divergence(); };
   ['x', 'y'].forEach(a => document.getElementById('dv' + a).onchange = e => { D[a] = e.target.value; plot(); bind(); });
   document.getElementById('dvq').oninput = e => { D.q = e.target.value; table(); bind(); };
   redraw();
