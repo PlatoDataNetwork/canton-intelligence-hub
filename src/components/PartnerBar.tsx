@@ -152,7 +152,7 @@ export function PartnerBar() {
           </svg>
           <input name="q" type="search" placeholder="Search" aria-label="Search the dashboard" />
         </form>
-        <Button variant="outline" type="button" className="pb-agent" data-ow-agent="" aria-haspopup="dialog" aria-expanded="false" title="Ask the Canton Agent">Agent <i aria-hidden="true" /></Button>
+        <Button variant="outline" type="button" className="pb-agent" data-ow-agent="" aria-haspopup="dialog" aria-expanded="false" title="Ask the Canton Agent">Ask CIP <i aria-hidden="true" /></Button>
         <div className="pb-group">
           <DropdownMenu open={langOpen} onOpenChange={setLangOpen}>
             <DropdownMenuTrigger asChild><Button variant="outline" size="icon" className="pb-btn" aria-label="Choose language" title="Choose language">{GlobeIcon}</Button></DropdownMenuTrigger>
