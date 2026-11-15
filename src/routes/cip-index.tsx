@@ -27,6 +27,26 @@ function CipIndex() {
         </div>
       </section>
       <section className="site-sec">
+        <h2 className="site-h2">The native token — CIPX</h2>
+        <div className="site-grid">
+          <div className="site-card">
+            <span className="site-kind">Fixed supply</span>
+            <h3>10,000,000 CIPX</h3>
+            <p>The total supply is fixed at ten million tokens. No further issuance is part of the design.</p>
+          </div>
+          <div className="site-card">
+            <span className="site-kind">Starting reference price</span>
+            <h3>$0.01 per CIPX</h3>
+            <p>The model starts CIPX at one cent, implying an initial modelled value of $100,000 across the full fixed supply.</p>
+          </div>
+          <div className="site-card">
+            <span className="site-kind">Status</span>
+            <h3>Design parameters, not issuance</h3>
+            <p>No CIPX token has been issued: there is no mint, custody, verified reserve or circulating supply. These figures are model assumptions, not observed market facts.</p>
+          </div>
+        </div>
+      </section>
+      <section className="site-sec">
         <h2 className="site-h2">Inside the Canton basket</h2>
         <div className="site-grid">
           {SECTIONS.map(([label, title, description]) => (
