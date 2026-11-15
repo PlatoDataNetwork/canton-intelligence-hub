@@ -175,7 +175,7 @@ function overview() {
     <a class="kpi kpi-link" href="#/github" aria-label="Open GitHub Stats"><b>${num(ghAccounts)}</b><span>GitHub Stats</span><small>accounts across ${num(ghProjects)} projects · open →</small></a>
     <a class="kpi kpi-link" href="#/community" aria-label="Open Social Stats"><b>${num(socialLinks.length)}</b><span>Social Stats</span><small>${num(socialProjects)} projects · ${num(socialPlatforms)} platforms · explore →</small></a>
     <a class="kpi kpi-link" href="#/graph"><b>${num(R.relationships.length)}</b><span>Relationships Mapped</span><small>evidence-cited links · open graph →</small></a>
-    <a class="kpi kpi-link" href="#/research"><b>${num(RESEARCH_DOCS.length)}</b><span>Research Articles</span><small>Infiniti Research · read →</small></a>
+    <a class="kpi kpi-link" href="#/research"><b>${num(RESEARCH_DOCS.length)}</b><span>Research Papers</span><small>Infiniti Research · read →</small></a>
   </div></div>
   <div class="grid g2">
     <div class="card"><h2>Projects by network utility</h2><p class="sub">Tags assigned by the official directory. A project can carry several.</p>${bars(Object.entries(util).sort((a, b) => b[1] - a[1]).map(([label, v]) => ({ label, v, href: '#/registry?util=' + encodeURIComponent(label) })), { unit: 'projects' })}</div>
