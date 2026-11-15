@@ -28,7 +28,9 @@ export function ExplorerPage() {
 
   useEffect(() => {
     let alive = true; const t: ReturnType<typeof setTimeout>[] = [];
-    explorerGet("stats").then(({ body, at, stale }) => alive && setStats({ s: "ok", v: { m: statsModel(body), price: Number(body.cc_price) || 0, at, stale } })).catch((e) => alive && setStats({ s: "error", e: e.message }));
+    // The network source is sometimes slow or busy: retry a few times before showing "Unavailable".
+    const loadStats = (tries: number) => explorerGet("stats").then(({ body, at, stale }) => alive && setStats({ s: "ok", v: { m: statsModel(body), price: Number(body.cc_price) || 0, at, stale } })).catch((e) => { if (!alive) return; if (tries) t.push(setTimeout(() => loadStats(tries - 1), 4000)); else setStats({ s: "error", e: e.message }); });
+    loadStats(4);
     const loadHist = (tries: number) => explorerGet("stats/tx-history", "&window=6m").then(({ body }) => alive && setHist6m(body.history || [])).catch(() => { if (!alive) return; setHistErr(true); if (tries) t.push(setTimeout(() => loadHist(tries - 1), 5000)); });
     t.push(setTimeout(() => loadHist(3), 800));
     fetch(cipApi()).then(async (r) => { const j = await r.json(); if (!r.ok) throw Error(j.error || "Unavailable"); return j; }).then((d) => alive && setIdx({ s: "ok", v: indexTile(d) })).catch(() => alive && setIdx({ s: "error", e: "Unavailable" }));
