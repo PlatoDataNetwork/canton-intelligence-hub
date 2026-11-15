@@ -67,7 +67,13 @@ The Canton Network has a measurement problem. Its native asset, Canton Coin, is 
 
 CIP is a daily-rebalanced, self-financing reference basket that fixes Canton Coin at 50% of net asset value and spreads the remaining 50% equally across every registry token clearing a published liquidity screen. It is a **measurement instrument, not a product**: no token has been issued, no reserves are custodied, and the economic model in Section 4 is explicitly a model.
 
-Index level**1,000.00***at inception* Canton Coin**50.0000%***of net asset value* Ecosystem assets**12 × 4.1667%***equal-dollar* Screened out**9***of 22 candidates* Rebalance**Daily***00:00 UTC*
+| Metric | Value | Context |
+| --- | --- | --- |
+| Index level | **1,000.00** | At inception |
+| Canton Coin | **50.0000%** | Of net asset value |
+| Ecosystem assets | **12 × 4.1667%** | Equal-dollar allocation |
+| Screened out | **9** | Of 22 candidates |
+| Rebalance | **Daily** | 00:00 UTC |
 
 ### 1 The approach
 
