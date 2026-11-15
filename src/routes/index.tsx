@@ -66,6 +66,7 @@ function Home() {
           <div className="site-stat"><b>392</b><span>Projects in the Registry</span></div>
           <div className="site-stat"><b>16k+</b><span>GitHub Repositories Tracked</span></div>
           <div className="site-stat"><b>300+</b><span>On Demand Agents</span></div>
+          <div className="site-stat"><b>On Demand</b><span>Canton Signal Updates</span></div>
         </div>
       </section>
 
