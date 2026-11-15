@@ -43,3 +43,6 @@ html[data-theme] .site-theme-slot{display:contents}html[data-theme] .site-partne
 html[data-theme] .site-burger{display:none}
 @media(max-width:1279px){html[data-theme] .site-links{display:none}html[data-theme] .site-burger{display:inline-flex}html[data-theme] .site-id{flex:1;min-width:0}}
 @media(max-width:767px){html[data-theme] .site-actions>.site-pill{display:none!important}html[data-theme] .site-actions>.owa-btn{display:none!important}html[data-theme] .site-partner img{width:130px;height:auto}html[data-theme] .site-lang{display:block}html[data-theme] .site-actions{gap:4px}html[data-theme] .site-nav-in{gap:8px}}
+
+/* No underline on hover for any link (site + dashboard). */
+html a:hover, html a:focus-visible, html a:hover *, html a:hover span { text-decoration: none !important; }
