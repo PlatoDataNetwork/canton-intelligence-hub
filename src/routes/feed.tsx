@@ -9,7 +9,7 @@ export const Route = createFileRoute("/feed")({
 
 type Item = { id: string; url: string; title: string; description: string | null; host: string | null; source_type: string; published_at: string | null; fetched_at: string | null };
 
-const KIND: Record<string, string> = { github: "GitHub", muse: "Muse briefing", search: "News", site: "Website" };
+const KIND: Record<string, string> = { github: "GitHub", muse: "INFINITI BRIEFING", search: "News", site: "Website" };
 const slugOf = (t: string) => t.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/&/g, " and ").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 90).replace(/-+$/, "") || "story";
 const fmt = (d: string | null) => (d ? new Date(d).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" }) : "Date unavailable");
 
