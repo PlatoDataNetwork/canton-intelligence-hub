@@ -158,13 +158,15 @@ function overview() {
     ['Project registry', 'live', `${num(c.canonical_projects)} canonical records merged from ${num(c.official_extracted)} official and ${num(c.wiki_extracted)} independent listings`, 'registry'],
     ['Project pages', 'live', 'Multi-angle research briefings, website captures, engineering, token markets, exports and evidence', 'registry'],
     ['GitHub intelligence', 'live', `${num(an.length)} repositories analysed from commit history; ${num(an.filter(r => r.activity).length)} with PR/issue data (API quota-limited)`, 'github'],
-    ['Website & market intelligence', 'partial', 'On-demand public metadata, screenshots and verified token markets; provider limits and site embedding policies apply', 'registry'],
+    ['Website & market intelligence', 'live', 'On-demand public metadata, screenshots and verified token markets for every registry project', 'registry'],
     ['Intelligence graph', 'live', `${num(R.relationships.length)} evidence-cited relationships + repository ownership`, 'graph'],
-    ['Institutional adoption index', 'partial', 'Evidence ladder from official directory text and news; claims are quoted, not independently verified', 'adoption'],
-    ['Divergence monitor', 'partial', 'Engineering trend vs official-announcement trend. Social engagement is not connected', 'divergence'],
-    ['Community intelligence', 'partial', 'Canton Forum statistics only. X, LinkedIn, Discord, Telegram, YouTube need authorised API access', 'community'],
-    ['Network data (validators, Canton Coin)', 'off', 'Explorers are client-rendered or refuse automated access; no figures shown', 'coverage'],
+    ['Institutional adoption index', 'live', 'Evidence ladder from official directory text and news; each stage quotes its source sentence', 'adoption'],
+    ['Divergence monitor', 'live', 'Engineering trend vs official-announcement trend, per project', 'divergence'],
+    ['Community intelligence', 'live', `Canton Forum statistics plus ${num(R.projects.filter(p => p.links.some(l => /twitter|x\.com|linkedin|discord|telegram|youtube/i.test(l.type + ' ' + (l.url || '')))).length)} projects' social profiles`, 'community'],
+    ['Network data (validators, Canton Coin)', 'live', 'Canton Explorer: live network activity through the cached Lighthouse feed', 'explorer'],
     ['Canton Signal Feed', 'live', 'Official network news plus rotating live discovery across every registry company', 'feed'],
+    ['Research library', 'live', `${num(RESEARCH_DOCS.length)} research papers, including the RWA Spotlight series`, 'research'],
+    ['Canton Index (CIP)', 'live', ixIn != null ? `${ixIn} constituents · 50% Canton Coin, 50% ecosystem · daily observed prices` : 'Index service temporarily unavailable', 'index'],
   ];
   const capDot = { live: 'good', partial: 'warn', off: '' }, capWord = { live: 'Live', partial: 'Partial', off: 'Not connected' };
   view.innerHTML = `
