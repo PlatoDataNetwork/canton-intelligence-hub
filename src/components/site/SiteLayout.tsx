@@ -56,7 +56,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
           </nav>
           <div className="site-actions">
             <a href="/genesis" className="site-pill">
-              Genesis
+              Genesis <i className="site-dot" />
             </a>
             <a href="/app/feed" className="site-pill">
               Signals <i className="site-dot" />
