@@ -72,7 +72,8 @@ export async function runRewriteBatch(request: Request, opts: { resume?: boolean
   await Promise.all(batch.map(async (url) => {
     try { await rewriteAndStore(request, url); ok++; }
     catch (e) {
-      const code = statusOf(e);
+      // A blocked original page is that story's problem, not an AI credit/permission problem.
+      const code = /Article source request failed/i.test(String((e as Error)?.message)) ? 0 : statusOf(e);
       if (code === 402 || code === 403 || code === 429) pausedReason = code === 429 ? undefined : `AI gateway ${code}: ${(e as Error).message}`;
       if (code === 402 || code === 403 || code === 429) return; // not the story's fault; retry later
       failed++;
