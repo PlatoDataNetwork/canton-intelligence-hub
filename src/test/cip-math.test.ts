@@ -14,6 +14,31 @@ describe("Canton Index Protocol", () => {
     expect((result.units["canton-network"] ?? 0) * 4).toBe(2250 * .5);
   });
   it("excludes stablecoins", () => { expect(eligibility({ ...external, stable: true }, market("a", 1))).not.toBeNull(); });
+  it("fully allocates the basket with target weights summing to one", () => {
+    const weights = targetWeights(["canton-network", "a", "b"]);
+    expect(Object.values(weights).reduce((sum, w) => sum + w, 0)).toBe(1);
+  });
+  it("redistributes current value without creating returns when membership changes", () => {
+    const result = buildProtocol([
+      { day: "2026-11-01", captured_at: "", markets: [market("canton-network", 2), market("a", 4)] },
+      { day: "2026-11-02", captured_at: "", markets: [market("canton-network", 2), market("a", 4), market("b", 3)] },
+    ], candidates);
+    expect(result.series.map(x => x.v)).toEqual([1000, 1000]);
+    expect(result.units["canton-network"]).toBe(250);
+    expect(result.units["a"]).toBe(62.5);
+    expect(result.units["b"]).toBeCloseTo(250 / 3);
+    const markedValue = Object.entries(result.units).reduce((sum, [id, q]) => sum + q * (result.lastMarkets[id]?.current_price ?? 0), 0);
+    expect(markedValue).toBeCloseTo(1000);
+  });
+  it("allows investment losses while remaining self-financing", () => {
+    const result = buildProtocol([
+      { day: "2026-11-01", captured_at: "", markets: [market("canton-network", 2), market("a", 4)] },
+      { day: "2026-11-02", captured_at: "", markets: [market("canton-network", 1), market("a", 4)] },
+    ], candidates);
+    expect(result.series.map(x => x.v)).toEqual([1000, 750]);
+    expect(result.units["canton-network"]).toBe(375);
+    expect(result.units["a"]).toBe(93.75);
+  });
   it("requires at least $100,000 daily volume", () => {
     expect(eligibility(external, { ...market("a", 1), total_volume: 99999 })).not.toBeNull();
     expect(eligibility(external, { ...market("a", 1), total_volume: 100000 })).toBeNull();

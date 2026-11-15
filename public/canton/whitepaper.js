@@ -23,6 +23,16 @@
       if (skippedCover && !headings.length && /^Nov 11, 2026/.test(trimmed)) continue;
       if (!trimmed) continue;
 
+      if (trimmed.startsWith(':::equation ')) {
+        const label = trimmed.slice(12), formula = [];
+        while (i + 1 < lines.length && lines[i + 1].trim() !== ':::') formula.push(lines[++i]);
+        if (i + 1 < lines.length) i++;
+        const tex = formula.join('\n');
+        const math = window.katex.renderToString(tex, { displayMode: true, throwOnError: false, trust: false, output: 'htmlAndMathml' });
+        out.push(`<figure class="wp-equation"><figcaption>${inline(label, esc)}</figcaption><div class="wp-equation-scroll">${math}</div></figure>`);
+        continue;
+      }
+
       const heading = trimmed.match(/^##\s+(.+)$/);
       if (heading) {
         const title = heading[1].trim(), id = 'wp-' + slug(title);
@@ -55,7 +65,7 @@
         continue;
       }
       const paragraph = [trimmed];
-      while (i + 1 < lines.length && lines[i + 1].trim() && !/^(?:#{1,3}\s+|[-*]\s+|\|)/.test(lines[i + 1].trim())) {
+      while (i + 1 < lines.length && lines[i + 1].trim() && !/^(?:#{1,3}\s+|[-*]\s+|\||:::equation )/.test(lines[i + 1].trim())) {
         paragraph.push(lines[++i].trim());
       }
       out.push(`<p>${inline(paragraph.join(' '), esc)}</p>`);
@@ -75,7 +85,7 @@
 
   const DOCS = {
     'canton-network-ecosystem-deep-dive': { src: 'data/whitepaper.md', short: 'Canton Deep Dive', kicker: 'Infiniti Signals · Community Intelligence Brief', title: 'The Canton Network<br>Ecosystem', subtitle: 'A Deep Dive White Paper', prepared: 'Prepared for the Canton Community Dashboard · November 2026', meta: ['Nov 11, 2026', '@Bryan', '14-page PDF'], pdfs: true },
-    'canton-index-protocol': { src: 'data/cip-whitepaper.md?v=3', short: 'CIP Whitepaper', kicker: 'Canton Index Protocol · Whitepaper', title: 'Canton Index Protocol<br>(CIP)', subtitle: 'Open Intelligence for the Canton Network', prepared: 'Reference basket · token not issued · CC-BY-4.0', meta: ['Nov 13, 2026', '50% Canton Coin', '13 constituents'], pdfs: false },
+    'canton-index-protocol': { src: 'data/cip-whitepaper.md?v=4', short: 'CIP Whitepaper', kicker: 'Canton Index Protocol · Whitepaper', title: 'Canton Index Protocol<br>(CIP)', subtitle: 'Open Intelligence for the Canton Network', prepared: 'Reference basket · token not issued · CC-BY-4.0', meta: ['Nov 13, 2026', '50% Canton Coin', '13 constituents'], pdfs: false },
   };
   async function render({ view, esc, slug: key }) {
     const D = DOCS[key] || DOCS['canton-network-ecosystem-deep-dive'];

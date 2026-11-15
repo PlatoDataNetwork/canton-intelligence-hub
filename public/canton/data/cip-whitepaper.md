@@ -136,42 +136,106 @@ If a *held* asset has no price at the observation, the reset pauses for that day
 
 The index level is a chained product of daily basket returns, defined recursively from the prior level — not as a ratio to a single fixed inception price — so membership can change without discontinuity.
 
-`w_CC = 0.50            w_i = 0.50 / N`
-`I_d = I_(d−1) × [ 0.50 · (P_CC,d / P_CC,d−1)`
-`                + (0.50 / N) · Σ_i (P_i,d / P_i,d−1) ]I_d = index level on day d · I₀ = 1,000 at first observation · P_i,d = USD price of constituent i on day d · N = count of eligible non-CC constituents`
+:::equation Daily index return
+\begin{aligned}
+w_{\mathrm{CC}}&=0.50,\qquad w_i=\frac{0.50}{M}\\
+I_d&=I_{d-1}\left[0.50\frac{P_{\mathrm{CC},d}}{P_{\mathrm{CC},d-1}}+\frac{0.50}{M}\sum_{i=1}^{M}\frac{P_{i,d}}{P_{i,d-1}}\right]
+\end{aligned}
+:::
+
+Here **M** is the number of eligible non-CC assets held during the return interval, **I** is the index level, and **P** is the USD valuation price. The first observation is **I₀ = 1,000**. Each price ratio measures one constituent's performance; its prior reset weight determines how much it contributes to the basket.
 
 Because each day contributes a multiplicative factor, returns compound across periods. A constituent joining on day `d` contributes only from day `d+1` onward; its history before joining is never imported.
 
 ### 3.2 The self-financing reset
 
-The reset is a change of units, not an injection of capital. Value the old holdings at today's prices, then buy the new target basket with exactly that value.
+The equations describe a **self-financing portfolio rebalancing model**: the portfolio's existing value is redistributed across constituents without introducing additional capital. The reset changes exposures, not the amount of capital invested.
 
-`V_d     = Σ_i ( q_i,prev × P_i,d )      ← value old units at new prices`
-`q_i,new = V_d × w_i,new / P_i,d        ← re-divide the same value`
-`Σ_i ( q_i,new × P_i,d ) = V_d          ← identity: no capital addedq_i = modelled units of constituent i · V_d = gross basket value on day d. The third line is the self-financing condition and holds by substitution for any weight vector summing to 1.`
+**1. Portfolio valuation before rebalancing**
 
-The identity is what makes the rebalance performance-neutral at the instant it occurs. Rebalancing cannot create or destroy index value; it only changes the exposure carried into the next day.
+:::equation Mark the existing holdings to current prices
+V_d=\sum_{i=1}^{N}q_{i,\mathrm{prev}}P_{i,d}
+:::
+
+The portfolio is marked to current market prices before rebalancing. **V_d** is its value on day **d**, **qᵢ,prev** is the previously held quantity, and **Pᵢ,d** is the current USD price. In this reset proof, **N** counts all constituents, including Canton Coin (13 at inception); an exiting asset has a new weight of zero and an entering asset has a previous quantity of zero.
+
+**2. Calculate new constituent holdings**
+
+:::equation Allocate the same value to the new targets
+q_{i,\mathrm{new}}=\frac{V_d\,w_{i,\mathrm{new}}}{P_{i,d}}
+:::
+
+The portfolio's existing value is allocated according to the new target weights. **wᵢ,new** is constituent i's target share of total value; dividing that allocation by its price gives the new quantity. Prices must be positive, and fractional units may be required.
+
+**3. Verify the self-financing condition**
+
+:::equation Value after the reset equals value before it
+\sum_{i=1}^{N}q_{i,\mathrm{new}}P_{i,d}=V_d
+:::
+
+Substituting the new-holdings equation cancels each constituent's price:
+
+:::equation Proof by substitution
+\begin{aligned}
+\sum_{i=1}^{N}\left(\frac{V_d w_{i,\mathrm{new}}}{P_{i,d}}\right)P_{i,d}
+&=V_d\sum_{i=1}^{N}w_{i,\mathrm{new}}\\
+&=V_d
+\end{aligned}
+:::
+
+This identity holds provided the new target weights sum to one:
+
+:::equation Fully allocated target weights
+\sum_{i=1}^{N}w_{i,\mathrm{new}}=1
+:::
+
+**4. Financial interpretation**
+
+- **No external capital:** rebalancing does not introduce or withdraw capital.
+- **Value conservation:** total portfolio value immediately before and after the frictionless reset remains identical.
+- **Dynamic allocation:** constituent weights can change without mechanically creating portfolio returns.
+
+**5. Important qualification**
+
+The identity assumes **frictionless execution at the same valuation prices**, fractional units where necessary, and no transaction costs, taxes, or market impact. In a live trading environment, transaction costs and execution slippage must be incorporated into the self-financing constraint. These costs can reduce post-trade value even without external capital flows; the reference model does not simulate live execution.
+
+**Self-financing does not mean the portfolio cannot gain or lose value.** It means changes in value arise from investment performance (and, in live trading, trading frictions), rather than external capital contributions or withdrawals. This framework is mathematically appropriate for a self-financing, dynamically rebalanced basket index or model portfolio; it is not evidence of actual custody or issued tokens.
 
 ### 3.3 Worked example
 
 Canton Coin rises 10%; all twelve ecosystem assets are unchanged.
 
-`I_d = 1000 × [ 0.50 × 1.10 + 0.50 × 1.00 ]`
-`    = 1000 × [ 0.550 + 0.500 ]`
-`    = 1000 × 1.050`
-`    = 1050.00          →  +5.00%At the former 25% anchor the same move returned +2.50%. Doubling the Canton Coin weight doubles the index's sensitivity to the native asset, one-for-one.`
+:::equation A 10% Canton Coin rise produces a 5% basket gain
+\begin{aligned}
+I_d&=1000\,[0.50\times1.10+0.50\times1.00]\\
+&=1000\times1.050=1050.00
+\end{aligned}
+:::
+
+The basket gains **5.00%** because Canton Coin contributes half its 10% move. At the former 25% anchor the same move returned +2.50%. Rebalancing then redistributes the resulting 1,050 index-point value; it does not add another return.
 
 ### 3.4 Weight drift between resets
 
 Weights hold their targets only at the instant of the reset. Through the day, constituent `i`'s live weight moves with relative performance:
 
-`w_i,live(t) = w_i,reset × (P_i,t / P_i,reset) / (I_t / I_reset)An asset outperforming the basket gains weight until the next reset restores the target. Intraday drift is a feature of a daily index, not an error.`
+:::equation Live weight follows relative performance
+w_{i,\mathrm{live}}(t)=w_{i,\mathrm{reset}}\frac{P_{i,t}/P_{i,\mathrm{reset}}}{I_t/I_{\mathrm{reset}}}
+:::
+
+An asset outperforming the basket gains weight until the next reset restores the target. The numerator measures the asset's return factor; the denominator measures the whole basket's. Intraday drift is a feature of a daily index, not an error.
 
 ### 3.5 Contribution decomposition
 
 Each constituent's contribution to the move since the last reset, in index points, is the difference between its marked value and its allocated value. Contributions sum exactly to the index change.
 
-`c_i = q_i × P_i,t − I_reset × w_i        Σ_i c_i = I_t − I_reset`
+:::equation Constituent contributions reconcile to the index move
+\begin{aligned}
+c_i&=q_iP_{i,t}-I_{\mathrm{reset}}w_i\\
+\sum_{i=1}^{N}c_i&=I_t-I_{\mathrm{reset}}
+\end{aligned}
+:::
+
+Here **qᵢ** denotes index-model units, not custody holdings. Subtracting the reset allocation from each current marked position isolates its contribution in index points; adding all contributions recovers the basket's total change.
 
 ### 4 Economic model
 
@@ -181,9 +245,15 @@ This section describes a hypothetical token. **No CIP token has been issued.** T
 
 The model assumes a fixed float of 100,000,000 CIP and an assumed initial basket capital. Holdings scale from the index's modelled units and are marked at current prices.
 
-`units_i,modelled = units_i,index × C₀ / I₀`
-`basket_value     = Σ_i ( units_i,modelled × P_i,t )`
-`NAV_per_CIP      = ( basket_value − liabilities ) / 100,000,000C₀ = assumed initial basket capital (USD) · I₀ = 1,000 · liabilities = modelled obligations. C₀ is an assumption, not a verified reserve.`
+:::equation Scale index-model units into an assumed dollar portfolio
+\begin{aligned}
+q_{i,\mathrm{modelled}}&=q_{i,\mathrm{index}}\frac{C_0}{I_0}\\
+B_t&=\sum_{i=1}^{N}q_{i,\mathrm{modelled}}P_{i,t}\\
+\mathrm{NAV}_{\mathrm{per\ CIP}}&=\frac{B_t-L_t}{100{,}000{,}000}
+\end{aligned}
+:::
+
+**C₀** is assumed initial basket capital in USD, **I₀ = 1,000**, **Bₜ** is the modelled dollar basket value and **Lₜ** represents modelled liabilities. First scale the index units by the explicit capital assumption, then mark them to prices, subtract liabilities and divide by the assumed 100,000,000-token float. C₀ is an assumption, not a verified reserve; the float is not verified circulating supply.
 
 Under this weighting Canton Coin is 50% of `basket_value` at every reset, and therefore 50% of modelled NAV. That is the defining property of this version of the index: **half of the token's modelled net asset value is the native asset by construction**, and the other half is the twelve-asset ecosystem sleeve.
 
