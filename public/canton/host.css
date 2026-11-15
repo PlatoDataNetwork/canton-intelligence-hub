@@ -4,7 +4,7 @@
   --ink:#f2f2f3; --ink2:#b4b4ba; --ink3:#7d7d86;
   --blue:#e6ff6a; --blue2:#e6ff6a; --blue-dim:#8ea200; --blue-bg:rgba(230,255,106,.14);
   --good:#3fb47c; --warn:#d9a441; --bad:#e0605a; --neutral:#6f6f78;
-  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --mono:Inter,system-ui,-apple-system,sans-serif;
 }
 .ci-host *{box-sizing:border-box}
 .ci-host{scrollbar-width:thin;scrollbar-color:var(--line2) var(--bg)}
@@ -918,6 +918,8 @@ html[data-theme=light] .ci-host .pc-analyse:hover{background:#e6ff6a;box-shadow:
 .ci-host .srch-meta{flex:none}
 .ci-host .srch-empty p{color:var(--muted);margin:6px 0 0}
 @media(max-width:860px){.ci-host .srch-layout{grid-template-columns:1fr}.ci-host .srch-filters{position:static}}
+.ci-host select:not(.gt_selector){-webkit-appearance:none;appearance:none;padding-right:30px;background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(135deg,var(--ink) 50%,transparent 50%);background-position:calc(100% - 16px) 50%,calc(100% - 11px) 50%;background-size:5px 5px;background-repeat:no-repeat}
+.ci-host select option{background:var(--panel);color:var(--ink)}
 .ci-host .feed-page{animation:companyIn .25s ease}
 .ci-host .feed-head{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;margin-bottom:14px}
 .ci-host .feed-head .lede{margin-bottom:0}

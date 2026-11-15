@@ -143,7 +143,7 @@
           ctx.strokeStyle = L ? 'rgba(0,0,0,.12)' : 'rgba(255,255,255,.12)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x, y1); ctx.lineTo(x, y2); ctx.stroke();
           [[2 * k, y1, d], [2 * k + 1, y2, -d]].forEach(([i, y, z]) => { if (i >= n) return; const e = seq[i]; pts.push({ it: e.it, x, y, z: -z, s: Math.max(2.4, Math.min(7, step * 0.8)) * (0.75 + 0.35 * (z + 1) / 2) }); }); }
         ['#e6ff6a', '#ff6a00'].forEach((c, j) => { ctx.beginPath(); for (let k = 0; k <= pairs; k++) { const x = x0 + k * step + step / 2, a = k * 0.11 + ph, y = cy + (j ? -1 : 1) * Math.sin(a) * A; k ? ctx.lineTo(x, y) : ctx.moveTo(x, y); } ctx.strokeStyle = c + '55'; ctx.lineWidth = 2; ctx.stroke(); });
-        ctx.fillStyle = L ? '#555' : '#888'; ctx.font = '10px ui-monospace,monospace'; ctx.fillText(n + ' bases · ' + ORBITS.filter(o => byOrbit[o.k]).length + ' genes · drag to slide, scroll to zoom', 14, 22);
+        ctx.fillStyle = L ? '#555' : '#888'; ctx.font = '10px Inter,sans-serif'; ctx.fillText(n + ' bases · ' + ORBITS.filter(o => byOrbit[o.k]).length + ' genes · drag to slide, scroll to zoom', 14, 22);
         pts.sort((a, b) => b.z - a.z);
       } else {
         // nebula clusters: each category is its own glowing cloud, items packed sunflower-style

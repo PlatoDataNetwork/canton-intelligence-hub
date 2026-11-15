@@ -221,9 +221,9 @@ html[data-theme=light] *::-webkit-scrollbar-thumb { background: #d2d2ca; border-
 .site-card:hover { border-color: var(--s-accent); transform: translateY(-2px); text-decoration: none; }
 .site-card h3 { font-size: 17px; font-weight: 700; line-height: 1.35; margin: 0; letter-spacing: 0; }
 .site-card p { color: var(--s-ink2); line-height: 1.6; font-size: 12.5px; margin: 0; flex: 1; }
-.site-kind { font: 10px "JetBrains Mono", monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--s-ink3); }
+.site-kind { font: 10px Inter, system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--s-ink3); }
 .site-read { color: var(--s-accent); font-size: 12px; }
-.site-num { font: 10px "JetBrains Mono", monospace; letter-spacing: .08em; color: var(--s-ink3); }
+.site-num { font: 10px Inter, system-ui, sans-serif; letter-spacing: .08em; color: var(--s-ink3); }
 .site-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); border: 1px solid var(--s-line); border-radius: 18px; overflow: hidden; margin-top: 48px; }
 .site-stat { padding: 30px; border-right: 1px solid var(--s-line); }
 .site-stat:last-child { border-right: 0; }
@@ -247,21 +247,21 @@ html[data-theme=light] *::-webkit-scrollbar-thumb { background: #d2d2ca; border-
 .site-partner { display: inline-flex; align-items: center; flex: none; }
 .site-partner img { display: block; height: 32px; width: auto; }
 .site-vr { width: 1px; height: 26px; background: var(--s-line); flex: none; }
-.site-inline { font: 500 13px/1.6 "JetBrains Mono", monospace; color: var(--s-ink); background: var(--s-panel); border: 1px solid var(--s-line); border-radius: 6px; padding: 2px 7px; white-space: nowrap; }
+.site-inline { font: 500 13px/1.6 Inter, system-ui, sans-serif; color: var(--s-ink); background: var(--s-panel); border: 1px solid var(--s-line); border-radius: 6px; padding: 2px 7px; white-space: nowrap; }
 .site-link { color: var(--s-accent); border-bottom: 1px solid color-mix(in oklab, var(--s-accent) 40%, transparent); }
 .site-list { display: grid; gap: 12px; margin-top: 40px; }
 .site-endpoint { border: 1px solid var(--s-line); background: var(--s-panel); border-radius: 14px; padding: 18px 22px; }
 .site-endpoint > div { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
 .site-endpoint p { color: var(--s-ink2); font-size: 14px; line-height: 1.65; margin: 10px 0 0; }
-.site-method { font: 600 10px "JetBrains Mono", monospace; letter-spacing: .12em; padding: 4px 9px; border-radius: 999px; border: 1px solid var(--s-line); color: var(--s-ink2); }
+.site-method { font: 600 10px Inter, system-ui, sans-serif; letter-spacing: .12em; padding: 4px 9px; border-radius: 999px; border: 1px solid var(--s-line); color: var(--s-ink2); }
 .site-method.get { color: var(--s-accent); border-color: color-mix(in oklab, var(--s-lime) 45%, var(--s-line)); }
 .site-method.post { color: var(--s-orange); border-color: color-mix(in oklab, var(--s-orange) 45%, var(--s-line)); }
-.site-tool { font: 600 17px "JetBrains Mono", monospace !important; letter-spacing: -.01em; }
-.site-args { margin-top: 14px; font: 500 11px "JetBrains Mono", monospace; letter-spacing: .06em; color: var(--s-ink2); text-transform: uppercase; }
+.site-tool { font: 600 17px Inter, system-ui, sans-serif !important; letter-spacing: -.01em; }
+.site-args { margin-top: 14px; font: 500 11px Inter, system-ui, sans-serif; letter-spacing: .06em; color: var(--s-ink2); text-transform: uppercase; }
 .site-block { border: 1px solid var(--s-line); background: var(--s-panel); border-radius: 14px; padding: 24px 26px; }
 .site-block h3 { font-size: 18px; letter-spacing: -.02em; margin: 0; }
 .site-block p { color: var(--s-ink2); font-size: 15px; line-height: 1.7; margin: 10px 0 0; }
-.site-code { margin-top: 28px; font: 500 12.5px/1.8 "JetBrains Mono", monospace; background: var(--s-panel); border: 1px solid var(--s-line); border-radius: 14px; padding: 20px 22px; overflow-x: auto; white-space: pre; color: var(--s-ink2); }
+.site-code { margin-top: 28px; font: 500 12.5px/1.8 Inter, system-ui, sans-serif; background: var(--s-panel); border: 1px solid var(--s-line); border-radius: 14px; padding: 20px 22px; overflow-x: auto; white-space: pre; color: var(--s-ink2); }
 
 .site-actions { display: flex; gap: 14px; flex: none; }
 .site-actions .site-dot { background: oklch(0.78 0.2 150); box-shadow: none; }
