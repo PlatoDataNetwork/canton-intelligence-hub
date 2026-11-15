@@ -20,6 +20,7 @@ import { Route as DisclaimerRouteImport } from './routes/disclaimer'
 import { Route as EcosystemRouteImport } from './routes/ecosystem'
 import { Route as FeedRouteImport } from './routes/feed'
 import { Route as McpRouteImport } from './routes/mcp'
+import { Route as ProposalRouteImport } from './routes/proposal'
 import { Route as ResearchRouteImport } from './routes/research'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as Char91DotwellKnownChar93OauthProtectedResourceRouteImport } from './routes/[.well-known]/oauth-protected-resource'
@@ -109,6 +110,11 @@ const FeedRoute = FeedRouteImport.update({
 const McpRoute = McpRouteImport.update({
   id: '/mcp',
   path: '/mcp',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProposalRoute = ProposalRouteImport.update({
+  id: '/proposal',
+  path: '/proposal',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ResearchRoute = ResearchRouteImport.update({
@@ -302,6 +308,7 @@ export interface FileRoutesByFullPath {
   '/ecosystem': typeof EcosystemRoute
   '/feed': typeof FeedRoute
   '/mcp': typeof McpRoute
+  '/proposal': typeof ProposalRoute
   '/research': typeof ResearchRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
@@ -349,6 +356,7 @@ export interface FileRoutesByTo {
   '/ecosystem': typeof EcosystemRoute
   '/feed': typeof FeedRoute
   '/mcp': typeof McpRoute
+  '/proposal': typeof ProposalRoute
   '/research': typeof ResearchRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
@@ -398,6 +406,7 @@ export interface FileRoutesById {
   '/ecosystem': typeof EcosystemRoute
   '/feed': typeof FeedRoute
   '/mcp': typeof McpRoute
+  '/proposal': typeof ProposalRoute
   '/research': typeof ResearchRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
@@ -448,6 +457,7 @@ export interface FileRouteTypes {
     | '/ecosystem'
     | '/feed'
     | '/mcp'
+    | '/proposal'
     | '/research'
     | '/sitemap.xml'
     | '/.well-known/oauth-protected-resource'
@@ -495,6 +505,7 @@ export interface FileRouteTypes {
     | '/ecosystem'
     | '/feed'
     | '/mcp'
+    | '/proposal'
     | '/research'
     | '/sitemap.xml'
     | '/.well-known/oauth-protected-resource'
@@ -543,6 +554,7 @@ export interface FileRouteTypes {
     | '/ecosystem'
     | '/feed'
     | '/mcp'
+    | '/proposal'
     | '/research'
     | '/sitemap.xml'
     | '/.well-known/oauth-protected-resource'
@@ -592,6 +604,7 @@ export interface RootRouteChildren {
   EcosystemRoute: typeof EcosystemRoute
   FeedRoute: typeof FeedRoute
   McpRoute: typeof McpRoute
+  ProposalRoute: typeof ProposalRoute
   ResearchRoute: typeof ResearchRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   Char91DotwellKnownChar93OauthProtectedResourceRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
@@ -695,6 +708,13 @@ declare module '@tanstack/react-router' {
       path: '/mcp'
       fullPath: '/mcp'
       preLoaderRoute: typeof McpRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/proposal': {
+      id: '/proposal'
+      path: '/proposal'
+      fullPath: '/proposal'
+      preLoaderRoute: typeof ProposalRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/research': {
@@ -987,6 +1007,7 @@ const rootRouteChildren: RootRouteChildren = {
   EcosystemRoute: EcosystemRoute,
   FeedRoute: FeedRoute,
   McpRoute: McpRoute,
+  ProposalRoute: ProposalRoute,
   ResearchRoute: ResearchRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   Char91DotwellKnownChar93OauthProtectedResourceRoute:
