@@ -63,10 +63,10 @@ function Home() {
           We bring it together — openly, with every claim linked back to its source.
         </p>
         <div className="site-stats">
-          <div className="site-stat"><b>392</b><span>projects in the registry</span></div>
-          <div className="site-stat"><b>16k+</b><span>GitHub repositories tracked</span></div>
-          <div className="site-stat"><b>300+</b><span>Canton pages mapped</span></div>
-          <div className="site-stat"><b>Hourly</b><span>signal feed updates</span></div>
+          <div className="site-stat"><b>392</b><span>Projects in the Registry</span></div>
+          <div className="site-stat"><b>16k+</b><span>GitHub Repositories Tracked</span></div>
+          <div className="site-stat"><b>On Demand</b><span>Canton Agents</span></div>
+          <div className="site-stat"><b>On Demand</b><span>Signal Feed Updates</span></div>
         </div>
       </section>
 
