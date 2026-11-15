@@ -6,6 +6,7 @@ import { feedSlug } from "@/lib/feed-slug";
 type Item = { id: string; url: string; title: string; description: string | null; host: string | null; source_type: string; published_at: string | null; fetched_at: string | null };
 type Article = { markdown: string; sourceUrl?: string; author?: string; truncated?: boolean };
 
+const articleApi = () => (/(^|\.)w3ai\.io$/.test(location.hostname) ? "https://canton-ecosystem-compass.lovable.app" : "") + "/api/public/canton-article";
 const title = (s: string) => s.replace(/-/g, " ").replace(/^\w/, (c) => c.toUpperCase());
 
 export const Route = createFileRoute("/feed_/$slug")({
@@ -64,7 +65,7 @@ function Story() {
     if (!item) return;
     let live = true;
     setArticle(null); setArtErr("");
-    fetch("/api/public/canton-article", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ url: item.url }) })
+    fetch(articleApi(), { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ url: item.url }) })
       .then(async (r) => { const d = await r.json().catch(() => null); if (!r.ok || !d?.article?.markdown) throw new Error(d?.error || "The full article could not be retrieved."); return d.article as Article; })
       .then((a) => live && setArticle(a)).catch((e) => live && setArtErr(e.message));
     return () => { live = false; };

@@ -1,6 +1,13 @@
-import { createFileRoute, redirect } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
+import { FeedMount } from "@/components/dashboard/FeedMount";
 
-/** Old dashboard story links now live on the public site at /feed/<slug>. */
 export const Route = createFileRoute("/app/feed/$slug")({
-  beforeLoad: ({ params }) => { throw redirect({ to: "/feed/$slug", params: { slug: params.slug }, statusCode: 301 }); },
+  head: () => ({ meta: [{ title: "Canton Signal Feed — Canton Open Intelligence" }, { name: "description", content: "Live Canton Network and registry-company news, discovered from official sites and the web." }, { property: "og:title", content: "Canton Signal Feed — Canton Open Intelligence" }, { property: "og:description", content: "Live Canton Network and registry-company news, discovered from official sites and the web." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }] }),
+  ssr: false,
+  component: FeedStory,
 });
+
+function FeedStory() {
+  const { slug } = Route.useParams();
+  return <FeedMount slug={slug} />;
+}
