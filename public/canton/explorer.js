@@ -7,7 +7,7 @@
   const cc = v => { const x = Number(v); return !isFinite(x) ? '—' : x >= 1e9 ? (x / 1e9).toFixed(2) + 'B' : x >= 1e6 ? (x / 1e6).toFixed(2) + 'M' : x >= 1e3 ? (x / 1e3).toFixed(1) + 'K' : x.toFixed(2); };
   const short = s => !s ? '—' : s.length > 22 ? s.slice(0, 10) + '…' + s.slice(-8) : s;
   const ago = t => { const s = Math.max(0, (Date.now() - new Date(t)) / 1000); return s < 60 ? Math.round(s) + 's ago' : s < 3600 ? Math.round(s / 60) + 'm ago' : Math.round(s / 3600) + 'h ago'; };
-  const get = async (p, extra = '') => { const r = await fetch(`${API}?p=${p}${extra}`); const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.error || 'Unavailable'); return j; };
+  const get = async (p, extra = '') => { const url = `${API}?p=${p}${extra}`; let r; try { r = await fetch(url); if (r.status === 429 || r.status >= 500) throw r; } catch { await new Promise(ok => setTimeout(ok, 3000)); r = await fetch(url); } const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.error || 'Unavailable'); return j; };
 
   const CSS = `.cx-stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:8px 0 18px}
   .cx-stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}

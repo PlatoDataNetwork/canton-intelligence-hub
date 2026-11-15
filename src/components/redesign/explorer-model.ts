@@ -10,7 +10,10 @@ export const owner = (a: any) => (a || "").split("::")[0] || "—";
 
 /** Same request as the legacy `get`; also reports the proxy's X-Stale flag (served from its cache after an upstream failure). */
 export async function explorerGet(p: string, extra = ""): Promise<{ body: any; stale: boolean; at: string }> {
-  const r = await fetch(`${explorerApi()}?p=${p}${extra}`);
+  // Retry once when the source is busy (429), failing (5xx) or unreachable, so one slow answer doesn't blank the page.
+  let r: Response;
+  try { r = await fetch(`${explorerApi()}?p=${p}${extra}`); if (r.status === 429 || r.status >= 500) throw r; }
+  catch { await new Promise((ok) => setTimeout(ok, 3000)); r = await fetch(`${explorerApi()}?p=${p}${extra}`); }
   const j = await r.json().catch(() => ({}));
   if (!r.ok) throw new Error(j.error || "Unavailable");
   return { body: j, stale: r.headers?.get?.("X-Stale") === "1", at: new Date().toISOString() };
