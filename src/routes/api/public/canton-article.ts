@@ -52,7 +52,9 @@ async function handle(request: Request): Promise<Response> {
         // Only scrape stories that are already in the Canton feed; arbitrary URLs are refused.
         const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
         const { data: known } = await supabaseAdmin.from("feed_items").select("id").eq("url", url).limit(1);
-        if (!known || known.length === 0) {
+        // Official registry news (always on canton.network) is listed in the feed without a stored row.
+        const official = (() => { try { return new URL(url).hostname === "www.canton.network"; } catch { return false; } })();
+        if (!official && (!known || known.length === 0)) {
           return Response.json({ error: "Only stories listed in the Canton feed can be retrieved." }, { status: 404 });
         }
         const { getCachedArticle, rewriteAndStore } = await import("@/research/rewrite.server");

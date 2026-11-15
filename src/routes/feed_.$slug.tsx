@@ -56,9 +56,14 @@ function Story() {
   const [artErr, setArtErr] = useState("");
   useEffect(() => {
     let live = true;
-    fetch("/api/public/feed-items").then((r) => (r.ok ? r.json() : Promise.reject()))
-      .then((d) => { if (live) setItem((d.items as Item[] || []).find((i) => feedSlug(i.title) === slug) ?? null); })
-      .catch(() => live && setItem(null));
+    const synced = fetch("/api/public/feed-items").then((r) => (r.ok ? r.json() : Promise.reject())).then((d) => (d.items as Item[]) || []).catch(() => [] as Item[]);
+    // Official registry news is shown in the dashboard feed but is not stored with synced stories.
+    const official = fetch("/canton/data/registry.json").then((r) => (r.ok ? r.json() : Promise.reject()))
+      .then((R) => ((R.news || []) as { url: string; title: string; published?: string; fetched_at?: string }[]).map((n): Item => {
+        let host: string | null = null; try { host = new URL(n.url).hostname.replace(/^www\./, ""); } catch { /* ignore */ }
+        return { id: n.url, url: n.url, title: n.title, description: null, host, source_type: "site", published_at: n.published || null, fetched_at: n.fetched_at || null };
+      })).catch(() => [] as Item[]);
+    Promise.all([synced, official]).then(([a, b]) => { if (live) setItem([...a, ...b].find((i) => feedSlug(i.title || "") === slug) ?? null); });
     return () => { live = false; };
   }, [slug]);
   useEffect(() => {
