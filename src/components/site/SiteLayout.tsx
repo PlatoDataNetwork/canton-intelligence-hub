@@ -8,15 +8,20 @@ import { AgentFab } from "@/agent/AgentFab";
 import { AgentLauncher } from "@/agent/AgentLauncher";
 import "@/agent/agent.css";
 
-const LINKS = [
+const HEADER_LINKS = [
   { to: "/about", label: "Mission" },
   { to: "/ecosystem", label: "Ecosystem" },
   { to: "https://canton.index.w3ai.io/", label: "Canton Index", app: true, ext: true },
   { to: "/research", label: "Research" },
   { to: "/app/calendar", label: "Calendar", app: true },
+  { to: "/api-docs", label: "API" },
+] as const;
+
+const LINKS = [
+  ...HEADER_LINKS.slice(0, 5),
   { to: "/app/community", label: "Community", app: true },
   { to: "/disclaimer", label: "Disclaimer" },
-  { to: "/api-docs", label: "API" },
+  ...HEADER_LINKS.slice(5),
 ] as const;
 
 export function SiteLayout({ children }: { children: ReactNode }) {
@@ -37,7 +42,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
             </a>
           </div>
           <nav className="site-links">
-            {LINKS.map((l) =>
+            {HEADER_LINKS.map((l) =>
               "app" in l ? (
                 <a key={l.to} href={l.to} {...("ext" in l ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
                   {l.label}
@@ -65,7 +70,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
           </div>
           {menu && (
             <nav className="site-drawer" onClick={(e) => (e.target as Element).closest("a") && setMenu(false)}>
-              {LINKS.map((l) =>
+              {HEADER_LINKS.map((l) =>
                 "app" in l ? <a key={l.to} href={l.to} {...("ext" in l ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{l.label}</a> : <Link key={l.to} to={l.to} activeProps={{ className: "active" }}>{l.label}</Link>,
               )}
               <div className="site-drawer-pills">
