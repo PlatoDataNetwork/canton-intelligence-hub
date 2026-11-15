@@ -35,6 +35,8 @@ html[data-theme] .site-links{gap:16px;font-size:13px;min-width:0}.site-links a{m
 html[data-theme] .site-actions{gap:8px;align-items:center;flex:none}
 html[data-theme] .site-pill{font:500 12px var(--font-sans);letter-spacing:0;height:40px;border-radius:var(--radius-control)}
 html[data-theme] .site-globe{width:44px;height:44px;border-radius:var(--radius-control);border-color:var(--border);background:var(--card);color:var(--muted-foreground)}
+/* Header controls stay fully rounded in both themes and at every width. */
+html[data-theme] .site .site-nav-in :is(.site-pill,.site-globe,.site-burger,.owa-btn){border-radius:999px}
 html[data-theme] .site-theme-slot{display:contents}html[data-theme] .site-partner img{width:174px;height:25px}
 html[data-theme] .site-burger{display:none}
 @media(max-width:1279px){html[data-theme] .site-links{display:none}html[data-theme] .site-burger{display:inline-flex}html[data-theme] .site-id{flex:1;min-width:0}}
