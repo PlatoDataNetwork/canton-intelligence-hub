@@ -27,7 +27,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   const location = useLocation();
   const native = isNativePath(location.pathname);
   const current = framePath(location.pathname, location.searchStr || "");
-  const active = current.split(/[/?]/)[0] ?? "";
+  const active = current.startsWith("backtest") ? "index" : current.split(/[/?]/)[0] ?? "";
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const hostRef = useRef<HTMLDivElement>(null);

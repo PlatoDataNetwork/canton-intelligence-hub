@@ -2,7 +2,7 @@
 public/canton/data/canton-index-history.json (paced for CoinGecko's free limit).
 The live /api/public/canton-index endpoint adds today's prices on top."""
 import json, re, time, urllib.request
-src = open('src/research/canton-index.server.ts').read()
+src = open('src/research/cip-candidates.ts').read()
 ids = re.findall(r'\{ id: "([^"]+)"', src)
 out = {"generated": time.strftime('%Y-%m-%d'), "prices": {}}
 for i in ids:

@@ -1,0 +1,147 @@
+{
+  "capturedAt": "2026-11-15T05:40:10.340408+00:00",
+  "basis": "Current CoinGecko quotes screened using shared CIP eligibility; not a durable observed rebalance.",
+  "source": "https://api.coingecko.com/api/v3/coins/markets",
+  "markets": [
+    {
+      "id": "chainlink",
+      "current_price": 9.12,
+      "market_cap": 6996271345,
+      "total_volume": 404044085,
+      "price_change_percentage_24h": -5.29451
+    },
+    {
+      "id": "canton-network",
+      "current_price": 0.079941,
+      "market_cap": 3202125901,
+      "total_volume": 20016279,
+      "price_change_percentage_24h": -6.42217
+    },
+    {
+      "id": "usd1-wlfi",
+      "current_price": 0.998316,
+      "market_cap": 3091117912,
+      "total_volume": 1341919059,
+      "price_change_percentage_24h": 0.02418
+    },
+    {
+      "id": "crypto-com-chain",
+      "current_price": 0.04396721,
+      "market_cap": 2232526498,
+      "total_volume": 10387356,
+      "price_change_percentage_24h": -5.02028
+    },
+    {
+      "id": "layerzero",
+      "current_price": 1.44,
+      "market_cap": 575857949,
+      "total_volume": 101618731,
+      "price_change_percentage_24h": -7.47281
+    },
+    {
+      "id": "pyth-network",
+      "current_price": 0.055804,
+      "market_cap": 439456318,
+      "total_volume": 35509161,
+      "price_change_percentage_24h": -11.21189
+    },
+    {
+      "id": "redstone-oracles",
+      "current_price": 0.109832,
+      "market_cap": 63328366,
+      "total_volume": 1793897,
+      "price_change_percentage_24h": -8.61924
+    },
+    {
+      "id": "wormhole",
+      "current_price": 0.00883865,
+      "market_cap": 60099181,
+      "total_volume": 18797589,
+      "price_change_percentage_24h": -7.91396
+    },
+    {
+      "id": "lombard-protocol",
+      "current_price": 0.11558,
+      "market_cap": 45834616,
+      "total_volume": 11357127,
+      "price_change_percentage_24h": -9.03781
+    },
+    {
+      "id": "solv-protocol",
+      "current_price": 0.00432631,
+      "market_cap": 25545712,
+      "total_volume": 4596990,
+      "price_change_percentage_24h": -2.3667
+    },
+    {
+      "id": "frax-share",
+      "current_price": 0.214035,
+      "market_cap": 20028434,
+      "total_volume": 520084,
+      "price_change_percentage_24h": -0.94144
+    },
+    {
+      "id": "connect-token-wct",
+      "current_price": 0.02640953,
+      "market_cap": 12877477,
+      "total_volume": 5688092,
+      "price_change_percentage_24h": -7.496
+    },
+    {
+      "id": "rize",
+      "current_price": 0.00209305,
+      "market_cap": 4330558,
+      "total_volume": 52288,
+      "price_change_percentage_24h": -3.3189
+    },
+    {
+      "id": "xreserve-bridged-usdc-canton",
+      "current_price": 0.999725,
+      "market_cap": 3279991,
+      "total_volume": 14217426,
+      "price_change_percentage_24h": 0.01428
+    },
+    {
+      "id": "thetanuts-finance",
+      "current_price": 0.00094776,
+      "market_cap": 2992416,
+      "total_volume": 27232,
+      "price_change_percentage_24h": 0.16893
+    },
+    {
+      "id": "goat-network",
+      "current_price": 0.01217488,
+      "market_cap": 1270424,
+      "total_volume": 615698,
+      "price_change_percentage_24h": -3.15492
+    },
+    {
+      "id": "hackenai",
+      "current_price": 0.00136899,
+      "market_cap": 1140523,
+      "total_volume": 54755,
+      "price_change_percentage_24h": -2.4318
+    },
+    {
+      "id": "node-2",
+      "current_price": 0.00515894,
+      "market_cap": 827002,
+      "total_volume": 600424,
+      "price_change_percentage_24h": 23.00542
+    },
+    {
+      "id": "houdini-swap",
+      "current_price": 0.00059305,
+      "market_cap": 29533,
+      "total_volume": 0.0,
+      "price_change_percentage_24h": null
+    },
+    {
+      "id": "bitsafe-bridged-wrapped-bitcoin-canton",
+      "current_price": 64809,
+      "market_cap": 0.0,
+      "total_volume": 8081800,
+      "price_change_percentage_24h": -3.27084
+    }
+  ]
+}
