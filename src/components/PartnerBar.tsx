@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { sendCiCommand } from "@/lib/ci-frame";
+import { Button } from "@/components/ui/button";
 
 const LANGUAGES: Array<[string, string]> = [
   ["en", "English"],
@@ -175,15 +176,18 @@ export function PartnerBar() {
     >
       <style>{CSS}</style>
       <div className="pb-in">
-        <button
-          className="pb-btn"
+        <Button
+          variant="ghost"
+          size="icon"
+          className="pb-btn pb-menu-toggle"
           type="button"
           data-ci="sidebar"
           aria-label="Show or hide the menu"
           onClick={toggleSidebar}
         >
-          {SidebarIcon}
-        </button>
+          <span className="pb-sidebar-icon">{SidebarIcon}</span>
+          <svg className="pb-hamburger-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" /></svg>
+        </Button>
         <a
           href="/"
           aria-label="Infiniti Signals — home"

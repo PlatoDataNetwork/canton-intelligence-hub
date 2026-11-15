@@ -293,12 +293,20 @@ html[data-theme=light] .site-hero::after { background: radial-gradient(ellipse a
   .site-actions .site-pill { padding: 0 12px; letter-spacing: .1em; }
 }
 @media (min-width: 821px) and (max-width: 1240px) {
-  .site-nav-in { flex-wrap: wrap; height: auto; padding-block: 12px; row-gap: 10px; justify-content: space-between; }
-  .site-links { order: 3; width: 100%; justify-content: center; margin: 0; }
+  .site-nav-in { flex-wrap: nowrap; height: 76px; justify-content: space-between; }
+  .site-links { display: none; }
+  .site-actions { margin-left: auto; }
 }
 
 /* Mobile menu */
 .site-burger, .site-drawer { display: none; }
+@media (min-width: 821px) and (max-width: 1240px) {
+  .site-burger { display: grid; }
+  .site-drawer { display: grid; position: absolute; left: 0; right: 0; top: 76px; padding: 8px 24px 20px; background: var(--s-bg); border-bottom: 1px solid var(--s-line); z-index: 25; }
+  .site-drawer > a { padding: 12px 4px; color: var(--s-ink2); border-bottom: 1px solid var(--s-line); }
+  .site-drawer > a.active { color: var(--s-ink); }
+  .site-drawer-pills { display: flex; gap: 10px; margin-top: 16px; }
+}
 @media (max-width: 820px) {
   .site-nav-in { flex-wrap: nowrap !important; height: 64px !important; min-height: 0 !important; padding-block: 0 !important; gap: 10px; }
   .site-id { min-width: 0; flex: 1; }
@@ -317,5 +325,12 @@ html[data-theme=light] .site-hero::after { background: radial-gradient(ellipse a
 @media (max-width: 380px) { .site-actions .site-lang { display: none; } }
 .site-nav { position: sticky; top: 0; }
 .site-theme-slot { display: contents; }
+.pb-hamburger-icon { display: none; }
+.pb-sidebar-icon { display: flex; }
+@media (min-width: 641px) and (max-width: 1240px) {
+  .pb-menu-toggle { order: 10; }
+  .pb-menu-toggle .pb-sidebar-icon { display: none; }
+  .pb-menu-toggle .pb-hamburger-icon { display: block; }
+}
 .site-drawer-theme { display: flex; align-items: center; justify-content: space-between; margin-top: 14px; color: var(--s-ink2); font-size: 14px; }
 @media (max-width: 820px) { .site-theme-slot { display: none; } }
