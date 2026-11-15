@@ -1,0 +1,486 @@
+[
+  {
+    "id": "rwa-canton-next-100-trillion",
+    "sector": "Overview",
+    "title": "RWA Spotlight: How Canton Is Positioning for the Next $100 Trillion of Tokenized Assets",
+    "desc": "The series opener. Sizing the addressable pool, separating forecasts from live flow, and mapping ten sectors where Canton is already carrying real-world assets.",
+    "sources": [
+      {
+        "title": "SIFMA — Capital Markets Fact Book (Aug 13, 2026)",
+        "url": "https://www.sifma.org/research/statistics/fact-book"
+      },
+      {
+        "title": "Ripple and BCG — Approaching the Tokenization Tipping Point (Apr 7, 2025)",
+        "url": "https://media-publications.bcg.com/Tokenized-Assets.pdf"
+      },
+      {
+        "title": "BCG and ADDX — Asset tokenization projected to grow into a US$16 trillion opportunity by 2030 (Sep 12, 2022)",
+        "url": "https://addx.co/files/bcg_ADDX_report_Asset_tokenization_trillion_opportunity_by_2030_de2aaa41a4.pdf"
+      },
+      {
+        "title": "BeInCrypto — McKinsey projects $2 trillion market for tokenized financial assets by 2030 (Jun 21, 2024)",
+        "url": "https://beincrypto.com/mckinsey-2-trillion-rwa-tokenization-market-prediction/"
+      },
+      {
+        "title": "Canton Network — DTCC Tokenization Service on Canton",
+        "url": "https://www.canton.network/dtcc-tokenization-service-on-canton"
+      },
+      {
+        "title": "Broadridge — Distributed Ledger Repo Achieves 392% Year Over Year Growth; Processes $8 Trillion in March (Apr 9, 2026)",
+        "url": "https://www.broadridge-ir.com/news/news-details/2026/Broadridges-Distributed-Ledger-Repo-Achieves-392-Year-Over-Year-Growth-Processes-8-Trillion-in-March/default.aspx"
+      }
+    ],
+    "sections": [
+      {
+        "heading": "Why “$100 trillion” is the right frame, and the wrong forecast",
+        "text": "The phrase “the next $100 trillion” describes an addressable pool, not a prediction. SIFMA puts global fixed income outstanding at $160.7 trillion and global equity market capitalization at $157.8 trillion for 2025 [1]. DTCC, on its own Canton service page, describes more than $100 trillion of asset inventory that could feed a pool of DTC- and Fed-eligible tokenized securities [5]. Those are the stocks of value that tokenization could eventually re-plumb.\n\nForecasts for how much will actually move are far smaller and widely dispersed. Ripple and BCG project tokenized real-world assets growing from $0.6 trillion to $9.4 trillion by 2030 and $18.9 trillion by 2033 [2]. An earlier BCG and ADDX study put the 2030 opportunity at $16.1 trillion [3], while McKinsey's base case was roughly $2 trillion by 2030 [4]. Readers should treat the gap between $2 trillion and $160 trillion as the uncertainty, not as a target."
+      },
+      {
+        "heading": "Flow versus stock",
+        "text": "Canton's strongest evidence today is flow, not outstanding tokenized supply. Broadridge's Distributed Ledger Repo, which runs on Canton, averaged $354 billion a day in March 2026 and processed nearly $8 trillion that month [6]. That is turnover of financing transactions, and it should not be added to forecasts of tokenized assets outstanding. The distinction matters throughout this series: we label each figure as a flow, a stock, a programme cap or a forecast."
+      },
+      {
+        "heading": "The ten sector spotlights",
+        "text": "This series covers U.S. Treasuries, repo financing, money market funds, stablecoins and payment cash, digital bond issuance, private credit, public equities, energy commodities, precious metals, collateral mobility and securities lending, and 24/7 trading of tokenized exposures. For each we describe the workflow, the named participants, the supporting data and what remains unproven.\n\nThe common thread is that Canton is used where institutions need three things at once: sub-transaction privacy so counterparties see only their part of a trade, atomic settlement so the asset and the cash move together, and the ability to keep regulated record-keepers in the loop. Where those requirements are weak, other chains compete well; where they are strong, Canton's evidence base is deepest."
+      },
+      {
+        "heading": "How to read the data",
+        "text": "Every article cites its sources. Announcements establish that a service exists or a transaction occurred; they do not establish adoption at scale. Programme sizes are caps, not money raised. Monthly repo totals are cumulative flow. Where a figure comes from a project's own marketing we say so. Our registry tracks 392 ecosystem companies, of which 32 are tagged Tokenized Assets and 6 Payments, which gives a rough sense of how many teams are building directly on RWA workflows."
+      }
+    ]
+  },
+  {
+    "id": "rwa-us-treasuries-dtcc",
+    "sector": "U.S. Treasuries",
+    "title": "RWA Spotlight — U.S. Treasuries: DTCC Brings DTC-Custodied Securities to Canton",
+    "desc": "How the SEC no-action letter and the DTCC–Digital Asset partnership put a subset of U.S. Treasuries on Canton, and what the first live collateral moves show.",
+    "sources": [
+      {
+        "title": "SEC Division of Trading and Markets — No-Action Letter to DTC on DTCC Tokenization Services (Dec 11, 2025)",
+        "url": "https://www.sec.gov/files/tm/no-action/dtc-nal-121125.pdf"
+      },
+      {
+        "title": "DTCC — DTCC and Digital Asset Partner to Tokenize DTC-Custodied U.S. Treasury Securities on the Canton Network (Dec 17, 2025)",
+        "url": "https://www.dtcc.com/press-releases/2025/dtcc-and-digital-asset-partner-to-tokenize-dtc-custodied-us-treasury-securities"
+      },
+      {
+        "title": "Canton Network — DTCC Tokenization Service on Canton",
+        "url": "https://www.canton.network/dtcc-tokenization-service-on-canton"
+      }
+    ],
+    "sections": [
+      {
+        "heading": "The use case",
+        "text": "U.S. Treasuries are the collateral that underpins global finance, yet they stop moving when Fedwire and custodial operations close. Tokenizing a DTC-custodied Treasury lets it move between counterparties outside those windows while keeping the same legal entitlement."
+      },
+      {
+        "heading": "What happened on Canton",
+        "text": "On December 11, 2025 the SEC's Division of Trading and Markets issued a no-action letter allowing DTC to launch a pilot “Preliminary Base Version” of its tokenization service [1]. Six days later DTCC and Digital Asset announced that a subset of DTC-custodied U.S. Treasuries would be minted on Canton, with an MVP in a controlled production environment targeted for the first half of 2026, built on DTCC's ComposerX platforms [2]. DTCC also became a co-chair of the Canton Foundation alongside Euroclear [2].\n\nDTCC's Canton page now lists Treasuries, equities and ETFs as in scope and quotes early participants: BNP Paribas lent tokenized Treasuries intraday from its own node, and Société Générale moved $10 million of tokenized Treasuries as collateral [3]."
+      },
+      {
+        "heading": "Supporting data",
+        "text": "DTCC cites more than $100 trillion in asset inventory that could feed the tokenized pool [3]. The live examples quoted are measured in millions, not billions, which is the honest scale of the pilot today."
+      },
+      {
+        "heading": "What to watch",
+        "text": "Whether the controlled MVP widens to a broader set of CUSIPs and participants, and whether tokenized Treasuries can be pledged at central counterparties, will decide whether this becomes market infrastructure or remains a showcase."
+      }
+    ]
+  },
+  {
+    "id": "rwa-repo-financing-broadridge",
+    "sector": "Repo Financing",
+    "title": "RWA Spotlight — Repo: Broadridge DLR and Weekend Financing on Canton",
+    "desc": "Canton's largest live workload by value. What Broadridge's $7–8 trillion monthly figures measure, and how stablecoin-funded weekend repo works.",
+    "sources": [
+      {
+        "title": "Broadridge — Distributed Ledger Repo Achieves 392% Year Over Year Growth; Processes $8 Trillion in March (Apr 9, 2026)",
+        "url": "https://www.broadridge-ir.com/news/news-details/2026/Broadridges-Distributed-Ledger-Repo-Achieves-392-Year-Over-Year-Growth-Processes-8-Trillion-in-March/default.aspx"
+      },
+      {
+        "title": "CantonNews — Broadridge's Canton-based repo platform settles $7.6 trillion in October (Nov 7, 2026)",
+        "url": "https://cantonnews.org/broadridge-s-canton-based-repo-platform-settles-7-6-trillion-in-october"
+      },
+      {
+        "title": "The DESK — Tokenisation booms in repo markets (Mar 2, 2026)",
+        "url": "https://www.fi-desk.com/tokenisation-booms-in-repo-markets/"
+      },
+      {
+        "title": "PR Newswire — HIFI, DRW, and Marex Advance Onchain Repo on the Canton Network (Jun 17, 2026)",
+        "url": "https://www.prnewswire.com/news-releases/hifi-drw-and-marex-advance-onchain-repo-on-the-canton-network-302802300.html"
+      },
+      {
+        "title": "ValueExchange / Canton Network — Treasuries On-Chain: An industry case for change (Jan 2026)",
+        "url": "https://www.canton.network/hubfs/Treasuries_on_chain_Value_Exchange_Whitepaper_Jan_2026.pdf"
+      }
+    ],
+    "sections": [
+      {
+        "heading": "The use case",
+        "text": "A repurchase agreement is a short-term loan of cash against securities. The U.S. repo market averages $12.6 trillion in daily outstanding exposures according to the Office of Financial Research, as cited by HIFI [4]. Intraday and out-of-hours repo is hard today because collateral and cash settle on different rails and schedules."
+      },
+      {
+        "heading": "What happens on Canton",
+        "text": "Broadridge's Distributed Ledger Repo (DLR) records repo trades on Canton so both sides share one state of the trade. In March 2026 it averaged $354 billion a day, up 392% year on year, and processed nearly $8 trillion [1]. October 2026 came in at $7.6 trillion with a $345 billion daily average [2]. The DESK reported January 2026 average daily volume of $365 billion, against $4.6 trillion of U.S. primary dealer repo outstanding per SIFMA [3].\n\nA second pattern uses stablecoins as cash. In July and October 2025, firms including Bank of America, Circle, Citadel Securities, Cumberland DRW, DTCC, Société Générale, Tradeweb and Virtu ran weekend repos of on-chain Treasury bills against stablecoins on Canton [5]. In June 2026 HIFI provided the cash leg against Treasuries from DRW, with Marex as prime broker, priced by RFQ on Tradeweb and settled atomically via USDCx [4]."
+      },
+      {
+        "heading": "Supporting data",
+        "text": "Broadridge's Finadium study found that using intraday DLR for 15% of activity could cut intraday liquidity buffer needs by 8–17% [1]. ValueExchange research cited by HIFI found 30% of firms rank repo as their top tokenization priority [4]."
+      },
+      {
+        "heading": "Caveat",
+        "text": "DLR totals are cumulative transaction flow, not assets held on Canton. Repeated overnight and intraday trades on the same collateral are counted each time [2]."
+      }
+    ]
+  },
+  {
+    "id": "rwa-money-market-funds",
+    "sector": "Money Market Funds",
+    "title": "RWA Spotlight — Tokenized Money Market Funds: Yield-Bearing Cash With Privacy",
+    "desc": "Hashnote USYC, Franklin Templeton's Benji and Calastone's tokenised distribution show how fund shares become collateral on Canton.",
+    "sources": [
+      {
+        "title": "Canton Network — Hashnote brings USYC to the Canton Network (Oct 15, 2024)",
+        "url": "https://www.canton.network/canton-network-press-releases/hashnote-brings-usyc-to-the-canton-network-to-offer-the-first-tokenized-money-market-fund-with-built-in-privacy"
+      },
+      {
+        "title": "Bloomberg — Franklin Templeton Brings Its Benji Token to Canton Blockchain (Nov 12, 2025)",
+        "url": "https://www.bloomberg.com/news/articles/2025-11-12/franklin-templeton-brings-its-benji-token-to-canton-blockchain"
+      },
+      {
+        "title": "Calastone — Tokenised Distribution",
+        "url": "https://www.calastone.com/tokenised-distribution/"
+      },
+      {
+        "title": "Tradeweb — Tradeweb Facilitates Landmark On-Chain U.S. Treasuries Transaction on the Canton Network (Jul 1, 2026)",
+        "url": "https://www.tradeweb.com/newsroom/media-center/news-releases/tradeweb-facilitates-landmark-on-chain-u.s.-treasuries-transaction-on-the-canton-network"
+      }
+    ],
+    "sections": [
+      {
+        "heading": "The use case",
+        "text": "Institutions want collateral that earns the risk-free rate but moves like cash. A tokenized money market fund share can be posted as margin and redeemed, without parking idle cash."
+      },
+      {
+        "heading": "What happens on Canton",
+        "text": "Hashnote brought its US Yield Coin (USYC), backed by short-term Treasury bills and reverse repo, to Canton in October 2024, citing roughly $300 million of AUM at the time; holders can deliver it as collateral without anyone other than the issuer and holder seeing the transfer [1]. Franklin Templeton connected its Benji infrastructure in November 2025 so participants can hold and trade digital shares of its money market fund [2]. Calastone's Tokenised Distribution lets asset managers tokenise existing funds for distribution on networks including Canton without changing how they are administered [3].\n\nIn July 2026 Franklin Templeton transferred a tokenized U.S. Treasury to Virtu against USDCx on Tradeweb, settled synchronously on Canton [4]."
+      },
+      {
+        "heading": "Supporting data",
+        "text": "Calastone's own research estimates tokenisation could save asset managers up to $135 billion, a 23% reduction in operating costs [3]. That is a vendor estimate, not an observed saving."
+      },
+      {
+        "heading": "What to watch",
+        "text": "Margin acceptance by clearing houses and prime brokers is the gate. Fund tokens matter at scale only when counterparties accept them as eligible collateral."
+      }
+    ]
+  },
+  {
+    "id": "rwa-stablecoins-payment-cash",
+    "sector": "Stablecoins & Payments",
+    "title": "RWA Spotlight — Settlement Cash: USDCx and the Cash Leg of Tokenized Markets",
+    "desc": "No tokenized asset market works without on-chain cash. How Circle's xReserve brought a USDC-backed dollar to Canton, and who is using it.",
+    "sources": [
+      {
+        "title": "Circle — USDCx on Canton now available via Circle xReserve (Dec 4, 2025)",
+        "url": "https://www.circle.com/blog/usdcx-on-canton-now-available-via-circle-xreserve"
+      },
+      {
+        "title": "Canton Network — USDCx Now Live on Canton (Dec 4, 2025)",
+        "url": "https://www.canton.network/blog/usdcx-now-live-on-canton-unlocking-private-and-composable-usdc-backed-settlement"
+      },
+      {
+        "title": "PR Newswire — HIFI, DRW, and Marex Advance Onchain Repo on the Canton Network (Jun 17, 2026)",
+        "url": "https://www.prnewswire.com/news-releases/hifi-drw-and-marex-advance-onchain-repo-on-the-canton-network-302802300.html"
+      },
+      {
+        "title": "Tradeweb — Tradeweb Facilitates Landmark On-Chain U.S. Treasuries Transaction on the Canton Network (Jul 1, 2026)",
+        "url": "https://www.tradeweb.com/newsroom/media-center/news-releases/tradeweb-facilitates-landmark-on-chain-u.s.-treasuries-transaction-on-the-canton-network"
+      }
+    ],
+    "sections": [
+      {
+        "heading": "The use case",
+        "text": "Delivery versus payment requires the cash and the asset on the same ledger, or at least synchronized. Stablecoins are the most available form of on-chain dollars, but institutions also need payment amounts and counterparties kept private."
+      },
+      {
+        "heading": "What happens on Canton",
+        "text": "On December 4, 2025 Canton became the first blockchain connected to Circle xReserve. Depositing USDC into xReserve on Ethereum mints USDCx on Canton, interoperable with USDC through Circle Gateway and CCTP [1]. Canton says launch users included Bron, Cantor8, CertiK, Cumberland DRW, Dfns, Digital Asset, G20, Hydra X, IMC Trading, Loop, QCP, Send and Temple, and that out-of-hours financing trades with DRW, Virtu, Citadel and Tradeweb helped test it [2].\n\nUSDCx has since been the cash leg of live trades: HIFI moved cash from fiat over real-time payments into USDC and then USDCx to fund a repo [3], and Franklin Templeton's tokenized Treasury sale to Virtu settled against USDCx [4]."
+      },
+      {
+        "heading": "Why it matters for the $100 trillion",
+        "text": "Every other spotlight in this series depends on a cash leg. Canton Token Standard (CIP-56) compatibility means the same dollar instrument can settle repo, fund shares, bonds or commodities atomically [2]."
+      },
+      {
+        "heading": "Caveat",
+        "text": "USDCx is a USDC-backed representation minted by a protocol; its supply on Canton and redemption performance under stress should be checked directly rather than assumed."
+      }
+    ]
+  },
+  {
+    "id": "rwa-digital-bond-issuance",
+    "sector": "Digital Bonds",
+    "title": "RWA Spotlight — Digital Bond Issuance: Société Générale's First U.S. Digital Bond",
+    "desc": "SG-FORGE, Broadridge and DRW issued and bought a SOFR-linked floating-rate note on Canton. What it proves about native issuance.",
+    "sources": [
+      {
+        "title": "Société Générale — First digital bond in the United States on blockchain (Nov 18, 2025)",
+        "url": "https://www.societegenerale.com/en/news/press-release/first-digital-bond-united-states-blockchain"
+      },
+      {
+        "title": "IntellectEU — Supports Société Générale's First U.S. Digital Bond Issuance (Nov 19, 2025)",
+        "url": "https://www.intellecteu.com/blog/intellecteu-supports-societe-generales-first-u-s-digital-bond-issuance"
+      },
+      {
+        "title": "SIFMA — Capital Markets Fact Book (Aug 13, 2026)",
+        "url": "https://www.sifma.org/research/statistics/fact-book"
+      }
+    ],
+    "sections": [
+      {
+        "heading": "The use case",
+        "text": "Bond issuance still involves paying agents, registrars and multi-day settlement. A natively digital bond can settle at issuance and keep the register on the same ledger as transfers. Global fixed income outstanding is $160.7 trillion, with $29.9 trillion of long-term issuance in 2025 [3]."
+      },
+      {
+        "heading": "What happened on Canton",
+        "text": "In November 2025 Société Générale completed its first digital bond issuance in the United States on Canton, using Broadridge's newly launched tokenization capability. The short-term floating-rate notes were linked to SOFR, registered as security tokens by SG-FORGE and purchased by DRW [1]. Broadridge and SG-FORGE ran their nodes with IntellectEU's Catalyst Blockchain Manager on the Global Synchronizer [1][2]."
+      },
+      {
+        "heading": "Why Canton",
+        "text": "Société Générale said the network let the issuer and registrar keep traditional capital-markets practices while enabling instant on-chain transfer [1]. That combination, issuer control plus private transfers, is the institutional requirement public chains struggle to meet."
+      },
+      {
+        "heading": "What to watch",
+        "text": "A single issuance with one buyer is a proof of workflow. Repeat issuance, secondary trading and multiple investors are the signals of a market."
+      }
+    ]
+  },
+  {
+    "id": "rwa-private-credit",
+    "sector": "Private Credit",
+    "title": "RWA Spotlight — Private Credit: T-RIZE and the Kairos Digital Loan Notes",
+    "desc": "A senior secured litigation-finance programme with a $50 million first tranche on Canton, and what permissioned controls look like in practice.",
+    "sources": [
+      {
+        "title": "MarketersMedia — UK Litigation Finance Enters Tokenized Markets with First Public Rated Senior Secured Digital Bond on Canton Network (May 12, 2026)",
+        "url": "https://news.marketersmedia.com/uk-litigation-finance-enters-tokenized-markets-with-first-public-rated-senior-secured-digital-bond-on-canton-network/89191341"
+      },
+      {
+        "title": "MENAFN / ACN Newswire — T-RIZE Structures Up To $500 Million Private Credit Digital Bond Programme On Canton Network (Mar 30, 2026)",
+        "url": "https://menafn.com/1110919880/T-RIZE-Structures-Up-To-500-Million-Private-Credit-Digital-Bond-Programme-On-Canton-Network"
+      },
+      {
+        "title": "T-RIZE Group — Permissioned Private Credit on Canton",
+        "url": "https://www.t-rize.io/use-cases/permissioned-private-credit"
+      },
+      {
+        "title": "Ripple and BCG — Approaching the Tokenization Tipping Point (Apr 7, 2025)",
+        "url": "https://media-publications.bcg.com/Tokenized-Assets.pdf"
+      }
+    ],
+    "sections": [
+      {
+        "heading": "The use case",
+        "text": "Private credit is estimated at $3.5 trillion globally by the Alternative Credit Council and AIMA, as cited in the Kairos launch release [1]. It relies on manual servicing, fragmented records and restricted transfer. Ripple and BCG list private credit in the second phase of tokenization adoption [4]."
+      },
+      {
+        "heading": "What happened on Canton",
+        "text": "In March 2026 T-RIZE announced it had structured a programme of up to $500 million for Horizon Group through Kairos Litigation Limited, a UK bankruptcy-remote SPV [2]. In May 2026 the Kairos Digital Loan Notes opened with an initial $50 million tranche, a fixed 15% annual coupon paid monthly, distribution through Texture Capital in the U.S. and Black Manta Capital Partners in Europe, and a B+ pre-issuance assessment [1]."
+      },
+      {
+        "heading": "How Canton is used",
+        "text": "T-RIZE describes the control plane: participants must be permissioned, transfers fail closed when eligibility is not met, reserved actions need approval thresholds, operations can pause or freeze, and every material action leaves an auditable record [3]. It also notes that one separate private-credit programme it built remained pre-issuance with no token minted [3], a useful reminder that technology readiness is not issuance."
+      },
+      {
+        "heading": "Caveat",
+        "text": "$500 million is a programme cap and $50 million an initial tranche size; neither is confirmed capital raised. A 15% coupon reflects high credit risk."
+      }
+    ]
+  },
+  {
+    "id": "rwa-public-equities",
+    "sector": "Public Equities",
+    "title": "RWA Spotlight — Public Equities: Fairmint, CNTN and an On-Chain Stock Ledger",
+    "desc": "An SEC-registered transfer agent kept the official ownership record on Canton for a Nasdaq-listed company's shares, traded atomically on TSV.",
+    "sources": [
+      {
+        "title": "Fairmint — Fairmint Brings Public Equity Onchain With Canton Strategic Holdings (Nov 4, 2026)",
+        "url": "https://www.fairmint.com/blog/fairmint-brings-public-equity-onchain-with-canton-strategic-holdings/"
+      },
+      {
+        "title": "Fairmint — Fairmint Joins Canton Network's Institutional Blockchain Ecosystem (Jun 25, 2025)",
+        "url": "https://www.fairmint.com/press/fairmint-joins-goldman-sachs-j-p-morgan-and-bny-mellon-in-canton-networks-institutional-blockchain-ecosystem/"
+      },
+      {
+        "title": "SIFMA — Capital Markets Fact Book (Aug 13, 2026)",
+        "url": "https://www.sifma.org/research/statistics/fact-book"
+      }
+    ],
+    "sections": [
+      {
+        "heading": "The use case",
+        "text": "Global equity market capitalization reached $157.8 trillion in 2025 [3]. Tokenized equity is only meaningful if the token is the legal share on the issuer's register, not a synthetic claim."
+      },
+      {
+        "heading": "What happened on Canton",
+        "text": "In November 2026 Fairmint brought Canton Strategic Holdings (NASDAQ: CNTN) shares on-chain for a trade on Canton through the TSV venue, powered by the Tradecraft protocol. Fairmint TA LLC, an SEC-registered transfer agent, maintains the on-chain ownership record as part of CNTN's official stock ledger, holders keep the same rights as Nasdaq common stockholders, and the trade settled atomically [1].\n\nFairmint had joined the network as a validator in June 2025 to port its Open Cap Table Protocol, citing sub-transaction privacy so institutions see only relevant cap-table data [2]."
+      },
+      {
+        "heading": "Why it matters",
+        "text": "The transfer agent is the legal source of truth for U.S. shares. Putting that function on a shared ledger is the structural change; trading venues come second."
+      },
+      {
+        "heading": "Caveat",
+        "text": "This is one issuer and one executed trade. Liquidity, broker connectivity and cross-listing with the traditional market are still to be demonstrated."
+      }
+    ]
+  },
+  {
+    "id": "rwa-energy-commodities",
+    "sector": "Energy Commodities",
+    "title": "RWA Spotlight — Energy: Eleox and Natural Gas Post-Trade on Canton",
+    "desc": "Physical gas trading involves confirmations, pipeline nominations and invoice reconciliation. A trader-owned joint venture runs them on Canton.",
+    "sources": [
+      {
+        "title": "Canton Ecosystem — Eleox",
+        "url": "https://www.cantonecosystem.com/ecosystem/eleox"
+      },
+      {
+        "title": "Canton Ecosystem — Castleton Commodities International",
+        "url": "https://www.cantonecosystem.com/ecosystem/castleton-commodities-international"
+      },
+      {
+        "title": "CANTON.WIKI — Eleox project profile",
+        "url": "https://canton.wiki/projects/eleox"
+      }
+    ],
+    "sections": [
+      {
+        "heading": "The use case",
+        "text": "Physical natural gas trades generate confirmations, pipeline scheduling and month-end invoice disputes between counterparties who each keep their own records. The asset here is not a token for speculation but the shared trade record."
+      },
+      {
+        "heading": "What happens on Canton",
+        "text": "Eleox describes its apps, built on Canton, as used by leading energy companies to create a single source of truth and automated workflows that reduce costs and accelerate settlement [1]. Castleton Commodities International pairs natural gas trades on Eleox's Ox Pair [2]. The Houston joint venture's founders are listed as bp, Castleton, Koch Energy Services, Macquarie, Mercuria and Shell Energy North America, with modules for confirmation matching, U.S. and Canadian pipeline nominations and invoice reconciliation, each recorded on the party's private permissioned ledger [3]."
+      },
+      {
+        "heading": "Why Canton",
+        "text": "Competing traders will not share positions on a public ledger. Canton's party-level privacy lets two counterparties agree a confirmation without exposing it to the other founders."
+      },
+      {
+        "heading": "Caveat",
+        "text": "Volume and active-user figures are not public, so the scale of Eleox's on-ledger activity cannot be verified here."
+      }
+    ]
+  },
+  {
+    "id": "rwa-precious-metals",
+    "sector": "Precious Metals",
+    "title": "RWA Spotlight — Gold and Silver: Allocated Bullion on Canton",
+    "desc": "Ember Protocol's eXAU and eXAG listed on Temple bring LBMA Good Delivery bullion on-chain alongside Treasuries and equities.",
+    "sources": [
+      {
+        "title": "Temple Digital Group — Temple and Ember Protocol bring commodity markets to Canton, starting with gold and silver",
+        "url": "https://templedigitalgroup.com/news/temple-digital-group-and-ember-protocol-partner-to-bring-commodity-markets-to-canton-starting-with-gold-and-silver"
+      },
+      {
+        "title": "TradingView News — Canton adds access to tokenized metals through Ember Protocol (Jul 18, 2026)",
+        "url": "https://www.tradingview.com/news/coinmarketcal:fe5fe4af3094b:0-canton-adds-access-to-tokenized-metals-through-ember-protocol-18-jul-2026/"
+      }
+    ],
+    "sections": [
+      {
+        "heading": "The use case",
+        "text": "Gold and silver are among the deepest markets in the world but settle through vault receipts and business-hours operations. A one-ounce token backed by allocated metal can settle 24/7 next to cash and securities."
+      },
+      {
+        "heading": "What happened on Canton",
+        "text": "Ember Protocol went live on Canton in July 2026 with eXAU and eXAG [2], and Temple Digital Group listed them as the first price-discovery venue for commodities on the network [1]. Each token represents one troy ounce of LBMA Good Delivery bullion, 99.99% fine gold or 99.9% fine silver, fully allocated in LBMA-approved vaults inside a bankruptcy-remote structure, with continuous reconciliation of supply against reserves [1]. Temple targets funds, trading desks and treasurers who want direct ownership rather than synthetic exposure [1]."
+      },
+      {
+        "heading": "Supporting data",
+        "text": "Ember reports six external audits by OtterSec and Asymptotic with formally verified core invariants [1]."
+      },
+      {
+        "heading": "Caveat",
+        "text": "The launch confirms availability, not adoption; no user counts or volumes were published [2]."
+      }
+    ]
+  },
+  {
+    "id": "rwa-collateral-securities-lending",
+    "sector": "Collateral & Securities Lending",
+    "title": "RWA Spotlight — Collateral Mobility and Securities Lending",
+    "desc": "Intraday lending of tokenized Treasuries, $10 million collateral moves and repos measured in hours: how Canton is used to mobilise collateral.",
+    "sources": [
+      {
+        "title": "Canton Network — DTCC Tokenization Service on Canton",
+        "url": "https://www.canton.network/dtcc-tokenization-service-on-canton"
+      },
+      {
+        "title": "ValueExchange / Canton Network — Treasuries On-Chain: An industry case for change (Jan 2026)",
+        "url": "https://www.canton.network/hubfs/Treasuries_on_chain_Value_Exchange_Whitepaper_Jan_2026.pdf"
+      },
+      {
+        "title": "Broadridge — Distributed Ledger Repo Achieves 392% Year Over Year Growth; Processes $8 Trillion in March (Apr 9, 2026)",
+        "url": "https://www.broadridge-ir.com/news/news-details/2026/Broadridges-Distributed-Ledger-Repo-Achieves-392-Year-Over-Year-Growth-Processes-8-Trillion-in-March/default.aspx"
+      }
+    ],
+    "sections": [
+      {
+        "heading": "The use case",
+        "text": "Banks hold liquidity buffers because collateral cannot be moved fast enough to where it is needed. If high-quality liquid assets can move in seconds and be returned in hours, those buffers can shrink."
+      },
+      {
+        "heading": "What happens on Canton",
+        "text": "Under the DTCC tokenization service, BNP Paribas acted as lender in an intraday securities lending transaction of tokenized Treasuries from its own Canton node, and Société Générale moved $10 million of tokenized Treasuries as collateral [1]. Marex's head of clearing described repos lasting four hours or running over a weekend [1]. ValueExchange notes that today collateral stops moving at Fedwire's 18:45 Friday cut-off [2]."
+      },
+      {
+        "heading": "Supporting data",
+        "text": "Broadridge and Finadium estimate that using intraday DLR for 15% of activity could reduce intraday liquidity buffers by 8–17% [3]."
+      },
+      {
+        "heading": "What to watch",
+        "text": "Acceptance of tokenized collateral by central counterparties and in regulatory liquidity calculations will decide how much balance sheet is actually released."
+      }
+    ]
+  },
+  {
+    "id": "rwa-24-7-trading-derivatives",
+    "sector": "Trading & Derivatives",
+    "title": "RWA Spotlight — 24/7 Trading of Tokenized Exposures and Perpetuals",
+    "desc": "From Tradeweb's real-time Treasury trade to Canborsa's perpetuals on tokenized stocks, gold and oil: the trading layer forming on Canton.",
+    "sources": [
+      {
+        "title": "Tradeweb — Tradeweb Facilitates Landmark On-Chain U.S. Treasuries Transaction on the Canton Network (Jul 1, 2026)",
+        "url": "https://www.tradeweb.com/newsroom/media-center/news-releases/tradeweb-facilitates-landmark-on-chain-u.s.-treasuries-transaction-on-the-canton-network"
+      },
+      {
+        "title": "GlobeNewswire — Canborsa Launches Beta of the First Perpetual RWA DEX on Canton Network (May 29, 2026)",
+        "url": "https://www.globenewswire.com/news-release/2026/05/29/3303828/0/en/canborsa-launches-beta-of-the-first-perpetual-rwa-dex-on-canton-network.html"
+      },
+      {
+        "title": "Canborsa — Canborsa Beta Is Live (Jun 11, 2026)",
+        "url": "https://canborsa.com/blog/canborsa-beta-is-live"
+      }
+    ],
+    "sections": [
+      {
+        "heading": "The use case",
+        "text": "Once assets and cash live on the same network, trading no longer needs to stop at the close. Two very different models are emerging on Canton."
+      },
+      {
+        "heading": "Institutional execution",
+        "text": "In July 2026 Tradeweb executed what it called the first real-time on-chain U.S. Treasury transaction on its platform: Franklin Templeton transferred a tokenized Treasury to Virtu against USDCx, with Tradeweb providing price discovery and Canton synchronized settlement; Blockdaemon, Digital Asset and Société Générale also participated [1]."
+      },
+      {
+        "heading": "Retail-style derivatives",
+        "text": "Canborsa launched a beta in May 2026 billed as the first perpetual RWA DEX on Canton, offering perpetuals with up to 20x leverage on tokenized Apple, Nvidia and Tesla, gold, silver, Brent oil and crypto, with a self-custodial wallet and swaps [2][3]. Its release says this runs without KYC requirements or market-hour restrictions [2]."
+      },
+      {
+        "heading": "Caveat",
+        "text": "These two models carry very different risk and regulatory profiles. Leveraged perpetuals on tokenized equities may be restricted in many jurisdictions; readers should check eligibility and the underlying token structure before relying on any such product."
+      }
+    ]
+  }
+]

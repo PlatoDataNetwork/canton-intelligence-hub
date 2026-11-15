@@ -1,0 +1,134 @@
+[
+  {
+    "id": "rwa-canton-next-100-trillion",
+    "title": "RWA Spotlight: How Canton Is Positioning for the Next $100 Trillion of Tokenized Assets",
+    "desc": "The series opener. Sizing the addressable pool, separating forecasts from live flow, and mapping ten sectors where Canton is already carrying real-world assets.",
+    "kind": "RWA Spotlight",
+    "sector": "Overview",
+    "date": "November 15, 2026",
+    "author": "Infiniti Research",
+    "file": "research/rwa-canton-next-100-trillion.article.html",
+    "wordCount": 416
+  },
+  {
+    "id": "rwa-us-treasuries-dtcc",
+    "title": "RWA Spotlight — U.S. Treasuries: DTCC Brings DTC-Custodied Securities to Canton",
+    "desc": "How the SEC no-action letter and the DTCC–Digital Asset partnership put a subset of U.S. Treasuries on Canton, and what the first live collateral moves show.",
+    "kind": "RWA Spotlight",
+    "sector": "U.S. Treasuries",
+    "date": "November 15, 2026",
+    "author": "Infiniti Research",
+    "file": "research/rwa-us-treasuries-dtcc.article.html",
+    "wordCount": 226
+  },
+  {
+    "id": "rwa-repo-financing-broadridge",
+    "title": "RWA Spotlight — Repo: Broadridge DLR and Weekend Financing on Canton",
+    "desc": "Canton's largest live workload by value. What Broadridge's $7–8 trillion monthly figures measure, and how stablecoin-funded weekend repo works.",
+    "kind": "RWA Spotlight",
+    "sector": "Repo Financing",
+    "date": "November 15, 2026",
+    "author": "Infiniti Research",
+    "file": "research/rwa-repo-financing-broadridge.article.html",
+    "wordCount": 258
+  },
+  {
+    "id": "rwa-money-market-funds",
+    "title": "RWA Spotlight — Tokenized Money Market Funds: Yield-Bearing Cash With Privacy",
+    "desc": "Hashnote USYC, Franklin Templeton's Benji and Calastone's tokenised distribution show how fund shares become collateral on Canton.",
+    "kind": "RWA Spotlight",
+    "sector": "Money Market Funds",
+    "date": "November 15, 2026",
+    "author": "Infiniti Research",
+    "file": "research/rwa-money-market-funds.article.html",
+    "wordCount": 195
+  },
+  {
+    "id": "rwa-stablecoins-payment-cash",
+    "title": "RWA Spotlight — Settlement Cash: USDCx and the Cash Leg of Tokenized Markets",
+    "desc": "No tokenized asset market works without on-chain cash. How Circle's xReserve brought a USDC-backed dollar to Canton, and who is using it.",
+    "kind": "RWA Spotlight",
+    "sector": "Stablecoins & Payments",
+    "date": "November 15, 2026",
+    "author": "Infiniti Research",
+    "file": "research/rwa-stablecoins-payment-cash.article.html",
+    "wordCount": 202
+  },
+  {
+    "id": "rwa-digital-bond-issuance",
+    "title": "RWA Spotlight — Digital Bond Issuance: Société Générale's First U.S. Digital Bond",
+    "desc": "SG-FORGE, Broadridge and DRW issued and bought a SOFR-linked floating-rate note on Canton. What it proves about native issuance.",
+    "kind": "RWA Spotlight",
+    "sector": "Digital Bonds",
+    "date": "November 15, 2026",
+    "author": "Infiniti Research",
+    "file": "research/rwa-digital-bond-issuance.article.html",
+    "wordCount": 162
+  },
+  {
+    "id": "rwa-private-credit",
+    "title": "RWA Spotlight — Private Credit: T-RIZE and the Kairos Digital Loan Notes",
+    "desc": "A senior secured litigation-finance programme with a $50 million first tranche on Canton, and what permissioned controls look like in practice.",
+    "kind": "RWA Spotlight",
+    "sector": "Private Credit",
+    "date": "November 15, 2026",
+    "author": "Infiniti Research",
+    "file": "research/rwa-private-credit.article.html",
+    "wordCount": 203
+  },
+  {
+    "id": "rwa-public-equities",
+    "title": "RWA Spotlight — Public Equities: Fairmint, CNTN and an On-Chain Stock Ledger",
+    "desc": "An SEC-registered transfer agent kept the official ownership record on Canton for a Nasdaq-listed company's shares, traded atomically on TSV.",
+    "kind": "RWA Spotlight",
+    "sector": "Public Equities",
+    "date": "November 15, 2026",
+    "author": "Infiniti Research",
+    "file": "research/rwa-public-equities.article.html",
+    "wordCount": 168
+  },
+  {
+    "id": "rwa-energy-commodities",
+    "title": "RWA Spotlight — Energy: Eleox and Natural Gas Post-Trade on Canton",
+    "desc": "Physical gas trading involves confirmations, pipeline nominations and invoice reconciliation. A trader-owned joint venture runs them on Canton.",
+    "kind": "RWA Spotlight",
+    "sector": "Energy Commodities",
+    "date": "November 15, 2026",
+    "author": "Infiniti Research",
+    "file": "research/rwa-energy-commodities.article.html",
+    "wordCount": 162
+  },
+  {
+    "id": "rwa-precious-metals",
+    "title": "RWA Spotlight — Gold and Silver: Allocated Bullion on Canton",
+    "desc": "Ember Protocol's eXAU and eXAG listed on Temple bring LBMA Good Delivery bullion on-chain alongside Treasuries and equities.",
+    "kind": "RWA Spotlight",
+    "sector": "Precious Metals",
+    "date": "November 15, 2026",
+    "author": "Infiniti Research",
+    "file": "research/rwa-precious-metals.article.html",
+    "wordCount": 145
+  },
+  {
+    "id": "rwa-collateral-securities-lending",
+    "title": "RWA Spotlight — Collateral Mobility and Securities Lending",
+    "desc": "Intraday lending of tokenized Treasuries, $10 million collateral moves and repos measured in hours: how Canton is used to mobilise collateral.",
+    "kind": "RWA Spotlight",
+    "sector": "Collateral & Securities Lending",
+    "date": "November 15, 2026",
+    "author": "Infiniti Research",
+    "file": "research/rwa-collateral-securities-lending.article.html",
+    "wordCount": 138
+  },
+  {
+    "id": "rwa-24-7-trading-derivatives",
+    "title": "RWA Spotlight — 24/7 Trading of Tokenized Exposures and Perpetuals",
+    "desc": "From Tradeweb's real-time Treasury trade to Canborsa's perpetuals on tokenized stocks, gold and oil: the trading layer forming on Canton.",
+    "kind": "RWA Spotlight",
+    "sector": "Trading & Derivatives",
+    "date": "November 15, 2026",
+    "author": "Infiniti Research",
+    "file": "research/rwa-24-7-trading-derivatives.article.html",
+    "wordCount": 162
+  }
+]

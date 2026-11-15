@@ -842,8 +842,8 @@ function route() {
 }
 const IX_API = (/(^|\.)w3ai\.io$/.test(location.hostname) ? 'https://canton-ecosystem-compass.lovable.app' : '') + '/api/public/canton-index';
 const softJson = u => fetch(u, { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).catch(() => null);
-Promise.all(['data/registry.json', 'data/github.json', 'research/core-2026.json', 'research/library-2026.json'].map(u => fetch(CIH.abs(u), { cache: 'no-store' }).then(r => { if (!r.ok) throw new Error(u + ' → HTTP ' + r.status); return r.json(); })).concat([softJson(IX_API), softJson('/canton/data/canton-index-history.json')]))
-  .then(([r, g, core, articles, ix, ixh]) => { R = r; G = g; IX = ix; IXH = ixh; RESEARCH_DOCS.push(...core.concat(articles).map(a => ({ ...a, href: '#/research/' + a.id }))); R.projects.forEach(p => P[p.id] = p); G.repos.forEach(x => x.projects.forEach(id => (repoBy[id] ||= []).push(x)));
+Promise.all(['data/registry.json', 'data/github.json', 'research/core-2026.json', 'research/library-2026.json', 'research/rwa-2026.json'].map(u => fetch(CIH.abs(u), { cache: 'no-store' }).then(r => { if (!r.ok) throw new Error(u + ' → HTTP ' + r.status); return r.json(); })).concat([softJson(IX_API), softJson('/canton/data/canton-index-history.json')]))
+  .then(([r, g, core, articles, rwa, ix, ixh]) => { R = r; G = g; IX = ix; IXH = ixh; RESEARCH_DOCS.push(...rwa.concat(core, articles).map(a => ({ ...a, href: '#/research/' + a.id }))); R.projects.forEach(p => P[p.id] = p); G.repos.forEach(x => x.projects.forEach(id => (repoBy[id] ||= []).push(x)));
     CIH.listen(route); route(); })
   .catch(e => { view.innerHTML = `<h1>Data not loaded</h1><p class="lede">${esc(e.message)}. Run the pipeline (see README) and serve the project folder over HTTP.</p>`; });
 })();

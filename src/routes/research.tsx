@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SiteLayout, meta } from "@/components/site/SiteLayout";
 import researchBatch from "../../public/canton/research/library-2026.json";
+import rwaSeries from "../../public/canton/research/rwa-2026.json";
 
 export const Route = createFileRoute("/research")({
   head: () => meta("Research — Canton Open Intelligence", "Source-backed Canton research on institutional adoption, tokenized collateral, settlement cash, Daml engineering, interoperability and operational resilience."),
@@ -8,6 +9,8 @@ export const Route = createFileRoute("/research")({
 });
 
 const ARTICLES: Array<[string, string, string, string]> = [
+  // RWA Spotlight series leads: overview first, then the sector briefs in reading order.
+  ...rwaSeries.map((a): [string, string, string, string] => [a.title, `${a.kind} · ${a.sector}`, a.desc, `/app/research/${a.id}`]),
   // Newest first: the library catalog is appended in publication order, so reverse it ahead of the curated cards.
   ...researchBatch.slice().reverse().map((article): [string, string, string, string] => [article.title, `${article.kind} · ${article.date}`, article.desc, `/app/research/${article.id}`]),
   ["Canton Deep Dive", "White paper", "Our white paper on how Canton works, who uses it and where it is going.", "/app/whitepapers/canton-network-ecosystem-deep-dive"],
