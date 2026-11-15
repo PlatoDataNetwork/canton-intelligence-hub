@@ -939,6 +939,13 @@ html[data-theme=light] .ci-host .pc-analyse:hover{background:#e6ff6a;box-shadow:
 @media(max-width:860px){.ci-host .srch-layout{grid-template-columns:1fr}.ci-host .srch-filters{position:static}}
 .ci-host select:not(.gt_selector){-webkit-appearance:none;appearance:none;padding-right:30px;background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(135deg,var(--ink) 50%,transparent 50%);background-position:calc(100% - 16px) 50%,calc(100% - 11px) 50%;background-size:5px 5px;background-repeat:no-repeat}
 .ci-host select option{background:var(--panel);color:var(--ink)}
+.ci-host .dv-wrap{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:16px;align-items:start}
+.ci-host .dv-detail{border:1px solid var(--line);border-radius:10px;padding:14px}
+.ci-host .dv-chip.on{border-color:var(--blue);color:var(--ink);background:color-mix(in srgb,var(--blue) 14%,transparent)}
+.ci-host .dv-bar{display:block;position:relative;height:4px;margin-top:4px;background:var(--line);border-radius:2px}
+.ci-host .dv-bar i{position:absolute;top:0;height:4px;border-radius:2px}
+.ci-host .dv-table tr.on td{background:color-mix(in srgb,var(--blue) 10%,transparent)}
+@media(max-width:760px){.ci-host .dv-wrap{grid-template-columns:1fr}}
 .ci-host .feed-page{animation:companyIn .25s ease}
 .ci-host .feed-head{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;margin-bottom:14px}
 .ci-host .feed-head .lede{margin-bottom:0}

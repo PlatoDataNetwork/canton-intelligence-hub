@@ -544,23 +544,69 @@ function adoption() {
 }
 
 function divergence() {
+  const D = state.dv || (state.dv = { sig: '', q: '', sort: 'score', sel: '' });
   const now = R.generated_at * 1000, d180 = 180 * 864e5;
-  const rows = R.projects.map(p => { const g = projGh(p.id); let recent = 0, prior = 0;
+  const all = R.projects.map(p => { const g = projGh(p.id); let recent = 0, prior = 0;
     p.news.forEach(i => { const t = Date.parse(R.news[i].published || ''); if (!t) return; if (now - t <= d180) recent++; else if (now - t <= 2 * d180) prior++; });
     const dev = g.an.length ? (g.c90 || g.prev90 ? (g.c90 - g.prev90) / Math.max(g.c90, g.prev90) : 0) : null;
     const att = recent || prior ? (recent - prior) / Math.max(recent, prior) : null;
     let sig = null;
-    if (dev != null && recent >= 2 && att > 0 && dev <= -0.4 && g.prev90 >= 15) sig = ['Announcements up, engineering down', 'warn'];
-    else if (dev != null && g.c90 >= 40 && dev >= 0 && recent === 0) sig = ['Engineering strong, no recent announcements', 'blue'];
-    else if (dev == null && recent >= 3) sig = ['Announcements, no public code linked', ''];
-    return { p, g, recent, prior, dev, att, sig }; }).filter(x => x.sig).sort((a, b) => (b.recent + b.g.c90 / 40) - (a.recent + a.g.c90 / 40));
+    if (dev != null && recent >= 2 && att > 0 && dev <= -0.4 && g.prev90 >= 15) sig = ['Announcements up, engineering down', 'warn', 'hype'];
+    else if (dev != null && g.c90 >= 40 && dev >= 0 && recent === 0) sig = ['Engineering strong, no recent announcements', 'blue', 'quiet'];
+    else if (dev == null && recent >= 3) sig = ['Announcements, no public code linked', '', 'nocode'];
+    const gap = dev != null && att != null ? att - dev : null;
+    return { p, g, recent, prior, dev, att, sig, gap, score: (recent + g.c90 / 40) }; });
+  const flagged = all.filter(x => x.sig);
+  const cnt = k => flagged.filter(x => x.sig[2] === k).length;
+  const both = all.filter(x => x.dev != null && x.att != null && (x.recent + x.prior + x.g.c90 + x.g.prev90) > 0);
+  const quad = (a, d) => both.filter(x => (a ? x.att > 0 : x.att <= 0) && (d ? x.dev > 0 : x.dev <= 0)).length;
   const pct = v => v == null ? '—' : (v > 0 ? '▲ +' : v < 0 ? '▼ ' : '') + Math.round(100 * v) + '%';
+  const top = (arr, f) => arr.slice().sort((a, b) => f(b) - f(a))[0];
+  const bigGap = top(flagged, x => x.score), bigBuild = top(all.filter(x => x.dev != null && x.g.c90 > 0), x => x.g.c90), bigNews = top(all, x => x.recent);
+  const SIGS = [['', 'All flagged', flagged.length], ['hype', 'Announcements up, engineering down', cnt('hype')], ['quiet', 'Building quietly', cnt('quiet')], ['nocode', 'No public code', cnt('nocode')]];
+  const ins = (t, v, s, id) => `<div class="kpi"${id ? ` data-sel="${esc(id)}" style="cursor:pointer"` : ''}><b>${v}</b><span>${t}</span>${s ? `<small>${s}</small>` : ''}</div>`;
   view.innerHTML = `<div class="eyebrow">Analysis</div><h1>Divergence Monitor</h1>
   <p class="lede dv-lede">Flags projects where public attention and engineering activity move in different directions. These are prompts for research, not evidence of commercial success or of misconduct.</p>
   <div class="note"><b>Community side is a proxy.</b><p>Social engagement (X, LinkedIn, Discord, Telegram) is not connected, so “attention” here is the count of canton.network news items naming the project in the last 180 days against the 180 before. Engineering is human commits in the last 90 days against the prior 90, across repositories linked from the project's profile. Many institutions build in private repositories — absent public code is not a negative signal.</p></div>
-  <div class="card" style="padding:6px 8px"><div class="scroll"><table class="dv-table"><tr><th>Project</th><th>Signal</th><th class="n">News 180d</th><th class="n">Prior 180d</th><th class="n">Commits 90d</th><th class="n">Prior 90d</th><th class="n">Engineering trend</th></tr>
-  ${rows.map(x => `<tr class="row" onclick="CIH.hash='#/project/${x.p.id}'"><td><div class="namecell">${logo(x.p)}<b style="font-weight:600">${esc(x.p.name)}</b></div></td><td class="dv-sig">${dot(x.sig[1])} ${x.sig[0]}</td><td class="n">${x.recent}</td><td class="n">${x.prior}</td><td class="n">${x.g.an.length ? num(x.g.c90) : '<span class="na">no public code</span>'}</td><td class="n">${x.g.an.length ? num(x.g.prev90) : '—'}</td><td class="n">${pct(x.dev)}</td></tr>`).join('') || '<tr><td colspan="7" class="src">No project crosses a threshold in this snapshot.</td></tr>'}</table></div></div>
+  <div class="kpis">${ins('Projects flagged', flagged.length, `of ${all.length} in the registry`)}${ins('Attention and code both rising', quad(1, 1), `${both.length} projects have both signals`)}${ins('Attention up, code down', quad(1, 0), 'the pattern this monitor looks for')}${bigGap ? ins('Top flagged project', esc(bigGap.p.name), bigGap.sig[0], bigGap.p.id) : ''}${bigBuild ? ins('Most active builder', esc(bigBuild.p.name), `${num(bigBuild.g.c90)} commits in 90 days`, bigBuild.p.id) : ''}${bigNews && bigNews.recent ? ins('Most covered', esc(bigNews.p.name), `${bigNews.recent} news items in 180 days`, bigNews.p.id) : ''}</div>
+  <div class="card"><h2>Attention vs. engineering</h2><p class="sub">Each dot is a project with both signals. Right = more news than the prior period; up = more commits than the prior quarter. Dot size reflects recent activity. Click a dot for details.</p>
+    <div class="dv-wrap"><div id="dvplot"></div><div id="dvdetail" class="dv-detail"></div></div></div>
+  <div class="card" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+    ${SIGS.map(([k, l, n]) => `<button class="btn dv-chip${D.sig === k ? ' on' : ''}" data-sig="${k}">${l} <span class="src">${n}</span></button>`).join('')}
+    <input id="dvq" type="search" placeholder="Search projects" aria-label="Search projects" value="${esc(D.q)}" style="flex:1;min-width:150px">
+    <select id="dvsort" aria-label="Sort">${[['score', 'Most active'], ['gap', 'Widest gap'], ['news', 'Most news'], ['code', 'Most commits'], ['name', 'Name']].map(([v, l]) => `<option value="${v}"${D.sort === v ? ' selected' : ''}>${l}</option>`).join('')}</select>
+  </div>
+  <div id="dvtable"></div>
   <div class="card"><h2>Rules</h2><div class="rule-list">${[['warn','Announcements up, engineering down','≥2 news items in 180 days and more than the prior 180, with commits down ≥40% from at least 15.'],['blue','Engineering strong, no recent announcements','≥40 commits in 90 days, not declining, zero news items in 180 days.'],['','Announcements, no public code linked','≥3 news items in 180 days and no repository linked from either directory profile.']].map(([k,n,d]) => `<div class="rule">${dot(k)}<div><b>${n}</b><p>${d}</p></div></div>`).join('')}</div></div>`;
+  const W = 640, H = 400, M = 44, xs = v => M + (v + 1) / 2 * (W - 2 * M), ys = v => H - M - (v + 1) / 2 * (H - 2 * M);
+  const hash = s => { let h = 0; for (const c of s) h = (h * 31 + c.charCodeAt(0)) | 0; return (Math.abs(h) % 1000) / 1000 - .5; };
+  const col = x => x.sig ? (x.sig[1] === 'warn' ? 'var(--warn, #f5a524)' : x.sig[1] === 'blue' ? 'var(--blue)' : 'var(--ink2)') : 'var(--ink3)';
+  const plot = () => { document.getElementById('dvplot').innerHTML = `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto" role="img" aria-label="Attention trend versus engineering trend">
+    <rect x="${xs(0)}" y="${ys(0)}" width="${xs(1) - xs(0)}" height="${ys(-1) - ys(0)}" fill="var(--warn, #f5a524)" fill-opacity=".07"/>
+    <rect x="${xs(-1)}" y="${ys(1)}" width="${xs(0) - xs(-1)}" height="${ys(0) - ys(1)}" fill="var(--blue)" fill-opacity=".07"/>
+    <line x1="${xs(0)}" x2="${xs(0)}" y1="${M / 2}" y2="${H - M}" stroke="var(--line)"/><line x1="${M}" x2="${W - M}" y1="${ys(0)}" y2="${ys(0)}" stroke="var(--line)"/>
+    <text x="${W - M}" y="${M / 2 + 4}" text-anchor="end" font-size="11" fill="var(--ink2)">Both rising</text><text x="${M}" y="${M / 2 + 4}" font-size="11" fill="var(--ink2)">Building quietly</text>
+    <text x="${W - M}" y="${H - M - 8}" text-anchor="end" font-size="11" fill="var(--ink2)">Attention up, code down</text><text x="${M}" y="${H - M - 8}" font-size="11" fill="var(--ink2)">Both cooling</text>
+    <text x="${W / 2}" y="${H - 12}" text-anchor="middle" font-size="11" fill="var(--ink2)">News trend (180d vs prior) →</text>
+    <text transform="translate(14 ${H / 2}) rotate(-90)" text-anchor="middle" font-size="11" fill="var(--ink2)">Commit trend (90d vs prior) →</text>
+    ${both.map(x => { const r = 3.5 + Math.min(9, Math.sqrt(x.recent + x.g.c90 / 20) * 1.6), on = D.sel === x.p.id; return `<circle cx="${(xs(x.att) + hash(x.p.id) * 14).toFixed(1)}" cy="${(ys(x.dev) + hash(x.p.name) * 14).toFixed(1)}" r="${r.toFixed(1)}" fill="${col(x)}" fill-opacity="${on ? 1 : .6}" stroke="var(--ink)" stroke-width="${on ? 2 : .6}" stroke-opacity="${on ? 1 : .35}" style="cursor:pointer" data-sel="${esc(x.p.id)}"><title>${esc(x.p.name)} — news ${pct(x.att)}, code ${pct(x.dev)}</title></circle>`; }).join('')}</svg>`; };
+  const detail = () => { const x = all.find(y => y.p.id === D.sel) || bigGap || flagged[0]; const el = document.getElementById('dvdetail'); if (!x) { el.innerHTML = ''; return; }
+    const read = x.dev == null ? 'No public repositories are linked, so only the attention side can be read.' : x.att == null ? 'No dated news items name this project, so only the engineering side can be read.' : x.att > 0 && x.dev <= 0 ? 'Coverage is rising while public commits are flat or falling — worth checking whether work moved to private repositories.' : x.att <= 0 && x.dev > 0 ? 'Engineering is accelerating ahead of public announcements.' : x.att > 0 ? 'Attention and engineering are rising together.' : 'Both attention and engineering are cooling versus the prior period.';
+    el.innerHTML = `<div class="namecell">${logo(x.p)}<b style="font-size:15px">${esc(x.p.name)}</b></div>${x.sig ? `<p style="margin:8px 0 0">${dot(x.sig[1])} ${x.sig[0]}</p>` : '<p class="src" style="margin:8px 0 0">No rule triggered</p>'}
+      <dl class="kv" style="margin-top:10px"><dt>News 180d / prior</dt><dd>${x.recent} / ${x.prior} <span class="src">${pct(x.att)}</span></dd><dt>Commits 90d / prior</dt><dd>${x.g.an.length ? `${num(x.g.c90)} / ${num(x.g.prev90)} <span class="src">${pct(x.dev)}</span>` : '<span class="na">no public code</span>'}</dd></dl>
+      <p style="color:var(--ink2);font-size:13px;margin:10px 0">${read}</p><a class="pill blue" href="#/project/${x.p.id}">Open profile →</a>`; };
+  const table = () => { const q = D.q.toLowerCase(); const S = { score: x => x.score, gap: x => Math.abs(x.gap ?? 0), news: x => x.recent, code: x => x.g.c90 };
+    const rows = (D.q ? all.filter(x => x.sig || x.recent || x.g.c90) : flagged).filter(x => (!D.sig || x.sig?.[2] === D.sig) && (!q || x.p.name.toLowerCase().includes(q)))
+      .sort((a, b) => D.sort === 'name' ? a.p.name.localeCompare(b.p.name) : S[D.sort](b) - S[D.sort](a));
+    const bar = v => v == null ? '' : `<span class="dv-bar"><i style="${v >= 0 ? 'left:50%' : `right:50%`};width:${Math.abs(v) * 50}%;background:${v >= 0 ? 'var(--blue)' : 'var(--warn, #f5a524)'}"></i></span>`;
+    document.getElementById('dvtable').innerHTML = `<div class="card" style="padding:6px 8px"><div class="scroll"><table class="dv-table"><tr><th>Project</th><th>Signal</th><th class="n">News 180d</th><th class="n">Prior 180d</th><th class="n">Commits 90d</th><th class="n">Prior 90d</th><th class="n">Engineering trend</th></tr>
+    ${rows.map(x => `<tr class="row${D.sel === x.p.id ? ' on' : ''}" data-sel="${esc(x.p.id)}"><td><div class="namecell">${logo(x.p)}<b style="font-weight:600">${esc(x.p.name)}</b></div></td><td class="dv-sig">${x.sig ? `${dot(x.sig[1])} ${x.sig[0]}` : '<span class="src">—</span>'}</td><td class="n">${x.recent}</td><td class="n">${x.prior}</td><td class="n">${x.g.an.length ? num(x.g.c90) : '<span class="na">no public code</span>'}</td><td class="n">${x.g.an.length ? num(x.g.prev90) : '—'}</td><td class="n">${pct(x.dev)}${bar(x.dev)}</td></tr>`).join('') || '<tr><td colspan="7" class="src">No project matches.</td></tr>'}</table></div></div>`; };
+  const draw = () => { plot(); detail(); table(); view.querySelectorAll('[data-sel]').forEach(e => e.onclick = () => { D.sel = e.dataset.sel; plot(); detail(); table(); rebind(); document.getElementById('dvdetail').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }); };
+  const rebind = () => view.querySelectorAll('[data-sel]').forEach(e => e.onclick = () => { D.sel = e.dataset.sel; plot(); detail(); table(); rebind(); });
+  view.querySelectorAll('[data-sig]').forEach(b => b.onclick = () => { D.sig = b.dataset.sig; divergence(); });
+  document.getElementById('dvq').oninput = e => { D.q = e.target.value; table(); rebind(); };
+  document.getElementById('dvsort').onchange = e => { D.sort = e.target.value; table(); rebind(); };
+  draw(); rebind();
 }
 
 function community() {
