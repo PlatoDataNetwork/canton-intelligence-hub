@@ -11,6 +11,7 @@ type Item = { id: string; url: string; title: string; description: string | null
 
 const KIND: Record<string, string> = { github: "GitHub", muse: "Infiniti Briefing", search: "News", site: "Website", web: "Web" };
 import { feedSlug as slugOf } from "@/lib/feed-slug";
+import { canonStory } from "@/lib/feed-total";
 const fmt = (d: string | null) => (d ? new Date(d).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" }) : "Date unavailable");
 
 const PER = 24;
@@ -27,7 +28,16 @@ function Feed() {
   const [view, setView] = useState<"grid" | "list">("grid");
   const [page, setPage] = useState(1);
   useEffect(() => {
-    fetch("/api/public/feed-items").then((r) => (r.ok ? r.json() : Promise.reject())).then((d) => setItems(d.items || [])).catch(() => setErr(true));
+    // Saved stories plus official registry news, one entry per story (same total as the Signal Feed).
+    const synced = fetch("/api/public/feed-items").then((r) => (r.ok ? r.json() : Promise.reject())).then((d) => (d.items || []) as Item[]);
+    const official = fetch("/canton/data/registry.json").then((r) => (r.ok ? r.json() : Promise.reject())).then((d) => ((d.news || []) as { url: string; title: string; published?: string; fetched_at?: string }[]).map((n): Item => {
+      let host = ""; try { host = new URL(n.url).hostname.replace(/^www\./, ""); } catch { /* keep blank */ }
+      return { id: n.url, url: n.url, title: n.title, description: null, host, source_type: "site", published_at: n.published || null, fetched_at: n.fetched_at || null };
+    }));
+    Promise.all([synced, official]).then(([a, b]) => {
+      const seen = new Set<string>();
+      setItems([...a, ...b].filter((i) => /^https:\/\//i.test(i.url) && i.title?.trim() && !seen.has(canonStory(i.url)) && !!seen.add(canonStory(i.url))));
+    }).catch(() => setErr(true));
   }, []);
   useEffect(() => { const v = localStorage.getItem("feed-view"); if (v === "list" || v === "grid") setView(v); }, []);
   const pickView = (v: "grid" | "list") => { setView(v); localStorage.setItem("feed-view", v); };
