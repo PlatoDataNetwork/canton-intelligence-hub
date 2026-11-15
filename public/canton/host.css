@@ -969,6 +969,11 @@ html[data-theme=light] .ci-host .pc-analyse:hover{background:#e6ff6a;box-shadow:
 .ci-host .mm-rel{display:flex;flex-direction:column;gap:4px}
 .ci-host .mm-rel a{display:flex;flex-direction:column;padding:6px 8px;border:1px solid var(--line);border-radius:6px;text-decoration:none}
 .ci-host .mm-rel small{color:var(--ink2);font-size:11px}
+.ci-host .mm2{padding:10px}
+.ci-host .mm2-scroll{overflow-x:auto}
+.ci-host .mm2-b,.ci-host .mm2-i{cursor:pointer}
+.ci-host .mm2-b:hover rect,.ci-host .mm2-b:focus rect{stroke-width:3}
+.ci-host .mm2-i:hover rect{stroke:#e6ff6a}
 .ci-host .feed-page{animation:companyIn .25s ease}
 .ci-host .feed-head{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;margin-bottom:14px}
 .ci-host .feed-head .lede{margin-bottom:0}

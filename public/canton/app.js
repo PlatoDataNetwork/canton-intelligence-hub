@@ -499,73 +499,57 @@ function repo(full) {
 
 function graph(q) {
   const KIND = { same_legal_entity: 'Same legal entity', shares_domain: 'Shares website domain', mentioned_in_profile: 'Mentioned in profile', co_announced: 'Named together in news' };
-  const M = state.mm || (state.mm = { by: 'categories', branch: '', q: '' });
-  const sel = P[q.get('focus')] ? q.get('focus') : '';
-  const keyOf = p => M.by === 'stage' ? [STAGE_LABEL[p.adoption.stage] || p.adoption.stage] : M.by === 'roles' ? p.roles.filter(r => !r.startsWith('Apps (')) : p.categories || [];
-  const cnt = {}; R.projects.forEach(p => keyOf(p).forEach(k => cnt[k] = (cnt[k] || 0) + 1));
-  const groups = {}; R.projects.forEach(p => { const k = keyOf(p).filter(k => cnt[k] >= 4).sort((a, b) => cnt[b] - cnt[a])[0] || 'Other / unclassified'; (groups[k] ||= []).push(p); });
-  const names = Object.keys(groups).sort((a, b) => a.startsWith('Other') ? 1 : b.startsWith('Other') ? -1 : groups[b].length - groups[a].length);
-  const S = 1400, C = S / 2, RB = 230, RL = 560, GAP = 0.018, tot = R.projects.length;
-  const usable = 2 * Math.PI - GAP * names.length; let a0 = -Math.PI / 2;
-  const pos = {}, br = names.map((n, i) => { const span = usable * groups[n].length / tot, mid = a0 + span / 2, hue = Math.round(i * 360 / names.length + 70) % 360;
-    groups[n].sort((x, y) => (y.relationship_count || 0) - (x.relationship_count || 0)).forEach((p, j) => { const ang = a0 + span * (j + 0.5) / groups[n].length, rr = RL - (j % 3) * 46; pos[p.id] = { x: C + rr * Math.cos(ang), y: C + rr * Math.sin(ang), ang, rr, hue, g: n }; });
-    const o = { n, i, mid, a0, span, hue, x: C + RB * Math.cos(mid), y: C + RB * Math.sin(mid) }; a0 += span + GAP; return o; });
-  const col = (h, l = 68) => `hsl(${h} 85% ${l}%)`;
-  const deg = r => r * 180 / Math.PI;
-  const branches = br.map(b => { const lx = C + (RB + 0) * Math.cos(b.mid), flip = Math.cos(b.mid) < 0;
-    return `<g class="mm-br" data-b="${esc(b.n)}" data-tip="${esc(`<b>${esc(b.n)}</b><br><span>${groups[b.n].length} projects · click to isolate this branch</span>`)}">
-      <path d="M${C},${C} Q${C + RB * 0.5 * Math.cos(b.mid - 0.25)},${C + RB * 0.5 * Math.sin(b.mid - 0.25)} ${b.x},${b.y}" stroke="${col(b.hue)}" stroke-width="${2 + Math.sqrt(groups[b.n].length)}" fill="none" stroke-linecap="round" opacity=".75"/>
-      <circle cx="${b.x}" cy="${b.y}" r="${8 + Math.sqrt(groups[b.n].length) * 1.6}" fill="${col(b.hue)}" stroke="var(--bg)" stroke-width="3"/>
-      <text transform="translate(${b.x},${b.y}) rotate(${flip ? deg(b.mid) + 180 : deg(b.mid)})" x="${flip ? -22 : 22}" dy="4" text-anchor="${flip ? 'end' : 'start'}" font-size="13" font-weight="600" fill="var(--ink)" paint-order="stroke" stroke="var(--bg)" stroke-width="4">${esc(b.n.length > 28 ? b.n.slice(0, 27) + '…' : b.n)} · ${groups[b.n].length}</text></g>`; }).join('');
-  const leaves = br.map(b => groups[b.n].map(p => { const o = pos[p.id], flip = Math.cos(o.ang) < 0, r = 3 + Math.min(7, Math.sqrt(p.relationship_count || 0) * 1.4);
-    return `<g class="mm-lf" data-id="${p.id}" data-g="${esc(b.n)}" data-name="${esc(p.name.toLowerCase())}" data-tip="${esc(`<b>${esc(p.name)}</b><br><span>${esc(b.n)} · ${STAGE_LABEL[p.adoption.stage] || p.adoption.stage} · ${p.relationship_count || 0} links · ${(repoBy[p.id] || []).length} repos</span>`)}">
-      <path d="M${b.x},${b.y} Q${C + (o.rr - 120) * Math.cos(o.ang)},${C + (o.rr - 120) * Math.sin(o.ang)} ${o.x},${o.y}" stroke="${col(b.hue)}" stroke-width=".8" fill="none" opacity=".28"/>
-      <circle cx="${o.x}" cy="${o.y}" r="${r}" fill="${col(b.hue, 72)}" stroke="var(--bg)" stroke-width="1.5"/>
-      <text class="mm-lt" transform="translate(${o.x},${o.y}) rotate(${flip ? deg(o.ang) + 180 : deg(o.ang)})" x="${flip ? -(r + 4) : r + 4}" dy="3" text-anchor="${flip ? 'end' : 'start'}" font-size="8.5" fill="var(--ink2)">${esc(p.name.length > 22 ? p.name.slice(0, 21) + '…' : p.name)}</text></g>`; }).join('')).join('');
-  const links = R.relationships.filter(e => pos[e.a] && pos[e.b]).map(e => { const A = pos[e.a], B = pos[e.b];
-    return `<path class="mm-ln" data-a="${e.a}" data-b="${e.b}" d="M${A.x},${A.y} Q${C},${C} ${B.x},${B.y}" fill="none" stroke="var(--accent,#e6ff6a)" stroke-width="1.4"/>`; }).join('');
-  const opt = (v, l) => `<option value="${v}"${M.by === v ? ' selected' : ''}>${l}</option>`;
-  view.innerHTML = `<div class="eyebrow">Ecosystem MindMap</div><h1>The Canton ecosystem, mapped</h1>
-  <p class="lede">All ${num(tot)} projects branch from the network by ${M.by === 'stage' ? 'adoption stage' : M.by === 'roles' ? 'Canton role' : 'category'}. Dot size is evidence-cited relationships. Hover a project to light up its connections, click to inspect, click a branch to isolate it. Scroll or pinch to zoom, drag to pan.</p>
-  <div class="tools"><select id="mmby" aria-label="Branch by">${opt('categories', 'Branch by category')}${opt('roles', 'Branch by Canton role')}${opt('stage', 'Branch by adoption stage')}</select>
-    <input type="search" id="mmq" placeholder="Find a project…" value="${esc(M.q)}">
-    <button class="pill" id="mmreset" type="button">Reset view</button>
-    <span class="src" id="mmstat"></span></div>
-  <div class="mm-wrap"><div class="card mm-stage"><svg id="mmsvg" viewBox="0 0 ${S} ${S}" width="100%" style="touch-action:none;cursor:grab;display:block;aspect-ratio:1">
-    <defs><radialGradient id="mmglow"><stop offset="0" stop-color="#e6ff6a" stop-opacity=".35"/><stop offset="1" stop-color="#e6ff6a" stop-opacity="0"/></radialGradient></defs>
-    <g id="mmvp"><circle cx="${C}" cy="${C}" r="${RL + 60}" fill="none" stroke="var(--line)" stroke-dasharray="2 6"/><circle cx="${C}" cy="${C}" r="${RB}" fill="none" stroke="var(--line)" stroke-dasharray="2 6"/>
-    <g id="mmlinks">${links}</g>${leaves}${branches}
-    <circle cx="${C}" cy="${C}" r="90" fill="url(#mmglow)"/><circle cx="${C}" cy="${C}" r="34" fill="#e6ff6a" stroke="var(--bg)" stroke-width="4"/><text x="${C}" y="${C + 4}" text-anchor="middle" font-size="11" font-weight="700" fill="#0b0b0c">CANTON</text></g></svg></div>
-    <aside class="card mm-side" id="mmside"></aside></div>`;
-  const svg = $('#mmsvg'), vp = $('#mmvp'); let tf = { k: 1, x: 0, y: 0 };
-  const apply = () => { vp.setAttribute('transform', `translate(${tf.x},${tf.y}) scale(${tf.k})`); svg.classList.toggle('mm-zoomed', tf.k > 1.7); };
-  const zoomTo = (x, y, k) => { tf = { k, x: C - x * k, y: C - y * k }; vp.style.transition = 'transform .5s'; apply(); setTimeout(() => vp.style.transition = '', 520); };
-  const pt = e => { const r = svg.getBoundingClientRect(); return { x: (e.clientX - r.left) * S / r.width, y: (e.clientY - r.top) * S / r.height }; };
-  svg.addEventListener('wheel', e => { e.preventDefault(); const p = pt(e), k = Math.min(8, Math.max(.6, tf.k * (e.deltaY < 0 ? 1.15 : 1 / 1.15))); tf.x = p.x - (p.x - tf.x) * k / tf.k; tf.y = p.y - (p.y - tf.y) * k / tf.k; tf.k = k; apply(); }, { passive: false });
-  const ptrs = new Map(); let drag = null, pinch = null, moved = false;
-  svg.onpointerdown = e => { ptrs.set(e.pointerId, pt(e)); moved = false; if (ptrs.size === 1) drag = { ...pt(e), tx: tf.x, ty: tf.y }; else { const [a, b] = [...ptrs.values()]; pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), k: tf.k }; } };
-  svg.onpointermove = e => { if (!ptrs.has(e.pointerId)) return; ptrs.set(e.pointerId, pt(e)); if (pinch && ptrs.size === 2) { const [a, b] = [...ptrs.values()], m = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }, k = Math.min(8, Math.max(.6, pinch.k * Math.hypot(a.x - b.x, a.y - b.y) / pinch.d)); tf.x = m.x - (m.x - tf.x) * k / tf.k; tf.y = m.y - (m.y - tf.y) * k / tf.k; tf.k = k; apply(); moved = true; } else if (drag) { const p = pt(e); if (Math.hypot(p.x - drag.x, p.y - drag.y) > 6) { moved = true; svg.setPointerCapture(e.pointerId); svg.style.cursor = 'grabbing'; } tf.x = drag.tx + p.x - drag.x; tf.y = drag.ty + p.y - drag.y; if (moved) apply(); } };
-  svg.onpointerup = svg.onpointercancel = e => { ptrs.delete(e.pointerId); if (ptrs.size < 2) pinch = null; if (!ptrs.size) drag = null; svg.style.cursor = 'grab'; };
-  const lf = [...svg.querySelectorAll('.mm-lf')], ln = [...svg.querySelectorAll('.mm-ln')];
-  const lightUp = id => { ln.forEach(l => l.classList.toggle('on', !!id && (l.dataset.a === id || l.dataset.b === id))); const nb = new Set(id ? ln.filter(l => l.classList.contains('on')).flatMap(l => [l.dataset.a, l.dataset.b]) : []); lf.forEach(g => g.classList.toggle('nb', nb.has(g.dataset.id))); svg.classList.toggle('mm-hl', !!id); };
-  const refresh = () => { const qq = M.q.trim().toLowerCase(); let hits = 0;
-    lf.forEach(g => { const dim = (M.branch && g.dataset.g !== M.branch) || (qq && !g.dataset.name.includes(qq)); g.classList.toggle('dim', !!dim); if (!dim) hits++; g.classList.toggle('sel', g.dataset.id === sel); });
-    svg.querySelectorAll('.mm-br').forEach(g => g.classList.toggle('dim', !!M.branch && g.dataset.b !== M.branch));
-    $('#mmstat').textContent = `${hits} of ${tot} projects · ${names.length} branches · ${R.relationships.length} links`; };
-  const side = () => { const p = P[sel]; if (!p) { $('#mmside').innerHTML = `<h2>Branches</h2><p class="sub">Click to isolate.</p><div class="mm-legend">${br.map(b => `<button type="button" data-b="${esc(b.n)}" class="${M.branch === b.n ? 'on' : ''}"><i style="background:${col(b.hue)}"></i><span>${esc(b.n)}</span><b>${groups[b.n].length}</b></button>`).join('')}</div>`; $('#mmside').querySelectorAll('button').forEach(x => x.onclick = () => isolate(x.dataset.b)); return; }
+  const M = state.mm || (state.mm = { open: {} });
+  const id = P[q.get('focus')] ? q.get('focus') : '', p = P[id];
+  const go = x => `#/graph${x ? '?focus=' + x : ''}`;
+  const top = (arr, n) => arr.sort((a, b) => (b.relationship_count || 0) - (a.relationship_count || 0)).slice(0, n);
+  let center, branches;
+  if (!p) {
+    const g = {}; R.projects.forEach(x => (x.categories || []).forEach(c => (g[c] ||= []).push(x)));
+    center = { title: 'Canton Network', sub: `${R.projects.length} projects · pick a branch or a project` };
+    branches = Object.keys(g).sort((a, b) => g[b].length - g[a].length).slice(0, 10).map(c => ({ key: c, label: c, count: g[c].length, items: top(g[c], 6).map(x => ({ label: x.name, href: go(x.id), tip: x.tagline?.text || '' })), more: `#/registry?cat=${encodeURIComponent(c)}` }));
+  } else {
     const rel = R.relationships.filter(e => e.a === p.id || e.b === p.id);
-    $('#mmside').innerHTML = `<div class="eyebrow">${esc(pos[p.id].g)}</div><h2>${esc(p.name)}</h2><p class="sub">${esc((p.tagline && p.tagline.text) || (p.descriptions[0] && p.descriptions[0].text.slice(0, 180)) || '')}</p>
-      <div class="kpis"><div class="kpi"><b>${rel.length}</b><span>Links</span></div><div class="kpi"><b>${(repoBy[p.id] || []).length}</b><span>Repos</span></div><div class="kpi"><b>${(p.news || []).length}</b><span>News</span></div></div>
-      <p class="src">${STAGE_LABEL[p.adoption.stage] || p.adoption.stage}${p.roles.length ? ' · ' + esc(p.roles.slice(0, 3).join(', ')) : ''}</p>
-      <h3 style="margin:14px 0 6px;font-size:13px">Connections</h3><div class="mm-rel">${rel.slice(0, 14).map(e => { const o = P[e.a === p.id ? e.b : e.a]; return `<a href="#/graph?focus=${o.id}" title="${esc(e.evidence)}"><b>${esc(o.name)}</b><small>${KIND[e.kind]}</small></a>`; }).join('') || '<p class="src">No evidence-cited links yet.</p>'}</div>
-      <p style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><a class="pill" href="#/project/${p.id}">Open profile →</a><a class="pill" href="#/graph">Clear</a></p>`; };
-  const isolate = n => { M.branch = M.branch === n ? '' : n; const b = br.find(x => x.n === M.branch); b ? zoomTo(C + (RB + RL) / 2 * Math.cos(b.mid), C + (RB + RL) / 2 * Math.sin(b.mid), Math.min(3.2, Math.max(1.4, 2.4 / Math.sqrt(b.span)))) : zoomTo(C, C, 1); refresh(); side(); };
-  lf.forEach(g => { g.onmouseenter = () => lightUp(g.dataset.id); g.onmouseleave = () => lightUp(sel); g.onclick = () => { if (!moved) CIH.hash = '#/graph?focus=' + g.dataset.id; }; });
-  svg.querySelectorAll('.mm-br').forEach(g => g.onclick = () => { if (!moved) isolate(g.dataset.b); });
-  $('#mmby').onchange = e => { M.by = e.target.value; M.branch = ''; graph(q); };
-  $('#mmq').oninput = e => { M.q = e.target.value; refresh(); const hit = M.q.length > 1 && R.projects.find(x => x.name.toLowerCase().startsWith(M.q.toLowerCase())); if (hit) { lightUp(hit.id); zoomTo(pos[hit.id].x, pos[hit.id].y, 2.6); } };
-  $('#mmreset').onclick = () => { M.branch = ''; M.q = ''; $('#mmq').value = ''; zoomTo(C, C, 1); refresh(); side(); };
-  refresh(); side(); lightUp(sel); if (sel) zoomTo(pos[sel].x, pos[sel].y, 2.2);
+    const peers = top(R.projects.filter(x => x.id !== p.id && (x.categories || []).some(c => (p.categories || []).includes(c))), 6);
+    const repos = (repoBy[p.id] || []).slice(0, 6);
+    center = { title: p.name, sub: (p.tagline && p.tagline.text) || (p.categories || []).join(' · ') };
+    branches = [
+      { key: 'conn', label: 'Connections', count: rel.length, items: rel.slice(0, 6).map(e => { const o = P[e.a === p.id ? e.b : e.a]; return { label: o.name, href: go(o.id), tip: KIND[e.kind] + ' — ' + e.evidence }; }) },
+      { key: 'peers', label: 'Similar projects', count: peers.length, items: peers.map(x => ({ label: x.name, href: go(x.id), tip: (x.categories || []).join(', ') })) },
+      { key: 'cat', label: 'Categories', count: (p.categories || []).length, items: (p.categories || []).map(c => ({ label: c, href: `#/registry?cat=${encodeURIComponent(c)}` })) },
+      { key: 'roles', label: 'Canton roles', count: p.roles.length + p.utilities.length, items: [...p.roles, ...p.utilities].slice(0, 6).map(r => ({ label: r, href: `#/registry?role=${encodeURIComponent(r)}` })) },
+      { key: 'repos', label: 'Repositories', count: (repoBy[p.id] || []).length, items: repos.map(r => ({ label: r.name, href: `#/repo/${r.full_name}`, tip: r.full_name })) },
+      { key: 'news', label: 'Recent news', count: (p.news || []).length, items: (p.news || []).slice(0, 6).map(n => ({ label: n.title || n.headline || 'News item', href: n.url, ext: 1, tip: n.date || '' })) },
+    ];
+  }
+  const cut = (s, n) => s.length > n ? s.slice(0, n - 1) + '…' : s;
+  const W = 1180, CX = W / 2, BX = 255, KX = 475, ROW = 30;
+  const sides = [branches.filter((_, i) => i % 2 === 0), branches.filter((_, i) => i % 2 === 1)];
+  const isOpen = b => b.items.length && M.open[(p ? 'p:' : 'o:') + b.key] !== false;
+  const hOf = b => Math.max(1, isOpen(b) ? b.items.length : 1) * ROW + 26;
+  const H = Math.max(420, ...sides.map(s => s.reduce((t, b) => t + hOf(b), 0))) + 40, CY = H / 2;
+  let out = '';
+  sides.forEach((s, si) => { const dir = si ? 1 : -1, bx = CX + dir * BX, kx = CX + dir * KX; let y = CY - s.reduce((t, b) => t + hOf(b), 0) / 2;
+    s.forEach((b, bi) => { const h = hOf(b), by = y + h / 2, hue = (branches.indexOf(b) * 47 + 70) % 360, c = `hsl(${hue} 80% 66%)`;
+      out += `<path d="M${CX + dir * 110},${CY} C${CX + dir * 200},${CY} ${bx - dir * 120},${by} ${bx - dir * 85},${by}" stroke="${c}" stroke-width="3" fill="none" opacity=".8"/>`;
+      out += `<g class="mm2-b" data-k="${b.key}" tabindex="0" role="button" aria-label="${esc(b.label)}"><rect x="${bx - 85}" y="${by - 17}" width="170" height="34" rx="17" fill="var(--panel,#16161a)" stroke="${c}" stroke-width="2"/>
+        <text x="${bx}" y="${by + 5}" text-anchor="middle" font-size="13.5" font-weight="600" fill="var(--ink)">${esc(cut(b.label, 18))} <tspan fill="${c}">${b.count}</tspan></text></g>`;
+      if (isOpen(b)) b.items.forEach((it, j) => { const iy = y + 13 + ROW * (j + .5) + (h - 26 - b.items.length * ROW) / 2;
+        out += `<path d="M${bx + dir * 85},${by} C${bx + dir * 140},${by} ${kx - dir * 120},${iy} ${kx - dir * 100},${iy}" stroke="${c}" stroke-width="1.3" fill="none" opacity=".45"/>`;
+        out += `<a href="${esc(it.href)}"${it.ext ? ' target="_blank" rel="noopener"' : ''}><g class="mm2-i"${it.tip ? ` data-tip="${esc(`<b>${esc(it.label)}</b><br><span>${esc(it.tip)}</span>`)}"` : ''}><rect x="${kx - 100}" y="${iy - 12}" width="200" height="24" rx="12" fill="color-mix(in oklab, ${c} 14%, transparent)" stroke="color-mix(in oklab, ${c} 40%, transparent)"/>
+          <text x="${kx}" y="${iy + 4}" text-anchor="middle" font-size="12" fill="var(--ink)">${esc(cut(it.label, 28))}</text></g></a>`; });
+      else if (!b.items.length) out += `<text x="${kx}" y="${by + 4}" text-anchor="middle" font-size="11.5" fill="var(--ink2)">None recorded</text>`;
+      y += h; }); });
+  const opts = [...R.projects].sort((a, b) => a.name.localeCompare(b.name)).map(x => `<option value="${x.id}"${x.id === id ? ' selected' : ''}>${esc(x.name)}</option>`).join('');
+  view.innerHTML = `<div class="eyebrow">Ecosystem MindMap</div><h1>${p ? esc(p.name) : 'The Canton ecosystem'}</h1>
+  <p class="lede">${p ? 'Everything linked to this project on one map. Click any bubble to jump there; click a branch to fold it.' : 'Choose a project from the dropdown, or click any project below to see its own map.'}</p>
+  <div class="tools"><select id="mmp" aria-label="Choose a project" style="min-width:260px"><option value="">Whole ecosystem</option>${opts}</select>
+    ${p ? `<a class="pill" href="#/project/${p.id}">Open profile →</a><a class="pill" href="#/graph">← Whole ecosystem</a>` : ''}</div>
+  <div class="card mm2"><div class="mm2-scroll"><svg viewBox="0 0 ${W} ${H}" width="100%" style="min-width:820px;display:block">${out}
+    <g><rect x="${CX - 110}" y="${CY - 38}" width="220" height="76" rx="38" fill="#e6ff6a"/><text x="${CX}" y="${CY - 2}" text-anchor="middle" font-size="17" font-weight="700" fill="#0b0b0c">${esc(cut(center.title, 22))}</text>
+    <text x="${CX}" y="${CY + 18}" text-anchor="middle" font-size="11" fill="#2a2a20">${esc(cut(center.sub || '', 34))}</text></g></svg></div></div>`;
+  $('#mmp').onchange = e => CIH.hash = go(e.target.value);
+  view.querySelectorAll('.mm2-b').forEach(g => { const t = () => { const k = (p ? 'p:' : 'o:') + g.dataset.k; M.open[k] = M.open[k] === false; graph(q); }; g.onclick = t; g.onkeydown = e => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), t()); });
 }
 
 function adoption() {
