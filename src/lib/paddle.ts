@@ -42,7 +42,7 @@ export async function openGenesisCheckout(opts: { userId: string; email?: string
     customData: { userId: opts.userId },
     settings: {
       displayMode: "overlay",
-      successUrl: `${window.location.origin}/genesis?checkout=success`,
+      successUrl: `${window.location.origin}/`,
       allowLogout: false,
       variant: "one-page",
     },
