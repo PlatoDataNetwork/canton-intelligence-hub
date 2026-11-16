@@ -87,7 +87,7 @@ function WhitepapersPage() {
                 <p className="pc-desc">{x.desc}</p>
                 <div className="pc-tags">{[x.kind, "Featured", ...x.tags].map((t) => <span className="pill" key={t}>{t}</span>)}</div>
                 <div className="pc-foot"><span>{x.date}</span> <Link to="/app/$" params={{ _splat: `whitepapers/${x.slug}/deck` }}>Whitepaper ⤢</Link></div>
-                <Link className="pc-open" to="/app/$" params={{ _splat: `whitepapers/${x.slug}` }}>Discover →</Link>
+                <Link className="pc-open" to="/app/$" params={{ _splat: `whitepapers/${x.slug}` }}>Discover the Whitepaper →</Link>
               </div>
             </div>
           </div>
