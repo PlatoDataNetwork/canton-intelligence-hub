@@ -99,6 +99,12 @@ export function SiteLayout({ children }: { children: ReactNode }) {
             <p>Canton Open Intelligence — free, open and sourced research on the Canton Network.</p>
           </div>
           <div>
+            <h4>Dashboard</h4>
+            <nav aria-label="Footer dashboard">
+              <a href="/app">Overview</a><a href="/app/registry">Registry</a><a href="/app/feed">Signal Feed</a><a href="/app/index">CIP Index</a><a href="/app/whitepapers">Whitepapers</a>
+            </nav>
+          </div>
+          <div>
             <h4>Website</h4>
             <nav aria-label="Footer website" className="sk-foot-cols">
               {LINKS.map((l) =>
@@ -108,12 +114,6 @@ export function SiteLayout({ children }: { children: ReactNode }) {
                   <Link key={l.to} to={l.to}>{l.label}</Link>
                 ),
               )}
-            </nav>
-          </div>
-          <div>
-            <h4>Dashboard</h4>
-            <nav aria-label="Footer dashboard">
-              <a href="/app">Overview</a><a href="/app/registry">Registry</a><a href="/app/feed">Signal Feed</a><a href="/app/index">CIP Index</a><a href="/app/whitepapers">Whitepapers</a>
             </nav>
           </div>
         </div>
