@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Fragment, useEffect, useState, type ReactNode } from "react";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { feedSlug } from "@/lib/feed-slug";
+import { DISCLOSURE_SHORT } from "@/lib/disclosure";
 
 type Item = { id: string; url: string; title: string; description: string | null; host: string | null; source_type: string; published_at: string | null; fetched_at: string | null };
 type Article = { markdown: string; sourceUrl?: string; author?: string; truncated?: boolean };
@@ -98,6 +99,8 @@ function Story() {
               <h3>Sources &amp; attribution</h3>
               <p>Published {fmt(item.published_at || item.fetched_at)}{item.host ? ` by ${item.host}` : ""}. Source: <a href={article?.sourceUrl || item.url} target="_blank" rel="noopener noreferrer">{article?.sourceUrl || item.url}</a></p>
               <p>This story summarizes the reporting of the publisher named above and links to the original. All rights in the underlying reporting remain with that publisher.</p>
+              <h3 style={{ marginTop: 20 }}>DMCA disclaimer</h3>
+              <p>{DISCLOSURE_SHORT}</p>
             </section>
           </>
         )}
