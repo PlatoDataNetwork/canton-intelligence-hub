@@ -1,4 +1,3 @@
-import { DISCLOSURE_SHORT, disclosureCsvRows, disclosureLines } from "@/lib/disclosure";
 import { useMemo, useState } from 'react';
 import { Link } from '@tanstack/react-router';
 import { queryOptions, useSuspenseQuery } from '@tanstack/react-query';
@@ -23,8 +22,8 @@ type Result = ReturnType<typeof runBacktest>;
 function exportResults(result: Result, data: Data, kind: 'daily' | 'holdings' | 'audit') {
   let content: string, mime = 'text/csv';
   const safe = (v: unknown) => `"${String(v ?? '').replace(/"/g, '""')}"`;
-  const csv = (rows: unknown[][]) => [...rows, ...disclosureCsvRows()].map(row => row.map(safe).join(',')).join('\n');
-  if (kind === 'audit') { mime = 'application/json'; content = JSON.stringify({ disclosure: { short: DISCLOSURE_SHORT, full: disclosureLines() }, scenario: 'Hypothetical fixed-current-basket retrospective simulation; survivorship bias; not observed CIP history', quoteSnapshot: data.basket, historyProvenance: { capturedAt: data.history.capturedAt, originalSnapshot: data.history.originalSnapshot, source: data.history.source }, costConvention: 'B+c*sum(abs(w_i*B-oldValue_i))=V; initial establishment charged; c=(feeBps+slippageBps)/10000', ...result }, null, 2); }
+  const csv = (rows: unknown[][]) => rows.map(row => row.map(safe).join(',')).join('\n');
+  if (kind === 'audit') { mime = 'application/json'; content = JSON.stringify({ scenario: 'Hypothetical fixed-current-basket retrospective simulation; survivorship bias; not observed CIP history', quoteSnapshot: data.basket, historyProvenance: { capturedAt: data.history.capturedAt, originalSnapshot: data.history.originalSnapshot, source: data.history.source }, costConvention: 'B+c*sum(abs(w_i*B-oldValue_i))=V; initial establishment charged; c=(feeBps+slippageBps)/10000', ...result }, null, 2); }
   else if (kind === 'daily') content = csv([['UTC date','Status','Gross USD','Net USD','Pre-reset net USD','Cost USD','Traded notional USD','Buy+sell turnover','Gross index points (1000 base)','Modelled net NAV USD (100M assumed float)','Net drawdown percent','Missing prices'], ...result.rows.map(r => [r.date,r.status,r.gross,r.net,r.preNet,r.cost,r.traded,r.turnover,r.index,r.nav,r.netDrawdown,r.missing.join(';')])]);
   else content = csv([['UTC date','Asset','Price USD','Previous quantity','New quantity','Target weight','Before USD','After USD','Signed trade USD'], ...result.rows.flatMap(r => r.positions.map(p => [r.date,p.id,p.price,p.previousQuantity,p.quantity,p.target,p.beforeValue,p.afterValue,p.trade]))]);
   const url = URL.createObjectURL(new Blob([content], { type: mime })), a = document.createElement('a'); a.href = url; a.download = `cip-hypothetical-${kind}.${kind === 'audit' ? 'json' : 'csv'}`; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);

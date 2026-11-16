@@ -1,4 +1,3 @@
-import { canonicalFor } from "@/lib/seo";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
@@ -16,8 +15,6 @@ import appCss from "../styles.css?url";
 import { PartnerBar } from "../components/PartnerBar";
 import { AgentLauncher } from "../agent/AgentLauncher";
 import { reportLovableError } from "../lib/lovable-error-reporting";
-import { THEME_BOOTSTRAP } from "@/lib/theme";
-import { TooltipProvider } from "@/components/ui/tooltip";
 
 function NotFoundComponent() {
   return (
@@ -79,10 +76,8 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
   );
 }
 
-const canonicalLinks = (p?: string) => { const c = canonicalFor(p); return c ? [{ rel: "canonical", href: c }] : []; };
-
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
-  head: ({ matches }) => ({
+  head: () => ({
     // Replace these placeholders with the app's name and description when first building the app.
     // Each content route, / included, must still set its own head(). Never add og:image or
     // twitter:image here: every page without its own would inherit the root's preview image.
@@ -91,17 +86,21 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Canton Open Intelligence" },
       { name: "description", content: "Canton Open Intelligence — research and analytics across the Canton ecosystem" },
+      { name: "author", content: "Lovable" },
       { property: "og:title", content: "Canton Open Intelligence" },
       { property: "og:description", content: "Canton Open Intelligence — research and analytics across the Canton ecosystem" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:site", content: "@Lovable" },
     ],
     links: [
-      ...canonicalLinks(matches[matches.length - 1]?.pathname),
       {
         rel: "stylesheet",
         href: appCss,
       },
+      { rel: "preconnect", href: "https://fonts.googleapis.com" },
+      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
+      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" },
       { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
       { rel: "icon", href: "/favicon.png", type: "image/png" },
     ],
@@ -121,9 +120,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" data-theme="dark" className="dark" suppressHydrationWarning>
+    <html lang="en">
       <head>
-        <script dangerouslySetInnerHTML={{ __html: THEME_BOOTSTRAP }} />
         <HeadContent />
       </head>
       <body>
@@ -134,23 +132,20 @@ function RootShell({ children }: { children: ReactNode }) {
   );
 }
 
-const SITE_PATHS = new Set(["/", "/about", "/ecosystem", "/research", "/feed", "/intelligence", "/cip-index", "/community", "/api-docs", "/disclaimer", "/proposal"]);
+const SITE_PATHS = new Set(["/", "/about", "/ecosystem", "/research", "/feed", "/cip-index", "/community", "/api-docs", "/disclaimer", "/proposal"]);
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const { pathname } = useLocation();
   const clean = pathname.replace(/\/$/, "") || "/";
-  const isSite = SITE_PATHS.has(clean) || clean.startsWith("/feed/") || clean.startsWith("/intelligence/");
+  const isSite = SITE_PATHS.has(clean) || clean.startsWith("/feed/");
 
   return (
     <QueryClientProvider client={queryClient}>
-      <TooltipProvider delayDuration={300}>
-      <a className="skip-link" href="#application-content">Skip to content</a>
       {!isSite && <PartnerBar />}
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Outlet />
       {!isSite && <div className="owa-dash"><AgentLauncher /></div>}
-      </TooltipProvider>
     </QueryClientProvider>
   );
 }

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouterState } from "@tanstack/react-router";
 import { Maximize2, Minimize2, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -17,13 +17,6 @@ export function AgentLauncher() {
   const [open, setOpen] = useState(false);
   const [expanded, setExpanded] = useState(false);
   const [focus, setFocus] = useState<Focus | null>(null);
-  // Closing returns focus to whatever opened the panel (falls back to a visible launcher).
-  const opener = useRef<HTMLElement | null>(null);
-  const returnFocus = () => requestAnimationFrame(() => {
-    const el = opener.current;
-    if (el?.isConnected && el.offsetParent !== null) return el.focus();
-    [...document.querySelectorAll<HTMLElement>("[data-ow-agent]")].find((b) => b.offsetParent !== null)?.focus();
-  });
   const visible = open && !HIDDEN.test(path);
 
   useEffect(() => {
@@ -57,10 +50,8 @@ export function AgentLauncher() {
     document.body.classList.toggle("owa-docked", visible && !expanded);
     document.body.classList.toggle("owa-expanded", visible && expanded);
     if (!visible) return;
-    const prev = document.activeElement;
-    if (prev instanceof HTMLElement && !prev.closest(".owa-panel")) opener.current = prev;
     document.querySelector<HTMLTextAreaElement>(".owa-panel textarea")?.focus();
-    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") { setOpen(false); returnFocus(); } };
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
     window.addEventListener("keydown", onKey);
     return () => {
       window.removeEventListener("keydown", onKey);
@@ -80,7 +71,7 @@ export function AgentLauncher() {
           <Button type="button" variant="ghost" size="icon" onClick={() => setExpanded((value) => !value)} aria-label={expanded ? "Restore Agent sidebar" : "Expand Agent"} title={expanded ? "Restore sidebar" : "Expand Agent"}>
             {expanded ? <Minimize2 /> : <Maximize2 />}
           </Button>
-          <Button type="button" variant="ghost" size="icon" onClick={() => { setOpen(false); setExpanded(false); returnFocus(); }} aria-label="Close Agent" title="Close Agent">
+          <Button type="button" variant="ghost" size="icon" onClick={() => { setOpen(false); setExpanded(false); document.querySelector<HTMLElement>("[data-ow-agent]")?.focus(); }} aria-label="Close Agent" title="Close Agent">
             <X />
           </Button>
         </header>

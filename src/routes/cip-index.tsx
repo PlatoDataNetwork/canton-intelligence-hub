@@ -1,7 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SiteLayout, meta } from "@/components/site/SiteLayout";
 import { Button } from "@/components/ui/button";
-import { PageHead } from "@/components/site/SiteKit";
 
 export const Route = createFileRoute("/cip-index")({
   head: () => meta("Canton Index Protocol — CIP Index", "Explore CIP: a daily-rebalanced Canton ecosystem reference basket with 50% Canton Coin, constituent prices, transparent methodology and modeled token NAV."),
@@ -20,21 +19,17 @@ const SECTIONS = [
 function CipIndex() {
   return (
     <SiteLayout>
-      <PageHead eyebrow="CIP Index" title={<>Canton Index Protocol</>} aside={
-        <div className="sk-alloc" aria-label="Target allocation at each daily reset">
-          <div className="sk-panel-label" style={{ padding: 0 }}>Target at each daily reset</div>
-          <div className="sk-alloc-bar" aria-hidden="true"><i style={{ width: "50%" }} /><i style={{ width: "50%" }} /></div>
-          <div className="sk-alloc-legend"><span><b>50%</b>Canton Coin</span><span style={{ textAlign: "right" }}><b>50%</b>Canton-connected projects</span></div>
-        </div>
-      }>
+      <section className="site-page-head">
+        <div className="site-eyebrow">CIP Index</div>
+        <h1 className="site-h2">Canton Index Protocol</h1>
         <p className="site-p">50% Canton Coin. 50% Canton-connected projects. A transparent basket, balanced daily.</p>
-        <div className="site-ctas" style={{ justifyContent: "flex-start" }}>
+        <div className="site-ctas">
           <a href="/app/index" className="site-btn primary">Open CIP Index →</a>
         </div>
-      </PageHead>
-      <section className="sk-wrap">
-        <div className="sk-sec-head"><div className="site-eyebrow">Token design</div><h2 className="site-h2">The native token — CIPX</h2></div>
-        <div className="sk-bento">
+      </section>
+      <section className="site-sec">
+        <h2 className="site-h2">The native token — CIPX</h2>
+        <div className="site-grid">
           <div className="site-card">
             <span className="site-kind">Fixed supply</span>
             <h3>100,000,000 CIPX</h3>
@@ -52,9 +47,9 @@ function CipIndex() {
           </div>
         </div>
       </section>
-      <section className="sk-wrap">
-        <div className="sk-sec-head"><div className="site-eyebrow">Methodology</div><h2 className="site-h2">Inside the Canton basket</h2></div>
-        <div className="sk-bento">
+      <section className="site-sec">
+        <h2 className="site-h2">Inside the Canton basket</h2>
+        <div className="site-grid">
           {SECTIONS.map(([label, title, description]) => (
             <a href="/app/index" className="site-card" key={label}>
               <span className="site-kind">{label}</span>

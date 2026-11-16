@@ -1,6 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SiteLayout, meta } from "@/components/site/SiteLayout";
-import { PageHead, LinkPanel } from "@/components/site/SiteKit";
 
 export const Route = createFileRoute("/community")({
   head: () => meta("Community — Canton Open Intelligence", "Join the Canton Open Intelligence community: follow the feed, ask the analyst, suggest projects and share research."),
@@ -17,20 +16,22 @@ const WAYS = [
 function Community() {
   return (
     <SiteLayout>
-      <PageHead eyebrow="Community" title={<>Built in the open.<br /><em>Better together.</em></>} aside={<LinkPanel label="Related pages" links={[["Mission", "/about"], ["Ecosystem", "/ecosystem"], ["Disclaimer", "/disclaimer"]]} />}>
+      <section className="site-page-head">
+        <div className="site-eyebrow">Community</div>
+        <h1 className="site-h1" style={{ textAlign: "left" }}>Built in the open.<br /><em>Better together.</em></h1>
         <p className="site-p">
           Canton Open Intelligence is for builders, institutions, researchers and anyone curious about the
           future of finance. Here is how to take part.
         </p>
-            </PageHead>
-      <section className="sk-wrap">
-        <div className="sk-rows">
+      </section>
+      <section className="site-sec" style={{ paddingTop: 20 }}>
+        <div className="site-grid">
           {WAYS.map(([t, d, href], i) => (
-            <a className="sk-row" key={t} href={href}>
-              <span className="n">0{i + 1}</span>
+            <a className="site-card" key={t} href={href}>
+              <span className="site-num">0{i + 1}</span>
               <h3>{t}</h3>
               <p>{d}</p>
-              <span className="go">Open →</span>
+              <span className="site-read">Open →</span>
             </a>
           ))}
         </div>

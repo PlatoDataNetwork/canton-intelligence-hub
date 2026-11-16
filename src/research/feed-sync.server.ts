@@ -8,7 +8,6 @@ type Row = { id: string; url: string; title: string; description: string; host: 
 type State = { webCursor?: number; ghSynced?: Record<string, string>; lockUntil?: number; lastRun?: string };
 
 export const GITHUB_OWNERS_PER_RUN = 25;
-export const RUN_BUDGET_MS = 40_000;
 export const GITHUB_RESYNC_MS = 20 * 3600_000;
 const PROJECTS = (sources as { projects: FeedProject[] }).projects;
 const OWNERS = (sources as { github: GhOwner[] }).github;
@@ -79,7 +78,6 @@ export async function runFeedSync() {
   if ((state.lockUntil ?? 0) > now) return { skipped: "another sync is running" };
   await db.from("feed_sync_state").upsert({ key: "main", value: { ...state, lockUntil: now + 10 * 60_000 } as never, updated_at: new Date().toISOString() });
 
-  const save = () => db.from("feed_sync_state").upsert({ key: "main", value: { ...state, lockUntil: now + 10 * 60_000, lastRun: new Date().toISOString() } as never, updated_at: new Date().toISOString() });
   const report = { web: 0, github: 0, owners: 0, muse: 0, errors: 0 };
   try {
     // 0. Muse briefings, stored verbatim (never rewritten).
@@ -92,19 +90,15 @@ export async function runFeedSync() {
     if (webRows.length) { const { error } = await db.from("feed_items").upsert(webRows as never, { onConflict: "id" }); if (error) throw error; }
     report.web = webRows.length; report.errors += web.meta.failed;
     state.webCursor = web.meta.nextCursor;
-    await save(); // keep rotation moving even if the run is cut short later
 
     // 2. GitHub contributions: each connected account once per day.
     const synced = { ...(state.ghSynced ?? {}) };
-    state.ghSynced = synced;
     for (const owner of dueOwners(OWNERS, synced, now)) {
-      if (Date.now() - now > RUN_BUDGET_MS) break; // finish cleanly before the worker is stopped
       const events = await githubEvents(owner.login);
       if (events === null) { report.errors++; continue; }
       const rows = events.map((e) => eventToRow(e, owner)).filter((r): r is Row => !!r && !!r.url && !!r.title);
       if (rows.length) { const { error } = await db.from("feed_items").upsert(rows as never, { onConflict: "id" }); if (error) throw error; }
       synced[owner.login] = new Date().toISOString(); report.github += rows.length; report.owners++;
-      await save();
     }
     state.ghSynced = synced;
   } finally {

@@ -138,7 +138,7 @@
         if (visible[0]) activate(visible[0].target.id);
       }, { rootMargin: '-12% 0px -72% 0px', threshold: 0 });
       view.querySelectorAll('.wp-section-heading').forEach(heading => observer.observe(heading));
-      view.querySelector('#wpPrint').onclick = () => (window.CIDisclosure ? window.CIDisclosure.print() : window.print());
+      view.querySelector('#wpPrint').onclick = () => window.print();
       view.querySelector('#wpTop').onclick = () => window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     } catch (error) {
       if (error.name === 'AbortError' || current !== renderId) return;

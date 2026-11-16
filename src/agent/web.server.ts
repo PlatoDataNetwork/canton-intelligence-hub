@@ -8,19 +8,16 @@ export function safeUrl(raw: string): URL {
   return u;
 }
 
-import { firecrawlRequest } from "@/lib/firecrawl.server";
-
-function fc(path: string) {
-  const r = firecrawlRequest(path);
-  if (!r) throw new Error("Web access is not configured.");
-  return r;
+function key() {
+  const k = process.env["FIRECRAWL_API_KEY"];
+  if (!k) throw new Error("Web access is not configured.");
+  return k;
 }
 
 export async function searchWeb(query: string) {
-  const fr = fc("search");
-  const r = await fetch(fr.url, {
+  const r = await fetch("https://api.firecrawl.dev/v2/search", {
     method: "POST",
-    headers: fr.headers,
+    headers: { Authorization: `Bearer ${key()}`, "Content-Type": "application/json" },
     body: JSON.stringify({ query, limit: 6 }),
   });
   if (!r.ok) throw new Error(`Web search failed (HTTP ${r.status})`);
@@ -31,10 +28,9 @@ export async function searchWeb(query: string) {
 
 export async function readWebPage(raw: string) {
   const url = safeUrl(raw).toString();
-  const fr = fc("scrape");
-  const r = await fetch(fr.url, {
+  const r = await fetch("https://api.firecrawl.dev/v2/scrape", {
     method: "POST",
-    headers: fr.headers,
+    headers: { Authorization: `Bearer ${key()}`, "Content-Type": "application/json" },
     body: JSON.stringify({ url, formats: ["markdown"], onlyMainContent: true }),
   });
   if (!r.ok) throw new Error(`Page read failed (HTTP ${r.status})`);

@@ -1,7 +1,6 @@
 import { createClient } from "@supabase/supabase-js";
 import { buildProtocol, eligibility, RULES, type Market, type Snapshot } from "./cip-math";
 export { RULES } from "./cip-math";
-import { usableSnapshots } from "./cip-snapshots";
 
 import { CANDIDATES } from "./cip-basket";
 export { CANDIDATES } from "./cip-basket";
@@ -27,8 +26,7 @@ export async function cantonIndex(origin: string) {
   const client = publicClient();
   const { data: archived, error } = await client.from("cip_market_snapshots").select("day,captured_at,markets").order("day").limit(2000);
   if (error) throw new Error("Market archive could not be read");
-  // Skip malformed observations so one bad record cannot take the whole index offline.
-  const snapshots = usableSnapshots(archived ?? []);
+  const snapshots = (archived ?? []) as unknown as Snapshot[];
   let live: Market[] = [], liveError = false;
   try { live = await fetchMarkets(); } catch { liveError = true; }
   if (!snapshots.length && !live.length) throw new Error("No market observations available");

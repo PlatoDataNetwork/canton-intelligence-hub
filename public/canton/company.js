@@ -207,7 +207,7 @@
     root.onclick = e => {
       const t = e.target.closest('[data-lang],[data-repo],[data-sort],[data-q],#ghdCsv'); if (!t) return;
       if (t.id === 'ghdCsv') { const owners = (GHP.projects[C.id] || []).map(o => GHP.owners[o]).filter(Boolean), rows = owners.flatMap(o => o.repos), cols = ['full', 'desc', 'lang', 'stars', 'forks', 'watchers', 'issues', 'size', 'license', 'fork', 'archived', 'created', 'pushed', 'homepage'];
-        const csv = [cols.join(','), ...rows.map(r => cols.map(c => { let v = String(r[c] ?? ''); if (/^[=+\-@\t\r]/.test(v)) v = "'" + v; return `"${v.replace(/"/g, '""')}"`; }).join(',')), ...(window.CIDisclosure ? window.CIDisclosure.csvRows() : []).map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(','))].join('\n'); const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = C.id + '-github-repositories.csv'; a.click(); return; }
+        const csv = [cols.join(','), ...rows.map(r => cols.map(c => { let v = String(r[c] ?? ''); if (/^[=+\-@\t\r]/.test(v)) v = "'" + v; return `"${v.replace(/"/g, '""')}"`; }).join(','))].join('\n'); const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = C.id + '-github-repositories.csv'; a.click(); return; }
       e.preventDefault();
       if (t.dataset.lang != null) ghUI.lang = ghUI.lang === t.dataset.lang ? '' : t.dataset.lang;
       else if (t.dataset.repo != null) ghUI.repo = t.dataset.repo;
@@ -406,7 +406,6 @@
     const web = p.website && cache.web.get(p.website)?.data; if (web) lines.push('', '## Live website metadata', '', `- Title: ${web.title || 'not detected'}`, `- Description: ${web.description || 'not detected'}`, `- Publisher: ${web.publisher || 'not detected'}`);
     const asset = selectedAssets[id] || MARKET_ASSETS[id], market = asset && cache.market.get(asset.id)?.data; if (market) lines.push('', '## Market snapshot', '', `- Asset: ${market.name} (${String(market.symbol).toUpperCase()})`, `- Price: ${money(market.current_price)}`, `- Market cap: ${money(market.market_cap)}`, `- 24h volume: ${money(market.total_volume)}`, `- Updated: ${market.last_updated}`, '- Token market data is not company fundamentals or investment advice.');
     lines.push('', '---', 'Generated from sourced public records. Missing data is not zero. Adoption labels classify published claims and are not independent verification.');
-    if (window.CIDisclosure) lines.push(window.CIDisclosure.markdown());
     const blob = new Blob([lines.join('\n')], { type: 'text/markdown;charset=utf-8' }), a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `${p.id}-canton-research.md`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   }
   function ghOrgs() {
@@ -496,7 +495,7 @@
     const tab = C.state.companyTab;
     if (tab === 'analyst') { if (window.CIResearch) window.CIResearch.render(C); else mount.innerHTML = '<div class="empty-research"><h3>Analyst workspace unavailable</h3><p>The research module did not load.</p></div>'; return; }
     mount.innerHTML = tab === 'github' ? drawEngineering() : tab === 'social' ? drawSocial() : tab === 'market' ? drawMarket() : tab === 'web' ? drawWeb() : tab === 'evidence' ? drawEvidence() : drawBrief();
-    document.querySelectorAll('.company-tabs button').forEach(b => { b.classList.toggle('on', b.dataset.tab === tab); b.setAttribute('aria-selected', b.dataset.tab === tab); b.tabIndex = b.dataset.tab === tab ? 0 : -1; });
+    document.querySelectorAll('.company-tabs button').forEach(b => { b.classList.toggle('on', b.dataset.tab === tab); b.setAttribute('aria-selected', b.dataset.tab === tab); });
     if (tab === 'social') loadSocial(renderVersion);
     if (tab === 'github') { bindGh(); const s = document.getElementById('companyPeriod'); if (s) s.onclick = e => { const b = e.target.closest('button'); if (!b) return; C.state.companyPeriod = b.dataset.v; drawBody(); }; }
     if (tab === 'market') { bindAssetSearch(); const asset = selectedAssets[C.id] || MARKET_ASSETS[C.id], m = document.getElementById('marketMount'); if (asset && m) loadMarket(asset, m, renderVersion); }
@@ -506,10 +505,7 @@
     C = context; if (C.state.companyTab === 'engineering') C.state.companyTab = 'github'; C.state.companyTab = TABS.some(t => t[0] === C.state.companyTab) ? C.state.companyTab : 'brief'; C.state.companyPeriod ||= '90d'; C.state.marketDays ||= '30';
     const version = ++renderVersion;
     C.view.innerHTML = (C.state.companyTab === 'analyst' ? companyTabs() : projectHeader()) + '<div id="companyContent" class="company-content"></div>';
-    const tabBtns = [...document.querySelectorAll('.company-tabs button')];
-    tabBtns.forEach((b, i) => { b.tabIndex = b.classList.contains('on') ? 0 : -1; b.onkeydown = e => { const k = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; const j = k ? (i + k + tabBtns.length) % tabBtns.length : e.key === 'Home' ? 0 : e.key === 'End' ? tabBtns.length - 1 : -1; if (j < 0) return; e.preventDefault(); tabBtns[j].focus(); tabBtns[j].click(); }; });
-    const onTab = tabBtns.find(b => b.classList.contains('on')); if (onTab) onTab.scrollIntoView({ block: 'nearest', inline: 'nearest' });
-    tabBtns.forEach(b => b.onclick = () => { C.state.companyTab = b.dataset.tab; const h = CIH.hash.split('?')[0] + '?tab=' + b.dataset.tab; if (CIH.hash !== h && /^#\/project\//.test(CIH.hash)) { window.__ciKeepScroll = true; CIH.hash = h; } else render(context); });
+    document.querySelectorAll('.company-tabs button').forEach(b => b.onclick = () => { C.state.companyTab = b.dataset.tab; const h = CIH.hash.split('?')[0] + '?tab=' + b.dataset.tab; if (CIH.hash !== h && /^#\/project\//.test(CIH.hash)) { window.__ciKeepScroll = true; CIH.hash = h; } else render(context); });
     const exportButton = document.getElementById('exportResearch');
     if (exportButton) exportButton.onclick = exportResearch;
     drawBody(version);

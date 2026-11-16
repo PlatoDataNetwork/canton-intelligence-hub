@@ -1,4 +1,3 @@
-import { firecrawlRequest } from "@/lib/firecrawl.server";
 /* Full-article retrieval for the Canton Signal Feed.
    Uses the project's direct-API Firecrawl connection; never expose its key to the browser. */
 
@@ -63,12 +62,12 @@ export function normaliseArticle(payload: unknown, requestedUrl: string) {
 }
 
 export async function scrapeArticle(url: string) {
-  const fr = firecrawlRequest("scrape");
-  if (!fr) throw new ArticleScrapeError("Full-article retrieval is not configured.", 503);
+  const apiKey = process.env["FIRECRAWL_API_KEY"];
+  if (!apiKey) throw new ArticleScrapeError("Full-article retrieval is not configured.", 503);
 
-  const response = await fetch(fr.url, {
+  const response = await fetch("https://api.firecrawl.dev/v2/scrape", {
     method: "POST",
-    headers: fr.headers,
+    headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
     body: JSON.stringify({ url, formats: ["markdown"], onlyMainContent: true, waitFor: 1500 }),
   });
 

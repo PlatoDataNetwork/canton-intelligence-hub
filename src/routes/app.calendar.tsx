@@ -1,5 +1,23 @@
+import { useEffect, useRef } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { CalendarPage } from "@/components/redesign/Calendar";
+
+type Cal = { render: (o: { view: HTMLElement; esc: (s: unknown) => string }) => Promise<void>; destroy: () => void };
+declare global { interface Window { CantonCalendar?: Cal } }
+
+const esc = (s: unknown) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
+
+let loading: Promise<void> | null = null;
+function loadCalendar() {
+  if (!loading) loading = new Promise((resolve, reject) => {
+    const css = document.createElement("link");
+    css.rel = "stylesheet"; css.href = "/canton/calendar.css?v=3";
+    document.head.appendChild(css);
+    const s = document.createElement("script");
+    s.src = "/canton/calendar.js?v=4"; s.onload = () => resolve(); s.onerror = () => { loading = null; reject(new Error("load")); };
+    document.body.appendChild(s);
+  });
+  return loading;
+}
 
 export const Route = createFileRoute("/app/calendar")({
   head: () => ({ meta: [
@@ -14,3 +32,13 @@ export const Route = createFileRoute("/app/calendar")({
   component: CalendarPage,
 });
 
+function CalendarPage() {
+  const ref = useRef<HTMLElement>(null);
+  useEffect(() => {
+    let live = true;
+    loadCalendar().then(() => { if (live && ref.current) window.CantonCalendar?.render({ view: ref.current, esc }); })
+      .catch(() => { if (ref.current) ref.current.innerHTML = '<h1>Canton Calendar</h1><p class="lede">The calendar could not load. Refresh to try again.</p>'; });
+    return () => { live = false; window.CantonCalendar?.destroy(); };
+  }, []);
+  return <main ref={ref}><p className="src">Loading calendar…</p></main>;
+}

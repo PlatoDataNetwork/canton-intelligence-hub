@@ -19,8 +19,7 @@ body.owa-docked .site { margin-right: var(--owa-dock); }
 .owa-a { min-width: 0; overflow-wrap: anywhere; }
 .owa-a a { color: var(--s-accent, var(--s-lime)); }
 .owa-a p, .owa-a ul, .owa-a ol { margin: 0 0 10px; }
-.owa-a h3 { font-size: 16px; margin: 16px 0 6px; } .owa-a h4 { font-size: 14.5px; margin: 14px 0 6px; } .owa-a h5, .owa-a h6 { font-size: 13.5px; margin: 12px 0 4px; }
-.owa-a .md > :first-child { margin-top: 0; } .owa-a li > ul, .owa-a li > ol { margin: 4px 0; }
+.owa-a h3, .owa-a h4 { font-size: 14px; margin: 12px 0 6px; }
 .owa-dim, .owa-status { color: var(--s-ink3); font-size: 13px; }
 .owa-status { display: flex; gap: 8px; align-items: center; }
 .owa-status i { width: 7px; height: 7px; border-radius: 50%; background: var(--s-lime); animation: owa-pulse 1s infinite alternate; }
@@ -53,7 +52,7 @@ html[data-theme=light] body.owa-docked { background: #f6f6f2; }
 body.owa-docked .ac-fab, body.owa-expanded .ac-fab, body.owa-docked .ac-launch, body.owa-expanded .ac-launch { display: none; }
 @media (max-width: 1560px) { body.owa-docked .site-links { display: none; } }
 /* Dashboard host: same panel, dashboard's dark palette; narrows the top bar and the dashboard frame */
-.owa-dash { --owa-dock: 380px; --s-bg: #0b0b0c; --s-panel: #111113; --s-line: #232327; --s-ink: #f2f2ee; --s-ink2: #a8a8b0; --s-ink3: #6e6e76; --s-lime: #e6ff6a; font-family: Helvetica, Arial, sans-serif; }
+.owa-dash { --owa-dock: 380px; --s-bg: #0b0b0c; --s-panel: #111113; --s-line: #232327; --s-ink: #f2f2ee; --s-ink2: #a8a8b0; --s-ink3: #6e6e76; --s-lime: #e6ff6a; font-family: Helvetica, Arial, system-ui, sans-serif; }
 .owa-dash .owa { width: 380px; }
 .owa-dash .owa.owa-wide { width: 100%; }
 body.owa-docked .partner-bar { margin-right: 380px; }
@@ -72,49 +71,3 @@ body.owa-docked .canton-frame { width: calc(100vw - 380px) !important; }
 .owa-follow { margin-top: 14px; }
 html[data-theme=light] .owa-dash { --s-bg: #f6f6f2; --s-panel: #ffffff; --s-line: #dcdcd4; --s-ink: #141416; --s-ink2: #4a4a52; --s-ink3: #7a7a82; --s-accent: #6d7a00; }
 html[data-theme=light] body.owa-expanded { background: #f6f6f2; }
-/* Phase 4 conversation presentation; prompt, source and streaming logic is unchanged. */
-html[data-theme] .owa-panel { background:var(--card); color:var(--foreground); font-family:var(--font-sans); }
-html[data-theme] .owa-panel > header { border-color:var(--border); padding:16px; }
-html[data-theme] .owa-log { gap:20px; padding:20px; font-size:14px; line-height:1.75; }
-html[data-theme] .owa-starters button { border-radius:6px; border-color:var(--border); padding:12px; color:var(--foreground); }
-html[data-theme] .owa-starters button:hover { border-color:var(--primary); background:var(--primary-soft); }
-html[data-theme] .owa-q { border-radius:6px; background:var(--secondary); color:var(--foreground); padding:12px 16px; }
-html[data-theme] .owa-a { border-bottom:1px solid var(--border); padding-bottom:16px; }
-html[data-theme] .owa-src { border-top:1px solid var(--border); padding-top:12px; gap:8px; }
-html[data-theme] .owa-src span { letter-spacing:0; font:11px var(--font-mono); color:var(--muted-foreground); }
-html[data-theme] .owa-src a { border-radius:6px; padding:8px; color:var(--muted-foreground); border-color:var(--border); white-space:normal; overflow-wrap:anywhere; }
-html[data-theme] .owa-form { border-color:var(--border); padding:16px; }
-html[data-theme] .owa-form textarea { background:var(--background); border-color:var(--border); border-radius:6px; line-height:1.6; }
-html[data-theme] .owa-form textarea:focus-visible { outline:2px solid var(--ring); outline-offset:2px; }
-html[data-theme] :is(.owa-send,.owa-ghost) { border-radius:6px; height:40px; font-weight:500; }
-html[data-theme] .owa-send { background:var(--primary); color:var(--primary-foreground); border-color:var(--primary); }
-html[data-theme] .owa-status { color:var(--muted-foreground); }
-html[data-theme] .owa-status i { background:var(--info); animation:none; }
-html[data-theme] .owa-err { color:var(--negative); border-left:2px solid var(--negative); padding:8px 12px; }
-html[data-theme] .owa-focus { border-color:var(--border); border-radius:6px; background:var(--secondary); }
-html[data-theme] .owa-focus span { letter-spacing:0; }
-html[data-theme] .owa-focus button { width:36px; height:36px; flex-shrink:0; }
-@media(max-width:767px) { html[data-theme] .owa-log { padding:16px; } html[data-theme] :is(.owa-send,.owa-ghost) { height:44px; } html[data-theme] .owa-focus { flex-wrap:wrap; } }
-/* Batch 3 conversation layout: labelled turns, numbered source cards, retry and copy. Agent logic unchanged. */
-html[data-theme] .owa-log:focus-visible { outline: 2px solid var(--ring); outline-offset: -2px; }
-.owa-turn { display: grid; gap: 6px; min-width: 0; }
-.owa-turn-q { justify-items: end; }
-.owa-who { display: flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: var(--muted-foreground); }
-.owa-who b { color: var(--foreground); letter-spacing: .04em; } .owa-who em { font-style: normal; font-weight: 500; text-transform: none; letter-spacing: 0; margin-left: auto; }
-.owa-mark { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 6px; background: var(--brand); color: var(--brand-fg); font-size: 14px; font-weight: 700; text-transform: none; letter-spacing: 0; }
-html[data-theme] .owa-turn-a .owa-a { border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; background: var(--background); }
-.owa-a > :last-child { margin-bottom: 0; }
-.owa-a blockquote { margin: 8px 0; padding-left: 12px; border-left: 3px solid var(--brand); color: var(--muted-foreground); }
-html[data-theme] .owa-src { display: grid; gap: 8px; margin-top: 12px; }
-html[data-theme] .owa-src ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 6px; }
-html[data-theme] .owa-src a { display: grid; grid-template-columns: 22px minmax(0, 1fr); grid-template-rows: auto auto; column-gap: 8px; padding: 8px; border: 1px solid var(--border); border-radius: 6px; text-decoration: none; color: var(--foreground); background: var(--card); }
-html[data-theme] .owa-src a:hover { border-color: var(--brand-ink); }
-.owa-src i { grid-row: 1 / 3; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 4px; background: var(--brand-soft); font: 600 11px var(--font-sans); font-style: normal; }
-.owa-src b { font-size: 12.5px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .owa-src small { font-size: 11px; color: var(--muted-foreground); }
-.owa-tools { display: flex; justify-content: flex-end; margin-top: 10px; } html[data-theme] .owa-copy { height: 30px; padding: 0 10px; font-size: 12px; }
-html[data-theme] .owa-err { display: grid; gap: 8px; justify-items: start; } .owa-err p { margin: 0; }
-.owa-skel { display: grid; gap: 8px; } .owa-skel i { display: block; height: 10px; border-radius: 4px; background: var(--muted); animation: owa-pulse 1s infinite alternate; } .owa-skel i:nth-child(2) { width: 85%; } .owa-skel i:nth-child(3) { width: 60%; }
-.owa-hero { display: flex; gap: 10px; align-items: center; margin-bottom: 12px; padding: 12px; border: 1px solid var(--border); border-radius: 8px; background: radial-gradient(80% 140% at 100% 0%, var(--brand-soft), transparent 60%), var(--background); }
-.owa-hero .owa-mark { width: 32px; height: 32px; font-size: 18px; } .owa-hero div { display: grid; } .owa-hero b { font-size: 14px; } .owa-hero small { font-size: 12px; color: var(--muted-foreground); }
-html[data-theme] .owa-q { max-width: 88%; }
-@media (prefers-reduced-motion: reduce) { .owa-skel i, .owa-status i { animation: none; } }

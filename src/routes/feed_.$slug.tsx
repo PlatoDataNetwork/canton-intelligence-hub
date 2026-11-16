@@ -2,8 +2,6 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Fragment, useEffect, useState, type ReactNode } from "react";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { feedSlug } from "@/lib/feed-slug";
-import { DISCLOSURE_SHORT } from "@/lib/disclosure";
-import { getFeedStory } from "@/lib/feed/feed-list.functions";
 
 type Item = { id: string; url: string; title: string; description: string | null; host: string | null; source_type: string; published_at: string | null; fetched_at: string | null };
 type Article = { markdown: string; sourceUrl?: string; author?: string; truncated?: boolean };
@@ -17,12 +15,10 @@ export const Route = createFileRoute("/feed_/$slug")({
     const d = "A Canton Signal Feed story with full source attribution, from Canton Open Intelligence.";
     return { meta: [{ title: t }, { name: "description", content: d }, { property: "og:title", content: t }, { property: "og:description", content: d }, { property: "og:type", content: "article" }, { name: "twitter:card", content: "summary" }] };
   },
-  loader: ({ params }) => getFeedStory({ data: { slug: params.slug } }),
-  staleTime: 60_000,
   component: Story,
 });
 
-const KIND: Record<string, string> = { github: "GitHub", muse: "Infiniti Briefing", search: "News", site: "Website", web: "Web" };
+const KIND: Record<string, string> = { github: "GitHub", muse: "INFINITI BRIEFING", search: "News", site: "Website" };
 const fmt = (d: string | null) => (d ? new Date(d).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" }) : "Date unavailable");
 
 function inline(s: string): ReactNode[] {
@@ -54,24 +50,37 @@ function Markdown({ text, skip }: { text: string; skip: string }) {
 }
 
 function Story() {
-  const loaded: { item: Item | null; article: Article | null } = Route.useLoaderData() ?? { item: null, article: null };
-  const item = loaded.item;
-  const [article, setArticle] = useState<Article | null>(loaded.article);
+  const { slug } = Route.useParams();
+  const [item, setItem] = useState<Item | null | undefined>(undefined);
+  const [article, setArticle] = useState<Article | null>(null);
   const [artErr, setArtErr] = useState("");
   useEffect(() => {
-    setArticle(loaded.article); setArtErr("");
-    if (!item || loaded.article) return;
     let live = true;
+    const synced = fetch("/api/public/feed-items").then((r) => (r.ok ? r.json() : Promise.reject())).then((d) => (d.items as Item[]) || []).catch(() => [] as Item[]);
+    // Official registry news is shown in the dashboard feed but is not stored with synced stories.
+    const official = fetch("/canton/data/registry.json").then((r) => (r.ok ? r.json() : Promise.reject()))
+      .then((R) => ((R.news || []) as { url: string; title: string; published?: string; fetched_at?: string }[]).map((n): Item => {
+        let host: string | null = null; try { host = new URL(n.url).hostname.replace(/^www\./, ""); } catch { /* ignore */ }
+        return { id: n.url, url: n.url, title: n.title, description: null, host, source_type: "site", published_at: n.published || null, fetched_at: n.fetched_at || null };
+      })).catch(() => [] as Item[]);
+    Promise.all([synced, official]).then(([a, b]) => { if (live) setItem([...a, ...b].find((i) => feedSlug(i.title || "") === slug) ?? null); });
+    return () => { live = false; };
+  }, [slug]);
+  useEffect(() => {
+    if (!item) return;
+    let live = true;
+    setArticle(null); setArtErr("");
     fetch(articleApi(), { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ url: item.url }) })
       .then(async (r) => { const d = await r.json().catch(() => null); if (!r.ok || !d?.article?.markdown) throw new Error(d?.error || "The full article could not be retrieved."); return d.article as Article; })
       .then((a) => live && setArticle(a)).catch((e) => live && setArtErr(e.message));
     return () => { live = false; };
-  }, [item, loaded.article]);
+  }, [item]);
 
   return (
     <SiteLayout>
       <article className="site-sec" style={{ maxWidth: 780, margin: "0 auto" }}>
         <p className="site-p"><Link to="/feed">← All signals</Link></p>
+        {item === undefined && <p className="site-p">Loading story…</p>}
         {item === null && (<><h1 className="site-h1" style={{ textAlign: "left" }}>Story not found</h1><p className="site-p">This story is no longer in the feed. <Link to="/feed">Browse the latest signals</Link>.</p></>)}
         {item && (
           <>
@@ -89,8 +98,6 @@ function Story() {
               <h3>Sources &amp; attribution</h3>
               <p>Published {fmt(item.published_at || item.fetched_at)}{item.host ? ` by ${item.host}` : ""}. Source: <a href={article?.sourceUrl || item.url} target="_blank" rel="noopener noreferrer">{article?.sourceUrl || item.url}</a></p>
               <p>This story summarizes the reporting of the publisher named above and links to the original. All rights in the underlying reporting remain with that publisher.</p>
-              <h3 style={{ marginTop: 20 }}>DMCA disclaimer</h3>
-              <p>{DISCLOSURE_SHORT}</p>
             </section>
           </>
         )}

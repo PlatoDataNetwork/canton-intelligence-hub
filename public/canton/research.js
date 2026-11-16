@@ -104,8 +104,6 @@
   }
 
   function markdown(text, sources) {
-    /* Shared safe renderer (src/lib/markdown.ts): tables, nested lists, code, quotes, links, citations. */
-    if (window.CIMarkdown) return window.CIMarkdown.toHtml(String(text || ""), { sources, citeClass: "an-cite", headingBase: 3 });
     return String(text || "")
       .split(/\n{2,}/)
       .map((block) => {
@@ -119,34 +117,6 @@
   }
 
   /* ---------- views ---------- */
-  function hero(C, slot) {
-    const f = fields(C), s = store(C.id), p = C.p || {};
-    const logo = typeof p.logo === "string" ? p.logo : p.logo?.url;
-    const runs = s.order.length;
-    const srcTotal = s.order.reduce((n, id) => n + Object.values(s.runs[id]?.results || {}).reduce((m, r) => m + (r.sources?.length || 0), 0), 0);
-    const last = runs ? s.runs[s.order[runs - 1]]?.createdAt : null;
-    const phase = !slot ? "" : slot.status === "running" ? (slot.phase === "searching" ? "Searching" : slot.phase === "writing" ? "Writing" : "Reading") : slot.status === "done" ? "Complete" : slot.status === "error" ? "Needs attention" : "";
-    const tone = !slot ? "" : slot.status === "running" ? "t-blue" : slot.status === "done" ? "t-good" : slot.status === "error" ? "t-warn" : "";
-    return `<header class="an-hero">
-      <a class="an-back" href="/app/project/${encodeURIComponent(C.id)}" data-profile><span aria-hidden="true">←</span> ${esc(f.name)} profile</a>
-      <div class="an-id">
-        <span class="an-logo" aria-hidden="true">${logo ? `<img src="${esc(CIH.abs ? CIH.abs(logo) : logo)}" alt="" onerror="this.parentNode.textContent='${esc(f.name.slice(0, 1))}'">` : esc(f.name.slice(0, 1))}</span>
-        <div class="an-id-t">
-          <span class="an-eyebrow"><i class="an-live" aria-hidden="true"></i>Analyst · source-cited research</span>
-          <h1>${esc(f.name)}</h1>
-          <div class="an-meta">${f.sector ? `<span class="an-chip">${esc(f.sector)}</span>` : ""}${f.ticker ? `<span class="an-chip">${esc(f.ticker)}</span>` : ""}${f.website ? `<span class="an-chip">${esc(f.website.replace(/^https?:\/\//, "").replace(/\/$/, ""))}</span>` : ""}${phase ? `<span class="an-chip ${tone}" role="status">${phase}</span>` : ""}</div>
-        </div>
-      </div>
-      ${f.summary ? `<p class="an-summary">${esc(f.summary.slice(0, 260))}</p>` : ""}
-      <dl class="an-kpis">
-        <div><dt>Research runs</dt><dd>${num(runs)}</dd></div>
-        <div><dt>Sources collected</dt><dd>${num(srcTotal)}</dd></div>
-        <div><dt>Research areas</dt><dd>${num(TABS().length)}</dd></div>
-        <div><dt>Last run</dt><dd>${last ? esc(new Date(last).toLocaleDateString("en-GB", { day: "2-digit", month: "short" })) : "—"}</dd></div>
-      </dl>
-    </header>`;
-  }
-
   function subTabs(C, run, tabKey) {
     return `<div class="an-subtabs" role="tablist" aria-label="Research angles">${TABS()
       .map((t) => {
@@ -158,8 +128,8 @@
 
   function sourceCard(s, i) {
     const host = s.host || "source";
-    return `<article class="an-src" id="an-src-${i}" data-i="${i}" aria-label="Source ${i + 1}: ${esc(s.title || host)}">
-      <header><span class="an-src-n" aria-hidden="true">${i + 1}</span>${s.favicon ? `<img src="${esc(s.favicon)}" alt="" loading="lazy" onerror="this.remove()">` : '<span class="an-src-glyph"></span>'}
+    return `<article class="an-src" id="an-src-${i}" data-i="${i}">
+      <header>${s.favicon ? `<img src="${esc(s.favicon)}" alt="" loading="lazy" onerror="this.remove()">` : '<span class="an-src-glyph"></span>'}
         <b>${esc(host)}</b>${s.kind === "news" ? '<span class="an-kind">news</span>' : ""}${s.age ? `<span class="an-age">${esc(s.age)}</span>` : ""}</header>
       <a class="an-src-title" href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.title || host)}</a>
       <p>${esc(s.description || "")}</p>
@@ -178,10 +148,10 @@
       return `<div class="an-answer" id="anAnswer"><h3>What was found</h3><p class="an-none">${slot.sources.length} source${slot.sources.length === 1 ? "" : "s"} collected for this question. Each card links to the original page.</p></div>`;
     if (!slot.answer && slot.status === "running") {
       const message = slot.phase === "searching" ? "Finding public sources…" : `Reading ${slot.sources.length || "the"} sources and preparing the analysis…`;
-      return `<div class="an-answer" id="anAnswer" aria-live="polite"><div class="an-progress" aria-hidden="true">${["Searching", "Reading", "Writing"].map((st, k) => `<span class="${k <= (slot.phase === "searching" ? 0 : slot.phase === "writing" ? 2 : 1) ? "on" : ""}">${st}</span>`).join("")}</div><div class="an-skel-lines" aria-hidden="true"><i></i><i></i><i></i></div><p class="an-thinking" role="status"><span class="an-stream-pulse"></span>${esc(message)}<i class="an-caret"></i></p></div>`;
+      return `<div class="an-answer" id="anAnswer" aria-live="polite"><p class="an-thinking"><span class="an-stream-pulse"></span>${esc(message)}<i class="an-caret"></i></p></div>`;
     }
     if (!slot.answer && slot.status === "error")
-      return `<div class="an-answer an-bad" id="anAnswer" role="alert"><h3>Could not finish</h3><p>${esc(slot.error || "The research model did not answer.")}</p><button type="button" class="an-btn" data-act="regen">Try again</button></div>`;
+      return `<div class="an-answer an-bad" id="anAnswer"><h3>Could not finish</h3><p>${esc(slot.error || "The research model did not answer.")}</p><button type="button" class="an-btn" data-act="regen">Try again</button></div>`;
     if (!slot.answer)
       return `<div class="an-answer" id="anAnswer"><p class="an-none">Nothing has been written for this angle yet.</p></div>`;
     const interrupted = slot.status === "error" ? `<div class="an-inline-error"><p>${esc(slot.error)}</p><button type="button" class="an-btn" data-act="regen">Regenerate</button></div>` : "";
@@ -190,7 +160,7 @@
 
   function sourceChips(slot, expanded) {
     if (!expanded || !slot.sources.length) return "";
-    return `<section class="an-source-collection" id="anSourceCollection"><h3>Sources</h3><div class="an-source-chips">${slot.sources.map((s, i) => `<a class="an-source-chip" href="${esc(s.url)}" target="_blank" rel="noopener noreferrer" title="${esc(s.title || s.host)}">${s.favicon ? `<img src="${esc(s.favicon)}" alt="" loading="lazy" onerror="this.remove()">` : '<span class="an-src-glyph"></span>'}<span><b>${i + 1}</b> ${esc(s.title || s.host)}</span></a>`).join("")}</div></section>`;
+    return `<section class="an-source-collection" id="anSourceCollection"><h3>Sources</h3><div class="an-source-chips">${slot.sources.map((s) => `<a class="an-source-chip" href="${esc(s.url)}" target="_blank" rel="noopener noreferrer" title="${esc(s.title || s.host)}">${s.favicon ? `<img src="${esc(s.favicon)}" alt="" loading="lazy" onerror="this.remove()">` : '<span class="an-src-glyph"></span>'}<span>${esc(s.title || s.host)}</span></a>`).join("")}</div></section>`;
   }
 
   function reportFooter(C, run, tabKey, slot) {
@@ -249,11 +219,6 @@
       sources: `Primary documents and official evidence for reviewing ${f.name}.`,
     };
     return `<div class="an-lib">
-      ${hero(C, null)}
-      <section class="an-panel an-compose" aria-label="Ask a research question">
-        <h2 class="an-panel-h">Ask the Analyst</h2>
-        ${askComposer(C, "library")}
-      </section>
       <div class="an-lib-top">
         <button type="button" class="an-history-btn" data-act="history" ${s.order.length ? "" : "disabled"} aria-label="Show research history">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
@@ -271,15 +236,15 @@
         <span class="an-tag">${esc(f.name)} · ${esc(p.tag)}</span><span class="an-text">${esc(fill(p.text, f))}</span><span class="an-card-foot">Generate analysis <span>→</span></span></button>`).join("")}</div>
       ${cfg.generateAiPrompts ? `<section class="an-suggestions" id="anAiGroup"><div class="an-cards" id="anAiCards">${[0, 1, 2].map(() => '<div class="an-card skel"><i class="an-skel-line"></i><i class="an-skel-line w"></i></div>').join("")}</div></section>` : ""}
       ${cfg.generateAiPrompts ? `<div class="an-lib-actions"><button type="button" class="an-btn" data-act="refresh-prompts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.9-4M4 4v5h5M4 13a8 8 0 0 0 14.9 4M20 20v-5h-5"></path></svg>Regenerate prompts</button></div>` : ""}
+      ${askComposer(C, "library")}
     </div>`;
   }
 
   function runView(C, run, tabKey) {
     const slot = slotOf(run, tabKey);
     return `<div class="an-run">
-      ${hero(C, slot)}
       <div class="an-head">
-        <div class="an-q"><span class="an-eyebrow">Research #${esc(run.id)} · ${esc(new Date(run.createdAt).toLocaleString("en-GB", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" }))}</span><h2>${esc(run.question)}</h2></div>
+        <div class="an-q"><span class="an-eyebrow">Research #${esc(run.id)}</span><h2>${esc(run.question)}</h2></div>
         <div class="an-actions">
           <button type="button" class="an-btn" data-act="new">Start new research</button>
           <button type="button" class="an-btn" data-act="copy">Copy</button>
@@ -289,12 +254,12 @@
       </div>
       ${subTabs(C, run, tabKey)}
       <div class="an-grid">
-        <section class="an-col an-col-report" aria-label="Analysis">
+        <div class="an-col an-col-report">
           <div id="anAnswerMount">${answerPane(run, tabKey, slot)}</div>
           ${reportFooter(C, run, tabKey, slot)}
           ${slot.status === "done" && slot.answer ? followUps(C, run) : ""}
           ${askComposer(C, "run")}
-        </section>
+        </div>
         <aside class="an-col an-col-src" aria-label="Research sources"><h3 class="an-col-h">Sources <span>${num(slot.sources.length)}</span></h3><div id="anSourceRail">${sourcesRail(slot)}</div></aside>
       </div>
     </div>`;
@@ -524,7 +489,6 @@
       slot.sources.forEach((s, i) => lines.push(`[${i + 1}] ${s.title} — ${s.url}`));
       lines.push("");
     });
-    if (window.CIDisclosure) lines.push(window.CIDisclosure.markdown());
     const blob = new Blob([lines.join("\n")], { type: "text/markdown;charset=utf-8" });
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
@@ -576,10 +540,6 @@
         paint(C);
         if (run && !run.results[key]) runTab(C, run, key);
       };
-    });
-
-    mount.querySelectorAll("[data-profile]").forEach((a) => {
-      a.onclick = (e) => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return; e.preventDefault(); CIH.hash = `#/project/${encodeURIComponent(C.id)}`; };
     });
 
     mount.querySelectorAll("[data-library-tab]").forEach((b) => {

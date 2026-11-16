@@ -7,7 +7,7 @@
   const ARTICLE_API = /(^|\.)w3ai\.io$/.test(location.hostname) ? 'https://canton-ecosystem-compass.lovable.app/api/public/canton-article' : '/api/public/canton-article';
   const CACHE_KEY = 'ci-canton-feed-v1', ARTICLE_CACHE_KEY = 'ci-canton-articles-v2';
   let C = null, root = null, controller = null, articleController = null, articleFor = '';
-  const state = { sort: 'new', density: (() => { try { return localStorage.getItem('ci-feed-density') || 'cozy'; } catch { return 'cozy'; } })(), items: [], q: '', source: '', project: '', topic: '', time: '', selected: '', limit: 60, loading: false, error: '', cursor: 0, lastRefresh: 0, scanned: 0, total: 0, article: null, articleLoading: false, articleError: '', synced: false };
+  const state = { items: [], q: '', source: '', project: '', topic: '', time: '', selected: '', limit: 60, loading: false, error: '', cursor: 0, lastRefresh: 0, scanned: 0, total: 0, article: null, articleLoading: false, articleError: '' };
   const $ = (s, el = root) => el && el.querySelector(s);
   const esc = value => C.esc(value);
   /* Inline SVG so the refresh mark never depends on a system glyph fallback. */
@@ -57,7 +57,7 @@
       if (!response.ok || !Array.isArray(data?.items)) return;
       if (Array.isArray(data.githubProjects)) C.GH_PROJECTS = data.githubProjects;
       const rows = data.items.map(normaliseSynced).filter(validLive);
-      state.items = merge([...state.items, ...rows]); state.synced = true;
+      state.items = merge([...state.items, ...rows]);
       if (root) { syncOptions(); paint(); }
     } catch { /* registry stories remain */ }
   }
@@ -149,7 +149,7 @@
   function renderArticle(item) {
     const body = $('#feedArticleBody'); if (!body || !item) return;
     if (state.articleLoading) {
-      body.innerHTML = '<div class="feed-article-loading"><span class="loader"></span><div><b>Loading the article</b><p>Preparing this story for the first time…</p></div></div>';
+      body.innerHTML = '<div class="feed-article-loading"><span class="loader"></span><div><b>Retrieving the full article</b><p>Reading the public source page and preserving its original links…</p></div></div>';
       return;
     }
     if (state.articleError) {
@@ -168,7 +168,7 @@
     articleFor = item.id; state.article = null; state.articleError = '';
     const cached = force ? null : cachedArticle(item.url);
     if (cached) { state.article = cached; state.articleLoading = false; renderArticle(item); return; }
-    state.articleLoading = true; const slow = setTimeout(() => { if (articleFor === item.id && state.articleLoading) renderArticle(item); }, 700);
+    state.articleLoading = true; renderArticle(item);
     articleController = new AbortController();
     try {
       const ask = () => fetch(ARTICLE_API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: articleController.signal, body: JSON.stringify({ url: item.url }) });
@@ -178,17 +178,13 @@
       if (!response.ok) throw new Error(data?.error || 'The article source could not be retrieved.');
       if (!data?.article?.markdown) throw new Error('The source returned no readable article text.');
       if (articleFor !== item.id) return;
-      clearTimeout(slow); state.article = data.article; state.articleLoading = false; cacheArticle(data.article); renderArticle(item);
+      state.article = data.article; state.articleLoading = false; cacheArticle(data.article); renderArticle(item);
     } catch (error) {
-      clearTimeout(slow); if (error?.name === 'AbortError' || articleFor !== item.id) return;
+      if (error?.name === 'AbortError' || articleFor !== item.id) return;
       state.articleLoading = false; state.articleError = error.message || 'The full article could not be retrieved.'; renderArticle(item);
     }
   }
   function filtered() {
-    const rows = filterRows();
-    return state.sort === 'old' ? rows.slice().reverse() : rows;
-  }
-  function filterRows() {
     const q = state.q.trim().toLowerCase(), now = Date.now(), span = { day: 864e5, week: 7 * 864e5, month: 30 * 864e5 }[state.time];
     return state.items.filter(item => {
       if (q && !`${item.title} ${item.description} ${item.host} ${(item.projectIds || []).map(id => C.P[id]?.name || '').join(' ')}`.toLowerCase().includes(q)) return false;
@@ -250,11 +246,7 @@
       <span class="feed-item-meta"><time datetime="${esc(item.published || '')}">${esc(stamp(item))}</time><b>${esc(srcName(item))}</b></span>
       <span class="feed-item-title">${esc(item.title)}</span>
       ${item.description ? `<span class="feed-item-desc">${esc(item.description)}</span>` : ''}
-      <span class="feed-item-tags"><span class="feed-tag t-topic">${esc(topicOf(item))}</span><span class="feed-tag">${esc(kindLabel(item))}</span>${item.host ? `<span class="feed-tag t-host">${esc(item.host)}</span>` : ''}</span>
     </button>`;
-  }
-  function leadCard(item, i) {
-    return `<button type="button" class="feed-lead-card ${i === 0 ? 'is-main' : ''} ${state.selected === item.id ? 'on' : ''}" data-feed-id="${esc(item.id)}"><span class="feed-lead-tag">${i === 0 ? 'Latest signal' : esc(topicOf(item))}</span><span class="feed-item-meta"><time datetime="${esc(item.published || '')}">${esc(relative(item) || stamp(item))}</time><b>${esc(srcName(item))}</b></span><span class="feed-lead-title">${esc(item.title)}</span>${item.description && i === 0 ? `<span class="feed-item-desc">${esc(item.description)}</span>` : ''}<span class="feed-lead-read">Read signal →</span></button>`;
   }
   function slugOf(item) { return String(item?.title || '').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 90).replace(/-+$/, '') || 'story'; }
   function slugFromHash() { if (C && C.slug !== undefined) return C.slug || ''; const m = CIH.hash.match(/^#\/?feed\/([^/?]+)/); return m ? decodeURIComponent(m[1]) : ''; }
@@ -272,14 +264,9 @@
     const rows = filtered();
     if (!rows.some(i => i.id === state.selected)) state.selected = rows[0]?.id || '';
     const selected = rows.find(i => i.id === state.selected) || null;
-    $('#feedCount').textContent = !state.synced ? 'Loading stories…' : `${rows.length} of ${state.items.length} stories · showing ${Math.min(state.limit, rows.length)}`;
-    const filteredView = state.q || state.source || state.project || state.topic || state.time || state.sort !== 'new';
-    const lead = $('#feedLead'); if (lead) { lead.hidden = !!filteredView || rows.length < 3; lead.innerHTML = filteredView ? '' : rows.slice(0, 3).map(leadCard).join(''); }
-    const stats = $('#feedStats'); if (stats) { const newest = rows[0] || state.items[0]; stats.innerHTML = `<div><span>Stories</span><b>${state.synced ? state.items.length : '—'}</b></div><div><span>Official registry</span><b>${state.synced ? state.items.filter(i => i.origin === 'registry').length : '—'}</b></div><div><span>Live &amp; synced</span><b>${state.synced ? state.items.filter(i => i.origin === 'live').length : '—'}</b></div><div><span>Newest</span><b class="sm">${newest ? esc(relative(newest) || formatDate(newest)) : '—'}</b></div>`; }
-    const list = $('#feedList'); if (list) list.classList.toggle('feed-compact', state.density === 'compact');
-    root.querySelectorAll('[data-feed-density]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.feedDensity === state.density)));
+    $('#feedCount').textContent = `${rows.length} of ${state.items.length} stories · showing ${Math.min(state.limit, rows.length)}`;
     const clearBtn = $('.feed-clear-btn');
-    if (clearBtn) clearBtn.disabled = !(state.q || state.source || state.project || state.topic || state.time || state.sort !== 'new');
+    if (clearBtn) clearBtn.disabled = !(state.q || state.source || state.project || state.topic || state.time);
     $('#feedList').innerHTML = rows.length ? rows.slice(0, state.limit).map(listItem).join('') + (rows.length > state.limit ? `<button type="button" class="feed-show-more" data-feed-more>Show ${Math.min(60, rows.length - state.limit)} more stories</button>` : '') : '<div class="feed-no-results"><h3>No signals match these filters</h3><p>Try a wider time range or clear the company and topic filters.</p><button type="button" class="action-btn" data-feed-clear>Clear filters</button></div>';
     $('#feedDetail').innerHTML = detail(selected);
     const nextArticle = selected?.id || '';
@@ -339,14 +326,12 @@
   }
   function bind() {
     $('#feedSearch').addEventListener('input', e => { state.q = e.target.value; state.limit = 60; paint(); });
-    [['feedSource', 'source'], ['feedProject', 'project'], ['feedTopic', 'topic'], ['feedTime', 'time'], ['feedSort', 'sort']].forEach(([id, key]) => $('#' + id).addEventListener('change', e => { state[key] = e.target.value; state.limit = 60; paint(); }));
+    [['feedSource', 'source'], ['feedProject', 'project'], ['feedTopic', 'topic'], ['feedTime', 'time']].forEach(([id, key]) => $('#' + id).addEventListener('change', e => { state[key] = e.target.value; state.limit = 60; paint(); }));
     root.addEventListener('click', e => {
       const story = e.target.closest('[data-feed-id]');
       if (story) { wantSlug = ''; state.selected = story.dataset.feedId; paint(); if (window.innerWidth < 900) $('#feedDetail').scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
       if (e.target.closest('[data-feed-more]')) { state.limit += 60; paint(); return; }
-      const dens = e.target.closest('[data-feed-density]');
-      if (dens) { state.density = dens.dataset.feedDensity; try { localStorage.setItem('ci-feed-density', state.density); } catch { /* storage unavailable */ } paint(); return; }
-      if (e.target.closest('[data-feed-clear]')) { state.q = ''; state.source = ''; state.project = ''; state.topic = ''; state.time = ''; state.sort = 'new'; $('#feedSort').value = 'new'; $('#feedSearch').value = ''; $('#feedSource').value = ''; $('#feedProject').value = ''; $('#feedTopic').value = ''; $('#feedTime').value = ''; paint(); return; }
+      if (e.target.closest('[data-feed-clear]')) { state.q = ''; state.source = ''; state.project = ''; state.topic = ''; state.time = ''; $('#feedSearch').value = ''; $('#feedSource').value = ''; $('#feedProject').value = ''; $('#feedTopic').value = ''; $('#feedTime').value = ''; paint(); return; }
       if (e.target.closest('[data-feed-full]')) { setFull(!fullView); return; }
       if (e.target.closest('#feedRefresh')) { refresh(); return; }
       if (e.target.closest('[data-article-retry]')) { loadArticle(state.items.find(i => i.id === state.selected), true); return; }
@@ -362,13 +347,11 @@
     state.total = state.total || C.R.projects.length;
     state.items = merge([...staticItems(), ...cached]);
     root.innerHTML = `<section class="feed-page">
-      <header class="feed-head"><div><div class="eyebrow">Signals · Canton news</div><h1>Canton Signal Feed</h1><p class="lede">Network and registry-company intelligence, discovered from official sites and the live web.</p></div><div class="feed-head-actions"><span class="feed-live" id="feedLive"><i></i>LIVE</span><button type="button" class="action-btn" id="feedRefresh">${REFRESH_ICON}<span>Refresh feed</span></button></div></header>
-      <div class="feed-stats" id="feedStats" aria-label="Feed summary"></div>
-      <div class="feed-lead" id="feedLead" aria-label="Latest signals"></div>
+      <header class="feed-head"><div><div class="eyebrow">Research signals</div><h1>Canton Signal Feed</h1><p class="lede">Network and registry-company intelligence, discovered from official sites and the live web.</p></div><div class="feed-head-actions"><span class="feed-live" id="feedLive"><i></i>LIVE</span><button type="button" class="action-btn" id="feedRefresh">${REFRESH_ICON}<span>Refresh feed</span></button></div></header>
       <div class="feed-provenance"><span id="feedCoverage"></span><span>Only Canton Network and project-registry matches are included.</span></div>
       <div class="feed-notice" id="feedNotice" role="status" hidden></div>
       <div class="feed-workspace">
-        <section class="feed-stream" aria-label="Signal headlines"><div class="feed-controls"><label class="feed-search"><span aria-hidden="true">⌕</span><input type="search" id="feedSearch" placeholder="Search headlines, companies or sources" value="${esc(state.q)}" aria-label="Search signal headlines"></label><div class="feed-filter-grid"><select id="feedSource" aria-label="Filter by source"></select><select id="feedProject" aria-label="Filter by registry company"></select><select id="feedTopic" aria-label="Filter by topic"><option value="">All topics</option>${['Ecosystem', 'Product', 'Partnerships', 'Funding', 'Regulation', 'Security'].map(t => `<option value="${t}"${state.topic === t ? ' selected' : ''}>${t}</option>`).join('')}</select><select id="feedTime" aria-label="Filter by time"><option value="">Any time</option><option value="day"${state.time === 'day' ? ' selected' : ''}>Last 24 hours</option><option value="week"${state.time === 'week' ? ' selected' : ''}>Last 7 days</option><option value="month"${state.time === 'month' ? ' selected' : ''}>Last 30 days</option></select></div><div class="feed-count"><span id="feedCount" aria-live="polite"></span><select id="feedSort" aria-label="Sort stories"><option value="new">Newest first</option><option value="old"${state.sort === 'old' ? ' selected' : ''}>Oldest first</option></select><span class="feed-density" role="group" aria-label="List density"><button type="button" data-feed-density="cozy" aria-pressed="${state.density === 'cozy'}">Cards</button><button type="button" data-feed-density="compact" aria-pressed="${state.density === 'compact'}">Compact</button></span><button type="button" class="feed-clear-btn" data-feed-clear title="Clear all filters">Clear filters</button></div></div><div class="feed-list" id="feedList"></div></section>
+        <section class="feed-stream" aria-label="Signal headlines"><div class="feed-controls"><label class="feed-search"><span aria-hidden="true">⌕</span><input type="search" id="feedSearch" placeholder="Search headlines, companies or sources" value="${esc(state.q)}" aria-label="Search signal headlines"></label><div class="feed-filter-grid"><select id="feedSource" aria-label="Filter by source"></select><select id="feedProject" aria-label="Filter by registry company"></select><select id="feedTopic" aria-label="Filter by topic"><option value="">All topics</option>${['Ecosystem', 'Product', 'Partnerships', 'Funding', 'Regulation', 'Security'].map(t => `<option value="${t}"${state.topic === t ? ' selected' : ''}>${t}</option>`).join('')}</select><select id="feedTime" aria-label="Filter by time"><option value="">Any time</option><option value="day"${state.time === 'day' ? ' selected' : ''}>Last 24 hours</option><option value="week"${state.time === 'week' ? ' selected' : ''}>Last 7 days</option><option value="month"${state.time === 'month' ? ' selected' : ''}>Last 30 days</option></select></div><div class="feed-count"><span id="feedCount" aria-live="polite"></span><button type="button" class="feed-clear-btn" data-feed-clear title="Clear all filters">Clear filters</button></div></div><div class="feed-list" id="feedList"></div></section>
         <aside class="feed-detail" id="feedDetail" aria-label="Selected signal"></aside>
       </div>
       <div class="feed-ticker" id="feedTicker"></div>

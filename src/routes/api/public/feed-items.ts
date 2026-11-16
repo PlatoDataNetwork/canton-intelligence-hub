@@ -13,15 +13,7 @@ export const Route = createFileRoute("/api/public/feed-items")({
           auth: { persistSession: false },
           global: { fetch: (input, init) => { const h = new Headers(init?.headers); if (key.startsWith("sb_") && h.get("Authorization") === `Bearer ${key}`) h.delete("Authorization"); h.set("apikey", key); return fetch(input, { ...init, headers: h }); } },
         });
-        // The Data API returns at most 1000 rows per request, so page through the whole table.
-        const data: Record<string, unknown>[] = [];
-        let error: unknown = null;
-        for (let from = 0; from < 10000; from += 1000) {
-          const page = await db.from("feed_items").select("id,url,title,description,host,source_type,project_ids,published_at,fetched_at,meta").order("published_at", { ascending: false, nullsFirst: false }).order("id").range(from, from + 999);
-          if (page.error) { error = page.error; break; }
-          data.push(...(page.data ?? []));
-          if ((page.data ?? []).length < 1000) break;
-        }
+        const { data, error } = await db.from("feed_items").select("id,url,title,description,host,source_type,project_ids,published_at,fetched_at,meta").order("published_at", { ascending: false, nullsFirst: false }).limit(1500);
         if (error) return Response.json({ error: "Feed is unavailable right now." }, { status: 502 });
         const githubProjects = [...new Set((sources as { github: { projectIds: string[] }[] }).github.flatMap((g) => g.projectIds))];
         return Response.json({ items: data, githubProjects }, { headers: { "Cache-Control": "public, max-age=30", "Access-Control-Allow-Origin": "*" } });
