@@ -134,13 +134,13 @@ function RootShell({ children }: { children: ReactNode }) {
   );
 }
 
-const SITE_PATHS = new Set(["/", "/about", "/ecosystem", "/research", "/feed", "/cip-index", "/community", "/api-docs", "/disclaimer", "/proposal"]);
+const SITE_PATHS = new Set(["/", "/about", "/ecosystem", "/research", "/feed", "/intelligence", "/cip-index", "/community", "/api-docs", "/disclaimer", "/proposal"]);
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const { pathname } = useLocation();
   const clean = pathname.replace(/\/$/, "") || "/";
-  const isSite = SITE_PATHS.has(clean) || clean.startsWith("/feed/");
+  const isSite = SITE_PATHS.has(clean) || clean.startsWith("/feed/") || clean.startsWith("/intelligence/");
 
   return (
     <QueryClientProvider client={queryClient}>

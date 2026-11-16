@@ -9,7 +9,7 @@ export const getIntelligenceList = createServerFn({ method: "GET" }).handler(asy
 });
 
 export const getIntelligenceStory = createServerFn({ method: "GET" })
-  .inputValidator((d: { slug: string }) => ({ slug: String(d?.slug || "").slice(0, 200) }))
+  .validator((d: { slug: string }) => ({ slug: String(d?.slug || "").slice(0, 200) }))
   .handler(async ({ data }): Promise<FeedStory> => {
     const { storyFor } = await import("@/lib/feed/feed-list.server");
     return storyFor(data);

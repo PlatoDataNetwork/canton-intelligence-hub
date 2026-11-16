@@ -11,7 +11,7 @@ export const getFeedList = createServerFn({ method: "GET" }).handler(async () =>
 });
 
 export const getFeedStory = createServerFn({ method: "GET" })
-  .inputValidator((d: { slug: string }) => ({ slug: String(d?.slug || "").slice(0, 200) }))
+  .validator((d: { slug: string }) => ({ slug: String(d?.slug || "").slice(0, 200) }))
   .handler(async ({ data }) => {
     const { storyFor } = await import("./feed-list.server");
     return storyFor(data);
