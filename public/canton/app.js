@@ -723,16 +723,100 @@ function divergence() {
 }
 
 function community() {
-  const f = R.community.forum, s = f.stats, miss = R.coverage.not_crawled.find(x => x.status === 'restricted');
-  const soc = {}; R.projects.forEach(p => p.links.forEach(l => { if (['x', 'linkedin', 'discord', 'telegram', 'youtube', 'medium'].includes(l.type)) soc[l.type] = (soc[l.type] || 0) + 1; }));
-  view.innerHTML = `<div class="eyebrow">Community intelligence</div><h1>Community</h1>
-  <p class="lede">What is measurable today without authorised platform APIs: the public Canton Forum, and which channels each project publishes. Follower counts, engagement, sentiment and the Community Health Score are not shown because their inputs are not connected.</p>
-  <div class="card"><h2>Canton Forum</h2><p class="sub">${ext(f.url)} · public statistics endpoint, fetched ${esc(f.fetched_at || '')}. Forum online since ${esc(f.created || '—')}.</p>
-    ${s ? `<table><tr><th></th><th class="n">Last day</th><th class="n">7 days</th><th class="n">30 days</th><th class="n">All time</th></tr>
-    ${[['Active users', 'active_users', null], ['Participating users', 'participating_users', null], ['New users', 'users', 'users_count'], ['New topics', 'topics', 'topics_count'], ['Posts', 'posts', 'posts_count'], ['Likes', 'likes', 'likes_count']].map(([l, k, all]) => `<tr><td>${l}</td><td class="n">${num(s[k + '_last_day'])}</td><td class="n">${num(s[k + '_7_days'])}</td><td class="n">${num(s[k + '_30_days'])}</td><td class="n">${all ? num(s[all]) : '—'}</td></tr>`).join('')}</table>
-    <h3 style="margin-top:18px">Topics by category</h3>${bars(f.categories.filter(c => c.topics).sort((a, b) => b.topics - a.topics).map(c => ({ label: c.name, v: c.topics, note: num(c.posts) + ' posts' })), { unit: 'topics' })}` : na('Statistics endpoint did not answer')}</div>
-  <div class="grid g2"><div class="card"><h2>Published community channels</h2><p class="sub">Projects whose directory profile links to each platform. Presence of a link only — no audience figures.</p>${bars(Object.entries(soc).sort((a, b) => b[1] - a[1]).map(([label, v]) => ({ label, v })), { unit: 'projects' })}</div>
-  <div class="card"><h2>Not connected</h2><table>${[['X / Twitter', 'followers, posting frequency, engagement'], ['LinkedIn', 'followers, post engagement'], ['Discord', 'members, active contributors'], ['Telegram', 'members, message volume'], ['YouTube', 'subscribers, views'], ['Sentiment & themes', 'needs the message text above'], ['Community Health Score', 'all six components depend on the above']].map(([a, b]) => `<tr><td>${a}</td><td class="src">${b}</td><td>${dot('')} restricted</td></tr>`).join('')}</table><p class="src" style="margin-top:12px">${esc(miss?.reason || '')}</p></div></div>`;
+  const C = state.comm || (state.comm = { q: '', cat: '', plat: '', seg: '', sort: 'reach' });
+  const PL = [['x', 'X'], ['linkedin', 'LinkedIn'], ['github', 'GitHub'], ['docs', 'Docs'], ['discord', 'Discord'], ['telegram', 'Telegram'], ['youtube', 'YouTube'], ['medium', 'Medium']];
+  const SOC = ['x', 'linkedin', 'discord', 'telegram', 'youtube', 'medium'], LBL = Object.fromEntries(PL), D = 864e5, now = Date.now();
+  const cats = [...new Set(R.projects.flatMap(p => p.categories || []))].sort();
+  const opt = (v, l, cur) => `<option value="${esc(v)}"${v === cur ? ' selected' : ''}>${esc(l)}</option>`;
+  const handle = u => { const m = String(u || '').match(/(?:x|twitter)\.com\/(?:#!\/)?@?([A-Za-z0-9_]{1,15})/i); return m && !/^(intent|share|home|i)$/i.test(m[1]) ? m[1].toLowerCase() : null; };
+  const pct = (arr, v) => arr.length ? Math.round(100 * (arr.filter(x => x < v).length + .5 * arr.filter(x => x === v).length) / arr.length) : 0;
+  const SEG = { amplified: ['Amplified', 'Social channels and public code — talking and building in the open.'], broadcast: ['Broadcasters', 'Social channels but no public code linked — narrative ahead of visible engineering.'], quiet: ['Quiet builders', 'Public code but no social channel — building without a megaphone.'], dark: ['Dark', 'Neither social channels nor public code linked from any directory.'] };
+  view.innerHTML = `<div class="eyebrow">Community intelligence</div><h1>Canton Social Pulse</h1>
+  <p class="lede dv-lede">The whole ecosystem seen through its social footprint: every channel each of the ${R.projects.length} registry companies publishes, cross-read against Canton Signal Feed activity, public code and the Canton Forum.</p>
+  <div class="card" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+    <input id="cq" type="search" placeholder="Search companies" aria-label="Search companies" value="${esc(C.q)}" style="flex:1;min-width:160px">
+    <select id="ccat" aria-label="Filter by category">${opt('', 'All categories', C.cat)}${cats.map(c => opt(c, c, C.cat)).join('')}</select>
+    <select id="cplat" aria-label="Filter by platform">${opt('', 'Any platform', C.plat)}${PL.map(([k, l]) => opt(k, 'Has ' + l, C.plat)).join('')}${opt('none', 'No social channel', C.plat)}</select>
+    <select id="cseg" aria-label="Filter by segment">${opt('', 'All segments', C.seg)}${Object.entries(SEG).map(([k, v]) => opt(k, v[0], C.seg)).join('')}</select>
+    <button id="creset" class="btn">Reset</button><span id="ccount" class="src"></span></div>
+  <div id="cout"><div class="card"><p class="sub">Loading signal activity…</p></div></div>`;
+  const out = document.getElementById('cout');
+  let items = [];
+  const draw = () => {
+    const by = {}; items.forEach(i => (i.project_ids || []).forEach(id => (by[id] ||= []).push(i)));
+    const base = R.projects.map(p => {
+      const types = new Set(p.links.map(l => l.type)), soc = SOC.filter(t => types.has(t)), sig = by[p.id] || [];
+      const age = i => (now - Date.parse(i.published_at)) / D, s30 = sig.filter(i => age(i) < 30).length, p30 = sig.filter(i => age(i) >= 30 && age(i) < 60).length, s90 = sig.filter(i => age(i) < 90).length;
+      const seg = soc.length && types.has('github') ? 'amplified' : soc.length ? 'broadcast' : types.has('github') ? 'quiet' : 'dark';
+      return { p, types, soc, s30, p30, s90, seg, h: handle((p.links.find(l => l.type === 'x') || {}).url), news: p.adoption?.news_mentions || 0 };
+    });
+    const chA = base.map(b => b.types.size), s9 = base.map(b => b.s90), nw = base.map(b => b.news);
+    base.forEach(b => b.reach = Math.round((pct(chA, b.types.size) + pct(s9, b.s90) + pct(nw, b.news)) / 3));
+    const F = base.filter(b => (!C.q || b.p.name.toLowerCase().includes(C.q.toLowerCase())) && (!C.cat || (b.p.categories || []).includes(C.cat)) && (!C.plat || (C.plat === 'none' ? !b.soc.length : b.types.has(C.plat))) && (!C.seg || b.seg === C.seg));
+    const n = F.length || 1, has = t => F.filter(b => b.types.has(t)).length;
+    document.getElementById('ccount').textContent = `${F.length} of ${R.projects.length} companies`;
+    const sigs = F.reduce((a, b) => a + b.s90, 0), avg = (F.reduce((a, b) => a + b.soc.length, 0) / n).toFixed(1);
+    const kpi = (v, l, s, t) => `<div class="kpi" data-tip="${esc(t)}"><b>${v}</b><span>${l}</span><small>${s}</small></div>`;
+    // combos
+    const combo = {}; F.forEach(b => { const k = ['x', 'linkedin', 'github'].filter(t => b.types.has(t)).map(t => LBL[t]).join(' + ') || 'None of X / LinkedIn / GitHub'; combo[k] = (combo[k] || 0) + 1; });
+    const cmax = Math.max(1, ...Object.values(combo));
+    // overlap matrix
+    const MP = ['website', 'x', 'linkedin', 'github', 'docs'], ML = { website: 'Website', ...LBL };
+    const matrix = `<table style="font-size:12.5px"><tr><th></th>${MP.map(t => `<th class="n">${ML[t]}</th>`).join('')}</tr>${MP.map(a => `<tr><td>${ML[a]}</td>${MP.map(b => { const both = F.filter(x => x.types.has(a) && x.types.has(b)).length, base2 = has(a) || 1, v = Math.round(100 * both / base2); return `<td class="n" data-tip="${both} of ${has(a)} companies with ${ML[a]} also publish ${ML[b]} (${v}%)." style="background:color-mix(in srgb, var(--blue) ${a === b ? 6 : Math.round(8 + v * .8)}%, transparent)">${a === b ? '—' : v + '%'}</td>`; }).join('')}</tr>`).join('')}</table>`;
+    // category x platform
+    const catRows = cats.map(c => { const ps = F.filter(b => (b.p.categories || []).includes(c)); return { c, n: ps.length, v: ['x', 'linkedin', 'github', 'docs'].map(t => ps.length ? Math.round(100 * ps.filter(b => b.types.has(t)).length / ps.length) : 0), s: ps.reduce((a, b) => a + b.s90, 0) }; }).filter(r => r.n >= 3).sort((a, b) => b.n - a.n).slice(0, 14);
+    const catHeat = `<div class="scroll"><table style="font-size:12.5px"><tr><th>Category</th><th class="n">Cos.</th>${['X', 'LinkedIn', 'GitHub', 'Docs'].map(l => `<th class="n">${l}</th>`).join('')}<th class="n" data-tip="Signal Feed items tagged to companies in this category, last 90 days.">Signals 90d</th></tr>${catRows.map(r => `<tr class="row" data-cat="${esc(r.c)}"><td style="white-space:nowrap">${esc(r.c)}</td><td class="n">${r.n}</td>${r.v.map((v, i) => `<td class="n" data-tip="${v}% of ${esc(r.c)} companies publish ${['X', 'LinkedIn', 'GitHub', 'Docs'][i]}." style="background:color-mix(in srgb, var(--blue) ${Math.round(6 + v * .8)}%, transparent)">${v}%</td>`).join('')}<td class="n">${num(r.s)}</td></tr>`).join('')}</table></div><p class="src">Categories with 3+ companies. Click a row to filter.</p>`;
+    // segments
+    const segs = Object.keys(SEG).map(k => ({ k, l: F.filter(b => b.seg === k).sort((a, b) => b.reach - a.reach) }));
+    const segBox = `<div class="grid g2" style="gap:10px">${segs.map(s => `<div style="border:1px solid var(--line);border-radius:10px;padding:12px;cursor:pointer" data-seg="${s.k}" data-tip="${esc(SEG[s.k][1])}"><div style="display:flex;justify-content:space-between;align-items:baseline"><b>${SEG[s.k][0]}</b><b style="font-size:22px">${s.l.length}</b></div><small class="src">${Math.round(100 * s.l.length / n)}% · ${esc(SEG[s.k][1])}</small><div style="margin-top:8px;font-size:12.5px">${s.l.slice(0, 5).map(b => `<a href="#/project/${b.p.id}">${esc(b.p.name)}</a>`).join(' · ') || '<span class="na">none</span>'}</div></div>`).join('')}</div>`;
+    // weekly pulse
+    const SRC = { news: ['News', '#7aa2ff'], web: ['Website', '#e6ff6a'], github: ['GitHub', 'var(--ink2)'], muse: ['Briefing', 'var(--green,#3fb950)'] };
+    const ids = new Set(F.map(b => b.p.id)), wk = Array.from({ length: 12 }, () => ({}));
+    items.forEach(i => { if (!(i.project_ids || []).some(id => ids.has(id))) return; const w = Math.floor((now - Date.parse(i.published_at)) / (7 * D)); if (w >= 0 && w < 12) { const o = wk[11 - w]; o[i.source_type] = (o[i.source_type] || 0) + 1; } });
+    const wmax = Math.max(1, ...wk.map(o => Object.values(o).reduce((a, b) => a + b, 0)));
+    const pulse = `<div style="display:flex;align-items:flex-end;gap:5px;height:150px">${wk.map((o, i) => { const tot = Object.values(o).reduce((a, b) => a + b, 0); return `<div data-tip="${11 - i ? 11 - i + ' weeks ago' : 'This week'}: ${tot} signals — ${Object.entries(o).map(([k, v]) => (SRC[k]?.[0] || k) + ' ' + v).join(', ') || 'none'}" style="flex:1;display:flex;flex-direction:column-reverse;height:${Math.max(2, tot / wmax * 100)}%;border-radius:3px;overflow:hidden">${Object.keys(SRC).map(k => o[k] ? `<i style="display:block;flex:${o[k]};background:${SRC[k][1]}"></i>` : '').join('')}</div>`; }).join('')}</div>
+      <div class="src" style="display:flex;gap:14px;margin-top:8px">${Object.values(SRC).map(([l, c]) => `<span><i style="display:inline-block;width:9px;height:9px;border-radius:2px;background:${c};margin-right:5px"></i>${l}</span>`).join('')}</div>`;
+    const mom = F.filter(b => b.s30 + b.p30 >= 2).map(b => ({ ...b, d: b.s30 - b.p30 })).sort((a, b) => b.d - a.d);
+    const momRow = b => `<div style="display:grid;grid-template-columns:1fr 50px 60px;gap:8px;padding:5px 0;border-bottom:1px solid var(--line);font-size:13px" data-tip="${b.s30} signals in the last 30 days vs ${b.p30} in the 30 days before."><a href="#/project/${b.p.id}">${esc(b.p.name)}</a><span class="n">${b.s30}</span><b style="text-align:right;color:${b.d > 0 ? 'var(--green,#3fb950)' : b.d < 0 ? 'var(--red,#f85149)' : 'var(--ink2)'}">${b.d > 0 ? '+' : ''}${b.d}</b></div>`;
+    // handle hygiene
+    const hm = {}; F.forEach(b => b.h && (hm[b.h] ||= []).push(b.p)); const shared = Object.entries(hm).filter(([, v]) => v.length > 1);
+    const xNoH = F.filter(b => b.types.has('x') && !b.h).length, socNoWeb = F.filter(b => b.soc.length && !b.types.has('website')).length;
+    const rows = F.slice().sort((a, b) => C.sort === 'name' ? a.p.name.localeCompare(b.p.name) : C.sort === 's90' ? b.s90 - a.s90 : C.sort === 'ch' ? b.types.size - a.types.size : b.reach - a.reach).slice(0, 60);
+    const f = R.community?.forum, s = f?.stats;
+    out.innerHTML = `<div class="kpis">${kpi(Math.round(100 * F.filter(b => b.soc.length).length / n) + '%', 'Socially present', `${F.filter(b => b.soc.length).length} companies`, 'Share of companies linking at least one social channel (X, LinkedIn, Discord, Telegram, YouTube, Medium) from the official or wiki directory.')}
+      ${kpi(Math.round(100 * has('x') / n) + '%', 'On X', num(has('x')) + ' handles', 'Share of companies whose directory profile links an X/Twitter account.')}
+      ${kpi(Math.round(100 * has('linkedin') / n) + '%', 'On LinkedIn', num(has('linkedin')) + ' pages', 'Share of companies whose directory profile links a LinkedIn page.')}
+      ${kpi(avg, 'Social channels / co.', 'of 6 tracked', 'Average number of distinct social platforms each company publishes.')}
+      ${kpi(num(sigs), 'Signals · 90 days', `${F.filter(b => b.s90).length} companies active`, 'Canton Signal Feed items (news, website posts, GitHub events, briefings) tagged to these companies in the last 90 days.')}</div>
+    <div class="grid g2"><div class="card"><h2>Social posture</h2><p class="sub">Talking vs building: social channels against public code. Click a box to filter.</p>${segBox}</div>
+      <div class="card"><h2>Channel fingerprints</h2><p class="sub">How companies combine the three dominant channels.</p>${Object.entries(combo).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<div style="display:grid;grid-template-columns:170px 1fr 44px;gap:8px;align-items:center;padding:5px 0;font-size:13px" data-tip="${v} companies (${Math.round(100 * v / n)}%) publish exactly: ${esc(k)}."><span>${esc(k)}</span><div style="height:10px;background:var(--line);border-radius:5px;overflow:hidden"><i style="display:block;height:100%;width:${v / cmax * 100}%;background:var(--blue)"></i></div><b style="text-align:right">${v}</b></div>`).join('')}
+      <p class="src">X + LinkedIn is the ecosystem's default stack; GitHub is the differentiator.</p></div></div>
+    <div class="card"><h2>Signal pulse · 12 weeks</h2><p class="sub">Weekly Canton Signal Feed volume for the selected companies, stacked by source.</p>${pulse}</div>
+    <div class="grid g2"><div class="card"><h2>Rising voices</h2><p class="sub">Biggest increase in signals, last 30 days vs previous 30.</p><div class="src" style="display:grid;grid-template-columns:1fr 50px 60px;gap:8px"><span>Company</span><span>30d</span><span style="text-align:right">Δ</span></div>${mom.slice(0, 8).map(momRow).join('') || '<p class="na">Not enough activity.</p>'}</div>
+      <div class="card"><h2>Fading voices</h2><p class="sub">Biggest drop in signals over the same windows.</p><div class="src" style="display:grid;grid-template-columns:1fr 50px 60px;gap:8px"><span>Company</span><span>30d</span><span style="text-align:right">Δ</span></div>${mom.filter(b => b.d < 0).reverse().slice(0, 8).map(momRow).join('') || '<p class="na">No company is losing momentum.</p>'}</div></div>
+    <div class="grid g2"><div class="card"><h2>Channel overlap</h2><p class="sub">Of companies on the row platform, the share also on the column platform.</p><div class="scroll">${matrix}</div></div>
+      <div class="card"><h2>Profile hygiene</h2><p class="sub">Gaps that make a company harder to follow or verify.</p><dl class="kv">
+        <dt data-tip="Same X handle linked from more than one registry profile — usually a parent brand covering several listings.">Shared X handles</dt><dd>${shared.length ? shared.slice(0, 6).map(([h2, v]) => `@${esc(h2)} (${v.map(p => esc(p.name)).join(', ')})`).join('<br>') : 'None'}</dd>
+        <dt data-tip="An X link that doesn't point to a recognisable account handle.">Unparseable X links</dt><dd>${xNoH}</dd>
+        <dt data-tip="Companies with a social channel but no website linked.">Social but no website</dt><dd>${socNoWeb}</dd>
+        <dt data-tip="Community-first channels are rare in the registry.">Discord / Telegram</dt><dd>${has('discord')} / ${has('telegram')} companies</dd></dl></div></div>
+    <div class="card"><h2>Social footprint by sector</h2><p class="sub">Platform adoption within each category.</p>${catHeat}</div>
+    ${s ? `<div class="card"><h2>Canton Forum</h2><p class="sub">${ext(f.url)} · fetched ${esc(f.fetched_at || '')}</p><div class="kpis">${[['Active users · 30d', s.active_users_30_days], ['New topics · 30d', s.topics_30_days], ['Posts · 30d', s.posts_30_days], ['Likes · 30d', s.likes_30_days], ['Total posts', s.posts_count]].map(([l, v]) => kpi(num(v), l, 'forum.canton.network', 'From the public Discourse statistics endpoint.')).join('')}</div></div>` : ''}
+    <div class="card" style="padding:6px 8px"><div style="display:flex;justify-content:space-between;align-items:center;padding:8px"><h2 style="margin:0">Company social ledger</h2><select id="csort" aria-label="Sort">${[['reach', 'Sort: Reach'], ['s90', 'Sort: Signals 90d'], ['ch', 'Sort: Channels'], ['name', 'Sort: Name']].map(([v, l]) => opt(v, l, C.sort)).join('')}</select></div><div class="scroll"><table><tr><th>Company</th><th>Channels</th><th data-tip="Talking-vs-building segment.">Posture</th><th class="n" data-tip="Signal Feed items in the last 90 days.">Signals 90d</th><th class="n" data-tip="Average percentile of channel count, 90-day signals and news mentions vs all registry companies (0–100).">Reach</th></tr>
+      ${rows.map(b => `<tr class="row" onclick="CIH.hash='#/project/${b.p.id}?tab=social'"><td><div class="namecell">${logo(b.p)}<b style="font-weight:600">${esc(b.p.name)}</b></div></td><td>${PL.filter(([k]) => b.types.has(k)).map(([k, l]) => pill(l)).join(' ') || '<span class="na">none</span>'}</td><td>${SEG[b.seg][0]}</td><td class="n">${b.s90}</td><td class="n"><b>${b.reach}</b></td></tr>`).join('')}</table></div>${F.length > 60 ? `<p class="src" style="padding:8px">Showing top 60 of ${F.length}. Narrow with the filters above.</p>` : ''}</div>
+    <p class="src">Channel data comes from links published on canton.network and canton.wiki profiles. Follower, engagement and sentiment figures are not shown — platforms don't expose them publicly. Signals come from the Canton Signal Feed.</p>`;
+    out.querySelectorAll('[data-seg]').forEach(e => e.onclick = () => { C.seg = C.seg === e.dataset.seg ? '' : e.dataset.seg; community(); });
+    out.querySelectorAll('[data-cat]').forEach(e => e.onclick = () => { C.cat = e.dataset.cat; community(); });
+    document.getElementById('csort').onchange = e => { C.sort = e.target.value; draw(); };
+  };
+  document.getElementById('cq').oninput = e => { C.q = e.target.value; draw(); };
+  document.getElementById('ccat').onchange = e => { C.cat = e.target.value; draw(); };
+  document.getElementById('cplat').onchange = e => { C.plat = e.target.value; draw(); };
+  document.getElementById('cseg').onchange = e => { C.seg = e.target.value; draw(); };
+  document.getElementById('creset').onclick = () => { state.comm = null; community(); };
+  const cached = window.__ciFeedItems;
+  if (cached) { items = cached; draw(); }
+  else { draw(); fetch('/api/public/feed-items').then(r => r.json()).then(d => { items = window.__ciFeedItems = (d.items || []).filter(i => i.published_at); if (out.isConnected) draw(); }).catch(() => {}); }
 }
 
 function coverage() {
