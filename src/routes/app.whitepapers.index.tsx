@@ -5,9 +5,9 @@ import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 type Paper = { slug: string; pid: string; company: string; title: string; url: string; host: string; category?: string; desc: string; pdf?: string; text?: unknown };
 
 const FEATURED = [
-  { slug: "canton-index-protocol", kind: "Protocol", date: "Nov 13, 2026", title: "Canton Index Protocol (CIP)", desc: "Design, mathematics and economics of CIP: a daily-rebalanced basket holding Canton Coin at 50% and screened Canton ecosystem tokens at the other 50%.", tags: ["Canton", "Infiniti", "Protocol", "Ecosystem", "Data", "AI"] },
-  { slug: "canton-network-ecosystem-deep-dive", kind: "Deep dive", date: "Nov 11, 2026", title: "The Canton Network Ecosystem", desc: "A deep dive white paper on the Canton Network, its participants and institutional tokenization — with full text and dark/light PDF editions.", tags: ["Canton", "Infiniti", "Protocol", "Ecosystem", "Data", "AI"] },
-  { slug: "canton-issued-carbon-credits", kind: "Deep dive", date: "Nov 16, 2026", title: "Canton Issued Carbon Credits", desc: "The carbon credit market opportunity and Canton's approach to the evolving infrastructure for high-value markets like carbon credits.", tags: ["Canton", "Infiniti", "Protocol", "Ecosystem", "Data", "AI"] },
+  { slug: "canton-index-protocol", kind: "Protocol", date: "Nov 13, 2026", title: "Canton Index Protocol (CIP)", desc: "Design, mathematics and economics of CIP: a daily-rebalanced basket holding Canton Coin at 50% and screened Canton ecosystem tokens at the other 50%.", tags: ["Canton", "Infiniti", "Protocol", "Data", "AI"] },
+  { slug: "canton-network-ecosystem-deep-dive", kind: "Deep dive", date: "Nov 11, 2026", title: "The Canton Network Ecosystem", desc: "A deep dive white paper on the Canton Network, its participants and institutional tokenization — with full text and dark/light PDF editions.", tags: ["Canton", "Infiniti", "Protocol", "Data", "AI"] },
+  { slug: "canton-issued-carbon-credits", kind: "Deep dive", date: "Nov 16, 2026", title: "Canton Issued Carbon Credits", desc: "The carbon credit market opportunity and Canton's approach to the evolving infrastructure for high-value markets like carbon credits.", tags: ["Canton", "Infiniti", "Protocol", "Data", "AI"] },
 ];
 
 const libraryQuery = queryOptions({
@@ -85,7 +85,7 @@ function WhitepapersPage() {
               <div className="pc-face pc-front">
                 <div className="pc-id"><b>{x.title}</b><span>Infiniti Signals</span></div>
                 <p className="pc-desc">{x.desc}</p>
-                <div className="pc-tags">{[x.kind, "Featured", ...x.tags].map((t) => <span className="pill" key={t}>{t}</span>)}</div>
+                <div className="pc-tags">{[x.kind, ...x.tags].map((t) => <span className="pill" key={t}>{t}</span>)}</div>
                 <div className="pc-foot"><span>{x.date}</span> <Link to="/app/$" params={{ _splat: `whitepapers/${x.slug}/deck` }}>Whitepaper ⤢</Link></div>
                 <Link className="pc-open" to="/app/$" params={{ _splat: `whitepapers/${x.slug}` }}>Discover the Whitepaper →</Link>
               </div>
