@@ -370,3 +370,5 @@ svg text, .recharts-wrapper, .recharts-tooltip-wrapper { font-family: var(--font
 .fd-art img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1) contrast(1.12)}
 .fd-art i{position:absolute;inset:0;pointer-events:none}
 .fd-list .fd-art{display:none}
+
+.fd-grid .site-card>p,.fd-list .site-card>p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
