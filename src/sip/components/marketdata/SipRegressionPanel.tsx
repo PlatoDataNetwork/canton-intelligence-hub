@@ -209,33 +209,33 @@ export default function SipRegressionPanel() {
             <CardContent className="h-[340px] pt-0">
               <ResponsiveContainer width="100%" height="100%">
                 <ComposedChart data={backtestSeries} margin={{ top: 8, right: 16, bottom: 8, left: 0 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" opacity={0.4} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" opacity={0.4} />
                   <XAxis
                     dataKey="t"
                     type="number"
                     scale="time"
                     domain={["dataMin", "dataMax"]}
                     tickFormatter={(v) => new Date(v).toLocaleDateString("en-US", { month: "short", year: "2-digit" })}
-                    stroke="hsl(var(--muted-foreground))"
+                    stroke="var(--muted-foreground)"
                     fontSize={11}
                   />
                   <YAxis
                     yAxisId="idx"
-                    stroke="hsl(var(--muted-foreground))"
+                    stroke="var(--muted-foreground)"
                     fontSize={11}
                     domain={["dataMin - 50", "dataMax + 50"]}
                   />
                   <YAxis
                     yAxisId="btc"
                     orientation="right"
-                    stroke="hsl(var(--muted-foreground))"
+                    stroke="var(--muted-foreground)"
                     fontSize={11}
                     tickFormatter={(v) => `$${(v / 1000).toFixed(0)}k`}
                   />
                   <Tooltip
                     contentStyle={{
-                      background: "hsl(var(--background))",
-                      border: "1px solid hsl(var(--border))",
+                      background: "var(--background)",
+                      border: "1px solid var(--border)",
                       borderRadius: 8,
                       fontSize: 12,
                     }}
@@ -247,24 +247,24 @@ export default function SipRegressionPanel() {
                   <ReferenceLine
                     yAxisId="idx"
                     y={1000}
-                    stroke="hsl(var(--muted-foreground))"
+                    stroke="var(--muted-foreground)"
                     strokeDasharray="4 4"
-                    label={{ value: "Base = 1,000", position: "right", fontSize: 10, fill: "hsl(var(--muted-foreground))" }}
+                    label={{ value: "Base = 1,000", position: "right", fontSize: 10, fill: "var(--muted-foreground)" }}
                   />
                   <ReferenceLine
                     yAxisId="idx"
                     x={new Date("2026-05-01T00:00:00Z").getTime()}
-                    stroke="hsl(var(--primary))"
+                    stroke="var(--primary)"
                     strokeDasharray="2 4"
-                    label={{ value: "Inception", position: "top", fontSize: 10, fill: "hsl(var(--primary))" }}
+                    label={{ value: "Inception", position: "top", fontSize: 10, fill: "var(--primary)" }}
                   />
                   <Area
                     yAxisId="idx"
                     type="monotone"
                     dataKey="sipIndex"
                     name="SIP Index"
-                    stroke="hsl(var(--primary))"
-                    fill="hsl(var(--primary) / 0.18)"
+                    stroke="var(--primary)"
+                    fill="color-mix(in srgb, var(--primary) 18%, transparent)"
                     strokeWidth={2}
                   />
                   <Line
@@ -355,23 +355,23 @@ export default function SipRegressionPanel() {
             <CardContent className="h-[320px] pt-0">
               <ResponsiveContainer width="100%" height="100%">
                 <ComposedChart data={scenarioChart} margin={{ top: 8, right: 16, bottom: 8, left: 0 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" opacity={0.4} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" opacity={0.4} />
                   <XAxis
                     dataKey="btc"
                     tickFormatter={(v) => `$${(v / 1000).toFixed(0)}k`}
-                    stroke="hsl(var(--muted-foreground))"
+                    stroke="var(--muted-foreground)"
                     fontSize={11}
                   />
                   <YAxis
                     yAxisId="idx"
-                    stroke="hsl(var(--muted-foreground))"
+                    stroke="var(--muted-foreground)"
                     fontSize={11}
                     domain={["dataMin - 50", "dataMax + 50"]}
                   />
                   <Tooltip
                     contentStyle={{
-                      background: "hsl(var(--background))",
-                      border: "1px solid hsl(var(--border))",
+                      background: "var(--background)",
+                      border: "1px solid var(--border)",
                       borderRadius: 8,
                       fontSize: 12,
                     }}
@@ -383,17 +383,17 @@ export default function SipRegressionPanel() {
                   <ReferenceLine
                     yAxisId="idx"
                     y={1000}
-                    stroke="hsl(var(--muted-foreground))"
+                    stroke="var(--muted-foreground)"
                     strokeDasharray="4 4"
-                    label={{ value: "Base = 1,000", position: "right", fontSize: 10, fill: "hsl(var(--muted-foreground))" }}
+                    label={{ value: "Base = 1,000", position: "right", fontSize: 10, fill: "var(--muted-foreground)" }}
                   />
                   <Area
                     yAxisId="idx"
                     type="monotone"
                     dataKey="sipIndex"
                     name="SIP Index"
-                    stroke="hsl(var(--primary))"
-                    fill="hsl(var(--primary) / 0.18)"
+                    stroke="var(--primary)"
+                    fill="color-mix(in srgb, var(--primary) 18%, transparent)"
                     strokeWidth={2}
                   />
                   <Line

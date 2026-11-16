@@ -51,10 +51,10 @@ const TradingViewMiniChart = ({
   // as a single black surface — no seam between the chart and the card.
   const TV_CHROME = theme === "light" ? "#ffffff" : "#0a0c12";
   const edgeMask = `
-    linear-gradient(to bottom, hsl(var(--background)) 0, transparent 16px),
-    linear-gradient(to top,    hsl(var(--background)) 0, transparent 16px),
-    linear-gradient(to right,  hsl(var(--background)) 0, transparent 16px),
-    linear-gradient(to left,   hsl(var(--background)) 0, transparent 16px)
+    linear-gradient(to bottom, var(--background) 0, transparent 16px),
+    linear-gradient(to top,    var(--background) 0, transparent 16px),
+    linear-gradient(to right,  var(--background) 0, transparent 16px),
+    linear-gradient(to left,   var(--background) 0, transparent 16px)
   `;
 
   return (

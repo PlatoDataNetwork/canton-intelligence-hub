@@ -1,92 +1,93 @@
-/* SIP pages palette, scoped so the rest of the dashboard keeps its own look. */
+/* SIP pages use the Canton Intelligence brand palette (lime on near-black) and Inter. */
 .sip-root {
-  --background: hsl(0 0% 100%);
-  --foreground: hsl(220 20% 10%);
-  --card: hsl(0 0% 100%);
-  --card-foreground: hsl(220 20% 10%);
-  --popover: hsl(0 0% 100%);
-  --popover-foreground: hsl(220 20% 10%);
-  --primary: hsl(197 100% 45%);
-  --primary-foreground: hsl(0 0% 100%);
-  --secondary: hsl(224 76% 48%);
-  --secondary-foreground: hsl(0 0% 100%);
-  --brand-blue: hsl(224 76% 48%);
-  --brand-blue-foreground: hsl(0 0% 100%);
-  --brand-blue-hover: hsl(224 76% 42%);
-  --plato-blue: hsl(201 99% 50%);
-  --muted: hsl(210 20% 94%);
-  --muted-foreground: hsl(215 15% 40%);
-  --accent: hsl(197 100% 45%);
-  --accent-foreground: hsl(0 0% 100%);
-  --destructive: hsl(0 84.2% 60.2%);
-  --destructive-foreground: hsl(210 40% 98%);
-  --border: hsl(210 20% 88%);
-  --input: hsl(210 20% 88%);
-  --ring: hsl(197 100% 45%);
+  --background: #0b0b0c;
+  --foreground: #f2f2f3;
+  --card: #111113;
+  --card-foreground: #f2f2f3;
+  --popover: #17171a;
+  --popover-foreground: #f2f2f3;
+  --primary: #e6ff6a;
+  --primary-foreground: #0b0b0c;
+  --secondary: #232327;
+  --secondary-foreground: #f2f2f3;
+  --brand-blue: #e6ff6a;
+  --brand-blue-foreground: #0b0b0c;
+  --brand-blue-hover: #d4ef4f;
+  --plato-blue: #e6ff6a;
+  --muted: #17171a;
+  --muted-foreground: #b4b4ba;
+  --accent: #e6ff6a;
+  --accent-foreground: #0b0b0c;
+  --destructive: #f85149;
+  --destructive-foreground: #ffffff;
+  --border: #232327;
+  --input: #232327;
+  --ring: #e6ff6a;
+  --sidebar-background: #0b0b0c;
+  --sidebar-foreground: #f2f2f3;
+  --sidebar-primary: #e6ff6a;
+  --sidebar-primary-foreground: #0b0b0c;
+  --sidebar-accent: #17171a;
+  --sidebar-accent-foreground: #f2f2f3;
+  --sidebar-border: #232327;
+  --sidebar-ring: #e6ff6a;
+  --patriot-red: #e6ff6a;
+  --patriot-blue: #232327;
+  --patriot-white: #f2f2f3;
+  --patriot-navy: #111113;
+  --patriot-gold: #e6ff6a;
+  --glow-red: #e6ff6a;
+  --glow-blue: #e6ff6a;
   --radius: 0.75rem;
-  --sidebar-background: hsl(0 0% 100%);
-  --sidebar-foreground: hsl(220 20% 20%);
-  --sidebar-primary: hsl(197 100% 45%);
-  --sidebar-primary-foreground: hsl(0 0% 100%);
-  --sidebar-accent: hsl(210 20% 92%);
-  --sidebar-accent-foreground: hsl(220 20% 10%);
-  --sidebar-border: hsl(210 20% 88%);
-  --sidebar-ring: hsl(197 100% 45%);
-  --patriot-red: hsl(197 100% 45%);
-  --patriot-blue: hsl(224 76% 48%);
-  --patriot-white: hsl(220 20% 15%);
-  --patriot-navy: hsl(210 20% 94%);
-  --patriot-gold: hsl(210 80% 55%);
-  --glow-red: hsl(197 100% 50%);
-  --glow-blue: hsl(220 100% 55%);
+  font-family: Inter, system-ui, sans-serif;
   background: var(--background); color: var(--foreground);
 }
-:is(.dark,[data-theme=dark]) .sip-root {
-  --background: hsl(220 20% 4%);
-  --foreground: hsl(210 20% 92%);
-  --card: hsl(220 20% 4%);
-  --card-foreground: hsl(210 20% 92%);
-  --popover: hsl(220 18% 8%);
-  --popover-foreground: hsl(210 20% 92%);
-  --primary: hsl(197 100% 50%);
-  --primary-foreground: hsl(0 0% 100%);
-  --secondary: hsl(224 76% 52%);
-  --secondary-foreground: hsl(0 0% 100%);
-  --brand-blue: hsl(224 76% 52%);
-  --brand-blue-foreground: hsl(0 0% 100%);
-  --brand-blue-hover: hsl(224 76% 46%);
-  --plato-blue: hsl(201 99% 50%);
-  --muted: hsl(220 15% 14%);
-  --muted-foreground: hsl(215 15% 55%);
-  --accent: hsl(197 100% 50%);
-  --accent-foreground: hsl(0 0% 100%);
-  --destructive: hsl(0 84.2% 60.2%);
-  --destructive-foreground: hsl(210 40% 98%);
-  --border: hsl(220 15% 16%);
-  --input: hsl(220 15% 16%);
-  --ring: hsl(197 100% 50%);
-  --sidebar-background: hsl(220 20% 4%);
-  --sidebar-foreground: hsl(210 20% 85%);
-  --sidebar-primary: hsl(197 100% 50%);
-  --sidebar-primary-foreground: hsl(0 0% 100%);
-  --sidebar-accent: hsl(220 15% 12%);
-  --sidebar-accent-foreground: hsl(210 20% 92%);
-  --sidebar-border: hsl(220 15% 14%);
-  --sidebar-ring: hsl(197 100% 50%);
-  --patriot-red: hsl(197 100% 50%);
-  --patriot-blue: hsl(224 76% 52%);
-  --patriot-white: hsl(0 0% 96%);
-  --patriot-navy: hsl(220 40% 12%);
-  --patriot-gold: hsl(210 80% 70%);
-  --glow-red: hsl(197 100% 60%);
-  --glow-blue: hsl(220 100% 60%);
+html[data-theme=light] .sip-root {
+  --background: #f6f6f2;
+  --foreground: #111113;
+  --card: #ffffff;
+  --card-foreground: #111113;
+  --popover: #ffffff;
+  --popover-foreground: #111113;
+  --primary: #8ea200;
+  --primary-foreground: #0b0b0c;
+  --secondary: #17171a;
+  --secondary-foreground: #f2f2f3;
+  --brand-blue: #8ea200;
+  --brand-blue-foreground: #0b0b0c;
+  --brand-blue-hover: #7a8c00;
+  --plato-blue: #8ea200;
+  --muted: #f2f2f3;
+  --muted-foreground: #5f5f68;
+  --accent: #e6ff6a;
+  --accent-foreground: #0b0b0c;
+  --destructive: #f85149;
+  --destructive-foreground: #ffffff;
+  --border: #e3e3e6;
+  --input: #e3e3e6;
+  --ring: #8ea200;
+  --sidebar-background: #ffffff;
+  --sidebar-foreground: #17171a;
+  --sidebar-primary: #8ea200;
+  --sidebar-primary-foreground: #0b0b0c;
+  --sidebar-accent: #f2f2f3;
+  --sidebar-accent-foreground: #111113;
+  --sidebar-border: #e3e3e6;
+  --sidebar-ring: #8ea200;
+  --patriot-red: #8ea200;
+  --patriot-blue: #17171a;
+  --patriot-white: #111113;
+  --patriot-navy: #f2f2f3;
+  --patriot-gold: #8ea200;
+  --glow-red: #e6ff6a;
+  --glow-blue: #e6ff6a;
 }
 @layer utilities {
   .sip-token-icon {
     filter: brightness(0);
   }
 
-  :is(.dark,[data-theme=dark]) .sip-root .sip-token-icon {
+  :is(html:not([data-theme=light])) .sip-root .sip-token-icon {
     filter: brightness(0) invert(1);
   }
 
@@ -94,9 +95,9 @@
     @apply bg-clip-text text-transparent;
     background-image: linear-gradient(
       135deg,
-      hsl(var(--patriot-red)),
-      hsl(var(--patriot-white)),
-      hsl(var(--patriot-blue))
+      var(--patriot-red),
+      var(--patriot-white),
+      var(--patriot-blue)
     );
   }
 
@@ -104,7 +105,7 @@
     @apply bg-clip-text text-transparent;
     background-image: linear-gradient(
       135deg,
-      hsl(var(--patriot-gold)),
+      var(--patriot-gold),
       hsl(210 60% 80%)
     );
   }
@@ -112,27 +113,27 @@
   .bg-gradient-dark {
     background: linear-gradient(
       180deg,
-      hsl(var(--background)),
-      hsl(var(--card))
+      var(--background),
+      var(--card)
     );
   }
 
   .bg-gradient-card {
     background: linear-gradient(
       135deg,
-      hsl(var(--card)),
-      hsl(var(--background))
+      var(--card),
+      var(--background)
     );
   }
 
   .border-glow-red {
-    border-color: hsl(var(--patriot-red) / 0.3);
-    box-shadow: 0 0 20px hsl(var(--glow-red) / 0.1);
+    border-color: color-mix(in srgb, var(--patriot-red) 30%, transparent);
+    box-shadow: 0 0 20px color-mix(in srgb, var(--glow-red) 10%, transparent);
   }
 
   .border-glow-blue {
-    border-color: hsl(var(--patriot-blue) / 0.3);
-    box-shadow: 0 0 20px hsl(var(--glow-blue) / 0.1);
+    border-color: color-mix(in srgb, var(--patriot-blue) 30%, transparent);
+    box-shadow: 0 0 20px color-mix(in srgb, var(--glow-blue) 10%, transparent);
   }
 
   /* Whitepaper-specific theme — pure monochrome (black / white / subtle grey).
@@ -299,21 +300,21 @@
 
   .gitbook-prose code {
     @apply px-1.5 py-0.5 rounded text-sm;
-    background: hsl(var(--muted));
+    background: var(--muted);
     color: hsl(0 0% 100%);
   }
 
   .gitbook-prose pre {
     @apply p-4 rounded-lg my-4 overflow-x-auto text-sm;
-    background: hsl(var(--muted));
-    border: 1px solid hsl(var(--border));
+    background: var(--muted);
+    border: 1px solid var(--border);
   }
 
   /* Neutralize legacy "patriot" accent classes inside the whitepaper —
      map all colored utilities to a black / white / subtle-grey palette.
      Highlight colors will be re-introduced selectively later. */
   .gitbook-prose [class*="text-patriot-"] {
-    color: hsl(var(--foreground)) !important;
+    color: var(--foreground) !important;
   }
 
   .gitbook-prose .border-patriot-red\/20,
@@ -326,7 +327,7 @@
   .gitbook-prose .border-patriot-blue\/50,
   .gitbook-prose .border-patriot-gold\/30,
   .gitbook-prose .border-patriot-gold\/50 {
-    border-color: hsl(var(--border)) !important;
+    border-color: var(--border) !important;
   }
 
   .gitbook-prose .bg-patriot-red\/5,
@@ -339,24 +340,24 @@
 
   /* Inline borderColor styles using `hsl(var(--patriot-*) / 0.3)` */
   .gitbook-prose [style*="--patriot-"] {
-    border-color: hsl(var(--border)) !important;
+    border-color: var(--border) !important;
   }
 
   .flowchart-node {
     @apply px-4 py-2 rounded-lg border text-sm font-medium text-center;
-    background: hsl(var(--card));
-    border-color: hsl(var(--border));
-    color: hsl(var(--foreground));
+    background: var(--card);
+    border-color: var(--border);
+    color: var(--foreground);
   }
 
   .flowchart-arrow {
     @apply w-px h-6 mx-auto;
-    background: hsl(var(--border));
+    background: var(--border);
   }
 
   .flowchart-arrow-horizontal {
     @apply h-px w-8;
-    background: hsl(var(--border));
+    background: var(--border);
   }
 }
 
@@ -366,34 +367,34 @@
    feels consistent with the navigation. Light theme keeps the
    browser default to maximize contrast on white.
    =================================================================== */
-:is(.dark,[data-theme=dark]) .sip-root {
+:is(html:not([data-theme=light])) .sip-root {
   /* Firefox */
-  scrollbar-color: hsl(var(--sidebar-accent)) transparent;
+  scrollbar-color: var(--sidebar-accent) transparent;
   scrollbar-width: thin;
 }
 
-:is(.dark,[data-theme=dark]) .sip-root ::-webkit-scrollbar {
+:is(html:not([data-theme=light])) .sip-root ::-webkit-scrollbar {
   width: 10px;
   height: 10px;
 }
 
-:is(.dark,[data-theme=dark]) .sip-root ::-webkit-scrollbar-track {
+:is(html:not([data-theme=light])) .sip-root ::-webkit-scrollbar-track {
   background: transparent;
 }
 
-:is(.dark,[data-theme=dark]) .sip-root ::-webkit-scrollbar-thumb {
-  background-color: hsl(var(--sidebar-accent));
+:is(html:not([data-theme=light])) .sip-root ::-webkit-scrollbar-thumb {
+  background-color: var(--sidebar-accent);
   border-radius: 8px;
   /* Inset border creates a small gap between thumb and track edges. */
   border: 2px solid transparent;
   background-clip: padding-box;
 }
 
-:is(.dark,[data-theme=dark]) .sip-root ::-webkit-scrollbar-thumb:hover {
-  background-color: hsl(var(--sidebar-accent-foreground) / 0.35);
+:is(html:not([data-theme=light])) .sip-root ::-webkit-scrollbar-thumb:hover {
+  background-color: color-mix(in srgb, var(--sidebar-accent-foreground) 35%, transparent);
 }
 
-:is(.dark,[data-theme=dark]) .sip-root ::-webkit-scrollbar-corner {
+:is(html:not([data-theme=light])) .sip-root ::-webkit-scrollbar-corner {
   background: transparent;
 }
 
@@ -421,10 +422,10 @@ input:-webkit-autofill:focus,
 input:-webkit-autofill:active,
 select:-webkit-autofill,
 textarea:-webkit-autofill {
-  -webkit-text-fill-color: hsl(var(--foreground)) !important;
-  -webkit-box-shadow: 0 0 0 1000px hsl(var(--background)) inset !important;
-  box-shadow: 0 0 0 1000px hsl(var(--background)) inset !important;
-  caret-color: hsl(var(--foreground)) !important;
+  -webkit-text-fill-color: var(--foreground) !important;
+  -webkit-box-shadow: 0 0 0 1000px var(--background) inset !important;
+  box-shadow: 0 0 0 1000px var(--background) inset !important;
+  caret-color: var(--foreground) !important;
   transition: background-color 9999s ease-in-out 0s;
 }
 

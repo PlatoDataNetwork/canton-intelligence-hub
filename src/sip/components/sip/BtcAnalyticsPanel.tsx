@@ -108,7 +108,7 @@ export default function BtcAnalyticsPanel({
       : DEFAULT_BETAS[ticker] ?? 1,
   );
   const [alphaBp, setAlphaBp] = useState<number>(0); // additive model drift (bps)
-  const color = TICKER_COLORS[ticker] ?? "hsl(var(--primary))";
+  const color = TICKER_COLORS[ticker] ?? "var(--primary)";
 
   // Project ticker price for a given BTC price using r_eq = β·r_btc + α.
   const project = (btc: number) => {
@@ -259,19 +259,19 @@ function Curves({
                 <stop offset="100%" stopColor={color} stopOpacity={0} />
               </linearGradient>
             </defs>
-            <CartesianGrid stroke="hsl(var(--border))" strokeDasharray="3 3" vertical={false} opacity={0.4} />
+            <CartesianGrid stroke="var(--border)" strokeDasharray="3 3" vertical={false} opacity={0.4} />
             <XAxis
               dataKey="btc"
               type="number"
               domain={[30_000, 300_000]}
               ticks={[30_000, 75_000, 100_000, 150_000, 200_000, 250_000, 300_000]}
               tickFormatter={(v: number) => `$${(v / 1000).toFixed(0)}K`}
-              tick={{ fontSize: 10, fill: "hsl(var(--muted-foreground))" }}
+              tick={{ fontSize: 10, fill: "var(--muted-foreground)" }}
               axisLine={false}
               tickLine={false}
             />
             <YAxis
-              tick={{ fontSize: 10, fill: "hsl(var(--muted-foreground))" }}
+              tick={{ fontSize: 10, fill: "var(--muted-foreground)" }}
               tickFormatter={(v: number) =>
                 ticker === "BTC" ? `$${(v / 1000).toFixed(0)}K` : `$${v.toFixed(0)}`
               }
@@ -281,11 +281,11 @@ function Curves({
             />
             <Tooltip
               contentStyle={{
-                backgroundColor: "hsl(var(--popover))",
-                border: "1px solid hsl(var(--border))",
+                backgroundColor: "var(--popover)",
+                border: "1px solid var(--border)",
                 borderRadius: "0.5rem",
                 fontSize: 12,
-                color: "hsl(var(--foreground))",
+                color: "var(--foreground)",
               }}
               labelFormatter={(v: number) => `BTC ${fmtUsd(v, 0)}`}
               formatter={(v: number, _n, p: any) => [
@@ -293,7 +293,7 @@ function Curves({
                 ticker,
               ]}
             />
-            <ReferenceLine y={baseTicker} stroke="hsl(var(--muted-foreground))" strokeDasharray="2 4" label={{ value: "Base", position: "right", fill: "hsl(var(--muted-foreground))", fontSize: 10 }} />
+            <ReferenceLine y={baseTicker} stroke="var(--muted-foreground)" strokeDasharray="2 4" label={{ value: "Base", position: "right", fill: "var(--muted-foreground)", fontSize: 10 }} />
             <ReferenceLine x={btcNow} stroke={color} strokeDasharray="4 4" />
             <Area
               type="monotone"
@@ -309,7 +309,7 @@ function Curves({
               y={Number(projectedNow.toFixed(2))}
               r={5}
               fill={color}
-              stroke="hsl(var(--background))"
+              stroke="var(--background)"
               strokeWidth={2}
             />
             {tickerNow > 0 && Math.abs(tickerNow - projectedNow) / projectedNow > 0.005 && (
@@ -317,7 +317,7 @@ function Curves({
                 x={btcNow}
                 y={Number(tickerNow.toFixed(2))}
                 r={5}
-                fill="hsl(var(--background))"
+                fill="var(--background)"
                 stroke={color}
                 strokeWidth={2}
               />
@@ -369,15 +369,15 @@ function Shock({
       <div className="h-[300px] w-full overflow-hidden rounded-xl border border-border bg-gradient-to-br from-card via-card to-primary/5 p-3">
         <ResponsiveContainer width="100%" height="100%">
           <BarChart data={data} margin={{ top: 10, right: 16, left: 0, bottom: 0 }}>
-            <CartesianGrid stroke="hsl(var(--border))" strokeDasharray="3 3" vertical={false} opacity={0.4} />
+            <CartesianGrid stroke="var(--border)" strokeDasharray="3 3" vertical={false} opacity={0.4} />
             <XAxis
               dataKey="label"
-              tick={{ fontSize: 10, fill: "hsl(var(--muted-foreground))" }}
+              tick={{ fontSize: 10, fill: "var(--muted-foreground)" }}
               axisLine={false}
               tickLine={false}
             />
             <YAxis
-              tick={{ fontSize: 10, fill: "hsl(var(--muted-foreground))" }}
+              tick={{ fontSize: 10, fill: "var(--muted-foreground)" }}
               tickFormatter={(v: number) => `${v >= 0 ? "+" : ""}${v.toFixed(0)}%`}
               axisLine={false}
               tickLine={false}
@@ -385,8 +385,8 @@ function Shock({
             />
             <Tooltip
               contentStyle={{
-                backgroundColor: "hsl(var(--popover))",
-                border: "1px solid hsl(var(--border))",
+                backgroundColor: "var(--popover)",
+                border: "1px solid var(--border)",
                 borderRadius: "0.5rem",
                 fontSize: 12,
               }}
@@ -395,7 +395,7 @@ function Shock({
                 "Impact",
               ]}
             />
-            <ReferenceLine y={0} stroke="hsl(var(--border))" />
+            <ReferenceLine y={0} stroke="var(--border)" />
             <Bar dataKey="pct" radius={[6, 6, 0, 0]}>
               {data.map((row) => (
                 <Cell key={row.label} fill={row.pct >= 0 ? "#10b981" : "#ef4444"} />
@@ -528,13 +528,13 @@ function Regression({
       <div className="h-[340px] w-full overflow-hidden rounded-xl border border-border bg-gradient-to-br from-card via-card to-primary/5 p-3">
         <ResponsiveContainer width="100%" height="100%">
           <ScatterChart margin={{ top: 12, right: 16, left: 0, bottom: 8 }}>
-            <CartesianGrid stroke="hsl(var(--border))" strokeDasharray="3 3" opacity={0.4} />
+            <CartesianGrid stroke="var(--border)" strokeDasharray="3 3" opacity={0.4} />
             <XAxis
               type="number"
               dataKey="x"
               name="BTC return"
               unit="%"
-              tick={{ fontSize: 10, fill: "hsl(var(--muted-foreground))" }}
+              tick={{ fontSize: 10, fill: "var(--muted-foreground)" }}
               axisLine={false}
               tickLine={false}
               domain={["dataMin", "dataMax"]}
@@ -545,19 +545,19 @@ function Regression({
               dataKey="y"
               name={`${ticker} return`}
               unit="%"
-              tick={{ fontSize: 10, fill: "hsl(var(--muted-foreground))" }}
+              tick={{ fontSize: 10, fill: "var(--muted-foreground)" }}
               axisLine={false}
               tickLine={false}
               width={56}
             />
             <ZAxis range={[60, 60]} />
-            <ReferenceLine y={0} stroke="hsl(var(--border))" />
-            <ReferenceLine x={0} stroke="hsl(var(--border))" />
+            <ReferenceLine y={0} stroke="var(--border)" />
+            <ReferenceLine x={0} stroke="var(--border)" />
             <Tooltip
               cursor={{ strokeDasharray: "3 3" }}
               contentStyle={{
-                backgroundColor: "hsl(var(--popover))",
-                border: "1px solid hsl(var(--border))",
+                backgroundColor: "var(--popover)",
+                border: "1px solid var(--border)",
                 borderRadius: "0.5rem",
                 fontSize: 12,
               }}
@@ -570,7 +570,7 @@ function Regression({
             />
             <Scatter
               data={points.filter((p) => p.tag)}
-              fill="hsl(var(--background))"
+              fill="var(--background)"
               stroke={color}
               strokeWidth={2}
               shape="circle"
@@ -642,13 +642,13 @@ function Sensitivity({
       <div className="h-[260px] w-full overflow-hidden rounded-xl border border-border bg-gradient-to-br from-card via-card to-primary/5 p-3">
         <ResponsiveContainer width="100%" height="100%">
           <BarChart data={rows} margin={{ top: 10, right: 16, left: 0, bottom: 0 }}>
-            <CartesianGrid stroke="hsl(var(--border))" strokeDasharray="3 3" vertical={false} opacity={0.4} />
-            <XAxis dataKey="label" tick={{ fontSize: 10, fill: "hsl(var(--muted-foreground))" }} axisLine={false} tickLine={false} />
-            <YAxis tick={{ fontSize: 10, fill: "hsl(var(--muted-foreground))" }} tickFormatter={(v: number) => `${v >= 0 ? "+" : ""}${v.toFixed(0)}%`} axisLine={false} tickLine={false} width={50} />
+            <CartesianGrid stroke="var(--border)" strokeDasharray="3 3" vertical={false} opacity={0.4} />
+            <XAxis dataKey="label" tick={{ fontSize: 10, fill: "var(--muted-foreground)" }} axisLine={false} tickLine={false} />
+            <YAxis tick={{ fontSize: 10, fill: "var(--muted-foreground)" }} tickFormatter={(v: number) => `${v >= 0 ? "+" : ""}${v.toFixed(0)}%`} axisLine={false} tickLine={false} width={50} />
             <Tooltip
               contentStyle={{
-                backgroundColor: "hsl(var(--popover))",
-                border: "1px solid hsl(var(--border))",
+                backgroundColor: "var(--popover)",
+                border: "1px solid var(--border)",
                 borderRadius: "0.5rem",
                 fontSize: 12,
               }}
@@ -657,7 +657,7 @@ function Sensitivity({
                 "Impact",
               ]}
             />
-            <ReferenceLine y={0} stroke="hsl(var(--border))" />
+            <ReferenceLine y={0} stroke="var(--border)" />
             <Bar dataKey="deltaPct" radius={[6, 6, 0, 0]}>
               {rows.map((r) => (
                 <Cell key={r.label} fill={r.deltaPct >= 0 ? "#10b981" : "#ef4444"} />

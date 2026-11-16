@@ -448,28 +448,28 @@ export default function SaylorIndexProtocolCalculator({
                 data={contributionData}
                 margin={{ top: 10, right: 16, left: 0, bottom: 0 }}
               >
-                <CartesianGrid stroke="hsl(var(--border))" strokeDasharray="3 3" vertical={false} opacity={0.4} />
+                <CartesianGrid stroke="var(--border)" strokeDasharray="3 3" vertical={false} opacity={0.4} />
                 <XAxis
                   dataKey="leg"
-                  tick={{ fontSize: 11, fill: "hsl(var(--muted-foreground))" }}
+                  tick={{ fontSize: 11, fill: "var(--muted-foreground)" }}
                   axisLine={false}
                   tickLine={false}
                 />
                 <YAxis
-                  tick={{ fontSize: 10, fill: "hsl(var(--muted-foreground))" }}
+                  tick={{ fontSize: 10, fill: "var(--muted-foreground)" }}
                   axisLine={false}
                   tickLine={false}
                   width={50}
                   tickFormatter={(v: number) => `${v >= 0 ? "+" : ""}${v.toFixed(0)}`}
                 />
                 <Tooltip
-                  cursor={{ fill: "hsl(var(--muted) / 0.4)" }}
+                  cursor={{ fill: "color-mix(in srgb, var(--muted) 40%, transparent)" }}
                   contentStyle={{
-                    backgroundColor: "hsl(var(--popover))",
-                    border: "1px solid hsl(var(--border))",
+                    backgroundColor: "var(--popover)",
+                    border: "1px solid var(--border)",
                     borderRadius: "0.5rem",
                     fontSize: 12,
-                    color: "hsl(var(--foreground))",
+                    color: "var(--foreground)",
                   }}
                   formatter={(v: number, _name, p: any) => {
                     const row = p?.payload as { returnPct: number; price: number };
@@ -482,7 +482,7 @@ export default function SaylorIndexProtocolCalculator({
                     ];
                   }}
                 />
-                <ReferenceLine y={0} stroke="hsl(var(--border))" />
+                <ReferenceLine y={0} stroke="var(--border)" />
                 <Bar dataKey="contribution" radius={[6, 6, 0, 0]}>
                   {contributionData.map((row) => (
                     <Cell key={row.leg} fill={LEG_COLORS[row.leg as LegKey]} />
@@ -525,21 +525,21 @@ export default function SaylorIndexProtocolCalculator({
                     <stop offset="100%" stopColor={LEG_COLORS.BTC} stopOpacity={0} />
                   </linearGradient>
                 </defs>
-                <CartesianGrid stroke="hsl(var(--border))" strokeDasharray="3 3" vertical={false} opacity={0.4} />
+                <CartesianGrid stroke="var(--border)" strokeDasharray="3 3" vertical={false} opacity={0.4} />
                 <XAxis
                   dataKey="btcValue"
                   type="number"
                   domain={[50_000, 250_000]}
                   ticks={[50_000, 75_000, 100_000, 125_000, 150_000, 175_000, 200_000, 225_000, 250_000]}
                   tickFormatter={(v: number) => `$${(v / 1000).toFixed(0)}K`}
-                  tick={{ fontSize: 10, fill: "hsl(var(--muted-foreground))" }}
+                  tick={{ fontSize: 10, fill: "var(--muted-foreground)" }}
                   axisLine={false}
                   tickLine={false}
                   minTickGap={8}
                 />
                 <YAxis
                   domain={["auto", "auto"]}
-                  tick={{ fontSize: 10, fill: "hsl(var(--muted-foreground))" }}
+                  tick={{ fontSize: 10, fill: "var(--muted-foreground)" }}
                   tickFormatter={(v: number) => v.toLocaleString("en-US", { maximumFractionDigits: 0 })}
                   axisLine={false}
                   tickLine={false}
@@ -547,11 +547,11 @@ export default function SaylorIndexProtocolCalculator({
                 />
                 <Tooltip
                   contentStyle={{
-                    backgroundColor: "hsl(var(--popover))",
-                    border: "1px solid hsl(var(--border))",
+                    backgroundColor: "var(--popover)",
+                    border: "1px solid var(--border)",
                     borderRadius: "0.5rem",
                     fontSize: 12,
-                    color: "hsl(var(--foreground))",
+                    color: "var(--foreground)",
                   }}
                   labelFormatter={(v: number) => `BTC ${formatCurrency(v)}`}
                   formatter={(v: number, name) => {
@@ -561,7 +561,7 @@ export default function SaylorIndexProtocolCalculator({
                     return [v, name];
                   }}
                 />
-                <ReferenceLine y={SIP_INDEX_BASE} stroke="hsl(var(--muted-foreground))" strokeDasharray="2 4" />
+                <ReferenceLine y={SIP_INDEX_BASE} stroke="var(--muted-foreground)" strokeDasharray="2 4" />
                 <ReferenceLine
                   x={prices.BTC}
                   stroke={LEG_COLORS.BTC}
@@ -584,7 +584,7 @@ export default function SaylorIndexProtocolCalculator({
                   activeDot={{ r: 4, fill: LEG_COLORS.BTC }}
                 />
                 <Legend
-                  wrapperStyle={{ fontSize: 11, color: "hsl(var(--muted-foreground))" }}
+                  wrapperStyle={{ fontSize: 11, color: "var(--muted-foreground)" }}
                 />
               </ComposedChart>
             </ResponsiveContainer>

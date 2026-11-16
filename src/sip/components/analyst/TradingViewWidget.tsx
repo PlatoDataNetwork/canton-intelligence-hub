@@ -89,10 +89,10 @@ const TradingViewWidget = ({ symbol, watchlist = [], height = 460, fullSize = fa
   // into the theme background with a soft gradient mask.
   const TV_CHROME = theme === "light" ? "#ffffff" : "#1e222d";
   const edgeMask = `
-    linear-gradient(to bottom, hsl(var(--background)) 0, transparent 14px),
-    linear-gradient(to top,    hsl(var(--background)) 0, transparent 14px),
-    linear-gradient(to right,  hsl(var(--background)) 0, transparent 14px),
-    linear-gradient(to left,   hsl(var(--background)) 0, transparent 14px)
+    linear-gradient(to bottom, var(--background) 0, transparent 14px),
+    linear-gradient(to top,    var(--background) 0, transparent 14px),
+    linear-gradient(to right,  var(--background) 0, transparent 14px),
+    linear-gradient(to left,   var(--background) 0, transparent 14px)
   `;
 
   if (fullSize) {

@@ -62,7 +62,7 @@ const SipEquityResearch = () => {
             className={cn(
               "flex-1 rounded-full px-4 py-2 text-sm font-semibold tracking-wide transition-all",
               isActive
-                ? "bg-primary text-primary-foreground shadow-[0_0_24px_-6px_hsl(var(--primary))]"
+                ? "bg-primary text-primary-foreground shadow-[0_0_24px_-6px_var(--primary)]"
                 : "text-muted-foreground hover:text-foreground",
             )}
           >

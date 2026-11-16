@@ -741,7 +741,7 @@ const SipEquity = ({ tickerOverride, embedded = false, headerExtra, tabsBarExtra
                   <Link
                     key={a.path}
                     to={a.path}
-                    className={`group relative flex min-h-[140px] flex-col justify-between rounded-2xl border border-border bg-gradient-to-br ${a.tone} p-4 transition-all hover:border-primary/40 hover:shadow-[0_0_0_1px_hsl(var(--primary)/0.2)]`}
+                    className={`group relative flex min-h-[140px] flex-col justify-between rounded-2xl border border-border bg-gradient-to-br ${a.tone} p-4 transition-all hover:border-primary/40 hover:shadow-[0_0_0_1px_color-mix(in srgb, var(--primary) 20%, transparent)]`}
                   >
                     <div>
                       <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-background/80 text-foreground backdrop-blur">

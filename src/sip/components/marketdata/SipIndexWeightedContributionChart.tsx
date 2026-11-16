@@ -294,7 +294,7 @@ const SipIndexWeightedContributionChart = () => {
                 <span
                   className="inline-block h-2 w-2 rounded-full"
                   style={{
-                    background: on ? color : "hsl(var(--muted-foreground) / 0.4)",
+                    background: on ? color : "color-mix(in srgb, var(--muted-foreground) 40%, transparent)",
                   }}
                 />
                 {ticker}
@@ -341,7 +341,7 @@ const SipIndexWeightedContributionChart = () => {
               margin={{ top: 8, right: 12, left: 0, bottom: 24 }}
             >
               <CartesianGrid
-                stroke="hsl(var(--border))"
+                stroke="var(--border)"
                 strokeDasharray="3 3"
                 vertical={false}
                 opacity={0.4}
@@ -350,7 +350,7 @@ const SipIndexWeightedContributionChart = () => {
                 dataKey="t"
                 type="number"
                 domain={["dataMin", "dataMax"]}
-                tick={{ fontSize: 10, fill: "hsl(var(--muted-foreground))" }}
+                tick={{ fontSize: 10, fill: "var(--muted-foreground)" }}
                 tickFormatter={(v: number) =>
                   new Date(v).toLocaleDateString("en-US", {
                     month: "short",
@@ -362,7 +362,7 @@ const SipIndexWeightedContributionChart = () => {
                 minTickGap={32}
               />
               <YAxis
-                tick={{ fontSize: 10, fill: "hsl(var(--muted-foreground))" }}
+                tick={{ fontSize: 10, fill: "var(--muted-foreground)" }}
                 tickFormatter={(v: number) =>
                   `${v >= 0 ? "+" : "−"}$${Math.abs(v).toFixed(0)}`
                 }
@@ -372,11 +372,11 @@ const SipIndexWeightedContributionChart = () => {
               />
               <ReferenceLine
                 y={0}
-                stroke="hsl(var(--border))"
+                stroke="var(--border)"
                 strokeDasharray="2 2"
               />
               <Tooltip
-                cursor={{ stroke: "hsl(var(--border))", strokeWidth: 1 }}
+                cursor={{ stroke: "var(--border)", strokeWidth: 1 }}
                 wrapperStyle={{ outline: "none" }}
                 content={({ active, payload }) => {
                   if (!active || !payload || !payload.length) return null;

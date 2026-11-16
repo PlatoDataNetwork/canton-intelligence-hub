@@ -118,12 +118,12 @@ const SipIndexMiniChart = ({ liveValue }: { liveValue?: number }) => {
               <linearGradient id="sipMiniFill" x1="0" y1="0" x2="0" y2="1">
                 <stop
                   offset="0%"
-                  stopColor={up ? "hsl(var(--primary))" : "hsl(var(--destructive))"}
+                  stopColor={up ? "var(--primary)" : "var(--destructive)"}
                   stopOpacity={0.45}
                 />
                 <stop
                   offset="100%"
-                  stopColor={up ? "hsl(var(--primary))" : "hsl(var(--destructive))"}
+                  stopColor={up ? "var(--primary)" : "var(--destructive)"}
                   stopOpacity={0}
                 />
               </linearGradient>
@@ -131,11 +131,11 @@ const SipIndexMiniChart = ({ liveValue }: { liveValue?: number }) => {
             <YAxis hide domain={["dataMin", "dataMax"]} />
             <Tooltip
               contentStyle={{
-                background: "hsl(var(--popover))",
-                border: "1px solid hsl(var(--border))",
+                background: "var(--popover)",
+                border: "1px solid var(--border)",
                 borderRadius: 8,
                 fontSize: 11,
-                color: "hsl(var(--popover-foreground))",
+                color: "var(--popover-foreground)",
               }}
               labelFormatter={(_l, p) => (p?.[0]?.payload?.date ?? "")}
               formatter={(v: number) => [
@@ -149,7 +149,7 @@ const SipIndexMiniChart = ({ liveValue }: { liveValue?: number }) => {
             <Area
               type="monotone"
               dataKey="value"
-              stroke={up ? "hsl(var(--primary))" : "hsl(var(--destructive))"}
+              stroke={up ? "var(--primary)" : "var(--destructive)"}
               strokeWidth={2}
               fill="url(#sipMiniFill)"
               isAnimationActive={false}

@@ -344,7 +344,7 @@ const SipIndexInceptionChart = () => {
               >
                 <span
                   className="inline-block h-2 w-2 rounded-full"
-                  style={{ background: sipOn ? "#f97316" : "hsl(var(--muted-foreground) / 0.4)" }}
+                  style={{ background: sipOn ? "#f97316" : "color-mix(in srgb, var(--muted-foreground) 40%, transparent)" }}
                 />
                 SIP
               </button>
@@ -367,7 +367,7 @@ const SipIndexInceptionChart = () => {
                   >
                     <span
                       className="inline-block h-2 w-2 rounded-full"
-                      style={{ background: on ? color : "hsl(var(--muted-foreground) / 0.4)" }}
+                      style={{ background: on ? color : "color-mix(in srgb, var(--muted-foreground) 40%, transparent)" }}
                     />
                     {t}
                     {px != null && (
@@ -414,12 +414,12 @@ const SipIndexInceptionChart = () => {
                   <stop offset="100%" stopColor="#f97316" stopOpacity={0} />
                 </linearGradient>
               </defs>
-              <CartesianGrid stroke="hsl(var(--border))" strokeDasharray="3 3" vertical={false} opacity={0.4} />
+              <CartesianGrid stroke="var(--border)" strokeDasharray="3 3" vertical={false} opacity={0.4} />
               <XAxis
                 dataKey="t"
                 type="number"
                 domain={["dataMin", "dataMax"]}
-                tick={{ fontSize: 10, fill: "hsl(var(--muted-foreground))" }}
+                tick={{ fontSize: 10, fill: "var(--muted-foreground)" }}
                 tickFormatter={(v: number) =>
                   new Date(v).toLocaleDateString("en-US", { month: "short", day: "numeric" })
                 }
@@ -430,7 +430,7 @@ const SipIndexInceptionChart = () => {
               <YAxis
                 yAxisId="sip"
                 domain={["auto", "auto"]}
-                tick={{ fontSize: 10, fill: "hsl(var(--muted-foreground))" }}
+                tick={{ fontSize: 10, fill: "var(--muted-foreground)" }}
                 tickFormatter={(v: number) =>
                   v.toLocaleString("en-US", { maximumFractionDigits: 0 })
                 }
@@ -443,7 +443,7 @@ const SipIndexInceptionChart = () => {
                   yAxisId="cmp"
                   orientation="right"
                   domain={["auto", "auto"]}
-                  tick={{ fontSize: 10, fill: "hsl(var(--muted-foreground))" }}
+                  tick={{ fontSize: 10, fill: "var(--muted-foreground)" }}
                   tickFormatter={(v: number) => `${v.toFixed(0)}`}
                   axisLine={false}
                   tickLine={false}
@@ -453,12 +453,12 @@ const SipIndexInceptionChart = () => {
                     angle: -90,
                     position: "insideRight",
                     fontSize: 10,
-                    fill: "hsl(var(--muted-foreground))",
+                    fill: "var(--muted-foreground)",
                   }}
                 />
               )}
               <Tooltip
-                cursor={{ stroke: "hsl(var(--border))", strokeWidth: 1 }}
+                cursor={{ stroke: "var(--border)", strokeWidth: 1 }}
                 wrapperStyle={{ outline: "none" }}
                 content={({ active: tipActive, payload }) => {
                   if (!tipActive || !payload || !payload.length) return null;
@@ -733,7 +733,7 @@ const Stat = ({
     style={
       accent
         ? {
-            background: `linear-gradient(135deg, ${accent}10 0%, hsl(var(--background) / 0.4) 60%)`,
+            background: `linear-gradient(135deg, ${accent}10 0%, color-mix(in srgb, var(--background) 40%, transparent) 60%)`,
             borderColor: `${accent}40`,
           }
         : undefined

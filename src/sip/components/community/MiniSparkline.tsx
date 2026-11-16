@@ -18,13 +18,13 @@ interface MiniSparklineProps {
 const TONE_STROKE: Record<NonNullable<MiniSparklineProps["tone"]>, string> = {
   up: "hsl(142 70% 45%)",
   down: "hsl(0 70% 55%)",
-  neutral: "hsl(var(--muted-foreground))",
+  neutral: "var(--muted-foreground)",
 };
 
 const TONE_FILL: Record<NonNullable<MiniSparklineProps["tone"]>, string> = {
   up: "hsl(142 70% 45% / 0.15)",
   down: "hsl(0 70% 55% / 0.15)",
-  neutral: "hsl(var(--muted-foreground) / 0.15)",
+  neutral: "color-mix(in srgb, var(--muted-foreground) 15%, transparent)",
 };
 
 const MiniSparkline = ({

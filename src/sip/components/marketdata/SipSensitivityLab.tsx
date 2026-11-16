@@ -308,29 +308,29 @@ export default function SipSensitivityLab() {
             <CardContent className="h-[380px] pt-0">
               <ResponsiveContainer width="100%" height="100%">
                 <ComposedChart data={curveData} margin={{ top: 8, right: 16, bottom: 8, left: 0 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" opacity={0.4} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" opacity={0.4} />
                   <XAxis
                     dataKey="btc"
                     tickFormatter={(v) => `$${(v / 1000).toFixed(0)}k`}
-                    stroke="hsl(var(--muted-foreground))"
+                    stroke="var(--muted-foreground)"
                     fontSize={11}
                   />
                   <YAxis
                     yAxisId="px"
-                    stroke="hsl(var(--muted-foreground))"
+                    stroke="var(--muted-foreground)"
                     fontSize={11}
                     tickFormatter={(v) => `$${v}`}
                   />
                   <YAxis
                     yAxisId="idx"
                     orientation="right"
-                    stroke="hsl(var(--primary))"
+                    stroke="var(--primary)"
                     fontSize={11}
                   />
                   <Tooltip
                     contentStyle={{
-                      background: "hsl(var(--background))",
-                      border: "1px solid hsl(var(--border))",
+                      background: "var(--background)",
+                      border: "1px solid var(--border)",
                       borderRadius: 8,
                       fontSize: 12,
                     }}
@@ -342,23 +342,23 @@ export default function SipSensitivityLab() {
                   <ReferenceLine
                     yAxisId="idx"
                     y={1000}
-                    stroke="hsl(var(--muted-foreground))"
+                    stroke="var(--muted-foreground)"
                     strokeDasharray="4 4"
                   />
                   <ReferenceLine
                     yAxisId="px"
                     x={btcPrice}
-                    stroke="hsl(var(--primary))"
+                    stroke="var(--primary)"
                     strokeDasharray="2 4"
-                    label={{ value: "Slider", position: "top", fontSize: 10, fill: "hsl(var(--primary))" }}
+                    label={{ value: "Slider", position: "top", fontSize: 10, fill: "var(--primary)" }}
                   />
                   <Area
                     yAxisId="idx"
                     type="monotone"
                     dataKey="sipIndex"
                     name="SIP Index"
-                    stroke="hsl(var(--primary))"
-                    fill="hsl(var(--primary) / 0.15)"
+                    stroke="var(--primary)"
+                    fill="color-mix(in srgb, var(--primary) 15%, transparent)"
                     strokeWidth={2}
                   />
                   <Line yAxisId="px" type="monotone" dataKey="mstr" name="MSTR" stroke="hsl(38 92% 50%)" strokeWidth={1.3} dot={false} />
