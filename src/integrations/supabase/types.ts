@@ -245,6 +245,7 @@ export type Database = {
         }
         Returns: undefined
       }
+      ready_article_urls: { Args: never; Returns: string[] }
     }
     Enums: {
       [_ in never]: never
