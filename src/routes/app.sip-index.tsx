@@ -1,9 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
-import Page from "@/sip/pages/SipIndex";
+import Page from "@/sip/pages/CantonSipIndex";
 import { SipFrame } from "@/sip/SipFrame";
 
-const title = "SIP Index — Constituents, performance & analytics";
-const description = "Live SIP Index levels, constituent weights, contribution charts and sensitivity analysis.";
+const title = "CIP Index — Canton Coin & Canton token constituents";
+const description = "Live Canton Index Protocol level anchored 50% in Canton Coin, with every screened Canton token constituent, weights and sentiment.";
 export const Route = createFileRoute("/app/sip-index")({
   head: () => ({ meta: [{ title }, { name: "description", content: description }, { property: "og:title", content: title }, { property: "og:description", content: description }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }] }),
   ssr: false,

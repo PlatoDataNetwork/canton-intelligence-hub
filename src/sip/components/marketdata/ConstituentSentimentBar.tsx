@@ -29,16 +29,19 @@ interface Props {
   /** Optional explanatory caption below the bar. */
   caption?: string;
   className?: string;
+  brand?: string;
 }
 
 export const SentimentModeToggle = ({
   mode,
   onChange,
   className,
+  brand = "SIP",
 }: {
   mode: SentimentMode;
   onChange: (mode: SentimentMode) => void;
   className?: string;
+  brand?: string;
 }) => (
   <div
     className={cn(
@@ -68,7 +71,7 @@ export const SentimentModeToggle = ({
           : "text-muted-foreground hover:text-foreground",
       )}
     >
-      Since SIP Inception
+      Since {brand} Inception
     </button>
   </div>
 );
@@ -83,6 +86,7 @@ const ConstituentSentimentBar = ({
   size = "sm",
   caption,
   className,
+  brand = "SIP",
 }: Props) => {
   const [internalMode, setInternalMode] = useState<SentimentMode>(defaultMode);
   const mode = controlledMode ?? internalMode;
@@ -100,7 +104,7 @@ const ConstituentSentimentBar = ({
   return (
     <div className={cn("w-full", className)}>
       <div className="flex items-center justify-between text-[10px] uppercase tracking-wider text-muted-foreground">
-        <span>Sentiment · {mode === "24h" ? "Trailing 24H" : "Since SIP Inception"}</span>
+        <span>Sentiment · {mode === "24h" ? "Trailing 24H" : `Since ${brand} Inception`}</span>
         <span
           className={
             label.tone === "bull"
@@ -130,7 +134,7 @@ const ConstituentSentimentBar = ({
       </div>
 
       {!hideToggle && (
-        <SentimentModeToggle mode={mode} onChange={setMode} className="mt-2" />
+        <SentimentModeToggle brand={brand} mode={mode} onChange={setMode} className="mt-2" />
       )}
 
       {caption && (
