@@ -11,7 +11,7 @@ export type FeedList = { items: FeedCard[]; projects: { id: string; name: string
 let cache: { at: number; data: FeedList } | null = null;
 const clip = (s: string | null) => (s && s.length > 240 ? s.slice(0, 240) + "…" : s);
 
-export const getFeedList = createServerFn({ method: "GET" }).handler(async (): Promise<FeedList> => {
+async function loadFeedList(): Promise<FeedList> {
   if (cache && Date.now() - cache.at < 60_000) return cache.data;
   const key = process.env["SUPABASE_PUBLISHABLE_KEY"] || import.meta.env["VITE_SUPABASE_PUBLISHABLE_KEY"];
   const url = process.env["SUPABASE_URL"] || import.meta.env["VITE_SUPABASE_URL"];
@@ -39,4 +39,34 @@ export const getFeedList = createServerFn({ method: "GET" }).handler(async (): P
   const data = { items, projects };
   if (items.length) cache = { at: Date.now(), data };
   return data;
-});
+}
+
+export const getFeedList = createServerFn({ method: "GET" }).handler(() => loadFeedList());
+
+export type FeedStory = { item: FeedCard | null; article: { markdown: string; sourceUrl?: string; author?: string; truncated?: boolean } | null };
+
+/* One story for /feed/$slug, resolved from the cached list (with the old shortened Muse slugs),
+   plus its saved full article when this host can read it. */
+export const getFeedStory = createServerFn({ method: "GET" })
+  .inputValidator((d: { slug: string }) => ({ slug: String(d?.slug || "").slice(0, 200) }))
+  .handler(async ({ data }): Promise<FeedStory> => {
+    const { feedSlug } = await import("@/lib/feed-slug");
+    const { items } = await loadFeedList();
+    const slugs = items.map((i) => feedSlug(i.title || ""));
+    let k = slugs.indexOf(data.slug);
+    if (k < 0 && data.slug.length >= 30) k = slugs.findIndex((x) => x.startsWith(data.slug));
+    if (k < 0) return { item: null, article: null };
+    let item = items[k]!;
+    if (item.description?.endsWith("…")) {
+      const key = process.env["SUPABASE_PUBLISHABLE_KEY"] || import.meta.env["VITE_SUPABASE_PUBLISHABLE_KEY"];
+      const url = process.env["SUPABASE_URL"] || import.meta.env["VITE_SUPABASE_URL"];
+      const db = createClient(url, key, { auth: { persistSession: false }, global: { fetch: (input, init) => { const h = new Headers(init?.headers); if (key.startsWith("sb_") && h.get("Authorization") === `Bearer ${key}`) h.delete("Authorization"); h.set("apikey", key); return fetch(input, { ...init, headers: h }); } } });
+      const one = await db.from("feed_items").select("description").eq("id", item.id).maybeSingle();
+      if (one.data) item = { ...item, description: (one.data as { description: string | null }).description };
+    }
+    let article: FeedStory["article"] = null;
+    if (process.env["SUPABASE_SERVICE_ROLE_KEY"]) {
+      try { const { getCachedArticle } = await import("@/research/rewrite.server"); const a = await getCachedArticle(item.url); article = a && typeof a["markdown"] === "string" ? (a as unknown as NonNullable<FeedStory["article"]>) : null; } catch { /* client fetches it */ }
+    }
+    return { item, article };
+  });

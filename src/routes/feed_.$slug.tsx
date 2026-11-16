@@ -3,6 +3,7 @@ import { Fragment, useEffect, useState, type ReactNode } from "react";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { feedSlug } from "@/lib/feed-slug";
 import { DISCLOSURE_SHORT } from "@/lib/disclosure";
+import { getFeedStory } from "@/lib/feed/feed-list.functions";
 
 type Item = { id: string; url: string; title: string; description: string | null; host: string | null; source_type: string; published_at: string | null; fetched_at: string | null };
 type Article = { markdown: string; sourceUrl?: string; author?: string; truncated?: boolean };
@@ -16,6 +17,8 @@ export const Route = createFileRoute("/feed_/$slug")({
     const d = "A Canton Signal Feed story with full source attribution, from Canton Open Intelligence.";
     return { meta: [{ title: t }, { name: "description", content: d }, { property: "og:title", content: t }, { property: "og:description", content: d }, { property: "og:type", content: "article" }, { name: "twitter:card", content: "summary" }] };
   },
+  loader: ({ params }) => getFeedStory({ data: { slug: params.slug } }),
+  staleTime: 60_000,
   component: Story,
 });
 
@@ -51,31 +54,24 @@ function Markdown({ text, skip }: { text: string; skip: string }) {
 }
 
 function Story() {
-  const { slug } = Route.useParams();
-  const [item, setItem] = useState<Item | null | undefined>(undefined);
-  const [article, setArticle] = useState<Article | null>(null);
+  const loaded: { item: Item | null; article: Article | null } = Route.useLoaderData() ?? { item: null, article: null };
+  const item = loaded.item;
+  const [article, setArticle] = useState<Article | null>(loaded.article);
   const [artErr, setArtErr] = useState("");
   useEffect(() => {
+    setArticle(loaded.article); setArtErr("");
+    if (!item || loaded.article) return;
     let live = true;
-    fetch(`/api/public/feed-story?slug=${encodeURIComponent(slug)}`).then((r) => (r.ok ? r.json() : Promise.reject()))
-      .then((d) => { if (live) setItem((d.item as Item | null) ?? null); }).catch(() => { if (live) setItem(null); });
-    return () => { live = false; };
-  }, [slug]);
-  useEffect(() => {
-    if (!item) return;
-    let live = true;
-    setArticle(null); setArtErr("");
     fetch(articleApi(), { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ url: item.url }) })
       .then(async (r) => { const d = await r.json().catch(() => null); if (!r.ok || !d?.article?.markdown) throw new Error(d?.error || "The full article could not be retrieved."); return d.article as Article; })
       .then((a) => live && setArticle(a)).catch((e) => live && setArtErr(e.message));
     return () => { live = false; };
-  }, [item]);
+  }, [item, loaded.article]);
 
   return (
     <SiteLayout>
       <article className="site-sec" style={{ maxWidth: 780, margin: "0 auto" }}>
         <p className="site-p"><Link to="/feed">← All signals</Link></p>
-        {item === undefined && <p className="site-p">Loading story…</p>}
         {item === null && (<><h1 className="site-h1" style={{ textAlign: "left" }}>Story not found</h1><p className="site-p">This story is no longer in the feed. <Link to="/feed">Browse the latest signals</Link>.</p></>)}
         {item && (
           <>
