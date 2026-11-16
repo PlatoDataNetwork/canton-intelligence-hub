@@ -249,6 +249,7 @@ html[data-theme=light] .ci-main .pc-analyse:hover{background:#e6ff6a;box-shadow:
 .ra-body h2{font-size:18px;line-height:1.35;font-weight:700;margin:0;letter-spacing:-.01em}
 .ra-body p{font-size:14px;line-height:1.6;color:var(--ink2,#9a9a9a);margin:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .ra-foot{margin-top:auto;padding-top:6px}
+.ra-date{margin-left:12px;font-weight:400;letter-spacing:.1em;color:var(--ink3,#8a8f99)}
 .ra-list .ra-card{flex-direction:row}
 .ra-list .ra-img{flex:0 0 280px;aspect-ratio:auto;min-height:180px}
 .ra-pages{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:32px 0 8px}

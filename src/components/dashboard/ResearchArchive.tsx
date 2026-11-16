@@ -109,6 +109,9 @@ export function ResearchArchive({ items, title = "Infiniti Research.", lede = "L
       </div>
       <div className={view === "grid" ? "ra-grid" : "ra-list"}>
         {slice.map((x) => {
+          const [aFirst, ...aRest] = x.author.split(" ");
+          const aTail = aRest.join(" ");
+          const hasDate = !!x.date && !Number.isNaN(Date.parse(x.date));
           const inner = (<>
             <div className="ra-img">{art === "android"
               ? <><img src={ANDROID} alt="" loading="lazy" style={{ filter: "grayscale(1) contrast(1.12)" }} /><i className="ra-tint" style={{ background: TINTS[hashOf(x.id) % TINTS.length], mixBlendMode: "color" }} /><i className="ra-tint" style={{ background: TINTS[hashOf(x.id) % TINTS.length], mixBlendMode: "soft-light" }} /></>
@@ -117,7 +120,7 @@ export function ResearchArchive({ items, title = "Infiniti Research.", lede = "L
               <div className="ra-meta"><span>{x.kind}</span><span>{x.source}</span></div>
               <h2>{x.title}</h2>
               <p>{x.desc}</p>
-              <div className="ra-meta ra-foot"><span>{x.author}</span>{x.date && !Number.isNaN(Date.parse(x.date)) && <span>{fmt(x.date)}</span>}</div>
+              <div className="ra-meta ra-foot"><span>{aFirst}</span><span>{aTail}{hasDate && <span className="ra-date">{fmt(x.date)}</span>}</span></div>
             </div>
           </>);
           return hrefFor
