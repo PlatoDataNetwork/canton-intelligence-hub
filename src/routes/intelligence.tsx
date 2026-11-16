@@ -5,14 +5,13 @@ import { SiteLayout, meta } from "@/components/site/SiteLayout";
 import { getIntelligenceList } from "@/lib/intelligence/intelligence.functions";
 
 import artUrl from "@/assets/infiniti-android-card.jpg";
+// Shuffled once so cards cycle through every shade before repeating; adjacent cards never match.
 const TINTS = [
-  "#1E5BFF", "#18E04A", "#19D9D0", "#FF1F3D", "#2B8CFF", "#3A2BFF", "#FF2E7A", "#C8F51A",
-  "#FF8A1F", "#FFC400", "#9B4DFF", "#00E08A", "#FF4DC2", "#00A3FF", "#7CFF3D", "#FF6A3D", "#00F5C4", "#B83DFF",
+  "#1E5BFF", "#FF8A1F", "#18E04A", "#9B4DFF", "#19D9D0", "#FFC400", "#FF1F3D", "#00E08A", "#2B8CFF",
+  "#FF4DC2", "#3A2BFF", "#7CFF3D", "#FF2E7A", "#00A3FF", "#C8F51A", "#FF6A3D", "#00F5C4", "#B83DFF",
 ];
-function Art({ id }: { id: string }) {
-  let h = 0;
-  for (let k = 0; k < id.length; k++) h = (h * 31 + id.charCodeAt(k)) | 0;
-  const c = TINTS[Math.abs(h) % TINTS.length];
+function Art({ idx }: { idx: number }) {
+  const c = TINTS[idx % TINTS.length];
   return (
     <div className="fd-art" aria-hidden="true">
       <img src={artUrl} alt="" loading="lazy" decoding="async" />
@@ -156,9 +155,9 @@ function Intelligence() {
         {err && <p className="site-p">The feed is unavailable right now. Please try again shortly.</p>}
         {!items && !err && <p className="site-p">Loading signals…</p>}
         <div className={view === "list" ? "fd-list" : "site-grid fd-grid"}>
-          {slice.map((i) => (
+          {slice.map((i, k) => (
             <a className="site-card" key={i.id} href={`/intelligence/${slugOf(i.title)}`}>
-              <Art id={String(i.id)} />
+              <Art idx={k} />
               <span className="ig-row"><span>Canton Feed</span><span>{KIND[i.source_type] || i.source_type}</span></span>
               <h3>{i.title}</h3>
               {i.description && <p>{i.description.length > 180 ? i.description.slice(0, 177) + "…" : i.description}</p>}
