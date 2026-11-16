@@ -229,8 +229,8 @@ html[data-theme=light] .ci-main .pc-analyse:hover{background:#e6ff6a;box-shadow:
 .ra-views button{width:32px;height:32px;border-radius:999px;border:0;background:transparent;color:var(--ink2,#9a9a9a);display:grid;place-items:center;cursor:pointer}
 .ra-views button.on{background:var(--ink,#fff);color:var(--bg,#000)}
 .ra-head{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--line,#2a2a2a);padding-bottom:12px;margin-bottom:22px}
-.ra-head span:first-child{font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink2,#9a9a9a)}
-.ra-head span:last-child{font-size:12px;color:var(--ink2,#9a9a9a)}
+.ra-head span:first-child{font-size:18px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink2,#9a9a9a)}
+.ra-head span:last-child:not(:first-child){font-size:12px;color:var(--ink2,#9a9a9a)}
 .ra-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px}
 .ra-list{display:flex;flex-direction:column;gap:16px}
 .ra-card{display:flex;flex-direction:column;border:1px solid var(--line,#2a2a2a);border-radius:14px;overflow:hidden;background:var(--panel,transparent);color:inherit;text-decoration:none;transition:border-color .2s,transform .2s}
