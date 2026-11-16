@@ -40,9 +40,9 @@ function ConstituentCard({ c }) {
             <div className={`text-xs font-semibold tabular-nums ${d24 >= 0 ? "text-emerald-500" : "text-red-500"}`}>{pct(d24)} <span className="rounded border border-border/60 px-1 text-[8px] uppercase tracking-wider text-muted-foreground">24H</span></div>
           </div>
         </div>
-        <div className="mt-3 grid grid-cols-2 gap-2 text-[11px]">
+        <div className="mt-3 grid grid-cols-4 gap-1.5 text-[11px]">
           <div><div className="text-muted-foreground">Market cap</div><div className="font-semibold tabular-nums text-foreground">{usd(c.marketCap)}</div></div>
-          <div><div className="text-muted-foreground">24h volume</div><div className="font-semibold tabular-nums text-foreground">{usd(c.volume)}</div></div>
+          <div><div className="text-muted-foreground">24h vol</div><div className="font-semibold tabular-nums text-foreground">{usd(c.volume)}</div></div>
           <div><div className="text-muted-foreground">FDV</div><div className="font-semibold tabular-nums text-foreground">{usd(c.fdv)}</div></div>
           <div><div className="text-muted-foreground">Total supply</div><div className="font-semibold tabular-nums text-foreground">{supply(c.totalSupply)}</div></div>
         </div>
