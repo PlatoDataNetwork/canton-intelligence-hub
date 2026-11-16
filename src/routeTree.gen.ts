@@ -55,6 +55,7 @@ import { Route as ApiPublicExportRouteImport } from './routes/api/public/export'
 import { Route as ApiPublicFeedCountRouteImport } from './routes/api/public/feed-count'
 import { Route as ApiPublicFeedItemsRouteImport } from './routes/api/public/feed-items'
 import { Route as ApiPublicFeedRewriteRouteImport } from './routes/api/public/feed-rewrite'
+import { Route as ApiPublicFeedStoryRouteImport } from './routes/api/public/feed-story'
 import { Route as ApiPublicFeedSyncRouteImport } from './routes/api/public/feed-sync'
 import { Route as ApiPublicResearchRouteImport } from './routes/api/public/research'
 import { Route as ApiPublicResearchSearchRouteImport } from './routes/api/public/research-search'
@@ -303,6 +304,11 @@ const ApiPublicFeedRewriteRoute = ApiPublicFeedRewriteRouteImport.update({
   path: '/api/public/feed-rewrite',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicFeedStoryRoute = ApiPublicFeedStoryRouteImport.update({
+  id: '/api/public/feed-story',
+  path: '/api/public/feed-story',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicFeedSyncRoute = ApiPublicFeedSyncRouteImport.update({
   id: '/api/public/feed-sync',
   path: '/api/public/feed-sync',
@@ -433,6 +439,7 @@ export interface FileRoutesByFullPath {
   '/api/public/feed-count': typeof ApiPublicFeedCountRoute
   '/api/public/feed-items': typeof ApiPublicFeedItemsRoute
   '/api/public/feed-rewrite': typeof ApiPublicFeedRewriteRoute
+  '/api/public/feed-story': typeof ApiPublicFeedStoryRoute
   '/api/public/feed-sync': typeof ApiPublicFeedSyncRoute
   '/api/public/research': typeof ApiPublicResearchRoute
   '/api/public/research-search': typeof ApiPublicResearchSearchRoute
@@ -496,6 +503,7 @@ export interface FileRoutesByTo {
   '/api/public/feed-count': typeof ApiPublicFeedCountRoute
   '/api/public/feed-items': typeof ApiPublicFeedItemsRoute
   '/api/public/feed-rewrite': typeof ApiPublicFeedRewriteRoute
+  '/api/public/feed-story': typeof ApiPublicFeedStoryRoute
   '/api/public/feed-sync': typeof ApiPublicFeedSyncRoute
   '/api/public/research': typeof ApiPublicResearchRoute
   '/api/public/research-search': typeof ApiPublicResearchSearchRoute
@@ -561,6 +569,7 @@ export interface FileRoutesById {
   '/api/public/feed-count': typeof ApiPublicFeedCountRoute
   '/api/public/feed-items': typeof ApiPublicFeedItemsRoute
   '/api/public/feed-rewrite': typeof ApiPublicFeedRewriteRoute
+  '/api/public/feed-story': typeof ApiPublicFeedStoryRoute
   '/api/public/feed-sync': typeof ApiPublicFeedSyncRoute
   '/api/public/research': typeof ApiPublicResearchRoute
   '/api/public/research-search': typeof ApiPublicResearchSearchRoute
@@ -627,6 +636,7 @@ export interface FileRouteTypes {
     | '/api/public/feed-count'
     | '/api/public/feed-items'
     | '/api/public/feed-rewrite'
+    | '/api/public/feed-story'
     | '/api/public/feed-sync'
     | '/api/public/research'
     | '/api/public/research-search'
@@ -690,6 +700,7 @@ export interface FileRouteTypes {
     | '/api/public/feed-count'
     | '/api/public/feed-items'
     | '/api/public/feed-rewrite'
+    | '/api/public/feed-story'
     | '/api/public/feed-sync'
     | '/api/public/research'
     | '/api/public/research-search'
@@ -754,6 +765,7 @@ export interface FileRouteTypes {
     | '/api/public/feed-count'
     | '/api/public/feed-items'
     | '/api/public/feed-rewrite'
+    | '/api/public/feed-story'
     | '/api/public/feed-sync'
     | '/api/public/research'
     | '/api/public/research-search'
@@ -804,6 +816,7 @@ export interface RootRouteChildren {
   ApiPublicFeedCountRoute: typeof ApiPublicFeedCountRoute
   ApiPublicFeedItemsRoute: typeof ApiPublicFeedItemsRoute
   ApiPublicFeedRewriteRoute: typeof ApiPublicFeedRewriteRoute
+  ApiPublicFeedStoryRoute: typeof ApiPublicFeedStoryRoute
   ApiPublicFeedSyncRoute: typeof ApiPublicFeedSyncRoute
   ApiPublicResearchRoute: typeof ApiPublicResearchRoute
   ApiPublicResearchSearchRoute: typeof ApiPublicResearchSearchRoute
@@ -1137,6 +1150,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicFeedRewriteRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/feed-story': {
+      id: '/api/public/feed-story'
+      path: '/api/public/feed-story'
+      fullPath: '/api/public/feed-story'
+      preLoaderRoute: typeof ApiPublicFeedStoryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/feed-sync': {
       id: '/api/public/feed-sync'
       path: '/api/public/feed-sync'
@@ -1341,6 +1361,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicFeedCountRoute: ApiPublicFeedCountRoute,
   ApiPublicFeedItemsRoute: ApiPublicFeedItemsRoute,
   ApiPublicFeedRewriteRoute: ApiPublicFeedRewriteRoute,
+  ApiPublicFeedStoryRoute: ApiPublicFeedStoryRoute,
   ApiPublicFeedSyncRoute: ApiPublicFeedSyncRoute,
   ApiPublicResearchRoute: ApiPublicResearchRoute,
   ApiPublicResearchSearchRoute: ApiPublicResearchSearchRoute,

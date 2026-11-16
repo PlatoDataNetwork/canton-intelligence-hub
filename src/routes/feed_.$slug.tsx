@@ -57,14 +57,8 @@ function Story() {
   const [artErr, setArtErr] = useState("");
   useEffect(() => {
     let live = true;
-    const synced = fetch("/api/public/feed-items").then((r) => (r.ok ? r.json() : Promise.reject())).then((d) => (d.items as Item[]) || []).catch(() => [] as Item[]);
-    // Official registry news is shown in the dashboard feed but is not stored with synced stories.
-    const official = fetch("/canton/data/registry.json").then((r) => (r.ok ? r.json() : Promise.reject()))
-      .then((R) => ((R.news || []) as { url: string; title: string; published?: string; fetched_at?: string }[]).map((n): Item => {
-        let host: string | null = null; try { host = new URL(n.url).hostname.replace(/^www\./, ""); } catch { /* ignore */ }
-        return { id: n.url, url: n.url, title: n.title, description: null, host, source_type: "site", published_at: n.published || null, fetched_at: n.fetched_at || null };
-      })).catch(() => [] as Item[]);
-    Promise.all([synced, official]).then(([a, b]) => { if (live) { const all = [...a, ...b]; const slugs = all.map((i) => feedSlug(i.title || "")); let k = slugs.indexOf(slug); /* Older shared links (e.g. Muse social posts) used shorter slugs; match them by prefix. */ if (k < 0 && slug.length >= 30) k = slugs.findIndex((x) => x.startsWith(slug)); setItem(k >= 0 ? all[k] : null); } });
+    fetch(`/api/public/feed-story?slug=${encodeURIComponent(slug)}`).then((r) => (r.ok ? r.json() : Promise.reject()))
+      .then((d) => { if (live) setItem((d.item as Item | null) ?? null); }).catch(() => { if (live) setItem(null); });
     return () => { live = false; };
   }, [slug]);
   useEffect(() => {
