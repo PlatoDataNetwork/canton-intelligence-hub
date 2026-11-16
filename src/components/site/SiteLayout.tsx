@@ -58,7 +58,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
             <span className="site-pill">
               Genesis <i className="site-dot" />
             </span>
-            <a href="/intelligence" className="site-pill">
+            <a href="/app/feed" className="site-pill">
               Signals <i className="site-dot" />
             </a>
             <LangMenu />
@@ -74,7 +74,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
               )}
               <div className="site-drawer-pills">
                 <span className="site-pill">Genesis</span>
-                <a href="/intelligence" className="site-pill">Signals <i className="site-dot" /></a>
+                <a href="/app/feed" className="site-pill">Signals <i className="site-dot" /></a>
               </div>
               <div className="site-drawer-theme">Theme <ThemeToggle /></div>
             </nav>
