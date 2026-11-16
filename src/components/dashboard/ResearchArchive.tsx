@@ -61,6 +61,7 @@ export function ResearchArchive({ items }: { items: ArchiveDoc[] }) {
     <main className="ra">
       <h1 className="ra-title">Infiniti Research.</h1>
       <p className="ra-lede">Long-form research on the Canton Network, institutional tokenization and real-world assets.</p>
+      <div className="ra-head"><span>RESEARCH PAPERS</span></div>
       <div className="ra-bar">
         <label className="ra-search">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
@@ -79,7 +80,6 @@ export function ResearchArchive({ items }: { items: ArchiveDoc[] }) {
           </button>
         </div>
       </div>
-      <div className="ra-head"><span>RESEARCH PAPERS</span></div>
       <div className={view === "grid" ? "ra-grid" : "ra-list"}>
         {slice.map((x) => (
           <Link key={x.id} className="ra-card" to="/app/$" params={{ _splat: `research/${x.id}` }}>
