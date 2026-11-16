@@ -17,9 +17,9 @@ export const Route = createFileRoute("/api/public/export")({
         const q = new URL(request.url).searchParams;
         const table = q.get("table");
         const paged = async (name: keyof typeof TABLES, from: number, to: number) => {
-          let s = db.from(name).select(TABLES[name].cols).order(TABLES[name].order, { ascending: true }).order(name === "feed_items" ? "id" : "url").range(from, to);
-          if (name === "feed_articles") s = s.eq("status", "ok");
-          const r = await s;
+          const r = name === "feed_articles"
+            ? await db.from("feed_articles").select(TABLES.feed_articles.cols).eq("status", "ok").order("created_at", { ascending: true }).order("url").range(from, to)
+            : await db.from("feed_items").select(TABLES.feed_items.cols).order("fetched_at", { ascending: true }).order("id").range(from, to);
           if (r.error) throw r.error;
           return (r.data ?? []) as unknown as Record<string, unknown>[];
         };
