@@ -78,22 +78,6 @@ function WhitepapersPage() {
     <main className="ra">
       <h1 className="ra-title">Canton Whitepapers.</h1>
       <p className="ra-lede">Canton research plus {papers.length.toLocaleString()} white papers from Canton and {(companies - 1).toLocaleString()} registry companies — {readable.toLocaleString()} readable here.</p>
-      <div className="ra-head"><span>White papers</span></div>
-      <div className="ra-grid" style={{ marginBottom: 34 }}>
-        {FEATURED.map((x) => (
-          <div key={x.slug} className="pcard static featured">
-            <div className="pc-inner">
-              <div className="pc-face pc-front">
-                <div className="pc-id"><b>{x.title}</b><span>Infiniti Signals</span></div>
-                <p className="pc-desc">{x.desc}</p>
-                <div className="pc-tags">{[x.kind, ...x.tags].map((t) => <span className="pill" key={t}>{t}</span>)}</div>
-                <div className="pc-foot"><span>{x.date}</span> <Link to="/app/$" params={{ _splat: `whitepapers/${x.slug}/deck` }}>Whitepaper ⤢</Link></div>
-                <Link className="pc-open" to="/app/$" params={{ _splat: `whitepapers/${x.slug}` }}>Discover the Whitepaper →</Link>
-              </div>
-            </div>
-          </div>
-        ))}
-      </div>
       <div className="ra-bar">
         <label className="ra-search">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
@@ -110,6 +94,22 @@ function WhitepapersPage() {
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01" /></svg>
           </button>
         </div>
+      </div>
+      <div className="ra-head"><span>White papers</span></div>
+      <div className="ra-grid" style={{ marginBottom: 34 }}>
+        {FEATURED.map((x) => (
+          <div key={x.slug} className="pcard static featured">
+            <div className="pc-inner">
+              <div className="pc-face pc-front">
+                <div className="pc-id"><b>{x.title}</b><span>Infiniti Signals</span></div>
+                <p className="pc-desc">{x.desc}</p>
+                <div className="pc-tags">{[x.kind, ...x.tags].map((t) => <span className="pill" key={t}>{t}</span>)}</div>
+                <div className="pc-foot"><span>{x.date}</span> <Link to="/app/$" params={{ _splat: `whitepapers/${x.slug}/deck` }}>Whitepaper ⤢</Link></div>
+                <Link className="pc-open" to="/app/$" params={{ _splat: `whitepapers/${x.slug}` }}>Discover the Whitepaper →</Link>
+              </div>
+            </div>
+          </div>
+        ))}
       </div>
       <div className={view === "grid" ? "ra-grid" : "ra-list"}>
         {slice.map((x) => (
