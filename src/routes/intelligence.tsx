@@ -4,6 +4,7 @@ import { SiteLayout, meta } from "@/components/site/SiteLayout";
 import { ResearchArchive, type ArchiveDoc } from "@/components/dashboard/ResearchArchive";
 import { feedSlug as slugOf } from "@/lib/feed-slug";
 import "@/components/dashboard/dashboard.css";
+import SNAPSHOT from "@/data/intel-snapshot.json";
 
 export const Route = createFileRoute("/intelligence")({
   head: () => meta("Infiniti Intelligence — Canton Open Intelligence", "Infiniti Intelligence: the latest signals from Canton Network companies, their websites and their public code."),
@@ -14,10 +15,9 @@ type Item = { id: string; url: string; title: string; description: string | null
 const KIND: Record<string, string> = { github: "GitHub", muse: "Infiniti Briefing", search: "Infiniti Feed", site: "Website" };
 
 function Intelligence() {
-  const [items, setItems] = useState<Item[] | null>(null);
-  const [err, setErr] = useState(false);
+  const [items, setItems] = useState<Item[]>(SNAPSHOT as Item[]);
   useEffect(() => {
-    fetch("/api/public/feed-items").then((r) => (r.ok ? r.json() : Promise.reject())).then((d) => setItems(d.items || [])).catch(() => setErr(true));
+    fetch("/api/public/feed-items").then((r) => (r.ok ? r.json() : Promise.reject())).then((d) => { if (d.items?.length) setItems(d.items); }).catch(() => {});
   }, []);
   const docs = useMemo<ArchiveDoc[]>(() => (items || []).map((i) => ({
     id: i.id, kind: KIND[i.source_type] || i.source_type, date: i.published_at || i.fetched_at || "",
@@ -27,9 +27,7 @@ function Intelligence() {
   return (
     <SiteLayout>
       <section className="site-intel">
-        {err ? <p className="site-p">The feed is unavailable right now. Please try again shortly.</p>
-          : !items ? <p className="site-p">Loading signals…</p>
-          : <ResearchArchive items={docs} title="Infiniti Intelligence." lede="The latest from Canton companies, their websites and their public code, free for everyone." head="INTELLIGENCE ARCHIVE" storageKey="feed-view" art="android" hrefFor={(x) => `/feed/${slugs.get(x.id)}`} />}
+        {<ResearchArchive items={docs} title="Infiniti Intelligence." lede="The latest from Canton companies, their websites and their public code, free for everyone." head="INTELLIGENCE ARCHIVE" storageKey="feed-view" art="android" hrefFor={(x) => `/feed/${slugs.get(x.id)}`} />}
       </section>
     </SiteLayout>
   );
