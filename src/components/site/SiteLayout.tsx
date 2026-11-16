@@ -33,7 +33,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
   // The footer shows one wordmark, recoloured for the active theme.
   const [footerLogo, setFooterLogo] = useState("/partners/infiniti-signals.svg");
   useEffect(() => {
-    const read = () => setFooterLogo(document.documentElement.dataset.theme === "light" ? "/partners/infiniti-signals-light.svg" : "/partners/infiniti-signals.svg");
+    const read = () => setFooterLogo(document.documentElement.dataset["theme"] === "light" ? "/partners/infiniti-signals-light.svg" : "/partners/infiniti-signals.svg");
     read();
     window.addEventListener("ci:theme-change", read);
     return () => window.removeEventListener("ci:theme-change", read);
