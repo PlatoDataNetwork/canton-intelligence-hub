@@ -119,7 +119,7 @@ function WhitepapersPage() {
           </button>
         </div>
       </div>
-      <div className="ra-grid" style={{ marginBottom: 34 }}>
+      <div className="ra-grid wp3" style={{ marginBottom: 34 }}>
         {FEATURED.map((x) => (
           <div key={x.slug} className="pcard static featured">
             <div className="pc-inner">
@@ -134,7 +134,7 @@ function WhitepapersPage() {
           </div>
         ))}
       </div>
-      <div className={view === "grid" ? "ra-grid" : "ra-list"}>
+      <div className={view === "grid" ? "ra-grid wp3" : "ra-list"}>
         {slice.map((x) => (
           <div key={x.slug} className="pcard static">
             <div className="pc-inner">
