@@ -41,8 +41,8 @@ function ConstituentCard({ c }) {
           </div>
         </div>
         <div className="mt-3 grid grid-cols-4 gap-1.5 text-[11px]">
-          <div><div className="text-muted-foreground">Market cap</div><div className="font-semibold tabular-nums text-foreground">{usd(c.marketCap)}</div></div>
-          <div><div className="text-muted-foreground">24h vol</div><div className="font-semibold tabular-nums text-foreground">{usd(c.volume)}</div></div>
+          <div><div className="text-muted-foreground">Market Cap</div><div className="font-semibold tabular-nums text-foreground">{usd(c.marketCap)}</div></div>
+          <div><div className="text-muted-foreground">24hr Volume</div><div className="font-semibold tabular-nums text-foreground">{usd(c.volume)}</div></div>
           <div><div className="text-muted-foreground">FDV</div><div className="font-semibold tabular-nums text-foreground">{usd(c.fdv)}</div></div>
           <div><div className="text-muted-foreground">Total supply</div><div className="font-semibold tabular-nums text-foreground">{supply(c.totalSupply)}</div></div>
         </div>
