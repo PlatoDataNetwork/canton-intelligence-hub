@@ -824,16 +824,41 @@ function coverage() {
   const SRC = { official: 'canton.network/ecosystem (all pages)', wiki: 'canton.wiki/projects + profiles', official_news: 'canton.network news, press, blog', forum: 'forum.canton.network statistics' };
   view.innerHTML = `<div class="eyebrow">Provenance</div><h1>Sources & crawl coverage</h1>
   <p class="lede">What was fetched, what was not, and why. robots.txt is honoured, each host is hit at most once a second, and no access control is bypassed.</p>
-  <div class="card"><h2>Crawl coverage</h2><div class="scroll"><table><tr><th>Source</th><th class="n">Pages discovered</th><th class="n">Processed</th><th class="n">Skipped (robots)</th><th class="n">Inaccessible</th><th class="n">Failed</th><th>Last success</th></tr>
+  <div class="card" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+    <input id="sq" type="search" placeholder="Search sources, organisations, projects, URLs" aria-label="Search sources" style="flex:1;min-width:200px">
+    <select id="ssec" aria-label="Filter by section"><option value="">All sections</option><option value="crawl">Crawl coverage</option><option value="records">Records</option><option value="links">Link checks</option><option value="pending">Not yet providing data</option><option value="github">GitHub organisations</option><option value="failures">Crawl failures</option></select>
+    <select id="sst" aria-label="Filter by status"><option value="">Any status</option><option value="ok">OK / healthy</option><option value="warn">Needs attention</option></select>
+    <button id="sreset" class="btn">Reset</button><span id="scount" class="src"></span></div>
+  <div class="card" data-sec="crawl"><h2>Crawl coverage</h2><div class="scroll"><table><tr><th>Source</th><th class="n">Pages discovered</th><th class="n">Processed</th><th class="n">Skipped (robots)</th><th class="n">Inaccessible</th><th class="n">Failed</th><th>Last success</th></tr>
     ${c.sources.map(s => `<tr><td>${esc(SRC[s.source] || s.source)}</td><td class="n">${num(s.discovered)}</td><td class="n">${num(s.processed)}</td><td class="n">${num(s.skipped)}</td><td class="n">${num(s.inaccessible)}</td><td class="n">${num(s.failed)}</td><td class="mono">${esc(s.last_success || '—')}</td></tr>`).join('')}</table></div></div>
-  <div class="grid g2"><div class="card"><h2>Records</h2><dl class="kv">${[['official_extracted', 'Official listings extracted'], ['wiki_extracted', 'Independent listings extracted'], ['news_extracted', 'News items extracted'], ['canonical_projects', 'Canonical projects after merge'], ['listed_by_both', 'Corroborated by both directories'], ['official_only', 'Official directory only'], ['independent_only', 'Independent directory only'], ['requiring_review', 'Flagged for analyst review']].map(([k, l]) => `<dt style="grid-column:1">${l}</dt><dd>${num(c.records[k])}</dd>`).join('')}</dl>
+  <div class="grid g2"><div class="card" data-sec="records"><h2>Records</h2><dl class="kv">${[['official_extracted', 'Official listings extracted'], ['wiki_extracted', 'Independent listings extracted'], ['news_extracted', 'News items extracted'], ['canonical_projects', 'Canonical projects after merge'], ['listed_by_both', 'Corroborated by both directories'], ['official_only', 'Official directory only'], ['independent_only', 'Independent directory only'], ['requiring_review', 'Flagged for analyst review']].map(([k, l]) => `<dt style="grid-column:1">${l}</dt><dd>${num(c.records[k])}</dd>`).join('')}</dl>
     <p class="src" style="margin-top:12px">Flagged for review = listed only by the independent directory, or no description from any source.</p></div>
-  <div class="card"><h2>Link checks</h2><p class="sub">${num(Object.values(lc).reduce((a, b) => a + b, 0))} links across all projects.</p>${bars(Object.entries(lc).sort((a, b) => b[1] - a[1]).map(([k, v]) => ({ label: LINK_STATUS[k][0], v, note: LINK_STATUS[k][2] })), { unit: 'links' })}</div></div>
-  <div class="card"><h2>Sources in the brief not yet providing data</h2><table><tr><th>Source</th><th>Status</th><th>Reason</th></tr>${c.not_crawled.map(s => `<tr><td>${s.source.startsWith('http') ? ext(s.source) : esc(s.source)}</td><td>${dot(s.status === 'pending' ? 'warn' : '')} ${esc(s.status)}</td><td style="color:var(--ink2)">${esc(s.reason)}</td></tr>`).join('')}</table></div>
-  <div class="card"><h2>GitHub organisations</h2><p class="sub">Seed organisations from the brief, plus every organisation or repository linked from a project profile.</p><div class="scroll"><table><tr><th>Organisation</th><th>Status</th><th class="n">Repos tracked</th><th>Scope</th><th>Attributed to</th></tr>
+  <div class="card" data-sec="links"><h2>Link checks</h2><p class="sub">${num(Object.values(lc).reduce((a, b) => a + b, 0))} links across all projects.</p>${bars(Object.entries(lc).sort((a, b) => b[1] - a[1]).map(([k, v]) => ({ label: LINK_STATUS[k][0], v, note: LINK_STATUS[k][2] })), { unit: 'links' })}</div></div>
+  <div class="card" data-sec="pending"><h2>Sources in the brief not yet providing data</h2><table><tr><th>Source</th><th>Status</th><th>Reason</th></tr>${c.not_crawled.map(s => `<tr><td>${s.source.startsWith('http') ? ext(s.source) : esc(s.source)}</td><td>${dot(s.status === 'pending' ? 'warn' : '')} ${esc(s.status)}</td><td style="color:var(--ink2)">${esc(s.reason)}</td></tr>`).join('')}</table></div>
+  <div class="card" data-sec="github"><h2>GitHub organisations</h2><p class="sub">Seed organisations from the brief, plus every organisation or repository linked from a project profile.</p><div class="scroll"><table><tr><th>Organisation</th><th>Status</th><th class="n">Repos tracked</th><th>Scope</th><th>Attributed to</th></tr>
     ${Object.entries(G.orgs).sort((a, b) => b[1].repo_count - a[1].repo_count).map(([o, v]) => `<tr><td>${ext('https://github.com/' + o, o)}</td><td>${dot(v.status === 'ok' ? 'good' : 'warn')} ${esc(v.status.replace(/_/g, ' '))}</td><td class="n">${num(v.repo_count)}</td><td class="src">${esc(v.scope || 'seed organisation: all public repositories')}</td><td>${[...new Set(v.evidence.map(e => e.project).filter(Boolean))].map(id => `<a href="#/project/${id}">${esc(P[id]?.name || id)}</a>`).join(', ') || '<span class="src">network-level</span>'}</td></tr>`).join('')}
     ${Object.entries(G.unlisted || {}).map(([o, v]) => `<tr><td>${esc(o)}</td><td>${dot('warn')} ${esc(v.status.replace(/_/g, ' '))}</td><td class="n">—</td><td class="src">single repository link</td><td>${[...new Set(v.evidence.map(e => e.project).filter(Boolean))].map(id => `<a href="#/project/${id}">${esc(P[id]?.name || id)}</a>`).join(', ')}</td></tr>`).join('')}</table></div></div>
-  ${c.failures.length ? `<div class="card"><h2>Crawl failures</h2><table>${c.failures.map(f => `<tr><td class="mono">${esc(f.url)}</td><td>${esc(f.outcome)}</td><td class="n">${f.status}</td><td class="mono">${esc(f.at)}</td></tr>`).join('')}</table></div>` : ''}`;
+  ${c.failures.length ? `<div class="card" data-sec="failures"><h2>Crawl failures</h2><table>${c.failures.map(f => `<tr><td class="mono">${esc(f.url)}</td><td>${esc(f.outcome)}</td><td class="n">${f.status}</td><td class="mono">${esc(f.at)}</td></tr>`).join('')}</table></div>` : ''}`;
+
+  const S = state.src || (state.src = { q: '', sec: '', st: '' });
+  const q = document.getElementById('sq'), sec = document.getElementById('ssec'), st = document.getElementById('sst');
+  q.value = S.q; sec.value = S.sec; st.value = S.st;
+  const apply = () => {
+    const t = S.q.trim().toLowerCase(); let shown = 0, total = 0;
+    view.querySelectorAll('[data-sec]').forEach(card => {
+      let vis = 0; const rows = [...card.querySelectorAll('tr')].filter(r => !r.querySelector('th'));
+      rows.forEach(r => { total++; const txt = r.textContent.toLowerCase(), warn = !!r.querySelector('.dot.warn,.warn') || /fail|restricted|pending|inaccessible|not found|error/.test(txt);
+        const ok = (!t || txt.includes(t)) && (!S.st || (S.st === 'warn' ? warn : !warn)); r.style.display = ok ? '' : 'none'; if (ok) vis++; });
+      const other = card.querySelectorAll('dt,.bar,.bars > div'); if (!rows.length) { const txt = card.textContent.toLowerCase(); vis = !t || txt.includes(t) ? 1 : 0; }
+      card.style.display = (!S.sec || S.sec === card.dataset.sec) && (vis || (!t && !S.st)) ? '' : 'none'; shown += card.style.display ? 0 : vis;
+    });
+    document.getElementById('scount').textContent = t || S.st || S.sec ? `${shown} matching rows` : `${total} rows across ${view.querySelectorAll('[data-sec]').length} sections`;
+  };
+  q.oninput = e => { S.q = e.target.value; apply(); };
+  sec.onchange = e => { S.sec = e.target.value; apply(); };
+  st.onchange = e => { S.st = e.target.value; apply(); };
+  document.getElementById('sreset').onclick = () => { state.src = null; coverage(); };
+  apply();
 }
 
 function method() {
