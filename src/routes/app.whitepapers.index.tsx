@@ -141,7 +141,7 @@ function WhitepapersPage() {
               <div className="pc-face pc-front">
                 <div className="pc-id"><b>{x.company}</b><span className="pc-title">{title1(x.title)}</span></div>
                 <p className="pc-desc">{summary(x.desc)}</p>
-                <div className="pc-tags">{x.category && x.category !== "Other" && <span className="pill">{x.category}</span>} <span className="pill">Infiniti</span> <span className="pill">Carbon</span> <span className="pill">{x.company}</span></div>
+                <div className="pc-tags">{x.category && x.category !== "Other" && <span className="pill">{x.category}</span>} <span className="pill">Infiniti</span> <span className="pill">{x.company}</span></div>
                 <div className="pc-foot"><span>{x.host}</span></div>
                 {x.pdf
                   ? <a className="pc-open" href={`/api/public/whitepaper-pdf?slug=${encodeURIComponent(x.slug)}`} target="_blank" rel="noopener" download>Discover the Whitepaper →</a>
