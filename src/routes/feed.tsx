@@ -2,6 +2,21 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import { SiteLayout, meta } from "@/components/site/SiteLayout";
 
+import artAsset from "@/assets/infiniti-android.jpg.asset.json";
+const TINTS = ["#FAFAFA", "#9A9A9A", "#3FD68B", "#FF5A47"];
+function Art({ id }: { id: string }) {
+  let h = 0;
+  for (let k = 0; k < id.length; k++) h = (h * 31 + id.charCodeAt(k)) | 0;
+  const c = TINTS[Math.abs(h) % TINTS.length];
+  return (
+    <div className="fd-art" aria-hidden="true">
+      <img src={artAsset.url} alt="" loading="lazy" decoding="async" />
+      <i style={{ backgroundColor: c, mixBlendMode: "color" }} />
+      <i style={{ backgroundColor: c, mixBlendMode: "soft-light" }} />
+    </div>
+  );
+}
+
 export const Route = createFileRoute("/feed")({
   head: () => meta("Feed — Canton Open Intelligence", "The Canton Signal Feed: the latest news from Canton Network companies, their websites and their public code."),
   component: Feed,
@@ -108,6 +123,7 @@ function Feed() {
         <div className={view === "list" ? "fd-list" : "site-grid fd-grid"}>
           {slice.map((i) => (
             <a className="site-card" key={i.id} href={`/feed/${slugOf(i.title)}`}>
+              <Art id={String(i.id)} />
               <span className="site-kind">{KIND[i.source_type] || i.source_type} · {fmt(i.published_at || i.fetched_at)}</span>
               <h3>{i.title}</h3>
               {i.description && <p>{i.description.length > 180 ? i.description.slice(0, 177) + "…" : i.description}</p>}

@@ -364,3 +364,9 @@ svg text, .recharts-wrapper, .recharts-tooltip-wrapper { font-family: var(--font
   .ci-print-disclosure h4 { font-size: 10pt; margin: 12px 0 2px; }
   .ci-print-footer { position: fixed; left: 0; right: 0; bottom: 0; font-size: 7pt; line-height: 1.3; padding: 4px 0; border-top: 1px solid currentColor; background: var(--background, #fff); }
 }
+
+.fd-grid .site-card,.fd-list .site-card{overflow:hidden}
+.fd-art{position:relative;aspect-ratio:16/10;margin:-20px -20px 14px;overflow:hidden;background:var(--background);border-radius:inherit;border-bottom-left-radius:0;border-bottom-right-radius:0}
+.fd-art img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1) contrast(1.12)}
+.fd-art i{position:absolute;inset:0;pointer-events:none}
+.fd-list .fd-art{display:none}
