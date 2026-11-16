@@ -375,3 +375,12 @@ svg text, .recharts-wrapper, .recharts-tooltip-wrapper { font-family: var(--font
 .fd-list .fd-art{display:none}
 
 .fd-grid .site-card>p,.fd-list .site-card>p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+
+/* Canton Intelligence page */
+.ig-head .ig-back{font-size:13px;color:var(--s-muted,inherit);display:inline-block;margin-bottom:8px}
+.ig-head .ig-h1{font-size:clamp(40px,6vw,64px);font-weight:700;letter-spacing:-.02em;line-height:1.05;margin:0 0 12px;text-align:left}
+.ig .ig-arch{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);padding-bottom:12px}
+.ig .ig-eyebrow{font-size:12px;letter-spacing:.2em;text-transform:uppercase}
+.ig .site-card .ig-row{display:flex;justify-content:space-between;gap:12px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:500}
+.ig .site-card .ig-foot{margin-top:auto;padding-top:8px}
+.ig .fd-grid .site-card{display:flex;flex-direction:column}
