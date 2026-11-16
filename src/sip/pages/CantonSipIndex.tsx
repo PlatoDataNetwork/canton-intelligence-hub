@@ -109,7 +109,7 @@ export default function CantonSipIndex() {
                   CIP anchors 50% in Canton Coin (CC) and splits the other 50% equally across every publicly traded token in the Canton ecosystem that passes the daily liquidity screen — one ticker for the whole Canton token stack.
                 </p>
                 <div className="mt-6 flex flex-wrap gap-3">
-                  <Button asChild size="lg" className="gap-2"><a href="/app/index">Canton Index dashboard <ArrowRight className="h-4 w-4" /></a></Button>
+                  <Button asChild size="lg" className="gap-2"><a href="/app/old-index">Classic index view <ArrowRight className="h-4 w-4" /></a></Button>
                   <Button asChild size="lg" variant="outline"><a href="/cip-index">How CIP works</a></Button>
                 </div>
               </div>

@@ -36,4 +36,4 @@ export const NAV_ICONS: Record<string, string> = {
 };
 
 /** Dashboard pages rendered natively in React; everything else still loads the legacy view. */
-export const NATIVE_PAGES = new Set(["whitepapers", "research", "showcase", "calendar", "feed", "search", "registry", "backtest", "sip-sentiment", "sip-index", "sip-media", "sip-stack", "sip-oracle"]);
+export const NATIVE_PAGES = new Set(["whitepapers", "research", "showcase", "calendar", "feed", "search", "registry", "backtest", "index", "sip-sentiment", "sip-index", "sip-media", "sip-stack", "sip-oracle"]);

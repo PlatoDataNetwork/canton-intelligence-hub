@@ -24,6 +24,7 @@ import { Route as McpRouteImport } from './routes/mcp'
 import { Route as ProposalRouteImport } from './routes/proposal'
 import { Route as ResearchRouteImport } from './routes/research'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as AppChar91indexChar93RouteImport } from './routes/app.[index]'
 import { Route as Char91DotwellKnownChar93OauthProtectedResourceRouteImport } from './routes/[.well-known]/oauth-protected-resource'
 import { Route as ApiAgentRouteImport } from './routes/api/agent'
 import { Route as AppIndexRouteImport } from './routes/app.index'
@@ -140,6 +141,11 @@ const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   id: '/sitemap.xml',
   path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
+} as any)
+const AppChar91indexChar93Route = AppChar91indexChar93RouteImport.update({
+  id: '/index',
+  path: '/index',
+  getParentRoute: () => AppRoute,
 } as any)
 const Char91DotwellKnownChar93OauthProtectedResourceRoute =
   Char91DotwellKnownChar93OauthProtectedResourceRouteImport.update({
@@ -371,6 +377,7 @@ export interface FileRoutesByFullPath {
   '/app/$': typeof AppSplatRoute
   '/app/backtest': typeof AppBacktestRoute
   '/app/calendar': typeof AppCalendarRoute
+  '/app/index': typeof AppChar91indexChar93Route
   '/app/registry': typeof AppRegistryRoute
   '/app/search': typeof AppSearchRoute
   '/app/sip-index': typeof AppSipIndexRoute
@@ -428,6 +435,7 @@ export interface FileRoutesByTo {
   '/app/$': typeof AppSplatRoute
   '/app/backtest': typeof AppBacktestRoute
   '/app/calendar': typeof AppCalendarRoute
+  '/app/index': typeof AppChar91indexChar93Route
   '/app/registry': typeof AppRegistryRoute
   '/app/search': typeof AppSearchRoute
   '/app/sip-index': typeof AppSipIndexRoute
@@ -487,6 +495,7 @@ export interface FileRoutesById {
   '/app/$': typeof AppSplatRoute
   '/app/backtest': typeof AppBacktestRoute
   '/app/calendar': typeof AppCalendarRoute
+  '/app/index': typeof AppChar91indexChar93Route
   '/app/registry': typeof AppRegistryRoute
   '/app/search': typeof AppSearchRoute
   '/app/sip-index': typeof AppSipIndexRoute
@@ -547,6 +556,7 @@ export interface FileRouteTypes {
     | '/app/$'
     | '/app/backtest'
     | '/app/calendar'
+    | '/app/index'
     | '/app/registry'
     | '/app/search'
     | '/app/sip-index'
@@ -604,6 +614,7 @@ export interface FileRouteTypes {
     | '/app/$'
     | '/app/backtest'
     | '/app/calendar'
+    | '/app/index'
     | '/app/registry'
     | '/app/search'
     | '/app/sip-index'
@@ -662,6 +673,7 @@ export interface FileRouteTypes {
     | '/app/$'
     | '/app/backtest'
     | '/app/calendar'
+    | '/app/index'
     | '/app/registry'
     | '/app/search'
     | '/app/sip-index'
@@ -847,6 +859,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/sitemap.xml'
       preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/app/index': {
+      id: '/app/index'
+      path: '/index'
+      fullPath: '/app/index'
+      preLoaderRoute: typeof AppChar91indexChar93RouteImport
+      parentRoute: typeof AppRoute
     }
     '/.well-known/oauth-protected-resource': {
       id: '/.well-known/oauth-protected-resource'
@@ -1142,6 +1161,7 @@ interface AppRouteChildren {
   AppSplatRoute: typeof AppSplatRoute
   AppBacktestRoute: typeof AppBacktestRoute
   AppCalendarRoute: typeof AppCalendarRoute
+  AppChar91indexChar93Route: typeof AppChar91indexChar93Route
   AppRegistryRoute: typeof AppRegistryRoute
   AppSearchRoute: typeof AppSearchRoute
   AppSipIndexRoute: typeof AppSipIndexRoute
@@ -1163,6 +1183,7 @@ const AppRouteChildren: AppRouteChildren = {
   AppSplatRoute: AppSplatRoute,
   AppBacktestRoute: AppBacktestRoute,
   AppCalendarRoute: AppCalendarRoute,
+  AppChar91indexChar93Route: AppChar91indexChar93Route,
   AppRegistryRoute: AppRegistryRoute,
   AppSearchRoute: AppSearchRoute,
   AppSipIndexRoute: AppSipIndexRoute,
