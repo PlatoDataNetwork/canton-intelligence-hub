@@ -13,7 +13,13 @@ import android from "@/assets/android/infiniti-android.jpg.asset.json";
 
 const TINTS = ["#FAFAFA","#9A9A9A","#3FD68B","#FF5A47","#4FB6F5","#B478F5","#FF2E9A","#3B72F0","#8B2FE8","#8A8F99","#3BFF7A","#FFD027","#FF7A1A","#F7A8D8","#3EE8E0","#5B3BF5","#C9A8E8","#8FF0C4","#FFC59B","#FF7A66","#D6203A","#F3A72E","#2E8F92","#6C7CB8","#B6FF2E","#D42EE8","#FF1E56"];
 
-const BIRDS = [b1, b2, b3, b4, b5, b6, b7, b8, b9].map((b) => b.url);
+// Asset URLs are root-relative and only served on the Lovable host; external
+// hosts (canton.w3ai.io) proxy pages but not the asset path, so prefix there.
+const assetUrl = (url: string) =>
+  (typeof location !== "undefined" && /(^|\.)w3ai\.io$/.test(location.hostname) ? "https://canton-ecosystem-compass.lovable.app" : "") + url;
+
+const BIRDS = [b1, b2, b3, b4, b5, b6, b7, b8, b9].map((b) => assetUrl(b.url));
+const ANDROID = assetUrl(android.url);
 
 export type ArchiveDoc = { id: string; kind: string; date: string; author: string; source: string; title: string; desc: string };
 
@@ -105,7 +111,7 @@ export function ResearchArchive({ items, title = "Infiniti Research.", lede = "L
         {slice.map((x) => {
           const inner = (<>
             <div className="ra-img">{art === "android"
-              ? <><img src={android.url} alt="" loading="lazy" style={{ filter: "grayscale(1) contrast(1.12)" }} /><i className="ra-tint" style={{ background: TINTS[hashOf(x.id) % TINTS.length], mixBlendMode: "color" }} /><i className="ra-tint" style={{ background: TINTS[hashOf(x.id) % TINTS.length], mixBlendMode: "soft-light" }} /></>
+              ? <><img src={ANDROID} alt="" loading="lazy" style={{ filter: "grayscale(1) contrast(1.12)" }} /><i className="ra-tint" style={{ background: TINTS[hashOf(x.id) % TINTS.length], mixBlendMode: "color" }} /><i className="ra-tint" style={{ background: TINTS[hashOf(x.id) % TINTS.length], mixBlendMode: "soft-light" }} /></>
               : <img src={birdFor(x.id)} alt="" loading="lazy" />}</div>
             <div className="ra-body">
               <div className="ra-meta"><span>{x.kind}</span><span>{x.source}</span></div>
