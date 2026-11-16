@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { Menu } from "lucide-react";
 import { ThemeToggle } from "@/components/site/ThemeToggle";
 import { LangMenu } from "@/components/site/LangMenu";
@@ -30,6 +30,14 @@ const LINKS = [
 
 export function SiteLayout({ children }: { children: ReactNode }) {
   const [menu, setMenu] = useState(false);
+  // The footer shows one wordmark, recoloured for the active theme.
+  const [footerLogo, setFooterLogo] = useState("/partners/infiniti-signals.svg");
+  useEffect(() => {
+    const read = () => setFooterLogo(document.documentElement.dataset.theme === "light" ? "/partners/infiniti-signals-light.svg" : "/partners/infiniti-signals.svg");
+    read();
+    window.addEventListener("ci:theme-change", read);
+    return () => window.removeEventListener("ci:theme-change", read);
+  }, []);
   return (
     <div className="site">
       <header className="site-nav">
@@ -86,8 +94,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
       <footer className="site-foot">
         <div className="sk-foot">
           <div>
-            <img className="logo-dark" src="/partners/infiniti-signals.svg" alt="Infiniti Signals" width={140} height={20} />
-            <img className="logo-light" src="/partners/infiniti-signals-light.svg" alt="" aria-hidden="true" width={140} height={20} />
+            <img className="sk-foot-logo" src={footerLogo} alt="Infiniti Signals" width={230} height={33} />
             <p>Canton Open Intelligence — free, open and sourced research on the Canton Network.</p>
           </div>
           <div>
