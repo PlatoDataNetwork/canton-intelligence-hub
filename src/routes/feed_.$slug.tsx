@@ -63,7 +63,7 @@ function Story() {
         let host: string | null = null; try { host = new URL(n.url).hostname.replace(/^www\./, ""); } catch { /* ignore */ }
         return { id: n.url, url: n.url, title: n.title, description: null, host, source_type: "site", published_at: n.published || null, fetched_at: n.fetched_at || null };
       })).catch(() => [] as Item[]);
-    Promise.all([synced, official]).then(([a, b]) => { if (live) setItem([...a, ...b].find((i) => feedSlug(i.title || "") === slug) ?? null); });
+    Promise.all([synced, official]).then(([a, b]) => { if (live) { const all = [...a, ...b]; const slugs = all.map((i) => feedSlug(i.title || "")); let k = slugs.indexOf(slug); /* Older shared links (e.g. Muse social posts) used shorter slugs; match them by prefix. */ if (k < 0 && slug.length >= 30) k = slugs.findIndex((x) => x.startsWith(slug)); setItem(k >= 0 ? all[k] : null); } });
     return () => { live = false; };
   }, [slug]);
   useEffect(() => {
