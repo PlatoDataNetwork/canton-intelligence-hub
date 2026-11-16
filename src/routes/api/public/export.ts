@@ -13,6 +13,16 @@ export const Route = createFileRoute("/api/public/export")({
     handlers: {
       OPTIONS: async () => new Response(null, { status: 204, headers: { ...HEADERS, "Access-Control-Allow-Methods": "GET, OPTIONS" } }),
       GET: async ({ request }) => {
+        // External hosts (e.g. canton.w3ai.io) have no privileged key: forward server-side to the Lovable deployment.
+        if (!process.env["SUPABASE_SERVICE_ROLE_KEY"]) {
+          try {
+            const u = new URL(request.url);
+            const r = await fetch(`https://canton-ecosystem-compass.lovable.app/api/public/export${u.search}`, { headers: { "User-Agent": "canton-export-proxy" } });
+            return new Response(r.body, { status: r.status, headers: { ...HEADERS, "Content-Type": "application/json" } });
+          } catch {
+            return Response.json({ error: "Export is unavailable right now." }, { status: 502, headers: HEADERS });
+          }
+        }
         const { supabaseAdmin: db } = await import("@/integrations/supabase/client.server");
         const q = new URL(request.url).searchParams;
         const table = q.get("table");
