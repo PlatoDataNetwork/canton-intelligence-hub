@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 
@@ -39,20 +39,44 @@ export const Route = createFileRoute("/app/whitepapers/")({
   notFoundComponent: () => <main><h1>Whitepapers</h1><p className="lede">Not found.</p></main>,
 });
 
+const PAGE = 12;
+
 function WhitepapersPage() {
   const { data: papers } = useSuspenseQuery(libraryQuery);
   const [q, setQ] = useState("");
   const [cat, setCat] = useState("");
+  const [src, setSrc] = useState("");
+  const [sort, setSort] = useState("az");
+  const [view, setView] = useState<"grid" | "list">("grid");
+  const [page, setPage] = useState(1);
+  useEffect(() => { const v = localStorage.getItem("ci-whitepapers-view"); if (v === "list" || v === "grid") setView(v); }, []);
+  const pick = (v: "grid" | "list") => { setView(v); localStorage.setItem("ci-whitepapers-view", v); };
+
   const cats = useMemo(() => [...new Set(papers.map((p) => p.category || "White paper"))].sort(), [papers]);
+  const srcs = useMemo(() => [...new Set(papers.map((p) => p.company))].sort(), [papers]);
   const companies = useMemo(() => new Set(papers.map((p) => p.pid)).size, [papers]);
   const readable = papers.filter((p) => p.text || p.pdf).length;
-  const shown = papers.filter((p) => (!cat || (p.category || "White paper") === cat) && (!q || `${p.company} ${p.title} ${p.desc} ${p.host}`.toLowerCase().includes(q.toLowerCase())));
+  const shown = useMemo(() => {
+    const t = q.trim().toLowerCase();
+    const out = papers.filter((p) => {
+      if (t && !`${p.company} ${p.title} ${p.desc} ${p.host}`.toLowerCase().includes(t)) return false;
+      if (cat && (p.category || "White paper") !== cat) return false;
+      if (src && p.company !== src) return false;
+      return true;
+    });
+    if (sort === "za") out.sort((a, b) => b.title.localeCompare(a.title));
+    else if (sort === "co") out.sort((a, b) => a.company.localeCompare(b.company) || a.title.localeCompare(b.title));
+    else out.sort((a, b) => a.title.localeCompare(b.title));
+    return out;
+  }, [papers, q, cat, src, sort]);
+  useEffect(() => setPage(1), [q, cat, src, sort]);
+  const pages = Math.max(1, Math.ceil(shown.length / PAGE));
+  const slice = shown.slice((page - 1) * PAGE, page * PAGE);
 
   return (
-    <main>
-      <div className="eyebrow">Signals</div>
-      <h1>Whitepapers</h1>
-      <p className="lede">Canton research plus {papers.length.toLocaleString()} white papers from Canton and {(companies - 1).toLocaleString()} registry companies — {readable.toLocaleString()} readable here.</p>
+    <main className="ra">
+      <h1 className="ra-title">Canton Whitepapers.</h1>
+      <p className="ra-lede">Canton research plus {papers.length.toLocaleString()} white papers from Canton and {(companies - 1).toLocaleString()} registry companies — {readable.toLocaleString()} readable here.</p>
       <div className="rs-grid">
         {FEATURED.map((x) => (
           <div key={x.slug} className="rs-card">
@@ -66,17 +90,26 @@ function WhitepapersPage() {
           </div>
         ))}
       </div>
-      <h2 style={{ margin: "0 0 10px" }}>Canton and registry company white papers</h2>
-      <div className="ci-filter">
-        <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search companies or papers" aria-label="Search companies or papers" />
-        <select value={cat} onChange={(e) => setCat(e.target.value)} aria-label="Filter by category">
-          <option value="">All categories</option>
-          {cats.map((c) => <option key={c}>{c}</option>)}
-        </select>
-        <span className="pill">{shown.length} of {papers.length}</span>
+      <div className="ra-head"><span>White papers</span></div>
+      <div className="ra-bar">
+        <label className="ra-search">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+          <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search companies or papers..." aria-label="Search companies or papers" />
+        </label>
+        <select value={cat} onChange={(e) => setCat(e.target.value)} aria-label="Category"><option value="">All Categories</option>{cats.map((c) => <option key={c}>{c}</option>)}</select>
+        <select value={src} onChange={(e) => setSrc(e.target.value)} aria-label="Company"><option value="">All Companies</option>{srcs.map((c) => <option key={c}>{c}</option>)}</select>
+        <select value={sort} onChange={(e) => setSort(e.target.value)} aria-label="Sort"><option value="az">A–Z</option><option value="za">Z–A</option><option value="co">By Company</option></select>
+        <div className="ra-views" role="group" aria-label="Layout">
+          <button type="button" className={view === "grid" ? "on" : ""} onClick={() => pick("grid")} aria-label="Grid view" aria-pressed={view === "grid"}>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" /></svg>
+          </button>
+          <button type="button" className={view === "list" ? "on" : ""} onClick={() => pick("list")} aria-label="List view" aria-pressed={view === "list"}>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01" /></svg>
+          </button>
+        </div>
       </div>
-      <div className="pgrid">
-        {shown.map((x) => (
+      <div className={view === "grid" ? "ra-grid" : "ra-list"}>
+        {slice.map((x) => (
           <div key={x.slug} className="pcard static">
             <div className="pc-inner">
               <div className="pc-face pc-front">
@@ -92,6 +125,14 @@ function WhitepapersPage() {
           </div>
         ))}
       </div>
+      {!shown.length && <p className="ra-lede">Nothing matched. Try a shorter word or clear a filter.</p>}
+      {pages > 1 && (
+        <nav className="ra-pages" aria-label="Pages">
+          <button type="button" disabled={page === 1} onClick={() => setPage(page - 1)}>Prev</button>
+          {Array.from({ length: pages }, (_, i) => i + 1).filter((n) => n === 1 || n === pages || Math.abs(n - page) <= 2).map((n, i, a) => <span key={n} style={{ display: "contents" }}>{i > 0 && n - (a[i - 1] ?? n) > 1 && <span className="ra-gap">…</span>}<button type="button" key={n} className={n === page ? "on" : ""} onClick={() => setPage(n)}>{n}</button></span>)}
+          <button type="button" disabled={page === pages} onClick={() => setPage(page + 1)}>Next</button>
+        </nav>
+      )}
     </main>
   );
 }
