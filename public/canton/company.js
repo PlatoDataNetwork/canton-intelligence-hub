@@ -268,8 +268,8 @@
       <div class="chart-heading"><h3>Price history · ${days === 365 ? '1 year' : days + ' days'}</h3>${h.seg(String(days), [['7', '7D'], ['30', '30D'], ['90', '90D'], ['365', '1Y']], 'marketPeriod')}</div>${chart ? lineChart(chart.prices, m.name) : loading('Historical chart loading', 'Current market metrics are already available.')}<div class="market-foot"><span>24h range ${money(m.low_24h)} – ${money(m.high_24h)}</span><span>Total supply ${m.total_supply == null ? '—' : h.num(Math.round(m.total_supply))}</span><span>Max supply ${m.max_supply == null ? 'Unbounded / not reported' : h.num(Math.round(m.max_supply))}</span><a href="https://www.coingecko.com/en/coins/${h.esc(asset.id)}" target="_blank" rel="noopener noreferrer">Open asset profile ↗</a></div>`;
   }
   async function loadMarket(asset, mount, version) {
-    const { id, state, h } = C, days = Number(state.marketDays || 30), key = asset.id;
-    const valid = () => version === renderVersion && mount.isConnected && C.id === id && Number(C.state.marketDays || 30) === days && (selectedAssets[C.id] || MARKET_ASSETS[C.id])?.id === key;
+    const { id, state, h } = C, days = Number(state.marketDays || 365), key = asset.id;
+    const valid = () => version === renderVersion && mount.isConnected && C.id === id && Number(C.state.marketDays || 365) === days && (selectedAssets[C.id] || MARKET_ASSETS[C.id])?.id === key;
     try {
       let m = cache.market.get(key);
       if (!m || Date.now() - m.fetched > 5 * 60e3) {
@@ -502,7 +502,7 @@
     if (tab === 'brief' || tab === 'web') { const website = C.p.links.find(l => l.type === 'website'), m = document.getElementById('webMount'); if (website && m) loadWebsite(m, website.url, tab === 'brief', renderVersion); }
   }
   function render(context) {
-    C = context; if (C.state.companyTab === 'engineering') C.state.companyTab = 'github'; C.state.companyTab = TABS.some(t => t[0] === C.state.companyTab) ? C.state.companyTab : 'brief'; C.state.companyPeriod ||= '90d'; C.state.marketDays ||= '30';
+    C = context; if (C.state.companyTab === 'engineering') C.state.companyTab = 'github'; C.state.companyTab = TABS.some(t => t[0] === C.state.companyTab) ? C.state.companyTab : 'brief'; C.state.companyPeriod ||= '90d'; C.state.marketDays ||= '365';
     const version = ++renderVersion;
     C.view.innerHTML = (C.state.companyTab === 'analyst' ? companyTabs() : projectHeader()) + '<div id="companyContent" class="company-content"></div>';
     document.querySelectorAll('.company-tabs button').forEach(b => b.onclick = () => { C.state.companyTab = b.dataset.tab; const h = CIH.hash.split('?')[0] + '?tab=' + b.dataset.tab; if (CIH.hash !== h && /^#\/project\//.test(CIH.hash)) { window.__ciKeepScroll = true; CIH.hash = h; } else render(context); });
