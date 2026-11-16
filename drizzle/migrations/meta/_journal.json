@@ -57,6 +57,20 @@
       "when": 1794753669506,
       "tag": "0007_migration",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1794840593900,
+      "tag": "0008_ready_article_urls",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1794840728930,
+      "tag": "0009_ready_article_urls",
+      "breakpoints": true
     }
   ]
 }

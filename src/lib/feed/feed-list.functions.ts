@@ -6,7 +6,7 @@ import { canonStory } from "@/lib/feed-total";
 /* Compact, server-built list of every public Feed card (saved stories + official registry news, de-duplicated),
    so the /feed page renders its cards in the first HTML instead of downloading ~3 MB in the browser. */
 export type FeedCard = { id: string; url: string; title: string; description: string | null; host: string | null; source_type: string; published_at: string | null; fetched_at: string | null; project_ids?: string[] };
-export type FeedList = { items: FeedCard[]; projects: { id: string; name: string; website?: string }[] };
+export type FeedList = { items: FeedCard[]; projects: { id: string; name: string; website?: string }[]; ready?: string[] };
 
 let cache: { at: number; data: FeedList } | null = null;
 const clip = (s: string | null) => (s && s.length > 240 ? s.slice(0, 240) + "…" : s);
@@ -24,8 +24,18 @@ async function loadFeedList(): Promise<FeedList> {
   for (let from = 0; from < 5000; from += 1000) {
     pages.push(Promise.resolve(db.from("feed_items").select("id,url,title,description,host,source_type,project_ids,published_at,fetched_at").order("published_at", { ascending: false, nullsFirst: false }).order("id").range(from, from + 999)).then((r) => { if (r.error) throw r.error; return (r.data ?? []) as FeedCard[]; }));
   }
+  const readyP = (async () => {
+    const out: string[] = [];
+    for (let from = 0; from < 20000; from += 1000) {
+      const r = await db.rpc("ready_article_urls").range(from, from + 999);
+      if (r.error) throw r.error;
+      out.push(...((r.data ?? []) as string[]));
+      if ((r.data ?? []).length < 1000) break;
+    }
+    return out;
+  })().catch(() => null);
   const regP = fetch(`${origin}/canton/data/registry.json`).then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
-  const [rows, reg] = await Promise.all([Promise.all(pages).then((p) => p.flat()), regP]);
+  const [rows, reg, ready] = await Promise.all([Promise.all(pages).then((p) => p.flat()), regP, readyP]);
   const R = reg as { projects?: { id: string; name: string; website?: string }[]; news?: { url: string; title: string; published?: string; fetched_at?: string; projects?: { id: string }[] }[] };
   const official = (R.news || []).map((n): FeedCard => {
     let host = ""; try { host = new URL(n.url).hostname.replace(/^www\./, ""); } catch { /* blank */ }
@@ -36,12 +46,23 @@ async function loadFeedList(): Promise<FeedList> {
     .filter((i) => /^https:\/\//i.test(i.url) && i.title?.trim() && !seen.has(canonStory(i.url)) && !!seen.add(canonStory(i.url)))
     .map((i) => ({ ...i, description: clip(i.description) }));
   const projects = (R.projects || []).map((p) => ({ id: p.id, name: p.name, ...(p.website ? { website: p.website } : {}) }));
-  const data = { items, projects };
+  const data: FeedList = { items, projects, ...(ready ? { ready } : {}) };
   if (items.length) cache = { at: Date.now(), data };
   return data;
 }
 
-export const getFeedList = createServerFn({ method: "GET" }).handler(() => loadFeedList());
+export { loadFeedList };
+
+/* Cards whose full article is saved; stories still waiting on a rewrite stay hidden from the lists
+   (their story pages keep working for existing links). If the ready list can't be read, show everything. */
+export async function readyCards(): Promise<FeedList> {
+  const d = await loadFeedList();
+  if (!d.ready) return { items: d.items, projects: d.projects };
+  const ok = new Set(d.ready.map(canonStory));
+  return { items: d.items.filter((i) => ok.has(canonStory(i.url))), projects: d.projects };
+}
+
+export const getFeedList = createServerFn({ method: "GET" }).handler(() => readyCards());
 
 export type FeedStory = { item: FeedCard | null; article: { markdown: string; sourceUrl?: string; author?: string; truncated?: boolean } | null };
 

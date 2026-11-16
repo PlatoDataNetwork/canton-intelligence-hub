@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import { LayoutGrid, List } from "lucide-react";
 import { SiteLayout, meta } from "@/components/site/SiteLayout";
-import { getFeedList } from "@/lib/feed/feed-list.functions";
+import { getIntelligenceList } from "@/lib/intelligence/intelligence.functions";
 
 import artUrl from "@/assets/infiniti-android-card.jpg";
 const TINTS = ["#1E5BFF", "#18E04A", "#19D9D0", "#FF1F3D", "#2B8CFF", "#3A2BFF", "#FF2E7A", "#C8F51A"];
@@ -21,7 +21,7 @@ function Art({ id }: { id: string }) {
 
 export const Route = createFileRoute("/intelligence")({
   head: () => meta("Canton Intelligence — Canton Open Intelligence", "Canton Intelligence: an archive of every Canton signal, with news from ecosystem companies, their websites and their public code."),
-  loader: () => getFeedList(),
+  loader: () => getIntelligenceList(),
   staleTime: 60_000,
   component: Intelligence,
 });
@@ -154,7 +154,7 @@ function Intelligence() {
         {!items && !err && <p className="site-p">Loading signals…</p>}
         <div className={view === "list" ? "fd-list" : "site-grid fd-grid"}>
           {slice.map((i) => (
-            <a className="site-card" key={i.id} href={`/feed/${slugOf(i.title)}`}>
+            <a className="site-card" key={i.id} href={`/intelligence/${slugOf(i.title)}`}>
               <Art id={String(i.id)} />
               <span className="ig-row"><span>Canton Feed</span><span>{KIND[i.source_type] || i.source_type}</span></span>
               <h3>{i.title}</h3>

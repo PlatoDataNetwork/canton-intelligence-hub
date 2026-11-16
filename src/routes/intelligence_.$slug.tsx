@@ -1,0 +1,100 @@
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { Fragment, useEffect, useState, type ReactNode } from "react";
+import { SiteLayout } from "@/components/site/SiteLayout";
+import { feedSlug } from "@/lib/feed-slug";
+import { DISCLOSURE_SHORT } from "@/lib/disclosure";
+import { getIntelligenceStory } from "@/lib/intelligence/intelligence.functions";
+
+type Item = { id: string; url: string; title: string; description: string | null; host: string | null; source_type: string; published_at: string | null; fetched_at: string | null };
+type Article = { markdown: string; sourceUrl?: string; author?: string; truncated?: boolean };
+
+const articleApi = () => (/(^|\.)w3ai\.io$/.test(location.hostname) ? "https://canton-ecosystem-compass.lovable.app" : "") + "/api/public/canton-article";
+const title = (s: string) => s.replace(/-/g, " ").replace(/^\w/, (c) => c.toUpperCase());
+
+export const Route = createFileRoute("/intelligence_/$slug")({
+  head: ({ params }) => {
+    const t = `${title(params.slug)} — Canton Intelligence`;
+    const d = "A Canton Intelligence story with full source attribution, from Canton Open Intelligence.";
+    return { meta: [{ title: t }, { name: "description", content: d }, { property: "og:title", content: t }, { property: "og:description", content: d }, { property: "og:type", content: "article" }, { name: "twitter:card", content: "summary" }] };
+  },
+  loader: ({ params }) => getIntelligenceStory({ data: { slug: params.slug } }),
+  staleTime: 60_000,
+  component: Story,
+});
+
+const KIND: Record<string, string> = { github: "GitHub", muse: "Infiniti Briefing", search: "News", site: "Website", web: "Web" };
+const fmt = (d: string | null) => (d ? new Date(d).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" }) : "Date unavailable");
+
+function inline(s: string): ReactNode[] {
+  const out: ReactNode[] = [];
+  const re = /\[([^\]]+)\]\((https?:[^)\s]+)\)|\*\*([^*]+)\*\*/g;
+  let last = 0, m: RegExpExecArray | null, k = 0;
+  while ((m = re.exec(s))) {
+    if (m.index > last) out.push(s.slice(last, m.index));
+    out.push(m[1] ? <a key={k++} href={m[2]} target="_blank" rel="noopener noreferrer">{m[1]}</a> : <strong key={k++}>{m[3]}</strong>);
+    last = re.lastIndex;
+  }
+  out.push(s.slice(last));
+  return out;
+}
+
+function Markdown({ text, skip }: { text: string; skip: string }) {
+  const blocks = text.replace(/\r/g, "").split(/\n{2,}/).map((b) => b.trim()).filter(Boolean);
+  return (
+    <>
+      {blocks.map((b, i) => {
+        const h = b.match(/^(#{1,6})\s+(.*)$/);
+        if (h) { if ((h[2] ?? "").trim() === skip.trim()) return null; return (h[1] ?? "").length <= 2 ? <h2 key={i} className="site-h2" style={{ fontSize: 22, marginTop: 28 }}>{inline(h[2] ?? "")}</h2> : <h3 key={i} style={{ marginTop: 20 }}>{inline(h[2] ?? "")}</h3>; }
+        const lines = b.split("\n");
+        if (lines.every((l) => /^\s*([-*]|\d+\.)\s+/.test(l))) return <ul key={i} className="site-p">{lines.map((l, j) => <li key={j}>{inline(l.replace(/^\s*([-*]|\d+\.)\s+/, ""))}</li>)}</ul>;
+        return <p key={i} className="site-p">{lines.map((l, j) => <Fragment key={j}>{j > 0 && " "}{inline(l)}</Fragment>)}</p>;
+      })}
+    </>
+  );
+}
+
+function Story() {
+  const loaded: { item: Item | null; article: Article | null } = Route.useLoaderData() ?? { item: null, article: null };
+  const item = loaded.item;
+  const [article, setArticle] = useState<Article | null>(loaded.article);
+  const [artErr, setArtErr] = useState("");
+  useEffect(() => {
+    setArticle(loaded.article); setArtErr("");
+    if (!item || loaded.article) return;
+    let live = true;
+    fetch(articleApi(), { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ url: item.url }) })
+      .then(async (r) => { const d = await r.json().catch(() => null); if (!r.ok || !d?.article?.markdown) throw new Error(d?.error || "The full article could not be retrieved."); return d.article as Article; })
+      .then((a) => live && setArticle(a)).catch((e) => live && setArtErr(e.message));
+    return () => { live = false; };
+  }, [item, loaded.article]);
+
+  return (
+    <SiteLayout>
+      <article className="site-sec" style={{ maxWidth: 780, margin: "0 auto" }}>
+        <p className="site-p"><Link to="/intelligence">← Canton Intelligence</Link></p>
+        {item === null && (<><h1 className="site-h1" style={{ textAlign: "left" }}>Story not found</h1><p className="site-p">This story is no longer in the archive. <Link to="/intelligence">Browse Canton Intelligence</Link>.</p></>)}
+        {item && (
+          <>
+            <div className="site-eyebrow">{KIND[item.source_type] || item.source_type} · {fmt(item.published_at || item.fetched_at)}</div>
+            <h1 className="site-h1" style={{ textAlign: "left", fontSize: "clamp(28px, 4vw, 44px)" }}>{item.title}</h1>
+            <p className="site-p">{item.host ? `${item.host} · ` : ""}<a href={item.url} target="_blank" rel="noopener noreferrer">Read at source ↗</a></p>
+            {item.description && <p className="site-p" style={{ fontSize: 17 }}>{item.description}</p>}
+            <div style={{ marginTop: 24 }}>
+              {!article && !artErr && <p className="site-p">Preparing the full article…</p>}
+              {artErr && <p className="site-p">Full article unavailable: {artErr}</p>}
+              {article && <Markdown text={article.markdown} skip={item.title} />}
+              {article?.truncated && <p className="site-p">This source was too long to show in full. Open the original for the complete page.</p>}
+            </div>
+            <section className="site-card" style={{ marginTop: 32 }}>
+              <h3>Sources &amp; attribution</h3>
+              <p>Published {fmt(item.published_at || item.fetched_at)}{item.host ? ` by ${item.host}` : ""}. Source: <a href={article?.sourceUrl || item.url} target="_blank" rel="noopener noreferrer">{article?.sourceUrl || item.url}</a></p>
+              <p>This story summarizes the reporting of the publisher named above and links to the original. All rights in the underlying reporting remain with that publisher.</p>
+              <h3 style={{ marginTop: 20 }}>DMCA disclaimer</h3>
+              <p>{DISCLOSURE_SHORT}</p>
+            </section>
+          </>
+        )}
+      </article>
+    </SiteLayout>
+  );
+}
