@@ -38,6 +38,7 @@
   .cx-side h3{margin:0 0 10px;font-size:15px}
   .cx-kv{display:grid;grid-template-columns:110px 1fr;gap:6px 10px;font:12px var(--mono)}
   .cx-kv span{color:var(--ink3)} .cx-kv code{color:var(--ink);word-break:break-all;white-space:pre-wrap}
+  .cx-disc{margin-top:14px;padding-top:10px;border-top:1px solid var(--line);font:11px/1.65 var(--mono);color:var(--ink3)}
   .cx-rounds{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-top:18px}
   .cx-round{flex:0 0 auto;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:12px var(--mono);color:var(--ink2)}
   .cx-grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:14px;margin-top:18px}
@@ -53,7 +54,7 @@
   .cx-spark{position:relative} .cx-sparkl{display:flex;justify-content:space-between;font:10px var(--mono);color:var(--ink3);margin:-12px 2px 18px}
   .cx-round b{display:block;color:var(--ink);font-size:14px}`;
 
-  let hist14 = [], hist6m = null, span = 1825;
+  let hist14 = [], hist6m = null, span = 1825, selId = null;
   function drawSpark() {
     const el = document.getElementById('cxSpark'); if (!el) return;
     const src = span <= 14 || !hist6m ? hist14 : hist6m, h = src.slice(-span), mx = Math.max(1, ...h.map(d => d.tx_count));
@@ -80,7 +81,7 @@
     const f = filt.toLowerCase();
     const list = rows.filter(r => !f || JSON.stringify(r.raw).toLowerCase().includes(f));
     el.innerHTML = `<div class="cx-row cx-head"><span>Time</span><span>${tab === 'transfers' ? 'Sender' : 'Update ID'}</span><span>${tab === 'transfers' ? 'Receiver' : 'Type'}</span><span style="text-align:right">${tab === 'transfers' ? 'Amount' : 'Round'}</span></div>` +
-      (list.map(r => `<div class="cx-row${r.fresh ? ' new' : ''}" data-id="${esc(r.id)}"><span class="t">${ago(r.time)}</span><span title="${esc(r.a)}">${esc(short(r.a))}</span><span title="${esc(r.b)}">${esc(short(r.b))}</span><span class="amt">${esc(r.amt)}</span></div>`).join('') || `<p class="src" style="padding:16px">${rows.length ? 'Nothing in the live feed matches that.' : 'Loading live activity…'}</p>`);
+      (list.map(r => `<div class="cx-row${r.fresh ? ' new' : ''}${r.id === selId ? ' sel' : ''}" data-id="${esc(r.id)}"><span class="t">${ago(r.time)}</span><span title="${esc(r.a)}">${esc(short(r.a))}</span><span title="${esc(r.b)}">${esc(short(r.b))}</span><span class="amt">${esc(r.amt)}</span></div>`).join('') || `<p class="src" style="padding:16px">${rows.length ? 'Nothing in the live feed matches that.' : 'Loading live activity…'}</p>`);
     rows.forEach(r => r.fresh = false);
     document.getElementById('cxCount').textContent = list.length + ' shown';
     feedStats();
@@ -120,7 +121,8 @@
   }
   function detail(r) {
     const s = document.getElementById('cxSide');
-    s.innerHTML = `<h3>${tab === 'transfers' ? 'Transfer' : 'Ledger update'}</h3><div class="cx-kv">${Object.entries(r.raw).filter(([, v]) => v !== null && v !== '').map(([k, v]) => `<span>${esc(k.replace(/_/g, ' '))}</span><code>${esc(typeof v === 'object' ? JSON.stringify(v, null, 1) : String(v))}</code>`).join('')}</div>`;
+    s.innerHTML = `<h3>${tab === 'transfers' ? 'Transfer' : 'Ledger update'}</h3><div class="cx-kv">${Object.entries(r.raw).filter(([, v]) => v !== null && v !== '').map(([k, v]) => `<span>${esc(k.replace(/_/g, ' '))}</span><code>${esc(typeof v === 'object' ? JSON.stringify(v, null, 1) : String(v))}</code>`).join('')}</div>
+    <div class="cx-disc">Source: Lighthouse by CantonLoop, Canton's public feed.<br>Infiniti Markets LLC does not verify or audit records.<br>Not affiliated with Canton Network or DigitalAsset.<br>Information only — not investment advice or an offer.</div>`;
   }
   async function poll() {
     if (!alive) return;
@@ -130,13 +132,17 @@
         const t = tab, list = (j[t] || []).map(x => norm(t, x));
         const first = !rows.length;
         list.reverse().forEach(r => { if (!seen.has(r.id)) { seen.add(r.id); r.fresh = !first; rows.unshift(r); } });
-        rows = rows.slice(0, 200); draw(); setMsg('');
+        rows = rows.slice(0, 200);
+        if (first && rows.length) selId = rows[0].id;
+        draw();
+        if (first && rows.length) detail(rows[0]);
+        setMsg('');
       } catch (e) { setMsg(e.message); }
     }
     timer = setTimeout(poll, 12000);
   }
   const setMsg = m => { const e = document.getElementById('cxMsg'); if (e) e.textContent = m; };
-  function switchTab(t) { tab = t; rows = []; seen.clear(); document.querySelectorAll('.cx-tab').forEach(b => b.classList.toggle('on', b.dataset.t === t)); draw(); clearTimeout(timer); poll(); }
+  function switchTab(t) { tab = t; rows = []; seen.clear(); selId = null; document.querySelectorAll('.cx-tab').forEach(b => b.classList.toggle('on', b.dataset.t === t)); draw(); clearTimeout(timer); poll(); }
   async function lookup(q) {
     const s = document.getElementById('cxSide'); s.innerHTML = '<p class="src">Searching the network…</p>';
     try {
@@ -148,7 +154,7 @@
 
   window.CantonExplorer = {
     render({ view, esc: e }) {
-      esc = e; alive = true; paused = false; rows = []; seen.clear(); filt = '';
+      esc = e; alive = true; paused = false; rows = []; seen.clear(); filt = ''; selId = null;
       if (!document.getElementById('cxCss')) document.head.insertAdjacentHTML('beforeend', `<style id="cxCss">${CSS}</style>`);
       view.innerHTML = `<div class="eyebrow">Intelligence</div><h1>Canton Explorer</h1><p class="lede">Live activity on the Canton Network: totals, the last 14 days, and every new transfer and ledger update as it lands.</p>
       <div class="cx-stats" id="cxStats">${'<div class="cx-stat"><small>Loading</small><b>…</b></div>'.repeat(15)}</div>
@@ -174,7 +180,7 @@
       const q = document.getElementById('cxQ');
       q.oninput = () => { filt = q.value.trim(); draw(); };
       q.onkeydown = ev => { if (ev.key === 'Enter' && q.value.trim()) lookup(q.value.trim()); };
-      document.getElementById('cxFeed').onclick = ev => { const row = ev.target.closest('.cx-row[data-id]'); if (!row) return; document.querySelectorAll('.cx-row.sel').forEach(x => x.classList.remove('sel')); row.classList.add('sel'); const r = rows.find(x => x.id === row.dataset.id); if (r) detail(r); };
+      document.getElementById('cxFeed').onclick = ev => { const row = ev.target.closest('.cx-row[data-id]'); if (!row) return; document.querySelectorAll('.cx-row.sel').forEach(x => x.classList.remove('sel')); row.classList.add('sel'); selId = row.dataset.id; const r = rows.find(x => x.id === row.dataset.id); if (r) detail(r); };
       poll();
     },
     destroy() { alive = false; clearTimeout(timer); },
