@@ -32,7 +32,6 @@ import { canonStory } from "@/lib/feed-total";
 const fmt = (d: string | null) => (d ? new Date(d).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" }) : "Date unavailable");
 
 const PER = 24;
-const SPAN: Record<string, number> = { day: 864e5, week: 7 * 864e5, month: 30 * 864e5 };
 const TOPICS = ["Ecosystem", "Product", "Partnerships", "Funding", "Regulation", "Security"];
 // Same topic detection as the dashboard Signal Feed.
 const topicOf = (i: Item) => {
@@ -54,7 +53,6 @@ function Feed() {
   const [project, setProject] = useState("");
   const [topic, setTopic] = useState("");
   const [regProjects, setRegProjects] = useState<RegProject[]>([]);
-  const [time, setTime] = useState("");
   const [sort, setSort] = useState("new");
   const [view, setView] = useState<"grid" | "list">("grid");
   const [page, setPage] = useState(1);
@@ -89,7 +87,7 @@ function Feed() {
   }, [items, names]);
   const when = (i: Item) => Date.parse(i.published_at || i.fetched_at || "") || 0;
   const shown = useMemo(() => {
-    const t = q.trim().toLowerCase(), now = Date.now(), span = SPAN[time];
+    const t = q.trim().toLowerCase();
     const r = (items || []).filter((i) => {
       if (kind && i.source_type !== kind) return false;
       if (source) {
@@ -102,15 +100,14 @@ function Feed() {
       if (project === "__network" && (i.project_ids || []).length) return false;
       if (project && project !== "__network" && !(i.project_ids || []).includes(project)) return false;
       if (topic && topicOf(i) !== topic) return false;
-      if (span && (!when(i) || now - when(i) > span)) return false;
       return !t || `${i.title} ${i.description || ""} ${i.host || ""} ${(i.project_ids || []).map((id) => names.get(id) || "").join(" ")}`.toLowerCase().includes(t);
     });
     return r.sort((a, b) => (sort === "old" ? when(a) - when(b) : sort === "az" ? a.title.localeCompare(b.title) : when(b) - when(a)));
-  }, [items, kind, source, project, topic, time, q, sort, names]);
+  }, [items, kind, source, project, topic, q, sort, names]);
   const pages = Math.max(1, Math.ceil(shown.length / PER));
   const cur = Math.min(page, pages);
   const slice = shown.slice((cur - 1) * PER, cur * PER);
-  const reset = () => { setQ(""); setKind(""); setSource(""); setProject(""); setTopic(""); setTime(""); setSort("new"); setPage(1); };
+  const reset = () => { setQ(""); setKind(""); setSource(""); setProject(""); setTopic(""); setSort("new"); setPage(1); };
   const go = (n: number) => { setPage(n); window.scrollTo({ top: 0, behavior: "smooth" }); };
   const nums: (number | "…")[] = [];
   for (let n = 1; n <= pages; n++) if (n === 1 || n === pages || Math.abs(n - cur) <= 1) nums.push(n); else if (nums[nums.length - 1] !== "…") nums.push("…");
@@ -145,9 +142,6 @@ function Feed() {
             <option value="">All topics</option>
             {TOPICS.map((t) => <option key={t} value={t}>{t}</option>)}
           </select>
-          <select className="fd-sel" aria-label="Filter by time" value={time} onChange={(e) => { setTime(e.target.value); setPage(1); }}>
-            <option value="">Any time</option><option value="day">Last 24 hours</option><option value="week">Last 7 days</option><option value="month">Last 30 days</option>
-          </select>
           <select className="fd-sel" aria-label="Sort" value={sort} onChange={(e) => { setSort(e.target.value); setPage(1); }}>
             <option value="new">Newest first</option><option value="old">Oldest first</option><option value="az">Title A–Z</option>
           </select>
@@ -168,7 +162,7 @@ function Feed() {
         {items && (
           <div className="fd-count">
             <span>{shown.length ? `Showing ${(cur - 1) * PER + 1}–${Math.min(cur * PER, shown.length)} of ${shown.length} signals` : "No signals match these filters"}</span>
-            {(q || kind || source || project || topic || time || sort !== "new") && <button type="button" className="fd-clear" onClick={reset}>Clear filters</button>}
+            {(q || kind || source || project || topic || sort !== "new") && <button type="button" className="fd-clear" onClick={reset}>Clear filters</button>}
           </div>
         )}
         {err && <p className="site-p">The feed is unavailable right now. Please try again shortly.</p>}
