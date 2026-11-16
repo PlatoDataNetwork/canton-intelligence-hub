@@ -54,6 +54,17 @@ function summary(s: string) {
   return cut.replace(/[\s.,;:…\-–—()]+$/, "") + ".";
 }
 
+// Paper titles are shown on one line only, so cut them at a word boundary.
+const TITLEMAX = 42;
+function title1(s: string) {
+  const t = (s || "").replace(/\s+/g, " ").trim();
+  if (t.length <= TITLEMAX) return t;
+  let cut = t.slice(0, TITLEMAX);
+  const sp = cut.lastIndexOf(" ");
+  if (sp > TITLEMAX * 0.6) cut = cut.slice(0, sp);
+  return cut.replace(/[\s.,;:…\-–—()]+$/, "");
+}
+
 function WhitepapersPage() {
   const { data: papers } = useSuspenseQuery(libraryQuery);
   const [q, setQ] = useState("");
@@ -128,7 +139,7 @@ function WhitepapersPage() {
           <div key={x.slug} className="pcard static">
             <div className="pc-inner">
               <div className="pc-face pc-front">
-                <div className="pc-id"><b>{x.company}</b><span className="pc-title">{x.title}</span></div>
+                <div className="pc-id"><b>{x.company}</b><span className="pc-title">{title1(x.title)}</span></div>
                 <p className="pc-desc">{summary(x.desc)}</p>
                 <div className="pc-tags">{x.category && x.category !== "Other" && <span className="pill">{x.category}</span>} <span className="pill">Infiniti</span> <span className="pill">Carbon</span> <span className="pill">{x.company}</span></div>
                 <div className="pc-foot"><span>{x.host}</span></div>
