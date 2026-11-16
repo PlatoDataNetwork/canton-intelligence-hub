@@ -57,6 +57,7 @@ a.sk-row:hover,a.sk-row:focus-visible{background:color-mix(in oklab,var(--primar
 .sk-foot{max-width:1200px;margin:0 auto;padding:48px 24px 24px;display:grid;grid-template-columns:1.4fr repeat(2,minmax(0,1fr));gap:32px}
 .sk-foot h4{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted-foreground);margin:0 0 12px;font-weight:500}
 .sk-foot nav{display:flex;flex-direction:column;gap:8px}
+.sk-foot .sk-foot-cols{display:grid;grid-template-columns:1fr 1fr;gap:8px 20px}
 .sk-foot a{color:var(--foreground);font-size:14px;text-decoration:none}
 .sk-foot a:hover,.sk-foot a:focus-visible{color:var(--primary)}
 .sk-foot p{color:var(--muted-foreground);font-size:14px;max-width:38ch;margin:8px 0 0}
@@ -76,6 +77,7 @@ a.sk-row:hover,a.sk-row:focus-visible{background:color-mix(in oklab,var(--primar
   .sk-doc-nav a{white-space:nowrap;border-left:0;border-bottom:2px solid transparent;margin:0 0 -1px}
   .sk-doc-nav a:hover{border-bottom-color:var(--primary)}
   .sk-foot{grid-template-columns:1fr 1fr}.sk-foot>div:first-child{grid-column:1/-1}
+  .sk-foot .sk-foot-cols{grid-template-columns:1fr}
 }
 @media (max-width:600px){
   .sk-bento{grid-template-columns:1fr}.sk-bento>.sk-feature{grid-column:auto}

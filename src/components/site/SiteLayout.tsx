@@ -100,7 +100,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
           </div>
           <div>
             <h4>Website</h4>
-            <nav aria-label="Footer website">
+            <nav aria-label="Footer website" className="sk-foot-cols">
               {LINKS.map((l) =>
                 "app" in l ? (
                   <a key={l.to} href={l.to} {...("ext" in l ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{l.label}</a>
