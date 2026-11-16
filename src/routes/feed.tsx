@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import { LayoutGrid, List } from "lucide-react";
 import { SiteLayout, meta } from "@/components/site/SiteLayout";
+import { getFeedList } from "@/lib/feed/feed-list.functions";
 
 import artUrl from "@/assets/infiniti-android-card.jpg";
 const TINTS = ["#FAFAFA", "#9A9A9A", "#3FD68B", "#FF5A47"];
@@ -20,6 +21,8 @@ function Art({ id }: { id: string }) {
 
 export const Route = createFileRoute("/feed")({
   head: () => meta("Feed — Canton Open Intelligence", "The Canton Signal Feed: the latest news from Canton Network companies, their websites and their public code."),
+  loader: () => getFeedList(),
+  staleTime: 60_000,
   component: Feed,
 });
 
@@ -45,32 +48,18 @@ const topicOf = (i: Item) => {
 };
 
 function Feed() {
-  const [items, setItems] = useState<Item[] | null>(null);
-  const [err, setErr] = useState(false);
+  const data = Route.useLoaderData();
+  const items: Item[] | null = data.items;
+  const err = false;
   const [kind, setKind] = useState("");
   const [q, setQ] = useState("");
   const [source, setSource] = useState("");
   const [project, setProject] = useState("");
   const [topic, setTopic] = useState("");
-  const [regProjects, setRegProjects] = useState<RegProject[]>([]);
+  const regProjects: RegProject[] = data.projects;
   const [sort, setSort] = useState("new");
   const [view, setView] = useState<"grid" | "list">("grid");
   const [page, setPage] = useState(1);
-  useEffect(() => {
-    // Saved stories plus official registry news, one entry per story (same total as the Signal Feed).
-    const synced = fetch("/api/public/feed-items").then((r) => (r.ok ? r.json() : Promise.reject())).then((d) => (d.items || []) as Item[]);
-    const official = fetch("/canton/data/registry.json").then((r) => (r.ok ? r.json() : Promise.reject())).then((d) => {
-      setRegProjects(((d.projects || []) as RegProject[]).map((p) => ({ id: p.id, name: p.name, website: p.website })));
-      return ((d.news || []) as { url: string; title: string; published?: string; fetched_at?: string; projects?: { id: string }[] }[]).map((n): Item => {
-        let host = ""; try { host = new URL(n.url).hostname.replace(/^www\./, ""); } catch { /* keep blank */ }
-        return { id: n.url, url: n.url, title: n.title, description: null, host, source_type: "site", published_at: n.published || null, fetched_at: n.fetched_at || null, project_ids: (n.projects || []).map((p) => p.id) };
-      });
-    });
-    Promise.all([synced, official]).then(([a, b]) => {
-      const seen = new Set<string>();
-      setItems([...a, ...b].filter((i) => /^https:\/\//i.test(i.url) && i.title?.trim() && !seen.has(canonStory(i.url)) && !!seen.add(canonStory(i.url))));
-    }).catch(() => setErr(true));
-  }, []);
   useEffect(() => { const v = localStorage.getItem("feed-view"); if (v === "list" || v === "grid") setView(v); }, []);
   const pickView = (v: "grid" | "list") => { setView(v); localStorage.setItem("feed-view", v); };
   const kinds = useMemo(() => [...new Set((items || []).map((i) => i.source_type))], [items]);

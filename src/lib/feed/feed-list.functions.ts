@@ -1,0 +1,42 @@
+import { createServerFn } from "@tanstack/react-start";
+import { getRequest } from "@tanstack/react-start/server";
+import { createClient } from "@supabase/supabase-js";
+import { canonStory } from "@/lib/feed-total";
+
+/* Compact, server-built list of every public Feed card (saved stories + official registry news, de-duplicated),
+   so the /feed page renders its cards in the first HTML instead of downloading ~3 MB in the browser. */
+export type FeedCard = { id: string; url: string; title: string; description: string | null; host: string | null; source_type: string; published_at: string | null; fetched_at: string | null; project_ids?: string[] };
+export type FeedList = { items: FeedCard[]; projects: { id: string; name: string; website?: string }[] };
+
+let cache: { at: number; data: FeedList } | null = null;
+const clip = (s: string | null) => (s && s.length > 240 ? s.slice(0, 240) + "…" : s);
+
+export const getFeedList = createServerFn({ method: "GET" }).handler(async (): Promise<FeedList> => {
+  if (cache && Date.now() - cache.at < 60_000) return cache.data;
+  const key = process.env["SUPABASE_PUBLISHABLE_KEY"] || import.meta.env["VITE_SUPABASE_PUBLISHABLE_KEY"];
+  const url = process.env["SUPABASE_URL"] || import.meta.env["VITE_SUPABASE_URL"];
+  const db = createClient(url, key, {
+    auth: { persistSession: false },
+    global: { fetch: (input, init) => { const h = new Headers(init?.headers); if (key.startsWith("sb_") && h.get("Authorization") === `Bearer ${key}`) h.delete("Authorization"); h.set("apikey", key); return fetch(input, { ...init, headers: h }); } },
+  });
+  const origin = new URL(getRequest().url).origin;
+  const pages: Promise<FeedCard[]>[] = [];
+  for (let from = 0; from < 5000; from += 1000) {
+    pages.push(Promise.resolve(db.from("feed_items").select("id,url,title,description,host,source_type,project_ids,published_at,fetched_at").order("published_at", { ascending: false, nullsFirst: false }).order("id").range(from, from + 999)).then((r) => { if (r.error) throw r.error; return (r.data ?? []) as FeedCard[]; }));
+  }
+  const regP = fetch(`${origin}/canton/data/registry.json`).then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
+  const [rows, reg] = await Promise.all([Promise.all(pages).then((p) => p.flat()), regP]);
+  const R = reg as { projects?: { id: string; name: string; website?: string }[]; news?: { url: string; title: string; published?: string; fetched_at?: string; projects?: { id: string }[] }[] };
+  const official = (R.news || []).map((n): FeedCard => {
+    let host = ""; try { host = new URL(n.url).hostname.replace(/^www\./, ""); } catch { /* blank */ }
+    return { id: n.url, url: n.url, title: n.title, description: null, host, source_type: "site", published_at: n.published || null, fetched_at: n.fetched_at || null, project_ids: (n.projects || []).map((p) => p.id) };
+  });
+  const seen = new Set<string>();
+  const items = [...rows, ...official]
+    .filter((i) => /^https:\/\//i.test(i.url) && i.title?.trim() && !seen.has(canonStory(i.url)) && !!seen.add(canonStory(i.url)))
+    .map((i) => ({ ...i, description: clip(i.description) }));
+  const projects = (R.projects || []).map((p) => ({ id: p.id, name: p.name, ...(p.website ? { website: p.website } : {}) }));
+  const data = { items, projects };
+  if (items.length) cache = { at: Date.now(), data };
+  return data;
+});
