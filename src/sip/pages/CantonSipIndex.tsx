@@ -37,7 +37,7 @@ function ConstituentCard({ c }) {
           </div>
           <div className="text-right">
             <div className="text-lg font-semibold tabular-nums text-foreground notranslate">{price(c.price)}</div>
-            <div className={`text-xs font-semibold tabular-nums ${d24 >= 0 ? "text-emerald-500" : "text-red-500"}`}>{pct(d24)} <span className="rounded border border-border/60 px-1 text-[8px] uppercase tracking-wider text-muted-foreground">24H</span></div>
+            <div className={`text-lg font-semibold tabular-nums ${d24 >= 0 ? "text-emerald-500" : "text-red-500"}`}>{pct(d24)}</div>
           </div>
         </div>
         <div className="mt-3 grid grid-cols-4 gap-1.5 text-[11px]">
