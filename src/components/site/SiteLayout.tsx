@@ -13,12 +13,13 @@ const HEADER_LINKS = [
   { to: "https://canton.index.w3ai.io/", label: "Canton Index", app: true, ext: true },
   { to: "/research", label: "Research" },
   { to: "/intelligence", label: "Intelligence" },
-  { to: "/app/calendar", label: "Calendar", app: true },
+  { to: "/app/graph", label: "MindMap", app: true },
   { to: "/api-docs", label: "API" },
 ] as const;
 
 const LINKS = [
   ...HEADER_LINKS.slice(0, 6),
+  { to: "/app/calendar", label: "Calendar", app: true },
   { to: "/app/community", label: "Community", app: true },
   { to: "/disclaimer", label: "Disclaimer" },
   ...HEADER_LINKS.slice(6),
