@@ -24,10 +24,11 @@ export async function fetchMarkets(): Promise<Market[]> {
 }
 async function fetchPerpsOI(): Promise<Record<string, number>> {
   try {
-    const r = await fetch("https://api.coingecko.com/api/v3/derivatives", { signal: AbortSignal.timeout(15_000) });
+    const ids = new Set(CANDIDATES.map(c => c.id));
+    const r = await fetch(`https://api.coingecko.com/api/v3/derivatives?coin_ids=${[...ids].join(",")}&include_market_cap=true`, { signal: AbortSignal.timeout(15_000) });
     if (!r.ok) return {};
     const rows = await r.json() as { coin_id?: string | null; contract_type?: string; open_interest?: number | null }[];
-    const ids = new Set(CANDIDATES.map(c => c.id)), out: Record<string, number> = {};
+    const out: Record<string, number> = {};
     for (const t of Array.isArray(rows) ? rows : []) if (t.coin_id && ids.has(t.coin_id) && t.contract_type === "perpetual" && typeof t.open_interest === "number") out[t.coin_id] = (out[t.coin_id] ?? 0) + t.open_interest;
     return out;
   } catch { return {}; }
