@@ -321,7 +321,9 @@ html[data-theme=light] .site-hero::after { background: radial-gradient(ellipse a
 .fd-toggle button.on, .fd-pages button.on { background: var(--s-accent); color: var(--s-bg); font-weight: 700; }
 .fd-count { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 18px; color: var(--s-ink2); font-size: 13px; }
 .fd-clear { background: none; border: 1px solid var(--s-line); color: var(--s-ink2); border-radius: 999px; padding: 4px 12px; font: inherit; font-size: 12px; cursor: pointer; }
-.fd-grid { margin-top: 18px; }
+html[data-theme] .site .site-grid.fd-grid { margin-top: 18px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 900px) { html[data-theme] .site .site-grid.fd-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 620px) { html[data-theme] .site .site-grid.fd-grid { grid-template-columns: minmax(0, 1fr); } }
 .fd-kinds .site-pill { text-transform: none; }
 .fd-list { display: flex; flex-direction: column; gap: 10px; margin-top: 18px; }
 .fd-list .site-card { padding: 16px 20px; }
