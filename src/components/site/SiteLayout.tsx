@@ -18,6 +18,7 @@ const HEADER_LINKS = [
   { to: "https://canton.index.w3ai.io/", label: "Canton Index", app: true, ext: true },
   { to: "/research", label: "Research" },
   { to: "/feed", label: "Feed" },
+  { to: "/intelligence", label: "Intelligence" },
   { to: "/app/calendar", label: "Calendar", app: true },
   { to: "/api-docs", label: "API" },
 ] as const;
