@@ -177,6 +177,7 @@ html[data-theme=light] .ci-dash{--bg:#f6f6f2;--panel:#fff;--panel2:#efefea;--lin
 /* Static (non-flipping) whitepaper cards: the action button lives on the front. */
 .ci-main .pcard.static{cursor:default;height:262px}
 .ci-main .pcard.static .pc-foot{margin-top:0}
+.ci-main .pcard.static.featured{height:296px}
 .ci-main .pc-analyse{margin-left:auto;flex:none;display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 11px;border-radius:999px;border:1px solid color-mix(in oklab,var(--lime) 55%,transparent);background:linear-gradient(135deg,color-mix(in oklab,var(--lime) 26%,var(--panel)),color-mix(in oklab,var(--lime) 8%,var(--panel)));color:var(--lime);font:600 11.5px Inter,sans-serif;letter-spacing:.02em;cursor:pointer;box-shadow:0 0 12px -4px color-mix(in oklab,var(--lime) 60%,transparent);animation:paGlow 2.8s ease-in-out infinite;transition:transform .18s,box-shadow .18s,background .18s,color .18s}
 .ci-main .pc-analyse:hover{background:var(--lime);color:#0b0b0c;transform:translateY(-1px);box-shadow:0 0 0 3px color-mix(in oklab,var(--lime) 16%,transparent),0 0 20px -2px color-mix(in oklab,var(--lime) 80%,transparent)}
 .ci-main .pc-analyse:active{transform:translateY(0) scale(.97)}
