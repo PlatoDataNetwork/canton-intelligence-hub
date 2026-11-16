@@ -2,7 +2,7 @@
 export const NAV_GROUPS: Array<[string, Array<[string, string]>]> = [
   ['Intelligence', [['', 'Overview'], ['registry', 'Registry'], ['github', 'GitHub'], ['explorer', 'Explorer'], ['index', 'Index']]],
   ['Signals', [['feed', 'Signals'], ['calendar', 'Calendar'], ['research', 'Research'], ['showcase', 'Showcase'], ['whitepapers', 'Whitepapers'], ['universe', 'Galaxy']]],
-  ['Analysis', [['graph', 'MindMap'], ['adoption', 'Adoption'], ['divergence', 'Divergence'], ['community', 'Community']]],
+  ['Analysis', [['graph', 'MindMap'], ['network', 'Graph'], ['adoption', 'Adoption'], ['divergence', 'Divergence'], ['community', 'Community']]],
   ['Provenance', [['coverage', 'Sources'], ['method', 'Methodology']]],
 ];
 
@@ -19,6 +19,7 @@ export const NAV_ICONS: Record<string, string> = {
   showcase: '<path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>',
   whitepapers: '<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>',
   universe: '<circle cx="12" cy="12" r="3.2"/><ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(-24 12 12)"/>',
+  network: '<circle cx="12" cy="12" r="3"/><circle cx="5" cy="5" r="2.2"/><circle cx="19" cy="5" r="2.2"/><circle cx="5" cy="19" r="2.2"/><circle cx="19" cy="19" r="2.2"/><path d="m7 7 3.4 3.4M17 7l-3.4 3.4M7 17l3.4-3.4M17 17l-3.4-3.4"/>',
   graph: '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4"/><path d="m15.4 6.5-6.8 4"/>',
   adoption: '<path d="M3 22h18"/><path d="M6 18v-7"/><path d="M10 18v-7"/><path d="M14 18v-7"/><path d="M18 18v-7"/><path d="m12 2 9 5H3z"/>',
   divergence: '<path d="M22 12h-4l-3 9L9 3l-3 9H2"/>',

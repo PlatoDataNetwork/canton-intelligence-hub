@@ -141,7 +141,7 @@ function projGh(id) {
 const ROUTES = [
   ['Intelligence', [['', 'Overview'], ['registry', 'Registry'], ['github', 'GitHub'], ['explorer', 'Explorer'], ['index', 'Index']]],
   ['Signals', [['feed', 'Signals'], ['calendar', 'Calendar'], ['research', 'Research'], ['showcase', 'Showcase'], ['whitepapers', 'Whitepapers'], ['universe', 'Galaxy']]],
-  ['Analysis', [['graph', 'MindMap'], ['adoption', 'Adoption'], ['divergence', 'Divergence'], ['community', 'Community']]],
+  ['Analysis', [['graph', 'MindMap'], ['network', 'Graph'], ['adoption', 'Adoption'], ['divergence', 'Divergence'], ['community', 'Community']]],
   ['Provenance', [['coverage', 'Sources'], ['method', 'Methodology']]],
 ];
 const NAV_ICONS = {
@@ -156,6 +156,7 @@ const NAV_ICONS = {
   showcase: '<path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>',
   whitepapers: '<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>',
   universe: '<circle cx="12" cy="12" r="3.2"/><ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(-24 12 12)"/>',
+  network: '<circle cx="12" cy="12" r="3"/><circle cx="5" cy="5" r="2.2"/><circle cx="19" cy="5" r="2.2"/><circle cx="5" cy="19" r="2.2"/><circle cx="19" cy="19" r="2.2"/><path d="m7 7 3.4 3.4M17 7l-3.4 3.4M7 17l3.4-3.4M17 17l-3.4-3.4"/>',
   graph: '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4"/><path d="m15.4 6.5-6.8 4"/>',
   adoption: '<path d="M3 22h18"/><path d="M6 18v-7"/><path d="M10 18v-7"/><path d="M14 18v-7"/><path d="M18 18v-7"/><path d="m12 2 9 5H3z"/>',
   divergence: '<path d="M22 12h-4l-3 9L9 3l-3 9H2"/>',
@@ -550,6 +551,33 @@ function graph(q) {
     <text x="${CX}" y="${CY + 18}" text-anchor="middle" font-size="11" fill="#2a2a20">${esc(cut(center.sub || '', 34))}</text></g></svg></div></div>`;
   $('#mmp').onchange = e => CIH.hash = go(e.target.value);
   view.querySelectorAll('.mm2-b').forEach(g => { const t = () => { const k = (p ? 'p:' : 'o:') + g.dataset.k; M.open[k] = M.open[k] === false; graph(q); }; g.onclick = t; g.onkeydown = e => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), t()); });
+}
+
+function network(q) {
+  const id = P[q.get('focus')] ? q.get('focus') : 'digital-asset', p = P[id] || R.projects[0];
+  const KIND = { same_legal_entity: 'Same legal entity', shares_domain: 'Shares website domain', mentioned_in_profile: 'Mentioned in profile', co_announced: 'Named together in news' };
+  const rel = R.relationships.filter(e => e.a === p.id || e.b === p.id);
+  const neigh = {}; rel.forEach(e => { const o = e.a === p.id ? e.b : e.a; (neigh[o] ||= []).push(e); });
+  const projs = Object.keys(neigh).sort((a, b) => neigh[b].length - neigh[a].length).slice(0, 26);
+  const repos = analysed(repoBy[p.id] || []).sort((a, b) => b.analysis.windows['365d'].commits - a.analysis.windows['365d'].commits).slice(0, 10);
+  const attrs = [...p.roles.filter(r => !r.startsWith('Apps (')).map(r => ['role', r]), ...p.utilities.map(u => ['util', u])].slice(0, 8);
+  const nodes = [...projs.map(o => ({ t: 'p', id: o, label: P[o].name, n: neigh[o].length })), ...repos.map(r => ({ t: 'r', id: r.full_name, label: r.name })), ...attrs.map(([k, v]) => ({ t: 'a', k, label: v }))];
+  const W = 900, H = 600, cx = W / 2, cy = H / 2, RX = 330, RY = 235;
+  const svg = nodes.map((n, i) => { const ang = -Math.PI / 2 + 2 * Math.PI * i / Math.max(1, nodes.length), x = cx + RX * Math.cos(ang), y = cy + RY * Math.sin(ang), right = Math.cos(ang) > 0.25, left = Math.cos(ang) < -0.25;
+    const col = { p: '#e6ff6a', r: '#8a8a94', a: 'none' }[n.t], href = n.t === 'p' ? `#/network?focus=${n.id}` : n.t === 'r' ? `#/repo/${n.id}` : `#/registry?${n.k}=${encodeURIComponent(n.label)}`;
+    const tipT = n.t === 'p' ? `<b>${esc(n.label)}</b><br><span>${neigh[n.id].map(e => KIND[e.kind]).join(' · ')}</span>` : n.t === 'r' ? `<b>${esc(n.id)}</b><br><span>Repository linked from the project's directory profile</span>` : `<b>${esc(n.label)}</b><br><span>${n.k === 'role' ? 'Canton role' : 'Network utility'} per canton.network</span>`;
+    return `<a href="${href}"><g data-tip="${esc(tipT)}"><line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="var(--ink2)" stroke-opacity=".55" stroke-width="${n.t === 'p' ? Math.min(3, n.n) : 1}" ${n.t === 'a' ? 'stroke-dasharray="3 4"' : ''}/>
+      ${n.t === 'r' ? `<rect x="${x - 6}" y="${y - 6}" width="12" height="12" rx="2" fill="${col}" stroke="#0b0b0c" stroke-width="2"/>` : `<circle cx="${x}" cy="${y}" r="${n.t === 'p' ? 7 : 5}" fill="${col}" stroke="${n.t === 'a' ? '#8a8a94' : '#0b0b0c'}" stroke-width="2"/>`}
+      <text x="${x + (right ? 12 : left ? -12 : 0)}" y="${y + (right || left ? 4 : Math.sin(ang) > 0 ? 22 : -14)}" fill="var(--ink2)" font-size="11.5" text-anchor="${right ? 'start' : left ? 'end' : 'middle'}">${esc(n.label.length > 26 ? n.label.slice(0, 25) + '…' : n.label)}</text></g></a>`; }).join('');
+  view.innerHTML = `<div class="eyebrow">Ecosystem relationship graph</div><h1>${esc(p.name)}</h1>
+  <p class="lede">Related projects, attributed repositories and Canton roles around one entity. Every edge is backed by a quoted source below — nothing is inferred from name similarity. Click a project to re-centre.</p>
+  <div class="tools"><input type="search" id="gq" list="gl" placeholder="Centre on a project…"><datalist id="gl">${R.projects.map(x => `<option value="${esc(x.name)}">`).join('')}</datalist>
+    <a class="pill" href="#/project/${p.id}">Open ${esc(p.name)} profile →</a>
+    <span class="src"><i class="dot blue"></i> project &nbsp; <i class="dot" style="border-radius:2px;background:#8a8a94"></i> repository &nbsp; <i class="dot" style="background:none;border:1.5px solid #8a8a94"></i> role / utility</span></div>
+  <div class="card"><div class="scroll">${nodes.length ? `<svg viewBox="0 0 ${W} ${H}" width="100%" style="min-width:560px;display:block">${svg}<circle cx="${cx}" cy="${cy}" r="13" fill="#e6ff6a" stroke="#0b0b0c" stroke-width="3"/><text x="${cx}" y="${cy + 32}" fill="var(--ink)" font-size="13" font-weight="600" text-anchor="middle">${esc(p.name)}</text></svg>` : '<p class="src">No relationships, repositories or roles found for this project in the crawled sources.</p>'}</div></div>
+  <div class="card"><h2>Evidence</h2><div class="scroll"><p class="sub">${rel.length} relationship${rel.length === 1 ? '' : 's'}${Object.keys(neigh).length > 26 ? ` · map shows the 26 most-connected of ${Object.keys(neigh).length} projects` : ''}.</p>
+    <table><tr><th>Related project</th><th>Relationship</th><th>Evidence</th></tr>${rel.map(e => { const o = P[e.a === p.id ? e.b : e.a]; return `<tr><td style="white-space:nowrap"><a href="#/network?focus=${o.id}">${esc(o.name)}</a></td><td style="white-space:nowrap">${KIND[e.kind]}</td><td style="color:var(--ink2)">${esc(e.evidence)}${e.url ? ' · ' + ext(e.url, 'source') : ''}</td></tr>`; }).join('') || '<tr><td class="src" colspan="3">None.</td></tr>'}</table></div></div>`;
+  $('#gq').onchange = e => { const hit = R.projects.find(x => x.name.toLowerCase() === e.target.value.toLowerCase()); if (hit) CIH.hash = '#/network?focus=' + hit.id; };
 }
 
 function adoption() {
@@ -1012,7 +1040,7 @@ function route() {
   drawNav({ project: 'registry', repo: 'github' }[seg0] || seg0);
   tip.style.display = 'none';
   ({ '': overview, registry: () => registry(q), project: () => project(decodeURIComponent(path.slice(8)), q), github, repo: () => repo(decodeURIComponent(path.slice(5))),
-     search: () => search(q), feed, calendar: () => window.CantonCalendar?.render({ view, esc }), research: () => research(path.split('/')[1]), showcase, graph: () => graph(q), adoption, divergence, community, coverage, whitepapers: () => (path.split('/')[2] === 'deck' && window.CantonDeck) ? window.CantonDeck.render({ view, esc, slug: path.split('/')[1], n: path.split('/')[3] }) : whitepapers(path.split('/')[1]), method, index: () => window.CantonIndex ? window.CantonIndex.render({ view, esc }) : (view.innerHTML = '<h1>Canton Index</h1><p class="lede">Refresh to load.</p>'), explorer: () => window.CantonExplorer ? window.CantonExplorer.render({ view, esc }) : (view.innerHTML = '<h1>Canton Explorer</h1><p class="lede">Refresh to load.</p>'), galaxy: () => window.CantonUniverse?.render({ view, esc }), universe: () => window.CantonUniverse ? window.CantonUniverse.render({ view, esc }) : (view.innerHTML = '<h1>Canton Universe</h1><p class="lede">Refresh to load.</p>') }[seg0] || overview)();
+     search: () => search(q), feed, calendar: () => window.CantonCalendar?.render({ view, esc }), research: () => research(path.split('/')[1]), showcase, graph: () => graph(q), network: () => network(q), adoption, divergence, community, coverage, whitepapers: () => (path.split('/')[2] === 'deck' && window.CantonDeck) ? window.CantonDeck.render({ view, esc, slug: path.split('/')[1], n: path.split('/')[3] }) : whitepapers(path.split('/')[1]), method, index: () => window.CantonIndex ? window.CantonIndex.render({ view, esc }) : (view.innerHTML = '<h1>Canton Index</h1><p class="lede">Refresh to load.</p>'), explorer: () => window.CantonExplorer ? window.CantonExplorer.render({ view, esc }) : (view.innerHTML = '<h1>Canton Explorer</h1><p class="lede">Refresh to load.</p>'), galaxy: () => window.CantonUniverse?.render({ view, esc }), universe: () => window.CantonUniverse ? window.CantonUniverse.render({ view, esc }) : (view.innerHTML = '<h1>Canton Universe</h1><p class="lede">Refresh to load.</p>') }[seg0] || overview)();
   if (window.__ciKeepScroll) window.__ciKeepScroll = false; else if (CIH.scroller) CIH.scroller.scrollTo(0, 0); else window.scrollTo(0, 0);
   try { if (parent !== window) parent.postMessage({ type: 'ci:route', path: CIH.hash.replace(/^#\/?/, '') }, location.origin); } catch (e) {}
 }
