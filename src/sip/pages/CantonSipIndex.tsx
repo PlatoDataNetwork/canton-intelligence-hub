@@ -12,6 +12,7 @@ import { Button } from "@/sip/components/ui/button";
 
 const fmt = (n, d = 2) => (n == null || !isFinite(n) ? "—" : n.toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d }));
 const usd = (n) => (n == null ? "—" : n >= 1e9 ? `$${fmt(n / 1e9)}B` : n >= 1e6 ? `$${fmt(n / 1e6)}M` : n >= 1e3 ? `$${fmt(n / 1e3)}K` : `$${fmt(n)}`);
+const supply = (n) => (n == null ? "—" : n >= 1e9 ? `${fmt(n / 1e9)}B` : n >= 1e6 ? `${fmt(n / 1e6)}M` : n >= 1e3 ? `${fmt(n / 1e3)}K` : fmt(n, 0));
 const price = (p) => (p == null ? "—" : `$${fmt(p, p < 1 ? 4 : 2)}`);
 const score = (incep, d24) => Math.round(50 + (Math.max(-20, Math.min(20, 0.6 * (incep ?? 0) + 0.4 * (d24 ?? 0))) / 20) * 50);
 const label = (s) => (s >= 60 ? { label: "Bullish", tone: "bull" } : s <= 40 ? { label: "Bearish", tone: "bear" } : { label: "Neutral", tone: "flat" });
@@ -42,6 +43,8 @@ function ConstituentCard({ c }) {
         <div className="mt-3 grid grid-cols-2 gap-2 text-[11px]">
           <div><div className="text-muted-foreground">Market cap</div><div className="font-semibold tabular-nums text-foreground">{usd(c.marketCap)}</div></div>
           <div><div className="text-muted-foreground">24h volume</div><div className="font-semibold tabular-nums text-foreground">{usd(c.volume)}</div></div>
+          <div><div className="text-muted-foreground">FDV</div><div className="font-semibold tabular-nums text-foreground">{usd(c.fdv)}</div></div>
+          <div><div className="text-muted-foreground">Total supply</div><div className="font-semibold tabular-nums text-foreground">{supply(c.totalSupply)}</div></div>
         </div>
         <div className="mt-3"><ConstituentSentimentBar changePct24h={d24} inceptionPct={incep} brand="CIP" mode={mode} onModeChange={setMode} hideToggle /></div>
         <div className="mt-3 flex items-center justify-between gap-2">
