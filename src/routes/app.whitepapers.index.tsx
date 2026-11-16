@@ -43,7 +43,6 @@ function WhitepapersPage() {
   const { data: papers } = useSuspenseQuery(libraryQuery);
   const [q, setQ] = useState("");
   const [cat, setCat] = useState("");
-  const [flipped, setFlipped] = useState<string | null>(null);
   const cats = useMemo(() => [...new Set(papers.map((p) => p.category || "White paper"))].sort(), [papers]);
   const companies = useMemo(() => new Set(papers.map((p) => p.pid)).size, [papers]);
   const readable = papers.filter((p) => p.text || p.pdf).length;
@@ -77,34 +76,21 @@ function WhitepapersPage() {
         <span className="pill">{shown.length} of {papers.length}</span>
       </div>
       <div className="pgrid">
-        {shown.map((x) => {
-          const flip = () => setFlipped((s) => (s === x.slug ? null : x.slug));
-          return (
-            <div key={x.slug} className={`pcard${flipped === x.slug ? " flipped" : ""}`} tabIndex={0} role="button" aria-label={`${x.title} — show details`}
-              onClick={(e) => { if (!(e.target as HTMLElement).closest("a")) flip(); }}
-              onKeyDown={(e) => { if ((e.key === "Enter" || e.key === " ") && e.target === e.currentTarget) { e.preventDefault(); flip(); } }}>
-              <div className="pc-inner">
-                <div className="pc-face pc-front">
-                  <div className="pc-id"><b>{x.title}</b><span>{x.company}</span></div>
-                  <p className="pc-desc">{x.desc}</p>
-                  <div className="pc-tags"><span className="pill">{x.category || "White paper"}</span> <span className="pill">{x.pdf ? "PDF" : "External"}</span></div>
-                  <div className="pc-foot"><span>{x.host}</span><span>Tap for details ↻</span></div>
-                </div>
-                <div className="pc-face pc-back">
-                  <div className="pc-id"><b>{x.title}</b><span>{x.company}</span></div>
-                  <div className="pc-more">
-                    <div><span>Company</span><b>{x.company}</b></div>
-                    <div><span>Category</span><b>{x.category || "—"}</b></div>
-                    <div><span>Source</span><b><a href={x.url} target="_blank" rel="noopener noreferrer">{x.host}</a></b></div>
-                  </div>
-                  {x.pdf
-                    ? <a className="pc-open" href={`/api/public/whitepaper-pdf?slug=${encodeURIComponent(x.slug)}`} target="_blank" rel="noopener" download>Download PDF ↓</a>
-                    : <a className="pc-open" href={x.url} target="_blank" rel="noopener noreferrer">View original ↗</a>}
-                </div>
+        {shown.map((x) => (
+          <div key={x.slug} className="pcard static">
+            <div className="pc-inner">
+              <div className="pc-face pc-front">
+                <div className="pc-id"><b>{x.title}</b><span>{x.company}</span></div>
+                <p className="pc-desc">{x.desc}</p>
+                <div className="pc-tags"><span className="pill">{x.category || "White paper"}</span> <span className="pill">{x.pdf ? "PDF" : "External"}</span></div>
+                <div className="pc-foot"><span>{x.host}</span></div>
+                {x.pdf
+                  ? <a className="pc-open" href={`/api/public/whitepaper-pdf?slug=${encodeURIComponent(x.slug)}`} target="_blank" rel="noopener" download>Download PDF ↓</a>
+                  : <a className="pc-open" href={x.url} target="_blank" rel="noopener noreferrer">View original ↗</a>}
               </div>
             </div>
-          );
-        })}
+          </div>
+        ))}
       </div>
     </main>
   );
