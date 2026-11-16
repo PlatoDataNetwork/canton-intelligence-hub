@@ -384,3 +384,12 @@ svg text, .recharts-wrapper, .recharts-tooltip-wrapper { font-family: var(--font
 .ig .site-card .ig-row{display:flex;justify-content:space-between;gap:12px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:500}
 .ig .site-card .ig-foot{margin-top:auto;padding-top:8px}
 .ig .fd-grid .site-card{display:flex;flex-direction:column}
+/* Intelligence: match infiniti.w3ai.io/intelligence card + control styling */
+html[data-theme] .site .ig .site-card{background:transparent;border-radius:10px;padding:0;overflow:hidden}
+html[data-theme] .site .ig .site-card>:not(.fd-art){margin-left:20px;margin-right:20px}
+html[data-theme] .site .ig .site-card>.ig-foot{margin-bottom:20px}
+html[data-theme] .site .ig .site-card>.fd-art{margin:0 0 4px}
+html[data-theme] .site .ig :is(input,select){background:transparent;border-radius:22px;height:44px}
+html[data-theme] .site .ig .fd-toggle{background:transparent;border-radius:999px;padding:3px;gap:2px}
+html[data-theme] .site .ig .fd-toggle button{border-radius:999px;background:transparent;color:var(--foreground)}
+html[data-theme] .site .ig .fd-toggle button[aria-pressed="true"]{background:var(--foreground);color:var(--background)}
