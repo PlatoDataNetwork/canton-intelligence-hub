@@ -22,13 +22,25 @@ export async function fetchMarkets(): Promise<Market[]> {
   if (!Array.isArray(rows) || !rows.some(m => m.id === "canton-network")) throw new Error("Incomplete market response");
   return rows;
 }
+async function fetchPerpsOI(): Promise<Record<string, number>> {
+  try {
+    const r = await fetch("https://api.coingecko.com/api/v3/derivatives", { signal: AbortSignal.timeout(15_000) });
+    if (!r.ok) return {};
+    const rows = await r.json() as { coin_id?: string | null; contract_type?: string; open_interest?: number | null }[];
+    const ids = new Set(CANDIDATES.map(c => c.id)), out: Record<string, number> = {};
+    for (const t of Array.isArray(rows) ? rows : []) if (t.coin_id && ids.has(t.coin_id) && t.contract_type === "perpetual" && typeof t.open_interest === "number") out[t.coin_id] = (out[t.coin_id] ?? 0) + t.open_interest;
+    return out;
+  } catch { return {}; }
+}
 export async function cantonIndex(origin: string) {
   const client = publicClient();
   const { data: archived, error } = await client.from("cip_market_snapshots").select("day,captured_at,markets").order("day").limit(2000);
   if (error) throw new Error("Market archive could not be read");
   const snapshots = (archived ?? []) as unknown as Snapshot[];
   let live: Market[] = [], liveError = false;
+  const oiPromise = fetchPerpsOI();
   try { live = await fetchMarkets(); } catch { liveError = true; }
+  const oi = await oiPromise;
   if (!snapshots.length && !live.length) throw new Error("No market observations available");
   const today = new Date().toISOString().slice(0, 10);
   // Preview quotes are not durable closes and never masquerade as a daily rebalance.
@@ -42,7 +54,7 @@ export async function cantonIndex(origin: string) {
     const m = quotes[c.id];
     const target = built.weights[c.id] ?? 0;
     const inception = basis.find(s => s.day === built.series[0]?.d)?.markets.find(x => x.id === c.id)?.current_price;
-    return { ...c, native: !!c.native, excluded: target ? null : eligibility(c, built.lastMarkets[c.id] ?? m) ?? "Not in latest daily basket", price: m?.current_price ?? null, change24h: m?.price_change_percentage_24h ?? null, changeSinceInception: inception && m ? (m.current_price / inception - 1) * 100 : null, marketCap: m?.market_cap ?? null, volume: m?.total_volume ?? null, target, units: built.units[c.id] ?? 0, weight: marked && currentLevel ? (built.units[c.id] ?? 0) * (m?.current_price ?? 0) / currentLevel : target };
+    return { ...c, native: !!c.native, excluded: target ? null : eligibility(c, built.lastMarkets[c.id] ?? m) ?? "Not in latest daily basket", price: m?.current_price ?? null, change24h: m?.price_change_percentage_24h ?? null, changeSinceInception: inception && m ? (m.current_price / inception - 1) * 100 : null, marketCap: m?.market_cap ?? null, volume: m?.total_volume ?? null, fdv: (m as any)?.fully_diluted_valuation ?? null, circulating: (m as any)?.circulating_supply ?? null, totalSupply: (m as any)?.total_supply ?? null, openInterest: oi[c.id] ?? null, target, units: built.units[c.id] ?? 0, weight: marked && currentLevel ? (built.units[c.id] ?? 0) * (m?.current_price ?? 0) / currentLevel : target };
   });
   const response = await fetch(new URL("/canton/data/canton-index-history.json", origin));
   const history = await response.json() as { prices: Record<string, [number, number][]> };
