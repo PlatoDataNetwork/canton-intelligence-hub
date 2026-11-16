@@ -33,7 +33,7 @@ export async function rewriteAndStore(request: Request, url: string) {
   return article;
 }
 
-const BATCH = 10;
+const BATCH = 30;
 const MAX_ATTEMPTS = 3;
 type RewriteState = { lockUntil?: number; pausedReason?: string | undefined; pausedAt?: string | undefined; lastRun?: string; lastResult?: unknown };
 
