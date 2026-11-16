@@ -78,16 +78,18 @@ function WhitepapersPage() {
     <main className="ra">
       <h1 className="ra-title">Canton Whitepapers.</h1>
       <p className="ra-lede">Canton research plus {papers.length.toLocaleString()} white papers from Canton and {(companies - 1).toLocaleString()} registry companies — {readable.toLocaleString()} readable here.</p>
-      <div className="rs-grid">
+      <div className="ra-grid" style={{ marginBottom: 34 }}>
         {FEATURED.map((x) => (
-          <div key={x.slug} className="rs-card">
-            <span className="rs-kind">{x.kind} · {x.date}</span>
-            <h2>{x.title}</h2>
-            <p>{x.desc}</p>
-            <span className="rs-links">
-              <Link className="rs-read" to="/app/$" params={{ _splat: `whitepapers/${x.slug}` }}>Read →</Link>
-              <Link className="rs-read" to="/app/$" params={{ _splat: `whitepapers/${x.slug}/deck` }}>View 15-slide deck →</Link>
-            </span>
+          <div key={x.slug} className="pcard static">
+            <div className="pc-inner">
+              <div className="pc-face pc-front">
+                <div className="pc-id"><b>{x.title}</b><span>Infiniti Signals</span></div>
+                <p className="pc-desc">{x.desc}</p>
+                <div className="pc-tags"><span className="pill">{x.kind}</span> <span className="pill">Featured</span></div>
+                <div className="pc-foot"><span>{x.date}</span> <Link to="/app/$" params={{ _splat: `whitepapers/${x.slug}/deck` }}>15-slide deck ⤢</Link></div>
+                <Link className="pc-open" to="/app/$" params={{ _splat: `whitepapers/${x.slug}` }}>Read the paper →</Link>
+              </div>
+            </div>
           </div>
         ))}
       </div>
