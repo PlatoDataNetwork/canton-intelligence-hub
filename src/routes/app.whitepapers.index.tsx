@@ -116,12 +116,12 @@ function WhitepapersPage() {
           <div key={x.slug} className="pcard static">
             <div className="pc-inner">
               <div className="pc-face pc-front">
-                <div className="pc-id"><b>{x.title}</b><span>{x.company}</span></div>
+                <div className="pc-id"><b>{x.company}</b><span className="pc-title">{x.title}</span></div>
                 <p className="pc-desc">{x.desc}</p>
-                <div className="pc-tags"><span className="pill">{x.category || "White paper"}</span> <span className="pill">{x.pdf ? "PDF" : "External"}</span></div>
+                <div className="pc-tags"><span className="pill">{x.category || "White paper"}</span> <span className="pill">{x.pdf ? "PDF" : "External"}</span> <span className="pill">Infiniti</span> <span className="pill">Carbon</span> <span className="pill">{x.company}</span></div>
                 <div className="pc-foot"><span>{x.host}</span></div>
                 {x.pdf
-                  ? <a className="pc-open" href={`/api/public/whitepaper-pdf?slug=${encodeURIComponent(x.slug)}`} target="_blank" rel="noopener" download>Download PDF ↓</a>
+                  ? <a className="pc-open" href={`/api/public/whitepaper-pdf?slug=${encodeURIComponent(x.slug)}`} target="_blank" rel="noopener" download>Discover the Whitepaper →</a>
                   : <a className="pc-open" href={x.url} target="_blank" rel="noopener noreferrer">View original ↗</a>}
               </div>
             </div>
