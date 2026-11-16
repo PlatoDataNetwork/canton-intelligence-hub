@@ -253,3 +253,9 @@ html[data-theme=light] .ci-main .pc-analyse:hover{background:#e6ff6a;box-shadow:
 main.ra h1.ra-title{font-size:clamp(36px,5vw,64px);font-weight:800}
 main.ra .ra-search input{border:0!important;background:transparent!important;box-shadow:none!important;padding:0;width:auto;max-width:none}
 main.ra .ra-list .ra-img{flex:0 0 240px;min-height:0;height:160px}
+
+.ra-img{position:relative}
+.ra-tint{position:absolute;inset:0;pointer-events:none}
+.ra-gap{align-self:center;color:var(--ink2,#9a9a9a);padding:0 4px}
+.site-intel{padding:40px 24px 60px;display:flex;justify-content:center}
+.site-intel main.ra{width:100%}

@@ -79,9 +79,9 @@ function Story() {
   return (
     <SiteLayout>
       <article className="site-sec" style={{ maxWidth: 780, margin: "0 auto" }}>
-        <p className="site-p"><Link to="/feed">← All signals</Link></p>
+        <p className="site-p"><Link to="/intelligence">← All signals</Link></p>
         {item === undefined && <p className="site-p">Loading story…</p>}
-        {item === null && (<><h1 className="site-h1" style={{ textAlign: "left" }}>Story not found</h1><p className="site-p">This story is no longer in the feed. <Link to="/feed">Browse the latest signals</Link>.</p></>)}
+        {item === null && (<><h1 className="site-h1" style={{ textAlign: "left" }}>Story not found</h1><p className="site-p">This story is no longer in the feed. <Link to="/intelligence">Browse the latest signals</Link>.</p></>)}
         {item && (
           <>
             <div className="site-eyebrow">{KIND[item.source_type] || item.source_type} · {fmt(item.published_at || item.fetched_at)}</div>

@@ -12,7 +12,7 @@ const HEADER_LINKS = [
   { to: "/ecosystem", label: "Ecosystem" },
   { to: "https://canton.index.w3ai.io/", label: "Canton Index", app: true, ext: true },
   { to: "/research", label: "Research" },
-  { to: "/feed", label: "Feed" },
+  { to: "/intelligence", label: "Intelligence" },
   { to: "/app/calendar", label: "Calendar", app: true },
   { to: "/api-docs", label: "API" },
 ] as const;
@@ -58,7 +58,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
             <span className="site-pill">
               Genesis <i className="site-dot" />
             </span>
-            <a href="/feed" className="site-pill">
+            <a href="/intelligence" className="site-pill">
               Signals <i className="site-dot" />
             </a>
             <LangMenu />
@@ -74,7 +74,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
               )}
               <div className="site-drawer-pills">
                 <span className="site-pill">Genesis</span>
-                <a href="/feed" className="site-pill">Signals <i className="site-dot" /></a>
+                <a href="/intelligence" className="site-pill">Signals <i className="site-dot" /></a>
               </div>
               <div className="site-drawer-theme">Theme <ThemeToggle /></div>
             </nav>

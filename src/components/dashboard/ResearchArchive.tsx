@@ -9,17 +9,21 @@ import b6 from "@/assets/birds/bird-6.jpg.asset.json";
 import b7 from "@/assets/birds/bird-7.jpg.asset.json";
 import b8 from "@/assets/birds/bird-8.jpg.asset.json";
 import b9 from "@/assets/birds/bird-9.jpg.asset.json";
+import android from "@/assets/android/infiniti-android.jpg.asset.json";
+
+const TINTS = ["#FAFAFA","#9A9A9A","#3FD68B","#FF5A47","#4FB6F5","#B478F5","#FF2E9A","#3B72F0","#8B2FE8","#8A8F99","#3BFF7A","#FFD027","#FF7A1A","#F7A8D8","#3EE8E0","#5B3BF5","#C9A8E8","#8FF0C4","#FFC59B","#FF7A66","#D6203A","#F3A72E","#2E8F92","#6C7CB8","#B6FF2E","#D42EE8","#FF1E56"];
 
 const BIRDS = [b1, b2, b3, b4, b5, b6, b7, b8, b9].map((b) => b.url);
 
 export type ArchiveDoc = { id: string; kind: string; date: string; author: string; source: string; title: string; desc: string };
 
 /** Stable "random" bird per article so a card keeps its image between visits. */
-function birdFor(id: string) {
+function hashOf(id: string) {
   let h = 0;
   for (const c of id) h = (h * 31 + c.charCodeAt(0)) >>> 0;
-  return BIRDS[h % BIRDS.length];
+  return h;
 }
+const birdFor = (id: string) => BIRDS[hashOf(id) % BIRDS.length];
 
 const DAY = 86_400_000;
 const PAGE = 12;
@@ -33,9 +37,13 @@ type ArchiveProps = {
   storageKey?: string;
   /** Dashboard section the cards link into, e.g. "research" or "spotlight". */
   base?: string;
+  /** Card artwork: bird pictures, or the tinted Android artwork. */
+  art?: "birds" | "android";
+  /** External link per card; when set, cards are plain links instead of dashboard links. */
+  hrefFor?: (x: ArchiveDoc) => string;
 };
 
-export function ResearchArchive({ items, title = "Infiniti Research.", lede = "Long-form research on the Canton Network, institutional tokenization and real-world assets.", head = "RESEARCH PAPERS", placeholder = "Search topics...", storageKey = "ci-research-view", base = "research" }: ArchiveProps) {
+export function ResearchArchive({ items, title = "Infiniti Research.", lede = "Long-form research on the Canton Network, institutional tokenization and real-world assets.", head = "RESEARCH PAPERS", placeholder = "Search topics...", storageKey = "ci-research-view", base = "research", art = "birds", hrefFor }: ArchiveProps) {
   const [q, setQ] = useState("");
   const [cat, setCat] = useState("");
   const [src, setSrc] = useState("");
@@ -94,23 +102,28 @@ export function ResearchArchive({ items, title = "Infiniti Research.", lede = "L
         </div>
       </div>
       <div className={view === "grid" ? "ra-grid" : "ra-list"}>
-        {slice.map((x) => (
-          <Link key={x.id} className="ra-card" to="/app/$" params={{ _splat: `${base}/${x.id}` }}>
-            <div className="ra-img"><img src={birdFor(x.id)} alt="" loading="lazy" /></div>
+        {slice.map((x) => {
+          const inner = (<>
+            <div className="ra-img">{art === "android"
+              ? <><img src={android.url} alt="" loading="lazy" style={{ filter: "grayscale(1) contrast(1.12)" }} /><i className="ra-tint" style={{ background: TINTS[hashOf(x.id) % TINTS.length], mixBlendMode: "color" }} /><i className="ra-tint" style={{ background: TINTS[hashOf(x.id) % TINTS.length], mixBlendMode: "soft-light" }} /></>
+              : <img src={birdFor(x.id)} alt="" loading="lazy" />}</div>
             <div className="ra-body">
               <div className="ra-meta"><span>{x.kind}</span><span>{x.source}</span></div>
               <h2>{x.title}</h2>
               <p>{x.desc}</p>
               <div className="ra-meta ra-foot"><span>{x.author}</span>{x.date && !Number.isNaN(Date.parse(x.date)) && <span>{fmt(x.date)}</span>}</div>
             </div>
-          </Link>
-        ))}
+          </>);
+          return hrefFor
+            ? <a key={x.id} className="ra-card" href={hrefFor(x)}>{inner}</a>
+            : <Link key={x.id} className="ra-card" to="/app/$" params={{ _splat: `${base}/${x.id}` }}>{inner}</Link>;
+        })}
       </div>
       {!shown.length && <p className="ra-lede">Nothing matched. Try a shorter word or clear a filter.</p>}
       {pages > 1 && (
         <nav className="ra-pages" aria-label="Pages">
           <button type="button" disabled={page === 1} onClick={() => setPage(page - 1)}>Prev</button>
-          {Array.from({ length: pages }, (_, i) => i + 1).map((n) => <button type="button" key={n} className={n === page ? "on" : ""} onClick={() => setPage(n)}>{n}</button>)}
+          {Array.from({ length: pages }, (_, i) => i + 1).filter((n) => n === 1 || n === pages || Math.abs(n - page) <= 2).map((n, i, a) => <span key={n} style={{ display: "contents" }}>{i > 0 && n - (a[i - 1] ?? n) > 1 && <span className="ra-gap">…</span>}<button type="button" key={n} className={n === page ? "on" : ""} onClick={() => setPage(n)}>{n}</button></span>)}
           <button type="button" disabled={page === pages} onClick={() => setPage(page + 1)}>Next</button>
         </nav>
       )}

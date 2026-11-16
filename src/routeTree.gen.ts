@@ -19,6 +19,7 @@ import { Route as CommunityRouteImport } from './routes/community'
 import { Route as DisclaimerRouteImport } from './routes/disclaimer'
 import { Route as EcosystemRouteImport } from './routes/ecosystem'
 import { Route as FeedRouteImport } from './routes/feed'
+import { Route as IntelligenceRouteImport } from './routes/intelligence'
 import { Route as McpRouteImport } from './routes/mcp'
 import { Route as ProposalRouteImport } from './routes/proposal'
 import { Route as ResearchRouteImport } from './routes/research'
@@ -105,6 +106,11 @@ const EcosystemRoute = EcosystemRouteImport.update({
 const FeedRoute = FeedRouteImport.update({
   id: '/feed',
   path: '/feed',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const IntelligenceRoute = IntelligenceRouteImport.update({
+  id: '/intelligence',
+  path: '/intelligence',
   getParentRoute: () => rootRouteImport,
 } as any)
 const McpRoute = McpRouteImport.update({
@@ -307,6 +313,7 @@ export interface FileRoutesByFullPath {
   '/disclaimer': typeof DisclaimerRoute
   '/ecosystem': typeof EcosystemRoute
   '/feed': typeof FeedRoute
+  '/intelligence': typeof IntelligenceRoute
   '/mcp': typeof McpRoute
   '/proposal': typeof ProposalRoute
   '/research': typeof ResearchRoute
@@ -355,6 +362,7 @@ export interface FileRoutesByTo {
   '/disclaimer': typeof DisclaimerRoute
   '/ecosystem': typeof EcosystemRoute
   '/feed': typeof FeedRoute
+  '/intelligence': typeof IntelligenceRoute
   '/mcp': typeof McpRoute
   '/proposal': typeof ProposalRoute
   '/research': typeof ResearchRoute
@@ -405,6 +413,7 @@ export interface FileRoutesById {
   '/disclaimer': typeof DisclaimerRoute
   '/ecosystem': typeof EcosystemRoute
   '/feed': typeof FeedRoute
+  '/intelligence': typeof IntelligenceRoute
   '/mcp': typeof McpRoute
   '/proposal': typeof ProposalRoute
   '/research': typeof ResearchRoute
@@ -456,6 +465,7 @@ export interface FileRouteTypes {
     | '/disclaimer'
     | '/ecosystem'
     | '/feed'
+    | '/intelligence'
     | '/mcp'
     | '/proposal'
     | '/research'
@@ -504,6 +514,7 @@ export interface FileRouteTypes {
     | '/disclaimer'
     | '/ecosystem'
     | '/feed'
+    | '/intelligence'
     | '/mcp'
     | '/proposal'
     | '/research'
@@ -553,6 +564,7 @@ export interface FileRouteTypes {
     | '/disclaimer'
     | '/ecosystem'
     | '/feed'
+    | '/intelligence'
     | '/mcp'
     | '/proposal'
     | '/research'
@@ -603,6 +615,7 @@ export interface RootRouteChildren {
   DisclaimerRoute: typeof DisclaimerRoute
   EcosystemRoute: typeof EcosystemRoute
   FeedRoute: typeof FeedRoute
+  IntelligenceRoute: typeof IntelligenceRoute
   McpRoute: typeof McpRoute
   ProposalRoute: typeof ProposalRoute
   ResearchRoute: typeof ResearchRoute
@@ -701,6 +714,13 @@ declare module '@tanstack/react-router' {
       path: '/feed'
       fullPath: '/feed'
       preLoaderRoute: typeof FeedRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/intelligence': {
+      id: '/intelligence'
+      path: '/intelligence'
+      fullPath: '/intelligence'
+      preLoaderRoute: typeof IntelligenceRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/mcp': {
@@ -1006,6 +1026,7 @@ const rootRouteChildren: RootRouteChildren = {
   DisclaimerRoute: DisclaimerRoute,
   EcosystemRoute: EcosystemRoute,
   FeedRoute: FeedRoute,
+  IntelligenceRoute: IntelligenceRoute,
   McpRoute: McpRoute,
   ProposalRoute: ProposalRoute,
   ResearchRoute: ResearchRoute,
