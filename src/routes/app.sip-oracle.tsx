@@ -1,0 +1,11 @@
+import { createFileRoute } from "@tanstack/react-router";
+import Page from "@/sip/pages/Oracle";
+import { SipFrame } from "@/sip/SipFrame";
+
+const title = "SIP Oracle — Index protocol calculator";
+const description = "SIP Oracle pricing, sentiment gauge and index protocol calculator.";
+export const Route = createFileRoute("/app/sip-oracle")({
+  head: () => ({ meta: [{ title }, { name: "description", content: description }, { property: "og:title", content: title }, { property: "og:description", content: description }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }] }),
+  ssr: false,
+  component: () => <SipFrame><Page /></SipFrame>,
+});

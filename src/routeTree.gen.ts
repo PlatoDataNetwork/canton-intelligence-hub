@@ -32,6 +32,10 @@ import { Route as AppBacktestRouteImport } from './routes/app.backtest'
 import { Route as AppCalendarRouteImport } from './routes/app.calendar'
 import { Route as AppRegistryRouteImport } from './routes/app.registry'
 import { Route as AppSearchRouteImport } from './routes/app.search'
+import { Route as AppSipIndexRouteImport } from './routes/app.sip-index'
+import { Route as AppSipOracleRouteImport } from './routes/app.sip-oracle'
+import { Route as AppSipSentimentRouteImport } from './routes/app.sip-sentiment'
+import { Route as AppSipStackRouteImport } from './routes/app.sip-stack'
 import { Route as FeedSlugRouteImport } from './routes/feed_.$slug'
 import { Route as ApiPublicAgentProxyRouteImport } from './routes/api/public/agent-proxy'
 import { Route as ApiPublicAnalystChatRouteImport } from './routes/api/public/analyst-chat'
@@ -54,10 +58,13 @@ import { Route as AppFeedIndexRouteImport } from './routes/app.feed.index'
 import { Route as AppFeedSlugRouteImport } from './routes/app.feed.$slug'
 import { Route as AppResearchIndexRouteImport } from './routes/app.research.index'
 import { Route as AppShowcaseIndexRouteImport } from './routes/app.showcase.index'
+import { Route as AppSipMediaIndexRouteImport } from './routes/app.sip-media.index'
+import { Route as AppSipMediaChannelRouteImport } from './routes/app.sip-media.$channel'
 import { Route as AppSpotlightIndexRouteImport } from './routes/app.spotlight.index'
 import { Route as AppWhitepapersIndexRouteImport } from './routes/app.whitepapers.index'
 import { Route as ApiPublicAiProxySplatRouteImport } from './routes/api/public/ai-proxy/$'
 import { Route as ApiPublicPaymentsWebhookRouteImport } from './routes/api/public/payments/webhook'
+import { Route as ApiPublicSipFnRouteImport } from './routes/api/public/sip.$fn'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -175,6 +182,26 @@ const AppSearchRoute = AppSearchRouteImport.update({
   path: '/search',
   getParentRoute: () => AppRoute,
 } as any)
+const AppSipIndexRoute = AppSipIndexRouteImport.update({
+  id: '/sip-index',
+  path: '/sip-index',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppSipOracleRoute = AppSipOracleRouteImport.update({
+  id: '/sip-oracle',
+  path: '/sip-oracle',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppSipSentimentRoute = AppSipSentimentRouteImport.update({
+  id: '/sip-sentiment',
+  path: '/sip-sentiment',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppSipStackRoute = AppSipStackRouteImport.update({
+  id: '/sip-stack',
+  path: '/sip-stack',
+  getParentRoute: () => AppRoute,
+} as any)
 const FeedSlugRoute = FeedSlugRouteImport.update({
   id: '/feed_/$slug',
   path: '/feed/$slug',
@@ -286,6 +313,16 @@ const AppShowcaseIndexRoute = AppShowcaseIndexRouteImport.update({
   path: '/showcase/',
   getParentRoute: () => AppRoute,
 } as any)
+const AppSipMediaIndexRoute = AppSipMediaIndexRouteImport.update({
+  id: '/sip-media/',
+  path: '/sip-media/',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppSipMediaChannelRoute = AppSipMediaChannelRouteImport.update({
+  id: '/sip-media/$channel',
+  path: '/sip-media/$channel',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppSpotlightIndexRoute = AppSpotlightIndexRouteImport.update({
   id: '/spotlight/',
   path: '/spotlight/',
@@ -307,6 +344,11 @@ const ApiPublicPaymentsWebhookRoute =
     path: '/api/public/payments/webhook',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiPublicSipFnRoute = ApiPublicSipFnRouteImport.update({
+  id: '/api/public/sip/$fn',
+  path: '/api/public/sip/$fn',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -331,6 +373,10 @@ export interface FileRoutesByFullPath {
   '/app/calendar': typeof AppCalendarRoute
   '/app/registry': typeof AppRegistryRoute
   '/app/search': typeof AppSearchRoute
+  '/app/sip-index': typeof AppSipIndexRoute
+  '/app/sip-oracle': typeof AppSipOracleRoute
+  '/app/sip-sentiment': typeof AppSipSentimentRoute
+  '/app/sip-stack': typeof AppSipStackRoute
   '/feed/$slug': typeof FeedSlugRoute
   '/app/': typeof AppIndexRoute
   '/api/public/agent-proxy': typeof ApiPublicAgentProxyRoute
@@ -351,13 +397,16 @@ export interface FileRoutesByFullPath {
   '/api/public/research-suggest': typeof ApiPublicResearchSuggestRoute
   '/api/public/whitepaper-pdf': typeof ApiPublicWhitepaperPdfRoute
   '/app/feed/$slug': typeof AppFeedSlugRoute
+  '/app/sip-media/$channel': typeof AppSipMediaChannelRoute
   '/app/feed/': typeof AppFeedIndexRoute
   '/app/research/': typeof AppResearchIndexRoute
   '/app/showcase/': typeof AppShowcaseIndexRoute
+  '/app/sip-media/': typeof AppSipMediaIndexRoute
   '/app/spotlight/': typeof AppSpotlightIndexRoute
   '/app/whitepapers/': typeof AppWhitepapersIndexRoute
   '/api/public/ai-proxy/$': typeof ApiPublicAiProxySplatRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
+  '/api/public/sip/$fn': typeof ApiPublicSipFnRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -381,6 +430,10 @@ export interface FileRoutesByTo {
   '/app/calendar': typeof AppCalendarRoute
   '/app/registry': typeof AppRegistryRoute
   '/app/search': typeof AppSearchRoute
+  '/app/sip-index': typeof AppSipIndexRoute
+  '/app/sip-oracle': typeof AppSipOracleRoute
+  '/app/sip-sentiment': typeof AppSipSentimentRoute
+  '/app/sip-stack': typeof AppSipStackRoute
   '/feed/$slug': typeof FeedSlugRoute
   '/app': typeof AppIndexRoute
   '/api/public/agent-proxy': typeof ApiPublicAgentProxyRoute
@@ -401,13 +454,16 @@ export interface FileRoutesByTo {
   '/api/public/research-suggest': typeof ApiPublicResearchSuggestRoute
   '/api/public/whitepaper-pdf': typeof ApiPublicWhitepaperPdfRoute
   '/app/feed/$slug': typeof AppFeedSlugRoute
+  '/app/sip-media/$channel': typeof AppSipMediaChannelRoute
   '/app/feed': typeof AppFeedIndexRoute
   '/app/research': typeof AppResearchIndexRoute
   '/app/showcase': typeof AppShowcaseIndexRoute
+  '/app/sip-media': typeof AppSipMediaIndexRoute
   '/app/spotlight': typeof AppSpotlightIndexRoute
   '/app/whitepapers': typeof AppWhitepapersIndexRoute
   '/api/public/ai-proxy/$': typeof ApiPublicAiProxySplatRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
+  '/api/public/sip/$fn': typeof ApiPublicSipFnRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -433,6 +489,10 @@ export interface FileRoutesById {
   '/app/calendar': typeof AppCalendarRoute
   '/app/registry': typeof AppRegistryRoute
   '/app/search': typeof AppSearchRoute
+  '/app/sip-index': typeof AppSipIndexRoute
+  '/app/sip-oracle': typeof AppSipOracleRoute
+  '/app/sip-sentiment': typeof AppSipSentimentRoute
+  '/app/sip-stack': typeof AppSipStackRoute
   '/feed_/$slug': typeof FeedSlugRoute
   '/app/': typeof AppIndexRoute
   '/api/public/agent-proxy': typeof ApiPublicAgentProxyRoute
@@ -453,13 +513,16 @@ export interface FileRoutesById {
   '/api/public/research-suggest': typeof ApiPublicResearchSuggestRoute
   '/api/public/whitepaper-pdf': typeof ApiPublicWhitepaperPdfRoute
   '/app/feed/$slug': typeof AppFeedSlugRoute
+  '/app/sip-media/$channel': typeof AppSipMediaChannelRoute
   '/app/feed/': typeof AppFeedIndexRoute
   '/app/research/': typeof AppResearchIndexRoute
   '/app/showcase/': typeof AppShowcaseIndexRoute
+  '/app/sip-media/': typeof AppSipMediaIndexRoute
   '/app/spotlight/': typeof AppSpotlightIndexRoute
   '/app/whitepapers/': typeof AppWhitepapersIndexRoute
   '/api/public/ai-proxy/$': typeof ApiPublicAiProxySplatRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
+  '/api/public/sip/$fn': typeof ApiPublicSipFnRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -486,6 +549,10 @@ export interface FileRouteTypes {
     | '/app/calendar'
     | '/app/registry'
     | '/app/search'
+    | '/app/sip-index'
+    | '/app/sip-oracle'
+    | '/app/sip-sentiment'
+    | '/app/sip-stack'
     | '/feed/$slug'
     | '/app/'
     | '/api/public/agent-proxy'
@@ -506,13 +573,16 @@ export interface FileRouteTypes {
     | '/api/public/research-suggest'
     | '/api/public/whitepaper-pdf'
     | '/app/feed/$slug'
+    | '/app/sip-media/$channel'
     | '/app/feed/'
     | '/app/research/'
     | '/app/showcase/'
+    | '/app/sip-media/'
     | '/app/spotlight/'
     | '/app/whitepapers/'
     | '/api/public/ai-proxy/$'
     | '/api/public/payments/webhook'
+    | '/api/public/sip/$fn'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -536,6 +606,10 @@ export interface FileRouteTypes {
     | '/app/calendar'
     | '/app/registry'
     | '/app/search'
+    | '/app/sip-index'
+    | '/app/sip-oracle'
+    | '/app/sip-sentiment'
+    | '/app/sip-stack'
     | '/feed/$slug'
     | '/app'
     | '/api/public/agent-proxy'
@@ -556,13 +630,16 @@ export interface FileRouteTypes {
     | '/api/public/research-suggest'
     | '/api/public/whitepaper-pdf'
     | '/app/feed/$slug'
+    | '/app/sip-media/$channel'
     | '/app/feed'
     | '/app/research'
     | '/app/showcase'
+    | '/app/sip-media'
     | '/app/spotlight'
     | '/app/whitepapers'
     | '/api/public/ai-proxy/$'
     | '/api/public/payments/webhook'
+    | '/api/public/sip/$fn'
   id:
     | '__root__'
     | '/'
@@ -587,6 +664,10 @@ export interface FileRouteTypes {
     | '/app/calendar'
     | '/app/registry'
     | '/app/search'
+    | '/app/sip-index'
+    | '/app/sip-oracle'
+    | '/app/sip-sentiment'
+    | '/app/sip-stack'
     | '/feed_/$slug'
     | '/app/'
     | '/api/public/agent-proxy'
@@ -607,13 +688,16 @@ export interface FileRouteTypes {
     | '/api/public/research-suggest'
     | '/api/public/whitepaper-pdf'
     | '/app/feed/$slug'
+    | '/app/sip-media/$channel'
     | '/app/feed/'
     | '/app/research/'
     | '/app/showcase/'
+    | '/app/sip-media/'
     | '/app/spotlight/'
     | '/app/whitepapers/'
     | '/api/public/ai-proxy/$'
     | '/api/public/payments/webhook'
+    | '/api/public/sip/$fn'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -654,6 +738,7 @@ export interface RootRouteChildren {
   ApiPublicWhitepaperPdfRoute: typeof ApiPublicWhitepaperPdfRoute
   ApiPublicAiProxySplatRoute: typeof ApiPublicAiProxySplatRoute
   ApiPublicPaymentsWebhookRoute: typeof ApiPublicPaymentsWebhookRoute
+  ApiPublicSipFnRoute: typeof ApiPublicSipFnRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -819,6 +904,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppSearchRouteImport
       parentRoute: typeof AppRoute
     }
+    '/app/sip-index': {
+      id: '/app/sip-index'
+      path: '/sip-index'
+      fullPath: '/app/sip-index'
+      preLoaderRoute: typeof AppSipIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/sip-oracle': {
+      id: '/app/sip-oracle'
+      path: '/sip-oracle'
+      fullPath: '/app/sip-oracle'
+      preLoaderRoute: typeof AppSipOracleRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/sip-sentiment': {
+      id: '/app/sip-sentiment'
+      path: '/sip-sentiment'
+      fullPath: '/app/sip-sentiment'
+      preLoaderRoute: typeof AppSipSentimentRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/sip-stack': {
+      id: '/app/sip-stack'
+      path: '/sip-stack'
+      fullPath: '/app/sip-stack'
+      preLoaderRoute: typeof AppSipStackRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/feed_/$slug': {
       id: '/feed_/$slug'
       path: '/feed/$slug'
@@ -973,6 +1086,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppShowcaseIndexRouteImport
       parentRoute: typeof AppRoute
     }
+    '/app/sip-media/': {
+      id: '/app/sip-media/'
+      path: '/sip-media'
+      fullPath: '/app/sip-media/'
+      preLoaderRoute: typeof AppSipMediaIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/sip-media/$channel': {
+      id: '/app/sip-media/$channel'
+      path: '/sip-media/$channel'
+      fullPath: '/app/sip-media/$channel'
+      preLoaderRoute: typeof AppSipMediaChannelRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/app/spotlight/': {
       id: '/app/spotlight/'
       path: '/spotlight'
@@ -1001,6 +1128,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicPaymentsWebhookRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/sip/$fn': {
+      id: '/api/public/sip/$fn'
+      path: '/api/public/sip/$fn'
+      fullPath: '/api/public/sip/$fn'
+      preLoaderRoute: typeof ApiPublicSipFnRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -1010,11 +1144,17 @@ interface AppRouteChildren {
   AppCalendarRoute: typeof AppCalendarRoute
   AppRegistryRoute: typeof AppRegistryRoute
   AppSearchRoute: typeof AppSearchRoute
+  AppSipIndexRoute: typeof AppSipIndexRoute
+  AppSipOracleRoute: typeof AppSipOracleRoute
+  AppSipSentimentRoute: typeof AppSipSentimentRoute
+  AppSipStackRoute: typeof AppSipStackRoute
   AppIndexRoute: typeof AppIndexRoute
   AppFeedSlugRoute: typeof AppFeedSlugRoute
+  AppSipMediaChannelRoute: typeof AppSipMediaChannelRoute
   AppFeedIndexRoute: typeof AppFeedIndexRoute
   AppResearchIndexRoute: typeof AppResearchIndexRoute
   AppShowcaseIndexRoute: typeof AppShowcaseIndexRoute
+  AppSipMediaIndexRoute: typeof AppSipMediaIndexRoute
   AppSpotlightIndexRoute: typeof AppSpotlightIndexRoute
   AppWhitepapersIndexRoute: typeof AppWhitepapersIndexRoute
 }
@@ -1025,11 +1165,17 @@ const AppRouteChildren: AppRouteChildren = {
   AppCalendarRoute: AppCalendarRoute,
   AppRegistryRoute: AppRegistryRoute,
   AppSearchRoute: AppSearchRoute,
+  AppSipIndexRoute: AppSipIndexRoute,
+  AppSipOracleRoute: AppSipOracleRoute,
+  AppSipSentimentRoute: AppSipSentimentRoute,
+  AppSipStackRoute: AppSipStackRoute,
   AppIndexRoute: AppIndexRoute,
   AppFeedSlugRoute: AppFeedSlugRoute,
+  AppSipMediaChannelRoute: AppSipMediaChannelRoute,
   AppFeedIndexRoute: AppFeedIndexRoute,
   AppResearchIndexRoute: AppResearchIndexRoute,
   AppShowcaseIndexRoute: AppShowcaseIndexRoute,
+  AppSipMediaIndexRoute: AppSipMediaIndexRoute,
   AppSpotlightIndexRoute: AppSpotlightIndexRoute,
   AppWhitepapersIndexRoute: AppWhitepapersIndexRoute,
 }
@@ -1075,6 +1221,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicWhitepaperPdfRoute: ApiPublicWhitepaperPdfRoute,
   ApiPublicAiProxySplatRoute: ApiPublicAiProxySplatRoute,
   ApiPublicPaymentsWebhookRoute: ApiPublicPaymentsWebhookRoute,
+  ApiPublicSipFnRoute: ApiPublicSipFnRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

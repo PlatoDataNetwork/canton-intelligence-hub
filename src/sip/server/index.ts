@@ -1,0 +1,15 @@
+export const SIP_FUNCTIONS: Record<string, () => Promise<{ default: (req: Request) => Promise<Response> }>> = {
+  "analyst-deep-research": () => import("./analyst-deep-research"),
+  "analyst-research": () => import("./analyst-research"),
+  "article-summary": () => import("./article-summary"),
+  "community-feed": () => import("./community-feed"),
+  "equity-brief-daily": () => import("./equity-brief-daily"),
+  "sec-filings": () => import("./sec-filings"),
+  "sentiment": () => import("./sentiment"),
+  "sip-index-brief": () => import("./sip-index-brief"),
+  "strategy-com-data": () => import("./strategy-com-data"),
+  "symbol-questions": () => import("./symbol-questions"),
+  "td-chart": () => import("./td-chart"),
+  "td-quotes": () => import("./td-quotes"),
+  "youtube-feed": () => import("./youtube-feed"),
+};

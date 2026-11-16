@@ -1,0 +1,430 @@
+/* SIP pages palette, scoped so the rest of the dashboard keeps its own look. */
+.sip-root {
+  --background: hsl(0 0% 100%);
+  --foreground: hsl(220 20% 10%);
+  --card: hsl(0 0% 100%);
+  --card-foreground: hsl(220 20% 10%);
+  --popover: hsl(0 0% 100%);
+  --popover-foreground: hsl(220 20% 10%);
+  --primary: hsl(197 100% 45%);
+  --primary-foreground: hsl(0 0% 100%);
+  --secondary: hsl(224 76% 48%);
+  --secondary-foreground: hsl(0 0% 100%);
+  --brand-blue: hsl(224 76% 48%);
+  --brand-blue-foreground: hsl(0 0% 100%);
+  --brand-blue-hover: hsl(224 76% 42%);
+  --plato-blue: hsl(201 99% 50%);
+  --muted: hsl(210 20% 94%);
+  --muted-foreground: hsl(215 15% 40%);
+  --accent: hsl(197 100% 45%);
+  --accent-foreground: hsl(0 0% 100%);
+  --destructive: hsl(0 84.2% 60.2%);
+  --destructive-foreground: hsl(210 40% 98%);
+  --border: hsl(210 20% 88%);
+  --input: hsl(210 20% 88%);
+  --ring: hsl(197 100% 45%);
+  --radius: 0.75rem;
+  --sidebar-background: hsl(0 0% 100%);
+  --sidebar-foreground: hsl(220 20% 20%);
+  --sidebar-primary: hsl(197 100% 45%);
+  --sidebar-primary-foreground: hsl(0 0% 100%);
+  --sidebar-accent: hsl(210 20% 92%);
+  --sidebar-accent-foreground: hsl(220 20% 10%);
+  --sidebar-border: hsl(210 20% 88%);
+  --sidebar-ring: hsl(197 100% 45%);
+  --patriot-red: hsl(197 100% 45%);
+  --patriot-blue: hsl(224 76% 48%);
+  --patriot-white: hsl(220 20% 15%);
+  --patriot-navy: hsl(210 20% 94%);
+  --patriot-gold: hsl(210 80% 55%);
+  --glow-red: hsl(197 100% 50%);
+  --glow-blue: hsl(220 100% 55%);
+  background: var(--background); color: var(--foreground);
+}
+:is(.dark,[data-theme=dark]) .sip-root {
+  --background: hsl(220 20% 4%);
+  --foreground: hsl(210 20% 92%);
+  --card: hsl(220 20% 4%);
+  --card-foreground: hsl(210 20% 92%);
+  --popover: hsl(220 18% 8%);
+  --popover-foreground: hsl(210 20% 92%);
+  --primary: hsl(197 100% 50%);
+  --primary-foreground: hsl(0 0% 100%);
+  --secondary: hsl(224 76% 52%);
+  --secondary-foreground: hsl(0 0% 100%);
+  --brand-blue: hsl(224 76% 52%);
+  --brand-blue-foreground: hsl(0 0% 100%);
+  --brand-blue-hover: hsl(224 76% 46%);
+  --plato-blue: hsl(201 99% 50%);
+  --muted: hsl(220 15% 14%);
+  --muted-foreground: hsl(215 15% 55%);
+  --accent: hsl(197 100% 50%);
+  --accent-foreground: hsl(0 0% 100%);
+  --destructive: hsl(0 84.2% 60.2%);
+  --destructive-foreground: hsl(210 40% 98%);
+  --border: hsl(220 15% 16%);
+  --input: hsl(220 15% 16%);
+  --ring: hsl(197 100% 50%);
+  --sidebar-background: hsl(220 20% 4%);
+  --sidebar-foreground: hsl(210 20% 85%);
+  --sidebar-primary: hsl(197 100% 50%);
+  --sidebar-primary-foreground: hsl(0 0% 100%);
+  --sidebar-accent: hsl(220 15% 12%);
+  --sidebar-accent-foreground: hsl(210 20% 92%);
+  --sidebar-border: hsl(220 15% 14%);
+  --sidebar-ring: hsl(197 100% 50%);
+  --patriot-red: hsl(197 100% 50%);
+  --patriot-blue: hsl(224 76% 52%);
+  --patriot-white: hsl(0 0% 96%);
+  --patriot-navy: hsl(220 40% 12%);
+  --patriot-gold: hsl(210 80% 70%);
+  --glow-red: hsl(197 100% 60%);
+  --glow-blue: hsl(220 100% 60%);
+}
+@layer utilities {
+  .sip-token-icon {
+    filter: brightness(0);
+  }
+
+  :is(.dark,[data-theme=dark]) .sip-root .sip-token-icon {
+    filter: brightness(0) invert(1);
+  }
+
+  .text-gradient-patriot {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(
+      135deg,
+      hsl(var(--patriot-red)),
+      hsl(var(--patriot-white)),
+      hsl(var(--patriot-blue))
+    );
+  }
+
+  .text-gradient-gold {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(
+      135deg,
+      hsl(var(--patriot-gold)),
+      hsl(210 60% 80%)
+    );
+  }
+
+  .bg-gradient-dark {
+    background: linear-gradient(
+      180deg,
+      hsl(var(--background)),
+      hsl(var(--card))
+    );
+  }
+
+  .bg-gradient-card {
+    background: linear-gradient(
+      135deg,
+      hsl(var(--card)),
+      hsl(var(--background))
+    );
+  }
+
+  .border-glow-red {
+    border-color: hsl(var(--patriot-red) / 0.3);
+    box-shadow: 0 0 20px hsl(var(--glow-red) / 0.1);
+  }
+
+  .border-glow-blue {
+    border-color: hsl(var(--patriot-blue) / 0.3);
+    box-shadow: 0 0 20px hsl(var(--glow-blue) / 0.1);
+  }
+
+  /* Whitepaper-specific theme — pure monochrome (black / white / subtle grey).
+     Highlight colors will be reintroduced selectively later. */
+  .whitepaper-theme {
+    --primary: 0 0% 96%;
+    --primary-foreground: 0 0% 6%;
+    --accent: 0 0% 96%;
+    --accent-foreground: 0 0% 6%;
+    --ring: 0 0% 60%;
+    --wp-accent: 0 0% 90%;
+  }
+
+  /* Light-mode optimized whitepaper palette — warm off-white surfaces,
+     deep ink text, and a refined hairline border for editorial contrast. */
+  .light .whitepaper-theme {
+    --background: 40 18% 97%;
+    --foreground: 220 18% 12%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 18% 12%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 18% 12%;
+
+    --primary: 220 18% 12%;
+    --primary-foreground: 40 18% 97%;
+    --accent: 220 18% 12%;
+    --accent-foreground: 40 18% 97%;
+
+    --muted: 40 14% 92%;
+    --muted-foreground: 220 10% 38%;
+
+    --border: 220 12% 86%;
+    --input: 220 12% 86%;
+    --ring: 220 12% 60%;
+
+    --wp-accent: 220 12% 86%;
+  }
+
+  .light .whitepaper-theme .gitbook-prose p,
+  .light .whitepaper-theme .gitbook-prose ul,
+  .light .whitepaper-theme .gitbook-prose ol {
+    color: hsl(220 18% 18%);
+  }
+
+  .light .whitepaper-theme .gitbook-prose a {
+    @apply text-foreground underline decoration-foreground/40 underline-offset-[3px] hover:decoration-foreground;
+  }
+
+  .light .whitepaper-theme .gitbook-prose code {
+    background: hsl(40 14% 92%);
+    color: hsl(220 18% 12%);
+  }
+
+  .light .whitepaper-theme .gitbook-prose pre {
+    background: hsl(40 14% 95%);
+    border-color: hsl(220 12% 86%);
+  }
+
+
+  .whitepaper-theme .gitbook-prose h2 {
+    @apply text-[1.4rem] sm:text-[1.5rem] font-bold mt-8 mb-3 pb-1.5 text-foreground border-b border-border scroll-mt-24;
+  }
+
+  .whitepaper-theme .gitbook-prose h3 {
+    @apply text-[1.05rem] font-semibold mt-6 mb-2 scroll-mt-24 text-foreground;
+  }
+
+  .whitepaper-theme .gitbook-prose h4 {
+    @apply text-[0.95rem] font-semibold mt-4 mb-1.5 text-foreground scroll-mt-24;
+  }
+
+  .whitepaper-theme .gitbook-prose p {
+    @apply text-[15px] leading-[1.65] mb-3.5 text-foreground/90;
+  }
+
+  .whitepaper-theme .gitbook-prose ul,
+  .whitepaper-theme .gitbook-prose ol {
+    @apply pl-6 mb-3.5 space-y-1 text-foreground/90 text-[15px] leading-[1.6];
+  }
+  .whitepaper-theme .gitbook-prose ul {
+    @apply list-disc;
+  }
+  .whitepaper-theme .gitbook-prose ol {
+    @apply list-decimal;
+  }
+
+  .whitepaper-theme .gitbook-prose .callout {
+    @apply p-3.5 rounded-lg border my-4 bg-card border-border text-[14px] leading-6;
+  }
+
+  .whitepaper-theme .gitbook-prose .callout-red {
+    @apply border-primary/30 bg-primary/5;
+  }
+
+  .whitepaper-theme .gitbook-prose code {
+    @apply px-1.5 py-0.5 rounded text-[13px] bg-muted text-accent;
+  }
+
+  .whitepaper-theme .gitbook-prose a {
+    @apply text-primary underline underline-offset-2 hover:text-primary/80 transition-colors;
+  }
+
+  .whitepaper-theme .gitbook-prose pre {
+    @apply p-4 rounded-lg my-5 overflow-x-auto text-[13px] leading-6 bg-muted border border-border;
+  }
+
+  .whitepaper-theme .gitbook-prose pre code {
+    @apply bg-transparent p-0 text-foreground/90;
+  }
+
+  .whitepaper-theme .gitbook-prose table {
+    @apply w-full;
+  }
+  .whitepaper-theme .gitbook-prose th,
+  .whitepaper-theme .gitbook-prose td {
+    @apply align-top;
+  }
+
+  .whitepaper-theme .flowchart-node {
+    @apply px-4 py-2 rounded-lg border text-sm font-medium text-center bg-card border-border text-foreground;
+  }
+
+  .whitepaper-theme .flowchart-arrow {
+    @apply w-px h-6 mx-auto bg-primary;
+  }
+
+  .whitepaper-theme .flowchart-arrow-horizontal {
+    @apply h-px w-8 bg-primary/60;
+  }
+
+  /* Fallback gitbook-prose for non-whitepaper pages */
+  .gitbook-prose h2 {
+    @apply text-2xl font-bold mt-10 mb-4 pb-2 border-b border-border;
+    color: hsl(0 0% 100%);
+  }
+
+  .gitbook-prose h3 {
+    @apply text-xl font-semibold mt-8 mb-3;
+    color: hsl(0 0% 100%);
+  }
+
+  .gitbook-prose p {
+    @apply text-base leading-relaxed mb-4;
+    color: hsl(0 0% 90%);
+  }
+
+  .gitbook-prose ul {
+    @apply list-disc pl-6 mb-4 space-y-1;
+    color: hsl(0 0% 90%);
+  }
+
+  .gitbook-prose .callout {
+    @apply p-4 rounded-lg border my-6;
+    background: hsl(0 0% 100% / 0.03);
+    border-color: hsl(0 0% 100% / 0.12);
+  }
+
+  .gitbook-prose .callout-red {
+    border-color: hsl(0 0% 100% / 0.15);
+    background: hsl(0 0% 100% / 0.04);
+  }
+
+  .gitbook-prose code {
+    @apply px-1.5 py-0.5 rounded text-sm;
+    background: hsl(var(--muted));
+    color: hsl(0 0% 100%);
+  }
+
+  .gitbook-prose pre {
+    @apply p-4 rounded-lg my-4 overflow-x-auto text-sm;
+    background: hsl(var(--muted));
+    border: 1px solid hsl(var(--border));
+  }
+
+  /* Neutralize legacy "patriot" accent classes inside the whitepaper —
+     map all colored utilities to a black / white / subtle-grey palette.
+     Highlight colors will be re-introduced selectively later. */
+  .gitbook-prose [class*="text-patriot-"] {
+    color: hsl(var(--foreground)) !important;
+  }
+
+  .gitbook-prose .border-patriot-red\/20,
+  .gitbook-prose .border-patriot-red\/30,
+  .gitbook-prose .border-patriot-red\/40,
+  .gitbook-prose .border-patriot-red\/50,
+  .gitbook-prose .border-patriot-blue\/20,
+  .gitbook-prose .border-patriot-blue\/30,
+  .gitbook-prose .border-patriot-blue\/40,
+  .gitbook-prose .border-patriot-blue\/50,
+  .gitbook-prose .border-patriot-gold\/30,
+  .gitbook-prose .border-patriot-gold\/50 {
+    border-color: hsl(var(--border)) !important;
+  }
+
+  .gitbook-prose .bg-patriot-red\/5,
+  .gitbook-prose .bg-patriot-red\/10,
+  .gitbook-prose .bg-patriot-blue\/5,
+  .gitbook-prose .bg-patriot-blue\/10,
+  .gitbook-prose .bg-patriot-gold\/10 {
+    background-color: hsl(0 0% 100% / 0.03) !important;
+  }
+
+  /* Inline borderColor styles using `hsl(var(--patriot-*) / 0.3)` */
+  .gitbook-prose [style*="--patriot-"] {
+    border-color: hsl(var(--border)) !important;
+  }
+
+  .flowchart-node {
+    @apply px-4 py-2 rounded-lg border text-sm font-medium text-center;
+    background: hsl(var(--card));
+    border-color: hsl(var(--border));
+    color: hsl(var(--foreground));
+  }
+
+  .flowchart-arrow {
+    @apply w-px h-6 mx-auto;
+    background: hsl(var(--border));
+  }
+
+  .flowchart-arrow-horizontal {
+    @apply h-px w-8;
+    background: hsl(var(--border));
+  }
+}
+
+/* ===================================================================
+   Scrollbar styling — Dark theme only.
+   Uses the same grey as the sidebar item hover state so the chrome
+   feels consistent with the navigation. Light theme keeps the
+   browser default to maximize contrast on white.
+   =================================================================== */
+:is(.dark,[data-theme=dark]) .sip-root {
+  /* Firefox */
+  scrollbar-color: hsl(var(--sidebar-accent)) transparent;
+  scrollbar-width: thin;
+}
+
+:is(.dark,[data-theme=dark]) .sip-root ::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+:is(.dark,[data-theme=dark]) .sip-root ::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+:is(.dark,[data-theme=dark]) .sip-root ::-webkit-scrollbar-thumb {
+  background-color: hsl(var(--sidebar-accent));
+  border-radius: 8px;
+  /* Inset border creates a small gap between thumb and track edges. */
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+:is(.dark,[data-theme=dark]) .sip-root ::-webkit-scrollbar-thumb:hover {
+  background-color: hsl(var(--sidebar-accent-foreground) / 0.35);
+}
+
+:is(.dark,[data-theme=dark]) .sip-root ::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* Hero infinity color cycle: orange → pink → blue → purple */
+@keyframes sip-infinity-hue {
+  0%   { filter: hue-rotate(0deg)    saturate(1.1); }   /* orange */
+  25%  { filter: hue-rotate(60deg)   saturate(1.2); }   /* pink/magenta */
+  50%  { filter: hue-rotate(180deg)  saturate(1.2); }   /* blue */
+  75%  { filter: hue-rotate(240deg)  saturate(1.2); }   /* purple */
+  100% { filter: hue-rotate(360deg)  saturate(1.1); }   /* back to orange */
+}
+.sip-infinity-cycle {
+  animation: sip-infinity-hue 12s ease-in-out infinite;
+  will-change: filter;
+}
+
+/* Hide scrollbar while keeping scroll functionality (draggable chip rails). */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* Prevent browser autofill from overriding input/background colors. */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active,
+select:-webkit-autofill,
+textarea:-webkit-autofill {
+  -webkit-text-fill-color: hsl(var(--foreground)) !important;
+  -webkit-box-shadow: 0 0 0 1000px hsl(var(--background)) inset !important;
+  box-shadow: 0 0 0 1000px hsl(var(--background)) inset !important;
+  caret-color: hsl(var(--foreground)) !important;
+  transition: background-color 9999s ease-in-out 0s;
+}
+

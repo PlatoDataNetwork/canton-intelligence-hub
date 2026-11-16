@@ -110,6 +110,36 @@ export type Database = {
         }
         Relationships: []
       }
+      equity_briefs: {
+        Row: {
+          brief: string | null
+          change_pct: number | null
+          generated_at: string
+          inception_pct: number | null
+          index_value: number | null
+          price: number | null
+          ticker: string
+        }
+        Insert: {
+          brief?: string | null
+          change_pct?: number | null
+          generated_at?: string
+          inception_pct?: number | null
+          index_value?: number | null
+          price?: number | null
+          ticker: string
+        }
+        Update: {
+          brief?: string | null
+          change_pct?: number | null
+          generated_at?: string
+          inception_pct?: number | null
+          index_value?: number | null
+          price?: number | null
+          ticker?: string
+        }
+        Relationships: []
+      }
       feed_articles: {
         Row: {
           article: Json
@@ -227,6 +257,72 @@ export type Database = {
           status?: string
           updated_at?: string
           user_id?: string
+        }
+        Relationships: []
+      }
+      intelligence_feed: {
+        Row: {
+          fetched_at: string
+          id: string
+          image_url: string | null
+          published_at: string | null
+          snippet: string | null
+          source: string | null
+          title: string
+          topic: string
+          url: string
+        }
+        Insert: {
+          fetched_at?: string
+          id?: string
+          image_url?: string | null
+          published_at?: string | null
+          snippet?: string | null
+          source?: string | null
+          title: string
+          topic: string
+          url: string
+        }
+        Update: {
+          fetched_at?: string
+          id?: string
+          image_url?: string | null
+          published_at?: string | null
+          snippet?: string | null
+          source?: string | null
+          title?: string
+          topic?: string
+          url?: string
+        }
+        Relationships: []
+      }
+      route_seo_overrides: {
+        Row: {
+          created_at: string
+          description: string | null
+          id: string
+          lang: string | null
+          og_image_url: string | null
+          path: string
+          title: string | null
+        }
+        Insert: {
+          created_at?: string
+          description?: string | null
+          id?: string
+          lang?: string | null
+          og_image_url?: string | null
+          path: string
+          title?: string | null
+        }
+        Update: {
+          created_at?: string
+          description?: string | null
+          id?: string
+          lang?: string | null
+          og_image_url?: string | null
+          path?: string
+          title?: string | null
         }
         Relationships: []
       }

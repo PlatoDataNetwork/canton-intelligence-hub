@@ -8,6 +8,7 @@
 @import "tailwindcss" source(none);
 @source "../src";
 @import "tw-animate-css";
+@import "./sip/sip.css";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -30,6 +31,15 @@
  */
 
 @theme inline {
+  --color-brand-blue: var(--brand-blue);
+  --color-brand-blue-foreground: var(--brand-blue-foreground);
+  --color-brand-blue-hover: var(--brand-blue-hover);
+  --color-plato-blue: var(--plato-blue);
+  --color-patriot-red: var(--patriot-red);
+  --color-patriot-blue: var(--patriot-blue);
+  --color-patriot-white: var(--patriot-white);
+  --color-patriot-navy: var(--patriot-navy);
+  --color-patriot-gold: var(--patriot-gold);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
