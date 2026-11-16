@@ -3,7 +3,6 @@ export const NAV_GROUPS: Array<[string, Array<[string, string]>]> = [
   ['Intelligence', [['', 'Overview'], ['registry', 'Registry'], ['github', 'GitHub'], ['explorer', 'Explorer'], ['index', 'Index']]],
   ['Signals', [['feed', 'Signals'], ['calendar', 'Calendar'], ['research', 'Research'], ['showcase', 'Showcase'], ['whitepapers', 'Whitepapers'], ['universe', 'Galaxy']]],
   ['Analysis', [['graph', 'MindMap'], ['network', 'Graph'], ['adoption', 'Adoption'], ['divergence', 'Divergence'], ['community', 'Community']]],
-  ['SIP', [['sip-sentiment', 'SIP Sentiment'], ['sip-index', 'SIP Index'], ['sip-media', 'SIP Media'], ['sip-stack', 'SIP Stack'], ['sip-oracle', 'SIP Oracle']]],
   ['Provenance', [['coverage', 'Sources'], ['method', 'Methodology']]],
 ];
 
