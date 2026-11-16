@@ -79,7 +79,7 @@ export function ResearchArchive({ items }: { items: ArchiveDoc[] }) {
           </button>
         </div>
       </div>
-      <div className="ra-head"><span>Research Archive</span></div>
+      <div className="ra-head"><span>RESEARCH PAPERS</span></div>
       <div className={view === "grid" ? "ra-grid" : "ra-list"}>
         {slice.map((x) => (
           <Link key={x.id} className="ra-card" to="/app/$" params={{ _splat: `research/${x.id}` }}>
