@@ -60,7 +60,10 @@ a.sk-row:hover,a.sk-row:focus-visible{background:color-mix(in oklab,var(--primar
 .sk-foot a{color:var(--foreground);font-size:14px;text-decoration:none}
 .sk-foot a:hover,.sk-foot a:focus-visible{color:var(--primary)}
 .sk-foot p{color:var(--muted-foreground);font-size:14px;max-width:38ch;margin:8px 0 0}
-.sk-foot-base{max-width:1200px;margin:0 auto;padding:16px 24px 28px;border-top:1px solid var(--border);font-size:12px;color:var(--muted-foreground)}
+.sk-foot-legal{max-width:1200px;margin:0 auto;padding:20px 24px 0;border-top:1px solid var(--border)}
+.sk-foot-legal h4{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted-foreground);margin:0 0 8px;font-weight:500}
+.sk-foot-legal p{color:var(--muted-foreground);font-size:12px;line-height:1.65;margin:0}
+.sk-foot-base{max-width:1200px;margin:0 auto;padding:16px 24px 28px;font-size:12px;color:var(--muted-foreground)}
 @media (prefers-reduced-motion:no-preference){.sk-head-copy,.sk-head-aside{animation:sk-rise .5s ease both}.sk-head-aside{animation-delay:.08s}}
 @keyframes sk-rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media (max-width:900px){

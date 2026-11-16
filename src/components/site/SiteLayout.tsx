@@ -4,6 +4,7 @@ import { Menu } from "lucide-react";
 import { ThemeToggle } from "@/components/site/ThemeToggle";
 import { LangMenu } from "@/components/site/LangMenu";
 import { AgentFab } from "@/agent/AgentFab";
+import { DISCLOSURE_SHORT } from "@/lib/disclosure";
 import { AgentLauncher } from "@/agent/AgentLauncher";
 import "@/agent/agent.css";
 import "@/components/shell.css";
@@ -115,6 +116,10 @@ export function SiteLayout({ children }: { children: ReactNode }) {
               <a href="/app">Overview</a><a href="/app/registry">Registry</a><a href="/app/feed">Signal Feed</a><a href="/app/index">CIP Index</a><a href="/app/whitepapers">Whitepapers</a>
             </nav>
           </div>
+        </div>
+        <div className="sk-foot-legal">
+          <h4>DMCA disclaimer</h4>
+          <p>{DISCLOSURE_SHORT}</p>
         </div>
         <div className="sk-foot-base">© {new Date().getFullYear()} Canton Open Intelligence · by Infiniti Signals</div>
       </footer>
