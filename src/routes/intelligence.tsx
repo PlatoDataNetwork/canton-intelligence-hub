@@ -5,7 +5,10 @@ import { SiteLayout, meta } from "@/components/site/SiteLayout";
 import { getIntelligenceList } from "@/lib/intelligence/intelligence.functions";
 
 import artUrl from "@/assets/infiniti-android-card.jpg";
-const TINTS = ["#1E5BFF", "#18E04A", "#19D9D0", "#FF1F3D", "#2B8CFF", "#3A2BFF", "#FF2E7A", "#C8F51A"];
+const TINTS = [
+  "#1E5BFF", "#18E04A", "#19D9D0", "#FF1F3D", "#2B8CFF", "#3A2BFF", "#FF2E7A", "#C8F51A",
+  "#FF8A1F", "#FFC400", "#9B4DFF", "#00E08A", "#FF4DC2", "#00A3FF", "#7CFF3D", "#FF6A3D", "#00F5C4", "#B83DFF",
+];
 function Art({ id }: { id: string }) {
   let h = 0;
   for (let k = 0; k < id.length; k++) h = (h * 31 + id.charCodeAt(k)) | 0;
