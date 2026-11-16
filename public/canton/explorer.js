@@ -53,7 +53,7 @@
   .cx-spark{position:relative} .cx-sparkl{display:flex;justify-content:space-between;font:10px var(--mono);color:var(--ink3);margin:-12px 2px 18px}
   .cx-round b{display:block;color:var(--ink);font-size:14px}`;
 
-  let hist14 = [], hist6m = null, span = 30;
+  let hist14 = [], hist6m = null, span = 1825;
   function drawSpark() {
     const el = document.getElementById('cxSpark'); if (!el) return;
     const src = span <= 14 || !hist6m ? hist14 : hist6m, h = src.slice(-span), mx = Math.max(1, ...h.map(d => d.tx_count));
