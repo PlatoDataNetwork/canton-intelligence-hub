@@ -49,7 +49,7 @@ function ConstituentCard({ c }) {
         <div className="mt-3"><ConstituentSentimentBar changePct24h={d24} inceptionPct={incep} brand="CIP" mode={mode} onModeChange={setMode} hideToggle /></div>
         <div className="mt-3 flex items-center justify-between gap-2">
           <SentimentModeToggle brand="CIP" mode={mode} onChange={setMode} />
-          <a href={`https://www.coingecko.com/en/coins/${c.id}`} target="_blank" rel="noreferrer" className="inline-flex h-6 items-center gap-1 rounded-md border border-border px-2 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground hover:text-foreground">Market ↗</a>
+          <a href={`/app/project/${String(c.symbol).toLowerCase()}?tab=market`} className="inline-flex h-6 items-center gap-1 rounded-md border border-border px-2 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground hover:text-foreground">Market ↗</a>
         </div>
       </CardContent>
     </Card>
@@ -75,7 +75,7 @@ export default function CantonSipIndex() {
   useEffect(() => {
     let alive = true;
     const load = async () => {
-      try { const r = await fetch("/api/public/canton-index"); if (!r.ok) throw 0; const j = await r.json(); if (alive) { setData(j); setNow(new Date()); setError(false); } }
+      try { const r = await fetch("/api/public/canton-index", { cache: "no-store" }); if (!r.ok) throw 0; const j = await r.json(); if (alive) { setData(j); setNow(new Date()); setError(false); } }
       catch { if (alive) setError(true); }
     };
     load(); const t = setInterval(load, 60_000);
