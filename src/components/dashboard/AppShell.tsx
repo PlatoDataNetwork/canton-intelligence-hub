@@ -5,7 +5,7 @@ import { installBridge, startLegacy, goLegacy } from "./legacy-host";
 import { NAV_GROUPS, NAV_ICONS, NATIVE_PAGES } from "./nav";
 import "./dashboard.css";
 
-const LEGACY_PATHS: Record<string, string> = { showcase: "spotlight" };
+const LEGACY_PATHS: Record<string, string> = { spotlight: "showcase" };
 
 /** "/app/registry/x?y" -> "registry/x?y" */
 function framePath(pathname: string, search: string) {

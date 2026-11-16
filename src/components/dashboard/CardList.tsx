@@ -3,7 +3,7 @@ import { Link } from "@tanstack/react-router";
 
 export type ListCard = { id: string; kind: string; title: string; desc: string; cat: string; q: string };
 
-/** Searchable, category-filtered research card grid shared by Research and Spotlight. */
+/** Searchable, category-filtered research card grid shared by Research and Showcase. */
 export function CardList({ eyebrow, title, lede, items, label }: { eyebrow: string; title: string; lede: string; items: ListCard[]; label: string }) {
   const [q, setQ] = useState("");
   const [cat, setCat] = useState("");

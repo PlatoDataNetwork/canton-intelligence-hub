@@ -53,6 +53,7 @@ import { Route as ApiPublicWhitepaperPdfRouteImport } from './routes/api/public/
 import { Route as AppFeedIndexRouteImport } from './routes/app.feed.index'
 import { Route as AppFeedSlugRouteImport } from './routes/app.feed.$slug'
 import { Route as AppResearchIndexRouteImport } from './routes/app.research.index'
+import { Route as AppShowcaseIndexRouteImport } from './routes/app.showcase.index'
 import { Route as AppSpotlightIndexRouteImport } from './routes/app.spotlight.index'
 import { Route as AppWhitepapersIndexRouteImport } from './routes/app.whitepapers.index'
 import { Route as ApiPublicAiProxySplatRouteImport } from './routes/api/public/ai-proxy/$'
@@ -280,6 +281,11 @@ const AppResearchIndexRoute = AppResearchIndexRouteImport.update({
   path: '/research/',
   getParentRoute: () => AppRoute,
 } as any)
+const AppShowcaseIndexRoute = AppShowcaseIndexRouteImport.update({
+  id: '/showcase/',
+  path: '/showcase/',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppSpotlightIndexRoute = AppSpotlightIndexRouteImport.update({
   id: '/spotlight/',
   path: '/spotlight/',
@@ -347,6 +353,7 @@ export interface FileRoutesByFullPath {
   '/app/feed/$slug': typeof AppFeedSlugRoute
   '/app/feed/': typeof AppFeedIndexRoute
   '/app/research/': typeof AppResearchIndexRoute
+  '/app/showcase/': typeof AppShowcaseIndexRoute
   '/app/spotlight/': typeof AppSpotlightIndexRoute
   '/app/whitepapers/': typeof AppWhitepapersIndexRoute
   '/api/public/ai-proxy/$': typeof ApiPublicAiProxySplatRoute
@@ -396,6 +403,7 @@ export interface FileRoutesByTo {
   '/app/feed/$slug': typeof AppFeedSlugRoute
   '/app/feed': typeof AppFeedIndexRoute
   '/app/research': typeof AppResearchIndexRoute
+  '/app/showcase': typeof AppShowcaseIndexRoute
   '/app/spotlight': typeof AppSpotlightIndexRoute
   '/app/whitepapers': typeof AppWhitepapersIndexRoute
   '/api/public/ai-proxy/$': typeof ApiPublicAiProxySplatRoute
@@ -447,6 +455,7 @@ export interface FileRoutesById {
   '/app/feed/$slug': typeof AppFeedSlugRoute
   '/app/feed/': typeof AppFeedIndexRoute
   '/app/research/': typeof AppResearchIndexRoute
+  '/app/showcase/': typeof AppShowcaseIndexRoute
   '/app/spotlight/': typeof AppSpotlightIndexRoute
   '/app/whitepapers/': typeof AppWhitepapersIndexRoute
   '/api/public/ai-proxy/$': typeof ApiPublicAiProxySplatRoute
@@ -499,6 +508,7 @@ export interface FileRouteTypes {
     | '/app/feed/$slug'
     | '/app/feed/'
     | '/app/research/'
+    | '/app/showcase/'
     | '/app/spotlight/'
     | '/app/whitepapers/'
     | '/api/public/ai-proxy/$'
@@ -548,6 +558,7 @@ export interface FileRouteTypes {
     | '/app/feed/$slug'
     | '/app/feed'
     | '/app/research'
+    | '/app/showcase'
     | '/app/spotlight'
     | '/app/whitepapers'
     | '/api/public/ai-proxy/$'
@@ -598,6 +609,7 @@ export interface FileRouteTypes {
     | '/app/feed/$slug'
     | '/app/feed/'
     | '/app/research/'
+    | '/app/showcase/'
     | '/app/spotlight/'
     | '/app/whitepapers/'
     | '/api/public/ai-proxy/$'
@@ -954,6 +966,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppResearchIndexRouteImport
       parentRoute: typeof AppRoute
     }
+    '/app/showcase/': {
+      id: '/app/showcase/'
+      path: '/showcase'
+      fullPath: '/app/showcase/'
+      preLoaderRoute: typeof AppShowcaseIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/app/spotlight/': {
       id: '/app/spotlight/'
       path: '/spotlight'
@@ -995,6 +1014,7 @@ interface AppRouteChildren {
   AppFeedSlugRoute: typeof AppFeedSlugRoute
   AppFeedIndexRoute: typeof AppFeedIndexRoute
   AppResearchIndexRoute: typeof AppResearchIndexRoute
+  AppShowcaseIndexRoute: typeof AppShowcaseIndexRoute
   AppSpotlightIndexRoute: typeof AppSpotlightIndexRoute
   AppWhitepapersIndexRoute: typeof AppWhitepapersIndexRoute
 }
@@ -1009,6 +1029,7 @@ const AppRouteChildren: AppRouteChildren = {
   AppFeedSlugRoute: AppFeedSlugRoute,
   AppFeedIndexRoute: AppFeedIndexRoute,
   AppResearchIndexRoute: AppResearchIndexRoute,
+  AppShowcaseIndexRoute: AppShowcaseIndexRoute,
   AppSpotlightIndexRoute: AppSpotlightIndexRoute,
   AppWhitepapersIndexRoute: AppWhitepapersIndexRoute,
 }

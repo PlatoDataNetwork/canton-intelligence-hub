@@ -35,7 +35,7 @@ type ArchiveProps = {
   head?: string;
   placeholder?: string;
   storageKey?: string;
-  /** Dashboard section the cards link into, e.g. "research" or "spotlight". */
+  /** Dashboard section the cards link into, e.g. "research" or "showcase". */
   base?: string;
   /** Card artwork: bird pictures, or the tinted Android artwork. */
   art?: "birds" | "android";

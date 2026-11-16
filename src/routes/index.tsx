@@ -29,7 +29,7 @@ const PILLARS = [
   ["02", "Code, not claims", "Thousands of public GitHub repositories tracked for commits, contributors and releases, so activity speaks for itself."],
   ["03", "Signal Feed", "News from Canton and every registry company, gathered hourly and rewritten into clear, sourced briefings."],
   ["04", "Research", "White papers, deep dives and comparisons written for builders, institutions and the curious alike."],
-  ["05", "Company Spotlight", "Every ecosystem company profiled from its own website and directory listing, with links to its code and socials."],
+  ["05", "Company Showcase", "Every ecosystem company profiled from its own website and directory listing, with links to its code and socials."],
   ["06", "Canton Galaxy", "The whole ecosystem rendered as an interactive 3D map — browse by category and open any company's details."],
   ["07", "Whitepapers", "The actual papers from Canton and registry companies, collected in one library you can read or download."],
   ["08", "Ask the Analyst", "A built-in research assistant that answers questions about the ecosystem from our own data, with sources."],

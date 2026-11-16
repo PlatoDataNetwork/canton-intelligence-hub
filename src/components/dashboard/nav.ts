@@ -1,7 +1,7 @@
 /** Dashboard sidebar groups: [path under /app, label]. Mirrors the static dashboard's menu. */
 export const NAV_GROUPS: Array<[string, Array<[string, string]>]> = [
   ['Intelligence', [['', 'Overview'], ['registry', 'Registry'], ['github', 'GitHub'], ['explorer', 'Explorer'], ['index', 'Index']]],
-  ['Signals', [['feed', 'Signals'], ['calendar', 'Calendar'], ['research', 'Research'], ['spotlight', 'Spotlight'], ['whitepapers', 'Whitepapers'], ['universe', 'Galaxy']]],
+  ['Signals', [['feed', 'Signals'], ['calendar', 'Calendar'], ['research', 'Research'], ['showcase', 'Showcase'], ['whitepapers', 'Whitepapers'], ['universe', 'Galaxy']]],
   ['Analysis', [['graph', 'MindMap'], ['adoption', 'Adoption'], ['divergence', 'Divergence'], ['community', 'Community']]],
   ['Provenance', [['coverage', 'Sources'], ['method', 'Methodology']]],
 ];
@@ -16,7 +16,7 @@ export const NAV_ICONS: Record<string, string> = {
   feed: '<path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-4 0V9"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6z"/>',
   calendar: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/>',
   research: '<path d="M10 2v6.3a2 2 0 0 1-.17.82L4.7 19.5A1 1 0 0 0 5.62 21h12.76a1 1 0 0 0 .92-1.5l-5.13-10.38a2 2 0 0 1-.17-.82V2"/><path d="M8.5 2h7"/><path d="M7 16h10"/>',
-  spotlight: '<path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>',
+  showcase: '<path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>',
   whitepapers: '<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>',
   universe: '<circle cx="12" cy="12" r="3.2"/><ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(-24 12 12)"/>',
   graph: '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4"/><path d="m15.4 6.5-6.8 4"/>',
@@ -28,4 +28,4 @@ export const NAV_ICONS: Record<string, string> = {
 };
 
 /** Dashboard pages rendered natively in React; everything else still loads the legacy view. */
-export const NATIVE_PAGES = new Set(["whitepapers", "research", "spotlight", "calendar", "feed", "search", "registry", "backtest"]);
+export const NATIVE_PAGES = new Set(["whitepapers", "research", "showcase", "calendar", "feed", "search", "registry", "backtest"]);

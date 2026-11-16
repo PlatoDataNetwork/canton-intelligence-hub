@@ -45,7 +45,7 @@ const TIP_DICT = [
   [/active users|posts|topics|members|registered/i, 'Public Canton Forum statistics endpoint, counted over the stated window.'],
   [/channels|social|chats/i, 'Count of community links published on the project directory profile. Presence only, no audience figures.'],
   [/merge/i, 'Median hours from PR opened to merged, across PRs merged in the last 90 days.'],
-  [/research|papers|spotlight|whitepaper/i, 'Articles published in the Canton Intelligence research library.'],
+  [/research|papers|spotlight|showcase|whitepaper/i, 'Articles published in the Canton Intelligence research library.'],
 ];
 const tipFor = l => { for (const [re, d] of TIP_DICT) if (re.test(l)) return d; return ''; };
 function autoTip(el) {
@@ -140,7 +140,7 @@ function projGh(id) {
 /* ---------- navigation ---------- */
 const ROUTES = [
   ['Intelligence', [['', 'Overview'], ['registry', 'Registry'], ['github', 'GitHub'], ['explorer', 'Explorer'], ['index', 'Index']]],
-  ['Signals', [['feed', 'Signals'], ['calendar', 'Calendar'], ['research', 'Research'], ['spotlight', 'Spotlight'], ['whitepapers', 'Whitepapers'], ['universe', 'Galaxy']]],
+  ['Signals', [['feed', 'Signals'], ['calendar', 'Calendar'], ['research', 'Research'], ['showcase', 'Showcase'], ['whitepapers', 'Whitepapers'], ['universe', 'Galaxy']]],
   ['Analysis', [['graph', 'MindMap'], ['adoption', 'Adoption'], ['divergence', 'Divergence'], ['community', 'Community']]],
   ['Provenance', [['coverage', 'Sources'], ['method', 'Methodology']]],
 ];
@@ -153,7 +153,7 @@ const NAV_ICONS = {
   feed: '<path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-4 0V9"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6z"/>',
   calendar: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/>',
   research: '<path d="M10 2v6.3a2 2 0 0 1-.17.82L4.7 19.5A1 1 0 0 0 5.62 21h12.76a1 1 0 0 0 .92-1.5l-5.13-10.38a2 2 0 0 1-.17-.82V2"/><path d="M8.5 2h7"/><path d="M7 16h10"/>',
-  spotlight: '<path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>',
+  showcase: '<path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>',
   whitepapers: '<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>',
   universe: '<circle cx="12" cy="12" r="3.2"/><ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(-24 12 12)"/>',
   graph: '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4"/><path d="m15.4 6.5-6.8 4"/>',
@@ -762,17 +762,17 @@ const spotFilter = () => { const q = document.getElementById('rsQ'), c = documen
 function loadSpotlights() {
   if (SPOTLIGHTS) return true;
   fetch(CIH.abs('research/spotlights.json?v=2')).then(r => r.json()).then(j => {
-    SPOTLIGHTS = j.map(x => ({ ...x, href: '#/research/' + x.id, kind: 'Spotlight', date: 'November 12, 2026', author: 'Infiniti Research' }));
+    SPOTLIGHTS = j.map(x => ({ ...x, href: '#/research/' + x.id, kind: 'Showcase', date: 'November 12, 2026', author: 'Infiniti Research' }));
     const h = CIH.hash || '';
     if (h.startsWith('#/research')) research(h.split('/')[2]);
-    else if (h.startsWith('#/spotlight')) spotlight();
+    else if (h.startsWith('#/showcase')) showcase();
   }).catch(() => { SPOTLIGHTS = []; });
   return false;
 }
-function spotlight() {
-  if (!loadSpotlights()) { view.innerHTML = '<p class="src">Loading spotlights…</p>'; return; }
+function showcase() {
+  if (!loadSpotlights()) { view.innerHTML = '<p class="src">Loading companies…</p>'; return; }
   const spots = SPOTLIGHTS || [];
-  view.innerHTML = `<div class="eyebrow">Signals</div><h1>Canton Spotlight</h1><p class="lede">Every ecosystem company, profiled.</p>
+  view.innerHTML = `<div class="eyebrow">Signals</div><h1>Canton Showcase</h1><p class="lede">Every ecosystem company, profiled.</p>
   ${filterBar([...new Set(spots.map(spotCat))].sort(), 'companies or topics')}
   <div class="rs-grid" id="rsSpots">${spots.map(spotCard).join('')}</div>`;
   spotFilter();
@@ -1008,11 +1008,11 @@ function route() {
   if (window.CantonCalendar) window.CantonCalendar.destroy();
   if (window.CantonDeck) window.CantonDeck.destroy();
   if (seg0 === 'whitepaper') { CIH.replace('#/whitepapers/' + WP_SLUG); return; }
-  if (seg0 === 'showcase') { CIH.replace('#/spotlight'); return; }
+  if (seg0 === 'spotlight') { CIH.replace('#/showcase'); return; }
   drawNav({ project: 'registry', repo: 'github' }[seg0] || seg0);
   tip.style.display = 'none';
   ({ '': overview, registry: () => registry(q), project: () => project(decodeURIComponent(path.slice(8)), q), github, repo: () => repo(decodeURIComponent(path.slice(5))),
-     search: () => search(q), feed, calendar: () => window.CantonCalendar?.render({ view, esc }), research: () => research(path.split('/')[1]), spotlight, graph: () => graph(q), adoption, divergence, community, coverage, whitepapers: () => (path.split('/')[2] === 'deck' && window.CantonDeck) ? window.CantonDeck.render({ view, esc, slug: path.split('/')[1], n: path.split('/')[3] }) : whitepapers(path.split('/')[1]), method, index: () => window.CantonIndex ? window.CantonIndex.render({ view, esc }) : (view.innerHTML = '<h1>Canton Index</h1><p class="lede">Refresh to load.</p>'), explorer: () => window.CantonExplorer ? window.CantonExplorer.render({ view, esc }) : (view.innerHTML = '<h1>Canton Explorer</h1><p class="lede">Refresh to load.</p>'), galaxy: () => window.CantonUniverse?.render({ view, esc }), universe: () => window.CantonUniverse ? window.CantonUniverse.render({ view, esc }) : (view.innerHTML = '<h1>Canton Universe</h1><p class="lede">Refresh to load.</p>') }[seg0] || overview)();
+     search: () => search(q), feed, calendar: () => window.CantonCalendar?.render({ view, esc }), research: () => research(path.split('/')[1]), showcase, graph: () => graph(q), adoption, divergence, community, coverage, whitepapers: () => (path.split('/')[2] === 'deck' && window.CantonDeck) ? window.CantonDeck.render({ view, esc, slug: path.split('/')[1], n: path.split('/')[3] }) : whitepapers(path.split('/')[1]), method, index: () => window.CantonIndex ? window.CantonIndex.render({ view, esc }) : (view.innerHTML = '<h1>Canton Index</h1><p class="lede">Refresh to load.</p>'), explorer: () => window.CantonExplorer ? window.CantonExplorer.render({ view, esc }) : (view.innerHTML = '<h1>Canton Explorer</h1><p class="lede">Refresh to load.</p>'), galaxy: () => window.CantonUniverse?.render({ view, esc }), universe: () => window.CantonUniverse ? window.CantonUniverse.render({ view, esc }) : (view.innerHTML = '<h1>Canton Universe</h1><p class="lede">Refresh to load.</p>') }[seg0] || overview)();
   if (window.__ciKeepScroll) window.__ciKeepScroll = false; else if (CIH.scroller) CIH.scroller.scrollTo(0, 0); else window.scrollTo(0, 0);
   try { if (parent !== window) parent.postMessage({ type: 'ci:route', path: CIH.hash.replace(/^#\/?/, '') }, location.origin); } catch (e) {}
 }

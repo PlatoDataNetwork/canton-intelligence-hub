@@ -76,7 +76,7 @@ for (const s of spotlights) {
     type: 'research',
     name: s.title,
     desc: s.desc || '',
-    kind: 'Spotlight',
+    kind: 'Showcase',
     categories: p ? (p.categories || []).slice(0, 1) : [],
     stars: 0,
     href: '#/research/' + s.id,

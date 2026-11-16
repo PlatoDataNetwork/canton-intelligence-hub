@@ -11,7 +11,7 @@ const TOOLS = [
   ["Canton Signal Feed", "Hourly news from Canton and the registry, with Muse briefings and full source attribution.", "/intelligence"],
   ["GitHub Analytics", "Commits, contributors, languages and releases across thousands of repositories.", "/app/registry"],
   ["Canton Universe", "Fly through 300+ Canton Network pages arranged as an interactive 3D map.", "/app/universe"],
-  ["Canton Spotlight", "A spotlight on every company building on Canton, written from its own website.", "/app/spotlight"],
+  ["Canton Showcase", "A showcase of every company building on Canton, written from its own website.", "/app/showcase"],
   ["Whitepapers", "Long-form papers on the Canton Network, starting with our ecosystem deep dive.", "/app/whitepapers"],
   ["Divergence Monitor", "Where engineering activity and official announcements move in different directions.", "/app/divergence"],
   ["Knowledge Graph", "Evidence-cited relationships between projects, repos and categories, mapped visually.", "/app/graph"],

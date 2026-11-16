@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { AgentFab } from "@/agent/AgentFab";
 
 /** Dashboard pages that were renamed: old path -> current path. */
-const LEGACY_PATHS: Record<string, string> = { "/showcase": "/spotlight" };
+const LEGACY_PATHS: Record<string, string> = { "/spotlight": "/showcase" };
 
 /** Hosts the static dashboard and mirrors its in-frame page to the address bar. */
 export function CantonFrame({ initialPath, base = "" }: { initialPath: string; base?: string }) {

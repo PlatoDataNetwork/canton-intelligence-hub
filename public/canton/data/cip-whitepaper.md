@@ -498,7 +498,7 @@ The protocol's primary distribution channel is a public MCP server. Index state 
 - **Explorer** on-ledger activity
 - **Research library** long-form ecosystem reports
 - **Signals feed** daily network intelligence
-- **Spotlight** project deep dives
+- **Showcase** project deep dives
 - **GitHub activity** developer momentum
 - **Adoption & divergence** network analytics
 - **MCP server docs** programmatic access
