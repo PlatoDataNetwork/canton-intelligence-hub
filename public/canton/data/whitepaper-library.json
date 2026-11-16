@@ -10,7 +10,7 @@
 "host": "canton.network",
 "kind": "Whitepaper",
 "category": "Canton",
-"desc": "Abstract Current smart contract networks suffer two constraints that significantly limit meaningful adoption by traditional financial institutions and other enterprises. First, they require every application to inherit the…",
+"desc": "Abstract Current smart contract networks suffer two constraints that significantly limit meaningful adoption by traditional financial institutions and other enterprises. First, they require every application to inherit the.",
 "pdf": "/__l5e/assets-v1/bcfd8d55-5a94-4bc2-8d50-d419f1236528/canton-network-canton-network-white-paper.pdf",
 "text": true,
 "truncated": false
@@ -24,7 +24,7 @@
 "host": "canton.network",
 "kind": "Whitepaper",
 "category": "Canton",
-"desc": "Abstract Building distributed applications that involve multiple organizations is hard with today’s technology. For each application, all organizations must agree on the data encoding, transport mechanisms, and interaction rules,…",
+"desc": "Abstract Building distributed applications that involve multiple organizations is hard with today’s technology. For each application, all organizations must agree on the data encoding, transport mechanisms, and interaction rules.",
 "pdf": "/__l5e/assets-v1/1a23c7a5-bb6a-4c1b-838b-9bab3c8bee8a/canton-network-canton-a-daml-based-ledger-interoperability-protocol.pdf",
 "text": true,
 "truncated": false
@@ -38,7 +38,7 @@
 "host": "canton.network",
 "kind": "Whitepaper",
 "category": "Canton",
-"desc": "Abstract Accessibility and connectivity across subnets of the Canton Network will be supported by an infrastructure called the “Global Synchronizer”, decentrally run by a group of “Super Validators”. As part of the launch of the…",
+"desc": "Abstract Accessibility and connectivity across subnets of the Canton Network will be supported by an infrastructure called the “Global Synchronizer”, decentrally run by a group of “Super Validators”. As part of the launch of the.",
 "pdf": "/__l5e/assets-v1/256bee74-0be1-440e-84ad-777309bc1248/canton-network-canton-coin-a-canton-network-native-payment-application.pdf",
 "text": true,
 "truncated": false
@@ -52,7 +52,7 @@
 "host": "canton.network",
 "kind": "Whitepaper",
 "category": "Canton",
-"desc": "To enhance interoperability on the Canton Network, Digital Asset has created the technology for an optional decentralized synchronizer for the Canton Network that includes a native utility token to pay synchronizer traffic fees…",
+"desc": "To enhance interoperability on the Canton Network, Digital Asset has created the technology for an optional decentralized synchronizer for the Canton Network that includes a native utility token to pay synchronizer traffic fees.",
 "pdf": "/__l5e/assets-v1/5146b60e-dd62-4df7-b0e6-1ff81619c9f7/canton-network-canton-coin-a-responsible-approach-to-digital-tokens.pdf",
 "text": true,
 "truncated": false
@@ -66,7 +66,7 @@
 "host": "canton.network",
 "kind": "Whitepaper",
 "category": "Canton",
-"desc": "Compliance statement in accordance with Article 6(6) of Regulation (EU) 2023/1114 7 Statement in accordance with Article 6(5), points (a), (b), (c) of Regulation (EU)…",
+"desc": "Compliance statement in accordance with Article 6(6) of Regulation (EU) 2023/1114 7 Statement in accordance with Article 6(5), points (a), (b), (c) of Regulation (EU).",
 "pdf": "/__l5e/assets-v1/0b7ceebb-3676-492d-8717-f693259fd9ab/canton-network-canton-coin-mica-white-paper.pdf",
 "text": true,
 "truncated": false
@@ -80,7 +80,7 @@
 "host": "canton.network",
 "kind": "Whitepaper",
 "category": "Canton",
-"desc": "Polyglot Canton Towards an open language ecosystem and EVM compatibility with privacy on Canton Network Digital Asset info@digitalassset.com https://digitalasset.com https://canton.network February…",
+"desc": "Polyglot Canton Towards an open language ecosystem and EVM compatibility with privacy on Canton Network Digital Asset info@digitalassset.com https://digitalasset.com https://canton.network February.",
 "pdf": "/__l5e/assets-v1/59074c56-d572-40cc-a470-1779f6aebfee/canton-network-polyglot-canton-white-paper.pdf",
 "text": true,
 "truncated": true
@@ -94,7 +94,7 @@
 "host": "canton.network",
 "kind": "Whitepaper",
 "category": "Canton",
-"desc": "Abstract Canton is the only public, permissionless blockchain with privacy that is proven to work for financial institutions. The network is purpose-built to connect independent applications into an interoperable financial…",
+"desc": "Abstract Canton is the only public, permissionless blockchain with privacy that is proven to work for financial institutions. The network is purpose-built to connect independent applications into an interoperable financial.",
 "pdf": "/__l5e/assets-v1/8a604af0-17eb-41ce-bd29-2b0e17b4e02f/canton-network-the-case-for-canton.pdf",
 "text": true,
 "truncated": false
@@ -108,7 +108,7 @@
 "host": "cdn.21shares.com",
 "kind": "PDF",
 "category": "Tokenized Assets",
-"desc": "How Can Bitcoin Create Greater Efficiency For The Traditional Portfolio? www.ark-invest.com https://21shares.com/en-us Published: 01/11/2024 Author:ARK and 21Shares Digital Asset Research Teams Join the conversation on…",
+"desc": "How Can Bitcoin Create Greater Efficiency For The Traditional Portfolio? www.ark-invest.com https://21shares.com/en-us Published: 01/11/2024 Author:ARK and 21Shares Digital Asset Research Teams Join the conversation on.",
 "pdf": "/__l5e/assets-v1/7a0dfc07-78d2-4229-8563-a604b21037ea/21shares-how-can-bitcoin.pdf",
 "text": true,
 "truncated": false
@@ -136,7 +136,7 @@
 "host": "agorasurveyvote.com",
 "kind": "Whitepaper",
 "category": "Data & Analytics",
-"desc": "Agora: Survey & Vote - Digital Democracy & Secure Voting Platform Agora Whitepaper A comprehensive guide to Agora — the privacy-preserving anonymous social ecosystem combining zero-knowledge voting, community discourse,…",
+"desc": "Agora: Survey & Vote - Digital Democracy & Secure Voting Platform Agora Whitepaper A comprehensive guide to Agora — the privacy-preserving anonymous social ecosystem combining zero-knowledge voting, community discourse.",
 "pdf": null,
 "text": true,
 "truncated": false
@@ -150,7 +150,7 @@
 "host": "agorasurveyvote.com",
 "kind": "Whitepaper",
 "category": "Data & Analytics",
-"desc": "Agora: Survey & Vote - Digital Democracy & Secure Voting Platform Problem Statement Six failure modes that keep anonymous participation broken — in voting, surveys, and forums Why We Need a Better Solution Anonymous…",
+"desc": "Agora: Survey & Vote - Digital Democracy & Secure Voting Platform Problem Statement Six failure modes that keep anonymous participation broken — in voting, surveys, and forums Why We Need a Better Solution Anonymous.",
 "pdf": null,
 "text": true,
 "truncated": false
@@ -164,7 +164,7 @@
 "host": "ambergroup.io",
 "kind": "Whitepaper",
 "category": "Trading & Exchanges",
-"desc": "Amber Group, Thoughtworks, and Web3 Security Leaders Release White Paper on Digital Asset Security, Compliance, and Risk Management Amber Group, Thoughtworks, and Web3 Security Leaders Release White Paper on Digital…",
+"desc": "Amber Group, Thoughtworks, and Web3 Security Leaders Release White Paper on Digital Asset Security, Compliance, and Risk Management Amber Group, Thoughtworks, and Web3 Security Leaders Release White Paper on Digital.",
 "pdf": null,
 "text": true,
 "truncated": false
@@ -178,7 +178,7 @@
 "host": "bitgo.com",
 "kind": "PDF",
 "category": "Other",
-"desc": "WHITE PAPER Digital Asset Wallet Security - A Comparison: Multi-Signature and Multi-Party Computation Part of BitGo’s Security Series for Institutional Investors 01 Defining Multi-Signature and Multi-Party Computation…",
+"desc": "WHITE PAPER Digital Asset Wallet Security - A Comparison: Multi-Signature and Multi-Party Computation Part of BitGo’s Security Series for Institutional Investors 01 Defining Multi-Signature and Multi-Party Computation.",
 "pdf": "/__l5e/assets-v1/aade7783-1219-4b28-b3a2-2bde6ae6fb1a/bitgo-digital-asset-wallet-security-a-comparison-multi-signature-and-m.pdf",
 "text": true,
 "truncated": false
@@ -192,7 +192,7 @@
 "host": "bitgo.com",
 "kind": "Whitepaper",
 "category": "Other",
-"desc": "Skip to content This page provides links to crypto-asset white papers for crypto-assets other than asset-referenced tokens and e-money tokens, based on information published in ESMA's interim MiCA register. Last synced…",
+"desc": "Skip to content This page provides links to crypto-asset white papers for crypto-assets other than asset-referenced tokens and e-money tokens, based on information published in ESMA's interim MiCA register. Last synced.",
 "pdf": null,
 "text": true,
 "truncated": false
@@ -206,7 +206,7 @@
 "host": "cdn.bitpanda.com",
 "kind": "PDF",
 "category": "Exchanges (CEX)",
-"desc": "Bitpanda Ecosystem Token (BEST) Whitepaper VERSION 1.0.0, DATED 3 FEBRUARY 2025 Disclaimer: This is not a MiCAR compliant white paper and has not been notified to any regulatory authority. Bitpanda GmbH highlights that…",
+"desc": "Bitpanda Ecosystem Token (BEST) Whitepaper VERSION 1.0.0, DATED 3 FEBRUARY 2025 Disclaimer: This is not a MiCAR compliant white paper and has not been notified to any regulatory authority. Bitpanda GmbH highlights that.",
 "pdf": "/__l5e/assets-v1/2cee6f16-fee1-4a28-ac68-30ded3bf2b86/bitpanda-bitpanda-ecosystem-token-best-whitepaper.pdf",
 "text": true,
 "truncated": false
@@ -220,7 +220,7 @@
 "host": "brale.xyz",
 "kind": "Whitepaper",
 "category": "Other",
-"desc": "Skip to content Blog/ Product Brale Stable Coin (SBC) white paper May 04, 2023 2 min In this post In this post Below is a viewable PDF of the Stable Coin (SBC) white paper including feedback from the previous SBC post.…",
+"desc": "Skip to content Blog/ Product Brale Stable Coin (SBC) white paper May 04, 2023 2 min In this post In this post Below is a viewable PDF of the Stable Coin (SBC) white paper including feedback from the previous SBC post.",
 "pdf": null,
 "text": true,
 "truncated": false
@@ -234,7 +234,7 @@
 "host": "broadridge.com",
 "kind": "Whitepaper",
 "category": "Tokenized Assets",
-"desc": "Return on Innovation: Intraday Repo has Arrived on Scale Broadridge DLT-powered intraday repo trades cut costs and minimize risks like never before. On This Page Introduction What you need to know about the costs and…",
+"desc": "Return on Innovation: Intraday Repo has Arrived on Scale Broadridge DLT-powered intraday repo trades cut costs and minimize risks like never before. On This Page Introduction What you need to know about the costs and.",
 "pdf": null,
 "text": true,
 "truncated": false
@@ -248,7 +248,7 @@
 "host": "bybit.com",
 "kind": "Whitepaper",
 "category": "Exchanges (CEX)",
-"desc": "What Is a Whitepaper in Crypto? Complete Guide Bybit Wiki What Is a Whitepaper in Crypto? Complete Guide Crypto Wiki Jul 23, 2026 ★★★★★★ 4.5 (500 ratings) Learn what crypto whitepapers are, how hashing works, and why…",
+"desc": "What Is a Whitepaper in Crypto? Complete Guide Bybit Wiki What Is a Whitepaper in Crypto? Complete Guide Crypto Wiki Jul 23, 2026 ★★★★★★ 4.5 (500 ratings) Learn what crypto whitepapers are, how hashing works, and why.",
 "pdf": null,
 "text": true,
 "truncated": false
@@ -262,7 +262,7 @@
 "host": "bybit.com",
 "kind": "Whitepaper",
 "category": "Exchanges (CEX)",
-"desc": "What Is a Whitepaper: Guide to Crypto Whitepapers Bybit Wiki What Is a Whitepaper: Guide to Crypto Whitepapers Crypto Wiki Jul 23, 2026 ★★★★★★ 4.5 (500 ratings) AI Summary Learn what cryptocurrency whitepapers are, how…",
+"desc": "What Is a Whitepaper: Guide to Crypto Whitepapers Bybit Wiki What Is a Whitepaper: Guide to Crypto Whitepapers Crypto Wiki Jul 23, 2026 ★★★★★★ 4.5 (500 ratings) AI Summary Learn what cryptocurrency whitepapers are, how.",
 "pdf": null,
 "text": true,
 "truncated": false
@@ -276,7 +276,7 @@
 "host": "bybit.com",
 "kind": "Whitepaper",
 "category": "Exchanges (CEX)",
-"desc": "What is Crypto Whitepaper? A Comprehensive Guide to Cryptocurrency Whitepapers What is Crypto Whitepaper? A Comprehensive Guide to Cryptocurrency Whitepapers Explainers B Bybit Learn Nov 2, 2023 Quickly grasp the…",
+"desc": "What is Crypto Whitepaper? A Comprehensive Guide to Cryptocurrency Whitepapers What is Crypto Whitepaper? A Comprehensive Guide to Cryptocurrency Whitepapers Explainers B Bybit Learn Nov 2, 2023 Quickly grasp the.",
 "pdf": null,
 "text": true,
 "truncated": false
@@ -290,7 +290,7 @@
 "host": "www2.calastone.com",
 "kind": "Whitepaper",
 "category": "Tokenized Assets",
-"desc": "ETF Share Classes: Unlocking Distribution Without Reinventing the Operating Model WHITE PAPER - ETF Share Classes: Unlocking Distribution Without Reinventing the Operating Model How asset managers can access growing ETF…",
+"desc": "ETF Share Classes: Unlocking Distribution Without Reinventing the Operating Model WHITE PAPER - ETF Share Classes: Unlocking Distribution Without Reinventing the Operating Model How asset managers can access growing ETF.",
 "pdf": null,
 "text": true,
 "truncated": false
@@ -304,7 +304,7 @@
 "host": "ceth.network",
 "kind": "Whitepaper",
 "category": "Other",
-"desc": "cETH - ETH on Canton cETH Whitepaper onRails Bridge Protocol — lock/mint and burn/release model coordinated by an off-chain relayer with deterministic processing and full recoverability. v1.0.1 · January 2026 Contents -…",
+"desc": "cETH - ETH on Canton cETH Whitepaper onRails Bridge Protocol — lock/mint and burn/release model coordinated by an off-chain relayer with deterministic processing and full recoverability. v1.0.1 · January 2026 Contents -.",
 "pdf": null,
 "text": true,
 "truncated": false
@@ -332,7 +332,7 @@
 "host": "info.chata.ai",
 "kind": "PDF",
 "category": "Data & Analytics",
-"desc": "The GenAI Era: A Path to Sustainable Innovation WHITE PAPER Understanding the societal impact of GenAI and Large Language Models and how Chata.ai’s solution aims to reduce operational inference costs by more than 97%,…",
+"desc": "The GenAI Era: A Path to Sustainable Innovation WHITE PAPER Understanding the societal impact of GenAI and Large Language Models and how Chata.ai’s solution aims to reduce operational inference costs by more than 97%.",
 "pdf": "/__l5e/assets-v1/4a5046fb-e8cb-414b-bf1e-835fa5cc5b59/chata-genai-era-white-paper-print-copy.pdf",
 "text": true,
 "truncated": false
@@ -346,7 +346,7 @@
 "host": "circle.com",
 "kind": "Whitepaper",
 "category": "Other",
-"desc": "MiCA EURC White Paper Circle Legal & Privacy Digital Asset-Backed Borrowing Commercial Entity Agreement E-Sign Consent Acceptable Use Policy Singapore Addendum Circle Internet Financial Europe SAS EURC White Paper…",
+"desc": "MiCA EURC White Paper Circle Legal & Privacy Digital Asset-Backed Borrowing Commercial Entity Agreement E-Sign Consent Acceptable Use Policy Singapore Addendum Circle Internet Financial Europe SAS EURC White Paper.",
 "pdf": null,
 "text": true,
 "truncated": false
@@ -360,7 +360,7 @@
 "host": "circle.com",
 "kind": "Whitepaper",
 "category": "Other",
-"desc": "MiCA USDC White Paper Circle Legal & Privacy Circle Internet Financial Europe SAS Circle Internet Financial Europe SAS USDC White Paper Download the iXBRL version here (Articles 51 to 53 of MiCA regulation) This white…",
+"desc": "MiCA USDC White Paper Circle Legal & Privacy Circle Internet Financial Europe SAS Circle Internet Financial Europe SAS USDC White Paper Download the iXBRL version here (Articles 51 to 53 of MiCA regulation) This white.",
 "pdf": null,
 "text": true,
 "truncated": false
@@ -374,7 +374,7 @@
 "host": "citigroup.com",
 "kind": "Whitepaper",
 "category": "Tokenized Assets",
-"desc": "Citi Whitepaper: Global Post-Trade Industry Poised for Further Transformation Driven by Digital Assets, Accelerated Settlements and the Adoption of AI Citi Whitepaper: Global Post-Trade Industry Poised for Further…",
+"desc": "Citi Whitepaper: Global Post-Trade Industry Poised for Further Transformation Driven by Digital Assets, Accelerated Settlements and the Adoption of AI Citi Whitepaper: Global Post-Trade Industry Poised for Further.",
 "pdf": null,
 "text": true,
 "truncated": false
@@ -388,7 +388,7 @@
 "host": "citigroup.com",
 "kind": "PDF",
 "category": "Tokenized Assets",
-"desc": "The Connective Tissue of Digital Finance Interoperability, Programmability, and the Path to Institutional Scale September 2026 Co-authored by: Contents The Structural Challenge at the Heart of Digital Finance 3 Why the…",
+"desc": "The Connective Tissue of Digital Finance Interoperability, Programmability, and the Path to Institutional Scale September 2026 Co-authored by: Contents The Structural Challenge at the Heart of Digital Finance 3 Why the.",
 "pdf": "/__l5e/assets-v1/b4547d74-0495-418c-84b8-3a2308666ebf/citi-the-connective-tissue-of-digital-finance.pdf",
 "text": true,
 "truncated": false
@@ -402,7 +402,7 @@
 "host": "cliffordchance.com",
 "kind": "PDF",
 "category": "Other",
-"desc": "Applying Continuous Improvement to high-end legal services If you can’t describe what you are doing as a process, you don’t know what you are doing.”“ W. Edwards Deming Continuous Improvement is a structured and logical…",
+"desc": "Applying Continuous Improvement to high-end legal services If you can’t describe what you are doing as a process, you don’t know what you are doing.”“ W. Edwards Deming Continuous Improvement is a structured and logical.",
 "pdf": "/__l5e/assets-v1/ca2fb783-76c1-4c44-9f4c-d36d31966e5c/clifford-chance-applying-continuous-improvement-to-high-end-legal-serv.pdf",
 "text": true,
 "truncated": false
@@ -416,7 +416,7 @@
 "host": "cliffordchance.com",
 "kind": "PDF",
 "category": "Other",
-"desc": "APRIL 2020 WHITE PAPER DOING BUSINESS IN AFRICA FINANCING PROJECTS, ACCESSING LIQUIDITY AND FINDING THE RIGHT PARTNER IN A COMPETITIVE MARKET PLACE CONTENTS 1. Foreword by Edmund Boyo, Partner and Co-Head of Africa…",
+"desc": "APRIL 2020 WHITE PAPER DOING BUSINESS IN AFRICA FINANCING PROJECTS, ACCESSING LIQUIDITY AND FINDING THE RIGHT PARTNER IN A COMPETITIVE MARKET PLACE CONTENTS 1. Foreword by Edmund Boyo, Partner and Co-Head of Africa.",
 "pdf": "/__l5e/assets-v1/01fa1356-e29d-45c4-843e-30c26c5b3f57/clifford-chance-white-paper-doing-business-in-africa-financing-project.pdf",
 "text": true,
 "truncated": false
@@ -430,7 +430,7 @@
 "host": "cliffordchance.com",
 "kind": "Whitepaper",
 "category": "Other",
-"desc": "White Paper: Applicability of U.S. Risk Retention Rules to Structured Aircraft Portfolio Transactions White Paper: Applicability of U.S. Risk Retention Rules to Structured Aircraft Portfolio Transactions 15 February…",
+"desc": "White Paper: Applicability of U.S. Risk Retention Rules to Structured Aircraft Portfolio Transactions White Paper: Applicability of U.S. Risk Retention Rules to Structured Aircraft Portfolio Transactions 15 February.",
 "pdf": "/__l5e/assets-v1/3a137fc8-1df9-44c0-a1a3-55f9efc76e7e/clifford-chance-white-paper-applicability-of-u-s-risk-retention-rules-.pdf",
 "text": true,
 "truncated": false
@@ -444,7 +444,7 @@
 "host": "commerzbank.de",
 "kind": "Whitepaper",
 "category": "Tokenized Assets",
-"desc": "A risk-based approach to Artificial Intelligence - Group Website A risk-based approach to Artificial Intelligence Commerzbank’s White Paper on the European Artificial Intelligence Act Jutta Sterling, Thomas Stadje…",
+"desc": "A risk-based approach to Artificial Intelligence - Group Website A risk-based approach to Artificial Intelligence Commerzbank’s White Paper on the European Artificial Intelligence Act Jutta Sterling, Thomas Stadje.",
 "pdf": "/__l5e/assets-v1/06e9c6c1-9114-49ac-a270-a8a27aae248d/commerzbank-ag-a-risk-based-approach-to-artificial-intelligence-group-.pdf",
 "text": true,
 "truncated": false
@@ -458,7 +458,7 @@
 "host": "commerzbank.de",
 "kind": "PDF",
 "category": "Tokenized Assets",
-"desc": "RELEVANT ADVANCED TECHNOLOGIES FOR TRADE AND SUPPLY CHAIN FINANCE Commerzbank Trade Finance Innovations Lab at Fraunhofer Institute for Material Flow and Logistics IML Roman Stammes, Commerzbank AG Michael Staab,…",
+"desc": "RELEVANT ADVANCED TECHNOLOGIES FOR TRADE AND SUPPLY CHAIN FINANCE Commerzbank Trade Finance Innovations Lab at Fraunhofer Institute for Material Flow and Logistics IML Roman Stammes, Commerzbank AG Michael Staab.",
 "pdf": "/__l5e/assets-v1/c96a14fa-a10c-41e0-9b2f-38affb0bd49d/commerzbank-ag-for-trade-and-supply-chain-finance.pdf",
 "text": true,
 "truncated": true
@@ -472,7 +472,7 @@
 "host": "commerzbank.de",
 "kind": "Whitepaper",
 "category": "Tokenized Assets",
-"desc": "New Commerzbank whitepaper - Group Website New Commerzbank whitepaper Bank Payment Obligation can act as a gateway for further trade finance technologies 01/31/2019 - The whitepaper, “Leading the path of digital…",
+"desc": "New Commerzbank whitepaper - Group Website New Commerzbank whitepaper Bank Payment Obligation can act as a gateway for further trade finance technologies 01/31/2019 - The whitepaper, “Leading the path of digital.",
 "pdf": "/__l5e/assets-v1/526fed12-ce67-4ebd-ba73-32da92a829b7/commerzbank-ag-new-commerzbank-whitepaper-group-website.pdf",
 "text": true,
 "truncated": false
@@ -486,7 +486,7 @@
 "host": "crypto.com",
 "kind": "Whitepaper",
 "category": "Exchanges (CEX)",
-"desc": "CDCSOL White Paper Version 1.0 1. Executive Summary 1 2. The Case for Liquid Staking 1 3. Technology 3 4. Value Accrual 5 5. Risks Associated with the Use of CDCSOL 6 6. The CDC Advantage 8 7. Disclaimers 9 1. Executive…",
+"desc": "CDCSOL White Paper Version 1.0 1. Executive Summary 1 2. The Case for Liquid Staking 1 3. Technology 3 4. Value Accrual 5 5. Risks Associated with the Use of CDCSOL 6 6. The CDC Advantage 8 7. Disclaimers 9 1. Executive.",
 "pdf": "/__l5e/assets-v1/70c2a9fd-9130-49ea-9faf-60341fd2cdd6/crypto-com-whitepaper.pdf",
 "text": true,
 "truncated": false
@@ -500,7 +500,7 @@
 "host": "deloitte.com",
 "kind": "Whitepaper",
 "category": "Other",
-"desc": "AI for Financial Services and Insurance Whitepaper AI-powered Input Management for Financial Services and Insurance Financial institutions are facing growing pressure to modernize document-driven operations while…",
+"desc": "AI for Financial Services and Insurance Whitepaper AI-powered Input Management for Financial Services and Insurance Financial institutions are facing growing pressure to modernize document-driven operations while.",
 "pdf": "/__l5e/assets-v1/57546abd-83e7-470e-9140-e137374e4486/deloitte-ai-for-financial-services-and-insurance-whitepaper.pdf",
 "text": true,
 "truncated": false
@@ -514,7 +514,7 @@
 "host": "deloitte.com",
 "kind": "Whitepaper",
 "category": "Other",
-"desc": "Artificial intelligence white paper for federal cfo Deloitte US Readying federal CFOs to unleash AI for cost recovery and operational efficiency With the right Artificial Intelligence (AI) tools, government agencies can…",
+"desc": "Artificial intelligence white paper for federal cfo Deloitte US Readying federal CFOs to unleash AI for cost recovery and operational efficiency With the right Artificial Intelligence (AI) tools, government agencies can.",
 "pdf": null,
 "text": true,
 "truncated": false
@@ -528,7 +528,7 @@
 "host": "deloitte.com",
 "kind": "Whitepaper",
 "category": "Other",
-"desc": "COVID-19 Financial Advisory Whitepapers Deloitte India Whitepapers Deloitte India Financial Advisory whitepapers on COVID-19 Valuations in the time of COVID-19 The COVID 19 crisis continues to heavily affect the global…",
+"desc": "COVID-19 Financial Advisory Whitepapers Deloitte India Whitepapers Deloitte India Financial Advisory whitepapers on COVID-19 Valuations in the time of COVID-19 The COVID 19 crisis continues to heavily affect the global.",
 "pdf": null,
 "text": true,
 "truncated": false
@@ -542,7 +542,7 @@
 "host": "files.dtcc.com",
 "kind": "Whitepaper",
 "category": "Tokenized Assets",
-"desc": "Collateral Infrastructure for Tokenized Capital Markets Just-in-Time Mobility, Capital Efficiency and Market Resilience Developed in collaboration with TABLE OF CONTENTS Executive Summary 3 Collateral Market…",
+"desc": "Collateral Infrastructure for Tokenized Capital Markets Just-in-Time Mobility, Capital Efficiency and Market Resilience Developed in collaboration with TABLE OF CONTENTS Executive Summary 3 Collateral Market.",
 "pdf": "/__l5e/assets-v1/34932b0e-71ae-4f72-bac0-a2339659adf6/dtcc-collateral-infrastructure-for-tokenized-capital-markets.pdf",
 "text": true,
 "truncated": false
@@ -556,7 +556,7 @@
 "host": "files.dtcc.com",
 "kind": "Whitepaper",
 "category": "Tokenized Assets",
-"desc": "Building the Digital Asset Securities Ecosystem DIGITAL ASSET SECURITIES CONTROL PRINCIPLES: A FRAMEWORK FOR ADOPTION In collaboration with May 2024 Table of Contents May 2024 Building the Digital Asset Securities…",
+"desc": "Building the Digital Asset Securities Ecosystem DIGITAL ASSET SECURITIES CONTROL PRINCIPLES: A FRAMEWORK FOR ADOPTION In collaboration with May 2024 Table of Contents May 2024 Building the Digital Asset Securities.",
 "pdf": "/__l5e/assets-v1/1e4e348c-7348-4a9a-9539-dffdf8a1b8e8/dtcc-digital-asset-securities-control-principles-white-paper.pdf",
 "text": true,
 "truncated": false
@@ -570,7 +570,7 @@
 "host": "assets.edel.finance",
 "kind": "Whitepaper",
 "category": "DeFi",
-"desc": "iXBRL XHTML Whitepaper White paper drafted under the European Markets in Crypto-Assets Regulation (EU) 2023/1114 for FFG R2MQ3JKN7 Preamble 00. Table of Content 1. Preamble 2. 01. Date of notification 3. 02. Statement…",
+"desc": "iXBRL XHTML Whitepaper White paper drafted under the European Markets in Crypto-Assets Regulation (EU) 2023/1114 for FFG R2MQ3JKN7 Preamble 00. Table of Content 1. Preamble 2. 01. Date of notification 3. 02. Statement.",
 "pdf": null,
 "text": true,
 "truncated": false
@@ -584,7 +584,7 @@
 "host": "eib.org",
 "kind": "Whitepaper",
 "category": "Tokenized Assets",
-"desc": "Joint White Paper by China Green Finance Committee and EIB set to strengthen international Green Bond market Joint White Paper by China Green Finance Committee and EIB set to strengthen international Green Bond market -…",
+"desc": "Joint White Paper by China Green Finance Committee and EIB set to strengthen international Green Bond market Joint White Paper by China Green Finance Committee and EIB set to strengthen international Green Bond market -.",
 "pdf": "/__l5e/assets-v1/4ff3eb10-011d-46c1-a9e5-169e386b26fb/eib-joint-white-paper-by-china-green-finance-committee-and-eib-set-to-.pdf",
 "text": true,
 "truncated": true
@@ -598,7 +598,7 @@
 "host": "eib.org",
 "kind": "PDF",
 "category": "Tokenized Assets",
-"desc": "The need for a common language in Green Finance Towards a standard-neutral taxonomy for the environmental use of proceeds Extending classification of objectives and activities for a shared market-based measurement of…",
+"desc": "The need for a common language in Green Finance Towards a standard-neutral taxonomy for the environmental use of proceeds Extending classification of objectives and activities for a shared market-based measurement of.",
 "pdf": "/__l5e/assets-v1/9a21bbff-41a6-4027-a736-37baa1063adf/eib-the-need-for-a-common-language-in-green-finance.pdf",
 "text": true,
 "truncated": false
@@ -612,7 +612,7 @@
 "host": "info.corporatesolutions.euronext.com",
 "kind": "Whitepaper",
 "category": "Trading & Exchanges",
-"desc": "Comparison for Insider List Management: Software vs. Manual Methods Manage your LEI compliance efficiently with our LEI solutions. Conduct accurate LEI code lookups and meet international standards. Competitive…",
+"desc": "Comparison for Insider List Management: Software vs. Manual Methods Manage your LEI compliance efficiently with our LEI solutions. Conduct accurate LEI code lookups and meet international standards. Competitive.",
 "pdf": null,
 "text": true,
 "truncated": false
@@ -626,7 +626,7 @@
 "host": "info.corporatesolutions.euronext.com",
 "kind": "Whitepaper",
 "category": "Trading & Exchanges",
-"desc": "White paper MAR Compliance Guide: Structuring insider lists pre-IPO Structuring Insider Lists Pre-IPO Market Abuse Regulation Compliance Guide Managing inside information is not just a regulatory requirement for listed…",
+"desc": "White paper MAR Compliance Guide: Structuring insider lists pre-IPO Structuring Insider Lists Pre-IPO Market Abuse Regulation Compliance Guide Managing inside information is not just a regulatory requirement for listed.",
 "pdf": null,
 "text": true,
 "truncated": false
@@ -640,7 +640,7 @@
 "host": "ey.com",
 "kind": "PDF",
 "category": "Other",
-"desc": "AI bank white paper Reconstructing the financial paradigm through intelligent agents Chinese path, global perspective and implementation roadmap Abstract 03 Executive summary 04 1 Redefining AI banks – Strategic upgrade…",
+"desc": "AI bank white paper Reconstructing the financial paradigm through intelligent agents Chinese path, global perspective and implementation roadmap Abstract 03 Executive summary 04 1 Redefining AI banks – Strategic upgrade.",
 "pdf": "/__l5e/assets-v1/37e2130d-4ed0-4ae7-bba4-b4a886eef16d/ey-ai-bank-white-paper.pdf",
 "text": true,
 "truncated": false
@@ -654,7 +654,7 @@
 "host": "ey.com",
 "kind": "PDF",
 "category": "Other",
-"desc": "From visibility to action Why post‑quantum readiness will fail without cryptographic visibility August 2026 Contents Executive summary ... 1 Quantum risk has become an execution problem ... 2 Cryptographic blind spots…",
+"desc": "From visibility to action Why post‑quantum readiness will fail without cryptographic visibility August 2026 Contents Executive summary ... 1 Quantum risk has become an execution problem ... 2 Cryptographic blind spots.",
 "pdf": "/__l5e/assets-v1/703fc8fc-4ba1-4db0-b524-1206bb4e3c54/ey-from-visibility-to-action.pdf",
 "text": true,
 "truncated": false
@@ -668,7 +668,7 @@
 "host": "ey.com",
 "kind": "PDF",
 "category": "Other",
-"desc": "Performance reimagined How GenAI transforms team performance at scale September 2025 Performance Reimagined How GenAI is transforming team performance at scale C Foreword GenAI is not just changing how we work — it’s…",
+"desc": "Performance reimagined How GenAI transforms team performance at scale September 2025 Performance Reimagined How GenAI is transforming team performance at scale C Foreword GenAI is not just changing how we work — it’s.",
 "pdf": "/__l5e/assets-v1/4da18ab7-57bc-4130-bed6-8aec577a1b94/ey-performance-reimagined.pdf",
 "text": true,
 "truncated": false
@@ -682,7 +682,7 @@
 "host": "fairmint.com",
 "kind": "Whitepaper",
 "category": "Tokenized Assets",
-"desc": "Fairmint Releases Whitepaper for Open Cap Table Protocol to Advanced On-Chain Equity Securities Fairmint Releases Whitepaper for Open Cap Table Protocol to Advanced On-Chain Equity Securities JD Joris Delanoue May 15,…",
+"desc": "Fairmint Releases Whitepaper for Open Cap Table Protocol to Advanced On-Chain Equity Securities Fairmint Releases Whitepaper for Open Cap Table Protocol to Advanced On-Chain Equity Securities JD Joris Delanoue May 15.",
 "pdf": null,
 "text": true,
 "truncated": false
@@ -696,7 +696,7 @@
 "host": "fireblocks.com",
 "kind": "PDF",
 "category": "Other",
-"desc": "Permissioned and Permissionless Blockchains in Tomorrow’s Financial System W H I T E PA P E R Table of contents The rise of permissionless blockchains Considerations for financial institutions (FIs) from the lenses of…",
+"desc": "Permissioned and Permissionless Blockchains in Tomorrow’s Financial System W H I T E PA P E R Table of contents The rise of permissionless blockchains Considerations for financial institutions (FIs) from the lenses of.",
 "pdf": "/__l5e/assets-v1/984a8d08-776c-4398-9081-e1f8ceac8f8b/fireblocks-permissioned-and-permissionless-blockchains-in.pdf",
 "text": true,
 "truncated": false
@@ -710,7 +710,7 @@
 "host": "fireblocks.com",
 "kind": "PDF",
 "category": "Other",
-"desc": "Securing Digital Assets in an Evolving Threat Landscape The Fireblocks Defense-in-Depth Approach to Security Version 1.0 Feb 2026 Table of contents: 1. Introduction: What it Takes to Secure Digital Assets 3 2. The…",
+"desc": "Securing Digital Assets in an Evolving Threat Landscape The Fireblocks Defense-in-Depth Approach to Security Version 1.0 Feb 2026 Table of contents: 1. Introduction: What it Takes to Secure Digital Assets 3 2. The.",
 "pdf": "/__l5e/assets-v1/1ebf393e-c222-4794-9f68-f664d475bc8f/fireblocks-securing-digital-assets-in-an-evolving-threat-landscape.pdf",
 "text": true,
 "truncated": false
@@ -724,7 +724,7 @@
 "host": "galaxy.com",
 "kind": "Whitepaper",
 "category": "Exchanges (CEX)",
-"desc": "Whitepapers Galaxy Whitepapers Research • November 06, 2026 Weekly Research Brief: Midterms' Impact on Crypto and AI; Kazakhstan's New Crypto Investments; Anthropic's Proof of Inference Research • October 30, 2026…",
+"desc": "Whitepapers Galaxy Whitepapers Research • November 06, 2026 Weekly Research Brief: Midterms' Impact on Crypto and AI; Kazakhstan's New Crypto Investments; Anthropic's Proof of Inference Research • October 30, 2026.",
 "pdf": null,
 "text": true,
 "truncated": false
@@ -752,7 +752,7 @@
 "host": "gemini.com",
 "kind": "Whitepaper",
 "category": "Other",
-"desc": "A Guide to Crypto Custody What you’ll learn The difference between online/offline or hot/cold custody solutions What makes a custody solution institutional grade Questions you should ask when evaluating custody…",
+"desc": "A Guide to Crypto Custody What you’ll learn The difference between online/offline or hot/cold custody solutions What makes a custody solution institutional grade Questions you should ask when evaluating custody.",
 "pdf": null,
 "text": true,
 "truncated": false
@@ -766,7 +766,7 @@
 "host": "hkma.gov.hk",
 "kind": "Whitepaper",
 "category": "Other",
-"desc": "Hong Kong Monetary Authority - HKMA launches quantum preparedness whitepaper and index to support banking sector’s readiness for quantum era HKMA launches quantum preparedness whitepaper and index to support banking…",
+"desc": "Hong Kong Monetary Authority - HKMA launches quantum preparedness whitepaper and index to support banking sector’s readiness for quantum era HKMA launches quantum preparedness whitepaper and index to support banking.",
 "pdf": null,
 "text": true,
 "truncated": false
@@ -780,7 +780,7 @@
 "host": "hkma.gov.hk",
 "kind": "Whitepaper",
 "category": "Other",
-"desc": "Hong Kong Monetary Authority - Technical Whitepaper on Retail Central Bank Digital Currency Technical Whitepaper on Retail Central Bank Digital Currency Press Releases 04 Oct 2021 Technical Whitepaper on Retail Central…",
+"desc": "Hong Kong Monetary Authority - Technical Whitepaper on Retail Central Bank Digital Currency Technical Whitepaper on Retail Central Bank Digital Currency Press Releases 04 Oct 2021 Technical Whitepaper on Retail Central.",
 "pdf": null,
 "text": true,
 "truncated": false
@@ -794,7 +794,7 @@
 "host": "hkma.gov.hk",
 "kind": "PDF",
 "category": "Other",
-"desc": "Commissioned by Whitepaper On Distributed Ledger Technology 11 Nov 2016 Whitepaper on Distributed Ledger Technology 1 1. Foreword. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .…",
+"desc": "Commissioned by Whitepaper On Distributed Ledger Technology 11 Nov 2016 Whitepaper on Distributed Ledger Technology 1 1. Foreword.",
 "pdf": "/__l5e/assets-v1/c8d760f6-ee0d-4c66-9c48-4db58ad9355e/hkma-whitepaper-on-distributed-ledger-technology.pdf",
 "text": true,
 "truncated": true
@@ -808,7 +808,7 @@
 "host": "business.hsbc.com",
 "kind": "Whitepaper",
 "category": "Tokenized Assets",
-"desc": "private markets unlocked Global Commercial Banking Private Markets Unlocked Private markets have firmly established themselves as a mainstream part of global investment portfolios. Once considered a niche allocation,…",
+"desc": "private markets unlocked Global Commercial Banking Private Markets Unlocked Private markets have firmly established themselves as a mainstream part of global investment portfolios. Once considered a niche allocation.",
 "pdf": null,
 "text": true,
 "truncated": false
@@ -822,7 +822,7 @@
 "host": "innowise.com",
 "kind": "Whitepaper",
 "category": "Other",
-"desc": "ESG Whitepaper — Reporting, CSRD & Data Readiness Guide ESG whitepaper for CSRD and data readiness ESG now sets a higher bar for business accountability. Investors, customers, banks, and regulators no longer accept…",
+"desc": "ESG Whitepaper — Reporting, CSRD & Data Readiness Guide ESG whitepaper for CSRD and data readiness ESG now sets a higher bar for business accountability. Investors, customers, banks, and regulators no longer accept.",
 "pdf": null,
 "text": true,
 "truncated": false
@@ -836,7 +836,7 @@
 "host": "jpmorgan.com",
 "kind": "Whitepaper",
 "category": "Tokenized Assets",
-"desc": "Programmability in Payments: Kinexys & MIT White Paper J.P. Morgan Programmability in payments: enabling new opportunities Looking to take advantage of programmable payments? Explore how it can help enable new…",
+"desc": "Programmability in Payments: Kinexys & MIT White Paper J.P. Morgan Programmability in payments: enabling new opportunities Looking to take advantage of programmable payments? Explore how it can help enable new.",
 "pdf": null,
 "text": true,
 "truncated": false
@@ -850,7 +850,7 @@
 "host": "jpmorgan.com",
 "kind": "Whitepaper",
 "category": "Tokenized Assets",
-"desc": "The digital transformation of Treasury: a whitepaper The digital transformation of treasury: a whitepaper November 03, 2020 As COVID-19 spread across the globe in spring 2020, J.P. Morgan commissioned EuroFinance to…",
+"desc": "The digital transformation of Treasury: a whitepaper The digital transformation of treasury: a whitepaper November 03, 2020 As COVID-19 spread across the globe in spring 2020, J.P. Morgan commissioned EuroFinance to.",
 "pdf": null,
 "text": true,
 "truncated": false
@@ -864,7 +864,7 @@
 "host": "am.jpmorgan.com",
 "kind": "PDF",
 "category": "Tokenized Assets",
-"desc": "Tokenization of Money Market Funds FOR INSTITUTIONAL / WHOLESALE / PROFESSIONAL CLIENTS AND QUALIFIED INVESTORS ONLY – NOT FOR RETAIL USE OR DISTRIBUTION Contents 4 Executive Summary --- --- 5 Understanding digital…",
+"desc": "Tokenization of Money Market Funds FOR INSTITUTIONAL / WHOLESALE / PROFESSIONAL CLIENTS AND QUALIFIED INVESTORS ONLY – NOT FOR RETAIL USE OR DISTRIBUTION Contents 4 Executive Summary --- --- 5 Understanding digital.",
 "pdf": "/__l5e/assets-v1/ea7296a8-37a8-4de8-8a38-a3f2a01164ed/j-p-morgan-tokenization-of-money-market-funds.pdf",
 "text": true,
 "truncated": false
@@ -878,7 +878,7 @@
 "host": "knova.finance",
 "kind": "Whitepaper",
 "category": "Other",
-"desc": "The Future of Unified Asset Infrastructure Knova The Future of Unified Asset Infrastructure Learn how Knova's patented infrastructure software simplifies asset management by empowering businesses to treat all assets in…",
+"desc": "The Future of Unified Asset Infrastructure Knova The Future of Unified Asset Infrastructure Learn how Knova's patented infrastructure software simplifies asset management by empowering businesses to treat all assets in.",
 "pdf": null,
 "text": true,
 "truncated": false
@@ -892,7 +892,7 @@
 "host": "assets-cms.kraken.com",
 "kind": "PDF",
 "category": "Exchanges (CEX)",
-"desc": "Grass (GRASS) White paper In accordance with Title II of Regulation (EU) 2023/1114 (MiCA) Beyond publication required by Kraken's regulators and the European Securities and Markets Authority (for inclusion in its…",
+"desc": "Grass (GRASS) White paper In accordance with Title II of Regulation (EU) 2023/1114 (MiCA) Beyond publication required by Kraken's regulators and the European Securities and Markets Authority (for inclusion in its.",
 "pdf": "/__l5e/assets-v1/cb7e2558-bce2-4215-a273-c954f386921f/kraken-grass-grass-white-paper-in-accordance-with-title-ii-of.pdf",
 "text": true,
 "truncated": false
@@ -906,7 +906,7 @@
 "host": "support.kraken.com",
 "kind": "Whitepaper",
 "category": "Exchanges (CEX)",
-"desc": "Kraken Asset Listings - Whitepapers Kraken Asset Listings - Whitepapers Last updated: October 1, 2026 Overview In the EEA, the Markets in Crypto-assets Regulation (\" MiCA\") requires all crypto-assets listed from 1…",
+"desc": "Kraken Asset Listings - Whitepapers Kraken Asset Listings - Whitepapers Last updated: October 1, 2026 Overview In the EEA, the Markets in Crypto-assets Regulation (\" MiCA\") requires all crypto-assets listed from 1.",
 "pdf": null,
 "text": true,
 "truncated": false
@@ -920,7 +920,7 @@
 "host": "kraken.com",
 "kind": "Whitepaper",
 "category": "Exchanges (CEX)",
-"desc": "kBTC Whitepaper kBTC Kraken Wrapped Bitcoin (“kBTC”) is a wrapped token issued by Kraken, backed 1:1 by native Bitcoin (“BTC”) held at Kraken Financial, a Wyoming-chartered SPDI (Special Purpose Depository Institution).…",
+"desc": "kBTC Whitepaper kBTC Kraken Wrapped Bitcoin (“kBTC”) is a wrapped token issued by Kraken, backed 1:1 by native Bitcoin (“BTC”) held at Kraken Financial, a Wyoming-chartered SPDI (Special Purpose Depository Institution).",
 "pdf": null,
 "text": true,
 "truncated": false
@@ -934,7 +934,7 @@
 "host": "kucoin.com",
 "kind": "Whitepaper",
 "category": "Exchanges (CEX)",
-"desc": "Whitepaper Learn Whitepaper Beginner Last Updated 2025-10-14 In the crypto industry, a white paper or whitepaper is a document detailing a crypto project's concept, technical information, roadmap, and tokenomics. The…",
+"desc": "Whitepaper Learn Whitepaper Beginner Last Updated 2025-10-14 In the crypto industry, a white paper or whitepaper is a document detailing a crypto project's concept, technical information, roadmap, and tokenomics. The.",
 "pdf": null,
 "text": true,
 "truncated": false
@@ -948,7 +948,7 @@
 "host": "layerzero.network",
 "kind": "PDF",
 "category": "Bridges & Oracles",
-"desc": "LayerZero Ryan Zarick Bryan Pellegrino Isaac Zhang Thomas Kim Caleb Banister LayerZero Labs Abstract In this paper, we present the first intrinsically se cure and semantically universal omnichain interoper ability…",
+"desc": "LayerZero Ryan Zarick Bryan Pellegrino Isaac Zhang Thomas Kim Caleb Banister LayerZero Labs Abstract In this paper, we present the first intrinsically se cure and semantically universal omnichain interoper ability.",
 "pdf": "/__l5e/assets-v1/686660d0-4943-47d9-b989-c21e5450f555/layerzero-layerzero-whitepaper-v2-1-1-pdf.pdf",
 "text": true,
 "truncated": false
@@ -962,7 +962,7 @@
 "host": "layerzero.network",
 "kind": "PDF",
 "category": "Bridges & Oracles",
-"desc": "LayerZero: Trustless inter-chain transactions Ryan Zarick Bryan Pellegrino Caleb Banister Abstract The proliferation of blockchains has given developers a variety of platforms on which to run their smart con tracts…",
+"desc": "LayerZero: Trustless inter-chain transactions Ryan Zarick Bryan Pellegrino Caleb Banister Abstract The proliferation of blockchains has given developers a variety of platforms on which to run their smart con tracts.",
 "pdf": "/__l5e/assets-v1/87ea6ec5-b5ec-43bc-9de9-76705f69347a/layerzero-trustless-inter-chain-transactions.pdf",
 "text": true,
 "truncated": false
@@ -976,7 +976,7 @@
 "host": "github.com",
 "kind": "Whitepaper",
 "category": "Other",
-"desc": "LedgerHQ/ledger-key-ring-protocol-whitepaper - Stars: 5 - Forks: 1 - Watchers: 5 - Open issues: 1 - Default branch: main - Created: 2024-09-25T17:42:49Z - Status: ARCHIVED Topics - infraprj-4968 Top Contributors -…",
+"desc": "LedgerHQ/ledger-key-ring-protocol-whitepaper - Stars: 5 - Forks: 1 - Watchers: 5 - Open issues: 1 - Default branch: main - Created: 2024-09-25T17:42:49Z - Status: ARCHIVED Topics - infraprj-4968 Top Contributors -.",
 "pdf": "/__l5e/assets-v1/669da55b-5a6e-4fea-8951-7f9a74342ded/ledger-ledgerhq-ledger-key-ring-protocol-whitepaper.pdf",
 "text": true,
 "truncated": false
@@ -990,7 +990,7 @@
 "host": "github.com",
 "kind": "Whitepaper",
 "category": "Other",
-"desc": "LedgerHQ/recover-whitepaper - Stars: 38 - Forks: 3 - Watchers: 38 - Open issues: 1 - Default branch: main - Created: 2023-05-26T15:26:33Z - Status: ARCHIVED Topics - infraprj-4968 Top Contributors - lcastillo-ledger (12…",
+"desc": "LedgerHQ/recover-whitepaper - Stars: 38 - Forks: 3 - Watchers: 38 - Open issues: 1 - Default branch: main - Created: 2023-05-26T15:26:33Z - Status: ARCHIVED Topics - infraprj-4968 Top Contributors - lcastillo-ledger (12.",
 "pdf": "/__l5e/assets-v1/2676722a-0cd6-4c31-b472-2797f42780bd/ledger-ledgerhq-recover-whitepaper.pdf",
 "text": true,
 "truncated": false
@@ -1004,7 +1004,7 @@
 "host": "ledger.com",
 "kind": "Whitepaper",
 "category": "Other",
-"desc": "The Ledger Recovery Key White Paper Ledger Misc. 06/20/2025 Ledger Recovery Key White paper 1. Introduction 2. Keywords tables - General - Keys - Algorithms 3. Ledger Recovery Key – From a user perspective - Feature –…",
+"desc": "The Ledger Recovery Key White Paper Ledger Misc. 06/20/2025 Ledger Recovery Key White paper 1. Introduction 2. Keywords tables - General - Keys - Algorithms 3. Ledger Recovery Key – From a user perspective - Feature –.",
 "pdf": null,
 "text": true,
 "truncated": false
@@ -1018,7 +1018,7 @@
 "host": "ledgible.io",
 "kind": "Whitepaper",
 "category": "Other",
-"desc": "Ledgible Releases Whitepaper on New Digital Asset Tax Reporting Regulations, Offers Expert Analysis Ledgible July 15, 2024 Ledgible Releases Whitepaper on New Digital Asset Tax Reporting Regulations, Offers Expert…",
+"desc": "Ledgible Releases Whitepaper on New Digital Asset Tax Reporting Regulations, Offers Expert Analysis Ledgible July 15, 2024 Ledgible Releases Whitepaper on New Digital Asset Tax Reporting Regulations, Offers Expert.",
 "pdf": null,
 "text": true,
 "truncated": false
@@ -1032,7 +1032,7 @@
 "host": "ledgible.io",
 "kind": "Whitepaper",
 "category": "Other",
-"desc": "The Impact of Final Digital Asset Tax Reporting Regulations Whitepaper Ledgible July 11, 2024 The Impact of Final Digital Asset Tax Reporting Regulations Whitepaper By: Jessalyn Dean, VP of Tax Information Reporting at…",
+"desc": "The Impact of Final Digital Asset Tax Reporting Regulations Whitepaper Ledgible July 11, 2024 The Impact of Final Digital Asset Tax Reporting Regulations Whitepaper By: Jessalyn Dean, VP of Tax Information Reporting at.",
 "pdf": null,
 "text": true,
 "truncated": false
@@ -1060,7 +1060,7 @@
 "host": "londonstockexchange.com",
 "kind": "Whitepaper",
 "category": "Other",
-"desc": "AI White Paper Second Edition and Webinar - (ZOO) London Stock Exchange Before Proceeding Private Investor is a recipient of the Information who meets all of the conditions set out below, the recipient: - obtains access…",
+"desc": "AI White Paper Second Edition and Webinar - (ZOO) London Stock Exchange Before Proceeding Private Investor is a recipient of the Information who meets all of the conditions set out below, the recipient: - obtains access.",
 "pdf": null,
 "text": true,
 "truncated": false
@@ -1074,7 +1074,7 @@
 "host": "luganodes.com",
 "kind": "Whitepaper",
 "category": "NaaS (Node-as-a-Service)",
-"desc": "Slashing Standards and Whitepaper Archive - Luganodes Slashing Standards and Whitepaper Archive Published on December 6, 2023 This article highlights the slashing risks inherent in different chains, Luganodes…",
+"desc": "Slashing Standards and Whitepaper Archive - Luganodes Slashing Standards and Whitepaper Archive Published on December 6, 2023 This article highlights the slashing risks inherent in different chains, Luganodes.",
 "pdf": null,
 "text": true,
 "truncated": false
@@ -1088,7 +1088,7 @@
 "host": "github.com",
 "kind": "Whitepaper",
 "category": "Exchanges (CEX)",
-"desc": "MEXClife/white-paper MEXC Whitepaper - Stars: 2 - Forks: 1 - Watchers: 2 - Open issues: 0 - Default branch: master - Created: 2018-02-01T04:53:36Z Top Contributors - mhishami (2 contributions) --- README white-paper…",
+"desc": "MEXClife/white-paper MEXC Whitepaper - Stars: 2 - Forks: 1 - Watchers: 2 - Open issues: 0 - Default branch: master - Created: 2018-02-01T04:53:36Z Top Contributors - mhishami (2 contributions) --- README white-paper.",
 "pdf": "/__l5e/assets-v1/6139fa7f-ec56-4b97-bc50-ef4f3b2595d6/mexc-mexclife-white-paper.pdf",
 "text": true,
 "truncated": false
@@ -1102,7 +1102,7 @@
 "host": "adoption.microsoft.com",
 "kind": "PDF",
 "category": "Other",
-"desc": "Administering and Governing Agents 1 Introduction 1.1 Purpose This document aims to provide a comprehensive overview of the strategies and tools necessary to secure and govern agents within Microsoft 365 environments.…",
+"desc": "Administering and Governing Agents 1 Introduction 1.1 Purpose This document aims to provide a comprehensive overview of the strategies and tools necessary to secure and govern agents within Microsoft 365 environments.",
 "pdf": "/__l5e/assets-v1/c0562097-27fd-4199-82c5-84b22b1b3ab7/microsoft-administering-and-governing-agents.pdf",
 "text": true,
 "truncated": false
@@ -1116,7 +1116,7 @@
 "host": "midao.org",
 "kind": "Whitepaper",
 "category": "Other",
-"desc": "Can a For-Profit Business Use a Non-Profit DAO LLC? MIDAO Can a For-Profit Business Use a Non-Profit DAO LLC? Legal-wrapper taxonomies split DAOs into for-profit and non-profit. In the Marshall Islands, for-profit…",
+"desc": "Can a For-Profit Business Use a Non-Profit DAO LLC? MIDAO Can a For-Profit Business Use a Non-Profit DAO LLC? Legal-wrapper taxonomies split DAOs into for-profit and non-profit. In the Marshall Islands, for-profit.",
 "pdf": null,
 "text": true,
 "truncated": false
@@ -1130,7 +1130,7 @@
 "host": "monerium.com",
 "kind": "Whitepaper",
 "category": "Other",
-"desc": "MiCA Whitepaper Inline XBRL Index General information Page 3 --- --- Part A - Information about the issuer of the e-money token Page 4 Part B - Information about the e-money token Page 5 Part C - Information about the…",
+"desc": "MiCA Whitepaper Inline XBRL Index General information Page 3 --- --- Part A - Information about the issuer of the e-money token Page 4 Part B - Information about the e-money token Page 5 Part C - Information about the.",
 "pdf": null,
 "text": true,
 "truncated": false
@@ -1144,7 +1144,7 @@
 "host": "monerium.com",
 "kind": "Whitepaper",
 "category": "Other",
-"desc": "Monerium EURe - MiCA Whitepaper Index General information Page 3 --- --- Part A - Information about the issuer of the e-money token Page 4 Part B - Information about the e-money token Page 5 Part C - Information about…",
+"desc": "Monerium EURe - MiCA Whitepaper Index General information Page 3 --- --- Part A - Information about the issuer of the e-money token Page 4 Part B - Information about the e-money token Page 5 Part C - Information about.",
 "pdf": null,
 "text": true,
 "truncated": false
@@ -1158,7 +1158,7 @@
 "host": "monerium.com",
 "kind": "Whitepaper",
 "category": "Other",
-"desc": "Monerium EURe MiCA Whitepaper Monerium EURe MiCA Whitepaper I.00 Table of Contents - GENERAL - SUMMARY - Part A - INFORMATION ABOUT THE ISSUER OF THE E-MONEY TOKEN - PART B - INFORMATION ABOUT THE E-MONEY TOKEN - PART C…",
+"desc": "Monerium EURe MiCA Whitepaper Monerium EURe MiCA Whitepaper I.00 Table of Contents - GENERAL - SUMMARY - Part A - INFORMATION ABOUT THE ISSUER OF THE E-MONEY TOKEN - PART B - INFORMATION ABOUT THE E-MONEY TOKEN - PART C.",
 "pdf": null,
 "text": true,
 "truncated": false
@@ -1172,7 +1172,7 @@
 "host": "moodys.com",
 "kind": "PDF",
 "category": "Other",
-"desc": "AI governance in banking Governance before autonomy: Building the confidence to scale Alain Laurin, Senior Director, Industry Practice Lead, Moody’s Emmanuel Nusimovici, Director, Senior Strategist, Moody’s AUTHORS…",
+"desc": "AI governance in banking Governance before autonomy: Building the confidence to scale Alain Laurin, Senior Director, Industry Practice Lead, Moody’s Emmanuel Nusimovici, Director, Senior Strategist, Moody’s AUTHORS.",
 "pdf": "/__l5e/assets-v1/238b36aa-092e-4a17-9a36-68ecc677e49f/moody-s-ai-governance-in-banking.pdf",
 "text": true,
 "truncated": false
@@ -1186,7 +1186,7 @@
 "host": "moodys.com",
 "kind": "PDF",
 "category": "Other",
-"desc": "July, 2026 Unlocking risk differentiation in US severe convective storm risk How AI property intelligence uncovers hidden insights into regional loss variability for hail, straight-line wind and tornados Insurance…",
+"desc": "July, 2026 Unlocking risk differentiation in US severe convective storm risk How AI property intelligence uncovers hidden insights into regional loss variability for hail, straight-line wind and tornados Insurance.",
 "pdf": "/__l5e/assets-v1/fc192e53-e5f1-4979-a497-ae16041bd466/moody-s-hail-straight-line-wind-and-tornadoes-using-ai-property-intell.pdf",
 "text": true,
 "truncated": false
@@ -1200,7 +1200,7 @@
 "host": "moodys.com",
 "kind": "PDF",
 "category": "Other",
-"desc": "APRIL 5, 2004 MOODY’S KMV RISKCALC™ v3.1 MODEL NEXT-GENERATION TECHNOLOGY FOR PREDICTING PRIVATE FIRM CREDIT RISK OVERVIEW AUTHORS Douglas W. Dwyer Ahmet E. Kocagil Roger M. Stein This white paper outlines the…",
+"desc": "APRIL 5, 2004 MOODY’S KMV RISKCALC™ v3.1 MODEL NEXT-GENERATION TECHNOLOGY FOR PREDICTING PRIVATE FIRM CREDIT RISK OVERVIEW AUTHORS Douglas W. Dwyer Ahmet E. Kocagil Roger M. Stein This white paper outlines the.",
 "pdf": "/__l5e/assets-v1/c828a928-7d53-4221-8eb9-93c310f46060/moody-s-the-moody-s-kmv-edf-riskcalc-v3-1-model.pdf",
 "text": true,
 "truncated": false
@@ -1214,7 +1214,7 @@
 "host": "morganstanley.com",
 "kind": "PDF",
 "category": "Tokenized Assets",
-"desc": "Emerging Trend: Mega Teams 2018 2019 2020 1Q 2022 2021 83% growth In 2021, Morgan Stanley Wealth Management published the Emerging Trends of High Performing Teams white paper which explored best practices, key…",
+"desc": "Emerging Trend: Mega Teams 2018 2019 2020 1Q 2022 2021 83% growth In 2021, Morgan Stanley Wealth Management published the Emerging Trends of High Performing Teams white paper which explored best practices, key.",
 "pdf": "/__l5e/assets-v1/1dcf6592-df67-4412-991e-bdeda20e0c1c/morgan-stanley-emerging-trend-mega-teams.pdf",
 "text": true,
 "truncated": false
@@ -1228,7 +1228,7 @@
 "host": "morganstanley.com",
 "kind": "PDF",
 "category": "Tokenized Assets",
-"desc": "FAMILY OFFICE The Future-Ready Family Office Evolving with Purpose A s the number of ultra-wealthy families grows and as the opportunities facing these families increase in complexity, the demand for family offices is…",
+"desc": "FAMILY OFFICE The Future-Ready Family Office Evolving with Purpose A s the number of ultra-wealthy families grows and as the opportunities facing these families increase in complexity, the demand for family offices is.",
 "pdf": "/__l5e/assets-v1/de34a160-6b59-4b52-93d5-faacbf88f410/morgan-stanley-the-future-ready-family-office.pdf",
 "text": true,
 "truncated": false
@@ -1242,7 +1242,7 @@
 "host": "mufg.jp",
 "kind": "PDF",
 "category": "Other",
-"desc": "MUFG Asia Transition White Paper 2023 Accelerating Asia’s power sector decarbonization with a focus on Indonesia and Thailand Table of Contents 0 Executive Summary 08 1. Introduction 12 1.1. Objectives of the White…",
+"desc": "MUFG Asia Transition White Paper 2023 Accelerating Asia’s power sector decarbonization with a focus on Indonesia and Thailand Table of Contents 0 Executive Summary 08 1. Introduction 12 1.1. Objectives of the White.",
 "pdf": "/__l5e/assets-v1/72dacadd-29db-443f-8a1e-c6c9e36330fb/mufg-mufg-asia-transition-white-paper-2023.pdf",
 "text": true,
 "truncated": true
@@ -1256,7 +1256,7 @@
 "host": "mufg.jp",
 "kind": "PDF",
 "category": "Other",
-"desc": "Acknowledgement MUFG is grateful to Japan's leading companies, government authorities, and academia for their various pieces of advice and guidance during the creation of this whitepaper. The production of this…",
+"desc": "Acknowledgement MUFG is grateful to Japan's leading companies, government authorities, and academia for their various pieces of advice and guidance during the creation of this whitepaper. The production of this.",
 "pdf": "/__l5e/assets-v1/e27996f9-c96a-4d74-b5d3-7eb9ede1dde0/mufg-mufg-transition-whitepaper-2025.pdf",
 "text": true,
 "truncated": true
@@ -1270,7 +1270,7 @@
 "host": "mufg.jp",
 "kind": "PDF",
 "category": "Other",
-"desc": "Mitsubishi UFJ Financial Group, Inc. (MUFG) MUFG Bank, Ltd. Publication of MUFG Transition Whitepaper 2025 Tokyo, December 5, 2025 --- MUFG and MUFG Bank, a consolidated subsidiary of MUFG, today announced the…",
+"desc": "Mitsubishi UFJ Financial Group, Inc. (MUFG) MUFG Bank, Ltd. Publication of MUFG Transition Whitepaper 2025 Tokyo, December 5, 2025 --- MUFG and MUFG Bank, a consolidated subsidiary of MUFG, today announced the.",
 "pdf": "/__l5e/assets-v1/90748e88-a1f2-49bd-b159-be3502d1ed54/mufg-publication-of-mufg-transition-whitepaper-2025.pdf",
 "text": true,
 "truncated": false
@@ -1284,7 +1284,7 @@
 "host": "ownera.io",
 "kind": "Whitepaper",
 "category": "Other",
-"desc": "Multi-Chain Need-to-Know Privacy White Paper — Ownera Multi-Chain Need-to-Know Privacy White Paper Nov 10 Written by Kinga Garbacz Ownera has published Multi-Chain Need-to-Know Privacy, a white paper on keeping trades…",
+"desc": "Multi-Chain Need-to-Know Privacy White Paper — Ownera Multi-Chain Need-to-Know Privacy White Paper Nov 10 Written by Kinga Garbacz Ownera has published Multi-Chain Need-to-Know Privacy, a white paper on keeping trades.",
 "pdf": "/__l5e/assets-v1/3de75040-0d41-420c-b368-9100921e966d/ownera-multi-chain-need-to-know-privacy-white-paper-ownera.pdf",
 "text": true,
 "truncated": false
@@ -1312,7 +1312,7 @@
 "host": "insights.paxos.com",
 "kind": "PDF",
 "category": "Other",
-"desc": "WHITE PAPER v2.01 Updated August 24, 2021 to reflect the new name of Pax Dollar (USDP) by Charles Cascarilla The latest version is available at https://insights.paxos.com/hubfs/USDP-White-Paper.pdf Table of Contents…",
+"desc": "WHITE PAPER v2.01 Updated August 24, 2021 to reflect the new name of Pax Dollar (USDP) by Charles Cascarilla The latest version is available at https://insights.paxos.com/hubfs/USDP-White-Paper.pdf Table of Contents.",
 "pdf": "/__l5e/assets-v1/2ea66a7c-2272-4c4e-8d1e-94d17fa37914/paxos-usdp-white-paper.pdf",
 "text": true,
 "truncated": false
@@ -1326,7 +1326,7 @@
 "host": "paxos.com",
 "kind": "PDF",
 "category": "Other",
-"desc": "WHITE PAPER V1.0 last updated September 5, 2019 By Charles Cascarilla Chief Executive Officer and Co-Founder of Paxos The latest version is available on https://www.paxos.com/pax-gold-whitepaper TABLE OF CONTENTS…",
+"desc": "WHITE PAPER V1.0 last updated September 5, 2019 By Charles Cascarilla Chief Executive Officer and Co-Founder of Paxos The latest version is available on https://www.paxos.com/pax-gold-whitepaper TABLE OF CONTENTS.",
 "pdf": "/__l5e/assets-v1/1adb6bb6-83ed-4d4b-89e6-8612ee643235/paxos-white-paper.pdf",
 "text": true,
 "truncated": false
@@ -1340,7 +1340,7 @@
 "host": "paysafe.com",
 "kind": "PDF",
 "category": "Other",
-"desc": "How lotteries can hit the jackpot with online cash & other alternative payment methods. Hitting the Jackpot: Online Lotteries & Payments Contents Introduction 3 1. How iLottery players like to pay 4 2. Why some players…",
+"desc": "How lotteries can hit the jackpot with online cash & other alternative payment methods. Hitting the Jackpot: Online Lotteries & Payments Contents Introduction 3 1. How iLottery players like to pay 4 2. Why some players.",
 "pdf": "/__l5e/assets-v1/0875858d-623b-4c62-b5ee-32b79a2cb771/paysafe-hitting-the-jackpot-online-lotteries-payments.pdf",
 "text": true,
 "truncated": false
@@ -1354,7 +1354,7 @@
 "host": "paysafe.com",
 "kind": "PDF",
 "category": "Other",
-"desc": "The ISO/ISV Convergence: Do Payments Systems Hold the Key to Helping Both Sides Thrive? Contact us www.paysafe.com insight@paysafe.com @PaysafeGroup paysafegroup Contents Introduction A payments revolution Blurred lines…",
+"desc": "The ISO/ISV Convergence: Do Payments Systems Hold the Key to Helping Both Sides Thrive? Contact us www.paysafe.com insight@paysafe.com @PaysafeGroup paysafegroup Contents Introduction A payments revolution Blurred lines.",
 "pdf": "/__l5e/assets-v1/2e03aae0-326a-484e-a8ea-7be0bccb9e25/paysafe-the-iso-isv-convergence-do-payments-systems-hold-the.pdf",
 "text": true,
 "truncated": false
@@ -1368,7 +1368,7 @@
 "host": "pyth.network",
 "kind": "Whitepaper",
 "category": "Other",
-"desc": "Events Sep 28, 2023 Pyth Network Whitepaper Version 2.0 Pyth Network launches Whitepaper 2.0, detailing its new cross-chain price delivery model and on-chain governance for the permissionless mainnet. Today, the Pyth…",
+"desc": "Events Sep 28, 2023 Pyth Network Whitepaper Version 2.0 Pyth Network launches Whitepaper 2.0, detailing its new cross-chain price delivery model and on-chain governance for the permissionless mainnet. Today, the Pyth.",
 "pdf": null,
 "text": true,
 "truncated": false
@@ -1382,7 +1382,7 @@
 "host": "docs.pyth.network",
 "kind": "Whitepaper",
 "category": "Other",
-"desc": "Whitepaper Pyth Developer Hub Whitepaper The official Pyth Network whitepaper outlining the protocol design, architecture, and economic model. Growth in DeFi requires high-fidelity, time-sensitive, real-world data,…",
+"desc": "Whitepaper Pyth Developer Hub Whitepaper The official Pyth Network whitepaper outlining the protocol design, architecture, and economic model. Growth in DeFi requires high-fidelity, time-sensitive, real-world data.",
 "pdf": null,
 "text": true,
 "truncated": false
@@ -1396,7 +1396,7 @@
 "host": "securosys.com",
 "kind": "Whitepaper",
 "category": "Other",
-"desc": "SAM White Paper eIDAS 2.0 Remote Signing Securosys Simplifying eIDAS 2.0 Remote Signing with Securosys SAM Discover how to build secure, compliant and cost-effective remote signing systems with an integrated HSM and…",
+"desc": "SAM White Paper eIDAS 2.0 Remote Signing Securosys Simplifying eIDAS 2.0 Remote Signing with Securosys SAM Discover how to build secure, compliant and cost-effective remote signing systems with an integrated HSM and.",
 "pdf": null,
 "text": true,
 "truncated": false
@@ -1410,7 +1410,7 @@
 "host": "securosys.com",
 "kind": "PDF",
 "category": "Other",
-"desc": "White Paper SECUROSYS Safeguarding of Crypto Assets Address Förrlibuckstrasse 70 8005 Zurich Switzerland Phone & Fax Phone: + 41 44 552 31 00 Fax: + 41 44 552 31 99 Email Email: info@securosys.com Website:…",
+"desc": "White Paper SECUROSYS Safeguarding of Crypto Assets Address Förrlibuckstrasse 70 8005 Zurich Switzerland Phone & Fax Phone: + 41 44 552 31 00 Fax: + 41 44 552 31 99 Email Email: info@securosys.com Website.",
 "pdf": "/__l5e/assets-v1/e2ab58f3-3715-4445-b961-56a3a9c71eae/securosys-sa-white-paper.pdf",
 "text": true,
 "truncated": false
@@ -1424,7 +1424,7 @@
 "host": "securosys.com",
 "kind": "PDF",
 "category": "Other",
-"desc": "White Paper SECUROSYS Optimally Secured Blockchain Environments Address Förrlibuckstrasse 70 8005 Zurich Switzerland Phone & Fax Phone: + 41 44 552 31 00 Fax: + 41 44 552 31 99 Email Email 1: info@securosys.com Website:…",
+"desc": "White Paper SECUROSYS Optimally Secured Blockchain Environments Address Förrlibuckstrasse 70 8005 Zurich Switzerland Phone & Fax Phone: + 41 44 552 31 00 Fax: + 41 44 552 31 99 Email Email 1: info@securosys.com Website.",
 "pdf": "/__l5e/assets-v1/644ff505-f1dd-4dfc-ad8d-d37f629cbec7/securosys-sa-white-paper.pdf",
 "text": true,
 "truncated": false
@@ -1438,7 +1438,7 @@
 "host": "sgforge.com",
 "kind": "PDF",
 "category": "Other",
-"desc": "EURCV white paper N FIELD I.00 Table of content I.01 – Date of notification I.02 – Statement in accordance with Article 51(3) of Regulation (EU) 2023/1114 I.03 – Compliance statement in accordance with Article 51(5) of…",
+"desc": "EURCV white paper N FIELD I.00 Table of content I.01 – Date of notification I.02 – Statement in accordance with Article 51(3) of Regulation (EU) 2023/1114 I.03 – Compliance statement in accordance with Article 51(5) of.",
 "pdf": "/__l5e/assets-v1/feb1323b-e459-4f33-acbc-c7b36bdfba74/sg-forge-eurcv-white-paper.pdf",
 "text": true,
 "truncated": false
@@ -1452,7 +1452,7 @@
 "host": "sgforge.com",
 "kind": "PDF",
 "category": "Other",
-"desc": "USDCV white paper N FIELD I.00 Table of content I.01 – Date of notification I.02 – Statement in accordance with Article 51(3) of Regulation (EU) 2023/1114 I.03 – Compliance statement in accordance with Article 51(5) of…",
+"desc": "USDCV white paper N FIELD I.00 Table of content I.01 – Date of notification I.02 – Statement in accordance with Article 51(3) of Regulation (EU) 2023/1114 I.03 – Compliance statement in accordance with Article 51(5) of.",
 "pdf": "/__l5e/assets-v1/1cbb1954-fb11-4992-91ca-6da7885f4df4/sg-forge-summary-i-05-warning-in-accordance-with-article-51-6-second-s.pdf",
 "text": true,
 "truncated": false
@@ -1466,7 +1466,7 @@
 "host": "sgforge.com",
 "kind": "PDF",
 "category": "Other",
-"desc": "USDCV white paper N FIELD I.00 Table of content I.01 – Date of notification I.02 – Statement in accordance with Article 51(3) of Regulation (EU) 2023/1114 I.03 – Compliance statement in accordance with Article 51(5) of…",
+"desc": "USDCV white paper N FIELD I.00 Table of content I.01 – Date of notification I.02 – Statement in accordance with Article 51(3) of Regulation (EU) 2023/1114 I.03 – Compliance statement in accordance with Article 51(5) of.",
 "pdf": "/__l5e/assets-v1/0221ad97-a5fb-44c7-adf8-6fef0c2afaee/sg-forge-summary-i-05-warning-in-accordance-with-article-51-6-second-s.pdf",
 "text": true,
 "truncated": false
@@ -1480,7 +1480,7 @@
 "host": "six-group.com",
 "kind": "Whitepaper",
 "category": "Trading & Exchanges",
-"desc": "SIX Whitepaper: The Future of Billing Future of Billing The white paper of SIX examines the current state of the Swiss billing industry and provides strategic insights into potential future developments in the area of…",
+"desc": "SIX Whitepaper: The Future of Billing Future of Billing The white paper of SIX examines the current state of the Swiss billing industry and provides strategic insights into potential future developments in the area of.",
 "pdf": "/__l5e/assets-v1/3cf85672-c36b-4bf8-a520-582fde4a533f/six-swiss-exchange-six-whitepaper-the-future-of-billing.pdf",
 "text": true,
 "truncated": true
@@ -1494,7 +1494,7 @@
 "host": "six-group.com",
 "kind": "Whitepaper",
 "category": "Trading & Exchanges",
-"desc": "Turning Space into Signal: New SIX White Paper on Satellite Data as a Business Turning Space into Signal: New SIX White Paper on Satellite Data as a Business SIX, in collaboration with the University of St. Gallen, has…",
+"desc": "Turning Space into Signal: New SIX White Paper on Satellite Data as a Business Turning Space into Signal: New SIX White Paper on Satellite Data as a Business SIX, in collaboration with the University of St. Gallen, has.",
 "pdf": "/__l5e/assets-v1/6b187ee2-0ea0-4616-b189-a7297aef0215/six-swiss-exchange-turning-space-into-signal-new-six-white-paper-on-sa.pdf",
 "text": true,
 "truncated": false
@@ -1508,7 +1508,7 @@
 "host": "talos.com",
 "kind": "Whitepaper",
 "category": "Other",
-"desc": "White Paper: Institutional Onboarding Guide to Digital Assets Introducing the Institutional Onboarding Guide to Digital Assets By: Jack Chong and Harry Donnelly December 7, 2023 The authors observed that as…",
+"desc": "White Paper: Institutional Onboarding Guide to Digital Assets Introducing the Institutional Onboarding Guide to Digital Assets By: Jack Chong and Harry Donnelly December 7, 2023 The authors observed that as.",
 "pdf": null,
 "text": true,
 "truncated": false
@@ -1522,7 +1522,7 @@
 "host": "blog.tothemoon.com",
 "kind": "Whitepaper",
 "category": "Other",
-"desc": "What is White Paper in Crypto? What is White Paper in Crypto? August 5, 2024 • 4 min Investing in cryptocurrency can be exciting, but it requires thorough research to minimize the risks that are sometimes associated…",
+"desc": "What is White Paper in Crypto? What is White Paper in Crypto? August 5, 2024 • 4 min Investing in cryptocurrency can be exciting, but it requires thorough research to minimize the risks that are sometimes associated.",
 "pdf": null,
 "text": true,
 "truncated": false
@@ -1536,7 +1536,7 @@
 "host": "resources.trailofbits.com",
 "kind": "PDF",
 "category": "Other",
-"desc": "Input-Driven Recursion: Ongoing Security Risks White Paper December 18, 2024 Written by: Alexis Challande and Brad Swain Table of Contents Table of Contents 1 Introduction 2 Background: Recursion 101 3 The Dangers of…",
+"desc": "Input-Driven Recursion: Ongoing Security Risks White Paper December 18, 2024 Written by: Alexis Challande and Brad Swain Table of Contents Table of Contents 1 Introduction 2 Background: Recursion 101 3 The Dangers of.",
 "pdf": "/__l5e/assets-v1/4d039856-0c78-4e12-9f0d-4459c06557a6/trail-of-bits-white-paper-input-driven-recursion-ongoing-security-risk.pdf",
 "text": true,
 "truncated": false
@@ -1550,7 +1550,7 @@
 "host": "raw.githubusercontent.com",
 "kind": "PDF",
 "category": "DeFi",
-"desc": "TRKX - Trakx Token White Paper Table of Contents 1. Evolution not revolution Page 3 2. Market Page 5 a. Market observation b. Sizeable market in crypto c. Digital assets perception 3. Trakx platform Page 9 a. Our…",
+"desc": "TRKX - Trakx Token White Paper Table of Contents 1. Evolution not revolution Page 3 2. Market Page 5 a. Market observation b. Sizeable market in crypto c. Digital assets perception 3. Trakx platform Page 9 a. Our.",
 "pdf": "/__l5e/assets-v1/8fb06e00-693e-448f-8839-bd57defa8bd7/trakx-trkx-trakx-token-white-paper.pdf",
 "text": true,
 "truncated": false
@@ -1564,7 +1564,7 @@
 "host": "trmlabs.com",
 "kind": "Whitepaper",
 "category": "Other",
-"desc": "Crypto compliance Policy and regulation Financial institution Home / Resources / Reports and White Papers / Banking on Stablecoins White Paper Banking on Stablecoins A risk mitigation blueprint for financial…",
+"desc": "Crypto compliance Policy and regulation Financial institution Home / Resources / Reports and White Papers / Banking on Stablecoins White Paper Banking on Stablecoins A risk mitigation blueprint for financial.",
 "pdf": null,
 "text": true,
 "truncated": false
@@ -1578,7 +1578,7 @@
 "host": "trmlabs.com",
 "kind": "Whitepaper",
 "category": "Other",
-"desc": "Crypto compliance Policy and regulation Regulatory agency Crypto business Financial institution Home / Resources / Reports and White Papers / On-chain Privacy and Financial Compliance White Paper On-chain Privacy and…",
+"desc": "Crypto compliance Policy and regulation Regulatory agency Crypto business Financial institution Home / Resources / Reports and White Papers / On-chain Privacy and Financial Compliance White Paper On-chain Privacy and.",
 "pdf": null,
 "text": true,
 "truncated": false
@@ -1592,7 +1592,7 @@
 "host": "ubyx.xyz",
 "kind": "PDF",
 "category": "Other",
-"desc": "Ubyx Whitepaper Stablecoin Ubiquity Tony McLaughlin, 24 March 2025 Tony@ubyx.xyz Abstract Stablecoins will reach their full potential as peer-to-peer, digitally-native money when the option to redeem them at par value…",
+"desc": "Ubyx Whitepaper Stablecoin Ubiquity Tony McLaughlin, 24 March 2025 Tony@ubyx.xyz Abstract Stablecoins will reach their full potential as peer-to-peer, digitally-native money when the option to redeem them at par value.",
 "pdf": "/__l5e/assets-v1/243babac-ef11-4235-af90-a8be321b5226/ubyx-ubyx-whitepaper.pdf",
 "text": true,
 "truncated": true
@@ -1606,7 +1606,7 @@
 "host": "uphold.com",
 "kind": "Whitepaper",
 "category": "Other",
-"desc": "Unpacking the Bitcoin Whitepaper Uphold Unpacking the Bitcoin Whitepaper Unpack the Bitcoin Whitepaper to understand the core principles, concepts and implications that have shaped the cryptocurrency market as we know…",
+"desc": "Unpacking the Bitcoin Whitepaper Uphold Unpacking the Bitcoin Whitepaper Unpack the Bitcoin Whitepaper to understand the core principles, concepts and implications that have shaped the cryptocurrency market as we know.",
 "pdf": null,
 "text": true,
 "truncated": false
@@ -1634,7 +1634,7 @@
 "host": "blog.validationcloud.io",
 "kind": "Whitepaper",
 "category": "Other",
-"desc": "Staking White Paper: An Asset Manager's Guide to Staking in 2025 Jan 28, 2025 11:45:13 AM Staking White Paper: An Asset Manager's Guide to Staking in 2025 Validation Cloud Team 2025 is set to be a transformative year…",
+"desc": "Staking White Paper: An Asset Manager's Guide to Staking in 2025 Jan 28, 2025 11:45:13 AM Staking White Paper: An Asset Manager's Guide to Staking in 2025 Validation Cloud Team 2025 is set to be a transformative year.",
 "pdf": null,
 "text": true,
 "truncated": false
@@ -1648,7 +1648,7 @@
 "host": "corporate.visa.com",
 "kind": "PDF",
 "category": "NaaS (Node-as-a-Service)",
-"desc": "Visa Government Solutions Research Insights January 2025 Digital identity and payments Synergies for enhancing public services and economic opportunity Digital identity and payments Synergies for enhancing public…",
+"desc": "Visa Government Solutions Research Insights January 2025 Digital identity and payments Synergies for enhancing public services and economic opportunity Digital identity and payments Synergies for enhancing public.",
 "pdf": "/__l5e/assets-v1/83c5a61d-fb20-4eeb-995e-54a9c0bf34f5/visa-digital-identity-and-payments-whitepaper.pdf",
 "text": true,
 "truncated": false
@@ -1676,7 +1676,7 @@
 "host": "github.com",
 "kind": "Whitepaper",
 "category": "Other",
-"desc": "WalletConnect/wcn-technical-whitepaper WalletConnect Network technical whitepaper - Stars: 17 - Forks: 4 - Watchers: 17 - Open issues: 0 - Default branch: main - Created: 2025-02-21T20:39:30Z Topics -…",
+"desc": "WalletConnect/wcn-technical-whitepaper WalletConnect Network technical whitepaper - Stars: 17 - Forks: 4 - Watchers: 17 - Open issues: 0 - Default branch: main - Created: 2025-02-21T20:39:30Z Topics -.",
 "pdf": "/__l5e/assets-v1/57c669f3-0046-47e0-8043-d9ea82c1acd8/walletconnect-wcn-technical-whitepaper-walletconnect.pdf",
 "text": true,
 "truncated": false
@@ -1690,7 +1690,7 @@
 "host": "wellsfargo.com",
 "kind": "PDF",
 "category": "Tokenized Assets",
-"desc": "Manager Marketing Tool Kit Wells Fargo Prime Services Capital Introduction Table of Contents Marketing Overview 2  Marketing Definition  Stages of Hedge Fund Growth  Spectrum of Investors Preparing to Market 6 …",
+"desc": "Manager Marketing Tool Kit Wells Fargo Prime Services Capital Introduction Table of Contents Marketing Overview 2  Marketing Definition  Stages of Hedge Fund Growth  Spectrum of Investors Preparing to Market 6 .",
 "pdf": "/__l5e/assets-v1/0e86acdd-0110-406e-9e63-dd2c8ace068f/wells-fargo-manager-marketing-tool-kit.pdf",
 "text": true,
 "truncated": false
@@ -1704,7 +1704,7 @@
 "host": "github.com",
 "kind": "Whitepaper",
 "category": "Infrastructure",
-"desc": "whitepapers/0007 governor.md - Branch: main - Repository: wormhole-foundation/wormhole --- Governor TOC Objective Limit the impact of certain exploits by giving Guardians the option to delay Wormhole messages from…",
+"desc": "whitepapers/0007 governor.md - Branch: main - Repository: wormhole-foundation/wormhole --- Governor TOC Objective Limit the impact of certain exploits by giving Guardians the option to delay Wormhole messages from.",
 "pdf": null,
 "text": true,
 "truncated": false
@@ -1718,7 +1718,7 @@
 "host": "zenith.network",
 "kind": "Whitepaper",
 "category": "Other",
-"desc": "Zenith White Paper --- KEY DETAILS: Offeror's name: Gevulot Oy Business ID: 3397259-4 Token name: Zenith Ticker handler: $ZTH Risks: See Part I Date of notification: 31 Jan 2025 Offeror's website: www.zkcloud.com…",
+"desc": "Zenith White Paper --- KEY DETAILS: Offeror's name: Gevulot Oy Business ID: 3397259-4 Token name: Zenith Ticker handler: $ZTH Risks: See Part I Date of notification: 31 Jan 2025 Offeror's website: www.zkcloud.com.",
 "pdf": null,
 "text": true,
 "truncated": false
@@ -1732,7 +1732,7 @@
 "host": "zerohash.com",
 "kind": "Whitepaper",
 "category": "Other",
-"desc": "Tokenizing Assets on Canton Network with zerohash Tokenizing Assets on Canton Network with zerohash The convergence of institutional finance and blockchain technology has reached a critical inflection point. On the page…",
+"desc": "Tokenizing Assets on Canton Network with zerohash Tokenizing Assets on Canton Network with zerohash The convergence of institutional finance and blockchain technology has reached a critical inflection point. On the page.",
 "pdf": null,
 "text": true,
 "truncated": false
@@ -1746,7 +1746,7 @@
 "host": "ambergroup.io",
 "kind": "Whitepaper",
 "category": "Trading & Exchanges",
-"desc": "Amber Group: Security This white paper is the result of the lessons learned and the practices that Amber Group and ThoughtWorks had with industry leaders on Web3 security, compliance, and risk management. The document…",
+"desc": "Amber Group: Security This white paper is the result of the lessons learned and the practices that Amber Group and ThoughtWorks had with industry leaders on Web3 security, compliance, and risk management. The document.",
 "pdf": null,
 "text": false,
 "truncated": false
@@ -1760,7 +1760,7 @@
 "host": "asterizm.io",
 "kind": "PDF",
 "category": "Bridges & Oracles",
-"desc": "An infrastructure solution providing a trustless and confidential communication channel for companies building cross-chain dApps to save them money and avoid data leaks. White Paper v. 1.1 Artem Avdeev, Alex Gotovets,…",
+"desc": "An infrastructure solution providing a trustless and confidential communication channel for companies building cross-chain dApps to save them money and avoid data leaks. White Paper v. 1.1 Artem Avdeev, Alex Gotovets.",
 "pdf": null,
 "text": false,
 "truncated": false
@@ -1774,7 +1774,7 @@
 "host": "bitpanda.com",
 "kind": "Whitepaper",
 "category": "Exchanges (CEX)",
-"desc": "Crypto Asset Whitepapers This is a list of any existing (registered) MiCAR white papers and related information for crypto-assets listed on Bitpanda, where such white papers have been made available by the respective…",
+"desc": "Crypto Asset Whitepapers This is a list of any existing (registered) MiCAR white papers and related information for crypto-assets listed on Bitpanda, where such white papers have been made available by the respective.",
 "pdf": null,
 "text": false,
 "truncated": false
@@ -1788,7 +1788,7 @@
 "host": "bitpanda.com",
 "kind": "Whitepaper",
 "category": "Exchanges (CEX)",
-"desc": "Our Terms - Product Terms - Web3 VSN Whitepaper ```json {\"@context\":\"https://schema.org\",\"@type\":\"Organization\",\"name\":\"Bitpanda\",\"url\":\"https://www.bitpanda.com\",\"logo\":\"https://cdn.bitpanda.com/media/New%20navigation…",
+"desc": "Our Terms - Product Terms - Web3 VSN Whitepaper ```json {\"@context\":\"https://schema.org\",\"@type\":\"Organization\",\"name\":\"Bitpanda\",\"url\":\"https://www.bitpanda.com\",\"logo\":\"https://cdn.bitpanda.com/media/New%20navigation.",
 "pdf": null,
 "text": false,
 "truncated": false
@@ -1802,7 +1802,7 @@
 "host": "calastone.com",
 "kind": "Whitepaper",
 "category": "Tokenized Assets",
-"desc": "White paper: Empowering Digital Distribution: The Strategic Rise of Tokenised Funds - Calastone White paper: Empowering Digital Distribution: The Strategic Rise of Tokenised Funds 18 Sep 2025 Executive Summary The…",
+"desc": "White paper: Empowering Digital Distribution: The Strategic Rise of Tokenised Funds - Calastone White paper: Empowering Digital Distribution: The Strategic Rise of Tokenised Funds 18 Sep 2025 Executive Summary The.",
 "pdf": null,
 "text": false,
 "truncated": false
@@ -1816,7 +1816,7 @@
 "host": "eib.org",
 "kind": "Whitepaper",
 "category": "Tokenized Assets",
-"desc": "Disclaimer Any person who offers or sells securities issued by EIB has the responsibility of acting in accordance with all applicable laws and regulations including selling restrictions and rules regarding suitability…",
+"desc": "Disclaimer Any person who offers or sells securities issued by EIB has the responsibility of acting in accordance with all applicable laws and regulations including selling restrictions and rules regarding suitability.",
 "pdf": null,
 "text": false,
 "truncated": false
@@ -1830,7 +1830,7 @@
 "host": "equilend.com",
 "kind": "PDF",
 "category": "Tokenized Assets",
-"desc": "INSIGHT Analyzing T+1 Accelerated Settlement in Securities Lending EXECUTIVE SUMMARY Accelerated Settlement needs no introduction but it would be remiss of us not to set the scene before directing you into the pages…",
+"desc": "INSIGHT Analyzing T+1 Accelerated Settlement in Securities Lending EXECUTIVE SUMMARY Accelerated Settlement needs no introduction but it would be remiss of us not to set the scene before directing you into the pages.",
 "pdf": null,
 "text": false,
 "truncated": false
@@ -1844,7 +1844,7 @@
 "host": "euroclear.com",
 "kind": "Whitepaper",
 "category": "Tokenized Assets",
-"desc": "Digital Asset Securities Control Principles - Euroclear Digital Asset Securities Control Principles 29/05/2024 By 2030, the tokenisation of global illiquid assets is projected to be a $16 trillion business opportunity.…",
+"desc": "Digital Asset Securities Control Principles - Euroclear Digital Asset Securities Control Principles 29/05/2024 By 2030, the tokenisation of global illiquid assets is projected to be a $16 trillion business opportunity.",
 "pdf": null,
 "text": false,
 "truncated": false
@@ -1858,7 +1858,7 @@
 "host": "euroclear.com",
 "kind": "Whitepaper",
 "category": "Tokenized Assets",
-"desc": "Unlocking interoperability for digital assets - Euroclear Unlocking interoperability for digital assets 04/03/2026 Building the path towards digital asset securities interoperability Euroclear, together with DTCC and…",
+"desc": "Unlocking interoperability for digital assets - Euroclear Unlocking interoperability for digital assets 04/03/2026 Building the path towards digital asset securities interoperability Euroclear, together with DTCC and.",
 "pdf": null,
 "text": false,
 "truncated": false
@@ -1872,7 +1872,7 @@
 "host": "euroclear.com",
 "kind": "Whitepaper",
 "category": "Tokenized Assets",
-"desc": "Unlocking scale and competitiveness in Europe’s market - Euroclear Unlocking scale and competitiveness in Europe’s market 25/09/2024 Discover how Financial Market Infrastructures (FMIs) are pivotal in advancing Europe’s…",
+"desc": "Unlocking scale and competitiveness in Europe’s market - Euroclear Unlocking scale and competitiveness in Europe’s market 25/09/2024 Discover how Financial Market Infrastructures (FMIs) are pivotal in advancing Europe’s.",
 "pdf": null,
 "text": false,
 "truncated": false
@@ -1886,7 +1886,7 @@
 "host": "corporatesolutions.euronext.com",
 "kind": "Whitepaper",
 "category": "Trading & Exchanges",
-"desc": "2026 Changes to the Market Abuse Regulation - White paper download Preparing for the 2026 Changes to the Market Abuse Regulation The EU Listing Act has introduced the most significant updates to the Market Abuse…",
+"desc": "2026 Changes to the Market Abuse Regulation - White paper download Preparing for the 2026 Changes to the Market Abuse Regulation The EU Listing Act has introduced the most significant updates to the Market Abuse.",
 "pdf": null,
 "text": false,
 "truncated": false
@@ -1900,7 +1900,7 @@
 "host": "fairmint.com",
 "kind": "Whitepaper",
 "category": "Tokenized Assets",
-"desc": "Open Cap Table Protocol Open Cap Table Protocol How equity moves onchain. OCP is the onchain implementation of the Open Cap Table Format. What is the Open Cap Table Protocol? OCP is the onchain implementation of the…",
+"desc": "Open Cap Table Protocol Open Cap Table Protocol How equity moves onchain. OCP is the onchain implementation of the Open Cap Table Format. What is the Open Cap Table Protocol? OCP is the onchain implementation of the.",
 "pdf": null,
 "text": false,
 "truncated": false
@@ -1914,7 +1914,7 @@
 "host": "github.com",
 "kind": "PDF",
 "category": "Other",
-"desc": "frax whitepaper v1.pdf - Branch: master - Repository: FraxFinance/frax-solidity Binary file (application/octet-stream, 768194…",
+"desc": "frax whitepaper v1.pdf - Branch: master - Repository: FraxFinance/frax-solidity Binary file (application/octet-stream, 768194.",
 "pdf": null,
 "text": false,
 "truncated": false
@@ -1928,7 +1928,7 @@
 "host": "galaxy.com",
 "kind": "Whitepaper",
 "category": "Exchanges (CEX)",
-"desc": "Whitepapers Galaxy Whitepapers Research • September 09, 2025 The State of Onchain Yield: From Stablecoins to DeFi and Beyond Research • April 14, 2025 The State of Crypto Lending Research • May 19, 2023 crvUSD: a novel…",
+"desc": "Whitepapers Galaxy Whitepapers Research • September 09, 2025 The State of Onchain Yield: From Stablecoins to DeFi and Beyond Research • April 14, 2025 The State of Crypto Lending Research • May 19, 2023 crvUSD: a novel.",
 "pdf": null,
 "text": false,
 "truncated": false
@@ -1942,7 +1942,7 @@
 "host": "gate.com",
 "kind": "Whitepaper",
 "category": "Exchanges (CEX)",
-"desc": "Talus White Paper Explained: Decentralized AI Agent Center Gate Learn Talus White Paper Explained: Decentralized AI Agent Center Last Updated 2026-11-04 07:54:15 Reading Time: 1m Talus Network is an emerging AI project…",
+"desc": "Talus White Paper Explained: Decentralized AI Agent Center Gate Learn Talus White Paper Explained: Decentralized AI Agent Center Last Updated 2026-11-04 07:54:15 Reading Time: 1m Talus Network is an emerging AI project.",
 "pdf": null,
 "text": false,
 "truncated": false
@@ -1956,7 +1956,7 @@
 "host": "web3.gate.com",
 "kind": "Whitepaper",
 "category": "Exchanges (CEX)",
-"desc": "Understanding the Purpose of a Cryptocurrency Whitepaper 2025-11-25 04:39:45 Blockchain Crypto Insights Crypto Tutorial Investing In Crypto Web 3.0 This article explores the significance of cryptocurrency white papers,…",
+"desc": "Understanding the Purpose of a Cryptocurrency Whitepaper 2025-11-25 04:39:45 Blockchain Crypto Insights Crypto Tutorial Investing In Crypto Web 3.0 This article explores the significance of cryptocurrency white papers.",
 "pdf": null,
 "text": false,
 "truncated": false
@@ -1970,7 +1970,7 @@
 "host": "gate.com",
 "kind": "Whitepaper",
 "category": "Exchanges (CEX)",
-"desc": "What Is a White Paper in Crypto? Definition & Meaning Gate Glossary White Paper A whitepaper is an explanatory document released by a crypto project to outline the problem it aims to solve, its technical approach,…",
+"desc": "What Is a White Paper in Crypto? Definition & Meaning Gate Glossary White Paper A whitepaper is an explanatory document released by a crypto project to outline the problem it aims to solve, its technical approach.",
 "pdf": null,
 "text": false,
 "truncated": false
@@ -1984,7 +1984,7 @@
 "host": "github.com",
 "kind": "PDF",
 "category": "Other",
-"desc": "Helios%20Finance%20Whitepaper%20v0.1.pdf - Branch: main - Repository: helios-finance/Docs Binary file (application/octet-stream, 1365695…",
+"desc": "Helios%20Finance%20Whitepaper%20v0.1.pdf - Branch: main - Repository: helios-finance/Docs Binary file (application/octet-stream, 1365695.",
 "pdf": null,
 "text": false,
 "truncated": false
@@ -1998,7 +1998,7 @@
 "host": "kiln.fi",
 "kind": "Whitepaper",
 "category": "NaaS (Node-as-a-Service)",
-"desc": "Navigating staking in the digital assets ecosystem: a whitepaper for industry and policymakers Navigating staking in the digital assets ecosystem: a whitepaper for industry and policymakers October 10, 2024 Posted by…",
+"desc": "Navigating staking in the digital assets ecosystem: a whitepaper for industry and policymakers Navigating staking in the digital assets ecosystem: a whitepaper for industry and policymakers October 10, 2024 Posted by.",
 "pdf": null,
 "text": false,
 "truncated": false
@@ -2026,7 +2026,7 @@
 "host": "learn.microsoft.com",
 "kind": "Whitepaper",
 "category": "Other",
-"desc": "Power Platform white papers - Power Platform Microsoft Learn White papers provide in-depth information, solutions, and recommendations to help you address complex Power Platform topics and inform your decision-making.…",
+"desc": "Power Platform white papers - Power Platform Microsoft Learn White papers provide in-depth information, solutions, and recommendations to help you address complex Power Platform topics and inform your decision-making.",
 "pdf": null,
 "text": false,
 "truncated": false
@@ -2040,7 +2040,7 @@
 "host": "learn.microsoft.com",
 "kind": "Whitepaper",
 "category": "Other",
-"desc": "White Papers for Power BI - Power BI Microsoft Learn White papers allow you to explore Power BI topics in depth. Here you can find a list of available white papers for Power BI. White paper Description Date --- --- ---…",
+"desc": "White Papers for Power BI - Power BI Microsoft Learn White papers allow you to explore Power BI topics in depth. Here you can find a list of available white papers for Power BI. White paper Description Date --- --- ---.",
 "pdf": null,
 "text": false,
 "truncated": false
@@ -2054,7 +2054,7 @@
 "host": "mpch.com",
 "kind": "PDF",
 "category": "NaaS (Node-as-a-Service)",
-"desc": "Public Public The Key Decision: How GSIBs Should Approach Key Management on Canton WHITE PAPER Explore how GSIBs can secure Canton operations through robust key management, enforced signing policies, and resilient…",
+"desc": "Public Public The Key Decision: How GSIBs Should Approach Key Management on Canton WHITE PAPER Explore how GSIBs can secure Canton operations through robust key management, enforced signing policies, and resilient.",
 "pdf": null,
 "text": false,
 "truncated": false
@@ -2068,7 +2068,7 @@
 "host": "account.paxos.com",
 "kind": "PDF",
 "category": "Other",
-"desc": "WHITE PAPER v1.0 last updated September 9, 2018 written by Charles Cascarilla The latest version is available at http://standard.paxos.com/whitepaper.pdf Table of Contents ABSTRACT 2 THE FUNCTION OF MONEY 2 THE…",
+"desc": "WHITE PAPER v1.0 last updated September 9, 2018 written by Charles Cascarilla The latest version is available at http://standard.paxos.com/whitepaper.pdf Table of Contents ABSTRACT 2 THE FUNCTION OF MONEY 2 THE.",
 "pdf": null,
 "text": false,
 "truncated": false
@@ -2082,7 +2082,7 @@
 "host": "whitepaper.a.redstone.finance",
 "kind": "Whitepaper",
 "category": "Bridges & Oracles",
-"desc": "iXBRL report for the MICA taxonomy Strona stosuje ramki, ale przeglądarka ich nie obsługuje. iXBRL report for the MICA taxonomy \\<body\\ \\<p\\ Strona stosuje ramki, ale przeglądarka ich nie obsługuje.\\</p\\…",
+"desc": "iXBRL report for the MICA taxonomy Strona stosuje ramki, ale przeglądarka ich nie obsługuje. iXBRL report for the MICA taxonomy \\<body\\ \\<p\\ Strona stosuje ramki, ale przeglądarka ich nie obsługuje.\\</p\\.",
 "pdf": null,
 "text": false,
 "truncated": false
@@ -2096,7 +2096,7 @@
 "host": "uploads.republic.com",
 "kind": "PDF",
 "category": "Other",
-"desc": "Republic Note A profit-sharing digital security The WHITE PAPER VERSION 3.5 This communication may be used to help gauge interest in a potential off ff ff ff fi ff fi ff ff ff NOV 2022 Abstract Technical implementation…",
+"desc": "Republic Note A profit-sharing digital security The WHITE PAPER VERSION 3.5 This communication may be used to help gauge interest in a potential off ff ff ff fi ff fi ff ff ff NOV 2022 Abstract Technical implementation.",
 "pdf": null,
 "text": false,
 "truncated": false
@@ -2110,7 +2110,7 @@
 "host": "republic.com",
 "kind": "PDF",
 "category": "Other",
-"desc": "REPUBLIC NOTE THE REPUBLIC NOTE WHITEPAPER 1 THE REPUBLIC NOTE WHITEPAPER WHITEPAPER AS OF APRIL 2023 AS OF DECEMBER 2023 01 Introduction Republic 1A Republic Note 1B Glossary 1C Terms and Disclosures 1D 02 The Republic…",
+"desc": "REPUBLIC NOTE THE REPUBLIC NOTE WHITEPAPER 1 THE REPUBLIC NOTE WHITEPAPER WHITEPAPER AS OF APRIL 2023 AS OF DECEMBER 2023 01 Introduction Republic 1A Republic Note 1B Glossary 1C Terms and Disclosures 1D 02 The Republic.",
 "pdf": null,
 "text": false,
 "truncated": false
@@ -2124,7 +2124,7 @@
 "host": "six-group.com",
 "kind": "Whitepaper",
 "category": "Trading & Exchanges",
-"desc": "New SIX White Paper: Swiss Versus US Listings New SIX White Paper: Swiss Versus US Listings SIX has published a new white paper edition today. It evaluates the aspects of a Swiss versus a US Listing. Created in…",
+"desc": "New SIX White Paper: Swiss Versus US Listings New SIX White Paper: Swiss Versus US Listings SIX has published a new white paper edition today. It evaluates the aspects of a Swiss versus a US Listing. Created in.",
 "pdf": null,
 "text": false,
 "truncated": false
@@ -2138,7 +2138,7 @@
 "host": "github.com",
 "kind": "Whitepaper",
 "category": "Tokenized Assets",
-"desc": "T-RIZE-Group/rize-whitepaper T-RIZE White-paper - Stars: 1 - Forks: 0 - Watchers: 1 - Open issues: 0 - Default branch: main - Created: 2025-05-05T15:27:38Z Top Contributors - HelmiTrabelsi (4 contributions) -…",
+"desc": "T-RIZE-Group/rize-whitepaper T-RIZE White-paper - Stars: 1 - Forks: 0 - Watchers: 1 - Open issues: 0 - Default branch: main - Created: 2025-05-05T15:27:38Z Top Contributors - HelmiTrabelsi (4 contributions) -.",
 "pdf": "/__l5e/assets-v1/2646f566-0744-4d84-b57d-7d1187725849/t-rize-t-rize-group-rize-whitepaper.pdf",
 "text": false,
 "truncated": false
@@ -2152,7 +2152,7 @@
 "host": "texture.capital",
 "kind": "Whitepaper",
 "category": "Other",
-"desc": "Whitepaper Download — Texture FUNDRAISING IN PRIVATE MARKETS With a mission to enhance the structure of private markets, Texture Capital conducted a survey of companies who had recently tapped the private markets,…",
+"desc": "Whitepaper Download — Texture FUNDRAISING IN PRIVATE MARKETS With a mission to enhance the structure of private markets, Texture Capital conducted a survey of companies who had recently tapped the private markets.",
 "pdf": null,
 "text": false,
 "truncated": false
@@ -2166,7 +2166,7 @@
 "host": "tradeweb.com",
 "kind": "Whitepaper",
 "category": "Tokenized Assets",
-"desc": "Credit Net Spotting White Paper Tradeweb Net Spotting White Paper: Reducing Trading Costs for U.S. Corporate Bonds January 04, 2021 Credit Introduction U.S. corporate bond investors face challenges when trading bonds on…",
+"desc": "Credit Net Spotting White Paper Tradeweb Net Spotting White Paper: Reducing Trading Costs for U.S. Corporate Bonds January 04, 2021 Credit Introduction U.S. corporate bond investors face challenges when trading bonds on.",
 "pdf": null,
 "text": false,
 "truncated": false
@@ -2180,7 +2180,7 @@
 "host": "trakx.io",
 "kind": "Whitepaper",
 "category": "DeFi",
-"desc": "Whitepaper - Trakx Whitepaper The whitepaper is structured to provide a comprehensive overview of the cryptocurrency or blockchain project. It generally includes sections detailing the project’s purpose, technical…",
+"desc": "Whitepaper - Trakx Whitepaper The whitepaper is structured to provide a comprehensive overview of the cryptocurrency or blockchain project. It generally includes sections detailing the project’s purpose, technical.",
 "pdf": null,
 "text": false,
 "truncated": false
@@ -2194,7 +2194,7 @@
 "host": "ubs.com",
 "kind": "Whitepaper",
 "category": "Tokenized Assets",
-"desc": "Bloom or bust whitepaper UBS Global Bloom or bust Bloom or bust How aligning technology and finance can help address biodiversity challenges At a glance - Challenge Biodiversity under the radar The global community…",
+"desc": "Bloom or bust whitepaper UBS Global Bloom or bust Bloom or bust How aligning technology and finance can help address biodiversity challenges At a glance - Challenge Biodiversity under the radar The global community.",
 "pdf": null,
 "text": false,
 "truncated": false
@@ -2208,7 +2208,7 @@
 "host": "ubs.com",
 "kind": "Whitepaper",
 "category": "Tokenized Assets",
-"desc": "Our guides, publications and white papers UBS Global Publications Studies raising awareness, providing a deeper understanding, and serving as a basis for discussion and action - View our latest publications - Check out…",
+"desc": "Our guides, publications and white papers UBS Global Publications Studies raising awareness, providing a deeper understanding, and serving as a basis for discussion and action - View our latest publications - Check out.",
 "pdf": null,
 "text": false,
 "truncated": false
@@ -2222,7 +2222,7 @@
 "host": "ubs.com",
 "kind": "PDF",
 "category": "Tokenized Assets",
-"desc": "UBS Asset Management At a tipping point. Supercharging decarbonization with energy storage White paper By: Alex Leung, Infrastructure Research & Strategy Energy storage has long been touted as one of the best solutions…",
+"desc": "UBS Asset Management At a tipping point. Supercharging decarbonization with energy storage White paper By: Alex Leung, Infrastructure Research & Strategy Energy storage has long been touted as one of the best solutions.",
 "pdf": null,
 "text": false,
 "truncated": false
@@ -2236,7 +2236,7 @@
 "host": "union-investment.com",
 "kind": "Whitepaper",
 "category": "Other",
-"desc": "Risk Management White Paper Union Investment Highlights Contact Risk Management White Paper Union Investment Highlights…",
+"desc": "Risk Management White Paper Union Investment Highlights Contact Risk Management White Paper Union Investment Highlights.",
 "pdf": null,
 "text": false,
 "truncated": false
@@ -2250,7 +2250,7 @@
 "host": "union-investment.com",
 "kind": "Whitepaper",
 "category": "Other",
-"desc": "Risikomanagement Whitepaper Union Investment Highlights Kontakt Risikomanagement Whitepaper Union Investment Highlights…",
+"desc": "Risikomanagement Whitepaper Union Investment Highlights Kontakt Risikomanagement Whitepaper Union Investment Highlights.",
 "pdf": null,
 "text": false,
 "truncated": false
@@ -2264,7 +2264,7 @@
 "host": "blog.validationcloud.io",
 "kind": "Whitepaper",
 "category": "Other",
-"desc": "Skip to content Validation Cloud Open main navigation Close main navigation - Get Started Get Started Validation Cloud Blog Powering Web3 Enterprise This is a search field with an auto-suggest feature attached. - There…",
+"desc": "Skip to content Validation Cloud Open main navigation Close main navigation - Get Started Get Started Validation Cloud Blog Powering Web3 Enterprise This is a search field with an auto-suggest feature attached. - There.",
 "pdf": null,
 "text": false,
 "truncated": false
@@ -2278,7 +2278,7 @@
 "host": "globalclient.visa.com",
 "kind": "Whitepaper",
 "category": "NaaS (Node-as-a-Service)",
-"desc": "Countering emerging cyber threats in payments Help your financial institution prevent cybercrime One vulnerability. Multiplied risk. ~300% Rise in U.S. internet fraud losses from 2020 to 2023 1 $34B In damages from…",
+"desc": "Countering emerging cyber threats in payments Help your financial institution prevent cybercrime One vulnerability. Multiplied risk. ~300% Rise in U.S. internet fraud losses from 2020 to 2023 1 $34B In damages from.",
 "pdf": null,
 "text": false,
 "truncated": false
@@ -2292,7 +2292,7 @@
 "host": "governance.walletconnect.network",
 "kind": "Whitepaper",
 "category": "Other",
-"desc": "WalletConnect Whitepaper URL: https://governance.walletconnect.network/t/walletconnect-whitepaper/582 Category: General Created: February 5, 2025, 11:47pm UTC Posts on this page: 1 Page: 1 Author: @WalletConnect Post…",
+"desc": "WalletConnect Whitepaper URL: https://governance.walletconnect.network/t/walletconnect-whitepaper/582 Category: General Created: February 5, 2025, 11:47pm UTC Posts on this page: 1 Page: 1 Author: @WalletConnect Post.",
 "pdf": null,
 "text": false,
 "truncated": false
@@ -2306,7 +2306,7 @@
 "host": "worldpay.com",
 "kind": "Whitepaper",
 "category": "Other",
-"desc": "The future of insurance payments white paper Worldpay A comprehensive study, in collaboration with Mastercard, revealing how modern payment experiences can transform every stage of the insurance lifecycle – from pay-ins…",
+"desc": "The future of insurance payments white paper Worldpay A comprehensive study, in collaboration with Mastercard, revealing how modern payment experiences can transform every stage of the insurance lifecycle – from pay-ins.",
 "pdf": null,
 "text": false,
 "truncated": false
@@ -2320,7 +2320,7 @@
 "host": "zerohash.com",
 "kind": "Whitepaper",
 "category": "Other",
-"desc": "Digital Asset Reports & Whitepapers zerohash The Onchain Readiness Report Learn how executives and operators are approaching digital asset implementation. Reports & Whitepapers The Onchain Readiness Report October 6,…",
+"desc": "Digital Asset Reports & Whitepapers zerohash The Onchain Readiness Report Learn how executives and operators are approaching digital asset implementation. Reports & Whitepapers The Onchain Readiness Report October 6.",
 "pdf": null,
 "text": false,
 "truncated": false

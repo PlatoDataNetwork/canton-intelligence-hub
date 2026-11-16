@@ -42,6 +42,18 @@ export const Route = createFileRoute("/app/whitepapers/")({
 
 const PAGE = 12;
 
+// Card summaries are shown on three lines only, so cut them to a length that
+// always fits and close them with a full stop instead of a clipped "…".
+const SUMMAX = 110;
+function summary(s: string) {
+  const t = (s || "").replace(/\s+/g, " ").trim();
+  if (t.length <= SUMMAX) return t.endsWith(".") ? t : t + ".";
+  let cut = t.slice(0, SUMMAX);
+  const sp = cut.lastIndexOf(" ");
+  if (sp > SUMMAX * 0.6) cut = cut.slice(0, sp);
+  return cut.replace(/[\s.,;:…\-–—()]+$/, "") + ".";
+}
+
 function WhitepapersPage() {
   const { data: papers } = useSuspenseQuery(libraryQuery);
   const [q, setQ] = useState("");
@@ -102,7 +114,7 @@ function WhitepapersPage() {
             <div className="pc-inner">
               <div className="pc-face pc-front">
                 <div className="pc-id"><b>{x.title}</b><span>Infiniti Signals</span></div>
-                <p className="pc-desc">{x.desc}</p>
+                <p className="pc-desc">{summary(x.desc)}</p>
                 <div className="pc-tags">{[x.kind, ...x.tags].map((t) => <span className="pill" key={t}>{t}</span>)}</div>
                 <div className="pc-foot"><span>{x.date}</span> <Link to="/app/$" params={{ _splat: `whitepapers/${x.slug}/deck` }}>Whitepaper ⤢</Link></div>
                 <Link className="pc-open" to="/app/$" params={{ _splat: `whitepapers/${x.slug}` }}>Discover the Whitepaper →</Link>
@@ -117,7 +129,7 @@ function WhitepapersPage() {
             <div className="pc-inner">
               <div className="pc-face pc-front">
                 <div className="pc-id"><b>{x.company}</b><span className="pc-title">{x.title}</span></div>
-                <p className="pc-desc">{x.desc}</p>
+                <p className="pc-desc">{summary(x.desc)}</p>
                 <div className="pc-tags">{x.category && x.category !== "Other" && <span className="pill">{x.category}</span>} <span className="pill">Infiniti</span> <span className="pill">Carbon</span> <span className="pill">{x.company}</span></div>
                 <div className="pc-foot"><span>{x.host}</span></div>
                 {x.pdf

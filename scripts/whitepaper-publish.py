@@ -18,7 +18,10 @@ for r in res:
     body.append(p); n+=len(p)
   desc=r['desc']
   good=[p for p in body if len(p)>140 and not p.startswith('## ') and not re.search(r'[{}<>]|function|var ',p)]
-  if (not desc or re.search(r'[{}<>]',desc)) and good: desc=good[0][:230].rsplit(' ',1)[0]+'…'
+  if (not desc or re.search(r'[{}<>]',desc)) and good: desc=good[0][:230].rsplit(' ',1)[0]
+  # summaries always end with a single full stop, never an ellipsis
+  desc=re.sub(r'[\s.,;:…]+$','',(desc or '').strip())
+  if desc: desc=desc+'.'
   it=dict(slug=s,pid=r['pid'],company=r['company'],title=r['title'],url=r['url'],host=r['host'],kind=r['kind'],category=r['category'],desc=desc,
     pdf=A[r['sha']]['url'] if r.get('sha') else None,text=bool(body),truncated=n<sum(map(len,r['body'])))
   if body: json.dump({'paras':body},open(D+s+'.json','w'),ensure_ascii=False)
