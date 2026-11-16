@@ -1,21 +1,18 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
-import { CardList, type ListCard } from "@/components/dashboard/CardList";
+import { ResearchArchive, type ArchiveDoc } from "@/components/dashboard/ResearchArchive";
 
 type Spot = { id: string; pid: string; name: string; title: string; desc: string };
 
 const spotQuery = queryOptions({
   queryKey: ["spotlights"],
-  queryFn: async (): Promise<ListCard[]> => {
+  queryFn: async (): Promise<ArchiveDoc[]> => {
     const [s, r] = await Promise.all([fetch("/canton/research/spotlights.json?v=2"), fetch("/canton/data/registry.json")]);
     if (!s.ok || !r.ok) throw new Error("Could not load spotlights.");
     const spots = (await s.json()) as Spot[];
     const reg = (await r.json()) as { projects: { id: string; categories?: string[] }[] };
     const cat = new Map(reg.projects.map((p) => [p.id, p.categories?.[0] || "Other"]));
-    return spots.map((x) => {
-      const c = cat.get(x.pid) || "Other";
-      return { id: x.id, kind: `${c} · ${x.name}`, title: x.title, desc: x.desc, cat: c, q: `${x.name} ${x.title} ${x.desc}`.toLowerCase() };
-    });
+    return spots.map((x) => ({ id: x.id, kind: cat.get(x.pid) || "Other", date: "", author: "Infiniti Spotlight", source: x.name, title: x.title, desc: x.desc }));
   },
   staleTime: 60 * 60_000,
 });
@@ -32,5 +29,5 @@ export const Route = createFileRoute("/app/spotlight/")({
 
 function SpotlightPage() {
   const { data } = useSuspenseQuery(spotQuery);
-  return <CardList eyebrow="Signals" title="Canton Spotlight" lede={D} items={data} label="companies or topics" />;
+  return <ResearchArchive items={data} title="Canton Spotlight." lede={D} head="COMPANY SPOTLIGHTS" placeholder="Search companies..." storageKey="ci-spotlight-view" base="research" />;
 }

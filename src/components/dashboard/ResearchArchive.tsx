@@ -24,7 +24,18 @@ function birdFor(id: string) {
 const DAY = 86_400_000;
 const PAGE = 12;
 
-export function ResearchArchive({ items }: { items: ArchiveDoc[] }) {
+type ArchiveProps = {
+  items: ArchiveDoc[];
+  title?: string;
+  lede?: string;
+  head?: string;
+  placeholder?: string;
+  storageKey?: string;
+  /** Dashboard section the cards link into, e.g. "research" or "spotlight". */
+  base?: string;
+};
+
+export function ResearchArchive({ items, title = "Infiniti Research.", lede = "Long-form research on the Canton Network, institutional tokenization and real-world assets.", head = "RESEARCH PAPERS", placeholder = "Search topics...", storageKey = "ci-research-view", base = "research" }: ArchiveProps) {
   const [q, setQ] = useState("");
   const [cat, setCat] = useState("");
   const [src, setSrc] = useState("");
@@ -32,8 +43,9 @@ export function ResearchArchive({ items }: { items: ArchiveDoc[] }) {
   const [sort, setSort] = useState("new");
   const [view, setView] = useState<"grid" | "list">("grid");
   const [page, setPage] = useState(1);
-  useEffect(() => { const v = localStorage.getItem("ci-research-view"); if (v === "list" || v === "grid") setView(v); }, []);
-  const pick = (v: "grid" | "list") => { setView(v); localStorage.setItem("ci-research-view", v); };
+  useEffect(() => { const v = localStorage.getItem(storageKey); if (v === "list" || v === "grid") setView(v); }, [storageKey]);
+  const pick = (v: "grid" | "list") => { setView(v); localStorage.setItem(storageKey, v); };
+  const hasDates = useMemo(() => items.some((x) => !Number.isNaN(Date.parse(x.date))), [items]);
 
   const cats = useMemo(() => [...new Set(items.map((x) => x.kind))].sort(), [items]);
   const srcs = useMemo(() => [...new Set(items.map((x) => x.source))].sort(), [items]);
@@ -49,7 +61,8 @@ export function ResearchArchive({ items }: { items: ArchiveDoc[] }) {
     });
     if (sort === "old") out.sort((a, b) => Date.parse(a.date) - Date.parse(b.date));
     else if (sort === "az") out.sort((a, b) => a.title.localeCompare(b.title));
-    else out.sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
+    else if (hasDates) out.sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
+    else out.sort((a, b) => a.title.localeCompare(b.title));
     return out;
   }, [items, q, cat, src, range, sort]);
   useEffect(() => setPage(1), [q, cat, src, range, sort]);
@@ -59,17 +72,17 @@ export function ResearchArchive({ items }: { items: ArchiveDoc[] }) {
 
   return (
     <main className="ra">
-      <h1 className="ra-title">Infiniti Research.</h1>
-      <p className="ra-lede">Long-form research on the Canton Network, institutional tokenization and real-world assets.</p>
-      <div className="ra-head"><span>RESEARCH PAPERS</span></div>
+      <h1 className="ra-title">{title}</h1>
+      <p className="ra-lede">{lede}</p>
+      <div className="ra-head"><span>{head}</span></div>
       <div className="ra-bar">
         <label className="ra-search">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
-          <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search topics..." aria-label="Search research" />
+          <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={placeholder} aria-label="Search" />
         </label>
         <select value={cat} onChange={(e) => setCat(e.target.value)} aria-label="Category"><option value="">All Categories</option>{cats.map((c) => <option key={c}>{c}</option>)}</select>
         <select value={src} onChange={(e) => setSrc(e.target.value)} aria-label="Source"><option value="">All Sources</option>{srcs.map((c) => <option key={c}>{c}</option>)}</select>
-        <select value={range} onChange={(e) => setRange(e.target.value)} aria-label="Date"><option value="">All Dates</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option><option value="90">Last 90 days</option></select>
+        {hasDates && <select value={range} onChange={(e) => setRange(e.target.value)} aria-label="Date"><option value="">All Dates</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option><option value="90">Last 90 days</option></select>}
         <select value={sort} onChange={(e) => setSort(e.target.value)} aria-label="Sort"><option value="new">Newest First</option><option value="old">Oldest First</option><option value="az">A–Z</option></select>
         <div className="ra-views" role="group" aria-label="Layout">
           <button type="button" className={view === "grid" ? "on" : ""} onClick={() => pick("grid")} aria-label="Grid view" aria-pressed={view === "grid"}>
@@ -82,13 +95,13 @@ export function ResearchArchive({ items }: { items: ArchiveDoc[] }) {
       </div>
       <div className={view === "grid" ? "ra-grid" : "ra-list"}>
         {slice.map((x) => (
-          <Link key={x.id} className="ra-card" to="/app/$" params={{ _splat: `research/${x.id}` }}>
+          <Link key={x.id} className="ra-card" to="/app/$" params={{ _splat: `${base}/${x.id}` }}>
             <div className="ra-img"><img src={birdFor(x.id)} alt="" loading="lazy" /></div>
             <div className="ra-body">
               <div className="ra-meta"><span>{x.kind}</span><span>{x.source}</span></div>
               <h2>{x.title}</h2>
               <p>{x.desc}</p>
-              <div className="ra-meta ra-foot"><span>{x.author}</span><span>{fmt(x.date)}</span></div>
+              <div className="ra-meta ra-foot"><span>{x.author}</span>{x.date && !Number.isNaN(Date.parse(x.date)) && <span>{fmt(x.date)}</span>}</div>
             </div>
           </Link>
         ))}
