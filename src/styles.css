@@ -318,6 +318,7 @@ html[data-theme=light] .site-hero::after { background: radial-gradient(ellipse a
 .fd-sel { height: 42px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--s-line); background: var(--s-panel); color: var(--s-ink); font: inherit; font-size: 13px; max-width: 220px; }
 .fd-toggle { display: inline-flex; border: 1px solid var(--s-line); border-radius: 10px; overflow: hidden; height: 42px; }
 .fd-toggle button, .fd-pages button { background: var(--s-panel); color: var(--s-ink2); border: 0; padding: 0 14px; font: inherit; font-size: 13px; cursor: pointer; }
+.fd-toggle button { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; }
 .fd-toggle button.on, .fd-pages button.on { background: var(--s-accent); color: var(--s-bg); font-weight: 700; }
 .fd-count { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 18px; color: var(--s-ink2); font-size: 13px; }
 .fd-clear { background: none; border: 1px solid var(--s-line); color: var(--s-ink2); border-radius: 999px; padding: 4px 12px; font: inherit; font-size: 12px; cursor: pointer; }

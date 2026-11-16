@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
+import { LayoutGrid, List } from "lucide-react";
 import { SiteLayout, meta } from "@/components/site/SiteLayout";
 
 import artAsset from "@/assets/infiniti-android.jpg.asset.json";
@@ -151,8 +152,8 @@ function Feed() {
             <option value="new">Newest first</option><option value="old">Oldest first</option><option value="az">Title A–Z</option>
           </select>
           <div className="fd-toggle" role="group" aria-label="Layout">
-            <button type="button" className={view === "grid" ? "on" : ""} aria-pressed={view === "grid"} onClick={() => pickView("grid")}>Grid</button>
-            <button type="button" className={view === "list" ? "on" : ""} aria-pressed={view === "list"} onClick={() => pickView("list")}>List</button>
+            <button type="button" className={view === "grid" ? "on" : ""} aria-pressed={view === "grid"} aria-label="Grid view" title="Grid view" onClick={() => pickView("grid")}><LayoutGrid size={16} /></button>
+            <button type="button" className={view === "list" ? "on" : ""} aria-pressed={view === "list"} aria-label="List view" title="List view" onClick={() => pickView("list")}><List size={16} /></button>
           </div>
         </div>
         {kinds.length > 1 && (
