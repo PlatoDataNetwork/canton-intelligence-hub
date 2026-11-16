@@ -49,6 +49,15 @@ async function handle(request: Request): Promise<Response> {
         if (!parsed.success) return Response.json({ error: "A valid HTTPS article URL is required." }, { status: 400 });
 
         const url = parsed.data.url;
+        // External hosts (canton.w3ai.io) lack the privileged key: forward server-side to the main deployment.
+        if (!process.env["SUPABASE_SERVICE_ROLE_KEY"]) {
+          try {
+            const r = await fetch("https://canton-ecosystem-compass.lovable.app/api/public/canton-article", { method: "POST", headers: { "Content-Type": "application/json", Origin: "https://canton.w3ai.io" }, body: JSON.stringify({ url }) });
+            return new Response(r.body, { status: r.status, headers: { "Content-Type": "application/json", "Cache-Control": "private, max-age=900" } });
+          } catch {
+            return Response.json({ error: "The full article could not be retrieved. The source link and snippet remain available." }, { status: 502 });
+          }
+        }
         // Only scrape stories that are already in the Canton feed; arbitrary URLs are refused.
         const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
         const { data: known } = await supabaseAdmin.from("feed_items").select("id").eq("url", url).limit(1);
