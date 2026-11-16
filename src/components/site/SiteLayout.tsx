@@ -10,7 +10,7 @@ import "@/agent/agent.css";
 const HEADER_LINKS = [
   { to: "/about", label: "Mission" },
   { to: "/ecosystem", label: "Ecosystem" },
-  { to: "https://canton.index.w3ai.io/", label: "Canton Index", app: true, ext: true },
+  { to: "/app/index", label: "Canton Index", app: true },
   { to: "/research", label: "Research" },
   { to: "/intelligence", label: "Intelligence" },
   { to: "/app/graph", label: "MindMap", app: true },
