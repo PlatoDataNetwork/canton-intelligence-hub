@@ -139,9 +139,11 @@ function projGh(id) {
 
 /* ---------- navigation ---------- */
 const ROUTES = [
-  ['Intelligence', [['', 'Overview'], ['registry', 'Registry'], ['github', 'GitHub'], ['explorer', 'Explorer'], ['index', 'Index']]],
-  ['Signals', [['feed', 'Signals'], ['calendar', 'Calendar'], ['research', 'Research'], ['showcase', 'Showcase'], ['whitepapers', 'Whitepapers'], ['universe', 'Galaxy']]],
-  ['Analysis', [['graph', 'MindMap'], ['network', 'Graph'], ['adoption', 'Adoption'], ['divergence', 'Divergence'], ['community', 'Community']]],
+  ['Ecosystem', [['', 'Overview'], ['registry', 'Registry'], ['showcase', 'Showcase'], ['universe', 'Galaxy'], ['graph', 'MindMap'], ['network', 'Graph']]],
+  ['Markets & Chain', [['index', 'Index'], ['explorer', 'Explorer']]],
+  ['Signals & Events', [['feed', 'Signals'], ['calendar', 'Calendar'], ['community', 'Community']]],
+  ['Research', [['research', 'Research'], ['whitepapers', 'Whitepapers']]],
+  ['Analytics', [['adoption', 'Adoption'], ['divergence', 'Divergence'], ['github', 'GitHub']]],
   ['Provenance', [['coverage', 'Sources'], ['method', 'Methodology']]],
 ];
 const NAV_ICONS = {
