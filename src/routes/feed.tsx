@@ -3,7 +3,7 @@ import { useEffect, useMemo, useState } from "react";
 import { LayoutGrid, List } from "lucide-react";
 import { SiteLayout, meta } from "@/components/site/SiteLayout";
 
-import artAsset from "@/assets/infiniti-android.jpg.asset.json";
+import artUrl from "@/assets/infiniti-android-card.jpg";
 const TINTS = ["#FAFAFA", "#9A9A9A", "#3FD68B", "#FF5A47"];
 function Art({ id }: { id: string }) {
   let h = 0;
@@ -11,7 +11,7 @@ function Art({ id }: { id: string }) {
   const c = TINTS[Math.abs(h) % TINTS.length];
   return (
     <div className="fd-art" aria-hidden="true">
-      <img src={artAsset.url} alt="" loading="lazy" decoding="async" />
+      <img src={artUrl} alt="" loading="lazy" decoding="async" />
       <i style={{ backgroundColor: c, mixBlendMode: "color" }} />
       <i style={{ backgroundColor: c, mixBlendMode: "soft-light" }} />
     </div>
