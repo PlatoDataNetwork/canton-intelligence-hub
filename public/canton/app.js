@@ -1013,7 +1013,7 @@ function whitepapers(sub) {
   if (!WP_LIB) { view.innerHTML = '<p class="src">Loading whitepapers…</p>'; fetch(CIH.abs('data/whitepaper-library.json?v=2')).then(r => r.json()).then(j => { WP_LIB = j.items || []; if ((CIH.hash || '').startsWith('#/whitepapers')) whitepapers(sub); }).catch(() => { WP_LIB = []; whitepapers(); }); return; }
   const cos = new Set(WP_LIB.map(x => x.pid)).size;
   view.innerHTML = `<div class="eyebrow">Signals</div><h1>Whitepapers</h1><p class="lede">Canton research plus ${num(WP_LIB.length)} white papers from Canton and ${num(cos - 1)} registry companies — ${num(WP_LIB.filter(wpHas).length)} readable here.</p>
-  <div class="rs-grid" style="margin-bottom:28px">${WHITEPAPERS.map(x => `<a class="rs-card" href="#/whitepapers/${x.slug}"><span class="rs-kind">${esc(x.kind)} · ${esc(x.date)}</span><h2>${esc(x.title)}</h2><p>${esc(x.desc)}</p><span class="rs-read">Read →</span>${window.CantonDeck?.has(x.slug) ? `<span class="rs-read" data-deck="${x.slug}">View 15-slide deck →</span>` : ''}</a>`).join('')}</div>
+  <div class="rs-grid" style="margin-bottom:28px">${WHITEPAPERS.map(x => `<a class="rs-card" href="#/whitepapers/${x.slug}"><span class="rs-kind">${esc(x.kind)} · ${esc(x.date)}</span><h2>${esc(x.title)}</h2><p>${esc(x.desc)}</p><span class="rs-read">Read →</span>${window.CantonDeck?.has(x.slug) ? `<span class="rs-read" data-deck="${x.slug}">View 16-slide deck →</span>` : ''}</a>`).join('')}</div>
   <h2 style="margin:0 0 10px">Canton and registry company white papers</h2>
   ${filterBar([...new Set(WP_LIB.map(x => x.category))].sort(), 'companies or papers')}
   <div class="pgrid" id="rsSpots">${WP_LIB.map(wpCard).join('')}</div>`;

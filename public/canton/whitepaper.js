@@ -101,6 +101,12 @@
       const source = await markdownResponse.text();
       if (current !== renderId || root !== view) return;
       const document = markdown(source, esc), sourceCount = (source.split('## Sources')[1] || '').split('\n').filter(line => /^[-*]\s+/.test(line.trim())).length;
+      document.headings.push({ id: 'wp-disclaimer', title: 'Disclaimer — Infiniti Markets LLC' });
+      document.html += `<h2 id="wp-disclaimer" class="wp-section-heading">Disclaimer — Infiniti Markets LLC</h2>
+        <p>This white paper is published by <strong>Infiniti Markets LLC</strong> as open research for the Canton community. It is provided for informational purposes only and is not investment, legal, tax or accounting advice, nor an offer, solicitation or recommendation to buy, sell or hold any asset, token or security.</p>
+        <p>Infiniti Markets LLC does not manage money, hold client assets, or act as a broker, adviser or exchange. No custody, reserves or issued tokens are connected to this research, and any modelled figures — including index values, NAV or basket compositions — are illustrative measurements, not representations of real backing.</p>
+        <p>The paper is AI-assisted research built from public sources. Figures cited from third-party and self-reported sources may be revised; verify them at the original publishers listed in Sources before relying on them.</p>
+        <p>Nothing here implies endorsement by, or affiliation with, the Canton Network, Digital Asset, or any company, institution or publisher named. All names, logos and trademarks remain the property of their owners.</p>`;
       view.innerHTML = `<article class="wp-page">
         <header class="wp-cover">
           <div class="wp-brand notranslate" translate="no"><span class="wp-brand-mark">∞</span><span>Infiniti <b>Signals</b></span></div>
@@ -113,7 +119,7 @@
           <div class="wp-actions">
             ${D.pdfs ? `<a class="action-btn primary" href="/api/public/whitepaper-pdf?slug=canton-deep-dive-dark" target="_blank" rel="noopener" download="Canton-Ecosystem-Whitepaper-Dark.pdf">Download dark PDF ↓</a>
             <a class="action-btn" href="/api/public/whitepaper-pdf?slug=canton-deep-dive-light" target="_blank" rel="noopener" download="Canton-Ecosystem-Whitepaper-Light.pdf">Download light PDF ↓</a>` : ''}
-            <a class="action-btn primary" href="#/whitepapers/${key in DOCS ? key : 'canton-network-ecosystem-deep-dive'}/deck">View 15-slide deck ⤢</a>
+            <a class="action-btn primary" href="#/whitepapers/${key in DOCS ? key : 'canton-network-ecosystem-deep-dive'}/deck">View 16-slide deck ⤢</a>
             <button class="action-btn" type="button" id="wpPrint">Print / save</button>
           </div>
         </header>
