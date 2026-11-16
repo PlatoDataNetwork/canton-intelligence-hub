@@ -1,19 +1,20 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
-import { CardList, type ListCard } from "@/components/dashboard/CardList";
+import { ResearchArchive, type ArchiveDoc } from "@/components/dashboard/ResearchArchive";
 
-type Doc = { id: string; kind: string; date: string; title: string; desc: string };
+type Doc = { id: string; kind: string; date: string; author?: string; title: string; desc: string };
 
 const researchQuery = queryOptions({
   queryKey: ["research-docs"],
-  queryFn: async (): Promise<ListCard[]> => {
+  queryFn: async (): Promise<ArchiveDoc[]> => {
     const [core, library, rwa] = (await Promise.all(["core-2026", "library-2026", "rwa-2026"].map(async (f) => {
       const r = await fetch(`/canton/research/${f}.json`);
       if (!r.ok) throw new Error("Could not load research.");
       return (await r.json()) as Doc[];
     }))) as [Doc[], Doc[], Doc[]];
     // Newest first: the library catalog is appended in publication order, so reverse it ahead of the core set.
-    return [rwa, library.slice().reverse(), core].flat().map((d) => ({ id: d.id, kind: `${d.kind} · ${d.date}`, title: d.title, desc: d.desc, cat: d.kind, q: `${d.title} ${d.desc} ${d.kind}`.toLowerCase() }));
+    const tag = (list: Doc[], source: string) => list.map((d) => ({ id: d.id, kind: d.kind, date: d.date, author: d.author || "Infiniti Research", source, title: d.title, desc: d.desc }));
+    return [...tag(rwa, "RWA Series"), ...tag(library.slice().reverse(), "Research Library"), ...tag(core, "Core Research")];
   },
   staleTime: 60 * 60_000,
 });
@@ -30,5 +31,5 @@ export const Route = createFileRoute("/app/research/")({
 
 function ResearchPage() {
   const { data } = useSuspenseQuery(researchQuery);
-  return <CardList eyebrow="Research signals" title="Research" lede={D} items={data} label="research" />;
+  return <ResearchArchive items={data} />;
 }

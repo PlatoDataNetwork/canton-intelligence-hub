@@ -215,3 +215,41 @@ html[data-theme=light] .ci-main .pc-analyse:hover{background:#e6ff6a;box-shadow:
 /* Safari/Firefox ignore select backgrounds under native appearance: draw our own */
 .ci-main select:not(.gt_selector),.ci-host select:not(.gt_selector),.ci-filter select{-webkit-appearance:none;appearance:none;padding-right:30px;background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(135deg,var(--ink) 50%,transparent 50%);background-position:calc(100% - 16px) 50%,calc(100% - 11px) 50%;background-size:5px 5px;background-repeat:no-repeat}
 .ci-main select option,.ci-host select option,.ci-filter select option{background:var(--panel);color:var(--ink)}
+
+/* Research archive (/app/research) — Infiniti Intelligence style */
+.ra{max-width:1220px}
+.ra-title{font-size:clamp(36px,5vw,64px);font-weight:800;letter-spacing:-.03em;line-height:1.05;margin:4px 0 10px}
+.ra-lede{color:var(--ink2,#9a9a9a);font-size:15px;margin:0 0 22px}
+.ra-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:28px}
+.ra-search{flex:1 1 280px;display:flex;align-items:center;gap:10px;border:1px solid var(--line,#2a2a2a);border-radius:999px;padding:0 16px;height:44px;color:var(--ink2,#9a9a9a)}
+.ra-search input{flex:1;background:transparent;border:0;outline:0;color:var(--ink,#fff);font:inherit;font-size:14px;height:100%}
+.ra-bar select{flex:0 1 170px;height:44px;border:1px solid var(--line,#2a2a2a);border-radius:999px;padding:0 16px;background:transparent;color:var(--ink,#fff);font:inherit;font-size:13px;cursor:pointer}
+.ra-bar select option{background:var(--bg,#0a0a0a);color:var(--ink,#fff)}
+.ra-views{display:flex;gap:4px;border:1px solid var(--line,#2a2a2a);border-radius:999px;padding:4px}
+.ra-views button{width:32px;height:32px;border-radius:999px;border:0;background:transparent;color:var(--ink2,#9a9a9a);display:grid;place-items:center;cursor:pointer}
+.ra-views button.on{background:var(--ink,#fff);color:var(--bg,#000)}
+.ra-head{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--line,#2a2a2a);padding-bottom:12px;margin-bottom:22px}
+.ra-head span:first-child{font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink2,#9a9a9a)}
+.ra-head span:last-child{font-size:12px;color:var(--ink2,#9a9a9a)}
+.ra-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px}
+.ra-list{display:flex;flex-direction:column;gap:16px}
+.ra-card{display:flex;flex-direction:column;border:1px solid var(--line,#2a2a2a);border-radius:14px;overflow:hidden;background:var(--panel,transparent);color:inherit;text-decoration:none;transition:border-color .2s,transform .2s}
+.ra-card:hover{border-color:#e6ff6a;transform:translateY(-2px)}
+.ra-img{aspect-ratio:16/9;overflow:hidden;background:#000}
+.ra-img img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.ra-card:hover .ra-img img{transform:scale(1.04)}
+.ra-body{padding:20px;display:flex;flex-direction:column;gap:12px;flex:1}
+.ra-meta{display:flex;justify-content:space-between;gap:12px;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--ink,#fff)}
+.ra-body h2{font-size:18px;line-height:1.35;font-weight:700;margin:0;letter-spacing:-.01em}
+.ra-body p{font-size:14px;line-height:1.6;color:var(--ink2,#9a9a9a);margin:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.ra-foot{margin-top:auto;padding-top:6px}
+.ra-list .ra-card{flex-direction:row}
+.ra-list .ra-img{flex:0 0 280px;aspect-ratio:auto;min-height:180px}
+.ra-pages{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:32px 0 8px}
+.ra-pages button{min-width:38px;height:38px;padding:0 12px;border-radius:999px;border:1px solid var(--line,#2a2a2a);background:transparent;color:var(--ink,#fff);cursor:pointer;font:inherit;font-size:13px}
+.ra-pages button.on{background:#e6ff6a;color:#0a0a0a;border-color:#e6ff6a}
+.ra-pages button:disabled{opacity:.4;cursor:default}
+@media (max-width:640px){.ra-bar select{flex:1 1 calc(50% - 5px)}.ra-list .ra-card{flex-direction:column}.ra-list .ra-img{flex:none;aspect-ratio:16/9;min-height:0}}
+main.ra h1.ra-title{font-size:clamp(36px,5vw,64px);font-weight:800}
+main.ra .ra-search input{border:0!important;background:transparent!important;box-shadow:none!important;padding:0;width:auto;max-width:none}
+main.ra .ra-list .ra-img{flex:0 0 240px;min-height:0;height:160px}
