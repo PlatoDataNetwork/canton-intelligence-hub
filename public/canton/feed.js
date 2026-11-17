@@ -149,7 +149,7 @@
   function renderArticle(item) {
     const body = $('#feedArticleBody'); if (!body || !item) return;
     if (state.articleLoading) {
-      body.innerHTML = '<div class="feed-article-loading"><span class="loader"></span><div><b>Retrieving the full article</b><p>Reading the public source page and preserving its original links…</p></div></div>';
+      body.innerHTML = '<div class="feed-article-skeleton" aria-busy="true" aria-label="Loading article"><i></i><i></i><i></i><i></i></div>';
       return;
     }
     if (state.articleError) {
@@ -162,12 +162,31 @@
     if (link) { link.href = canonical; link.textContent = canonical; }
     const author = $('#feedArticleAuthor'); if (author) author.textContent = state.article.author || 'Not listed by the source';
   }
+  const prefetching = new Map();
+  function prefetchArticle(item) {
+    if (!item?.url || cachedArticle(item.url) || prefetching.has(item.url)) return prefetching.get(item?.url);
+    const job = fetch(ARTICLE_API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ url: item.url }) })
+      .then(r => r.ok ? r.json() : null).then(d => { if (d?.article?.markdown) { cacheArticle(d.article); return d.article; } return null; })
+      .catch(() => null).finally(() => prefetching.delete(item.url));
+    prefetching.set(item.url, job); return job;
+  }
+  let warmTimer = 0;
+  function warmVisible(rows) {
+    clearTimeout(warmTimer);
+    warmTimer = setTimeout(async () => { for (const it of rows.slice(0, 8)) { if (!root || !root.isConnected) return; await prefetchArticle(it); } }, 300);
+  }
   async function loadArticle(item, force = false) {
     if (!item) return;
     if (articleController) articleController.abort();
     articleFor = item.id; state.article = null; state.articleError = '';
     const cached = force ? null : cachedArticle(item.url);
     if (cached) { state.article = cached; state.articleLoading = false; renderArticle(item); return; }
+    if (!force && prefetching.has(item.url)) {
+      state.articleLoading = true; renderArticle(item);
+      const got = await prefetching.get(item.url);
+      if (articleFor !== item.id) return;
+      if (got) { state.article = got; state.articleLoading = false; renderArticle(item); return; }
+    }
     state.articleLoading = true; renderArticle(item);
     articleController = new AbortController();
     try {
@@ -236,7 +255,7 @@
       <h2>${esc(item.title)}</h2>
       <div class="feed-story-byline"><span class="feed-source-dot"></span><b>${esc(srcName(item))}</b><span>·</span><span>${esc(kindLabel(item))}</span><span>·</span><span>${esc(relative(item) || 'Date unavailable')}</span><span class="feed-story-links"><a class="feed-source-link" href="${esc(location.origin + '/intelligence/' + slugOf(item))}" target="_blank" rel="noopener" title="Open this story on its own page">Open ↗</a><a class="feed-source-link" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">Source ↗</a></span></div>
       ${item.description ? `<p class="feed-summary">${esc(summary)}</p>` : ''}
-      <section class="feed-full-article"><div id="feedArticleBody"><div class="feed-article-loading"><span class="loader"></span><div><b>Preparing the full article</b><p>The original source remains canonical.</p></div></div></div></section>
+      <section class="feed-full-article"><div id="feedArticleBody"></div></section>
       <section class="feed-meta-grid"><div><span>Topic</span><b>${esc(topicOf(item))}</b></div><div><span>Provenance</span><b>${esc(provenance)}</b></div><div class="wide"><span>${projects.length ? 'Related projects' : 'Scope'}</span><div class="feed-meta-chips">${projectChips(item, 12)}</div></div></section>
       <section class="feed-attribution"><h3>Sources &amp; attribution</h3><dl><div><dt>Published</dt><dd class="fa-strong">${esc(stamp(item, true))}</dd></div><div><dt>Source</dt><dd class="fa-name">${esc(srcName(item))}</dd></div><div><dt>Publisher</dt><dd>${item.host ? `<a href="https://${esc(item.host)}" target="_blank" rel="noopener noreferrer">${esc(item.host)}</a>` : 'The publisher did not list a web address.'}</dd></div><div><dt>Source URL</dt><dd>${item.url ? `<a id="feedCanonicalUrl" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">${esc(item.url)}</a>` : "The feed did not publish this story's article address."}</dd></div></dl><p class="feed-dmca-note">Full attribution under the Digital Millennium Copyright Act (DMCA), 17 U.S.C. § 512: this article is an original report by Infiniti Intelligence that summarizes the reporting of the publishers named above, links to their original work, and reproduces no protected expression beyond brief factual reference and in-line attribution (“according to ${esc(srcName(item))}”). All rights in the underlying reporting remain with the publishers listed; nothing here implies endorsement by or affiliation with them. Rights holders may request correction, update or removal through the contact address published at infiniti.w3ai.io.</p></section>
     </article>`;
@@ -272,6 +291,7 @@
     const nextArticle = selected?.id || '';
     if (nextArticle !== articleFor) loadArticle(selected); else renderArticle(selected);
     if (!wantSlug) syncSlug(selected);
+    warmVisible(rows.slice(0, state.limit));
     const ticker = rows.slice(0, 12);
     $('#feedTicker').innerHTML = `<span class="feed-ticker-label">LATEST SIGNALS</span><div>${ticker.map(i => `<button type="button" data-feed-id="${esc(i.id)}">${esc(i.title)}</button>`).join('<i>◆</i>') || '<span>No matching headlines</span>'}</div>`;
     paintChrome();
@@ -314,6 +334,7 @@
   function bind() {
     $('#feedSearch').addEventListener('input', e => { state.q = e.target.value; state.limit = 60; paint(); });
     [['feedSource', 'source'], ['feedProject', 'project'], ['feedTopic', 'topic'], ['feedTime', 'time']].forEach(([id, key]) => $('#' + id).addEventListener('change', e => { state[key] = e.target.value; state.limit = 60; paint(); }));
+    root.addEventListener('pointerover', e => { const b = e.target.closest('.feed-item[data-feed-id]'); if (b) prefetchArticle(state.items.find(i => i.id === b.dataset.feedId)); });
     root.addEventListener('click', e => {
       const story = e.target.closest('[data-feed-id]');
       if (story) { wantSlug = ''; state.selected = story.dataset.feedId; paint(); if (window.innerWidth < 900) $('#feedDetail').scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }

@@ -88,3 +88,7 @@
 @media (max-width:520px){.feed-meta-grid,.feed-attribution dl{grid-template-columns:1fr}.feed-story-links{margin-left:0}}
 @media (prefers-reduced-motion:reduce){.feed-page,.feed-story,.feed-live i,.feed-mini-spin{animation:none!important;transition:none!important}}
 @keyframes companyIn{from{opacity:.5;transform:translateY(3px)}to{opacity:1;transform:none}}
+.feed-article-skeleton{display:grid;gap:12px;padding:6px 0}
+.feed-article-skeleton i{display:block;height:12px;border-radius:6px;background:linear-gradient(90deg,var(--line,rgba(127,127,127,.15)),rgba(127,127,127,.28),var(--line,rgba(127,127,127,.15)));background-size:200% 100%;animation:feedSk 1.2s linear infinite}
+.feed-article-skeleton i:nth-child(2){width:92%}.feed-article-skeleton i:nth-child(3){width:96%}.feed-article-skeleton i:nth-child(4){width:60%}
+@keyframes feedSk{to{background-position:-200% 0}}
