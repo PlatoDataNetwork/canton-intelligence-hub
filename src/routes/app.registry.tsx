@@ -46,12 +46,6 @@ function Logo({ p }: { p: Project }) {
   const [bad, setBad] = useState(false);
   return p.logo && !bad ? <img className="logo" src={p.logo} alt="" loading="lazy" onError={() => setBad(true)} /> : <span className="logo ph">{p.name[0]}</span>;
 }
-/** Opens the shared Agent focused on this project (same message the static dashboard posts). */
-function analyse(p: Project, g: Gh) {
-  const site = p.website || p.links.find((l) => l.type === "website")?.url || "";
-  window.postMessage({ type: "ci:analyse", project: { id: p.id, name: p.name, website: site, category: [...(p.categories || []), ...(p.roles || [])].slice(0, 3).join(", "), summary: (p.tagline?.text || p.descriptions[0]?.text || "").slice(0, 600), git: g.repos, logo: p.logo || "", stage: STAGE_LABEL[p.adoption?.stage as keyof typeof STAGE_LABEL] || "", links: p.links.filter((l) => l.url).slice(0, 12) } }, window.location.origin);
-}
-
 function RegistryPage() {
   const data = useSuspenseQuery(regQuery).data;
   const spots = useSuspenseQuery(spotQuery).data;
@@ -89,7 +83,6 @@ function RegistryPage() {
   const switchView = (v: "grid" | "list") => { setView(v); localStorage.setItem("ci-regview", v); };
   const tags = (p: Project) => [...p.roles.filter((r) => !r.startsWith("Apps (")), ...p.utilities].slice(0, 3);
   const more = rows.length > n && <div className="reg-more"><button className="more" onClick={() => setN(n + 60)}>Show {Math.min(60, rows.length - n)} more</button></div>;
-  const AnalyseBtn = ({ p }: { p: Project }) => <button className="pc-analyse" type="button" aria-label={`Analyse ${p.name}`} title={`Run a deeper analysis of ${p.name}`} onClick={(e) => { e.stopPropagation(); analyse(p, gh(p.id)); }}>Analyse</button>;
   /** Card control strip: MindMap, GitHub, Showcase, then the flip control at the right end. */
   const CornerIcons = ({ p, ghUrl, back, onFlip }: { p: Project; ghUrl: string | undefined; back: boolean; onFlip: () => void }) => {
     const hasSpot = spots.has(p.id);
@@ -115,7 +108,7 @@ function RegistryPage() {
   };
   /** Card header: logo, name and one-word focus. Identical on both faces. */
   const Head = ({ p }: { p: Project }) => (
-    <div className="pc-top"><Logo p={p} /><div className="pc-id"><b><span className="pc-ghost" aria-hidden="true" />{p.name}</b>{p.focus && <button type="button" className="pc-util" aria-pressed={focusF === p.focus} title={`${p.name} focuses on ${p.focus}. Click to show only ${p.focus} projects; click again to clear.`} onClick={(e) => { e.stopPropagation(); setN(60); setFocusF(focusF === p.focus ? "" : p.focus!); }}>{p.focus}</button>}</div></div>
+    <div className="pc-top"><Logo p={p} /><div className="pc-id"><b>{p.name}</b>{p.focus && <button type="button" className="pc-util" aria-pressed={focusF === p.focus} title={`${p.name} focuses on ${p.focus}. Click to show only ${p.focus} projects; click again to clear.`} onClick={(e) => { e.stopPropagation(); setN(60); setFocusF(focusF === p.focus ? "" : p.focus!); }}>{p.focus}</button>}</div></div>
   );
 
   return (
@@ -159,7 +152,7 @@ function RegistryPage() {
                       <Head p={p} />
                       <p className="pc-desc">{p.card?.blurb || p.tagline?.text || p.descriptions[0]?.text || "No description in the source directories."}</p>
                       <div className="pc-tags">{cardTags(p).length ? cardTags(p).map((t) => <span key={t} className="pill">{t}</span>) : <span className="na">none tagged</span>}</div>
-                      <div className="pc-actions"><Link className="pc-open" to="/app/$" params={{ _splat: `project/${p.id}` }}>Open project →</Link><AnalyseBtn p={p} /></div>
+                      <div className="pc-actions"><Link className="pc-open" to="/app/$" params={{ _splat: `project/${p.id}` }}>Open project →</Link></div>
                     </div>
                     <div className="pc-face pc-back">
                       <CornerIcons p={p} ghUrl={ghUrl} back onFlip={flip} />
@@ -170,7 +163,7 @@ function RegistryPage() {
                         <div><span>Company URL</span><b>{site ? <a className="pc-url" href={site} target="_blank" rel="noopener noreferrer">{hostOf(site)}</a> : "none"}</b></div>
                         <div><span>GitHub URL</span><b>{ghUrl ? <a className="pc-url" href={ghUrl} target="_blank" rel="noopener noreferrer">{ghUrl.replace(/^https?:\/\/(www\.)?github\.com\//, "")}</a> : "none"}</b></div>
                       </div>
-                      <div className="pc-actions"><Link className="pc-open" to="/app/$" params={{ _splat: `project/${p.id}` }}>Open project →</Link><AnalyseBtn p={p} /></div>
+                      <div className="pc-actions"><Link className="pc-open" to="/app/$" params={{ _splat: `project/${p.id}` }}>Open project →</Link></div>
                     </div>
                   </div>
                 </div>

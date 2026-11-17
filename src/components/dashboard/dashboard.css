@@ -163,11 +163,8 @@ html[data-theme=light] .ci-dash{--bg:#f6f6f2;--panel:#fff;--panel2:#efefea;--lin
 .ci-main .pc-top img,.ci-main .pc-top .logo{width:40px;height:40px;flex:none;border-radius:10px}
 .ci-main .pc-id{flex:1 1 0;min-width:0}
 .ci-main .pc-id b{display:block;overflow:hidden;font-weight:600;font-size:15px;line-height:1.2;white-space:normal;word-break:normal;max-height:3.6em}
-/* Invisible spacer that keeps the company name clear of the corner icon strip on its first line. */
-.ci-main .pc-ghost{float:right;width:112px;height:18px}
-/* Narrow cards (4 across): the name drops below the icon strip so it keeps the full card width. */
+/* Narrow cards (4 across): smaller name and tighter padding so the full name still fits. */
 @container (max-width:255px){
-  .ci-main .pc-ghost{width:100%;height:19px}
   .ci-main .pc-id b{font-size:13.5px;max-height:5em}
   .ci-main .pc-face{padding:15px;gap:5px}
 }
@@ -187,7 +184,7 @@ html[data-theme=light] .ci-dash{--bg:#f6f6f2;--panel:#fff;--panel2:#efefea;--lin
 .ci-main .pc-more a.pc-url:hover{text-decoration:underline}
 .ci-main .pc-open{margin-top:auto;display:flex;justify-content:center;align-items:center;height:36px;border-radius:9px;background:var(--lime);color:#0b0b0c!important;font-weight:600;font-size:13px;text-decoration:none!important}
 /* Back face bottom row: open link takes the width, Analyse stays in the lower-right corner. */
-.ci-main .pc-actions{margin-top:auto;display:flex;align-items:center;gap:8px}
+.ci-main .pc-actions{margin-top:auto;display:flex;align-items:center;gap:8px;padding-right:124px}
 .ci-main .pc-actions .pc-open{margin-top:0;flex:1}
 /* Flip control: last item in the card's icon strip, on both faces. */
 .ci-main .pc-flip{display:grid;place-items:center;width:24.7px;height:24.7px;border-radius:999px;border:1px solid color-mix(in oklab,var(--ink3) 40%,var(--line2));background:var(--panel2);color:color-mix(in oklab,var(--lime) 82%,var(--ink3));cursor:pointer;transition:border-color .18s,color .18s,background .18s,box-shadow .18s}
@@ -195,7 +192,7 @@ html[data-theme=light] .ci-dash{--bg:#f6f6f2;--panel:#fff;--panel2:#efefea;--lin
 .ci-main .pc-flip:hover{border-color:color-mix(in oklab,var(--lime) 75%,transparent);color:var(--lime);box-shadow:0 0 6px 0 color-mix(in oklab,var(--lime) 45%,transparent),0 0 20px 0 color-mix(in oklab,var(--lime) 80%,transparent)}
 .ci-main .pc-flip:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
 /* Corner icon cluster on the card front: MindMap, GitHub, Showcase. */
-.ci-main .pc-icons{position:absolute;top:9px;right:11px;z-index:3;display:flex;gap:6px}
+.ci-main .pc-icons{position:absolute;bottom:11px;right:11px;z-index:3;display:flex;gap:6px}
 .ci-main .pc-icon{display:grid;place-items:center;width:24.7px;height:24.7px;border-radius:999px;border:1px solid color-mix(in oklab,var(--ink3) 40%,var(--line2));background:var(--panel2);color:color-mix(in oklab,var(--lime) 82%,var(--ink3));cursor:pointer;transition:border-color .18s,color .18s,background .18s,box-shadow .18s}
 .ci-main .pc-icon svg{width:12.35px;height:12.35px}
 .ci-main .pc-icon:hover{border-color:color-mix(in oklab,var(--lime) 75%,transparent);color:var(--lime);box-shadow:0 0 6px 0 color-mix(in oklab,var(--lime) 45%,transparent),0 0 20px 0 color-mix(in oklab,var(--lime) 80%,transparent)}
