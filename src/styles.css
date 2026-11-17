@@ -449,3 +449,11 @@ html[data-theme=light] .site-hero::after { background: radial-gradient(ellipse a
 .intel-attr dd.strong{font-size:17px}.intel-attr dd.name{font-size:17px;font-weight:700}
 .intel-attr .dmca{margin:18px 0 0;padding-top:16px;border-top:1px solid color-mix(in oklab,currentColor 14%,transparent);color:var(--muted-foreground);font-size:14px;line-height:1.7}
 @media (max-width:640px){.intel-meta-grid,.intel-attr dl{grid-template-columns:1fr}.intel-meta-grid>div:nth-child(1){border-right:0}}
+
+/* Chart hover highlight: never the default light grey/white block */
+.recharts-rectangle.recharts-tooltip-cursor {
+  fill: color-mix(in srgb, var(--primary) 8%, transparent);
+}
+.recharts-curve.recharts-tooltip-cursor {
+  stroke: var(--border);
+}
