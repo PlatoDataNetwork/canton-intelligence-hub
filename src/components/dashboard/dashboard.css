@@ -36,7 +36,7 @@ html[data-theme=light] .ci-dash{--bg:#f6f6f2;--panel:#fff;--panel2:#efefea;--lin
 .rs-card p{margin:0;color:var(--ink2);font-size:12.5px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .rs-kind{color:var(--ink3);font:10px var(--mono);letter-spacing:.08em;text-transform:uppercase}.rs-read{color:var(--blue2);font-size:12px}
 .rs-card .rs-links{margin-top:auto;display:flex;gap:16px}
-.pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.pgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 .pcard{position:relative;height:250px;perspective:1100px;cursor:pointer;outline:none}
 .pc-inner{position:absolute;inset:0;transition:transform .6s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d}
 .pcard.flipped .pc-inner{transform:rotateY(180deg)}
@@ -53,6 +53,7 @@ html[data-theme=light] .ci-dash{--bg:#f6f6f2;--panel:#fff;--panel2:#efefea;--lin
 .pc-more b{font-size:12.5px;font-weight:500}
 .pc-more a{color:var(--blue);word-break:break-all}
 .pc-open{margin-top:auto;display:flex;justify-content:center;align-items:center;height:36px;border-radius:9px;background:var(--lime);color:#0b0b0c!important;font-weight:600;font-size:13px;text-decoration:none}
+@media (max-width:1100px){.pgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:860px){.pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:520px){.pgrid{grid-template-columns:1fr}}
 /* Shared controls used by mounted legacy widgets (Calendar) */
@@ -152,7 +153,7 @@ html[data-theme=light] .ci-dash{--bg:#f6f6f2;--panel:#fff;--panel2:#efefea;--lin
 .ci-main .reg-list{padding:6px 8px}
 .ci-main .reg-more{padding:14px 0 12px}
 .ci-main .reg-count{font-size:12px;color:var(--ink3);margin:0 0 10px}
-.ci-main .pcard{position:relative;height:250px;perspective:1100px;cursor:pointer;outline:none;animation:pcIn .45s both;animation-delay:calc(var(--i)*18ms)}
+.ci-main .pcard{position:relative;height:250px;perspective:1100px;cursor:pointer;outline:none;container-type:inline-size;animation:pcIn .45s both;animation-delay:calc(var(--i)*18ms)}
 .ci-main .pc-inner{position:absolute;inset:0;transition:transform .6s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d}
 .ci-main .pcard.flipped .pc-inner{transform:rotateY(180deg)}
 .ci-main .pc-face{position:absolute;inset:0;display:flex;flex-direction:column;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;transition:border-color .25s,box-shadow .25s}
@@ -160,10 +161,16 @@ html[data-theme=light] .ci-dash{--bg:#f6f6f2;--panel:#fff;--panel2:#efefea;--lin
 .ci-main .pcard:hover .pc-face,.ci-main .pcard:focus-visible .pc-face{border-color:color-mix(in oklab,var(--lime) 45%,var(--line));box-shadow:0 14px 34px -18px color-mix(in oklab,var(--lime) 40%,transparent)}
 .ci-main .pc-top{display:flex;align-items:flex-start;gap:10px;min-width:0}
 .ci-main .pc-top img,.ci-main .pc-top .logo{width:40px;height:40px;flex:none;border-radius:10px}
-.ci-main .pc-id{min-width:0}
+.ci-main .pc-id{flex:1 1 0;min-width:0}
 .ci-main .pc-id b{display:block;overflow:hidden;font-weight:600;font-size:15px;line-height:1.2;white-space:normal;word-break:normal;max-height:3.6em}
 /* Invisible spacer that keeps the company name clear of the corner icon strip on its first line. */
 .ci-main .pc-ghost{float:right;width:112px;height:18px}
+/* Narrow cards (4 across): the name drops below the icon strip so it keeps the full card width. */
+@container (max-width:255px){
+  .ci-main .pc-ghost{width:100%;height:19px}
+  .ci-main .pc-id b{font-size:13.5px;max-height:5em}
+  .ci-main .pc-face{padding:15px;gap:5px}
+}
 .ci-main .pc-id span{font-size:12px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
 /* Utility line under the project name: same value as the "All utilities" filter, click to apply it. */
 .ci-main .pc-util{display:block;max-width:100%;margin:1px 0 0;padding:0;border:0;background:none;color:var(--blue2);font:500 12px Inter,system-ui,sans-serif;letter-spacing:.01em;text-align:left;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}

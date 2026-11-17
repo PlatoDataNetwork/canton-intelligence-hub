@@ -7,7 +7,7 @@ type CIHT = { host: boolean; hash: string; replace: (v: string) => void; quiet: 
 declare global { interface Window { CIH?: CIHT } }
 
 const SCRIPTS = ["research.config.js?v=2", "research.js?v=5", "embeddable.js?v=1", "company.js?v=108", "feed.js?v=28", "math/katex.min.js", "whitepaper.js?v=11", "deck.js?v=3", "universe.js?v=orb2", "explorer.js?v=6", "cip-chart.js?v=2", "cip-nav.js?v=2", "canton-index.js?v=12", "calendar.js?v=4", "app.js?v=59"];
-const STYLES = ["host.css?v=6", "math/katex.min.css", "cip-chart.css?v=4", "calendar.css?v=3"];
+const STYLES = ["host.css?v=8", "math/katex.min.css", "cip-chart.css?v=4", "calendar.css?v=3"];
 
 let current = "";
 let listeners: Array<() => void> = [];

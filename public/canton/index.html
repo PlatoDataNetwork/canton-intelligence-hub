@@ -205,7 +205,7 @@ body{top:0!important}.skiptranslate iframe,#goog-gt-tt,.goog-te-banner-frame{dis
 .reg-list{padding:6px 8px}
 .reg-more{padding:14px 0 12px}
 .reg-count{font-size:12px;color:var(--ink3);margin:0 0 10px}
-.pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.pgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 .pcard{position:relative;height:250px;perspective:1100px;cursor:pointer;outline:none;animation:pcIn .45s both;animation-delay:calc(var(--i)*18ms)}
 .pc-inner{position:absolute;inset:0;transition:transform .6s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d}
 .pcard.flipped .pc-inner{transform:rotateY(180deg)}
@@ -255,8 +255,13 @@ html[data-theme=light] .pc-analyse:hover{background:#e6ff6a;box-shadow:0 3px 18p
 #regTable.vs-out{opacity:0;transform:translateY(8px) scale(.99)}
 #regTable.vs-in{animation:vsIn .4s both}
 @keyframes vsIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (max-width:1100px){.pgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:860px){.pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:520px){.pgrid{grid-template-columns:1fr}}
+/* White paper library keeps three cards per row. */
+#rsSpots.pgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:860px){#rsSpots.pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){#rsSpots.pgrid{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.pcard,#regTable,.pc-analyse,.pa-orb{animation:none!important;transition:none!important}}
 /* ---------- analyst research workspace ---------- */
 .an-run,.an-lib{display:flex;flex-direction:column;gap:16px}
