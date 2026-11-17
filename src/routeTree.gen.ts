@@ -38,6 +38,7 @@ import { Route as AppCipStackRouteImport } from './routes/app.cip-stack'
 import { Route as AppRegistryRouteImport } from './routes/app.registry'
 import { Route as AppSearchRouteImport } from './routes/app.search'
 import { Route as FeedSlugRouteImport } from './routes/feed_.$slug'
+import { Route as IntelligenceSlugRouteImport } from './routes/intelligence_.$slug'
 import { Route as ApiPublicAgentProxyRouteImport } from './routes/api/public/agent-proxy'
 import { Route as ApiPublicAnalystChatRouteImport } from './routes/api/public/analyst-chat'
 import { Route as ApiPublicCalendarEventsRouteImport } from './routes/api/public/calendar-events'
@@ -213,6 +214,11 @@ const FeedSlugRoute = FeedSlugRouteImport.update({
   path: '/feed/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const IntelligenceSlugRoute = IntelligenceSlugRouteImport.update({
+  id: '/intelligence_/$slug',
+  path: '/intelligence/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicAgentProxyRoute = ApiPublicAgentProxyRouteImport.update({
   id: '/api/public/agent-proxy',
   path: '/api/public/agent-proxy',
@@ -385,6 +391,7 @@ export interface FileRoutesByFullPath {
   '/app/registry': typeof AppRegistryRoute
   '/app/search': typeof AppSearchRoute
   '/feed/$slug': typeof FeedSlugRoute
+  '/intelligence/$slug': typeof IntelligenceSlugRoute
   '/app/': typeof AppIndexRoute
   '/api/public/agent-proxy': typeof ApiPublicAgentProxyRoute
   '/api/public/analyst-chat': typeof ApiPublicAnalystChatRoute
@@ -443,6 +450,7 @@ export interface FileRoutesByTo {
   '/app/registry': typeof AppRegistryRoute
   '/app/search': typeof AppSearchRoute
   '/feed/$slug': typeof FeedSlugRoute
+  '/intelligence/$slug': typeof IntelligenceSlugRoute
   '/app': typeof AppIndexRoute
   '/api/public/agent-proxy': typeof ApiPublicAgentProxyRoute
   '/api/public/analyst-chat': typeof ApiPublicAnalystChatRoute
@@ -503,6 +511,7 @@ export interface FileRoutesById {
   '/app/registry': typeof AppRegistryRoute
   '/app/search': typeof AppSearchRoute
   '/feed_/$slug': typeof FeedSlugRoute
+  '/intelligence_/$slug': typeof IntelligenceSlugRoute
   '/app/': typeof AppIndexRoute
   '/api/public/agent-proxy': typeof ApiPublicAgentProxyRoute
   '/api/public/analyst-chat': typeof ApiPublicAnalystChatRoute
@@ -564,6 +573,7 @@ export interface FileRouteTypes {
     | '/app/registry'
     | '/app/search'
     | '/feed/$slug'
+    | '/intelligence/$slug'
     | '/app/'
     | '/api/public/agent-proxy'
     | '/api/public/analyst-chat'
@@ -622,6 +632,7 @@ export interface FileRouteTypes {
     | '/app/registry'
     | '/app/search'
     | '/feed/$slug'
+    | '/intelligence/$slug'
     | '/app'
     | '/api/public/agent-proxy'
     | '/api/public/analyst-chat'
@@ -681,6 +692,7 @@ export interface FileRouteTypes {
     | '/app/registry'
     | '/app/search'
     | '/feed_/$slug'
+    | '/intelligence_/$slug'
     | '/app/'
     | '/api/public/agent-proxy'
     | '/api/public/analyst-chat'
@@ -731,6 +743,7 @@ export interface RootRouteChildren {
   Char91DotwellKnownChar93OauthProtectedResourceRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   ApiAgentRoute: typeof ApiAgentRoute
   FeedSlugRoute: typeof FeedSlugRoute
+  IntelligenceSlugRoute: typeof IntelligenceSlugRoute
   ApiPublicAgentProxyRoute: typeof ApiPublicAgentProxyRoute
   ApiPublicAnalystChatRoute: typeof ApiPublicAnalystChatRoute
   ApiPublicCalendarEventsRoute: typeof ApiPublicCalendarEventsRoute
@@ -956,6 +969,13 @@ declare module '@tanstack/react-router' {
       path: '/feed/$slug'
       fullPath: '/feed/$slug'
       preLoaderRoute: typeof FeedSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/intelligence_/$slug': {
+      id: '/intelligence_/$slug'
+      path: '/intelligence/$slug'
+      fullPath: '/intelligence/$slug'
+      preLoaderRoute: typeof IntelligenceSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/public/agent-proxy': {
@@ -1223,6 +1243,7 @@ const rootRouteChildren: RootRouteChildren = {
     Char91DotwellKnownChar93OauthProtectedResourceRoute,
   ApiAgentRoute: ApiAgentRoute,
   FeedSlugRoute: FeedSlugRoute,
+  IntelligenceSlugRoute: IntelligenceSlugRoute,
   ApiPublicAgentProxyRoute: ApiPublicAgentProxyRoute,
   ApiPublicAnalystChatRoute: ApiPublicAnalystChatRoute,
   ApiPublicCalendarEventsRoute: ApiPublicCalendarEventsRoute,

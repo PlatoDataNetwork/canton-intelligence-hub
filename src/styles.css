@@ -408,3 +408,9 @@ html[data-theme=light] .site-hero::after { background: radial-gradient(ellipse a
 .fd-pages button { height: 36px; min-width: 36px; border: 1px solid var(--s-line); border-radius: 8px; }
 .fd-pages button:disabled { opacity: .4; cursor: default; }
 @media (max-width: 820px) { .fd-sel { flex: 1 1 45%; max-width: none; } .fd-toggle { flex: 1 1 100%; } .fd-toggle button { flex: 1; } }
+
+/* Intelligence story body: readable spacing between briefing items. */
+.intel-body .site-p { line-height: 1.75; margin: 0 0 18px; }
+.intel-body .intel-list { padding-left: 22px; }
+.intel-body .intel-list li { margin-bottom: 16px; line-height: 1.75; }
+.intel-body .intel-list li::marker { color: var(--primary); }

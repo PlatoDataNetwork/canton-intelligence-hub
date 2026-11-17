@@ -138,7 +138,7 @@ function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const { pathname } = useLocation();
   const clean = pathname.replace(/\/$/, "") || "/";
-  const isSite = SITE_PATHS.has(clean) || clean.startsWith("/feed/");
+  const isSite = SITE_PATHS.has(clean) || clean.startsWith("/feed/") || clean.startsWith("/intelligence/");
 
   return (
     <QueryClientProvider client={queryClient}>
