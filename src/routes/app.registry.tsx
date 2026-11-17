@@ -90,8 +90,8 @@ function RegistryPage() {
   const tags = (p: Project) => [...p.roles.filter((r) => !r.startsWith("Apps (")), ...p.utilities].slice(0, 3);
   const more = rows.length > n && <div className="reg-more"><button className="more" onClick={() => setN(n + 60)}>Show {Math.min(60, rows.length - n)} more</button></div>;
   const AnalyseBtn = ({ p }: { p: Project }) => <button className="pc-analyse" type="button" aria-label={`Analyse ${p.name}`} title={`Run a deeper analysis of ${p.name}`} onClick={(e) => { e.stopPropagation(); analyse(p, gh(p.id)); }}>Analyse</button>;
-  /** Card control strip: MindMap, GitHub, Showcase. Flipping happens by clicking the card itself. */
-  const CornerIcons = ({ p, ghUrl }: { p: Project; ghUrl: string | undefined }) => {
+  /** Card control strip: MindMap, GitHub, Showcase, then the flip control at the right end. */
+  const CornerIcons = ({ p, ghUrl, onFlip }: { p: Project; ghUrl: string | undefined; onFlip: () => void }) => {
     const hasSpot = spots.has(p.id);
     const stop = (e: React.SyntheticEvent) => e.stopPropagation();
     return (
@@ -109,6 +109,9 @@ function RegistryPage() {
           : <span className="pc-icon off" aria-label={`No Showcase for ${p.name} yet`} title={`${p.name} has no Showcase article yet`}>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 2l2.9 6.26 6.6 1.04-4.75 4.4 1.2 6.55L12 17l-5.95 3.25 1.2-6.55L2.5 9.3l6.6-1.04z" /></svg>
             </span>}
+        <button type="button" className="pc-flip" aria-label={`Flip the ${p.name} card`} title={flipped === p.id ? "Show the summary" : "Show the details"} onClick={(e) => { stop(e); onFlip(); }}>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M17 2l4 4-4 4" /><path d="M3 11V9a4 4 0 0 1 4-4h14" /><path d="M7 22l-4-4 4-4" /><path d="M21 13v2a4 4 0 0 1-4 4H3" /></svg>
+        </button>
       </div>
     );
   };
@@ -154,14 +157,14 @@ function RegistryPage() {
                   onKeyDown={(e) => { if ((e.key === "Enter" || e.key === " ") && e.target === e.currentTarget) { e.preventDefault(); flip(); } }}>
                   <div className="pc-inner">
                     <div className="pc-face pc-front">
-                      <CornerIcons p={p} ghUrl={ghUrl} />
+                      <CornerIcons p={p} ghUrl={ghUrl} onFlip={flip} />
                       <Head p={p} />
                       <p className="pc-desc">{p.card?.blurb || p.tagline?.text || p.descriptions[0]?.text || "No description in the source directories."}</p>
                       <div className="pc-tags">{cardTags(p).length ? cardTags(p).map((t) => <span key={t} className="pill">{t}</span>) : <span className="na">none tagged</span>}</div>
                       <div className="pc-actions"><Link className="pc-open" to="/app/$" params={{ _splat: `project/${p.id}` }}>Open project →</Link><AnalyseBtn p={p} /></div>
                     </div>
                     <div className="pc-face pc-back">
-                      <CornerIcons p={p} ghUrl={ghUrl} />
+                      <CornerIcons p={p} ghUrl={ghUrl} onFlip={flip} />
                       <Head p={p} />
                       <div className="pc-more">
                         <div><span>Adoption</span><b>{STAGE_LABEL[p.adoption.stage]}{p.adoption.news_mentions ? ` · ${p.adoption.news_mentions} news` : ""}</b></div>
