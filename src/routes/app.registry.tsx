@@ -54,18 +54,11 @@ function RegistryPage() {
   const gh = (id: string) => data.gh[id] ?? zero;
 
   const utils = useMemo(() => [...new Set(data.projects.flatMap((p) => p.utilities))].sort(), [data]);
-  // One utility per project for the card header: its most specific one (the least common across the registry).
-  const utilOf = useMemo(() => {
-    const count = new Map<string, number>();
-    for (const p of data.projects) for (const u of p.utilities) count.set(u, (count.get(u) ?? 0) + 1);
-    const m = new Map<string, string>();
-    for (const p of data.projects) m.set(p.id, [...p.utilities].sort((a, b) => (count.get(a) ?? 0) - (count.get(b) ?? 0) || a.localeCompare(b))[0] ?? "");
-    return m;
-  }, [data]);
+  const [focusF, setFocusF] = useState("");
   const roles = useMemo(() => [...new Set(data.projects.flatMap((p) => p.roles))].sort(), [data]);
   const rows = useMemo(() => {
     const ql = (s.q || "").toLowerCase();
-    const r = data.projects.filter((p) => (!s.src || p.verification === s.src) && (!s.role || p.roles.includes(s.role)) && (!s.util || p.utilities.includes(s.util)) && (!s.stage || p.adoption.stage === s.stage) &&
+    const r = data.projects.filter((p) => (!s.src || p.verification === s.src) && (!s.role || p.roles.includes(s.role)) && (!s.util || p.utilities.includes(s.util)) && (!focusF || p.focus === focusF) && (!s.stage || p.adoption.stage === s.stage) &&
       (!ql || `${p.name} ${p.tagline?.text || ""} ${p.descriptions.map((d) => d.text).join(" ")} ${p.facts["Legal Name"]?.value || ""} ${(p.aliases || []).map((a) => a.name).join(" ")}`.toLowerCase().includes(ql)));
     const sorts: Record<string, (a: Project, b: Project) => number> = {
       name: (a, b) => a.name.localeCompare(b.name), complete: (a, b) => b.completeness - a.completeness,
@@ -74,7 +67,7 @@ function RegistryPage() {
     };
     return r.sort(sorts[sort] ?? sorts["name"]!);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [data, s.q, s.src, s.role, s.util, s.stage, sort]);
+  }, [data, s.q, s.src, s.role, s.util, s.stage, sort, focusF]);
 
   const switchView = (v: "grid" | "list") => { setView(v); localStorage.setItem("ci-regview", v); };
   const tags = (p: Project) => [...p.roles.filter((r) => !r.startsWith("Apps (")), ...p.utilities].slice(0, 3);
@@ -108,7 +101,6 @@ function RegistryPage() {
           <div className="pgrid">
             {rows.slice(0, n).map((p, i) => {
               const g = gh(p.id), v = VERIF[p.verification] ?? ["", ""];
-              const util = utilOf.get(p.id) ?? "";
               const site = p.website || p.links.find((l) => l.type === "website")?.url;
               const ghUrl = p.links.find((l) => l.type === "github")?.url;
               const flip = () => setFlipped(flipped === p.id ? null : p.id);
@@ -118,7 +110,7 @@ function RegistryPage() {
                   onKeyDown={(e) => { if ((e.key === "Enter" || e.key === " ") && e.target === e.currentTarget) { e.preventDefault(); flip(); } }}>
                   <div className="pc-inner">
                     <div className="pc-face pc-front">
-                      <div className="pc-top"><Logo p={p} /><div className="pc-id"><b>{p.name}</b>{util && <button type="button" className="pc-util" title={`${util} — one of ${p.utilities.length} utilities listed for ${p.name}. Click to filter the registry by this utility.`} onClick={(e) => { e.stopPropagation(); setN(60); set("util", s.util === util ? "" : util); }}>{util}</button>}<span><i className={`dot ${v[1]}`} /> {v[0]}</span></div><AnalyseBtn p={p} /></div>
+                      <div className="pc-top"><Logo p={p} /><div className="pc-id"><b>{p.name}</b>{p.focus && <button type="button" className="pc-util" aria-pressed={focusF === p.focus} title={`${p.name} focuses on ${p.focus}. Click to show only ${p.focus} projects; click again to clear.`} onClick={(e) => { e.stopPropagation(); setN(60); setFocusF(focusF === p.focus ? "" : p.focus!); }}>{p.focus}</button>}<span><i className={`dot ${v[1]}`} /> {v[0]}</span></div><AnalyseBtn p={p} /></div>
                       <p className="pc-desc">{p.tagline?.text || p.descriptions[0]?.text || "No description in the source directories."}</p>
                       <div className="pc-tags">{tags(p).length ? tags(p).map((t) => <span key={t} className="pill">{t}</span>) : p.categories[0] ? <span className="pill">{p.categories[0]}</span> : <span className="na">none tagged</span>}</div>
                       <div className="pc-foot"><GitTag g={g} /><span className="pc-hint">Tap for details ↻</span></div>
