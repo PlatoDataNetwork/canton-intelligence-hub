@@ -10,7 +10,6 @@ import "@/agent/agent.css";
 
 const HEADER_LINKS = [
   { to: "/about", label: "About" },
-  { to: "/ecosystem", label: "Ecosystem" },
   { to: "/app/index", label: "Canton Index", app: true },
   { to: "/research", label: "Research" },
   { to: "/intelligence", label: "Intelligence" },
@@ -19,11 +18,11 @@ const HEADER_LINKS = [
 ] as const;
 
 const LINKS = [
-  ...HEADER_LINKS.slice(0, 6),
+  ...HEADER_LINKS.slice(0, 5),
   { to: "/app/calendar", label: "Calendar", app: true },
   { to: "/app/community", label: "Community", app: true },
   { to: "/disclaimer", label: "Disclaimer" },
-  ...HEADER_LINKS.slice(6),
+  ...HEADER_LINKS.slice(5),
 ] as const;
 
 export function SiteLayout({ children }: { children: ReactNode }) {

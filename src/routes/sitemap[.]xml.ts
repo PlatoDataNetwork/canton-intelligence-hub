@@ -7,7 +7,7 @@ const BASE_URL = "https://canton.w3ai.io";
 
 // Public, indexable pages. Add new public pages here.
 const PATHS = [
-  "/", "/about", "/ecosystem", "/cip-index", "/research", "/community", "/disclaimer", "/api-docs", "/intelligence",
+  "/", "/about", "/cip-index", "/research", "/community", "/disclaimer", "/api-docs", "/intelligence",
   "/app", "/app/registry", "/app/research", "/app/showcase", "/app/whitepapers",
   "/app/calendar", "/app/backtest", "/app/search",
 ];
