@@ -323,6 +323,8 @@
     } catch (error) {
       if (error?.name !== 'AbortError') { state.error = error.message || 'Live refresh failed. Official registry stories remain available.'; paintChrome(); }
     } finally { state.loading = false; controller = null; paintChrome(); }
+    // A story link that no longer matches any story falls back to the feed list.
+    setTimeout(() => { if (wantSlug && root && root.isConnected) { wantSlug = ''; if (C && C.go) C.go('#/feed'); else paint(); } }, 3000);
   }
   function bind() {
     $('#feedSearch').addEventListener('input', e => { state.q = e.target.value; state.limit = 60; paint(); });

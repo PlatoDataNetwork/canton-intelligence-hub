@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { Fragment, useEffect, useState, type ReactNode } from "react";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { feedSlug } from "@/lib/feed-slug";
@@ -54,6 +54,9 @@ function Story() {
   const [item, setItem] = useState<Item | null | undefined>(undefined);
   const [article, setArticle] = useState<Article | null>(null);
   const [artErr, setArtErr] = useState("");
+  const navigate = useNavigate();
+  // Missing story or missing article text: send readers back to the Intelligence page.
+  useEffect(() => { if (item === null || artErr) navigate({ to: "/intelligence", replace: true }); }, [item, artErr, navigate]);
   useEffect(() => {
     let live = true;
     const synced = fetch("/api/public/feed-items").then((r) => (r.ok ? r.json() : Promise.reject())).then((d) => (d.items as Item[]) || []).catch(() => [] as Item[]);
