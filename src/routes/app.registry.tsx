@@ -93,8 +93,8 @@ function RegistryPage() {
   const tags = (p: Project) => [...p.roles.filter((r) => !r.startsWith("Apps (")), ...p.utilities].slice(0, 3);
   const more = rows.length > n && <div className="reg-more"><button className="more" onClick={() => setN(n + 60)}>Show {Math.min(60, rows.length - n)} more</button></div>;
   const AnalyseBtn = ({ p }: { p: Project }) => <button className="pc-analyse" type="button" aria-label={`Analyse ${p.name}`} title={`Run a deeper analysis of ${p.name}`} onClick={(e) => { e.stopPropagation(); analyse(p, gh(p.id)); }}>Analyse</button>;
-  /** Upper-right corner icons: MindMap (internal), GitHub (external), Showcase (internal article). */
-  const CornerIcons = ({ p, ghUrl }: { p: Project; ghUrl: string | undefined }) => {
+  /** Card control strip: MindMap, GitHub, Showcase, then the flip control at the right end. */
+  const CornerIcons = ({ p, ghUrl, back, onFlip }: { p: Project; ghUrl: string | undefined; back: boolean; onFlip: () => void }) => {
     const hasSpot = spots.has(p.id);
     const stop = (e: React.SyntheticEvent) => e.stopPropagation();
     return (
@@ -112,11 +112,14 @@ function RegistryPage() {
           : <span className="pc-icon off" aria-label={`No Showcase for ${p.name} yet`} title={`${p.name} has no Showcase article yet`}>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 2l2.9 6.26 6.6 1.04-4.75 4.4 1.2 6.55L12 17l-5.95 3.25 1.2-6.55L2.5 9.3l6.6-1.04z" /></svg>
             </span>}
+        <button type="button" className="pc-flip" aria-label={`Flip ${p.name} ${back ? "back to summary" : "to details"}`} title={back ? "Show summary" : "Show details"} onClick={(e) => { e.stopPropagation(); onFlip(); }}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8" /><path d="M21 3v5h-5" /></svg></button>
       </div>
     );
   };
-  /** Explicit flip control, pinned to the upper-right corner of whichever face is showing. */
-  const FlipBtn = ({ p, back, onFlip }: { p: Project; back: boolean; onFlip: () => void }) => <button type="button" className="pc-flip" aria-label={`Flip ${p.name} ${back ? "back to summary" : "to details"}`} title={back ? "Show summary" : "Show details"} onClick={(e) => { e.stopPropagation(); onFlip(); }}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8" /><path d="M21 3v5h-5" /></svg></button>;
+  /** Card header: logo, name and one-word focus. Identical on both faces. */
+  const Head = ({ p }: { p: Project }) => (
+    <div className="pc-top"><Logo p={p} /><div className="pc-id"><b>{p.name}</b>{p.focus && <button type="button" className="pc-util" aria-pressed={focusF === p.focus} title={`${p.name} focuses on ${p.focus}. Click to show only ${p.focus} projects; click again to clear.`} onClick={(e) => { e.stopPropagation(); setN(60); setFocusF(focusF === p.focus ? "" : p.focus!); }}>{p.focus}</button>}</div></div>
+  );
 
   /** One collapsible filter group: title, the active choice on the right, chevron. */
   const Acc = ({ k, title, hint, children }: { k: string; title: string; hint: string; children: React.ReactNode }) => (
@@ -179,15 +182,15 @@ function RegistryPage() {
                   onKeyDown={(e) => { if ((e.key === "Enter" || e.key === " ") && e.target === e.currentTarget) { e.preventDefault(); flip(); } }}>
                   <div className="pc-inner">
                     <div className="pc-face pc-front">
-                      <CornerIcons p={p} ghUrl={ghUrl} />
-                      <div className="pc-top"><Logo p={p} /><div className="pc-id"><b>{p.name}</b>{p.focus && <button type="button" className="pc-util" aria-pressed={focusF === p.focus} title={`${p.name} focuses on ${p.focus}. Click to show only ${p.focus} projects; click again to clear.`} onClick={(e) => { e.stopPropagation(); setN(60); setFocusF(focusF === p.focus ? "" : p.focus!); }}>{p.focus}</button>}</div></div>
+                      <CornerIcons p={p} ghUrl={ghUrl} back={false} onFlip={flip} />
+                      <Head p={p} />
                       <p className="pc-desc">{p.card?.blurb || p.tagline?.text || p.descriptions[0]?.text || "No description in the source directories."}</p>
                       <div className="pc-tags">{cardTags(p).length ? cardTags(p).map((t) => <span key={t} className="pill">{t}</span>) : <span className="na">none tagged</span>}</div>
                       <div className="pc-actions"><Link className="pc-open" to="/app/$" params={{ _splat: `project/${p.id}` }}>Open project →</Link><AnalyseBtn p={p} /></div>
                     </div>
                     <div className="pc-face pc-back">
-                      <FlipBtn p={p} back onFlip={flip} />
-                      <div className="pc-top"><Logo p={p} /><div className="pc-id"><b>{p.name}</b><span>{STAGE_LABEL[p.adoption.stage]}</span></div></div>
+                      <CornerIcons p={p} ghUrl={ghUrl} back onFlip={flip} />
+                      <Head p={p} />
                       <div className="pc-more">
                         <div><span>Adoption</span><b>{STAGE_LABEL[p.adoption.stage]}{p.adoption.news_mentions ? ` · ${p.adoption.news_mentions} news` : ""}</b></div>
                         <div><span>Public code</span><b>{g.repos ? `${g.score != null ? g.score.toFixed(1) : "—"} · ${g.repos} repos` : "none linked"}</b></div>
