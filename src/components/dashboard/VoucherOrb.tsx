@@ -6,18 +6,20 @@ type Voucher = { code: string; projectId: string; amount: number; exp: number; s
 const KEY = "cipx-voucher";
 type Step = "opening" | "reveal" | "auth" | "onboard" | "done";
 
-/** Easter egg on the back of each Registry card: a pulsing orb that opens a CIPX token voucher. */
-export function VoucherOrb({ projectId, projectName }: { projectId: string; projectName: string }) {
+/** Pulsing orb in the dashboard header (after the theme switch) that opens a CIPX token voucher. */
+export function HeaderVoucher() {
   const [open, setOpen] = useState(false);
   return (
     <>
-      <button type="button" className="vo-orb" aria-label={`Open a hidden reward on ${projectName}`} title="Something's hidden here…" onClick={(e) => { e.stopPropagation(); setOpen(true); }}><span /></button>
-      {open && createPortal(<VoucherModal projectId={projectId} onClose={() => setOpen(false)} />, document.body)}
+      <button type="button" className="pb-btn pb-orb-btn" aria-label="Open a hidden reward" title="Something's hidden here…" onClick={() => setOpen(true)}>
+        <span className="pb-orb" aria-hidden="true" />
+      </button>
+      {open && createPortal(<VoucherModal projectId="canton-signals" onClose={() => setOpen(false)} />, document.body)}
     </>
   );
 }
 
-function VoucherModal({ projectId, onClose }: { projectId: string; onClose: () => void }) {
+export function VoucherModal({ projectId, onClose }: { projectId: string; onClose: () => void }) {
   const [step, setStep] = useState<Step>("opening");
   const [v, setV] = useState<Voucher | null>(null);
   const [err, setErr] = useState("");
@@ -77,7 +79,7 @@ function VoucherModal({ projectId, onClose }: { projectId: string; onClose: () =
           <p className="vo-fine">Voucher valid for 7 days. Tokens are sent manually after review; this is a promotional reward, not an investment.</p>
         </>}
         {step === "auth" && (sent
-          ? <p className="vo-p">Check your inbox to confirm <b>{email}</b>, then come back and open any orb — your voucher is saved on this device.</p>
+          ? <p className="vo-p">Check your inbox to confirm <b>{email}</b>, then come back and open the orb — your voucher is saved on this device.</p>
           : <form className="vo-form" onSubmit={auth}>
               <p className="vo-p">{mode === "up" ? "Create your account" : "Sign in"} — we only use your email to contact you about this reward.</p>
               <input type="email" required maxLength={255} placeholder="Email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} />

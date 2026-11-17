@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from "react";
 import { sendCiCommand } from "@/lib/ci-frame";
 import { Button } from "@/components/ui/button";
 import { BrandMark } from "@/components/BrandMark";
+import { HeaderVoucher } from "@/components/dashboard/VoucherOrb";
+import { supabase } from "@/integrations/supabase/client";
 
 const LANGUAGES: Array<[string, string]> = [
   ["en", "English"],
@@ -62,6 +64,16 @@ const CSS = `
 .pb-btn:hover{border-color:#e6ff6a;color:#f2f2f3}
 .pb-btn:focus-visible{outline:2px solid #e6ff6a;outline-offset:2px}
 .pb-btn svg{width:15px;height:15px}
+.pb-orb-btn{padding:0}
+.pb-orb{display:block;width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f7ffc2,#e6ff6a 45%,#6f8a00 100%);animation:pb-orb-pulse 3s ease-in-out infinite}
+.pb-orb-btn:hover .pb-orb{transform:scale(1.15)}
+@keyframes pb-orb-pulse{0%,100%{box-shadow:0 0 4px 1px rgba(230,255,106,.4)}50%{box-shadow:0 0 14px 4px rgba(230,255,106,.75)}}
+.pb-profile{position:relative}
+.pb-profile-btn{font:700 13px Inter,sans-serif;color:#0b0b0c;background:#e6ff6a;border-color:#e6ff6a;border-radius:50%}
+.pb-profile-menu{position:absolute;right:0;top:42px;z-index:30;display:grid;min-width:210px;padding:6px;background:#111113;border:1px solid #2e2e34;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.pb-profile-menu .pb-profile-email{padding:7px 10px;color:#7d7d86;font-size:12px;word-break:break-all;border-bottom:1px solid #232327;margin-bottom:4px}
+.pb-profile-menu button{background:none;border:0;text-align:left;padding:7px 10px;border-radius:6px;color:#b4b4ba;cursor:pointer;font-size:12.5px;white-space:nowrap}
+.pb-profile-menu button:hover{background:#17171a;color:#f2f2f3}
 .pb-group{display:flex;align-items:center;gap:10px}
 .pb-lang{position:relative}
 .pb-lang-menu{position:absolute;right:0;top:42px;z-index:30;display:grid;min-width:170px;max-height:360px;overflow:auto;padding:6px;background:#111113;border:1px solid #2e2e34;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
@@ -108,6 +120,43 @@ const MoonIcon = (
     <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
   </svg>
 );
+
+/** Profile icon shown after the voucher orb once the visitor has an account; opens a small account menu. */
+function ProfileMenu() {
+  const [email, setEmail] = useState<string | null>(null);
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    let live = true;
+    supabase.auth.getUser().then(({ data }) => { if (live) setEmail(data.user?.email ?? null); });
+    const { data: sub } = supabase.auth.onAuthStateChange((_e, session) => setEmail(session?.user?.email ?? null));
+    return () => { live = false; sub.subscription.unsubscribe(); };
+  }, []);
+
+  useEffect(() => {
+    const onPointerDown = (e: PointerEvent) => { if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false); };
+    const onKeyDown = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(false); };
+    document.addEventListener("pointerdown", onPointerDown);
+    document.addEventListener("keydown", onKeyDown);
+    return () => { document.removeEventListener("pointerdown", onPointerDown); document.removeEventListener("keydown", onKeyDown); };
+  }, []);
+
+  if (!email) return null;
+  return (
+    <div className="pb-profile" ref={ref}>
+      <button type="button" className="pb-btn pb-profile-btn" aria-label="Your account" aria-expanded={open} title={email} onClick={() => setOpen((o) => !o)}>
+        {email[0]!.toUpperCase()}
+      </button>
+      {open && (
+        <div className="pb-profile-menu">
+          <span className="pb-profile-email">{email}</span>
+          <button type="button" onClick={() => { setOpen(false); void supabase.auth.signOut(); }}>Sign out</button>
+        </div>
+      )}
+    </div>
+  );
+}
 
 /** Global header: brand on the left, menu / language / theme controls on the right. */
 export function PartnerBar() {
@@ -238,6 +287,8 @@ export function PartnerBar() {
           >
             {theme === "dark" ? SunIcon : MoonIcon}
           </button>
+          <HeaderVoucher />
+          <ProfileMenu />
         </div>
       </div>
     </div>
