@@ -333,6 +333,7 @@ export type Database = {
     Functions: {
       feed_rewritten_urls: { Args: { _urls: string[] }; Returns: string[] }
       genesis_passes_sold: { Args: { check_env?: string }; Returns: number }
+      get_feed_article: { Args: { _url: string }; Returns: Json }
       log_agent_exchange: {
         Args: {
           p_answer: string

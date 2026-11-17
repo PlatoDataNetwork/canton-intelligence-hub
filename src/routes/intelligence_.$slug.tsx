@@ -142,7 +142,7 @@ function Story() {
             <p className="site-p">{item.host ? `${item.host} · ` : ""}<a href={item.url} target="_blank" rel="noopener noreferrer">Read at source ↗</a></p>
             {item.description && <p className="site-p" style={{ fontSize: 17 }}>{item.description}</p>}
             <div style={{ marginTop: 24 }}>
-              {!article && !artErr && <p className="site-p">Preparing the full article…</p>}
+              {!article && !artErr && <div className="feed-article-skeleton" aria-busy="true" aria-label="Loading article" style={{ display: "grid", gap: 12 }}>{[100, 94, 97, 60].map((w) => <i key={w} style={{ display: "block", height: 12, width: `${w}%`, borderRadius: 6, background: "var(--border)", opacity: 0.5 }} />)}</div>}
               {artErr && <p className="site-p">Full article unavailable: {artErr}</p>}
               {article && <Markdown text={article.markdown} skip={item.title} />}
               {article?.truncated && <p className="site-p">This source was too long to show in full. Open the original for the complete page.</p>}
