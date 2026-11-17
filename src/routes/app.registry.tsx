@@ -115,7 +115,7 @@ function RegistryPage() {
   };
   /** Card header: logo, name and one-word focus. Identical on both faces. */
   const Head = ({ p }: { p: Project }) => (
-    <div className="pc-top"><Logo p={p} /><div className="pc-id"><b>{p.name}</b>{p.focus && <button type="button" className="pc-util" aria-pressed={focusF === p.focus} title={`${p.name} focuses on ${p.focus}. Click to show only ${p.focus} projects; click again to clear.`} onClick={(e) => { e.stopPropagation(); setN(60); setFocusF(focusF === p.focus ? "" : p.focus!); }}>{p.focus}</button>}</div></div>
+    <div className="pc-top"><Logo p={p} /><div className="pc-id"><b><span className="pc-ghost" aria-hidden="true" />{p.name}</b>{p.focus && <button type="button" className="pc-util" aria-pressed={focusF === p.focus} title={`${p.name} focuses on ${p.focus}. Click to show only ${p.focus} projects; click again to clear.`} onClick={(e) => { e.stopPropagation(); setN(60); setFocusF(focusF === p.focus ? "" : p.focus!); }}>{p.focus}</button>}</div></div>
   );
 
   return (
