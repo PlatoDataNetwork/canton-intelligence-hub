@@ -1,0 +1,22 @@
+<p class="rs-byline"><em>By Infiniti Research · Published November 17, 2026</em></p>
+<h2>Cost categories</h2>
+<p>Running a node has four main cost lines: infrastructure, network traffic, people and governance or compliance overhead. Their size depends heavily on whether you run an ordinary validator or a Super Validator <a href="https://docs.sync.global/validator_operator/index.html">[1]</a><a href="https://docs.sync.global/sv_operator/index.html">[2]</a>.</p>
+<h2>Infrastructure</h2>
+<p>An ordinary validator is typically deployed with Docker Compose for small setups or Kubernetes with Helm charts for production, plus a PostgreSQL database. Documented sizing is modest compared with high-throughput blockchains: a few virtual CPUs, several gigabytes of memory and storage that grows with the contracts you host. Super Validators run several more services with high availability, so their footprint and cloud bill are materially larger <a href="https://docs.sync.global/validator_operator/index.html">[1]</a><a href="https://docs.sync.global/sv_operator/index.html">[2]</a>.</p>
+<h2>Traffic</h2>
+<p>Each transaction consumes synchronizer traffic paid for by burning Canton Coin. Light users can live inside the free allowance; busy validators budget for traffic as a variable cost that rises with activity and with coin price <a href="https://docs.sync.global/">[3]</a>.</p>
+<h2>People</h2>
+<p>The largest cost for most institutions is staff: engineers who can operate Kubernetes, databases and key management, plus on-call coverage, upgrade testing and security review. Node-as-a-service providers exist largely to share these fixed costs across clients <a href="https://docs.sync.global/validator_operator/index.html">[1]</a>.</p>
+<h2>Governance and compliance</h2>
+<p>Super Validators also commit time to votes, CIP reviews and coordinated upgrades. Regulated firms add audit, vendor-risk and legal review of running public-network infrastructure.</p>
+<h2>Weighing it up</h2>
+<p>For many participants, rewards can offset hosting costs, but the decision to self-host is usually driven by control and data custody rather than profit. Smaller users often find a hosted validator cheaper and simpler.</p>
+<h2>Disclosure note</h2>
+<p>Figures such as node counts, reward shares and fee levels change through governance votes. Treat numbers here as the documented design at time of writing and check the live sources before relying on them. Infiniti Markets LLC is not affiliated with the Global Synchronizer Foundation or Digital Asset.</p>
+<h2>Sources</h2><ol>
+<li><a href="https://docs.sync.global/validator_operator/index.html">Splice docs — Validator node deployment and operations</a></li>
+<li><a href="https://docs.sync.global/sv_operator/index.html">Splice docs — Super Validator operations</a></li>
+<li><a href="https://docs.sync.global/">Global Synchronizer Foundation — Splice / Canton Network documentation</a></li>
+</ol><h2>About the author</h2><p><strong>Infiniti Research</strong></p>
+<p><em>Prepared November 17, 2026. Source statements are attributed to their publishers; analysis and illustrative workflows are not independent verification of deployment or performance.</em></p>
+<aside class="rs-disclaimer"><strong>Disclaimer</strong><p>This research was prepared with the assistance of artificial intelligence. It is provided for informational purposes only and does not constitute financial, investment, legal or tax advice, or an offer or solicitation to buy or sell any security or digital asset. AI-assisted content may contain errors or omissions; verify information with the original sources before making any decision.</p></aside>

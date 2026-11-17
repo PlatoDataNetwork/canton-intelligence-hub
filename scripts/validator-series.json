@@ -1,0 +1,480 @@
+[
+  {
+    "id": "validators-canton-node-network-overview",
+    "sector": "Overview",
+    "title": "Validator Series: How Canton's Node Network Actually Works",
+    "desc": "The series opener. What a Canton validator is, how it differs from a proof-of-stake validator, and the layers that keep the Global Synchronizer running.",
+    "sources": [
+      {
+        "title": "Global Synchronizer Foundation — Splice / Canton Network documentation",
+        "url": "https://docs.sync.global/"
+      },
+      {
+        "title": "Global Synchronizer Foundation",
+        "url": "https://sync.global/"
+      },
+      {
+        "title": "Canton Network — official site",
+        "url": "https://www.canton.network/"
+      },
+      {
+        "title": "Splice open-source repository",
+        "url": "https://github.com/hyperledger-labs/splice"
+      }
+    ],
+    "sections": [
+      {
+        "heading": "Why this series",
+        "text": "Most blockchains use the word validator to mean a machine that stakes tokens and votes on blocks. Canton uses the word differently, and that difference explains most of what makes the network unusual. This series walks through how the node network functions, who runs it, how it is secured, how operators are paid and what it costs to take part [1][2]."
+      },
+      {
+        "heading": "Two kinds of node",
+        "text": "The public Canton Network is coordinated by the Global Synchronizer, a shared ordering and confirmation service. It is run by a small set of Super Validators, which operate the sequencing and mediation infrastructure and vote on network governance. Around them sit ordinary validators: nodes that host parties, keep their private contract data and submit transactions through the synchronizer [1].\n\nAn ordinary validator does not see everyone's transactions and does not take part in ordering them. It sees only the contracts its own hosted parties are stakeholders in. That is why the network can be public and private at the same time."
+      },
+      {
+        "heading": "What the synchronizer does",
+        "text": "When a transaction is submitted, the synchronizer orders encrypted messages and routes each piece only to the validators that need it. Those validators check the piece they can see and send confirmations. A mediator collects the confirmations and announces the result, so either every party commits or none does [1][4]."
+      },
+      {
+        "heading": "The software stack",
+        "text": "The node software is the open-source Splice project, built on the Canton protocol and Daml smart contracts. A validator deployment bundles a participant node, a validator app with a wallet, and supporting databases. Super Validators run a heavier bundle that adds sequencer, mediator, scan and governance services [4]."
+      },
+      {
+        "heading": "How the series is organised",
+        "text": "The following papers go deeper on the players, the transaction lifecycle, security, incentives, costs, governance and the risks worth watching. Each stands alone, but read in order they build a full picture of the node network that underpins Canton Coin and the institutions using it [3]."
+      },
+      {
+        "heading": "Disclosure note",
+        "text": "Figures such as node counts, reward shares and fee levels change through governance votes. Treat numbers here as the documented design at time of writing and check the live sources before relying on them. Infiniti Markets LLC is not affiliated with the Global Synchronizer Foundation or Digital Asset."
+      }
+    ]
+  },
+  {
+    "id": "validators-who-runs-canton",
+    "sector": "Players",
+    "title": "Who Runs Canton: Super Validators, Validators and App Providers",
+    "desc": "A map of the operators behind the Global Synchronizer — from founding Super Validators to independent validators and featured application providers.",
+    "sources": [
+      {
+        "title": "Global Synchronizer Foundation",
+        "url": "https://sync.global/"
+      },
+      {
+        "title": "Splice docs — Super Validator operations",
+        "url": "https://docs.sync.global/sv_operator/index.html"
+      },
+      {
+        "title": "Splice docs — Validator node deployment and operations",
+        "url": "https://docs.sync.global/validator_operator/index.html"
+      },
+      {
+        "title": "Linux Foundation — Global Synchronizer Foundation launch announcement",
+        "url": "https://www.linuxfoundation.org/press/linux-foundation-announces-global-synchronizer-foundation"
+      }
+    ],
+    "sections": [
+      {
+        "heading": "The cast",
+        "text": "Canton's node network has three roles that matter economically: Super Validators, which operate and govern the Global Synchronizer; validators, which host parties and their data; and application providers, which build the Daml applications that generate activity [1][3]."
+      },
+      {
+        "heading": "Super Validators",
+        "text": "Super Validators are approved by governance vote among existing Super Validators. The founding set included Digital Asset and a group of market participants and infrastructure firms. The membership is published by the Global Synchronizer Foundation and has grown over time; each holds a weight that shapes both its voting power and its share of rewards [1][2]."
+      },
+      {
+        "heading": "Validators",
+        "text": "Anyone accepted onto the network can run a validator. Onboarding requires a sponsoring Super Validator, which issues an onboarding secret. Operators range from banks and asset managers hosting their own parties, to node-as-a-service providers and staking-infrastructure firms that run validators for clients [3]."
+      },
+      {
+        "heading": "App providers",
+        "text": "Application providers write the workflows that people actually use: tokenized assets, payments, collateral moves and wallets. Apps that the Super Validators mark as featured earn a larger share of activity rewards, which is meant to pay for useful network traffic rather than idle infrastructure [1]."
+      },
+      {
+        "heading": "Neutral stewardship",
+        "text": "The Global Synchronizer Foundation, formed under the Linux Foundation, acts as a neutral home for the synchronizer's governance and the open-source code. Its aim is to keep any single company, including Digital Asset, from controlling the public network on its own [4]."
+      },
+      {
+        "heading": "How to read the map",
+        "text": "For an institution, the practical question is which role to play. Most will either run a validator for their own parties or use a provider. Very few will become Super Validators, which carries operating and governance responsibilities as well as rewards [2][3]."
+      },
+      {
+        "heading": "Disclosure note",
+        "text": "Figures such as node counts, reward shares and fee levels change through governance votes. Treat numbers here as the documented design at time of writing and check the live sources before relying on them. Infiniti Markets LLC is not affiliated with the Global Synchronizer Foundation or Digital Asset."
+      }
+    ]
+  },
+  {
+    "id": "validators-transaction-lifecycle",
+    "sector": "How it functions",
+    "title": "Inside a Canton Transaction: From Submission to Commit",
+    "desc": "Step by step through sequencing, private routing, confirmation and mediation — and what each node sees along the way.",
+    "sources": [
+      {
+        "title": "Global Synchronizer Foundation — Splice / Canton Network documentation",
+        "url": "https://docs.sync.global/"
+      },
+      {
+        "title": "Digital Asset — Canton documentation",
+        "url": "https://docs.digitalasset.com/"
+      },
+      {
+        "title": "Splice open-source repository",
+        "url": "https://github.com/hyperledger-labs/splice"
+      }
+    ],
+    "sections": [
+      {
+        "heading": "Submission",
+        "text": "A party's validator prepares a transaction from Daml commands. It works out which other parties are stakeholders in each part of the transaction and encrypts each part only for the validators hosting those parties [2]."
+      },
+      {
+        "heading": "Sequencing",
+        "text": "The encrypted bundle goes to the sequencer layer of the Global Synchronizer. On the decentralized synchronizer, the Super Validators run sequencer nodes that agree on a single order of messages using Byzantine fault tolerant consensus. Ordering is about time and sequence, not content: the sequencers cannot read the encrypted payloads [1]."
+      },
+      {
+        "heading": "Validation",
+        "text": "Each receiving validator decrypts only the views it is entitled to, re-runs the Daml logic on them and checks that inputs exist and have not been spent. If everything matches, it sends a confirmation [2]."
+      },
+      {
+        "heading": "Mediation",
+        "text": "Mediator nodes, also run by Super Validators, gather confirmations. When the required confirmations arrive inside the timeout, the mediator issues a commit verdict; otherwise it rejects. Every involved validator applies the same verdict, giving atomic settlement across parties who never see each other's full data [1][2]."
+      },
+      {
+        "heading": "Traffic",
+        "text": "Every message sent through the synchronizer consumes traffic. Validators buy traffic by burning Canton Coin, which links real network usage to the coin's supply. A small free allowance lets lightly used validators operate without constant top-ups [1][3]."
+      },
+      {
+        "heading": "What this means",
+        "text": "The design trades the global replay of public blockchains for need-to-know privacy. Its cost is more coordination per transaction; its benefit is that institutions can share a ledger without sharing their books."
+      },
+      {
+        "heading": "Disclosure note",
+        "text": "Figures such as node counts, reward shares and fee levels change through governance votes. Treat numbers here as the documented design at time of writing and check the live sources before relying on them. Infiniti Markets LLC is not affiliated with the Global Synchronizer Foundation or Digital Asset."
+      }
+    ]
+  },
+  {
+    "id": "validators-security-model",
+    "sector": "Security",
+    "title": "Canton Validator Security: Fault Tolerance, Privacy and Key Management",
+    "desc": "How the network tolerates misbehaving operators, what an attacker could and could not learn, and the controls validator operators are responsible for.",
+    "sources": [
+      {
+        "title": "Global Synchronizer Foundation — Splice / Canton Network documentation",
+        "url": "https://docs.sync.global/"
+      },
+      {
+        "title": "Splice docs — Super Validator operations",
+        "url": "https://docs.sync.global/sv_operator/index.html"
+      },
+      {
+        "title": "Splice docs — Validator node deployment and operations",
+        "url": "https://docs.sync.global/validator_operator/index.html"
+      },
+      {
+        "title": "Digital Asset — Canton documentation",
+        "url": "https://docs.digitalasset.com/"
+      }
+    ],
+    "sections": [
+      {
+        "heading": "Threat model",
+        "text": "Security on Canton has two halves. The shared synchronizer must keep ordering and confirming correctly even if some operators misbehave. Each validator must protect its own keys and data, because no one else holds a copy of its private contracts [1]."
+      },
+      {
+        "heading": "Byzantine fault tolerance",
+        "text": "The decentralized sequencer uses BFT consensus among Super Validators. In the usual BFT model the system stays safe while fewer than one third of weighted operators are faulty or malicious. Governance actions similarly require a supermajority of Super Validator votes [1][2]."
+      },
+      {
+        "heading": "Privacy by construction",
+        "text": "Because payloads are encrypted per recipient, sequencers and mediators learn metadata such as message sizes and timing, but not contract contents. A compromised Super Validator therefore cannot read other firms' positions, though it could try to delay or censor traffic, which the fault-tolerance threshold is meant to absorb [4]."
+      },
+      {
+        "heading": "Operator responsibilities",
+        "text": "A validator operator holds participant signing and encryption keys, the party keys of hosted users, and the database holding private contracts. Documentation recommends hardware security modules or cloud key management, network isolation, regular backups and tested disaster recovery. Losing the database without a backup can mean losing the only copy of a party's contracts [3]."
+      },
+      {
+        "heading": "Upgrades and incidents",
+        "text": "Network upgrades are coordinated through Super Validator votes and published release schedules. Operators who lag behind supported versions risk being cut off. Monitoring, alerting and joining operator channels are part of running a node responsibly [2][3]."
+      },
+      {
+        "heading": "Bottom line",
+        "text": "The protocol limits what a bad operator can see; it does not remove the need for ordinary operational security at each node. For institutions, the second half usually carries more day-to-day risk than the first."
+      },
+      {
+        "heading": "Disclosure note",
+        "text": "Figures such as node counts, reward shares and fee levels change through governance votes. Treat numbers here as the documented design at time of writing and check the live sources before relying on them. Infiniti Markets LLC is not affiliated with the Global Synchronizer Foundation or Digital Asset."
+      }
+    ]
+  },
+  {
+    "id": "validators-incentives-rewards",
+    "sector": "Incentives",
+    "title": "Validator Incentives: How Canton Coin Rewards Are Earned and Split",
+    "desc": "The mint curve, the split between Super Validators, validators and app providers, and why rewards are tied to activity rather than stake.",
+    "sources": [
+      {
+        "title": "Canton Network — Canton Coin whitepaper",
+        "url": "https://www.canton.network/hubfs/Canton%20Network%20Files/Documents%20(whitepapers,%20etc...)/Canton%20Coin_%20A%20Canton-Network-native%20payment%20application.pdf"
+      },
+      {
+        "title": "Global Synchronizer Foundation — Splice / Canton Network documentation",
+        "url": "https://docs.sync.global/"
+      },
+      {
+        "title": "Canton Improvement Proposals (CIPs) repository",
+        "url": "https://github.com/global-synchronizer-foundation/cips"
+      }
+    ],
+    "sections": [
+      {
+        "heading": "No staking, no pre-mine",
+        "text": "Canton Coin has no pre-mine and validators do not stake it to participate. New coins are minted on a schedule in mining rounds and handed out to those who provide infrastructure or drive useful activity, while fees paid in coin are burned [1]."
+      },
+      {
+        "heading": "The split",
+        "text": "Each round's issuance is divided among three groups: Super Validators, validators and application providers. Under the published design, early rounds weight Super Validators most heavily, and the share shifts over the years toward applications and the validators that host their users, reflecting a move from bootstrapping infrastructure to rewarding usage [1]."
+      },
+      {
+        "heading": "Activity-based rewards",
+        "text": "Validators earn rewards partly for being live and partly in proportion to activity they enable, such as coin transfers by their hosted parties. Application providers earn when their apps create activity, and featured apps receive boosted credit. Rewards are claimed through activity records rather than paid automatically to idle balances [1][2]."
+      },
+      {
+        "heading": "Burn and mint balance",
+        "text": "Because traffic is bought by burning coin, the network has a feedback loop: more usage burns more coin while issuance follows its schedule. Over time the net supply depends on whether burn catches up with minting, which is one of the most watched figures in Canton Coin economics [1]."
+      },
+      {
+        "heading": "Changing the rules",
+        "text": "Reward parameters are adjusted through Canton Improvement Proposals and Super Validator votes. That gives the network flexibility, and it means operator income can change when the rules change [3]."
+      },
+      {
+        "heading": "What operators should model",
+        "text": "A validator business case should combine expected liveness rewards, activity rewards from hosted users or apps, coin price risk and the traffic it must buy. The rewards are real but variable, and they are denominated in a volatile asset."
+      },
+      {
+        "heading": "Disclosure note",
+        "text": "Figures such as node counts, reward shares and fee levels change through governance votes. Treat numbers here as the documented design at time of writing and check the live sources before relying on them. Infiniti Markets LLC is not affiliated with the Global Synchronizer Foundation or Digital Asset."
+      }
+    ]
+  },
+  {
+    "id": "validators-operating-costs",
+    "sector": "Costs",
+    "title": "What It Costs to Run a Canton Validator",
+    "desc": "Hardware, cloud, traffic fees, staff time and compliance — a practical cost picture for validators and Super Validators.",
+    "sources": [
+      {
+        "title": "Splice docs — Validator node deployment and operations",
+        "url": "https://docs.sync.global/validator_operator/index.html"
+      },
+      {
+        "title": "Splice docs — Super Validator operations",
+        "url": "https://docs.sync.global/sv_operator/index.html"
+      },
+      {
+        "title": "Global Synchronizer Foundation — Splice / Canton Network documentation",
+        "url": "https://docs.sync.global/"
+      }
+    ],
+    "sections": [
+      {
+        "heading": "Cost categories",
+        "text": "Running a node has four main cost lines: infrastructure, network traffic, people and governance or compliance overhead. Their size depends heavily on whether you run an ordinary validator or a Super Validator [1][2]."
+      },
+      {
+        "heading": "Infrastructure",
+        "text": "An ordinary validator is typically deployed with Docker Compose for small setups or Kubernetes with Helm charts for production, plus a PostgreSQL database. Documented sizing is modest compared with high-throughput blockchains: a few virtual CPUs, several gigabytes of memory and storage that grows with the contracts you host. Super Validators run several more services with high availability, so their footprint and cloud bill are materially larger [1][2]."
+      },
+      {
+        "heading": "Traffic",
+        "text": "Each transaction consumes synchronizer traffic paid for by burning Canton Coin. Light users can live inside the free allowance; busy validators budget for traffic as a variable cost that rises with activity and with coin price [3]."
+      },
+      {
+        "heading": "People",
+        "text": "The largest cost for most institutions is staff: engineers who can operate Kubernetes, databases and key management, plus on-call coverage, upgrade testing and security review. Node-as-a-service providers exist largely to share these fixed costs across clients [1]."
+      },
+      {
+        "heading": "Governance and compliance",
+        "text": "Super Validators also commit time to votes, CIP reviews and coordinated upgrades. Regulated firms add audit, vendor-risk and legal review of running public-network infrastructure."
+      },
+      {
+        "heading": "Weighing it up",
+        "text": "For many participants, rewards can offset hosting costs, but the decision to self-host is usually driven by control and data custody rather than profit. Smaller users often find a hosted validator cheaper and simpler."
+      },
+      {
+        "heading": "Disclosure note",
+        "text": "Figures such as node counts, reward shares and fee levels change through governance votes. Treat numbers here as the documented design at time of writing and check the live sources before relying on them. Infiniti Markets LLC is not affiliated with the Global Synchronizer Foundation or Digital Asset."
+      }
+    ]
+  },
+  {
+    "id": "validators-governance",
+    "sector": "Governance",
+    "title": "Governing the Global Synchronizer: Votes, CIPs and Upgrades",
+    "desc": "How Super Validators decide on parameters, new members and software upgrades, and the role of the Global Synchronizer Foundation.",
+    "sources": [
+      {
+        "title": "Global Synchronizer Foundation",
+        "url": "https://sync.global/"
+      },
+      {
+        "title": "Canton Improvement Proposals (CIPs) repository",
+        "url": "https://github.com/global-synchronizer-foundation/cips"
+      },
+      {
+        "title": "Linux Foundation — Global Synchronizer Foundation launch announcement",
+        "url": "https://www.linuxfoundation.org/press/linux-foundation-announces-global-synchronizer-foundation"
+      },
+      {
+        "title": "Splice docs — Super Validator operations",
+        "url": "https://docs.sync.global/sv_operator/index.html"
+      }
+    ],
+    "sections": [
+      {
+        "heading": "Who decides",
+        "text": "Day-to-day rules of the Global Synchronizer are set by Super Validator votes. Proposals cover fee and reward parameters, featured-app status, admitting or removing Super Validators and scheduling upgrades [1][4]."
+      },
+      {
+        "heading": "Canton Improvement Proposals",
+        "text": "Substantive changes are written up as Canton Improvement Proposals in a public repository, discussed openly and then voted on. This gives outsiders a record of what changed and why [2]."
+      },
+      {
+        "heading": "The Foundation's role",
+        "text": "The Global Synchronizer Foundation, hosted by the Linux Foundation, provides neutral administration, maintains governance processes and stewards the open-source code. It is designed so that no single company controls the network [1][3]."
+      },
+      {
+        "heading": "Upgrades in practice",
+        "text": "Software upgrades are announced with target versions and dates, and Super Validators coordinate the switch. Validators must follow the published schedule to stay compatible [4]."
+      },
+      {
+        "heading": "Strengths and limits",
+        "text": "Governance by known institutions brings accountability and predictable process. It also concentrates decision-making in a small group, which critics compare unfavourably with permissionless networks. Watching Super Validator membership growth is a good proxy for how decentralized governance really becomes."
+      },
+      {
+        "heading": "Disclosure note",
+        "text": "Figures such as node counts, reward shares and fee levels change through governance votes. Treat numbers here as the documented design at time of writing and check the live sources before relying on them. Infiniti Markets LLC is not affiliated with the Global Synchronizer Foundation or Digital Asset."
+      }
+    ]
+  },
+  {
+    "id": "validators-risks-outlook",
+    "sector": "Outlook",
+    "title": "Validator Network Risks and What to Watch Next",
+    "desc": "Concentration, coin-price exposure, operational complexity and growth — the signals that will show whether Canton's node network is maturing.",
+    "sources": [
+      {
+        "title": "Global Synchronizer Foundation",
+        "url": "https://sync.global/"
+      },
+      {
+        "title": "Canton Network — Canton Coin whitepaper",
+        "url": "https://www.canton.network/hubfs/Canton%20Network%20Files/Documents%20(whitepapers,%20etc...)/Canton%20Coin_%20A%20Canton-Network-native%20payment%20application.pdf"
+      },
+      {
+        "title": "Global Synchronizer Foundation — Splice / Canton Network documentation",
+        "url": "https://docs.sync.global/"
+      },
+      {
+        "title": "Canton Network — official site",
+        "url": "https://www.canton.network/"
+      }
+    ],
+    "sections": [
+      {
+        "heading": "Concentration",
+        "text": "A small number of Super Validators order all traffic on the public synchronizer. Their number, diversity of jurisdictions and independence from one another are the clearest indicators of decentralization [1]."
+      },
+      {
+        "heading": "Economic exposure",
+        "text": "Operator rewards and traffic costs are both denominated in Canton Coin. A sharp price move changes the economics of running a node in either direction [2]."
+      },
+      {
+        "heading": "Operational complexity",
+        "text": "Self-hosting requires real skills in key management and backups, since validators hold the only copy of their parties' private data. Mistakes are costly and not reversible by the network [3]."
+      },
+      {
+        "heading": "Signals to watch",
+        "text": "Useful indicators include the number of active validators, Super Validator count, traffic burned per round compared with issuance, featured-app activity and the cadence of governance votes. Canton Open Intelligence tracks several of these through the Explorer and Signal Feed [4]."
+      },
+      {
+        "heading": "Our read",
+        "text": "The node network is built for institutions that value privacy and atomic settlement more than permissionless entry. Its next test is whether participation broadens while keeping the reliability those institutions require."
+      },
+      {
+        "heading": "Disclosure note",
+        "text": "Figures such as node counts, reward shares and fee levels change through governance votes. Treat numbers here as the documented design at time of writing and check the live sources before relying on them. Infiniti Markets LLC is not affiliated with the Global Synchronizer Foundation or Digital Asset."
+      }
+    ]
+  },
+  {
+    "id": "canton-for-dummies",
+    "sector": "Deep Dive",
+    "title": "Canton for Dummies: The Canton Network Explained Like You're Six",
+    "desc": "A deep dive with no jargon. Stickers, secret notes and playground monitors explain how Canton, validators and Canton Coin work.",
+    "sources": [
+      {
+        "title": "Canton Network — official site",
+        "url": "https://www.canton.network/"
+      },
+      {
+        "title": "Digital Asset — Canton documentation",
+        "url": "https://docs.digitalasset.com/"
+      },
+      {
+        "title": "Global Synchronizer Foundation — Splice / Canton Network documentation",
+        "url": "https://docs.sync.global/"
+      },
+      {
+        "title": "Canton Network — Canton Coin whitepaper",
+        "url": "https://www.canton.network/hubfs/Canton%20Network%20Files/Documents%20(whitepapers,%20etc...)/Canton%20Coin_%20A%20Canton-Network-native%20payment%20application.pdf"
+      },
+      {
+        "title": "Global Synchronizer Foundation",
+        "url": "https://sync.global/"
+      },
+      {
+        "title": "Linux Foundation — Global Synchronizer Foundation launch announcement",
+        "url": "https://www.linuxfoundation.org/press/linux-foundation-announces-global-synchronizer-foundation"
+      }
+    ],
+    "sections": [
+      {
+        "heading": "What is Canton?",
+        "text": "Imagine a big playground where lots of kids want to trade stickers. Canton is like a set of playground rules and helpers that make sure every trade is fair, even when the kids don't know each other very well [1]."
+      },
+      {
+        "heading": "Secret notes",
+        "text": "On most playgrounds, everyone can see every trade. On Canton, when you trade with your friend, only you and your friend see your note. Other kids just see that a trade happened, not what was in it. That keeps your sticker collection private [1][2]."
+      },
+      {
+        "heading": "The helpers (validators)",
+        "text": "Each kid has a grown-up helper who keeps their sticker book safe. That helper is called a validator. Your helper only looks after your book and checks the trades you are in [3]."
+      },
+      {
+        "heading": "The playground monitors (Super Validators)",
+        "text": "A small team of playground monitors stands in the middle. They do not read your notes. Their job is to put everyone's trades in the right order, like a line at the slide, and to blow the whistle saying \"this trade is done\" so both kids swap at exactly the same time [3]."
+      },
+      {
+        "heading": "All or nothing",
+        "text": "If you give your friend a dinosaur sticker and they promised you a rocket sticker, Canton makes sure both happen together. Either you both get your new stickers, or nobody swaps. No one can run away with a sticker [2]."
+      },
+      {
+        "heading": "Canton Coin",
+        "text": "Using the playground costs a tiny bit, paid with special tokens called Canton Coin. When you use them, they disappear, like tickets torn at a fair. Helpers who do good work get new coins as a thank-you [4]."
+      },
+      {
+        "heading": "Who plays here?",
+        "text": "Big grown-up banks and companies use Canton to trade things like money and bonds, which are like very serious stickers. They like it because it is fair and keeps secrets [5]."
+      },
+      {
+        "heading": "Who makes the rules?",
+        "text": "The playground monitors vote together on new rules, and a friendly club called the Global Synchronizer Foundation helps make sure no single kid is the boss of the playground [6]."
+      },
+      {
+        "heading": "Remember",
+        "text": "Canton = fair trades + secret notes + everyone swaps at the same time. That's it! (A note for grown-ups: this is a simplified explanation for learning, not financial advice from Infiniti Markets LLC.)"
+      }
+    ]
+  }
+]

@@ -1,0 +1,22 @@
+<p class="rs-byline"><em>By Infiniti Research · Published November 17, 2026</em></p>
+<h2>Submission</h2>
+<p>A party&#x27;s validator prepares a transaction from Daml commands. It works out which other parties are stakeholders in each part of the transaction and encrypts each part only for the validators hosting those parties <a href="https://docs.digitalasset.com/">[2]</a>.</p>
+<h2>Sequencing</h2>
+<p>The encrypted bundle goes to the sequencer layer of the Global Synchronizer. On the decentralized synchronizer, the Super Validators run sequencer nodes that agree on a single order of messages using Byzantine fault tolerant consensus. Ordering is about time and sequence, not content: the sequencers cannot read the encrypted payloads <a href="https://docs.sync.global/">[1]</a>.</p>
+<h2>Validation</h2>
+<p>Each receiving validator decrypts only the views it is entitled to, re-runs the Daml logic on them and checks that inputs exist and have not been spent. If everything matches, it sends a confirmation <a href="https://docs.digitalasset.com/">[2]</a>.</p>
+<h2>Mediation</h2>
+<p>Mediator nodes, also run by Super Validators, gather confirmations. When the required confirmations arrive inside the timeout, the mediator issues a commit verdict; otherwise it rejects. Every involved validator applies the same verdict, giving atomic settlement across parties who never see each other&#x27;s full data <a href="https://docs.sync.global/">[1]</a><a href="https://docs.digitalasset.com/">[2]</a>.</p>
+<h2>Traffic</h2>
+<p>Every message sent through the synchronizer consumes traffic. Validators buy traffic by burning Canton Coin, which links real network usage to the coin&#x27;s supply. A small free allowance lets lightly used validators operate without constant top-ups <a href="https://docs.sync.global/">[1]</a><a href="https://github.com/hyperledger-labs/splice">[3]</a>.</p>
+<h2>What this means</h2>
+<p>The design trades the global replay of public blockchains for need-to-know privacy. Its cost is more coordination per transaction; its benefit is that institutions can share a ledger without sharing their books.</p>
+<h2>Disclosure note</h2>
+<p>Figures such as node counts, reward shares and fee levels change through governance votes. Treat numbers here as the documented design at time of writing and check the live sources before relying on them. Infiniti Markets LLC is not affiliated with the Global Synchronizer Foundation or Digital Asset.</p>
+<h2>Sources</h2><ol>
+<li><a href="https://docs.sync.global/">Global Synchronizer Foundation — Splice / Canton Network documentation</a></li>
+<li><a href="https://docs.digitalasset.com/">Digital Asset — Canton documentation</a></li>
+<li><a href="https://github.com/hyperledger-labs/splice">Splice open-source repository</a></li>
+</ol><h2>About the author</h2><p><strong>Infiniti Research</strong></p>
+<p><em>Prepared November 17, 2026. Source statements are attributed to their publishers; analysis and illustrative workflows are not independent verification of deployment or performance.</em></p>
+<aside class="rs-disclaimer"><strong>Disclaimer</strong><p>This research was prepared with the assistance of artificial intelligence. It is provided for informational purposes only and does not constitute financial, investment, legal or tax advice, or an offer or solicitation to buy or sell any security or digital asset. AI-assisted content may contain errors or omissions; verify information with the original sources before making any decision.</p></aside>

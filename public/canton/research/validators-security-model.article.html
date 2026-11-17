@@ -1,0 +1,23 @@
+<p class="rs-byline"><em>By Infiniti Research · Published November 17, 2026</em></p>
+<h2>Threat model</h2>
+<p>Security on Canton has two halves. The shared synchronizer must keep ordering and confirming correctly even if some operators misbehave. Each validator must protect its own keys and data, because no one else holds a copy of its private contracts <a href="https://docs.sync.global/">[1]</a>.</p>
+<h2>Byzantine fault tolerance</h2>
+<p>The decentralized sequencer uses BFT consensus among Super Validators. In the usual BFT model the system stays safe while fewer than one third of weighted operators are faulty or malicious. Governance actions similarly require a supermajority of Super Validator votes <a href="https://docs.sync.global/">[1]</a><a href="https://docs.sync.global/sv_operator/index.html">[2]</a>.</p>
+<h2>Privacy by construction</h2>
+<p>Because payloads are encrypted per recipient, sequencers and mediators learn metadata such as message sizes and timing, but not contract contents. A compromised Super Validator therefore cannot read other firms&#x27; positions, though it could try to delay or censor traffic, which the fault-tolerance threshold is meant to absorb <a href="https://docs.digitalasset.com/">[4]</a>.</p>
+<h2>Operator responsibilities</h2>
+<p>A validator operator holds participant signing and encryption keys, the party keys of hosted users, and the database holding private contracts. Documentation recommends hardware security modules or cloud key management, network isolation, regular backups and tested disaster recovery. Losing the database without a backup can mean losing the only copy of a party&#x27;s contracts <a href="https://docs.sync.global/validator_operator/index.html">[3]</a>.</p>
+<h2>Upgrades and incidents</h2>
+<p>Network upgrades are coordinated through Super Validator votes and published release schedules. Operators who lag behind supported versions risk being cut off. Monitoring, alerting and joining operator channels are part of running a node responsibly <a href="https://docs.sync.global/sv_operator/index.html">[2]</a><a href="https://docs.sync.global/validator_operator/index.html">[3]</a>.</p>
+<h2>Bottom line</h2>
+<p>The protocol limits what a bad operator can see; it does not remove the need for ordinary operational security at each node. For institutions, the second half usually carries more day-to-day risk than the first.</p>
+<h2>Disclosure note</h2>
+<p>Figures such as node counts, reward shares and fee levels change through governance votes. Treat numbers here as the documented design at time of writing and check the live sources before relying on them. Infiniti Markets LLC is not affiliated with the Global Synchronizer Foundation or Digital Asset.</p>
+<h2>Sources</h2><ol>
+<li><a href="https://docs.sync.global/">Global Synchronizer Foundation — Splice / Canton Network documentation</a></li>
+<li><a href="https://docs.sync.global/sv_operator/index.html">Splice docs — Super Validator operations</a></li>
+<li><a href="https://docs.sync.global/validator_operator/index.html">Splice docs — Validator node deployment and operations</a></li>
+<li><a href="https://docs.digitalasset.com/">Digital Asset — Canton documentation</a></li>
+</ol><h2>About the author</h2><p><strong>Infiniti Research</strong></p>
+<p><em>Prepared November 17, 2026. Source statements are attributed to their publishers; analysis and illustrative workflows are not independent verification of deployment or performance.</em></p>
+<aside class="rs-disclaimer"><strong>Disclaimer</strong><p>This research was prepared with the assistance of artificial intelligence. It is provided for informational purposes only and does not constitute financial, investment, legal or tax advice, or an offer or solicitation to buy or sell any security or digital asset. AI-assisted content may contain errors or omissions; verify information with the original sources before making any decision.</p></aside>

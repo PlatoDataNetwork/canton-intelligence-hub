@@ -1,0 +1,101 @@
+[
+  {
+    "id": "validators-canton-node-network-overview",
+    "title": "Validator Series: How Canton's Node Network Actually Works",
+    "desc": "The series opener. What a Canton validator is, how it differs from a proof-of-stake validator, and the layers that keep the Global Synchronizer running.",
+    "kind": "Validator Series",
+    "sector": "Overview",
+    "date": "November 17, 2026",
+    "author": "Infiniti Research",
+    "file": "research/validators-canton-node-network-overview.article.html",
+    "wordCount": 354
+  },
+  {
+    "id": "validators-who-runs-canton",
+    "title": "Who Runs Canton: Super Validators, Validators and App Providers",
+    "desc": "A map of the operators behind the Global Synchronizer — from founding Super Validators to independent validators and featured application providers.",
+    "kind": "Validator Series",
+    "sector": "Players",
+    "date": "November 17, 2026",
+    "author": "Infiniti Research",
+    "file": "research/validators-who-runs-canton.article.html",
+    "wordCount": 313
+  },
+  {
+    "id": "validators-transaction-lifecycle",
+    "title": "Inside a Canton Transaction: From Submission to Commit",
+    "desc": "Step by step through sequencing, private routing, confirmation and mediation — and what each node sees along the way.",
+    "kind": "Validator Series",
+    "sector": "How it functions",
+    "date": "November 17, 2026",
+    "author": "Infiniti Research",
+    "file": "research/validators-transaction-lifecycle.article.html",
+    "wordCount": 284
+  },
+  {
+    "id": "validators-security-model",
+    "title": "Canton Validator Security: Fault Tolerance, Privacy and Key Management",
+    "desc": "How the network tolerates misbehaving operators, what an attacker could and could not learn, and the controls validator operators are responsible for.",
+    "kind": "Validator Series",
+    "sector": "Security",
+    "date": "November 17, 2026",
+    "author": "Infiniti Research",
+    "file": "research/validators-security-model.article.html",
+    "wordCount": 305
+  },
+  {
+    "id": "validators-incentives-rewards",
+    "title": "Validator Incentives: How Canton Coin Rewards Are Earned and Split",
+    "desc": "The mint curve, the split between Super Validators, validators and app providers, and why rewards are tied to activity rather than stake.",
+    "kind": "Validator Series",
+    "sector": "Incentives",
+    "date": "November 17, 2026",
+    "author": "Infiniti Research",
+    "file": "research/validators-incentives-rewards.article.html",
+    "wordCount": 310
+  },
+  {
+    "id": "validators-operating-costs",
+    "title": "What It Costs to Run a Canton Validator",
+    "desc": "Hardware, cloud, traffic fees, staff time and compliance — a practical cost picture for validators and Super Validators.",
+    "kind": "Validator Series",
+    "sector": "Costs",
+    "date": "November 17, 2026",
+    "author": "Infiniti Research",
+    "file": "research/validators-operating-costs.article.html",
+    "wordCount": 280
+  },
+  {
+    "id": "validators-governance",
+    "title": "Governing the Global Synchronizer: Votes, CIPs and Upgrades",
+    "desc": "How Super Validators decide on parameters, new members and software upgrades, and the role of the Global Synchronizer Foundation.",
+    "kind": "Validator Series",
+    "sector": "Governance",
+    "date": "November 17, 2026",
+    "author": "Infiniti Research",
+    "file": "research/validators-governance.article.html",
+    "wordCount": 203
+  },
+  {
+    "id": "validators-risks-outlook",
+    "title": "Validator Network Risks and What to Watch Next",
+    "desc": "Concentration, coin-price exposure, operational complexity and growth — the signals that will show whether Canton's node network is maturing.",
+    "kind": "Validator Series",
+    "sector": "Outlook",
+    "date": "November 17, 2026",
+    "author": "Infiniti Research",
+    "file": "research/validators-risks-outlook.article.html",
+    "wordCount": 205
+  },
+  {
+    "id": "canton-for-dummies",
+    "title": "Canton for Dummies: The Canton Network Explained Like You're Six",
+    "desc": "A deep dive with no jargon. Stickers, secret notes and playground monitors explain how Canton, validators and Canton Coin work.",
+    "kind": "Deep Dive",
+    "sector": "Deep Dive",
+    "date": "November 17, 2026",
+    "author": "Infiniti Research",
+    "file": "research/canton-for-dummies.article.html",
+    "wordCount": 343
+  }
+]

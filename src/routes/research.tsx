@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SiteLayout, meta } from "@/components/site/SiteLayout";
 import researchBatch from "../../public/canton/research/library-2026.json";
+import validatorSeries from "../../public/canton/research/validators-2026.json";
 import rwaSeries from "../../public/canton/research/rwa-2026.json";
 
 export const Route = createFileRoute("/research")({
@@ -9,6 +10,7 @@ export const Route = createFileRoute("/research")({
 });
 
 const ARTICLES: Array<[string, string, string, string]> = [
+  ...validatorSeries.map((a): [string, string, string, string] => [a.title, `${a.kind} · ${a.sector}`, a.desc, `/app/research/${a.id}`]),
   // RWA Spotlight series leads: overview first, then the sector briefs in reading order.
   ...rwaSeries.map((a): [string, string, string, string] => [a.title, `${a.kind} · ${a.sector}`, a.desc, `/app/research/${a.id}`]),
   // Newest first: the library catalog is appended in publication order, so reverse it ahead of the curated cards.
