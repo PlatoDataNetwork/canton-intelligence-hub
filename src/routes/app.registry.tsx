@@ -38,7 +38,7 @@ function GitTag({ g }: { g: Gh }) {
 /** Opens the shared Agent focused on this project (same message the static dashboard posts). */
 function analyse(p: Project, g: Gh) {
   const site = p.website || p.links.find((l) => l.type === "website")?.url || "";
-  window.postMessage({ type: "ci:analyse", project: { id: p.id, name: p.name, website: site, category: [...(p.categories || []), ...(p.roles || [])].slice(0, 3).join(", "), summary: (p.tagline?.text || p.descriptions[0]?.text || "").slice(0, 600), git: g.repos } }, window.location.origin);
+  window.postMessage({ type: "ci:analyse", project: { id: p.id, name: p.name, website: site, category: [...(p.categories || []), ...(p.roles || [])].slice(0, 3).join(", "), summary: (p.tagline?.text || p.descriptions[0]?.text || "").slice(0, 600), git: g.repos, logo: p.logo || "", stage: STAGE_LABEL[p.adoption?.stage as keyof typeof STAGE_LABEL] || "", links: p.links.filter((l) => l.url).slice(0, 12) } }, window.location.origin);
 }
 
 function RegistryPage() {

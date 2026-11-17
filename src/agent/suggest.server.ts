@@ -16,7 +16,8 @@ export function parseFocus(raw: unknown): Focus | null {
 export function focusNote(f: Focus): string {
   return `The visitor pressed "Analyse" on the registry card for ${f.name} (registry id "${f.id}"${f.website ? `, ${f.website}` : ""}). ` +
     `Treat every question in this chat as being about ${f.name} unless they clearly say otherwise. Call get_project with that id first, ` +
-    `then use web_search for recent news when the question is about current events.`;
+    `then answer primarily from the internal Canton database tools (registry, GitHub, feed, research — the same data our MCP server exposes). ` +
+    `Write conversationally: short paragraphs, plain language, no preamble.`;
 }
 
 export function pickQuestions(text: string, avoid: string[]): string[] {

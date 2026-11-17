@@ -414,3 +414,10 @@ html[data-theme=light] .site-hero::after { background: radial-gradient(ellipse a
 .intel-body .intel-list { padding-left: 0; list-style: none; }
 .intel-body .intel-list li { margin-bottom: 16px; line-height: 1.75; }
 .intel-body .intel-list li::marker { color: var(--primary); }
+
+.ci-page-loader { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; pointer-events: none; }
+.ci-page-loader svg { animation: ci-inf-spin 1.6s linear infinite; filter: drop-shadow(0 0 10px color-mix(in oklab, #e6ff6a 45%, transparent)); }
+.ci-inf-track { fill: none; stroke: color-mix(in oklab, #e6ff6a 18%, transparent); stroke-width: 6; }
+.ci-inf-run { fill: none; stroke: #e6ff6a; stroke-width: 6; stroke-linecap: round; stroke-dasharray: 28 72; animation: ci-inf-run 1.2s linear infinite; }
+@keyframes ci-inf-spin { to { transform: rotate(360deg); } }
+@keyframes ci-inf-run { to { stroke-dashoffset: -100; } }

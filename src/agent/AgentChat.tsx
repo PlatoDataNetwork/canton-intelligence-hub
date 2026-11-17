@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from 
 
 import { DISCLAIMER, STARTERS } from "./copy";
 import { Markdown } from "./markdown";
+import { ProjectCard } from "./ProjectCard";
 import { useAgent, type Focus } from "./useAgent";
 
 
@@ -15,6 +16,7 @@ export function AgentChat({ compact = false, focus = null, onClearFocus }: { com
   const [ideasBusy, setIdeasBusy] = useState(false);
   const shown = useRef<string[]>([]);
   const started = useRef<string | null>(null);
+  const intro = useRef<Focus | null>(null);
 
   // A new project focus starts a fresh chat and asks for an opening question set.
   useEffect(() => {
@@ -23,7 +25,20 @@ export function AgentChat({ compact = false, focus = null, onClearFocus }: { com
     shown.current = [];
     reset();
     setIdeas([]);
+    intro.current = focus;
   }, [focus, reset]);
+
+  // Open the conversation: once the chat is cleared, stream a short briefing so the visitor never faces a blank box.
+  useEffect(() => {
+    const f = intro.current;
+    if (!f || turns.length || busy) return;
+    // deferred a tick so the stored-chat restore in useAgent can't wipe the opening turn
+    const t = setTimeout(() => {
+      intro.current = null;
+      void ask(`Brief me on ${f.name}: what they do, how they use Canton, and anything notable lately.`);
+    }, 60);
+    return () => clearTimeout(t);
+  }, [turns.length, busy, ask]);
 
   // Fresh, never-repeated questions: on focus, and again after every finished answer.
   const lastAnswer = turns.at(-1)?.role === "assistant" ? (turns.at(-1)?.content ?? "") : "";
@@ -69,14 +84,7 @@ export function AgentChat({ compact = false, focus = null, onClearFocus }: { com
   return (
     <div className={`owa-chat${compact ? " compact" : ""}`}>
       <div className="owa-log" aria-live="polite" ref={log}>
-        {focus && (
-          <div className="owa-focus">
-            <span>Analysing</span>
-            <b>{focus.name}</b>
-            <em>{focus.git ? "Git connected" : "No Git data"}</em>
-            <button type="button" onClick={() => { started.current = null; onClearFocus?.(); reset(); setIdeas([]); }} aria-label="Stop focusing on this project">×</button>
-          </div>
-        )}
+        {focus && <ProjectCard focus={focus} onClose={() => { started.current = null; intro.current = null; onClearFocus?.(); reset(); setIdeas([]); }} />}
         {!turns.length && !focus && (
           <div className="owa-intro">
             <p>
@@ -98,16 +106,16 @@ export function AgentChat({ compact = false, focus = null, onClearFocus }: { com
               {t.content}
             </div>
           ) : (
-            <div key={i} className="owa-a">
+            <div key={i} className={`owa-a${focus ? " owa-bubble" : ""}${busy && i === turns.length - 1 && t.content ? " owa-live" : ""}`}>
               {t.content ? (
                 <Markdown text={t.content} />
               ) : busy && i === turns.length - 1 ? null : t.error ? null : (
                 <p className="owa-dim">No answer.</p>
               )}
-              {busy && i === turns.length - 1 && (
+              {busy && i === turns.length - 1 && !t.content && (
                 <p className="owa-status">
                   <i />
-                  {status || "Writing"}
+                  {t.content ? "Writing" : status || "Thinking"}
                 </p>
               )}
               {t.error && <p className="owa-err">{t.error}</p>}

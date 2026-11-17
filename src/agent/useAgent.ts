@@ -23,7 +23,7 @@ function load(): Turn[] {
   }
 }
 
-export type Focus = { id: string; name: string; website: string; category: string; summary: string; git: number };
+export type Focus = { id: string; name: string; website: string; category: string; summary: string; git: number; logo?: string; stage?: string; links?: { type: string; url: string }[] };
 
 export function useAgent(focus?: Focus | null) {
   const [turns, setTurns] = useState<Turn[]>([]);
@@ -60,7 +60,7 @@ export function useAgent(focus?: Focus | null) {
         { role: "assistant", content: "", sources: [] },
       ]);
       setBusy(true);
-      setStatus("Reading OpenWorld's filings");
+      setStatus("Checking the Canton database");
       const ctrl = new AbortController();
       abort.current = ctrl;
       try {
