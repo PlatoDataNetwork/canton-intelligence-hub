@@ -292,7 +292,7 @@ html[data-theme=light] .ci-host{--bg:#f6f6f2;--panel:#ffffff;--panel2:#efefea;--
 .ci-host .pc-face{position:absolute;inset:0;display:flex;flex-direction:column;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;transition:border-color .25s,box-shadow .25s}
 .ci-host .pc-back{transform:rotateY(180deg);background:var(--panel2)}
 .ci-host .pcard:hover .pc-face,.ci-host .pcard:focus-visible .pc-face{border-color:color-mix(in oklab,var(--lime) 45%,var(--line));box-shadow:0 14px 34px -18px color-mix(in oklab,var(--lime) 40%,transparent)}
-.ci-host .pc-top{display:flex;align-items:center;gap:10px;min-width:0}
+.ci-host .pc-top{display:flex;align-items:center;gap:10px;min-width:0;padding-right:32px}
 .ci-host .pc-top img,.ci-host .pc-top .logo{width:40px;height:40px;flex:none;border-radius:10px}
 .ci-host .pc-id{min-width:0}
 .ci-host .pc-id b{display:block;font-weight:600;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -312,6 +312,12 @@ html[data-theme=light] .ci-host{--bg:#f6f6f2;--panel:#ffffff;--panel2:#efefea;--
 .ci-host .pc-more a.pc-url:hover{text-decoration:underline}
 .ci-host .pc-open{margin-top:auto;display:flex;justify-content:center;align-items:center;height:36px;border-radius:9px;background:var(--lime);color:#0b0b0c!important;font-weight:600;font-size:13px;text-decoration:none!important}
 .ci-host .pc-open:hover{filter:brightness(1.05)}
+.ci-host .pc-actions{margin-top:auto;display:flex;align-items:center;gap:8px}
+.ci-host .pc-actions .pc-open{margin-top:0;flex:1}
+.ci-host .pc-flip{position:absolute;top:11px;right:11px;z-index:3;display:grid;place-items:center;width:26px;height:26px;border-radius:999px;border:1px solid var(--line);background:var(--panel2);color:var(--ink3);cursor:pointer;transition:border-color .18s,color .18s,background .18s}
+.ci-host .pc-flip svg{width:13px;height:13px}
+.ci-host .pc-flip:hover{border-color:color-mix(in oklab,var(--lime) 60%,transparent);color:var(--lime)}
+.ci-host .pc-flip:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
 .ci-host .pc-analyse{margin-left:auto;flex:none;display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 11px;border-radius:999px;border:1px solid color-mix(in oklab,var(--lime) 55%,transparent);background:linear-gradient(135deg,color-mix(in oklab,var(--lime) 26%,var(--panel)),color-mix(in oklab,var(--lime) 8%,var(--panel)));color:var(--lime);font:600 11.5px Inter,sans-serif;letter-spacing:.02em;cursor:pointer;box-shadow:0 0 12px -4px color-mix(in oklab,var(--lime) 60%,transparent);animation:paGlow 2.8s ease-in-out infinite;transition:transform .18s,box-shadow .18s,background .18s,color .18s}
 .ci-host .pc-analyse:hover{background:var(--lime);color:#0b0b0c;transform:translateY(-1px);box-shadow:0 0 0 3px color-mix(in oklab,var(--lime) 16%,transparent),0 0 20px -2px color-mix(in oklab,var(--lime) 80%,transparent)}
 .ci-host .pc-analyse:active{transform:translateY(0) scale(.97)}
@@ -1125,3 +1131,9 @@ html[data-theme=light] .ci-host .pc-analyse:hover{background:#e6ff6a;box-shadow:
 @media (max-width:520px){.ci-host .feed-meta-grid,.ci-host .feed-attribution dl{grid-template-columns:1fr}.ci-host .feed-story-links{margin-left:0}}
 @media (prefers-reduced-motion:reduce){.ci-host .feed-page,.ci-host .feed-story,.ci-host .feed-live i,.ci-host .feed-mini-spin{animation:none!important;transition:none!important}}
 @keyframes companyIn{from{opacity:.5;transform:translateY(3px)}to{opacity:1;transform:none}}
+.ci-host .feed-article-skeleton{display:grid;gap:12px;padding:6px 0}
+.ci-host .feed-article-skeleton i{display:block;height:12px;border-radius:6px;background:linear-gradient(90deg,var(--line,rgba(127,127,127,.15)),rgba(127,127,127,.28),var(--line,rgba(127,127,127,.15)));background-size:200% 100%;animation:feedSk 1.2s linear infinite}
+.ci-host .feed-article-skeleton i:nth-child(2){width:92%}
+.ci-host .feed-article-skeleton i:nth-child(3){width:96%}
+.ci-host .feed-article-skeleton i:nth-child(4){width:60%}
+@keyframes feedSk{to{background-position:-200% 0}}

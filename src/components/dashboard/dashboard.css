@@ -158,7 +158,7 @@ html[data-theme=light] .ci-dash{--bg:#f6f6f2;--panel:#fff;--panel2:#efefea;--lin
 .ci-main .pc-face{position:absolute;inset:0;display:flex;flex-direction:column;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;transition:border-color .25s,box-shadow .25s}
 .ci-main .pc-back{transform:rotateY(180deg);background:var(--panel2)}
 .ci-main .pcard:hover .pc-face,.ci-main .pcard:focus-visible .pc-face{border-color:color-mix(in oklab,var(--lime) 45%,var(--line));box-shadow:0 14px 34px -18px color-mix(in oklab,var(--lime) 40%,transparent)}
-.ci-main .pc-top{display:flex;align-items:center;gap:10px;min-width:0}
+.ci-main .pc-top{display:flex;align-items:center;gap:10px;min-width:0;padding-right:32px}
 .ci-main .pc-top img,.ci-main .pc-top .logo{width:40px;height:40px;flex:none;border-radius:10px}
 .ci-main .pc-id{min-width:0}
 .ci-main .pc-id b{display:block;font-weight:600;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -177,6 +177,14 @@ html[data-theme=light] .ci-dash{--bg:#f6f6f2;--panel:#fff;--panel2:#efefea;--lin
 .ci-main .pc-more a.pc-url{color:var(--blue);text-decoration:none;word-break:break-all}
 .ci-main .pc-more a.pc-url:hover{text-decoration:underline}
 .ci-main .pc-open{margin-top:auto;display:flex;justify-content:center;align-items:center;height:36px;border-radius:9px;background:var(--lime);color:#0b0b0c!important;font-weight:600;font-size:13px;text-decoration:none!important}
+/* Back face bottom row: open link takes the width, Analyse stays in the lower-right corner. */
+.ci-main .pc-actions{margin-top:auto;display:flex;align-items:center;gap:8px}
+.ci-main .pc-actions .pc-open{margin-top:0;flex:1}
+/* Flip control: upper-right corner of the visible face. */
+.ci-main .pc-flip{position:absolute;top:11px;right:11px;z-index:3;display:grid;place-items:center;width:26px;height:26px;border-radius:999px;border:1px solid var(--line);background:var(--panel2);color:var(--ink3);cursor:pointer;transition:border-color .18s,color .18s,background .18s}
+.ci-main .pc-flip svg{width:13px;height:13px}
+.ci-main .pc-flip:hover{border-color:color-mix(in oklab,var(--lime) 60%,transparent);color:var(--lime)}
+.ci-main .pc-flip:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
 .ci-main .pc-open:hover{filter:brightness(1.05)}
 /* Static (non-flipping) whitepaper cards: the action button lives on the front. */
 .ci-main .pcard.static{cursor:default;height:292px}

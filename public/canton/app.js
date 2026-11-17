@@ -80,6 +80,7 @@ const gitTag = g => g.repos.length
   ? `<span class="git-tag on" data-tip="${g.repos.length} public repo${g.repos.length > 1 ? 's' : ''} tracked — see the Git tab on the details page"><i></i>Git connected</span>`
   : `<span class="git-tag" data-tip="No public GitHub repositories are linked to this project yet"><i></i>No Git data</span>`;
 const analyseBtn = p => `<button class="pc-analyse" type="button" data-analyse="${esc(p.id)}" aria-label="Analyse ${esc(p.name)}" title="Run a deeper analysis of ${esc(p.name)}"><i class="pa-orb"></i>Analyse</button>`;
+const flipBtn = (p, back) => `<button class="pc-flip" type="button" aria-label="Flip ${esc(p.name)} ${back ? 'back to summary' : 'to details'}" title="${back ? 'Show summary' : 'Show details'}" onclick="event.stopPropagation();this.closest('.pcard').classList.toggle('flipped')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg></button>`;
 const scoreHtml = m => m && m.score != null
   ? `<span class="score" data-tip="${esc(`Momentum ${m.score} / 100 · ${m.weight_covered}% of weight measured${m.missing.length ? ' · missing: ' + m.missing.map(k => COMP_LABEL[k]).join(', ') : ''}`)}">${m.score.toFixed(1)}${m.weight_covered < 100 ? `<small>${m.weight_covered}%</small>` : ''}</span>`
   : `<span class="na" data-tip="${esc(m && m.excluded ? 'Not scored: ' + m.excluded : 'Not scored')}">n/a</span>`;
@@ -282,20 +283,22 @@ function registry(q) {
         const host = u => u.replace(/^https?:\/\//, '').replace(/\/.*$/, '');
         return `<div class="pcard" tabindex="0" role="button" aria-label="${esc(p.name)} — show details" style="--i:${Math.min(i, 24)}"><div class="pc-inner">
         <div class="pc-face pc-front">
-          <div class="pc-top">${logo(p)}<div class="pc-id"><b>${esc(p.name)}</b><span>${dot(v[1])} ${v[0]}</span></div>${analyseBtn(p)}</div>
+          ${flipBtn(p, false)}
+          <div class="pc-top">${logo(p)}<div class="pc-id"><b>${esc(p.name)}</b><span>${dot(v[1])} ${v[0]}</span></div></div>
           <p class="pc-desc">${esc(p.tagline?.text || p.descriptions[0]?.text || 'No description in the source directories.')}</p>
           <div class="pc-tags">${tags.map(t => pill(esc(t))).join(' ') || (p.categories[0] ? pill(esc(p.categories[0])) : '<span class="na">none tagged</span>')}</div>
-          <div class="pc-foot">${gitTag(g)}<span class="pc-hint">Tap for details ↻</span></div>
+          <div class="pc-foot">${gitTag(g)}${analyseBtn(p)}</div>
         </div>
         <div class="pc-face pc-back">
-          <div class="pc-top">${logo(p)}<div class="pc-id"><b>${esc(p.name)}</b><span>${STAGE_LABEL[p.adoption.stage]}</span></div>${analyseBtn(p)}</div>
+          ${flipBtn(p, true)}
+          <div class="pc-top">${logo(p)}<div class="pc-id"><b>${esc(p.name)}</b><span>${STAGE_LABEL[p.adoption.stage]}</span></div></div>
           <div class="pc-more">
             <div><span>Adoption</span><b>${STAGE_LABEL[p.adoption.stage]}${p.adoption.news_mentions ? ` · ${p.adoption.news_mentions} news` : ''}</b></div>
             <div><span>Public code</span><b>${g.repos.length ? `${g.score != null ? g.score.toFixed(1) : '—'} · ${g.repos.length} repos` : 'none linked'}</b></div>
             <div><span>Company URL</span><b>${site ? `<a class="pc-url" href="${esc(site)}" target="_blank" rel="noopener noreferrer">${esc(host(site))}</a>` : 'none'}</b></div>
             <div><span>GitHub URL</span><b>${ghUrl ? `<a class="pc-url" href="${esc(ghUrl)}" target="_blank" rel="noopener noreferrer">${esc(ghUrl.replace(/^https?:\/\/(www\.)?github\.com\//, ''))}</a>` : 'none'}</b></div>
           </div>
-          <a class="pc-open" href="#/project/${p.id}">Open project →</a>
+          <div class="pc-actions"><a class="pc-open" href="#/project/${p.id}">Open project →</a>${analyseBtn(p)}</div>
         </div>
       </div></div>`; }).join('')}</div>${moreBtn}`;
       box.querySelectorAll('.pcard').forEach(c => {

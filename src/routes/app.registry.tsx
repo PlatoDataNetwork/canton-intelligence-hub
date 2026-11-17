@@ -73,6 +73,8 @@ function RegistryPage() {
   const tags = (p: Project) => [...p.roles.filter((r) => !r.startsWith("Apps (")), ...p.utilities].slice(0, 3);
   const more = rows.length > n && <div className="reg-more"><button className="more" onClick={() => setN(n + 60)}>Show {Math.min(60, rows.length - n)} more</button></div>;
   const AnalyseBtn = ({ p }: { p: Project }) => <button className="pc-analyse" type="button" aria-label={`Analyse ${p.name}`} title={`Run a deeper analysis of ${p.name}`} onClick={(e) => { e.stopPropagation(); analyse(p, gh(p.id)); }}><i className="pa-orb" />Analyse</button>;
+  /** Explicit flip control, pinned to the upper-right corner of whichever face is showing. */
+  const FlipBtn = ({ p, back, onFlip }: { p: Project; back: boolean; onFlip: () => void }) => <button type="button" className="pc-flip" aria-label={`Flip ${p.name} ${back ? "back to summary" : "to details"}`} title={back ? "Show summary" : "Show details"} onClick={(e) => { e.stopPropagation(); onFlip(); }}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8" /><path d="M21 3v5h-5" /></svg></button>;
 
   return (
     <main>
@@ -110,20 +112,22 @@ function RegistryPage() {
                   onKeyDown={(e) => { if ((e.key === "Enter" || e.key === " ") && e.target === e.currentTarget) { e.preventDefault(); flip(); } }}>
                   <div className="pc-inner">
                     <div className="pc-face pc-front">
-                      <div className="pc-top"><Logo p={p} /><div className="pc-id"><b>{p.name}</b>{p.focus && <button type="button" className="pc-util" aria-pressed={focusF === p.focus} title={`${p.name} focuses on ${p.focus}. Click to show only ${p.focus} projects; click again to clear.`} onClick={(e) => { e.stopPropagation(); setN(60); setFocusF(focusF === p.focus ? "" : p.focus!); }}>{p.focus}</button>}</div><AnalyseBtn p={p} /></div>
+                      <FlipBtn p={p} back={false} onFlip={flip} />
+                      <div className="pc-top"><Logo p={p} /><div className="pc-id"><b>{p.name}</b>{p.focus && <button type="button" className="pc-util" aria-pressed={focusF === p.focus} title={`${p.name} focuses on ${p.focus}. Click to show only ${p.focus} projects; click again to clear.`} onClick={(e) => { e.stopPropagation(); setN(60); setFocusF(focusF === p.focus ? "" : p.focus!); }}>{p.focus}</button>}</div></div>
                       <p className="pc-desc">{p.tagline?.text || p.descriptions[0]?.text || "No description in the source directories."}</p>
                       <div className="pc-tags">{tags(p).length ? tags(p).map((t) => <span key={t} className="pill">{t}</span>) : p.categories[0] ? <span className="pill">{p.categories[0]}</span> : <span className="na">none tagged</span>}</div>
-                      <div className="pc-foot"><GitTag g={g} /><span className="pc-hint">Tap for details ↻</span></div>
+                      <div className="pc-foot"><GitTag g={g} /><AnalyseBtn p={p} /></div>
                     </div>
                     <div className="pc-face pc-back">
-                      <div className="pc-top"><Logo p={p} /><div className="pc-id"><b>{p.name}</b><span>{STAGE_LABEL[p.adoption.stage]}</span></div><AnalyseBtn p={p} /></div>
+                      <FlipBtn p={p} back onFlip={flip} />
+                      <div className="pc-top"><Logo p={p} /><div className="pc-id"><b>{p.name}</b><span>{STAGE_LABEL[p.adoption.stage]}</span></div></div>
                       <div className="pc-more">
                         <div><span>Adoption</span><b>{STAGE_LABEL[p.adoption.stage]}{p.adoption.news_mentions ? ` · ${p.adoption.news_mentions} news` : ""}</b></div>
                         <div><span>Public code</span><b>{g.repos ? `${g.score != null ? g.score.toFixed(1) : "—"} · ${g.repos} repos` : "none linked"}</b></div>
                         <div><span>Company URL</span><b>{site ? <a className="pc-url" href={site} target="_blank" rel="noopener noreferrer">{hostOf(site)}</a> : "none"}</b></div>
                         <div><span>GitHub URL</span><b>{ghUrl ? <a className="pc-url" href={ghUrl} target="_blank" rel="noopener noreferrer">{ghUrl.replace(/^https?:\/\/(www\.)?github\.com\//, "")}</a> : "none"}</b></div>
                       </div>
-                      <Link className="pc-open" to="/app/$" params={{ _splat: `project/${p.id}` }}>Open project →</Link>
+                      <div className="pc-actions"><Link className="pc-open" to="/app/$" params={{ _splat: `project/${p.id}` }}>Open project →</Link><AnalyseBtn p={p} /></div>
                     </div>
                   </div>
                 </div>
