@@ -61,26 +61,7 @@ export function normaliseArticle(payload: unknown, requestedUrl: string) {
   };
 }
 
-export async function scrapeArticle(url: string) {
-  const apiKey = process.env["FIRECRAWL_API_KEY"];
-  if (!apiKey) throw new ArticleScrapeError("Full-article retrieval is not configured.", 503);
-
-  const response = await fetch("https://api.firecrawl.dev/v2/scrape", {
-    method: "POST",
-    headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ url, formats: ["markdown"], onlyMainContent: true, waitFor: 1500 }),
-  });
-
-  if (!response.ok) {
-    const body = await response.text().catch(() => "");
-    console.error(`Firecrawl article scrape failed [${response.status}]: ${body.slice(0, 600)}`);
-    let providerMessage = body.slice(0, 600);
-    try {
-      const parsed = JSON.parse(body) as { error?: unknown; message?: unknown };
-      providerMessage = text(parsed.error, 600) || text(parsed.message, 600) || providerMessage;
-    } catch { /* plain-text provider error */ }
-    throw new ArticleScrapeError(`Article source request failed (HTTP ${response.status})${providerMessage ? `: ${providerMessage}` : ""}`, response.status);
-  }
-
-  return normaliseArticle(await response.json().catch(() => null), url);
+export async function scrapeArticle(_url: string): Promise<ReturnType<typeof normaliseArticle>> {
+  // External page reading is switched off; only stored articles are served.
+  throw new ArticleScrapeError("This story is not available yet.", 404);
 }

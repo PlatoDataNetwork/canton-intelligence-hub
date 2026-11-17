@@ -15,8 +15,16 @@ export const Route = createFileRoute("/api/public/feed-items")({
         });
         const { data, error } = await db.from("feed_items").select("id,url,title,description,host,source_type,project_ids,published_at,fetched_at,meta").order("published_at", { ascending: false, nullsFirst: false }).limit(1500);
         if (error) return Response.json({ error: "Feed is unavailable right now." }, { status: 502 });
+        // Only stories that already have a stored rewrite are shown.
+        const urls = (data ?? []).map((d) => d.url).filter(Boolean);
+        const ok = new Set<string>();
+        for (let i = 0; i < urls.length; i += 200) {
+          const { data: rows } = await db.rpc("feed_rewritten_urls", { _urls: urls.slice(i, i + 200) });
+          for (const r of (rows ?? []) as unknown as (string | { feed_rewritten_urls: string })[]) ok.add(typeof r === "string" ? r : r.feed_rewritten_urls);
+        }
+        const items = (data ?? []).filter((d) => ok.has(d.url));
         const githubProjects = [...new Set((sources as { github: { projectIds: string[] }[] }).github.flatMap((g) => g.projectIds))];
-        return Response.json({ items: data, githubProjects }, { headers: { "Cache-Control": "public, max-age=30", "Access-Control-Allow-Origin": "*" } });
+        return Response.json({ items, githubProjects }, { headers: { "Cache-Control": "public, max-age=30", "Access-Control-Allow-Origin": "*" } });
       },
     },
   },

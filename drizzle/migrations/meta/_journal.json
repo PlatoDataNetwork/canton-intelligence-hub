@@ -64,6 +64,13 @@
       "when": 1794850939787,
       "tag": "0008_sip_pages_tables",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1794909881122,
+      "tag": "0009_feed_rewritten_urls",
+      "breakpoints": true
     }
   ]
 }

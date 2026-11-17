@@ -101,8 +101,8 @@ const handler = async (req: Request): Promise<Response> => {
       );
     }
 
-    const FIRECRAWL_API_KEY = process.env["FIRECRAWL_API_KEY"];
-    if (!FIRECRAWL_API_KEY) throw new Error("FIRECRAWL_API_KEY is not configured");
+    return new Response(JSON.stringify({ error: "Live data is unavailable." }), { status: 503, headers: { ...corsHeaders, "Content-Type": "application/json" } });
+    const FIRECRAWL_API_KEY = "";
 
     const targetUrl = `https://www.strategy.com${path}`;
     const fcRes = await fetch("https://api.firecrawl.dev/v2/scrape", {
