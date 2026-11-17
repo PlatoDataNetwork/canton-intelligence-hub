@@ -432,3 +432,20 @@ html[data-theme=light] .site-hero::after { background: radial-gradient(ellipse a
 .intel-body .intel-list { padding-left: 0; list-style: none; }
 .intel-body .intel-list li { margin-bottom: 16px; line-height: 1.75; }
 .intel-body .intel-list li::marker { color: var(--primary); }
+
+/* Intelligence story: topic/provenance grid and attribution box, matching the dashboard feed reader. */
+.intel-meta-grid{display:grid;grid-template-columns:1fr 1fr;margin-top:32px;border:1px solid color-mix(in oklab,currentColor 14%,transparent);border-radius:14px;overflow:hidden}
+.intel-meta-grid>div{padding:16px 20px;border-bottom:1px solid color-mix(in oklab,currentColor 14%,transparent);display:grid;gap:6px}
+.intel-meta-grid>div:nth-child(1){border-right:1px solid color-mix(in oklab,currentColor 14%,transparent)}
+.intel-meta-grid>div.wide{grid-column:1/-1;border-bottom:0}
+.intel-meta-grid span:first-child,.intel-attr dt{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted-foreground)}
+.intel-meta-grid b{font-weight:500}
+.intel-chip{display:inline-block;padding:3px 12px;border:1px solid color-mix(in oklab,var(--primary) 50%,transparent);border-radius:999px;font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+.intel-attr{margin-top:20px;border:1px solid color-mix(in oklab,currentColor 14%,transparent);border-radius:14px;padding:24px 22px}
+.intel-attr h3{font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin:0 0 16px}
+.intel-attr dl{display:grid;grid-template-columns:1fr 1fr;gap:14px 24px;margin:0}
+.intel-attr dl>div.wide{grid-column:1/-1}
+.intel-attr dd{margin:4px 0 0;overflow-wrap:anywhere}
+.intel-attr dd.strong{font-size:17px}.intel-attr dd.name{font-size:17px;font-weight:700}
+.intel-attr .dmca{margin:18px 0 0;padding-top:16px;border-top:1px solid color-mix(in oklab,currentColor 14%,transparent);color:var(--muted-foreground);font-size:14px;line-height:1.7}
+@media (max-width:640px){.intel-meta-grid,.intel-attr dl{grid-template-columns:1fr}.intel-meta-grid>div:nth-child(1){border-right:0}}

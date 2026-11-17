@@ -60,6 +60,22 @@ export const Route = createFileRoute("/intelligence_/$slug")({
 const KIND: Record<string, string> = { github: "GitHub", muse: "INFINITI BRIEFING", search: "News", site: "Website" };
 const fmt = (d: string | null) => (d ? new Date(d).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" }) : "Date unavailable");
 
+// Same topic rules and date stamp as the dashboard Signal Feed reader, so both pages match.
+function topicOf(i: Item) {
+  const t = `${i.title} ${i.description || ""}`.toLowerCase();
+  if (/sec\b|regulat|commodity|compliance|legal|policy/.test(t)) return "Regulation";
+  if (/partner|collaborat|integrat|joins|adopt/.test(t)) return "Partnerships";
+  if (/hack|exploit|security|outage|vulnerab|risk/.test(t)) return "Security";
+  if (/fund|raise|invest|grant|valuation|acqui/.test(t)) return "Funding";
+  if (/launch|release|product|mainnet|pilot|deploy|upgrade|ship/.test(t)) return "Product";
+  return "Ecosystem";
+}
+function stamp(d: string | null) {
+  if (!d) return "Date unavailable";
+  const dt = new Date(d);
+  return `${dt.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })} · ${dt.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZoneName: "short" })}`;
+}
+
 function inline(s: string): ReactNode[] {
   const out: ReactNode[] = [];
   const re = /\[([^\]]+)\]\((https?:[^)\s]+)\)|\*\*([^*]+)\*\*/g;
@@ -147,10 +163,20 @@ function Story() {
               {article && <Markdown text={article.markdown} skip={item.title} />}
               {article?.truncated && <p className="site-p">This source was too long to show in full. Open the original for the complete page.</p>}
             </div>
-            <section className="site-card" style={{ marginTop: 32 }}>
+            <section className="intel-meta-grid">
+              <div><span>Topic</span><b>{topicOf(item)}</b></div>
+              <div><span>Provenance</span><b>Live web scan, matched against the project registry</b></div>
+              <div className="wide"><span>Scope</span><div><span className="intel-chip">Canton Network</span></div></div>
+            </section>
+            <section className="intel-attr">
               <h3>Sources &amp; attribution</h3>
-              <p>Published {fmt(item.published_at || item.fetched_at)}{item.host ? ` by ${item.host}` : ""}. Source: <a href={article?.sourceUrl || item.url} target="_blank" rel="noopener noreferrer">{article?.sourceUrl || item.url}</a></p>
-              <p>This story summarizes the reporting of the publisher named above and links to the original. All rights in the underlying reporting remain with that publisher.</p>
+              <dl>
+                <div><dt>Published</dt><dd className="strong">{stamp(item.published_at || item.fetched_at)}</dd></div>
+                <div><dt>Source</dt><dd className="name">{item.host || "Source"}</dd></div>
+                <div><dt>Publisher</dt><dd>{item.host ? <a href={`https://${item.host}`} target="_blank" rel="noopener noreferrer">{item.host}</a> : "The publisher did not list a web address."}</dd></div>
+                <div className="wide"><dt>Source URL</dt><dd>{item.url ? <a href={item.url} target="_blank" rel="noopener noreferrer">{item.url}</a> : "The feed did not publish this story's article address."}</dd></div>
+              </dl>
+              <p className="dmca">Full attribution under the Digital Millennium Copyright Act (DMCA), 17 U.S.C. § 512: this article is an original report by Infiniti Intelligence that summarizes the reporting of the publishers named above, links to their original work, and reproduces no protected expression beyond brief factual reference and in-line attribution (“according to {item.host || "Source"}”). All rights in the underlying reporting remain with the publishers listed; nothing here implies endorsement by or affiliation with them. Rights holders may request correction, update or removal through the contact address published at infiniti.w3ai.io.</p>
             </section>
           </>
         )}
