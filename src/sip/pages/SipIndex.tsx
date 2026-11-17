@@ -1,6 +1,6 @@
-// @ts-nocheck — imported SIP code, kept close to the source project.
-// /sip-index — Saylor Index Protocol explainer + live index price.
-// The pricing engine is shared with the SIP Oracle (/oracle) so that
+// @ts-nocheck — imported CIP code, kept close to the source project.
+// /cip-index — Saylor Index Protocol explainer + live index price.
+// The pricing engine is shared with the CIP Oracle (/oracle) so that
 // the two surfaces are always perfectly consistent.
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "@/sip/router-shim";
@@ -184,7 +184,7 @@ const ConstituentCard = ({
               snap={snap}
             />
             <Link
-              to={`/sip-stack?ticker=${c.ticker}`}
+              to={`/cip-stack?ticker=${c.ticker}`}
               className="inline-flex h-6 items-center gap-1 rounded-md border border-border px-2 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground"
             >
               Page <ArrowUpRight className="h-3 w-3" />
@@ -198,13 +198,13 @@ const ConstituentCard = ({
 
 const SipIndex = () => {
   useRouteSeoOverride({
-    title: "SIP Index — Live Price & Constituents",
+    title: "CIP Index — Live Price & Constituents",
     description:
       "Live Saylor Index Protocol price, constituents, sentiment, and inception chart — the benchmark for the Strategy ecosystem.",
   });
   useEffect(() => {
     setSipIndexDatasetJsonLd();
-    return () => upsertNamedJsonLd("sip-index-dataset", null);
+    return () => upsertNamedJsonLd("cip-index-dataset", null);
   }, []);
   const [quotes, setQuotes] = useState<YahooQuote[]>([]);
   const baseline = SIP_INDEX_INCEPTION_BASELINE;
@@ -296,7 +296,7 @@ const SipIndex = () => {
                   </span>
                 </h1>
                 <p className="mt-4 max-w-xl text-base text-muted-foreground">
-                  SIP is a dollar-weighted basket of MSTR, BTC and the four Strategy preferreds
+                  CIP is a dollar-weighted basket of MSTR, BTC and the four Strategy preferreds
                   (STRC, STRD, STRK, STRF) — equal $ allocated to each leg at the
                   May 1, 2026 inception and held thereafter, so one ticker captures the full
                   surface area of Saylor&rsquo;s Bitcoin treasury thesis.
@@ -305,19 +305,19 @@ const SipIndex = () => {
                   <Button asChild size="lg" variant="outline" className="gap-2">
                     <Link to="/sip-signals">
                       <Activity className="h-4 w-4" />
-                      SIP Signals
+                      CIP Signals
                     </Link>
                   </Button>
                   <Button asChild size="lg" variant="outline" className="gap-2">
                     <Link to="/sip-token">
                       <Coins className="h-4 w-4" />
-                      SIP Token
+                      CIP Token
                     </Link>
                   </Button>
                   <Button asChild size="lg" className="gap-2">
                     <Link to="/oracle">
                       <Eye className="h-4 w-4" />
-                      SIP Oracle
+                      CIP Oracle
                       <ArrowRight className="h-4 w-4" />
                     </Link>
                   </Button>
@@ -329,7 +329,7 @@ const SipIndex = () => {
                 <CardContent className="p-6">
                   <div className="flex items-center justify-between">
                     <span className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
-                      SIP Index · live
+                      CIP Index · live
                     </span>
                     <Badge
                       variant="outline"
@@ -384,7 +384,7 @@ const SipIndex = () => {
                       <div className="mt-3 flex items-center justify-between rounded-md border border-border/60 bg-background/40 px-3 py-2">
                         <div className="flex flex-col">
                           <span className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
-                            Since SIP Inception
+                            Since CIP Inception
                           </span>
                           <span className="text-[10px] text-muted-foreground">
                             {SIP_INDEX_INCEPTION_LABEL} → today
@@ -418,11 +418,11 @@ const SipIndex = () => {
           </div>
         </section>
 
-        {/* ---------------- WHAT IS SIP ---------------- */}
+        {/* ---------------- WHAT IS CIP ---------------- */}
         <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
           <div className="mb-8 max-w-3xl">
             <div className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">
-              What is the SIP Index?
+              What is the CIP Index?
             </div>
             <h2 className="mt-2 text-2xl font-bold text-foreground sm:text-3xl">
               One ticker for the entire Saylor stack.
@@ -430,7 +430,7 @@ const SipIndex = () => {
             <p className="mt-3 text-sm text-muted-foreground">
               Owning &ldquo;Bitcoin via Saylor&rdquo; isn&rsquo;t a single trade — it&rsquo;s
               MSTR equity, the Bitcoin spot it sits on, and the preferred capital stack that
-              funds the next purchase. SIP collapses that surface into one normalised price so
+              funds the next purchase. CIP collapses that surface into one normalised price so
               traders, treasuries and oracles have a single number to reference.
             </p>
           </div>
@@ -449,7 +449,7 @@ const SipIndex = () => {
               },
               {
                 icon: Workflow,
-                title: "Powers the SIP Oracle",
+                title: "Powers the CIP Oracle",
                 body: "The same index value drives sentiment, probability and breakout scores in real time.",
               },
             ].map((c) => (
@@ -489,7 +489,7 @@ const SipIndex = () => {
                   How the index is priced.
                 </h2>
                 <p className="mt-3 text-sm text-muted-foreground">
-                  The SIP Index is dollar-weighted. Each constituent is allocated exactly
+                  The CIP Index is dollar-weighted. Each constituent is allocated exactly
                   1/6 of the $1,000 notional on May 1, 2026 (the inception baseline), and
                   the implied unit count for each leg is held fixed thereafter — no daily
                   rebalancing, no dividend accrual layered into the print.
@@ -537,7 +537,7 @@ const SipIndex = () => {
                     <div>
                       <div className="font-semibold text-foreground">Feed the Oracle</div>
                       <div className="text-muted-foreground">
-                        Same number drives the SIP Oracle&rsquo;s sentiment + probability model.
+                        Same number drives the CIP Oracle&rsquo;s sentiment + probability model.
                       </div>
                     </div>
                   </li>
@@ -552,7 +552,7 @@ const SipIndex = () => {
                 <CardContent className="space-y-4">
                   <div className="rounded-lg border border-border bg-background p-4 font-mono text-sm">
                     <div className="text-muted-foreground">
-                      // SIP Index value (dollar-weighted, buy-and-hold)
+                      // CIP Index value (dollar-weighted, buy-and-hold)
                     </div>
                     <div className="mt-1 text-foreground">
                       Index = {fmt(SIP_INDEX_BASE, 0)} × (1/6) · Σ (<span className="text-primary">priceᵢ,t</span> / <span className="text-primary">priceᵢ,base</span>)
@@ -614,7 +614,7 @@ const SipIndex = () => {
             <div className="mb-4 flex items-center gap-3">
               <Activity className="h-4 w-4 text-primary" />
               <h2 className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
-                SIP Index — Reference Chart
+                CIP Index — Reference Chart
               </h2>
               <div className="h-px flex-1 bg-border" />
             </div>
@@ -626,10 +626,10 @@ const SipIndex = () => {
               />
             </div>
             <p className="mt-3 text-[11px] text-muted-foreground">
-              Anchor symbol: NASDAQ:MSTR · watchlist mirrors the six SIP constituents. For the
+              Anchor symbol: NASDAQ:MSTR · watchlist mirrors the six CIP constituents. For the
               live composite value and probability scoring, open the{" "}
               <Link to="/oracle" className="text-primary underline-offset-4 hover:underline">
-                SIP Oracle
+                CIP Oracle
               </Link>
               .
             </p>
@@ -653,19 +653,19 @@ const SipIndex = () => {
                 <Button asChild variant="outline" className="gap-2">
                   <Link to="/sip-signals">
                     <Activity className="h-4 w-4" />
-                    SIP Signals
+                    CIP Signals
                   </Link>
                 </Button>
                 <Button asChild variant="outline" className="gap-2">
                   <Link to="/sip-token">
                     <Coins className="h-4 w-4" />
-                    SIP Token
+                    CIP Token
                   </Link>
                 </Button>
                 <Button asChild className="gap-2">
                   <Link to="/oracle">
                     <Eye className="h-4 w-4" />
-                    SIP Oracle
+                    CIP Oracle
                     <ArrowRight className="h-4 w-4" />
                   </Link>
                 </Button>

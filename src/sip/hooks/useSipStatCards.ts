@@ -1,8 +1,8 @@
-// @ts-nocheck — imported SIP code, kept close to the source project.
+// @ts-nocheck — imported CIP code, kept close to the source project.
 // Single source of truth for the "live stat card" row used on /community and
-// inside the Ask SIP overlay. Pulls the canonical live snapshot from
-// `useSipSnapshot` (same hook that powers /sip-index, /sip-token, /oracle and
-// the Ask SIP drawer) plus the bundled SIP daily history for sparklines —
+// inside the Ask CIP overlay. Pulls the canonical live snapshot from
+// `useSipSnapshot` (same hook that powers /cip-index, /sip-token, /oracle and
+// the Ask CIP drawer) plus the bundled CIP daily history for sparklines —
 // so every surface shows IDENTICAL numbers and series.
 import { useMemo } from "react";
 import { Activity, Coins, LineChart, type LucideIcon } from "lucide-react";
@@ -30,7 +30,7 @@ export interface UseSipStatCardsOptions {
   /** Include the BTC card alongside the active ticker. Ignored when `allTickers` is true. */
   includeBtc?: boolean;
   /**
-   * Render the full 8-card grid: SIP Index, $SIP Token, BTC, MSTR (row 1)
+   * Render the full 8-card grid: CIP Index, $CIP Token, BTC, MSTR (row 1)
    * and STRC, STRD, STRK, STRF (row 2). Overrides `ticker` / `includeBtc`.
    */
   allTickers?: boolean;
@@ -83,8 +83,8 @@ export function useSipStatCards(opts: UseSipStatCardsOptions = {}) {
     };
 
     const indexCard: SipStatCard = {
-      id: "sip-index",
-      label: "SIP Index · Live",
+      id: "cip-index",
+      label: "CIP Index · Live",
       Icon: Activity,
       value: loading
         ? "—"
@@ -98,7 +98,7 @@ export function useSipStatCards(opts: UseSipStatCardsOptions = {}) {
     };
     const tokenCard: SipStatCard = {
       id: "sip-token",
-      label: "$SIP Token · Live",
+      label: "$CIP Token · Live",
       Icon: Coins,
       value: loading ? "—" : fmtUsd(tokenPrice, 4),
       sub: "Pegged · Index / 10,000",
@@ -107,7 +107,7 @@ export function useSipStatCards(opts: UseSipStatCardsOptions = {}) {
     };
 
     if (allTickers) {
-      // Row 1: SIP Index, SIP Token, BTC, MSTR
+      // Row 1: CIP Index, CIP Token, BTC, MSTR
       // Row 2: STRC, STRD, STRK, STRF
       return [
         indexCard,

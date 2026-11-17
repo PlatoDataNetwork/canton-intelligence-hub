@@ -1,17 +1,17 @@
-// Minimal react-router-dom compatibility layer so the imported SIP pages run on TanStack Router.
+// Minimal react-router-dom compatibility layer so the imported CIP pages run on TanStack Router.
 import { forwardRef, useEffect, type AnchorHTMLAttributes } from "react";
 import { useRouter, useRouterState } from "@tanstack/react-router";
 
 const MAP: Array<[string, string]> = [
-  ["/sentiment", "/app/sip-sentiment"],
-  ["/analyst", "/app/sip-sentiment"],
-  ["/sip-index", "/app/sip-index"],
-  ["/media", "/app/sip-media"],
-  ["/sip-stack", "/app/sip-stack"],
-  ["/oracle", "/app/sip-oracle"],
+  ["/sentiment", "/app/cip-sentiment"],
+  ["/analyst", "/app/cip-sentiment"],
+  ["/cip-index", "/app/cip-index"],
+  ["/media", "/app/cip-media"],
+  ["/cip-stack", "/app/cip-stack"],
+  ["/oracle", "/app/cip-oracle"],
 ];
 
-/** Old SIP path -> path inside this app. Unknown SIP paths fall back to SIP Index. */
+/** Old CIP path -> path inside this app. Unknown CIP paths fall back to CIP Index. */
 export function mapPath(to: string): string {
   if (/^https?:/.test(to) || to.startsWith("/app/")) return to;
   const [path, rest = ""] = to.split(/(?=[?#])/);
@@ -19,7 +19,7 @@ export function mapPath(to: string): string {
   for (const [from, dest] of MAP) {
     if (clean === from || clean.startsWith(from + "/")) return dest + clean.slice(from.length) + rest;
   }
-  return "/app/sip-index";
+  return "/app/cip-index";
 }
 function unmap(pathname: string): string {
   for (const [from, dest] of MAP) if (from !== "/analyst" && pathname.startsWith(dest)) return from + pathname.slice(dest.length);
@@ -41,7 +41,7 @@ export function useLocation() {
 }
 export function useParams<T extends Record<string, string | undefined> = Record<string, string | undefined>>(): T {
   const parts = useLocation().pathname.split("/").filter(Boolean);
-  return { channel: parts[0] === "media" ? parts[1] : undefined, ticker: parts[0] === "sip-stack" ? parts[1] : undefined } as unknown as T;
+  return { channel: parts[0] === "media" ? parts[1] : undefined, ticker: parts[0] === "cip-stack" ? parts[1] : undefined } as unknown as T;
 }
 export function useSearchParams(): [URLSearchParams, (next: URLSearchParams | Record<string, string>, o?: { replace?: boolean }) => void] {
   const router = useRouter();

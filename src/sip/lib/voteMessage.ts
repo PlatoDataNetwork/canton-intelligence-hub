@@ -1,4 +1,4 @@
-// @ts-nocheck — imported SIP code, kept close to the source project.
+// @ts-nocheck — imported CIP code, kept close to the source project.
 // Builds the human-readable message wallets sign before casting a sentiment vote.
 // Includes chain id, domain (anti-phishing), nonce (replay protection) and a
 // plain-English statement so anyone re-reading the signature can verify intent.
@@ -50,7 +50,7 @@ export function buildVoteMessage(input: VoteMessageInput): BuiltVoteMessage {
     action,
     chainId,
     displayLabel,
-    header = "SIP Sentiment Vote",
+    header = "CIP Sentiment Vote",
     statement,
   } = input;
 

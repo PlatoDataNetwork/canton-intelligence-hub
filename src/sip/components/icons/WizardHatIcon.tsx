@@ -1,4 +1,4 @@
-// @ts-nocheck — imported SIP code, kept close to the source project.
+// @ts-nocheck — imported CIP code, kept close to the source project.
 import { cn } from "@/sip/lib/utils";
 
 const WizardHatIcon = ({ className }: { className?: string }) => (

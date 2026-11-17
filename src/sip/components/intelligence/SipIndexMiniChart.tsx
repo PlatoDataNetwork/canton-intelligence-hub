@@ -1,7 +1,7 @@
-// @ts-nocheck — imported SIP code, kept close to the source project.
-// Compact SIP Index sparkline used inside the "Ask SIP" drawer.
+// @ts-nocheck — imported CIP code, kept close to the source project.
+// Compact CIP Index sparkline used inside the "Ask CIP" drawer.
 // Builds a 30-day indexed series from constituent daily candles using the
-// same `sipIndexValueFromReturns` model as /sip-index, so the line matches
+// same `sipIndexValueFromReturns` model as /cip-index, so the line matches
 // the canonical chart on a much smaller surface.
 import { useEffect, useMemo, useState } from "react";
 import { Area, AreaChart, ResponsiveContainer, Tooltip, YAxis } from "recharts";
@@ -143,7 +143,7 @@ const SipIndexMiniChart = ({ liveValue }: { liveValue?: number }) => {
                   minimumFractionDigits: 2,
                   maximumFractionDigits: 2,
                 }),
-                "SIP Index",
+                "CIP Index",
               ]}
             />
             <Area

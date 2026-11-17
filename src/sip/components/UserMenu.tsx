@@ -1,4 +1,4 @@
-// @ts-nocheck — imported SIP code, kept close to the source project.
+// @ts-nocheck — imported CIP code, kept close to the source project.
 // Header avatar + dropdown for the signed-in user.
 // Shows Sign in / Sign up buttons when not authenticated.
 import { useEffect, useState } from "react";
@@ -56,7 +56,7 @@ const UserMenu = () => {
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-56 bg-popover">
         <DropdownMenuLabel className="space-y-0.5">
-          <p className="text-sm font-medium truncate">{displayName || "SIP user"}</p>
+          <p className="text-sm font-medium truncate">{displayName || "CIP user"}</p>
           <p className="text-xs text-muted-foreground truncate">{user.email}</p>
         </DropdownMenuLabel>
         <DropdownMenuSeparator />
@@ -70,7 +70,7 @@ const UserMenu = () => {
           <Settings className="w-4 h-4 mr-2" /> Settings
         </DropdownMenuItem>
         {isAdmin && (
-          <DropdownMenuItem onClick={() => navigate("/SIP-Admin")} className="cursor-pointer">
+          <DropdownMenuItem onClick={() => navigate("/CIP-Admin")} className="cursor-pointer">
             <Settings className="w-4 h-4 mr-2" /> Management
           </DropdownMenuItem>
         )}

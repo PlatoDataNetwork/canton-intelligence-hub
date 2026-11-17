@@ -1,4 +1,4 @@
-// @ts-nocheck — imported SIP code, kept close to the source project.
+// @ts-nocheck — imported CIP code, kept close to the source project.
 // Lightweight inline SVG sparkline used inside the /community stat cards.
 // No tooltips, no axes — just the price trace. Auto-colors by net direction.
 import { useMemo } from "react";

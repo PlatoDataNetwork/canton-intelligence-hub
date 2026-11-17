@@ -1,4 +1,4 @@
-// @ts-nocheck — imported SIP code, kept close to the source project.
+// @ts-nocheck — imported CIP code, kept close to the source project.
 import * as React from "react";
 import * as SliderPrimitive from "@radix-ui/react-slider";
 

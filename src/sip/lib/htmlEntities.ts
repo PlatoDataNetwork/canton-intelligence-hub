@@ -1,4 +1,4 @@
-// @ts-nocheck — imported SIP code, kept close to the source project.
+// @ts-nocheck — imported CIP code, kept close to the source project.
 // Decode common HTML entities that upstream feeds (YouTube API, RSS, news
 // providers) frequently return in titles/snippets. Handles named entities,
 // decimal (&#39;) and hex (&#x27;) numeric refs.

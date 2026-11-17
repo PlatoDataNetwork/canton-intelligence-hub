@@ -1,11 +1,11 @@
-// @ts-nocheck — imported SIP code, kept close to the source project.
-// Shared SIP Index pricing & sentiment model.
-// Used by /sip-index (explanation + price) and /oracle Oracle (dashboard).
+// @ts-nocheck — imported CIP code, kept close to the source project.
+// Shared CIP Index pricing & sentiment model.
+// Used by /cip-index (explanation + price) and /oracle Oracle (dashboard).
 // Single source of truth so both surfaces always show identical values.
 import { ANALYST_SYMBOLS } from "@/sip/lib/analystSymbols";
 import type { YahooQuote } from "@/sip/lib/yahoo";
 
-/** Equal-weight basket of the 6 core SIP constituents (~16.67% each). */
+/** Equal-weight basket of the 6 core CIP constituents (~16.67% each). */
 const SIP_WEIGHT = 1 / 6;
 export const SIP_INDEX_WEIGHTS: Record<string, number> = {
   MSTR: SIP_WEIGHT,
@@ -42,7 +42,7 @@ export const SIP_INDEX_INCEPTION_BASELINE: Record<string, number> = {
 };
 
 /**
- * $SIP Token Price (USD) = SIP Index Value / SIP_PEG_RATIO.
+ * $CIP Token Price (USD) = CIP Index Value / SIP_PEG_RATIO.
  * Single source of truth — import this everywhere instead of redeclaring.
  */
 export const SIP_PEG_RATIO = 10_000;
@@ -133,7 +133,7 @@ export const SIP_REBALANCE_ALPHA = 9;
 
 /**
  * Canonical dollar-weighted index value from per-leg returns vs the May 1,
- * 2026 baseline. Returns the SIP index value in points (base = 1000).
+ * 2026 baseline. Returns the CIP index value in points (base = 1000).
  *
  *   value = 1000 · (1/6) · Σ (1 + return_i)
  *         = 1000 · (1 + (1/6) · Σ return_i)
@@ -290,7 +290,7 @@ export function sipSentimentScore(changePct: number): number {
 }
 
 /**
- * Composite sentiment for a single SIP constituent.
+ * Composite sentiment for a single CIP constituent.
  * Blends the inception-anchored return (60%) with the trailing 24h move (40%)
  * so the slider reacts to today's print but is anchored to the longer trend.
  * Both legs are clamped at ±20% before the blend, then mapped to 0–100.
@@ -306,7 +306,7 @@ export function sipConstituentSentimentScore(
 }
 
 /**
- * Composite sentiment for the SIP Index as a whole.
+ * Composite sentiment for the CIP Index as a whole.
  * Blends the since-inception return (60%) with the trailing 24H move (40%)
  * — same weighting used per-constituent — so the main gauge stays in sync
  * with the "since May 1, 2026" label displayed alongside it. Without this

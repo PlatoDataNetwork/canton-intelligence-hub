@@ -1,4 +1,4 @@
-// @ts-nocheck — imported SIP code, kept close to the source project.
+// @ts-nocheck — imported CIP code, kept close to the source project.
 /**
  * Lightweight SEO/meta helper for SPA route changes.
  *
@@ -10,11 +10,11 @@
  */
 
 const DEFAULTS = {
-  title: "Saylor Index Protocol (SIP)",
+  title: "Saylor Index Protocol (CIP)",
   description:
-    "Saylor Index Protocol (SIP) is a decentralized, open-source financial intelligence platform tracking MSTR, Bitcoin, and the Strategy ecosystem with live research, market data, and AI analysis.",
+    "Saylor Index Protocol (CIP) is a decentralized, open-source financial intelligence platform tracking MSTR, Bitcoin, and the Strategy ecosystem with live research, market data, and AI analysis.",
   image: "https://sip.w3ai.io/social-card.jpg",
-  siteName: "Saylor Index Protocol (SIP)",
+  siteName: "Saylor Index Protocol (CIP)",
 };
 
 type SeoInput = {
@@ -124,7 +124,7 @@ function ensureDescriptionLength(desc: string): string {
 }
 
 export function setPageSeo(input: SeoInput) {
-  const title = input.title ? `${input.title} — SIP` : DEFAULTS.title;
+  const title = input.title ? `${input.title} — CIP` : DEFAULTS.title;
   const description = ensureDescriptionLength(input.description || DEFAULTS.description);
   const image = input.image || DEFAULTS.image;
   const url = toCanonicalUrl(input.url);
@@ -235,44 +235,44 @@ export function upsertNamedJsonLd(
 }
 
 /**
- * JSON-LD for the SIP Index as a schema.org Dataset. Surfaces the live JSON
+ * JSON-LD for the CIP Index as a schema.org Dataset. Surfaces the live JSON
  * distribution so search engines and AI crawlers know the index data is
  * available as structured JSON, not just rendered HTML.
  */
 export function setSipIndexDatasetJsonLd() {
-  upsertNamedJsonLd("sip-index-dataset", {
+  upsertNamedJsonLd("cip-index-dataset", {
     "@context": "https://schema.org",
     "@type": "Dataset",
-    name: "Saylor Index Protocol — SIP Index",
-    alternateName: "SIP Index",
+    name: "Saylor Index Protocol — CIP Index",
+    alternateName: "CIP Index",
     description:
-      "Equal-dollar buy-and-hold basket of MSTR, STRC, STRD, STRK, STRF and BTC. Anchored to 1000 at May 1, 2026. $SIP token price (USD) = index / 10,000.",
-    url: "https://sip.w3ai.io/sip-index",
-    keywords: ["MSTR", "Bitcoin", "MicroStrategy", "Strategy", "STRC", "STRD", "STRK", "STRF", "SIP", "Saylor"],
+      "Equal-dollar buy-and-hold basket of MSTR, STRC, STRD, STRK, STRF and BTC. Anchored to 1000 at May 1, 2026. $CIP token price (USD) = index / 10,000.",
+    url: "https://sip.w3ai.io/cip-index",
+    keywords: ["MSTR", "Bitcoin", "MicroStrategy", "Strategy", "STRC", "STRD", "STRK", "STRF", "CIP", "Saylor"],
     creator: { "@type": "Organization", name: "Saylor Index Protocol", url: "https://sip.w3ai.io" },
     license: "https://sip.w3ai.io/terms",
     temporalCoverage: "2026-05-01/..",
     variableMeasured: [
-      { "@type": "PropertyValue", name: "sipIndex", description: "SIP Index value, base=1000 at inception" },
-      { "@type": "PropertyValue", name: "sipToken", description: "$SIP token price in USD (= sipIndex / 10000)" },
+      { "@type": "PropertyValue", name: "sipIndex", description: "CIP Index value, base=1000 at inception" },
+      { "@type": "PropertyValue", name: "sipToken", description: "$CIP token price in USD (= sipIndex / 10000)" },
     ],
     distribution: [
-      { "@type": "DataDownload", encodingFormat: "application/json", contentUrl: "https://sip.w3ai.io/sip-index.json", name: "SIP Index composition & latest close" },
-      { "@type": "DataDownload", encodingFormat: "application/json", contentUrl: "https://sip.w3ai.io/sip-history.json", name: "SIP Index daily history" },
+      { "@type": "DataDownload", encodingFormat: "application/json", contentUrl: "https://sip.w3ai.io/cip-index.json", name: "CIP Index composition & latest close" },
+      { "@type": "DataDownload", encodingFormat: "application/json", contentUrl: "https://sip.w3ai.io/sip-history.json", name: "CIP Index daily history" },
     ],
   });
 }
 
-/** JSON-LD for the $SIP token as a FinancialProduct. */
+/** JSON-LD for the $CIP token as a FinancialProduct. */
 export function setSipTokenFinancialProductJsonLd() {
   upsertNamedJsonLd("sip-token-financialproduct", {
     "@context": "https://schema.org",
     "@type": "FinancialProduct",
-    name: "$SIP Token",
+    name: "$CIP Token",
     alternateName: "Saylor Index Protocol Token",
     url: "https://sip.w3ai.io/buy",
     description:
-      "$SIP is a decentralized token pegged to the Saylor Index Protocol index value at a 1:10,000 ratio. The index is an equal-dollar buy-and-hold basket of MSTR, STRC, STRD, STRK, STRF and BTC.",
+      "$CIP is a decentralized token pegged to the Saylor Index Protocol index value at a 1:10,000 ratio. The index is an equal-dollar buy-and-hold basket of MSTR, STRC, STRD, STRK, STRF and BTC.",
     category: "DigitalAsset",
     provider: { "@type": "Organization", name: "Saylor Index Protocol", url: "https://sip.w3ai.io" },
   });

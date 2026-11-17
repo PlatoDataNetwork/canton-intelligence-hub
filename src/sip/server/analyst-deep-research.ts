@@ -1,5 +1,5 @@
 // @ts-nocheck
-// Long-form "SIP Research" report for a single ticker.
+// Long-form "CIP Research" report for a single ticker.
 // Produces a deeper, multi-section research report — distinct from the shorter
 // sentiment brief in `analyst-research`. Same data sources (TwelveData live
 // quote + Perplexity sonar-pro grounded search), but the structuring schema

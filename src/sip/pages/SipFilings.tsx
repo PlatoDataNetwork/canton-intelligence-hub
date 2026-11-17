@@ -1,10 +1,10 @@
-// @ts-nocheck — imported SIP code, kept close to the source project.
-// SIP Filings — SEC EDGAR filings explorer for Strategy Inc. (MSTR, STRC, STRD, STRK, STRF).
+// @ts-nocheck — imported CIP code, kept close to the source project.
+// CIP Filings — SEC EDGAR filings explorer for Strategy Inc. (MSTR, STRC, STRD, STRK, STRF).
 //
 // Layout (top → bottom):
 //   1. Page header
 //   2. Two-column row:
-//        Left  — SIP Analyst launcher (question input that hands off to /analyst)
+//        Left  — CIP Analyst launcher (question input that hands off to /analyst)
 //        Right — Pinpoint Strategy Equity cards (click to filter the filings below)
 //   3. Filters bar + Cards/List view toggle
 //   4. Filings results
@@ -196,7 +196,7 @@ function ResultsView({
   );
 }
 
-// ---------------- SIP Analyst launcher ----------------
+// ---------------- CIP Analyst launcher ----------------
 
 function SipAnalystLauncher({
   filings, equity, form,
@@ -240,9 +240,9 @@ function SipAnalystLauncher({
           <Brain className="w-5 h-5" />
         </div>
         <div className="flex-1 min-w-0">
-          <h2 className="text-lg font-semibold tracking-tight">SIP Analyst</h2>
+          <h2 className="text-lg font-semibold tracking-tight">CIP Analyst</h2>
           <p className="text-xs text-muted-foreground mt-0.5">
-            Ask a question — your prompt opens in the SIP Analyst workspace, grounded on the
+            Ask a question — your prompt opens in the CIP Analyst workspace, grounded on the
             <span className="font-medium text-foreground"> {filings.length}</span> filing{filings.length === 1 ? "" : "s"} currently in view.
           </p>
         </div>
@@ -404,22 +404,22 @@ const SipFilings = ({ embedded = false, initialEquity }: SipFilingsProps = {}) =
         {!embedded && (
         <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="mb-6">
           <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-primary">
-            <Sparkles className="h-3.5 w-3.5" /> SIP Web Agents · Filings
+            <Sparkles className="h-3.5 w-3.5" /> CIP Web Agents · Filings
           </div>
           <h1 className="mt-2 flex items-center gap-3 text-3xl font-bold text-foreground sm:text-4xl">
             <span aria-hidden className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-primary/40 bg-primary/10 text-primary text-xl font-extrabold sm:h-10 sm:w-10 sm:text-2xl">
               S
             </span>
-            SIP Filings
+            CIP Filings
           </h1>
           <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
             SEC EDGAR filings for the entire Strategy Inc. equity stack (MSTR, STRC, STRD, STRK, STRF).
-            Pinpoint a security, then send any question into the SIP Analyst workspace.
+            Pinpoint a security, then send any question into the CIP Analyst workspace.
           </p>
         </motion.div>
         )}
 
-        {/* Row 1 — SIP Analyst (left) + Pinpoint Equity Cards (right) */}
+        {/* Row 1 — CIP Analyst (left) + Pinpoint Equity Cards (right) */}
         {!embedded && (
         <div className="grid gap-5 lg:grid-cols-[1fr_360px] mb-6">
           <SipAnalystLauncher filings={visibleFilings} equity={equity} form={form} />
@@ -562,7 +562,7 @@ const SipFilings = ({ embedded = false, initialEquity }: SipFilingsProps = {}) =
         <ResultsView loading={loading} error={error} filings={visibleFilings} view={view} />
 
         <p className="text-xs text-muted-foreground text-center pt-4 mt-6 border-t border-border/40">
-          Source: SEC EDGAR full-text search. Filings are public records; SIP Research does not host or modify them.
+          Source: SEC EDGAR full-text search. Filings are public records; CIP Research does not host or modify them.
         </p>
       </div>
     </div>

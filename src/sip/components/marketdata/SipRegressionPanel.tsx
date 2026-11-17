@@ -1,5 +1,5 @@
-// @ts-nocheck — imported SIP code, kept close to the source project.
-// Regression + BTC sensitivity panel sourced from the SIP regression
+// @ts-nocheck — imported CIP code, kept close to the source project.
+// Regression + BTC sensitivity panel sourced from the CIP regression
 // spreadsheet (Long_Sample_Regression, Complete_Factor_Regression,
 // BTC_Scenarios tabs). All numbers are imported verbatim — see
 // `src/lib/sipRegression.ts`.
@@ -172,10 +172,10 @@ export default function SipRegressionPanel() {
             Regression &amp; BTC Sensitivity
           </h2>
           <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
-            Imported verbatim from the SIP regression workbook. The long
+            Imported verbatim from the CIP regression workbook. The long
             sample (n≈177, Sep 2025 → May 2026) and complete-factor sample
             (n=37, adds Fed Funds + VIX) explain each leg&apos;s daily return.
-            BTC sensitivity rows model SIP Index prints across BTC scenarios.
+            BTC sensitivity rows model CIP Index prints across BTC scenarios.
           </p>
         </div>
         <Badge variant="outline" className="font-mono text-[10px]">
@@ -196,7 +196,7 @@ export default function SipRegressionPanel() {
           <Card className="border-border/60 bg-background/60">
             <CardHeader className="pb-2">
               <CardTitle className="text-base">
-                SIP Index — daily backtest ({dailyHistory.length} sessions)
+                CIP Index — daily backtest ({dailyHistory.length} sessions)
               </CardTitle>
               <p className="text-xs text-muted-foreground">
                 Dollar-weighted index applied to historical closes from{" "}
@@ -241,7 +241,7 @@ export default function SipRegressionPanel() {
                     }}
                     labelFormatter={(v) => new Date(Number(v)).toLocaleDateString()}
                     formatter={(v: number, name) =>
-                      name === "SIP Index" ? [fmtNum(v, 2), name] : [fmtUsd(v), name]
+                      name === "CIP Index" ? [fmtNum(v, 2), name] : [fmtUsd(v), name]
                     }
                   />
                   <ReferenceLine
@@ -262,7 +262,7 @@ export default function SipRegressionPanel() {
                     yAxisId="idx"
                     type="monotone"
                     dataKey="sipIndex"
-                    name="SIP Index"
+                    name="CIP Index"
                     stroke="var(--primary)"
                     fill="color-mix(in srgb, var(--primary) 18%, transparent)"
                     strokeWidth={2}
@@ -284,7 +284,7 @@ export default function SipRegressionPanel() {
 
           <Card className="border-border/60 bg-background/60">
             <CardHeader className="pb-2">
-              <CardTitle className="text-base">Daily Data — since SIP inception</CardTitle>
+              <CardTitle className="text-base">Daily Data — since CIP inception</CardTitle>
               <p className="text-xs text-muted-foreground">
                 Every session from <span className="font-mono">{SIP_INDEX_INCEPTION_LABEL}</span>{" "}
                 inception to today, newest first. Scroll for older prints.
@@ -302,8 +302,8 @@ export default function SipRegressionPanel() {
                       <th className="py-2 pr-3 text-right">STRF</th>
                       <th className="py-2 pr-3 text-right">STRC</th>
                       <th className="py-2 pr-3 text-right">STRD</th>
-                      <th className="py-2 pr-3 text-right">SIP Index</th>
-                      <th className="py-2 pr-3 text-right">$SIP</th>
+                      <th className="py-2 pr-3 text-right">CIP Index</th>
+                      <th className="py-2 pr-3 text-right">$CIP</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -346,9 +346,9 @@ export default function SipRegressionPanel() {
         <TabsContent value="scenarios" className="mt-6 space-y-6">
           <Card className="border-border/60 bg-background/60">
             <CardHeader className="pb-2">
-              <CardTitle className="text-base">SIP Index vs BTC scenario curve</CardTitle>
+              <CardTitle className="text-base">CIP Index vs BTC scenario curve</CardTitle>
               <p className="text-xs text-muted-foreground">
-                Modeled SIP Index print (base = 1,000 on May 1, 2026) across
+                Modeled CIP Index print (base = 1,000 on May 1, 2026) across
                 hypothetical BTC prints. Source: <span className="font-mono">BTC_Scenarios</span> tab.
               </p>
             </CardHeader>
@@ -377,7 +377,7 @@ export default function SipRegressionPanel() {
                     }}
                     labelFormatter={(v) => `BTC ${fmtUsd(Number(v))}`}
                     formatter={(v: number, name) =>
-                      name === "SIP Index" ? [fmtNum(v, 2), name] : [fmtUsd(v), name]
+                      name === "CIP Index" ? [fmtNum(v, 2), name] : [fmtUsd(v), name]
                     }
                   />
                   <ReferenceLine
@@ -391,7 +391,7 @@ export default function SipRegressionPanel() {
                     yAxisId="idx"
                     type="monotone"
                     dataKey="sipIndex"
-                    name="SIP Index"
+                    name="CIP Index"
                     stroke="var(--primary)"
                     fill="color-mix(in srgb, var(--primary) 18%, transparent)"
                     strokeWidth={2}
@@ -425,9 +425,9 @@ export default function SipRegressionPanel() {
                       <th className="py-2 pr-3 text-right">STRF</th>
                       <th className="py-2 pr-3 text-right">STRC</th>
                       <th className="py-2 pr-3 text-right">STRD</th>
-                      <th className="py-2 pr-3 text-right">SIP Index</th>
-                      <th className="py-2 pr-3 text-right">SIP Δ</th>
-                      <th className="py-2 text-right">$SIP Token</th>
+                      <th className="py-2 pr-3 text-right">CIP Index</th>
+                      <th className="py-2 pr-3 text-right">CIP Δ</th>
+                      <th className="py-2 text-right">$CIP Token</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -460,20 +460,20 @@ export default function SipRegressionPanel() {
 
         <TabsContent value="betas" className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-6">
           {(() => {
-            // SIP β vs BTC = equal-dollar average of leg betas + BTC's own β (=1).
+            // CIP β vs BTC = equal-dollar average of leg betas + BTC's own β (=1).
             const legs = SIP_BTC_BETAS;
             const sipBeta =
               (1 + legs.MSTR + legs.STRK + legs.STRF + legs.STRC + legs.STRD) / 6;
             const items: Array<{ key: string; value: number }> = [
-              { key: "SIP", value: sipBeta },
+              { key: "CIP", value: sipBeta },
               ...(Object.keys(legs) as Array<keyof typeof legs>).map((k) => ({
                 key: k as string,
                 value: legs[k],
               })),
             ];
-            // Brand accents — mirror /community SIP Signals cards.
+            // Brand accents — mirror /community CIP Signals cards.
             const BRAND: Record<string, { border: string; glow: string }> = {
-              SIP: {
+              CIP: {
                 border: "border-orange-500/60",
                 glow: "shadow-[0_0_0_1px_hsl(24_95%_53%/0.35),0_0_24px_-4px_hsl(24_95%_53%/0.45)]",
               },
@@ -525,7 +525,7 @@ export default function SipRegressionPanel() {
               Betas are the implied per-leg sensitivity of price (%) to a 1%
               BTC move, derived from the scenario projections. Constant across
               the BTC_Scenarios grid because the underlying preferred-price
-              functions are linearized around May 1, 2026 baselines. SIP β is
+              functions are linearized around May 1, 2026 baselines. CIP β is
               the equal-dollar average of the six constituent betas
               (BTC β ≡ 1).
             </CardContent>

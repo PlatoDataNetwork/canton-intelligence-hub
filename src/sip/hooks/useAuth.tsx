@@ -1,4 +1,4 @@
-// @ts-nocheck — imported SIP code, kept close to the source project.
+// @ts-nocheck — imported CIP code, kept close to the source project.
 import { createContext, useContext, useEffect, useState, ReactNode } from "react";
 import { supabase } from "@/sip/sb";
 import type { Session, User } from "@supabase/supabase-js";

@@ -1,4 +1,4 @@
-// @ts-nocheck — imported SIP code, kept close to the source project.
+// @ts-nocheck — imported CIP code, kept close to the source project.
 // /media — daily-refreshed YouTube feed for MSTR / Saylor / BTC.
 // Pulls from the youtube-feed edge function, which caches results for 24h.
 import { useEffect, useMemo, useState } from "react";
@@ -53,7 +53,7 @@ const TABS: TabMeta[] = [
   {
     key: "all",
     label: "All",
-    title: "SIP Media",
+    title: "CIP Media",
     description:
       "A daily-curated video desk tracking MicroStrategy, Michael Saylor, and the Bitcoin treasury thesis — signal from the channels shaping the Saylor Index narrative.",
     titleClass: "text-foreground",
@@ -249,7 +249,7 @@ const Media = () => {
           <div className="min-w-0 flex-1">
             <div className="inline-flex items-center gap-2 mb-3 text-xs uppercase tracking-[0.3em] text-muted-foreground">
               <Clapperboard className="w-4 h-4 text-primary" />
-              SIP Media
+              CIP Media
             </div>
             {(() => {
               const meta = TABS.find((t) => t.key === tab) ?? TABS[0];

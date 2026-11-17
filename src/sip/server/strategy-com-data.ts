@@ -1,7 +1,7 @@
 // @ts-nocheck
 // Scrapes strategy.com per-ticker pages via Firecrawl and returns the issuer
 // KPIs (price, market cap, BTC reserves, mNAV, dividend coverage, etc.) as
-// structured JSON. Used by the constituent research slide-out on /sip-index.
+// structured JSON. Used by the constituent research slide-out on /cip-index.
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",

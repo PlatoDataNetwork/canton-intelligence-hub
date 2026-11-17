@@ -1,5 +1,5 @@
-// @ts-nocheck — imported SIP code, kept close to the source project.
-// Embeddable per-ticker news feed. Reuses the SIP Signal Feed data source
+// @ts-nocheck — imported CIP code, kept close to the source project.
+// Embeddable per-ticker news feed. Reuses the CIP Signal Feed data source
 // (community-feed edge function) and FeedCard rendering, scoped to a single
 // equity ticker (or Bitcoin for BTC).
 import { useMemo, useState } from "react";

@@ -1,4 +1,4 @@
-// @ts-nocheck — imported SIP code, kept close to the source project.
+// @ts-nocheck — imported CIP code, kept close to the source project.
 // Icon helpers for fiat & crypto.
 // Crypto: CoinGecko's CDN of cryptocurrency-icons (covers all majors + thousands of tokens).
 // Fiat: country flag CDN keyed by the standard currency-code → ISO country mapping.

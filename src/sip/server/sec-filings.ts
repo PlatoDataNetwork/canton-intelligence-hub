@@ -31,7 +31,7 @@ const BTC_COMPANIES: { cik: string; ticker: string; name: string }[] = [
   { cik: "0001937891", ticker: "IREN", name: "IREN (Iris Energy)" },
 ];
 
-const UA = "SIP Research filings.sip@w3ai.io";
+const UA = "CIP Research filings.sip@w3ai.io";
 
 function json(body: unknown, status = 200) {
   return new Response(JSON.stringify(body), {

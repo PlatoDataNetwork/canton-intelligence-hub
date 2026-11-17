@@ -1,4 +1,4 @@
-// @ts-nocheck — imported SIP code, kept close to the source project.
+// @ts-nocheck — imported CIP code, kept close to the source project.
 // /community — Live feed pulling BTC + Michael Saylor news in a Twitter-style UI.
 import { useMemo, useState } from "react";
 import { cn } from "@/sip/lib/utils";
@@ -139,7 +139,7 @@ export async function fetchFeed(topic: Topic): Promise<FeedResponse> {
   if (!r.ok) throw new Error(`Feed unavailable (${r.status})`);
   const json = await r.json();
   const rawItems = (json?.items ?? []) as FeedItem[];
-  // Strip Coinbase-sourced posts from the SIP Signals feed — publisher
+  // Strip Coinbase-sourced posts from the CIP Signals feed — publisher
   // guidance excludes Coinbase newsroom/blog content from this surface.
   const items = rawItems.filter((it) => {
     const hay = [it.author, it.handle, it.url, it.article_url, it.tweet_url]
@@ -453,7 +453,7 @@ export const FeedCard = ({ tweet, onAskAi }: { tweet: FeedItem; onAskAi: (t: Fee
                 onAskAi(tweet);
               }}
             >
-              <img src={sipIconUrl} alt="" aria-hidden className="w-3.5 h-3.5 transition group-hover:brightness-0 group-hover:invert" /> Ask SIP
+              <img src={sipIconUrl} alt="" aria-hidden className="w-3.5 h-3.5 transition group-hover:brightness-0 group-hover:invert" /> Ask CIP
             </Button>
           </div>
         </CardContent>
@@ -598,7 +598,7 @@ const FeedRow = ({ tweet, onAskAi }: { tweet: FeedItem; onAskAi: (t: FeedItem) =
               onAskAi(tweet);
             }}
           >
-            <img src={sipIconUrl} alt="" aria-hidden className="w-3.5 h-3.5 transition group-hover:brightness-0 group-hover:invert" /> Ask SIP
+            <img src={sipIconUrl} alt="" aria-hidden className="w-3.5 h-3.5 transition group-hover:brightness-0 group-hover:invert" /> Ask CIP
           </Button>
         </div>
       </div>

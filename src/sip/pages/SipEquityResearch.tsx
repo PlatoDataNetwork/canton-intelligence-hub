@@ -1,5 +1,5 @@
-// @ts-nocheck — imported SIP code, kept close to the source project.
-// /sip-stack — single multi-tab page collecting all SIP constituents.
+// @ts-nocheck — imported CIP code, kept close to the source project.
+// /cip-stack — single multi-tab page collecting all CIP constituents.
 // Wraps the existing per-equity research view (SipEquity) inside a top-level
 // ticker switcher so users can flip between equities without leaving the page.
 import { useEffect, useMemo, useState } from "react";
@@ -10,16 +10,16 @@ import SipEquity from "./SipEquity";
 import { useRouteSeoOverride } from "@/sip/hooks/useRouteSeoOverride";
 import { cn } from "@/sip/lib/utils";
 
-const TAB_TICKERS = ["BTC", "MSTR", "STRC", "STRD", "STRK", "STRF", "SIP"] as const;
+const TAB_TICKERS = ["BTC", "MSTR", "STRC", "STRD", "STRK", "STRF", "CIP"] as const;
 
 const SipEquityResearch = () => {
   useRouteSeoOverride({
-    title: "SIP Stack — All Constituents",
+    title: "CIP Stack — All Constituents",
     description:
       "AI-powered research, daily briefs, issuer data and filings for every Saylor Index Protocol equity in one multi-tab workspace.",
   });
 
-  const equityTickers = useMemo(() => TAB_TICKERS.filter((t) => t !== "SIP"), []);
+  const equityTickers = useMemo(() => TAB_TICKERS.filter((t) => t !== "CIP"), []);
   const navigate = useNavigate();
 
   const [params, setParams] = useSearchParams();
@@ -38,8 +38,8 @@ const SipEquityResearch = () => {
   }, [active]);
 
   const handleTabClick = (t: string) => {
-    if (t === "SIP") {
-      navigate("/sip-index");
+    if (t === "CIP") {
+      navigate("/cip-index");
       return;
     }
     setActive(t);
@@ -48,7 +48,7 @@ const SipEquityResearch = () => {
   const pillBar = (
     <div
       role="tablist"
-      aria-label="SIP constituents"
+      aria-label="CIP constituents"
       className="flex w-full items-center justify-between gap-1 rounded-full border border-border/60 bg-card/40 p-1.5 backdrop-blur"
     >
       {TAB_TICKERS.map((t) => {

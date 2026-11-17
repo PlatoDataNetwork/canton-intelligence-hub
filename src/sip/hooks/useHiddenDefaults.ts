@@ -1,4 +1,4 @@
-// @ts-nocheck — imported SIP code, kept close to the source project.
+// @ts-nocheck — imported CIP code, kept close to the source project.
 // Persisted list of default header app paths the user has chosen to hide
 // (i.e. "unpinned" from the built-in header icons). Same storage pattern as
 // usePinnedApps so behaviour is symmetrical.

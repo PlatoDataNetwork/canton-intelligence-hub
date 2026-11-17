@@ -1,5 +1,5 @@
-// @ts-nocheck — imported SIP code, kept close to the source project.
-// Modern dynamic chart of the SIP Index level since SIP Inception (May 1, 2026).
+// @ts-nocheck — imported CIP code, kept close to the source project.
+// Modern dynamic chart of the CIP Index level since CIP Inception (May 1, 2026).
 // Visual style matches the Dashboard portfolio chart (gradient AreaChart,
 // primary stroke, soft rounded card surface).
 import { useEffect, useMemo, useState } from "react";
@@ -35,9 +35,9 @@ import { fetchChart, fetchQuotes, type YahooQuote } from "@/sip/lib/yahoo";
 interface IndexPoint {
   t: number;
   date: string;
-  value: number;          // true daily-rebalanced SIP Index value
+  value: number;          // true daily-rebalanced CIP Index value
   modeled?: number;       // optional overlay: same series + asymmetric alpha boost
-  indexed: number;        // SIP indexed to 100 at inception
+  indexed: number;        // CIP indexed to 100 at inception
   [ticker: string]: number | string | undefined;
 }
 const fmtUSD = (n: number) =>
@@ -49,14 +49,14 @@ const RANGES: { label: string; days: number | null }[] = [
   { label: "All", days: null },
 ];
 // High-contrast palette so component overlays stand out clearly against the
-// primary SIP Index area fill.
+// primary CIP Index area fill.
 const COMPONENT_COLORS: Record<string, string> = {
   MSTR: "#39ff14", // neon green
   STRC: "#1e90ff", // blue
   STRD: "#b026ff", // purple
   STRK: "#ff2bd6", // pink
   STRF: "#00ff9f", // mint neon green
-  BTC:  "#4dc4ff", // bright blue (distinct from SIP orange)
+  BTC:  "#4dc4ff", // bright blue (distinct from CIP orange)
 };
 const SipIndexInceptionChart = () => {
   const [series, setSeries] = useState<IndexPoint[]>([]);
@@ -88,7 +88,7 @@ const SipIndexInceptionChart = () => {
             (c) => c.t >= SIP_INDEX_INCEPTION_TS && c.c != null,
           );
           // Anchor each ticker to the canonical May 1, 2026 baseline so the
-          // chart's per-day SIP value matches the protocol math exactly.
+          // chart's per-day CIP value matches the protocol math exactly.
           const baseline =
             SIP_INDEX_INCEPTION_BASELINE[s.ticker] ?? fromInception[0]?.c ?? null;
           const byDay = new Map<string, number>();
@@ -259,7 +259,7 @@ const SipIndexInceptionChart = () => {
         <div>
           <div className="flex items-center gap-2 text-xs uppercase tracking-wider text-muted-foreground">
             <Activity className="h-3.5 w-3.5" />
-            SIP Index · since SIP Inception ({SIP_INDEX_INCEPTION_LABEL})
+            CIP Index · since CIP Inception ({SIP_INDEX_INCEPTION_LABEL})
           </div>
           <div className="mt-1.5 flex flex-wrap items-baseline gap-3">
             <div className="text-3xl sm:text-4xl font-bold text-foreground tabular-nums">
@@ -271,7 +271,7 @@ const SipIndexInceptionChart = () => {
             >
               {positive ? <TrendingUp className="h-3 w-3" /> : <TrendingDown className="h-3 w-3" />}
               {positive ? "+" : ""}
-              {inceptionPct.toFixed(2)}% · since SIP Inception
+              {inceptionPct.toFixed(2)}% · since CIP Inception
             </Badge>
             <Badge
               variant="outline"
@@ -282,7 +282,7 @@ const SipIndexInceptionChart = () => {
             </Badge>
           </div>
           <div className="mt-1 text-xs text-muted-foreground">
-            Dollar-weighted basket (equal $ allocation at SIP Inception, buy-and-hold)
+            Dollar-weighted basket (equal $ allocation at CIP Inception, buy-and-hold)
             of MSTR, STRC, STRD, STRK, STRF & BTC ·
             value = 1,000 × (1/6) · Σ (priceᵢ,t / priceᵢ,{SIP_INDEX_INCEPTION_LABEL}) ·
             base = 1,000 on {SIP_INDEX_INCEPTION_LABEL}
@@ -331,7 +331,7 @@ const SipIndexInceptionChart = () => {
           </Button>
           {compareOn && (
             <div className="flex flex-wrap items-center gap-1">
-              {/* SIP itself is now a toggleable option */}
+              {/* CIP itself is now a toggleable option */}
               <button
                 type="button"
                 onClick={() => setSipOn((v) => !v)}
@@ -346,7 +346,7 @@ const SipIndexInceptionChart = () => {
                   className="inline-block h-2 w-2 rounded-full"
                   style={{ background: sipOn ? "#f97316" : "color-mix(in srgb, var(--muted-foreground) 40%, transparent)" }}
                 />
-                SIP
+                CIP
               </button>
               {SIP_INDEX_TICKERS.map((t) => {
                 const on = enabledTickers[t];
@@ -403,7 +403,7 @@ const SipIndexInceptionChart = () => {
         {loading && !series.length ? (
           <div className="flex h-full items-center justify-center text-sm text-muted-foreground">
             <Sparkles className="mr-2 h-4 w-4 animate-pulse" />
-            Loading SIP Inception series…
+            Loading CIP Inception series…
           </div>
         ) : (
           <ResponsiveContainer width="99%" height="100%" debounce={50}>
@@ -483,7 +483,7 @@ const SipIndexInceptionChart = () => {
                       <div className="text-[10px] uppercase tracking-wider text-muted-foreground">
                         {dateLabel}
                       </div>
-                      {/* Unified grid — SIP alongside components */}
+                      {/* Unified grid — CIP alongside components */}
                       <div className="mt-2 grid grid-cols-[auto_1fr_auto_auto_auto] gap-x-3 gap-y-1 text-[11px] tabular-nums">
                         <div className="col-span-5 grid grid-cols-[auto_1fr_auto_auto_auto] gap-x-3 text-[9px] uppercase tracking-wider text-muted-foreground/70 pb-1 border-b border-border/60">
                           <span></span>
@@ -492,12 +492,12 @@ const SipIndexInceptionChart = () => {
                           <span className="text-right">24h</span>
                           <span className="text-right">Since 05/01/26</span>
                         </div>
-                        {/* SIP row */}
+                        {/* CIP row */}
                         <span
                           className="inline-block h-2 w-2 rounded-full self-center"
                           style={{ background: "#f97316" }}
                         />
-                        <span className="text-foreground font-semibold">SIP</span>
+                        <span className="text-foreground font-semibold">CIP</span>
                         <span className="text-right text-foreground font-semibold">
                           {fmtUSD(sipVal)}
                         </span>
@@ -572,7 +572,7 @@ const SipIndexInceptionChart = () => {
                   yAxisId="sip"
                   type="monotone"
                   dataKey="value"
-                  name="SIP Index"
+                  name="CIP Index"
                   stroke="#f97316"
                   strokeWidth={2}
                   fill="url(#sipIndexGrad)"
@@ -664,14 +664,14 @@ const SipIndexInceptionChart = () => {
             </div>
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-4">
               <Stat
-                label={"Since SIP Inception"}
-                ticker="SIP"
+                label={"Since CIP Inception"}
+                ticker="CIP"
                 accent="#f97316"
                 value={`${sinceIncepPct >= 0 ? "+" : ""}${sinceIncepPct.toFixed(2)}%`}
                 tone={sinceIncepPct >= 0 ? "up" : "down"}
               />
               <Stat
-                label={"Since SIP Inception"}
+                label={"Since CIP Inception"}
                 ticker="MSTR"
                 accent={COMPONENT_COLORS.MSTR}
                 value={
@@ -682,7 +682,7 @@ const SipIndexInceptionChart = () => {
                 tone={mstrPct == null ? undefined : mstrPct >= 0 ? "up" : "down"}
               />
               <Stat
-                label={"Since SIP Inception"}
+                label={"Since CIP Inception"}
                 ticker="BTC"
                 accent={COMPONENT_COLORS.BTC}
                 value={
@@ -696,7 +696,7 @@ const SipIndexInceptionChart = () => {
                 const strcPct = pctFor("STRC");
                 return (
                   <Stat
-                    label={"Since SIP Inception"}
+                    label={"Since CIP Inception"}
                     ticker="STRC"
                     accent={COMPONENT_COLORS.STRC}
                     value={

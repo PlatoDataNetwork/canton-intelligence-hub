@@ -31,6 +31,10 @@ import { Route as AppIndexRouteImport } from './routes/app.index'
 import { Route as AppSplatRouteImport } from './routes/app.$'
 import { Route as AppBacktestRouteImport } from './routes/app.backtest'
 import { Route as AppCalendarRouteImport } from './routes/app.calendar'
+import { Route as AppCipIndexRouteImport } from './routes/app.cip-index'
+import { Route as AppCipOracleRouteImport } from './routes/app.cip-oracle'
+import { Route as AppCipSentimentRouteImport } from './routes/app.cip-sentiment'
+import { Route as AppCipStackRouteImport } from './routes/app.cip-stack'
 import { Route as AppRegistryRouteImport } from './routes/app.registry'
 import { Route as AppSearchRouteImport } from './routes/app.search'
 import { Route as AppSipIndexRouteImport } from './routes/app.sip-index'
@@ -55,6 +59,8 @@ import { Route as ApiPublicResearchRouteImport } from './routes/api/public/resea
 import { Route as ApiPublicResearchSearchRouteImport } from './routes/api/public/research-search'
 import { Route as ApiPublicResearchSuggestRouteImport } from './routes/api/public/research-suggest'
 import { Route as ApiPublicWhitepaperPdfRouteImport } from './routes/api/public/whitepaper-pdf'
+import { Route as AppCipMediaIndexRouteImport } from './routes/app.cip-media.index'
+import { Route as AppCipMediaChannelRouteImport } from './routes/app.cip-media.$channel'
 import { Route as AppFeedIndexRouteImport } from './routes/app.feed.index'
 import { Route as AppFeedSlugRouteImport } from './routes/app.feed.$slug'
 import { Route as AppResearchIndexRouteImport } from './routes/app.research.index'
@@ -178,6 +184,26 @@ const AppCalendarRoute = AppCalendarRouteImport.update({
   path: '/calendar',
   getParentRoute: () => AppRoute,
 } as any)
+const AppCipIndexRoute = AppCipIndexRouteImport.update({
+  id: '/cip-index',
+  path: '/cip-index',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppCipOracleRoute = AppCipOracleRouteImport.update({
+  id: '/cip-oracle',
+  path: '/cip-oracle',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppCipSentimentRoute = AppCipSentimentRouteImport.update({
+  id: '/cip-sentiment',
+  path: '/cip-sentiment',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppCipStackRoute = AppCipStackRouteImport.update({
+  id: '/cip-stack',
+  path: '/cip-stack',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppRegistryRoute = AppRegistryRouteImport.update({
   id: '/registry',
   path: '/registry',
@@ -299,6 +325,16 @@ const ApiPublicWhitepaperPdfRoute = ApiPublicWhitepaperPdfRouteImport.update({
   path: '/api/public/whitepaper-pdf',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AppCipMediaIndexRoute = AppCipMediaIndexRouteImport.update({
+  id: '/cip-media/',
+  path: '/cip-media/',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppCipMediaChannelRoute = AppCipMediaChannelRouteImport.update({
+  id: '/cip-media/$channel',
+  path: '/cip-media/$channel',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppFeedIndexRoute = AppFeedIndexRouteImport.update({
   id: '/feed/',
   path: '/feed/',
@@ -377,6 +413,10 @@ export interface FileRoutesByFullPath {
   '/app/$': typeof AppSplatRoute
   '/app/backtest': typeof AppBacktestRoute
   '/app/calendar': typeof AppCalendarRoute
+  '/app/cip-index': typeof AppCipIndexRoute
+  '/app/cip-oracle': typeof AppCipOracleRoute
+  '/app/cip-sentiment': typeof AppCipSentimentRoute
+  '/app/cip-stack': typeof AppCipStackRoute
   '/app/index': typeof AppChar91indexChar93Route
   '/app/registry': typeof AppRegistryRoute
   '/app/search': typeof AppSearchRoute
@@ -403,8 +443,10 @@ export interface FileRoutesByFullPath {
   '/api/public/research-search': typeof ApiPublicResearchSearchRoute
   '/api/public/research-suggest': typeof ApiPublicResearchSuggestRoute
   '/api/public/whitepaper-pdf': typeof ApiPublicWhitepaperPdfRoute
+  '/app/cip-media/$channel': typeof AppCipMediaChannelRoute
   '/app/feed/$slug': typeof AppFeedSlugRoute
   '/app/sip-media/$channel': typeof AppSipMediaChannelRoute
+  '/app/cip-media/': typeof AppCipMediaIndexRoute
   '/app/feed/': typeof AppFeedIndexRoute
   '/app/research/': typeof AppResearchIndexRoute
   '/app/showcase/': typeof AppShowcaseIndexRoute
@@ -435,6 +477,10 @@ export interface FileRoutesByTo {
   '/app/$': typeof AppSplatRoute
   '/app/backtest': typeof AppBacktestRoute
   '/app/calendar': typeof AppCalendarRoute
+  '/app/cip-index': typeof AppCipIndexRoute
+  '/app/cip-oracle': typeof AppCipOracleRoute
+  '/app/cip-sentiment': typeof AppCipSentimentRoute
+  '/app/cip-stack': typeof AppCipStackRoute
   '/app/index': typeof AppChar91indexChar93Route
   '/app/registry': typeof AppRegistryRoute
   '/app/search': typeof AppSearchRoute
@@ -461,8 +507,10 @@ export interface FileRoutesByTo {
   '/api/public/research-search': typeof ApiPublicResearchSearchRoute
   '/api/public/research-suggest': typeof ApiPublicResearchSuggestRoute
   '/api/public/whitepaper-pdf': typeof ApiPublicWhitepaperPdfRoute
+  '/app/cip-media/$channel': typeof AppCipMediaChannelRoute
   '/app/feed/$slug': typeof AppFeedSlugRoute
   '/app/sip-media/$channel': typeof AppSipMediaChannelRoute
+  '/app/cip-media': typeof AppCipMediaIndexRoute
   '/app/feed': typeof AppFeedIndexRoute
   '/app/research': typeof AppResearchIndexRoute
   '/app/showcase': typeof AppShowcaseIndexRoute
@@ -495,6 +543,10 @@ export interface FileRoutesById {
   '/app/$': typeof AppSplatRoute
   '/app/backtest': typeof AppBacktestRoute
   '/app/calendar': typeof AppCalendarRoute
+  '/app/cip-index': typeof AppCipIndexRoute
+  '/app/cip-oracle': typeof AppCipOracleRoute
+  '/app/cip-sentiment': typeof AppCipSentimentRoute
+  '/app/cip-stack': typeof AppCipStackRoute
   '/app/index': typeof AppChar91indexChar93Route
   '/app/registry': typeof AppRegistryRoute
   '/app/search': typeof AppSearchRoute
@@ -521,8 +573,10 @@ export interface FileRoutesById {
   '/api/public/research-search': typeof ApiPublicResearchSearchRoute
   '/api/public/research-suggest': typeof ApiPublicResearchSuggestRoute
   '/api/public/whitepaper-pdf': typeof ApiPublicWhitepaperPdfRoute
+  '/app/cip-media/$channel': typeof AppCipMediaChannelRoute
   '/app/feed/$slug': typeof AppFeedSlugRoute
   '/app/sip-media/$channel': typeof AppSipMediaChannelRoute
+  '/app/cip-media/': typeof AppCipMediaIndexRoute
   '/app/feed/': typeof AppFeedIndexRoute
   '/app/research/': typeof AppResearchIndexRoute
   '/app/showcase/': typeof AppShowcaseIndexRoute
@@ -556,6 +610,10 @@ export interface FileRouteTypes {
     | '/app/$'
     | '/app/backtest'
     | '/app/calendar'
+    | '/app/cip-index'
+    | '/app/cip-oracle'
+    | '/app/cip-sentiment'
+    | '/app/cip-stack'
     | '/app/index'
     | '/app/registry'
     | '/app/search'
@@ -582,8 +640,10 @@ export interface FileRouteTypes {
     | '/api/public/research-search'
     | '/api/public/research-suggest'
     | '/api/public/whitepaper-pdf'
+    | '/app/cip-media/$channel'
     | '/app/feed/$slug'
     | '/app/sip-media/$channel'
+    | '/app/cip-media/'
     | '/app/feed/'
     | '/app/research/'
     | '/app/showcase/'
@@ -614,6 +674,10 @@ export interface FileRouteTypes {
     | '/app/$'
     | '/app/backtest'
     | '/app/calendar'
+    | '/app/cip-index'
+    | '/app/cip-oracle'
+    | '/app/cip-sentiment'
+    | '/app/cip-stack'
     | '/app/index'
     | '/app/registry'
     | '/app/search'
@@ -640,8 +704,10 @@ export interface FileRouteTypes {
     | '/api/public/research-search'
     | '/api/public/research-suggest'
     | '/api/public/whitepaper-pdf'
+    | '/app/cip-media/$channel'
     | '/app/feed/$slug'
     | '/app/sip-media/$channel'
+    | '/app/cip-media'
     | '/app/feed'
     | '/app/research'
     | '/app/showcase'
@@ -673,6 +739,10 @@ export interface FileRouteTypes {
     | '/app/$'
     | '/app/backtest'
     | '/app/calendar'
+    | '/app/cip-index'
+    | '/app/cip-oracle'
+    | '/app/cip-sentiment'
+    | '/app/cip-stack'
     | '/app/index'
     | '/app/registry'
     | '/app/search'
@@ -699,8 +769,10 @@ export interface FileRouteTypes {
     | '/api/public/research-search'
     | '/api/public/research-suggest'
     | '/api/public/whitepaper-pdf'
+    | '/app/cip-media/$channel'
     | '/app/feed/$slug'
     | '/app/sip-media/$channel'
+    | '/app/cip-media/'
     | '/app/feed/'
     | '/app/research/'
     | '/app/showcase/'
@@ -909,6 +981,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppCalendarRouteImport
       parentRoute: typeof AppRoute
     }
+    '/app/cip-index': {
+      id: '/app/cip-index'
+      path: '/cip-index'
+      fullPath: '/app/cip-index'
+      preLoaderRoute: typeof AppCipIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/cip-oracle': {
+      id: '/app/cip-oracle'
+      path: '/cip-oracle'
+      fullPath: '/app/cip-oracle'
+      preLoaderRoute: typeof AppCipOracleRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/cip-sentiment': {
+      id: '/app/cip-sentiment'
+      path: '/cip-sentiment'
+      fullPath: '/app/cip-sentiment'
+      preLoaderRoute: typeof AppCipSentimentRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/cip-stack': {
+      id: '/app/cip-stack'
+      path: '/cip-stack'
+      fullPath: '/app/cip-stack'
+      preLoaderRoute: typeof AppCipStackRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/app/registry': {
       id: '/app/registry'
       path: '/registry'
@@ -1077,6 +1177,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicWhitepaperPdfRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/app/cip-media/': {
+      id: '/app/cip-media/'
+      path: '/cip-media'
+      fullPath: '/app/cip-media/'
+      preLoaderRoute: typeof AppCipMediaIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/cip-media/$channel': {
+      id: '/app/cip-media/$channel'
+      path: '/cip-media/$channel'
+      fullPath: '/app/cip-media/$channel'
+      preLoaderRoute: typeof AppCipMediaChannelRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/app/feed/': {
       id: '/app/feed/'
       path: '/feed'
@@ -1161,6 +1275,10 @@ interface AppRouteChildren {
   AppSplatRoute: typeof AppSplatRoute
   AppBacktestRoute: typeof AppBacktestRoute
   AppCalendarRoute: typeof AppCalendarRoute
+  AppCipIndexRoute: typeof AppCipIndexRoute
+  AppCipOracleRoute: typeof AppCipOracleRoute
+  AppCipSentimentRoute: typeof AppCipSentimentRoute
+  AppCipStackRoute: typeof AppCipStackRoute
   AppChar91indexChar93Route: typeof AppChar91indexChar93Route
   AppRegistryRoute: typeof AppRegistryRoute
   AppSearchRoute: typeof AppSearchRoute
@@ -1169,8 +1287,10 @@ interface AppRouteChildren {
   AppSipSentimentRoute: typeof AppSipSentimentRoute
   AppSipStackRoute: typeof AppSipStackRoute
   AppIndexRoute: typeof AppIndexRoute
+  AppCipMediaChannelRoute: typeof AppCipMediaChannelRoute
   AppFeedSlugRoute: typeof AppFeedSlugRoute
   AppSipMediaChannelRoute: typeof AppSipMediaChannelRoute
+  AppCipMediaIndexRoute: typeof AppCipMediaIndexRoute
   AppFeedIndexRoute: typeof AppFeedIndexRoute
   AppResearchIndexRoute: typeof AppResearchIndexRoute
   AppShowcaseIndexRoute: typeof AppShowcaseIndexRoute
@@ -1183,6 +1303,10 @@ const AppRouteChildren: AppRouteChildren = {
   AppSplatRoute: AppSplatRoute,
   AppBacktestRoute: AppBacktestRoute,
   AppCalendarRoute: AppCalendarRoute,
+  AppCipIndexRoute: AppCipIndexRoute,
+  AppCipOracleRoute: AppCipOracleRoute,
+  AppCipSentimentRoute: AppCipSentimentRoute,
+  AppCipStackRoute: AppCipStackRoute,
   AppChar91indexChar93Route: AppChar91indexChar93Route,
   AppRegistryRoute: AppRegistryRoute,
   AppSearchRoute: AppSearchRoute,
@@ -1191,8 +1315,10 @@ const AppRouteChildren: AppRouteChildren = {
   AppSipSentimentRoute: AppSipSentimentRoute,
   AppSipStackRoute: AppSipStackRoute,
   AppIndexRoute: AppIndexRoute,
+  AppCipMediaChannelRoute: AppCipMediaChannelRoute,
   AppFeedSlugRoute: AppFeedSlugRoute,
   AppSipMediaChannelRoute: AppSipMediaChannelRoute,
+  AppCipMediaIndexRoute: AppCipMediaIndexRoute,
   AppFeedIndexRoute: AppFeedIndexRoute,
   AppResearchIndexRoute: AppResearchIndexRoute,
   AppShowcaseIndexRoute: AppShowcaseIndexRoute,

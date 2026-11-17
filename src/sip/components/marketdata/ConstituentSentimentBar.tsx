@@ -1,7 +1,7 @@
-// @ts-nocheck — imported SIP code, kept close to the source project.
-// Per-constituent sentiment bar with a Trailing 24H / Since SIP Inception toggle.
+// @ts-nocheck — imported CIP code, kept close to the source project.
+// Per-constituent sentiment bar with a Trailing 24H / Since CIP Inception toggle.
 // Mirrors the look of SipSentimentGauge's toggle so the readout is consistent
-// across the SIP Index constituent cards and the slide-out research panel.
+// across the CIP Index constituent cards and the slide-out research panel.
 import { useState } from "react";
 import { cn } from "@/sip/lib/utils";
 import {
@@ -36,7 +36,7 @@ export const SentimentModeToggle = ({
   mode,
   onChange,
   className,
-  brand = "SIP",
+  brand = "CIP",
 }: {
   mode: SentimentMode;
   onChange: (mode: SentimentMode) => void;
@@ -86,7 +86,7 @@ const ConstituentSentimentBar = ({
   size = "sm",
   caption,
   className,
-  brand = "SIP",
+  brand = "CIP",
 }: Props) => {
   const [internalMode, setInternalMode] = useState<SentimentMode>(defaultMode);
   const mode = controlledMode ?? internalMode;

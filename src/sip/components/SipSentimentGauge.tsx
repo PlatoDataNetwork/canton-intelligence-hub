@@ -1,12 +1,12 @@
-// @ts-nocheck — imported SIP code, kept close to the source project.
-// Shared sentiment gauge for the SIP Index basket.
+// @ts-nocheck — imported CIP code, kept close to the source project.
+// Shared sentiment gauge for the CIP Index basket.
 // Renders:
 //   • A "graphic indicator" pill in the top-right (icon + label + score)
 //   • A red→neutral→emerald bar with a marker at score
 //   • A toggle to switch between trailing 24H and since-inception (ITD)
 //   • An info button that opens a methodology modal
 //
-// Used by /sip-index, /sip-token, /oracle and the Market Data research panel
+// Used by /cip-index, /sip-token, /oracle and the Market Data research panel
 // so the sentiment readout is identical everywhere.
 import { useState } from "react";
 import { TrendingDown, TrendingUp, Minus, Info } from "lucide-react";
@@ -107,7 +107,7 @@ const SipSentimentGauge = ({
         <div className="mb-2 flex items-center justify-between gap-2">
           <div className="flex items-center gap-1">
             <span className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
-              Sentiment · {mode === "itd" ? "Since SIP Inception" : "Trailing 24H"}
+              Sentiment · {mode === "itd" ? "Since CIP Inception" : "Trailing 24H"}
             </span>
             <SentimentMethodologyDialog>
               <button
@@ -216,7 +216,7 @@ const SipSentimentGauge = ({
                   : "text-muted-foreground hover:text-foreground",
               )}
             >
-              Since SIP Inception
+              Since CIP Inception
             </button>
           </div>
           {hideIndicator && (
@@ -301,7 +301,7 @@ export const SentimentMethodologyDialog = ({
       <DialogTrigger asChild>{children}</DialogTrigger>
       <DialogContent className="max-w-lg">
         <DialogHeader>
-          <DialogTitle>SIP Sentiment — methodology</DialogTitle>
+          <DialogTitle>CIP Sentiment — methodology</DialogTitle>
           <DialogDescription>
             How the 0–100 score on this gauge is calculated and what each band
             means.
@@ -312,7 +312,7 @@ export const SentimentMethodologyDialog = ({
           <section>
             <h3 className="font-semibold mb-1.5">1. Input — index return</h3>
             <p className="text-muted-foreground leading-relaxed">
-              We take the SIP Index return for the selected window:
+              We take the CIP Index return for the selected window:
             </p>
             <ul className="mt-1.5 text-muted-foreground text-xs list-disc pl-5 space-y-0.5">
               <li>
@@ -321,7 +321,7 @@ export const SentimentMethodologyDialog = ({
               </li>
               <li>
                 <span className="font-semibold text-foreground">Since Inception (ITD)</span> —
-                percent change from the audited base value (1000) at the SIP
+                percent change from the audited base value (1000) at the CIP
                 inception date (May 1, 2026).
               </li>
             </ul>

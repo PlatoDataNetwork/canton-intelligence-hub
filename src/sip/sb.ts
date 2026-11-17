@@ -1,4 +1,4 @@
-// Project database client, with `functions.invoke` routed to this app's own SIP service endpoint.
+// Project database client, with `functions.invoke` routed to this app's own CIP service endpoint.
 import { supabase as base } from "@/integrations/supabase/client";
 
 async function invoke(name: string, opts: { body?: unknown; method?: string } = {}) {

@@ -1,5 +1,5 @@
-// @ts-nocheck — imported SIP code, kept close to the source project.
-// Article Sentiment score card — rendered inside the Ask SIP drawer.
+// @ts-nocheck — imported CIP code, kept close to the source project.
+// Article Sentiment score card — rendered inside the Ask CIP drawer.
 // Sentiment is produced server-side by the article-summary edge function
 // via Lovable AI tool-calling. See the scoring rubric in
 // supabase/functions/article-summary/index.ts.
@@ -115,7 +115,7 @@ const ArticleSentimentCard = ({ sentiment, loading }: Props) => {
                     {sentiment.score}
                   </div>
                   <div className="text-[10px] uppercase tracking-wider text-muted-foreground">
-                    /100 SIP basket
+                    /100 CIP basket
                   </div>
                 </div>
               </div>
@@ -222,7 +222,7 @@ const ArticleSentimentCard = ({ sentiment, loading }: Props) => {
                 action affecting MSTR NAV premium.
               </li>
               <li>
-                <strong>30%</strong> read-through to SIP constituents —
+                <strong>30%</strong> read-through to CIP constituents —
                 magnitude and directness of the impact.
               </li>
               <li>
@@ -242,7 +242,7 @@ const ArticleSentimentCard = ({ sentiment, loading }: Props) => {
             <p className="mt-1">
               <strong>Confidence</strong> drops when the full article body
               can't be fetched, the piece is opinion-heavy, or the link to
-              the SIP basket is indirect.
+              the CIP basket is indirect.
             </p>
           </div>
         )}

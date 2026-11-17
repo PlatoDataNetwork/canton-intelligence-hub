@@ -1,5 +1,5 @@
-// @ts-nocheck — imported SIP code, kept close to the source project.
-// /sip-ledger — Consolidated ledger of SIP fundamentals, books of record and
+// @ts-nocheck — imported CIP code, kept close to the source project.
+// /sip-ledger — Consolidated ledger of CIP fundamentals, books of record and
 // on-chain references. Visual language mirrors /sip-signal-feed (Community):
 // hero eyebrow + heading, branded colored stat boxes (SipStatCardsRow), and a
 // scannable card/list of ledger entries below.
@@ -146,7 +146,7 @@ const LEDGER_ENTRIES: LedgerEntry[] = [
     category: "Filings",
     ticker: "STRC",
     title: "STRC variable-rate Series A — Nasdaq listing confirmed",
-    detail: "Stretch Preferred shares confirmed under symbol STRC. Tier-1 SIP constituent.",
+    detail: "Stretch Preferred shares confirmed under symbol STRC. Tier-1 CIP constituent.",
     reference: { label: "Nasdaq STRC", href: "https://www.nasdaq.com/market-activity/stocks/strc" },
   },
   {
@@ -347,10 +347,10 @@ const SipLedger = ({ embedded = false, initialTicker }: SipLedgerProps = {}) => 
           >
             <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-primary">
               <BookOpen className="h-3.5 w-3.5" />
-              SIP Ledger
+              CIP Ledger
             </div>
             <h1 className="mt-2 text-3xl font-bold text-foreground sm:text-4xl">
-              SIP Ledger Transactions.
+              CIP Ledger Transactions.
             </h1>
             <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
               A consolidated ledger of treasury moves, preferred-stack issuance,

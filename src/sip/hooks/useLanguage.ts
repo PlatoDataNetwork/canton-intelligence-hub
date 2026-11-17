@@ -1,4 +1,4 @@
-// @ts-nocheck — imported SIP code, kept close to the source project.
+// @ts-nocheck — imported CIP code, kept close to the source project.
 import { useCallback, useMemo } from "react";
 import { useLocation, useNavigate, useParams } from "@/sip/router-shim";
 import {

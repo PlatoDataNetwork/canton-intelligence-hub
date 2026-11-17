@@ -1,6 +1,6 @@
-// @ts-nocheck — imported SIP code, kept close to the source project.
+// @ts-nocheck — imported CIP code, kept close to the source project.
 // /oracle — "Oracle" page.
-// Builds a unified SIP Index from live constituent quotes and surfaces
+// Builds a unified CIP Index from live constituent quotes and surfaces
 // a probability + sentiment dashboard scored from the dynamic index value.
 import { useEffect, useMemo, useState } from "react";
 import { motion } from "framer-motion";
@@ -44,9 +44,9 @@ const fmt = (n: number, d = 2) =>
 
 const Oracle = () => {
   useRouteSeoOverride({
-    title: "SIP Oracle — Probability & Sentiment Dashboard",
+    title: "CIP Oracle — Probability & Sentiment Dashboard",
     description:
-      "The SIP Oracle scores live constituent quotes into a unified Saylor Index value, with probability bands and sentiment gauges for the Bitcoin treasury era.",
+      "The CIP Oracle scores live constituent quotes into a unified Saylor Index value, with probability bands and sentiment gauges for the Bitcoin treasury era.",
   });
   const [quotes, setQuotes] = useState<YahooQuote[]>([]);
   const baseline = SIP_INDEX_INCEPTION_BASELINE;
@@ -119,10 +119,10 @@ const Oracle = () => {
             <div>
               <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-primary">
                 <Eye className="h-3.5 w-3.5" />
-                SIP Oracle
+                CIP Oracle
               </div>
               <h1 className="mt-2 text-3xl font-bold text-foreground sm:text-4xl">
-                SIP Index Oracle
+                CIP Index Oracle
               </h1>
               <p className="mt-1 max-w-2xl text-sm text-muted-foreground">
                 A live, dynamic read on the Saylor Index Protocol — unified price action,
@@ -148,13 +148,13 @@ const Oracle = () => {
             </div>
           </motion.div>
 
-          {/* Hero — three separate cards: SIP Index, Live $SIP Price, Sentiment */}
+          {/* Hero — three separate cards: CIP Index, Live $CIP Price, Sentiment */}
           <div className="mb-6 grid gap-4 md:grid-cols-3">
-            {/* SIP Index */}
+            {/* CIP Index */}
             <Card className="overflow-hidden border-border/60">
               <CardContent className="p-6">
                 <div className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
-                  SIP Index (live)
+                  CIP Index (live)
                 </div>
                 <div className="mt-2 flex items-baseline gap-3">
                   <span className="text-4xl font-bold tabular-nums text-foreground notranslate">
@@ -185,7 +185,7 @@ const Oracle = () => {
                       </div>
                       <div className="rounded-md border border-border/60 bg-background/40 p-2">
                         <div className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
-                          Since SIP Inception
+                          Since CIP Inception
                         </div>
                         <div
                           className={`mt-0.5 flex items-center gap-1 text-sm font-semibold tabular-nums ${
@@ -221,11 +221,11 @@ const Oracle = () => {
               </CardContent>
             </Card>
 
-            {/* Live $SIP Price */}
+            {/* Live $CIP Price */}
             <Card className="overflow-hidden border-border/60">
               <CardContent className="p-6">
                 <div className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
-                  Live $SIP Price
+                  Live $CIP Price
                 </div>
                 <div className="mt-2 flex items-baseline gap-3">
                   <span className="text-4xl font-bold tabular-nums text-primary notranslate">
@@ -233,7 +233,7 @@ const Oracle = () => {
                   </span>
                 </div>
                 <div className="mt-1 text-xs text-muted-foreground">
-                  $SIP = SIP Index ÷ 10,000 · peg fixed
+                  $CIP = CIP Index ÷ 10,000 · peg fixed
                 </div>
                 {(() => {
                   const itdPct = sipInceptionReturnPct(snap);
@@ -256,7 +256,7 @@ const Oracle = () => {
                       </div>
                       <div className="rounded-md border border-border/60 bg-background/40 p-2">
                         <div className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
-                          Since SIP Inception
+                          Since CIP Inception
                         </div>
                         <div
                           className={`mt-0.5 flex items-center gap-1 text-sm font-semibold tabular-nums ${
@@ -303,7 +303,7 @@ const Oracle = () => {
               <CardContent className="p-6">
                 <div className="flex items-center justify-between">
                   <div className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
-                    SIP Sentiment
+                    CIP Sentiment
                   </div>
                   <Badge
                     variant="outline"
@@ -350,7 +350,7 @@ const Oracle = () => {
                       </div>
                       <div className="rounded-md border border-border/60 bg-background/40 p-2">
                         <div className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
-                          Since SIP Inception
+                          Since CIP Inception
                         </div>
                         <div
                           className={`mt-0.5 flex items-center gap-1 text-sm font-semibold tabular-nums ${
@@ -490,7 +490,7 @@ const Oracle = () => {
             </div>
           </section>
 
-          {/* SIP Live Pricing Calculator */}
+          {/* CIP Live Pricing Calculator */}
           <section className="mb-6">
             <SaylorIndexProtocolCalculator
               liveIndexValue={snap.value}

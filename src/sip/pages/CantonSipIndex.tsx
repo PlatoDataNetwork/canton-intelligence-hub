@@ -1,4 +1,4 @@
-// @ts-nocheck — SIP Index layout converted to Canton Coin + Canton Index constituents.
+// @ts-nocheck — CIP Index layout converted to Canton Coin + Canton Index constituents.
 // Data comes from the same /api/public/canton-index feed as /app/index, so levels,
 // weights and eligibility never drift between the two pages.
 import { useEffect, useMemo, useState } from "react";

@@ -1,4 +1,4 @@
-// @ts-nocheck — imported SIP code, kept close to the source project.
+// @ts-nocheck — imported CIP code, kept close to the source project.
 // /sentiment — Per-symbol TradingView mini chart + community sentiment voting.
 // Layout: community sentiment on the LEFT, trading widget in the CENTER.
 // Each row also exposes an "Ask AI" button that opens a right-side drawer with
@@ -71,9 +71,9 @@ interface LiveQuote {
 
 const Analyst = () => {
   useRouteSeoOverride({
-    title: "SIP Sentiment — Per-Symbol Charts & Community Votes",
+    title: "CIP Sentiment — Per-Symbol Charts & Community Votes",
     description:
-      "Live TradingView charts and community sentiment voting for every MSTR-ecosystem ticker, with one-click Ask AI prompts that hand off to SIP Analyst.",
+      "Live TradingView charts and community sentiment voting for every MSTR-ecosystem ticker, with one-click Ask AI prompts that hand off to CIP Analyst.",
   });
   const navigate = useNavigate();
   const location = useLocation();
@@ -88,7 +88,7 @@ const Analyst = () => {
   const [researchLoading, setResearchLoading] = useState(false);
   const [researchError, setResearchError] = useState<string | null>(null);
 
-  // SIP Research (long-form report) overlay state
+  // CIP Research (long-form report) overlay state
   const [reportSymbol, setReportSymbol] = useState<AnalystSymbol | null>(null);
   const [report, setReport] = useState<DeepReport | null>(null);
   const [reportQuote, setReportQuote] = useState<LiveQuote | null>(null);
@@ -239,11 +239,11 @@ const Analyst = () => {
                       <div className="grid gap-0 lg:grid-cols-[minmax(0,1fr)_640px]">
                         {/* Chart only */}
                         <div className="bg-background flex flex-col">
-                          {/* Ask SIP pinned above the chart so it doesn't
+                          {/* Ask CIP pinned above the chart so it doesn't
                               overlap the TradingView price/description header. */}
                           <div className="flex items-center justify-between gap-2 px-3 py-2 border-b border-border">
                             <div className="flex items-baseline gap-2">
-                              <span className="font-bold text-sm text-foreground notranslate">SIP</span>
+                              <span className="font-bold text-sm text-foreground notranslate">CIP</span>
                               <span className="text-sm text-muted-foreground notranslate">Saylor Index Protocol</span>
                             </div>
                             <div className="flex items-center gap-2">
@@ -327,7 +327,7 @@ const Analyst = () => {
           <SheetHeader className="text-left">
             <SheetTitle className="flex items-center gap-2">
               <Sparkles className="h-4 w-4 text-primary" />
-              Ask SIP
+              Ask CIP
               {askAiSymbol && (
                 <span className="font-mono text-sm text-muted-foreground notranslate">
                   · {askAiSymbol.ticker}
@@ -563,7 +563,7 @@ const Analyst = () => {
         </SheetContent>
       </Sheet>
 
-      {/* SIP Research — long-form report overlay */}
+      {/* CIP Research — long-form report overlay */}
       <Sheet
         open={reportSymbol !== null}
         onOpenChange={(open) => !open && setReportSymbol(null)}
@@ -572,7 +572,7 @@ const Analyst = () => {
           <SheetHeader className="text-left">
             <div className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
               <FileSearch className="h-3 w-3" />
-              <span>SIP Research Report</span>
+              <span>CIP Research Report</span>
               {reportSymbol && (
                 <>
                   <span>·</span>

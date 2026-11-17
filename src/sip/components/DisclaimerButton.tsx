@@ -1,4 +1,4 @@
-// @ts-nocheck — imported SIP code, kept close to the source project.
+// @ts-nocheck — imported CIP code, kept close to the source project.
 import { useState } from "react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from "@/sip/components/ui/dialog";
 import { Button } from "@/sip/components/ui/button";
@@ -57,7 +57,7 @@ const DisclaimerButton = ({ hideTrigger, open: openProp, onOpenChange }: Disclai
             </p>
             <p className="mb-3">
               Cryptocurrencies and digital assets involve significant risk, including the
-              potential loss of principal. Forward-looking statements regarding $SIP, the
+              potential loss of principal. Forward-looking statements regarding $CIP, the
               Saylor Index, and roadmap milestones are subject to change and are not
               guarantees of future performance.
             </p>
@@ -76,7 +76,7 @@ const DisclaimerButton = ({ hideTrigger, open: openProp, onOpenChange }: Disclai
               financial decision.
             </p>
             <p className="mb-3">
-              $SIP may not be available in your jurisdiction. It is your responsibility to
+              $CIP may not be available in your jurisdiction. It is your responsibility to
               ensure compliance with all applicable local laws and regulations before
               interacting with the protocol, connecting a wallet, or transacting in any way.
             </p>

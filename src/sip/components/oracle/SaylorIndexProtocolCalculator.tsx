@@ -1,4 +1,4 @@
-// @ts-nocheck — imported SIP code, kept close to the source project.
+// @ts-nocheck — imported CIP code, kept close to the source project.
 import { useEffect, useMemo, useState } from "react";
 import { Card, CardContent } from "@/sip/components/ui/card";
 import { Slider } from "@/sip/components/ui/slider";
@@ -46,7 +46,7 @@ const BASELINES: Record<LegKey, number> = {
   STRF: baseSTRF,
 };
 
-const PEG_RATIO = SIP_PEG_RATIO; // 10,000 $SIP = 1 Index Unit (canonical).
+const PEG_RATIO = SIP_PEG_RATIO; // 10,000 $CIP = 1 Index Unit (canonical).
 const WEIGHT = 1 / 6;     // equal-dollar at inception, buy-and-hold.
 
 const LEG_COLORS: Record<LegKey, string> = {
@@ -241,7 +241,7 @@ export default function SaylorIndexProtocolCalculator({
             <div className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">
               Saylor Index Protocol
             </div>
-            <h2 className="mt-2 text-2xl font-bold text-foreground">SIP Live Pricing Calculator</h2>
+            <h2 className="mt-2 text-2xl font-bold text-foreground">CIP Live Pricing Calculator</h2>
             <p className="mt-2 max-w-3xl text-sm text-muted-foreground">
               Canonical dollar-weighted basket of BTC + MSTR + STRC + STRD + STRK + STRF (equal
               dollar at inception, buy-and-hold). Each leg accepts its own live or scenario
@@ -249,7 +249,7 @@ export default function SaylorIndexProtocolCalculator({
               comparison against the modeled curve.
             </p>
             <p className="mt-1 text-[11px] italic text-muted-foreground">
-              Inception: SIP = {SIP_INDEX_BASE.toLocaleString()} on {SIP_INDEX_INCEPTION_LABEL}.
+              Inception: CIP = {SIP_INDEX_BASE.toLocaleString()} on {SIP_INDEX_INCEPTION_LABEL}.
               Disclaimer: scenario estimates only — not financial advice.
             </p>
           </div>
@@ -379,7 +379,7 @@ export default function SaylorIndexProtocolCalculator({
         {/* Headline metrics */}
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
           <MetricCard
-            title="SIP Index"
+            title="CIP Index"
             value={compute.indexValue.toFixed(2)}
             sub={`raw ${compute.rawValue.toFixed(2)}${
               applyAlpha ? ` · α +${compute.boostPct.toFixed(2)}%` : ""
@@ -387,7 +387,7 @@ export default function SaylorIndexProtocolCalculator({
             highlight
           />
           <MetricCard
-            title="$SIP Token"
+            title="$CIP Token"
             value={`$${compute.tokenPrice.toFixed(6)}`}
             sub={`peg ${PEG_RATIO.toLocaleString()}:1`}
             highlight
@@ -423,7 +423,7 @@ export default function SaylorIndexProtocolCalculator({
           <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
             <div>
               <h3 className="text-sm font-semibold text-foreground">
-                Per-Leg Contribution to SIP Index Move
+                Per-Leg Contribution to CIP Index Move
               </h3>
               <p className="text-xs text-muted-foreground">
                 Index points contributed by each leg (positive = pushes index above 1000).
@@ -555,8 +555,8 @@ export default function SaylorIndexProtocolCalculator({
                   }}
                   labelFormatter={(v: number) => `BTC ${formatCurrency(v)}`}
                   formatter={(v: number, name) => {
-                    if (name === "SIP Index") {
-                      return [v.toLocaleString("en-US", { maximumFractionDigits: 2 }), "SIP Index"];
+                    if (name === "CIP Index") {
+                      return [v.toLocaleString("en-US", { maximumFractionDigits: 2 }), "CIP Index"];
                     }
                     return [v, name];
                   }}
@@ -579,7 +579,7 @@ export default function SaylorIndexProtocolCalculator({
                   stroke={LEG_COLORS.BTC}
                   strokeWidth={2}
                   fill="url(#sipCurveGrad)"
-                  name="SIP Index"
+                  name="CIP Index"
                   dot={false}
                   activeDot={{ r: 4, fill: LEG_COLORS.BTC }}
                 />
@@ -647,9 +647,9 @@ export default function SaylorIndexProtocolCalculator({
                 <tr>
                   <th className="px-4 py-2 text-left">BTC Price</th>
                   <th className="px-4 py-2 text-right">BTC Return</th>
-                  <th className="px-4 py-2 text-right">SIP Index</th>
-                  <th className="px-4 py-2 text-right">$SIP Token</th>
-                  <th className="px-4 py-2 text-right">SIP Return</th>
+                  <th className="px-4 py-2 text-right">CIP Index</th>
+                  <th className="px-4 py-2 text-right">$CIP Token</th>
+                  <th className="px-4 py-2 text-right">CIP Return</th>
                 </tr>
               </thead>
               <tbody>
@@ -686,7 +686,7 @@ export default function SaylorIndexProtocolCalculator({
         </div>
 
         <p className="text-[11px] text-muted-foreground">
-          Model note: The default print matches the canonical live SIP Index — a dollar-weighted,
+          Model note: The default print matches the canonical live CIP Index — a dollar-weighted,
           buy-and-hold basket of BTC, MSTR, STRC, STRD, STRK and STRF at 1/6 each, anchored to
           May 1, 2026. Per-leg returns drive the index directly with no proxy modeling. The
           optional Rebalance Alpha overlay is illustrative only. Actual results depend on

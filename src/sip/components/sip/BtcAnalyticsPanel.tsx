@@ -1,5 +1,5 @@
-// @ts-nocheck — imported SIP code, kept close to the source project.
-// BTC-relative analytics for any SIP constituent.
+// @ts-nocheck — imported CIP code, kept close to the source project.
+// BTC-relative analytics for any CIP constituent.
 //
 // Modes:
 //   - "curves"      Price-vs-BTC projection curve using a model beta + alpha.
@@ -8,7 +8,7 @@
 //   - "sensitivity" Marginal Δticker per +1% BTC move, point + bar chart.
 //
 // Inputs are live ticker price, live BTC price and canonical May-1-2026
-// baselines, so every chart is anchored to the same prices the live SIP
+// baselines, so every chart is anchored to the same prices the live CIP
 // Index uses. All values are model-derived and labelled as such.
 import { useMemo, useState } from "react";
 import {
@@ -511,7 +511,7 @@ function Regression({
   return (
     <PanelShell
       title={`${ticker} · BTC Regression`}
-      subtitle={`Regress ${ticker} returns on BTC returns to recover β̂, α and R². Two real anchors are plotted: SIP inception (${SIP_INDEX_INCEPTION_LABEL}) and the current live print.`}
+      subtitle={`Regress ${ticker} returns on BTC returns to recover β̂, α and R². Two real anchors are plotted: CIP inception (${SIP_INDEX_INCEPTION_LABEL}) and the current live print.`}
       footnote="Scatter combines two real return observations with a deterministic model draw around the chosen β/α — illustrative, not a backtest."
     >
       <div className="grid gap-2 sm:grid-cols-4">

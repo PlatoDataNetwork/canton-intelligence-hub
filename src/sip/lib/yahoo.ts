@@ -1,4 +1,4 @@
-// @ts-nocheck — imported SIP code, kept close to the source project.
+// @ts-nocheck — imported CIP code, kept close to the source project.
 // Thin client for our market-data edge functions (now backed by Twelve Data).
 // Kept the file/type names "Yahoo*" to avoid touching every consumer; the
 // shape is identical so components don't change.

@@ -1,6 +1,6 @@
-// @ts-nocheck — imported SIP code, kept close to the source project.
-// SIP Pulse rail — per-symbol headlines from intelligence_feed.
-// Mirrors the look + refresh affordance from the SIP Market Data panel.
+// @ts-nocheck — imported CIP code, kept close to the source project.
+// CIP Pulse rail — per-symbol headlines from intelligence_feed.
+// Mirrors the look + refresh affordance from the CIP Market Data panel.
 import { useCallback, useEffect, useState } from "react";
 import { ArrowUpRight, Newspaper, RefreshCw } from "lucide-react";
 import { Badge } from "@/sip/components/ui/badge";
@@ -67,7 +67,7 @@ const SipPulseRail = ({ ticker, limit = 10 }: Props) => {
           </div>
           <div>
             <div className="text-xs uppercase tracking-wider text-muted-foreground">
-              SIP Pulse
+              CIP Pulse
             </div>
             <div className="text-base font-semibold text-foreground notranslate">
               {ticker} feed

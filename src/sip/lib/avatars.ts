@@ -1,4 +1,4 @@
-// @ts-nocheck — imported SIP code, kept close to the source project.
+// @ts-nocheck — imported CIP code, kept close to the source project.
 // Avatars from the tmrw-digital.com brand kit.
 // The brand kit publishes 5 base PNG/WEBP assets plus a documented color spectrum
 // (Red, Orange, Amber, Lime, Green, Teal, Cyan, Sky, Indigo, Magenta, Rose, Slate, Gold, etc.).

@@ -1,4 +1,4 @@
-// @ts-nocheck — imported SIP code, kept close to the source project.
+// @ts-nocheck — imported CIP code, kept close to the source project.
 // Compact TradingView Mini Symbol widget — used per row on /analyst.
 import { memo, useEffect, useRef } from "react";
 import { useTheme } from "@/sip/components/ThemeProvider";

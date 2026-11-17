@@ -1,8 +1,8 @@
-// @ts-nocheck — imported SIP code, kept close to the source project.
+// @ts-nocheck — imported CIP code, kept close to the source project.
 // AI-generated research prompt cards for a single ticker.
 // Premium-bento layout: one hero prompt + two medium tiles + three compact tiles.
 // Sky-blue accent (`primary`) sits against a deep-navy surface, matching the
-// SIP Oracle wordmark direction.
+// CIP Oracle wordmark direction.
 import { useEffect, useState, type ReactNode } from "react";
 import { motion } from "framer-motion";
 import { ArrowRight, BookOpen, Loader2, MessageSquare, MousePointerClick, RefreshCw } from "lucide-react";

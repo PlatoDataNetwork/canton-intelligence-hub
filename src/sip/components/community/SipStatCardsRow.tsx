@@ -1,6 +1,6 @@
-// @ts-nocheck — imported SIP code, kept close to the source project.
+// @ts-nocheck — imported CIP code, kept close to the source project.
 // Renders the canonical 4/5/8-card live stat row. Single source of truth for
-// /community and the Ask SIP overlay.
+// /community and the Ask CIP overlay.
 import { Card, CardContent } from "@/sip/components/ui/card";
 import { TrendingUp, TrendingDown } from "lucide-react";
 import { useSipStatCards, type UseSipStatCardsOptions } from "@/sip/hooks/useSipStatCards";
@@ -12,7 +12,7 @@ interface SipStatCardsRowProps extends UseSipStatCardsOptions {
 
 // Per-symbol brand accents — colored border + soft outer glow.
 const BRAND_STYLE: Record<string, { border: string; glow: string }> = {
-  "sip-index": {
+  "cip-index": {
     border: "border-orange-500/60",
     glow: "shadow-[0_0_0_1px_hsl(24_95%_53%/0.35),0_0_24px_-4px_hsl(24_95%_53%/0.45)]",
   },

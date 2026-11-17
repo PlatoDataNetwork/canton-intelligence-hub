@@ -1,4 +1,4 @@
-// @ts-nocheck — imported SIP code, kept close to the source project.
+// @ts-nocheck — imported CIP code, kept close to the source project.
 // Supported languages. `code` is the GTranslate language code.
 export type LanguageCode =
   | "en"

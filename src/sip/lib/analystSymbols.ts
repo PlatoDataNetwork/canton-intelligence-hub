@@ -1,4 +1,4 @@
-// @ts-nocheck — imported SIP code, kept close to the source project.
+// @ts-nocheck — imported CIP code, kept close to the source project.
 // Master list of tickers shown on /analyst.
 // `ySymbol` is the symbol Yahoo Finance accepts.
 export interface AnalystSymbol {
@@ -98,9 +98,9 @@ export const ANALYST_SYMBOLS: AnalystSymbol[] = [
   },
   // --- Index ---
   {
-    ticker: "SIP",
-    ySymbol: "SIP",
-    tvSymbol: "NASDAQ:MSTR", // SIP is a calculated basket; chart proxies via MSTR
+    ticker: "CIP",
+    ySymbol: "CIP",
+    tvSymbol: "NASDAQ:MSTR", // CIP is a calculated basket; chart proxies via MSTR
     exchange: "Saylor Index Protocol",
     currency: "USD",
     name: "Saylor Index Protocol — composite basket of BTC, MSTR, STRC, STRD, STRK and STRF",

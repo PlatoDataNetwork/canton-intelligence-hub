@@ -1,5 +1,5 @@
-// @ts-nocheck — imported SIP code, kept close to the source project.
-// Security-specific analytics for the SIP Stack tabs. Each mode renders a
+// @ts-nocheck — imported CIP code, kept close to the source project.
+// Security-specific analytics for the CIP Stack tabs. Each mode renders a
 // different lens (Valuation / Income / Capital Structure / Risk) and branches
 // its content by instrument type — BTC, MSTR common, or a preferred series.
 //

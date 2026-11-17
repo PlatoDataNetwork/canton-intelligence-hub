@@ -1,10 +1,10 @@
-// @ts-nocheck — imported SIP code, kept close to the source project.
+// @ts-nocheck — imported CIP code, kept close to the source project.
 // Paths whose icons appear in the top header by default. The user can hide
 // any of these via the "Unpin" / "Remove from header" toggle on a page.
 export const DEFAULT_HEADER_PATHS: string[] = [
   "/dashboard",
   "/media",
-  "/sip-index",
+  "/cip-index",
   "/oracle",
   "/sip-ledger",
   "/sip-live",

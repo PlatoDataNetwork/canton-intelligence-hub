@@ -1,8 +1,8 @@
-// @ts-nocheck — imported SIP code, kept close to the source project.
-// Shared live SIP Index snapshot + derived $SIP token price.
-// Used wherever a card needs to show the current SIP sentiment gauge or
-// $SIP token price (e.g. the Ask SIP drawer on /intelligence and
-// /community) so the numbers always match /sip-index and /sip-token.
+// @ts-nocheck — imported CIP code, kept close to the source project.
+// Shared live CIP Index snapshot + derived $CIP token price.
+// Used wherever a card needs to show the current CIP sentiment gauge or
+// $CIP token price (e.g. the Ask CIP drawer on /intelligence and
+// /community) so the numbers always match /cip-index and /sip-token.
 import { useEffect, useMemo, useState } from "react";
 import { fetchQuotes, type YahooQuote } from "@/sip/lib/yahoo";
 import {

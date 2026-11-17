@@ -1,4 +1,4 @@
-// @ts-nocheck — imported SIP code, kept close to the source project.
+// @ts-nocheck — imported CIP code, kept close to the source project.
 // Persisted list of app paths the user has pinned to the top Navbar.
 // Stored in localStorage; sync across components via a custom window event.
 import { useCallback, useEffect, useState } from "react";

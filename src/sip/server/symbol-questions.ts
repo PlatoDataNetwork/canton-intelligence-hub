@@ -27,10 +27,10 @@ const handler = async (req: Request): Promise<Response> => {
       });
     }
 
-    // SIP is a composite basket — return a randomized assortment of prompts
+    // CIP is a composite basket — return a randomized assortment of prompts
     // drawn from each underlying constituent (BTC, MSTR, STRC, STRD, STRK, STRF)
     // so analysts get coverage across the whole Strategy capital stack.
-    if (ticker.toUpperCase() === "SIP") {
+    if (ticker.toUpperCase() === "CIP") {
       const pool: { title: string; category: string }[] = [
         // BTC
         { title: "Analyze BTC, spot ETF flows versus on-chain holder accumulation?", category: "Fundamentals" },
@@ -90,7 +90,7 @@ const handler = async (req: Request): Promise<Response> => {
             {
               role: "system",
               content:
-                "You generate sharp, analytical research prompts for an equity analyst workspace. EVERY prompt MUST follow the framing: 'Analyze <TICKER>, <specific dimension A> versus <specific dimension B>?' — i.e. an explicit comparison/tension between two concrete, ticker-specific dimensions (e.g. balance-sheet items, business segments, peers, macro drivers, catalysts, risks). Keep each prompt 8-16 words, end with '?'. Do NOT use vague verbs like 'compare' alone — always use the literal word 'versus' between the two dimensions. Mix categories across fundamentals, valuation, comparison, macro/policy, risk, and catalysts. Reference the ticker by symbol in every prompt. Example for MSTR: 'Analyze MSTR, Bitcoin holdings versus core enterprise software revenue?'. CANONICAL — when the ticker is STRK, treat it as: Strike (STRK), Strategy's convertible perpetual preferred stock, convertible into 0.1 shares of MSTR per share, 8% annual dividends paid quarterly, listed on Nasdaq. Prompts for STRK must reflect these specific facts (e.g. conversion ratio, 8% dividend, perpetual preferred structure, MSTR equity upside participation) and never describe STRK as anything else. CANONICAL — when the ticker is SIP, treat it as: the Saylor Index Protocol, a composite index basket tracking Strategy's full capital stack — BTC, MSTR common, and the STRC / STRD / STRK / STRF preferred series — designed to express Bitcoin treasury exposure through a single weighted vehicle. Prompts for SIP must compare basket-level dynamics: constituent weighting and rebalancing, BTC NAV versus MSTR equity premium, preferred-stock yield stack versus common-equity beta, oracle/on-chain composition versus off-chain market pricing, governance/voting dynamics versus index drift, and SIP composite performance versus individual constituents or BTC alone. Never describe SIP as a single stock or token.",
+                "You generate sharp, analytical research prompts for an equity analyst workspace. EVERY prompt MUST follow the framing: 'Analyze <TICKER>, <specific dimension A> versus <specific dimension B>?' — i.e. an explicit comparison/tension between two concrete, ticker-specific dimensions (e.g. balance-sheet items, business segments, peers, macro drivers, catalysts, risks). Keep each prompt 8-16 words, end with '?'. Do NOT use vague verbs like 'compare' alone — always use the literal word 'versus' between the two dimensions. Mix categories across fundamentals, valuation, comparison, macro/policy, risk, and catalysts. Reference the ticker by symbol in every prompt. Example for MSTR: 'Analyze MSTR, Bitcoin holdings versus core enterprise software revenue?'. CANONICAL — when the ticker is STRK, treat it as: Strike (STRK), Strategy's convertible perpetual preferred stock, convertible into 0.1 shares of MSTR per share, 8% annual dividends paid quarterly, listed on Nasdaq. Prompts for STRK must reflect these specific facts (e.g. conversion ratio, 8% dividend, perpetual preferred structure, MSTR equity upside participation) and never describe STRK as anything else. CANONICAL — when the ticker is CIP, treat it as: the Saylor Index Protocol, a composite index basket tracking Strategy's full capital stack — BTC, MSTR common, and the STRC / STRD / STRK / STRF preferred series — designed to express Bitcoin treasury exposure through a single weighted vehicle. Prompts for CIP must compare basket-level dynamics: constituent weighting and rebalancing, BTC NAV versus MSTR equity premium, preferred-stock yield stack versus common-equity beta, oracle/on-chain composition versus off-chain market pricing, governance/voting dynamics versus index drift, and CIP composite performance versus individual constituents or BTC alone. Never describe CIP as a single stock or token.",
             },
             {
               role: "user",
@@ -181,17 +181,17 @@ const handler = async (req: Request): Promise<Response> => {
 
     if (questions.length === 0) {
       // Safety fallback so UI never shows an empty grid.
-      if (ticker.toUpperCase() === "SIP") {
+      if (ticker.toUpperCase() === "CIP") {
         questions = [
-          { title: `Analyze SIP, BTC NAV weighting versus MSTR equity premium contribution?`, category: "Fundamentals" },
-          { title: `Analyze SIP, composite basket value versus sum-of-parts constituent pricing?`, category: "Valuation" },
-          { title: `Analyze SIP, blended preferred yield stack versus MSTR common equity beta?`, category: "Comparison" },
-          { title: `Analyze SIP, Bitcoin price sensitivity versus interest-rate impact on preferreds?`, category: "Macro" },
-          { title: `Analyze SIP, oracle composition drift versus off-chain rebalancing latency?`, category: "Risk" },
-          { title: `Analyze SIP, Strategy treasury accumulation versus index reconstitution cadence?`, category: "Catalysts" },
-          { title: `Analyze SIP, STRC/STRD/STRK/STRF weighting versus MSTR common weighting?`, category: "Fundamentals" },
-          { title: `Analyze SIP, composite performance versus holding BTC alone?`, category: "Comparison" },
-          { title: `Analyze SIP, governance voting weight versus on-chain attestation cadence?`, category: "Risk" },
+          { title: `Analyze CIP, BTC NAV weighting versus MSTR equity premium contribution?`, category: "Fundamentals" },
+          { title: `Analyze CIP, composite basket value versus sum-of-parts constituent pricing?`, category: "Valuation" },
+          { title: `Analyze CIP, blended preferred yield stack versus MSTR common equity beta?`, category: "Comparison" },
+          { title: `Analyze CIP, Bitcoin price sensitivity versus interest-rate impact on preferreds?`, category: "Macro" },
+          { title: `Analyze CIP, oracle composition drift versus off-chain rebalancing latency?`, category: "Risk" },
+          { title: `Analyze CIP, Strategy treasury accumulation versus index reconstitution cadence?`, category: "Catalysts" },
+          { title: `Analyze CIP, STRC/STRD/STRK/STRF weighting versus MSTR common weighting?`, category: "Fundamentals" },
+          { title: `Analyze CIP, composite performance versus holding BTC alone?`, category: "Comparison" },
+          { title: `Analyze CIP, governance voting weight versus on-chain attestation cadence?`, category: "Risk" },
         ];
       } else {
         questions = [

@@ -1,6 +1,6 @@
-// @ts-nocheck — imported SIP code, kept close to the source project.
-// /sip-equity/:ticker — dynamic multi-tab research page for any SIP constituent.
-// Mirrors the visual language of /sip-index: hero with live ticker card, then
+// @ts-nocheck — imported CIP code, kept close to the source project.
+// /sip-equity/:ticker — dynamic multi-tab research page for any CIP constituent.
+// Mirrors the visual language of /cip-index: hero with live ticker card, then
 // a tabbed body that surfaces every data app we run against the equity
 // (Chart, AI Brief, Issuer Data, Sentiment, Filings, News, Repository, Apps).
 import { useEffect, useMemo, useState } from "react";
@@ -104,7 +104,7 @@ const DESCRIPTIONS: Record<string, { line1: string; line2: string; blurb: string
   BTC: {
     line1: "Bitcoin (Spot)",
     line2: "Reference spot price",
-    blurb: "The reserve asset every other SIP constituent ultimately references.",
+    blurb: "The reserve asset every other CIP constituent ultimately references.",
   },
 };
 
@@ -223,8 +223,8 @@ const BriefView = ({
   meta: { generatedAt?: string; cached?: boolean; stale?: boolean };
   onRefresh: () => void;
 }) => {
-  // Rename the legacy "TL;DR" section heading to "SIP Protocol Brief".
-  const displayBrief = (brief || "").replace(/\*\*TL;DR\*\*/gi, "**SIP Protocol Brief**");
+  // Rename the legacy "TL;DR" section heading to "CIP Protocol Brief".
+  const displayBrief = (brief || "").replace(/\*\*TL;DR\*\*/gi, "**CIP Protocol Brief**");
 
   return (
     <article className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
@@ -240,7 +240,7 @@ const BriefView = ({
                 Daily AI Research
               </span>
               <span className="text-sm font-semibold text-foreground notranslate">
-                {ticker} · SIP Protocol Brief
+                {ticker} · CIP Protocol Brief
               </span>
             </div>
           </div>
@@ -299,7 +299,7 @@ const BriefView = ({
         )}
 
         <p className="border-t border-border pt-3 text-[11px] text-muted-foreground">
-          AI-generated research — informational only, not financial advice. Sourced from live SIP price data;
+          AI-generated research — informational only, not financial advice. Sourced from live CIP price data;
           regenerated automatically once every 24 hours.
         </p>
       </div>
@@ -313,23 +313,23 @@ const BriefView = ({
 
 
 const APP_LINKS: { path: string; label: string; icon: typeof FlaskConical; tone: string; desc: (t: string) => string }[] = [
-  { path: "/analyst", label: "SIP Analyst", icon: CandlestickChart, tone: "from-sky-500/30 to-cyan-500/10",
+  { path: "/analyst", label: "CIP Analyst", icon: CandlestickChart, tone: "from-sky-500/30 to-cyan-500/10",
     desc: (t) => `Open the AI analyst workspace pre-tuned for ${t}.` },
-  { path: "/sentiment", label: "SIP Sentiment", icon: Activity, tone: "from-amber-500/30 to-yellow-500/10",
-    desc: () => "Daily sentiment dashboard across every SIP constituent." },
-  { path: "/sip-voting", label: "SIP Voting", icon: ShieldCheck, tone: "from-teal-500/30 to-cyan-500/10",
+  { path: "/sentiment", label: "CIP Sentiment", icon: Activity, tone: "from-amber-500/30 to-yellow-500/10",
+    desc: () => "Daily sentiment dashboard across every CIP constituent." },
+  { path: "/sip-voting", label: "CIP Voting", icon: ShieldCheck, tone: "from-teal-500/30 to-cyan-500/10",
     desc: (t) => `Signed community votes — see what the crowd thinks of ${t}.` },
-  { path: "/sip-filings", label: "SIP Filings", icon: FileText, tone: "from-slate-500/30 to-zinc-500/10",
-    desc: () => "Live SEC disclosures for every SIP-tracked entity." },
-  { path: "/sip-protocol-feed", label: "SIP Protocol Feed", icon: Radar, tone: "from-rose-500/30 to-orange-500/10",
+  { path: "/sip-filings", label: "CIP Filings", icon: FileText, tone: "from-slate-500/30 to-zinc-500/10",
+    desc: () => "Live SEC disclosures for every CIP-tracked entity." },
+  { path: "/sip-protocol-feed", label: "CIP Protocol Feed", icon: Radar, tone: "from-rose-500/30 to-orange-500/10",
     desc: () => "Real-time news + intelligence feed across the stack." },
-  { path: "/sip-signal-feed", label: "SIP Signal Feed", icon: Users, tone: "from-teal-500/30 to-cyan-500/10",
+  { path: "/sip-signal-feed", label: "CIP Signal Feed", icon: Users, tone: "from-teal-500/30 to-cyan-500/10",
     desc: () => "Community signal feed for Bitcoin, Saylor & Strategy." },
-  { path: "/sip-repository", label: "SIP Repository", icon: Library, tone: "from-emerald-500/30 to-teal-500/10",
+  { path: "/sip-repository", label: "CIP Repository", icon: Library, tone: "from-emerald-500/30 to-teal-500/10",
     desc: () => "Saved research, references and write-ups." },
-  { path: "/research", label: "SIP Research", icon: FlaskConical, tone: "from-violet-500/30 to-fuchsia-500/10",
+  { path: "/research", label: "CIP Research", icon: FlaskConical, tone: "from-violet-500/30 to-fuchsia-500/10",
     desc: (t) => `Spin up a deep-research workflow scoped to ${t}.` },
-  { path: "/sip-index", label: "SIP Index", icon: LineChart, tone: "from-blue-500/30 to-sky-500/10",
+  { path: "/cip-index", label: "CIP Index", icon: LineChart, tone: "from-blue-500/30 to-sky-500/10",
     desc: () => "Back to the composite index — methodology + live print." },
 ];
 
@@ -341,7 +341,7 @@ const SipEquity = ({ tickerOverride, embedded = false, headerExtra, tabsBarExtra
   const inBasket = !!SIP_INDEX_WEIGHTS[ticker];
 
   useRouteSeoOverride(embedded ? undefined : {
-    title: meta ? `${ticker} — SIP Research` : "SIP Equity Research",
+    title: meta ? `${ticker} — CIP Research` : "CIP Equity Research",
     description: meta
       ? `Live price, sentiment, AI brief, issuer data and filings for ${ticker} (${meta.name}) inside the Saylor Index Protocol.`
       : "Dynamic per-equity research inside the Saylor Index Protocol.",
@@ -437,7 +437,7 @@ const SipEquity = ({ tickerOverride, embedded = false, headerExtra, tabsBarExtra
   }, [tab, meta]);
 
   if (!meta) {
-    return embedded ? null : <Navigate to="/sip-index" replace />;
+    return embedded ? null : <Navigate to="/cip-index" replace />;
   }
 
   const desc = DESCRIPTIONS[ticker] ?? { line1: meta.name, line2: "", blurb: "" };
@@ -458,10 +458,10 @@ const SipEquity = ({ tickerOverride, embedded = false, headerExtra, tabsBarExtra
               <div>
                 <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-primary">
                   <Activity className="h-3.5 w-3.5" />
-                  SIP Equity Research
+                  CIP Equity Research
                   {inBasket && (
                     <Badge variant="outline" className="ml-1 border-primary/40 text-[10px] text-primary">
-                      SIP Constituent · 16.67%
+                      CIP Constituent · 16.67%
                     </Badge>
                   )}
                 </div>
@@ -476,7 +476,7 @@ const SipEquity = ({ tickerOverride, embedded = false, headerExtra, tabsBarExtra
                 </p>
                 <div className="mt-6 flex flex-wrap gap-3">
                   <Button asChild size="lg" className="gap-2">
-                    <Link to="/sip-index"><BarChart3 className="h-4 w-4" /> SIP Index</Link>
+                    <Link to="/cip-index"><BarChart3 className="h-4 w-4" /> CIP Index</Link>
                   </Button>
                   <Button asChild size="lg" variant="outline" className="gap-2">
                     <Link to={`/analyst/new?symbol=${ticker}`}>
@@ -517,7 +517,7 @@ const SipEquity = ({ tickerOverride, embedded = false, headerExtra, tabsBarExtra
                   {inBasket && baseline && (
                     <div className="mt-3 flex items-center justify-between rounded-md border border-border/60 bg-background/40 px-3 py-2">
                       <div className="flex flex-col">
-                        <span className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">Since SIP Inception</span>
+                        <span className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">Since CIP Inception</span>
                         <span className="text-[10px] text-muted-foreground">
                           {SIP_INDEX_INCEPTION_LABEL} · base ${fmt(baseline)}
                         </span>
@@ -551,7 +551,7 @@ const SipEquity = ({ tickerOverride, embedded = false, headerExtra, tabsBarExtra
               <TabsList className="flex h-auto w-full flex-wrap justify-start gap-1 bg-muted/40 p-1 sm:w-auto">
                 <TabsTrigger value="overview">Overview</TabsTrigger>
                 <TabsTrigger value="chart">Live Chart</TabsTrigger>
-                <TabsTrigger value="ledger">SIP Ledger</TabsTrigger>
+                <TabsTrigger value="ledger">CIP Ledger</TabsTrigger>
                 <TabsTrigger value="sentiment">Sentiment</TabsTrigger>
                 <TabsTrigger value="brief">AI Brief</TabsTrigger>
                 <TabsTrigger value="capital">Capital Structure</TabsTrigger>
@@ -599,7 +599,7 @@ const SipEquity = ({ tickerOverride, embedded = false, headerExtra, tabsBarExtra
               </p>
             </TabsContent>
 
-            {/* SIP LEDGER */}
+            {/* CIP LEDGER */}
             <TabsContent value="ledger" className="mt-6">
               <SipLedger embedded initialTicker={ticker as "MSTR" | "STRC" | "STRD" | "STRK" | "STRF" | "BTC"} />
             </TabsContent>
@@ -628,7 +628,7 @@ const SipEquity = ({ tickerOverride, embedded = false, headerExtra, tabsBarExtra
               </Card>
               <div className="grid gap-3 sm:grid-cols-2">
                 <Button asChild variant="outline" className="justify-between">
-                  <Link to="/sentiment"><span className="flex items-center gap-2"><Activity className="h-4 w-4" /> Open SIP Sentiment</span><ArrowUpRight className="h-4 w-4" /></Link>
+                  <Link to="/sentiment"><span className="flex items-center gap-2"><Activity className="h-4 w-4" /> Open CIP Sentiment</span><ArrowUpRight className="h-4 w-4" /></Link>
                 </Button>
                 <Button asChild variant="outline" className="justify-between">
                   <Link to="/sip-voting"><span className="flex items-center gap-2"><ShieldCheck className="h-4 w-4" /> Signed Live Votes</span><ArrowUpRight className="h-4 w-4" /></Link>
@@ -710,7 +710,7 @@ const SipEquity = ({ tickerOverride, embedded = false, headerExtra, tabsBarExtra
               <SipFilings embedded initialEquity={ticker === "BTC" ? "all" : ticker} />
               <div className="flex flex-wrap gap-2 pt-2">
                 <Button asChild size="sm" variant="outline">
-                  <Link to="/sip-filings"><span className="flex items-center gap-2"><FileText className="h-4 w-4" /> Open full SIP Filings</span><ArrowUpRight className="ml-2 h-4 w-4" /></Link>
+                  <Link to="/sip-filings"><span className="flex items-center gap-2"><FileText className="h-4 w-4" /> Open full CIP Filings</span><ArrowUpRight className="ml-2 h-4 w-4" /></Link>
                 </Button>
                 {ticker !== "BTC" && (
                   <Button asChild size="sm" variant="outline">
@@ -731,7 +731,7 @@ const SipEquity = ({ tickerOverride, embedded = false, headerExtra, tabsBarExtra
             {/* DATA APPS */}
             <TabsContent value="apps" className="mt-6">
               <div className="mb-4 max-w-2xl">
-                <h3 className="text-lg font-semibold text-foreground">Run any SIP app against {ticker}</h3>
+                <h3 className="text-lg font-semibold text-foreground">Run any CIP app against {ticker}</h3>
                 <p className="mt-1 text-sm text-muted-foreground">
                   Each card hands {ticker} off to a dedicated data app — analyst, sentiment, filings, research and more.
                 </p>
@@ -764,7 +764,7 @@ const SipEquity = ({ tickerOverride, embedded = false, headerExtra, tabsBarExtra
 
 function ShareButtons({ ticker }: { ticker: string }) {
   const url = typeof window !== "undefined" ? window.location.href : "";
-  const text = `${ticker} research on Saylor Index Protocol (SIP)`;
+  const text = `${ticker} research on Saylor Index Protocol (CIP)`;
   const enc = encodeURIComponent;
   const links = [
     {

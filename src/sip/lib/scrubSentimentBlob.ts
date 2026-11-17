@@ -1,5 +1,5 @@
-// @ts-nocheck — imported SIP code, kept close to the source project.
-// Defense-in-depth scrubber for Ask SIP markdown.
+// @ts-nocheck — imported CIP code, kept close to the source project.
+// Defense-in-depth scrubber for Ask CIP markdown.
 // The `article-summary` edge function asks the model to emit its structured
 // sentiment via the `article_sentiment` tool call — some models also dump the
 // same payload as literal text in the markdown body. This helper strips any

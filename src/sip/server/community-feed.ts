@@ -1,6 +1,6 @@
 // @ts-nocheck
 // /community feed — Saylor Signal Feed.
-// Reads from the same `intelligence_feed` table that powers the SIP Intelligence
+// Reads from the same `intelligence_feed` table that powers the CIP Intelligence
 // feed. That table is refreshed by the `intelligence-feed-refresh` cron from
 // You.com news, so we get the same data path with zero per-request cost.
 

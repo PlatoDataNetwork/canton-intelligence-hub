@@ -1,7 +1,7 @@
 // @ts-nocheck
 // article-summary — fetches the linked article, strips HTML, and asks
-// Lovable AI for a tight summary + SIP-flavored analysis. Used by the
-// "Ask SIP" drawer on /intelligence and /community.
+// Lovable AI for a tight summary + CIP-flavored analysis. Used by the
+// "Ask CIP" drawer on /intelligence and /community.
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers":
@@ -204,21 +204,21 @@ Tasks:
 ## Summary
 3-5 tight bullet points covering the key facts.
 
-## SIP Analysis
+## CIP Analysis
 2-4 bullets explaining what this means for the Saylor Index Protocol basket
 (MSTR / STRC / STRD / STRK / STRF / Bitcoin), including any read-through to
-the SIP token price or sentiment. Be concrete; no fluff.
+the CIP token price or sentiment. Be concrete; no fluff.
 
-2. Score the article's sentiment FOR THE SIP BASKET using the
+2. Score the article's sentiment FOR THE CIP BASKET using the
    "article_sentiment" tool. Apply this rubric:
 
-   • score: integer from -100 (extremely bearish for the SIP basket) to
+   • score: integer from -100 (extremely bearish for the CIP basket) to
      +100 (extremely bullish). 0 = neutral / mixed.
      Weighting:
        - 40% factual catalysts (treasury buys/sells, dilution, issuance,
          regulatory, lawsuits, debt maturities, ETF/index inclusion, BTC
          price action affecting MSTR NAV premium).
-       - 30% forward read-through to the SIP constituents (MSTR, STRC,
+       - 30% forward read-through to the CIP constituents (MSTR, STRC,
          STRD, STRK, STRF, BTC) — magnitude and directness.
        - 20% tone & framing (bullish / bearish language, hedges, FUD).
        - 10% source credibility & specificity (named sources, hard numbers
@@ -228,14 +228,14 @@ the SIP token price or sentiment. Be concrete; no fluff.
      "Mildly Bearish" (-5..-24), "Bearish" (-25..-59),
      "Very Bearish" (≤-60). Must match the score band.
    • confidence: 0-100. Lower when the body couldn't be fetched, the piece
-     is opinion-heavy, or the read-through to SIP is indirect.
+     is opinion-heavy, or the read-through to CIP is indirect.
    • positive_drivers: up to 3 short phrases (≤8 words) listing the
      bullish factors found.
    • negative_drivers: up to 3 short phrases (≤8 words) listing the
      bearish factors found.
    • rationale: one sentence (≤220 chars) explaining the score.
 
-   If the article is unrelated to the SIP basket, return score 0,
+   If the article is unrelated to the CIP basket, return score 0,
    label "Neutral", confidence ≤30, and say so in the rationale.`;
 
     const aiResp = await fetch(
@@ -252,7 +252,7 @@ the SIP token price or sentiment. Be concrete; no fluff.
             {
               role: "system",
               content:
-                "You are SIP Analyst, an AI focused on the Saylor Index Protocol (a Bitcoin-Strategy basket: MSTR, STRC, STRD, STRK, STRF, BTC). Be precise, calm, and source-grounded. Do not invent prices. If the article doesn't cover something, say so. Always (a) write the Markdown brief in the assistant message AND (b) call the article_sentiment tool exactly once.",
+                "You are CIP Analyst, an AI focused on the Saylor Index Protocol (a Bitcoin-Strategy basket: MSTR, STRC, STRD, STRK, STRF, BTC). Be precise, calm, and source-grounded. Do not invent prices. If the article doesn't cover something, say so. Always (a) write the Markdown brief in the assistant message AND (b) call the article_sentiment tool exactly once.",
             },
             { role: "user", content: userPrompt },
           ],
@@ -262,7 +262,7 @@ the SIP token price or sentiment. Be concrete; no fluff.
               function: {
                 name: "article_sentiment",
                 description:
-                  "Structured sentiment score for the SIP basket based on the article.",
+                  "Structured sentiment score for the CIP basket based on the article.",
                 parameters: {
                   type: "object",
                   properties: {
@@ -351,7 +351,7 @@ the SIP token price or sentiment. Be concrete; no fluff.
 
     // Some models emit the article_sentiment tool call as literal text in the
     // markdown body instead of (or in addition to) using the tool channel.
-    // Scrub any such payload so it never renders in the Ask SIP drawer.
+    // Scrub any such payload so it never renders in the Ask CIP drawer.
     // Handles both `article_sentiment(...)` and JSON-like blobs, including
     // multi-line arguments with nested brackets.
     const stripSentimentBlob = (s: string): string => {

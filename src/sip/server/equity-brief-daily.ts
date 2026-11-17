@@ -60,7 +60,7 @@ const buildPrompt = (
 Focus ticker: ${ticker} (${focus?.name ?? NAMES[ticker] ?? ticker})
 Live price: ${focus?.price != null ? `$${Number(focus.price).toFixed(2)}` : "n/a"}
 24h move: ${Number(focus?.changePct ?? 0).toFixed(2)}%
-Index weight: 16.67% (dollar-weighted basket of MSTR, STRC, STRD, STRK, STRF, BTC — equal $ at SIP Inception (May 1, 2026), buy-and-hold)
+Index weight: 16.67% (dollar-weighted basket of MSTR, STRC, STRD, STRK, STRF, BTC — equal $ at CIP Inception (May 1, 2026), buy-and-hold)
 Index level: ${(snap.value ?? 0).toFixed(2)} (24h ${Number(snap.changePct ?? 0).toFixed(2)}%)
 
 Other constituents (24h):
@@ -101,7 +101,7 @@ async function fetchLiveSnapshot(): Promise<Snapshot> {
       try {
         const res = await fetch(
           `https://query1.finance.yahoo.com/v8/finance/chart/${YSYM[t]}?range=1d&interval=1d`,
-          { headers: { "User-Agent": "Mozilla/5.0 SIP-Server" } },
+          { headers: { "User-Agent": "Mozilla/5.0 CIP-Server" } },
         );
         if (!res.ok) return null;
         const j = await res.json();

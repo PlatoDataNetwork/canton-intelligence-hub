@@ -1,10 +1,10 @@
-// @ts-nocheck — imported SIP code, kept close to the source project.
+// @ts-nocheck — imported CIP code, kept close to the source project.
 // Right-side overlay drawer used by /intelligence and /community when the
-// user clicks "Ask SIP" on a feed card. Stacks under the navbar and shows:
+// user clicks "Ask CIP" on a feed card. Stacks under the navbar and shows:
 //   • Article meta (title, source, link)
-//   • Live SIP Index sentiment gauge + $SIP token price (always in sync
-//     with /sip-index and /sip-token via the shared `useSipSnapshot` hook)
-//   • AI-generated summary + SIP-flavored analysis (markdown)
+//   • Live CIP Index sentiment gauge + $CIP token price (always in sync
+//     with /cip-index and /sip-token via the shared `useSipSnapshot` hook)
+//   • AI-generated summary + CIP-flavored analysis (markdown)
 import { useEffect, useState } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
@@ -155,7 +155,7 @@ const AskSipDrawer = ({ open, onOpenChange, article }: Props) => {
                 </>
               ) : (
                 <span className="text-sm font-semibold uppercase tracking-wider text-primary">
-                  Ask SIP
+                  Ask CIP
                 </span>
               )}
             </div>
@@ -176,7 +176,7 @@ const AskSipDrawer = ({ open, onOpenChange, article }: Props) => {
           {/* Live stat cards — shared with /community via the central row component. */}
           <SipStatCardsRow ticker="MSTR" includeBtc />
 
-          {/* AI-scored sentiment for the SIP basket based on this article. */}
+          {/* AI-scored sentiment for the CIP basket based on this article. */}
           <ArticleSentimentCard
             sentiment={articleSentiment}
             loading={aiLoading}

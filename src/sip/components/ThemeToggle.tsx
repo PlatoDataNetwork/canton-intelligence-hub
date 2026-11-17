@@ -1,4 +1,4 @@
-// @ts-nocheck — imported SIP code, kept close to the source project.
+// @ts-nocheck — imported CIP code, kept close to the source project.
 import { Moon, Sun } from "lucide-react";
 import { useTheme } from "./ThemeProvider";
 
