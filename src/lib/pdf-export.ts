@@ -51,7 +51,7 @@ export async function exportDoc(parts: DocParts, filename: string) {
   };
   const over = (c: HTMLElement) => c.scrollHeight > c.clientHeight + 1;
   const place = (blocks: HTMLElement[], fresh = true) => {
-    let c = fresh ? newPage() : (pages[pages.length - 1].querySelector(".pp-content") as HTMLElement);
+    let c = fresh ? newPage() : (pages[pages.length - 1]!.querySelector(".pp-content") as HTMLElement);
     const queue = [...blocks];
     while (queue.length) {
       const b = queue.shift()!;
@@ -73,7 +73,7 @@ export async function exportDoc(parts: DocParts, filename: string) {
   };
   const blocksOf = (html: string) => { const t = document.createElement("div"); t.innerHTML = html; return [...t.children] as HTMLElement[]; };
 
-  const coverC = newPage(); coverC.innerHTML = parts.cover; pages[0].classList.add("pp-page-cover");
+  const coverC = newPage(); coverC.innerHTML = parts.cover; pages[0]!.classList.add("pp-page-cover");
   if (parts.toc) { const c = newPage(); c.innerHTML = parts.toc; }
   place(blocksOf(parts.body));
   if (parts.disclaimer) { const c = newPage(); c.innerHTML = parts.disclaimer; }
@@ -94,7 +94,7 @@ async function save(pages: HTMLElement[], filename: string, orientation: "portra
   const pdf = new jsPDF({ orientation, unit: "pt", format: "a4", compress: true });
   const W = pdf.internal.pageSize.getWidth(), H = pdf.internal.pageSize.getHeight();
   for (let i = 0; i < pages.length; i++) {
-    const canvas = await html2canvas(pages[i], { scale: 2, backgroundColor: null, useCORS: true, logging: false });
+    const canvas = await html2canvas(pages[i]!, { scale: 2, backgroundColor: null, useCORS: true, logging: false });
     if (i) pdf.addPage("a4", orientation);
     pdf.addImage(canvas.toDataURL("image/jpeg", 0.92), "JPEG", 0, 0, W, H, undefined, "FAST");
   }
