@@ -16,29 +16,15 @@ export function AgentChat({ compact = false, focus = null, onClearFocus }: { com
   const [ideasBusy, setIdeasBusy] = useState(false);
   const shown = useRef<string[]>([]);
   const started = useRef<string | null>(null);
-  const intro = useRef<Focus | null>(null);
 
-  // A new project focus starts a fresh chat and asks for an opening question set.
+  // A new project focus starts a fresh chat; the greeting is a static welcome, not a generated reply.
   useEffect(() => {
     if (!focus || started.current === focus.id) return;
     started.current = focus.id;
     shown.current = [];
     reset();
     setIdeas([]);
-    intro.current = focus;
   }, [focus, reset]);
-
-  // Open the conversation: once the chat is cleared, stream a short briefing so the visitor never faces a blank box.
-  useEffect(() => {
-    const f = intro.current;
-    if (!f || turns.length || busy) return;
-    // deferred a tick so the stored-chat restore in useAgent can't wipe the opening turn
-    const t = setTimeout(() => {
-      intro.current = null;
-      void ask(`Brief me on ${f.name}: what they do, how they use Canton, and anything notable lately.`);
-    }, 60);
-    return () => clearTimeout(t);
-  }, [turns.length, busy, ask]);
 
   // Fresh, never-repeated questions: on focus, and again after every finished answer.
   const lastAnswer = turns.at(-1)?.role === "assistant" ? (turns.at(-1)?.content ?? "") : "";
@@ -84,7 +70,18 @@ export function AgentChat({ compact = false, focus = null, onClearFocus }: { com
   return (
     <div className={`owa-chat${compact ? " compact" : ""}`}>
       <div className="owa-log" aria-live="polite" ref={log}>
-        {focus && <ProjectCard focus={focus} onClose={() => { started.current = null; intro.current = null; onClearFocus?.(); reset(); setIdeas([]); }} />}
+        {focus && <ProjectCard focus={focus} onClose={() => { started.current = null; onClearFocus?.(); reset(); setIdeas([]); }} />}
+        {focus && !turns.length && (
+          <div className="owa-a owa-bubble owa-welcome">
+            <p className="owa-hello">Hello — I'm the Canton Intelligence analyst.</p>
+            <p>
+              I've pulled up <strong>{focus.name}</strong> for you. Ask me anything about what they do,
+              how they use the Canton Network, their GitHub activity, or recent news — I'll answer from
+              our project database first and cite the sources I use.
+            </p>
+            <p className="owa-dim">Pick a question below, or type your own.</p>
+          </div>
+        )}
         {!turns.length && !focus && (
           <div className="owa-intro">
             <p>
