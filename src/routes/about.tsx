@@ -33,7 +33,7 @@ function About() {
     <SiteLayout>
       <section className="site-page-head">
         <div className="site-eyebrow">About</div>
-        <h1 className="site-h1" style={{ textAlign: "left" }}>Make the Canton Understandable&nbsp;<br /><em>to Everyone.</em></h1>
+        <h1 className="site-h1" style={{ textAlign: "left" }}>Make the Canton<br /><em>Understandable to Everyone.</em></h1>
         <p className="site-p">
           Canton Network connects institutions that would never share a single ledger — and lets them
           transact privately, together. It is quietly becoming the backbone of tokenized finance. Yet for
