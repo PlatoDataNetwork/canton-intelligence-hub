@@ -181,18 +181,22 @@ html[data-theme=light] .ci-dash{--bg:#f6f6f2;--panel:#fff;--panel2:#efefea;--lin
 .ci-main .pc-actions{margin-top:auto;display:flex;align-items:center;gap:8px}
 .ci-main .pc-actions .pc-open{margin-top:0;flex:1}
 /* Flip control: upper-right corner of the visible face. */
-.ci-main .pc-flip{position:absolute;top:11px;right:11px;z-index:3;display:grid;place-items:center;width:26px;height:26px;border-radius:999px;border:1px solid var(--line);background:var(--panel2);color:var(--ink3);cursor:pointer;transition:border-color .18s,color .18s,background .18s}
+.ci-main .pc-flip{position:absolute;top:11px;right:11px;z-index:3;display:grid;place-items:center;width:26px;height:26px;border-radius:999px;border:1px solid color-mix(in oklab,var(--lime) 42%,var(--line));background:var(--panel2);color:color-mix(in oklab,var(--lime) 78%,var(--ink3));cursor:pointer;box-shadow:0 0 4px 0 color-mix(in oklab,var(--lime) 30%,transparent),0 0 14px -1px color-mix(in oklab,var(--lime) 62%,transparent);transition:border-color .18s,color .18s,background .18s,box-shadow .18s}
 .ci-main .pc-flip svg{width:13px;height:13px}
-.ci-main .pc-flip:hover{border-color:color-mix(in oklab,var(--lime) 60%,transparent);color:var(--lime)}
+.ci-main .pc-flip:hover{border-color:color-mix(in oklab,var(--lime) 75%,transparent);color:var(--lime);box-shadow:0 0 6px 0 color-mix(in oklab,var(--lime) 45%,transparent),0 0 20px 0 color-mix(in oklab,var(--lime) 80%,transparent)}
 .ci-main .pc-flip:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
 /* Corner icon cluster on the card front: MindMap, GitHub, Showcase. */
 .ci-main .pc-icons{position:absolute;top:11px;right:11px;z-index:3;display:flex;gap:6px}
-.ci-main .pc-icon{display:grid;place-items:center;width:26px;height:26px;border-radius:999px;border:1px solid var(--line);background:var(--panel2);color:var(--ink3);cursor:pointer;transition:border-color .18s,color .18s,background .18s}
+.ci-main .pc-icon{display:grid;place-items:center;width:26px;height:26px;border-radius:999px;border:1px solid color-mix(in oklab,var(--lime) 42%,var(--line));background:var(--panel2);color:color-mix(in oklab,var(--lime) 78%,var(--ink3));cursor:pointer;box-shadow:0 0 4px 0 color-mix(in oklab,var(--lime) 30%,transparent),0 0 14px -1px color-mix(in oklab,var(--lime) 62%,transparent);transition:border-color .18s,color .18s,background .18s,box-shadow .18s}
 .ci-main .pc-icon svg{width:13px;height:13px}
-.ci-main .pc-icon:hover{border-color:color-mix(in oklab,var(--lime) 60%,transparent);color:var(--lime)}
+.ci-main .pc-icon:hover{border-color:color-mix(in oklab,var(--lime) 75%,transparent);color:var(--lime);box-shadow:0 0 6px 0 color-mix(in oklab,var(--lime) 45%,transparent),0 0 20px 0 color-mix(in oklab,var(--lime) 80%,transparent)}
 .ci-main .pc-icon:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
-.ci-main .pc-icon.off{opacity:.38;cursor:default}
+.ci-main .pc-icon.off{opacity:.38;cursor:default;box-shadow:none}
 .ci-main .pc-icon.off:hover{border-color:var(--line);color:var(--ink3)}
+/* Light panels: a lime halo washes out on white, so deepen the rim instead. */
+html[data-theme=light] .ci-main .pc-icon,html[data-theme=light] .ci-main .pc-flip{border-color:color-mix(in oklab,var(--lime) 70%,#8ea300);color:#5f7200;box-shadow:0 0 4px 0 color-mix(in oklab,var(--lime) 45%,transparent),0 0 13px -1px color-mix(in oklab,var(--lime) 80%,transparent)}
+html[data-theme=light] .ci-main .pc-icon:hover,html[data-theme=light] .ci-main .pc-flip:hover{border-color:#a3bf00;color:#3f4d00;box-shadow:0 0 6px 0 color-mix(in oklab,var(--lime) 60%,transparent),0 0 18px 0 color-mix(in oklab,var(--lime) 95%,transparent)}
+html[data-theme=light] .ci-main .pc-icon.off,html[data-theme=light] .ci-main .pc-icon.off:hover{border-color:#d5d8c8;color:#9aa08c;box-shadow:none}
 .ci-main .pc-open:hover{filter:brightness(1.05)}
 /* Static (non-flipping) whitepaper cards: the action button lives on the front. */
 .ci-main .pcard.static{cursor:default;height:292px}
