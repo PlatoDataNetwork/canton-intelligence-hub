@@ -139,15 +139,14 @@ html[data-theme=light] .ci-dash{--bg:#f6f6f2;--panel:#fff;--panel2:#efefea;--lin
 @media (max-width:900px){.ci-main .company-identity .logo.lg{width:44px;height:44px}}
 .ci-main .reg-tools{display:grid;gap:10px;width:100%}
 .ci-main .reg-search{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center}
-.ci-main .reg-filters{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.ci-main .reg-filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .ci-main .reg-tools input[type=search]{width:100%;min-width:0;height:40px}
 .ci-main .reg-tools select{width:100%;min-width:0;max-width:none;height:40px;padding-right:30px;text-overflow:ellipsis}
 .ci-main .vswitch{display:inline-flex;flex:none;border:1px solid var(--line2);border-radius:10px;padding:3px;gap:2px;background:var(--panel)}
 .ci-main .vswitch button{width:32px;height:28px;display:grid;place-items:center;border:0;border-radius:7px;background:transparent;color:var(--ink2);cursor:pointer;transition:background .2s,color .2s}
 .ci-main .vswitch button svg{width:16px;height:16px}
 .ci-main .vswitch button.on{background:var(--lime);color:#0b0b0c}
-@media (max-width:1280px){.ci-main .reg-filters{grid-template-columns:repeat(6,minmax(0,1fr))}.ci-main .reg-tools select{grid-column:span 2}.ci-main .reg-tools select:nth-of-type(n+4){grid-column:span 3}}
-@media (max-width:640px){.ci-main .reg-search,.ci-main .reg-filters{gap:8px}.ci-main .reg-filters{grid-template-columns:repeat(2,minmax(0,1fr))}.ci-main .reg-tools select,.ci-main .reg-tools select:nth-of-type(n+4){grid-column:span 1;height:42px;font-size:13px}.ci-main .reg-tools select:last-of-type{grid-column:1/-1}}
+@media (max-width:640px){.ci-main .reg-search,.ci-main .reg-filters{gap:8px}.ci-main .reg-filters{grid-template-columns:repeat(2,minmax(0,1fr))}.ci-main .reg-tools select{height:42px;font-size:13px}}
 @media (max-width:480px){.ci-main .reg-filters{grid-template-columns:1fr}.ci-main .reg-tools select,.ci-main .reg-tools select:nth-of-type(n+4),.ci-main .reg-tools select:last-of-type{grid-column:1/-1;height:44px;font-size:14px}}
 .ci-main .reg-list{padding:6px 8px}
 .ci-main .reg-more{padding:14px 0 12px}
