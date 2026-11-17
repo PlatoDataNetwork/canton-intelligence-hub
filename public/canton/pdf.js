@@ -17,6 +17,7 @@
   html[data-ci-printing],html[data-ci-printing] body{background:#fff!important;height:auto!important;overflow:visible!important}
   html[data-ci-printing] body>*:not(#ciPrint){display:none!important}
   html[data-ci-printing] #ciPrint{display:block!important}
+}
   #ciPrint{font-family:Inter,system-ui,sans-serif;color:#1d1d22;font-size:10.5pt;line-height:1.6;-webkit-print-color-adjust:exact;print-color-adjust:exact}
   #ciPrint *{box-sizing:border-box}
   #ciPrint a{color:#5d6a00;text-decoration:none}
@@ -66,11 +67,21 @@
   .pp-deck .dk-slide{width:100%;border:0!important;border-radius:0!important;min-height:0!important;background:radial-gradient(circle at 92% 8%,rgba(230,255,106,.10),transparent 36%),#141416!important;color:#b4b4ba!important}
   .pp-deck .dk-slide h1,.pp-deck .dk-slide h2,.pp-deck .dk-slide .wp-brand,.pp-deck .dk-slide strong,.pp-deck .dk-slide b{color:#f2f2f3!important}
   .pp-deck .dk-slide .wp-brand{margin-bottom:auto!important}
-}`;
+/* Direct export: fixed A4 pages rendered off-screen */
+#ciPrint.pp-export{display:block!important;position:fixed;left:-20000px;top:0;z-index:-1}
+.pp-export .pp-page{width:794px;height:1123px;padding:48px 52px 40px;background:#fff;display:flex;flex-direction:column;overflow:hidden}
+.pp-export .pp-content{flex:1 1 auto;overflow:hidden;min-height:0}
+.pp-export .pp-head{margin-bottom:16px}.pp-export .pp-foot{margin-top:12px}
+.pp-export .pp-cover{min-height:100%;height:100%;break-after:auto}
+.pp-export .pp-toc,.pp-export .pp-disclaimer{break-before:auto;break-after:auto}
+.pp-export .pp-body,.pp-export .pp-content{font-size:10.5pt}
+.pp-export .pp-content>h2:first-child,.pp-export .pp-content>h3:first-child{margin-top:0}
+.pp-export.pp-deck .pp-slide-page{width:1123px;height:794px}
+`;
   let style;
   const ensureStyle = () => { if (!style) { style = document.createElement('style'); style.id = 'ciPrintCss'; style.textContent = CSS; document.head.appendChild(style); } };
   const translating = () => /googtrans=\/[a-z-]+\/(?!en\b)[a-zA-Z-]+/.test(document.cookie) || /translated-(ltr|rtl)/.test(document.documentElement.className);
-  const slugify = s => String(s || 'canton-signals').replace(/<[^>]+>/g, ' ').replace(/[^\w\s-]/g, '').trim().replace(/\s+/g, '-').slice(0, 80);
+  const slugify = s => String(s || 'canton-signals').replace(/&#?\w+;/g, '').replace(/<[^>]+>/g, ' ').replace(/[^\w\s-]/g, '').trim().replace(/\s+/g, '-').slice(0, 80);
   const strip = s => String(s || '').replace(/<br\s*\/?>/gi, ' ').replace(/<[^>]+>/g, '');
 
   function run(root, title) {
@@ -90,6 +101,29 @@
     });
   }
 
+
+  let busy = false;
+  async function exportVia(payload, title, go, isDeck) {
+    if (busy) return; busy = true;
+    ensureStyle();
+    const btns = [...document.querySelectorAll('#rsPdf,#wpPrint,#dkPdf')];
+    btns.forEach(b => { b.dataset.label = b.textContent; b.textContent = 'Preparing PDF…'; b.disabled = true; });
+    const holder = document.createElement('div'); holder.className = 'pp-export pp-holder'; holder.style.cssText = 'position:fixed;left:-20000px;top:0;width:794px';
+    try {
+      // Hold everything in the live page first so an active translation applies to it.
+      const keys = isDeck ? null : Object.keys(payload);
+      if (isDeck) holder.innerHTML = payload.map(h => `<div class="pp-x">${h}</div>`).join('');
+      else holder.innerHTML = keys.map(k => `<div class="pp-x" data-k="${k}">${payload[k]}</div>`).join('');
+      document.body.appendChild(holder);
+      await new Promise(r => setTimeout(r, translating() ? 2500 : 50));
+      const mod = await window.CantonPdfExport();
+      const name = slugify(title);
+      if (isDeck) await go(mod, [...holder.children].map(x => x.firstElementChild), name);
+      else { const parts = {}; holder.querySelectorAll(':scope > .pp-x').forEach(x => { parts[x.dataset.k] = x.innerHTML; }); await go(mod, parts, name); }
+    } catch (e) { console.error('PDF export failed, falling back to print', e); }
+    finally { holder.remove(); busy = false; btns.forEach(b => { b.textContent = b.dataset.label || 'Download PDF ↓'; b.disabled = false; }); }
+  }
+
   /* Long-form paper: cover, contents, body, disclaimer, repeating header/footer. */
   function doc({ title, kicker, subtitle, meta = [], body, disclaimer = true }) {
     const root = document.createElement('div'); root.id = 'ciPrint';
@@ -99,6 +133,13 @@
     heads.forEach((h, i) => { if (!h.id) h.id = 'pp-s' + i; });
     const toc = heads.length >= 3 ? `<section class="pp-toc"><h2>Contents</h2><ol>${heads.map(h => `<li><a href="#${h.id}">${h.textContent.trim()}</a></li>`).join('')}</ol></section>` : '';
     const plain = strip(title);
+    const P = {
+      head: `<div class="pp-head">${BRAND}<span>${plain}</span></div>`,
+      foot: `<div class="pp-foot"><span>© Infiniti Markets LLC · canton.w3ai.io</span><span>Information only. Not investment advice.</span><span class="pp-num"></span></div>`,
+      cover: `<section class="pp-cover">${BRAND}<div class="pp-kicker">${kicker || 'Canton Signals Research'}</div><h1>${title}</h1>${subtitle ? `<p class="pp-sub">${subtitle}</p>` : ''}<div class="pp-meta">${meta.filter(Boolean).map(m => `<span>${m}</span>`).join('')}</div><p class="pp-cover-note">Published by Infiniti Markets LLC for the Canton community. Informational research only; see the disclaimer at the end of this document.</p></section>`,
+      toc, body: tmp.innerHTML, disclaimer: disclaimer ? DISCLAIMER : ''
+    };
+    if (window.CantonPdfExport) return exportVia(P, plain, (m, parts, name) => m.exportDoc(parts, name));
     root.innerHTML = `<table class="pp-frame"><thead><tr><td><div class="pp-head">${BRAND}<span>${plain}</span></div></td></tr></thead>
       <tfoot><tr><td><div class="pp-foot"><span>© Infiniti Markets LLC · canton.w3ai.io</span><span>Information only. Not investment advice.</span></div></td></tr></tfoot>
       <tbody><tr><td>
@@ -114,6 +155,7 @@
   function deck({ title, slides }) {
     const root = document.createElement('div'); root.id = 'ciPrint';
     root.className = 'ci-host pp-deck';
+    if (window.CantonPdfExport) return exportVia(slides, title + ' deck', (m, list, name) => m.exportDeck(list, name), true);
     root.innerHTML = slides.map(s => `<div class="dk-frame">${s}</div>`).join('');
     run(root, title + ' deck');
   }

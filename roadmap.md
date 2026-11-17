@@ -9,5 +9,5 @@
 - [x] Genesis Lifetime Access ($29.95, 1,000 cap) checkout + badge
 - [ ] Terms, Refund and Privacy pages for going live (waiting on legal business name)
 - [x] Registry cards: icon row on its own top line, 10px less top gap, tags never clipped
-- [ ] Registry card: logo+name and icons on one row
-- [ ] Download PDF saves file directly (keeps language + formatting)
+- [x] Registry card: logo+name and icons on one row
+- [x] Download PDF saves file directly (keeps language + formatting)
