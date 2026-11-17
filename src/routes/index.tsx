@@ -48,8 +48,8 @@ function Home() {
             Intelligence turns that ecosystem into something anyone can explore, understand and build on.
           </p>
           <div className="site-ctas">
-            <a href="/app" className="site-btn yellow">Explore Our Dashboard →</a>
-            <a href="/about" className="site-btn ghost">← Read Our Mission</a>
+            <a href="/app" className="site-btn yellow">Enter the Terminal →</a>
+            <a href="/about" className="site-btn ghost">← Claim a Genesis Seat</a>
           </div>
         </div>
       </section>
