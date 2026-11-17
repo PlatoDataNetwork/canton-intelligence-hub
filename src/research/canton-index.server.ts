@@ -15,8 +15,15 @@ function publicClient() {
     headers.set("apikey", key); return fetch(input, { ...init, headers });
   } } });
 }
+/** Optional free CoinGecko Demo key avoids the shared-IP rate limit that blanks live prices. */
+function cgHeaders(): Record<string, string> {
+  const h: Record<string, string> = { accept: "application/json", "user-agent": "Mozilla/5.0 (compatible; CantonSignals/1.0)" };
+  const key = process.env["COINGECKO_API_KEY"];
+  if (key) h["x-cg-demo-api-key"] = key;
+  return h;
+}
 export async function fetchMarkets(): Promise<Market[]> {
-  const response = await fetch(`https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=${CANDIDATES.map(c => c.id).join(",")}&price_change_percentage=24h`, { headers: { accept: "application/json", "user-agent": "Mozilla/5.0 (compatible; CantonSignals/1.0)" }, signal: AbortSignal.timeout(15_000) });
+  const response = await fetch(`https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=${CANDIDATES.map(c => c.id).join(",")}&price_change_percentage=24h`, { headers: cgHeaders(), signal: AbortSignal.timeout(15_000) });
   if (!response.ok) throw new Error(`Public market provider unavailable (${response.status})`);
   const rows = await response.json() as Market[];
   if (!Array.isArray(rows) || !rows.some(m => m.id === "canton-network")) throw new Error("Incomplete market response");
@@ -25,7 +32,7 @@ export async function fetchMarkets(): Promise<Market[]> {
 async function fetchPerpsOI(): Promise<Record<string, number>> {
   try {
     const ids = new Set(CANDIDATES.map(c => c.id));
-    const r = await fetch(`https://api.coingecko.com/api/v3/derivatives?coin_ids=${[...ids].join(",")}&include_market_cap=true`, { signal: AbortSignal.timeout(15_000) });
+    const r = await fetch(`https://api.coingecko.com/api/v3/derivatives?coin_ids=${[...ids].join(",")}&include_market_cap=true`, { headers: cgHeaders(), signal: AbortSignal.timeout(15_000) });
     if (!r.ok) return {};
     const rows = await r.json() as { coin_id?: string | null; contract_type?: string; open_interest?: number | null }[];
     const out: Record<string, number> = {};
