@@ -15,6 +15,7 @@ const VALUES = [
   ["Free forever", "The registry, the feed and the research stay free. Open intelligence only works if everyone can read it."],
   ["Facts you can check", "Every claim carries its source and date, so you never have to take our word for it."],
   ["For every audience", "Builder, institution, journalist or newcomer — the same facts, explained at your level."],
+  ["Corrected in the open", "When something we published turns out to be wrong, we fix it on the page and say what changed."],
 ];
 
 const TOOLS = [
