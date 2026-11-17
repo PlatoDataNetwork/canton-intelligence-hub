@@ -27,6 +27,7 @@ const TOOLS = [
   ["Whitepapers", "Long-form papers on the Canton Network, starting with our ecosystem deep dive.", "/app/whitepapers"],
   ["Divergence Monitor", "Where engineering activity and official announcements move in different directions.", "/app/divergence"],
   ["Knowledge Graph", "Evidence-cited relationships between projects, repos and categories, mapped visually.", "/app/graph"],
+  ["Canton Index", "An equal-dollar index of Canton-anchored projects, marked against live market prices.", "/app/index"],
 ];
 
 function About() {
