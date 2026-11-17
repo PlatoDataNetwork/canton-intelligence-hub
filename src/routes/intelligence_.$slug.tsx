@@ -2,6 +2,7 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState, type ReactNode } from "react";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { feedSlug } from "@/lib/feed-slug";
+import { getIntelArticle } from "@/lib/intel-article.functions";
 import SNAPSHOT from "@/data/intel-snapshot.json";
 
 type Item = { id: string; url: string; title: string; description: string | null; host: string | null; source_type: string; published_at: string | null; fetched_at: string | null };
@@ -14,7 +15,11 @@ const SITE = "https://canton.w3ai.io";
 const findStory = (slug: string) => (SNAPSHOT as Item[]).find((i) => feedSlug(i.title || "") === slug) ?? null;
 
 export const Route = createFileRoute("/intelligence_/$slug")({
-  loader: ({ params }) => ({ story: findStory(params.slug) }),
+  loader: async ({ params }) => {
+    const story = findStory(params.slug);
+    const article = story ? await getIntelArticle({ data: { url: story.url } }).catch(() => null) : null;
+    return { story, article };
+  },
   head: ({ params, loaderData }) => {
     const story = loaderData?.story;
     const url = `${SITE}/intelligence/${params.slug}`;
@@ -97,9 +102,9 @@ function Markdown({ text, skip }: { text: string; skip: string }) {
 
 function Story() {
   const { slug } = Route.useParams();
-  const { story } = Route.useLoaderData();
+  const { story, article: preloaded } = Route.useLoaderData();
   const [item, setItem] = useState<Item | null | undefined>(story ?? undefined);
-  const [article, setArticle] = useState<Article | null>(null);
+  const [article, setArticle] = useState<Article | null>((preloaded as Article | null) ?? null);
   const [artErr, setArtErr] = useState("");
   const navigate = useNavigate();
   // Missing story or missing article text: send readers back to the Intelligence page.
@@ -115,6 +120,7 @@ function Story() {
   }, [slug]);
   useEffect(() => {
     if (!item) return;
+    if (preloaded && item.url === story?.url) { setArticle(preloaded as Article); return; }
     let live = true;
     setArticle(null); setArtErr("");
     fetch(articleApi(), { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ url: item.url }) })

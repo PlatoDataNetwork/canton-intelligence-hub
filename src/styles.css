@@ -411,6 +411,6 @@ html[data-theme=light] .site-hero::after { background: radial-gradient(ellipse a
 
 /* Intelligence story body: readable spacing between briefing items. */
 .intel-body .site-p { line-height: 1.75; margin: 0 0 18px; }
-.intel-body .intel-list { padding-left: 22px; }
+.intel-body .intel-list { padding-left: 0; list-style: none; }
 .intel-body .intel-list li { margin-bottom: 16px; line-height: 1.75; }
 .intel-body .intel-list li::marker { color: var(--primary); }
