@@ -273,7 +273,7 @@
     try {
       let m = cache.market.get(key);
       if (!m || Date.now() - m.fetched > 5 * 60e3) {
-        const rows = await fetchJson(`https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=${encodeURIComponent(key)}&price_change_percentage=24h,7d,30d,1y`);
+        const rows = await fetchJson(`/api/public/market-data?kind=markets&id=${encodeURIComponent(key)}`);
         if (!rows.length) throw new Error('The selected asset is no longer returned by the public market endpoint.');
         m = { data: rows[0], fetched: Date.now() }; cache.market.set(key, m);
       }
@@ -283,7 +283,7 @@
       bindMarketPeriod();
       if (!cache.chart.has(chartKey) || Date.now() - cache.chart.get(chartKey).fetched > 15 * 60e3) {
         try {
-          const chart = await fetchJson(`https://api.coingecko.com/api/v3/coins/${encodeURIComponent(key)}/market_chart?vs_currency=usd&days=${days}&interval=daily`);
+          const chart = await fetchJson(`/api/public/market-data?kind=chart&id=${encodeURIComponent(key)}&days=${days}`);
           cache.chart.set(chartKey, { data: chart, fetched: Date.now() });
           if (valid()) { mount.innerHTML = marketHtml(m.data, chart, asset, days); bindMarketPeriod(); }
         } catch (chartError) {
