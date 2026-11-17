@@ -100,7 +100,7 @@ function RegistryPage() {
           <div className="reg-count">{num(rows.length)} of {num(data.projects.length)} projects</div>
           <div className="pgrid">
             {rows.slice(0, n).map((p, i) => {
-              const g = gh(p.id), v = VERIF[p.verification] ?? ["", ""];
+              const g = gh(p.id);
               const site = p.website || p.links.find((l) => l.type === "website")?.url;
               const ghUrl = p.links.find((l) => l.type === "github")?.url;
               const flip = () => setFlipped(flipped === p.id ? null : p.id);
@@ -110,7 +110,7 @@ function RegistryPage() {
                   onKeyDown={(e) => { if ((e.key === "Enter" || e.key === " ") && e.target === e.currentTarget) { e.preventDefault(); flip(); } }}>
                   <div className="pc-inner">
                     <div className="pc-face pc-front">
-                      <div className="pc-top"><Logo p={p} /><div className="pc-id"><b>{p.name}</b>{p.focus && <button type="button" className="pc-util" aria-pressed={focusF === p.focus} title={`${p.name} focuses on ${p.focus}. Click to show only ${p.focus} projects; click again to clear.`} onClick={(e) => { e.stopPropagation(); setN(60); setFocusF(focusF === p.focus ? "" : p.focus!); }}>{p.focus}</button>}<span><i className={`dot ${v[1]}`} /> {v[0]}</span></div><AnalyseBtn p={p} /></div>
+                      <div className="pc-top"><Logo p={p} /><div className="pc-id"><b>{p.name}</b>{p.focus && <button type="button" className="pc-util" aria-pressed={focusF === p.focus} title={`${p.name} focuses on ${p.focus}. Click to show only ${p.focus} projects; click again to clear.`} onClick={(e) => { e.stopPropagation(); setN(60); setFocusF(focusF === p.focus ? "" : p.focus!); }}>{p.focus}</button>}</div><AnalyseBtn p={p} /></div>
                       <p className="pc-desc">{p.tagline?.text || p.descriptions[0]?.text || "No description in the source directories."}</p>
                       <div className="pc-tags">{tags(p).length ? tags(p).map((t) => <span key={t} className="pill">{t}</span>) : p.categories[0] ? <span className="pill">{p.categories[0]}</span> : <span className="na">none tagged</span>}</div>
                       <div className="pc-foot"><GitTag g={g} /><span className="pc-hint">Tap for details ↻</span></div>
