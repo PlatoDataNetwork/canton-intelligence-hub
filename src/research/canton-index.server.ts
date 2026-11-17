@@ -16,8 +16,8 @@ function publicClient() {
   } } });
 }
 export async function fetchMarkets(): Promise<Market[]> {
-  const response = await fetch(`https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=${CANDIDATES.map(c => c.id).join(",")}&price_change_percentage=24h`, { signal: AbortSignal.timeout(15_000) });
-  if (!response.ok) throw new Error("Public market provider unavailable");
+  const response = await fetch(`https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=${CANDIDATES.map(c => c.id).join(",")}&price_change_percentage=24h`, { headers: { accept: "application/json", "user-agent": "Mozilla/5.0 (compatible; CantonSignals/1.0)" }, signal: AbortSignal.timeout(15_000) });
+  if (!response.ok) throw new Error(`Public market provider unavailable (${response.status})`);
   const rows = await response.json() as Market[];
   if (!Array.isArray(rows) || !rows.some(m => m.id === "canton-network")) throw new Error("Incomplete market response");
   return rows;

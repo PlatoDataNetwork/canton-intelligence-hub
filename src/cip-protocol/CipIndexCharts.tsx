@@ -23,32 +23,68 @@ export function downloadObservation() {
   URL.revokeObjectURL(url);
 }
 
+type LiveCip = { generated: string; series: { d: string; v: number }[]; currentLevel: number; liveError: boolean; constituents: { symbol: string; changeSinceInception: number | null }[] };
+function useLiveCip() {
+  const [data, setData] = useState<LiveCip | null>(null);
+  useEffect(() => {
+    let alive = true;
+    const load = () => fetch("/api/public/canton-index", { cache: "no-store" }).then((r) => r.ok ? r.json() : null).then((j) => { if (alive && j) setData(j); }).catch(() => {});
+    load(); const t = setInterval(load, 60_000);
+    return () => { alive = false; clearInterval(t); };
+  }, []);
+  return data;
+}
+
 export function CipIndexCharts() {
   const [range, setRange] = useState("All");
   const [compare, setCompare] = useState(false);
   const [enabled, setEnabled] = useState<string[]>(["CC", "LINK", "CBTC"]);
-  const point = { date: CIP.inception, value: CIP.base, ...Object.fromEntries(CIP_CHART_ASSETS.map((asset) => [asset.symbol, 100])) };
+  const live = useLiveCip();
+  const fmt = (n: number) => n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const rows = useMemo(() => {
+    const out: Record<string, number | string>[] = (live?.series ?? [{ d: CIP.inception, v: CIP.base }]).map((p) => ({ date: p.d, value: p.v, ...Object.fromEntries(CIP_CHART_ASSETS.map((a) => [a.symbol, 100])) }));
+    if (live && !live.liveError && Number.isFinite(live.currentLevel)) {
+      const today = live.generated.slice(0, 10);
+      const marks = Object.fromEntries(CIP_CHART_ASSETS.map((a) => { const c = live.constituents.find((x) => x.symbol === a.symbol); return [a.symbol, c && Number.isFinite(c.changeSinceInception) ? 100 + (c.changeSinceInception as number) : null]; }));
+      const point = { date: today, value: live.currentLevel, ...marks } as Record<string, number | string>;
+      if (out.at(-1)?.["date"] === today) out[out.length - 1] = point; else out.push(point);
+    }
+    const days = range === "All" ? Infinity : parseInt(range, 10);
+    const end = Date.parse(String(out.at(-1)?.["date"]));
+    return out.filter((r) => Date.parse(String(r["date"])) >= end - days * 86400000);
+  }, [live, range]);
+  const level = live?.currentLevel ?? CIP.base;
+  const values = rows.map((r) => Number(r["value"]));
+  const high = Math.max(...values);
+  let peak = -Infinity, dd = 0; for (const v of values) { peak = Math.max(peak, v); dd = Math.min(dd, v / peak - 1); }
+  const prev = rows.length > 1 ? Number(rows[rows.length - 2]?.["value"]) : null;
+  const ch = Math.abs(level / CIP.base - 1) < 5e-5 ? 0 : (level / CIP.base - 1) * 100;
+  const pad = (lo: number, hi: number, m: number) => [Math.floor(Math.min(lo, hi) - m), Math.ceil(Math.max(lo, hi) + m)];
+  const idxDomain = pad(Math.min(...values), Math.max(...values), Math.max(10, (Math.max(...values) - Math.min(...values)) * 0.15));
+  const cmpVals = rows.flatMap((r) => CIP_CHART_ASSETS.filter((a) => enabled.includes(a.symbol)).map((a) => Number(r[a.symbol])).filter(Number.isFinite));
+  const cmpDomain = cmpVals.length ? pad(Math.min(...cmpVals), Math.max(...cmpVals), 2) : [95, 105];
   const toggle = (symbol: string) => setEnabled((current) => current.includes(symbol) ? current.filter((s) => s !== symbol) : [...current, symbol]);
+  const dateLabel = (v: string) => new Date(v + "T00:00:00Z").toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
   return <div className="space-y-6">
     <div className="rounded-lg border border-border bg-card p-5 sm:p-6">
-      <div className="flex flex-wrap items-start justify-between gap-3"><div><div className="flex items-center gap-2 text-xs text-muted-foreground"><Activity className="h-4 w-4" /> CIP Index · since inception (13 Nov 2026)</div><div className="mt-2 flex flex-wrap items-center gap-3"><span className="text-4xl font-bold tabular-nums">1,000.00</span><Badge variant="outline">Inception observation</Badge></div><p className="mt-2 max-w-3xl text-xs text-muted-foreground">50% Canton Coin + 50% ecosystem · base 1,000 · daily reset at 00:00 UTC. One verified observation; subsequent index prints are unavailable.</p></div><Button size="icon" variant="outline" aria-label="Export Canton index observation" title="Export observation" onClick={downloadObservation}><Download className="h-4 w-4" /></Button></div>
+      <div className="flex flex-wrap items-start justify-between gap-3"><div><div className="flex items-center gap-2 text-xs text-muted-foreground"><Activity className="h-4 w-4" /> CIP Index · since inception (13 Nov 2026)</div><div className="mt-2 flex flex-wrap items-center gap-3"><span className="text-4xl font-bold tabular-nums">{fmt(level)}</span><Badge variant="outline">{live ? (live.liveError ? "Last stored level" : "Live intraday") : "Loading…"}</Badge>{live && <span className={`text-sm font-semibold tabular-nums ${ch >= 0 ? "text-primary" : "text-destructive"}`}>{ch >= 0 ? "+" : ""}{ch.toFixed(2)}% since inception</span>}</div><p className="mt-2 max-w-3xl text-xs text-muted-foreground">50% Canton Coin + 50% ecosystem · base 1,000 · daily reset at 00:00 UTC. Daily closes from stored observations; the last point is today's live mark{live ? ` (updated ${new Date(live.generated).toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit" })})` : ""}.</p></div><Button size="icon" variant="outline" aria-label="Export Canton index observation" title="Export observation" onClick={downloadObservation}><Download className="h-4 w-4" /></Button></div>
       <div className="mt-5 flex flex-wrap items-center justify-between gap-3"><label className="flex items-center gap-2 text-xs"><GitCompareArrows className="h-4 w-4 text-muted-foreground" /><Switch checked={compare} onCheckedChange={setCompare} aria-label="Compare Canton components" />Compare components</label><div className="flex gap-1">{ranges.map((r) => <Button size="sm" variant={range === r ? "secondary" : "ghost"} key={r} onClick={() => setRange(r)} aria-pressed={range === r}>{r}</Button>)}</div></div>
-      {compare && <div className="mt-3 flex flex-wrap gap-1.5">{CIP_CHART_ASSETS.map((asset) => <Button key={asset.symbol} size="sm" variant={enabled.includes(asset.symbol) ? "secondary" : "outline"} onClick={() => toggle(asset.symbol)} aria-pressed={enabled.includes(asset.symbol)}>{asset.symbol}</Button>)}</div>}
-      <div className="mt-5 h-[300px] min-w-0 w-full" role="img" aria-label="CIP index inception chart: one verified point at 1000 on November 13 2026">
-        <ResponsiveContainer width="100%" height="100%"><ComposedChart data={[point]} margin={{ top: 15, right: 5, bottom: 12, left: 0 }}>
+      {compare && <div className="mt-3 flex flex-wrap gap-1.5">{CIP_CHART_ASSETS.map((asset) => <Button key={asset.symbol} size="sm" variant={enabled.includes(asset.symbol) ? "secondary" : "outline"} onClick={() => toggle(asset.symbol)} aria-pressed={enabled.includes(asset.symbol)}><span className="mr-1.5 inline-block h-2 w-2 rounded-full" style={{ background: asset.color }} />{asset.symbol}</Button>)}</div>}
+      <div className="mt-5 h-[300px] min-w-0 w-full" role="img" aria-label={`CIP index chart, currently ${fmt(level)}`}>
+        <ResponsiveContainer width="100%" height="100%"><ComposedChart data={rows} margin={{ top: 15, right: 5, bottom: 12, left: 0 }}>
           <defs><linearGradient id="cip-index-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="var(--primary)" stopOpacity={0.35} /><stop offset="100%" stopColor="var(--primary)" stopOpacity={0} /></linearGradient></defs>
           <CartesianGrid stroke="var(--border)" strokeDasharray="3 3" vertical={false} />
-          <XAxis dataKey="date" tick={axis} tickFormatter={() => "Nov 13, 2026"} axisLine={false} tickLine={false} />
-          <YAxis yAxisId="index" domain={[950, 1050]} tick={axis} axisLine={false} tickLine={false} width={48} />
-          {compare && <YAxis yAxisId="compare" orientation="right" domain={[95, 105]} tick={axis} axisLine={false} tickLine={false} width={36} />}
-          <Tooltip contentStyle={tooltipStyle} />
+          <XAxis dataKey="date" tick={axis} tickFormatter={dateLabel} axisLine={false} tickLine={false} />
+          <YAxis yAxisId="index" domain={idxDomain} tick={axis} axisLine={false} tickLine={false} width={48} />
+          {compare && <YAxis yAxisId="compare" orientation="right" domain={cmpDomain} tick={axis} axisLine={false} tickLine={false} width={36} />}
+          <Tooltip contentStyle={tooltipStyle} labelFormatter={(v) => dateLabel(String(v))} formatter={(v: number) => Number(v).toFixed(2)} />
           <ReferenceLine yAxisId="index" y={1000} stroke="var(--muted-foreground)" strokeDasharray="4 4" />
-          <Area yAxisId="index" dataKey="value" name="CIP Index" stroke="var(--primary)" fill="url(#cip-index-fill)" strokeWidth={2} dot={{ r: 5 }} isAnimationActive={false} />
-          {compare && CIP_CHART_ASSETS.filter((asset) => enabled.includes(asset.symbol)).map((asset) => <Line key={asset.symbol} yAxisId="compare" dataKey={asset.symbol} name={`${asset.symbol} · indexed to 100`} stroke={asset.color} dot={{ r: 3 }} isAnimationActive={false} />)}
+          <Area yAxisId="index" dataKey="value" name="CIP Index" stroke="var(--primary)" fill="url(#cip-index-fill)" strokeWidth={2} dot={{ r: 4 }} isAnimationActive={false} />
+          {compare && CIP_CHART_ASSETS.filter((asset) => enabled.includes(asset.symbol)).map((asset) => <Line key={asset.symbol} yAxisId="compare" dataKey={asset.symbol} name={`${asset.symbol} · indexed to 100`} stroke={asset.color} strokeWidth={1.5} dot={{ r: 3 }} connectNulls isAnimationActive={false} />)}
         </ComposedChart></ResponsiveContainer>
       </div>
-      <div className="grid grid-cols-2 gap-4 border-t border-border pt-4 sm:grid-cols-4">{[["Index value", "1,000.00"], ["24H change", "Unavailable"], ["High · inception", "1,000.00"], ["Max drawdown", "Insufficient history"]].map(([label, value]) => <div key={label}><p className="text-[11px] text-muted-foreground">{label}</p><p className="mt-1 text-sm font-semibold tabular-nums">{value}</p></div>)}</div>
-      <p className="mt-4 text-[11px] text-muted-foreground">All ranges contain the same single observation. No backfilled performance, modeled alpha or invented market sentiment.</p>
+      <div className="grid grid-cols-2 gap-4 border-t border-border pt-4 sm:grid-cols-4">{[["Index value", fmt(level)], ["Since previous close", prev ? `${level >= prev ? "+" : ""}${((level / prev - 1) * 100).toFixed(2)}%` : "Unavailable"], ["High · range", fmt(high)], ["Max drawdown", rows.length > 1 ? `${dd < -5e-5 ? (dd * 100).toFixed(2) : "0.00"}%` : "Insufficient history"]].map(([label, value]) => <div key={label}><p className="text-[11px] text-muted-foreground">{label}</p><p className="mt-1 text-sm font-semibold tabular-nums">{value}</p></div>)}</div>
+      <p className="mt-4 text-[11px] text-muted-foreground">Component lines are each coin's own price indexed to 100 at inception; they are not CIP basket performance. Refreshes every 60 seconds.</p>
     </div>
     <div className="rounded-lg border border-border bg-card p-5 sm:p-6"><div className="flex items-center gap-2 text-xs text-muted-foreground"><Scale className="h-4 w-4" />CIP Index · weighted contribution</div><div className="mt-2 flex flex-wrap items-baseline gap-3"><span className="text-3xl font-bold">0.00 points</span><Badge variant="outline">Inception baseline</Badge></div><p className="mt-2 text-xs text-muted-foreground">Return contributions start at zero. Bars below show target allocations in the 1,000-point inception basket, not performance gains.</p>
       <div className="mt-5 flex flex-wrap gap-2">{CIP_CHART_ASSETS.map((asset) => <Badge variant="outline" key={asset.symbol}>{asset.symbol} · {(asset.weight * 100).toFixed(4)}%</Badge>)}</div>
