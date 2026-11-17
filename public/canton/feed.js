@@ -305,23 +305,8 @@
   }
   async function refresh() {
     if (state.loading || !root) return;
-    state.loading = true; state.error = ''; paintChrome(); loadSynced();
-    controller = new AbortController();
-    try {
-      const response = await fetch(API_BASE + '/api/public/canton-feed', { method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: controller.signal,
-        body: JSON.stringify({ cursor: state.cursor, projects: C.R.projects.map(p => ({ id: p.id, name: p.name, website: p.website || '' })) }) });
-      const data = await response.json().catch(() => null);
-      if (!response.ok) throw new Error(data?.error || 'Live news search could not be reached.');
-      const live = (Array.isArray(data?.items) ? data.items : []).filter(validLive).map(normaliseLive);
-      state.items = merge([...staticItems(), ...state.items.filter(i => i.origin === 'live'), ...live]);
-      state.cursor = Number(data?.meta?.nextCursor) || 0;
-      state.scanned = Array.isArray(data?.meta?.scannedProjects) ? data.meta.scannedProjects.length : 0;
-      state.total = Number(data?.meta?.totalProjects) || C.R.projects.length;
-      state.lastRefresh = Date.now();
-      state.error = data?.meta?.failed ? `${data.meta.failed} search ${data.meta.failed === 1 ? 'source' : 'sources'} did not respond; all other results were kept.` : live.length ? '' : 'No new matched stories in this scan. Earlier stories and official registry news remain available.';
-      saveCache(); syncOptions(); paint();
-    } catch (error) {
-      if (error?.name !== 'AbortError') { state.error = error.message || 'Live refresh failed. Official registry stories remain available.'; paintChrome(); }
+    state.loading = true; state.error = ''; paintChrome();
+    try { await loadSynced(); state.lastRefresh = Date.now(); paint();
     } finally { state.loading = false; controller = null; paintChrome(); }
     // A story link that no longer matches any story falls back to the feed list.
     setTimeout(() => { if (wantSlug && root && root.isConnected) { wantSlug = ''; if (C && C.go) C.go('#/feed'); else paint(); } }, 3000);
@@ -347,7 +332,8 @@
     wantSlug = slugFromHash();
     const cached = [];
     state.total = state.total || C.R.projects.length;
-    state.items = merge([...staticItems(), ...cached]);
+    // Only stored, rewritten stories (from feed-items) are listed.
+    state.items = [];
     root.innerHTML = `<section class="feed-page">
       <header class="feed-head"><div><div class="eyebrow">Research signals</div><h1>Canton Signal Feed</h1><p class="lede">Network and registry-company intelligence, discovered from official sites and the live web.</p></div><div class="feed-head-actions"><span class="feed-live" id="feedLive"><i></i>LIVE</span><button type="button" class="action-btn" id="feedRefresh">${REFRESH_ICON}<span>Refresh feed</span></button></div></header>
       <div class="feed-provenance"><span id="feedCoverage"></span><span>Only Canton Network and project-registry matches are included.</span></div>
