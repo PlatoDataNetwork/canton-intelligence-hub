@@ -120,7 +120,7 @@
             ${D.pdfs ? `<a class="action-btn primary" href="/api/public/whitepaper-pdf?slug=canton-deep-dive-dark" target="_blank" rel="noopener" download="Canton-Ecosystem-Whitepaper-Dark.pdf">Download dark PDF ↓</a>
             <a class="action-btn" href="/api/public/whitepaper-pdf?slug=canton-deep-dive-light" target="_blank" rel="noopener" download="Canton-Ecosystem-Whitepaper-Light.pdf">Download light PDF ↓</a>` : ''}
             <a class="action-btn primary" href="#/whitepapers/${key in DOCS ? key : 'canton-network-ecosystem-deep-dive'}/deck">View 16-slide deck ⤢</a>
-            <button class="action-btn" type="button" id="wpPrint">Print / save</button>
+            <button class="action-btn" type="button" id="wpPrint">Download PDF ↓</button>
           </div>
         </header>
         <div class="wp-layout">
@@ -145,7 +145,7 @@
         if (visible[0]) activate(visible[0].target.id);
       }, { rootMargin: '-12% 0px -72% 0px', threshold: 0 });
       view.querySelectorAll('.wp-section-heading').forEach(heading => observer.observe(heading));
-      view.querySelector('#wpPrint').onclick = () => window.print();
+      view.querySelector('#wpPrint').onclick = () => window.CantonPDF ? window.CantonPDF.doc({ title: D.title, kicker: D.kicker, subtitle: D.subtitle, meta: [...D.meta, D.prepared], body: view.querySelector('.wp-article').innerHTML, disclaimer: false }) : window.print();
       view.querySelector('#wpTop').onclick = () => window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     } catch (error) {
       if (error.name === 'AbortError' || current !== renderId) return;

@@ -104,7 +104,7 @@
       <div class="dk-stage" id="dkStage"><div class="dk-frame" id="dkFrame"></div></div>
       <div class="dk-bar"><button class="action-btn" id="dkPrev2">← Prev</button>
         <div class="dk-dots">${D.slides.map((_, j) => `<button data-j="${j}" aria-label="Slide ${j + 1}">${j + 1}</button>`).join('')}</div>
-        <button class="action-btn" id="dkNext2">Next →</button><button class="action-btn primary" id="dkZoom">Zoom ⤢</button></div>
+        <button class="action-btn" id="dkNext2">Next →</button><button class="action-btn primary" id="dkZoom">Zoom ⤢</button><button class="action-btn" id="dkPdf">Download PDF ↓</button></div>
       <p class="dk-hint">Use ← → keys, swipe, or the numbers. Zoom opens full screen; Esc to close.</p>
     </div><div class="dk-zoom" id="dkZoomLayer" hidden><div class="dk-zframe" id="dkZFrame"></div><button class="dk-close" id="dkClose" aria-label="Close zoom">✕</button>
       <button class="dk-arrow l" id="dkZPrev" aria-label="Previous slide">‹</button><button class="dk-arrow r" id="dkZNext" aria-label="Next slide">›</button></div>`;
@@ -124,6 +124,7 @@
     $('dkNext2').onclick = $('dkZNext').onclick = e => { e.stopPropagation(); go(1); };
     view.querySelectorAll('.dk-dots button').forEach(b => b.onclick = () => { i = +b.dataset.j; draw(); });
     $('dkZoom').onclick = open;
+    $('dkPdf').onclick = () => window.CantonPDF?.deck({ title: D.paper, slides: D.slides.map((s, j) => slideHTML(D, s, j, total, esc, key)) });
     $('dkClose').onclick = close;
     $('dkZFrame').onclick = e => {
       if (e.target.closest('a')) return;
