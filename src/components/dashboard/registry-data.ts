@@ -4,7 +4,7 @@ export type Project = {
   tagline?: { text: string }; descriptions: { text: string }[]; facts: Record<string, { value?: string }>; aliases?: { name: string }[];
   links: { type: string; url: string }[]; adoption: { stage: string; stage_index: number; news_mentions: number }; completeness: number; relationship_count: number;
   /** One-word industry focus from scripts/focus-classify.py (public/canton/data/focus.json). */
-  focus?: string;
+  focus?: string | undefined;
 };
 export type Gh = { repos: number; score: number | null };
 export type RegistryData = { projects: Project[]; stages: string[]; schemaFields: number; gh: Record<string, Gh> };
