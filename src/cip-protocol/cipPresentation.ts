@@ -10,7 +10,7 @@ export const CIP_OBSERVATION = {
 export const CIP_CHART_ASSETS = CIP_CONSTITUENTS.map((asset, index) => ({
   ...asset,
   weight: targetWeight(asset.symbol, CIP_CONSTITUENTS.length - 1),
-  color: index === 0 ? "hsl(var(--primary))" : `hsl(var(--chart-${(index - 1) % 6 + 1}))`,
+  color: index === 0 ? "var(--primary)" : `var(--cip-chart-${(index - 1) % 6 + 1})`,
 }));
 
 /** One reset-period shock to the anchor and the whole ecosystem sleeve. */

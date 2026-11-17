@@ -429,3 +429,13 @@ textarea:-webkit-autofill {
   transition: background-color 9999s ease-in-out 0s;
 }
 
+
+/* Comparison-line colours for the copied CIP index charts. */
+.sip-root {
+  --cip-chart-1: #5cc8ff;
+  --cip-chart-2: #ff8a5c;
+  --cip-chart-3: #b78cff;
+  --cip-chart-4: #4fe0b0;
+  --cip-chart-5: #ff5c9a;
+  --cip-chart-6: #ffd25c;
+}
