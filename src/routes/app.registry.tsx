@@ -115,16 +115,18 @@ function RegistryPage() {
       </div>
     );
   };
-  /** Card header: logo, then the name with the control icons floated at the right of the same line. */
+  /** Card header: control icons on their own line, then the logo with the name beside it. */
   const TopRow = ({ p, ghUrl, onFlip }: { p: Project; ghUrl: string | undefined; onFlip: () => void }) => (
-    <div className="pc-top">
-      <Logo p={p} />
-      <div className="pc-id">
-        <CornerIcons p={p} ghUrl={ghUrl} onFlip={onFlip} />
-        <b>{p.name}</b>
-        {p.focus && <button type="button" className="pc-util" aria-pressed={focusF === p.focus} title={`${p.name} focuses on ${p.focus}. Click to show only ${p.focus} projects; click again to clear.`} onClick={(e) => { e.stopPropagation(); setN(60); setFocusF(focusF === p.focus ? "" : p.focus!); }}>{p.focus}</button>}
+    <>
+      <CornerIcons p={p} ghUrl={ghUrl} onFlip={onFlip} />
+      <div className="pc-top">
+        <Logo p={p} />
+        <div className="pc-id">
+          <b>{p.name}</b>
+          {p.focus && <button type="button" className="pc-util" aria-pressed={focusF === p.focus} title={`${p.name} focuses on ${p.focus}. Click to show only ${p.focus} projects; click again to clear.`} onClick={(e) => { e.stopPropagation(); setN(60); setFocusF(focusF === p.focus ? "" : p.focus!); }}>{p.focus}</button>}
+        </div>
       </div>
-    </div>
+    </>
   );
 
   return (
