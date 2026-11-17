@@ -331,3 +331,15 @@ main.ra .ra-grid .pcard.static.featured{height:306px}
 .vo-check a{color:var(--blue2)}
 .vo-link{background:none;border:0;color:var(--blue2);font-size:12px;cursor:pointer}
 .vo-err{color:var(--bad);font-size:13px;margin:10px 0 0}
+
+/* Card header: logo + name on the left, icon strip on the right of the same row */
+.ci-main .pc-head{display:flex;align-items:flex-start;gap:8px;min-width:0;margin-top:10px}
+.ci-main .pc-head .pc-top{flex:1 1 auto;margin-top:0}
+.ci-main .pc-head .pc-icons{align-self:flex-start}
+.ci-main .pc-head .pc-icons{gap:4px}
+.ci-main .pc-head .pc-icon,.ci-main .pc-head .pc-flip{width:24px;height:24px;min-width:24px}
+.ci-main .pc-head .pc-icon svg,.ci-main .pc-head .pc-flip svg{width:12px;height:12px}
+.ci-main .pc-head .pc-top{gap:8px}
+.ci-main .pc-head .pc-top img,.ci-main .pc-head .pc-top .logo{width:36px;height:36px}
+.ci-main .pc-head .pc-id b{font-size:14px;overflow-wrap:anywhere;max-height:none;-webkit-line-clamp:unset}
+.ci-main .pc-head .pc-id{max-height:none}

@@ -117,8 +117,7 @@ function RegistryPage() {
   };
   /** Card header: control icons on their own line, then the logo with the name beside it. */
   const TopRow = ({ p, ghUrl, onFlip }: { p: Project; ghUrl: string | undefined; onFlip: () => void }) => (
-    <>
-      <CornerIcons p={p} ghUrl={ghUrl} onFlip={onFlip} />
+    <div className="pc-head">
       <div className="pc-top">
         <Logo p={p} />
         <div className="pc-id">
@@ -126,7 +125,8 @@ function RegistryPage() {
           {p.focus && <button type="button" className="pc-util" aria-pressed={focusF === p.focus} title={`${p.name} focuses on ${p.focus}. Click to show only ${p.focus} projects; click again to clear.`} onClick={(e) => { e.stopPropagation(); setN(60); setFocusF(focusF === p.focus ? "" : p.focus!); }}>{p.focus}</button>}
         </div>
       </div>
-    </>
+      <CornerIcons p={p} ghUrl={ghUrl} onFlip={onFlip} />
+    </div>
   );
 
   return (
