@@ -2,6 +2,7 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { Fragment, useEffect, useState, type ReactNode } from "react";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { feedSlug } from "@/lib/feed-slug";
+import SNAPSHOT from "@/data/intel-snapshot.json";
 
 type Item = { id: string; url: string; title: string; description: string | null; host: string | null; source_type: string; published_at: string | null; fetched_at: string | null };
 type Article = { markdown: string; sourceUrl?: string; author?: string; truncated?: boolean };
@@ -59,14 +60,11 @@ function Story() {
   useEffect(() => { if (item === null || artErr) navigate({ to: "/intelligence", replace: true }); }, [item, artErr, navigate]);
   useEffect(() => {
     let live = true;
+    // Show rewritten stories from the built-in list instantly; check the live list only when needed.
+    const quick = (SNAPSHOT as Item[]).find((i) => feedSlug(i.title || "") === slug);
+    if (quick) { setItem(quick); return; }
     const synced = fetch("/api/public/feed-items").then((r) => (r.ok ? r.json() : Promise.reject())).then((d) => (d.items as Item[]) || []).catch(() => [] as Item[]);
-    // Official registry news is shown in the dashboard feed but is not stored with synced stories.
-    const official = fetch("/canton/data/registry.json").then((r) => (r.ok ? r.json() : Promise.reject()))
-      .then((R) => ((R.news || []) as { url: string; title: string; published?: string; fetched_at?: string }[]).map((n): Item => {
-        let host: string | null = null; try { host = new URL(n.url).hostname.replace(/^www\./, ""); } catch { /* ignore */ }
-        return { id: n.url, url: n.url, title: n.title, description: null, host, source_type: "site", published_at: n.published || null, fetched_at: n.fetched_at || null };
-      })).catch(() => [] as Item[]);
-    Promise.all([synced, official]).then(([a, b]) => { if (live) setItem([...a, ...b].find((i) => feedSlug(i.title || "") === slug) ?? null); });
+    synced.then((a) => { if (live) setItem(a.find((i) => feedSlug(i.title || "") === slug) ?? null); });
     return () => { live = false; };
   }, [slug]);
   useEffect(() => {
