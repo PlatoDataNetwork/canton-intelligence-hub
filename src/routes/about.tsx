@@ -60,7 +60,7 @@ function About() {
       <section className="site-sec" style={{ paddingTop: 40 }}>
         <div className="site-eyebrow">The ecosystem</div>
         <h2 className="site-h1" style={{ textAlign: "left", fontSize: "clamp(1.6rem, 3.4vw, 2.4rem)" }}>
-          Everything Canton,<br /><em>in one place.</em>
+          Everything Canton,<br /><em>in One Place.</em>
         </h2>
         <p className="site-p">Pick a starting point. Each opens inside the dashboard, free for everyone.</p>
         <div className="site-grid" style={{ marginTop: 24 }}>
