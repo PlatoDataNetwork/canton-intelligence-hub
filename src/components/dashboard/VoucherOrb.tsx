@@ -1,0 +1,97 @@
+import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
+import { useServerFn } from "@tanstack/react-start";
+import { supabase } from "@/integrations/supabase/client";
+import { openVoucher, claimVoucher, type Voucher } from "@/lib/voucher.functions";
+
+const KEY = "cipx-voucher";
+type Step = "opening" | "reveal" | "auth" | "onboard" | "done";
+
+/** Easter egg on the back of each Registry card: a pulsing orb that opens a CIPX token voucher. */
+export function VoucherOrb({ projectId, projectName }: { projectId: string; projectName: string }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <button type="button" className="vo-orb" aria-label={`Open a hidden reward on ${projectName}`} title="Something's hidden here…" onClick={(e) => { e.stopPropagation(); setOpen(true); }}><span /></button>
+      {open && createPortal(<VoucherModal projectId={projectId} onClose={() => setOpen(false)} />, document.body)}
+    </>
+  );
+}
+
+function VoucherModal({ projectId, onClose }: { projectId: string; onClose: () => void }) {
+  const doOpen = useServerFn(openVoucher), doClaim = useServerFn(claimVoucher);
+  const [step, setStep] = useState<Step>("opening");
+  const [v, setV] = useState<Voucher | null>(null);
+  const [err, setErr] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [email, setEmail] = useState(""), [pw, setPw] = useState(""), [mode, setMode] = useState<"up" | "in">("up"), [sent, setSent] = useState(false);
+  const [name, setName] = useState(""), [wallet, setWallet] = useState(""), [consent, setConsent] = useState(false);
+
+  useEffect(() => {
+    let live = true;
+    (async () => {
+      try {
+        const saved = JSON.parse(localStorage.getItem(KEY) || "null") as Voucher | null;
+        const voucher = saved && saved.exp > Date.now() ? saved : await doOpen({ data: { projectId } });
+        localStorage.setItem(KEY, JSON.stringify(voucher));
+        await new Promise((r) => setTimeout(r, 1400));
+        if (live) { setV(voucher); setStep("reveal"); }
+      } catch { if (live) setErr("The orb fizzled. Please try again."); }
+    })();
+    const esc = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    window.addEventListener("keydown", esc);
+    return () => { live = false; window.removeEventListener("keydown", esc); };
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const claim = async () => { const { data } = await supabase.auth.getUser(); setErr(""); setStep(data.user ? "onboard" : "auth"); };
+  const auth = async (e: React.FormEvent) => {
+    e.preventDefault(); setBusy(true); setErr("");
+    const r = mode === "up"
+      ? await supabase.auth.signUp({ email, password: pw, options: { emailRedirectTo: `${window.location.origin}/app/registry` } })
+      : await supabase.auth.signInWithPassword({ email, password: pw });
+    setBusy(false);
+    if (r.error) return setErr(r.error.message);
+    if (r.data.session) setStep("onboard"); else setSent(true);
+  };
+  const submit = async (e: React.FormEvent) => {
+    e.preventDefault(); if (!v) return; setBusy(true); setErr("");
+    try {
+      await doClaim({ data: { voucher: v, displayName: name || undefined, wallet, consent: true } });
+      localStorage.removeItem(KEY); setStep("done");
+    } catch (x) { setErr(x instanceof Error ? x.message.replace(/^.*?:\s(?=[A-Z])/, "") : "Could not save your claim."); }
+    setBusy(false);
+  };
+
+  return (
+    <div className="ci-dash vo-back" role="dialog" aria-modal="true" aria-label="CIPX token voucher" onClick={onClose}>
+      <div className="vo-card" onClick={(e) => e.stopPropagation()}>
+        <button type="button" className="vo-x" aria-label="Close" onClick={onClose}>×</button>
+        {step === "opening" && <div className="vo-stage"><div className="vo-big opening" /><p>{err || "The orb is opening…"}</p></div>}
+        {step !== "opening" && v && <div className="vo-ticket"><small>CIPX token voucher</small><b>${v.amount}</b><span>worth of CIPX tokens</span></div>}
+        {step === "reveal" && <>
+          <p className="vo-p">You found a hidden reward. Register to claim it — it takes under a minute.</p>
+          <button type="button" className="vo-btn" onClick={claim}>Claim my tokens</button>
+          <p className="vo-fine">Voucher valid for 7 days. Tokens are sent manually after review; this is a promotional reward, not an investment.</p>
+        </>}
+        {step === "auth" && (sent
+          ? <p className="vo-p">Check your inbox to confirm <b>{email}</b>, then come back and open any orb — your voucher is saved on this device.</p>
+          : <form className="vo-form" onSubmit={auth}>
+              <p className="vo-p">{mode === "up" ? "Create your account" : "Sign in"} — we only use your email to contact you about this reward.</p>
+              <input type="email" required maxLength={255} placeholder="Email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} />
+              <input type="password" required minLength={8} placeholder="Password (8+ characters)" autoComplete={mode === "up" ? "new-password" : "current-password"} value={pw} onChange={(e) => setPw(e.target.value)} />
+              <button className="vo-btn" disabled={busy}>{busy ? "…" : mode === "up" ? "Create account" : "Sign in"}</button>
+              <button type="button" className="vo-link" onClick={() => setMode(mode === "up" ? "in" : "up")}>{mode === "up" ? "Already registered? Sign in" : "New here? Create an account"}</button>
+            </form>)}
+        {step === "onboard" && <form className="vo-form" onSubmit={submit}>
+          <p className="vo-p">Two quick details and you're done.</p>
+          <input maxLength={60} placeholder="Display name (optional)" value={name} onChange={(e) => setName(e.target.value)} />
+          <input required maxLength={200} placeholder="Wallet address or Canton party ID" value={wallet} onChange={(e) => setWallet(e.target.value)} />
+          <label className="vo-check"><input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} /> <span>I agree to the <a href="/disclaimer" target="_blank" rel="noopener">terms and disclosures</a>. My email, name and wallet are used only to deliver this reward and are never sold or shared.</span></label>
+          <button className="vo-btn" disabled={busy || !consent}>{busy ? "Saving…" : "Submit claim"}</button>
+        </form>}
+        {step === "done" && <p className="vo-p">Claim received. Your CIPX tokens will be sent to your wallet after review.</p>}
+        {err && step !== "opening" && <p className="vo-err">{err}</p>}
+      </div>
+    </div>
+  );
+}

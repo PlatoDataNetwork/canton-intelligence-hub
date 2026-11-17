@@ -89,6 +89,48 @@ export type Database = {
         }
         Relationships: []
       }
+      cipx_voucher_claims: {
+        Row: {
+          amount_usd: number
+          code: string
+          consent_at: string
+          created_at: string
+          display_name: string | null
+          email: string
+          id: string
+          project_id: string
+          status: string
+          user_id: string
+          wallet_address: string
+        }
+        Insert: {
+          amount_usd: number
+          code: string
+          consent_at: string
+          created_at?: string
+          display_name?: string | null
+          email: string
+          id?: string
+          project_id: string
+          status?: string
+          user_id: string
+          wallet_address: string
+        }
+        Update: {
+          amount_usd?: number
+          code?: string
+          consent_at?: string
+          created_at?: string
+          display_name?: string | null
+          email?: string
+          id?: string
+          project_id?: string
+          status?: string
+          user_id?: string
+          wallet_address?: string
+        }
+        Relationships: []
+      }
       dashboard_docs: {
         Row: {
           collection: string

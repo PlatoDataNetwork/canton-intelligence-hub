@@ -305,3 +305,30 @@ main.ra .ra-grid .pcard.static.featured{height:306px}
 .ra-gap{align-self:center;color:var(--ink2,#9a9a9a);padding:0 4px}
 .site-intel{padding:40px 24px 60px;display:flex;justify-content:center}
 .site-intel main.ra{width:100%}
+/* CIPX voucher easter egg */
+.ci-main .pcard .pc-back{position:relative}
+.vo-orb{position:absolute;right:14px;bottom:52px;width:22px;height:22px;border-radius:50%;border:0;padding:0;cursor:pointer;background:radial-gradient(circle at 35% 30%,#f7ffc2,#e6ff6a 45%,#6f8a00 100%);animation:vo-pulse 3s ease-in-out infinite;z-index:2}
+.vo-orb:hover{transform:scale(1.15)}
+.vo-orb:focus-visible{outline:2px solid #e6ff6a;outline-offset:3px}
+@keyframes vo-pulse{0%,100%{box-shadow:0 0 4px 1px rgba(230,255,106,.4)}50%{box-shadow:0 0 14px 4px rgba(230,255,106,.75)}}
+.vo-back{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;background:rgba(0,0,0,.72);backdrop-filter:blur(4px);padding:16px}
+.vo-card{position:relative;width:min(420px,100%);background:var(--panel);color:var(--ink);border:1px solid var(--line2);border-radius:18px;padding:28px 24px;text-align:center;animation:vo-in .35s ease-out}
+@keyframes vo-in{from{opacity:0;transform:scale(.9)}}
+.vo-x{position:absolute;top:10px;right:14px;background:none;border:0;color:var(--ink3);font-size:22px;cursor:pointer}
+.vo-stage{display:grid;place-items:center;gap:16px;padding:20px 0}
+.vo-big{width:90px;height:90px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f7ffc2,#e6ff6a 45%,#6f8a00 100%);animation:vo-open 1.4s ease-in-out forwards}
+@keyframes vo-open{0%{transform:scale(.3);box-shadow:0 0 0 rgba(230,255,106,0)}60%{transform:scale(1.1) rotate(180deg);box-shadow:0 0 50px 16px rgba(230,255,106,.6)}100%{transform:scale(1.6);opacity:0;box-shadow:0 0 90px 40px rgba(230,255,106,0)}}
+.vo-ticket{margin:4px auto 16px;padding:18px;border:2px dashed #e6ff6a;border-radius:14px;background:rgba(230,255,106,.08);display:grid;gap:2px;animation:vo-in .5s ease-out}
+.vo-ticket small{text-transform:uppercase;letter-spacing:.12em;font-size:11px;color:var(--ink3)}
+.vo-ticket b{font-size:44px;line-height:1.1;color:var(--blue2)}
+.vo-ticket span{font-size:13px;color:var(--ink2)}
+.vo-p{font-size:14px;color:var(--ink2);margin:0 0 14px}
+.vo-fine{font-size:11px;color:var(--ink3);margin:12px 0 0}
+.vo-btn{width:100%;padding:11px;border-radius:10px;border:0;background:#e6ff6a;color:#0b0b0c;font-weight:600;cursor:pointer}
+.vo-btn:disabled{opacity:.5;cursor:default}
+.vo-form{display:grid;gap:10px;text-align:left}
+.vo-form input:not([type=checkbox]){padding:10px 12px;border-radius:9px;border:1px solid var(--line2);background:var(--panel2);color:var(--ink);font:inherit}
+.vo-check{display:flex;gap:8px;font-size:12px;color:var(--ink2);align-items:flex-start}
+.vo-check a{color:var(--blue2)}
+.vo-link{background:none;border:0;color:var(--blue2);font-size:12px;cursor:pointer}
+.vo-err{color:var(--bad);font-size:13px;margin:10px 0 0}
