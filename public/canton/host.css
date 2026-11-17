@@ -748,6 +748,11 @@ html[data-theme=light] .ci-host .pc-analyse:hover{background:#e6ff6a;box-shadow:
 .ci-host .dk-slide{aspect-ratio:16/9;display:flex;flex-direction:column;padding:4.2cqw 5cqw 3.4cqw!important;font-size:1.6cqw}
 .ci-host .dk-slide .wp-brand{margin-bottom:auto;font-size:1.9cqw}
 .ci-host .dk-slide .wp-brand-mark{font-size:4cqw;width:4cqw;line-height:2cqw}
+.ci-host .dk-slide .dk-brand{gap:.8cqw;letter-spacing:-.015em}
+.ci-host .dk-orb{width:2.6cqw;height:2.6cqw;flex:none;filter:drop-shadow(0 0 .5cqw rgba(230,255,106,.45))}
+.ci-host .dk-wordmark{font-weight:700;color:var(--ink)}
+.ci-host .dk-wordmark b{font-weight:700;color:var(--ink)}
+.ci-host .dk-stage{cursor:default}
 .ci-host .dk-slide .wp-kicker{font-size:1.05cqw;margin:2cqw 0 1cqw}
 .ci-host .dk-slide h1{font-size:5.6cqw!important;max-width:none!important;margin:0}
 .ci-host .dk-slide h2{position:relative;z-index:1;margin:0 0 2.2cqw;font-size:3.4cqw;line-height:1.05;letter-spacing:-.04em;font-weight:600;color:var(--ink);max-width:85%}

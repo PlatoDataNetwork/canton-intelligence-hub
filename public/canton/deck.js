@@ -69,6 +69,15 @@
   let cleanup = null;
   function destroy() { if (cleanup) cleanup(); cleanup = null; }
 
+  // Canton Signals orb + wordmark, same artwork as the home page header.
+  const BRAND = `<div class="wp-brand dk-brand notranslate" translate="no"><svg class="dk-orb" viewBox="0 0 512 512" aria-hidden="true"><circle cx="256" cy="256" r="240" fill="#e6ff6a" fill-opacity=".14"/><g style="mix-blend-mode:screen">${[0,22.5,45,67.5,90,112.5,135,157.5].map(a => `<ellipse cx="256" cy="256" rx="72" ry="224" fill="#e6ff6a" fill-opacity=".3" transform="rotate(${a} 256 256)"/>`).join('')}</g></svg><span class="dk-wordmark"><b>Canton</b>Signals</span></div>`;
+  // Disclaimer always sits on slide 2, right after the cover.
+  function ordered(slides) {
+    const d = slides.findIndex(x => x.k === 'Disclaimer');
+    if (d < 0) return slides;
+    const rest = slides.filter((_, j) => j !== d);
+    return [rest[0], slides[d], ...rest.slice(1)];
+  }
   function slideHTML(D, s, i, n, esc, slug) {
     const body = s.cover
       ? `<h1>${s.t}</h1><p class="dk-sub">${esc(s.s)}</p><div class="wp-cover-rule"></div><div class="wp-meta">${s.m.map(x => `<span>${esc(x)}</span>`).join('')}</div>`
@@ -77,27 +86,26 @@
         ${s.st ? `<div class="dk-stats">${s.st.map(x => `<div class="dk-stat dk-z"><b>${esc(x[0])}</b><span>${esc(x[1])}</span></div>`).join('')}</div>` : ''}
         ${s.tb ? `<table class="dk-table dk-z"><thead><tr>${s.th.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${s.tb.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>` : ''}
         <div class="dk-aud"><div class="dk-z"><em>For investors</em>${esc(s.inv)}</div><div class="dk-z"><em>For the community</em>${esc(s.com)}</div></div>
-        ${s.end ? `<a class="action-btn primary dk-read" href="#/whitepapers/${slug}">Read the full white paper →</a>` : ''}`;
+        `;
     return `<section class="dk-slide wp-cover${s.cover ? ' dk-cover' : ''}">
-      <div class="wp-brand notranslate" translate="no"><span class="wp-brand-mark">∞</span><span>Infiniti <b>Signals</b></span></div>
+      ${BRAND}
       ${body}
       <div class="dk-foot"><span>${esc(D.paper)}</span><span>${i + 1} / ${n}</span></div></section>`;
   }
 
   function render({ view, esc, slug, n }) {
     destroy();
-    const D = DECKS[slug] || DECKS['canton-network-ecosystem-deep-dive'];
+    const D0 = DECKS[slug] || DECKS['canton-network-ecosystem-deep-dive'], D = { ...D0, slides: ordered(D0.slides) };
     const key = DECKS[slug] ? slug : 'canton-network-ecosystem-deep-dive';
     const total = D.slides.length;
     let i = Math.min(Math.max((parseInt(n, 10) || 1) - 1, 0), total - 1);
     view.innerHTML = `<div class="dk-page">
       <div class="dk-top"><a class="src" href="#/whitepapers/${key}">← ${esc(D.paper)}</a><div class="eyebrow">${esc(D.kicker)}</div></div>
-      <div class="dk-stage" id="dkStage" title="Click to zoom"><div class="dk-frame" id="dkFrame"></div>
-        <button class="dk-arrow l" id="dkPrev" aria-label="Previous slide">‹</button><button class="dk-arrow r" id="dkNext" aria-label="Next slide">›</button></div>
+      <div class="dk-stage" id="dkStage"><div class="dk-frame" id="dkFrame"></div></div>
       <div class="dk-bar"><button class="action-btn" id="dkPrev2">← Prev</button>
         <div class="dk-dots">${D.slides.map((_, j) => `<button data-j="${j}" aria-label="Slide ${j + 1}">${j + 1}</button>`).join('')}</div>
         <button class="action-btn" id="dkNext2">Next →</button><button class="action-btn primary" id="dkZoom">Zoom ⤢</button></div>
-      <p class="dk-hint">Use ← → keys, swipe, or the numbers. Click the slide to zoom in; click any point on it to focus. Esc to close.</p>
+      <p class="dk-hint">Use ← → keys, swipe, or the numbers. Zoom opens full screen; Esc to close.</p>
     </div><div class="dk-zoom" id="dkZoomLayer" hidden><div class="dk-zframe" id="dkZFrame"></div><button class="dk-close" id="dkClose" aria-label="Close zoom">✕</button>
       <button class="dk-arrow l" id="dkZPrev" aria-label="Previous slide">‹</button><button class="dk-arrow r" id="dkZNext" aria-label="Next slide">›</button></div>`;
     const $ = id => view.querySelector('#' + id), layer = $('dkZoomLayer');
@@ -112,10 +120,9 @@
     const go = d => { i = Math.min(Math.max(i + d, 0), total - 1); draw(); };
     const open = () => { layer.hidden = false; document.body.style.overflow = 'hidden'; };
     const close = () => { layer.hidden = true; document.body.style.overflow = ''; };
-    $('dkPrev').onclick = $('dkPrev2').onclick = $('dkZPrev').onclick = e => { e.stopPropagation(); go(-1); };
-    $('dkNext').onclick = $('dkNext2').onclick = $('dkZNext').onclick = e => { e.stopPropagation(); go(1); };
+    $('dkPrev2').onclick = $('dkZPrev').onclick = e => { e.stopPropagation(); go(-1); };
+    $('dkNext2').onclick = $('dkZNext').onclick = e => { e.stopPropagation(); go(1); };
     view.querySelectorAll('.dk-dots button').forEach(b => b.onclick = () => { i = +b.dataset.j; draw(); });
-    $('dkStage').onclick = e => { if (!e.target.closest('a')) open(); };
     $('dkZoom').onclick = open;
     $('dkClose').onclick = close;
     $('dkZFrame').onclick = e => {
