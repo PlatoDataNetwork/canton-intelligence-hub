@@ -159,9 +159,9 @@ html[data-theme=light] .ci-dash{--bg:#f6f6f2;--panel:#fff;--panel2:#efefea;--lin
 .ci-main .pc-face{position:absolute;inset:0;display:flex;flex-direction:column;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:6px 16px 16px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;transition:border-color .25s,box-shadow .25s}
 .ci-main .pc-back{transform:rotateY(180deg);background:var(--panel2)}
 .ci-main .pcard:hover .pc-face,.ci-main .pcard:focus-visible .pc-face{border-color:color-mix(in oklab,var(--lime) 45%,var(--line));box-shadow:0 14px 34px -18px color-mix(in oklab,var(--lime) 40%,transparent)}
-.ci-main .pc-top{display:flex;align-items:flex-start;gap:10px;min-width:0;margin-top:-4px}
+.ci-main .pc-top{display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0}
 .ci-main .pc-top img,.ci-main .pc-top .logo{width:40px;height:40px;flex:none;border-radius:10px}
-.ci-main .pc-id{flex:1 1 0;min-width:0}
+.ci-main .pc-id{min-width:0}
 .ci-main .pc-id b{display:block;overflow:hidden;font-weight:600;font-size:15px;line-height:1.2;white-space:normal;word-break:normal;max-height:3.6em}
 /* Narrow cards (4 across): the name drops a size so long names still fit the row. */
 @container (max-width:255px){
@@ -193,8 +193,8 @@ html[data-theme=light] .ci-dash{--bg:#f6f6f2;--panel:#fff;--panel2:#efefea;--lin
 .ci-main .pc-flip:hover{border-color:color-mix(in oklab,var(--lime) 75%,transparent);color:var(--lime);box-shadow:0 0 6px 0 color-mix(in oklab,var(--lime) 45%,transparent),0 0 20px 0 color-mix(in oklab,var(--lime) 80%,transparent)}
 .ci-main .pc-flip:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
 /* Corner icon cluster on the card front: MindMap, GitHub, Showcase. */
-/* Icon strip: its own full-width row above the logo and name. */
-.ci-main .pc-icons{position:relative;z-index:3;display:flex;gap:6px;align-self:flex-end;flex:none;transform:translateY(3px)}
+/* Icon strip: shares the logo's header row, pushed to the right end. */
+.ci-main .pc-icons{position:relative;z-index:3;display:flex;gap:6px;flex:none}
 .ci-main .pc-icon{display:grid;place-items:center;width:24.7px;height:24.7px;border-radius:999px;border:1px solid color-mix(in oklab,var(--ink3) 40%,var(--line2));background:var(--panel2);color:color-mix(in oklab,var(--lime) 82%,var(--ink3));cursor:pointer;transition:border-color .18s,color .18s,background .18s,box-shadow .18s}
 .ci-main .pc-icon svg{width:12.35px;height:12.35px}
 .ci-main .pc-icon:hover{border-color:color-mix(in oklab,var(--lime) 75%,transparent);color:var(--lime);box-shadow:0 0 6px 0 color-mix(in oklab,var(--lime) 45%,transparent),0 0 20px 0 color-mix(in oklab,var(--lime) 80%,transparent)}

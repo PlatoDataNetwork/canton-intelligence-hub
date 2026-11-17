@@ -115,9 +115,13 @@ function RegistryPage() {
       </div>
     );
   };
-  /** Card header: logo, name and one-word focus. Identical on both faces. */
+  /** Card header row: logo at the left, control icons at the right. Identical on both faces. */
+  const TopRow = ({ p, ghUrl, onFlip }: { p: Project; ghUrl: string | undefined; onFlip: () => void }) => (
+    <div className="pc-top"><Logo p={p} /><CornerIcons p={p} ghUrl={ghUrl} onFlip={onFlip} /></div>
+  );
+  /** Name and one-word focus, on the line below the header row. Identical on both faces. */
   const Head = ({ p }: { p: Project }) => (
-    <div className="pc-top"><Logo p={p} /><div className="pc-id"><b>{p.name}</b>{p.focus && <button type="button" className="pc-util" aria-pressed={focusF === p.focus} title={`${p.name} focuses on ${p.focus}. Click to show only ${p.focus} projects; click again to clear.`} onClick={(e) => { e.stopPropagation(); setN(60); setFocusF(focusF === p.focus ? "" : p.focus!); }}>{p.focus}</button>}</div></div>
+    <div className="pc-id"><b>{p.name}</b>{p.focus && <button type="button" className="pc-util" aria-pressed={focusF === p.focus} title={`${p.name} focuses on ${p.focus}. Click to show only ${p.focus} projects; click again to clear.`} onClick={(e) => { e.stopPropagation(); setN(60); setFocusF(focusF === p.focus ? "" : p.focus!); }}>{p.focus}</button>}</div>
   );
 
   return (
@@ -157,14 +161,14 @@ function RegistryPage() {
                   onKeyDown={(e) => { if ((e.key === "Enter" || e.key === " ") && e.target === e.currentTarget) { e.preventDefault(); flip(); } }}>
                   <div className="pc-inner">
                     <div className="pc-face pc-front">
-                      <CornerIcons p={p} ghUrl={ghUrl} onFlip={flip} />
+                      <TopRow p={p} ghUrl={ghUrl} onFlip={flip} />
                       <Head p={p} />
                       <p className="pc-desc">{p.card?.blurb || p.tagline?.text || p.descriptions[0]?.text || "No description in the source directories."}</p>
                       <div className="pc-tags">{cardTags(p).length ? cardTags(p).map((t) => <span key={t} className="pill">{t}</span>) : <span className="na">none tagged</span>}</div>
                       <div className="pc-actions"><Link className="pc-open" to="/app/$" params={{ _splat: `project/${p.id}` }}>Open project →</Link><AnalyseBtn p={p} /></div>
                     </div>
                     <div className="pc-face pc-back">
-                      <CornerIcons p={p} ghUrl={ghUrl} onFlip={flip} />
+                      <TopRow p={p} ghUrl={ghUrl} onFlip={flip} />
                       <Head p={p} />
                       <div className="pc-more">
                         <div><span>Adoption</span><b>{STAGE_LABEL[p.adoption.stage]}{p.adoption.news_mentions ? ` · ${p.adoption.news_mentions} news` : ""}</b></div>
