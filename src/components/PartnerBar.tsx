@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { sendCiCommand } from "@/lib/ci-frame";
 import { Button } from "@/components/ui/button";
+import { BrandMark } from "@/components/BrandMark";
 
 const LANGUAGES: Array<[string, string]> = [
   ["en", "English"],
@@ -47,6 +48,8 @@ const CSS = `
 .partner-bar a{display:inline-flex;align-items:center;border-radius:6px;outline-offset:4px}
 .partner-bar a:focus-visible{outline:2px solid #e6ff6a}
 .partner-bar img{display:block;height:25px;width:auto}
+.partner-bar .brand-name b{color:#fff}
+.partner-bar .brand-name i{color:#9e9e9e}
 .pb-spacer{flex:1}
 .pb-agent{display:inline-flex;align-items:center;gap:8px;height:34px;flex:none;padding:0 14px;border:1px solid #2e2e34;border-radius:999px;background:#111113;color:#f2f2f3;font:500 11px Helvetica,Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
 .pb-agent:hover{border-color:#e6ff6a}
@@ -182,23 +185,10 @@ export function PartnerBar() {
         </Button>
         <a
           href="/"
-          aria-label="Infiniti Signals — home"
+          aria-label="Canton Signals — home"
+          title="Canton Signals — home"
         >
-          <img
-            className="pb-logo-dark"
-            src="/partners/infiniti-signals.svg"
-            alt="Infiniti Signals"
-            width={174}
-            height={25}
-          />
-          <img
-            className="pb-logo-light"
-            src="/partners/infiniti-signals-light.svg"
-            alt=""
-            aria-hidden="true"
-            width={174}
-            height={25}
-          />
+          <BrandMark size={24} />
         </a>
         <span className="pb-spacer" />
         <form

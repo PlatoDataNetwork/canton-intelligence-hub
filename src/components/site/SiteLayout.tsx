@@ -5,6 +5,7 @@ import { ThemeToggle } from "@/components/site/ThemeToggle";
 import { LangMenu } from "@/components/site/LangMenu";
 import { AgentFab } from "@/agent/AgentFab";
 import { AgentLauncher } from "@/agent/AgentLauncher";
+import { BrandMark } from "@/components/BrandMark";
 import "@/agent/agent.css";
 
 const HEADER_LINKS = [
@@ -36,10 +37,10 @@ export function SiteLayout({ children }: { children: ReactNode }) {
               href="/"
               className="site-partner notranslate"
               translate="no"
-              aria-label="Infiniti Signals — home"
+              aria-label="Canton Signals — home"
+              title="Canton Signals — home"
             >
-              <img className="logo-dark" src="/partners/infiniti-signals.svg" alt="Infiniti Signals" width={174} height={25} />
-              <img className="logo-light" src="/partners/infiniti-signals-light.svg" alt="" aria-hidden="true" width={174} height={25} />
+              <BrandMark />
             </a>
           </div>
           <nav className="site-links">
