@@ -4,6 +4,17 @@ import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 import { loadRegistryData, STAGE_LABEL, VERIF, type Gh, type Project } from "@/components/dashboard/registry-data";
 
 const regQuery = queryOptions({ queryKey: ["registry-data"], queryFn: loadRegistryData, staleTime: 60 * 60_000 });
+/** Project ids that have a published Showcase article, so the card's Showcase icon only links when one exists. */
+const spotQuery = queryOptions({
+  queryKey: ["spotlight-ids"],
+  queryFn: async () => {
+    const r = await fetch("/canton/research/spotlights.json");
+    if (!r.ok) throw new Error("Could not load showcases.");
+    const j = (await r.json()) as Array<{ pid?: string; id: string }>;
+    return new Set(j.map((x) => x.pid || x.id.replace(/^spotlight-/, "")));
+  },
+  staleTime: 60 * 60_000,
+});
 type S = { q?: string | undefined; src?: string | undefined; role?: string | undefined; util?: string | undefined; stage?: string | undefined; sort?: string | undefined };
 const str = (v: unknown) => (typeof v === "string" && v ? v : undefined);
 
@@ -17,7 +28,7 @@ export const Route = createFileRoute("/app/registry")({
   },
   head: () => ({ meta: [{ title: T }, { name: "description", content: D }, { property: "og:title", content: T }, { property: "og:description", content: D }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }] }),
   ssr: false,
-  loader: ({ context }) => context.queryClient.ensureQueryData(regQuery),
+  loader: ({ context }) => Promise.all([context.queryClient.ensureQueryData(regQuery), context.queryClient.ensureQueryData(spotQuery)]),
   component: RegistryPage,
   errorComponent: ({ error }) => <main><h1>Project Registry</h1><p className="lede">{error instanceof Error ? error.message : "Could not load the registry."}</p></main>,
 });
@@ -29,12 +40,6 @@ function Logo({ p }: { p: Project }) {
   const [bad, setBad] = useState(false);
   return p.logo && !bad ? <img className="logo" src={p.logo} alt="" loading="lazy" onError={() => setBad(true)} /> : <span className="logo ph">{p.name[0]}</span>;
 }
-function GitTag({ g }: { g: Gh }) {
-  return g.repos
-    ? <span className="git-tag on" data-tip={`${g.repos} public repo${g.repos > 1 ? "s" : ""} tracked — see the Git tab on the details page`}><i />Git connected</span>
-    : <span className="git-tag" data-tip="No public GitHub repositories are linked to this project yet"><i />No Git data</span>;
-}
-
 /** Opens the shared Agent focused on this project (same message the static dashboard posts). */
 function analyse(p: Project, g: Gh) {
   const site = p.website || p.links.find((l) => l.type === "website")?.url || "";
@@ -43,6 +48,7 @@ function analyse(p: Project, g: Gh) {
 
 function RegistryPage() {
   const data = useSuspenseQuery(regQuery).data;
+  const spots = useSuspenseQuery(spotQuery).data;
   const s = Route.useSearch();
   const navigate = useNavigate({ from: "/app/registry" });
   const set = (k: keyof S, v: string) => navigate({ search: (prev: S) => ({ ...prev, [k]: v || undefined }), replace: true });
@@ -72,7 +78,33 @@ function RegistryPage() {
   const switchView = (v: "grid" | "list") => { setView(v); localStorage.setItem("ci-regview", v); };
   const tags = (p: Project) => [...p.roles.filter((r) => !r.startsWith("Apps (")), ...p.utilities].slice(0, 3);
   const more = rows.length > n && <div className="reg-more"><button className="more" onClick={() => setN(n + 60)}>Show {Math.min(60, rows.length - n)} more</button></div>;
-  const AnalyseBtn = ({ p }: { p: Project }) => <button className="pc-analyse" type="button" aria-label={`Analyse ${p.name}`} title={`Run a deeper analysis of ${p.name}`} onClick={(e) => { e.stopPropagation(); analyse(p, gh(p.id)); }}><i className="pa-orb" />Analyse</button>;
+  const AnalyseBtn = ({ p }: { p: Project }) => <button className="pc-analyse" type="button" aria-label={`Analyse ${p.name}`} title={`Run a deeper analysis of ${p.name}`} onClick={(e) => { e.stopPropagation(); analyse(p, gh(p.id)); }}>Analyse</button>;
+  /** Upper-right corner icons: MindMap (internal), GitHub (external), Showcase (internal article). */
+  const CornerIcons = ({ p, ghUrl }: { p: Project; ghUrl: string | undefined }) => {
+    const hasSpot = spots.has(p.id);
+    const stop = (e: React.SyntheticEvent) => e.stopPropagation();
+    return (
+      <div className="pc-icons">
+        <Link className="pc-icon" to="/app/$" params={{ _splat: "graph" }} search={{ focus: p.id }} aria-label={`${p.name} on the ecosystem MindMap`} title={`See ${p.name} on the ecosystem MindMap`} onClick={stop}>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" /><path d="m8.6 13.5 6.8 4" /><path d="m15.4 6.5-6.8 4" /></svg>
+        </Link>
+        {ghUrl
+          ? <a className="pc-icon" href={ghUrl} target="_blank" rel="noopener noreferrer" aria-label={`${p.name} on GitHub`} title={`Open ${p.name}'s GitHub`} onClick={stop}>
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.35.77 1.05.77 2.12 0 1.53-.01 2.76-.01 3.14 0 .31.21.67.8.56A10.52 10.52 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z" /></svg>
+            </a>
+          : <span className="pc-icon off" aria-label={`No GitHub linked for ${p.name}`} title={`No GitHub is linked to ${p.name} yet`}>
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.35.77 1.05.77 2.12 0 1.53-.01 2.76-.01 3.14 0 .31.21.67.8.56A10.52 10.52 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z" /></svg>
+            </span>}
+        {hasSpot
+          ? <Link className="pc-icon" to="/app/$" params={{ _splat: `research/spotlight-${p.id}` }} aria-label={`${p.name} Showcase`} title={`Read the ${p.name} Showcase`} onClick={stop}>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 2l2.9 6.26 6.6 1.04-4.75 4.4 1.2 6.55L12 17l-5.95 3.25 1.2-6.55L2.5 9.3l6.6-1.04z" /></svg>
+            </Link>
+          : <span className="pc-icon off" aria-label={`No Showcase for ${p.name} yet`} title={`${p.name} has no Showcase article yet`}>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 2l2.9 6.26 6.6 1.04-4.75 4.4 1.2 6.55L12 17l-5.95 3.25 1.2-6.55L2.5 9.3l6.6-1.04z" /></svg>
+            </span>}
+      </div>
+    );
+  };
   /** Explicit flip control, pinned to the upper-right corner of whichever face is showing. */
   const FlipBtn = ({ p, back, onFlip }: { p: Project; back: boolean; onFlip: () => void }) => <button type="button" className="pc-flip" aria-label={`Flip ${p.name} ${back ? "back to summary" : "to details"}`} title={back ? "Show summary" : "Show details"} onClick={(e) => { e.stopPropagation(); onFlip(); }}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8" /><path d="M21 3v5h-5" /></svg></button>;
 
@@ -112,11 +144,11 @@ function RegistryPage() {
                   onKeyDown={(e) => { if ((e.key === "Enter" || e.key === " ") && e.target === e.currentTarget) { e.preventDefault(); flip(); } }}>
                   <div className="pc-inner">
                     <div className="pc-face pc-front">
-                      <FlipBtn p={p} back={false} onFlip={flip} />
+                      <CornerIcons p={p} ghUrl={ghUrl} />
                       <div className="pc-top"><Logo p={p} /><div className="pc-id"><b>{p.name}</b>{p.focus && <button type="button" className="pc-util" aria-pressed={focusF === p.focus} title={`${p.name} focuses on ${p.focus}. Click to show only ${p.focus} projects; click again to clear.`} onClick={(e) => { e.stopPropagation(); setN(60); setFocusF(focusF === p.focus ? "" : p.focus!); }}>{p.focus}</button>}</div></div>
                       <p className="pc-desc">{p.tagline?.text || p.descriptions[0]?.text || "No description in the source directories."}</p>
                       <div className="pc-tags">{tags(p).length ? tags(p).map((t) => <span key={t} className="pill">{t}</span>) : p.categories[0] ? <span className="pill">{p.categories[0]}</span> : <span className="na">none tagged</span>}</div>
-                      <div className="pc-foot"><GitTag g={g} /><AnalyseBtn p={p} /></div>
+                      <div className="pc-actions"><Link className="pc-open" to="/app/$" params={{ _splat: `project/${p.id}` }}>Open project →</Link><AnalyseBtn p={p} /></div>
                     </div>
                     <div className="pc-face pc-back">
                       <FlipBtn p={p} back onFlip={flip} />
