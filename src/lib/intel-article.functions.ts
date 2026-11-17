@@ -7,9 +7,9 @@ export const getIntelArticle = createServerFn({ method: "GET" })
   .handler(async ({ data }) => {
     try {
       const { createClient } = await import("@supabase/supabase-js");
-      const url = process.env.SUPABASE_URL || import.meta.env.VITE_SUPABASE_URL;
-      const key = process.env.SUPABASE_PUBLISHABLE_KEY || import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
-      const sb = createClient(url, key, { auth: { persistSession: false } });
+      const url = process.env["SUPABASE_URL"] || import.meta.env["VITE_SUPABASE_URL"];
+      const key = process.env["SUPABASE_PUBLISHABLE_KEY"] || import.meta.env["VITE_SUPABASE_PUBLISHABLE_KEY"];
+      const sb = createClient(url as string, key as string, { auth: { persistSession: false } });
       const { data: row } = await sb.rpc("get_feed_article", { _url: data.url });
       const a = row as Record<string, unknown> | null;
       if (!a || typeof a["markdown"] !== "string") return null;
