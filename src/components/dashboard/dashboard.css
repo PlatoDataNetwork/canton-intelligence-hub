@@ -158,7 +158,7 @@ html[data-theme=light] .ci-dash{--bg:#f6f6f2;--panel:#fff;--panel2:#efefea;--lin
 .ci-main .pcard{position:relative;height:auto;perspective:1100px;cursor:pointer;outline:none;container-type:inline-size;animation:pcIn .45s both;animation-delay:calc(var(--i)*18ms)}
 .ci-main .pc-inner{position:relative;display:grid;height:100%;transition:transform .6s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d}
 .ci-main .pcard.flipped .pc-inner{transform:rotateY(180deg)}
-.ci-main .pc-face{position:relative;grid-area:1/1;min-height:256px;display:flex;flex-direction:column;gap:6px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:6px 16px 16px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;transition:border-color .25s,box-shadow .25s}
+.ci-main .pc-face{position:relative;grid-area:1/1;min-height:256px;display:flex;flex-direction:column;gap:6px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 16px 6px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;transition:border-color .25s,box-shadow .25s}
 .ci-main .pc-back{transform:rotateY(180deg);background:var(--panel2)}
 .ci-main .pcard:hover .pc-face,.ci-main .pcard:focus-visible .pc-face{border-color:color-mix(in oklab,var(--lime) 45%,var(--line));box-shadow:0 14px 34px -18px color-mix(in oklab,var(--lime) 40%,transparent)}
 /* Logo and name sit a little below the icon line. */
@@ -170,7 +170,7 @@ html[data-theme=light] .ci-dash{--bg:#f6f6f2;--panel:#fff;--panel2:#efefea;--lin
 /* Narrow cards (4 across): the name drops a size so long names still fit the row. */
 @container (max-width:255px){
   .ci-main .pc-id b{font-size:13.5px;max-height:3.6em}
-  .ci-main .pc-face{padding:5px 15px 15px;gap:5px}
+  .ci-main .pc-face{padding:15px 15px 5px;gap:5px}
 }
 .ci-main .pc-id span{font-size:12px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
 /* Utility line under the project name: same value as the "All utilities" filter, click to apply it. */
