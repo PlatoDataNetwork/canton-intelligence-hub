@@ -1,0 +1,3138 @@
+{
+"1a1z": {
+"blurb": "This group publishes reports on Bitcoin and payments technology infrastructure.",
+"tags": [
+"Market Research",
+"Digital Finance",
+"Node Software"
+]
+},
+"1kx": {
+"blurb": "This venture firm invests in blockchain infrastructure and protocol research.",
+"tags": [
+"Venture Capital",
+"Protocol Economics",
+"Middleware Development"
+]
+},
+"1pilot": {
+"blurb": "An AI assistant provides blockchain insights and secure task orchestration.",
+"tags": [
+"Artificial Intelligence",
+"Task Automation",
+"SaaS Monitoring"
+]
+},
+"21shares": {
+"blurb": "This issuer provides regulated crypto exchange-traded products for investors.",
+"tags": [
+"Investment Products",
+"Asset Management",
+"Exchange Traded"
+]
+},
+"4mgroup": {
+"blurb": "This firm offers specialized strategy and systems for complex network builds.",
+"tags": [
+"Business Strategy",
+"Systems Integration",
+"Enterprise Services"
+]
+},
+"5-north": {
+"blurb": "This firm builds foundational infrastructure, wallets, and node SDKs.",
+"tags": [
+"Network Infrastructure",
+"Developer Kits",
+"Node Services"
+]
+},
+"57blocks": {
+"blurb": "This engineering partner builds financial rails for stablecoins and private credit.",
+"tags": [
+"Software Engineering",
+"Payment Rails",
+"Financial Infrastructure"
+]
+},
+"5n-lighthouse": {
+"blurb": "A public network explorer allows users to look up parties, contracts, and rewards.",
+"tags": [
+"Network Explorer",
+"Data Retrieval",
+"Public API"
+]
+},
+"7ridge": {
+"blurb": "This growth equity firm invests in transformative financial technologies.",
+"tags": [
+"Private Markets",
+"Capital Markets",
+"Equity Growth"
+]
+},
+"7trust": {
+"blurb": "This service enables participants to link party identifiers to trusted legal sources.",
+"tags": [
+"Verified Credentials",
+"Entity Verification",
+"Identity Management"
+]
+},
+"abrdn": {
+"blurb": "This global group manages wealth and tokenizes funds for diverse portfolios.",
+"tags": [
+"Wealth Management",
+"Asset Administration",
+"Investment Platforms"
+]
+},
+"acme": {
+"blurb": "This platform enables overcollateralized lending and borrowing for digital assets.",
+"tags": [
+"Asset Lending",
+"Capital Markets",
+"Permissioned Systems"
+]
+},
+"agentic-ledger": {
+"blurb": "Builders use this platform to deploy AI agents with signed audit trails.",
+"tags": [
+"Agent Orchestration",
+"Audit Logs",
+"Tokenization Platforms"
+]
+},
+"agora-survey-vote": {
+"blurb": "This privacy app facilitates anonymous surveys using zero-knowledge proofs.",
+"tags": [
+"Governance Systems",
+"Privacy Architecture",
+"Secure Deliberation"
+]
+},
+"akascan": {
+"blurb": "This service offers vulnerability scanning to increase cyber resilience.",
+"tags": [
+"Cyber Security",
+"Penetration Testing",
+"Compliance Support"
+]
+},
+"akua-finance": {
+"blurb": "A mobile wallet provides financing and API marketplace services for DeFi.",
+"tags": [
+"Mobile Wallet",
+"Financial Access",
+"Realtime Trading"
+]
+},
+"alchemy": {
+"blurb": "This provider offers tools and APIs to scale blockchain applications easily.",
+"tags": [
+"Application Programming",
+"Node Hosting",
+"Rollup Services"
+]
+},
+"alpend": {
+"blurb": "This private credit market allows borrowing with selective user privacy.",
+"tags": [
+"Credit Markets",
+"Onchain Yield",
+"Private Settlement"
+]
+},
+"amber-group": {
+"blurb": "This firm provides liquidity, wealth management, and trading for clients.",
+"tags": [
+"Asset Liquidity",
+"Digital Trading",
+"Advisory Services"
+]
+},
+"amberdata": {
+"blurb": "This provider delivers institutional data for risk management and DeFi research.",
+"tags": [
+"Market Metrics",
+"Risk Assessment",
+"Blockchain Intelligence"
+]
+},
+"ambertrading": {
+"blurb": "This firm provides liquidity, asset management, and trading for institutions.",
+"tags": [
+"Market Maker",
+"Asset Management",
+"Financial Services"
+]
+},
+"anchain-ai": {
+"blurb": "Artificial intelligence secures the digital economy through fraud detection.",
+"tags": [
+"Cybersecurity",
+"Blockchain Analytics",
+"Fraud Prevention"
+]
+},
+"angelhack": {
+"blurb": "Programs and learning pathways are provided to educate Web3 developers.",
+"tags": [
+"Developer Relations",
+"Hackathon Organizer",
+"Technical Education"
+]
+},
+"appsfactory": {
+"blurb": "Custom digital products and software platforms are designed for organizations.",
+"tags": [
+"Software Engineering",
+"Product Design",
+"Digital Transformation"
+]
+},
+"arccade": {
+"blurb": "This on-chain gaming platform features atomic settlement and key self-custody.",
+"tags": [
+"Blockchain Gaming",
+"Atomic Settlement",
+"Non-Custodial Platform"
+]
+},
+"arccadeio": {
+"blurb": "A native wallet and trading terminal enables swaps and atomic settlement.",
+"tags": [
+"Digital Wallet",
+"Asset Exchange",
+"Trade Settlement"
+]
+},
+"archax": {
+"blurb": "Regulated services are offered for the trading and custody of digital assets.",
+"tags": [
+"Asset Brokerage",
+"Institutional Custody",
+"Digital Exchange"
+]
+},
+"arkena": {
+"blurb": "A native marketplace facilitates NFT launches, swaps, and reward programs.",
+"tags": [
+"NFT Marketplace",
+"Launchpad Platform",
+"Liquidity Pool"
+]
+},
+"arrington-capital": {
+"blurb": "Investments are made in early-stage Web3 infrastructure and capital markets.",
+"tags": [
+"Venture Capital",
+"Hedge Fund",
+"Network Infrastructure"
+]
+},
+"artichoke-capital": {
+"blurb": "This venture firm backs technology startups focused on frontier innovations.",
+"tags": [
+"Technology Investment",
+"Fintech Support",
+"Early-Stage Funding"
+]
+},
+"askardex": {
+"blurb": "A non-custodial decentralized exchange is built for the Indonesian market.",
+"tags": [
+"Decentralized Exchange",
+"Compliant Finance",
+"Non-Custodial Wallet"
+]
+},
+"aspens-market-stack": {
+"blurb": "Cross-chain orderbook infrastructure is provided for tokenized asset trading.",
+"tags": [
+"Trading Infrastructure",
+"Orderbook Engine",
+"Market Operations"
+]
+},
+"asterizm": {
+"blurb": "Interoperable infrastructure moves assets between public and private chains.",
+"tags": [
+"Interoperability Protocol",
+"Cross-Chain Messaging",
+"Asset Bridge"
+]
+},
+"auric-predict": {
+"blurb": "A privacy-first market allows users to trade event outcomes without exposure.",
+"tags": [
+"Prediction Market",
+"Privacy Technology",
+"Event Trading"
+]
+},
+"avicenne-studio": {
+"blurb": "This specialized studio builds institutional apps and tokenized asset rails.",
+"tags": [
+"Blockchain Engineering",
+"Smart Contracts",
+"Product Development"
+]
+},
+"axa-im": {
+"blurb": "This investor participated in the inaugural digitally native bond issuance.",
+"tags": [
+"Asset Investment",
+"Digital Bond",
+"Capital Markets"
+]
+},
+"b2c2": {
+"blurb": "Institutional crypto liquidity and OTC trading solutions are provided here.",
+"tags": [
+"Liquidity Provider",
+"OTC Desk",
+"Derivatives Market"
+]
+},
+"banco-santander": {
+"blurb": "Lead management was provided for the issuance of digitally native bonds.",
+"tags": [
+"Investment Banking",
+"Bond Management",
+"Capital Markets"
+]
+},
+"bank-of-america": {
+"blurb": "Collaboration drives on-chain treasury transactions for out-of-hours finance.",
+"tags": [
+"Investment Bank",
+"Treasury Management",
+"Financial Services"
+]
+},
+"bank-of-china": {
+"blurb": "Global coordination and custody were provided for tokenized green bonds.",
+"tags": [
+"Commercial Banking",
+"Asset Custody",
+"Green Finance"
+]
+},
+"bcw-group": {
+"blurb": "Building cloud, Web3, and AI infrastructure for the digital universe.",
+"tags": [
+"Cloud Infrastructure",
+"Digital Payments",
+"Node Service"
+]
+},
+"beyondcentral": {
+"blurb": "A developer of privacy-first decentralized application tools and security software.",
+"tags": [
+"Cybersecurity Software",
+"Cryptographic Authentication",
+"Privacy Tools"
+]
+},
+"bigoo": {
+"blurb": "Pioneering technology infrastructure for Bitcoin while holding BTC as a reserve.",
+"tags": [
+"Bitcoin Infrastructure",
+"Node Service",
+"Logistics Tech"
+]
+},
+"binance-us": {
+"blurb": "A regulated exchange providing trading and custody for US retail and institutions.",
+"tags": [
+"Digital Exchange",
+"Asset Custody",
+"Institutional Trading"
+]
+},
+"bitalpha-dba-bitwave": {
+"blurb": "Delivering enterprise crypto accounting and tax automation for the network.",
+"tags": [
+"Compliance Automation",
+"Crypto Accounting",
+"Financial Reporting"
+]
+},
+"bitcoin-suisse": {
+"blurb": "A Swiss crypto finance firm offering trading, staking, and institutional custody.",
+"tags": [
+"Crypto Brokerage",
+"Asset Staking",
+"Swiss Finance"
+]
+},
+"bitgo": {
+"blurb": "Providing custody, wallets, and settlement from regulated cold storage.",
+"tags": [
+"Institutional Custody",
+"Digital Wallets",
+"Settlement Services"
+]
+},
+"bitpanda": {
+"blurb": "A European investment platform for trading crypto and precious metals.",
+"tags": [
+"Investment Platform",
+"Asset Infrastructure",
+"Fiat Access"
+]
+},
+"bitsafe": {
+"blurb": "This firm builds infrastructure to turn Bitcoin into private digital collateral.",
+"tags": [
+"Bitcoin Infrastructure",
+"Decentralized Finance",
+"Asset Tokenization"
+]
+},
+"bitwave": {
+"blurb": "An enterprise finance platform for crypto accounting and stablecoin payments.",
+"tags": [
+"Finance Platform",
+"Payment Network",
+"Tax Compliance"
+]
+},
+"black-manta-capital-partners": {
+"blurb": "Offering solutions for structuring and distributing tokenized assets.",
+"tags": [
+"Investment Platform",
+"Tokenized Securities",
+"Compliance Framework"
+]
+},
+"blackrock": {
+"blurb": "A global provider of investment, advisory, and risk management solutions.",
+"tags": [
+"Asset Management",
+"Risk Advisory",
+"Treasury Solutions"
+]
+},
+"blockdaemon": {
+"blurb": "Providing institutional blockchain infrastructure for nodes and staking.",
+"tags": [
+"Node Service",
+"Web3 Gateway",
+"Institutional Infrastructure"
+]
+},
+"blueprint": {
+"blurb": "Full-stack infrastructure provider for validator, data, and payment rails.",
+"tags": [
+"Data Analytics",
+"Network Infrastructure",
+"Payment Rails"
+]
+},
+"bmcp-invest": {
+"blurb": "A regulated platform for issuing and investing in real-world asset securities.",
+"tags": [
+"Asset Management",
+"Regulated Tokenization",
+"Investment Banking"
+]
+},
+"bnp-paribas": {
+"blurb": "Operating an asset tokenization platform for retail and institutional services.",
+"tags": [
+"Asset Tokenization",
+"Banking Services",
+"Institutional Finance"
+]
+},
+"bny": {
+"blurb": "Participating as a custodian for network issuances and liability projects.",
+"tags": [
+"Asset Custody",
+"Financial Issuance",
+"Liability Management"
+]
+},
+"bp": {
+"blurb": "Pairing natural gas trades using distributed ledger and smart contracts.",
+"tags": [
+"Energy Trading",
+"Smart Contracts",
+"Commodity Exchange"
+]
+},
+"brale": {
+"blurb": "This platform helps launch stablecoins for secure network on- and off-ramps.",
+"tags": [
+"Stablecoin Issuance",
+"Fiat Infrastructure",
+"Money Movement"
+]
+},
+"bridgeport": {
+"blurb": "Middleware for institutional crypto off-exchange settlement and coordination.",
+"tags": [
+"Settlement Middleware",
+"Asset Pledging",
+"Institutional Trading"
+]
+},
+"brikly": {
+"blurb": "Users rent, buy, and sell tokenized real estate via this global platform.",
+"tags": [
+"Property Ownership",
+"Income Utility",
+"Seamless Web3"
+]
+},
+"broadridge": {
+"blurb": "Critical infrastructure supports investing and corporate governance workflows.",
+"tags": [
+"Financial Infrastructure",
+"Asset Issuance",
+"Communications Support"
+]
+},
+"broadridge-dlr": {
+"blurb": "This institutional platform settles trillions in monthly repo transactions.",
+"tags": [
+"Distributed Ledger",
+"Repo Settlement",
+"Intraday Liquidity"
+]
+},
+"bron": {
+"blurb": "Digital assets are managed through a non-custodial wallet using MPC security.",
+"tags": [
+"Secure Storage",
+"DeFi Interaction",
+"Seedless Recovery"
+]
+},
+"bron-wallet": {
+"blurb": "Native assets and coins are supported in this programmable self-custody tool.",
+"tags": [
+"Institutional Grade",
+"Privacy Features",
+"Cross-chain Swaps"
+]
+},
+"bsos": {
+"blurb": "This trusted infrastructure connects finance with blockchain-based rails now.",
+"tags": [
+"Stablecoin Rails",
+"Enterprise Compliance",
+"Value Movement"
+]
+},
+"bybit": {
+"blurb": "A centralized exchange offers trading pairs and services for Canton Coin.",
+"tags": [
+"Spot Trading",
+"Derivatives Market",
+"Digital Liquidity"
+]
+},
+"c7": {
+"blurb": "Validator identities are verified against trusted legal and business sources.",
+"tags": [
+"Identity Verification",
+"Infrastructure Tooling",
+"Credential Services"
+]
+},
+"c8-wallet": {
+"blurb": "Securely manage network assets with this free, privacy-first mobile gateway.",
+"tags": [
+"Private Keys",
+"Multi-account Support",
+"Native Access"
+]
+},
+"calastone": {
+"blurb": "Leading financial organizations connect to automate fund trading and servicing.",
+"tags": [
+"Global Funds",
+"Distribution Automation",
+"Settlement Network"
+]
+},
+"can-watch": {
+"blurb": "Operational visibility and monitoring are provided for network validators.",
+"tags": [
+"Validator Monitoring",
+"Node Operations",
+"Operational Visibility"
+]
+},
+"cancore": {
+"blurb": "Atomic settlement connects institutional capital to public blockchain liquidity.",
+"tags": [
+"Settlement Layer",
+"Cross-chain Connectivity",
+"Trust-minimized Solution"
+]
+},
+"cantara": {
+"blurb": "Peer-to-peer billing enables subscriptions without payment backends.",
+"tags": [
+"Subscription Billing",
+"Streaming Remittance",
+"Platform Licensing"
+]
+},
+"cantex": {
+"blurb": "Institutional traders access high-speed swaps with private atomic settlement.",
+"tags": [
+"Native Exchange",
+"Self-custodial Trading",
+"Market Maker"
+]
+},
+"canton-nodes-api": {
+"blurb": "Managed API services provide network data without requiring a private node.",
+"tags": [
+"Endpoint Access",
+"Infrastructure Proxy",
+"Data Retrieval"
+]
+},
+"canton-strategic-holdings": {
+"blurb": "A publicly traded company supports market digitization and network security.",
+"tags": [
+"Super Validator",
+"Institutional Adoption",
+"Market Digitization"
+]
+},
+"cantonscan": {
+"blurb": "Public transactions and governance actions are tracked on this block explorer.",
+"tags": [
+"Network Explorer",
+"Governance Tracking",
+"Transfer Visibility"
+]
+},
+"castle-island": {
+"blurb": "Founders building public blockchain applications receive venture backing.",
+"tags": [
+"Venture Capital",
+"Asset Backing",
+"Application Development"
+]
+},
+"castle-island-ventures": {
+"blurb": "Early-stage infrastructure projects receive support from this research firm.",
+"tags": [
+"Strategic Investment",
+"Sector Research",
+"Ecosystem Growth"
+]
+},
+"castleton-commodities-international": {
+"blurb": "Natural gas trades are paired using smart contracts on distributed ledgers.",
+"tags": [
+"Energy Merchant",
+"Commodity Trading",
+"Physical Markets"
+]
+},
+"catalyx-by-intellecteu": {
+"blurb": "The firm offers validator hosting and custody connectivity for institutions.",
+"tags": [
+"Node Management",
+"Software Engineering",
+"Financial Technology"
+]
+},
+"cauri": {
+"blurb": "A non-custodial wallet for CIP-56 assets using passkeys and modern dApps.",
+"tags": [
+"Digital Wallet",
+"Asset Management",
+"Private Security"
+]
+},
+"cbtc": {
+"blurb": "Provides Bitcoin wrapped 1:1 on the network by independent parties.",
+"tags": [
+"Wrapped Bitcoin",
+"DeFi Protocol",
+"Institutional Collateral"
+]
+},
+"cc-bot": {
+"blurb": "A Telegram self-custody wallet using passkeys and secret sharing.",
+"tags": [
+"Social Wallet",
+"Access Control",
+"Asset Transfer"
+]
+},
+"cc-explorer": {
+"blurb": "Monitors real-time transactions, validator activity, and network governance data.",
+"tags": [
+"Network Monitoring",
+"Data API",
+"Public Ledger"
+]
+},
+"cc-view": {
+"blurb": "Provides structured analytics, validator P&L tracking, and transaction webhooks.",
+"tags": [
+"Blockchain Indexing",
+"Data Visualisation",
+"Operational Insights"
+]
+},
+"cctools": {
+"blurb": "An independent platform for ecosystem discovery and portfolio data.",
+"tags": [
+"Community Dashboard",
+"Portfolio Tracking",
+"Market Analysis"
+]
+},
+"ceth-by-onrails": {
+"blurb": "Enables 1:1 wrapped ETH on the network following the CIP-56 standard for privacy.",
+"tags": [
+"Ethereum Interoperability",
+"Digital Currency",
+"Private Settlement"
+]
+},
+"chain-experts": {
+"blurb": "Delivers blockchain infrastructure and smart contract development.",
+"tags": [
+"Distributed Ledger",
+"Technical Consulting",
+"Smart Contracts"
+]
+},
+"chainbridge-tax-planner": {
+"blurb": "Helps validators estimate tax liability and optimize strategy using on-chain data.",
+"tags": [
+"Tax Accounting",
+"Financial Planning",
+"Compliance Tools"
+]
+},
+"chainlink": {
+"blurb": "Supplies decentralized data feeds and messaging for on-chain apps.",
+"tags": [
+"Oracle Services",
+"Interoperability Layer",
+"External Data"
+]
+},
+"chainsafe": {
+"blurb": "This team develops open-source protocol clients and tools for web3 builders.",
+"tags": [
+"Software Development",
+"Open Source",
+"Protocol Research"
+]
+},
+"chata": {
+"blurb": "The firm integrates conversational AI to help users analyze complex networks.",
+"tags": [
+"Conversational AI",
+"Business Intelligence",
+"Data Querying"
+]
+},
+"checker-finance": {
+"blurb": "Specializes in global liquidity and payments for stablecoin assets.",
+"tags": [
+"Liquidity Provision",
+"Payment Rails",
+"Fiat Integration"
+]
+},
+"circle": {
+"blurb": "The team issues regulated stablecoins to unlock financial utility and ease.",
+"tags": [
+"Stablecoin Issuance",
+"Digital Dollar",
+"Financial Services"
+]
+},
+"circle-usdc": {
+"blurb": "This is a regulated dollar stablecoin supporting cross-chain transactions.",
+"tags": [
+"Payment Settlement",
+"Cash Equivalence",
+"Liquid Reserves"
+]
+},
+"citi": {
+"blurb": "Global bank participating in market infrastructure and settlements.",
+"tags": [
+"Global Banking",
+"Capital Markets",
+"Securities Services"
+]
+},
+"clearportx": {
+"blurb": "A native automated market maker designed for private institutional trading.",
+"tags": [
+"Institutional Exchange",
+"Atomic Settlement",
+"Market Making"
+]
+},
+"clifford-chance": {
+"blurb": "Advises on legal and regulatory matters for digital asset transfers and initiatives.",
+"tags": [
+"Legal Counsel",
+"Regulatory Affairs",
+"Cross-border Finance"
+]
+},
+"coin-metrics": {
+"blurb": "Provides financial-grade intelligence and market data for digital asset workflows.",
+"tags": [
+"Financial Intelligence",
+"Market Data",
+"Network Metrics"
+]
+},
+"coin-metrics-canton-data-app": {
+"blurb": "Transforms raw onchain activity into records for financial analysis.",
+"tags": [
+"Data Structure",
+"Onchain Transparency",
+"Financial Reporting"
+]
+},
+"coinshares": {
+"blurb": "A leading European investment company specialising in digital assets.",
+"tags": [
+"Digital Assets",
+"Managed Strategies",
+"Market Infrastructure"
+]
+},
+"cointelegraph-decentralization-guardians": {
+"blurb": "Supports decentralization by running nodes and network governance.",
+"tags": [
+"Network Governance",
+"Validator Operations",
+"Ecosystem Support"
+]
+},
+"commerzbank-ag": {
+"blurb": "A German bank connected to Broadridge's Distributed Ledger Repo.",
+"tags": [
+"Corporate Finance",
+"Trade Services",
+"Digital Infrastructure"
+]
+},
+"console-wallet": {
+"blurb": "This is a DeFi wallet for Canton with clear signing and built-in risk checks.",
+"tags": [
+"Self Custody",
+"Transaction Security",
+"Asset Management"
+]
+},
+"copper": {
+"blurb": "Institutional crypto custody, prime and collateral provider for Canton access.",
+"tags": [
+"Prime Services",
+"Collateral Management",
+"Institutional Infrastructure"
+]
+},
+"credit-agricole": {
+"blurb": "Bank for the Hong Kong SAR Government tokenized green bond project.",
+"tags": [
+"Asset Management",
+"Capital Markets",
+"Retail Banking"
+]
+},
+"credshields": {
+"blurb": "The firm provides cybersecurity through human and AI-led testing services.",
+"tags": [
+"Smart Audit",
+"Pentesting Platform",
+"Threat Monitoring"
+]
+},
+"cryptio": {
+"blurb": "Back office data infrastructure for accounting and reconciliation.",
+"tags": [
+"Back Office",
+"Data Reconciliation",
+"Institutional Accounting"
+]
+},
+"crypto-com": {
+"blurb": "A cryptocurrency exchange in Singapore providing regulated services.",
+"tags": [
+"Global Platform",
+"Consumer Finance",
+"Onchain Products"
+]
+},
+"crypto-finance-ag": {
+"blurb": "A regulated Swiss company providing institutional trading and tech.",
+"tags": [
+"Regulated Trading",
+"Wallet Services",
+"Asset Intermediation"
+]
+},
+"crypto-treasury-connector": {
+"blurb": "Connects Canton data to Slack for automated balance and cash monitoring.",
+"tags": [
+"Treasury Automation",
+"Balance Monitoring",
+"Payment Alerts"
+]
+},
+"ctrl-alt": {
+"blurb": "A leading provider of tokenization infrastructure in digital markets.",
+"tags": [
+"Alternative Assets",
+"Digital Issuance",
+"Compliance Framework"
+]
+},
+"cumberland-sv": {
+"blurb": "Cumberland SV is a leading digital asset trading firm active on Canton.",
+"tags": [
+"Spot Liquidity",
+"Derivatives Execution",
+"Institutional Trading"
+]
+},
+"cypherock": {
+"blurb": "Enables secure self-custody on Canton through specialized hardware wallets.",
+"tags": [
+"Hardware Security",
+"Private Keys",
+"Inheritance Planning"
+]
+},
+"d2x": {
+"blurb": "A crypto futures and options exchange supervised by the AFM and DNB.",
+"tags": [
+"Derivatives Exchange",
+"Institutional Access",
+"Regulated Markets"
+]
+},
+"da-registry-app": {
+"blurb": "Native building blocks for tokenization, trading, and asset management.",
+"tags": [
+"Modular Contracts",
+"Asset Registry",
+"Credential Validation"
+]
+},
+"dedge-security": {
+"blurb": "AI-powered security posture management solution for digital assets.",
+"tags": [
+"Posture Management",
+"Developer Tools",
+"Code Security"
+]
+},
+"deloitte": {
+"blurb": "Supporting various Canton projects with deep industry and Daml expertise.",
+"tags": [
+"Strategy Advisory",
+"Regulatory Transformation",
+"Application Building"
+]
+},
+"denex-gas-station": {
+"blurb": "Creates utility applications for bandwidth management and data solutions.",
+"tags": [
+"Bandwidth Management",
+"Network Utility",
+"Service Availability"
+]
+},
+"depinx": {
+"blurb": "This DePIN and AI operator manages a mining fund and over $100M in GPUs.",
+"tags": [
+"Infrastructure",
+"Artificial Intelligence",
+"Node Services"
+]
+},
+"derivnex": {
+"blurb": "A post-trade engine for OTC derivatives for affirmation and cashflows.",
+"tags": [
+"Post-Trade",
+"Financial Derivatives",
+"Settlement Systems"
+]
+},
+"desyn": {
+"blurb": "A platform providing unified liquidity for market makers and for DAOs.",
+"tags": [
+"Liquidity Management",
+"Asset Management",
+"DeFi Protocols"
+]
+},
+"dfns": {
+"blurb": "An API-first wallet infrastructure for securing institutional assets.",
+"tags": [
+"Digital Custody",
+"Wallet Infrastructure",
+"Security APIs"
+]
+},
+"digital-asset": {
+"blurb": "Enterprise software and infrastructure are provided to build regulated applications.",
+"tags": [
+"Blockchain Technology",
+"Enterprise Software",
+"Tokenization Platforms"
+]
+},
+"drw": {
+"blurb": "A principal trading firm using technology across various global markets.",
+"tags": [
+"Proprietary Trading",
+"Market Making",
+"Quantitative Research"
+]
+},
+"dsrv": {
+"blurb": "This firm provides node operations and staking services for enterprises.",
+"tags": [
+"Validator Operations",
+"Infrastructure Services",
+"Staking Solutions"
+]
+},
+"dstash": {
+"blurb": "A native protocol to request storage and verify data availability on-chain.",
+"tags": [
+"Data Storage",
+"Proof Protocols",
+"Information Auditing"
+]
+},
+"dtcc": {
+"blurb": "A market utility for clearing, settlement, and reporting for institutions.",
+"tags": [
+"Financial Utility",
+"Asset Servicing",
+"Trade Reporting"
+]
+},
+"dteam": {
+"blurb": "This provider offers reliable infrastructure and tools for global communities.",
+"tags": [
+"Network Validation",
+"Developer Tools",
+"Community Infrastructure"
+]
+},
+"dv-chain": {
+"blurb": "Institutional liquidity and OTC execution are provided for digital asset trading.",
+"tags": [
+"Liquidity Provision",
+"Institutional Trading",
+"Market Access"
+]
+},
+"ea-finance": {
+"blurb": "A credit layer for compliant, institutional yield on the Canton Network.",
+"tags": [
+"Credit Markets",
+"Institutional Yield",
+"Asset Interoperability"
+]
+},
+"edel": {
+"blurb": "DeFi infrastructure for tokenized equities supports lending, collateral, and trading.",
+"tags": [
+"Equity Lending",
+"Collateral Markets",
+"Tokenized Securities"
+]
+},
+"edgevana": {
+"blurb": "A validator platform for edge computing and optimizing node performance.",
+"tags": [
+"Edge Computing",
+"Network Performance",
+"Staking Optimization"
+]
+},
+"efficient-frontier": {
+"blurb": "Algorithmic trading and market-making built for digital asset markets.",
+"tags": [
+"Algorithmic Trading",
+"Market Making",
+"Financial Services"
+]
+},
+"eib": {
+"blurb": "The EU lending arm issues digitally native bonds to advance policy goals globally.",
+"tags": [
+"Native Bonds",
+"Project Finance",
+"Institutional Banking"
+]
+},
+"ekiden": {
+"blurb": "A derivatives exchange facilitates trading perpetual futures on tokenized assets.",
+"tags": [
+"Derivatives Exchange",
+"Futures Trading",
+"Secure Settlement"
+]
+},
+"eleox": {
+"blurb": "A software platform digitizing workflows for physical natural gas trades.",
+"tags": [
+"Energy Markets",
+"Trade Digitization",
+"Workflow Automation"
+]
+},
+"elk-capital-markets": {
+"blurb": "A firm developing technology to trade electronic markets at a global scale.",
+"tags": [
+"High-Frequency Trading",
+"Scalable Systems",
+"Electronic Markets"
+]
+},
+"elliptic": {
+"blurb": "Real-time monitoring helps prevent financial crime on the blockchain.",
+"tags": [
+"Blockchain Analytics",
+"Financial Compliance",
+"Risk Intelligence"
+]
+},
+"elwood-technologies": {
+"blurb": "This fintech builds institutional execution and risk management infrastructure.",
+"tags": [
+"Digital Assets",
+"Infrastructure",
+"Risk Management"
+]
+},
+"enflux": {
+"blurb": "This infrastructure provider delivers deep liquidity for assets on the network.",
+"tags": [
+"Market Making",
+"Liquidity",
+"Quantitative Trading"
+]
+},
+"equilend": {
+"blurb": "A distributed ledger service for synchronizing securities finance data.",
+"tags": [
+"Securities Finance",
+"Distributed Ledger",
+"Post Trade"
+]
+},
+"equitize": {
+"blurb": "A liquidity layer for tokenized securities across public and private blockchains.",
+"tags": [
+"Tokenized Securities",
+"Liquidity",
+"Cross Chain"
+]
+},
+"euroclear": {
+"blurb": "A financial market infrastructure firm that tokenizes gold and bonds for collateral.",
+"tags": [
+"Market Infrastructure",
+"Settlement",
+"Asset Servicing"
+]
+},
+"euronext": {
+"blurb": "A pan-European exchange operator facilitating digital asset financing.",
+"tags": [
+"Exchange Operator",
+"Capital Markets",
+"Post Trade"
+]
+},
+"everstake": {
+"blurb": "A non-custodial provider running validator nodes for staking clients.",
+"tags": [
+"Staking",
+"Validator Nodes",
+"Infrastructure"
+]
+},
+"ey": {
+"blurb": "A global firm providing professional consulting and advisory solutions.",
+"tags": [
+"Professional Services",
+"Consulting",
+"Advisory"
+]
+},
+"f-utur": {
+"blurb": "Creates a digital trust network to support the global energy transition economy.",
+"tags": [
+"Green Energy",
+"Sustainability Data",
+"Trust Infrastructure"
+]
+},
+"fairmint": {
+"blurb": "This platform tokenizes private equity to bridge traditional and digital finance.",
+"tags": [
+"Equity Tokenization",
+"Onchain Finance",
+"Capital Raising"
+]
+},
+"falconx": {
+"blurb": "A market maker designing automated margining for on-chain collateral.",
+"tags": [
+"Market Making",
+"Collateral Management",
+"Derivatives"
+]
+},
+"fasanara": {
+"blurb": "An asset manager that specializes in alternative credit and digital asset fintech.",
+"tags": [
+"Asset Management",
+"Alternative Credit",
+"Fintech"
+]
+},
+"fcx": {
+"blurb": "A regulated platform for tokenization and trades within private markets now.",
+"tags": [
+"Private Markets",
+"Tokenization",
+"Secondary Trading"
+]
+},
+"fidelity": {
+"blurb": "This firm joined the first tokenized green bond offering in Hong Kong.",
+"tags": [
+"Investment Management",
+"Green Bonds",
+"Tokenization"
+]
+},
+"figment": {
+"blurb": "The firm provides non-custodial staking infrastructure for institutional clients.",
+"tags": [
+"Staking",
+"Blockchain Infrastructure",
+"Institutional Services"
+]
+},
+"finoa-consensus-services": {
+"blurb": "A European staking provider delivering institutional blockchain infrastructure.",
+"tags": [
+"Staking",
+"Infrastructure",
+"Node Services"
+]
+},
+"fireblocks": {
+"blurb": "This platform offers secure custody and tokenization for native assets.",
+"tags": [
+"Digital Custody",
+"Asset Issuance",
+"Infrastructure"
+]
+},
+"five-north": {
+"blurb": "A provider of real-time asset infrastructure and blockchain data tools.",
+"tags": [
+"Infrastructure",
+"Digital Wallets",
+"Data Analytics"
+]
+},
+"flipside-crypto": {
+"blurb": "This company uses AI analysis to transform raw blockchain activity.",
+"tags": [
+"Data Intelligence",
+"Blockchain Analytics",
+"Artificial Intelligence"
+]
+},
+"flow-desk": {
+"blurb": "A trading infrastructure provider bringing institutional liquidity to the network.",
+"tags": [
+"Market Making",
+"Liquidity",
+"Trading Services"
+]
+},
+"flowryd-os": {
+"blurb": "An accelerator for institutional multi-party transaction flows and deal management.",
+"tags": [
+"Transaction Automation",
+"Deal Management",
+"Interoperability"
+]
+},
+"flowtraders": {
+"blurb": "A proprietary firm bringing institutional liquidity to the global network.",
+"tags": [
+"Market Making",
+"Asset Flow",
+"Capital Provision"
+]
+},
+"founders-fund": {
+"blurb": "Invests in firms building revolutionary tech from a San Francisco base.",
+"tags": [
+"Venture Capital",
+"Early Stage",
+"Tech Growth"
+]
+},
+"foundinals": {
+"blurb": "Onboards real-world asset projects within Chinese blockchain groups.",
+"tags": [
+"Asset Onboarding",
+"Market Entry",
+"Strategic Growth"
+]
+},
+"fractit": {
+"blurb": "Democratizes property investment through fractionalized asset tokens.",
+"tags": [
+"Property Rights",
+"Fractional Ownership",
+"Asset Digitization"
+]
+},
+"franklin-templeton": {
+"blurb": "Serves as a global asset manager and the primary issuer of the Benji digital token.",
+"tags": [
+"Asset Management",
+"Wealth Solutions",
+"Fund Issuance"
+]
+},
+"frax": {
+"blurb": "Delivers stablecoin infrastructure backed by tokenized U.S. Treasuries.",
+"tags": [
+"Digital Dollar",
+"Treasury Collateral",
+"DeFi Infrastructure"
+]
+},
+"ftp-tech": {
+"blurb": "Builds developer tools and ships products to grow infrastructure and communities.",
+"tags": [
+"Network Nodes",
+"Developer Experience",
+"Chain Maintenance"
+]
+},
+"g-20-group": {
+"blurb": "Provides market making and treasury services to early-stage builders.",
+"tags": [
+"Institutional Liquidity",
+"Treasury Management",
+"Startup Support"
+]
+},
+"galaxy": {
+"blurb": "Offers a suite of financial services for digital assets and data hubs.",
+"tags": [
+"Financial Services",
+"Capital Markets",
+"Tech Infrastructure"
+]
+},
+"gambyl": {
+"blurb": "This team scales the sports industry with a peer-to-peer blockchain exchange.",
+"tags": [
+"Peer Betting",
+"Sports Exchange",
+"Smart Contracts"
+]
+},
+"gate": {
+"blurb": "Operates as a centralized exchange providing pairs for the network.",
+"tags": [
+"Digital Marketplace",
+"Asset Listing",
+"Spot Pairs"
+]
+},
+"gatewayfm": {
+"blurb": "Powers scalable RPCs and validator services across various networks.",
+"tags": [
+"Node Operations",
+"Web3 Infrastructure",
+"Staking Services"
+]
+},
+"gbtc-finance": {
+"blurb": "Combines digital trading with physical retail stores for fiat to crypto transitions.",
+"tags": [
+"Hybrid Platform",
+"Retail Services",
+"Fiat Gateway"
+]
+},
+"gemini": {
+"blurb": "Provides a regulated crypto exchange and custodian for the network.",
+"tags": [
+"Regulated Marketplace",
+"Safe Custody",
+"Institutional Access"
+]
+},
+"gk8-galaxy": {
+"blurb": "This group develops self-custody tech for managing and issuing digital assets.",
+"tags": [
+"Secure Custody",
+"Asset Issuance",
+"Vault Management"
+]
+},
+"global-blockchain-business-council": {
+"blurb": "The largest industry association for the blockchain and digital space.",
+"tags": [
+"Industry Advocacy",
+"Standard Setting",
+"Global Networking"
+]
+},
+"global-synchronizer": {
+"blurb": "Unifies infrastructure to connect and drive liquidity for the network.",
+"tags": [
+"Cross-Chain Connectivity",
+"Network Sync",
+"Liquidity Access"
+]
+},
+"global-synchronizer-foundation": {
+"blurb": "Stewards the governance and onboarding of network-wide validators.",
+"tags": [
+"Network Governance",
+"Policy Coordination",
+"Ecosystem Stewardship"
+]
+},
+"globalstake": {
+"blurb": "Delivers advanced security and validator services for institutional asset holders.",
+"tags": [
+"Secure Staking",
+"Institutional Validation",
+"Asset Protection"
+]
+},
+"gmex-group": {
+"blurb": "Software and market infrastructure for running regulated exchanges.",
+"tags": [
+"Market Infrastructure",
+"Trading",
+"Post-Trade"
+]
+},
+"goat-network": {
+"blurb": "Bitcoin secured infrastructure for decentralized network sequencing.",
+"tags": [
+"Bitcoin Layer-2",
+"Zero-Knowledge",
+"Smart Contracts"
+]
+},
+"goldman-sachs": {
+"blurb": "A global investment bank that provides the GS DAP on the network today.",
+"tags": [
+"Investment Banking",
+"Institutional Finance",
+"Digital Assets"
+]
+},
+"gravity-team": {
+"blurb": "Algorithmic market maker providing liquidity across the crypto ecosystem.",
+"tags": [
+"Market Making",
+"Algorithmic Trading",
+"Asset Management"
+]
+},
+"grofty-labs": {
+"blurb": "Secure non-custodial browser wallet designed for seamless user workflows.",
+"tags": [
+"Web3 Wallet",
+"Asset Management",
+"Digital Identity"
+]
+},
+"gs-dap": {
+"blurb": "Institutional platform for issuing and managing tokenized finance assets.",
+"tags": [
+"Asset Issuance",
+"Capital Markets",
+"Lifecycle Management"
+]
+},
+"gsr": {
+"blurb": "Top crypto liquidity provider using institutional-grade collateral tech.",
+"tags": [
+"Market Making",
+"Private Wealth",
+"Financial Services"
+]
+},
+"hacken": {
+"blurb": "Security partner providing DLT certifications and offensive compliance.",
+"tags": [
+"Cyber Security",
+"Audit Services",
+"Crypto Compliance"
+]
+},
+"hackenproof": {
+"blurb": "Expert bug bounty and crowdsourced audit platform for the Canton network.",
+"tags": [
+"Bug Bounty",
+"Vulnerability Management",
+"Smart Contract"
+]
+},
+"handlpay": {
+"blurb": "Social payment layer resolving funds to names, phones, and email addresses.",
+"tags": [
+"Peer-To-Peer",
+"Stablecoin Settlement",
+"User Experience"
+]
+},
+"hashkeycloud": {
+"blurb": "Enterprise staking services supporting over eighty distinct public chains.",
+"tags": [
+"Node Infrastructure",
+"Validation Services",
+"Asset Staking"
+]
+},
+"hashnote-now-circle": {
+"blurb": "Yield-bearing digital assets and secure on-chain investment management.",
+"tags": [
+"Asset Management",
+"Digital Yield",
+"On-Chain Finance"
+]
+},
+"hashnote-usyc": {
+"blurb": "Yield fund token giving exposure to short-duration Treasury and repos.",
+"tags": [
+"Money Market",
+"Treasury Yield",
+"Institutional Fund"
+]
+},
+"hashrupt": {
+"blurb": "Privacy-first on-chain finance for institutional lending and treasury.",
+"tags": [
+"Private Lending",
+"Collateral Management",
+"Treasury Ops"
+]
+},
+"haven-digital-partners": {
+"blurb": "Regulated P2P platform for institutional lending and borrowing with private terms.",
+"tags": [
+"Peer-To-Peer",
+"Institutional Lending",
+"Credit Markets"
+]
+},
+"hecto": {
+"blurb": "Tokenized pre-IPO index platform and allocation game for private firms.",
+"tags": [
+"Pre-IPO Access",
+"Equity Index",
+"Private Markets"
+]
+},
+"helios-finance": {
+"blurb": "Canton neobank offering asset loans and curated yield-earning vaults.",
+"tags": [
+"DeFi Banking",
+"Credit Card",
+"Lending Protocol"
+]
+},
+"helvet-swap": {
+"blurb": "Institutional AMM exchange for private and atomic asset settlements.",
+"tags": [
+"Decentralized Liquidity",
+"Privacy Protocol",
+"Atomic Swap"
+]
+},
+"hestiax": {
+"blurb": "Agentic infrastructure and observability tools for the green energy transition.",
+"tags": [
+"AI Agents",
+"Sustainability Tech",
+"Data Observability"
+]
+},
+"hex-trust": {
+"blurb": "A regulated custodian offering institutional-grade custody and staking.",
+"tags": [
+"Digital Custody",
+"Institutional Staking",
+"Regulated Finance"
+]
+},
+"hifi": {
+"blurb": "Fiat-to-stablecoin layer bridging banks and tokenized U.S. Treasuries.",
+"tags": [
+"Fiat Liquidity",
+"Treasury Settlement",
+"Banking Rails"
+]
+},
+"hkex": {
+"blurb": "Settlement platform streamlining post-trade workflows using DLT systems.",
+"tags": [
+"Market Infrastructure",
+"Post-Trade Efficiency",
+"Clearing Services"
+]
+},
+"hkma": {
+"blurb": "Utilizes tokenization and digital bond tools in global asset networks.",
+"tags": [
+"Central Banking",
+"Digital Bonds",
+"Government Finance"
+]
+},
+"hoodrun": {
+"blurb": "The group operates validators, full nodes, and RPC services for many chains.",
+"tags": [
+"Node Operations",
+"Web3 Infrastructure",
+"Network Analytics"
+]
+},
+"houdini-swap": {
+"blurb": "Non-custodial solution for private and compliant cross-chain transfers.",
+"tags": [
+"Privacy Protocol",
+"Asset Swapping",
+"Regulatory Compliance"
+]
+},
+"hsbc": {
+"blurb": "The firm offers the Orion tokenization platform for digital asset pilots.",
+"tags": [
+"Global Banking",
+"Institutional Finance",
+"Capital Markets"
+]
+},
+"hydra-x": {
+"blurb": "The firm provides regulated infrastructure for tokenization and asset custody.",
+"tags": [
+"Licensed Custodian",
+"Fintech Infrastructure",
+"Capital Markets"
+]
+},
+"hypernative": {
+"blurb": "Real-time risk monitoring and automated threat response for blockchains.",
+"tags": [
+"Security Monitoring",
+"Threat Detection",
+"Risk Management"
+]
+},
+"ibenji": {
+"blurb": "Hosts an onchain money market fund to provide institutional liquidity.",
+"tags": [
+"Money Markets",
+"Investment Products",
+"Institutional Liquidity"
+]
+},
+"icanmonitor": {
+"blurb": "Real-time validator uptime tracking with automated alerts and metrics.",
+"tags": [
+"Node Monitoring",
+"Network Health",
+"Uptime Alerts"
+]
+},
+"icapital": {
+"blurb": "Standardizes alternative investment fund workflows through a distributed ledger.",
+"tags": [
+"Private Markets",
+"Fund Management",
+"Workflow Automation"
+]
+},
+"innowise": {
+"blurb": "Delivers systems integration for enterprise Daml and RWA solutions.",
+"tags": [
+"Software Engineering",
+"System Integration",
+"Smart Contracts"
+]
+},
+"interstice-digital": {
+"blurb": "Enables compliant cross-chain swaps between Canton and EVM networks.",
+"tags": [
+"Liquidity Connectivity",
+"Compliance Gating",
+"Asset Transfers"
+]
+},
+"interstice-digital-cross-chain-swap-engine": {
+"blurb": "Runs a non-custodial service for atomic swaps involving Canton Coin.",
+"tags": [
+"Atomic Settlement",
+"Cross-Chain Protocol",
+"Screened Counterparties"
+]
+},
+"ipblock-llc": {
+"blurb": "Transforms intellectual property into digital financial assets for better liquidity.",
+"tags": [
+"Intellectual Property",
+"Asset Collateralization",
+"Digital Rights"
+]
+},
+"j-p-morgan": {
+"blurb": "Integrates JPM Coin with apps to enhance institutional payments.",
+"tags": [
+"Commercial Banking",
+"Digital Currency",
+"Financial Services"
+]
+},
+"k2f-labs": {
+"blurb": "Develops secure infrastructure for emerging financial networks.",
+"tags": [
+"High-Performance Computing",
+"Research Engineering",
+"Network Infrastructure"
+]
+},
+"kaiko": {
+"blurb": "Supplies institutional-grade market data, analytics, and indices for finance firms.",
+"tags": [
+"Market Data",
+"Financial Indices",
+"Institutional Analytics"
+]
+},
+"kaiko-data-services": {
+"blurb": "Facilitates data feeds for regulatory use cases through specialized infrastructure.",
+"tags": [
+"Data Oracle",
+"Regulatory Feeds",
+"Lifecycle Management"
+]
+},
+"kairo": {
+"blurb": "This group facilitates secure atomic trading of tokens with time properties.",
+"tags": [
+"Decentralized Trading",
+"Atomic Swaps",
+"Unified Liquidity"
+]
+},
+"kaleido": {
+"blurb": "The premier enterprise platform for institutions to scale digital assets.",
+"tags": [
+"Node Services",
+"Asset Management",
+"App Development"
+]
+},
+"keyrock": {
+"blurb": "Digital assets receive liquidity through the services of this leading market maker.",
+"tags": [
+"Market Making",
+"Asset Liquidity",
+"Trade Execution"
+]
+},
+"kiln": {
+"blurb": "Institutions use this technology to manage yield and validator operations.",
+"tags": [
+"Yield Management",
+"Node Infrastructure",
+"Staking Rewards"
+]
+},
+"kintsu": {
+"blurb": "Infrastructure provides interest markets and staking for diverse assets.",
+"tags": [
+"Interest Markets",
+"Collateralized Lending",
+"Managed Vaults"
+]
+},
+"klarsign": {
+"blurb": "Documents are signed and verified using specialized tamper-evident records.",
+"tags": [
+"Document Verification",
+"Digital Signatures",
+"Privacy Tools"
+]
+},
+"knova": {
+"blurb": "A modular layer connects tokenized and traditional assets at global venues.",
+"tags": [
+"Venue Standardization",
+"System Integration",
+"Asset Operations"
+]
+},
+"koch-energy-services": {
+"blurb": "Natural gas trades are paired using smart contracts and distributed ledger systems.",
+"tags": [
+"Energy Markets",
+"Commodity Trading",
+"Smart Contracts"
+]
+},
+"komonode": {
+"blurb": "Secure node validation and community staking solutions are provided.",
+"tags": [
+"Network Validation",
+"Staking Services",
+"Node Operation"
+]
+},
+"kpmg": {
+"blurb": "Professional services are provided for global clients using digital assets.",
+"tags": [
+"Professional Services",
+"Audit Advisory",
+"Tax Strategy"
+]
+},
+"kraken": {
+"blurb": "Trading pairs and fiat on-ramps are provided by this prominent exchange.",
+"tags": [
+"Centralized Exchange",
+"Spot Trading",
+"Fiat Gateway"
+]
+},
+"kucoin": {
+"blurb": "This global exchange offers spot, margin, and futures trading for digital assets.",
+"tags": [
+"Global Exchange",
+"Futures Trading",
+"Margin Markets"
+]
+},
+"lab6174": {
+"blurb": "Innovative solutions are built for decentralized finance and Web3.",
+"tags": [
+"Finance Protocols",
+"Web3 Development",
+"Application Architecture"
+]
+},
+"lattice": {
+"blurb": "Financial teams access real-time visibility and automated reconciliation for wallets.",
+"tags": [
+"Treasury Visibility",
+"Automated Reconciliation",
+"Spend Management"
+]
+},
+"launchnodes": {
+"blurb": "Enterprises connect to blockchains using secure node infrastructure tools.",
+"tags": [
+"Scalable Connectivity",
+"Node Infrastructure",
+"Non-Custodial Staking"
+]
+},
+"layerzero": {
+"blurb": "Data and digital assets move across different blockchains via this protocol.",
+"tags": [
+"Omnichain Protocol",
+"Cross-chain Messaging",
+"Asset Issuance"
+]
+},
+"ledger": {
+"blurb": "Digital assets are secured through hardware-based self-custody solutions.",
+"tags": [
+"Hardware Security",
+"Self Custody",
+"Key Management"
+]
+},
+"ledgible": {
+"blurb": "Tax information and cost-basis solutions are provided for financial institutions.",
+"tags": [
+"Tax Information",
+"Cost Basis",
+"Reporting Compliance"
+]
+},
+"lendos": {
+"blurb": "The lending industry uses this platform for a new digital asset data model.",
+"tags": [
+"Commercial Lending",
+"Data Models",
+"Smart Contracts"
+]
+},
+"liberty-city-ventures": {
+"blurb": "This venture capital firm was a strategic partner in launching the network.",
+"tags": [
+"Venture Capital",
+"Early Investment",
+"Strategic Partnership"
+]
+},
+"limechain": {
+"blurb": "Engineering and strategic advice are provided for Web3 solutions.",
+"tags": [
+"Blockchain Engineering",
+"System Integration",
+"Consulting Services"
+]
+},
+"liquidity-tech-ltp": {
+"blurb": "This prime broker provides execution and institutional financing services.",
+"tags": [
+"Digital Asset",
+"Prime Services",
+"Custody"
+]
+},
+"lloyds-banking-group": {
+"blurb": "This retail bank develops onchain assets and a global collateral network system.",
+"tags": [
+"Banking",
+"Collateral Network",
+"Regulatory Assets"
+]
+},
+"london-stock-exchange": {
+"blurb": "Developers created DiSH Cash to enable instant cross-net settlement.",
+"tags": [
+"Settlement",
+"Interoperability",
+"Payment Systems"
+]
+},
+"longview-compute": {
+"blurb": "This team builds non-custodial retail applications and a protocol learning kit.",
+"tags": [
+"Wallet",
+"DeFi Toolkit",
+"Educational Protocol"
+]
+},
+"loop-wallet": {
+"blurb": "A self-custodial wallet supports holding and sending network assets.",
+"tags": [
+"Asset Management",
+"Security",
+"Self Custody"
+]
+},
+"luganodes": {
+"blurb": "This Swiss-operated provider offers non-custodial staking and node infrastructure.",
+"tags": [
+"Infrastructure",
+"Validator Services",
+"Institutional Staking"
+]
+},
+"lukka-inc": {
+"blurb": "This firm supplies granular data and KYC analysis for financial institutions.",
+"tags": [
+"Data",
+"KYC Analysis",
+"Crypto Ecosystem"
+]
+},
+"luxembourg-stock-exchange": {
+"blurb": "This venue hosted the issuance of a major digitally native bond for the EIB.",
+"tags": [
+"Digital Bond",
+"Public Issuance",
+"Capital Markets"
+]
+},
+"maestro": {
+"blurb": "An enterprise data platform provides APIs and indexing for blockchain developers.",
+"tags": [
+"Blockchain Infrastructure",
+"Indexing",
+"Developer APIs"
+]
+},
+"maouam-node-lab": {
+"blurb": "This collective operates validator nodes and manages public RPC infrastructure.",
+"tags": [
+"Validator",
+"Relayer",
+"Web3 Education"
+]
+},
+"marex": {
+"blurb": "This global brokerage brings institutional trading and clearing to the network.",
+"tags": [
+"Trading",
+"Execution",
+"Clearing"
+]
+},
+"memora": {
+"blurb": "This protocol hashes documents to create on-chain attestations.",
+"tags": [
+"Identity",
+"Attestation",
+"Document Integrity"
+]
+},
+"mercuria-energy-america": {
+"blurb": "This energy firm pairs natural gas trades using smart contracts on a ledger.",
+"tags": [
+"Natural Gas",
+"Commodity Trading",
+"Smart Contracts"
+]
+},
+"meria": {
+"blurb": "An AMF-registered platform allows users to securely buy and earn from crypto.",
+"tags": [
+"Asset Management",
+"Lending",
+"Investment Platform"
+]
+},
+"merkle-science": {
+"blurb": "This provider offers analytics and SaaS tools for anti-money laundering efforts.",
+"tags": [
+"Analytics",
+"Anti-Money Laundering",
+"Risk Monitoring"
+]
+},
+"mesh": {
+"blurb": "A global payments network enables instant money movement via apps.",
+"tags": [
+"Payment Network",
+"Money Movement",
+"Conversion"
+]
+},
+"metatarz": {
+"blurb": "This EVM-native wallet offers secure asset management and node services.",
+"tags": [
+"EVM Compatibility",
+"Privacy",
+"Node Services"
+]
+},
+"mexc": {
+"blurb": "This centralized exchange lists and provides trading pairs for Canton assets.",
+"tags": [
+"Centralized Exchange",
+"Spot Trading",
+"Asset Listing"
+]
+},
+"microsoft": {
+"blurb": "A strategic partner participates in industry pilots and infrastructure support.",
+"tags": [
+"Cloud Infrastructure",
+"Strategic Partnership",
+"Industry Pilot"
+]
+},
+"midao": {
+"blurb": "This firm builds decentralized entities with advanced governance toolsets.",
+"tags": [
+"DAO",
+"Governance",
+"Asset Management"
+]
+},
+"mintify": {
+"blurb": "Offers a cross-chain platform for digital asset trading and NFT infrastructure.",
+"tags": [
+"Digital Assets",
+"Liquidity",
+"Cross-Chain"
+]
+},
+"moatcapital": {
+"blurb": "Acts as a specialized equity manager within the institutional space.",
+"tags": [
+"Equity Management",
+"Asset Strategy",
+"Investment"
+]
+},
+"modo": {
+"blurb": "Integrates data access, analytics, and transaction execution for enterprises.",
+"tags": [
+"Data Infrastructure",
+"Explorers",
+"Web3 APIs"
+]
+},
+"modulo-finance": {
+"blurb": "Provides a multi-chain wallet for managing network-native assets.",
+"tags": [
+"Digital Wallets",
+"Asset Management",
+"Financial Interface"
+]
+},
+"monerium": {
+"blurb": "Issues compliant e-money tokens linked to traditional payment systems.",
+"tags": [
+"Fiat Tokens",
+"Payments",
+"Onchain FX"
+]
+},
+"moody-s": {
+"blurb": "Serves as a strategic founding partner providing financial information services.",
+"tags": [
+"Financial Information",
+"Risk Assessment",
+"Strategic Research"
+]
+},
+"moonshot": {
+"blurb": "Features a blockchain wallet paired with an incentive driven consumer super app.",
+"tags": [
+"Consumer App",
+"Digital Wallet",
+"User Incentives"
+]
+},
+"moonsong-labs": {
+"blurb": "Delivers certified engineering to banks for tokenized asset workflows and DvP.",
+"tags": [
+"Software Engineering",
+"Daml Experts",
+"Financial Systems"
+]
+},
+"morgan-stanley": {
+"blurb": "Uses network protocols for syndicated loans and wealth management tasks.",
+"tags": [
+"Investment Banking",
+"Securities",
+"Wealth Management"
+]
+},
+"mpch": {
+"blurb": "Develops zero-trust key management and secure storage for enterprises.",
+"tags": [
+"Cybersecurity",
+"Key Management",
+"Cryptographic Infra"
+]
+},
+"mufg": {
+"blurb": "Participated in network pilots to test institutional blockchain applications.",
+"tags": [
+"Global Banking",
+"Pilot Program",
+"Financial Innovation"
+]
+},
+"nansen": {
+"blurb": "Provides on-chain data and smart money insights for blockchain participants.",
+"tags": [
+"Market Intelligence",
+"Smart Money",
+"On-Chain Data"
+]
+},
+"nasdaq": {
+"blurb": "Enables real-time collateral mobility and onchain carbon credit marketplaces.",
+"tags": [
+"Carbon Credits",
+"Marketplace Services",
+"Collateral Mobility"
+]
+},
+"nightly-wallet": {
+"blurb": "Supports multi-chain asset management through mobile and browser extensions.",
+"tags": [
+"Crypto Custody",
+"Mobile Wallet",
+"Browser Extension"
+]
+},
+"node-fortress": {
+"blurb": "Delivers real-time network insights via a dedicated blockchain explorer tool.",
+"tags": [
+"Network Monitoring",
+"Explorer Services",
+"Data Visualization"
+]
+},
+"node-monster": {
+"blurb": "Operates high-performance institutional nodes to support ecosystem stability.",
+"tags": [
+"Node Operations",
+"Infrastructure",
+"Validator Services"
+]
+},
+"node101": {
+"blurb": "Offers managed nodes and enterprise RPC services with 24/7 technical aid.",
+"tags": [
+"Node Hosting",
+"Enterprise RPC",
+"Managed Services"
+]
+},
+"nodeops": {
+"blurb": "Provides institutional-grade validator and node-as-a-service infrastructure.",
+"tags": [
+"Node-as-a-Service",
+"Validator Operations",
+"Infra Scaling"
+]
+},
+"noders": {
+"blurb": "Equips developers and validators with tools for network participation.",
+"tags": [
+"Developer Tools",
+"Validator Support",
+"Ecosystem Growth"
+]
+},
+"nomura": {
+"blurb": "Utilizes digital-asset infrastructure for wholesale and investment management.",
+"tags": [
+"Investment Management",
+"Wholesale Markets",
+"Digital Strategy"
+]
+},
+"novaprime": {
+"blurb": "AI mortgage platform using smart contracts to cut loan review times fast.",
+"tags": [
+"Automated Lending",
+"Mortgage Technology",
+"Quality Validation"
+]
+},
+"noves": {
+"blurb": "Standardized data tools for audits, reporting, and proof of reserves.",
+"tags": [
+"Financial Reporting",
+"Private Analytics",
+"Onchain Indexing"
+]
+},
+"obligate": {
+"blurb": "Swiss platform for regulated issuance and settlement of onchain debt.",
+"tags": [
+"Digital Securities",
+"Debt Issuance",
+"Capital Markets"
+]
+},
+"obsidian-systems": {
+"blurb": "Technical experts building infrastructure for markets and enterprises.",
+"tags": [
+"System Architecture",
+"Software Engineering",
+"Network Infrastructure"
+]
+},
+"okx": {
+"blurb": "A global crypto exchange providing spot trading access for Canton assets.",
+"tags": [
+"Asset Trading",
+"Market Access",
+"Centralized Exchange"
+]
+},
+"oliver-wyman": {
+"blurb": "Provides consultancy, app design, and validation for network members.",
+"tags": [
+"Strategic Consultancy",
+"Application Design",
+"Institutional Validation"
+]
+},
+"oneswap": {
+"blurb": "Permissionless automated market maker for fast swaps and deep liquidity.",
+"tags": [
+"Decentralized Trading",
+"Liquidity Provision",
+"Token Swapping"
+]
+},
+"onrails": {
+"blurb": "This firm builds issuance infrastructure for assets with explicit policy finality.",
+"tags": [
+"Asset Issuance",
+"Asset Backing",
+"Finality Enforcement"
+]
+},
+"orb-1-lp": {
+"blurb": "A joint venture between a family office and a public real estate corporation.",
+"tags": [
+"Joint Venture",
+"Real Estate",
+"Institutional Investment"
+]
+},
+"ownera": {
+"blurb": "They interconnect financial services for global trading of tokenized assets.",
+"tags": [
+"Router Infrastructure",
+"Asset Distribution",
+"Cross-chain Connectivity"
+]
+},
+"p2p": {
+"blurb": "Simplifies staking by handling institutional node operations and advanced analytics.",
+"tags": [
+"Validator Operations",
+"Node Management",
+"Non-custodial Staking"
+]
+},
+"particula": {
+"blurb": "Independent risk ratings and monitoring for tokenized institutional assets.",
+"tags": [
+"Risk Rating",
+"Market Integrity",
+"Asset Monitoring"
+]
+},
+"partylayer": {
+"blurb": "Open-source SDK providing a unified API to connect dApps and wallets.",
+"tags": [
+"Wallet Abstraction",
+"Developer Tools",
+"Interface Integration"
+]
+},
+"pashov-audit-group": {
+"blurb": "Security firm specializing in smart contract audits and vulnerability.",
+"tags": [
+"Contract Security",
+"Security Auditing",
+"Vulnerability Research"
+]
+},
+"paxos": {
+"blurb": "The platform offers regulated stablecoin and enterprise custody infrastructure.",
+"tags": [
+"Regulated Stablecoins",
+"Enterprise Custody",
+"Settlement Infrastructure"
+]
+},
+"paysafe": {
+"blurb": "A global platform enabling firms to conduct digital wallet transactions.",
+"tags": [
+"Payment Processing",
+"Transaction Solutions",
+"Digital Wallets"
+]
+},
+"pixelplex": {
+"blurb": "Assists teams with node operations, block explorers, and custom tools.",
+"tags": [
+"Daml Development",
+"Custom Tooling",
+"Whitelabel Solutions"
+]
+},
+"polychain": {
+"blurb": "A prominent investment firm focused on the crypto and digital asset space.",
+"tags": [
+"Capital Investment",
+"Asset Management",
+"Venture Capital"
+]
+},
+"posthuman": {
+"blurb": "Infrastructure provider securing networks via technology and governance.",
+"tags": [
+"Network Security",
+"Governance Support",
+"Infrastructure Hosting"
+]
+},
+"primrose-capital-management": {
+"blurb": "Quantitative investment firm utilizing automated margin and collateral systems.",
+"tags": [
+"Quantitative Strategy",
+"Collateral Management",
+"Digital Assets"
+]
+},
+"procur3": {
+"blurb": "Find and compare Daml-specialised security firms via a marketplace.",
+"tags": [
+"Security",
+"Marketplace",
+"Auditing"
+]
+},
+"programmable-credit-protocol-pcp": {
+"blurb": "Infrastructure for secured lending and cleared repo using tokenized collateral.",
+"tags": [
+"Lending",
+"Financing",
+"Settlement"
+]
+},
+"prometheus": {
+"blurb": "A wealth management institution providing financial services in Monaco.",
+"tags": [
+"Banking",
+"Wealth Management",
+"Liquidity"
+]
+},
+"proof-group": {
+"blurb": "Investment and infrastructure support for the next generation of protocols.",
+"tags": [
+"Infrastructure",
+"Node Services",
+"Venture Capital"
+]
+},
+"pulsar": {
+"blurb": "Participate in a real-time price prediction game with daily digital prize pools.",
+"tags": [
+"Gaming",
+"Price Prediction",
+"Analytics"
+]
+},
+"puro-earth": {
+"blurb": "Digitize and register carbon removal certificates using Nasdaq technology.",
+"tags": [
+"Tokenization",
+"Carbon Credits",
+"Sustainability"
+]
+},
+"pyth": {
+"blurb": "Access high-quality and real-time market data through a decentralized service.",
+"tags": [
+"Oracle",
+"Market Data",
+"Price Feeds"
+]
+},
+"qcp-group": {
+"blurb": "Offering digital asset derivatives and structured trading partnerships.",
+"tags": [
+"Trading",
+"Derivatives",
+"Institutional Finance"
+]
+},
+"quantstamp": {
+"blurb": "Securing protocols with automated audits and manual contract reviews.",
+"tags": [
+"Security",
+"Smart Contracts",
+"Protocol Auditing"
+]
+},
+"quillaudits": {
+"blurb": "Smart contract audits and on-chain monitoring for decentralized projects.",
+"tags": [
+"Security",
+"Monitoring",
+"Compliance"
+]
+},
+"realworld-solutions": {
+"blurb": "Enabling bank loans for tokenized assets via white-label tech platforms.",
+"tags": [
+"Lending",
+"Institutional Financing",
+"Tokenized Assets"
+]
+},
+"receipts-depositary-corporation-rdc": {
+"blurb": "A trusted registry for digitizing and verifying asset-backed receipts.",
+"tags": [
+"Tokenization",
+"Capital Markets",
+"Asset Registry"
+]
+},
+"redstone": {
+"blurb": "Modular oracle provider delivering verified data for yield-bearing collateral.",
+"tags": [
+"Oracle",
+"Data Feeds",
+"DeFi Infrastructure"
+]
+},
+"registerlabs": {
+"blurb": "Modern platform for storing and verifying supplier certifications on-chain.",
+"tags": [
+"Compliance",
+"Supply Chain",
+"Verification"
+]
+},
+"republic": {
+"blurb": "Investment platform providing access to startups, crypto, and real estate.",
+"tags": [
+"Tokenization",
+"Investment Platform",
+"Asset Management"
+]
+},
+"robinhood": {
+"blurb": "Centralized exchange offering trading pairs and services for Canton Coin.",
+"tags": [
+"Exchange",
+"Trading",
+"Digital Assets"
+]
+},
+"rome-protocol": {
+"blurb": "Connect Canton assets to Solana and EVM wallets with native ordering.",
+"tags": [
+"Bridge",
+"Interoperability",
+"Cross-Chain"
+]
+},
+"rootsfi": {
+"blurb": "Non-custodial fintech enabling instant stablecoin payments and messaging.",
+"tags": [
+"Payments",
+"Stablecoin Infrastructure",
+"Messaging"
+]
+},
+"rwa-xyz": {
+"blurb": "Analytics platform providing insights and data on tokenized real-world assets.",
+"tags": [
+"Analytics",
+"Real-World Assets",
+"Market Intelligence"
+]
+},
+"sbc": {
+"blurb": "A fiat-backed stablecoin designed for seamless global developer payments.",
+"tags": [
+"Stablecoin",
+"Payments",
+"Fiat Integration"
+]
+},
+"sbi-group": {
+"blurb": "A founding partner providing critical digital asset infrastructure now.",
+"tags": [
+"Digital Assets",
+"Institutional Banking",
+"Node Services"
+]
+},
+"securosys-sa": {
+"blurb": "Protects validator and custody keys with Swiss-made hardware security modules.",
+"tags": [
+"Hardware Security",
+"Key Management",
+"Identity Protection"
+]
+},
+"sekoya-labs": {
+"blurb": "Simplifying the deployment and management of validator infrastructure.",
+"tags": [
+"Node Deployment",
+"Network Management",
+"System Operations"
+]
+},
+"send": {
+"blurb": "A non-custodial wallet for instant global payments using stablecoins.",
+"tags": [
+"Digital Wallet",
+"Global Remittance",
+"Stablecoin Settlement"
+]
+},
+"senseinode": {
+"blurb": "Offers high-availability node services with enterprise compliance certifications.",
+"tags": [
+"Resilient Infrastructure",
+"Compliance Standards",
+"Managed Services"
+]
+},
+"sg-forge": {
+"blurb": "Operates as a regulated subsidiary for issuing and managing tokenized assets.",
+"tags": [
+"Regulated Finance",
+"Asset Issuance",
+"Digital Securities"
+]
+},
+"shell-energy-north-america": {
+"blurb": "Pairs natural gas trades using distributed ledger and smart contract technology.",
+"tags": [
+"Energy Markets",
+"Commodity Settlement",
+"Smart Contracts"
+]
+},
+"silvana": {
+"blurb": "Providing a private orderbook for agentic matching and safe settlement.",
+"tags": [
+"Private Trading",
+"Order Matching",
+"Atomic Settlement"
+]
+},
+"simply-staking": {
+"blurb": "Providing non-custodial staking and infrastructure for participants.",
+"tags": [
+"Staking Services",
+"Blockchain Infrastructure",
+"Validator Operations"
+]
+},
+"six-swiss-exchange": {
+"blurb": "Operates as a major financial market infrastructure for trading and post-trade.",
+"tags": [
+"Market Infrastructure",
+"Exchange Services",
+"Post Trade"
+]
+},
+"soci-t-g-n-rale": {
+"blurb": "Connecting network apps for the management of tokenized bank assets.",
+"tags": [
+"Investment Banking",
+"Securities Services",
+"Financial Markets"
+]
+},
+"solv-protocol": {
+"blurb": "Enables institutional grade yield through decentralized wrapped Bitcoin strategies.",
+"tags": [
+"Yield Generation",
+"Bitcoin Finance",
+"Structured Products"
+]
+},
+"splice-an-lfdt-lab": {
+"blurb": "Develops open source code through the Linux Foundation Decentralized Trust lab.",
+"tags": [
+"Open Source",
+"Software Development",
+"Network Protocols"
+]
+},
+"stakecraft": {
+"blurb": "Focuses on reliability and redundancy for institutional validator environments.",
+"tags": [
+"Network Reliability",
+"Enterprise Infrastructure",
+"System Redundancy"
+]
+},
+"swap-monster": {
+"blurb": "Facilitating private RFQ trading with sealed quotes and self-custody.",
+"tags": [
+"Institutional Trading",
+"Privacy Protocols",
+"Direct Quote"
+]
+},
+"sync-insights": {
+"blurb": "Delivering real-time analytics for non-technical network participants.",
+"tags": [
+"Network Analytics",
+"Operational Monitoring",
+"Data Visualization"
+]
+},
+"t-rize": {
+"blurb": "They are bringing private instruments onchain via institutional tokenization.",
+"tags": [
+"Real World Assets",
+"Private Credit",
+"Investment Platform"
+]
+},
+"talos": {
+"blurb": "Provides end-to-end trading technology for institutional digital asset markets.",
+"tags": [
+"Trade Technology",
+"Market Connectivity",
+"Execution Services"
+]
+},
+"taurus": {
+"blurb": "Offers a unified platform for custody and issuance of digital currencies and assets.",
+"tags": [
+"Digital Custody",
+"Asset Lifecycle",
+"Security Services"
+]
+},
+"temple-digital-group": {
+"blurb": "Powers compliant asset issuance and registry services native to the network.",
+"tags": [
+"Compliance Automation",
+"Registry Management",
+"Digital Issuance"
+]
+},
+"temple-trading": {
+"blurb": "Offers a compliant, private central limit order book for tokenized capital markets.",
+"tags": [
+"Asset Issuance",
+"Private Trading",
+"Order Management"
+]
+},
+"termprime": {
+"blurb": "A permissioned venue for institutions to borrow at secure fixed rates.",
+"tags": [
+"Institutional Finance",
+"Fixed Rate",
+"Term Borrowing"
+]
+},
+"texture-capital": {
+"blurb": "Deploys alternative trading system and transfer agent services on the network.",
+"tags": [
+"Capital Markets",
+"Transfer Agent",
+"Alternative Assets"
+]
+},
+"tharimmune": {
+"blurb": "A strategic super validator utilizing public company treasury resources.",
+"tags": [
+"Node Operations",
+"Public Treasury",
+"Network Infrastructure"
+]
+},
+"the-hub": {
+"blurb": "Serves as an early-stage social finance project integrated within the ecosystem.",
+"tags": [
+"Social Finance",
+"Community Platform",
+"Digital Identity"
+]
+},
+"the-tie": {
+"blurb": "Delivers institutional digital asset data and information services to participants.",
+"tags": [
+"Market Intelligence",
+"Digital Assets",
+"Information Services"
+]
+},
+"the-tie-terminal": {
+"blurb": "Provides a public dashboard for tracking transaction activity and supply metrics.",
+"tags": [
+"Realtime Insights",
+"Data Visualization",
+"Network Monitoring"
+]
+},
+"thetanuts": {
+"blurb": "A decentralized options protocol specifically for altcoin markets.",
+"tags": [
+"Onchain Options",
+"Decentralized Finance",
+"Asset Derivatives"
+]
+},
+"tiva": {
+"blurb": "Facilitates deterministic OTC execution and atomic settlement for institutions.",
+"tags": [
+"Atomic Settlement",
+"Over Counter",
+"Execution Layer"
+]
+},
+"tkmatrix": {
+"blurb": "Manages validator infrastructure and permissioned fixed-term financing tools.",
+"tags": [
+"Financing Protocol",
+"Institutional Lending",
+"Mainnet Validator"
+]
+},
+"tothemoon": {
+"blurb": "Accessing network assets through established digital currency pairs.",
+"tags": [
+"Currency Pairs",
+"Asset Access",
+"Digital Liquidity"
+]
+},
+"trade-fast": {
+"blurb": "A private automated market maker for swapping compliant digital assets.",
+"tags": [
+"Automated Liquidity",
+"Private Swaps",
+"Pool Fees"
+]
+},
+"tradecraft": {
+"blurb": "Acts as an automated liquidity layer for asset issuers and network participants.",
+"tags": [
+"Institutional AMM",
+"Liquidity Provision",
+"Atomic Trading"
+]
+},
+"tradeweb": {
+"blurb": "Builds electronic marketplaces for global collateral and financing initiatives.",
+"tags": [
+"Electronic Trading",
+"Global Collateral",
+"Institutional Rates"
+]
+},
+"tradeweb-24x7-repo-app-for-canton": {
+"blurb": "Delivers continuous repo trading and atomic settlement for institutional users.",
+"tags": [
+"Repo Financing",
+"Realtime Settlement",
+"Liquidity Optimization"
+]
+},
+"trail-of-bits": {
+"blurb": "Conducting security research for high-value blockchain software systems.",
+"tags": [
+"Software Assurance",
+"Security Research",
+"Systems Audit"
+]
+},
+"trakx": {
+"blurb": "Offering asset-backed baskets for diversified digital asset exposure.",
+"tags": [
+"Crypto Baskets",
+"Tradable Indices",
+"Diversified Investment"
+]
+},
+"treasuryspring": {
+"blurb": "Connecting corporate treasurers to institutional investment funds.",
+"tags": [
+"Cash Management",
+"Shortterm Investment",
+"Corporate Treasury"
+]
+},
+"trm-labs": {
+"blurb": "Supplies blockchain intelligence solutions to financial and law enforcement groups.",
+"tags": [
+"Risk Intelligence",
+"Digital Forensics",
+"Regulatory Technology"
+]
+},
+"ubik-capital": {
+"blurb": "Maintains non-custodial validator nodes and staking infrastructure for networks.",
+"tags": [
+"Staking Services",
+"Validator Infrastructure",
+"Asset Delegation"
+]
+},
+"ubs": {
+"blurb": "Global wealth manager and universal bank for institutional capital.",
+"tags": [
+"Wealth Management",
+"Institutional Finance",
+"Capital Markets"
+]
+},
+"ubyx": {
+"blurb": "The firm operates a specialized clearing system for stablecoin trades.",
+"tags": [
+"Digital Clearing",
+"Financial Infrastructure",
+"Transaction Processing"
+]
+},
+"unhedged": {
+"blurb": "A private prediction market for trading short-term outcomes securely.",
+"tags": [
+"Prediction Markets",
+"Privacy Trading",
+"Market Speculation"
+]
+},
+"union-investment": {
+"blurb": "A major institutional investor that participates in native bond issuances.",
+"tags": [
+"Asset Management",
+"Digital Bonds",
+"Institutional Investing"
+]
+},
+"uphold": {
+"blurb": "A global digital platform for trading and moving diverse financial assets.",
+"tags": [
+"Digital Custody",
+"Asset Platform",
+"Multi-Currency Trading"
+]
+},
+"usd1": {
+"blurb": "Acts as a reserved digital asset backed by short-term government treasuries.",
+"tags": [
+"Reserve Assets",
+"Treasury Backing",
+"Digital Cash"
+]
+},
+"usdc": {
+"blurb": "Offers a dollar-denominated stablecoin protocol for cross-chain utility.",
+"tags": [
+"Interoperable Protocol",
+"Digital Dollar",
+"Currency Infrastructure"
+]
+},
+"usdm1": {
+"blurb": "Issues sovereign digital bonds via a bankruptcy-remote treasury structure.",
+"tags": [
+"Sovereign Debt",
+"Bond Issuance",
+"Digital Collateral"
+]
+},
+"utila": {
+"blurb": "Provides institutional MPC wallets and infrastructure for digital finance.",
+"tags": [
+"Institutional Custody",
+"Enterprise Infrastructure",
+"Secure Operations"
+]
+},
+"vala-wallet": {
+"blurb": "Serves as a non-custodial gateway for asset management and network apps.",
+"tags": [
+"Self Custody",
+"Web Gateway",
+"Asset Access"
+]
+},
+"validation-cloud": {
+"blurb": "It offers node and staking infrastructure built for the modern financial stack.",
+"tags": [
+"Staking Services",
+"Node Operations",
+"Web3 Backend"
+]
+},
+"vigil-markets": {
+"blurb": "This platform facilitates a secured spot exchange for private asset trading.",
+"tags": [
+"Spot Trading",
+"Secure Exchange",
+"Privacy Finance"
+]
+},
+"virtu-financial": {
+"blurb": "Uses on-chain repo transactions to maintain continuous global liquidity.",
+"tags": [
+"Market Making",
+"Intraday Repo",
+"Global Liquidity"
+]
+},
+"visa": {
+"blurb": "Operates a massive global payment network for moving money electronically.",
+"tags": [
+"Network Processing",
+"Digital Payments",
+"Global Transfers"
+]
+},
+"walletconnect": {
+"blurb": "Connects wallets and decentralized apps through a secure messaging layer.",
+"tags": [
+"Connection Layer",
+"App Integration",
+"Secure Messaging"
+]
+},
+"wells-fargo": {
+"blurb": "Offers banking and wealth management while testing regulated networks.",
+"tags": [
+"Corporate Finance",
+"Retail Services",
+"Regulated Liabilities"
+]
+},
+"witan-group": {
+"blurb": "Operates as a private firm developing and supporting business ventures.",
+"tags": [
+"Private Equity",
+"Business Development",
+"Strategic Growth"
+]
+},
+"worldpay": {
+"blurb": "It processes global payments for businesses and banks via one system.",
+"tags": [
+"Merchant Services",
+"Payment Processing",
+"Fintech Connectivity"
+]
+},
+"wormhole": {
+"blurb": "Enables secure cross-chain messaging and transfers between blockchains.",
+"tags": [
+"Cross-Chain Messaging",
+"Network Interoperability",
+"Asset Bridge"
+]
+},
+"xbto": {
+"blurb": "Supplies market-making and asset management for institutional finance.",
+"tags": [
+"Cryptofinance Services",
+"Market Liquidity",
+"Institutional Management"
+]
+},
+"xlabs": {
+"blurb": "It builds open Web3 systems focused on sovereign finance and interoperability.",
+"tags": [
+"Connectivity",
+"Access",
+"Digital Finance"
+]
+},
+"xventures": {
+"blurb": "Operates an AI-powered venture ecosystem for high-growth tech startups.",
+"tags": [
+"Artificial Intelligence",
+"Startup Support",
+"Venture Growth"
+]
+},
+"yuce": {
+"blurb": "It provides a decision market platform designed for private institutional data.",
+"tags": [
+"Market Predictions",
+"Institutional Analysis",
+"Decision Logic"
+]
+},
+"yzi-labs": {
+"blurb": "Manages a large global investment vehicle for Web3 and AI technologies.",
+"tags": [
+"Capital Investment",
+"Strategic Funding",
+"Global Portfolios"
+]
+},
+"zeconomy": {
+"blurb": "Offers expertise in compliant real-world asset and digital governance.",
+"tags": [
+"Regulatory Compliance",
+"Asset Issuance",
+"System Governance"
+]
+},
+"zenith": {
+"blurb": "Acts as an execution layer for Canton to drive real-world capital markets on-chain.",
+"tags": [
+"Smart Contracts",
+"Execution Layer",
+"Market Connectivity"
+]
+},
+"zerohash": {
+"blurb": "Provides leading infrastructure for crypto, stablecoin, and tokenized asset services.",
+"tags": [
+"Digital Assets",
+"Payment Systems",
+"Stablecoin Solutions"
+]
+},
+"zerovaultid-inc": {
+"blurb": "Develops zero-knowledge compliance tools for regulated on-chain finance.",
+"tags": [
+"Privacy Tech",
+"Regulatory Standards",
+"Financial Security"
+]
+},
+"zinnia": {
+"blurb": "Powers a management platform for life insurance and annuity operations.",
+"tags": [
+"Insurance Policy",
+"Annuity Management",
+"Digital Records"
+]
+},
+"zodia-custody": {
+"blurb": "Functions as a crypto custodian supporting Canton Coin and net trading.",
+"tags": [
+"Digital Storage",
+"Asset Safeguarding",
+"Qualified Custody"
+]
+},
+"zodia-markets": {
+"blurb": "Delivers institutional crypto trading backed by Standard Chartered Bank.",
+"tags": [
+"Market Brokerage",
+"Trade Settlement",
+"Digital Access"
+]
+},
+"zoro-wallet": {
+"blurb": "Provides a secure software wallet for storing and swapping Canton assets.",
+"tags": [
+"Self Custody",
+"Asset Transfer",
+"User Interface"
+]
+}
+}

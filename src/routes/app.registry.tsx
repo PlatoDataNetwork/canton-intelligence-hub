@@ -146,8 +146,8 @@ function RegistryPage() {
                     <div className="pc-face pc-front">
                       <CornerIcons p={p} ghUrl={ghUrl} />
                       <div className="pc-top"><Logo p={p} /><div className="pc-id"><b>{p.name}</b>{p.focus && <button type="button" className="pc-util" aria-pressed={focusF === p.focus} title={`${p.name} focuses on ${p.focus}. Click to show only ${p.focus} projects; click again to clear.`} onClick={(e) => { e.stopPropagation(); setN(60); setFocusF(focusF === p.focus ? "" : p.focus!); }}>{p.focus}</button>}</div></div>
-                      <p className="pc-desc">{p.tagline?.text || p.descriptions[0]?.text || "No description in the source directories."}</p>
-                      <div className="pc-tags">{tags(p).length ? tags(p).map((t) => <span key={t} className="pill">{t}</span>) : p.categories[0] ? <span className="pill">{p.categories[0]}</span> : <span className="na">none tagged</span>}</div>
+                      <p className="pc-desc">{p.card?.blurb || p.tagline?.text || p.descriptions[0]?.text || "No description in the source directories."}</p>
+                      <div className="pc-tags">{p.card ? p.card.tags.map((t) => <span key={t} className="pill">{t}</span>) : tags(p).length ? tags(p).map((t) => <span key={t} className="pill">{t}</span>) : p.categories[0] ? <span className="pill">{p.categories[0]}</span> : <span className="na">none tagged</span>}</div>
                       <div className="pc-actions"><Link className="pc-open" to="/app/$" params={{ _splat: `project/${p.id}` }}>Open project →</Link><AnalyseBtn p={p} /></div>
                     </div>
                     <div className="pc-face pc-back">
