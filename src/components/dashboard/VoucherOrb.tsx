@@ -48,7 +48,12 @@ function VoucherModal({ projectId, onClose }: { projectId: string; onClose: () =
       ? await supabase.auth.signUp({ email, password: pw, options: { emailRedirectTo: `${window.location.origin}/app/registry` } })
       : await supabase.auth.signInWithPassword({ email, password: pw });
     setBusy(false);
-    if (r.error) return setErr(r.error.message);
+    if (r.error) {
+      if (/already registered|already exists/i.test(r.error.message)) { setMode("in"); return setErr("This email is already registered. Please sign in instead."); }
+      return setErr(r.error.message);
+    }
+    // An existing email returns a user with no identities instead of an error.
+    if (mode === "up" && r.data.user && (r.data.user.identities?.length ?? 0) === 0) { setMode("in"); return setErr("This email is already registered. Please sign in instead."); }
     if (r.data.session) setStep("onboard"); else setSent(true);
   };
   const submit = async (e: React.FormEvent) => {
