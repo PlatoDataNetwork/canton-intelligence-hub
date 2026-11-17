@@ -27,7 +27,7 @@ function Intelligence() {
   return (
     <SiteLayout>
       <section className="site-intel">
-        {<ResearchArchive items={docs} title="Infiniti Intelligence." lede="The latest from Canton companies, their websites and their public code, free for everyone." head="INTELLIGENCE ARCHIVE" storageKey="feed-view" art="android" hrefFor={(x) => `/intelligence/${slugs.get(x.id)}`} />}
+        {<ResearchArchive items={docs} title="Infiniti Intelligence." lede="The latest from Canton companies, their websites and their public code, free for everyone." head="INTELLIGENCE ARCHIVE" storageKey="feed-view" art="android" hrefFor={(x) => `/intelligence/${slugs.get(x.id)}`} sourceDateFor="canton.w3ai.io" footDate={false} />}
       </section>
     </SiteLayout>
   );

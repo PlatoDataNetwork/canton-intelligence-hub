@@ -47,9 +47,13 @@ type ArchiveProps = {
   art?: "birds" | "android";
   /** External link per card; when set, cards are plain links instead of dashboard links. */
   hrefFor?: (x: ArchiveDoc) => string;
+  /** Source label that carries no information (e.g. our own host): show the story date in its place. */
+  sourceDateFor?: string;
+  /** Whether the author row at the bottom of the card also prints the date. */
+  footDate?: boolean;
 };
 
-export function ResearchArchive({ items, title = "Infiniti Research.", lede = "Long-form research on the Canton Network, institutional tokenization and real-world assets.", head = "RESEARCH PAPERS", placeholder = "Search topics...", storageKey = "ci-research-view", base = "research", art = "birds", hrefFor }: ArchiveProps) {
+export function ResearchArchive({ items, title = "Infiniti Research.", lede = "Long-form research on the Canton Network, institutional tokenization and real-world assets.", head = "RESEARCH PAPERS", placeholder = "Search topics...", storageKey = "ci-research-view", base = "research", art = "birds", hrefFor, sourceDateFor = "", footDate = true }: ArchiveProps) {
   const [q, setQ] = useState("");
   const [cat, setCat] = useState("");
   const [src, setSrc] = useState("");
@@ -117,10 +121,10 @@ export function ResearchArchive({ items, title = "Infiniti Research.", lede = "L
               ? <><img src={ANDROID} alt="" loading="lazy" style={{ filter: "grayscale(1) contrast(1.12)" }} /><i className="ra-tint" style={{ background: TINTS[hashOf(x.id) % TINTS.length], mixBlendMode: "color" }} /><i className="ra-tint" style={{ background: TINTS[hashOf(x.id) % TINTS.length], mixBlendMode: "soft-light" }} /></>
               : <img src={birdFor(x.id)} alt="" loading="lazy" />}</div>
             <div className="ra-body">
-              <div className="ra-meta"><span>{x.kind}</span><span>{x.source}</span></div>
+              <div className="ra-meta"><span>{x.kind}</span><span>{sourceDateFor && x.source === sourceDateFor && hasDate ? fmt(x.date) : x.source}</span></div>
               <h2>{x.title}</h2>
               <p>{x.desc}</p>
-              <div className="ra-meta ra-foot"><span>{aFirst}</span><span>{aTail}{hasDate && <span className="ra-date">{fmt(x.date)}</span>}</span></div>
+              <div className="ra-meta ra-foot"><span>{aFirst}</span><span>{aTail}{footDate && hasDate && <span className="ra-date">{fmt(x.date)}</span>}</span></div>
             </div>
           </>);
           return hrefFor
