@@ -163,6 +163,10 @@ html[data-theme=light] .ci-dash{--bg:#f6f6f2;--panel:#fff;--panel2:#efefea;--lin
 .ci-main .pc-id{min-width:0}
 .ci-main .pc-id b{display:block;font-weight:600;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ci-main .pc-id span{font-size:12px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+/* Utility line under the project name: same value as the "All utilities" filter, click to apply it. */
+.ci-main .pc-util{display:block;max-width:100%;margin:1px 0 0;padding:0;border:0;background:none;color:var(--blue2);font:500 12px Inter,system-ui,sans-serif;letter-spacing:.01em;text-align:left;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ci-main .pc-util:hover{text-decoration:underline}
+.ci-main .pc-util:focus-visible{outline:2px solid var(--blue2);outline-offset:2px;border-radius:3px}
 .ci-main .pc-desc{margin:0;font-size:13px;color:var(--ink2);line-height:1.45;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;height:4.35em;flex:none}
 .ci-main .pc-tags{display:flex;flex-wrap:wrap;gap:5px;max-height:52px;overflow:hidden}
 .ci-main .pc-hint{font-size:11px;color:var(--ink3)}

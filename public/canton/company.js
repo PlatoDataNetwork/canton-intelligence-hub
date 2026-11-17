@@ -63,7 +63,7 @@
   function projectHeader() {
     const { p, g, h, id } = C, v = h.VERIF[p.verification], website = p.links.find(l => l.type === 'website');
     const gh = g.repos[0]?.url;
-    return `<div class="crumb"><a href="#/registry">Project registry</a> / ${esc(p.name)}</div>
+    return `<div class="crumb"><a href="#/registry">Project Registry</a> / ${esc(p.name)}</div>
       <header class="company-head">
         <div class="company-identity">${h.logo(p, 'lg')}<div>
           <div class="eyebrow">Company intelligence file · ${esc(id)}</div>

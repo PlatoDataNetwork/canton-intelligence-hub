@@ -7,7 +7,7 @@ const regQuery = queryOptions({ queryKey: ["registry-data"], queryFn: loadRegist
 type S = { q?: string | undefined; src?: string | undefined; role?: string | undefined; util?: string | undefined; stage?: string | undefined; sort?: string | undefined };
 const str = (v: unknown) => (typeof v === "string" && v ? v : undefined);
 
-const T = "Project registry — Canton Open Intelligence";
+const T = "Project Registry — Canton Open Intelligence";
 const D = "Every Canton ecosystem project in one record, merged from the official directory and the independent Canton Wiki.";
 export const Route = createFileRoute("/app/registry")({
   validateSearch: (s: Record<string, unknown>): S => {
@@ -19,7 +19,7 @@ export const Route = createFileRoute("/app/registry")({
   ssr: false,
   loader: ({ context }) => context.queryClient.ensureQueryData(regQuery),
   component: RegistryPage,
-  errorComponent: ({ error }) => <main><h1>Project registry</h1><p className="lede">{error instanceof Error ? error.message : "Could not load the registry."}</p></main>,
+  errorComponent: ({ error }) => <main><h1>Project Registry</h1><p className="lede">{error instanceof Error ? error.message : "Could not load the registry."}</p></main>,
 });
 
 const num = (n: number) => n.toLocaleString("en-US");
@@ -54,6 +54,14 @@ function RegistryPage() {
   const gh = (id: string) => data.gh[id] ?? zero;
 
   const utils = useMemo(() => [...new Set(data.projects.flatMap((p) => p.utilities))].sort(), [data]);
+  // One utility per project for the card header: its most specific one (the least common across the registry).
+  const utilOf = useMemo(() => {
+    const count = new Map<string, number>();
+    for (const p of data.projects) for (const u of p.utilities) count.set(u, (count.get(u) ?? 0) + 1);
+    const m = new Map<string, string>();
+    for (const p of data.projects) m.set(p.id, [...p.utilities].sort((a, b) => (count.get(a) ?? 0) - (count.get(b) ?? 0) || a.localeCompare(b))[0] ?? "");
+    return m;
+  }, [data]);
   const roles = useMemo(() => [...new Set(data.projects.flatMap((p) => p.roles))].sort(), [data]);
   const rows = useMemo(() => {
     const ql = (s.q || "").toLowerCase();
@@ -76,7 +84,7 @@ function RegistryPage() {
   return (
     <main>
       <div className="eyebrow">Master ecosystem database</div>
-      <h1>Project registry</h1>
+      <h1>Project Registry</h1>
       <p className="lede">One canonical record per project, merged from the official directory and the independent Canton Wiki. Records merge only on identical names, or same website domain plus a name prefix; everything else stays separate and is linked in the graph.</p>
       <div className="tools reg-tools">
         <div className="reg-search">
@@ -100,6 +108,7 @@ function RegistryPage() {
           <div className="pgrid">
             {rows.slice(0, n).map((p, i) => {
               const g = gh(p.id), v = VERIF[p.verification] ?? ["", ""];
+              const util = utilOf.get(p.id) ?? "";
               const site = p.website || p.links.find((l) => l.type === "website")?.url;
               const ghUrl = p.links.find((l) => l.type === "github")?.url;
               const flip = () => setFlipped(flipped === p.id ? null : p.id);
@@ -109,7 +118,7 @@ function RegistryPage() {
                   onKeyDown={(e) => { if ((e.key === "Enter" || e.key === " ") && e.target === e.currentTarget) { e.preventDefault(); flip(); } }}>
                   <div className="pc-inner">
                     <div className="pc-face pc-front">
-                      <div className="pc-top"><Logo p={p} /><div className="pc-id"><b>{p.name}</b><span><i className={`dot ${v[1]}`} /> {v[0]}</span></div><AnalyseBtn p={p} /></div>
+                      <div className="pc-top"><Logo p={p} /><div className="pc-id"><b>{p.name}</b>{util && <button type="button" className="pc-util" title={`${util} — one of ${p.utilities.length} utilities listed for ${p.name}. Click to filter the registry by this utility.`} onClick={(e) => { e.stopPropagation(); setN(60); set("util", s.util === util ? "" : util); }}>{util}</button>}<span><i className={`dot ${v[1]}`} /> {v[0]}</span></div><AnalyseBtn p={p} /></div>
                       <p className="pc-desc">{p.tagline?.text || p.descriptions[0]?.text || "No description in the source directories."}</p>
                       <div className="pc-tags">{tags(p).length ? tags(p).map((t) => <span key={t} className="pill">{t}</span>) : p.categories[0] ? <span className="pill">{p.categories[0]}</span> : <span className="na">none tagged</span>}</div>
                       <div className="pc-foot"><GitTag g={g} /><span className="pc-hint">Tap for details ↻</span></div>

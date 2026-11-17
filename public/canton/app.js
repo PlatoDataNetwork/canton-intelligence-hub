@@ -193,7 +193,7 @@ function overview() {
   const ixAssets = ixPrices ? Object.keys(ixPrices).length : null;
   const f = R.community.forum.stats;
   const caps = [
-    ['Project registry', 'live', `${num(c.canonical_projects)} canonical records merged from ${num(c.official_extracted)} official and ${num(c.wiki_extracted)} independent listings`, 'registry'],
+    ['Project Registry', 'live', `${num(c.canonical_projects)} canonical records merged from ${num(c.official_extracted)} official and ${num(c.wiki_extracted)} independent listings`, 'registry'],
     ['Project pages', 'live', 'Multi-angle research briefings, website captures, engineering, token markets, exports and evidence', 'registry'],
     ['GitHub intelligence', 'live', `${num(an.length)} repositories analysed from commit history; ${num(an.filter(r => r.activity).length)} with PR/issue data (API quota-limited)`, 'github'],
     ['Website & market intelligence', 'live', 'On-demand public metadata, screenshots and verified token markets for every registry project', 'registry'],
@@ -245,7 +245,7 @@ function registry(q) {
   ['util', 'role', 'stage', 'src'].forEach(k => { if (q.get(k) != null) state[{ util: 'regUtil', role: 'regRole', stage: 'regStage', src: 'regSrc' }[k]] = q.get(k); });
   const utils = [...new Set(R.projects.flatMap(p => p.utilities))].sort(), roles = [...new Set(R.projects.flatMap(p => p.roles))].sort();
   const opt = (v, l, cur) => `<option value="${esc(v)}"${v === cur ? ' selected' : ''}>${esc(l)}</option>`;
-  view.innerHTML = `<div class="eyebrow">Master ecosystem database</div><h1>Project registry</h1>
+  view.innerHTML = `<div class="eyebrow">Master ecosystem database</div><h1>Project Registry</h1>
   <p class="lede">One canonical record per project, merged from the official directory and the independent Canton Wiki. Records merge only on identical names, or same website domain plus a name prefix; everything else stays separate and is linked in the graph.</p>
   <div class="tools reg-tools">
     <div class="reg-search">
@@ -350,7 +350,7 @@ function legacyProject(id) {
   const links = [...p.links].sort((a, b) => typeOrder.indexOf(a.type) - typeOrder.indexOf(b.type));
   const missingLinks = ['website', 'docs', 'github', 'x', 'linkedin', 'discord', 'telegram', 'youtube'].filter(t => !p.links.some(l => l.type === t));
   const an = g.an.slice().sort((a, b) => b.analysis.windows['365d'].commits - a.analysis.windows['365d'].commits);
-  view.innerHTML = `<div class="crumb"><a href="#/registry">Project registry</a> / ${esc(p.name)}</div>
+  view.innerHTML = `<div class="crumb"><a href="#/registry">Project Registry</a> / ${esc(p.name)}</div>
   <div style="display:flex;gap:18px;align-items:flex-start;margin-bottom:20px">${logo(p, 'lg')}<div>
     <h1 style="margin:0">${esc(p.name)}</h1>
     <p class="lede" style="margin:4px 0 10px">${esc(p.tagline?.text || '')}${p.tagline ? ` <span class="src">· ${esc(p.tagline.source)}</span>` : ''}</p>
