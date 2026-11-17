@@ -131,6 +131,21 @@ export type Database = {
         }
         Relationships: []
       }
+      cipx_voucher_key: {
+        Row: {
+          id: number
+          secret: string
+        }
+        Insert: {
+          id?: number
+          secret: string
+        }
+        Update: {
+          id?: number
+          secret?: string
+        }
+        Relationships: []
+      }
       dashboard_docs: {
         Row: {
           collection: string
@@ -373,6 +388,18 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      claim_cipx_voucher: {
+        Args: {
+          _amount: number
+          _code: string
+          _display_name: string
+          _exp: number
+          _project_id: string
+          _sig: string
+          _wallet: string
+        }
+        Returns: number
+      }
       feed_rewritten_urls: { Args: { _urls: string[] }; Returns: string[] }
       genesis_passes_sold: { Args: { check_env?: string }; Returns: number }
       get_feed_article: { Args: { _url: string }; Returns: Json }
@@ -385,6 +412,7 @@ export type Database = {
         }
         Returns: undefined
       }
+      open_cipx_voucher: { Args: { _project_id: string }; Returns: Json }
       ready_article_urls: { Args: never; Returns: string[] }
     }
     Enums: {

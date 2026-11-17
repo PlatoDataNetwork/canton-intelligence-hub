@@ -1,8 +1,7 @@
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
-import { useServerFn } from "@tanstack/react-start";
 import { supabase } from "@/integrations/supabase/client";
-import { openVoucher, claimVoucher, type Voucher } from "@/lib/voucher.functions";
+type Voucher = { code: string; projectId: string; amount: number; exp: number; sig: string };
 
 const KEY = "cipx-voucher";
 type Step = "opening" | "reveal" | "auth" | "onboard" | "done";
@@ -19,7 +18,6 @@ export function VoucherOrb({ projectId, projectName }: { projectId: string; proj
 }
 
 function VoucherModal({ projectId, onClose }: { projectId: string; onClose: () => void }) {
-  const doOpen = useServerFn(openVoucher), doClaim = useServerFn(claimVoucher);
   const [step, setStep] = useState<Step>("opening");
   const [v, setV] = useState<Voucher | null>(null);
   const [err, setErr] = useState("");
@@ -32,7 +30,7 @@ function VoucherModal({ projectId, onClose }: { projectId: string; onClose: () =
     (async () => {
       try {
         const saved = JSON.parse(localStorage.getItem(KEY) || "null") as Voucher | null;
-        const voucher = saved && saved.exp > Date.now() ? saved : await doOpen({ data: { projectId } });
+        const voucher = saved && saved.exp > Date.now() ? saved : await (async () => { const r = await supabase.rpc("open_cipx_voucher", { _project_id: projectId }); if (r.error) throw r.error; return r.data as unknown as Voucher; })();
         localStorage.setItem(KEY, JSON.stringify(voucher));
         await new Promise((r) => setTimeout(r, 1400));
         if (live) { setV(voucher); setStep("reveal"); }
@@ -56,9 +54,9 @@ function VoucherModal({ projectId, onClose }: { projectId: string; onClose: () =
   const submit = async (e: React.FormEvent) => {
     e.preventDefault(); if (!v) return; setBusy(true); setErr("");
     try {
-      await doClaim({ data: { voucher: v, displayName: name || undefined, wallet, consent: true } });
+      const r = await supabase.rpc("claim_cipx_voucher", { _code: v.code, _project_id: v.projectId, _amount: v.amount, _exp: v.exp, _sig: v.sig, _display_name: name, _wallet: wallet.trim() }); if (r.error) throw new Error(r.error.message);
       localStorage.removeItem(KEY); setStep("done");
-    } catch (x) { setErr(x instanceof Error ? x.message.replace(/^.*?:\s(?=[A-Z])/, "") : "Could not save your claim."); }
+    } catch (x) { setErr(x instanceof Error ? x.message : "Could not save your claim."); }
     setBusy(false);
   };
 
