@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { SiteLayout, meta } from "@/components/site/SiteLayout";
 
 export const Route = createFileRoute("/about")({
-  head: () => meta("Our Mission — Canton Open Intelligence", "Why we are building free, open, sourced intelligence for the Canton Network community."),
+  head: () => meta("About — Canton Open Intelligence", "Why we are building free, open, sourced intelligence for the Canton Network community."),
   component: About,
 });
 
@@ -21,7 +21,7 @@ function About() {
   return (
     <SiteLayout>
       <section className="site-page-head">
-        <div className="site-eyebrow">Our mission</div>
+        <div className="site-eyebrow">About</div>
         <h1 className="site-h1" style={{ textAlign: "left" }}>Make Canton understandable<br /><em>to everyone.</em></h1>
         <p className="site-p">
           Canton Network connects institutions that would never share a single ledger — and lets them

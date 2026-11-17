@@ -9,7 +9,7 @@ import { BrandMark } from "@/components/BrandMark";
 import "@/agent/agent.css";
 
 const HEADER_LINKS = [
-  { to: "/about", label: "Mission" },
+  { to: "/about", label: "About" },
   { to: "/ecosystem", label: "Ecosystem" },
   { to: "/app/index", label: "Canton Index", app: true },
   { to: "/research", label: "Research" },
