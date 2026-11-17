@@ -298,7 +298,7 @@ html[data-theme=light] .ci-host{--bg:#f6f6f2;--panel:#ffffff;--panel2:#efefea;--
 .ci-host .pc-id b{display:block;font-weight:600;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ci-host .pc-id span{font-size:12px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
 .ci-host .pc-desc{margin:0;font-size:13px;color:var(--ink2);line-height:1.45;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;height:4.35em;flex:none}
-.ci-host .pc-tags{display:flex;flex-wrap:wrap;gap:5px;max-height:52px;overflow:hidden}
+.ci-host .pc-tags{display:flex;flex-wrap:wrap;gap:5px;max-height:47px;overflow:hidden}
 .ci-host .pc-hint{font-size:11px;color:var(--ink3)}
 .ci-host .pc-foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:8px}
 .ci-host .git-tag{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line2);border-radius:999px;padding:2px 9px;font-size:11px;color:var(--ink3);white-space:nowrap}
