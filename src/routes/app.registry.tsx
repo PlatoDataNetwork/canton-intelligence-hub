@@ -89,7 +89,7 @@ function RegistryPage() {
   const switchView = (v: "grid" | "list") => { setView(v); localStorage.setItem("ci-regview", v); };
   const tags = (p: Project) => [...p.roles.filter((r) => !r.startsWith("Apps (")), ...p.utilities].slice(0, 3);
   const more = rows.length > n && <div className="reg-more"><button className="more" onClick={() => setN(n + 60)}>Show {Math.min(60, rows.length - n)} more</button></div>;
-  const AnalyseBtn = ({ p }: { p: Project }) => <button className="pc-analyse" type="button" aria-label={`Analyse ${p.name}`} title={`Run a deeper analysis of ${p.name}`} onClick={(e) => { e.stopPropagation(); analyse(p, gh(p.id)); }}>Analyse</button>;
+  const AnalyseBtn = ({ p }: { p: Project }) => <button className="pc-analyse" type="button" aria-label={`Ask the Agent about ${p.name}`} title={`Ask the Agent about ${p.name}`} onClick={(e) => { e.stopPropagation(); analyse(p, gh(p.id)); }}>Agent</button>;
   /** Card control strip: MindMap, GitHub, Showcase, then the flip control at the right end. */
   const CornerIcons = ({ p, ghUrl, onFlip }: { p: Project; ghUrl: string | undefined; onFlip: () => void }) => {
     const hasSpot = spots.has(p.id);
@@ -115,13 +115,16 @@ function RegistryPage() {
       </div>
     );
   };
-  /** Card header row: logo at the left, control icons at the right. Identical on both faces. */
+  /** Card header: logo, then the name with the control icons floated at the right of the same line. */
   const TopRow = ({ p, ghUrl, onFlip }: { p: Project; ghUrl: string | undefined; onFlip: () => void }) => (
-    <div className="pc-top"><Logo p={p} /><CornerIcons p={p} ghUrl={ghUrl} onFlip={onFlip} /></div>
-  );
-  /** Name and one-word focus, on the line below the header row. Identical on both faces. */
-  const Head = ({ p }: { p: Project }) => (
-    <div className="pc-id"><b>{p.name}</b>{p.focus && <button type="button" className="pc-util" aria-pressed={focusF === p.focus} title={`${p.name} focuses on ${p.focus}. Click to show only ${p.focus} projects; click again to clear.`} onClick={(e) => { e.stopPropagation(); setN(60); setFocusF(focusF === p.focus ? "" : p.focus!); }}>{p.focus}</button>}</div>
+    <div className="pc-top">
+      <Logo p={p} />
+      <div className="pc-id">
+        <CornerIcons p={p} ghUrl={ghUrl} onFlip={onFlip} />
+        <b>{p.name}</b>
+        {p.focus && <button type="button" className="pc-util" aria-pressed={focusF === p.focus} title={`${p.name} focuses on ${p.focus}. Click to show only ${p.focus} projects; click again to clear.`} onClick={(e) => { e.stopPropagation(); setN(60); setFocusF(focusF === p.focus ? "" : p.focus!); }}>{p.focus}</button>}
+      </div>
+    </div>
   );
 
   return (
@@ -162,14 +165,12 @@ function RegistryPage() {
                   <div className="pc-inner">
                     <div className="pc-face pc-front">
                       <TopRow p={p} ghUrl={ghUrl} onFlip={flip} />
-                      <Head p={p} />
                       <p className="pc-desc">{p.card?.blurb || p.tagline?.text || p.descriptions[0]?.text || "No description in the source directories."}</p>
                       <div className="pc-tags">{cardTags(p).length ? cardTags(p).map((t) => <span key={t} className="pill">{t}</span>) : <span className="na">none tagged</span>}</div>
                       <div className="pc-actions"><Link className="pc-open" to="/app/$" params={{ _splat: `project/${p.id}` }}>Open project →</Link><AnalyseBtn p={p} /></div>
                     </div>
                     <div className="pc-face pc-back">
                       <TopRow p={p} ghUrl={ghUrl} onFlip={flip} />
-                      <Head p={p} />
                       <div className="pc-more">
                         <div><span>Adoption</span><b>{STAGE_LABEL[p.adoption.stage]}{p.adoption.news_mentions ? ` · ${p.adoption.news_mentions} news` : ""}</b></div>
                         <div><span>Public code</span><b>{g.repos ? `${g.score != null ? g.score.toFixed(1) : "—"} · ${g.repos} repos` : "none linked"}</b></div>
