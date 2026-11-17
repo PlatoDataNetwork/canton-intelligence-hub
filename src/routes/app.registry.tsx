@@ -15,7 +15,7 @@ const spotQuery = queryOptions({
   },
   staleTime: 60 * 60_000,
 });
-type S = { q?: string | undefined; src?: string | undefined; role?: string | undefined; util?: string | undefined; stage?: string | undefined; sort?: string | undefined };
+type S = { q?: string | undefined; src?: string | undefined; role?: string | undefined; util?: string | undefined; tag?: string | undefined; stage?: string | undefined; sort?: string | undefined };
 const str = (v: unknown) => (typeof v === "string" && v ? v : undefined);
 
 const T = "Project Registry — Canton Open Intelligence";
@@ -23,7 +23,7 @@ const D = "Every Canton ecosystem project in one record, merged from the officia
 export const Route = createFileRoute("/app/registry")({
   validateSearch: (s: Record<string, unknown>): S => {
     const o: S = {};
-    for (const k of ["q", "src", "role", "util", "stage", "sort"] as const) { const v = str(s[k]); if (v) o[k] = v; }
+    for (const k of ["q", "src", "role", "util", "tag", "stage", "sort"] as const) { const v = str(s[k]); if (v) o[k] = v; }
     return o;
   },
   head: () => ({ meta: [{ title: T }, { name: "description", content: D }, { property: "og:title", content: T }, { property: "og:description", content: D }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }] }),
@@ -35,6 +35,12 @@ export const Route = createFileRoute("/app/registry")({
 
 const num = (n: number) => n.toLocaleString("en-US");
 const hostOf = (u: string) => u.replace(/^https?:\/\//, "").replace(/\/.*$/, "");
+/** Exactly the tags a card displays: the AI card tags, else roles + utilities, else the first category. */
+const cardTags = (p: Project) => {
+  if (p.card) return p.card.tags;
+  const t = [...p.roles.filter((r) => !r.startsWith("Apps (")), ...p.utilities].slice(0, 3);
+  return t.length ? t : p.categories[0] ? [p.categories[0]] : [];
+};
 
 function Logo({ p }: { p: Project }) {
   const [bad, setBad] = useState(false);
@@ -62,9 +68,14 @@ function RegistryPage() {
   const utils = useMemo(() => [...new Set(data.projects.flatMap((p) => p.utilities))].sort(), [data]);
   const [focusF, setFocusF] = useState("");
   const roles = useMemo(() => [...new Set(data.projects.flatMap((p) => p.roles))].sort(), [data]);
+  const allTags = useMemo(() => {
+    const n = new Map<string, number>();
+    for (const p of data.projects) for (const t of cardTags(p)) n.set(t, (n.get(t) ?? 0) + 1);
+    return [...n].filter(([, c]) => c > 1).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([t]) => t);
+  }, [data]);
   const rows = useMemo(() => {
     const ql = (s.q || "").toLowerCase();
-    const r = data.projects.filter((p) => (!s.src || p.verification === s.src) && (!s.role || p.roles.includes(s.role)) && (!s.util || p.utilities.includes(s.util)) && (!focusF || p.focus === focusF) && (!s.stage || p.adoption.stage === s.stage) &&
+    const r = data.projects.filter((p) => (!s.src || p.verification === s.src) && (!s.role || p.roles.includes(s.role)) && (!s.util || p.utilities.includes(s.util)) && (!s.tag || cardTags(p).includes(s.tag)) && (!focusF || p.focus === focusF) && (!s.stage || p.adoption.stage === s.stage) &&
       (!ql || `${p.name} ${p.tagline?.text || ""} ${p.descriptions.map((d) => d.text).join(" ")} ${p.facts["Legal Name"]?.value || ""} ${(p.aliases || []).map((a) => a.name).join(" ")}`.toLowerCase().includes(ql)));
     const sorts: Record<string, (a: Project, b: Project) => number> = {
       name: (a, b) => a.name.localeCompare(b.name), complete: (a, b) => b.completeness - a.completeness,
@@ -73,7 +84,7 @@ function RegistryPage() {
     };
     return r.sort(sorts[sort] ?? sorts["name"]!);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [data, s.q, s.src, s.role, s.util, s.stage, sort, focusF]);
+  }, [data, s.q, s.src, s.role, s.util, s.tag, s.stage, sort, focusF]);
 
   const switchView = (v: "grid" | "list") => { setView(v); localStorage.setItem("ci-regview", v); };
   const tags = (p: Project) => [...p.roles.filter((r) => !r.startsWith("Apps (")), ...p.utilities].slice(0, 3);
@@ -121,6 +132,7 @@ function RegistryPage() {
           <select aria-label="Filter by source" value={s.src || ""} onChange={(e) => set("src", e.target.value)}><option value="">All sources</option>{Object.entries(VERIF).map(([k, v]) => <option key={k} value={k}>{v[0]}</option>)}</select>
           <select aria-label="Filter by role" value={s.role || ""} onChange={(e) => set("role", e.target.value)}><option value="">All roles</option>{roles.map((r) => <option key={r}>{r}</option>)}</select>
           <select aria-label="Filter by utility" value={s.util || ""} onChange={(e) => set("util", e.target.value)}><option value="">All utilities</option>{utils.map((r) => <option key={r}>{r}</option>)}</select>
+          <select aria-label="Filter by tag" value={s.tag || ""} onChange={(e) => { setN(60); set("tag", e.target.value); }}><option value="">All tags</option>{allTags.map((t) => <option key={t}>{t}</option>)}</select>
           <select aria-label="Filter by adoption stage" value={s.stage || ""} onChange={(e) => set("stage", e.target.value)}><option value="">Any adoption stage</option>{data.stages.map((x) => <option key={x} value={x}>{STAGE_LABEL[x]}</option>)}</select>
           <select aria-label="Sort projects" value={sort} onChange={(e) => set("sort", e.target.value === "name" ? "" : e.target.value)}>{[["name", "Sort: name"], ["complete", "Sort: record completeness"], ["stage", "Sort: adoption stage"], ["gh", "Sort: momentum"], ["rel", "Sort: relationships"]].map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select>
         </div>
@@ -143,7 +155,7 @@ function RegistryPage() {
                       <CornerIcons p={p} ghUrl={ghUrl} />
                       <div className="pc-top"><Logo p={p} /><div className="pc-id"><b>{p.name}</b>{p.focus && <button type="button" className="pc-util" aria-pressed={focusF === p.focus} title={`${p.name} focuses on ${p.focus}. Click to show only ${p.focus} projects; click again to clear.`} onClick={(e) => { e.stopPropagation(); setN(60); setFocusF(focusF === p.focus ? "" : p.focus!); }}>{p.focus}</button>}</div></div>
                       <p className="pc-desc">{p.card?.blurb || p.tagline?.text || p.descriptions[0]?.text || "No description in the source directories."}</p>
-                      <div className="pc-tags">{p.card ? p.card.tags.map((t) => <span key={t} className="pill">{t}</span>) : tags(p).length ? tags(p).map((t) => <span key={t} className="pill">{t}</span>) : p.categories[0] ? <span className="pill">{p.categories[0]}</span> : <span className="na">none tagged</span>}</div>
+                      <div className="pc-tags">{cardTags(p).length ? cardTags(p).map((t) => <span key={t} className="pill">{t}</span>) : <span className="na">none tagged</span>}</div>
                       <div className="pc-actions"><Link className="pc-open" to="/app/$" params={{ _splat: `project/${p.id}` }}>Open project →</Link><AnalyseBtn p={p} /></div>
                     </div>
                     <div className="pc-face pc-back">
