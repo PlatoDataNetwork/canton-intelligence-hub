@@ -61,6 +61,8 @@ import { Route as ApiPublicResearchSuggestRouteImport } from './routes/api/publi
 import { Route as ApiPublicWhitepaperPdfRouteImport } from './routes/api/public/whitepaper-pdf'
 import { Route as AppCipMediaIndexRouteImport } from './routes/app.cip-media.index'
 import { Route as AppCipMediaChannelRouteImport } from './routes/app.cip-media.$channel'
+import { Route as AppDevelopersIndexRouteImport } from './routes/app.developers.index'
+import { Route as AppDevelopersDevIdRouteImport } from './routes/app.developers.$devId'
 import { Route as AppFeedIndexRouteImport } from './routes/app.feed.index'
 import { Route as AppFeedSlugRouteImport } from './routes/app.feed.$slug'
 import { Route as AppResearchIndexRouteImport } from './routes/app.research.index'
@@ -333,6 +335,16 @@ const AppCipMediaChannelRoute = AppCipMediaChannelRouteImport.update({
   path: '/cip-media/$channel',
   getParentRoute: () => AppRoute,
 } as any)
+const AppDevelopersIndexRoute = AppDevelopersIndexRouteImport.update({
+  id: '/developers/',
+  path: '/developers/',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppDevelopersDevIdRoute = AppDevelopersDevIdRouteImport.update({
+  id: '/developers/$devId',
+  path: '/developers/$devId',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppFeedIndexRoute = AppFeedIndexRouteImport.update({
   id: '/feed/',
   path: '/feed/',
@@ -432,8 +444,10 @@ export interface FileRoutesByFullPath {
   '/api/public/research-suggest': typeof ApiPublicResearchSuggestRoute
   '/api/public/whitepaper-pdf': typeof ApiPublicWhitepaperPdfRoute
   '/app/cip-media/$channel': typeof AppCipMediaChannelRoute
+  '/app/developers/$devId': typeof AppDevelopersDevIdRoute
   '/app/feed/$slug': typeof AppFeedSlugRoute
   '/app/cip-media/': typeof AppCipMediaIndexRoute
+  '/app/developers/': typeof AppDevelopersIndexRoute
   '/app/feed/': typeof AppFeedIndexRoute
   '/app/research/': typeof AppResearchIndexRoute
   '/app/showcase/': typeof AppShowcaseIndexRoute
@@ -494,8 +508,10 @@ export interface FileRoutesByTo {
   '/api/public/research-suggest': typeof ApiPublicResearchSuggestRoute
   '/api/public/whitepaper-pdf': typeof ApiPublicWhitepaperPdfRoute
   '/app/cip-media/$channel': typeof AppCipMediaChannelRoute
+  '/app/developers/$devId': typeof AppDevelopersDevIdRoute
   '/app/feed/$slug': typeof AppFeedSlugRoute
   '/app/cip-media': typeof AppCipMediaIndexRoute
+  '/app/developers': typeof AppDevelopersIndexRoute
   '/app/feed': typeof AppFeedIndexRoute
   '/app/research': typeof AppResearchIndexRoute
   '/app/showcase': typeof AppShowcaseIndexRoute
@@ -558,8 +574,10 @@ export interface FileRoutesById {
   '/api/public/research-suggest': typeof ApiPublicResearchSuggestRoute
   '/api/public/whitepaper-pdf': typeof ApiPublicWhitepaperPdfRoute
   '/app/cip-media/$channel': typeof AppCipMediaChannelRoute
+  '/app/developers/$devId': typeof AppDevelopersDevIdRoute
   '/app/feed/$slug': typeof AppFeedSlugRoute
   '/app/cip-media/': typeof AppCipMediaIndexRoute
+  '/app/developers/': typeof AppDevelopersIndexRoute
   '/app/feed/': typeof AppFeedIndexRoute
   '/app/research/': typeof AppResearchIndexRoute
   '/app/showcase/': typeof AppShowcaseIndexRoute
@@ -623,8 +641,10 @@ export interface FileRouteTypes {
     | '/api/public/research-suggest'
     | '/api/public/whitepaper-pdf'
     | '/app/cip-media/$channel'
+    | '/app/developers/$devId'
     | '/app/feed/$slug'
     | '/app/cip-media/'
+    | '/app/developers/'
     | '/app/feed/'
     | '/app/research/'
     | '/app/showcase/'
@@ -685,8 +705,10 @@ export interface FileRouteTypes {
     | '/api/public/research-suggest'
     | '/api/public/whitepaper-pdf'
     | '/app/cip-media/$channel'
+    | '/app/developers/$devId'
     | '/app/feed/$slug'
     | '/app/cip-media'
+    | '/app/developers'
     | '/app/feed'
     | '/app/research'
     | '/app/showcase'
@@ -748,8 +770,10 @@ export interface FileRouteTypes {
     | '/api/public/research-suggest'
     | '/api/public/whitepaper-pdf'
     | '/app/cip-media/$channel'
+    | '/app/developers/$devId'
     | '/app/feed/$slug'
     | '/app/cip-media/'
+    | '/app/developers/'
     | '/app/feed/'
     | '/app/research/'
     | '/app/showcase/'
@@ -1170,6 +1194,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppCipMediaChannelRouteImport
       parentRoute: typeof AppRoute
     }
+    '/app/developers/': {
+      id: '/app/developers/'
+      path: '/developers'
+      fullPath: '/app/developers/'
+      preLoaderRoute: typeof AppDevelopersIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/developers/$devId': {
+      id: '/app/developers/$devId'
+      path: '/developers/$devId'
+      fullPath: '/app/developers/$devId'
+      preLoaderRoute: typeof AppDevelopersDevIdRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/app/feed/': {
       id: '/app/feed/'
       path: '/feed'
@@ -1250,8 +1288,10 @@ interface AppRouteChildren {
   AppValidatorsRoute: typeof AppValidatorsRoute
   AppIndexRoute: typeof AppIndexRoute
   AppCipMediaChannelRoute: typeof AppCipMediaChannelRoute
+  AppDevelopersDevIdRoute: typeof AppDevelopersDevIdRoute
   AppFeedSlugRoute: typeof AppFeedSlugRoute
   AppCipMediaIndexRoute: typeof AppCipMediaIndexRoute
+  AppDevelopersIndexRoute: typeof AppDevelopersIndexRoute
   AppFeedIndexRoute: typeof AppFeedIndexRoute
   AppResearchIndexRoute: typeof AppResearchIndexRoute
   AppShowcaseIndexRoute: typeof AppShowcaseIndexRoute
@@ -1273,8 +1313,10 @@ const AppRouteChildren: AppRouteChildren = {
   AppValidatorsRoute: AppValidatorsRoute,
   AppIndexRoute: AppIndexRoute,
   AppCipMediaChannelRoute: AppCipMediaChannelRoute,
+  AppDevelopersDevIdRoute: AppDevelopersDevIdRoute,
   AppFeedSlugRoute: AppFeedSlugRoute,
   AppCipMediaIndexRoute: AppCipMediaIndexRoute,
+  AppDevelopersIndexRoute: AppDevelopersIndexRoute,
   AppFeedIndexRoute: AppFeedIndexRoute,
   AppResearchIndexRoute: AppResearchIndexRoute,
   AppShowcaseIndexRoute: AppShowcaseIndexRoute,

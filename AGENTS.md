@@ -66,3 +66,4 @@ use the editor.
 - The feed scheduler hangs up about 4.5s after it fires, so `runFeedSync` must finish inside `RUN_BUDGET_MS`: it alternates its web and GitHub phases and `syncMuse` writes only briefings whose fingerprint changed. A run that overruns is aborted mid-flight, keeps its lock set and stores nothing.
 
 - The native `/app/validators` page paints from `public/canton/data/validators-startup.json` then refreshes through the cached `/api/public/explorer` proxy; ranking/status math lives in pure, tested `src/validators/validator-math.ts` so scores stay consistent.
+- The native `/app/developers` directory and `/app/developers/$devId` profiles read `public/canton/data/developers.json`, built by `scripts/developers-build.py` from github.json (merged by commit identity + name, e-mails stripped); re-run it after github-sync so profiles match the repo snapshot.
