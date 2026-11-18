@@ -24,7 +24,7 @@ export const Route = createFileRoute("/intelligence_/$slug")({
     const story = loaderData?.story;
     const url = `${SITE}/intelligence/${params.slug}`;
     const headline = story?.title || title(params.slug);
-    const t = `${headline} | Infiniti Intelligence`;
+    const t = `${headline} | Canton Intelligence`;
     const d = (story?.description || `${headline}. Canton Network intelligence with full source attribution from Canton Open Intelligence.`).replace(/\s+/g, " ").slice(0, 160);
     const published = story?.published_at || story?.fetched_at || undefined;
     const meta: Record<string, string>[] = [
@@ -57,7 +57,7 @@ export const Route = createFileRoute("/intelligence_/$slug")({
   component: Story,
 });
 
-const KIND: Record<string, string> = { github: "GitHub", muse: "INFINITI BRIEFING", search: "News", site: "Website" };
+const KIND: Record<string, string> = { github: "GitHub", muse: "CANTON BRIEFING", search: "News", site: "Website" };
 const fmt = (d: string | null) => (d ? new Date(d).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" }) : "Date unavailable");
 
 // Same topic rules and date stamp as the dashboard Signal Feed reader, so both pages match.
@@ -176,7 +176,7 @@ function Story() {
                 <div><dt>Publisher</dt><dd>{item.host ? <a href={`https://${item.host}`} target="_blank" rel="noopener noreferrer">{item.host}</a> : "The publisher did not list a web address."}</dd></div>
                 <div className="wide"><dt>Source URL</dt><dd>{item.url ? <a href={item.url} target="_blank" rel="noopener noreferrer">{item.url}</a> : "The feed did not publish this story's article address."}</dd></div>
               </dl>
-              <p className="dmca">Full attribution under the Digital Millennium Copyright Act (DMCA), 17 U.S.C. § 512: this article is an original report by Infiniti Intelligence that summarizes the reporting of the publishers named above, links to their original work, and reproduces no protected expression beyond brief factual reference and in-line attribution (“according to {item.host || "Source"}”). All rights in the underlying reporting remain with the publishers listed; nothing here implies endorsement by or affiliation with them. Rights holders may request correction, update or removal through the contact address published at infiniti.w3ai.io.</p>
+              <p className="dmca">Full attribution under the Digital Millennium Copyright Act (DMCA), 17 U.S.C. § 512: this article is an original report by Canton Intelligence that summarizes the reporting of the publishers named above, links to their original work, and reproduces no protected expression beyond brief factual reference and in-line attribution (“according to {item.host || "Source"}”). All rights in the underlying reporting remain with the publishers listed; nothing here implies endorsement by or affiliation with them. Rights holders may request correction, update or removal through the contact address published at infiniti.w3ai.io.</p>
             </section>
           </>
         )}

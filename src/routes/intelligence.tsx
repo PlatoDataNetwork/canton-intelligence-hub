@@ -7,12 +7,12 @@ import "@/components/dashboard/dashboard.css";
 import SNAPSHOT from "@/data/intel-snapshot.json";
 
 export const Route = createFileRoute("/intelligence")({
-  head: () => meta("Infiniti Intelligence — Canton Open Intelligence", "Infiniti Intelligence: the latest signals from Canton Network companies, their websites and their public code."),
+  head: () => meta("Canton Intelligence — Canton Open Intelligence", "Canton Intelligence: the latest signals from Canton Network companies, their websites and their public code."),
   component: Intelligence,
 });
 
 type Item = { id: string; url: string; title: string; description: string | null; host: string | null; source_type: string; published_at: string | null; fetched_at: string | null };
-const KIND: Record<string, string> = { github: "GitHub", muse: "Infiniti Briefing", search: "Infiniti Feed", site: "Website" };
+const KIND: Record<string, string> = { github: "GitHub", muse: "Canton Briefing", search: "Canton Feed", site: "Website" };
 
 function Intelligence() {
   const [items, setItems] = useState<Item[]>(SNAPSHOT as Item[]);
@@ -21,13 +21,13 @@ function Intelligence() {
   }, []);
   const docs = useMemo<ArchiveDoc[]>(() => (items || []).map((i) => ({
     id: i.id, kind: KIND[i.source_type] || i.source_type, date: i.published_at || i.fetched_at || "",
-    author: "Infiniti Intelligence", source: i.host || "Canton", title: i.title, desc: i.description || "",
+    author: "Canton Intelligence", source: i.host || "Canton", title: i.title, desc: i.description || "",
   })), [items]);
   const slugs = useMemo(() => new Map((items || []).map((i) => [i.id, slugOf(i.title)])), [items]);
   return (
     <SiteLayout>
       <section className="site-intel">
-        {<ResearchArchive items={docs} title="Infiniti Intelligence." lede="The latest from Canton companies, their websites and their public code, free for everyone." head="INTELLIGENCE ARCHIVE" storageKey="feed-view" art="android" hrefFor={(x) => `/intelligence/${slugs.get(x.id)}`} sourceDateFor="canton.w3ai.io" footDate={false} />}
+        {<ResearchArchive items={docs} title="Canton Intelligence." lede="The latest from Canton companies, their websites and their public code, free for everyone." head="INTELLIGENCE ARCHIVE" storageKey="feed-view" art="android" hrefFor={(x) => `/intelligence/${slugs.get(x.id)}`} sourceDateFor="canton.w3ai.io" footDate={false} />}
       </section>
     </SiteLayout>
   );
