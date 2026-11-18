@@ -1,7 +1,67 @@
-import { describe, expect, it } from "vitest";
-import { dueOwners, eventToRow, GITHUB_RESYNC_MS } from "@/research/feed-sync.server";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+
+const env = vi.hoisted(() => ({ state: {} as Record<string, unknown>, writes: [] as { table: string; rows: any }[] }));
+
+vi.mock("@/integrations/supabase/client.server", () => ({
+  supabaseAdmin: {
+    from: (table: string) => ({
+      select: () => ({ eq: () => ({ maybeSingle: async () => ({ data: table === "feed_sync_state" ? { value: env.state } : null }) }) }),
+      upsert: async (rows: any) => {
+        env.writes.push({ table, rows });
+        if (table === "feed_sync_state") env.state = rows.value;
+        return { error: null };
+      },
+    }),
+  },
+}));
+
+vi.mock("@/research/muse-sync.server", () => ({ syncMuse: vi.fn(async () => 0) }));
+vi.mock("@/research/feed.server", () => ({ scanCantonFeed: vi.fn(async () => ({ items: [], meta: { nextCursor: 7, failed: 0 } })) }));
+
+import { GITHUB_OWNERS_PER_RUN, GITHUB_RESYNC_MS, RUN_BUDGET_MS, WEB_BATCH, dueOwners, eventToRow, runFeedSync } from "@/research/feed-sync.server";
+import { scanCantonFeed } from "@/research/feed.server";
+import { syncMuse } from "@/research/muse-sync.server";
 
 const owners = [{ login: "a", projectIds: ["pa"] }, { login: "b", projectIds: ["pb"] }];
+
+const stateWrites = () => env.writes.filter((w) => w.table === "feed_sync_state").map((w) => w.rows.value);
+
+describe("scheduled feed run", () => {
+  beforeEach(() => {
+    env.state = {};
+    env.writes.length = 0;
+    vi.mocked(scanCantonFeed).mockClear();
+    vi.mocked(syncMuse).mockClear();
+    process.env["LOVABLE_API_KEY"] = "test-key";
+    process.env["GITHUB_API_KEY"] = "test-gh";
+    vi.stubGlobal("fetch", vi.fn(async () => new Response("[]", { status: 200 })));
+  });
+
+  it("pulls Muse first, scans websites inside the scheduler's patience and releases its lock", async () => {
+    const report = await runFeedSync();
+    if ("skipped" in report) throw new Error(`run was skipped: ${report.skipped}`);
+    expect(syncMuse).toHaveBeenCalledTimes(1);
+    expect(scanCantonFeed).toHaveBeenCalledTimes(1);
+    const options = vi.mocked(scanCantonFeed).mock.calls[0]![2];
+    expect(options?.batchSize).toBe(WEB_BATCH);
+    expect(options?.budgetMs).toBeGreaterThan(0);
+    expect(options?.budgetMs).toBeLessThanOrEqual(RUN_BUDGET_MS);
+    const last = stateWrites().at(-1) as { lockUntil: number; lastRun?: string };
+    expect(last.lockUntil).toBe(0);
+    expect(last.lastRun).toBeTruthy();
+    expect(report.muse).toBe(0);
+  });
+
+  it("alternates the slow phases so one run never stacks both", async () => {
+    await runFeedSync();
+    const second = await runFeedSync();
+    if ("skipped" in second) throw new Error(`run was skipped: ${second.skipped}`);
+    expect(scanCantonFeed).toHaveBeenCalledTimes(1);
+    expect(second.owners).toBe(GITHUB_OWNERS_PER_RUN);
+    expect((stateWrites().at(-1) as { ghSynced?: Record<string, string> }).ghSynced).toBeTruthy();
+  });
+});
+
 describe("GitHub feed sync", () => {
   it("syncs each account at most once per day", () => {
     const now = Date.parse("2026-11-12T12:00:00Z");

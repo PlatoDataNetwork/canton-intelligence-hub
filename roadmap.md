@@ -13,3 +13,4 @@
 - [x] Registry cards: icon row on its own top line, 10px less top gap, tags never clipped
 - [x] Registry card: logo+name and icons on one row
 - [x] Download PDF saves file directly (keeps language + formatting)
+- [ ] Muse briefings reaching the screen: scheduled sync was being cut off before it could store new stories; incremental Muse write + budgeted run written, needs tests green and a publish

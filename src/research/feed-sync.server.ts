@@ -5,10 +5,15 @@ import { scanCantonFeed, type FeedProject } from "./feed.server";
 
 type GhOwner = { login: string; projectIds: string[] };
 type Row = { id: string; url: string; title: string; description: string; host: string; source_type: string; project_ids: string[]; published_at: string | null; meta: Record<string, unknown> };
-type State = { webCursor?: number; ghSynced?: Record<string, string>; lockUntil?: number; lastRun?: string };
+type State = { webCursor?: number; ghSynced?: Record<string, string>; lockUntil?: number; lastRun?: string; phase?: "web" | "github" };
 
-export const GITHUB_OWNERS_PER_RUN = 25;
+export const GITHUB_OWNERS_PER_RUN = 6;
 export const GITHUB_RESYNC_MS = 20 * 3600_000;
+/** The scheduler stops waiting about 4.5s after it fires, so a run has to finish inside that. */
+export const RUN_BUDGET_MS = 3500;
+/** A run that dies mid-flight must not block the next one for ten minutes. */
+export const RUN_LOCK_MS = 90_000;
+export const WEB_BATCH = 6;
 const PROJECTS = (sources as { projects: FeedProject[] }).projects;
 const OWNERS = (sources as { github: GhOwner[] }).github;
 
@@ -48,21 +53,21 @@ export function eventToRow(e: GhEvent, owner: GhOwner): Row | null {
   return null;
 }
 
-async function ghFetch(path: string, anonymous = false) {
+async function ghFetch(path: string, anonymous = false, timeoutMs = 15_000) {
   const lov = process.env["LOVABLE_API_KEY"], gh = process.env["GITHUB_API_KEY"];
   if (!anonymous && (!lov || !gh)) throw new Error("GitHub connection is not configured");
   const headers: Record<string, string> = { Accept: "application/vnd.github+json", "User-Agent": "canton-signal-feed" };
   if (!anonymous) { headers["Authorization"] = `Bearer ${lov}`; headers["X-Connection-Api-Key"] = gh!; }
-  return fetch(`${anonymous ? "https://api.github.com/" : "https://connector-gateway.lovable.dev/github/"}${path}`, { headers, signal: AbortSignal.timeout(15_000) });
+  return fetch(`${anonymous ? "https://api.github.com/" : "https://connector-gateway.lovable.dev/github/"}${path}`, { headers, signal: AbortSignal.timeout(timeoutMs) });
 }
 
 /** Organisation activity lives under /orgs/{org}/events; personal accounts under /users. */
-async function githubEvents(login: string): Promise<GhEvent[] | null> {
+async function githubEvents(login: string, timeoutMs = 15_000): Promise<GhEvent[] | null> {
   const name = encodeURIComponent(login);
   for (const path of [`orgs/${name}/events?per_page=100`, `users/${name}/events/public?per_page=100`]) {
-    let res = await ghFetch(path);
+    let res = await ghFetch(path, false, timeoutMs);
     // Orgs with OAuth App restrictions still publish this data anonymously.
-    if (res.status === 403) res = await ghFetch(path, true);
+    if (res.status === 403) res = await ghFetch(path, true, timeoutMs);
     if (res.status === 404) continue;
     if (!res.ok) { console.error(`GitHub events ${login} [${res.status}]: ${(await res.text()).slice(0, 160)}`); return null; }
     return res.json();
@@ -76,31 +81,42 @@ export async function runFeedSync() {
   const state = ((st?.value as State) ?? {}) as State;
   const now = Date.now();
   if ((state.lockUntil ?? 0) > now) return { skipped: "another sync is running" };
-  await db.from("feed_sync_state").upsert({ key: "main", value: { ...state, lockUntil: now + 10 * 60_000 } as never, updated_at: new Date().toISOString() });
+  await db.from("feed_sync_state").upsert({ key: "main", value: { ...state, lockUntil: now + RUN_LOCK_MS } as never, updated_at: new Date().toISOString() });
 
   const report = { web: 0, github: 0, owners: 0, muse: 0, errors: 0 };
+  const started = Date.now();
+  const left = () => RUN_BUDGET_MS - (Date.now() - started);
   try {
-    // 0. Muse briefings, stored verbatim (never rewritten).
-    try { const { syncMuse } = await import("./muse-sync.server"); report.muse = await syncMuse(db, hashId); }
+    // 0. Muse briefings, stored verbatim (never rewritten) — only what is new or changed.
+    try { const { syncMuse } = await import("./muse-sync.server"); report.muse = await syncMuse(db, hashId, Math.max(500, Math.min(15_000, left()))); }
     catch (e) { console.error("Muse sync failed", (e as Error).message); report.errors++; }
 
-    // 1. Registry websites + Canton Network news, one rotating batch per run.
-    const web = await scanCantonFeed(PROJECTS, state.webCursor ?? 0);
-    const webRows: Row[] = web.items.map((i) => ({ id: hashId(i.url.split("#")[0]!.split("?")[0]!.replace(/\/$/, "").toLowerCase()), url: i.url, title: i.title, description: i.description, host: i.host, source_type: i.kind === "news" ? "news" : "web", project_ids: i.projectIds, published_at: Date.parse(i.age) ? new Date(i.age).toISOString() : null, meta: { favicon: i.favicon } }));
-    if (webRows.length) { const { error } = await db.from("feed_items").upsert(webRows as never, { onConflict: "id" }); if (error) throw error; }
-    report.web = webRows.length; report.errors += web.meta.failed;
-    state.webCursor = web.meta.nextCursor;
-
-    // 2. GitHub contributions: each connected account once per day.
-    const synced = { ...(state.ghSynced ?? {}) };
-    for (const owner of dueOwners(OWNERS, synced, now)) {
-      const events = await githubEvents(owner.login);
-      if (events === null) { report.errors++; continue; }
-      const rows = events.map((e) => eventToRow(e, owner)).filter((r): r is Row => !!r && !!r.url && !!r.title);
-      if (rows.length) { const { error } = await db.from("feed_items").upsert(rows as never, { onConflict: "id" }); if (error) throw error; }
-      synced[owner.login] = new Date().toISOString(); report.github += rows.length; report.owners++;
+    // The two slow phases alternate: one run scans registry websites, the next pulls
+    // GitHub activity, so no single run needs more time than the scheduler will wait.
+    const phase: "web" | "github" = state.phase === "web" ? "github" : "web";
+    if (phase === "web") {
+      // 1. Registry websites + Canton Network news, one rotating batch per run.
+      if (left() > 500) {
+        const web = await scanCantonFeed(PROJECTS, state.webCursor ?? 0, { batchSize: WEB_BATCH, budgetMs: Math.max(400, left() - 200) });
+        const webRows: Row[] = web.items.map((i) => ({ id: hashId(i.url.split("#")[0]!.split("?")[0]!.replace(/\/$/, "").toLowerCase()), url: i.url, title: i.title, description: i.description, host: i.host, source_type: i.kind === "news" ? "news" : "web", project_ids: i.projectIds, published_at: Date.parse(i.age) ? new Date(i.age).toISOString() : null, meta: { favicon: i.favicon } }));
+        if (webRows.length) { const { error } = await db.from("feed_items").upsert(webRows as never, { onConflict: "id" }); if (error) throw error; }
+        report.web = webRows.length; report.errors += web.meta.failed;
+        state.webCursor = web.meta.nextCursor;
+      }
+    } else {
+      // 2. GitHub contributions: each connected account once per day.
+      const synced = { ...(state.ghSynced ?? {}) };
+      for (const owner of dueOwners(OWNERS, synced, now, GITHUB_OWNERS_PER_RUN)) {
+        if (left() < 400) break;
+        const events = await githubEvents(owner.login, Math.max(300, Math.min(1500, left())));
+        if (events === null) { report.errors++; continue; }
+        const rows = events.map((e) => eventToRow(e, owner)).filter((r): r is Row => !!r && !!r.url && !!r.title);
+        if (rows.length) { const { error } = await db.from("feed_items").upsert(rows as never, { onConflict: "id" }); if (error) throw error; }
+        synced[owner.login] = new Date().toISOString(); report.github += rows.length; report.owners++;
+      }
+      state.ghSynced = synced;
     }
-    state.ghSynced = synced;
+    state.phase = phase;
   } finally {
     state.lockUntil = 0; state.lastRun = new Date().toISOString();
     await db.from("feed_sync_state").upsert({ key: "main", value: state as never, updated_at: new Date().toISOString() });

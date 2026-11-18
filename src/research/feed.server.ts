@@ -81,6 +81,10 @@ export function mergeFeedItems(items: FeedItem[]) {
 
 type ScanTask = { project: FeedProject | null; query: string };
 
+/** A scheduled run has to finish inside the caller's patience, so the scan can be
+   told how many companies to look at and how long it may keep starting searches. */
+export type ScanOptions = { batchSize?: number; timeoutMs?: number; budgetMs?: number };
+
 function taskFor(project: FeedProject | null): ScanTask {
   if (!project) return { project: null, query: '"Canton Network" latest news announcements partnerships launches' };
   const website = cleanHost(project.website);
@@ -90,24 +94,31 @@ function taskFor(project: FeedProject | null): ScanTask {
   };
 }
 
-export async function scanCantonFeed(projects: FeedProject[], cursor: number) {
-  const selected = selectFeedProjects(projects, cursor);
+export async function scanCantonFeed(projects: FeedProject[], cursor: number, options: ScanOptions = {}) {
+  const selected = selectFeedProjects(projects, cursor, options.batchSize ?? FEED_BATCH_SIZE);
   const tasks = [taskFor(null), ...selected.map((project) => taskFor(project))];
   const found: FeedItem[] = [];
+  const started = Date.now();
+  const budgetMs = options.budgetMs ?? Number.POSITIVE_INFINITY;
+  const timeoutMs = options.timeoutMs ?? 15_000;
+  const left = () => budgetMs - (Date.now() - started);
   let failed = 0;
   let next = 0;
+  let launched = 0;
 
   // Six slots match the server runtime's outbound connection budget.
   const worker = async () => {
     while (next < tasks.length) {
+      if (left() < 300) break;
       const index = next++;
+      launched += 1;
       const task = tasks[index]!;
       try {
         const sources = await searchYou(task.query, {
           count: task.project ? 5 : 10,
           freshness: "month",
           maxPerSite: 2,
-          signal: AbortSignal.timeout(15_000),
+          signal: AbortSignal.timeout(Math.max(200, Math.min(timeoutMs, left()))),
         });
         for (const source of sources) {
           const projectIds = matchingFeedProjects(source, projects);
@@ -125,12 +136,14 @@ export async function scanCantonFeed(projects: FeedProject[], cursor: number) {
   };
 
   await Promise.all(Array.from({ length: Math.min(6, tasks.length) }, () => worker()));
+  // The first task is the network-wide query, so the rest is what the cursor may move past.
+  const scanned = Math.max(0, Math.min(selected.length, launched - 1));
   return {
     items: mergeFeedItems(found).slice(0, 100),
     meta: {
       generatedAt: new Date().toISOString(),
-      nextCursor: projects.length ? (cursor + selected.length) % projects.length : 0,
-      scannedProjects: selected.map((project) => project.id),
+      nextCursor: projects.length ? (cursor + scanned) % projects.length : 0,
+      scannedProjects: selected.slice(0, scanned).map((project) => project.id),
       totalProjects: projects.length,
       failed,
     },

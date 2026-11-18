@@ -63,3 +63,4 @@ use the editor.
 - Legacy Overview renders from required local snapshots independently of optional live index/history requests; update only index fields when they arrive so a market-provider delay cannot block Terminal entry or reset navigation/scroll.
 - Registry Showcase-link availability is a non-suspending supplemental query; Galaxy reuses the host registry, and classic Index loads comparison history independently so unrelated data cannot gate ready content.
 - Calendar and company Market reuse prior observations during refresh; index reference history is bundled and optional derivatives are bounded so supplemental providers cannot delay ready data.
+- The feed scheduler hangs up about 4.5s after it fires, so `runFeedSync` must finish inside `RUN_BUDGET_MS`: it alternates its web and GitHub phases and `syncMuse` writes only briefings whose fingerprint changed. A run that overruns is aborted mid-flight, keeps its lock set and stores nothing.
