@@ -99,6 +99,13 @@
       "when": 1794924660420,
       "tag": "0013_cipx_voucher_rpcs",
       "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "7",
+      "when": 1795010336759,
+      "tag": "0014_deprecate_genesis_passes",
+      "breakpoints": true
     }
   ]
 }

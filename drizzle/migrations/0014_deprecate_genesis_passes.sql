@@ -1,0 +1,1 @@
+COMMENT ON TABLE public.genesis_passes IS 'DEPRECATED: payments removed; no longer used by the app.';

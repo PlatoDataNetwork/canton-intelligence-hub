@@ -58,16 +58,10 @@ export const SHORTCUTS: AppShortcut[] = [
   { path: "/comparison/bitcoin-indices", label: "CIP vs CF Benchmarks", icon: Scale, tone: "from-sky-500/30 to-cyan-500/10", description: "How the CIP is calculated vs CF Bitcoin Real-Time Index and other Bitcoin benchmarks.", cta: "Open" },
   { path: "/whitepaper", label: "CIP Whitepaper", icon: BookOpen, tone: "from-slate-500/30 to-zinc-500/10", description: "The full Saylor Index Protocol whitepaper.", cta: "Read" },
 
-  // ── Buy $CIP at the bottom of the CIP section ──
-  { path: "/buy-sip", label: "Buy $CIP", icon: Coins, tone: "from-cyan-500/30 to-sky-500/10", description: "Checkout flow to purchase $CIP tokens.", cta: "Buy" },
 
   // ── Remaining apps (not in the left menu) ──
   { path: "/polymarket", label: "Polymarket", icon: Target, tone: "from-fuchsia-500/30 to-pink-500/10", description: "Bitcoin-related prediction markets from Polymarket.", cta: "Open" },
   { path: "/kalshi", label: "Kalshi", icon: Target, tone: "from-emerald-500/30 to-teal-500/10", description: "CFTC-regulated event markets: BTC price, Fed decisions, macro & equities.", cta: "Open" },
-  { path: "/buy", label: "Buy $CIP", icon: Coins, tone: "from-cyan-500/30 to-sky-500/10", description: "Purchase $CIP tokens directly from the protocol.", cta: "Buy" },
-  { path: "/buy-btc", label: "Buy $BTC", icon: Bitcoin, tone: "from-amber-500/30 to-orange-500/10", description: "On-ramp into Bitcoin with card or bank transfer.", cta: "Buy" },
-  { path: "/trade?tab=buy", label: "Buy Crypto", icon: CreditCard, tone: "from-lime-500/30 to-emerald-500/10", description: "Buy major cryptocurrencies with fiat in seconds.", cta: "Buy" },
-  { path: "/trade?tab=sell", label: "Sell Crypto", icon: CreditCard, tone: "from-rose-500/30 to-pink-500/10", description: "Cash out crypto holdings to fiat.", cta: "Sell" },
   { path: "/trade?tab=swap", label: "Swap Crypto", icon: ArrowLeftRight, tone: "from-orange-500/30 to-amber-500/10", description: "Swap between hundreds of crypto assets.", cta: "Swap" },
   { path: "/trade?tab=defi", label: "DeFi", icon: ArrowLeftRight, tone: "from-violet-500/30 to-indigo-500/10", description: "Cross-chain DeFi swaps and routing.", cta: "Open" },
   { path: "/saylor-signal-feed-api", label: "Saylor Signal Feed API", icon: FileCode, tone: "from-orange-500/30 to-amber-500/10", description: "Plug the live Saylor Signal Feed into Claude, Cursor or ChatGPT as an MCP tool.", cta: "Open" },

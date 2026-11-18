@@ -52,7 +52,6 @@ function Home() {
           </p>
           <div className="site-ctas">
             <a href="/app" className="site-btn yellow">Enter the Terminal →</a>
-            <a href="/about" className="site-btn ghost">← Claim a Genesis Seat</a>
           </div>
         </div>
       </section>
