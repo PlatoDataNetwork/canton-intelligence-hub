@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Explorer first-screen snapshots and rate-limit recovery; related loading sweep preserves ready Calendar/company data and removes optional Index/feed request waterfalls.
 - [x] Loading sweep: optional data no longer blocks Overview, Registry, Galaxy or classic Index; required-data waits preserved.
 - [x] CIP backtesting: current basket and genuine history coverage; pure cost-aware engine; charts/tables/export; tests and desktop/mobile verification (draft only).
 - [x] Expand the CIP whitepaper with short-position dynamics, self-financing accounting, costs and risk mathematics; verify the reader without publishing.

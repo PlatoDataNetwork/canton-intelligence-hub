@@ -62,3 +62,4 @@ use the editor.
 - Research/white paper/deck PDFs are built client-side by `src/lib/pdf-export.ts` (exposed to the static scripts as `window.CantonPdfExport` via legacy-host, driven by `public/canton/pdf.js`) from the live DOM, so a translated page saves in that language; print is only the fallback.
 - Legacy Overview renders from required local snapshots independently of optional live index/history requests; update only index fields when they arrive so a market-provider delay cannot block Terminal entry or reset navigation/scroll.
 - Registry Showcase-link availability is a non-suspending supplemental query; Galaxy reuses the host registry, and classic Index loads comparison history independently so unrelated data cannot gate ready content.
+- Calendar and company Market reuse prior observations during refresh; index reference history is bundled and optional derivatives are bounded so supplemental providers cannot delay ready data.

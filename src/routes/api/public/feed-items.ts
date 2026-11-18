@@ -18,8 +18,10 @@ export const Route = createFileRoute("/api/public/feed-items")({
         // Only stories that already have a stored rewrite are shown.
         const urls = (data ?? []).map((d) => d.url).filter(Boolean);
         const ok = new Set<string>();
-        for (let i = 0; i < urls.length; i += 200) {
-          const { data: rows } = await db.rpc("feed_rewritten_urls", { _urls: urls.slice(i, i + 200) });
+        const batches = [];
+        for (let i = 0; i < urls.length; i += 200) batches.push(urls.slice(i, i + 200));
+        const rewritten = await Promise.all(batches.map(_urls => db.rpc('feed_rewritten_urls', { _urls })));
+        for (const { data: rows } of rewritten) {
           for (const r of (rows ?? []) as unknown as (string | { feed_rewritten_urls: string })[]) ok.add(typeof r === "string" ? r : r.feed_rewritten_urls);
         }
         const items = (data ?? []).filter((d) => ok.has(d.url));

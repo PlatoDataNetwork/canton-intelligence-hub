@@ -3,6 +3,7 @@ import { buildProtocol, eligibility, RULES, type Market, type Snapshot } from ".
 export { RULES } from "./cip-math";
 
 import { CANDIDATES } from "./cip-basket";
+import referenceHistory from '../../public/canton/data/canton-index-history.json';
 export { CANDIDATES } from "./cip-basket";
 
 
@@ -46,7 +47,8 @@ export async function cantonIndex(origin: string) {
   if (error) throw new Error("Market archive could not be read");
   const snapshots = (archived ?? []) as unknown as Snapshot[];
   let live: Market[] = [], liveError = false;
-  const oiPromise = fetchPerpsOI();
+  // Derivatives supplement the basket; never hold ready prices for this provider.
+  const oiPromise = Promise.race([fetchPerpsOI(), new Promise<Record<string, number>>(resolve => setTimeout(() => resolve({}), 1500))]);
   try { live = await fetchMarkets(); } catch { liveError = true; }
   const oi = await oiPromise;
   if (!snapshots.length && !live.length) throw new Error("No market observations available");
@@ -64,9 +66,8 @@ export async function cantonIndex(origin: string) {
     const inception = basis.find(s => s.day === built.series[0]?.d)?.markets.find(x => x.id === c.id)?.current_price;
     return { ...c, native: !!c.native, excluded: target ? null : eligibility(c, built.lastMarkets[c.id] ?? m) ?? "Not in latest daily basket", price: m?.current_price ?? null, change24h: m?.price_change_percentage_24h ?? null, changeSinceInception: inception && m ? (m.current_price / inception - 1) * 100 : null, marketCap: m?.market_cap ?? null, volume: m?.total_volume ?? null, fdv: (m as any)?.fully_diluted_valuation ?? null, circulating: (m as any)?.circulating_supply ?? null, totalSupply: (m as any)?.total_supply ?? null, openInterest: oi[c.id] ?? null, target, units: built.units[c.id] ?? 0, weight: marked && currentLevel ? (built.units[c.id] ?? 0) * (m?.current_price ?? 0) / currentLevel : target };
   });
-  const response = await fetch(new URL("/canton/data/canton-index-history.json", origin));
-  const history = await response.json() as { prices: Record<string, [number, number][]> };
-  const cc = (history.prices["canton-network"] ?? []).map(([t,p]) => ({ d: new Date(t).toISOString().slice(0,10), p }));
+  const history = referenceHistory;
+  const cc = (history.prices['canton-network'] ?? []).flatMap(point => { const [t, p] = point; return typeof t === 'number' && typeof p === 'number' ? [{ d: new Date(t).toISOString().slice(0,10), p }] : []; });
   if (quotes["canton-network"]) cc.push({ d: today, p: quotes["canton-network"].current_price });
   return { generated: new Date().toISOString(), rules: RULES, ...built, lastMarkets: undefined, cc, constituents, currentLevel, liveError, provisional: !snapshots.length, lastRebalance: last?.d ?? null, nextRebalance: new Date(Date.parse(today + "T00:00:00Z") + 86400_000).toISOString(), archivedDays: snapshots.length, token: { issued: false, reserveVerified: false, nav: null } };
 }

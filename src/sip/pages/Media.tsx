@@ -203,12 +203,9 @@ const Media = () => {
     setError(null);
     try {
       const bust = opts.force ? `&_=${Date.now()}` : "";
-      const url = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/youtube-feed?topic=${encodeURIComponent(topic)}${bust}`;
+      const url = `/api/public/sip/youtube-feed?topic=${encodeURIComponent(topic)}${bust}`;
       const res = await fetch(url, {
-        headers: {
-          apikey: import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY,
-          Authorization: `Bearer ${import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY}`,
-        },
+        signal: AbortSignal.timeout(15000),
       });
       const payload = (await res.json()) as { videos?: Video[]; fetchedAt?: string; error?: string };
       if (!res.ok || payload?.error) throw new Error(payload?.error || `HTTP ${res.status}`);
@@ -224,7 +221,7 @@ const Media = () => {
       }
     } catch (e) {
       setError(e instanceof Error ? e.message : "Failed to load videos");
-      setVideos([]);
+      setVideos(cached?.videos ?? []);
     } finally {
       setLoading(false);
     }

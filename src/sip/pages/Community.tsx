@@ -129,12 +129,9 @@ type IntegrationStatus = {
 type FeedResponse = { items: FeedItem[]; integration?: IntegrationStatus };
 
 export async function fetchFeed(topic: Topic): Promise<FeedResponse> {
-  const url = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/community-feed?topic=${encodeURIComponent(topic)}`;
+  const url = `/api/public/sip/community-feed?topic=${encodeURIComponent(topic)}`;
   const r = await fetch(url, {
-    headers: {
-      apikey: import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY,
-      Authorization: `Bearer ${import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY}`,
-    },
+    signal: AbortSignal.timeout(15000),
   });
   if (!r.ok) throw new Error(`Feed unavailable (${r.status})`);
   const json = await r.json();

@@ -4,6 +4,7 @@ let generation = 0;
 let refreshTimer, activeController;
 const observations = new Map();
 const refreshMs = 300000;
+let lastData = window.__cantonCalendarSnapshot || null;
 window.CantonCalendar = {
   destroy() { generation++; clearInterval(refreshTimer); activeController?.abort(); },
   async render({ view, esc }) {
@@ -11,7 +12,7 @@ window.CantonCalendar = {
     const run = ++generation;
     const now = new Date(), today = now.toISOString().slice(0,10);
     let month = new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),1)), mode = innerWidth < 600 ? 'agenda' : 'month', selected = null;
-    let data = null, query = '', network = '', type = '', status = '', loading = false;
+    let data = lastData ? JSON.parse(JSON.stringify(lastData)) : null, query = '', network = '', type = '', status = '', loading = false;
     view.innerHTML = '<div class="eyebrow">Signals</div><h1>Canton Calendar</h1><p class="lede">Loading official schedules…</p>';
     const dayKey = d => d.toISOString().slice(0,10);
     const dateLabel = (d, opts = {}) => new Date(d.length === 10 ? d+'T00:00:00Z' : d).toLocaleDateString('en-US',{timeZone:'UTC',month:'short',day:'numeric',...opts});
@@ -94,6 +95,8 @@ window.CantonCalendar = {
           ids.forEach(id=>observations.set(id,updated));return updated;
         });
         data=next;
+        lastData=JSON.parse(JSON.stringify(next));
+        window.__cantonCalendarSnapshot=lastData;
         selected=selected?data.events.find(e=>e.id===selected.id||(e.aliases||[]).includes(selected.id))||null:null;
         if(!selected)selected=data.events.filter(e=>e.start.slice(0,10)>=today&&e.status!=='Cancelled').sort((a,b)=>a.start.localeCompare(b.start))[0]||null;
         draw();
@@ -104,6 +107,7 @@ window.CantonCalendar = {
         else {view.innerHTML='<div class="eyebrow">Signals</div><h1>Canton Calendar</h1><p class="cal-error">Official schedules could not be loaded.</p><button class="action-btn" id="calRetry">Retry</button>';view.querySelector('#calRetry').onclick=load;}
       } finally {loading=false;}
     }
+    if(data)draw();
     await load();
     if(run===generation)refreshTimer=setInterval(()=>{if(!document.hidden)load();},refreshMs);
   }

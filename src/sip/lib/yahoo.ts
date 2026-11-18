@@ -4,8 +4,6 @@
 // shape is identical so components don't change.
 import { supabase } from "@/sip/sb";
 
-const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL as string;
-const ANON_KEY = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY as string;
 
 export interface YahooQuote {
   symbol: string;
@@ -49,17 +47,12 @@ export interface YahooChart {
   ts: number;
 }
 
-const fnUrl = (name: string) => `${SUPABASE_URL}/functions/v1/${name}`;
-
-const baseHeaders = {
-  Authorization: `Bearer ${ANON_KEY}`,
-  apikey: ANON_KEY,
-};
+const fnUrl = (name: string) => `/api/public/sip/${name}`;
 
 export async function fetchQuotes(ySymbols: string[]): Promise<YahooQuote[]> {
   if (ySymbols.length === 0) return [];
   const url = `${fnUrl("td-quotes")}?symbols=${encodeURIComponent(ySymbols.join(","))}`;
-  const res = await fetch(url, { headers: baseHeaders });
+  const res = await fetch(url, { signal: AbortSignal.timeout(15000) });
   if (!res.ok) throw new Error(`quotes ${res.status}`);
   const json = await res.json();
   return (json.quotes ?? []) as YahooQuote[];
@@ -81,7 +74,7 @@ export async function fetchChart(
     ts: Date.now(),
   };
   try {
-    const res = await fetch(url, { headers: baseHeaders });
+    const res = await fetch(url, { signal: AbortSignal.timeout(15000) });
     if (!res.ok) return empty;
     return (await res.json()) as YahooChart;
   } catch {

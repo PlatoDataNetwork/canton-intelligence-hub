@@ -272,12 +272,15 @@
     const valid = () => version === renderVersion && mount.isConnected && C.id === id && Number(C.state.marketDays || 365) === days && (selectedAssets[C.id] || MARKET_ASSETS[C.id])?.id === key;
     try {
       let m = cache.market.get(key);
-      if (!m || Date.now() - m.fetched > 5 * 60e3) {
-        const rows = await fetchJson(`/api/public/market-data?kind=markets&id=${encodeURIComponent(key)}`);
-        if (!rows.length) throw new Error('The selected asset is no longer returned by the public market endpoint.');
-        m = { data: rows[0], fetched: Date.now() }; cache.market.set(key, m);
-      }
       const chartKey = `${key}:${days}`;
+      if (m && valid()) { mount.innerHTML = marketHtml(m.data, cache.chart.get(chartKey)?.data, asset, days); bindMarketPeriod(); }
+      if (!m || Date.now() - m.fetched > 5 * 60e3) {
+        try {
+          const rows = await fetchJson(`/api/public/market-data?kind=markets&id=${encodeURIComponent(key)}`);
+          if (!rows.length) throw new Error('The selected asset is no longer returned by the public market endpoint.');
+          m = { data: rows[0], fetched: Date.now() }; cache.market.set(key, m);
+        } catch (error) { if (!m) throw error; }
+      }
       if (!valid()) return;
       mount.innerHTML = marketHtml(m.data, cache.chart.get(chartKey)?.data, asset, days);
       bindMarketPeriod();
