@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Loading sweep: optional data no longer blocks Overview, Registry, Galaxy or classic Index; required-data waits preserved.
 - [x] CIP backtesting: current basket and genuine history coverage; pure cost-aware engine; charts/tables/export; tests and desktop/mobile verification (draft only).
 - [x] Expand the CIP whitepaper with short-position dynamics, self-financing accounting, costs and risk mathematics; verify the reader without publishing.
 - [x] Redesign CIP whitepaper equations and explain self-financing assumptions; verify desktop/mobile and portfolio identities.

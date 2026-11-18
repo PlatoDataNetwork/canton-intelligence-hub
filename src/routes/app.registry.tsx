@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
+import { queryOptions, useQuery, useSuspenseQuery } from "@tanstack/react-query";
 import { loadRegistryData, STAGE_LABEL, VERIF, type Gh, type Project } from "@/components/dashboard/registry-data";
 
 const regQuery = queryOptions({ queryKey: ["registry-data"], queryFn: loadRegistryData, staleTime: 60 * 60_000 });
@@ -28,7 +28,10 @@ export const Route = createFileRoute("/app/registry")({
   },
   head: () => ({ meta: [{ title: T }, { name: "description", content: D }, { property: "og:title", content: T }, { property: "og:description", content: D }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }] }),
   ssr: false,
-  loader: ({ context }) => Promise.all([context.queryClient.ensureQueryData(regQuery), context.queryClient.ensureQueryData(spotQuery)]),
+  loader: ({ context }) => {
+    void context.queryClient.prefetchQuery(spotQuery);
+    return context.queryClient.ensureQueryData(regQuery);
+  },
   component: RegistryPage,
   errorComponent: ({ error }) => <main><h1>Project Registry</h1><p className="lede">{error instanceof Error ? error.message : "Could not load the registry."}</p></main>,
 });
@@ -54,7 +57,8 @@ function analyse(p: Project, g: Gh) {
 
 function RegistryPage() {
   const data = useSuspenseQuery(regQuery).data;
-  const spots = useSuspenseQuery(spotQuery).data;
+  // Showcase availability supplements the cards; it must not suspend the directory.
+  const spots = useQuery(spotQuery).data;
   const s = Route.useSearch();
   const navigate = useNavigate({ from: "/app/registry" });
   const set = (k: keyof S, v: string) => navigate({ search: (prev: S) => ({ ...prev, [k]: v || undefined }), replace: true });
@@ -92,7 +96,7 @@ function RegistryPage() {
   const AnalyseBtn = ({ p }: { p: Project }) => <button className="pc-analyse" type="button" aria-label={`Ask the Agent about ${p.name}`} title={`Ask the Agent about ${p.name}`} onClick={(e) => { e.stopPropagation(); analyse(p, gh(p.id)); }}>Agent</button>;
   /** Card control strip: MindMap, GitHub, Showcase, then the flip control at the right end. */
   const CornerIcons = ({ p, ghUrl, onFlip }: { p: Project; ghUrl: string | undefined; onFlip: () => void }) => {
-    const hasSpot = spots.has(p.id);
+    const hasSpot = spots?.has(p.id) ?? false;
     const stop = (e: React.SyntheticEvent) => e.stopPropagation();
     return (
       <div className="pc-icons">
