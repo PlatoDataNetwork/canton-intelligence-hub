@@ -64,3 +64,5 @@ use the editor.
 - Registry Showcase-link availability is a non-suspending supplemental query; Galaxy reuses the host registry, and classic Index loads comparison history independently so unrelated data cannot gate ready content.
 - Calendar and company Market reuse prior observations during refresh; index reference history is bundled and optional derivatives are bounded so supplemental providers cannot delay ready data.
 - The feed scheduler hangs up about 4.5s after it fires, so `runFeedSync` must finish inside `RUN_BUDGET_MS`: it alternates its web and GitHub phases and `syncMuse` writes only briefings whose fingerprint changed. A run that overruns is aborted mid-flight, keeps its lock set and stores nothing.
+
+- The native `/app/validators` page paints from `public/canton/data/validators-startup.json` then refreshes through the cached `/api/public/explorer` proxy; ranking/status math lives in pure, tested `src/validators/validator-math.ts` so scores stay consistent.
