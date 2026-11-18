@@ -35,6 +35,7 @@ import { Route as AppCipIndexRouteImport } from './routes/app.cip-index'
 import { Route as AppCipOracleRouteImport } from './routes/app.cip-oracle'
 import { Route as AppCipSentimentRouteImport } from './routes/app.cip-sentiment'
 import { Route as AppCipStackRouteImport } from './routes/app.cip-stack'
+import { Route as AppDeckRouteImport } from './routes/app.deck'
 import { Route as AppRegistryRouteImport } from './routes/app.registry'
 import { Route as AppSearchRouteImport } from './routes/app.search'
 import { Route as AppValidatorsRouteImport } from './routes/app.validators'
@@ -202,6 +203,11 @@ const AppCipSentimentRoute = AppCipSentimentRouteImport.update({
 const AppCipStackRoute = AppCipStackRouteImport.update({
   id: '/cip-stack',
   path: '/cip-stack',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppDeckRoute = AppDeckRouteImport.update({
+  id: '/deck',
+  path: '/deck',
   getParentRoute: () => AppRoute,
 } as any)
 const AppRegistryRoute = AppRegistryRouteImport.update({
@@ -417,6 +423,7 @@ export interface FileRoutesByFullPath {
   '/app/cip-oracle': typeof AppCipOracleRoute
   '/app/cip-sentiment': typeof AppCipSentimentRoute
   '/app/cip-stack': typeof AppCipStackRoute
+  '/app/deck': typeof AppDeckRoute
   '/app/index': typeof AppChar91indexChar93Route
   '/app/registry': typeof AppRegistryRoute
   '/app/search': typeof AppSearchRoute
@@ -481,6 +488,7 @@ export interface FileRoutesByTo {
   '/app/cip-oracle': typeof AppCipOracleRoute
   '/app/cip-sentiment': typeof AppCipSentimentRoute
   '/app/cip-stack': typeof AppCipStackRoute
+  '/app/deck': typeof AppDeckRoute
   '/app/index': typeof AppChar91indexChar93Route
   '/app/registry': typeof AppRegistryRoute
   '/app/search': typeof AppSearchRoute
@@ -547,6 +555,7 @@ export interface FileRoutesById {
   '/app/cip-oracle': typeof AppCipOracleRoute
   '/app/cip-sentiment': typeof AppCipSentimentRoute
   '/app/cip-stack': typeof AppCipStackRoute
+  '/app/deck': typeof AppDeckRoute
   '/app/index': typeof AppChar91indexChar93Route
   '/app/registry': typeof AppRegistryRoute
   '/app/search': typeof AppSearchRoute
@@ -614,6 +623,7 @@ export interface FileRouteTypes {
     | '/app/cip-oracle'
     | '/app/cip-sentiment'
     | '/app/cip-stack'
+    | '/app/deck'
     | '/app/index'
     | '/app/registry'
     | '/app/search'
@@ -678,6 +688,7 @@ export interface FileRouteTypes {
     | '/app/cip-oracle'
     | '/app/cip-sentiment'
     | '/app/cip-stack'
+    | '/app/deck'
     | '/app/index'
     | '/app/registry'
     | '/app/search'
@@ -743,6 +754,7 @@ export interface FileRouteTypes {
     | '/app/cip-oracle'
     | '/app/cip-sentiment'
     | '/app/cip-stack'
+    | '/app/deck'
     | '/app/index'
     | '/app/registry'
     | '/app/search'
@@ -1010,6 +1022,13 @@ declare module '@tanstack/react-router' {
       path: '/cip-stack'
       fullPath: '/app/cip-stack'
       preLoaderRoute: typeof AppCipStackRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/deck': {
+      id: '/app/deck'
+      path: '/deck'
+      fullPath: '/app/deck'
+      preLoaderRoute: typeof AppDeckRouteImport
       parentRoute: typeof AppRoute
     }
     '/app/registry': {
@@ -1282,6 +1301,7 @@ interface AppRouteChildren {
   AppCipOracleRoute: typeof AppCipOracleRoute
   AppCipSentimentRoute: typeof AppCipSentimentRoute
   AppCipStackRoute: typeof AppCipStackRoute
+  AppDeckRoute: typeof AppDeckRoute
   AppChar91indexChar93Route: typeof AppChar91indexChar93Route
   AppRegistryRoute: typeof AppRegistryRoute
   AppSearchRoute: typeof AppSearchRoute
@@ -1307,6 +1327,7 @@ const AppRouteChildren: AppRouteChildren = {
   AppCipOracleRoute: AppCipOracleRoute,
   AppCipSentimentRoute: AppCipSentimentRoute,
   AppCipStackRoute: AppCipStackRoute,
+  AppDeckRoute: AppDeckRoute,
   AppChar91indexChar93Route: AppChar91indexChar93Route,
   AppRegistryRoute: AppRegistryRoute,
   AppSearchRoute: AppSearchRoute,

@@ -1,0 +1,29 @@
+.dkx{max-width:1200px;margin:0 auto;padding:8px 0 40px}
+.dkx-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.dkx-head h1{margin:4px 0}
+.dkx-stage{position:relative;aspect-ratio:16/9;background:#0b0b0b;border:1px solid rgba(230,255,106,.25);border-radius:14px;overflow:hidden;box-shadow:0 20px 60px -30px rgba(230,255,106,.35)}
+.dkx-stage.full,.dkx-stage:fullscreen{border-radius:0;border:0;aspect-ratio:auto;display:flex;align-items:center;justify-content:center}
+.dkx-slide{width:100%;height:100%;object-fit:contain;display:block;animation:dkxIn .45s ease}
+@keyframes dkxIn{from{opacity:0;transform:scale(.985)}to{opacity:1;transform:none}}
+.dkx-progress{position:absolute;top:0;left:0;right:0;height:3px;background:rgba(255,255,255,.08);z-index:2}
+.dkx-progress span{display:block;height:100%;background:#e6ff6a;transition:width .35s ease}
+.dkx-hot{position:absolute;top:0;bottom:0;width:18%;border:0;background:transparent;color:#e6ff6a;font-size:56px;opacity:0;cursor:pointer;transition:opacity .2s,background .2s}
+.dkx-hot.l{left:0}.dkx-hot.r{right:0}
+.dkx-hot.l:hover{opacity:1;background:linear-gradient(90deg,rgba(0,0,0,.45),transparent)}
+.dkx-hot.r:hover{opacity:1;background:linear-gradient(270deg,rgba(0,0,0,.45),transparent)}
+.dkx-hot:disabled{display:none}
+.dkx-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0}
+.dkx-count{font-variant-numeric:tabular-nums;color:#e6ff6a;font-weight:700}
+.dkx-title{flex:1;min-width:200px}
+.dkx-btn{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;border:1px solid rgba(128,128,128,.4);background:transparent;color:inherit;font:inherit;font-size:13px;cursor:pointer;text-decoration:none;transition:border-color .2s,color .2s}
+.dkx-btn:hover{border-color:#e6ff6a;color:#e6ff6a}
+.dkx-btn.primary{background:#e6ff6a;color:#0b0b0b;border-color:#e6ff6a;font-weight:600}
+.dkx-btn.primary:hover{color:#0b0b0b;filter:brightness(1.05)}
+.dkx-thumbs{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 10px;scroll-snap-type:x mandatory}
+.dkx-thumbs button{position:relative;flex:0 0 150px;aspect-ratio:16/9;padding:0;border:2px solid transparent;border-radius:8px;overflow:hidden;background:#111;cursor:pointer;opacity:.6;transition:opacity .2s,border-color .2s,transform .2s;scroll-snap-align:center}
+.dkx-thumbs button:hover{opacity:1;transform:translateY(-2px)}
+.dkx-thumbs button.on{opacity:1;border-color:#e6ff6a}
+.dkx-thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+.dkx-thumbs span{position:absolute;left:6px;bottom:4px;font-size:11px;font-weight:700;color:#e6ff6a;text-shadow:0 1px 3px #000}
+.dkx-hint{font-size:12px;opacity:.6}
+@media (max-width:640px){.dkx-thumbs button{flex-basis:110px}.dkx-hot{opacity:.7;font-size:40px}}
