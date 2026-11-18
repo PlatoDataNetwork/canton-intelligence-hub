@@ -71,7 +71,6 @@ import { Route as AppShowcaseIndexRouteImport } from './routes/app.showcase.inde
 import { Route as AppSpotlightIndexRouteImport } from './routes/app.spotlight.index'
 import { Route as AppWhitepapersIndexRouteImport } from './routes/app.whitepapers.index'
 import { Route as ApiPublicAiProxySplatRouteImport } from './routes/api/public/ai-proxy/$'
-import { Route as ApiPublicPaymentsWebhookRouteImport } from './routes/api/public/payments/webhook'
 import { Route as ApiPublicSipFnRouteImport } from './routes/api/public/sip.$fn'
 
 const IndexRoute = IndexRouteImport.update({
@@ -386,12 +385,6 @@ const ApiPublicAiProxySplatRoute = ApiPublicAiProxySplatRouteImport.update({
   path: '/api/public/ai-proxy/$',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiPublicPaymentsWebhookRoute =
-  ApiPublicPaymentsWebhookRouteImport.update({
-    id: '/api/public/payments/webhook',
-    path: '/api/public/payments/webhook',
-    getParentRoute: () => rootRouteImport,
-  } as any)
 const ApiPublicSipFnRoute = ApiPublicSipFnRouteImport.update({
   id: '/api/public/sip/$fn',
   path: '/api/public/sip/$fn',
@@ -461,7 +454,6 @@ export interface FileRoutesByFullPath {
   '/app/spotlight/': typeof AppSpotlightIndexRoute
   '/app/whitepapers/': typeof AppWhitepapersIndexRoute
   '/api/public/ai-proxy/$': typeof ApiPublicAiProxySplatRoute
-  '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
   '/api/public/sip/$fn': typeof ApiPublicSipFnRoute
 }
 export interface FileRoutesByTo {
@@ -526,7 +518,6 @@ export interface FileRoutesByTo {
   '/app/spotlight': typeof AppSpotlightIndexRoute
   '/app/whitepapers': typeof AppWhitepapersIndexRoute
   '/api/public/ai-proxy/$': typeof ApiPublicAiProxySplatRoute
-  '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
   '/api/public/sip/$fn': typeof ApiPublicSipFnRoute
 }
 export interface FileRoutesById {
@@ -593,7 +584,6 @@ export interface FileRoutesById {
   '/app/spotlight/': typeof AppSpotlightIndexRoute
   '/app/whitepapers/': typeof AppWhitepapersIndexRoute
   '/api/public/ai-proxy/$': typeof ApiPublicAiProxySplatRoute
-  '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
   '/api/public/sip/$fn': typeof ApiPublicSipFnRoute
 }
 export interface FileRouteTypes {
@@ -661,7 +651,6 @@ export interface FileRouteTypes {
     | '/app/spotlight/'
     | '/app/whitepapers/'
     | '/api/public/ai-proxy/$'
-    | '/api/public/payments/webhook'
     | '/api/public/sip/$fn'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -726,7 +715,6 @@ export interface FileRouteTypes {
     | '/app/spotlight'
     | '/app/whitepapers'
     | '/api/public/ai-proxy/$'
-    | '/api/public/payments/webhook'
     | '/api/public/sip/$fn'
   id:
     | '__root__'
@@ -792,7 +780,6 @@ export interface FileRouteTypes {
     | '/app/spotlight/'
     | '/app/whitepapers/'
     | '/api/public/ai-proxy/$'
-    | '/api/public/payments/webhook'
     | '/api/public/sip/$fn'
   fileRoutesById: FileRoutesById
 }
@@ -836,7 +823,6 @@ export interface RootRouteChildren {
   ApiPublicResearchSuggestRoute: typeof ApiPublicResearchSuggestRoute
   ApiPublicWhitepaperPdfRoute: typeof ApiPublicWhitepaperPdfRoute
   ApiPublicAiProxySplatRoute: typeof ApiPublicAiProxySplatRoute
-  ApiPublicPaymentsWebhookRoute: typeof ApiPublicPaymentsWebhookRoute
   ApiPublicSipFnRoute: typeof ApiPublicSipFnRoute
 }
 
@@ -1276,13 +1262,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicAiProxySplatRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/public/payments/webhook': {
-      id: '/api/public/payments/webhook'
-      path: '/api/public/payments/webhook'
-      fullPath: '/api/public/payments/webhook'
-      preLoaderRoute: typeof ApiPublicPaymentsWebhookRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/api/public/sip/$fn': {
       id: '/api/public/sip/$fn'
       path: '/api/public/sip/$fn'
@@ -1388,7 +1367,6 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicResearchSuggestRoute: ApiPublicResearchSuggestRoute,
   ApiPublicWhitepaperPdfRoute: ApiPublicWhitepaperPdfRoute,
   ApiPublicAiProxySplatRoute: ApiPublicAiProxySplatRoute,
-  ApiPublicPaymentsWebhookRoute: ApiPublicPaymentsWebhookRoute,
   ApiPublicSipFnRoute: ApiPublicSipFnRoute,
 }
 export const routeTree = rootRouteImport
