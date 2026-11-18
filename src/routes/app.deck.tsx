@@ -72,8 +72,8 @@ function DeckPage() {
         <a className="dkx-btn" href={pdf.url} download="CantonSignals-Deck.pdf">Download PDF ↓</a>
       </header>
       <div className={`dkx-stage${full ? " full" : ""}`} ref={stage}
-        onTouchStart={(e) => { sx.current = e.touches[0].clientX; }}
-        onTouchEnd={(e) => { if (sx.current == null) return; const dx = e.changedTouches[0].clientX - sx.current; sx.current = null; if (Math.abs(dx) > 50) go(i + (dx < 0 ? 1 : -1)); }}>
+        onTouchStart={(e) => { sx.current = e.touches[0]?.clientX ?? null; }}
+        onTouchEnd={(e) => { if (sx.current == null) return; const dx = (e.changedTouches[0]?.clientX ?? sx.current) - sx.current; sx.current = null; if (Math.abs(dx) > 50) go(i + (dx < 0 ? 1 : -1)); }}>
         <div className="dkx-progress"><span style={{ width: `${((i + 1) / n) * 100}%` }} /></div>
         <img key={i} src={imgs[i]} alt={`Slide ${i + 1}: ${title}`} className="dkx-slide" />
         <button className="dkx-hot l" aria-label="Previous slide" onClick={() => go(i - 1)} disabled={i === 0}>‹</button>
