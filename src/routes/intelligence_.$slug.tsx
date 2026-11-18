@@ -81,13 +81,22 @@ function stamp(d: string | null) {
   return `${dt.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })} · ${dt.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZoneName: "short" })}`;
 }
 
-function inline(s: string): ReactNode[] {
+// Bare web addresses become links too, so every URL in a story is clickable.
+export function inline(s: string): ReactNode[] {
   const out: ReactNode[] = [];
-  const re = /\[([^\]]+)\]\((https?:[^)\s]+)\)|\*\*([^*]+)\*\*/g;
+  const re = /\[([^\]]+)\]\((https?:[^)\s]+)\)|\*\*([^*]+)\*\*|(https?:\/\/[^\s<]+|www\.[^\s<]+)/g;
   let last = 0, m: RegExpExecArray | null, k = 0;
   while ((m = re.exec(s))) {
     if (m.index > last) out.push(s.slice(last, m.index));
-    out.push(m[1] ? <a key={k++} href={m[2]} target="_blank" rel="noopener noreferrer">{m[1]}</a> : <strong key={k++}>{m[3]}</strong>);
+    if (m[1]) out.push(<a key={k++} href={m[2]} target="_blank" rel="noopener noreferrer">{m[1]}</a>);
+    else if (m[3]) out.push(<strong key={k++}>{m[3]}</strong>);
+    else {
+      const raw = m[4] ?? "";
+      const trail = raw.match(/[.,;:!?)\]]+$/)?.[0] ?? "";
+      const url = raw.slice(0, raw.length - trail.length);
+      out.push(<a key={k++} href={url.startsWith("www.") ? `https://${url}` : url} target="_blank" rel="noopener noreferrer">{url}</a>);
+      if (trail) out.push(trail);
+    }
     last = re.lastIndex;
   }
   out.push(s.slice(last));
@@ -164,7 +173,7 @@ function Story() {
             <div className="site-eyebrow">{KIND[item.source_type] || item.source_type} · {fmt(item.published_at || item.fetched_at)}</div>
             <h1 className="site-h1" style={{ textAlign: "left", fontSize: "clamp(28px, 4vw, 44px)" }}>{item.title}</h1>
             <p className="site-p">{item.host ? `${item.host} · ` : ""}<a href={item.url} target="_blank" rel="noopener noreferrer">Read at source ↗</a></p>
-            {item.description && <p className="site-p" style={{ fontSize: 17 }}>{item.description}</p>}
+            {item.description && <p className="site-p" style={{ fontSize: 17 }}>{inline(item.description)}</p>}
             <div style={{ marginTop: 24 }}>
               {!article && !artErr && <div className="feed-article-skeleton" aria-busy="true" aria-label="Loading article" style={{ display: "grid", gap: 12 }}>{[100, 94, 97, 60].map((w) => <i key={w} style={{ display: "block", height: 12, width: `${w}%`, borderRadius: 6, background: "var(--border)", opacity: 0.5 }} />)}</div>}
               {artErr && <p className="site-p">Full article unavailable: {artErr}</p>}

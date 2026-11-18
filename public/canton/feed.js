@@ -114,12 +114,21 @@
       localStorage.setItem(ARTICLE_CACHE_KEY, JSON.stringify(Object.fromEntries(keep)));
     } catch { /* large articles and private browsing can exceed storage limits */ }
   }
+  // Turn bare web addresses into links, skipping URLs already inside tags.
+  function linkifyUrls(html) {
+    return String(html).split(/(<[^>]+>)/g).map(part => part.startsWith('<') ? part : part.replace(/https?:\/\/[^\s<]+|www\.[^\s<]+/g, (m) => {
+      const trail = (m.match(/[.,;:!?)\]]+$/) || [''])[0];
+      const url = m.slice(0, m.length - trail.length);
+      const href = url.startsWith('www.') ? 'https://' + url : url;
+      return `<a href="${href}" target="_blank" rel="noopener noreferrer">${url}</a>${trail}`;
+    })).join('');
+  }
   function inlineMarkdown(value) {
     let text = esc(value);
     text = text.replace(/!\[([^\]]*)\]\((https?:\/\/[^\s)]+)(?:\s+&quot;[^\n]*?&quot;)?\)/g, '<img src="$2" alt="$1" loading="lazy" referrerpolicy="no-referrer">');
     text = text.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)(?:\s+&quot;[^\n]*?&quot;)?\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
     text = text.replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>').replace(/__([^_]+)__/g, '<strong>$1</strong>').replace(/\*([^*]+)\*/g, '<em>$1</em>');
-    return text;
+    return linkifyUrls(text);
   }
   function renderMarkdown(markdown, articleTitle) {
     const lines = String(markdown || '').replace(/\r/g, '').split('\n'), out = [];
@@ -266,7 +275,7 @@
       <div class="feed-story-top"><span>CANTON SIGNAL FEED</span><span class="feed-story-when"><span>${esc(stamp(item, true))}</span>${fullBtn()}</span></div>
       <h2>${esc(item.title)}</h2>
       <div class="feed-story-byline"><span class="feed-source-dot"></span><b>${esc(srcName(item))}</b><span>·</span><span>${esc(kindLabel(item))}</span><span>·</span><span>${esc(relative(item) || 'Date unavailable')}</span><span class="feed-story-links"><a class="feed-source-link" href="${esc(location.origin + '/intelligence/' + slugOf(item))}" target="_blank" rel="noopener" title="Open this story on its own page">Open ↗</a><a class="feed-source-link" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">Source ↗</a></span></div>
-      ${item.description ? `<p class="feed-summary">${esc(summary)}</p>` : ''}
+      ${item.description ? `<p class="feed-summary">${linkifyUrls(esc(summary))}</p>` : ''}
       <section class="feed-full-article"><div id="feedArticleBody"></div></section>
       <section class="feed-meta-grid"><div><span>Topic</span><b>${esc(topicOf(item))}</b></div><div><span>Provenance</span><b>${esc(provenance)}</b></div><div class="wide"><span>${projects.length ? 'Related projects' : 'Scope'}</span><div class="feed-meta-chips">${projectChips(item, 12)}</div></div></section>
       <section class="feed-attribution"><h3>Sources &amp; attribution</h3><dl><div><dt>Published</dt><dd class="fa-strong">${esc(stamp(item, true))}</dd></div><div><dt>Source</dt><dd class="fa-name">${esc(srcName(item))}</dd></div><div><dt>Publisher</dt><dd>${item.host ? `<a href="https://${esc(item.host)}" target="_blank" rel="noopener noreferrer">${esc(item.host)}</a>` : 'The publisher did not list a web address.'}</dd></div><div><dt>Source URL</dt><dd>${item.url ? `<a id="feedCanonicalUrl" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">${esc(item.url)}</a>` : "The feed did not publish this story's article address."}</dd></div></dl><p class="feed-dmca-note">Full attribution under the Digital Millennium Copyright Act (DMCA), 17 U.S.C. § 512: this article is an original report by Canton Intelligence that summarizes the reporting of the publishers named above, links to their original work, and reproduces no protected expression beyond brief factual reference and in-line attribution (“according to ${esc(srcName(item))}”). All rights in the underlying reporting remain with the publishers listed; nothing here implies endorsement by or affiliation with them. Rights holders may request correction, update or removal through the contact address published at infiniti.w3ai.io.</p></section>
@@ -276,7 +285,7 @@
     return `<button type="button" class="feed-item ${state.selected === item.id ? 'on' : ''}" data-feed-id="${esc(item.id)}" aria-pressed="${state.selected === item.id}">
       <span class="feed-item-meta"><time datetime="${esc(item.published || '')}">${esc(stamp(item))}</time><b>${esc(srcName(item))}</b></span>
       <span class="feed-item-title">${esc(item.title)}</span>
-      ${item.description ? `<span class="feed-item-desc">${esc(item.description)}</span>` : ''}
+      ${item.description ? `<span class="feed-item-desc">${linkifyUrls(esc(item.description))}</span>` : ''}
     </button>`;
   }
   function slugOf(item) { return String(item?.title || '').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 90).replace(/-+$/, '') || 'story'; }
