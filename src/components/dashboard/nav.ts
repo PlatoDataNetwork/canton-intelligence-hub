@@ -5,7 +5,7 @@ export const NAV_GROUPS: Array<[string, Array<[string, string]>]> = [
   ['Signals & Events', [['feed', 'Signals'], ['calendar', 'Calendar'], ['community', 'Community']]],
   ['Research', [['research', 'Research'], ['whitepapers', 'Whitepapers']]],
   ['Analytics', [['adoption', 'Adoption'], ['divergence', 'Divergence'], ['github', 'GitHub'], ['developers', 'Developers']]],
-  ['Provenance', [['deck', 'CantonSignals Deck'], ['coverage', 'Sources'], ['method', 'Methodology']]],
+  ['Provenance', [['deck', 'Deck'], ['coverage', 'Sources'], ['method', 'Methodology']]],
 ];
 
 /** Inline SVG bodies (24x24, stroke) for each menu item. */
