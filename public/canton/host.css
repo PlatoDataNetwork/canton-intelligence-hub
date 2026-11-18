@@ -1149,3 +1149,9 @@ html[data-theme=light] .ci-host .pc-analyse:hover{background:#e6ff6a;box-shadow:
 .ci-host .feed-article-skeleton i:nth-child(3){width:96%}
 .ci-host .feed-article-skeleton i:nth-child(4){width:60%}
 @keyframes feedSk{to{background-position:-200% 0}}
+.ci-host .uv-zoom{position:absolute;top:12px;left:12px;z-index:2;display:flex;flex-direction:column;border:1px solid var(--line2);border-radius:8px;overflow:hidden;background:var(--panel)}
+.ci-host .uv-zoom[hidden]{display:none}
+.ci-host .uv-zoom button{width:32px;height:32px;border:0;background:none;color:var(--ink);font:600 16px Inter,sans-serif;cursor:pointer}
+.ci-host .uv-zoom button+button{border-top:1px solid var(--line2)}
+.ci-host .uv-zoom button:hover{background:var(--blue2);color:#0b0b0c}
+.ci-host .uv-logo{width:34px;height:34px;border-radius:50%;object-fit:contain;background:#fff;vertical-align:middle;margin-right:10px}
