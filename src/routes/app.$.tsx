@@ -2,6 +2,13 @@ import { createFileRoute } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/app/$")({
   head: ({ params }) => {
+    if (params._splat === 'explorer') return { meta: [
+      { title: 'Canton Explorer — CantonSignals Network Activity' },
+      { name: 'description', content: 'Explore Canton network totals, transaction history and recent transfers with timestamped observations and automatic updates.' },
+      { property: 'og:title', content: 'Canton Explorer — CantonSignals Network Activity' },
+      { property: 'og:description', content: 'Canton network totals, transaction history and recent transfers with timestamped observations.' },
+      { property: 'og:type', content: 'website' }, { name: 'twitter:card', content: 'summary_large_image' },
+    ] };
     const isPaper = params._splat === "whitepapers/canton-index-protocol";
     if (isPaper) return {
       meta: [

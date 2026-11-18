@@ -1,0 +1,43 @@
+const TTL: Record<string, number> = { stats: 60, transactions: 10, transfers: 10, rounds: 30, validators: 300, search: 60, governance: 300, prices: 60, 'stats/tx-history': 1800 };
+const HEADERS = { 'Access-Control-Allow-Origin': '*', 'Content-Type': 'application/json' };
+type Entry = { at: number; body: string };
+
+/** Share concurrent reads and back off across endpoints when Lighthouse is busy. */
+export function createExplorerProxy(seed: { capturedAt: string; data: Record<string, unknown> }, fetcher: typeof fetch = fetch, now = Date.now) {
+  const cache = new Map<string, Entry>();
+  const pending = new Map<string, Promise<Response>>();
+  let retryAt = 0;
+  for (const [p, data] of Object.entries(seed.data)) {
+    const suffix = p === 'transfers' ? 'limit=25' : p === 'rounds' ? 'limit=12' : p === 'stats/tx-history' ? 'window=6m' : '';
+    cache.set(`${p}?${suffix}`, { at: Date.parse(seed.capturedAt), body: JSON.stringify(data) });
+  }
+  const answer = (hit: Entry, ttl: number, stale = false) => new Response(hit.body, { headers: {
+    ...HEADERS, 'X-Observed-At': new Date(hit.at).toISOString(),
+    'Cache-Control': stale ? 'no-store' : `public, max-age=${Math.max(0, Math.floor(ttl - (now() - hit.at) / 1000))}`,
+    ...(stale ? { 'X-Stale': '1' } : {}),
+  } });
+  return async (request: Request, apiKey: string | undefined): Promise<Response> => {
+    const u = new URL(request.url), p = u.searchParams.get('p') || '', ttl = TTL[p];
+    if (!ttl) return Response.json({ error: 'Unknown data set.' }, { status: 400, headers: HEADERS });
+    const qs = new URLSearchParams();
+    for (const k of ['limit', 'cursor', 'q', 'window']) { const v = u.searchParams.get(k); if (v) qs.set(k, v.slice(0, 200)); }
+    const key = `${p}?${qs}`, hit = cache.get(key);
+    if (hit && now() - hit.at < ttl * 1000) return answer(hit, ttl);
+    const unavailable = () => hit ? answer(hit, ttl, true) : Response.json({ error: 'The network data service is busy. Retrying shortly.' }, { status: 503, headers: { ...HEADERS, 'Retry-After': '15', 'Cache-Control': 'no-store' } });
+    if (!apiKey || now() < retryAt) return unavailable();
+    const existing = pending.get(key);
+    if (existing) return (await existing).clone();
+    const work = (async () => {
+      try {
+        const response = await fetcher(`https://lighthouse.cantonloop.com/api/${p}?${qs}`, { headers: { Authorization: `Bearer ${apiKey}` }, signal: AbortSignal.timeout(8000) });
+        if (!response.ok) { if (response.status === 429) retryAt = now() + 15_000; return unavailable(); }
+        const entry = { at: now(), body: await response.text() };
+        cache.set(key, entry);
+        if (cache.size > 300) { const oldest = cache.keys().next().value; if (oldest) cache.delete(oldest); }
+        return answer(entry, ttl);
+      } catch { return unavailable(); }
+    })();
+    pending.set(key, work);
+    try { return (await work).clone(); } finally { pending.delete(key); }
+  };
+}
