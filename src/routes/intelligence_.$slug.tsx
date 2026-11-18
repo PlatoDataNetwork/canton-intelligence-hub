@@ -2,7 +2,7 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState, type ReactNode } from "react";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { feedSlug } from "@/lib/feed-slug";
-import { getIntelArticle } from "@/lib/intel-article.functions";
+import { getIntelArticle, getIntelStoryBySlug } from "@/lib/intel-article.functions";
 import SNAPSHOT from "@/data/intel-snapshot.json";
 
 type Item = { id: string; url: string; title: string; description: string | null; host: string | null; source_type: string; published_at: string | null; fetched_at: string | null };
@@ -17,8 +17,13 @@ const findStory = (slug: string) => (SNAPSHOT as Item[]).find((i) => feedSlug(i.
 export const Route = createFileRoute("/intelligence_/$slug")({
   loader: async ({ params }) => {
     const story = findStory(params.slug);
-    const article = story ? await getIntelArticle({ data: { url: story.url } }).catch(() => null) : null;
-    return { story, article };
+    if (story) {
+      const article = await getIntelArticle({ data: { url: story.url } }).catch(() => null);
+      return { story, article };
+    }
+    // Newer than the built-in list: resolve story + article together on the server.
+    const found = await getIntelStoryBySlug({ data: { slug: params.slug } }).catch(() => null);
+    return { story: (found?.story ?? null) as Item | null, article: found?.article ?? null, resolved: true };
   },
   head: ({ params, loaderData }) => {
     const story = loaderData?.story;
@@ -118,7 +123,9 @@ function Markdown({ text, skip }: { text: string; skip: string }) {
 
 function Story() {
   const { slug } = Route.useParams();
-  const { story, article: preloaded } = Route.useLoaderData();
+  const data = Route.useLoaderData();
+  const { story, article: preloaded } = data;
+  const resolved = "resolved" in data && !!data.resolved;
   const [item, setItem] = useState<Item | null | undefined>(story ?? undefined);
   const [article, setArticle] = useState<Article | null>((preloaded as Article | null) ?? null);
   const [artErr, setArtErr] = useState("");
@@ -130,6 +137,7 @@ function Story() {
     // Show rewritten stories from the built-in list instantly; check the live list only when needed.
     const quick = story;
     if (quick) { setItem(quick); return; }
+    if (resolved) { setItem(null); return; }
     const synced = fetch("/api/public/feed-items").then((r) => (r.ok ? r.json() : Promise.reject())).then((d) => (d.items as Item[]) || []).catch(() => [] as Item[]);
     synced.then((a) => { if (live) setItem(a.find((i) => feedSlug(i.title || "") === slug) ?? null); });
     return () => { live = false; };
