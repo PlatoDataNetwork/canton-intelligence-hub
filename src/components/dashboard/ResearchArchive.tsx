@@ -1,25 +1,14 @@
 import { useMemo, useState, useEffect } from "react";
 import { Link } from "@tanstack/react-router";
-import b1 from "@/assets/birds/bird-1.jpg.asset.json";
-import b2 from "@/assets/birds/bird-2.jpg.asset.json";
-import b3 from "@/assets/birds/bird-3.jpg.asset.json";
-import b4 from "@/assets/birds/bird-4.jpg.asset.json";
-import b5 from "@/assets/birds/bird-5.jpg.asset.json";
-import b6 from "@/assets/birds/bird-6.jpg.asset.json";
-import b7 from "@/assets/birds/bird-7.jpg.asset.json";
-import b8 from "@/assets/birds/bird-8.jpg.asset.json";
-import b9 from "@/assets/birds/bird-9.jpg.asset.json";
-import android from "@/assets/android/infiniti-android.jpg.asset.json";
 
 const TINTS = ["#FAFAFA","#9A9A9A","#3FD68B","#FF5A47","#4FB6F5","#B478F5","#FF2E9A","#3B72F0","#8B2FE8","#8A8F99","#3BFF7A","#FFD027","#FF7A1A","#F7A8D8","#3EE8E0","#5B3BF5","#C9A8E8","#8FF0C4","#FFC59B","#FF7A66","#D6203A","#F3A72E","#2E8F92","#6C7CB8","#B6FF2E","#D42EE8","#FF1E56"];
 
-// Asset URLs are root-relative and only served on the Lovable host; external
-// hosts (canton.w3ai.io) proxy pages but not the asset path, so prefix there.
-const assetUrl = (url: string) =>
-  (typeof location !== "undefined" && /(^|\.)w3ai\.io$/.test(location.hostname) ? "https://canton-ecosystem-compass.lovable.app" : "") + url;
-
-const BIRDS = [b1, b2, b3, b4, b5, b6, b7, b8, b9].map((b) => assetUrl(b.url));
-const ANDROID = assetUrl(android.url);
+// Pre-cropped 16:9 WebP variants served same-origin (public/canton/img/cards).
+const CARD = "/canton/img/cards/";
+const imgSet = (n: string) => ({ src: `${CARD}${n}-640.webp`, srcSet: [400, 640, 960].map((w) => `${CARD}${n}-${w}.webp ${w}w`).join(", ") });
+const SIZES = "(max-width: 640px) 100vw, (max-width: 1100px) 50vw, 400px";
+const BIRDS = [1, 2, 3, 4, 5, 6, 7, 8, 9].map((i) => imgSet(`bird-${i}`));
+const ANDROID = imgSet("infiniti-android");
 
 export type ArchiveDoc = { id: string; kind: string; date: string; author: string; source: string; title: string; desc: string };
 
@@ -112,14 +101,15 @@ export function ResearchArchive({ items, title = "Infiniti Research.", lede = "L
         </div>
       </div>
       <div className={view === "grid" ? "ra-grid" : "ra-list"}>
-        {slice.map((x) => {
+        {slice.map((x, idx) => {
+          const eager = idx < 4;
           const [aFirst, ...aRest] = x.author.split(" ");
           const aTail = aRest.join(" ");
           const hasDate = !!x.date && !Number.isNaN(Date.parse(x.date));
           const inner = (<>
             <div className="ra-img">{art === "android"
-              ? <><img src={ANDROID} alt="" loading="lazy" style={{ filter: "grayscale(1) contrast(1.12)" }} /><i className="ra-tint" style={{ background: TINTS[hashOf(x.id) % TINTS.length], mixBlendMode: "color" }} /><i className="ra-tint" style={{ background: TINTS[hashOf(x.id) % TINTS.length], mixBlendMode: "soft-light" }} /></>
-              : <img src={birdFor(x.id)} alt="" loading="lazy" />}</div>
+              ? <><img {...ANDROID} sizes={SIZES} width={640} height={360} alt="" loading={eager ? "eager" : "lazy"} decoding="async" style={{ filter: "grayscale(1) contrast(1.12)" }} /><i className="ra-tint" style={{ background: TINTS[hashOf(x.id) % TINTS.length], mixBlendMode: "color" }} /><i className="ra-tint" style={{ background: TINTS[hashOf(x.id) % TINTS.length], mixBlendMode: "soft-light" }} /></>
+              : <img {...birdFor(x.id)} sizes={SIZES} width={640} height={360} alt="" loading={eager ? "eager" : "lazy"} decoding="async" />}</div>
             <div className="ra-body">
               <div className="ra-meta"><span>{x.kind}</span><span>{sourceDateFor && x.source === sourceDateFor && hasDate ? fmt(x.date) : x.source}</span></div>
               <h2>{x.title}</h2>
