@@ -1,5 +1,5 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { feedSlug } from "@/lib/feed-slug";
 import { getIntelArticle, getIntelStoryBySlug } from "@/lib/intel-article.functions";
@@ -162,9 +162,23 @@ function Story() {
     return () => { live = false; };
   }, [item]);
 
+  // Related stories: same topic first, then same publisher, newest first.
+  const related = useMemo(() => {
+    if (!item) return [] as Item[];
+    const topic = topicOf(item);
+    return (SNAPSHOT as Item[])
+      .filter((i) => i.url !== item.url)
+      .map((i) => ({ i, s: (topicOf(i) === topic ? 2 : 0) + (i.host && i.host === item.host ? 1 : 0) }))
+      .filter((x) => x.s > 0)
+      .sort((a, b) => b.s - a.s || String(b.i.published_at || b.i.fetched_at).localeCompare(String(a.i.published_at || a.i.fetched_at)))
+      .slice(0, 6)
+      .map((x) => x.i);
+  }, [item]);
+
   return (
     <SiteLayout>
-      <article className="site-sec" style={{ maxWidth: 780, margin: "0 auto" }}>
+      <div className={item ? "intel-story-layout site-sec" : ""}>
+      <article className={item ? "" : "site-sec"} style={item ? undefined : { maxWidth: 780, margin: "0 auto" }}>
         <p className="site-p" style={{ marginBottom: 28 }}><Link to="/intelligence">← All intelligence</Link></p>
         {item === undefined && <p className="site-p">Loading story…</p>}
         {item === null && (<><h1 className="site-h1" style={{ textAlign: "left" }}>Story not found</h1><p className="site-p">This story is no longer in the feed. <Link to="/intelligence">Browse the latest signals</Link>.</p></>)}
@@ -198,6 +212,18 @@ function Story() {
           </>
         )}
       </article>
+      {item && related.length > 0 && (
+        <aside className="intel-related" aria-label="Related intelligence">
+          <h2>Related intelligence</h2>
+          {related.map((r) => (
+            <Link key={r.id} to="/intelligence/$slug" params={{ slug: feedSlug(r.title || "") }} className="intel-related-item">
+              <span>{KIND[r.source_type] || r.source_type} · {fmt(r.published_at || r.fetched_at)}</span>
+              <b>{r.title}</b>
+            </Link>
+          ))}
+        </aside>
+      )}
+      </div>
     </SiteLayout>
   );
 }
