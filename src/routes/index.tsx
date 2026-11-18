@@ -17,8 +17,8 @@ export const Route = createFileRoute("/")({
       { name: "twitter:description", content: "Open Source Registry of every project building on the Canton Network." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { property: "og:image", content: "https://canton.w3ai.io/og-image.jpg?v=4" },
-      { name: "twitter:image", content: "https://canton.w3ai.io/og-image.jpg?v=4" },
+      { property: "og:image", content: "https://canton.w3ai.io/og-image.jpg?v=5" },
+      { name: "twitter:image", content: "https://canton.w3ai.io/og-image.jpg?v=5" },
     ],
     links: [
       { rel: "preload", as: "image", type: "image/webp", href: HERO_URL, fetchPriority: "high" },
