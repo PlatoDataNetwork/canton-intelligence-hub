@@ -11,6 +11,17 @@
     "wordCount": 990
   },
   {
+    "id": "rwa-institutional-evaluation-framework",
+    "title": "Institutional Real-World Asset (RWA) Tokenization Evaluation Framework: Canton Network Protocol",
+    "desc": "A standardized, source-verified due diligence methodology for buy-side analysts evaluating institutional RWA deployments on Canton — nine diagnostic lenses, a four-stage workflow, and a red-flag/green-flag risk matrix.",
+    "kind": "RWA Spotlight",
+    "sector": "Due Diligence",
+    "date": "November 15, 2026",
+    "author": "Infiniti Research",
+    "file": "research/rwa-institutional-evaluation-framework.article.html",
+    "wordCount": 1749
+  },
+  {
     "id": "rwa-us-treasuries-dtcc",
     "title": "RWA Spotlight — U.S. Treasuries: DTCC Brings DTC-Custodied Securities to Canton",
     "desc": "How the SEC no-action letter and the DTCC–Digital Asset partnership put a subset of U.S. Treasuries on Canton, and what the first live collateral moves show.",
