@@ -59,3 +59,4 @@ use the editor.
 
 - Imported SIP pages live under `src/sip/` (routes `/app/sip-*`): a `router-shim` maps their old react-router paths to `/app/sip-*`, `src/sip/sb.ts` routes `functions.invoke` to `/api/public/sip/$fn` (old edge functions converted in `src/sip/server/`), and `.sip-root` scopes their original palette; keeps the copied code close to its source.
 - Research/white paper/deck PDFs are built client-side by `src/lib/pdf-export.ts` (exposed to the static scripts as `window.CantonPdfExport` via legacy-host, driven by `public/canton/pdf.js`) from the live DOM, so a translated page saves in that language; print is only the fallback.
+- Legacy Overview renders from required local snapshots independently of optional live index/history requests; update only index fields when they arrive so a market-provider delay cannot block Terminal entry or reset navigation/scroll.

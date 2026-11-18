@@ -205,7 +205,7 @@ function overview() {
     ['Network data (validators, Canton Coin)', 'live', 'Canton Explorer: live network activity through the cached Lighthouse feed', 'explorer'],
     ['Canton Signal Feed', 'live', 'Official network news plus rotating live discovery across every registry company', 'feed'],
     ['Research library', 'live', `${num(RESEARCH_DOCS.length)} research papers, including the RWA Spotlight series`, 'research'],
-    ['Canton Index (CIP)', 'live', ixIn != null ? `${ixIn} constituents · 50% Canton Coin, 50% ecosystem · daily observed prices` : 'Index service temporarily unavailable', 'index'],
+    ['Canton Index (CIP)', 'live', ixIn != null ? `${ixIn} constituents · 50% Canton Coin, 50% ecosystem · daily observed prices` : '50% Canton Coin, 50% ecosystem · daily observed prices', 'index'],
   ];
   const capDot = { live: 'good', partial: 'warn', off: '' }, capWord = { live: 'Live', partial: 'Partial', off: 'Not connected' };
   view.innerHTML = `
@@ -222,8 +222,8 @@ function overview() {
     <a class="kpi kpi-link" href="#/community" aria-label="Open Social Stats"><b>${num(socialLinks.length)}</b><span>Social Stats</span><small>${num(socialProjects)} projects · ${num(socialPlatforms)} platforms</small></a>
     <a class="kpi kpi-link" href="#/graph"><b>${num(R.relationships.length)}</b><span>Relationships Mapped</span><small>evidence-cited links</small></a>
     <a class="kpi kpi-link" href="#/research"><b>${num(RESEARCH_DOCS.length)}</b><span>Research Papers</span><small>Infiniti Research</small></a>
-    <a class="kpi kpi-link" href="#/index"><b>${ixIn != null ? num(ixIn) : '—'}</b><span>Index Constituents</span><small>50% CC · 50% ecosystem</small></a>
-    <a class="kpi kpi-link" href="#/index"><b>${ixObs != null ? num(ixObs) : '—'}</b><span>Market Observations</span><small>${ixAssets != null ? num(ixAssets) + ' assets · daily prices' : 'daily prices'}</small></a>
+    <a class="kpi kpi-link" href="#/index"><b data-overview-constituents>${ixIn != null ? num(ixIn) : '—'}</b><span>Index Constituents</span><small>50% CC · 50% ecosystem</small></a>
+    <a class="kpi kpi-link" href="#/index"><b data-overview-observations>${ixObs != null ? num(ixObs) : '—'}</b><span>Market Observations</span><small data-overview-assets>${ixAssets != null ? num(ixAssets) + ' assets · daily prices' : 'daily prices'}</small></a>
   </div></div>
   <div class="grid g2">
     <div class="card"><h2>Projects by network utility</h2><p class="sub">Tags assigned by the official directory. A project can carry several.</p>${bars(Object.entries(util).sort((a, b) => b[1] - a[1]).map(([label, v]) => ({ label, v, href: '#/registry?util=' + encodeURIComponent(label) })), { unit: 'projects' })}</div>
@@ -239,7 +239,23 @@ function overview() {
       <p class="src" style="margin-top:14px">No other community platform is connected. <a href="#/community">Details</a></p></div>
   </div>
   <div class="card"><h2>What is live in this build</h2><p class="sub">Status of each module against the build brief.</p>
-    <table>${caps.map(([n, s, d, r]) => `<tr class="row" onclick="CIH.hash='#/${r}'"><td style="width:260px">${esc(n)}</td><td style="width:140px">${dot(capDot[s])} ${capWord[s]}</td><td style="color:var(--ink2)">${esc(d)}</td></tr>`).join('')}</table></div>`;
+    <table>${caps.map(([n, s, d, r]) => `<tr class="row" onclick="CIH.hash='#/${r}'"><td style="width:260px">${esc(n)}</td><td style="width:140px">${dot(capDot[s])} ${capWord[s]}</td><td${r === 'index' ? ' data-overview-index-status' : ''} style="color:var(--ink2)">${esc(d)}</td></tr>`).join('')}</table></div>`;
+}
+
+// Optional market requests only update their own fields: never block the page,
+// reset its scroll, or overwrite another view the visitor has opened meanwhile.
+function updateOverviewIndex() {
+  const count = IX?.constituents?.filter(c => c.target > 0).length;
+  const prices = IXH?.prices;
+  const set = (selector, value) => { const el = view.querySelector(selector); if (el) el.textContent = value; };
+  if (count != null) {
+    set('[data-overview-constituents]', num(count));
+    set('[data-overview-index-status]', `${count} constituents · 50% Canton Coin, 50% ecosystem · daily observed prices`);
+  }
+  if (prices) {
+    set('[data-overview-observations]', num(Object.values(prices).reduce((a, v) => a + (Array.isArray(v) ? v.length : 0), 0)));
+    set('[data-overview-assets]', `${num(Object.keys(prices).length)} assets · daily prices`);
+  }
 }
 
 function registry(q) {
@@ -1159,10 +1175,11 @@ function route() {
   if (window.__ciKeepScroll) window.__ciKeepScroll = false; else if (CIH.scroller) CIH.scroller.scrollTo(0, 0); else window.scrollTo(0, 0);
   try { if (parent !== window) parent.postMessage({ type: 'ci:route', path: CIH.hash.replace(/^#\/?/, '') }, location.origin); } catch (e) {}
 }
-const IX_API = (/(^|\.)w3ai\.io$/.test(location.hostname) ? 'https://canton-ecosystem-compass.lovable.app' : '') + '/api/public/canton-index';
-const softJson = u => fetch(u, { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).catch(() => null);
-Promise.all(['data/registry.json', 'data/github.json', 'research/core-2026.json', 'research/library-2026.json', 'research/rwa-2026.json', 'research/validators-2026.json'].map(u => fetch(CIH.abs(u), { cache: 'no-store' }).then(r => { if (!r.ok) throw new Error(u + ' → HTTP ' + r.status); return r.json(); })).concat([softJson(IX_API), softJson('/canton/data/canton-index-history.json')]))
-  .then(([r, g, core, articles, rwa, vals, ix, ixh]) => { R = r; G = g; IX = ix; IXH = ixh; RESEARCH_DOCS.push(...vals.concat(rwa,core, articles).map(a => ({ ...a, href: '#/research/' + a.id }))); R.projects.forEach(p => P[p.id] = p); G.repos.forEach(x => x.projects.forEach(id => (repoBy[id] ||= []).push(x)));
+const softJson = u => fetch(u, { cache: 'no-store', signal: AbortSignal.timeout(20_000) }).then(r => (r.ok ? r.json() : null)).catch(() => null);
+softJson('/api/public/canton-index').then(ix => { IX = ix; updateOverviewIndex(); });
+softJson(CIH.abs('data/canton-index-history.json')).then(ixh => { IXH = ixh; updateOverviewIndex(); });
+Promise.all(['data/registry.json', 'data/github.json', 'research/core-2026.json', 'research/library-2026.json', 'research/rwa-2026.json', 'research/validators-2026.json'].map(u => fetch(CIH.abs(u), { cache: 'no-store' }).then(r => { if (!r.ok) throw new Error(u + ' → HTTP ' + r.status); return r.json(); })))
+  .then(([r, g, core, articles, rwa, vals]) => { R = r; G = g; RESEARCH_DOCS.push(...vals.concat(rwa,core, articles).map(a => ({ ...a, href: '#/research/' + a.id }))); R.projects.forEach(p => P[p.id] = p); G.repos.forEach(x => x.projects.forEach(id => (repoBy[id] ||= []).push(x)));
     CIH.listen(route); route(); })
   .catch(e => { view.innerHTML = `<h1>Data not loaded</h1><p class="lede">${esc(e.message)}. Run the pipeline (see README) and serve the project folder over HTTP.</p>`; });
 })();

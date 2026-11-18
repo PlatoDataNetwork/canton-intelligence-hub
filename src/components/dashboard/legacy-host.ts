@@ -6,7 +6,7 @@ type Nav = { push: (href: string) => void; replace: (href: string) => void };
 type CIHT = { host: boolean; hash: string; replace: (v: string) => void; quiet: (v: string) => void; listen: (f: () => void) => void; abs: (u: string) => string; scroller: HTMLElement | null };
 declare global { interface Window { CIH?: CIHT } }
 
-const SCRIPTS = ["research.config.js?v=2", "research.js?v=5", "embeddable.js?v=1", "company.js?v=108", "feed.js?v=28", "math/katex.min.js", "pdf.js?v=5", "whitepaper.js?v=12", "deck.js?v=5", "universe.js?v=orb2", "explorer.js?v=6", "cip-chart.js?v=2", "cip-nav.js?v=2", "canton-index.js?v=12", "calendar.js?v=4", "app.js?v=60"];
+const SCRIPTS = ["research.config.js?v=2", "research.js?v=5", "embeddable.js?v=1", "company.js?v=108", "feed.js?v=28", "math/katex.min.js", "pdf.js?v=5", "whitepaper.js?v=12", "deck.js?v=5", "universe.js?v=orb2", "explorer.js?v=6", "cip-chart.js?v=2", "cip-nav.js?v=2", "canton-index.js?v=12", "calendar.js?v=4", "app.js?v=61"];
 const STYLES = ["host.css?v=8", "math/katex.min.css", "cip-chart.css?v=4", "calendar.css?v=3"];
 
 let current = "";
@@ -43,7 +43,8 @@ const load = (src: string) => new Promise<void>((resolve, reject) => {
 /** Loads the dashboard scripts once; app.js renders the current path when its data is ready. */
 export function startLegacy(path: string, scroller: HTMLElement) {
   current = path;
-  window.CIH!.scroller = scroller;
+  if (!window.CIH) return;
+  window.CIH.scroller = scroller;
   if (started) { if (listeners.length) listeners.forEach((f) => f()); return; }
   started = true;
   for (const href of STYLES) { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/canton/" + href; document.head.appendChild(l); }
