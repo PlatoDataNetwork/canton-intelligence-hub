@@ -66,6 +66,8 @@ import { Route as AppDevelopersIndexRouteImport } from './routes/app.developers.
 import { Route as AppDevelopersDevIdRouteImport } from './routes/app.developers.$devId'
 import { Route as AppFeedIndexRouteImport } from './routes/app.feed.index'
 import { Route as AppFeedSlugRouteImport } from './routes/app.feed.$slug'
+import { Route as AppIntelligenceIndexRouteImport } from './routes/app.intelligence.index'
+import { Route as AppIntelligenceSlugRouteImport } from './routes/app.intelligence.$slug'
 import { Route as AppResearchIndexRouteImport } from './routes/app.research.index'
 import { Route as AppShowcaseIndexRouteImport } from './routes/app.showcase.index'
 import { Route as AppSpotlightIndexRouteImport } from './routes/app.spotlight.index'
@@ -360,6 +362,16 @@ const AppFeedSlugRoute = AppFeedSlugRouteImport.update({
   path: '/feed/$slug',
   getParentRoute: () => AppRoute,
 } as any)
+const AppIntelligenceIndexRoute = AppIntelligenceIndexRouteImport.update({
+  id: '/intelligence/',
+  path: '/intelligence/',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppIntelligenceSlugRoute = AppIntelligenceSlugRouteImport.update({
+  id: '/intelligence/$slug',
+  path: '/intelligence/$slug',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppResearchIndexRoute = AppResearchIndexRouteImport.update({
   id: '/research/',
   path: '/research/',
@@ -446,9 +458,11 @@ export interface FileRoutesByFullPath {
   '/app/cip-media/$channel': typeof AppCipMediaChannelRoute
   '/app/developers/$devId': typeof AppDevelopersDevIdRoute
   '/app/feed/$slug': typeof AppFeedSlugRoute
+  '/app/intelligence/$slug': typeof AppIntelligenceSlugRoute
   '/app/cip-media/': typeof AppCipMediaIndexRoute
   '/app/developers/': typeof AppDevelopersIndexRoute
   '/app/feed/': typeof AppFeedIndexRoute
+  '/app/intelligence/': typeof AppIntelligenceIndexRoute
   '/app/research/': typeof AppResearchIndexRoute
   '/app/showcase/': typeof AppShowcaseIndexRoute
   '/app/spotlight/': typeof AppSpotlightIndexRoute
@@ -510,9 +524,11 @@ export interface FileRoutesByTo {
   '/app/cip-media/$channel': typeof AppCipMediaChannelRoute
   '/app/developers/$devId': typeof AppDevelopersDevIdRoute
   '/app/feed/$slug': typeof AppFeedSlugRoute
+  '/app/intelligence/$slug': typeof AppIntelligenceSlugRoute
   '/app/cip-media': typeof AppCipMediaIndexRoute
   '/app/developers': typeof AppDevelopersIndexRoute
   '/app/feed': typeof AppFeedIndexRoute
+  '/app/intelligence': typeof AppIntelligenceIndexRoute
   '/app/research': typeof AppResearchIndexRoute
   '/app/showcase': typeof AppShowcaseIndexRoute
   '/app/spotlight': typeof AppSpotlightIndexRoute
@@ -576,9 +592,11 @@ export interface FileRoutesById {
   '/app/cip-media/$channel': typeof AppCipMediaChannelRoute
   '/app/developers/$devId': typeof AppDevelopersDevIdRoute
   '/app/feed/$slug': typeof AppFeedSlugRoute
+  '/app/intelligence/$slug': typeof AppIntelligenceSlugRoute
   '/app/cip-media/': typeof AppCipMediaIndexRoute
   '/app/developers/': typeof AppDevelopersIndexRoute
   '/app/feed/': typeof AppFeedIndexRoute
+  '/app/intelligence/': typeof AppIntelligenceIndexRoute
   '/app/research/': typeof AppResearchIndexRoute
   '/app/showcase/': typeof AppShowcaseIndexRoute
   '/app/spotlight/': typeof AppSpotlightIndexRoute
@@ -643,9 +661,11 @@ export interface FileRouteTypes {
     | '/app/cip-media/$channel'
     | '/app/developers/$devId'
     | '/app/feed/$slug'
+    | '/app/intelligence/$slug'
     | '/app/cip-media/'
     | '/app/developers/'
     | '/app/feed/'
+    | '/app/intelligence/'
     | '/app/research/'
     | '/app/showcase/'
     | '/app/spotlight/'
@@ -707,9 +727,11 @@ export interface FileRouteTypes {
     | '/app/cip-media/$channel'
     | '/app/developers/$devId'
     | '/app/feed/$slug'
+    | '/app/intelligence/$slug'
     | '/app/cip-media'
     | '/app/developers'
     | '/app/feed'
+    | '/app/intelligence'
     | '/app/research'
     | '/app/showcase'
     | '/app/spotlight'
@@ -772,9 +794,11 @@ export interface FileRouteTypes {
     | '/app/cip-media/$channel'
     | '/app/developers/$devId'
     | '/app/feed/$slug'
+    | '/app/intelligence/$slug'
     | '/app/cip-media/'
     | '/app/developers/'
     | '/app/feed/'
+    | '/app/intelligence/'
     | '/app/research/'
     | '/app/showcase/'
     | '/app/spotlight/'
@@ -1227,6 +1251,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppFeedSlugRouteImport
       parentRoute: typeof AppRoute
     }
+    '/app/intelligence/': {
+      id: '/app/intelligence/'
+      path: '/intelligence'
+      fullPath: '/app/intelligence/'
+      preLoaderRoute: typeof AppIntelligenceIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/intelligence/$slug': {
+      id: '/app/intelligence/$slug'
+      path: '/intelligence/$slug'
+      fullPath: '/app/intelligence/$slug'
+      preLoaderRoute: typeof AppIntelligenceSlugRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/app/research/': {
       id: '/app/research/'
       path: '/research'
@@ -1289,9 +1327,11 @@ interface AppRouteChildren {
   AppCipMediaChannelRoute: typeof AppCipMediaChannelRoute
   AppDevelopersDevIdRoute: typeof AppDevelopersDevIdRoute
   AppFeedSlugRoute: typeof AppFeedSlugRoute
+  AppIntelligenceSlugRoute: typeof AppIntelligenceSlugRoute
   AppCipMediaIndexRoute: typeof AppCipMediaIndexRoute
   AppDevelopersIndexRoute: typeof AppDevelopersIndexRoute
   AppFeedIndexRoute: typeof AppFeedIndexRoute
+  AppIntelligenceIndexRoute: typeof AppIntelligenceIndexRoute
   AppResearchIndexRoute: typeof AppResearchIndexRoute
   AppShowcaseIndexRoute: typeof AppShowcaseIndexRoute
   AppSpotlightIndexRoute: typeof AppSpotlightIndexRoute
@@ -1315,9 +1355,11 @@ const AppRouteChildren: AppRouteChildren = {
   AppCipMediaChannelRoute: AppCipMediaChannelRoute,
   AppDevelopersDevIdRoute: AppDevelopersDevIdRoute,
   AppFeedSlugRoute: AppFeedSlugRoute,
+  AppIntelligenceSlugRoute: AppIntelligenceSlugRoute,
   AppCipMediaIndexRoute: AppCipMediaIndexRoute,
   AppDevelopersIndexRoute: AppDevelopersIndexRoute,
   AppFeedIndexRoute: AppFeedIndexRoute,
+  AppIntelligenceIndexRoute: AppIntelligenceIndexRoute,
   AppResearchIndexRoute: AppResearchIndexRoute,
   AppShowcaseIndexRoute: AppShowcaseIndexRoute,
   AppSpotlightIndexRoute: AppSpotlightIndexRoute,

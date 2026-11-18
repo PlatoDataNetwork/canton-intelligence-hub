@@ -1,0 +1,26 @@
+/* Dashboard Intelligence pages only (/app/intelligence). */
+.app-intel { padding: 8px 0 40px; }
+.ai-story { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 40px; align-items: start; padding: 8px 0 48px; max-width: 1180px; }
+.ai-story article { min-width: 0; max-width: 780px; }
+.ai-back { margin: 0 0 22px; font-size: 14px; }
+.ai-back a, .ai-src a, .ai-body a, .ai-lede a { color: var(--accent, #e6ff6a); }
+.ai-eyebrow { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--accent, #e6ff6a); font-weight: 600; }
+.ci-dash h1.ai-title, .ai-title { font-size: clamp(26px, 3.2vw, 40px) !important; line-height: 1.15; margin: 10px 0 12px !important; font-weight: 700; }
+.ai-src { color: var(--muted, #9a9a9a); font-size: 14px; margin: 0 0 16px; }
+.ai-lede { font-size: 17px; line-height: 1.65; margin: 0 0 20px; }
+.ai-body { font-size: 16px; line-height: 1.75; }
+.ai-body p, .ai-body ul, .ai-body ol { margin: 0 0 16px; }
+.ai-body ul, .ai-body ol { padding-left: 22px; }
+.ai-body h2 { font-size: 22px; margin: 30px 0 12px; }
+.ai-body h3 { font-size: 18px; margin: 24px 0 10px; }
+.ai-note { font-size: 14px; opacity: .8; }
+.ai-skel { display: grid; gap: 12px; margin: 20px 0; }
+.ai-skel i { display: block; height: 12px; border-radius: 6px; background: var(--border, #333); opacity: .5; animation: ai-pulse 1.4s ease-in-out infinite; }
+@keyframes ai-pulse { 50% { opacity: .2; } }
+.ai-related { position: sticky; top: 80px; display: grid; gap: 8px; }
+.ai-related h2 { font-size: 13px; letter-spacing: .1em; text-transform: uppercase; margin: 0 0 6px; }
+.ai-related a { display: grid; gap: 4px; padding: 12px; border: 1px solid var(--border, #333); border-radius: 10px; text-decoration: none; color: inherit; transition: border-color .15s; }
+.ai-related a:hover { border-color: var(--accent, #e6ff6a); }
+.ai-related a span { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; opacity: .7; }
+.ai-related a b { font-size: 14px; line-height: 1.35; font-weight: 600; }
+@media (max-width: 1000px) { .ai-story { grid-template-columns: 1fr; } .ai-related { position: static; } }
