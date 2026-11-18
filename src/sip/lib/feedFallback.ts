@@ -3,10 +3,10 @@
 // Intelligence (/intelligence). Both feeds render the SAME news rows from
 // `intelligence_feed`, so they MUST share the same publisher logic — when
 // you change one, change the other by editing this file.
-import coinbaseLogo__a from "@/sip/assets/feed-fallback-coinbase.png.asset.json"; const coinbaseLogo = coinbaseLogo__a.url;
-import googleLogo__a from "@/sip/assets/feed-fallback-google.png.asset.json"; const googleLogo = googleLogo__a.url;
-import msnLogo__a from "@/sip/assets/feed-fallback-msn.png.asset.json"; const msnLogo = msnLogo__a.url;
-import genericFallback__a from "@/sip/assets/feed-fallback.png.asset.json"; const genericFallback = genericFallback__a.url;
+const coinbaseLogo = "/canton/img/cip/feed-fallback-coinbase.webp";
+const googleLogo = "/canton/img/cip/feed-fallback-google.webp";
+const msnLogo = "/canton/img/cip/feed-fallback-msn.webp";
+const genericFallback = "/canton/img/cip/feed-fallback.webp";
 
 export { coinbaseLogo, googleLogo, msnLogo, genericFallback };
 

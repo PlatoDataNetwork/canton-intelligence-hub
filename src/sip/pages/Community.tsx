@@ -25,8 +25,8 @@ import { Badge } from "@/sip/components/ui/badge";
 import { Button } from "@/sip/components/ui/button";
 import AskSipDrawer, { type AskSipArticle } from "@/sip/components/intelligence/AskSipDrawer";
 import sipIconUrl__a from "@/sip/assets/sip-flower.png.asset.json"; const sipIconUrl = sipIconUrl__a.url;
-import saylorHero__a from "@/sip/assets/saylor-2028-hero.jpg.asset.json"; const saylorHero = saylorHero__a.url;
-import sipLogoThumb__a from "@/sip/assets/sip-logo-thumbnail.png.asset.json"; const sipLogoThumb = sipLogoThumb__a.url;
+const saylorHero = "/canton/img/cip/saylor-2028-hero.webp";
+const sipLogoThumb = "/canton/img/cip/sip-logo-thumbnail.webp";
 
 // Publishers that should default to a custom image instead of the generic
 // placeholder when no article thumbnail is available.
