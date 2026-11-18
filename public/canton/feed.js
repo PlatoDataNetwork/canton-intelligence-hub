@@ -50,6 +50,18 @@
     projectIds: Array.isArray(row.project_ids) ? row.project_ids.filter(id => C.P[id]) : [], origin: 'live', fetchedAt: row.fetched_at || '', repo: row.meta?.repo || '',
   });
   const srcName = item => { const id = (item.projectIds || [])[0]; return (id && C.P[id] && C.P[id].name) || item.host || 'Source'; };
+  // A linked story newer than the cached list: fetch just that one so it opens without waiting for the whole feed.
+  async function loadLinked(slug) {
+    try {
+      const response = await fetch(API_BASE + '/api/public/feed-story?slug=' + encodeURIComponent(slug));
+      const data = await response.json().catch(() => null);
+      if (!response.ok || !data?.item || wantSlug !== slug) return;
+      const row = normaliseSynced(data.item);
+      if (!validLive(row)) return;
+      state.items = merge([...state.items, row]);
+      if (root) { syncOptions(); paint(); }
+    } catch { /* full feed still loading */ }
+  }
   async function loadSynced() {
     try {
       const response = await fetch(API_BASE + '/api/public/feed-items');
@@ -366,7 +378,7 @@
       <div class="feed-ticker" id="feedTicker"></div>
     </section>`;
     syncOptions(); $('#feedSearch').value = state.q; $('#feedSource').value = state.source; $('#feedProject').value = state.project;
-    bind(); paint(); loadSynced(); autoTimer = setInterval(() => { if (!document.hidden) loadSynced(); }, 5 * 60 * 1000); document.addEventListener('keydown', onKey);
+    bind(); paint(); if (wantSlug && !state.items.some(i => slugOf(i) === wantSlug)) loadLinked(wantSlug); loadSynced(); autoTimer = setInterval(() => { if (!document.hidden) loadSynced(); }, 5 * 60 * 1000); document.addEventListener('keydown', onKey);
     if (Date.now() - state.lastRefresh > 10 * 60 * 1000) refresh();
   }
   let autoTimer = null;

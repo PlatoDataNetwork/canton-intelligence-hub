@@ -51,6 +51,7 @@ import { Route as ApiPublicCipSyncRouteImport } from './routes/api/public/cip-sy
 import { Route as ApiPublicExplorerRouteImport } from './routes/api/public/explorer'
 import { Route as ApiPublicFeedItemsRouteImport } from './routes/api/public/feed-items'
 import { Route as ApiPublicFeedRewriteRouteImport } from './routes/api/public/feed-rewrite'
+import { Route as ApiPublicFeedStoryRouteImport } from './routes/api/public/feed-story'
 import { Route as ApiPublicFeedSyncRouteImport } from './routes/api/public/feed-sync'
 import { Route as ApiPublicMarketDataRouteImport } from './routes/api/public/market-data'
 import { Route as ApiPublicResearchRouteImport } from './routes/api/public/research'
@@ -280,6 +281,11 @@ const ApiPublicFeedRewriteRoute = ApiPublicFeedRewriteRouteImport.update({
   path: '/api/public/feed-rewrite',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicFeedStoryRoute = ApiPublicFeedStoryRouteImport.update({
+  id: '/api/public/feed-story',
+  path: '/api/public/feed-story',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicFeedSyncRoute = ApiPublicFeedSyncRouteImport.update({
   id: '/api/public/feed-sync',
   path: '/api/public/feed-sync',
@@ -411,6 +417,7 @@ export interface FileRoutesByFullPath {
   '/api/public/explorer': typeof ApiPublicExplorerRoute
   '/api/public/feed-items': typeof ApiPublicFeedItemsRoute
   '/api/public/feed-rewrite': typeof ApiPublicFeedRewriteRoute
+  '/api/public/feed-story': typeof ApiPublicFeedStoryRoute
   '/api/public/feed-sync': typeof ApiPublicFeedSyncRoute
   '/api/public/market-data': typeof ApiPublicMarketDataRoute
   '/api/public/research': typeof ApiPublicResearchRoute
@@ -471,6 +478,7 @@ export interface FileRoutesByTo {
   '/api/public/explorer': typeof ApiPublicExplorerRoute
   '/api/public/feed-items': typeof ApiPublicFeedItemsRoute
   '/api/public/feed-rewrite': typeof ApiPublicFeedRewriteRoute
+  '/api/public/feed-story': typeof ApiPublicFeedStoryRoute
   '/api/public/feed-sync': typeof ApiPublicFeedSyncRoute
   '/api/public/market-data': typeof ApiPublicMarketDataRoute
   '/api/public/research': typeof ApiPublicResearchRoute
@@ -533,6 +541,7 @@ export interface FileRoutesById {
   '/api/public/explorer': typeof ApiPublicExplorerRoute
   '/api/public/feed-items': typeof ApiPublicFeedItemsRoute
   '/api/public/feed-rewrite': typeof ApiPublicFeedRewriteRoute
+  '/api/public/feed-story': typeof ApiPublicFeedStoryRoute
   '/api/public/feed-sync': typeof ApiPublicFeedSyncRoute
   '/api/public/market-data': typeof ApiPublicMarketDataRoute
   '/api/public/research': typeof ApiPublicResearchRoute
@@ -596,6 +605,7 @@ export interface FileRouteTypes {
     | '/api/public/explorer'
     | '/api/public/feed-items'
     | '/api/public/feed-rewrite'
+    | '/api/public/feed-story'
     | '/api/public/feed-sync'
     | '/api/public/market-data'
     | '/api/public/research'
@@ -656,6 +666,7 @@ export interface FileRouteTypes {
     | '/api/public/explorer'
     | '/api/public/feed-items'
     | '/api/public/feed-rewrite'
+    | '/api/public/feed-story'
     | '/api/public/feed-sync'
     | '/api/public/market-data'
     | '/api/public/research'
@@ -717,6 +728,7 @@ export interface FileRouteTypes {
     | '/api/public/explorer'
     | '/api/public/feed-items'
     | '/api/public/feed-rewrite'
+    | '/api/public/feed-story'
     | '/api/public/feed-sync'
     | '/api/public/market-data'
     | '/api/public/research'
@@ -768,6 +780,7 @@ export interface RootRouteChildren {
   ApiPublicExplorerRoute: typeof ApiPublicExplorerRoute
   ApiPublicFeedItemsRoute: typeof ApiPublicFeedItemsRoute
   ApiPublicFeedRewriteRoute: typeof ApiPublicFeedRewriteRoute
+  ApiPublicFeedStoryRoute: typeof ApiPublicFeedStoryRoute
   ApiPublicFeedSyncRoute: typeof ApiPublicFeedSyncRoute
   ApiPublicMarketDataRoute: typeof ApiPublicMarketDataRoute
   ApiPublicResearchRoute: typeof ApiPublicResearchRoute
@@ -1075,6 +1088,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicFeedRewriteRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/feed-story': {
+      id: '/api/public/feed-story'
+      path: '/api/public/feed-story'
+      fullPath: '/api/public/feed-story'
+      preLoaderRoute: typeof ApiPublicFeedStoryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/feed-sync': {
       id: '/api/public/feed-sync'
       path: '/api/public/feed-sync'
@@ -1276,6 +1296,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicExplorerRoute: ApiPublicExplorerRoute,
   ApiPublicFeedItemsRoute: ApiPublicFeedItemsRoute,
   ApiPublicFeedRewriteRoute: ApiPublicFeedRewriteRoute,
+  ApiPublicFeedStoryRoute: ApiPublicFeedStoryRoute,
   ApiPublicFeedSyncRoute: ApiPublicFeedSyncRoute,
   ApiPublicMarketDataRoute: ApiPublicMarketDataRoute,
   ApiPublicResearchRoute: ApiPublicResearchRoute,
