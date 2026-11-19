@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Link } from "@tanstack/react-router";
+import { Link, useNavigate } from "@tanstack/react-router";
 
 /** One company: its Registry record joined with its published Showcase article. */
 export type ShowcaseItem = {
@@ -27,8 +27,6 @@ const num = (n: number) => n.toLocaleString("en-US");
 
 type SortKey = "az" | "za" | "sector" | "connected";
 const SORTS: { key: SortKey; label: string }[] = [
-  { key: "az", label: "A–Z" },
-  { key: "za", label: "Z–A" },
   { key: "sector", label: "Sector" },
   { key: "connected", label: "Most connected" },
 ];
@@ -41,6 +39,8 @@ export function ShowcaseBrowser({ items, total }: { items: ShowcaseItem[]; total
   const [limit, setLimit] = useState(PAGE);
   const [narrow, setNarrow] = useState(false);
   const topRef = useRef<HTMLDivElement>(null);
+  const navigate = useNavigate();
+  const allSorted = useMemo(() => [...items].sort((a, b) => a.name.localeCompare(b.name)), [items]);
 
   // On a phone the search field is short, so the placeholder is trimmed to fit.
   useEffect(() => {
@@ -106,6 +106,10 @@ export function ShowcaseBrowser({ items, total }: { items: ShowcaseItem[]; total
           <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={narrow ? "Search companies…" : `Search ${num(items.length)} companies by name, sector or what they do…`} aria-label="Search companies" />
           {q && <button type="button" className="sc-x" onClick={() => setQ("")} aria-label="Clear search">✕</button>}
         </label>
+        <select className="sc-pick" value="" aria-label="Open a company profile" onChange={(e) => { const id = e.target.value; if (id) navigate({ to: "/app/$", params: { _splat: `research/${id}` } }); }}>
+          <option value="">All companies ({num(allSorted.length)})…</option>
+          {allSorted.map((x) => <option key={x.id} value={x.id}>{x.name}</option>)}
+        </select>
         <div className="sc-views" role="group" aria-label="Sort companies">
           {SORTS.map((s) => (
             <button key={s.key} type="button" className={sort === s.key ? "on" : ""} aria-pressed={sort === s.key} onClick={() => setSort(s.key)}>{s.label}</button>
