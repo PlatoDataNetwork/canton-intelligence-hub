@@ -23,6 +23,7 @@ export default function LivePortfolio({ data: given, updated: givenAt }: { data?
   if (err) return null;
   if (!pf || !data) return <Card className="border-border/60"><CardContent className="p-6 text-sm text-muted-foreground">Loading live $1M portfolio…</CardContent></Card>;
   const prices = Object.fromEntries(data.constituents.map((c) => [c.id, c.price]));
+  const names = Object.fromEntries(data.constituents.map((c) => [c.id, c.name]));
   const { rows, value } = mark(pf.holdings, prices);
   const cap = Number(pf.initial_capital), ret = (value / cap - 1) * 100, pnl = value - cap;
   const ccNow = prices["canton-network"] || Number(pf.cc_price);
@@ -42,9 +43,9 @@ export default function LivePortfolio({ data: given, updated: givenAt }: { data?
         <div><div className="text-[11px] text-muted-foreground">vs holding only CC</div><div className={`text-2xl font-bold tabular-nums ${tone(ccEq - ccStart)}`}>{ccEq >= ccStart ? "+" : ""}{f((ccEq / ccStart - 1) * 100)}%</div></div>
       </div>
       <div className="mt-5 overflow-x-auto"><table className="w-full text-sm">
-        <thead><tr className="border-b border-border text-left text-[11px] uppercase tracking-wider text-muted-foreground"><th className="p-2">Token</th><th className="p-2 text-right">Units</th><th className="p-2 text-right">Entry</th><th className="p-2 text-right">Live</th><th className="p-2 text-right">Value</th><th className="p-2 text-right">Weight</th><th className="p-2 text-right">Return</th></tr></thead>
+        <thead><tr className="border-b border-border text-left text-[11px] font-medium uppercase tracking-wider text-muted-foreground"><th className="p-2 font-medium">Token</th><th className="hidden p-2 font-medium sm:table-cell">Name</th><th className="p-2 text-right font-medium">Units</th><th className="p-2 text-right font-medium">Entry</th><th className="p-2 text-right font-medium">Live</th><th className="p-2 text-right font-medium">Value</th><th className="p-2 text-right font-medium">Weight</th><th className="p-2 text-right font-medium">Return</th></tr></thead>
         <tbody>{rows.map((r) => <tr key={r.id} className="border-b border-border/50 last:border-0 tabular-nums">
-          <td className="p-2 font-semibold notranslate">{r.symbol}</td><td className="p-2 text-right">{f(r.units, r.units < 10 ? 4 : 0)}</td><td className="p-2 text-right">{p(r.entryPrice)}</td><td className="p-2 text-right">{p(r.price)}{r.stale ? " *" : ""}</td><td className="p-2 text-right">${f(r.value)}</td><td className="p-2 text-right">{f(r.weight * 100, 1)}%</td><td className={`p-2 text-right ${tone(r.price - r.entryPrice)}`}>{f((r.price / r.entryPrice - 1) * 100)}%</td></tr>)}</tbody>
+          <td className="p-2 font-semibold notranslate">{r.symbol}</td><td className="hidden p-2 text-muted-foreground sm:table-cell">{names[r.id] ?? "—"}</td><td className="p-2 text-right">{f(r.units, r.units < 10 ? 4 : 0)}</td><td className="p-2 text-right">{p(r.entryPrice)}</td><td className="p-2 text-right">{p(r.price)}{r.stale ? " *" : ""}</td><td className="p-2 text-right">${f(r.value)}</td><td className="p-2 text-right">{f(r.weight * 100, 1)}%</td><td className={`p-2 text-right ${tone(r.price - r.entryPrice)}`}>{f((r.price / r.entryPrice - 1) * 100)}%</td></tr>)}</tbody>
       </table></div>
       <p className="mt-3 text-[11px] text-muted-foreground">Modeled portfolio, not real holdings or custody: $1M split 50% Canton Coin and 50% equally across the day-1 basket, units fixed at day-1 entry prices and marked to live market prices{updated ? ` (last price ${updated.toLocaleTimeString()})` : ""}. * = live quote missing, entry price used.</p>
     </CardContent></Card>
