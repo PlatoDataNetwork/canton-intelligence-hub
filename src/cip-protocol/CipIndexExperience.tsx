@@ -22,6 +22,38 @@ function ObservationGauge({ compact = false }: { compact?: boolean }) {
 
 const pct = (n: number) => `${(n * 100).toFixed(2)}%`;
 
+/** "Assets That Move the Index": every held constituent, live. */
+function ConstituentGrid() {
+  const live = useLiveCip(15_000);
+  const held = heldConstituents(live);
+  const fmt = (n?: number | null) => n == null ? "—" : `$${n.toLocaleString("en-US", { maximumSignificantDigits: n < 1 ? 4 : 6 })}`;
+  const chg = (n?: number | null) => n == null ? <span className="text-muted-foreground">—</span> : <span style={{ color: n >= 0 ? "#22c55e" : "#ef4444" }}>{n >= 0 ? "▲" : "▼"} {Math.abs(n).toFixed(2)}%</span>;
+  return <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
+    <p className="text-xs font-semibold text-primary">Constituents</p>
+    <h2 className="mt-2 text-2xl font-bold sm:text-3xl">The {held.length ? `${held.length} ` : ""}Assets That Move the Index</h2>
+    <p className="mt-3 text-sm text-muted-foreground">Live prices and weights, refreshed every 15 seconds. Canton Coin anchors 50%; eligible ecosystem tokens share the rest equally.</p>
+    <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+      {held.length === 0 && Array.from({ length: 10 }).map((_, k) => <div key={k} className="h-36 animate-pulse rounded-xl border border-border/60 bg-muted/30" />)}
+      {held.map((c) => { const anchor = c.symbol === "CC"; const w = c.weight ?? c.target ?? 0; return (
+        <div key={c.symbol} className={`group relative flex flex-col overflow-hidden rounded-xl border p-3 transition-colors hover:border-primary/60 sm:p-4 ${anchor ? "col-span-2 border-primary/50 bg-primary/5" : "border-border/60 bg-card"}`}>
+          <div className="flex items-start justify-between gap-2">
+            <div className="flex min-w-0 items-center gap-2">
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-border bg-background text-[10px] font-bold text-primary">{c.symbol.slice(0, 4)}</span>
+              <div className="min-w-0"><p className="truncate text-sm font-bold">{c.symbol}</p><p className="truncate text-[10px] text-muted-foreground">{c.name ?? ""}</p></div>
+            </div>
+            {c.native && <Badge variant="outline" className="shrink-0 px-1.5 py-0 text-[9px]">Native</Badge>}
+          </div>
+          <p className="mt-3 break-all text-base font-semibold tabular-nums sm:text-lg">{fmt(c.price)}</p>
+          <p className="text-[11px] tabular-nums">{chg(c.change24h)} <span className="text-muted-foreground">24H</span></p>
+          <div className="mt-auto pt-3">
+            <div className="flex justify-between text-[10px] text-muted-foreground"><span>Weight</span><span className="tabular-nums text-foreground">{pct(w)}</span></div>
+            <div className="mt-1 h-1 overflow-hidden rounded-full bg-muted"><div className="h-full rounded-full bg-primary" style={{ width: `${Math.min(100, w * 100 * (anchor ? 1 : 25))}%` }} /></div>
+          </div>
+        </div>); })}
+    </div>
+  </section>;
+}
+
 /** Pricing Formula card: the live basket, every held constituent with its weight. */
 function FormulaConstituents() {
   const live = useLiveCip(15_000);
@@ -67,7 +99,7 @@ export default function CipIndexExperience() {
     <section className="mx-auto max-w-7xl px-4 pt-6 sm:px-6"><CipIndexCharts /></section>
     <CipSensitivityPanel />
     <section className="border-y border-border bg-muted/30"><div className="mx-auto max-w-7xl px-4 py-12 sm:px-6"><div className="grid gap-10 lg:grid-cols-[1fr_1.2fr]"><div><p className="text-xs font-semibold text-primary">Methodology</p><h2 className="mt-2 text-2xl font-bold sm:text-3xl">How the index is priced.</h2><p className="mt-3 text-sm text-muted-foreground">CIP is a daily-reset basket, not the Strategy buy-and-hold model. The supplied CIP whitepaper governs every weight and eligibility rule.</p><ol className="mt-6 space-y-4 text-sm">{[["Observe and screen", "Public USD prices are required. Registry assets need at least $100,000 in 24H volume and $1,000,000 market cap. Stablecoins are excluded."], ["Value prior holdings", "Calculate each held asset’s price ratio and aggregate using the prior reset weights."], ["Reset at 00:00 UTC", "Canton Coin receives 50%; eligible ecosystem assets share 50% equally. Pause the reset if a held price is missing."], ["Publish with provenance", "Record the observation date, level and freshness. Do not invent missing history or claim an issued CIP token."]].map(([title, text], i) => <li className="flex gap-3" key={title}><span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary/10 text-xs font-bold text-primary">{i + 1}</span><div><p className="font-semibold">{title}</p><p className="mt-1 text-muted-foreground">{text}</p></div></li>)}</ol></div><Card className="rounded-lg border-border/60"><CardHeader><CardTitle className="text-xs font-semibold text-primary">Pricing Formula</CardTitle></CardHeader><CardContent className="space-y-4"><FormulaConstituents /></CardContent></Card></div></div></section>
-    <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6"><p className="text-xs font-semibold text-primary">Constituents</p><h2 className="mt-2 text-2xl font-bold sm:text-3xl">The Assets That Move the Index</h2><p className="mt-3 text-sm text-muted-foreground">Original whitepaper reference prices · live prices and weights are shown in the panels above.</p><div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{CIP_CHART_ASSETS.map((asset) => <Card className="overflow-hidden rounded-lg border-border/60" key={asset.symbol}><CardContent className="p-4"><div className="flex items-start justify-between gap-3"><div><p className="text-base font-bold text-primary">{asset.symbol}</p><p className="mt-1 text-xs text-muted-foreground">{asset.name}</p><p className="mt-1 text-[10px] text-muted-foreground">{asset.native ? "Canton native" : "Registry asset"} · {(asset.weight * 100).toFixed(4)}% target</p></div><div className="text-right"><p className="break-all text-base font-semibold tabular-nums">${asset.price.toLocaleString("en-US", { maximumSignificantDigits: 8 })}</p><p className="mt-1 text-[10px] text-muted-foreground">24H —</p></div></div><ObservationGauge compact /><div className="mt-4 flex justify-end"><Button asChild size="sm" variant="outline"><Link to="/app/showcase"><Search className="mr-2 h-3 w-3" />Research</Link></Button></div></CardContent></Card>)}</div></section>
+    <ConstituentGrid />
     <section className="border-t border-border bg-muted/20"><div className="mx-auto max-w-7xl px-4 py-12 sm:px-6"><div className="mb-4 flex items-center gap-3"><Activity className="h-4 w-4 text-primary" /><h2 className="text-xs font-semibold text-muted-foreground">CIP Index — Constituent Reference Chart</h2><div className="h-px flex-1 bg-border" /></div><CipReferenceChart /></div></section>
     <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6"><h2 className="mb-6 text-2xl font-bold">Basket Details & Economic Model</h2><CipIndexPanel /></section>
     <section className="border-t border-border"><div className="mx-auto flex max-w-7xl flex-col gap-5 px-4 py-10 sm:px-6 lg:flex-row lg:items-center lg:justify-between"><div><h2 className="text-xl font-bold">Explore the Canton Ecosystem</h2><p className="mt-2 text-sm text-muted-foreground">Source-backed research, company intelligence and the CIP methodology.</p></div><div className="flex flex-wrap gap-3"><Button asChild variant="outline"><Link to="/app/feed">Canton Signals</Link></Button><Button asChild variant="outline"><Link to="/app/whitepapers">Whitepaper</Link></Button><Button asChild><Link to="/app/community">Community<ArrowRight className="ml-2 h-4 w-4" /></Link></Button></div></div></section>
