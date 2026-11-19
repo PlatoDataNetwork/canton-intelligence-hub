@@ -5,44 +5,7 @@ import { BrandMark } from "@/components/BrandMark";
 import { HeaderVoucher } from "@/components/dashboard/VoucherOrb";
 import { supabase } from "@/integrations/supabase/client";
 import { currentLang, ensureTranslator, setLanguage } from "@/lib/translate";
-
-const LANGUAGES: Array<[string, string]> = [
-  ["en", "English"],
-  ["fr", "French"],
-  ["de", "German"],
-  ["es", "Spanish"],
-  ["it", "Italian"],
-  ["pt", "Portuguese"],
-  ["ru", "Russian"],
-  ["zh-CN", "Chinese (Simplified)"],
-  ["ja", "Japanese"],
-  ["ko", "Korean"],
-  ["ar", "Arabic"],
-  ["hi", "Hindi"],
-  ["ur", "Urdu"],
-  ["tr", "Turkish"],
-  ["nl", "Dutch"],
-  ["pl", "Polish"],
-  ["sv", "Swedish"],
-  ["da", "Danish"],
-  ["no", "Norwegian"],
-  ["fi", "Finnish"],
-  ["el", "Greek"],
-  ["cs", "Czech"],
-  ["ro", "Romanian"],
-  ["hu", "Hungarian"],
-  ["uk", "Ukrainian"],
-  ["iw", "Hebrew"],
-  ["fa", "Persian"],
-  ["bn", "Bengali"],
-  ["id", "Indonesian"],
-  ["ms", "Malay"],
-  ["th", "Thai"],
-  ["vi", "Vietnamese"],
-  ["tl", "Filipino"],
-  ["zh-TW", "Chinese (Traditional)"],
-  ["sw", "Swahili"],
-];
+import { LANGUAGES } from "@/lib/languages";
 
 const CSS = `
 .partner-bar{position:relative;z-index:70;background:#0a0a0a;border-bottom:1px solid #232327;color-scheme:dark;zoom:var(--z,1)}

@@ -1,0 +1,42 @@
+/**
+ * Every language offered in the dashboard and website menus, listed alphabetically
+ * by its English name so readers can scan the list. Codes are Google Translate
+ * targets; labels stay in English so every entry is recognisable.
+ */
+export const LANGUAGES: Array<[string, string]> = [
+  ["ar", "Arabic"],
+  ["bn", "Bengali"],
+  ["zh-CN", "Chinese (Simplified)"],
+  ["zh-TW", "Chinese (Traditional)"],
+  ["cs", "Czech"],
+  ["da", "Danish"],
+  ["nl", "Dutch"],
+  ["en", "English"],
+  ["tl", "Filipino"],
+  ["fi", "Finnish"],
+  ["fr", "French"],
+  ["de", "German"],
+  ["el", "Greek"],
+  ["iw", "Hebrew"],
+  ["hi", "Hindi"],
+  ["hu", "Hungarian"],
+  ["id", "Indonesian"],
+  ["it", "Italian"],
+  ["ja", "Japanese"],
+  ["ko", "Korean"],
+  ["ms", "Malay"],
+  ["no", "Norwegian"],
+  ["fa", "Persian"],
+  ["pl", "Polish"],
+  ["pt", "Portuguese"],
+  ["ro", "Romanian"],
+  ["ru", "Russian"],
+  ["es", "Spanish"],
+  ["sw", "Swahili"],
+  ["sv", "Swedish"],
+  ["th", "Thai"],
+  ["tr", "Turkish"],
+  ["uk", "Ukrainian"],
+  ["ur", "Urdu"],
+  ["vi", "Vietnamese"],
+];

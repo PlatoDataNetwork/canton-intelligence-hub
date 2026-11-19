@@ -471,13 +471,11 @@ html[data-theme=light] .site-hero::after { background: radial-gradient(ellipse a
   stroke: var(--border);
 }
 
-.top-progress { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 2000; pointer-events: none; opacity: 0; transition: opacity .3s; overflow: hidden; }
+.top-progress { position: fixed; top: 0; left: 0; right: 0; height: 2px; z-index: 2000; pointer-events: none; opacity: 0; transition: opacity .35s ease; background: rgba(128,128,128,.22); }
 .top-progress.on { opacity: 1; }
-.top-progress i { position: absolute; inset: 0 auto 0 0; width: 40%; background: #e6ff6a; box-shadow: 0 0 10px #e6ff6a; animation: top-progress-run 1.1s ease-in-out infinite; }
-.top-progress.done i { width: 100%; animation: none; transition: width .3s; }
-@keyframes top-progress-run { 0% { transform: translateX(-100%); } 100% { transform: translateX(260%); } }
+.top-progress i { display: block; height: 100%; width: 0; background: #e6ff6a; box-shadow: 0 0 6px rgba(230,255,106,.5); transition: width .16s linear; }
 .loading-slot { min-height: 1.5em; }
-@media (prefers-reduced-motion: reduce) { .top-progress i { animation: none; width: 100%; opacity: .7; } }
+@media (prefers-reduced-motion: reduce) { .top-progress i { transition: none; } }
 
 /* Hide every piece of Google's translator chrome (banner, floating icon, hover tooltips). */
 .goog-te-banner-frame, .goog-te-balloon-frame, .goog-te-gadget, .goog-te-gadget-icon, .goog-te-menu-frame, #goog-gt-tt, .goog-tooltip, .goog-tooltip:hover, body > .skiptranslate, iframe.skiptranslate, [class^="VIpgJd-"], [class*=" VIpgJd-ZVi9od"], [id^="goog-gt-"] { display: none !important; visibility: hidden !important; }
