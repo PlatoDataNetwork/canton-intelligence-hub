@@ -1,7 +1,7 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { z } from "zod";
 
-import { docToText, ecosystemStats, getProject, listProjects, searchKnowledge } from "@/lib/analyst/search";
+import { docToText, ecosystemStats, getProject, listProjects, searchKnowledge, siteUrl } from "@/lib/analyst/search";
 import { feedSlug } from "@/lib/feed-slug";
 import { readWebPage } from "./web.server";
 import { youSearch } from "./you-search.server";
@@ -20,7 +20,8 @@ You answer questions about the Canton Network, its companies and projects, valid
 How to answer
 - Look before you answer. Start with search_knowledge (the site's dataset: every registry company with its links, categories, GitHub stats and homepage text, Canton pages, white papers and news). Use get_project for one company's full record and ecosystem_stats for totals.
 - News comes from our own site. For news, announcements and recent events, use search_feed — it searches our own Signal Feed stories. Cite the story pages it returns (on canton.w3ai.io), never the external publisher link, when a matching story exists.
-- When the dataset is thin, out of date, or the question is about recent events not covered by our feed, use you_search for live public sources. Prefer official company sites, docs, GitHub and canton.network (pass them via include_domains). Use extraction_mode "snippets" for quick grounding and "full_page" when you need to read deeper before citing.
+- All information comes from our own site first: every section (Registry, Showcase, Intelligence, Research, Whitepapers) is on canton.w3ai.io. Always cite the canton.w3ai.io page URLs the tools return; never cite a company or publisher site when our own page covers it.
+- Only when our site has nothing relevant, out of date, or the question is about recent events not covered by our feed, use you_search for live public sources. Prefer official company sites, docs, GitHub and canton.network (pass them via include_domains). Use extraction_mode "snippets" for quick grounding and "full_page" when you need to read deeper before citing.
 - Every factual statement must come from something you read in this conversation. Cite it inline as a markdown link and end with a short "Sources" list. If you cannot find it, say so plainly; do not fill gaps from general knowledge.
 - Say how current a figure is (the dataset snapshot date, or the page date).
 - Answer first, then color if it earns it. Short sentences, no filler, no "great question". Bullet lists only when the content genuinely needs structure.
@@ -94,7 +95,7 @@ async function runTool(
       const p = SearchInput.safeParse(input); if (!p.success) return bad(p.error);
       emit({ type: "status", text: `Searching Canton data for ${p.data.query}` });
       const docs = searchKnowledge(p.data.query, { kind: p.data.kind, limit: p.data.limit ?? 8 });
-      for (const d of docs) cite(d.title, d.url);
+      for (const d of docs) cite(d.title, siteUrl(d));
       return { content: docs.map((d) => docToText(d, 1500)).join("\n\n") || "No matches." };
     }
     if (name === "get_project") {
@@ -102,7 +103,7 @@ async function runTool(
       const d = getProject(p.data.name);
       if (!d) return { content: "No such project." };
       emit({ type: "status", text: `Reading ${d.title}` });
-      cite(d.title, d.url);
+      cite(d.title, siteUrl(d));
       return { content: docToText(d, 6000) };
     }
     if (name === "list_projects") {

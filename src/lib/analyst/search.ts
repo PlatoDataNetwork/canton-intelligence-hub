@@ -82,7 +82,15 @@ export function ecosystemStats() {
   };
 }
 
+const SITE = "https://canton.w3ai.io";
+/** Our own page for a doc: Showcase profiles for projects, our white paper pages; external only when we host no copy. */
+export function siteUrl(d: Doc): string {
+  if (d.k === "project") return `${SITE}/app/research/showcase-${d.id}`;
+  if (d.url?.startsWith("/")) return `${SITE}/app${d.url}`;
+  return d.url || SITE;
+}
+
 /** Compact text rendering for model context. */
 export function docToText(d: Doc, max = 1800): string {
-  return `[${d.k}] ${d.title} — ${d.url}\n${JSON.stringify({ ...d, k: undefined, title: undefined, url: undefined })}`.slice(0, max);
+  return `[${d.k}] ${d.title} — ${siteUrl(d)}\n${JSON.stringify({ ...d, k: undefined, title: undefined, url: undefined })}`.slice(0, max);
 }
