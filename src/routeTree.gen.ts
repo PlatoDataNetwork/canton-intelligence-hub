@@ -26,6 +26,7 @@ import { Route as McpRouteImport } from './routes/mcp'
 import { Route as ProjectsRouteImport } from './routes/projects'
 import { Route as ProposalRouteImport } from './routes/proposal'
 import { Route as ResearchRouteImport } from './routes/research'
+import { Route as SignalWaveRouteImport } from './routes/signal-wave'
 import { Route as SignalsRouteImport } from './routes/signals'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as AppChar91indexChar93RouteImport } from './routes/app.[index]'
@@ -175,6 +176,11 @@ const ProposalRoute = ProposalRouteImport.update({
 const ResearchRoute = ResearchRouteImport.update({
   id: '/research',
   path: '/research',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SignalWaveRoute = SignalWaveRouteImport.update({
+  id: '/signal-wave',
+  path: '/signal-wave',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SignalsRoute = SignalsRouteImport.update({
@@ -524,6 +530,7 @@ export interface FileRoutesByFullPath {
   '/projects': typeof ProjectsRouteWithChildren
   '/proposal': typeof ProposalRoute
   '/research': typeof ResearchRoute
+  '/signal-wave': typeof SignalWaveRoute
   '/signals': typeof SignalsRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
@@ -606,6 +613,7 @@ export interface FileRoutesByTo {
   '/mcp': typeof McpRoute
   '/proposal': typeof ProposalRoute
   '/research': typeof ResearchRoute
+  '/signal-wave': typeof SignalWaveRoute
   '/signals': typeof SignalsRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
@@ -691,6 +699,7 @@ export interface FileRoutesById {
   '/projects': typeof ProjectsRouteWithChildren
   '/proposal': typeof ProposalRoute
   '/research': typeof ResearchRoute
+  '/signal-wave': typeof SignalWaveRoute
   '/signals': typeof SignalsRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
@@ -777,6 +786,7 @@ export interface FileRouteTypes {
     | '/projects'
     | '/proposal'
     | '/research'
+    | '/signal-wave'
     | '/signals'
     | '/sitemap.xml'
     | '/.well-known/oauth-protected-resource'
@@ -859,6 +869,7 @@ export interface FileRouteTypes {
     | '/mcp'
     | '/proposal'
     | '/research'
+    | '/signal-wave'
     | '/signals'
     | '/sitemap.xml'
     | '/.well-known/oauth-protected-resource'
@@ -943,6 +954,7 @@ export interface FileRouteTypes {
     | '/projects'
     | '/proposal'
     | '/research'
+    | '/signal-wave'
     | '/signals'
     | '/sitemap.xml'
     | '/.well-known/oauth-protected-resource'
@@ -1028,6 +1040,7 @@ export interface RootRouteChildren {
   ProjectsRoute: typeof ProjectsRouteWithChildren
   ProposalRoute: typeof ProposalRoute
   ResearchRoute: typeof ResearchRoute
+  SignalWaveRoute: typeof SignalWaveRoute
   SignalsRoute: typeof SignalsRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   Char91DotwellKnownChar93OauthProtectedResourceRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
@@ -1185,6 +1198,13 @@ declare module '@tanstack/react-router' {
       path: '/research'
       fullPath: '/research'
       preLoaderRoute: typeof ResearchRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/signal-wave': {
+      id: '/signal-wave'
+      path: '/signal-wave'
+      fullPath: '/signal-wave'
+      preLoaderRoute: typeof SignalWaveRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/signals': {
@@ -1739,6 +1759,7 @@ const rootRouteChildren: RootRouteChildren = {
   ProjectsRoute: ProjectsRouteWithChildren,
   ProposalRoute: ProposalRoute,
   ResearchRoute: ResearchRoute,
+  SignalWaveRoute: SignalWaveRoute,
   SignalsRoute: SignalsRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   Char91DotwellKnownChar93OauthProtectedResourceRoute:
