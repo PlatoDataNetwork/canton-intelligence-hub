@@ -11,7 +11,7 @@ from urllib.parse import urlparse
 REGISTRY = "public/canton/data/registry.json"
 SPOTLIGHTS = "public/canton/research/spotlights.json"
 
-ORDER = ["website", "github", "x", "linkedin", "docs", "discord", "telegram"]
+ORDER = ["website", "github", "x", "docs", "discord", "telegram"]
 
 # fill="none" stroke icons are marked with stroke=True
 ICONS = {

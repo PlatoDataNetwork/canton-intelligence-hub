@@ -989,11 +989,9 @@ function showcaseProfile(d, p) {
   const kpi = (v, l) => `<div><b>${v}</b><span>${l}</span></div>`;
   const fact = (k, v) => v ? `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>` : '';
   const legal = facts['Legal Name'] && facts['Legal Name'].value;
-  /* Action row order: Registry, Website, GitHub, LinkedIn, Download, Docs, X, then any other channel. */
-  const social = socialLinks(p);
+  /* Action row order: Registry, Website, GitHub, Download, Docs, X, then any other channel. LinkedIn is left out. */
+  const social = socialLinks(p).filter(x => x.t !== 'linkedin');
   if (p.website && String(p.website).startsWith('http') && !social.some(x => x.t === 'website')) social.unshift({ t: 'website', u: p.website, label: 'Website' });
-  /* Every profile carries a LinkedIn button; without a Registry link it opens a LinkedIn company search for the name. */
-  if (!social.some(x => x.t === 'linkedin')) social.push({ t: 'linkedin', u: 'https://www.linkedin.com/search/results/companies/?keywords=' + encodeURIComponent(p.name), label: 'LinkedIn' });
   const btn = x => {
     const icon = LINK_ICONS[x.t] || '';
     /* X shows the logo only, no text label. */
@@ -1003,7 +1001,7 @@ function showcaseProfile(d, p) {
   const byType = {};
   for (const x of social) (byType[x.t] = byType[x.t] || []).push(x);
   const pick = ts => ts.flatMap(t => (byType[t] || []).map(btn)).join('');
-  const PRE = ['website', 'github', 'linkedin'];
+  const PRE = ['website', 'github'];
   const POST = ['docs', 'x'];
   const preBtns = pick(PRE);
   const postBtns = pick(POST) + pick(LINK_ORDER.filter(t => !PRE.includes(t) && !POST.includes(t)));
