@@ -1005,11 +1005,14 @@ function showcaseProfile(d, p) {
   const snapTime = snapT ? String(snapT.getUTCHours()).padStart(2, '0') + ':' + String(snapT.getUTCMinutes()).padStart(2, '0') + ' UTC' : '';
   const verified = p.last_verified ? p.last_verified + (snapTime ? ' · ' + snapTime : '') : '';
   const siteRow = p.website ? `<div><dt>Website</dt><dd><a class="scp-site" href="${esc(p.website)}" target="_blank" rel="noopener noreferrer">${esc(p.domain || p.website)}</a></dd></div>` : '';
+  /* Long names step the title down so the header block stays balanced at the larger size. */
+  const nlen = String(p.name || '').length;
+  const h1c = nlen <= 18 ? '' : nlen <= 26 ? 'h1-md' : nlen <= 34 ? 'h1-sm' : 'h1-xs';
   const glance = `<aside class="scp-glance"><h3>At a glance</h3><dl>${fact('Company', p.name)}${fact('Legal name', legal)}${fact('Sector', (p.categories || []).join(', '))}${siteRow}${fact('Last verified', verified)}</dl></aside>`;
   view.innerHTML = `<div class="scp">
   <div class="eyebrow"><a href="#/showcase">Showcase</a> / ${esc(cat)}</div>
   <header class="scp-hero"><div class="scp-top"><div class="scp-main">
-    <div class="scp-id">${logo(p, 'scp-logo')}<div><div class="scp-kicker">${esc(cat)} · Company profile</div><h1>${esc(p.name)}</h1></div></div>
+    <div class="scp-id">${logo(p, 'scp-logo')}<div><div class="scp-kicker">${esc(cat)} · Company profile</div><h1 class="${h1c}">${esc(p.name)}</h1></div></div>
     <p class="scp-head">${esc(headline)}</p>
     <p class="scp-lede">${esc(d.desc || '')}</p>
     </div>${glance}</div>
