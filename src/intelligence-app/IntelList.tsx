@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { ResearchArchive, type ArchiveDoc } from "@/components/dashboard/ResearchArchive";
 import { feedSlug } from "@/lib/feed-slug";
+import { withFeedPrefix } from "@/lib/feed-stamp";
 import { SNAP, type Item } from "./shared";
 import "./intel-app.css";
 
@@ -13,12 +14,13 @@ export function IntelList() {
   }, []);
   const docs = useMemo<ArchiveDoc[]>(() => items.map((i) => ({
     id: i.id, kind: KIND[i.source_type] || i.source_type, date: i.published_at || i.fetched_at || "",
-    author: "Canton Intelligence", source: i.host || "Canton", title: i.title, desc: i.description || "",
+    author: "Canton Signals", source: i.host || "Canton", title: i.title,
+    desc: withFeedPrefix(i.description, i.published_at || i.fetched_at),
   })), [items]);
   const slugs = useMemo(() => new Map(items.map((i) => [i.id, feedSlug(i.title)])), [items]);
   return (
     <section className="app-intel">
-      <ResearchArchive items={docs} title="Canton Intelligence." lede="The latest from Canton companies, their websites and their public code." head="INTELLIGENCE ARCHIVE" storageKey="app-intel-view" art="android" hrefFor={(x) => `/app/intelligence/${slugs.get(x.id)}`} sourceDateFor="canton.w3ai.io" footDate={false} />
+      <ResearchArchive items={docs} title="Canton Intelligence." lede="The latest from Canton companies, their websites and their public code." head="INTELLIGENCE ARCHIVE" storageKey="app-intel-view" card="feed" footLabel="Canton Signals" hrefFor={(x) => `/app/intelligence/${slugs.get(x.id)}`} />
     </section>
   );
 }

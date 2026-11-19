@@ -42,9 +42,13 @@ type ArchiveProps = {
   sourceDateFor?: string;
   /** Whether the author row at the bottom of the card also prints the date. */
   footDate?: boolean;
+  /** Card treatment: "feed" = two per row, no artwork, source/category header, label + date footer. */
+  card?: "default" | "feed";
+  /** Left-hand label in the footer row of the feed treatment. */
+  footLabel?: string;
 };
 
-export function ResearchArchive({ items, title = "Infiniti Research.", lede = "Long-form research on the Canton Network, institutional tokenization and real-world assets.", head = "RESEARCH PAPERS", placeholder = "Search topics...", storageKey = "ci-research-view", base = "research", art = "birds", hrefFor, sourceDateFor = "", footDate = true }: ArchiveProps) {
+export function ResearchArchive({ items, title = "Infiniti Research.", lede = "Long-form research on the Canton Network, institutional tokenization and real-world assets.", head = "RESEARCH PAPERS", placeholder = "Search topics...", storageKey = "ci-research-view", base = "research", art = "birds", hrefFor, sourceDateFor = "", footDate = true, card = "default", footLabel = "Canton Signals" }: ArchiveProps) {
   const [q, setQ] = useState("");
   const [cat, setCat] = useState("");
   const [src, setSrc] = useState("");
@@ -79,6 +83,8 @@ export function ResearchArchive({ items, title = "Infiniti Research.", lede = "L
   const pages = Math.max(1, Math.ceil(shown.length / PAGE));
   const slice = shown.slice((page - 1) * PAGE, page * PAGE);
   const fmt = (d: string) => { const t = Date.parse(d); return Number.isNaN(t) ? d : new Date(t).toLocaleDateString("en-US", { month: "2-digit", day: "2-digit", year: "2-digit" }); };
+  const fmtLong = (d: string) => { const t = Date.parse(d); return Number.isNaN(t) ? d : new Date(t).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" }); };
+  const feed = card === "feed";
 
   return (
     <main className="ra">
@@ -103,28 +109,33 @@ export function ResearchArchive({ items, title = "Infiniti Research.", lede = "L
           </button>
         </div>
       </div>
-      <div className={view === "grid" ? "ra-grid" : "ra-list"}>
+      <div className={view === "grid" ? (feed ? "ra-grid ra-feed-grid" : "ra-grid") : "ra-list"}>
         {slice.map((x, idx) => {
           const eager = idx < 4;
           const [aFirst, ...aRest] = (x.author.includes("|") ? x.author.split("|") : x.author.split(" ")).map((s) => s.trim());
           const aTail = aRest.join(" ");
           const hasDate = !!x.date && !Number.isNaN(Date.parse(x.date));
+          const cls = "ra-card" + (feed ? " ra-feed" : "");
           const inner = (<>
-            <div className="ra-img">{art === "android"
+            {!feed && <div className="ra-img">{art === "android"
               ? <><img {...ANDROID} sizes={SIZES} width={640} height={360} alt="" loading={eager ? "eager" : "lazy"} decoding="async" style={{ filter: "grayscale(1) contrast(1.12)" }} /><i className="ra-tint" style={{ background: TINTS[hashOf(x.id) % TINTS.length], mixBlendMode: "color" }} /><i className="ra-tint" style={{ background: TINTS[hashOf(x.id) % TINTS.length], mixBlendMode: "soft-light" }} /></>
-              : <img {...birdFor(x.id)} sizes={SIZES} width={640} height={360} alt="" loading={eager ? "eager" : "lazy"} decoding="async" />}</div>
+              : <img {...birdFor(x.id)} sizes={SIZES} width={640} height={360} alt="" loading={eager ? "eager" : "lazy"} decoding="async" />}</div>}
             <div className="ra-body">
               {x.org
                 ? <div className="ra-meta"><span className="ra-org">{x.org}</span><span>{x.kind}</span></div>
-                : <div className="ra-meta"><span>{x.kind}</span><span>{sourceDateFor && x.source === sourceDateFor && hasDate ? fmt(x.date) : x.source}</span></div>}
+                : feed
+                  ? <div className="ra-meta"><span>{x.source}</span><span>{x.kind}</span></div>
+                  : <div className="ra-meta"><span>{x.kind}</span><span>{sourceDateFor && x.source === sourceDateFor && hasDate ? fmt(x.date) : x.source}</span></div>}
               <h2 className={x.org ? "ra-h2" : undefined}>{x.title}</h2>
               <p>{x.desc}</p>
-              <div className="ra-meta ra-foot"><span>{aFirst}</span><span>{aTail}{footDate && hasDate && <span className="ra-date">{fmt(x.date)}</span>}</span></div>
+              {feed
+                ? <div className="ra-meta ra-foot"><span>{footLabel}</span><span>{hasDate ? fmtLong(x.date) : x.date || "Date unavailable"}</span></div>
+                : <div className="ra-meta ra-foot"><span>{aFirst}</span><span>{aTail}{footDate && hasDate && <span className="ra-date">{fmt(x.date)}</span>}</span></div>}
             </div>
           </>);
           return hrefFor
-            ? <a key={x.id} className="ra-card" href={hrefFor(x)}>{inner}</a>
-            : <Link key={x.id} className="ra-card" to="/app/$" params={{ _splat: `${base}/${x.id}` }}>{inner}</Link>;
+            ? <a key={x.id} className={cls} href={hrefFor(x)}>{inner}</a>
+            : <Link key={x.id} className={cls} to="/app/$" params={{ _splat: `${base}/${x.id}` }}>{inner}</Link>;
         })}
       </div>
       {!shown.length && <p className="ra-lede">Nothing matched. Try a shorter word or clear a filter.</p>}
