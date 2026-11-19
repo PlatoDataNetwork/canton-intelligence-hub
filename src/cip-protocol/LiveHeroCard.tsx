@@ -57,8 +57,8 @@ export default function LiveHeroCard({ idx, ticks }: { idx: CipIdx | null; ticks
         <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Live Pricing</span>
       </div>
     </div>
-    <div className="mt-3 flex flex-wrap items-baseline gap-3">
-      <span className="text-6xl font-bold tabular-nums transition-colors duration-500 sm:text-7xl" style={{ color: level != null ? color : undefined }}>{shown != null ? <Odometer value={fmt(target ?? shown)} /> : "—"}{flash && <span className="ml-1 text-3xl">{flash === "up" ? "▲" : "▼"}</span>}</span>
+    <div className="mt-3 flex flex-wrap items-center gap-3">
+      <span className="flex h-[1.15em] items-center overflow-hidden text-6xl font-bold leading-none tabular-nums transition-colors duration-500 sm:text-7xl" style={{ color: level != null ? color : undefined }}>{shown != null ? <Odometer value={fmt(target ?? shown)} /> : "—"}<span className={`ml-2 shrink-0 self-center text-3xl transition-opacity duration-300 ${flash ? "opacity-100" : "opacity-0"}`} aria-hidden>{flash === "down" ? "▼" : "▲"}</span></span>
       <span className="text-base font-semibold tabular-nums" style={{ color: day24 ? (day24.change >= 0 ? UP : DOWN) : undefined }}>{day24 ? `${sign(day24.change)} (${sign(day24.changePct)}%)` : "—"}<span className="ml-1 text-xs font-medium text-muted-foreground">Last 24h</span></span>
     </div>
     {day24 && <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 rounded-lg border border-border/60 bg-muted/20 px-4 py-2.5 text-xs tabular-nums">
@@ -95,9 +95,10 @@ export default function LiveHeroCard({ idx, ticks }: { idx: CipIdx | null; ticks
   </div>;
 }
 
-/* Rolling digits: each digit slides to its new value whenever the live level changes. */
+/* Rolling digits: each digit slides to its new value whenever the live level changes.
+   Fixed 1em columns with centered glyphs, so the row height never moves and digits never clip. */
 function Odometer({ value }: { value: string }) {
-  return <span className="inline-flex overflow-hidden" aria-label={value}>{value.split("").map((ch, i) => /\d/.test(ch)
-    ? <span key={i} className="relative inline-block h-[1em] overflow-hidden leading-none" aria-hidden><span className="flex flex-col transition-transform duration-500 ease-out motion-reduce:transition-none" style={{ transform: `translateY(-${Number(ch) * 10}%)` }}>{"0123456789".split("").map((d) => <span key={d} className="h-[1em] leading-none">{d}</span>)}</span></span>
-    : <span key={i} className="leading-none" aria-hidden>{ch}</span>)}</span>;
+  return <span className="inline-flex h-[1em] items-center overflow-hidden" aria-label={value}>{value.split("").map((ch, i) => /\d/.test(ch)
+    ? <span key={i} className="relative inline-block h-[1em] overflow-hidden" aria-hidden><span className="flex flex-col transition-transform duration-500 ease-out motion-reduce:transition-none" style={{ transform: `translateY(-${Number(ch) * 10}%)` }}>{"0123456789".split("").map((d) => <span key={d} className="flex h-[1em] items-center justify-center leading-none">{d}</span>)}</span></span>
+    : <span key={i} className="flex h-[1em] items-center leading-none" aria-hidden>{ch}</span>)}</span>;
 }
