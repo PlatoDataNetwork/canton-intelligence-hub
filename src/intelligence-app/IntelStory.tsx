@@ -1,5 +1,5 @@
 import { Link, useNavigate } from "@tanstack/react-router";
-import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { feedSlug } from "@/lib/feed-slug";
 import { SNAP, KIND, articleApi, fmt, stamp, topicOf, type Article, type Item } from "./shared";
 import "./intel-app.css";
@@ -76,15 +76,6 @@ export function IntelStory({ slug, story, preloaded, resolved }: { slug: string;
     return () => { live = false; };
   }, [item]);
 
-  const related = useMemo(() => {
-    if (!item) return [] as Item[];
-    const topic = topicOf(item);
-    return SNAP.filter((i) => i.url !== item.url)
-      .map((i) => ({ i, s: (topicOf(i) === topic ? 2 : 0) + (i.host && i.host === item.host ? 1 : 0) }))
-      .filter((x) => x.s > 0)
-      .sort((a, b) => b.s - a.s || String(b.i.published_at || b.i.fetched_at).localeCompare(String(a.i.published_at || a.i.fetched_at)))
-      .slice(0, 6).map((x) => x.i);
-  }, [item]);
 
   return (
     <div className="ai-story">
@@ -97,8 +88,9 @@ export function IntelStory({ slug, story, preloaded, resolved }: { slug: string;
             <h1 className="ai-title">{item.title}</h1>
             <p className="ai-src">{item.host ? `${item.host} · ` : ""}<a href={item.url} target="_blank" rel="noopener noreferrer">Read at source ↗</a></p>
             {item.description && <p className="ai-lede">{inline(item.description)}</p>}
+            <hr className="ai-rule" />
             {!article && !artErr && <div className="ai-skel" aria-busy="true" aria-label="Loading article">{[100, 94, 97, 60].map((w) => <i key={w} style={{ width: `${w}%` }} />)}</div>}
-            {article && <Markdown text={article.markdown} skip={item.title} />}
+            {article && <div className="ai-content"><Markdown text={article.markdown} skip={item.title} /></div>}
             {article?.truncated && <p className="ai-note">This source was too long to show in full. Open the original for the complete page.</p>}
             <section className="intel-meta-grid">
               <div><span>Topic</span><b>{topicOf(item)}</b></div>
@@ -118,17 +110,6 @@ export function IntelStory({ slug, story, preloaded, resolved }: { slug: string;
           </>
         )}
       </article>
-      {item && related.length > 0 && (
-        <aside className="ai-related" aria-label="Related intelligence">
-          <h2>Related intelligence</h2>
-          {related.map((r) => (
-            <Link key={r.id} to="/app/intelligence/$slug" params={{ slug: feedSlug(r.title || "") }}>
-              <span>{KIND[r.source_type] || r.source_type} · {fmt(r.published_at || r.fetched_at)}</span>
-              <b>{r.title}</b>
-            </Link>
-          ))}
-        </aside>
-      )}
     </div>
   );
 }

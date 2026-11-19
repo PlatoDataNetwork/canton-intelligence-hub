@@ -1,12 +1,15 @@
 /* Dashboard Intelligence pages only (/app/intelligence). */
 .app-intel { padding: 8px 0 40px; }
-.ai-story { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 40px; align-items: start; padding: 8px 0 48px; max-width: 1180px; }
-.ai-story article { min-width: 0; max-width: 780px; }
+.ai-story { padding: 8px 24px 64px; max-width: 820px; margin: 0 auto; }
+.ai-story article { min-width: 0; }
+.ai-rule { border: 0; border-top: 1px solid var(--border, #333); margin: 28px 0 32px; }
+.ai-content { margin-bottom: 40px; }
+.ai-story .intel-meta-grid, .ai-story .intel-attr { margin-top: 32px; padding-top: 28px; border-top: 1px solid var(--border, #333); }
 .ai-back { margin: 0 0 22px; font-size: 14px; }
 .ai-back a, .ai-src a, .ai-body a, .ai-lede a { color: var(--accent, #e6ff6a); }
 .ai-eyebrow { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--accent, #e6ff6a); font-weight: 600; }
 .ci-dash h1.ai-title, .ai-title { font-size: clamp(26px, 3.2vw, 40px) !important; line-height: 1.15; margin: 10px 0 12px !important; font-weight: 700; }
-.ai-src { color: var(--muted, #9a9a9a); font-size: 14px; margin: 0 0 16px; }
+.ai-src { color: var(--muted, #9a9a9a); font-size: 14px; margin: 0 0 24px; }
 .ai-lede { font-size: 17px; line-height: 1.65; margin: 0 0 20px; }
 .ai-body { font-size: 16px; line-height: 1.75; }
 .ai-body p, .ai-body ul, .ai-body ol { margin: 0 0 16px; }
