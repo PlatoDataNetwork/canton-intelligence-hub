@@ -1037,11 +1037,13 @@ function showcaseProfile(d, p) {
   };
   fetch(CIH.abs(d.file) + '?v=3').then(r => { if (!r.ok) throw 0; return r.text(); }).then(h => {
     art.innerHTML = h; art.querySelector('.rs-byline')?.remove();
+    /* The Showcase headline repeats above the opening paragraph, styled like the section headers below it. */
+    if (headline) art.insertAdjacentHTML('afterbegin', `<h2 class="scp-title">${esc(headline)}</h2>`);
     const moved = stripSection('key facts') + stripSection('company links');
     art.querySelectorAll('a[href^="http"]').forEach(a => { a.target = '_blank'; a.rel = 'noopener noreferrer'; });
-    const hs = [...art.querySelectorAll('h2')], toc = view.querySelector('.scp-toc');
+    const hs = [...art.querySelectorAll('h2:not(.scp-title)')], toc = view.querySelector('.scp-toc');
     if (hs.length > 1) { toc.hidden = false; toc.querySelector('ol').innerHTML = hs.map((x, i) => { x.id = 'sec-' + i; return `<li><a href="#" data-sec="${i}">${esc(x.textContent)}</a></li>`; }).join(''); toc.onclick = e => { const a = e.target.closest('[data-sec]'); if (!a) return; e.preventDefault(); document.getElementById('sec-' + a.dataset.sec)?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }; }
-    const pb = view.querySelector('#rsPdf'); pb.disabled = false; pb.onclick = () => window.CantonPDF?.doc({ title: esc(headline), kicker: `Canton Signals · Showcase · ${esc(p.name)}`, subtitle: esc(d.desc || ''), meta: ['Canton Signals', esc(cat)], body: art.innerHTML + moved });
+    const pb = view.querySelector('#rsPdf'); pb.disabled = false; pb.onclick = () => { const c = art.cloneNode(true); c.querySelector('.scp-title')?.remove(); window.CantonPDF?.doc({ title: esc(headline), kicker: `Canton Signals · Showcase · ${esc(p.name)}`, subtitle: esc(d.desc || ''), meta: ['Canton Signals', esc(cat)], body: c.innerHTML + moved }); };
   }).catch(() => { art.innerHTML = '<p class="src">The profile could not be loaded. Refresh to try again.</p>'; });
 }
 function research(sub) {
