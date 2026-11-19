@@ -1,5 +1,5 @@
 import { Link, useNavigate } from "@tanstack/react-router";
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { feedSlug } from "@/lib/feed-slug";
 import { SNAP, KIND, articleApi, fmt, stamp, topicOf, type Article, type Item } from "./shared";
 import "./intel-app.css";
@@ -77,39 +77,76 @@ export function IntelStory({ slug, story, preloaded, resolved }: { slug: string;
   }, [item]);
 
 
+  const related = useMemo(() => {
+    if (!item) return [] as Item[];
+    const topic = topicOf(item);
+    return SNAP.filter((i) => i.url !== item.url)
+      .map((i) => ({ i, s: (topicOf(i) === topic ? 2 : 0) + (i.host && i.host === item.host ? 1 : 0) }))
+      .filter((x) => x.s > 0)
+      .sort((a, b) => b.s - a.s || String(b.i.published_at || b.i.fetched_at).localeCompare(String(a.i.published_at || a.i.fetched_at)))
+      .slice(0, 6).map((x) => x.i);
+  }, [item]);
+
   return (
     <div className="ai-story">
-      <article>
-        <p className="ai-back"><Link to="/app/intelligence">← All intelligence</Link></p>
-        {item === undefined && <div className="ai-skel" aria-busy="true">{[70, 100, 94, 60].map((w) => <i key={w} style={{ width: `${w}%` }} />)}</div>}
-        {item && (
-          <>
-            <div className="ai-eyebrow">{KIND[item.source_type] || item.source_type} · {fmt(item.published_at || item.fetched_at)}</div>
-            <h1 className="ai-title">{item.title}</h1>
-            <p className="ai-src">{item.host ? `${item.host} · ` : ""}<a href={item.url} target="_blank" rel="noopener noreferrer">Read at source ↗</a></p>
-            {item.description && <p className="ai-lede">{inline(item.description)}</p>}
-            <hr className="ai-rule" />
+      <p className="ai-back"><Link to="/app/intelligence">← All intelligence</Link></p>
+      {item === undefined && <div className="ai-skel" aria-busy="true">{[70, 100, 94, 60].map((w) => <i key={w} style={{ width: `${w}%` }} />)}</div>}
+      {item && (
+        <>
+          <header className="ai-hero">
+            <div className="ai-top">
+              <div className="ai-main">
+                <div className="ai-eyebrow">{KIND[item.source_type] || item.source_type} · {fmt(item.published_at || item.fetched_at)}</div>
+                <h1 className="ai-title">{item.title}</h1>
+                {item.description && <p className="ai-lede">{inline(item.description)}</p>}
+              </div>
+              <aside className="ai-glance" aria-label="At a glance">
+                <h3>At a glance</h3>
+                <dl>
+                  <div><dt>Topic</dt><dd>{topicOf(item)}</dd></div>
+                  <div><dt>Type</dt><dd>{KIND[item.source_type] || item.source_type}</dd></div>
+                  <div><dt>Published</dt><dd>{stamp(item.published_at || item.fetched_at)}</dd></div>
+                  <div><dt>Source</dt><dd>{item.host ? <a href={`https://${item.host}`} target="_blank" rel="noopener noreferrer">{item.host}</a> : "Source"}</dd></div>
+                  <div><dt>Scope</dt><dd>Canton Network</dd></div>
+                </dl>
+              </aside>
+            </div>
+            <div className="ai-actions">
+              <a className="ai-btn primary" href={item.url} target="_blank" rel="noopener noreferrer">Read at source ↗</a>
+              <Link className="ai-btn" to="/app/intelligence">All intelligence</Link>
+            </div>
+          </header>
+          <article className="ai-article">
             {!article && !artErr && <div className="ai-skel" aria-busy="true" aria-label="Loading article">{[100, 94, 97, 60].map((w) => <i key={w} style={{ width: `${w}%` }} />)}</div>}
-            {article && <div className="ai-content"><Markdown text={article.markdown} skip={item.title} /></div>}
+            {article && <Markdown text={article.markdown} skip={item.title} />}
             {article?.truncated && <p className="ai-note">This source was too long to show in full. Open the original for the complete page.</p>}
-            <section className="intel-meta-grid">
-              <div><span>Topic</span><b>{topicOf(item)}</b></div>
-              <div><span>Provenance</span><b>Live web scan, matched against the project registry</b></div>
-              <div className="wide"><span>Scope</span><div><span className="intel-chip">Canton Network</span></div></div>
+          </article>
+          {related.length > 0 && (
+            <section className="ai-related" aria-label="Related intelligence">
+              <h2>Related intelligence</h2>
+              <div className="ai-rel-grid">
+                {related.map((r) => (
+                  <Link key={r.id} to="/app/intelligence/$slug" params={{ slug: feedSlug(r.title || "") }}>
+                    <div className="ai-rel-meta"><span>{r.host || "Source"}</span><span>{KIND[r.source_type] || r.source_type}</span></div>
+                    <b>{r.title}</b>
+                    {r.description && <p>{r.description}</p>}
+                    <div className="ai-rel-foot"><span>Canton Signals</span><span>{fmt(r.published_at || r.fetched_at)}</span></div>
+                  </Link>
+                ))}
+              </div>
             </section>
-            <section className="intel-attr">
-              <h3>Sources &amp; attribution</h3>
-              <dl>
-                <div><dt>Published</dt><dd className="strong">{stamp(item.published_at || item.fetched_at)}</dd></div>
-                <div><dt>Source</dt><dd className="name">{item.host || "Source"}</dd></div>
-                <div><dt>Publisher</dt><dd>{item.host ? <a href={`https://${item.host}`} target="_blank" rel="noopener noreferrer">{item.host}</a> : "The publisher did not list a web address."}</dd></div>
-                <div className="wide"><dt>Source URL</dt><dd><a href={item.url} target="_blank" rel="noopener noreferrer">{item.url}</a></dd></div>
-              </dl>
-              <p className="dmca">Full attribution under the Digital Millennium Copyright Act (DMCA), 17 U.S.C. § 512: this article is an original report by Canton Intelligence that summarizes the reporting of the publishers named above, links to their original work, and reproduces no protected expression beyond brief factual reference and in-line attribution (“according to {item.host || "Source"}”). All rights in the underlying reporting remain with the publishers listed; nothing here implies endorsement by or affiliation with them. Rights holders may request correction, update or removal through the contact address published at infiniti.w3ai.io.</p>
-            </section>
-          </>
-        )}
-      </article>
+          )}
+          <section className="intel-attr ai-attr">
+            <h3>Sources &amp; attribution</h3>
+            <dl>
+              <div><dt>Published</dt><dd className="strong">{stamp(item.published_at || item.fetched_at)}</dd></div>
+              <div><dt>Source</dt><dd className="name">{item.host || "Source"}</dd></div>
+              <div className="wide"><dt>Source URL</dt><dd><a href={item.url} target="_blank" rel="noopener noreferrer">{item.url}</a></dd></div>
+            </dl>
+            <p className="dmca">Full attribution under the Digital Millennium Copyright Act (DMCA), 17 U.S.C. § 512: this article is an original report by Canton Intelligence that summarizes the reporting of the publishers named above, links to their original work, and reproduces no protected expression beyond brief factual reference and in-line attribution (“according to {item.host || "Source"}”). All rights in the underlying reporting remain with the publishers listed; nothing here implies endorsement by or affiliation with them. Rights holders may request correction, update or removal through the contact address published at infiniti.w3ai.io.</p>
+          </section>
+        </>
+      )}
     </div>
   );
 }
