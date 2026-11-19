@@ -1,33 +1,61 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
-import { ResearchArchive, type ArchiveDoc } from "@/components/dashboard/ResearchArchive";
+import { ShowcaseBrowser, type ShowcaseItem } from "@/components/dashboard/ShowcaseBrowser";
 
-type Spot = { id: string; pid: string; name: string; title: string; desc: string; org?: string; sub?: string; summary?: string };
+type Spot = { id: string; pid: string; name: string; title: string; desc: string; summary?: string };
+type RegProject = { id: string; name: string; logo?: string; categories?: string[]; domain?: string; website?: string; adoption?: { stage?: string }; relationship_count?: number; completeness?: number };
 
-const spotQuery = queryOptions({
-  queryKey: ["spotlights"],
-  queryFn: async (): Promise<ArchiveDoc[]> => {
+/** Card headline = the article's own title, with the "Showcase: <Company> — " lead-in dropped. */
+const headlineOf = (x: Spot) => {
+  let t = x.title.replace(/^\s*Showcase\s*[:\-–—]\s*/i, "").trim();
+  const nm = x.name.trim();
+  if (nm && t.toLowerCase().startsWith(nm.toLowerCase())) {
+    const rest = t.slice(nm.length).replace(/^[\s:–—-]+/, "");
+    if (rest) t = rest;
+  }
+  return t || x.title;
+};
+
+const showcaseQuery = queryOptions({
+  queryKey: ["showcase-browser"],
+  queryFn: async (): Promise<{ items: ShowcaseItem[]; total: number }> => {
     const [s, r] = await Promise.all([fetch("/canton/research/spotlights.json?v=2"), fetch("/canton/data/registry.json")]);
     if (!s.ok || !r.ok) throw new Error("Could not load showcases.");
     const spots = (await s.json()) as Spot[];
-    const reg = (await r.json()) as { projects: { id: string; categories?: string[] }[] };
-    const cat = new Map(reg.projects.map((p) => [p.id, p.categories?.[0] || "Other"]));
-    return spots.map((x) => ({ id: x.id, kind: cat.get(x.pid) || "Other", date: "", author: "Canton Signals|Showcase", source: x.name, title: x.sub || x.title, desc: x.summary || x.desc, org: x.org || x.name }));
+    const reg = (await r.json()) as { projects: RegProject[] };
+    const byId = new Map(reg.projects.map((p) => [p.id, p]));
+    const items: ShowcaseItem[] = spots.map((x) => {
+      const p = byId.get(x.pid) || byId.get(x.id.replace(/^spotlight-/, ""));
+      return {
+        id: x.id,
+        pid: x.pid,
+        name: p?.name || x.name,
+        headline: headlineOf(x),
+        summary: x.summary || x.desc,
+        sector: p?.categories?.[0] || "Other",
+        logo: p?.logo,
+        domain: p?.domain || (p?.website ? p.website.replace(/^https?:\/\//, "").replace(/\/.*$/, "") : ""),
+        stage: p?.adoption?.stage,
+        relations: p?.relationship_count ?? 0,
+        completeness: p?.completeness ?? 0,
+      };
+    });
+    return { items, total: reg.projects.length };
   },
   staleTime: 60 * 60_000,
 });
 
 const T = "Canton Showcase — Canton Open Intelligence";
-const D = "Every Canton ecosystem company, profiled.";
+const D = "Every Canton ecosystem company, profiled from its own website and directory listing.";
 export const Route = createFileRoute("/app/showcase/")({
   head: () => ({ meta: [{ title: T }, { name: "description", content: D }, { property: "og:title", content: T }, { property: "og:description", content: D }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }] }),
   ssr: false,
-  loader: ({ context }) => context.queryClient.ensureQueryData(spotQuery),
+  loader: ({ context }) => context.queryClient.ensureQueryData(showcaseQuery),
   component: ShowcasePage,
   errorComponent: ({ error }) => <main><h1>Canton Showcase</h1><p className="lede">{error instanceof Error ? error.message : "Could not load showcases."}</p></main>,
 });
 
 function ShowcasePage() {
-  const { data } = useSuspenseQuery(spotQuery);
-  return <ResearchArchive items={data} title="Canton Showcase." lede={D} head="COMPANY SHOWCASES" placeholder="Search companies..." storageKey="ci-showcase-view" base="research" />;
+  const { data } = useSuspenseQuery(showcaseQuery);
+  return <ShowcaseBrowser items={data.items} total={data.total} />;
 }

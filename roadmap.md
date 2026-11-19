@@ -27,8 +27,9 @@
 - [x] Remove GRT from the CIPX index
 - [x] White paper: re-based to live 50/40/5/5 split, 30 constituents, GRT dropped
 - [x] Remove GRT altogether — basket, white paper and every remaining mention
-- [ ] Showcase cards: name upper-left, category upper-right, no divider, title fills 2 lines, subtext fills 3 lines, complete sentences
-- [ ] Showcase page redesign + company info page with a balanced, professional hero
+- [x] Showcase cards: name upper-left, category upper-right, no divider, headline = the article's own title, summary in complete sentences with no cut-offs
+- [x] Showcase page redesign: search-first browser with sector chips, A–Z rail, sort control, logo cards, load-more
+- [ ] Showcase company info page: balanced, professional hero on the article page
 - [ ] Showcase article URLs: /app/research/spotlight-* -> /app/research/showcase-*
 - [x] GitHub: attribute canton-foundation org repos to Canton Foundation (swap with GSF), confirm Digital Asset; refresh registry-gh summary
 - [x] Research page: "Infiniti Research" -> "Canton Research"; card footer left "Canton Signals", right "Research" only (no date)
