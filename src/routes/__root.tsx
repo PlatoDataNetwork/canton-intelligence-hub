@@ -141,6 +141,16 @@ function RootComponent() {
   const clean = pathname.replace(/\/$/, "") || "/";
   const isSite = SITE_PATHS.has(clean) || clean.startsWith("/feed/") || clean.startsWith("/intelligence/");
 
+  const bare = clean === "/signal-wave";
+
+  if (bare) {
+    return (
+      <QueryClientProvider client={queryClient}>
+        <Outlet />
+      </QueryClientProvider>
+    );
+  }
+
   return (
     <QueryClientProvider client={queryClient}>
       <TopProgress />

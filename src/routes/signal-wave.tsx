@@ -16,148 +16,146 @@ export const Route = createFileRoute("/signal-wave")({
   component: SignalWave,
 });
 
-type Mode = "live" | "playback";
-type Particle = { x: number; y: number; vx: number; vy: number; life: number };
-const N = 256;
-const MAX_FRAMES = 600;
+const FFT = 2048;
+const PEAK = 0.6;
+const LIFE_MS = 800;
+const LOOP_FRAMES = 360; // ~6s of captured buffers
+type P = { x: number; y: number; vx: number; vy: number; r: number; born: number; color: string };
 
 function SignalWave() {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  const [mode, setMode] = useState<Mode>("live");
-  const [micError, setMicError] = useState<string | null>(null);
-  const modeRef = useRef<Mode>("live");
-  const speakingRef = useRef(false);
-  const recording = useRef<Float32Array[]>([]);
+  const ref = useRef<HTMLCanvasElement>(null);
+  const [mode, setMode] = useState<"live" | "playback">("live");
+  const [err, setErr] = useState<string | null>(null);
+  const modeRef = useRef(mode);
   modeRef.current = mode;
+  const speaking = useRef(false);
 
-  // The assistant can announce speech on this channel: { speaking: boolean }
+  // Assistant announces speech via BroadcastChannel("signal-wave") { speaking: boolean }
   useEffect(() => {
     const bc = new BroadcastChannel("signal-wave");
-    bc.onmessage = (e) => { speakingRef.current = !!e.data?.speaking; };
+    bc.onmessage = (e) => { speaking.current = !!e.data?.speaking; };
     return () => bc.close();
   }, []);
 
   useEffect(() => {
-    const canvas = canvasRef.current!;
+    const canvas = ref.current!;
     const ctx = canvas.getContext("2d")!;
     const css = getComputedStyle(document.documentElement);
-    const c = (n: string) => css.getPropertyValue(n).trim();
-    const colors = { bg: c("--wave-bg"), a: c("--wave-primary"), b: c("--wave-secondary"), grid: c("--wave-grid") };
+    const BG = css.getPropertyValue("--wave-bg").trim();
+    const BLUE = css.getPropertyValue("--wave-primary").trim();
+    const AMBER = css.getPropertyValue("--wave-secondary").trim();
 
-    let analyser: AnalyserNode | null = null;
-    let stream: MediaStream | null = null;
-    let audio: AudioContext | null = null;
-    const buf = new Float32Array(N * 4);
-    const smooth = new Float32Array(N);
-    const particles: Particle[] = [];
-    let raf = 0, t = 0, playIdx = 0;
+    let analyser: AnalyserNode | null = null, stream: MediaStream | null = null, audio: AudioContext | null = null;
+    const data = new Float32Array(FFT);
+    const rec: Float32Array[] = [];
+    const parts: P[] = [];
+    let raf = 0, play = 0, gainEnv = 0.2;
 
     navigator.mediaDevices?.getUserMedia({ audio: true }).then((s) => {
-      stream = s;
-      audio = new AudioContext();
-      analyser = audio.createAnalyser();
-      analyser.fftSize = N * 4;
-      analyser.smoothingTimeConstant = 0.85;
+      stream = s; audio = new AudioContext();
+      analyser = audio.createAnalyser(); analyser.fftSize = FFT;
       audio.createMediaStreamSource(s).connect(analyser);
-    }).catch(() => setMicError("Microphone unavailable"));
+    }).catch(() => setErr("Mic unavailable"));
 
     const resize = () => {
-      const dpr = window.devicePixelRatio || 1;
-      canvas.width = innerWidth * dpr; canvas.height = innerHeight * dpr;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const d = devicePixelRatio || 1;
+      canvas.width = innerWidth * d; canvas.height = innerHeight * d;
+      ctx.setTransform(d, 0, 0, d, 0, 0);
     };
     resize(); addEventListener("resize", resize);
 
-    const drawLine = (data: Float32Array, color: string, offY: number, gain: number, W: number, H: number) => {
+    const easeOutQuad = (t: number) => 1 - (1 - t) * (1 - t);
+
+    // Quadratic curve through each sample point (midpoint smoothing)
+    const trace = (s: Float32Array, color: string, width: number, offY: number, phase: number, now: number) => {
+      const W = innerWidth, H = innerHeight, n = s.length, step = W / (n - 1), amp = H * 0.32;
+      const pt = (i: number) => {
+        const v = s[(i + phase + n) % n];
+        return [i * step, H / 2 + offY - v * amp, v] as const;
+      };
       ctx.beginPath();
-      for (let i = 0; i < N; i++) {
-        const x = (i / (N - 1)) * W;
-        const y = H / 2 + offY + data[i]! * H * 0.35 * gain;
-        i ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
+      let [x0, y0] = pt(0); ctx.moveTo(x0, y0);
+      for (let i = 1; i < n - 1; i++) {
+        const [x, y] = pt(i), [xn, yn] = pt(i + 1);
+        ctx.quadraticCurveTo(x, y, (x + xn) / 2, (y + yn) / 2);
       }
-      ctx.strokeStyle = color; ctx.lineWidth = 1.6;
-      ctx.shadowColor = color; ctx.shadowBlur = 12;
-      ctx.stroke(); ctx.shadowBlur = 0;
+      const [xl, yl] = pt(n - 1); ctx.lineTo(xl, yl);
+      ctx.strokeStyle = color; ctx.lineWidth = width; ctx.stroke();
+
+      // Peaks above threshold: 3–5 particles drifting along the tangent
+      for (let i = 2; i < n - 2; i++) {
+        const [, , v] = pt(i);
+        const a = Math.abs(v);
+        if (a < PEAK || a < Math.abs(pt(i - 1)[2]) || a < Math.abs(pt(i + 1)[2])) continue;
+        if (Math.random() > 0.15) continue;
+        const [x, y] = pt(i), [xa, ya] = pt(i - 2), [xb, yb] = pt(i + 2);
+        let tx = xb - xa, ty = yb - ya; const len = Math.hypot(tx, ty) || 1; tx /= len; ty /= len;
+        const outward = v > 0 ? -1 : 1;
+        const count = 3 + Math.floor(Math.random() * 3);
+        for (let k = 0; k < count; k++) {
+          const dir = Math.random() < 0.5 ? -1 : 1, sp = 0.4 + Math.random() * 0.8;
+          parts.push({ x, y, vx: tx * dir * sp, vy: ty * dir * sp + outward * 0.25, r: 1 + Math.random() * 2, born: now, color });
+        }
+      }
     };
 
-    const frame = () => {
-      t += 1 / 60;
+    const frame = (now: number) => {
       const W = innerWidth, H = innerHeight;
-      let cur = new Float32Array(N);
-      if (modeRef.current === "live") {
-        if (analyser) {
-          analyser.getFloatTimeDomainData(buf);
-          for (let i = 0; i < N; i++) cur[i] = buf[i * 4];
-          recording.current.push(cur.slice());
-          if (recording.current.length > MAX_FRAMES) recording.current.shift();
-        }
+      let cur: Float32Array;
+      if (modeRef.current === "live" && analyser) {
+        analyser.getFloatTimeDomainData(data);
+        // auto-gain so quiet rooms still reach the scope; peaks of real speech hit the 0.6 threshold
+        let pk = 0; for (let i = 0; i < FFT; i++) pk = Math.max(pk, Math.abs(data[i]));
+        gainEnv += (Math.max(pk, 0.05) - gainEnv) * 0.05;
+        cur = new Float32Array(FFT);
+        for (let i = 0; i < FFT; i++) cur[i] = Math.max(-1, Math.min(1, (data[i] / gainEnv) * 0.8 * Math.min(1, pk * 12)));
+        rec.push(cur); if (rec.length > LOOP_FRAMES) rec.shift();
+      } else if (rec.length > 1) {
+        // seamless loop: crossfade the tail back into the head
+        const L = rec.length, f = play % L, i0 = Math.floor(f), k = f - i0;
+        const a = rec[i0], b = rec[(i0 + 1) % L];
+        const fadeN = Math.min(30, L / 4), edge = L - i0 < fadeN ? (L - i0) / fadeN : 1;
+        const head = rec[Math.floor(f) % Math.max(1, Math.floor(fadeN))];
+        cur = new Float32Array(FFT);
+        for (let i = 0; i < FFT; i++) cur[i] = (a[i] * (1 - k) + b[i] * k) * edge + head[i] * (1 - edge);
+        play += 0.5;
       } else {
-        const rec = recording.current;
-        if (rec.length > 1) {
-          const f = playIdx % rec.length, a = rec[Math.floor(f)], b = rec[(Math.floor(f) + 1) % rec.length], k = f % 1;
-          for (let i = 0; i < N; i++) cur[i] = a![i]! * (1 - k) + b![i]! * k;
-          playIdx += 0.5;
-        } else {
-          for (let i = 0; i < N; i++) cur[i] = Math.sin(i / 14 + t * 1.4) * 0.08 * Math.sin(t * 0.5);
-        }
+        cur = new Float32Array(FFT);
+        for (let i = 0; i < FFT; i++) cur[i] = Math.sin(i / 120 + now / 900) * 0.08;
       }
-      let rms = 0;
-      for (let i = 0; i < N; i++) { smooth[i]! += (cur[i]! - smooth[i]!) * 0.25; rms += smooth[i]! ** 2; }
-      rms = Math.sqrt(rms / N);
 
-      ctx.fillStyle = colors.bg; ctx.globalAlpha = 0.35; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1;
-      ctx.strokeStyle = colors.grid; ctx.lineWidth = 0.5;
-      for (let x = 0; x < W; x += 80) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
-      for (let y = H / 2 % 80; y < H; y += 80) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+      ctx.fillStyle = BG; ctx.fillRect(0, 0, W, H);
+      const talking = speaking.current || (typeof speechSynthesis !== "undefined" && speechSynthesis.speaking);
+      if (talking) trace(cur, AMBER, 1.5, 40, Math.floor(FFT / 7), now);
+      trace(cur, BLUE, 2, 0, 0, now);
 
-      const speaking = speakingRef.current || (typeof speechSynthesis !== "undefined" && speechSynthesis.speaking);
-      if (speaking) {
-        const amber = new Float32Array(N);
-        for (let i = 0; i < N; i++) amber[i] = smooth[(i + 12) % N] * 0.7 + Math.sin(i / 9 - t * 3) * 0.05;
-        ctx.globalAlpha = 0.75; drawLine(amber, colors.b, 28, 1.6, W, H); ctx.globalAlpha = 1;
-      }
-      const gain = 1.5 + rms * 6;
-      drawLine(smooth, colors.a, 0, gain, W, H);
-
-      for (let i = 2; i < N - 2; i += 3) {
-        const v = smooth[i]!;
-        if (Math.abs(v) > 0.06 && Math.abs(v) >= Math.abs(smooth[i - 2]) && Math.abs(v) >= Math.abs(smooth[i + 2]) && Math.random() < 0.3) {
-          particles.push({ x: (i / (N - 1)) * W, y: H / 2 + v * H * 0.35 * gain, vx: (Math.random() - 0.5) * 0.4, vy: -Math.random() * 0.6 * Math.sign(v || 1), life: 1 });
-        }
-      }
-      const fade = Math.min(1, 0.4 + rms * 8);
-      ctx.fillStyle = colors.a;
-      for (let i = particles.length - 1; i >= 0; i--) {
-        const p = particles[i]!;
-        p.x += p.vx; p.y += p.vy; p.life -= 0.012 / fade;
-        if (p.life <= 0) { particles.splice(i, 1); continue; }
-        ctx.globalAlpha = p.life * fade * 0.8;
-        ctx.beginPath(); ctx.arc(p.x, p.y, 1.2, 0, Math.PI * 2); ctx.fill();
+      for (let i = parts.length - 1; i >= 0; i--) {
+        const p = parts[i], t = (now - p.born) / LIFE_MS;
+        if (t >= 1) { parts.splice(i, 1); continue; }
+        p.x += p.vx; p.y += p.vy;
+        ctx.globalAlpha = 1 - easeOutQuad(t);
+        ctx.fillStyle = p.color; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
       }
       ctx.globalAlpha = 1;
-      if (particles.length > 400) particles.splice(0, particles.length - 400);
+      if (parts.length > 600) parts.splice(0, parts.length - 600);
       raf = requestAnimationFrame(frame);
     };
     raf = requestAnimationFrame(frame);
-    return () => {
-      cancelAnimationFrame(raf); removeEventListener("resize", resize);
-      stream?.getTracks().forEach((tr) => tr.stop()); audio?.close();
-    };
+    return () => { cancelAnimationFrame(raf); removeEventListener("resize", resize); stream?.getTracks().forEach((t) => t.stop()); audio?.close(); };
   }, []);
 
   return (
     <div className="fixed inset-0 overflow-hidden" style={{ background: "var(--wave-bg)" }}>
-      <canvas ref={canvasRef} className="block h-full w-full" />
+      <canvas ref={ref} className="block h-full w-full" />
       <button
         onClick={() => setMode((m) => (m === "live" ? "playback" : "live"))}
         aria-label={`Switch to ${mode === "live" ? "playback" : "live mic"} mode`}
-        className="absolute right-5 top-5 rounded-full border px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.2em] transition-opacity hover:opacity-100"
-        style={{ color: "var(--wave-label)", borderColor: "var(--wave-grid)", opacity: 0.7 }}
+        className="absolute right-5 top-5 font-mono uppercase tracking-[0.2em] opacity-70 hover:opacity-100"
+        style={{ color: "var(--wave-label)", fontSize: 12 }}
       >
-        <span style={{ color: mode === "live" ? "var(--wave-primary)" : "var(--wave-secondary)" }}>●</span>{" "}
-        {mode === "live" ? (micError ?? "Live") : "Playback"}
+        {mode === "live" ? (err ?? "Live") : "Playback"}
       </button>
-      <div className="pointer-events-none absolute bottom-5 left-5 font-mono text-[11px] uppercase tracking-[0.3em]" style={{ color: "var(--wave-label)", opacity: 0.6 }}>
+      <div className="pointer-events-none absolute bottom-5 left-5" style={{ color: "var(--wave-label)", fontSize: 12 }}>
         Signal Wave
       </div>
     </div>

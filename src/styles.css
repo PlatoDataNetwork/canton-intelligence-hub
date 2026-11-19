@@ -487,9 +487,8 @@ html.translated-ltr body, html.translated-rtl body { top: 0 !important; position
 
 /* Signal Wave scope palette */
 :root {
-  --wave-bg: oklch(0.16 0.04 260);
-  --wave-primary: oklch(0.72 0.19 245);
-  --wave-secondary: oklch(0.82 0.13 75);
-  --wave-grid: oklch(0.3 0.05 255 / 0.35);
-  --wave-label: oklch(0.75 0.03 250);
+  --wave-bg: #00011f;
+  --wave-primary: #00d4ff;
+  --wave-secondary: #ffb300;
+  --wave-label: #8888aa;
 }
