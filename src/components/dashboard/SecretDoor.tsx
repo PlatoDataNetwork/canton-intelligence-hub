@@ -32,7 +32,7 @@ export function SecretDoorModal({ onClose }: { onClose: () => void }) {
     const burst = (n: number) => {
       for (let i = 0; i < n; i++) {
         const a = Math.random() * Math.PI * 2, sp = 6 + Math.random() * 14;
-        ps.push({ x: W / 2, y: H / 2, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 4, r: 4 + Math.random() * 6, s: Math.random(), c: LIME[(Math.random() * LIME.length) | 0], rot: Math.random() * 6, vr: (Math.random() - 0.5) * 0.4 });
+        ps.push({ x: W / 2, y: H / 2, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 4, r: 4 + Math.random() * 6, s: Math.random(), c: LIME[(Math.random() * LIME.length) | 0] ?? "#e6ff6a", rot: Math.random() * 6, vr: (Math.random() - 0.5) * 0.4 });
       }
     };
     burst(260);
