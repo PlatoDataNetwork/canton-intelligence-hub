@@ -548,8 +548,10 @@ html[data-theme=light] .ci-host .pc-analyse:hover{background:#e6ff6a;box-shadow:
 .ci-host .scp-hero h1{margin:4px 0 0;font-size:40px;line-height:1.05;letter-spacing:-.02em}
 .ci-host .scp-head{margin:22px 0 8px;font-size:22px;line-height:1.35;color:var(--ink);font-weight:600;max-width:820px}
 .ci-host .scp-lede{margin:0;max-width:820px;color:var(--ink2);font-size:16px;line-height:1.6}
-.ci-host .scp-actions{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 24px}
-.ci-host .scp-actions .action-btn{text-decoration:none}
+.ci-host .scp-actions{display:flex;flex-wrap:nowrap;gap:10px;margin:22px 0 24px;overflow-x:auto;scrollbar-width:none}
+.ci-host .scp-actions .action-btn{text-decoration:none;flex:none}
+.ci-host .scp-actions .action-btn.primary{background:var(--lime,#e6ff6a);border-color:var(--lime,#e6ff6a);color:#0b0b0c}
+.ci-host .scp-actions .action-btn.primary:hover{background:color-mix(in oklab,var(--lime,#e6ff6a) 82%,#fff)}
 .ci-host .scp-kpis{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);padding-top:18px;gap:14px}
 .ci-host .scp-kpis div{min-width:0}
 .ci-host .scp-kpis b{display:block;font-size:20px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}

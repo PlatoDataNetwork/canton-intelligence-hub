@@ -1012,8 +1012,8 @@ function showcaseProfile(d, p) {
     <div class="scp-id">${logo(p, 'scp-logo')}<div><div class="scp-kicker">${esc(cat)} · Company profile</div><h1>${esc(p.name)}</h1></div></div>
     <p class="scp-head">${esc(headline)}</p>
     <p class="scp-lede">${esc(d.desc || '')}</p>
-    <div class="scp-actions">${p.website ? `<a class="action-btn primary" href="${esc(p.website)}" target="_blank" rel="noopener noreferrer">Visit website ↗</a>` : ''}<a class="action-btn" href="#/project/${esc(p.id)}">Registry profile →</a><button class="action-btn" type="button" id="rsPdf" disabled>Download ↓</button>${linkBtns}</div>
     </div>${glance}</div>
+    <div class="scp-actions"><a class="action-btn primary" href="#/project/${esc(p.id)}">Registry profile →</a><button class="action-btn" type="button" id="rsPdf" disabled>Download ↓</button>${linkBtns}</div>
     <div class="scp-kpis">${kpi(esc(cat), 'Sector')}${kpi(esc(stage[0].toUpperCase() + stage.slice(1)), 'Adoption stage')}${kpi(num(rels.length), 'Mapped relationships')}${kpi(num(repos.length), 'GitHub repositories')}</div>
   </header>
   <div class="scp-body">
