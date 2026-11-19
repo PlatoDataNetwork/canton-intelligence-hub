@@ -39,7 +39,7 @@ const LIVE: Array<{ after: number; kind: LiveKind; title: string; to: string; la
   { after: 14, kind: "index", title: "CIPX Index", to: "index", label: "CIPX Index" },
   { after: 14, kind: "research", title: "Research", to: "research", label: "Research" },
 ];
-type Slide = { img?: string; kind?: LiveKind; title: string; to?: string; label?: string };
+type Slide = { img?: string; kind?: LiveKind; title: string; to?: string | undefined; label?: string | undefined };
 const DECK: Slide[] = imgs.flatMap((img, j) => {
   const [title, to, label] = SLIDES[j] ?? [`Slide ${j + 1}`];
   return [{ img, title, to, label }, ...LIVE.filter((l) => l.after === j)];
@@ -82,7 +82,7 @@ function DeckPage() {
   useEffect(() => { thumbs.current?.querySelector<HTMLElement>(`[data-j="${i}"]`)?.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" }); new Image().src = DECK[i + 1]?.img ?? ""; }, [i]);
 
   const sx = useRef<number | null>(null);
-  const cur = DECK[i]; const { title, to, label } = cur;
+  const cur: Slide = DECK[i] ?? { title: "" }; const { title, to, label } = cur;
   return (
     <div className="dkx">
       <header className="dkx-head">
