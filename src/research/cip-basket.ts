@@ -27,7 +27,6 @@ export const CANDIDATES: Candidate[] = [
   { id: "ethena", pid: "ethena", name: "Ethena", symbol: "ENA", connection: "Internet-native currency layer in the Canton ecosystem", source: "https://cctools.network/ecosystem/ethena" },
   { id: "ether-fi", pid: "ether-fi", name: "ether.fi", symbol: "ETHFI", connection: "Liquid restaking protocol operating a Canton validator", source: "https://cctools.network/ecosystem/ether-fi" },
   { id: "lido-dao", pid: "lido", name: "Lido", symbol: "LDO", connection: "Liquid staking protocol and Canton validator", source: "https://cctools.network/ecosystem/lido" },
-  { id: "the-graph", pid: "grt", name: "The Graph", symbol: "GRT", connection: "Engineered liquidity for the digital economy, listed in the Canton ecosystem", source: "https://cctools.network/ecosystem/grt" },
   { id: "zebec-network", pid: "zebec-network", name: "Zebec Network", symbol: "ZBCN", connection: "Real-time streaming payments protocol expanding to Canton", source: "https://cctools.network/ecosystem/zebec-network" },
   { id: "plume", pid: "plume", name: "Plume Network", symbol: "PLUME", connection: "RWA-focused L1 and multi-chain partner with Canton Network", source: "https://cctools.network/ecosystem/plume" },
   { id: "hyperliquid", pid: "hyperliquid", name: "Hyperliquid", symbol: "HYPE", connection: "Perpetual DEX listed in the Canton ecosystem Registry", source: "https://hyperfoundation.org/" },

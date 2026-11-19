@@ -85,7 +85,7 @@
 
   const DOCS = {
     'canton-network-ecosystem-deep-dive': { src: 'data/whitepaper.md', short: 'Canton Deep Dive', kicker: 'Infiniti Signals · Community Intelligence Brief', title: 'The Canton Network<br>Ecosystem', subtitle: 'A Deep Dive White Paper', prepared: 'Prepared for the Canton Community Dashboard · November 2026', meta: ['Nov 11, 2026', '@Bryan', '14-page PDF'], pdfs: true },
-    'canton-index-protocol': { src: 'data/cip-whitepaper.md?v=6', short: 'CIP Whitepaper', kicker: 'Canton Index Protocol · Whitepaper', title: 'Canton Index Protocol<br>(CIP)', subtitle: 'Open Intelligence for the Canton Network', prepared: 'Reference basket · token not issued · CC-BY-4.0', meta: ['Nov 19, 2026', '50% Canton Coin', '26 constituents'], pdfs: false },
+    'canton-index-protocol': { src: 'data/cip-whitepaper.md?v=6', short: 'CIP Whitepaper', kicker: 'Canton Index Protocol · Whitepaper', title: 'Canton Index Protocol<br>(CIP)', subtitle: 'Open Intelligence for the Canton Network', prepared: 'Reference basket · token not issued · CC-BY-4.0', meta: ['Nov 19, 2026', '50% Canton Coin', '30 constituents'], pdfs: false },
     'canton-issued-carbon-credits': { src: 'data/carbon-credits-whitepaper.md', short: 'Carbon Credits Whitepaper', kicker: 'Infiniti Signals · Deep Dive White Paper', title: 'Canton Issued<br>Carbon Credits', subtitle: 'The carbon credit market and Canton\'s approach to high-value market infrastructure', prepared: 'Prepared for the Canton Community Dashboard · November 2026', meta: ['Nov 16, 2026', 'Carbon markets', 'Market infrastructure'], pdfs: false },
   };
   async function render({ view, esc, slug: key }) {

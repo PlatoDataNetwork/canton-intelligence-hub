@@ -23,3 +23,7 @@
 - [x] Menu: CIPX Index
 - [x] Pure Play = original core basket
 - [x] Remove Pure Play from the left menu and its page
+- [x] Showcase cards: lower-left label -> "CANTON SIGNALS"
+- [x] Remove GRT from the CIPX index
+- [x] White paper: re-based to live 50/40/5/5 split, 30 constituents, GRT dropped
+- [x] Remove GRT altogether — basket, white paper and every remaining mention

@@ -103,7 +103,7 @@ export function ResearchArchive({ items, title = "Infiniti Research.", lede = "L
       <div className={view === "grid" ? "ra-grid" : "ra-list"}>
         {slice.map((x, idx) => {
           const eager = idx < 4;
-          const [aFirst, ...aRest] = x.author.split(" ");
+          const [aFirst, ...aRest] = (x.author.includes("|") ? x.author.split("|") : x.author.split(" ")).map((s) => s.trim());
           const aTail = aRest.join(" ");
           const hasDate = !!x.date && !Number.isNaN(Date.parse(x.date));
           const inner = (<>

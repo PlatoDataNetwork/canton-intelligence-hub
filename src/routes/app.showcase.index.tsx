@@ -12,7 +12,7 @@ const spotQuery = queryOptions({
     const spots = (await s.json()) as Spot[];
     const reg = (await r.json()) as { projects: { id: string; categories?: string[] }[] };
     const cat = new Map(reg.projects.map((p) => [p.id, p.categories?.[0] || "Other"]));
-    return spots.map((x) => ({ id: x.id, kind: cat.get(x.pid) || "Other", date: "", author: "Infiniti Showcase", source: x.name, title: x.title, desc: x.desc }));
+    return spots.map((x) => ({ id: x.id, kind: cat.get(x.pid) || "Other", date: "", author: "Canton Signals|Showcase", source: x.name, title: x.title, desc: x.desc }));
   },
   staleTime: 60 * 60_000,
 });

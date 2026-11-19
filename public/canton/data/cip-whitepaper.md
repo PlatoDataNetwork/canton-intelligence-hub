@@ -2,13 +2,13 @@
 
 ## Canton Index Protocol (CIP)
 
-Canton Index Protocol (CIP) is an open-source reference basket and research framework for the Canton Network ecosystem. CIP holds Canton Coin at 50% of net asset value and divides the remaining 50% equally across every Canton Pure Play token that clears a published liquidity screen — oracles, bridges, wrapped collateral, tokenization, staking, payment and exchange networks connected to Canton.
+Canton Index Protocol (CIP) is an open-source reference basket and research framework for the Canton Network ecosystem. CIP holds Canton Coin at 50% of net asset value and divides the remaining 50% across the Canton Pure Play tokens that clear a published screen — oracles, bridges, wrapped collateral, tokenization, staking, payment and exchange networks connected to Canton. Forty percent goes equally to every screened ecosystem asset, five percent to those holding an Official Canton Registry profile, and five percent to a named small-cap sleeve.
 
 **Published** 13 November 2026. **Last updated** 19 November 2026.  Published under CC-BY-4.0. Cite as: Canton Index Protocol — https://canton.w3ai.io.
 
 ## What is the CIPX Index?
 
-The CIPX Index is a daily-rebalanced basket of 26 Canton Pure Play tokens — Canton Coin plus 25 screened ecosystem tokens — anchored to a base value of 1,000 on **19 November 2026 at 10:34 UTC**. Canton Coin resets to 50.0000% at every observation; each eligible ecosystem asset resets to 2.0000%. The basket is rebalanced every day at 00:00 UTC, so weights drift intraday and are restored at the next reset. The modelled CIP token NAV in USD equals the index value divided by 100,000.
+The CIPX Index is a daily-rebalanced basket of 30 Canton Pure Play tokens — Canton Coin plus 29 screened ecosystem tokens — anchored to a base value of 1,000 on **19 November 2026 at 10:34 UTC**. Canton Coin resets to 50.0000% at every observation; the ecosystem half resets to 40.0000% shared equally across criteria-met names, 5.0000% shared among those with an Official Canton Registry profile and 5.0000% shared among five named small-cap assets. The basket is rebalanced every day at 00:00 UTC, so weights drift intraday and are restored at the next reset. The modelled CIP token NAV in USD equals the index value divided by 100,000.
 
 *The Canton Index Protocol treats Canton Coin and the tokens of Canton-connected projects as a single ecosystem basket — one benchmark in which the native asset carries half the net asset value and the connected economy carries the other half. — CIP Whitepaper, Section 2.1*
 
@@ -18,14 +18,15 @@ The index consists of Canton Pure Play tokens only: publicly quoted tokens of pr
 
 - **CC** — Canton Coin, the network's native asset (50.0000% of net asset value, fixed).
 - **CBTC** — bridged wrapped Bitcoin issued natively on Canton.
-- **LINK, PYTH, RED, GRT** — oracle and data networks serving Canton deployments.
+- **LINK, PYTH, RED** — oracle and data networks serving Canton deployments.
 - **ZRO, W** — cross-chain messaging and bridge protocols connected to Canton.
 - **SOLV, BARD, GOATED** — Bitcoin-collateral and staking protocols in the registry.
 - **ONDO, PLUME, ENA, FRAX** — tokenized-asset and digital-dollar protocols in the registry.
 - **ETHFI, LDO** — staking protocols operating Canton validators.
 - **WCT, ZBCN, XRP, HYPE** — connectivity, payments and trading networks in the registry.
 - **CRO, OKB, BGB, KCS, GT** — tokens of exchanges listed in the Canton registry.
-- **Screened out** — 9 further candidates failing liquidity, size, price or stablecoin tests.
+- **NUTS, NODE, LOCK, RIZE, HAI** — the named small-cap sleeve, held as a fixed 5% allocation.
+- **Screened out** — 4 further candidates failing the price or stablecoin tests.
 
 ## Public sections
 
@@ -76,8 +77,8 @@ CIP is a daily-rebalanced, self-financing reference basket that fixes Canton Coi
 | --- | --- | --- |
 | Index level | **1,000.00** | At inception |
 | Canton Coin | **50.0000%** | Of net asset value |
-| Ecosystem assets | **25 × 2.0000%** | Equal-dollar allocation |
-| Screened out | **9** | Of 35 candidates |
+| Ecosystem assets | **29** | 40% shared equally · 5% Registry sleeve · 5% small-cap sleeve |
+| Screened out | **4** | Of 34 candidates |
 | Rebalance | **Daily** | 00:00 UTC |
 
 ### 1 The approach
@@ -90,7 +91,7 @@ Canton Coin is held at a constant 50% of net asset value. Capitalisation weighti
 
 ### Equal dollars across the ecosystem, reset daily
 
-Every eligible non-native asset receives an identical 2.0000% allocation. Equal weighting is the only weighting that expresses no opinion about which Canton-connected project matters most. The daily reset makes that neutrality continuous rather than a one-day accident: without it, weights ratchet toward whatever has already risen, and the index quietly becomes a momentum bet.
+Every eligible non-native asset outside the named sleeve receives an identical 1.6667% allocation, lifted to 1.8841% where the project holds an Official Canton Registry profile; the five named small-cap assets share a fixed 5%. Equal weighting within each sleeve is the only weighting that expresses no opinion about which Canton-connected project matters most. The daily reset makes that neutrality continuous rather than a one-day accident: without it, weights ratchet toward whatever has already risen, and the index quietly becomes a momentum bet.
 
 ### Observation, not simulation
 
@@ -104,7 +105,7 @@ A reading that answers "how is the Canton ecosystem trading, with the native ass
 
 ### 2.1 Universe
 
-Candidates are drawn from the Canton registry: projects with a documented technical or commercial connection to the Canton Network that also have a publicly quoted token. This paper calls such a token a **Canton Pure Play token** — whether it is issued natively on Canton or belongs to a validator, infrastructure provider or ecosystem partner listed in the registry. The index holds Canton Pure Play tokens only. Thirty-five candidates were assessed at inception.
+Candidates are drawn from the Canton registry: projects with a documented technical or commercial connection to the Canton Network that also have a publicly quoted token. This paper calls such a token a **Canton Pure Play token** — whether it is issued natively on Canton or belongs to a validator, infrastructure provider or ecosystem partner listed in the registry. The index holds Canton Pure Play tokens only. Thirty-four candidates were assessed at inception.
 
 ### 2.2 Eligibility screen
 
@@ -117,13 +118,13 @@ A candidate enters the basket only if it clears all four tests at the daily obse
 | 3 | Size | ≥ $1,000,000 mkt cap | Excludes assets where a single trade sets the price. |
 | 4 | Not a stablecoin | excluded by class | A pegged asset carries no ecosystem signal and dampens the index mechanically. |
 
-Tests 2 and 3 apply to non-native assets only. Assets issued natively on Canton are exempt, on the reasoning that an on-ledger native asset's economic relevance to Canton does not depend on secondary-market depth at a third-party venue. Section 8 reports the one live consequence of that exemption.
+Tests 2 and 3 apply to non-native assets only. Assets issued natively on Canton are exempt, on the reasoning that an on-ledger native asset's economic relevance to Canton does not depend on secondary-market depth at a third-party venue. The five named small-cap assets are likewise exempt from tests 2 and 3 and need only a reliable public price; they are held as a fixed 5% sleeve. Section 8 reports the live consequence of those exemptions.
 
 ### 2.3 Target weights
 
-Let `N` be the number of eligible non-native-anchor constituents on day `d`. Canton Coin takes 50%; each of the other `N` assets takes `50% / N`. At inception `N = 25`, so every ecosystem asset holds exactly 2.0000%.
+Canton Coin takes 50% of net asset value. The remaining 50% is divided into three sleeves. The named small-cap sleeve takes 5% and is shared equally among the small-cap assets that have a reliable public price. The Registry sleeve takes the difference between 10% and the small-cap sleeve — 5% while the small-cap sleeve is filled — and is shared equally among criteria-met constituents holding an Official Canton Registry profile. The remainder, 40%, is shared equally among every other eligible non-native constituent.
 
-Target allocation at inception: Canton Coin fixed at 50% of net asset value, twenty-five eligible ecosystem assets at 2.0000% each.
+Target allocation at inception: Canton Coin fixed at 50% of net asset value; twenty-four criteria-met ecosystem assets at 1.6667% each, of which the twenty-three holding a Registry profile receive a further 0.2174% for 1.8841% each; five named small-cap assets at 1.0000% each.
 
 ### 2.4 The daily cycle
 
@@ -208,7 +209,7 @@ The identity assumes **frictionless execution at the same valuation prices**, fr
 
 ### 3.3 Worked example
 
-Canton Coin rises 10%; all twenty-five ecosystem assets are unchanged.
+Canton Coin rises 10%; all twenty-nine ecosystem assets are unchanged.
 
 :::equation A 10% Canton Coin rise produces a 5% basket gain
 \begin{aligned}
@@ -260,7 +261,7 @@ B_t&=\sum_{i=1}^{N}q_{i,\mathrm{modelled}}P_{i,t}\\
 
 **C₀** is assumed initial basket capital in USD, **I₀ = 1,000**, **Bₜ** is the modelled dollar basket value and **Lₜ** represents modelled liabilities. First scale the index units by the explicit capital assumption, then mark them to prices, subtract liabilities and divide by the assumed 100,000,000-token float. C₀ is an assumption, not a verified reserve; the float is not verified circulating supply.
 
-Under this weighting Canton Coin is 50% of `basket_value` at every reset, and therefore 50% of modelled NAV. That is the defining property of this version of the index: **half of the token's modelled net asset value is the native asset by construction**, and the other half is the twenty-five-asset ecosystem sleeve.
+Under this weighting Canton Coin is 50% of `basket_value` at every reset, and therefore 50% of modelled NAV. That is the defining property of this version of the index: **half of the token's modelled net asset value is the native asset by construction**, and the other half is the twenty-nine-asset ecosystem sleeve.
 
 ### The published peg is an implied capital assumption
 
@@ -268,25 +269,25 @@ The interface quotes modelled NAV as `index / 100,000`, which at inception gives
 
 ### 4.2 Capacity — the binding constraint
 
-Equal weighting across a universe spanning nearly five orders of magnitude in market cap has a hard consequence: the thinnest positions set the capacity of the whole basket. A 2.0000% allocation to an asset trading $335,000 a day is a different instruction at $1M of assets than at $50M.
+Equal weighting within each sleeve across a universe spanning nearly seven orders of magnitude in market cap has a hard consequence: the thinnest positions set the capacity of the whole basket. A 1.8841% allocation to an asset trading $335,000 a day is a different instruction at $1M of assets than at $50M, and a 1.0000% allocation to an asset trading $5.55 a day is a different instruction again.
 
 Basket position as a share of each asset’s own 24-hour volume, at four fund sizes. Above the dashed line a single position exceeds one full day of trading.
 
-Two positions bind almost together. **Canton Coin**, at $8.34M of 24-hour volume and a 50% allocation, reaches one quarter of its own daily volume at roughly **$4.17M** of assets and one full day at **$16.69M**. **FRAX**, the thinnest ecosystem name at $334,981 of 24-hour volume and a 2.0000% allocation, reaches the same thresholds at **$4.19M** and **$16.75M**. Halving the ecosystem weights lifted the ceiling about 1.5× from the **$2.79M** at which FRAX would bind under a 25% anchor.
+**Canton Coin**, at $8.34M of 24-hour volume and a 50% allocation, reaches one quarter of its own daily volume at roughly **$4.17M** of assets and one full day at **$16.68M**. **FRAX**, the thinnest name in the equal-weight sleeve at $334,981 of 24-hour volume and a 1.8841% allocation, reaches the same thresholds at **$4.45M** and **$17.78M**.
 
-The 50% anchor therefore makes Canton Coin itself the first constraint, by a narrow margin. Concentration shifts the pressure from the tail onto the anchor; the next ecosystem names to bind are GOATED at **$7.56M** and RED at **$14.80M** of assets. Volumes are single-day observations taken on 19 November 2026 and move daily, so the ordering of the first two constraints can swap.
+The named small-cap sleeve changes the answer completely. **LOCK** traded **$5.55** in 24 hours at the inception observation and carries a 1.0000% allocation, so the basket exceeds a quarter of its daily volume at roughly **$139** of assets and a full day of it at **$555**. **NUTS** ($23.6K volume) binds at **$590K**, **RIZE** ($36.9K) at **$922K**, **NODE** ($88.5K) at **$2.21M** and **HAI** ($93.8K) at **$2.35M**. Volumes are single-day observations taken on 19 November 2026 and move daily, but no plausible move lifts LOCK from the bottom of the table.
 
 ### Implication
 
-CIP is sound as a *measurement* instrument at any size, because observation does not consume liquidity. As a *replicable portfolio* it is capacity-constrained to roughly single-digit millions before the daily reset itself would move the prices being measured. The implied $1M basket capital of Section 4.1 sits well under the roughly $4.2M ceiling: the published model is self-consistent, with about four times headroom.
+CIP is sound as a *measurement* instrument at any size, because observation does not consume liquidity. As a *replicable portfolio* it is now capacity-constrained to well under a million dollars: the 5% small-cap sleeve admits names whose entire daily turnover is smaller than a single index position would need to be. The implied $1M basket capital of Section 4.1 is no longer self-consistent — at that size the LOCK position alone would be roughly 1,800 times its observed daily volume. The sleeve is a deliberate statement about breadth, and the capacity cost of it is stated here rather than hidden.
 
 ### 4.3 Weight is independent of size
 
-The chart below plots each constituent's market capitalisation against the weight it receives. The scale is logarithmic because the range demands it: the largest eligible asset is roughly 41,000× the smallest, and both are held at 2.0000%.
+The chart below plots each constituent's market capitalisation against the weight it receives. The scale is logarithmic because the range demands it: the largest eligible asset is roughly 3.2 million× the smallest, while the weights span only 50.0000% to 1.0000%.
 
-Market capitalisation against index weight, log scale. Canton Coin takes half the basket; the twenty-five ecosystem names share the rest equally despite spanning ~41,000x in size.
+Market capitalisation against index weight, log scale. Canton Coin takes half the basket; the twenty-nine ecosystem names share the rest across three sleeves despite spanning ~3.2 million times in size.
 
-XRP alone is about 62% of the included basket's aggregate market capitalisation but receives 2.0000% of the index. That is the equal-weight design working as specified — and it is also the clearest statement of what the index measures. A 50% move in GOATED, a $1.5M token, moves CIP by 1.00% — 10 index points at a level of 1,000 — exactly as much as the same move in a $62B token.
+XRP alone is about 61.7% of the included basket's aggregate market capitalisation but receives 1.8841% of the index. That is the sleeve design working as specified — and it is also the clearest statement of what the index measures. A 50% move in GOATED, a $1.5M token, moves CIP by 0.94% — 9.4 index points at a level of 1,000 — almost as much as the same move in a $62B token.
 
 ### 4.4 The native token — CIPX
 
@@ -315,17 +316,17 @@ Two cautions apply with full force here. First, **no CIPX token has been issued*
 
 A whole-basket short seeks to gain when the weighted ecosystem falls and loses when it rises. In a physical implementation, a trader would borrow each constituent, sell it, and later purchase units to return to the lender. The sale creates **cash and an equal obligation**, not an immediate profit. A research simulator records those two sides without pretending that lending or execution took place.
 
-Let **A₀** be initial short notional in USD, **E₀** the trader's separately supplied model collateral, and **M** the number of eligible ecosystem constituents. Short quantities **sᵢ** are positive units owed; the corresponding signed portfolio holdings are negative. At opening, the native asset carries 50% of short notional, and every ecosystem constituent carries 50% / M. These percentages describe liabilities, not positive investments of account equity.
+Let **A₀** be initial short notional in USD, **E₀** the trader's separately supplied model collateral, and **M** the number of eligible ecosystem constituents. Short quantities **sᵢ** are positive units owed; the corresponding signed portfolio holdings are negative. At opening, the native asset carries 50% of short notional, and every ecosystem constituent carries its own target weight — 1.8841% for a Registry-profiled name, 1.6667% for an equal-sleeve name without one, 1.0000% for a named small-cap asset. These percentages describe liabilities, not positive investments of account equity.
 
 :::equation Allocate the opening whole-basket short
 \begin{aligned}
-w_{\mathrm{CC}}&=0.50,\qquad w_i=\frac{0.50}{M},\qquad \sum_i w_i=1\\
+w_{\mathrm{CC}}&=0.50,\qquad \sum_{i\ne\mathrm{CC}} w_i=0.50,\qquad \sum_i w_i=1\\
 s_{i,0}&=\frac{A_0 w_i}{P_{i,0}},\qquad h_{i,0}=-s_{i,0}\\
 L_0&=\sum_i s_{i,0}P_{i,0}=A_0
 \end{aligned}
 :::
 
-**Pᵢ,₀** must be a positive observed opening price. With twenty-five ecosystem assets, each initially represents 1/50 of short notional, alongside the 1/2 Canton Coin allocation. A quoted spot price or the long basket's liquidity eligibility is not evidence of borrow availability. If even one required loan cannot be sourced, a physically replicated whole-basket short cannot be opened as specified; silently dropping that asset creates a different strategy.
+**Pᵢ,₀** must be a positive observed opening price. With twenty-nine ecosystem assets, each initially represents between 1/100 and 1/53 of short notional, alongside the 1/2 Canton Coin allocation. A quoted spot price or the long basket's liquidity eligibility is not evidence of borrow availability. If even one required loan cannot be sourced, a physically replicated whole-basket short cannot be opened as specified; silently dropping that asset creates a different strategy.
 
 The short may be studied as a downside view or as a hedge against an existing long exposure. A hedge is imperfect whenever membership, weights, timing, price sources or execution instruments differ. Shorting an unrelated perpetual contract instead introduces funding and basis risk and is not equivalent to physically borrowing the constituent.
 
@@ -441,7 +442,9 @@ Consider an **illustrative**, fixed-quantity short with $100,000 initial notiona
 | Illustrative item | Calculation | USD |
 | --- | --- | --- |
 | Opening CC short | 50% × $100,000 | $50,000 |
-| Each of twenty-five ecosystem shorts | $50,000 / 25 | $2,000 |
+| Each of twenty-three Registry shorts | 1.8841% × $100,000 | $1,884.06 |
+| Lombard short (equal sleeve only) | 1.6667% × $100,000 | $1,666.67 |
+| Each of five small-cap shorts | 1.0000% × $100,000 | $1,000.00 |
 | Gross trading gain | $100,000 − $90,000 cover liability | $10,000 |
 | Opening execution cost | 0.20% × $100,000 | $200 |
 | Closing execution cost | 0.20% × $90,000 | $180 |
@@ -548,54 +551,55 @@ The palette is the Canton Open Intelligence system: acid lime on near-black, inv
 
 ## 7 Constituents
 
-Thirty-five candidates assessed at the 19 November 2026 observation. Twenty-six included; nine screened out. Every constituent is a Canton Pure Play token as defined in Section 2.1. Prices are the inception valuation prices of 19 November 2026, 10:34 UTC; market capitalisation and 24-hour volume are as observed the same day at 17:42 UTC.
+Thirty-four candidates assessed at the 19 November 2026 observation. Thirty included; four screened out. Every constituent is a Canton Pure Play token as defined in Section 2.1. Prices are the inception valuation prices of 19 November 2026, 10:34 UTC; market capitalisation and 24-hour volume are as observed the same day at 17:42 UTC.
 
-### 7.1 Included — 26 constituents, 100.0000%
+### 7.1 Included — 30 constituents, 100.0000%
 
 | Sym | Name | Target | Price | Mkt cap | 24h vol | Class |
 | --- | --- | --- | --- | --- | --- | --- |
 | CC | Canton Coin | 50.000% | $0.082924 | $3.31B | $8.34M | Native |
-| CBTC | CBTC (BitSafe) | 2.000% | $63.8K | — | $6.41M | Native |
-| LINK | Chainlink | 2.000% | $9.17 | $6.95B | $182.60M | Connected |
-| ZRO | LayerZero | 2.000% | $1.41 | $553.82M | $49.87M | Connected |
-| PYTH | Pyth Network | 2.000% | $0.057273 | $432.65M | $30.44M | Connected |
-| RED | RedStone | 2.000% | $0.113052 | $64.88M | $1.18M | Connected |
-| W | Wormhole | 2.000% | $0.00883527 | $60.18M | $14.67M | Connected |
-| SOLV | Solv Protocol | 2.000% | $0.0042931 | $24.72M | $1.68M | Connected |
-| FRAX | Frax | 2.000% | $0.200951 | $23.42M | $335.0K | Connected |
-| WCT | WalletConnect | 2.000% | $0.0290862 | $14.23M | $5.00M | Connected |
-| GOATED | GOAT Network | 2.000% | $0.0143537 | $1.50M | $604.7K | Connected |
-| BARD | Lombard | 2.000% | $0.085173 | $35.51M | $3.60M | Connected |
-| CRO | Cronos / Crypto.com | 2.000% | $0.0414784 | $2.16B | $8.58M | Connected |
-| ONDO | Ondo Finance | 2.000% | $0.303922 | $1.46B | $80.81M | Connected |
-| ENA | Ethena | 2.000% | $0.110028 | $1.46B | $250.90M | Connected |
-| ETHFI | ether.fi | 2.000% | $0.519201 | $500.50M | $40.20M | Connected |
-| LDO | Lido | 2.000% | $0.268473 | $212.24M | $15.04M | Connected |
-| GRT | The Graph | 2.000% | $0.0175662 | $186.34M | $6.53M | Connected |
-| ZBCN | Zebec Network | 2.000% | $0.00170134 | $171.24M | $7.49M | Connected |
-| PLUME | Plume Network | 2.000% | $0.0119905 | $80.27M | $7.62M | Connected |
-| HYPE | Hyperliquid | 2.000% | $68.30 | $16.35B | $724.87M | Connected |
-| XRP | XRP (Ripple) | 2.000% | $0.979938 | $61.96B | $1.50B | Connected |
-| OKB | OKX (OKB) | 2.000% | $87.49 | $1.85B | $12.55M | Connected |
-| BGB | Bitget (BGB) | 2.000% | $1.58 | $1.11B | $9.33M | Connected |
-| KCS | KuCoin (KCS) | 2.000% | $6.25 | $867.32M | $4.15M | Connected |
-| GT | Gate (GT) | 2.000% | $7.31 | $730.97M | $6.99M | Connected |
+| CBTC | CBTC (BitSafe) | 1.884% | $63.8K | — | $6.41M | Native |
+| LINK | Chainlink | 1.884% | $9.17 | $6.95B | $182.60M | Connected |
+| ZRO | LayerZero | 1.884% | $1.41 | $553.82M | $49.87M | Connected |
+| PYTH | Pyth Network | 1.884% | $0.057273 | $432.65M | $30.44M | Connected |
+| RED | RedStone | 1.884% | $0.113052 | $64.88M | $1.18M | Connected |
+| W | Wormhole | 1.884% | $0.00883527 | $60.18M | $14.67M | Connected |
+| SOLV | Solv Protocol | 1.884% | $0.0042931 | $24.72M | $1.68M | Connected |
+| FRAX | Frax | 1.884% | $0.200951 | $23.42M | $335.0K | Connected |
+| WCT | WalletConnect | 1.884% | $0.0290862 | $14.23M | $5.00M | Connected |
+| GOATED | GOAT Network | 1.884% | $0.0143537 | $1.50M | $604.7K | Connected |
+| BARD | Lombard | 1.667% | $0.085173 | $35.51M | $3.60M | Connected |
+| CRO | Cronos / Crypto.com | 1.884% | $0.0414784 | $2.16B | $8.58M | Connected |
+| ONDO | Ondo Finance | 1.884% | $0.303922 | $1.46B | $80.81M | Connected |
+| ENA | Ethena | 1.884% | $0.110028 | $1.46B | $250.90M | Connected |
+| ETHFI | ether.fi | 1.884% | $0.519201 | $500.50M | $40.20M | Connected |
+| LDO | Lido | 1.884% | $0.268473 | $212.24M | $15.04M | Connected |
+| ZBCN | Zebec Network | 1.884% | $0.00170134 | $171.24M | $7.49M | Connected |
+| PLUME | Plume Network | 1.884% | $0.0119905 | $80.27M | $7.62M | Connected |
+| HYPE | Hyperliquid | 1.884% | $68.30 | $16.35B | $724.87M | Connected |
+| XRP | XRP (Ripple) | 1.884% | $0.979938 | $61.96B | $1.50B | Connected |
+| OKB | OKX (OKB) | 1.884% | $87.49 | $1.85B | $12.55M | Connected |
+| BGB | Bitget (BGB) | 1.884% | $1.58 | $1.11B | $9.33M | Connected |
+| KCS | KuCoin (KCS) | 1.884% | $6.25 | $867.32M | $4.15M | Connected |
+| GT | Gate (GT) | 1.884% | $7.31 | $730.97M | $6.99M | Connected |
+| NUTS | Thetanuts Finance | 1.000% | $0.00092669 | $2.93M | $23.6K | Connected |
+| NODE | NodeOps | 1.000% | $0.00315841 | $506.3K | $88.5K | Connected |
+| LOCK | Houdini Swap | 1.000% | $0.00038411 | $19.1K | $5.55 | Connected |
+| RIZE | T-RIZE | 1.000% | $0.00244423 | $5.06M | $36.9K | Connected |
+| HAI | Hacken | 1.000% | $0.0013722 | $1.14M | $93.8K | Connected |
 
-Class: *Native* is issued on Canton; *Connected* is the token of a registry project that validates, integrates with or partners with Canton.
+Class: *Native* is issued on Canton; *Connected* is the token of a registry project that validates, integrates with or partners with Canton. Target weights: 1.884% is the 1.667% equal-sleeve allocation plus the 0.217% Registry uplift; BARD carries the equal sleeve alone; the five named small-cap assets share the fixed 5% sleeve at 1.000% each.
 
-### 7.2 Screened out — 9 candidates
+### 7.2 Screened out — 4 candidates
 
 | Sym | Name | Price | Mkt cap | 24h vol | Verdict |
 | --- | --- | --- | --- | --- | --- |
-| NUTS | Thetanuts Finance | $0.00092669 | $2.93M | $23.6K | 24h volume under $100,000 |
-| NODE | NodeOps | $0.00315841 | $506.3K | $88.5K | 24h volume under $100,000 |
-| LOCK | Houdini Swap | $0.00038411 | $19.1K | $5.55 | 24h volume under $100,000 |
 | TRKX | Trakx | — | — | — | No reliable public market price |
-| RIZE | T-RIZE | $0.00244423 | $5.06M | $36.9K | 24h volume under $100,000 |
-| HAI | Hacken | $0.0013722 | $1.14M | $93.8K | 24h volume under $100,000 |
 | MINT | Mintify | — | — | — | No reliable public market price |
 | USDCX | USDCx | $0.999608 | $3.28M | $12.55M | Stablecoin — excluded |
 | USD1 | USD1 | $0.999155 | $2.91B | $926.37M | Stablecoin — excluded |
+
+The five named small-cap assets (NUTS, NODE, LOCK, RIZE, HAI) appear in Section 7.1 instead: the named sleeve waives the liquidity and size tests, so they are held despite failing them.
 
 ## CIP vs. Canton Coin vs. a cap-weighted basket
 
@@ -603,23 +607,23 @@ Class: *Native* is issued on Canton; *Connected* is the token of a registry proj
 
 ### CIP vs. holding Canton Coin
 
-Canton Coin alone is one asset with concentrated idiosyncratic risk — issuance schedule, validator economics and network adoption all land on a single price. CIP keeps that exposure as the dominant term at 50% while diluting the other half across twenty-five connected names. Holding CC alone prints higher upside when the native asset leads; CIP will lag it in that scenario by construction.
+Canton Coin alone is one asset with concentrated idiosyncratic risk — issuance schedule, validator economics and network adoption all land on a single price. CIP keeps that exposure as the dominant term at 50% while diluting the other half across twenty-nine connected names. Holding CC alone prints higher upside when the native asset leads; CIP will lag it in that scenario by construction.
 
 ### CIP vs. a cap-weighted Canton basket
 
-A capitalisation-weighted basket of the same 26 assets would put roughly 62% in XRP and 16% in HYPE, leaving Canton Coin near 3% and every other name in the low single digits or below. It would track two large general-purpose tokens with a Canton label on it. CIP's fixed anchor and equal sleeve are a deliberate rejection of that outcome.
+A capitalisation-weighted basket of the same 30 assets would put roughly 61.7% in XRP and 16.3% in HYPE, leaving Canton Coin near 3.3% and every other name in the low single digits or below. It would track two large general-purpose tokens with a Canton label on it. CIP's fixed anchor and sleeve structure are a deliberate rejection of that outcome.
 
 ### Comparison table
 
 | Attribute | CIP basket | Canton Coin | Cap-weighted basket |
 | --- | --- | --- | --- |
-| Underlying | CC + 25 Pure Play tokens | CC only | Same 26, float-weighted |
+| Underlying | CC + 29 Pure Play tokens | CC only | Same 30, float-weighted |
 | Canton Coin weight | 50.00% | 100% | ~3% |
-| Canton-native exposure | 52.00% | 100% | ~3% |
-| Largest single name | CC · 50.00% | CC · 100% | XRP · ~62% |
+| Canton-native exposure | 51.88% | 100% | ~3% |
+| Largest single name | CC · 50.00% | CC · 100% | XRP · ~61.7% |
 | Rebalancing | Daily, self-financing | N/A | Drifts with float |
-| Breadth signal | Yes · 25 equal slots | No | Nominal only |
-| Capacity ceiling | ~$4.2M | High | High |
+| Breadth signal | Yes · 29 slots in 3 sleeves | No | Nominal only |
+| Capacity ceiling | Under $1M | High | High |
 | Token issued | No | Yes | No |
 
 ### Pros and cons of the CIP basket
@@ -629,13 +633,13 @@ A capitalisation-weighted basket of the same 26 assets would put roughly 62% in 
 - Single number for the native asset and the connected economy, with the native asset carrying half the weight.
 - Fixed anchor prevents large general-purpose tokens from capturing the reading.
 - Transparent and formula-driven — daily reset, no discretionary weighting, no backfill.
-- Halving the ecosystem sleeve raised the replication capacity ceiling by roughly 1.5×.
+- Sleeves are explicit — 40% equal, 5% Registry-profiled, 5% named small-cap — so a weighting change is visible rather than buried.
 
 ### Cons
 
 - Half the index now rests on one asset's issuance and adoption decisions.
 - Index volatility is substantially Canton Coin volatility; the breadth half is diluted accordingly.
-- The thinnest constituents still cap replication in the low single-digit millions.
+- The named small-cap sleeve caps replication below $1M: one constituent traded $5.55 in 24 hours at the inception observation.
 - Not a substitute for holding Canton Coin directly, and no token exists to hold.
 
 ## 8 Audit
@@ -644,19 +648,19 @@ The live index was reconciled against the rules it publishes, then re-derived at
 
 ### Reproduced
 
-Target weights sum to 1.0000000000. All twenty-five ecosystem targets equal 0.50/25 to the precision published. Every one of the nine exclusions is justified by at least the rule cited. The 10%-CC worked example returns a factor of exactly 1.0500 at the 50% anchor.
+Target weights sum to 1.0000000000. The twenty-four equal-sleeve targets each equal 0.40/24, the twenty-three Registry uplifts each add 0.05/23, and the five small-cap targets each equal 0.05/5. Every one of the four exclusions is justified by at least the rule cited. The 10%-CC worked example returns a factor of exactly 1.0500 at the 50% anchor.
 
 ### Finding 1 — CBTC enters on the native exemption with a $0 market cap
 
-CBTC is included at 2.0000% while the provider reports a market capitalisation of zero. This is consistent with Section 2.2, which exempts native assets from the size test, but it means one fiftieth of the index is allocated to an asset whose size the protocol cannot currently measure. The exemption is defensible; the unmeasurable input should be disclosed at the constituent level rather than rendered as `$0.00`.
+CBTC is included at 1.8841% while the provider reports a market capitalisation of zero. This is consistent with Section 2.2, which exempts native assets from the size test, but it means one fifty-third of the index is allocated to an asset whose size the protocol cannot currently measure. The exemption is defensible; the unmeasurable input should be disclosed at the constituent level rather than rendered as `$0.00`.
 
 ### Finding 2 — Two exclusions are labelled with one of two failed tests
 
-NODE and LOCK each fail *both* the volume and the market-cap screen, but display "24h volume under $100,000" alone. The verdict is correct and the asset is correctly excluded; the label under-reports the reason. A candidate that re-qualifies on volume would still fail on size, which the current label does not convey. TRKX and MINT are excluded earlier, at test 1: neither has a reliable public market price.
+The five named small-cap assets sit in the basket without clearing tests 2 or 3 — NODE and LOCK fail both, and LOCK's 24-hour volume was $5.55. That is the sleeve's published design, not a screening error, but the constituent view should say so plainly rather than let a 1.0000% weight imply a liquidity screen was passed. TRKX and MINT are excluded earlier, at test 1: neither has a reliable public market price.
 
 ### Finding 3 — Canton-native exposure is 52%; the rest is connected, not native
 
-Canton Coin and CBTC are the two constituents issued on Canton; together they hold **52.00%** of the index. The other twenty-four constituents hold **48.00%** at 2.0000% each. They are tokens of registry projects that validate, integrate with or partner with Canton, and their prices are driven largely by activity outside the network — XRP and HYPE, the two largest by capitalisation, carry the same 2.0000% as the smallest name. The 50% anchor is what keeps the reading Canton-first: the index measures Canton Coin first and the connected economy second. The trade is concentration: half the variance is one asset's.
+Canton Coin and CBTC are the two constituents issued on Canton; together they hold **51.88%** of the index. The other twenty-nine constituents hold **48.12%** across three sleeves. They are tokens of registry projects that validate, integrate with or partner with Canton, and their prices are driven largely by activity outside the network — XRP and HYPE, the two largest by capitalisation, carry 1.8841% each, the same as the smallest name in their sleeve. The 50% anchor is what keeps the reading Canton-first: the index measures Canton Coin first and the connected economy second. The trade is concentration: half the variance is one asset's.
 
 ### Finding 4 — the series is one observation long
 
@@ -671,13 +675,13 @@ Reserve verification, custody and redemption are out of scope because none exist
 To be clear, the CIP basket is not a hedged product and not a diversified one. However, the 50% anchor is a deliberate statement about what is being measured rather than an attempt to spread risk. It is worth noting that the basket is rebalanced daily, so weights are restored rather than allowed to ratchet — but that discipline is also what makes the capacity ceiling in Section 4.2 binding, since every reset trades. It depends on the reader whether these trade-offs are acceptable; nothing here is investment advice.
 
 - **Single-asset concentration.** Half the net asset value is Canton Coin. Index volatility is substantially Canton Coin volatility, and a native-asset shock passes through at 50 cents on the dollar.
-- **Single-ecosystem correlation.** Constituents are selected for a shared relation to one network. Diversification across twenty-six names is not diversification across twenty-six risks.
+- **Single-ecosystem correlation.** Constituents are selected for a shared relation to one network. Diversification across thirty names is not diversification across thirty risks.
 - **Daily granularity.** One observation per day. Intraday moves between resets are invisible to the index and to every statistic derived from it.
 - **Provider dependence.** Prices are one public provider's near-midnight observations, not certified closes. Provider outages become skipped days.
 - **Frictionless assumption.** No fees, slippage, spread, tax or custody cost. Section 4.2 shows slippage is material at even modest size.
 - **Membership instability.** A small-cap constituent can fail the screen on a quiet day and re-enter later, producing turnover unrelated to any change in the project.
 - **No yield.** Staking rewards and token emissions are not accrued. Constituents with meaningful emissions are understated on a total-return basis.
-- **Equal weight amplifies the tail.** Within the ecosystem sleeve the smallest constituent carries the same weight as the largest and will dominate that sleeve's realised volatility.
+- **The small-cap sleeve amplifies the tail.** Five named assets hold a fixed 5% regardless of liquidity, and the thinnest of them will dominate that sleeve's realised volatility.
 
 ## External references
 
@@ -692,6 +696,7 @@ To be clear, the CIP basket is not a hedged product and not a diversified one. H
 
 **Disclaimer.** Independent open-source project. Not affiliated with, endorsed by, or sponsored by the Canton Network, Digital Asset, or any constituent issuer. Research and measurement only. Not investment advice, not an offer, and not a recommendation to buy or sell any asset.
 
-**Revision.** Version 2.1, 19 November 2026: constituents updated to the current 26-token Canton Pure Play set and the index re-based to 1,000 at 10:34 UTC; all constituent, capacity and comparison figures recalculated from that observation.
+**Revision.** Version 2.2, 19 November 2026: the ecosystem half is now three explicit sleeves — 40% shared equally across criteria-met constituents, 5% across Official Canton Registry-profiled names and 5% across a named small-cap sleeve — bringing the basket to 30 tokens; The Graph (GRT) was removed because the Registry handle "GRT" belongs to GR Digital Corp., a different company, and The Graph has no Registry profile. All constituent, capacity and comparison figures recalculated from the 19 November 2026 observation.
+Version 2.1, 19 November 2026: constituents updated to the current 26-token Canton Pure Play set and the index re-based to 1,000 at 10:34 UTC; all constituent, capacity and comparison figures recalculated from that observation.
 
-Canton Index Protocol · Version 2.1 · 50% Canton Coin anchor · Licensed CC-BY-4.0
+Canton Index Protocol · Version 2.2 · 50% Canton Coin anchor · Licensed CC-BY-4.0
