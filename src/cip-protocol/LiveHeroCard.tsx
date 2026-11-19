@@ -1,9 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Area, AreaChart, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { CIP, CIP_NOTICE } from "./cip";
 import { useSimulatedLevel } from "./useSimulatedLevel";
 import { chartTooltipProps } from "./chartTheme";
+import { INTERVALS, bucketPoints, type IvKey } from "./hero-intervals";
 
 const UP = "#22c55e", DOWN = "#ef4444";
 type Idx = { generated: string; series: { d: string; v: number }[]; currentLevel: number; liveError: boolean; lastRebalance?: string; nextRebalance?: string; constituents?: { symbol: string; units?: number; price?: number | null }[] };
@@ -16,6 +18,7 @@ export default function LiveHeroCard() {
   const [idx, setIdx] = useState<Idx | null>(null);
   const [ticks, setTicks] = useState<Pt[]>([]);
   const [flash, setFlash] = useState<"up" | "down" | null>(null);
+  const [iv, setIv] = useState<IvKey>("15s");
   const last = useRef<number | null>(null);
   useEffect(() => {
     let alive = true;
@@ -64,13 +67,11 @@ export default function LiveHeroCard() {
   const incShown = shown != null ? shown - CIP.base : chInc;
   const up = (ch24 ?? chInc ?? 0) >= 0;
   const color = flash ? (flash === "up" ? UP : DOWN) : up ? UP : DOWN;
-  const data = useMemo(() => {
-    // 15-second interval: one point per 15s window (last observed reading in that window).
-    const m = new Map<number, number>();
-    for (const p of ticks) m.set(Math.floor(p.t / 15_000) * 15_000, p.v);
-    return [...m.entries()].sort((a, b) => a[0] - b[0]).map(([t, v]) => ({ t, v }));
-  }, [ticks]);
+  const bucket = INTERVALS.find((i) => i.key === iv) ?? INTERVALS[0];
+  const data = useMemo(() => bucketPoints(ticks, bucket.ms), [ticks, bucket]);
   const time = (t: number) => new Date(t).toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "UTC" });
+  const day = (t: number) => new Date(t).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
+  const stamp = (t: number) => (bucket.key === "1d" ? day(t) : time(t));
 
   return <div className="rounded-lg border border-border/60 bg-card p-6">
     <div className="flex flex-wrap items-center justify-between gap-2">
@@ -86,17 +87,23 @@ export default function LiveHeroCard() {
       <span className="text-2xl font-bold tabular-nums transition-colors duration-500" style={{ color: incShown == null ? undefined : incShown >= 0 ? UP : DOWN }}>{incShown != null ? `${sign(incShown)} (${sign(incShown / 10)}%)` : "—"}</span>
     </div>
     <p className="mt-2 text-xs text-muted-foreground">{idx ? `Updated ${time(Date.parse(idx.generated))} UTC · basket last rebalanced ${idx.lastRebalance ?? "—"} · next 00:00 UTC` : "Daily-rebalanced basket, priced live."}</p>
-    <div className="mt-4 h-40">
+    <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
+      <span className="text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">Chart interval</span>
+      <div role="group" aria-label="Chart interval" className="flex shrink-0 gap-0.5 rounded-lg border border-border bg-muted/30 p-0.5">
+        {INTERVALS.map((i) => <Button size="sm" key={i.key} variant={iv === i.key ? "secondary" : "ghost"} aria-pressed={iv === i.key} className="h-7 px-2 text-xs" onClick={() => setIv(i.key)}>{i.label}</Button>)}
+      </div>
+    </div>
+    <div className="mt-2 h-40">
       {data.length > 1 ? <ResponsiveContainer width="100%" height="100%"><AreaChart data={data} margin={{ top: 4, right: 4, left: 0, bottom: 0 }}>
         <defs><linearGradient id="cipHeroFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor={up ? UP : DOWN} stopOpacity={0.35} /><stop offset="100%" stopColor={up ? UP : DOWN} stopOpacity={0} /></linearGradient></defs>
-        <XAxis dataKey="t" type="number" domain={["dataMin", "dataMax"]} tickFormatter={time} tick={{ fontSize: 10, fill: "var(--muted-foreground)" }} minTickGap={40} axisLine={false} tickLine={false} />
+        <XAxis dataKey="t" type="number" domain={["dataMin", "dataMax"]} tickFormatter={stamp} tick={{ fontSize: 10, fill: "var(--muted-foreground)" }} minTickGap={40} axisLine={false} tickLine={false} />
         <YAxis domain={["auto", "auto"]} tick={{ fontSize: 10, fill: "var(--muted-foreground)" }} width={44} axisLine={false} tickLine={false} tickFormatter={(v) => Number(v).toFixed(1)} />
         {priorClose && <ReferenceLine y={priorClose} stroke="var(--muted-foreground)" strokeDasharray="3 3" />}
-        <Tooltip {...chartTooltipProps} labelFormatter={(t) => `${time(Number(t))} UTC`} formatter={(v) => [fmt(Number(v)), "CIP"]} />
+        <Tooltip {...chartTooltipProps} labelFormatter={(t) => `${stamp(Number(t))} UTC`} formatter={(v) => [fmt(Number(v)), "CIP"]} />
         <Area type="monotone" dataKey="v" stroke={up ? UP : DOWN} strokeWidth={2} fill="url(#cipHeroFill)" isAnimationActive animationDuration={600} dot={false} activeDot={{ r: 4 }} />
-      </AreaChart></ResponsiveContainer> : <div className="flex h-full items-center justify-center rounded-md border border-dashed border-border text-xs text-muted-foreground">Intraday chart fills in as live readings arrive…</div>}
+      </AreaChart></ResponsiveContainer> : <div className="flex h-full items-center justify-center rounded-md border border-dashed border-border p-3 text-center text-xs text-muted-foreground">{bucket.key === "1d" ? "A daily point needs another day of readings — only one so far." : "This chart fills in as live readings arrive…"}</div>}
     </div>
-    <p className="mt-1 text-[10px] text-muted-foreground">15-second interval · last 24 hours · observed readings only · dashed line = previous daily close</p>
+    <p className="mt-1 text-[10px] text-muted-foreground">{bucket.caption} · last 24 hours · {data.length} {data.length === 1 ? "point" : "points"} · observed readings only · dashed line = previous daily close</p>
     <p className="mt-4 text-[11px] text-muted-foreground">{CIP_NOTICE}</p>
   </div>;
 }
