@@ -29,7 +29,7 @@
 - [x] Remove GRT altogether — basket, white paper and every remaining mention
 - [x] Showcase cards: name upper-left, category upper-right, no divider, headline = the article's own title, summary in complete sentences with no cut-offs
 - [x] Showcase page redesign: search-first browser with sector chips, A–Z rail, sort control, logo cards, load-more
-- [ ] Showcase company info page: balanced, professional hero on the article page
+- [x] Showcase company info page: formal company profile with balanced hero, key facts and social in the header
 - [x] Showcase menu: opening a company profile highlights Showcase (not Research) in the left menu; profile addresses stay under /app/research/spotlight-*
 - [x] GitHub: attribute canton-foundation org repos to Canton Foundation (swap with GSF), confirm Digital Asset; refresh registry-gh summary
 - [x] Research page: "Infiniti Research" -> "Canton Research"; card footer left "Canton Signals", right "Research" only (no date)
