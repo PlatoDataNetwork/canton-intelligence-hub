@@ -1,0 +1,2 @@
+DROP POLICY IF EXISTS "Public read index ticks" ON public.cip_index_ticks;
+CREATE POLICY "Public read index ticks" ON public.cip_index_ticks FOR SELECT TO anon, authenticated USING (ts IS NOT NULL AND (pure IS NOT NULL OR extended IS NOT NULL));
