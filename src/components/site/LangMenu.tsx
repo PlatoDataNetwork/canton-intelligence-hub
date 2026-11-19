@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 
-const L: [string, string][] = Object.entries({en:'English',fr:'Français',de:'Deutsch',es:'Español',it:'Italiano',pt:'Português',ru:'Русский','zh-CN':'中文',ja:'日本語',ko:'한국어',ar:'العربية',hi:'हिन्दी',ur:'اردو',tr:'Türkçe',nl:'Nederlands',pl:'Polski',sv:'Svenska',da:'Dansk',no:'Norsk',fi:'Suomi',el:'Ελληνικά',cs:'Čeština',ro:'Română',hu:'Magyar',uk:'Українська',iw:'עברית',fa:'فارسی',bn:'বাংলা',id:'Bahasa Indonesia',ms:'Bahasa Melayu',th:'ไทย',vi:'Tiếng Việt',tl:'Filipino','zh-TW':'繁體中文',sw:'Kiswahili'});
+const L: [string, string][] = Object.entries({en:'English',fr:'French',de:'German',es:'Spanish',it:'Italian',pt:'Portuguese',ru:'Russian','zh-CN':'Chinese (Simplified)',ja:'Japanese',ko:'Korean',ar:'Arabic',hi:'Hindi',ur:'Urdu',tr:'Turkish',nl:'Dutch',pl:'Polish',sv:'Swedish',da:'Danish',no:'Norwegian',fi:'Finnish',el:'Greek',cs:'Czech',ro:'Romanian',hu:'Hungarian',uk:'Ukrainian',iw:'Hebrew',fa:'Persian',bn:'Bengali',id:'Indonesian',ms:'Malay',th:'Thai',vi:'Vietnamese',tl:'Filipino','zh-TW':'Chinese (Traditional)',sw:'Swahili'});
 
 declare global { interface Window { gtranslateSettings?: unknown; doGTranslate?: (p: string) => void } }
 
