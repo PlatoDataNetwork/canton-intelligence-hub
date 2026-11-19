@@ -536,6 +536,8 @@ html[data-theme=light] .ci-host .pc-analyse:hover{background:#e6ff6a;box-shadow:
 .ci-host .scp-glance dl div:first-child{border-top:0}
 .ci-host .scp-glance dt{color:var(--ink2)}
 .ci-host .scp-glance dd{margin:0;color:var(--ink);text-align:right;word-break:break-word}
+.ci-host .scp-glance dd a.scp-site{color:var(--lime,#e6ff6a);text-decoration:none;font-weight:600}
+.ci-host .scp-glance dd a.scp-site:hover{text-decoration:underline}
 .ci-host .scp-actions .scp-link{display:inline-flex;align-items:center;gap:7px}
 .ci-host .scp-actions .scp-link svg{width:15px;height:15px}
 @media(max-width:960px){.ci-host .scp-top{grid-template-columns:1fr;gap:20px}}

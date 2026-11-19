@@ -992,9 +992,20 @@ function showcaseProfile(d, p) {
   /* Social/official links sit in the action row after the Download button; key facts are left out of the header. */
   /* X and LinkedIn lead the link row, sitting immediately after the Download button. */
   const social = socialLinks(p).filter(x => !(x.t === 'website' && x.u === p.website));
+  /* Every profile carries a LinkedIn button; without a Registry link it opens a LinkedIn company search for the name. */
+  if (!social.some(x => x.t === 'linkedin')) social.push({ t: 'linkedin', u: 'https://www.linkedin.com/search/results/companies/?keywords=' + encodeURIComponent(p.name), label: 'LinkedIn' });
   const lead = x => (x.t === 'x' || x.t === 'linkedin') ? 0 : 1;
-  const linkBtns = social.slice().sort((a, b) => lead(a) - lead(b)).map(x => `<a class="action-btn scp-link" href="${esc(x.u)}" target="_blank" rel="noopener noreferrer">${LINK_ICONS[x.t] || ''}${esc(x.label)}</a>`).join('');
-  const glance = `<aside class="scp-glance"><h3>At a glance</h3><dl>${fact('Company', p.name)}${fact('Legal name', legal)}${fact('Sector', (p.categories || []).join(', '))}${fact('Website', p.domain)}${fact('Last verified', p.last_verified)}</dl></aside>`;
+  const linkBtns = social.slice().sort((a, b) => lead(a) - lead(b)).map(x => {
+    const icon = LINK_ICONS[x.t] || '';
+    /* X shows the logo only, no text label. */
+    if (x.t === 'x') return `<a class="action-btn scp-link scp-icon" href="${esc(x.u)}" target="_blank" rel="noopener noreferrer" aria-label="X" title="X">${icon}</a>`;
+    return `<a class="action-btn scp-link" href="${esc(x.u)}" target="_blank" rel="noopener noreferrer">${icon}${esc(x.label)}</a>`;
+  }).join('');
+  const snapT = R.generated_at ? new Date(R.generated_at * 1000) : null;
+  const snapTime = snapT ? String(snapT.getUTCHours()).padStart(2, '0') + ':' + String(snapT.getUTCMinutes()).padStart(2, '0') + ' UTC' : '';
+  const verified = p.last_verified ? p.last_verified + (snapTime ? ' · ' + snapTime : '') : '';
+  const siteRow = p.website ? `<div><dt>Website</dt><dd><a class="scp-site" href="${esc(p.website)}" target="_blank" rel="noopener noreferrer">${esc(p.domain || p.website)}</a></dd></div>` : '';
+  const glance = `<aside class="scp-glance"><h3>At a glance</h3><dl>${fact('Company', p.name)}${fact('Legal name', legal)}${fact('Sector', (p.categories || []).join(', '))}${siteRow}${fact('Last verified', verified)}</dl></aside>`;
   view.innerHTML = `<div class="scp">
   <div class="eyebrow"><a href="#/showcase">Showcase</a> / ${esc(cat)}</div>
   <header class="scp-hero"><div class="scp-top"><div class="scp-main">
