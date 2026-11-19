@@ -346,3 +346,4 @@ main.ra .ra-grid .pcard.static.featured{height:306px}
 .ci-main .pc-head .pc-top img,.ci-main .pc-head .pc-top .logo{width:36px;height:36px}
 .ci-main .pc-head .pc-id b{font-size:14px;overflow-wrap:anywhere;max-height:none;-webkit-line-clamp:unset}
 .ci-main .pc-head .pc-id{max-height:none}
+.ci-main th.text-right,.ci-main td.text-right{text-align:right}.ci-main th.text-center,.ci-main td.text-center{text-align:center}
