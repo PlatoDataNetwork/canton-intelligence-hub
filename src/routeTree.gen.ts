@@ -36,6 +36,7 @@ import { Route as AppCipOracleRouteImport } from './routes/app.cip-oracle'
 import { Route as AppCipSentimentRouteImport } from './routes/app.cip-sentiment'
 import { Route as AppCipStackRouteImport } from './routes/app.cip-stack'
 import { Route as AppDeckRouteImport } from './routes/app.deck'
+import { Route as AppIndexCompareRouteImport } from './routes/app.index-compare'
 import { Route as AppRegistryRouteImport } from './routes/app.registry'
 import { Route as AppRoadmapRouteImport } from './routes/app.roadmap'
 import { Route as AppSearchRouteImport } from './routes/app.search'
@@ -50,6 +51,7 @@ import { Route as ApiPublicCalendarDoticsRouteImport } from './routes/api/public
 import { Route as ApiPublicCantonArticleRouteImport } from './routes/api/public/canton-article'
 import { Route as ApiPublicCantonFeedRouteImport } from './routes/api/public/canton-feed'
 import { Route as ApiPublicCantonIndexRouteImport } from './routes/api/public/canton-index'
+import { Route as ApiPublicCipCompareRouteImport } from './routes/api/public/cip-compare'
 import { Route as ApiPublicCipPortfolioRouteImport } from './routes/api/public/cip-portfolio'
 import { Route as ApiPublicCipSyncRouteImport } from './routes/api/public/cip-sync'
 import { Route as ApiPublicExplorerRouteImport } from './routes/api/public/explorer'
@@ -215,6 +217,11 @@ const AppDeckRoute = AppDeckRouteImport.update({
   path: '/deck',
   getParentRoute: () => AppRoute,
 } as any)
+const AppIndexCompareRoute = AppIndexCompareRouteImport.update({
+  id: '/index-compare',
+  path: '/index-compare',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppRegistryRoute = AppRegistryRouteImport.update({
   id: '/registry',
   path: '/registry',
@@ -283,6 +290,11 @@ const ApiPublicCantonFeedRoute = ApiPublicCantonFeedRouteImport.update({
 const ApiPublicCantonIndexRoute = ApiPublicCantonIndexRouteImport.update({
   id: '/api/public/canton-index',
   path: '/api/public/canton-index',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicCipCompareRoute = ApiPublicCipCompareRouteImport.update({
+  id: '/api/public/cip-compare',
+  path: '/api/public/cip-compare',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiPublicCipPortfolioRoute = ApiPublicCipPortfolioRouteImport.update({
@@ -455,6 +467,7 @@ export interface FileRoutesByFullPath {
   '/app/cip-stack': typeof AppCipStackRoute
   '/app/deck': typeof AppDeckRoute
   '/app/index': typeof AppChar91indexChar93Route
+  '/app/index-compare': typeof AppIndexCompareRoute
   '/app/registry': typeof AppRegistryRoute
   '/app/roadmap': typeof AppRoadmapRoute
   '/app/search': typeof AppSearchRoute
@@ -470,6 +483,7 @@ export interface FileRoutesByFullPath {
   '/api/public/canton-article': typeof ApiPublicCantonArticleRoute
   '/api/public/canton-feed': typeof ApiPublicCantonFeedRoute
   '/api/public/canton-index': typeof ApiPublicCantonIndexRoute
+  '/api/public/cip-compare': typeof ApiPublicCipCompareRoute
   '/api/public/cip-portfolio': typeof ApiPublicCipPortfolioRoute
   '/api/public/cip-sync': typeof ApiPublicCipSyncRoute
   '/api/public/explorer': typeof ApiPublicExplorerRoute
@@ -525,6 +539,7 @@ export interface FileRoutesByTo {
   '/app/cip-stack': typeof AppCipStackRoute
   '/app/deck': typeof AppDeckRoute
   '/app/index': typeof AppChar91indexChar93Route
+  '/app/index-compare': typeof AppIndexCompareRoute
   '/app/registry': typeof AppRegistryRoute
   '/app/roadmap': typeof AppRoadmapRoute
   '/app/search': typeof AppSearchRoute
@@ -540,6 +555,7 @@ export interface FileRoutesByTo {
   '/api/public/canton-article': typeof ApiPublicCantonArticleRoute
   '/api/public/canton-feed': typeof ApiPublicCantonFeedRoute
   '/api/public/canton-index': typeof ApiPublicCantonIndexRoute
+  '/api/public/cip-compare': typeof ApiPublicCipCompareRoute
   '/api/public/cip-portfolio': typeof ApiPublicCipPortfolioRoute
   '/api/public/cip-sync': typeof ApiPublicCipSyncRoute
   '/api/public/explorer': typeof ApiPublicExplorerRoute
@@ -597,6 +613,7 @@ export interface FileRoutesById {
   '/app/cip-stack': typeof AppCipStackRoute
   '/app/deck': typeof AppDeckRoute
   '/app/index': typeof AppChar91indexChar93Route
+  '/app/index-compare': typeof AppIndexCompareRoute
   '/app/registry': typeof AppRegistryRoute
   '/app/roadmap': typeof AppRoadmapRoute
   '/app/search': typeof AppSearchRoute
@@ -612,6 +629,7 @@ export interface FileRoutesById {
   '/api/public/canton-article': typeof ApiPublicCantonArticleRoute
   '/api/public/canton-feed': typeof ApiPublicCantonFeedRoute
   '/api/public/canton-index': typeof ApiPublicCantonIndexRoute
+  '/api/public/cip-compare': typeof ApiPublicCipCompareRoute
   '/api/public/cip-portfolio': typeof ApiPublicCipPortfolioRoute
   '/api/public/cip-sync': typeof ApiPublicCipSyncRoute
   '/api/public/explorer': typeof ApiPublicExplorerRoute
@@ -670,6 +688,7 @@ export interface FileRouteTypes {
     | '/app/cip-stack'
     | '/app/deck'
     | '/app/index'
+    | '/app/index-compare'
     | '/app/registry'
     | '/app/roadmap'
     | '/app/search'
@@ -685,6 +704,7 @@ export interface FileRouteTypes {
     | '/api/public/canton-article'
     | '/api/public/canton-feed'
     | '/api/public/canton-index'
+    | '/api/public/cip-compare'
     | '/api/public/cip-portfolio'
     | '/api/public/cip-sync'
     | '/api/public/explorer'
@@ -740,6 +760,7 @@ export interface FileRouteTypes {
     | '/app/cip-stack'
     | '/app/deck'
     | '/app/index'
+    | '/app/index-compare'
     | '/app/registry'
     | '/app/roadmap'
     | '/app/search'
@@ -755,6 +776,7 @@ export interface FileRouteTypes {
     | '/api/public/canton-article'
     | '/api/public/canton-feed'
     | '/api/public/canton-index'
+    | '/api/public/cip-compare'
     | '/api/public/cip-portfolio'
     | '/api/public/cip-sync'
     | '/api/public/explorer'
@@ -811,6 +833,7 @@ export interface FileRouteTypes {
     | '/app/cip-stack'
     | '/app/deck'
     | '/app/index'
+    | '/app/index-compare'
     | '/app/registry'
     | '/app/roadmap'
     | '/app/search'
@@ -826,6 +849,7 @@ export interface FileRouteTypes {
     | '/api/public/canton-article'
     | '/api/public/canton-feed'
     | '/api/public/canton-index'
+    | '/api/public/cip-compare'
     | '/api/public/cip-portfolio'
     | '/api/public/cip-sync'
     | '/api/public/explorer'
@@ -884,6 +908,7 @@ export interface RootRouteChildren {
   ApiPublicCantonArticleRoute: typeof ApiPublicCantonArticleRoute
   ApiPublicCantonFeedRoute: typeof ApiPublicCantonFeedRoute
   ApiPublicCantonIndexRoute: typeof ApiPublicCantonIndexRoute
+  ApiPublicCipCompareRoute: typeof ApiPublicCipCompareRoute
   ApiPublicCipPortfolioRoute: typeof ApiPublicCipPortfolioRoute
   ApiPublicCipSyncRoute: typeof ApiPublicCipSyncRoute
   ApiPublicExplorerRoute: typeof ApiPublicExplorerRoute
@@ -1093,6 +1118,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppDeckRouteImport
       parentRoute: typeof AppRoute
     }
+    '/app/index-compare': {
+      id: '/app/index-compare'
+      path: '/index-compare'
+      fullPath: '/app/index-compare'
+      preLoaderRoute: typeof AppIndexCompareRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/app/registry': {
       id: '/app/registry'
       path: '/registry'
@@ -1189,6 +1221,13 @@ declare module '@tanstack/react-router' {
       path: '/api/public/canton-index'
       fullPath: '/api/public/canton-index'
       preLoaderRoute: typeof ApiPublicCantonIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/cip-compare': {
+      id: '/api/public/cip-compare'
+      path: '/api/public/cip-compare'
+      fullPath: '/api/public/cip-compare'
+      preLoaderRoute: typeof ApiPublicCipCompareRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/public/cip-portfolio': {
@@ -1400,6 +1439,7 @@ interface AppRouteChildren {
   AppCipStackRoute: typeof AppCipStackRoute
   AppDeckRoute: typeof AppDeckRoute
   AppChar91indexChar93Route: typeof AppChar91indexChar93Route
+  AppIndexCompareRoute: typeof AppIndexCompareRoute
   AppRegistryRoute: typeof AppRegistryRoute
   AppRoadmapRoute: typeof AppRoadmapRoute
   AppSearchRoute: typeof AppSearchRoute
@@ -1429,6 +1469,7 @@ const AppRouteChildren: AppRouteChildren = {
   AppCipStackRoute: AppCipStackRoute,
   AppDeckRoute: AppDeckRoute,
   AppChar91indexChar93Route: AppChar91indexChar93Route,
+  AppIndexCompareRoute: AppIndexCompareRoute,
   AppRegistryRoute: AppRegistryRoute,
   AppRoadmapRoute: AppRoadmapRoute,
   AppSearchRoute: AppSearchRoute,
@@ -1479,6 +1520,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicCantonArticleRoute: ApiPublicCantonArticleRoute,
   ApiPublicCantonFeedRoute: ApiPublicCantonFeedRoute,
   ApiPublicCantonIndexRoute: ApiPublicCantonIndexRoute,
+  ApiPublicCipCompareRoute: ApiPublicCipCompareRoute,
   ApiPublicCipPortfolioRoute: ApiPublicCipPortfolioRoute,
   ApiPublicCipSyncRoute: ApiPublicCipSyncRoute,
   ApiPublicExplorerRoute: ApiPublicExplorerRoute,

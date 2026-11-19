@@ -1,0 +1,1 @@
+- Canton Pure Play (native tokens only) and Extended Play (all CIP candidates) reuse `buildProtocol` over the same `cip_market_snapshots` via pure `compare-math.ts`; variants differ only by candidate filter so rules never drift from the main index.
