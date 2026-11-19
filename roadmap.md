@@ -30,3 +30,4 @@
 - [ ] Showcase cards: name upper-left, category upper-right, no divider, title fills 2 lines, subtext fills 3 lines, complete sentences
 - [ ] Showcase page redesign + company info page with a balanced, professional hero
 - [ ] Showcase article URLs: /app/research/spotlight-* -> /app/research/showcase-*
+- [x] GitHub: attribute canton-foundation org repos to Canton Foundation (swap with GSF), confirm Digital Asset; refresh registry-gh summary
