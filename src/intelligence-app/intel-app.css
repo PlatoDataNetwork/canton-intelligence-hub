@@ -43,3 +43,8 @@
 .ai-attr { padding-top: 40px; background: transparent !important; border-left: 0 !important; border-right: 0 !important; border-bottom: 0 !important; border-radius: 0 !important; padding-left: 0 !important; padding-right: 0 !important; border-top: 1px solid var(--line, #333); }
 @media (max-width: 1000px) { .ai-top { grid-template-columns: 1fr; gap: 20px; } .ai-glance { border-left: 0; border-top: 1px solid var(--line, #333); padding: 16px 0 0; }  }
 @media (max-width: 640px) { .ai-hero { margin: 0 0 40px; padding: 8px 0 32px; border-bottom: 1px solid var(--line, #333); background: transparent; } .ai-rel-grid { grid-template-columns: 1fr; } }
+
+/* Story page reuses the public site story styles; keep clear space from the dashboard menu. */
+.ai-site { min-height: 0; background: transparent; }
+.ai-site .site-sec { padding: 48px 56px 80px; }
+@media (max-width: 720px) { .ai-site .site-sec { padding: 24px 16px 56px; } }

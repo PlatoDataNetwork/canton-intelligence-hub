@@ -39,13 +39,13 @@ function Markdown({ text, skip }: { text: string; skip: string }) {
     if (last && last.kind === "p" && "text" in last && last.text) last.text += " " + line; else blocks.push({ kind: "p", text: line });
   }
   return (
-    <div className="ai-body">
+    <div className="intel-body">
       {blocks.map((b, i) => {
-        if (b.kind === "ul" || b.kind === "ol") { const L = b.kind; return <L key={i}>{b.items.map((t, j) => <li key={j}>{inline(t)}</li>)}</L>; }
+        if (b.kind === "ul" || b.kind === "ol") { const L = b.kind; return <L key={i} className="site-p intel-list">{b.items.map((t, j) => <li key={j}>{inline(t)}</li>)}</L>; }
         if (!("text" in b) || !b.text) return null;
-        if (b.kind === "h2") return <h2 key={i}>{inline(b.text)}</h2>;
-        if (b.kind === "h3") return <h3 key={i}>{inline(b.text)}</h3>;
-        return <p key={i}>{inline(b.text)}</p>;
+        if (b.kind === "h2") return <h2 key={i} className="site-h2" style={{ fontSize: 22, marginTop: 32 }}>{inline(b.text)}</h2>;
+        if (b.kind === "h3") return <h3 key={i} style={{ marginTop: 24 }}>{inline(b.text)}</h3>;
+        return <p key={i} className="site-p">{inline(b.text)}</p>;
       })}
     </div>
   );
@@ -88,65 +88,52 @@ export function IntelStory({ slug, story, preloaded, resolved }: { slug: string;
   }, [item]);
 
   return (
-    <div className="ai-story">
-      <p className="ai-back"><Link to="/app/intelligence">← All intelligence</Link></p>
-      {item === undefined && <div className="ai-skel" aria-busy="true">{[70, 100, 94, 60].map((w) => <i key={w} style={{ width: `${w}%` }} />)}</div>}
-      {item && (
-        <>
-          <header className="ai-hero">
-            <div className="ai-top">
-              <div className="ai-main">
-                <div className="ai-eyebrow">{KIND[item.source_type] || item.source_type} · {fmt(item.published_at || item.fetched_at)}</div>
-                <h1 className="ai-title">{item.title}</h1>
-                {item.description && <p className="ai-lede">{inline(item.description)}</p>}
-              </div>
-              <aside className="ai-glance" aria-label="At a glance">
-                <h3>At a glance</h3>
-                <dl>
-                  <div><dt>Topic</dt><dd>{topicOf(item)}</dd></div>
-                  <div><dt>Type</dt><dd>{KIND[item.source_type] || item.source_type}</dd></div>
-                  <div><dt>Published</dt><dd>{stamp(item.published_at || item.fetched_at)}</dd></div>
-                  <div><dt>Source</dt><dd>{item.host ? <a href={`https://${item.host}`} target="_blank" rel="noopener noreferrer">{item.host}</a> : "Source"}</dd></div>
-                  <div><dt>Scope</dt><dd>Canton Network</dd></div>
-                </dl>
-              </aside>
+    <div className="site ai-site">
+      <div className={item ? "intel-story-layout site-sec" : "site-sec"}>
+      <article>
+        <p className="site-p" style={{ marginBottom: 28 }}><Link to="/app/intelligence">← All intelligence</Link></p>
+        {item === undefined && <p className="site-p">Loading story…</p>}
+        {item && (
+          <>
+            <div className="site-eyebrow">{KIND[item.source_type] || item.source_type} · {fmt(item.published_at || item.fetched_at)}</div>
+            <h1 className="site-h1" style={{ textAlign: "left", fontSize: "clamp(28px, 4vw, 44px)" }}>{item.title}</h1>
+            <p className="site-p">{item.host ? `${item.host} · ` : ""}<a href={item.url} target="_blank" rel="noopener noreferrer">Read at source ↗</a></p>
+            {item.description && <p className="site-p" style={{ fontSize: 17 }}>{inline(item.description)}</p>}
+            <div style={{ marginTop: 24 }}>
+              {!article && !artErr && <div aria-busy="true" aria-label="Loading article" style={{ display: "grid", gap: 12 }}>{[100, 94, 97, 60].map((w) => <i key={w} style={{ display: "block", height: 12, width: `${w}%`, borderRadius: 6, background: "var(--s-line)", opacity: 0.5 }} />)}</div>}
+              {article && <Markdown text={article.markdown} skip={item.title} />}
+              {article?.truncated && <p className="site-p">This source was too long to show in full. Open the original for the complete page.</p>}
             </div>
-            <div className="ai-actions">
-              <a className="ai-btn primary" href={item.url} target="_blank" rel="noopener noreferrer">Read at source ↗</a>
-              <Link className="ai-btn" to="/app/intelligence">All intelligence</Link>
-            </div>
-          </header>
-          <article className="ai-article">
-            {!article && !artErr && <div className="ai-skel" aria-busy="true" aria-label="Loading article">{[100, 94, 97, 60].map((w) => <i key={w} style={{ width: `${w}%` }} />)}</div>}
-            {article && <Markdown text={article.markdown} skip={item.title} />}
-            {article?.truncated && <p className="ai-note">This source was too long to show in full. Open the original for the complete page.</p>}
-          </article>
-          {related.length > 0 && (
-            <section className="ai-related" aria-label="Related intelligence">
-              <h2>Related intelligence</h2>
-              <div className="ai-rel-grid">
-                {related.map((r) => (
-                  <Link key={r.id} to="/app/intelligence/$slug" params={{ slug: feedSlug(r.title || "") }}>
-                    <div className="ai-rel-meta"><span>{r.host || "Source"}</span><span>{KIND[r.source_type] || r.source_type}</span></div>
-                    <b>{r.title}</b>
-                    {r.description && <p>{r.description}</p>}
-                    <div className="ai-rel-foot"><span>Canton Signals</span><span>{fmt(r.published_at || r.fetched_at)}</span></div>
-                  </Link>
-                ))}
-              </div>
+            <section className="intel-meta-grid">
+              <div><span>Topic</span><b>{topicOf(item)}</b></div>
+              <div><span>Provenance</span><b>Live web scan, matched against the project registry</b></div>
+              <div className="wide"><span>Scope</span><div><span className="intel-chip">Canton Network</span></div></div>
             </section>
-          )}
-          <section className="intel-attr ai-attr">
-            <h3>Sources &amp; attribution</h3>
-            <dl>
-              <div><dt>Published</dt><dd className="strong">{stamp(item.published_at || item.fetched_at)}</dd></div>
-              <div><dt>Source</dt><dd className="name">{item.host || "Source"}</dd></div>
-              <div className="wide"><dt>Source URL</dt><dd><a href={item.url} target="_blank" rel="noopener noreferrer">{item.url}</a></dd></div>
-            </dl>
-            <p className="dmca">Full attribution under the Digital Millennium Copyright Act (DMCA), 17 U.S.C. § 512: this article is an original report by Canton Intelligence that summarizes the reporting of the publishers named above, links to their original work, and reproduces no protected expression beyond brief factual reference and in-line attribution (“according to {item.host || "Source"}”). All rights in the underlying reporting remain with the publishers listed; nothing here implies endorsement by or affiliation with them. Rights holders may request correction, update or removal through the contact address published at infiniti.w3ai.io.</p>
-          </section>
-        </>
+            <section className="intel-attr">
+              <h3>Sources &amp; attribution</h3>
+              <dl>
+                <div><dt>Published</dt><dd className="strong">{stamp(item.published_at || item.fetched_at)}</dd></div>
+                <div><dt>Source</dt><dd className="name">{item.host || "Source"}</dd></div>
+                <div><dt>Publisher</dt><dd>{item.host ? <a href={`https://${item.host}`} target="_blank" rel="noopener noreferrer">{item.host}</a> : "The publisher did not list a web address."}</dd></div>
+                <div className="wide"><dt>Source URL</dt><dd><a href={item.url} target="_blank" rel="noopener noreferrer">{item.url}</a></dd></div>
+              </dl>
+              <p className="dmca">Full attribution under the Digital Millennium Copyright Act (DMCA), 17 U.S.C. § 512: this article is an original report by Canton Intelligence that summarizes the reporting of the publishers named above, links to their original work, and reproduces no protected expression beyond brief factual reference and in-line attribution (“according to {item.host || "Source"}”). All rights in the underlying reporting remain with the publishers listed; nothing here implies endorsement by or affiliation with them. Rights holders may request correction, update or removal through the contact address published at infiniti.w3ai.io.</p>
+            </section>
+          </>
+        )}
+      </article>
+      {item && related.length > 0 && (
+        <aside className="intel-related" aria-label="Related intelligence">
+          <h2>Related intelligence</h2>
+          {related.map((r) => (
+            <Link key={r.id} to="/app/intelligence/$slug" params={{ slug: feedSlug(r.title || "") }} className="intel-related-item">
+              <span>{KIND[r.source_type] || r.source_type} · {fmt(r.published_at || r.fetched_at)}</span>
+              <b>{r.title}</b>
+            </Link>
+          ))}
+        </aside>
       )}
+      </div>
     </div>
   );
 }
