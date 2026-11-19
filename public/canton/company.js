@@ -143,7 +143,7 @@
     return `<svg viewBox="0 0 ${W} ${H}" width="100%"><line x1="${pad}" x2="${W - pad}" y1="${H / 2}" y2="${H / 2}" stroke="var(--line2)"/><path d="${pa}L${X(series.length - 1)},${H / 2}L${pad},${H / 2}Z" fill="#e6ff6a" opacity=".25"/><path d="${pa}" stroke="#e6ff6a" fill="none" stroke-width="1.8"/><path d="${pd}L${X(series.length - 1)},${H / 2}L${pad},${H / 2}Z" fill="#f472b6" opacity=".22"/><path d="${pd}" stroke="#f472b6" fill="none" stroke-width="1.8"/>${series.map((s, i) => i % every ? '' : `<rect x="${X(i) - 6}" y="0" width="12" height="${H}" fill="transparent" data-tip="<b>Week of ${new Date(s[0] * 1000).toISOString().slice(0, 10)}</b><br><span>+${h.num(s[1])} / ${h.num(s[2])} lines</span>"/>`).join('')}<text x="${pad}" y="12" class="ghd-ax">+${h.num(m)} added</text><text x="${pad}" y="${H - 2}" class="ghd-ax">−${h.num(m)} deleted</text></svg>`;
   }
   let GHP = null, ghpLoading = null;
-  function loadGHP() { return ghpLoading ||= fetch(CIH.abs('data/github-projects.json?v=3'), { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null).then(d => { GHP = d || { owners: {}, projects: {} }; if (C && C.state.companyTab === 'github') drawBody(); }); }
+  function loadGHP() { return ghpLoading ||= fetch(CIH.abs('data/github-projects.json?v=4'), { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null).then(d => { GHP = d || { owners: {}, projects: {} }; if (C && C.state.companyTab === 'github') drawBody(); }); }
   function ghLinked() { if (!GHP) { loadGHP(); return 0; } return (GHP.projects[C.id] || []).reduce((a, o) => a + (GHP.owners[o]?.repos.filter(r => !r.fork).length || 0), 0); }
   function ghDashboard() {
     const { id, h } = C;
