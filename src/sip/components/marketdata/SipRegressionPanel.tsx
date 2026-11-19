@@ -31,6 +31,7 @@ import {
   type RegressionModel,
 } from "@/sip/lib/sipRegression";
 import { SIP_INDEX_INCEPTION, SIP_INDEX_INCEPTION_LABEL } from "@/sip/lib/sipIndex";
+import { chartTooltipText } from "@/cip-protocol/chartTheme";
 
 const fmtNum = (n: number, d = 4) =>
   n.toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
@@ -232,7 +233,7 @@ export default function SipRegressionPanel() {
                     fontSize={11}
                     tickFormatter={(v) => `$${(v / 1000).toFixed(0)}k`}
                   />
-                  <Tooltip
+                  <Tooltip itemStyle={chartTooltipText} labelStyle={chartTooltipText} 
                     contentStyle={{
                       background: "var(--background)",
                       border: "1px solid var(--border)",
@@ -368,7 +369,7 @@ export default function SipRegressionPanel() {
                     fontSize={11}
                     domain={["dataMin - 50", "dataMax + 50"]}
                   />
-                  <Tooltip
+                  <Tooltip itemStyle={chartTooltipText} labelStyle={chartTooltipText} 
                     contentStyle={{
                       background: "var(--background)",
                       border: "1px solid var(--border)",

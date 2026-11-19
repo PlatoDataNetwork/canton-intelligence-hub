@@ -33,6 +33,7 @@ import {
 import { Card, CardContent } from "@/sip/components/ui/card";
 import { Slider } from "@/sip/components/ui/slider";
 import { Input } from "@/sip/components/ui/input";
+import { chartTooltipText } from "@/cip-protocol/chartTheme";
 import {
   SIP_INDEX_INCEPTION_BASELINE,
   SIP_INDEX_INCEPTION_LABEL,
@@ -279,7 +280,7 @@ function Curves({
               tickLine={false}
               width={64}
             />
-            <Tooltip
+            <Tooltip itemStyle={chartTooltipText} labelStyle={chartTooltipText} 
               contentStyle={{
                 backgroundColor: "var(--popover)",
                 border: "1px solid var(--border)",
@@ -383,7 +384,7 @@ function Shock({
               tickLine={false}
               width={50}
             />
-            <Tooltip
+            <Tooltip itemStyle={chartTooltipText} labelStyle={chartTooltipText} 
               contentStyle={{
                 backgroundColor: "var(--popover)",
                 border: "1px solid var(--border)",
@@ -553,7 +554,7 @@ function Regression({
             <ZAxis range={[60, 60]} />
             <ReferenceLine y={0} stroke="var(--border)" />
             <ReferenceLine x={0} stroke="var(--border)" />
-            <Tooltip
+            <Tooltip itemStyle={chartTooltipText} labelStyle={chartTooltipText} 
               cursor={{ strokeDasharray: "3 3" }}
               contentStyle={{
                 backgroundColor: "var(--popover)",
@@ -645,7 +646,7 @@ function Sensitivity({
             <CartesianGrid stroke="var(--border)" strokeDasharray="3 3" vertical={false} opacity={0.4} />
             <XAxis dataKey="label" tick={{ fontSize: 10, fill: "var(--muted-foreground)" }} axisLine={false} tickLine={false} />
             <YAxis tick={{ fontSize: 10, fill: "var(--muted-foreground)" }} tickFormatter={(v: number) => `${v >= 0 ? "+" : ""}${v.toFixed(0)}%`} axisLine={false} tickLine={false} width={50} />
-            <Tooltip
+            <Tooltip itemStyle={chartTooltipText} labelStyle={chartTooltipText} 
               contentStyle={{
                 backgroundColor: "var(--popover)",
                 border: "1px solid var(--border)",

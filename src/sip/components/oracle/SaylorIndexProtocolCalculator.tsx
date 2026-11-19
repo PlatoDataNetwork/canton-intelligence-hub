@@ -6,6 +6,7 @@ import { Input } from "@/sip/components/ui/input";
 import { Switch } from "@/sip/components/ui/switch";
 import { Button } from "@/sip/components/ui/button";
 import { RotateCcw, Radio } from "lucide-react";
+import { chartTooltipText } from "@/cip-protocol/chartTheme";
 import {
   Area,
   Bar,
@@ -462,7 +463,7 @@ export default function SaylorIndexProtocolCalculator({
                   width={50}
                   tickFormatter={(v: number) => `${v >= 0 ? "+" : ""}${v.toFixed(0)}`}
                 />
-                <Tooltip
+                <Tooltip itemStyle={chartTooltipText} labelStyle={chartTooltipText} 
                   cursor={{ fill: "color-mix(in srgb, var(--muted) 40%, transparent)" }}
                   contentStyle={{
                     backgroundColor: "var(--popover)",
@@ -545,7 +546,7 @@ export default function SaylorIndexProtocolCalculator({
                   tickLine={false}
                   width={56}
                 />
-                <Tooltip
+                <Tooltip itemStyle={chartTooltipText} labelStyle={chartTooltipText} 
                   contentStyle={{
                     backgroundColor: "var(--popover)",
                     border: "1px solid var(--border)",

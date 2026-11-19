@@ -19,6 +19,12 @@ export const chartTooltip = {
 /* Text inside the tooltip follows the tooltip's own background in both themes. */
 export const chartTooltipText = { color: "var(--popover-foreground)" };
 
+/* For tooltips whose background is the dashboard's `--panel` rather than
+ * `--popover` (the backtest page forces it in backtest.css). There the popover
+ * pair is the opposite way round - white popover, dark foreground - so the row
+ * text has to come from the panel's own pair or it goes dark on dark. */
+export const chartTooltipTextPanel = { color: "var(--ink)" };
+
 /* Spread onto every <Tooltip> so container, label and rows stay in sync. */
 export const chartTooltipProps = {
   contentStyle: chartTooltip,

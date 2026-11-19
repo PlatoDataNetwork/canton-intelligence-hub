@@ -45,6 +45,7 @@ import {
   interpolateSipIndexFromBtc,
 } from "@/sip/lib/sipRegression";
 import { SIP_INDEX_INCEPTION_BASELINE } from "@/sip/lib/sipIndex";
+import { chartTooltipText } from "@/cip-protocol/chartTheme";
 
 const BTC_BASE = SIP_INDEX_INCEPTION_BASELINE.BTC;
 
@@ -327,7 +328,7 @@ export default function SipSensitivityLab() {
                     stroke="var(--primary)"
                     fontSize={11}
                   />
-                  <Tooltip
+                  <Tooltip itemStyle={chartTooltipText} labelStyle={chartTooltipText} 
                     contentStyle={{
                       background: "var(--background)",
                       border: "1px solid var(--border)",

@@ -7,6 +7,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Area, AreaChart, ResponsiveContainer, Tooltip, YAxis } from "recharts";
 import { ANALYST_SYMBOLS } from "@/sip/lib/analystSymbols";
 import { fetchChart } from "@/sip/lib/yahoo";
+import { chartTooltipText } from "@/cip-protocol/chartTheme";
 import {
   SIP_INDEX_BASE,
   SIP_INDEX_INCEPTION_BASELINE,
@@ -129,7 +130,7 @@ const SipIndexMiniChart = ({ liveValue }: { liveValue?: number }) => {
               </linearGradient>
             </defs>
             <YAxis hide domain={["dataMin", "dataMax"]} />
-            <Tooltip
+            <Tooltip itemStyle={chartTooltipText} labelStyle={chartTooltipText} 
               contentStyle={{
                 background: "var(--popover)",
                 border: "1px solid var(--border)",

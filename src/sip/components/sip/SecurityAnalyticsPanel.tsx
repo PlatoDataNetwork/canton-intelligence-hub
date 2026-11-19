@@ -34,6 +34,7 @@ import {
   SIP_INDEX_INCEPTION_LABEL,
 } from "@/sip/lib/sipIndex";
 import { SIP_ANNUAL_YIELDS } from "@/sip/lib/sipYields";
+import { chartTooltipText } from "@/cip-protocol/chartTheme";
 
 export type SecurityAnalyticsMode = "valuation" | "income" | "capital" | "risk";
 
@@ -301,7 +302,7 @@ function ValuationLadder({ ticker, color, price, base }: any) {
           <CartesianGrid stroke="var(--border)" strokeDasharray="3 3" vertical={false} opacity={0.4} />
           <XAxis dataKey="label" tick={{ fontSize: 10, fill: "var(--muted-foreground)" }} axisLine={false} tickLine={false} />
           <YAxis tick={{ fontSize: 10, fill: "var(--muted-foreground)" }} tickFormatter={(v: number) => `$${(v / 1000).toFixed(0)}K`} axisLine={false} tickLine={false} width={56} />
-          <Tooltip contentStyle={{ backgroundColor: "var(--popover)", border: "1px solid var(--border)", borderRadius: "0.5rem", fontSize: 12 }} formatter={(v: number, _n, p: any) => [`${fmtUsd(v, 0)} (${fmtPct(p.payload.delta)})`, "Level"]} />
+          <Tooltip itemStyle={chartTooltipText} labelStyle={chartTooltipText}  contentStyle={{ backgroundColor: "var(--popover)", border: "1px solid var(--border)", borderRadius: "0.5rem", fontSize: 12 }} formatter={(v: number, _n, p: any) => [`${fmtUsd(v, 0)} (${fmtPct(p.payload.delta)})`, "Level"]} />
           <ReferenceLine y={price} stroke={color} strokeDasharray="4 4" label={{ value: "Spot", fill: color, fontSize: 10, position: "right" }} />
           <Bar dataKey="value" radius={[6, 6, 0, 0]} fill={color} />
         </BarChart>
@@ -329,7 +330,7 @@ function PremiumCurve({ color, price, navPerShare }: { color: string; price: num
           <CartesianGrid stroke="var(--border)" strokeDasharray="3 3" vertical={false} opacity={0.4} />
           <XAxis dataKey="nav" tick={{ fontSize: 10, fill: "var(--muted-foreground)" }} axisLine={false} tickLine={false} tickFormatter={(v: number) => `$${v.toFixed(0)}`} />
           <YAxis tick={{ fontSize: 10, fill: "var(--muted-foreground)" }} axisLine={false} tickLine={false} tickFormatter={(v: number) => `${v.toFixed(2)}x`} />
-          <Tooltip contentStyle={{ backgroundColor: "var(--popover)", border: "1px solid var(--border)", borderRadius: "0.5rem", fontSize: 12 }} labelFormatter={(v: number) => `NAV/sh ${fmtUsd(v)}`} formatter={(v: number) => [`${v.toFixed(2)}x`, "mNAV"]} />
+          <Tooltip itemStyle={chartTooltipText} labelStyle={chartTooltipText}  contentStyle={{ backgroundColor: "var(--popover)", border: "1px solid var(--border)", borderRadius: "0.5rem", fontSize: 12 }} labelFormatter={(v: number) => `NAV/sh ${fmtUsd(v)}`} formatter={(v: number) => [`${v.toFixed(2)}x`, "mNAV"]} />
           <ReferenceLine y={1} stroke="var(--muted-foreground)" strokeDasharray="2 4" />
           <ReferenceLine x={navPerShare} stroke={color} strokeDasharray="4 4" />
           <Line type="monotone" dataKey="mnav" stroke={color} strokeWidth={2} dot={false} />
@@ -354,7 +355,7 @@ function YieldVsPriceCurve({ coupon, par, price, color }: { coupon: number; par:
           <CartesianGrid stroke="var(--border)" strokeDasharray="3 3" vertical={false} opacity={0.4} />
           <XAxis dataKey="p" tick={{ fontSize: 10, fill: "var(--muted-foreground)" }} axisLine={false} tickLine={false} tickFormatter={(v: number) => `$${v.toFixed(0)}`} />
           <YAxis tick={{ fontSize: 10, fill: "var(--muted-foreground)" }} axisLine={false} tickLine={false} tickFormatter={(v: number) => `${v.toFixed(1)}%`} />
-          <Tooltip contentStyle={{ backgroundColor: "var(--popover)", border: "1px solid var(--border)", borderRadius: "0.5rem", fontSize: 12 }} labelFormatter={(v: number) => `Price ${fmtUsd(v)}`} formatter={(v: number) => [`${v.toFixed(2)}%`, "Current Yield"]} />
+          <Tooltip itemStyle={chartTooltipText} labelStyle={chartTooltipText}  contentStyle={{ backgroundColor: "var(--popover)", border: "1px solid var(--border)", borderRadius: "0.5rem", fontSize: 12 }} labelFormatter={(v: number) => `Price ${fmtUsd(v)}`} formatter={(v: number) => [`${v.toFixed(2)}%`, "Current Yield"]} />
           <ReferenceLine x={par} stroke="var(--muted-foreground)" strokeDasharray="2 4" label={{ value: "Par", fill: "var(--muted-foreground)", fontSize: 10, position: "top" }} />
           <ReferenceLine x={price} stroke={color} strokeDasharray="4 4" label={{ value: "Live", fill: color, fontSize: 10, position: "top" }} />
           <Line type="monotone" dataKey="y" stroke={color} strokeWidth={2} dot={false} />
@@ -458,7 +459,7 @@ function CashflowLadder({ annualCash, color }: { annualCash: number; color: stri
           <CartesianGrid stroke="var(--border)" strokeDasharray="3 3" vertical={false} opacity={0.4} />
           <XAxis dataKey="year" tick={{ fontSize: 10, fill: "var(--muted-foreground)" }} axisLine={false} tickLine={false} />
           <YAxis tick={{ fontSize: 10, fill: "var(--muted-foreground)" }} axisLine={false} tickLine={false} tickFormatter={(v: number) => `$${(v / 1000).toFixed(0)}K`} />
-          <Tooltip contentStyle={{ backgroundColor: "var(--popover)", border: "1px solid var(--border)", borderRadius: "0.5rem", fontSize: 12 }} formatter={(v: number) => [fmtUsd(v), "Annual"]} />
+          <Tooltip itemStyle={chartTooltipText} labelStyle={chartTooltipText}  contentStyle={{ backgroundColor: "var(--popover)", border: "1px solid var(--border)", borderRadius: "0.5rem", fontSize: 12 }} formatter={(v: number) => [fmtUsd(v), "Annual"]} />
           <Bar dataKey="cash" radius={[6, 6, 0, 0]} fill={color} />
           <Line type="monotone" dataKey="cumulative" stroke="var(--foreground)" strokeWidth={1.5} dot={false} />
           <Legend wrapperStyle={{ fontSize: 11, color: "var(--muted-foreground)" }} />
@@ -488,7 +489,7 @@ function HalvingChart({ color, price }: { color: string; price: number }) {
           <CartesianGrid stroke="var(--border)" strokeDasharray="3 3" vertical={false} opacity={0.4} />
           <XAxis dataKey="era" tick={{ fontSize: 10, fill: "var(--muted-foreground)" }} axisLine={false} tickLine={false} />
           <YAxis tick={{ fontSize: 10, fill: "var(--muted-foreground)" }} axisLine={false} tickLine={false} tickFormatter={(v: number) => `${(v / 1000).toFixed(0)}K`} />
-          <Tooltip contentStyle={{ backgroundColor: "var(--popover)", border: "1px solid var(--border)", borderRadius: "0.5rem", fontSize: 12 }} formatter={(v: number, _n, p: any) => [`${v.toLocaleString()} BTC  ·  ${fmtUsd(p.payload.annualUsd / 1e9, 2)}B`, "New BTC / yr"]} />
+          <Tooltip itemStyle={chartTooltipText} labelStyle={chartTooltipText}  contentStyle={{ backgroundColor: "var(--popover)", border: "1px solid var(--border)", borderRadius: "0.5rem", fontSize: 12 }} formatter={(v: number, _n, p: any) => [`${v.toLocaleString()} BTC  ·  ${fmtUsd(p.payload.annualUsd / 1e9, 2)}B`, "New BTC / yr"]} />
           <Bar dataKey="annualBtc" radius={[6, 6, 0, 0]} fill={color} />
         </BarChart>
       </ResponsiveContainer>
@@ -565,7 +566,7 @@ function Capital({ ticker, kind, color, price, base, btcPrice }: any) {
               <CartesianGrid stroke="var(--border)" strokeDasharray="3 3" horizontal={false} opacity={0.4} />
               <XAxis type="number" hide />
               <YAxis dataKey="layer" type="category" tick={{ fontSize: 11, fill: "var(--muted-foreground)" }} axisLine={false} tickLine={false} width={140} />
-              <Tooltip contentStyle={{ backgroundColor: "var(--popover)", border: "1px solid var(--border)", borderRadius: "0.5rem", fontSize: 12 }} formatter={(v: number, _n, p: any) => [`${v}% seniority weight`, p.payload.you ? `${ticker} (you)` : p.payload.layer]} />
+              <Tooltip itemStyle={chartTooltipText} labelStyle={chartTooltipText}  contentStyle={{ backgroundColor: "var(--popover)", border: "1px solid var(--border)", borderRadius: "0.5rem", fontSize: 12 }} formatter={(v: number, _n, p: any) => [`${v}% seniority weight`, p.payload.you ? `${ticker} (you)` : p.payload.layer]} />
               <Bar dataKey="weight" radius={[0, 6, 6, 0]}>
                 {layers.map((l, i) => (
                   <Cell key={i} fill={l.fill} fillOpacity={l.you ? 1 : 0.55} stroke={l.you ? color : undefined} strokeWidth={l.you ? 2 : 0} />
@@ -739,7 +740,7 @@ function Risk({ ticker, kind, color, price, base }: any) {
               <PolarAngleAxis dataKey="dim" tick={{ fontSize: 10, fill: "var(--muted-foreground)" }} />
               <PolarRadiusAxis angle={30} domain={[0, 100]} tick={{ fontSize: 9, fill: "var(--muted-foreground)" }} />
               <Radar dataKey="v" stroke={color} fill={color} fillOpacity={0.35} />
-              <Tooltip contentStyle={{ backgroundColor: "var(--popover)", border: "1px solid var(--border)", borderRadius: "0.5rem", fontSize: 12 }} formatter={(v: number) => [`${v}/100`, "Risk"]} />
+              <Tooltip itemStyle={chartTooltipText} labelStyle={chartTooltipText}  contentStyle={{ backgroundColor: "var(--popover)", border: "1px solid var(--border)", borderRadius: "0.5rem", fontSize: 12 }} formatter={(v: number) => [`${v}/100`, "Risk"]} />
             </RadarChart>
           </ResponsiveContainer>
         </div>
@@ -749,7 +750,7 @@ function Risk({ ticker, kind, color, price, base }: any) {
               <CartesianGrid stroke="var(--border)" strokeDasharray="3 3" vertical={false} opacity={0.4} />
               <XAxis dataKey="d" tick={{ fontSize: 10, fill: "var(--muted-foreground)" }} axisLine={false} tickLine={false} />
               <YAxis tick={{ fontSize: 10, fill: "var(--muted-foreground)" }} axisLine={false} tickLine={false} tickFormatter={(v: number) => `${v.toFixed(0)}%`} />
-              <Tooltip contentStyle={{ backgroundColor: "var(--popover)", border: "1px solid var(--border)", borderRadius: "0.5rem", fontSize: 12 }} formatter={(v: number, n) => [`${v.toFixed(2)}%`, String(n)]} />
+              <Tooltip itemStyle={chartTooltipText} labelStyle={chartTooltipText}  contentStyle={{ backgroundColor: "var(--popover)", border: "1px solid var(--border)", borderRadius: "0.5rem", fontSize: 12 }} formatter={(v: number, n) => [`${v.toFixed(2)}%`, String(n)]} />
               <ReferenceLine y={0} stroke="var(--border)" />
               <Line type="monotone" dataKey="value" stroke={color} strokeWidth={2} dot={false} name="Cumulative" />
               <Line type="monotone" dataKey="dd" stroke="#ef4444" strokeWidth={1.5} dot={false} name="Drawdown" />
