@@ -288,7 +288,7 @@ html[data-theme=light] .ci-main .pc-analyse:hover{background:#e6ff6a;box-shadow:
 @media (max-width:900px){.ra-grid.wp3{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:600px){.ra-grid.wp3{grid-template-columns:1fr}}
 .ra-list{display:flex;flex-direction:column;gap:16px}
-.ra-card{display:flex;flex-direction:column;border:1px solid var(--line,#2a2a2a);border-radius:14px;overflow:hidden;background:var(--panel,transparent);color:inherit;text-decoration:none;transition:border-color .2s,transform .2s}
+.ra-card{display:flex;flex-direction:column;border:1px solid var(--line,#2a2a2a);border-radius:14px;overflow:hidden;background:var(--panel,transparent);color:inherit;text-decoration:none;transition:border-color .2s,transform .2s;container-type:inline-size}
 .ra-card:hover{border-color:#e6ff6a;transform:translateY(-2px)}
 .ra-img{aspect-ratio:16/9;overflow:hidden;background:#000}
 .ra-img img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
@@ -296,7 +296,12 @@ html[data-theme=light] .ci-main .pc-analyse:hover{background:#e6ff6a;box-shadow:
 .ra-body{padding:20px;display:flex;flex-direction:column;gap:12px;flex:1}
 .ra-meta{display:flex;justify-content:space-between;gap:12px;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--ink,#fff)}
 .ra-body h2{font-size:18px;line-height:1.35;font-weight:700;margin:0;letter-spacing:-.01em}
-.ra-body p{font-size:14px;line-height:1.6;color:var(--ink2,#9a9a9a);margin:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+/* Company cards: name upper-left, category upper-right, headline two lines, summary three. */
+.ra-meta .ra-org{font-size:15px;font-weight:700;letter-spacing:-.01em;text-transform:none;color:var(--ink,#fff);white-space:nowrap;overflow:hidden;min-width:0}
+.ra-body h2.ra-h2{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.ra-body p{font-size:14px;line-height:1.6;color:var(--ink2,#9a9a9a);margin:0;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+/* On a card wide enough to show it, the headline is two lines and the subtext three. */
+@container (min-width:378px){.ra-body h2.ra-h2{-webkit-line-clamp:2}.ra-body p{-webkit-line-clamp:3}}
 .ra-foot{margin-top:auto;padding-top:6px}
 .ra-date{margin-left:12px;font-weight:400;letter-spacing:.1em;color:var(--ink3,#8a8f99)}
 .ra-list .ra-card{flex-direction:row}

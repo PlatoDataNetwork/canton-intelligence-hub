@@ -10,7 +10,9 @@ const SIZES = "(max-width: 640px) 100vw, (max-width: 1100px) 50vw, 400px";
 const BIRDS = [1, 2, 3, 4, 5, 6, 7, 8, 9].map((i) => imgSet(`bird-${i}`));
 const ANDROID = imgSet("infiniti-android");
 
-export type ArchiveDoc = { id: string; kind: string; date: string; author: string; source: string; title: string; desc: string };
+export type ArchiveDoc = { id: string; kind: string; date: string; author: string; source: string; title: string; desc: string;
+  /** Company name shown as the card's first line; when set, the title reads as its headline. */
+  org?: string };
 
 /** Stable "random" bird per article so a card keeps its image between visits. */
 function hashOf(id: string) {
@@ -57,19 +59,20 @@ export function ResearchArchive({ items, title = "Infiniti Research.", lede = "L
   const cats = useMemo(() => [...new Set(items.map((x) => x.kind))].sort(), [items]);
   const srcs = useMemo(() => [...new Set(items.map((x) => x.source))].sort(), [items]);
   const shown = useMemo(() => {
+    const nameOf = (x: ArchiveDoc) => x.org || x.title;
     const t = q.trim().toLowerCase();
     const now = Date.now();
     const out = items.filter((x) => {
-      if (t && !`${x.title} ${x.desc} ${x.kind}`.toLowerCase().includes(t)) return false;
+      if (t && !`${x.org || ""} ${x.title} ${x.desc} ${x.kind}`.toLowerCase().includes(t)) return false;
       if (cat && x.kind !== cat) return false;
       if (src && x.source !== src) return false;
       if (range && now - Date.parse(x.date) > Number(range) * DAY) return false;
       return true;
     });
     if (sort === "old") out.sort((a, b) => Date.parse(a.date) - Date.parse(b.date));
-    else if (sort === "az") out.sort((a, b) => a.title.localeCompare(b.title));
+    else if (sort === "az") out.sort((a, b) => nameOf(a).localeCompare(nameOf(b)));
     else if (hasDates) out.sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
-    else out.sort((a, b) => a.title.localeCompare(b.title));
+    else out.sort((a, b) => nameOf(a).localeCompare(nameOf(b)));
     return out;
   }, [items, q, cat, src, range, sort]);
   useEffect(() => setPage(1), [q, cat, src, range, sort]);
@@ -111,8 +114,10 @@ export function ResearchArchive({ items, title = "Infiniti Research.", lede = "L
               ? <><img {...ANDROID} sizes={SIZES} width={640} height={360} alt="" loading={eager ? "eager" : "lazy"} decoding="async" style={{ filter: "grayscale(1) contrast(1.12)" }} /><i className="ra-tint" style={{ background: TINTS[hashOf(x.id) % TINTS.length], mixBlendMode: "color" }} /><i className="ra-tint" style={{ background: TINTS[hashOf(x.id) % TINTS.length], mixBlendMode: "soft-light" }} /></>
               : <img {...birdFor(x.id)} sizes={SIZES} width={640} height={360} alt="" loading={eager ? "eager" : "lazy"} decoding="async" />}</div>
             <div className="ra-body">
-              <div className="ra-meta"><span>{x.kind}</span><span>{sourceDateFor && x.source === sourceDateFor && hasDate ? fmt(x.date) : x.source}</span></div>
-              <h2>{x.title}</h2>
+              {x.org
+                ? <div className="ra-meta"><span className="ra-org">{x.org}</span><span>{x.kind}</span></div>
+                : <div className="ra-meta"><span>{x.kind}</span><span>{sourceDateFor && x.source === sourceDateFor && hasDate ? fmt(x.date) : x.source}</span></div>}
+              <h2 className={x.org ? "ra-h2" : undefined}>{x.title}</h2>
               <p>{x.desc}</p>
               <div className="ra-meta ra-foot"><span>{aFirst}</span><span>{aTail}{footDate && hasDate && <span className="ra-date">{fmt(x.date)}</span>}</span></div>
             </div>

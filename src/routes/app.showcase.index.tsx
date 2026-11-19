@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 import { ResearchArchive, type ArchiveDoc } from "@/components/dashboard/ResearchArchive";
 
-type Spot = { id: string; pid: string; name: string; title: string; desc: string };
+type Spot = { id: string; pid: string; name: string; title: string; desc: string; org?: string; sub?: string; summary?: string };
 
 const spotQuery = queryOptions({
   queryKey: ["spotlights"],
@@ -12,7 +12,7 @@ const spotQuery = queryOptions({
     const spots = (await s.json()) as Spot[];
     const reg = (await r.json()) as { projects: { id: string; categories?: string[] }[] };
     const cat = new Map(reg.projects.map((p) => [p.id, p.categories?.[0] || "Other"]));
-    return spots.map((x) => ({ id: x.id, kind: cat.get(x.pid) || "Other", date: "", author: "Canton Signals|Showcase", source: x.name, title: x.title, desc: x.desc }));
+    return spots.map((x) => ({ id: x.id, kind: cat.get(x.pid) || "Other", date: "", author: "Canton Signals|Showcase", source: x.name, title: x.sub || x.title, desc: x.summary || x.desc, org: x.org || x.name }));
   },
   staleTime: 60 * 60_000,
 });

@@ -27,3 +27,6 @@
 - [x] Remove GRT from the CIPX index
 - [x] White paper: re-based to live 50/40/5/5 split, 30 constituents, GRT dropped
 - [x] Remove GRT altogether — basket, white paper and every remaining mention
+- [ ] Showcase cards: name upper-left, category upper-right, no divider, title fills 2 lines, subtext fills 3 lines, complete sentences
+- [ ] Showcase page redesign + company info page with a balanced, professional hero
+- [ ] Showcase article URLs: /app/research/spotlight-* -> /app/research/showcase-*
