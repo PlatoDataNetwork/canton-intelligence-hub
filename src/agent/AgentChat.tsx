@@ -1,5 +1,22 @@
 import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
 
+// Browser speech recognition (Chrome/Edge/Safari expose it under one of these).
+type SpeechRec = {
+  lang: string;
+  interimResults: boolean;
+  continuous: boolean;
+  onresult: ((e: { results: ArrayLike<ArrayLike<{ transcript: string }> & { isFinal: boolean }> }) => void) | null;
+  onend: (() => void) | null;
+  onerror: (() => void) | null;
+  start: () => void;
+  stop: () => void;
+};
+const speechCtor = (): (new () => SpeechRec) | null => {
+  if (typeof window === "undefined") return null;
+  const w = window as unknown as { SpeechRecognition?: new () => SpeechRec; webkitSpeechRecognition?: new () => SpeechRec };
+  return w.SpeechRecognition ?? w.webkitSpeechRecognition ?? null;
+};
+
 import { DISCLAIMER, STARTERS } from "./copy";
 import { Markdown } from "./markdown";
 import { ProjectCard } from "./ProjectCard";
@@ -17,6 +34,50 @@ export function AgentChat({ compact = false, focus = null, onClearFocus, persist
   const [ideasBusy, setIdeasBusy] = useState(false);
   const shown = useRef<string[]>([]);
   const started = useRef<string | null>(null);
+
+  // Voice input: dictation appends to the draft; nothing is sent until the user presses Ask.
+  const [listening, setListening] = useState(false);
+  const rec = useRef<SpeechRec | null>(null);
+  const micSupported = typeof window !== "undefined" && speechCtor() !== null;
+  const toggleMic = () => {
+    if (listening) {
+      rec.current?.stop();
+      return;
+    }
+    const Ctor = speechCtor();
+    if (!Ctor) return;
+    const r = new Ctor();
+    r.lang = navigator.language || "en-US";
+    r.interimResults = true;
+    r.continuous = true;
+    let base = draft.trim();
+    r.onresult = (e) => {
+      let said = "";
+      for (let i = 0; i < e.results.length; i++) {
+        const res = e.results[i];
+        if (res) said += res[0]?.transcript ?? "";
+      }
+      const text = [base, said.trim()].filter(Boolean).join(" ");
+      setDraft(text.slice(0, 2000));
+    };
+    r.onend = () => {
+      setListening(false);
+      rec.current = null;
+    };
+    r.onerror = () => {
+      setListening(false);
+      rec.current = null;
+    };
+    rec.current = r;
+    setListening(true);
+    try {
+      r.start();
+    } catch {
+      setListening(false);
+      rec.current = null;
+    }
+  };
+  useEffect(() => () => rec.current?.stop(), []);
 
   // A new project focus starts a fresh chat; the greeting is a static welcome, not a generated reply.
   useEffect(() => {
@@ -156,6 +217,22 @@ export function AgentChat({ compact = false, focus = null, onClearFocus, persist
           aria-label="Your question"
         />
         <div className="owa-actions">
+          {micSupported && (
+            <button
+              type="button"
+              className={`owa-mic${listening ? " on" : ""}`}
+              onClick={toggleMic}
+              aria-label={listening ? "Stop dictation" : "Dictate your question"}
+              title={listening ? "Stop dictation" : "Speak your question"}
+            >
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <rect x="9" y="2.5" width="6" height="11" rx="3" />
+                <path d="M5.5 11.5a6.5 6.5 0 0 0 13 0" />
+                <path d="M12 18v3.5" />
+              </svg>
+              {listening ? "Listening…" : "Mic"}
+            </button>
+          )}
           {!!turns.length && (
             <button type="button" className="owa-ghost" onClick={reset} disabled={busy}>
               New chat

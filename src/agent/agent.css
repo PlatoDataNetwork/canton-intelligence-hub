@@ -61,6 +61,10 @@ body.owa-docked .site { margin-right: var(--owa-dock); }
 .owa-send { background: var(--s-lime); color: #0b0b0c; border-color: var(--s-lime); font-weight: 600; }
 html[data-theme=light] .owa-send { background: var(--s-accent); border-color: var(--s-accent); color: #fff; }
 .owa-send:disabled { opacity: .45; cursor: default; }
+.owa-mic { height: 34px; padding: 0 14px; border-radius: 999px; font-size: 13px; cursor: pointer; border: 1px solid var(--s-line); background: transparent; color: var(--s-ink); display: inline-flex; align-items: center; gap: 6px; margin-right: auto; }
+.owa-mic.on { border-color: var(--s-lime); color: var(--s-lime); }
+.owa-mic.on svg { animation: owa-mic-pulse 1.2s ease-in-out infinite; }
+@keyframes owa-mic-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
 .owa-note { padding: 0 14px 12px; font-size: 11px; color: var(--s-ink3); }
 .owa-note summary { cursor: pointer; }
 .owa-note p { margin: 6px 0 0; line-height: 1.5; }
