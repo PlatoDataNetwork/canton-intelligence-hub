@@ -38,7 +38,7 @@ function ConstituentCard({ c }) {
           </div>
           <div className="text-right">
             <div className="text-lg font-semibold tabular-nums text-foreground notranslate">{price(c.price)}</div>
-            <div className={`text-lg font-semibold tabular-nums ${d24 >= 0 ? "text-emerald-500" : "text-red-500"}`}>{pct(d24)}</div>
+            <div className={`text-lg font-semibold tabular-nums ${d24 >= 0 ? "text-emerald-500" : "text-primary"}`}>{pct(d24)}</div>
           </div>
         </div>
         <div className="mt-3 grid grid-cols-4 gap-1.5 text-[11px]">
@@ -47,7 +47,7 @@ function ConstituentCard({ c }) {
           <div><div className="text-muted-foreground">FDV</div><div className="font-semibold tabular-nums text-foreground">{usd(c.fdv)}</div></div>
           <div><div className="text-muted-foreground">Total supply</div><div className="font-semibold tabular-nums text-foreground">{supply(c.totalSupply)}</div></div>
         </div>
-        <div className="mt-3"><ConstituentSentimentBar changePct24h={d24} inceptionPct={incep} brand="CIP" mode={mode} onModeChange={setMode} hideToggle /></div>
+        <div className="mt-3"><ConstituentSentimentBar changePct24h={d24} inceptionPct={incep} brand="CIP" mode={mode} onModeChange={setMode} hideToggle negativeTone="brand" /></div>
         <div className="mt-3 flex items-center justify-between gap-2">
           <SentimentModeToggle brand="CIP" mode={mode} onChange={setMode} />
           {c.pid ? <a href={`/app/project/${c.pid}?tab=market`} className="inline-flex h-6 items-center gap-1 rounded-md border border-border px-2 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground hover:text-foreground">Market ↗</a> : null}

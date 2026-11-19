@@ -30,6 +30,11 @@ interface Props {
   caption?: string;
   className?: string;
   brand?: string;
+  /**
+   * Colour used for negative readings. "red" (default) keeps the original
+   * palette; "brand" swaps it for the Canton accent token (text-primary).
+   */
+  negativeTone?: "red" | "brand";
 }
 
 export const SentimentModeToggle = ({
@@ -87,7 +92,10 @@ const ConstituentSentimentBar = ({
   caption,
   className,
   brand = "CIP",
+  negativeTone = "red",
 }: Props) => {
+  const bearText = negativeTone === "brand" ? "text-primary" : "text-red-500";
+  const bearTrack = negativeTone === "brand" ? "from-primary" : "from-red-500";
   const [internalMode, setInternalMode] = useState<SentimentMode>(defaultMode);
   const mode = controlledMode ?? internalMode;
   const setMode = (m: SentimentMode) => {
@@ -110,7 +118,7 @@ const ConstituentSentimentBar = ({
             label.tone === "bull"
               ? "text-emerald-500"
               : label.tone === "bear"
-                ? "text-red-500"
+                ? bearText
                 : ""
           }
         >
@@ -120,7 +128,8 @@ const ConstituentSentimentBar = ({
 
       <div
         className={cn(
-          "relative mt-1 w-full rounded-full bg-gradient-to-r from-red-500 via-muted to-emerald-500",
+          "relative mt-1 w-full rounded-full bg-gradient-to-r via-muted to-emerald-500",
+          bearTrack,
           barH,
         )}
       >
