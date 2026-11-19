@@ -11,6 +11,7 @@ import { ChevronDown } from "lucide-react";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { CIP } from "./cip";
 import { CIP_CHART_ASSETS, CIP_OBSERVATION, exportCipObservation } from "./cipPresentation";
+import { useLiveCip, type LiveCip } from "./useLiveCip";
 
 const axis = { fontSize: 10, fill: "var(--muted-foreground)" };
 const tooltipStyle = { background: "var(--popover)", color: "var(--popover-foreground)", border: "1px solid var(--border)", borderRadius: 8, fontSize: 12 };
@@ -25,18 +26,6 @@ export function downloadObservation() {
   anchor.download = "cip-inception-observation.json";
   anchor.click();
   URL.revokeObjectURL(url);
-}
-
-type LiveCip = { generated: string; series: { d: string; v: number }[]; currentLevel: number; liveError: boolean; constituents: { symbol: string; name?: string; changeSinceInception: number | null; units?: number; price?: number | null; target?: number }[] };
-function useLiveCip() {
-  const [data, setData] = useState<LiveCip | null>(null);
-  useEffect(() => {
-    let alive = true;
-    const load = () => fetch("/api/public/canton-index", { cache: "no-store" }).then((r) => r.ok ? r.json() : null).then((j) => { if (alive && j) setData(j); }).catch(() => {});
-    load(); const t = setInterval(load, 30_000);
-    return () => { alive = false; clearInterval(t); };
-  }, []);
-  return data;
 }
 
 export function CipIndexCharts() {
