@@ -91,7 +91,7 @@
     const rows = [
       ['Network position', p.roles.length || p.utilities.length ? [...p.roles, ...p.utilities].slice(0, 4).join(' · ') : 'No official role or utility tag', p.roles.length ? 'Official directory classification' : 'Independent registry record'],
       ['Adoption signal', h.STAGE_LABEL[p.adoption.stage], `${p.adoption.news_mentions} indexed announcements · source claims only`],
-      ['Engineering', g.repos.length ? `${h.num(g.c90)} commits in 90d · ${g.repos.length} public repos` : 'No public repository linked', trend == null ? 'Inspect repository evidence before interpreting' : `${pct(trend * 100)} versus prior 90 days`],
+      ['Engineering', g.repos.length ? `${h.num(g.c90)} commits in 90d · ${g.repos.length} public repos` : ((C.p.links || []).some(l => l.type === 'github' || l.type === 'gitlab') ? 'GitHub account linked · no public repository data yet' : 'No public repository linked'), trend == null ? 'Inspect repository evidence before interpreting' : `${pct(trend * 100)} versus prior 90 days`],
       ['Market instrument', market ? market.note || market.id : 'No verified automatic asset match', market ? 'Live public market view available' : 'Use manual asset research; absence is not proof no token exists'],
       ['Web presence', website ? h.host(website.url) : 'No website published', website ? `${h.LINK_STATUS[website.status][0]} when last checked` : 'Coverage gap'],
       ['Evidence coverage', `${p.completeness}% registry completeness`, `${p.relationship_count} graph links · ${p.sources.length} primary profile sources`],
