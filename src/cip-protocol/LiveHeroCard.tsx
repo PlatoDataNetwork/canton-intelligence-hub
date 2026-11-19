@@ -1,48 +1,21 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Area, AreaChart, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
-import { Maximize2 } from "lucide-react";
-import IndexDashboard from "./IndexDashboard";
-import type { LiveConstituent } from "./useLiveCip";
 import { Button } from "@/components/ui/button";
 import { CIP, CIP_NOTICE } from "./cip";
 import { useSimulatedLevel } from "./useSimulatedLevel";
 import { chartTooltipProps } from "./chartTheme";
 import { last24Stats, spanLabel } from "./last24";
 import { INTERVALS, bucketPoints, type IvKey } from "./hero-intervals";
+import type { CipIdx, Pt } from "./useCipIndexFeed";
 
 const UP = "#22c55e", DOWN = "#ef4444";
-type Idx = { generated: string; series: { d: string; v: number }[]; currentLevel: number; liveError: boolean; lastRebalance?: string; nextRebalance?: string; constituents?: { symbol: string; units?: number; price?: number | null }[] };
-type Pt = { t: number; v: number };
 const fmt = (n: number) => n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const sign = (n: number) => (n >= 0 ? "+" : "−") + fmt(Math.abs(n));
 
-/* First panel: index level is recomputed from live prices every 30s on the daily-rebalanced holdings. */
-export default function LiveHeroCard() {
-  const [idx, setIdx] = useState<Idx | null>(null);
-  const [ticks, setTicks] = useState<Pt[]>([]);
+/* First panel: index level is recomputed from live prices every 15s on the daily-rebalanced holdings. */
+export default function LiveHeroCard({ idx, ticks }: { idx: CipIdx | null; ticks: Pt[] }) {
   const [flash, setFlash] = useState<"up" | "down" | null>(null);
   const [iv, setIv] = useState<IvKey>("15s");
-  const [open, setOpen] = useState(false);
-  const last = useRef<number | null>(null);
-  useEffect(() => {
-    let alive = true;
-    // Intraday seed: observed minute readings of the same 26-member basket (Extended Play).
-    fetch("/api/public/cip-compare").then((r) => (r.ok ? r.json() : null)).then((j) => {
-      if (!alive || !j?.ticks) return;
-      const start = Date.now() - 86400_000;
-      setTicks((cur) => [...j.ticks.map((x: any) => ({ t: Date.parse(x.ts), v: Number(x.extended) })).filter((p: Pt) => p.t >= start && Number.isFinite(p.v)), ...cur].sort((a, b) => a.t - b.t));
-    }).catch(() => {});
-    const load = () => fetch("/api/public/canton-index", { cache: "no-store" }).then((r) => (r.ok ? r.json() : null)).then((j: Idx | null) => {
-      if (!alive || !j || j.liveError || !Number.isFinite(j.currentLevel)) return;
-      const prev = last.current;
-      if (prev != null && j.currentLevel !== prev) { setFlash(j.currentLevel > prev ? "up" : "down"); setTimeout(() => alive && setFlash(null), 1200); }
-      last.current = j.currentLevel;
-      setIdx(j);
-      setTicks((cur) => [...cur, { t: Math.max(Date.now(), (cur.at(-1)?.t ?? 0) + 1), v: j.currentLevel }].slice(-3000));
-    }).catch(() => {});
-    load(); const t = setInterval(load, 15_000);
-    return () => { alive = false; clearInterval(t); };
-  }, []);
 
   const streamed = useSimulatedLevel(idx?.currentLevel ?? null);
   const target = streamed ?? idx?.currentLevel ?? null;
@@ -83,7 +56,6 @@ export default function LiveHeroCard() {
         <span className="text-2xl font-bold tracking-tight text-foreground">CIP Index</span>
         <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Live Pricing</span>
       </div>
-      <Button size="icon" variant="outline" className="h-11 w-11 shrink-0" aria-label="Expand index dashboard" title="Expand index dashboard" onClick={() => setOpen(true)}><Maximize2 className="h-5 w-5" /></Button>
     </div>
     <div className="mt-3 flex flex-wrap items-baseline gap-3">
       <span className="text-6xl font-bold tabular-nums transition-colors duration-500 sm:text-7xl" style={{ color: level != null ? color : undefined }}>{shown != null ? <Odometer value={fmt(target ?? shown)} /> : "—"}{flash && <span className="ml-1 text-3xl">{flash === "up" ? "▲" : "▼"}</span>}</span>
@@ -120,7 +92,6 @@ export default function LiveHeroCard() {
     </div>
     <p className="mt-1 text-[10px] text-muted-foreground">{bucket.caption} · last 24 hours · {data.length} {data.length === 1 ? "point" : "points"} · observed readings only · dashed line = previous daily close</p>
     <p className="mt-4 text-[11px] text-muted-foreground">{CIP_NOTICE}</p>
-    <IndexDashboard open={open} onOpenChange={setOpen} ticks={ticks} level={level} constituents={(idx?.constituents ?? []) as LiveConstituent[]} generated={idx?.generated} lastRebalance={idx?.lastRebalance} />
   </div>;
 }
 

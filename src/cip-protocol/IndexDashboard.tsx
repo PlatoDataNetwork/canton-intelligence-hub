@@ -1,6 +1,5 @@
 import { useMemo, useState } from "react";
 import { Area, Bar, Cell, ComposedChart, Line, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { bollinger, ema, macd, rsi, sma } from "@/cip-compare/ta";
 import { chartTooltipProps } from "./chartTheme";
@@ -15,9 +14,9 @@ const pct = (n: number | null | undefined) => (n == null || !Number.isFinite(n) 
 const tone = (n: number | null | undefined) => (n == null ? undefined : n >= 0 ? UP : DOWN);
 const price = (p?: number | null) => (p == null ? "—" : p >= 1 ? `$${f2(p)}` : `$${p.toPrecision(3)}`);
 
-type Props = { open: boolean; onOpenChange: (o: boolean) => void; ticks: Pt[]; level: number | null; constituents: LiveConstituent[]; generated?: string | undefined; lastRebalance?: string | undefined };
+type Props = { ticks: Pt[]; level: number | null; constituents: LiveConstituent[]; generated?: string | undefined; lastRebalance?: string | undefined };
 
-export default function IndexDashboard({ open, onOpenChange, ticks, level, constituents, generated, lastRebalance }: Props) {
+export default function IndexDashboard({ ticks, level, constituents, generated, lastRebalance }: Props) {
   const [iv, setIv] = useState<IvKey>("1m");
   const [ind, setInd] = useState({ sma: true, ema: false, bb: true });
   const bucket = INTERVALS.find((i) => i.key === iv) ?? INTERVALS[0];
@@ -56,12 +55,12 @@ export default function IndexDashboard({ open, onOpenChange, ticks, level, const
   const time = (t: number) => new Date(t).toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "UTC" });
 
 
-  return <Dialog open={open} onOpenChange={onOpenChange}>
-    <DialogContent className="sip-root max-h-[95vh] w-[96vw] max-w-[1400px] overflow-y-auto p-4 sm:p-6">
-      <DialogHeader>
-        <DialogTitle className="flex flex-wrap items-baseline gap-3"><span>CIPX Index · fundamentals & technicals</span><span className="text-3xl font-bold tabular-nums" style={{ color: tone(inc) }}>{level != null ? f2(level) : "—"}</span><span className="text-sm font-semibold" style={{ color: tone(inc) }}>{pct(inc)} since inception</span></DialogTitle>
-        <DialogDescription>{generated ? `Updated ${time(Date.parse(generated))} UTC` : "Live"} · base 1,000 at 19 Nov 2026 10:34 UTC · rebalanced daily{lastRebalance ? ` (last ${lastRebalance})` : ""}</DialogDescription>
-      </DialogHeader>
+  return <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
+    <div>
+      <header>
+        <h2 className="flex flex-wrap items-baseline gap-3 text-xl font-bold"><span>CIPX Index · fundamentals & technicals</span><span className="text-3xl font-bold tabular-nums" style={{ color: tone(inc) }}>{level != null ? f2(level) : "—"}</span><span className="text-sm font-semibold" style={{ color: tone(inc) }}>{pct(inc)} since inception</span></h2>
+        <p className="mt-1 text-sm text-muted-foreground">{generated ? `Updated ${time(Date.parse(generated))} UTC` : "Live"} · base 1,000 at 19 Nov 2026 10:34 UTC · rebalanced daily{lastRebalance ? ` (last ${lastRebalance})` : ""}</p>
+      </header>
 
       <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-8">
         <Kpi k="Session high" v={stats ? f2(stats.hi) : "—"} />
@@ -136,8 +135,8 @@ export default function IndexDashboard({ open, onOpenChange, ticks, level, const
         })}</div>
       </section>
       <p className="mt-3 text-[11px] text-muted-foreground">Observed readings only; technical indicators fill in as history builds. {CIP_NOTICE}</p>
-    </DialogContent>
-  </Dialog>;
+    </div>
+  </section>;
 }
 const Kpi = ({ k, v, c, s }: { k: string; v: React.ReactNode; c?: string | undefined; s?: React.ReactNode }) => <div className="rounded-lg border border-border bg-muted/20 p-3"><p className="text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">{k}</p><p className="mt-1 text-lg font-bold tabular-nums" style={{ color: c }}>{v}</p>{s && <p className="text-[10px] text-muted-foreground">{s}</p>}</div>;
 const Panel = ({ title, children, className = "" }: { title: string; children: React.ReactNode; className?: string }) => <section className={`rounded-lg border border-border bg-card p-4 ${className}`}><h3 className="mb-3 text-xs font-semibold uppercase tracking-wide text-muted-foreground">{title}</h3>{children}</section>;
