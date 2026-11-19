@@ -15,3 +15,6 @@
 - [x] Download PDF saves file directly (keeps language + formatting)
 - [ ] Muse briefings reaching the screen: scheduled sync was being cut off before it could store new stories; incremental Muse write + budgeted run written, needs tests green and a publish
 - [x] Index page hero: use the pasted HTML markup so the title size sets itself (no inline override)
+- [x] Deck loading issue (loads fine in preview)
+- [x] Galaxy: Network map first tab; filter bar under search/titles
+- [ ] MindMap: show all projects without hurting UX

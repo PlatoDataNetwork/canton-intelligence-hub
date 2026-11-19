@@ -807,11 +807,11 @@ html[data-theme=light] .ci-host .pc-analyse:hover{background:#e6ff6a;box-shadow:
 @media (min-width:2300px){.ci-host{zoom:1.32}}
 @media (min-width:2800px){.ci-host{zoom:1.5}}
 .ci-host .uv-bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0}
-.ci-host .uv-filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px}
-.ci-host .uv-frow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;flex:1 1 260px;min-width:220px}
+.ci-host .uv-filters{display:flex;flex-direction:column;align-items:stretch;gap:8px;margin:0 0 12px}
+.ci-host .uv-frow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;width:100%}
 .ci-host .uv-filters .uv-q{flex:1 1 200px;min-width:150px;padding:7px 11px;font-size:12.5px}
 .ci-host .uv-filters .uv-year{padding:7px 10px;font-size:12.5px}
-.ci-host .uv-filters .uv-chips{flex:1 1 340px}
+.ci-host .uv-filters .uv-chips{width:100%}
 .ci-host .uv-filters .uv-chip{padding:4px 10px;font-size:11.5px}
 .ci-host .uv-q,.ci-host .uv-year{background:var(--panel);border:1px solid var(--line2);color:var(--ink);border-radius:10px;padding:8px 12px;font:inherit}
 .ci-host .uv-q{flex:1 1 220px}
@@ -1155,3 +1155,4 @@ html[data-theme=light] .ci-host .pc-analyse:hover{background:#e6ff6a;box-shadow:
 .ci-host .uv-zoom button+button{border-top:1px solid var(--line2)}
 .ci-host .uv-zoom button:hover{background:var(--blue2);color:#0b0b0c}
 .ci-host .uv-logo{width:34px;height:34px;border-radius:50%;object-fit:contain;background:#fff;vertical-align:middle;margin-right:10px}
+.ci-host .uv-filters .uv-chip{white-space:nowrap}
