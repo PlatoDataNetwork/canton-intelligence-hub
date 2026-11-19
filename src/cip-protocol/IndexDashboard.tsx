@@ -155,7 +155,7 @@ export default function IndexDashboard({ ticks, level, constituents, generated, 
               <Stat k="Share of move" v={share != null && Number.isFinite(share) ? `${share.toFixed(0)}%` : "—"} />
               <Stat k="Units" v={units != null ? units.toLocaleString("en-US", { maximumFractionDigits: units < 10 ? 4 : 0 }) : "—"} />
               <Stat k="Weighted 24h" v={c.ch != null ? `${((c.w / 100) * c.ch).toFixed(3)}%` : "—"} c={tone(c.ch)} />
-              <Stat k="Type" v={c.native ? "Pure play" : "Listed"} />
+              <Stat k="Type" v={c.native ? "Native" : "Listed"} />
             </dl>
           </article>;
         })}</div>

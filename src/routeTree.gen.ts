@@ -36,7 +36,6 @@ import { Route as AppCipOracleRouteImport } from './routes/app.cip-oracle'
 import { Route as AppCipSentimentRouteImport } from './routes/app.cip-sentiment'
 import { Route as AppCipStackRouteImport } from './routes/app.cip-stack'
 import { Route as AppDeckRouteImport } from './routes/app.deck'
-import { Route as AppIndexCompareRouteImport } from './routes/app.index-compare'
 import { Route as AppRegistryRouteImport } from './routes/app.registry'
 import { Route as AppRoadmapRouteImport } from './routes/app.roadmap'
 import { Route as AppSearchRouteImport } from './routes/app.search'
@@ -215,11 +214,6 @@ const AppCipStackRoute = AppCipStackRouteImport.update({
 const AppDeckRoute = AppDeckRouteImport.update({
   id: '/deck',
   path: '/deck',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppIndexCompareRoute = AppIndexCompareRouteImport.update({
-  id: '/index-compare',
-  path: '/index-compare',
   getParentRoute: () => AppRoute,
 } as any)
 const AppRegistryRoute = AppRegistryRouteImport.update({
@@ -467,7 +461,6 @@ export interface FileRoutesByFullPath {
   '/app/cip-stack': typeof AppCipStackRoute
   '/app/deck': typeof AppDeckRoute
   '/app/index': typeof AppChar91indexChar93Route
-  '/app/index-compare': typeof AppIndexCompareRoute
   '/app/registry': typeof AppRegistryRoute
   '/app/roadmap': typeof AppRoadmapRoute
   '/app/search': typeof AppSearchRoute
@@ -539,7 +532,6 @@ export interface FileRoutesByTo {
   '/app/cip-stack': typeof AppCipStackRoute
   '/app/deck': typeof AppDeckRoute
   '/app/index': typeof AppChar91indexChar93Route
-  '/app/index-compare': typeof AppIndexCompareRoute
   '/app/registry': typeof AppRegistryRoute
   '/app/roadmap': typeof AppRoadmapRoute
   '/app/search': typeof AppSearchRoute
@@ -613,7 +605,6 @@ export interface FileRoutesById {
   '/app/cip-stack': typeof AppCipStackRoute
   '/app/deck': typeof AppDeckRoute
   '/app/index': typeof AppChar91indexChar93Route
-  '/app/index-compare': typeof AppIndexCompareRoute
   '/app/registry': typeof AppRegistryRoute
   '/app/roadmap': typeof AppRoadmapRoute
   '/app/search': typeof AppSearchRoute
@@ -688,7 +679,6 @@ export interface FileRouteTypes {
     | '/app/cip-stack'
     | '/app/deck'
     | '/app/index'
-    | '/app/index-compare'
     | '/app/registry'
     | '/app/roadmap'
     | '/app/search'
@@ -760,7 +750,6 @@ export interface FileRouteTypes {
     | '/app/cip-stack'
     | '/app/deck'
     | '/app/index'
-    | '/app/index-compare'
     | '/app/registry'
     | '/app/roadmap'
     | '/app/search'
@@ -833,7 +822,6 @@ export interface FileRouteTypes {
     | '/app/cip-stack'
     | '/app/deck'
     | '/app/index'
-    | '/app/index-compare'
     | '/app/registry'
     | '/app/roadmap'
     | '/app/search'
@@ -1116,13 +1104,6 @@ declare module '@tanstack/react-router' {
       path: '/deck'
       fullPath: '/app/deck'
       preLoaderRoute: typeof AppDeckRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/app/index-compare': {
-      id: '/app/index-compare'
-      path: '/index-compare'
-      fullPath: '/app/index-compare'
-      preLoaderRoute: typeof AppIndexCompareRouteImport
       parentRoute: typeof AppRoute
     }
     '/app/registry': {
@@ -1439,7 +1420,6 @@ interface AppRouteChildren {
   AppCipStackRoute: typeof AppCipStackRoute
   AppDeckRoute: typeof AppDeckRoute
   AppChar91indexChar93Route: typeof AppChar91indexChar93Route
-  AppIndexCompareRoute: typeof AppIndexCompareRoute
   AppRegistryRoute: typeof AppRegistryRoute
   AppRoadmapRoute: typeof AppRoadmapRoute
   AppSearchRoute: typeof AppSearchRoute
@@ -1469,7 +1449,6 @@ const AppRouteChildren: AppRouteChildren = {
   AppCipStackRoute: AppCipStackRoute,
   AppDeckRoute: AppDeckRoute,
   AppChar91indexChar93Route: AppChar91indexChar93Route,
-  AppIndexCompareRoute: AppIndexCompareRoute,
   AppRegistryRoute: AppRegistryRoute,
   AppRoadmapRoute: AppRoadmapRoute,
   AppSearchRoute: AppSearchRoute,

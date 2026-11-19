@@ -1,7 +1,7 @@
 /** Dashboard sidebar groups: [path under /app, label]. Mirrors the static dashboard's menu. */
 export const NAV_GROUPS: Array<[string, Array<[string, string]>]> = [
   ['Ecosystem', [['', 'Overview'], ['registry', 'Registry'], ['showcase', 'Showcase'], ['universe', 'Galaxy'], ['graph', 'MindMap'], ['network', 'Graph']]],
-  ['Markets & Chain', [['index', 'CIPX Index'], ['index-compare', 'Pure Play'], ['explorer', 'Explorer'], ['validators', 'Validators'], ['roadmap', 'Roadmap']]],
+  ['Markets & Chain', [['index', 'CIPX Index'], ['explorer', 'Explorer'], ['validators', 'Validators'], ['roadmap', 'Roadmap']]],
   ['Signals & Events', [['feed', 'Signals'], ['intelligence', 'Intelligence'], ['calendar', 'Calendar'], ['community', 'Community']]],
   ['Research', [['research', 'Research'], ['whitepapers', 'Whitepapers']]],
   ['Analytics', [['adoption', 'Adoption'], ['divergence', 'Divergence'], ['github', 'GitHub'], ['developers', 'Developers']]],
@@ -37,9 +37,8 @@ export const NAV_ICONS: Record<string, string> = {
   coverage: '<path d="m16 6 4 14"/><path d="M12 6v14"/><path d="M8 8v12"/><path d="M4 4v16"/>',
   deck: '<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4"/><path d="M8 21h8"/><path d="m10 7 5 3-5 3z"/>',
   roadmap: '<path d="M3 6h4l3 4h4l3-4h4"/><circle cx="5" cy="18" r="2"/><circle cx="12" cy="18" r="2"/><circle cx="19" cy="18" r="2"/><path d="M5 16v-6M12 16v-6M19 16v-6"/>',
-  'index-compare': '<path d="M3 18l5-6 4 3 9-10"/><path d="M3 20l5-3 4 1 9-5" opacity=".6"/>',
   method: '<path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/>'
 };
 
 /** Dashboard pages rendered natively in React; everything else still loads the legacy view. */
-export const NATIVE_PAGES = new Set(["whitepapers", "research", "showcase", "calendar", "feed", "search", "registry", "backtest", "index", "cip-sentiment", "cip-index", "cip-media", "cip-stack", "cip-oracle", "validators", "developers", "deck", "intelligence", "roadmap", "index-compare"]);
+export const NATIVE_PAGES = new Set(["whitepapers", "research", "showcase", "calendar", "feed", "search", "registry", "backtest", "index", "cip-sentiment", "cip-index", "cip-media", "cip-stack", "cip-oracle", "validators", "developers", "deck", "intelligence", "roadmap"]);

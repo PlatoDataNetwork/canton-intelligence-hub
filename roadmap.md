@@ -22,3 +22,4 @@
 - [x] Technical chart: 3 indicators, constituent dropdown, zoom
 - [x] Menu: CIPX Index
 - [x] Pure Play = original core basket
+- [x] Remove Pure Play from the left menu and its page

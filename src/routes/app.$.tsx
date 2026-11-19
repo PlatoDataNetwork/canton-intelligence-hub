@@ -1,6 +1,13 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, redirect } from "@tanstack/react-router";
+
+/** Removed pages keep working for old shared links: they open the CIPX Index instead. */
+const MOVED: Record<string, string> = { "index-compare": "/app/index" };
 
 export const Route = createFileRoute("/app/$")({
+  beforeLoad: ({ params }) => {
+    const to = MOVED[params._splat ?? ""];
+    if (to) throw redirect({ to, replace: true });
+  },
   head: ({ params }) => {
     if (params._splat === 'explorer') return { meta: [
       { title: 'Canton Explorer — CantonSignals Network Activity' },
