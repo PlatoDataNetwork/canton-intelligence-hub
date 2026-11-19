@@ -60,6 +60,7 @@ function IndexCard({ title, sub, v }: { title: string; sub: string; v: Variant }
   useEffect(() => {
     if (v.level != null && prev.current != null && v.level !== prev.current) { setDir(v.level > prev.current ? "up" : "down"); const t = setTimeout(() => setDir(null), 1500); prev.current = v.level; return () => clearTimeout(t); }
     prev.current = v.level;
+    return undefined;
   }, [v.level]);
   const color = dir ? (dir === "up" ? "text-[#22c55e]" : "text-[#ef4444]") : tone(v.stats.change24h);
   return (
