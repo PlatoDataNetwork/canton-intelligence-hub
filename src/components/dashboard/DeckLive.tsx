@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { heldConstituents, useLiveCip } from "@/cip-protocol/useLiveCip";
 
 /** Live figures read from the same snapshots the site pages use, so deck numbers never go stale. */
-export type DeckStats = { projects: number; links: number; devs: number; repos: number; commits: number; showcases: number; research: number; whitepapers: number; ghProjects: number };
+export type DeckStats = { projects: number; links: number; devs: number; repos: number; commits: number; showcases: number; research: number; whitepapers: number; ghProjects: number; tracked: number; accounts: number };
 const RESEARCH = ["core-2026", "editorial-2026", "library-2026", "rwa-2026", "validators-2026"];
 
 export function useDeckStats() {
@@ -12,7 +12,7 @@ export function useDeckStats() {
     Promise.all([j("/canton/data/registry.json"), j("/canton/data/developers-summary.json"), j("/canton/research/spotlights.json?v=2"), j("/canton/data/registry-gh.json"), j("/canton/data/whitepapers.json"), ...RESEARCH.map((r) => j(`/canton/research/${r}.json`))])
       .then(([reg, dev, spot, gh, wp, ...res]) => setS({
         projects: reg?.projects?.length ?? 0, links: reg?.relationships?.length ?? 0,
-        devs: dev?.developers ?? 0, repos: dev?.repos ?? 0, commits: dev?.commits_365d ?? 0,
+        devs: dev?.developers ?? 0, repos: dev?.repos ?? 0, commits: dev?.commits_365d ?? 0, tracked: dev?.tracked_repos ?? 0, accounts: dev?.accounts ?? 0,
         showcases: Array.isArray(spot) ? spot.length : 0, ghProjects: gh?.gh ? Object.keys(gh.gh).length : 0,
         whitepapers: Array.isArray(wp?.projects) ? wp.projects.length : 0,
         research: res.reduce((a, x) => a + (Array.isArray(x) ? x.length : 0), 0),
@@ -43,7 +43,7 @@ export function LiveSlide({ kind, stats }: { kind: LiveKind; stats: DeckStats | 
   const cip = useLiveCip(15_000);
   const s = stats;
   if (kind === "numbers") return <Shell kicker="By the numbers" title="The Canton Network, mapped today" sub="Every figure below is read live from the site's current snapshots.">
-    <Grid items={[[n(s?.projects), "Registry companies"], [n(s?.links), "Mapped relationships"], [n(s?.devs), "Developers tracked"], [n(s?.repos), "Repositories"], [n(s?.showcases), "Company showcases"], [n(s?.research), "Research articles"], [cip ? cip.currentLevel.toFixed(2) : "—", "CIPX Index level"], [cip ? String(heldConstituents(cip).length) : "—", "Index constituents"]]} />
+    <Grid items={[[n(s?.projects), "Registry companies"], [n(s?.links), "Mapped relationships"], [n(s?.tracked), "GitHub repositories tracked"], [n(s?.accounts), "GitHub accounts"], [n(s?.devs), "Developers tracked"], [n(s?.commits), "Commits, last 365 days"], [cip ? cip.currentLevel.toFixed(2) : "—", "CIPX Index level"], [cip ? String(heldConstituents(cip).length) : "—", "Index constituents"]]} />
   </Shell>;
   if (kind === "developers") return <Shell kicker="Developers" title="Who is building on Canton" sub="A directory of every contributor to Registry-linked GitHub accounts, with profiles built from real commit history.">
     <Grid items={[[n(s?.devs), "Developers"], [n(s?.repos), "Repositories analysed"], [n(s?.commits), "Commits, last 365 days"], [n(s?.ghProjects), "Companies with GitHub"]]} />

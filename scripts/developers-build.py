@@ -24,7 +24,7 @@ repo_out = {}
 for r in repos:
     a = r['analysis']
     repo_out[r['full_name']] = {'n': r['full_name'], 'd': (r.get('description') or '')[:200], 'l': r.get('language') or '', 's': r.get('stars') or 0, 'f': r.get('forks') or 0,
-        'o': r['org'], 'u': r['url'], 'st': r.get('state') or '', 'm': (r.get('momentum') or {}).get('score'), 'day': a['daily_371'], 'c': a['commits_total'], 'k': a['windows']['all']['contributors']}
+        'o': r['org'], 'u': r.get('url') or 'https://github.com/' + r['full_name'], 'st': r.get('state') or '', 'm': (r.get('momentum') or {}).get('score'), 'day': a['daily_371'], 'c': a['commits_total'], 'k': a['windows']['all']['contributors']}
     for c in a['contributors']:
         k = find('i:' + c['id']); d = devs[k]
         d['names'][clean(c['name'])] += c['commits']; d['ids'].add(c['id'])
@@ -44,6 +44,6 @@ end = datetime.datetime.fromtimestamp(max(r['analysis']['analyzed_at'] for r in 
 json.dump({'generated': src.get('generated'), 'dailyEnd': end, 'developers': out, 'repos': repo_out}, open('public/canton/data/developers.json', 'w'), separators=(',', ':'))
 # Tiny summary for the Overview cards: the full file is ~1.2 MB, far too heavy for a first screen.
 summary = {'generated': src.get('generated'), 'dailyEnd': end, 'developers': len(out), 'repos': len(repo_out),
-    'commits_365d': sum(d['c365'] for d in out)}
+    'commits_365d': sum(d['c365'] for d in out), 'tracked_repos': len(src.get('repos') or []), 'accounts': len(src.get('orgs') or {})}
 json.dump(summary, open('public/canton/data/developers-summary.json', 'w'), separators=(',', ':'))
 print(len(out), 'developers,', len(repo_out), 'repos')
