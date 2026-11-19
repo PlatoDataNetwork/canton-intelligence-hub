@@ -10,7 +10,7 @@ const num = n => n == null ? '—' : Number(n).toLocaleString('en-US');
 const na = why => `<span class="na" data-tip="${esc(why || 'Not published by any crawled source')}">unavailable</span>`;
 const host = u => { try { return new URL(u).host.replace(/^www\./, ''); } catch { return u; } };
 const ext = (u, t) => `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(t || host(u))}</a>`;
-let R, G, P = {}, repoBy = {}, state = { period: '90d', regN: 60, regQ: '', regSrc: '', regRole: '', regUtil: '', regStage: '', regSort: 'name', ghSort: 'score', ghScope: 'canton' };
+let R, G, P = {}, repoBy = {}, state = { period: '90d', regN: 60, regQ: '', regSrc: '', regRole: '', regUtil: '', regStage: '', regSort: 'name', ghSort: 'score', ghScope: 'all' };
 let IX = null, IXH = null, DEV = null;
 
 const STAGE_LABEL = { listed: 'Listed', announced: 'Announced', pilot: 'Pilot claimed', production: 'Production claimed', measurable: 'Measurable volume claimed', recurring: 'Recurring volume claimed' };
@@ -220,7 +220,7 @@ function overview() {
     <a class="kpi kpi-link" href="#/developers" aria-label="Open Developers"><b data-overview-developers>${DEV ? num(DEV.developers) : '—'}</b><span>Developers Identified</span><small data-overview-developers-sub>${DEV ? 'across ' + num(DEV.repos) + ' repositories' : 'merged by commit identity'}</small></a>
     <a class="kpi kpi-link" href="#/developers" aria-label="Open Developers"><b data-overview-dev-commits>${DEV ? num(DEV.commits_365d) : '—'}</b><span>Developer Commits, 1y</span><small>human commits, analysed repos</small></a>
     <a class="kpi kpi-link" href="#/feed"><b>${num(R.news.length)}</b><span>News Items Indexed</span></a>
-    <a class="kpi kpi-link" href="#/github" aria-label="Open GitHub Stats"><b>${num(ghAccounts)}</b><span>GitHub Stats</span><small>across ${num(ghProjects)} projects</small></a>
+    <a class="kpi kpi-link" href="#/github" aria-label="Open GitHub Stats"><b>${num(ghAccounts)}</b><span>GitHub Stats</span><small>accounts · ${num(G.repos.length)} repos · ${num(ghProjects)} projects</small></a>
     <a class="kpi kpi-link" href="#/community" aria-label="Open Social Stats"><b>${num(socialLinks.length)}</b><span>Social Stats</span><small>${num(socialProjects)} projects · ${num(socialPlatforms)} platforms</small></a>
     <a class="kpi kpi-link" href="#/graph"><b>${num(R.relationships.length)}</b><span>Relationships Mapped</span><small>evidence-cited links</small></a>
     <a class="kpi kpi-link" href="#/research"><b>${num(RESEARCH_DOCS.length)}</b><span>Research Papers</span><small>Infiniti Research</small></a>
@@ -473,7 +473,7 @@ function github() {
   const prAn = an.filter(r => r.activity && r.activity.prs_opened_90d != null).sort((a, b) => b.activity.prs_opened_90d - a.activity.prs_opened_90d).slice(0, 20);
   view.innerHTML = `<div class="eyebrow">Developer intelligence</div><h1>GitHub intelligence</h1>
   <p class="lede">Commit, contributor and release metrics computed from each repository's public git history; stars and descriptions from the GitHub API. A repository belongs to a project only when that project's directory profile links to it or its organisation.</p>
-  <div class="tools">${seg(per, PERIODS, 'per')}${seg(state.ghScope, [['canton', 'Canton-referencing + seed orgs'], ['all', 'All tracked repositories']], 'scope')}</div>
+  <div class="tools">${seg(per, PERIODS, 'per')}${seg(state.ghScope, [['all', 'All tracked repositories'], ['canton', 'Canton-referencing + seed orgs']], 'scope')}</div>
   <div class="card"><div class="kpis">
     <div class="kpi"><b>${num(tot)}</b><span>Human commits · ${per}</span></div><div class="kpi"><b>${num(act.length)}</b><span>Active repositories</span><small>of ${num(an.length)} analysed</small></div>
     <div class="kpi"><b>${num(scopeRepos.length)}</b><span>Repositories in view</span><small>${num(scopeRepos.length - an.length)} metadata only</small></div>
@@ -1194,7 +1194,7 @@ softJson(CIH.abs('data/developers-summary.json')).then(d => { DEV = d; updateOve
 const regExtra = Promise.race([softJson('/api/public/registry-additions'), new Promise(ok => setTimeout(() => ok(null), 2500))]);
 Promise.all(['data/registry.json', 'data/github.json', 'research/core-2026.json', 'research/library-2026.json', 'research/rwa-2026.json', 'research/validators-2026.json'].map(u => fetch(CIH.abs(u), { cache: 'no-store' }).then(r => { if (!r.ok) throw new Error(u + ' → HTTP ' + r.status); return r.json(); })))
   .then(([r, g, core, articles, rwa, vals]) => regExtra.then(ex => { const have = new Set(r.projects.map(p => p.id)); (ex?.projects || []).forEach(p => { if (p?.id && !have.has(p.id)) { p.descriptions ||= []; p.links ||= []; p.sources ||= []; p.roles ||= []; p.utilities ||= []; p.facts ||= {}; r.projects.push(p); have.add(p.id); } }); return [r, g, core, articles, rwa, vals]; }))
-  .then(([r, g, core, articles, rwa, vals]) => { R = r; G = g; RESEARCH_DOCS.push(...vals.concat(rwa,core, articles).map(a => ({ ...a, href: '#/research/' + a.id }))); R.projects.forEach(p => P[p.id] = p); G.repos.forEach(x => x.projects.forEach(id => (repoBy[id] ||= []).push(x)));
+  .then(([r, g, core, articles, rwa, vals]) => { R = r; G = g; RESEARCH_DOCS.push(...vals.concat(rwa,core, articles).map(a => ({ ...a, href: '#/research/' + a.id }))); R.projects.forEach(p => P[p.id] = p); G.repos.forEach(x => { x.momentum ||= { score: null }; x.projects ||= []; }); G.repos.forEach(x => x.projects.forEach(id => (repoBy[id] ||= []).push(x)));
     CIH.listen(route); route(); })
   .catch(e => { view.innerHTML = `<h1>Data not loaded</h1><p class="lede">${esc(e.message)}. Run the pipeline (see README) and serve the project folder over HTTP.</p>`; });
 })();
