@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Area, Bar, BarChart, Cell, ComposedChart, Line, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
+import { Area, Bar, Cell, ComposedChart, Line, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { bollinger, ema, macd, rsi, sma } from "@/cip-compare/ta";
@@ -108,24 +108,34 @@ export default function IndexDashboard({ open, onOpenChange, ticks, level, const
         </Panel>
       </div>
 
-      <div className="mt-3 grid gap-3 lg:grid-cols-2">
-        <Panel title="Contribution since inception (index points)">
-          <div style={{ height: Math.max(200, contrib.length * 18) }}><ResponsiveContainer width="100%" height="100%"><BarChart data={contrib} layout="vertical" margin={{ left: 8, right: 8 }}>
-            <XAxis type="number" tick={{ fontSize: 10 }} /><YAxis type="category" dataKey="sym" tick={{ fontSize: 10 }} width={56} />
-            <Tooltip {...chartTooltipProps} formatter={(v: number) => [`${v >= 0 ? "+" : ""}${v.toFixed(2)} pts`, "Contribution"]} />
-            <ReferenceLine x={0} stroke="var(--muted-foreground)" />
-            <Bar dataKey="pts" isAnimationActive={false}>{contrib.map((c) => <Cell key={c.sym} fill={c.pts >= 0 ? UP : DOWN} />)}</Bar>
-          </BarChart></ResponsiveContainer></div>
-        </Panel>
-        <Panel title="Constituents">
-          <div className="max-h-[480px] overflow-auto"><table className="w-full text-xs"><thead className="sticky top-0 bg-card text-muted-foreground"><tr><th className="py-1 !text-left">Token</th><th className="!text-right">Price</th><th className="!text-right">Weight</th><th className="!text-right">24H</th><th className="!text-right">Since inc.</th></tr></thead>
-            <tbody>{contrib.map((c) => <tr key={c.sym} className="border-t border-border/50"><td className="py-1.5"><span className="font-semibold">{c.sym}</span> <span className="text-muted-foreground">{c.name}</span>{c.native && <span className="ml-1 rounded bg-primary/15 px-1 text-[9px] text-primary">native</span>}</td><td className="text-right tabular-nums">{price(c.price)}</td><td className="text-right tabular-nums">{c.w.toFixed(2)}%</td><td className="text-right tabular-nums" style={{ color: tone(c.ch) }}>{pct(c.ch)}</td><td className="text-right tabular-nums" style={{ color: tone(c.inc) }}>{pct(c.inc)}</td></tr>)}</tbody></table></div>
-        </Panel>
-      </div>
+      <section className="mt-3">
+        <div className="mb-2 flex flex-wrap items-baseline justify-between gap-2"><h3 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Constituents · fundamentals & performance</h3><span className="text-[10px] text-muted-foreground">{contrib.length} holdings · sorted by weight</span></div>
+        <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">{contrib.map((c, i) => {
+          const tgt = held.find((h) => h.symbol === c.sym)?.target, units = held.find((h) => h.symbol === c.sym)?.units;
+          const tW = tgt != null ? tgt * (tgt > 1 ? 1 : 100) : null, drift = tW != null ? c.w - tW : null;
+          const share = inc ? (c.pts / ((level ?? CIP.base) - CIP.base)) * 100 : null;
+          return <article key={c.sym} className="rounded-lg border border-border bg-card p-3" style={{ borderLeft: `3px solid ${tone(c.inc) ?? "var(--border)"}` }}>
+            <div className="flex items-start justify-between gap-2"><div className="min-w-0"><p className="truncate text-sm font-bold">{c.name}</p><p className="text-[11px] text-muted-foreground">#{i + 1} · {c.sym}{c.native && <span className="ml-1 rounded bg-primary/15 px-1 text-[9px] text-primary">native</span>}</p></div><div className="text-right"><p className="text-sm font-bold tabular-nums">{price(c.price)}</p><p className="text-[11px] font-semibold tabular-nums" style={{ color: tone(c.ch) }}>{pct(c.ch)} 24h</p></div></div>
+            <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-muted"><div className="h-full" style={{ width: `${Math.min(100, c.w * (c.sym === "CC" ? 1 : 4))}%`, background: c.sym === "CC" ? "var(--primary)" : "var(--muted-foreground)" }} /></div>
+            <dl className="mt-2 grid grid-cols-3 gap-x-2 gap-y-1.5 text-[11px]">
+              <Stat k="Weight" v={`${c.w.toFixed(2)}%`} />
+              <Stat k="Target" v={tW != null ? `${tW.toFixed(2)}%` : "—"} />
+              <Stat k="Drift" v={drift != null ? `${drift >= 0 ? "+" : "−"}${Math.abs(drift).toFixed(2)}` : "—"} c={tone(drift)} />
+              <Stat k="Since inc." v={pct(c.inc)} c={tone(c.inc)} />
+              <Stat k="Index pts" v={`${c.pts >= 0 ? "+" : "−"}${Math.abs(c.pts).toFixed(2)}`} c={tone(c.pts)} />
+              <Stat k="Share of move" v={share != null && Number.isFinite(share) ? `${share.toFixed(0)}%` : "—"} />
+              <Stat k="Units" v={units != null ? units.toLocaleString("en-US", { maximumFractionDigits: units < 10 ? 4 : 0 }) : "—"} />
+              <Stat k="Weighted 24h" v={c.ch != null ? `${((c.w / 100) * c.ch).toFixed(3)}%` : "—"} c={tone(c.ch)} />
+              <Stat k="Type" v={c.native ? "Pure play" : "Listed"} />
+            </dl>
+          </article>;
+        })}</div>
+      </section>
       <p className="mt-3 text-[11px] text-muted-foreground">Observed readings only; technical indicators fill in as history builds. {CIP_NOTICE}</p>
     </DialogContent>
   </Dialog>;
 }
 const Kpi = ({ k, v, c, s }: { k: string; v: string; c?: string | undefined; s?: string | undefined }) => <div className="rounded-lg border border-border bg-muted/20 p-3"><p className="text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">{k}</p><p className="mt-1 text-lg font-bold tabular-nums" style={{ color: c }}>{v}</p>{s && <p className="text-[10px] text-muted-foreground">{s}</p>}</div>;
 const Panel = ({ title, children, className = "" }: { title: string; children: React.ReactNode; className?: string }) => <section className={`rounded-lg border border-border bg-card p-4 ${className}`}><h3 className="mb-3 text-xs font-semibold uppercase tracking-wide text-muted-foreground">{title}</h3>{children}</section>;
+const Stat = ({ k, v, c }: { k: string; v: string; c?: string | undefined }) => <div><dt className="text-[9px] uppercase tracking-wide text-muted-foreground">{k}</dt><dd className="font-semibold tabular-nums" style={{ color: c }}>{v}</dd></div>;
 const Empty = () => <div className="flex h-full items-center justify-center rounded-md border border-dashed border-border text-xs text-muted-foreground">Chart fills in as live readings arrive…</div>;
