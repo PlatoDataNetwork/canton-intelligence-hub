@@ -55,7 +55,7 @@ function SignalWave() {
       stream = s; audio = new AudioContext();
       analyser = audio.createAnalyser(); analyser.fftSize = FFT;
       audio.createMediaStreamSource(s).connect(analyser);
-    }).catch(() => setErr("Mic unavailable"));
+    }).catch(() => setErr(window.self !== window.top ? "Mic blocked here — open in its own tab" : "Mic blocked — allow it in the address bar"));
 
     const resize = () => {
       const d = devicePixelRatio || 1;
