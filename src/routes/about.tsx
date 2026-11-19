@@ -20,7 +20,7 @@ const VALUES = [
 
 const TOOLS = [
   ["Project Registry", "Browse every company building on Canton, with profiles, websites, whitepapers and live views.", "/app/registry"],
-  ["Canton Signal Feed", "Hourly news from Canton and the registry, with Muse briefings and full source attribution.", "/intelligence"],
+  ["Canton Signal Feed", "Hourly news from Canton and the registry, with Muse briefings and full source attribution.", "/app/intelligence"],
   ["GitHub Analytics", "Commits, contributors, languages and releases across thousands of repositories.", "/app/registry"],
   ["Canton Universe", "Fly through 300+ Canton Network pages arranged as an interactive 3D map.", "/app/universe"],
   ["Canton Showcase", "A showcase of every company building on Canton, written from its own website.", "/app/showcase"],
