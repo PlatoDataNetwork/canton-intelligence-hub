@@ -172,7 +172,7 @@
       <button class="cx-tab on" data-t="transfers">Transfers</button><button class="cx-tab" data-t="transactions">Updates</button>
       <button class="cx-tab" id="cxPause">Pause</button><span class="cx-live" id="cxLive"><i></i>LIVE</span><span class="pill" id="cxCount"></span><span class="src" id="cxMsg"></span></div>
       <div class="cx-wrap"><div class="cx-feed" id="cxFeed"></div><aside class="cx-side" id="cxSide"><h3>Details</h3><p class="src">Click a row to see the full record, or search for a party or update ID.</p></aside></div>
-      <div class="cx-grid2"><div class="cx-card" id="cxFlow"></div><div class="cx-card" id="cxVal"><h3>Validators</h3><p class="src">Loading…</p></div><div class="cx-card" id="cxGov"><h3>Governance</h3><p class="src">Loading…</p></div></div>
+      <div class="cx-grid2"><div class="cx-card" id="cxFlow"></div><div class="cx-card" id="cxVal"><h3>Validators</h3><div class="loading-slot" data-loading></div></div><div class="cx-card" id="cxGov"><h3>Governance</h3><div class="loading-slot" data-loading></div></div></div>
       <h3 style="margin-top:22px">Recent rounds</h3><div class="cx-rounds" id="cxRounds"></div>
       <p class="src" style="margin-top:14px">Network data from Lighthouse by CantonLoop. Refreshes about every 12 seconds.</p>`;
       draw();

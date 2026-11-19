@@ -148,7 +148,7 @@ export default function CantonSipIndex() {
         <section className="mx-auto max-w-7xl px-4 pt-12 sm:px-6"><LivePortfolio data={data} updated={data ? now : null} /></section>
         <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
           <div className="mb-6 text-xs font-semibold uppercase tracking-[0.2em] text-primary">Canton Coin (CC) · price history</div>
-          <Card className="border-border/60"><CardContent className="p-5">{data ? <Line points={data.cc} /> : <div className="py-16 text-center text-sm text-muted-foreground">Loading…</div>}</CardContent></Card>
+          <Card className="border-border/60"><CardContent className="p-5">{data ? <Line points={data.cc} /> : <div className="py-16" data-loading="" />}</CardContent></Card>
           <p className="mt-2 text-[11px] text-muted-foreground">Canton Coin's own published price history — not a reconstruction of past CIP basket performance.</p>
         </section>
 

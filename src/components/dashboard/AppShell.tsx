@@ -91,7 +91,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       </nav>
       <div className="ci-scrim" onClick={() => setMobileOpen(false)} />
       <div className="ci-main">
-        {legacyOn && <div ref={hostRef} className="ci-page ci-host" onClick={onHostClick} style={{ display: native ? "none" : undefined }}><main id="view"><p className="lede">Loading…</p></main><div className="tip" id="tip" /></div>}
+        {legacyOn && <div ref={hostRef} className="ci-page ci-host" onClick={onHostClick} style={{ display: native ? "none" : undefined }}><main id="view"><div className="loading-slot" data-loading="" /></main><div className="tip" id="tip" /></div>}
         {native && <div className="ci-page">{children}</div>}
       </div>
       <AgentFab />
