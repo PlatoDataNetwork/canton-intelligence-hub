@@ -1,1 +1,2 @@
 - Canton Pure Play (native tokens only) and Extended Play (all CIP candidates) reuse `buildProtocol` over the same `cip_market_snapshots` via pure `compare-math.ts`; variants differ only by candidate filter so rules never drift from the main index.
+- The technical chart (`TAChart.tsx`, pure `ta.ts`) only plots observed levels: daily closes plus minute ticks the compare endpoint records into `cip_index_ticks`; never backfill ticks from constituent histories.

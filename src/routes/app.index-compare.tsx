@@ -1,5 +1,6 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { TAChart, type Tick } from "@/cip-compare/TAChart";
 
 const T = "Canton Pure Play vs Extended Play Index — CantonSignals";
 const D = "Compare the Canton Pure Play index (Canton-built tokens only) with the Canton Extended Play index (every identified CIP token): levels, weights, concentration and liquidity.";
@@ -10,11 +11,11 @@ export const Route = createFileRoute("/app/index-compare")({
 
 type Row = { id: string; symbol: string; name: string; pid: string | null; weight: number; price: number | null; change24h: number | null; marketCap: number | null; volume: number | null };
 type Variant = { series: { d: string; v: number }[]; level: number | null; rows: Row[]; excluded: { symbol: string; name: string; reason: string }[]; stats: { count: number; change24h: number; sinceBase: number | null; effectiveN: number; topNonCc: number; liquidity: number; annualVol: number | null } };
-type Data = { generated: string; live: boolean; pure: Variant; extended: Variant };
+type Data = { generated: string; live: boolean; pure: Variant; extended: Variant; ticks?: Tick[] };
 
 const pct = (v: number | null | undefined, d = 2) => (v == null || !Number.isFinite(v) ? "—" : `${v >= 0 ? "+" : ""}${v.toFixed(d)}%`);
 const usd = (v: number | null) => (v == null ? "—" : v >= 1e9 ? `$${(v / 1e9).toFixed(2)}B` : v >= 1e6 ? `$${(v / 1e6).toFixed(1)}M` : v >= 1 ? `$${v.toLocaleString("en-US", { maximumFractionDigits: 2 })}` : `$${v.toPrecision(3)}`);
-const tone = (v: number | null | undefined) => ((v ?? 0) >= 0 ? "text-emerald-500" : "text-[var(--blue)]");
+const tone = (v: number | null | undefined) => ((v ?? 0) >= 0 ? "text-[#22c55e]" : "text-[#ef4444]");
 
 function ComparePage() {
   const [data, setData] = useState<Data | null>(null);
@@ -42,7 +43,7 @@ function ComparePage() {
           <IndexCard title="Canton Extended Play" sub="All identified tokens in the Canton Index" v={data.extended} />
         </div>
         <Analytics a={data.pure} b={data.extended} />
-        <Chart a={data.pure} b={data.extended} />
+        <section className="rounded-xl border border-[var(--line)] bg-[var(--panel)] p-5"><h2 className="mb-3 text-lg font-semibold">Technical chart</h2><TAChart series={{ pure: data.pure.series, extended: data.extended.series }} ticks={data.ticks ?? []} live={{ pure: data.pure.level, extended: data.extended.level }} /></section>
         <div className="grid gap-4 lg:grid-cols-2">
           <Holdings title="Pure Play constituents" v={data.pure} />
           <Holdings title="Extended Play constituents" v={data.extended} />
@@ -54,12 +55,19 @@ function ComparePage() {
 }
 
 function IndexCard({ title, sub, v }: { title: string; sub: string; v: Variant }) {
+  const prev = useRef<number | null>(null);
+  const [dir, setDir] = useState<"up" | "down" | null>(null);
+  useEffect(() => {
+    if (v.level != null && prev.current != null && v.level !== prev.current) { setDir(v.level > prev.current ? "up" : "down"); const t = setTimeout(() => setDir(null), 1500); prev.current = v.level; return () => clearTimeout(t); }
+    prev.current = v.level;
+  }, [v.level]);
+  const color = dir ? (dir === "up" ? "text-[#22c55e]" : "text-[#ef4444]") : tone(v.stats.change24h);
   return (
     <section className="rounded-xl border border-[var(--line)] bg-[var(--panel)] p-5">
       <h2 className="text-lg font-semibold">{title}</h2>
       <p className="text-xs text-[var(--ink3)]">{sub}</p>
       <div className="mt-4 flex items-end gap-3">
-        <span className="text-4xl font-bold tabular-nums">{v.level?.toFixed(2) ?? "—"}</span>
+        <span className={`text-4xl font-bold tabular-nums transition-colors duration-500 ${color}`}>{v.level?.toFixed(2) ?? "—"}</span>{dir && <span className={`pb-1 text-lg ${color}`}>{dir === "up" ? "▲" : "▼"}</span>}
         <span className={`pb-1 text-sm font-semibold tabular-nums ${tone(v.stats.change24h)}`}>{pct(v.stats.change24h)} 24H</span>
       </div>
       <p className="mt-1 text-xs text-[var(--ink3)]">{v.stats.count} constituents · {pct(v.stats.sinceBase)} since base</p>
@@ -91,24 +99,6 @@ function Analytics({ a, b }: { a: Variant; b: Variant }) {
           <tbody>{rows.map(([k, x, y, n]) => <tr key={k} className="border-t border-[var(--line)]"><td className="py-2 font-medium">{k}</td><td className="tabular-nums">{x}</td><td className="tabular-nums">{y}</td><td className="hidden text-xs text-[var(--ink3)] sm:table-cell">{n}</td></tr>)}</tbody>
         </table>
       </div>
-    </section>
-  );
-}
-
-function Chart({ a, b }: { a: Variant; b: Variant }) {
-  const pts = (v: Variant) => [...v.series, ...(v.level ? [{ d: "now", v: v.level }] : [])];
-  const A = pts(a), B = pts(b), all = [...A, ...B].map((p) => p.v);
-  const lo = Math.min(...all) * 0.995, hi = Math.max(...all) * 1.005, n = Math.max(A.length, B.length) - 1 || 1;
-  const path = (s: { v: number }[]) => s.map((p, i) => `${i ? "L" : "M"}${(i / n) * 600},${200 - ((p.v - lo) / (hi - lo || 1)) * 190}`).join(" ");
-  return (
-    <section className="rounded-xl border border-[var(--line)] bg-[var(--panel)] p-5">
-      <h2 className="text-lg font-semibold">Index levels</h2>
-      <p className="text-xs text-[var(--ink3)]">Daily rebalance closes plus the current live mark. History grows by one point each midnight UTC.</p>
-      <svg viewBox="0 0 600 210" className="mt-3 h-52 w-full" preserveAspectRatio="none">
-        <path d={path(B)} fill="none" stroke="currentColor" strokeWidth="2" className="text-[var(--ink3)]" vectorEffect="non-scaling-stroke" />
-        <path d={path(A)} fill="none" stroke="currentColor" strokeWidth="2.5" className="text-[var(--blue)]" vectorEffect="non-scaling-stroke" />
-      </svg>
-      <div className="flex gap-4 text-xs"><span className="text-[var(--blue)]">● Pure Play</span><span className="text-[var(--ink3)]">● Extended Play</span></div>
     </section>
   );
 }

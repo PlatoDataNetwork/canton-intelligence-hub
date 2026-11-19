@@ -71,6 +71,24 @@ export type Database = {
         }
         Relationships: []
       }
+      cip_index_ticks: {
+        Row: {
+          extended: number | null
+          pure: number | null
+          ts: string
+        }
+        Insert: {
+          extended?: number | null
+          pure?: number | null
+          ts?: string
+        }
+        Update: {
+          extended?: number | null
+          pure?: number | null
+          ts?: string
+        }
+        Relationships: []
+      }
       cip_live_portfolio: {
         Row: {
           cc_price: number
