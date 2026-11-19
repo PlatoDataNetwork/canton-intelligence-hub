@@ -2,9 +2,10 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Area, AreaChart, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { Badge } from "@/components/ui/badge";
 import { CIP, CIP_NOTICE } from "./cip";
+import { useStreamedLevel } from "./useStreamedLevel";
 
 const UP = "#22c55e", DOWN = "#ef4444";
-type Idx = { generated: string; series: { d: string; v: number }[]; currentLevel: number; liveError: boolean; lastRebalance?: string; nextRebalance?: string };
+type Idx = { generated: string; series: { d: string; v: number }[]; currentLevel: number; liveError: boolean; lastRebalance?: string; nextRebalance?: string; constituents?: { symbol: string; units?: number; price?: number | null }[] };
 type Pt = { t: number; v: number };
 const fmt = (n: number) => n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const sign = (n: number) => (n >= 0 ? "+" : "−") + fmt(Math.abs(n));
@@ -35,7 +36,17 @@ export default function LiveHeroCard() {
     return () => { alive = false; clearInterval(t); };
   }, []);
 
-  const target = idx?.currentLevel ?? null;
+  const streamed = useStreamedLevel(idx?.constituents, idx?.currentLevel ?? null);
+  const target = streamed ?? idx?.currentLevel ?? null;
+  const prevT = useRef<number | null>(null);
+  useEffect(() => {
+    if (target == null) return;
+    const p = prevT.current; prevT.current = target;
+    if (p == null || Math.abs(target - p) < 0.005) return;
+    setFlash(target > p ? "up" : "down"); const h = setTimeout(() => setFlash(null), 700);
+    setTicks((cur) => { const now = Date.now(); const lastPt = cur.at(-1); return lastPt && now - lastPt.t < 3000 ? [...cur.slice(0, -1), { t: lastPt.t, v: target }] : [...cur, { t: now, v: target }].slice(-3000); });
+    return () => clearTimeout(h);
+  }, [target]);
   const [shown, setShown] = useState<number | null>(null);
   useEffect(() => {
     if (target == null) return;
@@ -87,6 +98,6 @@ export default function LiveHeroCard() {
 /* Rolling digits: each digit slides to its new value whenever the live level changes. */
 function Odometer({ value }: { value: string }) {
   return <span className="inline-flex overflow-hidden" aria-label={value}>{value.split("").map((ch, i) => /\d/.test(ch)
-    ? <span key={i} className="relative inline-block h-[1em] overflow-hidden leading-none" aria-hidden><span className="flex flex-col transition-transform duration-700 ease-out motion-reduce:transition-none" style={{ transform: `translateY(-${Number(ch) * 10}%)` }}>{"0123456789".split("").map((d) => <span key={d} className="h-[1em] leading-none">{d}</span>)}</span></span>
+    ? <span key={i} className="relative inline-block h-[1em] overflow-hidden leading-none" aria-hidden><span className="flex flex-col transition-transform duration-500 ease-out motion-reduce:transition-none" style={{ transform: `translateY(-${Number(ch) * 10}%)` }}>{"0123456789".split("").map((d) => <span key={d} className="h-[1em] leading-none">{d}</span>)}</span></span>
     : <span key={i} className="leading-none" aria-hidden>{ch}</span>)}</span>;
 }
