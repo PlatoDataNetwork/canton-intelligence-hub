@@ -41,6 +41,8 @@ export default function IndexDashboard({ ticks, level, constituents, generated, 
     return { hi, lo, sd: sd * 100, dd: dd * 100, n: v.length, rsi: lastRsi, sma: lastSma };
   }, [ticks, tech]);
 
+  const macdLast = useMemo(() => [...tech].reverse().find((x) => x.macd != null) ?? null, [tech]);
+
   const held = constituents.filter((c) => (c.target ?? 0) > 0 || (c.units ?? 0) > 0);
   const contrib = held.map((c) => ({ sym: c.symbol, name: c.name ?? c.symbol, w: (c.weight ?? c.target ?? 0) * (c.weight != null && c.weight > 1 ? 1 : 100), ch: c.change24h ?? null, inc: c.changeSinceInception ?? null, price: c.price, native: c.native }))
     .map((c) => ({ ...c, pts: c.inc != null ? (c.w / 100) * c.inc * (CIP.base / 100) : 0 }))
@@ -95,10 +97,6 @@ export default function IndexDashboard({ ticks, level, constituents, generated, 
             {ind.sma && <Line dataKey="sma" name="SMA 20" stroke="#38bdf8" dot={false} strokeWidth={1.5} isAnimationActive={false} />}
             {ind.ema && <Line dataKey="ema" name="EMA 50" stroke="#f59e0b" dot={false} strokeWidth={1.5} isAnimationActive={false} />}
           </ComposedChart></ResponsiveContainer> : <Empty />}</div>
-          <div className="mt-3 grid gap-3 sm:grid-cols-2">
-            <div><p className="text-[10px] font-semibold uppercase text-muted-foreground">RSI 14</p><div className="h-24"><ResponsiveContainer width="100%" height="100%"><ComposedChart data={tech}><XAxis dataKey="t" hide /><YAxis domain={[0, 100]} ticks={[30, 70]} tick={{ fontSize: 9 }} width={24} /><ReferenceLine y={70} stroke={DOWN} strokeDasharray="3 3" /><ReferenceLine y={30} stroke={UP} strokeDasharray="3 3" /><Tooltip {...chartTooltipProps} labelFormatter={(t) => time(Number(t))} formatter={(v: number) => [v?.toFixed(1), "RSI"]} /><Line dataKey="rsi" stroke="#38bdf8" dot={false} isAnimationActive={false} /></ComposedChart></ResponsiveContainer></div></div>
-            <div><p className="text-[10px] font-semibold uppercase text-muted-foreground">MACD (12, 26, 9)</p><div className="h-24"><ResponsiveContainer width="100%" height="100%"><ComposedChart data={tech}><XAxis dataKey="t" hide /><YAxis tick={{ fontSize: 9 }} width={36} tickFormatter={(x) => x.toFixed(1)} /><Tooltip {...chartTooltipProps} labelFormatter={(t) => time(Number(t))} formatter={(v: number, n: string) => [v?.toFixed(3), n]} /><Bar dataKey="hist" name="Histogram" isAnimationActive={false}>{tech.map((d, i) => <Cell key={i} fill={(d.hist ?? 0) >= 0 ? UP : DOWN} />)}</Bar><Line dataKey="macd" name="MACD" stroke="#38bdf8" dot={false} isAnimationActive={false} /><Line dataKey="sig" name="Signal" stroke="#f59e0b" dot={false} isAnimationActive={false} /></ComposedChart></ResponsiveContainer></div></div>
-          </div>
         </Panel>
 
         <Panel title="Technical summary">
@@ -108,6 +106,34 @@ export default function IndexDashboard({ ticks, level, constituents, generated, 
           <h3 className="mb-2 mt-4 text-xs font-semibold uppercase tracking-wide text-muted-foreground">Weight allocation</h3>
           <div className="flex h-3 w-full overflow-hidden rounded-full bg-muted">{contrib.map((c, i) => <div key={c.sym} title={`${c.sym} ${c.w.toFixed(2)}%`} style={{ width: `${c.w}%`, background: c.sym === "CC" ? "var(--primary)" : `hsl(${(i * 37) % 360} 55% 55%)` }} />)}</div>
           <p className="mt-1 text-[10px] text-muted-foreground">Canton Coin {ccW.toFixed(1)}% · {contrib.length - 1} others share the rest</p>
+        </Panel>
+      </div>
+
+      <div className="mt-3 grid gap-3 lg:grid-cols-2">
+        <Panel title="RSI 14 · momentum">
+          <div className="h-44">{tech.length > 1 ? <ResponsiveContainer width="100%" height="100%"><ComposedChart data={tech} margin={{ top: 4, right: 4, left: 0, bottom: 0 }}>
+            <XAxis dataKey="t" tickFormatter={time} tick={{ fontSize: 10 }} minTickGap={40} />
+            <YAxis domain={[0, 100]} ticks={[30, 50, 70]} tick={{ fontSize: 10 }} width={34} />
+            <ReferenceLine y={70} stroke={DOWN} strokeDasharray="3 3" />
+            <ReferenceLine y={50} stroke="var(--muted-foreground)" strokeDasharray="2 4" />
+            <ReferenceLine y={30} stroke={UP} strokeDasharray="3 3" />
+            <Tooltip {...chartTooltipProps} labelFormatter={(t) => `${time(Number(t))} UTC`} formatter={(v: number) => [v == null ? "—" : v.toFixed(1), "RSI"]} />
+            <Line dataKey="rsi" name="RSI" stroke="#38bdf8" dot={false} strokeWidth={1.75} isAnimationActive={false} />
+          </ComposedChart></ResponsiveContainer> : <Empty />}</div>
+          <p className="mt-2 text-[11px] text-muted-foreground">Latest <span className="font-semibold tabular-nums" style={{ color: tone(stats?.rsi != null ? stats.rsi - 50 : null) }}>{stats?.rsi != null ? stats.rsi.toFixed(1) : "—"}</span> · {sig} · overbought above 70, oversold below 30</p>
+        </Panel>
+
+        <Panel title="MACD (12, 26, 9) · trend momentum">
+          <div className="h-44">{tech.length > 1 ? <ResponsiveContainer width="100%" height="100%"><ComposedChart data={tech} margin={{ top: 4, right: 4, left: 0, bottom: 0 }}>
+            <XAxis dataKey="t" tickFormatter={time} tick={{ fontSize: 10 }} minTickGap={40} />
+            <YAxis tick={{ fontSize: 10 }} width={44} tickFormatter={(x) => x.toFixed(2)} />
+            <ReferenceLine y={0} stroke="var(--muted-foreground)" strokeDasharray="4 4" />
+            <Tooltip {...chartTooltipProps} labelFormatter={(t) => `${time(Number(t))} UTC`} formatter={(v: number, n: string) => [v == null ? "—" : v.toFixed(3), n]} />
+            <Bar dataKey="hist" name="Histogram" isAnimationActive={false}>{tech.map((d, i) => <Cell key={i} fill={(d.hist ?? 0) >= 0 ? UP : DOWN} />)}</Bar>
+            <Line dataKey="macd" name="MACD" stroke="#38bdf8" dot={false} strokeWidth={1.75} isAnimationActive={false} />
+            <Line dataKey="sig" name="Signal" stroke="#f59e0b" dot={false} strokeWidth={1.5} isAnimationActive={false} />
+          </ComposedChart></ResponsiveContainer> : <Empty />}</div>
+          <p className="mt-2 text-[11px] text-muted-foreground">MACD <span className="font-semibold tabular-nums">{macdLast?.macd != null ? macdLast.macd.toFixed(3) : "—"}</span> · signal <span className="font-semibold tabular-nums">{macdLast?.sig != null ? macdLast.sig.toFixed(3) : "—"}</span> · histogram <span className="font-semibold tabular-nums" style={{ color: tone(macdLast?.hist) }}>{macdLast?.hist != null ? macdLast.hist.toFixed(3) : "—"}</span> · {macdLast?.macd != null && macdLast.sig != null ? (macdLast.macd >= macdLast.sig ? <span style={{ color: UP }}>MACD above signal</span> : <span style={{ color: DOWN }}>MACD below signal</span>) : "building history"}</p>
         </Panel>
       </div>
 
