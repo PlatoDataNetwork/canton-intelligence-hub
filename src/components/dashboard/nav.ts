@@ -43,3 +43,15 @@ export const NAV_ICONS: Record<string, string> = {
 
 /** Dashboard pages rendered natively in React; everything else still loads the legacy view. */
 export const NATIVE_PAGES = new Set(["whitepapers", "research", "showcase", "calendar", "feed", "search", "registry", "backtest", "index", "cip-sentiment", "cip-index", "cipx-index", "cip-media", "cip-stack", "cip-oracle", "validators", "developers", "deck", "intelligence", "roadmap"]);
+
+/**
+ * Which sidebar entry a dashboard path belongs to.
+ * Company profiles are served from the research library, but they are Showcase
+ * articles, so opening one keeps the menu on Showcase rather than Research.
+ */
+export function navKey(current: string): string {
+  if (current.startsWith("backtest")) return "index";
+  const seg = current.split(/[/?]/)[0] ?? "";
+  if (seg === "research" && /^research\/(spotlight-|showcase-)/.test(current)) return "showcase";
+  return seg;
+}

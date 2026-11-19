@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useLocation, useRouter } from "@tanstack/react-router";
 import { AgentFab } from "@/agent/AgentFab";
 import { installBridge, startLegacy, goLegacy } from "./legacy-host";
-import { NAV_GROUPS, NAV_ICONS, NATIVE_PAGES } from "./nav";
+import { NAV_GROUPS, NAV_ICONS, NATIVE_PAGES, navKey } from "./nav";
 import "./dashboard.css";
 
 const LEGACY_PATHS: Record<string, string> = { spotlight: "showcase" };
@@ -27,7 +27,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   const location = useLocation();
   const native = isNativePath(location.pathname);
   const current = framePath(location.pathname, location.searchStr || "");
-  const active = current.startsWith("backtest") ? "index" : current.split(/[/?]/)[0] ?? "";
+  const active = navKey(current);
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const hostRef = useRef<HTMLDivElement>(null);
