@@ -6,7 +6,7 @@ const tone = (n?: number | null) => (n == null || !Number.isFinite(n) ? undefine
 const price = (p?: number | null) => (p == null ? "—" : `$${p.toLocaleString("en-US", { maximumSignificantDigits: p < 1 ? 4 : 6 })}`);
 const held = (cs: LiveConstituent[]) => cs.filter((c) => !c.excluded && (c.weight ?? c.target ?? 0) > 0);
 
-function Stat({ label, value, color, sub }: { label: string; value: string; color?: string | undefined; sub?: string }) {
+function Stat({ label, value, color, sub }: { label: string; value: string; color?: string | undefined; sub?: string | undefined }) {
   return <div className="rounded-xl border border-border/60 bg-card p-4"><p className="text-[11px] uppercase tracking-wide text-muted-foreground">{label}</p><p className="mt-2 text-2xl font-bold tabular-nums" style={color ? { color } : undefined}>{value}</p>{sub && <p className="mt-1 text-xs text-muted-foreground">{sub}</p>}</div>;
 }
 function Head({ kicker, title, text }: { kicker: string; title: string; text: string }) {
