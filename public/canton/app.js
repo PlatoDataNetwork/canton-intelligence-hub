@@ -947,6 +947,39 @@ function showcase() {
   <div class="rs-grid" id="rsSpots">${spots.map(spotCard).join('')}</div>`;
   spotFilter();
 }
+/* Social/official links for a company, in display order. Mirrors
+   scripts/spotlight-links.py so the header matches the article block it replaces. */
+const LINK_ORDER = ["website", "github", "x", "linkedin", "docs", "discord", "telegram"];
+const LINK_LABELS = { website: "Website", github: "GitHub", x: "X", linkedin: "LinkedIn", docs: "Docs", discord: "Discord", telegram: "Telegram" };
+const LINK_ICONS = {
+  website: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.6 2.4 4 5.6 4 9s-1.4 6.6-4 9c-2.6-2.4-4-5.6-4-9s1.4-6.6 4-9z"/></svg>',
+  github: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.3-1.8-1.3-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3z"/></svg>',
+  x: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.2 2.2h3.3l-7.2 8.3 8.5 11.2h-6.7l-5.2-6.8-5.9 6.8H1.7l7.7-8.8L1.3 2.2h6.9l4.7 6.2 5.3-6.2zm-1.2 17.5h1.8L7.1 4.1H5.2l11.8 15.6z"/></svg>',
+  linkedin: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.4 20.5h-3.5v-5.6c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9v5.7H9.4V9h3.4v1.6h.1c.5-.9 1.6-1.9 3.4-1.9 3.6 0 4.3 2.4 4.3 5.5v6.3zM5.3 7.4a2.1 2.1 0 1 1 0-4.1 2.1 2.1 0 0 1 0 4.1zM7.1 20.5H3.6V9h3.5v11.5zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 1 .8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7c0-1-.8-1.7-1.8-1.7z"/></svg>',
+  docs: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 2h9l5 5v15H6z" stroke-linejoin="round"/><path d="M15 2v5h5"/><path d="M9 12h7M9 16h7"/></svg>',
+  discord: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.3 4.4a19.8 19.8 0 0 0-4.9-1.5.07.07 0 0 0-.08.04c-.21.37-.44.86-.6 1.25a18.3 18.3 0 0 0-5.5 0c-.16-.4-.4-.87-.62-1.25a.08.08 0 0 0-.08-.03A19.7 19.7 0 0 0 3.7 4.4a.07.07 0 0 0-.04.02C.53 9.05-.32 13.58.1 18.06a.08.08 0 0 0 .03.05 19.9 19.9 0 0 0 6 3.03.08.08 0 0 0 .08-.03c.46-.63.87-1.3 1.22-1.99a.08.08 0 0 0-.04-.11 13.1 13.1 0 0 1-1.87-.89.08.08 0 0 1-.01-.13c.12-.1.25-.2.37-.3a.07.07 0 0 1 .08 0c3.93 1.8 8.18 1.8 12.06 0a.07.07 0 0 1 .08.01c.12.1.25.2.37.29a.08.08 0 0 1-.006.13 12.3 12.3 0 0 1-1.87.89.08.08 0 0 0-.04.11c.36.7.77 1.36 1.22 1.99a.08.08 0 0 0 .08.03 19.8 19.8 0 0 0 6-3.03.08.08 0 0 0 .03-.06c.5-5.17-.83-9.67-3.54-13.65a.06.06 0 0 0-.03-.03zM8.02 15.33c-1.18 0-2.16-1.09-2.16-2.42 0-1.33.96-2.42 2.16-2.42 1.21 0 2.17 1.1 2.15 2.42 0 1.33-.95 2.42-2.15 2.42zm7.97 0c-1.18 0-2.15-1.09-2.15-2.42 0-1.33.95-2.42 2.15-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.33-.94 2.42-2.16 2.42z"/></svg>',
+  telegram: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M22 3 2 10.5l6 2.5 2.5 7L22 3z" stroke-linejoin="round"/><path d="M8 13 20 5" stroke-linejoin="round"/></svg>',
+};
+const linkSlug = u => { try { const p = new URL(u); const seg = p.pathname.split('/').filter(Boolean).pop(); return seg || p.hostname.replace(/^www\./, ''); } catch { return ''; } };
+function socialLinks(p) {
+  const byType = {};
+  for (const l of (p.links || [])) {
+    const t = String(l.type || '').toLowerCase(), u = String(l.url || '');
+    if (!LINK_ORDER.includes(t) || !u.startsWith('http')) continue;
+    byType[t] = byType[t] || [];
+    if (!byType[t].includes(u)) byType[t].push(u);
+  }
+  const out = [];
+  for (const t of LINK_ORDER) {
+    const bucket = byType[t] || [];
+    for (const u of bucket.slice().sort((a, b) => a.toLowerCase() < b.toLowerCase() ? -1 : 1)) {
+      let label = LINK_LABELS[t];
+      if (bucket.length > 1) { const s = linkSlug(u); label = s ? `${label} · ${s}` : label; }
+      out.push({ t, u, label });
+    }
+  }
+  return out;
+}
 function showcaseProfile(d, p) {
   const headline = String(d.title || '').replace(/^Showcase:\s*[^—]*—\s*/, '');
   const cat = (p.categories || [])[0] || 'Ecosystem';
@@ -954,10 +987,16 @@ function showcaseProfile(d, p) {
   const rels = (R.relationships || []).filter(e => e.a === p.id || e.b === p.id);
   const stage = (p.adoption && p.adoption.stage) || 'listed';
   const kpi = (v, l) => `<div><b>${v}</b><span>${l}</span></div>`;
-  const links = (p.links || []).filter((l, i, a) => l.url && a.findIndex(z => z.url === l.url) === i).slice(0, 10);
-  const host = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return u; } };
   const fact = (k, v) => v ? `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>` : '';
   const legal = facts['Legal Name'] && facts['Legal Name'].value;
+  /* Key facts and social links belong to the header, not the article body. */
+  const factRows = Object.keys(facts).filter(k => facts[k] && facts[k].value)
+    .map(k => `<div><dt>${esc(k)}</dt><dd>${esc(String(facts[k].value))}</dd></div>`).join('');
+  const social = socialLinks(p);
+  const metaBand = (factRows || social.length) ? `<div class="scp-meta">
+    ${factRows ? `<section class="scp-facts"><h3>Key facts</h3><dl>${factRows}</dl></section>` : ''}
+    ${social.length ? `<section class="scp-social"><h3>Social</h3><div class="scp-social-links">${social.map(s => `<a class="rs-link" href="${esc(s.u)}" target="_blank" rel="noopener noreferrer">${LINK_ICONS[s.t] || ''}${esc(s.label)}</a>`).join('')}</div></section>` : ''}
+  </div>` : '';
   view.innerHTML = `<div class="scp">
   <div class="eyebrow"><a href="#/showcase">Showcase</a> / ${esc(cat)}</div>
   <header class="scp-hero">
@@ -965,6 +1004,7 @@ function showcaseProfile(d, p) {
     <p class="scp-head">${esc(headline)}</p>
     <p class="scp-lede">${esc(d.desc || '')}</p>
     <div class="scp-actions">${p.website ? `<a class="action-btn primary" href="${esc(p.website)}" target="_blank" rel="noopener noreferrer">Visit website ↗</a>` : ''}<a class="action-btn" href="#/project/${esc(p.id)}">Registry profile →</a><button class="action-btn" type="button" id="rsPdf" disabled>Download PDF ↓</button></div>
+    ${metaBand}
     <div class="scp-kpis">${kpi(esc(cat), 'Sector')}${kpi(esc(stage[0].toUpperCase() + stage.slice(1)), 'Adoption stage')}${kpi(num(rels.length), 'Mapped relationships')}${kpi(num(repos.length), 'GitHub repositories')}</div>
   </header>
   <div class="scp-body">
@@ -972,17 +1012,28 @@ function showcaseProfile(d, p) {
     <aside class="scp-side">
       <section><h3>At a glance</h3><dl>${fact('Company', p.name)}${fact('Legal name', legal)}${fact('Sector', (p.categories || []).join(', '))}${fact('Website', p.domain)}${fact('Last verified', p.last_verified)}</dl></section>
       <section class="scp-toc" hidden><h3>In this profile</h3><ol></ol></section>
-      ${links.length ? `<section><h3>Official links</h3><ul class="scp-links">${links.map(l => `<li><a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer"><span>${esc(l.type || 'link')}</span><em>${esc(host(l.url))}</em></a></li>`).join('')}</ul></section>` : ''}
       ${rels.length ? `<section><h3>Network connections</h3><ul class="scp-links">${rels.slice(0, 8).map(e => { const o = P[e.a === p.id ? e.b : e.a]; return o ? `<li><a href="#/project/${esc(o.id)}"><span>${esc(o.name)}</span><em>${esc(String(e.kind).replace(/_/g, ' '))}</em></a></li>` : ''; }).join('')}</ul></section>` : ''}
     </aside>
   </div></div>`;
   const art = view.querySelector('.scp-article');
+  /* Pull the two sections out of the article once it arrives; the header already
+     carries them, and the PDF still gets the complete document. */
+  const stripSection = title => {
+    const h2 = [...art.querySelectorAll('h2')].find(x => x.textContent.trim().toLowerCase() === title);
+    if (!h2) return '';
+    const head = h2.outerHTML;
+    let out = '', n = h2.nextElementSibling;
+    while (n && n.tagName !== 'H2') { const nx = n.nextElementSibling; out += n.outerHTML; n.remove(); n = nx; }
+    h2.remove();
+    return head + out;
+  };
   fetch(CIH.abs(d.file) + '?v=3').then(r => { if (!r.ok) throw 0; return r.text(); }).then(h => {
     art.innerHTML = h; art.querySelector('.rs-byline')?.remove();
+    const moved = stripSection('key facts') + stripSection('company links');
     art.querySelectorAll('a[href^="http"]').forEach(a => { a.target = '_blank'; a.rel = 'noopener noreferrer'; });
     const hs = [...art.querySelectorAll('h2')], toc = view.querySelector('.scp-toc');
     if (hs.length > 1) { toc.hidden = false; toc.querySelector('ol').innerHTML = hs.map((x, i) => { x.id = 'sec-' + i; return `<li><a href="#" data-sec="${i}">${esc(x.textContent)}</a></li>`; }).join(''); toc.onclick = e => { const a = e.target.closest('[data-sec]'); if (!a) return; e.preventDefault(); document.getElementById('sec-' + a.dataset.sec)?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }; }
-    const pb = view.querySelector('#rsPdf'); pb.disabled = false; pb.onclick = () => window.CantonPDF?.doc({ title: esc(headline), kicker: `Canton Signals · Showcase · ${esc(p.name)}`, subtitle: esc(d.desc || ''), meta: ['Canton Signals', esc(cat)], body: art.innerHTML });
+    const pb = view.querySelector('#rsPdf'); pb.disabled = false; pb.onclick = () => window.CantonPDF?.doc({ title: esc(headline), kicker: `Canton Signals · Showcase · ${esc(p.name)}`, subtitle: esc(d.desc || ''), meta: ['Canton Signals', esc(cat)], body: art.innerHTML + moved });
   }).catch(() => { art.innerHTML = '<p class="src">The profile could not be loaded. Refresh to try again.</p>'; });
 }
 function research(sub) {
