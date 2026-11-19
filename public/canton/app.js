@@ -11,7 +11,7 @@ const na = why => `<span class="na" data-tip="${esc(why || 'Not published by any
 const host = u => { try { return new URL(u).host.replace(/^www\./, ''); } catch { return u; } };
 const ext = (u, t) => `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(t || host(u))}</a>`;
 let R, G, P = {}, repoBy = {}, state = { period: '90d', regN: 60, regQ: '', regSrc: '', regRole: '', regUtil: '', regStage: '', regSort: 'name', ghSort: 'score', ghScope: 'canton' };
-let IX = null, IXH = null;
+let IX = null, IXH = null, DEV = null;
 
 const STAGE_LABEL = { listed: 'Listed', announced: 'Announced', pilot: 'Pilot claimed', production: 'Production claimed', measurable: 'Measurable volume claimed', recurring: 'Recurring volume claimed' };
 const VERIF = { listed_by_both: ['Official + independent', 'good'], official_only: ['Official directory', 'blue'], independent_only: ['Independent directory only', 'warn'] };
@@ -217,6 +217,8 @@ function overview() {
     <a class="kpi kpi-link" href="#/registry"><b>${num(R.projects.filter(p => p.sources.some(s => s.kind === 'independent directory')).length)}</b><span>Independent Listings</span></a>
     <a class="kpi kpi-link" href="#/github"><b>${num(G.repos.length)}</b><span>Repositories Tracked</span></a>
     <div class="kpi"><b>${num(c90)}</b><span>Human Commits, 90 Days</span></div>
+    <a class="kpi kpi-link" href="#/developers" aria-label="Open Developers"><b data-overview-developers>${DEV ? num(DEV.developers) : '—'}</b><span>Developers Identified</span><small data-overview-developers-sub>${DEV ? 'across ' + num(DEV.repos) + ' repositories' : 'merged by commit identity'}</small></a>
+    <a class="kpi kpi-link" href="#/developers" aria-label="Open Developers"><b data-overview-dev-commits>${DEV ? num(DEV.commits_365d) : '—'}</b><span>Developer Commits, 1y</span><small>human commits, analysed repos</small></a>
     <a class="kpi kpi-link" href="#/feed"><b>${num(R.news.length)}</b><span>News Items Indexed</span></a>
     <a class="kpi kpi-link" href="#/github" aria-label="Open GitHub Stats"><b>${num(ghAccounts)}</b><span>GitHub Stats</span><small>across ${num(ghProjects)} projects</small></a>
     <a class="kpi kpi-link" href="#/community" aria-label="Open Social Stats"><b>${num(socialLinks.length)}</b><span>Social Stats</span><small>${num(socialProjects)} projects · ${num(socialPlatforms)} platforms</small></a>
@@ -256,6 +258,16 @@ function updateOverviewIndex() {
     set('[data-overview-observations]', num(Object.values(prices).reduce((a, v) => a + (Array.isArray(v) ? v.length : 0), 0)));
     set('[data-overview-assets]', `${num(Object.keys(prices).length)} assets · daily prices`);
   }
+}
+
+// Same rule as updateOverviewIndex: the developer summary is optional and only
+// fills its own cards when it arrives.
+function updateOverviewDevelopers() {
+  if (!DEV) return;
+  const set = (selector, value) => { const el = view.querySelector(selector); if (el) el.textContent = value; };
+  set('[data-overview-developers]', num(DEV.developers));
+  set('[data-overview-developers-sub]', `across ${num(DEV.repos)} repositories`);
+  set('[data-overview-dev-commits]', num(DEV.commits_365d));
 }
 
 function registry(q) {
@@ -1178,6 +1190,7 @@ function route() {
 const softJson = u => fetch(u, { cache: 'no-store', signal: AbortSignal.timeout(20_000) }).then(r => (r.ok ? r.json() : null)).catch(() => null);
 softJson('/api/public/canton-index').then(ix => { IX = ix; updateOverviewIndex(); });
 softJson(CIH.abs('data/canton-index-history.json')).then(ixh => { IXH = ixh; updateOverviewIndex(); });
+softJson(CIH.abs('data/developers-summary.json')).then(d => { DEV = d; updateOverviewDevelopers(); });
 const regExtra = Promise.race([softJson('/api/public/registry-additions'), new Promise(ok => setTimeout(() => ok(null), 2500))]);
 Promise.all(['data/registry.json', 'data/github.json', 'research/core-2026.json', 'research/library-2026.json', 'research/rwa-2026.json', 'research/validators-2026.json'].map(u => fetch(CIH.abs(u), { cache: 'no-store' }).then(r => { if (!r.ok) throw new Error(u + ' → HTTP ' + r.status); return r.json(); })))
   .then(([r, g, core, articles, rwa, vals]) => regExtra.then(ex => { const have = new Set(r.projects.map(p => p.id)); (ex?.projects || []).forEach(p => { if (p?.id && !have.has(p.id)) { p.descriptions ||= []; p.links ||= []; p.sources ||= []; p.roles ||= []; p.utilities ||= []; p.facts ||= {}; r.projects.push(p); have.add(p.id); } }); return [r, g, core, articles, rwa, vals]; }))
