@@ -61,6 +61,7 @@ export default function LiveHeroCard() {
   const priorClose = [...closes].reverse().find((p) => p.d < (today ?? ""))?.v ?? null;
   const ch24 = level != null && priorClose ? level - priorClose : null;
   const chInc = level != null ? level - CIP.base : null;
+  const incShown = shown != null ? shown - CIP.base : chInc;
   const up = (ch24 ?? chInc ?? 0) >= 0;
   const color = flash ? (flash === "up" ? UP : DOWN) : up ? UP : DOWN;
   const data = useMemo(() => ticks.map((p) => ({ t: p.t, v: p.v })), [ticks]);
@@ -75,6 +76,10 @@ export default function LiveHeroCard() {
       <span className="text-6xl font-bold tabular-nums transition-colors duration-500 sm:text-7xl" style={{ color: level != null ? color : undefined }}>{shown != null ? <Odometer value={fmt(target ?? shown)} /> : "—"}{flash && <span className="ml-1 text-3xl">{flash === "up" ? "▲" : "▼"}</span>}</span>
       <span className="text-base font-semibold tabular-nums" style={{ color: ch24 == null ? undefined : up ? UP : DOWN }}>{ch24 != null && priorClose ? `${sign(ch24)} (${sign((ch24 / priorClose) * 100)}%) 24H` : "24H —"}</span>
     </div>
+    <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-border bg-muted/20 px-5 py-4">
+      <div><p className="text-sm font-semibold text-muted-foreground">Since CIP inception</p><p className="mt-1 text-xs text-muted-foreground">19 November 2026, 10:34 UTC · base 1,000</p></div>
+      <span className="text-2xl font-bold tabular-nums transition-colors duration-500" style={{ color: incShown == null ? undefined : incShown >= 0 ? UP : DOWN }}>{incShown != null ? `${sign(incShown)} (${sign(incShown / 10)}%)` : "—"}</span>
+    </div>
     <p className="mt-2 text-xs text-muted-foreground">{idx ? `Updated ${time(Date.parse(idx.generated))} UTC · basket last rebalanced ${idx.lastRebalance ?? "—"} · next 00:00 UTC` : "Daily-rebalanced basket, priced live."}</p>
     <div className="mt-4 h-40">
       {data.length > 1 ? <ResponsiveContainer width="100%" height="100%"><AreaChart data={data} margin={{ top: 4, right: 4, left: 0, bottom: 0 }}>
@@ -87,10 +92,6 @@ export default function LiveHeroCard() {
       </AreaChart></ResponsiveContainer> : <div className="flex h-full items-center justify-center rounded-md border border-dashed border-border text-xs text-muted-foreground">Intraday chart fills in as live readings arrive…</div>}
     </div>
     <p className="mt-1 text-[10px] text-muted-foreground">Last 24 hours · observed readings only · dashed line = previous daily close</p>
-    <div className="mt-4 flex items-center justify-between gap-3 rounded-md border border-border bg-muted/20 p-3">
-      <div><p className="text-[10px] font-semibold text-muted-foreground">Since CIP inception</p><p className="mt-1 text-[10px] text-muted-foreground">19 November 2026, 10:34 UTC · base 1,000</p></div>
-      <span className="text-sm font-semibold tabular-nums" style={{ color: chInc == null ? undefined : chInc >= 0 ? UP : DOWN }}>{chInc != null ? `${sign(chInc)} (${sign(chInc / 10)}%)` : "—"}</span>
-    </div>
     <p className="mt-4 text-[11px] text-muted-foreground">{CIP_NOTICE}</p>
   </div>;
 }
