@@ -65,9 +65,9 @@ export default function LiveHeroCard() {
   const up = (ch24 ?? chInc ?? 0) >= 0;
   const color = flash ? (flash === "up" ? UP : DOWN) : up ? UP : DOWN;
   const data = useMemo(() => {
-    // 1-minute interval: one point per UTC minute (last observed reading in that minute).
+    // 15-second interval: one point per 15s window (last observed reading in that window).
     const m = new Map<number, number>();
-    for (const p of ticks) m.set(Math.floor(p.t / 60_000) * 60_000, p.v);
+    for (const p of ticks) m.set(Math.floor(p.t / 15_000) * 15_000, p.v);
     return [...m.entries()].sort((a, b) => a[0] - b[0]).map(([t, v]) => ({ t, v }));
   }, [ticks]);
   const time = (t: number) => new Date(t).toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "UTC" });
@@ -96,7 +96,7 @@ export default function LiveHeroCard() {
         <Area type="monotone" dataKey="v" stroke={up ? UP : DOWN} strokeWidth={2} fill="url(#cipHeroFill)" isAnimationActive animationDuration={600} dot={false} activeDot={{ r: 4 }} />
       </AreaChart></ResponsiveContainer> : <div className="flex h-full items-center justify-center rounded-md border border-dashed border-border text-xs text-muted-foreground">Intraday chart fills in as live readings arrive…</div>}
     </div>
-    <p className="mt-1 text-[10px] text-muted-foreground">1-minute interval · last 24 hours · observed readings only · dashed line = previous daily close</p>
+    <p className="mt-1 text-[10px] text-muted-foreground">15-second interval · last 24 hours · observed readings only · dashed line = previous daily close</p>
     <p className="mt-4 text-[11px] text-muted-foreground">{CIP_NOTICE}</p>
   </div>;
 }
