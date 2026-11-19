@@ -79,8 +79,11 @@ export default function LiveHeroCard() {
 
   return <div className="rounded-lg border border-border/60 bg-card p-6">
     <div className="flex flex-wrap items-center justify-between gap-2">
-      <span className="text-[11px] font-semibold text-muted-foreground">CIP Index · live level</span>
-      <Button size="icon" variant="ghost" className="h-8 w-8" aria-label="Expand index dashboard" title="Expand index dashboard" onClick={() => setOpen(true)}><Maximize2 className="h-4 w-4" /></Button>
+      <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+        <span className="text-2xl font-bold tracking-tight text-foreground">CIP Index</span>
+        <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Live Pricing</span>
+      </div>
+      <Button size="icon" variant="outline" className="h-11 w-11 shrink-0" aria-label="Expand index dashboard" title="Expand index dashboard" onClick={() => setOpen(true)}><Maximize2 className="h-5 w-5" /></Button>
     </div>
     <div className="mt-3 flex flex-wrap items-baseline gap-3">
       <span className="text-6xl font-bold tabular-nums transition-colors duration-500 sm:text-7xl" style={{ color: level != null ? color : undefined }}>{shown != null ? <Odometer value={fmt(target ?? shown)} /> : "—"}{flash && <span className="ml-1 text-3xl">{flash === "up" ? "▲" : "▼"}</span>}</span>
@@ -98,7 +101,7 @@ export default function LiveHeroCard() {
       <div><p className="text-sm font-semibold text-muted-foreground">Since CIP inception</p><p className="mt-1 text-xs text-muted-foreground">19 November 2026, 10:34 UTC · base 1,000</p></div>
       <span className="text-2xl font-bold tabular-nums transition-colors duration-500" style={{ color: incShown == null ? undefined : incShown >= 0 ? UP : DOWN }}>{incShown != null ? `${sign(incShown)} (${sign(incShown / 10)}%)` : "—"}</span>
     </div>
-    <p className="mt-2 text-xs text-muted-foreground">{idx ? `Updated ${time(Date.parse(idx.generated))} UTC · basket last rebalanced ${idx.lastRebalance ?? "—"} · next 00:00 UTC` : "Daily-rebalanced basket, priced live."}</p>
+    <p className="mt-2 text-xs text-muted-foreground">{idx ? <>Updated {time(Date.parse(idx.generated))} UTC · basket last rebalanced <span className="whitespace-nowrap">{idx.lastRebalance ?? "—"}</span> · next 00:00 UTC</> : "Daily-rebalanced basket, priced live."}</p>
     <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
       <span className="text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">Chart interval</span>
       <div role="group" aria-label="Chart interval" className="flex shrink-0 gap-0.5 rounded-lg border border-border bg-muted/30 p-0.5">

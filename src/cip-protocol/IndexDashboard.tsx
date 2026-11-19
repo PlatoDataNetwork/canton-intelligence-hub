@@ -57,7 +57,7 @@ export default function IndexDashboard({ open, onOpenChange, ticks, level, const
 
 
   return <Dialog open={open} onOpenChange={onOpenChange}>
-    <DialogContent className="max-h-[95vh] w-[96vw] max-w-[1400px] overflow-y-auto p-4 sm:p-6">
+    <DialogContent className="sip-root max-h-[95vh] w-[96vw] max-w-[1400px] overflow-y-auto p-4 sm:p-6">
       <DialogHeader>
         <DialogTitle className="flex flex-wrap items-baseline gap-3"><span>CIPX Index · fundamentals & technicals</span><span className="text-3xl font-bold tabular-nums" style={{ color: tone(inc) }}>{level != null ? f2(level) : "—"}</span><span className="text-sm font-semibold" style={{ color: tone(inc) }}>{pct(inc)} since inception</span></DialogTitle>
         <DialogDescription>{generated ? `Updated ${time(Date.parse(generated))} UTC` : "Live"} · base 1,000 at 19 Nov 2026 10:34 UTC · rebalanced daily{lastRebalance ? ` (last ${lastRebalance})` : ""}</DialogDescription>
