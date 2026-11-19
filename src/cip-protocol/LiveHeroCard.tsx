@@ -40,9 +40,9 @@ export default function LiveHeroCard() {
   const today = idx?.generated.slice(0, 10);
   const priorClose = [...closes].reverse().find((p) => p.d < (today ?? ""))?.v ?? null;
   const ch24 = level != null && priorClose ? level - priorClose : null;
+  const chInc = level != null ? level - CIP.base : null;
   const up = (ch24 ?? chInc ?? 0) >= 0;
-  const color = f  const chInc = level != null ? level - CIP.base : null;
-lash ? (flash === "up" ? UP : DOWN) : up ? UP : DOWN;
+  const color = flash ? (flash === "up" ? UP : DOWN) : up ? UP : DOWN;
   const data = useMemo(() => ticks.map((p) => ({ t: p.t, v: p.v })), [ticks]);
   const time = (t: number) => new Date(t).toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "UTC" });
 
