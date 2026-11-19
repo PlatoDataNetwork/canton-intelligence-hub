@@ -84,8 +84,9 @@ function DeckPage() {
       <div className="dkx-bar">
         <span className="dkx-count">{String(i + 1).padStart(2, "0")} / {n}</span>
         <strong className="dkx-title">{title}</strong>
-        {label != null && <Link className="dkx-btn primary" to="/app/$" params={{ _splat: to ?? "" }}>Explore {label} →</Link>}
+        {label != null && <Link className="dkx-btn primary" to="/app/$" params={{ _splat: to ?? "" }}>{label === "Overview" ? "Overview" : `Explore ${label}`} →</Link>}
         <button className="dkx-btn" onClick={() => setPlay((p) => !p)}>{play ? "Pause ❚❚" : "Autoplay ▶"}</button>
+        <a className="dkx-btn" href="/api/public/whitepaper-pdf?slug=cantonsignals-deck">Download PDF ↓</a>
         <button className="dkx-btn" onClick={() => stage.current?.requestFullscreen?.()}>Full screen ⤢</button>
       </div>
       <div className="dkx-thumbs" ref={thumbs}>
