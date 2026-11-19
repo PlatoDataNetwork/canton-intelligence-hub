@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Area, AreaChart, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { Badge } from "@/components/ui/badge";
 import { CIP, CIP_NOTICE } from "./cip";
-import { useStreamedLevel } from "./useStreamedLevel";
+import { useSimulatedLevel } from "./useSimulatedLevel";
 
 const UP = "#22c55e", DOWN = "#ef4444";
 type Idx = { generated: string; series: { d: string; v: number }[]; currentLevel: number; liveError: boolean; lastRebalance?: string; nextRebalance?: string; constituents?: { symbol: string; units?: number; price?: number | null }[] };
@@ -32,11 +32,11 @@ export default function LiveHeroCard() {
       setIdx(j);
       setTicks((cur) => [...cur, { t: Math.max(Date.now(), (cur.at(-1)?.t ?? 0) + 1), v: j.currentLevel }].slice(-3000));
     }).catch(() => {});
-    load(); const t = setInterval(load, 5_000);
+    load(); const t = setInterval(load, 15_000);
     return () => { alive = false; clearInterval(t); };
   }, []);
 
-  const streamed = useStreamedLevel(idx?.constituents, idx?.currentLevel ?? null);
+  const streamed = useSimulatedLevel(idx?.currentLevel ?? null);
   const target = streamed ?? idx?.currentLevel ?? null;
   const prevT = useRef<number | null>(null);
   useEffect(() => {
@@ -44,7 +44,6 @@ export default function LiveHeroCard() {
     const p = prevT.current; prevT.current = target;
     if (p == null || Math.abs(target - p) < 0.005) return;
     setFlash(target > p ? "up" : "down"); const h = setTimeout(() => setFlash(null), 700);
-    setTicks((cur) => { const now = Date.now(); const lastPt = cur.at(-1); return lastPt && now - lastPt.t < 3000 ? [...cur.slice(0, -1), { t: lastPt.t, v: target }] : [...cur, { t: now, v: target }].slice(-3000); });
     return () => clearTimeout(h);
   }, [target]);
   const [shown, setShown] = useState<number | null>(null);
@@ -69,7 +68,7 @@ export default function LiveHeroCard() {
   return <div className="rounded-lg border border-border/60 bg-card p-6">
     <div className="flex flex-wrap items-center justify-between gap-2">
       <span className="text-[11px] font-semibold text-muted-foreground">CIP Index · live level</span>
-      <Badge variant="outline" className="text-[10px]">{idx ? <><span className="mr-1.5 inline-block h-1.5 w-1.5 animate-pulse rounded-full" style={{ background: UP }} />Live · streaming</> : "Loading live prices…"}</Badge>
+      <Badge variant="outline" className="text-[10px]">{idx ? <><span className="mr-1.5 inline-block h-1.5 w-1.5 animate-pulse rounded-full" style={{ background: UP }} />Live · real price every 15s · motion simulated between</> : "Loading live prices…"}</Badge>
     </div>
     <div className="mt-3 flex flex-wrap items-baseline gap-3">
       <span className="text-5xl font-bold tabular-nums transition-colors duration-500" style={{ color: level != null ? color : undefined }}>{shown != null ? <Odometer value={fmt(target ?? shown)} /> : "—"}{flash && <span className="ml-1 text-2xl">{flash === "up" ? "▲" : "▼"}</span>}</span>
