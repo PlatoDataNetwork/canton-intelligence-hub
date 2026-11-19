@@ -947,11 +947,50 @@ function showcase() {
   <div class="rs-grid" id="rsSpots">${spots.map(spotCard).join('')}</div>`;
   spotFilter();
 }
+function showcaseProfile(d, p) {
+  const headline = String(d.title || '').replace(/^Showcase:\s*[^—]*—\s*/, '');
+  const cat = (p.categories || [])[0] || 'Ecosystem';
+  const facts = p.facts || {}, repos = repoBy[p.id] || [];
+  const rels = (R.relationships || []).filter(e => e.a === p.id || e.b === p.id);
+  const stage = (p.adoption && p.adoption.stage) || 'listed';
+  const kpi = (v, l) => `<div><b>${v}</b><span>${l}</span></div>`;
+  const links = (p.links || []).filter((l, i, a) => l.url && a.findIndex(z => z.url === l.url) === i).slice(0, 10);
+  const host = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return u; } };
+  const fact = (k, v) => v ? `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>` : '';
+  const legal = facts['Legal Name'] && facts['Legal Name'].value;
+  view.innerHTML = `<div class="scp">
+  <div class="eyebrow"><a href="#/showcase">Showcase</a> / ${esc(cat)}</div>
+  <header class="scp-hero">
+    <div class="scp-id">${logo(p, 'scp-logo')}<div><div class="scp-kicker">${esc(cat)} · Company profile</div><h1>${esc(p.name)}</h1></div></div>
+    <p class="scp-head">${esc(headline)}</p>
+    <p class="scp-lede">${esc(d.desc || '')}</p>
+    <div class="scp-actions">${p.website ? `<a class="action-btn primary" href="${esc(p.website)}" target="_blank" rel="noopener noreferrer">Visit website ↗</a>` : ''}<a class="action-btn" href="#/project/${esc(p.id)}">Registry profile →</a><button class="action-btn" type="button" id="rsPdf" disabled>Download PDF ↓</button></div>
+    <div class="scp-kpis">${kpi(esc(cat), 'Sector')}${kpi(esc(stage[0].toUpperCase() + stage.slice(1)), 'Adoption stage')}${kpi(num(rels.length), 'Mapped relationships')}${kpi(num(repos.length), 'GitHub repositories')}</div>
+  </header>
+  <div class="scp-body">
+    <article class="rs-article scp-article"><p class="src">Loading profile…</p></article>
+    <aside class="scp-side">
+      <section><h3>At a glance</h3><dl>${fact('Company', p.name)}${fact('Legal name', legal)}${fact('Sector', (p.categories || []).join(', '))}${fact('Website', p.domain)}${fact('Last verified', p.last_verified)}</dl></section>
+      <section class="scp-toc" hidden><h3>In this profile</h3><ol></ol></section>
+      ${links.length ? `<section><h3>Official links</h3><ul class="scp-links">${links.map(l => `<li><a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer"><span>${esc(l.type || 'link')}</span><em>${esc(host(l.url))}</em></a></li>`).join('')}</ul></section>` : ''}
+      ${rels.length ? `<section><h3>Network connections</h3><ul class="scp-links">${rels.slice(0, 8).map(e => { const o = P[e.a === p.id ? e.b : e.a]; return o ? `<li><a href="#/project/${esc(o.id)}"><span>${esc(o.name)}</span><em>${esc(String(e.kind).replace(/_/g, ' '))}</em></a></li>` : ''; }).join('')}</ul></section>` : ''}
+    </aside>
+  </div></div>`;
+  const art = view.querySelector('.scp-article');
+  fetch(CIH.abs(d.file) + '?v=3').then(r => { if (!r.ok) throw 0; return r.text(); }).then(h => {
+    art.innerHTML = h; art.querySelector('.rs-byline')?.remove();
+    art.querySelectorAll('a[href^="http"]').forEach(a => { a.target = '_blank'; a.rel = 'noopener noreferrer'; });
+    const hs = [...art.querySelectorAll('h2')], toc = view.querySelector('.scp-toc');
+    if (hs.length > 1) { toc.hidden = false; toc.querySelector('ol').innerHTML = hs.map((x, i) => { x.id = 'sec-' + i; return `<li><a href="#" data-sec="${i}">${esc(x.textContent)}</a></li>`; }).join(''); toc.onclick = e => { const a = e.target.closest('[data-sec]'); if (!a) return; e.preventDefault(); document.getElementById('sec-' + a.dataset.sec)?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }; }
+    const pb = view.querySelector('#rsPdf'); pb.disabled = false; pb.onclick = () => window.CantonPDF?.doc({ title: esc(headline), kicker: `Canton Signals · Showcase · ${esc(p.name)}`, subtitle: esc(d.desc || ''), meta: ['Canton Signals', esc(cat)], body: art.innerHTML });
+  }).catch(() => { art.innerHTML = '<p class="src">The profile could not be loaded. Refresh to try again.</p>'; });
+}
 function research(sub) {
   if (!loadSpotlights() && sub && sub.startsWith('spotlight-')) { view.innerHTML = '<p class="src">Loading article…</p>'; return; }
   const spots = SPOTLIGHTS || [];
   const docs = RESEARCH_DOCS;
   const d = docs.concat(spots).find(x => x.id === sub && x.file);
+  if (d && d.pid && P[d.pid]) { showcaseProfile(d, P[d.pid]); return; }
   if (d) {
     view.innerHTML = `<div class="eyebrow"><a href="#/research">Research</a> / ${esc(d.kind)}</div><h1>${esc(d.title)}</h1>
     <p class="lede">${esc(d.author)} · ${esc(d.date)}</p>
