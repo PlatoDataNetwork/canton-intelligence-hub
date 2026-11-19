@@ -1,4 +1,4 @@
-/** Page translation via Google's website translator: the googtrans cookie picks the language, the script applies it on load. */
+/** Page translation via Google's website translator, switched in place (no reload) through its hidden language select. */
 declare global { interface Window { google?: any; __ciGtInit?: () => void } }
 
 export function currentLang(): string {
@@ -24,17 +24,26 @@ export function ensureTranslator() {
 
 function writeCookie(v: string | null) {
   const host = location.hostname;
-  const doms = ["", host, "." + host.split(".").slice(-2).join(".")];
-  for (const d of doms) {
+  for (const d of ["", host, "." + host.split(".").slice(-2).join(".")]) {
     const dom = d ? `;domain=${d}` : "";
-    document.cookie = v
-      ? `googtrans=${v};path=/${dom}`
-      : `googtrans=;path=/;expires=Thu, 01 Jan 1970 00:00:00 GMT${dom}`;
+    document.cookie = v ? `googtrans=${v};path=/${dom}` : `googtrans=;path=/;expires=Thu, 01 Jan 1970 00:00:00 GMT${dom}`;
   }
+}
+
+function pick(code: string, tries = 40) {
+  const sel = document.querySelector<HTMLSelectElement>(".goog-te-combo");
+  if (!sel || (code !== "en" && ![...sel.options].some((o) => o.value === code))) {
+    if (tries > 0) setTimeout(() => pick(code, tries - 1), 150);
+    return;
+  }
+  sel.value = code;
+  sel.dispatchEvent(new Event("change"));
 }
 
 export function setLanguage(code: string) {
   if (code === currentLang()) return;
-  if (code === "en") writeCookie(null); else writeCookie(`/en/${code}`);
-  location.reload();
+  writeCookie(code === "en" ? null : `/en/${code}`);
+  ensureTranslator();
+  pick(code);
+  window.dispatchEvent(new CustomEvent("ci:lang", { detail: code }));
 }

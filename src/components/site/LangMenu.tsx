@@ -14,7 +14,7 @@ export function LangMenu() {
     document.addEventListener("click", close);
     return () => document.removeEventListener("click", close);
   }, []);
-  const apply = (c: string) => { setOpen(false); setLanguage(c); };
+  const apply = (c: string) => { setOpen(false); setLanguage(c); setActive(c); };
   return (
     <div className="site-lang notranslate" translate="no" ref={ref}>
       <button type="button" className="site-globe" aria-label="Change language" aria-expanded={open} onClick={() => setOpen((o) => !o)}>

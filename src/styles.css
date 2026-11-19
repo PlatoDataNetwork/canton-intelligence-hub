@@ -478,3 +478,8 @@ html[data-theme=light] .site-hero::after { background: radial-gradient(ellipse a
 @keyframes top-progress-run { 0% { transform: translateX(-100%); } 100% { transform: translateX(260%); } }
 .loading-slot { min-height: 1.5em; }
 @media (prefers-reduced-motion: reduce) { .top-progress i { animation: none; width: 100%; opacity: .7; } }
+
+/* Hide every piece of Google's translator chrome (banner, floating icon, hover tooltips). */
+.goog-te-banner-frame, .goog-te-balloon-frame, .goog-te-gadget, .goog-te-gadget-icon, .goog-te-menu-frame, #goog-gt-tt, .goog-tooltip, .goog-tooltip:hover, body > .skiptranslate, iframe.skiptranslate, [class^="VIpgJd-"], [class*=" VIpgJd-ZVi9od"], [id^="goog-gt-"] { display: none !important; visibility: hidden !important; }
+.goog-text-highlight { background: none !important; box-shadow: none !important; }
+html.translated-ltr body, html.translated-rtl body { top: 0 !important; position: static !important; }

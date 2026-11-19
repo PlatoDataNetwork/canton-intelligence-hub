@@ -234,7 +234,7 @@ export function PartnerBar() {
 
   const pickLanguage = (code: string) => {
     setLangOpen(false);
-    setLanguage(code);
+    setLanguage(code); setLang(code);
   };
 
   return (
