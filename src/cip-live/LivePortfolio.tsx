@@ -7,7 +7,7 @@ import { Badge } from "@/sip/components/ui/badge";
 const f = (n, d = 2) => n.toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
 const p = (n) => `$${f(n, n < 1 ? 4 : 2)}`;
 
-export default function LivePortfolio({ data: given, updated: givenAt }) {
+export default function LivePortfolio({ data: given, updated: givenAt }: { data?: any; updated?: any } = {}) {
   const [own, setOwn] = useState(null); const [ownAt, setOwnAt] = useState(null);
   useEffect(() => {
     if (given !== undefined) return;
