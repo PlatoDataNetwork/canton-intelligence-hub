@@ -3,7 +3,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { TAChart, type Tick } from "@/cip-compare/TAChart";
 
 const T = "Canton Pure Play vs Extended Play Index — CantonSignals";
-const D = "Compare the Canton Pure Play index (Canton-built tokens only) with the Canton Extended Play index (every identified CIP token): levels, weights, concentration and liquidity.";
+const D = "Compare the Canton Pure Play index (the original core Canton basket) with the Canton Extended Play index (every identified CIP token): levels, weights, concentration and liquidity.";
 export const Route = createFileRoute("/app/index-compare")({
   head: () => ({ meta: [{ title: T }, { name: "description", content: D }, { property: "og:title", content: T }, { property: "og:description", content: D }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }] }),
   component: ComparePage,
@@ -39,7 +39,7 @@ function ComparePage() {
       {!data && !err && <div className="h-64 animate-pulse rounded-xl bg-[var(--panel2)]" />}
       {data && <>
         <div className="grid gap-4 md:grid-cols-2">
-          <IndexCard title="Canton Pure Play" sub="Only Canton-built tokens" v={data.pure} />
+          <IndexCard title="Canton Pure Play" sub="Original core Canton basket" v={data.pure} />
           <IndexCard title="Canton Extended Play" sub="All identified tokens in the Canton Index" v={data.extended} />
         </div>
         <Analytics a={data.pure} b={data.extended} />

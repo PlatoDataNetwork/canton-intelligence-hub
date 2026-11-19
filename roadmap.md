@@ -21,4 +21,4 @@
 - [x] Speed up project pages + live price service
 - [x] Technical chart: 3 indicators, constituent dropdown, zoom
 - [x] Menu: CIPX Index
-- [ ] Pure Play constituents (waiting on user's definition)
+- [x] Pure Play = original core basket

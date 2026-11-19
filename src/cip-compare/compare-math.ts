@@ -1,7 +1,10 @@
 import { buildProtocol, eligibility, type Candidate, type Market, type Snapshot } from "@/research/cip-math";
 
-/** Pure Play = Canton-built tokens only; Extended Play = every identified token in the CIP basket. */
-export const pureCandidates = (all: Candidate[]) => all.filter((c) => c.native);
+/** Pure Play = the original core CIP basket (Canton-built and Canton-anchored tokens, before the
+ * large-cap additions); Extended Play = every identified token in the CIP basket. Both still pass
+ * the same eligibility screen at each daily rebalance. */
+export const PURE_PLAY_IDS = new Set(["canton-network", "bitsafe-bridged-wrapped-bitcoin-canton", "chainlink", "layerzero", "pyth-network", "redstone-oracles", "wormhole", "solv-protocol", "frax-share", "connect-token-wct", "goat-network", "lombard-protocol", "crypto-com-chain"]);
+export const pureCandidates = (all: Candidate[]) => all.filter((c) => PURE_PLAY_IDS.has(c.id));
 export const extendedCandidates = (all: Candidate[]) => all;
 
 export type Row = { id: string; symbol: string; name: string; pid: string | null; weight: number; price: number | null; change24h: number | null; marketCap: number | null; volume: number | null };
