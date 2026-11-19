@@ -1,14 +1,14 @@
 // @ts-nocheck -- typed-array indexing in a tight canvas loop
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 
 export const Route = createFileRoute("/signal-wave")({
   head: () => ({
     meta: [
       { title: "Signal Wave — Canton Open Intelligence" },
-      { name: "description", content: "An ambient oscilloscope that turns live microphone input into a calm, flowing signal wave." },
+      { name: "description", content: "An ambient oscilloscope that draws a calm, flowing signal wave in real time." },
       { property: "og:title", content: "Signal Wave — Canton Open Intelligence" },
-      { property: "og:description", content: "Ambient sonar-style waveform driven by your microphone, with the analyst's voice in amber." },
+      { property: "og:description", content: "Ambient sonar-style waveform with the analyst's voice traced in amber." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -19,15 +19,10 @@ export const Route = createFileRoute("/signal-wave")({
 const FFT = 2048;
 const PEAK = 0.6;
 const LIFE_MS = 800;
-const LOOP_FRAMES = 360; // ~6s of captured buffers
 type P = { x: number; y: number; vx: number; vy: number; r: number; born: number; color: string };
 
 function SignalWave() {
   const ref = useRef<HTMLCanvasElement>(null);
-  const [mode, setMode] = useState<"live" | "playback">("live");
-  const [err, setErr] = useState<string | null>(null);
-  const modeRef = useRef(mode);
-  modeRef.current = mode;
   const speaking = useRef(false);
 
   // Assistant announces speech via BroadcastChannel("signal-wave") { speaking: boolean }
@@ -45,17 +40,26 @@ function SignalWave() {
     const BLUE = css.getPropertyValue("--wave-primary").trim();
     const AMBER = css.getPropertyValue("--wave-secondary").trim();
 
-    let analyser: AnalyserNode | null = null, stream: MediaStream | null = null, audio: AudioContext | null = null;
-    const data = new Float32Array(FFT);
-    const rec: Float32Array[] = [];
+    const cur = new Float32Array(FFT);
     const parts: P[] = [];
-    let raf = 0, play = 0, gainEnv = 0.2;
+    let raf = 0;
 
-    navigator.mediaDevices?.getUserMedia({ audio: true }).then((s) => {
-      stream = s; audio = new AudioContext();
-      analyser = audio.createAnalyser(); analyser.fftSize = FFT;
-      audio.createMediaStreamSource(s).connect(analyser);
-    }).catch(() => setErr(window.self !== window.top ? "Mic blocked here — open in its own tab" : "Mic blocked — allow it in the address bar"));
+    // Ambient trace: drifting harmonics with a slow swell, so peaks surface and fade on their own.
+    const paint = (now: number) => {
+      const t = now / 1000;
+      const swell = 0.45 + 0.4 * Math.sin(t / 9) + 0.12 * Math.sin(t / 3.7 + 1.2);
+      const a = Math.max(0.08, Math.min(1, swell));
+      for (let i = 0; i < FFT; i++) {
+        const x = (i / FFT) * Math.PI * 2;
+        cur[i] =
+          a * (
+            0.62 * Math.sin(x * 3 + t * 1.1) +
+            0.24 * Math.sin(x * 7 - t * 0.7) +
+            0.12 * Math.sin(x * 13 + t * 1.9) +
+            0.06 * Math.sin(x * 29 - t * 2.6)
+          );
+      }
+    };
 
     const resize = () => {
       const d = devicePixelRatio || 1;
@@ -101,28 +105,7 @@ function SignalWave() {
 
     const frame = (now: number) => {
       const W = innerWidth, H = innerHeight;
-      let cur: Float32Array;
-      if (modeRef.current === "live" && analyser) {
-        analyser.getFloatTimeDomainData(data);
-        // auto-gain so quiet rooms still reach the scope; peaks of real speech hit the 0.6 threshold
-        let pk = 0; for (let i = 0; i < FFT; i++) pk = Math.max(pk, Math.abs(data[i]));
-        gainEnv += (Math.max(pk, 0.05) - gainEnv) * 0.05;
-        cur = new Float32Array(FFT);
-        for (let i = 0; i < FFT; i++) cur[i] = Math.max(-1, Math.min(1, (data[i] / gainEnv) * 0.8 * Math.min(1, pk * 12)));
-        rec.push(cur); if (rec.length > LOOP_FRAMES) rec.shift();
-      } else if (rec.length > 1) {
-        // seamless loop: crossfade the tail back into the head
-        const L = rec.length, f = play % L, i0 = Math.floor(f), k = f - i0;
-        const a = rec[i0], b = rec[(i0 + 1) % L];
-        const fadeN = Math.min(30, L / 4), edge = L - i0 < fadeN ? (L - i0) / fadeN : 1;
-        const head = rec[Math.floor(f) % Math.max(1, Math.floor(fadeN))];
-        cur = new Float32Array(FFT);
-        for (let i = 0; i < FFT; i++) cur[i] = (a[i] * (1 - k) + b[i] * k) * edge + head[i] * (1 - edge);
-        play += 0.5;
-      } else {
-        cur = new Float32Array(FFT);
-        for (let i = 0; i < FFT; i++) cur[i] = Math.sin(i / 120 + now / 900) * 0.08;
-      }
+      paint(now);
 
       ctx.fillStyle = BG; ctx.fillRect(0, 0, W, H);
       const talking = speaking.current || (typeof speechSynthesis !== "undefined" && speechSynthesis.speaking);
@@ -141,20 +124,12 @@ function SignalWave() {
       raf = requestAnimationFrame(frame);
     };
     raf = requestAnimationFrame(frame);
-    return () => { cancelAnimationFrame(raf); removeEventListener("resize", resize); stream?.getTracks().forEach((t) => t.stop()); audio?.close(); };
+    return () => { cancelAnimationFrame(raf); removeEventListener("resize", resize); };
   }, []);
 
   return (
     <div className="fixed inset-0 overflow-hidden" style={{ background: "var(--wave-bg)" }}>
       <canvas ref={ref} className="block h-full w-full" />
-      <button
-        onClick={() => setMode((m) => (m === "live" ? "playback" : "live"))}
-        aria-label={`Switch to ${mode === "live" ? "playback" : "live mic"} mode`}
-        className="absolute right-5 top-5 font-mono uppercase tracking-[0.2em] opacity-70 hover:opacity-100"
-        style={{ color: "var(--wave-label)", fontSize: 12 }}
-      >
-        {mode === "live" ? (err ?? "Live") : "Playback"}
-      </button>
       <div className="pointer-events-none absolute bottom-5 left-5" style={{ color: "var(--wave-label)", fontSize: 12 }}>
         Signal Wave
       </div>
