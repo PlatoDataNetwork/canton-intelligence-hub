@@ -30,7 +30,7 @@ export interface UseSipStatCardsOptions {
   /** Include the BTC card alongside the active ticker. Ignored when `allTickers` is true. */
   includeBtc?: boolean;
   /**
-   * Render the full 8-card grid: CIP Index, $CIP Token, BTC, MSTR (row 1)
+   * Render the full 8-card grid: CIPX Index, $CIP Token, BTC, MSTR (row 1)
    * and STRC, STRD, STRK, STRF (row 2). Overrides `ticker` / `includeBtc`.
    */
   allTickers?: boolean;
@@ -84,7 +84,7 @@ export function useSipStatCards(opts: UseSipStatCardsOptions = {}) {
 
     const indexCard: SipStatCard = {
       id: "cip-index",
-      label: "CIP Index · Live",
+      label: "CIPX Index · Live",
       Icon: Activity,
       value: loading
         ? "—"
@@ -107,7 +107,7 @@ export function useSipStatCards(opts: UseSipStatCardsOptions = {}) {
     };
 
     if (allTickers) {
-      // Row 1: CIP Index, CIP Token, BTC, MSTR
+      // Row 1: CIPX Index, CIP Token, BTC, MSTR
       // Row 2: STRC, STRD, STRK, STRF
       return [
         indexCard,

@@ -1,7 +1,7 @@
 // @ts-nocheck — imported CIP code, kept close to the source project.
 // Per-constituent sentiment bar with a Trailing 24H / Since CIP Inception toggle.
 // Mirrors the look of SipSentimentGauge's toggle so the readout is consistent
-// across the CIP Index constituent cards and the slide-out research panel.
+// across the CIPX Index constituent cards and the slide-out research panel.
 import { useState } from "react";
 import { cn } from "@/sip/lib/utils";
 import {

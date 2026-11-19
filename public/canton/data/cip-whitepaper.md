@@ -6,9 +6,9 @@ Canton Index Protocol (CIP) is an open-source reference basket and research fram
 
 **Published** 13 November 2026. **Last updated** 19 November 2026.  Published under CC-BY-4.0. Cite as: Canton Index Protocol — https://canton.w3ai.io.
 
-## What is the CIP Index?
+## What is the CIPX Index?
 
-The CIP Index is a daily-rebalanced basket of 26 Canton Pure Play tokens — Canton Coin plus 25 screened ecosystem tokens — anchored to a base value of 1,000 on **19 November 2026 at 10:34 UTC**. Canton Coin resets to 50.0000% at every observation; each eligible ecosystem asset resets to 2.0000%. The basket is rebalanced every day at 00:00 UTC, so weights drift intraday and are restored at the next reset. The modelled CIP token NAV in USD equals the index value divided by 100,000.
+The CIPX Index is a daily-rebalanced basket of 26 Canton Pure Play tokens — Canton Coin plus 25 screened ecosystem tokens — anchored to a base value of 1,000 on **19 November 2026 at 10:34 UTC**. Canton Coin resets to 50.0000% at every observation; each eligible ecosystem asset resets to 2.0000%. The basket is rebalanced every day at 00:00 UTC, so weights drift intraday and are restored at the next reset. The modelled CIP token NAV in USD equals the index value divided by 100,000.
 
 *The Canton Index Protocol treats Canton Coin and the tokens of Canton-connected projects as a single ecosystem basket — one benchmark in which the native asset carries half the net asset value and the connected economy carries the other half. — CIP Whitepaper, Section 2.1*
 
@@ -30,7 +30,7 @@ The index consists of Canton Pure Play tokens only: publicly quoted tokens of pr
 ## Public sections
 
 - **CIP Whitepaper** protocol design, mathematics, economics
-- **CIP Index** live level and constituents
+- **CIPX Index** live level and constituents
 - **Registry** Canton project records
 - **Explorer** on-ledger activity
 - **Research library** long-form ecosystem reports
@@ -498,7 +498,7 @@ The protocol's primary distribution channel is a public MCP server. Index state 
 ## Public research sections
 
 - **CIP Whitepaper** protocol design, mathematics, economics
-- **CIP Index** live level and constituent composition
+- **CIPX Index** live level and constituent composition
 - **Registry** Canton project records
 - **Explorer** on-ledger activity
 - **Research library** long-form ecosystem reports

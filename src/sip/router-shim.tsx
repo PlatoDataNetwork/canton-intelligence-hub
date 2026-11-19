@@ -11,7 +11,7 @@ const MAP: Array<[string, string]> = [
   ["/oracle", "/app/cip-oracle"],
 ];
 
-/** Old CIP path -> path inside this app. Unknown CIP paths fall back to CIP Index. */
+/** Old CIP path -> path inside this app. Unknown CIP paths fall back to CIPX Index. */
 export function mapPath(to: string): string {
   if (/^https?:/.test(to) || to.startsWith("/app/")) return to;
   const [path, rest = ""] = to.split(/(?=[?#])/);

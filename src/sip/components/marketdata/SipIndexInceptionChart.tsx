@@ -1,5 +1,5 @@
 // @ts-nocheck — imported CIP code, kept close to the source project.
-// Modern dynamic chart of the CIP Index level since CIP Inception (May 1, 2026).
+// Modern dynamic chart of the CIPX Index level since CIP Inception (May 1, 2026).
 // Visual style matches the Dashboard portfolio chart (gradient AreaChart,
 // primary stroke, soft rounded card surface).
 import { useEffect, useMemo, useState } from "react";
@@ -35,9 +35,9 @@ import { fetchChart, fetchQuotes, type YahooQuote } from "@/sip/lib/yahoo";
 interface IndexPoint {
   t: number;
   date: string;
-  value: number;          // true daily-rebalanced CIP Index value
+  value: number;          // true daily-rebalanced CIPX Index value
   modeled?: number;       // optional overlay: same series + asymmetric alpha boost
-  indexed: number;        // CIP indexed to 100 at inception
+  indexed: number;        // CIPX indexed to 100 at inception
   [ticker: string]: number | string | undefined;
 }
 const fmtUSD = (n: number) =>
@@ -49,7 +49,7 @@ const RANGES: { label: string; days: number | null }[] = [
   { label: "All", days: null },
 ];
 // High-contrast palette so component overlays stand out clearly against the
-// primary CIP Index area fill.
+// primary CIPX Index area fill.
 const COMPONENT_COLORS: Record<string, string> = {
   MSTR: "#39ff14", // neon green
   STRC: "#1e90ff", // blue
@@ -259,7 +259,7 @@ const SipIndexInceptionChart = () => {
         <div>
           <div className="flex items-center gap-2 text-xs uppercase tracking-wider text-muted-foreground">
             <Activity className="h-3.5 w-3.5" />
-            CIP Index · since CIP Inception ({SIP_INDEX_INCEPTION_LABEL})
+            CIPX Index · since CIP Inception ({SIP_INDEX_INCEPTION_LABEL})
           </div>
           <div className="mt-1.5 flex flex-wrap items-baseline gap-3">
             <div className="text-3xl sm:text-4xl font-bold text-foreground tabular-nums">
@@ -572,7 +572,7 @@ const SipIndexInceptionChart = () => {
                   yAxisId="sip"
                   type="monotone"
                   dataKey="value"
-                  name="CIP Index"
+                  name="CIPX Index"
                   stroke="#f97316"
                   strokeWidth={2}
                   fill="url(#sipIndexGrad)"

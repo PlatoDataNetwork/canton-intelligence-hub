@@ -86,7 +86,7 @@ export function AgentChat({ compact = false, focus = null, onClearFocus }: { com
           <div className="owa-intro">
             <p>
               Ask about the Canton Network: companies, validators, apps, GitHub activity,
-              white papers, news and the CIP index.
+              white papers, news and the CIPX index.
             </p>
             <div className="owa-starters">
               {STARTERS.map((s) => (

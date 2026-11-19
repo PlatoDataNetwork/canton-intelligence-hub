@@ -2,7 +2,7 @@
 /**
  * Published effective annualized dividend yields for the CIP preferreds.
  * Display-only metadata (yield badges, security analytics tooltips). NOT
- * layered into the canonical CIP Index value — the index is purely price-
+ * layered into the canonical CIPX Index value — the index is purely price-
  * based. Kept out of `sipIndex.ts` so the live pricing engine has no
  * accidental coupling to coupon data.
  */

@@ -1,13 +1,13 @@
 // @ts-nocheck — imported CIP code, kept close to the source project.
-// Interactive sensitivity & scenario-heatmap explorer for the CIP Index.
+// Interactive sensitivity & scenario-heatmap explorer for the CIPX Index.
 // Drives two views from the workbook data already loaded in
 // `src/lib/sipRegression.ts`:
 //
-//   1. Curves  — BTC slider + per-leg modeled prices + CIP Index across the
+//   1. Curves  — BTC slider + per-leg modeled prices + CIPX Index across the
 //                full BTC_Scenarios grid (linearly interpolated between the
 //                14 published rows).
 //   2. Heatmap — uses the complete-factor regression coefficients to project
-//                a single-day CIP Index % return for a grid of BTC shocks
+//                a single-day CIPX Index % return for a grid of BTC shocks
 //                crossed with any secondary factor (ΔmNAV, Δ10Y, ΔHY OAS,
 //                ΔFed Funds, ΔVIX, QQQ return). Each cell aggregates the
 //                six legs (BTC plus the five equity legs) into a
@@ -76,7 +76,7 @@ interface ShockVector {
 }
 
 /** Project a single-day return for each leg from the complete-factor
- *  regression, then aggregate into a CIP Index % return.
+ *  regression, then aggregate into a CIPX Index % return.
  *  Equal-dollar weights at May 1, 2026 inception → index return at t=0
  *  is the simple average of the 6 leg returns. */
 function projectShock(shock: ShockVector) {
@@ -228,10 +228,10 @@ export default function SipSensitivityLab() {
             Sensitivity Lab
           </div>
           <h2 className="mt-1 text-2xl font-bold sm:text-3xl">
-            CIP Index — interactive sensitivity &amp; scenario heatmaps
+            CIPX Index — interactive sensitivity &amp; scenario heatmaps
           </h2>
           <p className="mt-2 max-w-3xl text-sm text-muted-foreground">
-            Explore the CIP Index against any BTC level on the published
+            Explore the CIPX Index against any BTC level on the published
             scenario grid, and stress-test single-day index returns under joint
             BTC × factor shocks using the complete-factor regression
             coefficients (β_BTC, β_QQQ, β_mNAV, β_10Y, β_HY OAS, β_Fed Funds,
@@ -258,7 +258,7 @@ export default function SipSensitivityLab() {
               </CardTitle>
               <p className="text-xs text-muted-foreground">
                 Drag to set BTC vs the May 1, 2026 baseline. Per-leg prices,
-                CIP Index, and $CIP token are interpolated across the
+                CIPX Index, and $CIP token are interpolated across the
                 published <span className="font-mono">BTC_Scenarios</span> grid.
               </p>
             </CardHeader>
@@ -287,7 +287,7 @@ export default function SipSensitivityLab() {
               </div>
 
               <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
-                <Stat label="CIP Index" value={interpolated.sipIndex.toFixed(2)} accent />
+                <Stat label="CIPX Index" value={interpolated.sipIndex.toFixed(2)} accent />
                 <Stat label="$CIP" value={`$${interpolated.sipToken.toFixed(4)}`} accent />
                 <Stat label="MSTR" value={fmtUsd2(interpolated.mstr)} />
                 <Stat label="STRK" value={fmtUsd2(interpolated.strk)} />
@@ -303,7 +303,7 @@ export default function SipSensitivityLab() {
               <CardTitle className="text-base">Per-leg sensitivity curves</CardTitle>
               <p className="text-xs text-muted-foreground">
                 Modeled price for each leg across the BTC scenario range, with
-                the CIP Index print on the right axis.
+                the CIPX Index print on the right axis.
               </p>
             </CardHeader>
             <CardContent className="h-[380px] pt-0">
@@ -337,7 +337,7 @@ export default function SipSensitivityLab() {
                     }}
                     labelFormatter={(v) => `BTC ${fmtUsd0(Number(v))}`}
                     formatter={(v: number, name) =>
-                      name === "CIP Index" ? [v.toFixed(2), name] : [fmtUsd2(v), name]
+                      name === "CIPX Index" ? [v.toFixed(2), name] : [fmtUsd2(v), name]
                     }
                   />
                   <ReferenceLine
@@ -357,7 +357,7 @@ export default function SipSensitivityLab() {
                     yAxisId="idx"
                     type="monotone"
                     dataKey="sipIndex"
-                    name="CIP Index"
+                    name="CIPX Index"
                     stroke="var(--primary)"
                     fill="color-mix(in srgb, var(--primary) 15%, transparent)"
                     strokeWidth={2}
@@ -381,7 +381,7 @@ export default function SipSensitivityLab() {
               <div className="flex flex-wrap items-end justify-between gap-3">
                 <div>
                   <CardTitle className="text-base">
-                    Joint BTC × factor shock — CIP Index 1-day return
+                    Joint BTC × factor shock — CIPX Index 1-day return
                   </CardTitle>
                   <p className="text-xs text-muted-foreground">
                     Single-day projection: each leg&apos;s return is built from

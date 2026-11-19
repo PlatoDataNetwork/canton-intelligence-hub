@@ -1,8 +1,8 @@
 // @ts-nocheck — imported CIP code, kept close to the source project.
-// Weighted-contribution view of the CIP Index.
+// Weighted-contribution view of the CIPX Index.
 // For every trading day since CIP Inception, each constituent contributes
 //   contribᵢ(t) = (1/6) · (priceᵢ,t / priceᵢ,inception − 1) · SIP_INDEX_BASE
-// and Σ contribᵢ(t) = CIP Index value(t) − SIP_INDEX_BASE.
+// and Σ contribᵢ(t) = CIPX Index value(t) − SIP_INDEX_BASE.
 // This chart stacks the per-leg contributions so the band sums to the
 // cumulative index gain/loss in basis-point-equivalent dollars.
 import { useEffect, useMemo, useState } from "react";
@@ -37,7 +37,7 @@ import { fetchChart, fetchQuotes, type YahooQuote } from "@/sip/lib/yahoo";
 interface ContribPoint {
   t: number;
   date: string;
-  total: number; // CIP index value − base (net cumulative $ contribution)
+  total: number; // CIPX index value − base (net cumulative $ contribution)
   [ticker: string]: number | string;
 }
 
@@ -225,7 +225,7 @@ const SipIndexWeightedContributionChart = () => {
         <div>
           <div className="flex items-center gap-2 text-xs uppercase tracking-wider text-muted-foreground">
             <Scale className="h-3.5 w-3.5" />
-            CIP Index · weighted contribution since CIP Inception (
+            CIPX Index · weighted contribution since CIP Inception (
             {SIP_INDEX_INCEPTION_LABEL})
           </div>
           <div className="mt-1.5 flex flex-wrap items-baseline gap-3">
@@ -246,7 +246,7 @@ const SipIndexWeightedContributionChart = () => {
           </div>
           <div className="mt-1 text-xs text-muted-foreground">
             Per-leg contribution = 1,000 × (1/6) × (priceᵢ,t / priceᵢ,
-            {SIP_INDEX_INCEPTION_LABEL} − 1). Σ legs = CIP Index − 1,000.
+            {SIP_INDEX_INCEPTION_LABEL} − 1). Σ legs = CIPX Index − 1,000.
             {updatedAt && (
               <span className="ml-2 opacity-70">
                 · updated {updatedAt.toLocaleTimeString()}

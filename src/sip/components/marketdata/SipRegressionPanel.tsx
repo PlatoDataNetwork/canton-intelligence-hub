@@ -176,7 +176,7 @@ export default function SipRegressionPanel() {
             Imported verbatim from the CIP regression workbook. The long
             sample (n≈177, Sep 2025 → May 2026) and complete-factor sample
             (n=37, adds Fed Funds + VIX) explain each leg&apos;s daily return.
-            BTC sensitivity rows model CIP Index prints across BTC scenarios.
+            BTC sensitivity rows model CIPX Index prints across BTC scenarios.
           </p>
         </div>
         <Badge variant="outline" className="font-mono text-[10px]">
@@ -197,7 +197,7 @@ export default function SipRegressionPanel() {
           <Card className="border-border/60 bg-background/60">
             <CardHeader className="pb-2">
               <CardTitle className="text-base">
-                CIP Index — daily backtest ({dailyHistory.length} sessions)
+                CIPX Index — daily backtest ({dailyHistory.length} sessions)
               </CardTitle>
               <p className="text-xs text-muted-foreground">
                 Dollar-weighted index applied to historical closes from{" "}
@@ -242,7 +242,7 @@ export default function SipRegressionPanel() {
                     }}
                     labelFormatter={(v) => new Date(Number(v)).toLocaleDateString()}
                     formatter={(v: number, name) =>
-                      name === "CIP Index" ? [fmtNum(v, 2), name] : [fmtUsd(v), name]
+                      name === "CIPX Index" ? [fmtNum(v, 2), name] : [fmtUsd(v), name]
                     }
                   />
                   <ReferenceLine
@@ -263,7 +263,7 @@ export default function SipRegressionPanel() {
                     yAxisId="idx"
                     type="monotone"
                     dataKey="sipIndex"
-                    name="CIP Index"
+                    name="CIPX Index"
                     stroke="var(--primary)"
                     fill="color-mix(in srgb, var(--primary) 18%, transparent)"
                     strokeWidth={2}
@@ -303,7 +303,7 @@ export default function SipRegressionPanel() {
                       <th className="py-2 pr-3 text-right">STRF</th>
                       <th className="py-2 pr-3 text-right">STRC</th>
                       <th className="py-2 pr-3 text-right">STRD</th>
-                      <th className="py-2 pr-3 text-right">CIP Index</th>
+                      <th className="py-2 pr-3 text-right">CIPX Index</th>
                       <th className="py-2 pr-3 text-right">$CIP</th>
                     </tr>
                   </thead>
@@ -347,9 +347,9 @@ export default function SipRegressionPanel() {
         <TabsContent value="scenarios" className="mt-6 space-y-6">
           <Card className="border-border/60 bg-background/60">
             <CardHeader className="pb-2">
-              <CardTitle className="text-base">CIP Index vs BTC scenario curve</CardTitle>
+              <CardTitle className="text-base">CIPX Index vs BTC scenario curve</CardTitle>
               <p className="text-xs text-muted-foreground">
-                Modeled CIP Index print (base = 1,000 on May 1, 2026) across
+                Modeled CIPX Index print (base = 1,000 on May 1, 2026) across
                 hypothetical BTC prints. Source: <span className="font-mono">BTC_Scenarios</span> tab.
               </p>
             </CardHeader>
@@ -378,7 +378,7 @@ export default function SipRegressionPanel() {
                     }}
                     labelFormatter={(v) => `BTC ${fmtUsd(Number(v))}`}
                     formatter={(v: number, name) =>
-                      name === "CIP Index" ? [fmtNum(v, 2), name] : [fmtUsd(v), name]
+                      name === "CIPX Index" ? [fmtNum(v, 2), name] : [fmtUsd(v), name]
                     }
                   />
                   <ReferenceLine
@@ -392,7 +392,7 @@ export default function SipRegressionPanel() {
                     yAxisId="idx"
                     type="monotone"
                     dataKey="sipIndex"
-                    name="CIP Index"
+                    name="CIPX Index"
                     stroke="var(--primary)"
                     fill="color-mix(in srgb, var(--primary) 18%, transparent)"
                     strokeWidth={2}
@@ -426,7 +426,7 @@ export default function SipRegressionPanel() {
                       <th className="py-2 pr-3 text-right">STRF</th>
                       <th className="py-2 pr-3 text-right">STRC</th>
                       <th className="py-2 pr-3 text-right">STRD</th>
-                      <th className="py-2 pr-3 text-right">CIP Index</th>
+                      <th className="py-2 pr-3 text-right">CIPX Index</th>
                       <th className="py-2 pr-3 text-right">CIP Δ</th>
                       <th className="py-2 text-right">$CIP Token</th>
                     </tr>

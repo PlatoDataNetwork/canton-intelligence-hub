@@ -329,7 +329,7 @@ const APP_LINKS: { path: string; label: string; icon: typeof FlaskConical; tone:
     desc: () => "Saved research, references and write-ups." },
   { path: "/research", label: "CIP Research", icon: FlaskConical, tone: "from-violet-500/30 to-fuchsia-500/10",
     desc: (t) => `Spin up a deep-research workflow scoped to ${t}.` },
-  { path: "/cip-index", label: "CIP Index", icon: LineChart, tone: "from-blue-500/30 to-sky-500/10",
+  { path: "/cip-index", label: "CIPX Index", icon: LineChart, tone: "from-blue-500/30 to-sky-500/10",
     desc: () => "Back to the composite index — methodology + live print." },
 ];
 
@@ -476,7 +476,7 @@ const SipEquity = ({ tickerOverride, embedded = false, headerExtra, tabsBarExtra
                 </p>
                 <div className="mt-6 flex flex-wrap gap-3">
                   <Button asChild size="lg" className="gap-2">
-                    <Link to="/cip-index"><BarChart3 className="h-4 w-4" /> CIP Index</Link>
+                    <Link to="/cip-index"><BarChart3 className="h-4 w-4" /> CIPX Index</Link>
                   </Button>
                   <Button asChild size="lg" variant="outline" className="gap-2">
                     <Link to={`/analyst/new?symbol=${ticker}`}>

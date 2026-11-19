@@ -8,11 +8,11 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 export function CipSummaryCard() {
   return <div className="h-full rounded-2xl border border-border bg-card p-6 pt-14 flex flex-col gap-4">
-    <div className="flex flex-wrap items-center gap-2 text-sm font-semibold"><LineChart className="w-4 h-4 text-primary" /> CIP Index <span className="ml-auto text-xs text-muted-foreground">Inception observation</span></div>
+    <div className="flex flex-wrap items-center gap-2 text-sm font-semibold"><LineChart className="w-4 h-4 text-primary" /> CIPX Index <span className="ml-auto text-xs text-muted-foreground">Inception observation</span></div>
     <div className="text-4xl font-bold tabular-nums">1,000.00</div>
     <p className="text-sm text-muted-foreground">50% Canton Coin · 12 ecosystem assets · Daily reset at 00:00 UTC</p>
     <p className="text-xs text-muted-foreground">Inception 19 November 2026, 10:34 UTC · base 1,000 · No simulated performance history</p>
-    <Button asChild variant="outline" size="sm" className="mt-auto self-start"><Link to="/app/index">View CIP Index <ArrowUpRight className="w-4 h-4 ml-2" /></Link></Button>
+    <Button asChild variant="outline" size="sm" className="mt-auto self-start"><Link to="/app/index">View CIPX Index <ArrowUpRight className="w-4 h-4 ml-2" /></Link></Button>
   </div>;
 }
 

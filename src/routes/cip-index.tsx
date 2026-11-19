@@ -3,7 +3,7 @@ import { SiteLayout, meta } from "@/components/site/SiteLayout";
 import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/cip-index")({
-  head: () => meta("Canton Index Protocol — CIP Index", "Explore CIP: a daily-rebalanced Canton ecosystem reference basket with 50% Canton Coin, constituent prices, transparent methodology and modeled token NAV."),
+  head: () => meta("Canton Index Protocol — CIPX Index", "Explore CIP: a daily-rebalanced Canton ecosystem reference basket with 50% Canton Coin, constituent prices, transparent methodology and modeled token NAV."),
   component: CipIndex,
 });
 
@@ -20,11 +20,11 @@ function CipIndex() {
   return (
     <SiteLayout>
       <section className="site-page-head">
-        <div className="site-eyebrow">CIP Index</div>
+        <div className="site-eyebrow">CIPX Index</div>
         <h1 className="site-h2">Canton Index Protocol</h1>
         <p className="site-p">50% Canton Coin. 50% Canton-connected projects. A transparent basket, balanced daily.</p>
         <div className="site-ctas">
-          <a href="/app/index" className="site-btn primary">Open CIP Index →</a>
+          <a href="/app/index" className="site-btn primary">Open CIPX Index →</a>
         </div>
       </section>
       <section className="site-sec">

@@ -4,7 +4,7 @@ export const STARTERS = [
   "Which Canton validators have the most GitHub activity?",
   "What is the Canton Network and who builds on it?",
   "Summarize the latest Canton ecosystem news.",
-  "How does the CIP index rebalance?",
+  "How does the CIPX index rebalance?",
 ];
 
 export const DISCLAIMER =

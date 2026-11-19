@@ -1,5 +1,5 @@
 // @ts-nocheck — imported CIP code, kept close to the source project.
-// Shared CIP Index pricing & sentiment model.
+// Shared CIPX Index pricing & sentiment model.
 // Used by /cip-index (explanation + price) and /oracle Oracle (dashboard).
 // Single source of truth so both surfaces always show identical values.
 import { ANALYST_SYMBOLS } from "@/sip/lib/analystSymbols";
@@ -42,7 +42,7 @@ export const SIP_INDEX_INCEPTION_BASELINE: Record<string, number> = {
 };
 
 /**
- * $CIP Token Price (USD) = CIP Index Value / SIP_PEG_RATIO.
+ * $CIP Token Price (USD) = CIPX Index Value / SIP_PEG_RATIO.
  * Single source of truth — import this everywhere instead of redeclaring.
  */
 export const SIP_PEG_RATIO = 10_000;
@@ -133,7 +133,7 @@ export const SIP_REBALANCE_ALPHA = 9;
 
 /**
  * Canonical dollar-weighted index value from per-leg returns vs the May 1,
- * 2026 baseline. Returns the CIP index value in points (base = 1000).
+ * 2026 baseline. Returns the CIPX index value in points (base = 1000).
  *
  *   value = 1000 · (1/6) · Σ (1 + return_i)
  *         = 1000 · (1 + (1/6) · Σ return_i)
@@ -306,7 +306,7 @@ export function sipConstituentSentimentScore(
 }
 
 /**
- * Composite sentiment for the CIP Index as a whole.
+ * Composite sentiment for the CIPX Index as a whole.
  * Blends the since-inception return (60%) with the trailing 24H move (40%)
  * — same weighting used per-constituent — so the main gauge stays in sync
  * with the "since May 1, 2026" label displayed alongside it. Without this

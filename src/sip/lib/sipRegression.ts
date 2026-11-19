@@ -6,7 +6,7 @@
 // BTC_Scenarios, Sources).
 //
 // These are the canonical statistical inputs behind the dollar-weighted
-// CIP Index — every number here is sourced from the published V1 model
+// CIPX Index — every number here is sourced from the published V1 model
 // and is exposed in the UI on /cip-index.
 
 import DAILY_HISTORY from "@/sip/data/sipDailyHistory.json";
@@ -36,12 +36,12 @@ export const SIP_LONG_REGRESSION: RegressionModel[] = [
   {"dependent":"STRF","n":176,"r2":0.3315,"adjR2":0.3119,"start":"2025-09-03","end":"2026-05-14","coefficients":[{"variable":"Intercept","coef":-0.00014,"se":0.000944,"t":-0.1487},{"variable":"BTC_Return","coef":0.075217,"se":0.102566,"t":0.7334},{"variable":"MSTR_Return","coef":0.153642,"se":0.085062,"t":1.8062},{"variable":"Delta_10Y","coef":-0.011832,"se":0.023847,"t":-0.4962},{"variable":"Delta_HY OAS","coef":-0.013669,"se":0.017954,"t":-0.7613},{"variable":"Delta_Diluted mNAV","coef":-0.044472,"se":0.075105,"t":-0.5921}]},
   {"dependent":"STRC","n":176,"r2":0.3953,"adjR2":0.3776,"start":"2025-09-03","end":"2026-05-14","coefficients":[{"variable":"Intercept","coef":0.00016,"se":0.000465,"t":0.3454},{"variable":"BTC_Return","coef":-0.107358,"se":0.050455,"t":-2.1278},{"variable":"MSTR_Return","coef":0.217325,"se":0.041844,"t":5.1937},{"variable":"Delta_10Y","coef":0.013538,"se":0.011731,"t":1.1541},{"variable":"Delta_HY OAS","coef":0.001545,"se":0.008832,"t":0.175},{"variable":"Delta_Diluted mNAV","coef":-0.134935,"se":0.036946,"t":-3.6522}]},
   {"dependent":"STRD","n":176,"r2":0.307,"adjR2":0.2866,"start":"2025-09-03","end":"2026-05-14","coefficients":[{"variable":"Intercept","coef":0.000288,"se":0.001083,"t":0.2663},{"variable":"BTC_Return","coef":0.055467,"se":0.117606,"t":0.4716},{"variable":"MSTR_Return","coef":0.172275,"se":0.097535,"t":1.7663},{"variable":"Delta_10Y","coef":-0.016225,"se":0.027344,"t":-0.5934},{"variable":"Delta_HY OAS","coef":-0.032241,"se":0.020587,"t":-1.5661},{"variable":"Delta_Diluted mNAV","coef":-0.055094,"se":0.086118,"t":-0.6398}]},
-  // BTC and CIP Index added — OLS computed from the Daily_Data tab
+  // BTC and CIPX Index added — OLS computed from the Daily_Data tab
   // (Sep 4, 2025 → May 15, 2026, n=176 daily returns). BTC is regressed on
-  // the five equity legs; CIP Index is regressed on all six constituents
+  // the five equity legs; CIPX Index is regressed on all six constituents
   // (R² ≈ 1 by construction since the index is a dollar-weighted basket).
   {"dependent":"BTC","n":176,"r2":0.7384,"adjR2":0.7307,"start":"2025-09-04","end":"2026-05-15","coefficients":[{"variable":"Intercept","coef":-0.000346,"se":0.001093,"t":-0.3169},{"variable":"MSTR_Return","coef":0.448734,"se":0.033962,"t":13.2128},{"variable":"STRK_Return","coef":0.084065,"se":0.090176,"t":0.9322},{"variable":"STRF_Return","coef":0.087945,"se":0.125369,"t":0.7015},{"variable":"STRC_Return","coef":-0.074261,"se":0.210976,"t":-0.352},{"variable":"STRD_Return","coef":0.079724,"se":0.098291,"t":0.8111}]},
-  {"dependent":"CIP Index","n":176,"r2":0.9939,"adjR2":0.9936,"start":"2025-09-04","end":"2026-05-15","coefficients":[{"variable":"Intercept","coef":-0.000223,"se":0.000102,"t":-2.1957},{"variable":"BTC_Return","coef":0.148309,"se":0.007121,"t":20.8276},{"variable":"MSTR_Return","coef":0.100329,"se":0.004489,"t":22.3492},{"variable":"STRK_Return","coef":0.182443,"se":0.008394,"t":21.736},{"variable":"STRF_Return","coef":0.179251,"se":0.011657,"t":15.3777},{"variable":"STRC_Return","coef":0.169713,"se":0.019595,"t":8.6611},{"variable":"STRD_Return","coef":0.189218,"se":0.009143,"t":20.6947}]},
+  {"dependent":"CIPX Index","n":176,"r2":0.9939,"adjR2":0.9936,"start":"2025-09-04","end":"2026-05-15","coefficients":[{"variable":"Intercept","coef":-0.000223,"se":0.000102,"t":-2.1957},{"variable":"BTC_Return","coef":0.148309,"se":0.007121,"t":20.8276},{"variable":"MSTR_Return","coef":0.100329,"se":0.004489,"t":22.3492},{"variable":"STRK_Return","coef":0.182443,"se":0.008394,"t":21.736},{"variable":"STRF_Return","coef":0.179251,"se":0.011657,"t":15.3777},{"variable":"STRC_Return","coef":0.169713,"se":0.019595,"t":8.6611},{"variable":"STRD_Return","coef":0.189218,"se":0.009143,"t":20.6947}]},
 ];
 
 /** Complete-factor regression (Jan 26 → May 14, 2026, n=77).
@@ -52,10 +52,10 @@ export const SIP_FULL_REGRESSION: RegressionModel[] = [
   {"dependent":"STRF","n":77,"r2":0.4549,"adjR2":0.3996,"start":"2026-01-26","end":"2026-05-14","coefficients":[{"variable":"Intercept","coef":-0.000655,"se":0.001194,"t":-0.5485},{"variable":"BTC_Return","coef":-0.102156,"se":0.128873,"t":-0.7927},{"variable":"MSTR_Return","coef":0.226258,"se":0.10025,"t":2.2569},{"variable":"Delta_10Y","coef":-0.001759,"se":0.028956,"t":-0.0607},{"variable":"Delta_HY OAS","coef":-0.046407,"se":0.023904,"t":-1.9414},{"variable":"Delta_Diluted mNAV","coef":-0.108744,"se":0.10286,"t":-1.0572},{"variable":"Delta_Implied Fed Funds","coef":0.162337,"se":0.4288,"t":0.3786},{"variable":"Delta_VIX","coef":0.000724,"se":0.001292,"t":0.5604}]},
   {"dependent":"STRC","n":77,"r2":0.5698,"adjR2":0.5261,"start":"2026-01-26","end":"2026-05-14","coefficients":[{"variable":"Intercept","coef":-0.000746,"se":0.000679,"t":-1.0986},{"variable":"BTC_Return","coef":-0.228619,"se":0.073304,"t":-3.1188},{"variable":"MSTR_Return","coef":0.312804,"se":0.057023,"t":5.4856},{"variable":"Delta_10Y","coef":0.029637,"se":0.01647,"t":1.7994},{"variable":"Delta_HY OAS","coef":-0.001387,"se":0.013597,"t":-0.102},{"variable":"Delta_Diluted mNAV","coef":-0.236886,"se":0.058508,"t":-4.0488},{"variable":"Delta_Implied Fed Funds","coef":0.117655,"se":0.243905,"t":0.4824},{"variable":"Delta_VIX","coef":-0.000117,"se":0.000735,"t":-0.159}]},
   {"dependent":"STRD","n":77,"r2":0.387,"adjR2":0.3248,"start":"2026-01-26","end":"2026-05-14","coefficients":[{"variable":"Intercept","coef":-0.000585,"se":0.001516,"t":-0.3858},{"variable":"BTC_Return","coef":-0.085019,"se":0.163609,"t":-0.5196},{"variable":"MSTR_Return","coef":0.273075,"se":0.127271,"t":2.1456},{"variable":"Delta_10Y","coef":-0.008171,"se":0.03676,"t":-0.2223},{"variable":"Delta_HY OAS","coef":-0.026788,"se":0.030347,"t":-0.8827},{"variable":"Delta_Diluted mNAV","coef":-0.163556,"se":0.130584,"t":-1.2525},{"variable":"Delta_Implied Fed Funds","coef":0.270948,"se":0.544375,"t":0.4977},{"variable":"Delta_VIX","coef":0.001166,"se":0.00164,"t":0.7111}]},
-  // BTC and CIP Index added — OLS computed from the Daily_Data tab over the
+  // BTC and CIPX Index added — OLS computed from the Daily_Data tab over the
   // complete-factor window (Jan 26 → May 14, 2026, n=77 daily returns).
   {"dependent":"BTC","n":77,"r2":0.8016,"adjR2":0.7876,"start":"2026-01-26","end":"2026-05-14","coefficients":[{"variable":"Intercept","coef":-0.001945,"se":0.00167,"t":-1.1648},{"variable":"MSTR_Return","coef":0.44477,"se":0.047018,"t":9.4595},{"variable":"STRK_Return","coef":0.208973,"se":0.149116,"t":1.4014},{"variable":"STRF_Return","coef":-0.049485,"se":0.208053,"t":-0.2378},{"variable":"STRC_Return","coef":-0.100679,"se":0.291741,"t":-0.3451},{"variable":"STRD_Return","coef":0.040566,"se":0.154697,"t":0.2622}]},
-  {"dependent":"CIP Index","n":77,"r2":0.9989,"adjR2":0.9988,"start":"2026-01-26","end":"2026-05-14","coefficients":[{"variable":"Intercept","coef":-0.000141,"se":0.0000707,"t":-1.9967},{"variable":"BTC_Return","coef":0.135803,"se":0.00498,"t":27.2719},{"variable":"MSTR_Return","coef":0.089513,"se":0.002966,"t":30.1797},{"variable":"STRK_Return","coef":0.16815,"se":0.006343,"t":26.5111},{"variable":"STRF_Return","coef":0.181171,"se":0.008733,"t":20.7453},{"variable":"STRC_Return","coef":0.178641,"se":0.012251,"t":14.5813},{"variable":"STRD_Return","coef":0.208405,"se":0.006494,"t":32.0919}]},
+  {"dependent":"CIPX Index","n":77,"r2":0.9989,"adjR2":0.9988,"start":"2026-01-26","end":"2026-05-14","coefficients":[{"variable":"Intercept","coef":-0.000141,"se":0.0000707,"t":-1.9967},{"variable":"BTC_Return","coef":0.135803,"se":0.00498,"t":27.2719},{"variable":"MSTR_Return","coef":0.089513,"se":0.002966,"t":30.1797},{"variable":"STRK_Return","coef":0.16815,"se":0.006343,"t":26.5111},{"variable":"STRF_Return","coef":0.181171,"se":0.008733,"t":20.7453},{"variable":"STRC_Return","coef":0.178641,"se":0.012251,"t":14.5813},{"variable":"STRD_Return","coef":0.208405,"se":0.006494,"t":32.0919}]},
 ];
 
 export interface BtcScenarioRow {
@@ -70,7 +70,7 @@ export interface BtcScenarioRow {
 
 /** BTC sensitivity scenarios anchored to May 1, 2026 baselines (V1 grid).
  *  Each row maps a hypothetical BTC price to modeled preferred prices,
- *  the resulting CIP Index print, and the implied per-leg BTC betas. */
+ *  the resulting CIPX Index print, and the implied per-leg BTC betas. */
 export const SIP_BTC_SCENARIOS: BtcScenarioRow[] = [
   {"btc":50000,"btcPct":-0.3617,"mstr":92.1724,"mstrPct":-0.4798,"strk":63.9595,"strf":88.6188,"strc":93.5318,"strd":67.1864,"sipIndex":758.0132,"sipPct":-0.242,"sipToken":0.075801,"betas":{"MSTR":1.4556,"STRK":0.4898,"STRF":0.2913,"STRC":0.1458,"STRD":0.3092}},
   {"btc":60000,"btcPct":-0.234,"mstr":120.1867,"mstrPct":-0.3216,"strk":69.9343,"strf":93.4528,"strc":96.052,"strd":71.0825,"sipIndex":842.5872,"sipPct":-0.1574,"sipToken":0.084259,"betas":{"MSTR":1.4556,"STRK":0.4898,"STRF":0.2913,"STRC":0.1458,"STRD":0.3092}},
@@ -91,7 +91,7 @@ export const SIP_BTC_SCENARIOS: BtcScenarioRow[] = [
 /** Implied BTC betas (constant across scenarios — same row as published). */
 export const SIP_BTC_BETAS = SIP_BTC_SCENARIOS[0].betas;
 
-/** Linear interpolation of the scenario curve to estimate the CIP Index
+/** Linear interpolation of the scenario curve to estimate the CIPX Index
  *  print at an arbitrary BTC price. Clamps to the scenario range. */
 export function interpolateSipIndexFromBtc(btc: number): {
   sipIndex: number;
@@ -132,7 +132,7 @@ export function interpolateSipIndexFromBtc(btc: number): {
 }
 
 /** Daily backtest row (Sep 3, 2025 → May 15, 2026) from the workbook's
- *  Daily_Data tab. CIP Index is computed with the V1 dollar-weighted
+ *  Daily_Data tab. CIPX Index is computed with the V1 dollar-weighted
  *  formula (base = 1,000 on May 1, 2026, applied to the full sample). */
 export interface SipDailyRow {
   date: string;

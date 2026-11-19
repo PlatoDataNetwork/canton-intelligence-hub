@@ -1,5 +1,5 @@
 // @ts-nocheck
-// Generates a concise live research brief on the CIP Index using Lovable AI.
+// Generates a concise live research brief on the CIPX Index using Lovable AI.
 // Input: { snapshot: { value, changePct, contributions:[{ticker,name,changePct,price}] } }
 // Output: { brief: string (markdown) }
 
@@ -57,7 +57,7 @@ Write a DETAILED institutional research report on **${focus.ticker}** in markdow
 **Executive summary** — 2-3 sentences: price, 24h move, role in the CIP basket, key takeaway.
 **Instrument profile** — what ${focus.ticker} is (issuer, security type, payout structure if a preferred). Be precise about MSTR / STRC / STRD / STRK / STRF / BTC characteristics.
 **Drivers** — 3-5 bullets on fundamental and structural drivers (capital structure, BTC beta, treasury policy, rate sensitivity, etc.). Use only the data given; do not fabricate news.
-**Index contribution** — how ${focus.ticker}'s 24h move shaped the CIP Index today (each leg ≈ 16.67%). Quote the math.
+**Index contribution** — how ${focus.ticker}'s 24h move shaped the CIPX Index today (each leg ≈ 16.67%). Quote the math.
 **Risk factors** — 3-4 bullets on the most material risks (BTC drawdown, dilution, refinancing, preferred-stack subordination, regulatory).
 **What to watch** — 3-5 forward catalysts specific to ${focus.ticker} over the next 1-3 months.
 
@@ -75,7 +75,7 @@ ${lines}
 Write a tight research brief on **${focus.ticker}** (≤200 words, markdown, 4 short sections):
 **Snapshot** — one sentence on price, 24h move, role in the CIP basket.
 **Drivers** — bullet list of 2-3 fundamental/structural drivers for this ticker (use only the data given; no fabricated news).
-**Index contribution** — one bullet on how this ticker's move shaped the CIP Index today (each leg is ~16.67%).
+**Index contribution** — one bullet on how this ticker's move shaped the CIPX Index today (each leg is ~16.67%).
 **What to watch** — bullet list of 2-3 forward catalysts specific to ${focus.ticker}.
 Tone: institutional, neutral, no hype, no disclaimers. Always refer to the index inception as "CIP Inception" (never just "inception").`
       : `Saylor Index Protocol (CIP) — live performance brief

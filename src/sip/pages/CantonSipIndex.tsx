@@ -1,4 +1,4 @@
-// @ts-nocheck — CIP Index layout converted to Canton Coin + Canton Index constituents.
+// @ts-nocheck — CIPX Index layout converted to Canton Coin + Canton Index constituents.
 // Data comes from the same /api/public/canton-index feed as /app/index, so levels,
 // weights and eligibility never drift between the two pages.
 import { useEffect, useMemo, useState } from "react";
@@ -119,7 +119,7 @@ export default function CantonSipIndex() {
               <Card className="border-border/60 bg-card/80 backdrop-blur">
                 <CardContent className="p-6">
                   <div className="flex items-center justify-between">
-                    <span className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">CIP Index · live</span>
+                    <span className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">CIPX Index · live</span>
                     {view && <Badge variant="outline" className={`text-[10px] font-semibold ${view.sent.tone === "bull" ? "border-emerald-500/40 text-emerald-500" : view.sent.tone === "bear" ? "border-red-500/40 text-red-500" : "text-muted-foreground"}`}><Sparkles className="mr-1 h-3 w-3" />{view.sent.label} · {view.s} · Composite</Badge>}
                   </div>
                   <div className="mt-3 flex flex-wrap items-baseline gap-3">

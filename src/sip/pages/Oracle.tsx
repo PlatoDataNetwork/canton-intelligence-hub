@@ -1,6 +1,6 @@
 // @ts-nocheck — imported CIP code, kept close to the source project.
 // /oracle — "Oracle" page.
-// Builds a unified CIP Index from live constituent quotes and surfaces
+// Builds a unified CIPX Index from live constituent quotes and surfaces
 // a probability + sentiment dashboard scored from the dynamic index value.
 import { useEffect, useMemo, useState } from "react";
 import { motion } from "framer-motion";
@@ -122,7 +122,7 @@ const Oracle = () => {
                 CIP Oracle
               </div>
               <h1 className="mt-2 text-3xl font-bold text-foreground sm:text-4xl">
-                CIP Index Oracle
+                CIPX Index Oracle
               </h1>
               <p className="mt-1 max-w-2xl text-sm text-muted-foreground">
                 A live, dynamic read on the Saylor Index Protocol — unified price action,
@@ -148,13 +148,13 @@ const Oracle = () => {
             </div>
           </motion.div>
 
-          {/* Hero — three separate cards: CIP Index, Live $CIP Price, Sentiment */}
+          {/* Hero — three separate cards: CIPX Index, Live $CIP Price, Sentiment */}
           <div className="mb-6 grid gap-4 md:grid-cols-3">
-            {/* CIP Index */}
+            {/* CIPX Index */}
             <Card className="overflow-hidden border-border/60">
               <CardContent className="p-6">
                 <div className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
-                  CIP Index (live)
+                  CIPX Index (live)
                 </div>
                 <div className="mt-2 flex items-baseline gap-3">
                   <span className="text-4xl font-bold tabular-nums text-foreground notranslate">
@@ -233,7 +233,7 @@ const Oracle = () => {
                   </span>
                 </div>
                 <div className="mt-1 text-xs text-muted-foreground">
-                  $CIP = CIP Index ÷ 10,000 · peg fixed
+                  $CIP = CIPX Index ÷ 10,000 · peg fixed
                 </div>
                 {(() => {
                   const itdPct = sipInceptionReturnPct(snap);

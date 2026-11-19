@@ -1,6 +1,6 @@
 // @ts-nocheck — imported CIP code, kept close to the source project.
 // Shared app shortcuts list used by the Dashboard widget and the Apps page.
-// Order: matches the left sidebar (Dashboard, CIP Index, CIP Wallet, CIP Token, …),
+// Order: matches the left sidebar (Dashboard, CIPX Index, CIP Wallet, CIP Token, …),
 // then the remaining apps that don't appear in the left menu.
 import {
   Wallet, BarChart3, Coins, Brain, FlaskConical, Library, Newspaper,
@@ -40,7 +40,7 @@ export const SHORTCUTS: AppShortcut[] = [
   { path: "/market-data", label: "CIP Data", icon: CandlestickChart, tone: "from-emerald-500/30 to-lime-500/10", description: "Pro charts and watchlists across crypto, equities and macro.", cta: "Open" },
   { path: "/sip-filings", label: "CIP Filings", icon: FileText, tone: "from-slate-500/30 to-zinc-500/10", description: "SEC EDGAR filings explorer for Strategy Inc. and the CIP equity stack.", cta: "Open" },
   { path: "/sip-grid", label: "CIP Grid", icon: Layers, tone: "from-indigo-500/30 to-blue-500/10", description: "Grid view of all CIP research apps and surfaces.", cta: "Open" },
-  { path: "/cip-index", label: "CIP Index", icon: BarChart3, tone: "from-blue-500/30 to-sky-500/10", description: "Live composition and performance of the CIP basket.", cta: "View" },
+  { path: "/cip-index", label: "CIPX Index", icon: BarChart3, tone: "from-blue-500/30 to-sky-500/10", description: "Live composition and performance of the CIP basket.", cta: "View" },
   { path: "/sip-ledger", label: "CIP Ledger", icon: Receipt, tone: "from-emerald-500/30 to-teal-500/10", description: "On-chain CIP ledger transactions and activity.", cta: "Open" },
   { path: "/sip-live", label: "CIP Live", icon: Activity, tone: "from-rose-500/30 to-pink-500/10", description: "Live CIP signal feed and on-chain activity.", cta: "Open" },
   { path: "/media", label: "CIP Media", icon: Clapperboard, tone: "from-pink-500/30 to-rose-500/10", description: "Curated videos, talks and clips across the CIP universe.", cta: "Watch" },
@@ -49,12 +49,12 @@ export const SHORTCUTS: AppShortcut[] = [
   { path: "/sip-protocols", label: "CIP Protocols", icon: Newspaper, tone: "from-rose-500/30 to-orange-500/10", description: "Real-time news intelligence across crypto and macro.", cta: "Open" },
   { path: "/sip-repository", label: "CIP Repository", icon: Library, tone: "from-emerald-500/30 to-teal-500/10", description: "Saved research reports and references.", cta: "Browse" },
   { path: "/research", label: "CIP Research", icon: FlaskConical, tone: "from-violet-500/30 to-fuchsia-500/10", description: "Deep research workflows powered by AI agents.", cta: "Open" },
-  { path: "/sentiment", label: "CIP Sentiment", icon: Activity, tone: "from-amber-500/30 to-yellow-500/10", description: "Daily refreshed reports on every constituent of the CIP Index.", cta: "View" },
+  { path: "/sentiment", label: "CIP Sentiment", icon: Activity, tone: "from-amber-500/30 to-yellow-500/10", description: "Daily refreshed reports on every constituent of the CIPX Index.", cta: "View" },
   { path: "/sip-signals", label: "CIP Signals", icon: Users, tone: "from-teal-500/30 to-cyan-500/10", description: "Live Bitcoin, Saylor, Strategy and $MSTR signal feed.", cta: "Open" },
   { path: "/cip-stack", label: "CIP Stack", icon: Layers, tone: "from-indigo-500/30 to-blue-500/10", description: "Multi-tab research workspace across every CIP constituent.", cta: "Open" },
   { path: "/sip-token", label: "CIP Token", icon: Coins, tone: "from-cyan-500/30 to-sky-500/10", description: "Tokenomics, contract details and market data for $CIP.", cta: "View" },
   { path: "/sip-voting", label: "CIP Voting", icon: Vote, tone: "from-teal-500/30 to-cyan-500/10", description: "Live signed sentiment votes from the CIP community.", cta: "Open" },
-  { path: "/CIP-Index-Comparison", label: "CIP Index Comparison", icon: GitCompare, tone: "from-blue-500/30 to-indigo-500/10", description: "Compare the Saylor Index Protocol vs S&P Bitcoin Index and other institutional benchmarks.", cta: "Open" },
+  { path: "/CIP-Index-Comparison", label: "CIPX Index Comparison", icon: GitCompare, tone: "from-blue-500/30 to-indigo-500/10", description: "Compare the Saylor Index Protocol vs S&P Bitcoin Index and other institutional benchmarks.", cta: "Open" },
   { path: "/comparison/bitcoin-indices", label: "CIP vs CF Benchmarks", icon: Scale, tone: "from-sky-500/30 to-cyan-500/10", description: "How the CIP is calculated vs CF Bitcoin Real-Time Index and other Bitcoin benchmarks.", cta: "Open" },
   { path: "/whitepaper", label: "CIP Whitepaper", icon: BookOpen, tone: "from-slate-500/30 to-zinc-500/10", description: "The full Saylor Index Protocol whitepaper.", cta: "Read" },
 

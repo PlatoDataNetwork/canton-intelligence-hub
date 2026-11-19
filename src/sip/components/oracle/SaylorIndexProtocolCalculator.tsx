@@ -380,7 +380,7 @@ export default function SaylorIndexProtocolCalculator({
         {/* Headline metrics */}
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
           <MetricCard
-            title="CIP Index"
+            title="CIPX Index"
             value={compute.indexValue.toFixed(2)}
             sub={`raw ${compute.rawValue.toFixed(2)}${
               applyAlpha ? ` · α +${compute.boostPct.toFixed(2)}%` : ""
@@ -424,7 +424,7 @@ export default function SaylorIndexProtocolCalculator({
           <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
             <div>
               <h3 className="text-sm font-semibold text-foreground">
-                Per-Leg Contribution to CIP Index Move
+                Per-Leg Contribution to CIPX Index Move
               </h3>
               <p className="text-xs text-muted-foreground">
                 Index points contributed by each leg (positive = pushes index above 1000).
@@ -556,8 +556,8 @@ export default function SaylorIndexProtocolCalculator({
                   }}
                   labelFormatter={(v: number) => `BTC ${formatCurrency(v)}`}
                   formatter={(v: number, name) => {
-                    if (name === "CIP Index") {
-                      return [v.toLocaleString("en-US", { maximumFractionDigits: 2 }), "CIP Index"];
+                    if (name === "CIPX Index") {
+                      return [v.toLocaleString("en-US", { maximumFractionDigits: 2 }), "CIPX Index"];
                     }
                     return [v, name];
                   }}
@@ -580,7 +580,7 @@ export default function SaylorIndexProtocolCalculator({
                   stroke={LEG_COLORS.BTC}
                   strokeWidth={2}
                   fill="url(#sipCurveGrad)"
-                  name="CIP Index"
+                  name="CIPX Index"
                   dot={false}
                   activeDot={{ r: 4, fill: LEG_COLORS.BTC }}
                 />
@@ -648,7 +648,7 @@ export default function SaylorIndexProtocolCalculator({
                 <tr>
                   <th className="px-4 py-2 text-left">BTC Price</th>
                   <th className="px-4 py-2 text-right">BTC Return</th>
-                  <th className="px-4 py-2 text-right">CIP Index</th>
+                  <th className="px-4 py-2 text-right">CIPX Index</th>
                   <th className="px-4 py-2 text-right">$CIP Token</th>
                   <th className="px-4 py-2 text-right">CIP Return</th>
                 </tr>
@@ -687,7 +687,7 @@ export default function SaylorIndexProtocolCalculator({
         </div>
 
         <p className="text-[11px] text-muted-foreground">
-          Model note: The default print matches the canonical live CIP Index — a dollar-weighted,
+          Model note: The default print matches the canonical live CIPX Index — a dollar-weighted,
           buy-and-hold basket of BTC, MSTR, STRC, STRD, STRK and STRF at 1/6 each, anchored to
           May 1, 2026. Per-leg returns drive the index directly with no proxy modeling. The
           optional Rebalance Alpha overlay is illustrative only. Actual results depend on

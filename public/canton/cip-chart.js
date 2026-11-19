@@ -3,7 +3,7 @@
   function color(index) { return `var(--cip-asset-${index})`; }
   function buildSeries(d, history, days) {
     const end = Date.parse(d.generated), start = days >= 2000 ? 0 : end - days * 86400000;
-    const rows = [{ id:'cip', symbol:'CIP', name:'CIP Index', color:'var(--cip-line)', points:d.series.map(r=>({t:Date.parse(r.d),p:r.v})), unit:'points' }];
+    const rows = [{ id:'cip', symbol:'CIP', name:'CIPX Index', color:'var(--cip-line)', points:d.series.map(r=>({t:Date.parse(r.d),p:r.v})), unit:'points' }];
     if (d.tokenModel?.initialCapital >= 0 && d.tokenModel?.base > 0) {
       const m=d.tokenModel;
       rows.push({id:'cip-token',symbol:'CIP Token',name:'Modeled token NAV',color:'var(--cip-token-line)',unit:'USD',points:d.series.map(r=>({t:Date.parse(r.d),p:(r.v*m.initialCapital/m.base-m.liabilities)/100_000_000}))});

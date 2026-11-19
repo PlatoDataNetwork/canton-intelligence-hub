@@ -53,7 +53,7 @@ export default function LiveHeroCard({ idx, ticks }: { idx: CipIdx | null; ticks
   return <div className="rounded-lg border border-border/60 bg-card p-6">
     <div className="flex flex-wrap items-center justify-between gap-2">
       <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-        <span className="text-2xl font-bold tracking-tight text-foreground">CIP Index</span>
+        <span className="text-2xl font-bold tracking-tight text-foreground">CIPX Index</span>
         <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Live Pricing</span>
       </div>
     </div>

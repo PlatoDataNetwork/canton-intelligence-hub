@@ -235,7 +235,7 @@ export function upsertNamedJsonLd(
 }
 
 /**
- * JSON-LD for the CIP Index as a schema.org Dataset. Surfaces the live JSON
+ * JSON-LD for the CIPX Index as a schema.org Dataset. Surfaces the live JSON
  * distribution so search engines and AI crawlers know the index data is
  * available as structured JSON, not just rendered HTML.
  */
@@ -243,8 +243,8 @@ export function setSipIndexDatasetJsonLd() {
   upsertNamedJsonLd("cip-index-dataset", {
     "@context": "https://schema.org",
     "@type": "Dataset",
-    name: "Saylor Index Protocol — CIP Index",
-    alternateName: "CIP Index",
+    name: "Saylor Index Protocol — CIPX Index",
+    alternateName: "CIPX Index",
     description:
       "Equal-dollar buy-and-hold basket of MSTR, STRC, STRD, STRK, STRF and BTC. Anchored to 1000 at May 1, 2026. $CIP token price (USD) = index / 10,000.",
     url: "https://sip.w3ai.io/cip-index",
@@ -253,12 +253,12 @@ export function setSipIndexDatasetJsonLd() {
     license: "https://sip.w3ai.io/terms",
     temporalCoverage: "2026-05-01/..",
     variableMeasured: [
-      { "@type": "PropertyValue", name: "sipIndex", description: "CIP Index value, base=1000 at inception" },
+      { "@type": "PropertyValue", name: "sipIndex", description: "CIPX Index value, base=1000 at inception" },
       { "@type": "PropertyValue", name: "sipToken", description: "$CIP token price in USD (= sipIndex / 10000)" },
     ],
     distribution: [
-      { "@type": "DataDownload", encodingFormat: "application/json", contentUrl: "https://sip.w3ai.io/cip-index.json", name: "CIP Index composition & latest close" },
-      { "@type": "DataDownload", encodingFormat: "application/json", contentUrl: "https://sip.w3ai.io/sip-history.json", name: "CIP Index daily history" },
+      { "@type": "DataDownload", encodingFormat: "application/json", contentUrl: "https://sip.w3ai.io/cip-index.json", name: "CIPX Index composition & latest close" },
+      { "@type": "DataDownload", encodingFormat: "application/json", contentUrl: "https://sip.w3ai.io/sip-history.json", name: "CIPX Index daily history" },
     ],
   });
 }

@@ -1,5 +1,5 @@
 // @ts-nocheck — imported CIP code, kept close to the source project.
-// Shared sentiment gauge for the CIP Index basket.
+// Shared sentiment gauge for the CIPX Index basket.
 // Renders:
 //   • A "graphic indicator" pill in the top-right (icon + label + score)
 //   • A red→neutral→emerald bar with a marker at score
@@ -312,7 +312,7 @@ export const SentimentMethodologyDialog = ({
           <section>
             <h3 className="font-semibold mb-1.5">1. Input — index return</h3>
             <p className="text-muted-foreground leading-relaxed">
-              We take the CIP Index return for the selected window:
+              We take the CIPX Index return for the selected window:
             </p>
             <ul className="mt-1.5 text-muted-foreground text-xs list-disc pl-5 space-y-0.5">
               <li>

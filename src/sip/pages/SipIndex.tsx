@@ -198,7 +198,7 @@ const ConstituentCard = ({
 
 const SipIndex = () => {
   useRouteSeoOverride({
-    title: "CIP Index — Live Price & Constituents",
+    title: "CIPX Index — Live Price & Constituents",
     description:
       "Live Saylor Index Protocol price, constituents, sentiment, and inception chart — the benchmark for the Strategy ecosystem.",
   });
@@ -329,7 +329,7 @@ const SipIndex = () => {
                 <CardContent className="p-6">
                   <div className="flex items-center justify-between">
                     <span className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
-                      CIP Index · live
+                      CIPX Index · live
                     </span>
                     <Badge
                       variant="outline"
@@ -422,7 +422,7 @@ const SipIndex = () => {
         <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
           <div className="mb-8 max-w-3xl">
             <div className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">
-              What is the CIP Index?
+              What is the CIPX Index?
             </div>
             <h2 className="mt-2 text-2xl font-bold text-foreground sm:text-3xl">
               One ticker for the entire Saylor stack.
@@ -489,7 +489,7 @@ const SipIndex = () => {
                   How the index is priced.
                 </h2>
                 <p className="mt-3 text-sm text-muted-foreground">
-                  The CIP Index is dollar-weighted. Each constituent is allocated exactly
+                  The CIPX Index is dollar-weighted. Each constituent is allocated exactly
                   1/6 of the $1,000 notional on May 1, 2026 (the inception baseline), and
                   the implied unit count for each leg is held fixed thereafter — no daily
                   rebalancing, no dividend accrual layered into the print.
@@ -552,7 +552,7 @@ const SipIndex = () => {
                 <CardContent className="space-y-4">
                   <div className="rounded-lg border border-border bg-background p-4 font-mono text-sm">
                     <div className="text-muted-foreground">
-                      // CIP Index value (dollar-weighted, buy-and-hold)
+                      // CIPX Index value (dollar-weighted, buy-and-hold)
                     </div>
                     <div className="mt-1 text-foreground">
                       Index = {fmt(SIP_INDEX_BASE, 0)} × (1/6) · Σ (<span className="text-primary">priceᵢ,t</span> / <span className="text-primary">priceᵢ,base</span>)
@@ -614,7 +614,7 @@ const SipIndex = () => {
             <div className="mb-4 flex items-center gap-3">
               <Activity className="h-4 w-4 text-primary" />
               <h2 className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
-                CIP Index — Reference Chart
+                CIPX Index — Reference Chart
               </h2>
               <div className="h-px flex-1 bg-border" />
             </div>
