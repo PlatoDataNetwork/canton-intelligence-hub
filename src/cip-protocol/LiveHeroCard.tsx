@@ -71,8 +71,8 @@ export default function LiveHeroCard() {
       <Badge variant="outline" className="text-[10px]">{idx ? <><span className="mr-1.5 inline-block h-1.5 w-1.5 animate-pulse rounded-full" style={{ background: UP }} />Live · real price every 15s · motion simulated between</> : "Loading live prices…"}</Badge>
     </div>
     <div className="mt-3 flex flex-wrap items-baseline gap-3">
-      <span className="text-5xl font-bold tabular-nums transition-colors duration-500" style={{ color: level != null ? color : undefined }}>{shown != null ? <Odometer value={fmt(target ?? shown)} /> : "—"}{flash && <span className="ml-1 text-2xl">{flash === "up" ? "▲" : "▼"}</span>}</span>
-      <span className="text-sm font-semibold tabular-nums" style={{ color: ch24 == null ? undefined : up ? UP : DOWN }}>{ch24 != null && priorClose ? `${sign(ch24)} (${sign((ch24 / priorClose) * 100)}%) 24H` : "24H —"}</span>
+      <span className="text-6xl font-bold tabular-nums transition-colors duration-500 sm:text-7xl" style={{ color: level != null ? color : undefined }}>{shown != null ? <Odometer value={fmt(target ?? shown)} /> : "—"}{flash && <span className="ml-1 text-3xl">{flash === "up" ? "▲" : "▼"}</span>}</span>
+      <span className="text-base font-semibold tabular-nums" style={{ color: ch24 == null ? undefined : up ? UP : DOWN }}>{ch24 != null && priorClose ? `${sign(ch24)} (${sign((ch24 / priorClose) * 100)}%) 24H` : "24H —"}</span>
     </div>
     <p className="mt-2 text-xs text-muted-foreground">{idx ? `Updated ${time(Date.parse(idx.generated))} UTC · basket last rebalanced ${idx.lastRebalance ?? "—"} · next 00:00 UTC` : "Daily-rebalanced basket, priced live."}</p>
     <div className="mt-4 h-40">
