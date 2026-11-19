@@ -989,9 +989,11 @@ function showcaseProfile(d, p) {
   const kpi = (v, l) => `<div><b>${v}</b><span>${l}</span></div>`;
   const fact = (k, v) => v ? `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>` : '';
   const legal = facts['Legal Name'] && facts['Legal Name'].value;
-  /* Social/official links sit in the action row after Download PDF; key facts are left out of the header. */
+  /* Social/official links sit in the action row after the Download button; key facts are left out of the header. */
+  /* X and LinkedIn lead the link row, sitting immediately after the Download button. */
   const social = socialLinks(p).filter(x => !(x.t === 'website' && x.u === p.website));
-  const linkBtns = social.map(x => `<a class="action-btn scp-link" href="${esc(x.u)}" target="_blank" rel="noopener noreferrer">${LINK_ICONS[x.t] || ''}${esc(x.label)}</a>`).join('');
+  const lead = x => (x.t === 'x' || x.t === 'linkedin') ? 0 : 1;
+  const linkBtns = social.slice().sort((a, b) => lead(a) - lead(b)).map(x => `<a class="action-btn scp-link" href="${esc(x.u)}" target="_blank" rel="noopener noreferrer">${LINK_ICONS[x.t] || ''}${esc(x.label)}</a>`).join('');
   const glance = `<aside class="scp-glance"><h3>At a glance</h3><dl>${fact('Company', p.name)}${fact('Legal name', legal)}${fact('Sector', (p.categories || []).join(', '))}${fact('Website', p.domain)}${fact('Last verified', p.last_verified)}</dl></aside>`;
   view.innerHTML = `<div class="scp">
   <div class="eyebrow"><a href="#/showcase">Showcase</a> / ${esc(cat)}</div>
@@ -999,7 +1001,7 @@ function showcaseProfile(d, p) {
     <div class="scp-id">${logo(p, 'scp-logo')}<div><div class="scp-kicker">${esc(cat)} · Company profile</div><h1>${esc(p.name)}</h1></div></div>
     <p class="scp-head">${esc(headline)}</p>
     <p class="scp-lede">${esc(d.desc || '')}</p>
-    <div class="scp-actions">${p.website ? `<a class="action-btn primary" href="${esc(p.website)}" target="_blank" rel="noopener noreferrer">Visit website ↗</a>` : ''}<a class="action-btn" href="#/project/${esc(p.id)}">Registry profile →</a><button class="action-btn" type="button" id="rsPdf" disabled>Download PDF ↓</button>${linkBtns}</div>
+    <div class="scp-actions">${p.website ? `<a class="action-btn primary" href="${esc(p.website)}" target="_blank" rel="noopener noreferrer">Visit website ↗</a>` : ''}<a class="action-btn" href="#/project/${esc(p.id)}">Registry profile →</a><button class="action-btn" type="button" id="rsPdf" disabled>Download ↓</button>${linkBtns}</div>
     </div>${glance}</div>
     <div class="scp-kpis">${kpi(esc(cat), 'Sector')}${kpi(esc(stage[0].toUpperCase() + stage.slice(1)), 'Adoption stage')}${kpi(num(rels.length), 'Mapped relationships')}${kpi(num(repos.length), 'GitHub repositories')}</div>
   </header>

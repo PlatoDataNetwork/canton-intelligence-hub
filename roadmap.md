@@ -33,3 +33,4 @@
 - [x] Showcase menu: opening a company profile highlights Showcase (not Research) in the left menu; profile addresses stay under /app/research/spotlight-*
 - [x] GitHub: attribute canton-foundation org repos to Canton Foundation (swap with GSF), confirm Digital Asset; refresh registry-gh summary
 - [x] Research page: "Infiniti Research" -> "Canton Research"; card footer left "Canton Signals", right "Research" only (no date)
+- [x] Showcase profile: button reads "Download ↓"; X and LinkedIn tags sit right beside it
