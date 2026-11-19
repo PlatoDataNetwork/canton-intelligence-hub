@@ -1,5 +1,6 @@
-import { useMemo, useState, useEffect } from "react";
+import { useMemo, useState, useEffect, useRef } from "react";
 import { Link } from "@tanstack/react-router";
+import { fitClampedText } from "@/lib/fit-lines";
 
 const TINTS = ["#FAFAFA","#9A9A9A","#3FD68B","#FF5A47","#4FB6F5","#B478F5","#FF2E9A","#3B72F0","#8B2FE8","#8A8F99","#3BFF7A","#FFD027","#FF7A1A","#F7A8D8","#3EE8E0","#5B3BF5","#C9A8E8","#8FF0C4","#FFC59B","#FF7A66","#D6203A","#F3A72E","#2E8F92","#6C7CB8","#B6FF2E","#D42EE8","#FF1E56"];
 
@@ -85,6 +86,28 @@ export function ResearchArchive({ items, title = "Infiniti Research.", lede = "L
   const fmt = (d: string) => { const t = Date.parse(d); return Number.isNaN(t) ? d : new Date(t).toLocaleDateString("en-US", { month: "2-digit", day: "2-digit", year: "2-digit" }); };
   const fmtLong = (d: string) => { const t = Date.parse(d); return Number.isNaN(t) ? d : new Date(t).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" }); };
   const feed = card === "feed";
+  const gridRef = useRef<HTMLDivElement>(null);
+
+  // Feed cards are narrow, so the CSS clamp would slice titles and summaries mid-word.
+  // Trim each one to the last whole word that still fits its allowed lines.
+  useEffect(() => {
+    if (!feed) return;
+    const el = gridRef.current;
+    if (!el) return;
+    const run = () => {
+      fitClampedText(el, ".ra-feed .ra-body h2", 2);
+      fitClampedText(el, ".ra-feed .ra-body p", 3);
+    };
+    const raf = requestAnimationFrame(run);
+    const timer = setTimeout(run, 400);
+    if (document.fonts?.ready) void document.fonts.ready.then(run).catch(() => {});
+    window.addEventListener("resize", run);
+    return () => {
+      cancelAnimationFrame(raf);
+      clearTimeout(timer);
+      window.removeEventListener("resize", run);
+    };
+  }, [feed, view, slice]);
 
   return (
     <main className="ra">
@@ -109,7 +132,7 @@ export function ResearchArchive({ items, title = "Infiniti Research.", lede = "L
           </button>
         </div>
       </div>
-      <div className={view === "grid" ? (feed ? "ra-grid ra-feed-grid" : "ra-grid") : "ra-list"}>
+      <div ref={gridRef} className={view === "grid" ? (feed ? "ra-grid ra-feed-grid" : "ra-grid") : "ra-list"}>
         {slice.map((x, idx) => {
           const eager = idx < 4;
           const [aFirst, ...aRest] = (x.author.includes("|") ? x.author.split("|") : x.author.split(" ")).map((s) => s.trim());

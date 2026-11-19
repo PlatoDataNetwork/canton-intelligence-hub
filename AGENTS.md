@@ -69,4 +69,6 @@ use the editor.
 - The native `/app/developers` directory and `/app/developers/$devId` profiles read `public/canton/data/developers.json`, built by `scripts/developers-build.py` from github.json (merged by commit identity + name, e-mails stripped); re-run it after github-sync so profiles match the repo snapshot.
 - CCTools projects come from `scripts/cctools-import.py` (cached JSON-LD; never overwrites); then re-run focus-classify.py + card-copy.py.
 
+- Card text that is line-clamped is trimmed to whole words by `src/lib/fit-lines.ts` (called from `ResearchArchive` for feed cards) so narrow layouts never slice a word in half or show the clamp's ellipsis; re-run the fit on resize rather than relying on the CSS clamp alone.
+
 - Daily directory check: see src/registry-sync/AGENTS.md.

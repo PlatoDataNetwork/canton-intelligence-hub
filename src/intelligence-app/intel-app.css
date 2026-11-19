@@ -1,5 +1,7 @@
 /* Dashboard Intelligence pages only (/app/intelligence). Story layout mirrors the Showcase profile. */
-.app-intel { padding: 8px 0 40px; }
+/* Clear gap between the Terminal menu and the page content. */
+.app-intel { padding: 8px 0 40px 56px; }
+@media (max-width: 900px) { .app-intel { padding-left: 0; } }
 .ai-story { padding: 8px 0 64px; max-width: 1180px; }
 .ai-back { margin: 0 0 16px; font-size: 14px; }
 .ai-back a, .ai-body a, .ai-lede a, .ai-glance a { color: var(--accent, #e6ff6a); text-decoration: none; }
