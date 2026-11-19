@@ -1,0 +1,2 @@
+DROP POLICY IF EXISTS "Registry additions are public" ON public.registry_additions;
+CREATE POLICY "Registry additions are public" ON public.registry_additions FOR SELECT TO anon, authenticated USING (length(id) > 0 AND length(name) > 0);

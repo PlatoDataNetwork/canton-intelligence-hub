@@ -127,6 +127,20 @@
       "when": 1795083897902,
       "tag": "0017_cip_index_ticks",
       "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "7",
+      "when": 1795086373612,
+      "tag": "0018_migration",
+      "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "7",
+      "when": 1795086397676,
+      "tag": "0019_migration",
+      "breakpoints": true
     }
   ]
 }
