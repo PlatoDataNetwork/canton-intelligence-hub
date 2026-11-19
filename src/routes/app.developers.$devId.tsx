@@ -45,7 +45,8 @@ function DeveloperProfile() {
   const rank = data.developers.findIndex((d) => d.id === devId);
   const dev = data.developers[rank];
   const [year, setYear] = useState<string>("all");
-  const [showAll, setShowAll] = useState(false);
+  const [showAll] = useState(false);
+  const [tab, setTab] = useState<"overview" | "repos" | "commits">("overview");
 
   const view = useMemo(() => {
     if (!dev) return null;
@@ -87,10 +88,15 @@ function DeveloperProfile() {
         {view.peers.length > 0 && <><h3>Works alongside</h3><div className="dv-peers">{view.peers.map((p) => <Link key={p.id} to="/app/developers/$devId" params={{ devId: p.id }} title={`${p.name} · ${p.shared} shared repos`}><DevAvatar name={p.name} size={34} /></Link>)}</div></>}
       </aside>
       <main className="dv-main">
-        <div className="dv-tabs"><span className="on">Overview</span><span>Repositories <em>{dev.repos.length}</em></span><span>Commits <em>{dev.commits.toLocaleString()}</em></span></div>
+        <div className="dv-tabs" role="tablist">{([["overview", "Overview", null], ["repos", "Repositories", dev.repos.length], ["commits", "Commits", dev.commits]] as const).map(([k, l, n]) => <button type="button" role="tab" aria-selected={tab === k} key={k} className={tab === k ? "on" : ""} onClick={() => setTab(k)}>{l}{n != null && <em>{n.toLocaleString()}</em>}</button>)}</div>
+        {tab === "repos" && <><h2>All repositories ({shown.length})</h2><div className="dv-repos">{shown.map(({ x, r }) => <RepoCard key={x[0]} r={r} mine={x[1]} since={x[3]} />)}</div></>}
+        {tab === "commits" && <><h2>{dev.commits.toLocaleString()} commits across {view.repos.length} {view.repos.length === 1 ? "repository" : "repositories"}</h2>
+          <ol className="dv-timeline">{shown.map(({ x, r }) => <li key={x[0]}><span className="dv-tl-dot" /><div><b>{x[1].toLocaleString()} commits</b> to <a href={r.u} target="_blank" rel="noreferrer">{x[0]}</a> · <a href={`${r.u}/commits`} target="_blank" rel="noreferrer">view commits ↗</a><small>{x[3]} → {x[4]} · {x[2].toLocaleString()} in the last year</small><span className="dv-tl-bar"><i style={{ width: `${(x[1] / Math.max(1, dev.repos[0]![1])) * 100}%` }} /></span></div></li>)}</ol></>}
+        {tab === "overview" && <>
         <h2>{year === "all" ? "Repositories" : `Repositories active in ${year}`}</h2>
         <div className="dv-repos">{(showAll ? shown : shown.slice(0, 6)).map(({ x, r }) => <RepoCard key={x[0]} r={r} mine={x[1]} since={x[3]} />)}</div>
-        {shown.length > 6 && <button className="dv-more" onClick={() => setShowAll(!showAll)}>{showAll ? "Show fewer" : `Show all ${shown.length}`}</button>}
+        {shown.length > 6 && <button className="dv-more" onClick={() => setTab("repos")}>Show all {shown.length}</button>}
+        </>}
         <div className="dv-act">
           <div className="dv-act-main">
             <h2>{dev.c365.toLocaleString()} commits in the last year</h2>
