@@ -23,10 +23,10 @@ const FRESHNESS: Record<Exclude<YouFreshness, "any">, string> = {
 
 export async function youSearch(opts: {
   query: string;
-  count?: number;
-  freshness?: YouFreshness;
-  includeDomains?: string[];
-  extraction?: YouExtraction;
+  count?: number | undefined;
+  freshness?: YouFreshness | undefined;
+  includeDomains?: string[] | undefined;
+  extraction?: YouExtraction | undefined;
 }): Promise<YouResult[]> {
   const key = process.env["YOU_API_KEY"];
   if (!key) throw new Error("you.com search is not configured.");
