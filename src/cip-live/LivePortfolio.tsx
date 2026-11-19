@@ -1,10 +1,11 @@
 // @ts-nocheck
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { mark } from "./portfolio-math";
 import { Card, CardContent } from "@/sip/components/ui/card";
 import { Badge } from "@/sip/components/ui/badge";
 
 const f = (n, d = 2) => n.toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
+const mc = (n) => (!n ? "—" : n >= 1e9 ? `$${f(n / 1e9)}B` : n >= 1e6 ? `$${f(n / 1e6)}M` : `$${f(n / 1e3, 0)}K`);
 const p = (n) => `$${f(n, n < 1 ? 4 : 2)}`;
 
 export default function LivePortfolio({ data: given, updated: givenAt }: { data?: any; updated?: any } = {}) {
@@ -13,17 +14,25 @@ export default function LivePortfolio({ data: given, updated: givenAt }: { data?
     if (given !== undefined) return;
     let alive = true;
     const load = () => fetch("/api/public/canton-index", { cache: "no-store" }).then((r) => (r.ok ? r.json() : null)).then((j) => { if (alive && j?.constituents) { setOwn(j); setOwnAt(new Date()); } }).catch(() => {});
-    load(); const t = setInterval(load, 30_000);
+    load(); const t = setInterval(load, 10_000);
     return () => { alive = false; clearInterval(t); };
   }, [given]);
   const data = given !== undefined ? given : own, updated = given !== undefined ? givenAt : ownAt;
   const [pf, setPf] = useState(null);
   const [err, setErr] = useState(false);
   useEffect(() => { fetch("/api/public/cip-portfolio").then((r) => (r.ok ? r.json() : Promise.reject())).then(setPf).catch(() => setErr(true)); }, []);
+  const prev = useRef({}); const [dir, setDir] = useState({});
+  useEffect(() => {
+    if (!data?.constituents) return;
+    const d = {};
+    for (const c of data.constituents) { const o = prev.current[c.id]; if (o != null && c.price != null && c.price !== o) d[c.id] = c.price > o ? "up" : "down"; prev.current[c.id] = c.price; }
+    setDir(d); const t = setTimeout(() => setDir({}), 1200); return () => clearTimeout(t);
+  }, [data]);
   if (err) return null;
   if (!pf || !data) return <Card className="border-border/60"><CardContent className="p-6 text-sm text-muted-foreground">Loading live $1M portfolio…</CardContent></Card>;
   const prices = Object.fromEntries(data.constituents.map((c) => [c.id, c.price]));
   const names = Object.fromEntries(data.constituents.map((c) => [c.id, c.name]));
+  const caps = Object.fromEntries(data.constituents.map((c) => [c.id, c.marketCap]));
   const { rows, value } = mark(pf.holdings, prices);
   const cap = Number(pf.initial_capital), ret = (value / cap - 1) * 100, pnl = value - cap;
   const ccNow = prices["canton-network"] || Number(pf.cc_price);
@@ -34,7 +43,7 @@ export default function LivePortfolio({ data: given, updated: givenAt }: { data?
     <Card className="border-border/60"><CardContent className="p-5 sm:p-6">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">Live run · $1M deployed at the CIP formula</div>
-        <Badge variant="outline" className="text-[10px]">Day {day} · started {pf.start_date} · prices every 30s</Badge>
+        <Badge variant="outline" className="text-[10px]">Day {day} · started {pf.start_date} · prices every 10s</Badge>
       </div>
       <div className="mt-4 grid gap-4 sm:grid-cols-4">
         <div><div className="text-[11px] text-muted-foreground">Portfolio value</div><div className="text-2xl font-bold tabular-nums">${f(value)}</div></div>
@@ -43,11 +52,11 @@ export default function LivePortfolio({ data: given, updated: givenAt }: { data?
         <div><div className="text-[11px] text-muted-foreground">vs holding only CC</div><div className={`text-2xl font-bold tabular-nums ${tone(ccEq - ccStart)}`}>{ccEq >= ccStart ? "+" : ""}{f((ccEq / ccStart - 1) * 100)}%</div></div>
       </div>
       <div className="mt-5 overflow-x-auto"><table className="w-full text-sm">
-        <thead><tr className="border-b border-border text-[11px] font-medium uppercase tracking-wider text-muted-foreground"><th className="p-2 text-left! font-medium">Token</th><th className="hidden p-2 text-left! font-medium sm:table-cell">Name</th><th className="p-2 text-right! font-medium">Units</th><th className="p-2 text-right! font-medium">Entry</th><th className="p-2 text-right! font-medium">Live</th><th className="p-2 text-right! font-medium">Value</th><th className="p-2 text-right! font-medium">Weight</th><th className="p-2 text-right! font-medium">Return</th></tr></thead>
+        <thead><tr className="border-b border-border text-[11px] font-medium uppercase tracking-wider text-muted-foreground"><th className="p-2 text-left! font-medium">Name</th><th className="p-2 text-left! font-medium">Symbol</th><th className="p-2 text-right! font-medium">Price</th><th className="hidden md:table-cell p-2 text-right! font-medium">Market cap</th><th className="hidden sm:table-cell p-2 text-right! font-medium">Units</th><th className="p-2 text-right! font-medium">Entry</th><th className="hidden sm:table-cell p-2 text-right! font-medium">Value</th><th className="p-2 text-right! font-medium">Weight</th><th className="p-2 text-right! font-medium">Return</th><th className="p-2 text-right! font-medium">Weighted return</th></tr></thead>
         <tbody>{rows.map((r) => <tr key={r.id} className="border-b border-border/50 last:border-0 tabular-nums">
-          <td className="p-2 font-semibold notranslate">{r.symbol}</td><td className="hidden p-2 text-muted-foreground sm:table-cell">{names[r.id] ?? "—"}</td><td className="p-2 text-right">{f(r.units, r.units < 10 ? 4 : 0)}</td><td className="p-2 text-right">{p(r.entryPrice)}</td><td className="p-2 text-right">{p(r.price)}{r.stale ? " *" : ""}</td><td className="p-2 text-right">${f(r.value)}</td><td className="p-2 text-right">{f(r.weight * 100, 1)}%</td><td className={`p-2 text-right ${tone(r.price - r.entryPrice)}`}>{f((r.price / r.entryPrice - 1) * 100)}%</td></tr>)}</tbody>
+          <td className="p-2 font-medium">{names[r.id] ?? "—"}</td><td className="p-2 font-semibold text-muted-foreground notranslate">{r.symbol}</td><td className={`p-2 text-right tabular-nums transition-colors duration-700 ${dir[r.id] === "up" ? "bg-emerald-500/15 text-emerald-500" : dir[r.id] === "down" ? "bg-red-500/15 text-red-500" : ""}`}>{p(r.price)}{r.stale ? " *" : ""}</td><td className="hidden p-2 text-right tabular-nums md:table-cell">{mc(caps[r.id])}</td><td className="hidden p-2 text-right sm:table-cell">{f(r.units, r.units < 10 ? 4 : 0)}</td><td className="p-2 text-right">{p(r.entryPrice)}</td><td className="hidden p-2 text-right sm:table-cell">${f(r.value)}</td><td className="p-2 text-right">{f(r.weight * 100, 1)}%</td><td className={`p-2 text-right ${tone(r.price - r.entryPrice)}`}>{f((r.price / r.entryPrice - 1) * 100)}%</td><td className={`p-2 text-right font-medium ${tone(r.price - r.entryPrice)}`}>{f(((r.price - r.entryPrice) * r.units / cap) * 100, 3)}%</td></tr>)}</tbody>
       </table></div>
-      <p className="mt-3 text-[11px] text-muted-foreground">Modeled portfolio, not real holdings or custody: $1M split 50% Canton Coin and 50% equally across the day-1 basket, units fixed at day-1 entry prices and marked to live market prices{updated ? ` (last price ${updated.toLocaleTimeString()})` : ""}. * = live quote missing, entry price used.</p>
+      <p className="mt-3 text-[11px] text-muted-foreground">Modeled portfolio, not real holdings or custody: $1M split 50% Canton Coin and 50% equally across the day-1 basket, units fixed at day-1 entry prices and marked to live market prices{updated ? ` (last price ${updated.toLocaleTimeString()})` : ""}. Weighted return = that token's gain or loss as a share of the $1M start, so the column adds up to the portfolio return. * = live quote missing, entry price used.</p>
     </CardContent></Card>
   );
 }
