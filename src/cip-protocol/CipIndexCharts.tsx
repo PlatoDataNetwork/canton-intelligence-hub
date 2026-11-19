@@ -27,7 +27,7 @@ export function downloadObservation() {
   URL.revokeObjectURL(url);
 }
 
-export function CipIndexCharts() {
+export function CipIndexCharts({ showContribution = true }: { showContribution?: boolean } = {}) {
   const [range, setRange] = useState("All");
   const [compare, setCompare] = useState(false);
   const [enabled, setEnabled] = useState<string[]>(["CC", "LINK", "CBTC"]);
@@ -90,7 +90,7 @@ export function CipIndexCharts() {
       <div className="grid grid-cols-2 gap-4 border-t border-border pt-4 sm:grid-cols-4">{[["Index value", fmt(level)], ["Since previous close", prev ? `${level >= prev ? "+" : ""}${((level / prev - 1) * 100).toFixed(2)}%` : "Unavailable"], ["High · range", fmt(high)], ["Max drawdown", rows.length > 1 ? `${dd < -5e-5 ? (dd * 100).toFixed(2) : "0.00"}%` : "Insufficient history"]].map(([label, value]) => <div key={label}><p className="text-[11px] text-muted-foreground">{label}</p><p className="mt-1 text-sm font-semibold tabular-nums">{value}</p></div>)}</div>
       <p className="mt-4 text-[11px] text-muted-foreground">Component lines are each coin's own price indexed to 100 at inception; they are not CIP basket performance. Refreshes every 30 seconds.</p>
     </div>
-    <WeightedContribution live={live} />
+    {showContribution && <WeightedContribution live={live} />}
   </div>;
 }
 
@@ -161,4 +161,10 @@ function WeightedContribution({ live }: { live: LiveCip | null }) {
     </div>
     <div className="mt-4 hidden flex-wrap gap-2 sm:flex">{rows.map((r) => <Badge variant="outline" key={r.symbol} className="tabular-nums">{r.symbol} · {(r.weight * 100).toFixed(2)}%</Badge>)}</div>
   </div>;
+}
+
+/** Standalone weighted-contribution bars (used in the Constituents tab). */
+export function CipContribution() {
+  const live = useLiveCip(15_000);
+  return <WeightedContribution live={live} />;
 }
