@@ -14,7 +14,6 @@ const HEADER_LINKS = [
   { to: "/research", label: "Research" },
   { to: "/intelligence", label: "Intelligence" },
   { to: "/app/graph", label: "MindMap", app: true },
-  { to: "/app/roadmap", label: "Roadmap", app: true },
   { to: "/api-docs", label: "API" },
 ] as const;
 
