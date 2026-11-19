@@ -13,12 +13,15 @@ const HEADER_LINKS = [
   { to: "/app/index", label: "Canton Index", app: true },
   { to: "/research", label: "Research" },
   { to: "/intelligence", label: "Intelligence" },
+  { to: "/ask", label: "Ask" },
   { to: "/app/graph", label: "MindMap", app: true },
   { to: "/api-docs", label: "API" },
 ] as const;
 
 const LINKS = [
   ...HEADER_LINKS.slice(0, 5),
+  { to: "/projects", label: "Projects" },
+  { to: "/signals", label: "Signals" },
   { to: "/app/calendar", label: "Calendar", app: true },
   { to: "/app/community", label: "Community", app: true },
   { to: "/disclaimer", label: "Disclaimer" },

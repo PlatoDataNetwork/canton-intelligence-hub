@@ -14,6 +14,7 @@ import { Route as SplatRouteImport } from './routes/$'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as ApiDocsRouteImport } from './routes/api-docs'
 import { Route as AppRouteImport } from './routes/app'
+import { Route as AskRouteImport } from './routes/ask'
 import { Route as CipIndexRouteImport } from './routes/cip-index'
 import { Route as CipxIndexRouteImport } from './routes/cipx-index'
 import { Route as CommunityRouteImport } from './routes/community'
@@ -22,8 +23,10 @@ import { Route as EcosystemRouteImport } from './routes/ecosystem'
 import { Route as FeedRouteImport } from './routes/feed'
 import { Route as IntelligenceRouteImport } from './routes/intelligence'
 import { Route as McpRouteImport } from './routes/mcp'
+import { Route as ProjectsRouteImport } from './routes/projects'
 import { Route as ProposalRouteImport } from './routes/proposal'
 import { Route as ResearchRouteImport } from './routes/research'
+import { Route as SignalsRouteImport } from './routes/signals'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as AppChar91indexChar93RouteImport } from './routes/app.[index]'
 import { Route as Char91DotwellKnownChar93OauthProtectedResourceRouteImport } from './routes/[.well-known]/oauth-protected-resource'
@@ -44,7 +47,10 @@ import { Route as AppSearchRouteImport } from './routes/app.search'
 import { Route as AppValidatorsRouteImport } from './routes/app.validators'
 import { Route as FeedSlugRouteImport } from './routes/feed_.$slug'
 import { Route as IntelligenceSlugRouteImport } from './routes/intelligence_.$slug'
+import { Route as ProjectsIndexRouteImport } from './routes/projects.index'
+import { Route as ProjectsSlugRouteImport } from './routes/projects.$slug'
 import { Route as ApiPublicAgentProxyRouteImport } from './routes/api/public/agent-proxy'
+import { Route as ApiPublicAgentsRouteImport } from './routes/api/public/agents'
 import { Route as ApiPublicAnalystChatRouteImport } from './routes/api/public/analyst-chat'
 import { Route as ApiPublicCalendarEventsRouteImport } from './routes/api/public/calendar-events'
 import { Route as ApiPublicCalendarSyncRouteImport } from './routes/api/public/calendar-sync'
@@ -52,6 +58,7 @@ import { Route as ApiPublicCalendarDoticsRouteImport } from './routes/api/public
 import { Route as ApiPublicCantonArticleRouteImport } from './routes/api/public/canton-article'
 import { Route as ApiPublicCantonFeedRouteImport } from './routes/api/public/canton-feed'
 import { Route as ApiPublicCantonIndexRouteImport } from './routes/api/public/canton-index'
+import { Route as ApiPublicChatRouteImport } from './routes/api/public/chat'
 import { Route as ApiPublicCipCompareRouteImport } from './routes/api/public/cip-compare'
 import { Route as ApiPublicCipPortfolioRouteImport } from './routes/api/public/cip-portfolio'
 import { Route as ApiPublicCipSyncRouteImport } from './routes/api/public/cip-sync'
@@ -60,12 +67,15 @@ import { Route as ApiPublicFeedItemsRouteImport } from './routes/api/public/feed
 import { Route as ApiPublicFeedRewriteRouteImport } from './routes/api/public/feed-rewrite'
 import { Route as ApiPublicFeedStoryRouteImport } from './routes/api/public/feed-story'
 import { Route as ApiPublicFeedSyncRouteImport } from './routes/api/public/feed-sync'
+import { Route as ApiPublicHealthRouteImport } from './routes/api/public/health'
 import { Route as ApiPublicMarketDataRouteImport } from './routes/api/public/market-data'
+import { Route as ApiPublicProjectsRouteImport } from './routes/api/public/projects'
 import { Route as ApiPublicRegistryAdditionsRouteImport } from './routes/api/public/registry-additions'
 import { Route as ApiPublicRegistrySyncRouteImport } from './routes/api/public/registry-sync'
 import { Route as ApiPublicResearchRouteImport } from './routes/api/public/research'
 import { Route as ApiPublicResearchSearchRouteImport } from './routes/api/public/research-search'
 import { Route as ApiPublicResearchSuggestRouteImport } from './routes/api/public/research-suggest'
+import { Route as ApiPublicSignalsRouteImport } from './routes/api/public/signals'
 import { Route as ApiPublicWhitepaperPdfRouteImport } from './routes/api/public/whitepaper-pdf'
 import { Route as AppCipMediaIndexRouteImport } from './routes/app.cip-media.index'
 import { Route as AppCipMediaChannelRouteImport } from './routes/app.cip-media.$channel'
@@ -105,6 +115,11 @@ const ApiDocsRoute = ApiDocsRouteImport.update({
 const AppRoute = AppRouteImport.update({
   id: '/app',
   path: '/app',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AskRoute = AskRouteImport.update({
+  id: '/ask',
+  path: '/ask',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CipIndexRoute = CipIndexRouteImport.update({
@@ -147,6 +162,11 @@ const McpRoute = McpRouteImport.update({
   path: '/mcp',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ProjectsRoute = ProjectsRouteImport.update({
+  id: '/projects',
+  path: '/projects',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProposalRoute = ProposalRouteImport.update({
   id: '/proposal',
   path: '/proposal',
@@ -155,6 +175,11 @@ const ProposalRoute = ProposalRouteImport.update({
 const ResearchRoute = ResearchRouteImport.update({
   id: '/research',
   path: '/research',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SignalsRoute = SignalsRouteImport.update({
+  id: '/signals',
+  path: '/signals',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
@@ -258,9 +283,24 @@ const IntelligenceSlugRoute = IntelligenceSlugRouteImport.update({
   path: '/intelligence/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ProjectsIndexRoute = ProjectsIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => ProjectsRoute,
+} as any)
+const ProjectsSlugRoute = ProjectsSlugRouteImport.update({
+  id: '/$slug',
+  path: '/$slug',
+  getParentRoute: () => ProjectsRoute,
+} as any)
 const ApiPublicAgentProxyRoute = ApiPublicAgentProxyRouteImport.update({
   id: '/api/public/agent-proxy',
   path: '/api/public/agent-proxy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicAgentsRoute = ApiPublicAgentsRouteImport.update({
+  id: '/api/public/agents',
+  path: '/api/public/agents',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiPublicAnalystChatRoute = ApiPublicAnalystChatRouteImport.update({
@@ -296,6 +336,11 @@ const ApiPublicCantonFeedRoute = ApiPublicCantonFeedRouteImport.update({
 const ApiPublicCantonIndexRoute = ApiPublicCantonIndexRouteImport.update({
   id: '/api/public/canton-index',
   path: '/api/public/canton-index',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicChatRoute = ApiPublicChatRouteImport.update({
+  id: '/api/public/chat',
+  path: '/api/public/chat',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiPublicCipCompareRoute = ApiPublicCipCompareRouteImport.update({
@@ -338,9 +383,19 @@ const ApiPublicFeedSyncRoute = ApiPublicFeedSyncRouteImport.update({
   path: '/api/public/feed-sync',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicHealthRoute = ApiPublicHealthRouteImport.update({
+  id: '/api/public/health',
+  path: '/api/public/health',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicMarketDataRoute = ApiPublicMarketDataRouteImport.update({
   id: '/api/public/market-data',
   path: '/api/public/market-data',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicProjectsRoute = ApiPublicProjectsRouteImport.update({
+  id: '/api/public/projects',
+  path: '/api/public/projects',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiPublicRegistryAdditionsRoute =
@@ -370,6 +425,11 @@ const ApiPublicResearchSuggestRoute =
     path: '/api/public/research-suggest',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiPublicSignalsRoute = ApiPublicSignalsRouteImport.update({
+  id: '/api/public/signals',
+  path: '/api/public/signals',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicWhitepaperPdfRoute = ApiPublicWhitepaperPdfRouteImport.update({
   id: '/api/public/whitepaper-pdf',
   path: '/api/public/whitepaper-pdf',
@@ -452,6 +512,7 @@ export interface FileRoutesByFullPath {
   '/about': typeof AboutRoute
   '/api-docs': typeof ApiDocsRoute
   '/app': typeof AppRouteWithChildren
+  '/ask': typeof AskRoute
   '/cip-index': typeof CipIndexRoute
   '/cipx-index': typeof CipxIndexRoute
   '/community': typeof CommunityRoute
@@ -460,8 +521,10 @@ export interface FileRoutesByFullPath {
   '/feed': typeof FeedRoute
   '/intelligence': typeof IntelligenceRoute
   '/mcp': typeof McpRoute
+  '/projects': typeof ProjectsRouteWithChildren
   '/proposal': typeof ProposalRoute
   '/research': typeof ResearchRoute
+  '/signals': typeof SignalsRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/api/agent': typeof ApiAgentRoute
@@ -481,8 +544,11 @@ export interface FileRoutesByFullPath {
   '/app/validators': typeof AppValidatorsRoute
   '/feed/$slug': typeof FeedSlugRoute
   '/intelligence/$slug': typeof IntelligenceSlugRoute
+  '/projects/$slug': typeof ProjectsSlugRoute
   '/app/': typeof AppIndexRoute
+  '/projects/': typeof ProjectsIndexRoute
   '/api/public/agent-proxy': typeof ApiPublicAgentProxyRoute
+  '/api/public/agents': typeof ApiPublicAgentsRoute
   '/api/public/analyst-chat': typeof ApiPublicAnalystChatRoute
   '/api/public/calendar-events': typeof ApiPublicCalendarEventsRoute
   '/api/public/calendar-sync': typeof ApiPublicCalendarSyncRoute
@@ -490,6 +556,7 @@ export interface FileRoutesByFullPath {
   '/api/public/canton-article': typeof ApiPublicCantonArticleRoute
   '/api/public/canton-feed': typeof ApiPublicCantonFeedRoute
   '/api/public/canton-index': typeof ApiPublicCantonIndexRoute
+  '/api/public/chat': typeof ApiPublicChatRoute
   '/api/public/cip-compare': typeof ApiPublicCipCompareRoute
   '/api/public/cip-portfolio': typeof ApiPublicCipPortfolioRoute
   '/api/public/cip-sync': typeof ApiPublicCipSyncRoute
@@ -498,12 +565,15 @@ export interface FileRoutesByFullPath {
   '/api/public/feed-rewrite': typeof ApiPublicFeedRewriteRoute
   '/api/public/feed-story': typeof ApiPublicFeedStoryRoute
   '/api/public/feed-sync': typeof ApiPublicFeedSyncRoute
+  '/api/public/health': typeof ApiPublicHealthRoute
   '/api/public/market-data': typeof ApiPublicMarketDataRoute
+  '/api/public/projects': typeof ApiPublicProjectsRoute
   '/api/public/registry-additions': typeof ApiPublicRegistryAdditionsRoute
   '/api/public/registry-sync': typeof ApiPublicRegistrySyncRoute
   '/api/public/research': typeof ApiPublicResearchRoute
   '/api/public/research-search': typeof ApiPublicResearchSearchRoute
   '/api/public/research-suggest': typeof ApiPublicResearchSuggestRoute
+  '/api/public/signals': typeof ApiPublicSignalsRoute
   '/api/public/whitepaper-pdf': typeof ApiPublicWhitepaperPdfRoute
   '/app/cip-media/$channel': typeof AppCipMediaChannelRoute
   '/app/developers/$devId': typeof AppDevelopersDevIdRoute
@@ -525,6 +595,7 @@ export interface FileRoutesByTo {
   '/$': typeof SplatRoute
   '/about': typeof AboutRoute
   '/api-docs': typeof ApiDocsRoute
+  '/ask': typeof AskRoute
   '/cip-index': typeof CipIndexRoute
   '/cipx-index': typeof CipxIndexRoute
   '/community': typeof CommunityRoute
@@ -535,6 +606,7 @@ export interface FileRoutesByTo {
   '/mcp': typeof McpRoute
   '/proposal': typeof ProposalRoute
   '/research': typeof ResearchRoute
+  '/signals': typeof SignalsRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/api/agent': typeof ApiAgentRoute
@@ -554,8 +626,11 @@ export interface FileRoutesByTo {
   '/app/validators': typeof AppValidatorsRoute
   '/feed/$slug': typeof FeedSlugRoute
   '/intelligence/$slug': typeof IntelligenceSlugRoute
+  '/projects/$slug': typeof ProjectsSlugRoute
   '/app': typeof AppIndexRoute
+  '/projects': typeof ProjectsIndexRoute
   '/api/public/agent-proxy': typeof ApiPublicAgentProxyRoute
+  '/api/public/agents': typeof ApiPublicAgentsRoute
   '/api/public/analyst-chat': typeof ApiPublicAnalystChatRoute
   '/api/public/calendar-events': typeof ApiPublicCalendarEventsRoute
   '/api/public/calendar-sync': typeof ApiPublicCalendarSyncRoute
@@ -563,6 +638,7 @@ export interface FileRoutesByTo {
   '/api/public/canton-article': typeof ApiPublicCantonArticleRoute
   '/api/public/canton-feed': typeof ApiPublicCantonFeedRoute
   '/api/public/canton-index': typeof ApiPublicCantonIndexRoute
+  '/api/public/chat': typeof ApiPublicChatRoute
   '/api/public/cip-compare': typeof ApiPublicCipCompareRoute
   '/api/public/cip-portfolio': typeof ApiPublicCipPortfolioRoute
   '/api/public/cip-sync': typeof ApiPublicCipSyncRoute
@@ -571,12 +647,15 @@ export interface FileRoutesByTo {
   '/api/public/feed-rewrite': typeof ApiPublicFeedRewriteRoute
   '/api/public/feed-story': typeof ApiPublicFeedStoryRoute
   '/api/public/feed-sync': typeof ApiPublicFeedSyncRoute
+  '/api/public/health': typeof ApiPublicHealthRoute
   '/api/public/market-data': typeof ApiPublicMarketDataRoute
+  '/api/public/projects': typeof ApiPublicProjectsRoute
   '/api/public/registry-additions': typeof ApiPublicRegistryAdditionsRoute
   '/api/public/registry-sync': typeof ApiPublicRegistrySyncRoute
   '/api/public/research': typeof ApiPublicResearchRoute
   '/api/public/research-search': typeof ApiPublicResearchSearchRoute
   '/api/public/research-suggest': typeof ApiPublicResearchSuggestRoute
+  '/api/public/signals': typeof ApiPublicSignalsRoute
   '/api/public/whitepaper-pdf': typeof ApiPublicWhitepaperPdfRoute
   '/app/cip-media/$channel': typeof AppCipMediaChannelRoute
   '/app/developers/$devId': typeof AppDevelopersDevIdRoute
@@ -600,6 +679,7 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/api-docs': typeof ApiDocsRoute
   '/app': typeof AppRouteWithChildren
+  '/ask': typeof AskRoute
   '/cip-index': typeof CipIndexRoute
   '/cipx-index': typeof CipxIndexRoute
   '/community': typeof CommunityRoute
@@ -608,8 +688,10 @@ export interface FileRoutesById {
   '/feed': typeof FeedRoute
   '/intelligence': typeof IntelligenceRoute
   '/mcp': typeof McpRoute
+  '/projects': typeof ProjectsRouteWithChildren
   '/proposal': typeof ProposalRoute
   '/research': typeof ResearchRoute
+  '/signals': typeof SignalsRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/api/agent': typeof ApiAgentRoute
@@ -629,8 +711,11 @@ export interface FileRoutesById {
   '/app/validators': typeof AppValidatorsRoute
   '/feed_/$slug': typeof FeedSlugRoute
   '/intelligence_/$slug': typeof IntelligenceSlugRoute
+  '/projects/$slug': typeof ProjectsSlugRoute
   '/app/': typeof AppIndexRoute
+  '/projects/': typeof ProjectsIndexRoute
   '/api/public/agent-proxy': typeof ApiPublicAgentProxyRoute
+  '/api/public/agents': typeof ApiPublicAgentsRoute
   '/api/public/analyst-chat': typeof ApiPublicAnalystChatRoute
   '/api/public/calendar-events': typeof ApiPublicCalendarEventsRoute
   '/api/public/calendar-sync': typeof ApiPublicCalendarSyncRoute
@@ -638,6 +723,7 @@ export interface FileRoutesById {
   '/api/public/canton-article': typeof ApiPublicCantonArticleRoute
   '/api/public/canton-feed': typeof ApiPublicCantonFeedRoute
   '/api/public/canton-index': typeof ApiPublicCantonIndexRoute
+  '/api/public/chat': typeof ApiPublicChatRoute
   '/api/public/cip-compare': typeof ApiPublicCipCompareRoute
   '/api/public/cip-portfolio': typeof ApiPublicCipPortfolioRoute
   '/api/public/cip-sync': typeof ApiPublicCipSyncRoute
@@ -646,12 +732,15 @@ export interface FileRoutesById {
   '/api/public/feed-rewrite': typeof ApiPublicFeedRewriteRoute
   '/api/public/feed-story': typeof ApiPublicFeedStoryRoute
   '/api/public/feed-sync': typeof ApiPublicFeedSyncRoute
+  '/api/public/health': typeof ApiPublicHealthRoute
   '/api/public/market-data': typeof ApiPublicMarketDataRoute
+  '/api/public/projects': typeof ApiPublicProjectsRoute
   '/api/public/registry-additions': typeof ApiPublicRegistryAdditionsRoute
   '/api/public/registry-sync': typeof ApiPublicRegistrySyncRoute
   '/api/public/research': typeof ApiPublicResearchRoute
   '/api/public/research-search': typeof ApiPublicResearchSearchRoute
   '/api/public/research-suggest': typeof ApiPublicResearchSuggestRoute
+  '/api/public/signals': typeof ApiPublicSignalsRoute
   '/api/public/whitepaper-pdf': typeof ApiPublicWhitepaperPdfRoute
   '/app/cip-media/$channel': typeof AppCipMediaChannelRoute
   '/app/developers/$devId': typeof AppDevelopersDevIdRoute
@@ -676,6 +765,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/api-docs'
     | '/app'
+    | '/ask'
     | '/cip-index'
     | '/cipx-index'
     | '/community'
@@ -684,8 +774,10 @@ export interface FileRouteTypes {
     | '/feed'
     | '/intelligence'
     | '/mcp'
+    | '/projects'
     | '/proposal'
     | '/research'
+    | '/signals'
     | '/sitemap.xml'
     | '/.well-known/oauth-protected-resource'
     | '/api/agent'
@@ -705,8 +797,11 @@ export interface FileRouteTypes {
     | '/app/validators'
     | '/feed/$slug'
     | '/intelligence/$slug'
+    | '/projects/$slug'
     | '/app/'
+    | '/projects/'
     | '/api/public/agent-proxy'
+    | '/api/public/agents'
     | '/api/public/analyst-chat'
     | '/api/public/calendar-events'
     | '/api/public/calendar-sync'
@@ -714,6 +809,7 @@ export interface FileRouteTypes {
     | '/api/public/canton-article'
     | '/api/public/canton-feed'
     | '/api/public/canton-index'
+    | '/api/public/chat'
     | '/api/public/cip-compare'
     | '/api/public/cip-portfolio'
     | '/api/public/cip-sync'
@@ -722,12 +818,15 @@ export interface FileRouteTypes {
     | '/api/public/feed-rewrite'
     | '/api/public/feed-story'
     | '/api/public/feed-sync'
+    | '/api/public/health'
     | '/api/public/market-data'
+    | '/api/public/projects'
     | '/api/public/registry-additions'
     | '/api/public/registry-sync'
     | '/api/public/research'
     | '/api/public/research-search'
     | '/api/public/research-suggest'
+    | '/api/public/signals'
     | '/api/public/whitepaper-pdf'
     | '/app/cip-media/$channel'
     | '/app/developers/$devId'
@@ -749,6 +848,7 @@ export interface FileRouteTypes {
     | '/$'
     | '/about'
     | '/api-docs'
+    | '/ask'
     | '/cip-index'
     | '/cipx-index'
     | '/community'
@@ -759,6 +859,7 @@ export interface FileRouteTypes {
     | '/mcp'
     | '/proposal'
     | '/research'
+    | '/signals'
     | '/sitemap.xml'
     | '/.well-known/oauth-protected-resource'
     | '/api/agent'
@@ -778,8 +879,11 @@ export interface FileRouteTypes {
     | '/app/validators'
     | '/feed/$slug'
     | '/intelligence/$slug'
+    | '/projects/$slug'
     | '/app'
+    | '/projects'
     | '/api/public/agent-proxy'
+    | '/api/public/agents'
     | '/api/public/analyst-chat'
     | '/api/public/calendar-events'
     | '/api/public/calendar-sync'
@@ -787,6 +891,7 @@ export interface FileRouteTypes {
     | '/api/public/canton-article'
     | '/api/public/canton-feed'
     | '/api/public/canton-index'
+    | '/api/public/chat'
     | '/api/public/cip-compare'
     | '/api/public/cip-portfolio'
     | '/api/public/cip-sync'
@@ -795,12 +900,15 @@ export interface FileRouteTypes {
     | '/api/public/feed-rewrite'
     | '/api/public/feed-story'
     | '/api/public/feed-sync'
+    | '/api/public/health'
     | '/api/public/market-data'
+    | '/api/public/projects'
     | '/api/public/registry-additions'
     | '/api/public/registry-sync'
     | '/api/public/research'
     | '/api/public/research-search'
     | '/api/public/research-suggest'
+    | '/api/public/signals'
     | '/api/public/whitepaper-pdf'
     | '/app/cip-media/$channel'
     | '/app/developers/$devId'
@@ -823,6 +931,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/api-docs'
     | '/app'
+    | '/ask'
     | '/cip-index'
     | '/cipx-index'
     | '/community'
@@ -831,8 +940,10 @@ export interface FileRouteTypes {
     | '/feed'
     | '/intelligence'
     | '/mcp'
+    | '/projects'
     | '/proposal'
     | '/research'
+    | '/signals'
     | '/sitemap.xml'
     | '/.well-known/oauth-protected-resource'
     | '/api/agent'
@@ -852,8 +963,11 @@ export interface FileRouteTypes {
     | '/app/validators'
     | '/feed_/$slug'
     | '/intelligence_/$slug'
+    | '/projects/$slug'
     | '/app/'
+    | '/projects/'
     | '/api/public/agent-proxy'
+    | '/api/public/agents'
     | '/api/public/analyst-chat'
     | '/api/public/calendar-events'
     | '/api/public/calendar-sync'
@@ -861,6 +975,7 @@ export interface FileRouteTypes {
     | '/api/public/canton-article'
     | '/api/public/canton-feed'
     | '/api/public/canton-index'
+    | '/api/public/chat'
     | '/api/public/cip-compare'
     | '/api/public/cip-portfolio'
     | '/api/public/cip-sync'
@@ -869,12 +984,15 @@ export interface FileRouteTypes {
     | '/api/public/feed-rewrite'
     | '/api/public/feed-story'
     | '/api/public/feed-sync'
+    | '/api/public/health'
     | '/api/public/market-data'
+    | '/api/public/projects'
     | '/api/public/registry-additions'
     | '/api/public/registry-sync'
     | '/api/public/research'
     | '/api/public/research-search'
     | '/api/public/research-suggest'
+    | '/api/public/signals'
     | '/api/public/whitepaper-pdf'
     | '/app/cip-media/$channel'
     | '/app/developers/$devId'
@@ -898,6 +1016,7 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   ApiDocsRoute: typeof ApiDocsRoute
   AppRoute: typeof AppRouteWithChildren
+  AskRoute: typeof AskRoute
   CipIndexRoute: typeof CipIndexRoute
   CipxIndexRoute: typeof CipxIndexRoute
   CommunityRoute: typeof CommunityRoute
@@ -906,14 +1025,17 @@ export interface RootRouteChildren {
   FeedRoute: typeof FeedRoute
   IntelligenceRoute: typeof IntelligenceRoute
   McpRoute: typeof McpRoute
+  ProjectsRoute: typeof ProjectsRouteWithChildren
   ProposalRoute: typeof ProposalRoute
   ResearchRoute: typeof ResearchRoute
+  SignalsRoute: typeof SignalsRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   Char91DotwellKnownChar93OauthProtectedResourceRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   ApiAgentRoute: typeof ApiAgentRoute
   FeedSlugRoute: typeof FeedSlugRoute
   IntelligenceSlugRoute: typeof IntelligenceSlugRoute
   ApiPublicAgentProxyRoute: typeof ApiPublicAgentProxyRoute
+  ApiPublicAgentsRoute: typeof ApiPublicAgentsRoute
   ApiPublicAnalystChatRoute: typeof ApiPublicAnalystChatRoute
   ApiPublicCalendarEventsRoute: typeof ApiPublicCalendarEventsRoute
   ApiPublicCalendarSyncRoute: typeof ApiPublicCalendarSyncRoute
@@ -921,6 +1043,7 @@ export interface RootRouteChildren {
   ApiPublicCantonArticleRoute: typeof ApiPublicCantonArticleRoute
   ApiPublicCantonFeedRoute: typeof ApiPublicCantonFeedRoute
   ApiPublicCantonIndexRoute: typeof ApiPublicCantonIndexRoute
+  ApiPublicChatRoute: typeof ApiPublicChatRoute
   ApiPublicCipCompareRoute: typeof ApiPublicCipCompareRoute
   ApiPublicCipPortfolioRoute: typeof ApiPublicCipPortfolioRoute
   ApiPublicCipSyncRoute: typeof ApiPublicCipSyncRoute
@@ -929,12 +1052,15 @@ export interface RootRouteChildren {
   ApiPublicFeedRewriteRoute: typeof ApiPublicFeedRewriteRoute
   ApiPublicFeedStoryRoute: typeof ApiPublicFeedStoryRoute
   ApiPublicFeedSyncRoute: typeof ApiPublicFeedSyncRoute
+  ApiPublicHealthRoute: typeof ApiPublicHealthRoute
   ApiPublicMarketDataRoute: typeof ApiPublicMarketDataRoute
+  ApiPublicProjectsRoute: typeof ApiPublicProjectsRoute
   ApiPublicRegistryAdditionsRoute: typeof ApiPublicRegistryAdditionsRoute
   ApiPublicRegistrySyncRoute: typeof ApiPublicRegistrySyncRoute
   ApiPublicResearchRoute: typeof ApiPublicResearchRoute
   ApiPublicResearchSearchRoute: typeof ApiPublicResearchSearchRoute
   ApiPublicResearchSuggestRoute: typeof ApiPublicResearchSuggestRoute
+  ApiPublicSignalsRoute: typeof ApiPublicSignalsRoute
   ApiPublicWhitepaperPdfRoute: typeof ApiPublicWhitepaperPdfRoute
   ApiPublicAiProxySplatRoute: typeof ApiPublicAiProxySplatRoute
   ApiPublicSipFnRoute: typeof ApiPublicSipFnRoute
@@ -975,6 +1101,13 @@ declare module '@tanstack/react-router' {
       path: '/app'
       fullPath: '/app'
       preLoaderRoute: typeof AppRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ask': {
+      id: '/ask'
+      path: '/ask'
+      fullPath: '/ask'
+      preLoaderRoute: typeof AskRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/cip-index': {
@@ -1033,6 +1166,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof McpRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/projects': {
+      id: '/projects'
+      path: '/projects'
+      fullPath: '/projects'
+      preLoaderRoute: typeof ProjectsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/proposal': {
       id: '/proposal'
       path: '/proposal'
@@ -1045,6 +1185,13 @@ declare module '@tanstack/react-router' {
       path: '/research'
       fullPath: '/research'
       preLoaderRoute: typeof ResearchRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/signals': {
+      id: '/signals'
+      path: '/signals'
+      fullPath: '/signals'
+      preLoaderRoute: typeof SignalsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/sitemap.xml': {
@@ -1187,11 +1334,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IntelligenceSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/projects/': {
+      id: '/projects/'
+      path: '/'
+      fullPath: '/projects/'
+      preLoaderRoute: typeof ProjectsIndexRouteImport
+      parentRoute: typeof ProjectsRoute
+    }
+    '/projects/$slug': {
+      id: '/projects/$slug'
+      path: '/$slug'
+      fullPath: '/projects/$slug'
+      preLoaderRoute: typeof ProjectsSlugRouteImport
+      parentRoute: typeof ProjectsRoute
+    }
     '/api/public/agent-proxy': {
       id: '/api/public/agent-proxy'
       path: '/api/public/agent-proxy'
       fullPath: '/api/public/agent-proxy'
       preLoaderRoute: typeof ApiPublicAgentProxyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/agents': {
+      id: '/api/public/agents'
+      path: '/api/public/agents'
+      fullPath: '/api/public/agents'
+      preLoaderRoute: typeof ApiPublicAgentsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/public/analyst-chat': {
@@ -1241,6 +1409,13 @@ declare module '@tanstack/react-router' {
       path: '/api/public/canton-index'
       fullPath: '/api/public/canton-index'
       preLoaderRoute: typeof ApiPublicCantonIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/chat': {
+      id: '/api/public/chat'
+      path: '/api/public/chat'
+      fullPath: '/api/public/chat'
+      preLoaderRoute: typeof ApiPublicChatRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/public/cip-compare': {
@@ -1299,11 +1474,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicFeedSyncRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/health': {
+      id: '/api/public/health'
+      path: '/api/public/health'
+      fullPath: '/api/public/health'
+      preLoaderRoute: typeof ApiPublicHealthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/market-data': {
       id: '/api/public/market-data'
       path: '/api/public/market-data'
       fullPath: '/api/public/market-data'
       preLoaderRoute: typeof ApiPublicMarketDataRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/projects': {
+      id: '/api/public/projects'
+      path: '/api/public/projects'
+      fullPath: '/api/public/projects'
+      preLoaderRoute: typeof ApiPublicProjectsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/public/registry-additions': {
@@ -1339,6 +1528,13 @@ declare module '@tanstack/react-router' {
       path: '/api/public/research-suggest'
       fullPath: '/api/public/research-suggest'
       preLoaderRoute: typeof ApiPublicResearchSuggestRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/signals': {
+      id: '/api/public/signals'
+      path: '/api/public/signals'
+      fullPath: '/api/public/signals'
+      preLoaderRoute: typeof ApiPublicSignalsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/public/whitepaper-pdf': {
@@ -1511,12 +1707,27 @@ const AppRouteChildren: AppRouteChildren = {
 
 const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)
 
+interface ProjectsRouteChildren {
+  ProjectsSlugRoute: typeof ProjectsSlugRoute
+  ProjectsIndexRoute: typeof ProjectsIndexRoute
+}
+
+const ProjectsRouteChildren: ProjectsRouteChildren = {
+  ProjectsSlugRoute: ProjectsSlugRoute,
+  ProjectsIndexRoute: ProjectsIndexRoute,
+}
+
+const ProjectsRouteWithChildren = ProjectsRoute._addFileChildren(
+  ProjectsRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   SplatRoute: SplatRoute,
   AboutRoute: AboutRoute,
   ApiDocsRoute: ApiDocsRoute,
   AppRoute: AppRouteWithChildren,
+  AskRoute: AskRoute,
   CipIndexRoute: CipIndexRoute,
   CipxIndexRoute: CipxIndexRoute,
   CommunityRoute: CommunityRoute,
@@ -1525,8 +1736,10 @@ const rootRouteChildren: RootRouteChildren = {
   FeedRoute: FeedRoute,
   IntelligenceRoute: IntelligenceRoute,
   McpRoute: McpRoute,
+  ProjectsRoute: ProjectsRouteWithChildren,
   ProposalRoute: ProposalRoute,
   ResearchRoute: ResearchRoute,
+  SignalsRoute: SignalsRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   Char91DotwellKnownChar93OauthProtectedResourceRoute:
     Char91DotwellKnownChar93OauthProtectedResourceRoute,
@@ -1534,6 +1747,7 @@ const rootRouteChildren: RootRouteChildren = {
   FeedSlugRoute: FeedSlugRoute,
   IntelligenceSlugRoute: IntelligenceSlugRoute,
   ApiPublicAgentProxyRoute: ApiPublicAgentProxyRoute,
+  ApiPublicAgentsRoute: ApiPublicAgentsRoute,
   ApiPublicAnalystChatRoute: ApiPublicAnalystChatRoute,
   ApiPublicCalendarEventsRoute: ApiPublicCalendarEventsRoute,
   ApiPublicCalendarSyncRoute: ApiPublicCalendarSyncRoute,
@@ -1541,6 +1755,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicCantonArticleRoute: ApiPublicCantonArticleRoute,
   ApiPublicCantonFeedRoute: ApiPublicCantonFeedRoute,
   ApiPublicCantonIndexRoute: ApiPublicCantonIndexRoute,
+  ApiPublicChatRoute: ApiPublicChatRoute,
   ApiPublicCipCompareRoute: ApiPublicCipCompareRoute,
   ApiPublicCipPortfolioRoute: ApiPublicCipPortfolioRoute,
   ApiPublicCipSyncRoute: ApiPublicCipSyncRoute,
@@ -1549,12 +1764,15 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicFeedRewriteRoute: ApiPublicFeedRewriteRoute,
   ApiPublicFeedStoryRoute: ApiPublicFeedStoryRoute,
   ApiPublicFeedSyncRoute: ApiPublicFeedSyncRoute,
+  ApiPublicHealthRoute: ApiPublicHealthRoute,
   ApiPublicMarketDataRoute: ApiPublicMarketDataRoute,
+  ApiPublicProjectsRoute: ApiPublicProjectsRoute,
   ApiPublicRegistryAdditionsRoute: ApiPublicRegistryAdditionsRoute,
   ApiPublicRegistrySyncRoute: ApiPublicRegistrySyncRoute,
   ApiPublicResearchRoute: ApiPublicResearchRoute,
   ApiPublicResearchSearchRoute: ApiPublicResearchSearchRoute,
   ApiPublicResearchSuggestRoute: ApiPublicResearchSuggestRoute,
+  ApiPublicSignalsRoute: ApiPublicSignalsRoute,
   ApiPublicWhitepaperPdfRoute: ApiPublicWhitepaperPdfRoute,
   ApiPublicAiProxySplatRoute: ApiPublicAiProxySplatRoute,
   ApiPublicSipFnRoute: ApiPublicSipFnRoute,

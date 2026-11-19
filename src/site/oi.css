@@ -1,0 +1,48 @@
+/* Open Intelligence pages (Signals, Projects): site tokens, card layout. */
+.oi { max-width: 1240px; margin: 0 auto; padding: 48px 24px 80px; }
+.oi-head h1 { font-size: clamp(28px, 4vw, 44px); letter-spacing: -.03em; margin: 0; }
+.oi-head p { color: var(--s-ink2); margin: 10px 0 0; font-size: 16px; max-width: 640px; line-height: 1.6; }
+.oi-filters { display: flex; flex-wrap: wrap; gap: 10px; margin: 26px 0; }
+.oi-filters input, .oi-filters select { background: var(--s-panel); border: 1px solid var(--s-line); border-radius: 10px; color: var(--s-ink); padding: 9px 12px; font: inherit; font-size: 14px; }
+.oi-filters input:focus, .oi-filters select:focus { outline: none; border-color: var(--s-lime); }
+.oi-list { display: grid; gap: 12px; }
+.oi-sig { border: 1px solid var(--s-line); border-radius: 14px; background: var(--s-panel); padding: 16px 18px; cursor: pointer; text-align: left; width: 100%; color: inherit; font: inherit; }
+.oi-sig:hover { border-color: color-mix(in oklab, var(--s-lime) 50%, var(--s-line)); }
+.oi-sig-top { display: flex; justify-content: space-between; gap: 12px; font-size: 11px; text-transform: uppercase; letter-spacing: .12em; color: var(--s-ink3); }
+.oi-sig h3 { margin: 8px 0 6px; font-size: 17px; line-height: 1.35; }
+.oi-sig p { margin: 0; color: var(--s-ink2); font-size: 14px; line-height: 1.6; }
+.oi-sig-body { margin-top: 12px; border-top: 1px solid var(--s-line); padding-top: 12px; }
+.oi-sig-links { display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
+.oi-sig-links a { color: var(--s-lime); font-size: 13px; text-decoration: none; border: 1px solid var(--s-line); border-radius: 999px; padding: 4px 12px; }
+.oi-sig-links a:hover { border-color: var(--s-lime); }
+.oi-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+.oi-proj { display: flex; flex-direction: column; gap: 8px; border: 1px solid var(--s-line); border-radius: 14px; background: var(--s-panel); padding: 18px; text-decoration: none; color: inherit; }
+.oi-proj:hover { border-color: var(--s-lime); }
+.oi-proj b { font-size: 16px; }
+.oi-proj small { color: var(--s-ink3); text-transform: uppercase; letter-spacing: .12em; font-size: 10px; }
+.oi-proj p { margin: 0; color: var(--s-ink2); font-size: 13px; line-height: 1.55; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.oi-proj .oi-counts { margin-top: auto; display: flex; gap: 12px; font-size: 12px; color: var(--s-ink3); }
+.oi-pager { display: flex; gap: 10px; justify-content: center; align-items: center; margin-top: 26px; font-size: 13px; color: var(--s-ink3); }
+.oi-pager button { border: 1px solid var(--s-line); background: transparent; color: var(--s-ink); border-radius: 999px; padding: 8px 18px; cursor: pointer; font: inherit; font-size: 13px; }
+.oi-pager button:disabled { opacity: .4; cursor: default; }
+.oi-pager button:not(:disabled):hover { border-color: var(--s-lime); }
+.oi-empty { color: var(--s-ink3); padding: 40px 0; text-align: center; }
+
+/* Project detail */
+.oi-detail { max-width: 860px; margin: 0 auto; padding: 48px 24px 80px; }
+.oi-back { color: var(--s-ink2); font-size: 13px; text-decoration: none; }
+.oi-back:hover { color: var(--s-ink); }
+.oi-detail h1 { font-size: clamp(28px, 4vw, 40px); letter-spacing: -.03em; margin: 14px 0 6px; }
+.oi-detail .oi-cat { color: var(--s-ink3); text-transform: uppercase; letter-spacing: .14em; font-size: 11px; }
+.oi-detail .oi-desc { color: var(--s-ink2); line-height: 1.7; margin: 18px 0; }
+.oi-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.oi-links a { color: var(--s-lime); font-size: 13px; text-decoration: none; border: 1px solid var(--s-line); border-radius: 999px; padding: 5px 14px; }
+.oi-links a:hover { border-color: var(--s-lime); }
+.oi-sec { margin-top: 34px; }
+.oi-sec h2 { font-size: 20px; margin: 0 0 14px; letter-spacing: -.02em; }
+.oi-repo { display: flex; justify-content: space-between; align-items: center; gap: 12px; border: 1px solid var(--s-line); border-radius: 12px; padding: 12px 16px; margin-bottom: 8px; text-decoration: none; color: inherit; }
+.oi-repo:hover { border-color: var(--s-lime); }
+.oi-repo span { color: var(--s-ink3); font-size: 12px; flex: none; }
+.oi-minisig { display: block; border: 1px solid var(--s-line); border-radius: 12px; padding: 12px 16px; margin-bottom: 8px; text-decoration: none; color: inherit; }
+.oi-minisig:hover { border-color: var(--s-lime); }
+.oi-minisig small { display: block; color: var(--s-ink3); font-size: 11px; text-transform: uppercase; letter-spacing: .12em; margin-bottom: 4px; }

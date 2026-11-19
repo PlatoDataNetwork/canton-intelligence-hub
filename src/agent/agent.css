@@ -26,7 +26,33 @@ body.owa-docked .site { margin-right: var(--owa-dock); }
 .owa-err { color: var(--s-orange, #ff6a00); font-size: 13px; }
 .owa-src { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; font-size: 12px; }
 .owa-src span { width: 100%; color: var(--s-ink3); text-transform: uppercase; letter-spacing: .12em; font-size: 10px; }
-.owa-src a { border: 1px solid var(--s-line); border-radius: 999px; padding: 3px 10px; color: var(--s-ink2); text-decoration: none; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.owa-chip { display: inline-flex; align-items: center; gap: 6px; max-width: 100%; border: 1px solid var(--s-line); border-radius: 999px; padding: 3px 10px; background: transparent; color: var(--s-ink2); font-size: 12px; cursor: pointer; }
+.owa-chip i { font-style: normal; font-size: 10px; font-weight: 700; color: var(--s-lime); flex: none; }
+.owa-chip em { font-style: normal; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.owa-chip:hover { border-color: var(--s-lime); color: var(--s-ink); }
+
+/* Citation side panel: preview the cited source without leaving the chat */
+.owa-chat { position: relative; }
+.owa-srcpanel { position: absolute; inset: 0; z-index: 10; display: flex; flex-direction: column; background: var(--s-panel); animation: owa-in .25s ease; }
+.owa-srcpanel > header { display: flex; align-items: center; gap: 8px; padding: 12px 14px; border-bottom: 1px solid var(--s-line); }
+.owa-srcpanel > header > div { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.owa-srcpanel > header b { font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.owa-srcpanel > header span { font-size: 11px; color: var(--s-ink3); }
+.owa-srcpanel > header a { flex: none; font-size: 12px; color: var(--s-lime); text-decoration: none; border: 1px solid var(--s-line); border-radius: 999px; padding: 4px 10px; }
+.owa-srcpanel > header a:hover { border-color: var(--s-lime); }
+.owa-srcpanel > header button { flex: none; background: transparent; border: 0; color: var(--s-ink2); font-size: 18px; line-height: 1; cursor: pointer; padding: 4px 6px; }
+.owa-srcpanel > header button:hover { color: var(--s-ink); }
+.owa-srcpanel iframe { flex: 1; border: 0; background: #fff; }
+.owa-srcpanel-note { margin: 0; padding: 8px 14px; font-size: 11px; color: var(--s-ink3); border-top: 1px solid var(--s-line); }
+
+/* Full-height /ask page */
+.owa-page { height: calc(100dvh - 76px); display: flex; flex-direction: column; }
+.owa-page-in { flex: 1; min-height: 0; width: min(880px, 100%); margin: 0 auto; display: flex; flex-direction: column; padding: 0 20px; }
+.owa-page-head { padding: 22px 0 14px; }
+.owa-page-head h1 { font-size: clamp(22px, 3vw, 30px); letter-spacing: -.02em; margin: 0; }
+.owa-page-head p { margin: 6px 0 0; color: var(--s-ink2); font-size: 14px; }
+.owa-page .owa-chat { flex: 1; min-height: 0; border: 1px solid var(--s-line); border-radius: 16px; background: var(--s-panel); overflow: hidden; margin-bottom: 18px; }
+@media (max-width: 820px) { .owa-page { height: calc(100dvh - 68px); } }
 .owa-form { border-top: 1px solid var(--s-line); padding: 12px 14px; display: grid; gap: 8px; }
 .owa-form textarea { resize: none; width: 100%; background: var(--s-bg); color: var(--s-ink); border: 1px solid var(--s-line); border-radius: 10px; padding: 10px 12px; font: inherit; font-size: 14px; }
 .owa-form textarea:focus { outline: none; border-color: var(--s-lime); }

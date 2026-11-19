@@ -8,9 +8,10 @@ import { useAgent, type Focus } from "./useAgent";
 
 // The filings assistant's chat panel, shared by the /ask page and the floating launcher.
 
-export function AgentChat({ compact = false, focus = null, onClearFocus }: { compact?: boolean; focus?: Focus | null; onClearFocus?: () => void }) {
-  const { turns, busy, status, ask, stop, reset } = useAgent(focus);
+export function AgentChat({ compact = false, focus = null, onClearFocus, persist = false }: { compact?: boolean; focus?: Focus | null; onClearFocus?: () => void; persist?: boolean }) {
+  const { turns, busy, status, ask, stop, reset } = useAgent(focus, persist);
   const [draft, setDraft] = useState("");
+  const [panel, setPanel] = useState<{ title: string; url: string } | null>(null);
   const log = useRef<HTMLDivElement>(null);
   const [ideas, setIdeas] = useState<string[]>([]);
   const [ideasBusy, setIdeasBusy] = useState(false);
@@ -119,10 +120,11 @@ export function AgentChat({ compact = false, focus = null, onClearFocus }: { com
               {!!t.sources?.length && (
                 <div className="owa-src">
                   <span>Sources</span>
-                  {t.sources.map((s) => (
-                    <a key={s.url} href={s.url} target="_blank" rel="nofollow noopener noreferrer">
-                      {s.title}
-                    </a>
+                  {t.sources.map((s, n) => (
+                    <button key={s.url} type="button" className="owa-chip" onClick={() => setPanel(s)}>
+                      <i>{n + 1}</i>
+                      <em>{s.title}</em>
+                    </button>
                   ))}
                 </div>
               )}
@@ -176,6 +178,24 @@ export function AgentChat({ compact = false, focus = null, onClearFocus }: { com
           <p>{DISCLAIMER}</p>
         </details>
       </div>
+      {panel && (
+        <div className="owa-srcpanel" role="dialog" aria-label="Source preview">
+          <header>
+            <div>
+              <b>{panel.title}</b>
+              <span>{(() => { try { return new URL(panel.url).hostname; } catch { return panel.url; } })()}</span>
+            </div>
+            <a href={panel.url} target="_blank" rel="nofollow noopener noreferrer">
+              Open ↗
+            </a>
+            <button type="button" onClick={() => setPanel(null)} aria-label="Close source preview" title="Close">
+              ×
+            </button>
+          </header>
+          <iframe src={panel.url} title={panel.title} sandbox="allow-scripts allow-same-origin" />
+          <p className="owa-srcpanel-note">If the preview stays blank, the site blocks embedding — use Open ↗ instead.</p>
+        </div>
+      )}
     </div>
   );
 }

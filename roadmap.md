@@ -1,36 +1,15 @@
-# Roadmap
-- [x] Explorer first-screen snapshots and rate-limit recovery; related loading sweep preserves ready Calendar/company data and removes optional Index/feed request waterfalls.
-- [x] Loading sweep: optional data no longer blocks Overview, Registry, Galaxy or classic Index; required-data waits preserved.
-- [x] CIP backtesting: current basket and genuine history coverage; pure cost-aware engine; charts/tables/export; tests and desktop/mobile verification (draft only).
-- [x] Expand the CIP whitepaper with short-position dynamics, self-financing accounting, costs and risk mathematics; verify the reader without publishing.
-- [x] Redesign CIP whitepaper equations and explain self-financing assumptions; verify desktop/mobile and portfolio identities.
-- [x] Native /app layout + sidebar; Whitepapers, Research, Spotlight, Calendar, Feed, Search, Registry native
-- [x] Remove the iframe: all remaining /app pages render in-page via the host bridge
-- [ ] Optional: rewrite company pages, Overview, GitHub, Explorer, Index, Graph, Adoption, Divergence, Community, Sources, Methodology, Galaxy as React components (needed only for visual-builder editing of those pages)
+# Roadmap — Canton Open Intelligence brief (Ask Analyst upload)
 
-- [x] Genesis Lifetime Access ($29.95, 1,000 cap) checkout + badge
-- [ ] Terms, Refund and Privacy pages for going live (waiting on legal business name)
-- [x] Registry cards: icon row on its own top line, 10px less top gap, tags never clipped
-- [x] Registry card: logo+name and icons on one row
-- [x] Download PDF saves file directly (keeps language + formatting)
-- [ ] Muse briefings reaching the screen: scheduled sync was being cut off before it could store new stories; incremental Muse write + budgeted run written, needs tests green and a publish
-- [x] Index page hero: use the pasted HTML markup so the title size sets itself (no inline override)
-- [x] Deck loading issue (loads fine in preview)
-- [x] Galaxy: Network map first tab; filter bar under search/titles
-- [ ] MindMap: show all projects without hurting UX
-- [x] Speed up project pages + live price service
-- [x] Technical chart: 3 indicators, constituent dropdown, zoom
-- [x] Menu: CIPX Index
-- [x] Pure Play = original core basket
-- [x] Remove Pure Play from the left menu and its page
-- [x] Showcase cards: lower-left label -> "CANTON SIGNALS"
-- [x] Remove GRT from the CIPX index
-- [x] White paper: re-based to live 50/40/5/5 split, 30 constituents, GRT dropped
-- [x] Remove GRT altogether — basket, white paper and every remaining mention
-- [x] Showcase cards: name upper-left, category upper-right, no divider, headline = the article's own title, summary in complete sentences with no cut-offs
-- [x] Showcase page redesign: search-first browser with sector chips, A–Z rail, sort control, logo cards, load-more
-- [x] Showcase company info page: formal company profile with balanced hero, key facts and social in the header
-- [x] Showcase menu: opening a company profile highlights Showcase (not Research) in the left menu; profile addresses stay under /app/research/spotlight-*
-- [x] GitHub: attribute canton-foundation org repos to Canton Foundation (swap with GSF), confirm Digital Asset; refresh registry-gh summary
-- [x] Research page: "Infiniti Research" -> "Canton Research"; card footer left "Canton Signals", right "Research" only (no date)
-- [x] Showcase profile: button reads "Download ↓"; X and LinkedIn tags sit right beside it
+Build the uploaded platform brief on the existing TanStack + Lovable Cloud stack.
+
+- [x] Data layer migration: projects, companies, repositories, signals, sources, research, whitepapers, calendar_events, agents, agent_runs, agent_memory, conversations, messages, message_sources, tags + junction tables (grants + RLS)
+- [x] Backfill: 765 projects from the registry, 1,371 signals + 449 sources from the feed, signals linked to projects, Canton Analyst registered in agents
+- [x] API routes: /api/public/health, /api/public/signals (paginated, filters), /api/public/projects (list + ?slug detail with repos/signals/whitepapers), /api/public/agents, /api/public/chat (conversation_id, last-20 history, SSE stream, persists messages + sources)
+- [x] /ask page: full-height chat on the new chat API with conversation persistence
+- [x] Citation chips + source side panel in AgentChat (knowledge results now emit citations too)
+- [x] /signals page: chronological feed with type/date filters + expandable detail
+- [x] /projects page: searchable grid + /projects/$slug detail
+- [x] Verify build + Playwright checks (ask, signals, projects, detail, chat chips/panel, mobile)
+- Research page with PDF preview: covered by the existing /research page; whitepapers table awaits a sync job (not built)
+- Homepage dashboard stats band: skipped — the existing homepage already carries ecosystem stats; not duplicated
+- Repositories table: empty until a GitHub sync job is built (github.json import) — future work

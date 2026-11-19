@@ -70,6 +70,7 @@ async function runTool(
       const p = SearchInput.safeParse(input); if (!p.success) return bad(p.error);
       emit({ type: "status", text: `Searching Canton data for ${p.data.query}` });
       const docs = searchKnowledge(p.data.query, { kind: p.data.kind, limit: p.data.limit ?? 8 });
+      for (const d of docs) cite(d.title, d.url);
       return { content: docs.map((d) => docToText(d, 1500)).join("\n\n") || "No matches." };
     }
     if (name === "get_project") {

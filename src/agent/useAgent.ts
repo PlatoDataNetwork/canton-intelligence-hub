@@ -13,6 +13,7 @@ export type Turn = {
 };
 
 const KEY = "canton-agent-chat";
+const CONVO_KEY = "canton-agent-convo";
 
 function load(): Turn[] {
   try {
@@ -23,18 +24,28 @@ function load(): Turn[] {
   }
 }
 
+function loadConvo(): string {
+  try {
+    return sessionStorage.getItem(CONVO_KEY) ?? "";
+  } catch {
+    return "";
+  }
+}
+
 export type Focus = { id: string; name: string; website: string; category: string; summary: string; git: number; logo?: string; stage?: string; links?: { type: string; url: string }[] };
 
-export function useAgent(focus?: Focus | null) {
+export function useAgent(focus?: Focus | null, persist = false) {
   const [turns, setTurns] = useState<Turn[]>([]);
   const [busy, setBusy] = useState(false);
   const [status, setStatus] = useState("");
   const abort = useRef<AbortController | null>(null);
+  const convo = useRef<string>("");
 
   // nothing is saved until the stored chat has loaded, or the first render's empty list would overwrite it
   const [ready, setReady] = useState(false);
   useEffect(() => {
     setTurns(load());
+    convo.current = loadConvo();
     setReady(true);
   }, []);
   useEffect(() => {
@@ -64,13 +75,17 @@ export function useAgent(focus?: Focus | null) {
       const ctrl = new AbortController();
       abort.current = ctrl;
       try {
-        const res = await fetch("/api/agent", {
+        const res = await fetch(persist ? "/api/public/chat" : "/api/agent", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            messages: history.map(({ role, content }) => ({ role, content })),
-            ...(focus ? { focus } : {}),
-          }),
+          body: JSON.stringify(
+            persist
+              ? { ...(convo.current ? { conversation_id: convo.current } : {}), message: q }
+              : {
+                  messages: history.map(({ role, content }) => ({ role, content })),
+                  ...(focus ? { focus } : {}),
+                },
+          ),
           signal: ctrl.signal,
         });
         if (!res.ok || !res.body) {
@@ -92,13 +107,20 @@ export function useAgent(focus?: Focus | null) {
           while ((cut = buf.indexOf("\n\n")) >= 0) {
             const line = buf.slice(0, cut).replace(/^data: /, "");
             buf = buf.slice(cut + 2);
-            let e: AgentEvent;
+            let e: AgentEvent | { type: "meta"; conversation_id?: string };
             try {
-              e = JSON.parse(line) as AgentEvent;
+              e = JSON.parse(line) as AgentEvent | { type: "meta"; conversation_id?: string };
             } catch {
               continue;
             }
-            if (e.type === "status") setStatus(e.text);
+            if (e.type === "meta" && e.conversation_id) {
+              convo.current = e.conversation_id;
+              try {
+                sessionStorage.setItem(CONVO_KEY, e.conversation_id);
+              } catch {
+                /* private mode */
+              }
+            } else if (e.type === "status") setStatus(e.text);
             else if (e.type === "text") patchLast((t) => ({ ...t, content: t.content + e.delta }));
             else if (e.type === "source")
               patchLast((t) => ({
@@ -107,7 +129,7 @@ export function useAgent(focus?: Focus | null) {
               }));
             else if (e.type === "done")
               patchLast((t) => ({ ...t, content: e.text, sources: e.sources }));
-            else patchLast((t) => ({ ...t, error: e.message }));
+            else if (e.type === "error") patchLast((t) => ({ ...t, error: e.message }));
           }
         }
       } catch (e) {
@@ -126,6 +148,12 @@ export function useAgent(focus?: Focus | null) {
   const reset = useCallback(() => {
     abort.current?.abort();
     setTurns([]);
+    convo.current = "";
+    try {
+      sessionStorage.removeItem(CONVO_KEY);
+    } catch {
+      /* private mode */
+    }
   }, []);
 
   return { turns, busy, status, ask, stop, reset };

@@ -41,6 +41,151 @@ export type Database = {
         }
         Relationships: []
       }
+      agent_memory: {
+        Row: {
+          agent_id: string
+          key: string
+          memory_id: string
+          updated_at: string
+          value: Json
+        }
+        Insert: {
+          agent_id: string
+          key: string
+          memory_id?: string
+          updated_at?: string
+          value?: Json
+        }
+        Update: {
+          agent_id?: string
+          key?: string
+          memory_id?: string
+          updated_at?: string
+          value?: Json
+        }
+        Relationships: [
+          {
+            foreignKeyName: "agent_memory_agent_id_fkey"
+            columns: ["agent_id"]
+            isOneToOne: false
+            referencedRelation: "agents"
+            referencedColumns: ["agent_id"]
+          },
+        ]
+      }
+      agent_runs: {
+        Row: {
+          agent_id: string | null
+          completed_at: string | null
+          cost: number
+          input: string
+          output: string
+          run_id: string
+          started_at: string
+          status: string
+          tokens_used: number
+          trigger_type: string
+        }
+        Insert: {
+          agent_id?: string | null
+          completed_at?: string | null
+          cost?: number
+          input?: string
+          output?: string
+          run_id?: string
+          started_at?: string
+          status?: string
+          tokens_used?: number
+          trigger_type?: string
+        }
+        Update: {
+          agent_id?: string | null
+          completed_at?: string | null
+          cost?: number
+          input?: string
+          output?: string
+          run_id?: string
+          started_at?: string
+          status?: string
+          tokens_used?: number
+          trigger_type?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "agent_runs_agent_id_fkey"
+            columns: ["agent_id"]
+            isOneToOne: false
+            referencedRelation: "agents"
+            referencedColumns: ["agent_id"]
+          },
+        ]
+      }
+      agents: {
+        Row: {
+          agent_id: string
+          created_at: string
+          description: string
+          is_active: boolean
+          model: string
+          name: string
+          system_prompt: string
+          tools: Json
+        }
+        Insert: {
+          agent_id?: string
+          created_at?: string
+          description?: string
+          is_active?: boolean
+          model?: string
+          name: string
+          system_prompt?: string
+          tools?: Json
+        }
+        Update: {
+          agent_id?: string
+          created_at?: string
+          description?: string
+          is_active?: boolean
+          model?: string
+          name?: string
+          system_prompt?: string
+          tools?: Json
+        }
+        Relationships: []
+      }
+      calendar_events: {
+        Row: {
+          description: string
+          end_date: string | null
+          event_id: string
+          event_url: string
+          location: string
+          source: string
+          start_date: string
+          title: string
+        }
+        Insert: {
+          description?: string
+          end_date?: string | null
+          event_id?: string
+          event_url?: string
+          location?: string
+          source?: string
+          start_date: string
+          title: string
+        }
+        Update: {
+          description?: string
+          end_date?: string | null
+          event_id?: string
+          event_url?: string
+          location?: string
+          source?: string
+          start_date?: string
+          title?: string
+        }
+        Relationships: []
+      }
       calendar_source_snapshots: {
         Row: {
           checked_at: string
@@ -190,6 +335,74 @@ export type Database = {
           secret?: string
         }
         Relationships: []
+      }
+      companies: {
+        Row: {
+          company_id: string
+          description: string
+          headquarters: string
+          name: string
+          sector: string
+          slug: string
+          socials: Json
+          website_url: string | null
+        }
+        Insert: {
+          company_id?: string
+          description?: string
+          headquarters?: string
+          name: string
+          sector?: string
+          slug: string
+          socials?: Json
+          website_url?: string | null
+        }
+        Update: {
+          company_id?: string
+          description?: string
+          headquarters?: string
+          name?: string
+          sector?: string
+          slug?: string
+          socials?: Json
+          website_url?: string | null
+        }
+        Relationships: []
+      }
+      conversations: {
+        Row: {
+          agent_id: string | null
+          conversation_id: string
+          ended_at: string | null
+          started_at: string
+          title: string
+          user_id: string | null
+        }
+        Insert: {
+          agent_id?: string | null
+          conversation_id?: string
+          ended_at?: string | null
+          started_at?: string
+          title?: string
+          user_id?: string | null
+        }
+        Update: {
+          agent_id?: string | null
+          conversation_id?: string
+          ended_at?: string | null
+          started_at?: string
+          title?: string
+          user_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "conversations_agent_id_fkey"
+            columns: ["agent_id"]
+            isOneToOne: false
+            referencedRelation: "agents"
+            referencedColumns: ["agent_id"]
+          },
+        ]
       }
       dashboard_docs: {
         Row: {
@@ -398,6 +611,156 @@ export type Database = {
         }
         Relationships: []
       }
+      message_sources: {
+        Row: {
+          message_id: string
+          message_source_id: string
+          project_id: string
+          source_id: string
+        }
+        Insert: {
+          message_id: string
+          message_source_id?: string
+          project_id: string
+          source_id: string
+        }
+        Update: {
+          message_id?: string
+          message_source_id?: string
+          project_id?: string
+          source_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "message_sources_message_id_fkey"
+            columns: ["message_id"]
+            isOneToOne: false
+            referencedRelation: "messages"
+            referencedColumns: ["message_id"]
+          },
+          {
+            foreignKeyName: "message_sources_project_id_fkey"
+            columns: ["project_id"]
+            isOneToOne: false
+            referencedRelation: "projects"
+            referencedColumns: ["project_id"]
+          },
+          {
+            foreignKeyName: "message_sources_source_id_fkey"
+            columns: ["source_id"]
+            isOneToOne: false
+            referencedRelation: "sources"
+            referencedColumns: ["source_id"]
+          },
+        ]
+      }
+      message_tags: {
+        Row: {
+          message_id: string
+          tag_id: string
+        }
+        Insert: {
+          message_id: string
+          tag_id: string
+        }
+        Update: {
+          message_id?: string
+          tag_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "message_tags_message_id_fkey"
+            columns: ["message_id"]
+            isOneToOne: false
+            referencedRelation: "messages"
+            referencedColumns: ["message_id"]
+          },
+          {
+            foreignKeyName: "message_tags_tag_id_fkey"
+            columns: ["tag_id"]
+            isOneToOne: false
+            referencedRelation: "tags"
+            referencedColumns: ["tag_id"]
+          },
+        ]
+      }
+      messages: {
+        Row: {
+          content: string
+          conversation_id: string
+          created_at: string
+          message_id: string
+          role: string
+          tool_calls: Json
+        }
+        Insert: {
+          content?: string
+          conversation_id: string
+          created_at?: string
+          message_id?: string
+          role: string
+          tool_calls?: Json
+        }
+        Update: {
+          content?: string
+          conversation_id?: string
+          created_at?: string
+          message_id?: string
+          role?: string
+          tool_calls?: Json
+        }
+        Relationships: [
+          {
+            foreignKeyName: "messages_conversation_id_fkey"
+            columns: ["conversation_id"]
+            isOneToOne: false
+            referencedRelation: "conversations"
+            referencedColumns: ["conversation_id"]
+          },
+        ]
+      }
+      projects: {
+        Row: {
+          category: string
+          description: string
+          founded_date: string | null
+          github_org: string | null
+          last_updated: string
+          name: string
+          project_id: string
+          slug: string
+          status: string
+          twitter_handle: string | null
+          website_url: string | null
+        }
+        Insert: {
+          category?: string
+          description?: string
+          founded_date?: string | null
+          github_org?: string | null
+          last_updated?: string
+          name: string
+          project_id?: string
+          slug: string
+          status?: string
+          twitter_handle?: string | null
+          website_url?: string | null
+        }
+        Update: {
+          category?: string
+          description?: string
+          founded_date?: string | null
+          github_org?: string | null
+          last_updated?: string
+          name?: string
+          project_id?: string
+          slug?: string
+          status?: string
+          twitter_handle?: string | null
+          website_url?: string | null
+        }
+        Relationships: []
+      }
       registry_additions: {
         Row: {
           first_seen: string
@@ -458,6 +821,110 @@ export type Database = {
         }
         Relationships: []
       }
+      repositories: {
+        Row: {
+          contributor_count: number
+          forks: number
+          language: string
+          last_commit_at: string | null
+          open_issues: number
+          project_id: string
+          repo_id: string
+          repo_url: string
+          stars: number
+        }
+        Insert: {
+          contributor_count?: number
+          forks?: number
+          language?: string
+          last_commit_at?: string | null
+          open_issues?: number
+          project_id: string
+          repo_id?: string
+          repo_url: string
+          stars?: number
+        }
+        Update: {
+          contributor_count?: number
+          forks?: number
+          language?: string
+          last_commit_at?: string | null
+          open_issues?: number
+          project_id?: string
+          repo_id?: string
+          repo_url?: string
+          stars?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "repositories_project_id_fkey"
+            columns: ["project_id"]
+            isOneToOne: false
+            referencedRelation: "projects"
+            referencedColumns: ["project_id"]
+          },
+        ]
+      }
+      research: {
+        Row: {
+          author: string
+          body: string
+          published_at: string | null
+          research_id: string
+          slug: string
+          tags: string[]
+          title: string
+        }
+        Insert: {
+          author?: string
+          body?: string
+          published_at?: string | null
+          research_id?: string
+          slug: string
+          tags?: string[]
+          title: string
+        }
+        Update: {
+          author?: string
+          body?: string
+          published_at?: string | null
+          research_id?: string
+          slug?: string
+          tags?: string[]
+          title?: string
+        }
+        Relationships: []
+      }
+      research_tags: {
+        Row: {
+          research_id: string
+          tag_id: string
+        }
+        Insert: {
+          research_id: string
+          tag_id: string
+        }
+        Update: {
+          research_id?: string
+          tag_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "research_tags_research_id_fkey"
+            columns: ["research_id"]
+            isOneToOne: false
+            referencedRelation: "research"
+            referencedColumns: ["research_id"]
+          },
+          {
+            foreignKeyName: "research_tags_tag_id_fkey"
+            columns: ["tag_id"]
+            isOneToOne: false
+            referencedRelation: "tags"
+            referencedColumns: ["tag_id"]
+          },
+        ]
+      }
       route_seo_overrides: {
         Row: {
           created_at: string
@@ -487,6 +954,177 @@ export type Database = {
           title?: string | null
         }
         Relationships: []
+      }
+      signal_tags: {
+        Row: {
+          signal_id: string
+          tag_id: string
+        }
+        Insert: {
+          signal_id: string
+          tag_id: string
+        }
+        Update: {
+          signal_id?: string
+          tag_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "signal_tags_signal_id_fkey"
+            columns: ["signal_id"]
+            isOneToOne: false
+            referencedRelation: "signals"
+            referencedColumns: ["signal_id"]
+          },
+          {
+            foreignKeyName: "signal_tags_tag_id_fkey"
+            columns: ["tag_id"]
+            isOneToOne: false
+            referencedRelation: "tags"
+            referencedColumns: ["tag_id"]
+          },
+        ]
+      }
+      signals: {
+        Row: {
+          body: string
+          company_id: string | null
+          heat_score: number
+          ingested_at: string
+          project_id: string | null
+          published_at: string | null
+          signal_id: string
+          signal_type: string
+          source_id: string | null
+          title: string
+          url: string
+        }
+        Insert: {
+          body?: string
+          company_id?: string | null
+          heat_score?: number
+          ingested_at?: string
+          project_id?: string | null
+          published_at?: string | null
+          signal_id?: string
+          signal_type?: string
+          source_id?: string | null
+          title: string
+          url: string
+        }
+        Update: {
+          body?: string
+          company_id?: string | null
+          heat_score?: number
+          ingested_at?: string
+          project_id?: string | null
+          published_at?: string | null
+          signal_id?: string
+          signal_type?: string
+          source_id?: string | null
+          title?: string
+          url?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "signals_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["company_id"]
+          },
+          {
+            foreignKeyName: "signals_project_id_fkey"
+            columns: ["project_id"]
+            isOneToOne: false
+            referencedRelation: "projects"
+            referencedColumns: ["project_id"]
+          },
+          {
+            foreignKeyName: "signals_source_id_fkey"
+            columns: ["source_id"]
+            isOneToOne: false
+            referencedRelation: "sources"
+            referencedColumns: ["source_id"]
+          },
+        ]
+      }
+      sources: {
+        Row: {
+          base_url: string
+          last_fetched_at: string | null
+          name: string
+          reliability_score: number
+          source_id: string
+          source_type: string
+        }
+        Insert: {
+          base_url?: string
+          last_fetched_at?: string | null
+          name: string
+          reliability_score?: number
+          source_id?: string
+          source_type?: string
+        }
+        Update: {
+          base_url?: string
+          last_fetched_at?: string | null
+          name?: string
+          reliability_score?: number
+          source_id?: string
+          source_type?: string
+        }
+        Relationships: []
+      }
+      tags: {
+        Row: {
+          name: string
+          tag_id: string
+        }
+        Insert: {
+          name: string
+          tag_id?: string
+        }
+        Update: {
+          name?: string
+          tag_id?: string
+        }
+        Relationships: []
+      }
+      whitepapers: {
+        Row: {
+          abstract: string
+          file_url: string
+          paper_id: string
+          project_id: string | null
+          published_at: string | null
+          title: string
+        }
+        Insert: {
+          abstract?: string
+          file_url?: string
+          paper_id?: string
+          project_id?: string | null
+          published_at?: string | null
+          title: string
+        }
+        Update: {
+          abstract?: string
+          file_url?: string
+          paper_id?: string
+          project_id?: string | null
+          published_at?: string | null
+          title?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "whitepapers_project_id_fkey"
+            columns: ["project_id"]
+            isOneToOne: false
+            referencedRelation: "projects"
+            referencedColumns: ["project_id"]
+          },
+        ]
       }
     }
     Views: {
