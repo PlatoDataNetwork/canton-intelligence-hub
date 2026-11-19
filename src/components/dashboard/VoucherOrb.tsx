@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { supabase } from "@/integrations/supabase/client";
+import { SecretDoorModal } from "./SecretDoor";
 type Voucher = { code: string; projectId: string; amount: number; exp: number; sig: string };
 
 const KEY = "cipx-voucher";
@@ -14,7 +15,7 @@ export function HeaderVoucher() {
       <button type="button" className="pb-btn pb-orb-btn" aria-label="Open a hidden reward" title="Something's hidden here…" onClick={() => setOpen(true)}>
         <span className="pb-orb" aria-hidden="true" />
       </button>
-      {open && createPortal(<VoucherModal projectId="canton-signals" onClose={() => setOpen(false)} />, document.body)}
+      {open && createPortal(<SecretDoorModal onClose={() => setOpen(false)} />, document.body)}
     </>
   );
 }

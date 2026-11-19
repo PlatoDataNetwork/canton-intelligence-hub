@@ -347,3 +347,19 @@ main.ra .ra-grid .pcard.static.featured{height:306px}
 .ci-main .pc-head .pc-id b{font-size:14px;overflow-wrap:anywhere;max-height:none;-webkit-line-clamp:unset}
 .ci-main .pc-head .pc-id{max-height:none}
 .ci-main th.text-right,.ci-main td.text-right{text-align:right}.ci-main th.text-center,.ci-main td.text-center{text-align:center}
+
+/* Secret door surprise */
+.sd-back{overflow:hidden}
+.sd-confetti{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:1}
+.sd-card{position:relative;z-index:2;text-align:center;animation:sd-pop .5s cubic-bezier(.2,1.4,.4,1)}
+.sd-smile{width:120px;height:120px;margin:8px auto 14px;display:block;animation:sd-bounce 1.2s ease-in-out infinite;filter:drop-shadow(0 0 24px rgba(230,255,106,.45))}
+.sd-eyes{transform-origin:60px 48px;animation:sd-blink 2.4s infinite}
+.sd-mouth{transform-origin:60px 80px;animation:sd-grin 1.2s ease-in-out infinite}
+.sd-title{color:#e6ff6a;font-size:22px;font-weight:800;margin:0 0 8px;line-height:1.25}
+.sd-end{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:10px;animation:sd-pop .4s ease-out}
+.sd-replay{min-width:180px}
+@keyframes sd-pop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes sd-bounce{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-10px) rotate(4deg)}}
+@keyframes sd-blink{0%,90%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes sd-grin{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.15)}}
+@media (prefers-reduced-motion:reduce){.sd-smile,.sd-eyes,.sd-mouth{animation:none}}
