@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { CIP, CIP_NOTICE } from "./cip";
 import { useSimulatedLevel } from "./useSimulatedLevel";
 import { chartTooltipProps } from "./chartTheme";
+import { last24Stats, spanLabel } from "./last24";
 import { INTERVALS, bucketPoints, type IvKey } from "./hero-intervals";
 
 const UP = "#22c55e", DOWN = "#ef4444";
@@ -65,10 +66,10 @@ export default function LiveHeroCard() {
   const closes = idx?.series ?? [];
   const today = idx?.generated.slice(0, 10);
   const priorClose = [...closes].reverse().find((p) => p.d < (today ?? ""))?.v ?? null;
-  const ch24 = level != null && priorClose ? level - priorClose : null;
   const chInc = level != null ? level - CIP.base : null;
+  const day24 = useMemo(() => last24Stats(ticks, level, Date.now()), [ticks, level]);
   const incShown = shown != null ? shown - CIP.base : chInc;
-  const up = (ch24 ?? chInc ?? 0) >= 0;
+  const up = (day24?.change ?? chInc ?? 0) >= 0;
   const color = flash ? (flash === "up" ? UP : DOWN) : up ? UP : DOWN;
   const bucket = INTERVALS.find((i) => i.key === iv) ?? INTERVALS[0];
   const data = useMemo(() => bucketPoints(ticks, bucket.ms), [ticks, bucket]);
@@ -83,8 +84,16 @@ export default function LiveHeroCard() {
     </div>
     <div className="mt-3 flex flex-wrap items-baseline gap-3">
       <span className="text-6xl font-bold tabular-nums transition-colors duration-500 sm:text-7xl" style={{ color: level != null ? color : undefined }}>{shown != null ? <Odometer value={fmt(target ?? shown)} /> : "—"}{flash && <span className="ml-1 text-3xl">{flash === "up" ? "▲" : "▼"}</span>}</span>
-      <span className="text-base font-semibold tabular-nums" style={{ color: ch24 == null ? undefined : up ? UP : DOWN }}>{ch24 != null && priorClose ? `${sign(ch24)} (${sign((ch24 / priorClose) * 100)}%) 24H` : "24H —"}</span>
+      <span className="text-base font-semibold tabular-nums" style={{ color: day24 ? (day24.change >= 0 ? UP : DOWN) : undefined }}>{day24 ? `${sign(day24.change)} (${sign(day24.changePct)}%)` : "—"}<span className="ml-1 text-xs font-medium text-muted-foreground">Last 24h</span></span>
     </div>
+    {day24 && <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 rounded-lg border border-border/60 bg-muted/20 px-4 py-2.5 text-xs tabular-nums">
+      <span className="font-semibold uppercase tracking-wide text-muted-foreground">Last 24 data</span>
+      <span>Open <b className="font-semibold text-foreground">{fmt(day24.open)}</b></span>
+      <span>High <b className="font-semibold text-foreground">{fmt(day24.high)}</b></span>
+      <span>Low <b className="font-semibold text-foreground">{fmt(day24.low)}</b></span>
+      <span>Range <b className="font-semibold text-foreground">{fmt(day24.high - day24.low)}</b></span>
+      <span className="text-muted-foreground">{day24.points} {day24.points === 1 ? "reading" : "readings"} · {spanLabel(day24.spanMs)} of history</span>
+    </div>}
     <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-border bg-muted/20 px-5 py-4">
       <div><p className="text-sm font-semibold text-muted-foreground">Since CIP inception</p><p className="mt-1 text-xs text-muted-foreground">19 November 2026, 10:34 UTC · base 1,000</p></div>
       <span className="text-2xl font-bold tabular-nums transition-colors duration-500" style={{ color: incShown == null ? undefined : incShown >= 0 ? UP : DOWN }}>{incShown != null ? `${sign(incShown)} (${sign(incShown / 10)}%)` : "—"}</span>
