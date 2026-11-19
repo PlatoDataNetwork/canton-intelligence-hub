@@ -7,7 +7,7 @@ type SpeechRec = {
   continuous: boolean;
   onresult: ((e: { results: ArrayLike<ArrayLike<{ transcript: string }> & { isFinal: boolean }> }) => void) | null;
   onend: (() => void) | null;
-  onerror: (() => void) | null;
+  onerror: ((e: { error?: string }) => void) | null;
   start: () => void;
   stop: () => void;
 };
@@ -38,14 +38,27 @@ export function AgentChat({ compact = false, focus = null, onClearFocus, persist
   // Voice input: dictation appends to the draft; nothing is sent until the user presses Ask.
   const [listening, setListening] = useState(false);
   const rec = useRef<SpeechRec | null>(null);
-  const micSupported = typeof window !== "undefined" && speechCtor() !== null;
-  const toggleMic = () => {
+  const [micSupported, setMicSupported] = useState(false);
+  const [micNote, setMicNote] = useState("");
+  useEffect(() => setMicSupported(speechCtor() !== null), []);
+  const toggleMic = async () => {
+    setMicNote("");
     if (listening) {
       rec.current?.stop();
       return;
     }
     const Ctor = speechCtor();
     if (!Ctor) return;
+    // Ask for the microphone first so the browser shows its permission prompt.
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      stream.getTracks().forEach((t) => t.stop());
+    } catch {
+      setMicNote(window.self !== window.top
+        ? "Microphone is blocked in this embedded view. Open the site in its own tab to use the Mic."
+        : "Microphone access was blocked. Allow it in your browser's address bar, then try again.");
+      return;
+    }
     const r = new Ctor();
     r.lang = navigator.language || "en-US";
     r.interimResults = true;
@@ -64,7 +77,12 @@ export function AgentChat({ compact = false, focus = null, onClearFocus, persist
       setListening(false);
       rec.current = null;
     };
-    r.onerror = () => {
+    r.onerror = (e) => {
+      const err = e?.error ?? "";
+      if (err === "not-allowed" || err === "service-not-allowed") setMicNote("Microphone access was blocked. Allow it in your browser, then try again.");
+      else if (err === "network") setMicNote("Voice typing needs an internet connection to your browser's speech service. Try again in Chrome or Edge.");
+      else if (err === "no-speech") setMicNote("No speech heard. Tap Mic and speak again.");
+      else if (err && err !== "aborted") setMicNote("Voice typing stopped unexpectedly. Please try again.");
       setListening(false);
       rec.current = null;
     };
@@ -233,6 +251,7 @@ export function AgentChat({ compact = false, focus = null, onClearFocus, persist
               {listening ? "Listening…" : "Mic"}
             </button>
           )}
+          {micNote && <span className="owa-mic-note" role="status">{micNote}</span>}
           {!!turns.length && (
             <button type="button" className="owa-ghost" onClick={reset} disabled={busy}>
               New chat
