@@ -510,7 +510,7 @@ function repo(full) {
   const r = G.repos.find(x => x.full_name === full); if (!r) { view.innerHTML = '<h1>Unknown repository</h1>'; return; }
   const a = r.analysis, m = r.momentum, t = a?.tree, yes = b => b ? `${dot('good')} yes` : `${dot('')} not found`;
   view.innerHTML = `<div class="crumb"><a href="#/github">GitHub intelligence</a> / ${esc(r.full_name)}</div>
-  <h1>${esc(r.full_name)}</h1><p class="lede">${esc(r.description || 'No description on GitHub.')} ${ext(r.url, 'Open on GitHub')}</p>
+  <h1>${esc(r.full_name)}</h1><p class="lede">${esc(r.description || 'No description on GitHub.')} ${ext('https://github.com/' + r.full_name, 'Open on GitHub')}</p>
   <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px">${r.projects.map(id => `<a class="pill blue" href="#/project/${id}">${esc(P[id]?.name || id)}</a>`).join('')}${pill(esc(r.language || 'language n/a'))}${pill(esc(r.license || 'no licence detected'))}${pill('★ ' + num(r.stars))}${pill(num(r.forks) + ' forks')}${r.archived ? pill('archived') : ''}${r.fork ? pill('fork') : ''}${a ? pill('type: ' + a.type, '', 'Inferred from name and file mix; sets the activity scale used in the score') : ''}</div>
   <div class="card"><h2>Attribution</h2>${r.evidence.map(e => `<p class="src" style="margin:4px 0">${e.project ? `<a href="#/project/${e.project}">${esc(P[e.project]?.name || e.project)}</a> — ` : ''}${esc(e.evidence)} · ${ext(e.url, 'source')}</p>`).join('')}</div>
   ${!a ? `<div class="banner"><b>History not analysed.</b> ${esc(r.unavailable_reason)}. Listed with GitHub metadata only; last push ${esc((r.pushed_at || '').slice(0, 10))}.</div>` : `

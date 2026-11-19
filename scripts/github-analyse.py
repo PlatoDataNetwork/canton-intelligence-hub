@@ -144,7 +144,7 @@ def main():
                 kwm = bool(KW.search(" ".join([r["name"], r["description"] or "", " ".join(r["topics"] or [])])))
                 x["canton_reference"] = kwm
                 x["out_of_scope"] = None if (r["fork"] or r["archived"]) else (None if kwm or (small and (r["pushed_at"] or "") >= "2024-11") else "unrelated")
-            x.update(id=str(r["id"]), full_name=r["full_name"], name=r["name"], org=key, description=r["description"], url=r["html_url"], created_at=r["created_at"],
+            x.update(full_name=r["full_name"], name=r["name"], org=key, description=r["description"],
                      pushed_at=r["pushed_at"], default_branch=r["default_branch"], language=r["language"], license=(r["license"] or {}).get("spdx_id"),
                      stars=r["stargazers_count"], forks=r["forks_count"], open_issues_and_prs=r["open_issues_count"], archived=r["archived"], fork=r["fork"],
                      size_kb=r["size"], topics=r["topics"] or [], has_discussions=r["has_discussions"])
