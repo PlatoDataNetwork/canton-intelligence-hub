@@ -15,7 +15,7 @@ const pct = (n: number | null | undefined) => (n == null || !Number.isFinite(n) 
 const tone = (n: number | null | undefined) => (n == null ? undefined : n >= 0 ? UP : DOWN);
 const price = (p?: number | null) => (p == null ? "—" : p >= 1 ? `$${f2(p)}` : `$${p.toPrecision(3)}`);
 
-type Props = { open: boolean; onOpenChange: (o: boolean) => void; ticks: Pt[]; level: number | null; constituents: LiveConstituent[]; generated?: string; lastRebalance?: string };
+type Props = { open: boolean; onOpenChange: (o: boolean) => void; ticks: Pt[]; level: number | null; constituents: LiveConstituent[]; generated?: string | undefined; lastRebalance?: string | undefined };
 
 export default function IndexDashboard({ open, onOpenChange, ticks, level, constituents, generated, lastRebalance }: Props) {
   const [iv, setIv] = useState<IvKey>("1m");
@@ -126,6 +126,6 @@ export default function IndexDashboard({ open, onOpenChange, ticks, level, const
     </DialogContent>
   </Dialog>;
 }
-const Kpi = ({ k, v, c, s }: { k: string; v: string; c?: string; s?: string }) => <div className="rounded-lg border border-border bg-muted/20 p-3"><p className="text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">{k}</p><p className="mt-1 text-lg font-bold tabular-nums" style={{ color: c }}>{v}</p>{s && <p className="text-[10px] text-muted-foreground">{s}</p>}</div>;
+const Kpi = ({ k, v, c, s }: { k: string; v: string; c?: string | undefined; s?: string | undefined }) => <div className="rounded-lg border border-border bg-muted/20 p-3"><p className="text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">{k}</p><p className="mt-1 text-lg font-bold tabular-nums" style={{ color: c }}>{v}</p>{s && <p className="text-[10px] text-muted-foreground">{s}</p>}</div>;
 const Panel = ({ title, children, className = "" }: { title: string; children: React.ReactNode; className?: string }) => <section className={`rounded-lg border border-border bg-card p-4 ${className}`}><h3 className="mb-3 text-xs font-semibold uppercase tracking-wide text-muted-foreground">{title}</h3>{children}</section>;
 const Empty = () => <div className="flex h-full items-center justify-center rounded-md border border-dashed border-border text-xs text-muted-foreground">Chart fills in as live readings arrive…</div>;
