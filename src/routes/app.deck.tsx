@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import "@/components/dashboard/deck.css";
+import { LiveSlide, useDeckStats, type LiveKind } from "@/components/dashboard/DeckLive";
 
 /* Slide pictures live on the Lovable asset host; canton.w3ai.io (Vercel) has no /__l5e/ path and returned HTML for them, so always load them absolutely. */
 const ASSET_HOST = "https://canton-ecosystem-compass.lovable.app";
@@ -30,15 +31,30 @@ const SLIDES: Array<[string, string?, string?]> = [
   ["The more people who understand Canton, the stronger it becomes", "", "Enter the Terminal"],
 ];
 
+/** Live slides (rendered from current site data) inserted after the given picture slide index. */
+const LIVE: Array<{ after: number; kind: LiveKind; title: string; to: string; label: string }> = [
+  { after: 0, kind: "numbers", title: "The Canton Network, mapped today", to: "", label: "Overview" },
+  { after: 12, kind: "developers", title: "Developers", to: "developers", label: "Developers" },
+  { after: 12, kind: "showcase", title: "Showcase", to: "showcase", label: "Showcase" },
+  { after: 14, kind: "index", title: "CIPX Index", to: "index", label: "CIPX Index" },
+  { after: 14, kind: "research", title: "Research", to: "research", label: "Research" },
+];
+type Slide = { img?: string; kind?: LiveKind; title: string; to?: string; label?: string };
+const DECK: Slide[] = imgs.flatMap((img, j) => {
+  const [title, to, label] = SLIDES[j] ?? [`Slide ${j + 1}`];
+  return [{ img, title, to, label }, ...LIVE.filter((l) => l.after === j)];
+});
+
 const T = "CantonSignals Deck — Canton Open Intelligence";
-const D = "Interactive 18-slide CantonSignals deck: why Canton matters, the Map, Pulse and Intel, the Canton Index and the community grant.";
+const D = "Interactive CantonSignals deck: why Canton matters, the Map, Pulse and Intel, the Canton Index and the community grant.";
 export const Route = createFileRoute("/app/deck")({
   head: () => ({ meta: [{ title: T }, { name: "description", content: D }, { property: "og:title", content: T }, { property: "og:description", content: D }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }] }),
   component: DeckPage,
 });
 
 function DeckPage() {
-  const n = imgs.length;
+  const n = DECK.length;
+  const stats = useDeckStats();
   const [i, setI] = useState(0);
   const [play, setPlay] = useState(false);
   const [full, setFull] = useState(false);
@@ -63,21 +79,21 @@ function DeckPage() {
     const t = setInterval(() => setI((x) => (x + 1) % n), 6000);
     return () => clearInterval(t);
   }, [play, n]);
-  useEffect(() => { thumbs.current?.querySelector<HTMLElement>(`[data-j="${i}"]`)?.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" }); new Image().src = imgs[i + 1] ?? ""; }, [i]);
+  useEffect(() => { thumbs.current?.querySelector<HTMLElement>(`[data-j="${i}"]`)?.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" }); new Image().src = DECK[i + 1]?.img ?? ""; }, [i]);
 
   const sx = useRef<number | null>(null);
-  const [title, to, label] = SLIDES[i] ?? [`Slide ${i + 1}`];
+  const cur = DECK[i]; const { title, to, label } = cur;
   return (
     <div className="dkx">
       <header className="dkx-head">
-        <div><div className="eyebrow">CantonSignals · Deck</div><h1>Canton Open Intelligence</h1><p className="lede">18 slides on how CantonSignals maps, tracks and explains the Canton Network.</p></div>
+        <div><div className="eyebrow">CantonSignals · Deck</div><h1>Canton Open Intelligence</h1><p className="lede">{n} slides on how CantonSignals maps, tracks and explains the Canton Network.</p></div>
         <a className="dkx-btn" href="/api/public/whitepaper-pdf?slug=cantonsignals-deck">Download PDF ↓</a>
       </header>
       <div className={`dkx-stage${full ? " full" : ""}`} ref={stage}
         onTouchStart={(e) => { sx.current = e.touches[0]?.clientX ?? null; }}
         onTouchEnd={(e) => { if (sx.current == null) return; const dx = (e.changedTouches[0]?.clientX ?? sx.current) - sx.current; sx.current = null; if (Math.abs(dx) > 50) go(i + (dx < 0 ? 1 : -1)); }}>
         <div className="dkx-progress"><span style={{ width: `${((i + 1) / n) * 100}%` }} /></div>
-        <img key={i} src={imgs[i]} alt={`Slide ${i + 1}: ${title}`} className="dkx-slide" />
+        {cur.kind ? <LiveSlide key={i} kind={cur.kind} stats={stats} /> : <img key={i} src={cur.img} alt={`Slide ${i + 1}: ${title}`} className="dkx-slide" />}
         <button className="dkx-hot l" aria-label="Previous slide" onClick={() => go(i - 1)} disabled={i === 0}>‹</button>
         <button className="dkx-hot r" aria-label="Next slide" onClick={() => go(i + 1)} disabled={i === n - 1}>›</button>
       </div>
@@ -90,9 +106,9 @@ function DeckPage() {
         <button className="dkx-btn" onClick={() => stage.current?.requestFullscreen?.()}>Full screen ⤢</button>
       </div>
       <div className="dkx-thumbs" ref={thumbs}>
-        {imgs.map((u, j) => (
-          <button key={u} data-j={j} className={j === i ? "on" : ""} onClick={() => go(j)} aria-label={`Slide ${j + 1}: ${SLIDES[j]?.[0]}`}>
-            <img src={u} alt="" loading="lazy" /><span>{j + 1}</span>
+        {DECK.map((d, j) => (
+          <button key={j} data-j={j} className={j === i ? "on" : ""} onClick={() => go(j)} aria-label={`Slide ${j + 1}: ${d.title}`}>
+            {d.img ? <img src={d.img} alt="" loading="lazy" /> : <div className="dkx-live">LIVE · {d.title}</div>}<span>{j + 1}</span>
           </button>
         ))}
       </div>

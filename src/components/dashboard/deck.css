@@ -27,3 +27,19 @@
 .dkx-thumbs span{position:absolute;left:6px;bottom:4px;font-size:11px;font-weight:700;color:#e6ff6a;text-shadow:0 1px 3px #000}
 .dkx-hint{font-size:12px;opacity:.6}
 @media (max-width:640px){.dkx-thumbs button{flex-basis:110px}.dkx-hot{opacity:.7;font-size:40px}}
+.dkl{position:absolute;inset:0;background:radial-gradient(ellipse at 80% 0%,rgba(230,255,106,.12),transparent 60%),#0b0b0b;color:#f2f2f2;padding:5% 6%;display:flex;flex-direction:column;animation:dkxIn .45s ease;container-type:inline-size}
+.dkl-k{color:#e6ff6a;font-size:clamp(10px,1.4cqw,15px);letter-spacing:.14em;text-transform:uppercase;font-weight:700}
+.dkl h2{font-size:clamp(18px,4.4cqw,52px);line-height:1.05;margin:.4em 0 .25em;color:#fff}
+.dkl-sub{font-size:clamp(11px,1.7cqw,19px);opacity:.75;max-width:70%;margin:0}
+.dkl-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.6cqw;margin-top:auto}
+.dkl-grid div{border:1px solid rgba(230,255,106,.25);border-radius:1cqw;padding:1.6cqw;background:rgba(255,255,255,.03)}
+.dkl-grid b{display:block;font-size:clamp(16px,4cqw,46px);color:#e6ff6a;font-variant-numeric:tabular-nums}
+.dkl-grid span{font-size:clamp(9px,1.3cqw,14px);opacity:.75}
+.dkl-foot{margin-top:2cqw;font-size:clamp(8px,1.1cqw,12px);opacity:.5}
+.dkl-idx{display:grid;grid-template-columns:1fr 1.3fr;gap:3cqw;margin-top:auto;align-items:end}
+.dkl-idx>div{display:flex;flex-direction:column;gap:.5cqw}.dkl-idx span{opacity:.7;font-size:clamp(9px,1.4cqw,15px)}
+.dkl-big{font-size:clamp(28px,9cqw,110px);color:#e6ff6a;font-variant-numeric:tabular-nums;line-height:1}
+.dkl-idx ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:.8cqw 2cqw}
+.dkl-idx li{display:flex;gap:1cqw;font-size:clamp(9px,1.5cqw,17px);border-bottom:1px solid rgba(255,255,255,.08);padding:.5cqw 0;font-variant-numeric:tabular-nums}
+.dkl-idx li strong{flex:1}.dkl-idx em{font-style:normal;opacity:.7}.dkl-idx i{font-style:normal}.dkl-idx .up{color:#4ade80}.dkl-idx .dn{color:#f87171}
+.dkx-thumbs .dkx-live{display:flex;align-items:center;justify-content:center;width:100%;height:100%;background:#0b0b0b;color:#e6ff6a;font-size:11px;font-weight:700;text-align:center;padding:6px}
