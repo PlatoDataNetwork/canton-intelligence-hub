@@ -5,7 +5,7 @@ export const Route = createFileRoute("/api/public/canton-index")({
   server: {
     handlers: {
       GET: async ({ request }) => {
-        const h = { "Access-Control-Allow-Origin": "*", "Cache-Control": "public, max-age=60" };
+        const h = { "Access-Control-Allow-Origin": "*", "Cache-Control": "public, max-age=25" };
         try {
           const { cantonIndex } = await import("@/research/canton-index.server");
           return Response.json(await cantonIndex(new URL(request.url).origin), { headers: h });

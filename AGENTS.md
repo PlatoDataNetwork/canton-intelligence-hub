@@ -70,3 +70,4 @@ use the editor.
 - CCTools projects come from `scripts/cctools-import.py` (cached JSON-LD; never overwrites); then re-run focus-classify.py + card-copy.py.
 
 - Daily directory check: see src/registry-sync/AGENTS.md.
+- The $1M live CIP run (`src/cip-live/`) is deployed once into `cip_live_portfolio` by `/api/public/cip-portfolio` at day-1 prices; units stay fixed and are only marked live, so the run is reproducible and always labelled modeled, never custody.

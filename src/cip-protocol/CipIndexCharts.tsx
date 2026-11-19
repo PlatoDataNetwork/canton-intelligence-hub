@@ -29,7 +29,7 @@ function useLiveCip() {
   useEffect(() => {
     let alive = true;
     const load = () => fetch("/api/public/canton-index", { cache: "no-store" }).then((r) => r.ok ? r.json() : null).then((j) => { if (alive && j) setData(j); }).catch(() => {});
-    load(); const t = setInterval(load, 60_000);
+    load(); const t = setInterval(load, 30_000);
     return () => { alive = false; clearInterval(t); };
   }, []);
   return data;
@@ -84,7 +84,7 @@ export function CipIndexCharts() {
         </ComposedChart></ResponsiveContainer>
       </div>
       <div className="grid grid-cols-2 gap-4 border-t border-border pt-4 sm:grid-cols-4">{[["Index value", fmt(level)], ["Since previous close", prev ? `${level >= prev ? "+" : ""}${((level / prev - 1) * 100).toFixed(2)}%` : "Unavailable"], ["High · range", fmt(high)], ["Max drawdown", rows.length > 1 ? `${dd < -5e-5 ? (dd * 100).toFixed(2) : "0.00"}%` : "Insufficient history"]].map(([label, value]) => <div key={label}><p className="text-[11px] text-muted-foreground">{label}</p><p className="mt-1 text-sm font-semibold tabular-nums">{value}</p></div>)}</div>
-      <p className="mt-4 text-[11px] text-muted-foreground">Component lines are each coin's own price indexed to 100 at inception; they are not CIP basket performance. Refreshes every 60 seconds.</p>
+      <p className="mt-4 text-[11px] text-muted-foreground">Component lines are each coin's own price indexed to 100 at inception; they are not CIP basket performance. Refreshes every 30 seconds.</p>
     </div>
     <div className="rounded-lg border border-border bg-card p-5 sm:p-6"><div className="flex items-center gap-2 text-xs text-muted-foreground"><Scale className="h-4 w-4" />CIP Index · weighted contribution</div><div className="mt-2 flex flex-wrap items-baseline gap-3"><span className="text-3xl font-bold">0.00 points</span><Badge variant="outline">Inception baseline</Badge></div><p className="mt-2 text-xs text-muted-foreground">Return contributions start at zero. Bars below show target allocations in the 1,000-point inception basket, not performance gains.</p>
       <div className="mt-5 flex flex-wrap gap-2">{CIP_CHART_ASSETS.map((asset) => <Badge variant="outline" key={asset.symbol}>{asset.symbol} · {(asset.weight * 100).toFixed(4)}%</Badge>)}</div>

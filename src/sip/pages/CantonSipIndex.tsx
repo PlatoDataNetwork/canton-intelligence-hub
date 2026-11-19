@@ -9,6 +9,7 @@ import ConstituentSentimentBar, { SentimentModeToggle } from "@/sip/components/m
 import { Card, CardContent } from "@/sip/components/ui/card";
 import { Badge } from "@/sip/components/ui/badge";
 import { Button } from "@/sip/components/ui/button";
+import LivePortfolio from "@/cip-live/LivePortfolio";
 
 const fmt = (n, d = 2) => (n == null || !isFinite(n) ? "—" : n.toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d }));
 const usd = (n) => (n == null ? "—" : n >= 1e9 ? `$${fmt(n / 1e9)}B` : n >= 1e6 ? `$${fmt(n / 1e6)}M` : n >= 1e3 ? `$${fmt(n / 1e3)}K` : `$${fmt(n)}`);
@@ -78,7 +79,7 @@ export default function CantonSipIndex() {
       try { const r = await fetch("/api/public/canton-index", { cache: "no-store" }); if (!r.ok) throw 0; const j = await r.json(); if (alive) { setData(j); setNow(new Date()); setError(false); } }
       catch { if (alive) setError(true); }
     };
-    load(); const t = setInterval(load, 60_000);
+    load(); const t = setInterval(load, 30_000);
     return () => { alive = false; clearInterval(t); };
   }, []);
 
@@ -144,6 +145,7 @@ export default function CantonSipIndex() {
           </div>
         </section>
 
+        <section className="mx-auto max-w-7xl px-4 pt-12 sm:px-6"><LivePortfolio data={data} updated={data ? now : null} /></section>
         <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
           <div className="mb-6 text-xs font-semibold uppercase tracking-[0.2em] text-primary">Canton Coin (CC) · price history</div>
           <Card className="border-border/60"><CardContent className="p-5">{data ? <Line points={data.cc} /> : <div className="py-16 text-center text-sm text-muted-foreground">Loading…</div>}</CardContent></Card>

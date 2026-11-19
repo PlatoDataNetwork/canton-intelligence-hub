@@ -71,6 +71,33 @@ export type Database = {
         }
         Relationships: []
       }
+      cip_live_portfolio: {
+        Row: {
+          cc_price: number
+          holdings: Json
+          id: string
+          initial_capital: number
+          start_date: string
+          started_at: string
+        }
+        Insert: {
+          cc_price: number
+          holdings: Json
+          id: string
+          initial_capital: number
+          start_date: string
+          started_at?: string
+        }
+        Update: {
+          cc_price?: number
+          holdings?: Json
+          id?: string
+          initial_capital?: number
+          start_date?: string
+          started_at?: string
+        }
+        Relationships: []
+      }
       cip_market_snapshots: {
         Row: {
           captured_at: string
