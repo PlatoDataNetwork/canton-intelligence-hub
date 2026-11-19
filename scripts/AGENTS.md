@@ -1,0 +1,1 @@
+- After any Registry import, also run relationships-build.py (MindMap/Graph links) and knowledge-projects.py (search docs) so maps and search cover every project.

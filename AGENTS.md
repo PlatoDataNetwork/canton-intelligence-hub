@@ -70,4 +70,3 @@ use the editor.
 - CCTools projects come from `scripts/cctools-import.py` (cached JSON-LD; never overwrites); then re-run focus-classify.py + card-copy.py.
 
 - Daily directory check: see src/registry-sync/AGENTS.md.
-- After any Registry import, run scripts/relationships-build.py (MindMap/Graph links + relationship_count) and scripts/knowledge-projects.py (Analyst/Agent search docs) so maps and search cover every project.
