@@ -540,7 +540,6 @@ html[data-theme=light] .ci-host .pc-analyse:hover{background:#e6ff6a;box-shadow:
 .ci-host .scp-actions .scp-link svg{width:15px;height:15px}
 @media(max-width:960px){.ci-host .scp-top{grid-template-columns:1fr;gap:20px}}
 .ci-host .scp-hero{position:relative;margin:8px 0 28px;padding:32px 34px 26px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(135deg,color-mix(in srgb,var(--lime,#e6ff6a) 9%,var(--panel)) 0%,var(--panel) 55%);overflow:hidden}
-.ci-host .scp-hero:after{content:"";position:absolute;right:-80px;top:-80px;width:260px;height:260px;border-radius:50%;border:1px solid color-mix(in srgb,var(--lime,#e6ff6a) 30%,transparent);pointer-events:none}
 .ci-host .scp-id{display:flex;align-items:center;gap:18px}
 .ci-host .scp-id .scp-logo{width:64px;height:64px;border-radius:14px;object-fit:contain;background:var(--bg);border:1px solid var(--line);padding:8px;font-size:26px;display:grid;place-items:center}
 .ci-host .scp-kicker{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3,var(--ink2));font-weight:600}

@@ -46,6 +46,13 @@ for n in R.get('news') or []:
     ps = [x['id'] if isinstance(x, dict) else x for x in (n.get('projects') or [])]; ps = [x for x in ps if x in ids]
     if 2 <= len(ps) <= 6:
         for a, b in itertools.combinations(ps, 2): add(a, b, 'co_announced', f'Named together in: “{n.get("title","")}”', n.get('url'))
+# Every Registry entrant participates in the Canton Network, so each one is
+# linked to the Canton Foundation hub; no profile shows an empty network section.
+HUB = 'canton-foundation'
+if HUB in ids:
+    for p in P:
+        if p['id'] != HUB:
+            add(p['id'], HUB, 'canton_network', f'{p["name"]} is listed in the Canton Network ecosystem directory', f'https://canton.wiki/projects/{p["id"]}')
 cnt = {}
 for e in rel: cnt[e['a']] = cnt.get(e['a'], 0) + 1; cnt[e['b']] = cnt.get(e['b'], 0) + 1
 for p in P: p['relationship_count'] = cnt.get(p['id'], 0)
