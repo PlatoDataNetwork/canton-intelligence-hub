@@ -1,7 +1,7 @@
 // @ts-nocheck — imported CIP code, kept close to the source project.
 // Compact CIPX Index sparkline used inside the "Ask CIP" drawer.
 // Builds a 30-day indexed series from constituent daily candles using the
-// same `sipIndexValueFromReturns` model as /cip-index, so the line matches
+// same `sipIndexValueFromReturns` model as /cipx-index, so the line matches
 // the canonical chart on a much smaller surface.
 import { useEffect, useMemo, useState } from "react";
 import { Area, AreaChart, ResponsiveContainer, Tooltip, YAxis } from "recharts";

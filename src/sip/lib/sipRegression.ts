@@ -7,7 +7,7 @@
 //
 // These are the canonical statistical inputs behind the dollar-weighted
 // CIPX Index — every number here is sourced from the published V1 model
-// and is exposed in the UI on /cip-index.
+// and is exposed in the UI on /cipx-index.
 
 import DAILY_HISTORY from "@/sip/data/sipDailyHistory.json";
 

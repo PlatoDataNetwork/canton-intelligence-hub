@@ -15,6 +15,7 @@ import { Route as AboutRouteImport } from './routes/about'
 import { Route as ApiDocsRouteImport } from './routes/api-docs'
 import { Route as AppRouteImport } from './routes/app'
 import { Route as CipIndexRouteImport } from './routes/cip-index'
+import { Route as CipxIndexRouteImport } from './routes/cipx-index'
 import { Route as CommunityRouteImport } from './routes/community'
 import { Route as DisclaimerRouteImport } from './routes/disclaimer'
 import { Route as EcosystemRouteImport } from './routes/ecosystem'
@@ -35,6 +36,7 @@ import { Route as AppCipIndexRouteImport } from './routes/app.cip-index'
 import { Route as AppCipOracleRouteImport } from './routes/app.cip-oracle'
 import { Route as AppCipSentimentRouteImport } from './routes/app.cip-sentiment'
 import { Route as AppCipStackRouteImport } from './routes/app.cip-stack'
+import { Route as AppCipxIndexRouteImport } from './routes/app.cipx-index'
 import { Route as AppDeckRouteImport } from './routes/app.deck'
 import { Route as AppRegistryRouteImport } from './routes/app.registry'
 import { Route as AppRoadmapRouteImport } from './routes/app.roadmap'
@@ -108,6 +110,11 @@ const AppRoute = AppRouteImport.update({
 const CipIndexRoute = CipIndexRouteImport.update({
   id: '/cip-index',
   path: '/cip-index',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CipxIndexRoute = CipxIndexRouteImport.update({
+  id: '/cipx-index',
+  path: '/cipx-index',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CommunityRoute = CommunityRouteImport.update({
@@ -209,6 +216,11 @@ const AppCipSentimentRoute = AppCipSentimentRouteImport.update({
 const AppCipStackRoute = AppCipStackRouteImport.update({
   id: '/cip-stack',
   path: '/cip-stack',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppCipxIndexRoute = AppCipxIndexRouteImport.update({
+  id: '/cipx-index',
+  path: '/cipx-index',
   getParentRoute: () => AppRoute,
 } as any)
 const AppDeckRoute = AppDeckRouteImport.update({
@@ -441,6 +453,7 @@ export interface FileRoutesByFullPath {
   '/api-docs': typeof ApiDocsRoute
   '/app': typeof AppRouteWithChildren
   '/cip-index': typeof CipIndexRoute
+  '/cipx-index': typeof CipxIndexRoute
   '/community': typeof CommunityRoute
   '/disclaimer': typeof DisclaimerRoute
   '/ecosystem': typeof EcosystemRoute
@@ -459,6 +472,7 @@ export interface FileRoutesByFullPath {
   '/app/cip-oracle': typeof AppCipOracleRoute
   '/app/cip-sentiment': typeof AppCipSentimentRoute
   '/app/cip-stack': typeof AppCipStackRoute
+  '/app/cipx-index': typeof AppCipxIndexRoute
   '/app/deck': typeof AppDeckRoute
   '/app/index': typeof AppChar91indexChar93Route
   '/app/registry': typeof AppRegistryRoute
@@ -512,6 +526,7 @@ export interface FileRoutesByTo {
   '/about': typeof AboutRoute
   '/api-docs': typeof ApiDocsRoute
   '/cip-index': typeof CipIndexRoute
+  '/cipx-index': typeof CipxIndexRoute
   '/community': typeof CommunityRoute
   '/disclaimer': typeof DisclaimerRoute
   '/ecosystem': typeof EcosystemRoute
@@ -530,6 +545,7 @@ export interface FileRoutesByTo {
   '/app/cip-oracle': typeof AppCipOracleRoute
   '/app/cip-sentiment': typeof AppCipSentimentRoute
   '/app/cip-stack': typeof AppCipStackRoute
+  '/app/cipx-index': typeof AppCipxIndexRoute
   '/app/deck': typeof AppDeckRoute
   '/app/index': typeof AppChar91indexChar93Route
   '/app/registry': typeof AppRegistryRoute
@@ -585,6 +601,7 @@ export interface FileRoutesById {
   '/api-docs': typeof ApiDocsRoute
   '/app': typeof AppRouteWithChildren
   '/cip-index': typeof CipIndexRoute
+  '/cipx-index': typeof CipxIndexRoute
   '/community': typeof CommunityRoute
   '/disclaimer': typeof DisclaimerRoute
   '/ecosystem': typeof EcosystemRoute
@@ -603,6 +620,7 @@ export interface FileRoutesById {
   '/app/cip-oracle': typeof AppCipOracleRoute
   '/app/cip-sentiment': typeof AppCipSentimentRoute
   '/app/cip-stack': typeof AppCipStackRoute
+  '/app/cipx-index': typeof AppCipxIndexRoute
   '/app/deck': typeof AppDeckRoute
   '/app/index': typeof AppChar91indexChar93Route
   '/app/registry': typeof AppRegistryRoute
@@ -659,6 +677,7 @@ export interface FileRouteTypes {
     | '/api-docs'
     | '/app'
     | '/cip-index'
+    | '/cipx-index'
     | '/community'
     | '/disclaimer'
     | '/ecosystem'
@@ -677,6 +696,7 @@ export interface FileRouteTypes {
     | '/app/cip-oracle'
     | '/app/cip-sentiment'
     | '/app/cip-stack'
+    | '/app/cipx-index'
     | '/app/deck'
     | '/app/index'
     | '/app/registry'
@@ -730,6 +750,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/api-docs'
     | '/cip-index'
+    | '/cipx-index'
     | '/community'
     | '/disclaimer'
     | '/ecosystem'
@@ -748,6 +769,7 @@ export interface FileRouteTypes {
     | '/app/cip-oracle'
     | '/app/cip-sentiment'
     | '/app/cip-stack'
+    | '/app/cipx-index'
     | '/app/deck'
     | '/app/index'
     | '/app/registry'
@@ -802,6 +824,7 @@ export interface FileRouteTypes {
     | '/api-docs'
     | '/app'
     | '/cip-index'
+    | '/cipx-index'
     | '/community'
     | '/disclaimer'
     | '/ecosystem'
@@ -820,6 +843,7 @@ export interface FileRouteTypes {
     | '/app/cip-oracle'
     | '/app/cip-sentiment'
     | '/app/cip-stack'
+    | '/app/cipx-index'
     | '/app/deck'
     | '/app/index'
     | '/app/registry'
@@ -875,6 +899,7 @@ export interface RootRouteChildren {
   ApiDocsRoute: typeof ApiDocsRoute
   AppRoute: typeof AppRouteWithChildren
   CipIndexRoute: typeof CipIndexRoute
+  CipxIndexRoute: typeof CipxIndexRoute
   CommunityRoute: typeof CommunityRoute
   DisclaimerRoute: typeof DisclaimerRoute
   EcosystemRoute: typeof EcosystemRoute
@@ -957,6 +982,13 @@ declare module '@tanstack/react-router' {
       path: '/cip-index'
       fullPath: '/cip-index'
       preLoaderRoute: typeof CipIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cipx-index': {
+      id: '/cipx-index'
+      path: '/cipx-index'
+      fullPath: '/cipx-index'
+      preLoaderRoute: typeof CipxIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/community': {
@@ -1097,6 +1129,13 @@ declare module '@tanstack/react-router' {
       path: '/cip-stack'
       fullPath: '/app/cip-stack'
       preLoaderRoute: typeof AppCipStackRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/cipx-index': {
+      id: '/app/cipx-index'
+      path: '/cipx-index'
+      fullPath: '/app/cipx-index'
+      preLoaderRoute: typeof AppCipxIndexRouteImport
       parentRoute: typeof AppRoute
     }
     '/app/deck': {
@@ -1418,6 +1457,7 @@ interface AppRouteChildren {
   AppCipOracleRoute: typeof AppCipOracleRoute
   AppCipSentimentRoute: typeof AppCipSentimentRoute
   AppCipStackRoute: typeof AppCipStackRoute
+  AppCipxIndexRoute: typeof AppCipxIndexRoute
   AppDeckRoute: typeof AppDeckRoute
   AppChar91indexChar93Route: typeof AppChar91indexChar93Route
   AppRegistryRoute: typeof AppRegistryRoute
@@ -1447,6 +1487,7 @@ const AppRouteChildren: AppRouteChildren = {
   AppCipOracleRoute: AppCipOracleRoute,
   AppCipSentimentRoute: AppCipSentimentRoute,
   AppCipStackRoute: AppCipStackRoute,
+  AppCipxIndexRoute: AppCipxIndexRoute,
   AppDeckRoute: AppDeckRoute,
   AppChar91indexChar93Route: AppChar91indexChar93Route,
   AppRegistryRoute: AppRegistryRoute,
@@ -1477,6 +1518,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiDocsRoute: ApiDocsRoute,
   AppRoute: AppRouteWithChildren,
   CipIndexRoute: CipIndexRoute,
+  CipxIndexRoute: CipxIndexRoute,
   CommunityRoute: CommunityRoute,
   DisclaimerRoute: DisclaimerRoute,
   EcosystemRoute: EcosystemRoute,

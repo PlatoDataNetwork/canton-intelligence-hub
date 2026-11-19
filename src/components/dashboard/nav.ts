@@ -12,6 +12,7 @@ export const NAV_GROUPS: Array<[string, Array<[string, string]>]> = [
 export const NAV_ICONS: Record<string, string> = {
   'cip-sentiment': '<path d="M12 2a10 10 0 1 0 10 10"/><path d="M12 12 19 5"/>',
   'cip-index': '<path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/>',
+  'cipx-index': '<path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/>',
   'cip-media': '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/>',
   'cip-stack': '<path d="M12 2 2 7l10 5 10-5z"/><path d="m2 12 10 5 10-5"/>',
   'cip-oracle': '<circle cx="12" cy="12" r="3"/><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/>',
@@ -41,4 +42,4 @@ export const NAV_ICONS: Record<string, string> = {
 };
 
 /** Dashboard pages rendered natively in React; everything else still loads the legacy view. */
-export const NATIVE_PAGES = new Set(["whitepapers", "research", "showcase", "calendar", "feed", "search", "registry", "backtest", "index", "cip-sentiment", "cip-index", "cip-media", "cip-stack", "cip-oracle", "validators", "developers", "deck", "intelligence", "roadmap"]);
+export const NATIVE_PAGES = new Set(["whitepapers", "research", "showcase", "calendar", "feed", "search", "registry", "backtest", "index", "cip-sentiment", "cip-index", "cipx-index", "cip-media", "cip-stack", "cip-oracle", "validators", "developers", "deck", "intelligence", "roadmap"]);

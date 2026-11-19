@@ -39,7 +39,7 @@ const SipEquityResearch = () => {
 
   const handleTabClick = (t: string) => {
     if (t === "CIP") {
-      navigate("/cip-index");
+      navigate("/cipx-index");
       return;
     }
     setActive(t);

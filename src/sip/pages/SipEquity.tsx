@@ -1,6 +1,6 @@
 // @ts-nocheck — imported CIP code, kept close to the source project.
 // /sip-equity/:ticker — dynamic multi-tab research page for any CIP constituent.
-// Mirrors the visual language of /cip-index: hero with live ticker card, then
+// Mirrors the visual language of /cipx-index: hero with live ticker card, then
 // a tabbed body that surfaces every data app we run against the equity
 // (Chart, AI Brief, Issuer Data, Sentiment, Filings, News, Repository, Apps).
 import { useEffect, useMemo, useState } from "react";
@@ -329,7 +329,7 @@ const APP_LINKS: { path: string; label: string; icon: typeof FlaskConical; tone:
     desc: () => "Saved research, references and write-ups." },
   { path: "/research", label: "CIP Research", icon: FlaskConical, tone: "from-violet-500/30 to-fuchsia-500/10",
     desc: (t) => `Spin up a deep-research workflow scoped to ${t}.` },
-  { path: "/cip-index", label: "CIPX Index", icon: LineChart, tone: "from-blue-500/30 to-sky-500/10",
+  { path: "/cipx-index", label: "CIPX Index", icon: LineChart, tone: "from-blue-500/30 to-sky-500/10",
     desc: () => "Back to the composite index — methodology + live print." },
 ];
 
@@ -437,7 +437,7 @@ const SipEquity = ({ tickerOverride, embedded = false, headerExtra, tabsBarExtra
   }, [tab, meta]);
 
   if (!meta) {
-    return embedded ? null : <Navigate to="/cip-index" replace />;
+    return embedded ? null : <Navigate to="/cipx-index" replace />;
   }
 
   const desc = DESCRIPTIONS[ticker] ?? { line1: meta.name, line2: "", blurb: "" };
@@ -476,7 +476,7 @@ const SipEquity = ({ tickerOverride, embedded = false, headerExtra, tabsBarExtra
                 </p>
                 <div className="mt-6 flex flex-wrap gap-3">
                   <Button asChild size="lg" className="gap-2">
-                    <Link to="/cip-index"><BarChart3 className="h-4 w-4" /> CIPX Index</Link>
+                    <Link to="/cipx-index"><BarChart3 className="h-4 w-4" /> CIPX Index</Link>
                   </Button>
                   <Button asChild size="lg" variant="outline" className="gap-2">
                     <Link to={`/analyst/new?symbol=${ticker}`}>

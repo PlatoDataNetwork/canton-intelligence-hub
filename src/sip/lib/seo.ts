@@ -247,7 +247,7 @@ export function setSipIndexDatasetJsonLd() {
     alternateName: "CIPX Index",
     description:
       "Equal-dollar buy-and-hold basket of MSTR, STRC, STRD, STRK, STRF and BTC. Anchored to 1000 at May 1, 2026. $CIP token price (USD) = index / 10,000.",
-    url: "https://sip.w3ai.io/cip-index",
+    url: "https://sip.w3ai.io/cipx-index",
     keywords: ["MSTR", "Bitcoin", "MicroStrategy", "Strategy", "STRC", "STRD", "STRK", "STRF", "CIP", "Saylor"],
     creator: { "@type": "Organization", name: "Saylor Index Protocol", url: "https://sip.w3ai.io" },
     license: "https://sip.w3ai.io/terms",
@@ -257,7 +257,7 @@ export function setSipIndexDatasetJsonLd() {
       { "@type": "PropertyValue", name: "sipToken", description: "$CIP token price in USD (= sipIndex / 10000)" },
     ],
     distribution: [
-      { "@type": "DataDownload", encodingFormat: "application/json", contentUrl: "https://sip.w3ai.io/cip-index.json", name: "CIPX Index composition & latest close" },
+      { "@type": "DataDownload", encodingFormat: "application/json", contentUrl: "https://sip.w3ai.io/cipx-index.json", name: "CIPX Index composition & latest close" },
       { "@type": "DataDownload", encodingFormat: "application/json", contentUrl: "https://sip.w3ai.io/sip-history.json", name: "CIPX Index daily history" },
     ],
   });

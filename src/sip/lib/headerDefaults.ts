@@ -4,7 +4,7 @@
 export const DEFAULT_HEADER_PATHS: string[] = [
   "/dashboard",
   "/media",
-  "/cip-index",
+  "/cipx-index",
   "/oracle",
   "/sip-ledger",
   "/sip-live",

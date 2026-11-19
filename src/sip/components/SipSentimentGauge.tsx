@@ -6,7 +6,7 @@
 //   • A toggle to switch between trailing 24H and since-inception (ITD)
 //   • An info button that opens a methodology modal
 //
-// Used by /cip-index, /sip-token, /oracle and the Market Data research panel
+// Used by /cipx-index, /sip-token, /oracle and the Market Data research panel
 // so the sentiment readout is identical everywhere.
 import { useState } from "react";
 import { TrendingDown, TrendingUp, Minus, Info } from "lucide-react";

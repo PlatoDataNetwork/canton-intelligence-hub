@@ -3,7 +3,7 @@
 // user clicks "Ask CIP" on a feed card. Stacks under the navbar and shows:
 //   • Article meta (title, source, link)
 //   • Live CIPX Index sentiment gauge + $CIP token price (always in sync
-//     with /cip-index and /sip-token via the shared `useSipSnapshot` hook)
+//     with /cipx-index and /sip-token via the shared `useSipSnapshot` hook)
 //   • AI-generated summary + CIP-flavored analysis (markdown)
 import { useEffect, useState } from "react";
 import ReactMarkdown from "react-markdown";

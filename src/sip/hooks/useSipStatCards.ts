@@ -1,7 +1,7 @@
 // @ts-nocheck — imported CIP code, kept close to the source project.
 // Single source of truth for the "live stat card" row used on /community and
 // inside the Ask CIP overlay. Pulls the canonical live snapshot from
-// `useSipSnapshot` (same hook that powers /cip-index, /sip-token, /oracle and
+// `useSipSnapshot` (same hook that powers /cipx-index, /sip-token, /oracle and
 // the Ask CIP drawer) plus the bundled CIP daily history for sparklines —
 // so every surface shows IDENTICAL numbers and series.
 import { useMemo } from "react";

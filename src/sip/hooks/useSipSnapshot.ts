@@ -2,7 +2,7 @@
 // Shared live CIPX Index snapshot + derived $CIP token price.
 // Used wherever a card needs to show the current CIP sentiment gauge or
 // $CIP token price (e.g. the Ask CIP drawer on /intelligence and
-// /community) so the numbers always match /cip-index and /sip-token.
+// /community) so the numbers always match /cipx-index and /sip-token.
 import { useEffect, useMemo, useState } from "react";
 import { fetchQuotes, type YahooQuote } from "@/sip/lib/yahoo";
 import {

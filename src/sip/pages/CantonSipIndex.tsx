@@ -113,7 +113,7 @@ export default function CantonSipIndex() {
                 </p>
                 <div className="mt-6 flex flex-wrap gap-3">
                   <Button asChild size="lg" className="gap-2"><a href="/app/old-index">Classic index view <ArrowRight className="h-4 w-4" /></a></Button>
-                  <Button asChild size="lg" variant="outline"><a href="/cip-index">How CIP works</a></Button>
+                  <Button asChild size="lg" variant="outline"><a href="/cipx-index">How CIP works</a></Button>
                 </div>
               </div>
               <Card className="border-border/60 bg-card/80 backdrop-blur">

@@ -1,5 +1,5 @@
 // @ts-nocheck — imported CIP code, kept close to the source project.
-// /cip-index — Saylor Index Protocol explainer + live index price.
+// /cipx-index — Saylor Index Protocol explainer + live index price.
 // The pricing engine is shared with the CIP Oracle (/oracle) so that
 // the two surfaces are always perfectly consistent.
 import { useEffect, useMemo, useState } from "react";

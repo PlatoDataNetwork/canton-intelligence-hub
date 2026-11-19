@@ -40,7 +40,7 @@ export const SHORTCUTS: AppShortcut[] = [
   { path: "/market-data", label: "CIP Data", icon: CandlestickChart, tone: "from-emerald-500/30 to-lime-500/10", description: "Pro charts and watchlists across crypto, equities and macro.", cta: "Open" },
   { path: "/sip-filings", label: "CIP Filings", icon: FileText, tone: "from-slate-500/30 to-zinc-500/10", description: "SEC EDGAR filings explorer for Strategy Inc. and the CIP equity stack.", cta: "Open" },
   { path: "/sip-grid", label: "CIP Grid", icon: Layers, tone: "from-indigo-500/30 to-blue-500/10", description: "Grid view of all CIP research apps and surfaces.", cta: "Open" },
-  { path: "/cip-index", label: "CIPX Index", icon: BarChart3, tone: "from-blue-500/30 to-sky-500/10", description: "Live composition and performance of the CIP basket.", cta: "View" },
+  { path: "/cipx-index", label: "CIPX Index", icon: BarChart3, tone: "from-blue-500/30 to-sky-500/10", description: "Live composition and performance of the CIP basket.", cta: "View" },
   { path: "/sip-ledger", label: "CIP Ledger", icon: Receipt, tone: "from-emerald-500/30 to-teal-500/10", description: "On-chain CIP ledger transactions and activity.", cta: "Open" },
   { path: "/sip-live", label: "CIP Live", icon: Activity, tone: "from-rose-500/30 to-pink-500/10", description: "Live CIP signal feed and on-chain activity.", cta: "Open" },
   { path: "/media", label: "CIP Media", icon: Clapperboard, tone: "from-pink-500/30 to-rose-500/10", description: "Curated videos, talks and clips across the CIP universe.", cta: "Watch" },

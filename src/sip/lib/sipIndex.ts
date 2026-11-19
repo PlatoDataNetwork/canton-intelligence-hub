@@ -1,6 +1,6 @@
 // @ts-nocheck — imported CIP code, kept close to the source project.
 // Shared CIPX Index pricing & sentiment model.
-// Used by /cip-index (explanation + price) and /oracle Oracle (dashboard).
+// Used by /cipx-index (explanation + price) and /oracle Oracle (dashboard).
 // Single source of truth so both surfaces always show identical values.
 import { ANALYST_SYMBOLS } from "@/sip/lib/analystSymbols";
 import type { YahooQuote } from "@/sip/lib/yahoo";

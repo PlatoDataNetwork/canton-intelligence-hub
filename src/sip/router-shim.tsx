@@ -5,7 +5,7 @@ import { useRouter, useRouterState } from "@tanstack/react-router";
 const MAP: Array<[string, string]> = [
   ["/sentiment", "/app/cip-sentiment"],
   ["/analyst", "/app/cip-sentiment"],
-  ["/cip-index", "/app/cip-index"],
+  ["/cipx-index", "/app/cipx-index"],
   ["/media", "/app/cip-media"],
   ["/cip-stack", "/app/cip-stack"],
   ["/oracle", "/app/cip-oracle"],
@@ -19,7 +19,7 @@ export function mapPath(to: string): string {
   for (const [from, dest] of MAP) {
     if (clean === from || clean.startsWith(from + "/")) return dest + clean.slice(from.length) + rest;
   }
-  return "/app/cip-index";
+  return "/app/cipx-index";
 }
 function unmap(pathname: string): string {
   for (const [from, dest] of MAP) if (from !== "/analyst" && pathname.startsWith(dest)) return from + pathname.slice(dest.length);
