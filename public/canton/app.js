@@ -172,7 +172,7 @@ function drawNav(cur) {
   if (!nav) return;
   nav.innerHTML = '<div class="nav-scroll">' + ROUTES.map(([, items]) => items.map(([k, l]) => `<a href="#/${k}" class="${cur === k ? 'on' : ''}">${navIcon(k)}<span class="nav-label">${l}</span></a>`).join('')).join('<hr class="nav-sep">') +
     `<div class="stamp">Registry snapshot ${esc(R.generated)}<br>GitHub snapshot ${esc(G.generated)}<br>GitHub dashboards: authenticated API</div></div>` +
-    `<div class="nav-account"><span class="nav-avatar">G</span><span class="nav-account-meta"><b>Guest</b><span>Connect wallet to sign in</span></span></div>`;
+    `<div class="nav-account"><span class="nav-avatar">G</span><span class="nav-account-meta"><b>Guest</b><span>Free Forever</span></span></div>`;
 }
 
 /* ---------- views ---------- */

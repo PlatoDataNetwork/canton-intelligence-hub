@@ -87,7 +87,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             </div>
           ))}
         </div>
-        <div className="ci-acct"><i>G</i><div><b>Guest</b><span>Connect wallet to sign in</span></div></div>
+        <div className="ci-acct"><i>G</i><div><b>Guest</b><span>Free Forever</span></div></div>
       </nav>
       <div className="ci-scrim" onClick={() => setMobileOpen(false)} />
       <div className="ci-main">
