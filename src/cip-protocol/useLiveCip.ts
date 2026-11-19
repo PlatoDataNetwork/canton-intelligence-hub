@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { readCipFeedCache } from "./useCipIndexFeed";
 
 /** One index member as published by /api/public/canton-index. */
 export type LiveConstituent = {
@@ -23,9 +24,13 @@ export type LiveCip = {
   constituents: LiveConstituent[];
 };
 
-/** Shared live index reader: one definition, polled on an interval. */
+/** Shared live index reader: one definition, polled on an interval. Seeds from the cached feed so prices paint instantly on revisit. */
 export function useLiveCip(intervalMs = 30_000) {
-  const [data, setData] = useState<LiveCip | null>(null);
+  const [data, setData] = useState<LiveCip | null>(() => {
+    if (typeof window === "undefined") return null;
+    const c = readCipFeedCache();
+    return c?.payload ? ({ ...c.payload, currentLevel: c.level, generated: c.generated } as LiveCip) : null;
+  });
   useEffect(() => {
     let alive = true;
     const load = () =>

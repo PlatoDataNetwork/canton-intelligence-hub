@@ -7,7 +7,7 @@ export type CipIdx = {
   liveError: boolean;
   lastRebalance?: string;
   nextRebalance?: string;
-  constituents?: { symbol: string; units?: number; price?: number | null }[];
+  constituents?: { symbol: string; units?: number; price?: number | null; change24h?: number | null; [k: string]: unknown }[];
 };
 export type Pt = { t: number; v: number };
 
@@ -15,31 +15,33 @@ const CACHE_KEY = "cip-index-feed-v1";
 const MAX_TICKS = 3000;
 const DAY_MS = 86400_000;
 
-type CacheShape = { level: number; generated: string; ticks: Pt[] };
+type CacheShape = { level: number; generated: string; ticks: Pt[]; payload?: CipIdx };
 
-/** Last seen level + intraday readings, kept in localStorage so revisits paint instantly. */
-function readCache(): CacheShape | null {
+/** Last seen level + intraday readings + full payload, kept in localStorage so every live-price surface paints instantly on revisit. */
+export function readCipFeedCache(): CacheShape | null {
   try {
     const raw = window.localStorage.getItem(CACHE_KEY);
     if (!raw) return null;
     const j = JSON.parse(raw) as CacheShape;
     if (!Number.isFinite(j?.level) || !Array.isArray(j?.ticks)) return null;
     const cutoff = Date.now() - DAY_MS;
-    return { level: j.level, generated: String(j.generated ?? ""), ticks: j.ticks.filter((p) => Number.isFinite(p?.t) && Number.isFinite(p?.v) && p.t >= cutoff) };
+    return { ...j, level: j.level, generated: String(j.generated ?? ""), ticks: j.ticks.filter((p) => Number.isFinite(p?.t) && Number.isFinite(p?.v) && p.t >= cutoff) };
   } catch { return null; }
 }
 
-function writeCache(level: number, generated: string, ticks: Pt[]) {
-  try { window.localStorage.setItem(CACHE_KEY, JSON.stringify({ level, generated, ticks: ticks.slice(-MAX_TICKS) })); } catch { /* storage full/blocked — live path still works */ }
+function writeCache(level: number, generated: string, ticks: Pt[], payload?: CipIdx) {
+  try { window.localStorage.setItem(CACHE_KEY, JSON.stringify({ level, generated, ticks: ticks.slice(-MAX_TICKS), payload })); } catch { /* storage full/blocked — live path still works */ }
 }
 
 const hasWindow = typeof window !== "undefined";
-const cached = hasWindow ? readCache() : null;
+const cached = hasWindow ? readCipFeedCache() : null;
 
-/** Seed state: cached level if we have one, otherwise the inception base so a number always paints. */
-const seedIdx: CipIdx | null = cached
-  ? { generated: cached.generated, series: [], currentLevel: cached.level, liveError: false }
-  : null;
+/** Seed state: cached payload if we have one, otherwise nothing — the first real reply lands within a beat. */
+const seedIdx: CipIdx | null = cached?.payload
+  ? { ...cached.payload, currentLevel: cached.level, generated: cached.generated }
+  : cached
+    ? { generated: cached.generated, series: [], currentLevel: cached.level, liveError: false }
+    : null;
 const seedTicks: Pt[] = cached?.ticks ?? [];
 
 // Kick off both fetches at module load, before React mounts, so the first real
@@ -67,7 +69,7 @@ export function useCipIndexFeed() {
       setIdx(j);
       setTicks((cur) => {
         const next = [...cur, { t: Math.max(Date.now(), (cur.at(-1)?.t ?? 0) + 1), v: j.currentLevel }].slice(-MAX_TICKS);
-        writeCache(j.currentLevel, j.generated, next);
+        writeCache(j.currentLevel, j.generated, next, j);
         return next;
       });
     };

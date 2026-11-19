@@ -10,6 +10,7 @@ import { Card, CardContent } from "@/sip/components/ui/card";
 import { Badge } from "@/sip/components/ui/badge";
 import { Button } from "@/sip/components/ui/button";
 import LivePortfolio from "@/cip-live/LivePortfolio";
+import { readCipFeedCache } from "@/cip-protocol/useCipIndexFeed";
 
 const fmt = (n, d = 2) => (n == null || !isFinite(n) ? "—" : n.toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d }));
 const usd = (n) => (n == null ? "—" : n >= 1e9 ? `$${fmt(n / 1e9)}B` : n >= 1e6 ? `$${fmt(n / 1e6)}M` : n >= 1e3 ? `$${fmt(n / 1e3)}K` : `$${fmt(n)}`);
@@ -70,7 +71,8 @@ function Line({ points }) {
 }
 
 export default function CantonSipIndex() {
-  const [data, setData] = useState(null);
+  // Seed from the cached feed so the index level paints instantly on revisit.
+  const [data, setData] = useState(() => (typeof window === "undefined" ? null : readCipFeedCache()?.payload ?? null));
   const [error, setError] = useState(false);
   const [now, setNow] = useState(() => new Date());
   useEffect(() => {

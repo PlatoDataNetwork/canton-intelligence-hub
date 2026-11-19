@@ -1,14 +1,24 @@
 import { useEffect, useRef, useState } from "react";
+import { readCipFeedCache } from "./useCipIndexFeed";
 
 const UP = "#22c55e", DOWN = "#ef4444";
-type C = { symbol: string; price: number | null; change24h: number | null; units?: number };
+type C = { symbol: string; price?: number | null; change24h?: number | null; units?: number };
 type Row = C & { dir: "up" | "down" | null; key: number };
 const fp = (p: number) => p >= 1000 ? p.toLocaleString("en-US", { maximumFractionDigits: 0 }) : p >= 1 ? p.toFixed(2) : p.toPrecision(4);
 
 /* Scrolling live price tape of the CIP basket; flashes green/red on each 15s price change. */
 export default function TickerTape() {
-  const [rows, setRows] = useState<Row[]>([]);
-  const [level, setLevel] = useState<{ v: number; dir: "up" | "down" | null } | null>(null);
+  // Seed from the cached feed so the tape paints instantly on revisit.
+  const [rows, setRows] = useState<Row[]>(() => {
+    if (typeof window === "undefined") return [];
+    const p = readCipFeedCache()?.payload?.constituents ?? [];
+    return p.filter((c: C) => (c.units ?? 0) > 0 && (c.price ?? 0) > 0).map((c: C) => ({ ...c, dir: null, key: 0 }));
+  });
+  const [level, setLevel] = useState<{ v: number; dir: "up" | "down" | null } | null>(() => {
+    if (typeof window === "undefined") return null;
+    const c = readCipFeedCache();
+    return c ? { v: c.level, dir: null } : null;
+  });
   const prev = useRef<Record<string, number>>({});
   useEffect(() => {
     let alive = true;

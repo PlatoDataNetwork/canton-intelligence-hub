@@ -1,5 +1,6 @@
 // @ts-nocheck
 import { useEffect, useRef, useState } from "react";
+import { readCipFeedCache } from "@/cip-protocol/useCipIndexFeed";
 import { mark } from "./portfolio-math";
 import { Card, CardContent } from "@/sip/components/ui/card";
 import { Badge } from "@/sip/components/ui/badge";
@@ -9,7 +10,8 @@ const mc = (n) => (!n ? "—" : n >= 1e9 ? `$${f(n / 1e9)}B` : n >= 1e6 ? `$${f(
 const p = (n) => `$${f(n, n < 1 ? 4 : 2)}`;
 
 export default function LivePortfolio({ data: given, updated: givenAt }: { data?: any; updated?: any } = {}) {
-  const [own, setOwn] = useState(null); const [ownAt, setOwnAt] = useState(null);
+  // Seed from the cached feed so the table paints instantly on revisit.
+  const [own, setOwn] = useState(() => (given !== undefined || typeof window === "undefined" ? null : readCipFeedCache()?.payload ?? null)); const [ownAt, setOwnAt] = useState(null);
   useEffect(() => {
     if (given !== undefined) return;
     let alive = true;
