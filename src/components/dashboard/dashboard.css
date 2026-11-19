@@ -389,6 +389,8 @@ main.ra .ra-grid .pcard.static.featured{height:306px}
 .sc-search{flex:1 1 320px;display:flex;align-items:center;gap:10px;border:1px solid var(--line2,#2e2e34);border-radius:999px;padding:0 16px;height:48px;color:var(--ink2,#9a9a9a);background:var(--panel,#111113)}
 .sc-search:focus-within{border-color:var(--lime,#e6ff6a)}
 .sc-search input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:var(--ink,#f2f2f3);font:inherit;font-size:14.5px;height:100%}
+/* The host sheet's .ci-main input[type="search"] rule is more specific, so repeat the reset at that specificity. */
+.sc-search input[type="search"]{border:0;background:transparent}
 /* The field has its own clear button, so the browser's built-in one is hidden. */
 .sc-search input::-webkit-search-cancel-button,.sc-search input::-webkit-search-decoration{-webkit-appearance:none;appearance:none;display:none}
 .sc-x{border:0;background:transparent;color:var(--ink2,#9a9a9a);cursor:pointer;font-size:14px;padding:4px}

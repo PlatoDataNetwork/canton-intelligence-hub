@@ -59,7 +59,6 @@ export function ShowcaseBrowser({ items, total }: { items: ShowcaseItem[]; total
     for (const x of items) m.set(x.sector, (m.get(x.sector) ?? 0) + 1);
     return [...m].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
   }, [items]);
-
   const letters = useMemo(() => {
     const s = new Set<string>();
     for (const x of items) s.add(firstLetter(x.name));
@@ -106,21 +105,21 @@ export function ShowcaseBrowser({ items, total }: { items: ShowcaseItem[]; total
           <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={narrow ? "Search companies…" : `Search ${num(items.length)} companies by name, sector or what they do…`} aria-label="Search companies" />
           {q && <button type="button" className="sc-x" onClick={() => setQ("")} aria-label="Clear search">✕</button>}
         </label>
-        <select className="sc-pick" value="" aria-label="Open a company profile" onChange={(e) => { const id = e.target.value; if (id) navigate({ to: "/app/$", params: { _splat: `research/${id}` } }); }}>
-          <option value="">All companies ({num(allSorted.length)})…</option>
-          {allSorted.map((x) => <option key={x.id} value={x.id}>{x.name}</option>)}
-        </select>
         <div className="sc-views" role="group" aria-label="Sort companies">
           {SORTS.map((s) => (
             <button key={s.key} type="button" className={sort === s.key ? "on" : ""} aria-pressed={sort === s.key} onClick={() => setSort(s.key)}>{s.label}</button>
           ))}
         </div>
+        <select className="sc-pick" value="" aria-label="Open a company profile" onChange={(e) => { const id = e.target.value; if (id) navigate({ to: "/app/$", params: { _splat: `research/${id}` } }); }}>
+          <option value="">Companies</option>
+          {allSorted.map((x) => <option key={x.id} value={x.id}>{x.name}</option>)}
+        </select>
       </div>
 
       <div className="sc-rail" role="group" aria-label="Filter by sector">
-        <button type="button" className={`sc-chip${sector === "" ? " on" : ""}`} aria-pressed={sector === ""} onClick={() => pickSector("")}>All sectors <i>{num(items.length)}</i></button>
-        {sectors.map(([s, n]) => (
-          <button key={s} type="button" className={`sc-chip${sector === s ? " on" : ""}`} aria-pressed={sector === s} onClick={() => pickSector(s)}>{s} <i>{num(n)}</i></button>
+        <button type="button" className={`sc-chip${sector === "" ? " on" : ""}`} aria-pressed={sector === ""} onClick={() => pickSector("")}>All sectors</button>
+        {sectors.map(([s]) => (
+          <button key={s} type="button" className={`sc-chip${sector === s ? " on" : ""}`} aria-pressed={sector === s} onClick={() => pickSector(s)}>{s}</button>
         ))}
       </div>
 
