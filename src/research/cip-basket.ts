@@ -30,4 +30,6 @@ export const CANDIDATES: Candidate[] = [
   { id: "the-graph", pid: "grt", name: "The Graph", symbol: "GRT", connection: "Engineered liquidity for the digital economy, listed in the Canton ecosystem", source: "https://cctools.network/ecosystem/grt" },
   { id: "zebec-network", pid: "zebec-network", name: "Zebec Network", symbol: "ZBCN", connection: "Real-time streaming payments protocol expanding to Canton", source: "https://cctools.network/ecosystem/zebec-network" },
   { id: "plume", pid: "plume", name: "Plume Network", symbol: "PLUME", connection: "RWA-focused L1 and multi-chain partner with Canton Network", source: "https://cctools.network/ecosystem/plume" },
+  { id: "hyperliquid", pid: "hyperliquid", name: "Hyperliquid", symbol: "HYPE", connection: "Perpetual DEX listed in the Canton ecosystem Registry", source: "https://hyperfoundation.org/" },
+  { id: "ripple", pid: "ripple", name: "XRP (Ripple)", symbol: "XRP", connection: "Ripple listed in the Canton ecosystem Registry", source: "https://ripple.com" },
 ];
