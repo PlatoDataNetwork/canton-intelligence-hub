@@ -32,4 +32,8 @@ export const CANDIDATES: Candidate[] = [
   { id: "plume", pid: "plume", name: "Plume Network", symbol: "PLUME", connection: "RWA-focused L1 and multi-chain partner with Canton Network", source: "https://cctools.network/ecosystem/plume" },
   { id: "hyperliquid", pid: "hyperliquid", name: "Hyperliquid", symbol: "HYPE", connection: "Perpetual DEX listed in the Canton ecosystem Registry", source: "https://hyperfoundation.org/" },
   { id: "ripple", pid: "ripple", name: "XRP (Ripple)", symbol: "XRP", connection: "Ripple listed in the Canton ecosystem Registry", source: "https://ripple.com" },
+  { id: "okb", pid: "okx", name: "OKX (OKB)", symbol: "OKB", connection: "OKX is listed in the Canton ecosystem Registry", source: "https://www.okx.com" },
+  { id: "bitget-token", pid: "bitget", name: "Bitget (BGB)", symbol: "BGB", connection: "Bitget is listed in the Canton ecosystem Registry", source: "https://www.bitget.com" },
+  { id: "kucoin-shares", pid: "kucoin", name: "KuCoin (KCS)", symbol: "KCS", connection: "KuCoin is listed in the Canton ecosystem Registry", source: "https://www.kucoin.com" },
+  { id: "gatechain-token", pid: "gate", name: "Gate (GT)", symbol: "GT", connection: "Gate is listed in the Canton ecosystem Registry", source: "https://www.gate.com" },
 ];
