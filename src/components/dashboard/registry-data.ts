@@ -17,11 +17,16 @@ export const STAGE_LABEL: Record<string, string> = { listed: "Listed", announced
 export const VERIF: Record<string, [string, string]> = { listed_by_both: ["Official + independent", "good"], official_only: ["Official directory", "blue"], independent_only: ["Independent directory only", "warn"] };
 
 export async function loadRegistryData(): Promise<RegistryData> {
+  const extraP = fetch("/api/public/registry-additions", { signal: AbortSignal.timeout(2500) }).then((x) => (x.ok ? x.json() : null)).catch(() => null);
   const [r, g, fx, cc] = await Promise.all(["/canton/data/registry.json", "/canton/data/github.json", "/canton/data/focus.json", "/canton/data/card-copy.json"].map(async (u) => {
     const res = await fetch(u);
     if (!res.ok) throw new Error("Could not load the registry.");
     return res.json();
   }));
+  // Companies found by the daily directory check; optional, so a slow or failed read never blocks the Registry.
+  const extra = await extraP;
+  const seenIds = new Set((r.projects as Project[]).map((p) => p.id));
+  for (const p of ((extra?.projects ?? []) as Project[])) if (p?.id && !seenIds.has(p.id)) { (r.projects as Project[]).push(p); seenIds.add(p.id); }
   const by: Record<string, Repo[]> = {};
   for (const x of (g as { repos: Repo[] }).repos) for (const id of x.projects) (by[id] ??= []).push(x);
   const gh: Record<string, Gh> = {};

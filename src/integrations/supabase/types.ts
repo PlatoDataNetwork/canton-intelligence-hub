@@ -353,6 +353,66 @@ export type Database = {
         }
         Relationships: []
       }
+      registry_additions: {
+        Row: {
+          first_seen: string
+          id: string
+          last_seen: string
+          name: string
+          project: Json
+          source: string
+        }
+        Insert: {
+          first_seen?: string
+          id: string
+          last_seen?: string
+          name: string
+          project: Json
+          source: string
+        }
+        Update: {
+          first_seen?: string
+          id?: string
+          last_seen?: string
+          name?: string
+          project?: Json
+          source?: string
+        }
+        Relationships: []
+      }
+      registry_sync_runs: {
+        Row: {
+          added: number | null
+          cctools_seen: number | null
+          error: string | null
+          id: number
+          official_seen: number | null
+          ok: boolean
+          pending: number | null
+          started_at: string
+        }
+        Insert: {
+          added?: number | null
+          cctools_seen?: number | null
+          error?: string | null
+          id?: never
+          official_seen?: number | null
+          ok?: boolean
+          pending?: number | null
+          started_at?: string
+        }
+        Update: {
+          added?: number | null
+          cctools_seen?: number | null
+          error?: string | null
+          id?: never
+          official_seen?: number | null
+          ok?: boolean
+          pending?: number | null
+          started_at?: string
+        }
+        Relationships: []
+      }
       route_seo_overrides: {
         Row: {
           created_at: string

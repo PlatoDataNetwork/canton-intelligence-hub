@@ -1178,7 +1178,9 @@ function route() {
 const softJson = u => fetch(u, { cache: 'no-store', signal: AbortSignal.timeout(20_000) }).then(r => (r.ok ? r.json() : null)).catch(() => null);
 softJson('/api/public/canton-index').then(ix => { IX = ix; updateOverviewIndex(); });
 softJson(CIH.abs('data/canton-index-history.json')).then(ixh => { IXH = ixh; updateOverviewIndex(); });
+const regExtra = Promise.race([softJson('/api/public/registry-additions'), new Promise(ok => setTimeout(() => ok(null), 2500))]);
 Promise.all(['data/registry.json', 'data/github.json', 'research/core-2026.json', 'research/library-2026.json', 'research/rwa-2026.json', 'research/validators-2026.json'].map(u => fetch(CIH.abs(u), { cache: 'no-store' }).then(r => { if (!r.ok) throw new Error(u + ' → HTTP ' + r.status); return r.json(); })))
+  .then(([r, g, core, articles, rwa, vals]) => regExtra.then(ex => { const have = new Set(r.projects.map(p => p.id)); (ex?.projects || []).forEach(p => { if (p?.id && !have.has(p.id)) { p.descriptions ||= []; p.links ||= []; p.sources ||= []; p.roles ||= []; p.utilities ||= []; p.facts ||= {}; r.projects.push(p); have.add(p.id); } }); return [r, g, core, articles, rwa, vals]; }))
   .then(([r, g, core, articles, rwa, vals]) => { R = r; G = g; RESEARCH_DOCS.push(...vals.concat(rwa,core, articles).map(a => ({ ...a, href: '#/research/' + a.id }))); R.projects.forEach(p => P[p.id] = p); G.repos.forEach(x => x.projects.forEach(id => (repoBy[id] ||= []).push(x)));
     CIH.listen(route); route(); })
   .catch(e => { view.innerHTML = `<h1>Data not loaded</h1><p class="lede">${esc(e.message)}. Run the pipeline (see README) and serve the project folder over HTTP.</p>`; });

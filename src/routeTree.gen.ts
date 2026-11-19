@@ -56,6 +56,8 @@ import { Route as ApiPublicFeedRewriteRouteImport } from './routes/api/public/fe
 import { Route as ApiPublicFeedStoryRouteImport } from './routes/api/public/feed-story'
 import { Route as ApiPublicFeedSyncRouteImport } from './routes/api/public/feed-sync'
 import { Route as ApiPublicMarketDataRouteImport } from './routes/api/public/market-data'
+import { Route as ApiPublicRegistryAdditionsRouteImport } from './routes/api/public/registry-additions'
+import { Route as ApiPublicRegistrySyncRouteImport } from './routes/api/public/registry-sync'
 import { Route as ApiPublicResearchRouteImport } from './routes/api/public/research'
 import { Route as ApiPublicResearchSearchRouteImport } from './routes/api/public/research-search'
 import { Route as ApiPublicResearchSuggestRouteImport } from './routes/api/public/research-suggest'
@@ -311,6 +313,17 @@ const ApiPublicMarketDataRoute = ApiPublicMarketDataRouteImport.update({
   path: '/api/public/market-data',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicRegistryAdditionsRoute =
+  ApiPublicRegistryAdditionsRouteImport.update({
+    id: '/api/public/registry-additions',
+    path: '/api/public/registry-additions',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiPublicRegistrySyncRoute = ApiPublicRegistrySyncRouteImport.update({
+  id: '/api/public/registry-sync',
+  path: '/api/public/registry-sync',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicResearchRoute = ApiPublicResearchRouteImport.update({
   id: '/api/public/research',
   path: '/api/public/research',
@@ -451,6 +464,8 @@ export interface FileRoutesByFullPath {
   '/api/public/feed-story': typeof ApiPublicFeedStoryRoute
   '/api/public/feed-sync': typeof ApiPublicFeedSyncRoute
   '/api/public/market-data': typeof ApiPublicMarketDataRoute
+  '/api/public/registry-additions': typeof ApiPublicRegistryAdditionsRoute
+  '/api/public/registry-sync': typeof ApiPublicRegistrySyncRoute
   '/api/public/research': typeof ApiPublicResearchRoute
   '/api/public/research-search': typeof ApiPublicResearchSearchRoute
   '/api/public/research-suggest': typeof ApiPublicResearchSuggestRoute
@@ -517,6 +532,8 @@ export interface FileRoutesByTo {
   '/api/public/feed-story': typeof ApiPublicFeedStoryRoute
   '/api/public/feed-sync': typeof ApiPublicFeedSyncRoute
   '/api/public/market-data': typeof ApiPublicMarketDataRoute
+  '/api/public/registry-additions': typeof ApiPublicRegistryAdditionsRoute
+  '/api/public/registry-sync': typeof ApiPublicRegistrySyncRoute
   '/api/public/research': typeof ApiPublicResearchRoute
   '/api/public/research-search': typeof ApiPublicResearchSearchRoute
   '/api/public/research-suggest': typeof ApiPublicResearchSuggestRoute
@@ -585,6 +602,8 @@ export interface FileRoutesById {
   '/api/public/feed-story': typeof ApiPublicFeedStoryRoute
   '/api/public/feed-sync': typeof ApiPublicFeedSyncRoute
   '/api/public/market-data': typeof ApiPublicMarketDataRoute
+  '/api/public/registry-additions': typeof ApiPublicRegistryAdditionsRoute
+  '/api/public/registry-sync': typeof ApiPublicRegistrySyncRoute
   '/api/public/research': typeof ApiPublicResearchRoute
   '/api/public/research-search': typeof ApiPublicResearchSearchRoute
   '/api/public/research-suggest': typeof ApiPublicResearchSuggestRoute
@@ -654,6 +673,8 @@ export interface FileRouteTypes {
     | '/api/public/feed-story'
     | '/api/public/feed-sync'
     | '/api/public/market-data'
+    | '/api/public/registry-additions'
+    | '/api/public/registry-sync'
     | '/api/public/research'
     | '/api/public/research-search'
     | '/api/public/research-suggest'
@@ -720,6 +741,8 @@ export interface FileRouteTypes {
     | '/api/public/feed-story'
     | '/api/public/feed-sync'
     | '/api/public/market-data'
+    | '/api/public/registry-additions'
+    | '/api/public/registry-sync'
     | '/api/public/research'
     | '/api/public/research-search'
     | '/api/public/research-suggest'
@@ -787,6 +810,8 @@ export interface FileRouteTypes {
     | '/api/public/feed-story'
     | '/api/public/feed-sync'
     | '/api/public/market-data'
+    | '/api/public/registry-additions'
+    | '/api/public/registry-sync'
     | '/api/public/research'
     | '/api/public/research-search'
     | '/api/public/research-suggest'
@@ -842,6 +867,8 @@ export interface RootRouteChildren {
   ApiPublicFeedStoryRoute: typeof ApiPublicFeedStoryRoute
   ApiPublicFeedSyncRoute: typeof ApiPublicFeedSyncRoute
   ApiPublicMarketDataRoute: typeof ApiPublicMarketDataRoute
+  ApiPublicRegistryAdditionsRoute: typeof ApiPublicRegistryAdditionsRoute
+  ApiPublicRegistrySyncRoute: typeof ApiPublicRegistrySyncRoute
   ApiPublicResearchRoute: typeof ApiPublicResearchRoute
   ApiPublicResearchSearchRoute: typeof ApiPublicResearchSearchRoute
   ApiPublicResearchSuggestRoute: typeof ApiPublicResearchSuggestRoute
@@ -1181,6 +1208,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicMarketDataRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/registry-additions': {
+      id: '/api/public/registry-additions'
+      path: '/api/public/registry-additions'
+      fullPath: '/api/public/registry-additions'
+      preLoaderRoute: typeof ApiPublicRegistryAdditionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/registry-sync': {
+      id: '/api/public/registry-sync'
+      path: '/api/public/registry-sync'
+      fullPath: '/api/public/registry-sync'
+      preLoaderRoute: typeof ApiPublicRegistrySyncRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/research': {
       id: '/api/public/research'
       path: '/api/public/research'
@@ -1404,6 +1445,8 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicFeedStoryRoute: ApiPublicFeedStoryRoute,
   ApiPublicFeedSyncRoute: ApiPublicFeedSyncRoute,
   ApiPublicMarketDataRoute: ApiPublicMarketDataRoute,
+  ApiPublicRegistryAdditionsRoute: ApiPublicRegistryAdditionsRoute,
+  ApiPublicRegistrySyncRoute: ApiPublicRegistrySyncRoute,
   ApiPublicResearchRoute: ApiPublicResearchRoute,
   ApiPublicResearchSearchRoute: ApiPublicResearchSearchRoute,
   ApiPublicResearchSuggestRoute: ApiPublicResearchSuggestRoute,
