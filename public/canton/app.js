@@ -263,7 +263,7 @@ function registry(q) {
   const utils = [...new Set(R.projects.flatMap(p => p.utilities))].sort(), roles = [...new Set(R.projects.flatMap(p => p.roles))].sort();
   const opt = (v, l, cur) => `<option value="${esc(v)}"${v === cur ? ' selected' : ''}>${esc(l)}</option>`;
   view.innerHTML = `<div class="eyebrow">Master ecosystem database</div><h1>Project Registry</h1>
-  <p class="lede">One canonical record per project, merged from the official directory and the independent Canton Wiki. Records merge only on identical names, or same website domain plus a name prefix; everything else stays separate and is linked in the graph.</p>
+  <p class="lede">One canonical record per project, merged from the official directory, the independent Canton Wiki and CCTools. Records merge only on identical names, or same website domain plus a name prefix; everything else stays separate and is linked in the graph.</p>
   <div class="tools reg-tools">
     <div class="reg-search">
       <input type="search" id="q" placeholder="Search name, description, legal entity…" value="${esc(state.regQ)}">

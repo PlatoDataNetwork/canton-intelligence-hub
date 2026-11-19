@@ -19,7 +19,7 @@ type S = { q?: string | undefined; src?: string | undefined; role?: string | und
 const str = (v: unknown) => (typeof v === "string" && v ? v : undefined);
 
 const T = "Project Registry — Canton Open Intelligence";
-const D = "Every Canton ecosystem project in one record, merged from the official directory and the independent Canton Wiki.";
+const D = "Every Canton ecosystem project in one record, merged from the official directory, the independent Canton Wiki and CCTools.";
 export const Route = createFileRoute("/app/registry")({
   validateSearch: (s: Record<string, unknown>): S => {
     const o: S = {};
@@ -137,7 +137,7 @@ function RegistryPage() {
     <main>
       <div className="eyebrow">Master ecosystem database</div>
       <h1>Project Registry</h1>
-      <p className="lede">One canonical record per project, merged from the official directory and the independent Canton Wiki. Records merge only on identical names, or same website domain plus a name prefix; everything else stays separate and is linked in the graph.</p>
+      <p className="lede">One canonical record per project, merged from the official directory, the independent Canton Wiki and CCTools. Records merge only on identical names, or same website domain plus a name prefix; everything else stays separate and is linked in the graph.</p>
       <div className="tools reg-tools">
         <div className="reg-search">
           <input type="search" placeholder="Search name, description, legal entity…" value={s.q || ""} onChange={(e) => { setN(60); set("q", e.target.value); }} />

@@ -67,3 +67,4 @@ use the editor.
 
 - The native `/app/validators` page paints from `public/canton/data/validators-startup.json` then refreshes through the cached `/api/public/explorer` proxy; ranking/status math lives in pure, tested `src/validators/validator-math.ts` so scores stay consistent.
 - The native `/app/developers` directory and `/app/developers/$devId` profiles read `public/canton/data/developers.json`, built by `scripts/developers-build.py` from github.json (merged by commit identity + name, e-mails stripped); re-run it after github-sync so profiles match the repo snapshot.
+- CCTools (cctools.network) projects are added by `scripts/cctools-import.py` from cached directory/profile pages (JSON-LD), matched by id, slug, name and domain and never overwriting existing records; re-run focus-classify.py and card-copy.py afterwards so new cards get focus/blurb/tags.
