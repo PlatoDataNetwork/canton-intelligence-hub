@@ -1,0 +1,1 @@
+- The $1M live CIP run (`src/cip-live/`) is deployed once into `cip_live_portfolio` by `/api/public/cip-portfolio` at day-1 prices; units stay fixed and are only marked live, so the run is reproducible and always labelled modeled, never custody.
