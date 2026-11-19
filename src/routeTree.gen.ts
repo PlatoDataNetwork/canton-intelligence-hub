@@ -34,6 +34,7 @@ import { Route as Char91DotwellKnownChar93OauthProtectedResourceRouteImport } fr
 import { Route as ApiAgentRouteImport } from './routes/api/agent'
 import { Route as AppIndexRouteImport } from './routes/app.index'
 import { Route as AppSplatRouteImport } from './routes/app.$'
+import { Route as AppAnalystRouteImport } from './routes/app.analyst'
 import { Route as AppBacktestRouteImport } from './routes/app.backtest'
 import { Route as AppCalendarRouteImport } from './routes/app.calendar'
 import { Route as AppCipIndexRouteImport } from './routes/app.cip-index'
@@ -217,6 +218,11 @@ const AppIndexRoute = AppIndexRouteImport.update({
 const AppSplatRoute = AppSplatRouteImport.update({
   id: '/$',
   path: '/$',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppAnalystRoute = AppAnalystRouteImport.update({
+  id: '/analyst',
+  path: '/analyst',
   getParentRoute: () => AppRoute,
 } as any)
 const AppBacktestRoute = AppBacktestRouteImport.update({
@@ -536,6 +542,7 @@ export interface FileRoutesByFullPath {
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/api/agent': typeof ApiAgentRoute
   '/app/$': typeof AppSplatRoute
+  '/app/analyst': typeof AppAnalystRoute
   '/app/backtest': typeof AppBacktestRoute
   '/app/calendar': typeof AppCalendarRoute
   '/app/cip-index': typeof AppCipIndexRoute
@@ -619,6 +626,7 @@ export interface FileRoutesByTo {
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/api/agent': typeof ApiAgentRoute
   '/app/$': typeof AppSplatRoute
+  '/app/analyst': typeof AppAnalystRoute
   '/app/backtest': typeof AppBacktestRoute
   '/app/calendar': typeof AppCalendarRoute
   '/app/cip-index': typeof AppCipIndexRoute
@@ -705,6 +713,7 @@ export interface FileRoutesById {
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/api/agent': typeof ApiAgentRoute
   '/app/$': typeof AppSplatRoute
+  '/app/analyst': typeof AppAnalystRoute
   '/app/backtest': typeof AppBacktestRoute
   '/app/calendar': typeof AppCalendarRoute
   '/app/cip-index': typeof AppCipIndexRoute
@@ -792,6 +801,7 @@ export interface FileRouteTypes {
     | '/.well-known/oauth-protected-resource'
     | '/api/agent'
     | '/app/$'
+    | '/app/analyst'
     | '/app/backtest'
     | '/app/calendar'
     | '/app/cip-index'
@@ -875,6 +885,7 @@ export interface FileRouteTypes {
     | '/.well-known/oauth-protected-resource'
     | '/api/agent'
     | '/app/$'
+    | '/app/analyst'
     | '/app/backtest'
     | '/app/calendar'
     | '/app/cip-index'
@@ -960,6 +971,7 @@ export interface FileRouteTypes {
     | '/.well-known/oauth-protected-resource'
     | '/api/agent'
     | '/app/$'
+    | '/app/analyst'
     | '/app/backtest'
     | '/app/calendar'
     | '/app/cip-index'
@@ -1254,6 +1266,13 @@ declare module '@tanstack/react-router' {
       path: '/$'
       fullPath: '/app/$'
       preLoaderRoute: typeof AppSplatRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/analyst': {
+      id: '/app/analyst'
+      path: '/analyst'
+      fullPath: '/app/analyst'
+      preLoaderRoute: typeof AppAnalystRouteImport
       parentRoute: typeof AppRoute
     }
     '/app/backtest': {
@@ -1667,6 +1686,7 @@ declare module '@tanstack/react-router' {
 
 interface AppRouteChildren {
   AppSplatRoute: typeof AppSplatRoute
+  AppAnalystRoute: typeof AppAnalystRoute
   AppBacktestRoute: typeof AppBacktestRoute
   AppCalendarRoute: typeof AppCalendarRoute
   AppCipIndexRoute: typeof AppCipIndexRoute
@@ -1697,6 +1717,7 @@ interface AppRouteChildren {
 
 const AppRouteChildren: AppRouteChildren = {
   AppSplatRoute: AppSplatRoute,
+  AppAnalystRoute: AppAnalystRoute,
   AppBacktestRoute: AppBacktestRoute,
   AppCalendarRoute: AppCalendarRoute,
   AppCipIndexRoute: AppCipIndexRoute,

@@ -23,8 +23,8 @@ export function AgentLauncher() {
     const onClick = (e: MouseEvent) => {
       const btn = e.target instanceof Element ? e.target.closest("[data-ow-agent]") : null;
       if (!btn) return;
-      if (/^\/ask(\/|$)/.test(window.location.pathname)) {
-        document.querySelector<HTMLTextAreaElement>(".owa-page textarea")?.focus();
+      if (/^\/(ask|app\/analyst)(\/|$)/.test(window.location.pathname)) {
+        document.querySelector<HTMLTextAreaElement>(".owa-page textarea, .ana-page textarea")?.focus();
         return;
       }
       setOpen((o) => !o);

@@ -1,10 +1,17 @@
 import { describe, expect, it } from "vitest";
-import { navKey } from "./nav";
+import { NAV_GROUPS, NATIVE_PAGES, navKey } from "./nav";
 
 describe("navKey", () => {
   it("keeps the menu on Showcase while a company profile is open", () => {
     expect(navKey("research/spotlight-1a1z")).toBe("showcase");
     expect(navKey("research/showcase-1a1z")).toBe("showcase");
+  });
+
+  it("lists the Analyst in the sidebar and keeps it active on its own page", () => {
+    expect(NAV_GROUPS.flatMap(([, items]) => items)).toContainEqual(["analyst", "Analyst"]);
+    expect(NATIVE_PAGES.has("analyst")).toBe(true);
+    expect(navKey("analyst")).toBe("analyst");
+    expect(navKey("analyst?x=1")).toBe("analyst");
   });
 
   it("leaves genuine research articles on Research", () => {
