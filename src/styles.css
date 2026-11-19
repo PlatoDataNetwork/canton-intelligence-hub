@@ -302,6 +302,9 @@ html[data-theme=light] .site .brand-orb > circle { fill-opacity: .5; }
 .site-lang-menu { position: absolute; right: 0; top: 46px; display: grid; min-width: 180px; max-height: 360px; overflow: auto; padding: 6px; border: 1px solid var(--s-line); border-radius: 12px; background: var(--s-bg); box-shadow: 0 12px 30px color-mix(in oklab, var(--s-bg) 60%, transparent); z-index: 80; }
 .site-lang-menu button { background: none; border: 0; text-align: left; padding: 7px 10px; border-radius: 6px; color: var(--s-ink2); cursor: pointer; font-size: 13px; }
 .site-lang-menu button:hover { color: var(--s-ink); background: color-mix(in oklab, var(--s-ink) 8%, transparent); }
+.site-lang-menu button.is-active { background: #e6ff6a; color: #0b0b0c; font-weight: 600; }
+body { top: 0 !important; }
+.goog-te-banner-frame, #goog-gt-tt, body > .skiptranslate iframe { display: none !important; }
 .gtranslate_wrapper { position: absolute; width: 1px; height: 1px; overflow: hidden; opacity: 0; pointer-events: none; }
 
 html[data-theme=light] .site { --s-bg: #f6f6f2; --s-panel: #ffffff; --s-line: #dcdcd4; --s-ink: #141416; --s-ink2: #4a4a52; --s-ink3: #7a7a82; --s-accent: #6d7a00; --s-orange: #d95a00; }

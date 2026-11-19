@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { BrandMark } from "@/components/BrandMark";
 import { HeaderVoucher } from "@/components/dashboard/VoucherOrb";
 import { supabase } from "@/integrations/supabase/client";
+import { currentLang, ensureTranslator, setLanguage } from "@/lib/translate";
 
 const LANGUAGES: Array<[string, string]> = [
   ["en", "English"],
@@ -79,6 +80,8 @@ const CSS = `
 .pb-lang-menu{position:absolute;right:0;top:42px;z-index:80;display:grid;min-width:170px;max-height:360px;overflow:auto;padding:6px;background:#111113;border:1px solid #2e2e34;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
 .pb-lang-menu button{background:none;border:0;text-align:left;padding:7px 10px;border-radius:6px;color:#b4b4ba;cursor:pointer;font-size:12.5px;white-space:nowrap}
 .pb-lang-menu button:hover{background:#17171a;color:#f2f2f3}
+.pb-lang-menu button.is-active{background:#e6ff6a;color:#0b0b0c;font-weight:600}
+body{top:0!important}.skiptranslate iframe,.goog-te-banner-frame,#goog-gt-tt{display:none!important}
 .pb-logo-light{display:none!important}
 @media (max-width:900px){
   .partner-bar .pb-in,.partner-bar.sb-collapsed .pb-in{padding-inline:16px}
@@ -180,6 +183,8 @@ function ProfileMenu() {
 export function PartnerBar() {
   const [theme, setTheme] = useState<"dark" | "light">("dark");
   const [langOpen, setLangOpen] = useState(false);
+  const [lang, setLang] = useState("en");
+  useEffect(() => { ensureTranslator(); setLang(currentLang()); }, []);
   const [sideHidden, setSideHidden] = useState(false);
   const langRef = useRef<HTMLDivElement>(null);
   const { btnRef: langBtnRef, style: langMenuStyle } = useFixedMenu(langOpen);
@@ -229,7 +234,7 @@ export function PartnerBar() {
 
   const pickLanguage = (code: string) => {
     setLangOpen(false);
-    sendCiCommand({ type: "ci:cmd", cmd: "lang", code });
+    setLanguage(code);
   };
 
   return (
@@ -291,7 +296,7 @@ export function PartnerBar() {
             {langOpen && (
               <div className="pb-lang-menu" style={langMenuStyle}>
                 {LANGUAGES.map(([code, label]) => (
-                  <button key={code} type="button" onClick={() => pickLanguage(code)}>
+                  <button key={code} type="button" aria-pressed={code === lang} className={code === lang ? "is-active" : undefined} onClick={() => pickLanguage(code)}>
                     {label}
                   </button>
                 ))}
