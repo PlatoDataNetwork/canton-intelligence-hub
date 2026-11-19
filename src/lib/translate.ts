@@ -4,7 +4,7 @@ declare global { interface Window { google?: any; __ciGtInit?: () => void } }
 export function currentLang(): string {
   if (typeof document === "undefined") return "en";
   const m = document.cookie.match(/(?:^|;\s*)googtrans=\/[^/]*\/([^;]+)/);
-  return m ? decodeURIComponent(m[1]) : "en";
+  return m?.[1] ? decodeURIComponent(m[1]) : "en";
 }
 
 export function ensureTranslator() {
