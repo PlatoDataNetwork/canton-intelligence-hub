@@ -79,7 +79,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             <div key={group}>
               {gi > 0 && <hr />}
               {items.map(([key, label]) => (
-                <a key={key} href={"/app" + (key ? "/" + key : "")} onClick={go(key)} className={`ci-nav${active === key ? " on" : ""}`} aria-current={active === key ? "page" : undefined}>
+                <a key={key} href={"/app" + (key ? "/" + key : "")} onClick={go(key)} title={label} className={`ci-nav${active === key ? " on" : ""}`} aria-current={active === key ? "page" : undefined}>
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" dangerouslySetInnerHTML={{ __html: NAV_ICONS[key] ?? "" }} />
                   <span>{label}</span>
                 </a>
