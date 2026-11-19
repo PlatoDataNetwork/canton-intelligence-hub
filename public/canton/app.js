@@ -989,18 +989,24 @@ function showcaseProfile(d, p) {
   const kpi = (v, l) => `<div><b>${v}</b><span>${l}</span></div>`;
   const fact = (k, v) => v ? `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>` : '';
   const legal = facts['Legal Name'] && facts['Legal Name'].value;
-  /* Social/official links sit in the action row after the Download button; key facts are left out of the header. */
-  /* X and LinkedIn lead the link row, sitting immediately after the Download button. */
-  const social = socialLinks(p).filter(x => !(x.t === 'website' && x.u === p.website));
+  /* Action row order: Registry, Website, GitHub, LinkedIn, Download, Docs, X, then any other channel. */
+  const social = socialLinks(p);
+  if (p.website && String(p.website).startsWith('http') && !social.some(x => x.t === 'website')) social.unshift({ t: 'website', u: p.website, label: 'Website' });
   /* Every profile carries a LinkedIn button; without a Registry link it opens a LinkedIn company search for the name. */
   if (!social.some(x => x.t === 'linkedin')) social.push({ t: 'linkedin', u: 'https://www.linkedin.com/search/results/companies/?keywords=' + encodeURIComponent(p.name), label: 'LinkedIn' });
-  const lead = x => (x.t === 'x' || x.t === 'linkedin') ? 0 : 1;
-  const linkBtns = social.slice().sort((a, b) => lead(a) - lead(b)).map(x => {
+  const btn = x => {
     const icon = LINK_ICONS[x.t] || '';
     /* X shows the logo only, no text label. */
     if (x.t === 'x') return `<a class="action-btn scp-link scp-icon" href="${esc(x.u)}" target="_blank" rel="noopener noreferrer" aria-label="X" title="X">${icon}</a>`;
     return `<a class="action-btn scp-link" href="${esc(x.u)}" target="_blank" rel="noopener noreferrer">${icon}${esc(x.label)}</a>`;
-  }).join('');
+  };
+  const byType = {};
+  for (const x of social) (byType[x.t] = byType[x.t] || []).push(x);
+  const pick = ts => ts.flatMap(t => (byType[t] || []).map(btn)).join('');
+  const PRE = ['website', 'github', 'linkedin'];
+  const POST = ['docs', 'x'];
+  const preBtns = pick(PRE);
+  const postBtns = pick(POST) + pick(LINK_ORDER.filter(t => !PRE.includes(t) && !POST.includes(t)));
   const snapT = R.generated_at ? new Date(R.generated_at * 1000) : null;
   const snapTime = snapT ? String(snapT.getUTCHours()).padStart(2, '0') + ':' + String(snapT.getUTCMinutes()).padStart(2, '0') + ' UTC' : '';
   const verified = p.last_verified ? p.last_verified + (snapTime ? ' · ' + snapTime : '') : '';
@@ -1016,7 +1022,7 @@ function showcaseProfile(d, p) {
     <p class="scp-head">${esc(headline)}</p>
     <p class="scp-lede">${esc(d.desc || '')}</p>
     </div>${glance}</div>
-    <div class="scp-actions"><a class="action-btn primary" href="#/project/${esc(p.id)}">Registry profile →</a><button class="action-btn" type="button" id="rsPdf" disabled>Download ↓</button>${linkBtns}</div>
+    <div class="scp-actions"><a class="action-btn primary" href="#/project/${esc(p.id)}">Registry profile →</a>${preBtns}<button class="action-btn" type="button" id="rsPdf" disabled>Download ↓</button>${postBtns}</div>
     <div class="scp-kpis">${kpi(esc(cat), 'Sector')}${kpi(esc(stage[0].toUpperCase() + stage.slice(1)), 'Adoption stage')}${kpi(num(rels.length), 'Mapped relationships')}${kpi(num(repos.length), 'GitHub repositories')}</div>
   </header>
   <div class="scp-body">
