@@ -555,6 +555,8 @@ html[data-theme=light] .ci-host .pc-analyse:hover{background:#e6ff6a;box-shadow:
 .ci-host .scp-actions .action-btn{text-decoration:none;flex:none}
 .ci-host .scp-actions .action-btn.primary{background:var(--lime,#e6ff6a);border-color:var(--lime,#e6ff6a);color:#0b0b0c}
 .ci-host .scp-actions .action-btn.primary:hover{background:color-mix(in oklab,var(--lime,#e6ff6a) 82%,#fff)}
+.ci-host .scp-actions .action-btn.disabled{opacity:.45;cursor:not-allowed;pointer-events:none;gap:7px}
+.ci-host .scp-actions .action-btn.disabled svg{width:15px;height:15px}
 .ci-host .scp-kpis{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);padding-top:18px;gap:14px}
 .ci-host .scp-kpis div{min-width:0}
 .ci-host .scp-kpis b{display:block;font-size:20px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}

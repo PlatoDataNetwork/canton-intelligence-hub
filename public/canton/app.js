@@ -989,9 +989,9 @@ function showcaseProfile(d, p) {
   const kpi = (v, l) => `<div><b>${v}</b><span>${l}</span></div>`;
   const fact = (k, v) => v ? `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>` : '';
   const legal = facts['Legal Name'] && facts['Legal Name'].value;
-  /* Action row order: Registry, Website, GitHub, Download, Docs, X, then any other channel. LinkedIn is left out. */
-  const social = socialLinks(p).filter(x => x.t !== 'linkedin');
-  if (p.website && String(p.website).startsWith('http') && !social.some(x => x.t === 'website')) social.unshift({ t: 'website', u: p.website, label: 'Website' });
+  /* Action row order: Registry (lime), GitHub, X, Download, then any other channel.
+     GitHub always shows; without a repo link it renders as a disabled button. LinkedIn is left out. */
+  const social = socialLinks(p).filter(x => x.t !== 'linkedin' && x.t !== 'website');
   const btn = x => {
     const icon = LINK_ICONS[x.t] || '';
     /* X shows the logo only, no text label. */
@@ -1001,10 +1001,10 @@ function showcaseProfile(d, p) {
   const byType = {};
   for (const x of social) (byType[x.t] = byType[x.t] || []).push(x);
   const pick = ts => ts.flatMap(t => (byType[t] || []).map(btn)).join('');
-  const PRE = ['website', 'github'];
-  const POST = ['docs', 'x'];
-  const preBtns = pick(PRE);
-  const postBtns = pick(POST) + pick(LINK_ORDER.filter(t => !PRE.includes(t) && !POST.includes(t)));
+  const gh = (byType['github'] || [])[0];
+  const ghBtn = gh ? btn(gh) : `<span class="action-btn disabled" aria-disabled="true" title="No public GitHub repository listed">${LINK_ICONS['github'] || ''}GitHub</span>`;
+  const xBtn = pick(['x']);
+  const restBtns = pick(LINK_ORDER.filter(t => t !== 'github' && t !== 'x' && t !== 'linkedin' && t !== 'website'));
   const snapT = R.generated_at ? new Date(R.generated_at * 1000) : null;
   const snapTime = snapT ? String(snapT.getUTCHours()).padStart(2, '0') + ':' + String(snapT.getUTCMinutes()).padStart(2, '0') + ' UTC' : '';
   const verified = p.last_verified ? p.last_verified + (snapTime ? ' · ' + snapTime : '') : '';
@@ -1020,7 +1020,7 @@ function showcaseProfile(d, p) {
     <p class="scp-head">${esc(headline)}</p>
     <p class="scp-lede">${esc(d.desc || '')}</p>
     </div>${glance}</div>
-    <div class="scp-actions"><a class="action-btn primary" href="#/project/${esc(p.id)}">Registry profile →</a>${preBtns}<button class="action-btn" type="button" id="rsPdf" disabled>Download ↓</button>${postBtns}</div>
+    <div class="scp-actions"><a class="action-btn primary" href="#/project/${esc(p.id)}">Registry profile →</a>${ghBtn}${xBtn}<button class="action-btn" type="button" id="rsPdf" disabled>Download ↓</button>${restBtns}</div>
     <div class="scp-kpis">${kpi(esc(cat), 'Sector')}${kpi(esc(stage[0].toUpperCase() + stage.slice(1)), 'Adoption stage')}${kpi(num(rels.length), 'Mapped relationships')}${kpi(num(repos.length), 'GitHub repositories')}</div>
   </header>
   <div class="scp-body">
