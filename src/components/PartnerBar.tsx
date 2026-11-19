@@ -44,7 +44,7 @@ const LANGUAGES: Array<[string, string]> = [
 ];
 
 const CSS = `
-.partner-bar{background:#0a0a0a;border-bottom:1px solid #232327;color-scheme:dark;zoom:var(--z,1)}
+.partner-bar{position:relative;z-index:70;background:#0a0a0a;border-bottom:1px solid #232327;color-scheme:dark;zoom:var(--z,1)}
 .partner-bar .pb-in{display:flex;align-items:center;gap:14px;height:52px;padding:0 24px;padding-right:max(24px,calc((100% - 1672px)/2 + 24px));margin:0 auto}
 .partner-bar.sb-collapsed .pb-in{padding-right:max(24px,calc((100% - 1440px)/2 + 24px))}
 .partner-bar a{display:inline-flex;align-items:center;border-radius:6px;outline-offset:4px}
@@ -70,13 +70,13 @@ const CSS = `
 @keyframes pb-orb-pulse{0%,100%{box-shadow:0 0 4px 1px rgba(230,255,106,.4)}50%{box-shadow:0 0 14px 4px rgba(230,255,106,.75)}}
 .pb-profile{position:relative}
 .pb-profile-btn{font:700 13px Inter,sans-serif;color:#0b0b0c;background:#e6ff6a;border-color:#e6ff6a;border-radius:50%}
-.pb-profile-menu{position:absolute;right:0;top:42px;z-index:30;display:grid;min-width:210px;padding:6px;background:#111113;border:1px solid #2e2e34;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.pb-profile-menu{position:absolute;right:0;top:42px;z-index:80;display:grid;min-width:210px;padding:6px;background:#111113;border:1px solid #2e2e34;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
 .pb-profile-menu .pb-profile-email{padding:7px 10px;color:#7d7d86;font-size:12px;word-break:break-all;border-bottom:1px solid #232327;margin-bottom:4px}
 .pb-profile-menu button{background:none;border:0;text-align:left;padding:7px 10px;border-radius:6px;color:#b4b4ba;cursor:pointer;font-size:12.5px;white-space:nowrap}
 .pb-profile-menu button:hover{background:#17171a;color:#f2f2f3}
 .pb-group{display:flex;align-items:center;gap:10px}
 .pb-lang{position:relative}
-.pb-lang-menu{position:absolute;right:0;top:42px;z-index:30;display:grid;min-width:170px;max-height:360px;overflow:auto;padding:6px;background:#111113;border:1px solid #2e2e34;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.pb-lang-menu{position:absolute;right:0;top:42px;z-index:80;display:grid;min-width:170px;max-height:360px;overflow:auto;padding:6px;background:#111113;border:1px solid #2e2e34;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
 .pb-lang-menu button{background:none;border:0;text-align:left;padding:7px 10px;border-radius:6px;color:#b4b4ba;cursor:pointer;font-size:12.5px;white-space:nowrap}
 .pb-lang-menu button:hover{background:#17171a;color:#f2f2f3}
 .pb-logo-light{display:none!important}
@@ -122,10 +122,28 @@ const MoonIcon = (
 );
 
 /** Profile icon shown after the voucher orb once the visitor has an account; opens a small account menu. */
+/** The dashboard locks body overflow, which clips absolutely-positioned dropdowns; fixed positioning escapes the clip. */
+function useFixedMenu(open: boolean) {
+  const btnRef = useRef<HTMLButtonElement>(null);
+  const [pos, setPos] = useState<{ top: number; right: number } | null>(null);
+  useEffect(() => {
+    if (!open || !btnRef.current) return;
+    const place = () => {
+      const r = btnRef.current!.getBoundingClientRect();
+      setPos({ top: Math.round(r.bottom + 8), right: Math.round(window.innerWidth - r.right) });
+    };
+    place();
+    window.addEventListener("resize", place);
+    return () => window.removeEventListener("resize", place);
+  }, [open]);
+  return { btnRef, style: pos ? ({ position: "fixed", top: pos.top, right: pos.right } as const) : undefined };
+}
+
 function ProfileMenu() {
   const [email, setEmail] = useState<string | null>(null);
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
+  const { btnRef, style } = useFixedMenu(open);
 
   useEffect(() => {
     let live = true;
@@ -145,11 +163,11 @@ function ProfileMenu() {
   if (!email) return null;
   return (
     <div className="pb-profile" ref={ref}>
-      <button type="button" className="pb-btn pb-profile-btn" aria-label="Your account" aria-expanded={open} title={email} onClick={() => setOpen((o) => !o)}>
+      <button ref={btnRef} type="button" className="pb-btn pb-profile-btn" aria-label="Your account" aria-expanded={open} title={email} onClick={() => setOpen((o) => !o)}>
         {email[0]!.toUpperCase()}
       </button>
       {open && (
-        <div className="pb-profile-menu">
+        <div className="pb-profile-menu" style={style}>
           <span className="pb-profile-email">{email}</span>
           <button type="button" onClick={() => { setOpen(false); void supabase.auth.signOut(); }}>Sign out</button>
         </div>
@@ -164,6 +182,7 @@ export function PartnerBar() {
   const [langOpen, setLangOpen] = useState(false);
   const [sideHidden, setSideHidden] = useState(false);
   const langRef = useRef<HTMLDivElement>(null);
+  const { btnRef: langBtnRef, style: langMenuStyle } = useFixedMenu(langOpen);
 
   useEffect(() => {
     try {
@@ -259,6 +278,7 @@ export function PartnerBar() {
         <div className="pb-group">
           <div className="pb-lang" ref={langRef}>
             <button
+              ref={langBtnRef}
               className="pb-btn"
               type="button"
               data-ci="lang"
@@ -269,7 +289,7 @@ export function PartnerBar() {
               {GlobeIcon}
             </button>
             {langOpen && (
-              <div className="pb-lang-menu">
+              <div className="pb-lang-menu" style={langMenuStyle}>
                 {LANGUAGES.map(([code, label]) => (
                   <button key={code} type="button" onClick={() => pickLanguage(code)}>
                     {label}

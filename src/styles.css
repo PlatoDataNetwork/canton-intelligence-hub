@@ -201,7 +201,7 @@ html[data-theme=light] *::-webkit-scrollbar-thumb { background: #d2d2ca; border-
   background: var(--s-bg); color: var(--s-ink); min-height: 100vh; font-family: Inter, system-ui, sans-serif;
 }
 .site a { color: inherit; text-decoration: none; }
-.site-nav { position: sticky; top: 0; z-index: 20; background: var(--s-bg); border-bottom: 1px solid var(--s-line); }
+.site-nav { position: sticky; top: 0; z-index: 70; background: var(--s-bg); border-bottom: 1px solid var(--s-line); }
 .site-nav-in { max-width: none; margin: 0 auto; height: 76px; padding-inline: 32px !important; font-family: Inter, system-ui, sans-serif; padding: 0 24px; display: flex; align-items: center; gap: 28px; }
 .site-brand { font-weight: 600; letter-spacing: 0; font-size: 16px; line-height: 24px; white-space: nowrap; color: var(--s-ink); }
 .site-links { display: flex; gap: 24px; margin: 0 auto; font-size: 14px; color: var(--s-ink2); white-space: nowrap; }
@@ -299,7 +299,7 @@ html[data-theme=light] .site .brand-orb > circle { fill-opacity: .5; }
 .site-lang { position: relative; }
 .site-globe { width: 36px; height: 36px; display: grid; place-items: center; border-radius: 999px; border: 1px solid var(--s-line); background: transparent; color: var(--s-ink); cursor: pointer; }
 .site-globe:hover { border-color: var(--s-lime); }
-.site-lang-menu { position: absolute; right: 0; top: 46px; display: grid; min-width: 180px; max-height: 360px; overflow: auto; padding: 6px; border: 1px solid var(--s-line); border-radius: 12px; background: var(--s-bg); box-shadow: 0 12px 30px color-mix(in oklab, var(--s-bg) 60%, transparent); z-index: 30; }
+.site-lang-menu { position: absolute; right: 0; top: 46px; display: grid; min-width: 180px; max-height: 360px; overflow: auto; padding: 6px; border: 1px solid var(--s-line); border-radius: 12px; background: var(--s-bg); box-shadow: 0 12px 30px color-mix(in oklab, var(--s-bg) 60%, transparent); z-index: 80; }
 .site-lang-menu button { background: none; border: 0; text-align: left; padding: 7px 10px; border-radius: 6px; color: var(--s-ink2); cursor: pointer; font-size: 13px; }
 .site-lang-menu button:hover { color: var(--s-ink); background: color-mix(in oklab, var(--s-ink) 8%, transparent); }
 .gtranslate_wrapper { position: absolute; width: 1px; height: 1px; overflow: hidden; opacity: 0; pointer-events: none; }
