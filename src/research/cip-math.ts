@@ -11,12 +11,20 @@ export function eligibility(c: Candidate, m?: Market) {
   if (!c.native && m.market_cap < RULES.minMarketCap) return "Market cap under $1,000,000";
   return null;
 }
-export function targetWeights(ids: string[]) {
+/** 50% Canton Coin; 40% equal across every criteria-met constituent (Registry + ecosystem partners);
+ *  10% equal across the criteria-met Official Canton Registry companies only. Without a registry list the
+ *  whole 50% sleeve is shared equally. */
+export function targetWeights(ids: string[], registryIds?: Iterable<string>) {
   const unique = [...new Set(ids)];
   const others = unique.filter(id => id !== CC_ID);
   if (!unique.includes(CC_ID) || !others.length) return {} as Record<string, number>;
-  return Object.fromEntries(unique.map(id => [id, id === CC_ID ? 0.5 : 0.5 / others.length]));
+  const reg = new Set(registryIds ?? []);
+  const registry = others.filter(id => reg.has(id));
+  if (!registryIds || !registry.length) return Object.fromEntries(unique.map(id => [id, id === CC_ID ? 0.5 : 0.5 / others.length]));
+  return Object.fromEntries(unique.map(id => [id, id === CC_ID ? 0.5 : 0.4 / others.length + (reg.has(id) ? 0.1 / registry.length : 0)]));
 }
+/** Official Canton Registry members: candidates linked to a Project Registry profile. */
+export const registryIdsOf = (cs: Candidate[]) => cs.filter(c => c.pid && c.id !== CC_ID).map(c => c.id);
 export function tokenNav(reserveUsd: number, liabilitiesUsd: number, circulatingSupply: number) {
   return circulatingSupply > 0 ? (reserveUsd - liabilitiesUsd) / circulatingSupply : null;
 }
@@ -30,7 +38,7 @@ export function buildProtocol(snapshots: Snapshot[], candidates: Candidate[]) {
     const markets = Object.fromEntries(snap.markets.map(m => [m.id, m]));
     if (Object.keys(units).some(id => !((markets[id]?.current_price ?? 0) > 0))) { skipped.push(snap.day); continue; }
     const ids = candidates.filter(c => !eligibility(c, markets[c.id])).map(c => c.id);
-    const target = targetWeights(ids);
+    const target = targetWeights(ids, registryIdsOf(candidates));
     if (!Object.keys(target).length) { skipped.push(snap.day); continue; }
     if (series.length) level = Object.entries(units).reduce((sum, [id, q]) => sum + q * (markets[id]?.current_price ?? 0), 0);
     units = Object.fromEntries(ids.map(id => [id, level * (target[id] ?? 0) / (markets[id]?.current_price ?? 1)]));
