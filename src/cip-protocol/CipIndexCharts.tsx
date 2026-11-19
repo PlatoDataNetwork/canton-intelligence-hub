@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { Activity, Download, GitCompareArrows, Scale } from "lucide-react";
-import { Area, Bar, BarChart, CartesianGrid, ComposedChart, Line, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
+import { Area, Bar, BarChart, CartesianGrid, Cell, ComposedChart, Line, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Switch } from "@/components/ui/switch";
@@ -23,7 +23,7 @@ export function downloadObservation() {
   URL.revokeObjectURL(url);
 }
 
-type LiveCip = { generated: string; series: { d: string; v: number }[]; currentLevel: number; liveError: boolean; constituents: { symbol: string; changeSinceInception: number | null }[] };
+type LiveCip = { generated: string; series: { d: string; v: number }[]; currentLevel: number; liveError: boolean; constituents: { symbol: string; name?: string; changeSinceInception: number | null; units?: number; price?: number | null; target?: number }[] };
 function useLiveCip() {
   const [data, setData] = useState<LiveCip | null>(null);
   useEffect(() => {
@@ -67,7 +67,7 @@ export function CipIndexCharts() {
   const dateLabel = (v: string) => new Date(v + "T00:00:00Z").toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
   return <div className="space-y-6">
     <div className="rounded-lg border border-border bg-card p-5 sm:p-6">
-      <div className="flex flex-wrap items-start justify-between gap-3"><div><div className="flex items-center gap-2 text-xs text-muted-foreground"><Activity className="h-4 w-4" /> CIP Index · since inception (13 Nov 2026)</div><div className="mt-2 flex flex-wrap items-center gap-3"><span className="text-4xl font-bold tabular-nums">{fmt(level)}</span><Badge variant="outline">{live ? (live.liveError ? "Last stored level" : "Live intraday") : "Loading…"}</Badge>{live && <span className={`text-sm font-semibold tabular-nums ${ch >= 0 ? "text-primary" : "text-destructive"}`}>{ch >= 0 ? "+" : ""}{ch.toFixed(2)}% since inception</span>}</div><p className="mt-2 max-w-3xl text-xs text-muted-foreground">50% Canton Coin + 50% ecosystem · base 1,000 · daily reset at 00:00 UTC. Daily closes from stored observations; the last point is today's live mark{live ? ` (updated ${new Date(live.generated).toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit" })})` : ""}.</p></div><Button size="icon" variant="outline" aria-label="Export Canton index observation" title="Export observation" onClick={downloadObservation}><Download className="h-4 w-4" /></Button></div>
+      <div className="flex flex-wrap items-start justify-between gap-3"><div><div className="flex items-center gap-2 text-xs text-muted-foreground"><Activity className="h-4 w-4" /> CIP Index · since inception (19 Nov 2026, 10:34 UTC)</div><div className="mt-2 flex flex-wrap items-center gap-3"><span className="text-4xl font-bold tabular-nums">{fmt(level)}</span><Badge variant="outline">{live ? (live.liveError ? "Last stored level" : "Live intraday") : "Loading…"}</Badge>{live && <span className={`text-sm font-semibold tabular-nums ${ch >= 0 ? "text-primary" : "text-destructive"}`}>{ch >= 0 ? "+" : ""}{ch.toFixed(2)}% since inception</span>}</div><p className="mt-2 max-w-3xl text-xs text-muted-foreground">50% Canton Coin + 50% ecosystem · base 1,000 · daily reset at 00:00 UTC. Daily closes from stored observations; the last point is today's live mark{live ? ` (updated ${new Date(live.generated).toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit" })})` : ""}.</p></div><Button size="icon" variant="outline" aria-label="Export Canton index observation" title="Export observation" onClick={downloadObservation}><Download className="h-4 w-4" /></Button></div>
       <div className="mt-5 flex flex-wrap items-center justify-between gap-3"><label className="flex items-center gap-2 text-xs"><GitCompareArrows className="h-4 w-4 text-muted-foreground" /><Switch checked={compare} onCheckedChange={setCompare} aria-label="Compare Canton components" />Compare components</label><div className="flex gap-1">{ranges.map((r) => <Button size="sm" variant={range === r ? "secondary" : "ghost"} key={r} onClick={() => setRange(r)} aria-pressed={range === r}>{r}</Button>)}</div></div>
       {compare && <div className="mt-3 flex flex-wrap gap-1.5">{CIP_CHART_ASSETS.map((asset) => <Button key={asset.symbol} size="sm" variant={enabled.includes(asset.symbol) ? "secondary" : "outline"} onClick={() => toggle(asset.symbol)} aria-pressed={enabled.includes(asset.symbol)}><span className="mr-1.5 inline-block h-2 w-2 rounded-full" style={{ background: asset.color }} />{asset.symbol}</Button>)}</div>}
       <div className="mt-5 h-[300px] min-w-0 w-full" role="img" aria-label={`CIP index chart, currently ${fmt(level)}`}>
@@ -86,10 +86,7 @@ export function CipIndexCharts() {
       <div className="grid grid-cols-2 gap-4 border-t border-border pt-4 sm:grid-cols-4">{[["Index value", fmt(level)], ["Since previous close", prev ? `${level >= prev ? "+" : ""}${((level / prev - 1) * 100).toFixed(2)}%` : "Unavailable"], ["High · range", fmt(high)], ["Max drawdown", rows.length > 1 ? `${dd < -5e-5 ? (dd * 100).toFixed(2) : "0.00"}%` : "Insufficient history"]].map(([label, value]) => <div key={label}><p className="text-[11px] text-muted-foreground">{label}</p><p className="mt-1 text-sm font-semibold tabular-nums">{value}</p></div>)}</div>
       <p className="mt-4 text-[11px] text-muted-foreground">Component lines are each coin's own price indexed to 100 at inception; they are not CIP basket performance. Refreshes every 30 seconds.</p>
     </div>
-    <div className="rounded-lg border border-border bg-card p-5 sm:p-6"><div className="flex items-center gap-2 text-xs text-muted-foreground"><Scale className="h-4 w-4" />CIP Index · weighted contribution</div><div className="mt-2 flex flex-wrap items-baseline gap-3"><span className="text-3xl font-bold">0.00 points</span><Badge variant="outline">Inception baseline</Badge></div><p className="mt-2 text-xs text-muted-foreground">Return contributions start at zero. Bars below show target allocations in the 1,000-point inception basket, not performance gains.</p>
-      <div className="mt-5 flex flex-wrap gap-2">{CIP_CHART_ASSETS.map((asset) => <Badge variant="outline" key={asset.symbol}>{asset.symbol} · {(asset.weight * 100).toFixed(4)}%</Badge>)}</div>
-      <div className="mt-4 h-[260px] w-full min-w-0" role="img" aria-label="Canton basket target allocation: CC 500 points, each ecosystem asset 41.6667 points"><ResponsiveContainer width="100%" height="100%"><BarChart data={[Object.fromEntries(CIP_CHART_ASSETS.map((asset) => [asset.symbol, CIP.base * asset.weight]))]} margin={{ top: 12, right: 10, left: 0, bottom: 0 }}><CartesianGrid stroke="var(--border)" vertical={false} strokeDasharray="3 3" /><YAxis domain={[0, 1000]} tick={axis} axisLine={false} tickLine={false} width={48} /><XAxis tick={false} axisLine={false} /><Tooltip cursor={{ fill: "color-mix(in srgb, var(--primary) 8%, transparent)", stroke: "var(--border)" }} contentStyle={tooltipStyle} />{CIP_CHART_ASSETS.map((asset) => <Bar key={asset.symbol} dataKey={asset.symbol} name={asset.symbol} stackId="allocation" fill={asset.color} maxBarSize={150} isAnimationActive={false} />)}</BarChart></ResponsiveContainer></div>
-    </div>
+    <WeightedContribution live={live} />
   </div>;
 }
 
@@ -119,4 +116,31 @@ export function CipReferenceChart() {
   }, [history, symbol, range]);
   return <div className="rounded-lg border border-border bg-card p-5 sm:p-6"><div className="flex flex-wrap items-center justify-between gap-3"><div><h3 className="text-base font-semibold">{CIP_CHART_ASSETS.find((asset) => asset.symbol === symbol)?.name} · USD price</h3><p className="mt-1 text-xs text-muted-foreground">Archived source prices · observed {history?.generated ?? CIP_OBSERVATION.date}</p></div><Select value={symbol} onValueChange={setSymbol}><SelectTrigger className="w-44" aria-label="Reference chart asset"><SelectValue /></SelectTrigger><SelectContent>{Object.keys(historyIds).map((asset) => <SelectItem value={asset} key={asset}>{asset}</SelectItem>)}</SelectContent></Select></div><div className="mt-4 flex gap-1">{ranges.map((r) => <Button key={r} size="sm" variant={range === r ? "secondary" : "ghost"} onClick={() => setRange(r)}>{r}</Button>)}</div>
     <div className="mt-4 h-[360px] min-w-0 w-full" role="img" aria-label={`${symbol} archived price chart`}>{error ? <p className="flex h-full items-center justify-center text-sm text-muted-foreground">Archived prices unavailable.</p> : !history ? <p className="flex h-full items-center justify-center text-sm text-muted-foreground">Loading archived prices…</p> : <ResponsiveContainer width="100%" height="100%"><ComposedChart data={data}><CartesianGrid stroke="var(--border)" strokeDasharray="3 3" vertical={false} /><XAxis dataKey="time" type="number" domain={["dataMin", "dataMax"]} tick={axis} tickFormatter={(value) => new Date(value).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" })} minTickGap={45} axisLine={false} tickLine={false} /><YAxis tick={axis} domain={["auto", "auto"]} width={65} tickFormatter={(value) => `$${Number(value).toLocaleString("en-US", { maximumSignificantDigits: 3 })}`} axisLine={false} tickLine={false} /><Tooltip cursor={{ fill: "color-mix(in srgb, var(--primary) 8%, transparent)", stroke: "var(--border)" }} contentStyle={tooltipStyle} labelFormatter={(value) => new Date(Number(value)).toLocaleDateString("en-US", { timeZone: "UTC" })} /><Area dataKey="price" name={`${symbol} USD`} stroke="var(--primary)" fill="color-mix(in srgb, var(--primary) 12%, transparent)" strokeWidth={2} isAnimationActive={false} /></ComposedChart></ResponsiveContainer>}</div><p className="mt-3 text-[11px] text-muted-foreground">Constituent history includes dates before CIP inception; it is not a CIP index backtest. BARD and CRO histories are unavailable in the supplied snapshot.</p></div>;
+}
+const UP = "#22c55e", DOWN = "#ef4444";
+/* Live weighted contribution: each holding's index points now, and points gained or lost since the last daily reset. */
+function WeightedContribution({ live }: { live: LiveCip | null }) {
+  const rows = useMemo(() => (live?.constituents ?? []).filter((c) => (c.units ?? 0) > 0 && (c.price ?? 0) > 0 && c.changeSinceInception != null).map((c) => {
+    const value = (c.units as number) * (c.price as number);
+    const start = value / (1 + (c.changeSinceInception as number) / 100);
+    return { symbol: c.symbol, value, weight: live!.currentLevel ? value / live!.currentLevel : 0, target: c.target ?? 0, pts: value - start, ret: c.changeSinceInception as number };
+  }).sort((x, y) => y.pts - x.pts), [live]);
+  const total = rows.reduce((s, r) => s + r.pts, 0);
+  const f2 = (n: number) => (n >= 0 ? "+" : "−") + Math.abs(n).toFixed(2);
+  return <div className="rounded-lg border border-border bg-card p-5 sm:p-6">
+    <div className="flex items-center gap-2 text-xs text-muted-foreground"><Scale className="h-4 w-4" />CIP Index · weighted contribution (live)</div>
+    <div className="mt-2 flex flex-wrap items-baseline gap-3"><span className="text-3xl font-bold tabular-nums" style={{ color: rows.length ? (total >= 0 ? UP : DOWN) : undefined }}>{rows.length ? `${f2(total)} points` : "—"}</span><Badge variant="outline">{rows.length ? `${rows.length} holdings · since last reset` : "Loading live prices…"}</Badge></div>
+    <p className="mt-2 text-xs text-muted-foreground">Each bar is the index points a holding has added or removed since the last daily reset, using live prices. Weights drift from target (CC 50%, others 2%) as prices move and reset at 00:00 UTC.</p>
+    <div className="mt-4 w-full min-w-0" style={{ height: Math.max(260, rows.length * 22) }} role="img" aria-label="Live weighted contribution by holding">
+      {rows.length > 0 && <ResponsiveContainer width="100%" height="100%"><BarChart data={rows} layout="vertical" margin={{ top: 4, right: 16, left: 0, bottom: 0 }}>
+        <CartesianGrid stroke="var(--border)" horizontal={false} strokeDasharray="3 3" />
+        <XAxis type="number" tick={axis} axisLine={false} tickLine={false} tickFormatter={(v) => Number(v).toFixed(2)} />
+        <YAxis type="category" dataKey="symbol" tick={axis} axisLine={false} tickLine={false} width={56} />
+        <ReferenceLine x={0} stroke="var(--muted-foreground)" />
+        <Tooltip cursor={{ fill: "color-mix(in srgb, var(--primary) 8%, transparent)" }} contentStyle={tooltipStyle} formatter={(_v, _n, item: any) => { const r = item.payload; return [`${f2(r.pts)} pts · ${f2(r.ret)}% · weight ${(r.weight * 100).toFixed(2)}% (target ${(r.target * 100).toFixed(0)}%)`, r.symbol]; }} />
+        <Bar dataKey="pts" isAnimationActive={false}>{rows.map((r) => <Cell key={r.symbol} fill={r.pts >= 0 ? UP : DOWN} />)}</Bar>
+      </BarChart></ResponsiveContainer>}
+    </div>
+    <div className="mt-4 flex flex-wrap gap-2">{rows.map((r) => <Badge variant="outline" key={r.symbol} className="tabular-nums">{r.symbol} · {(r.weight * 100).toFixed(2)}%</Badge>)}</div>
+  </div>;
 }
