@@ -56,6 +56,9 @@ body{top:0!important}.skiptranslate iframe,.goog-te-banner-frame,#goog-gt-tt{dis
   .pb-lang-menu{top:38px}
   .pb-search{height:30px;padding:0 9px;flex-basis:auto}
   .partner-bar img{max-width:110px}
+  .pb-group{gap:6px}
+  .pb-agent{padding:0 10px;letter-spacing:.08em}
+  .pb-orb-btn{display:none}
 }
 @media print{.partner-bar{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 `;

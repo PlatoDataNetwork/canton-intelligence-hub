@@ -84,14 +84,16 @@ export const Route = createFileRoute("/api/public/chat")({
             let finalText = "";
             let sources: { title: string; url: string }[] = [];
             try {
-              await runAgent(turns, (e) => {
+              const onEvent = (e: any) => {
                 if (e.type === "done") {
                   finalText = e.text;
-                  sources = e.sources;
+                  sources = e.sources ?? [];
                 }
                 if (e.type === "error") finalText = e.message;
                 emit(e);
-              }, request.signal);
+              };
+              const { runAgentProxied } = await import("@/agent/proxy.server");
+              if (!(await runAgentProxied(turns, onEvent, request.signal))) await runAgent(turns, onEvent, request.signal);
             } catch {
               emit({ type: "error", message: "The assistant could not answer just now. Please try again." });
             }
