@@ -25,6 +25,12 @@ function inline(s: string): ReactNode[] {
   return out;
 }
 
+const etStamp = (d: string | null) => {
+  if (!d) return "Date unavailable";
+  const dt = new Date(d), tz = "America/New_York";
+  return `${dt.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: tz })} · ${dt.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZone: tz })} ET`;
+};
+
 function Markdown({ text, skip }: { text: string; skip: string }) {
   type Block = { kind: "h2" | "h3" | "p"; text: string } | { kind: "ul" | "ol"; items: string[] };
   const blocks: Block[] = [];
@@ -97,7 +103,7 @@ export function IntelStory({ slug, story, preloaded, resolved }: { slug: string;
           <>
             <div className="site-eyebrow">{KIND[item.source_type] || item.source_type} · {fmt(item.published_at || item.fetched_at)}</div>
             <h1 className="site-h1" style={{ textAlign: "left", fontSize: "clamp(28px, 4vw, 44px)" }}>{item.title}</h1>
-            <p className="site-p">{item.host ? `${item.host} · ` : ""}<a href={item.url} target="_blank" rel="noopener noreferrer">Read at source ↗</a></p>
+            <p className="site-p">Canton Signal Feed ({etStamp(item.published_at || item.fetched_at)})</p>
             {item.description && <p className="site-p" style={{ fontSize: 17 }}>{inline(item.description)}</p>}
             <div style={{ marginTop: 24 }}>
               {!article && !artErr && <div aria-busy="true" aria-label="Loading article" style={{ display: "grid", gap: 12 }}>{[100, 94, 97, 60].map((w) => <i key={w} style={{ display: "block", height: 12, width: `${w}%`, borderRadius: 6, background: "var(--s-line)", opacity: 0.5 }} />)}</div>}
@@ -127,8 +133,10 @@ export function IntelStory({ slug, story, preloaded, resolved }: { slug: string;
           <h2>Related intelligence</h2>
           {related.map((r) => (
             <Link key={r.id} to="/app/intelligence/$slug" params={{ slug: feedSlug(r.title || "") }} className="intel-related-item">
-              <span>{KIND[r.source_type] || r.source_type} · {fmt(r.published_at || r.fetched_at)}</span>
+              <div className="irc-meta"><span>{r.host || "Source"}</span><span>{KIND[r.source_type] || r.source_type}</span></div>
               <b>{r.title}</b>
+              {r.description && <p>{r.description}</p>}
+              <div className="irc-foot"><span>Canton Signals</span><span>{fmt(r.published_at || r.fetched_at)}</span></div>
             </Link>
           ))}
         </aside>
