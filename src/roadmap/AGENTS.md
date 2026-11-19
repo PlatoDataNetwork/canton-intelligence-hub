@@ -1,0 +1,1 @@
+- Milestones live in `roadmap-data.ts`, each with public sources; Canton publishes no official dated roadmap, so forward items cite a stated target and stay in progress/planned until confirmed.

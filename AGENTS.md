@@ -70,4 +70,3 @@ use the editor.
 - CCTools projects come from `scripts/cctools-import.py` (cached JSON-LD; never overwrites); then re-run focus-classify.py + card-copy.py.
 
 - Daily directory check: see src/registry-sync/AGENTS.md.
-- Canton Roadmap (`/app/roadmap`) reads curated, source-cited milestones from `src/roadmap/roadmap-data.ts`; Canton publishes no official dated roadmap, so forward items must cite a stated target and stay marked in progress/planned until confirmed.
