@@ -1,5 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { WP_FILES } from "@/research/whitepaper-files";
+import deckPdf from "@/assets/deck/deck.pdf.asset.json";
+
+// The interactive Deck's PDF is served through the same route.
+const EXTRA: Record<string, { path: string; name: string }> = { "cantonsignals-deck": { path: deckPdf.url, name: "CantonSignals-Deck.pdf" } };
 
 /* Same-origin white paper downloads.
 
@@ -18,7 +22,7 @@ export const Route = createFileRoute("/api/public/whitepaper-pdf")({
     handlers: {
       GET: async ({ request }) => {
         const slug = new URL(request.url).searchParams.get("slug") || "";
-        const file = WP_FILES[slug];
+        const file = WP_FILES[slug] ?? EXTRA[slug];
         if (!file) return Response.json({ error: "Unknown white paper." }, { status: 404 });
         try {
           const upstream = await fetch(HOST + file.path, { headers: { "User-Agent": UA } });

@@ -1,10 +1,12 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import pdf from "@/assets/deck/deck.pdf.asset.json";
 import "@/components/dashboard/deck.css";
 
+/* Slide pictures live on the Lovable asset host; canton.w3ai.io (Vercel) has no /__l5e/ path and returned HTML for them, so always load them absolutely. */
+const ASSET_HOST = "https://canton-ecosystem-compass.lovable.app";
 const imgs = Object.entries(import.meta.glob("@/assets/deck/s-*.jpg.asset.json", { eager: true, import: "default" }) as Record<string, { url: string }>)
-  .sort(([a], [b]) => a.localeCompare(b)).map(([, v]) => v.url);
+  .sort(([a], [b]) => a.localeCompare(b)).map(([, v]) => ASSET_HOST + v.url);
+
 
 /** Slide titles plus the Terminal page each slide talks about. */
 const SLIDES: Array<[string, string?, string?]> = [
@@ -69,7 +71,7 @@ function DeckPage() {
     <div className="dkx">
       <header className="dkx-head">
         <div><div className="eyebrow">CantonSignals · Deck</div><h1>Canton Open Intelligence</h1><p className="lede">18 slides on how CantonSignals maps, tracks and explains the Canton Network.</p></div>
-        <a className="dkx-btn" href={pdf.url} download="CantonSignals-Deck.pdf">Download PDF ↓</a>
+        <a className="dkx-btn" href="/api/public/whitepaper-pdf?slug=cantonsignals-deck">Download PDF ↓</a>
       </header>
       <div className={`dkx-stage${full ? " full" : ""}`} ref={stage}
         onTouchStart={(e) => { sx.current = e.touches[0]?.clientX ?? null; }}
