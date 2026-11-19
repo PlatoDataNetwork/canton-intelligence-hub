@@ -22,7 +22,7 @@ export default function TickerTape() {
       setRows(out);
       if (Number.isFinite(j.currentLevel)) setLevel((l) => ({ v: j.currentLevel, dir: !l || l.v === j.currentLevel ? null : j.currentLevel > l.v ? "up" : "down" }));
     }).catch(() => {});
-    load(); const t = setInterval(load, 15_000);
+    load(); const t = setInterval(load, 5_000);
     return () => { alive = false; clearInterval(t); };
   }, []);
   if (!rows.length) return <div className="h-9 border-b border-border bg-card" />;

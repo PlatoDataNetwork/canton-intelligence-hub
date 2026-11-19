@@ -29,9 +29,9 @@ export default function LiveHeroCard() {
       if (prev != null && j.currentLevel !== prev) { setFlash(j.currentLevel > prev ? "up" : "down"); setTimeout(() => alive && setFlash(null), 1200); }
       last.current = j.currentLevel;
       setIdx(j);
-      setTicks((cur) => [...cur, { t: Date.parse(j.generated), v: j.currentLevel }]);
+      setTicks((cur) => [...cur, { t: Math.max(Date.now(), (cur.at(-1)?.t ?? 0) + 1), v: j.currentLevel }].slice(-3000));
     }).catch(() => {});
-    load(); const t = setInterval(load, 15_000);
+    load(); const t = setInterval(load, 5_000);
     return () => { alive = false; clearInterval(t); };
   }, []);
 
@@ -58,10 +58,10 @@ export default function LiveHeroCard() {
   return <div className="rounded-lg border border-border/60 bg-card p-6">
     <div className="flex flex-wrap items-center justify-between gap-2">
       <span className="text-[11px] font-semibold text-muted-foreground">CIP Index · live level</span>
-      <Badge variant="outline" className="text-[10px]">{idx ? <><span className="mr-1.5 inline-block h-1.5 w-1.5 animate-pulse rounded-full" style={{ background: UP }} />Live · updates every 15s</> : "Loading live prices…"}</Badge>
+      <Badge variant="outline" className="text-[10px]">{idx ? <><span className="mr-1.5 inline-block h-1.5 w-1.5 animate-pulse rounded-full" style={{ background: UP }} />Live · streaming</> : "Loading live prices…"}</Badge>
     </div>
     <div className="mt-3 flex flex-wrap items-baseline gap-3">
-      <span className="text-5xl font-bold tabular-nums transition-colors duration-500" style={{ color: level != null ? color : undefined }}>{shown != null ? fmt(shown) : "—"}{flash && <span className="ml-1 text-2xl">{flash === "up" ? "▲" : "▼"}</span>}</span>
+      <span className="text-5xl font-bold tabular-nums transition-colors duration-500" style={{ color: level != null ? color : undefined }}>{shown != null ? <Odometer value={fmt(target ?? shown)} /> : "—"}{flash && <span className="ml-1 text-2xl">{flash === "up" ? "▲" : "▼"}</span>}</span>
       <span className="text-sm font-semibold tabular-nums" style={{ color: ch24 == null ? undefined : up ? UP : DOWN }}>{ch24 != null && priorClose ? `${sign(ch24)} (${sign((ch24 / priorClose) * 100)}%) 24H` : "24H —"}</span>
     </div>
     <p className="mt-2 text-xs text-muted-foreground">{idx ? `Updated ${time(Date.parse(idx.generated))} UTC · basket last rebalanced ${idx.lastRebalance ?? "—"} · next 00:00 UTC` : "Daily-rebalanced basket, priced live."}</p>
@@ -72,7 +72,7 @@ export default function LiveHeroCard() {
         <YAxis domain={["auto", "auto"]} tick={{ fontSize: 10, fill: "var(--muted-foreground)" }} width={44} axisLine={false} tickLine={false} tickFormatter={(v) => Number(v).toFixed(1)} />
         {priorClose && <ReferenceLine y={priorClose} stroke="var(--muted-foreground)" strokeDasharray="3 3" />}
         <Tooltip contentStyle={{ background: "var(--popover)", color: "var(--popover-foreground)", border: "1px solid var(--border)", borderRadius: 8, fontSize: 12 }} labelFormatter={(t) => `${time(Number(t))} UTC`} formatter={(v) => [fmt(Number(v)), "CIP"]} />
-        <Area type="monotone" dataKey="v" stroke={up ? UP : DOWN} strokeWidth={2} fill="url(#cipHeroFill)" isAnimationActive={false} />
+        <Area type="monotone" dataKey="v" stroke={up ? UP : DOWN} strokeWidth={2} fill="url(#cipHeroFill)" isAnimationActive animationDuration={600} dot={false} activeDot={{ r: 4 }} />
       </AreaChart></ResponsiveContainer> : <div className="flex h-full items-center justify-center rounded-md border border-dashed border-border text-xs text-muted-foreground">Intraday chart fills in as live readings arrive…</div>}
     </div>
     <p className="mt-1 text-[10px] text-muted-foreground">Last 24 hours · observed readings only · dashed line = previous daily close</p>
@@ -82,4 +82,11 @@ export default function LiveHeroCard() {
     </div>
     <p className="mt-4 text-[11px] text-muted-foreground">{CIP_NOTICE}</p>
   </div>;
+}
+
+/* Rolling digits: each digit slides to its new value whenever the live level changes. */
+function Odometer({ value }: { value: string }) {
+  return <span className="inline-flex overflow-hidden" aria-label={value}>{value.split("").map((ch, i) => /\d/.test(ch)
+    ? <span key={i} className="relative inline-block h-[1em] overflow-hidden leading-none" aria-hidden><span className="flex flex-col transition-transform duration-700 ease-out motion-reduce:transition-none" style={{ transform: `translateY(-${Number(ch) * 10}%)` }}>{"0123456789".split("").map((d) => <span key={d} className="h-[1em] leading-none">{d}</span>)}</span></span>
+    : <span key={i} className="leading-none" aria-hidden>{ch}</span>)}</span>;
 }
