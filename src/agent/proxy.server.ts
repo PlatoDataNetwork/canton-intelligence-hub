@@ -41,7 +41,7 @@ export async function runAgentProxied(
     method: "POST",
     headers: { "Content-Type": "application/json", "X-AI-Proxy-Secret": token },
     body: JSON.stringify({ messages: turns }),
-    signal,
+    signal: signal ?? null,
     redirect: "error",
   });
   if (!res.ok || !res.body) {
