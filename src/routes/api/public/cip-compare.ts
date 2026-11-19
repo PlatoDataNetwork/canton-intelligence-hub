@@ -11,7 +11,8 @@ export const Route = createFileRoute("/api/public/cip-compare")({
       if (error) throw new Error("archive unreadable");
       let live: Record<string, any> = {};
       try { live = Object.fromEntries((await fetchMarkets()).map((m) => [m.id, m])); } catch { /* fall back to last close */ }
-      const snaps = (data ?? []) as any[];
+      const { INCEPTION_DAY } = await import("@/research/cip-math");
+      const snaps = ((data ?? []) as any[]).filter((s) => s.day >= INCEPTION_DAY);
       const pure = analyse(snaps, pureCandidates(CANDIDATES), live), extended = analyse(snaps, extendedCandidates(CANDIDATES), live);
       const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
       // Observed levels only: one row per minute, recorded when live prices are available.

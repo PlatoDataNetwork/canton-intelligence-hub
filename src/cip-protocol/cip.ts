@@ -3,7 +3,7 @@ export const CIP = {
   name: "Canton Index Protocol",
   symbol: "CIP",
   version: "2.0",
-  inception: "2026-11-13",
+  inception: "2026-11-19",
   base: 1000,
   anchorWeight: 0.5,
   navDivisor: 100000,

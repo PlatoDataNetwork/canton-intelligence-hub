@@ -68,7 +68,7 @@ export default function LiveHeroCard() {
     </div>
     <p className="mt-1 text-[10px] text-muted-foreground">Last 24 hours · observed readings only · dashed line = previous daily close</p>
     <div className="mt-4 flex items-center justify-between gap-3 rounded-md border border-border bg-muted/20 p-3">
-      <div><p className="text-[10px] font-semibold text-muted-foreground">Since CIP inception</p><p className="mt-1 text-[10px] text-muted-foreground">13 November 2026 · base 1,000</p></div>
+      <div><p className="text-[10px] font-semibold text-muted-foreground">Since CIP inception</p><p className="mt-1 text-[10px] text-muted-foreground">19 November 2026, 10:34 UTC · base 1,000</p></div>
       <span className="text-sm font-semibold tabular-nums" style={{ color: chInc == null ? undefined : chInc >= 0 ? UP : DOWN }}>{chInc != null ? `${sign(chInc)} (${sign(chInc / 10)}%)` : "—"}</span>
     </div>
     <p className="mt-4 text-[11px] text-muted-foreground">{CIP_NOTICE}</p>

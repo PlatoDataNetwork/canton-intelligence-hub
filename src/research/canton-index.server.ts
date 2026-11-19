@@ -45,7 +45,8 @@ export async function cantonIndex(origin: string) {
   const client = publicClient();
   const { data: archived, error } = await client.from("cip_market_snapshots").select("day,captured_at,markets").order("day").limit(2000);
   if (error) throw new Error("Market archive could not be read");
-  const snapshots = (archived ?? []) as unknown as Snapshot[];
+  const { INCEPTION_DAY } = await import("./cip-math");
+  const snapshots = ((archived ?? []) as unknown as Snapshot[]).filter(s => s.day >= INCEPTION_DAY);
   let live: Market[] = [], liveError = false;
   // Derivatives supplement the basket; never hold ready prices for this provider.
   const oiPromise = Promise.race([fetchPerpsOI(), new Promise<Record<string, number>>(resolve => setTimeout(() => resolve({}), 1500))]);

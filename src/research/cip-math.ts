@@ -1,4 +1,6 @@
 export const CC_ID = "canton-network";
+/** Live run inception: earlier archived days are kept but never enter the index. */
+export const INCEPTION_DAY = "2026-11-19";
 export const RULES = { minVolume: 100_000, minMarketCap: 1_000_000, base: 1000, ccWeight: 0.5, rebalance: "daily", timezone: "UTC" };
 export type Market = { id: string; current_price: number; market_cap: number; total_volume: number; price_change_percentage_24h: number | null };
 export type Candidate = { id: string; pid: string | null; name: string; symbol: string; native?: boolean; stable?: boolean; source?: string; connection?: string };
