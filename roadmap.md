@@ -18,3 +18,4 @@
 - [x] Deck loading issue (loads fine in preview)
 - [x] Galaxy: Network map first tab; filter bar under search/titles
 - [ ] MindMap: show all projects without hurting UX
+- [x] Speed up project pages + live price service

@@ -41,8 +41,22 @@ async function fetchPerpsOI(): Promise<Record<string, number>> {
     return out;
   } catch { return {}; }
 }
+/* Many visitors poll this every few seconds: share one fresh answer per isolate,
+ * serve the last good one instantly while a refresh runs, and never stack calls. */
+let memo: { at: number; value: Awaited<ReturnType<typeof buildIndex>> } | null = null;
+let inflight: Promise<Awaited<ReturnType<typeof buildIndex>>> | null = null;
+const FRESH_MS = 10_000, STALE_MS = 120_000;
 export async function cantonIndex(origin: string) {
+  const age = memo ? Date.now() - memo.at : Infinity;
+  if (memo && age < FRESH_MS) return memo.value;
+  inflight ??= buildIndex(origin).then(v => { memo = { at: Date.now(), value: v }; return v; }).finally(() => { inflight = null; });
+  if (memo && age < STALE_MS) { inflight.catch(() => {}); return memo.value; }
+  return inflight;
+}
+async function buildIndex(origin: string) {
   const client = publicClient();
+  // Archive read and live quotes are independent; fetch them together.
+  const livePromise = fetchMarkets().then(v => ({ v, e: false }), () => ({ v: [] as Market[], e: true }));
   const { data: archived, error } = await client.from("cip_market_snapshots").select("day,captured_at,markets").order("day").limit(2000);
   if (error) throw new Error("Market archive could not be read");
   const { INCEPTION_DAY } = await import("./cip-math");
@@ -50,7 +64,7 @@ export async function cantonIndex(origin: string) {
   let live: Market[] = [], liveError = false;
   // Derivatives supplement the basket; never hold ready prices for this provider.
   const oiPromise = Promise.race([fetchPerpsOI(), new Promise<Record<string, number>>(resolve => setTimeout(() => resolve({}), 1500))]);
-  try { live = await fetchMarkets(); } catch { liveError = true; }
+  { const r = await livePromise; live = r.v; liveError = r.e; }
   const oi = await oiPromise;
   if (!snapshots.length && !live.length) throw new Error("No market observations available");
   const today = new Date().toISOString().slice(0, 10);
