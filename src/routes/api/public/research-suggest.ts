@@ -63,7 +63,7 @@ export const Route = createFileRoute("/api/public/research-suggest")({
         const parsed = bodySchema.safeParse(await request.json().catch(() => null));
         if (!parsed.success) return Response.json({ prompts: [], error: "The request was incomplete." }, { status: 400 });
 
-        const apiKey = process.env["LOVABLE_API_KEY"];
+        const apiKey = (await import("@/lib/server/ai-gateway")).aiGateway()?.apiKey;
         if (!apiKey) return Response.json({ prompts: [], error: "The research model is not configured." });
 
         const { project } = parsed.data;
@@ -71,7 +71,7 @@ export const Route = createFileRoute("/api/public/research-suggest")({
           const { createResponsesCall, LOVABLE_AI_GATEWAY, RESEARCH_MODEL } = await import("@/research/responses");
           const { result } = createResponsesCall(
             request,
-            { baseURL: LOVABLE_AI_GATEWAY, apiKey, model: RESEARCH_MODEL },
+            { baseURL: (await import("@/lib/server/ai-gateway")).aiGateway()?.baseURL ?? LOVABLE_AI_GATEWAY, apiKey, model: RESEARCH_MODEL },
             [
               {
                 role: "user",

@@ -23,7 +23,7 @@ const handler = async (req: Request): Promise<Response> => {
       });
     }
 
-    const LOVABLE_API_KEY = process.env["LOVABLE_API_KEY"];
+    const LOVABLE_API_KEY = (await import("@/lib/server/ai-gateway")).aiGateway()?.apiKey;
     if (!LOVABLE_API_KEY) throw new Error("LOVABLE_API_KEY is not configured");
 
     const lines = snap.contributions
@@ -108,7 +108,7 @@ Write a detailed institutional performance brief in markdown (320–420 words, 5
 
 Tone: institutional, dense, neutral, no hype, no disclaimers. Bold section labels. Always refer to the index inception as "CIP Inception" (never just "inception").`;
 
-    const res = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
+    const res = await fetch(`${(await import("@/lib/server/ai-gateway")).aiGateway()?.baseURL}/chat/completions`, {
       method: "POST",
       headers: {
         Authorization: `Bearer ${LOVABLE_API_KEY}`,

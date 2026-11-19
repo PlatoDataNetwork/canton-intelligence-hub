@@ -16,12 +16,12 @@ export async function getCachedArticle(url: string) {
 export async function rewriteAndStore(request: Request, url: string) {
   const { scrapeArticle } = await import("./article.server");
   const source = await scrapeArticle(url);
-  const apiKey = process.env["LOVABLE_API_KEY"];
+  const apiKey = (await import("@/lib/server/ai-gateway")).aiGateway()?.apiKey;
   if (!apiKey) throw Object.assign(new Error("Article rewriting is not configured."), { statusCode: 503 });
   const { createResponsesCall, LOVABLE_AI_GATEWAY, RESEARCH_MODEL } = await import("./responses");
   const { result } = createResponsesCall(
     request,
-    { baseURL: LOVABLE_AI_GATEWAY, apiKey, model: RESEARCH_MODEL },
+    { baseURL: (await import("@/lib/server/ai-gateway")).aiGateway()?.baseURL ?? LOVABLE_AI_GATEWAY, apiKey, model: RESEARCH_MODEL },
     [{ role: "user", content: `Source title: ${source.title}\nSource URL: ${source.sourceUrl}\n\nSource article:\n${source.markdown.slice(0, 60_000)}` }],
     INSTRUCTIONS,
   );

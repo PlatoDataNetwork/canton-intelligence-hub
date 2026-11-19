@@ -221,7 +221,7 @@ ${out.citations.map((u, i) => `[${i + 1}] ${u}`).join("\n") || "(none)"}
 
 Now call submit_research.`;
 
-  const r = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
+  const r = await fetch(`${(await import("@/lib/server/ai-gateway")).aiGateway()?.baseURL}/chat/completions`, {
     method: "POST",
     headers: { Authorization: `Bearer ${lovableKey}`, "Content-Type": "application/json" },
     body: JSON.stringify({
@@ -313,7 +313,7 @@ const handler = async (req: Request): Promise<Response> => {
       if (cached) return json({ ...cached, cached: true });
     }
 
-    const lovableKey = process.env["LOVABLE_API_KEY"];
+    const lovableKey = (await import("@/lib/server/ai-gateway")).aiGateway()?.apiKey;
     if (!lovableKey) return json({ error: "LOVABLE_API_KEY not configured" }, 500);
     const pplxKey = process.env["PERPLEXITY_API_KEY"];
     if (!pplxKey) return json({ error: "PERPLEXITY_API_KEY not configured" }, 500);

@@ -65,7 +65,7 @@ const handler = async (req: Request): Promise<Response> => {
       });
     }
 
-    const LOVABLE_API_KEY = process.env["LOVABLE_API_KEY"];
+    const LOVABLE_API_KEY = (await import("@/lib/server/ai-gateway")).aiGateway()?.apiKey;
     if (!LOVABLE_API_KEY) throw new Error("LOVABLE_API_KEY is not configured");
 
     const ctx = [
@@ -77,7 +77,7 @@ const handler = async (req: Request): Promise<Response> => {
       .join("\n");
 
     const aiResponse = await fetch(
-      "https://ai.gateway.lovable.dev/v1/chat/completions",
+      `${(await import("@/lib/server/ai-gateway")).aiGateway()?.baseURL}/chat/completions`,
       {
         method: "POST",
         headers: {

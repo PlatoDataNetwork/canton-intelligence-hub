@@ -38,7 +38,7 @@ export function pickQuestions(text: string, avoid: string[]): string[] {
 }
 
 export async function suggestQuestions(request: Request, focus: Focus, avoid: string[], lastAnswer: string) {
-  const apiKey = process.env["LOVABLE_API_KEY"];
+  const apiKey = (await import("@/lib/server/ai-gateway")).aiGateway()?.apiKey;
   if (!apiKey) return { questions: [], error: "Suggestions are not configured." };
   const news = await Promise.all([
     searchWeb(`${focus.name} news ${new Date().getFullYear()}`).catch(() => []),
@@ -49,7 +49,7 @@ export async function suggestQuestions(request: Request, focus: Focus, avoid: st
   const { createResponsesCall, LOVABLE_AI_GATEWAY, RESEARCH_MODEL } = await import("@/research/responses");
   const { result } = createResponsesCall(
     request,
-    { baseURL: LOVABLE_AI_GATEWAY, apiKey, model: RESEARCH_MODEL },
+    { baseURL: (await import("@/lib/server/ai-gateway")).aiGateway()?.baseURL ?? LOVABLE_AI_GATEWAY, apiKey, model: RESEARCH_MODEL },
     [{
       role: "user",
       content:

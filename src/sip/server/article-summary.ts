@@ -175,7 +175,7 @@ const handler = async (req: Request): Promise<Response> => {
       console.warn("article fetch failed", e);
     }
 
-    const LOVABLE_API_KEY = process.env["LOVABLE_API_KEY"];
+    const LOVABLE_API_KEY = (await import("@/lib/server/ai-gateway")).aiGateway()?.apiKey;
     if (!LOVABLE_API_KEY) {
       return new Response(
         JSON.stringify({ error: "LOVABLE_API_KEY not configured" }),
@@ -239,7 +239,7 @@ the CIP token price or sentiment. Be concrete; no fluff.
    label "Neutral", confidence ≤30, and say so in the rationale.`;
 
     const aiResp = await fetch(
-      "https://ai.gateway.lovable.dev/v1/chat/completions",
+      `${(await import("@/lib/server/ai-gateway")).aiGateway()?.baseURL}/chat/completions`,
       {
         method: "POST",
         headers: {

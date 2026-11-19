@@ -84,7 +84,7 @@ export const Route = createFileRoute("/api/public/research")({
         const encoder = new TextEncoder();
         const line = (value: unknown) => encoder.encode(`${JSON.stringify(value)}\n`);
 
-        const apiKey = process.env["LOVABLE_API_KEY"];
+        const apiKey = (await import("@/lib/server/ai-gateway")).aiGateway()?.apiKey;
         const { createLovableAiGatewayRunIdFetch, getLovableAiGatewayRunId } = await import("@/research/run-id");
         const runIdFetch = createLovableAiGatewayRunIdFetch(getLovableAiGatewayRunId(request));
 
@@ -121,7 +121,7 @@ export const Route = createFileRoute("/api/public/research")({
                   );
                   const { result } = createResponsesCall(
                     request,
-                    { baseURL: LOVABLE_AI_GATEWAY, apiKey, model: RESEARCH_MODEL },
+                    { baseURL: (await import("@/lib/server/ai-gateway")).aiGateway()?.baseURL ?? LOVABLE_AI_GATEWAY, apiKey, model: RESEARCH_MODEL },
                     [
                       {
                         role: "user",

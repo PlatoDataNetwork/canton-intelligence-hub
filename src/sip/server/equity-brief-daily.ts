@@ -147,7 +147,7 @@ const handler = async (req: Request): Promise<Response> => {
 
     const SUPABASE_URL = process.env["SUPABASE_URL"];
     const SERVICE_KEY = process.env["SUPABASE_SERVICE_ROLE_KEY"];
-    const LOVABLE_API_KEY = process.env["LOVABLE_API_KEY"];
+    const LOVABLE_API_KEY = (await import("@/lib/server/ai-gateway")).aiGateway()?.apiKey;
     if (!SUPABASE_URL || !SERVICE_KEY) throw new Error("Supabase env missing");
     if (!LOVABLE_API_KEY) throw new Error("LOVABLE_API_KEY missing");
 
@@ -194,7 +194,7 @@ const handler = async (req: Request): Promise<Response> => {
 
     const prompt = buildPrompt(ticker, snap, focus);
 
-    const aiRes = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
+    const aiRes = await fetch(`${(await import("@/lib/server/ai-gateway")).aiGateway()?.baseURL}/chat/completions`, {
       method: "POST",
       headers: {
         Authorization: `Bearer ${LOVABLE_API_KEY}`,

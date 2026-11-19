@@ -18,12 +18,12 @@ const handler = async (req: Request): Promise<Response> => {
       });
     }
 
-    const LOVABLE_API_KEY = process.env["LOVABLE_API_KEY"];
+    const LOVABLE_API_KEY = (await import("@/lib/server/ai-gateway")).aiGateway()?.apiKey;
     if (!LOVABLE_API_KEY) throw new Error("LOVABLE_API_KEY is not configured");
 
     const trimmed = comments.slice(-50).map((c: string) => String(c).slice(0, 500));
 
-    const response = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
+    const response = await fetch(`${(await import("@/lib/server/ai-gateway")).aiGateway()?.baseURL}/chat/completions`, {
       method: "POST",
       headers: {
         Authorization: `Bearer ${LOVABLE_API_KEY}`,
