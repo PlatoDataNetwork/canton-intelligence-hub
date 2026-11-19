@@ -43,7 +43,7 @@ function ComparePage() {
           <IndexCard title="Canton Extended Play" sub="All identified tokens in the Canton Index" v={data.extended} />
         </div>
         <Analytics a={data.pure} b={data.extended} />
-        <section className="rounded-xl border border-[var(--line)] bg-[var(--panel)] p-5"><h2 className="mb-3 text-lg font-semibold">Technical chart</h2><TAChart series={{ pure: data.pure.series, extended: data.extended.series }} ticks={data.ticks ?? []} live={{ pure: data.pure.level, extended: data.extended.level }} /></section>
+        <section className="rounded-xl border border-[var(--line)] bg-[var(--panel)] p-5"><h2 className="mb-3 text-lg font-semibold">Technical chart</h2><TAChart series={{ pure: data.pure.series, extended: data.extended.series }} ticks={data.ticks ?? []} live={{ pure: data.pure.level, extended: data.extended.level }} assets={data.extended.rows.map((r) => ({ id: r.id, symbol: r.symbol, name: r.name }))} /></section>
         <div className="grid gap-4 lg:grid-cols-2">
           <Holdings title="Pure Play constituents" v={data.pure} />
           <Holdings title="Extended Play constituents" v={data.extended} />
