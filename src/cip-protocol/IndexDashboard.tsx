@@ -69,7 +69,11 @@ export default function IndexDashboard({ open, onOpenChange, ticks, level, const
         <Kpi k="Max drawdown" v={stats ? pct(stats.dd) : "—"} c={DOWN} />
         <Kpi k="Tick volatility" v={stats ? `${stats.sd.toFixed(3)}%` : "—"} s="std. dev. per reading" />
         <Kpi k="RSI (14)" v={stats?.rsi != null ? stats.rsi.toFixed(1) : "—"} s={sig} />
-        <Kpi k="Breadth 24H" v={`${adv} ▲ / ${dec} ▼`} c={tone(adv - dec)} />
+        <Kpi
+          k="Breadth 24H"
+          v={<span className="inline-flex items-baseline gap-1.5"><span style={{ color: UP }}>{adv} ▲</span><span className="text-muted-foreground">/</span><span style={{ color: DOWN }}>{dec} ▼</span></span>}
+          s={<span style={{ color: tone(adv - dec) }}>{adv === dec ? "no net move" : `${adv > dec ? "+" : "−"}${Math.abs(adv - dec)} net`}</span>}
+        />
         <Kpi k="Constituents" v={String(contrib.length)} s={`CC ${ccW.toFixed(1)}%`} />
         <Kpi k="Concentration" v={`${(1 / (hhi || 1)).toFixed(1)}`} s={`effective holdings · top 5 = ${top5.toFixed(0)}%`} />
       </div>
@@ -135,7 +139,7 @@ export default function IndexDashboard({ open, onOpenChange, ticks, level, const
     </DialogContent>
   </Dialog>;
 }
-const Kpi = ({ k, v, c, s }: { k: string; v: string; c?: string | undefined; s?: string | undefined }) => <div className="rounded-lg border border-border bg-muted/20 p-3"><p className="text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">{k}</p><p className="mt-1 text-lg font-bold tabular-nums" style={{ color: c }}>{v}</p>{s && <p className="text-[10px] text-muted-foreground">{s}</p>}</div>;
+const Kpi = ({ k, v, c, s }: { k: string; v: React.ReactNode; c?: string | undefined; s?: React.ReactNode }) => <div className="rounded-lg border border-border bg-muted/20 p-3"><p className="text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">{k}</p><p className="mt-1 text-lg font-bold tabular-nums" style={{ color: c }}>{v}</p>{s && <p className="text-[10px] text-muted-foreground">{s}</p>}</div>;
 const Panel = ({ title, children, className = "" }: { title: string; children: React.ReactNode; className?: string }) => <section className={`rounded-lg border border-border bg-card p-4 ${className}`}><h3 className="mb-3 text-xs font-semibold uppercase tracking-wide text-muted-foreground">{title}</h3>{children}</section>;
 const Stat = ({ k, v, c }: { k: string; v: string; c?: string | undefined }) => <div><dt className="text-[9px] uppercase tracking-wide text-muted-foreground">{k}</dt><dd className="font-semibold tabular-nums" style={{ color: c }}>{v}</dd></div>;
 const Empty = () => <div className="flex h-full items-center justify-center rounded-md border border-dashed border-border text-xs text-muted-foreground">Chart fills in as live readings arrive…</div>;
