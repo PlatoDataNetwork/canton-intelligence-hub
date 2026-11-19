@@ -436,3 +436,17 @@ main.ra .ra-grid .pcard.static.featured{height:306px}
 
 .sc-pick{height:44px;max-width:260px;padding:0 36px 0 14px;border-radius:999px;border:1px solid var(--line,#232327);background:var(--panel,#111113) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23999' stroke-width='2.5'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center;appearance:none;color:var(--ink,#fff);font:inherit;font-size:13.5px;cursor:pointer}
 @media(max-width:640px){.sc-pick{max-width:none;width:100%}}
+
+/* Showcase toolbar: one row of pill controls (search, dropdowns, layout toggle). */
+.sc-bar{flex-wrap:nowrap}
+.sc-bar .sc-search{flex:1 1 auto;height:52px;background:transparent;border-color:var(--line,#232327)}
+.sc-bar .sc-pick{flex:0 0 auto;height:52px;min-width:170px;max-width:220px;padding:0 44px 0 22px;background-color:transparent;font-size:15px;background-position:right 20px center}
+.sc-layout{flex:0 0 auto;display:flex;gap:4px;padding:5px;border:1px solid var(--line,#232327);border-radius:999px}
+.sc-layout button{width:40px;height:40px;border-radius:999px;border:0;background:transparent;color:var(--ink2,#9a9a9a);display:grid;place-items:center;cursor:pointer}
+.sc-layout button.on{background:var(--ink,#f2f2f3);color:var(--bg,#0b0b0c)}
+.sc-grid.sc-list{grid-template-columns:1fr;gap:12px}
+.sc-grid.sc-list .sc-card{display:grid;grid-template-columns:minmax(220px,280px) 1fr;column-gap:24px;align-items:start}
+.sc-grid.sc-list .sc-card>*{grid-column:2}.sc-grid.sc-list .sc-head{grid-column:1;grid-row:1/span 3}
+.sc-grid.sc-list .sc-foot{display:none}
+@media(max-width:1100px){.sc-bar{flex-wrap:wrap}.sc-bar .sc-search{flex-basis:100%}.sc-bar .sc-pick{flex:1 1 160px;max-width:none}}
+@media(max-width:640px){.sc-grid.sc-list .sc-card{display:block}.sc-bar .sc-pick{min-width:0}}

@@ -27,7 +27,9 @@ const num = (n: number) => n.toLocaleString("en-US");
 
 type SortKey = "az" | "za" | "sector" | "connected";
 const SORTS: { key: SortKey; label: string }[] = [
-  { key: "sector", label: "Sector" },
+  { key: "az", label: "Name A–Z" },
+  { key: "za", label: "Name Z–A" },
+  { key: "sector", label: "By sector" },
   { key: "connected", label: "Most connected" },
 ];
 
@@ -38,6 +40,7 @@ export function ShowcaseBrowser({ items, total }: { items: ShowcaseItem[]; total
   const [sort, setSort] = useState<SortKey>("az");
   const [limit, setLimit] = useState(PAGE);
   const [narrow, setNarrow] = useState(false);
+  const [layout, setLayout] = useState<"grid" | "list">("grid");
   const topRef = useRef<HTMLDivElement>(null);
   const navigate = useNavigate();
   const allSorted = useMemo(() => [...items].sort((a, b) => a.name.localeCompare(b.name)), [items]);
@@ -83,7 +86,6 @@ export function ShowcaseBrowser({ items, total }: { items: ShowcaseItem[]; total
   const slice = shown.slice(0, limit);
   const filtering = !!(q || sector || letter);
   const clear = () => { setQ(""); setSector(""); setLetter(""); };
-  const pickSector = (s: string) => { setSector((cur) => (cur === s ? "" : s)); topRef.current?.scrollIntoView({ block: "start", behavior: "smooth" }); };
   const pickLetter = (l: string) => { setLetter((cur) => (cur === l ? "" : l)); topRef.current?.scrollIntoView({ block: "start", behavior: "smooth" }); };
 
   return (
@@ -102,25 +104,24 @@ export function ShowcaseBrowser({ items, total }: { items: ShowcaseItem[]; total
       <div className="sc-bar" ref={topRef}>
         <label className="sc-search">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
-          <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={narrow ? "Search companies…" : `Search ${num(items.length)} companies by name, sector or what they do…`} aria-label="Search companies" />
+          <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={narrow ? "Search companies…" : "Search companies or topics…"} aria-label="Search companies" />
           {q && <button type="button" className="sc-x" onClick={() => setQ("")} aria-label="Clear search">✕</button>}
         </label>
-        <div className="sc-views" role="group" aria-label="Sort companies">
-          {SORTS.map((s) => (
-            <button key={s.key} type="button" className={sort === s.key ? "on" : ""} aria-pressed={sort === s.key} onClick={() => setSort(s.key)}>{s.label}</button>
-          ))}
-        </div>
+        <select className="sc-pick" value={sector} aria-label="Filter by sector" onChange={(e) => setSector(e.target.value)}>
+          <option value="">All Sectors</option>
+          {sectors.map(([x]) => <option key={x} value={x}>{x}</option>)}
+        </select>
         <select className="sc-pick" value="" aria-label="Open a company profile" onChange={(e) => { const id = e.target.value; if (id) navigate({ to: "/app/$", params: { _splat: `research/${id}` } }); }}>
-          <option value="">Companies</option>
+          <option value="">All Companies</option>
           {allSorted.map((x) => <option key={x.id} value={x.id}>{x.name}</option>)}
         </select>
-      </div>
-
-      <div className="sc-rail" role="group" aria-label="Filter by sector">
-        <button type="button" className={`sc-chip${sector === "" ? " on" : ""}`} aria-pressed={sector === ""} onClick={() => pickSector("")}>All sectors</button>
-        {sectors.map(([s]) => (
-          <button key={s} type="button" className={`sc-chip${sector === s ? " on" : ""}`} aria-pressed={sector === s} onClick={() => pickSector(s)}>{s}</button>
-        ))}
+        <select className="sc-pick" value={sort} aria-label="Sort companies" onChange={(e) => setSort(e.target.value as SortKey)}>
+          {SORTS.map((x) => <option key={x.key} value={x.key}>{x.label}</option>)}
+        </select>
+        <div className="sc-layout" role="group" aria-label="Layout">
+          <button type="button" className={layout === "grid" ? "on" : ""} aria-pressed={layout === "grid"} aria-label="Grid view" onClick={() => setLayout("grid")}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden><rect x="4" y="4" width="6.5" height="6.5" rx="1.5" /><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5" /><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5" /><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5" /></svg></button>
+          <button type="button" className={layout === "list" ? "on" : ""} aria-pressed={layout === "list"} aria-label="List view" onClick={() => setLayout("list")}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden><path d="M5 6h14M5 12h14M5 18h14" /></svg></button>
+        </div>
       </div>
 
       <div className="sc-rail sc-az" role="group" aria-label="Jump to letter">
@@ -136,7 +137,7 @@ export function ShowcaseBrowser({ items, total }: { items: ShowcaseItem[]; total
       </div>
 
       {slice.length ? (
-        <div className="sc-grid">
+        <div className={`sc-grid${layout === "list" ? " sc-list" : ""}`}>
           {slice.map((x, i) => <Card key={x.id} x={x} eager={i < 4} />)}
         </div>
       ) : (
