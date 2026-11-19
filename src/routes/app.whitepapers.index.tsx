@@ -101,7 +101,7 @@ function WhitepapersPage() {
     <main className="ra">
       <h1 className="ra-title">Canton Whitepapers.</h1>
       <p className="ra-lede">Canton research plus {papers.length.toLocaleString()} white papers from Canton and {(companies - 1).toLocaleString()} registry companies — {readable.toLocaleString()} readable here.</p>
-      <div className="ra-head"><span>White papers</span></div>
+      <div className="ra-head"><span>Whitepapers</span></div>
       <div className="ra-bar">
         <label className="ra-search">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
