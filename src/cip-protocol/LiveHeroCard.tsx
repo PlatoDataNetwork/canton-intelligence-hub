@@ -3,6 +3,7 @@ import { Area, AreaChart, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YA
 import { Badge } from "@/components/ui/badge";
 import { CIP, CIP_NOTICE } from "./cip";
 import { useSimulatedLevel } from "./useSimulatedLevel";
+import { chartTooltipProps } from "./chartTheme";
 
 const UP = "#22c55e", DOWN = "#ef4444";
 type Idx = { generated: string; series: { d: string; v: number }[]; currentLevel: number; liveError: boolean; lastRebalance?: string; nextRebalance?: string; constituents?: { symbol: string; units?: number; price?: number | null }[] };
@@ -81,7 +82,7 @@ export default function LiveHeroCard() {
         <XAxis dataKey="t" type="number" domain={["dataMin", "dataMax"]} tickFormatter={time} tick={{ fontSize: 10, fill: "var(--muted-foreground)" }} minTickGap={40} axisLine={false} tickLine={false} />
         <YAxis domain={["auto", "auto"]} tick={{ fontSize: 10, fill: "var(--muted-foreground)" }} width={44} axisLine={false} tickLine={false} tickFormatter={(v) => Number(v).toFixed(1)} />
         {priorClose && <ReferenceLine y={priorClose} stroke="var(--muted-foreground)" strokeDasharray="3 3" />}
-        <Tooltip contentStyle={{ background: "var(--popover)", color: "var(--popover-foreground)", border: "1px solid var(--border)", borderRadius: 8, fontSize: 12 }} labelFormatter={(t) => `${time(Number(t))} UTC`} formatter={(v) => [fmt(Number(v)), "CIP"]} />
+        <Tooltip {...chartTooltipProps} labelFormatter={(t) => `${time(Number(t))} UTC`} formatter={(v) => [fmt(Number(v)), "CIP"]} />
         <Area type="monotone" dataKey="v" stroke={up ? UP : DOWN} strokeWidth={2} fill="url(#cipHeroFill)" isAnimationActive animationDuration={600} dot={false} activeDot={{ r: 4 }} />
       </AreaChart></ResponsiveContainer> : <div className="flex h-full items-center justify-center rounded-md border border-dashed border-border text-xs text-muted-foreground">Intraday chart fills in as live readings arrive…</div>}
     </div>

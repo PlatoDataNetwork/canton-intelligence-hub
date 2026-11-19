@@ -12,12 +12,11 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { CIP } from "./cip";
 import { CIP_CHART_ASSETS, CIP_OBSERVATION, exportCipObservation } from "./cipPresentation";
 import { useLiveCip, type LiveCip } from "./useLiveCip";
+import { chartAxis, chartTooltip, chartTooltipProps } from "./chartTheme";
 
-const axis = { fontSize: 10, fill: "var(--muted-foreground)" };
-const tooltipStyle = { background: "var(--popover)", color: "var(--popover-foreground)", border: "1px solid var(--border)", borderRadius: 8, fontSize: 12 };
+const axis = chartAxis;
 const ranges = ["7D", "30D", "90D", "All"];
-export const chartAxis = axis;
-export const chartTooltip = tooltipStyle;
+export { chartAxis, chartTooltip };
 
 export function downloadObservation() {
   const url = URL.createObjectURL(new Blob([JSON.stringify(exportCipObservation(), null, 2)], { type: "application/json" }));
@@ -82,7 +81,7 @@ export function CipIndexCharts() {
           <XAxis dataKey="date" tick={axis} tickFormatter={dateLabel} axisLine={false} tickLine={false} />
           <YAxis yAxisId="index" domain={idxDomain} tick={axis} axisLine={false} tickLine={false} width={40} />
           {compare && <YAxis yAxisId="compare" orientation="right" domain={cmpDomain} tick={axis} axisLine={false} tickLine={false} width={36} />}
-          <Tooltip cursor={{ fill: "color-mix(in srgb, var(--primary) 8%, transparent)", stroke: "var(--border)" }} contentStyle={tooltipStyle} labelFormatter={(v) => dateLabel(String(v))} formatter={(v: number) => Number(v).toFixed(2)} />
+          <Tooltip cursor={{ fill: "color-mix(in srgb, var(--primary) 8%, transparent)", stroke: "var(--border)" }} {...chartTooltipProps} labelFormatter={(v) => dateLabel(String(v))} formatter={(v: number) => Number(v).toFixed(2)} />
           <ReferenceLine yAxisId="index" y={1000} stroke="var(--muted-foreground)" strokeDasharray="4 4" />
           <Area yAxisId="index" dataKey="value" name="CIP Index" stroke="var(--primary)" fill="url(#cip-index-fill)" strokeWidth={2} dot={{ r: 4 }} isAnimationActive={false} />
           {compare && assets.filter((asset) => enabled.includes(asset.symbol)).map((asset) => <Line key={asset.symbol} yAxisId="compare" dataKey={asset.symbol} name={`${asset.symbol} · indexed to 100`} stroke={asset.color} strokeWidth={1.5} dot={{ r: 3 }} connectNulls isAnimationActive={false} />)}
@@ -120,7 +119,7 @@ export function CipReferenceChart() {
     return rows.filter(([time, price]) => Number.isFinite(price) && price > 0 && time >= end - days * 86400000).map(([time, price]) => ({ time, price }));
   }, [history, symbol, range]);
   return <div className="rounded-lg border border-border bg-card p-5 sm:p-6"><div className="flex flex-wrap items-center justify-between gap-3"><div><h3 className="text-base font-semibold">{CIP_CHART_ASSETS.find((asset) => asset.symbol === symbol)?.name} · USD price</h3><p className="mt-1 text-xs text-muted-foreground">Archived source prices · observed {history?.generated ?? CIP_OBSERVATION.date}</p></div><Select value={symbol} onValueChange={setSymbol}><SelectTrigger className="w-44" aria-label="Reference chart asset"><SelectValue /></SelectTrigger><SelectContent>{Object.keys(historyIds).map((asset) => <SelectItem value={asset} key={asset}>{asset}</SelectItem>)}</SelectContent></Select></div><div className="mt-4 flex gap-1">{ranges.map((r) => <Button key={r} size="sm" variant={range === r ? "secondary" : "ghost"} onClick={() => setRange(r)}>{r}</Button>)}</div>
-    <div className="mt-4 h-[360px] min-w-0 w-full" role="img" aria-label={`${symbol} archived price chart`}>{error ? <p className="flex h-full items-center justify-center text-sm text-muted-foreground">Archived prices unavailable.</p> : !history ? <p className="flex h-full items-center justify-center text-sm text-muted-foreground">Loading archived prices…</p> : <ResponsiveContainer width="100%" height="100%"><ComposedChart data={data}><CartesianGrid stroke="var(--border)" strokeDasharray="3 3" vertical={false} /><XAxis dataKey="time" type="number" domain={["dataMin", "dataMax"]} tick={axis} tickFormatter={(value) => new Date(value).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" })} minTickGap={45} axisLine={false} tickLine={false} /><YAxis tick={axis} domain={["auto", "auto"]} width={65} tickFormatter={(value) => `$${Number(value).toLocaleString("en-US", { maximumSignificantDigits: 3 })}`} axisLine={false} tickLine={false} /><Tooltip cursor={{ fill: "color-mix(in srgb, var(--primary) 8%, transparent)", stroke: "var(--border)" }} contentStyle={tooltipStyle} labelFormatter={(value) => new Date(Number(value)).toLocaleDateString("en-US", { timeZone: "UTC" })} /><Area dataKey="price" name={`${symbol} USD`} stroke="var(--primary)" fill="color-mix(in srgb, var(--primary) 12%, transparent)" strokeWidth={2} isAnimationActive={false} /></ComposedChart></ResponsiveContainer>}</div><p className="mt-3 text-[11px] text-muted-foreground">Constituent history includes dates before CIP inception; it is not a CIP index backtest. BARD and CRO histories are unavailable in the supplied snapshot.</p></div>;
+    <div className="mt-4 h-[360px] min-w-0 w-full" role="img" aria-label={`${symbol} archived price chart`}>{error ? <p className="flex h-full items-center justify-center text-sm text-muted-foreground">Archived prices unavailable.</p> : !history ? <p className="flex h-full items-center justify-center text-sm text-muted-foreground">Loading archived prices…</p> : <ResponsiveContainer width="100%" height="100%"><ComposedChart data={data}><CartesianGrid stroke="var(--border)" strokeDasharray="3 3" vertical={false} /><XAxis dataKey="time" type="number" domain={["dataMin", "dataMax"]} tick={axis} tickFormatter={(value) => new Date(value).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" })} minTickGap={45} axisLine={false} tickLine={false} /><YAxis tick={axis} domain={["auto", "auto"]} width={65} tickFormatter={(value) => `$${Number(value).toLocaleString("en-US", { maximumSignificantDigits: 3 })}`} axisLine={false} tickLine={false} /><Tooltip cursor={{ fill: "color-mix(in srgb, var(--primary) 8%, transparent)", stroke: "var(--border)" }} {...chartTooltipProps} labelFormatter={(value) => new Date(Number(value)).toLocaleDateString("en-US", { timeZone: "UTC" })} /><Area dataKey="price" name={`${symbol} USD`} stroke="var(--primary)" fill="color-mix(in srgb, var(--primary) 12%, transparent)" strokeWidth={2} isAnimationActive={false} /></ComposedChart></ResponsiveContainer>}</div><p className="mt-3 text-[11px] text-muted-foreground">Constituent history includes dates before CIP inception; it is not a CIP index backtest. BARD and CRO histories are unavailable in the supplied snapshot.</p></div>;
 }
 const UP = "#22c55e", DOWN = "#ef4444";
 /* Live weighted contribution: each holding's index points now, and points gained or lost since the last daily reset. */
@@ -156,7 +155,7 @@ function WeightedContribution({ live }: { live: LiveCip | null }) {
         <XAxis type="number" tick={axis} axisLine={false} tickLine={false} tickFormatter={(v) => Number(v).toFixed(2)} />
         <YAxis type="category" dataKey="symbol" tick={axis} axisLine={false} tickLine={false} width={48} interval={0} />
         <ReferenceLine x={0} stroke="var(--muted-foreground)" />
-        <Tooltip cursor={{ fill: "color-mix(in srgb, var(--primary) 8%, transparent)" }} contentStyle={tooltipStyle} formatter={(_v, _n, item: any) => { const r = item.payload; return [`${f2(r.pts)} pts · ${f2(r.ret)}% · weight ${(r.weight * 100).toFixed(2)}% (target ${(r.target * 100).toFixed(0)}%)`, r.symbol]; }} />
+        <Tooltip cursor={{ fill: "color-mix(in srgb, var(--primary) 8%, transparent)" }} {...chartTooltipProps} formatter={(_v, _n, item: any) => { const r = item.payload; return [`${f2(r.pts)} pts · ${f2(r.ret)}% · weight ${(r.weight * 100).toFixed(2)}% (target ${(r.target * 100).toFixed(0)}%)`, r.symbol]; }} />
         <Bar dataKey="pts" isAnimationActive={false}>{rows.map((r) => <Cell key={r.symbol} fill={r.pts >= 0 ? UP : DOWN} />)}</Bar>
       </BarChart></ResponsiveContainer>}
     </div>
