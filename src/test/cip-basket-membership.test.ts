@@ -41,7 +41,7 @@ describe("CIPX basket membership", () => {
   });
 
   it("the named small-cap sleeve shares a fixed 5%", () => {
-    const sleeve = smallCapIdsOf(CANDIDATES).map(id => weights[id]);
+    const sleeve = smallCapIdsOf(CANDIDATES).map(id => weights[id] ?? 0);
     for (const w of sleeve) expect(w).toBeCloseTo(0.01);
     expect(sleeve.reduce((s, w) => s + w, 0)).toBeCloseTo(0.05);
   });
