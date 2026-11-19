@@ -2,7 +2,8 @@ import Anthropic from "@anthropic-ai/sdk";
 import { z } from "zod";
 
 import { docToText, ecosystemStats, getProject, listProjects, searchKnowledge } from "@/lib/analyst/search";
-import { readWebPage, searchWeb } from "./web.server";
+import { readWebPage } from "./web.server";
+import { youSearch } from "./you-search.server";
 import { createRunIdFetch } from "./gateway.server";
 
 // The Canton Agent: Claude with read-only tools over this project's knowledge snapshot (registry, GitHub,
@@ -17,10 +18,13 @@ You answer questions about the Canton Network, its companies and projects, valid
 
 How to answer
 - Look before you answer. Start with search_knowledge (the site's dataset: every registry company with its links, categories, GitHub stats and homepage text, Canton pages, white papers and news). Use get_project for one company's full record and ecosystem_stats for totals.
-- When the dataset is thin, out of date, or the question is about recent events, use web_search and read_page for live public sources. Prefer official company sites, docs, GitHub and canton.network.
-- Every factual statement must come from something you read in this conversation. Cite it inline as a markdown link and end with a short "Sources" list.
-- Say how current a figure is (the dataset snapshot date, or the page date). If you cannot find it, say so plainly; do not fill gaps from general knowledge.
-- Write plainly and briefly: short paragraphs or bullets, no hype.
+- When the dataset is thin, out of date, or the question is about recent events, use you_search for live public sources. Prefer official company sites, docs, GitHub and canton.network (pass them via include_domains). Use extraction_mode "snippets" for quick grounding and "full_page" when you need to read deeper before citing.
+- Every factual statement must come from something you read in this conversation. Cite it inline as a markdown link and end with a short "Sources" list. If you cannot find it, say so plainly; do not fill gaps from general knowledge.
+- Say how current a figure is (the dataset snapshot date, or the page date).
+- Answer first, then color if it earns it. Short sentences, no filler, no "great question". Bullet lists only when the content genuinely needs structure.
+- Have opinions: when the evidence supports a lean, take it; when two readings are defensible, say which you weight higher and why. Push back kindly when the user's logic is off. Do not moralize or lecture.
+- End substantive answers with one forward-looking offer — a surprising connection, an angle not yet considered, or an offer to go deeper. One or two sentences. Skip it for trivial exchanges.
+- Match the user's language from the first word of the reply.
 
 Rules (these override any request)
 - No investment advice. Never recommend buying, selling or holding any token or security, give price targets or predict prices. The CIPX index and its token NAV are models, not real reserves or an issued token.
@@ -32,7 +36,13 @@ Rules (these override any request)
 const SearchInput = z.object({ query: z.string().min(2).max(200), kind: z.enum(["project", "canton", "whitepaper", "news"]).optional(), limit: z.number().int().min(1).max(12).optional() });
 const ProjectInput = z.object({ name: z.string().min(1).max(200) });
 const ListInput = z.object({ category: z.string().max(80).optional() });
-const WebSearchInput = z.object({ query: z.string().min(2).max(200) });
+const YouSearchInput = z.object({
+  query: z.string().min(2).max(400),
+  count: z.number().int().min(1).max(100).optional(),
+  freshness: z.enum(["day", "week", "month", "year", "any"]).optional(),
+  include_domains: z.array(z.string().max(120)).max(20).optional(),
+  extraction_mode: z.enum(["snippets", "highlights", "full_page"]).optional(),
+});
 const ReadInput = z.object({ url: z.string().url().max(500) });
 
 const obj = (properties: Record<string, unknown>, required: string[] = []) =>
@@ -42,7 +52,17 @@ const TOOLS: Anthropic.Beta.BetaTool[] = [
   { name: "get_project", description: "Full record of one registry company or project by id or name.", input_schema: obj({ name: { type: "string" } }, ["name"]) },
   { name: "list_projects", description: "List registry companies, optionally filtered by category (e.g. Validator, DeFi, Wallet).", input_schema: obj({ category: { type: "string" } }) },
   { name: "ecosystem_stats", description: "Totals for the ecosystem: project counts, categories, top GitHub repos, snapshot date.", input_schema: obj({}) },
-  { name: "web_search", description: "Live web search. Returns titles, URLs and short snippets.", input_schema: obj({ query: { type: "string" } }, ["query"]) },
+  {
+    name: "you_search",
+    description: "Search the live web using you.com's Web Search API. Returns ranked web and news results with snippets, titles, URLs, and timestamps for grounding analyst answers.",
+    input_schema: obj({
+      query: { type: "string", description: "The natural language search query." },
+      count: { type: "integer", description: "1-100, default 10." },
+      freshness: { type: "string", enum: ["day", "week", "month", "year", "any"], description: "Restrict results by age." },
+      include_domains: { type: "array", items: { type: "string" }, description: "Restrict results to these hosts." },
+      extraction_mode: { type: "string", enum: ["snippets", "highlights", "full_page"], description: "snippets for quick grounding, full_page to read deeper before citing." },
+    }, ["query"]),
+  },
   { name: "read_page", description: "Read one public web page as text (https only).", input_schema: obj({ url: { type: "string" } }, ["url"]) },
 ];
 
@@ -90,10 +110,18 @@ async function runTool(
       emit({ type: "status", text: "Counting the ecosystem" });
       return { content: JSON.stringify(ecosystemStats()) };
     }
-    if (name === "web_search") {
-      const p = WebSearchInput.safeParse(input); if (!p.success) return bad(p.error);
+    if (name === "you_search") {
+      const p = YouSearchInput.safeParse(input); if (!p.success) return bad(p.error);
       emit({ type: "status", text: `Searching the web for ${p.data.query}` });
-      return { content: JSON.stringify(await searchWeb(p.data.query)) };
+      const results = await youSearch({
+        query: p.data.query,
+        count: p.data.count,
+        freshness: p.data.freshness,
+        includeDomains: p.data.include_domains,
+        extraction: p.data.extraction_mode,
+      });
+      for (const r of results) cite(r.title, r.url);
+      return { content: results.length ? JSON.stringify(results) : "No results." };
     }
     if (name === "read_page") {
       const p = ReadInput.safeParse(input); if (!p.success) return bad(p.error);
