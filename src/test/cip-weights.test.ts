@@ -8,6 +8,6 @@ describe("CIPX 50/40/10 weights", () => {
   it("weights sum to 100%", () => expect(Object.values(w).reduce((s, x) => s + x, 0)).toBeCloseTo(1));
   const s = targetWeights(["canton-network", "a", "b", "x", "y"], ["a"], ["x", "y"]);
   it("small-cap sleeve totals 5%", () => expect(s["x"]! + s["y"]!).toBeCloseTo(0.05));
-  it("with small caps the ecosystem sleeve is 35%", () => expect(s["b"]).toBeCloseTo(0.175));
+  it("with small caps the main sleeve stays 40% and Registry drops to 5%", () => { expect(s["b"]).toBeCloseTo(0.2); expect(s["a"]).toBeCloseTo(0.25); });
   it("small-cap weights still sum to 100%", () => expect(Object.values(s).reduce((t, x) => t + x, 0)).toBeCloseTo(1));
 });

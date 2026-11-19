@@ -14,9 +14,8 @@ export function eligibility(c: Candidate, m?: Market) {
   if (!c.native && m.market_cap < RULES.minMarketCap) return "Market cap under $1,000,000";
   return null;
 }
-/** 50% Canton Coin; 5% equal across the named small-cap sleeve (when any qualify); the ecosystem sleeve
- *  (35% with small caps, else 40%) is equal across every other criteria-met constituent; 10% equal across the
- *  criteria-met Official Canton Registry companies only. Without a registry list the remainder is shared equally. */
+/** 50% Canton Coin; 40% equal across every other criteria-met constituent; the 10% Registry-only sleeve
+ *  (equal across criteria-met Official Canton Registry companies) gives 5% to the named small-cap sleeve when any qualify. Without a registry list the remainder is shared equally. */
 export function targetWeights(ids: string[], registryIds?: Iterable<string>, smallCapIds?: Iterable<string>) {
   const unique = [...new Set(ids)];
   const small = new Set(smallCapIds ?? []);
@@ -27,7 +26,7 @@ export function targetWeights(ids: string[], registryIds?: Iterable<string>, sma
   const reg = new Set(registryIds ?? []);
   const registry = others.filter(id => reg.has(id));
   const rest = 0.5 - smallW;
-  const regW = registryIds && registry.length ? 0.1 : 0;
+  const regW = registryIds && registry.length ? 0.1 - smallW : 0;
   const out: Record<string, number> = { [CC_ID]: 0.5 };
   for (const id of others) out[id] = (rest - regW) / others.length + (reg.has(id) && regW ? regW / registry.length : 0);
   for (const id of smallIn) out[id] = smallW / smallIn.length;
