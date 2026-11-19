@@ -44,6 +44,17 @@
     "wordCount": 757
   },
   {
+    "id": "rwa-broadridge-canton-report",
+    "title": "Research Report — Broadridge and Canton: DLR Mechanics, Economics and the Canton Coin Reserve",
+    "desc": "How Broadridge's $7.6T-a-month repo platform uses Canton, how it earns and accounts for Canton Coin as a Super Validator, and what its locked 1.5B CC reserve and CNTN treasury stake consist of.",
+    "kind": "RWA Spotlight",
+    "sector": "Securities Financing",
+    "date": "November 19, 2026",
+    "author": "Infiniti Research",
+    "file": "research/rwa-broadridge-canton-report.article.html",
+    "wordCount": 1806
+  },
+  {
     "id": "rwa-money-market-funds",
     "title": "RWA Spotlight — Tokenized Money Market Funds: Yield-Bearing Cash With Privacy",
     "desc": "Hashnote USYC, Franklin Templeton's Benji and Calastone's tokenised distribution show how fund shares become collateral on Canton.",

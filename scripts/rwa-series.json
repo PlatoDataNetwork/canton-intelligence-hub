@@ -256,6 +256,113 @@
     ]
   },
   {
+    "id": "rwa-broadridge-canton-report",
+    "sector": "Securities Financing",
+    "date": "November 19, 2026",
+    "title": "Research Report — Broadridge and Canton: DLR Mechanics, Economics and the Canton Coin Reserve",
+    "desc": "How Broadridge's $7.6T-a-month repo platform uses Canton, how it earns and accounts for Canton Coin as a Super Validator, and what its locked 1.5B CC reserve and CNTN treasury stake consist of.",
+    "sources": [
+      {
+        "title": "Broadridge — Form 10-K for fiscal year ended June 30, 2026 (SEC, Aug 4, 2026)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1383312/000162828026052243/br-20260630.htm"
+      },
+      {
+        "title": "Broadridge — First Quarter Fiscal 2027 Results (Nov 3, 2026)",
+        "url": "https://www.broadridge-ir.com/news/news-details/2026/Broadridge-Reports-First-Quarter-Fiscal-2027-Results/default.aspx"
+      },
+      {
+        "title": "Le Coin — Broadridge takes a $40 million hit on its crypto holdings (Nov 3, 2026)",
+        "url": "https://lecoin.news/markets/2026-11-03-broadridge-digital-asset-losses/"
+      },
+      {
+        "title": "Broadridge — DLR Processes $7.6 Trillion in October (Nov 6, 2026)",
+        "url": "https://www.broadridge.com/press-release/2026/broadridges-distributed-ledger-repo-processes-7-point-6-trillion-in-october"
+      },
+      {
+        "title": "Broadridge — DLR Processes $8.0 Trillion in July (Aug 10, 2026)",
+        "url": "https://www.broadridge.com/press-release/2026/broadridges-distributed-ledger-repo-processes-8-trillion-in-july"
+      },
+      {
+        "title": "Broadridge — DLR Processes $7.5 Trillion in June; data on Bloomberg Terminal (Jul 7, 2026)",
+        "url": "https://www.broadridge.com/press-release/2026/broadridges-dlr-processes-over-7-trillion-in-june"
+      },
+      {
+        "title": "Broadridge — DLR Achieves 268% Year-over-Year Growth in April (May 4, 2026)",
+        "url": "https://www.broadridge.com/press-release/2026/broadridges-distributed-ledger-repo-achieves-268-percent-year-over-year-growth-in-april"
+      },
+      {
+        "title": "Digital Asset — Customer Story: Broadridge (Jun 21, 2024)",
+        "url": "https://blog.digitalasset.com/blog/customer-story-broadridge"
+      },
+      {
+        "title": "Canton Ecosystem — Broadridge profile",
+        "url": "https://www.cantonecosystem.com/ecosystem/broadridge"
+      },
+      {
+        "title": "Traders Magazine — Broadridge Extends Digital Asset Capabilities Beyond Repo (Oct 14, 2026)",
+        "url": "https://www.tradersmagazine.com/xtra/broadridge-extends-digital-asset-capabilities-beyond-repo/"
+      },
+      {
+        "title": "CatalyX — Intraday Repo on Canton: Broadridge DLR (updated Sep 24, 2026)",
+        "url": "https://tokenization.catalyx.solutions/use-cases/canton-network-repo-market-expansion"
+      },
+      {
+        "title": "Canton docs — The Global Synchronizer",
+        "url": "https://docs.canton.network/overview/understand/global-synchronizer"
+      },
+      {
+        "title": "The Motley Fool — Broadridge Q2 FY2026 earnings call transcript (Feb 3, 2026)",
+        "url": "https://www.fool.com/earnings/call-transcripts/2026/02/03/broadridge-br-q2-2026-earnings-call-transcript/"
+      },
+      {
+        "title": "Broadridge — $280 Billion Average Daily Volume on DLR (Sep 10, 2025)",
+        "url": "https://www.broadridge.com/press-release/2025/billions-in-average-daily-processed-trade-volumes-on-broadridge-dlt-repo-platform"
+      },
+      {
+        "title": "CCTools — Broadridge DLR ecosystem profile",
+        "url": "https://cctools.network/ecosystem/broadridge"
+      }
+    ],
+    "sections": [
+      {
+        "heading": "Summary",
+        "text": "Broadridge Financial Solutions (NYSE: BR) is the clearest example of a large, regulated incumbent that is simultaneously a heavy user of Canton, an operator of its shared infrastructure and a holder of its utility token. Its Distributed Ledger Repo (DLR) platform settled $7.6 trillion of repo in October 2026, an average of $345 billion a day [4]. The company performs services as a Super Validator and Validator on the Global Synchronizer, earns Canton Coin (CC) for that role, and at June 30, 2026 reported holding about 1.5 billion CC with a cost basis of $13.3 million and a fair value of $216.1 million [1]. Roughly 1.3 billion of those coins were restricted from transfer under a voluntary lock-up it elected to keep its Super Validator weight [1].\n\nThis report separates three things that are often blended together: how DLR works and how it touches Canton, how Broadridge earns and accounts for Canton Coin, and what its coin reserve and related treasury position actually consist of. Figures are taken from Broadridge filings and releases where possible; third-party estimates are labelled as such."
+      },
+      {
+        "heading": "Part 1 — The relationship",
+        "text": "Broadridge launched DLR in June 2021 and, according to Digital Asset, built it with Daml and moved it onto Canton infrastructure in 2023 [8][11]. Digital Asset's 2024 customer story describes a single platform on which participants agree, execute and settle repo, and notes that Broadridge processes repo for 20 of the 24 U.S. primary dealers [8].\n\nOn the network side, the Canton ecosystem directory lists Broadridge as a Super Validator and Canton Foundation member, with network utilities in financing and tokenized assets [9]. Broadridge's own 10-K states that, beginning in the fourth quarter of fiscal 2024 (April–June 2024, the quarter the Global Synchronizer launched), it performs services as a Super Validator and Validator, and that this engagement is part of its investment in DLR [1]. In other words, Broadridge's Canton role grew out of its product, not out of a separate crypto strategy.\n\nThe relationship has since widened. In April 2026 Broadridge made a strategic investment in HQLAX for collateral mobility [7]; in July 2026 DLR data became available to Bloomberg Terminal subscribers via Kaiko [6]; and in September 2026 it launched DLX, an end-to-end tokenization platform it positions as connecting to multiple venues and to DTCC's tokenization service [10]. Notably, Broadridge's monthly DLR releases do not name Canton; the link rests on Digital Asset, the ecosystem directory and Broadridge's filings [1][8][9]."
+      },
+      {
+        "heading": "Part 2 — Mechanics of DLR",
+        "text": "A repo is a short-term loan secured by securities: one side sells bonds, usually Treasuries, and agrees to buy them back at a set price. On conventional rails the cash and securities legs move through separate systems on fixed cycles, which creates reconciliation work, fails and idle liquidity buffers; Digital Asset cites roughly $40 billion a day of Treasury fails in the year to April 2023 [8].\n\nOn DLR, the terms of each repo live in a smart contract shared by both counterparties, so both work from one record and there is nothing to reconcile afterwards [8][11]. The underlying securities generally remain in existing custody while the contract tracks changes in ownership rights, which is why Broadridge describes the platform as integrating with existing trading and post-trade workflows rather than replacing them [5]. Supported structures include intraday, overnight, evergreen and term repo on both intracompany and bilateral bases [8][11]. Broadridge states that DLR supports intraday and sponsored repo [7], and in September 2026 eligible collateral was widened from tokenized U.S. Treasuries to G7 government securities [11].\n\nIntraday repo is the distinctive use case: funding needs lasting hours, which are hard to meet when settlement runs on day-long cycles. Broadridge has published an estimate that 15% adoption of intraday DLR could reduce intraday liquidity buffer requirements by 8% to 17% [10]."
+      },
+      {
+        "heading": "Part 3 — Scale",
+        "text": "DLR's reported activity has been broadly stable at about $7.5–8 trillion a month through 2026. Broadridge reported $368 billion average daily volume in April (268% year-over-year) [7], $357 billion in June with $7.5 trillion for the month [6], $365 billion in July with $8.0 trillion [5], and $345 billion in October with $7.6 trillion [4]. A year earlier, August 2025 was $280 billion a day and $5.9 trillion for the month [14].\n\nTwo caveats matter. First, these are provider-reported transaction volumes, many of them intraday and intragroup, not the value of assets held on Canton at any moment. Second, Broadridge does not disclose what share of DLR flow is ordered through the public Global Synchronizer rather than other Canton infrastructure. Volume should therefore not be read as a measure of on-chain value locked or of Canton Coin demand."
+      },
+      {
+        "heading": "Part 4 — Economics: how Broadridge earns from Canton",
+        "text": "Broadridge's Canton economics have three layers. The first is its software business: DLR and DLX are Broadridge products sold to institutions, and their revenue is not broken out separately.\n\nThe second is operator rewards. Canton Coin is the Global Synchronizer's utility token and is used to pay traffic fees for using it [12]. Super Validators and Validators are rewarded in newly minted CC. Broadridge records coins at fair value on receipt as revenue in its Global Technology and Operations segment [1]. For fiscal 2026 (July 2025–June 2026), digital asset revenue related to Canton Coin was $16.5 million, contributing about one point of capital markets recurring revenue growth [1]. Management said in February 2026 that quarterly digital asset revenue of $7 million was expected to moderate in the second half because of the Canton minting curve, the scheduled decline in CC issuance [13]. Separately, the third-party CCTools directory attributes 45.73 million CC of app-side rewards and three nodes to Broadridge DLR as of June 22, 2026; this is an independent estimate, not a Broadridge figure [15].\n\nThe third layer is mark-to-market. After adopting ASU 2023-08 in the first quarter of fiscal 2026, Broadridge remeasures its coins to fair value every quarter, with changes running through non-operating income in Corporate and Other [1]. This produced non-cash gains on digital assets of $227.0 million in fiscal 2026, the main reason non-operating income swung to $245.2 million from a $7.1 million expense a year earlier [1]. The effect reversed in the September 2026 quarter, when Broadridge reported a $40 million non-cash loss on digital assets versus a $46 million gain a year earlier [2][3].\n\nAn important point for CC holders: Canton fees are priced by network traffic, not by the notional value moved [12]. A $7.6 trillion month on DLR does not translate proportionally into coin burned. Broadridge's link to CC economics runs mainly through rewards for operating infrastructure, not through fees on repo notional."
+      },
+      {
+        "heading": "Part 5 — The reserve: what Broadridge holds",
+        "text": "At June 30, 2026 Broadridge reported holding about 1.5 billion Canton Coins with a cost basis of $13.3 million and a fair value of $216.1 million, recorded in other non-current assets [1]. These figures imply an average cost of about $0.009 per coin and a year-end mark of about $0.144. The company says it generally holds coins for investment purposes [1]. Early in fiscal 2026, however, it converted coins to cash almost immediately after earning them and continued periodic sales through the second fiscal quarter [1].\n\nThe fiscal 2026 rollforward reconciles the balance. It starts with a $24.5 million opening adjustment on adopting fair-value accounting, adds $16.5 million of coins earned as revenue and subtracts $8.5 million of dispositions. It then subtracts $53.1 million contributed to the treasury transaction described below and adds $236.7 million of gains ($58.4 million realized and $178.4 million unrealized), ending at $216.1 million [1].\n\nAt September 30, 2026, reporting on the first-quarter fiscal 2027 filing puts Broadridge's Canton Coin holdings at $185 million [3]. The quarter's coin count is not stated in the sources reviewed here. Any implied price for that date is therefore our inference, not a disclosed figure."
+      },
+      {
+        "heading": "Part 6 — The lock-up and Super Validator weight",
+        "text": "In March 2026 the Canton Network approved a framework under which Super Validators may voluntarily lock a share of their lifetime earned Canton Coins to maintain their Super Validator weight, the level at which they earn new coins [1]. Weight is based on the percentage of lifetime coins that remain locked. Required thresholds decline over time and the scheme is scheduled to end in mid-2029. Coins can be unlocked at any time but are then released gradually over a year [1].\n\nBroadridge elected to lock 70% of its lifetime and future earned coins to retain its current weight [1]. At June 30, 2026, 1.3 billion coins valued at $189.9 million were restricted from transfer as a result [1]. In practice, close to nine-tenths of the year-end reserve was not freely saleable. Any decision to unlock would also be slow and visible: it would take a year to complete and would reduce Broadridge's future reward rate."
+      },
+      {
+        "heading": "Part 7 — The Canton Digital Asset Treasury position",
+        "text": "In fiscal 2026 Broadridge contributed 342 million Canton Coins, with a fair value of $53.1 million at the time, in exchange for 17.3 million pre-funded warrants in Canton Strategic Holdings, Inc. (CNTN, formerly Tharimmune). The exchange was part of a private placement in public equity [1]. Broadridge's filing describes CNTN's strategy as acquiring CC through capital markets activity, seeking to become a Super Validator, and investing in Canton applications [1].\n\nThe contribution values the coins at about $0.155 each, or about 19.8 coins per warrant. The warrants cannot be sold or transferred. Broadridge exercised 6.1 million of them into CNTN common stock in the fourth fiscal quarter, and both the warrants and shares are carried at fair value in other non-current assets [1]. For fiscal 2026 the company recognised a $48.7 million gain related to this transaction [1].\n\nBroadridge's Canton exposure therefore has two parts: direct coins, mostly locked, and an equity-linked stake in a listed vehicle whose own value depends on Canton Coin."
+      },
+      {
+        "heading": "Part 8 — Risks and open questions",
+        "text": "Broadridge's own risk factors cite market volatility, fraud or theft, cyberattacks, key management and regulatory uncertainty around digital assets [1]. Its auditor treated digital assets as a critical audit matter. The audit included confirming coin holdings, observing transfers to verify key control and comparing Broadridge's records to the public ledger [1].\n\nThe main analytical questions are open. How much DLR flow touches the Global Synchronizer, rather than other infrastructure? Will falling issuance under the minting curve and changing reward rules shrink operator revenue faster than network activity grows [13]? And because quarterly marks now flow through earnings, how much will Canton Coin's price move Broadridge's reported profit? The swing from a $227.0 million gain for fiscal 2026 to a $40 million loss in the following quarter is a direct illustration [1][2].\n\nOur assessment is that Broadridge's relationship with Canton is deep and operational. Its product runs on Canton technology, it helps run the network, and it holds a meaningful, largely locked coin position. That position is still small relative to the company and mostly a by-product of operating infrastructure, not a treasury bet. The coin reserve figures above are Broadridge's reported values; they are not independently verified custody data and should not be read as backing for any other asset."
+      }
+    ]
+  },
+  {
     "id": "rwa-money-market-funds",
     "sector": "Money Market Funds",
     "title": "RWA Spotlight — Tokenized Money Market Funds: Yield-Bearing Cash With Privacy",
