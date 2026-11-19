@@ -19,3 +19,16 @@ export function withFeedPrefix(desc: string | null | undefined, d: string | null
   if (/^canton signal feed\s*\(/i.test(body)) return body;
   return `${line} - ${body}`;
 }
+
+/** Drop a leading "Canton Signal Feed (…)" attribution, so a story page prints that line only once. */
+export function stripFeedPrefix(desc: string | null | undefined): string {
+  return (desc || "").replace(/^canton signal feed\s*\([^)]*\)\s*[-–—:]\s*/i, "").trim();
+}
+
+/** Article text: drop an opening feed attribution — either "Canton Signal Feed (…) - sentence" or a whole first line — so the story page prints it once, under the headline. */
+export function stripLeadFeedLine(md: string | null | undefined): string {
+  let out = md || "";
+  out = out.replace(/^(\s*(?:#{1,6}\s*)?)canton signal feed\s*\([^)]*\)\s*[-–—:]\s*/i, "$1");
+  out = out.replace(/^\s*(?:#{1,6}\s*)?canton signal feed\s*\([^)]*\)\s*(?:\n|$)/i, "");
+  return out.replace(/^\s*\n+/, "");
+}

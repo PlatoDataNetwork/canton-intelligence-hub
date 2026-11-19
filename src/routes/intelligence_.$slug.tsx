@@ -2,6 +2,7 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { feedSlug } from "@/lib/feed-slug";
+import { stripFeedPrefix, stripLeadFeedLine } from "@/lib/feed-stamp";
 import { getIntelArticle, getIntelStoryBySlug } from "@/lib/intel-article.functions";
 import SNAPSHOT from "@/data/intel-snapshot.json";
 
@@ -190,14 +191,14 @@ function Story() {
         {item === null && (<><h1 className="site-h1" style={{ textAlign: "left" }}>Story not found</h1><p className="site-p">This story is no longer in the feed. <Link to="/intelligence">Browse the latest signals</Link>.</p></>)}
         {item && (
           <>
-            <div className="site-eyebrow">{KIND[item.source_type] || item.source_type} · {fmt(item.published_at || item.fetched_at)}</div>
+            <div className="site-eyebrow">{KIND[item.source_type] || item.source_type}</div>
             <h1 className="site-h1" style={{ textAlign: "left", fontSize: "clamp(28px, 4vw, 44px)" }}>{item.title}</h1>
             <p className="site-p">Canton Signal Feed ({etStamp(item.published_at || item.fetched_at)})</p>
-            {item.description && <p className="site-p" style={{ fontSize: 17 }}>{inline(item.description)}</p>}
+            {stripFeedPrefix(item.description) && <p className="site-p" style={{ fontSize: 17 }}>{inline(stripFeedPrefix(item.description))}</p>}
             <div style={{ marginTop: 24 }}>
               {!article && !artErr && <div className="feed-article-skeleton" aria-busy="true" aria-label="Loading article" style={{ display: "grid", gap: 12 }}>{[100, 94, 97, 60].map((w) => <i key={w} style={{ display: "block", height: 12, width: `${w}%`, borderRadius: 6, background: "var(--border)", opacity: 0.5 }} />)}</div>}
               {artErr && <p className="site-p">Full article unavailable: {artErr}</p>}
-              {article && <Markdown text={article.markdown} skip={item.title} />}
+              {article && <Markdown text={stripLeadFeedLine(article.markdown)} skip={item.title} />}
               {article?.truncated && <p className="site-p">This source was too long to show in full. Open the original for the complete page.</p>}
             </div>
             <section className="intel-meta-grid">
