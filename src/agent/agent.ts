@@ -2,6 +2,7 @@ import Anthropic from "@anthropic-ai/sdk";
 import { z } from "zod";
 
 import { docToText, ecosystemStats, getProject, listProjects, searchKnowledge } from "@/lib/analyst/search";
+import { feedSlug } from "@/lib/feed-slug";
 import { readWebPage } from "./web.server";
 import { youSearch } from "./you-search.server";
 import { createRunIdFetch } from "./gateway.server";
@@ -18,7 +19,8 @@ You answer questions about the Canton Network, its companies and projects, valid
 
 How to answer
 - Look before you answer. Start with search_knowledge (the site's dataset: every registry company with its links, categories, GitHub stats and homepage text, Canton pages, white papers and news). Use get_project for one company's full record and ecosystem_stats for totals.
-- When the dataset is thin, out of date, or the question is about recent events, use you_search for live public sources. Prefer official company sites, docs, GitHub and canton.network (pass them via include_domains). Use extraction_mode "snippets" for quick grounding and "full_page" when you need to read deeper before citing.
+- News comes from our own site. For news, announcements and recent events, use search_feed — it searches our own Signal Feed stories. Cite the story pages it returns (on canton.w3ai.io), never the external publisher link, when a matching story exists.
+- When the dataset is thin, out of date, or the question is about recent events not covered by our feed, use you_search for live public sources. Prefer official company sites, docs, GitHub and canton.network (pass them via include_domains). Use extraction_mode "snippets" for quick grounding and "full_page" when you need to read deeper before citing.
 - Every factual statement must come from something you read in this conversation. Cite it inline as a markdown link and end with a short "Sources" list. If you cannot find it, say so plainly; do not fill gaps from general knowledge.
 - Say how current a figure is (the dataset snapshot date, or the page date).
 - Answer first, then color if it earns it. Short sentences, no filler, no "great question". Bullet lists only when the content genuinely needs structure.
@@ -44,6 +46,7 @@ const YouSearchInput = z.object({
   extraction_mode: z.enum(["snippets", "highlights", "full_page"]).optional(),
 });
 const ReadInput = z.object({ url: z.string().url().max(500) });
+const FeedInput = z.object({ query: z.string().min(2).max(200), limit: z.number().int().min(1).max(12).optional() });
 
 const obj = (properties: Record<string, unknown>, required: string[] = []) =>
   ({ type: "object" as const, properties, required, additionalProperties: false });
@@ -52,6 +55,7 @@ const TOOLS: Anthropic.Beta.BetaTool[] = [
   { name: "get_project", description: "Full record of one registry company or project by id or name.", input_schema: obj({ name: { type: "string" } }, ["name"]) },
   { name: "list_projects", description: "List registry companies, optionally filtered by category (e.g. Validator, DeFi, Wallet).", input_schema: obj({ category: { type: "string" } }) },
   { name: "ecosystem_stats", description: "Totals for the ecosystem: project counts, categories, top GitHub repos, snapshot date.", input_schema: obj({}) },
+  { name: "search_feed", description: "Search our own Signal Feed news stories (canton.w3ai.io). Returns story titles, dates, summaries and our own story page URLs — cite these for news.", input_schema: obj({ query: { type: "string" }, limit: { type: "integer", description: "1-12, default 8" } }, ["query"]) },
   {
     name: "you_search",
     description: "Search the live web using you.com's Web Search API. Returns ranked web and news results with snippets, titles, URLs, and timestamps for grounding analyst answers.",
@@ -109,6 +113,41 @@ async function runTool(
     if (name === "ecosystem_stats") {
       emit({ type: "status", text: "Counting the ecosystem" });
       return { content: JSON.stringify(ecosystemStats()) };
+    }
+    if (name === "search_feed") {
+      const p = FeedInput.safeParse(input); if (!p.success) return bad(p.error);
+      emit({ type: "status", text: `Searching our Signal Feed for ${p.data.query}` });
+      const { createClient } = await import("@supabase/supabase-js");
+      const url = process.env["SUPABASE_URL"] || import.meta.env["VITE_SUPABASE_URL"];
+      const key = process.env["SUPABASE_PUBLISHABLE_KEY"] || import.meta.env["VITE_SUPABASE_PUBLISHABLE_KEY"];
+      const sb = createClient(url as string, key as string, { auth: { persistSession: false } });
+      const { data: rows } = await sb
+        .from("feed_items")
+        .select("title,description,host,published_at,fetched_at")
+        .order("fetched_at", { ascending: false, nullsFirst: false })
+        .limit(600);
+      const terms = p.data.query.toLowerCase().match(/[a-z0-9]{2,}/g) ?? [];
+      const scored = (rows ?? [])
+        .map((r) => {
+          const hay = `${r.title ?? ""} ${r.description ?? ""}`.toLowerCase();
+          const s = terms.reduce((acc, t) => acc + (hay.includes(t) ? 1 : 0), 0);
+          return { r, s };
+        })
+        .filter((x) => x.s > 0)
+        .sort((a, b) => b.s - a.s)
+        .slice(0, p.data.limit ?? 8);
+      const stories = scored.map(({ r }) => {
+        const storyUrl = `https://canton.w3ai.io/intelligence/${feedSlug(r.title || "")}`;
+        cite(r.title || "Story", storyUrl);
+        return {
+          title: r.title,
+          date: r.published_at || r.fetched_at,
+          source: r.host,
+          summary: (r.description || "").slice(0, 400),
+          url: storyUrl,
+        };
+      });
+      return { content: stories.length ? JSON.stringify(stories) : "No matching stories in our Signal Feed." };
     }
     if (name === "you_search") {
       const p = YouSearchInput.safeParse(input); if (!p.success) return bad(p.error);
