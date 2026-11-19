@@ -37,6 +37,7 @@ import { Route as AppCipSentimentRouteImport } from './routes/app.cip-sentiment'
 import { Route as AppCipStackRouteImport } from './routes/app.cip-stack'
 import { Route as AppDeckRouteImport } from './routes/app.deck'
 import { Route as AppRegistryRouteImport } from './routes/app.registry'
+import { Route as AppRoadmapRouteImport } from './routes/app.roadmap'
 import { Route as AppSearchRouteImport } from './routes/app.search'
 import { Route as AppValidatorsRouteImport } from './routes/app.validators'
 import { Route as FeedSlugRouteImport } from './routes/feed_.$slug'
@@ -216,6 +217,11 @@ const AppDeckRoute = AppDeckRouteImport.update({
 const AppRegistryRoute = AppRegistryRouteImport.update({
   id: '/registry',
   path: '/registry',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppRoadmapRoute = AppRoadmapRouteImport.update({
+  id: '/roadmap',
+  path: '/roadmap',
   getParentRoute: () => AppRoute,
 } as any)
 const AppSearchRoute = AppSearchRouteImport.update({
@@ -444,6 +450,7 @@ export interface FileRoutesByFullPath {
   '/app/deck': typeof AppDeckRoute
   '/app/index': typeof AppChar91indexChar93Route
   '/app/registry': typeof AppRegistryRoute
+  '/app/roadmap': typeof AppRoadmapRoute
   '/app/search': typeof AppSearchRoute
   '/app/validators': typeof AppValidatorsRoute
   '/feed/$slug': typeof FeedSlugRoute
@@ -512,6 +519,7 @@ export interface FileRoutesByTo {
   '/app/deck': typeof AppDeckRoute
   '/app/index': typeof AppChar91indexChar93Route
   '/app/registry': typeof AppRegistryRoute
+  '/app/roadmap': typeof AppRoadmapRoute
   '/app/search': typeof AppSearchRoute
   '/app/validators': typeof AppValidatorsRoute
   '/feed/$slug': typeof FeedSlugRoute
@@ -582,6 +590,7 @@ export interface FileRoutesById {
   '/app/deck': typeof AppDeckRoute
   '/app/index': typeof AppChar91indexChar93Route
   '/app/registry': typeof AppRegistryRoute
+  '/app/roadmap': typeof AppRoadmapRoute
   '/app/search': typeof AppSearchRoute
   '/app/validators': typeof AppValidatorsRoute
   '/feed_/$slug': typeof FeedSlugRoute
@@ -653,6 +662,7 @@ export interface FileRouteTypes {
     | '/app/deck'
     | '/app/index'
     | '/app/registry'
+    | '/app/roadmap'
     | '/app/search'
     | '/app/validators'
     | '/feed/$slug'
@@ -721,6 +731,7 @@ export interface FileRouteTypes {
     | '/app/deck'
     | '/app/index'
     | '/app/registry'
+    | '/app/roadmap'
     | '/app/search'
     | '/app/validators'
     | '/feed/$slug'
@@ -790,6 +801,7 @@ export interface FileRouteTypes {
     | '/app/deck'
     | '/app/index'
     | '/app/registry'
+    | '/app/roadmap'
     | '/app/search'
     | '/app/validators'
     | '/feed_/$slug'
@@ -1073,6 +1085,13 @@ declare module '@tanstack/react-router' {
       path: '/registry'
       fullPath: '/app/registry'
       preLoaderRoute: typeof AppRegistryRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/roadmap': {
+      id: '/app/roadmap'
+      path: '/roadmap'
+      fullPath: '/app/roadmap'
+      preLoaderRoute: typeof AppRoadmapRouteImport
       parentRoute: typeof AppRoute
     }
     '/app/search': {
@@ -1362,6 +1381,7 @@ interface AppRouteChildren {
   AppDeckRoute: typeof AppDeckRoute
   AppChar91indexChar93Route: typeof AppChar91indexChar93Route
   AppRegistryRoute: typeof AppRegistryRoute
+  AppRoadmapRoute: typeof AppRoadmapRoute
   AppSearchRoute: typeof AppSearchRoute
   AppValidatorsRoute: typeof AppValidatorsRoute
   AppIndexRoute: typeof AppIndexRoute
@@ -1390,6 +1410,7 @@ const AppRouteChildren: AppRouteChildren = {
   AppDeckRoute: AppDeckRoute,
   AppChar91indexChar93Route: AppChar91indexChar93Route,
   AppRegistryRoute: AppRegistryRoute,
+  AppRoadmapRoute: AppRoadmapRoute,
   AppSearchRoute: AppSearchRoute,
   AppValidatorsRoute: AppValidatorsRoute,
   AppIndexRoute: AppIndexRoute,
