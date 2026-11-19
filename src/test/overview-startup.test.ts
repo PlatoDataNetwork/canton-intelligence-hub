@@ -16,7 +16,7 @@ describe('Overview startup', () => {
     runInNewContext(script, {
       document: { querySelector: (s: string) => s === '#view' ? view : s === '#tip' ? tip : null, addEventListener: () => {} },
       window: {}, CIH: { hash: '#/', abs: (u: string) => `/canton/${u}`, listen: vi.fn(), scroller: { scrollTo: vi.fn() } },
-      fetch, AbortSignal, URLSearchParams, URL,
+      fetch, AbortSignal, URLSearchParams, URL, setTimeout, clearTimeout,
     });
     await vi.waitFor(() => expect(view.querySelector('.kpis-overview')).not.toBeNull());
     expect(Number(view.querySelector('.kpi b')?.textContent)).toBe(snapshot('/canton/data/registry.json').projects.length);
@@ -32,7 +32,7 @@ describe('Overview startup', () => {
       document: { querySelector: (s: string) => s === '#view' ? view : s === '#tip' ? tip : null, addEventListener: () => {} },
       window: {}, CIH: { hash: '#/', abs: (u: string) => `/canton/${u}`, listen: vi.fn(), scroller: { scrollTo: vi.fn() } },
       fetch: (url: string) => url.includes('/api/public/') ? market : Promise.resolve({ ok: true, json: async () => snapshot(url) }),
-      AbortSignal, URLSearchParams, URL,
+      AbortSignal, URLSearchParams, URL, setTimeout, clearTimeout,
     });
     await vi.waitFor(() => expect(view.querySelector('.kpis-overview')).not.toBeNull());
     const heading = view.querySelector('h1');

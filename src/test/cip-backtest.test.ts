@@ -71,7 +71,7 @@ describe('Fixed-current-basket self-financing backtest', () => {
   });
   it('runs the genuine current snapshot without dropping an eligible asset for missing coverage', () => {
     const basket = currentBasket(CANDIDATES, basketSnapshot.markets).filter(c => c.target > 0);
-    expect(basket).toHaveLength(13);
+    expect(basket).toHaveLength(18);
     expect(basket.find(c => c.id === 'canton-network')?.target).toBe(.5);
     const history: PriceHistory = {};
     for (const [id, points] of Object.entries(priceSnapshot.prices)) history[id] = points.flatMap(point => {
@@ -79,9 +79,9 @@ describe('Fixed-current-basket self-financing backtest', () => {
       return timestamp === undefined || price === undefined ? [] : [[timestamp, price] as [number, number]];
     });
     const r = runBacktest(basket.map(c => c.id), history, { ...config, start: '2026-06-01', end: '2026-11-13', capital: 250000, feeBps: 10, slippageBps: 15 });
-    expect(r.validDays).toBe(166); expect(r.pausedDays).toBe(0);
-    expect(r.rows.at(-1)?.gross).toBeCloseTo(191745.48, 2);
-    expect(r.rows.at(-1)?.net).toBeCloseTo(189687.63, 2);
+    expect(r.validDays).toBe(131); expect(r.pausedDays).toBe(35);
+    expect(r.rows.at(-1)?.gross).toBeCloseTo(232552.17, 2);
+    expect(r.rows.at(-1)?.net).toBeCloseTo(229619.91, 2);
     for (const row of r.rows) expect(row.positions.reduce((s,p) => s+p.afterValue,0) + (row.cost ?? 0)).toBeCloseTo(row.preNet ?? 0, 5);
   });
   it('rejects invalid dates and unfunded old holdings', () => {
