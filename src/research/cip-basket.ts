@@ -23,4 +23,11 @@ export const CANDIDATES: Candidate[] = [
   { id: "crypto-com-chain", pid: "crypto-com", name: "Cronos / Crypto.com", symbol: "CRO", connection: "Crypto.com is directory-listed as a Canton validator; CRO is not Canton-native", source: "https://www.canton.network/ecosystem" },
   { id: "xreserve-bridged-usdc-canton", pid: "usdc", name: "USDCx", symbol: "USDCX", stable: true },
   { id: "usd1-wlfi", pid: "usd1", name: "USD1", symbol: "USD1", stable: true },
+  { id: "ondo-finance", pid: "ondo-finance", name: "Ondo Finance", symbol: "ONDO", connection: "Institutional-grade tokenized financial assets on Canton", source: "https://cctools.network/ecosystem/ondo-finance" },
+  { id: "ethena", pid: "ethena", name: "Ethena", symbol: "ENA", connection: "Internet-native currency layer in the Canton ecosystem", source: "https://cctools.network/ecosystem/ethena" },
+  { id: "ether-fi", pid: "ether-fi", name: "ether.fi", symbol: "ETHFI", connection: "Liquid restaking protocol operating a Canton validator", source: "https://cctools.network/ecosystem/ether-fi" },
+  { id: "lido-dao", pid: "lido", name: "Lido", symbol: "LDO", connection: "Liquid staking protocol and Canton validator", source: "https://cctools.network/ecosystem/lido" },
+  { id: "the-graph", pid: "grt", name: "The Graph", symbol: "GRT", connection: "Engineered liquidity for the digital economy, listed in the Canton ecosystem", source: "https://cctools.network/ecosystem/grt" },
+  { id: "zebec-network", pid: "zebec-network", name: "Zebec Network", symbol: "ZBCN", connection: "Real-time streaming payments protocol expanding to Canton", source: "https://cctools.network/ecosystem/zebec-network" },
+  { id: "plume", pid: "plume", name: "Plume Network", symbol: "PLUME", connection: "RWA-focused L1 and multi-chain partner with Canton Network", source: "https://cctools.network/ecosystem/plume" },
 ];
