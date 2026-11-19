@@ -24,7 +24,7 @@ import { Card, CardContent } from "@/sip/components/ui/card";
 import { Badge } from "@/sip/components/ui/badge";
 import { Button } from "@/sip/components/ui/button";
 import AskSipDrawer, { type AskSipArticle } from "@/sip/components/intelligence/AskSipDrawer";
-import sipIconUrl__a from "@/sip/assets/sip-flower.png.asset.json"; const sipIconUrl = sipIconUrl__a.url;
+import sipIconUrl__a from "@/sip/assets/sip-flower.png.asset.json"; const sipIconUrl = "https://canton-ecosystem-compass.lovable.app" + sipIconUrl__a.url; // asset path does not exist on canton.w3ai.io
 const saylorHero = "/canton/img/cip/saylor-2028-hero.webp";
 const sipLogoThumb = "/canton/img/cip/sip-logo-thumbnail.webp";
 

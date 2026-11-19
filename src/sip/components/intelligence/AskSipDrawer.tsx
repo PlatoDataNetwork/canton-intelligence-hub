@@ -29,7 +29,7 @@ import {
 } from "@/sip/lib/sipIndex";
 import { supabase } from "@/sip/sb";
 import { scrubSentimentBlob } from "@/sip/lib/scrubSentimentBlob";
-import sipIcon__a from "@/sip/assets/sip-flower.png.asset.json"; const sipIconUrl = sipIcon__a.url;
+import sipIcon__a from "@/sip/assets/sip-flower.png.asset.json"; const sipIconUrl = "https://canton-ecosystem-compass.lovable.app" + sipIcon__a.url; // asset path does not exist on canton.w3ai.io
 
 export type AskSipArticle = {
   url: string;
