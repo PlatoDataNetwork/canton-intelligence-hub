@@ -40,3 +40,18 @@ export function stats(rows: Row[], series: { v: number }[], level: number | null
     annualVol: vol,
   };
 }
+
+/** Pure Play allocation: Canton Coin 50%; Pure Play tokens meeting the constituent criteria share 40%
+ * equally; every listed Pure Play token (excluding CC) shares 10% equally. If none meet the criteria
+ * the 40% sleeve joins the equal-weight sleeve so weights always total 100%. */
+export const CC_ID = "canton-network";
+export type Allocation = { id: string; cc: number; criteria: number; equal: number; total: number; eligible: boolean };
+export function allocatePurePlay(listed: string[], eligible: Set<string>): Allocation[] {
+  const others = listed.filter((id) => id !== CC_ID);
+  const met = others.filter((id) => eligible.has(id));
+  const crit = met.length ? 0.4 / met.length : 0;
+  const eq = others.length ? (met.length ? 0.1 : 0.5) / others.length : 0;
+  const out: Allocation[] = [{ id: CC_ID, cc: others.length ? 0.5 : 1, criteria: 0, equal: 0, total: others.length ? 0.5 : 1, eligible: true }];
+  for (const id of others) { const c = eligible.has(id) ? crit : 0; out.push({ id, cc: 0, criteria: c, equal: eq, total: c + eq, eligible: eligible.has(id) }); }
+  return out;
+}

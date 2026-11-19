@@ -16,7 +16,7 @@ const tokenUrl = (id: string, iv: number) => iv <= 900 ? `/api/public/market-dat
 export function TAChart({ series, ticks, live, assets }: { series: Record<Key, { d: string; v: number }[]>; ticks: Tick[]; live: Record<Key, number | null>; assets: Asset[] }) {
   const el = useRef<HTMLDivElement>(null);
   const chartRef = useRef<any>(null);
-  const [sel, setSel] = useState<string>("extended");
+  const [sel, setSel] = useState<string>("pure");
   const [kind, setKind] = useState<"candles" | "line" | "area">("candles");
   const [iv, setIv] = useState(300);
   const [on, setOn] = useState<Set<Study>>(new Set(["sma", "bb", "rsi"]));
@@ -90,7 +90,7 @@ export function TAChart({ series, ticks, live, assets }: { series: Record<Key, {
       <div className="flex flex-wrap items-center gap-2">
         <label className="sr-only" htmlFor="ta-asset">Chart</label>
         <select id="ta-asset" value={sel} onChange={(e) => setSel(e.target.value)} className="rounded-lg border border-[var(--line)] bg-[var(--panel2)] px-3 py-1.5 text-sm font-medium text-[var(--ink)]">
-          <optgroup label="Indexes"><option value="extended">Canton Extended Play</option><option value="pure">Canton Pure Play</option></optgroup>
+          <optgroup label="Index"><option value="pure">Canton Pure Play</option></optgroup>
           <optgroup label="Constituents">{assets.map((a) => <option key={a.id} value={a.id}>{a.symbol} — {a.name}</option>)}</optgroup>
         </select>
         <div className="flex rounded-lg border border-[var(--line)] p-0.5">{INTERVALS.map(([l, s]) => <button key={l} className={btn(iv === s)} onClick={() => setIv(s)}>{l}</button>)}</div>
