@@ -31,4 +31,4 @@
 - [ ] Showcase page redesign + company info page with a balanced, professional hero
 - [ ] Showcase article URLs: /app/research/spotlight-* -> /app/research/showcase-*
 - [x] GitHub: attribute canton-foundation org repos to Canton Foundation (swap with GSF), confirm Digital Asset; refresh registry-gh summary
-- [ ] Research page: "Infiniti Research" -> "Canton Research"; card footer left "Canton Signals", right "Research" only (no date)
+- [x] Research page: "Infiniti Research" -> "Canton Research"; card footer left "Canton Signals", right "Research" only (no date)
