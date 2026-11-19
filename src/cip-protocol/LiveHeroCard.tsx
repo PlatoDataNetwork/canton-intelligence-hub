@@ -1,0 +1,76 @@
+import { useEffect, useMemo, useRef, useState } from "react";
+import { Area, AreaChart, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
+import { Badge } from "@/components/ui/badge";
+import { CIP, CIP_NOTICE } from "./cip";
+
+const UP = "#22c55e", DOWN = "#ef4444";
+type Idx = { generated: string; series: { d: string; v: number }[]; currentLevel: number; liveError: boolean; lastRebalance?: string; nextRebalance?: string };
+type Pt = { t: number; v: number };
+const fmt = (n: number) => n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const sign = (n: number) => (n >= 0 ? "+" : "−") + fmt(Math.abs(n));
+
+/* First panel: index level is recomputed from live prices every 30s on the daily-rebalanced holdings. */
+export default function LiveHeroCard() {
+  const [idx, setIdx] = useState<Idx | null>(null);
+  const [ticks, setTicks] = useState<Pt[]>([]);
+  const [flash, setFlash] = useState<"up" | "down" | null>(null);
+  const last = useRef<number | null>(null);
+  useEffect(() => {
+    let alive = true;
+    // Intraday seed: observed minute readings of the same 26-member basket (Extended Play).
+    fetch("/api/public/cip-compare").then((r) => (r.ok ? r.json() : null)).then((j) => {
+      if (!alive || !j?.ticks) return;
+      const start = Date.now() - 86400_000;
+      setTicks((cur) => [...j.ticks.map((x: any) => ({ t: Date.parse(x.ts), v: Number(x.extended) })).filter((p: Pt) => p.t >= start && Number.isFinite(p.v)), ...cur].sort((a, b) => a.t - b.t));
+    }).catch(() => {});
+    const load = () => fetch("/api/public/canton-index", { cache: "no-store" }).then((r) => (r.ok ? r.json() : null)).then((j: Idx | null) => {
+      if (!alive || !j || j.liveError || !Number.isFinite(j.currentLevel)) return;
+      const prev = last.current;
+      if (prev != null && j.currentLevel !== prev) { setFlash(j.currentLevel > prev ? "up" : "down"); setTimeout(() => alive && setFlash(null), 1200); }
+      last.current = j.currentLevel;
+      setIdx(j);
+      setTicks((cur) => [...cur, { t: Date.parse(j.generated), v: j.currentLevel }]);
+    }).catch(() => {});
+    load(); const t = setInterval(load, 30_000);
+    return () => { alive = false; clearInterval(t); };
+  }, []);
+
+  const level = idx?.currentLevel ?? null;
+  const closes = idx?.series ?? [];
+  const today = idx?.generated.slice(0, 10);
+  const priorClose = [...closes].reverse().find((p) => p.d < (today ?? ""))?.v ?? null;
+  const ch24 = level != null && priorClose ? level - priorClose : null;
+  const chInc = level != null ? level - CIP.base : null;
+  const up = (ch24 ?? 0) >= 0;
+  const color = flash ? (flash === "up" ? UP : DOWN) : up ? UP : DOWN;
+  const data = useMemo(() => ticks.map((p) => ({ t: p.t, v: p.v })), [ticks]);
+  const time = (t: number) => new Date(t).toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "UTC" });
+
+  return <div className="rounded-lg border border-border/60 bg-card p-6">
+    <div className="flex flex-wrap items-center justify-between gap-2">
+      <span className="text-[11px] font-semibold text-muted-foreground">CIP Index · live level</span>
+      <Badge variant="outline" className="text-[10px]">{idx ? <><span className="mr-1.5 inline-block h-1.5 w-1.5 animate-pulse rounded-full" style={{ background: UP }} />Live · updates every 30s</> : "Loading live prices…"}</Badge>
+    </div>
+    <div className="mt-3 flex flex-wrap items-baseline gap-3">
+      <span className="text-5xl font-bold tabular-nums transition-colors duration-500" style={{ color: level != null ? color : undefined }}>{level != null ? fmt(level) : "—"}{flash && <span className="ml-1 text-2xl">{flash === "up" ? "▲" : "▼"}</span>}</span>
+      <span className="text-sm font-semibold tabular-nums" style={{ color: ch24 == null ? undefined : up ? UP : DOWN }}>{ch24 != null && priorClose ? `${sign(ch24)} (${sign((ch24 / priorClose) * 100)}%) 24H` : "24H —"}</span>
+    </div>
+    <p className="mt-2 text-xs text-muted-foreground">{idx ? `Updated ${time(Date.parse(idx.generated))} UTC · basket last rebalanced ${idx.lastRebalance ?? "—"} · next 00:00 UTC` : "Daily-rebalanced basket, priced live."}</p>
+    <div className="mt-4 h-40">
+      {data.length > 1 ? <ResponsiveContainer width="100%" height="100%"><AreaChart data={data} margin={{ top: 4, right: 4, left: 0, bottom: 0 }}>
+        <defs><linearGradient id="cipHeroFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor={up ? UP : DOWN} stopOpacity={0.35} /><stop offset="100%" stopColor={up ? UP : DOWN} stopOpacity={0} /></linearGradient></defs>
+        <XAxis dataKey="t" type="number" domain={["dataMin", "dataMax"]} tickFormatter={time} tick={{ fontSize: 10, fill: "var(--muted-foreground)" }} minTickGap={40} axisLine={false} tickLine={false} />
+        <YAxis domain={["auto", "auto"]} tick={{ fontSize: 10, fill: "var(--muted-foreground)" }} width={44} axisLine={false} tickLine={false} tickFormatter={(v) => Number(v).toFixed(1)} />
+        {priorClose && <ReferenceLine y={priorClose} stroke="var(--muted-foreground)" strokeDasharray="3 3" />}
+        <Tooltip contentStyle={{ background: "var(--popover)", color: "var(--popover-foreground)", border: "1px solid var(--border)", borderRadius: 8, fontSize: 12 }} labelFormatter={(t) => `${time(Number(t))} UTC`} formatter={(v) => [fmt(Number(v)), "CIP"]} />
+        <Area type="monotone" dataKey="v" stroke={up ? UP : DOWN} strokeWidth={2} fill="url(#cipHeroFill)" isAnimationActive={false} />
+      </AreaChart></ResponsiveContainer> : <div className="flex h-full items-center justify-center rounded-md border border-dashed border-border text-xs text-muted-foreground">Intraday chart fills in as live readings arrive…</div>}
+    </div>
+    <p className="mt-1 text-[10px] text-muted-foreground">Last 24 hours · observed readings only · dashed line = previous daily close</p>
+    <div className="mt-4 flex items-center justify-between gap-3 rounded-md border border-border bg-muted/20 p-3">
+      <div><p className="text-[10px] font-semibold text-muted-foreground">Since CIP inception</p><p className="mt-1 text-[10px] text-muted-foreground">13 November 2026 · base 1,000</p></div>
+      <span className="text-sm font-semibold tabular-nums" style={{ color: chInc == null ? undefined : chInc >= 0 ? UP : DOWN }}>{chInc != null ? `${sign(chInc)} (${sign(chInc / 10)}%)` : "—"}</span>
+    </div>
+    <p className="mt-4 text-[11px] text-muted-foreground">{CIP_NOTICE}</p>
+  </div>;
+}
