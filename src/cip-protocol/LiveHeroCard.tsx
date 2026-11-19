@@ -31,11 +31,20 @@ export default function LiveHeroCard() {
       setIdx(j);
       setTicks((cur) => [...cur, { t: Date.parse(j.generated), v: j.currentLevel }]);
     }).catch(() => {});
-    load(); const t = setInterval(load, 30_000);
+    load(); const t = setInterval(load, 15_000);
     return () => { alive = false; clearInterval(t); };
   }, []);
 
-  const level = idx?.currentLevel ?? null;
+  const target = idx?.currentLevel ?? null;
+  const [shown, setShown] = useState<number | null>(null);
+  useEffect(() => {
+    if (target == null) return;
+    let raf = 0; const from = shown ?? target, t0 = performance.now();
+    const step = (t: number) => { const k = Math.min(1, (t - t0) / 900); setShown(from + (target - from) * (1 - (1 - k) ** 3)); if (k < 1) raf = requestAnimationFrame(step); };
+    raf = requestAnimationFrame(step); return () => cancelAnimationFrame(raf);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [target]);
+  const level = target;
   const closes = idx?.series ?? [];
   const today = idx?.generated.slice(0, 10);
   const priorClose = [...closes].reverse().find((p) => p.d < (today ?? ""))?.v ?? null;
@@ -49,10 +58,10 @@ export default function LiveHeroCard() {
   return <div className="rounded-lg border border-border/60 bg-card p-6">
     <div className="flex flex-wrap items-center justify-between gap-2">
       <span className="text-[11px] font-semibold text-muted-foreground">CIP Index · live level</span>
-      <Badge variant="outline" className="text-[10px]">{idx ? <><span className="mr-1.5 inline-block h-1.5 w-1.5 animate-pulse rounded-full" style={{ background: UP }} />Live · updates every 30s</> : "Loading live prices…"}</Badge>
+      <Badge variant="outline" className="text-[10px]">{idx ? <><span className="mr-1.5 inline-block h-1.5 w-1.5 animate-pulse rounded-full" style={{ background: UP }} />Live · updates every 15s</> : "Loading live prices…"}</Badge>
     </div>
     <div className="mt-3 flex flex-wrap items-baseline gap-3">
-      <span className="text-5xl font-bold tabular-nums transition-colors duration-500" style={{ color: level != null ? color : undefined }}>{level != null ? fmt(level) : "—"}{flash && <span className="ml-1 text-2xl">{flash === "up" ? "▲" : "▼"}</span>}</span>
+      <span className="text-5xl font-bold tabular-nums transition-colors duration-500" style={{ color: level != null ? color : undefined }}>{shown != null ? fmt(shown) : "—"}{flash && <span className="ml-1 text-2xl">{flash === "up" ? "▲" : "▼"}</span>}</span>
       <span className="text-sm font-semibold tabular-nums" style={{ color: ch24 == null ? undefined : up ? UP : DOWN }}>{ch24 != null && priorClose ? `${sign(ch24)} (${sign((ch24 / priorClose) * 100)}%) 24H` : "24H —"}</span>
     </div>
     <p className="mt-2 text-xs text-muted-foreground">{idx ? `Updated ${time(Date.parse(idx.generated))} UTC · basket last rebalanced ${idx.lastRebalance ?? "—"} · next 00:00 UTC` : "Daily-rebalanced basket, priced live."}</p>

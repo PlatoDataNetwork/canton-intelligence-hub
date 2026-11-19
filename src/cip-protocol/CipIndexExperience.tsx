@@ -10,6 +10,7 @@ import { CIP_CHART_ASSETS } from "./cipPresentation";
 import CipIndexPanel from "./CipIndexPanel";
 import { CipIndexCharts, CipReferenceChart } from "./CipIndexCharts";
 import CipSensitivityPanel from "./CipSensitivityPanel";
+import TickerTape from "./TickerTape";
 import LiveHeroCard from "./LiveHeroCard";
 import LivePortfolio from "@/cip-live/LivePortfolio";
 
@@ -20,6 +21,7 @@ function ObservationGauge({ compact = false }: { compact?: boolean }) {
 
 export default function CipIndexExperience() {
   return <main className="min-w-0 text-foreground">
+    <div className="sticky top-0 z-20"><TickerTape /></div>
     <section className="border-b border-border bg-background"><div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16"><div className="grid gap-10 lg:grid-cols-[1.1fr_1fr] lg:items-end"><div><div className="flex items-center gap-2 text-xs font-semibold text-primary"><Activity className="h-3.5 w-3.5" />Canton Index Protocol</div><h1 className="mt-3 text-4xl! font-bold leading-tight sm:text-5xl!">Canton Index Protocol<br /><span className="text-primary">The Canton Economy.</span></h1><p className="mt-4 max-w-xl text-base text-muted-foreground">CIP is a daily-rebalanced reference basket of Canton Coin and 25 eligible ecosystem assets, priced live. Canton Coin anchors 50% of the basket; the remaining 50% is shared equally across the ecosystem sleeve (2% each), starting at 1,000 on 19 November 2026 at 10:34 UTC.</p><div className="mt-6 flex flex-wrap gap-3"><Button asChild size="lg" variant="outline"><Link to="/app/feed"><Activity className="mr-2 h-4 w-4" />Canton Signals</Link></Button><Button asChild size="lg" variant="outline"><Link to="/app/whitepapers"><BookOpen className="mr-2 h-4 w-4" />Whitepaper</Link></Button><Button asChild size="lg"><Link to="/app/registry">Explore Ecosystem<ArrowRight className="ml-2 h-4 w-4" /></Link></Button></div></div>
       <LiveHeroCard />
     </div></div></section>
