@@ -1,4 +1,4 @@
-import { CC_ID, eligibility, registryIdsOf, targetWeights, tokenNav, type Candidate, type Market } from './cip-math';
+import { CC_ID, eligibility, registryIdsOf, smallCapIdsOf, targetWeights, tokenNav, type Candidate, type Market } from './cip-math';
 
 export type PriceHistory = Record<string, [number, number][]>;
 export type BacktestConfig = { start: string; end: string; capital: number; feeBps: number; slippageBps: number };
@@ -9,7 +9,7 @@ export type BacktestRow = { date: string; status: 'reset' | 'paused'; missing: s
 export function currentBasket(candidates: Candidate[], markets: Market[]) {
   const quotes = Object.fromEntries(markets.map(m => [m.id, m]));
   const screened = candidates.map(c => ({ ...c, excluded: eligibility(c, quotes[c.id]) }));
-  const weights = targetWeights(screened.filter(c => c.excluded === null).map(c => c.id), registryIdsOf(candidates));
+  const weights = targetWeights(screened.filter(c => c.excluded === null).map(c => c.id), registryIdsOf(candidates), smallCapIdsOf(candidates));
   return screened.map(c => ({ ...c, target: weights[c.id] ?? 0 }));
 }
 
