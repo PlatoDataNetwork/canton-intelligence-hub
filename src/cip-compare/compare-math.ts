@@ -12,10 +12,10 @@ export function analyse(snapshots: Snapshot[], candidates: Candidate[], live: Re
   const last = b.series.at(-1);
   const quote = (id: string) => live[id] ?? b.lastMarkets[id];
   const marked = Object.keys(b.units).every((id) => (quote(id)?.current_price ?? 0) > 0);
-  const level = last ? (marked ? Object.entries(b.units).reduce((s, [id, q]) => s + q * quote(id)!.current_price, 0) : last.v) : null;
+  const level = last ? (marked ? Object.entries(b.units).reduce((s, [id, q]) => s + q * (quote(id)?.current_price ?? 0), 0) : last.v) : null;
   const rows: Row[] = Object.keys(b.units).map((id) => {
     const c = candidates.find((x) => x.id === id)!, m = quote(id);
-    const w = level ? (b.units[id] * (m?.current_price ?? 0)) / level : b.weights[id] ?? 0;
+    const w = level ? ((b.units[id] ?? 0) * (m?.current_price ?? 0)) / level : b.weights[id] ?? 0;
     return { id, symbol: c.symbol, name: c.name, pid: c.pid, weight: w, price: m?.current_price ?? null, change24h: m?.price_change_percentage_24h ?? null, marketCap: m?.market_cap ?? null, volume: m?.total_volume ?? null };
   }).sort((a, z) => z.weight - a.weight);
   const excluded = candidates.filter((c) => !b.units[c.id]).map((c) => ({ symbol: c.symbol, name: c.name, reason: eligibility(c, b.lastMarkets[c.id]) ?? "Not in latest basket" }));
@@ -24,7 +24,7 @@ export function analyse(snapshots: Snapshot[], candidates: Candidate[], live: Re
 
 export function stats(rows: Row[], series: { v: number }[], level: number | null) {
   const hhi = rows.reduce((s, r) => s + r.weight ** 2, 0);
-  const rets = series.slice(1).map((p, i) => p.v / series[i].v - 1);
+  const rets = series.slice(1).map((p, i) => p.v / series[i]!.v - 1);
   const mean = rets.reduce((s, r) => s + r, 0) / (rets.length || 1);
   const vol = rets.length > 1 ? Math.sqrt(rets.reduce((s, r) => s + (r - mean) ** 2, 0) / (rets.length - 1)) * Math.sqrt(365) * 100 : null;
   return {
