@@ -66,10 +66,6 @@
       {
         "title": "Splice docs — Validator node deployment and operations",
         "url": "https://docs.sync.global/validator_operator/index.html"
-      },
-      {
-        "title": "Linux Foundation — Global Synchronizer Foundation launch announcement",
-        "url": "https://www.linuxfoundation.org/press/linux-foundation-announces-global-synchronizer-foundation"
       }
     ],
     "sections": [
@@ -91,7 +87,7 @@
       },
       {
         "heading": "Neutral stewardship",
-        "text": "The Global Synchronizer Foundation, formed under the Linux Foundation, acts as a neutral home for the synchronizer's governance and the open-source code. Its aim is to keep any single company, including Digital Asset, from controlling the public network on its own [4]."
+        "text": "The Global Synchronizer Foundation, formed under the Linux Foundation, acts as a neutral home for the synchronizer's governance and the open-source code. Its aim is to keep any single company, including Digital Asset, from controlling the public network on its own."
       },
       {
         "heading": "How to read the map",
@@ -322,10 +318,6 @@
         "url": "https://github.com/global-synchronizer-foundation/cips"
       },
       {
-        "title": "Linux Foundation — Global Synchronizer Foundation launch announcement",
-        "url": "https://www.linuxfoundation.org/press/linux-foundation-announces-global-synchronizer-foundation"
-      },
-      {
         "title": "Splice docs — Super Validator operations",
         "url": "https://docs.sync.global/sv_operator/index.html"
       }
@@ -333,7 +325,7 @@
     "sections": [
       {
         "heading": "Who decides",
-        "text": "Day-to-day rules of the Global Synchronizer are set by Super Validator votes. Proposals cover fee and reward parameters, featured-app status, admitting or removing Super Validators and scheduling upgrades [1][4]."
+        "text": "Day-to-day rules of the Global Synchronizer are set by Super Validator votes. Proposals cover fee and reward parameters, featured-app status, admitting or removing Super Validators and scheduling upgrades [1][3]."
       },
       {
         "heading": "Canton Improvement Proposals",
@@ -341,11 +333,11 @@
       },
       {
         "heading": "The Foundation's role",
-        "text": "The Global Synchronizer Foundation, hosted by the Linux Foundation, provides neutral administration, maintains governance processes and stewards the open-source code. It is designed so that no single company controls the network [1][3]."
+        "text": "The Global Synchronizer Foundation, hosted by the Linux Foundation, provides neutral administration, maintains governance processes and stewards the open-source code. It is designed so that no single company controls the network [1]."
       },
       {
         "heading": "Upgrades in practice",
-        "text": "Software upgrades are announced with target versions and dates, and Super Validators coordinate the switch. Validators must follow the published schedule to stay compatible [4]."
+        "text": "Software upgrades are announced with target versions and dates, and Super Validators coordinate the switch. Validators must follow the published schedule to stay compatible [3]."
       },
       {
         "heading": "Strengths and limits",
@@ -432,10 +424,6 @@
       {
         "title": "Global Synchronizer Foundation",
         "url": "https://sync.global/"
-      },
-      {
-        "title": "Linux Foundation — Global Synchronizer Foundation launch announcement",
-        "url": "https://www.linuxfoundation.org/press/linux-foundation-announces-global-synchronizer-foundation"
       }
     ],
     "sections": [
@@ -469,7 +457,7 @@
       },
       {
         "heading": "Who makes the rules?",
-        "text": "The playground monitors vote together on new rules, and a friendly club called the Global Synchronizer Foundation helps make sure no single kid is the boss of the playground [6]."
+        "text": "The playground monitors vote together on new rules, and a friendly club called the Global Synchronizer Foundation helps make sure no single kid is the boss of the playground."
       },
       {
         "heading": "Remember",
