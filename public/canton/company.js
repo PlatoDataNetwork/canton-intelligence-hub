@@ -398,7 +398,7 @@
       out.innerHTML = loading('Searching public asset catalog', 'Matching is not saved until you explicitly select a result.');
       try {
         const coins = await searchAssetCatalog(q);
-        out.innerHTML = coins.length ? `<div class="asset-results">${coins.map(c => `<button data-asset="${C.h.esc(c.id)}" data-name="${C.h.esc(c.name)} (${C.h.esc((c.symbol || '').toUpperCase())})"><span><b>${C.h.esc(c.name)}</b><small>${C.h.esc((c.symbol || '').toUpperCase())} · CoinGecko catalog match</small></span><span>Use asset →</span></button>`).join('')}</div><p class="src" style="margin-top:10px">Catalog snapshot contains ${C.h.num(coins.length)} best matches from 22,793 assets. Selection is session-only and fetches live market data separately.</p>` : '<p class="src">No public assets matched this search.</p>';
+        out.innerHTML = coins.length ? `<div class="asset-results">${coins.map(c => `<button data-asset="${C.h.esc(c.id)}" data-name="${C.h.esc(c.name)} (${C.h.esc((c.symbol || '').toUpperCase())})"><span><b>${C.h.esc(c.name)}</b><small>${C.h.esc((c.symbol || '').toUpperCase())} · CoinGecko catalog match</small></span><span>Use asset →</span></button>`).join('')}</div><p class="src" style="margin-top:10px">Catalog snapshot contains ${C.h.num(coins.length)} best matches from 22,792 assets. Selection is session-only and fetches live market data separately.</p>` : '<p class="src">No public assets matched this search.</p>';
         out.querySelectorAll('[data-asset]').forEach(b => b.onclick = () => { selectedAssets[C.id] = { id: b.dataset.asset, note: b.dataset.name + ' · analyst-selected for this session' }; drawBody(); });
       } catch (err) { out.innerHTML = `<p class="src">${C.h.esc(err.message)}</p>`; }
     };

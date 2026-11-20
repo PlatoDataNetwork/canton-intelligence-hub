@@ -11,5 +11,11 @@ SOCIAL = ("linkedin.com", "x.com", "twitter.com", "github.com", "t.me", "medium.
 out = {"ids": sorted({p["id"] for p in reg} | {s["slug"] for p in reg for s in p["sources"] if s.get("slug")}),
        "names": sorted({norm(p["name"]) for p in reg}),
        "domains": sorted({d for p in reg for d in [p.get("domain") or ""] + [dom(l["url"]) for l in p.get("links", []) if l.get("type") == "website"] if d and not any(s in d for s in SOCIAL)})}
+# Carry the exclusion list forward: companies removed on purpose must never be re-discovered.
+try:
+    prev = json.load(open("src/registry-sync/known.json"))
+    out["blocked"] = sorted(set(prev.get("blocked") or []) | set(out.get("blocked") or []))
+except Exception:
+    out["blocked"] = []
 json.dump(out, open("src/registry-sync/known.json", "w"), separators=(",", ":"))
 print({k: len(v) for k, v in out.items()})

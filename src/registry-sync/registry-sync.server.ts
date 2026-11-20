@@ -18,6 +18,8 @@ export async function runRegistrySync() {
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
   const { data: existing } = await supabaseAdmin.from("registry_additions").select("id,name,project");
   const ids = new Set<string>(known.ids), names = new Set<string>(known.names), doms = new Set<string>(known.domains);
+  // Companies deliberately excluded from the Registry stay blocked even if a directory still lists them.
+  for (const b of (known as { blocked?: string[] }).blocked ?? []) ids.add(b);
   for (const e of existing ?? []) { ids.add(e.id); names.add(norm(e.name)); const d = domainOf((e.project as { domain?: string })?.domain); if (d) doms.add(d); }
   const isKnown = (c: { id: string; name: string; domain?: string | undefined }) => ids.has(c.id) || names.has(norm(c.name)) || (!!c.domain && doms.has(c.domain));
 

@@ -65,7 +65,7 @@ function Home() {
           We bring it together — openly, with every claim linked back to its source.
         </p>
         <div className="site-stats">
-          <div className="site-stat"><b>765</b><span>Projects in the Registry</span></div>
+          <div className="site-stat"><b>764</b><span>Projects in the Registry</span></div>
           <div className="site-stat"><b>16k+</b><span>GitHub Repositories Tracked</span></div>
           <div className="site-stat"><b>300+</b><span>On Demand Agents</span></div>
           <div className="site-stat"><b>400+</b><span>Verified Data Sources</span></div>

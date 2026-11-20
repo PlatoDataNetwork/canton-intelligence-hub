@@ -696,7 +696,7 @@ To be clear, the CIP basket is not a hedged product and not a diversified one. H
 
 **Disclaimer.** Independent open-source project. Not affiliated with, endorsed by, or sponsored by the Canton Network, Digital Asset, or any constituent issuer. Research and measurement only. Not investment advice, not an offer, and not a recommendation to buy or sell any asset.
 
-**Revision.** Version 2.2, 19 November 2026: the ecosystem half is now three explicit sleeves — 40% shared equally across criteria-met constituents, 5% across Official Canton Registry-profiled names and 5% across a named small-cap sleeve — bringing the basket to 30 tokens; The Graph (GRT) was removed because the Registry handle "GRT" belongs to GR Digital Corp., a different company, and The Graph has no Registry profile. All constituent, capacity and comparison figures recalculated from the 19 November 2026 observation.
+**Revision.** Version 2.2, 19 November 2026: the ecosystem half is now three explicit sleeves — 40% shared equally across criteria-met constituents, 5% across Official Canton Registry-profiled names and 5% across a named small-cap sleeve — bringing the basket to 30 tokens. All constituent, capacity and comparison figures recalculated from the 19 November 2026 observation.
 Version 2.1, 19 November 2026: constituents updated to the current 26-token Canton Pure Play set and the index re-based to 1,000 at 10:34 UTC; all constituent, capacity and comparison figures recalculated from that observation.
 
 Canton Index Protocol · Version 2.2 · 50% Canton Coin anchor · Licensed CC-BY-4.0

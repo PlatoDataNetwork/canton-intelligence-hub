@@ -1705,17 +1705,6 @@
   "org": "GOAT Network"
  },
  {
-  "id": "spotlight-grt",
-  "pid": "grt",
-  "title": "Showcase: GR Digital Corp. — Liquidity Provider and Canton Validator",
-  "desc": "GR Digital Corp. (Registry handle GRT) is a liquidity-focused financial institution listed as a Canton validator. The Registry records GR Digital Corp. as the operating entity. Registry status is recorded as live, with the entry noting it was founded in 2020.",
-  "name": "GR Digital Corp.",
-  "file": "research/spotlights/grt.article.html",
-  "summary": "GR Digital Corp. (Registry handle GRT) is a liquidity-focused financial institution listed as a Canton validator.",
-  "sub": "Liquidity-focused financial institution listed as a Canton validator",
-  "org": "GR Digital Corp"
- },
- {
   "id": "spotlight-gravity-team",
   "pid": "gravity-team",
   "title": "Showcase: Gravity Team — Algorithmic Liquidity for Digital Assets",
