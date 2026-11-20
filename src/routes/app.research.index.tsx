@@ -7,14 +7,14 @@ type Doc = { id: string; kind: string; date: string; author?: string; title: str
 const researchQuery = queryOptions({
   queryKey: ["research-docs"],
   queryFn: async (): Promise<ArchiveDoc[]> => {
-    const [core, library, rwa, vals] = (await Promise.all(["core-2026", "library-2026", "rwa-2026", "validators-2026"].map(async (f) => {
+    const [core, library, rwa, vals, deep] = (await Promise.all(["core-2026", "library-2026", "rwa-2026", "validators-2026", "deepdives-2026"].map(async (f) => {
       const r = await fetch(`/canton/research/${f}.json`);
       if (!r.ok) throw new Error("Could not load research.");
       return (await r.json()) as Doc[];
-    }))) as [Doc[], Doc[], Doc[], Doc[]];
+    }))) as [Doc[], Doc[], Doc[], Doc[], Doc[]];
     // Newest first: the library catalog is appended in publication order, so reverse it ahead of the core set.
     const tag = (list: Doc[], source: string) => list.map((d) => ({ id: d.id, kind: d.kind, date: d.date, author: "Canton Signals|Research", source, title: d.title, desc: d.desc }));
-    return [...tag(vals, "Validator Series"), ...tag(rwa, "RWA Series"), ...tag(library.slice().reverse(), "Research Library"), ...tag(core, "Core Research")];
+    return [...tag(deep, "Deep Dive"), ...tag(vals, "Validator Series"), ...tag(rwa, "RWA Series"), ...tag(library.slice().reverse(), "Research Library"), ...tag(core, "Core Research")];
   },
   staleTime: 60 * 60_000,
 });

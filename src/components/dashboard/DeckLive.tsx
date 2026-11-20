@@ -3,7 +3,7 @@ import { heldConstituents, useLiveCip } from "@/cip-protocol/useLiveCip";
 
 /** Live figures read from the same snapshots the site pages use, so deck numbers never go stale. */
 export type DeckStats = { projects: number; links: number; devs: number; repos: number; commits: number; showcases: number; research: number; whitepapers: number; ghProjects: number; tracked: number; accounts: number; commitsAll: number; subSectors: number; news: number; researchAnalyzed: number };
-const RESEARCH = ["core-2026", "editorial-2026", "library-2026", "rwa-2026", "validators-2026"];
+const RESEARCH = ["core-2026", "editorial-2026", "library-2026", "rwa-2026", "validators-2026", "deepdives-2026"];
 
 export function useDeckStats() {
   const [s, setS] = useState<DeckStats | null>(null);
