@@ -189,6 +189,7 @@ function overview() {
   const ghAccounts = ghSet.size, ghProjects = R.projects.filter(p => p.links.some(l => l.type === 'github') || repoBy[p.id]).length;
   const top = an.filter(r => r.momentum.score != null && (r.seed || r.canton_reference)).sort((a, b) => b.momentum.score - a.momentum.score).slice(0, 8);
   const ixIn = IX && Array.isArray(IX.constituents) ? IX.constituents.filter(c => c.target > 0).length : null;
+  const ixLevel = IX && IX.currentLevel != null ? IX.currentLevel : null;
   const ixPrices = IXH && IXH.prices ? IXH.prices : null;
   const ixObs = ixPrices ? Object.values(ixPrices).reduce((a, v) => a + (Array.isArray(v) ? v.length : 0), 0) : null;
   const ixAssets = ixPrices ? Object.keys(ixPrices).length : null;
@@ -224,6 +225,7 @@ function overview() {
     <a class="kpi kpi-link" href="#/community" aria-label="Open Social Stats"><b>${num(socialLinks.length)}</b><span>Social Stats</span><small>${num(socialProjects)} projects · ${num(socialPlatforms)} platforms</small></a>
     <a class="kpi kpi-link" href="#/graph"><b>${num(R.relationships.length)}</b><span>Relationships Mapped</span><small>evidence-cited links</small></a>
     <a class="kpi kpi-link" href="#/research"><b>${num(RESEARCH_DOCS.length)}</b><span>Research Papers</span><small>Infiniti Research</small></a>
+    <a class="kpi kpi-link" href="#/index"><b data-overview-level>${ixLevel != null ? ixLevel.toFixed(2) : '—'}</b><span>CIPX Index Level</span><small>updates with each market observation</small></a>
     <a class="kpi kpi-link" href="#/index"><b data-overview-constituents>${ixIn != null ? num(ixIn) : '—'}</b><span>Index Constituents</span><small>50% CC · 50% ecosystem</small></a>
     <a class="kpi kpi-link" href="#/index"><b data-overview-observations>${ixObs != null ? num(ixObs) : '—'}</b><span>Market Observations</span><small data-overview-assets>${ixAssets != null ? num(ixAssets) + ' assets · daily prices' : 'daily prices'}</small></a>
   </div></div>
@@ -250,6 +252,8 @@ function updateOverviewIndex() {
   const count = IX?.constituents?.filter(c => c.target > 0).length;
   const prices = IXH?.prices;
   const set = (selector, value) => { const el = view.querySelector(selector); if (el) el.textContent = value; };
+  const level = IX?.currentLevel;
+  if (level != null) set('[data-overview-level]', level.toFixed(2));
   if (count != null) {
     set('[data-overview-constituents]', num(count));
     set('[data-overview-index-status]', `${count} constituents · 50% Canton Coin, 50% ecosystem · daily observed prices`);
