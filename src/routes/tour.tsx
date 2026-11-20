@@ -109,6 +109,20 @@ function Viewer({ pass }: { pass: string }) {
     setRemoved((cur) => { const next = new Set(cur); if (value) next.add(src); else next.delete(src); return next; });
   }
 
+  const [confirmAll, setConfirmAll] = useState(false);
+  async function setRemovedAll(value: boolean) {
+    const list = shots.map((x) => x.src);
+    setBusy(true); setActionError("");
+    const done: string[] = [];
+    for (const src of list) {
+      const { error } = await supabase.rpc("tour_set_removed", { _src: src, _removed: value, _pass: pass });
+      if (!error) done.push(src);
+    }
+    setBusy(false); setConfirmAll(false); setConfirming(false); setAt(0);
+    setRemoved((cur) => { const next = new Set(cur); for (const src of done) { if (value) next.add(src); else next.delete(src); } return next; });
+    if (done.length < list.length) setActionError(`${list.length - done.length} of ${list.length} images could not be ${value ? "deleted" : "restored"}. Please try again.`);
+  }
+
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if ((e.target as HTMLElement | null)?.closest("input, select, textarea")) return;
@@ -229,8 +243,21 @@ function Viewer({ pass }: { pass: string }) {
                   <Trash2 size={16} /> Delete image
                 </button>
               )}
+              {confirmAll ? (
+                <>
+                  <button type="button" className="site-btn tour-btn tour-danger" disabled={busy} onClick={() => setRemovedAll(!showRemoved)}>
+                    {busy ? <Loader2 size={16} className="tour-spin" /> : showRemoved ? <RotateCcw size={16} /> : <Trash2 size={16} />} Confirm {showRemoved ? "restore" : "delete"} all {shots.length}
+                  </button>
+                  <button type="button" className="site-btn ghost tour-btn" disabled={busy} onClick={() => setConfirmAll(false)}>Cancel</button>
+                </>
+              ) : (
+                <button type="button" className="site-btn ghost tour-btn" disabled={busy} onClick={() => setConfirmAll(true)}>
+                  {showRemoved ? <RotateCcw size={16} /> : <Trash2 size={16} />} {showRemoved ? "Restore" : "Delete"} all {shots.length}
+                </button>
+              )}
             </div>
           </figcaption>
+          {confirmAll && <p className="tour-note">{showRemoved ? "This restores every screenshot in the current view." : "This removes every screenshot in the current view from the tour and its downloads for everyone. They can be restored from Show removed."}</p>}
           {confirming && <p className="tour-note">This removes the screenshot from the tour and its downloads for everyone. It can be restored from Show removed.</p>}
           {zipError && <p className="tour-error" role="alert">{zipError}</p>}
           {actionError && <p className="tour-error" role="alert">{actionError}</p>}
