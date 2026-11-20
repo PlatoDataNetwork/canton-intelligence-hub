@@ -116,6 +116,8 @@ export function meta(title: string, description: string) {
       { property: "og:description", content: description },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { property: "og:image", content: "https://canton.w3ai.io/og-image.jpg?v=5" },
+      { name: "twitter:image", content: "https://canton.w3ai.io/og-image.jpg?v=5" },
     ],
   };
 }

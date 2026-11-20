@@ -17,7 +17,7 @@ export const Route = createFileRoute("/app/$")({
       { name: 'description', content: 'Explore Canton network totals, transaction history and recent transfers with timestamped observations and automatic updates.' },
       { property: 'og:title', content: 'Canton Explorer — CantonSignals Network Activity' },
       { property: 'og:description', content: 'Canton network totals, transaction history and recent transfers with timestamped observations.' },
-      { property: 'og:type', content: 'website' }, { name: 'twitter:card', content: 'summary_large_image' },
+      { property: 'og:type', content: 'website' }, { name: 'twitter:card', content: 'summary_large_image' }, { property: "og:image", content: "https://canton.w3ai.io/og-image.jpg?v=5" }, { name: "twitter:image", content: "https://canton.w3ai.io/og-image.jpg?v=5" },
     ] };
     const rid = params._splat?.startsWith("research/") ? params._splat.slice(9) : "";
     const dd = rid ? (deepDives as Array<{ id: string; title: string; desc: string }>).find((x) => x.id === rid) : undefined;
@@ -47,7 +47,7 @@ export const Route = createFileRoute("/app/$")({
         { property: "og:title", content: "CIPX Whitepaper — Mathematics and short-position economics" },
         { property: "og:description", content: "Read the 50% Canton Coin basket methodology and hypothetical short-position accounting, costs, collateral and limitations." },
         { property: "og:type", content: "article" },
-        { name: "twitter:card", content: "summary_large_image" },
+        { name: "twitter:card", content: "summary_large_image" }, { property: "og:image", content: "https://canton.w3ai.io/og-image.jpg?v=5" }, { name: "twitter:image", content: "https://canton.w3ai.io/og-image.jpg?v=5" },
       ],
     };
     return {
@@ -57,7 +57,7 @@ export const Route = createFileRoute("/app/$")({
       { property: "og:title", content: "Canton Open Intelligence — Ecosystem dashboard" },
       { property: "og:description", content: "Research and analytics across the Canton ecosystem." },
       { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:card", content: "summary_large_image" }, { property: "og:image", content: "https://canton.w3ai.io/og-image.jpg?v=5" }, { name: "twitter:image", content: "https://canton.w3ai.io/og-image.jpg?v=5" },
     ],
     };
   },
