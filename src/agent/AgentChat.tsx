@@ -119,10 +119,10 @@ export function AgentChat({ compact = false, focus = null, onClearFocus, persist
                 </p>
               )}
               {t.error && <p className="owa-err">{t.error}</p>}
-              {!!t.sources?.length && (
+              {!(busy && i === turns.length - 1) && citedOnly(t.content, t.sources).length > 0 && (
                 <div className="owa-src">
                   <span>Sources</span>
-                  {t.sources.map((s, n) => (
+                  {citedOnly(t.content, t.sources).map((s, n) => (
                     <button key={s.url} type="button" className="owa-chip" onClick={() => setPanel(s)}>
                       <i>{n + 1}</i>
                       <em>{s.title}</em>
@@ -200,4 +200,18 @@ export function AgentChat({ compact = false, focus = null, onClearFocus, persist
       )}
     </div>
   );
+}
+
+const normUrl = (u: string) => u.replace(/^https?:\/\/(www\.)?/, "").replace(/[/#?]+$/, "").toLowerCase();
+/** Only sources whose link actually appears in the answer text. */
+function citedOnly(text: string, sources?: { title: string; url: string }[]) {
+  if (!text || !sources?.length) return [];
+  const body = text.toLowerCase();
+  const seen = new Set<string>();
+  return sources.filter((s) => {
+    const k = normUrl(s.url);
+    if (!k || seen.has(k) || !body.includes(k)) return false;
+    seen.add(k);
+    return true;
+  });
 }
