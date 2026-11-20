@@ -1,15 +1,8 @@
 import { buildProtocol, eligibility, type Candidate, type Market, type Snapshot } from "@/research/cip-math";
 
-/** Pure Play = the original core CIP basket (Canton-built and Canton-anchored tokens, before the
- * large-cap additions); Extended Play = every identified token in the CIP basket. Both still pass
- * the same eligibility screen at each daily rebalance. */
-export const PURE_PLAY_IDS = new Set(["canton-network", "bitsafe-bridged-wrapped-bitcoin-canton", "chainlink", "layerzero", "pyth-network", "redstone-oracles", "wormhole", "solv-protocol", "frax-share", "connect-token-wct", "goat-network", "lombard-protocol", "crypto-com-chain"]);
-export const pureCandidates = (all: Candidate[]) => all.filter((c) => PURE_PLAY_IDS.has(c.id));
-export const extendedCandidates = (all: Candidate[]) => all;
-
 export type Row = { id: string; symbol: string; name: string; pid: string | null; weight: number; price: number | null; change24h: number | null; marketCap: number | null; volume: number | null };
 
-/** Builds one variant: same 50% CC rule and daily rebalance, marked at live quotes. */
+/** Builds the index from archived daily snapshots under the published rules, marked at live quotes. */
 export function analyse(snapshots: Snapshot[], candidates: Candidate[], live: Record<string, Market>) {
   const b = buildProtocol(snapshots, candidates);
   const last = b.series.at(-1);
@@ -39,19 +32,4 @@ export function stats(rows: Row[], series: { v: number }[], level: number | null
     liquidity: rows.reduce((s, r) => s + (r.volume ?? 0), 0),
     annualVol: vol,
   };
-}
-
-/** Pure Play allocation: Canton Coin 50%; Pure Play tokens meeting the constituent criteria share 40%
- * equally; every listed Pure Play token (excluding CC) shares 10% equally. If none meet the criteria
- * the 40% sleeve joins the equal-weight sleeve so weights always total 100%. */
-export const CC_ID = "canton-network";
-export type Allocation = { id: string; cc: number; criteria: number; equal: number; total: number; eligible: boolean };
-export function allocatePurePlay(listed: string[], eligible: Set<string>): Allocation[] {
-  const others = listed.filter((id) => id !== CC_ID);
-  const met = others.filter((id) => eligible.has(id));
-  const crit = met.length ? 0.4 / met.length : 0;
-  const eq = others.length ? (met.length ? 0.1 : 0.5) / others.length : 0;
-  const out: Allocation[] = [{ id: CC_ID, cc: others.length ? 0.5 : 1, criteria: 0, equal: 0, total: others.length ? 0.5 : 1, eligible: true }];
-  for (const id of others) { const c = eligible.has(id) ? crit : 0; out.push({ id, cc: 0, criteria: c, equal: eq, total: c + eq, eligible: eligible.has(id) }); }
-  return out;
 }

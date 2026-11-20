@@ -61,8 +61,8 @@ function FormulaConstituents() {
   const eco = held.filter((c) => c.symbol !== "CC").length;
   const rows: LiveConstituent[] = held.length
     ? held
-    : CIP_CHART_ASSETS.map((a) => ({ symbol: a.symbol, name: a.name, target: targetWeight(a.symbol, 25), weight: targetWeight(a.symbol, 25) }));
-  const ecosystemCount = eco || 25;
+    : CIP_CHART_ASSETS.map((a) => ({ symbol: a.symbol, name: a.name, target: targetWeight(a.symbol), weight: targetWeight(a.symbol) }));
+  const ecosystemCount = eco || 29;
   return <>
     <div className="rounded-md border border-border bg-background p-4 text-sm">
       <p className="text-xs text-muted-foreground">CIP · daily-rebalanced reference basket</p>

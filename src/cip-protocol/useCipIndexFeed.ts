@@ -63,7 +63,7 @@ export function useCipIndexFeed() {
     const applyTicks = (j: any) => {
       if (!alive || !j?.ticks) return;
       const start = Date.now() - DAY_MS;
-      setTicks((cur) => [...j.ticks.map((x: any) => ({ t: Date.parse(x.ts), v: Number(x.extended) })).filter((p: Pt) => p.t >= start && Number.isFinite(p.v)), ...cur].sort((a, b) => a.t - b.t));
+      setTicks((cur) => [...j.ticks.map((x: any) => ({ t: Date.parse(x.ts), v: Number(x.level) })).filter((p: Pt) => p.t >= start && Number.isFinite(p.v)), ...cur].sort((a, b) => a.t - b.t));
     };
     const applyIdx = (j: CipIdx | null) => {
       if (!alive || !j || !Number.isFinite(j.currentLevel)) return;

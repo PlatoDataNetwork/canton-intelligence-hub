@@ -1,8 +1,11 @@
-/** Canonical CIP rules from the supplied 13 November 2026 whitepaper. */
+import { CANDIDATES } from "@/research/cip-basket";
+import { registryIdsOf, smallCapIdsOf, targetWeights } from "@/research/cip-math";
+
+/** Canonical CIP rules, as published in the CIP whitepaper. */
 export const CIP = {
   name: "Canton Index Protocol",
   symbol: "CIP",
-  version: "2.0",
+  version: "2.2",
   inception: "2026-11-19",
   base: 1000,
   anchorWeight: 0.5,
@@ -15,37 +18,27 @@ export const CIP = {
   source: "https://canton.w3ai.io",
 } as const;
 
-export const CIP_CONSTITUENTS = [
-  { symbol: "CC", name: "Canton Coin", price: 0.088243, native: true },
-  { symbol: "CBTC", name: "CBTC (BitSafe)", price: 70800, native: true },
-  { symbol: "LINK", name: "Chainlink", price: 10.06, native: false },
-  { symbol: "ZRO", name: "LayerZero", price: 1.58, native: false },
-  { symbol: "PYTH", name: "Pyth Network", price: 0.066088, native: false },
-  { symbol: "RED", name: "RedStone", price: 0.132375, native: false },
-  { symbol: "W", name: "Wormhole", price: 0.00983972, native: false },
-  { symbol: "SOLV", name: "Solv Protocol", price: 0.00434848, native: false },
-  { symbol: "FRAX", name: "Frax", price: 0.220297, native: false },
-  { symbol: "WCT", name: "WalletConnect", price: 0.0288479, native: false },
-  { symbol: "GOATED", name: "GOAT Network", price: 0.0124178, native: false },
-  { symbol: "BARD", name: "Lombard", price: 0.142691, native: false },
-  { symbol: "CRO", name: "Cronos / Crypto.com", price: 0.0475877, native: false },
-];
+/** Valuation prices at the 19 November 2026 inception observation, by symbol. */
+const INCEPTION_PRICES: Record<string, number> = {
+  CC: 0.082924, CBTC: 63841, LINK: 9.17, ZRO: 1.41, PYTH: 0.057273,
+  RED: 0.113052, W: 0.00883527, SOLV: 0.0042931, FRAX: 0.200951, WCT: 0.0290862,
+  GOATED: 0.0143537, NUTS: 0.00092326, NODE: 0.00360883, LOCK: 0.00038255, RIZE: 0.00245549,
+  BARD: 0.085173, HAI: 0.00135997, CRO: 0.0414784, ONDO: 0.303922, ENA: 0.110028,
+  ETHFI: 0.519201, LDO: 0.268473, ZBCN: 0.00170134, PLUME: 0.0119905, HYPE: 68.3,
+  XRP: 0.979938, OKB: 87.49, BGB: 1.58, KCS: 6.25, GT: 7.31,
+};
 
-export const CIP_EXCLUDED = [
-  { symbol: "NUTS", name: "Thetanuts Finance", verdict: "24h volume below $100,000" },
-  { symbol: "NODE", name: "NodeOps", verdict: "Volume below $100,000; market cap below $1,000,000" },
-  { symbol: "LOCK", name: "Houdini Swap", verdict: "Volume below $100,000; market cap below $1,000,000" },
-  { symbol: "TRKX", name: "Trakx", verdict: "Volume below $100,000; market cap below $1,000,000" },
-  { symbol: "RIZE", name: "T-RIZE", verdict: "24h volume below $100,000" },
-  { symbol: "HAI", name: "Hacken", verdict: "24h volume below $100,000" },
-  { symbol: "MINT", name: "Mintify", verdict: "No reliable public USD price" },
-  { symbol: "USDCX", name: "USDCx", verdict: "Stablecoin — excluded" },
-  { symbol: "USD1", name: "USD1", verdict: "Stablecoin — excluded" },
-];
+/** One basket: membership and target weights come from the shared protocol rules, never a second list. */
+const HELD = CANDIDATES.filter((c) => !c.stable && INCEPTION_PRICES[c.symbol] !== undefined);
+const TARGETS = targetWeights(HELD.map((c) => c.id), registryIdsOf(CANDIDATES), smallCapIdsOf(CANDIDATES));
 
-export function targetWeight(symbol: string, ecosystemCount = 12) {
-  if (symbol === "CC") return CIP.anchorWeight;
-  return ecosystemCount > 0 ? (1 - CIP.anchorWeight) / ecosystemCount : 0;
+export const CIP_CONSTITUENTS = HELD.map((c) => ({ symbol: c.symbol, name: c.name, price: INCEPTION_PRICES[c.symbol]!, native: !!c.native }));
+
+export const CIP_EXCLUDED = CANDIDATES.filter((c) => !HELD.includes(c)).map((c) => ({ symbol: c.symbol, name: c.name, verdict: c.stable ? "Stablecoin — excluded" : "No reliable public market price" }));
+
+const TARGET_BY_SYMBOL: Record<string, number> = Object.fromEntries(HELD.map((c) => [c.symbol, TARGETS[c.id] ?? 0]));
+export function targetWeight(symbol: string) {
+  return TARGET_BY_SYMBOL[symbol] ?? 0;
 }
 
 export function eligibility(input: { price: number | null; volume: number | null; marketCap: number | null; native?: boolean; stablecoin?: boolean }) {

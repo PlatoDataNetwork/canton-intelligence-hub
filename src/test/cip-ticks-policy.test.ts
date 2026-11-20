@@ -23,9 +23,9 @@ describe("saved index price readings", () => {
     expect(latestPolicy).not.toMatch(/USING \(true\)/i);
   });
 
-  it("Index charts still read time and both index levels", () => {
+  it("Index charts still read time and the index level", () => {
     const route = readFileSync(join(process.cwd(), "src/routes/api/public/cip-compare.ts"), "utf8");
-    expect(route).toMatch(/from\("cip_index_ticks"\)\.select\("ts,pure,extended"\)/);
-    expect(route).toMatch(/ticks: \(ticks \?\? \[\]\)/);
+    expect(route).toMatch(/from\("cip_index_ticks"\)\.select\("ts,extended"\)/);
+    expect(route).toMatch(/\(ticks \?\? \[\]\)/);
   });
 });

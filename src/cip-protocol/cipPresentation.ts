@@ -9,7 +9,7 @@ export const CIP_OBSERVATION = {
 
 export const CIP_CHART_ASSETS = CIP_CONSTITUENTS.map((asset, index) => ({
   ...asset,
-  weight: targetWeight(asset.symbol, CIP_CONSTITUENTS.length - 1),
+  weight: targetWeight(asset.symbol),
   color: index === 0 ? "var(--primary)" : `var(--cip-chart-${(index - 1) % 6 + 1})`,
 }));
 
