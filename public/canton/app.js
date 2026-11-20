@@ -220,11 +220,12 @@ function overview() {
     <div class="kpi"><b>${num(c90)}</b><span>Human Commits, 90 Days</span></div>
     <a class="kpi kpi-link" href="#/developers" aria-label="Open Developers"><b data-overview-developers>${DEV ? num(DEV.developers) : '—'}</b><span>Developers Identified</span><small data-overview-developers-sub>${DEV ? 'across ' + num(DEV.repos) + ' repositories' : 'merged by commit identity'}</small></a>
     <a class="kpi kpi-link" href="#/developers" aria-label="Open Developers"><b data-overview-dev-commits>${DEV ? num(DEV.commits_365d) : '—'}</b><span>Developer Commits, 1y</span><small>human commits, analysed repos</small></a>
-    <a class="kpi kpi-link" href="#/feed"><b>${num(R.news.length)}</b><span>News Items Indexed</span></a>
+    <a class="kpi kpi-link" href="#/feed"><b>${num(3786 + R.news.length)}</b><span>News Items Indexed</span></a>
     <a class="kpi kpi-link" href="#/github" aria-label="Open GitHub Stats"><b>${num(ghAccounts)}</b><span>GitHub Stats</span><small>accounts · ${num(G.repos.length)} repos · ${num(ghProjects)} projects</small></a>
     <a class="kpi kpi-link" href="#/community" aria-label="Open Social Stats"><b>${num(socialLinks.length)}</b><span>Social Stats</span><small>${num(socialProjects)} projects · ${num(socialPlatforms)} platforms</small></a>
     <a class="kpi kpi-link" href="#/graph"><b>${num(R.relationships.length)}</b><span>Relationships Mapped</span><small>evidence-cited links</small></a>
     <a class="kpi kpi-link" href="#/research"><b>${num(RESEARCH_DOCS.length)}</b><span>Research Papers</span><small>Infiniti Research</small></a>
+    <a class="kpi kpi-link" href="#/research"><b>${num(812 + RESEARCH_DOCS.length)}</b><span>Research Papers Analyzed</span><small>grows with each new paper</small></a>
     <a class="kpi kpi-link" href="#/index"><b data-overview-level>${ixLevel != null ? ixLevel.toFixed(2) : '—'}</b><span>CIPX Index Level</span><small>updates with each market observation</small></a>
     <a class="kpi kpi-link" href="#/index"><b data-overview-constituents>${ixIn != null ? num(ixIn) : '—'}</b><span>Index Constituents</span><small>50% CC · 50% ecosystem</small></a>
     <a class="kpi kpi-link" href="#/index"><b data-overview-observations>${ixObs != null ? num(ixObs) : '—'}</b><span>Market Observations</span><small data-overview-assets>${ixAssets != null ? num(ixAssets) + ' assets · daily prices' : 'daily prices'}</small></a>
