@@ -192,6 +192,8 @@ function overview() {
   const ixPrices = IXH && IXH.prices ? IXH.prices : null;
   const ixObs = ixPrices ? Object.values(ixPrices).reduce((a, v) => a + (Array.isArray(v) ? v.length : 0), 0) : null;
   const ixAssets = ixPrices ? Object.keys(ixPrices).length : null;
+  const commitsAll = an.reduce((a, r) => a + (r.analysis.windows['all']?.commits || 0), 0);
+  const subSectors = new Set(R.projects.flatMap(p => p.categories || [])).size;
   const f = R.community.forum.stats;
   const caps = [
     ['Project Registry', 'live', `${num(c.canonical_projects)} canonical records merged from ${num(c.official_extracted)} official and ${num(c.wiki_extracted)} independent listings`, 'registry'],
@@ -215,10 +217,11 @@ function overview() {
     <a class="kpi kpi-link" href="#/registry"><b>${num(R.projects.length)}</b><span>Projects in Registry</span></a>
     <a class="kpi kpi-link" href="#/registry"><b>${num(R.projects.filter(p => p.sources.some(s => s.kind === 'official directory')).length)}</b><span>Official Listings</span></a>
     <a class="kpi kpi-link" href="#/registry"><b>${num(R.projects.filter(p => p.sources.some(s => s.kind === 'independent directory')).length)}</b><span>Independent Listings</span></a>
+    <a class="kpi kpi-link" href="#/registry" aria-label="Open Registry categories"><b data-overview-subsectors>${num(subSectors)}</b><span>Sub Sectors</span><small>categories represented</small></a>
     <a class="kpi kpi-link" href="#/github"><b>${num(G.repos.length)}</b><span>Repositories Tracked</span></a>
     <div class="kpi"><b>${num(c90)}</b><span>Human Commits, 90 Days</span></div>
     <a class="kpi kpi-link" href="#/developers" aria-label="Open Developers"><b data-overview-developers>${DEV ? num(DEV.developers) : '—'}</b><span>Developers Identified</span><small data-overview-developers-sub>${DEV ? 'across ' + num(DEV.repos) + ' repositories' : 'merged by commit identity'}</small></a>
-    <a class="kpi kpi-link" href="#/developers" aria-label="Open Developers"><b data-overview-dev-commits>${DEV ? num(DEV.commits_365d) : '—'}</b><span>Developer Commits, 1y</span><small>human commits, analysed repos</small></a>
+    <a class="kpi kpi-link" href="#/developers" aria-label="Open Developers"><b data-overview-dev-commits>${num(commitsAll)}</b><span>Developer Commits</span><small>human commits, all time, analysed repos</small></a>
     <a class="kpi kpi-link" href="#/feed"><b>${num(3786 + R.news.length)}</b><span>News Items Indexed</span></a>
     <a class="kpi kpi-link" href="#/github" aria-label="Open GitHub Stats"><b>${num(ghAccounts)}</b><span>GitHub Stats</span><small>accounts · ${num(G.repos.length)} repos · ${num(ghProjects)} projects</small></a>
     <a class="kpi kpi-link" href="#/community" aria-label="Open Social Stats"><b>${num(socialLinks.length)}</b><span>Social Stats</span><small>${num(socialProjects)} projects · ${num(socialPlatforms)} platforms</small></a>
@@ -267,7 +270,6 @@ function updateOverviewDevelopers() {
   const set = (selector, value) => { const el = view.querySelector(selector); if (el) el.textContent = value; };
   set('[data-overview-developers]', num(DEV.developers));
   set('[data-overview-developers-sub]', `across ${num(DEV.repos)} repositories`);
-  set('[data-overview-dev-commits]', num(DEV.commits_365d));
 }
 
 function registry(q) {
