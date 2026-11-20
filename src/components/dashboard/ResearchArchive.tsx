@@ -47,9 +47,11 @@ type ArchiveProps = {
   card?: "default" | "feed";
   /** Left-hand label in the footer row of the feed treatment. */
   footLabel?: string;
+  /** Fixed right-hand footer label for feed cards (replaces the date). */
+  footRight?: string;
 };
 
-export function ResearchArchive({ items, title = "Infiniti Research.", lede = "Long-form research on the Canton Network, institutional tokenization and real-world assets.", head = "RESEARCH PAPERS", placeholder = "Search topics...", storageKey = "ci-research-view", base = "research", art = "birds", hrefFor, sourceDateFor = "", footDate = true, card = "default", footLabel = "Canton Signals" }: ArchiveProps) {
+export function ResearchArchive({ items, title = "Infiniti Research.", lede = "Long-form research on the Canton Network, institutional tokenization and real-world assets.", head = "RESEARCH PAPERS", placeholder = "Search topics...", storageKey = "ci-research-view", base = "research", art = "birds", hrefFor, sourceDateFor = "", footDate = true, card = "default", footLabel = "Canton Signals", footRight }: ArchiveProps) {
   const [q, setQ] = useState("");
   const [cat, setCat] = useState("");
   const [src, setSrc] = useState("");
@@ -152,7 +154,7 @@ export function ResearchArchive({ items, title = "Infiniti Research.", lede = "L
               <h2 className={x.org ? "ra-h2" : undefined}>{x.title}</h2>
               <p>{x.desc}</p>
               {feed
-                ? <div className="ra-meta ra-foot"><span>{footLabel}</span><span>{hasDate ? fmtLong(x.date) : x.date || "Date unavailable"}</span></div>
+                ? <div className="ra-meta ra-foot"><span>{footLabel}</span><span>{footRight ?? (hasDate ? fmtLong(x.date) : x.date || "Date unavailable")}</span></div>
                 : <div className="ra-meta ra-foot"><span>{aFirst}</span><span>{aTail}{footDate && hasDate && <span className="ra-date">{fmt(x.date)}</span>}</span></div>}
             </div>
           </>);
