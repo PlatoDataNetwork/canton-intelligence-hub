@@ -245,7 +245,7 @@ export function PartnerBar() {
           </svg>
           <input name="q" type="search" placeholder="Search" aria-label="Search the dashboard" />
         </form>
-        <button type="button" className="pb-agent" data-ow-agent="" aria-haspopup="dialog" aria-expanded="false" title="Ask the Canton Agent">Agent <i aria-hidden="true" /></button>
+        <button type="button" className="pb-agent" data-ow-agent="" aria-haspopup="dialog" aria-expanded="false" title="Ask the Canton Analyst">Analyst <i aria-hidden="true" /></button>
         <div className="pb-group">
           <div className="pb-lang" ref={langRef}>
             <button

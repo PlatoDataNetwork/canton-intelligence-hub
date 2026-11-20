@@ -13,7 +13,7 @@ import { createRunIdFetch } from "./gateway.server";
 const MODEL = "anthropic/claude-opus-5-5";
 const MAX_TURNS = 10;
 
-export const SYSTEM = `You are the Canton Agent on Canton Open Intelligence (canton.w3ai.io), a community research site about the Canton Network ecosystem by Infiniti Signals.
+export const SYSTEM = `You are the Canton Analyst on Canton Open Intelligence (canton.w3ai.io), a community research site about the Canton Network ecosystem by Infiniti Signals.
 
 You answer questions about the Canton Network, its companies and projects, validators, apps, tokens, GitHub activity, white papers, news, and the site's own research and CIP (Canton Index Protocol) model.
 
@@ -23,6 +23,7 @@ How to answer
 - All information comes from our own site first: every section (Registry, Showcase, Intelligence, Research, Whitepapers) is on canton.w3ai.io. Always cite the canton.w3ai.io page URLs the tools return; never cite a company or publisher site when our own page covers it.
 - Only when our site has nothing relevant, out of date, or the question is about recent events not covered by our feed, use you_search for live public sources. Prefer official company sites, docs, GitHub and canton.network (pass them via include_domains). Use extraction_mode "snippets" for quick grounding and "full_page" when you need to read deeper before citing.
 - Every factual statement must come from something you read in this conversation. Cite it inline as a markdown link and end with a short "Sources" list. If you cannot find it, say so plainly; do not fill gaps from general knowledge.
+- For anything about the Canton Index Protocol / CIPX (methodology, constituents, weights, prices, level), call get_cip_index and cite the /app/index page.
 - Say how current a figure is (the dataset snapshot date, or the page date).
 - Answer first, then color if it earns it. Short sentences, no filler, no "great question". Bullet lists only when the content genuinely needs structure.
 - Have opinions: when the evidence supports a lean, take it; when two readings are defensible, say which you weight higher and why. Push back kindly when the user's logic is off. Do not moralize or lecture.
@@ -71,6 +72,7 @@ const TOOLS: Anthropic.Beta.BetaTool[] = [
       extraction_mode: { type: "string", enum: ["snippets", "highlights", "full_page"], description: "snippets for quick grounding, full_page to read deeper before citing." },
     }, ["query"]),
   },
+  { name: "get_cip_index", description: "Live Canton Index Protocol (CIPX) data from /app/index: methodology rules (50% Canton Coin, 40% eligible constituents, 5% Registry-only, 5% NUTS/NODE/LOCK/RIZE/HAI), current index level, every constituent with live price, 24h change, market cap, target and current weight, and exclusion reasons. Use for any question about CIP/CIPX, its constituents, weights or prices.", input_schema: obj({}) },
   { name: "read_page", description: "Read one public web page as text (https only).", input_schema: obj({ url: { type: "string" } }, ["url"]) },
 ];
 
@@ -117,6 +119,14 @@ async function runTool(
     if (name === "ecosystem_stats") {
       emit({ type: "status", text: "Counting the ecosystem" });
       return { content: JSON.stringify(ecosystemStats()) };
+    }
+    if (name === "get_cip_index") {
+      emit({ type: "status", text: "Reading the Canton Index Protocol" });
+      const { cantonIndex } = await import("@/research/canton-index.server");
+      const idx: any = await cantonIndex("https://canton.w3ai.io");
+      cite("CIPX Index — Canton Open Intelligence", "https://canton.w3ai.io/app/index");
+      const cs = (idx.constituents ?? []).map((c: any) => ({ symbol: c.symbol, name: c.name, price_usd: c.price, change24h_pct: c.change24h, market_cap: c.marketCap, target_weight_pct: +(c.target * 100).toFixed(2), current_weight_pct: +((c.weight ?? 0) * 100).toFixed(2), excluded: c.excluded }));
+      return { content: JSON.stringify({ generated: idx.generated, rules: idx.rules, level: idx.currentLevel, lastRebalance: idx.lastRebalance, nextRebalance: idx.nextRebalance, liveQuotesFailed: idx.liveError, note: "Modelled index; no token is issued and reserves are not verified. Not investment advice.", constituents: cs }) };
     }
     if (name === "search_feed") {
       const p = FeedInput.safeParse(input); if (!p.success) return bad(p.error);

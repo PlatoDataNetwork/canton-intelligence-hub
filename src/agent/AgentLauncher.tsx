@@ -62,10 +62,10 @@ export function AgentLauncher() {
   if (!visible) return null;
   return (
     <div className={`owa${expanded ? " owa-wide" : ""}`}>
-      <section className="owa-panel" role="dialog" aria-label="Agent">
+      <section className="owa-panel" role="dialog" aria-label="Analyst">
         <header>
           <div>
-            <b>Agent</b>
+            <b>Analyst</b>
             <span>Canton data and the live web, cited</span>
           </div>
           <Button type="button" variant="ghost" size="icon" onClick={() => setExpanded((value) => !value)} aria-label={expanded ? "Restore Agent sidebar" : "Expand Agent"} title={expanded ? "Restore sidebar" : "Expand Agent"}>
