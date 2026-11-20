@@ -7,9 +7,10 @@ import SHOTS from "@/tour/tour-manifest.json";
 import { zipStore } from "@/tour/zip-store";
 import "@/tour/tour.css";
 
-type Shot = { section: string; page: string; route: string; part: string; n: number; of: number; src: string; thumb: string; file: string };
+type Shot = { section: string; page: string; route: string; part: string; n: number; of: number; src: string; thumb: string; file: string; kind: string; h: number };
 const ALL = SHOTS as Shot[];
 const SECTIONS = ["All", ...new Set(ALL.map((s) => s.section))];
+const KINDS = ["All", ...new Set(ALL.map((s) => s.kind))];
 
 export const Route = createFileRoute("/tour")({
   head: () => {
@@ -80,6 +81,7 @@ function Viewer({ pass }: { pass: string }) {
   const [busy, setBusy] = useState(false);
   const [actionError, setActionError] = useState("");
   const [section, setSection] = useState("All");
+  const [kind, setKind] = useState("All");
   const [page, setPage] = useState("All pages");
   const [at, setAt] = useState(0);
   const [zip, setZip] = useState<{ done: number; total: number } | null>(null);
@@ -93,7 +95,7 @@ function Viewer({ pass }: { pass: string }) {
   }, []);
 
   // Removed screenshots leave the viewer and every download; "Show removed" brings them back for restoring.
-  const pool = useMemo(() => ALL.filter((s) => removed.has(s.src) === showRemoved), [removed, showRemoved]);
+  const pool = useMemo(() => ALL.filter((s) => removed.has(s.src) === showRemoved && (kind === "All" || s.kind === kind)), [removed, showRemoved, kind]);
   const inSection = useMemo(() => (section === "All" ? pool : pool.filter((s) => s.section === section)), [section, pool]);
   const pages = useMemo(() => ["All pages", ...new Set(inSection.map((s) => s.page))], [inSection]);
   const shots = useMemo(() => (page === "All pages" ? inSection : inSection.filter((s) => s.page === page)), [inSection, page]);
@@ -141,7 +143,7 @@ function Viewer({ pass }: { pass: string }) {
     box.scrollTo({ left, behavior: "smooth" });
   }, [at, shots]);
 
-  const label = (s: Shot) => `${s.page}${s.part ? ` · ${s.part.replace(/^(Tab|Detail): /, "")}` : ""}`;
+  const label = (s: Shot) => `${s.page}${s.part ? ` · ${s.part.replace(/^(Tab|Detail|View): /, "")}` : ""}${s.kind === "Full page" ? " · full page" : ""}`;
 
   async function downloadSet() {
     setZipError(""); setZip({ done: 0, total: shots.length });
@@ -171,8 +173,9 @@ function Viewer({ pass }: { pass: string }) {
           <em>ready for the cut.</em>
         </h1>
         <p className="site-p">
-          {ALL.length - removed.size} full-screen screenshots of the Canton Signals website and dashboard, captured at 1920 × 1080 in
-          scroll order. Browse them here, download a single frame, or take the whole set as a zip.
+          {ALL.length - removed.size} screenshots of the Canton Signals website and dashboard at 1920 wide: single screens in scroll
+          order, plus one full-page image of every screen from top to bottom. Browse them here, download a
+          single image, or take a set as a zip.
         </p>
       </section>
 
@@ -183,6 +186,13 @@ function Viewer({ pass }: { pass: string }) {
               <button key={s} type="button" role="tab" aria-selected={section === s} className="tour-chip" onClick={() => { setSection(s); setPage("All pages"); setAt(0); setConfirming(false); }}>
                 {s}
                 <span>{s === "All" ? pool.length : pool.filter((x) => x.section === s).length}</span>
+              </button>
+            ))}
+          </div>
+          <div className="tour-chips" role="tablist" aria-label="Capture type">
+            {KINDS.map((k) => (
+              <button key={k} type="button" role="tab" aria-selected={kind === k} className="tour-chip" onClick={() => { setKind(k); setPage("All pages"); setAt(0); setConfirming(false); }}>
+                {k === "All" ? "All types" : `${k}s`}
               </button>
             ))}
           </div>
@@ -209,7 +219,9 @@ function Viewer({ pass }: { pass: string }) {
 
         <figure className="tour-stage">
           <div className="tour-frame">
-            <img key={shot.src} src={shot.src} alt={`${label(shot)} — screenshot ${shot.n} of ${shot.of}`} width={1920} height={1080} />
+            <div key={shot.src} className={`tour-view${shot.h > 1300 ? " tall" : ""}`} tabIndex={shot.h > 1300 ? 0 : undefined} aria-label={shot.h > 1300 ? "Full-page screenshot, scroll to see all of it" : undefined}>
+              <img src={shot.src} alt={`${label(shot)} — screenshot ${shot.n} of ${shot.of}`} width={1920} height={shot.h} />
+            </div>
             <button type="button" className="tour-nav prev" aria-label="Previous screenshot" onClick={() => go(-1)}><ChevronLeft /></button>
             <button type="button" className="tour-nav next" aria-label="Next screenshot" onClick={() => go(1)}><ChevronRight /></button>
           </div>
@@ -217,7 +229,7 @@ function Viewer({ pass }: { pass: string }) {
             <div>
               <div className="tour-title">{label(shot)}</div>
               <div className="tour-meta">
-                {showRemoved ? "Removed · " : ""}{shot.section} · <code>{shot.route}</code> · frame {shot.n} of {shot.of} · {Math.min(at, shots.length - 1) + 1} / {shots.length} in view
+                {showRemoved ? "Removed · " : ""}{shot.section} · {shot.kind} · <code>{shot.route}</code> · 1920 × {shot.h} · frame {shot.n} of {shot.of} · {Math.min(at, shots.length - 1) + 1} / {shots.length} in view
               </div>
             </div>
             <div className="tour-actions">

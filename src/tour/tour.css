@@ -11,7 +11,12 @@
 
 .tour-stage { margin: 0; }
 .tour-frame { position: relative; border: 1px solid var(--s-line); border-radius: 14px; overflow: hidden; background: #0b0b0c; aspect-ratio: 16 / 9; }
-.tour-frame img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.tour-view { width: 100%; height: 100%; }
+.tour-view img { display: block; width: 100%; height: 100%; object-fit: contain; }
+/* Full-page captures keep their real width and scroll inside the frame. */
+.tour-view.tall { overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+.tour-view.tall img { height: auto; object-fit: initial; }
+.tour-view:focus-visible { outline: 2px solid var(--s-accent); outline-offset: -2px; }
 .tour-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; display: grid; place-items: center; border-radius: 999px; border: 1px solid color-mix(in oklab, #fff 22%, transparent); background: color-mix(in oklab, #0b0b0c 72%, transparent); color: #fff; cursor: pointer; }
 .tour-nav:hover { background: #0b0b0c; }
 .tour-nav.prev { left: 12px; }
