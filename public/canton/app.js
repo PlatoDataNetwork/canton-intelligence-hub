@@ -142,9 +142,9 @@ function projGh(id) {
 const ROUTES = [
   ['Ecosystem', [['', 'Overview'], ['registry', 'Registry'], ['showcase', 'Showcase'], ['universe', 'Galaxy'], ['graph', 'MindMap'], ['network', 'Graph']]],
   ['Markets & Chain', [['index', 'CIPX Index'], ['explorer', 'Explorer']]],
+  ['Analytics', [['feed', 'Signals'], ['divergence', 'Divergence'], ['github', 'GitHub']]],
   ['Signals & Events', [['adoption', 'Adoption'], ['calendar', 'Calendar'], ['community', 'Community']]],
   ['Research', [['research', 'Research'], ['whitepapers', 'Whitepapers']]],
-  ['Analytics', [['feed', 'Signals'], ['divergence', 'Divergence'], ['github', 'GitHub']]],
   ['Provenance', [['coverage', 'Sources'], ['method', 'Methodology']]],
 ];
 const NAV_ICONS = {

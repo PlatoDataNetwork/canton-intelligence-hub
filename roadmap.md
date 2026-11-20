@@ -16,3 +16,4 @@ Build the uploaded platform brief on the existing TanStack + Lovable Cloud stack
 - Research page with PDF preview: covered by the existing /research page; whitepapers table awaits a sync job (not built)
 - Homepage dashboard stats band: skipped — the existing homepage already carries ecosystem stats; not duplicated
 - Repositories table: empty until a GitHub sync job is built (github.json import) — future work
+- [x] Sidebar: move the whole Analytics block (Signals, Divergence, GitHub, Developers) above the Signals & Events block (Adoption, Intelligence, Calendar, Community) in both the native and legacy menus

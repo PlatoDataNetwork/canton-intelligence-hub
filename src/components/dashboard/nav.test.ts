@@ -19,11 +19,14 @@ describe("navKey", () => {
     expect(navKey("research")).toBe("research");
   });
 
-  it("swaps Adoption and Signals between the Signals & Events and Analytics groups", () => {
+  it("places the Analytics block above the Signals & Events block", () => {
+    const order = NAV_GROUPS.map(([g]) => g);
+    expect(order.indexOf("Analytics")).toBeLessThan(order.indexOf("Signals & Events"));
     const events = NAV_GROUPS.find(([g]) => g === "Signals & Events")?.[1];
     const analytics = NAV_GROUPS.find(([g]) => g === "Analytics")?.[1];
     expect(events?.[0]).toEqual(["adoption", "Adoption"]);
     expect(analytics?.[0]).toEqual(["feed", "Signals"]);
+    expect(analytics).toContainEqual(["divergence", "Divergence"]);
   });
 
   it("maps every other page to its own section", () => {
