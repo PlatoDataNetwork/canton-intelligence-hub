@@ -16,7 +16,7 @@ export const Route = createFileRoute("/app/analyst")({
   component: AnalystPage,
 });
 
-function AnalystPage() {
+export function AnalystPage() {
   // Latest Signal Feed stories, newest first — same cards as the story pages.
   const related = useMemo(
     () =>

@@ -16,9 +16,9 @@ const pct = (n: number | null | undefined) => (n == null || !Number.isFinite(n) 
 const tone = (n: number | null | undefined) => (n == null ? undefined : n >= 0 ? UP : DOWN);
 const price = (p?: number | null) => (p == null ? "—" : p >= 1 ? `$${f2(p)}` : `$${p.toPrecision(3)}`);
 
-type Props = { ticks: Pt[]; level: number | null; constituents: LiveConstituent[]; generated?: string | undefined; lastRebalance?: string | undefined };
+type Props = { ticks: Pt[]; level: number | null; constituents: LiveConstituent[]; generated?: string | undefined; lastRebalance?: string | undefined; afterMomentum?: React.ReactNode };
 
-export default function IndexDashboard({ ticks, level, constituents, generated, lastRebalance }: Props) {
+export default function IndexDashboard({ ticks, level, constituents, generated, lastRebalance, afterMomentum }: Props) {
   const [iv, setIv] = useState<IvKey>("1m");
   const [ind, setInd] = useState({ sma: true, ema: false, bb: true });
   const bucket = INTERVALS.find((i) => i.key === iv) ?? INTERVALS[0];
@@ -138,6 +138,7 @@ export default function IndexDashboard({ ticks, level, constituents, generated, 
           <p className="mt-2 text-[11px] text-muted-foreground">MACD <span className="font-semibold tabular-nums">{macdLast?.macd != null ? macdLast.macd.toFixed(3) : "—"}</span> · signal <span className="font-semibold tabular-nums">{macdLast?.sig != null ? macdLast.sig.toFixed(3) : "—"}</span> · histogram <span className="font-semibold tabular-nums" style={{ color: tone(macdLast?.hist) }}>{macdLast?.hist != null ? macdLast.hist.toFixed(3) : "—"}</span> · {macdLast?.macd != null && macdLast.sig != null ? (macdLast.macd >= macdLast.sig ? <span style={{ color: UP }}>MACD above signal</span> : <span style={{ color: DOWN }}>MACD below signal</span>) : "building history"}</p>
         </Panel>
       </div>
+      {afterMomentum}
 
       <section className="mt-3">
         <div className="mb-2 flex flex-wrap items-baseline justify-between gap-2"><h3 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Constituents · fundamentals & performance</h3><span className="text-[10px] text-muted-foreground">{contrib.length} holdings · sorted by weight</span></div>
