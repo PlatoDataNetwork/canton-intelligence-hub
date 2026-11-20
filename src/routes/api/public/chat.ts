@@ -4,7 +4,7 @@ import { CORS, publicDb } from "@/lib/server/public-db";
 
 // Conversational analyst endpoint: POST { conversation_id?, message } → server-sent events (meta, status, text,
 // source, done/error). Loads the last 20 messages of the conversation for context, streams the analyst's
-// answer, then persists the user and assistant messages plus any cited sources.
+// answer, then persists the user and assistant messages (cited sources stay in the answer text).
 
 const hits = new Map<string, number[]>();
 function allowed(ip: string): boolean {
@@ -16,13 +16,6 @@ function allowed(ip: string): boolean {
   return true;
 }
 
-const hostOf = (u: string): string => {
-  try {
-    return new URL(u).hostname.replace(/^www\./, "");
-  } catch {
-    return "";
-  }
-};
 
 export const Route = createFileRoute("/api/public/chat")({
   server: {
@@ -93,12 +86,10 @@ export const Route = createFileRoute("/api/public/chat")({
             const emit = (e: unknown) => controller.enqueue(enc.encode(`data: ${JSON.stringify(e)}\n\n`));
             emit({ type: "meta", conversation_id: conversationId });
             let finalText = "";
-            let sources: { title: string; url: string }[] = [];
-            try {
+                        try {
               const onEvent = (e: any) => {
                 if (e.type === "done") {
                   finalText = e.text;
-                  sources = e.sources ?? [];
                 }
                 if (e.type === "error") finalText = e.message;
                 emit(e);
@@ -117,17 +108,9 @@ export const Route = createFileRoute("/api/public/chat")({
                   .insert({ conversation_id: conversationId, role: "assistant", content: finalText })
                   .select("message_id")
                   .single();
-                if (assistantMsg && sources.length) {
-                  const hosts = [...new Set(sources.map((s) => hostOf(s.url)).filter(Boolean))];
-                  const { data: srcRows } = await db.from("sources").select("source_id,name").in("name", hosts);
-                  const byHost = new Map((srcRows ?? []).map((s) => [s.name as string, s.source_id as string]));
-                  // Unmatched citations stay in the message text only.
-                  const rows = sources
-                    .map((s) => byHost.get(hostOf(s.url)))
-                    .filter((id): id is string => !!id)
-                    .map((source_id) => ({ message_id: assistantMsg.message_id as string, source_id }));
-                  if (rows.length) await db.from("message_sources").insert(rows);
-                }
+                // Citations stay in the answer text: a saved source link needs a Registry project, which general
+                // web/feed citations do not have.
+                void assistantMsg;
               }
             } catch {
               /* persistence must never break an answer */
