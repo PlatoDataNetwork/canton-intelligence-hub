@@ -245,7 +245,10 @@ html[data-theme=light] *::-webkit-scrollbar-thumb { background: #d2d2ca; border-
 .site-band { border-top: 1px solid var(--s-line); border-bottom: 1px solid var(--s-line); background: var(--s-panel); }
 .site-quote { font-size: clamp(24px, 3vw, 38px); line-height: 1.3; letter-spacing: -.025em; max-width: 920px; }
 .site-quote span { color: var(--s-accent); }
-.site-page-head { padding: 120px 24px 40px; max-width: 1240px; margin: 0 auto; }
+.site-page-head { padding: 56px 24px 20px; max-width: 1240px; margin: 0 auto; }
+.site-page-head .site-h1 { font-size: clamp(36px, 5.5vw, 64px); margin-top: 14px; text-align: left; }
+.site-page-head .site-p { margin-top: 14px; }
+.site-page-head + .site-sec { padding-top: 20px; }
 .site-foot { border-top: 1px solid var(--s-line); }
 .site-foot-in { max-width: 1240px; margin: 0 auto; padding: 40px 24px; display: flex; gap: 24px; justify-content: space-between; flex-wrap: wrap; color: var(--s-ink3); font-size: 13px; }
 .site-foot-in nav { display: flex; flex-wrap: wrap; gap: 20px; }

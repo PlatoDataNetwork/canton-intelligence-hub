@@ -21,7 +21,7 @@ function CipIndex() {
     <SiteLayout>
       <section className="site-page-head">
         <div className="site-eyebrow">CIPX Index</div>
-        <h1 className="site-h2">Canton Index Protocol</h1>
+        <h1 className="site-h1" style={{ textAlign: "left" }}>Canton Index<br /><em>Protocol.</em></h1>
         <p className="site-p">50% Canton Coin. 50% Canton-connected projects. A transparent basket, balanced daily.</p>
         <div className="site-ctas">
           <a href="/app/index" className="site-btn primary">Open CIPX Index →</a>

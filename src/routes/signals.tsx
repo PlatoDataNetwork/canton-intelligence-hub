@@ -59,9 +59,10 @@ function SignalsPage() {
   return (
     <SiteLayout>
       <div className="oi">
-        <header className="oi-head">
-          <h1>Signals</h1>
-          <p>Every tracked story, repository update and briefing across the Canton Network, newest first.</p>
+        <header className="site-page-head" style={{ padding: "56px 0 20px" }}>
+          <div className="site-eyebrow">Signals</div>
+          <h1 className="site-h1">Every signal,<br /><em>newest first.</em></h1>
+          <p className="site-p">Every tracked story, repository update and briefing across the Canton Network, newest first.</p>
         </header>
         <div className="oi-filters">
           <select value={type} onChange={(e) => { setType(e.target.value); setPage(1); }} aria-label="Signal type">
