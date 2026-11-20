@@ -178,13 +178,20 @@
         const seq = ORBITS.flatMap(o => (byOrbit[o.k] || []).map(it => ({ it, o }))), n = seq.length, pairs = Math.ceil(n / 2);
         const len = (W - 80) * zoom, step = len / pairs, x0 = W / 2 - len / 2 + (yaw - 0.4) * 120, cy = H / 2, A = Math.min(H * 0.2, 120), ph = t * 0.6 + pitch;
         pts = []; let gi = 0;
-        ORBITS.forEach(o => { const c = (byOrbit[o.k] || []).length; if (!c) return; const sx = x0 + Math.floor(gi / 2) * step, ex = x0 + Math.floor((gi + c) / 2) * step; gi += c;
-          ctx.fillStyle = o.color + (on.has(o.k) ? '14' : '05'); ctx.fillRect(sx, cy - A - 34, ex - sx, A * 2 + 68);
-          if (ex - sx > 50) { ctx.fillStyle = on.has(o.k) ? o.color : (L ? '#999' : '#555'); ctx.font = '600 10.5px Inter,sans-serif'; ctx.textAlign = 'center'; ctx.fillText(o.label.toUpperCase(), (sx + ex) / 2, cy - A - 44); ctx.textAlign = 'left'; } });
+        let li = 0; const rowEnd = []; ORBITS.forEach(o => { const c = (byOrbit[o.k] || []).length; if (!c) return; const sx = x0 + Math.floor(gi / 2) * step, ex = Math.max(sx + 3, x0 + Math.ceil((gi + c) / 2) * step); gi += c;
+          const lit = on.has(o.k), col = lit ? o.color : (L ? '#999999' : '#555555'); ctx.fillStyle = o.color + (lit ? '1c' : '06'); ctx.fillRect(sx, cy - A - 34, ex - sx, A * 2 + 68);
+          ctx.fillStyle = o.color + (lit ? 'cc' : '33'); ctx.fillRect(sx, cy - A - 34, ex - sx, 3); ctx.fillRect(sx, cy + A + 31, ex - sx, 3);
+          // every gene is labelled; labels alternate above/below so narrow segments never collide
+          ctx.font = '600 10.5px Inter,sans-serif'; const lab = o.label.toUpperCase() + ' · ' + c, tw = ctx.measureText(lab).width, mx = (sx + ex) / 2, lx = Math.max(14 + tw / 2, Math.min(W - 14 - tw / 2, mx));
+          let row = [0, 1, 2, 3].find(r => (rowEnd[r] ?? -1e9) < lx - tw / 2 - 10); if (row === undefined) row = li % 4; li++; rowEnd[row] = lx + tw / 2;
+          const up = row % 2 === 0, tier = row >> 1, ly = up ? cy - A - 50 - tier * 18 : cy + A + 58 + tier * 18; ctx.strokeStyle = o.color + (lit ? '99' : '33'); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(mx, up ? cy - A - 34 : cy + A + 34); ctx.lineTo(lx, up ? ly + 4 : ly - 12); ctx.stroke();
+          ctx.fillStyle = col; ctx.font = '600 10.5px Inter,sans-serif'; ctx.textAlign = 'center'; ctx.fillText(lab, lx, ly); ctx.textAlign = 'left'; });
         for (let k = 0; k < pairs; k++) { const x = x0 + k * step + step / 2, a = k * 0.11 + ph, y1 = cy + Math.sin(a) * A, y2 = cy - Math.sin(a) * A, d = Math.cos(a);
-          ctx.strokeStyle = L ? 'rgba(0,0,0,.12)' : 'rgba(255,255,255,.12)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x, y1); ctx.lineTo(x, y2); ctx.stroke();
+          ctx.strokeStyle = seq[Math.min(n - 1, 2 * k)].o.color + '30'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x, y1); ctx.lineTo(x, y2); ctx.stroke();
           [[2 * k, y1, d], [2 * k + 1, y2, -d]].forEach(([i, y, z]) => { if (i >= n) return; const e = seq[i]; pts.push({ it: e.it, x, y, z: -z, s: Math.max(2.4, Math.min(7, step * 0.8)) * (0.75 + 0.35 * (z + 1) / 2) }); }); }
-        ['#e6ff6a', '#ff6a00'].forEach((c, j) => { ctx.beginPath(); for (let k = 0; k <= pairs; k++) { const x = x0 + k * step + step / 2, a = k * 0.11 + ph, y = cy + (j ? -1 : 1) * Math.sin(a) * A; k ? ctx.lineTo(x, y) : ctx.moveTo(x, y); } ctx.strokeStyle = c + '55'; ctx.lineWidth = 2; ctx.stroke(); });
+        // strands take the colour of the gene (category) each base belongs to
+        [0, 1].forEach(j => { for (let k = 0; k < pairs; k++) { const e = seq[Math.min(n - 1, 2 * k + j)]; const xa = x0 + k * step + step / 2, xb = xa + step, aa = k * 0.11 + ph, ab = aa + 0.11, sg = j ? -1 : 1;
+          ctx.beginPath(); ctx.moveTo(xa, cy + sg * Math.sin(aa) * A); ctx.lineTo(xb, cy + sg * Math.sin(ab) * A); ctx.strokeStyle = e.o.color + (on.has(e.o.k) ? '88' : '22'); ctx.lineWidth = 2; ctx.stroke(); } });
         ctx.fillStyle = L ? '#555' : '#888'; ctx.font = '10px Inter,sans-serif'; ctx.fillText(n + ' bases · ' + ORBITS.filter(o => byOrbit[o.k]).length + ' genes · drag to slide, scroll to zoom', 14, 22);
         pts.sort((a, b) => b.z - a.z);
       } else {
