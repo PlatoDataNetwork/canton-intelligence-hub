@@ -54,7 +54,7 @@ export default function LiveHeroCard({ idx, ticks }: { idx: CipIdx | null; ticks
     <div className="flex flex-wrap items-center justify-between gap-2">
       <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
         <span className="text-2xl font-bold tracking-tight text-foreground">CIPX Index</span>
-        <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Live Pricing</span>
+        <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{idx?.liveError ? 'Last Stored Pricing' : 'Live Pricing'}</span>
       </div>
     </div>
     <div className="mt-3 flex flex-wrap items-center gap-3">

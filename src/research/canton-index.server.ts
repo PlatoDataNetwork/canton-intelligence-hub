@@ -23,8 +23,8 @@ function cgHeaders(): Record<string, string> {
   if (key) h["x-cg-demo-api-key"] = key;
   return h;
 }
-export async function fetchMarkets(): Promise<Market[]> {
-  const response = await fetch(`https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=${CANDIDATES.map(c => c.id).join(",")}&price_change_percentage=24h`, { headers: cgHeaders(), signal: AbortSignal.timeout(15_000) });
+export async function fetchMarkets(timeoutMs = 15_000): Promise<Market[]> {
+  const response = await fetch(`https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=${CANDIDATES.map(c => c.id).join(",")}&price_change_percentage=24h`, { headers: cgHeaders(), signal: AbortSignal.timeout(timeoutMs) });
   if (!response.ok) throw new Error(`Public market provider unavailable (${response.status})`);
   const rows = await response.json() as Market[];
   if (!Array.isArray(rows) || !rows.some(m => m.id === "canton-network")) throw new Error("Incomplete market response");
@@ -45,7 +45,7 @@ async function fetchPerpsOI(): Promise<Record<string, number>> {
  * serve the last good one instantly while a refresh runs, and never stack calls. */
 let memo: { at: number; value: Awaited<ReturnType<typeof buildIndex>> } | null = null;
 let inflight: Promise<Awaited<ReturnType<typeof buildIndex>>> | null = null;
-const FRESH_MS = 10_000, STALE_MS = 120_000;
+const FRESH_MS = 10_000, STALE_MS = 300_000;
 export async function cantonIndex(origin: string) {
   const age = memo ? Date.now() - memo.at : Infinity;
   if (memo && age < FRESH_MS) return memo.value;
@@ -56,14 +56,14 @@ export async function cantonIndex(origin: string) {
 async function buildIndex(origin: string) {
   const client = publicClient();
   // Archive read and live quotes are independent; fetch them together.
-  const livePromise = fetchMarkets().then(v => ({ v, e: false }), () => ({ v: [] as Market[], e: true }));
+  const livePromise = fetchMarkets(2500).then(v => ({ v, e: false }), () => ({ v: [] as Market[], e: true }));
+  const oiPromise = Promise.race([fetchPerpsOI(), new Promise<Record<string, number>>(resolve => setTimeout(() => resolve({}), 750))]);
   const { data: archived, error } = await client.from("cip_market_snapshots").select("day,captured_at,markets").order("day").limit(2000);
   if (error) throw new Error("Market archive could not be read");
   const { INCEPTION_DAY } = await import("./cip-math");
   const snapshots = ((archived ?? []) as unknown as Snapshot[]).filter(s => s.day >= INCEPTION_DAY);
   let live: Market[] = [], liveError = false;
   // Derivatives supplement the basket; never hold ready prices for this provider.
-  const oiPromise = Promise.race([fetchPerpsOI(), new Promise<Record<string, number>>(resolve => setTimeout(() => resolve({}), 1500))]);
   { const r = await livePromise; live = r.v; liveError = r.e; }
   const oi = await oiPromise;
   if (!snapshots.length && !live.length) throw new Error("No market observations available");
@@ -84,5 +84,5 @@ async function buildIndex(origin: string) {
   const history = referenceHistory;
   const cc = (history.prices['canton-network'] ?? []).flatMap(point => { const [t, p] = point; return typeof t === 'number' && typeof p === 'number' ? [{ d: new Date(t).toISOString().slice(0,10), p }] : []; });
   if (quotes["canton-network"]) cc.push({ d: today, p: quotes["canton-network"].current_price });
-  return { generated: new Date().toISOString(), rules: RULES, ...built, lastMarkets: undefined, cc, constituents, currentLevel, liveError, provisional: !snapshots.length, lastRebalance: last?.d ?? null, nextRebalance: new Date(Date.parse(today + "T00:00:00Z") + 86400_000).toISOString(), archivedDays: snapshots.length, token: { issued: false, reserveVerified: false, nav: null } };
+  return { generated: liveError ? basis.at(-1)?.captured_at ?? new Date().toISOString() : new Date().toISOString(), rules: RULES, ...built, lastMarkets: undefined, cc, constituents, currentLevel, liveError, provisional: !snapshots.length, lastRebalance: last?.d ?? null, nextRebalance: new Date(Date.parse(today + "T00:00:00Z") + 86400_000).toISOString(), archivedDays: snapshots.length, token: { issued: false, reserveVerified: false, nav: null } };
 }

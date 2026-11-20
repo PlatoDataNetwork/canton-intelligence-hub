@@ -2,6 +2,8 @@
 
 Build the uploaded platform brief on the existing TanStack + Lovable Cloud stack.
 
+- [x] Fix slow /app/index pricing: share requests, bound live-provider waits, show dated stored quotes, and verify the pricing screen.
+
 - [x] Data layer migration: projects, companies, repositories, signals, sources, research, whitepapers, calendar_events, agents, agent_runs, agent_memory, conversations, messages, message_sources, tags + junction tables (grants + RLS)
 - [x] Backfill: 765 projects from the registry, 1,371 signals + 449 sources from the feed, signals linked to projects, Canton Analyst registered in agents
 - [x] API routes: /api/public/health, /api/public/signals (paginated, filters), /api/public/projects (list + ?slug detail with repos/signals/whitepapers), /api/public/agents, /api/public/chat (conversation_id, last-20 history, SSE stream, persists messages + sources)

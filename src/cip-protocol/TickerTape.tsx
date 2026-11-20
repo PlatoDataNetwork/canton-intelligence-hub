@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { readCipFeedCache } from "./useCipIndexFeed";
+import { requestCipIndex } from './cip-feed-request';
 
 const UP = "#22c55e", DOWN = "#ef4444";
 type C = { symbol: string; price?: number | null; change24h?: number | null; units?: number };
@@ -22,7 +23,7 @@ export default function TickerTape() {
   const prev = useRef<Record<string, number>>({});
   useEffect(() => {
     let alive = true;
-    const load = () => fetch("/api/public/canton-index", { cache: "no-store" }).then((r) => (r.ok ? r.json() : null)).then((j) => {
+    const load = () => requestCipIndex().then((j) => {
       if (!alive || !j?.constituents) return;
       const out: Row[] = j.constituents.filter((c: C) => (c.units ?? 0) > 0 && (c.price ?? 0) > 0).map((c: C) => {
         const old = prev.current[c.symbol]; const p = c.price as number;

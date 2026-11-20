@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { readCipFeedCache } from "./useCipIndexFeed";
+import { requestCipIndex } from './cip-feed-request';
 
 /** One index member as published by /api/public/canton-index. */
 export type LiveConstituent = {
@@ -34,8 +35,7 @@ export function useLiveCip(intervalMs = 30_000) {
   useEffect(() => {
     let alive = true;
     const load = () =>
-      fetch("/api/public/canton-index", { cache: "no-store" })
-        .then((r) => (r.ok ? r.json() : null))
+      requestCipIndex()
         .then((j) => { if (alive && j) setData(j); })
         .catch(() => {});
     load();

@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { requestCipIndex } from './cip-feed-request';
 
 export type CipIdx = {
   generated: string;
@@ -50,7 +51,7 @@ let bootCompare: Promise<any> | null = null;
 let bootIndex: Promise<any> | null = null;
 if (hasWindow) {
   bootCompare = fetch("/api/public/cip-compare").then((r) => (r.ok ? r.json() : null)).catch(() => null);
-  bootIndex = fetch("/api/public/canton-index", { cache: "no-store" }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  bootIndex = requestCipIndex().catch(() => null);
 }
 
 /** Shared live index feed: paints the cached level instantly, seeds intraday observed readings, then polls the real level every 15s. */
@@ -65,8 +66,10 @@ export function useCipIndexFeed() {
       setTicks((cur) => [...j.ticks.map((x: any) => ({ t: Date.parse(x.ts), v: Number(x.extended) })).filter((p: Pt) => p.t >= start && Number.isFinite(p.v)), ...cur].sort((a, b) => a.t - b.t));
     };
     const applyIdx = (j: CipIdx | null) => {
-      if (!alive || !j || j.liveError || !Number.isFinite(j.currentLevel)) return;
+      if (!alive || !j || !Number.isFinite(j.currentLevel)) return;
       setIdx(j);
+      // Archived quotes are useful prices, but are not new intraday observations.
+      if (j.liveError) { writeCache(j.currentLevel, j.generated, ticks, j); return; }
       setTicks((cur) => {
         const next = [...cur, { t: Math.max(Date.now(), (cur.at(-1)?.t ?? 0) + 1), v: j.currentLevel }].slice(-MAX_TICKS);
         writeCache(j.currentLevel, j.generated, next, j);
@@ -75,7 +78,7 @@ export function useCipIndexFeed() {
     };
     if (bootCompare) { const p = bootCompare; bootCompare = null; p.then(applyTicks); }
     else fetch("/api/public/cip-compare").then((r) => (r.ok ? r.json() : null)).then(applyTicks).catch(() => {});
-    const load = () => fetch("/api/public/canton-index", { cache: "no-store" }).then((r) => (r.ok ? r.json() : null)).then(applyIdx).catch(() => {});
+    const load = () => requestCipIndex().then(applyIdx).catch(() => {});
     if (bootIndex) { const p = bootIndex; bootIndex = null; p.then(applyIdx); } else load();
     const t = setInterval(load, 15_000);
     return () => { alive = false; clearInterval(t); };

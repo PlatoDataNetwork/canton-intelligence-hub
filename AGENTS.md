@@ -72,3 +72,4 @@ use the editor.
 - Card text that is line-clamped is trimmed to whole words by `src/lib/fit-lines.ts` (called from `ResearchArchive` for feed cards) so narrow layouts never slice a word in half or show the clamp's ellipsis; re-run the fit on resize rather than relying on the CSS clamp alone.
 
 - Daily directory check: see src/registry-sync/AGENTS.md.
+- Native CIP price surfaces share one deduplicated, browser-cacheable request; render dated archived replies when live providers miss the short interactive deadline, without recording them as fresh intraday ticks. This prevents blank pricing and duplicate provider work.
