@@ -1,3 +1,6 @@
+import type React from "react";
+import { Link } from "@tanstack/react-router";
+import { CANDIDATES } from "@/research/cip-basket";
 import type { LiveConstituent } from "./useLiveCip";
 
 const UP = "var(--chart-up, #22c55e)", DOWN = "var(--chart-down, #ef4444)";
@@ -13,6 +16,9 @@ function Head({ kicker, title, text }: { kicker: string; title: string; text: st
   return <div className="mb-6 max-w-3xl"><p className="text-xs font-semibold text-primary">{kicker}</p><h2 className="mt-2 text-2xl font-bold sm:text-3xl">{title}</h2><p className="mt-3 text-sm text-muted-foreground">{text}</p></div>;
 }
 const Empty = () => <div className="h-40 animate-pulse rounded-xl border border-border/60 bg-muted/30" />;
+
+const assetId = (sym: string) => CANDIDATES.find((c) => c.symbol === sym)?.id;
+function assetLink(sym: string, label: React.ReactNode, cls = "hover:underline") { const id = assetId(sym); return id ? <Link to="/app/asset/$id" params={{ id }} className={cls}>{label}</Link> : label; }
 
 export function FundamentalsTab({ constituents }: { constituents: LiveConstituent[] }) {
   const h = held(constituents);
@@ -34,7 +40,7 @@ export function FundamentalsTab({ constituents }: { constituents: LiveConstituen
     <div className="mt-6 overflow-x-auto rounded-xl border border-border/60">
       <table className="w-full min-w-[720px] text-sm">
         <thead className="bg-muted/40 text-[11px] uppercase tracking-wide text-muted-foreground"><tr><th className="px-4 py-3 text-left!">Name</th><th className="px-4 py-3 text-left!">Symbol</th><th className="px-4 py-3 text-left!">Class</th><th className="px-4 py-3 text-right!">Price</th><th className="px-4 py-3 text-right!">Units</th><th className="px-4 py-3 text-right!">Target</th><th className="px-4 py-3 text-right!">Live</th><th className="px-4 py-3 text-right!">Drift</th></tr></thead>
-        <tbody>{h.map((c) => { const d = ((c.weight ?? 0) - (c.target ?? 0)) * 100; return <tr key={c.symbol} className="border-t border-border/60"><td className="px-4 py-2.5">{c.name ?? c.symbol}</td><td className="px-4 py-2.5 font-semibold text-primary">{c.symbol}</td><td className="px-4 py-2.5 text-muted-foreground">{c.native ? "Canton native" : "Registry"}</td><td className="px-4 py-2.5 text-right tabular-nums">{price(c.price)}</td><td className="px-4 py-2.5 text-right tabular-nums">{c.units != null ? c.units.toLocaleString("en-US", { maximumSignificantDigits: 6 }) : "—"}</td><td className="px-4 py-2.5 text-right tabular-nums">{pct((c.target ?? 0) * 100, false)}</td><td className="px-4 py-2.5 text-right tabular-nums">{pct((c.weight ?? 0) * 100, false)}</td><td className="px-4 py-2.5 text-right tabular-nums" style={{ color: tone(d) }}>{pct(d)}</td></tr>; })}</tbody>
+        <tbody>{h.map((c) => { const d = ((c.weight ?? 0) - (c.target ?? 0)) * 100; return <tr key={c.symbol} className="border-t border-border/60"><td className="px-4 py-2.5">{assetLink(c.symbol, c.name ?? c.symbol)}</td><td className="px-4 py-2.5 font-semibold text-primary">{c.symbol}</td><td className="px-4 py-2.5 text-muted-foreground">{c.native ? "Canton native" : "Registry"}</td><td className="px-4 py-2.5 text-right tabular-nums">{price(c.price)}</td><td className="px-4 py-2.5 text-right tabular-nums">{c.units != null ? c.units.toLocaleString("en-US", { maximumSignificantDigits: 6 }) : "—"}</td><td className="px-4 py-2.5 text-right tabular-nums">{pct((c.target ?? 0) * 100, false)}</td><td className="px-4 py-2.5 text-right tabular-nums">{pct((c.weight ?? 0) * 100, false)}</td><td className="px-4 py-2.5 text-right tabular-nums" style={{ color: tone(d) }}>{pct(d)}</td></tr>; })}</tbody>
       </table>
     </div>
     {out.length > 0 && <div className="mt-6 rounded-xl border border-border/60 bg-card p-4"><p className="text-sm font-semibold">Screened out</p><ul className="mt-3 grid gap-2 text-sm sm:grid-cols-2">{out.map((c) => <li key={c.symbol} className="flex justify-between gap-3"><span className="font-semibold">{c.symbol}</span><span className="text-right text-muted-foreground">{c.excluded}</span></li>)}</ul></div>}
@@ -63,7 +69,7 @@ export function PerformanceTab({ constituents, level }: { constituents: LiveCons
     <div className="mt-6 overflow-x-auto rounded-xl border border-border/60">
       <table className="w-full min-w-[640px] text-sm">
         <thead className="bg-muted/40 text-[11px] uppercase tracking-wide text-muted-foreground"><tr><th className="px-4 py-3 text-left!">Token</th><th className="px-4 py-3 text-right!">Price</th><th className="px-4 py-3 text-right!">24h</th><th className="px-4 py-3 text-right!">Since inception</th><th className="px-4 py-3 text-right!">Index contribution</th></tr></thead>
-        <tbody>{ranked.map((c) => { const k = contrib(c); return <tr key={c.symbol} className="border-t border-border/60"><td className="px-4 py-2.5"><span className="font-semibold text-primary">{c.symbol}</span> <span className="text-muted-foreground">{c.name}</span></td><td className="px-4 py-2.5 text-right tabular-nums">{price(c.price)}</td><td className="px-4 py-2.5 text-right tabular-nums" style={{ color: tone(c.change24h) }}>{pct(c.change24h)}</td><td className="px-4 py-2.5 text-right tabular-nums" style={{ color: tone(c.changeSinceInception) }}>{pct(c.changeSinceInception)}</td><td className="px-4 py-2.5 text-right tabular-nums" style={{ color: tone(k) }}>{k == null ? "—" : `${k >= 0 ? "+" : "−"}${Math.abs(k * 10).toFixed(2)} pts`}</td></tr>; })}</tbody>
+        <tbody>{ranked.map((c) => { const k = contrib(c); return <tr key={c.symbol} className="border-t border-border/60"><td className="px-4 py-2.5">{assetLink(c.symbol, <><span className="font-semibold text-primary">{c.symbol}</span> <span className="text-muted-foreground">{c.name}</span></>)}</td><td className="px-4 py-2.5 text-right tabular-nums">{price(c.price)}</td><td className="px-4 py-2.5 text-right tabular-nums" style={{ color: tone(c.change24h) }}>{pct(c.change24h)}</td><td className="px-4 py-2.5 text-right tabular-nums" style={{ color: tone(c.changeSinceInception) }}>{pct(c.changeSinceInception)}</td><td className="px-4 py-2.5 text-right tabular-nums" style={{ color: tone(k) }}>{k == null ? "—" : `${k >= 0 ? "+" : "−"}${Math.abs(k * 10).toFixed(2)} pts`}</td></tr>; })}</tbody>
       </table>
     </div>
     <p className="mt-3 text-[11px] text-muted-foreground">Index contribution ≈ target weight × token return × 1,000 base points; daily resets make this an approximation.</p>

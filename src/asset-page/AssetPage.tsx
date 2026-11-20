@@ -6,6 +6,7 @@ import { feedSlug } from "@/lib/feed-slug";
 import snapshot from "./asset-snapshot.json";
 import { annualVol, bollinger, ema, macd, maxDrawdown, rsi, sma, toCandles, type Candle } from "./indicators";
 import "./asset.css";
+import { useLiveCip } from "@/cip-protocol/useLiveCip";
 
 type Snap = { name?: string; tagline?: { text?: string } | null; desc?: string; logo?: string; website?: string; categories?: string[]; showcase?: string | null;
   github: { login: string; name?: string; avatar?: string; followers?: number; public_repos?: number; url: string; stars: number; forks: number; repos: { n: string; u: string; d: string; l?: string; s: number; f: number; p: string }[] }[] };
@@ -116,7 +117,11 @@ export function AssetPage({ id }: { id: string }) {
   }, [chart.data, ohlc.data, range, intraday]);
 
   const m = coin.data?.market_data ?? {};
-  const price = m.current_price?.usd as number | undefined;
+  const live = useLiveCip(15_000)?.constituents?.find((c) => c.symbol === cand.symbol);
+  const price = (live?.price ?? m.current_price?.usd) as number | undefined;
+  const chg24 = live?.change24h ?? m.price_change_percentage_24h;
+  const prevPrice = useRef<number | undefined>(undefined); const [flash, setFlash] = useState<"up" | "down" | null>(null);
+  useEffect(() => { const p = prevPrice.current; prevPrice.current = price; if (p != null && price != null && p !== price) { setFlash(price > p ? "up" : "down"); const t = setTimeout(() => setFlash(null), 900); return () => clearTimeout(t); } }, [price]);
   const yc = (yearly.data?.prices ?? []).map(([, p]) => p);
   const closes = candles.map((c) => c.c), r = rsi(closes), lastRsi = [...r].reverse().find((v) => v != null) ?? null;
   const s20 = sma(closes, 20).at(-1), s50 = sma(closes, 50).at(-1);
@@ -147,7 +152,7 @@ export function AssetPage({ id }: { id: string }) {
         <div><h1>{name} <small>{cand.symbol}</small></h1>
           <div className="as-tags">{coin.data?.market_cap_rank && <span>Rank #{coin.data.market_cap_rank}</span>}<span>{bucketLabel}</span>{cand.native && <span className="lime">Canton-native</span>}{snap?.categories?.slice(0, 2).map((c) => <span key={c}>{c}</span>)}</div></div>
       </div>
-      <div className="as-quote"><b>{usd(price)}</b><div>{pct(m.price_change_percentage_24h)} <small>24h</small></div>
+      <div className="as-quote"><b className={flash ? `as-flash-${flash}` : undefined}>{usd(price)}</b><div>{pct(chg24)} <small>24h</small></div>
         <small className="as-upd">{coin.data?.last_updated ? `CoinGecko · ${new Date(coin.data.last_updated).toLocaleString("en-US", { dateStyle: "medium", timeStyle: "short" })}` : coin.isError ? "Live quote unavailable — retrying shortly" : "Loading live quote…"}</small></div>
     </header>
 

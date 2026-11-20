@@ -1,3 +1,5 @@
+import { Link } from "@tanstack/react-router";
+import { CANDIDATES } from "@/research/cip-basket";
 import { useMemo, useState } from "react";
 import { Area, Bar, Cell, ComposedChart, Line, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { Button } from "@/components/ui/button";
@@ -144,7 +146,7 @@ export default function IndexDashboard({ ticks, level, constituents, generated, 
           const tW = tgt != null ? tgt * (tgt > 1 ? 1 : 100) : null, drift = tW != null ? c.w - tW : null;
           const share = inc ? (c.pts / ((level ?? CIP.base) - CIP.base)) * 100 : null;
           return <article key={c.sym} className="rounded-lg border border-border bg-card p-3" style={{ borderLeft: `3px solid ${tone(c.inc) ?? "var(--border)"}` }}>
-            <div className="flex items-start justify-between gap-2"><div className="min-w-0"><p className="truncate text-sm font-bold">{c.name}</p><p className="text-[11px] text-muted-foreground">#{i + 1} · {c.sym}{c.native && <span className="ml-1 rounded bg-primary/15 px-1 text-[9px] text-primary">native</span>}</p></div><div className="text-right"><p className="text-sm font-bold tabular-nums">{price(c.price)}</p><p className="text-[11px] font-semibold tabular-nums" style={{ color: tone(c.ch) }}>{pct(c.ch)} 24h</p></div></div>
+            <div className="flex items-start justify-between gap-2"><div className="min-w-0"><p className="truncate text-sm font-bold">{(() => { const cand = CANDIDATES.find((x) => x.symbol === c.sym); return cand ? <Link to="/app/asset/$id" params={{ id: cand.id }} className="hover:underline">{c.name}</Link> : c.name; })()}</p><p className="text-[11px] text-muted-foreground">#{i + 1} · {c.sym}{c.native && <span className="ml-1 rounded bg-primary/15 px-1 text-[9px] text-primary">native</span>}</p></div><div className="text-right"><p className="text-sm font-bold tabular-nums">{price(c.price)}</p><p className="text-[11px] font-semibold tabular-nums" style={{ color: tone(c.ch) }}>{pct(c.ch)} 24h</p></div></div>
             <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-muted"><div className="h-full" style={{ width: `${Math.min(100, c.w * (c.sym === "CC" ? 1 : 4))}%`, background: c.sym === "CC" ? "var(--primary)" : "var(--muted-foreground)" }} /></div>
             <dl className="mt-2 grid grid-cols-3 gap-x-2 gap-y-1.5 text-[11px]">
               <Stat k="Weight" v={`${c.w.toFixed(2)}%`} />

@@ -101,3 +101,7 @@ html[data-theme=light] .as-rsi{stroke:var(--blue)}
 .as-repos small{font-size:11px;color:var(--ink2)}
 @media (max-width:1100px){.as-sig,.as-gh-k{grid-template-columns:repeat(3,1fr)}.as-repos{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:800px){.as-grid2,.as-grid2.wide{grid-template-columns:1fr}.as-quote{text-align:left}.as-ovs{margin-left:0}.as-repos{grid-template-columns:1fr}.as-sig,.as-gh-k{grid-template-columns:repeat(2,1fr)}.as-card{padding:18px 16px}}
+
+.as-flash-up{color:#22c55e;transition:color .2s}
+.as-flash-down{color:#ef4444;transition:color .2s}
+.as-quote b{transition:color .6s}
