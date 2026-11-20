@@ -13,7 +13,7 @@ const HEADER_LINKS = [
   { to: "/app/index", label: "Canton Index", app: true },
   { to: "/research", label: "Research" },
   { to: "/intelligence", label: "Intelligence" },
-  { to: "/ask", label: "Ask" },
+  { to: "/app/analyst", label: "Ask", app: true },
   { to: "/app/graph", label: "MindMap", app: true },
   { to: "/api-docs", label: "API" },
 ] as const;
