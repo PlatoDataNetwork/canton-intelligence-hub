@@ -1064,7 +1064,7 @@ function research(sub) {
   if (d) {
     view.innerHTML = `<div class="eyebrow"><a href="#/research">Research</a> / ${esc(d.kind)}</div><h1>${esc(d.title)}</h1>
     <p class="lede">${esc(d.author)} · ${esc(d.date)}</p>
-    <div style="margin:-6px 0 18px"><button class="action-btn primary" type="button" id="rsPdf" disabled>Download PDF ↓</button></div>
+    ${d.kind === 'Deep Dive' ? '' : `<div style="margin:-6px 0 18px"><button class="action-btn primary" type="button" id="rsPdf" disabled>Download PDF ↓</button></div>`}
     <article class="rs-article"><p class="src">Loading article…</p></article>`;
     const art = view.querySelector('.rs-article');
     fetch(CIH.abs(d.file) + '?v=3').then(r => { if (!r.ok) throw 0; return r.text(); }).then(h => { art.innerHTML = h; const pb = view.querySelector('#rsPdf'); if (pb) { pb.disabled = false; pb.onclick = () => window.CantonPDF?.doc({ title: esc(d.title), kicker: `Canton Signals · ${esc(d.kind)}`, subtitle: esc(d.desc || ''), meta: [esc(d.author || 'Infiniti Research'), esc(d.date || ''), esc(d.sector || '')], body: art.innerHTML }); } art.querySelectorAll('a[href^="http"]').forEach(a => { a.target = '_blank'; a.rel = 'noopener noreferrer'; }); }).catch(() => { art.innerHTML = '<p class="src">The article could not be loaded. Refresh to try again.</p>'; });
