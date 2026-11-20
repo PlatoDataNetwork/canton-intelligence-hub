@@ -124,7 +124,7 @@ export function CipReferenceChart() {
 const UP = "#22c55e", DOWN = "#ef4444";
 /* Live weighted contribution: each holding's index points now, and points gained or lost since the last daily reset. */
 function WeightedContribution({ live }: { live: LiveCip | null }) {
-  const [view, setView] = useState<"all" | "gainers" | "losers" | "top">("all");
+  const [view, setView] = useState<"all" | "gainers" | "losers" | "top">("gainers");
   const [q, setQ] = useState("");
   const all = useMemo(() => (live?.constituents ?? []).filter((c) => (c.units ?? 0) > 0 && (c.price ?? 0) > 0 && c.changeSinceInception != null).map((c) => {
     const value = (c.units as number) * (c.price as number);
