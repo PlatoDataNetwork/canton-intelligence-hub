@@ -50,16 +50,16 @@ export default function LiveHeroCard({ idx, ticks }: { idx: CipIdx | null; ticks
   const day = (t: number) => new Date(t).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
   const stamp = (t: number) => (bucket.key === "1d" ? day(t) : time(t));
 
-  return <div className="rounded-lg border border-border/60 bg-card p-6">
+  return <div className="@container rounded-lg border border-border/60 bg-card p-6">
     <div className="flex flex-wrap items-center justify-between gap-2">
       <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
         <span className="text-2xl font-bold tracking-tight text-foreground">CIPX Index</span>
         <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{idx?.liveError ? 'Last Stored Pricing' : 'Live Pricing'}</span>
       </div>
     </div>
-    <div className="mt-3 flex flex-wrap items-center gap-3">
-      <span className="flex h-[1.15em] items-center overflow-hidden text-6xl font-bold leading-none tabular-nums transition-colors duration-500 sm:text-7xl" style={{ color: level != null ? color : undefined }}>{shown != null ? <Odometer value={fmt(target ?? shown)} /> : "—"}<span className={`ml-2 shrink-0 self-center text-3xl transition-opacity duration-300 ${flash ? "opacity-100" : "opacity-0"}`} aria-hidden>{flash === "down" ? "▼" : "▲"}</span></span>
-      <span className="text-base font-semibold tabular-nums" style={{ color: day24 ? (day24.change >= 0 ? UP : DOWN) : undefined }}>{day24 ? `${sign(day24.change)} (${sign(day24.changePct)}%)` : "—"}<span className="ml-1 text-xs font-medium text-muted-foreground">Last 24h</span></span>
+    <div className="mt-3 flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
+      <span className="flex h-[1.15em] items-center overflow-hidden text-[clamp(40px,13cqw,72px)] font-bold leading-none tabular-nums transition-colors duration-500" style={{ color: level != null ? color : undefined }}>{shown != null ? <Odometer value={fmt(target ?? shown)} /> : "—"}<span className={`ml-2 shrink-0 self-center text-[0.45em] transition-opacity duration-300 ${flash ? "opacity-100" : "opacity-0"}`} aria-hidden>{flash === "down" ? "▼" : "▲"}</span></span>
+      <span className="shrink-0 text-sm font-semibold tabular-nums" style={{ color: day24 ? (day24.change >= 0 ? UP : DOWN) : undefined }}>{day24 ? `${sign(day24.change)} (${sign(day24.changePct)}%)` : "—"}<span className="ml-1 text-xs font-medium text-muted-foreground">Last 24h</span></span>
     </div>
     {day24 && <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 rounded-lg border border-border/60 bg-muted/20 px-4 py-2.5 text-xs tabular-nums">
       <span className="font-semibold uppercase tracking-wide text-muted-foreground">Last 24 data</span>
