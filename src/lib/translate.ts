@@ -41,8 +41,17 @@ function pick(code: string, tries = 40) {
 }
 
 export function setLanguage(code: string) {
-  if (code === currentLang()) return;
-  writeCookie(code === "en" ? null : `/en/${code}`);
+  const translated = /translated-(ltr|rtl)/.test(document.documentElement.className);
+  if (code === currentLang() && !(code === "en" && translated)) return;
+  if (code === "en") {
+    // Google's select can't reliably restore the original text; clear every cookie variant and reload.
+    writeCookie(null);
+    document.cookie = "googtrans=/en/en;path=/";
+    window.dispatchEvent(new CustomEvent("ci:lang", { detail: code }));
+    location.reload();
+    return;
+  }
+  writeCookie(`/en/${code}`);
   ensureTranslator();
   pick(code);
   window.dispatchEvent(new CustomEvent("ci:lang", { detail: code }));
