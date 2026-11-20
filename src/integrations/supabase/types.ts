@@ -1091,6 +1091,36 @@ export type Database = {
         }
         Relationships: []
       }
+      tour_access: {
+        Row: {
+          id: number
+          pass_hash: string
+        }
+        Insert: {
+          id?: number
+          pass_hash: string
+        }
+        Update: {
+          id?: number
+          pass_hash?: string
+        }
+        Relationships: []
+      }
+      tour_removed: {
+        Row: {
+          removed_at: string
+          src: string
+        }
+        Insert: {
+          removed_at?: string
+          src: string
+        }
+        Update: {
+          removed_at?: string
+          src?: string
+        }
+        Relationships: []
+      }
       whitepapers: {
         Row: {
           abstract: string
@@ -1157,6 +1187,11 @@ export type Database = {
       }
       open_cipx_voucher: { Args: { _project_id: string }; Returns: Json }
       ready_article_urls: { Args: never; Returns: string[] }
+      tour_check: { Args: { _pass: string }; Returns: boolean }
+      tour_set_removed: {
+        Args: { _pass: string; _removed: boolean; _src: string }
+        Returns: boolean
+      }
     }
     Enums: {
       [_ in never]: never
