@@ -69,7 +69,10 @@ export function useCipIndexFeed() {
       if (!alive || !j || !Number.isFinite(j.currentLevel)) return;
       setIdx(j);
       // Archived quotes are useful prices, but are not new intraday observations.
-      if (j.liveError) { writeCache(j.currentLevel, j.generated, ticks, j); return; }
+      if (j.liveError) {
+        setTicks(cur => { writeCache(j.currentLevel, j.generated, cur, j); return cur; });
+        return;
+      }
       setTicks((cur) => {
         const next = [...cur, { t: Math.max(Date.now(), (cur.at(-1)?.t ?? 0) + 1), v: j.currentLevel }].slice(-MAX_TICKS);
         writeCache(j.currentLevel, j.generated, next, j);

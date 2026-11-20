@@ -1,6 +1,7 @@
 // @ts-nocheck
 import { useEffect, useRef, useState } from "react";
 import { readCipFeedCache } from "@/cip-protocol/useCipIndexFeed";
+import { requestCipIndex } from '@/cip-protocol/cip-feed-request';
 import { mark } from "./portfolio-math";
 import { Card, CardContent } from "@/sip/components/ui/card";
 import { Badge } from "@/sip/components/ui/badge";
@@ -15,7 +16,7 @@ export default function LivePortfolio({ data: given, updated: givenAt }: { data?
   useEffect(() => {
     if (given !== undefined) return;
     let alive = true;
-    const load = () => fetch("/api/public/canton-index", { cache: "no-store" }).then((r) => (r.ok ? r.json() : null)).then((j) => { if (alive && j?.constituents) { setOwn(j); setOwnAt(new Date()); } }).catch(() => {});
+    const load = () => requestCipIndex().then((j) => { if (alive && j?.constituents) { setOwn(j); setOwnAt(new Date(j.generated)); } }).catch(() => {});
     load(); const t = setInterval(load, 10_000);
     return () => { alive = false; clearInterval(t); };
   }, [given]);
@@ -45,7 +46,7 @@ export default function LivePortfolio({ data: given, updated: givenAt }: { data?
     <Card className="border-border/60"><CardContent className="p-5 sm:p-6">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">Live run · $1M deployed at the CIP formula</div>
-        <Badge variant="outline" className="text-[10px]">Day {day} · started {pf.start_date} · prices every 10s</Badge>
+        <Badge variant="outline" className="text-[10px]">Day {day} · started {pf.start_date} · {data.liveError ? 'last stored prices' : 'prices every 10s'}</Badge>
       </div>
       <div className="mt-4 grid gap-4 sm:grid-cols-4">
         <div><div className="text-[11px] text-muted-foreground">Portfolio value</div><div className="text-2xl font-bold tabular-nums">${f(value)}</div></div>

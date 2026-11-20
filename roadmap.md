@@ -3,6 +3,7 @@
 Build the uploaded platform brief on the existing TanStack + Lovable Cloud stack.
 
 - [x] Fix slow /app/index pricing: share requests, bound live-provider waits, show dated stored quotes, and verify the pricing screen.
+- [x] Sweep remaining CIP pricing surfaces: classic Index/Explorer/Overview, CIPX variant, modeled portfolio, comparison history, deck and Analyst; preserve stored observations and fixed portfolio entries. Browser-verified index variants, Explorer and portfolio; code-reviewed Overview, deck, Analyst, company Market, daily capture, history script and storage definitions.
 
 - [x] Data layer migration: projects, companies, repositories, signals, sources, research, whitepapers, calendar_events, agents, agent_runs, agent_memory, conversations, messages, message_sources, tags + junction tables (grants + RLS)
 - [x] Backfill: 765 projects from the registry, 1,371 signals + 449 sources from the feed, signals linked to projects, Canton Analyst registered in agents

@@ -7,10 +7,10 @@ export const Route = createFileRoute("/api/public/cip-compare")({
     try {
       const { publicClient, fetchMarkets, CANDIDATES } = await import("@/research/canton-index.server");
       const { analyse, pureCandidates, extendedCandidates } = await import("@/cip-compare/compare-math");
+      const livePromise = fetchMarkets(2500).then(rows => Object.fromEntries(rows.map(m => [m.id, m])), () => ({}));
       const { data, error } = await publicClient().from("cip_market_snapshots").select("day,captured_at,markets").order("day").limit(2000);
       if (error) throw new Error("archive unreadable");
-      let live: Record<string, any> = {};
-      try { live = Object.fromEntries((await fetchMarkets()).map((m) => [m.id, m])); } catch { /* fall back to last close */ }
+      const live: Record<string, any> = await livePromise;
       const { INCEPTION_DAY } = await import("@/research/cip-math");
       const snaps = ((data ?? []) as any[]).filter((s) => s.day >= INCEPTION_DAY);
       const pure = analyse(snaps, pureCandidates(CANDIDATES), live), extended = analyse(snaps, extendedCandidates(CANDIDATES), live);

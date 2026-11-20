@@ -11,6 +11,7 @@ import { Badge } from "@/sip/components/ui/badge";
 import { Button } from "@/sip/components/ui/button";
 import LivePortfolio from "@/cip-live/LivePortfolio";
 import { readCipFeedCache } from "@/cip-protocol/useCipIndexFeed";
+import { requestCipIndex } from '@/cip-protocol/cip-feed-request';
 
 const fmt = (n, d = 2) => (n == null || !isFinite(n) ? "—" : n.toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d }));
 const usd = (n) => (n == null ? "—" : n >= 1e9 ? `$${fmt(n / 1e9)}B` : n >= 1e6 ? `$${fmt(n / 1e6)}M` : n >= 1e3 ? `$${fmt(n / 1e3)}K` : `$${fmt(n)}`);
@@ -78,7 +79,7 @@ export default function CantonSipIndex() {
   useEffect(() => {
     let alive = true;
     const load = async () => {
-      try { const r = await fetch("/api/public/canton-index", { cache: "no-store" }); if (!r.ok) throw 0; const j = await r.json(); if (alive) { setData(j); setNow(new Date()); setError(false); } }
+      try { const j = await requestCipIndex(); if (!j) throw new Error('Prices unavailable'); if (alive) { setData(j); setNow(new Date(j.generated)); setError(j.liveError); } }
       catch { if (alive) setError(true); }
     };
     load(); const t = setInterval(load, 30_000);
@@ -119,7 +120,7 @@ export default function CantonSipIndex() {
               <Card className="border-border/60 bg-card/80 backdrop-blur">
                 <CardContent className="p-6">
                   <div className="flex items-center justify-between">
-                    <span className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">CIPX Index · live</span>
+                    <span className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">CIPX Index · {data?.liveError ? 'last stored prices' : 'live'}</span>
                     {view && <Badge variant="outline" className={`text-[10px] font-semibold ${view.sent.tone === "bull" ? "border-emerald-500/40 text-emerald-500" : view.sent.tone === "bear" ? "border-red-500/40 text-red-500" : "text-muted-foreground"}`}><Sparkles className="mr-1 h-3 w-3" />{view.sent.label} · {view.s} · Composite</Badge>}
                   </div>
                   <div className="mt-3 flex flex-wrap items-baseline gap-3">

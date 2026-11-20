@@ -1299,7 +1299,7 @@ function route() {
 const softJson = u => fetch(u, { cache: 'no-store', signal: AbortSignal.timeout(20_000) }).then(r => (r.ok ? r.json() : null)).catch(() => null);
 // Seed from the feed cache so overview index figures paint instantly on revisit.
 try { const c = JSON.parse(localStorage.getItem('cip-index-feed-v1') || 'null'); if (c?.payload?.constituents) IX = c.payload; } catch (e) {}
-softJson('/api/public/canton-index').then(ix => { IX = ix; updateOverviewIndex(); });
+(window.CantonIndex ? window.CantonIndex.load() : softJson('/api/public/canton-index')).then(ix => { if (ix) { IX = ix; updateOverviewIndex(); } }).catch(() => {});
 softJson(CIH.abs('data/canton-index-history.json')).then(ixh => { IXH = ixh; updateOverviewIndex(); });
 softJson(CIH.abs('data/developers-summary.json')).then(d => { DEV = d; updateOverviewDevelopers(); });
 const regFull = softJson('/api/public/registry-additions');

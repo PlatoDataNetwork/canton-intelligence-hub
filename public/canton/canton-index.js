@@ -5,13 +5,19 @@
   // Seed from the feed cache written by the React index page so the level paints instantly on revisit.
   try { const c = JSON.parse(localStorage.getItem('cip-index-feed-v1') || 'null'); if (c?.payload?.constituents) data = { loaded: Date.now(), value: c.payload, seeded: true }; } catch (e) {}
   const load = () => {
-    // A seeded value paints once, instantly; a background fetch refreshes it for the next render.
-    if (data?.seeded) {
-      const v = data.value; data = null;
-      fetch(API).then(r => r.ok ? r.json() : null).then(j => { if (j) data = { loaded: Date.now(), value: j }; }).catch(() => {});
-      return Promise.resolve(v);
-    }
-    return data && Date.now() - data.loaded < 300000 ? Promise.resolve(data.value) : (pending ||= fetch(API).then(async r => { const j = await r.json(); if (!r.ok) throw Error(j.error || 'Unavailable'); data = { loaded: Date.now(), value: j }; return j; }).finally(() => pending = null));
+    if (data && !data.seeded && Date.now() - data.loaded < 15000) return Promise.resolve(data.value);
+    pending ||= fetch(API, { signal: AbortSignal.timeout(10000) }).then(async r => {
+      const j = await r.json(); if (!r.ok) throw Error(j.error || 'Unavailable');
+      data = { loaded: Date.now(), value: j };
+      try {
+        const old = JSON.parse(localStorage.getItem('cip-index-feed-v1') || 'null');
+        localStorage.setItem('cip-index-feed-v1', JSON.stringify({ level: j.currentLevel, generated: j.generated, payload: j, ticks: old?.ticks || [] }));
+      } catch (e) {}
+      return j;
+    }).finally(() => pending = null);
+    // Keep prior prices visible throughout refresh, including slow or failed reads.
+    if (data) { pending.catch(() => {}); return Promise.resolve(data.value); }
+    return pending;
   };
   const money = v => v == null ? '—' : '$' + (v >= 1e9 ? (v / 1e9).toFixed(2) + 'B' : v >= 1e6 ? (v / 1e6).toFixed(2) + 'M' : v >= 1e3 ? (v / 1e3).toFixed(1) + 'K' : v >= 1 ? v.toFixed(2) : v.toPrecision(4));
   const pct = v => v == null || !isFinite(v) ? '—' : `<span class="${v >= 0 ? 'ix-positive' : 'ix-negative'}">${v >= 0 ? '+' : ''}${v.toFixed(2)}%</span>`;

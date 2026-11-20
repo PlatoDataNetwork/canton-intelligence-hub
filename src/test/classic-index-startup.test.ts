@@ -20,6 +20,18 @@ describe('Classic Index startup', () => {
     });
     windowMock.CantonIndex?.render({ view, esc: (value: unknown) => String(value) });
     await vi.waitFor(() => expect(view.querySelector('.ix-summary .ix-stat b')?.textContent).toBe('950.00'));
-    expect(fetch).toHaveBeenCalledWith('/api/public/canton-index');
+    expect(fetch).toHaveBeenCalledWith('/api/public/canton-index', expect.objectContaining({ signal: expect.anything() }));
+  });
+  it('keeps cached prices available for repeated reads during a slow refresh', async () => {
+    const payload = { currentLevel: 973.12, constituents: [], generated: '2026-11-20T08:23:00Z' };
+    const fetch = vi.fn(() => new Promise(() => {}));
+    const windowMock: { CantonIndex?: { load: () => Promise<typeof payload> } } = {};
+    runInNewContext(readFileSync('public/canton/canton-index.js', 'utf8'), {
+      window: windowMock, fetch, AbortSignal,
+      localStorage: { getItem: () => JSON.stringify({ payload }) },
+    });
+    expect((await windowMock.CantonIndex?.load())?.currentLevel).toBe(973.12);
+    expect((await windowMock.CantonIndex?.load())?.currentLevel).toBe(973.12);
+    expect(fetch).toHaveBeenCalledTimes(1);
   });
 });
