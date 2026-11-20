@@ -49,9 +49,11 @@ type ArchiveProps = {
   footLabel?: string;
   /** Fixed right-hand footer label for feed cards (replaces the date). */
   footRight?: string;
+  /** Feed cards per row on wide screens (default 2). */
+  feedCols?: 2 | 3;
 };
 
-export function ResearchArchive({ items, title = "Infiniti Research.", lede = "Long-form research on the Canton Network, institutional tokenization and real-world assets.", head = "RESEARCH PAPERS", placeholder = "Search topics...", storageKey = "ci-research-view", base = "research", art = "birds", hrefFor, sourceDateFor = "", footDate = true, card = "default", footLabel = "Canton Signals", footRight }: ArchiveProps) {
+export function ResearchArchive({ items, title = "Infiniti Research.", lede = "Long-form research on the Canton Network, institutional tokenization and real-world assets.", head = "RESEARCH PAPERS", placeholder = "Search topics...", storageKey = "ci-research-view", base = "research", art = "birds", hrefFor, sourceDateFor = "", footDate = true, card = "default", footLabel = "Canton Signals", footRight, feedCols = 2 }: ArchiveProps) {
   const [q, setQ] = useState("");
   const [cat, setCat] = useState("");
   const [src, setSrc] = useState("");
@@ -134,7 +136,7 @@ export function ResearchArchive({ items, title = "Infiniti Research.", lede = "L
           </button>
         </div>
       </div>
-      <div ref={gridRef} className={view === "grid" ? (feed ? "ra-grid ra-feed-grid" : "ra-grid") : "ra-list"}>
+      <div ref={gridRef} className={view === "grid" ? (feed ? `ra-grid ra-feed-grid${feedCols === 3 ? " ra-feed-grid-3" : ""}` : "ra-grid") : "ra-list"}>
         {slice.map((x, idx) => {
           const eager = idx < 4;
           const [aFirst, ...aRest] = (x.author.includes("|") ? x.author.split("|") : x.author.split(" ")).map((s) => s.trim());
