@@ -94,7 +94,7 @@ function Bar({ lo, hi, v, l, r }: { lo: number; hi: number; v: number; l: string
 
 type Feed = { items: { url: string; title: string; description?: string; host?: string; project_ids?: string[]; published_at?: string }[] };
 
-export function AssetPage({ id }: { id: string }) {
+export function AssetPage({ id, embedded = false }: { id: string; embedded?: boolean }) {
   const cand = CANDIDATES.find((c) => c.id === id)!;
   const snap = cand.pid ? SNAP[cand.pid] : undefined;
   const [range, setRange] = useState<Range>("30");
@@ -145,7 +145,7 @@ export function AssetPage({ id }: { id: string }) {
   const toggle = (k: Overlay) => setOverlays((s) => { const n = new Set(s); n.has(k) ? n.delete(k) : n.add(k); return n; });
 
   return <div className="as">
-    <Link to="/app/index" className="as-back">← CIPX Index constituents</Link>
+    {!embedded && <Link to="/app/index" className="as-back">← CIPX Index constituents</Link>}
     <header className="as-head">
       <div className="as-id">
         {(coin.data?.image?.large || snap?.logo) && <img src={coin.data?.image?.large || snap?.logo} alt="" width={64} height={64} />}

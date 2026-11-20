@@ -17,6 +17,9 @@ import { FundamentalsTab, PerformanceTab } from "./IndexTabs";
 import CipSensitivityPanel from "./CipSensitivityPanel";
 import TickerTape from "./TickerTape";
 import LiveHeroCard from "./LiveHeroCard";
+import { ConstituentPricingOverlay } from "./ConstituentPricingOverlay";
+import { CANDIDATES } from "@/research/cip-basket";
+import { Link as AssetLink } from "@tanstack/react-router";
 import LivePortfolio from "@/cip-live/LivePortfolio";
 
 
@@ -35,7 +38,7 @@ function ConstituentGrid() {
     <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
       {held.length === 0 && Array.from({ length: 10 }).map((_, k) => <div key={k} className="h-36 animate-pulse rounded-xl border border-border/60 bg-muted/30" />)}
       {held.map((c) => { const anchor = c.symbol === "CC"; const w = c.weight ?? c.target ?? 0; return (
-        <div key={c.symbol} className={`group relative flex flex-col overflow-hidden rounded-xl border p-3 transition-colors hover:border-primary/60 sm:p-4 ${anchor ? "col-span-2 border-primary/50 bg-primary/5" : "border-border/60 bg-card"}`}>
+        <AssetLink to="/app/asset/$id" params={{ id: c.id ?? CANDIDATES.find((a) => a.symbol === c.symbol)?.id ?? c.symbol }} key={c.symbol} className={`group relative flex flex-col overflow-hidden rounded-xl border p-3 transition-colors hover:border-primary/60 sm:p-4 ${anchor ? "col-span-2 border-primary/50 bg-primary/5" : "border-border/60 bg-card"}`}>
           <div className="flex items-start justify-between gap-2">
             <div className="flex min-w-0 items-center gap-2">
               <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-border bg-background text-[10px] font-bold text-primary">{c.symbol.slice(0, 4)}</span>
@@ -49,7 +52,7 @@ function ConstituentGrid() {
             <div className="flex justify-between text-[10px] text-muted-foreground"><span>Weight</span><span className="tabular-nums text-foreground">{pct(w)}</span></div>
             <div className="mt-1 h-1 overflow-hidden rounded-full bg-muted"><div className="h-full rounded-full bg-primary" style={{ width: `${Math.min(100, w * 100 * (anchor ? 1 : 25))}%` }} /></div>
           </div>
-        </div>); })}
+        </AssetLink>); })}
     </div>
   </section>;
 }
@@ -128,7 +131,7 @@ export default function CipIndexExperience() {
           <CipIndexCharts showContribution={false} />
         </Block>}
         {tab === "technicals" && <div className="-mx-4 sm:-mx-6"><IndexDashboard ticks={ticks} level={level} constituents={constituents} generated={idx?.generated} lastRebalance={idx?.lastRebalance} afterMomentum={<div className="mt-3"><CipSensitivityPanel /></div>} /></div>}
-        {tab === "constituents" && <Block><section><div className="mb-4 flex items-center gap-3"><Activity className="h-4 w-4 text-primary" /><h2 className="text-xs font-semibold text-muted-foreground">CIPX Index — Live Pricing</h2><div className="h-px flex-1 bg-border" /></div><LiveHeroCard idx={idx} ticks={ticks} /></section><section><div className="mb-4 flex items-center gap-3"><Activity className="h-4 w-4 text-primary" /><h2 className="text-xs font-semibold text-muted-foreground">CIPX Index — Constituent Reference Chart</h2><div className="h-px flex-1 bg-border" /></div><CipReferenceChart /></section><section><div className="mb-4 flex items-center gap-3"><Activity className="h-4 w-4 text-primary" /><h2 className="text-xs font-semibold text-muted-foreground">Live Run $1M</h2><div className="h-px flex-1 bg-border" /></div><LivePortfolio /></section><CipContribution /><ConstituentGrid /></Block>}
+        {tab === "constituents" && <ConstituentPricingOverlay><Block><section><div className="mb-4 flex items-center gap-3"><Activity className="h-4 w-4 text-primary" /><h2 className="text-xs font-semibold text-muted-foreground">CIPX Index — Live Pricing</h2><div className="h-px flex-1 bg-border" /></div><LiveHeroCard idx={idx} ticks={ticks} /></section><section><div className="mb-4 flex items-center gap-3"><Activity className="h-4 w-4 text-primary" /><h2 className="text-xs font-semibold text-muted-foreground">CIPX Index — Constituent Reference Chart</h2><div className="h-px flex-1 bg-border" /></div><CipReferenceChart /></section><section><div className="mb-4 flex items-center gap-3"><Activity className="h-4 w-4 text-primary" /><h2 className="text-xs font-semibold text-muted-foreground">Live Run $1M</h2><div className="h-px flex-1 bg-border" /></div><LivePortfolio constituentView /></section><CipContribution /><ConstituentGrid /></Block></ConstituentPricingOverlay>}
         {tab === "fundamentals" && <FundamentalsTab constituents={constituents} />}
         {tab === "performance" && <PerformanceTab constituents={constituents} level={level} />}
         {tab === "live-run" && <LivePortfolio />}

@@ -4,6 +4,9 @@ import { requestCipIndex } from './cip-feed-request';
 
 /** One index member as published by /api/public/canton-index. */
 export type LiveConstituent = {
+  id?: string;
+  marketCap?: number | null;
+  volume?: number | null;
   symbol: string;
   name?: string;
   native?: boolean;

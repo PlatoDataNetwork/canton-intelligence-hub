@@ -1,4 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
+import { Link } from "@tanstack/react-router";
+import { CANDIDATES } from "@/research/cip-basket";
 import { Activity, Download, GitCompareArrows, Scale } from "lucide-react";
 import { Area, Bar, BarChart, CartesianGrid, Cell, ComposedChart, Line, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { Button } from "@/components/ui/button";
@@ -159,7 +161,7 @@ function WeightedContribution({ live }: { live: LiveCip | null }) {
         <Bar dataKey="pts" isAnimationActive={false}>{rows.map((r) => <Cell key={r.symbol} fill={r.pts >= 0 ? UP : DOWN} />)}</Bar>
       </BarChart></ResponsiveContainer>}
     </div>
-    <div className="mt-4 hidden flex-wrap gap-2 sm:flex">{rows.map((r) => <Badge variant="outline" key={r.symbol} className="tabular-nums">{r.symbol} · {(r.weight * 100).toFixed(2)}%</Badge>)}</div>
+    <div className="mt-4 hidden flex-wrap gap-2 sm:flex">{rows.map((r) => <Button asChild variant="outline" size="sm" key={r.symbol} className="h-7 px-2 text-xs tabular-nums"><Link to="/app/asset/$id" params={{ id: CANDIDATES.find((a) => a.symbol === r.symbol)?.id ?? r.symbol }}>{r.symbol} · {(r.weight * 100).toFixed(2)}%</Link></Button>)}</div>
   </div>;
 }
 

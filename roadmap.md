@@ -1,5 +1,10 @@
 # Roadmap
 
+## Constituent pricing overlays
+- [x] Open constituent cards and table links in individual pricing overlays.
+- [x] Only in Constituents: reorder live-run columns to Name, Symbol, Market Cap, CIPX Ranking, Price, Volume; limit prices to three decimals.
+- [x] Test market-cap ranking and verify desktop/mobile overlay flows.
+
 ## GRT removal (Bryan, 20 Nov 2026)
 
 - [x] Remove The Graph (GRT) holding from the stored $1M live run; spread its day-1 allocation across the other 24 names (CC stays 50%).
