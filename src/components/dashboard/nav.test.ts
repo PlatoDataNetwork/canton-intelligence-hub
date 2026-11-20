@@ -19,6 +19,13 @@ describe("navKey", () => {
     expect(navKey("research")).toBe("research");
   });
 
+  it("swaps Adoption and Signals between the Signals & Events and Analytics groups", () => {
+    const events = NAV_GROUPS.find(([g]) => g === "Signals & Events")?.[1];
+    const analytics = NAV_GROUPS.find(([g]) => g === "Analytics")?.[1];
+    expect(events?.[0]).toEqual(["adoption", "Adoption"]);
+    expect(analytics?.[0]).toEqual(["feed", "Signals"]);
+  });
+
   it("maps every other page to its own section", () => {
     expect(navKey("showcase")).toBe("showcase");
     expect(navKey("registry")).toBe("registry");
