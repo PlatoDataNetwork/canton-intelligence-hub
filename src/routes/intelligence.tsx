@@ -28,8 +28,13 @@ function Intelligence() {
   const slugs = useMemo(() => new Map((items || []).map((i) => [i.id, slugOf(i.title)])), [items]);
   return (
     <SiteLayout>
+      <section className="site-page-head">
+        <div className="site-eyebrow">Intelligence</div>
+        <h1 className="site-h1" style={{ textAlign: "left" }}>Canton, tracked<br /><em>as it happens.</em></h1>
+        <p className="site-p">The latest from Canton companies, their websites and their public code, free for everyone.</p>
+      </section>
       <section className="site-intel">
-        {<ResearchArchive items={docs} title="Canton Intelligence." lede="The latest from Canton companies, their websites and their public code, free for everyone." head="INTELLIGENCE ARCHIVE" storageKey="feed-view" card="feed" feedCols={4} footLabel="Canton Signals" hrefFor={(x) => `/intelligence/${slugs.get(x.id)}`} />}
+        {<ResearchArchive items={docs} title="Canton Intelligence." lede="The latest from Canton companies, their websites and their public code, free for everyone." head="INTELLIGENCE ARCHIVE" storageKey="feed-view" card="feed" feedCols={4} bodyLines={5} hideTitle footLabel="Canton Signals" hrefFor={(x) => `/intelligence/${slugs.get(x.id)}`} />}
       </section>
     </SiteLayout>
   );

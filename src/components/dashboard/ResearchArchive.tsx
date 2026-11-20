@@ -51,9 +51,13 @@ type ArchiveProps = {
   footRight?: string;
   /** Feed cards per row on wide screens (default 2). */
   feedCols?: 2 | 3 | 4;
+  /** Summary lines shown on feed cards. */
+  bodyLines?: number;
+  /** Hide the built-in title/lede when the page renders its own header. */
+  hideTitle?: boolean;
 };
 
-export function ResearchArchive({ items, title = "Infiniti Research.", lede = "Long-form research on the Canton Network, institutional tokenization and real-world assets.", head = "RESEARCH PAPERS", placeholder = "Search topics...", storageKey = "ci-research-view", base = "research", art = "birds", hrefFor, sourceDateFor = "", footDate = true, card = "default", footLabel = "Canton Signals", footRight, feedCols = 2 }: ArchiveProps) {
+export function ResearchArchive({ items, title = "Infiniti Research.", lede = "Long-form research on the Canton Network, institutional tokenization and real-world assets.", head = "RESEARCH PAPERS", placeholder = "Search topics...", storageKey = "ci-research-view", base = "research", art = "birds", hrefFor, sourceDateFor = "", footDate = true, card = "default", footLabel = "Canton Signals", footRight, feedCols = 2, bodyLines = 3, hideTitle = false }: ArchiveProps) {
   const [q, setQ] = useState("");
   const [cat, setCat] = useState("");
   const [src, setSrc] = useState("");
@@ -100,7 +104,7 @@ export function ResearchArchive({ items, title = "Infiniti Research.", lede = "L
     if (!el) return;
     const run = () => {
       fitClampedText(el, ".ra-feed .ra-body h2", 2);
-      fitClampedText(el, ".ra-feed .ra-body p", 3);
+      fitClampedText(el, ".ra-feed .ra-body p", bodyLines);
     };
     const raf = requestAnimationFrame(run);
     const timer = setTimeout(run, 400);
@@ -111,12 +115,12 @@ export function ResearchArchive({ items, title = "Infiniti Research.", lede = "L
       clearTimeout(timer);
       window.removeEventListener("resize", run);
     };
-  }, [feed, view, slice]);
+  }, [feed, view, slice, bodyLines]);
 
   return (
-    <main className="ra">
-      <h1 className="ra-title">{title}</h1>
-      <p className="ra-lede">{lede}</p>
+    <main className="ra" style={{ ["--ra-body-lines" as string]: bodyLines }}>
+      {!hideTitle && <h1 className="ra-title">{title}</h1>}
+      {!hideTitle && <p className="ra-lede">{lede}</p>}
       <div className="ra-head"><span>{head}</span></div>
       <div className="ra-bar">
         <label className="ra-search">
