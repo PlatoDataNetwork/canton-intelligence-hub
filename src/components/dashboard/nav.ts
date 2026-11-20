@@ -52,7 +52,7 @@ export const NATIVE_PAGES = new Set(["whitepapers", "research", "showcase", "cal
  * articles, so opening one keeps the menu on Showcase rather than Research.
  */
 export function navKey(current: string): string {
-  if (current.startsWith("backtest")) return "index";
+  if (current.startsWith("backtest") || current.startsWith("asset/")) return "index";
   const seg = current.split(/[/?]/)[0] ?? "";
   if (seg === "research" && /^research\/(spotlight-|showcase-)/.test(current)) return "showcase";
   return seg;

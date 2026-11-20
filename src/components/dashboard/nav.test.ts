@@ -37,3 +37,6 @@ describe("navKey", () => {
     expect(navKey("")).toBe("");
   });
 });
+
+import { navKey as nk } from "./nav";
+describe("asset pages", () => { it("highlight the CIPX Index menu", () => { expect(nk("asset/chainlink")).toBe("index"); }); });

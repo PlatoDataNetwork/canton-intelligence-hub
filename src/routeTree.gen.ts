@@ -79,6 +79,7 @@ import { Route as ApiPublicResearchSearchRouteImport } from './routes/api/public
 import { Route as ApiPublicResearchSuggestRouteImport } from './routes/api/public/research-suggest'
 import { Route as ApiPublicSignalsRouteImport } from './routes/api/public/signals'
 import { Route as ApiPublicWhitepaperPdfRouteImport } from './routes/api/public/whitepaper-pdf'
+import { Route as AppAssetIdRouteImport } from './routes/app.asset.$id'
 import { Route as AppCipMediaIndexRouteImport } from './routes/app.cip-media.index'
 import { Route as AppCipMediaChannelRouteImport } from './routes/app.cip-media.$channel'
 import { Route as AppDevelopersIndexRouteImport } from './routes/app.developers.index'
@@ -447,6 +448,11 @@ const ApiPublicWhitepaperPdfRoute = ApiPublicWhitepaperPdfRouteImport.update({
   path: '/api/public/whitepaper-pdf',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AppAssetIdRoute = AppAssetIdRouteImport.update({
+  id: '/asset/$id',
+  path: '/asset/$id',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppCipMediaIndexRoute = AppCipMediaIndexRouteImport.update({
   id: '/cip-media/',
   path: '/cip-media/',
@@ -589,6 +595,7 @@ export interface FileRoutesByFullPath {
   '/api/public/research-suggest': typeof ApiPublicResearchSuggestRoute
   '/api/public/signals': typeof ApiPublicSignalsRoute
   '/api/public/whitepaper-pdf': typeof ApiPublicWhitepaperPdfRoute
+  '/app/asset/$id': typeof AppAssetIdRoute
   '/app/cip-media/$channel': typeof AppCipMediaChannelRoute
   '/app/developers/$devId': typeof AppDevelopersDevIdRoute
   '/app/feed/$slug': typeof AppFeedSlugRoute
@@ -673,6 +680,7 @@ export interface FileRoutesByTo {
   '/api/public/research-suggest': typeof ApiPublicResearchSuggestRoute
   '/api/public/signals': typeof ApiPublicSignalsRoute
   '/api/public/whitepaper-pdf': typeof ApiPublicWhitepaperPdfRoute
+  '/app/asset/$id': typeof AppAssetIdRoute
   '/app/cip-media/$channel': typeof AppCipMediaChannelRoute
   '/app/developers/$devId': typeof AppDevelopersDevIdRoute
   '/app/feed/$slug': typeof AppFeedSlugRoute
@@ -760,6 +768,7 @@ export interface FileRoutesById {
   '/api/public/research-suggest': typeof ApiPublicResearchSuggestRoute
   '/api/public/signals': typeof ApiPublicSignalsRoute
   '/api/public/whitepaper-pdf': typeof ApiPublicWhitepaperPdfRoute
+  '/app/asset/$id': typeof AppAssetIdRoute
   '/app/cip-media/$channel': typeof AppCipMediaChannelRoute
   '/app/developers/$devId': typeof AppDevelopersDevIdRoute
   '/app/feed/$slug': typeof AppFeedSlugRoute
@@ -848,6 +857,7 @@ export interface FileRouteTypes {
     | '/api/public/research-suggest'
     | '/api/public/signals'
     | '/api/public/whitepaper-pdf'
+    | '/app/asset/$id'
     | '/app/cip-media/$channel'
     | '/app/developers/$devId'
     | '/app/feed/$slug'
@@ -932,6 +942,7 @@ export interface FileRouteTypes {
     | '/api/public/research-suggest'
     | '/api/public/signals'
     | '/api/public/whitepaper-pdf'
+    | '/app/asset/$id'
     | '/app/cip-media/$channel'
     | '/app/developers/$devId'
     | '/app/feed/$slug'
@@ -1018,6 +1029,7 @@ export interface FileRouteTypes {
     | '/api/public/research-suggest'
     | '/api/public/signals'
     | '/api/public/whitepaper-pdf'
+    | '/app/asset/$id'
     | '/app/cip-media/$channel'
     | '/app/developers/$devId'
     | '/app/feed/$slug'
@@ -1583,6 +1595,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicWhitepaperPdfRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/app/asset/$id': {
+      id: '/app/asset/$id'
+      path: '/asset/$id'
+      fullPath: '/app/asset/$id'
+      preLoaderRoute: typeof AppAssetIdRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/app/cip-media/': {
       id: '/app/cip-media/'
       path: '/cip-media'
@@ -1701,6 +1720,7 @@ interface AppRouteChildren {
   AppSearchRoute: typeof AppSearchRoute
   AppValidatorsRoute: typeof AppValidatorsRoute
   AppIndexRoute: typeof AppIndexRoute
+  AppAssetIdRoute: typeof AppAssetIdRoute
   AppCipMediaChannelRoute: typeof AppCipMediaChannelRoute
   AppDevelopersDevIdRoute: typeof AppDevelopersDevIdRoute
   AppFeedSlugRoute: typeof AppFeedSlugRoute
@@ -1732,6 +1752,7 @@ const AppRouteChildren: AppRouteChildren = {
   AppSearchRoute: AppSearchRoute,
   AppValidatorsRoute: AppValidatorsRoute,
   AppIndexRoute: AppIndexRoute,
+  AppAssetIdRoute: AppAssetIdRoute,
   AppCipMediaChannelRoute: AppCipMediaChannelRoute,
   AppDevelopersDevIdRoute: AppDevelopersDevIdRoute,
   AppFeedSlugRoute: AppFeedSlugRoute,

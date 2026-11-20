@@ -73,3 +73,4 @@ use the editor.
 
 - Daily directory check: see src/registry-sync/AGENTS.md.
 - Native CIP price surfaces share one deduplicated, browser-cacheable request; render dated archived replies when live providers miss the short interactive deadline, without recording them as fresh intraday ticks. This prevents blank pricing and duplicate provider work.
+- Constituent price pages (/app/asset/$id, `src/asset-page/`) read CoinGecko only via the `/api/public/market-data` proxy and a compact Registry/GitHub snapshot built by `scripts/asset-snapshot.py`; re-run it after registry/GitHub refreshes so pages stay light.

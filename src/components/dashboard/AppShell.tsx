@@ -18,7 +18,7 @@ function framePath(pathname: string, search: string) {
 /** Native pages handle exactly their list path; sub-pages (readers, decks) still use the legacy view. */
 export function isNativePath(pathname: string) {
   const p = pathname.replace(/^\/app\/?/, "").replace(/\/$/, "");
-  return NATIVE_PAGES.has(p) || p.startsWith("feed/") || p.startsWith("developers/") || p.startsWith("intelligence/") || p.startsWith("sip-");
+  return NATIVE_PAGES.has(p) || p.startsWith("feed/") || p.startsWith("developers/") || p.startsWith("asset/") || p.startsWith("intelligence/") || p.startsWith("sip-");
 }
 
 /** Dashboard layout: native React sidebar, native pages, and the legacy view for pages not yet ported. */
