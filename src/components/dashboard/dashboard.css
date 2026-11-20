@@ -476,3 +476,8 @@ main.ra .ra-grid .pcard.static.featured{height:306px}
 .ana-chat{flex:1;min-height:0;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;background:var(--panel);overflow:hidden}
 .ana-chat .owa-chat{flex:1;min-height:0}
 @media(max-width:900px){.ci-page>main.ana-page{padding:18px 16px 20px}}
+/* Showcase: 3 across by default, cards in the ~1.54:1 briefing proportion */
+.sc-grid:not(.sc-list){grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.sc-grid:not(.sc-list) .sc-card{aspect-ratio:900/585;border-radius:26px;overflow:hidden}
+@media (max-width:1400px){.sc-grid:not(.sc-list){grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:900px){.sc-grid:not(.sc-list){grid-template-columns:1fr}.sc-grid:not(.sc-list) .sc-card{aspect-ratio:auto}}
