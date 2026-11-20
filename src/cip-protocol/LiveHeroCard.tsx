@@ -72,7 +72,7 @@ export default function LiveHeroCard({ idx, ticks }: { idx: CipIdx | null; ticks
       <span className="text-muted-foreground">{day24.points} {day24.points === 1 ? "reading" : "readings"} · {spanLabel(day24.spanMs)} of history</span>
     </div>}
     <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-border bg-muted/20 px-5 py-4">
-      <div><p className="text-sm font-semibold text-muted-foreground">Since CIP inception</p><p className="mt-1 text-xs text-muted-foreground">19 November 2026, 10:34 UTC · base 1,000</p></div>
+      <div><p className="text-sm font-semibold text-muted-foreground">Since CIPX inception</p><p className="mt-1 text-xs text-muted-foreground">19 November 2026, 10:34 UTC · base 1,000</p></div>
       <span className="text-base font-semibold tabular-nums transition-colors duration-500" style={{ color: incShown == null ? undefined : incShown >= 0 ? UP : DOWN }}>{incShown != null ? `${sign(incShown)} (${sign(incShown / 10)}%)` : "—"}</span>
     </div>
     <p className="mt-2 text-xs text-muted-foreground">{idx ? <>Updated {time(Date.parse(idx.generated))} UTC · basket last rebalanced <span className="whitespace-nowrap">{idx.lastRebalance ?? "—"}</span> · next 00:00 UTC</> : "Daily-rebalanced basket, priced live."}</p>
@@ -88,7 +88,7 @@ export default function LiveHeroCard({ idx, ticks }: { idx: CipIdx | null; ticks
         <XAxis dataKey="t" type="number" domain={["dataMin", "dataMax"]} tickFormatter={stamp} tick={{ fontSize: 10, fill: "var(--muted-foreground)" }} minTickGap={40} axisLine={false} tickLine={false} />
         <YAxis domain={["auto", "auto"]} tick={{ fontSize: 10, fill: "var(--muted-foreground)" }} width={44} axisLine={false} tickLine={false} tickFormatter={(v) => Number(v).toFixed(1)} />
         {priorClose && <ReferenceLine y={priorClose} stroke="var(--muted-foreground)" strokeDasharray="3 3" />}
-        <Tooltip {...chartTooltipProps} labelFormatter={(t) => `${stamp(Number(t))} UTC`} formatter={(v) => [fmt(Number(v)), "CIP"]} />
+        <Tooltip {...chartTooltipProps} labelFormatter={(t) => `${stamp(Number(t))} UTC`} formatter={(v) => [fmt(Number(v)), "CIPX"]} />
         <Area type="monotone" dataKey="v" stroke="var(--primary)" strokeWidth={2} fill="url(#cipHeroFill)" isAnimationActive animationDuration={600} dot={false} activeDot={{ r: 4 }} />
       </AreaChart></ResponsiveContainer> : <div className="flex h-full items-center justify-center rounded-md border border-dashed border-border p-3 text-center text-xs text-muted-foreground">{bucket.key === "1d" ? "A daily point needs another day of readings — only one so far." : "This chart fills in as live readings arrive…"}</div>}
     </div>

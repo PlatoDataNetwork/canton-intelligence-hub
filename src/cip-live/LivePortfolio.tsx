@@ -49,7 +49,7 @@ export default function LivePortfolio({ data: given, updated: givenAt, constitue
   return (
     <Card className="border-border/60"><CardContent className="p-5 sm:p-6">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">Live run · $1M deployed at the CIP formula</div>
+        <div className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">Live run · $1M deployed at the CIPX formula</div>
         <Badge variant="outline" className="text-[10px]">Day {day} · started {pf.start_date} · {data.liveError ? 'last stored prices' : 'prices every 10s'}</Badge>
       </div>
       <div className="mt-4 grid gap-4 sm:grid-cols-4">

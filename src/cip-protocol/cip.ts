@@ -4,7 +4,7 @@ import { registryIdsOf, smallCapIdsOf, targetWeights } from "@/research/cip-math
 /** Canonical CIP rules, as published in the CIP whitepaper. */
 export const CIP = {
   name: "Canton Index Protocol",
-  symbol: "CIP",
+  symbol: "CIPX",
   version: "2.2",
   inception: "2026-11-19",
   base: 1000,
@@ -65,19 +65,19 @@ export function modelNav(index: number, capital = 1000000, liabilities = 0) {
   return (capital * index / CIP.base - liabilities) / CIP.modelSupply;
 }
 
-export const CIP_NOTICE = "Reference basket • No CIP token has been issued. No custody, verified reserves, mint or redemption.";
+export const CIP_NOTICE = "Reference basket • No CIPX token has been issued. No custody, verified reserves, mint or redemption.";
 
 /** Only display copy changes; provider IDs, routes and persisted preferences stay stable. */
 export function cipCopy(text: string) {
   return text.replace(/Saylor Index Protocol/g, CIP.name).replace(/\bSIP\b/g, CIP.symbol)
     .replace(/Saylor 2028/g, "Canton Ecosystem")
     .replace(/Saylor Signal Feed/g, "Canton Signal Feed")
-    .replace(/BTC, MSTR and the CIP basket/g, "Canton Coin and the CIP ecosystem basket")
+    .replace(/BTC, MSTR and the CIPX basket/g, "Canton Coin and the CIPX ecosystem basket")
     .replace(/Live Bitcoin, Saylor, Strategy and \$MSTR signal feed\./g, "Sourced Canton Network and ecosystem company intelligence.")
-    .replace(/SEC EDGAR filings explorer for Strategy Inc\. and the CIP equity stack\./g, "Canton project disclosures, whitepapers and source documents.")
+    .replace(/SEC EDGAR filings explorer for Strategy Inc\. and the CIPX equity stack\./g, "Canton project disclosures, whitepapers and source documents.")
     .replace(/Cast your vote in the Saylor 2028 community campaign\./g, "Explore the Canton project registry and network ecosystem.")
-    .replace(/Buy \$CIP/g, "CIP NAV Model")
-    .replace(/Checkout flow to purchase \$CIP tokens\./g, "Hypothetical NAV calculator. No CIP token has been issued.")
+    .replace(/Buy \$CIP/g, "CIPX NAV Model")
+    .replace(/Checkout flow to purchase \$CIP tokens\./g, "Hypothetical NAV calculator. No CIPX token has been issued.")
     .replace(/Purchase \$CIP tokens directly from the protocol\./g, "Explore the reference basket and hypothetical economic model.")
     .replace(/Tokenomics, contract details and market data for \$CIP\./g, "Hypothetical token economics, assumptions and modelled NAV. No token issued.");
 }

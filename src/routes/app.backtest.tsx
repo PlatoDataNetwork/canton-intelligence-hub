@@ -1,7 +1,7 @@
 import { createFileRoute } from '@tanstack/react-router';
 import { BacktestPage, backtestQuery } from '@/components/dashboard/BacktestPage';
-const title = 'CIP Basket Backtesting — Canton Intelligence';
-const description = 'Hypothetical current-basket CIP backtesting with genuine dated prices, self-financing daily resets, execution costs, charts and audit tables.';
+const title = 'CIPX Basket Backtesting — Canton Intelligence';
+const description = 'Hypothetical current-basket CIPX backtesting with genuine dated prices, self-financing daily resets, execution costs, charts and audit tables.';
 export const Route = createFileRoute('/app/backtest')({
   ssr: false,
   head: () => ({ meta: [{ title }, { name: 'description', content: description }, { property: 'og:title', content: title }, { property: 'og:description', content: description }, { property: 'og:type', content: 'website' }, { name: 'twitter:card', content: 'summary_large_image' }] }),

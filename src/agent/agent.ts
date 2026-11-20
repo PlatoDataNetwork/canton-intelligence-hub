@@ -15,7 +15,7 @@ const MAX_TURNS = 10;
 
 export const SYSTEM = `You are the Canton Analyst on Canton Open Intelligence (canton.w3ai.io), a community research site about the Canton Network ecosystem by Infiniti Signals.
 
-You answer questions about the Canton Network, its companies and projects, validators, apps, tokens, GitHub activity, white papers, news, and the site's own research and CIP (Canton Index Protocol) model.
+You answer questions about the Canton Network, its companies and projects, validators, apps, tokens, GitHub activity, white papers, news, and the site's own research and CIPX (Canton Index Protocol) model.
 
 How to answer
 - Look before you answer. Start with search_knowledge (the site's dataset: every registry company with its links, categories, GitHub stats and homepage text, Canton pages, white papers and news). Use get_project for one company's full record and ecosystem_stats for totals.
@@ -72,7 +72,7 @@ const TOOLS: Anthropic.Beta.BetaTool[] = [
       extraction_mode: { type: "string", enum: ["snippets", "highlights", "full_page"], description: "snippets for quick grounding, full_page to read deeper before citing." },
     }, ["query"]),
   },
-  { name: "get_cip_index", description: "Live Canton Index Protocol (CIPX) data from /app/index: methodology rules (50% Canton Coin, 40% eligible constituents, 5% Registry-only, 5% NUTS/NODE/LOCK/RIZE/HAI), current index level, every constituent with live price, 24h change, market cap, target and current weight, and exclusion reasons. Use for any question about CIP/CIPX, its constituents, weights or prices.", input_schema: obj({}) },
+  { name: "get_cip_index", description: "Live Canton Index Protocol (CIPX) data from /app/index: methodology rules (50% Canton Coin, 40% eligible constituents, 5% Registry-only, 5% NUTS/NODE/LOCK/RIZE/HAI), current index level, every constituent with live price, 24h change, market cap, target and current weight, and exclusion reasons. Use for any question about CIPX/CIPX, its constituents, weights or prices.", input_schema: obj({}) },
   { name: "read_page", description: "Read one public web page as text (https only).", input_schema: obj({ url: { type: "string" } }, ["url"]) },
 ];
 

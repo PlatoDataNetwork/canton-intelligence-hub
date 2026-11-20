@@ -19,9 +19,9 @@ export const Route = createFileRoute("/app/$")({
     const isPaper = params._splat === "whitepapers/canton-index-protocol";
     if (isPaper) return {
       meta: [
-        { title: "CIP Whitepaper — Basket mathematics, CIPX and short-position economics" },
+        { title: "CIPX Whitepaper — Basket mathematics, CIPX and short-position economics" },
         { name: "description", content: "Canton Index Protocol methodology, self-financing basket mathematics, hypothetical CIPX assumptions and whole-basket short-account economics and risks." },
-        { property: "og:title", content: "CIP Whitepaper — Mathematics and short-position economics" },
+        { property: "og:title", content: "CIPX Whitepaper — Mathematics and short-position economics" },
         { property: "og:description", content: "Read the 50% Canton Coin basket methodology and hypothetical short-position accounting, costs, collateral and limitations." },
         { property: "og:type", content: "article" },
         { name: "twitter:card", content: "summary_large_image" },

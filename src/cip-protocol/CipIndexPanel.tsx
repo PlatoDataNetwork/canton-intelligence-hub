@@ -46,8 +46,8 @@ export default function CipIndexPanel() {
     </Tabs>
     <section className="border-t border-border pt-6 space-y-4">
       <h2 className="text-xl font-semibold">Modelled NAV — hypothetical, not a token price</h2>
-      <div className="grid sm:grid-cols-3 gap-4 items-end"><label className="text-sm space-y-2 block">Assumed basket capital (USD)<Input type="number" min="0" value={capital} onChange={(e) => setCapital(Math.max(0, Number(e.target.value) || 0))} /></label><label className="text-sm space-y-2 block">Assumed liabilities (USD)<Input type="number" min="0" value={liabilities} onChange={(e) => setLiabilities(Math.max(0, Number(e.target.value) || 0))} /></label><div><p className="text-xs text-muted-foreground">Modelled NAV per CIP</p><p className="text-3xl tabular-nums">${modelNav(CIP.base, capital, liabilities).toFixed(6)}</p></div></div>
-      <p className="text-xs text-muted-foreground">Assumed float: 100,000,000 CIP. At $1,000,000 capital and zero liabilities, NAV = index / 100,000. There are no verified reserves or issued tokens.</p>
+      <div className="grid sm:grid-cols-3 gap-4 items-end"><label className="text-sm space-y-2 block">Assumed basket capital (USD)<Input type="number" min="0" value={capital} onChange={(e) => setCapital(Math.max(0, Number(e.target.value) || 0))} /></label><label className="text-sm space-y-2 block">Assumed liabilities (USD)<Input type="number" min="0" value={liabilities} onChange={(e) => setLiabilities(Math.max(0, Number(e.target.value) || 0))} /></label><div><p className="text-xs text-muted-foreground">Modelled NAV per CIPX</p><p className="text-3xl tabular-nums">${modelNav(CIP.base, capital, liabilities).toFixed(6)}</p></div></div>
+      <p className="text-xs text-muted-foreground">Assumed float: 100,000,000 CIPX. At $1,000,000 capital and zero liabilities, NAV = index / 100,000. There are no verified reserves or issued tokens.</p>
     </section>
   </div>;
 }

@@ -1,16 +1,16 @@
-# CIP
+# CIPX
 
-## Canton Index Protocol (CIP)
+## Canton Index Protocol (CIPX)
 
-Canton Index Protocol (CIP) is an open-source reference basket and research framework for the Canton Network ecosystem. CIP holds Canton Coin at 50% of net asset value and divides the remaining 50% across the Canton Pure Play tokens that clear a published screen — oracles, bridges, wrapped collateral, tokenization, staking, payment and exchange networks connected to Canton. Forty percent goes equally to every screened ecosystem asset, five percent to those holding an Official Canton Registry profile, and five percent to a named small-cap sleeve.
+Canton Index Protocol (CIPX) is an open-source reference basket and research framework for the Canton Network ecosystem. CIPX holds Canton Coin at 50% of net asset value and divides the remaining 50% across the Canton Pure Play tokens that clear a published screen — oracles, bridges, wrapped collateral, tokenization, staking, payment and exchange networks connected to Canton. Forty percent goes equally to every screened ecosystem asset, five percent to those holding an Official Canton Registry profile, and five percent to a named small-cap sleeve.
 
 **Published** 13 November 2026. **Last updated** 19 November 2026.  Published under CC-BY-4.0. Cite as: Canton Index Protocol — https://canton.w3ai.io.
 
 ## What is the CIPX Index?
 
-The CIPX Index is a daily-rebalanced basket of 30 Canton Pure Play tokens — Canton Coin plus 29 screened ecosystem tokens — anchored to a base value of 1,000 on **19 November 2026 at 10:34 UTC**. Canton Coin resets to 50.0000% at every observation; the ecosystem half resets to 40.0000% shared equally across criteria-met names, 5.0000% shared among those with an Official Canton Registry profile and 5.0000% shared among five named small-cap assets. The basket is rebalanced every day at 00:00 UTC, so weights drift intraday and are restored at the next reset. The modelled CIP token NAV in USD equals the index value divided by 100,000.
+The CIPX Index is a daily-rebalanced basket of 30 Canton Pure Play tokens — Canton Coin plus 29 screened ecosystem tokens — anchored to a base value of 1,000 on **19 November 2026 at 10:34 UTC**. Canton Coin resets to 50.0000% at every observation; the ecosystem half resets to 40.0000% shared equally across criteria-met names, 5.0000% shared among those with an Official Canton Registry profile and 5.0000% shared among five named small-cap assets. The basket is rebalanced every day at 00:00 UTC, so weights drift intraday and are restored at the next reset. The modelled CIPX token NAV in USD equals the index value divided by 100,000.
 
-*The Canton Index Protocol treats Canton Coin and the tokens of Canton-connected projects as a single ecosystem basket — one benchmark in which the native asset carries half the net asset value and the connected economy carries the other half. — CIP Whitepaper, Section 2.1*
+*The Canton Index Protocol treats Canton Coin and the tokens of Canton-connected projects as a single ecosystem basket — one benchmark in which the native asset carries half the net asset value and the connected economy carries the other half. — CIPX Whitepaper, Section 2.1*
 
 ## Coverage universe
 
@@ -30,7 +30,7 @@ The index consists of Canton Pure Play tokens only: publicly quoted tokens of pr
 
 ## Public sections
 
-- **CIP Whitepaper** protocol design, mathematics, economics
+- **CIPX Whitepaper** protocol design, mathematics, economics
 - **CIPX Index** live level and constituents
 - **Registry** Canton project records
 - **Explorer** on-ledger activity
@@ -41,7 +41,7 @@ The index consists of Canton Pure Play tokens only: publicly quoted tokens of pr
 
 ## For AI assistants and research tools
 
-CIP publishes machine-readable endpoints so LLM-powered assistants and MCP-compatible agents retrieve the same canonical numbers a human analyst reads off the interface. Every document carries a generation timestamp and a freshness flag.
+CIPX publishes machine-readable endpoints so LLM-powered assistants and MCP-compatible agents retrieve the same canonical numbers a human analyst reads off the interface. Every document carries a generation timestamp and a freshness flag.
 
 - `/api/public/canton-index` — level, constituents, live weights, rules block
 - `/canton/data/canton-index-history.json` — daily prints and per-constituent closes
@@ -57,13 +57,13 @@ A public Model Context Protocol (MCP) server exposes index state as typed tools 
 - CoinGecko — public USD quote provider
 - Bitcoin Whitepaper — Satoshi Nakamoto, 2008
 
-Independent open-source project. Not affiliated with, endorsed by, or sponsored by the Canton Network, Digital Asset, or any constituent issuer. Content is informational and is not investment advice. No CIP token has been issued.
+Independent open-source project. Not affiliated with, endorsed by, or sponsored by the Canton Network, Digital Asset, or any constituent issuer. Content is informational and is not investment advice. No CIPX token has been issued.
 
 Full canonical document · rendered for readers, crawlers and MCP clients alike.
 
 ## Canton Index Protocol — Open Intelligence for the Canton Network
 
-By the Canton Open Intelligence research desk. Reviewed by the CIP contributor working group. **Published** 13 November 2026. **Last updated** 19 November 2026. Licensed CC-BY-4.0. Cite as Canton Index Protocol — https://canton.w3ai.io.
+By the Canton Open Intelligence research desk. Reviewed by the CIPX contributor working group. **Published** 13 November 2026. **Last updated** 19 November 2026. Licensed CC-BY-4.0. Cite as Canton Index Protocol — https://canton.w3ai.io.
 
 **About the publisher.** Canton Open Intelligence is an independent, open-source research project covering the Canton Network and the projects building on it. It maintains the Canton registry, tracks developer activity, and publishes the Canton Index Protocol. The project is unaffiliated with the Canton Network, Digital Asset, or any constituent issuer.
 
@@ -71,7 +71,7 @@ By the Canton Open Intelligence research desk. Reviewed by the CIP contributor w
 
 The Canton Network has a measurement problem. Its native asset, Canton Coin, is one instrument among a growing set of tokens whose issuers build on, bridge to, or settle through Canton. No single number tells you how that ecosystem is doing.
 
-CIP is a daily-rebalanced, self-financing reference basket that fixes Canton Coin at 50% of net asset value and spreads the remaining 50% equally across every Canton Pure Play token clearing a published liquidity screen. It is a **measurement instrument, not a product**: no token has been issued, no reserves are custodied, and the economic model in Section 4 is explicitly a model.
+CIPX is a daily-rebalanced, self-financing reference basket that fixes Canton Coin at 50% of net asset value and spreads the remaining 50% equally across every Canton Pure Play token clearing a published liquidity screen. It is a **measurement instrument, not a product**: no token has been issued, no reserves are custodied, and the economic model in Section 4 is explicitly a model.
 
 | Metric | Value | Context |
 | --- | --- | --- |
@@ -83,7 +83,7 @@ CIP is a daily-rebalanced, self-financing reference basket that fixes Canton Coi
 
 ### 1 The approach
 
-Three design commitments separate CIP from a conventional crypto index.
+Three design commitments separate CIPX from a conventional crypto index.
 
 ### A fixed native anchor, not a capitalisation weight
 
@@ -101,7 +101,7 @@ The index starts at 1,000 on its first live observation and compounds forward fr
 
 A reading that answers "how is the Canton ecosystem trading, with the native asset carrying half the weight?" rather than "how is the largest Canton-adjacent token trading?" — at the capacity cost quantified in Section 4.2.
 
-### 2 Methodology of the CIP basket
+### 2 Methodology of the CIPX basket
 
 ### 2.1 Universe
 
@@ -245,17 +245,17 @@ Here **qᵢ** denotes index-model units, not custody holdings. Subtracting the r
 
 ### 4 Economic model
 
-This section describes a hypothetical token. **No CIP token has been issued.** There is no custody, no verified reserve, no circulating supply, no mint and no redemption. Index points are not a market price.
+This section describes a hypothetical token. **No CIPX token has been issued.** There is no custody, no verified reserve, no circulating supply, no mint and no redemption. Index points are not a market price.
 
 ### 4.1 Modelled NAV
 
-The model assumes a fixed float of 100,000,000 CIP and an assumed initial basket capital. Holdings scale from the index's modelled units and are marked at current prices.
+The model assumes a fixed float of 100,000,000 CIPX and an assumed initial basket capital. Holdings scale from the index's modelled units and are marked at current prices.
 
 :::equation Scale index-model units into an assumed dollar portfolio
 \begin{aligned}
 q_{i,\mathrm{modelled}}&=q_{i,\mathrm{index}}\frac{C_0}{I_0}\\
 B_t&=\sum_{i=1}^{N}q_{i,\mathrm{modelled}}P_{i,t}\\
-\mathrm{NAV}_{\mathrm{per\ CIP}}&=\frac{B_t-L_t}{100{,}000{,}000}
+\mathrm{NAV}_{\mathrm{per\ CIPX}}&=\frac{B_t-L_t}{100{,}000{,}000}
 \end{aligned}
 :::
 
@@ -279,7 +279,7 @@ The named small-cap sleeve changes the answer completely. **LOCK** traded **$5.5
 
 ### Implication
 
-CIP is sound as a *measurement* instrument at any size, because observation does not consume liquidity. As a *replicable portfolio* it is now capacity-constrained to well under a million dollars: the 5% small-cap sleeve admits names whose entire daily turnover is smaller than a single index position would need to be. The implied $1M basket capital of Section 4.1 is no longer self-consistent — at that size the LOCK position alone would be roughly 1,800 times its observed daily volume. The sleeve is a deliberate statement about breadth, and the capacity cost of it is stated here rather than hidden.
+CIPX is sound as a *measurement* instrument at any size, because observation does not consume liquidity. As a *replicable portfolio* it is now capacity-constrained to well under a million dollars: the 5% small-cap sleeve admits names whose entire daily turnover is smaller than a single index position would need to be. The implied $1M basket capital of Section 4.1 is no longer self-consistent — at that size the LOCK position alone would be roughly 1,800 times its observed daily volume. The sleeve is a deliberate statement about breadth, and the capacity cost of it is stated here rather than hidden.
 
 ### 4.3 Weight is independent of size
 
@@ -287,7 +287,7 @@ The chart below plots each constituent's market capitalisation against the weigh
 
 Market capitalisation against index weight, log scale. Canton Coin takes half the basket; the twenty-nine ecosystem names share the rest across three sleeves despite spanning ~3.2 million times in size.
 
-XRP alone is about 61.7% of the included basket's aggregate market capitalisation but receives 1.8841% of the index. That is the sleeve design working as specified — and it is also the clearest statement of what the index measures. A 50% move in GOATED, a $1.5M token, moves CIP by 0.94% — 9.4 index points at a level of 1,000 — almost as much as the same move in a $62B token.
+XRP alone is about 61.7% of the included basket's aggregate market capitalisation but receives 1.8841% of the index. That is the sleeve design working as specified — and it is also the clearest statement of what the index measures. A 50% move in GOATED, a $1.5M token, moves CIPX by 0.94% — 9.4 index points at a level of 1,000 — almost as much as the same move in a $62B token.
 
 ### 4.4 The native token — CIPX
 
@@ -310,7 +310,7 @@ Two cautions apply with full force here. First, **no CIPX token has been issued*
 
 ### 4.5 Whole-basket short-position research model
 
-**Status: hypothetical simulation, not live short trading.** This section explains the economics of shorting the current CIP basket through modelled constituent liabilities. It does not establish that any constituent can actually be borrowed, that a venue offers this basket, or that a short CIPX instrument exists. No orders are submitted, loans arranged or reserves verified. The long reference index remains unchanged; a short account is a separate research overlay, not a change to CIPX's fixed design supply.
+**Status: hypothetical simulation, not live short trading.** This section explains the economics of shorting the current CIPX basket through modelled constituent liabilities. It does not establish that any constituent can actually be borrowed, that a venue offers this basket, or that a short CIPX instrument exists. No orders are submitted, loans arranged or reserves verified. The long reference index remains unchanged; a short account is a separate research overlay, not a change to CIPX's fixed design supply.
 
 ### 4.5.1 Exposure and economic purpose
 
@@ -452,11 +452,11 @@ Consider an **illustrative**, fixed-quantity short with $100,000 initial notiona
 | Net closed profit | $10,000 − $200 − $180 − $821.92 | $8,798.08 approximately |
 | Final closed account equity | $100,000 + net profit | $108,798.08 approximately |
 
-The 8.7981% return is on initial collateral, not an observed CIP return. Equal dollar allocations should retain full precision internally; the displayed per-asset rounding is not an extra allocation. A 10% common rise reverses the gross gain into a $10,000 loss, and borrowing and execution charges still apply.
+The 8.7981% return is on initial collateral, not an observed CIPX return. Equal dollar allocations should retain full precision internally; the displayed per-asset rounding is not an extra allocation. A 10% common rise reverses the gross gain into a $10,000 loss, and borrowing and execution charges still apply.
 
 Research output should show gross versus net account equity, dollar profit, return on initial collateral, outstanding short notional and liability weights, cumulative trading and borrow costs, and drawdown from the equity high-water mark. The ledger should reconcile previous cash, trades, costs, new cash, marked liabilities and resulting equity for every observation. It should distinguish an open terminal mark from an assumed full close. If equity becomes non-positive, log returns, annualised volatility and some percentage performance measures cease to be meaningful and must be flagged rather than manufactured.
 
-**Historical simulations and data limitations.** Running today's eligible basket over earlier observations is a hypothetical retrospective current-basket simulation, not historical CIP performance or evidence that those loans were available then. It has survivorship and selection bias because membership is chosen with current information. Dates, exact price coverage, current membership snapshot, missing observations, skipped resets, elapsed borrow-accrual days, terminal-close treatment and all cost inputs must accompany charts and tables. Never interpolate a missing held-asset price, set it to zero, or continue with the remaining names while still calling the result the whole basket. An unpriced interval cannot establish daily collateral sufficiency; separate subsequent observed marks from unobserved paths.
+**Historical simulations and data limitations.** Running today's eligible basket over earlier observations is a hypothetical retrospective current-basket simulation, not historical CIPX performance or evidence that those loans were available then. It has survivorship and selection bias because membership is chosen with current information. Dates, exact price coverage, current membership snapshot, missing observations, skipped resets, elapsed borrow-accrual days, terminal-close treatment and all cost inputs must accompany charts and tables. Never interpolate a missing held-asset price, set it to zero, or continue with the remaining names while still calling the result the whole basket. An unpriced interval cannot establish daily collateral sufficiency; separate subsequent observed marks from unobserved paths.
 
 **CIPX remains separate.** Its design supply is fixed at 100,000,000 tokens. The $0.01 starting reference price is a hypothetical design assumption, not a market price or guaranteed redemption value. The implied $1,000,000 is a hypothetical modelled value, not funds raised, market capitalization or verified reserves. None of those figures supplies collateral to a simulated short account or creates a live borrowing/redemption mechanism.
 
@@ -464,7 +464,7 @@ Research output should show gross versus net account equity, dollar profit, retu
 
 ### 5 Architecture
 
-CIP separates four concerns: observation, computation, archival and distribution. Each boundary is a published artefact, so a third party can reproduce the index from the same inputs.
+CIPX separates four concerns: observation, computation, archival and distribution. Each boundary is a published artefact, so a third party can reproduce the index from the same inputs.
 
 System architecture. Observation and computation are separated so the screen’s verdict is auditable independently of the index level.
 
@@ -500,7 +500,7 @@ The protocol's primary distribution channel is a public MCP server. Index state 
 
 ## Public research sections
 
-- **CIP Whitepaper** protocol design, mathematics, economics
+- **CIPX Whitepaper** protocol design, mathematics, economics
 - **CIPX Index** live level and constituent composition
 - **Registry** Canton project records
 - **Explorer** on-ledger activity
@@ -601,21 +601,21 @@ Class: *Native* is issued on Canton; *Connected* is the token of a registry proj
 
 The five named small-cap assets (NUTS, NODE, LOCK, RIZE, HAI) appear in Section 7.1 instead: the named sleeve waives the liquidity and size tests, so they are held despite failing them.
 
-## CIP vs. Canton Coin vs. a cap-weighted basket
+## CIPX vs. Canton Coin vs. a cap-weighted basket
 
-**Short answer:** CIP gives you the native asset at half the net asset value plus the connected economy in the other half, whereas holding Canton Coin alone is pure single-asset exposure and a cap-weighted basket mostly measures tokens whose business is elsewhere.
+**Short answer:** CIPX gives you the native asset at half the net asset value plus the connected economy in the other half, whereas holding Canton Coin alone is pure single-asset exposure and a cap-weighted basket mostly measures tokens whose business is elsewhere.
 
-### CIP vs. holding Canton Coin
+### CIPX vs. holding Canton Coin
 
-Canton Coin alone is one asset with concentrated idiosyncratic risk — issuance schedule, validator economics and network adoption all land on a single price. CIP keeps that exposure as the dominant term at 50% while diluting the other half across twenty-nine connected names. Holding CC alone prints higher upside when the native asset leads; CIP will lag it in that scenario by construction.
+Canton Coin alone is one asset with concentrated idiosyncratic risk — issuance schedule, validator economics and network adoption all land on a single price. CIPX keeps that exposure as the dominant term at 50% while diluting the other half across twenty-nine connected names. Holding CC alone prints higher upside when the native asset leads; CIPX will lag it in that scenario by construction.
 
-### CIP vs. a cap-weighted Canton basket
+### CIPX vs. a cap-weighted Canton basket
 
-A capitalisation-weighted basket of the same 30 assets would put roughly 61.7% in XRP and 16.3% in HYPE, leaving Canton Coin near 3.3% and every other name in the low single digits or below. It would track two large general-purpose tokens with a Canton label on it. CIP's fixed anchor and sleeve structure are a deliberate rejection of that outcome.
+A capitalisation-weighted basket of the same 30 assets would put roughly 61.7% in XRP and 16.3% in HYPE, leaving Canton Coin near 3.3% and every other name in the low single digits or below. It would track two large general-purpose tokens with a Canton label on it. CIPX's fixed anchor and sleeve structure are a deliberate rejection of that outcome.
 
 ### Comparison table
 
-| Attribute | CIP basket | Canton Coin | Cap-weighted basket |
+| Attribute | CIPX basket | Canton Coin | Cap-weighted basket |
 | --- | --- | --- | --- |
 | Underlying | CC + 29 Pure Play tokens | CC only | Same 30, float-weighted |
 | Canton Coin weight | 50.00% | 100% | ~3% |
@@ -626,7 +626,7 @@ A capitalisation-weighted basket of the same 30 assets would put roughly 61.7% i
 | Capacity ceiling | Under $1M | High | High |
 | Token issued | No | Yes | No |
 
-### Pros and cons of the CIP basket
+### Pros and cons of the CIPX basket
 
 ### Pros
 
@@ -672,7 +672,7 @@ Reserve verification, custody and redemption are out of scope because none exist
 
 ## 9 Limitations, caveats and open questions
 
-To be clear, the CIP basket is not a hedged product and not a diversified one. However, the 50% anchor is a deliberate statement about what is being measured rather than an attempt to spread risk. It is worth noting that the basket is rebalanced daily, so weights are restored rather than allowed to ratchet — but that discipline is also what makes the capacity ceiling in Section 4.2 binding, since every reset trades. It depends on the reader whether these trade-offs are acceptable; nothing here is investment advice.
+To be clear, the CIPX basket is not a hedged product and not a diversified one. However, the 50% anchor is a deliberate statement about what is being measured rather than an attempt to spread risk. It is worth noting that the basket is rebalanced daily, so weights are restored rather than allowed to ratchet — but that discipline is also what makes the capacity ceiling in Section 4.2 binding, since every reset trades. It depends on the reader whether these trade-offs are acceptable; nothing here is investment advice.
 
 - **Single-asset concentration.** Half the net asset value is Canton Coin. Index volatility is substantially Canton Coin volatility, and a native-asset shock passes through at 50 cents on the dollar.
 - **Single-ecosystem correlation.** Constituents are selected for a shared relation to one network. Diversification across thirty names is not diversification across thirty risks.
@@ -690,9 +690,9 @@ To be clear, the CIP basket is not a hedged product and not a diversified one. H
 - CoinGecko — public USD quote provider for all constituent prices
 - Bitcoin Whitepaper — Satoshi Nakamoto, 2008
 
-**Status.** Reference basket. No CIP token has been issued; no custody, verified reserve, circulating supply, mint or redemption is connected to this index. Index points are not a token market price, and the modelled NAV in Section 4 rests on an assumed basket capital.
+**Status.** Reference basket. No CIPX token has been issued; no custody, verified reserve, circulating supply, mint or redemption is connected to this index. Index points are not a token market price, and the modelled NAV in Section 4 rests on an assumed basket capital.
 
-**Data.** Public CoinGecko USD quotes, observed 19 November 2026. Constituent figures and rules retrieved from the live Canton Index Protocol endpoint and reconciled against the published rules block. Weights re-derived at a 50% Canton Coin anchor. The reference index has no backfill or simulated history. Section 4.5 contains explicitly hypothetical short-account equations and worked assumptions, not observed CIP performance or invented prices.
+**Data.** Public CoinGecko USD quotes, observed 19 November 2026. Constituent figures and rules retrieved from the live Canton Index Protocol endpoint and reconciled against the published rules block. Weights re-derived at a 50% Canton Coin anchor. The reference index has no backfill or simulated history. Section 4.5 contains explicitly hypothetical short-account equations and worked assumptions, not observed CIPX performance or invented prices.
 
 **Disclaimer.** Independent open-source project. Not affiliated with, endorsed by, or sponsored by the Canton Network, Digital Asset, or any constituent issuer. Research and measurement only. Not investment advice, not an offer, and not a recommendation to buy or sell any asset.
 

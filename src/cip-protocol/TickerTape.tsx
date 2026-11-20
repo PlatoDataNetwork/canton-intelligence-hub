@@ -7,7 +7,7 @@ type C = { symbol: string; price?: number | null; change24h?: number | null; uni
 type Row = C & { dir: "up" | "down" | null; key: number };
 const fp = (p: number) => p >= 1000 ? p.toLocaleString("en-US", { maximumFractionDigits: 0 }) : p >= 1 ? p.toFixed(2) : p.toPrecision(4);
 
-/* Scrolling live price tape of the CIP basket; flashes green/red on each 15s price change. */
+/* Scrolling live price tape of the CIPX basket; flashes green/red on each 15s price change. */
 export default function TickerTape() {
   // Seed from the cached feed so the tape paints instantly on revisit.
   const [rows, setRows] = useState<Row[]>(() => {
@@ -52,7 +52,7 @@ export default function TickerTape() {
 .cip-tick-up{animation:cipUp 1.6s ease-out;border-radius:3px;padding:0 2px}.cip-tick-down{animation:cipDown 1.6s ease-out;border-radius:3px;padding:0 2px}
 .cip-tape{animation:cipTape ${Math.max(40, rows.length * 4)}s linear infinite}.cip-tape:hover{animation-play-state:paused}
 @media (prefers-reduced-motion:reduce){.cip-tape{animation:none}}`}</style>
-    {level && <span className="z-10 flex h-full shrink-0 items-center gap-1.5 border-r border-border bg-card px-3 text-xs font-bold"><span className="inline-block h-1.5 w-1.5 animate-pulse rounded-full" style={{ background: UP }} />CIP <span key={level.v} className={`tabular-nums ${level.dir === "up" ? "cip-tick-up" : level.dir === "down" ? "cip-tick-down" : ""}`}>{level.v.toFixed(2)}</span></span>}
+    {level && <span className="z-10 flex h-full shrink-0 items-center gap-1.5 border-r border-border bg-card px-3 text-xs font-bold"><span className="inline-block h-1.5 w-1.5 animate-pulse rounded-full" style={{ background: UP }} />CIPX <span key={level.v} className={`tabular-nums ${level.dir === "up" ? "cip-tick-up" : level.dir === "down" ? "cip-tick-down" : ""}`}>{level.v.toFixed(2)}</span></span>}
     <div className="min-w-0 flex-1 overflow-hidden"><div className="cip-tape flex w-max">{[...rows, ...rows].map(item)}</div></div>
   </div>;
 }

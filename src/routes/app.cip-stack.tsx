@@ -2,8 +2,8 @@ import { createFileRoute } from "@tanstack/react-router";
 import Page from "@/sip/pages/SipEquityResearch";
 import { SipFrame } from "@/sip/SipFrame";
 
-const title = "CIP Stack — Equity research";
-const description = "Equity research briefs, filings and analytics for CIP stack companies.";
+const title = "CIPX Stack — Equity research";
+const description = "Equity research briefs, filings and analytics for CIPX stack companies.";
 export const Route = createFileRoute("/app/cip-stack")({
   head: () => ({ meta: [{ title }, { name: "description", content: description }, { property: "og:title", content: title }, { property: "og:description", content: description }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }] }),
   ssr: false,

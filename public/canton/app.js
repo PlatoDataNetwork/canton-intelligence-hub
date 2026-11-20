@@ -35,7 +35,7 @@ const TIP_DICT = [
   [/stars/i, 'GitHub stars summed across attributed repositories, as reported by the GitHub API.'],
   [/news|announcement/i, 'News items from canton.network news, press and blog that mention the project, matched by name.'],
   [/projects in registry|projects scored|projects/i, 'Canonical projects after merging the official canton.network directory and the independent canton.wiki listing.'],
-  [/constituent/i, 'Assets in the CIP basket: Canton Coin holds 50%, eligible ecosystem tokens split the other 50% equally.'],
+  [/constituent/i, 'Assets in the CIPX basket: Canton Coin holds 50%, eligible ecosystem tokens split the other 50% equally.'],
   [/observation/i, 'Dated daily price observations stored for index assets; used for index history and backtests.'],
   [/market cap/i, 'Circulating supply × current price, as reported by the market data source. Not verified on-chain.'],
   [/volume/i, 'Trading volume reported by the market data source over the stated window. Exchange-reported, not verified.'],
@@ -207,7 +207,7 @@ function overview() {
     ['Network data (validators, Canton Coin)', 'live', 'Canton Explorer: live network activity through the cached Lighthouse feed', 'explorer'],
     ['Canton Signal Feed', 'live', 'Official network news plus rotating live discovery across every registry company', 'feed'],
     ['Research library', 'live', `${num(RESEARCH_DOCS.length)} research papers, including the RWA Spotlight series`, 'research'],
-    ['Canton Index (CIP)', 'live', ixIn != null ? `${ixIn} constituents · 50% Canton Coin, 50% ecosystem · daily observed prices` : '50% Canton Coin, 50% ecosystem · daily observed prices', 'index'],
+    ['Canton Index (CIPX)', 'live', ixIn != null ? `${ixIn} constituents · 50% Canton Coin, 50% ecosystem · daily observed prices` : '50% Canton Coin, 50% ecosystem · daily observed prices', 'index'],
   ];
   const capDot = { live: 'good', partial: 'warn', off: '' }, capWord = { live: 'Live', partial: 'Partial', off: 'Not connected' };
   view.innerHTML = `
@@ -1195,7 +1195,7 @@ function search(q) {
   algoliaSearch(raw, F).then(render).catch(() => render(localSearch(raw, F)));
 }
 const WP_SLUG = 'canton-network-ecosystem-deep-dive';
-const WHITEPAPERS = [{ slug: 'canton-index-protocol', kind: 'Protocol', date: 'Nov 19, 2026', title: 'Canton Index Protocol (CIP)', desc: 'Design, mathematics and economics of CIP: a daily-rebalanced basket holding Canton Coin at 50% and screened Canton ecosystem tokens at the other 50%.' }, { slug: WP_SLUG, kind: 'Deep dive', date: 'Nov 11, 2026', title: 'The Canton Network Ecosystem', desc: 'A deep dive white paper on the Canton Network, its participants and institutional tokenization — with full text and dark/light PDF editions.' }, { slug: 'canton-issued-carbon-credits', kind: 'Deep dive', date: 'Nov 16, 2026', title: 'Canton Issued Carbon Credits', desc: 'The carbon credit market opportunity and Canton\'s approach to the evolving infrastructure for high-value markets like carbon credits.' }];
+const WHITEPAPERS = [{ slug: 'canton-index-protocol', kind: 'Protocol', date: 'Nov 19, 2026', title: 'Canton Index Protocol (CIPX)', desc: 'Design, mathematics and economics of CIPX: a daily-rebalanced basket holding Canton Coin at 50% and screened Canton ecosystem tokens at the other 50%.' }, { slug: WP_SLUG, kind: 'Deep dive', date: 'Nov 11, 2026', title: 'The Canton Network Ecosystem', desc: 'A deep dive white paper on the Canton Network, its participants and institutional tokenization — with full text and dark/light PDF editions.' }, { slug: 'canton-issued-carbon-credits', kind: 'Deep dive', date: 'Nov 16, 2026', title: 'Canton Issued Carbon Credits', desc: 'The carbon credit market opportunity and Canton\'s approach to the evolving infrastructure for high-value markets like carbon credits.' }];
 let WP_LIB = null;
 const wpHas = x => x.text || x.pdf;
 const wpPdf = x => '/api/public/whitepaper-pdf?slug=' + encodeURIComponent(x.slug);

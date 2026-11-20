@@ -6,7 +6,7 @@ import { fitClampedText } from "@/lib/fit-lines";
 type Paper = { slug: string; pid: string; company: string; title: string; url: string; host: string; category?: string; desc: string; pdf?: string; text?: unknown };
 
 const FEATURED = [
-  { slug: "canton-index-protocol", kind: "Protocol", date: "Nov 19, 2026", title: "Canton Index Protocol (CIP)", desc: "Design, mathematics and economics of CIP: a daily-rebalanced basket holding Canton Coin at 50% and screened Canton ecosystem tokens at the other 50%.", tags: ["Canton", "Infiniti", "Protocol", "Data", "AI"] },
+  { slug: "canton-index-protocol", kind: "Protocol", date: "Nov 19, 2026", title: "Canton Index Protocol (CIPX)", desc: "Design, mathematics and economics of CIPX: a daily-rebalanced basket holding Canton Coin at 50% and screened Canton ecosystem tokens at the other 50%.", tags: ["Canton", "Infiniti", "Protocol", "Data", "AI"] },
   { slug: "canton-network-ecosystem-deep-dive", kind: "Deep dive", date: "Nov 11, 2026", title: "The Canton Network Ecosystem", desc: "A deep dive white paper on the Canton Network, its participants and institutional tokenization — with full text and dark/light PDF editions.", tags: ["Canton", "Infiniti", "Protocol", "Data", "AI"] },
   { slug: "canton-issued-carbon-credits", kind: "Deep dive", date: "Nov 16, 2026", title: "Canton Issued Carbon Credits", desc: "The carbon credit market opportunity and Canton's approach to the evolving infrastructure for high-value markets like carbon credits.", tags: ["Canton", "Infiniti", "Protocol", "Data", "AI"] },
 ];

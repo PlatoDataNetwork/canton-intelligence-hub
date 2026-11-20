@@ -3,7 +3,7 @@ import { SiteLayout, meta } from "@/components/site/SiteLayout";
 import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/cipx-index")({
-  head: () => meta("Canton Index Protocol — CIPX Index", "Explore CIP: a daily-rebalanced Canton ecosystem reference basket with 50% Canton Coin, constituent prices, transparent methodology and modeled token NAV."),
+  head: () => meta("Canton Index Protocol — CIPX Index", "Explore CIPX: a daily-rebalanced Canton ecosystem reference basket with 50% Canton Coin, constituent prices, transparent methodology and modeled token NAV."),
   component: CipIndex,
 });
 
@@ -11,9 +11,9 @@ const SECTIONS = [
   ["Allocation", "50% Canton Coin", "Canton Coin anchors the basket at each daily reset. The remaining 50% is divided equally among eligible Canton-connected project tokens."],
   ["Rebalancing", "A daily reset", "Each day’s observed prices first value the existing basket, then reset its allocations. Between resets, weights drift with prices; rebalancing alone creates no profit."],
   ["Constituents", "Public prices, clear eligibility", "Review prices, 24-hour changes, market caps, volumes and source links. Stablecoins are excluded; candidates must pass the stated liquidity screens."],
-  ["Methodology", "Math you can inspect", "Follow the weighted daily returns, compounding and modeled unit counts. Historical CIP levels use observed baskets, not today’s membership projected backward."],
-  ["Token economics", "Basket value is not token price", "An issued CIP token would require verifiable constituent reserves, liabilities and circulating supply. The NAV calculator is illustrative, not proof of backing."],
-  ["Transparency", "A reference basket today", "CIP token issuance, custody, minting and redemption are not connected. The current index is a research reference, not an investable product or investment advice."],
+  ["Methodology", "Math you can inspect", "Follow the weighted daily returns, compounding and modeled unit counts. Historical CIPX levels use observed baskets, not today’s membership projected backward."],
+  ["Token economics", "Basket value is not token price", "An issued CIPX token would require verifiable constituent reserves, liabilities and circulating supply. The NAV calculator is illustrative, not proof of backing."],
+  ["Transparency", "A reference basket today", "CIPX token issuance, custody, minting and redemption are not connected. The current index is a research reference, not an investable product or investment advice."],
 ];
 
 function CipIndex() {
@@ -55,7 +55,7 @@ function CipIndex() {
               <span className="site-kind">{label}</span>
               <h3>{title}</h3>
               <p>{description}</p>
-              <span className="site-read">Explore CIP →</span>
+              <span className="site-read">Explore CIPX →</span>
             </a>
           ))}
         </div>

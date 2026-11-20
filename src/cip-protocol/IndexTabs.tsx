@@ -58,11 +58,11 @@ export function PerformanceTab({ constituents, level }: { constituents: LiveCons
   const contrib = (c: LiveConstituent) => (c.changeSinceInception == null ? null : (c.target ?? 0) * c.changeSinceInception);
   const List = ({ title, rows }: { title: string; rows: LiveConstituent[] }) => <div className="rounded-xl border border-border/60 bg-card p-4"><p className="text-sm font-semibold">{title}</p><ul className="mt-3 space-y-2 text-sm">{rows.map((c) => <li key={c.symbol} className="flex justify-between"><span><span className="font-semibold">{c.symbol}</span> <span className="text-muted-foreground">{c.name}</span></span><span className="tabular-nums" style={{ color: tone(c.changeSinceInception) }}>{pct(c.changeSinceInception)}</span></li>)}</ul></div>;
   return <section>
-    <Head kicker="Performance" title="How the index and its holdings are doing." text="Returns since the 19 Nov 2026 inception and over the last 24 hours, from live prices. Constituent returns are each token's own price change, not reconstructed CIP history." />
+    <Head kicker="Performance" title="How the index and its holdings are doing." text="Returns since the 19 Nov 2026 inception and over the last 24 hours, from live prices. Constituent returns are each token's own price change, not reconstructed CIPX history." />
     <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-      <Stat label="CIP since inception" value={pct(cip)} color={tone(cip)} sub={level != null ? `Level ${level.toFixed(2)} · base 1,000` : undefined} />
+      <Stat label="CIPX since inception" value={pct(cip)} color={tone(cip)} sub={level != null ? `Level ${level.toFixed(2)} · base 1,000` : undefined} />
       <Stat label="CC since inception" value={pct(cc)} color={tone(cc)} sub="Holding only Canton Coin" />
-      <Stat label="CIP vs CC only" value={cip != null && cc != null ? pct(cip - cc) : "—"} color={cip != null && cc != null ? tone(cip - cc) : undefined} sub="Diversification effect" />
+      <Stat label="CIPX vs CC only" value={cip != null && cc != null ? pct(cip - cc) : "—"} color={cip != null && cc != null ? tone(cip - cc) : undefined} sub="Diversification effect" />
       <Stat label="Breadth 24h" value={`${up} ▲ / ${h.length - up} ▼`} sub={`${((up / h.length) * 100).toFixed(0)}% of holdings up`} />
     </div>
     <div className="mt-6 grid gap-4 md:grid-cols-2"><List title="Best since inception" rows={best} /><List title="Worst since inception" rows={worst} /></div>
