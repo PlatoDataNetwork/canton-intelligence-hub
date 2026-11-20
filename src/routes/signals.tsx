@@ -61,7 +61,7 @@ function SignalsPage() {
       <div className="oi">
         <header className="site-page-head" style={{ padding: "56px 0 20px" }}>
           <div className="site-eyebrow">Signals</div>
-          <h1 className="site-h1">Every signal,<br /><em>newest first.</em></h1>
+          <h1 className="site-h1">Signals</h1>
           <p className="site-p">Every tracked story, repository update and briefing across the Canton Network, newest first.</p>
         </header>
         <div className="oi-filters">
