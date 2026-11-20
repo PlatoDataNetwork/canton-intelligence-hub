@@ -121,7 +121,7 @@ export function AssetPage({ id }: { id: string }) {
   const price = (live?.price ?? m.current_price?.usd) as number | undefined;
   const chg24 = live?.change24h ?? m.price_change_percentage_24h;
   const prevPrice = useRef<number | undefined>(undefined); const [flash, setFlash] = useState<"up" | "down" | null>(null);
-  useEffect(() => { const p = prevPrice.current; prevPrice.current = price; if (p != null && price != null && p !== price) { setFlash(price > p ? "up" : "down"); const t = setTimeout(() => setFlash(null), 900); return () => clearTimeout(t); } }, [price]);
+  useEffect(() => { const p = prevPrice.current; prevPrice.current = price; if (p != null && price != null && p !== price) { setFlash(price > p ? "up" : "down"); const t = setTimeout(() => setFlash(null), 900); return () => clearTimeout(t); } return undefined; }, [price]);
   const yc = (yearly.data?.prices ?? []).map(([, p]) => p);
   const closes = candles.map((c) => c.c), r = rsi(closes), lastRsi = [...r].reverse().find((v) => v != null) ?? null;
   const s20 = sma(closes, 20).at(-1), s50 = sma(closes, 50).at(-1);
