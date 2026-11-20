@@ -37,15 +37,24 @@ export const Route = createFileRoute("/api/public/chat")({
         if (!message || message.length > 2000)
           return Response.json({ error: "Ask a question of up to 2,000 characters." }, { status: 400, headers: CORS });
 
-        const db = publicDb();
+        // Conversation tables are closed to the public; only this server route (privileged client) touches them.
+        // Hosts without privileged credentials answer statelessly instead of opening the tables up.
+        const db = process.env["SUPABASE_SERVICE_ROLE_KEY"]
+          ? (await import("@/integrations/supabase/client.server")).supabaseAdmin
+          : null;
+        const pub = publicDb();
 
         // Resolve or start the conversation.
         let conversationId = typeof body?.conversation_id === "string" ? body.conversation_id : "";
-        if (conversationId) {
+        if (conversationId && !/^[0-9a-f-]{36}$/i.test(conversationId)) conversationId = "";
+        let history: { role: "user" | "assistant"; content: string }[] = [];
+        if (!db) {
+          conversationId = conversationId || crypto.randomUUID();
+        } else if (conversationId) {
           const { data: convo } = await db.from("conversations").select("conversation_id").eq("conversation_id", conversationId).maybeSingle();
           if (!convo) return Response.json({ error: "No such conversation." }, { status: 404, headers: CORS });
         } else {
-          const { data: agent } = await db.from("agents").select("agent_id").eq("name", "Canton Analyst").maybeSingle();
+          const { data: agent } = await pub.from("agents").select("agent_id").eq("name", "Canton Analyst").maybeSingle();
           const { data: convo, error } = await db
             .from("conversations")
             .insert({ title: message.slice(0, 80), agent_id: agent?.agent_id ?? null })
@@ -55,6 +64,7 @@ export const Route = createFileRoute("/api/public/chat")({
           conversationId = convo.conversation_id as string;
         }
 
+        if (db) {
         // Last 20 messages become the model's context.
         const { data: historyRows } = await db
           .from("messages")
@@ -62,7 +72,7 @@ export const Route = createFileRoute("/api/public/chat")({
           .eq("conversation_id", conversationId)
           .order("created_at", { ascending: false })
           .limit(20);
-        const history = (historyRows ?? [])
+        history = (historyRows ?? [])
           .reverse()
           .map((m) => ({ role: m.role === "assistant" ? ("assistant" as const) : ("user" as const), content: m.content }));
 
@@ -72,6 +82,7 @@ export const Route = createFileRoute("/api/public/chat")({
           .select("message_id")
           .single();
         if (userErr || !userMsg) return Response.json({ error: "Could not save the message." }, { status: 502, headers: CORS });
+        }
 
         const turns = [...history, { role: "user" as const, content: message }];
         const { runAgent } = await import("@/agent/agent");
@@ -100,7 +111,7 @@ export const Route = createFileRoute("/api/public/chat")({
 
             // Persist the answer and its cited sources; logging must never break the stream.
             try {
-              if (finalText) {
+              if (db && finalText) {
                 const { data: assistantMsg } = await db
                   .from("messages")
                   .insert({ conversation_id: conversationId, role: "assistant", content: finalText })

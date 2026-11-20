@@ -162,6 +162,13 @@
       "when": 1795128461992,
       "tag": "0022_fix_message_sources_key",
       "breakpoints": true
+    },
+    {
+      "idx": 23,
+      "version": "7",
+      "when": 1795133811505,
+      "tag": "0023_close_chat_tables",
+      "breakpoints": true
     }
   ]
 }
