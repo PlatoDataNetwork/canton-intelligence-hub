@@ -1,4 +1,7 @@
 import { createFileRoute, redirect } from "@tanstack/react-router";
+import deepDives from "../../public/canton/research/deepdives-2026.json";
+
+const SITE = "https://canton.w3ai.io";
 
 /** Removed pages keep working for old shared links: they open the CIPX Index instead. */
 const MOVED: Record<string, string> = { "index-compare": "/app/index" };
@@ -16,6 +19,26 @@ export const Route = createFileRoute("/app/$")({
       { property: 'og:description', content: 'Canton network totals, transaction history and recent transfers with timestamped observations.' },
       { property: 'og:type', content: 'website' }, { name: 'twitter:card', content: 'summary_large_image' },
     ] };
+    const rid = params._splat?.startsWith("research/") ? params._splat.slice(9) : "";
+    const dd = rid ? (deepDives as Array<{ id: string; title: string; desc: string }>).find((x) => x.id === rid) : undefined;
+    if (dd) {
+      const img = `${SITE}/canton/research/og/${dd.id}.png`;
+      return {
+        meta: [
+          { title: `${dd.title} | Canton Research` },
+          { name: "description", content: dd.desc },
+          { property: "og:title", content: dd.title },
+          { property: "og:description", content: dd.desc },
+          { property: "og:type", content: "article" },
+          { property: "og:url", content: `${SITE}/app/research/${dd.id}` },
+          { property: "og:image", content: img },
+          { property: "og:image:width", content: "1200" },
+          { property: "og:image:height", content: "630" },
+          { name: "twitter:card", content: "summary_large_image" },
+          { name: "twitter:image", content: img },
+        ],
+      };
+    }
     const isPaper = params._splat === "whitepapers/canton-index-protocol";
     if (isPaper) return {
       meta: [
