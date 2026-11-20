@@ -8,10 +8,14 @@ export const Route = createFileRoute("/api/public/cip-portfolio")({
       GET: async ({ request }) => {
         const h = { "Access-Control-Allow-Origin": "*", "Cache-Control": "public, max-age=30" };
         try {
-          const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-          const read = () => supabaseAdmin.from("cip_live_portfolio").select("*").eq("id", ID).maybeSingle();
+          // Reads go through the public read rule so hosts without the privileged key still serve the run.
+          const { publicClient } = await import("@/research/canton-index.server");
+          const db = publicClient();
+          const read = () => db.from("cip_live_portfolio").select("*").eq("id", ID).maybeSingle();
           let { data } = await read();
           if (!data) {
+            if (!process.env["SUPABASE_SERVICE_ROLE_KEY"]) throw new Error("run not deployed yet");
+            const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
             const { cantonIndex } = await import("@/research/canton-index.server");
             const { deploy } = await import("@/cip-live/portfolio-math");
             const idx: any = await cantonIndex(new URL(request.url).origin);
