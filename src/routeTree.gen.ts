@@ -29,6 +29,7 @@ import { Route as ResearchRouteImport } from './routes/research'
 import { Route as SignalWaveRouteImport } from './routes/signal-wave'
 import { Route as SignalsRouteImport } from './routes/signals'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as TourRouteImport } from './routes/tour'
 import { Route as AppChar91indexChar93RouteImport } from './routes/app.[index]'
 import { Route as Char91DotwellKnownChar93OauthProtectedResourceRouteImport } from './routes/[.well-known]/oauth-protected-resource'
 import { Route as ApiAgentRouteImport } from './routes/api/agent'
@@ -193,6 +194,11 @@ const SignalsRoute = SignalsRouteImport.update({
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   id: '/sitemap.xml',
   path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TourRoute = TourRouteImport.update({
+  id: '/tour',
+  path: '/tour',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AppChar91indexChar93Route = AppChar91indexChar93RouteImport.update({
@@ -545,6 +551,7 @@ export interface FileRoutesByFullPath {
   '/signal-wave': typeof SignalWaveRoute
   '/signals': typeof SignalsRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/tour': typeof TourRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/api/agent': typeof ApiAgentRoute
   '/app/$': typeof AppSplatRoute
@@ -630,6 +637,7 @@ export interface FileRoutesByTo {
   '/signal-wave': typeof SignalWaveRoute
   '/signals': typeof SignalsRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/tour': typeof TourRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/api/agent': typeof ApiAgentRoute
   '/app/$': typeof AppSplatRoute
@@ -718,6 +726,7 @@ export interface FileRoutesById {
   '/signal-wave': typeof SignalWaveRoute
   '/signals': typeof SignalsRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/tour': typeof TourRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/api/agent': typeof ApiAgentRoute
   '/app/$': typeof AppSplatRoute
@@ -807,6 +816,7 @@ export interface FileRouteTypes {
     | '/signal-wave'
     | '/signals'
     | '/sitemap.xml'
+    | '/tour'
     | '/.well-known/oauth-protected-resource'
     | '/api/agent'
     | '/app/$'
@@ -892,6 +902,7 @@ export interface FileRouteTypes {
     | '/signal-wave'
     | '/signals'
     | '/sitemap.xml'
+    | '/tour'
     | '/.well-known/oauth-protected-resource'
     | '/api/agent'
     | '/app/$'
@@ -979,6 +990,7 @@ export interface FileRouteTypes {
     | '/signal-wave'
     | '/signals'
     | '/sitemap.xml'
+    | '/tour'
     | '/.well-known/oauth-protected-resource'
     | '/api/agent'
     | '/app/$'
@@ -1067,6 +1079,7 @@ export interface RootRouteChildren {
   SignalWaveRoute: typeof SignalWaveRoute
   SignalsRoute: typeof SignalsRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  TourRoute: typeof TourRoute
   Char91DotwellKnownChar93OauthProtectedResourceRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   ApiAgentRoute: typeof ApiAgentRoute
   FeedSlugRoute: typeof FeedSlugRoute
@@ -1243,6 +1256,13 @@ declare module '@tanstack/react-router' {
       path: '/sitemap.xml'
       fullPath: '/sitemap.xml'
       preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tour': {
+      id: '/tour'
+      path: '/tour'
+      fullPath: '/tour'
+      preLoaderRoute: typeof TourRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/app/index': {
@@ -1804,6 +1824,7 @@ const rootRouteChildren: RootRouteChildren = {
   SignalWaveRoute: SignalWaveRoute,
   SignalsRoute: SignalsRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
+  TourRoute: TourRoute,
   Char91DotwellKnownChar93OauthProtectedResourceRoute:
     Char91DotwellKnownChar93OauthProtectedResourceRoute,
   ApiAgentRoute: ApiAgentRoute,
