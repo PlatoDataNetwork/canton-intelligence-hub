@@ -1,6 +1,7 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
+import { fitClampedText } from "@/lib/fit-lines";
 
 type Paper = { slug: string; pid: string; company: string; title: string; url: string; host: string; category?: string; desc: string; pdf?: string; text?: unknown };
 
@@ -54,16 +55,7 @@ function summary(s: string) {
   return cut.replace(/[\s.,;:…\-–—()]+$/, "") + ".";
 }
 
-// Paper titles are shown on one line only, so cut them at a word boundary.
-const TITLEMAX = 42;
-function title1(s: string) {
-  const t = (s || "").replace(/\s+/g, " ").trim();
-  if (t.length <= TITLEMAX) return t;
-  let cut = t.slice(0, TITLEMAX);
-  const sp = cut.lastIndexOf(" ");
-  if (sp > TITLEMAX * 0.6) cut = cut.slice(0, sp);
-  return cut.replace(/[\s.,;:…\-–—()]+$/, "");
-}
+
 
 function WhitepapersPage() {
   const { data: papers } = useSuspenseQuery(libraryQuery);
@@ -96,6 +88,27 @@ function WhitepapersPage() {
   useEffect(() => setPage(1), [q, cat, src, sort]);
   const pages = Math.max(1, Math.ceil(shown.length / PAGE));
   const slice = shown.slice((page - 1) * PAGE, page * PAGE);
+
+  // Feed cards are narrow, so the CSS clamp would slice titles and summaries
+  // mid-word. Trim each one to the last whole word that still fits its lines.
+  const gridRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = gridRef.current;
+    if (!el) return;
+    const run = () => {
+      fitClampedText(el, ".ra-feed .ra-body h2", 2);
+      fitClampedText(el, ".ra-feed .ra-body p", 3);
+    };
+    const raf = requestAnimationFrame(run);
+    const timer = setTimeout(run, 400);
+    if (document.fonts?.ready) void document.fonts.ready.then(run).catch(() => {});
+    window.addEventListener("resize", run);
+    return () => {
+      cancelAnimationFrame(raf);
+      clearTimeout(timer);
+      window.removeEventListener("resize", run);
+    };
+  }, [view, slice]);
 
   return (
     <main className="ra">
@@ -134,22 +147,20 @@ function WhitepapersPage() {
           </div>
         ))}
       </div>
-      <div className={view === "grid" ? "ra-grid wp3" : "ra-list"}>
-        {slice.map((x) => (
-          <div key={x.slug} className="pcard static">
-            <div className="pc-inner">
-              <div className="pc-face pc-front">
-                <div className="pc-id"><b>{x.company}</b><span className="pc-title">{title1(x.title)}</span></div>
-                <p className="pc-desc">{summary(x.desc)}</p>
-                <div className="pc-tags">{x.category && x.category !== "Other" && <span className="pill">{x.category}</span>} <span className="pill">Infiniti</span> <span className="pill">{x.company}</span></div>
-                <div className="pc-foot"><span>{x.host}</span></div>
-                {x.pdf
-                  ? <a className="pc-open" href={`/api/public/whitepaper-pdf?slug=${encodeURIComponent(x.slug)}`} target="_blank" rel="noopener" download>Discover the Whitepaper →</a>
-                  : <a className="pc-open" href={x.url} target="_blank" rel="noopener noreferrer">View original ↗</a>}
+      <div ref={gridRef} className={view === "grid" ? "ra-grid ra-feed-grid" : "ra-list"}>
+        {slice.map((x) => {
+          const href = x.pdf ? `/api/public/whitepaper-pdf?slug=${encodeURIComponent(x.slug)}` : x.url;
+          return (
+            <a key={x.slug} className="ra-card ra-feed" href={href} target="_blank" rel={x.pdf ? "noopener" : "noopener noreferrer"} {...(x.pdf ? { download: true } : {})}>
+              <div className="ra-body">
+                <div className="ra-meta"><span>{x.host}</span><span>{x.category && x.category !== "Other" ? x.category : "Whitepaper"}</span></div>
+                <h2>{x.title}</h2>
+                <p>{x.desc}</p>
+                <div className="ra-meta ra-foot"><span>Canton Signals</span><span>{x.company}</span></div>
               </div>
-            </div>
-          </div>
-        ))}
+            </a>
+          );
+        })}
       </div>
       {!shown.length && <p className="ra-lede">Nothing matched. Try a shorter word or clear a filter.</p>}
       {pages > 1 && (
