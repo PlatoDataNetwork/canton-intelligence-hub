@@ -53,6 +53,7 @@ export function fitClampedText(root: HTMLElement, sel: string, lines: number) {
     const words = full.trim().split(/\s+/);
     if (el.scrollHeight <= budget) continue;
     const next = fitWords(el, words, budget);
-    el.textContent = next || full;
+    // A trimmed prefix must not end on a dangling dash or comma left by the cut.
+    el.textContent = (next || full).replace(/\s+[-–—,;:]+$/, "");
   }
 }

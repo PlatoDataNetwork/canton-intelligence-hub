@@ -324,8 +324,10 @@ main.ra .ra-grid .pcard.static.featured{height:306px}
 /* Intelligence feed cards: two per row by default, no artwork, source/category header, 2-line title, 3-line summary, label + date footer. */
 .ra-feed-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
 .ra-feed-grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}
-@media (max-width:1400px){.ra-feed-grid-3{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:900px){.ra-feed-grid,.ra-feed-grid-3{grid-template-columns:1fr}}
+.ra-feed-grid-4{grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+@media (max-width:1400px){.ra-feed-grid-3{grid-template-columns:repeat(2,minmax(0,1fr))}.ra-feed-grid-4{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:1100px){.ra-feed-grid-4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:900px){.ra-feed-grid,.ra-feed-grid-3,.ra-feed-grid-4{grid-template-columns:1fr}}
 .ra-feed{border-radius:26px}
 .ra-feed .ra-body{padding:44px 48px;gap:24px}
 .ra-feed .ra-meta{color:var(--ink3,#8a8f99);font-weight:600;letter-spacing:.18em;font-size:13px}
@@ -333,6 +335,18 @@ main.ra .ra-grid .pcard.static.featured{height:306px}
 .ra-feed .ra-body p{-webkit-line-clamp:3;font-size:17.5px;line-height:1.55}
 .ra-feed .ra-foot{border-top:1px solid var(--line,#2a2a2a);margin-top:auto;padding-top:22px;font-size:13px;letter-spacing:.18em}
 @media (max-width:900px){.ra-feed .ra-body{padding:28px 26px;gap:16px}.ra-feed .ra-body h2{font-size:21px}.ra-feed .ra-body p{font-size:15px}}
+/* Narrow briefing cards (4-across): tighten padding and type so nothing clips. */
+@container (max-width:420px){
+  .ra-feed .ra-body{padding:26px 28px;gap:16px}
+  .ra-feed .ra-body h2{font-size:20px}
+  .ra-feed .ra-body p{font-size:15px}
+  .ra-feed .ra-meta{font-size:10.5px;letter-spacing:.1em}
+  .ra-feed .ra-meta > :first-child{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ra-feed .ra-meta > :last-child{flex:none}
+  .ra-feed .ra-foot{padding-top:16px;font-size:11px}
+  .ra-feed .ra-foot > :first-child{flex:none}
+  .ra-feed .ra-foot > :last-child{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}
 .ra-list .ra-feed{flex-direction:column}
 
 .ra-img{position:relative}
@@ -476,8 +490,9 @@ main.ra .ra-grid .pcard.static.featured{height:306px}
 .ana-chat{flex:1;min-height:0;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;background:var(--panel);overflow:hidden}
 .ana-chat .owa-chat{flex:1;min-height:0}
 @media(max-width:900px){.ci-page>main.ana-page{padding:18px 16px 20px}}
-/* Showcase: 3 across by default, cards in the ~1.54:1 briefing proportion */
-.sc-grid:not(.sc-list){grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
-.sc-grid:not(.sc-list) .sc-card{aspect-ratio:900/585;border-radius:26px;overflow:hidden}
-@media (max-width:1400px){.sc-grid:not(.sc-list){grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* Showcase: 4 across by default; the ~1.54:1 briefing proportion returns at the wider 2-across tier. */
+.sc-grid:not(.sc-list){grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.sc-grid:not(.sc-list) .sc-card{border-radius:26px;overflow:hidden;aspect-ratio:auto}
+@media (max-width:1400px){.sc-grid:not(.sc-list){grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:1100px){.sc-grid:not(.sc-list){grid-template-columns:repeat(2,minmax(0,1fr))}.sc-grid:not(.sc-list) .sc-card{aspect-ratio:900/585}}
 @media (max-width:900px){.sc-grid:not(.sc-list){grid-template-columns:1fr}.sc-grid:not(.sc-list) .sc-card{aspect-ratio:auto}}

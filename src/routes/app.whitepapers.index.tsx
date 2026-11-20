@@ -147,7 +147,7 @@ function WhitepapersPage() {
           </div>
         ))}
       </div>
-      <div ref={gridRef} className={view === "grid" ? "ra-grid ra-feed-grid ra-feed-grid-3" : "ra-list"}>
+      <div ref={gridRef} className={view === "grid" ? "ra-grid ra-feed-grid ra-feed-grid-4" : "ra-list"}>
         {slice.map((x) => {
           const href = x.pdf ? `/api/public/whitepaper-pdf?slug=${encodeURIComponent(x.slug)}` : x.url;
           return (

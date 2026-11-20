@@ -29,7 +29,7 @@ function Intelligence() {
   return (
     <SiteLayout>
       <section className="site-intel">
-        {<ResearchArchive items={docs} title="Canton Intelligence." lede="The latest from Canton companies, their websites and their public code, free for everyone." head="INTELLIGENCE ARCHIVE" storageKey="feed-view" card="feed" feedCols={3} footLabel="Canton Signals" hrefFor={(x) => `/intelligence/${slugs.get(x.id)}`} />}
+        {<ResearchArchive items={docs} title="Canton Intelligence." lede="The latest from Canton companies, their websites and their public code, free for everyone." head="INTELLIGENCE ARCHIVE" storageKey="feed-view" card="feed" feedCols={4} footLabel="Canton Signals" hrefFor={(x) => `/intelligence/${slugs.get(x.id)}`} />}
       </section>
     </SiteLayout>
   );

@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
+import { fitClampedText } from "@/lib/fit-lines";
 
 /** One company: its Registry record joined with its published Showcase article. */
 export type ShowcaseItem = {
@@ -42,6 +43,7 @@ export function ShowcaseBrowser({ items, total }: { items: ShowcaseItem[]; total
   const [narrow, setNarrow] = useState(false);
   const [layout, setLayout] = useState<"grid" | "list">("grid");
   const topRef = useRef<HTMLDivElement>(null);
+  const gridRef = useRef<HTMLDivElement>(null);
   const navigate = useNavigate();
   const allSorted = useMemo(() => [...items].sort((a, b) => a.name.localeCompare(b.name)), [items]);
 
@@ -84,6 +86,19 @@ export function ShowcaseBrowser({ items, total }: { items: ShowcaseItem[]; total
   }, [items, q, sector, letter, sort]);
 
   const slice = shown.slice(0, limit);
+
+  // Trim clamped card text to whole words so the CSS clamp never slices a word or shows "…".
+  useEffect(() => {
+    const run = () => {
+      const g = gridRef.current;
+      if (!g) return;
+      fitClampedText(g, ".sc-h2", 3);
+      fitClampedText(g, ".sc-card p", 4);
+    };
+    run();
+    window.addEventListener("resize", run);
+    return () => window.removeEventListener("resize", run);
+  }, [slice, layout]);
   const filtering = !!(q || sector || letter);
   const clear = () => { setQ(""); setSector(""); setLetter(""); };
   const pickLetter = (l: string) => { setLetter((cur) => (cur === l ? "" : l)); topRef.current?.scrollIntoView({ block: "start", behavior: "smooth" }); };
@@ -137,7 +152,7 @@ export function ShowcaseBrowser({ items, total }: { items: ShowcaseItem[]; total
       </div>
 
       {slice.length ? (
-        <div className={`sc-grid${layout === "list" ? " sc-list" : ""}`}>
+        <div ref={gridRef} className={`sc-grid${layout === "list" ? " sc-list" : ""}`}>
           {slice.map((x, i) => <Card key={x.id} x={x} eager={i < 4} />)}
         </div>
       ) : (
