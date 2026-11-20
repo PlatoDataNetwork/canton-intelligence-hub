@@ -121,7 +121,7 @@ export function ResearchArchive({ items, title = "Infiniti Research.", lede = "L
     <main className="ra" style={{ ["--ra-body-lines" as string]: bodyLines }}>
       {!hideTitle && <h1 className="ra-title">{title}</h1>}
       {!hideTitle && <p className="ra-lede">{lede}</p>}
-      <div className="ra-head"><span>{head}</span></div>
+      {!hideTitle && <div className="ra-head"><span>{head}</span></div>}
       <div className="ra-bar">
         <label className="ra-search">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
