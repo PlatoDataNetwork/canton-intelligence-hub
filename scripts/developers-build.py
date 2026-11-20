@@ -44,6 +44,7 @@ end = datetime.datetime.fromtimestamp(max(r['analysis']['analyzed_at'] for r in 
 json.dump({'generated': src.get('generated'), 'dailyEnd': end, 'developers': out, 'repos': repo_out}, open('public/canton/data/developers.json', 'w'), separators=(',', ':'))
 # Tiny summary for the Overview cards: the full file is ~1.2 MB, far too heavy for a first screen.
 summary = {'generated': src.get('generated'), 'dailyEnd': end, 'developers': len(out), 'repos': len(repo_out),
-    'commits_365d': sum(d['c365'] for d in out), 'tracked_repos': len(src.get('repos') or []), 'accounts': len(src.get('orgs') or {})}
+    'commits_365d': sum(d['c365'] for d in out), 'tracked_repos': len(src.get('repos') or []), 'accounts': len(src.get('orgs') or {}),
+    'commits_all': sum(((r.get('analysis') or {}).get('windows') or {}).get('all', {}).get('commits', 0) for r in (src.get('repos') or []) if r.get('analysis'))}
 json.dump(summary, open('public/canton/data/developers-summary.json', 'w'), separators=(',', ':'))
 print(len(out), 'developers,', len(repo_out), 'repos')

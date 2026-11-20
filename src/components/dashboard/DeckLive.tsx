@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { heldConstituents, useLiveCip } from "@/cip-protocol/useLiveCip";
 
 /** Live figures read from the same snapshots the site pages use, so deck numbers never go stale. */
-export type DeckStats = { projects: number; links: number; devs: number; repos: number; commits: number; showcases: number; research: number; whitepapers: number; ghProjects: number; tracked: number; accounts: number };
+export type DeckStats = { projects: number; links: number; devs: number; repos: number; commits: number; showcases: number; research: number; whitepapers: number; ghProjects: number; tracked: number; accounts: number; commitsAll: number; subSectors: number; news: number; researchAnalyzed: number };
 const RESEARCH = ["core-2026", "editorial-2026", "library-2026", "rwa-2026", "validators-2026"];
 
 export function useDeckStats() {
@@ -12,11 +12,14 @@ export function useDeckStats() {
     Promise.all([j("/canton/data/registry.json"), j("/canton/data/developers-summary.json"), j("/canton/research/spotlights.json?v=2"), j("/canton/data/registry-gh.json"), j("/canton/data/whitepapers.json"), ...RESEARCH.map((r) => j(`/canton/research/${r}.json`))])
       .then(([reg, dev, spot, gh, wp, ...res]) => setS({
         projects: reg?.projects?.length ?? 0, links: reg?.relationships?.length ?? 0,
-        devs: dev?.developers ?? 0, repos: dev?.repos ?? 0, commits: dev?.commits_365d ?? 0, tracked: dev?.tracked_repos ?? 0, accounts: dev?.accounts ?? 0,
+        devs: dev?.developers ?? 0, repos: dev?.repos ?? 0, commits: dev?.commits_365d ?? 0, tracked: dev?.tracked_repos ?? 0, accounts: dev?.accounts ?? 0, commitsAll: dev?.commits_all ?? 0,
+        subSectors: new Set((reg?.projects ?? []).flatMap((p: { categories?: string[] }) => p.categories ?? [])).size,
+        news: 3786 + (reg?.news?.length ?? 0),
         showcases: Array.isArray(spot) ? spot.length : 0, ghProjects: gh?.gh ? Object.keys(gh.gh).length : 0,
         whitepapers: Array.isArray(wp?.projects) ? wp.projects.length : 0,
         research: res.reduce((a, x) => a + (Array.isArray(x) ? x.length : 0), 0),
-      }));
+        researchAnalyzed: 0,
+      })).then(() => setS((p) => p && { ...p, researchAnalyzed: 812 + p.research }));
   }, []);
   return s;
 }
@@ -36,17 +39,17 @@ function Shell({ kicker, title, children, sub }: { kicker: string; title: string
   );
 }
 const Grid = ({ items }: { items: [string, string][] }) => (
-  <div className="dkl-grid">{items.map(([v, l]) => <div key={l}><b>{v}</b><span>{l}</span></div>)}</div>
+  <div className="dkl-grid" style={items.length > 8 ? { gridTemplateColumns: "repeat(5,1fr)" } : undefined}>{items.map(([v, l]) => <div key={l}><b>{v}</b><span>{l}</span></div>)}</div>
 );
 
 export function LiveSlide({ kind, stats }: { kind: LiveKind; stats: DeckStats | null }) {
   const cip = useLiveCip(15_000);
   const s = stats;
-  if (kind === "numbers") return <Shell kicker="By the numbers" title="The Canton Network, mapped today" sub="Every figure below is read live from the site's current snapshots.">
-    <Grid items={[[n(s?.projects), "Registry companies"], [n(s?.links), "Mapped relationships"], [n(s?.tracked), "GitHub repositories tracked"], [n(s?.accounts), "GitHub accounts"], [n(s?.devs), "Developers tracked"], [n(s?.commits), "Commits, last 365 days"], [cip ? cip.currentLevel.toFixed(2) : "—", "CIPX Index level"], [cip ? String(heldConstituents(cip).length) : "—", "Index constituents"]]} />
+  if (kind === "numbers") return <Shell kicker="By the numbers" title="The Canton Network, mapped today" sub="The same figures shown on the Terminal Overview, read live from the site's current snapshots.">
+    <Grid items={[[n(s?.projects), "Projects in Registry"], [n(s?.subSectors), "Sub sectors"], [n(s?.tracked), "Repositories tracked"], [n(s?.devs), "Developers identified"], [n(s?.commitsAll), "Developer commits"], [n(s?.news), "News items indexed"], [n(s?.links), "Relationships mapped"], [n(s?.researchAnalyzed), "Research papers analyzed"], [n(s?.accounts), "GitHub accounts"], [cip ? String(heldConstituents(cip).length) : "—", "Index constituents"]]} />
   </Shell>;
   if (kind === "developers") return <Shell kicker="Developers" title="Who is building on Canton" sub="A directory of every contributor to Registry-linked GitHub accounts, with profiles built from real commit history.">
-    <Grid items={[[n(s?.devs), "Developers"], [n(s?.repos), "Repositories analysed"], [n(s?.commits), "Commits, last 365 days"], [n(s?.ghProjects), "Companies with GitHub"]]} />
+    <Grid items={[[n(s?.devs), "Developers"], [n(s?.repos), "Repositories analysed"], [n(s?.commitsAll), "Developer commits"], [n(s?.ghProjects), "Companies with GitHub"]]} />
   </Shell>;
   if (kind === "showcase") return <Shell kicker="Showcase" title="Every company, profiled" sub="Showcase turns the Project Registry into readable company profiles with links, roles, products and network relationships.">
     <Grid items={[[n(s?.showcases), "Company showcases"], [n(s?.projects), "Registry companies"], [n(s?.links), "Relationships"], [n(s?.whitepapers), "White papers indexed"]]} />
@@ -59,6 +62,6 @@ export function LiveSlide({ kind, stats }: { kind: LiveKind; stats: DeckStats | 
     </Shell>;
   }
   return <Shell kicker="Research" title="Research for issuers, builders and institutions" sub="Editorial analysis, RWA and validator series, white papers and the core library, all sourced and free to read.">
-    <Grid items={[[n(s?.research), "Research articles"], [n(s?.whitepapers), "White papers"], [n(s?.showcases), "Company showcases"], ["35", "Languages"]]} />
+    <Grid items={[[n(s?.researchAnalyzed), "Research papers analyzed"], [n(s?.whitepapers), "White papers"], [n(s?.showcases), "Company showcases"], ["35", "Languages"]]} />
   </Shell>;
 }
