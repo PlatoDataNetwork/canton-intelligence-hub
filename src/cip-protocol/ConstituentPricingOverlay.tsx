@@ -19,7 +19,7 @@ export function ConstituentPricingOverlay({ children }: { children: ReactNode })
   }}>
     {children}
     <Dialog open={!!candidate} onOpenChange={(open) => { if (!open) setId(null); }}>
-      <DialogContent className="ci-host h-[94dvh] w-[96vw] max-w-7xl! overflow-y-auto bg-[var(--bg)]! text-[var(--ink)]! p-3 pt-12 sm:p-6 sm:pt-12" aria-describedby={undefined}>
+      <DialogContent className="ci-dash h-[94dvh] w-[96vw] max-w-7xl! overflow-y-auto bg-[var(--bg)]! text-[var(--ink)]! p-3 pt-12 sm:p-6 sm:pt-12" aria-describedby={undefined}>
         <DialogTitle className="sr-only">{candidate?.name} individual pricing</DialogTitle>
         {candidate && <AssetPage key={candidate.id} id={candidate.id} embedded />}
       </DialogContent>
