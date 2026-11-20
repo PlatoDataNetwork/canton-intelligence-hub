@@ -8,8 +8,8 @@ from reportlab.platypus import *
 from reportlab.lib.styles import getSampleStyleSheet,ParagraphStyle
 from reportlab.lib import colors
 from reportlab.lib.units import inch
-LIME="#c8e600"; INK="#111111"; G="#666666"
-plt.rcParams.update({"font.family":"DejaVu Sans","axes.spines.top":False,"axes.spines.right":False,"axes.edgecolor":"#999","font.size":9})
+import sys as _s; _s.path.insert(0,"scripts"); from deepdive_chart_style import LIME,FG,MUT,RED
+INK=LIME; G=MUT
 R=json.load(open("public/canton/data/registry.json")); P={p["id"]:p for p in R["projects"]}
 H=json.load(open("public/canton/data/canton-index-history.json"))["prices"]
 def ser(k): return [(dt.datetime.fromtimestamp(t/1000,dt.UTC),v) for t,v in H[k]]
@@ -22,17 +22,17 @@ F=[("Series A","Jan-Feb 2016",60,"Announced >$50M Jan 2016 (Goldman Sachs, JPMor
    ("Strategic","Dec 2025",50,"BNY, iCapital, Nasdaq, S&P Global (investors company-confirmed; $50M as reported by Bloomberg, company gave no amount)"),
    ("Series F","Jun-Jul 2026",355,"a16z crypto (lead), announced 11 Jun; Shinhan Financial Group and SC Ventures added 21 Jul. The Block reported a further $10M ($365M total) at a $2B equity valuation")]
 fig,ax=plt.subplots(figsize=(7,3));xs=[f[1] for f in F];ys=[f[2] for f in F]
-ax.bar(xs,ys,color=LIME,edgecolor=INK);[ax.text(i,y+6,f"${y}M",ha="center") for i,y in enumerate(ys)]
-a2=ax.twinx();c=[sum(ys[:i+1]) for i in range(len(ys))];a2.plot(xs,c,color=INK,marker="o");a2.set_ylabel("Cumulative ($M)");ax.set_ylabel("Round size ($M)")
+ax.bar(xs,ys,color=LIME,edgecolor='none');[ax.text(i,y+6,f"${y}M",ha="center") for i,y in enumerate(ys)]
+a2=ax.twinx();c=[sum(ys[:i+1]) for i in range(len(ys))];a2.plot(xs,c,color=MUT,marker="o",ms=4,lw=1.2,ls="--");a2.grid(False);ax.set_zorder(2);ax.patch.set_visible(False);ax.set_ylim(0,max(ys)*1.15);a2.set_ylabel("Cumulative ($M)");ax.set_ylabel("Round size ($M)")
 ax.set_title("Digital Asset funding by round (reported)",loc="left",fontweight="bold");fig.tight_layout();fig.savefig("public/canton/research/img/da-c1.png",dpi=110);plt.close()
 cc=ser("canton-network")
-fig,ax=plt.subplots(figsize=(7,2.8));ax.plot([d for d,_ in cc],[v for _,v in cc],color=INK);ax.fill_between([d for d,_ in cc],[v for _,v in cc],color=LIME,alpha=.5)
+fig,ax=plt.subplots(figsize=(7,2.8));ax.plot([d for d,_ in cc],[v for _,v in cc],color=INK);ax.fill_between([d for d,_ in cc],[v for _,v in cc],color=LIME,alpha=.15)
 ax.set_title("Canton Coin (CC) price, USD",loc="left",fontweight="bold");fig.autofmt_xdate();fig.tight_layout();fig.savefig("public/canton/research/img/da-c2.png",dpi=110);plt.close()
 cmp={"canton-network":"Canton Coin","chainlink":"Chainlink","layerzero":"LayerZero","pyth-network":"Pyth","wormhole":"Wormhole"}
 fig,ax=plt.subplots(figsize=(7,3))
 for k,n in cmp.items():
   s=ser(k);b=s[0][1];ax.plot([d for d,_ in s],[v/b*100 for _,v in s],label=n,lw=2.2 if k=="canton-network" else 1,color=INK if k=="canton-network" else None)
-ax.axhline(100,color="#bbb",lw=.8);ax.legend(fontsize=7,ncol=5,frameon=False);ax.set_title("Each series independently normalized to 100 (18 May 2026)",loc="left",fontweight="bold");fig.autofmt_xdate();fig.tight_layout();fig.savefig("public/canton/research/img/da-c3.png",dpi=110);plt.close()
+ax.axhline(100,color=MUT,lw=.8);ax.legend(fontsize=7,ncol=5,frameon=False);ax.set_title("Each series independently normalized to 100 (18 May 2026)",loc="left",fontweight="bold");fig.autofmt_xdate();fig.tight_layout();fig.savefig("public/canton/research/img/da-c3.png",dpi=110);plt.close()
 # returns
 def ret(s,days):
   end=s[-1];t=end[0]-dt.timedelta(days=days);st=min(s,key=lambda x:abs((x[0]-t).total_seconds()));return end[1]/st[1]-1
@@ -48,8 +48,8 @@ for k,n in cmp.items():
 # monthly CC
 mon={};[mon.setdefault(d.strftime("%Y-%m"),[]).append(v) for d,v in cc]
 mk=sorted(mon);mr=[(m,mon[m][-1]/(mon[mk[i-1]][-1] if i else mon[m][0])-1) for i,m in enumerate(mk)]
-fig,ax=plt.subplots(figsize=(7,2.4));ax.bar([m for m,_ in mr],[r*100 for _,r in mr],color=[LIME if r>=0 else "#d9534f" for _,r in mr],edgecolor=INK)
-ax.axhline(0,color=INK,lw=.6);ax.set_ylabel("%");ax.set_title("Canton Coin monthly returns",loc="left",fontweight="bold");fig.tight_layout();fig.savefig("public/canton/research/img/da-c4.png",dpi=110);plt.close()
+fig,ax=plt.subplots(figsize=(7,2.4));ax.bar([m for m,_ in mr],[r*100 for _,r in mr],color=[LIME if r>=0 else RED for _,r in mr],edgecolor='none')
+ax.axhline(0,color=MUT,lw=.6);ax.set_ylabel("%");ax.set_title("Canton Coin monthly returns",loc="left",fontweight="bold");fig.tight_layout();fig.savefig("public/canton/research/img/da-c4.png",dpi=110);plt.close()
 # portfolio
 E=[x for x in R["relationships"] if "digital-asset" in (x["a"],x["b"]) and x["kind"]!="canton_network"]
 ids=[]; kinds={}
@@ -60,7 +60,7 @@ for x in E:
 import collections
 kc=collections.Counter(x["kind"] for x in E)
 lab={"co_announced":"Co-announced deal/project","mentioned_in_profile":"Named in profile","shares_domain":"DA product"}
-fig,ax=plt.subplots(figsize=(7,2.2));ks=list(kc);ax.barh([lab.get(k,k) for k in ks],[kc[k] for k in ks],color=LIME,edgecolor=INK)
+fig,ax=plt.subplots(figsize=(7,2.2));ks=list(kc);ax.grid(axis="x");ax.grid(axis="y",visible=False);ax.barh([lab.get(k,k) for k in ks],[kc[k] for k in ks],color=LIME,edgecolor='none')
 [ax.text(kc[k]+.3,i,str(kc[k]),va="center") for i,k in enumerate(ks)];ax.set_title("Mapped Digital Asset relationships by type",loc="left",fontweight="bold");fig.tight_layout();fig.savefig("public/canton/research/img/da-c5.png",dpi=110);plt.close()
 def site(p):
   if p.get("website"): return p["website"]
@@ -90,7 +90,7 @@ import html as H_
 from pathlib import Path
 total=sum(ys); recent=135+50+355
 D="November 20, 2026"; E=lambda x:H_.escape(str(x))
-IMG=lambda n,alt:f'<figure style="margin:20px 0"><img src="/canton/research/img/da-c{n}.png" alt="{E(alt)}" style="width:100%;height:auto;border-radius:8px;background:#fff" loading="lazy"></figure>'
+IMG=lambda n,alt:f'<figure style="margin:20px 0"><img src="/canton/research/img/da-c{n}.png?v=2" alt="{E(alt)}" style="width:100%;height:auto;border-radius:8px;background:#0a0a0a" loading="lazy"></figure>'
 def table(rows):
   h="".join(f"<th>{E(c)}</th>" for c in rows[0]); b="".join("<tr>"+"".join(f"<td>{c}</td>" for c in r)+"</tr>" for r in rows[1:])
   return f'<div style="overflow-x:auto"><table class="rs-table" style="width:100%;border-collapse:collapse;font-size:.92em"><thead><tr>{h}</tr></thead><tbody>{b}</tbody></table></div>'

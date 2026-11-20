@@ -3,8 +3,8 @@ import json,datetime as dt,re,math,sys,collections,html as H_
 from pathlib import Path
 sys.path.insert(0,"scripts"); from deepdive_disclosure import disclosure_html
 import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
-LIME="#c8e600"; INK="#111111"
-plt.rcParams.update({"font.family":"DejaVu Sans","axes.spines.top":False,"axes.spines.right":False,"axes.edgecolor":"#999","font.size":9})
+import sys as _s; _s.path.insert(0,"scripts"); from deepdive_chart_style import LIME,FG,MUT,RED
+INK=LIME; G=MUT
 R=json.load(open("public/canton/data/registry.json")); P={p["id"]:p for p in R["projects"]}; BYN={p["name"].lower():p for p in R["projects"]}
 H=json.load(open("public/canton/data/canton-index-history.json"))["prices"]
 V=json.load(open("public/canton/data/validators-startup.json")); ST=V["stats"]
@@ -20,24 +20,24 @@ SV={"Market infrastructure & exchanges":["DTCC","Nasdaq","Tradeweb","Broadridge"
  "Builders, tooling & community":["Digital Asset","IntellectEU","Bitwave","AngelHack","Canton Foundation"]}
 PREMIER=["5North","7Ridge","BNP Paribas","BNY","Broadridge","Cumberland Gas Station","Canton Strategic Holdings","Digital Asset","DTCC","Euroclear","Goldman Sachs DAP","HSBC","IntellectEU","Liberty City Ventures","Liquidity Tech","Obsidian Systems","SBI Digital Asset Holdings","T-RIZE","Tradeweb"]
 nsv=sum(len(v) for v in SV.values())
-fig,ax=plt.subplots(figsize=(7,3));ks=list(SV)[::-1];ax.barh(ks,[len(SV[k]) for k in ks],color=LIME,edgecolor=INK)
-[ax.text(len(SV[k])+.2,i,str(len(SV[k])),va="center") for i,k in enumerate(ks)];ax.set_title(f"Super Validators by role ({nsv} listed)",loc="left",fontweight="bold");fig.tight_layout();fig.savefig(IMGD+"cf-c1.png",dpi=110);plt.close()
+fig,ax=plt.subplots(figsize=(7,3));ks=list(SV)[::-1];ax.grid(axis="x");ax.grid(axis="y",visible=False);ax.barh(ks,[len(SV[k]) for k in ks],color=LIME,edgecolor='none')
+[ax.text(len(SV[k])+.2,i,str(len(SV[k])),va="center",color=FG) for i,k in enumerate(ks)];ax.set_title(f"Super Validators by role ({nsv} listed)",loc="left",fontweight="bold");fig.tight_layout();fig.savefig(IMGD+"cf-c1.png",dpi=110);plt.close()
 # cumulative validators by onboarding date
 ds=sorted(dt.date.fromisoformat(x[6]) for x in V["validators"] if x[6])
-fig,ax=plt.subplots(figsize=(7,2.8));ax.plot(ds,range(1,len(ds)+1),color=INK);ax.fill_between(ds,range(1,len(ds)+1),color=LIME,alpha=.5)
+fig,ax=plt.subplots(figsize=(7,2.8));ax.plot(ds,range(1,len(ds)+1),color=INK);ax.fill_between(ds,range(1,len(ds)+1),color=LIME,alpha=.15)
 ax.set_title(f"Validators onboarded to the Global Synchronizer (cumulative, {len(ds):,})",loc="left",fontweight="bold");fig.autofmt_xdate();fig.tight_layout();fig.savefig(IMGD+"cf-c2.png",dpi=110);plt.close()
 # daily transactions 14d
 hx=[h for h in ST["history_tx_14d"]][:-1]
-fig,ax=plt.subplots(figsize=(7,2.4));ax.bar([h["day"][5:] for h in hx],[h["tx_count"]/1000 for h in hx],color=LIME,edgecolor=INK)
+fig,ax=plt.subplots(figsize=(7,2.4));ax.bar([h["day"][5:] for h in hx],[h["tx_count"]/1000 for h in hx],color=LIME,edgecolor='none')
 ax.set_ylabel("Thousands");ax.set_title("Daily Global Synchronizer transactions (last 14 full days)",loc="left",fontweight="bold");fig.autofmt_xdate();fig.tight_layout();fig.savefig(IMGD+"cf-c3.png",dpi=110);plt.close()
 # CC price + monthly returns
 cc=ser("canton-network")
-fig,ax=plt.subplots(figsize=(7,2.8));ax.plot([d for d,_ in cc],[v for _,v in cc],color=INK);ax.fill_between([d for d,_ in cc],[v for _,v in cc],color=LIME,alpha=.5)
+fig,ax=plt.subplots(figsize=(7,2.8));ax.plot([d for d,_ in cc],[v for _,v in cc],color=INK);ax.fill_between([d for d,_ in cc],[v for _,v in cc],color=LIME,alpha=.15)
 ax.set_title("Canton Coin (CC) price, USD",loc="left",fontweight="bold");fig.autofmt_xdate();fig.tight_layout();fig.savefig(IMGD+"cf-c4.png",dpi=110);plt.close()
 mon={};[mon.setdefault(d.strftime("%Y-%m"),[]).append(v) for d,v in cc];mk=sorted(mon)
 mr=[(m,mon[m][-1]/(mon[mk[i-1]][-1] if i else mon[m][0])-1) for i,m in enumerate(mk)]
-fig,ax=plt.subplots(figsize=(7,2.4));ax.bar([m for m,_ in mr],[r*100 for _,r in mr],color=[LIME if r>=0 else "#d9534f" for _,r in mr],edgecolor=INK)
-ax.axhline(0,color=INK,lw=.6);ax.set_ylabel("%");ax.set_title("Canton Coin monthly returns",loc="left",fontweight="bold");fig.tight_layout();fig.savefig(IMGD+"cf-c5.png",dpi=110);plt.close()
+fig,ax=plt.subplots(figsize=(7,2.4));ax.bar([m for m,_ in mr],[r*100 for _,r in mr],color=[LIME if r>=0 else RED for _,r in mr],edgecolor='none')
+ax.axhline(0,color=MUT,lw=.6);ax.set_ylabel("%");ax.set_title("Canton Coin monthly returns",loc="left",fontweight="bold");fig.tight_layout();fig.savefig(IMGD+"cf-c5.png",dpi=110);plt.close()
 def ret(s,days):
   t=s[-1][0]-dt.timedelta(days=days);st=min(s,key=lambda x:abs((x[0]-t).total_seconds()));return s[-1][1]/st[1]-1
 pk=0;mdd=0
@@ -69,7 +69,7 @@ for n in names:
   u=OVR.get(n,u if "google.com" not in u else "https://canton.foundation/about-the-foundation/")
   dirrows.append((n,u,status,roleof.get(n,"Premier member"),s))
 E=lambda x:H_.escape(str(x)); D="November 20, 2026"
-IMG=lambda n,alt:f'<figure style="margin:20px 0"><img src="/canton/research/img/cf-c{n}.png" alt="{E(alt)}" style="width:100%;height:auto;border-radius:8px;background:#fff" loading="lazy"></figure>'
+IMG=lambda n,alt:f'<figure style="margin:20px 0"><img src="/canton/research/img/cf-c{n}.png?v=2" alt="{E(alt)}" style="width:100%;height:auto;border-radius:8px;background:#0a0a0a" loading="lazy"></figure>'
 def table(rows):
   h="".join(f"<th>{E(c)}</th>" for c in rows[0]); b="".join("<tr>"+"".join(f"<td>{c}</td>" for c in r)+"</tr>" for r in rows[1:])
   return f'<div style="overflow-x:auto"><table class="rs-table" style="width:100%;border-collapse:collapse;font-size:.92em"><thead><tr>{h}</tr></thead><tbody>{b}</tbody></table></div>'
