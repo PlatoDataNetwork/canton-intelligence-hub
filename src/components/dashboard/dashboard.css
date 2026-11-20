@@ -463,7 +463,10 @@ main.ra .ra-grid .pcard.static.featured{height:306px}
 @media(max-width:640px){.sc-grid.sc-list .sc-card{display:block}.sc-bar .sc-pick{min-width:0}}
 
 /* Analyst page: the cited chat fills the dashboard content area */
-.ci-page>main.ana-page{display:flex;flex-direction:column;height:100%;max-width:1040px;padding:22px 24px 26px}
+.ci-page>main.ana-page{display:flex;flex-direction:column;height:100%;max-width:1440px;padding:22px 24px 26px}
+.ana-body{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px}
+.ana-related{position:static;overflow-y:auto;min-height:0;align-content:start;padding-right:4px}
+@media(max-width:1100px){.ana-body{grid-template-columns:1fr;overflow-y:auto}.ana-related{overflow:visible}}
 .ana-head{padding:0 0 14px}
 .ana-head h1{margin:0;font-size:26px;letter-spacing:-.02em}
 .ana-head p{margin:6px 0 0;color:var(--ink2);font-size:13.5px}
