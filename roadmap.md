@@ -4,6 +4,7 @@
 - [x] Order hero buttons Ecosystem, Signals, Whitepaper; Ecosystem colored; remove arrows.
 - [x] Price tape on a dark background in both site themes.
 - [x] Chat orb darker on light screens.
+- [x] Tape entries show token name beside the symbol; tape pricing enlarged to 14px on a 44px band.
 
 ## Index reference-chart controls
 - [x] Refine the index card toward the supplied chart style; add a 1 Day archive window, dark menus and normalized constituent comparison.
