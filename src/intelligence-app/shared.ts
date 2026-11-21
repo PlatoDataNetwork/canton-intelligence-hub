@@ -2,7 +2,7 @@
 import { feedSlug } from "@/lib/feed-slug";
 import SNAPSHOT from "@/data/intel-snapshot.json";
 
-export type Item = { id: string; url: string; title: string; description: string | null; host: string | null; source_type: string; published_at: string | null; fetched_at: string | null };
+export type Item = { id: string; url: string; title: string; description: string | null; host: string | null; source_type: string; published_at: string | null; fetched_at: string | null; meta?: { source_name?: string | null; source_url?: string | null; source_links?: { source?: string; url?: string }[] } | null };
 export type Article = { markdown: string; sourceUrl?: string; author?: string; truncated?: boolean };
 
 export const SNAP = SNAPSHOT as Item[];

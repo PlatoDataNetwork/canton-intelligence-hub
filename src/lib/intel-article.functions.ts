@@ -31,7 +31,7 @@ export const getIntelStoryBySlug = createServerFn({ method: "GET" })
       const url = process.env["SUPABASE_URL"] || import.meta.env["VITE_SUPABASE_URL"];
       const key = process.env["SUPABASE_PUBLISHABLE_KEY"] || import.meta.env["VITE_SUPABASE_PUBLISHABLE_KEY"];
       const sb = createClient(url as string, key as string, { auth: { persistSession: false } });
-      const cols = "id,url,title,description,host,source_type,published_at,fetched_at";
+      const cols = "id,url,title,description,host,source_type,published_at,fetched_at,meta";
       const pages = await Promise.all([0, 1000, 2000, 3000, 4000].map((a) => sb.from("feed_items").select(cols).order("fetched_at", { ascending: false, nullsFirst: false }).order("id").range(a, a + 999)));
       const rows = pages.flatMap((p) => p.data ?? []);
       const story = (rows ?? []).find((r) => feedSlug(r.title || "") === data.slug);

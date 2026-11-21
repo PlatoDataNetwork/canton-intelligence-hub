@@ -47,9 +47,19 @@
   const normaliseSynced = row => ({
     id: idFor(row.url), url: row.url, title: String(row.title || '').trim(), description: String(row.description || ''), host: String(row.host || hostOf(row.url)), favicon: String(row.meta?.favicon || ''),
     age: row.published_at || '', published: row.published_at || '', kind: row.source_type === 'muse' ? 'muse' : row.source_type === 'news' ? 'news' : row.source_type === 'github' ? 'github' : 'web', sourceType: row.source_type === 'github' ? 'github' : 'web',
-    projectIds: Array.isArray(row.project_ids) ? row.project_ids.filter(id => C.P[id]) : [], origin: 'live', fetchedAt: row.fetched_at || '', repo: row.meta?.repo || '',
+    projectIds: Array.isArray(row.project_ids) ? row.project_ids.filter(id => C.P[id]) : [], origin: 'live', fetchedAt: row.fetched_at || '', repo: row.meta?.repo || '', meta: row.meta || null,
   });
   const srcName = item => { const id = (item.projectIds || [])[0]; return (id && C.P[id] && C.P[id].name) || item.host || 'Source'; };
+  // Original-publisher attribution: prefer the source Muse supplied, else the feed host.
+  function attrOf(item) {
+    const meta = item.meta || {};
+    const sourceName = meta.source_name || item.host || srcName(item);
+    const sourceUrl = meta.source_url || null;
+    let publisherHost = item.host;
+    if (sourceUrl) { try { publisherHost = new URL(sourceUrl).host; } catch (e) {} }
+    const links = (meta.source_links || []).filter(l => l && l.url);
+    return { sourceName, sourceUrl, publisherHost, links };
+  }
   // A linked story newer than the cached list: fetch just that one so it opens without waiting for the whole feed.
   async function loadLinked(slug) {
     try {
@@ -269,6 +279,7 @@
   function detail(item) {
     if (!item) return '<div class="feed-detail-empty"><span class="feed-empty-mark">◎</span><h2>Select a signal</h2><p>Choose a headline to read its source snippet, registry matches and provenance.</p></div>';
     const projects = (item.projectIds || []).filter(id => C.P[id]);
+    const attr = attrOf(item);
     const summary = item.description || `This ${kindLabel(item).toLowerCase()} is indexed from the official Canton Network source stream. Open the original report for the complete announcement.`;
     const provenance = item.origin === 'registry' ? 'Official Canton Network registry index' : 'Live web scan, matched against the project registry';
     const first = projects[0];
@@ -279,7 +290,7 @@
       ${item.description ? `<p class="feed-summary">${linkifyUrls(esc(summary))}</p>` : ''}
       <section class="feed-full-article"><div id="feedArticleBody"></div></section>
       <section class="feed-meta-grid"><div><span>Topic</span><b>${esc(topicOf(item))}</b></div><div><span>Provenance</span><b>${esc(provenance)}</b></div><div class="wide"><span>${projects.length ? 'Related projects' : 'Scope'}</span><div class="feed-meta-chips">${projectChips(item, 12)}</div></div></section>
-      <section class="feed-attribution"><h3>Sources &amp; attribution</h3><dl><div><dt>Published</dt><dd class="fa-strong">${esc(stamp(item, true))}</dd></div><div><dt>Source</dt><dd class="fa-name">${esc(srcName(item))}</dd></div><div><dt>Publisher</dt><dd>${item.host ? `<a href="https://${esc(item.host)}" target="_blank" rel="noopener noreferrer">${esc(item.host)}</a>` : 'The publisher did not list a web address.'}</dd></div><div><dt>Source page</dt><dd>${item.url ? `<a id="feedCanonicalUrl" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">${esc(item.url)}</a>` : "The feed did not publish this story's article address."}</dd></div></dl>${item.kind === 'muse' ? '<p class="feed-dmca-note">Original publisher article links were not supplied with this briefing.</p>' : ''}<p class="feed-dmca-note">Full attribution under the Digital Millennium Copyright Act (DMCA), 17 U.S.C. § 512: this story is published by Canton Signals, owned and published by Infiniti Markets LLC, and summarizes the reporting of the publishers named above, links to their original work where an address is supplied, and reproduces no protected expression beyond brief factual reference and in-line attribution (“according to ${esc(srcName(item))}”). All rights in the underlying reporting remain with the publishers listed; nothing here implies endorsement by or affiliation with them. Rights holders may request correction, update or removal at <a href="mailto:Infiniiti@w3ai.io">Infiniiti@w3ai.io</a>.</p></section>
+      <section class="feed-attribution"><h3>Sources &amp; attribution</h3><dl><div><dt>Published</dt><dd class="fa-strong">${esc(stamp(item, true))}</dd></div><div><dt>Source</dt><dd class="fa-name">${esc(attr.sourceName)}</dd></div><div><dt>Publisher</dt><dd>${attr.publisherHost ? `<a href="${esc(attr.sourceUrl || 'https://' + attr.publisherHost)}" target="_blank" rel="noopener noreferrer">${esc(attr.publisherHost)}</a>` : 'The publisher did not list a web address.'}</dd></div><div><dt>Source page</dt><dd>${attr.sourceUrl || item.url ? `<a id="feedCanonicalUrl" href="${esc(attr.sourceUrl || item.url)}" target="_blank" rel="noopener noreferrer">${esc(attr.sourceUrl || item.url)}</a>` : "The feed did not publish this story's article address."}</dd></div>${attr.links.length > 1 ? `<div><dt>Cited sources</dt><dd>${attr.links.map((l, i) => `${i > 0 ? ' · ' : ''}<a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.source || l.url)}</a>`).join('')}</dd></div>` : ''}</dl>${item.kind === 'muse' && !attr.sourceUrl ? '<p class="feed-dmca-note">Original publisher article links were not supplied with this briefing.</p>' : ''}<p class="feed-dmca-note">Full attribution under the Digital Millennium Copyright Act (DMCA), 17 U.S.C. § 512: this story is published by Canton Signals, owned and published by Infiniti Markets LLC, and summarizes the reporting of the publishers named above, links to their original work where an address is supplied, and reproduces no protected expression beyond brief factual reference and in-line attribution (“according to ${esc(attr.sourceName)}”). All rights in the underlying reporting remain with the publishers listed; nothing here implies endorsement by or affiliation with them. Rights holders may request correction, update or removal at <a href="mailto:Infiniiti@w3ai.io">Infiniiti@w3ai.io</a>.</p></section>
     </article>`;
   }
   function listItem(item) {
