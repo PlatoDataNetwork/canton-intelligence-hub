@@ -87,7 +87,7 @@ const gitTag = g => g.repos.length
 const analyseBtn = p => `<button class="pc-analyse" type="button" data-analyse="${esc(p.id)}" aria-label="Ask the Agent about ${esc(p.name)}" title="Ask the Agent about ${esc(p.name)}"><i class="pa-orb"></i>Agent</button>`;
 const flipBtn = (p, back) => `<button class="pc-flip" type="button" aria-label="Flip ${esc(p.name)} ${back ? 'back to summary' : 'to details'}" title="${back ? 'Show summary' : 'Show details'}" onclick="event.stopPropagation();this.closest('.pcard').classList.toggle('flipped')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg></button>`;
 const scoreHtml = m => m && m.score != null
-  ? `<span class="score" data-tip="${esc(`Momentum ${m.score} / 100 · ${m.weight_covered}% of weight measured${m.missing.length ? ' · missing: ' + m.missing.map(k => COMP_LABEL[k]).join(', ') : ''}`)}">${m.score.toFixed(1)}${m.weight_covered < 100 ? `<small>${m.weight_covered}%</small>` : ''}</span>`
+  ? `<span class="score" data-tip="${esc(`Momentum ${m.score} / 100 · ${m.weight_covered}% of weight measured${m.missing.length ? ' · missing: ' + m.missing.map(k => COMP_LABEL[k]).join(', ') : ''}`)}">${m.score.toFixed(1)}</span>`
   : `<span class="na" data-tip="${esc(m && m.excluded ? 'Not scored: ' + m.excluded : 'Not scored')}">n/a</span>`;
 function bars(rows, { max, unit = '' } = {}) {
   const m = max || Math.max(1, ...rows.map(r => r.v));
@@ -243,7 +243,7 @@ function overview() {
   <div class="grid g2">
     <div class="card"><h2>Developer momentum — Canton repositories</h2><p class="sub">Top scored repositories. Small figure = share of score weight actually measured.</p>
       <div class="scroll"><table><tr><th>Repository</th><th class="n">Commits 90d</th><th class="n">Contributors</th><th class="n">Momentum</th></tr>
-      ${top.map(r => `<tr class="row" onclick="CIH.hash='#/repo/${esc(r.full_name)}'"><td>${esc(r.full_name)}</td><td class="n">${num(r.analysis.windows['90d'].commits)}</td><td class="n">${num(r.analysis.windows['90d'].contributors)}</td><td class="n">${scoreHtml(r.momentum)}</td></tr>`).join('')}</table></div></div>
+      ${top.map(r => `<tr class="row" onclick="CIH.hash='#/repo/${esc(r.full_name)}'"><td><a href="https://github.com/${esc(r.full_name)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" style="color:inherit">${esc(r.full_name)}</a></td><td class="n">${num(r.analysis.windows['90d'].commits)}</td><td class="n">${num(r.analysis.windows['90d'].contributors)}</td><td class="n">${scoreHtml(r.momentum)}</td></tr>`).join('')}</table></div></div>
     <div class="card"><h2>Canton Forum</h2><p class="sub">forum.canton.network public statistics, fetched ${esc((R.community.forum.fetched_at || '').slice(0, 10))}.</p>
       ${f ? `<div class="kpis"><div class="kpi"><b>${num(f.active_users_30_days)}</b><span>Active users, 30d</span></div><div class="kpi"><b>${num(f.posts_30_days)}</b><span>Posts, 30d</span></div><div class="kpi"><b>${num(f.topics_30_days)}</b><span>New topics, 30d</span></div><div class="kpi"><b>${num(f.users_count)}</b><span>Registered users</span></div></div>` : na('Forum statistics endpoint did not answer')}
       <p class="src" style="margin-top:14px">No other community platform is connected. <a href="#/community">Details</a></p></div>
