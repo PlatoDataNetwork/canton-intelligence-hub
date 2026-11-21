@@ -7,6 +7,8 @@ import snapshot from "./asset-snapshot.json";
 import { annualVol, bollinger, ema, macd, maxDrawdown, rsi, sma, toCandles, type Candle } from "./indicators";
 import "./asset.css";
 import { useLiveCip } from "@/cip-protocol/useLiveCip";
+import { LogoImage } from '@/components/LogoImage';
+import { ResponsiveImage } from '@/components/ResponsiveImage';
 
 type Snap = { name?: string; tagline?: { text?: string } | null; desc?: string; logo?: string; website?: string; categories?: string[]; showcase?: string | null;
   github: { login: string; name?: string; avatar?: string; followers?: number; public_repos?: number; url: string; stars: number; forks: number; repos: { n: string; u: string; d: string; l?: string; s: number; f: number; p: string }[] }[] };
@@ -148,7 +150,7 @@ export function AssetPage({ id, embedded = false }: { id: string; embedded?: boo
     {!embedded && <Link to="/app/index" className="as-back">← CIPX Index constituents</Link>}
     <header className="as-head">
       <div className="as-id">
-        {(coin.data?.image?.large || snap?.logo) && <img src={coin.data?.image?.large || snap?.logo} alt="" width={64} height={64} />}
+        {(coin.data?.image?.large || snap?.logo) && <LogoImage src={coin.data?.image?.large || snap?.logo} alt="" width={64} height={64} loading="eager" />}
         <div><h1>{name} <small>{cand.symbol}</small></h1>
           <div className="as-tags">{coin.data?.market_cap_rank && <span>Rank #{coin.data.market_cap_rank}</span>}<span>{bucketLabel}</span>{cand.native && <span className="lime">Canton-native</span>}{snap?.categories?.slice(0, 2).map((c) => <span key={c}>{c}</span>)}</div></div>
       </div>
@@ -209,7 +211,7 @@ export function AssetPage({ id, embedded = false }: { id: string; embedded?: boo
     <section className="as-card"><h2>GitHub</h2>
       <div className="as-gh-k"><div><small>Stars (CoinGecko)</small><b>{num(dev.stars)}</b></div><div><small>Forks</small><b>{num(dev.forks)}</b></div><div><small>Commits · 4 weeks</small><b>{num(dev.commit_count_4_weeks)}</b></div><div><small>Merged PRs</small><b>{num(dev.pull_requests_merged)}</b></div><div><small>Contributors</small><b>{num(dev.pull_request_contributors)}</b></div><div><small>Closed / total issues</small><b>{dev.total_issues ? `${num(dev.closed_issues)} / ${num(dev.total_issues)}` : "—"}</b></div></div>
       {snap?.github.length ? snap.github.map((o) => <div key={o.login} className="as-gh-o">
-        <a className="as-gh-h" href={o.url} target="_blank" rel="noreferrer">{o.avatar && <img src={o.avatar} alt="" width={36} height={36} />}<b>{o.name || o.login}</b><small>@{o.login} · {num(o.public_repos)} repos · ★ {num(o.stars)} · {num(o.followers)} followers</small></a>
+        <a className="as-gh-h" href={o.url} target="_blank" rel="noreferrer">{o.avatar && <ResponsiveImage src={o.avatar} alt="" width={36} height={36} />}<b>{o.name || o.login}</b><small>@{o.login} · {num(o.public_repos)} repos · ★ {num(o.stars)} · {num(o.followers)} followers</small></a>
         <div className="as-repos">{o.repos.map((r) => <a key={r.u} href={r.u} target="_blank" rel="noreferrer"><b>{r.n}</b><p>{r.d || "No description."}</p><small>{r.l && <>{r.l} · </>}★ {num(r.s)} · ⑂ {num(r.f)}{r.p && <> · pushed {r.p}</>}</small></a>)}</div>
       </div>) : <p className="as-muted">No GitHub organisation is linked to this project in the Registry snapshot.</p>}
     </section>

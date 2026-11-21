@@ -16,6 +16,7 @@ import appCss from "../styles.css?url";
 import { PartnerBar } from "../components/PartnerBar";
 import { AgentLauncher } from "../agent/AgentLauncher";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { ImageLoading } from '@/components/ImageLoading';
 
 function NotFoundComponent() {
   return (
@@ -153,6 +154,7 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
+      <ImageLoading />
       <TopProgress />
       {!isSite && <PartnerBar />}
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}

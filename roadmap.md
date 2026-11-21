@@ -1,5 +1,10 @@
 # Roadmap
 
+## Image loading optimization
+- [x] Generate CDN-hosted responsive WebP versions of owned background, deck, tour and report images, plus 701 company logos.
+- [x] Use responsive sources, accurate image dimensions and appropriate loading priorities across React and legacy pages.
+- [x] Verify Home desktop/mobile, slide gallery, directory logos and both report charts; preserve original tour downloads. Tour password-gated viewer remains unverified without its shared password.
+
 ## Constituent pricing overlays
 - [x] Open constituent cards and table links in individual pricing overlays.
 - [x] Only in Constituents: reorder live-run columns to Name, Symbol, Market Cap, CIPX Ranking, Price, Volume; limit prices to three decimals.

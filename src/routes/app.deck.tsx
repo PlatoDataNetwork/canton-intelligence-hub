@@ -2,9 +2,14 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import "@/components/dashboard/deck.css";
 import { LiveSlide, useDeckStats, type LiveKind } from "@/components/dashboard/DeckLive";
+import deckImages from '../../public/media/deck.json';
+import { ResponsiveImage } from '@/components/ResponsiveImage';
+import { imageKey, responsiveSource, type ImageCatalog } from '@/lib/responsive-image';
 
 /* Slide pictures live on the Lovable asset host; canton.w3ai.io (Vercel) has no /__l5e/ path and returned HTML for them, so always load them absolutely. */
 const ASSET_HOST = "https://canton-ecosystem-compass.lovable.app";
+const DECK_IMAGES = deckImages as ImageCatalog;
+const SLIDE_SIZES = '(max-width: 720px) calc(100vw - 32px), (max-width: 1500px) calc(100vw - 300px), 1200px';
 const imgs = Object.entries(import.meta.glob("@/assets/deck/s-*.jpg.asset.json", { eager: true, import: "default" }) as Record<string, { url: string }>)
   .sort(([a], [b]) => a.localeCompare(b)).map(([, v]) => ASSET_HOST + v.url);
 
@@ -79,7 +84,16 @@ function DeckPage() {
     const t = setInterval(() => setI((x) => (x + 1) % n), 6000);
     return () => clearInterval(t);
   }, [play, n]);
-  useEffect(() => { thumbs.current?.querySelector<HTMLElement>(`[data-j="${i}"]`)?.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" }); new Image().src = DECK[i + 1]?.img ?? ""; }, [i]);
+  useEffect(() => {
+    thumbs.current?.querySelector<HTMLElement>(`[data-j="${i}"]`)?.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" });
+    const connection = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
+    const next = DECK[i + 1]?.img;
+    if (!next || connection?.saveData || connection?.effectiveType === '2g') return;
+    const candidates = responsiveSource(DECK_IMAGES[imageKey(next)], SLIDE_SIZES, next);
+    const image = new Image(); image.decoding = 'async'; image.fetchPriority = 'low';
+    if (candidates.srcSet) { image.sizes = SLIDE_SIZES; image.srcset = candidates.srcSet; }
+    image.src = candidates.src;
+  }, [i]);
 
   const sx = useRef<number | null>(null);
   const cur: Slide = DECK[i] ?? { title: "" }; const { title, to, label } = cur;
@@ -93,7 +107,8 @@ function DeckPage() {
         onTouchStart={(e) => { sx.current = e.touches[0]?.clientX ?? null; }}
         onTouchEnd={(e) => { if (sx.current == null) return; const dx = (e.changedTouches[0]?.clientX ?? sx.current) - sx.current; sx.current = null; if (Math.abs(dx) > 50) go(i + (dx < 0 ? 1 : -1)); }}>
         <div className="dkx-progress"><span style={{ width: `${((i + 1) / n) * 100}%` }} /></div>
-        {cur.kind ? <LiveSlide key={i} kind={cur.kind} stats={stats} /> : <img key={i} src={cur.img} alt={`Slide ${i + 1}: ${title}`} className="dkx-slide" />}
+        {cur.kind ? <LiveSlide key={i} kind={cur.kind} stats={stats} /> : <ResponsiveImage key={i} src={cur.img} image={cur.img ? DECK_IMAGES[imageKey(cur.img)] : undefined}
+          sizes={full ? '100vw' : SLIDE_SIZES} priority={i === 0} loading="eager" alt={`Slide ${i + 1}: ${title}`} className="dkx-slide" />}
         <button className="dkx-hot l" aria-label="Previous slide" onClick={() => go(i - 1)} disabled={i === 0}>‹</button>
         <button className="dkx-hot r" aria-label="Next slide" onClick={() => go(i + 1)} disabled={i === n - 1}>›</button>
       </div>
@@ -108,7 +123,7 @@ function DeckPage() {
       <div className="dkx-thumbs" ref={thumbs}>
         {DECK.map((d, j) => (
           <button key={j} data-j={j} className={j === i ? "on" : ""} onClick={() => go(j)} aria-label={`Slide ${j + 1}: ${d.title}`}>
-            {d.img ? <img src={d.img} alt="" loading="lazy" /> : <div className="dkx-live">LIVE · {d.title}</div>}<span>{j + 1}</span>
+            {d.img ? <ResponsiveImage src={d.img} image={DECK_IMAGES[imageKey(d.img)]} sizes="(max-width: 640px) 106px, 146px" alt="" loading="lazy" /> : <div className="dkx-live">LIVE · {d.title}</div>}<span>{j + 1}</span>
           </button>
         ))}
       </div>

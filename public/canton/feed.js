@@ -165,7 +165,8 @@
     }
     flushParagraph(); flushList();
     if (inCode && code.length) out.push(`<pre><code>${esc(code.join('\n'))}</code></pre>`);
-    return out.join('');
+    const markup = out.join('');
+    return window.CantonImages?.html(markup) || markup;
   }
   function renderArticle(item) {
     const body = $('#feedArticleBody'); if (!body || !item) return;

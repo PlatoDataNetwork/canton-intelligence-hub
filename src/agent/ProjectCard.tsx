@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { BookOpen, Github, Globe, Linkedin, MessageCircle, RotateCw, Send, Twitter, X } from "lucide-react";
 import type { Focus } from "./useAgent";
+import { ResponsiveImage } from '@/components/ResponsiveImage';
 
 // The interactive company card pinned at the top of a project-focused Agent chat. Front: who they are + Explore Project.
 // Back: every official link and social icon from the registry. Sticky at the top of the chat log. Flips on demand (button, click or Enter).
@@ -21,7 +22,7 @@ export function ProjectCard({ focus, onClose }: { focus: Focus; onClose: () => v
       <div className="owa-card-inner">
         <div className="owa-card-face owa-card-front" aria-hidden={flipped}>
           <div className="owa-card-head">
-            {focus.logo ? <img src={focus.logo} alt="" /> : <span className="owa-card-ph">{focus.name[0]}</span>}
+            {focus.logo ? <ResponsiveImage src={focus.logo} alt="" width={44} height={44} loading="eager" /> : <span className="owa-card-ph">{focus.name[0]}</span>}
             <div>
               <b>{focus.name}</b>
               <small>{[focus.category, focus.stage].filter(Boolean).join(" · ") || "Canton ecosystem"}</small>

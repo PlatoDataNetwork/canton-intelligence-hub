@@ -346,7 +346,8 @@
         entry = { data: result.data, fetched: Date.now() }; cache.web.set(key, entry);
       }
       if (version !== renderVersion || !mount.isConnected) return;
-      mount.innerHTML = websiteHtml(entry.data, url, compact); bindWebsite(url);
+      const markup = websiteHtml(entry.data, url, compact);
+      mount.innerHTML = window.CantonImages?.html(markup) || markup; bindWebsite(url);
     } catch (e) {
       if (version !== renderVersion || !mount.isConnected) return;
       mount.innerHTML = errorState('Website capture is temporarily unavailable', e.message, 'retryWeb') + `<div class="web-actions"><a class="action-btn" href="${h.esc(url)}" target="_blank" rel="noopener noreferrer">Open original website ↗</a>${canEmbed(url) ? '<button class="action-btn" id="toggleLive">Open interactive live view</button>' : ''}</div><p class="src">The directory metadata and all other company research remain available.</p>` + liveHtml(url, h.host(url));
@@ -500,7 +501,8 @@
     const mount = document.getElementById('companyContent'); if (!mount) return;
     const tab = C.state.companyTab;
     if (tab === 'analyst') { if (window.CIResearch) window.CIResearch.render(C); else mount.innerHTML = '<div class="empty-research"><h3>Analyst workspace unavailable</h3><p>The research module did not load.</p></div>'; return; }
-    mount.innerHTML = tab === 'github' ? drawEngineering() : tab === 'social' ? drawSocial() : tab === 'market' ? drawMarket() : tab === 'web' ? drawWeb() : tab === 'evidence' ? drawEvidence() : drawBrief();
+    const markup = tab === 'github' ? drawEngineering() : tab === 'social' ? drawSocial() : tab === 'market' ? drawMarket() : tab === 'web' ? drawWeb() : tab === 'evidence' ? drawEvidence() : drawBrief();
+    mount.innerHTML = window.CantonImages?.html(markup) || markup;
     document.querySelectorAll('.company-tabs button').forEach(b => { b.classList.toggle('on', b.dataset.tab === tab); b.setAttribute('aria-selected', b.dataset.tab === tab); });
     if (tab === 'social') loadSocial(renderVersion);
     if (tab === 'github') { bindGh(); const s = document.getElementById('companyPeriod'); if (s) s.onclick = e => { const b = e.target.closest('button'); if (!b) return; C.state.companyPeriod = b.dataset.v; drawBody(); }; }

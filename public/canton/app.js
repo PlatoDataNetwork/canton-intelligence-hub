@@ -6,6 +6,11 @@
 const $ = (s, el = document) => el.querySelector(s);
 const view = $('#view'), nav = $('#nav'), tip = $('#tip');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// Old iframe links load these helpers here; the native host already loaded them.
+const imagesReady = window.CantonImages ? Promise.resolve() : new Promise(resolve => {
+  const loadImageScript = (name, done) => { const s = document.createElement('script'); s.src = '/canton/' + name; s.onload = done; s.onerror = resolve; document.head.appendChild(s); };
+  loadImageScript('images-data.js?v=2', () => loadImageScript('images.js?v=2', resolve));
+});
 const num = n => n == null ? '—' : Number(n).toLocaleString('en-US');
 const na = why => `<span class="na" data-tip="${esc(why || 'Not published by any crawled source')}">unavailable</span>`;
 const host = u => { try { return new URL(u).host.replace(/^www\./, ''); } catch { return u; } };
@@ -72,7 +77,7 @@ document.addEventListener('mousemove', e => {
 
 /* ---------- small components ---------- */
 const logo = (p, cls = '') => p.logo
-  ? `<img class="logo ${cls}" src="${esc(p.logo)}" alt="" loading="lazy" onerror="this.outerHTML='<span class=&quot;logo ph ${cls}&quot;>${esc(p.name[0])}</span>'">`
+  ? `<img class="logo ${cls}" ${window.CantonImages ? window.CantonImages.attributes(p.logo, cls.includes('lg') || cls.includes('scp') ? 72 : 48, cls.includes('lg') || cls.includes('scp') ? 72 : 48, cls.includes('lg') || cls.includes('scp') ? '72px' : '48px', false) : `src="${esc(p.logo)}" loading="lazy" decoding="async"`} alt="" onerror="this.outerHTML='<span class=&quot;logo ph ${cls}&quot;>${esc(p.name[0])}</span>'">`
   : `<span class="logo ph ${cls}">${esc(p.name[0])}</span>`;
 const pill = (t, cls = '', tipText = '') => `<span class="pill ${cls}"${tipText ? ` data-tip="${esc(tipText)}"` : ''}>${t}</span>`;
 const dot = c => `<i class="dot ${c}"></i>`;
@@ -1045,7 +1050,7 @@ function showcaseProfile(d, p) {
     return head + out;
   };
   fetch(CIH.abs(d.file) + '?v=3').then(r => { if (!r.ok) throw 0; return r.text(); }).then(h => {
-    art.innerHTML = h; art.querySelector('.rs-byline')?.remove();
+    art.innerHTML = window.CantonImages?.html(h) || h; art.querySelector('.rs-byline')?.remove();
     /* The Showcase headline repeats above the opening paragraph, styled like the section headers below it. */
     if (headline) art.insertAdjacentHTML('afterbegin', `<h2 class="scp-title">${esc(headline)}</h2>`);
     const moved = stripSection('key facts') + stripSection('company links');
@@ -1067,7 +1072,7 @@ function research(sub) {
     ${d.kind === 'Deep Dive' ? '' : `<div style="margin:-6px 0 18px"><button class="action-btn primary" type="button" id="rsPdf" disabled>Download PDF ↓</button></div>`}
     <article class="rs-article"><p class="src">Loading article…</p></article>`;
     const art = view.querySelector('.rs-article');
-    fetch(CIH.abs(d.file) + '?v=3').then(r => { if (!r.ok) throw 0; return r.text(); }).then(h => { art.innerHTML = h; const pb = view.querySelector('#rsPdf'); if (pb) { pb.disabled = false; pb.onclick = () => window.CantonPDF?.doc({ title: esc(d.title), kicker: `Canton Signals · ${esc(d.kind)}`, subtitle: esc(d.desc || ''), meta: [esc(d.author || 'Infiniti Research'), esc(d.date || ''), esc(d.sector || '')], body: art.innerHTML }); } art.querySelectorAll('a[href^="http"]').forEach(a => { a.target = '_blank'; a.rel = 'noopener noreferrer'; }); }).catch(() => { art.innerHTML = '<p class="src">The article could not be loaded. Refresh to try again.</p>'; });
+    fetch(CIH.abs(d.file) + '?v=3').then(r => { if (!r.ok) throw 0; return r.text(); }).then(h => { art.innerHTML = window.CantonImages?.html(h) || h; const pb = view.querySelector('#rsPdf'); if (pb) { pb.disabled = false; pb.onclick = () => window.CantonPDF?.doc({ title: esc(d.title), kicker: `Canton Signals · ${esc(d.kind)}`, subtitle: esc(d.desc || ''), meta: [esc(d.author || 'Infiniti Research'), esc(d.date || ''), esc(d.sector || '')], body: art.innerHTML }); } art.querySelectorAll('a[href^="http"]').forEach(a => { a.target = '_blank'; a.rel = 'noopener noreferrer'; }); }).catch(() => { art.innerHTML = '<p class="src">The article could not be loaded. Refresh to try again.</p>'; });
     return;
   }
   view.innerHTML = `<div class="eyebrow">Research signals</div><h1>Research</h1><p class="lede">Published long-form research on the Canton Network and institutional tokenization.</p>
@@ -1309,6 +1314,6 @@ const regExtra = Promise.race([regFull, new Promise(ok => setTimeout(() => ok(un
 Promise.all(['data/registry.json', 'data/github.json', 'research/core-2026.json', 'research/library-2026.json', 'research/rwa-2026.json', 'research/validators-2026.json', 'research/deepdives-2026.json'].map(u => fetch(CIH.abs(u), { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(u + ' → HTTP ' + r.status); return r.json(); })))
   .then(([r, g, core, articles, rwa, vals, deep]) => regExtra.then(ex => { if (ex === undefined) regFull.then(late => { if (mergeExtra(r, late)) { r.projects.forEach(p => P[p.id] = p); window.__ciKeepScroll = true; route(); } }); else mergeExtra(r, ex); return [r, g, core, articles, rwa, vals, deep]; }))
   .then(([r, g, core, articles, rwa, vals, deep]) => { R = r; G = g; RESEARCH_DOCS.push(...deep.concat(vals, rwa, core, articles).map(a => ({ ...a, href: '#/research/' + a.id }))); R.projects.forEach(p => P[p.id] = p); G.repos.forEach(x => { x.momentum ||= { score: null }; x.projects ||= []; }); G.repos.forEach(x => x.projects.forEach(id => (repoBy[id] ||= []).push(x)));
-    CIH.listen(route); route(); })
+    return imagesReady.then(() => { CIH.listen(route); route(); }); })
   .catch(e => { view.innerHTML = `<h1>Data not loaded</h1><p class="lede">${esc(e.message)}. Run the pipeline (see README) and serve the project folder over HTTP.</p>`; });
 })();

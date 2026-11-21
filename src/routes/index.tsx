@@ -1,9 +1,15 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import hero from "@/assets/infinity-mark.webp.asset.json";
+import homeImages from '../../public/media/home.json';
+import { responsiveSource, type ImageCatalog } from '@/lib/responsive-image';
+import { useState } from 'react';
 
 // Absolute: external hosts (canton.w3ai.io) proxy pages but not the asset path.
 const HERO_URL = `https://canton-ecosystem-compass.lovable.app${hero.url}`;
+const HOME = homeImages as ImageCatalog;
+const DESKTOP_HERO = responsiveSource(HOME['/home-background'], '100vw', HERO_URL);
+const MOBILE_HERO = responsiveSource(HOME['/home-background-mobile'], '100vw', HERO_URL);
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -21,7 +27,9 @@ export const Route = createFileRoute("/")({
       { name: "twitter:image", content: "https://canton.w3ai.io/og-image.jpg?v=5" },
     ],
     links: [
-      { rel: "preload", as: "image", type: "image/webp", href: HERO_URL, fetchPriority: "high" },
+      { rel: "preconnect", href: "https://canton-ecosystem-compass.lovable.app" },
+      { rel: "preload", as: "image", type: "image/webp", media: "(min-width: 721px)", href: DESKTOP_HERO.src, imageSrcSet: DESKTOP_HERO.srcSet, imageSizes: '100vw', fetchPriority: "high" },
+      { rel: "preload", as: "image", type: "image/webp", media: "(max-width: 720px)", href: MOBILE_HERO.src, imageSrcSet: MOBILE_HERO.srcSet, imageSizes: '100vw', fetchPriority: "high" },
     ],
   }),
   component: Home,
@@ -40,9 +48,15 @@ const PILLARS = [
 ];
 
 function Home() {
+  const [imageReady, setImageReady] = useState(false);
   return (
     <SiteLayout>
-      <section className="site-hero" style={{ backgroundImage: `url(${HERO_URL})` }}>
+      <section className="site-hero">
+        <picture className={`site-hero-image${imageReady ? ' ready' : ''}`} aria-hidden="true">
+          <source media="(max-width: 720px)" type="image/webp" srcSet={MOBILE_HERO.srcSet} sizes="100vw" />
+          <img {...DESKTOP_HERO} alt="" loading="eager" decoding="async" fetchPriority="high"
+            onLoad={() => setImageReady(true)} ref={(image) => { if (image?.complete && image.naturalWidth > 0) setImageReady(true); }} />
+        </picture>
         <div>
           <span className="site-badge"><i className="site-dot" /> Open to everyone — no login, no paywall</span>
           <h1 className="site-h1">Canton Open Intelligence<br /><em>Network Index Protocol</em></h1>

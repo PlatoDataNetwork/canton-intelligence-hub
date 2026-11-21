@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { queryOptions, useQuery, useSuspenseQuery } from "@tanstack/react-query";
 import { loadRegistryData, STAGE_LABEL, VERIF, type Gh, type Project } from "@/components/dashboard/registry-data";
+import { LogoImage } from '@/components/LogoImage';
 
 const regQuery = queryOptions({ queryKey: ["registry-data"], queryFn: loadRegistryData, staleTime: 60 * 60_000 });
 /** Project ids that have a published Showcase article, so the card's Showcase icon only links when one exists. */
@@ -47,7 +48,7 @@ const cardTags = (p: Project) => {
 
 function Logo({ p }: { p: Project }) {
   const [bad, setBad] = useState(false);
-  return p.logo && !bad ? <img className="logo" src={p.logo} alt="" loading="lazy" onError={() => setBad(true)} /> : <span className="logo ph">{p.name[0]}</span>;
+  return p.logo && !bad ? <LogoImage className="logo" src={p.logo} alt="" loading="lazy" onError={() => setBad(true)} /> : <span className="logo ph">{p.name[0]}</span>;
 }
 /** Opens the shared Agent focused on this project (same message the static dashboard posts). */
 function analyse(p: Project, g: Gh) {

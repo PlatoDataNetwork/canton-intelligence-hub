@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { fitClampedText } from "@/lib/fit-lines";
+import { LogoImage } from '@/components/LogoImage';
 
 /** One company: its Registry record joined with its published Showcase article. */
 export type ShowcaseItem = {
@@ -179,7 +180,7 @@ function Card({ x, eager }: { x: ShowcaseItem; eager: boolean }) {
     <Link className="sc-card" to="/app/$" params={{ _splat: `research/${x.id}` }}>
       <div className="sc-head">
         {x.logo && !bad
-          ? <img className="sc-logo" src={x.logo} alt="" loading={eager ? "eager" : "lazy"} decoding="async" onError={() => setBad(true)} />
+          ? <LogoImage className="sc-logo" src={x.logo} width={42} height={42} alt="" loading={eager ? "eager" : "lazy"} decoding="async" onError={() => setBad(true)} />
           : <span className="sc-logo ph" aria-hidden>{x.name[0]}</span>}
         <span className="sc-id">
           <b>{x.name}</b>

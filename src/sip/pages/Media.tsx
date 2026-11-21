@@ -6,6 +6,7 @@ import { useParams, useNavigate } from "@/sip/router-shim";
 import { Play, RefreshCw, Clapperboard, Filter } from "lucide-react";
 import Navbar from "@/sip/components/Navbar";
 import { decodeHtmlEntities } from "@/sip/lib/htmlEntities";
+import { ResponsiveImage } from '@/components/ResponsiveImage';
 
 type ThemeKey = "all" | "mstr";
 
@@ -359,7 +360,7 @@ const Media = () => {
               >
                 <div className="relative aspect-video bg-muted overflow-hidden">
                   {v.thumbnail ? (
-                    <img
+                    <ResponsiveImage
                       src={v.thumbnail}
                       alt={decodeHtmlEntities(v.title)}
                       loading="lazy"
