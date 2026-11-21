@@ -16,6 +16,13 @@ function allowed(ip: string): boolean {
   return true;
 }
 
+// A conversation handle is "<uuid>.<signature>", signed with a server-only key, so only the browser that
+// started a conversation (and received its handle) can continue it or read its history.
+async function sign(id: string, key: string): Promise<string> {
+  const k = await crypto.subtle.importKey("raw", new TextEncoder().encode(key), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  const mac = new Uint8Array(await crypto.subtle.sign("HMAC", k, new TextEncoder().encode(`chat:${id}`)));
+  return btoa(String.fromCharCode(...mac)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
 
 export const Route = createFileRoute("/api/public/chat")({
   server: {
@@ -38,8 +45,12 @@ export const Route = createFileRoute("/api/public/chat")({
         const pub = publicDb();
 
         // Resolve or start the conversation.
-        let conversationId = typeof body?.conversation_id === "string" ? body.conversation_id : "";
-        if (conversationId && !/^[0-9a-f-]{36}$/i.test(conversationId)) conversationId = "";
+        const signKey = process.env["SUPABASE_SERVICE_ROLE_KEY"] ?? "";
+        const handle = typeof body?.conversation_id === "string" ? body.conversation_id : "";
+        const m = handle.match(/^([0-9a-f-]{36})\.([A-Za-z0-9_-]{43})$/i);
+        let conversationId = "";
+        // An unsigned or forged handle simply starts a new conversation; history is never read for it.
+        if (m && db && (await sign(m[1]!, signKey)) === m[2]) conversationId = m[1]!;
         let history: { role: "user" | "assistant"; content: string }[] = [];
         if (!db) {
           conversationId = conversationId || crypto.randomUUID();
@@ -77,6 +88,7 @@ export const Route = createFileRoute("/api/public/chat")({
         if (userErr || !userMsg) return Response.json({ error: "Could not save the message." }, { status: 502, headers: CORS });
         }
 
+        const signature = db ? await sign(conversationId, signKey) : "";
         const turns = [...history, { role: "user" as const, content: message }];
         const { runAgent } = await import("@/agent/agent");
 
@@ -84,7 +96,7 @@ export const Route = createFileRoute("/api/public/chat")({
         const stream = new ReadableStream({
           async start(controller) {
             const emit = (e: unknown) => controller.enqueue(enc.encode(`data: ${JSON.stringify(e)}\n\n`));
-            emit({ type: "meta", conversation_id: conversationId });
+            emit({ type: "meta", conversation_id: db ? `${conversationId}.${signature}` : conversationId });
             let finalText = "";
                         try {
               const onEvent = (e: any) => {
