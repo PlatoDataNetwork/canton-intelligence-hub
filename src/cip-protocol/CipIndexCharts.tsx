@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { CANDIDATES } from "@/research/cip-basket";
 import { Activity, Download, GitCompareArrows, Scale } from "lucide-react";
@@ -30,10 +30,16 @@ export function downloadObservation() {
 
 export function CipIndexCharts({ showContribution = true }: { showContribution?: boolean } = {}) {
   const [range, setRange] = useState("All");
-  const [compare, setCompare] = useState(false);
-  const [enabled, setEnabled] = useState<string[]>(["CC", "LINK", "CBTC"]);
+  const [compare, setCompare] = useState(true);
+  const [enabled, setEnabled] = useState<string[]>([]);
   const live = useLiveCip();
   const assets = useMemo(() => (live?.constituents ?? []).filter((c) => (c.units ?? 0) > 0).map((c, i) => ({ symbol: c.symbol, name: c.name ?? c.symbol, color: i === 0 ? "var(--primary)" : `var(--cip-chart-${(i - 1) % 6 + 1})`, chg: c.changeSinceInception })), [live]);
+  const seeded = useRef(false);
+  useEffect(() => {
+    if (seeded.current || assets.length === 0) return;
+    seeded.current = true;
+    setEnabled([...assets].sort(() => Math.random() - 0.5).slice(0, 6).map((a) => a.symbol));
+  }, [assets]);
   const [query, setQuery] = useState("");
   const fmt = (n: number) => n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const rows = useMemo(() => {
@@ -67,7 +73,7 @@ export function CipIndexCharts({ showContribution = true }: { showContribution?:
         <div className="flex min-w-0 flex-wrap items-center gap-2">
           <label className="flex shrink-0 items-center gap-2 text-xs"><GitCompareArrows className="hidden h-4 w-4 text-muted-foreground sm:block" /><Switch checked={compare} onCheckedChange={setCompare} aria-label="Compare constituents" />Compare</label>
           {compare && <Popover><PopoverTrigger asChild><Button size="sm" variant="outline" className="min-w-0"><span className="truncate">{enabled.length ? `${enabled.length} of ${assets.length} constituents` : "Choose constituents"}</span><ChevronDown className="ml-1 h-3.5 w-3.5 shrink-0" /></Button></PopoverTrigger>
-            <PopoverContent align="start" className="w-72 p-2">
+            <PopoverContent align="start" className="cip-chart-menu w-72 p-2">
               <Input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search constituents…" className="h-8 text-xs" />
               <div className="mt-2 flex justify-between px-1 text-[11px]"><button className="text-primary" onClick={() => setEnabled(assets.map((a) => a.symbol))}>Select all</button><button className="text-muted-foreground" onClick={() => setEnabled([])}>Clear</button></div>
               <div className="mt-1 max-h-64 overflow-y-auto">{assets.filter((a) => `${a.symbol} ${a.name}`.toLowerCase().includes(query.toLowerCase())).map((a) => <label key={a.symbol} className="flex cursor-pointer items-center gap-2 rounded px-1.5 py-1.5 text-xs hover:bg-muted"><Checkbox checked={enabled.includes(a.symbol)} onCheckedChange={() => toggle(a.symbol)} /><span className="inline-block h-2 w-2 shrink-0 rounded-full" style={{ background: a.color }} /><span className="font-semibold">{a.symbol}</span><span className="min-w-0 flex-1 truncate text-muted-foreground">{a.name}</span>{Number.isFinite(a.chg as number) && <span className="tabular-nums" style={{ color: (a.chg as number) >= 0 ? "#22c55e" : "#ef4444" }}>{(a.chg as number) >= 0 ? "+" : ""}{(a.chg as number).toFixed(2)}%</span>}</label>)}</div>
