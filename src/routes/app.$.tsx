@@ -52,9 +52,9 @@ export const Route = createFileRoute("/app/$")({
     };
     return {
     meta: [
-      { title: "Canton Open Intelligence — Ecosystem dashboard" },
+      { title: "Canton Signals — Ecosystem dashboard" },
       { name: "description", content: "Research and analytics across the Canton ecosystem." },
-      { property: "og:title", content: "Canton Open Intelligence — Ecosystem dashboard" },
+      { property: "og:title", content: "Canton Signals — Ecosystem dashboard" },
       { property: "og:description", content: "Research and analytics across the Canton ecosystem." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" }, { property: "og:image", content: "https://canton.w3ai.io/og-image.jpg?v=5" }, { name: "twitter:image", content: "https://canton.w3ai.io/og-image.jpg?v=5" },

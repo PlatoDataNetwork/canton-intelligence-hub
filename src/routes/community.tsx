@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { SiteLayout, meta } from "@/components/site/SiteLayout";
 
 export const Route = createFileRoute("/community")({
-  head: () => meta("Community — Canton Open Intelligence", "Join the Canton Open Intelligence community: follow the feed, ask the analyst, suggest projects and share research."),
+  head: () => meta("Community — Canton Signals", "Join the Canton Signals community: follow the feed, ask the analyst, suggest projects and share research."),
   component: Community,
 });
 
@@ -20,7 +20,7 @@ function Community() {
         <div className="site-eyebrow">Community</div>
         <h1 className="site-h1" style={{ textAlign: "left" }}>Built in the open.<br /><em>Better together.</em></h1>
         <p className="site-p">
-          Canton Open Intelligence is for builders, institutions, researchers and anyone curious about the
+          Canton Signals is for builders, institutions, researchers and anyone curious about the
           future of finance. Here is how to take part.
         </p>
       </section>

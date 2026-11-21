@@ -4,8 +4,8 @@ import { SiteLayout, meta } from "@/components/site/SiteLayout";
 export const Route = createFileRoute("/api-docs")({
   head: () =>
     meta(
-      "API — Canton Open Intelligence",
-      "Public API and MCP server for Canton Open Intelligence: search the registry, pull the Signal Feed, ask the analyst.",
+      "API — Canton Signals",
+      "Public API and MCP server for Canton Signals: search the registry, pull the Signal Feed, ask the analyst.",
     ),
   component: ApiDocs,
 });
@@ -37,7 +37,7 @@ function ApiDocs() {
           <em>Programmatically.</em>
         </h1>
         <p className="site-p">
-          Everything Canton Open Intelligence shows on screen is available to you as well — the registry,
+          Everything Canton Signals shows on screen is available to you as well — the registry,
           the Signal Feed, the analyst. No key, no signup, no rate-limit games. Just ask politely and cite
           the source when you publish.
         </p>

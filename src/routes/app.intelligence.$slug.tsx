@@ -18,7 +18,7 @@ export const Route = createFileRoute("/app/intelligence/$slug")({
     const d = (loaderData?.story?.description || `${headline}. Canton Network intelligence.`).replace(/\s+/g, " ").slice(0, 160);
     // The public /intelligence/<slug> page is the canonical copy for search engines.
     return {
-      meta: [{ title: `${headline} | Canton Intelligence` }, { name: "description", content: d }, { property: "og:title", content: headline }, { property: "og:description", content: d }, { property: "og:type", content: "article" }, { name: "twitter:card", content: "summary_large_image" }],
+      meta: [{ title: `${headline} | Canton Signals` }, { name: "description", content: d }, { property: "og:title", content: headline }, { property: "og:description", content: d }, { property: "og:type", content: "article" }, { name: "twitter:card", content: "summary_large_image" }],
       links: [{ rel: "canonical", href: `https://canton.w3ai.io/intelligence/${params.slug}` }],
     };
   },

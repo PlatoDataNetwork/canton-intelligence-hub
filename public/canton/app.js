@@ -1,4 +1,4 @@
-/* Canton Open Intelligence — static client over data/registry.json + data/github.json.
+/* Canton Signals — static client over data/registry.json + data/github.json.
    Every number on screen is read from those two files. Nothing is generated here
    except sums, sorts and the layouts. A value that was not collected renders as
    "not collected" / "unavailable" with the reason, never as 0. */
@@ -50,7 +50,7 @@ const TIP_DICT = [
   [/active users|posts|topics|members|registered/i, 'Public Canton Forum statistics endpoint, counted over the stated window.'],
   [/channels|social|chats/i, 'Count of community links published on the project directory profile. Presence only, no audience figures.'],
   [/merge/i, 'Median hours from PR opened to merged, across PRs merged in the last 90 days.'],
-  [/research|papers|spotlight|showcase|whitepaper/i, 'Articles published in the Canton Intelligence research library.'],
+  [/research|papers|spotlight|showcase|whitepaper/i, 'Articles published in the Canton Signals research library.'],
 ];
 const tipFor = l => { for (const [re, d] of TIP_DICT) if (re.test(l)) return d; return ''; };
 function autoTip(el) {
@@ -216,7 +216,7 @@ function overview() {
   ];
   const capDot = { live: 'good', partial: 'warn', off: '' }, capWord = { live: 'Live', partial: 'Partial', off: 'Not connected' };
   view.innerHTML = `
-  <h1 class="notranslate" translate="no">Canton Open Intelligence</h1>
+  <h1 class="notranslate" translate="no">Canton Signals</h1>
   <p class="lede">A sourced registry of the Canton Network ecosystem. Every figure below is extracted from a public source on ${esc(R.generated)}; where a source could not be read, the gap is shown instead of a number.</p>
   <div class="card"><div class="kpis kpis-overview">
     <a class="kpi kpi-link" href="#/registry"><b>${num(R.projects.length)}</b><span>Projects in Registry</span></a>
@@ -1257,7 +1257,7 @@ function wpReader(x) {
   view.innerHTML = `<p class="src"><a href="#/whitepapers">← Whitepapers</a></p><div class="eyebrow">${esc(x.company)} · White paper</div><h1>${esc(x.title)}</h1>
   <p style="display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 22px">${x.pdf ? `<a class="action-btn primary" href="${esc(wpPdf(x))}" target="_blank" rel="noopener" download>Download PDF</a>` : ''}<a class="action-btn" href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">Original on ${esc(x.host)} ↗</a></p>
   <p class="src">Published by ${esc(x.company)}. Reproduced for reference with attribution; all rights remain with the publisher. Text was extracted automatically, so tables and figures may not appear — use the PDF or original for the authoritative version.</p>
-  <article class="rs-article" id="wpBody"><p class="src">${x.text ? 'Loading full text…' : 'Full text is not available for this paper — open the PDF above.'}</p></article><section class="feed-attribution" style="max-width:780px;margin-top:2.5em"><h3>Sources &amp; attribution</h3><dl><div><dt>Publisher</dt><dd class="fa-name">${esc(x.company)}</dd></div><div><dt>Website</dt><dd><a href="https://${esc(x.host)}" target="_blank" rel="noopener noreferrer">${esc(x.host)}</a></dd></div><div><dt>Source URL</dt><dd><a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${esc(x.url)}</a></dd></div>${x.pdf ? `<div><dt>PDF copy</dt><dd><a href="${esc(wpPdf(x))}" target="_blank" rel="noopener">Download PDF</a></dd></div>` : ''}</dl><p class="feed-dmca-note">Full attribution under the Digital Millennium Copyright Act (DMCA), 17 U.S.C. § 512: this white paper was written and published by ${esc(x.company)}. It is reproduced here for reference and research, with its source linked above; all rights remain with ${esc(x.company)}, and nothing here implies endorsement by or affiliation with them. Rights holders may request correction, update or removal through the contact address published at infiniti.w3ai.io.</p></section>`;
+  <article class="rs-article" id="wpBody"><p class="src">${x.text ? 'Loading full text…' : 'Full text is not available for this paper — open the PDF above.'}</p></article><section class="feed-attribution" style="max-width:780px;margin-top:2.5em"><h3>Sources &amp; attribution</h3><dl><div><dt>Publisher</dt><dd class="fa-name">${esc(x.company)}</dd></div><div><dt>Website</dt><dd><a href="https://${esc(x.host)}" target="_blank" rel="noopener noreferrer">${esc(x.host)}</a></dd></div><div><dt>Source URL</dt><dd><a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${esc(x.url)}</a></dd></div>${x.pdf ? `<div><dt>PDF copy</dt><dd><a href="${esc(wpPdf(x))}" target="_blank" rel="noopener">Download PDF</a></dd></div>` : ''}</dl><p class="feed-dmca-note">Full attribution under the Digital Millennium Copyright Act (DMCA), 17 U.S.C. § 512: this white paper was written and published by ${esc(x.company)}. It is reproduced here for reference and research, with its source linked above; all rights remain with ${esc(x.company)}, and nothing here implies endorsement by or affiliation with them. Rights holders may request correction, update or removal at <a href="mailto:Infiniiti@w3ai.io">Infiniiti@w3ai.io</a>.</p></section>`;
   if (!x.text) return;
   fetch(CIH.abs('data/wp/') + x.slug + '.json?v=1').then(r => r.json()).then(j => {
     const b = document.getElementById('wpBody'); if (!b) return;

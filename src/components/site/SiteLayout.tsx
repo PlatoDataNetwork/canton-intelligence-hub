@@ -90,7 +90,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
       <main>{children}</main>
       <footer className="site-foot">
         <div className="site-foot-in">
-          <span>© {new Date().getFullYear()} Canton Open Intelligence · by Infiniti Signals</span>
+          <span>© {new Date().getFullYear()} Canton Signals · Owned and published by Infiniti Markets LLC</span>
           <nav>
             {LINKS.map((l) =>
               "app" in l ? (

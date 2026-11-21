@@ -19,7 +19,7 @@ const researchQuery = queryOptions({
   staleTime: 60 * 60_000,
 });
 
-const T = "Research — Canton Open Intelligence";
+const T = "Research — Canton Signals";
 const D = "Published long-form research on the Canton Network and institutional tokenization.";
 export const Route = createFileRoute("/app/research/")({
   head: () => ({ meta: [{ title: T }, { name: "description", content: D }, { property: "og:title", content: T }, { property: "og:description", content: D }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }, { property: "og:image", content: "https://canton.w3ai.io/og-image.jpg?v=5" }, { name: "twitter:image", content: "https://canton.w3ai.io/og-image.jpg?v=5" }] }),

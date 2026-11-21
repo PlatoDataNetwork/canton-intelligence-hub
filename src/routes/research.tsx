@@ -6,7 +6,7 @@ import deepDives from "../../public/canton/research/deepdives-2026.json";
 import rwaSeries from "../../public/canton/research/rwa-2026.json";
 
 export const Route = createFileRoute("/research")({
-  head: () => meta("Research — Canton Open Intelligence", "Source-backed Canton research on institutional adoption, tokenized collateral, settlement cash, Daml engineering, interoperability and operational resilience."),
+  head: () => meta("Research — Canton Signals", "Source-backed Canton research on institutional adoption, tokenized collateral, settlement cash, Daml engineering, interoperability and operational resilience."),
   component: Research,
 });
 

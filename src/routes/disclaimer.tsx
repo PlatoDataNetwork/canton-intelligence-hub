@@ -4,16 +4,20 @@ import { SiteLayout, meta } from "@/components/site/SiteLayout";
 export const Route = createFileRoute("/disclaimer")({
   head: () =>
     meta(
-      "Disclaimer — Canton Open Intelligence",
-      "Canton Open Intelligence is informational only: not financial advice, AI-assisted research, public sources with attribution, and how to request a correction or removal.",
+      "Disclaimer — Canton Signals",
+      "Canton Signals is informational only: not financial advice, AI-assisted research, public sources with attribution, and how to request a correction or removal.",
     ),
   component: Disclaimer,
 });
 
 const POINTS = [
   [
+    "Owner and publisher",
+    "Canton Signals is owned and published by Infiniti Markets LLC. Corrections, updates, removals and rights-holder requests can be sent to Infiniiti@w3ai.io.",
+  ],
+  [
     "Informational only — not financial advice",
-    "Nothing on this site is investment, legal, tax or accounting advice, and nothing here is an offer, solicitation or recommendation to buy, sell or hold any asset, token or security. Canton Open Intelligence does not manage money, hold client assets, or act as a broker, adviser or exchange. Always do your own research and speak to a qualified professional before acting.",
+    "Nothing on this site is investment, legal, tax or accounting advice, and nothing here is an offer, solicitation or recommendation to buy, sell or hold any asset, token or security. Canton Signals does not manage money, hold client assets, or act as a broker, adviser or exchange. Always do your own research and speak to a qualified professional before acting.",
   ],
   [
     "AI-assisted research can be wrong",
@@ -21,7 +25,7 @@ const POINTS = [
   ],
   [
     "Built from public sources, with attribution",
-    "Company profiles come from the Canton registry, each company's own website, and public GitHub repositories. News stories come from publishers' own feeds and pages. Every story names its publisher and links to the original article. We do not claim ownership of anyone else's reporting, and nothing here implies endorsement by, or affiliation with, the companies, institutions or publishers named.",
+    "Company profiles come from the Canton registry, each company's own website, and public GitHub repositories. News stories come from publishers' own feeds and pages. Stories identify their sources and link to original articles where those addresses are supplied. Some briefings do not supply an external article address. We do not claim ownership of anyone else's reporting, and nothing here implies endorsement by, or affiliation with, the companies, institutions or publishers named.",
   ],
   [
     "Stories are rewritten, not copied",
@@ -47,7 +51,7 @@ function Disclaimer() {
           <em>you act on anything.</em>
         </h1>
         <p className="site-p">
-          Canton Open Intelligence is an open research project, not a financial service. Here is exactly
+          Canton Signals is an open research project, not a financial service. Here is exactly
           what it is, what it is not, and how to get something corrected or removed.
         </p>
       </section>
@@ -69,16 +73,17 @@ function Disclaimer() {
           <h2 className="site-h2">DMCA notice — 17 U.S.C. § 512</h2>
           <p className="site-p">
             Full attribution under the Digital Millennium Copyright Act (DMCA), 17 U.S.C. § 512: each story
-            on Canton Open Intelligence is an original report by Infiniti Intelligence that summarizes the
-            reporting of the publishers named with it, links to their original work, and reproduces no
+            on Canton Signals is published by Infiniti Markets LLC, the owner and publisher of this site
+            and application. Our reports summarize the reporting of the publishers named with them,
+            link to their original work where an address is supplied, and reproduce no
             protected expression beyond brief factual reference and in-line attribution ("according to
             [publisher]"). All rights in the underlying reporting remain with the publishers listed; nothing
             here implies endorsement by or affiliation with them. Rights holders may request correction,
-            update or removal through the contact address published at infiniti.w3ai.io.
+            update or removal at <a className="site-link" href="mailto:Infiniiti@w3ai.io">Infiniiti@w3ai.io</a>.
           </p>
           <p className="site-p">
             The same notice appears on every story in the Signal Feed, together with that story's publisher
-            and original address.
+            and original address where supplied.
           </p>
         </div>
       </section>
@@ -87,10 +92,9 @@ function Disclaimer() {
         <div className="site-eyebrow">Contact</div>
         <h2 className="site-h2">Spotted an error?</h2>
         <p className="site-p">
-          Tell us what is wrong and where. Corrections, removals and rights questions all go to the contact
-          address published at{" "}
-          <a className="site-link" href="https://infiniti.w3ai.io" target="_blank" rel="noopener noreferrer">
-            infiniti.w3ai.io
+          Tell us what is wrong and where. Corrections, updates, removals and rights questions go to{" "}
+          <a className="site-link" href="mailto:Infiniiti@w3ai.io">
+            Infiniiti@w3ai.io
           </a>
           .
         </p>

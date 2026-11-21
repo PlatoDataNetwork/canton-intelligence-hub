@@ -25,9 +25,9 @@ const libraryQuery = queryOptions({
 export const Route = createFileRoute("/app/whitepapers/")({
   head: () => ({
     meta: [
-      { title: "Whitepapers — Canton Open Intelligence" },
+      { title: "Whitepapers — Canton Signals" },
       { name: "description", content: "Canton research and white papers from Canton and registry companies, with PDF downloads and original sources." },
-      { property: "og:title", content: "Whitepapers — Canton Open Intelligence" },
+      { property: "og:title", content: "Whitepapers — Canton Signals" },
       { property: "og:description", content: "Canton research and white papers from Canton and registry companies, with PDF downloads and original sources." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

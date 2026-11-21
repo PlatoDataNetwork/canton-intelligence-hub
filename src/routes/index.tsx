@@ -14,7 +14,7 @@ const MOBILE_HERO = responsiveSource(HOME['/home-background-mobile'], '100vw', H
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Canton Open Intelligence — Open research for the Canton Network" },
+      { title: "Canton Signals — Open research for the Canton Network" },
       { name: "description", content: "Free, open intelligence on every project building on the Canton Network: registry, GitHub activity, signals and research." },
       { property: "og:title", content: "CantonSignals. Open Source Network Intelligence." },
       { property: "og:description", content: "Open Source Registry of every project building on the Canton Network." },
@@ -59,10 +59,9 @@ function Home() {
         </picture>
         <div>
           <span className="site-badge"><i className="site-dot" /> Open to everyone — no login, no paywall</span>
-          <h1 className="site-h1">Canton Open Intelligence<br /><em>Network Index Protocol</em></h1>
+          <h1 className="site-h1">Canton Signals<br /><em>Network Index Protocol</em></h1>
           <p className="site-lead">
-            Canton is where the world's institutions are quietly putting real assets on-chain. Canton Open
-            Intelligence turns that ecosystem into something anyone can explore, understand and build on.
+            Canton is where the world's institutions are quietly putting real assets on-chain. Canton Signals turns that ecosystem into something anyone can explore, understand and build on.
           </p>
           <div className="site-ctas">
             <a href="/app" className="site-btn yellow">Enter the Terminal →</a>

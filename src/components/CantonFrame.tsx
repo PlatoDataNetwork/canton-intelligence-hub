@@ -36,7 +36,7 @@ export function CantonFrame({ initialPath, base = "" }: { initialPath: string; b
         .canton-frame{position:fixed;top:calc(53px * var(--z));left:0;width:100vw;height:calc(100vh - 53px * var(--z));height:calc(100dvh - 53px * var(--z));border:0;margin:0;display:block;background:#0b0b0c;}
         @media (max-width:640px){.canton-frame{top:calc(45px * var(--z));height:calc(100vh - 45px * var(--z));height:calc(100dvh - 45px * var(--z));}}
       `}</style>
-      <iframe className="canton-frame" src={src} title="Canton Open Intelligence" />
+      <iframe className="canton-frame" src={src} title="Canton Signals" />
       <AgentFab />
     </>
   );

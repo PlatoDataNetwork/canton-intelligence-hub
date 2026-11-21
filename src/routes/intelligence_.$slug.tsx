@@ -30,26 +30,26 @@ export const Route = createFileRoute("/intelligence_/$slug")({
     const story = loaderData?.story;
     const url = `${SITE}/intelligence/${params.slug}`;
     const headline = story?.title || title(params.slug);
-    const t = `${headline} | Canton Intelligence`;
-    const d = (story?.description || `${headline}. Canton Network intelligence with full source attribution from Canton Open Intelligence.`).replace(/\s+/g, " ").slice(0, 160);
+    const t = `${headline} | Canton Signals`;
+    const d = (story?.description || `${headline}. Canton Network intelligence with full source attribution from Canton Signals.`).replace(/\s+/g, " ").slice(0, 160);
     const published = story?.published_at || story?.fetched_at || undefined;
     const meta: Record<string, string>[] = [
       { title: t }, { name: "description", content: d },
       { property: "og:title", content: headline }, { property: "og:description", content: d },
       { property: "og:type", content: "article" }, { property: "og:url", content: url },
-      { property: "og:site_name", content: "Canton Open Intelligence" },
+      { property: "og:site_name", content: "Canton Signals" },
       { name: "twitter:card", content: "summary_large_image" }, { name: "twitter:title", content: headline }, { name: "twitter:description", content: d },
     ];
     if (published) meta.push({ property: "article:published_time", content: published });
-    if (story?.host) meta.push({ property: "article:author", content: story.host });
+    meta.push({ property: "article:author", content: "Canton Signals" });
     meta.push({ property: "article:section", content: "Intelligence" });
     if (!story) meta.push({ name: "robots", content: "noindex" });
     const article = {
       "@context": "https://schema.org", "@type": "NewsArticle",
       headline: headline.slice(0, 110), description: d, url, mainEntityOfPage: { "@type": "WebPage", "@id": url },
       ...(published ? { datePublished: published, dateModified: story?.fetched_at || published } : {}),
-      author: { "@type": "Organization", name: story?.host || "Canton Open Intelligence" },
-      publisher: { "@type": "Organization", name: "Canton Open Intelligence", url: SITE },
+      author: { "@type": "Organization", name: "Canton Signals" },
+      publisher: { "@type": "Organization", name: "Infiniti Markets LLC", url: SITE },
       articleSection: "Intelligence", isAccessibleForFree: true,
       ...(story?.url && !story.url.startsWith(SITE) ? { isBasedOn: story.url } : {}),
     };
@@ -212,9 +212,10 @@ function Story() {
                 <div><dt>Published</dt><dd className="strong">{stamp(item.published_at || item.fetched_at)}</dd></div>
                 <div><dt>Source</dt><dd className="name">{item.host || "Source"}</dd></div>
                 <div><dt>Publisher</dt><dd>{item.host ? <a href={`https://${item.host}`} target="_blank" rel="noopener noreferrer">{item.host}</a> : "The publisher did not list a web address."}</dd></div>
-                <div className="wide"><dt>Source URL</dt><dd>{item.url ? <a href={item.url} target="_blank" rel="noopener noreferrer">{item.url}</a> : "The feed did not publish this story's article address."}</dd></div>
+                <div className="wide"><dt>Source page</dt><dd>{item.url ? <a href={item.url} target="_blank" rel="noopener noreferrer">{item.url}</a> : "The feed did not publish this story's article address."}</dd></div>
               </dl>
-              <p className="dmca">Full attribution under the Digital Millennium Copyright Act (DMCA), 17 U.S.C. § 512: this article is an original report by Canton Intelligence that summarizes the reporting of the publishers named above, links to their original work, and reproduces no protected expression beyond brief factual reference and in-line attribution (“according to {item.host || "Source"}”). All rights in the underlying reporting remain with the publishers listed; nothing here implies endorsement by or affiliation with them. Rights holders may request correction, update or removal through the contact address published at infiniti.w3ai.io.</p>
+              {item.source_type === "muse" && <p className="dmca">Original publisher article links were not supplied with this briefing.</p>}
+              <p className="dmca">Full attribution under the Digital Millennium Copyright Act (DMCA), 17 U.S.C. § 512: this story is published by Canton Signals, owned and published by Infiniti Markets LLC, and summarizes the reporting of the publishers named above, links to their original work where an address is supplied, and reproduces no protected expression beyond brief factual reference and in-line attribution (“according to {item.host || "Source"}”). All rights in the underlying reporting remain with the publishers listed; nothing here implies endorsement by or affiliation with them. Rights holders may request correction, update or removal at <a href="mailto:Infiniiti@w3ai.io">Infiniiti@w3ai.io</a>.</p>
             </section>
           </>
         )}

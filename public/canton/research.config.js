@@ -1,4 +1,4 @@
-/* Canton Open Intelligence — research workspace configuration.
+/* Canton Signals — research workspace configuration.
    Single source of truth for the analyst tab: what the entity is called, which
    fields of the host app's project object to use, the research tabs and the
    prompt library. Tab keys must match src/research/tabs.ts. */

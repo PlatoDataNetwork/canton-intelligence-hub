@@ -53,7 +53,7 @@ A public Model Context Protocol (MCP) server exposes index state as typed tools 
 ## External references
 
 - Canton Network — official site
-- Canton Open Intelligence — project registry and GitHub activity
+- Canton Signals — project registry and GitHub activity
 - CoinGecko — public USD quote provider
 - Bitcoin Whitepaper — Satoshi Nakamoto, 2008
 
@@ -63,9 +63,9 @@ Full canonical document · rendered for readers, crawlers and MCP clients alike.
 
 ## Canton Index Protocol — Open Intelligence for the Canton Network
 
-By the Canton Open Intelligence research desk. Reviewed by the CIPX contributor working group. **Published** 13 November 2026. **Last updated** 19 November 2026. Licensed CC-BY-4.0. Cite as Canton Index Protocol — https://canton.w3ai.io.
+By the Canton Signals research desk. Reviewed by the CIPX contributor working group. **Published** 13 November 2026. **Last updated** 19 November 2026. Licensed CC-BY-4.0. Cite as Canton Index Protocol — https://canton.w3ai.io.
 
-**About the publisher.** Canton Open Intelligence is an independent, open-source research project covering the Canton Network and the projects building on it. It maintains the Canton registry, tracks developer activity, and publishes the Canton Index Protocol. The project is unaffiliated with the Canton Network, Digital Asset, or any constituent issuer.
+**About the publisher.** Infiniti Markets LLC owns and publishes Canton Signals, which is an independent, open-source research project covering the Canton Network and the projects building on it. It maintains the Canton registry, tracks developer activity, and publishes the Canton Index Protocol. The project is unaffiliated with the Canton Network, Digital Asset, or any constituent issuer.
 
 ## What is the Canton Index Protocol?
 
@@ -541,7 +541,7 @@ JetBrains Mono with tabular figures everywhere data appears, so columns align an
 
 ### 6.1 Design tokens
 
-The palette is the Canton Open Intelligence system: acid lime on near-black, inverting to olive on warm paper. Series colours are drawn from a 22-step OKLCH ramp held at even lightness, so no constituent reads as more important than another — the same neutrality the weighting enforces.
+The palette is the Canton Signals system: acid lime on near-black, inverting to olive on warm paper. Series colours are drawn from a 22-step OKLCH ramp held at even lightness, so no constituent reads as more important than another — the same neutrality the weighting enforces.
 
 - **Accent** — #e6ff6a dark · #8fa300 light
 - **Ground** — #0b0b0c dark · #f6f6f2 light
@@ -686,7 +686,7 @@ To be clear, the CIPX basket is not a hedged product and not a diversified one. 
 ## External references
 
 - Canton Network — official site
-- Canton Open Intelligence — project registry, GitHub activity and signals
+- Canton Signals — project registry, GitHub activity and signals
 - CoinGecko — public USD quote provider for all constituent prices
 - Bitcoin Whitepaper — Satoshi Nakamoto, 2008
 

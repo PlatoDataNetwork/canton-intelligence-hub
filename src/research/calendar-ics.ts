@@ -12,7 +12,7 @@ function fold(line: string): string {
   return result;
 }
 export function subscriptionIcs(events: CalendarEvent[], checkedAt: string): string {
-  const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Canton Open Intelligence//Official Events//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'X-WR-CALNAME:Canton Official Events', 'X-WR-TIMEZONE:UTC', 'REFRESH-INTERVAL;VALUE=DURATION:PT5M', 'X-PUBLISHED-TTL:PT5M'];
+  const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Canton Signals//Official Events//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'X-WR-CALNAME:Canton Official Events', 'X-WR-TIMEZONE:UTC', 'REFRESH-INTERVAL;VALUE=DURATION:PT5M', 'X-PUBLISHED-TTL:PT5M'];
   for (const e of events) {
     const allDay = e.start.length === 10;
     const end = allDay ? new Date(Date.parse(e.end) + 86400000).toISOString().slice(0,10).replace(/-/g, '') : stamp(e.end);

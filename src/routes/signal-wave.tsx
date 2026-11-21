@@ -5,9 +5,9 @@ import { useEffect, useRef } from "react";
 export const Route = createFileRoute("/signal-wave")({
   head: () => ({
     meta: [
-      { title: "Signal Wave — Canton Open Intelligence" },
+      { title: "Signal Wave — Canton Signals" },
       { name: "description", content: "An ambient oscilloscope that draws a calm, flowing signal wave in real time." },
-      { property: "og:title", content: "Signal Wave — Canton Open Intelligence" },
+      { property: "og:title", content: "Signal Wave — Canton Signals" },
       { property: "og:description", content: "Ambient sonar-style waveform with the analyst's voice traced in amber." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

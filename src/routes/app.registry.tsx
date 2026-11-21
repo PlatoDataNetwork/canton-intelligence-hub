@@ -19,7 +19,7 @@ const spotQuery = queryOptions({
 type S = { q?: string | undefined; src?: string | undefined; role?: string | undefined; util?: string | undefined; tag?: string | undefined; stage?: string | undefined; sort?: string | undefined };
 const str = (v: unknown) => (typeof v === "string" && v ? v : undefined);
 
-const T = "Project Registry — Canton Open Intelligence";
+const T = "Project Registry — Canton Signals";
 const D = "Every Canton ecosystem project in one record, merged from the official directory, the independent Canton Wiki and CCTools.";
 export const Route = createFileRoute("/app/registry")({
   validateSearch: (s: Record<string, unknown>): S => {

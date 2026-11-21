@@ -7,7 +7,7 @@ import { SNAP, KIND, fmt } from "@/intelligence-app/shared";
 // Analyst page inside the dashboard: the same cited, streaming chat as /ask,
 // rendered in the dashboard shell so the left menu stays put.
 
-const T = "Analyst — Canton Open Intelligence";
+const T = "Analyst — Canton Signals";
 const D = "Ask the Canton analyst about companies, validators, GitHub activity, white papers and news — every answer cited.";
 
 export const Route = createFileRoute("/app/analyst")({

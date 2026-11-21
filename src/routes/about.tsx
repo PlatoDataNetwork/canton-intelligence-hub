@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { SiteLayout, meta } from "@/components/site/SiteLayout";
 
 export const Route = createFileRoute("/about")({
-  head: () => meta("About — Canton Open Intelligence", "Why we are building free, open, sourced intelligence for the Canton Network community — and every tool we publish: the project registry, GitHub analytics, the Intelligence feed, the Canton Index, the 3D Canton Universe and long-form research."),
+  head: () => meta("About — Canton Signals", "Why we are building free, open, sourced intelligence for the Canton Network community — and every tool we publish: the project registry, GitHub analytics, the Intelligence feed, the Canton Index, the 3D Canton Universe and long-form research."),
   component: About,
 });
 
@@ -42,7 +42,7 @@ function About() {
           most people, it is a black box.
         </p>
         <p className="site-p">
-          Canton Open Intelligence exists to open that box. Built by Infiniti Signals, we combine a
+          Canton Signals exists to open that box. Owned and published by Infiniti Markets LLC, we combine a
           living registry, code activity, a news feed and long-form research into one place, so builders,
           investors, journalists and newcomers can all start from the same facts.
         </p>

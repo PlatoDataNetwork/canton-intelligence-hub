@@ -1,6 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router';
 import { BacktestPage, backtestQuery } from '@/components/dashboard/BacktestPage';
-const title = 'CIPX Basket Backtesting — Canton Intelligence';
+const title = 'CIPX Basket Backtesting — Canton Signals';
 const description = 'Hypothetical current-basket CIPX backtesting with genuine dated prices, self-financing daily resets, execution costs, charts and audit tables.';
 export const Route = createFileRoute('/app/backtest')({
   ssr: false,

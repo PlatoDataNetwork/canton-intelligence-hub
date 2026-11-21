@@ -16,7 +16,7 @@ const imgs = Object.entries(import.meta.glob("@/assets/deck/s-*.jpg.asset.json",
 
 /** Slide titles plus the Terminal page each slide talks about. */
 const SLIDES: Array<[string, string?, string?]> = [
-  ["Welcome to Canton Open Intelligence", "", "Overview"],
+  ["Welcome to Canton Signals", "", "Overview"],
   ["Unveiling institutional blockchain data", "registry", "Registry"],
   ["Why it matters"],
   ["The intelligence gap"],
@@ -50,7 +50,7 @@ const DECK: Slide[] = imgs.flatMap((img, j) => {
   return [{ img, title, to, label }, ...LIVE.filter((l) => l.after === j)];
 });
 
-const T = "CantonSignals Deck — Canton Open Intelligence";
+const T = "CantonSignals Deck — Canton Signals";
 const D = "Interactive CantonSignals deck: why Canton matters, the Map, Pulse and Intel, the Canton Index and the community grant.";
 export const Route = createFileRoute("/app/deck")({
   head: () => ({ meta: [{ title: T }, { name: "description", content: D }, { property: "og:title", content: T }, { property: "og:description", content: D }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }] }),
@@ -100,7 +100,7 @@ function DeckPage() {
   return (
     <div className="dkx">
       <header className="dkx-head">
-        <div><div className="eyebrow">CantonSignals · Deck</div><h1>Canton Open Intelligence</h1><p className="lede">{n} slides on how CantonSignals maps, tracks and explains the Canton Network.</p></div>
+        <div><div className="eyebrow">CantonSignals · Deck</div><h1>Canton Signals</h1><p className="lede">{n} slides on how CantonSignals maps, tracks and explains the Canton Network.</p></div>
         <a className="dkx-btn" href="/api/public/whitepaper-pdf?slug=cantonsignals-deck">Download PDF ↓</a>
       </header>
       <div className={`dkx-stage${full ? " full" : ""}`} ref={stage}

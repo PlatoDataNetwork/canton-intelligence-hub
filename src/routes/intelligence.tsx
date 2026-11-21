@@ -14,7 +14,7 @@ import SNAPSHOT from "@/data/intel-snapshot.json";
 import "@/components/site/intelligence.css";
 
 export const Route = createFileRoute("/intelligence")({
-  head: () => meta("Canton Intelligence — Canton Open Intelligence", "The latest Canton Network intelligence: filter signals by source, story type and date, with grid and list views."),
+  head: () => meta("Intelligence Archive — Canton Signals", "The latest Canton Network intelligence: filter signals by source, story type and date, with grid and list views."),
   component: Intelligence,
 });
 

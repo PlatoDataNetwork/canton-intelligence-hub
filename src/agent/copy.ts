@@ -8,4 +8,4 @@ export const STARTERS = [
 ];
 
 export const DISCLAIMER =
-  "Answers come from Canton Open Intelligence's dataset and public web pages, with a source for each fact. This is not investment advice, and automated answers can be wrong: check the linked source. Questions and answers are kept to improve the service.";
+  "Answers come from Canton Signals's dataset and public web pages, with a source for each fact. This is not investment advice, and automated answers can be wrong: check the linked source. Questions and answers are kept to improve the service.";

@@ -30,7 +30,7 @@ const SECTIONS: Sec[] = [
     id: "abstract",
     title: "Abstract",
     body: [
-      "Canton is becoming the network where regulated institutions tokenize real-world assets, yet there is no single, open, neutral place to see who is building on it, what they ship and how adoption is moving. Infiniti Markets proposes to harden and open-source Canton Open Intelligence (canton.w3ai.io): a public registry of 392 Canton projects, GitHub activity across 16k+ repositories, a Signal Feed fed by 400+ verified sources, research and white paper libraries, a calendar of official events, a network explorer, an AI analyst grounded in that data, and the Canton Index Protocol (CIPX) — a transparent, rules-based benchmark of the ecosystem.",
+      "Canton is becoming the network where regulated institutions tokenize real-world assets, yet there is no single, open, neutral place to see who is building on it, what they ship and how adoption is moving. Infiniti Markets proposes to harden and open-source Canton Signals (canton.w3ai.io): a public registry of 392 Canton projects, GitHub activity across 16k+ repositories, a Signal Feed fed by 400+ verified sources, research and white paper libraries, a calendar of official events, a network explorer, an AI analyst grounded in that data, and the Canton Index Protocol (CIPX) — a transparent, rules-based benchmark of the ecosystem.",
       "The grant funds turning this from a working community build into durable public infrastructure: documented open data APIs and an MCP server any developer or agent can use, verified methodology for the index, and governance so the data stays neutral.",
     ],
   },

@@ -3,9 +3,9 @@ import { createFileRoute } from "@tanstack/react-router";
 export const Route = createFileRoute("/app/")({
   head: () => ({
     meta: [
-      { title: "Dashboard — Canton Open Intelligence" },
+      { title: "Dashboard — Canton Signals" },
       { name: "description", content: "Live research dashboard for every project in the Canton Network ecosystem." },
-      { property: "og:title", content: "Dashboard — Canton Open Intelligence" },
+      { property: "og:title", content: "Dashboard — Canton Signals" },
       { property: "og:description", content: "Live research dashboard for every project in the Canton Network ecosystem." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

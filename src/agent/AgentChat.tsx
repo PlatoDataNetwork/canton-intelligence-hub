@@ -76,7 +76,7 @@ export function AgentChat({ compact = false, focus = null, onClearFocus, persist
         {focus && <ProjectCard focus={focus} onClose={() => { started.current = null; onClearFocus?.(); reset(); setIdeas([]); }} />}
         {focus && !turns.length && (
           <div className="owa-a owa-bubble owa-welcome">
-            <p className="owa-hello">Hello — I'm the Canton Intelligence analyst.</p>
+            <p className="owa-hello">Hello — I'm the Canton Signals analyst.</p>
             <p>
               I've pulled up <strong>{focus.name}</strong> for you. Ask me anything about what they do,
               how they use the Canton Network, their GitHub activity, or recent news — I'll answer from

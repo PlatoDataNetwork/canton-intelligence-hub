@@ -1,4 +1,4 @@
-/* Canton Open Intelligence — analyst research workspace.
+/* Canton Signals — analyst research workspace.
    Renders the Analyst tab on a project page: a prompt library, a live research
    run (You.com sources + a streamed cited answer), and the history of runs.
    Results live in a store keyed by run id, so switching tabs never loses them. */

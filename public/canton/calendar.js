@@ -20,7 +20,7 @@ window.CantonCalendar = {
     function exportEvents(events) {
       const escapeIcs = s => String(s||'').replace(/\\/g,'\\\\').replace(/\n/g,'\\n').replace(/,/g,'\\,').replace(/;/g,'\\;');
       const stamp = s => new Date(s).toISOString().replace(/[-:]/g,'').split('.')[0]+'Z';
-      const lines = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Canton Open Intelligence//Official Calendar//EN','CALSCALE:GREGORIAN'];
+      const lines = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Canton Signals//Official Calendar//EN','CALSCALE:GREGORIAN'];
       events.forEach(e => {
         const allDay = e.start.length === 10;
         const end = allDay ? dayKey(new Date(Date.parse(e.end)+86400000)).replace(/-/g,'') : stamp(e.end);

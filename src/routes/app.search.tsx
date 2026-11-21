@@ -6,7 +6,7 @@ import { algoliaSearch, loadRegistry, localSearch, PAGES, type Filters, type Hit
 const str = (v: unknown) => (typeof v === "string" ? v : "");
 type S = { q?: string; type?: string; cat?: string; git?: string; field?: string; sort?: string; kind?: string; exact?: string };
 
-const T = "Search — Canton Open Intelligence";
+const T = "Search — Canton Signals";
 const D = "Search Canton projects, repositories, research, news and dashboard pages with advanced filters.";
 export const Route = createFileRoute("/app/search")({
   validateSearch: (s: Record<string, unknown>): S => {

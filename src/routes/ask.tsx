@@ -12,7 +12,7 @@ export const Route = createFileRoute("/ask")({
   head: () =>
     meta(
       "Ask the Analyst — Canton Signals",
-      "Chat with the Canton Open Intelligence analyst: answers from the project registry, GitHub activity, white papers and the live web, with cited sources.",
+      "Chat with the Canton Signals analyst: answers from the project registry, GitHub activity, white papers and the live web, with cited sources.",
     ),
   component: AskPage,
 });

@@ -143,4 +143,4 @@ If the voluntary market reaches even the conservative end of projections — $50
 - UNFCCC, *Article 6 of the Paris Agreement* — corresponding adjustments and the Article 6.4 mechanism registry.
 - ICAO, *CORSIA* — the aviation sector's offsetting scheme entering its first mandatory phase in 2027.
 - Digital Asset and Canton Network public documentation — sub-transaction privacy, atomic settlement and network-of-networks architecture.
-- Canton Open Intelligence research library — *The Canton Network Ecosystem* deep dive and RWA Spotlight series on tokenized treasuries, repo and collateral.
+- Canton Signals research library — *The Canton Network Ecosystem* deep dive and RWA Spotlight series on tokenized treasuries, repo and collateral.

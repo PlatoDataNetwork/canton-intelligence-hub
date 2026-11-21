@@ -1,4 +1,4 @@
-/* Canton Open Intelligence — company research workspace.
+/* Canton Signals — company research workspace.
    Uses the registry/git snapshots plus on-demand public website and market APIs.
    Live services are optional: failures leave the sourced local research intact. */
 (() => {
@@ -405,7 +405,7 @@
     };
   }
   function exportResearch() {
-    const { p, g, R, h, id } = C, lines = [`# ${p.name} — Canton Open Intelligence research`, '', `Exported: ${new Date().toISOString()}`, `Registry snapshot: ${R.generated}`, `GitHub snapshot: ${C.G.generated}`, '', '## Research briefing', '', ...researchNarrative(), '', '## Registry', '', `- Adoption evidence: ${h.STAGE_LABEL[p.adoption.stage]} (source claims, not independent verification)`, `- Record completeness: ${p.completeness}%`, `- Relationships: ${p.relationship_count}`, `- Website: ${p.website || 'not published'}`, '', '## Public engineering', '', g.repos.length ? `- ${g.repos.length} attributed repositories; ${g.an.length} analysed\n- ${g.c90} human commits in the last 90 days; ${g.prev90} in the prior 90 days\n- Momentum: ${g.score == null ? 'not scored' : g.score.toFixed(1) + '/100'}` : 'No public repository is asserted by the source profiles.', '', '### Largest repositories by annual activity', ''];
+    const { p, g, R, h, id } = C, lines = [`# ${p.name} — Canton Signals research`, '', `Exported: ${new Date().toISOString()}`, `Registry snapshot: ${R.generated}`, `GitHub snapshot: ${C.G.generated}`, '', '## Research briefing', '', ...researchNarrative(), '', '## Registry', '', `- Adoption evidence: ${h.STAGE_LABEL[p.adoption.stage]} (source claims, not independent verification)`, `- Record completeness: ${p.completeness}%`, `- Relationships: ${p.relationship_count}`, `- Website: ${p.website || 'not published'}`, '', '## Public engineering', '', g.repos.length ? `- ${g.repos.length} attributed repositories; ${g.an.length} analysed\n- ${g.c90} human commits in the last 90 days; ${g.prev90} in the prior 90 days\n- Momentum: ${g.score == null ? 'not scored' : g.score.toFixed(1) + '/100'}` : 'No public repository is asserted by the source profiles.', '', '### Largest repositories by annual activity', ''];
     g.an.sort((a, b) => b.analysis.windows['365d'].commits - a.analysis.windows['365d'].commits).slice(0, 20).forEach(r => lines.push(`- ${r.full_name}: ${r.analysis.windows['365d'].commits} human commits (1y), ${r.stars} stars — ${r.url}`));
     lines.push('', '## Source descriptions', ''); p.descriptions.forEach(d => lines.push(`- ${d.text} (${d.url})`));
     lines.push('', '## Indexed news', ''); p.news.slice(0, 20).forEach(i => { const a = R.news[i]; lines.push(`- ${a.published || 'undated'} — ${a.title} — ${a.url}`); });

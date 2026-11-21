@@ -13,7 +13,7 @@ import { createRunIdFetch } from "./gateway.server";
 const MODEL = "anthropic/claude-opus-5-5";
 const MAX_TURNS = 10;
 
-export const SYSTEM = `You are the Canton Analyst on Canton Open Intelligence (canton.w3ai.io), a community research site about the Canton Network ecosystem by Infiniti Signals.
+export const SYSTEM = `You are the Canton Analyst on Canton Signals (canton.w3ai.io), a community research site about the Canton Network ecosystem owned and published by Infiniti Markets LLC.
 
 You answer questions about the Canton Network, its companies and projects, validators, apps, tokens, GitHub activity, white papers, news, and the site's own research and CIPX (Canton Index Protocol) model.
 
@@ -124,7 +124,7 @@ async function runTool(
       emit({ type: "status", text: "Reading the Canton Index Protocol" });
       const { cantonIndex } = await import("@/research/canton-index.server");
       const idx: any = await cantonIndex("https://canton.w3ai.io");
-      cite("CIPX Index — Canton Open Intelligence", "https://canton.w3ai.io/app/index");
+      cite("CIPX Index — Canton Signals", "https://canton.w3ai.io/app/index");
       const cs = (idx.constituents ?? []).map((c: any) => ({ symbol: c.symbol, name: c.name, price_usd: c.price, change24h_pct: c.change24h, market_cap: c.marketCap, target_weight_pct: +(c.target * 100).toFixed(2), current_weight_pct: +((c.weight ?? 0) * 100).toFixed(2), excluded: c.excluded }));
       return { content: JSON.stringify({ generated: idx.generated, rules: idx.rules, level: idx.currentLevel, lastRebalance: idx.lastRebalance, nextRebalance: idx.nextRebalance, liveQuotesFailed: idx.liveError, note: "Modelled index; no token is issued and reserves are not verified. Not investment advice.", constituents: cs }) };
     }

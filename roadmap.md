@@ -1,5 +1,11 @@
 # Roadmap
 
+## Canton Signals attribution
+- [x] Inspect Muse feed, XML and archives for underlying publisher articles: publisher names occur in briefing text, but original addresses are absent from current feed and archive records.
+- [ ] Recover and display verified underlying publisher links for Muse briefings — blocked on access to the briefing-generation source records; asked which tool/service generates them.
+- [x] Update site naming, owner/publisher attribution and rights contact.
+- [x] Confirm original article link sourcing and verify notices on public and Terminal stories and Signal Feed; Muse's 150 current entries supply no external_url or links, so external originals cannot be recovered from that feed.
+
 ## Image loading optimization
 - [x] Generate CDN-hosted responsive WebP versions of owned background, deck, tour and report images, plus 701 company logos.
 - [x] Use responsive sources, accurate image dimensions and appropriate loading priorities across React and legacy pages.

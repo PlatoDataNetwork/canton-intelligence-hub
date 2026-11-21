@@ -45,7 +45,7 @@ const showcaseQuery = queryOptions({
   staleTime: 60 * 60_000,
 });
 
-const T = "Canton Showcase — Canton Open Intelligence";
+const T = "Canton Showcase — Canton Signals";
 const D = "Every Canton ecosystem company, profiled from its own website and directory listing.";
 export const Route = createFileRoute("/app/showcase/")({
   head: () => ({ meta: [{ title: T }, { name: "description", content: D }, { property: "og:title", content: T }, { property: "og:description", content: D }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }] }),
