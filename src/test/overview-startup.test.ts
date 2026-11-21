@@ -5,6 +5,18 @@ import { describe, expect, it, vi } from 'vitest';
 const script = readFileSync('public/canton/app.js', 'utf8');
 const snapshot = (url: string) => JSON.parse(readFileSync(`public${url}`, 'utf8'));
 
+// The client loads its image helpers through a <script> tag before the first
+// render; the harness has no network, so the mock reports the load as failed
+// (which the client treats as "continue without the helpers").
+const mockDocument = (view: any, tip: any) => ({
+  querySelector: (s: string) => s === '#view' ? view : s === '#tip' ? tip : null,
+  querySelectorAll: () => [],
+  getElementById: () => null,
+  addEventListener: () => {},
+  createElement: () => ({ setAttribute: () => {} }),
+  head: { appendChild: (s: any) => { setTimeout(() => s.onerror && s.onerror(), 0); } },
+});
+
 describe('Overview startup', () => {
   it('renders the real registry while optional market requests are still pending', async () => {
     const view = document.createElement('main');
@@ -14,7 +26,7 @@ describe('Overview startup', () => {
       ? pending
       : Promise.resolve({ ok: true, json: async () => snapshot(url) }));
     runInNewContext(script, {
-      document: { querySelector: (s: string) => s === '#view' ? view : s === '#tip' ? tip : null, addEventListener: () => {} },
+      document: mockDocument(view, tip),
       window: {}, CIH: { hash: '#/', abs: (u: string) => `/canton/${u}`, listen: vi.fn(), scroller: { scrollTo: vi.fn() } },
       fetch, AbortSignal, URLSearchParams, URL, setTimeout, clearTimeout,
     });
@@ -29,7 +41,7 @@ describe('Overview startup', () => {
     let finish: ((value: unknown) => void) | undefined;
     const market = new Promise(resolve => { finish = resolve; });
     runInNewContext(script, {
-      document: { querySelector: (s: string) => s === '#view' ? view : s === '#tip' ? tip : null, addEventListener: () => {} },
+      document: mockDocument(view, tip),
       window: {}, CIH: { hash: '#/', abs: (u: string) => `/canton/${u}`, listen: vi.fn(), scroller: { scrollTo: vi.fn() } },
       fetch: (url: string) => url.includes('/api/public/') ? market : Promise.resolve({ ok: true, json: async () => snapshot(url) }),
       AbortSignal, URLSearchParams, URL, setTimeout, clearTimeout,
@@ -49,7 +61,7 @@ describe('Overview startup', () => {
       ? pending
       : Promise.resolve({ ok: true, json: async () => snapshot(url) }));
     runInNewContext(script, {
-      document: { querySelector: (s: string) => s === '#view' ? view : s === '#tip' ? tip : null, addEventListener: () => {} },
+      document: mockDocument(view, tip),
       window: {}, CIH: { hash: '#/', abs: (u: string) => `/canton/${u}`, listen: vi.fn(), scroller: { scrollTo: vi.fn() } },
       fetch, AbortSignal, URLSearchParams, URL, setTimeout, clearTimeout,
     });
@@ -66,5 +78,24 @@ describe('Overview startup', () => {
 
     const sectorCard = [...view.querySelectorAll('.kpi')].find(k => k.querySelector('span')?.textContent === 'Sub Sectors');
     expect(sectorCard?.querySelector('b')?.textContent).toBe(String(categories.size));
+  });
+
+  it('shows only a number and a label in every overview stat', async () => {
+    const view = document.createElement('main');
+    const tip = document.createElement('div');
+    const pending = new Promise(() => {});
+    const fetch = vi.fn((url: string) => url.includes('/api/public/') || url.includes('canton-index-history')
+      ? pending
+      : Promise.resolve({ ok: true, json: async () => snapshot(url) }));
+    runInNewContext(script, {
+      document: mockDocument(view, tip),
+      window: {}, CIH: { hash: '#/', abs: (u: string) => `/canton/${u}`, listen: vi.fn(), scroller: { scrollTo: vi.fn() } },
+      fetch, AbortSignal, URLSearchParams, URL, setTimeout, clearTimeout,
+    });
+    await vi.waitFor(() => expect(view.querySelector('.kpis-overview')).not.toBeNull());
+
+    const cards = [...view.querySelectorAll('.kpis-overview .kpi')];
+    expect(cards.length).toBe(15);
+    cards.forEach(k => expect(k.querySelector('small')).toBeNull());
   });
 });

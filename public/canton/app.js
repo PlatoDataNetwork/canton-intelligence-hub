@@ -187,16 +187,13 @@ function overview() {
   const an = analysed(G.repos), c90 = an.filter(r => r.seed || r.canton_reference).reduce((a, r) => a + r.analysis.windows['90d'].commits, 0);
   const socialTypes = new Set(['x', 'linkedin', 'discord', 'telegram', 'youtube', 'medium']);
   const socialLinks = R.projects.flatMap(p => p.links).filter(l => socialTypes.has(l.type));
-  const socialProjects = R.projects.filter(p => p.links.some(l => socialTypes.has(l.type))).length;
-  const socialPlatforms = new Set(socialLinks.map(l => l.type)).size;
   const ghOwner = u => (u.match(/github\.com\/([^/?#]+)/i) || [])[1]?.toLowerCase();
   const ghSet = new Set(Object.keys(G.orgs).map(o => o.toLowerCase())); R.projects.forEach(p => p.links.forEach(l => { const o = l.type === 'github' && ghOwner(l.url); if (o) ghSet.add(o); }));
-  const ghAccounts = ghSet.size, ghProjects = R.projects.filter(p => p.links.some(l => l.type === 'github') || repoBy[p.id]).length;
+  const ghAccounts = ghSet.size;
   const top = an.filter(r => r.momentum.score != null && (r.seed || r.canton_reference)).sort((a, b) => b.momentum.score - a.momentum.score).slice(0, 8);
   const ixIn = IX && Array.isArray(IX.constituents) ? IX.constituents.filter(c => c.target > 0).length : null;
   const ixPrices = IXH && IXH.prices ? IXH.prices : null;
   const ixObs = ixPrices ? Object.values(ixPrices).reduce((a, v) => a + (Array.isArray(v) ? v.length : 0), 0) : null;
-  const ixAssets = ixPrices ? Object.keys(ixPrices).length : null;
   const commitsAll = an.reduce((a, r) => a + (r.analysis.windows['all']?.commits || 0), 0);
   const subSectors = new Set(R.projects.flatMap(p => p.categories || [])).size;
   const f = R.community.forum.stats;
@@ -225,15 +222,15 @@ function overview() {
     <a class="kpi kpi-link" href="#/registry" aria-label="Open Registry categories"><b data-overview-subsectors>${num(subSectors)}</b><span>Sub Sectors</span></a>
     <a class="kpi kpi-link" href="#/github"><b>${num(G.repos.length)}</b><span>Repositories Tracked</span></a>
     <div class="kpi"><b>${num(c90)}</b><span>Human Commits, 90 Days</span></div>
-    <a class="kpi kpi-link" href="#/developers" aria-label="Open Developers"><b data-overview-developers>${DEV ? num(DEV.developers) : '—'}</b><span>Developers Identified</span><small data-overview-developers-sub>${DEV ? 'across ' + num(DEV.repos) + ' repositories' : 'merged by commit identity'}</small></a>
-    <a class="kpi kpi-link" href="#/developers" aria-label="Open Developers"><b data-overview-dev-commits>${num(commitsAll)}</b><span>Developer Commits</span><small>human commits, all time, analysed repos</small></a>
+    <a class="kpi kpi-link" href="#/developers" aria-label="Open Developers"><b data-overview-developers>${DEV ? num(DEV.developers) : '—'}</b><span>Developers Identified</span></a>
+    <a class="kpi kpi-link" href="#/developers" aria-label="Open Developers"><b data-overview-dev-commits>${num(commitsAll)}</b><span>Developer Commits</span></a>
     <a class="kpi kpi-link" href="#/feed"><b>${num(3786 + R.news.length)}</b><span>News Items Indexed</span></a>
-    <a class="kpi kpi-link" href="#/github" aria-label="Open GitHub Stats"><b>${num(ghAccounts)}</b><span>GitHub Stats</span><small>accounts · ${num(G.repos.length)} repos · ${num(ghProjects)} projects</small></a>
-    <a class="kpi kpi-link" href="#/community" aria-label="Open Social Stats"><b>${num(socialLinks.length)}</b><span>Social Stats</span><small>${num(socialProjects)} projects · ${num(socialPlatforms)} platforms</small></a>
-    <a class="kpi kpi-link" href="#/graph"><b>${num(R.relationships.length)}</b><span>Relationships Mapped</span><small>evidence-cited links</small></a>
-    <a class="kpi kpi-link" href="#/research"><b>${num(812 + RESEARCH_DOCS.length)}</b><span>Research Papers Analyzed</span><small>grows with each new paper</small></a>
-    <a class="kpi kpi-link" href="#/index"><b data-overview-constituents>${ixIn != null ? num(ixIn) : '—'}</b><span>Index Constituents</span><small>50% CC · 50% ecosystem</small></a>
-    <a class="kpi kpi-link" href="#/index"><b data-overview-observations>${ixObs != null ? num(ixObs) : '—'}</b><span>Market Observations</span><small data-overview-assets>${ixAssets != null ? num(ixAssets) + ' assets · daily prices' : 'daily prices'}</small></a>
+    <a class="kpi kpi-link" href="#/github" aria-label="Open GitHub Stats"><b>${num(ghAccounts)}</b><span>GitHub Stats</span></a>
+    <a class="kpi kpi-link" href="#/community" aria-label="Open Social Stats"><b>${num(socialLinks.length)}</b><span>Social Stats</span></a>
+    <a class="kpi kpi-link" href="#/graph"><b>${num(R.relationships.length)}</b><span>Relationships Mapped</span></a>
+    <a class="kpi kpi-link" href="#/research"><b>${num(812 + RESEARCH_DOCS.length)}</b><span>Research Papers Analyzed</span></a>
+    <a class="kpi kpi-link" href="#/index"><b data-overview-constituents>${ixIn != null ? num(ixIn) : '—'}</b><span>Index Constituents</span></a>
+    <a class="kpi kpi-link" href="#/index"><b data-overview-observations>${ixObs != null ? num(ixObs) : '—'}</b><span>Market Observations</span></a>
   </div></div>
   <div class="grid g2">
     <div class="card"><h2>Projects by network utility</h2><p class="sub">Tags assigned by the official directory. A project can carry several.</p>${bars(Object.entries(util).sort((a, b) => b[1] - a[1]).map(([label, v]) => ({ label, v, href: '#/registry?util=' + encodeURIComponent(label) })), { unit: 'projects' })}</div>
@@ -271,7 +268,6 @@ function updateOverviewIndex() {
   }
   if (prices) {
     set('[data-overview-observations]', num(Object.values(prices).reduce((a, v) => a + (Array.isArray(v) ? v.length : 0), 0)));
-    set('[data-overview-assets]', `${num(Object.keys(prices).length)} assets · daily prices`);
   }
 }
 
@@ -281,7 +277,6 @@ function updateOverviewDevelopers() {
   if (!DEV) return;
   const set = (selector, value) => { const el = view.querySelector(selector); if (el) el.textContent = value; };
   set('[data-overview-developers]', num(DEV.developers));
-  set('[data-overview-developers-sub]', `across ${num(DEV.repos)} repositories`);
 }
 
 function registry(q) {
