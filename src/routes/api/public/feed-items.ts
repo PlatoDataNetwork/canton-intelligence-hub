@@ -14,7 +14,10 @@ export const Route = createFileRoute("/api/public/feed-items")({
           auth: { persistSession: false },
           global: { fetch: (input, init) => { const h = new Headers(init?.headers); if (key.startsWith("sb_") && h.get("Authorization") === `Bearer ${key}`) h.delete("Authorization"); h.set("apikey", key); return fetch(input, { ...init, headers: h }); } },
         });
-        const { data, error } = await db.from("feed_items").select("id,url,title,description,host,source_type,project_ids,published_at,fetched_at,meta").order("published_at", { ascending: false, nullsFirst: false }).limit(5000);
+        const page = (a: number) => db.from("feed_items").select("id,url,title,description,host,source_type,project_ids,published_at,fetched_at,meta").order("published_at", { ascending: false, nullsFirst: false }).order("id").range(a, a + 999);
+        const pages = await Promise.all([0, 1000, 2000, 3000, 4000].map(page));
+        const error = pages.find((p) => p.error)?.error;
+        const data = pages.flatMap((p) => p.data ?? []);
         if (error) return Response.json({ error: "Feed is unavailable right now." }, { status: 502 });
         // Only stories that already have a stored rewrite are shown.
         const urls = (data ?? []).map((d) => d.url).filter(Boolean);
