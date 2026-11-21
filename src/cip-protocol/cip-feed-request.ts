@@ -3,11 +3,16 @@ export function createPriceReader<T>(read: () => Promise<T | null>, now = Date.n
   let latest: T | null = null;
   let receivedAt = -Infinity;
   let pending: Promise<T | null> | null = null;
+  let liveAt = -Infinity;
   return () => {
     if (latest && now() - receivedAt < 5_000) return Promise.resolve(latest);
     if (pending) return pending;
     pending = read().then(value => {
-      if (value) { latest = value; receivedAt = now(); }
+      // An archived (liveError) reply never replaces a live reading under 10 minutes old,
+      // so no surface jumps back to the previous daily close on a provider miss.
+      const archived = !!(value as { liveError?: boolean } | null)?.liveError;
+      if (value && archived && latest && now() - liveAt < 600_000) { receivedAt = now(); return latest; }
+      if (value) { latest = value; receivedAt = now(); if (!archived) liveAt = now(); }
       return value;
     }).finally(() => { pending = null; });
     return pending;

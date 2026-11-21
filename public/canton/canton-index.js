@@ -8,6 +8,8 @@
     if (data && !data.seeded && Date.now() - data.loaded < 15000) return Promise.resolve(data.value);
     pending ||= fetch(API, { signal: AbortSignal.timeout(10000) }).then(async r => {
       const j = await r.json(); if (!r.ok) throw Error(j.error || 'Unavailable');
+      // Keep a live level under 10 minutes old rather than reverting to the archived close.
+      if (j.liveError && data && !data.seeded && !data.value.liveError && Date.now() - data.loaded < 600000) return data.value;
       data = { loaded: Date.now(), value: j };
       try {
         const old = JSON.parse(localStorage.getItem('cip-index-feed-v1') || 'null');
