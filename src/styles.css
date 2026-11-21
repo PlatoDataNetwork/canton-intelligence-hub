@@ -499,3 +499,8 @@ html.translated-ltr body, html.translated-rtl body { top: 0 !important; position
   --wave-secondary: #ffb300;
   --wave-label: #8888aa;
 }
+
+/* Scroll reveal for static site pages (added by useScrollMotion). */
+.sm-reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease var(--sm-delay, 0ms), transform .7s cubic-bezier(.2,.7,.2,1) var(--sm-delay, 0ms); }
+.sm-reveal.sm-in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .sm-reveal { opacity: 1; transform: none; transition: none; } }

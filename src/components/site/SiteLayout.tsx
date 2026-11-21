@@ -7,6 +7,7 @@ import { AgentFab } from "@/agent/AgentFab";
 import { AgentLauncher } from "@/agent/AgentLauncher";
 import { BrandMark } from "@/components/BrandMark";
 import "@/agent/agent.css";
+import { useScrollMotion } from "@/components/site/useScrollMotion";
 
 const HEADER_LINKS = [
   { to: "/about", label: "About" },
@@ -30,6 +31,7 @@ const LINKS = [
 
 export function SiteLayout({ children }: { children: ReactNode }) {
   const [menu, setMenu] = useState(false);
+  useScrollMotion();
   return (
     <div className="site">
       <header className="site-nav">
