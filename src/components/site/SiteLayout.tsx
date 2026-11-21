@@ -47,19 +47,6 @@ export function SiteLayout({ children }: { children: ReactNode }) {
               <BrandMark />
             </a>
           </div>
-          <nav className="site-links">
-            {HEADER_LINKS.map((l) =>
-              "app" in l ? (
-                <a key={l.to} href={l.to} {...("ext" in l ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
-                  {l.label}
-                </a>
-              ) : (
-                <Link key={l.to} to={l.to} activeProps={{ className: "active" }}>
-                  {l.label}
-                </Link>
-              ),
-            )}
-          </nav>
           <div className="site-actions">
             <span className="site-pill">
               Genesis <i className="site-dot" />
@@ -73,8 +60,12 @@ export function SiteLayout({ children }: { children: ReactNode }) {
               {menu ? <X size={18} /> : <Menu size={18} />}
             </button>
           </div>
-          {menu && (
-            <nav className="site-drawer" onClick={(e) => (e.target as Element).closest("a") && setMenu(false)}>
+        </div>
+      </header>
+      {menu && (
+        <>
+          <div className="site-drawer-backdrop" aria-hidden="true" onClick={() => setMenu(false)} />
+          <nav className="site-drawer" onClick={(e) => (e.target as Element).closest("a") && setMenu(false)}>
               {HEADER_LINKS.map((l) =>
                 "app" in l ? <a key={l.to} href={l.to} {...("ext" in l ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{l.label}</a> : <Link key={l.to} to={l.to} activeProps={{ className: "active" }}>{l.label}</Link>,
               )}
@@ -82,11 +73,10 @@ export function SiteLayout({ children }: { children: ReactNode }) {
                 <span className="site-pill">Genesis</span>
                 <a href="/app/feed" className="site-pill">Signals <i className="site-dot" /></a>
               </div>
-              <div className="site-drawer-theme">Theme <ThemeToggle /></div>
-            </nav>
-          )}
-        </div>
-      </header>
+            <div className="site-drawer-theme">Theme <ThemeToggle /></div>
+          </nav>
+        </>
+      )}
       <main>{children}</main>
       <footer className="site-foot">
         <div className="site-foot-in">
