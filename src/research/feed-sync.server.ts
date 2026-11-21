@@ -5,7 +5,7 @@ import { scanCantonFeed, type FeedProject } from "./feed.server";
 
 type GhOwner = { login: string; projectIds: string[] };
 type Row = { id: string; url: string; title: string; description: string; host: string; source_type: string; project_ids: string[]; published_at: string | null; meta: Record<string, unknown> };
-type State = { webCursor?: number; ghSynced?: Record<string, string>; lockUntil?: number; lastRun?: string; phase?: "web" | "github" };
+type State = { webCursor?: number; ghSynced?: Record<string, string>; lockUntil?: number; lastRun?: string; phase?: "web" | "github"; rssAt?: number };
 
 export const GITHUB_OWNERS_PER_RUN = 6;
 export const GITHUB_RESYNC_MS = 20 * 3600_000;
@@ -83,10 +83,15 @@ export async function runFeedSync() {
   if ((state.lockUntil ?? 0) > now) return { skipped: "another sync is running" };
   await db.from("feed_sync_state").upsert({ key: "main", value: { ...state, lockUntil: now + RUN_LOCK_MS } as never, updated_at: new Date().toISOString() });
 
-  const report = { web: 0, github: 0, owners: 0, muse: 0, errors: 0 };
+  const report = { rss: 0, web: 0, github: 0, owners: 0, muse: 0, errors: 0 };
   const started = Date.now();
   const left = () => RUN_BUDGET_MS - (Date.now() - started);
   try {
+    // 0a. CantonNews.org + canton.network articles, hourly, only new ones.
+    if (now - (state.rssAt ?? 0) > 3_600_000) {
+      try { const { syncRss } = await import("./rss-sync.server"); report.rss = await syncRss(db, hashId, Math.max(500, Math.min(1500, left() - 1500))); state.rssAt = now; }
+      catch (e) { console.error("RSS sync failed", (e as Error).message); report.errors++; }
+    }
     // 0. Muse briefings, stored verbatim (never rewritten) — only what is new or changed.
     try { const { syncMuse } = await import("./muse-sync.server"); report.muse = await syncMuse(db, hashId, Math.max(500, Math.min(15_000, left()))); }
     catch (e) { console.error("Muse sync failed", (e as Error).message); report.errors++; }
