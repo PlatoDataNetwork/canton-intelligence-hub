@@ -23,6 +23,7 @@
 - [ ] Left in place on purpose (source fidelity, not our editorial content): third-party whitepaper extracts mentioning The Graph, scraped site text, Noves "alternatives listed", the observed `grt-validator-1` entry in the validator snapshot, and forks of The Graph repos by other companies in the GitHub data.
 
 ## Intelligence preview refinement
+ [x] Align grid titles to two lines and summaries to three with whole-word fitting; verified 18px titles, 14px body, equal card heights, full List text and desktop/mobile resizing.
  [x] Default preview Grid to three desktop columns, verified with filters shown/hidden and on page 2; two tablet columns and one phone column. Live pages unchanged.
  [x] Animate showing/hiding filters smoothly, including reduced-motion support; verified desktop transitions and mobile collapse.
  [x] Remove stretched featured-card whitespace and verify unclipped search focus outlines in the browser.

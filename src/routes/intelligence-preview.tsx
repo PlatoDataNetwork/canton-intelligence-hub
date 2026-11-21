@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Fragment, useEffect, useMemo, useState } from "react";
+import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import { CalendarDays, LayoutGrid, List, Search, SlidersHorizontal, X, ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -9,6 +9,7 @@ import { Popover, PopoverTrigger, PopoverContent } from "@/components/ui/popover
 import { Calendar } from "@/components/ui/calendar";
 import { SiteLayout, meta } from "@/components/site/SiteLayout";
 import { feedSlug as slugOf } from "@/lib/feed-slug";
+import { fitClampedText } from "@/lib/fit-lines";
 import SNAPSHOT from "@/data/intel-snapshot.json";
 import "@/intel-preview/intel-preview.css";
 
@@ -49,6 +50,7 @@ function Preview() {
   const [page, setPage] = useState(1);
   const [view, setView] = useState<"list" | "grid">("grid");
   const [filtersOpen, setFiltersOpen] = useState(true);
+  const cardsRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     fetch("/api/public/feed-items").then((r) => (r.ok ? r.json() : Promise.reject())).then((d) => { if (d.items?.length) setItems(d.items); }).catch(() => {});
   }, []);
@@ -71,6 +73,25 @@ function Preview() {
 
   const pages = Math.max(1, Math.ceil(filtered.length / PER));
   const shown = filtered.slice((page - 1) * PER, page * PER);
+  useEffect(() => {
+    const root = cardsRef.current;
+    if (!root || view !== "grid") return;
+    let frame = 0;
+    let active = true;
+    const fit = () => {
+      if (!active) return;
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        fitClampedText(root, ".ipv-story h4", 2);
+        fitClampedText(root, ".ipv-story p", 3);
+      });
+    };
+    const observer = new ResizeObserver(fit);
+    observer.observe(root);
+    fit();
+    void document.fonts.ready.then(fit);
+    return () => { active = false; observer.disconnect(); cancelAnimationFrame(frame); };
+  }, [view, page, filtered]);
   const nums = Array.from({ length: pages }, (_, i) => i + 1).filter((n) => n === 1 || n === pages || Math.abs(n - page) <= 1);
   const go = (n: number) => { setPage(n); document.querySelector(".ipv-main")?.scrollIntoView({ behavior: "smooth" }); };
   const toggle = (list: string[], set: (v: string[]) => void, v: string) => set(list.includes(v) ? list.filter((x) => x !== v) : [...list, v]);
@@ -135,9 +156,9 @@ function Preview() {
               <span><b>{filtered.length}</b> signals{active ? " match your filters" : ""}</span>
               <span>Page {page} of {pages}</span>
             </div>
-            <div className={view === "grid" ? "ipv-grid" : "ipv-list"}>
+            <div ref={cardsRef} className={view === "grid" ? "ipv-grid" : "ipv-list"}>
               {shown.map((i) => (
-                <a key={i.id} className="ipv-card" href={href(i)}>
+                <a key={`${view}-${i.id}-${i.description}`} className="ipv-card" href={href(i)} aria-label={i.title}>
                   <Meta i={i} />
                   <div className="ipv-story"><h4>{i.title}</h4><p>{i.description}</p></div>
                 </a>
