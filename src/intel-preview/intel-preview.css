@@ -52,7 +52,7 @@
 .ipv-card:hover { border-color: var(--s-accent); }
 .ipv-card p { color: var(--s-ink2); margin: 0; font-size: 16px; line-height: 1.65; overflow-wrap: anywhere; }
 .ipv-card h4 { font-size: 20px; line-height: 1.4; margin: 12px 0 8px; overflow-wrap: anywhere; letter-spacing: 0; }
-.ipv-grid { columns: 2; column-gap: 16px; }
+.ipv-grid { columns: 3; column-gap: 16px; }
 .ipv-grid .ipv-card { break-inside: avoid; margin-bottom: 16px; }
 .ipv-list { display: grid; gap: 0; }
 .ipv-list .ipv-card { border: 0; border-top: 1px solid var(--s-line); border-radius: 0; background: transparent; padding: 20px 0; }
@@ -71,6 +71,7 @@
 .ipv-calendar { width: auto; padding: 8px; }
 .ipv-calendar [data-slot=calendar] { --cell-size: 2.5rem; }
 .ipv-calendar button { font-size: 15px; }
+@media (max-width: 1100px) { .ipv-grid { columns: 2; } }
 @media (max-width: 820px) { .ipv-head { grid-template-columns: 1fr; } .ipv-layout { grid-template-columns: 1fr; } .ipv-filter-wrap { position: static; max-height: 1800px; transition: max-height .35s ease, opacity .2s ease, transform .3s ease; } .ipv-layout-full .ipv-filter-wrap { max-height: 0; transform: translateY(-12px); } .ipv-filters { width: 100%; max-height: none; border-right: 0; border-bottom: 1px solid var(--s-line); padding: 0 0 24px; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px; } .ipv-fhead { grid-column: 1 / -1; } .ipv-stats div:first-child { border: 0; padding-left: 0; } }
 @media (max-width: 560px) { .ipv { padding: 24px 16px 40px; } .ipv-h1 { font-size: 32px; } .ipv-grid { columns: 1; } .ipv-filters { grid-template-columns: 1fr; } .ipv-stats { justify-content: space-between; } .ipv-stats div { padding: 8px 14px; } .ipv-stats b { font-size: 24px; } .ipv-card { padding: 16px; } .ipv-list .ipv-card { padding: 18px 0; } .ipv-list .ipv-card h4 { font-size: 20px; } }
 @media (prefers-reduced-motion: reduce) { .ipv-card, .ipv-layout, .ipv-filter-wrap { transition: none; } }
