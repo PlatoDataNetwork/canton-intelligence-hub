@@ -1,0 +1,1 @@
+- Reference-chart comparisons intersect exact source timestamps and normalize each selected coin to 100 at the first shared observation in the selected range; this compares returns without inventing prices or implying index performance.

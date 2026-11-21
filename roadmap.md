@@ -1,5 +1,9 @@
 # Roadmap
 
+## Index reference-chart controls
+- [x] Refine the index card toward the supplied chart style; add a 1 Day archive window, dark menus and normalized constituent comparison.
+- [x] Verified dark dropdown, 1 Day archived observations, coin selection and two/three comparison lines on desktop and mobile; 15 tests pass, no page errors or horizontal overflow.
+
 ## Index home chart refresh
 - [x] Enlarge the observed-readings chart, add a subtle endpoint pulse, crosshair and area/line controls without changing pricing or history.
 - [x] Verified real observed data at 1920×1080 and 390×844, area/line switching, interval selection, tooltip values and reduced motion; 13 chart-data tests pass, no page errors or phone overflow.

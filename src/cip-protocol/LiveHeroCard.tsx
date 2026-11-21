@@ -61,7 +61,7 @@ export default function LiveHeroCard({ idx, ticks }: { idx: CipIdx | null; ticks
   const day = (t: number) => new Date(t).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
   const stamp = (t: number) => (bucket.key === "1d" ? day(t) : time(t));
 
-  return <div className="@container rounded-lg border border-border/60 bg-card p-6">
+  return <div className="cip-hero-chart @container rounded-lg border border-border/60 bg-card p-5 sm:p-6">
     <div className="flex flex-wrap items-center justify-between gap-2">
       <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
         <span className="text-2xl font-bold tracking-tight text-foreground">CIPX Index</span>
@@ -74,7 +74,7 @@ export default function LiveHeroCard({ idx, ticks }: { idx: CipIdx | null; ticks
     <div className="mt-1 flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
       <span className="flex h-[1.15em] items-center overflow-hidden text-[clamp(40px,13cqw,72px)] font-bold leading-none tabular-nums transition-colors duration-500" style={{ color: level != null ? color : undefined }}>{shown != null ? <Odometer value={fmt(target ?? shown)} /> : "—"}<span className={`ml-2 shrink-0 self-center text-[0.45em] transition-opacity duration-300 ${flash ? "opacity-100" : "opacity-0"}`} aria-hidden>{flash === "down" ? "▼" : "▲"}</span></span>
     </div>
-    {day24 && <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 rounded-lg border border-border/60 bg-muted/20 px-4 py-2.5 text-xs tabular-nums">
+    {day24 && <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-border/60 py-3 text-xs tabular-nums">
       <span className="font-semibold uppercase tracking-wide text-muted-foreground">Last 24 data</span>
       <span>Open <b className="font-semibold text-foreground">{fmt(day24.open)}</b></span>
       <span>High <b className="font-semibold text-foreground">{fmt(day24.high)}</b></span>
@@ -82,7 +82,7 @@ export default function LiveHeroCard({ idx, ticks }: { idx: CipIdx | null; ticks
       <span>Range <b className="font-semibold text-foreground">{fmt(day24.high - day24.low)}</b></span>
       <span className="text-muted-foreground">{day24.points} {day24.points === 1 ? "reading" : "readings"} · {spanLabel(day24.spanMs)} of history</span>
     </div>}
-    <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-border bg-muted/20 px-5 py-4">
+    <div className="mt-2 flex flex-wrap items-center justify-between gap-3 border-t border-border py-3">
       <div><p className="text-sm font-semibold text-muted-foreground">Since CIPX inception</p><p className="mt-1 text-xs text-muted-foreground">19 November 2026, 10:34 UTC · base 1,000</p></div>
       <span className="text-base font-semibold tabular-nums transition-colors duration-500" style={{ color: incShown == null ? undefined : incShown >= 0 ? UP : DOWN }}>{incShown != null ? `${sign(incShown)} (${sign(incShown / 10)}%)` : "—"}</span>
     </div>

@@ -83,6 +83,10 @@
 }
 
 :root {
+  --chart-menu-background: oklch(0.18 0.003 285);
+  --chart-menu-foreground: oklch(0.96 0.003 285);
+  --chart-menu-border: oklch(0.3 0.003 285);
+  --chart-menu-accent: oklch(0.27 0.003 285);
   --radius: 0.625rem;
   --background: oklch(1 0 0);
   --foreground: oklch(0.129 0.042 264.695);
