@@ -1,5 +1,10 @@
 # Roadmap
 
+## Index hero buttons and light-screen polish (Bryan, 21 Nov 2026)
+- [x] Order hero buttons Ecosystem, Signals, Whitepaper; Ecosystem colored; remove arrows.
+- [x] Price tape on a dark background in both site themes.
+- [x] Chat orb darker on light screens.
+
 ## Index reference-chart controls
 - [x] Refine the index card toward the supplied chart style; add a 1 Day archive window, dark menus and normalized constituent comparison.
 - [x] Verified dark dropdown, 1 Day archived observations, coin selection and two/three comparison lines on desktop and mobile; 15 tests pass, no page errors or horizontal overflow.

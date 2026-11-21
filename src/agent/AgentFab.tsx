@@ -23,6 +23,9 @@ const CSS = `
 .agent-fab:hover{transform:translateY(-2px) scale(1.05)}
 .agent-fab img{width:52px;height:52px;display:block;transition:transform .6s}
 .agent-fab:hover img{transform:rotate(90deg)}
+/* On a light screen the lime orb needs a dark disc to read against. */
+html[data-theme=light] .agent-fab{background:#0b0b0c;border-radius:50%;box-shadow:0 8px 24px rgba(0,0,0,.28)}
+html[data-theme=light] .agent-fab img{filter:brightness(1.4) saturate(1.2)}
 @media (max-width:640px){.agent-fab{right:14px;bottom:14px;width:54px;height:54px}}
 @media (prefers-reduced-motion:reduce){.agent-fab,.agent-fab img{transition:none}}
 `;
