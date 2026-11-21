@@ -1,5 +1,9 @@
 # Roadmap
 
+## Index home chart refresh
+- [x] Enlarge the observed-readings chart, add a subtle endpoint pulse, crosshair and area/line controls without changing pricing or history.
+- [x] Verified real observed data at 1920×1080 and 390×844, area/line switching, interval selection, tooltip values and reduced motion; 13 chart-data tests pass, no page errors or phone overflow.
+
 ## Canton Signals attribution
 - [x] Inspect Muse feed, XML and archives for underlying publisher articles: publisher names occur in briefing text, but original addresses are absent from current feed and archive records.
 - [ ] Recover and display verified underlying publisher links for Muse briefings — blocked on access to the briefing-generation source records; asked which tool/service generates them.

@@ -1,5 +1,7 @@
-import { useEffect, useMemo, useRef, useState } from "react";
-import { Area, AreaChart, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
+import { Area, CartesianGrid, ComposedChart, Line, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
+import { ChartArea, ChartLine } from "lucide-react";
+import "./index-chart.css";
 import { Button } from "@/components/ui/button";
 import { CIP, CIP_NOTICE } from "./cip";
 import { useSimulatedLevel } from "./useSimulatedLevel";
@@ -8,7 +10,7 @@ import { last24Stats, spanLabel } from "./last24";
 import { INTERVALS, bucketPoints, type IvKey } from "./hero-intervals";
 import type { CipIdx, Pt } from "./useCipIndexFeed";
 
-const UP = "#22c55e", DOWN = "#ef4444";
+const UP = "var(--primary)", DOWN = "var(--destructive)";
 const fmt = (n: number) => n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const sign = (n: number) => (n >= 0 ? "+" : "−") + fmt(Math.abs(n));
 
@@ -16,6 +18,15 @@ const sign = (n: number) => (n >= 0 ? "+" : "−") + fmt(Math.abs(n));
 export default function LiveHeroCard({ idx, ticks }: { idx: CipIdx | null; ticks: Pt[] }) {
   const [flash, setFlash] = useState<"up" | "down" | null>(null);
   const [iv, setIv] = useState<IvKey>("15s");
+  const [chartStyle, setChartStyle] = useState<"area" | "line">("area");
+  const [reduceMotion, setReduceMotion] = useState(true);
+  const fillId = `cipHeroFill-${useId().replace(/:/g, "")}`;
+  useEffect(() => {
+    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => setReduceMotion(media.matches);
+    update(); media.addEventListener("change", update);
+    return () => media.removeEventListener("change", update);
+  }, []);
 
   const streamed = useSimulatedLevel(idx?.currentLevel ?? null);
   const target = streamed ?? idx?.currentLevel ?? null;
@@ -77,20 +88,28 @@ export default function LiveHeroCard({ idx, ticks }: { idx: CipIdx | null; ticks
     </div>
     <p className="mt-2 text-xs text-muted-foreground">{idx ? <>Updated {time(Date.parse(idx.generated))} UTC · basket last rebalanced <span className="whitespace-nowrap">{idx.lastRebalance ?? "—"}</span> · next 00:00 UTC</> : "Daily-rebalanced basket, priced live."}</p>
     <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
-      <span className="text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">Chart interval</span>
+      <div role="group" aria-label="Chart style" className="flex gap-1">
+        <Button size="icon" variant={chartStyle === "area" ? "secondary" : "ghost"} className="h-8 w-8" aria-label="Area chart" title="Area chart" aria-pressed={chartStyle === "area"} onClick={() => setChartStyle("area")}><ChartArea className="h-4 w-4" /></Button>
+        <Button size="icon" variant={chartStyle === "line" ? "secondary" : "ghost"} className="h-8 w-8" aria-label="Line chart" title="Line chart" aria-pressed={chartStyle === "line"} onClick={() => setChartStyle("line")}><ChartLine className="h-4 w-4" /></Button>
+      </div>
       <div role="group" aria-label="Chart interval" className="flex shrink-0 gap-0.5 rounded-lg border border-border bg-muted/30 p-0.5">
         {INTERVALS.map((i) => <Button size="sm" key={i.key} variant={iv === i.key ? "secondary" : "ghost"} aria-pressed={iv === i.key} className="h-7 px-2 text-xs" onClick={() => setIv(i.key)}>{i.label}</Button>)}
       </div>
     </div>
-    <div className="mt-2 h-40">
-      {data.length > 1 ? <ResponsiveContainer width="100%" height="100%"><AreaChart data={data} margin={{ top: 4, right: 4, left: 0, bottom: 0 }}>
-        <defs><linearGradient id="cipHeroFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="var(--primary)" stopOpacity={0.35} /><stop offset="100%" stopColor="var(--primary)" stopOpacity={0} /></linearGradient></defs>
+    <div className="cip-chart-surface mt-3" aria-label="CIPX observed readings chart">
+      {data.length > 1 ? <ResponsiveContainer width="100%" height="100%"><ComposedChart data={data} margin={{ top: 16, right: 16, left: 0, bottom: 0 }}>
+        <defs><linearGradient id={fillId} x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="var(--primary)" stopOpacity={0.28} /><stop offset="100%" stopColor="var(--primary)" stopOpacity={0.01} /></linearGradient></defs>
+        <CartesianGrid stroke="var(--border)" strokeDasharray="2 6" vertical={false} />
         <XAxis dataKey="t" type="number" domain={["dataMin", "dataMax"]} tickFormatter={stamp} tick={{ fontSize: 10, fill: "var(--muted-foreground)" }} minTickGap={40} axisLine={false} tickLine={false} />
         <YAxis domain={["auto", "auto"]} tick={{ fontSize: 10, fill: "var(--muted-foreground)" }} width={44} axisLine={false} tickLine={false} tickFormatter={(v) => Number(v).toFixed(1)} />
         {priorClose && <ReferenceLine y={priorClose} stroke="var(--muted-foreground)" strokeDasharray="3 3" />}
-        <Tooltip {...chartTooltipProps} labelFormatter={(t) => `${stamp(Number(t))} UTC`} formatter={(v) => [fmt(Number(v)), "CIPX"]} />
-        <Area type="monotone" dataKey="v" stroke="var(--primary)" strokeWidth={2} fill="url(#cipHeroFill)" isAnimationActive animationDuration={600} dot={false} activeDot={{ r: 4 }} />
-      </AreaChart></ResponsiveContainer> : <div className="flex h-full items-center justify-center rounded-md border border-dashed border-border p-3 text-center text-xs text-muted-foreground">{bucket.key === "1d" ? "A daily point needs another day of readings — only one so far." : "This chart fills in as live readings arrive…"}</div>}
+        <Tooltip {...chartTooltipProps} cursor={{ stroke: "var(--muted-foreground)", strokeDasharray: "3 4" }} labelFormatter={(t) => `${stamp(Number(t))} UTC`} formatter={(v) => [fmt(Number(v)), "CIPX"]} />
+        {chartStyle === "area" && <Area type="linear" dataKey="v" stroke="none" fill={`url(#${fillId})`} isAnimationActive={!reduceMotion} animationDuration={750} tooltipType="none" />}
+        <Line type="linear" dataKey="v" name="CIPX" stroke="var(--primary)" strokeWidth={2.5} isAnimationActive={!reduceMotion} animationDuration={750} animationEasing="ease-out" activeDot={{ r: 5, fill: "var(--primary)", stroke: "var(--card)", strokeWidth: 2 }} dot={(props: { cx?: number; cy?: number; index?: number }) => {
+          if (props.cx == null || props.cy == null || props.index !== data.length - 1) return <g />;
+          return <g><circle className="cip-chart-pulse" cx={props.cx} cy={props.cy} r={4} /><circle className="cip-chart-endpoint" cx={props.cx} cy={props.cy} r={4} /></g>;
+        }} />
+      </ComposedChart></ResponsiveContainer> : <div className="flex h-full items-center justify-center rounded-md border border-dashed border-border p-3 text-center text-xs text-muted-foreground">{bucket.key === "1d" ? "A daily point needs another day of readings — only one so far." : "This chart fills in as live readings arrive…"}</div>}
     </div>
     <p className="mt-1 text-[10px] text-muted-foreground">{bucket.caption} · last 24 hours · {data.length} {data.length === 1 ? "point" : "points"} · observed readings only · dashed line = previous daily close</p>
     <p className="mt-4 text-[11px] text-muted-foreground">{CIP_NOTICE}</p>

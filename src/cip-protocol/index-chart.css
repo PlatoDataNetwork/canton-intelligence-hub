@@ -1,0 +1,6 @@
+.cip-chart-surface { height: 240px; min-width: 0; }
+.cip-chart-endpoint { fill: var(--primary); stroke: var(--card); stroke-width: 2; }
+.cip-chart-pulse { fill: none; stroke: var(--primary); stroke-width: 1.5; transform-box: fill-box; transform-origin: center; animation: cip-chart-pulse 2.4s ease-out infinite; pointer-events: none; }
+@keyframes cip-chart-pulse { 0% { transform: scale(1); opacity: .65; } 85%, 100% { transform: scale(3); opacity: 0; } }
+@media (min-width: 640px) { .cip-chart-surface { height: 280px; } }
+@media (prefers-reduced-motion: reduce) { .cip-chart-pulse { animation: none; opacity: .3; } }
