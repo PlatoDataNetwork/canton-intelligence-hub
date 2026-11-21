@@ -1,6 +1,6 @@
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { Area, CartesianGrid, ComposedChart, Line, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
-import { ChartArea, ChartLine } from "lucide-react";
+import { ChartArea, ChartLine, RefreshCw } from "lucide-react";
 import "./index-chart.css";
 import { Button } from "@/components/ui/button";
 import { CIP, CIP_NOTICE } from "./cip";
@@ -15,7 +15,7 @@ const fmt = (n: number) => n.toLocaleString("en-US", { minimumFractionDigits: 2,
 const sign = (n: number) => (n >= 0 ? "+" : "−") + fmt(Math.abs(n));
 
 /* First panel: index level is recomputed from live prices every 15s on the daily-rebalanced holdings. */
-export default function LiveHeroCard({ idx, ticks }: { idx: CipIdx | null; ticks: Pt[] }) {
+export default function LiveHeroCard({ idx, ticks, onRefresh, refreshing = false }: { idx: CipIdx | null; ticks: Pt[]; onRefresh?: () => void; refreshing?: boolean }) {
   const [flash, setFlash] = useState<"up" | "down" | null>(null);
   const [iv, setIv] = useState<IvKey>("15s");
   const [chartStyle, setChartStyle] = useState<"area" | "line">("area");
@@ -67,6 +67,7 @@ export default function LiveHeroCard({ idx, ticks }: { idx: CipIdx | null; ticks
         <span className="text-2xl font-bold tracking-tight text-foreground">CIPX Index</span>
         <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{idx?.liveError ? 'Last Stored Pricing' : 'Live Pricing'}</span>
       </div>
+      {onRefresh && <Button type="button" variant="outline" size="icon" className="h-9 w-9" onClick={onRefresh} disabled={refreshing} aria-label="Refresh price" title="Refresh price"><RefreshCw className={`h-4 w-4 ${refreshing ? "animate-spin" : ""}`} /></Button>}
     </div>
     <div className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1">
       <span className="text-base font-semibold tabular-nums" style={{ color: day24 ? (day24.change >= 0 ? UP : DOWN) : undefined }}>{day24 ? `${sign(day24.change)} (${sign(day24.changePct)}%)` : "—"}<span className="ml-1 text-xs font-medium text-muted-foreground">Last 24h</span></span>

@@ -1,5 +1,5 @@
-import { useEffect, useState } from "react";
-import { requestCipIndex } from './cip-feed-request';
+import { useCallback, useEffect, useRef, useState } from "react";
+import { refreshCipIndex, requestCipIndex } from './cip-feed-request';
 
 export type CipIdx = {
   generated: string;
@@ -58,6 +58,9 @@ if (hasWindow) {
 export function useCipIndexFeed() {
   const [idx, setIdx] = useState<CipIdx | null>(seedIdx);
   const [ticks, setTicks] = useState<Pt[]>(seedTicks);
+  const [refreshing, setRefreshing] = useState(false);
+  const applyRef = useRef<(j: CipIdx | null) => void>(() => {});
+  const lastLiveAt = useRef(0);
   useEffect(() => {
     let alive = true;
     const applyTicks = (j: any) => {
@@ -67,6 +70,10 @@ export function useCipIndexFeed() {
     };
     const applyIdx = (j: CipIdx | null) => {
       if (!alive || !j || !Number.isFinite(j.currentLevel)) return;
+      // A provider miss returns the archived close; once this page has seen a live
+      // level in the last 10 minutes, keep it rather than jumping back to the old close.
+      if (j.liveError && Date.now() - lastLiveAt.current < 600_000) return;
+      if (!j.liveError) lastLiveAt.current = Date.now();
       setIdx(j);
       // Archived quotes are useful prices, but are not new intraday observations.
       if (j.liveError) {
@@ -83,8 +90,13 @@ export function useCipIndexFeed() {
     else fetch("/api/public/cip-compare").then((r) => (r.ok ? r.json() : null)).then(applyTicks).catch(() => {});
     const load = () => requestCipIndex().then(applyIdx).catch(() => {});
     if (bootIndex) { const p = bootIndex; bootIndex = null; p.then(applyIdx); } else load();
+    applyRef.current = applyIdx;
     const t = setInterval(load, 15_000);
     return () => { alive = false; clearInterval(t); };
   }, []);
-  return { idx, ticks };
+  const refresh = useCallback(async () => {
+    setRefreshing(true);
+    try { applyRef.current(await refreshCipIndex()); } catch { /* keep current level */ } finally { setRefreshing(false); }
+  }, []);
+  return { idx, ticks, refresh, refreshing };
 }

@@ -24,3 +24,8 @@ export const requestCipIndex = createPriceReader(async () => {
   const response = await fetch(url, { signal: AbortSignal.timeout(10_000) });
   return response.ok ? response.json() : null;
 });
+/** Manual refresh: always asks the server to wait for live quotes. */
+export async function refreshCipIndex() {
+  const response = await fetch('/api/public/canton-index?fresh=1', { signal: AbortSignal.timeout(15_000) });
+  return response.ok ? response.json() : null;
+}
