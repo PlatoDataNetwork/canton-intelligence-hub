@@ -10,8 +10,8 @@ type MuseLink = { source?: string; url?: string };
 type MuseItem = { id?: string; slug?: string; url?: string; title?: string; content_text?: string; body?: string; date_published?: string; published?: string; date_modified?: string; tags?: string[]; image?: string | null; image_url?: string | null; kind?: string; authors?: { name?: string }[]; source?: string; publisher?: string; source_url?: string; original_url?: string; external_url?: string; links?: MuseLink[]; source_links?: MuseLink[] };
 
 /** Fingerprint of everything the stored copy depends on, so unchanged briefings are skipped. */
-export function museFingerprint(hashId: (s: string) => string, published: string | null, markdown: string, sourceName?: string | null, sourceUrl?: string | null) {
-  return hashId(`muse|${published ?? ""}|${sourceName ?? ""}|${sourceUrl ?? ""}|${markdown}`);
+export function museFingerprint(hashId: (s: string) => string, published: string | null, markdown: string, sourceName?: string | null, sourceUrl?: string | null, links?: { url: string }[]) {
+  return hashId(`muse|${published ?? ""}|${sourceName ?? ""}|${sourceUrl ?? ""}|${(links ?? []).map((l) => l.url).join(",")}|${markdown}`);
 }
 
 export function museRows(feed: { items?: MuseItem[] }, hashId: (s: string) => string) {
@@ -25,7 +25,7 @@ export function museRows(feed: { items?: MuseItem[] }, hashId: (s: string) => st
     const sourceUrl = i.original_url || i.source_url || i.external_url || null;
     const sourceLinks = (i.source_links || i.links || []).filter((l) => l && l.url).map((l) => ({ source: l.source || "", url: l.url! }));
     return {
-      item: { id: hashId("muse:" + (i.id || i.url)), url: i.url!, title: i.title!, description: desc, host: "canton.w3ai.io", source_type: "muse", project_ids: ["canton-network"], published_at: published && Date.parse(published) ? new Date(published).toISOString() : null, meta: { muse: true, slug: i.slug, kind: i.kind, tags: i.tags ?? [], image: i.image_url || i.image || null, repo: MUSE_REPO, source_name: sourceName, source_url: sourceUrl, source_links: sourceLinks, muse_hash: museFingerprint(hashId, published, markdown, sourceName, sourceUrl) } },
+      item: { id: hashId("muse:" + (i.id || i.url)), url: i.url!, title: i.title!, description: desc, host: "canton.w3ai.io", source_type: "muse", project_ids: ["canton-network"], published_at: published && Date.parse(published) ? new Date(published).toISOString() : null, meta: { muse: true, slug: i.slug, kind: i.kind, tags: i.tags ?? [], image: i.image_url || i.image || null, repo: MUSE_REPO, source_name: sourceName, source_url: sourceUrl, source_links: sourceLinks, muse_hash: museFingerprint(hashId, published, markdown, sourceName, sourceUrl, sourceLinks) } },
       article: { url: i.url!, status: "ok", error: null, attempts: 1, article: { title: i.title, description: desc, language: "en", sourceUrl: sourceUrl ?? i.url, statusCode: 200, publishedTime: published ?? "", modifiedTime: i.date_modified ?? "", author: i.authors?.[0]?.name ?? "Infiniti Signals", markdown, truncated: false, rewritten: false, muse: true } },
     };
   });

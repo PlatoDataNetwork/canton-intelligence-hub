@@ -8,12 +8,15 @@ export type IntelItem = { id: string; url: string; title: string; description: s
 /** Original-publisher attribution: prefer the source Muse supplied, else the feed host. */
 export function attributionOf(item: IntelItem) {
   const meta = item.meta ?? {};
-  const sourceName = meta.source_name || item.host || "Source";
-  const sourceUrl = meta.source_url || null;
+  const links = (meta.source_links ?? []).filter((l): l is { source: string; url: string } => !!l?.url);
+  const lead = links[0];
+  const sourceName = meta.source_name || lead?.source || item.host || "Source";
+  const sourceUrl = meta.source_url || lead?.url || null;
   let publisherHost = item.host;
   if (sourceUrl) { try { publisherHost = new URL(sourceUrl).host; } catch { /* keep host */ } }
-  const links = (meta.source_links ?? []).filter((l): l is { source: string; url: string } => !!l?.url);
-  return { sourceName, sourceUrl, publisherHost, links };
+  // Muse briefings with cited sources name the publisher itself, as cited, rather than its host.
+  const publisherLabel = item.source_type === "muse" && links.length ? sourceName : publisherHost;
+  return { sourceName, sourceUrl, publisherHost, publisherLabel, links };
 }
 export type IntelArticle = { markdown: string; sourceUrl?: string | undefined; author?: string | undefined; truncated?: boolean | undefined };
 type Item = IntelItem;
@@ -119,9 +122,9 @@ export function IntelStoryContent({ item, article, artErr, headingLevel = 1 }: {
         <dl>
           <div><dt>Published</dt><dd className="strong">{stamp(item.published_at || item.fetched_at)}</dd></div>
           <div><dt>Source</dt><dd className="name">{a.sourceName}</dd></div>
-          <div><dt>Publisher</dt><dd>{a.publisherHost ? <a href={a.sourceUrl || `https://${a.publisherHost}`} target="_blank" rel="noopener noreferrer">{a.publisherHost}</a> : "The publisher did not list a web address."}</dd></div>
+          <div><dt>Publisher</dt><dd>{a.publisherHost ? <a href={a.sourceUrl || `https://${a.publisherHost}`} target="_blank" rel="noopener noreferrer">{a.publisherLabel}</a> : "The publisher did not list a web address."}</dd></div>
           <div className="wide"><dt>Source page</dt><dd>{a.sourceUrl || item.url ? <a href={a.sourceUrl || item.url} target="_blank" rel="noopener noreferrer">{a.sourceUrl || item.url}</a> : "The feed did not publish this story's article address."}</dd></div>
-          {a.links.length > 1 && <div className="wide"><dt>Cited sources</dt><dd>{a.links.map((l, i) => <span key={l.url}>{i > 0 && " · "}<a href={l.url} target="_blank" rel="noopener noreferrer">{l.source || l.url}</a></span>)}</dd></div>}
+          {a.links.length > 0 && <div className="wide"><dt>Cited sources</dt><dd>{a.links.map((l, i) => <span key={l.url}>{i > 0 && " · "}<a href={l.url} target="_blank" rel="noopener noreferrer">{l.source || l.url}</a></span>)}</dd></div>}
         </dl>
         ); })()}
         {item.source_type === "muse" && !attributionOf(item).sourceUrl && <p className="dmca">Original publisher article links were not supplied with this briefing.</p>}
