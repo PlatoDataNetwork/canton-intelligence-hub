@@ -21,3 +21,8 @@
 - [x] Confirm a Registry re-sync cannot bring `grt` back: `blocked` array in `src/registry-sync/known.json`, honoured by the sync and carried forward by `scripts/registry-known.py`; rule recorded in AGENTS.md.
 - [x] Verified in the browser: Registry, Showcase and homepage show no GRT; Registry reads 764 projects.
 - [ ] Left in place on purpose (source fidelity, not our editorial content): third-party whitepaper extracts mentioning The Graph, scraped site text, Noves "alternatives listed", the observed `grt-validator-1` entry in the validator snapshot, and forks of The Graph repos by other companies in the GitHub data.
+
+## Intelligence preview refinement
+ [x] Make all first-page stories follow List view; remove clipped text and empty list-row space.
+ [x] Brand filter controls, improve typography, and allow full-width stories with hidden filters.
+ [x] Verify desktop/mobile article views, source/date filtering and numbered pagination; existing global top-bar overflow is outside this preview change.
