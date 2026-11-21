@@ -1,8 +1,8 @@
 :root { --cip-neon-1: #e6ff6a; --cip-neon-2: #22e6ff; --cip-neon-3: #ff3df2; --cip-neon-4: #ffe93d; --cip-neon-5: #ff9a3d; --cip-neon-6: #a06bff; }
 .cip-chart-surface { height: 240px; min-width: 0; }
 .cip-chart-menu { --popover: var(--chart-menu-background); --popover-foreground: var(--chart-menu-foreground); --border: var(--chart-menu-border); --accent: var(--chart-menu-accent); --accent-foreground: var(--chart-menu-foreground); --foreground: var(--chart-menu-foreground); --primary: var(--chart-menu-foreground); --primary-foreground: var(--chart-menu-background); --ring: var(--chart-menu-foreground); }
-.cip-hero-chart .cip-chart-surface { height: 300px; }
-@media (min-width: 640px) { .cip-hero-chart .cip-chart-surface { height: 340px; } }
+.cip-hero-chart .cip-chart-surface { height: 260px; }
+@media (min-width: 640px) { .cip-hero-chart .cip-chart-surface { height: 280px; } }
 .cip-chart-endpoint { fill: var(--primary); stroke: var(--card); stroke-width: 2; }
 .cip-chart-pulse { fill: none; stroke: var(--primary); stroke-width: 1.5; transform-box: fill-box; transform-origin: center; animation: cip-chart-pulse 2.4s ease-out infinite; pointer-events: none; }
 @keyframes cip-chart-pulse { 0% { transform: scale(1); opacity: .65; } 85%, 100% { transform: scale(3); opacity: 0; } }
