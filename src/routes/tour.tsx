@@ -6,13 +6,10 @@ import { SiteLayout, meta } from "@/components/site/SiteLayout";
 import SHOTS from "@/tour/tour-manifest.json";
 import { zipStore } from "@/tour/zip-store";
 import "@/tour/tour.css";
-import tourImages from '../../public/media/tour.json';
-import { ResponsiveImage } from '@/components/ResponsiveImage';
-import { type ImageCatalog } from '@/lib/responsive-image';
+import { getTourUrls } from "@/tour/tour-urls.functions";
 
 type Shot = { section: string; page: string; route: string; part: string; n: number; of: number; src: string; thumb: string; file: string; kind: string; h: number };
 const ALL = SHOTS as Shot[];
-const TOUR_IMAGES = tourImages as ImageCatalog;
 const SECTIONS = ["All", ...new Set(ALL.map((s) => s.section))];
 const KINDS = ["All", ...new Set(ALL.map((s) => s.kind))];
 
@@ -91,6 +88,12 @@ function Viewer({ pass }: { pass: string }) {
   const [zip, setZip] = useState<{ done: number; total: number } | null>(null);
   const [zipError, setZipError] = useState("");
   const strip = useRef<HTMLDivElement>(null);
+  const [urls, setUrls] = useState<Record<string, string>>({});
+  useEffect(() => {
+    let alive = true;
+    getTourUrls({ data: { pass } }).then((r) => { if (alive && r.ok) setUrls(r.urls); }).catch(() => {});
+    return () => { alive = false; };
+  }, [pass]);
 
   useEffect(() => {
     let alive = true;
@@ -154,7 +157,7 @@ function Viewer({ pass }: { pass: string }) {
     try {
       const files: { name: string; data: Uint8Array }[] = [];
       for (const s of shots) {
-        const r = await fetch(s.src);
+        const r = await fetch(urls[s.src] ?? "");
         if (!r.ok) throw new Error(s.file);
         files.push({ name: s.src.replace(/^\/tour\//, ""), data: new Uint8Array(await r.arrayBuffer()) });
         setZip({ done: files.length, total: shots.length });
@@ -224,8 +227,8 @@ function Viewer({ pass }: { pass: string }) {
         <figure className="tour-stage">
           <div className="tour-frame">
             <div key={shot.src} className={`tour-view${shot.h > 1300 ? " tall" : ""}`} tabIndex={shot.h > 1300 ? 0 : undefined} aria-label={shot.h > 1300 ? "Full-page screenshot, scroll to see all of it" : undefined}>
-              <ResponsiveImage src={shot.src} image={TOUR_IMAGES[shot.src]} sizes="(max-width: 1240px) calc(100vw - 48px), 1192px"
-                loading="eager" alt={`${label(shot)} — screenshot ${shot.n} of ${shot.of}`} width={1920} height={shot.h} />
+              {urls[shot.src] && <img src={urls[shot.src]}
+                loading="eager" alt={`${label(shot)} — screenshot ${shot.n} of ${shot.of}`} width={1920} height={shot.h} />}
             </div>
             <button type="button" className="tour-nav prev" aria-label="Previous screenshot" onClick={() => go(-1)}><ChevronLeft /></button>
             <button type="button" className="tour-nav next" aria-label="Next screenshot" onClick={() => go(1)}><ChevronRight /></button>
@@ -238,7 +241,7 @@ function Viewer({ pass }: { pass: string }) {
               </div>
             </div>
             <div className="tour-actions">
-              <button type="button" className="site-btn yellow tour-btn" onClick={() => save(shot.src, shot.file)}>
+              <button type="button" className="site-btn yellow tour-btn" onClick={() => { const u = urls[shot.src]; if (u) void fetch(u).then((r) => r.blob()).then((b) => save(b, shot.file)); }}>
                 <Download size={16} /> Download image
               </button>
               <button type="button" className="site-btn ghost tour-btn" disabled={!!zip} onClick={downloadSet}>
@@ -285,7 +288,7 @@ function Viewer({ pass }: { pass: string }) {
           <div className="tour-strip" ref={strip}>
             {shots.map((s, i) => (
               <button key={s.src} type="button" className="tour-card" aria-current={i === Math.min(at, shots.length - 1)} onClick={() => { setAt(i); setConfirming(false); }}>
-                <ResponsiveImage src={s.thumb} image={TOUR_IMAGES[s.thumb]} sizes="(max-width: 720px) 150px, 198px" alt="" loading="lazy" width={480} height={270} />
+                {urls[s.thumb] && <img src={urls[s.thumb]} alt="" loading="lazy" width={480} height={270} />}
                 <span className="tour-card-t">{label(s)}</span>
                 <span className="tour-card-m">{s.n} / {s.of}</span>
               </button>
