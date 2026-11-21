@@ -1,6 +1,10 @@
 import { useEffect, useRef, useState } from "react";
+import { Link } from "@tanstack/react-router";
+import { CANDIDATES } from "@/research/cip-basket";
 import { readCipFeedCache } from "./useCipIndexFeed";
 import { requestCipIndex } from './cip-feed-request';
+
+const ID_BY_SYMBOL = new Map(CANDIDATES.map((c) => [c.symbol, c.id]));
 
 const UP = "#22c55e", DOWN = "#ef4444";
 type C = { symbol: string; price?: number | null; change24h?: number | null; units?: number };
@@ -39,11 +43,16 @@ export default function TickerTape() {
   if (!rows.length) return <div className="h-9 border-b border-border bg-card" />;
   const item = (r: Row, i: number) => {
     const c = r.change24h ?? 0;
-    return <span key={`${r.symbol}-${i}`} className="inline-flex shrink-0 items-center gap-1.5 px-4 text-xs">
+    const id = ID_BY_SYMBOL.get(r.symbol);
+    const body = <>
       <span className="font-semibold">{r.symbol}</span>
       <span key={r.key} className={`tabular-nums ${r.dir ? (r.dir === "up" ? "cip-tick-up" : "cip-tick-down") : ""}`}>${fp(r.price as number)}</span>
       <span className="tabular-nums" style={{ color: c >= 0 ? UP : DOWN }}>{c >= 0 ? "▲" : "▼"} {Math.abs(c).toFixed(2)}%</span>
-    </span>;
+    </>;
+    const cls = "inline-flex shrink-0 items-center gap-1.5 px-4 text-xs text-foreground no-underline";
+    return id
+      ? <Link key={`${r.symbol}-${i}`} to="/app/asset/$id" params={{ id }} className={cls} title={`${r.symbol} individual pricing`}>{body}</Link>
+      : <span key={`${r.symbol}-${i}`} className={cls}>{body}</span>;
   };
   return <div className="flex h-9 items-center overflow-hidden border-b border-border bg-card">
     <style>{`@keyframes cipTape{from{transform:translateX(0)}to{transform:translateX(-50%)}}
