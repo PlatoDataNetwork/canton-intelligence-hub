@@ -52,7 +52,7 @@ function Intelligence() {
   const [filtersOpen, setFiltersOpen] = useState(true);
   const cardsRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    fetch("/api/public/feed-items").then((r) => (r.ok ? r.json() : Promise.reject())).then((d) => { if (d.items?.length) setItems(d.items); }).catch(() => {});
+    fetch("/api/public/feed-items?all=1").then((r) => (r.ok ? r.json() : Promise.reject())).then((d) => { if (d.items?.length) setItems(d.items); }).catch(() => {});
   }, []);
   useEffect(() => setPage(1), [kinds, hosts, range, from, to, sort, q]);
 
@@ -135,7 +135,7 @@ function Intelligence() {
             <div className="intel-f"><span>Sort by</span>
               <Select value={sort} onValueChange={(v) => setSort(v === "old" ? "old" : "new")}><SelectTrigger className="intel-control" aria-label="Sort by"><SelectValue /></SelectTrigger><SelectContent className="site intel-popover"><SelectItem value="new">Newest first</SelectItem><SelectItem value="old">Oldest first</SelectItem></SelectContent></Select>
             </div>
-            <div className="intel-f"><span>Story type</span>
+            <div className="intel-f"><span>Signal Source</span>
               {kindCounts.map(([k, n]) => <label key={k} className="intel-check"><Checkbox className="intel-checkbox" checked={kinds.includes(k)} onCheckedChange={() => toggle(kinds, setKinds, k)} /><em>{KIND[k] || k}</em><i data-no-count>{n}</i></label>)}
             </div>
             <div className="intel-f"><span>Date published</span>
