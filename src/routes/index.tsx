@@ -64,7 +64,7 @@ function Home() {
             Canton is where the world's institutions are quietly putting real assets on-chain. Canton Signals turns that ecosystem into something anyone can explore, understand and build on.
           </p>
           <div className="site-ctas">
-            <a href="/app" className="site-btn yellow">Enter the Terminal →</a>
+            <a href="/app" className="site-btn yellow">Explore the Terminal</a>
           </div>
         </div>
       </section>

@@ -45,3 +45,9 @@
 ## Home pill + 1920x1080 open check (Bryan, 21 Nov 2026)
 - [x] Enlarge the "Open to Everyone. Free Forever." pill on the home page.
 - [x] Confirm the site opens cleanly at 1920x1080 across public and Terminal pages: no horizontal cut-off or runtime errors on Home, About, Research, Intelligence, Ecosystem, Community, API docs, Disclaimer, Tour and /app/index; hero fits the first screen.
+
+## Menu label + home pill/button polish (Bryan, 21 Nov 2026)
+- [x] Menu and footer link "Canton Index" -> "CIPX Index".
+- [x] Pill: green dot, no yellow border, text same size/weight as the button text.
+- [x] Button: "Explore the Terminal", arrow removed.
+- [x] Verified in the preview: pill 15px/600 with green dot and transparent border, button reads "Explore the Terminal", drawer and footer show "CIPX Index", no runtime errors.

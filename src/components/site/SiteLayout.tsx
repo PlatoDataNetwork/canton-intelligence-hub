@@ -11,7 +11,7 @@ import { useScrollMotion } from "@/components/site/useScrollMotion";
 
 const HEADER_LINKS = [
   { to: "/about", label: "About" },
-  { to: "/app/index", label: "Canton Index", app: true },
+  { to: "/app/index", label: "CIPX Index", app: true },
   { to: "/research", label: "Research" },
   { to: "/intelligence", label: "Intelligence" },
   { to: "/app/analyst", label: "Ask", app: true },
