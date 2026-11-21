@@ -23,6 +23,8 @@
 - [ ] Left in place on purpose (source fidelity, not our editorial content): third-party whitepaper extracts mentioning The Graph, scraped site text, Noves "alternatives listed", the observed `grt-validator-1` entry in the validator snapshot, and forks of The Graph repos by other companies in the GitHub data.
 
 ## Intelligence preview refinement
+ [x] Animate showing/hiding filters smoothly, including reduced-motion support; verified desktop transitions and mobile collapse.
+ [x] Remove stretched featured-card whitespace and verify unclipped search focus outlines in the browser.
  [x] Make all first-page stories follow List view; remove clipped text and empty list-row space.
  [x] Brand filter controls, improve typography, and allow full-width stories with hidden filters.
  [x] Verify desktop/mobile article views, source/date filtering and numbered pagination; existing global top-bar overflow is outside this preview change.

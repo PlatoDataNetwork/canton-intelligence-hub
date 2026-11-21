@@ -71,8 +71,6 @@ function Preview() {
 
   const pages = Math.max(1, Math.ceil(filtered.length / PER));
   const shown = filtered.slice((page - 1) * PER, page * PER);
-  const [lead, ...rest] = page === 1 ? shown : [];
-  const body = view === "list" ? shown : page === 1 ? rest.slice(2) : shown;
   const nums = Array.from({ length: pages }, (_, i) => i + 1).filter((n) => n === 1 || n === pages || Math.abs(n - page) <= 1);
   const go = (n: number) => { setPage(n); document.querySelector(".ipv-main")?.scrollIntoView({ behavior: "smooth" }); };
   const toggle = (list: string[], set: (v: string[]) => void, v: string) => set(list.includes(v) ? list.filter((x) => x !== v) : [...list, v]);
@@ -106,7 +104,8 @@ function Preview() {
           {active > 0 && <Button variant="ghost" className="ipv-link" onClick={reset}><X />Clear all</Button>}
         </div>
         <div className={`ipv-layout${filtersOpen ? "" : " ipv-layout-full"}`}>
-          {filtersOpen && <aside id="intelligence-filters" className="ipv-filters" aria-label="Filters">
+          <div className="ipv-filter-wrap" inert={!filtersOpen} aria-hidden={!filtersOpen}>
+          <aside id="intelligence-filters" className="ipv-filters" aria-label="Filters">
             <div className="ipv-fhead"><b>Refine signals</b><Button variant="ghost" size="icon" className="ipv-action" aria-label="Hide filters" onClick={() => setFiltersOpen(false)}><X /></Button></div>
             <label className="ipv-f"><span>Search stories</span><div className="ipv-search"><Search /><Input className="ipv-in" placeholder="Keyword, company…" value={q} onChange={(e) => setQ(e.target.value)} /></div></label>
             <div className="ipv-f"><span>Article view</span>
@@ -128,29 +127,16 @@ function Preview() {
                 {hostCounts.filter(([h]) => h.toLowerCase().includes(hostQ.toLowerCase())).map(([h, n]) => <label key={h} className="ipv-check"><Checkbox className="ipv-checkbox" checked={hosts.includes(h)} onCheckedChange={() => toggle(hosts, setHosts, h)} /><em>{h}</em><i data-no-count>{n}</i></label>)}
               </div>
             </div>
-          </aside>}
+          </aside>
+          </div>
 
           <main className="ipv-main">
             <div className="ipv-bar">
               <span><b>{filtered.length}</b> signals{active ? " match your filters" : ""}</span>
               <span>Page {page} of {pages}</span>
             </div>
-            {view === "grid" && lead && (
-              <div className="ipv-top">
-                <a className="ipv-lead" href={href(lead)}>
-                  <Meta i={lead} />
-                  <h2>{lead.title}</h2>
-                  <p>{lead.description}</p>
-                </a>
-                <div className="ipv-side">
-                  {rest.slice(0, 2).map((i) => (
-                    <a key={i.id} href={href(i)}><Meta i={i} /><h3>{i.title}</h3><p>{i.description}</p></a>
-                  ))}
-                </div>
-              </div>
-            )}
             <div className={view === "grid" ? "ipv-grid" : "ipv-list"}>
-              {body.map((i) => (
+              {shown.map((i) => (
                 <a key={i.id} className="ipv-card" href={href(i)}>
                   <Meta i={i} />
                   <div className="ipv-story"><h4>{i.title}</h4><p>{i.description}</p></div>
