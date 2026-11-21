@@ -1,9 +1,9 @@
 /** Dashboard sidebar groups: [path under /app, label]. Mirrors the static dashboard's menu. */
 export const NAV_GROUPS: Array<[string, Array<[string, string]>]> = [
   ['Ecosystem', [['', 'Overview'], ['registry', 'Registry'], ['showcase', 'Showcase'], ['universe', 'Galaxy'], ['graph', 'MindMap'], ['network', 'Graph']]],
-  ['Assistant', [['analyst', 'Analyst']]],
+  ['Assistant', [['feed', 'Signals'], ['analyst', 'Analyst']]],
   ['Markets & Chain', [['index', 'CIPX Index'], ['explorer', 'Explorer'], ['validators', 'Validators'], ['roadmap', 'Roadmap']]],
-  ['Analytics', [['feed', 'Signals'], ['divergence', 'Divergence'], ['github', 'GitHub'], ['developers', 'Developers']]],
+  ['Analytics', [['divergence', 'Divergence'], ['github', 'GitHub'], ['developers', 'Developers']]],
   ['Signals & Events', [['adoption', 'Adoption'], ['intelligence', 'Intelligence'], ['calendar', 'Calendar'], ['community', 'Community']]],
   ['Research', [['research', 'Research'], ['whitepapers', 'Whitepapers']]],
   ['Provenance', [['deck', 'Deck'], ['coverage', 'Sources'], ['method', 'Methodology']]],
