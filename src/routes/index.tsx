@@ -58,7 +58,7 @@ function Home() {
             onLoad={() => setImageReady(true)} ref={(image) => { if (image?.complete && image.naturalWidth > 0) setImageReady(true); }} />
         </picture>
         <div>
-          <span className="site-badge"><i className="site-dot" /> Open to everyone — no login, no paywall</span>
+          <span className="site-badge"><i className="site-dot" /> Open to Everyone. Free Forever.</span>
           <h1 className="site-h1">Canton Signals<br /><em>Network Index Protocol</em></h1>
           <p className="site-lead">
             Canton is where the world's institutions are quietly putting real assets on-chain. Canton Signals turns that ecosystem into something anyone can explore, understand and build on.
