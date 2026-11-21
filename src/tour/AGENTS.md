@@ -1,0 +1,1 @@
+- Tour screenshots live in the private `tour` storage bucket; `src/tour/tour-urls.functions.ts` returns short-lived signed links only after `tour_check` confirms the password, so images are never public files (re-upload there after `scripts/tour-build.py`).
