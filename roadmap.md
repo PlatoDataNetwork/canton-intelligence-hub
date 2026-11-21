@@ -30,3 +30,8 @@
  [x] Make all first-page stories follow List view; remove clipped text and empty list-row space.
  [x] Brand filter controls, improve typography, and allow full-width stories with hidden filters.
  [x] Verify desktop/mobile article views, source/date filtering and numbered pagination; existing global top-bar overflow is outside this preview change.
+
+## Promote Intelligence design
+- [x] Replace public Intelligence with the approved design and remove preview-only labels/styles.
+- [x] Redirect the retired preview address and keep only the public header.
+- [x] Verify desktop/mobile views, filter toggle, search, source filtering, calendar opening, numbered pagination and real story navigation; no runtime errors or mobile overflow.
