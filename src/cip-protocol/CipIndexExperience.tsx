@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from "react";
+import { Fragment, useEffect, useState, type ReactNode } from "react";
 import { AnalystPage } from "@/routes/app.analyst";
 import { CipLink as Link } from "./link";
 import { Activity, ArrowRight, BookOpen, Layers, Scale, Workflow } from "lucide-react";
@@ -96,6 +96,7 @@ const TABS = [
   ["overview", "Overview"], ["technicals", "Technicals"], ["constituents", "Constituents"], ["fundamentals", "Fundamentals"],
   ["performance", "Performance"], ["live-run", "Live Run $1M"], ["methodology", "Methodology"], ["lab", "Analyst"],
 ] as const;
+const TAB_TRIGGER = "whitespace-nowrap rounded-full px-4 py-2 text-sm data-[state=active]:bg-primary data-[state=active]:text-primary-foreground";
 type TabKey = (typeof TABS)[number][0];
 const isTab = (v: string | null): v is TabKey => !!v && TABS.some(([k]) => k === v);
 
@@ -121,7 +122,10 @@ export default function CipIndexExperience() {
       <div className="sticky top-10 z-10 border-b border-border bg-background/95 backdrop-blur">
         <div className="mx-auto max-w-7xl overflow-x-auto px-4 py-3 sm:px-6">
           <TabsList className="h-auto w-max gap-1 rounded-full bg-muted/60 p-1">
-            {TABS.map(([k, label]) => <TabsTrigger key={k} value={k} className="whitespace-nowrap rounded-full px-4 py-2 text-sm data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">{label}</TabsTrigger>)}
+            {TABS.map(([k, label]) => <Fragment key={k}>
+              {k === "lab" && <AssetLink to="/app/feed" className={`inline-flex items-center justify-center whitespace-nowrap rounded-full px-4 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-background/70 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${TAB_TRIGGER}`}>Signal Feed</AssetLink>}
+              <TabsTrigger value={k} className={TAB_TRIGGER}>{label}</TabsTrigger>
+            </Fragment>)}
           </TabsList>
         </div>
       </div>
