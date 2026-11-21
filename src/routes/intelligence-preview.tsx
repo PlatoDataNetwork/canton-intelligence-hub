@@ -48,7 +48,7 @@ function Preview() {
           <div className="ipv-stat"><b>{sorted.length}</b><span>Signals</span></div>
           <div className="ipv-stat"><b>{week}</b><span>This week</span></div>
           <div className="ipv-stat"><b>{sources}</b><span>Sources</span></div>
-          <div className="ipv-stat"><b>{counts.github || 0}</b><span>Code updates</span></div>
+          <div className="ipv-stat"><b>{counts["github"] || 0}</b><span>Code updates</span></div>
         </div>
         <div className="ipv-chips">
           <button className="ipv-chip" aria-pressed={kind === "all"} onClick={() => setKind("all")}>All<i>{sorted.length}</i></button>
