@@ -41,3 +41,7 @@
 - [x] Replace public Intelligence with the approved design and remove preview-only labels/styles.
 - [x] Redirect the retired preview address and keep only the public header.
 - [x] Verify desktop/mobile views, filter toggle, search, source filtering, calendar opening, numbered pagination and real story navigation; no runtime errors or mobile overflow.
+
+## Home pill + 1920x1080 open check (Bryan, 21 Nov 2026)
+- [x] Enlarge the "Open to Everyone. Free Forever." pill on the home page.
+- [x] Confirm the site opens cleanly at 1920x1080 across public and Terminal pages: no horizontal cut-off or runtime errors on Home, About, Research, Intelligence, Ecosystem, Community, API docs, Disclaimer, Tour and /app/index; hero fits the first screen.
