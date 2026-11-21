@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { stripFeedPrefix, stripLeadFeedLine } from "@/lib/feed-stamp";
 
 export type IntelItem = { id: string; url: string; title: string; description: string | null; host: string | null; source_type: string; published_at: string | null; fetched_at: string | null };
-export type IntelArticle = { markdown: string; sourceUrl?: string; author?: string; truncated?: boolean };
+export type IntelArticle = { markdown: string; sourceUrl?: string | undefined; author?: string | undefined; truncated?: boolean | undefined };
 type Item = IntelItem;
 
 export const KIND: Record<string, string> = { github: "GitHub", muse: "CANTON BRIEFING", search: "News", site: "Website" };
