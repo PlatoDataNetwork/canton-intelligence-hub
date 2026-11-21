@@ -241,12 +241,19 @@ function overview() {
       <h2 style="margin-top:22px">Adoption evidence ladder</h2><p class="sub">Highest stage for which a source sentence exists. Claims, not verification.</p>${bars(R.stages.map(s => ({ label: STAGE_LABEL[s], v: st[s] || 0, href: '#/adoption' })), { unit: 'projects' })}</div>
   </div>
   <div class="grid g2">
-    <div class="card"><h2>Developer momentum — Canton repositories</h2><p class="sub">Top scored repositories. Small figure = share of score weight actually measured.</p>
-      <div class="scroll"><table><tr><th>Repository</th><th class="n">Commits 90d</th><th class="n">Contributors</th><th class="n">Momentum</th></tr>
-      ${top.map(r => `<tr class="row" onclick="CIH.hash='#/repo/${esc(r.full_name)}'"><td><a href="https://github.com/${esc(r.full_name)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" style="color:inherit">${esc(r.full_name)}</a></td><td class="n">${num(r.analysis.windows['90d'].commits)}</td><td class="n">${num(r.analysis.windows['90d'].contributors)}</td><td class="n">${scoreHtml(r.momentum)}</td></tr>`).join('')}</table></div></div>
-    <div class="card"><h2>Canton Forum</h2><p class="sub">forum.canton.network public statistics, fetched ${esc((R.community.forum.fetched_at || '').slice(0, 10))}.</p>
-      ${f ? `<div class="kpis"><div class="kpi"><b>${num(f.active_users_30_days)}</b><span>Active users, 30d</span></div><div class="kpi"><b>${num(f.posts_30_days)}</b><span>Posts, 30d</span></div><div class="kpi"><b>${num(f.topics_30_days)}</b><span>New topics, 30d</span></div><div class="kpi"><b>${num(f.users_count)}</b><span>Registered users</span></div></div>` : na('Forum statistics endpoint did not answer')}
-      <p class="src" style="margin-top:14px">No other community platform is connected. <a href="#/community">Details</a></p></div>
+    ${(() => { const rs = G.repos, an = rs.filter(r => r.analysis), sum = (xs, f) => xs.reduce((t, r) => t + (+f(r) || 0), 0);
+      const langs = new Set(rs.map(r => r.language).filter(Boolean)).size, now = Date.now() / 1000;
+      const tiles = [
+        [num(ghAccounts), 'GitHub accounts'], [num(rs.length), 'Repositories'], [num(an.length), 'Repositories analysed'],
+        [num(sum(rs, r => r.stars)), 'Total stars'], [num(sum(rs, r => r.forks)), 'Total forks'], [num(sum(rs, r => r.open_issues_and_prs)), 'Open issues & PRs'],
+        [num(sum(an, r => r.analysis.commits_total - (r.analysis.commits_bot || 0))), 'Human commits, all time'], [num(sum(an, r => r.analysis.contributors_total)), 'Contributors'], [num(sum(an, r => r.analysis.new_contributors_90d)), 'New contributors, 90 days'],
+        [num(rs.filter(r => r.canton_reference).length), 'Canton-referencing repos'], [num(rs.filter(r => r.pushed_at && (now - Date.parse(r.pushed_at) / 1000) < 90 * 86400).length), 'Repos pushed, 90 days'], [num(langs), 'Languages']];
+      return `<div class="card"><h2>GitHub Stats</h2><p class="sub">Registry-linked GitHub accounts, snapshot ${esc(G.generated || '')}.</p>
+      <div class="gh-stats" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px">${tiles.map(([v, l]) => `<a class="kpi kpi-link" href="#/github"><b>${v}</b><span>${l}</span></a>`).join('')}</div>
+      <p class="src" style="margin-top:14px"><a href="#/github">Open GitHub Stats</a></p></div>`; })()}
+    <div class="card"><h2>Developer momentum — Canton repositories</h2><p class="sub">Top scored repositories.</p>
+      <div class="scroll"><table><tr><th>Repository</th><th class="n">Contributors</th><th class="n">Momentum</th></tr>
+      ${top.map(r => `<tr class="row" onclick="CIH.hash='#/repo/${esc(r.full_name)}'"><td><a href="https://github.com/${esc(r.full_name)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" style="color:inherit">${esc(r.full_name)}</a></td><td class="n">${num(r.analysis.windows['90d'].contributors)}</td><td class="n">${scoreHtml(r.momentum)}</td></tr>`).join('')}</table></div></div>
   </div>
   <div class="card"><h2>What is live in this build</h2><p class="sub">Status of each module against the build brief.</p>
     <table>${caps.map(([n, s, d, r]) => `<tr class="row" onclick="CIH.hash='#/${r}'"><td style="width:260px">${esc(n)}</td><td style="width:140px">${dot(capDot[s])} ${capWord[s]}</td><td${r === 'index' ? ' data-overview-index-status' : ''} style="color:var(--ink2)">${esc(d)}</td></tr>`).join('')}</table></div>`;
