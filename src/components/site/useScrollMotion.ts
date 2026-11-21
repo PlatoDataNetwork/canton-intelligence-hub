@@ -64,7 +64,7 @@ export function useScrollMotion() {
       });
       main.querySelectorAll<HTMLElement>("*").forEach((el) => {
         if (el.children.length || el.dataset["counted"] || el.dataset["cw"]) return;
-        if (el.closest("input,textarea,pre,code,time,a[href^='/app'] nav,.notranslate")) return;
+        if (el.closest("input,textarea,select,button,nav,pre,code,time,[data-no-count],.notranslate")) return;
         if (!NUM.test((el.textContent ?? "").trim())) return;
         el.dataset["cw"] = "1";
         io.observe(el);

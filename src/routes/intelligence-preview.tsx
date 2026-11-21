@@ -20,7 +20,10 @@ function Preview() {
   const [items, setItems] = useState<Item[]>(SNAPSHOT as Item[]);
   const [kind, setKind] = useState("all");
   const [q, setQ] = useState("");
-  const [limit, setLimit] = useState(30);
+  const [page, setPage] = useState(1);
+  const [view, setView] = useState<"list" | "grid">("list");
+  const PER = 24;
+  useEffect(() => setPage(1), [kind, q]);
   useEffect(() => {
     fetch("/api/public/feed-items").then((r) => (r.ok ? r.json() : Promise.reject())).then((d) => { if (d.items?.length) setItems(d.items); }).catch(() => {});
   }, []);
@@ -29,7 +32,11 @@ function Preview() {
   const filtered = useMemo(() => sorted.filter((i) => (kind === "all" || i.source_type === kind) && (!q || (i.title + " " + (i.description || "") + " " + (i.host || "")).toLowerCase().includes(q.toLowerCase()))), [sorted, kind, q]);
   const [lead, ...rest] = filtered;
   const side = rest.slice(0, 3);
-  const stream = rest.slice(3, 3 + limit);
+  const all = rest.slice(3);
+  const pages = Math.max(1, Math.ceil(all.length / PER));
+  const stream = all.slice((page - 1) * PER, page * PER);
+  const go = (n: number) => { setPage(n); document.querySelector(".ipv-chips")?.scrollIntoView({ behavior: "smooth" }); };
+  const nums = Array.from({ length: pages }, (_, i) => i + 1).filter((n) => n === 1 || n === pages || Math.abs(n - page) <= 1);
   const groups = useMemo(() => { const m = new Map<string, Item[]>(); stream.forEach((i) => { const k = dayLabel(dateOf(i)); m.set(k, [...(m.get(k) || []), i]); }); return [...m]; }, [stream]);
   const sources = new Set(sorted.map((i) => i.host)).size;
   const week = sorted.filter((i) => Date.now() - +new Date(dateOf(i)) < 7 * 864e5).length;
@@ -55,6 +62,7 @@ function Preview() {
           {Object.entries(counts).map(([k, n]) => (
             <button key={k} className="ipv-chip" aria-pressed={kind === k} onClick={() => setKind(k)}>{KIND[k] || k}<i>{n}</i></button>
           ))}
+          <div className="ipv-views"><button className="ipv-chip" aria-pressed={view === "list"} onClick={() => setView("list")}>List</button><button className="ipv-chip" aria-pressed={view === "grid"} onClick={() => setView("grid")}>Grid</button></div>
           <input className="ipv-search" placeholder="Search signals…" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search signals" />
         </div>
         {lead && (
@@ -78,16 +86,22 @@ function Preview() {
         {groups.map(([day, list]) => (
           <div key={day}>
             <div className="ipv-day">{day}</div>
-            {list.map((i) => (
+            <div className={view === "grid" ? "ipv-grid" : ""}>{list.map((i) => (
               <a key={i.id} className="ipv-row" href={href(i)}>
                 <time>{timeLabel(dateOf(i))}</time>
                 <div><div className="ipv-meta" style={{ marginBottom: 6 }}><span className="ipv-tag">{KIND[i.source_type] || i.source_type}</span></div><h4>{i.title}</h4><p>{i.description}</p></div>
                 <span className="ipv-src">{i.host}</span>
               </a>
-            ))}
+            ))}</div>
           </div>
         ))}
-        {rest.length > 3 + limit && <button className="ipv-chip ipv-more" onClick={() => setLimit((l) => l + 30)}>Load more</button>}
+        {pages > 1 && (
+          <nav className="ipv-pages" aria-label="Pages">
+            <button className="ipv-chip" disabled={page === 1} onClick={() => go(page - 1)}>‹ Prev</button>
+            {nums.map((n, k) => (<span key={n} style={{ display: "contents" }}>{k > 0 && n - nums[k - 1]! > 1 && <span className="ipv-gap">…</span>}<button className="ipv-chip" aria-pressed={n === page} aria-current={n === page ? "page" : undefined} onClick={() => go(n)}>{n}</button></span>))}
+            <button className="ipv-chip" disabled={page === pages} onClick={() => go(page + 1)}>Next ›</button>
+          </nav>
+        )}
         {!lead && <p className="site-p">No signals match.</p>}
       </div>
     </SiteLayout>

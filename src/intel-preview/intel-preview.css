@@ -38,3 +38,14 @@
   .ipv-row { grid-template-columns: 1fr; gap: 6px; } .ipv-row .ipv-src { text-align: left; }
   .ipv-search { margin-left: 0; width: 100%; }
 }
+.ipv-views { display: flex; gap: 6px; margin-left: auto; }
+.ipv-views + .ipv-search { margin-left: 0; }
+.ipv-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.ipv-grid .ipv-row { grid-template-columns: 1fr; gap: 8px; border: 1px solid var(--s-line); background: var(--s-panel); border-radius: 14px; }
+.ipv-grid .ipv-row .ipv-src { text-align: left; order: -1; }
+.ipv-grid .ipv-row p { -webkit-line-clamp: 3; }
+.ipv-pages { display: flex; gap: 6px; justify-content: center; align-items: center; margin-top: 36px; flex-wrap: wrap; }
+.ipv-pages button:disabled { opacity: .35; cursor: default; }
+.ipv-gap { color: var(--s-ink3); padding: 0 4px; }
+@media (max-width: 1000px) { .ipv-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 620px) { .ipv-grid { grid-template-columns: 1fr; } .ipv-views { margin-left: 0; } }
