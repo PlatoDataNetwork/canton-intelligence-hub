@@ -57,7 +57,7 @@
 .ipv-grid .ipv-meta time { flex-basis: 100%; }
 .ipv-grid .ipv-dot { display: none; }
 .ipv-grid .ipv-story h4 { height: 2.8em; overflow: hidden; }
-.ipv-grid .ipv-story p { height: 4.8em; overflow: hidden; }
+.ipv-grid .ipv-story p { height: 8em; overflow: hidden; }
 .ipv-list { display: grid; gap: 0; }
 .ipv-list .ipv-card { border: 0; border-top: 1px solid var(--s-line); border-radius: 0; background: transparent; padding: 20px 0; }
 .ipv-list .ipv-card:last-child { border-bottom: 1px solid var(--s-line); }

@@ -83,7 +83,7 @@ function Preview() {
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => {
         fitClampedText(root, ".ipv-story h4", 2);
-        fitClampedText(root, ".ipv-story p", 3);
+        fitClampedText(root, ".ipv-story p", 5);
       });
     };
     const observer = new ResizeObserver(fit);
