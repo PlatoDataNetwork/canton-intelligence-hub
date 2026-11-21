@@ -222,7 +222,7 @@ function overview() {
     <a class="kpi kpi-link" href="#/registry"><b>${num(R.projects.length)}</b><span>Projects in Registry</span></a>
     <a class="kpi kpi-link" href="#/registry"><b>${num(R.projects.filter(p => p.sources.some(s => s.kind === 'official directory')).length)}</b><span>Official Listings</span></a>
     <a class="kpi kpi-link" href="#/registry"><b>${num(R.projects.filter(p => p.sources.some(s => s.kind === 'independent directory')).length)}</b><span>Independent Listings</span></a>
-    <a class="kpi kpi-link" href="#/registry" aria-label="Open Registry categories"><b data-overview-subsectors>${num(subSectors)}</b><span>Sub Sectors</span><small>categories represented</small></a>
+    <a class="kpi kpi-link" href="#/registry" aria-label="Open Registry categories"><b data-overview-subsectors>${num(subSectors)}</b><span>Sub Sectors</span></a>
     <a class="kpi kpi-link" href="#/github"><b>${num(G.repos.length)}</b><span>Repositories Tracked</span></a>
     <div class="kpi"><b>${num(c90)}</b><span>Human Commits, 90 Days</span></div>
     <a class="kpi kpi-link" href="#/developers" aria-label="Open Developers"><b data-overview-developers>${DEV ? num(DEV.developers) : '—'}</b><span>Developers Identified</span><small data-overview-developers-sub>${DEV ? 'across ' + num(DEV.repos) + ' repositories' : 'merged by commit identity'}</small></a>
