@@ -65,3 +65,7 @@
 - [x] Pill: green dot, no yellow border, text same size/weight as the button text.
 - [x] Button: "Explore the Terminal", arrow removed.
 - [x] Verified in the preview: pill 15px/600 with green dot and transparent border, button reads "Explore the Terminal", drawer and footer show "CIPX Index", no runtime errors.
+
+## Pricing stream + overlay cleanup (Bryan, 21 Nov 2026)
+- [x] Pricing stream text 1.5x larger (21px symbols/prices, 18px names/changes) on a 66px band; verified on legacy and native dashboard pages.
+- [x] Remove the GitHub metric row (Stars (CoinGecko), Forks, Commits · 4 weeks, Merged PRs, Contributors, Closed / total issues) from the pricing overlays; the live GitHub profile and repository list stay.

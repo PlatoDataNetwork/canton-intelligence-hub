@@ -144,7 +144,7 @@ export function AssetPage({ id, embedded = false }: { id: string; embedded?: boo
     { l: "CoinGecko", u: `https://www.coingecko.com/en/coins/${id}` },
   ];
   const ghLogins = [...new Set([...(snap?.github ?? []).map((o) => o.login), ...(L?.repos_url?.github ?? []).map((u) => /github\.com\/([A-Za-z0-9-]+)/.exec(u)?.[1]).filter((x): x is string => !!x)].map((x) => x))].filter((x, i, a) => a.findIndex((y) => y.toLowerCase() === x.toLowerCase()) === i);
-  const dev = coin.data?.developer_data ?? {}, com = coin.data?.community_data ?? {};
+  const com = coin.data?.community_data ?? {};
   const bucketLabel = cand.native && cand.id === "canton-network" ? "Canton Coin · 50% sleeve" : cand.smallCap ? "Small-cap sleeve · 5% shared" : cand.stable ? "Stablecoin · screened" : cand.pid ? "Eligible constituent sleeve" : "Registry-only sleeve";
   const toggle = (k: Overlay) => setOverlays((s) => { const n = new Set(s); n.has(k) ? n.delete(k) : n.add(k); return n; });
 
@@ -211,7 +211,6 @@ export function AssetPage({ id, embedded = false }: { id: string; embedded?: boo
     </div>
 
     <section className="as-card"><h2>GitHub</h2>
-      <div className="as-gh-k"><div><small>Stars (CoinGecko)</small><b>{num(dev.stars)}</b></div><div><small>Forks</small><b>{num(dev.forks)}</b></div><div><small>Commits · 4 weeks</small><b>{num(dev.commit_count_4_weeks)}</b></div><div><small>Merged PRs</small><b>{num(dev.pull_requests_merged)}</b></div><div><small>Contributors</small><b>{num(dev.pull_request_contributors)}</b></div><div><small>Closed / total issues</small><b>{dev.total_issues ? `${num(dev.closed_issues)} / ${num(dev.total_issues)}` : "—"}</b></div></div>
       <LiveGithub logins={ghLogins} fallback={snap?.github ?? []} />
     </section>
   </div>;

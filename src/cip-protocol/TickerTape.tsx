@@ -39,30 +39,30 @@ export default function TickerTape() {
     load(); const t = setInterval(load, 5_000);
     return () => { alive = false; clearInterval(t); };
   }, []);
-  if (!rows.length) return <div className="cip-tape-shell h-11 border-b" />;
+  if (!rows.length) return <div className="cip-tape-shell h-[66px] border-b" />;
   const item = (r: Row, i: number) => {
     const c = r.change24h ?? 0;
     const id = ID_BY_SYMBOL.get(r.symbol);
     const name = NAME_BY_SYMBOL.get(r.symbol);
     const body = <>
-      <span className="text-sm font-semibold">{r.symbol}</span>
-      {name && <span className="max-w-[150px] truncate text-xs opacity-70">{name}</span>}
-      <span key={r.key} className={`text-sm font-semibold tabular-nums ${r.dir ? (r.dir === "up" ? "cip-tick-up" : "cip-tick-down") : ""}`}>${fp(r.price as number)}</span>
-      <span className="text-xs tabular-nums" style={{ color: c >= 0 ? UP : DOWN }}>{c >= 0 ? "▲" : "▼"} {Math.abs(c).toFixed(2)}%</span>
+      <span className="text-[21px] font-semibold">{r.symbol}</span>
+      {name && <span className="max-w-[225px] truncate text-[18px] opacity-70">{name}</span>}
+      <span key={r.key} className={`text-[21px] font-semibold tabular-nums ${r.dir ? (r.dir === "up" ? "cip-tick-up" : "cip-tick-down") : ""}`}>${fp(r.price as number)}</span>
+      <span className="text-[18px] tabular-nums" style={{ color: c >= 0 ? UP : DOWN }}>{c >= 0 ? "▲" : "▼"} {Math.abs(c).toFixed(2)}%</span>
     </>;
-    const cls = "inline-flex shrink-0 items-center gap-2 px-4 text-sm no-underline";
+    const cls = "inline-flex shrink-0 items-center gap-3 px-5 text-[21px] no-underline";
     return id
       ? <Link key={`${r.symbol}-${i}`} to="/app/asset/$id" params={{ id }} className={cls} title={`${r.symbol} individual pricing`}>{body}</Link>
       : <span key={`${r.symbol}-${i}`} className={cls}>{body}</span>;
   };
-  return <div className="cip-tape-shell flex h-11 items-center overflow-hidden border-b">
+  return <div className="cip-tape-shell flex h-[66px] items-center overflow-hidden border-b">
     <style>{`@keyframes cipTape{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @keyframes cipUp{0%{background:${UP}55;color:${UP}}100%{background:transparent}}
 @keyframes cipDown{0%{background:${DOWN}55;color:${DOWN}}100%{background:transparent}}
 .cip-tick-up{animation:cipUp 1.6s ease-out;border-radius:3px;padding:0 2px}.cip-tick-down{animation:cipDown 1.6s ease-out;border-radius:3px;padding:0 2px}
-.cip-tape{animation:cipTape ${Math.max(60, rows.length * 6)}s linear infinite}.cip-tape:hover{animation-play-state:paused}
+.cip-tape{animation:cipTape ${Math.max(90, rows.length * 9)}s linear infinite}.cip-tape:hover{animation-play-state:paused}
 @media (prefers-reduced-motion:reduce){.cip-tape{animation:none}}`}</style>
-    {level && <span className="cip-tape-badge z-10 flex h-full shrink-0 items-center gap-1.5 border-r px-3 text-sm font-bold"><span className="inline-block h-1.5 w-1.5 animate-pulse rounded-full" style={{ background: UP }} />CIPX <span key={level.v} className={`tabular-nums ${level.dir === "up" ? "cip-tick-up" : level.dir === "down" ? "cip-tick-down" : ""}`}>{level.v.toFixed(2)}</span></span>}
+    {level && <span className="cip-tape-badge z-10 flex h-full shrink-0 items-center gap-2 border-r px-4 text-[21px] font-bold"><span className="inline-block h-2.5 w-2.5 animate-pulse rounded-full" style={{ background: UP }} />CIPX <span key={level.v} className={`tabular-nums ${level.dir === "up" ? "cip-tick-up" : level.dir === "down" ? "cip-tick-down" : ""}`}>{level.v.toFixed(2)}</span></span>}
     <div className="min-w-0 flex-1 overflow-hidden"><div className="cip-tape flex w-max">{[...rows, ...rows].map(item)}</div></div>
   </div>;
 }
