@@ -10,7 +10,7 @@ import { last24Stats, spanLabel } from "./last24";
 import { INTERVALS, bucketPoints, type IvKey } from "./hero-intervals";
 import type { CipIdx, Pt } from "./useCipIndexFeed";
 
-const UP = "var(--primary)", DOWN = "var(--destructive)";
+const UP = "var(--success)", DOWN = "var(--destructive)";
 const fmt = (n: number) => n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const sign = (n: number) => (n >= 0 ? "+" : "−") + fmt(Math.abs(n));
 
