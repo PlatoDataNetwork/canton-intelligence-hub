@@ -11,14 +11,14 @@ import { REFERENCE_RANGES, referenceChartData, type PricePoint } from "./referen
 import "./index-chart.css";
 const ids: Record<string, string> = { CC: "canton-network", CBTC: "bitsafe-bridged-wrapped-bitcoin-canton", LINK: "chainlink", ZRO: "layerzero", PYTH: "pyth-network", RED: "redstone-oracles", W: "wormhole", SOLV: "solv-protocol", FRAX: "frax-share", WCT: "connect-token-wct", GOATED: "goat-network" };
 type History = { generated: string; prices: Record<string, PricePoint[]> };
-const colors = ["var(--primary)", "var(--chart-2)", "var(--chart-4)", "var(--chart-5)", "var(--chart-1)"];
+const colors = ["var(--cip-neon-1)", "var(--cip-neon-2)", "var(--cip-neon-3)", "var(--cip-neon-4)", "var(--cip-neon-5)", "var(--cip-neon-6)"];
 export function CipReferenceChart() {
   const [history, setHistory] = useState<History | null>(null);
   const [error, setError] = useState(false);
   const [symbol, setSymbol] = useState("CC");
   const [range, setRange] = useState("All");
-  const [compare, setCompare] = useState(false);
-  const [enabled, setEnabled] = useState(["LINK"]);
+  const [compare, setCompare] = useState(true);
+  const [enabled, setEnabled] = useState(["LINK", "SOLV", "W", "ZRO", "PYTH"]);
   const fillId = `reference-${useId().replace(/:/g, "")}`;
   useEffect(() => {
     const controller = new AbortController();
