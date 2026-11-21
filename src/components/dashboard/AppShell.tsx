@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useLocation, useRouter } from "@tanstack/react-router";
 import { AgentFab } from "@/agent/AgentFab";
+import TickerTape from "@/cip-protocol/TickerTape";
+import { ConstituentPricingOverlay } from "@/cip-protocol/ConstituentPricingOverlay";
 import { installBridge, startLegacy, goLegacy } from "./legacy-host";
 import { NAV_GROUPS, NAV_ICONS, NATIVE_PAGES, navKey } from "./nav";
 import "./dashboard.css";
@@ -91,6 +93,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       </nav>
       <div className="ci-scrim" onClick={() => setMobileOpen(false)} />
       <div className="ci-main">
+        <div className="ci-tape"><ConstituentPricingOverlay><TickerTape /></ConstituentPricingOverlay></div>
         {legacyOn && <div ref={hostRef} className="ci-page ci-host" onClick={onHostClick} style={{ display: native ? "none" : undefined }}><main id="view"><div className="loading-slot" data-loading="" /></main><div className="tip" id="tip" /></div>}
         {native && <div className="ci-page">{children}</div>}
       </div>

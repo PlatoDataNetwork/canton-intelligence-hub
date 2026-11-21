@@ -13,20 +13,18 @@ const fp = (p: number) => p >= 1000 ? p.toLocaleString("en-US", { maximumFractio
 
 /* Scrolling live price tape of the CIPX basket; flashes green/red on each 15s price change. */
 export default function TickerTape() {
-  // Seed from the cached feed so the tape paints instantly on revisit.
-  const [rows, setRows] = useState<Row[]>(() => {
-    if (typeof window === "undefined") return [];
-    const p = readCipFeedCache()?.payload?.constituents ?? [];
-    return p.filter((c: C) => (c.units ?? 0) > 0 && (c.price ?? 0) > 0).map((c: C) => ({ ...c, dir: null, key: 0 }));
-  });
-  const [level, setLevel] = useState<{ v: number; dir: "up" | "down" | null } | null>(() => {
-    if (typeof window === "undefined") return null;
-    const c = readCipFeedCache();
-    return c ? { v: c.level, dir: null } : null;
-  });
+  // Start empty so SSR and the first client render match; seed from the cached feed after mount.
+  const [rows, setRows] = useState<Row[]>([]);
+  const [level, setLevel] = useState<{ v: number; dir: "up" | "down" | null } | null>(null);
   const prev = useRef<Record<string, number>>({});
   useEffect(() => {
     let alive = true;
+    const cached = readCipFeedCache();
+    if (cached) {
+      const p = cached.payload?.constituents ?? [];
+      setRows(p.filter((c: C) => (c.units ?? 0) > 0 && (c.price ?? 0) > 0).map((c: C) => ({ ...c, dir: null, key: 0 })));
+      if (Number.isFinite(cached.level)) setLevel({ v: cached.level, dir: null });
+    }
     const load = () => requestCipIndex().then((j) => {
       if (!alive || !j?.constituents) return;
       const out: Row[] = j.constituents.filter((c: C) => (c.units ?? 0) > 0 && (c.price ?? 0) > 0).map((c: C) => {
