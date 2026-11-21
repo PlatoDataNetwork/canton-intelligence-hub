@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Fragment, useEffect, useMemo, useRef, useState } from "react";
-import { CalendarDays, LayoutGrid, List, Search, SlidersHorizontal, X, ChevronLeft, ChevronRight } from "lucide-react";
+import { CalendarDays, LayoutGrid, List, Search, SlidersHorizontal, X, ChevronLeft, ChevronRight, Maximize2, ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -10,6 +10,9 @@ import { Calendar } from "@/components/ui/calendar";
 import { SiteLayout, meta } from "@/components/site/SiteLayout";
 import { feedSlug as slugOf } from "@/lib/feed-slug";
 import { fitClampedText } from "@/lib/fit-lines";
+import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
+import { IntelStoryContent, type IntelArticle } from "@/components/site/IntelStoryContent";
+import { getIntelArticle } from "@/lib/intel-article.functions";
 import SNAPSHOT from "@/data/intel-snapshot.json";
 import "@/components/site/intelligence.css";
 
@@ -51,6 +54,18 @@ function Intelligence() {
   const [view, setView] = useState<"list" | "grid">("grid");
   const [filtersOpen, setFiltersOpen] = useState(true);
   const cardsRef = useRef<HTMLDivElement>(null);
+  const [openItem, setOpenItem] = useState<Item | null>(null);
+  const [openArticle, setOpenArticle] = useState<IntelArticle | null>(null);
+  const [openErr, setOpenErr] = useState("");
+  useEffect(() => {
+    if (!openItem) return;
+    let live = true;
+    setOpenArticle(null); setOpenErr("");
+    getIntelArticle({ data: { url: openItem.url } })
+      .then((a) => { if (!live) return; if (a) setOpenArticle(a); else setOpenErr("the full rewrite for this story is still being prepared. The summary and source are shown below."); })
+      .catch(() => live && setOpenErr("the article could not be loaded right now."));
+    return () => { live = false; };
+  }, [openItem]);
   useEffect(() => {
     fetch("/api/public/feed-items?all=1").then((r) => (r.ok ? r.json() : Promise.reject())).then((d) => { if (d.items?.length) setItems(d.items); }).catch(() => {});
   }, []);
@@ -158,10 +173,13 @@ function Intelligence() {
             </div>
             <div ref={cardsRef} className={view === "grid" ? "intel-grid" : "intel-list"}>
               {shown.map((i) => (
-                <a key={`${view}-${i.id}-${i.description}`} className="intel-card" href={href(i)} aria-label={i.title}>
-                  <Meta i={i} />
-                  <div className="intel-story"><h4>{i.title}</h4><p>{i.description}</p></div>
-                </a>
+                <div key={`${view}-${i.id}-${i.description}`} className="intel-card">
+                  <a className="intel-card-link" href={href(i)} aria-label={i.title}>
+                    <Meta i={i} />
+                    <div className="intel-story"><h4>{i.title}</h4><p>{i.description}</p></div>
+                  </a>
+                  <button type="button" className="intel-expand" aria-label={`Expand: ${i.title}`} title="Read full article" onClick={() => setOpenItem(i)}><Maximize2 /></button>
+                </div>
               ))}
             </div>
             {!filtered.length && <div className="intel-empty">No signals match. <Button variant="ghost" className="intel-link" onClick={reset}>Clear filters</Button></div>}
@@ -175,6 +193,18 @@ function Intelligence() {
           </main>
         </div>
       </div>
+      <Dialog open={!!openItem} onOpenChange={(o) => { if (!o) setOpenItem(null); }}>
+        <DialogContent className="site intel-overlay">
+          {openItem && (
+            <article>
+              <DialogTitle className="sr-only">{openItem.title}</DialogTitle>
+              <DialogDescription className="sr-only">Full Canton Signals article with sources and attribution.</DialogDescription>
+              <a className="intel-overlay-open" href={href(openItem)}><ExternalLink />Open story page</a>
+              <IntelStoryContent item={openItem} article={openArticle} artErr={openErr} headingLevel={2} />
+            </article>
+          )}
+        </DialogContent>
+      </Dialog>
     </SiteLayout>
   );
 }

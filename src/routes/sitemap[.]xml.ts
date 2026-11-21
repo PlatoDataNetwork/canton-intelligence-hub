@@ -15,10 +15,14 @@ const PATHS = [
 export const Route = createFileRoute("/sitemap.xml")({
   server: {
     handlers: {
-      GET: async () => {
+      GET: async ({ request }) => {
         const pages = PATHS.map((p) => `<url><loc>${BASE_URL}${p === "/" ? "/" : p}</loc></url>`);
         // Every ready (rewritten) Intelligence story, at its /intelligence/<slug> address.
-        const stories = [...new Set((SNAPSHOT as { title: string }[]).map((s) => feedSlug(s.title || "")))].map((slug) => `<url><loc>${BASE_URL}/intelligence/${slug}</loc></url>`);
+        // Built-in list plus every live story that has a ready article (live rows come from the public feed).
+        const titles = (SNAPSHOT as { title: string }[]).map((s) => s.title || "");
+        const live = await fetch(new URL("/api/public/feed-items", request.url)).then((r) => (r.ok ? r.json() : Promise.reject(new Error(`feed ${r.status}`))));
+        for (const i of (live.items ?? []) as { title: string | null }[]) titles.push(i.title || "");
+        const stories = [...new Set(titles.map((t) => feedSlug(t)).filter(Boolean))].map((slug) => `<url><loc>${BASE_URL}/intelligence/${slug}</loc></url>`);
         const urls = [...pages, ...stories].join("");
         return new Response(
           `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls}</urlset>`,
