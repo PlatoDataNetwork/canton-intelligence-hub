@@ -55,6 +55,9 @@ export async function cantonIndex(origin: string, fresh = false) {
   if (!fresh && memo && age < STALE_MS) { inflight.catch(() => {}); return memo.value; }
   return inflight;
 }
+/* Last successful live quotes in this isolate: a provider miss reuses these
+ * (up to 6h old) instead of falling back to the previous daily close. */
+let lastLive: { at: number; v: Market[] } | null = null;
 async function buildIndex(origin: string) {
   const client = publicClient();
   // Archive read and live quotes are independent; fetch them together.
@@ -66,7 +69,10 @@ async function buildIndex(origin: string) {
   const snapshots = ((archived ?? []) as unknown as Snapshot[]).filter(s => s.day >= INCEPTION_DAY);
   let live: Market[] = [], liveError = false;
   // Derivatives supplement the basket; never hold ready prices for this provider.
-  { const r = await livePromise; live = r.v; liveError = r.e; }
+  let liveAt = Date.now();
+  { const r = await livePromise; live = r.v; liveError = r.e || !r.v.length; }
+  if (!liveError) lastLive = { at: liveAt, v: live };
+  else if (lastLive && Date.now() - lastLive.at < 6 * 3600_000) { live = lastLive.v; liveAt = lastLive.at; liveError = false; }
   const oi = await oiPromise;
   if (!snapshots.length && !live.length) throw new Error("No market observations available");
   const today = new Date().toISOString().slice(0, 10);
@@ -86,5 +92,5 @@ async function buildIndex(origin: string) {
   const history = referenceHistory;
   const cc = (history.prices['canton-network'] ?? []).flatMap(point => { const [t, p] = point; return typeof t === 'number' && typeof p === 'number' ? [{ d: new Date(t).toISOString().slice(0,10), p }] : []; });
   if (quotes["canton-network"]) cc.push({ d: today, p: quotes["canton-network"].current_price });
-  return { generated: liveError ? basis.at(-1)?.captured_at ?? new Date().toISOString() : new Date().toISOString(), rules: RULES, ...built, lastMarkets: undefined, cc, constituents, currentLevel, liveError, provisional: !snapshots.length, lastRebalance: last?.d ?? null, nextRebalance: new Date(Date.parse(today + "T00:00:00Z") + 86400_000).toISOString(), archivedDays: snapshots.length, token: { issued: false, reserveVerified: false, nav: null } };
+  return { generated: liveError ? basis.at(-1)?.captured_at ?? new Date().toISOString() : new Date(liveAt).toISOString(), rules: RULES, ...built, lastMarkets: undefined, cc, constituents, currentLevel, liveError, provisional: !snapshots.length, lastRebalance: last?.d ?? null, nextRebalance: new Date(Date.parse(today + "T00:00:00Z") + 86400_000).toISOString(), archivedDays: snapshots.length, token: { issued: false, reserveVerified: false, nav: null } };
 }
