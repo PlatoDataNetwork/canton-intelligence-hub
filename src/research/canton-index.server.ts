@@ -46,11 +46,13 @@ async function fetchPerpsOI(): Promise<Record<string, number>> {
 let memo: { at: number; value: Awaited<ReturnType<typeof buildIndex>> } | null = null;
 let inflight: Promise<Awaited<ReturnType<typeof buildIndex>>> | null = null;
 const FRESH_MS = 10_000, STALE_MS = 300_000;
-export async function cantonIndex(origin: string) {
+export async function cantonIndex(origin: string, fresh = false) {
   const age = memo ? Date.now() - memo.at : Infinity;
   if (memo && age < FRESH_MS) return memo.value;
   inflight ??= buildIndex(origin).then(v => { memo = { at: Date.now(), value: v }; return v; }).finally(() => { inflight = null; });
-  if (memo && age < STALE_MS) { inflight.catch(() => {}); return memo.value; }
+  // A page that just opened asks for `fresh`: wait for the in-flight refresh
+  // instead of painting quotes that could be minutes old.
+  if (!fresh && memo && age < STALE_MS) { inflight.catch(() => {}); return memo.value; }
   return inflight;
 }
 async function buildIndex(origin: string) {

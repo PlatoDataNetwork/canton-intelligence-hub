@@ -14,7 +14,13 @@ export function createPriceReader<T>(read: () => Promise<T | null>, now = Date.n
   };
 }
 
+/* The first read of each page load asks the server to wait for a live refresh
+ * (`fresh=1`) so prices update as soon as the page opens; later polls reuse the
+ * shared cache window. */
+let firstRead = true;
 export const requestCipIndex = createPriceReader(async () => {
-  const response = await fetch('/api/public/canton-index', { signal: AbortSignal.timeout(10_000) });
+  const url = firstRead ? '/api/public/canton-index?fresh=1' : '/api/public/canton-index';
+  firstRead = false;
+  const response = await fetch(url, { signal: AbortSignal.timeout(10_000) });
   return response.ok ? response.json() : null;
 });
