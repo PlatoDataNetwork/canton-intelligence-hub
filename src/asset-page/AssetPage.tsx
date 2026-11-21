@@ -100,7 +100,7 @@ type Feed = { items: { url: string; title: string; description?: string; host?: 
 export function AssetPage({ id, embedded = false }: { id: string; embedded?: boolean }) {
   const cand = CANDIDATES.find((c) => c.id === id)!;
   const snap = cand.pid ? SNAP[cand.pid] : undefined;
-  const [range, setRange] = useState<Range>("30");
+  const [range, setRange] = useState<Range>("365");
   const [mode, setMode] = useState<"candle" | "line">("candle");
   const [overlays, setOverlays] = useState<Set<Overlay>>(new Set(["sma20", "bb"]));
   const coin = useQuery({ queryKey: ["asset-coin", id], queryFn: () => md<Coin>(`kind=coin&id=${id}`), staleTime: 5 * 60_000, retry: 1 });
