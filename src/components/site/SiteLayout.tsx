@@ -18,6 +18,7 @@ const HEADER_LINKS = [
   { to: "/app/analyst", label: "Ask", app: true },
   { to: "/app/graph", label: "MindMap", app: true },
   { to: "/api-docs", label: "API" },
+  { to: "https://rewards.canton.w3ai.io", label: "Rewards", app: true, ext: true },
 ] as const;
 
 const LINKS = [
@@ -51,7 +52,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
           <nav className="site-nav-links" aria-label="Main">
             {HEADER_LINKS.map((l) =>
               "app" in l ? (
-                <a key={l.to} href={l.to}>{l.label}</a>
+                <a key={l.to} href={l.to} {...("ext" in l ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{l.label}</a>
               ) : (
                 <Link key={l.to} to={l.to} activeProps={{ className: "active" }}>{l.label}</Link>
               ),
