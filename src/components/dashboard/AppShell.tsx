@@ -6,10 +6,9 @@ import { ConstituentPricingOverlay } from "@/cip-protocol/ConstituentPricingOver
 import { installBridge, startLegacy, goLegacy } from "./legacy-host";
 import { NAV_GROUPS, NAV_ICONS, NATIVE_PAGES, navKey } from "./nav";
 import "./dashboard.css";
-import { Button } from '@/components/ui/button';
-import { observeOverview } from './overview-preview';
-import overviewArt from '@/assets/overview-graphite.webp.asset.json';
-import './overview-preview.css';
+import EvidenceAtlas from '@/components/evidence-atlas/EvidenceAtlas';
+import { readOverview } from '@/components/evidence-atlas/overview-adapter';
+import type { AtlasData } from '@/components/evidence-atlas/data';
 
 const LEGACY_PATHS: Record<string, string> = { spotlight: "showcase" };
 
@@ -35,7 +34,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   const current = framePath(location.pathname, location.searchStr || "");
   const overviewPreview = location.pathname === '/app/overview-preview';
   const active = overviewPreview ? '' : navKey(current);
-  const [overviewDesign, setOverviewDesign] = useState<'atlas' | 'ledger'>('atlas');
+  const [atlas, setAtlas] = useState<AtlasData | null>(null);
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const hostRef = useRef<HTMLDivElement>(null);
@@ -45,7 +44,13 @@ export function AppShell({ children }: { children: ReactNode }) {
     if (!overviewPreview || !hostRef.current) return;
     const view = hostRef.current.querySelector<HTMLElement>('#view');
     if (!view) return;
-    return observeOverview(view, overviewArt.url);
+    // Read the dashboard's own Overview calculations; late market fields re-read automatically.
+    let last = '';
+    const sync = () => { const d = readOverview(view); if (!d) return; const key = JSON.stringify(d); if (key !== last) { last = key; setAtlas(d); } };
+    const observer = new MutationObserver(sync);
+    observer.observe(view, { childList: true, subtree: true, characterData: true });
+    sync();
+    return () => { observer.disconnect(); setAtlas(null); };
   }, [overviewPreview, legacyOn]);
 
   useEffect(() => {
@@ -107,9 +112,9 @@ export function AppShell({ children }: { children: ReactNode }) {
       <div className="ci-scrim" onClick={() => setMobileOpen(false)} />
       <div className="ci-main">
         <div className="ci-tape"><ConstituentPricingOverlay><TickerTape /></ConstituentPricingOverlay></div>
-        {legacyOn && <div ref={hostRef} className={`ci-page ci-host${overviewPreview ? ` ov-preview ov-${overviewDesign}` : ''}`} onClick={onHostClick} style={{ display: native ? "none" : undefined }}>
-          {overviewPreview && <div className="ov-preview-tools"><span>Overview · Preview only · Awaiting approval</span><div className="ov-options" aria-label="Overview design examples"><Button variant="outline" size="sm" aria-pressed={overviewDesign === 'atlas'} onClick={() => setOverviewDesign('atlas')}>01 Evidence Atlas</Button><Button variant="outline" size="sm" aria-pressed={overviewDesign === 'ledger'} onClick={() => setOverviewDesign('ledger')}>02 Graphite Ledger</Button></div></div>}
-          <main id="view"><div className="loading-slot" data-loading="" /></main><div className="tip" id="tip" /></div>}
+        {legacyOn && <div ref={hostRef} className="ci-page ci-host" onClick={onHostClick} style={{ display: native ? "none" : undefined }}>
+          {overviewPreview && atlas && <EvidenceAtlas data={atlas} onNavigate={(h) => router.history.push(h)} />}
+          <main id="view" style={overviewPreview && atlas ? { display: 'none' } : undefined}><div className="loading-slot" data-loading="" /></main><div className="tip" id="tip" /></div>}
         {native && <div className="ci-page">{children}</div>}
       </div>
       <AgentFab />
