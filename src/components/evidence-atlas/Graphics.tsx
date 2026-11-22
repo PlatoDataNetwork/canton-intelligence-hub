@@ -21,7 +21,7 @@ export function Icon({name, className = ''}: {name: string; className?: string})
  close:<path d="m6 6 12 12M6 18 18 6"/>,
  globe:<><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></>
  };
- return <svg className={`atlas-icon ${className}`} width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{paths[name] || paths.layers}</svg>;
+ return <svg className={`atlas-icon ${className}`} width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{paths[name] || paths["layers"]}</svg>;
 }
 export function PlaneGraphic({small = false}: {small?: boolean}) {
  const id = useId().replace(/:/g,'');
