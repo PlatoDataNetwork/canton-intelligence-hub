@@ -9,7 +9,10 @@ export function RewardsShell({ children, savedCount = 0 }: { children: ReactNode
   return (
     <div className="rwa">
       <aside className="rwa-side">
-        <Link to="/rewards" className="rwa-brand"><span className="rwa-inf">∞</span> Infiniti Rewards</Link>
+        <Link to="/rewards" className="rwa-brand" aria-label="Canton Signals Rewards — home" title="Canton Signals Rewards — home">
+          <BrandMark size={24} />
+          <span className="rwa-brand-tag">Rewards</span>
+        </Link>
         <nav>
           <Link to="/rewards" activeOptions={{ exact: true, includeSearch: false }} className="rwa-nav" activeProps={{ className: "rwa-nav on" }}><Compass size={19} /> Explore</Link>
           <Link to="/rewards" hash="watchlist" className="rwa-nav"><Bookmark size={19} /> My Watchlist {savedCount > 0 && <em>{savedCount}</em>}</Link>
