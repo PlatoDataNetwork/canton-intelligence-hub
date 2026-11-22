@@ -7,7 +7,7 @@ type Item = { id: string; url: string; title: string; description: string | null
 export function IntelFlipCard({ i, kind, when, href, onExpand }: { i: Item; kind: string; when: string; href: string; onExpand: () => void }) {
   const [flipped, setFlipped] = useState(false);
   const host = i.host || "canton.w3ai.io";
-  const flip = <button type="button" className="ifc-flip" onClick={() => setFlipped((v) => !v)} aria-label={flipped ? "Show story" : "Show signal details"} title={flipped ? "Back" : "Signal details"}><RefreshCw size={16} /></button>;
+  const flip = <button type="button" className="ifc-flip" onClick={() => setFlipped((v) => !v)} aria-label={flipped ? "Show signal" : "Show signal details"} title={flipped ? "Back" : "Signal details"}><RefreshCw size={16} /></button>;
   return (
     <div className={`ifc intel-card-flip${flipped ? " flipped" : ""}`}>
       <div className="ifc-inner">

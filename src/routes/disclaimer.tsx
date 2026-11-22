@@ -25,10 +25,10 @@ const POINTS = [
   ],
   [
     "Built from public sources, with attribution",
-    "Company profiles come from the Canton registry, each company's own website, and public GitHub repositories. News stories come from publishers' own feeds and pages. Stories identify their sources and link to original articles where those addresses are supplied. Some briefings do not supply an external article address. We do not claim ownership of anyone else's reporting, and nothing here implies endorsement by, or affiliation with, the companies, institutions or publishers named.",
+    "Company profiles come from the Canton registry, each company's own website, and public GitHub repositories. News signals come from publishers' own feeds and pages. Signals identify their sources and link to original articles where those addresses are supplied. Some briefings do not supply an external article address. We do not claim ownership of anyone else's reporting, and nothing here implies endorsement by, or affiliation with, the companies, institutions or publishers named.",
   ],
   [
-    "Stories are rewritten, not copied",
+    "Signals are rewritten, not copied",
     "Where the feed shows a full article, it is an original rewrite in our own words that keeps the facts, figures and dates and links back to the publisher. We reproduce no protected expression beyond brief factual reference and in-line attribution.",
   ],
   [
@@ -72,7 +72,7 @@ function Disclaimer() {
           <div className="site-eyebrow">Copyright &amp; takedowns</div>
           <h2 className="site-h2">DMCA notice — 17 U.S.C. § 512</h2>
           <p className="site-p">
-            Full attribution under the Digital Millennium Copyright Act (DMCA), 17 U.S.C. § 512: each story
+            Full attribution under the Digital Millennium Copyright Act (DMCA), 17 U.S.C. § 512: each signal
             on Canton Signals is published by Infiniti Markets LLC, the owner and publisher of this site
             and application. Our reports summarize the reporting of the publishers named with them,
             link to their original work where an address is supplied, and reproduce no
@@ -82,7 +82,7 @@ function Disclaimer() {
             update or removal at <a className="site-link" href="mailto:Infiniiti@w3ai.io">Infiniiti@w3ai.io</a>.
           </p>
           <p className="site-p">
-            The same notice appears on every story in the Signal Feed, together with that story's publisher
+            The same notice appears on every signal in the Signal Feed, together with that signal's publisher
             and original address where supplied.
           </p>
         </div>

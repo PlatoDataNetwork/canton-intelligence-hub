@@ -20,8 +20,8 @@ const TOOLS = [
 const ENDPOINTS: [string, string, string][] = [
   ["GET", "/api/public/feed-items", "The whole Signal Feed as JSON: id, url, title, description, host, source_type, project_ids, published_at, fetched_at, meta — plus the projects with GitHub coverage. Cached for 30 seconds, open to any origin."],
   ["POST", "/api/public/analyst-chat", "Ask the research analyst. Body: { messages: [{ role, content }], page? }. Streams back a cited answer."],
-  ["POST", "/api/public/canton-article", "Rewritten version of one story, in our own words, facts and figures intact. Body: { url } — any HTTPS article address. Saved after the first rewrite, so later reads are instant."],
-  ["POST", "/api/public/canton-feed", "Scan a batch of company websites for new stories. Body: { cursor, sites: [{ id, name, website }] }. This is what the dashboard's Refresh feed button calls."],
+  ["POST", "/api/public/canton-article", "Rewritten version of one signal, in our own words, facts and figures intact. Body: { url } — any HTTPS article address. Saved after the first rewrite, so later reads are instant."],
+  ["POST", "/api/public/canton-feed", "Scan a batch of company websites for new signals. Body: { cursor, sites: [{ id, name, website }] }. This is what the dashboard's Refresh feed button calls."],
   ["POST", "/api/public/research-search", "Live web search with sources. Body: { question }."],
   ["POST", "/api/public/research", "Streamed research on one project, with sources. Body: { projectId, … }. Same-origin only."],
   ["POST", "/api/public/research-suggest", "Three suggested research prompts for a project. Body: { projectId, project }. Same-origin only."],
@@ -113,7 +113,7 @@ curl -s -X POST https://canton.w3ai.io/api/public/analyst-chat \\
             <span className="site-num">03</span>
             <h3>Cite, don't launder</h3>
             <p>
-              Stories are rewritten in our own words and link back to the publisher. If you republish, keep
+              Signals are rewritten in our own words and link back to the publisher. If you republish, keep
               the original source address with it.
             </p>
           </div>

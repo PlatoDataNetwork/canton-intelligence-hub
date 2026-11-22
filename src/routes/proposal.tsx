@@ -53,7 +53,7 @@ const SECTIONS: Sec[] = [
     body: [
       [
         "Data layer: scheduled jobs collect registry entries, company websites, GitHub org/user events and official feeds into a database with per-source sync timestamps, so missing data reads as \"not synced\" rather than zero.",
-        "Signal Feed: stories are rewritten in original language with attribution and links to the publisher; official briefings are stored verbatim.",
+        "Signal Feed: signals are rewritten in original language with attribution and links to the publisher; official briefings are stored verbatim.",
         "Analytics: Divergence Monitor (visibility vs. build indices as 0–100 percentiles), Adoption heatmaps, Community intelligence per company, and an ecosystem MindMap.",
         "Canton Index Protocol: pure, tested calculation modules for weights, rebalancing, NAV and costs; daily observed market snapshots; backtests that freeze membership and avoid look-ahead.",
         "Access: public JSON endpoints, an MCP server and an AI analyst that answers only from the shared snapshot plus cited web sources.",

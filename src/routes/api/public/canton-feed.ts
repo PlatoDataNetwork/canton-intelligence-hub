@@ -54,7 +54,7 @@ export const Route = createFileRoute("/api/public/canton-feed")({
           const { scanCantonFeed } = await import("@/research/feed.server");
           const result = await scanCantonFeed(parsed.data.projects, parsed.data.cursor);
           if (!result.items.length && result.meta.failed === result.meta.scannedProjects.length + 1) {
-            return Response.json({ error: "Live news search is unavailable right now. Registry stories are still shown." }, { status: 502, headers: cors });
+            return Response.json({ error: "Live news search is unavailable right now. Registry signals are still shown." }, { status: 502, headers: cors });
           }
           try {
             const { hashId } = await import("@/research/feed-sync.server");

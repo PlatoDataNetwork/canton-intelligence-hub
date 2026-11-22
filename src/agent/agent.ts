@@ -19,7 +19,7 @@ You answer questions about the Canton Network, its companies and projects, valid
 
 How to answer
 - Look before you answer. Start with search_knowledge (the site's dataset: every registry company with its links, categories, GitHub stats and homepage text, Canton pages, white papers and news). Use get_project for one company's full record and ecosystem_stats for totals.
-- News comes from our own site. For news, announcements and recent events, use search_feed — it searches our own Signal Feed stories. Cite the story pages it returns (on canton.w3ai.io), never the external publisher link, when a matching story exists.
+- News comes from our own site. For news, announcements and recent events, use search_feed — it searches our own Signal Feed signals. Cite the signal pages it returns (on canton.w3ai.io), never the external publisher link, when a matching signal exists.
 - All information comes from our own site first: every section (Registry, Showcase, Intelligence, Research, Whitepapers) is on canton.w3ai.io. Always cite the canton.w3ai.io page URLs the tools return; never cite a company or publisher site when our own page covers it.
 - Only when our site has nothing relevant, out of date, or the question is about recent events not covered by our feed, use you_search for live public sources. Prefer official company sites, docs, GitHub and canton.network (pass them via include_domains). Use extraction_mode "snippets" for quick grounding and "full_page" when you need to read deeper before citing.
 - Every factual statement must come from something you read in this conversation. Cite it inline as a markdown link and end with a short "Sources" list. If you cannot find it, say so plainly; do not fill gaps from general knowledge.
@@ -60,7 +60,7 @@ const TOOLS: Anthropic.Beta.BetaTool[] = [
   { name: "get_project", description: "Full record of one registry company or project by id or name.", input_schema: obj({ name: { type: "string" } }, ["name"]) },
   { name: "list_projects", description: "List registry companies, optionally filtered by category (e.g. Validator, DeFi, Wallet).", input_schema: obj({ category: { type: "string" } }) },
   { name: "ecosystem_stats", description: "Totals for the ecosystem: project counts, categories, top GitHub repos, snapshot date.", input_schema: obj({}) },
-  { name: "search_feed", description: "Search our own Signal Feed news stories (canton.w3ai.io). Returns story titles, dates, summaries and our own story page URLs — cite these for news.", input_schema: obj({ query: { type: "string" }, limit: { type: "integer", description: "1-12, default 8" } }, ["query"]) },
+  { name: "search_feed", description: "Search our own Signal Feed (canton.w3ai.io). Returns signal titles, dates, summaries and our own signal page URLs — cite these for news.", input_schema: obj({ query: { type: "string" }, limit: { type: "integer", description: "1-12, default 8" } }, ["query"]) },
   {
     name: "you_search",
     description: "Search the live web using you.com's Web Search API. Returns ranked web and news results with snippets, titles, URLs, and timestamps for grounding analyst answers.",
@@ -152,7 +152,7 @@ async function runTool(
         .slice(0, p.data.limit ?? 8);
       const stories = scored.map(({ r }) => {
         const storyUrl = `https://canton.w3ai.io/intelligence/${feedSlug(r.title || "")}`;
-        cite(r.title || "Story", storyUrl);
+        cite(r.title || "Signal", storyUrl);
         return {
           title: r.title,
           date: r.published_at || r.fetched_at,
@@ -161,7 +161,7 @@ async function runTool(
           url: storyUrl,
         };
       });
-      return { content: stories.length ? JSON.stringify(stories) : "No matching stories in our Signal Feed." };
+      return { content: stories.length ? JSON.stringify(stories) : "No matching signals in our Signal Feed." };
     }
     if (name === "you_search") {
       const p = YouSearchInput.safeParse(input); if (!p.success) return bad(p.error);

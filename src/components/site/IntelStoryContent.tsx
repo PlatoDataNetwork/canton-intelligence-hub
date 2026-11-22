@@ -126,12 +126,12 @@ export function IntelStoryContent({ item, article, artErr, headingLevel = 1 }: {
           <div><dt>Published</dt><dd className="strong">{stamp(item.published_at || item.fetched_at)}</dd></div>
           <div><dt>Source</dt><dd className="name">{a.sourceName}</dd></div>
           <div><dt>Publisher</dt><dd>{a.publisherHost ? <a href={a.sourceUrl || `https://${a.publisherHost}`} target="_blank" rel="noopener noreferrer">{a.publisherLabel}</a> : "The publisher did not list a web address."}</dd></div>
-          <div className="wide"><dt>Source page</dt><dd>{a.sourceUrl || item.url ? <a href={a.sourceUrl || item.url} target="_blank" rel="noopener noreferrer">{a.sourceUrl || item.url}</a> : "The feed did not publish this story's article address."}</dd></div>
+          <div className="wide"><dt>Source page</dt><dd>{a.sourceUrl || item.url ? <a href={a.sourceUrl || item.url} target="_blank" rel="noopener noreferrer">{a.sourceUrl || item.url}</a> : "The feed did not publish this signal's article address."}</dd></div>
           {a.links.length > 0 && <div className="wide"><dt>Cited sources</dt><dd>{a.links.map((l, i) => <span key={l.url}>{i > 0 && " · "}<a href={l.url} target="_blank" rel="noopener noreferrer">{l.source || l.url}</a></span>)}</dd></div>}
         </dl>
         ); })()}
         {item.source_type === "muse" && !attributionOf(item).sourceUrl && <p className="dmca">Original publisher article links were not supplied with this briefing.</p>}
-        <p className="dmca">Full attribution under the Digital Millennium Copyright Act (DMCA), 17 U.S.C. § 512: this story is published by Canton Signals, owned and published by Infiniti Markets LLC, and summarizes the reporting of the publishers named above, links to their original work where an address is supplied, and reproduces no protected expression beyond brief factual reference and in-line attribution (“according to {attributionOf(item).sourceName}”). All rights in the underlying reporting remain with the publishers listed; nothing here implies endorsement by or affiliation with them. Rights holders may request correction, update or removal at <a href="mailto:Infiniiti@w3ai.io">Infiniiti@w3ai.io</a>.</p>
+        <p className="dmca">Full attribution under the Digital Millennium Copyright Act (DMCA), 17 U.S.C. § 512: this signal is published by Canton Signals, owned and published by Infiniti Markets LLC, and summarizes the reporting of the publishers named above, links to their original work where an address is supplied, and reproduces no protected expression beyond brief factual reference and in-line attribution (“according to {attributionOf(item).sourceName}”). All rights in the underlying reporting remain with the publishers listed; nothing here implies endorsement by or affiliation with them. Rights holders may request correction, update or removal at <a href="mailto:Infiniiti@w3ai.io">Infiniiti@w3ai.io</a>.</p>
       </section>
     </>
   );

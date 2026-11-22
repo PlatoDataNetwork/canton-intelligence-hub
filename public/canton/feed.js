@@ -15,7 +15,7 @@
   const EXPAND_ICON = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>';
   const COLLAPSE_ICON = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 14 10 14 10 20"></polyline><polyline points="20 10 14 10 14 4"></polyline><line x1="14" y1="10" x2="21" y2="3"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>';
   let fullView = false;
-  const fullBtn = () => `<button type="button" class="feed-full-btn" data-feed-full aria-label="${fullView ? 'Exit full screen' : 'Open story in full screen'}" title="${fullView ? 'Exit full screen (Esc)' : 'Open in full screen'}">${fullView ? COLLAPSE_ICON : EXPAND_ICON}</button>`;
+  const fullBtn = () => `<button type="button" class="feed-full-btn" data-feed-full aria-label="${fullView ? 'Exit full screen' : 'Open signal in full screen'}" title="${fullView ? 'Exit full screen (Esc)' : 'Open in full screen'}">${fullView ? COLLAPSE_ICON : EXPAND_ICON}</button>`;
   function setFull(on) { fullView = on; const d = $('#feedDetail'); if (!d) return; d.classList.toggle('feed-detail-full', on); const b = $('[data-feed-full]'); if (b) b.outerHTML = fullBtn(); if (on) d.scrollTop = 0; }
   const onKey = e => { if (e.key === 'Escape' && fullView) setFull(false); };
   const canon = url => { try { const u = new URL(url); u.hash = ''; u.search = ''; return u.href.replace(/\/$/, '').toLowerCase(); } catch { return String(url || '').toLowerCase(); } };
@@ -25,7 +25,7 @@
   // Capitalize the first letter, plus any letter that follows a digit ("21shares" -> "21Shares"),
   // while leaving brand-internal casing alone ("BitGo", "BNY", "ACME").
   const capLabel = value => value.replace(/(^|[0-9])([a-z])/g, (m, p, c) => p + c.toUpperCase());
-  const kindLabel = item => item.kind === 'muse' ? 'Muse briefing' : item.kind === 'github' ? 'GitHub activity' : item.origin === 'registry' ? ({ press_release: 'Press release', blog: 'Blog', news: 'News' }[item.kind] || 'Network update') : item.kind === 'news' ? 'News' : 'Web story';
+  const kindLabel = item => item.kind === 'muse' ? 'Muse briefing' : item.kind === 'github' ? 'GitHub activity' : item.origin === 'registry' ? ({ press_release: 'Press release', blog: 'Blog', news: 'News' }[item.kind] || 'Network update') : item.kind === 'news' ? 'News' : 'Web signal';
   const topicOf = item => {
     const t = `${item.title} ${item.description}`.toLowerCase();
     if (/sec\b|regulat|commodity|compliance|legal|policy/.test(t)) return 'Regulation';
@@ -191,7 +191,7 @@
       body.innerHTML = `<div class="feed-article-error"><b>Full article unavailable</b><p>${esc(state.articleError)}</p><div><button type="button" class="action-btn" data-article-retry>Retry full article</button><a class="action-btn" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">Read at source ↗</a></div></div>`;
       return;
     }
-    if (!state.article) { body.innerHTML = '<p class="feed-article-placeholder">Full-article retrieval will begin when this story is selected.</p>'; return; }
+    if (!state.article) { body.innerHTML = '<p class="feed-article-placeholder">Full-article retrieval will begin when this signal is selected.</p>'; return; }
     body.innerHTML = `<div class="feed-article-markdown">${renderMarkdown(state.article.markdown, item.title)}</div>${state.article.truncated ? '<p class="feed-article-truncated">This source exceeded the reader’s size limit. Open the original for the complete page.</p>' : ''}`;
     const canonical = state.article.sourceUrl || item.url, link = $('#feedCanonicalUrl');
     if (link) { link.href = canonical; link.textContent = canonical; }
@@ -311,11 +311,11 @@
     return `<article class="feed-story">
       <div class="feed-story-top"><span>CANTON SIGNAL FEED</span><span class="feed-story-when"><span>${esc(stamp(item, true))}</span>${fullBtn()}</span></div>
       <h2>${esc(item.title)}</h2>
-      <div class="feed-story-byline"><span class="feed-source-dot"></span><b>${esc(srcName(item))}</b><span>·</span><span>${esc(kindLabel(item))}</span><span>·</span><span>${esc(relative(item) || 'Date unavailable')}</span><span class="feed-story-links"><a class="feed-source-link" href="${esc(location.origin + '/intelligence/' + slugOf(item))}" target="_blank" rel="noopener" title="Open this story on its own page">Open ↗</a><a class="feed-source-link" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">Source ↗</a></span></div>
+      <div class="feed-story-byline"><span class="feed-source-dot"></span><b>${esc(srcName(item))}</b><span>·</span><span>${esc(kindLabel(item))}</span><span>·</span><span>${esc(relative(item) || 'Date unavailable')}</span><span class="feed-story-links"><a class="feed-source-link" href="${esc(location.origin + '/intelligence/' + slugOf(item))}" target="_blank" rel="noopener" title="Open this signal on its own page">Open ↗</a><a class="feed-source-link" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">Source ↗</a></span></div>
       ${item.description ? `<p class="feed-summary">${linkifyUrls(esc(summary))}</p>` : ''}
       <section class="feed-full-article"><div id="feedArticleBody"></div></section>
       <section class="feed-meta-grid"><div><span>Topic</span><b>${esc(topicOf(item))}</b></div><div><span>Provenance</span><b>${esc(provenance)}</b></div><div class="wide"><span>${projects.length ? 'Related projects' : 'Scope'}</span><div class="feed-meta-chips">${projectChips(item, 12)}</div></div></section>
-      <section class="feed-attribution"><h3>Sources &amp; attribution</h3><dl><div><dt>Published</dt><dd class="fa-strong">${esc(stamp(item, true))}</dd></div><div><dt>Source</dt><dd class="fa-name">${esc(attr.sourceName)}</dd></div><div><dt>Publisher</dt><dd>${attr.publisherHost ? `<a href="${esc(attr.sourceUrl || 'https://' + attr.publisherHost)}" target="_blank" rel="noopener noreferrer">${esc(attr.publisherLabel || attr.publisherHost)}</a>` : 'The publisher did not list a web address.'}</dd></div><div><dt>Source page</dt><dd>${attr.sourceUrl || item.url ? `<a id="feedCanonicalUrl" href="${esc(attr.sourceUrl || item.url)}" target="_blank" rel="noopener noreferrer">${esc(attr.sourceUrl || item.url)}</a>` : "The feed did not publish this story's article address."}</dd></div>${attr.links.length > 0 ? `<div><dt>Cited sources</dt><dd>${attr.links.map((l, i) => `${i > 0 ? ' · ' : ''}<a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.source || l.url)}</a>`).join('')}</dd></div>` : ''}</dl>${item.kind === 'muse' && !attr.sourceUrl ? '<p class="feed-dmca-note">Original publisher article links were not supplied with this briefing.</p>' : ''}<p class="feed-dmca-note">Full attribution under the Digital Millennium Copyright Act (DMCA), 17 U.S.C. § 512: this story is published by Canton Signals, owned and published by Infiniti Markets LLC, and summarizes the reporting of the publishers named above, links to their original work where an address is supplied, and reproduces no protected expression beyond brief factual reference and in-line attribution (“according to ${esc(attr.sourceName)}”). All rights in the underlying reporting remain with the publishers listed; nothing here implies endorsement by or affiliation with them. Rights holders may request correction, update or removal at <a href="mailto:Infiniiti@w3ai.io">Infiniiti@w3ai.io</a>.</p></section>
+      <section class="feed-attribution"><h3>Sources &amp; attribution</h3><dl><div><dt>Published</dt><dd class="fa-strong">${esc(stamp(item, true))}</dd></div><div><dt>Source</dt><dd class="fa-name">${esc(attr.sourceName)}</dd></div><div><dt>Publisher</dt><dd>${attr.publisherHost ? `<a href="${esc(attr.sourceUrl || 'https://' + attr.publisherHost)}" target="_blank" rel="noopener noreferrer">${esc(attr.publisherLabel || attr.publisherHost)}</a>` : 'The publisher did not list a web address.'}</dd></div><div><dt>Source page</dt><dd>${attr.sourceUrl || item.url ? `<a id="feedCanonicalUrl" href="${esc(attr.sourceUrl || item.url)}" target="_blank" rel="noopener noreferrer">${esc(attr.sourceUrl || item.url)}</a>` : "The feed did not publish this signal's article address."}</dd></div>${attr.links.length > 0 ? `<div><dt>Cited sources</dt><dd>${attr.links.map((l, i) => `${i > 0 ? ' · ' : ''}<a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.source || l.url)}</a>`).join('')}</dd></div>` : ''}</dl>${item.kind === 'muse' && !attr.sourceUrl ? '<p class="feed-dmca-note">Original publisher article links were not supplied with this briefing.</p>' : ''}<p class="feed-dmca-note">Full attribution under the Digital Millennium Copyright Act (DMCA), 17 U.S.C. § 512: this signal is published by Canton Signals, owned and published by Infiniti Markets LLC, and summarizes the reporting of the publishers named above, links to their original work where an address is supplied, and reproduces no protected expression beyond brief factual reference and in-line attribution (“according to ${esc(attr.sourceName)}”). All rights in the underlying reporting remain with the publishers listed; nothing here implies endorsement by or affiliation with them. Rights holders may request correction, update or removal at <a href="mailto:Infiniiti@w3ai.io">Infiniiti@w3ai.io</a>.</p></section>
     </article>`;
   }
   function listItem(item) {
@@ -341,10 +341,10 @@
     const rows = filtered();
     if (!rows.some(i => i.id === state.selected)) state.selected = rows[0]?.id || '';
     const selected = rows.find(i => i.id === state.selected) || null;
-    $('#feedCount').textContent = `${rows.length} of ${state.items.length} stories · showing ${Math.min(state.limit, rows.length)}`;
+    $('#feedCount').textContent = `${rows.length} of ${state.items.length} signals · showing ${Math.min(state.limit, rows.length)}`;
     const clearBtn = $('.feed-clear-btn');
     if (clearBtn) clearBtn.disabled = !(state.q || state.source || state.project || state.topic || state.time);
-    $('#feedList').innerHTML = rows.length ? rows.slice(0, state.limit).map(listItem).join('') + (rows.length > state.limit ? `<button type="button" class="feed-show-more" data-feed-more>Show ${Math.min(60, rows.length - state.limit)} more stories</button>` : '') : '<div class="feed-no-results"><h3>No signals match these filters</h3><p>Try a wider time range or clear the company and topic filters.</p><button type="button" class="action-btn" data-feed-clear>Clear filters</button></div>';
+    $('#feedList').innerHTML = rows.length ? rows.slice(0, state.limit).map(listItem).join('') + (rows.length > state.limit ? `<button type="button" class="feed-show-more" data-feed-more>Show ${Math.min(60, rows.length - state.limit)} more signals</button>` : '') : '<div class="feed-no-results"><h3>No signals match these filters</h3><p>Try a wider time range or clear the company and topic filters.</p><button type="button" class="action-btn" data-feed-clear>Clear filters</button></div>';
     $('#feedDetail').innerHTML = detail(selected);
     const nextArticle = selected?.id || '';
     if (nextArticle !== articleFor) loadArticle(selected); else renderArticle(selected);
@@ -363,7 +363,7 @@
     button.innerHTML = state.loading ? '<span class="feed-mini-spin"></span><span>Scanning registry…</span>' : `${REFRESH_ICON}<span>Refresh feed</span>`;
     notice.hidden = !state.error;
     notice.textContent = state.error;
-    $('#feedCoverage').textContent = state.scanned ? `Last live scan: ${state.scanned} of ${state.total || C.R.projects.length} registry companies · every refresh advances through the full registry` : `${C.R.projects.length} registry companies in the live-scan rotation · ${C.R.news.length} official stories indexed`;
+    $('#feedCoverage').textContent = state.scanned ? `Last live scan: ${state.scanned} of ${state.total || C.R.projects.length} registry companies · every refresh advances through the full registry` : `${C.R.projects.length} registry companies in the live-scan rotation · ${C.R.news.length} official signals indexed`;
   }
   function syncOptions() {
     const byName = (a, b) => a.name.localeCompare(b.name);

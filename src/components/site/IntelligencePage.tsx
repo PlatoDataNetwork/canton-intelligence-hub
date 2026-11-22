@@ -59,7 +59,7 @@ export function IntelligencePage({ app = false }: { app?: boolean }) {
     let live = true;
     setOpenArticle(null); setOpenErr("");
     getIntelArticle({ data: { url: openItem.url } })
-      .then((a) => { if (!live) return; if (a) setOpenArticle(a); else setOpenErr("the full rewrite for this story is still being prepared. The summary and source are shown below."); })
+      .then((a) => { if (!live) return; if (a) setOpenArticle(a); else setOpenErr("the full rewrite for this signal is still being prepared. The summary and source are shown below."); })
       .catch(() => live && setOpenErr("the article could not be loaded right now."));
     return () => { live = false; };
   }, [openItem]);
@@ -140,7 +140,7 @@ export function IntelligencePage({ app = false }: { app?: boolean }) {
           <div className="intel-filter-wrap" inert={!filtersOpen} aria-hidden={!filtersOpen}>
           <aside id="intelligence-filters" className="intel-filters" aria-label="Filters">
             <div className="intel-fhead"><b>Refine signals</b><Button variant="ghost" size="icon" className="intel-action" aria-label="Hide filters" onClick={() => setFiltersOpen(false)}><X /></Button></div>
-            <label className="intel-f"><span>Search stories</span><div className="intel-search"><Input type="search" className="intel-in" placeholder="Keyword, company…" value={q} onChange={(e) => setQ(e.target.value)} /></div></label>
+            <label className="intel-f"><span>Search signals</span><div className="intel-search"><Input type="search" className="intel-in" placeholder="Keyword, company…" value={q} onChange={(e) => setQ(e.target.value)} /></div></label>
             <div className="intel-f"><span>Article view</span>
               <div className="intel-seg">{(["grid", "list"] as const).map((v) => <Button variant="ghost" key={v} aria-pressed={view === v} onClick={() => setView(v)}>{v === "grid" ? <LayoutGrid /> : <List />}{v === "grid" ? "Grid" : "List"}</Button>)}</div>
             </div>
@@ -198,7 +198,7 @@ export function IntelligencePage({ app = false }: { app?: boolean }) {
             <article>
               <DialogTitle className="sr-only">{openItem.title}</DialogTitle>
               <DialogDescription className="sr-only">Full Canton Signals article with sources and attribution.</DialogDescription>
-              <a className="intel-overlay-open" href={href(openItem)}><ExternalLink />Open story page</a>
+              <a className="intel-overlay-open" href={href(openItem)}><ExternalLink />Open signal page</a>
               <IntelStoryContent item={openItem} article={openArticle} artErr={openErr} headingLevel={2} />
             </article>
           )}

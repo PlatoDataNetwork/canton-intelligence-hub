@@ -29,7 +29,7 @@ export const Route = createFileRoute("/signals")({
   head: () =>
     meta(
       "Signals — Canton Signals",
-      "The Canton Network intelligence feed: every tracked story, repository update and briefing, filterable by type and date.",
+      "The Canton Network intelligence feed: every tracked signal, repository update and briefing, filterable by type and date.",
     ),
   component: SignalsPage,
 });
@@ -63,7 +63,7 @@ function SignalsPage() {
         <header className="site-page-head" style={{ padding: "56px 0 20px" }}>
           <div className="site-eyebrow">Signals</div>
           <h1 className="site-h1">Signals</h1>
-          <p className="site-p">Every tracked story, repository update and briefing across the Canton Network, newest first.</p>
+          <p className="site-p">Every tracked signal, repository update and briefing across the Canton Network, newest first.</p>
         </header>
         <div className="oi-filters">
           <KitSelect value={type} onChange={(e) => { setType(e.target.value); setPage(1); }} aria-label="Signal type">

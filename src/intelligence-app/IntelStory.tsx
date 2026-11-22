@@ -100,7 +100,7 @@ export function IntelStory({ slug, story, preloaded, resolved }: { slug: string;
       <div className={item ? "intel-story-layout site-sec" : "site-sec"}>
       <article>
         <p className="site-p" style={{ marginBottom: 28 }}><Link to="/app/intelligence">← All intelligence</Link></p>
-        {item === undefined && <p className="site-p">Loading story…</p>}
+        {item === undefined && <p className="site-p">Loading signal…</p>}
         {item && (
           <>
             <div className="site-eyebrow">{KIND[item.source_type] || item.source_type}</div>
@@ -129,7 +129,7 @@ export function IntelStory({ slug, story, preloaded, resolved }: { slug: string;
               </dl>
               ); })()}
               {item.source_type === "muse" && !attributionOf(item).sourceUrl && <p className="dmca">Original publisher article links were not supplied with this briefing.</p>}
-              <p className="dmca">Full attribution under the Digital Millennium Copyright Act (DMCA), 17 U.S.C. § 512: this story is published by Canton Signals, owned and published by Infiniti Markets LLC, and summarizes the reporting of the publishers named above, links to their original work where an address is supplied, and reproduces no protected expression beyond brief factual reference and in-line attribution (“according to {attributionOf(item).sourceName}”). All rights in the underlying reporting remain with the publishers listed; nothing here implies endorsement by or affiliation with them. Rights holders may request correction, update or removal at <a href="mailto:Infiniiti@w3ai.io">Infiniiti@w3ai.io</a>.</p>
+              <p className="dmca">Full attribution under the Digital Millennium Copyright Act (DMCA), 17 U.S.C. § 512: this signal is published by Canton Signals, owned and published by Infiniti Markets LLC, and summarizes the reporting of the publishers named above, links to their original work where an address is supplied, and reproduces no protected expression beyond brief factual reference and in-line attribution (“according to {attributionOf(item).sourceName}”). All rights in the underlying reporting remain with the publishers listed; nothing here implies endorsement by or affiliation with them. Rights holders may request correction, update or removal at <a href="mailto:Infiniiti@w3ai.io">Infiniiti@w3ai.io</a>.</p>
             </section>
           </>
         )}

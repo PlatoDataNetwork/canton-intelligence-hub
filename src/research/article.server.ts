@@ -63,5 +63,5 @@ export function normaliseArticle(payload: unknown, requestedUrl: string) {
 
 export async function scrapeArticle(_url: string): Promise<ReturnType<typeof normaliseArticle>> {
   // External page reading is switched off; only stored articles are served.
-  throw new ArticleScrapeError("This story is not available yet.", 404);
+  throw new ArticleScrapeError("This signal is not available yet.", 404);
 }
