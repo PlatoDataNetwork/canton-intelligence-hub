@@ -1,4 +1,5 @@
 // @ts-nocheck
+import { isAllowedYSymbol } from "./allowed-symbols";
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
@@ -211,8 +212,8 @@ const handler = async (req: Request): Promise<Response> => {
     }
 
     const requestedSymbols = raw.split(",").map((s) => s.trim()).filter(Boolean);
-    if (requestedSymbols.length === 0 || requestedSymbols.length > 50) {
-      return new Response(JSON.stringify({ error: "between 1 and 50 symbols required" }), {
+    if (requestedSymbols.length === 0 || requestedSymbols.length > 50 || !requestedSymbols.every(isAllowedYSymbol)) {
+      return new Response(JSON.stringify({ error: "between 1 and 50 supported symbols required" }), {
         status: 400,
         headers: { ...corsHeaders, "Content-Type": "application/json" },
       });

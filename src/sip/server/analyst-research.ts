@@ -1,4 +1,5 @@
 // @ts-nocheck
+import { analystSymbolFor } from "./allowed-symbols";
 // Real-time AI sentiment brief for a single ticker shown on /sentiment.
 // Cache-first: serves from `analyst_research_cache` (refreshed daily by
 // `analyst-research-refresh`) so the overlay returns instantly. On a cache
@@ -304,8 +305,12 @@ async function writeCache(
 const handler = async (req: Request): Promise<Response> => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
   try {
-    const { ticker, name, exchange, ySymbol, force } = (await req.json()) as Payload;
-    if (!ticker) return json({ error: "missing ticker" }, 400);
+    const body = (await req.json()) as Payload;
+    const known = typeof body?.ticker === "string" ? analystSymbolFor(body.ticker.trim()) : undefined;
+    if (!known) return json({ error: "unsupported ticker" }, 400);
+    // Use the server's own symbol details; never trust caller-supplied quote symbols.
+    const { ticker, name, exchange, ySymbol } = known;
+    const force = body.force === true;
 
     // Serve from cache by default — much faster than re-running Perplexity + AI.
     if (!force) {

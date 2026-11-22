@@ -1,4 +1,5 @@
 // @ts-nocheck
+import { isAllowedYSymbol } from "./allowed-symbols";
 // Proxy market-data candles with Twelve Data first and Yahoo fallback.
 // GET /td-chart?symbol=MSTR&range=1mo&interval=1d
 const corsHeaders = {
@@ -202,11 +203,12 @@ const handler = async (req: Request): Promise<Response> => {
 
     const url = new URL(req.url);
     const symbol = (url.searchParams.get("symbol") || "").trim();
-    const range = (url.searchParams.get("range") || "1mo").trim();
+    const rawRange = (url.searchParams.get("range") || "1mo").trim();
+    const range = VALID_RANGES[rawRange] ? rawRange : "1mo";
     const reqInterval = (url.searchParams.get("interval") || "").trim();
 
-    if (!symbol) {
-      return new Response(JSON.stringify({ error: "symbol query param required" }), {
+    if (!symbol || !isAllowedYSymbol(symbol)) {
+      return new Response(JSON.stringify({ error: "unsupported symbol" }), {
         status: 400,
         headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
