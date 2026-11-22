@@ -215,7 +215,7 @@
   function renderGithubFacts(item, f) {
     const body = $('#feedArticleBody'); if (!body || articleFor !== item.id) return;
     if (!f) { body.innerHTML = '<div class="feed-article-skeleton" aria-busy="true" aria-label="Loading GitHub facts"><i></i><i></i><i></i></div>'; return; }
-    const d = v => v ? `${new Date(v).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' })} · ${new Date(v).toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' })}` : '—';
+    const d = v => v ? `${new Date(v).toLocaleDateString('en-US', { timeZone: ET, year: 'numeric', month: 'short', day: 'numeric' })} · ${new Date(v).toLocaleTimeString('en-US', { timeZone: ET, hour: 'numeric', minute: '2-digit' })} EST` : '—';
     const n = v => v == null ? '—' : Number(v).toLocaleString();
     const r = f.repo || {}, rows = [['Repository', `<a href="https://github.com/${esc(f.name)}" target="_blank" rel="noopener noreferrer">${esc(f.name)}</a>`], ['Language', esc(r.language || '—')], ['Stars', n(r.stargazers_count)], ['Forks', n(r.forks_count)], ['Open issues', n(r.open_issues_count)], ['Last push', d(r.pushed_at)]];
     const commits = (f.commits || []).slice(0, 5).map(c => `<li><a href="${esc(c.html_url)}" target="_blank" rel="noopener noreferrer">${esc(String(c.commit?.message || '').split('\n')[0].slice(0, 110))}</a><span> — ${esc(c.commit?.author?.name || c.author?.login || '')}, ${d(c.commit?.author?.date)}</span></li>`).join('');
@@ -278,15 +278,17 @@
       return true;
     });
   }
+  const ET = 'America/New_York';
   function formatDate(item, long = false) {
     const d = dateOf(item);
     if (!d) return item.origin === 'registry' ? 'Undated' : 'Recently indexed';
-    return new Date(d).toLocaleDateString('en-US', long ? { month: 'long', day: 'numeric', year: 'numeric' } : { month: 'short', day: 'numeric' });
+    return new Date(d).toLocaleDateString('en-US', long ? { timeZone: ET, month: 'long', day: 'numeric', year: 'numeric' } : { timeZone: ET, month: 'short', day: 'numeric' });
   }
   function stamp(item, long = false) {
     const d = dateOf(item); if (!d) return formatDate(item, long);
-    const dt = new Date(d), time = dt.toLocaleTimeString('en-US', long ? { hour: 'numeric', minute: '2-digit', timeZoneName: 'short' } : { hour: '2-digit', minute: '2-digit', hour12: false });
-    return `${dt.toLocaleDateString('en-US', long ? { month: 'short', day: 'numeric', year: 'numeric' } : { month: 'short', day: 'numeric' })} · ${time}`;
+    const dt = new Date(d), time = dt.toLocaleTimeString('en-US', long ? { timeZone: ET, hour: 'numeric', minute: '2-digit' } : { timeZone: ET, hour: '2-digit', minute: '2-digit', hour12: false });
+    // Feed times are shown in US Eastern time and always labelled EST.
+    return `${dt.toLocaleDateString('en-US', long ? { timeZone: ET, month: 'short', day: 'numeric', year: 'numeric' } : { timeZone: ET, month: 'short', day: 'numeric' })} · ${time} EST`;
   }
   function relative(item) {
     const d = dateOf(item); if (!d) return '';

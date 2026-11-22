@@ -13,6 +13,17 @@ export async function getCachedArticle(url: string) {
   return data?.status === "ok" ? (data.article as Record<string, unknown>) : null;
 }
 
+/* Rejects rewrites that are empty, too thin, unstructured, or copy long runs of the source verbatim. */
+export function validateRewrite(markdown: string, source: string): string | null {
+  if (!markdown || markdown.length < 400) return "too short";
+  if (!/^## /m.test(markdown)) return "missing section headings";
+  const words = (t: string) => t.toLowerCase().replace(/[^a-z0-9 ]+/g, " ").split(/\s+/).filter(Boolean);
+  const src = words(source), out = words(markdown), N = 14, seen = new Set<string>();
+  for (let i = 0; i + N <= src.length; i++) seen.add(src.slice(i, i + N).join(" "));
+  for (let i = 0; i + N <= out.length; i++) if (seen.has(out.slice(i, i + N).join(" "))) return "copies source text verbatim";
+  return null;
+}
+
 export async function rewriteAndStore(request: Request, url: string) {
   const { scrapeArticle } = await import("./article.server");
   const source = await scrapeArticle(url);
@@ -26,8 +37,11 @@ export async function rewriteAndStore(request: Request, url: string) {
     INSTRUCTIONS,
   );
   const markdown = (await result.text).trim();
-  if (!markdown) throw Object.assign(new Error("The article could not be rewritten."), { statusCode: 502 });
-  const article = { ...source, markdown, truncated: false, rewritten: true };
+  const problem = validateRewrite(markdown, source.markdown);
+  if (problem) throw Object.assign(new Error(`Rewrite rejected: ${problem}`), { statusCode: 502 });
+  // Attribution travels with every rewrite: original URL, publisher host and author.
+  const publisher = (() => { try { return new URL(source.sourceUrl || url).hostname.replace(/^www\./, ""); } catch { return ""; } })();
+  const article = { ...source, sourceUrl: source.sourceUrl || url, publisher, author: source.author || publisher, markdown, truncated: false, rewritten: true };
   const { error } = await supabaseAdmin.from("feed_articles").upsert({ url, article, status: "ok", error: null });
   if (error) console.error("feed_articles save failed", error.message);
   return article;
@@ -43,12 +57,12 @@ function statusOf(e: unknown): number | undefined {
 }
 
 /* Bounded, single-flight batch: rewrites up to BATCH stories that have no stored rewrite yet. */
-export async function runRewriteBatch(request: Request, opts: { resume?: boolean } = {}) {
+export async function runRewriteBatch(request: Request, opts: { resume?: boolean; urls?: string[] } = {}) {
   const db = supabaseAdmin;
   const now = Date.now();
   const { data: st } = await db.from("feed_sync_state").select("value").eq("key", "rewrite").maybeSingle();
   const state = (st?.value ?? {}) as RewriteState;
-  if (state.pausedReason && !opts.resume) return { skipped: "paused", reason: state.pausedReason };
+  if (state.pausedReason && !opts.resume && !opts.urls) return { skipped: "paused", reason: state.pausedReason };
   if (state.lockUntil && state.lockUntil > now) return { skipped: "locked" };
   const save = (v: RewriteState) => db.from("feed_sync_state").upsert({ key: "rewrite", value: v as never, updated_at: new Date().toISOString() });
   await save({ ...state, pausedReason: undefined, lockUntil: now + 5 * 60_000 });
@@ -61,7 +75,8 @@ export async function runRewriteBatch(request: Request, opts: { resume?: boolean
   }
   const { data: items } = await db.from("feed_items").select("url").order("published_at", { ascending: false, nullsFirst: false }).limit(5000);
   const todo = (items ?? []).map((i) => i.url).filter((u) => u.startsWith("https://") && !done.has(u));
-  const batch = todo.slice(0, BATCH);
+  // Explicit URLs (e.g. official posts) are rewritten on request even while the background job is paused.
+  const batch = opts.urls ? opts.urls.filter((u) => !done.has(u)).slice(0, BATCH) : todo.slice(0, BATCH);
 
   let ok = 0, failed = 0, pausedReason: string | undefined;
   await Promise.all(batch.map(async (url) => {
@@ -76,6 +91,6 @@ export async function runRewriteBatch(request: Request, opts: { resume?: boolean
     }
   }));
   const lastResult = { ok, failed, remaining: Math.max(0, todo.length - ok - failed) };
-  await save({ lockUntil: 0, lastRun: new Date().toISOString(), lastResult, ...(pausedReason ? { pausedReason, pausedAt: new Date().toISOString() } : {}) });
+  await save(opts.urls ? { ...state, lockUntil: 0 } : { lockUntil: 0, lastRun: new Date().toISOString(), lastResult, ...(pausedReason ? { pausedReason, pausedAt: new Date().toISOString() } : {}) });
   return { ...lastResult, pausedReason };
 }

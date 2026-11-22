@@ -8,10 +8,11 @@ export const Route = createFileRoute("/api/public/feed-rewrite")({
         const denied = await authenticateCronRequest(request);
         if (denied) return denied;
         try {
-          const body = (await request.json().catch(() => ({}))) as { resume?: boolean };
+          const body = (await request.json().catch(() => ({}))) as { resume?: boolean; urls?: unknown };
+          const urls = Array.isArray(body.urls) ? body.urls.filter((u): u is string => typeof u === "string" && u.startsWith("https://")).slice(0, 20) : undefined;
           const { runRewriteBatch } = await import("@/research/rewrite.server");
           // Detached request so a scheduler disconnect doesn't abort the AI calls.
-          return Response.json(await runRewriteBatch(new Request(request.url), { resume: body.resume === true }));
+          return Response.json(await runRewriteBatch(new Request(request.url), { resume: body.resume === true, ...(urls ? { urls } : {}) }));
         } catch (error) {
           console.error(`Feed rewrite failed: ${error instanceof Error ? error.message : error}`);
           return Response.json({ error: "Feed rewrite failed" }, { status: 500 });

@@ -45,7 +45,7 @@ export function normaliseArticle(payload: unknown, requestedUrl: string) {
   const wrapper = (payload && typeof payload === "object" ? payload : {}) as FirecrawlDocument & { data?: FirecrawlDocument };
   const document = wrapper.data && typeof wrapper.data === "object" ? wrapper.data : wrapper;
   const markdown = text(document.markdown, 200_001);
-  if (!markdown) throw new ArticleScrapeError("The source page did not return a readable article body.", 422);
+  if (!markdown || markdown.length < 300) throw new ArticleScrapeError("The source page did not return a readable article body.", 422);
   const metadata = document.metadata || {};
   return {
     title: text(metadata.title, 500),
@@ -61,7 +61,26 @@ export function normaliseArticle(payload: unknown, requestedUrl: string) {
   };
 }
 
-export async function scrapeArticle(_url: string): Promise<ReturnType<typeof normaliseArticle>> {
-  // External page reading is switched off; only stored articles are served.
+/* Official Canton publishers are read directly (plain fetch, no scraping service), so their posts can be
+   rewritten while third-party page reading stays switched off. */
+const OFFICIAL_HOSTS = new Set(["www.canton.network", "canton.network", "cantonnews.org", "www.cantonnews.org"]);
+const meta = (html: string, key: string) => html.match(new RegExp(`<meta[^>]+(?:property|name)=["']${key}["'][^>]*content=["']([^"']*)`, "i"))?.[1] ?? "";
+const decodeHtml = (s: string) => s.replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;|&rsquo;|&#8217;/g, "'").replace(/&#8220;|&#8221;|&ldquo;|&rdquo;/g, '"');
+export function htmlToArticle(html: string, url: string) {
+  const body = (html.match(/<article[\s\S]*?<\/article>/i)?.[0] ?? html.match(/<main[\s\S]*?<\/main>/i)?.[0] ?? html)
+    .replace(/<(script|style|nav|header|footer|form|svg|noscript)[\s\S]*?<\/\1>/gi, " ")
+    .replace(/<h[1-3][^>]*>([\s\S]*?)<\/h[1-3]>/gi, "\n\n## $1\n\n").replace(/<li[^>]*>/gi, "\n- ").replace(/<\/(p|div|li|ul|ol|br)>|<br\s*\/?>/gi, "\n");
+  const markdown = decodeHtml(body.replace(/<[^>]+>/g, " ")).replace(/[ \t]+/g, " ").replace(/\n\s*\n\s*(\n\s*)+/g, "\n\n").trim();
+  return normaliseArticle({ markdown, metadata: { title: decodeHtml(meta(html, "og:title") || html.match(/<title>([^<]*)/i)?.[1] || ""), description: decodeHtml(meta(html, "og:description") || meta(html, "description")), language: "en", sourceURL: url, statusCode: 200, publishedTime: meta(html, "article:published_time"), author: meta(html, "author") } }, url);
+}
+
+export async function scrapeArticle(url: string): Promise<ReturnType<typeof normaliseArticle>> {
+  let host = ""; try { host = new URL(url).hostname; } catch { /* invalid */ }
+  if (OFFICIAL_HOSTS.has(host)) {
+    const r = await fetch(url, { headers: { "User-Agent": "Mozilla/5.0 (compatible; CantonSignals/1.0)" }, signal: AbortSignal.timeout(10_000) });
+    if (!r.ok) throw new ArticleScrapeError(`The publisher returned ${r.status}.`, 502);
+    return htmlToArticle(await r.text(), url);
+  }
+  // Third-party page reading is switched off; only stored articles are served.
   throw new ArticleScrapeError("This signal is not available yet.", 404);
 }
