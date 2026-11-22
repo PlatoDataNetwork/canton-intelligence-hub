@@ -269,7 +269,9 @@
         if (kind === 'type' && (val === 'github') !== gh) return false;
         if (kind === 'gh' && !(gh && (item.projectIds || []).includes(val))) return false;
         if (kind === 'web' && (gh || !(item.projectIds || []).includes(val))) return false;
-        if (kind === 'host' && item.host !== val) return false;
+        // The Canton Network filter covers everything from the official Canton feeds
+        // (canton.network pages plus the official RSS stream, incl. CantonNews.org).
+        if (kind === 'host' && item.host !== val && !(val === 'canton.network' && item.meta?.feed === 'rss')) return false;
       }
       if (state.project === '__network' && (item.projectIds || []).length) return false;
       if (state.project && state.project !== '__network' && !(item.projectIds || []).includes(state.project)) return false;
