@@ -1,0 +1,1 @@
+- Main dashboard `/app` and `/app/overview` render Evidence Atlas from the legacy Overview's observed DOM; `/app/overview-original` keeps the original renderer and `/app/overview-preview` remains an alias, preserving one dynamic data source and unchanged navigation.

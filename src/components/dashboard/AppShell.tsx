@@ -9,6 +9,7 @@ import "./dashboard.css";
 import EvidenceAtlas from '@/components/evidence-atlas/EvidenceAtlas';
 import { readOverview } from '@/components/evidence-atlas/overview-adapter';
 import type { AtlasData } from '@/components/evidence-atlas/data';
+import { isAtlasOverview } from '@/components/evidence-atlas/overview-routes';
 
 const LEGACY_PATHS: Record<string, string> = { spotlight: "showcase" };
 
@@ -32,8 +33,8 @@ export function AppShell({ children }: { children: ReactNode }) {
   const location = useLocation();
   const native = isNativePath(location.pathname);
   const current = framePath(location.pathname, location.searchStr || "");
-  const overviewPreview = location.pathname === '/app/overview-preview';
-  const active = overviewPreview ? '' : navKey(current);
+  const atlasOverview = isAtlasOverview(location.pathname);
+  const active = atlasOverview || location.pathname === '/app/overview-original' ? '' : navKey(current);
   const [atlas, setAtlas] = useState<AtlasData | null>(null);
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -41,7 +42,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   const [legacyOn, setLegacyOn] = useState(!native);
 
   useEffect(() => {
-    if (!overviewPreview || !hostRef.current) return;
+    if (!atlasOverview || !hostRef.current) return;
     const view = hostRef.current.querySelector<HTMLElement>('#view');
     if (!view) return;
     // Read the dashboard's own Overview calculations; late market fields re-read automatically.
@@ -51,7 +52,7 @@ export function AppShell({ children }: { children: ReactNode }) {
     observer.observe(view, { childList: true, subtree: true, characterData: true });
     sync();
     return () => { observer.disconnect(); setAtlas(null); };
-  }, [overviewPreview, legacyOn]);
+  }, [atlasOverview, legacyOn]);
 
   useEffect(() => {
     installBridge({ push: (h) => router.history.push(h), replace: (h) => router.history.replace(h) });
@@ -113,8 +114,8 @@ export function AppShell({ children }: { children: ReactNode }) {
       <div className="ci-main">
         <div className="ci-tape"><ConstituentPricingOverlay><TickerTape /></ConstituentPricingOverlay></div>
         {legacyOn && <div ref={hostRef} className="ci-page ci-host" onClick={onHostClick} style={{ display: native ? "none" : undefined }}>
-          {overviewPreview && atlas && <EvidenceAtlas data={atlas} onNavigate={(h) => router.history.push(h)} />}
-          <main id="view" style={overviewPreview && atlas ? { display: 'none' } : undefined}><div className="loading-slot" data-loading="" /></main><div className="tip" id="tip" /></div>}
+          {atlasOverview && atlas && <EvidenceAtlas data={atlas} onNavigate={(h) => router.history.push(h)} />}
+          <main id="view" style={atlasOverview && atlas ? { display: 'none' } : undefined}><div className="loading-slot" data-loading="" /></main><div className="tip" id="tip" /></div>}
         {native && <div className="ci-page">{children}</div>}
       </div>
       <AgentFab />

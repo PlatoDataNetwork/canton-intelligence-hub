@@ -4,7 +4,8 @@
 - [x] Add the five supplied animated SVG decorations to both preview examples; verify images load, text/links match live Overview, reduced-motion alternatives work and no phone overflow is introduced.
 - [x] Create two isolated graphite design examples using existing Overview nodes, figures, descriptions and actions; navigation and live Overview unchanged.
 - [x] Verify content parity, desktop/mobile rendering, example switching and real links.
-- [ ] Apply a design to the live Overview — awaiting explicit user approval; no live redesign applied.
+- [x] Apply the approved Evidence Atlas design to the main Overview; preserve the original at /app/overview-original with unchanged dynamic data and navigation.
+- [x] Verify both URLs, matching project figures, Registry link and sidebar return, desktop and fresh phone layouts; 12 tests pass and no browser errors.
 
 ## Index hero buttons and light-screen polish (Bryan, 21 Nov 2026)
 - [x] Order hero buttons Ecosystem, Signals, Whitepaper; Ecosystem colored; remove arrows.

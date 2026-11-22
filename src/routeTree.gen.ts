@@ -45,6 +45,8 @@ import { Route as AppCipSentimentRouteImport } from './routes/app.cip-sentiment'
 import { Route as AppCipStackRouteImport } from './routes/app.cip-stack'
 import { Route as AppCipxIndexRouteImport } from './routes/app.cipx-index'
 import { Route as AppDeckRouteImport } from './routes/app.deck'
+import { Route as AppOverviewRouteImport } from './routes/app.overview'
+import { Route as AppOverviewOriginalRouteImport } from './routes/app.overview-original'
 import { Route as AppOverviewPreviewRouteImport } from './routes/app.overview-preview'
 import { Route as AppRegistryRouteImport } from './routes/app.registry'
 import { Route as AppRoadmapRouteImport } from './routes/app.roadmap'
@@ -278,6 +280,16 @@ const AppCipxIndexRoute = AppCipxIndexRouteImport.update({
 const AppDeckRoute = AppDeckRouteImport.update({
   id: '/deck',
   path: '/deck',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppOverviewRoute = AppOverviewRouteImport.update({
+  id: '/overview',
+  path: '/overview',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppOverviewOriginalRoute = AppOverviewOriginalRouteImport.update({
+  id: '/overview-original',
+  path: '/overview-original',
   getParentRoute: () => AppRoute,
 } as any)
 const AppOverviewPreviewRoute = AppOverviewPreviewRouteImport.update({
@@ -584,6 +596,8 @@ export interface FileRoutesByFullPath {
   '/app/cipx-index': typeof AppCipxIndexRoute
   '/app/deck': typeof AppDeckRoute
   '/app/index': typeof AppChar91indexChar93Route
+  '/app/overview': typeof AppOverviewRoute
+  '/app/overview-original': typeof AppOverviewOriginalRoute
   '/app/overview-preview': typeof AppOverviewPreviewRoute
   '/app/registry': typeof AppRegistryRoute
   '/app/roadmap': typeof AppRoadmapRoute
@@ -673,6 +687,8 @@ export interface FileRoutesByTo {
   '/app/cipx-index': typeof AppCipxIndexRoute
   '/app/deck': typeof AppDeckRoute
   '/app/index': typeof AppChar91indexChar93Route
+  '/app/overview': typeof AppOverviewRoute
+  '/app/overview-original': typeof AppOverviewOriginalRoute
   '/app/overview-preview': typeof AppOverviewPreviewRoute
   '/app/registry': typeof AppRegistryRoute
   '/app/roadmap': typeof AppRoadmapRoute
@@ -765,6 +781,8 @@ export interface FileRoutesById {
   '/app/cipx-index': typeof AppCipxIndexRoute
   '/app/deck': typeof AppDeckRoute
   '/app/index': typeof AppChar91indexChar93Route
+  '/app/overview': typeof AppOverviewRoute
+  '/app/overview-original': typeof AppOverviewOriginalRoute
   '/app/overview-preview': typeof AppOverviewPreviewRoute
   '/app/registry': typeof AppRegistryRoute
   '/app/roadmap': typeof AppRoadmapRoute
@@ -858,6 +876,8 @@ export interface FileRouteTypes {
     | '/app/cipx-index'
     | '/app/deck'
     | '/app/index'
+    | '/app/overview'
+    | '/app/overview-original'
     | '/app/overview-preview'
     | '/app/registry'
     | '/app/roadmap'
@@ -947,6 +967,8 @@ export interface FileRouteTypes {
     | '/app/cipx-index'
     | '/app/deck'
     | '/app/index'
+    | '/app/overview'
+    | '/app/overview-original'
     | '/app/overview-preview'
     | '/app/registry'
     | '/app/roadmap'
@@ -1038,6 +1060,8 @@ export interface FileRouteTypes {
     | '/app/cipx-index'
     | '/app/deck'
     | '/app/index'
+    | '/app/overview'
+    | '/app/overview-original'
     | '/app/overview-preview'
     | '/app/registry'
     | '/app/roadmap'
@@ -1406,6 +1430,20 @@ declare module '@tanstack/react-router' {
       path: '/deck'
       fullPath: '/app/deck'
       preLoaderRoute: typeof AppDeckRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/overview': {
+      id: '/app/overview'
+      path: '/overview'
+      fullPath: '/app/overview'
+      preLoaderRoute: typeof AppOverviewRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/overview-original': {
+      id: '/app/overview-original'
+      path: '/overview-original'
+      fullPath: '/app/overview-original'
+      preLoaderRoute: typeof AppOverviewOriginalRouteImport
       parentRoute: typeof AppRoute
     }
     '/app/overview-preview': {
@@ -1794,6 +1832,8 @@ interface AppRouteChildren {
   AppCipxIndexRoute: typeof AppCipxIndexRoute
   AppDeckRoute: typeof AppDeckRoute
   AppChar91indexChar93Route: typeof AppChar91indexChar93Route
+  AppOverviewRoute: typeof AppOverviewRoute
+  AppOverviewOriginalRoute: typeof AppOverviewOriginalRoute
   AppOverviewPreviewRoute: typeof AppOverviewPreviewRoute
   AppRegistryRoute: typeof AppRegistryRoute
   AppRoadmapRoute: typeof AppRoadmapRoute
@@ -1827,6 +1867,8 @@ const AppRouteChildren: AppRouteChildren = {
   AppCipxIndexRoute: AppCipxIndexRoute,
   AppDeckRoute: AppDeckRoute,
   AppChar91indexChar93Route: AppChar91indexChar93Route,
+  AppOverviewRoute: AppOverviewRoute,
+  AppOverviewOriginalRoute: AppOverviewOriginalRoute,
   AppOverviewPreviewRoute: AppOverviewPreviewRoute,
   AppRegistryRoute: AppRegistryRoute,
   AppRoadmapRoute: AppRoadmapRoute,
