@@ -1,0 +1,1 @@
+- Public tokens of non-constituent Registry companies go in `PRICE_ONLY` in cip-basket.ts; pricing pages use `PRICED_ASSETS`, so CIPX membership never changes.
