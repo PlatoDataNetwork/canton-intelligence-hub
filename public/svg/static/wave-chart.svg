@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 220" width="800" height="220">
+  <defs>
+    <linearGradient id="wfill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#a3e635" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#a3e635" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="wglow" x="-20%" y="-60%" width="140%" height="220%">
+      <feGaussianBlur stdDeviation="3"/>
+    </filter>
+  </defs>
+
+  <!-- faint grid -->
+  <g stroke="#1f1f23" stroke-width="1">
+    <line x1="0" y1="55" x2="800" y2="55" stroke-dasharray="2 6"/>
+    <line x1="0" y1="110" x2="800" y2="110"/>
+    <line x1="0" y1="165" x2="800" y2="165" stroke-dasharray="2 6"/>
+  </g>
+
+  <!-- area fill -->
+  <path fill="url(#wfill)" d="M0,150 C80,150 120,90 200,90 C280,90 320,150 400,150 C480,150 520,70 600,70 C680,70 720,120 800,120 L800,220 L0,220 Z">
+    
+  </path>
+
+  <!-- glowing line -->
+  <path fill="none" stroke="#a3e635" stroke-width="2" stroke-linecap="round" filter="url(#wglow)" d="M0,150 C80,150 120,90 200,90 C280,90 320,150 400,150 C480,150 520,70 600,70 C680,70 720,120 800,120">
+    
+  </path>
+
+  <!-- scanning dot -->
+  <circle r="4" fill="#d9f99d" filter="url(#wglow)">
+    
+  </circle>
+</svg>

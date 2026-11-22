@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+  <defs>
+    <radialGradient id="core" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#a3e635" stop-opacity="0.9"/>
+      <stop offset="45%" stop-color="#65a30d" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#65a30d" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3f3f46"/>
+      <stop offset="100%" stop-color="#27272a"/>
+    </linearGradient>
+    <filter id="soft" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
+  </defs>
+
+  <!-- ambient glow -->
+  <circle cx="300" cy="300" r="210" fill="url(#core)" opacity="0.35">
+    <animate attributeName="opacity" values="0.25;0.45;0.25" dur="6s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- outer dashed ring, slow rotation -->
+  <g>
+    <circle cx="300" cy="300" r="250" fill="none" stroke="url(#ring)" stroke-width="1.5" stroke-dasharray="4 10"/>
+    <animateTransform attributeName="transform" type="rotate" from="0 300 300" to="360 300 300" dur="60s" repeatCount="indefinite"/>
+  </g>
+
+  <!-- middle ring with orbiting node -->
+  <g>
+    <circle cx="300" cy="300" r="185" fill="none" stroke="#3f3f46" stroke-width="1" opacity="0.8"/>
+    <circle cx="300" cy="115" r="7" fill="#a3e635" filter="url(#soft)"/>
+    <circle cx="300" cy="115" r="3.5" fill="#d9f99d"/>
+    <animateTransform attributeName="transform" type="rotate" from="0 300 300" to="-360 300 300" dur="28s" repeatCount="indefinite"/>
+  </g>
+
+  <!-- inner ring, two orbiting nodes -->
+  <g>
+    <circle cx="300" cy="300" r="120" fill="none" stroke="#52525b" stroke-width="1" opacity="0.7"/>
+    <circle cx="300" cy="180" r="5" fill="#a3e635"/>
+    <circle cx="300" cy="420" r="4" fill="#71717a"/>
+    <animateTransform attributeName="transform" type="rotate" from="0 300 300" to="360 300 300" dur="18s" repeatCount="indefinite"/>
+  </g>
+
+  <!-- sculptural core: faceted graphite shard -->
+  <g>
+    <polygon points="300,215 360,300 300,385 240,300" fill="#18181b" stroke="#52525b" stroke-width="1.5"/>
+    <polygon points="300,215 360,300 300,300" fill="#27272a"/>
+    <polygon points="300,215 240,300 300,300" fill="#1f1f23"/>
+    <polygon points="300,385 360,300 300,300" fill="#141416"/>
+    <polygon points="300,385 240,300 300,300" fill="#101012"/>
+    <line x1="300" y1="215" x2="300" y2="385" stroke="#a3e635" stroke-width="1" opacity="0.6">
+      <animate attributeName="opacity" values="0.3;0.8;0.3" dur="4s" repeatCount="indefinite"/>
+    </line>
+    <animateTransform attributeName="transform" type="translate" values="0 0; 0 -8; 0 0" dur="5s" repeatCount="indefinite"/>
+  </g>
+
+  <!-- orbiting satellites -->
+  <g>
+    <circle cx="0" cy="0" r="3" fill="#d9f99d"/>
+    <animateMotion dur="12s" repeatCount="indefinite" path="M300,300 m-220,0 a220,220 0 1,1 440,0 a220,220 0 1,1 -440,0"/>
+  </g>
+  <g>
+    <circle cx="0" cy="0" r="2.5" fill="#84cc16"/>
+    <animateMotion dur="20s" repeatCount="indefinite" path="M300,300 m150,0 a150,150 0 1,0 -300,0 a150,150 0 1,0 300,0"/>
+  </g>
+</svg>

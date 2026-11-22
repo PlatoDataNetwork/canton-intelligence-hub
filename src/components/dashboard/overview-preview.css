@@ -1,4 +1,15 @@
 /* Every selector is isolated to the unapproved preview. */
+.ov-preview .ov-decoration { display:block;pointer-events:none;user-select:none; }
+.ov-preview .ov-decoration img { display:block;width:100%;height:100%;object-fit:contain; }
+.ov-preview .ov-decoration-hero-orbit { position:absolute;right:2%;top:0;width:40%;height:100%;z-index:-1; }
+.ov-preview .ov-decoration-pulse-stats { width:100%;height:70px;opacity:.65; }
+.ov-preview #view .ov-adoption { position:relative; }
+.ov-preview .ov-decoration-evidence-ladder { width:min(100%,600px);height:130px;margin:8px auto 0;opacity:.65; }
+.ov-preview #view .ov-github { position:relative;isolation:isolate; }
+.ov-preview .ov-decoration-network-graph { position:absolute;right:0;top:0;width:38%;height:160px;opacity:.25;z-index:-1; }
+.ov-preview .ov-decorative-divider { height:80px;overflow:hidden; }
+.ov-preview .ov-decoration-wave-chart { width:100%;height:80px;opacity:.45; }
+@media(max-width:600px) { .ov-preview .ov-decoration-hero-orbit { width:70%;opacity:.4; }.ov-preview .ov-decoration-pulse-stats { height:45px; }.ov-preview .ov-decoration-network-graph { width:55%;opacity:.15; } }
 .ov-preview { background:var(--overview-background); color:var(--overview-foreground); }
 .ov-preview #view { color:var(--overview-foreground); max-width:1480px; padding-top:12px; }
 .ov-preview .ov-preview-tools { display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;max-width:1480px;margin:auto;padding:18px 24px 0;color:var(--overview-muted);font-size:12px; }

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 300" width="800" height="300">
+  <defs>
+    <linearGradient id="step" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#27272a"/>
+      <stop offset="100%" stop-color="#18181b"/>
+    </linearGradient>
+    <filter id="lglow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+  </defs>
+
+  <!-- four ascending evidence stages -->
+  <g>
+    <rect x="60" y="220" width="140" height="40" rx="6" fill="url(#step)" stroke="#3f3f46"/>
+    <rect x="240" y="170" width="140" height="90" rx="6" fill="url(#step)" stroke="#3f3f46"/>
+    <rect x="420" y="120" width="140" height="140" rx="6" fill="url(#step)" stroke="#3f3f46"/>
+    <rect x="600" y="70" width="140" height="190" rx="6" fill="url(#step)" stroke="#a3e635" stroke-opacity="0.5"/>
+  </g>
+
+  <!-- rising glow path climbing the stages -->
+  <path d="M130,220 L310,170 L490,120 L670,70" fill="none" stroke="#a3e635" stroke-width="2" stroke-linecap="round" stroke-dasharray="600" stroke-dashoffset="600" filter="url(#lglow)">
+    <animate attributeName="stroke-dashoffset" values="600;0;0;600" keyTimes="0;0.5;0.8;1" dur="6s" repeatCount="indefinite"/>
+  </path>
+
+  <!-- stage markers lighting up in sequence -->
+  <circle cx="130" cy="220" r="6" fill="#a3e635">
+    <animate attributeName="opacity" values="0.2;1;1;0.2" keyTimes="0;0.15;0.8;1" dur="6s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="310" cy="170" r="6" fill="#a3e635">
+    <animate attributeName="opacity" values="0.2;0.2;1;1;0.2" keyTimes="0;0.2;0.35;0.8;1" dur="6s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="490" cy="120" r="6" fill="#a3e635">
+    <animate attributeName="opacity" values="0.2;0.2;1;1;0.2" keyTimes="0;0.35;0.5;0.8;1" dur="6s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="670" cy="70" r="7" fill="#d9f99d" filter="url(#lglow)">
+    <animate attributeName="opacity" values="0.2;0.2;1;1;0.2" keyTimes="0;0.5;0.65;0.8;1" dur="6s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- faint grid -->
+  <g stroke="#1f1f23" stroke-width="1">
+    <line x1="40" y1="260" x2="760" y2="260"/>
+    <line x1="40" y1="200" x2="760" y2="200" stroke-dasharray="2 6"/>
+    <line x1="40" y1="140" x2="760" y2="140" stroke-dasharray="2 6"/>
+    <line x1="40" y1="80" x2="760" y2="80" stroke-dasharray="2 6"/>
+  </g>
+</svg>

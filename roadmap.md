@@ -1,6 +1,7 @@
 # Roadmap
 
 ## Overview preview-only redesign
+- [x] Add the five supplied animated SVG decorations to both preview examples; verify images load, text/links match live Overview, reduced-motion alternatives work and no phone overflow is introduced.
 - [x] Create two isolated graphite design examples using existing Overview nodes, figures, descriptions and actions; navigation and live Overview unchanged.
 - [x] Verify content parity, desktop/mobile rendering, example switching and real links.
 - [ ] Apply a design to the live Overview — awaiting explicit user approval; no live redesign applied.

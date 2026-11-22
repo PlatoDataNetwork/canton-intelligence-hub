@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="600" height="400">
+  <defs>
+    <filter id="nglow" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="3"/>
+    </filter>
+  </defs>
+
+  <!-- connecting lines, gently breathing -->
+  <g stroke="#3f3f46" stroke-width="1">
+    <line x1="120" y1="110" x2="300" y2="200">
+      
+    </line>
+    <line x1="300" y1="200" x2="480" y2="100">
+      
+    </line>
+    <line x1="300" y1="200" x2="460" y2="310">
+      
+    </line>
+    <line x1="120" y1="110" x2="180" y2="300">
+      
+    </line>
+    <line x1="180" y1="300" x2="460" y2="310">
+      
+    </line>
+    <line x1="480" y1="100" x2="460" y2="310" stroke-dasharray="3 6">
+      
+    </line>
+  </g>
+
+  <!-- drifting nodes -->
+  <g>
+    <circle cx="120" cy="110" r="9" fill="#18181b" stroke="#a3e635" stroke-width="1.5"/>
+    <circle cx="120" cy="110" r="3" fill="#a3e635" filter="url(#nglow)"/>
+    
+  </g>
+  <g>
+    <circle cx="300" cy="200" r="13" fill="#18181b" stroke="#a3e635" stroke-width="2"/>
+    <circle cx="300" cy="200" r="5" fill="#d9f99d" filter="url(#nglow)"/>
+    
+  </g>
+  <g>
+    <circle cx="480" cy="100" r="8" fill="#18181b" stroke="#71717a" stroke-width="1.5"/>
+    <circle cx="480" cy="100" r="2.5" fill="#a3e635"/>
+    
+  </g>
+  <g>
+    <circle cx="460" cy="310" r="8" fill="#18181b" stroke="#71717a" stroke-width="1.5"/>
+    <circle cx="460" cy="310" r="2.5" fill="#a3e635"/>
+    
+  </g>
+  <g>
+    <circle cx="180" cy="300" r="7" fill="#18181b" stroke="#52525b" stroke-width="1.5"/>
+    <circle cx="180" cy="300" r="2" fill="#84cc16"/>
+    
+  </g>
+
+  <!-- pulse travelling from center outward -->
+  <circle cx="300" cy="200" r="13" fill="none" stroke="#a3e635" stroke-width="1">
+    
+    
+  </circle>
+</svg>

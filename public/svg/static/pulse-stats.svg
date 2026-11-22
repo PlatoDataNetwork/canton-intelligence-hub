@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 160" width="800" height="160">
+  <defs>
+    <filter id="glow" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="4"/>
+    </filter>
+  </defs>
+
+  <!-- baseline -->
+  <line x1="40" y1="80" x2="760" y2="80" stroke="#27272a" stroke-width="1"/>
+
+  <!-- five pulsing stat nodes -->
+  <g>
+    <circle cx="100" cy="80" r="10" fill="none" stroke="#a3e635" stroke-width="1.5">
+      
+      
+    </circle>
+    <circle cx="100" cy="80" r="5" fill="#a3e635" filter="url(#glow)"/>
+  </g>
+  <g>
+    <circle cx="260" cy="80" r="10" fill="none" stroke="#a3e635" stroke-width="1.5">
+      
+      
+    </circle>
+    <circle cx="260" cy="80" r="5" fill="#a3e635" filter="url(#glow)"/>
+  </g>
+  <g>
+    <circle cx="420" cy="80" r="10" fill="none" stroke="#a3e635" stroke-width="1.5">
+      
+      
+    </circle>
+    <circle cx="420" cy="80" r="5" fill="#a3e635" filter="url(#glow)"/>
+  </g>
+  <g>
+    <circle cx="580" cy="80" r="10" fill="none" stroke="#a3e635" stroke-width="1.5">
+      
+      
+    </circle>
+    <circle cx="580" cy="80" r="5" fill="#a3e635" filter="url(#glow)"/>
+  </g>
+  <g>
+    <circle cx="720" cy="80" r="10" fill="none" stroke="#a3e635" stroke-width="1.5">
+      
+      
+    </circle>
+    <circle cx="720" cy="80" r="5" fill="#a3e635" filter="url(#glow)"/>
+  </g>
+
+  <!-- travelling spark along the baseline -->
+  <circle r="3" fill="#d9f99d" filter="url(#glow)">
+    
+  </circle>
+</svg>
