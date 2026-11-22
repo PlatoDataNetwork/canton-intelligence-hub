@@ -12,8 +12,8 @@ export function ProgramCard({ p, saved, onToggle }: { p: Program; saved: boolean
     <button className="rwc-flip" onClick={() => setFlipped((v) => !v)} aria-label={flipped ? "Show program front" : "Show reward summary"} title={flipped ? "Back" : "Reward summary"}><RefreshCw size={16} /></button>
   );
   const cta = external
-    ? <a href={href} target="_blank" rel="noopener noreferrer" className="rwc-cta">View Program <ArrowRight size={17} /></a>
-    : <a href={href} className="rwc-cta">View Program <ArrowRight size={17} /></a>;
+    ? <a href={href} target="_blank" rel="noopener noreferrer" className="rwc-cta">Go to Rewards Program <ArrowRight size={17} /></a>
+    : <a href={href} className="rwc-cta">Go to Rewards Program <ArrowRight size={17} /></a>;
   return (
     <div className={`rwc${flipped ? " flipped" : ""}`}>
       <div className="rwc-inner">
@@ -22,7 +22,6 @@ export function ProgramCard({ p, saved, onToggle }: { p: Program; saved: boolean
             <div className="rwc-logo">{p.logo ? <LogoImage src={p.logo} alt="" width={48} height={48} /> : <span>{p.company[0]}</span>}</div>
             <div className="rwc-co"><b>{p.company}</b><span>Canton Ecosystem</span></div>
             <span className={`rwc-badge${p.featured ? " feat" : ""}`}>{p.featured && <Star size={12} fill="currentColor" />}{badge}</span>
-            {flip}
           </div>
           <Link to="/rewards/$programId" params={{ programId: p.id }} className="rwc-title">{p.title}</Link>
           <p className="rwc-sum">{p.about}</p>
@@ -38,7 +37,7 @@ export function ProgramCard({ p, saved, onToggle }: { p: Program; saved: boolean
           <div className="rwc-bar"><i style={{ width: `${Math.min(100, Math.round(p.participants / 800))}%` }} /></div>
           <div className="rwc-meta sm"><span><Users size={14} /> {p.participants.toLocaleString()} participants</span>
             <button className={`rwc-bm${saved ? " on" : ""}`} onClick={onToggle} aria-label={saved ? "Remove from watchlist" : "Add to watchlist"}><Bookmark size={16} fill={saved ? "currentColor" : "none"} /></button></div>
-          {cta}
+          <button type="button" className="rwc-cta" onClick={() => setFlipped(true)}>Rewards Program Summary <ArrowRight size={17} /></button>
         </article>
         <article className="rwc-face rwc-back" aria-hidden={!flipped}>
           <div className="rwc-head"><div className="rwc-co"><span className="rwc-eyebrow">Reward Summary</span><b>{p.company}</b></div>{flip}</div>
