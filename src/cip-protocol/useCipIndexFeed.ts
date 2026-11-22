@@ -25,6 +25,8 @@ export function readCipFeedCache(): CacheShape | null {
     if (!raw) return null;
     const j = JSON.parse(raw) as CacheShape;
     if (!Number.isFinite(j?.level) || !Array.isArray(j?.ticks)) return null;
+    // An archived close is never painted on entry by any price surface.
+    if (j.payload?.liveError) return null;
     const cutoff = Date.now() - DAY_MS;
     return { ...j, level: j.level, generated: String(j.generated ?? ""), ticks: j.ticks.filter((p) => Number.isFinite(p?.t) && Number.isFinite(p?.v) && p.t >= cutoff) };
   } catch { return null; }

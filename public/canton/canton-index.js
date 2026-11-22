@@ -3,7 +3,7 @@
   const API = '/api/public/canton-index';
   let data, pending, range = 90, mode = 'day';
   // Seed from the feed cache written by the React index page so the level paints instantly on revisit.
-  try { const c = JSON.parse(localStorage.getItem('cip-index-feed-v1') || 'null'); if (c?.payload?.constituents) data = { loaded: Date.now(), value: c.payload, seeded: true }; } catch (e) {}
+  try { const c = JSON.parse(localStorage.getItem('cip-index-feed-v1') || 'null'); if (c?.payload?.constituents && !c.payload.liveError) data = { loaded: Date.now(), value: c.payload, seeded: true }; } catch (e) {}
   const load = () => {
     if (data && !data.seeded && Date.now() - data.loaded < 15000) return Promise.resolve(data.value);
     pending ||= fetch(API, { signal: AbortSignal.timeout(10000) }).then(async r => {
@@ -11,7 +11,7 @@
       // Keep a live level under 10 minutes old rather than reverting to the archived close.
       if (j.liveError && data && !data.seeded && !data.value.liveError && Date.now() - data.loaded < 600000) return data.value;
       data = { loaded: Date.now(), value: j };
-      try {
+      if (!j.liveError) try {
         const old = JSON.parse(localStorage.getItem('cip-index-feed-v1') || 'null');
         localStorage.setItem('cip-index-feed-v1', JSON.stringify({ level: j.currentLevel, generated: j.generated, payload: j, ticks: old?.ticks || [] }));
       } catch (e) {}
