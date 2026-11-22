@@ -182,6 +182,7 @@
   }
   function renderArticle(item) {
     const body = $('#feedArticleBody'); if (!body || !item) return;
+    if (item.sourceType === 'github' || item.kind === 'github') { const f = ghFacts.get(ghRepoOf(item)); if (f) renderGithubFacts(item, f); return; }
     if (state.articleLoading) {
       body.innerHTML = '<div class="feed-article-skeleton" aria-busy="true" aria-label="Loading article"><i></i><i></i><i></i><i></i></div>';
       return;
@@ -209,8 +210,30 @@
     clearTimeout(warmTimer);
     warmTimer = setTimeout(async () => { for (const it of rows.slice(0, 8)) { if (!root || !root.isConnected) return; await prefetchArticle(it); } }, 300);
   }
+  const ghFacts = new Map();
+  function ghRepoOf(item) { const m = String(item.url || '').match(/github\.com\/([^/?#]+)\/([^/?#]+)/i); return item.repo || (m ? `${m[1]}/${m[2]}` : ''); }
+  function renderGithubFacts(item, f) {
+    const body = $('#feedArticleBody'); if (!body || articleFor !== item.id) return;
+    if (!f) { body.innerHTML = '<div class="feed-article-skeleton" aria-busy="true" aria-label="Loading GitHub facts"><i></i><i></i><i></i></div>'; return; }
+    const d = v => v ? new Date(v).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' }) : '—';
+    const n = v => v == null ? '—' : Number(v).toLocaleString();
+    const r = f.repo || {}, rows = [['Repository', `<a href="https://github.com/${esc(f.name)}" target="_blank" rel="noopener noreferrer">${esc(f.name)}</a>`], ['Language', esc(r.language || '—')], ['Stars', n(r.stargazers_count)], ['Forks', n(r.forks_count)], ['Open issues', n(r.open_issues_count)], ['Last push', d(r.pushed_at)]];
+    const commits = (f.commits || []).slice(0, 5).map(c => `<li><a href="${esc(c.html_url)}" target="_blank" rel="noopener noreferrer">${esc(String(c.commit?.message || '').split('\n')[0].slice(0, 110))}</a><span> — ${esc(c.commit?.author?.name || c.author?.login || '')}, ${d(c.commit?.author?.date)}</span></li>`).join('');
+    body.innerHTML = `<div class="feed-article-markdown">${r.description ? `<p>${esc(r.description)}</p>` : ''}<table><tbody>${rows.map(([k, v]) => `<tr><th style="text-align:left;padding-right:16px">${k}</th><td>${v}</td></tr>`).join('')}</tbody></table>${commits ? `<h3>Latest commits</h3><ul>${commits}</ul>` : ''}</div>`;
+  }
+  async function loadGithubFacts(item) {
+    const name = ghRepoOf(item); state.articleLoading = false; state.articleError = '';
+    if (!name) { const body = $('#feedArticleBody'); if (body) body.innerHTML = ''; return; }
+    if (ghFacts.has(name)) return renderGithubFacts(item, ghFacts.get(name));
+    renderGithubFacts(item, null);
+    const get = u => fetch(u, { headers: { Accept: 'application/vnd.github+json' } }).then(r => r.ok ? r.json() : null).catch(() => null);
+    const [repo, commits] = await Promise.all([get(`https://api.github.com/repos/${name}`), get(`https://api.github.com/repos/${name}/commits?per_page=5`)]);
+    const f = { name, repo: repo || { description: item.description }, commits: Array.isArray(commits) ? commits : [] };
+    ghFacts.set(name, f); renderGithubFacts(item, f);
+  }
   async function loadArticle(item, force = false) {
     if (!item) return;
+    if (item.sourceType === 'github' || item.kind === 'github') { if (articleController) articleController.abort(); articleFor = item.id; state.article = null; return loadGithubFacts(item); }
     if (articleController) articleController.abort();
     articleFor = item.id; state.article = null; state.articleError = '';
     const cached = force ? null : cachedArticle(item.url);
