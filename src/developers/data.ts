@@ -4,7 +4,7 @@ import { queryOptions } from "@tanstack/react-query";
 export type DevRepo = [string, number, number, string, string];
 export type Developer = { id: string; name: string; aka: string[]; commits: number; c365: number; first: string; last: string; months: number; repos: DevRepo[] };
 export type Repo = { n: string; d: string; l: string; s: number; f: number; o: string; u: string; st: string; m: number | null; day: number[]; c: number; k: number };
-export type DevData = { generated: string; dailyEnd: string; developers: Developer[]; repos: Record<string, Repo> };
+export type DevData = { generated: string; pulled?: string; dailyEnd: string; developers: Developer[]; repos: Record<string, Repo> };
 
 export const developersQuery = queryOptions({
   queryKey: ["developers"],
@@ -18,10 +18,13 @@ export const developersQuery = queryOptions({
     try {
       const s = await fetch("/api/public/github-snapshots");
       if (s.ok) {
-        const fresh = await s.json() as { repos: Record<string, [number, number, string]> };
+        const fresh = await s.json() as { repos: Record<string, [number, number, string]>; details?: Record<string, { d: string | null; l: string | null; p: string }>; latest?: string };
+        if (fresh.latest) data.pulled = fresh.latest.slice(0, 10);
         for (const repo of Object.values(data.repos)) {
           const live = fresh.repos[repo.n.toLowerCase()];
           if (live) { repo.s = live[0]; repo.f = live[1]; }
+          const det = fresh.details?.[repo.n.toLowerCase()];
+          if (det) { if (det.d) repo.d = det.d; if (det.l) repo.l = det.l; }
         }
       }
     } catch { /* static snapshot numbers remain */ }

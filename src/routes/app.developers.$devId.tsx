@@ -107,7 +107,7 @@ function DeveloperProfile() {
           </div>
           <nav className="dv-years" aria-label="Year">{["all", ...view.years].map((y) => <button key={y} className={year === y ? "on" : ""} onClick={() => setYear(y)}>{y === "all" ? "All" : y}</button>)}</nav>
         </div>
-        <p className="dv-foot">{yearCommits.toLocaleString()} commits shown. Source: tracked Canton repositories, snapshot {data.generated}.</p>
+        <p className="dv-foot">{yearCommits.toLocaleString()} commits shown. Source: tracked Canton repositories, snapshot {data.generated}{data.pulled ? `; stars, forks and activity pulled from GitHub daily, last pull ${data.pulled}` : ""}.</p>
       </main>
     </div>
   </div>;

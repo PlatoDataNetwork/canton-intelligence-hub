@@ -65,6 +65,6 @@ function DevelopersPage() {
       </Link>;
     })}</div>
     {rows.length > limit && <button className="dv-more" onClick={() => setLimit(limit + 60)}>Show more ({(rows.length - limit).toLocaleString()} left)</button>}
-    <p className="dv-foot">Source: commit history of tracked Canton repositories, snapshot {data.generated}. Up to 40 top contributors are recorded per repository; names come from commit authors.</p>
+    <p className="dv-foot">Source: commit history of tracked Canton repositories, snapshot {data.generated}{data.pulled ? `; stars, forks and activity pulled from GitHub daily, last pull ${data.pulled}` : ""}. Up to 40 top contributors are recorded per repository; names come from commit authors.</p>
   </div>;
 }
