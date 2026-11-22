@@ -6,7 +6,7 @@ import { HeaderVoucher } from "@/components/dashboard/VoucherOrb";
 import { supabase } from "@/integrations/supabase/client";
 import { currentLang, ensureTranslator, setLanguage } from "@/lib/translate";
 import { LANGUAGES } from "@/lib/languages";
-import { Input } from "@/components/ui/input";
+import { HeaderSearch } from "@/components/site/HeaderSearch";
 
 const CSS = `
 .partner-bar{position:relative;z-index:70;background:#0a0a0a;border-bottom:1px solid #232327;color-scheme:dark;zoom:var(--z,1)}
@@ -231,17 +231,7 @@ export function PartnerBar() {
           <BrandMark size={24} />
         </a>
         <span className="pb-spacer" />
-        <form
-          className="pb-search"
-          role="search"
-          onSubmit={(e) => {
-            e.preventDefault();
-            const q = new FormData(e.currentTarget).get("q");
-            sendCiCommand({ type: "ci:cmd", cmd: "search", q: String(q ?? "").trim() });
-          }}
-        >
-          <Input name="q" type="search" placeholder="Search" aria-label="Search the dashboard" />
-        </form>
+        <HeaderSearch dashboard />
         <button type="button" className="pb-agent" data-ow-agent="" aria-haspopup="dialog" aria-expanded="false" title="Ask the Canton Analyst">Analyst <i aria-hidden="true" /></button>
         <div className="pb-group">
           <div className="pb-lang" ref={langRef}>

@@ -1,182 +1,107 @@
 import { useEffect, useRef, useState } from "react";
 import { Search, ArrowRight, CornerDownLeft } from "lucide-react";
 import { algoliaQuery, hitHref, type AlgoliaHit } from "@/lib/algolia";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 
-type Group = { key: string; label: string; items: AlgoliaHit[] };
-const ORDER: [string, string][] = [
-  ["page", "Pages"],
-  ["project", "Projects"],
-  ["story", "Intelligence"],
-  ["research", "Research"],
-  ["repo", "Repositories"],
-  ["news", "News"],
-];
+const CATEGORIES = [
+  ["", "All"], ["project", "Projects"], ["story", "Intelligence"],
+  ["research", "Research & white papers"], ["page", "Pages"],
+] as const;
+const ORDER = [["page", "Pages & sections"], ["project", "Project Registry"],
+  ["story", "Intelligence"], ["research", "Research & white papers"],
+  ["repo", "Repositories"], ["news", "News"]] as const;
 
-function groupHits(hits: AlgoliaHit[]): Group[] {
-  const by: Record<string, AlgoliaHit[]> = {};
-  for (const h of hits) {
-    const k = String(h.type ?? "");
-    if (!by[k]) by[k] = [];
-    by[k].push(h);
-  }
-  return ORDER.filter(([k]) => by[k]?.length).map(([k, label]) => ({ key: k, label, items: by[k] ?? [] }));
-}
-
-/** Algolia-powered search box for the public site header, branded with the site theme. */
-export function HeaderSearch({ fullWidth = false }: { fullWidth?: boolean }) {
+/** One browser-only Algolia search experience for public and dashboard headers. */
+export function HeaderSearch({ fullWidth = false, dashboard = false }: { fullWidth?: boolean; dashboard?: boolean }) {
   const [q, setQ] = useState("");
   const [open, setOpen] = useState(false);
+  const [category, setCategory] = useState("");
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(false);
   const [hits, setHits] = useState<AlgoliaHit[]>([]);
   const [active, setActive] = useState(-1);
-  const rootRef = useRef<HTMLDivElement>(null);
   const seq = useRef(0);
+  const inputRef = useRef<HTMLInputElement>(null);
+  const resultsRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const term = q.trim();
-    if (term.length < 2) {
-      setHits([]);
-      setLoading(false);
-      setActive(-1);
-      return;
-    }
-    setLoading(true);
     const id = ++seq.current;
-    const t = setTimeout(() => {
-      algoliaQuery({
-        query: term,
-        hitsPerPage: 12,
-        attributesToRetrieve: ["type", "name", "desc", "kind", "published", "stars", "href", "external"],
+    if (!open) return;
+    setLoading(true);
+    setError(false);
+    setActive(-1);
+    const timer = setTimeout(() => {
+      algoliaQuery({ query: q.trim(), hitsPerPage: 40,
+        ...(category ? { filters: `type:${category}` } : {}),
+        attributesToRetrieve: ["type", "name", "desc", "kind", "published", "href", "external"],
         attributesToHighlight: ["name", "desc"],
-      })
-        .then((j) => {
-          if (id !== seq.current) return;
-          setHits(j.hits);
-          setActive(-1);
-          setLoading(false);
-        })
-        .catch(() => {
-          if (id !== seq.current) return;
-          setHits([]);
-          setLoading(false);
-        });
-    }, 180);
-    return () => clearTimeout(t);
-  }, [q]);
+      }).then((result) => {
+        if (id !== seq.current) return;
+        setHits(result.hits);
+        setLoading(false);
+      }).catch(() => {
+        if (id !== seq.current) return;
+        setHits([]);
+        setError(true);
+        setLoading(false);
+      });
+    }, q ? 180 : 0);
+    return () => { clearTimeout(timer); seq.current++; };
+  }, [q, open, category]);
 
+  const groups = ORDER.map(([key, label]) => ({ key, label, items: hits.filter(h => h.type === key) })).filter(g => g.items.length);
+  const flat = groups.flatMap(g => g.items);
   useEffect(() => {
-    const onDoc = (e: MouseEvent) => {
-      if (rootRef.current && !rootRef.current.contains(e.target as Node)) setOpen(false);
-    };
-    document.addEventListener("mousedown", onDoc);
-    return () => document.removeEventListener("mousedown", onDoc);
-  }, []);
-
-  const groups = groupHits(hits);
-  const flat = groups.flatMap((g) => g.items);
-  const showPanel = open && q.trim().length >= 2;
-
-  const go = (h: AlgoliaHit) => {
-    const { to, external } = hitHref(h);
+    if (active >= 0) resultsRef.current?.querySelector(`[data-result="${active}"]`)?.scrollIntoView({ block: "nearest" });
+  }, [active]);
+  const go = (hit: AlgoliaHit) => {
+    const { to, external } = hitHref(hit);
     setOpen(false);
-    setQ("");
     if (external) window.open(to, "_blank", "noopener,noreferrer");
     else window.location.assign(to);
   };
-
-  const seeAll = () => {
-    const term = q.trim();
-    if (!term) return;
-    setOpen(false);
-    setQ("");
-    window.location.assign(`/app/search?q=${encodeURIComponent(term)}`);
-  };
-
-  const onKey = (e: React.KeyboardEvent) => {
-    if (e.key === "Escape") {
-      setOpen(false);
-      (e.target as HTMLElement).blur();
-      return;
-    }
-    if (!showPanel) return;
-    if (e.key === "ArrowDown") {
-      e.preventDefault();
-      setActive((a) => Math.min(a + 1, flat.length - 1));
-    } else if (e.key === "ArrowUp") {
-      e.preventDefault();
-      setActive((a) => Math.max(a - 1, -1));
-    } else if (e.key === "Enter") {
-      e.preventDefault();
-      const h = active >= 0 ? flat[active] : undefined;
-      if (h) go(h);
-      else seeAll();
-    }
-  };
-
-  let rowIndex = -1;
-
+  const seeAll = () => window.location.assign(`/app/search?q=${encodeURIComponent(q.trim())}`);
+  let index = -1;
   return (
-    <div className={`site-search${fullWidth ? " full" : ""}`} ref={rootRef} role="search">
-      <Search size={15} className="site-search-icon" aria-hidden="true" />
-      <input
-        type="search"
-        value={q}
-        placeholder="Search projects, research, news…"
-        aria-label="Search Canton Signals"
-        autoComplete="off"
-        spellCheck={false}
-        onChange={(e) => {
-          setQ(e.target.value);
-          setOpen(true);
-        }}
-        onFocus={() => setOpen(true)}
-        onKeyDown={onKey}
-      />
-      {showPanel && (
-        <div className="site-search-panel" role="listbox" aria-label="Search results">
-          {loading && <div className="site-search-note">Searching…</div>}
-          {!loading && flat.length === 0 && (
-            <div className="site-search-note">
-              No matches for “{q.trim()}”. <button type="button" onClick={seeAll}>Try the full search →</button>
-            </div>
-          )}
-          {!loading &&
-            groups.map((g) => (
-              <div key={g.key} className="site-search-group">
-                <div className="site-search-group-label">{g.label}</div>
-                {g.items.map((h) => {
-                  rowIndex += 1;
-                  const i = rowIndex;
-                  const name = h._highlightResult?.name?.value ?? String(h.name ?? "");
-                  const desc = h._highlightResult?.desc?.value ?? String(h.desc ?? "");
-                  return (
-                    <button
-                      key={h.objectID}
-                      type="button"
-                      role="option"
-                      aria-selected={i === active}
-                      className={`site-search-hit${i === active ? " on" : ""}`}
-                      onMouseEnter={() => setActive(i)}
-                      onClick={() => go(h)}
-                    >
-                      <span className="site-search-hit-name" dangerouslySetInnerHTML={{ __html: name }} />
-                      {desc && <span className="site-search-hit-desc" dangerouslySetInnerHTML={{ __html: desc }} />}
-                      <span className="site-search-hit-meta">
-                        {g.key === "repo" && h.stars ? `${h.stars.toLocaleString()} ★` : h.kind ? h.kind.replace(/_/g, " ") : ""}
-                        <ArrowRight size={13} aria-hidden="true" />
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
-            ))}
-          {!loading && flat.length > 0 && (
-            <button type="button" className="site-search-all" onClick={seeAll}>
-              See all results for “{q.trim()}” <CornerDownLeft size={13} aria-hidden="true" />
-            </button>
-          )}
+    <Dialog open={open} onOpenChange={setOpen}>
+      <div className={`site-search${fullWidth ? " full" : ""}${dashboard ? " dashboard-search" : ""}`}>
+        <Button variant="ghost" className="search-launch" aria-label="Search Canton Signals" aria-haspopup="dialog" onClick={() => setOpen(true)}>
+          <Search size={16} aria-hidden="true" /><span>Search Canton Signals…</span>
+        </Button>
+      </div>
+      <DialogContent className="canton-search-dialog" aria-describedby={undefined} onOpenAutoFocus={event => { event.preventDefault(); inputRef.current?.focus(); }}>
+        <header className="search-modal-header"><DialogTitle>Canton Signals <span>Search</span></DialogTitle></header>
+        <div className="search-modal-input">
+          <Input ref={inputRef} type="search" value={q} placeholder="Search projects, intelligence, research…" aria-label="Search all Canton Signals content" autoComplete="off" spellCheck={false}
+            aria-controls="canton-search-results" aria-activedescendant={active >= 0 ? `canton-result-${active}` : undefined}
+            onChange={event => setQ(event.target.value)} onKeyDown={event => {
+              if (event.key === "ArrowDown") { event.preventDefault(); setActive(a => Math.min(a + 1, flat.length - 1)); }
+              if (event.key === "ArrowUp") { event.preventDefault(); setActive(a => Math.max(a - 1, -1)); }
+              if (event.key === "Enter") { event.preventDefault(); const hit = flat[active]; if (hit) go(hit); else if (q.trim()) seeAll(); }
+            }} />
         </div>
-      )}
-    </div>
+        <nav className="search-categories" aria-label="Search categories">
+          {CATEGORIES.map(([key, label]) => <Button key={key} variant="ghost" className={category === key ? "selected" : ""} aria-pressed={category === key} onClick={() => setCategory(key)}>{label}</Button>)}
+        </nav>
+        <div className="search-modal-results" ref={resultsRef} id="canton-search-results" role="listbox" aria-label="Search results" aria-busy={loading}>
+          {loading ? <div className="search-modal-note" role="status">Searching…</div> : error ? <div className="search-modal-note" role="alert">Search is temporarily unavailable. Please try again.</div> : flat.length === 0 ? <div className="search-modal-note">No results for “{q.trim()}”.</div> : groups.map(group => (
+            <section key={group.key} className="search-result-group" role="group" aria-label={group.label}>
+              <h2>{group.label}<span>{group.items.length}</span></h2>
+              {group.items.map(hit => {
+                const i = ++index;
+                return <Button key={hit.objectID} variant="ghost" id={`canton-result-${i}`} data-result={i} role="option" aria-selected={active === i} className={`search-result${active === i ? " active" : ""}`} onMouseEnter={() => setActive(i)} onClick={() => go(hit)}>
+                  <span className="search-result-text"><strong dangerouslySetInnerHTML={{ __html: hit._highlightResult?.name?.value ?? String(hit.name ?? "") }} />
+                    {hit.desc && <span dangerouslySetInnerHTML={{ __html: hit._highlightResult?.desc?.value ?? hit.desc }} />}</span>
+                  <ArrowRight size={18} aria-hidden="true" />
+                </Button>;
+              })}
+            </section>
+          ))}
+        </div>
+        <footer className="search-modal-footer"><span>Powered by Algolia</span><Button variant="ghost" onClick={seeAll}>See all results<CornerDownLeft size={15} /></Button></footer>
+      </DialogContent>
+    </Dialog>
   );
 }
