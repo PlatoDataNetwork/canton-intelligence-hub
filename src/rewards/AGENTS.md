@@ -1,0 +1,1 @@
+- Catalog in programs.ts is curated (official links only); submissions insert into reward_submissions for review; watchlist is per-browser.
