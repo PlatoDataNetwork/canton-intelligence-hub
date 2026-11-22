@@ -34,10 +34,24 @@ a.pb-agent:hover{border-color:#e6ff6a;color:#f2f2f3}
 .pb-orb-btn{padding:0;border:0;background:none}
 .pb-orb-btn:hover{border:0;background:none}
 .pb-orb{display:block;width:24px;height:24px;border-radius:50%;animation:pb-orb-pulse 3s ease-in-out infinite}
-.pb-orb svg{display:block;width:24px;height:24px;animation:pb-orb-hue 14s linear infinite}
+.pb-orb svg{display:block;width:24px;height:24px;animation:pb-orb-hue 40s ease-in-out infinite}
 .pb-orb-btn:hover .pb-orb{transform:scale(1.15)}
-@keyframes pb-orb-pulse{0%,100%{box-shadow:0 0 3px 1px rgba(230,255,106,.28)}50%{box-shadow:0 0 8px 2px rgba(230,255,106,.45)}}
-@keyframes pb-orb-hue{from{filter:hue-rotate(0deg)}to{filter:hue-rotate(360deg)}}
+@keyframes pb-orb-pulse{0%,100%{box-shadow:0 0 3px 1px rgba(255,255,255,.09)}50%{box-shadow:0 0 8px 2px rgba(255,255,255,.18)}}
+/* Slow colour walk through the brand orb: lime -> deep pink -> red -> burgundy ->
+   neon cyan -> blue -> orange -> green -> back to lime. Each shade holds briefly,
+   then eases into the next. Values were solved so the hue-rotate/saturate/brightness
+   chain lands on the intended shade of the lime (#e6ff6a) artwork. */
+@keyframes pb-orb-hue{
+  0%,4%{filter:hue-rotate(0deg) saturate(1) brightness(1) drop-shadow(0 0 5px rgba(230,255,106,.5))}
+  12.5%,16.5%{filter:hue-rotate(254deg) saturate(2.6) brightness(.75) drop-shadow(0 0 6px rgba(255,20,147,.55))}
+  25%,29%{filter:hue-rotate(282deg) saturate(2.6) brightness(.65) drop-shadow(0 0 6px rgba(238,0,0,.5))}
+  37.5%,41.5%{filter:hue-rotate(264deg) saturate(1.6) brightness(.45) drop-shadow(0 0 5px rgba(125,0,32,.6))}
+  50%,54%{filter:hue-rotate(77deg) saturate(2.2) brightness(1.1) drop-shadow(0 0 6px rgba(0,255,240,.5))}
+  62.5%,66.5%{filter:hue-rotate(164deg) saturate(2.6) brightness(.75) drop-shadow(0 0 6px rgba(30,91,255,.5))}
+  75%,79%{filter:hue-rotate(314deg) saturate(2.6) brightness(.9) drop-shadow(0 0 6px rgba(255,138,0,.5))}
+  87.5%,91.5%{filter:hue-rotate(63deg) saturate(1.6) brightness(.75) drop-shadow(0 0 6px rgba(0,200,83,.5))}
+  100%{filter:hue-rotate(0deg) saturate(1) brightness(1) drop-shadow(0 0 5px rgba(230,255,106,.5))}
+}
 @media (prefers-reduced-motion:reduce){.pb-orb,.pb-orb svg{animation:none}}
 .pb-profile{position:relative}
 .pb-profile-btn{font:700 13px Inter,sans-serif;color:#0b0b0c;background:#e6ff6a;border-color:#e6ff6a;border-radius:50%}
