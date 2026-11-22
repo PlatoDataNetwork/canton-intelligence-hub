@@ -83,6 +83,13 @@
 }
 
 :root {
+  --overview-background: oklch(0.15 0.002 285);
+  --overview-foreground: oklch(0.95 0.002 285);
+  --overview-muted: oklch(0.73 0.005 285);
+  --overview-dim: oklch(0.52 0.005 285);
+  --overview-border: oklch(0.27 0.003 285);
+  --overview-surface: oklch(0.21 0.003 285);
+  --overview-lime: oklch(0.96 0.17 117);
   --chart-menu-background: oklch(0.18 0.003 285);
   --chart-menu-foreground: oklch(0.96 0.003 285);
   --chart-menu-border: oklch(0.3 0.003 285);

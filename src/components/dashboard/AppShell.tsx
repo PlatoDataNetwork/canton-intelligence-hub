@@ -6,6 +6,10 @@ import { ConstituentPricingOverlay } from "@/cip-protocol/ConstituentPricingOver
 import { installBridge, startLegacy, goLegacy } from "./legacy-host";
 import { NAV_GROUPS, NAV_ICONS, NATIVE_PAGES, navKey } from "./nav";
 import "./dashboard.css";
+import { Button } from '@/components/ui/button';
+import { observeOverview } from './overview-preview';
+import overviewArt from '@/assets/overview-graphite.webp.asset.json';
+import './overview-preview.css';
 
 const LEGACY_PATHS: Record<string, string> = { spotlight: "showcase" };
 
@@ -29,11 +33,20 @@ export function AppShell({ children }: { children: ReactNode }) {
   const location = useLocation();
   const native = isNativePath(location.pathname);
   const current = framePath(location.pathname, location.searchStr || "");
-  const active = navKey(current);
+  const overviewPreview = location.pathname === '/app/overview-preview';
+  const active = overviewPreview ? '' : navKey(current);
+  const [overviewDesign, setOverviewDesign] = useState<'atlas' | 'ledger'>('atlas');
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const hostRef = useRef<HTMLDivElement>(null);
   const [legacyOn, setLegacyOn] = useState(!native);
+
+  useEffect(() => {
+    if (!overviewPreview || !hostRef.current) return;
+    const view = hostRef.current.querySelector<HTMLElement>('#view');
+    if (!view) return;
+    return observeOverview(view, overviewArt.url);
+  }, [overviewPreview, legacyOn]);
 
   useEffect(() => {
     installBridge({ push: (h) => router.history.push(h), replace: (h) => router.history.replace(h) });
@@ -94,7 +107,9 @@ export function AppShell({ children }: { children: ReactNode }) {
       <div className="ci-scrim" onClick={() => setMobileOpen(false)} />
       <div className="ci-main">
         <div className="ci-tape"><ConstituentPricingOverlay><TickerTape /></ConstituentPricingOverlay></div>
-        {legacyOn && <div ref={hostRef} className="ci-page ci-host" onClick={onHostClick} style={{ display: native ? "none" : undefined }}><main id="view"><div className="loading-slot" data-loading="" /></main><div className="tip" id="tip" /></div>}
+        {legacyOn && <div ref={hostRef} className={`ci-page ci-host${overviewPreview ? ` ov-preview ov-${overviewDesign}` : ''}`} onClick={onHostClick} style={{ display: native ? "none" : undefined }}>
+          {overviewPreview && <div className="ov-preview-tools"><span>Overview · Preview only · Awaiting approval</span><div className="ov-options" aria-label="Overview design examples"><Button variant="outline" size="sm" aria-pressed={overviewDesign === 'atlas'} onClick={() => setOverviewDesign('atlas')}>01 Evidence Atlas</Button><Button variant="outline" size="sm" aria-pressed={overviewDesign === 'ledger'} onClick={() => setOverviewDesign('ledger')}>02 Graphite Ledger</Button></div></div>}
+          <main id="view"><div className="loading-slot" data-loading="" /></main><div className="tip" id="tip" /></div>}
         {native && <div className="ci-page">{children}</div>}
       </div>
       <AgentFab />

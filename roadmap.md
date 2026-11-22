@@ -1,5 +1,10 @@
 # Roadmap
 
+## Overview preview-only redesign
+- [x] Create two isolated graphite design examples using existing Overview nodes, figures, descriptions and actions; navigation and live Overview unchanged.
+- [x] Verify content parity, desktop/mobile rendering, example switching and real links.
+- [ ] Apply a design to the live Overview — awaiting explicit user approval; no live redesign applied.
+
 ## Index hero buttons and light-screen polish (Bryan, 21 Nov 2026)
 - [x] Order hero buttons Ecosystem, Signals, Whitepaper; Ecosystem colored; remove arrows.
 - [x] Price tape on a dark background in both site themes.
