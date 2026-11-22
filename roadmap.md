@@ -78,6 +78,7 @@
 - [x] Remove the GitHub metric row (Stars (CoinGecko), Forks, Commits · 4 weeks, Merged PRs, Contributors, Closed / total issues) from the pricing overlays; the live GitHub profile and repository list stay.
 
 ## Algolia header search (amjadkhatri, 22 Nov 2026)
+- [x] Resize shared click-to-open search to a compact standard dialog; verified real results from public desktop/mobile, native Registry, legacy Overview, imported SIP and old /registry headers. Local page filters and the dedicated full-results page stay separate.
 - [x] Branded Algolia search box in the public site header (desktop) and menu drawer (mobile): grouped results (Pages, Projects, Intelligence, Research, Repositories, News), keyboard navigation, "see all" to /app/search.
 - [x] Extended scripts/algolia-sync.mjs with intelligence stories (931 from the snapshot) and 23 site pages; fixed research docs source (now the public/canton/research catalogs); synced 9,043 records.
 - [x] Verified in the preview: typing, groups, keyboard open, see-all, mobile drawer.
