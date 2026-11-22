@@ -18,7 +18,7 @@ const HEADER_LINKS = [
   { to: "/app/analyst", label: "Ask", app: true },
   { to: "/app/graph", label: "MindMap", app: true },
   { to: "/api-docs", label: "API" },
-  { to: "https://rewards.canton.w3ai.io", label: "Rewards", app: true, ext: true },
+  { to: "/rewards", label: "Rewards" },
 ] as const;
 
 const LINKS = [

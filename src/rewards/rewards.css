@@ -1,0 +1,22 @@
+.rw{max-width:1200px;margin:0 auto;padding:40px 24px 80px}
+.rw-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:28px 0}
+.rw-stat,.rw-card,.rw-panel{background:var(--s-card,rgba(255,255,255,.03));border:1px solid var(--s-line,rgba(255,255,255,.1));border-radius:14px}
+.rw-stat{padding:16px 18px}.rw-stat b{display:block;font-size:26px;color:var(--s-lime,#e6ff6a)}.rw-stat span{font-size:13px;opacity:.7}
+.rw-search{width:100%;height:46px;border-radius:12px;padding:0 16px;font-size:15px;background:transparent;color:inherit;border:1px solid var(--s-line,rgba(255,255,255,.15))}
+.rw-search:focus{outline:2px solid var(--s-lime,#e6ff6a);outline-offset:1px}
+.rw-pills{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 24px}
+.rw-pill{border:1px solid var(--s-line,rgba(255,255,255,.15));border-radius:999px;padding:6px 14px;font-size:13px;background:transparent;color:inherit;cursor:pointer}
+.rw-pill.on{background:var(--s-lime,#e6ff6a);color:#0b0b0c;border-color:transparent}
+.rw-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.rw-card{padding:18px;display:flex;flex-direction:column;gap:10px}
+.rw-card h3{font-size:17px;margin:0}.rw-card p{font-size:14px;opacity:.8;margin:0;flex:1}
+.rw-row{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;opacity:.85}
+.rw-tag{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--s-lime,#e6ff6a)}
+.rw-bm{background:none;border:0;color:inherit;cursor:pointer;opacity:.8}.rw-bm.on{color:var(--s-lime,#e6ff6a);opacity:1}
+.rw-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:10px;padding:9px 14px;font-size:14px;font-weight:600;border:1px solid var(--s-line,rgba(255,255,255,.2));color:inherit;background:transparent;cursor:pointer;text-decoration:none}
+.rw-btn.primary{background:var(--s-lime,#e6ff6a);color:#0b0b0c;border-color:transparent}
+.rw-panel{padding:22px;margin-bottom:16px}.rw-panel h2{font-size:18px;margin:0 0 10px}
+.rw-form{display:grid;grid-template-columns:1fr 1fr;gap:14px}.rw-form label{display:flex;flex-direction:column;gap:6px;font-size:13px}
+.rw-form .full{grid-column:1/-1}.rw-form input,.rw-form textarea{border-radius:10px;padding:10px 12px;font:inherit;font-size:14px;background:transparent;color:inherit;border:1px solid var(--s-line,rgba(255,255,255,.15))}
+@media(max-width:900px){.rw-grid{grid-template-columns:1fr 1fr}.rw-stats{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.rw-grid,.rw-form{grid-template-columns:1fr}}

@@ -134,13 +134,13 @@ function RootShell({ children }: { children: ReactNode }) {
   );
 }
 
-const SITE_PATHS = new Set(["/", "/about", "/ecosystem", "/research", "/feed", "/intelligence", "/intelligence-preview", "/cipx-index", "/community", "/api-docs", "/disclaimer", "/proposal", "/tour", "/ask", "/signals", "/projects"]);
+const SITE_PATHS = new Set(["/", "/about", "/ecosystem", "/research", "/feed", "/intelligence", "/intelligence-preview", "/cipx-index", "/community", "/api-docs", "/disclaimer", "/proposal", "/tour", "/ask", "/signals", "/projects", "/rewards"]);
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const { pathname } = useLocation();
   const clean = pathname.replace(/\/$/, "") || "/";
-  const isSite = SITE_PATHS.has(clean) || clean.startsWith("/feed/") || clean.startsWith("/intelligence/") || clean.startsWith("/projects/");
+  const isSite = SITE_PATHS.has(clean) || clean.startsWith("/feed/") || clean.startsWith("/intelligence/") || clean.startsWith("/projects/") || clean.startsWith("/rewards/");
 
   const bare = clean === "/signal-wave";
 

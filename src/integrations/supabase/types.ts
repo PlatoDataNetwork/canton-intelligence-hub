@@ -925,6 +925,51 @@ export type Database = {
           },
         ]
       }
+      reward_submissions: {
+        Row: {
+          contact_email: string
+          created_at: string
+          description: string
+          end_date: string | null
+          id: string
+          participation_url: string
+          program_name: string
+          project_name: string
+          project_website: string
+          reward_details: string | null
+          start_date: string | null
+          status: string
+        }
+        Insert: {
+          contact_email: string
+          created_at?: string
+          description: string
+          end_date?: string | null
+          id?: string
+          participation_url: string
+          program_name: string
+          project_name: string
+          project_website: string
+          reward_details?: string | null
+          start_date?: string | null
+          status?: string
+        }
+        Update: {
+          contact_email?: string
+          created_at?: string
+          description?: string
+          end_date?: string | null
+          id?: string
+          participation_url?: string
+          program_name?: string
+          project_name?: string
+          project_website?: string
+          reward_details?: string | null
+          start_date?: string | null
+          status?: string
+        }
+        Relationships: []
+      }
       route_seo_overrides: {
         Row: {
           created_at: string

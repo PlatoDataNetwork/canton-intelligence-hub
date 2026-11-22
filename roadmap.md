@@ -82,3 +82,4 @@
 - [x] Branded Algolia search box in the public site header (desktop) and menu drawer (mobile): grouped results (Pages, Projects, Intelligence, Research, Repositories, News), keyboard navigation, "see all" to /app/search.
 - [x] Extended scripts/algolia-sync.mjs with intelligence stories (931 from the snapshot) and 23 site pages; fixed research docs source (now the public/canton/research catalogs); synced 9,043 records.
 - [x] Verified in the preview: typing, groups, keyboard open, see-all, mobile drawer.
+- [x] Rewards marketplace inside site at /rewards

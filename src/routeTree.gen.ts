@@ -56,6 +56,9 @@ import { Route as FeedSlugRouteImport } from './routes/feed_.$slug'
 import { Route as IntelligenceSlugRouteImport } from './routes/intelligence_.$slug'
 import { Route as ProjectsIndexRouteImport } from './routes/projects.index'
 import { Route as ProjectsSlugRouteImport } from './routes/projects.$slug'
+import { Route as RewardsIndexRouteImport } from './routes/rewards.index'
+import { Route as RewardsProgramIdRouteImport } from './routes/rewards.$programId'
+import { Route as RewardsSubmitRouteImport } from './routes/rewards.submit'
 import { Route as ApiPublicAgentProxyRouteImport } from './routes/api/public/agent-proxy'
 import { Route as ApiPublicAgentsRouteImport } from './routes/api/public/agents'
 import { Route as ApiPublicAnalystChatRouteImport } from './routes/api/public/analyst-chat'
@@ -337,6 +340,21 @@ const ProjectsSlugRoute = ProjectsSlugRouteImport.update({
   path: '/$slug',
   getParentRoute: () => ProjectsRoute,
 } as any)
+const RewardsIndexRoute = RewardsIndexRouteImport.update({
+  id: '/rewards/',
+  path: '/rewards/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RewardsProgramIdRoute = RewardsProgramIdRouteImport.update({
+  id: '/rewards/$programId',
+  path: '/rewards/$programId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RewardsSubmitRoute = RewardsSubmitRouteImport.update({
+  id: '/rewards/submit',
+  path: '/rewards/submit',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicAgentProxyRoute = ApiPublicAgentProxyRouteImport.update({
   id: '/api/public/agent-proxy',
   path: '/api/public/agent-proxy',
@@ -606,8 +624,11 @@ export interface FileRoutesByFullPath {
   '/feed/$slug': typeof FeedSlugRoute
   '/intelligence/$slug': typeof IntelligenceSlugRoute
   '/projects/$slug': typeof ProjectsSlugRoute
+  '/rewards/$programId': typeof RewardsProgramIdRoute
+  '/rewards/submit': typeof RewardsSubmitRoute
   '/app/': typeof AppIndexRoute
   '/projects/': typeof ProjectsIndexRoute
+  '/rewards/': typeof RewardsIndexRoute
   '/api/public/agent-proxy': typeof ApiPublicAgentProxyRoute
   '/api/public/agents': typeof ApiPublicAgentsRoute
   '/api/public/analyst-chat': typeof ApiPublicAnalystChatRoute
@@ -697,8 +718,11 @@ export interface FileRoutesByTo {
   '/feed/$slug': typeof FeedSlugRoute
   '/intelligence/$slug': typeof IntelligenceSlugRoute
   '/projects/$slug': typeof ProjectsSlugRoute
+  '/rewards/$programId': typeof RewardsProgramIdRoute
+  '/rewards/submit': typeof RewardsSubmitRoute
   '/app': typeof AppIndexRoute
   '/projects': typeof ProjectsIndexRoute
+  '/rewards': typeof RewardsIndexRoute
   '/api/public/agent-proxy': typeof ApiPublicAgentProxyRoute
   '/api/public/agents': typeof ApiPublicAgentsRoute
   '/api/public/analyst-chat': typeof ApiPublicAnalystChatRoute
@@ -791,8 +815,11 @@ export interface FileRoutesById {
   '/feed_/$slug': typeof FeedSlugRoute
   '/intelligence_/$slug': typeof IntelligenceSlugRoute
   '/projects/$slug': typeof ProjectsSlugRoute
+  '/rewards/$programId': typeof RewardsProgramIdRoute
+  '/rewards/submit': typeof RewardsSubmitRoute
   '/app/': typeof AppIndexRoute
   '/projects/': typeof ProjectsIndexRoute
+  '/rewards/': typeof RewardsIndexRoute
   '/api/public/agent-proxy': typeof ApiPublicAgentProxyRoute
   '/api/public/agents': typeof ApiPublicAgentsRoute
   '/api/public/analyst-chat': typeof ApiPublicAnalystChatRoute
@@ -886,8 +913,11 @@ export interface FileRouteTypes {
     | '/feed/$slug'
     | '/intelligence/$slug'
     | '/projects/$slug'
+    | '/rewards/$programId'
+    | '/rewards/submit'
     | '/app/'
     | '/projects/'
+    | '/rewards/'
     | '/api/public/agent-proxy'
     | '/api/public/agents'
     | '/api/public/analyst-chat'
@@ -977,8 +1007,11 @@ export interface FileRouteTypes {
     | '/feed/$slug'
     | '/intelligence/$slug'
     | '/projects/$slug'
+    | '/rewards/$programId'
+    | '/rewards/submit'
     | '/app'
     | '/projects'
+    | '/rewards'
     | '/api/public/agent-proxy'
     | '/api/public/agents'
     | '/api/public/analyst-chat'
@@ -1070,8 +1103,11 @@ export interface FileRouteTypes {
     | '/feed_/$slug'
     | '/intelligence_/$slug'
     | '/projects/$slug'
+    | '/rewards/$programId'
+    | '/rewards/submit'
     | '/app/'
     | '/projects/'
+    | '/rewards/'
     | '/api/public/agent-proxy'
     | '/api/public/agents'
     | '/api/public/analyst-chat'
@@ -1145,6 +1181,9 @@ export interface RootRouteChildren {
   ApiAgentRoute: typeof ApiAgentRoute
   FeedSlugRoute: typeof FeedSlugRoute
   IntelligenceSlugRoute: typeof IntelligenceSlugRoute
+  RewardsProgramIdRoute: typeof RewardsProgramIdRoute
+  RewardsSubmitRoute: typeof RewardsSubmitRoute
+  RewardsIndexRoute: typeof RewardsIndexRoute
   ApiPublicAgentProxyRoute: typeof ApiPublicAgentProxyRoute
   ApiPublicAgentsRoute: typeof ApiPublicAgentsRoute
   ApiPublicAnalystChatRoute: typeof ApiPublicAnalystChatRoute
@@ -1508,6 +1547,27 @@ declare module '@tanstack/react-router' {
       fullPath: '/projects/$slug'
       preLoaderRoute: typeof ProjectsSlugRouteImport
       parentRoute: typeof ProjectsRoute
+    }
+    '/rewards/': {
+      id: '/rewards/'
+      path: '/rewards'
+      fullPath: '/rewards/'
+      preLoaderRoute: typeof RewardsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/rewards/$programId': {
+      id: '/rewards/$programId'
+      path: '/rewards/$programId'
+      fullPath: '/rewards/$programId'
+      preLoaderRoute: typeof RewardsProgramIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/rewards/submit': {
+      id: '/rewards/submit'
+      path: '/rewards/submit'
+      fullPath: '/rewards/submit'
+      preLoaderRoute: typeof RewardsSubmitRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/api/public/agent-proxy': {
       id: '/api/public/agent-proxy'
@@ -1934,6 +1994,9 @@ const rootRouteChildren: RootRouteChildren = {
   ApiAgentRoute: ApiAgentRoute,
   FeedSlugRoute: FeedSlugRoute,
   IntelligenceSlugRoute: IntelligenceSlugRoute,
+  RewardsProgramIdRoute: RewardsProgramIdRoute,
+  RewardsSubmitRoute: RewardsSubmitRoute,
+  RewardsIndexRoute: RewardsIndexRoute,
   ApiPublicAgentProxyRoute: ApiPublicAgentProxyRoute,
   ApiPublicAgentsRoute: ApiPublicAgentsRoute,
   ApiPublicAnalystChatRoute: ApiPublicAnalystChatRoute,
