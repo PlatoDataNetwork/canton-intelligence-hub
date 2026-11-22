@@ -18,7 +18,7 @@ const CSS = `
 .partner-bar .brand-name b{color:#fff}
 .partner-bar .brand-name i{color:#9e9e9e}
 .pb-spacer{flex:1}
-.pb-agent{display:inline-flex;align-items:center;gap:8px;height:34px;flex:none;padding:0 14px;border:1px solid #2e2e34;border-radius:999px;background:#111113;color:#f2f2f3;font:500 11px Helvetica,Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+.pb-agent{display:inline-flex;align-items:center;gap:8px;height:34px;flex:none;padding:0 14px;border:1px solid #2e2e34;border-radius:999px;background:#111113;color:#f2f2f3;font:500 11px Inter,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
 .pb-agent:hover{border-color:#e6ff6a}
 .pb-agent i{width:7px;height:7px;border-radius:50%;background:oklch(0.78 0.2 150)}
 .pb-search{display:flex;align-items:center;gap:8px;flex:0 1 340px;min-width:0;height:34px;padding:0;border:1px solid #2e2e34;border-radius:8px;background:#111113;color:#7d7d86}

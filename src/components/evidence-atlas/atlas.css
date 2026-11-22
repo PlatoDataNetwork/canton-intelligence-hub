@@ -3,7 +3,7 @@
  --atlas-bg:#0b0b0c; --atlas-surface:#111113; --atlas-hover:#191a1d; --atlas-ink:#f2f2ee;
  --atlas-muted:#a8a8b0; --atlas-faint:#6e6e76; --atlas-line:#232327; --atlas-accent:#e6ff6a;
  --atlas-plane-light:#9ca29d; --atlas-wire:#7f8780; --atlas-shadow:0 14px 40px #0009;
- --atlas-font:'Arial','Helvetica Neue',sans-serif; --atlas-mono:'Courier New',monospace;
+ --atlas-font:Inter,system-ui,-apple-system,sans-serif; --atlas-mono:Inter,system-ui,-apple-system,sans-serif;
  --atlas-header:52px; --atlas-sidebar:180px;
  color:var(--atlas-ink); background:var(--atlas-bg); min-height:100vh; font:15px/1.5 var(--atlas-font); letter-spacing:0; color-scheme:dark;
 }
