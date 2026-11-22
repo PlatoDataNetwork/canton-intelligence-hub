@@ -18,15 +18,20 @@ const parse = (d: string | null) => (d ? Date.parse(d.split(" - ").pop()!) || 0 
 function Rewards() {
   const [q, setQ] = useState(""); const [cat, setCat] = useState<string>("All"); const [sort, setSort] = useState("featured");
   const [onlySaved, setOnlySaved] = useState(false);
+  const [status, setStatus] = useState("All"); const [diff, setDiff] = useState("All"); const [company, setCompany] = useState("All");
+  const companies = useMemo(() => [...new Set(PROGRAMS.map((p) => p.company))].sort((a, b) => a.localeCompare(b)), []);
+  const filtersOn = cat !== "All" || status !== "All" || diff !== "All" || company !== "All" || q !== "";
+  const clear = () => { setCat("All"); setStatus("All"); setDiff("All"); setCompany("All"); setQ(""); };
   const [saved, setSaved] = useSaved();
   useEffect(() => { const f = () => setOnlySaved(location.hash === "#watchlist"); f(); addEventListener("hashchange", f); return () => removeEventListener("hashchange", f); }, []);
   const list = useMemo(() => {
-    const l = PROGRAMS.filter((p) => (cat === "All" || p.category === cat) && (!onlySaved || saved[p.id]) &&
+    const l = PROGRAMS.filter((p) => (cat === "All" || p.category === cat) && (status === "All" || (status === "Live" ? isLive(p) : p.status === status)) &&
+      (diff === "All" || p.difficulty === diff) && (company === "All" || p.company === company) && (!onlySaved || saved[p.id]) &&
       `${p.company} ${p.title} ${p.about} ${p.reward}`.toLowerCase().includes(q.toLowerCase()));
     const rank = (s: string) => (s === "Ended" ? 1 : 0);
     return l.sort((a, b) => sort === "popular" ? b.participants - a.participants : sort === "newest" ? parse(b.dates) - parse(a.dates)
       : rank(a.status) - rank(b.status) || Number(b.featured) - Number(a.featured) || parse(b.dates) - parse(a.dates));
-  }, [q, cat, sort, onlySaved, saved]);
+  }, [q, cat, sort, onlySaved, saved, status, diff, company]);
   const savedCount = Object.keys(saved).length;
   const stats = [
     { i: Layers, v: PROGRAMS.length, l: "Reward Programs" },
@@ -52,6 +57,13 @@ function Rewards() {
         <div className="rw-filter" id="programs">
           <label className="rw-searchw"><Search size={18} /><input className="rw-search" placeholder="Search programs, projects, or keywords..." value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search programs" /></label>
           <div className="rw-pills">{CATEGORIES.map((c) => { const I = ICONS[c] ?? Gift; return <button key={c} className={`rw-pill${c === cat ? " on" : ""}`} onClick={() => setCat(c)}>{c !== "All" && <I size={16} />}{c}</button>; })}</div>
+        </div>
+        <div className="rw-subfilters" role="group" aria-label="Filter programs">
+          <label className="rw-sort">Status:<select value={status} onChange={(e) => setStatus(e.target.value)}>{["All", "Live", "Active", "Ending Soon", "Ended"].map((v) => <option key={v} value={v}>{v === "Live" ? "Live (active + ending soon)" : v}</option>)}</select></label>
+          <label className="rw-sort">Difficulty:<select value={diff} onChange={(e) => setDiff(e.target.value)}>{["All", "Easy", "Medium", "Hard"].map((v) => <option key={v}>{v}</option>)}</select></label>
+          <label className="rw-sort">Company:<select value={company} onChange={(e) => setCompany(e.target.value)}><option>All</option>{companies.map((c) => <option key={c}>{c}</option>)}</select></label>
+          <span className="rw-count">{list.length} of {PROGRAMS.length} programs</span>
+          {filtersOn && <button className="rw-clear" onClick={clear}>Clear filters</button>}
         </div>
         <div className="rw-sechead">
           <div><h3>{onlySaved ? "My Watchlist" : "Reward Programs"}</h3><p>Discover and participate in opportunities across the Canton Network.</p></div>
