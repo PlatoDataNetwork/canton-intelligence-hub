@@ -13,6 +13,7 @@ import { fitClampedText } from "@/lib/fit-lines";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { IntelStoryContent, type IntelArticle } from "@/components/site/IntelStoryContent";
 import { getIntelArticle } from "@/lib/intel-article.functions";
+import { IntelFlipCard } from "@/components/site/IntelFlipCard";
 import SNAPSHOT from "@/data/intel-snapshot.json";
 import "@/components/site/intelligence.css";
 
@@ -168,7 +169,9 @@ export function IntelligencePage({ app = false }: { app?: boolean }) {
               <span>Page {page} of {pages}</span>
             </div>
             <div ref={cardsRef} className={view === "grid" ? "intel-grid" : "intel-list"}>
-              {shown.map((i) => (
+              {shown.map((i) => view === "grid" ? (
+                <IntelFlipCard key={`${view}-${i.id}-${i.description}`} i={i} kind={KIND[i.source_type] || i.source_type} when={short(dateOf(i))} href={href(i)} onExpand={() => setOpenItem(i)} />
+              ) : (
                 <div key={`${view}-${i.id}-${i.description}`} className="intel-card">
                   <a className="intel-card-link" href={href(i)} aria-label={i.title}>
                     <Meta i={i} />
