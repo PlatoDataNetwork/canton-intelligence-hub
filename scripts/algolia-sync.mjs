@@ -17,11 +17,13 @@ const github = read('github.json');
 const ghProjects = read('github-projects.json');
 const spotlights = JSON.parse(readFileSync(new URL('../public/canton/research/spotlights.json', import.meta.url), 'utf8'));
 
-// RESEARCH_DOCS lives in public/canton/app.js; extract the literal entries.
-const appJs = readFileSync(new URL('../public/canton/app.js', import.meta.url), 'utf8');
-const docsBlock = appJs.match(/const RESEARCH_DOCS = \[([\s\S]*?)\n\s*\];/)[1];
-const researchDocs = [...docsBlock.matchAll(/\{ id: '([^']+)', href: '([^']+)', kind: '([^']+)', date: '([^']+)', author: '[^']*', title: ("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'), desc: ("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*')/g)]
-  .map(m => ({ id: m[1], href: m[2], kind: m[3], title: m[4].slice(1, -1).replace(/\\'/g, "'"), desc: m[5].slice(1, -1).replace(/\\'/g, "'") }));
+// Research articles live in the shared catalogs under public/canton/research/.
+import { readdirSync } from 'node:fs';
+const researchDir = new URL('../public/canton/research/', import.meta.url);
+const researchDocs = readdirSync(researchDir)
+  .filter(f => f.endsWith('.json') && f !== 'spotlights.json')
+  .flatMap(f => JSON.parse(readFileSync(new URL(f, researchDir), 'utf8')))
+  .map(d => ({ id: d.id, href: '#/research/' + d.id, kind: d.kind || 'Research article', title: d.title, desc: d.desc || '' }));
 
 const ghOwners = new Set(Object.keys(github.orgs || {}).map(o => o.toLowerCase()));
 const ghByProject = ghProjects.projects || ghProjects;
@@ -83,7 +85,51 @@ for (const s of spotlights) {
   });
 }
 
-console.log(`Built ${records.length} records (${researchDocs.length} research docs, ${spotlights.length} spotlights)`);
+// Intelligence stories from the signal feed snapshot (src/data/intel-snapshot.json).
+const intel = JSON.parse(readFileSync(new URL('../src/data/intel-snapshot.json', import.meta.url), 'utf8'));
+const slugOf = t => t.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 90).replace(/-+$/, '') || 'story'; // same as src/lib/feed-slug.ts
+for (const s of intel) {
+  records.push({
+    objectID: 'story:' + s.id,
+    type: 'story',
+    name: s.title,
+    desc: String(s.description || '').slice(0, 300),
+    stars: 0,
+    href: '/intelligence/' + slugOf(s.title),
+  });
+}
+
+// Site pages, so the header search can jump to sections directly.
+const PAGES = [
+  ['/', 'Home', 'Canton Signals overview'],
+  ['/about', 'About', 'About Canton Signals'],
+  ['/research', 'Research', 'Research articles and deep dives'],
+  ['/intelligence', 'Intelligence', 'Signal feed stories and briefings'],
+  ['/projects', 'Projects', 'Project Registry'],
+  ['/signals', 'Signals', 'Canton Signals'],
+  ['/api-docs', 'API', 'API documentation'],
+  ['/disclaimer', 'Disclaimer', 'Disclosure and DMCA'],
+  ['/cip-index', 'CIPX Index', 'Canton Index overview'],
+  ['/app/index', 'CIPX Index dashboard', 'Live index pricing and charts'],
+  ['/app/registry', 'Registry dashboard', 'Projects, sectors and momentum'],
+  ['/app/validators', 'Validators', 'Validator and super validator rankings'],
+  ['/app/developers', 'Developers', 'Developer directory and activity'],
+  ['/app/feed', 'Signal Feed', 'Live Canton signal stream'],
+  ['/app/calendar', 'Calendar', 'Canton ecosystem events'],
+  ['/app/community', 'Community', 'Community links and channels'],
+  ['/app/analyst', 'Ask the Analyst', 'AI analyst chat'],
+  ['/app/graph', 'MindMap', 'Ecosystem graph'],
+  ['/app/showcase', 'Showcase', 'Company profiles'],
+  ['/app/whitepapers', 'White papers', 'White paper library'],
+  ['/app/backtest', 'Backtest', 'Index backtesting'],
+  ['/app/explorer', 'Explorer', 'Canton network explorer'],
+  ['/app/search', 'Search', 'Full search page'],
+];
+for (const [href, name, desc] of PAGES) {
+  records.push({ objectID: 'page:' + href, type: 'page', name, desc, stars: 0, href });
+}
+
+console.log(`Built ${records.length} records (${researchDocs.length} research docs, ${spotlights.length} spotlights, ${intel.length} stories, ${PAGES.length} pages)`);
 
 async function api(path, method, body) {
   const res = await fetch(GATEWAY + path, {

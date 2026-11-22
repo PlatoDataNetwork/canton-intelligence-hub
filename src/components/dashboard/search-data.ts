@@ -1,11 +1,9 @@
 import { NAV_GROUPS } from "./nav";
+import { ALGOLIA } from "@/lib/algolia";
 
 export type Filters = { q: string; type: string; cat: string; git: string; field: string; sort: string; kind: string; exact: boolean };
 export type Hit = { name: string; desc: string; href: string; kind: string; published: string; stars: number; git?: boolean; external: boolean };
 export type Results = { projects: Hit[]; research: Hit[]; repos: Hit[]; news: Hit[]; counts: { projects: number; research: number; repos: number; news: number } };
-
-/** Public search-only key restricted to the "canton" index (see scripts/algolia-sync.mjs). */
-const ALGOLIA = { app: "QJ6HNLBSO1", key: "c82c4791f07a59b9990a22bf5ba31ed6", index: "canton" };
 
 export async function algoliaSearch(F: Filters): Promise<Results> {
   const filters: string[] = [];

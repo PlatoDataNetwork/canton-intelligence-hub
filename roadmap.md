@@ -76,3 +76,8 @@
 ## Pricing stream + overlay cleanup (Bryan, 21 Nov 2026)
 - [x] Pricing stream text 1.5x larger (21px symbols/prices, 18px names/changes) on a 66px band; verified on legacy and native dashboard pages.
 - [x] Remove the GitHub metric row (Stars (CoinGecko), Forks, Commits · 4 weeks, Merged PRs, Contributors, Closed / total issues) from the pricing overlays; the live GitHub profile and repository list stay.
+
+## Algolia header search (amjadkhatri, 22 Nov 2026)
+- [x] Branded Algolia search box in the public site header (desktop) and menu drawer (mobile): grouped results (Pages, Projects, Intelligence, Research, Repositories, News), keyboard navigation, "see all" to /app/search.
+- [x] Extended scripts/algolia-sync.mjs with intelligence stories (931 from the snapshot) and 23 site pages; fixed research docs source (now the public/canton/research catalogs); synced 9,043 records.
+- [x] Verified in the preview: typing, groups, keyboard open, see-all, mobile drawer.

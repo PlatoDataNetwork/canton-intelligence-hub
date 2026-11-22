@@ -6,6 +6,7 @@ import { LangMenu } from "@/components/site/LangMenu";
 import { AgentFab } from "@/agent/AgentFab";
 import { AgentLauncher } from "@/agent/AgentLauncher";
 import { BrandMark } from "@/components/BrandMark";
+import { HeaderSearch } from "@/components/site/HeaderSearch";
 import "@/agent/agent.css";
 import { useScrollMotion } from "@/components/site/useScrollMotion";
 
@@ -57,6 +58,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
             )}
           </nav>
           <div className="site-actions">
+            <HeaderSearch />
             <span className="site-pill">
               Genesis <i className="site-dot" />
             </span>
@@ -75,6 +77,9 @@ export function SiteLayout({ children }: { children: ReactNode }) {
         <>
           <div className="site-drawer-backdrop" aria-hidden="true" onClick={() => setMenu(false)} />
           <nav className="site-drawer" onClick={(e) => (e.target as Element).closest("a") && setMenu(false)}>
+              <div onClick={(e) => e.stopPropagation()}>
+                <HeaderSearch fullWidth />
+              </div>
               {HEADER_LINKS.map((l) =>
                 "app" in l ? <a key={l.to} href={l.to} {...("ext" in l ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{l.label}</a> : <Link key={l.to} to={l.to} activeProps={{ className: "active" }}>{l.label}</Link>,
               )}
