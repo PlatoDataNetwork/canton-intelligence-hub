@@ -145,14 +145,34 @@ async function dueRepos(limit: number): Promise<string[]> {
 export async function runRepoSync(): Promise<{ refreshed: number; failed: number; remaining: number }> {
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
   const batch = await dueRepos(REPO_BATCH);
+  const { hashId } = await import("./feed-sync.server");
+  const sources = (await import("./feed-sources.json")).default as { github: { login: string; projectIds: string[] }[] };
+  const owners = new Map(sources.github.map((o) => [o.login.toLowerCase(), o.projectIds]));
+  const prev = new Map<string, string>();
+  if (batch.length) {
+    const { data: old } = await supabaseAdmin.from("github_repo_snapshots").select("full_name, payload").in("full_name", batch.map((n) => n.toLowerCase()));
+    for (const r of old ?? []) prev.set(r.full_name, String((r.payload as { pushed?: string }).pushed ?? ""));
+  }
+  const feedRows: Record<string, unknown>[] = [];
   const results = await Promise.all(batch.map(async (n) => {
     try {
       const payload = await fetchRepo(n);
       if (!payload) return false;
+      // New pushes to a tracked Canton repository become Signal Feed stories.
+      const pushed = String(payload["pushed"] ?? ""), before = prev.get(n.toLowerCase());
+      const recent = Date.now() - Date.parse(pushed) < 7 * 86_400_000;
+      if (pushed && recent && (before === undefined || Date.parse(pushed) > Date.parse(before || "0"))) {
+        const owner = n.split("/")[0]!.toLowerCase();
+        feedRows.push({ id: hashId(`ghrepo:${n.toLowerCase()}:${pushed}`), url: `${payload["url"] ?? `https://github.com/${n}`}/commits`, title: `${n}: new commits pushed`, description: String(payload["description"] ?? "").slice(0, 400), host: "github.com", source_type: "github", project_ids: owners.get(owner) ?? [], published_at: pushed, meta: { repo: n, event: "RepoPush", login: n.split("/")[0], via: "repo-sync" } });
+      }
       await supabaseAdmin.from("github_repo_snapshots").upsert({ full_name: n.toLowerCase(), payload: payload as import("@/integrations/supabase/types").Json, fetched_at: new Date().toISOString() });
       return true;
     } catch { return false; }
   }));
+  if (feedRows.length) {
+    const { error } = await supabaseAdmin.from("feed_items").upsert(feedRows as never, { onConflict: "id" });
+    if (error) console.error("Repo feed upsert failed:", error.message);
+  }
   const refreshed = results.filter(Boolean).length;
   const remaining = (await dueRepos(10_000)).length;
   console.log(`GitHub repo sync: refreshed ${refreshed}, failed ${results.length - refreshed}, ${remaining} still due`);
