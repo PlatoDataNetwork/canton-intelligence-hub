@@ -1,7 +1,7 @@
 /** Dashboard sidebar groups: [path under /app, label]. Mirrors the static dashboard's menu. */
 export const NAV_GROUPS: Array<[string, Array<[string, string]>]> = [
   ['Ecosystem', [['', 'Overview'], ['registry', 'Registry'], ['showcase', 'Showcase'], ['universe', 'Galaxy'], ['graph', 'MindMap'], ['network', 'Graph']]],
-  ['Assistant', [['feed', 'Signals'], ['analyst', 'Analyst']]],
+  ['Assistant', [['feed', 'Signals'], ['analyst', 'Analyst'], ['rewards', 'Rewards']]],
   ['Markets & Chain', [['index', 'CIPX Index'], ['explorer', 'Explorer'], ['validators', 'Validators'], ['roadmap', 'Roadmap']]],
   ['Analytics', [['divergence', 'Divergence'], ['github', 'GitHub'], ['developers', 'Developers']]],
   ['Signals & Events', [['adoption', 'Adoption'], ['intelligence', 'Intelligence'], ['calendar', 'Calendar'], ['community', 'Community']]],
@@ -40,11 +40,12 @@ export const NAV_ICONS: Record<string, string> = {
   deck: '<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4"/><path d="M8 21h8"/><path d="m10 7 5 3-5 3z"/>',
   roadmap: '<path d="M3 6h4l3 4h4l3-4h4"/><circle cx="5" cy="18" r="2"/><circle cx="12" cy="18" r="2"/><circle cx="19" cy="18" r="2"/><path d="M5 16v-6M12 16v-6M19 16v-6"/>',
   analyst: '<path d="M21 14a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M12 7.2 13 9.7l2.5 1-2.5 1-1 2.5-1-2.5L8.5 10.7 11 9.7z"/>',
+  rewards: '<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/>',
   method: '<path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/>'
 };
 
 /** Dashboard pages rendered natively in React; everything else still loads the legacy view. */
-export const NATIVE_PAGES = new Set(["whitepapers", "research", "showcase", "calendar", "feed", "search", "registry", "backtest", "index", "cip-sentiment", "cip-index", "cipx-index", "cip-media", "cip-stack", "cip-oracle", "validators", "developers", "deck", "intelligence", "roadmap", "analyst"]);
+export const NATIVE_PAGES = new Set(["whitepapers", "research", "showcase", "calendar", "feed", "search", "registry", "backtest", "index", "cip-sentiment", "cip-index", "cipx-index", "cip-media", "cip-stack", "cip-oracle", "validators", "developers", "deck", "intelligence", "roadmap", "analyst", "rewards"]);
 
 /**
  * Which sidebar entry a dashboard path belongs to.

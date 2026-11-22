@@ -1,1 +1,1 @@
-- Reward catalog is the scraped snapshot src/rewards/programs.json (no third-party directory branding); cards link to each company's official site and flip to show the reward summary; /rewards uses its own RewardsShell, not SiteLayout.
+- Reward catalog is the scraped snapshot src/rewards/programs.json (no third-party directory branding); cards link to each company's official site and flip to show the reward summary; the board lives at /app/rewards inside AppShell (/rewards redirects; rewards.canton.w3ai.io root redirects there); detail/submit pages still use RewardsShell.

@@ -143,6 +143,10 @@ function RootComponent() {
   const isSite = SITE_PATHS.has(clean) || clean.startsWith("/feed/") || clean.startsWith("/intelligence/") || clean.startsWith("/projects/") || clean.startsWith("/rewards/");
 
   const bare = clean === "/signal-wave";
+  // rewards.canton.w3ai.io opens the in-app Rewards page.
+  useEffect(() => {
+    if (location.hostname.startsWith("rewards.") && clean === "/") location.replace("/app/rewards");
+  }, [clean]);
 
   if (bare) {
     return (

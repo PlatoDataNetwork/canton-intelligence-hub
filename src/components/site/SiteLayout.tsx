@@ -15,20 +15,17 @@ const HEADER_LINKS = [
   { to: "/app/index", label: "CIPX Index", app: true },
   { to: "/research", label: "Research" },
   { to: "/intelligence", label: "Intelligence" },
-  { to: "/app/analyst", label: "Ask", app: true },
-  { to: "/app/graph", label: "MindMap", app: true },
   { to: "/api-docs", label: "API" },
-  { to: "/rewards", label: "Rewards" },
 ] as const;
 
 const LINKS = [
-  ...HEADER_LINKS.slice(0, 5),
+  ...HEADER_LINKS.slice(0, 4),
   { to: "/projects", label: "Projects" },
   { to: "/signals", label: "Signals" },
   { to: "/app/calendar", label: "Calendar", app: true },
   { to: "/app/community", label: "Community", app: true },
   { to: "/disclaimer", label: "Disclaimer" },
-  ...HEADER_LINKS.slice(5),
+  ...HEADER_LINKS.slice(4),
 ] as const;
 
 export function SiteLayout({ children }: { children: ReactNode }) {

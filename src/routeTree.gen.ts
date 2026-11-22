@@ -49,6 +49,7 @@ import { Route as AppOverviewRouteImport } from './routes/app.overview'
 import { Route as AppOverviewOriginalRouteImport } from './routes/app.overview-original'
 import { Route as AppOverviewPreviewRouteImport } from './routes/app.overview-preview'
 import { Route as AppRegistryRouteImport } from './routes/app.registry'
+import { Route as AppRewardsRouteImport } from './routes/app.rewards'
 import { Route as AppRoadmapRouteImport } from './routes/app.roadmap'
 import { Route as AppSearchRouteImport } from './routes/app.search'
 import { Route as AppValidatorsRouteImport } from './routes/app.validators'
@@ -303,6 +304,11 @@ const AppOverviewPreviewRoute = AppOverviewPreviewRouteImport.update({
 const AppRegistryRoute = AppRegistryRouteImport.update({
   id: '/registry',
   path: '/registry',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppRewardsRoute = AppRewardsRouteImport.update({
+  id: '/rewards',
+  path: '/rewards',
   getParentRoute: () => AppRoute,
 } as any)
 const AppRoadmapRoute = AppRoadmapRouteImport.update({
@@ -618,6 +624,7 @@ export interface FileRoutesByFullPath {
   '/app/overview-original': typeof AppOverviewOriginalRoute
   '/app/overview-preview': typeof AppOverviewPreviewRoute
   '/app/registry': typeof AppRegistryRoute
+  '/app/rewards': typeof AppRewardsRoute
   '/app/roadmap': typeof AppRoadmapRoute
   '/app/search': typeof AppSearchRoute
   '/app/validators': typeof AppValidatorsRoute
@@ -712,6 +719,7 @@ export interface FileRoutesByTo {
   '/app/overview-original': typeof AppOverviewOriginalRoute
   '/app/overview-preview': typeof AppOverviewPreviewRoute
   '/app/registry': typeof AppRegistryRoute
+  '/app/rewards': typeof AppRewardsRoute
   '/app/roadmap': typeof AppRoadmapRoute
   '/app/search': typeof AppSearchRoute
   '/app/validators': typeof AppValidatorsRoute
@@ -809,6 +817,7 @@ export interface FileRoutesById {
   '/app/overview-original': typeof AppOverviewOriginalRoute
   '/app/overview-preview': typeof AppOverviewPreviewRoute
   '/app/registry': typeof AppRegistryRoute
+  '/app/rewards': typeof AppRewardsRoute
   '/app/roadmap': typeof AppRoadmapRoute
   '/app/search': typeof AppSearchRoute
   '/app/validators': typeof AppValidatorsRoute
@@ -907,6 +916,7 @@ export interface FileRouteTypes {
     | '/app/overview-original'
     | '/app/overview-preview'
     | '/app/registry'
+    | '/app/rewards'
     | '/app/roadmap'
     | '/app/search'
     | '/app/validators'
@@ -1001,6 +1011,7 @@ export interface FileRouteTypes {
     | '/app/overview-original'
     | '/app/overview-preview'
     | '/app/registry'
+    | '/app/rewards'
     | '/app/roadmap'
     | '/app/search'
     | '/app/validators'
@@ -1097,6 +1108,7 @@ export interface FileRouteTypes {
     | '/app/overview-original'
     | '/app/overview-preview'
     | '/app/registry'
+    | '/app/rewards'
     | '/app/roadmap'
     | '/app/search'
     | '/app/validators'
@@ -1499,6 +1511,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppRegistryRouteImport
       parentRoute: typeof AppRoute
     }
+    '/app/rewards': {
+      id: '/app/rewards'
+      path: '/rewards'
+      fullPath: '/app/rewards'
+      preLoaderRoute: typeof AppRewardsRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/app/roadmap': {
       id: '/app/roadmap'
       path: '/roadmap'
@@ -1896,6 +1915,7 @@ interface AppRouteChildren {
   AppOverviewOriginalRoute: typeof AppOverviewOriginalRoute
   AppOverviewPreviewRoute: typeof AppOverviewPreviewRoute
   AppRegistryRoute: typeof AppRegistryRoute
+  AppRewardsRoute: typeof AppRewardsRoute
   AppRoadmapRoute: typeof AppRoadmapRoute
   AppSearchRoute: typeof AppSearchRoute
   AppValidatorsRoute: typeof AppValidatorsRoute
@@ -1931,6 +1951,7 @@ const AppRouteChildren: AppRouteChildren = {
   AppOverviewOriginalRoute: AppOverviewOriginalRoute,
   AppOverviewPreviewRoute: AppOverviewPreviewRoute,
   AppRegistryRoute: AppRegistryRoute,
+  AppRewardsRoute: AppRewardsRoute,
   AppRoadmapRoute: AppRoadmapRoute,
   AppSearchRoute: AppSearchRoute,
   AppValidatorsRoute: AppValidatorsRoute,
