@@ -1,9 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
 import { z } from "zod";
-import { SiteLayout, meta } from "@/components/site/SiteLayout";
+import { meta } from "@/components/site/SiteLayout";
+import { RewardsShell } from "@/rewards/RewardsShell";
 import { supabase } from "@/integrations/supabase/client";
-import "@/rewards/rewards.css";
 
 export const Route = createFileRoute("/rewards/submit")({
   head: () => meta("List Your Program | Infiniti Rewards", "Submit a Canton ecosystem reward program for review and listing on Infiniti Rewards."),
@@ -30,7 +30,7 @@ function Submit() {
     if (error) { setErr("Couldn't send — please try again."); setState("idle"); } else setState("done");
   }
   return (
-    <SiteLayout>
+    <RewardsShell>
       <div className="rw" style={{ maxWidth: 820 }}>
         <Link to="/rewards" style={{ fontSize: 14, opacity: .7 }}>← All programs</Link>
         <h1 className="site-h1" style={{ textAlign: "left", marginTop: 16 }}>List your program</h1>
@@ -50,6 +50,6 @@ function Submit() {
             <div className="full"><button className="rw-btn primary" disabled={state === "sending"}>{state === "sending" ? "Sending…" : "Submit for review"}</button></div>
           </form>)}
       </div>
-    </SiteLayout>
+    </RewardsShell>
   );
 }

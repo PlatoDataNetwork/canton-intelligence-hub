@@ -1,1 +1,1 @@
-- Catalog in programs.ts is curated (official links only); submissions insert into reward_submissions for review; watchlist is per-browser.
+- Reward catalog is the scraped snapshot src/rewards/programs.json (no third-party directory branding); cards link to each company's official site and flip to show the reward summary; /rewards uses its own RewardsShell, not SiteLayout.
