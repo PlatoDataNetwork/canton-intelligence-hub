@@ -26,7 +26,7 @@ button.cip-pill:hover,a.pill:hover {background:var(--control-hover);color:var(--
 .cip-field-icon {color:var(--control-ink);opacity:.6;transition:color 140ms ease,opacity 140ms ease}
 .cip-select-trigger[data-state=open]>.cip-field-icon,.cip-native-trigger[aria-expanded=true]>.cip-field-icon,.cip-input-wrap:focus-within>.cip-field-icon {color:var(--control-accent);opacity:1}
 .cip-input-wrap {position:relative;display:block;min-width:0;flex:1}
-.cip-input-wrap>svg {position:absolute;left:11px;top:50%;width:15px;height:15px;transform:translateY(-50%);pointer-events:none}
+.cip-input-wrap>svg {position:absolute;left:11px;top:50%!important;width:15px!important;height:15px!important;margin:0!important;transform:translateY(-50%);pointer-events:none}
 .cip-input-wrap>input {box-sizing:border-box;min-width:0;width:100%;padding-left:34px!important}
 .cip-menu.cip-menu {
   background:var(--control-menu);color:var(--control-ink);border:1px solid var(--control-border);border-radius:6px;

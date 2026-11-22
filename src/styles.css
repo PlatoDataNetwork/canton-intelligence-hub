@@ -131,7 +131,7 @@
   --sidebar-ring: oklch(0.704 0.04 256.788);
 }
 
-.dark {
+.dark, html:not([data-theme=light]) {
   --background: oklch(0.129 0.042 264.695);
   --foreground: oklch(0.984 0.003 247.858);
   --card: oklch(0.208 0.042 265.755);
@@ -528,4 +528,11 @@ html.translated-ltr body, html.translated-rtl body { top: 0 !important; position
   --control-menu: var(--popover);
   --control-border: var(--border);
   --control-shadow: 0 8px 24px color-mix(in oklab, var(--foreground) 12%, transparent);
+}
+html:not([data-theme=light]) {
+  --control-surface: #141416;
+  --control-hover: #1d1d21;
+  --control-menu: #111113;
+  --control-border: #2a2a2f;
+  --control-shadow: 0 8px 24px rgb(0 0 0 / 0.5);
 }
