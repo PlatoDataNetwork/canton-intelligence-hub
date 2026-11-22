@@ -5,16 +5,16 @@ import { useId } from "react";
  * CantonSignals wordmark. The orb pulses slowly on opacity/glow only, so its
  * shape never changes.
  */
-export function BrandMark({ size = 26 }: { size?: number }) {
+/** The orb artwork on its own (no wordmark), for spots like the header voucher button. */
+export function BrandOrb({ size = 26, className = "brand-orb" }: { size?: number; className?: string }) {
   const uid = useId().replace(/[^a-zA-Z0-9]/g, "");
   const clip = `bm-clip-${uid}`;
   const glow = `bm-glow-${uid}`;
   const angles = [0, 22.5, 45, 67.5, 90, 112.5, 135, 157.5];
 
   return (
-    <span className="brand-mark notranslate" translate="no">
       <svg
-        className="brand-orb"
+        className={className}
         viewBox="0 0 512 512"
         width={size}
         height={size}
@@ -46,6 +46,13 @@ export function BrandMark({ size = 26 }: { size?: number }) {
           ))}
         </g>
       </svg>
+  );
+}
+
+export function BrandMark({ size = 26 }: { size?: number }) {
+  return (
+    <span className="brand-mark notranslate" translate="no">
+      <BrandOrb size={size} />
       <span className="brand-name">
         <b>Canton</b>
         <i>Signals</i>

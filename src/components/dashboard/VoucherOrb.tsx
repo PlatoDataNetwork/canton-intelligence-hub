@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { SecretDoorModal } from "./SecretDoor";
+import { BrandOrb } from "@/components/BrandMark";
 import { Input } from "@/components/ui/input";
 type Voucher = { code: string; projectId: string; amount: number; exp: number; sig: string };
 
@@ -14,7 +15,7 @@ export function HeaderVoucher() {
   return (
     <>
       <button type="button" className="pb-btn pb-orb-btn" aria-label="Open a hidden reward" title="Something's hidden here…" onClick={() => setOpen(true)}>
-        <span className="pb-orb" aria-hidden="true" />
+        <span className="pb-orb" aria-hidden="true"><BrandOrb size={16} /></span>
       </button>
       {open && createPortal(<SecretDoorModal onClose={() => setOpen(false)} />, document.body)}
     </>

@@ -30,9 +30,12 @@ const CSS = `
 .pb-btn:focus-visible{outline:2px solid #e6ff6a;outline-offset:2px}
 .pb-btn svg{width:15px;height:15px}
 .pb-orb-btn{padding:0}
-.pb-orb{display:block;width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f7ffc2,#e6ff6a 45%,#6f8a00 100%);animation:pb-orb-pulse 3s ease-in-out infinite}
+.pb-orb{display:block;width:16px;height:16px;border-radius:50%;animation:pb-orb-pulse 3s ease-in-out infinite}
+.pb-orb svg{display:block;width:16px;height:16px;animation:pb-orb-hue 14s linear infinite}
 .pb-orb-btn:hover .pb-orb{transform:scale(1.15)}
 @keyframes pb-orb-pulse{0%,100%{box-shadow:0 0 4px 1px rgba(230,255,106,.4)}50%{box-shadow:0 0 14px 4px rgba(230,255,106,.75)}}
+@keyframes pb-orb-hue{from{filter:hue-rotate(0deg)}to{filter:hue-rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.pb-orb,.pb-orb svg{animation:none}}
 .pb-profile{position:relative}
 .pb-profile-btn{font:700 13px Inter,sans-serif;color:#0b0b0c;background:#e6ff6a;border-color:#e6ff6a;border-radius:50%}
 .pb-profile-menu{position:absolute;right:0;top:42px;z-index:80;display:grid;min-width:210px;padding:6px;background:#111113;border:1px solid #2e2e34;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
