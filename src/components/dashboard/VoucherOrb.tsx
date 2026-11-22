@@ -15,7 +15,7 @@ export function HeaderVoucher() {
   return (
     <>
       <button type="button" className="pb-btn pb-orb-btn" aria-label="Open a hidden reward" title="Something's hidden here…" onClick={() => setOpen(true)}>
-        <span className="pb-orb" aria-hidden="true"><BrandOrb size={16} /></span>
+        <span className="pb-orb" aria-hidden="true"><BrandOrb size={24} /></span>
       </button>
       {open && createPortal(<SecretDoorModal onClose={() => setOpen(false)} />, document.body)}
     </>

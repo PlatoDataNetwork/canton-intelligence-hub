@@ -29,11 +29,12 @@ const CSS = `
 .pb-btn:hover{border-color:#e6ff6a;color:#f2f2f3}
 .pb-btn:focus-visible{outline:2px solid #e6ff6a;outline-offset:2px}
 .pb-btn svg{width:15px;height:15px}
-.pb-orb-btn{padding:0}
-.pb-orb{display:block;width:16px;height:16px;border-radius:50%;animation:pb-orb-pulse 3s ease-in-out infinite}
-.pb-orb svg{display:block;width:16px;height:16px;animation:pb-orb-hue 14s linear infinite}
+.pb-orb-btn{padding:0;border:0;background:none}
+.pb-orb-btn:hover{border:0;background:none}
+.pb-orb{display:block;width:24px;height:24px;border-radius:50%;animation:pb-orb-pulse 3s ease-in-out infinite}
+.pb-orb svg{display:block;width:24px;height:24px;animation:pb-orb-hue 14s linear infinite}
 .pb-orb-btn:hover .pb-orb{transform:scale(1.15)}
-@keyframes pb-orb-pulse{0%,100%{box-shadow:0 0 4px 1px rgba(230,255,106,.4)}50%{box-shadow:0 0 14px 4px rgba(230,255,106,.75)}}
+@keyframes pb-orb-pulse{0%,100%{box-shadow:0 0 3px 1px rgba(230,255,106,.28)}50%{box-shadow:0 0 8px 2px rgba(230,255,106,.45)}}
 @keyframes pb-orb-hue{from{filter:hue-rotate(0deg)}to{filter:hue-rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.pb-orb,.pb-orb svg{animation:none}}
 .pb-profile{position:relative}
