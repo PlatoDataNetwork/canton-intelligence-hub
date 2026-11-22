@@ -1,0 +1,1 @@
+- Form controls come from the shared controls kit: `@/components/ui/input` (auto field/search icon), `Select`, `Pill`, and `KitSelect` as the drop-in for native `<select>` (keeps `e.target.value` handlers); static dashboard views get `public/canton/controls.js`, scoped to `.ci-host` so it never moves React-managed nodes. Keeps one look without per-page styling.
