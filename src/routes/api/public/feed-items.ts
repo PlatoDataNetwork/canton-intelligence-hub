@@ -28,8 +28,10 @@ export const Route = createFileRoute("/api/public/feed-items")({
         for (const { data: rows } of rewritten) {
           for (const r of (rows ?? []) as unknown as (string | { feed_rewritten_urls: string })[]) ok.add(typeof r === "string" ? r : r.feed_rewritten_urls);
         }
-        // GitHub stories carry full stored details and never get rewrites, so they are always listed.
-        const items = (data ?? []).filter((d) => all || d.source_type === "github" || ok.has(d.url));
+        // GitHub signals never get rewrites, and official Canton/CantonNews RSS posts must appear the day they
+        // publish (the signal page rewrites them on open), so both are always listed.
+        const official = (d: { meta: unknown }) => (d.meta as { feed?: string } | null)?.feed === "rss";
+        const items = (data ?? []).filter((d) => all || d.source_type === "github" || official(d) || ok.has(d.url));
         const githubProjects = [...new Set((sources as { github: { projectIds: string[] }[] }).github.flatMap((g) => g.projectIds))];
         return Response.json({ items, githubProjects }, { headers: { "Cache-Control": "public, max-age=30", "Access-Control-Allow-Origin": "*" } });
       },
