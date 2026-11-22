@@ -65,7 +65,7 @@ export async function runRewriteBatch(request: Request, opts: { resume?: boolean
   if (state.pausedReason && !opts.resume && !opts.urls) return { skipped: "paused", reason: state.pausedReason };
   if (state.lockUntil && state.lockUntil > now) return { skipped: "locked" };
   const save = (v: RewriteState) => db.from("feed_sync_state").upsert({ key: "rewrite", value: v as never, updated_at: new Date().toISOString() });
-  await save({ ...state, pausedReason: undefined, lockUntil: now + 5 * 60_000 });
+  await save({ ...state, ...(opts.urls ? {} : { pausedReason: undefined }), lockUntil: now + 5 * 60_000 });
 
   const done = new Set<string>();
   for (let from = 0; ; from += 1000) {
