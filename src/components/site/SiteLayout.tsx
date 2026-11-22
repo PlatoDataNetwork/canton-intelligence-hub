@@ -47,6 +47,15 @@ export function SiteLayout({ children }: { children: ReactNode }) {
               <BrandMark />
             </a>
           </div>
+          <nav className="site-nav-links" aria-label="Main">
+            {HEADER_LINKS.map((l) =>
+              "app" in l ? (
+                <a key={l.to} href={l.to}>{l.label}</a>
+              ) : (
+                <Link key={l.to} to={l.to} activeProps={{ className: "active" }}>{l.label}</Link>
+              ),
+            )}
+          </nav>
           <div className="site-actions">
             <span className="site-pill">
               Genesis <i className="site-dot" />
