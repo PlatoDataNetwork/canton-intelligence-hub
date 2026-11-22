@@ -139,7 +139,10 @@ const handler = async (req: Request): Promise<Response> => {
     const body = req.method === "POST" ? await req.json().catch(() => ({})) : {};
     const url = new URL(req.url);
     const ticker = String(body?.ticker ?? url.searchParams.get("ticker") ?? "").toUpperCase();
-    const force = body?.force === true || url.searchParams.get("force") === "1";
+    // Forced refreshes are only honoured for the scheduled job (cron secret); public callers get the daily cache.
+    const cronSecret = process.env["LOVABLE_CRON_SECRET"];
+    const isCron = !!cronSecret && req.headers.get("x-cron-secret") === cronSecret;
+    const force = isCron && (body?.force === true || url.searchParams.get("force") === "1");
 
     if (!ALLOWED.has(ticker)) {
       return json({ error: "Unsupported ticker" }, 400);
@@ -184,10 +187,8 @@ const handler = async (req: Request): Promise<Response> => {
     }
 
     // 2) Build prompt from client snapshot, or fetch live quotes server-side.
-    let snap: Snapshot = body?.snapshot ?? { contributions: [] };
-    if (!(snap.contributions ?? []).some((c) => c.ticker === ticker && c.price != null)) {
-      snap = await fetchLiveSnapshot();
-    }
+    // Always use server-fetched quotes; caller-supplied snapshots are never trusted for the shared brief.
+    const snap: Snapshot = await fetchLiveSnapshot();
     const focus =
       (snap.contributions ?? []).find((c) => c.ticker === ticker) ?? null;
 

@@ -1,15 +1,25 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { CANDIDATES } from "@/research/cip-basket";
+import ASSET_SNAPSHOT from "@/asset-page/asset-snapshot.json";
 
 // Same-origin, allow-listed CoinGecko proxy so the company Market tab uses the
 // server-side key (never sent to browsers) instead of hitting the shared rate limit.
 const ID = /^[a-z0-9-]{1,80}$/;
 const DAYS = new Set(["7", "30", "90", "365"]);
 
+// Only assets the app actually shows (CIPX candidates, asset pages, company Market tabs) may be requested.
+const ALLOWED = new Set<string>([
+  ...CANDIDATES.map((c) => c.id), ...Object.keys(ASSET_SNAPSHOT),
+  "frax-share", "goat-network", "redstone-oracles", "thetanuts-finance", "trakx", "connect-token-wct",
+  "xreserve-bridged-usdc-canton", "usd1-wlfi", "bitsafe-bridged-wrapped-bitcoin-canton", "hashnote-usyc",
+  "node-2", "houdini-swap", "monerium-eur-money-2", "solv-protocol", "pyth-network", "layerzero", "chainlink", "wormhole",
+]);
+
 export const Route = createFileRoute("/api/public/market-data")({
   server: { handlers: { GET: async ({ request }) => {
     const q = new URL(request.url).searchParams;
     const id = q.get("id") ?? "", kind = q.get("kind");
-    if (!ID.test(id)) return Response.json({ error: "Invalid asset" }, { status: 400 });
+    if (!ID.test(id) || !ALLOWED.has(id)) return Response.json({ error: "Invalid asset" }, { status: 400 });
     let url: string;
     if (kind === "markets") url = `https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=${id}&price_change_percentage=24h,7d,30d,1y`;
     else if (kind === "chart" && DAYS.has(q.get("days") ?? "")) url = `https://api.coingecko.com/api/v3/coins/${id}/market_chart?vs_currency=usd&days=${q.get("days")}&interval=daily`;

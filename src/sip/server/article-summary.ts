@@ -93,6 +93,20 @@ const isPrivateIPv6 = (ip: string): boolean => {
   return false;
 };
 
+async function isKnownArticle(url: string): Promise<boolean> {
+  const base = (process.env["SUPABASE_URL"] ?? import.meta.env["VITE_SUPABASE_URL"])?.replace(/\/+$/, "");
+  const key = process.env["SUPABASE_ANON_KEY"] ?? import.meta.env["VITE_SUPABASE_PUBLISHABLE_KEY"];
+  if (!base || !key) return false;
+  const enc = encodeURIComponent(url);
+  for (const table of ["feed_items", "intelligence_feed"]) {
+    try {
+      const r = await fetch(`${base}/rest/v1/${table}?select=url&url=eq.${enc}&limit=1`, { headers: { apikey: key } });
+      if (r.ok && ((await r.json()) as unknown[]).length) return true;
+    } catch { /* try next */ }
+  }
+  return false;
+}
+
 async function assertSafeUrl(raw: string): Promise<URL> {
   let u: URL;
   try {
@@ -108,7 +122,10 @@ async function assertSafeUrl(raw: string): Promise<URL> {
   if (PRIVATE_HOST_PATTERNS.some((re) => re.test(host))) {
     throw new Error("blocked host");
   }
-  // Literal IPs
+  // Literal IPs are never valid article sources.
+  if (/^\d+\.\d+\.\d+\.\d+$/.test(host) || host.includes(":") || host.startsWith("[")) throw new Error("blocked ip");
+  // Only fetch articles that already appear in the app's own feeds.
+  if (!(await isKnownArticle(u.toString()) || await isKnownArticle(raw))) throw new Error("unknown article");
   if (/^\d+\.\d+\.\d+\.\d+$/.test(host)) {
     if (isPrivateIPv4(host)) throw new Error("blocked ip");
   } else if (host.includes(":")) {

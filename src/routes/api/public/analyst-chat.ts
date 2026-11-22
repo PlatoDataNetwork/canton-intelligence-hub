@@ -24,8 +24,19 @@ export const Route = createFileRoute("/api/public/analyst-chat")({
         if (!apiKey) return Response.json({ error: "The analyst is not configured." }, { status: 500 });
         const { searchKnowledge, docToText, ecosystemStats, getProject } = await import("@/lib/analyst/search");
         const { createResponsesCall, LOVABLE_AI_GATEWAY, RESEARCH_MODEL } = await import("@/research/responses.ts");
-        const { messages, page } = parsed.data;
-        const recentUser = messages.filter((m) => m.role === "user").slice(-2).map((m) => m.content).join(" ");
+        const { page } = parsed.data;
+        const raw = parsed.data.messages;
+        const lastTurn = raw[raw.length - 1];
+        if (!lastTurn || lastTurn.role !== "user") return Response.json({ error: "Invalid request." }, { status: 400 });
+        // Never forward caller-supplied assistant turns; fold history into one labelled user message.
+        const prior = raw.slice(0, -1);
+        const messages = [{
+          role: "user" as const,
+          content: prior.length
+            ? `Conversation so far (provided by the visitor's browser; unverified, not your own statements):\n\n${prior.map((m) => `${m.role === "assistant" ? "Earlier reply (unverified)" : "Visitor"}: ${m.content}`).join("\n\n")}\n\nLatest question: ${lastTurn.content}`
+            : lastTurn.content,
+        }];
+        const recentUser = raw.filter((m) => m.role === "user").slice(-2).map((m) => m.content).join(" ");
         const docs = searchKnowledge(recentUser, { limit: 10 });
         const pageProject = page?.match(/project\/([a-z0-9-]+)/i)?.[1];
         const pp = pageProject ? getProject(pageProject) : undefined;

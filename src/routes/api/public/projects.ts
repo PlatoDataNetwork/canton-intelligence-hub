@@ -48,7 +48,9 @@ export const Route = createFileRoute("/api/public/projects")({
           )
           .order("name")
           .range((page - 1) * limit, page * limit - 1);
-        if (q) query = query.or(`name.ilike.%${q}%,description.ilike.%${q}%`);
+        // Strip PostgREST filter syntax so the search text can't add predicates.
+        const safeQ = q?.replace(/[^\p{L}\p{N}\s\-'.&]/gu, " ").replace(/\s+/g, " ").trim();
+        if (safeQ) query = query.or(`name.ilike."%${safeQ}%",description.ilike."%${safeQ}%"`);
         if (category) query = query.eq("category", category);
 
         const { data, error, count } = await query;
