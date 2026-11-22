@@ -269,10 +269,10 @@ html[data-theme=light] *::-webkit-scrollbar-thumb { background: #d2d2ca; border-
 .site-partner { display: inline-flex; align-items: center; flex: none; }
 .site-partner img { display: block; height: 32px; width: auto; }
 /* Brand mark: lime orb (same artwork as the tab icon) + CantonSignals wordmark. */
-.brand-mark { display: inline-flex; align-items: center; gap: 9px; flex: none; }
+.brand-mark { display: inline-flex; align-items: center; gap: 6px; flex: none; }
 .brand-orb { display: block; flex: none; animation: brandOrbPulse 4.5s ease-in-out infinite; }
 .brand-orb-petals { mix-blend-mode: screen; }
-.brand-name { font: 700 20px/1 Inter, system-ui, sans-serif; letter-spacing: -.015em; white-space: nowrap; }
+.brand-name { display: inline-flex; gap: 4px; font: 700 20px/1 Inter, system-ui, sans-serif; letter-spacing: -.015em; white-space: nowrap; }
 .brand-name b, .brand-name i { font-weight: 700; }
 .brand-name i { font-style: normal; }
 @keyframes brandOrbPulse {
