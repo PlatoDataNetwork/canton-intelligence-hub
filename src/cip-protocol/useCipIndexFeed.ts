@@ -38,12 +38,17 @@ const hasWindow = typeof window !== "undefined";
 const cached = hasWindow ? readCipFeedCache() : null;
 
 /** Seed state: cached payload if we have one, otherwise nothing — the first real reply lands within a beat. */
-const seedIdx: CipIdx | null = cached?.payload
+const seedIdx: CipIdx | null = cached?.payload?.liveError
+  ? null
+  : cached?.payload
   ? { ...cached.payload, currentLevel: cached.level, generated: cached.generated }
   : cached
     ? { generated: cached.generated, series: [], currentLevel: cached.level, liveError: false }
     : null;
 const seedTicks: Pt[] = cached?.ticks ?? [];
+// A cached live level under 6 hours old outranks an archived first reply on entry.
+const cachedLiveAt = cached && !cached.payload?.liveError ? Date.parse(cached.generated) || 0 : 0;
+const seedLiveAt = Date.now() - cachedLiveAt < 6 * 3600_000 ? cachedLiveAt : 0;
 
 // Kick off both fetches at module load, before React mounts, so the first real
 // reading arrives as early as possible. Results are picked up by the effect below.
@@ -60,7 +65,7 @@ export function useCipIndexFeed() {
   const [ticks, setTicks] = useState<Pt[]>(seedTicks);
   const [refreshing, setRefreshing] = useState(false);
   const applyRef = useRef<(j: CipIdx | null) => void>(() => {});
-  const lastLiveAt = useRef(0);
+  const lastLiveAt = useRef(seedLiveAt);
   useEffect(() => {
     let alive = true;
     const applyTicks = (j: any) => {
@@ -72,12 +77,12 @@ export function useCipIndexFeed() {
       if (!alive || !j || !Number.isFinite(j.currentLevel)) return;
       // A provider miss returns the archived close; once this page has seen a live
       // level in the last 10 minutes, keep it rather than jumping back to the old close.
-      if (j.liveError && Date.now() - lastLiveAt.current < 600_000) return;
+      if (j.liveError && Date.now() - lastLiveAt.current < 6 * 3600_000) return;
       if (!j.liveError) lastLiveAt.current = Date.now();
       setIdx(j);
       // Archived quotes are useful prices, but are not new intraday observations.
       if (j.liveError) {
-        setTicks(cur => { writeCache(j.currentLevel, j.generated, cur, j); return cur; });
+        // Never cache an archived close: the next visit would paint the old level on entry.
         return;
       }
       setTicks((cur) => {
