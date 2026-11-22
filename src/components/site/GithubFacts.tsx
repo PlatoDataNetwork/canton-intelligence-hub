@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-type Facts = { repo: Record<string, any> | null; commits: any[] };
+type Facts = { repo: { description?: string; language?: string; stargazers_count?: number; forks_count?: number; open_issues_count?: number; pushed_at?: string } | null; commits: any[] };
 const cache = new Map<string, Facts>();
 const d = (v?: string) => (v ? new Date(v).toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" }) : "—");
 const n = (v?: number) => (v == null ? "—" : Number(v).toLocaleString());
@@ -20,7 +20,7 @@ export function GithubFacts({ url }: { url: string }) {
   }, [name]);
   if (!name) return null;
   if (!f) return <p className="site-p">Loading repository facts…</p>;
-  const r = f.repo ?? {};
+  const r = f.repo ?? {} as NonNullable<Facts["repo"]>;
   const rows: [string, React.ReactNode][] = [["Repository", <a href={`https://github.com/${name}`} target="_blank" rel="noopener noreferrer">{name}</a>], ["Language", r.language || "—"], ["Stars", n(r.stargazers_count)], ["Forks", n(r.forks_count)], ["Open issues", n(r.open_issues_count)], ["Last push", d(r.pushed_at)]];
   return (
     <div className="intel-body">
