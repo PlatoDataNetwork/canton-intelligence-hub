@@ -215,7 +215,7 @@
   function renderGithubFacts(item, f) {
     const body = $('#feedArticleBody'); if (!body || articleFor !== item.id) return;
     if (!f) { body.innerHTML = '<div class="feed-article-skeleton" aria-busy="true" aria-label="Loading GitHub facts"><i></i><i></i><i></i></div>'; return; }
-    const d = v => v ? new Date(v).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' }) : '—';
+    const d = v => v ? `${new Date(v).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' })} · ${new Date(v).toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' })}` : '—';
     const n = v => v == null ? '—' : Number(v).toLocaleString();
     const r = f.repo || {}, rows = [['Repository', `<a href="https://github.com/${esc(f.name)}" target="_blank" rel="noopener noreferrer">${esc(f.name)}</a>`], ['Language', esc(r.language || '—')], ['Stars', n(r.stargazers_count)], ['Forks', n(r.forks_count)], ['Open issues', n(r.open_issues_count)], ['Last push', d(r.pushed_at)]];
     const commits = (f.commits || []).slice(0, 5).map(c => `<li><a href="${esc(c.html_url)}" target="_blank" rel="noopener noreferrer">${esc(String(c.commit?.message || '').split('\n')[0].slice(0, 110))}</a><span> — ${esc(c.commit?.author?.name || c.author?.login || '')}, ${d(c.commit?.author?.date)}</span></li>`).join('');
@@ -311,7 +311,7 @@
     return `<article class="feed-story">
       <div class="feed-story-top"><span>CANTON SIGNAL FEED</span><span class="feed-story-when"><span>${esc(stamp(item, true))}</span>${fullBtn()}</span></div>
       <h2>${esc(item.title)}</h2>
-      <div class="feed-story-byline"><span class="feed-source-dot"></span><b>${esc(srcName(item))}</b><span>·</span><span>${esc(kindLabel(item))}</span><span>·</span><span>${esc(relative(item) || 'Date unavailable')}</span><span class="feed-story-links"><a class="feed-source-link" href="${esc(location.origin + '/intelligence/' + slugOf(item))}" target="_blank" rel="noopener" title="Open this signal on its own page">Open ↗</a><a class="feed-source-link" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">Source ↗</a></span></div>
+      <div class="feed-story-byline"><span class="feed-source-dot"></span><b>${esc(srcName(item))}</b><span>·</span><span>${esc(kindLabel(item))}</span><span>·</span><span>${esc(item.kind === 'github' ? stamp(item) : relative(item) || 'Date unavailable')}</span><span class="feed-story-links"><a class="feed-source-link" href="${esc(location.origin + '/intelligence/' + slugOf(item))}" target="_blank" rel="noopener" title="Open this signal on its own page">Open ↗</a><a class="feed-source-link" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">Source ↗</a></span></div>
       ${item.description ? `<p class="feed-summary">${linkifyUrls(esc(summary))}</p>` : ''}
       <section class="feed-full-article"><div id="feedArticleBody"></div></section>
       <section class="feed-meta-grid"><div><span>Topic</span><b>${esc(topicOf(item))}</b></div><div><span>Provenance</span><b>${esc(provenance)}</b></div><div class="wide"><span>${projects.length ? 'Related projects' : 'Scope'}</span><div class="feed-meta-chips">${projectChips(item, 12)}</div></div></section>

@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 
 type Facts = { repo: { description?: string; language?: string; stargazers_count?: number; forks_count?: number; open_issues_count?: number; pushed_at?: string } | null; commits: any[] };
 const cache = new Map<string, Facts>();
-const d = (v?: string) => (v ? new Date(v).toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" }) : "—");
+const d = (v?: string) => (v ? `${new Date(v).toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" })} · ${new Date(v).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" })}` : "—");
 const n = (v?: number) => (v == null ? "—" : Number(v).toLocaleString());
 
 export const githubRepoOf = (url: string) => { const m = url.match(/github\.com\/([^/?#]+)\/([^/?#]+)/i); return m ? `${m[1]}/${m[2]}` : ""; };
