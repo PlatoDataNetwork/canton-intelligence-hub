@@ -12,8 +12,8 @@ export function ProgramCard({ p, saved, onToggle }: { p: Program; saved: boolean
     <button className="rwc-flip" onClick={() => setFlipped((v) => !v)} aria-label={flipped ? "Show program front" : "Show reward summary"} title={flipped ? "Back" : "Reward summary"}><RefreshCw size={16} /></button>
   );
   const cta = external
-    ? <a href={href} target="_blank" rel="noopener noreferrer" className="rwc-cta">Go to Rewards Program <ArrowRight size={17} /></a>
-    : <a href={href} className="rwc-cta">Go to Rewards Program <ArrowRight size={17} /></a>;
+    ? <a href={href} target="_blank" rel="noopener noreferrer" className="rwc-cta">Company Website <ArrowRight size={17} /></a>
+    : <a href={href} className="rwc-cta">Company Website <ArrowRight size={17} /></a>;
   return (
     <div className={`rwc${flipped ? " flipped" : ""}`}>
       <div className="rwc-inner">
