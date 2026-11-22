@@ -7,8 +7,8 @@ type GhOwner = { login: string; projectIds: string[] };
 type Row = { id: string; url: string; title: string; description: string; host: string; source_type: string; project_ids: string[]; published_at: string | null; meta: Record<string, unknown> };
 type State = { webCursor?: number; ghSynced?: Record<string, string>; lockUntil?: number; lastRun?: string; phase?: "web" | "github"; rssAt?: number };
 
-export const GITHUB_OWNERS_PER_RUN = 6;
-export const GITHUB_RESYNC_MS = 20 * 3600_000;
+export const GITHUB_OWNERS_PER_RUN = 40;
+export const GITHUB_RESYNC_MS = 55 * 60_000;
 /** The scheduler stops waiting about 4.5s after it fires, so a run has to finish inside that. */
 export const RUN_BUDGET_MS = 3500;
 /** A run that dies mid-flight must not block the next one for ten minutes. */
@@ -23,7 +23,7 @@ export function hashId(s: string) {
   return "f" + (h >>> 0).toString(36);
 }
 
-/** Owners due for their once-a-day sync, oldest first. */
+/** Owners due for their hourly sync, oldest first. */
 export function dueOwners(owners: GhOwner[], synced: Record<string, string>, now: number, limit = GITHUB_OWNERS_PER_RUN) {
   return owners
     .filter((o) => !synced[o.login] || now - Date.parse(synced[o.login]!) >= GITHUB_RESYNC_MS)
@@ -109,16 +109,23 @@ export async function runFeedSync() {
         state.webCursor = web.meta.nextCursor;
       }
     } else {
-      // 2. GitHub contributions: each connected account once per day.
+      // 2. GitHub contributions: each connected account about hourly.
       const synced = { ...(state.ghSynced ?? {}) };
-      for (const owner of dueOwners(OWNERS, synced, now, GITHUB_OWNERS_PER_RUN)) {
-        if (left() < 400) break;
-        const events = await githubEvents(owner.login, Math.max(300, Math.min(1500, left())));
+      // Accounts are fetched in parallel so every account refreshes about hourly.
+      const due = left() > 600 ? dueOwners(OWNERS, synced, now, GITHUB_OWNERS_PER_RUN) : [];
+      const timeout = Math.max(300, Math.min(1800, left() - 900));
+      const results = await Promise.all(due.map(async (owner) => {
+        try { return { owner, events: await githubEvents(owner.login, timeout) }; } catch { return { owner, events: null }; }
+      }));
+      const rows: Row[] = [];
+      for (const { owner, events } of results) {
         if (events === null) { report.errors++; continue; }
-        const rows = events.map((e) => eventToRow(e, owner)).filter((r): r is Row => !!r && !!r.url && !!r.title);
-        if (rows.length) { const { error } = await db.from("feed_items").upsert(rows as never, { onConflict: "id" }); if (error) throw error; }
-        synced[owner.login] = new Date().toISOString(); report.github += rows.length; report.owners++;
+        rows.push(...events.map((e) => eventToRow(e, owner)).filter((r): r is Row => !!r && !!r.url && !!r.title));
+        synced[owner.login] = new Date().toISOString(); report.owners++;
       }
+      const unique = [...new Map(rows.map((r) => [r.id, r])).values()];
+      if (unique.length) { const { error } = await db.from("feed_items").upsert(unique as never, { onConflict: "id" }); if (error) throw error; }
+      report.github = unique.length;
       state.ghSynced = synced;
     }
     state.phase = phase;

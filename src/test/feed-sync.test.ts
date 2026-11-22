@@ -63,9 +63,9 @@ describe("scheduled feed run", () => {
 });
 
 describe("GitHub feed sync", () => {
-  it("syncs each account at most once per day", () => {
+  it("syncs each account at most about once per hour", () => {
     const now = Date.parse("2026-11-12T12:00:00Z");
-    const synced = { a: new Date(now - 3600_000).toISOString(), b: new Date(now - GITHUB_RESYNC_MS).toISOString() };
+    const synced = { a: new Date(now - 10 * 60_000).toISOString(), b: new Date(now - GITHUB_RESYNC_MS).toISOString() };
     expect(dueOwners(owners, synced, now).map((o) => o.login)).toEqual(["b"]);
   });
   it("turns a push into a dated contribution card for the owning project", () => {
