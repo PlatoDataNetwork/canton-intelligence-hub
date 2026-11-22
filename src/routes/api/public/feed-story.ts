@@ -17,7 +17,8 @@ export const Route = createFileRoute("/api/public/feed-story")({
         const item = (data ?? []).find((r) => feedSlug(r.title || "") === slug) ?? null;
         if (!item) return Response.json({ item: null }, { status: 404, headers: cors });
         const { data: ok } = await db.rpc("feed_rewritten_urls", { _urls: [item.url] });
-        if (!ok || !(ok as unknown[]).length) return Response.json({ item: null }, { status: 404, headers: cors });
+        const official = (item.meta as { feed?: string } | null)?.feed === "rss";
+        if (!official && (!ok || !(ok as unknown[]).length)) return Response.json({ item: null }, { status: 404, headers: cors });
         return Response.json({ item }, { headers: { ...cors, "Cache-Control": "public, max-age=60" } });
       },
     },
