@@ -21,8 +21,8 @@ const CSS = `
 .pb-agent{display:inline-flex;align-items:center;gap:8px;height:34px;flex:none;padding:0 14px;border:1px solid #2e2e34;border-radius:999px;background:#111113;color:#f2f2f3;font:500 11px Inter,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
 .pb-agent:hover{border-color:#e6ff6a}
 .pb-agent i{width:7px;height:7px;border-radius:50%;background:oklch(0.78 0.2 150)}
-.pb-signals{display:inline-flex;align-items:center;gap:8px;height:34px;flex:none;padding:0 14px;border:1px solid #e6ff6a;border-radius:999px;background:#e6ff6a;color:#0b0b0c;font:600 11px Inter,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;text-decoration:none}
-.pb-signals:hover{background:#f0ff8f;border-color:#f0ff8f;color:#0b0b0c}
+a.pb-agent{border-radius:999px;text-decoration:none;color:#f2f2f3}
+a.pb-agent:hover{border-color:#e6ff6a;color:#f2f2f3}
 .pb-search{display:flex;align-items:center;gap:8px;flex:0 1 340px;min-width:0;height:34px;padding:0;border:1px solid #2e2e34;border-radius:8px;background:#111113;color:#7d7d86}
 .pb-search:focus-within{border-color:#e6ff6a}
 .pb-search svg{width:14px;height:14px;flex:none}
@@ -88,6 +88,13 @@ const SunIcon = (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden="true">
     <circle cx="12" cy="12" r="4" />
     <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+  </svg>
+);
+
+const ChartIcon = (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden="true">
+    <path d="M3 3v18h18" />
+    <path d="M7 14l4-4 3 3 5-6" />
   </svg>
 );
 
@@ -238,8 +245,9 @@ export function PartnerBar() {
         </a>
         <span className="pb-spacer" />
         <HeaderSearch dashboard />
-        <a href="/app/feed" className="pb-signals" title="Canton Signal Feed">Signals</a>
+        <a href="/app/feed" className="pb-agent" title="Canton Signal Feed">Signals</a>
         <button type="button" className="pb-agent" data-ow-agent="" aria-haspopup="dialog" aria-expanded="false" title="Ask the Canton Analyst">Analyst <i aria-hidden="true" /></button>
+        <a href="/app/index" className="pb-btn" aria-label="CIPX Index" title="CIPX Index">{ChartIcon}</a>
         <div className="pb-group">
           <div className="pb-lang" ref={langRef}>
             <button
