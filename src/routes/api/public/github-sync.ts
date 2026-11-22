@@ -10,8 +10,9 @@ export const Route = createFileRoute("/api/public/github-sync")({
         const denied = await authenticateCronRequest(request);
         if (denied) return denied;
         try {
-          const { runGithubSync } = await import("@/research/github-sync.server");
-          return Response.json(await runGithubSync());
+          const { runGithubSync, runRepoSync } = await import("@/research/github-sync.server");
+          const [accounts, repos] = await Promise.all([runGithubSync(), runRepoSync()]);
+          return Response.json({ accounts, repos });
         } catch (error) {
           console.error(`GitHub sync failed: ${error instanceof Error ? error.message : error}`);
           return Response.json({ error: "GitHub sync failed" }, { status: 500 });

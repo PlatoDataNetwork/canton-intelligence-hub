@@ -4,6 +4,7 @@
 // every account is refreshed at least once a day. The live github-owner route reads
 // through the same table, keeping overlays and the directory under 24h old.
 import accounts from "./github-accounts.json";
+import repoNames from "./github-repos.json";
 
 export const OWNER_LOGIN = /^[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})$/;
 
@@ -103,4 +104,57 @@ export async function runGithubSync(): Promise<{ refreshed: string[]; failed: st
   const remaining = (await dueAccounts(1_000)).length;
   console.log(`GitHub sync: refreshed ${refreshed.length}, failed ${failed.length}, ${remaining} still due`);
   return { refreshed, failed, remaining };
+}
+
+/** Repositories refreshed per hourly run: 721 repos / 24 runs ≈ 31, with headroom. */
+const REPO_BATCH = 36;
+const REPO_NAME = /^[A-Za-z0-9-]{1,39}\/[A-Za-z0-9._-]{1,100}$/;
+
+/** One repository's live stats plus every contributor (login + commit count). */
+export async function fetchRepo(fullName: string): Promise<Record<string, unknown> | null> {
+  const r = await gh(`repos/${fullName}`);
+  if (!r.ok) return null;
+  const repo = await r.json() as GhRepo & { subscribers_count?: number; default_branch?: string };
+  const contributors: { login: string; c: number; avatar: string }[] = [];
+  for (let page = 1; page <= 5; page++) {
+    const c = await gh(`repos/${fullName}/contributors?per_page=100&page=${page}`);
+    if (!c.ok || c.status === 204) break;
+    const batch = await c.json() as { login?: string; contributions: number; avatar_url?: string }[];
+    for (const x of batch) if (x.login) contributors.push({ login: x.login, c: x.contributions, avatar: x.avatar_url ?? "" });
+    if (batch.length < 100) break;
+  }
+  return {
+    full_name: repo.full_name, url: repo.html_url, description: repo.description, language: repo.language,
+    stars: repo.stargazers_count, forks: repo.forks_count, open_issues: repo.open_issues_count,
+    pushed: repo.pushed_at, archived: repo.archived, topics: repo.topics ?? [], contributors,
+    fetched: new Date().toISOString(),
+  };
+}
+
+async function dueRepos(limit: number): Promise<string[]> {
+  const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+  const { data } = await supabaseAdmin.from("github_repo_snapshots").select("full_name, fetched_at");
+  const fresh = new Map((data ?? []).map((r) => [r.full_name, Date.parse(r.fetched_at)]));
+  const now = Date.now();
+  return (repoNames as string[]).filter((n) => REPO_NAME.test(n))
+    .map((n) => ({ n, at: fresh.get(n.toLowerCase()) ?? 0 }))
+    .filter((a) => now - a.at >= FRESH_MS).sort((a, b) => a.at - b.at).slice(0, limit).map((a) => a.n);
+}
+
+/** Hourly entry point for repositories: refreshes the oldest batch of developer repos. */
+export async function runRepoSync(): Promise<{ refreshed: number; failed: number; remaining: number }> {
+  const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+  const batch = await dueRepos(REPO_BATCH);
+  const results = await Promise.all(batch.map(async (n) => {
+    try {
+      const payload = await fetchRepo(n);
+      if (!payload) return false;
+      await supabaseAdmin.from("github_repo_snapshots").upsert({ full_name: n.toLowerCase(), payload: payload as import("@/integrations/supabase/types").Json, fetched_at: new Date().toISOString() });
+      return true;
+    } catch { return false; }
+  }));
+  const refreshed = results.filter(Boolean).length;
+  const remaining = (await dueRepos(10_000)).length;
+  console.log(`GitHub repo sync: refreshed ${refreshed}, failed ${results.length - refreshed}, ${remaining} still due`);
+  return { refreshed, failed: results.length - refreshed, remaining };
 }
