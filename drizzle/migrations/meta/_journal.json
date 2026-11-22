@@ -183,6 +183,13 @@
       "when": 1795360564619,
       "tag": "0025_migration",
       "breakpoints": true
+    },
+    {
+      "idx": 26,
+      "version": "7",
+      "when": 1795383985517,
+      "tag": "0026_create_github_owner_snapshots",
+      "breakpoints": true
     }
   ]
 }

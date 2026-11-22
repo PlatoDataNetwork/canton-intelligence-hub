@@ -79,6 +79,8 @@ import { Route as ApiPublicFeedRewriteRouteImport } from './routes/api/public/fe
 import { Route as ApiPublicFeedStoryRouteImport } from './routes/api/public/feed-story'
 import { Route as ApiPublicFeedSyncRouteImport } from './routes/api/public/feed-sync'
 import { Route as ApiPublicGithubOwnerRouteImport } from './routes/api/public/github-owner'
+import { Route as ApiPublicGithubSnapshotsRouteImport } from './routes/api/public/github-snapshots'
+import { Route as ApiPublicGithubSyncRouteImport } from './routes/api/public/github-sync'
 import { Route as ApiPublicHealthRouteImport } from './routes/api/public/health'
 import { Route as ApiPublicMarketDataRouteImport } from './routes/api/public/market-data'
 import { Route as ApiPublicProjectsRouteImport } from './routes/api/public/projects'
@@ -456,6 +458,17 @@ const ApiPublicGithubOwnerRoute = ApiPublicGithubOwnerRouteImport.update({
   path: '/api/public/github-owner',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicGithubSnapshotsRoute =
+  ApiPublicGithubSnapshotsRouteImport.update({
+    id: '/api/public/github-snapshots',
+    path: '/api/public/github-snapshots',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiPublicGithubSyncRoute = ApiPublicGithubSyncRouteImport.update({
+  id: '/api/public/github-sync',
+  path: '/api/public/github-sync',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicHealthRoute = ApiPublicHealthRouteImport.update({
   id: '/api/public/health',
   path: '/api/public/health',
@@ -655,6 +668,8 @@ export interface FileRoutesByFullPath {
   '/api/public/feed-story': typeof ApiPublicFeedStoryRoute
   '/api/public/feed-sync': typeof ApiPublicFeedSyncRoute
   '/api/public/github-owner': typeof ApiPublicGithubOwnerRoute
+  '/api/public/github-snapshots': typeof ApiPublicGithubSnapshotsRoute
+  '/api/public/github-sync': typeof ApiPublicGithubSyncRoute
   '/api/public/health': typeof ApiPublicHealthRoute
   '/api/public/market-data': typeof ApiPublicMarketDataRoute
   '/api/public/projects': typeof ApiPublicProjectsRoute
@@ -750,6 +765,8 @@ export interface FileRoutesByTo {
   '/api/public/feed-story': typeof ApiPublicFeedStoryRoute
   '/api/public/feed-sync': typeof ApiPublicFeedSyncRoute
   '/api/public/github-owner': typeof ApiPublicGithubOwnerRoute
+  '/api/public/github-snapshots': typeof ApiPublicGithubSnapshotsRoute
+  '/api/public/github-sync': typeof ApiPublicGithubSyncRoute
   '/api/public/health': typeof ApiPublicHealthRoute
   '/api/public/market-data': typeof ApiPublicMarketDataRoute
   '/api/public/projects': typeof ApiPublicProjectsRoute
@@ -848,6 +865,8 @@ export interface FileRoutesById {
   '/api/public/feed-story': typeof ApiPublicFeedStoryRoute
   '/api/public/feed-sync': typeof ApiPublicFeedSyncRoute
   '/api/public/github-owner': typeof ApiPublicGithubOwnerRoute
+  '/api/public/github-snapshots': typeof ApiPublicGithubSnapshotsRoute
+  '/api/public/github-sync': typeof ApiPublicGithubSyncRoute
   '/api/public/health': typeof ApiPublicHealthRoute
   '/api/public/market-data': typeof ApiPublicMarketDataRoute
   '/api/public/projects': typeof ApiPublicProjectsRoute
@@ -947,6 +966,8 @@ export interface FileRouteTypes {
     | '/api/public/feed-story'
     | '/api/public/feed-sync'
     | '/api/public/github-owner'
+    | '/api/public/github-snapshots'
+    | '/api/public/github-sync'
     | '/api/public/health'
     | '/api/public/market-data'
     | '/api/public/projects'
@@ -1042,6 +1063,8 @@ export interface FileRouteTypes {
     | '/api/public/feed-story'
     | '/api/public/feed-sync'
     | '/api/public/github-owner'
+    | '/api/public/github-snapshots'
+    | '/api/public/github-sync'
     | '/api/public/health'
     | '/api/public/market-data'
     | '/api/public/projects'
@@ -1139,6 +1162,8 @@ export interface FileRouteTypes {
     | '/api/public/feed-story'
     | '/api/public/feed-sync'
     | '/api/public/github-owner'
+    | '/api/public/github-snapshots'
+    | '/api/public/github-sync'
     | '/api/public/health'
     | '/api/public/market-data'
     | '/api/public/projects'
@@ -1215,6 +1240,8 @@ export interface RootRouteChildren {
   ApiPublicFeedStoryRoute: typeof ApiPublicFeedStoryRoute
   ApiPublicFeedSyncRoute: typeof ApiPublicFeedSyncRoute
   ApiPublicGithubOwnerRoute: typeof ApiPublicGithubOwnerRoute
+  ApiPublicGithubSnapshotsRoute: typeof ApiPublicGithubSnapshotsRoute
+  ApiPublicGithubSyncRoute: typeof ApiPublicGithubSyncRoute
   ApiPublicHealthRoute: typeof ApiPublicHealthRoute
   ApiPublicMarketDataRoute: typeof ApiPublicMarketDataRoute
   ApiPublicProjectsRoute: typeof ApiPublicProjectsRoute
@@ -1721,6 +1748,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicGithubOwnerRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/github-snapshots': {
+      id: '/api/public/github-snapshots'
+      path: '/api/public/github-snapshots'
+      fullPath: '/api/public/github-snapshots'
+      preLoaderRoute: typeof ApiPublicGithubSnapshotsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/github-sync': {
+      id: '/api/public/github-sync'
+      path: '/api/public/github-sync'
+      fullPath: '/api/public/github-sync'
+      preLoaderRoute: typeof ApiPublicGithubSyncRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/health': {
       id: '/api/public/health'
       path: '/api/public/health'
@@ -2037,6 +2078,8 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicFeedStoryRoute: ApiPublicFeedStoryRoute,
   ApiPublicFeedSyncRoute: ApiPublicFeedSyncRoute,
   ApiPublicGithubOwnerRoute: ApiPublicGithubOwnerRoute,
+  ApiPublicGithubSnapshotsRoute: ApiPublicGithubSnapshotsRoute,
+  ApiPublicGithubSyncRoute: ApiPublicGithubSyncRoute,
   ApiPublicHealthRoute: ApiPublicHealthRoute,
   ApiPublicMarketDataRoute: ApiPublicMarketDataRoute,
   ApiPublicProjectsRoute: ApiPublicProjectsRoute,

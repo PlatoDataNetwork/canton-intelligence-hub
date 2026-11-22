@@ -11,7 +11,21 @@ export const developersQuery = queryOptions({
   queryFn: async (): Promise<DevData> => {
     const r = await fetch("/canton/data/developers.json");
     if (!r.ok) throw new Error("Could not load developers.");
-    return r.json();
+    const data = await r.json() as DevData;
+    // Overlay the daily-refreshed GitHub snapshots (stars/forks/last push) so the
+    // directory reflects pulls that happen at least once a day, not just the last
+    // full offline rebuild. Falls back to the static numbers when unavailable.
+    try {
+      const s = await fetch("/api/public/github-snapshots");
+      if (s.ok) {
+        const fresh = await s.json() as { repos: Record<string, [number, number, string]> };
+        for (const repo of Object.values(data.repos)) {
+          const live = fresh.repos[repo.n.toLowerCase()];
+          if (live) { repo.s = live[0]; repo.f = live[1]; }
+        }
+      }
+    } catch { /* static snapshot numbers remain */ }
+    return data;
   },
   staleTime: 60 * 60_000,
 });

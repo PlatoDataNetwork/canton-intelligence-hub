@@ -575,6 +575,24 @@ export type Database = {
         }
         Relationships: []
       }
+      github_owner_snapshots: {
+        Row: {
+          fetched_at: string
+          login: string
+          payload: Json
+        }
+        Insert: {
+          fetched_at?: string
+          login: string
+          payload: Json
+        }
+        Update: {
+          fetched_at?: string
+          login?: string
+          payload?: Json
+        }
+        Relationships: []
+      }
       intelligence_feed: {
         Row: {
           fetched_at: string
