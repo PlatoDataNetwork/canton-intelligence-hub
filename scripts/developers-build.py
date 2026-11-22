@@ -48,3 +48,5 @@ summary = {'generated': src.get('generated'), 'dailyEnd': end, 'developers': len
     'commits_all': sum(((r.get('analysis') or {}).get('windows') or {}).get('all', {}).get('commits', 0) for r in (src.get('repos') or []) if r.get('analysis'))}
 json.dump(summary, open('public/canton/data/developers-summary.json', 'w'), separators=(',', ':'))
 print(len(out), 'developers,', len(repo_out), 'repos')
+# Daily repo refresh list (src/research/github-sync.server.ts): every directory repo, kept in step with this build.
+json.dump(sorted(repo_out), open('src/research/github-repos.json', 'w'))
