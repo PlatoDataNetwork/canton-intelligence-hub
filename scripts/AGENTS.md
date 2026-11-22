@@ -1,2 +1,3 @@
 - After any Registry import, also run relationships-build.py (MindMap/Graph links) and knowledge-projects.py (search docs) so maps and search cover every project.
 - Native Registry list reads the small `registry-gh.json` (per-project repo count + momentum) built by `scripts/registry-gh-summary.py` from github.json; re-run it after GitHub refreshes so the list stays light (~8 MB smaller).
+- developers-build.py also regenerates src/research/github-repos.json, the daily per-repo refresh list; re-run it so new repos join the daily pull.
