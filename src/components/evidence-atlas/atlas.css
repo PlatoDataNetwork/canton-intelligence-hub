@@ -1,7 +1,7 @@
 /* Scoped theme: no global CSS resets or changes to the destination site's shell. */
 .atlas-root {
- --atlas-bg:#0b0d0c; --atlas-surface:#111412; --atlas-hover:#191d19; --atlas-ink:#eef0ee;
- --atlas-muted:#9b9f9b; --atlas-faint:#626862; --atlas-line:#252b25; --atlas-accent:#d8f76a;
+ --atlas-bg:#0b0b0c; --atlas-surface:#111113; --atlas-hover:#191a1d; --atlas-ink:#f2f2ee;
+ --atlas-muted:#a8a8b0; --atlas-faint:#6e6e76; --atlas-line:#232327; --atlas-accent:#e6ff6a;
  --atlas-plane-light:#9ca29d; --atlas-wire:#7f8780; --atlas-shadow:0 14px 40px #0009;
  --atlas-font:'Arial','Helvetica Neue',sans-serif; --atlas-mono:'Courier New',monospace;
  --atlas-header:52px; --atlas-sidebar:180px;
