@@ -1,3 +1,4 @@
+import { GithubFacts } from "./GithubFacts";
 import type { ReactNode } from "react";
 import { stripFeedPrefix, stripLeadFeedLine } from "@/lib/feed-stamp";
 
@@ -106,10 +107,12 @@ export function IntelStoryContent({ item, article, artErr, headingLevel = 1 }: {
       <p className="site-p">Canton Signal Feed ({etStamp(item.published_at || item.fetched_at)})</p>
       {stripFeedPrefix(item.description) && <p className="site-p" style={{ fontSize: 17 }}>{inline(stripFeedPrefix(item.description))}</p>}
       <div style={{ marginTop: 24 }}>
+        {item.source_type === "github" ? <GithubFacts url={item.url} /> : <>
         {!article && !artErr && <div className="feed-article-skeleton" aria-busy="true" aria-label="Loading article" style={{ display: "grid", gap: 12 }}>{[100, 94, 97, 60].map((w) => <i key={w} style={{ display: "block", height: 12, width: `${w}%`, borderRadius: 6, background: "var(--border)", opacity: 0.5 }} />)}</div>}
         {artErr && <p className="site-p">Full article unavailable: {artErr}</p>}
         {article && <Markdown text={stripLeadFeedLine(article.markdown)} skip={item.title} />}
         {article?.truncated && <p className="site-p">This source was too long to show in full. Open the original for the complete page.</p>}
+        </>}
       </div>
       <section className="intel-meta-grid">
         <div><span>Topic</span><b>{topicOf(item)}</b></div>
