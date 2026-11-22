@@ -36,3 +36,10 @@ export const CANDIDATES: Candidate[] = [
   { id: "kucoin-shares", pid: "kucoin", name: "KuCoin (KCS)", symbol: "KCS", connection: "KuCoin is listed in the Canton ecosystem Registry", source: "https://www.kucoin.com" },
   { id: "gatechain-token", pid: "gate", name: "Gate (GT)", symbol: "GT", connection: "Gate is listed in the Canton ecosystem Registry", source: "https://www.gate.com" },
 ];
+// Public tokens of Registry companies that get a pricing page/overlay but are NOT index constituents
+// (adding them to CANDIDATES would change CIPX membership and weights).
+export const PRICE_ONLY: Candidate[] = [
+  { id: "edel", pid: "edel", name: "Edel Finance", symbol: "EDEL", connection: "Edel Finance ran a Canton reward campaign; EDEL trades outside Canton", source: "https://www.edel.finance/" },
+  { id: "send-token-2", pid: "send", name: "Send", symbol: "SEND", connection: "Send ran Canton reward campaigns; SEND trades on Base", source: "https://send.app/" },
+];
+export const PRICED_ASSETS: Candidate[] = [...CANDIDATES, ...PRICE_ONLY];

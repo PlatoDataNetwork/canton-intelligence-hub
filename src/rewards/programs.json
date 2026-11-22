@@ -12,7 +12,7 @@
     "about": "QUADRILLIONS is a meme coin on Canton Network, launched on Supanova, a coin launchpad and wallet on Canton. It completed its bonding curve on Supanova and now trades in a liquidity pool there. Its community gathers around the Bureau of Possibility, a fictional office with a chair saved for you.",
     "howTo": "Create a Supanova account, join the QUADRILLIONS community and post about it on X. The 30 best posts win $50 each in QUADRILLIONS, and 60 more winners of $25 each are drawn among everyone else who completes every task.",
     "dates": "Nov 7, 2026 - Nov 28, 2026",
-    "participants": 7900,
+    "participants": 7913,
     "url": "https://quadrillions.cc",
     "logo": null,
     "registryId": "quadrillions"
@@ -30,7 +30,7 @@
     "about": "Canton DevKit by Bit Dynamics runs a complete local Canton network on your machine: two validator nodes and a super-validator, each with its own party, managed from one CLI or a local web UI. It covers the full development loop, from DAR uploads and contract inspection to token flows and portable network snapshots.",
     "howTo": "Finish the social tasks to enter the 5,000 CC draw; a DevKit run triples your entries. A run means minting a token on a local Canton network with the DevKit and posting it on X.",
     "dates": "Nov 10, 2026 - Nov 24, 2026",
-    "participants": 4266,
+    "participants": 4278,
     "url": "https://bitdynamics.cc",
     "logo": "https://zxazrkpnwlcaeqnquiqx.supabase.co/storage/v1/object/public/project-logos/projects/bitdynamics.png",
     "registryId": "bitdynamics"
@@ -48,7 +48,7 @@
     "about": "Grofty Labs is a production-ready Canton Network wallet: a browser extension for Party ID management, CC and USDCx assets, a cross-chain bridge and in-wallet swaps, fully non-custodial. Your code unlocks access to the Grofty wallet. 200 codes drop every day at 00:00 UTC, one per account, Level 10+.",
     "howTo": "",
     "dates": "Jul 20, 2026",
-    "participants": 74665,
+    "participants": 74672,
     "url": "https://grofty.cc",
     "logo": "https://cdn.prod.website-files.com/696a7c934170f11ec9d70eee/6a83c4a58db4139203ee47f8_c58e9238-8dba-48d6-ba25-ba843ec3a31d.jpeg",
     "registryId": "grofty-labs"
@@ -66,7 +66,7 @@
     "about": "Metatarz is a non-custodial browser wallet that brings Canton to EVM users. Any site that supports MetaMask works with it, and every account is a Canton external party whose keys stay on your device.",
     "howTo": "Metatarz opens by whitelist. Complete 5 tasks here to unlock a Metatarz Mainnet access code, use it to whitelist your EVM address, then add your account in the extension. Finish every task to enter the 5,000 CC Metatarz season draw.",
     "dates": "Oct 8, 2026 - Oct 22, 2026",
-    "participants": 12047,
+    "participants": 12048,
     "url": "https://metatarz.xyz",
     "logo": "https://cdn.prod.website-files.com/696a7c934170f11ec9d70eee/6abcf8db0eea5faa5632c092_da8c8ca1-7a65-40ac-b437-f32e570ba465.png",
     "registryId": "metatarz"
@@ -84,7 +84,7 @@
     "about": "Ekiden is the first CLOB-based derivatives exchange live on Canton Mainnet. It combines high-speed off-chain matching with on-chain settlement, and Mainnet access is opening in controlled waves.",
     "howTo": "",
     "dates": "Sep 14, 2026 - Sep 28, 2026",
-    "participants": 16092,
+    "participants": 16093,
     "url": "https://ekiden.fi/",
     "logo": "https://cdn.prod.website-files.com/696a7c934170f11ec9d70eee/6a55064789267f0c43251876_cca5823c-1af6-4a0b-b820-717fca37df7b.png",
     "registryId": "ekiden"
@@ -102,7 +102,7 @@
     "about": "Rocky is a privacy-first perpetual futures DEX being built on Canton Network. It won first place overall at HackCanton Season 2, along with first in the cETH Challenge. Rocky is pre-launch: the exchange has not opened to the public yet, and Season 0 is the first access wave.",
     "howTo": "Only 500 OG spots exist in that first wave, and over 1,500 people have already applied for them. Rocky tells us OG holders receive early access to Season 0, OG-exclusive Level 1 invitation access (only OGs can invite other people in), a $20 trading credit, exclusive cBTC and cETH airdrops, R Diamonds earned through trading and community activity which Rocky plans to make redeemable for future CC rewards, and a permanent Rocky OG identity with access to future OG-only benefits. Complete the tasks below to enter. 5 winners are drawn at random from Verified Level 25+ entrants after the campaign closes.",
     "dates": "Aug 17, 2026 - Aug 24, 2026",
-    "participants": 9803,
+    "participants": 9804,
     "url": "https://rocky.exchange",
     "logo": "https://zxazrkpnwlcaeqnquiqx.supabase.co/storage/v1/object/public/project-logos/projects/rocky.png",
     "registryId": "rocky"
@@ -120,7 +120,7 @@
     "about": "Cancore is the Liquidity OS for tokenized finance, built natively on Canton Network with atomic settlement across Canton and public chains. This campaign rewards real trading activity on the platform.",
     "howTo": "Do the quick tasks on this page, then make at least 3 swaps on Cancore during the campaign window. Copy the public Canton Party ID that Cancore shows you under Profile, then Wallet, and paste it into the swap task. Verification runs automatically against Cancore's public activity API. Two prize tiers. You are entered in the highest tier you reach, one entry per person: - Activity tier: 3 or more swaps. 30 winners drawn at random, $20 each. - Volume tier: $250 or more in total swap volume. 10 winners drawn at random, $40 each. Nothing extra to submit for the volume tier. We read the final number from the same Party ID after the campaign closes, so volume you add after verifying still counts. Everyone who completes all six tasks earns the Cancore Trader badge. Raffle entry additionally requires a Verified Human Score. $1,000 total prize pool.",
     "dates": "Aug 20, 2026 - Sep 3, 2026",
-    "participants": 18206,
+    "participants": 18207,
     "url": "https://cancore.io",
     "logo": "https://canton.wiki/logos/cancore.png",
     "registryId": "cancore"
@@ -138,7 +138,7 @@
     "about": "Hecto is building full-stack infrastructure for the pre-IPO economy, natively on Canton. Most of the value in tech now gets created before a company lists, and that window has always been closed to everyone outside institutions and insiders.",
     "howTo": "Learn how it works in four short quests, complete the tasks on this page, and you are entered into both draws: 5,000 CC split between 20 winners at 250 CC each, and 124 Hecto access codes. 144 winners in total. A third pool of 150 Walley codes is paused because Walley is not onboarding new users right now. If that reopens before the campaign ends, those codes go into the draw too. Everyone who finishes also earns the Hecto Pioneer badge.",
     "dates": "Aug 11, 2026 - Aug 25, 2026",
-    "participants": 18283,
+    "participants": 18284,
     "url": "https://www.hecto.finance/",
     "logo": "https://canton.wiki/logos/hecto.jpg",
     "registryId": "hecto"
@@ -156,7 +156,7 @@
     "about": "Silvana is a private trading platform on the Canton Network. This campaign rewards people who make a real trade on Silvana.",
     "howTo": "Do the quick tasks on this page, then make one real trade on the cETH/EDELx pair on Silvana and paste your public Canton wallet address (your \"Party ID\") to verify it. That public address is all we ever need, never a key, seed, or password. Everyone who completes the trade earns the Silvana Exclusive badge. After the campaign, 20 winners are drawn and paid 350 CC each (7,000 CC total).",
     "dates": "Jul 27, 2026 - Aug 14, 2026",
-    "participants": 32894,
+    "participants": 32895,
     "url": "https://silvana.one",
     "logo": "https://canton.wiki/logos/silvana.png",
     "registryId": "silvana"
@@ -174,7 +174,7 @@
     "about": "Cantex is the Canton DEX: the AMM is live on Canton, a direct Ethereum bridge is running, and professional trading features (limit order book) are on the roadmap. This campaign is your gateway in: complete four quick tasks and grab a Cantex onboarding code, first come first served. 100 codes drop every day at 00:00 UTC.",
     "howTo": "",
     "dates": "Jul 10, 2026 - Nov 12, 2026",
-    "participants": 72876,
+    "participants": 72877,
     "url": "https://www.cantex.io/",
     "logo": "https://cdn.prod.website-files.com/696a7c934170f11ec9d70eee/6a67dd9cbe7c31d15f933dc9_cantex.png",
     "registryId": "cantex"

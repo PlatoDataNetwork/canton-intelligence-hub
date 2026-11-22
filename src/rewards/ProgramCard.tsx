@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, BarChart3, Bookmark, Calendar, Gift, RefreshCw, Star, Users } from "lucide-react";
 import { LogoImage } from "@/components/LogoImage";
-import { officialUrl, type Program } from "./programs";
+import { officialUrl, tokenFor, type Program } from "./programs";
 
 export function ProgramCard({ p, saved, onToggle }: { p: Program; saved: boolean; onToggle: () => void }) {
   const [flipped, setFlipped] = useState(false);
@@ -29,6 +29,7 @@ export function ProgramCard({ p, saved, onToggle }: { p: Program; saved: boolean
           <div className="rwc-chips">
             <span className="rwc-chip rew"><Gift size={15} /> {p.reward}</span>
             <span className="rwc-chip"><BarChart3 size={15} /> {p.difficulty}</span>
+            {(() => { const t = tokenFor(p); return t ? <a className="rwc-chip rwc-token" href={`/app/asset/${t.id}`} title={`${t.symbol} live pricing`}>${t.symbol} price</a> : null; })()}
           </div>
           <div className="rwc-meta">
             <span><Calendar size={15} /> {p.dates ?? "Ongoing"}</span>

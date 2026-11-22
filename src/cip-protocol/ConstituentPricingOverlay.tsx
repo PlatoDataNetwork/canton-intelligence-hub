@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from "react";
-import { CANDIDATES } from "@/research/cip-basket";
+import { PRICED_ASSETS as CANDIDATES } from "@/research/cip-basket";
 import { AssetPage } from "@/asset-page/AssetPage";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 

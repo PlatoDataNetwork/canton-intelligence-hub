@@ -1,4 +1,5 @@
 import data from "./programs.json";
+import { PRICED_ASSETS } from "@/research/cip-basket";
 
 export type Program = {
   id: string; company: string; title: string; status: string; featured: boolean;
@@ -17,3 +18,6 @@ const KEY = "rewards-watchlist";
 export type Saved = Record<string, "saved" | "interested" | "participated">;
 export function readSaved(): Saved { try { return JSON.parse(localStorage.getItem(KEY) || "{}"); } catch { return {}; } }
 export function writeSaved(s: Saved) { localStorage.setItem(KEY, JSON.stringify(s)); window.dispatchEvent(new Event(KEY)); }
+
+/** Public token (pricing overlay id + symbol) of a program's company, when one exists. */
+export const tokenFor = (p: Program) => { const a = PRICED_ASSETS.find((c) => c.pid && c.pid === p.registryId); return a ? { id: a.id, symbol: a.symbol } : null; };

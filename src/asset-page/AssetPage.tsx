@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { CANDIDATES } from "@/research/cip-basket";
+import { PRICED_ASSETS as CANDIDATES, PRICE_ONLY } from "@/research/cip-basket";
 import { feedSlug } from "@/lib/feed-slug";
 import snapshot from "./asset-snapshot.json";
 import { annualVol, bollinger, ema, macd, maxDrawdown, rsi, sma, toCandles, type Candle } from "./indicators";
@@ -145,7 +145,7 @@ export function AssetPage({ id, embedded = false }: { id: string; embedded?: boo
   ];
   const ghLogins = [...new Set([...(snap?.github ?? []).map((o) => o.login), ...(L?.repos_url?.github ?? []).map((u) => /github\.com\/([A-Za-z0-9-]+)/.exec(u)?.[1]).filter((x): x is string => !!x)].map((x) => x))].filter((x, i, a) => a.findIndex((y) => y.toLowerCase() === x.toLowerCase()) === i);
   const com = coin.data?.community_data ?? {};
-  const bucketLabel = cand.native && cand.id === "canton-network" ? "Canton Coin · 50% sleeve" : cand.smallCap ? "Small-cap sleeve · 5% shared" : cand.stable ? "Stablecoin · screened" : cand.pid ? "Eligible constituent sleeve" : "Registry-only sleeve";
+  const bucketLabel = PRICE_ONLY.some((c) => c.id === cand.id) ? "Registry company token · not in CIPX" : cand.native && cand.id === "canton-network" ? "Canton Coin · 50% sleeve" : cand.smallCap ? "Small-cap sleeve · 5% shared" : cand.stable ? "Stablecoin · screened" : cand.pid ? "Eligible constituent sleeve" : "Registry-only sleeve";
   const toggle = (k: Overlay) => setOverlays((s) => { const n = new Set(s); n.has(k) ? n.delete(k) : n.add(k); return n; });
 
   return <div className="as">

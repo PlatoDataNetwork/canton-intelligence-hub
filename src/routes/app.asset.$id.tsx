@@ -1,5 +1,5 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
-import { CANDIDATES } from "@/research/cip-basket";
+import { PRICED_ASSETS as CANDIDATES } from "@/research/cip-basket";
 import { AssetPage } from "@/asset-page/AssetPage";
 
 export const Route = createFileRoute("/app/asset/$id")({

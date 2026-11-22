@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { CANDIDATES } from "@/research/cip-basket";
+import { PRICED_ASSETS as CANDIDATES } from "@/research/cip-basket";
 import ASSET_SNAPSHOT from "@/asset-page/asset-snapshot.json";
 
 // Same-origin, allow-listed CoinGecko proxy so the company Market tab uses the

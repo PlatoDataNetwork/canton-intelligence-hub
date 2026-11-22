@@ -87,3 +87,4 @@
 .rw-count{font-size:14px;color:var(--rmut);margin-left:auto}
 .rw-clear{background:none;border:1px solid var(--rline);color:var(--rtxt);border-radius:8px;padding:7px 12px;font:inherit;font-size:14px;cursor:pointer}
 .rw-clear:hover{border-color:currentColor}
+.rwc-token{text-decoration:none;color:inherit;border-color:currentColor}.rwc-token:hover{opacity:.8}
