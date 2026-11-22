@@ -2,7 +2,7 @@ import { useEffect, useId, useMemo, useState } from "react";
 import { Area, CartesianGrid, ComposedChart, Line, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { GitCompareArrows, ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { KitSelect } from "@/components/ui/kit-select";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Switch } from "@/components/ui/switch";
@@ -35,7 +35,7 @@ export function CipReferenceChart() {
   const date = (v: number) => new Date(v).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
   return <div className="rounded-lg border border-border bg-card p-5 sm:p-6" data-testid="reference-chart">
     <div className="flex flex-wrap items-start justify-between gap-3"><div><h3 className="text-base font-semibold">{symbol} · {compare ? "Constituent comparison" : "USD price"}</h3><p className="mt-1 text-xs text-muted-foreground">Archived source prices · observed {history?.generated ?? "—"}</p></div>
-      <Select value={symbol} onValueChange={setSymbol}><SelectTrigger className="w-44" aria-label="Reference chart asset"><SelectValue /></SelectTrigger><SelectContent className="cip-chart-menu">{Object.keys(ids).map((s) => <SelectItem value={s} key={s}>{s}</SelectItem>)}</SelectContent></Select>
+      <KitSelect value={symbol} onChange={(e) => setSymbol(e.target.value)} className="w-44" aria-label="Reference chart asset">{Object.keys(ids).map((s) => <option value={s} key={s}>{s}</option>)}</KitSelect>
     </div>
     <div className="mt-4 flex flex-wrap items-center justify-between gap-3"><div role="group" aria-label="Reference chart range" className="flex flex-wrap gap-1">{REFERENCE_RANGES.map((r) => <Button key={r} size="sm" variant={range === r ? "secondary" : "ghost"} aria-pressed={range === r} onClick={() => setRange(r)}>{r}</Button>)}</div>
       <div className="flex flex-wrap items-center gap-3"><label className="flex items-center gap-2 text-xs"><GitCompareArrows className="h-4 w-4" /><Switch checked={compare} onCheckedChange={setCompare} aria-label="Compare reference constituents" />Compare</label>
