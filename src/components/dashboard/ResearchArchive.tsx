@@ -1,6 +1,8 @@
 import { useMemo, useState, useEffect, useRef } from "react";
 import { Link } from "@tanstack/react-router";
 import { fitClampedText } from "@/lib/fit-lines";
+import { KitSelect } from "@/components/ui/kit-select";
+import { Input } from "@/components/ui/input";
 
 const TINTS = ["#FAFAFA","#9A9A9A","#3FD68B","#FF5A47","#4FB6F5","#B478F5","#FF2E9A","#3B72F0","#8B2FE8","#8A8F99","#3BFF7A","#FFD027","#FF7A1A","#F7A8D8","#3EE8E0","#5B3BF5","#C9A8E8","#8FF0C4","#FFC59B","#FF7A66","#D6203A","#F3A72E","#2E8F92","#6C7CB8","#B6FF2E","#D42EE8","#FF1E56"];
 
@@ -125,12 +127,12 @@ export function ResearchArchive({ items, title = "Infiniti Research.", lede = "L
       <div className="ra-bar">
         <label className="ra-search">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
-          <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={placeholder} aria-label="Search" />
+          <Input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={placeholder} aria-label="Search" />
         </label>
-        <select value={cat} onChange={(e) => setCat(e.target.value)} aria-label="Category"><option value="">All Categories</option>{cats.map((c) => <option key={c}>{c}</option>)}</select>
-        <select value={src} onChange={(e) => setSrc(e.target.value)} aria-label="Source"><option value="">All Sources</option>{srcs.map((c) => <option key={c}>{c}</option>)}</select>
-        {hasDates && <select value={range} onChange={(e) => setRange(e.target.value)} aria-label="Date"><option value="">All Dates</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option><option value="90">Last 90 days</option></select>}
-        <select value={sort} onChange={(e) => setSort(e.target.value)} aria-label="Sort"><option value="new">Newest First</option><option value="old">Oldest First</option><option value="az">A–Z</option></select>
+        <KitSelect value={cat} onChange={(e) => setCat(e.target.value)} aria-label="Category"><option value="">All Categories</option>{cats.map((c) => <option key={c}>{c}</option>)}</KitSelect>
+        <KitSelect value={src} onChange={(e) => setSrc(e.target.value)} aria-label="Source"><option value="">All Sources</option>{srcs.map((c) => <option key={c}>{c}</option>)}</KitSelect>
+        {hasDates && <KitSelect value={range} onChange={(e) => setRange(e.target.value)} aria-label="Date"><option value="">All Dates</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option><option value="90">Last 90 days</option></KitSelect>}
+        <KitSelect value={sort} onChange={(e) => setSort(e.target.value)} aria-label="Sort"><option value="new">Newest First</option><option value="old">Oldest First</option><option value="az">A–Z</option></KitSelect>
         <div className="ra-views" role="group" aria-label="Layout">
           <button type="button" className={view === "grid" ? "on" : ""} onClick={() => pick("grid")} aria-label="Grid view" aria-pressed={view === "grid"}>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" /></svg>

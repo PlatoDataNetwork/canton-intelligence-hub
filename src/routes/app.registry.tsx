@@ -3,6 +3,8 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { queryOptions, useQuery, useSuspenseQuery } from "@tanstack/react-query";
 import { loadRegistryData, STAGE_LABEL, VERIF, type Gh, type Project } from "@/components/dashboard/registry-data";
 import { LogoImage } from '@/components/LogoImage';
+import { KitSelect } from "@/components/ui/kit-select";
+import { Input } from "@/components/ui/input";
 
 const regQuery = queryOptions({ queryKey: ["registry-data"], queryFn: loadRegistryData, staleTime: 60 * 60_000 });
 /** Project ids that have a published Showcase article, so the card's Showcase icon only links when one exists. */
@@ -145,19 +147,19 @@ function RegistryPage() {
       <p className="lede">One canonical record per project, merged from the official directory, the independent Canton Wiki and CCTools. Records merge only on identical names, or same website domain plus a name prefix; everything else stays separate and is linked in the graph.</p>
       <div className="tools reg-tools">
         <div className="reg-search">
-          <input type="search" placeholder="Search name, description, legal entity…" value={s.q || ""} onChange={(e) => { setN(60); set("q", e.target.value); }} />
+          <Input type="search" placeholder="Search name, description, legal entity…" value={s.q || ""} onChange={(e) => { setN(60); set("q", e.target.value); }} />
           <div className="vswitch" role="group" aria-label="Layout">
             <button type="button" className={viewMode === "list" ? "on" : ""} aria-label="List view" title="List view" onClick={() => switchView("list")}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01" /></svg></button>
             <button type="button" className={viewMode === "grid" ? "on" : ""} aria-label="Grid view" title="Grid view" onClick={() => switchView("grid")}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" /></svg></button>
           </div>
         </div>
         <div className="reg-filters">
-          <select aria-label="Filter by source" value={s.src || ""} onChange={(e) => set("src", e.target.value)}><option value="">All sources</option>{Object.entries(VERIF).map(([k, v]) => <option key={k} value={k}>{v[0]}</option>)}</select>
-          <select aria-label="Filter by role" value={s.role || ""} onChange={(e) => set("role", e.target.value)}><option value="">All roles</option>{roles.map((r) => <option key={r}>{r}</option>)}</select>
-          <select aria-label="Filter by utility" value={s.util || ""} onChange={(e) => set("util", e.target.value)}><option value="">All utilities</option>{utils.map((r) => <option key={r}>{r}</option>)}</select>
-          <select aria-label="Filter by tag" value={s.tag || ""} onChange={(e) => { setN(60); set("tag", e.target.value); }}><option value="">All tags</option>{allTags.map((t) => <option key={t}>{t}</option>)}</select>
-          <select aria-label="Filter by adoption stage" value={s.stage || ""} onChange={(e) => set("stage", e.target.value)}><option value="">Any adoption stage</option>{data.stages.map((x) => <option key={x} value={x}>{STAGE_LABEL[x]}</option>)}</select>
-          <select aria-label="Sort projects" value={sort} onChange={(e) => set("sort", e.target.value === "name" ? "" : e.target.value)}>{[["name", "Sort: name"], ["complete", "Sort: record completeness"], ["stage", "Sort: adoption stage"], ["gh", "Sort: momentum"], ["rel", "Sort: relationships"]].map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select>
+          <KitSelect aria-label="Filter by source" value={s.src || ""} onChange={(e) => set("src", e.target.value)}><option value="">All sources</option>{Object.entries(VERIF).map(([k, v]) => <option key={k} value={k}>{v[0]}</option>)}</KitSelect>
+          <KitSelect aria-label="Filter by role" value={s.role || ""} onChange={(e) => set("role", e.target.value)}><option value="">All roles</option>{roles.map((r) => <option key={r}>{r}</option>)}</KitSelect>
+          <KitSelect aria-label="Filter by utility" value={s.util || ""} onChange={(e) => set("util", e.target.value)}><option value="">All utilities</option>{utils.map((r) => <option key={r}>{r}</option>)}</KitSelect>
+          <KitSelect aria-label="Filter by tag" value={s.tag || ""} onChange={(e) => { setN(60); set("tag", e.target.value); }}><option value="">All tags</option>{allTags.map((t) => <option key={t}>{t}</option>)}</KitSelect>
+          <KitSelect aria-label="Filter by adoption stage" value={s.stage || ""} onChange={(e) => set("stage", e.target.value)}><option value="">Any adoption stage</option>{data.stages.map((x) => <option key={x} value={x}>{STAGE_LABEL[x]}</option>)}</KitSelect>
+          <KitSelect aria-label="Sort projects" value={sort} onChange={(e) => set("sort", e.target.value === "name" ? "" : e.target.value)}>{[["name", "Sort: name"], ["complete", "Sort: record completeness"], ["stage", "Sort: adoption stage"], ["gh", "Sort: momentum"], ["rel", "Sort: relationships"]].map(([v, l]) => <option key={v} value={v}>{l}</option>)}</KitSelect>
         </div>
       </div>
       {viewMode === "grid" ? (

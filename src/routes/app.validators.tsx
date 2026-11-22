@@ -2,6 +2,8 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { compareVersion, fromRaw, fromSlim, reliability, score, sponsorRanking, status, type Status, type Validator } from "@/validators/validator-math";
 import "@/validators/validators.css";
+import { KitSelect } from "@/components/ui/kit-select";
+import { Input } from "@/components/ui/input";
 
 const T = "Validators & Super Validators — CantonSignals";
 const D = "Live Canton Network validator and super validator activity: rankings, reward yields, transactions and transfers with filters.";
@@ -160,10 +162,10 @@ function ValidatorsPage() {
     <section className="vx-card vx-table-card">
       <div className="vx-tools">
         <h2>Validator leaderboard <small>{fmt(rows.length)} of {fmt(vals.length)}</small></h2>
-        <input type="search" placeholder="Search validator or sponsor…" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search validators" />
-        <select value={st} onChange={(e) => setSt(e.target.value as typeof st)} aria-label="Status"><option value="all">All statuses</option>{(["live", "recent", "idle", "dormant"] as Status[]).map((s) => <option key={s} value={s}>{STATUS_LABEL[s]}</option>)}</select>
-        <select value={sponsor} onChange={(e) => setSponsor(e.target.value)} aria-label="Sponsor"><option value="">All sponsors</option>{sponsors.map((s) => <option key={s.name} value={s.name}>{s.name} ({s.total})</option>)}</select>
-        <select value={version} onChange={(e) => setVersion(e.target.value)} aria-label="Version"><option value="">All versions</option>{versions.map(([v, n]) => <option key={v} value={v}>{v} ({n})</option>)}</select>
+        <Input type="search" placeholder="Search validator or sponsor…" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search validators" />
+        <KitSelect value={st} onChange={(e) => setSt(e.target.value as typeof st)} aria-label="Status"><option value="all">All statuses</option>{(["live", "recent", "idle", "dormant"] as Status[]).map((s) => <option key={s} value={s}>{STATUS_LABEL[s]}</option>)}</KitSelect>
+        <KitSelect value={sponsor} onChange={(e) => setSponsor(e.target.value)} aria-label="Sponsor"><option value="">All sponsors</option>{sponsors.map((s) => <option key={s.name} value={s.name}>{s.name} ({s.total})</option>)}</KitSelect>
+        <KitSelect value={version} onChange={(e) => setVersion(e.target.value)} aria-label="Version"><option value="">All versions</option>{versions.map(([v, n]) => <option key={v} value={v}>{v} ({n})</option>)}</KitSelect>
         {(q || st !== "all" || sponsor || version) && <button className="vx-clear" onClick={() => { setQ(""); setSt("all"); setSponsor(""); setVersion(""); }}>Clear</button>}
       </div>
       <p className="vx-src">Score = 50% rounds not missed · 30% recency · 20% tenure. Rank is network-wide.</p>

@@ -4,6 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 
 import { SiteLayout, meta } from "@/components/site/SiteLayout";
 import "@/site/oi.css";
+import { KitSelect } from "@/components/ui/kit-select";
 
 // Signals: the chronological intelligence feed with type and date filters; a card expands into the detail view.
 
@@ -65,12 +66,12 @@ function SignalsPage() {
           <p className="site-p">Every tracked story, repository update and briefing across the Canton Network, newest first.</p>
         </header>
         <div className="oi-filters">
-          <select value={type} onChange={(e) => { setType(e.target.value); setPage(1); }} aria-label="Signal type">
+          <KitSelect value={type} onChange={(e) => { setType(e.target.value); setPage(1); }} aria-label="Signal type">
             <option value="">All types</option>
             {TYPES.map((t) => (
               <option key={t} value={t}>{t}</option>
             ))}
-          </select>
+          </KitSelect>
           <input type="date" value={from} onChange={(e) => { setFrom(e.target.value); setPage(1); }} aria-label="From date" />
           <input type="date" value={to} onChange={(e) => { setTo(e.target.value); setPage(1); }} aria-label="To date" />
         </div>

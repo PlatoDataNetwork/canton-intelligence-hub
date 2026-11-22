@@ -7,6 +7,8 @@ import SHOTS from "@/tour/tour-manifest.json";
 import { zipStore } from "@/tour/zip-store";
 import "@/tour/tour.css";
 import { getTourUrls } from "@/tour/tour-urls.functions";
+import { KitSelect } from "@/components/ui/kit-select";
+import { Input } from "@/components/ui/input";
 
 type Shot = { section: string; page: string; route: string; part: string; n: number; of: number; src: string; thumb: string; file: string; kind: string; h: number };
 const ALL = SHOTS as Shot[];
@@ -63,7 +65,7 @@ function Tour() {
         <form className="tour-gate-form" onSubmit={(e) => { e.preventDefault(); void unlock(entry); }}>
           <label htmlFor="tour-pass">Password</label>
           <div className="tour-gate-row">
-            <input id="tour-pass" type="password" autoComplete="current-password" value={entry} onChange={(e) => setEntry(e.target.value)} disabled={checking} required />
+            <Input id="tour-pass" type="password" autoComplete="current-password" value={entry} onChange={(e) => setEntry(e.target.value)} disabled={checking} required />
             <button type="submit" className="site-btn yellow tour-btn" disabled={checking || !entry}>
               {checking ? <Loader2 size={16} className="tour-spin" /> : <Lock size={16} />} {checking ? "Checking" : "Open the tour"}
             </button>
@@ -206,9 +208,9 @@ function Viewer({ pass }: { pass: string }) {
           <div className="tour-tools">
             <label className="tour-select">
               <span>Page</span>
-              <select value={pages.includes(page) ? page : "All pages"} onChange={(e) => { setPage(e.target.value); setAt(0); setConfirming(false); }}>
+              <KitSelect value={pages.includes(page) ? page : "All pages"} onChange={(e) => { setPage(e.target.value); setAt(0); setConfirming(false); }}>
                 {pages.map((p) => <option key={p}>{p}</option>)}
-              </select>
+              </KitSelect>
             </label>
             <button type="button" className="tour-chip" aria-pressed={showRemoved} onClick={() => { setShowRemoved((v) => !v); setSection("All"); setPage("All pages"); setAt(0); setConfirming(false); }}>
               {showRemoved ? "Back to tour" : "Show removed"}

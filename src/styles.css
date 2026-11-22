@@ -9,6 +9,7 @@
 @source "../src";
 @import "tw-animate-css";
 @import "./sip/sip.css";
+@import "./components/ui/controls.css";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -516,3 +517,15 @@ html.translated-ltr body, html.translated-rtl body { top: 0 !important; position
 .sm-reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease var(--sm-delay, 0ms), transform .7s cubic-bezier(.2,.7,.2,1) var(--sm-delay, 0ms); }
 .sm-reveal.sm-in { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) { .sm-reveal { opacity: 1; transform: none; transition: none; } }
+
+/* CIP Controls Kit — shared control tokens (semantic only). */
+:root {
+  --control-surface: var(--muted);
+  --control-hover: color-mix(in oklab, var(--muted) 80%, var(--foreground) 8%);
+  --control-selected: color-mix(in oklab, var(--primary) 12%, transparent);
+  --control-accent: var(--primary);
+  --control-ink: var(--foreground);
+  --control-menu: var(--popover);
+  --control-border: var(--border);
+  --control-shadow: 0 8px 24px color-mix(in oklab, var(--foreground) 12%, transparent);
+}

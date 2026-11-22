@@ -4,6 +4,8 @@ import { useQuery } from "@tanstack/react-query";
 
 import { SiteLayout, meta } from "@/components/site/SiteLayout";
 import "@/site/oi.css";
+import { KitSelect } from "@/components/ui/kit-select";
+import { Input } from "@/components/ui/input";
 
 // Projects: searchable, filterable grid of the Canton project registry with repo and signal counts.
 
@@ -65,19 +67,19 @@ function ProjectsPage() {
             setPage(1);
           }}
         >
-          <input
+          <Input
             type="search"
             value={q}
             onChange={(e) => setQ(e.target.value)}
             placeholder="Search projects…"
             aria-label="Search projects"
           />
-          <select value={category} onChange={(e) => { setCategory(e.target.value); setPage(1); }} aria-label="Category">
+          <KitSelect value={category} onChange={(e) => { setCategory(e.target.value); setPage(1); }} aria-label="Category">
             <option value="">All categories</option>
             {categories.map((c) => (
               <option key={c} value={c}>{c}</option>
             ))}
-          </select>
+          </KitSelect>
           <button type="submit" className="owa-send" style={{ height: 38 }}>Search</button>
         </form>
         {isLoading && <p className="oi-empty">Loading projects…</p>}

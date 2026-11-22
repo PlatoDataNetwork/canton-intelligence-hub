@@ -1,5 +1,7 @@
 import { useMemo, useState } from "react";
 import { Link } from "@tanstack/react-router";
+import { KitSelect } from "@/components/ui/kit-select";
+import { Input } from "@/components/ui/input";
 
 export type ListCard = { id: string; kind: string; title: string; desc: string; cat: string; q: string };
 
@@ -16,11 +18,11 @@ export function CardList({ eyebrow, title, lede, items, label }: { eyebrow: stri
       <h1>{title}</h1>
       <p className="lede">{lede}</p>
       <div className="ci-filter">
-        <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={`Search ${label}`} aria-label={`Search ${label}`} />
-        <select value={cat} onChange={(e) => setCat(e.target.value)} aria-label="Filter by category">
+        <Input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={`Search ${label}`} aria-label={`Search ${label}`} />
+        <KitSelect value={cat} onChange={(e) => setCat(e.target.value)} aria-label="Filter by category">
           <option value="">All categories</option>
           {cats.map((c) => <option key={c}>{c}</option>)}
-        </select>
+        </KitSelect>
         <span className="pill">{shown.length.toLocaleString()} results</span>
       </div>
       <div className="rs-grid">

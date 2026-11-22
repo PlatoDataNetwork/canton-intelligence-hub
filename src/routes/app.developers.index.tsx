@@ -4,6 +4,8 @@ import { useSuspenseQuery } from "@tanstack/react-query";
 import { developersQuery, isActive, LANG_COLORS } from "@/developers/data";
 import { DevAvatar } from "@/developers/Avatar";
 import "@/developers/developers.css";
+import { KitSelect } from "@/components/ui/kit-select";
+import { Input } from "@/components/ui/input";
 
 const T = "Canton Developers — every contributor across Canton GitHub — CantonSignals";
 const D = "Directory of developers committing to Canton Network repositories on GitHub, ranked by commits, recent activity and repositories.";
@@ -45,10 +47,10 @@ function DevelopersPage() {
       <div><span>Organisations</span><b>{orgs.length}</b></div>
     </section>
     <div className="dv-tools">
-      <input type="search" placeholder="Search developer or repository…" value={q} onChange={(e) => { setQ(e.target.value); setLimit(60); }} aria-label="Search developers" />
-      <select value={sort} onChange={(e) => setSort(e.target.value as keyof typeof SORTS)} aria-label="Sort">{Object.entries(SORTS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select>
-      <select value={org} onChange={(e) => setOrg(e.target.value)} aria-label="Organisation"><option value="">All organisations</option>{orgs.map(([o, n]) => <option key={o} value={o}>{o} ({n})</option>)}</select>
-      <select value={lang} onChange={(e) => setLang(e.target.value)} aria-label="Language"><option value="">All languages</option>{langs.map(([l]) => <option key={l} value={l}>{l}</option>)}</select>
+      <Input type="search" placeholder="Search developer or repository…" value={q} onChange={(e) => { setQ(e.target.value); setLimit(60); }} aria-label="Search developers" />
+      <KitSelect value={sort} onChange={(e) => setSort(e.target.value as keyof typeof SORTS)} aria-label="Sort">{Object.entries(SORTS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</KitSelect>
+      <KitSelect value={org} onChange={(e) => setOrg(e.target.value)} aria-label="Organisation"><option value="">All organisations</option>{orgs.map(([o, n]) => <option key={o} value={o}>{o} ({n})</option>)}</KitSelect>
+      <KitSelect value={lang} onChange={(e) => setLang(e.target.value)} aria-label="Language"><option value="">All languages</option>{langs.map(([l]) => <option key={l} value={l}>{l}</option>)}</KitSelect>
       <label className="dv-check"><input type="checkbox" checked={active} onChange={(e) => setActive(e.target.checked)} /> Active only</label>
       <span className="dv-count">{rows.length.toLocaleString()} developers</span>
     </div>

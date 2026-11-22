@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { AS_OF, MILESTONES, STATUS, THEMES, type Milestone, type Status, type Theme } from "@/roadmap/roadmap-data";
 import "@/roadmap/roadmap.css";
+import { Input } from "@/components/ui/input";
 
 const T = "Canton Network Roadmap — CantonSignals";
 const D = "Interactive Canton Network roadmap: protocol upgrades, CIPs, Canton Coin rewards and institutional milestones with status and sources.";
@@ -102,7 +103,7 @@ function RoadmapPage() {
         <div className="rm-chips" role="group" aria-label="Status filter">
           {STATUS_KEYS.map((s) => <button key={s} className={`rm-chip s-${s}`} aria-pressed={statuses.has(s)} onClick={() => toggle(statuses, s, setStatuses)}><i />{STATUS[s]}</button>)}
         </div>
-        <input className="rm-search" placeholder="Search milestones…" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search milestones" />
+        <Input className="rm-search" placeholder="Search milestones…" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search milestones" />
         <div className="rm-zoom">
           <button onClick={() => zoomTo(ppm / 1.4)} aria-label="Zoom out">−</button>
           <span>{ppm < 22 ? "Years" : ppm < 60 ? "Quarters" : "Months"}</span>

@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { SecretDoorModal } from "./SecretDoor";
+import { Input } from "@/components/ui/input";
 type Voucher = { code: string; projectId: string; amount: number; exp: number; sig: string };
 
 const KEY = "cipx-voucher";
@@ -83,15 +84,15 @@ export function VoucherModal({ projectId, onClose }: { projectId: string; onClos
           ? <p className="vo-p">Check your inbox to confirm <b>{email}</b>, then come back and open the orb — your voucher is saved on this device.</p>
           : <form className="vo-form" onSubmit={auth}>
               <p className="vo-p">{mode === "up" ? "Create your account" : "Sign in"} — we only use your email to contact you about this reward.</p>
-              <input type="email" required maxLength={255} placeholder="Email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} />
-              <input type="password" required minLength={8} placeholder="Password (8+ characters)" autoComplete={mode === "up" ? "new-password" : "current-password"} value={pw} onChange={(e) => setPw(e.target.value)} />
+              <Input type="email" required maxLength={255} placeholder="Email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} />
+              <Input type="password" required minLength={8} placeholder="Password (8+ characters)" autoComplete={mode === "up" ? "new-password" : "current-password"} value={pw} onChange={(e) => setPw(e.target.value)} />
               <button className="vo-btn" disabled={busy}>{busy ? "…" : mode === "up" ? "Create account" : "Sign in"}</button>
               <button type="button" className="vo-link" onClick={() => setMode(mode === "up" ? "in" : "up")}>{mode === "up" ? "Already registered? Sign in" : "New here? Create an account"}</button>
             </form>)}
         {step === "onboard" && <form className="vo-form" onSubmit={submit}>
           <p className="vo-p">Two quick details and you're done.</p>
-          <input maxLength={60} placeholder="Display name (optional)" value={name} onChange={(e) => setName(e.target.value)} />
-          <input required maxLength={200} placeholder="Wallet address or Canton party ID" value={wallet} onChange={(e) => setWallet(e.target.value)} />
+          <Input maxLength={60} placeholder="Display name (optional)" value={name} onChange={(e) => setName(e.target.value)} />
+          <Input required maxLength={200} placeholder="Wallet address or Canton party ID" value={wallet} onChange={(e) => setWallet(e.target.value)} />
           <label className="vo-check"><input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} /> <span>I agree to the <a href="/disclaimer" target="_blank" rel="noopener">terms and disclosures</a>. My email, name and wallet are used only to deliver this reward and are never sold or shared.</span></label>
           <button className="vo-btn" disabled={busy || !consent}>{busy ? "Saving…" : "Submit claim"}</button>
         </form>}

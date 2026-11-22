@@ -2,6 +2,8 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 import { fitClampedText } from "@/lib/fit-lines";
+import { KitSelect } from "@/components/ui/kit-select";
+import { Input } from "@/components/ui/input";
 
 type Paper = { slug: string; pid: string; company: string; title: string; url: string; host: string; category?: string; desc: string; pdf?: string; text?: unknown };
 
@@ -118,11 +120,11 @@ function WhitepapersPage() {
       <div className="ra-bar">
         <label className="ra-search">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
-          <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search companies or papers..." aria-label="Search companies or papers" />
+          <Input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search companies or papers..." aria-label="Search companies or papers" />
         </label>
-        <select value={cat} onChange={(e) => setCat(e.target.value)} aria-label="Category"><option value="">All Categories</option>{cats.map((c) => <option key={c}>{c}</option>)}</select>
-        <select value={src} onChange={(e) => setSrc(e.target.value)} aria-label="Company"><option value="">All Companies</option>{srcs.map((c) => <option key={c}>{c}</option>)}</select>
-        <select value={sort} onChange={(e) => setSort(e.target.value)} aria-label="Sort"><option value="az">A–Z</option><option value="za">Z–A</option><option value="co">By Company</option></select>
+        <KitSelect value={cat} onChange={(e) => setCat(e.target.value)} aria-label="Category"><option value="">All Categories</option>{cats.map((c) => <option key={c}>{c}</option>)}</KitSelect>
+        <KitSelect value={src} onChange={(e) => setSrc(e.target.value)} aria-label="Company"><option value="">All Companies</option>{srcs.map((c) => <option key={c}>{c}</option>)}</KitSelect>
+        <KitSelect value={sort} onChange={(e) => setSort(e.target.value)} aria-label="Sort"><option value="az">A–Z</option><option value="za">Z–A</option><option value="co">By Company</option></KitSelect>
         <div className="ra-views" role="group" aria-label="Layout">
           <button type="button" className={view === "grid" ? "on" : ""} onClick={() => pick("grid")} aria-label="Grid view" aria-pressed={view === "grid"}>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" /></svg>

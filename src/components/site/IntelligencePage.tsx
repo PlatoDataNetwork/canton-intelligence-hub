@@ -1,6 +1,6 @@
 import type React from "react";
 import { Fragment, useEffect, useMemo, useRef, useState } from "react";
-import { CalendarDays, LayoutGrid, List, Search, SlidersHorizontal, X, ChevronLeft, ChevronRight, Maximize2, ExternalLink } from "lucide-react";
+import { CalendarDays, LayoutGrid, List, SlidersHorizontal, X, ChevronLeft, ChevronRight, Maximize2, ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -139,7 +139,7 @@ export function IntelligencePage({ app = false }: { app?: boolean }) {
           <div className="intel-filter-wrap" inert={!filtersOpen} aria-hidden={!filtersOpen}>
           <aside id="intelligence-filters" className="intel-filters" aria-label="Filters">
             <div className="intel-fhead"><b>Refine signals</b><Button variant="ghost" size="icon" className="intel-action" aria-label="Hide filters" onClick={() => setFiltersOpen(false)}><X /></Button></div>
-            <label className="intel-f"><span>Search stories</span><div className="intel-search"><Search /><Input className="intel-in" placeholder="Keyword, company…" value={q} onChange={(e) => setQ(e.target.value)} /></div></label>
+            <label className="intel-f"><span>Search stories</span><div className="intel-search"><Input type="search" className="intel-in" placeholder="Keyword, company…" value={q} onChange={(e) => setQ(e.target.value)} /></div></label>
             <div className="intel-f"><span>Article view</span>
               <div className="intel-seg">{(["grid", "list"] as const).map((v) => <Button variant="ghost" key={v} aria-pressed={view === v} onClick={() => setView(v)}>{v === "grid" ? <LayoutGrid /> : <List />}{v === "grid" ? "Grid" : "List"}</Button>)}</div>
             </div>
@@ -154,7 +154,7 @@ export function IntelligencePage({ app = false }: { app?: boolean }) {
               <div className="intel-dates"><DateFilter label="From date" value={from} onChange={(v) => { setFrom(v); setRange("all"); }} /><DateFilter label="To date" value={to} onChange={(v) => { setTo(v); setRange("all"); }} /></div>
             </div>
             <div className="intel-f"><span>Sources{hosts.length ? ` (${hosts.length})` : ""}</span>
-              <div className="intel-search"><Search /><Input className="intel-in" aria-label="Find a source" placeholder="Find a source…" value={hostQ} onChange={(e) => setHostQ(e.target.value)} /></div>
+              <div className="intel-search"><Input type="search" className="intel-in" aria-label="Find a source" placeholder="Find a source…" value={hostQ} onChange={(e) => setHostQ(e.target.value)} /></div>
               <div className="intel-hosts">
                 {hostCounts.filter(([h]) => h.toLowerCase().includes(hostQ.toLowerCase())).map(([h, n]) => <label key={h} className="intel-check"><Checkbox className="intel-checkbox" checked={hosts.includes(h)} onCheckedChange={() => toggle(hosts, setHosts, h)} /><em>{h}</em><i data-no-count>{n}</i></label>)}
               </div>

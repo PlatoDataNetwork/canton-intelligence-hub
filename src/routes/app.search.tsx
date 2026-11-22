@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { algoliaSearch, loadRegistry, localSearch, PAGES, type Filters, type Hit, type Results } from "@/components/dashboard/search-data";
+import { KitSelect } from "@/components/ui/kit-select";
+import { Input } from "@/components/ui/input";
 
 const str = (v: unknown) => (typeof v === "string" ? v : "");
 type S = { q?: string; type?: string; cat?: string; git?: string; field?: string; sort?: string; kind?: string; exact?: string };
@@ -76,7 +78,7 @@ function SearchPage() {
       <div className="eyebrow">Search</div>
       <h1>{F.q ? `Results for “${F.q}”` : "Search"}</h1>
       <form className="search-page" role="search" onSubmit={(e) => { e.preventDefault(); set({ q: draft.trim() }); }}>
-        <input name="q" type="search" value={draft} onChange={(e) => setDraft(e.target.value)} placeholder="Search projects, repositories, research, news and pages" autoFocus />
+        <Input name="q" type="search" value={draft} onChange={(e) => setDraft(e.target.value)} placeholder="Search projects, repositories, research, news and pages" />
         <button className="action-btn primary">Search</button>
       </form>
       <div className="srch-tabs" role="tablist">
@@ -85,14 +87,14 @@ function SearchPage() {
       <div className="srch-layout">
         <aside className="card srch-filters">
           <div className="srch-fh"><b>Advanced filters</b>{active.length > 0 && <a href="#" onClick={(e) => { e.preventDefault(); set({ cat: "", git: "", kind: "", field: "", exact: "" }); }}>Reset</a>}</div>
-          <label>Match in<select value={F.field} onChange={(e) => set({ field: e.target.value })}><option value="any">All fields</option><option value="name">Titles &amp; names only</option></select></label>
+          <label>Match in<KitSelect value={F.field} onChange={(e) => set({ field: e.target.value })}><option value="any">All fields</option><option value="name">Titles &amp; names only</option></KitSelect></label>
           <label className="srch-check"><input type="checkbox" checked={F.exact} onChange={(e) => set({ exact: e.target.checked ? "1" : "" })} /> Exact phrase</label>
-          <label>Sort by<select value={F.sort} onChange={(e) => set({ sort: e.target.value })}><option value="rel">Relevance</option><option value="name">Name A–Z</option><option value="stars">Most GitHub activity</option></select></label>
+          <label>Sort by<KitSelect value={F.sort} onChange={(e) => set({ sort: e.target.value })}><option value="rel">Relevance</option><option value="name">Name A–Z</option><option value="stars">Most GitHub activity</option></KitSelect></label>
           <div className="srch-grp">Projects</div>
-          <label>Category<select value={F.cat} onChange={(e) => set({ cat: e.target.value })}><option value="">Any category</option>{reg.data?.cats.map((c) => <option key={c} value={c}>{c}</option>)}</select></label>
-          <label>GitHub<select value={F.git} onChange={(e) => set({ git: e.target.value })}><option value="">Any</option><option value="yes">Git connected</option><option value="no">No Git data</option></select></label>
+          <label>Category<KitSelect value={F.cat} onChange={(e) => set({ cat: e.target.value })}><option value="">Any category</option>{reg.data?.cats.map((c) => <option key={c} value={c}>{c}</option>)}</KitSelect></label>
+          <label>GitHub<KitSelect value={F.git} onChange={(e) => set({ git: e.target.value })}><option value="">Any</option><option value="yes">Git connected</option><option value="no">No Git data</option></KitSelect></label>
           <div className="srch-grp">News</div>
-          <label>Source type<select value={F.kind} onChange={(e) => set({ kind: e.target.value })}><option value="">Any source</option>{reg.data?.kinds.map((k) => <option key={k} value={k}>{k.replace("_", " ")}</option>)}</select></label>
+          <label>Source type<KitSelect value={F.kind} onChange={(e) => set({ kind: e.target.value })}><option value="">Any source</option>{reg.data?.kinds.map((k) => <option key={k} value={k}>{k.replace("_", " ")}</option>)}</KitSelect></label>
         </aside>
         <div className="srch-results">
           {!F.q ? <p className="lede">Type a company, repository, topic or page name. Use the filters to narrow results.</p>

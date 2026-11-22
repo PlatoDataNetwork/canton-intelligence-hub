@@ -1,0 +1,64 @@
+/* Shared Soft Inset vocabulary for both React and the imported Canton views. */
+.cip-pill,.pill,.srch-chips a {
+  position:relative;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  border:1px solid var(--control-border);border-radius:8px;padding:5px 12px;
+  background:var(--control-surface);color:var(--control-ink);font-size:12px;line-height:18px;
+  font-weight:500;letter-spacing:0;transition:background 180ms ease,color 180ms ease;
+}
+.cip-pill.cip-pill[aria-pressed=true],.cip-pill.cip-pill[data-active=true],.pill.blue {
+  background:var(--control-selected);color:var(--control-accent);border-color:transparent;
+}
+.cip-pill[aria-pressed=true]::after,.cip-pill[data-active=true]::after {
+  content:'';position:absolute;bottom:0;left:calc(50% - 12px);width:24px;height:2px;
+  border-radius:2px;background:var(--control-accent);
+}
+button.cip-pill:hover,a.pill:hover {background:var(--control-hover);color:var(--control-ink)}
+.cip-select-trigger,.cip-native-trigger {
+  background:var(--control-surface);color:var(--control-ink);border:1px solid var(--control-border);
+  border-radius:6px;transition:background 180ms ease,border-color 180ms ease;
+}
+.cip-select-trigger:hover,.cip-native-trigger:hover {background:var(--control-hover)}
+.cip-select-trigger[data-state=open],.cip-native-trigger[aria-expanded=true] {border-color:var(--control-accent)}
+.cip-select-trigger>svg,.cip-select-trigger>span>svg,.cip-native-trigger svg {transition:transform 180ms ease}
+.cip-select-trigger[data-state=open]>svg:not(.cip-field-icon),.cip-select-trigger[data-state=open]>span>svg,.cip-native-trigger[aria-expanded=true] svg:not(.cip-field-icon) {transform:rotate(180deg)}
+.cip-select-trigger {gap:8px}
+.cip-native-trigger>span {flex:1;min-width:0}
+.cip-field-icon {color:var(--control-ink);opacity:.6;transition:color 140ms ease,opacity 140ms ease}
+.cip-select-trigger[data-state=open]>.cip-field-icon,.cip-native-trigger[aria-expanded=true]>.cip-field-icon,.cip-input-wrap:focus-within>.cip-field-icon {color:var(--control-accent);opacity:1}
+.cip-input-wrap {position:relative;display:block;min-width:0;flex:1}
+.cip-input-wrap>svg {position:absolute;left:11px;top:50%;width:15px;height:15px;transform:translateY(-50%);pointer-events:none}
+.cip-input-wrap>input {box-sizing:border-box;min-width:0;width:100%;padding-left:34px!important}
+.cip-menu.cip-menu {
+  background:var(--control-menu);color:var(--control-ink);border:1px solid var(--control-border);border-radius:6px;
+}
+.cip-menu[data-state=open],.cip-native-menu {animation:cip-menu-enter 180ms ease-out both}
+.cip-menu-item {position:relative;border-radius:4px;transition:background 140ms ease;color:var(--control-ink)}
+.cip-menu-item[data-highlighted],.cip-menu-item[data-selected=true],.cip-menu-item:focus-visible,.cip-menu-item:hover {
+  background:var(--control-hover);color:var(--control-ink);
+}
+.cip-menu-item[data-highlighted]::before,.cip-menu-item[data-selected=true]::before,.cip-menu-item:focus-visible::before,.cip-menu-item:hover::before {
+  content:'';position:absolute;left:0;top:7px;bottom:7px;width:2px;background:var(--control-accent);border-radius:2px;
+}
+.cip-menu-item [data-state=checked],.cip-menu-item [data-selected-check],.cip-menu-item>span:has([data-state=checked]) {color:var(--control-accent)}
+.cip-menu-item:nth-child(-n+8) {animation:cip-item-enter 180ms ease-out both}
+.cip-menu-item:nth-child(2) {animation-delay:15ms}.cip-menu-item:nth-child(3) {animation-delay:30ms}.cip-menu-item:nth-child(4) {animation-delay:45ms}
+.cip-native-trigger {display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-width:0;padding:9px 12px;font:inherit;font-size:13px;text-align:left;cursor:pointer}
+.cip-native-trigger span {overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cip-native-trigger svg {width:14px;height:14px;flex:none;stroke:currentColor;fill:none}
+.cip-native-menu {position:fixed;z-index:10000;display:flex;flex-direction:column;gap:6px;padding:6px;box-sizing:border-box;box-shadow:var(--control-shadow);max-width:calc(100vw - 16px);overflow:hidden}
+.cip-native-list {min-height:0;max-height:240px;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.cip-search-field {display:flex;align-items:center;gap:8px;box-sizing:border-box;min-width:0;max-width:100%;flex:none;margin:0;border:1px solid var(--control-border);border-radius:4px;padding:0 10px;background:var(--control-surface);color:var(--control-ink)}
+.cip-search-field:focus-within {border-color:var(--control-accent)}
+.cip-search-field>svg {width:14px;height:14px;flex:none;opacity:.6}
+.cip-search-field input[type=search],.cip-search-field [cmdk-input] {box-sizing:border-box;display:block;flex:1;min-width:0;width:100%;max-width:100%;height:34px;min-height:0;padding:0;margin:0;border:0;border-radius:0;background:transparent;color:var(--control-ink);font:inherit;font-size:12px;line-height:20px;outline:none;box-shadow:none}
+.cip-search-field input::placeholder {color:var(--control-ink);opacity:.5}
+.cip-native-option {display:flex;align-items:center;justify-content:space-between;gap:10px;box-sizing:border-box;min-width:0;width:100%;min-height:36px;border:0;padding:8px 10px;font:inherit;font-size:13px;line-height:20px;text-align:left;background:transparent;cursor:pointer}
+.cip-native-option>span:first-child {min-width:0;overflow-wrap:anywhere}
+.cip-native-option [data-selected-check] {flex:none}
+.cip-native-option:disabled {opacity:.4;cursor:not-allowed}
+.cip-native-option [data-selected-check] {color:var(--control-accent)}
+.cip-native-empty {padding:12px;color:var(--control-ink);font-size:12px}
+.cip-native-trigger:focus-visible,.cip-pill:focus-visible {outline:2px solid var(--control-accent);outline-offset:2px}
+@keyframes cip-menu-enter {from{opacity:0;translate:0 -4px}to{opacity:1;translate:0 0}}
+@keyframes cip-item-enter {from{opacity:0;translate:0 -2px}to{opacity:1;translate:0 0}}
+@media(prefers-reduced-motion:reduce){.cip-menu,.cip-menu-item,.cip-native-menu,.cip-pill,.cip-select-trigger,.cip-native-trigger,.cip-native-trigger svg{animation:none!important;transition:none!important}}

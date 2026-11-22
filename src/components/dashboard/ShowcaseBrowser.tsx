@@ -2,6 +2,8 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { fitClampedText } from "@/lib/fit-lines";
 import { LogoImage } from '@/components/LogoImage';
+import { KitSelect } from "@/components/ui/kit-select";
+import { Input } from "@/components/ui/input";
 
 /** One company: its Registry record joined with its published Showcase article. */
 export type ShowcaseItem = {
@@ -120,20 +122,20 @@ export function ShowcaseBrowser({ items, total }: { items: ShowcaseItem[]; total
       <div className="sc-bar" ref={topRef}>
         <label className="sc-search">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
-          <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={narrow ? "Search companies…" : "Search companies or topics…"} aria-label="Search companies" />
+          <Input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={narrow ? "Search companies…" : "Search companies or topics…"} aria-label="Search companies" />
           {q && <button type="button" className="sc-x" onClick={() => setQ("")} aria-label="Clear search">✕</button>}
         </label>
-        <select className="sc-pick" value={sector} aria-label="Filter by sector" onChange={(e) => setSector(e.target.value)}>
+        <KitSelect className="sc-pick" value={sector} aria-label="Filter by sector" onChange={(e) => setSector(e.target.value)}>
           <option value="">All Sectors</option>
           {sectors.map(([x]) => <option key={x} value={x}>{x}</option>)}
-        </select>
-        <select className="sc-pick" value="" aria-label="Open a company profile" onChange={(e) => { const id = e.target.value; if (id) navigate({ to: "/app/$", params: { _splat: `research/${id}` } }); }}>
+        </KitSelect>
+        <KitSelect className="sc-pick" value="" aria-label="Open a company profile" onChange={(e) => { const id = e.target.value; if (id) navigate({ to: "/app/$", params: { _splat: `research/${id}` } }); }}>
           <option value="">All Companies</option>
           {allSorted.map((x) => <option key={x.id} value={x.id}>{x.name}</option>)}
-        </select>
-        <select className="sc-pick" value={sort} aria-label="Sort companies" onChange={(e) => setSort(e.target.value as SortKey)}>
+        </KitSelect>
+        <KitSelect className="sc-pick" value={sort} aria-label="Sort companies" onChange={(e) => setSort(e.target.value as SortKey)}>
           {SORTS.map((x) => <option key={x.key} value={x.key}>{x.label}</option>)}
-        </select>
+        </KitSelect>
         <div className="sc-layout" role="group" aria-label="Layout">
           <button type="button" className={layout === "grid" ? "on" : ""} aria-pressed={layout === "grid"} aria-label="Grid view" onClick={() => setLayout("grid")}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden><rect x="4" y="4" width="6.5" height="6.5" rx="1.5" /><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5" /><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5" /><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5" /></svg></button>
           <button type="button" className={layout === "list" ? "on" : ""} aria-pressed={layout === "list"} aria-label="List view" onClick={() => setLayout("list")}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden><path d="M5 6h14M5 12h14M5 18h14" /></svg></button>
