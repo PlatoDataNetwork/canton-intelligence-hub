@@ -755,6 +755,24 @@ export type Database = {
           },
         ]
       }
+      overview_stats: {
+        Row: {
+          id: string
+          refreshed_at: string
+          stats: Json
+        }
+        Insert: {
+          id: string
+          refreshed_at?: string
+          stats?: Json
+        }
+        Update: {
+          id?: string
+          refreshed_at?: string
+          stats?: Json
+        }
+        Relationships: []
+      }
       projects: {
         Row: {
           category: string

@@ -85,6 +85,8 @@ import { Route as ApiPublicGithubSnapshotsRouteImport } from './routes/api/publi
 import { Route as ApiPublicGithubSyncRouteImport } from './routes/api/public/github-sync'
 import { Route as ApiPublicHealthRouteImport } from './routes/api/public/health'
 import { Route as ApiPublicMarketDataRouteImport } from './routes/api/public/market-data'
+import { Route as ApiPublicOverviewStatsRouteImport } from './routes/api/public/overview-stats'
+import { Route as ApiPublicOverviewStatsSyncRouteImport } from './routes/api/public/overview-stats-sync'
 import { Route as ApiPublicProjectsRouteImport } from './routes/api/public/projects'
 import { Route as ApiPublicRegistryAdditionsRouteImport } from './routes/api/public/registry-additions'
 import { Route as ApiPublicRegistrySyncRouteImport } from './routes/api/public/registry-sync'
@@ -491,6 +493,17 @@ const ApiPublicMarketDataRoute = ApiPublicMarketDataRouteImport.update({
   path: '/api/public/market-data',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicOverviewStatsRoute = ApiPublicOverviewStatsRouteImport.update({
+  id: '/api/public/overview-stats',
+  path: '/api/public/overview-stats',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicOverviewStatsSyncRoute =
+  ApiPublicOverviewStatsSyncRouteImport.update({
+    id: '/api/public/overview-stats-sync',
+    path: '/api/public/overview-stats-sync',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiPublicProjectsRoute = ApiPublicProjectsRouteImport.update({
   id: '/api/public/projects',
   path: '/api/public/projects',
@@ -686,6 +699,8 @@ export interface FileRoutesByFullPath {
   '/api/public/github-sync': typeof ApiPublicGithubSyncRoute
   '/api/public/health': typeof ApiPublicHealthRoute
   '/api/public/market-data': typeof ApiPublicMarketDataRoute
+  '/api/public/overview-stats': typeof ApiPublicOverviewStatsRoute
+  '/api/public/overview-stats-sync': typeof ApiPublicOverviewStatsSyncRoute
   '/api/public/projects': typeof ApiPublicProjectsRoute
   '/api/public/registry-additions': typeof ApiPublicRegistryAdditionsRoute
   '/api/public/registry-sync': typeof ApiPublicRegistrySyncRoute
@@ -785,6 +800,8 @@ export interface FileRoutesByTo {
   '/api/public/github-sync': typeof ApiPublicGithubSyncRoute
   '/api/public/health': typeof ApiPublicHealthRoute
   '/api/public/market-data': typeof ApiPublicMarketDataRoute
+  '/api/public/overview-stats': typeof ApiPublicOverviewStatsRoute
+  '/api/public/overview-stats-sync': typeof ApiPublicOverviewStatsSyncRoute
   '/api/public/projects': typeof ApiPublicProjectsRoute
   '/api/public/registry-additions': typeof ApiPublicRegistryAdditionsRoute
   '/api/public/registry-sync': typeof ApiPublicRegistrySyncRoute
@@ -887,6 +904,8 @@ export interface FileRoutesById {
   '/api/public/github-sync': typeof ApiPublicGithubSyncRoute
   '/api/public/health': typeof ApiPublicHealthRoute
   '/api/public/market-data': typeof ApiPublicMarketDataRoute
+  '/api/public/overview-stats': typeof ApiPublicOverviewStatsRoute
+  '/api/public/overview-stats-sync': typeof ApiPublicOverviewStatsSyncRoute
   '/api/public/projects': typeof ApiPublicProjectsRoute
   '/api/public/registry-additions': typeof ApiPublicRegistryAdditionsRoute
   '/api/public/registry-sync': typeof ApiPublicRegistrySyncRoute
@@ -990,6 +1009,8 @@ export interface FileRouteTypes {
     | '/api/public/github-sync'
     | '/api/public/health'
     | '/api/public/market-data'
+    | '/api/public/overview-stats'
+    | '/api/public/overview-stats-sync'
     | '/api/public/projects'
     | '/api/public/registry-additions'
     | '/api/public/registry-sync'
@@ -1089,6 +1110,8 @@ export interface FileRouteTypes {
     | '/api/public/github-sync'
     | '/api/public/health'
     | '/api/public/market-data'
+    | '/api/public/overview-stats'
+    | '/api/public/overview-stats-sync'
     | '/api/public/projects'
     | '/api/public/registry-additions'
     | '/api/public/registry-sync'
@@ -1190,6 +1213,8 @@ export interface FileRouteTypes {
     | '/api/public/github-sync'
     | '/api/public/health'
     | '/api/public/market-data'
+    | '/api/public/overview-stats'
+    | '/api/public/overview-stats-sync'
     | '/api/public/projects'
     | '/api/public/registry-additions'
     | '/api/public/registry-sync'
@@ -1269,6 +1294,8 @@ export interface RootRouteChildren {
   ApiPublicGithubSyncRoute: typeof ApiPublicGithubSyncRoute
   ApiPublicHealthRoute: typeof ApiPublicHealthRoute
   ApiPublicMarketDataRoute: typeof ApiPublicMarketDataRoute
+  ApiPublicOverviewStatsRoute: typeof ApiPublicOverviewStatsRoute
+  ApiPublicOverviewStatsSyncRoute: typeof ApiPublicOverviewStatsSyncRoute
   ApiPublicProjectsRoute: typeof ApiPublicProjectsRoute
   ApiPublicRegistryAdditionsRoute: typeof ApiPublicRegistryAdditionsRoute
   ApiPublicRegistrySyncRoute: typeof ApiPublicRegistrySyncRoute
@@ -1815,6 +1842,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicMarketDataRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/overview-stats': {
+      id: '/api/public/overview-stats'
+      path: '/api/public/overview-stats'
+      fullPath: '/api/public/overview-stats'
+      preLoaderRoute: typeof ApiPublicOverviewStatsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/overview-stats-sync': {
+      id: '/api/public/overview-stats-sync'
+      path: '/api/public/overview-stats-sync'
+      fullPath: '/api/public/overview-stats-sync'
+      preLoaderRoute: typeof ApiPublicOverviewStatsSyncRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/projects': {
       id: '/api/public/projects'
       path: '/api/public/projects'
@@ -2124,6 +2165,8 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicGithubSyncRoute: ApiPublicGithubSyncRoute,
   ApiPublicHealthRoute: ApiPublicHealthRoute,
   ApiPublicMarketDataRoute: ApiPublicMarketDataRoute,
+  ApiPublicOverviewStatsRoute: ApiPublicOverviewStatsRoute,
+  ApiPublicOverviewStatsSyncRoute: ApiPublicOverviewStatsSyncRoute,
   ApiPublicProjectsRoute: ApiPublicProjectsRoute,
   ApiPublicRegistryAdditionsRoute: ApiPublicRegistryAdditionsRoute,
   ApiPublicRegistrySyncRoute: ApiPublicRegistrySyncRoute,
