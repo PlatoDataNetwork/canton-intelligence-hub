@@ -7,6 +7,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { currentLang, ensureTranslator, setLanguage } from "@/lib/translate";
 import { LANGUAGES } from "@/lib/languages";
 import { HeaderSearch } from "@/components/site/HeaderSearch";
+import introVideo from "@/assets/canton-signals-intro.mp4.asset.json";
 
 const CSS = `
 .partner-bar{position:relative;z-index:70;background:#0a0a0a;border-bottom:1px solid #232327;color-scheme:dark;zoom:var(--z,1)}
@@ -60,6 +61,12 @@ a.pb-agent:hover{border-color:#e6ff6a;color:#f2f2f3}
 .pb-profile-menu button{background:none;border:0;text-align:left;padding:7px 10px;border-radius:6px;color:#b4b4ba;cursor:pointer;font-size:12.5px;white-space:nowrap}
 .pb-profile-menu button:hover{background:#17171a;color:#f2f2f3}
 .pb-group{display:flex;align-items:center;gap:10px}
+.pb-video-backdrop{position:fixed;inset:0;z-index:120;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(0,0,0,.78)}
+.pb-video-box{position:relative;width:min(960px,100%);background:#0a0a0a;border:1px solid #2e2e34;border-radius:12px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.pb-video-box video{display:block;width:100%;max-height:78vh;background:#000}
+.pb-video-close{position:absolute;top:10px;right:10px;z-index:2;display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border:1px solid #2e2e34;border-radius:8px;background:rgba(17,17,19,.85);color:#f2f2f3;cursor:pointer}
+.pb-video-close:hover{border-color:#e6ff6a}
+.pb-video-close svg{width:15px;height:15px}
 .pb-lang{position:relative}
 .pb-lang-menu{position:absolute;right:0;top:42px;z-index:80;display:grid;min-width:170px;max-height:360px;overflow:auto;padding:6px;background:#111113;border:1px solid #2e2e34;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
 .pb-lang-menu button{background:none;border:0;text-align:left;padding:7px 10px;border-radius:6px;color:#b4b4ba;cursor:pointer;font-size:12.5px;white-space:nowrap}
@@ -102,6 +109,13 @@ const SunIcon = (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden="true">
     <circle cx="12" cy="12" r="4" />
     <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+  </svg>
+);
+
+const PlayIcon = (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden="true">
+    <circle cx="12" cy="12" r="9" />
+    <path d="M10 8.5l6 3.5-6 3.5z" fill="currentColor" stroke="none" />
   </svg>
 );
 
@@ -180,6 +194,7 @@ export function PartnerBar() {
   const [lang, setLang] = useState("en");
   useEffect(() => { ensureTranslator(); setLang(currentLang()); }, []);
   const [sideHidden, setSideHidden] = useState(false);
+  const [videoOpen, setVideoOpen] = useState(false);
   const langRef = useRef<HTMLDivElement>(null);
   const { btnRef: langBtnRef, style: langMenuStyle } = useFixedMenu(langOpen);
 
@@ -200,6 +215,7 @@ export function PartnerBar() {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key !== "Escape") return;
       setLangOpen(false);
+      setVideoOpen(false);
       sendCiCommand({ type: "ci:cmd", cmd: "close-drawer" });
     };
     document.addEventListener("pointerdown", onPointerDown);
@@ -238,18 +254,6 @@ export function PartnerBar() {
     >
       <style>{CSS}</style>
       <div className="pb-in">
-        <Button
-          variant="ghost"
-          size="icon"
-          className="pb-btn pb-menu-toggle"
-          type="button"
-          data-ci="sidebar"
-          aria-label="Show or hide the menu"
-          onClick={toggleSidebar}
-        >
-          <span className="pb-sidebar-icon">{SidebarIcon}</span>
-          <svg className="pb-hamburger-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" /></svg>
-        </Button>
         <a
           href="/"
           aria-label="Canton Signals — home"
@@ -262,6 +266,7 @@ export function PartnerBar() {
         <a href="/app/feed" className="pb-agent" title="Canton Signal Feed">Signals <i aria-hidden="true" /></a>
         <button type="button" className="pb-agent" data-ow-agent="" aria-haspopup="dialog" aria-expanded="false" title="Ask the Canton Analyst">Analyst <i aria-hidden="true" /></button>
         <a href="/app/index" className="pb-btn" aria-label="CIPX Index" title="CIPX Index">{ChartIcon}</a>
+        <button type="button" className="pb-btn" aria-label="Play the Canton Signals intro video" title="Watch the Canton Signals intro" onClick={() => setVideoOpen(true)}>{PlayIcon}</button>
         <div className="pb-group">
           <div className="pb-lang" ref={langRef}>
             <button
@@ -296,8 +301,30 @@ export function PartnerBar() {
           </button>
           <HeaderVoucher />
           <ProfileMenu />
+          <Button
+            variant="ghost"
+            size="icon"
+            className="pb-btn pb-menu-toggle"
+            type="button"
+            data-ci="sidebar"
+            aria-label="Show or hide the menu"
+            onClick={toggleSidebar}
+          >
+            <span className="pb-sidebar-icon">{SidebarIcon}</span>
+            <svg className="pb-hamburger-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" /></svg>
+          </Button>
         </div>
       </div>
+      {videoOpen && (
+        <div className="pb-video-backdrop" role="dialog" aria-modal="true" aria-label="Canton Signals intro video" onClick={() => setVideoOpen(false)}>
+          <div className="pb-video-box" onClick={(e) => e.stopPropagation()}>
+            <button type="button" className="pb-video-close" aria-label="Close video" onClick={() => setVideoOpen(false)}>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+            </button>
+            <video src={introVideo.url} controls autoPlay playsInline preload="metadata" />
+          </div>
+        </div>
+      )}
     </div>
   );
 }
