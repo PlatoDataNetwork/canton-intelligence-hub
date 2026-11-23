@@ -25,6 +25,7 @@ const CSS = `
 .pb-agent i{width:7px;height:7px;border-radius:50%;background:oklch(0.78 0.2 150)}
 a.pb-agent{border-radius:999px;text-decoration:none;color:#f2f2f3}
 a.pb-agent:hover{border-color:#e6ff6a;color:#f2f2f3}
+span.pb-agent{cursor:default}
 .pb-search{display:flex;align-items:center;gap:8px;flex:0 1 340px;min-width:0;height:34px;padding:0;border:1px solid #2e2e34;border-radius:8px;background:#111113;color:#7d7d86}
 .pb-search:focus-within{border-color:#e6ff6a}
 .pb-search svg{width:14px;height:14px;flex:none}
@@ -223,6 +224,7 @@ export function PartnerBar() {
         <span className="pb-spacer" />
         <HeaderSearch dashboard />
         <a href="/app/feed" className="pb-agent" title="Canton Signal Feed">Signals <i aria-hidden="true" /></a>
+        <span className="pb-agent" title="Genesis">Genesis <i aria-hidden="true" /></span>
         <button type="button" className="pb-agent" data-ow-agent="" aria-haspopup="dialog" aria-expanded="false" title="Ask the Canton Analyst">Analyst <i aria-hidden="true" /></button>
         <a href="/" className="pb-btn" aria-label="Home" title="Home">{HomeIcon}</a>
         <a href="/app/index" className="pb-btn" aria-label="CIPX Index" title="CIPX Index">{IndexIcon}</a>
