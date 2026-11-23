@@ -103,7 +103,7 @@
       state.cursor = Number(cached.cursor) || 0;
       state.lastRefresh = Number(cached.lastRefresh) || 0;
       state.scanned = Number(cached.scanned) || 0;
-      state.total = Number(cached.total) || C.R.projects.length;
+      state.total = Math.max(Number(cached.total) || 0, C.R.projects.length);
       return Array.isArray(cached.items) ? cached.items.filter(validLive).slice(0, 250) : [];
     } catch { return []; }
   }
@@ -414,7 +414,7 @@
     readCache();
     wantSlug = slugFromHash();
     const cached = [];
-    state.total = state.total || C.R.projects.length;
+    state.total = Math.max(state.total, C.R.projects.length);
     // Only stored, rewritten stories (from feed-items) are listed.
     state.items = [];
     root.innerHTML = `<section class="feed-page">
