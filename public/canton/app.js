@@ -640,19 +640,24 @@ function network(q) {
 }
 
 function adoption() {
-  const A = state.adopt || (state.adopt = { cat: '', stage: '', q: '', news: false });
+  const A = state.adopt || (state.adopt = { cat: '', stage: '', q: '', news: '', verif: '', util: '' });
+  if (typeof A.news === 'boolean') A.news = A.news ? 'with' : '';
   const cats = [...new Set(R.projects.flatMap(p => p.categories || []))].sort();
+  const utils = [...new Set(R.projects.flatMap(p => p.utilities || []))].sort();
   const opt = (v, l, cur) => `<option value="${esc(v)}"${v === cur ? ' selected' : ''}>${esc(l)}</option>`;
-  const match = p => (!A.cat || (p.categories || []).includes(A.cat)) && (!A.stage || p.adoption.stage === A.stage) && (!A.news || p.adoption.news_mentions > 0) && (!A.q || p.name.toLowerCase().includes(A.q.toLowerCase()));
+  const match = p => (!A.cat || (p.categories || []).includes(A.cat)) && (!A.stage || p.adoption.stage === A.stage) && (!A.util || (p.utilities || []).includes(A.util)) && (!A.verif || p.verification === A.verif) && (A.news !== 'with' || p.adoption.news_mentions > 0) && (A.news !== 'none' || !p.adoption.news_mentions) && (!A.q || p.name.toLowerCase().includes(A.q.toLowerCase()));
+  const fs = 'flex:1 1 150px;min-width:140px;width:auto;margin:0';
   view.innerHTML = `<div class="eyebrow">Institutional adoption index</div><h1>Adoption evidence ladder</h1>
   <p class="lede dv-lede">Each project is placed at the highest stage for which a sentence exists in the official directory or canton.network news. Stages are assigned by published keyword rules and quote the sentence that triggered them.</p>
   <div class="note"><b>Read this as “what has been claimed”, not “what is true”.</b><p>No transaction volume, deployment or commercial activity is independently verified in this build, and no on-chain data is connected. A “production” or “volume” stage means a source used that language about the project.</p></div>
-  <div class="card" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
-    <input id="aq" type="search" placeholder="Search projects" aria-label="Search projects" value="${esc(A.q)}" style="flex:1;min-width:160px">
-    <select id="acat" aria-label="Filter by category">${opt('', 'All categories', A.cat)}${cats.map(c => opt(c, c, A.cat)).join('')}</select>
-    <select id="astage" aria-label="Filter by stage">${opt('', 'All stages', A.stage)}${R.stages.map(s => opt(s, STAGE_LABEL[s], A.stage)).join('')}</select>
-    <label style="display:flex;gap:6px;align-items:center;font-size:13px"><input id="anews" type="checkbox"${A.news ? ' checked' : ''}> With news only</label>
-    <button id="areset" class="btn">Reset</button><span id="acount" class="src"></span>
+  <div class="card adopt-filters" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+    <input id="aq" type="search" placeholder="Search projects" aria-label="Search projects" value="${esc(A.q)}" style="${fs};flex-basis:200px">
+    <select id="acat" aria-label="Filter by category" style="${fs}">${opt('', 'All categories', A.cat)}${cats.map(c => opt(c, c, A.cat)).join('')}</select>
+    <select id="astage" aria-label="Filter by stage" style="${fs}">${opt('', 'All stages', A.stage)}${R.stages.map(s => opt(s, STAGE_LABEL[s], A.stage)).join('')}</select>
+    <select id="autil" aria-label="Filter by utility" style="${fs}">${opt('', 'All utilities', A.util)}${utils.map(u => opt(u, u, A.util)).join('')}</select>
+    <select id="averif" aria-label="Filter by directory listing" style="${fs}">${opt('', 'Any directory', A.verif)}${Object.entries(VERIF).map(([k, [l]]) => opt(k, l, A.verif)).join('')}</select>
+    <select id="anews" aria-label="Filter by news coverage" style="${fs}">${opt('', 'Any news', A.news)}${opt('with', 'With news', A.news)}${opt('none', 'No news', A.news)}</select>
+    <button id="areset" class="btn" style="flex:none">Reset</button><span id="acount" class="src" style="flex:none;white-space:nowrap"></span>
   </div>
   <div id="aout"></div>`;
   const out = document.getElementById('aout');
@@ -677,7 +682,7 @@ function adoption() {
       ${P.map(p => { const i = p.adoption.stage_index, w = (W - L - 10) / R.stages.length; return `<circle cx="${(xs(i) + hash(p.id) * w * .8).toFixed(1)}" cy="${(ys(p.adoption.news_mentions) + hash(p.name + 'y') * 6).toFixed(1)}" r="${3 + Math.min(5, p.adoption.news_mentions / 2)}" fill="var(--blue)" fill-opacity=".6" stroke="var(--ink)" stroke-opacity=".35" style="cursor:pointer" data-pid="${esc(p.id)}"><title>${esc(p.name)} — ${esc(STAGE_LABEL[p.adoption.stage])}, ${p.adoption.news_mentions} news</title></circle>`; }).join('')}
     </svg><p class="src">Vertical axis: news mentions (log scale). Each dot is a project; click to open it.</p>`;
     const rows = P.filter(p => p.adoption.stage_index >= 1).sort((a, b) => b.adoption.stage_index - a.adoption.stage_index || b.adoption.news_mentions - a.adoption.news_mentions);
-    out.innerHTML = `<div class="card"><h2>Projects by highest evidenced stage</h2>${bars(R.stages.map(s => ({ label: STAGE_LABEL[s], v: st[s] || 0 })), { unit: 'projects' })}</div>
+    out.innerHTML = `<div class="card"><h2>Projects by highest evidenced stage</h2><p class="sub">“Listed” means the project appears in the official or independent Canton directory, but no source sentence yet claims an announcement, pilot, production use or volume.</p>${bars(R.stages.map(s => ({ label: STAGE_LABEL[s], v: st[s] || 0 })), { unit: 'projects' })}</div>
     <div class="card"><h2>Sector heatmap</h2><p class="sub">Projects per category at each stage. Click a cell to filter. A project can sit in several categories.</p>${heat}</div>
     <div class="card"><h2>Evidence vs. news coverage</h2><p class="sub">Where each project sits on the ladder against how often it appears in news.</p>${scatter}</div>
     <div class="card" style="padding:6px 8px"><div class="scroll"><table><tr><th>Project</th><th>Stage</th><th>Strongest supporting sentence</th><th class="n">News</th></tr>
@@ -688,7 +693,9 @@ function adoption() {
   document.getElementById('aq').oninput = e => { A.q = e.target.value; draw(); };
   document.getElementById('acat').onchange = e => { A.cat = e.target.value; draw(); };
   document.getElementById('astage').onchange = e => { A.stage = e.target.value; draw(); };
-  document.getElementById('anews').onchange = e => { A.news = e.target.checked; draw(); };
+  document.getElementById('anews').onchange = e => { A.news = e.target.value; draw(); };
+  document.getElementById('autil').onchange = e => { A.util = e.target.value; draw(); };
+  document.getElementById('averif').onchange = e => { A.verif = e.target.value; draw(); };
   document.getElementById('areset').onclick = () => { state.adopt = null; adoption(); };
   draw();
 }

@@ -1059,6 +1059,11 @@ html[data-theme=light] .ci-host .pc-analyse:hover{background:#e6ff6a;box-shadow:
 .ci-host .goog-te-banner-frame,.ci-host .goog-te-balloon-frame,.ci-host .goog-te-gadget,.ci-host #goog-gt-tt,.ci-host .goog-tooltip,.ci-host body>.skiptranslate,.ci-host iframe.skiptranslate,.ci-host [class^="VIpgJd-"],.ci-host [id^="goog-gt-"]{display:none!important}
 .ci-host .goog-text-highlight{background:none!important;box-shadow:none!important}
 .ci-host html.translated-ltr body,.ci-host html.translated-rtl body{top:0!important}
+.ci-host .adopt-filters > *{ flex: 1 1 130px; min-width: 120px; width: auto !important; margin: 0 !important; }
+.ci-host .adopt-filters > .cip-input-wrap{ flex: 1 1 100%; }
+.ci-host .adopt-filters > .cip-input-wrap input{ width: 100% !important; flex: 1 1 auto !important; }
+.ci-host .adopt-filters > select[hidden]{ display: none; }
+.ci-host .adopt-filters > .btn,.ci-host .adopt-filters > #acount{ flex: 0 0 auto; min-width: 0; }
 .ci-host .feed-page{animation:companyIn .25s ease}
 .ci-host .feed-head{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;margin-bottom:14px}
 .ci-host .feed-head .lede{margin-bottom:0}

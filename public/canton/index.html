@@ -664,6 +664,13 @@ select:not(.gt_selector){-webkit-appearance:none;appearance:none;padding-right:3
 .mm-rel{display:flex;flex-direction:column;gap:4px}.mm-rel a{display:flex;flex-direction:column;padding:6px 8px;border:1px solid var(--line);border-radius:6px;text-decoration:none}.mm-rel small{color:var(--ink2);font-size:11px}
 .mm2{padding:10px}.mm2-scroll{overflow-x:auto}.mm2-b,.mm2-i{cursor:pointer}.mm2-b:hover rect,.mm2-b:focus rect{stroke-width:3}.mm2-i:hover rect{stroke:#e6ff6a}
 .goog-te-banner-frame,.goog-te-balloon-frame,.goog-te-gadget,#goog-gt-tt,.goog-tooltip,body>.skiptranslate,iframe.skiptranslate,[class^="VIpgJd-"],[id^="goog-gt-"]{display:none!important}.goog-text-highlight{background:none!important;box-shadow:none!important}html.translated-ltr body,html.translated-rtl body{top:0!important}
+
+/* Adoption: one horizontal filter row */
+.adopt-filters > * { flex: 1 1 130px; min-width: 120px; width: auto !important; margin: 0 !important; }
+.adopt-filters > .cip-input-wrap { flex: 1 1 100%; }
+.adopt-filters > .cip-input-wrap input { width: 100% !important; flex: 1 1 auto !important; }
+.adopt-filters > select[hidden] { display: none; }
+.adopt-filters > .btn, .adopt-filters > #acount { flex: 0 0 auto; min-width: 0; }
 </style>
 </head>
 <body>
