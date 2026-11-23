@@ -633,3 +633,9 @@ html:not([data-theme=light]) {
 .site-video-close:hover { border-color: #e6ff6a; }
 .site-video-close svg { width: 15px; height: 15px; }
 @media (max-width: 640px) { .site-media-btn, .site-orb-slot { display: none; } }
+
+/* Research articles: no slanted text; body font throughout. */
+.rs-article em, .rs-article i, .rs-article cite, .rs-article blockquote { font-style: normal; font-family: inherit; }
+.rs-article .rs-note { border: 1px solid var(--line, rgba(255,255,255,.12)); border-radius: 8px; padding: 12px 14px; font-size: 14px; }
+.rs-article .rs-note strong { text-transform: uppercase; letter-spacing: .06em; font-size: 12px; }
+.rs-article .rs-pubmeta { font-size: 14px; opacity: .8; }

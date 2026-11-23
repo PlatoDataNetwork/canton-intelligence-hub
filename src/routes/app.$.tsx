@@ -32,7 +32,7 @@ export const Route = createFileRoute("/app/$")({
       const img = `${SITE}/canton/research/og/${dd.id}.png`;
       return {
         meta: [
-          { title: `${dd.title} | Canton Research` },
+          { title: `${dd.title} | Infiniti Canton Research` },
           { name: "description", content: dd.desc },
           { property: "og:title", content: dd.title },
           { property: "og:description", content: dd.desc },
