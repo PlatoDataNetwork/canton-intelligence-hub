@@ -225,7 +225,7 @@ function overview() {
     ['Network data (validators, Canton Coin)', 'live', 'Canton Explorer: live network activity through the cached Lighthouse feed', 'explorer'],
     ['Canton Signal Feed', 'live', 'Official network news plus rotating live discovery across every registry company', 'feed'],
     ['Research library', 'live', `${num(RESEARCH_DOCS.length)} research papers, including the RWA Spotlight series`, 'research'],
-    ['Canton Index (CIPX)', 'live', ixIn != null ? `${ixIn} constituents · 50% Canton Coin, 50% ecosystem · daily observed prices` : '50% Canton Coin, 50% ecosystem · daily observed prices', 'index'],
+    ['Canton Index (CIPX)', 'live', ixIn != null ? `${ixIn} constituents · 50% Canton Coin, 40% screened ecosystem, 10% Registry-only & small caps · daily observed prices` : '50% Canton Coin, 40% screened ecosystem, 10% Registry-only & small caps · daily observed prices', 'index'],
   ];
   const capDot = { live: 'good', partial: 'warn', off: '' }, capWord = { live: 'Live', partial: 'Partial', off: 'Not connected' };
   view.innerHTML = `
@@ -233,18 +233,14 @@ function overview() {
   <p class="lede">A sourced registry of the Canton Network ecosystem. Every figure below is extracted from a public source on ${esc(R.generated)}; where a source could not be read, the gap is shown instead of a number.</p>
   <div class="card"><div class="kpis kpis-overview">
     <a class="kpi kpi-link" href="#/registry"><b>${num(R.projects.length)}</b><span>Projects in Registry</span></a>
-    <a class="kpi kpi-link" href="#/registry"><b>${num(R.projects.filter(p => p.sources.some(s => s.kind === 'official directory')).length)}</b><span>Official Listings</span></a>
-    <a class="kpi kpi-link" href="#/registry"><b>${num(R.projects.filter(p => p.sources.some(s => s.kind === 'independent directory')).length)}</b><span>Independent Listings</span></a>
     <a class="kpi kpi-link" href="#/registry" aria-label="Open Registry categories"><b data-overview-subsectors>${num(subSectors)}</b><span>Sub Sectors</span></a>
     <a class="kpi kpi-link" href="#/github"><b>${num(G.repos.length)}</b><span>Repositories Tracked</span></a>
     <div class="kpi"><b>${num(c90)}</b><span>Human Commits, 90 Days</span></div>
     <a class="kpi kpi-link" href="#/developers" aria-label="Open Developers"><b data-overview-developers>${DEV ? num(DEV.developers) : '—'}</b><span>Developers Identified</span></a>
     <a class="kpi kpi-link" href="#/developers" aria-label="Open Developers"><b data-overview-dev-commits>${num(commitsAll)}</b><span>Developer Commits</span></a>
-    <a class="kpi kpi-link" href="#/feed"><b>${num(3786 + R.news.length)}</b><span>News Items Indexed</span></a>
-    <a class="kpi kpi-link" href="#/github" aria-label="Open GitHub Stats"><b>${num(ghAccounts)}</b><span>GitHub Stats</span></a>
-    <a class="kpi kpi-link" href="#/community" aria-label="Open Social Stats"><b>${num(socialLinks.length)}</b><span>Social Stats</span></a>
+    <a class="kpi kpi-link" href="#/feed"><b>${num(R.news.length)}</b><span>News Items Indexed</span></a>
     <a class="kpi kpi-link" href="#/graph"><b>${num(R.relationships.length)}</b><span>Relationships Mapped</span></a>
-    <a class="kpi kpi-link" href="#/research"><b>${num(812 + RESEARCH_DOCS.length)}</b><span>Research Papers Analyzed</span></a>
+    <a class="kpi kpi-link" href="#/research"><b>${num(RESEARCH_DOCS.length)}</b><span>Research Papers</span></a>
     <a class="kpi kpi-link" href="#/index"><b data-overview-constituents>${ixIn != null ? num(ixIn) : '—'}</b><span>Index Constituents</span></a>
     <a class="kpi kpi-link" href="#/index"><b data-overview-observations>${ixObs != null ? num(ixObs) : '—'}</b><span>Market Observations</span></a>
   </div></div>
@@ -280,7 +276,7 @@ function updateOverviewIndex() {
   const set = (selector, value) => { const el = view.querySelector(selector); if (el) el.textContent = value; };
   if (count != null) {
     set('[data-overview-constituents]', num(count));
-    set('[data-overview-index-status]', `${count} constituents · 50% Canton Coin, 50% ecosystem · daily observed prices`);
+    set('[data-overview-index-status]', `${count} constituents · 50% Canton Coin, 40% screened ecosystem, 10% Registry-only & small caps · daily observed prices`);
   }
   if (prices) {
     set('[data-overview-observations]', num(Object.values(prices).reduce((a, v) => a + (Array.isArray(v) ? v.length : 0), 0)));
