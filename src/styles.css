@@ -625,7 +625,7 @@ html:not([data-theme=light]) {
 .site-video-backdrop { position: fixed; inset: 0; z-index: 120; display: flex; align-items: center; justify-content: center; padding: 24px; background: rgba(0, 0, 0, .78); }
 .site-video-box { position: relative; width: min(960px, 100%); background: #0a0a0a; border: 1px solid #2e2e34; border-radius: 12px; overflow: hidden; box-shadow: 0 24px 60px rgba(0, 0, 0, .5); }
 .site-video-box video { display: block; width: 100%; max-height: 72vh; background: #000; }
-.site-video-share { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 10px 14px; border-top: 1px solid #2e2e34; font-family: Inter, sans-serif; font-size: 12px; }
+.site-video-share { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; text-align: center; gap: 6px; padding: 10px 14px; border-top: 1px solid #2e2e34; font-family: Inter, sans-serif; font-size: 12px; }
 .site-video-share-label { color: #e6ff6a; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; margin-right: 6px; }
 .site-video-share a, .site-video-share button { color: #e8e8ea; background: #18181c; border: 1px solid #2e2e34; border-radius: 999px; padding: 5px 11px; text-decoration: none; cursor: pointer; font: inherit; }
 .site-video-share a:hover, .site-video-share button:hover { border-color: #e6ff6a; color: #e6ff6a; }

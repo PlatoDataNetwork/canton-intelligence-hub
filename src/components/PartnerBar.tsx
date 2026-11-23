@@ -8,7 +8,7 @@ import { currentLang, ensureTranslator, setLanguage } from "@/lib/translate";
 import { LANGUAGES } from "@/lib/languages";
 import { HeaderSearch } from "@/components/site/HeaderSearch";
 import { IntroVideoOverlay } from "@/components/site/IntroVideo";
-import { IndexIcon, ShowcaseIcon, RegistryIcon, MediaIcon } from "@/components/site/header-icons";
+import { HomeIcon, IndexIcon, ShowcaseIcon, RegistryIcon, MediaIcon } from "@/components/site/header-icons";
 
 const CSS = `
 .partner-bar{position:relative;z-index:70;background:#0a0a0a;border-bottom:1px solid #232327;color-scheme:dark;zoom:var(--z,1)}
@@ -224,6 +224,7 @@ export function PartnerBar() {
         <HeaderSearch dashboard />
         <a href="/app/feed" className="pb-agent" title="Canton Signal Feed">Signals <i aria-hidden="true" /></a>
         <button type="button" className="pb-agent" data-ow-agent="" aria-haspopup="dialog" aria-expanded="false" title="Ask the Canton Analyst">Analyst <i aria-hidden="true" /></button>
+        <a href="/" className="pb-btn" aria-label="Home" title="Home">{HomeIcon}</a>
         <a href="/app/index" className="pb-btn" aria-label="CIPX Index" title="CIPX Index">{IndexIcon}</a>
         <a href="/app/showcase" className="pb-btn" aria-label="Company Showcase" title="Company Showcase">{ShowcaseIcon}</a>
         <a href="/app/registry" className="pb-btn" aria-label="Project Registry" title="Project Registry">{RegistryIcon}</a>

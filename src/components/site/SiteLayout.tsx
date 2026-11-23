@@ -9,7 +9,7 @@ import { BrandMark } from "@/components/BrandMark";
 import { HeaderSearch } from "@/components/site/HeaderSearch";
 import { HeaderVoucher } from "@/components/dashboard/VoucherOrb";
 import { IntroVideoOverlay } from "@/components/site/IntroVideo";
-import { IndexIcon, ShowcaseIcon, RegistryIcon, MediaIcon } from "@/components/site/header-icons";
+import { HomeIcon, IndexIcon, ShowcaseIcon, RegistryIcon, MediaIcon } from "@/components/site/header-icons";
 import "@/agent/agent.css";
 import { useScrollMotion } from "@/components/site/useScrollMotion";
 
@@ -61,6 +61,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
             <button type="button" className="site-pill" data-ow-agent="" aria-haspopup="dialog" aria-expanded={false} title="Ask the Canton Analyst">
               Analyst <i className="site-dot" />
             </button>
+            <a href="/" className="site-icon-btn" aria-label="Home" title="Home">{HomeIcon}</a>
             <a href="/app/index" className="site-icon-btn" aria-label="CIPX Index" title="CIPX Index">{IndexIcon}</a>
             <a href="/app/showcase" className="site-icon-btn" aria-label="Company Showcase" title="Company Showcase">{ShowcaseIcon}</a>
             <a href="/app/registry" className="site-icon-btn" aria-label="Project Registry" title="Project Registry">{RegistryIcon}</a>

@@ -6,6 +6,14 @@ const svg = (children: React.ReactNode) => (
   </svg>
 );
 
+/** Home: house, returns to the Canton Signals home page. */
+export const HomeIcon = svg(
+  <>
+    <path d="M3 9.5 12 3l9 6.5V20a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 20Z" />
+    <path d="M9.5 21.5V13h5v8.5" />
+  </>,
+);
+
 /** CIPX Index: L-shaped axis with an upward trend line. */
 export const IndexIcon = svg(
   <>
