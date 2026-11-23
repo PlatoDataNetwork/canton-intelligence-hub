@@ -26,7 +26,7 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
   // Capitalize the first letter, plus any letter that follows a digit ("21shares" -> "21Shares"),
   // while leaving brand-internal casing alone ("BitGo", "BNY", "ACME").
   const capLabel = value => value.replace(/(^|[0-9])([a-z])/g, (m, p, c) => p + c.toUpperCase());
-  const kindLabel = item => item.kind === 'muse' ? 'Muse briefing' : item.kind === 'github' ? 'GitHub activity' : item.origin === 'registry' ? ({ press_release: 'Press release', blog: 'Blog', news: 'News' }[item.kind] || 'Network update') : item.kind === 'news' ? 'News' : 'Web signal';
+  const kindLabel = item => item.kind === 'muse' ? 'Signal briefing' : item.kind === 'github' ? 'GitHub activity' : item.origin === 'registry' ? ({ press_release: 'Press release', blog: 'Blog', news: 'News' }[item.kind] || 'Network update') : item.kind === 'news' ? 'News' : 'Web signal';
   const topicOf = item => {
     const t = `${item.title} ${item.description}`.toLowerCase();
     if (/sec\b|regulat|commodity|compliance|legal|policy/.test(t)) return 'Regulation';
