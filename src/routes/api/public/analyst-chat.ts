@@ -43,7 +43,7 @@ export const Route = createFileRoute("/api/public/analyst-chat")({
         if (pp && !docs.includes(pp)) docs.unshift(pp);
         const context =
           `ECOSYSTEM STATS: ${JSON.stringify(ecosystemStats())}\n` +
-          (page ? `USER IS VIEWING: ${page}\n` : "") +
+          (pp ? `USER IS VIEWING THE PROFILE OF REGISTRY PROJECT: ${pp.title}\n` : "") +
           `CONTEXT:\n${docs.map((d) => docToText(d, 2200)).join("\n---\n")}`;
         try {
           const { result } = createResponsesCall(
