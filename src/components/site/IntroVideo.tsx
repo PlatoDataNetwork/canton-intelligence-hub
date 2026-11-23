@@ -56,7 +56,8 @@ function startPlayback(v: HTMLVideoElement | null) {
   v.play().catch(() => { v.muted = true; v.play().catch(() => {}); });
 }
 
-const SHARE_URL = "https://canton.w3ai.io/";
+// Shares the dedicated /video page, which opens the clip on arrival instead of the plain Home page.
+const SHARE_URL = "https://canton.w3ai.io/video";
 const SHARE_TEXT = "Canton Signals: open to everyone, free forever.";
 
 function ShareTray() {
