@@ -636,6 +636,5 @@ html:not([data-theme=light]) {
 
 /* Research articles: no slanted text; body font throughout. */
 .rs-article em, .rs-article i, .rs-article cite, .rs-article blockquote { font-style: normal; font-family: inherit; }
-.rs-article .rs-note { border: 1px solid var(--line, rgba(255,255,255,.12)); border-radius: 8px; padding: 12px 14px; font-size: 14px; }
-.rs-article .rs-note strong { text-transform: uppercase; letter-spacing: .06em; font-size: 12px; }
-.rs-article .rs-pubmeta { font-size: 14px; opacity: .8; }
+/* The report byline sits under the page title and reads exactly like body text. */
+.rs-byline { font-size: 16px; line-height: 1.7; color: var(--ink2, #b4b4ba); margin: 0 0 1.1em; }

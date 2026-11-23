@@ -1102,10 +1102,9 @@ function research(sub) {
   if (d && d.pid && P[d.pid]) { showcaseProfile(d, P[d.pid]); return; }
   if (d) {
     view.innerHTML = `<div class="eyebrow"><a href="#/research">Research</a> / ${esc(d.kind)}</div><h1>${esc(d.title)}</h1>
-    <p class="lede">${esc(d.author)} · ${esc(d.date)}</p>
     <article class="rs-article"><p class="src">Loading article…</p></article>`;
     const art = view.querySelector('.rs-article');
-    fetch(CIH.abs(d.file) + '?v=3').then(r => { if (!r.ok) throw 0; return r.text(); }).then(h => { art.innerHTML = window.CantonImages?.html(h) || h; researchAttribution(art, d); art.querySelectorAll('a[href^="http"]').forEach(a => { a.target = '_blank'; a.rel = 'noopener noreferrer'; }); }).catch(() => { art.innerHTML = '<p class="src">The article could not be loaded. Refresh to try again.</p>'; });
+    fetch(CIH.abs(d.file) + '?v=3').then(r => { if (!r.ok) throw 0; return r.text(); }).then(h => { art.innerHTML = window.CantonImages?.html(h) || h; const by = art.querySelector('.rs-byline'); if (by) { by.remove(); view.querySelector('h1').insertAdjacentElement('afterend', by); } researchAttribution(art, d); art.querySelectorAll('a[href^="http"]').forEach(a => { a.target = '_blank'; a.rel = 'noopener noreferrer'; }); }).catch(() => { art.innerHTML = '<p class="src">The article could not be loaded. Refresh to try again.</p>'; });
     return;
   }
   view.innerHTML = `<div class="eyebrow">Research signals</div><h1>Research</h1><p class="lede">Published long-form research on the Canton Network and institutional tokenization.</p>
