@@ -12,6 +12,13 @@ export const Route = createFileRoute("/app/$")({
     if (to) throw redirect({ to, replace: true });
   },
   head: ({ params }) => {
+    if (params._splat === 'github') return { meta: [
+      { title: 'GitHub Intelligence — Canton Signals' },
+      { name: 'description', content: 'Canton repository intelligence: dated commit history, contributor activity, releases and GitHub stats from the latest saved pull.' },
+      { property: 'og:title', content: 'GitHub Intelligence — Canton Signals' },
+      { property: 'og:description', content: 'Explore Canton repositories, contributor activity and the latest saved GitHub stats.' },
+      { property: 'og:type', content: 'website' }, { name: 'twitter:card', content: 'summary_large_image' },
+    ] };
     if (params._splat === 'explorer') return { meta: [
       { title: 'Canton Explorer — CantonSignals Network Activity' },
       { name: 'description', content: 'Explore Canton network totals, transaction history and recent transfers with timestamped observations and automatic updates.' },

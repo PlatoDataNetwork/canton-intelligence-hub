@@ -6,6 +6,7 @@ import { DevAvatar } from "@/developers/Avatar";
 import "@/developers/developers.css";
 import { KitSelect } from "@/components/ui/kit-select";
 import { Input } from "@/components/ui/input";
+import { GithubRefresh } from "@/components/dashboard/GithubRefresh";
 
 const T = "Canton Developers — every contributor across Canton GitHub — CantonSignals";
 const D = "Directory of developers committing to Canton Network repositories on GitHub, ranked by commits, recent activity and repositories.";
@@ -20,7 +21,7 @@ export const Route = createFileRoute("/app/developers/")({
 const SORTS = { commits: "Most commits", c365: "Most commits (last year)", repos: "Most repositories", recent: "Most recent", tenure: "Longest active" } as const;
 
 function DevelopersPage() {
-  const { data } = useSuspenseQuery(developersQuery);
+  const { data, refetch } = useSuspenseQuery(developersQuery);
   const [q, setQ] = useState(""); const [sort, setSort] = useState<keyof typeof SORTS>("commits");
   const [org, setOrg] = useState(""); const [lang, setLang] = useState(""); const [active, setActive] = useState(false); const [limit, setLimit] = useState(60);
   const repoOf = (n: string) => data.repos[n];
@@ -39,6 +40,7 @@ function DevelopersPage() {
 
   return <div className="dv">
     <header className="dv-head"><p className="dv-eyebrow">Canton GitHub · {Object.keys(data.repos).length} repositories analysed</p><h1>Developers</h1>
+      <GithubRefresh refresh={async () => { const result = await refetch(); if (result.error || !result.data?.pulled) throw new Error("Refresh unavailable"); }} />
       <p className="dv-lede">Every developer identified in the commit history of the Canton repositories we track, merged across repositories into one profile.</p></header>
     <section className="dv-kpis">
       <div><span>Developers</span><b>{data.developers.length.toLocaleString()}</b></div>

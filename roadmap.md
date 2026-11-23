@@ -1,6 +1,7 @@
 # Roadmap
 
 ## GitHub coverage and catch-up (23 Nov 2026)
+- [x] Add and verify refresh controls on GitHub Intelligence and Developers: both reload the latest saved pull, show success/failure feedback and full pull timestamps; historical commit analysis stays dated. Two tests pass, both real refresh flows pass without browser errors.
 - [x] Fix dropped modern GitHub pushes and include all known Registry/developer accounts (3,621 verified accounts).
 - [x] Bound scheduled work, separate account/repository/activity pulls, and prevent failed accounts blocking the queue.
 - [x] Catch up company public events; verify 16,497 separate GitHub signals in Signal Feed, dated EST, Developers and an older shared link; 22 tests pass.

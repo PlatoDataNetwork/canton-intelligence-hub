@@ -17,6 +17,21 @@ const host = u => { try { return new URL(u).host.replace(/^www\./, ''); } catch 
 const ext = (u, t) => `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(t || host(u))}</a>`;
 let R, G, P = {}, repoBy = {}, state = { period: '90d', regN: 60, regQ: '', regSrc: '', regRole: '', regUtil: '', regStage: '', regSort: 'name', ghSort: 'score', ghScope: 'all' };
 let IX = null, IXH = null, DEV = null;
+let githubPulled = '';
+window.refreshGithubStats = async () => {
+  if (!window.CantonGithubStats || !G) throw new Error('GitHub is still loading');
+  const [response, snapshot] = await Promise.all([
+    fetch(CIH.abs('data/github.json') + '?refresh=' + Date.now(), { cache: 'no-store', signal: AbortSignal.timeout(20000) }),
+    window.CantonGithubStats.load(),
+  ]);
+  if (!response.ok) throw new Error('GitHub snapshot unavailable');
+  const next = await response.json();
+  window.CantonGithubStats.apply(next.repos, snapshot);
+  G = next; repoBy = {};
+  G.repos.forEach(r => { r.momentum ||= { score: null }; r.projects ||= []; r.projects.forEach(id => (repoBy[id] ||= []).push(r)); });
+  githubPulled = snapshot.latest || '';
+  window.__ciKeepScroll = true; route();
+};
 
 const STAGE_LABEL = { listed: 'Listed', announced: 'Announced', pilot: 'Pilot claimed', production: 'Production claimed', measurable: 'Measurable volume claimed', recurring: 'Recurring volume claimed' };
 const VERIF = { listed_by_both: ['Official + independent', 'good'], official_only: ['Official directory', 'blue'], independent_only: ['Independent directory only', 'warn'] };
@@ -481,6 +496,7 @@ function github() {
   const pend = Object.entries(G.orgs).filter(([, o]) => o.status !== 'ok');
   const prAn = an.filter(r => r.activity && r.activity.prs_opened_90d != null).sort((a, b) => b.activity.prs_opened_90d - a.activity.prs_opened_90d).slice(0, 20);
   view.innerHTML = `<div class="eyebrow">Developer intelligence</div><h1>GitHub intelligence</h1>
+  <p class="src">History snapshot ${esc(G.generated || '')}${githubPulled ? ' · GitHub stats last pull ' + esc(githubPulled) : ''}</p>
   <p class="lede">Commit, contributor and release metrics computed from each repository's public git history; stars and descriptions from the GitHub API. A repository belongs to a project only when that project's directory profile links to it or its organisation.</p>
   <div class="tools">${seg(per, PERIODS, 'per')}${seg(state.ghScope, [['all', 'All tracked repositories'], ['canton', 'Canton-referencing + seed orgs']], 'scope')}</div>
   <div class="card"><div class="kpis">

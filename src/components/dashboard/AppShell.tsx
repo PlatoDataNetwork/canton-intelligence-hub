@@ -10,6 +10,7 @@ import EvidenceAtlas from '@/components/evidence-atlas/EvidenceAtlas';
 import { readOverview } from '@/components/evidence-atlas/overview-adapter';
 import type { AtlasData } from '@/components/evidence-atlas/data';
 import { isAtlasOverview } from '@/components/evidence-atlas/overview-routes';
+import { GithubRefresh } from './GithubRefresh';
 
 const LEGACY_PATHS: Record<string, string> = { spotlight: "showcase" };
 
@@ -114,6 +115,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       <div className="ci-main">
         <div className="ci-tape"><ConstituentPricingOverlay><TickerTape /></ConstituentPricingOverlay></div>
         {legacyOn && <div ref={hostRef} className="ci-page ci-host" onClick={onHostClick} style={{ display: native ? "none" : undefined }}>
+          {current.split('?')[0] === 'github' && <GithubRefresh refresh={async () => { if (!window.refreshGithubStats) throw new Error('GitHub is still loading'); await window.refreshGithubStats(); }} />}
           {atlasOverview && atlas && <EvidenceAtlas data={atlas} onNavigate={(h) => router.history.push(h)} />}
           <main id="view" style={atlasOverview && atlas ? { display: 'none' } : undefined}><div className="loading-slot" data-loading="" /></main><div className="tip" id="tip" /></div>}
         {native && <div className="ci-page">{children}</div>}

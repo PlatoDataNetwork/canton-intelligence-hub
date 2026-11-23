@@ -1,4 +1,5 @@
 import { queryOptions } from "@tanstack/react-query";
+import { loadGithubSnapshot } from "@/research/github-snapshot";
 
 /** [repo full name, commits, commits in last 365d, first commit, last commit] */
 export type DevRepo = [string, number, number, string, string];
@@ -9,25 +10,24 @@ export type DevData = { generated: string; pulled?: string; dailyEnd: string; de
 export const developersQuery = queryOptions({
   queryKey: ["developers"],
   queryFn: async (): Promise<DevData> => {
-    const r = await fetch("/canton/data/developers.json");
+    const r = await fetch("/canton/data/developers.json", { cache: "no-store" });
     if (!r.ok) throw new Error("Could not load developers.");
     const data = await r.json() as DevData;
     // Overlay the daily-refreshed GitHub snapshots (stars/forks/last push) so the
     // directory reflects pulls that happen at least once a day, not just the last
     // full offline rebuild. Falls back to the static numbers when unavailable.
     try {
-      const s = await fetch("/api/public/github-snapshots");
-      if (s.ok) {
-        const fresh = await s.json() as { repos: Record<string, [number, number, string]>; details?: Record<string, { d: string | null; l: string | null; p: string }>; latest?: string };
-        if (fresh.latest) data.pulled = fresh.latest.slice(0, 10);
+      const fresh = await loadGithubSnapshot();
+      {
+        if (fresh.latest) data.pulled = fresh.latest;
         for (const repo of Object.values(data.repos)) {
           const live = fresh.repos[repo.n.toLowerCase()];
           if (live) { repo.s = live[0]; repo.f = live[1]; }
           const det = fresh.details?.[repo.n.toLowerCase()];
-          if (det) { if (det.d) repo.d = det.d; if (det.l) repo.l = det.l; }
+          if (det) { repo.d = det.d ?? ""; repo.l = det.l ?? ""; }
         }
       }
-    } catch { /* static snapshot numbers remain */ }
+    } catch { /* static snapshot numbers remain; absence of pulled marks the failed supplemental read */ }
     return data;
   },
   staleTime: 60 * 60_000,
