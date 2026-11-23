@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { assetUrl } from "@/lib/responsive-image";
 import introVideo from "@/assets/canton-signals-intro-1080.mp4.asset.json";
 
 /**
@@ -29,7 +30,7 @@ export function IntroVideoOverlay({ open, onClose }: { open: boolean; onClose: (
             <path d="M6 6l12 12M18 6L6 18" />
           </svg>
         </button>
-        <video src={introVideo.url} controls autoPlay playsInline preload="metadata" />
+        <video src={assetUrl(introVideo.url)} controls autoPlay playsInline preload="metadata" />
         <ShareTray />
       </div>
     </div>
