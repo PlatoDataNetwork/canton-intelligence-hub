@@ -4,7 +4,7 @@
     'canton-network-ecosystem-deep-dive': {
       short: 'Canton Ecosystem Deck', kicker: 'Infiniti Signals · Ecosystem Deck', paper: 'The Canton Network Ecosystem',
       slides: [
-        { cover: true, t: 'The Canton Network<br>Ecosystem', s: 'Institutional blockchain at scale — for investors and the community', m: ['16 slides', 'Based on the Deep Dive white paper', 'Nov 2026'] },
+        { cover: true, t: 'The Canton Network<br>Ecosystem', s: 'Institutional blockchain at scale — for investors and the community', m: ['16 slides', 'Based on the Infiniti Deep Dive white paper', 'Nov 2026'] },
         { k: 'Executive summary', t: 'A different model of blockchain that institutions actually use', b: ['Live since July 2024 as a privacy-native “network of networks”', 'More than $6T in real-world-asset value processed in 2025', 'Governance roster includes Goldman Sachs, DTCC, Visa, BNY and LSEG'], inv: 'Usage and fee revenue are compounding.', com: 'The full picture includes real criticism, not just highlights.' },
         { k: 'Scale', t: 'Usage numbers that rival the largest chains', st: [['$6T', 'RWA value processed in 2025'], ['$350B', 'daily settlement volume'], ['678K', 'average daily transactions']], inv: 'Activity is sustained, not a one-off spike.', com: '~28,500 daily active users on average since Nov 2025.' },
         { k: '1 · Fee revenue', t: 'The fee story outshines the token-price story', tb: [['30-day fees', '$65.52M', '$29.9M', '$6.6M'], ['24h revenue', '$2.13M', '$763,592', '$585,910']], th: ['Metric', 'Canton', 'Tron', 'Ethereum'], inv: 'Nearly 3× Tron and ~4× Ethereum on 30-day fees (DefiLlama).', com: 'Real fees come from real usage on the network.' },

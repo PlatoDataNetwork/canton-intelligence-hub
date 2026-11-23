@@ -5,7 +5,7 @@ import { searchKnowledge } from "../../analyst/search";
 export default defineTool({
   name: "search_ecosystem",
   title: "Search the Canton ecosystem",
-  description: "Keyword search over registry companies, their scraped homepages and GitHub summaries, canton.network pages, the Canton Deep Dive white paper and news.",
+  description: "Keyword search over registry companies, their scraped homepages and GitHub summaries, canton.network pages, the Infiniti Deep Dive white paper and news.",
   inputSchema: {
     query: z.string().min(1).max(200).describe("Search words, e.g. 'tokenized treasuries custody'."),
     kind: z.enum(["project", "canton", "whitepaper", "news"]).optional().describe("Restrict to one source type."),

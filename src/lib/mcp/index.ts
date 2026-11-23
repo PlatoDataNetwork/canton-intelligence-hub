@@ -9,6 +9,6 @@ export default defineMcp({
   title: "Canton Infiniti",
   version: "0.1.0",
   instructions:
-    "Canton ecosystem research tools from Canton Signals (Infiniti Signals). Search companies, their homepages and GitHub, canton.network pages, the Canton Deep Dive white paper and news; fetch full project profiles; get ecosystem stats. Data is a public snapshot.",
+    "Canton ecosystem research tools from Canton Signals (Infiniti Signals). Search companies, their homepages and GitHub, canton.network pages, the Infiniti Deep Dive white paper and news; fetch full project profiles; get ecosystem stats. Data is a public snapshot.",
   tools: [searchEcosystem, getProject, listProjects, ecosystemStats],
 });

@@ -25,7 +25,7 @@ def publish(articles):
             raise ValueError(a["id"] + ": needs at least two HTTPS sources")
         file = a["id"] + ".article.html"
         (pub.DEST / file).write_text(pub.render(a))
-        catalog.append({"id": a["id"], "title": a["title"], "desc": a["desc"], "kind": ("Deep Dive" if a["id"]=="canton-for-dummies" else KIND), "sector": a["sector"], "date": pub.DATE, "author": "Infiniti Research", "file": "research/" + file, "wordCount": pub.word_count(a["sections"])})
+        catalog.append({"id": a["id"], "title": a["title"], "desc": a["desc"], "kind": ("Infiniti Deep Dive" if a["id"]=="canton-for-dummies" else KIND), "sector": a["sector"], "date": pub.DATE, "author": "Infiniti Research", "file": "research/" + file, "wordCount": pub.word_count(a["sections"])})
     (pub.DEST / "validators-2026.json").write_text(json.dumps(catalog, indent=2, ensure_ascii=False) + "\n")
     print(f"Published {len(catalog)} validator series articles")
 

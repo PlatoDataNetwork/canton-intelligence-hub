@@ -11,7 +11,7 @@ export const Route = createFileRoute("/api-docs")({
 });
 
 const TOOLS = [
-  ["search_ecosystem", "Keyword search across registry companies, their scraped homepages and GitHub summaries, canton.network pages, the Canton Deep Dive white paper and news.", "query · kind · limit"],
+  ["search_ecosystem", "Keyword search across registry companies, their scraped homepages and GitHub summaries, canton.network pages, the Infiniti Deep Dive white paper and news.", "query · kind · limit"],
   ["get_project", "Full profile for one company: description, categories, homepage content, GitHub organisations and top repositories, social links.", "project"],
   ["list_projects", "List registry companies (id, name, categories), optionally filtered by category text.", "category"],
   ["ecosystem_stats", "Headline counts for the snapshot: projects, GitHub coverage, Canton pages, news and category breakdown.", "—"],

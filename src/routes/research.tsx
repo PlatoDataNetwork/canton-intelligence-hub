@@ -17,7 +17,7 @@ const ARTICLES: Array<[string, string, string, string]> = [
   ...rwaSeries.map((a): [string, string, string, string] => [a.title, `${a.kind} · ${a.sector}`, a.desc, `/app/research/${a.id}`]),
   // Newest first: the library catalog is appended in publication order, so reverse it ahead of the curated cards.
   ...researchBatch.slice().reverse().map((article): [string, string, string, string] => [article.title, `${article.kind} · ${article.date}`, article.desc, `/app/research/${article.id}`]),
-  ["Canton Deep Dive", "White paper", "Our white paper on how Canton works, who uses it and where it is going.", "/app/whitepapers/canton-network-ecosystem-deep-dive"],
+  ["Infiniti Deep Dive", "White paper", "Our white paper on how Canton works, who uses it and where it is going.", "/app/whitepapers/canton-network-ecosystem-deep-dive"],
   ["Canton vs. Chainlink: Messaging-Based vs. Synchronized DvP", "Research article · November 11, 2026", "How Canton and Chainlink approach cross-chain delivery versus payment, atomic settlement, privacy and institutional deployment.", "/app/research/canton-vs-chainlink-dvp"],
   ["Canton's Network of Networks: Not Another Generic DLT", "Research article · November 11, 2026", "How Canton connects independent, privacy-preserving ledgers through shared coordination, and the trade-offs for institutional workflows.", "/app/research/network-of-networks"],
   ["Canton vs. R3 Corda: Which Network Fits Global Banking?", "Research article · November 11, 2026", "How Canton and R3 Corda compare for global banks: synchronized settlement, shared liquidity, privacy and consortium deployment.", "/app/research/canton-vs-r3-corda"],

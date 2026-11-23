@@ -7,7 +7,7 @@ SUB={"canton-foundation-deep-dive":"Governance, Super Validators, network activi
 for x in json.load(open("public/canton/research/deepdives-2026.json")):
   im=Image.new("RGB",(1200,630),"#0a0a0a");d=ImageDraw.Draw(im)
   d.rectangle([0,0,1200,8],fill="#e6ff6a")
-  d.text((72,70),"CANTON RESEARCH · DEEP DIVE",font=f("SemiBold",26),fill="#e6ff6a")
+  d.text((72,70),"INFINITI CANTON RESEARCH · DEEP DIVE",font=f("SemiBold",26),fill="#e6ff6a")
   head,_,tail=x["title"].partition(": ")
   y=140
   for ln in textwrap.wrap(head,22): d.text((72,y),ln,font=f("Bold",76),fill="#ffffff"); y+=88

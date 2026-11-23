@@ -14,7 +14,7 @@ const researchQuery = queryOptions({
     }))) as [Doc[], Doc[], Doc[], Doc[], Doc[]];
     // Newest first: the library catalog is appended in publication order, so reverse it ahead of the core set.
     const tag = (list: Doc[], source: string) => list.map((d) => ({ id: d.id, kind: d.kind, date: d.date, author: "Canton Signals|Research", source, title: d.title, desc: d.desc }));
-    return [...tag(deep, "Deep Dive"), ...tag(vals, "Validator Series"), ...tag(rwa, "RWA Series"), ...tag(library.slice().reverse(), "Research Library"), ...tag(core, "Core Research")];
+    return [...tag(deep, "Infiniti Deep Dive"), ...tag(vals, "Validator Series"), ...tag(rwa, "RWA Series"), ...tag(library.slice().reverse(), "Research Library"), ...tag(core, "Core Research")];
   },
   staleTime: 60 * 60_000,
 });
