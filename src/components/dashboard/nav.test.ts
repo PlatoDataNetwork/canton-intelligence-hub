@@ -25,7 +25,8 @@ describe("navKey", () => {
     const events = NAV_GROUPS.find(([g]) => g === "Signals & Events")?.[1];
     const analytics = NAV_GROUPS.find(([g]) => g === "Analytics")?.[1];
     expect(events?.[0]).toEqual(["adoption", "Adoption"]);
-    expect(analytics?.[0]).toEqual(["feed", "Signals"]);
+    expect(NAV_GROUPS.find(([g]) => g === "Assistant")?.[1]?.[0]).toEqual(["feed", "Signals"]);
+    expect(analytics?.[0]).toEqual(["divergence", "Divergence"]);
     expect(analytics).toContainEqual(["divergence", "Divergence"]);
   });
 

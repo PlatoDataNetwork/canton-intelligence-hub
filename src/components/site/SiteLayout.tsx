@@ -7,6 +7,9 @@ import { AgentFab } from "@/agent/AgentFab";
 import { AgentLauncher } from "@/agent/AgentLauncher";
 import { BrandMark } from "@/components/BrandMark";
 import { HeaderSearch } from "@/components/site/HeaderSearch";
+import { HeaderVoucher } from "@/components/dashboard/VoucherOrb";
+import { IntroVideoOverlay } from "@/components/site/IntroVideo";
+import { IndexIcon, ShowcaseIcon, RegistryIcon, MediaIcon } from "@/components/site/header-icons";
 import "@/agent/agent.css";
 import { useScrollMotion } from "@/components/site/useScrollMotion";
 
@@ -30,6 +33,7 @@ const LINKS = [
 
 export function SiteLayout({ children }: { children: ReactNode }) {
   const [menu, setMenu] = useState(false);
+  const [video, setVideo] = useState(false);
   useScrollMotion();
   return (
     <div className="site">
@@ -48,20 +52,29 @@ export function SiteLayout({ children }: { children: ReactNode }) {
           </div>
           <div className="site-actions">
             <HeaderSearch />
-            <span className="site-pill">
-              Genesis <i className="site-dot" />
-            </span>
             <a href="/app/feed" className="site-pill">
               Signals <i className="site-dot" />
             </a>
+            <span className="site-pill">
+              Genesis <i className="site-dot" />
+            </span>
+            <button type="button" className="site-pill" data-ow-agent="" aria-haspopup="dialog" aria-expanded={false} title="Ask the Canton Analyst">
+              Analyst <i className="site-dot" />
+            </button>
+            <a href="/app/index" className="site-icon-btn" aria-label="CIPX Index" title="CIPX Index">{IndexIcon}</a>
+            <a href="/app/showcase" className="site-icon-btn" aria-label="Company Showcase" title="Company Showcase">{ShowcaseIcon}</a>
+            <a href="/app/registry" className="site-icon-btn" aria-label="Project Registry" title="Project Registry">{RegistryIcon}</a>
+            <button type="button" className="site-icon-btn site-media-btn" aria-label="Play the Canton Signals intro video" title="Watch the Canton Signals intro" onClick={() => setVideo(true)}>{MediaIcon}</button>
             <LangMenu />
             <span className="site-theme-slot"><ThemeToggle /></span>
             <button type="button" className="site-globe site-burger" aria-label={menu ? "Close menu" : "Open menu"} aria-expanded={menu} onClick={() => setMenu((m) => !m)}>
               {menu ? <X size={18} /> : <Menu size={18} />}
             </button>
+            <span className="site-orb-slot"><HeaderVoucher /></span>
           </div>
         </div>
       </header>
+      <IntroVideoOverlay open={video} onClose={() => setVideo(false)} />
       {menu && (
         <>
           <div className="site-drawer-backdrop" aria-hidden="true" onClick={() => setMenu(false)} />

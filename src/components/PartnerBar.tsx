@@ -7,7 +7,8 @@ import { supabase } from "@/integrations/supabase/client";
 import { currentLang, ensureTranslator, setLanguage } from "@/lib/translate";
 import { LANGUAGES } from "@/lib/languages";
 import { HeaderSearch } from "@/components/site/HeaderSearch";
-import introVideo from "@/assets/canton-signals-intro.mp4.asset.json";
+import { IntroVideoOverlay } from "@/components/site/IntroVideo";
+import { IndexIcon, ShowcaseIcon, RegistryIcon, MediaIcon } from "@/components/site/header-icons";
 
 const CSS = `
 .partner-bar{position:relative;z-index:70;background:#0a0a0a;border-bottom:1px solid #232327;color-scheme:dark;zoom:var(--z,1)}
@@ -32,28 +33,6 @@ a.pb-agent:hover{border-color:#e6ff6a;color:#f2f2f3}
 .pb-btn:hover{border-color:#e6ff6a;color:#f2f2f3}
 .pb-btn:focus-visible{outline:2px solid #e6ff6a;outline-offset:2px}
 .pb-btn svg{width:18px;height:18px}
-.pb-orb-btn{padding:0;border:0;background:none}
-.pb-orb-btn:hover{border:0;background:none}
-.pb-orb{display:block;width:24px;height:24px;border-radius:50%;animation:pb-orb-pulse 3s ease-in-out infinite}
-.pb-orb svg{display:block;width:24px;height:24px;animation:pb-orb-hue 40s ease-in-out infinite}
-.pb-orb-btn:hover .pb-orb{transform:scale(1.15)}
-@keyframes pb-orb-pulse{0%,100%{box-shadow:0 0 3px 1px rgba(255,255,255,.09)}50%{box-shadow:0 0 8px 2px rgba(255,255,255,.18)}}
-/* Slow colour walk through the brand orb: lime -> deep pink -> red -> burgundy ->
-   neon cyan -> blue -> orange -> green -> back to lime. Each shade holds briefly,
-   then eases into the next. Values were solved so the hue-rotate/saturate/brightness
-   chain lands on the intended shade of the lime (#e6ff6a) artwork. */
-@keyframes pb-orb-hue{
-  0%,4%{filter:hue-rotate(0deg) saturate(1) brightness(1) drop-shadow(0 0 5px rgba(230,255,106,.5))}
-  12.5%,16.5%{filter:hue-rotate(254deg) saturate(2.6) brightness(.75) drop-shadow(0 0 6px rgba(255,20,147,.55))}
-  25%,29%{filter:hue-rotate(282deg) saturate(2.6) brightness(.65) drop-shadow(0 0 6px rgba(238,0,0,.5))}
-  37.5%,41.5%{filter:hue-rotate(264deg) saturate(1.6) brightness(.45) drop-shadow(0 0 5px rgba(125,0,32,.6))}
-  50%,54%{filter:hue-rotate(77deg) saturate(2.2) brightness(1.1) drop-shadow(0 0 6px rgba(0,255,240,.5))}
-  62.5%,66.5%{filter:hue-rotate(164deg) saturate(2.6) brightness(.75) drop-shadow(0 0 6px rgba(30,91,255,.5))}
-  75%,79%{filter:hue-rotate(314deg) saturate(2.6) brightness(.9) drop-shadow(0 0 6px rgba(255,138,0,.5))}
-  87.5%,91.5%{filter:hue-rotate(63deg) saturate(1.6) brightness(.75) drop-shadow(0 0 6px rgba(0,200,83,.5))}
-  100%{filter:hue-rotate(0deg) saturate(1) brightness(1) drop-shadow(0 0 5px rgba(230,255,106,.5))}
-}
-@media (prefers-reduced-motion:reduce){.pb-orb,.pb-orb svg{animation:none}}
 .pb-profile{position:relative}
 .pb-profile-btn{font:700 13px Inter,sans-serif;color:#0b0b0c;background:#e6ff6a;border-color:#e6ff6a;border-radius:50%}
 .pb-profile-menu{position:absolute;right:0;top:42px;z-index:80;display:grid;min-width:210px;padding:6px;background:#111113;border:1px solid #2e2e34;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
@@ -61,12 +40,6 @@ a.pb-agent:hover{border-color:#e6ff6a;color:#f2f2f3}
 .pb-profile-menu button{background:none;border:0;text-align:left;padding:7px 10px;border-radius:6px;color:#b4b4ba;cursor:pointer;font-size:12.5px;white-space:nowrap}
 .pb-profile-menu button:hover{background:#17171a;color:#f2f2f3}
 .pb-group{display:flex;align-items:center;gap:10px}
-.pb-video-backdrop{position:fixed;inset:0;z-index:120;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(0,0,0,.78)}
-.pb-video-box{position:relative;width:min(960px,100%);background:#0a0a0a;border:1px solid #2e2e34;border-radius:12px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.5)}
-.pb-video-box video{display:block;width:100%;max-height:78vh;background:#000}
-.pb-video-close{position:absolute;top:10px;right:10px;z-index:2;display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border:1px solid #2e2e34;border-radius:8px;background:rgba(17,17,19,.85);color:#f2f2f3;cursor:pointer}
-.pb-video-close:hover{border-color:#e6ff6a}
-.pb-video-close svg{width:15px;height:15px}
 .pb-lang{position:relative}
 .pb-lang-menu{position:absolute;right:0;top:42px;z-index:80;display:grid;min-width:170px;max-height:360px;overflow:auto;padding:6px;background:#111113;border:1px solid #2e2e34;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
 .pb-lang-menu button{background:none;border:0;text-align:left;padding:7px 10px;border-radius:6px;color:#b4b4ba;cursor:pointer;font-size:12.5px;white-space:nowrap}
@@ -109,20 +82,6 @@ const SunIcon = (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden="true">
     <circle cx="12" cy="12" r="4" />
     <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
-  </svg>
-);
-
-const PlayIcon = (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden="true">
-    <path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3Z" />
-    <path d="m6.2 5.3 3.1 3.9M12.4 3.4l3.1 4M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z" />
-  </svg>
-);
-
-const ChartIcon = (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden="true">
-    <path d="M3 3v18h18" />
-    <path d="M7 14l4-4 3 3 5-6" />
   </svg>
 );
 
@@ -265,8 +224,10 @@ export function PartnerBar() {
         <HeaderSearch dashboard />
         <a href="/app/feed" className="pb-agent" title="Canton Signal Feed">Signals <i aria-hidden="true" /></a>
         <button type="button" className="pb-agent" data-ow-agent="" aria-haspopup="dialog" aria-expanded="false" title="Ask the Canton Analyst">Analyst <i aria-hidden="true" /></button>
-        <a href="/app/index" className="pb-btn" aria-label="CIPX Index" title="CIPX Index">{ChartIcon}</a>
-        <button type="button" className="pb-btn" aria-label="Play the Canton Signals intro video" title="Watch the Canton Signals intro" onClick={() => setVideoOpen(true)}>{PlayIcon}</button>
+        <a href="/app/index" className="pb-btn" aria-label="CIPX Index" title="CIPX Index">{IndexIcon}</a>
+        <a href="/app/showcase" className="pb-btn" aria-label="Company Showcase" title="Company Showcase">{ShowcaseIcon}</a>
+        <a href="/app/registry" className="pb-btn" aria-label="Project Registry" title="Project Registry">{RegistryIcon}</a>
+        <button type="button" className="pb-btn" aria-label="Play the Canton Signals intro video" title="Watch the Canton Signals intro" onClick={() => setVideoOpen(true)}>{MediaIcon}</button>
         <div className="pb-group">
           <div className="pb-lang" ref={langRef}>
             <button
@@ -315,16 +276,7 @@ export function PartnerBar() {
           <HeaderVoucher />
         </div>
       </div>
-      {videoOpen && (
-        <div className="pb-video-backdrop" role="dialog" aria-modal="true" aria-label="Canton Signals intro video" onClick={() => setVideoOpen(false)}>
-          <div className="pb-video-box" onClick={(e) => e.stopPropagation()}>
-            <button type="button" className="pb-video-close" aria-label="Close video" onClick={() => setVideoOpen(false)}>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
-            </button>
-            <video src={introVideo.url} controls autoPlay playsInline preload="metadata" />
-          </div>
-        </div>
-      )}
+      <IntroVideoOverlay open={videoOpen} onClose={() => setVideoOpen(false)} />
     </div>
   );
 }

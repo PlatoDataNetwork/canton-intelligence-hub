@@ -4,7 +4,7 @@ import { normaliseArticle } from "@/research/article.server";
 
 describe("Canton Signal Feed full-article retrieval", () => {
   it("preserves the complete article body and canonical source attribution", () => {
-    const markdown = "# Story\n\nFirst paragraph.\n\nSecond paragraph with [source](https://example.com/evidence).";
+    const markdown = "# Story\n\nFirst paragraph about the network's validator set and how rewards are distributed across the epoch.\n\nSecond paragraph with [source](https://example.com/evidence) that explains the governance vote behind the fee change.\n\nThird paragraph covering what the update means for firms running nodes in production today.";
     const article = normaliseArticle({
       data: {
         markdown,
@@ -24,7 +24,7 @@ describe("Canton Signal Feed full-article retrieval", () => {
   });
 
   it("uses the requested article URL when the provider omits its canonical URL", () => {
-    const article = normaliseArticle({ markdown: "Full article text", metadata: {} }, "https://publisher.example/original");
+    const article = normaliseArticle({ markdown: "Full article text. ".repeat(30), metadata: {} }, "https://publisher.example/original");
     expect(article.sourceUrl).toBe("https://publisher.example/original");
   });
 });
