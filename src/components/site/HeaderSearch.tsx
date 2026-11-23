@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Search, ArrowRight, CornerDownLeft } from "lucide-react";
-import { algoliaQuery, hitHref, type AlgoliaHit } from "@/lib/algolia";
+import { algoliaQuery, highlightParts, hitHref, type AlgoliaHit } from "@/lib/algolia";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
@@ -92,8 +92,8 @@ export function HeaderSearch({ fullWidth = false, dashboard = false }: { fullWid
               {group.items.map(hit => {
                 const i = ++index;
                 return <Button key={hit.objectID} variant="ghost" id={`canton-result-${i}`} data-result={i} role="option" aria-selected={active === i} className={`search-result${active === i ? " active" : ""}`} onMouseEnter={() => setActive(i)} onClick={() => go(hit)}>
-                  <span className="search-result-text"><strong dangerouslySetInnerHTML={{ __html: hit._highlightResult?.name?.value ?? String(hit.name ?? "") }} />
-                    {hit.desc && <span dangerouslySetInnerHTML={{ __html: hit._highlightResult?.desc?.value ?? hit.desc }} />}</span>
+                  <span className="search-result-text"><strong><Hl v={hit._highlightResult?.name?.value} f={String(hit.name ?? "")} /></strong>
+                    {hit.desc && <span><Hl v={hit._highlightResult?.desc?.value} f={hit.desc} /></span>}</span>
                   <ArrowRight size={18} aria-hidden="true" />
                 </Button>;
               })}
@@ -104,4 +104,9 @@ export function HeaderSearch({ fullWidth = false, dashboard = false }: { fullWid
       </DialogContent>
     </Dialog>
   );
+}
+
+function Hl({ v, f }: { v: string | undefined; f: string }) {
+  if (!v) return <>{f}</>;
+  return <>{highlightParts(v).map((t, i) => (i % 2 ? <em key={i}>{t}</em> : t))}</>;
 }

@@ -33,3 +33,9 @@ export function hitHref(h: AlgoliaHit): { to: string; external: boolean } {
   if (href.startsWith("/")) return { to: href, external: false };
   return { to: href, external: true };
 }
+
+/** Split an Algolia highlight string into plain-text parts; odd indexes are matches. Never returns markup. */
+export function highlightParts(value: string): string[] {
+  const decode = (s: string) => s.replace(/<[^>]*>/g, "").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, "&");
+  return value.split(/<em>|<\/em>/).map(decode);
+}
