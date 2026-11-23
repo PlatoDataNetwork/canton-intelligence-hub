@@ -26,7 +26,8 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
   // Capitalize the first letter, plus any letter that follows a digit ("21shares" -> "21Shares"),
   // while leaving brand-internal casing alone ("BitGo", "BNY", "ACME").
   const capLabel = value => value.replace(/(^|[0-9])([a-z])/g, (m, p, c) => p + c.toUpperCase());
-  const kindLabel = item => item.kind === 'muse' ? 'Signal briefing' : item.kind === 'github' ? 'GitHub activity' : item.origin === 'registry' ? ({ press_release: 'Press release', blog: 'Blog', news: 'News' }[item.kind] || 'Network update') : item.kind === 'news' ? 'News' : 'Web signal';
+  const isInfiniti = item => !!(item.meta && (item.meta.generator === 'infiniti' || item.meta.generator === 'canton-signals'));
+  const kindLabel = item => isInfiniti(item) ? 'Infiniti Briefing' : item.kind === 'muse' ? 'Signal briefing' : item.kind === 'github' ? 'GitHub activity' : item.origin === 'registry' ? ({ press_release: 'Press release', blog: 'Blog', news: 'News' }[item.kind] || 'Network update') : item.kind === 'news' ? 'News' : 'Web signal';
   const topicOf = item => {
     const t = `${item.title} ${item.description}`.toLowerCase();
     if (/sec\b|regulat|commodity|compliance|legal|policy/.test(t)) return 'Regulation';
@@ -51,7 +52,7 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
     projectIds: Array.isArray(row.project_ids) ? row.project_ids.filter(id => C.P[id]) : [], origin: 'live', fetchedAt: row.fetched_at || '', repo: row.meta?.repo || '', meta: row.meta || null,
   });
   const intelOf = item => (item.meta && item.meta.generator === 'infiniti' && item.meta.intel) || null;
-  const srcName = item => { if (intelOf(item)) return 'Infiniti'; const id = (item.projectIds || [])[0]; return (id && C.P[id] && C.P[id].name) || item.host || 'Source'; };
+  const srcName = item => { if (isInfiniti(item)) return 'Infiniti'; const id = (item.projectIds || [])[0]; return (id && C.P[id] && C.P[id].name) || item.host || 'Source'; };
   // Original-publisher attribution: prefer the source Muse supplied, else the feed host.
   function attrOf(item) {
     const meta = item.meta || {};
@@ -268,7 +269,7 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
       if (q && !`${item.title} ${item.description} ${item.host} ${(item.projectIds || []).map(id => C.P[id]?.name || '').join(' ')}`.toLowerCase().includes(q)) return false;
       if (state.source) {
         const [kind, val] = state.source.split(':'), gh = item.sourceType === 'github' || item.kind === 'github';
-        if (kind === 'gen' && !intelOf(item)) return false;
+        if (kind === 'gen' && !isInfiniti(item)) return false;
         if (kind === 'type' && (val === 'github') !== gh) return false;
         if (kind === 'gh' && !(gh && (item.projectIds || []).includes(val))) return false;
         if (kind === 'web' && (gh || !(item.projectIds || []).includes(val))) return false;
@@ -383,14 +384,13 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
     const ghIds = new Set(state.items.filter(i => i.kind === 'github').flatMap(i => i.projectIds || []));
     (C.GH_PROJECTS || []).forEach(id => ghIds.add(id));
     const ghProjects = [...ghIds].filter(id => C.P[id]).map(id => C.P[id]).sort(byName);
-    const sources = ['gen:infiniti', 'type:web', 'type:github', 'host:canton.network', ...webProjects.map(p => 'web:' + p.id), ...ghProjects.map(p => 'gh:' + p.id)];
+    const sources = ['gen:infiniti', 'type:web', 'type:github', 'host:canton.network'];
     const projectIds = [...new Set(state.items.flatMap(i => i.projectIds || []))].filter(id => C.P[id]).sort((a, b) => C.P[a].name.localeCompare(C.P[b].name));
     if (state.source && !sources.includes(state.source)) state.source = '';
     if (state.project && state.project !== '__network' && !projectIds.includes(state.project)) state.project = '';
     const opt = (v, label) => `<option value="${esc(v)}"${v === state.source ? ' selected' : ''}>${esc(label)}</option>`;
-    $('#feedSource').innerHTML = opt('', 'All sources') + opt('gen:infiniti', 'Infiniti') + opt('type:web', 'All websites & news') + opt('type:github', 'All GitHub activity') + opt('host:canton.network', 'Canton Network')
-      + `<optgroup label="Registry websites">${webProjects.map(p => opt('web:' + p.id, capLabel(p.name))).join('')}</optgroup>`
-      + `<optgroup label="GitHub repositories">${ghProjects.map(p => opt('gh:' + p.id, `${capLabel(p.name)} — GitHub`)).join('')}</optgroup>`;
+    $('#feedSource').innerHTML = opt('', 'All sources') + opt('gen:infiniti', 'Infiniti Briefings') + opt('type:web', 'All websites & news') + opt('type:github', 'All GitHub activity') + opt('host:canton.network', 'Canton Network');
+    void webProjects; void ghProjects; // individual companies live in the Registry dropdown
     $('#feedProject').innerHTML = '<option value="">Registry</option><option value="__network">Canton</option>' + projectIds.map(id => `<option value="${esc(id)}"${id === state.project ? ' selected' : ''}>${esc(C.P[id].name)}</option>`).join('');
   }
   async function refresh() {
@@ -429,8 +429,9 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
       <header class="feed-head"><div><div class="eyebrow">Research signals</div><h1>Canton Signal Feed</h1><p class="lede">Network and registry-company intelligence, discovered from official sites and the live web.</p></div><div class="feed-head-actions"><span class="feed-live" id="feedLive"><i></i>LIVE</span><button type="button" class="action-btn" id="feedRefresh">${REFRESH_ICON}<span>Refresh feed</span></button></div></header>
       <div class="feed-provenance"><span id="feedCoverage"></span><span>Only Canton Network and project-registry matches are included.</span></div>
       <div class="feed-notice" id="feedNotice" role="status" hidden></div>
+      <div class="feed-controls feed-controls-bar"><label class="feed-search"><span aria-hidden="true">⌕</span><input type="search" id="feedSearch" placeholder="Search headlines, companies or sources" value="${esc(state.q)}" aria-label="Search signal headlines"></label><div class="feed-filter-grid"><select id="feedSource" aria-label="Filter by source"></select><select id="feedProject" aria-label="Filter by registry company"></select><select id="feedTopic" aria-label="Filter by topic"><option value="">All topics</option>${['Ecosystem', 'Product', 'Partnerships', 'Funding', 'Regulation', 'Security'].map(t => `<option value="${t}"${state.topic === t ? ' selected' : ''}>${t}</option>`).join('')}</select><select id="feedCat" aria-label="Filter by all categories"><option value="">All categories</option>${['Breaking News', 'Institutional Adoption', 'Tokenization & RWA', 'Canton Network', 'Governance & CIP', 'Developer & Technology', 'Regulatory Intelligence', 'Ecosystem & Markets', 'Research & Analysis'].map(t => `<option value="${esc(t)}"${state.cat === t ? ' selected' : ''}>${esc(t)}</option>`).join('')}</select><select id="feedVer" aria-label="Filter by any verification"><option value="">Any verification</option>${['Official source', 'Corroborated', 'Single source'].map(t => `<option value="${esc(t)}"${state.ver === t ? ' selected' : ''}>${esc(t)}</option>`).join('')}</select><select id="feedImp" aria-label="Filter by any impact"><option value="">Any impact</option>${['High', 'Medium', 'Low'].map(t => `<option value="${esc(t)}"${state.imp === t ? ' selected' : ''}>${esc(t)}</option>`).join('')}</select><select id="feedTime" aria-label="Filter by time"><option value="">Any time</option><option value="day"${state.time === 'day' ? ' selected' : ''}>Last 24 hours</option><option value="week"${state.time === 'week' ? ' selected' : ''}>Last 7 days</option><option value="month"${state.time === 'month' ? ' selected' : ''}>Last 30 days</option></select></div><div class="feed-count"><span id="feedCount" aria-live="polite"></span><button type="button" class="feed-clear-btn" data-feed-clear title="Clear all filters">Clear filters</button></div></div>
       <div class="feed-workspace">
-        <section class="feed-stream" aria-label="Signal headlines"><div class="feed-controls"><label class="feed-search"><span aria-hidden="true">⌕</span><input type="search" id="feedSearch" placeholder="Search headlines, companies or sources" value="${esc(state.q)}" aria-label="Search signal headlines"></label><div class="feed-filter-grid"><select id="feedSource" aria-label="Filter by source"></select><select id="feedProject" aria-label="Filter by registry company"></select><select id="feedTopic" aria-label="Filter by topic"><option value="">All topics</option>${['Ecosystem', 'Product', 'Partnerships', 'Funding', 'Regulation', 'Security'].map(t => `<option value="${t}"${state.topic === t ? ' selected' : ''}>${t}</option>`).join('')}</select><select id="feedCat" aria-label="Filter by all categories"><option value="">All categories</option>${['Breaking News', 'Institutional Adoption', 'Tokenization & RWA', 'Canton Network', 'Governance & CIP', 'Developer & Technology', 'Regulatory Intelligence', 'Ecosystem & Markets', 'Research & Analysis'].map(t => `<option value="${esc(t)}"${state.cat === t ? ' selected' : ''}>${esc(t)}</option>`).join('')}</select><select id="feedVer" aria-label="Filter by any verification"><option value="">Any verification</option>${['Official source', 'Corroborated', 'Single source'].map(t => `<option value="${esc(t)}"${state.ver === t ? ' selected' : ''}>${esc(t)}</option>`).join('')}</select><select id="feedImp" aria-label="Filter by any impact"><option value="">Any impact</option>${['High', 'Medium', 'Low'].map(t => `<option value="${esc(t)}"${state.imp === t ? ' selected' : ''}>${esc(t)}</option>`).join('')}</select><select id="feedTime" aria-label="Filter by time"><option value="">Any time</option><option value="day"${state.time === 'day' ? ' selected' : ''}>Last 24 hours</option><option value="week"${state.time === 'week' ? ' selected' : ''}>Last 7 days</option><option value="month"${state.time === 'month' ? ' selected' : ''}>Last 30 days</option></select></div><div class="feed-count"><span id="feedCount" aria-live="polite"></span><button type="button" class="feed-clear-btn" data-feed-clear title="Clear all filters">Clear filters</button></div></div><div class="feed-list" id="feedList"></div></section>
+        <section class="feed-stream" aria-label="Signal headlines"><div class="feed-list" id="feedList"></div></section>
         <aside class="feed-detail" id="feedDetail" aria-label="Selected signal"></aside>
       </div>
       <div class="feed-ticker" id="feedTicker"></div>
