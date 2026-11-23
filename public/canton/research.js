@@ -1,3 +1,4 @@
+var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s) return ''; if (/^(#|\/(?!\/)|\.\/|\?)/.test(s)) return s; try { var x = new URL(s, location.href); return ['http:', 'https:', 'mailto:'].indexOf(x.protocol) >= 0 ? s : ''; } catch (e) { return ''; } };
 /* Canton Signals — analyst research workspace.
    Renders the Analyst tab on a project page: a prompt library, a live research
    run (You.com sources + a streamed cited answer), and the history of runs.
@@ -98,7 +99,7 @@
       .replace(/\[(\d+)\]/g, (m, n) => {
         const src = sources[Number(n) - 1];
         return src
-          ? `<a class="an-cite" data-i="${Number(n) - 1}" href="${esc(src.url)}" target="_blank" rel="noopener noreferrer">[${n}]</a>`
+          ? `<a class="an-cite" data-i="${Number(n) - 1}" href="${esc(safeHref(src.url))}" target="_blank" rel="noopener noreferrer">[${n}]</a>`
           : m;
       });
   }
@@ -129,9 +130,9 @@
   function sourceCard(s, i) {
     const host = s.host || "source";
     return `<article class="an-src" id="an-src-${i}" data-i="${i}">
-      <header>${s.favicon ? `<img src="${esc(s.favicon)}" alt="" loading="lazy" onerror="this.remove()">` : '<span class="an-src-glyph"></span>'}
+      <header>${s.favicon ? `<img src="${esc(safeHref(s.favicon))}" alt="" loading="lazy" onerror="this.remove()">` : '<span class="an-src-glyph"></span>'}
         <b>${esc(host)}</b>${s.kind === "news" ? '<span class="an-kind">news</span>' : ""}${s.age ? `<span class="an-age">${esc(s.age)}</span>` : ""}</header>
-      <a class="an-src-title" href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.title || host)}</a>
+      <a class="an-src-title" href="${esc(safeHref(s.url))}" target="_blank" rel="noopener noreferrer">${esc(s.title || host)}</a>
       <p>${esc(s.description || "")}</p>
     </article>`;
   }
@@ -160,7 +161,7 @@
 
   function sourceChips(slot, expanded) {
     if (!expanded || !slot.sources.length) return "";
-    return `<section class="an-source-collection" id="anSourceCollection"><h3>Sources</h3><div class="an-source-chips">${slot.sources.map((s) => `<a class="an-source-chip" href="${esc(s.url)}" target="_blank" rel="noopener noreferrer" title="${esc(s.title || s.host)}">${s.favicon ? `<img src="${esc(s.favicon)}" alt="" loading="lazy" onerror="this.remove()">` : '<span class="an-src-glyph"></span>'}<span>${esc(s.title || s.host)}</span></a>`).join("")}</div></section>`;
+    return `<section class="an-source-collection" id="anSourceCollection"><h3>Sources</h3><div class="an-source-chips">${slot.sources.map((s) => `<a class="an-source-chip" href="${esc(safeHref(s.url))}" target="_blank" rel="noopener noreferrer" title="${esc(s.title || s.host)}">${s.favicon ? `<img src="${esc(safeHref(s.favicon))}" alt="" loading="lazy" onerror="this.remove()">` : '<span class="an-src-glyph"></span>'}<span>${esc(s.title || s.host)}</span></a>`).join("")}</div></section>`;
   }
 
   function reportFooter(C, run, tabKey, slot) {

@@ -1,3 +1,4 @@
+var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s) return ''; if (/^(#|\/(?!\/)|\.\/|\?)/.test(s)) return s; try { var x = new URL(s, location.href); return ['http:', 'https:', 'mailto:'].indexOf(x.protocol) >= 0 ? s : ''; } catch (e) { return ''; } };
 /* Canton Signals — company research workspace.
    Uses the registry/git snapshots plus on-demand public website and market APIs.
    Live services are optional: failures leave the sourced local research intact. */
@@ -58,7 +59,7 @@
     return `<div class="company-tabs" role="tablist" aria-label="Company research views">${TABS.map(([k, l]) => `<button role="tab" aria-selected="${k === C.state.companyTab}" class="${k === C.state.companyTab ? 'on' : ''}" data-tab="${k}">${l}</button>`).join('')}</div>`;
   }
   let WP = null, wpLoading = null;
-  const wpBtn = id => { const w = WP && WP.projects[id]; return w ? `<a class="action-btn" href="${esc(w[0].url)}" target="_blank" rel="noopener noreferrer" title="${w[0].kind === 'document' ? 'Whitepaper' : 'Whitepaper library'} · found via ${esc(w[0].source)}">${w[0].kind === 'document' ? 'Whitepaper' : 'Whitepapers'} ↗</a>` : ''; };
+  const wpBtn = id => { const w = WP && WP.projects[id]; return w ? `<a class="action-btn" href="${esc(safeHref(w[0].url))}" target="_blank" rel="noopener noreferrer" title="${w[0].kind === 'document' ? 'Whitepaper' : 'Whitepaper library'} · found via ${esc(w[0].source)}">${w[0].kind === 'document' ? 'Whitepaper' : 'Whitepapers'} ↗</a>` : ''; };
   function loadWP() { return wpLoading ||= fetch(CIH.abs('data/whitepapers.json?v=1')).then(r => r.ok ? r.json() : null).catch(() => null).then(d => { WP = d || { projects: {} }; const b = document.getElementById('exportResearch'); if (C && b) b.insertAdjacentHTML('beforebegin', wpBtn(C.id)); }); }
   function projectHeader() {
     const { p, g, h, id } = C, v = h.VERIF[p.verification], website = p.links.find(l => l.type === 'website');
@@ -71,7 +72,7 @@
           <p>${esc(p.tagline?.text || p.descriptions[0]?.text || 'No public summary has been collected.')}</p>
           <div class="company-tags">${h.pill(h.dot(v[1]) + ' ' + v[0])}${p.roles.slice(0, 2).map(r => h.pill(esc(r), 'blue')).join('')}${p.utilities.slice(0, 2).map(r => h.pill(esc(r))).join('')}${p.categories.slice(0, 2).map(r => h.pill(esc(r))).join('')}</div>
         </div></div>
-        <div class="company-actions">${website ? `<a class="action-btn primary" href="${esc(website.url)}" target="_blank" rel="noopener noreferrer">Visit website ↗</a>` : ''}${gh ? `<a class="action-btn" href="${esc(gh)}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>` : ''}${WP ? wpBtn(id) : (loadWP(), '')}<button class="action-btn" id="exportResearch">Export research</button></div>
+        <div class="company-actions">${website ? `<a class="action-btn primary" href="${esc(safeHref(website.url))}" target="_blank" rel="noopener noreferrer">Visit website ↗</a>` : ''}${gh ? `<a class="action-btn" href="${esc(safeHref(gh))}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>` : ''}${WP ? wpBtn(id) : (loadWP(), '')}<button class="action-btn" id="exportResearch">Export research</button></div>
       </header>
       ${companyTabs()}`;
   }
@@ -100,7 +101,7 @@
   }
   function newsBlock(limit = 6) {
     const { p, R, h } = C;
-    return p.news.length ? `<div class="news-list">${p.news.slice(0, limit).map(i => R.news[i]).map(a => `<a href="${esc(a.url)}" target="_blank" rel="noopener noreferrer"><time>${esc(a.published || 'Undated')}</time><span>${esc(a.title)}</span><small>${esc(a.kind.replace('_', ' '))} ↗</small></a>`).join('')}</div>` : '<p class="src">No matching announcement in the indexed Canton news corpus.</p>';
+    return p.news.length ? `<div class="news-list">${p.news.slice(0, limit).map(i => R.news[i]).map(a => `<a href="${esc(safeHref(a.url))}" target="_blank" rel="noopener noreferrer"><time>${esc(a.published || 'Undated')}</time><span>${esc(a.title)}</span><small>${esc(a.kind.replace('_', ' '))} ↗</small></a>`).join('')}</div>` : '<p class="src">No matching announcement in the indexed Canton news corpus.</p>';
   }
   function relationshipsBlock(limit = 6) {
     const { p, R, P, h } = C, rel = R.relationships.filter(e => e.a === p.id || e.b === p.id);
@@ -493,7 +494,7 @@
         if (!d) { d = (await fetchJson(`https://api.microlink.io/?url=${encodeURIComponent(l.url)}`, 20000))?.data || {}; socialCache.set(l.url, d); }
         if (version !== renderVersion || !el.isConnected) return;
         const m = el.querySelector('[data-social-meta]'), t = d.title && !/log ?in|sign ?in|^x$/i.test(d.title) ? d.title : null;
-        if (m && (t || d.description)) m.innerHTML = `${d.logo?.url || d.image?.url ? `<img src="${esc(d.logo?.url || d.image?.url)}" alt="" style="width:28px;height:28px;border-radius:6px;object-fit:cover;vertical-align:middle;margin-right:8px">` : ''}${t ? `<b>${esc(t)}</b><br>` : ''}${esc((d.description || '').slice(0, 220))}`;
+        if (m && (t || d.description)) m.innerHTML = `${d.logo?.url || d.image?.url ? `<img src="${esc(safeHref(d.logo?.url || d.image?.url))}" alt="" style="width:28px;height:28px;border-radius:6px;object-fit:cover;vertical-align:middle;margin-right:8px">` : ''}${t ? `<b>${esc(t)}</b><br>` : ''}${esc((d.description || '').slice(0, 220))}`;
       } catch {}
     }
   }

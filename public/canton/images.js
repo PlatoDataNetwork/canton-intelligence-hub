@@ -1,3 +1,4 @@
+var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s) return ''; if (/^(#|\/(?!\/)|\.\/|\?)/.test(s)) return s; try { var x = new URL(s, location.href); return ['http:', 'https:', 'mailto:'].indexOf(x.protocol) >= 0 ? s : ''; } catch (e) { return ''; } };
 /* Responsive images shared by the classic dashboard and its native host. */
 (function () {
   const catalog = window.CantonImageCatalog || {};

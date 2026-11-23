@@ -1,3 +1,4 @@
+var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s) return ''; if (/^(#|\/(?!\/)|\.\/|\?)/.test(s)) return s; try { var x = new URL(s, location.href); return ['http:', 'https:', 'mailto:'].indexOf(x.protocol) >= 0 ? s : ''; } catch (e) { return ''; } };
 /* Canton Signals — static client over data/registry.json + data/github.json.
    Every number on screen is read from those two files. Nothing is generated here
    except sums, sorts and the layouts. A value that was not collected renders as
@@ -14,7 +15,7 @@ const imagesReady = window.CantonImages ? Promise.resolve() : new Promise(resolv
 const num = n => n == null ? '—' : Number(n).toLocaleString('en-US');
 const na = why => `<span class="na" data-tip="${esc(why || 'Not published by any crawled source')}">unavailable</span>`;
 const host = u => { try { return new URL(u).host.replace(/^www\./, ''); } catch { return u; } };
-const ext = (u, t) => `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(t || host(u))}</a>`;
+const ext = (u, t) => `<a href="${esc(safeHref(u))}" target="_blank" rel="noopener noreferrer">${esc(t || host(u))}</a>`;
 let R, G, P = {}, repoBy = {}, state = { period: '90d', regN: 60, regQ: '', regSrc: '', regRole: '', regUtil: '', regStage: '', regSort: 'name', ghSort: 'score', ghScope: 'all' };
 let IX = null, IXH = null, DEV = null;
 let githubPulled = '';
@@ -92,7 +93,7 @@ document.addEventListener('mousemove', e => {
 
 /* ---------- small components ---------- */
 const logo = (p, cls = '') => p.logo
-  ? `<img class="logo ${cls}" ${window.CantonImages ? window.CantonImages.attributes(p.logo, cls.includes('lg') || cls.includes('scp') ? 72 : 48, cls.includes('lg') || cls.includes('scp') ? 72 : 48, cls.includes('lg') || cls.includes('scp') ? '72px' : '48px', false) : `src="${esc(p.logo)}" loading="lazy" decoding="async"`} alt="" onerror="this.outerHTML='<span class=&quot;logo ph ${cls}&quot;>${esc(p.name[0])}</span>'">`
+  ? `<img class="logo ${cls}" ${window.CantonImages ? window.CantonImages.attributes(p.logo, cls.includes('lg') || cls.includes('scp') ? 72 : 48, cls.includes('lg') || cls.includes('scp') ? 72 : 48, cls.includes('lg') || cls.includes('scp') ? '72px' : '48px', false) : `src="${esc(safeHref(p.logo))}" loading="lazy" decoding="async"`} alt="" onerror="this.outerHTML='<span class=&quot;logo ph ${cls}&quot;>${(String(p.name || '?').match(/[A-Za-z0-9]/) || ['?'])[0]}</span>'">`
   : `<span class="logo ph ${cls}">${esc(p.name[0])}</span>`;
 const pill = (t, cls = '', tipText = '') => `<span class="pill ${cls}"${tipText ? ` data-tip="${esc(tipText)}"` : ''}>${t}</span>`;
 const dot = c => `<i class="dot ${c}"></i>`;
@@ -106,7 +107,7 @@ const scoreHtml = m => m && m.score != null
   : `<span class="na" data-tip="${esc(m && m.excluded ? 'Not scored: ' + m.excluded : 'Not scored')}">n/a</span>`;
 function bars(rows, { max, unit = '' } = {}) {
   const m = max || Math.max(1, ...rows.map(r => r.v));
-  return `<div class="bars">${rows.map(r => `<div class="l">${r.href ? `<a href="${r.href}" style="color:inherit">${esc(r.label)}</a>` : esc(r.label)}</div>
+  return `<div class="bars">${rows.map(r => `<div class="l">${r.href ? `<a href="${esc(safeHref(r.href))}" style="color:inherit">${esc(r.label)}</a>` : esc(r.label)}</div>
     <div class="t" data-tip="<b>${esc(r.label)}</b><br><span>${num(r.v)} ${esc(unit)}</span>${r.note ? '<br><span>' + esc(r.note) + '</span>' : ''}"><div class="b" style="width:${(100 * r.v / m).toFixed(1)}%"></div></div>
     <div class="v">${num(r.v)}</div>`).join('')}</div>`;
 }
@@ -347,8 +348,8 @@ function registry(q) {
           <div class="pc-more">
             <div><span>Adoption</span><b>${STAGE_LABEL[p.adoption.stage]}${p.adoption.news_mentions ? ` · ${p.adoption.news_mentions} news` : ''}</b></div>
             <div><span>Public code</span><b>${g.repos.length ? `${g.score != null ? g.score.toFixed(1) : '—'} · ${g.repos.length} repos` : 'none linked'}</b></div>
-            <div><span>Company URL</span><b>${site ? `<a class="pc-url" href="${esc(site)}" target="_blank" rel="noopener noreferrer">${esc(host(site))}</a>` : 'none'}</b></div>
-            <div><span>GitHub URL</span><b>${ghUrl ? `<a class="pc-url" href="${esc(ghUrl)}" target="_blank" rel="noopener noreferrer">${esc(ghUrl.replace(/^https?:\/\/(www\.)?github\.com\//, ''))}</a>` : 'none'}</b></div>
+            <div><span>Company URL</span><b>${site ? `<a class="pc-url" href="${esc(safeHref(site))}" target="_blank" rel="noopener noreferrer">${esc(host(site))}</a>` : 'none'}</b></div>
+            <div><span>GitHub URL</span><b>${ghUrl ? `<a class="pc-url" href="${esc(safeHref(ghUrl))}" target="_blank" rel="noopener noreferrer">${esc(ghUrl.replace(/^https?:\/\/(www\.)?github\.com\//, ''))}</a>` : 'none'}</b></div>
           </div>
           <div class="pc-actions"><a class="pc-open" href="#/project/${p.id}">Open project →</a>${analyseBtn(p)}</div>
         </div>
@@ -595,7 +596,7 @@ function graph(q) {
         <text x="${bx}" y="${by + 5}" text-anchor="middle" font-size="13.5" font-weight="600" fill="var(--ink)">${esc(cut(b.label, 18))} <tspan fill="${c}">${b.count}</tspan></text></g>`;
       if (isOpen(b)) b.items.forEach((it, j) => { const iy = y + 13 + ROW * (j + .5) + (h - 26 - b.items.length * ROW) / 2;
         out += `<path d="M${bx + dir * 85},${by} C${bx + dir * 140},${by} ${kx - dir * 120},${iy} ${kx - dir * 100},${iy}" stroke="${c}" stroke-width="1.3" fill="none" opacity=".45"/>`;
-        out += `<a href="${esc(it.href)}"${it.ext ? ' target="_blank" rel="noopener"' : ''}><g class="mm2-i"${it.tip ? ` data-tip="${esc(`<b>${esc(it.label)}</b><br><span>${esc(it.tip)}</span>`)}"` : ''}><rect x="${kx - 100}" y="${iy - 12}" width="200" height="24" rx="12" fill="color-mix(in oklab, ${c} 14%, transparent)" stroke="color-mix(in oklab, ${c} 40%, transparent)"/>
+        out += `<a href="${esc(safeHref(it.href))}"${it.ext ? ' target="_blank" rel="noopener"' : ''}><g class="mm2-i"${it.tip ? ` data-tip="${esc(`<b>${esc(it.label)}</b><br><span>${esc(it.tip)}</span>`)}"` : ''}><rect x="${kx - 100}" y="${iy - 12}" width="200" height="24" rx="12" fill="color-mix(in oklab, ${c} 14%, transparent)" stroke="color-mix(in oklab, ${c} 40%, transparent)"/>
           <text x="${kx}" y="${iy + 4}" text-anchor="middle" font-size="12" fill="var(--ink)">${esc(cut(it.label, 28))}</text></g></a>`; });
       else if (!b.items.length) out += `<text x="${kx}" y="${by + 4}" text-anchor="middle" font-size="11.5" fill="var(--ink2)">None recorded</text>`;
       y += h; }); });
@@ -945,8 +946,8 @@ function feed() {
 const RESEARCH_DOCS = [];
 let SPOTLIGHTS = null;
 const spotCat = x => { const p = R.projects.find(p => p.id === x.pid); return (p && (p.categories || [])[0]) || 'Other'; };
-const spotCard = x => `<a class="rs-card" href="${x.href}" data-cat="${esc(spotCat(x))}" data-q="${esc((x.name + ' ' + x.title + ' ' + x.desc).toLowerCase())}"><span class="rs-kind">${esc(spotCat(x))} · ${esc(x.name)}</span><h2>${esc(x.title)}</h2><p>${esc(x.desc)}</p><span class="rs-read">Read →</span></a>`;
-const docCard = x => `<a class="rs-card" href="${x.href}" data-cat="${esc(x.kind)}" data-q="${esc((x.title + ' ' + x.desc + ' ' + x.kind).toLowerCase())}"><span class="rs-kind">${esc(x.kind)} · ${esc(x.date)}</span><h2>${esc(x.title)}</h2><p>${esc(x.desc)}</p><span class="rs-read">Read →</span></a>`;
+const spotCard = x => `<a class="rs-card" href="${esc(safeHref(x.href))}" data-cat="${esc(spotCat(x))}" data-q="${esc((x.name + ' ' + x.title + ' ' + x.desc).toLowerCase())}"><span class="rs-kind">${esc(spotCat(x))} · ${esc(x.name)}</span><h2>${esc(x.title)}</h2><p>${esc(x.desc)}</p><span class="rs-read">Read →</span></a>`;
+const docCard = x => `<a class="rs-card" href="${esc(safeHref(x.href))}" data-cat="${esc(x.kind)}" data-q="${esc((x.title + ' ' + x.desc + ' ' + x.kind).toLowerCase())}"><span class="rs-kind">${esc(x.kind)} · ${esc(x.date)}</span><h2>${esc(x.title)}</h2><p>${esc(x.desc)}</p><span class="rs-read">Read →</span></a>`;
 const filterBar = (cats, label) => `<div class="rs-filter" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:6px 0 18px">
   <input id="rsQ" type="search" placeholder="Search ${label}" aria-label="Search ${label}" style="flex:1 1 320px;padding:11px 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit">
   <select id="rsCat" aria-label="Filter by category" style="padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit"><option value="">All categories</option>${cats.map(c => `<option>${esc(c)}</option>`).join('')}</select>
@@ -1020,8 +1021,8 @@ function showcaseProfile(d, p) {
   const btn = x => {
     const icon = LINK_ICONS[x.t] || '';
     /* X shows the logo only, no text label. */
-    if (x.t === 'x') return `<a class="action-btn scp-link scp-icon" href="${esc(x.u)}" target="_blank" rel="noopener noreferrer" aria-label="X" title="X">${icon}</a>`;
-    return `<a class="action-btn scp-link" href="${esc(x.u)}" target="_blank" rel="noopener noreferrer">${icon}${esc(x.label)}</a>`;
+    if (x.t === 'x') return `<a class="action-btn scp-link scp-icon" href="${esc(safeHref(x.u))}" target="_blank" rel="noopener noreferrer" aria-label="X" title="X">${icon}</a>`;
+    return `<a class="action-btn scp-link" href="${esc(safeHref(x.u))}" target="_blank" rel="noopener noreferrer">${icon}${esc(x.label)}</a>`;
   };
   const byType = {};
   for (const x of social) (byType[x.t] = byType[x.t] || []).push(x);
@@ -1033,7 +1034,7 @@ function showcaseProfile(d, p) {
   const snapT = R.generated_at ? new Date(R.generated_at * 1000) : null;
   const snapTime = snapT ? String(snapT.getUTCHours()).padStart(2, '0') + ':' + String(snapT.getUTCMinutes()).padStart(2, '0') + ' UTC' : '';
   const verified = p.last_verified ? p.last_verified + (snapTime ? ' · ' + snapTime : '') : '';
-  const siteRow = p.website ? `<div><dt>Website</dt><dd><a class="scp-site" href="${esc(p.website)}" target="_blank" rel="noopener noreferrer">${esc(p.domain || p.website)}</a></dd></div>` : '';
+  const siteRow = p.website ? `<div><dt>Website</dt><dd><a class="scp-site" href="${esc(safeHref(p.website))}" target="_blank" rel="noopener noreferrer">${esc(p.domain || p.website)}</a></dd></div>` : '';
   /* Long names step the title down so the header block stays balanced at the larger size. */
   const nlen = String(p.name || '').length;
   const h1c = nlen <= 18 ? '' : nlen <= 26 ? 'h1-md' : nlen <= 34 ? 'h1-sm' : 'h1-xs';
@@ -1088,7 +1089,7 @@ function researchAttribution(art, d) {
   art.querySelectorAll('a').forEach(a => { const m = a.textContent.trim().match(/^\[(\d+)\]$/); if (!m) return; const r = refs[+m[1] - 1]; if (r && r.url) a.href = r.url; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.title = r ? r.title : ''; a.classList.add('rs-ref'); });
   const host = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return ''; } };
   const pubs = [...new Set(refs.map(r => host(r.url)).filter(Boolean))];
-  const items = refs.map(r => `<li id="ref-${r.n}">${r.url ? `<a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">${esc(r.title)}</a> <span style="color:var(--ink3)">· ${esc(host(r.url))}</span>` : esc(r.title)}</li>`).join('');
+  const items = refs.map(r => `<li id="ref-${r.n}">${r.url ? `<a href="${esc(safeHref(r.url))}" target="_blank" rel="noopener noreferrer">${esc(r.title)}</a> <span style="color:var(--ink3)">· ${esc(host(r.url))}</span>` : esc(r.title)}</li>`).join('');
   const discP = [...art.querySelectorAll('p')].find((p) => /^Figures such as node counts/.test(p.textContent.trim()));
   const discHtml = discP ? `<p class="feed-dmca-note"><strong>Disclaimer:</strong> ${esc(discP.textContent.trim())}</p>` : '';
   if (discP) discP.remove();
@@ -1223,10 +1224,10 @@ function search(q) {
     $('#srchResults').innerHTML = `
       ${active.length ? `<div class="srch-chips">${active.map(([k, l]) => `<a href="${url({ [k]: k === 'field' ? 'any' : '' })}">${esc(l)} ×</a>`).join('')}</div>` : ''}
       ${!total ? `<div class="card srch-empty"><b>Nothing matched “${esc(raw)}”.</b><p>Try a shorter word, turn off “Exact phrase”, or reset the filters.</p></div>` : `<p class="srch-total">${num(total)} results${F.type !== 'all' ? ` · showing ${tabs.find(x => x[0] === F.type)[1]}` : ''}</p>`}
-      ${sec('projects', 'Projects', counts.projects, `<div class="relation-list">${data.projects.slice(0, lim).map(p => `<a href="${esc(p.href)}"><span><b>${esc(p.name)}</b><small>${esc(p.desc)}</small></span><span class="srch-meta">${gitMeta(p)}</span></a>`).join('')}</div>`)}
-      ${sec('research', 'Research', counts.research, `<div class="relation-list">${data.research.slice(0, lim).map(d => `<a href="${esc(d.href)}"><span><b>${esc(d.name)}</b><small>${esc(d.desc)}</small></span><span>→</span></a>`).join('')}</div>`)}
-      ${sec('repos', 'Repositories', counts.repos, `<div class="relation-list">${data.repos.slice(0, lim).map(r => `<a href="${esc(r.href)}"><span><b>${esc(r.name)}</b><small>${esc(r.desc)}</small></span><span>${num(r.stars)} ★</span></a>`).join('')}</div>`)}
-      ${sec('news', 'News', counts.news, `<div class="news-list">${data.news.slice(0, lim).map(a => `<a href="${esc(a.href)}" target="_blank" rel="noopener noreferrer"><time>${esc(a.published || 'Undated')}</time><span>${esc(a.name)}</span><small>${esc(String(a.kind || '').replace('_', ' '))} ↗</small></a>`).join('')}</div>`)}
+      ${sec('projects', 'Projects', counts.projects, `<div class="relation-list">${data.projects.slice(0, lim).map(p => `<a href="${esc(safeHref(p.href))}"><span><b>${esc(p.name)}</b><small>${esc(p.desc)}</small></span><span class="srch-meta">${gitMeta(p)}</span></a>`).join('')}</div>`)}
+      ${sec('research', 'Research', counts.research, `<div class="relation-list">${data.research.slice(0, lim).map(d => `<a href="${esc(safeHref(d.href))}"><span><b>${esc(d.name)}</b><small>${esc(d.desc)}</small></span><span>→</span></a>`).join('')}</div>`)}
+      ${sec('repos', 'Repositories', counts.repos, `<div class="relation-list">${data.repos.slice(0, lim).map(r => `<a href="${esc(safeHref(r.href))}"><span><b>${esc(r.name)}</b><small>${esc(r.desc)}</small></span><span>${num(r.stars)} ★</span></a>`).join('')}</div>`)}
+      ${sec('news', 'News', counts.news, `<div class="news-list">${data.news.slice(0, lim).map(a => `<a href="${esc(safeHref(a.href))}" target="_blank" rel="noopener noreferrer"><time>${esc(a.published || 'Undated')}</time><span>${esc(a.name)}</span><small>${esc(String(a.kind || '').replace('_', ' '))} ↗</small></a>`).join('')}</div>`)}
       ${sec('pages', 'Pages', pages.length, `<div class="relation-list">${pages.slice(0, lim).map(x => `<a href="#/${x.k}"><span><b>${esc(x.l)}</b><small>${esc(x.g)}</small></span><span>→</span></a>`).join('')}</div>`)}`;
   };
   algoliaSearch(raw, F).then(render).catch(() => render(localSearch(raw, F)));
@@ -1248,9 +1249,9 @@ const wpCard = (x, i) => `<div class="pcard" tabindex="0" role="button" aria-lab
     <div class="pc-more">
       <div><span>Company</span><b>${esc(x.company)}</b></div>
       <div><span>Category</span><b>${esc(x.category || '—')}</b></div>
-      <div><span>Source</span><b><a class="pc-url" href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${esc(x.host)}</a></b></div>
+      <div><span>Source</span><b><a class="pc-url" href="${esc(safeHref(x.url))}" target="_blank" rel="noopener noreferrer">${esc(x.host)}</a></b></div>
     </div>
-    ${x.pdf ? `<a class="pc-open" href="${esc(wpPdf(x))}" target="_blank" rel="noopener" download>Download PDF ↓</a>` : `<a class="pc-open" href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">View original ↗</a>`}
+    ${x.pdf ? `<a class="pc-open" href="${esc(safeHref(wpPdf(x)))}" target="_blank" rel="noopener" download>Download PDF ↓</a>` : `<a class="pc-open" href="${esc(safeHref(x.url))}" target="_blank" rel="noopener noreferrer">View original ↗</a>`}
   </div>
 </div></div>`;
 function wpFormat(paras, x) {
@@ -1287,9 +1288,9 @@ function wpFormat(paras, x) {
 }
 function wpReader(x) {
   view.innerHTML = `<p class="src"><a href="#/whitepapers">← Whitepapers</a></p><div class="eyebrow">${esc(x.company)} · White paper</div><h1>${esc(x.title)}</h1>
-  <p style="display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 22px">${x.pdf ? `<a class="action-btn primary" href="${esc(wpPdf(x))}" target="_blank" rel="noopener" download>Download PDF</a>` : ''}<a class="action-btn" href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">Original on ${esc(x.host)} ↗</a></p>
+  <p style="display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 22px">${x.pdf ? `<a class="action-btn primary" href="${esc(safeHref(wpPdf(x)))}" target="_blank" rel="noopener" download>Download PDF</a>` : ''}<a class="action-btn" href="${esc(safeHref(x.url))}" target="_blank" rel="noopener noreferrer">Original on ${esc(x.host)} ↗</a></p>
   <p class="src">Published by ${esc(x.company)}. Reproduced for reference with attribution; all rights remain with the publisher. Text was extracted automatically, so tables and figures may not appear — use the PDF or original for the authoritative version.</p>
-  <article class="rs-article" id="wpBody"><p class="src">${x.text ? 'Loading full text…' : 'Full text is not available for this paper — open the PDF above.'}</p></article><section class="feed-attribution" style="max-width:780px;margin-top:2.5em"><h3>Sources, Attribution &amp; Disclaimer</h3><dl><div><dt>Publisher</dt><dd class="fa-name">${esc(x.company)}</dd></div><div><dt>Website</dt><dd><a href="https://${esc(x.host)}" target="_blank" rel="noopener noreferrer">${esc(x.host)}</a></dd></div><div><dt>Source URL</dt><dd><a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${esc(x.url)}</a></dd></div>${x.pdf ? `<div><dt>PDF copy</dt><dd><a href="${esc(wpPdf(x))}" target="_blank" rel="noopener">Download PDF</a></dd></div>` : ''}</dl><p class="feed-dmca-note">Full attribution under the Digital Millennium Copyright Act (DMCA), 17 U.S.C. § 512: this white paper was written and published by ${esc(x.company)}. It is reproduced here for reference and research, with its source linked above; all rights remain with ${esc(x.company)}, and nothing here implies endorsement by or affiliation with them. Rights holders may request correction, update or removal at <a href="mailto:Infiniiti@w3ai.io">Infiniiti@w3ai.io</a>.</p><p class="feed-dmca-note"><strong>Disclaimer:</strong> For information only; not investment, legal or tax advice. Canton Signals and Infiniti Markets LLC are independent and not affiliated with the Global Synchronizer Foundation or Digital Asset. Check the original sources before relying on any figure.</p></section>`;
+  <article class="rs-article" id="wpBody"><p class="src">${x.text ? 'Loading full text…' : 'Full text is not available for this paper — open the PDF above.'}</p></article><section class="feed-attribution" style="max-width:780px;margin-top:2.5em"><h3>Sources, Attribution &amp; Disclaimer</h3><dl><div><dt>Publisher</dt><dd class="fa-name">${esc(x.company)}</dd></div><div><dt>Website</dt><dd><a href="https://${esc(x.host)}" target="_blank" rel="noopener noreferrer">${esc(x.host)}</a></dd></div><div><dt>Source URL</dt><dd><a href="${esc(safeHref(x.url))}" target="_blank" rel="noopener noreferrer">${esc(x.url)}</a></dd></div>${x.pdf ? `<div><dt>PDF copy</dt><dd><a href="${esc(safeHref(wpPdf(x)))}" target="_blank" rel="noopener">Download PDF</a></dd></div>` : ''}</dl><p class="feed-dmca-note">Full attribution under the Digital Millennium Copyright Act (DMCA), 17 U.S.C. § 512: this white paper was written and published by ${esc(x.company)}. It is reproduced here for reference and research, with its source linked above; all rights remain with ${esc(x.company)}, and nothing here implies endorsement by or affiliation with them. Rights holders may request correction, update or removal at <a href="mailto:Infiniiti@w3ai.io">Infiniiti@w3ai.io</a>.</p><p class="feed-dmca-note"><strong>Disclaimer:</strong> For information only; not investment, legal or tax advice. Canton Signals and Infiniti Markets LLC are independent and not affiliated with the Global Synchronizer Foundation or Digital Asset. Check the original sources before relying on any figure.</p></section>`;
   if (!x.text) return;
   fetch(CIH.abs('data/wp/') + x.slug + '.json?v=1').then(r => r.json()).then(j => {
     const b = document.getElementById('wpBody'); if (!b) return;

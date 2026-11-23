@@ -1,3 +1,4 @@
+var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s) return ''; if (/^(#|\/(?!\/)|\.\/|\?)/.test(s)) return s; try { var x = new URL(s, location.href); return ['http:', 'https:', 'mailto:'].indexOf(x.protocol) >= 0 ? s : ''; } catch (e) { return ''; } };
 /* Canton Universe — 3D solar-system navigation of canton.network content */
 (function () {
   let raf = 0, cleanup = [], full = false, globeEdges = null;
@@ -71,12 +72,12 @@
       if (fv !== undefined) { full = fv; side.classList.toggle('uv-side-full', fv); }
       sel = it; if (!it) { full = false; side.classList.remove('uv-side-full'); return list(); } const o = OB[it.orbit];
       side.innerHTML = `<div class="uv-top"><button class="uv-back">← All items</button><button type="button" class="feed-full-btn uv-full" title="${full ? 'Exit full screen (Esc)' : 'Open in full screen'}" aria-label="${full ? 'Exit full screen' : 'Open in full screen'}">${full ? COL : EXP}</button></div><div class="uv-kind"><i style="background:${o.color}"></i>${o.label}${it.date ? ' · ' + esc(it.date) : ''}</div>
-      <h2>${it.logo ? `<img class="uv-logo" ${window.CantonImages ? window.CantonImages.attributes(it.logo, 48, 48, '48px', false) : `src="${esc(it.logo)}"`} alt="" onerror="this.remove()">` : ''}${esc(it.title)}</h2>${it.image ? `<img class="uv-hero" src="${esc(it.image)}" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : ''}
+      <h2>${it.logo ? `<img class="uv-logo" ${window.CantonImages ? window.CantonImages.attributes(it.logo, 48, 48, '48px', false) : `src="${esc(safeHref(it.logo))}"`} alt="" onerror="this.remove()">` : ''}${esc(it.title)}</h2>${it.image ? `<img class="uv-hero" src="${esc(safeHref(it.image))}" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : ''}
       ${it.desc ? `<p class="uv-desc">${esc(it.desc)}</p>` : ''}
       <div class="uv-text">${it.text.split(/\n{2,}/).slice(0, full ? 999 : 14).map(p => `<p>${esc(p)}</p>`).join('')}</div>
-      ${it.media && it.media.length ? `<h6 class="uv-h">Media</h6><div class="uv-media">${it.media.slice(0, 8).map(m => `<a href="${esc(m)}" target="_blank" rel="noopener noreferrer"><img src="${esc(m)}" alt="" loading="lazy" onerror="this.parentNode.remove()"></a>`).join('')}</div>` : ''}
-      ${it.links && it.links.length ? `<h6 class="uv-h">Documents & links</h6>${it.links.slice(0, 10).map(l => `<a class="uv-doc" href="${esc(l.url)}"${l.url.startsWith('#') ? '' : ' target="_blank" rel="noopener noreferrer"'}>${esc(l.label)}</a>`).join('')}` : ''}
-      ${it.id.startsWith('m-') ? `<div class="uv-src">Website: <a href="${esc(it.url)}" target="_blank" rel="noopener noreferrer">${esc(it.url.replace(/^https?:\/\//, ''))}</a><br>From the Canton Project Registry.</div>` : `<div class="uv-src">Source: <a href="${esc(it.url)}" target="_blank" rel="noopener noreferrer">${esc(it.url.replace('https://', ''))}</a><br>Content © Canton Network / its publishers, shown as an excerpt with attribution. Read the full original at the link above.</div>`}`;
+      ${it.media && it.media.length ? `<h6 class="uv-h">Media</h6><div class="uv-media">${it.media.slice(0, 8).map(m => `<a href="${esc(safeHref(m))}" target="_blank" rel="noopener noreferrer"><img src="${esc(safeHref(m))}" alt="" loading="lazy" onerror="this.parentNode.remove()"></a>`).join('')}</div>` : ''}
+      ${it.links && it.links.length ? `<h6 class="uv-h">Documents & links</h6>${it.links.slice(0, 10).map(l => `<a class="uv-doc" href="${esc(safeHref(l.url))}"${l.url.startsWith('#') ? '' : ' target="_blank" rel="noopener noreferrer"'}>${esc(l.label)}</a>`).join('')}` : ''}
+      ${it.id.startsWith('m-') ? `<div class="uv-src">Website: <a href="${esc(safeHref(it.url))}" target="_blank" rel="noopener noreferrer">${esc(it.url.replace(/^https?:\/\//, ''))}</a><br>From the Canton Project Registry.</div>` : `<div class="uv-src">Source: <a href="${esc(safeHref(it.url))}" target="_blank" rel="noopener noreferrer">${esc(it.url.replace('https://', ''))}</a><br>Content © Canton Network / its publishers, shown as an excerpt with attribution. Read the full original at the link above.</div>`}`;
       side.querySelector('.uv-back').onclick = () => pick(null);
       side.querySelector('.uv-full').onclick = () => setFull(!full);
       side.scrollTop = 0;

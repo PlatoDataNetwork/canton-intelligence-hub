@@ -1,3 +1,4 @@
+var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s) return ''; if (/^(#|\/(?!\/)|\.\/|\?)/.test(s)) return s; try { var x = new URL(s, location.href); return ['http:', 'https:', 'mailto:'].indexOf(x.protocol) >= 0 ? s : ''; } catch (e) { return ''; } };
 /* Canton Explorer — live network stats and a searchable, auto-updating feed of
    transfers and updates, read through /api/public/explorer. */
 (function () {
@@ -124,7 +125,7 @@
     const el = document.getElementById('cxGov'); if (!el) return;
     const v = j.vote_requests || [], open = v.filter(x => new Date(x.vote_before) > Date.now());
     el.innerHTML = `<h3>Governance</h3><p class="src">${open.length} open vote${open.length === 1 ? '' : 's'} among the latest ${v.length} Super Validator proposals.</p>` +
-      v.slice(0, 5).map(x => `<div class="cx-vote"><b>${esc(x.requester || 'Unknown')}</b> · ${new Date(x.vote_before) > Date.now() ? '<span style="color:var(--good)">open until ' : 'closed '}${esc((x.vote_before || '').slice(0, 10))}${new Date(x.vote_before) > Date.now() ? '</span>' : ''}<br>${esc((x.reason_body || '').slice(0, 180))}${(x.reason_body || '').length > 180 ? '…' : ''}${x.reason_url ? ` <a href="${esc(x.reason_url)}" target="_blank" rel="noopener">Details</a>` : ''}</div>`).join('');
+      v.slice(0, 5).map(x => `<div class="cx-vote"><b>${esc(x.requester || 'Unknown')}</b> · ${new Date(x.vote_before) > Date.now() ? '<span style="color:var(--good)">open until ' : 'closed '}${esc((x.vote_before || '').slice(0, 10))}${new Date(x.vote_before) > Date.now() ? '</span>' : ''}<br>${esc((x.reason_body || '').slice(0, 180))}${(x.reason_body || '').length > 180 ? '…' : ''}${x.reason_url ? ` <a href="${esc(safeHref(x.reason_url))}" target="_blank" rel="noopener">Details</a>` : ''}</div>`).join('');
   }
   function detail(r) {
     const s = document.getElementById('cxSide');
