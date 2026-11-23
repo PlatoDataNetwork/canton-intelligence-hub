@@ -28,7 +28,7 @@ export function HomePage({ video = false }: { video?: boolean }) {
   const navigate = useNavigate();
   const [imageReady, setImageReady] = useState(false);
   return (
-    <SiteLayout initialVideo={video} onVideoClose={video ? () => navigate({ to: "/" }) : undefined}>
+    <SiteLayout initialVideo={video} onVideoClose={video ? () => { void navigate({ to: "/" }); } : undefined}>
       <section className="site-hero">
         <picture className={`site-hero-image${imageReady ? ' ready' : ''}`} aria-hidden="true">
           <source media="(max-width: 720px)" type="image/webp" srcSet={MOBILE_HERO.srcSet} sizes="100vw" />

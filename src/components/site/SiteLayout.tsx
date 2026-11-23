@@ -31,7 +31,7 @@ const LINKS = [
   ...HEADER_LINKS.slice(4),
 ] as const;
 
-export function SiteLayout({ children, initialVideo = false, onVideoClose }: { children: ReactNode; initialVideo?: boolean; onVideoClose?: () => void }) {
+export function SiteLayout({ children, initialVideo = false, onVideoClose }: { children: ReactNode; initialVideo?: boolean; onVideoClose?: (() => void) | undefined }) {
   const [menu, setMenu] = useState(false);
   const [video, setVideo] = useState(initialVideo);
   useScrollMotion();
