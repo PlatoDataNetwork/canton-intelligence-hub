@@ -1,10 +1,11 @@
 # Roadmap
 
 ## GitHub coverage and catch-up (23 Nov 2026)
-- [ ] Fix dropped modern GitHub pushes and include all known Registry/developer accounts.
-- [ ] Bound scheduled work, separate account/repository/activity pulls, and prevent failed accounts blocking the queue.
-- [ ] Catch up accessible public updates and verify Developers and Signal Feed.
-- [ ] Publish the verified fixes and activate the smaller automatic GitHub pulls (approved).
+- [x] Fix dropped modern GitHub pushes and include all known Registry/developer accounts (3,621 verified accounts).
+- [x] Bound scheduled work, separate account/repository/activity pulls, and prevent failed accounts blocking the queue.
+- [x] Catch up company public events; verify 16,497 separate GitHub signals in Signal Feed, dated EST, Developers and an older shared link; 22 tests pass.
+- [x] Publish and verify expanded job on the live site; events every minute, accounts every two minutes, tracked repositories every five minutes.
+- [ ] Finish the initial expanded contributor catch-up — automatic jobs are active; 3,209 event checks remain at verification, and unavailable/private GitHub accounts and eight unavailable repositories require GitHub-side access or corrected links. Historical offline commit analysis remains dated rather than invented from new pushes.
 
 ## Overview preview-only redesign
 - [x] Add the five supplied animated SVG decorations to both preview examples; verify images load, text/links match live Overview, reduced-motion alternatives work and no phone overflow is introduced.
