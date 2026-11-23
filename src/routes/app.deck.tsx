@@ -14,41 +14,28 @@ const imgs = Object.entries(import.meta.glob("@/assets/deck/s-*.jpg.asset.json",
   .sort(([a], [b]) => a.localeCompare(b)).map(([, v]) => ASSET_HOST + v.url);
 
 
-/** Slide titles plus the Terminal page each slide talks about. */
-const SLIDES: Array<[string, string?, string?]> = [
-  ["Welcome to Canton Signals", "", "Overview"],
-  ["Unveiling institutional blockchain data", "registry", "Registry"],
-  ["Why it matters"],
-  ["The intelligence gap"],
-  ["Enter the Terminal", "", "Overview"],
-  ["Illuminating the dark matter", "github", "GitHub"],
-  ["Nine lenses on one ecosystem"],
-  ["The Map", "universe", "Galaxy"],
-  ["The Pulse", "feed", "Signals"],
-  ["The Intel", "whitepapers", "Whitepapers"],
-  ["The Open Intelligence Engine", "coverage", "Sources"],
-  ["What is built, and who runs it", "registry", "Registry"],
-  ["For builders: where the code is moving", "developers", "Developers"],
-  ["For issuers and institutions", "research", "Research"],
-  ["Canton Index Protocol", "index", "Index"],
-  ["A free utility for the whole network", "method", "Methodology"],
-  ["The grant"],
-  ["The more people who understand Canton, the stronger it becomes", "", "Enter the Terminal"],
+/** Picture slides that carry no figures; every slide with numbers is rendered live from current site data so it never goes stale. */
+const pic = (n: number) => imgs[n - 1];
+type Slide = { img?: string | undefined; kind?: LiveKind; title: string; to?: string | undefined; label?: string | undefined };
+const DECK: Slide[] = [
+  { kind: "cover", title: "Welcome to Canton Signals", to: "", label: "Overview" },
+  { kind: "numbers", title: "The Canton Network, mapped today", to: "", label: "Overview" },
+  { img: pic(3), title: "Why it matters" },
+  { kind: "gap", title: "The intelligence gap" },
+  { img: pic(7), title: "Nine lenses on one ecosystem" },
+  { kind: "map", title: "The Map", to: "universe", label: "Galaxy" },
+  { kind: "pulse", title: "The Pulse", to: "feed", label: "Signals" },
+  { kind: "intel", title: "The Intel", to: "whitepapers", label: "Whitepapers" },
+  { kind: "matrix", title: "What is built, and who runs it", to: "registry", label: "Registry" },
+  { kind: "developers", title: "For builders: where the code is moving", to: "developers", label: "Developers" },
+  { kind: "showcase", title: "Showcase", to: "showcase", label: "Showcase" },
+  { kind: "adoption", title: "For issuers and institutions", to: "adoption", label: "Adoption" },
+  { kind: "index", title: "CIPX Index", to: "index", label: "CIPX Index" },
+  { kind: "research", title: "Research", to: "research", label: "Research" },
+  { img: pic(16), title: "A free utility for the whole network", to: "method", label: "Methodology" },
+  { img: pic(17), title: "The grant" },
+  { img: pic(18), title: "The more people who understand Canton, the stronger it becomes", to: "", label: "Enter the Terminal" },
 ];
-
-/** Live slides (rendered from current site data) inserted after the given picture slide index. */
-const LIVE: Array<{ after: number; kind: LiveKind; title: string; to: string; label: string }> = [
-  { after: 0, kind: "numbers", title: "The Canton Network, mapped today", to: "", label: "Overview" },
-  { after: 12, kind: "developers", title: "Developers", to: "developers", label: "Developers" },
-  { after: 12, kind: "showcase", title: "Showcase", to: "showcase", label: "Showcase" },
-  { after: 14, kind: "index", title: "CIPX Index", to: "index", label: "CIPX Index" },
-  { after: 14, kind: "research", title: "Research", to: "research", label: "Research" },
-];
-type Slide = { img?: string; kind?: LiveKind; title: string; to?: string | undefined; label?: string | undefined };
-const DECK: Slide[] = imgs.flatMap((img, j) => {
-  const [title, to, label] = SLIDES[j] ?? [`Slide ${j + 1}`];
-  return [{ img, title, to, label }, ...LIVE.filter((l) => l.after === j)];
-});
 
 const T = "CantonSignals Deck — Canton Signals";
 const D = "Interactive CantonSignals deck: why Canton matters, the Map, Pulse and Intel, the Canton Index and the community grant.";
@@ -100,7 +87,7 @@ function DeckPage() {
   return (
     <div className="dkx">
       <header className="dkx-head">
-        <div><div className="eyebrow">CantonSignals · Deck</div><h1>Canton Signals</h1><p className="lede">{n} slides on how CantonSignals maps, tracks and explains the Canton Network.</p></div>
+        <div><div className="eyebrow">CantonSignals · Deck</div><h1>Canton Signals</h1><p className="lede">{n} slides, with every figure read live from the site, on how CantonSignals maps, tracks and explains the Canton Network.</p></div>
         <a className="dkx-btn" href="/api/public/whitepaper-pdf?slug=cantonsignals-deck">Download PDF ↓</a>
       </header>
       <div className={`dkx-stage${full ? " full" : ""}`} ref={stage}
