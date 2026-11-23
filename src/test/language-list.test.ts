@@ -26,6 +26,12 @@ describe('language menu list', () => {
     for (const label of names) expect(label).toMatch(/^[\x20-\x7E()]+$/);
   });
 
+  it('offers Chinese once, as Simplified, with no variant in the name', () => {
+    const chinese = LANGUAGES.filter(([, label]) => label.startsWith('Chinese'));
+    expect(chinese).toEqual([['zh-CN', 'Chinese']]);
+    expect(codes).not.toContain('zh-TW');
+  });
+
   it('is consumed by both menus from the shared list', () => {
     const dash = readFileSync('src/components/PartnerBar.tsx', 'utf8');
     const site = readFileSync('src/components/site/LangMenu.tsx', 'utf8');

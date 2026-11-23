@@ -6,8 +6,7 @@
 export const LANGUAGES: Array<[string, string]> = [
   ["ar", "Arabic"],
   ["bn", "Bengali"],
-  ["zh-CN", "Chinese (Simplified)"],
-  ["zh-TW", "Chinese (Traditional)"],
+  ["zh-CN", "Chinese"],
   ["cs", "Czech"],
   ["da", "Danish"],
   ["nl", "Dutch"],
