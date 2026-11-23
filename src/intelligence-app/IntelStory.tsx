@@ -118,7 +118,7 @@ export function IntelStory({ slug, story, preloaded, resolved }: { slug: string;
               <div className="wide"><span>Scope</span><div><span className="intel-chip">Canton Network</span></div></div>
             </section>
             <section className="intel-attr">
-              <h3>Sources &amp; attribution</h3>
+              <h3>Sources, Attribution &amp; Disclaimer</h3>
               {(() => { const a = attributionOf(item); return (
               <dl>
                 <div><dt>Published</dt><dd className="strong">{stamp(item.published_at || item.fetched_at)}</dd></div>
@@ -130,6 +130,7 @@ export function IntelStory({ slug, story, preloaded, resolved }: { slug: string;
               ); })()}
               {item.source_type === "muse" && !attributionOf(item).sourceUrl && <p className="dmca">Original publisher article links were not supplied with this briefing.</p>}
               <p className="dmca">Full attribution under the Digital Millennium Copyright Act (DMCA), 17 U.S.C. § 512: this signal is published by Canton Signals, owned and published by Infiniti Markets LLC, and summarizes the reporting of the publishers named above, links to their original work where an address is supplied, and reproduces no protected expression beyond brief factual reference and in-line attribution (“according to {attributionOf(item).sourceName}”). All rights in the underlying reporting remain with the publishers listed; nothing here implies endorsement by or affiliation with them. Rights holders may request correction, update or removal at <a href="mailto:Infiniiti@w3ai.io">Infiniiti@w3ai.io</a>.</p>
+              <p className="dmca"><strong>Disclaimer:</strong> For information only; not investment, legal or tax advice. Canton Signals and Infiniti Markets LLC are independent and not affiliated with the Global Synchronizer Foundation or Digital Asset. Check the original sources before relying on any figure.</p>
             </section>
           </>
         )}
