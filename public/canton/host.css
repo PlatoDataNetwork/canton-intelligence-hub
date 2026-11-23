@@ -623,8 +623,8 @@ html[data-theme=light] .ci-host .pc-analyse:hover{background:#e6ff6a;box-shadow:
 .ci-host .feed-item-meta{display:flex;align-items:center;gap:8px;min-width:0;color:var(--ink3);font:11px var(--mono);letter-spacing:.12em;text-transform:uppercase}
 .ci-host .feed-item-meta b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:400}
 .ci-host .feed-item-meta i{margin-left:auto;flex:none;color:var(--blue2);font-style:normal}
-.ci-host .feed-item-title{display:block;margin-top:4px;font-size:14px;font-weight:500;line-height:1.375}
-.ci-host .feed-item-desc{display:-webkit-box;margin-top:5px;overflow:hidden;color:var(--ink3);font-size:13px;line-height:1.4;-webkit-line-clamp:3;line-clamp:3;-webkit-box-orient:vertical}
+.ci-host .feed-item-title{display:block;margin-top:4px;font-size:15.3px;font-weight:500;line-height:1.375}
+.ci-host .feed-item-desc{display:-webkit-box;margin-top:5px;overflow:hidden;color:var(--ink3);font-size:15.3px;line-height:1.4;-webkit-line-clamp:3;line-clamp:3;-webkit-box-orient:vertical}
 .ci-host .feed-item-projects{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:9px}
 .ci-host .feed-project-chip,.ci-host .feed-network-chip{display:inline-flex;align-items:center;max-width:180px;padding:2px 7px;border:1px solid var(--line2);border-radius:999px;overflow:hidden;color:var(--ink2);font-size:9.5px;text-overflow:ellipsis;white-space:nowrap;text-decoration:none}
 .ci-host .feed-project-chip:hover{border-color:var(--blue2);color:var(--blue2);text-decoration:none}
@@ -644,7 +644,7 @@ html[data-theme=light] .ci-host .pc-analyse:hover{background:#e6ff6a;box-shadow:
 .ci-host .feed-story-byline{display:flex;align-items:center;gap:7px;flex-wrap:wrap;color:var(--ink3);font-size:11px}
 .ci-host .feed-story-byline b{color:var(--ink2);font-weight:500}
 .ci-host .feed-source-dot{width:6px;height:6px;border-radius:50%;background:var(--blue2)}
-.ci-host .feed-summary{margin:24px 0 18px;color:var(--ink2);font-size:14px;line-height:1.75;white-space:pre-line}
+.ci-host .feed-summary{margin:24px 0 18px;color:var(--ink2);font-size:15.3px;line-height:1.75;white-space:pre-line}
 .ci-host .feed-story-actions{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
 .ci-host .feed-story-actions .action-btn{text-decoration:none}
 .ci-host .feed-context,.ci-host .feed-related{padding-top:20px;border-top:1px solid var(--line);margin-top:20px}
@@ -668,7 +668,7 @@ html[data-theme=light] .ci-host .pc-analyse:hover{background:#e6ff6a;box-shadow:
 .ci-host .feed-article-error b{font-size:13px}
 .ci-host .feed-article-error p{color:var(--ink3);font-size:11.5px;overflow-wrap:anywhere}
 .ci-host .feed-article-error>div{display:flex;gap:8px;flex-wrap:wrap}
-.ci-host .feed-article-markdown{color:var(--ink2);font-size:14px;line-height:1.78;overflow-wrap:anywhere}
+.ci-host .feed-article-markdown{color:var(--ink2);font-size:15.3px;line-height:1.78;overflow-wrap:anywhere}
 .ci-host .feed-article-markdown p{margin:0 0 18px}
 .ci-host .feed-article-markdown h2,.ci-host .feed-article-markdown h3,.ci-host .feed-article-markdown h4{margin:28px 0 12px;color:var(--ink);line-height:1.35}
 .ci-host .feed-article-markdown h2{font-size:20px}
@@ -725,7 +725,7 @@ html[data-theme=light] .ci-host .pc-analyse:hover{background:#e6ff6a;box-shadow:
 .ci-host .feed-story-links{display:inline-flex;gap:6px;margin-left:auto}
 .ci-host .feed-source-link{padding:5px 11px;border:1px solid var(--line2);border-radius:999px;color:var(--ink);font-size:11.5px;text-decoration:none;transition:background .15s,border-color .15s}
 .ci-host .feed-source-link:hover{border-color:var(--blue2);background:var(--panel2);color:var(--blue2)}
-.ci-host .feed-story .feed-summary{margin:16px 0 0;font-size:15px;line-height:1.6;color:var(--ink)}
+.ci-host .feed-story .feed-summary{margin:16px 0 0;font-size:15.3px;line-height:1.6;color:var(--ink)}
 .ci-host .feed-story .feed-full-article{margin-top:16px;padding-top:0;border-top:0}
 .ci-host #feedArticleBody p{margin:0 0 12px}
 .ci-host #feedArticleBody img{max-height:320px;width:auto;max-width:100%;margin:8px auto 14px;display:block;border-radius:10px}
@@ -1095,8 +1095,8 @@ html[data-theme=light] .ci-host .pc-analyse:hover{background:#e6ff6a;box-shadow:
 .ci-host .feed-item-meta{display:flex;align-items:center;gap:8px;min-width:0;color:var(--ink3);font:11px var(--mono);letter-spacing:.12em;text-transform:uppercase}
 .ci-host .feed-item-meta b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:400}
 .ci-host .feed-item-meta i{margin-left:auto;flex:none;color:var(--blue2);font-style:normal}
-.ci-host .feed-item-title{display:block;margin-top:4px;font-size:14px;font-weight:500;line-height:1.375}
-.ci-host .feed-item-desc{display:-webkit-box;margin-top:5px;overflow:hidden;color:var(--ink3);font-size:13px;line-height:1.4;-webkit-line-clamp:3;line-clamp:3;-webkit-box-orient:vertical}
+.ci-host .feed-item-title{display:block;margin-top:4px;font-size:15.3px;font-weight:500;line-height:1.375}
+.ci-host .feed-item-desc{display:-webkit-box;margin-top:5px;overflow:hidden;color:var(--ink3);font-size:15.3px;line-height:1.4;-webkit-line-clamp:3;line-clamp:3;-webkit-box-orient:vertical}
 .ci-host .feed-item-projects{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:9px}
 .ci-host .feed-project-chip,.ci-host .feed-network-chip{display:inline-flex;align-items:center;max-width:180px;padding:2px 7px;border:1px solid var(--line2);border-radius:999px;overflow:hidden;color:var(--ink2);font-size:9.5px;text-overflow:ellipsis;white-space:nowrap;text-decoration:none}
 .ci-host .feed-project-chip:hover{border-color:var(--blue2);color:var(--blue2);text-decoration:none}
@@ -1116,7 +1116,7 @@ html[data-theme=light] .ci-host .pc-analyse:hover{background:#e6ff6a;box-shadow:
 .ci-host .feed-story-byline{display:flex;align-items:center;gap:7px;flex-wrap:wrap;color:var(--ink3);font-size:11px}
 .ci-host .feed-story-byline b{color:var(--ink2);font-weight:500}
 .ci-host .feed-source-dot{width:6px;height:6px;border-radius:50%;background:var(--blue2)}
-.ci-host .feed-summary{margin:24px 0 18px;color:var(--ink2);font-size:14px;line-height:1.75;white-space:pre-line}
+.ci-host .feed-summary{margin:24px 0 18px;color:var(--ink2);font-size:15.3px;line-height:1.75;white-space:pre-line}
 .ci-host .feed-story-actions{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
 .ci-host .feed-story-actions .action-btn{text-decoration:none}
 .ci-host .feed-context,.ci-host .feed-related{padding-top:20px;border-top:1px solid var(--line);margin-top:20px}
@@ -1140,7 +1140,7 @@ html[data-theme=light] .ci-host .pc-analyse:hover{background:#e6ff6a;box-shadow:
 .ci-host .feed-article-error b{font-size:13px}
 .ci-host .feed-article-error p{color:var(--ink3);font-size:11.5px;overflow-wrap:anywhere}
 .ci-host .feed-article-error>div{display:flex;gap:8px;flex-wrap:wrap}
-.ci-host .feed-article-markdown{color:var(--ink2);font-size:14px;line-height:1.78;overflow-wrap:anywhere}
+.ci-host .feed-article-markdown{color:var(--ink2);font-size:15.3px;line-height:1.78;overflow-wrap:anywhere}
 .ci-host .feed-article-markdown p{margin:0 0 18px}
 .ci-host .feed-article-markdown h2,.ci-host .feed-article-markdown h3,.ci-host .feed-article-markdown h4{margin:28px 0 12px;color:var(--ink);line-height:1.35}
 .ci-host .feed-article-markdown h2{font-size:20px}
@@ -1197,7 +1197,7 @@ html[data-theme=light] .ci-host .pc-analyse:hover{background:#e6ff6a;box-shadow:
 .ci-host .feed-story-links{display:inline-flex;gap:6px;margin-left:auto}
 .ci-host .feed-source-link{padding:5px 11px;border:1px solid var(--line2);border-radius:999px;color:var(--ink);font-size:11.5px;text-decoration:none;transition:background .15s,border-color .15s}
 .ci-host .feed-source-link:hover{border-color:var(--blue2);background:var(--panel2);color:var(--blue2)}
-.ci-host .feed-story .feed-summary{margin:16px 0 0;font-size:15px;line-height:1.6;color:var(--ink)}
+.ci-host .feed-story .feed-summary{margin:16px 0 0;font-size:15.3px;line-height:1.6;color:var(--ink)}
 .ci-host .feed-story .feed-full-article{margin-top:16px;padding-top:0;border-top:0}
 .ci-host #feedArticleBody p{margin:0 0 12px}
 .ci-host #feedArticleBody img{max-height:320px;width:auto;max-width:100%;margin:8px auto 14px;display:block;border-radius:10px}
