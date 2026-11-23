@@ -102,3 +102,10 @@
 
 ## GitHub Signals: Canton-only repos (Bryan, 23 Nov 2026)
 - [x] Only repos with Canton evidence become GitHub Signals; removed ~20k unrelated signals (e.g. Microsoft). Live site needs publish.
+
+## Home header mirrors the app header (Bryan, 23 Nov 2026)
+- [x] Home header rebuilt to the app layout: Signals, Genesis, Analyst pills, then Index, Showcase, Registry, media icons, language, theme, menu, orb at far right.
+- [x] Showcase and Registry icons added after Index in both headers (shared artwork in src/components/site/header-icons.tsx).
+- [x] Intro video overlay shared by both headers (src/components/site/IntroVideo.tsx); orb and overlay styles consolidated in src/styles.css.
+- [x] Verified at 1240-1920px: no overflow, no clipped search label, overlay opens and closes via X, backdrop and Escape.
+- [x] Fixed two stale test fixtures (article body length, nav group order); full suite 206 passed.
