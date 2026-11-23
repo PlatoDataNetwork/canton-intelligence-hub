@@ -504,3 +504,7 @@ main.ra .ra-grid .pcard.static.featured{height:306px}
 @media (max-width:1400px){.sc-grid:not(.sc-list){grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:1100px){.sc-grid:not(.sc-list){grid-template-columns:repeat(2,minmax(0,1fr))}.sc-grid:not(.sc-list) .sc-card{aspect-ratio:900/585}}
 @media (max-width:900px){.sc-grid:not(.sc-list){grid-template-columns:1fr}.sc-grid:not(.sc-list) .sc-card{aspect-ratio:auto}}
+
+.ci-side-drag{position:absolute;top:0;right:-4px;bottom:0;width:8px;cursor:col-resize;z-index:2;touch-action:none}
+.ci-side-drag:hover,.ci-side-drag:active{background:linear-gradient(90deg,transparent 3px,#e6ff6a 3px,#e6ff6a 5px,transparent 5px)}
+@media (max-width:900px){.ci-side-drag{display:none}}

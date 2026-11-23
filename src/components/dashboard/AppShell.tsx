@@ -109,6 +109,17 @@ export function AppShell({ children }: { children: ReactNode }) {
             </div>
           ))}
         </div>
+        <div className="ci-side-drag" role="separator" aria-orientation="vertical" aria-label="Drag to collapse or expand the menu" title="Drag to collapse or expand"
+          onPointerDown={(e) => {
+            const x0 = e.clientX; const el = e.currentTarget; el.setPointerCapture(e.pointerId);
+            const up = (ev: PointerEvent) => {
+              el.removeEventListener("pointerup", up);
+              const dx = ev.clientX - x0;
+              const next = dx < -30 ? true : dx > 30 ? false : null;
+              if (next !== null) { setCollapsed(next); try { localStorage.setItem("ci-side", next ? "1" : "0"); } catch { /* ignore */ } }
+            };
+            el.addEventListener("pointerup", up);
+          }} />
         <div className="ci-acct"><i>G</i><div><b>Guest</b><span>Free Forever</span></div></div>
       </nav>
       <div className="ci-scrim" onClick={() => setMobileOpen(false)} />

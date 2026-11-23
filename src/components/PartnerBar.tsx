@@ -31,7 +31,7 @@ a.pb-agent:hover{border-color:#e6ff6a;color:#f2f2f3}
 .pb-btn{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;flex:none;border:1px solid #2e2e34;border-radius:8px;background:#111113;color:#b4b4ba;cursor:pointer;padding:0}
 .pb-btn:hover{border-color:#e6ff6a;color:#f2f2f3}
 .pb-btn:focus-visible{outline:2px solid #e6ff6a;outline-offset:2px}
-.pb-btn svg{width:15px;height:15px}
+.pb-btn svg{width:18px;height:18px}
 .pb-orb-btn{padding:0;border:0;background:none}
 .pb-orb-btn:hover{border:0;background:none}
 .pb-orb{display:block;width:24px;height:24px;border-radius:50%;animation:pb-orb-pulse 3s ease-in-out infinite}
@@ -114,8 +114,8 @@ const SunIcon = (
 
 const PlayIcon = (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden="true">
-    <circle cx="12" cy="12" r="9" />
-    <path d="M10 8.5l6 3.5-6 3.5z" fill="currentColor" stroke="none" />
+    <path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3Z" />
+    <path d="m6.2 5.3 3.1 3.9M12.4 3.4l3.1 4M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z" />
   </svg>
 );
 
@@ -299,7 +299,6 @@ export function PartnerBar() {
           >
             {theme === "dark" ? SunIcon : MoonIcon}
           </button>
-          <HeaderVoucher />
           <ProfileMenu />
           <Button
             variant="ghost"
@@ -313,6 +312,7 @@ export function PartnerBar() {
             <span className="pb-sidebar-icon">{SidebarIcon}</span>
             <svg className="pb-hamburger-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" /></svg>
           </Button>
+          <HeaderVoucher />
         </div>
       </div>
       {videoOpen && (
