@@ -20,6 +20,11 @@ export const Route = createFileRoute("/api/public/feed-items")({
           auth: { persistSession: false },
           global: { fetch: (input, init) => { const h = new Headers(init?.headers); if (key.startsWith("sb_") && h.get("Authorization") === `Bearer ${key}`) h.delete("Authorization"); h.set("apikey", key); return fetch(input, { ...init, headers: h }); } },
         });
+        if (new URL(request.url).searchParams.get("count") === "1") {
+          const { count, error } = await db.from("feed_items").select("id", { count: "exact", head: true });
+          if (error) return Response.json({ error: "Feed is unavailable right now." }, { status: 502 });
+          return Response.json({ count: count ?? 0 }, { headers: { ...headers, "Cache-Control": "public, max-age=300" } });
+        }
         const page = (a: number) => db.from("feed_items").select("id,url,title,description,host,source_type,project_ids,published_at,fetched_at,meta").order("published_at", { ascending: false, nullsFirst: false }).order("id").range(a, a + 999);
         const pages = [];
         // Do not let a busy GitHub catch-up crowd older Canton/RSS signals out of a fixed 5,000-row window.

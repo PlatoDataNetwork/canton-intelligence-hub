@@ -227,13 +227,13 @@ function overview() {
     ['Research library', 'live', `${num(RESEARCH_DOCS.length)} research papers, including the RWA Spotlight series`, 'research'],
     ['Canton Index (CIPX)', 'live', ixIn != null ? `${ixIn} constituents · 50% Canton Coin, 40% screened ecosystem, 10% Registry-only & small caps · daily observed prices` : '50% Canton Coin, 40% screened ecosystem, 10% Registry-only & small caps · daily observed prices', 'index'],
   ];
+  if (window.__ciSignalCount == null) fetch('/api/public/feed-items?count=1').then(r => r.ok ? r.json() : null).then(j => { if (!j || typeof j.count !== 'number') return; window.__ciSignalCount = j.count; document.querySelectorAll('[data-overview-signals]').forEach(el => { el.textContent = num(j.count); }); }).catch(() => {});
   const capDot = { live: 'good', partial: 'warn', off: '' }, capWord = { live: 'Live', partial: 'Partial', off: 'Not connected' };
   view.innerHTML = `
   <h1 class="notranslate" translate="no">Canton Signals</h1>
   <p class="lede">A sourced registry of the Canton Network ecosystem. Every figure below is extracted from a public source on ${esc(R.generated)}; where a source could not be read, the gap is shown instead of a number.</p>
   <div class="card"><div class="kpis kpis-overview">
     <a class="kpi kpi-link" href="#/registry"><b>${num(R.projects.length)}</b><span>Projects in Registry</span></a>
-    <a class="kpi kpi-link" href="#/registry" aria-label="Open Registry categories"><b data-overview-subsectors>${num(subSectors)}</b><span>Sub Sectors</span></a>
     <a class="kpi kpi-link" href="#/github"><b>${num(G.repos.length)}</b><span>Repositories Tracked</span></a>
     <div class="kpi"><b>${num(c90)}</b><span>Human Commits, 90 Days</span></div>
     <a class="kpi kpi-link" href="#/developers" aria-label="Open Developers"><b data-overview-developers>${DEV ? num(DEV.developers) : '—'}</b><span>Developers Identified</span></a>
@@ -242,7 +242,7 @@ function overview() {
     <a class="kpi kpi-link" href="#/graph"><b>${num(R.relationships.length)}</b><span>Relationships Mapped</span></a>
     <a class="kpi kpi-link" href="#/research"><b>${num(RESEARCH_DOCS.length)}</b><span>Research Papers</span></a>
     <a class="kpi kpi-link" href="#/index"><b data-overview-constituents>${ixIn != null ? num(ixIn) : '—'}</b><span>Index Constituents</span></a>
-    <a class="kpi kpi-link" href="#/index"><b data-overview-observations>${ixObs != null ? num(ixObs) : '—'}</b><span>Market Observations</span></a>
+    <a class="kpi kpi-link" href="#/feed"><b data-overview-signals>${window.__ciSignalCount != null ? num(window.__ciSignalCount) : '—'}</b><span>Signals</span></a>
   </div></div>
   <div class="grid g2">
     <div class="card"><h2>Projects by network utility</h2><p class="sub">Tags assigned by the official directory. A project can carry several.</p>${bars(Object.entries(util).sort((a, b) => b[1] - a[1]).map(([label, v]) => ({ label, v, href: '#/registry?util=' + encodeURIComponent(label) })), { unit: 'projects' })}</div>
