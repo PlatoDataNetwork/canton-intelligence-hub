@@ -44,8 +44,8 @@
         "text": "The following papers go deeper on the players, the transaction lifecycle, security, incentives, costs, governance and the risks worth watching. Each stands alone, but read in order they build a full picture of the node network that underpins Canton Coin and the institutions using it [3]."
       },
       {
-        "heading": "Disclosure note",
-        "text": "Figures such as node counts, reward shares and fee levels change through governance votes. Treat numbers here as the documented design at time of writing and check the live sources before relying on them. Infiniti Markets LLC is not affiliated with the Global Synchronizer Foundation or Digital Asset."
+        "heading": "",
+        "text": "Figures such as node counts, reward shares and fee levels change through governance votes. Treat numbers here as the documented design at time of writing and check the live sources before relying on them. Infiniti Markets or Canton Signals is not affiliated with the Global Synchronizer Foundation or Digital Asset and is an independent private company."
       }
     ]
   },
@@ -94,8 +94,8 @@
         "text": "For an institution, the practical question is which role to play. Most will either run a validator for their own parties or use a provider. Very few will become Super Validators, which carries operating and governance responsibilities as well as rewards [2][3]."
       },
       {
-        "heading": "Disclosure note",
-        "text": "Figures such as node counts, reward shares and fee levels change through governance votes. Treat numbers here as the documented design at time of writing and check the live sources before relying on them. Infiniti Markets LLC is not affiliated with the Global Synchronizer Foundation or Digital Asset."
+        "heading": "",
+        "text": "Figures such as node counts, reward shares and fee levels change through governance votes. Treat numbers here as the documented design at time of writing and check the live sources before relying on them. Infiniti Markets or Canton Signals is not affiliated with the Global Synchronizer Foundation or Digital Asset and is an independent private company."
       }
     ]
   },
@@ -144,8 +144,8 @@
         "text": "The design trades the global replay of public blockchains for need-to-know privacy. Its cost is more coordination per transaction; its benefit is that institutions can share a ledger without sharing their books."
       },
       {
-        "heading": "Disclosure note",
-        "text": "Figures such as node counts, reward shares and fee levels change through governance votes. Treat numbers here as the documented design at time of writing and check the live sources before relying on them. Infiniti Markets LLC is not affiliated with the Global Synchronizer Foundation or Digital Asset."
+        "heading": "",
+        "text": "Figures such as node counts, reward shares and fee levels change through governance votes. Treat numbers here as the documented design at time of writing and check the live sources before relying on them. Infiniti Markets or Canton Signals is not affiliated with the Global Synchronizer Foundation or Digital Asset and is an independent private company."
       }
     ]
   },
@@ -198,8 +198,8 @@
         "text": "The protocol limits what a bad operator can see; it does not remove the need for ordinary operational security at each node. For institutions, the second half usually carries more day-to-day risk than the first."
       },
       {
-        "heading": "Disclosure note",
-        "text": "Figures such as node counts, reward shares and fee levels change through governance votes. Treat numbers here as the documented design at time of writing and check the live sources before relying on them. Infiniti Markets LLC is not affiliated with the Global Synchronizer Foundation or Digital Asset."
+        "heading": "",
+        "text": "Figures such as node counts, reward shares and fee levels change through governance votes. Treat numbers here as the documented design at time of writing and check the live sources before relying on them. Infiniti Markets or Canton Signals is not affiliated with the Global Synchronizer Foundation or Digital Asset and is an independent private company."
       }
     ]
   },
@@ -248,8 +248,8 @@
         "text": "A validator business case should combine expected liveness rewards, activity rewards from hosted users or apps, coin price risk and the traffic it must buy. The rewards are real but variable, and they are denominated in a volatile asset."
       },
       {
-        "heading": "Disclosure note",
-        "text": "Figures such as node counts, reward shares and fee levels change through governance votes. Treat numbers here as the documented design at time of writing and check the live sources before relying on them. Infiniti Markets LLC is not affiliated with the Global Synchronizer Foundation or Digital Asset."
+        "heading": "",
+        "text": "Figures such as node counts, reward shares and fee levels change through governance votes. Treat numbers here as the documented design at time of writing and check the live sources before relying on them. Infiniti Markets or Canton Signals is not affiliated with the Global Synchronizer Foundation or Digital Asset and is an independent private company."
       }
     ]
   },
@@ -298,8 +298,8 @@
         "text": "For many participants, rewards can offset hosting costs, but the decision to self-host is usually driven by control and data custody rather than profit. Smaller users often find a hosted validator cheaper and simpler."
       },
       {
-        "heading": "Disclosure note",
-        "text": "Figures such as node counts, reward shares and fee levels change through governance votes. Treat numbers here as the documented design at time of writing and check the live sources before relying on them. Infiniti Markets LLC is not affiliated with the Global Synchronizer Foundation or Digital Asset."
+        "heading": "",
+        "text": "Figures such as node counts, reward shares and fee levels change through governance votes. Treat numbers here as the documented design at time of writing and check the live sources before relying on them. Infiniti Markets or Canton Signals is not affiliated with the Global Synchronizer Foundation or Digital Asset and is an independent private company."
       }
     ]
   },
@@ -344,8 +344,8 @@
         "text": "Governance by known institutions brings accountability and predictable process. It also concentrates decision-making in a small group, which critics compare unfavourably with permissionless networks. Watching Super Validator membership growth is a good proxy for how decentralized governance really becomes."
       },
       {
-        "heading": "Disclosure note",
-        "text": "Figures such as node counts, reward shares and fee levels change through governance votes. Treat numbers here as the documented design at time of writing and check the live sources before relying on them. Infiniti Markets LLC is not affiliated with the Global Synchronizer Foundation or Digital Asset."
+        "heading": "",
+        "text": "Figures such as node counts, reward shares and fee levels change through governance votes. Treat numbers here as the documented design at time of writing and check the live sources before relying on them. Infiniti Markets or Canton Signals is not affiliated with the Global Synchronizer Foundation or Digital Asset and is an independent private company."
       }
     ]
   },
@@ -394,8 +394,8 @@
         "text": "The node network is built for institutions that value privacy and atomic settlement more than permissionless entry. Its next test is whether participation broadens while keeping the reliability those institutions require."
       },
       {
-        "heading": "Disclosure note",
-        "text": "Figures such as node counts, reward shares and fee levels change through governance votes. Treat numbers here as the documented design at time of writing and check the live sources before relying on them. Infiniti Markets LLC is not affiliated with the Global Synchronizer Foundation or Digital Asset."
+        "heading": "",
+        "text": "Figures such as node counts, reward shares and fee levels change through governance votes. Treat numbers here as the documented design at time of writing and check the live sources before relying on them. Infiniti Markets or Canton Signals is not affiliated with the Global Synchronizer Foundation or Digital Asset and is an independent private company."
       }
     ]
   },

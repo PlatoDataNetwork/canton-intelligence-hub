@@ -8,7 +8,7 @@
     "date": "November 17, 2026",
     "author": "Infiniti Research",
     "file": "research/validators-canton-node-network-overview.article.html",
-    "wordCount": 354
+    "wordCount": 362
   },
   {
     "id": "validators-who-runs-canton",
@@ -19,7 +19,7 @@
     "date": "November 17, 2026",
     "author": "Infiniti Research",
     "file": "research/validators-who-runs-canton.article.html",
-    "wordCount": 312
+    "wordCount": 320
   },
   {
     "id": "validators-transaction-lifecycle",
@@ -30,7 +30,7 @@
     "date": "November 17, 2026",
     "author": "Infiniti Research",
     "file": "research/validators-transaction-lifecycle.article.html",
-    "wordCount": 284
+    "wordCount": 292
   },
   {
     "id": "validators-security-model",
@@ -41,7 +41,7 @@
     "date": "November 17, 2026",
     "author": "Infiniti Research",
     "file": "research/validators-security-model.article.html",
-    "wordCount": 305
+    "wordCount": 313
   },
   {
     "id": "validators-incentives-rewards",
@@ -52,7 +52,7 @@
     "date": "November 17, 2026",
     "author": "Infiniti Research",
     "file": "research/validators-incentives-rewards.article.html",
-    "wordCount": 310
+    "wordCount": 318
   },
   {
     "id": "validators-operating-costs",
@@ -63,7 +63,7 @@
     "date": "November 17, 2026",
     "author": "Infiniti Research",
     "file": "research/validators-operating-costs.article.html",
-    "wordCount": 280
+    "wordCount": 288
   },
   {
     "id": "validators-governance",
@@ -74,7 +74,7 @@
     "date": "November 17, 2026",
     "author": "Infiniti Research",
     "file": "research/validators-governance.article.html",
-    "wordCount": 203
+    "wordCount": 211
   },
   {
     "id": "validators-risks-outlook",
@@ -85,7 +85,7 @@
     "date": "November 17, 2026",
     "author": "Infiniti Research",
     "file": "research/validators-risks-outlook.article.html",
-    "wordCount": 205
+    "wordCount": 213
   },
   {
     "id": "canton-for-dummies",
