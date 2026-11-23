@@ -30,11 +30,30 @@ export function IntroVideoOverlay({ open, onClose }: { open: boolean; onClose: (
             <path d="M6 6l12 12M18 6L6 18" />
           </svg>
         </button>
-        <video src={assetUrl(introVideo.url)} controls autoPlay playsInline preload="metadata" />
+        <video
+          ref={startPlayback}
+          src={assetUrl(introVideo.url)}
+          controls
+          autoPlay
+          playsInline
+          preload="auto"
+          onError={(e) => {
+            // Fall back to the same-origin asset path, which works on Lovable hosts.
+            const v = e.currentTarget;
+            if (v.src !== new URL(introVideo.url, location.href).href) { v.src = introVideo.url; v.play().catch(() => {}); }
+          }}
+        />
         <ShareTray />
       </div>
     </div>
   );
+}
+
+// Some browsers (Safari, many phones) refuse to start a video with sound by itself and
+// leave a black, paused player. Retry muted so the clip always starts; the viewer can unmute.
+function startPlayback(v: HTMLVideoElement | null) {
+  if (!v) return;
+  v.play().catch(() => { v.muted = true; v.play().catch(() => {}); });
 }
 
 const SHARE_URL = "https://canton.w3ai.io/";
