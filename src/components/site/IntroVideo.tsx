@@ -1,5 +1,5 @@
-import { useEffect } from "react";
-import introVideo from "@/assets/canton-signals-intro.mp4.asset.json";
+import { useEffect, useState } from "react";
+import introVideo from "@/assets/canton-signals-intro-1080.mp4.asset.json";
 
 /**
  * The Canton Signals intro video, shown in a dark overlay. One implementation for the
@@ -30,7 +30,48 @@ export function IntroVideoOverlay({ open, onClose }: { open: boolean; onClose: (
           </svg>
         </button>
         <video src={introVideo.url} controls autoPlay playsInline preload="metadata" />
+        <ShareTray />
       </div>
+    </div>
+  );
+}
+
+const SHARE_URL = "https://canton.w3ai.io/";
+const SHARE_TEXT = "Canton Signals: open to everyone, free forever.";
+
+function ShareTray() {
+  const [copied, setCopied] = useState(false);
+  const u = encodeURIComponent(SHARE_URL);
+  const t = encodeURIComponent(SHARE_TEXT);
+  const links: [string, string][] = [
+    ["X", `https://x.com/intent/tweet?url=${u}&text=${t}`],
+    ["LinkedIn", `https://www.linkedin.com/sharing/share-offsite/?url=${u}`],
+    ["Facebook", `https://www.facebook.com/sharer/sharer.php?u=${u}`],
+    ["Telegram", `https://t.me/share/url?url=${u}&text=${t}`],
+    ["WhatsApp", `https://wa.me/?text=${t}%20${u}`],
+    ["Reddit", `https://www.reddit.com/submit?url=${u}&title=${t}`],
+    ["Email", `mailto:?subject=${t}&body=${u}`],
+  ];
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(SHARE_URL);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1800);
+    } catch {
+      /* clipboard unavailable */
+    }
+  };
+  return (
+    <div className="site-video-share" aria-label="Share this video">
+      <span className="site-video-share-label">Share this</span>
+      {links.map(([name, href]) => (
+        <a key={name} href={href} target="_blank" rel="noopener noreferrer">
+          {name}
+        </a>
+      ))}
+      <button type="button" onClick={copy}>
+        {copied ? "Copied!" : "Copy link"}
+      </button>
     </div>
   );
 }
