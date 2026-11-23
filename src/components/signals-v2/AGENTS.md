@@ -1,0 +1,1 @@
+- Infiniti feed sources: `scripts/infiniti-sources.py` builds `src/data/infiniti-sources.json` (+ public copy, seeds new sites into `intel_sources`); the Sources tab, dashboard Sources page and Algolia `type:source` share it to avoid drift.
