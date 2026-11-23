@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { WP_FILES } from "@/research/whitepaper-files";
-import deckPdf from "@/assets/deck/deck.pdf.asset.json";
+import deckPdf from "@/assets/deck-v2/deck.pdf.asset.json";
 
 // The interactive Deck's PDF is served through the same route.
 const EXTRA: Record<string, { path: string; name: string }> = { "cantonsignals-deck": { path: deckPdf.url, name: "CantonSignals-Deck.pdf" } };

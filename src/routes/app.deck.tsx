@@ -10,7 +10,7 @@ import { imageKey, responsiveSource, type ImageCatalog } from '@/lib/responsive-
 const ASSET_HOST = "https://canton-ecosystem-compass.lovable.app";
 const DECK_IMAGES = deckImages as ImageCatalog;
 const SLIDE_SIZES = '(max-width: 720px) calc(100vw - 32px), (max-width: 1500px) calc(100vw - 300px), 1200px';
-const imgs = Object.entries(import.meta.glob("@/assets/deck/s-*.jpg.asset.json", { eager: true, import: "default" }) as Record<string, { url: string }>)
+const imgs = Object.entries(import.meta.glob("@/assets/deck-v2/s-*.jpg.asset.json", { eager: true, import: "default" }) as Record<string, { url: string }>)
   .sort(([a], [b]) => a.localeCompare(b)).map(([, v]) => ASSET_HOST + v.url);
 
 
@@ -18,23 +18,22 @@ const imgs = Object.entries(import.meta.glob("@/assets/deck/s-*.jpg.asset.json",
 const pic = (n: number) => imgs[n - 1];
 type Slide = { img?: string | undefined; kind?: LiveKind; title: string; to?: string | undefined; label?: string | undefined };
 const DECK: Slide[] = [
-  { kind: "cover", title: "Welcome to Canton Signals", to: "", label: "Overview" },
-  { kind: "numbers", title: "The Canton Network, mapped today", to: "", label: "Overview" },
-  { img: pic(3), title: "Why it matters" },
-  { kind: "gap", title: "The intelligence gap" },
-  { img: pic(7), title: "Nine lenses on one ecosystem" },
-  { kind: "map", title: "The Map", to: "universe", label: "Galaxy" },
-  { kind: "pulse", title: "The Pulse", to: "feed", label: "Signals" },
-  { kind: "intel", title: "The Intel", to: "whitepapers", label: "Whitepapers" },
-  { kind: "matrix", title: "What is built, and who runs it", to: "registry", label: "Registry" },
-  { kind: "developers", title: "For builders: where the code is moving", to: "developers", label: "Developers" },
-  { kind: "showcase", title: "Showcase", to: "showcase", label: "Showcase" },
-  { kind: "adoption", title: "For issuers and institutions", to: "adoption", label: "Adoption" },
-  { kind: "index", title: "CIPX Index", to: "index", label: "CIPX Index" },
-  { kind: "research", title: "Research", to: "research", label: "Research" },
-  { img: pic(16), title: "A free utility for the whole network", to: "method", label: "Methodology" },
-  { img: pic(17), title: "The grant" },
-  { img: pic(18), title: "The more people who understand Canton, the stronger it becomes", to: "", label: "Enter the Terminal" },
+  { img: pic(1), title: "Canton Signals. Network Index Protocol." },
+  { img: pic(2), title: "Read this first" },
+  { img: pic(3), title: "The most important network in finance is also the hardest to see", to: "", label: "Overview" },
+  { img: pic(4), title: "For most people, Canton is a black box" },
+  { img: pic(5), title: "Make Canton understandable to everyone" },
+  { img: pic(6), title: "Nine lenses on one ecosystem", to: "registry", label: "Registry" },
+  { img: pic(7), title: "Every company building on Canton, in one place", to: "registry", label: "Registry" },
+  { img: pic(8), title: "We track what projects ship, not just what they announce", to: "developers", label: "Developers" },
+  { img: pic(9), title: "The fastest way to keep up with Canton", to: "feed", label: "Signals" },
+  { img: pic(10), title: "Canton, studied in depth", to: "research", label: "Research" },
+  { img: pic(11), title: "The index for the Canton economy", to: "index", label: "CIPX Index" },
+  { img: pic(12), title: "30 tokens in the basket", to: "index", label: "CIPX Index" },
+  { img: pic(13), title: "Ask the ecosystem. Programmatically.", to: "analyst", label: "Analyst" },
+  { img: pic(14), title: "Intelligence should be shared, not hoarded" },
+  { img: pic(15), title: "Open at the front. Licensed underneath." },
+  { img: pic(16), title: "Thank you", to: "", label: "Enter the Terminal" },
 ];
 
 const T = "CantonSignals Deck — Canton Signals";
@@ -87,7 +86,7 @@ function DeckPage() {
   return (
     <div className="dkx">
       <header className="dkx-head">
-        <div><div className="eyebrow">CantonSignals · Deck</div><h1>Canton Signals</h1><p className="lede">{n} slides, with every figure read live from the site, on how CantonSignals maps, tracks and explains the Canton Network.</p></div>
+        <div><div className="eyebrow">CantonSignals · Deck</div><h1>Canton Signals</h1><p className="lede">{n} slides on how Canton Signals maps, tracks and explains the Canton Network, and the index built on top of it.</p></div>
         <a className="dkx-btn" href="/api/public/whitepaper-pdf?slug=cantonsignals-deck">Download PDF ↓</a>
       </header>
       <div className={`dkx-stage${full ? " full" : ""}`} ref={stage}
@@ -102,7 +101,7 @@ function DeckPage() {
       <div className="dkx-bar">
         <span className="dkx-count">{String(i + 1).padStart(2, "0")} / {n}</span>
         <strong className="dkx-title">{title}</strong>
-        {label != null && <Link className="dkx-btn primary" to="/app/$" params={{ _splat: to ?? "" }}>{label === "Overview" ? "Overview" : `Explore ${label}`} →</Link>}
+        {label != null && <Link className="dkx-btn primary" to="/app/$" params={{ _splat: to ?? "" }}>{label === "Overview" || label === "Enter the Terminal" ? label : `Explore ${label}`} →</Link>}
         <button className="dkx-btn" onClick={() => setPlay((p) => !p)}>{play ? "Pause ❚❚" : "Autoplay ▶"}</button>
         <a className="dkx-btn" href="/api/public/whitepaper-pdf?slug=cantonsignals-deck">Download PDF ↓</a>
         <button className="dkx-btn" onClick={() => stage.current?.requestFullscreen?.()}>Full screen ⤢</button>
