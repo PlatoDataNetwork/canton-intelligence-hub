@@ -12,7 +12,7 @@ export const DESKTOP_HERO = responsiveSource(HOME['/home-background'], '100vw', 
 export const MOBILE_HERO = responsiveSource(HOME['/home-background-mobile'], '100vw', HERO_URL);
 
 const PILLARS = [
-  ["01", "The Registry", "Close to 400 Canton projects mapped in one place — what they build, who backs them and where to find them."],
+  ["01", "The Registry", "More than 750 Canton projects mapped in one place — what they build, who backs them and where to find them."],
   ["02", "Code, not claims", "Thousands of public GitHub repositories tracked for commits, contributors and releases, so activity speaks for itself."],
   ["03", "Signal Feed", "News from Canton and every registry company, gathered hourly and rewritten into clear, sourced briefings."],
   ["04", "Research", "White papers, deep dives and comparisons written for builders, institutions and the curious alike."],
@@ -57,7 +57,7 @@ export function HomePage({ video = false }: { video?: boolean }) {
         </p>
         <div className="site-stats">
           <div className="site-stat"><b>764</b><span>Projects in the Registry</span></div>
-          <div className="site-stat"><b>16k+</b><span>GitHub Repositories Tracked</span></div>
+          <div className="site-stat"><b>11k+</b><span>GitHub Repositories Tracked</span></div>
           <div className="site-stat"><b>300+</b><span>On Demand Agents</span></div>
           <div className="site-stat"><b>400+</b><span>Verified Data Sources</span></div>
         </div>
