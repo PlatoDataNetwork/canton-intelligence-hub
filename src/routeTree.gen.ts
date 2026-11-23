@@ -29,6 +29,7 @@ import { Route as ProposalRouteImport } from './routes/proposal'
 import { Route as ResearchRouteImport } from './routes/research'
 import { Route as SignalWaveRouteImport } from './routes/signal-wave'
 import { Route as SignalsRouteImport } from './routes/signals'
+import { Route as SignalsV2RouteImport } from './routes/signals-v2'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TourRouteImport } from './routes/tour'
 import { Route as VideoRouteImport } from './routes/video'
@@ -62,6 +63,7 @@ import { Route as ProjectsSlugRouteImport } from './routes/projects.$slug'
 import { Route as RewardsIndexRouteImport } from './routes/rewards.index'
 import { Route as RewardsProgramIdRouteImport } from './routes/rewards.$programId'
 import { Route as RewardsSubmitRouteImport } from './routes/rewards.submit'
+import { Route as SignalsV2SlugRouteImport } from './routes/signals-v2_.$slug'
 import { Route as ApiPublicAgentProxyRouteImport } from './routes/api/public/agent-proxy'
 import { Route as ApiPublicAgentsRouteImport } from './routes/api/public/agents'
 import { Route as ApiPublicAnalystChatRouteImport } from './routes/api/public/analyst-chat'
@@ -107,9 +109,14 @@ import { Route as AppIntelligenceIndexRouteImport } from './routes/app.intellige
 import { Route as AppIntelligenceSlugRouteImport } from './routes/app.intelligence.$slug'
 import { Route as AppResearchIndexRouteImport } from './routes/app.research.index'
 import { Route as AppShowcaseIndexRouteImport } from './routes/app.showcase.index'
+import { Route as AppSignalsV2IndexRouteImport } from './routes/app.signals-v2.index'
+import { Route as AppSignalsV2SlugRouteImport } from './routes/app.signals-v2.$slug'
 import { Route as AppSpotlightIndexRouteImport } from './routes/app.spotlight.index'
 import { Route as AppWhitepapersIndexRouteImport } from './routes/app.whitepapers.index'
 import { Route as ApiPublicAiProxySplatRouteImport } from './routes/api/public/ai-proxy/$'
+import { Route as ApiPublicIntelCollectRouteImport } from './routes/api/public/intel/collect'
+import { Route as ApiPublicIntelDiscoverRouteImport } from './routes/api/public/intel/discover'
+import { Route as ApiPublicIntelProcessRouteImport } from './routes/api/public/intel/process'
 import { Route as ApiPublicSipFnRouteImport } from './routes/api/public/sip.$fn'
 
 const IndexRoute = IndexRouteImport.update({
@@ -210,6 +217,11 @@ const SignalWaveRoute = SignalWaveRouteImport.update({
 const SignalsRoute = SignalsRouteImport.update({
   id: '/signals',
   path: '/signals',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SignalsV2Route = SignalsV2RouteImport.update({
+  id: '/signals-v2',
+  path: '/signals-v2',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
@@ -376,6 +388,11 @@ const RewardsProgramIdRoute = RewardsProgramIdRouteImport.update({
 const RewardsSubmitRoute = RewardsSubmitRouteImport.update({
   id: '/rewards/submit',
   path: '/rewards/submit',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SignalsV2SlugRoute = SignalsV2SlugRouteImport.update({
+  id: '/signals-v2_/$slug',
+  path: '/signals-v2/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiPublicAgentProxyRoute = ApiPublicAgentProxyRouteImport.update({
@@ -607,6 +624,16 @@ const AppShowcaseIndexRoute = AppShowcaseIndexRouteImport.update({
   path: '/showcase/',
   getParentRoute: () => AppRoute,
 } as any)
+const AppSignalsV2IndexRoute = AppSignalsV2IndexRouteImport.update({
+  id: '/signals-v2/',
+  path: '/signals-v2/',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppSignalsV2SlugRoute = AppSignalsV2SlugRouteImport.update({
+  id: '/signals-v2/$slug',
+  path: '/signals-v2/$slug',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppSpotlightIndexRoute = AppSpotlightIndexRouteImport.update({
   id: '/spotlight/',
   path: '/spotlight/',
@@ -620,6 +647,21 @@ const AppWhitepapersIndexRoute = AppWhitepapersIndexRouteImport.update({
 const ApiPublicAiProxySplatRoute = ApiPublicAiProxySplatRouteImport.update({
   id: '/api/public/ai-proxy/$',
   path: '/api/public/ai-proxy/$',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicIntelCollectRoute = ApiPublicIntelCollectRouteImport.update({
+  id: '/api/public/intel/collect',
+  path: '/api/public/intel/collect',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicIntelDiscoverRoute = ApiPublicIntelDiscoverRouteImport.update({
+  id: '/api/public/intel/discover',
+  path: '/api/public/intel/discover',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicIntelProcessRoute = ApiPublicIntelProcessRouteImport.update({
+  id: '/api/public/intel/process',
+  path: '/api/public/intel/process',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiPublicSipFnRoute = ApiPublicSipFnRouteImport.update({
@@ -649,6 +691,7 @@ export interface FileRoutesByFullPath {
   '/research': typeof ResearchRoute
   '/signal-wave': typeof SignalWaveRoute
   '/signals': typeof SignalsRoute
+  '/signals-v2': typeof SignalsV2Route
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/tour': typeof TourRoute
   '/video': typeof VideoRoute
@@ -679,6 +722,7 @@ export interface FileRoutesByFullPath {
   '/projects/$slug': typeof ProjectsSlugRoute
   '/rewards/$programId': typeof RewardsProgramIdRoute
   '/rewards/submit': typeof RewardsSubmitRoute
+  '/signals-v2/$slug': typeof SignalsV2SlugRoute
   '/app/': typeof AppIndexRoute
   '/projects/': typeof ProjectsIndexRoute
   '/rewards/': typeof RewardsIndexRoute
@@ -721,15 +765,20 @@ export interface FileRoutesByFullPath {
   '/app/developers/$devId': typeof AppDevelopersDevIdRoute
   '/app/feed/$slug': typeof AppFeedSlugRoute
   '/app/intelligence/$slug': typeof AppIntelligenceSlugRoute
+  '/app/signals-v2/$slug': typeof AppSignalsV2SlugRoute
   '/app/cip-media/': typeof AppCipMediaIndexRoute
   '/app/developers/': typeof AppDevelopersIndexRoute
   '/app/feed/': typeof AppFeedIndexRoute
   '/app/intelligence/': typeof AppIntelligenceIndexRoute
   '/app/research/': typeof AppResearchIndexRoute
   '/app/showcase/': typeof AppShowcaseIndexRoute
+  '/app/signals-v2/': typeof AppSignalsV2IndexRoute
   '/app/spotlight/': typeof AppSpotlightIndexRoute
   '/app/whitepapers/': typeof AppWhitepapersIndexRoute
   '/api/public/ai-proxy/$': typeof ApiPublicAiProxySplatRoute
+  '/api/public/intel/collect': typeof ApiPublicIntelCollectRoute
+  '/api/public/intel/discover': typeof ApiPublicIntelDiscoverRoute
+  '/api/public/intel/process': typeof ApiPublicIntelProcessRoute
   '/api/public/sip/$fn': typeof ApiPublicSipFnRoute
 }
 export interface FileRoutesByTo {
@@ -751,6 +800,7 @@ export interface FileRoutesByTo {
   '/research': typeof ResearchRoute
   '/signal-wave': typeof SignalWaveRoute
   '/signals': typeof SignalsRoute
+  '/signals-v2': typeof SignalsV2Route
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/tour': typeof TourRoute
   '/video': typeof VideoRoute
@@ -781,6 +831,7 @@ export interface FileRoutesByTo {
   '/projects/$slug': typeof ProjectsSlugRoute
   '/rewards/$programId': typeof RewardsProgramIdRoute
   '/rewards/submit': typeof RewardsSubmitRoute
+  '/signals-v2/$slug': typeof SignalsV2SlugRoute
   '/app': typeof AppIndexRoute
   '/projects': typeof ProjectsIndexRoute
   '/rewards': typeof RewardsIndexRoute
@@ -823,15 +874,20 @@ export interface FileRoutesByTo {
   '/app/developers/$devId': typeof AppDevelopersDevIdRoute
   '/app/feed/$slug': typeof AppFeedSlugRoute
   '/app/intelligence/$slug': typeof AppIntelligenceSlugRoute
+  '/app/signals-v2/$slug': typeof AppSignalsV2SlugRoute
   '/app/cip-media': typeof AppCipMediaIndexRoute
   '/app/developers': typeof AppDevelopersIndexRoute
   '/app/feed': typeof AppFeedIndexRoute
   '/app/intelligence': typeof AppIntelligenceIndexRoute
   '/app/research': typeof AppResearchIndexRoute
   '/app/showcase': typeof AppShowcaseIndexRoute
+  '/app/signals-v2': typeof AppSignalsV2IndexRoute
   '/app/spotlight': typeof AppSpotlightIndexRoute
   '/app/whitepapers': typeof AppWhitepapersIndexRoute
   '/api/public/ai-proxy/$': typeof ApiPublicAiProxySplatRoute
+  '/api/public/intel/collect': typeof ApiPublicIntelCollectRoute
+  '/api/public/intel/discover': typeof ApiPublicIntelDiscoverRoute
+  '/api/public/intel/process': typeof ApiPublicIntelProcessRoute
   '/api/public/sip/$fn': typeof ApiPublicSipFnRoute
 }
 export interface FileRoutesById {
@@ -856,6 +912,7 @@ export interface FileRoutesById {
   '/research': typeof ResearchRoute
   '/signal-wave': typeof SignalWaveRoute
   '/signals': typeof SignalsRoute
+  '/signals-v2': typeof SignalsV2Route
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/tour': typeof TourRoute
   '/video': typeof VideoRoute
@@ -886,6 +943,7 @@ export interface FileRoutesById {
   '/projects/$slug': typeof ProjectsSlugRoute
   '/rewards/$programId': typeof RewardsProgramIdRoute
   '/rewards/submit': typeof RewardsSubmitRoute
+  '/signals-v2_/$slug': typeof SignalsV2SlugRoute
   '/app/': typeof AppIndexRoute
   '/projects/': typeof ProjectsIndexRoute
   '/rewards/': typeof RewardsIndexRoute
@@ -928,15 +986,20 @@ export interface FileRoutesById {
   '/app/developers/$devId': typeof AppDevelopersDevIdRoute
   '/app/feed/$slug': typeof AppFeedSlugRoute
   '/app/intelligence/$slug': typeof AppIntelligenceSlugRoute
+  '/app/signals-v2/$slug': typeof AppSignalsV2SlugRoute
   '/app/cip-media/': typeof AppCipMediaIndexRoute
   '/app/developers/': typeof AppDevelopersIndexRoute
   '/app/feed/': typeof AppFeedIndexRoute
   '/app/intelligence/': typeof AppIntelligenceIndexRoute
   '/app/research/': typeof AppResearchIndexRoute
   '/app/showcase/': typeof AppShowcaseIndexRoute
+  '/app/signals-v2/': typeof AppSignalsV2IndexRoute
   '/app/spotlight/': typeof AppSpotlightIndexRoute
   '/app/whitepapers/': typeof AppWhitepapersIndexRoute
   '/api/public/ai-proxy/$': typeof ApiPublicAiProxySplatRoute
+  '/api/public/intel/collect': typeof ApiPublicIntelCollectRoute
+  '/api/public/intel/discover': typeof ApiPublicIntelDiscoverRoute
+  '/api/public/intel/process': typeof ApiPublicIntelProcessRoute
   '/api/public/sip/$fn': typeof ApiPublicSipFnRoute
 }
 export interface FileRouteTypes {
@@ -962,6 +1025,7 @@ export interface FileRouteTypes {
     | '/research'
     | '/signal-wave'
     | '/signals'
+    | '/signals-v2'
     | '/sitemap.xml'
     | '/tour'
     | '/video'
@@ -992,6 +1056,7 @@ export interface FileRouteTypes {
     | '/projects/$slug'
     | '/rewards/$programId'
     | '/rewards/submit'
+    | '/signals-v2/$slug'
     | '/app/'
     | '/projects/'
     | '/rewards/'
@@ -1034,15 +1099,20 @@ export interface FileRouteTypes {
     | '/app/developers/$devId'
     | '/app/feed/$slug'
     | '/app/intelligence/$slug'
+    | '/app/signals-v2/$slug'
     | '/app/cip-media/'
     | '/app/developers/'
     | '/app/feed/'
     | '/app/intelligence/'
     | '/app/research/'
     | '/app/showcase/'
+    | '/app/signals-v2/'
     | '/app/spotlight/'
     | '/app/whitepapers/'
     | '/api/public/ai-proxy/$'
+    | '/api/public/intel/collect'
+    | '/api/public/intel/discover'
+    | '/api/public/intel/process'
     | '/api/public/sip/$fn'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -1064,6 +1134,7 @@ export interface FileRouteTypes {
     | '/research'
     | '/signal-wave'
     | '/signals'
+    | '/signals-v2'
     | '/sitemap.xml'
     | '/tour'
     | '/video'
@@ -1094,6 +1165,7 @@ export interface FileRouteTypes {
     | '/projects/$slug'
     | '/rewards/$programId'
     | '/rewards/submit'
+    | '/signals-v2/$slug'
     | '/app'
     | '/projects'
     | '/rewards'
@@ -1136,15 +1208,20 @@ export interface FileRouteTypes {
     | '/app/developers/$devId'
     | '/app/feed/$slug'
     | '/app/intelligence/$slug'
+    | '/app/signals-v2/$slug'
     | '/app/cip-media'
     | '/app/developers'
     | '/app/feed'
     | '/app/intelligence'
     | '/app/research'
     | '/app/showcase'
+    | '/app/signals-v2'
     | '/app/spotlight'
     | '/app/whitepapers'
     | '/api/public/ai-proxy/$'
+    | '/api/public/intel/collect'
+    | '/api/public/intel/discover'
+    | '/api/public/intel/process'
     | '/api/public/sip/$fn'
   id:
     | '__root__'
@@ -1168,6 +1245,7 @@ export interface FileRouteTypes {
     | '/research'
     | '/signal-wave'
     | '/signals'
+    | '/signals-v2'
     | '/sitemap.xml'
     | '/tour'
     | '/video'
@@ -1198,6 +1276,7 @@ export interface FileRouteTypes {
     | '/projects/$slug'
     | '/rewards/$programId'
     | '/rewards/submit'
+    | '/signals-v2_/$slug'
     | '/app/'
     | '/projects/'
     | '/rewards/'
@@ -1240,15 +1319,20 @@ export interface FileRouteTypes {
     | '/app/developers/$devId'
     | '/app/feed/$slug'
     | '/app/intelligence/$slug'
+    | '/app/signals-v2/$slug'
     | '/app/cip-media/'
     | '/app/developers/'
     | '/app/feed/'
     | '/app/intelligence/'
     | '/app/research/'
     | '/app/showcase/'
+    | '/app/signals-v2/'
     | '/app/spotlight/'
     | '/app/whitepapers/'
     | '/api/public/ai-proxy/$'
+    | '/api/public/intel/collect'
+    | '/api/public/intel/discover'
+    | '/api/public/intel/process'
     | '/api/public/sip/$fn'
   fileRoutesById: FileRoutesById
 }
@@ -1273,6 +1357,7 @@ export interface RootRouteChildren {
   ResearchRoute: typeof ResearchRoute
   SignalWaveRoute: typeof SignalWaveRoute
   SignalsRoute: typeof SignalsRoute
+  SignalsV2Route: typeof SignalsV2Route
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TourRoute: typeof TourRoute
   VideoRoute: typeof VideoRoute
@@ -1282,6 +1367,7 @@ export interface RootRouteChildren {
   IntelligenceSlugRoute: typeof IntelligenceSlugRoute
   RewardsProgramIdRoute: typeof RewardsProgramIdRoute
   RewardsSubmitRoute: typeof RewardsSubmitRoute
+  SignalsV2SlugRoute: typeof SignalsV2SlugRoute
   RewardsIndexRoute: typeof RewardsIndexRoute
   ApiPublicAgentProxyRoute: typeof ApiPublicAgentProxyRoute
   ApiPublicAgentsRoute: typeof ApiPublicAgentsRoute
@@ -1318,6 +1404,9 @@ export interface RootRouteChildren {
   ApiPublicSignalsRoute: typeof ApiPublicSignalsRoute
   ApiPublicWhitepaperPdfRoute: typeof ApiPublicWhitepaperPdfRoute
   ApiPublicAiProxySplatRoute: typeof ApiPublicAiProxySplatRoute
+  ApiPublicIntelCollectRoute: typeof ApiPublicIntelCollectRoute
+  ApiPublicIntelDiscoverRoute: typeof ApiPublicIntelDiscoverRoute
+  ApiPublicIntelProcessRoute: typeof ApiPublicIntelProcessRoute
   ApiPublicSipFnRoute: typeof ApiPublicSipFnRoute
 }
 
@@ -1461,6 +1550,13 @@ declare module '@tanstack/react-router' {
       path: '/signals'
       fullPath: '/signals'
       preLoaderRoute: typeof SignalsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/signals-v2': {
+      id: '/signals-v2'
+      path: '/signals-v2'
+      fullPath: '/signals-v2'
+      preLoaderRoute: typeof SignalsV2RouteImport
       parentRoute: typeof rootRouteImport
     }
     '/sitemap.xml': {
@@ -1692,6 +1788,13 @@ declare module '@tanstack/react-router' {
       path: '/rewards/submit'
       fullPath: '/rewards/submit'
       preLoaderRoute: typeof RewardsSubmitRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/signals-v2_/$slug': {
+      id: '/signals-v2_/$slug'
+      path: '/signals-v2/$slug'
+      fullPath: '/signals-v2/$slug'
+      preLoaderRoute: typeof SignalsV2SlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/public/agent-proxy': {
@@ -2009,6 +2112,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppShowcaseIndexRouteImport
       parentRoute: typeof AppRoute
     }
+    '/app/signals-v2/': {
+      id: '/app/signals-v2/'
+      path: '/signals-v2'
+      fullPath: '/app/signals-v2/'
+      preLoaderRoute: typeof AppSignalsV2IndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/signals-v2/$slug': {
+      id: '/app/signals-v2/$slug'
+      path: '/signals-v2/$slug'
+      fullPath: '/app/signals-v2/$slug'
+      preLoaderRoute: typeof AppSignalsV2SlugRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/app/spotlight/': {
       id: '/app/spotlight/'
       path: '/spotlight'
@@ -2028,6 +2145,27 @@ declare module '@tanstack/react-router' {
       path: '/api/public/ai-proxy/$'
       fullPath: '/api/public/ai-proxy/$'
       preLoaderRoute: typeof ApiPublicAiProxySplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/intel/collect': {
+      id: '/api/public/intel/collect'
+      path: '/api/public/intel/collect'
+      fullPath: '/api/public/intel/collect'
+      preLoaderRoute: typeof ApiPublicIntelCollectRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/intel/discover': {
+      id: '/api/public/intel/discover'
+      path: '/api/public/intel/discover'
+      fullPath: '/api/public/intel/discover'
+      preLoaderRoute: typeof ApiPublicIntelDiscoverRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/intel/process': {
+      id: '/api/public/intel/process'
+      path: '/api/public/intel/process'
+      fullPath: '/api/public/intel/process'
+      preLoaderRoute: typeof ApiPublicIntelProcessRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/public/sip/$fn': {
@@ -2067,12 +2205,14 @@ interface AppRouteChildren {
   AppDevelopersDevIdRoute: typeof AppDevelopersDevIdRoute
   AppFeedSlugRoute: typeof AppFeedSlugRoute
   AppIntelligenceSlugRoute: typeof AppIntelligenceSlugRoute
+  AppSignalsV2SlugRoute: typeof AppSignalsV2SlugRoute
   AppCipMediaIndexRoute: typeof AppCipMediaIndexRoute
   AppDevelopersIndexRoute: typeof AppDevelopersIndexRoute
   AppFeedIndexRoute: typeof AppFeedIndexRoute
   AppIntelligenceIndexRoute: typeof AppIntelligenceIndexRoute
   AppResearchIndexRoute: typeof AppResearchIndexRoute
   AppShowcaseIndexRoute: typeof AppShowcaseIndexRoute
+  AppSignalsV2IndexRoute: typeof AppSignalsV2IndexRoute
   AppSpotlightIndexRoute: typeof AppSpotlightIndexRoute
   AppWhitepapersIndexRoute: typeof AppWhitepapersIndexRoute
 }
@@ -2104,12 +2244,14 @@ const AppRouteChildren: AppRouteChildren = {
   AppDevelopersDevIdRoute: AppDevelopersDevIdRoute,
   AppFeedSlugRoute: AppFeedSlugRoute,
   AppIntelligenceSlugRoute: AppIntelligenceSlugRoute,
+  AppSignalsV2SlugRoute: AppSignalsV2SlugRoute,
   AppCipMediaIndexRoute: AppCipMediaIndexRoute,
   AppDevelopersIndexRoute: AppDevelopersIndexRoute,
   AppFeedIndexRoute: AppFeedIndexRoute,
   AppIntelligenceIndexRoute: AppIntelligenceIndexRoute,
   AppResearchIndexRoute: AppResearchIndexRoute,
   AppShowcaseIndexRoute: AppShowcaseIndexRoute,
+  AppSignalsV2IndexRoute: AppSignalsV2IndexRoute,
   AppSpotlightIndexRoute: AppSpotlightIndexRoute,
   AppWhitepapersIndexRoute: AppWhitepapersIndexRoute,
 }
@@ -2151,6 +2293,7 @@ const rootRouteChildren: RootRouteChildren = {
   ResearchRoute: ResearchRoute,
   SignalWaveRoute: SignalWaveRoute,
   SignalsRoute: SignalsRoute,
+  SignalsV2Route: SignalsV2Route,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   TourRoute: TourRoute,
   VideoRoute: VideoRoute,
@@ -2161,6 +2304,7 @@ const rootRouteChildren: RootRouteChildren = {
   IntelligenceSlugRoute: IntelligenceSlugRoute,
   RewardsProgramIdRoute: RewardsProgramIdRoute,
   RewardsSubmitRoute: RewardsSubmitRoute,
+  SignalsV2SlugRoute: SignalsV2SlugRoute,
   RewardsIndexRoute: RewardsIndexRoute,
   ApiPublicAgentProxyRoute: ApiPublicAgentProxyRoute,
   ApiPublicAgentsRoute: ApiPublicAgentsRoute,
@@ -2197,6 +2341,9 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicSignalsRoute: ApiPublicSignalsRoute,
   ApiPublicWhitepaperPdfRoute: ApiPublicWhitepaperPdfRoute,
   ApiPublicAiProxySplatRoute: ApiPublicAiProxySplatRoute,
+  ApiPublicIntelCollectRoute: ApiPublicIntelCollectRoute,
+  ApiPublicIntelDiscoverRoute: ApiPublicIntelDiscoverRoute,
+  ApiPublicIntelProcessRoute: ApiPublicIntelProcessRoute,
   ApiPublicSipFnRoute: ApiPublicSipFnRoute,
 }
 export const routeTree = rootRouteImport

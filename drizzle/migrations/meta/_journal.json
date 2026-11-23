@@ -204,6 +204,20 @@
       "when": 1795458594594,
       "tag": "0028_overview_stats",
       "breakpoints": true
+    },
+    {
+      "idx": 29,
+      "version": "7",
+      "when": 1795468178435,
+      "tag": "0029_signals_v2_intel",
+      "breakpoints": true
+    },
+    {
+      "idx": 30,
+      "version": "7",
+      "when": 1795468465290,
+      "tag": "0030_intel_items_source_fk",
+      "breakpoints": true
     }
   ]
 }

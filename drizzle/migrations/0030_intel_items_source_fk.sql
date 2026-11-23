@@ -1,0 +1,1 @@
+ALTER TABLE public.intel_items ADD CONSTRAINT intel_items_source_fk FOREIGN KEY (source_id) REFERENCES public.intel_sources(id) ON DELETE CASCADE;

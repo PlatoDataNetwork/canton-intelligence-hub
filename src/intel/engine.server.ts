@@ -1,0 +1,150 @@
+/* Signals V2 engine: source registry seeding, endpoint discovery/verification, collection and the AI
+   intelligence pass. Every job is bounded so it fits the scheduler's few-second window. */
+import { supabaseAdmin } from "@/integrations/supabase/client.server";
+import { feedSlug } from "@/lib/feed-slug";
+import { hashId } from "@/research/feed-sync.server";
+import FEED_SOURCES from "@/research/feed-sources.json";
+import { CANTON_RX, CATEGORIES, canonicalUrl, feedCandidates, hostOf, isGithub, needsReview, parseFeed, verificationOf } from "./intel";
+
+const db = supabaseAdmin as any;
+const UA = { "User-Agent": "Mozilla/5.0 (compatible; CantonSignals/2.0; +https://canton.w3ai.io)" };
+const INTERVAL: Record<string, number> = { P0: 15, P1: 30, P2: 60, P3: 240 };
+
+const OFFICIAL = [
+  { id: "canton-network", name: "Canton Network", website: "https://www.canton.network", priority: "P0", category: "official" },
+  { id: "cantonnews", name: "CantonNews.org", website: "https://cantonnews.org", priority: "P0", category: "official" },
+  { id: "canton-foundation", name: "Canton Foundation", website: "https://canton.foundation", priority: "P0", category: "official" },
+  { id: "global-synchronizer-foundation", name: "Global Synchronizer Foundation", website: "https://sync.global", priority: "P0", category: "governance" },
+  { id: "digital-asset", name: "Digital Asset", website: "https://www.digitalasset.com", priority: "P0", category: "official" },
+  { id: "ledger-insights", name: "Ledger Insights", website: "https://www.ledgerinsights.com", priority: "P2", category: "publication" },
+  { id: "coindesk", name: "CoinDesk", website: "https://www.coindesk.com", priority: "P2", category: "publication" },
+  { id: "the-block", name: "The Block", website: "https://www.theblock.co", priority: "P2", category: "publication" },
+  { id: "finextra", name: "Finextra", website: "https://www.finextra.com", priority: "P2", category: "publication" },
+];
+/** Known feed addresses to test first (still only marked verified after a successful parse). */
+const HINTS: Record<string, string[]> = {
+  "canton-network": ["https://www.canton.network/blog/rss.xml", "https://www.canton.network/news/rss.xml"],
+  cantonnews: ["https://cantonnews.org/feed"],
+  coindesk: ["https://www.coindesk.com/arc/outboundfeeds/rss/"],
+  "the-block": ["https://www.theblock.co/rss.xml"],
+  "ledger-insights": ["https://www.ledgerinsights.com/feed/"],
+  finextra: ["https://www.finextra.com/rss/headlines.aspx"],
+};
+
+async function get(url: string, ms: number) {
+  const r = await fetch(url, { headers: UA, redirect: "follow", signal: AbortSignal.timeout(ms) });
+  return { status: r.status, ok: r.ok, text: r.ok ? (await r.text()).slice(0, 600_000) : "" };
+}
+
+export async function seedSources() {
+  const { count } = await db.from("intel_sources").select("id", { count: "exact", head: true });
+  if ((count ?? 0) > 0) return 0;
+  const reg = ((FEED_SOURCES as { projects: { id: string; name: string; website: string }[] }).projects)
+    .filter((p) => p.website && !isGithub(p.website) && !OFFICIAL.some((o) => hostOf(o.website) === hostOf(p.website)))
+    .map((p) => ({ id: p.id, name: p.name, website: p.website, priority: "P1", category: "registry" }));
+  const rows = [...OFFICIAL, ...reg];
+  for (let i = 0; i < rows.length; i += 500) await db.from("intel_sources").upsert(rows.slice(i, i + 500), { onConflict: "id", ignoreDuplicates: true });
+  return rows.length;
+}
+
+/** Tests up to `batch` untested sources for a working RSS/Atom/JSON feed. */
+export async function discover(batch = 8) {
+  const seeded = await seedSources();
+  const { data: srcs } = await db.from("intel_sources").select("id,website,priority").eq("status", "pending").order("priority").limit(batch);
+  const results = await Promise.all((srcs ?? []).map(async (s: { id: string; website: string; priority: string }) => {
+    let cands = HINTS[s.id] ?? [];
+    let err: string | null = null;
+    try { const home = await get(s.website, 1800); cands = [...cands, ...feedCandidates(home.text, s.website)]; if (!home.ok) err = `Homepage HTTP ${home.status}`; }
+    catch (e) { err = `Homepage unreachable: ${(e as Error).name}`; cands = [...cands, ...feedCandidates("", s.website)]; }
+    const tested = await Promise.all([...new Set(cands)].slice(0, 8).map(async (u) => {
+      try { const r = await get(u, 1800); const p = parseFeed(r.text, u); return { u, status: r.status, kind: p.kind, n: p.items.length }; }
+      catch { return { u, status: 0, kind: null, n: 0 }; }
+    }));
+    const good = tested.filter((t) => t.kind && t.n > 0);
+    const now = new Date().toISOString();
+    if (good.length) {
+      await db.from("intel_endpoints").upsert(good.slice(0, 3).map((g) => ({ id: hashId("ep:" + g.u), source_id: s.id, kind: g.kind, url: g.u, verified: true, verified_at: now, last_status: g.status, item_count: g.n, interval_minutes: INTERVAL[s.priority] ?? 60, next_check_at: now })), { onConflict: "url", ignoreDuplicates: true });
+    }
+    await db.from("intel_sources").update({ status: good.length ? "active" : "no-feed", discovered_at: now, last_error: good.length ? null : (err ?? "No working RSS, Atom or JSON feed found") }).eq("id", s.id);
+    return good.length;
+  }));
+  return { seeded, tested: results.length, withFeed: results.filter(Boolean).length };
+}
+
+/** Pulls due verified endpoints and stores new items with full provenance. */
+export async function collect(batch = 15) {
+  const now = new Date();
+  const { data: eps } = await db.from("intel_endpoints").select("id,source_id,url,kind,interval_minutes,intel_sources(priority)").eq("enabled", true).eq("verified", true).lte("next_check_at", now.toISOString()).order("next_check_at").limit(batch);
+  let added = 0;
+  await Promise.all((eps ?? []).map(async (e: any) => {
+    const next = new Date(now.getTime() + e.interval_minutes * 60_000).toISOString();
+    try {
+      const r = await get(e.url, 2500);
+      const items = parseFeed(r.text, e.url).items.filter((i) => !isGithub(i.url) && (e.intel_sources?.priority === "P0" || CANTON_RX.test(`${i.title} ${i.summary}`)));
+      const cutoff = now.getTime() - 14 * 86400_000;
+      const rows = items.filter((i) => !i.published_at || Date.parse(i.published_at) > cutoff).slice(0, 30).map((i) => {
+        const canon = canonicalUrl(i.url);
+        return { id: hashId("it:" + canon), source_id: e.source_id, endpoint_id: e.id, url: i.url, canonical_url: canon, title: i.title, summary: i.summary, published_at: i.published_at, content_hash: hashId(i.title + "|" + i.summary), collection_method: e.kind };
+      });
+      if (rows.length) { const { data } = await db.from("intel_items").upsert(rows, { onConflict: "id", ignoreDuplicates: true }).select("id"); added += data?.length ?? 0; }
+      await db.from("intel_endpoints").update({ next_check_at: next, last_status: r.status, last_error: r.ok ? null : `HTTP ${r.status}`, ...(r.ok ? { last_success_at: now.toISOString() } : {}) }).eq("id", e.id);
+      if (r.ok) await db.from("intel_sources").update({ last_collected_at: now.toISOString() }).eq("id", e.source_id);
+    } catch (err) {
+      await db.from("intel_endpoints").update({ next_check_at: next, last_status: 0, last_error: String((err as Error).name) }).eq("id", e.id);
+    }
+  }));
+  return { endpoints: eps?.length ?? 0, added };
+}
+
+const INSTRUCTIONS = `You are the Canton Signals intelligence desk. For each numbered source item decide if it is about the Canton Network, its institutions, Canton governance, Daml/Canton developers, tokenization/settlement on institutional blockchain infrastructure, or related regulation. Use only facts in the item; never invent names, figures, dates or quotes; attribute in-line ("according to <source>"). Distinguish announcements, proposals, pilots, tests and production.
+Return JSON only: {"items":[{"n":number,"relevant":boolean,"category":one of ${JSON.stringify(CATEGORIES)},"impact":"High"|"Medium"|"Low","entities":[string],"headline":string (max 14 words, original wording),"summary":string (2 sentences),"body":string}]}
+"body" is original Markdown (not a paraphrase) with these bold-led paragraphs: **What happened**, **Why it matters**, **How it relates to Canton**, **Who is involved**, **What changed**, **What remains uncertain**, **What to watch next**. For irrelevant items return only n and relevant:false.`;
+
+type AiOut = { n: number; relevant: boolean; category?: string; impact?: string; entities?: string[]; headline?: string; summary?: string; body?: string };
+const statusOf = (e: unknown) => { const x = e as { statusCode?: number; status?: number; cause?: { statusCode?: number } }; return x?.statusCode ?? x?.status ?? x?.cause?.statusCode; };
+
+export async function processItems(request: Request, opts: { resume?: boolean; batch?: number } = {}) {
+  const now = new Date();
+  const { data: st } = await db.from("feed_sync_state").select("value").eq("key", "intel-process").maybeSingle();
+  const state = (st?.value ?? {}) as { lockUntil?: number; pausedReason?: string };
+  if (state.pausedReason && !opts.resume) return { skipped: "paused", reason: state.pausedReason };
+  if (state.lockUntil && state.lockUntil > now.getTime()) return { skipped: "locked" };
+  const save = (v: object) => db.from("feed_sync_state").upsert({ key: "intel-process", value: v, updated_at: new Date().toISOString() });
+  await save({ lockUntil: now.getTime() + 5 * 60_000 });
+  const done = async (r: Record<string, unknown>, extra: object = {}) => { await save({ lockUntil: 0, lastRun: now.toISOString(), lastResult: r, ...extra }); return r; };
+
+  const { data: items } = await db.from("intel_items").select("id,source_id,url,title,summary,published_at,intel_sources(name,website,priority)").eq("status", "new").order("published_at", { ascending: false, nullsFirst: false }).limit(opts.batch ?? 6);
+  if (!items?.length) return done({ skipped: "nothing new" });
+  const gw = (await import("@/lib/server/ai-gateway")).aiGateway();
+  if (!gw) return done({ error: "AI not configured" });
+  const { createResponsesCall, RESEARCH_MODEL } = await import("@/research/responses");
+  const prompt = items.map((it: any, i: number) => `${i + 1}. Source: ${it.intel_sources?.name}\nPublished: ${it.published_at ?? "unknown"}\nTitle: ${it.title}\nDetails: ${(it.summary || "").slice(0, 900)}\nURL: ${it.url}`).join("\n\n");
+  let out: AiOut[] = [];
+  try {
+    const { result } = createResponsesCall(request, { ...gw, model: RESEARCH_MODEL }, [{ role: "user", content: prompt }], INSTRUCTIONS);
+    const text = await result.text;
+    out = (JSON.parse(text.slice(text.indexOf("{"), text.lastIndexOf("}") + 1)) as { items: AiOut[] }).items ?? [];
+  } catch (e) {
+    const code = statusOf(e);
+    if (code === 402 || code === 403) return done({ paused: code }, { pausedReason: `AI ${code}`, pausedAt: now.toISOString() });
+    return done({ error: String((e as Error)?.message ?? e).slice(0, 300) });
+  }
+  const since = new Date(now.getTime() - 7 * 86400_000).toISOString();
+  const { data: recent } = await db.from("intel_items").select("id,title,source_id,url,published_at,intel_sources(name)").gte("first_detected_at", since).limit(2000);
+  let published = 0, review = 0, rejected = 0;
+  for (const [i, it] of (items as any[]).entries()) {
+    const o = out.find((x) => x.n === i + 1);
+    if (!o?.relevant || !o.headline || !o.body) { rejected++; await db.from("intel_items").update({ status: "rejected", relevance: "unrelated" }).eq("id", it.id); continue; }
+    const pri = it.intel_sources?.priority ?? "P1";
+    const v = verificationOf(pri, it.title, recent ?? [], it.source_id);
+    const impact = ["High", "Medium", "Low"].includes(o.impact!) ? o.impact! : "Medium";
+    const support = v === "Corroborated" ? (recent ?? []).filter((r: any) => r.source_id !== it.source_id && r.id !== it.id && [...new Set(r.title.toLowerCase().split(/\W+/))].filter((w) => (w as string).length > 3 && it.title.toLowerCase().includes(w as string)).length >= 3).slice(0, 4) : [];
+    const sources = [{ name: it.intel_sources?.name, url: it.url, published_at: it.published_at }, ...support.map((r: any) => ({ name: r.intel_sources?.name, url: r.url, published_at: r.published_at }))];
+    const slug = feedSlug(o.headline);
+    const status = needsReview(impact, v) ? "review" : "published";
+    const { error } = await db.from("intel_articles").upsert({ slug, title: o.headline, summary: o.summary ?? "", body: o.body, category: CATEGORIES.includes(o.category as never) ? o.category : "Ecosystem & Markets", verification: v, impact, entities: (o.entities ?? []).slice(0, 12), sources, item_ids: [it.id, ...support.map((r: any) => r.id)], status, published_at: now.toISOString(), updated_at: now.toISOString() }, { onConflict: "slug", ignoreDuplicates: true });
+    await db.from("intel_items").update({ status: error ? "error" : "used", relevance: "relevant", article_slug: slug }).eq("id", it.id);
+    if (!error) status === "review" ? review++ : published++;
+  }
+  return done({ published, review, rejected });
+}

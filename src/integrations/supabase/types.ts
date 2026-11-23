@@ -611,6 +611,214 @@ export type Database = {
         }
         Relationships: []
       }
+      intel_articles: {
+        Row: {
+          body: string
+          category: string
+          entities: string[]
+          impact: string
+          item_ids: string[]
+          published_at: string
+          slug: string
+          sources: Json
+          status: string
+          summary: string
+          title: string
+          updated_at: string
+          verification: string
+        }
+        Insert: {
+          body: string
+          category: string
+          entities?: string[]
+          impact: string
+          item_ids?: string[]
+          published_at?: string
+          slug: string
+          sources?: Json
+          status?: string
+          summary: string
+          title: string
+          updated_at?: string
+          verification: string
+        }
+        Update: {
+          body?: string
+          category?: string
+          entities?: string[]
+          impact?: string
+          item_ids?: string[]
+          published_at?: string
+          slug?: string
+          sources?: Json
+          status?: string
+          summary?: string
+          title?: string
+          updated_at?: string
+          verification?: string
+        }
+        Relationships: []
+      }
+      intel_endpoints: {
+        Row: {
+          enabled: boolean
+          id: string
+          interval_minutes: number
+          item_count: number
+          kind: string
+          last_error: string | null
+          last_status: number | null
+          last_success_at: string | null
+          next_check_at: string
+          source_id: string
+          url: string
+          verified: boolean
+          verified_at: string | null
+        }
+        Insert: {
+          enabled?: boolean
+          id: string
+          interval_minutes?: number
+          item_count?: number
+          kind: string
+          last_error?: string | null
+          last_status?: number | null
+          last_success_at?: string | null
+          next_check_at?: string
+          source_id: string
+          url: string
+          verified?: boolean
+          verified_at?: string | null
+        }
+        Update: {
+          enabled?: boolean
+          id?: string
+          interval_minutes?: number
+          item_count?: number
+          kind?: string
+          last_error?: string | null
+          last_status?: number | null
+          last_success_at?: string | null
+          next_check_at?: string
+          source_id?: string
+          url?: string
+          verified?: boolean
+          verified_at?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "intel_endpoints_source_id_fkey"
+            columns: ["source_id"]
+            isOneToOne: false
+            referencedRelation: "intel_sources"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      intel_items: {
+        Row: {
+          article_slug: string | null
+          canonical_url: string
+          collection_method: string
+          content_hash: string
+          endpoint_id: string | null
+          first_detected_at: string
+          id: string
+          published_at: string | null
+          relevance: string | null
+          source_id: string
+          status: string
+          summary: string | null
+          title: string
+          updated_at: string
+          url: string
+        }
+        Insert: {
+          article_slug?: string | null
+          canonical_url: string
+          collection_method: string
+          content_hash: string
+          endpoint_id?: string | null
+          first_detected_at?: string
+          id: string
+          published_at?: string | null
+          relevance?: string | null
+          source_id: string
+          status?: string
+          summary?: string | null
+          title: string
+          updated_at?: string
+          url: string
+        }
+        Update: {
+          article_slug?: string | null
+          canonical_url?: string
+          collection_method?: string
+          content_hash?: string
+          endpoint_id?: string | null
+          first_detected_at?: string
+          id?: string
+          published_at?: string | null
+          relevance?: string | null
+          source_id?: string
+          status?: string
+          summary?: string | null
+          title?: string
+          updated_at?: string
+          url?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "intel_items_source_fk"
+            columns: ["source_id"]
+            isOneToOne: false
+            referencedRelation: "intel_sources"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      intel_sources: {
+        Row: {
+          category: string
+          created_at: string
+          discovered_at: string | null
+          id: string
+          last_collected_at: string | null
+          last_error: string | null
+          name: string
+          notes: string | null
+          priority: string
+          status: string
+          website: string
+        }
+        Insert: {
+          category?: string
+          created_at?: string
+          discovered_at?: string | null
+          id: string
+          last_collected_at?: string | null
+          last_error?: string | null
+          name: string
+          notes?: string | null
+          priority?: string
+          status?: string
+          website: string
+        }
+        Update: {
+          category?: string
+          created_at?: string
+          discovered_at?: string | null
+          id?: string
+          last_collected_at?: string | null
+          last_error?: string | null
+          name?: string
+          notes?: string | null
+          priority?: string
+          status?: string
+          website?: string
+        }
+        Relationships: []
+      }
       intelligence_feed: {
         Row: {
           fetched_at: string
