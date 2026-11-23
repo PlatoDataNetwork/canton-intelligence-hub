@@ -1,4 +1,4 @@
-/** The approved Overview shares its live-data renderer with the retained preview. */
+/** Evidence Atlas is kept as a backup design; /app and /app/overview use the original renderer. */
 export function isAtlasOverview(pathname: string): boolean {
-  return ['/app', '/app/overview', '/app/overview-preview'].includes(pathname.replace(/\/$/, ''));
+  return ['/app/overview-digital', '/app/overview-preview'].includes(pathname.replace(/\/$/, ''));
 }

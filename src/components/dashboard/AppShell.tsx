@@ -35,7 +35,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   const native = isNativePath(location.pathname);
   const current = framePath(location.pathname, location.searchStr || "");
   const atlasOverview = isAtlasOverview(location.pathname);
-  const active = atlasOverview || location.pathname === '/app/overview-original' ? '' : navKey(current);
+  const active = atlasOverview ? '' : navKey(current);
   const [atlas, setAtlas] = useState<AtlasData | null>(null);
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);

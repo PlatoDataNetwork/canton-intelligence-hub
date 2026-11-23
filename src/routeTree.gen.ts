@@ -47,6 +47,7 @@ import { Route as AppCipStackRouteImport } from './routes/app.cip-stack'
 import { Route as AppCipxIndexRouteImport } from './routes/app.cipx-index'
 import { Route as AppDeckRouteImport } from './routes/app.deck'
 import { Route as AppOverviewRouteImport } from './routes/app.overview'
+import { Route as AppOverviewDigitalRouteImport } from './routes/app.overview-digital'
 import { Route as AppOverviewOriginalRouteImport } from './routes/app.overview-original'
 import { Route as AppOverviewPreviewRouteImport } from './routes/app.overview-preview'
 import { Route as AppRegistryRouteImport } from './routes/app.registry'
@@ -297,6 +298,11 @@ const AppDeckRoute = AppDeckRouteImport.update({
 const AppOverviewRoute = AppOverviewRouteImport.update({
   id: '/overview',
   path: '/overview',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppOverviewDigitalRoute = AppOverviewDigitalRouteImport.update({
+  id: '/overview-digital',
+  path: '/overview-digital',
   getParentRoute: () => AppRoute,
 } as any)
 const AppOverviewOriginalRoute = AppOverviewOriginalRouteImport.update({
@@ -641,6 +647,7 @@ export interface FileRoutesByFullPath {
   '/app/deck': typeof AppDeckRoute
   '/app/index': typeof AppChar91indexChar93Route
   '/app/overview': typeof AppOverviewRoute
+  '/app/overview-digital': typeof AppOverviewDigitalRoute
   '/app/overview-original': typeof AppOverviewOriginalRoute
   '/app/overview-preview': typeof AppOverviewPreviewRoute
   '/app/registry': typeof AppRegistryRoute
@@ -739,6 +746,7 @@ export interface FileRoutesByTo {
   '/app/deck': typeof AppDeckRoute
   '/app/index': typeof AppChar91indexChar93Route
   '/app/overview': typeof AppOverviewRoute
+  '/app/overview-digital': typeof AppOverviewDigitalRoute
   '/app/overview-original': typeof AppOverviewOriginalRoute
   '/app/overview-preview': typeof AppOverviewPreviewRoute
   '/app/registry': typeof AppRegistryRoute
@@ -840,6 +848,7 @@ export interface FileRoutesById {
   '/app/deck': typeof AppDeckRoute
   '/app/index': typeof AppChar91indexChar93Route
   '/app/overview': typeof AppOverviewRoute
+  '/app/overview-digital': typeof AppOverviewDigitalRoute
   '/app/overview-original': typeof AppOverviewOriginalRoute
   '/app/overview-preview': typeof AppOverviewPreviewRoute
   '/app/registry': typeof AppRegistryRoute
@@ -942,6 +951,7 @@ export interface FileRouteTypes {
     | '/app/deck'
     | '/app/index'
     | '/app/overview'
+    | '/app/overview-digital'
     | '/app/overview-original'
     | '/app/overview-preview'
     | '/app/registry'
@@ -1040,6 +1050,7 @@ export interface FileRouteTypes {
     | '/app/deck'
     | '/app/index'
     | '/app/overview'
+    | '/app/overview-digital'
     | '/app/overview-original'
     | '/app/overview-preview'
     | '/app/registry'
@@ -1140,6 +1151,7 @@ export interface FileRouteTypes {
     | '/app/deck'
     | '/app/index'
     | '/app/overview'
+    | '/app/overview-digital'
     | '/app/overview-original'
     | '/app/overview-preview'
     | '/app/registry'
@@ -1535,6 +1547,13 @@ declare module '@tanstack/react-router' {
       path: '/overview'
       fullPath: '/app/overview'
       preLoaderRoute: typeof AppOverviewRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/overview-digital': {
+      id: '/app/overview-digital'
+      path: '/overview-digital'
+      fullPath: '/app/overview-digital'
+      preLoaderRoute: typeof AppOverviewDigitalRouteImport
       parentRoute: typeof AppRoute
     }
     '/app/overview-original': {
@@ -1973,6 +1992,7 @@ interface AppRouteChildren {
   AppDeckRoute: typeof AppDeckRoute
   AppChar91indexChar93Route: typeof AppChar91indexChar93Route
   AppOverviewRoute: typeof AppOverviewRoute
+  AppOverviewDigitalRoute: typeof AppOverviewDigitalRoute
   AppOverviewOriginalRoute: typeof AppOverviewOriginalRoute
   AppOverviewPreviewRoute: typeof AppOverviewPreviewRoute
   AppRegistryRoute: typeof AppRegistryRoute
@@ -2009,6 +2029,7 @@ const AppRouteChildren: AppRouteChildren = {
   AppDeckRoute: AppDeckRoute,
   AppChar91indexChar93Route: AppChar91indexChar93Route,
   AppOverviewRoute: AppOverviewRoute,
+  AppOverviewDigitalRoute: AppOverviewDigitalRoute,
   AppOverviewOriginalRoute: AppOverviewOriginalRoute,
   AppOverviewPreviewRoute: AppOverviewPreviewRoute,
   AppRegistryRoute: AppRegistryRoute,
