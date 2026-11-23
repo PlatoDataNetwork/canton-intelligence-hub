@@ -1,5 +1,9 @@
 # Roadmap
 
+## CIPX Technicals and Canton Shock
+- [x] Balance 12 Technicals KPIs into four desktop columns, add observed nonannualized Sharpe/Sortino, separate Canton Shock, extend Methodology to seven steps and shade formula constituents by 24H direction.
+- [x] Verify desktop/mobile charts, +1% CC shock yielding 1005.00, seven steps, 22 green gain/7 red loss tiles and neutral missing data; eight tests pass, no browser errors or page overflow. Publish requested after commit.
+
 ## GitHub coverage and catch-up (23 Nov 2026)
 - [x] Add and verify refresh controls on GitHub Intelligence and Developers: both reload the latest saved pull, show success/failure feedback and full pull timestamps; historical commit analysis stays dated. Two tests pass, both real refresh flows pass without browser errors.
 - [x] Fix dropped modern GitHub pushes and include all known Registry/developer accounts (3,621 verified accounts).

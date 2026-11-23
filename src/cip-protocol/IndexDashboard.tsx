@@ -6,15 +6,17 @@ import { chartTooltipProps } from "./chartTheme";
 import { CIP, CIP_NOTICE } from "./cip";
 import { INTERVALS, bucketPoints, type IvKey } from "./hero-intervals";
 import type { LiveConstituent } from "./useLiveCip";
+import { dailyRisk } from "@/cip-compare/risk";
 
-const UP = "#22c55e", DOWN = "#ef4444";
+const UP = "var(--success)", DOWN = "var(--destructive)";
 type Pt = { t: number; v: number };
 const f2 = (n: number) => n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const pct = (n: number | null | undefined) => (n == null || !Number.isFinite(n) ? "—" : `${n >= 0 ? "+" : "−"}${Math.abs(n).toFixed(2)}%`);
 const tone = (n: number | null | undefined) => (n == null ? undefined : n >= 0 ? UP : DOWN);
-type Props = { ticks: Pt[]; level: number | null; constituents: LiveConstituent[]; generated?: string | undefined; lastRebalance?: string | undefined; afterMomentum?: React.ReactNode };
+type Props = { ticks: Pt[]; level: number | null; constituents: LiveConstituent[]; daily?: { d: string; v: number }[]; generated?: string | undefined; lastRebalance?: string | undefined; afterMomentum?: React.ReactNode };
 
-export default function IndexDashboard({ ticks, level, constituents, generated, lastRebalance, afterMomentum }: Props) {
+export default function IndexDashboard({ ticks, level, constituents, daily = [], generated, lastRebalance, afterMomentum }: Props) {
+  const risk = useMemo(() => dailyRisk(daily), [daily]);
   const [iv, setIv] = useState<IvKey>("1m");
   const [ind, setInd] = useState({ sma: true, ema: false, bb: true });
   const bucket = INTERVALS.find((i) => i.key === iv) ?? INTERVALS[0];
@@ -57,11 +59,11 @@ export default function IndexDashboard({ ticks, level, constituents, generated, 
   return <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
     <div>
       <header>
-        <h2 className="flex flex-wrap items-baseline gap-3 text-xl font-bold"><span>CIPX Index · fundamentals & technicals</span><span className="text-3xl font-bold tabular-nums" style={{ color: tone(inc) }}>{level != null ? f2(level) : "—"}</span><span className="text-sm font-semibold" style={{ color: tone(inc) }}>{pct(inc)} since inception</span></h2>
+        <h2 className="grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-3 text-xl font-bold sm:flex sm:flex-wrap"><span className="min-w-0">CIPX Index · Technicals</span><span className="shrink-0 text-3xl font-bold tabular-nums" style={{ color: tone(inc) }}>{level != null ? f2(level) : "—"}</span><span className="text-sm font-semibold" style={{ color: tone(inc) }}>{pct(inc)} since inception</span></h2>
         <p className="mt-1 text-sm text-muted-foreground">{generated ? `Updated ${time(Date.parse(generated))} UTC` : "Live"} · base 1,000 at 19 Nov 2026 10:34 UTC · rebalanced daily{lastRebalance ? ` (last ${lastRebalance})` : ""}</p>
       </header>
 
-      <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-8">
+      <div className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
         <Kpi k="Session high" v={stats ? f2(stats.hi) : "—"} />
         <Kpi k="Session low" v={stats ? f2(stats.lo) : "—"} />
         <Kpi k="Max drawdown" v={stats ? pct(stats.dd) : "—"} c={DOWN} />
@@ -74,6 +76,10 @@ export default function IndexDashboard({ ticks, level, constituents, generated, 
         />
         <Kpi k="Constituents" v={String(contrib.length)} s={`CC ${ccW.toFixed(1)}%`} />
         <Kpi k="Concentration" v={`${(1 / (hhi || 1)).toFixed(1)}`} s={`effective holdings · top 5 = ${top5.toFixed(0)}%`} />
+        <Kpi k="Sharpe ratio" v={risk.sharpe == null ? "—" : f2(risk.sharpe)} s={`Daily · nonannualized · 0% risk-free · ${risk.observations} returns`} />
+        <Kpi k="Sortino ratio" v={risk.sortino == null ? "—" : f2(risk.sortino)} s="Daily · nonannualized · 0% target" />
+        <Kpi k="Observed range" v={stats ? f2(stats.hi - stats.lo) : "—"} s="Index points · available readings" />
+        <Kpi k="Since inception" v={pct(inc)} c={tone(inc)} s="Base 1,000 · observed basket" />
       </div>
 
       <div className="mt-3 grid gap-3 lg:grid-cols-3">
@@ -139,6 +145,6 @@ export default function IndexDashboard({ ticks, level, constituents, generated, 
     </div>
   </section>;
 }
-const Kpi = ({ k, v, c, s }: { k: string; v: React.ReactNode; c?: string | undefined; s?: React.ReactNode }) => <div className="rounded-lg border border-border bg-muted/20 p-3"><p className="text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">{k}</p><p className="mt-1 text-lg font-bold tabular-nums" style={{ color: c }}>{v}</p>{s && <p className="text-[10px] text-muted-foreground">{s}</p>}</div>;
+const Kpi = ({ k, v, c, s }: { k: string; v: React.ReactNode; c?: string | undefined; s?: React.ReactNode }) => <div className="grid min-w-0 grid-rows-[2rem_2.25rem_minmax(2rem,auto)] rounded-lg border border-border bg-muted/20 p-4"><p className="text-xs font-semibold uppercase text-muted-foreground">{k}</p><p className="min-w-0 text-2xl font-bold tabular-nums" style={{ color: c }}>{v}</p><p className="text-xs leading-4 text-muted-foreground">{s ?? "Observed index readings"}</p></div>;
 const Panel = ({ title, children, className = "" }: { title: string; children: React.ReactNode; className?: string }) => <section className={`rounded-lg border border-border bg-card p-4 ${className}`}><h3 className="mb-3 text-xs font-semibold uppercase tracking-wide text-muted-foreground">{title}</h3>{children}</section>;
 const Empty = () => <div className="flex h-full items-center justify-center rounded-md border border-dashed border-border text-xs text-muted-foreground">Chart fills in as live readings arrive…</div>;
