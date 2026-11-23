@@ -322,7 +322,7 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
     const first = projects[0];
     return `<article class="feed-story">
       <div class="feed-story-top"><span>CANTON SIGNAL FEED</span><span class="feed-story-when"><span>${esc(stamp(item, true))}</span>${fullBtn()}</span></div>
-      <h2>${esc(item.title)}</h2>
+      ${storyTags(item)}<h2>${esc(item.title)}</h2>
       <div class="feed-story-byline"><span class="feed-source-dot"></span><b>${esc(srcName(item))}</b><span>·</span><span>${esc(kindLabel(item))}</span><span>·</span><span>${esc(item.kind === 'github' ? stamp(item) : relative(item) || 'Date unavailable')}</span><span class="feed-story-links"><a class="feed-source-link" href="${esc(safeHref(location.origin + '/intelligence/' + slugOf(item)))}" target="_blank" rel="noopener" title="Open this signal on its own page">Open ↗</a><a class="feed-source-link" href="${esc(safeHref(item.url))}" target="_blank" rel="noopener noreferrer">Source ↗</a></span></div>
       ${item.description ? `<p class="feed-summary">${linkifyUrls(esc(summary))}</p>` : ''}
       <section class="feed-full-article"><div id="feedArticleBody"></div></section>
@@ -330,12 +330,31 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
       <section class="feed-attribution"><h3>Sources, Attribution &amp; Disclaimer</h3><dl><div><dt>Published</dt><dd class="fa-strong">${esc(stamp(item, true))}</dd></div><div><dt>Source</dt><dd class="fa-name">${esc(attr.sourceName)}</dd></div><div><dt>Publisher</dt><dd>${attr.publisherHost ? `<a href="${esc(safeHref(attr.sourceUrl || 'https://' + attr.publisherHost))}" target="_blank" rel="noopener noreferrer">${esc(attr.publisherLabel || attr.publisherHost)}</a>` : 'The publisher did not list a web address.'}</dd></div><div><dt>Source page</dt><dd>${attr.sourceUrl || item.url ? `<a id="feedCanonicalUrl" href="${esc(safeHref(attr.sourceUrl || item.url))}" target="_blank" rel="noopener noreferrer">${esc(attr.sourceUrl || item.url)}</a>` : "The feed did not publish this signal's article address."}</dd></div>${attr.links.length > 0 ? `<div><dt>Cited sources</dt><dd>${attr.links.map((l, i) => `${i > 0 ? ' · ' : ''}<a href="${esc(safeHref(l.url))}" target="_blank" rel="noopener noreferrer">${esc(l.source || l.url)}</a>`).join('')}</dd></div>` : ''}</dl>${item.kind === 'muse' && !attr.sourceUrl ? '<p class="feed-dmca-note">Original publisher article links were not supplied with this briefing.</p>' : ''}<p class="feed-dmca-note">Full attribution under the Digital Millennium Copyright Act (DMCA), 17 U.S.C. § 512: this signal is published by Canton Signals, owned and published by Infiniti Markets LLC, and summarizes the reporting of the publishers named above, links to their original work where an address is supplied, and reproduces no protected expression beyond brief factual reference and in-line attribution (“according to ${esc(attr.sourceName)}”). All rights in the underlying reporting remain with the publishers listed; nothing here implies endorsement by or affiliation with them. Rights holders may request correction, update or removal at <a href="mailto:Infiniiti@w3ai.io">Infiniiti@w3ai.io</a>.</p><p class="feed-dmca-note"><strong>Disclaimer:</strong> For information only; not investment, legal or tax advice. Canton Signals and Infiniti Markets LLC are independent and not affiliated with the Global Synchronizer Foundation or Digital Asset. Check the original sources before relying on any figure.</p></section>
     </article>`;
   }
+  function storyTags(item) {
+    const i = intelOf(item); if (!i) return '';
+    return `<div class="feed-story-tags" style="display:flex;flex-wrap:wrap;justify-content:flex-end;gap:5px;margin:8px 0 2px">${[i.category, i.verification, i.impact ? i.impact + ' impact' : ''].filter(Boolean).map((t, n) => `<span style="font-size:11.5px;padding:1px 8px;border:1px solid ${n ? 'var(--line)' : 'currentColor'};border-radius:999px;color:${n ? 'var(--ink3)' : 'var(--ink)'};font-weight:${n ? 400 : 600}">${esc(t)}</span>`).join('')}</div>`;
+  }
+  // Card summaries: show as many whole sentences as fit in three lines, always ending with a full stop.
+  function fitDescs(root) {
+    (root || document).querySelectorAll('.feed-item-desc[data-full]').forEach(el => {
+      const full = el.dataset.full.replace(/\s+/g, ' ').trim();
+      el.style.webkitLineClamp = 'unset'; el.style.display = 'block';
+      const lh = parseFloat(getComputedStyle(el).lineHeight) || 21, max = lh * 3 + 2;
+      const fits = t => { el.textContent = t; return el.scrollHeight <= max; };
+      const end = t => /[.!?]["”’)]?$/.test(t) ? t : t.replace(/[,;:\s–—-]+$/, '') + '.';
+      const sents = full.split(/(?<=[.!?]["”’)]?)\s+(?=[A-Z0-9"“‘(])/).map(x => x.trim()).filter(Boolean);
+      let out = '';
+      for (const x of sents) { const next = out ? out + ' ' + x : x; if (fits(end(next))) out = next; else break; }
+      if (!out) { const w = sents[0].split(' '); let lo = 1, hi = w.length; while (lo < hi) { const m = (lo + hi + 1) >> 1; fits(end(w.slice(0, m).join(' '))) ? lo = m : hi = m - 1; } out = w.slice(0, lo).join(' '); }
+      el.textContent = end(out);
+    });
+  }
+  let fitTimer; window.addEventListener('resize', () => { clearTimeout(fitTimer); fitTimer = setTimeout(() => fitDescs(document.getElementById('feedList')), 150); });
   function listItem(item) {
     return `<button type="button" class="feed-item ${state.selected === item.id ? 'on' : ''}" data-feed-id="${esc(item.id)}" aria-pressed="${state.selected === item.id}">
       <span class="feed-item-meta"><time datetime="${esc(item.published || '')}">${esc(stamp(item))}</time><b>${esc(srcName(item))}</b></span>
       <span class="feed-item-title">${esc(item.title)}</span>
-      ${intelOf(item) ? `<span class="feed-item-tags" style="display:flex;flex-wrap:wrap;gap:5px;margin-top:6px">${[intelOf(item).category, intelOf(item).verification, intelOf(item).impact + ' impact'].filter(Boolean).map((t, i) => `<span style="font-size:11.5px;padding:1px 7px;border:1px solid ${i ? 'var(--line)' : 'currentColor'};border-radius:999px;color:${i ? 'var(--ink3)' : 'var(--ink)'};font-weight:${i ? 400 : 600}">${esc(t)}</span>`).join('')}</span>` : ''}
-      ${item.description ? `<span class="feed-item-desc">${linkifyUrls(esc(item.description))}</span>` : ''}
+      ${item.description ? `<span class="feed-item-desc" data-full="${esc(item.description)}">${esc(item.description)}</span>` : ''}
     </button>`;
   }
   function slugOf(item) { return String(item?.title || '').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 90).replace(/-+$/, '') || 'story'; }
@@ -358,6 +377,7 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
     const clearBtn = $('.feed-clear-btn');
     if (clearBtn) clearBtn.disabled = !(state.q || state.source || state.project || state.topic || state.cat || state.ver || state.imp || state.time);
     $('#feedList').innerHTML = rows.length ? rows.slice(0, state.limit).map(listItem).join('') + (rows.length > state.limit ? `<button type="button" class="feed-show-more" data-feed-more>Show ${Math.min(60, rows.length - state.limit)} more signals</button>` : '') : '<div class="feed-no-results"><h3>No signals match these filters</h3><p>Try a wider time range or clear the company and topic filters.</p><button type="button" class="action-btn" data-feed-clear>Clear filters</button></div>';
+    fitDescs($('#feedList'));
     $('#feedDetail').innerHTML = detail(selected);
     const nextArticle = selected?.id || '';
     if (nextArticle !== articleFor) loadArticle(selected); else renderArticle(selected);
