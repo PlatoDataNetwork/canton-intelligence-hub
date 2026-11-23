@@ -1,4 +1,5 @@
 import { searchWeb } from "./web.server";
+import { getProjectById } from "@/lib/analyst/search";
 
 // Follow-up questions for the Agent when it is focused on one registry project. Each call reads fresh headlines about
 // the project and the Canton Network, then asks the model for new questions people would search for now, skipping any
@@ -7,10 +8,14 @@ import { searchWeb } from "./web.server";
 export type Focus = { id: string; name: string; website: string; category: string; summary: string; git: number };
 
 export function parseFocus(raw: unknown): Focus | null {
+  // Only the registry id is taken from the caller; every other field comes from the server's own snapshot,
+  // so request text can never become part of the model's instructions.
   const f = raw as Record<string, unknown> | null;
-  if (!f || typeof f !== "object" || typeof f["id"] !== "string" || typeof f["name"] !== "string") return null;
-  const s = (k: string, n: number) => String(f[k] ?? "").slice(0, n);
-  return { id: s("id", 120), name: s("name", 200), website: s("website", 300), category: s("category", 200), summary: s("summary", 600), git: Number(f["git"]) || 0 };
+  if (!f || typeof f !== "object" || typeof f["id"] !== "string") return null;
+  const doc = getProjectById(f["id"].slice(0, 120));
+  if (!doc) return null;
+  const str = (k: string, n: number) => (typeof doc[k] === "string" ? (doc[k] as string).slice(0, n) : "");
+  return { id: doc.id, name: doc.title.slice(0, 200), website: str("site", 300), category: Array.isArray(doc["categories"]) ? (doc["categories"] as unknown[]).map(String).join(", ").slice(0, 200) : "", summary: str("tagline", 600) || str("desc", 600), git: Number(f["git"]) || 0 };
 }
 
 export function focusNote(f: Focus): string {

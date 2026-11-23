@@ -37,6 +37,12 @@ export function searchKnowledge(query: string, opts: { kind?: Doc["k"] | undefin
   return scored.sort((a, b) => b.s - a.s).slice(0, opts.limit ?? 8).map((r) => r.doc);
 }
 
+/** Exact registry-id match only (no fuzzy search), for values that feed model instructions. */
+export function getProjectById(id: string): Doc | undefined {
+  const n = id.toLowerCase().trim();
+  return DOCS.find((d) => d.k === "project" && d.id === n);
+}
+
 export function getProject(idOrName: string): Doc | undefined {
   const n = idOrName.toLowerCase().trim();
   return DOCS.find((d) => d.k === "project" && (d.id === n || d.title.toLowerCase() === n)) ??

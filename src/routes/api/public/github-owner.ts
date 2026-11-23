@@ -8,6 +8,10 @@ export const Route = createFileRoute("/api/public/github-owner")({
   server: { handlers: { GET: async ({ request }) => {
     const login = new URL(request.url).searchParams.get("login") ?? "";
     if (!OWNER_LOGIN.test(login)) return Response.json({ error: "Invalid account" }, { status: 400 });
+    // Only accounts the site already tracks; never fetch arbitrary GitHub profiles for anonymous callers.
+    const { readGithubAccounts } = await import("@/research/github-inventory.server");
+    const lc = login.toLowerCase();
+    if (!(await readGithubAccounts()).some((o) => o.login.toLowerCase() === lc)) return Response.json({ error: "Account not tracked" }, { status: 404 });
     try {
       const cached = await readSnapshot(login);
       if (cached && Date.now() - Date.parse(cached.fetchedAt) < FRESH_MS) {

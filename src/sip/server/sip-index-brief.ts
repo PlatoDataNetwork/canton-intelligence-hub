@@ -9,6 +9,22 @@ const corsHeaders = {
     "authorization, x-client-info, apikey, content-type, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version",
 };
 
+// Abuse guard: identical requests reuse one cached brief for 4h, and each caller/isolate is rate-limited,
+// so anonymous visitors cannot spend AI credits in a loop.
+const BRIEF_TTL = 4 * 3600_000;
+const briefCache = new Map<string, { at: number; brief: string }>();
+const hits = new Map<string, number[]>();
+let globalHits: number[] = [];
+const limited = (ip: string) => {
+  const now = Date.now(), win = 3600_000;
+  const mine = (hits.get(ip) ?? []).filter((t) => now - t < win);
+  globalHits = globalHits.filter((t) => now - t < win);
+  if (mine.length >= 6 || globalHits.length >= 60) return true;
+  mine.push(now); globalHits.push(now); hits.set(ip, mine);
+  if (hits.size > 5000) hits.clear();
+  return false;
+};
+
 const handler = async (req: Request): Promise<Response> => {
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
 
@@ -21,6 +37,19 @@ const handler = async (req: Request): Promise<Response> => {
         status: 400,
         headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
+    }
+
+    const cacheKey = JSON.stringify([
+      Math.round(snap.value), focusTicker ?? "", body?.detailed === true,
+      snap.contributions.slice(0, 8).map((c: any) => [String(c.ticker ?? "").slice(0, 12), Math.round(Number(c.changePct ?? 0))]),
+    ]);
+    const hit = briefCache.get(cacheKey);
+    if (hit && Date.now() - hit.at < BRIEF_TTL) {
+      return new Response(JSON.stringify({ brief: hit.brief }), { headers: { ...corsHeaders, "Content-Type": "application/json", "Cache-Control": "public, max-age=14400" } });
+    }
+    const ip = (req.headers.get("cf-connecting-ip") ?? req.headers.get("x-forwarded-for") ?? "local").split(",")[0].trim();
+    if (limited(ip)) {
+      return new Response(JSON.stringify({ error: "Rate limit exceeded. Try again shortly." }), { status: 429, headers: { ...corsHeaders, "Content-Type": "application/json" } });
     }
 
     const LOVABLE_API_KEY = (await import("@/lib/server/ai-gateway")).aiGateway()?.apiKey;
@@ -146,6 +175,7 @@ Tone: institutional, dense, neutral, no hype, no disclaimers. Bold section label
 
     const json = await res.json();
     const brief: string = json?.choices?.[0]?.message?.content ?? "";
+    if (brief) { briefCache.set(cacheKey, { at: Date.now(), brief }); if (briefCache.size > 500) briefCache.delete(briefCache.keys().next().value); }
 
     return new Response(JSON.stringify({ brief }), {
       headers: {
