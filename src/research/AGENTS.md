@@ -1,1 +1,2 @@
 - Public tokens of non-constituent Registry companies go in `PRICE_ONLY` in cip-basket.ts; pricing pages use `PRICED_ASSETS`, so CIPX membership never changes.
+- GitHub jobs separate events/accounts/repos, use six-slot pools and resumable inventories, and distinguish attempts from successes; this prevents unavailable accounts or scheduler deadlines from blocking directory and feed updates. Never infer GitHub logins from developer display names.

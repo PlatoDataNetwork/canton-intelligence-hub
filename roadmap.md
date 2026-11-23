@@ -1,5 +1,11 @@
 # Roadmap
 
+## GitHub coverage and catch-up (23 Nov 2026)
+- [ ] Fix dropped modern GitHub pushes and include all known Registry/developer accounts.
+- [ ] Bound scheduled work, separate account/repository/activity pulls, and prevent failed accounts blocking the queue.
+- [ ] Catch up accessible public updates and verify Developers and Signal Feed.
+- [ ] Publish the verified fixes and activate the smaller automatic GitHub pulls (approved).
+
 ## Overview preview-only redesign
 - [x] Add the five supplied animated SVG decorations to both preview examples; verify images load, text/links match live Overview, reduced-motion alternatives work and no phone overflow is introduced.
 - [x] Create two isolated graphite design examples using existing Overview nodes, figures, descriptions and actions; navigation and live Overview unchanged.

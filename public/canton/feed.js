@@ -45,7 +45,7 @@
     kind: item.kind === 'news' ? 'news' : 'web', projectIds: Array.isArray(item.projectIds) ? item.projectIds.filter(id => C.P[id]) : [], origin: 'live', fetchedAt: new Date().toISOString(),
   });
   const normaliseSynced = row => ({
-    id: idFor(row.url), url: row.url, title: String(row.title || '').trim(), description: String(row.description || ''), host: String(row.host || hostOf(row.url)), favicon: String(row.meta?.favicon || ''),
+    id: row.source_type === 'github' ? row.id : idFor(row.url), url: row.url, title: String(row.title || '').trim(), description: String(row.description || ''), host: String(row.host || hostOf(row.url)), favicon: String(row.meta?.favicon || ''),
     age: row.published_at || '', published: row.published_at || '', kind: row.source_type === 'muse' ? 'muse' : row.source_type === 'news' ? 'news' : row.source_type === 'github' ? 'github' : 'web', sourceType: row.source_type === 'github' ? 'github' : 'web',
     projectIds: Array.isArray(row.project_ids) ? row.project_ids.filter(id => C.P[id]) : [], origin: 'live', fetchedAt: row.fetched_at || '', repo: row.meta?.repo || '', meta: row.meta || null,
   });
@@ -88,10 +88,10 @@
   function merge(items) {
     const map = new Map();
     items.filter(validLive).forEach(raw => {
-      const item = raw.origin ? raw : normaliseLive(raw), key = canon(item.url), old = map.get(key);
-      if (!old) { map.set(key, { ...item, id: idFor(item.url), projectIds: [...new Set(item.projectIds || [])] }); return; }
+      const item = raw.origin ? raw : normaliseLive(raw), key = item.kind === 'github' ? item.id : canon(item.url), old = map.get(key);
+      if (!old) { map.set(key, { ...item, id: item.kind === 'github' ? item.id : idFor(item.url), projectIds: [...new Set(item.projectIds || [])] }); return; }
       map.set(key, { ...old, description: old.description.length >= (item.description || '').length ? old.description : item.description,
-        age: old.age || item.age, published: old.published || item.published, favicon: old.favicon || item.favicon,
+        age: dateOf(item) >= dateOf(old) ? item.age : old.age, published: dateOf(item) >= dateOf(old) ? item.published : old.published, favicon: old.favicon || item.favicon,
         projectIds: [...new Set([...(old.projectIds || []), ...(item.projectIds || [])])], origin: old.origin === 'registry' || item.origin === 'registry' ? 'registry' : 'live' });
     });
     return [...map.values()].sort((a, b) => dateOf(b) - dateOf(a) || a.title.localeCompare(b.title));

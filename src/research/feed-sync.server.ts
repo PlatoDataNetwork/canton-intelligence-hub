@@ -2,6 +2,7 @@
    daily public GitHub activity for every connected account into feed_items. */
 import sources from "./feed-sources.json";
 import { scanCantonFeed, type FeedProject } from "./feed.server";
+import { githubOwners, githubPool } from "./github-policy";
 
 type GhOwner = { login: string; projectIds: string[] };
 type Row = { id: string; url: string; title: string; description: string; host: string; source_type: string; project_ids: string[]; published_at: string | null; meta: Record<string, unknown> };
@@ -15,7 +16,7 @@ export const RUN_BUDGET_MS = 3500;
 export const RUN_LOCK_MS = 90_000;
 export const WEB_BATCH = 6;
 const PROJECTS = (sources as { projects: FeedProject[] }).projects;
-const OWNERS = (sources as { github: GhOwner[] }).github;
+const OWNERS = githubOwners();
 
 export function hashId(s: string) {
   let h = 2166136261;
@@ -26,7 +27,7 @@ export function hashId(s: string) {
 /** Owners due for their hourly sync, oldest first. */
 export function dueOwners(owners: GhOwner[], synced: Record<string, string>, now: number, limit = GITHUB_OWNERS_PER_RUN) {
   return owners
-    .filter((o) => !synced[o.login] || now - Date.parse(synced[o.login]!) >= GITHUB_RESYNC_MS)
+    .filter((o) => !synced[o.login] || now - Date.parse(synced[o.login] ?? "") >= GITHUB_RESYNC_MS)
     .sort((a, b) => (Date.parse(synced[a.login] ?? "") || 0) - (Date.parse(synced[b.login] ?? "") || 0))
     .slice(0, limit);
 }
@@ -39,9 +40,10 @@ export function eventToRow(e: GhEvent, owner: GhOwner): Row | null {
   if (e.type === "PushEvent") {
     const commits: { message: string }[] = p.commits || [];
     const n = p.size ?? commits.length;
-    if (!n) return null;
     const branch = String(p.ref || "").replace("refs/heads/", "");
-    return { ...base, id: hashId("gh:" + e.id), url: `https://github.com/${repo}/commits/${branch}`, title: `${repo}: ${n} commit${n === 1 ? "" : "s"} pushed to ${branch}`, description: commits.map((c) => c.message.split("\n")[0]).slice(0, 5).join(" · ") };
+    // GitHub's current event payload omits both size and commits; the push is still real.
+    const action = n ? `${n} commit${n === 1 ? "" : "s"} pushed` : "new commits pushed";
+    return { ...base, id: hashId("gh:" + e.id), url: `https://github.com/${repo}/commits/${encodeURIComponent(branch)}`, title: `${repo}: ${action}${branch ? ` to ${branch}` : ""}`, description: commits.map((c) => c.message.split("\n")[0]).slice(0, 5).join(" · ") };
   }
   if (e.type === "ReleaseEvent" && p.release?.html_url) {
     return { ...base, id: hashId("gh:" + e.id), url: p.release.html_url, title: `${repo} released ${p.release.name || p.release.tag_name}`, description: String(p.release.body || "").replace(/\s+/g, " ").slice(0, 400) };
@@ -57,17 +59,15 @@ async function ghFetch(path: string, anonymous = false, timeoutMs = 15_000) {
   const lov = process.env["LOVABLE_API_KEY"], gh = process.env["GITHUB_API_KEY"];
   if (!anonymous && (!lov || !gh)) throw new Error("GitHub connection is not configured");
   const headers: Record<string, string> = { Accept: "application/vnd.github+json", "User-Agent": "canton-signal-feed" };
-  if (!anonymous) { headers["Authorization"] = `Bearer ${lov}`; headers["X-Connection-Api-Key"] = gh!; }
+  if (!anonymous && gh) { headers["Authorization"] = `Bearer ${lov}`; headers["X-Connection-Api-Key"] = gh; }
   return fetch(`${anonymous ? "https://api.github.com/" : "https://connector-gateway.lovable.dev/github/"}${path}`, { headers, signal: AbortSignal.timeout(timeoutMs) });
 }
 
 /** Organisation activity lives under /orgs/{org}/events; personal accounts under /users. */
-async function githubEvents(login: string, timeoutMs = 15_000): Promise<GhEvent[] | null> {
+export async function githubEvents(login: string, timeoutMs = 15_000): Promise<GhEvent[] | null> {
   const name = encodeURIComponent(login);
   for (const path of [`orgs/${name}/events?per_page=100`, `users/${name}/events/public?per_page=100`]) {
     let res = await ghFetch(path, false, timeoutMs);
-    // Orgs with OAuth App restrictions still publish this data anonymously.
-    if (res.status === 403) res = await ghFetch(path, true, timeoutMs);
     if (res.status === 404) continue;
     if (!res.ok) { console.error(`GitHub events ${login} [${res.status}]: ${(await res.text()).slice(0, 160)}`); return null; }
     return res.json();
@@ -114,9 +114,9 @@ export async function runFeedSync() {
       // Accounts are fetched in parallel so every account refreshes about hourly.
       const due = left() > 600 ? dueOwners(OWNERS, synced, now, GITHUB_OWNERS_PER_RUN) : [];
       const timeout = Math.max(300, Math.min(1800, left() - 900));
-      const results = await Promise.all(due.map(async (owner) => {
+      const results = await githubPool(due, async (owner) => {
         try { return { owner, events: await githubEvents(owner.login, timeout) }; } catch { return { owner, events: null }; }
-      }));
+      }, started + RUN_BUDGET_MS - 300);
       const rows: Row[] = [];
       for (const { owner, events } of results) {
         if (events === null) { report.errors++; continue; }
