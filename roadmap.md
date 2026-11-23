@@ -1,5 +1,8 @@
 # Roadmap
 
+## Sensitivity navigation
+- [x] Replace Live Run tab with Sensitivity, forward old tab links and move Canton Analysis & Sensitivity out of Technicals; verified observed level, 30 holdings, four daily observations and both explicit regression-data limits in the browser. Long-sample/complete-factor estimation requires a verified aligned dataset not currently supplied.
+
 ## CIPX Technicals and Canton Shock
 - [x] Balance 12 Technicals KPIs into four desktop columns, add observed nonannualized Sharpe/Sortino, separate Canton Shock, extend Methodology to seven steps and shade formula constituents by 24H direction.
 - [x] Verify desktop/mobile charts, +1% CC shock yielding 1005.00, seven steps, 22 green gain/7 red loss tiles and neutral missing data; eight tests pass, no browser errors or page overflow. Publish requested after commit.
