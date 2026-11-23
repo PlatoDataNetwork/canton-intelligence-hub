@@ -79,3 +79,4 @@ use the editor.
 - Owned image variants are built by scripts/optimize-images.py into CDN pointers and public/media/images.json; React and legacy readers share that manifest so responsive choices stay consistent and originals stay unchanged.
 - Public Intelligence uses aligned grid text slots with resize-aware word fitting, full List text and an inert animated filter wrapper for consistent cards and safe focus.
 - Site search (header box + /app/search) queries the Algolia "canton" index from the browser with a search-only key (src/lib/algolia.ts); re-index offline with scripts/algolia-sync.mjs after registry, research or intel-snapshot refreshes.
+- Infiniti feed sources come from `scripts/infiniti-sources.py` (spreadsheet → `src/data/infiniti-sources.json` + public copy, new websites seeded into `intel_sources`); V2's Sources tab, the dashboard Sources page and Algolia (`type:source`) all read that one list so they never drift.

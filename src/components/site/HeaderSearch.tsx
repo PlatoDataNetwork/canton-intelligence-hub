@@ -7,11 +7,11 @@ import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 
 const CATEGORIES = [
   ["", "All"], ["project", "Projects"], ["story", "Intelligence"],
-  ["research", "Research & white papers"], ["page", "Pages"],
+  ["research", "Research & white papers"], ["source", "Sources"], ["page", "Pages"],
 ] as const;
 const ORDER = [["page", "Pages & sections"], ["project", "Project Registry"],
   ["story", "Intelligence"], ["research", "Research & white papers"],
-  ["repo", "Repositories"], ["news", "News"]] as const;
+  ["source", "Sources"], ["repo", "Repositories"], ["news", "News"]] as const;
 
 /** One browser-only Algolia search experience for public and dashboard headers. */
 export function HeaderSearch({ fullWidth = false, dashboard = false }: { fullWidth?: boolean; dashboard?: boolean }) {

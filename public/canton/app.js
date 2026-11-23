@@ -884,14 +884,16 @@ function community() {
   else { draw(); fetch('/api/public/feed-items').then(r => r.json()).then(d => { items = window.__ciFeedItems = (d.items || []).filter(i => i.published_at); if (out.isConnected) draw(); }).catch(() => {}); }
 }
 
+let INF_SRC = null;
 function coverage() {
+  if (!INF_SRC) fetch('/canton/data/infiniti-sources.json').then(r => r.json()).then(d => { INF_SRC = d; if (document.getElementById('sq')) coverage(); }).catch(() => {});
   const c = R.coverage, lc = {}; R.projects.forEach(p => p.links.forEach(l => lc[l.status] = (lc[l.status] || 0) + 1));
   const SRC = { official: 'canton.network/ecosystem (all pages)', wiki: 'canton.wiki/projects + profiles', official_news: 'canton.network news, press, blog', forum: 'forum.canton.network statistics' };
   view.innerHTML = `<div class="eyebrow">Provenance</div><h1>Sources & crawl coverage</h1>
   <p class="lede">What was fetched, what was not, and why. robots.txt is honoured, each host is hit at most once a second, and no access control is bypassed.</p>
   <div class="card" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
     <input id="sq" type="search" placeholder="Search sources, organisations, projects, URLs" aria-label="Search sources" style="flex:1;min-width:200px">
-    <select id="ssec" aria-label="Filter by section"><option value="">All sections</option><option value="crawl">Crawl coverage</option><option value="records">Records</option><option value="links">Link checks</option><option value="pending">Not yet providing data</option><option value="github">GitHub organisations</option><option value="failures">Crawl failures</option></select>
+    <select id="ssec" aria-label="Filter by section"><option value="">All sections</option><option value="crawl">Crawl coverage</option><option value="records">Records</option><option value="links">Link checks</option><option value="pending">Not yet providing data</option><option value="github">GitHub organisations</option><option value="infiniti">Infiniti feed sources</option><option value="failures">Crawl failures</option></select>
     <select id="sst" aria-label="Filter by status"><option value="">Any status</option><option value="ok">OK / healthy</option><option value="warn">Needs attention</option></select>
     <button id="sreset" class="btn">Reset</button><span id="scount" class="src"></span></div>
   <div class="card" data-sec="crawl"><h2>Crawl coverage</h2><div class="scroll"><table><tr><th>Source</th><th class="n">Pages discovered</th><th class="n">Processed</th><th class="n">Skipped (robots)</th><th class="n">Inaccessible</th><th class="n">Failed</th><th>Last success</th></tr>
@@ -903,6 +905,7 @@ function coverage() {
   <div class="card" data-sec="github"><h2>GitHub organisations</h2><p class="sub">Seed organisations from the brief, plus every organisation or repository linked from a project profile.</p><div class="scroll"><table><tr><th>Organisation</th><th>Status</th><th class="n">Repos tracked</th><th>Scope</th><th>Attributed to</th></tr>
     ${Object.entries(G.orgs).sort((a, b) => b[1].repo_count - a[1].repo_count).map(([o, v]) => `<tr><td>${ext('https://github.com/' + o, o)}</td><td>${dot(v.status === 'ok' ? 'good' : 'warn')} ${esc(v.status.replace(/_/g, ' '))}</td><td class="n">${num(v.repo_count)}</td><td class="src">${esc(v.scope || 'seed organisation: all public repositories')}</td><td>${[...new Set(v.evidence.map(e => e.project).filter(Boolean))].map(id => `<a href="#/project/${id}">${esc(P[id]?.name || id)}</a>`).join(', ') || '<span class="src">network-level</span>'}</td></tr>`).join('')}
     ${Object.entries(G.unlisted || {}).map(([o, v]) => `<tr><td>${esc(o)}</td><td>${dot('warn')} ${esc(v.status.replace(/_/g, ' '))}</td><td class="n">—</td><td class="src">single repository link</td><td>${[...new Set(v.evidence.map(e => e.project).filter(Boolean))].map(id => `<a href="#/project/${id}">${esc(P[id]?.name || id)}</a>`).join(', ')}</td></tr>`).join('')}</table></div></div>
+  <div class="card" data-sec="infiniti"><h2>Infiniti feed sources</h2><p class="sub">Companies and publishers the Infiniti feed watches. <a href="/app/signals-v2?tab=sources">Open in Signals V2</a></p>${INF_SRC ? `<div class="scroll" style="max-height:560px"><table><tr><th>Source</th><th>Website</th><th>Type</th></tr>${INF_SRC.map(s => `<tr><td>${esc(s.name)}</td><td>${ext(s.url, s.kind === 'github' ? s.url.replace('https://', '') : s.host)}</td><td>${s.kind === 'github' ? 'GitHub' : 'Website'}</td></tr>`).join('')}</table></div>` : '<p class="src">Loading sources…</p>'}</div>
   ${c.failures.length ? `<div class="card" data-sec="failures"><h2>Crawl failures</h2><table>${c.failures.map(f => `<tr><td class="mono">${esc(f.url)}</td><td>${esc(f.outcome)}</td><td class="n">${f.status}</td><td class="mono">${esc(f.at)}</td></tr>`).join('')}</table></div>` : ''}`;
 
   const S = state.src || (state.src = { q: '', sec: '', st: '' });

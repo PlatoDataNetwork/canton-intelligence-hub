@@ -99,6 +99,12 @@ for (const s of intel) {
   });
 }
 
+// Infiniti feed sources (src/data/infiniti-sources.json, built by scripts/infiniti-sources.py).
+const infSources = JSON.parse(readFileSync(new URL('../src/data/infiniti-sources.json', import.meta.url), 'utf8'));
+for (const s of infSources) {
+  records.push({ objectID: 'source:' + s.url, type: 'source', name: s.name, desc: s.url.replace(/^https?:\/\//, ''), kind: s.kind === 'github' ? 'GitHub organisation' : 'Website', stars: 0, href: '/app/signals-v2?tab=sources&sq=' + encodeURIComponent(s.name) });
+}
+
 // Site pages, so the header search can jump to sections directly.
 const PAGES = [
   ['/', 'Home', 'Canton Signals overview'],
@@ -124,6 +130,8 @@ const PAGES = [
   ['/app/backtest', 'Backtest', 'Index backtesting'],
   ['/app/explorer', 'Explorer', 'Canton network explorer'],
   ['/app/search', 'Search', 'Full search page'],
+  ['/app/signals-v2', 'Signals V2', 'Infiniti Canton intelligence feed'],
+  ['/app/signals-v2?tab=sources', 'Infiniti feed sources', 'Every company and publisher the Infiniti feed watches'],
 ];
 for (const [href, name, desc] of PAGES) {
   records.push({ objectID: 'page:' + href, type: 'page', name, desc, stars: 0, href });
@@ -155,12 +163,13 @@ await api(`/${'1'}/indexes/${INDEX}/settings`, 'PUT', {
 });
 console.log('Settings applied');
 
-const BATCH = 1000;
+const BATCH = 500;
 for (let i = 0; i < records.length; i += BATCH) {
   const chunk = records.slice(i, i + BATCH);
-  await api(`/${'1'}/indexes/${INDEX}/batch`, 'POST', {
-    requests: chunk.map(r => ({ action: 'updateObject', body: r })),
-  });
+  for (let t = 0; ; t++) {
+    try { await api(`/${'1'}/indexes/${INDEX}/batch`, 'POST', { requests: chunk.map(r => ({ action: 'updateObject', body: r })) }); break; }
+    catch (e) { if (t >= 3) throw e; await new Promise(r => setTimeout(r, 2000 * (t + 1))); }
+  }
   console.log(`Indexed ${Math.min(i + BATCH, records.length)}/${records.length}`);
 }
 console.log('Done.');

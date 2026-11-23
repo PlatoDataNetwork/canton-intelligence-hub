@@ -3,9 +3,10 @@ import { useEffect, useState } from "react";
 import { CATEGORIES } from "@/intel/intel";
 import { inline, Markdown } from "@/components/site/IntelStoryContent";
 import type { V2Article } from "@/lib/signals-v2.functions";
+import { SourcesPanel } from "./SourcesPanel";
 import "./signals-v2.css";
 
-export type V2Search = { cat?: string | undefined; q?: string | undefined; v?: string | undefined; impact?: string | undefined; page?: number | undefined };
+export type V2Search = { cat?: string | undefined; q?: string | undefined; v?: string | undefined; impact?: string | undefined; tab?: "sources" | undefined; sq?: string | undefined; sk?: "web" | "github" | undefined; page?: number | undefined };
 const et = (d?: string | null) => d ? new Date(d).toLocaleString("en-US", { timeZone: "America/New_York", month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit" }) + " ET" : "Date not published";
 const host = (u: string) => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch { return u; } };
 
@@ -30,23 +31,27 @@ export function SignalsV2List({ data, search, base }: { data: { items: V2Article
   const page = search.page ?? 1;
   return (
     <div className="v2">
-      <header className="v2-head">
-        <div><div className="v2-eyebrow">Signals V2 · Canton Intelligence</div><h1>Canton Intelligence Feed</h1><p>Original analysis of verified Canton Network developments, each linked to the original publisher.</p></div>
-        <form onSubmit={(e) => { e.preventDefault(); go({ q: q.trim() || undefined }); }} className="v2-search"><input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search headlines, institutions, topics" aria-label="Search Signals" /></form>
-      </header>
-      <nav className="v2-tabs" aria-label="Categories">
-        <button className={!search.cat ? "on" : ""} onClick={() => go({ cat: undefined })}>All Intelligence</button>
-        {CATEGORIES.map((c) => <button key={c} className={search.cat === c ? "on" : ""} onClick={() => go({ cat: c })}>{c}</button>)}
+      <div className="v2-eyebrow">Signals V2 · Infiniti</div>
+      <h1>Canton Intelligence Feed</h1>
+      <p className="v2-lede">Original analysis of verified Canton Network developments, each linked to the original publisher. Every source we watch is listed under Sources, with its website.</p>
+      <nav className="v2-tabs" aria-label="Sections">
+        <button className={!search.tab && !search.cat ? "on" : ""} onClick={() => go({ cat: undefined, tab: undefined })}>All intelligence</button>
+        <button className={search.tab === "sources" ? "on" : ""} onClick={() => go({ tab: "sources" })}>Sources</button>
+        {CATEGORIES.map((c) => <button key={c} className={!search.tab && search.cat === c ? "on" : ""} onClick={() => go({ cat: c, tab: undefined })}>{c}</button>)}
       </nav>
-      <div className="v2-filters">
+      {search.tab === "sources" ? <SourcesPanel search={search} base={base} /> : <>
+      <div className="v2-box v2-bar">
+        <form onSubmit={(e) => { e.preventDefault(); go({ q: q.trim() || undefined }); }}><input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search headlines, institutions, topics" aria-label="Search Signals" /></form>
         <select value={search.v ?? ""} onChange={(e) => go({ v: e.target.value || undefined })} aria-label="Verification"><option value="">Any verification</option><option>Official source</option><option>Corroborated</option><option>Single source</option></select>
         <select value={search.impact ?? ""} onChange={(e) => go({ impact: e.target.value || undefined })} aria-label="Impact"><option value="">Any impact</option><option>High</option><option>Medium</option><option>Low</option></select>
-        <span>{data.total.toLocaleString()} signals</span>
+        <button className="v2-btn" onClick={() => navigate({ to: base, search: {} as never })}>Reset</button>
+        <span className="v2-count">{data.total.toLocaleString()} signals</span>
       </div>
-      {!search.cat && !search.q && page === 1 && data.featured.length > 0 && <section className="v2-featured"><h2>Featured intelligence</h2><div>{data.featured.map((a) => <Card key={a.slug} a={a} base={base} big />)}</div></section>}
+      {!search.cat && !search.q && page === 1 && data.featured.length > 0 && <section className="v2-box v2-featured"><h2>Featured intelligence</h2><p className="v2-sub">The most significant verified developments right now.</p><div>{data.featured.map((a) => <Card key={a.slug} a={a} base={base} big />)}</div></section>}
       {data.items.length ? <div className="v2-grid">{data.items.map((a) => <Card key={a.slug} a={a} base={base} />)}</div>
-        : <p className="v2-empty">No signals match yet. The engine checks official Canton and institutional sources every few minutes; new intelligence appears here as it is verified.</p>}
+        : <div className="v2-box"><p className="v2-empty">No signals match yet. The engine checks official Canton and institutional sources every few minutes; new intelligence appears here as it is verified.</p></div>}
       {data.pages > 1 && <nav className="v2-pages">{Array.from({ length: Math.min(data.pages, 12) }, (_, i) => i + 1).map((n) => <button key={n} className={n === page ? "on" : ""} onClick={() => navigate({ to: base, search: (s: V2Search) => ({ ...s, page: n }) as never })}>{n}</button>)}</nav>}
+      </>}
     </div>
   );
 }
@@ -62,7 +67,7 @@ export function SignalV2Detail({ article: a, related, base }: { article: V2Artic
       <p className="v2-lede">{inline(a.summary)}</p>
       <div className="v2-body"><Markdown text={a.body} skip={a.title} /></div>
       {a.entities.length > 0 && <section className="intel-meta-grid"><div className="wide"><span>Involved</span><div>{a.entities.map((e) => <span key={e} className="intel-chip">{e}</span>)}</div></div></section>}
-      <section className="v2-timeline"><h2>Evidence timeline</h2><ol>{[...a.sources].sort((x, y) => String(x.published_at).localeCompare(String(y.published_at))).map((s) => <li key={s.url}><time>{et(s.published_at)}</time> <a href={s.url} target="_blank" rel="noopener noreferrer">{s.name || host(s.url)}</a></li>)}</ol></section>
+      <section className="v2-box v2-timeline"><h2>Evidence timeline</h2><ol>{[...a.sources].sort((x, y) => String(x.published_at).localeCompare(String(y.published_at))).map((s) => <li key={s.url}><time>{et(s.published_at)}</time> <a href={s.url} target="_blank" rel="noopener noreferrer">{s.name || host(s.url)}</a></li>)}</ol></section>
       <section className="intel-attr">
         <h3>Sources, Attribution &amp; Disclaimer</h3>
         <dl>
