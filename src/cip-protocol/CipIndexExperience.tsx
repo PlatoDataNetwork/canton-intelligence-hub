@@ -19,7 +19,6 @@ import LiveHeroCard from "./LiveHeroCard";
 import { ConstituentPricingOverlay } from "./ConstituentPricingOverlay";
 import { CANDIDATES } from "@/research/cip-basket";
 import { Link as AssetLink } from "@tanstack/react-router";
-import LivePortfolio from "@/cip-live/LivePortfolio";
 import { changeDirection } from "@/cip-compare/risk";
 
 
@@ -142,7 +141,7 @@ export default function CipIndexExperience() {
         </Block>}
         {tab === "technicals" && <div className="-mx-4 sm:-mx-6"><IndexDashboard ticks={ticks} daily={idx?.series ?? []} level={level} constituents={constituents} generated={idx?.generated} lastRebalance={idx?.lastRebalance} /></div>}
         {tab === "shock" && <CipSensitivityPanel section="shock" />}
-        {tab === "constituents" && <ConstituentPricingOverlay><Block><section><div className="mb-4 flex items-center gap-3"><Activity className="h-4 w-4 text-primary" /><h2 className="text-xs font-semibold text-muted-foreground">CIPX Index — Constituent Reference Chart</h2><div className="h-px flex-1 bg-border" /></div><CipReferenceChart /></section><section><div className="mb-4 flex items-center gap-3"><Activity className="h-4 w-4 text-primary" /><h2 className="text-xs font-semibold text-muted-foreground">CIPX Index — Live Pricing</h2><div className="h-px flex-1 bg-border" /></div><LiveHeroCard idx={idx} ticks={ticks} onRefresh={refresh} refreshing={refreshing} /></section><section><div className="mb-4 flex items-center gap-3"><Activity className="h-4 w-4 text-primary" /><h2 className="text-xs font-semibold text-muted-foreground">Live Run $1M</h2><div className="h-px flex-1 bg-border" /></div><LivePortfolio constituentView /></section><CipContribution /><ConstituentGrid /></Block></ConstituentPricingOverlay>}
+        {tab === "constituents" && <ConstituentPricingOverlay><Block><section><div className="mb-4 flex items-center gap-3"><Activity className="h-4 w-4 text-primary" /><h2 className="text-xs font-semibold text-muted-foreground">CIPX Index — Constituent Reference Chart</h2><div className="h-px flex-1 bg-border" /></div><CipReferenceChart /></section><section><div className="mb-4 flex items-center gap-3"><Activity className="h-4 w-4 text-primary" /><h2 className="text-xs font-semibold text-muted-foreground">CIPX Index — Live Pricing</h2><div className="h-px flex-1 bg-border" /></div><LiveHeroCard idx={idx} ticks={ticks} onRefresh={refresh} refreshing={refreshing} /></section><CipContribution /><ConstituentGrid /></Block></ConstituentPricingOverlay>}
         {tab === "fundamentals" && <FundamentalsTab constituents={constituents} />}
         {tab === "performance" && <PerformanceTab constituents={constituents} level={level} />}
         {tab === "sensitivity" && <CipSensitivityPanel section="analysis" />}

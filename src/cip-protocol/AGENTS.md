@@ -1,2 +1,3 @@
 - Reference-chart comparisons intersect exact source timestamps and normalize each selected coin to 100 at the first shared observation in the selected range; this compares returns without inventing prices or implying index performance.
 - Sensitivity owns Canton Analysis & Sensitivity, and old live-run tab queries forward there; observed daily facts use useLiveCip, while unverified regressions remain explicitly unavailable.
+- Sensitivity weight tiles use observed constituent targets, not the inception catalog; alternate CIPX pages link to the shared Sensitivity tab and do not render the retired portfolio panel.

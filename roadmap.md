@@ -1,6 +1,7 @@
 # Roadmap
 
 ## Sensitivity navigation
+- [x] Sweep native/alternate CIPX pages, Constituents, model/sample views, observation readers, daily capture and portfolio read paths; remove both remaining Live Run displays, link alternate CIPX to Sensitivity, show four observed sample rows and 30 current weight tiles. Seven tests pass; browser flows pass without errors. Saved portfolio and historical records unchanged; regressions still require verified aligned data.
 - [x] Replace Live Run tab with Sensitivity, forward old tab links and move Canton Analysis & Sensitivity out of Technicals; verified observed level, 30 holdings, four daily observations and both explicit regression-data limits in the browser. Long-sample/complete-factor estimation requires a verified aligned dataset not currently supplied.
 
 ## CIPX Technicals and Canton Shock

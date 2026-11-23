@@ -9,7 +9,6 @@ import ConstituentSentimentBar, { SentimentModeToggle } from "@/sip/components/m
 import { Card, CardContent } from "@/sip/components/ui/card";
 import { Badge } from "@/sip/components/ui/badge";
 import { Button } from "@/sip/components/ui/button";
-import LivePortfolio from "@/cip-live/LivePortfolio";
 import { readCipFeedCache } from "@/cip-protocol/useCipIndexFeed";
 import { requestCipIndex } from '@/cip-protocol/cip-feed-request';
 
@@ -148,7 +147,7 @@ export default function CantonSipIndex() {
           </div>
         </section>
 
-        <section className="mx-auto max-w-7xl px-4 pt-12 sm:px-6"><LivePortfolio data={data} updated={data ? now : null} /></section>
+        <section className="mx-auto max-w-7xl px-4 pt-12 sm:px-6"><Button asChild variant="outline"><a href="/app/index?tab=sensitivity">Sensitivity</a></Button></section>
         <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
           <div className="mb-6 text-xs font-semibold uppercase tracking-[0.2em] text-primary">Canton Coin (CC) · price history</div>
           <Card className="border-border/60"><CardContent className="p-5">{data ? <Line points={data.cc} /> : <div className="py-16" data-loading="" />}</CardContent></Card>
