@@ -1045,7 +1045,7 @@ function showcaseProfile(d, p) {
     <p class="scp-head">${esc(headline)}</p>
     <p class="scp-lede">${esc(d.desc || '')}</p>
     </div>${glance}</div>
-    <div class="scp-actions"><a class="action-btn primary" href="#/project/${esc(p.id)}">Registry profile →</a>${ghBtn}${xBtn}<button class="action-btn" type="button" id="rsPdf" disabled>Download ↓</button>${restBtns}</div>
+    <div class="scp-actions"><a class="action-btn primary" href="#/project/${esc(p.id)}">Registry profile →</a>${ghBtn}${xBtn}${restBtns}</div>
     <div class="scp-kpis">${kpi(esc(cat), 'Sector')}${kpi(esc(stage[0].toUpperCase() + stage.slice(1)), 'Adoption stage')}${kpi(num(rels.length), 'Mapped relationships')}${kpi(num(repos.length), 'GitHub repositories')}</div>
   </header>
   <div class="scp-body">
@@ -1075,8 +1075,21 @@ function showcaseProfile(d, p) {
     art.querySelectorAll('a[href^="http"]').forEach(a => { a.target = '_blank'; a.rel = 'noopener noreferrer'; });
     const hs = [...art.querySelectorAll('h2:not(.scp-title)')], toc = view.querySelector('.scp-toc');
     if (hs.length > 1) { toc.hidden = false; toc.querySelector('ol').innerHTML = hs.map((x, i) => { x.id = 'sec-' + i; return `<li><a href="#" data-sec="${i}">${esc(x.textContent)}</a></li>`; }).join(''); toc.onclick = e => { const a = e.target.closest('[data-sec]'); if (!a) return; e.preventDefault(); document.getElementById('sec-' + a.dataset.sec)?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }; }
-    const pb = view.querySelector('#rsPdf'); pb.disabled = false; pb.onclick = () => { const c = art.cloneNode(true); c.querySelector('.scp-title')?.remove(); window.CantonPDF?.doc({ title: esc(headline), kicker: `Canton Signals · Showcase · ${esc(p.name)}`, subtitle: esc(d.desc || ''), meta: ['Canton Signals', esc(cat)], body: c.innerHTML + moved }); };
+    researchAttribution(art, d);
   }).catch(() => { art.innerHTML = '<p class="src">The profile could not be loaded. Refresh to try again.</p>'; });
+}
+/* Research posts end with a Signals-style "Sources & attribution" footer built from the
+   article's own Sources list; in-text reference numbers link straight to each source. */
+function researchAttribution(art, d) {
+  const h2 = [...art.querySelectorAll('h2')].find(x => /^(sources|references)$/i.test(x.textContent.trim()));
+  const list = h2 && h2.nextElementSibling && /^(OL|UL)$/.test(h2.nextElementSibling.tagName) ? h2.nextElementSibling : null;
+  const refs = list ? [...list.querySelectorAll('li')].map((li, i) => { const a = li.querySelector('a[href]'); return { n: i + 1, url: a ? a.href : '', title: (a || li).textContent.trim() }; }) : [];
+  if (h2) { h2.remove(); list?.remove(); }
+  art.querySelectorAll('a').forEach(a => { const m = a.textContent.trim().match(/^\[(\d+)\]$/); if (!m) return; const r = refs[+m[1] - 1]; if (r && r.url) a.href = r.url; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.title = r ? r.title : ''; a.classList.add('rs-ref'); });
+  const host = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return ''; } };
+  const pubs = [...new Set(refs.map(r => host(r.url)).filter(Boolean))];
+  const items = refs.map(r => `<li id="ref-${r.n}">${r.url ? `<a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">${esc(r.title)}</a> <span style="color:var(--ink3)">· ${esc(host(r.url))}</span>` : esc(r.title)}</li>`).join('');
+  art.insertAdjacentHTML('beforeend', `<section class="feed-attribution" style="margin-top:2.5em"><h3>Sources &amp; attribution</h3><dl><div><dt>Published</dt><dd class="fa-strong">${esc(d.date || '')}</dd></div><div><dt>Author</dt><dd class="fa-name">${esc(d.author || 'Infiniti Research')}</dd></div><div><dt>Publisher</dt><dd>Canton Signals · Infiniti Markets LLC</dd></div><div><dt>Sources cited</dt><dd>${pubs.length ? esc(pubs.join(', ')) : 'None listed'}</dd></div></dl>${items ? `<ol style="margin:0 0 18px;padding-left:20px;list-style:decimal;color:var(--ink3);font-size:12px;line-height:1.7">${items}</ol>` : ''}<p class="feed-dmca-note">Full attribution under the Digital Millennium Copyright Act (DMCA), 17 U.S.C. § 512: this research is published by Canton Signals, owned and published by Infiniti Markets LLC. It cites the publishers named above, links to their original work by reference number, and reproduces no protected expression beyond brief factual reference and in-line attribution. All rights in the underlying sources remain with their publishers; nothing here implies endorsement by or affiliation with them. Rights holders may request correction, update or removal at <a href="mailto:Infiniiti@w3ai.io">Infiniiti@w3ai.io</a>.</p></section>`);
 }
 function research(sub) {
   if (!loadSpotlights() && sub && sub.startsWith('spotlight-')) { view.innerHTML = '<p class="src">Loading article…</p>'; return; }
@@ -1087,10 +1100,9 @@ function research(sub) {
   if (d) {
     view.innerHTML = `<div class="eyebrow"><a href="#/research">Research</a> / ${esc(d.kind)}</div><h1>${esc(d.title)}</h1>
     <p class="lede">${esc(d.author)} · ${esc(d.date)}</p>
-    ${d.kind === 'Deep Dive' ? '' : `<div style="margin:-6px 0 18px"><button class="action-btn primary" type="button" id="rsPdf" disabled>Download PDF ↓</button></div>`}
     <article class="rs-article"><p class="src">Loading article…</p></article>`;
     const art = view.querySelector('.rs-article');
-    fetch(CIH.abs(d.file) + '?v=3').then(r => { if (!r.ok) throw 0; return r.text(); }).then(h => { art.innerHTML = window.CantonImages?.html(h) || h; const pb = view.querySelector('#rsPdf'); if (pb) { pb.disabled = false; pb.onclick = () => window.CantonPDF?.doc({ title: esc(d.title), kicker: `Canton Signals · ${esc(d.kind)}`, subtitle: esc(d.desc || ''), meta: [esc(d.author || 'Infiniti Research'), esc(d.date || ''), esc(d.sector || '')], body: art.innerHTML }); } art.querySelectorAll('a[href^="http"]').forEach(a => { a.target = '_blank'; a.rel = 'noopener noreferrer'; }); }).catch(() => { art.innerHTML = '<p class="src">The article could not be loaded. Refresh to try again.</p>'; });
+    fetch(CIH.abs(d.file) + '?v=3').then(r => { if (!r.ok) throw 0; return r.text(); }).then(h => { art.innerHTML = window.CantonImages?.html(h) || h; researchAttribution(art, d); art.querySelectorAll('a[href^="http"]').forEach(a => { a.target = '_blank'; a.rel = 'noopener noreferrer'; }); }).catch(() => { art.innerHTML = '<p class="src">The article could not be loaded. Refresh to try again.</p>'; });
     return;
   }
   view.innerHTML = `<div class="eyebrow">Research signals</div><h1>Research</h1><p class="lede">Published long-form research on the Canton Network and institutional tokenization.</p>
