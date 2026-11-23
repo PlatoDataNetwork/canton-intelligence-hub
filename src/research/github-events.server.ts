@@ -1,9 +1,8 @@
 import { gh } from "./github-sync.server";
 import { eventToRow, hashId, GITHUB_RESYNC_MS } from "./feed-sync.server";
-import { DAILY_GITHUB_MS, GITHUB_JOB_BUDGET_MS, githubPool, selectGithubDue } from "./github-policy";
+import { DAILY_GITHUB_MS, GITHUB_JOB_BUDGET_MS, githubPool, isCantonRepo, selectGithubDue } from "./github-policy";
 import { readGithubAccounts } from "./github-inventory.server";
 import { githubPageComplete } from "./github-events-policy";
-import repoNames from "./github-repos.json";
 
 type Event = Parameters<typeof eventToRow>[0];
 type State = { synced?: Record<string, string>; attempted?: Record<string, string>; pages?: Record<string, number>; kinds?: Record<string, "orgs" | "users">; heads?: Record<string, string>; nextHeads?: Record<string, string> };
@@ -35,7 +34,6 @@ export async function runGithubEventsSync(deadline = Date.now() + GITHUB_JOB_BUD
   const developers = new Set(owners.filter((owner) => owner.developer).map((owner) => owner.login));
   const freshness = (login: string) => developers.has(login) ? DAILY_GITHUB_MS : GITHUB_RESYNC_MS;
   const due = selectGithubDue(owners.map((o) => o.login), synced, attempted, Date.now(), freshness, 12);
-  const cantonRepos = new Set(repoNames.map((name) => name.toLowerCase()));
   const map = new Map(owners.map((o) => [o.login, o]));
   const results = await githubPool(due, async (login) => {
     const owner = map.get(login);
@@ -49,7 +47,7 @@ export async function runGithubEventsSync(deadline = Date.now() + GITHUB_JOB_BUD
       if (response.status === 404 && !kinds[login]) { kind = "users"; response = await gh(path(kind), deadline - 400); }
       if (!response.ok) throw new Error(`GitHub events ${login} [${response.status}]: ${(await response.text()).slice(0, 200)}`);
       const events = await response.json() as Event[];
-      const rows = events.filter((event) => !owner.developer || cantonRepos.has(event.repo?.name?.toLowerCase() ?? ""))
+      const rows = events.filter((event) => isCantonRepo(event.repo?.name))
         .map((event) => githubEventRow(event, owner)).filter((row) => row !== null);
       if (rows.length) {
         const { error: writeError } = await db.from("feed_items").upsert(rows as never, { onConflict: "id" });

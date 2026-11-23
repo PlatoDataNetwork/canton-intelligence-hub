@@ -99,3 +99,6 @@
 - [x] Extended scripts/algolia-sync.mjs with intelligence stories (931 from the snapshot) and 23 site pages; fixed research docs source (now the public/canton/research catalogs); synced 9,043 records.
 - [x] Verified in the preview: typing, groups, keyboard open, see-all, mobile drawer.
 - [x] Rewards marketplace inside site at /rewards
+
+## GitHub Signals: Canton-only repos (Bryan, 23 Nov 2026)
+- [x] Only repos with Canton evidence become GitHub Signals; removed ~20k unrelated signals (e.g. Microsoft). Live site needs publish.

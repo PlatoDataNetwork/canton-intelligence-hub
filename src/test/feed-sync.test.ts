@@ -69,9 +69,13 @@ describe("GitHub feed sync", () => {
     expect(dueOwners(owners, synced, now).map((o) => o.login)).toEqual(["b"]);
   });
   it("turns a push into a dated contribution card for the owning project", () => {
-    const row = eventToRow({ id: "1", type: "PushEvent", created_at: "2026-11-12T09:00:00Z", repo: { name: "a/x" }, payload: { ref: "refs/heads/main", size: 2, commits: [{ message: "fix\nbody" }, { message: "feat" }] } }, owners[0]!);
-    expect(row?.title).toBe("a/x: 2 commits pushed to main");
+    const row = eventToRow({ id: "1", type: "PushEvent", created_at: "2026-11-12T09:00:00Z", repo: { name: "canton-network/splice" }, payload: { ref: "refs/heads/main", size: 2, commits: [{ message: "fix\nbody" }, { message: "feat" }] } }, owners[0]!);
+    expect(row?.title).toBe("canton-network/splice: 2 commits pushed to main");
     expect(row?.project_ids).toEqual(["pa"]);
     expect(row?.published_at).toBe("2026-11-12T09:00:00Z");
+  });
+  it("drops pushes to repositories unrelated to Canton", () => {
+    const row = eventToRow({ id: "2", type: "PushEvent", created_at: "2026-11-12T09:00:00Z", repo: { name: "microsoft/vscode" }, payload: { ref: "refs/heads/main", size: 1, commits: [] } }, owners[0]!);
+    expect(row).toBeNull();
   });
 });

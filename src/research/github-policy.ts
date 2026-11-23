@@ -1,5 +1,12 @@
 import accounts from "./github-accounts.json";
 import sources from "./feed-sources.json";
+import cantonRepos from "./github-canton-repos.json";
+
+const CANTON_REPOS = new Set<string>(cantonRepos);
+/** Only repositories with Canton evidence (scripts/github-canton-repos.py) may become GitHub Signals. */
+export function isCantonRepo(name: string | undefined | null) {
+  return !!name && CANTON_REPOS.has(name.toLowerCase());
+}
 
 export const DAILY_GITHUB_MS = 23 * 60 * 60_000;
 export const GITHUB_RETRY_MS = 60 * 60_000;

@@ -2,7 +2,7 @@
    daily public GitHub activity for every connected account into feed_items. */
 import sources from "./feed-sources.json";
 import { scanCantonFeed, type FeedProject } from "./feed.server";
-import { githubOwners, githubPool } from "./github-policy";
+import { githubOwners, githubPool, isCantonRepo } from "./github-policy";
 
 type GhOwner = { login: string; projectIds: string[] };
 type Row = { id: string; url: string; title: string; description: string; host: string; source_type: string; project_ids: string[]; published_at: string | null; meta: Record<string, unknown> };
@@ -34,7 +34,7 @@ export function dueOwners(owners: GhOwner[], synced: Record<string, string>, now
 
 type GhEvent = { id: string; type: string; created_at: string; repo: { name: string }; payload: any };
 export function eventToRow(e: GhEvent, owner: GhOwner): Row | null {
-  const repo = e.repo?.name; if (!repo) return null;
+  const repo = e.repo?.name; if (!repo || !isCantonRepo(repo)) return null;
   const base = { host: "github.com", source_type: "github", project_ids: owner.projectIds, published_at: e.created_at, meta: { repo, event: e.type, login: owner.login } };
   const p = e.payload || {};
   if (e.type === "PushEvent") {

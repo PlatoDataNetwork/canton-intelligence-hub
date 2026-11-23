@@ -4,7 +4,7 @@
 // every account is refreshed at least once a day. The live github-owner route reads
 // through the same table, keeping overlays and the directory under 24h old.
 import repoNames from "./github-repos.json";
-import { DAILY_GITHUB_MS, GITHUB_JOB_BUDGET_MS, githubOwners, githubPool, selectGithubDue } from "./github-policy";
+import { DAILY_GITHUB_MS, GITHUB_JOB_BUDGET_MS, githubOwners, githubPool, isCantonRepo, selectGithubDue } from "./github-policy";
 import { readGithubAccounts } from "./github-inventory.server";
 
 export const OWNER_LOGIN = /^[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})$/;
@@ -217,7 +217,7 @@ export async function runRepoSync(deadline = Date.now() + GITHUB_JOB_BUDGET_MS):
       if (!payload) return { n, ok: false };
       // New pushes to a tracked Canton repository become Signal Feed signals.
       const pushed = String(payload["pushed"] ?? ""), before = prev.get(n.toLowerCase());
-      if (pushed && (before === undefined || Date.parse(pushed) > (Date.parse(before) || 0))) {
+      if (pushed && isCantonRepo(n) && (before === undefined || Date.parse(pushed) > (Date.parse(before) || 0))) {
         const owner = n.split("/")[0]?.toLowerCase() ?? "";
         const { error } = await supabaseAdmin.from("feed_items").upsert({ id: hashId(`ghrepo:${n.toLowerCase()}:${pushed}`), url: `${payload["url"] ?? `https://github.com/${n}`}/commits`, title: `${n}: new commits pushed`, description: String(payload["description"] ?? "").slice(0, 400), host: "github.com", source_type: "github", project_ids: owners.get(owner) ?? [], published_at: pushed, meta: { repo: n, event: "RepoPush", login: owner, via: "repo-sync" } }, { onConflict: "id" });
         if (error) throw error;
