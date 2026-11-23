@@ -144,7 +144,27 @@ export async function processItems(request: Request, opts: { resume?: boolean; b
     const status = needsReview(impact, v) ? "review" : "published";
     const { error } = await db.from("intel_articles").upsert({ slug, title: o.headline, summary: o.summary ?? "", body: o.body, category: CATEGORIES.includes(o.category as never) ? o.category : "Ecosystem & Markets", verification: v, impact, entities: (o.entities ?? []).slice(0, 12), sources, item_ids: [it.id, ...support.map((r: any) => r.id)], status, published_at: now.toISOString(), updated_at: now.toISOString() }, { onConflict: "slug", ignoreDuplicates: true });
     await db.from("intel_items").update({ status: error ? "error" : "used", relevance: "relevant", article_slug: slug }).eq("id", it.id);
-    if (!error) status === "review" ? review++ : published++;
+    if (!error) { status === "review" ? review++ : published++; if (status === "published") await publishToFeed({ slug, title: o.headline, summary: o.summary ?? "", body: o.body, category: CATEGORIES.includes(o.category as never) ? o.category! : "Ecosystem & Markets", verification: v, impact, entities: (o.entities ?? []).slice(0, 12), sources, published_at: now.toISOString() }); }
   }
   return done({ published, review, rejected });
+}
+
+type FeedArticle = { slug: string; title: string; summary: string; body: string; category: string; verification: string; impact: string; entities: string[]; sources: { name?: string; url: string; published_at?: string | null }[]; published_at: string };
+/** Mirrors a published V2 article into the Canton Signal Feed (source "Infiniti") with a ready article row. */
+export async function publishToFeed(a: FeedArticle) {
+  const url = `https://canton.w3ai.io/signals-v2/${a.slug}`;
+  const lead = a.sources[0];
+  const links = a.sources.map((s) => ({ source: s.name || hostOf(s.url), url: s.url }));
+  const markdown = `${a.body}\n\n**Original sources:** ${links.map((l) => `[${l.source}](${l.url})`).join(" · ")}`;
+  const item = { id: hashId("infiniti:" + a.slug), url, title: a.title, description: a.summary, host: "canton.w3ai.io", source_type: "muse", project_ids: [], published_at: a.published_at,
+    meta: { muse: true, generator: "infiniti", kind: "intelligence", slug: a.slug, source_name: lead?.name || "Infiniti", source_url: lead?.url || null, source_links: links, intel: { category: a.category, verification: a.verification, impact: a.impact, entities: a.entities } } };
+  const article = { url, status: "ok", error: null, attempts: 1, article: { title: a.title, description: a.summary, language: "en", sourceUrl: lead?.url, publisher: lead?.name, statusCode: 200, publishedTime: a.published_at, modifiedTime: a.published_at, author: "Infiniti Research", markdown, truncated: false, rewritten: true, muse: true } };
+  await db.from("feed_items").upsert(item, { onConflict: "id" });
+  await db.from("feed_articles").upsert(article, { onConflict: "url" });
+}
+
+export async function backfillFeed() {
+  const { data } = await db.from("intel_articles").select("slug,title,summary,body,category,verification,impact,entities,sources,published_at").eq("status", "published");
+  for (const a of data ?? []) await publishToFeed(a);
+  return data?.length ?? 0;
 }

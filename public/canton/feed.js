@@ -8,7 +8,7 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
   const ARTICLE_API = /(^|\.)w3ai\.io$/.test(location.hostname) ? 'https://canton-ecosystem-compass.lovable.app/api/public/canton-article' : '/api/public/canton-article';
   const CACHE_KEY = 'ci-canton-feed-v1', ARTICLE_CACHE_KEY = 'ci-canton-articles-v2';
   let C = null, root = null, controller = null, articleController = null, articleFor = '';
-  const state = { items: [], q: '', source: '', project: '', topic: '', time: '', selected: '', limit: 60, loading: false, error: '', cursor: 0, lastRefresh: 0, scanned: 0, total: 0, article: null, articleLoading: false, articleError: '' };
+  const state = { items: [], q: '', source: '', project: '', topic: '', cat: '', ver: '', imp: '', time: '', selected: '', limit: 60, loading: false, error: '', cursor: 0, lastRefresh: 0, scanned: 0, total: 0, article: null, articleLoading: false, articleError: '' };
   const $ = (s, el = root) => el && el.querySelector(s);
   const esc = value => C.esc(value);
   /* Inline SVG so the refresh mark never depends on a system glyph fallback. */
@@ -50,7 +50,8 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
     age: row.published_at || '', published: row.published_at || '', kind: row.source_type === 'muse' ? 'muse' : row.source_type === 'news' ? 'news' : row.source_type === 'github' ? 'github' : 'web', sourceType: row.source_type === 'github' ? 'github' : 'web',
     projectIds: Array.isArray(row.project_ids) ? row.project_ids.filter(id => C.P[id]) : [], origin: 'live', fetchedAt: row.fetched_at || '', repo: row.meta?.repo || '', meta: row.meta || null,
   });
-  const srcName = item => { const id = (item.projectIds || [])[0]; return (id && C.P[id] && C.P[id].name) || item.host || 'Source'; };
+  const intelOf = item => (item.meta && item.meta.generator === 'infiniti' && item.meta.intel) || null;
+  const srcName = item => { if (intelOf(item)) return 'Infiniti'; const id = (item.projectIds || [])[0]; return (id && C.P[id] && C.P[id].name) || item.host || 'Source'; };
   // Original-publisher attribution: prefer the source Muse supplied, else the feed host.
   function attrOf(item) {
     const meta = item.meta || {};
@@ -267,6 +268,7 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
       if (q && !`${item.title} ${item.description} ${item.host} ${(item.projectIds || []).map(id => C.P[id]?.name || '').join(' ')}`.toLowerCase().includes(q)) return false;
       if (state.source) {
         const [kind, val] = state.source.split(':'), gh = item.sourceType === 'github' || item.kind === 'github';
+        if (kind === 'gen' && !intelOf(item)) return false;
         if (kind === 'type' && (val === 'github') !== gh) return false;
         if (kind === 'gh' && !(gh && (item.projectIds || []).includes(val))) return false;
         if (kind === 'web' && (gh || !(item.projectIds || []).includes(val))) return false;
@@ -277,6 +279,10 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
       if (state.project === '__network' && (item.projectIds || []).length) return false;
       if (state.project && state.project !== '__network' && !(item.projectIds || []).includes(state.project)) return false;
       if (state.topic && topicOf(item) !== state.topic) return false;
+      const intel = intelOf(item);
+      if (state.cat && intel?.category !== state.cat) return false;
+      if (state.ver && intel?.verification !== state.ver) return false;
+      if (state.imp && intel?.impact !== state.imp) return false;
       if (span && (!dateOf(item) || now - dateOf(item) > span)) return false;
       return true;
     });
@@ -319,7 +325,7 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
       <div class="feed-story-byline"><span class="feed-source-dot"></span><b>${esc(srcName(item))}</b><span>·</span><span>${esc(kindLabel(item))}</span><span>·</span><span>${esc(item.kind === 'github' ? stamp(item) : relative(item) || 'Date unavailable')}</span><span class="feed-story-links"><a class="feed-source-link" href="${esc(safeHref(location.origin + '/intelligence/' + slugOf(item)))}" target="_blank" rel="noopener" title="Open this signal on its own page">Open ↗</a><a class="feed-source-link" href="${esc(safeHref(item.url))}" target="_blank" rel="noopener noreferrer">Source ↗</a></span></div>
       ${item.description ? `<p class="feed-summary">${linkifyUrls(esc(summary))}</p>` : ''}
       <section class="feed-full-article"><div id="feedArticleBody"></div></section>
-      <section class="feed-meta-grid"><div><span>Topic</span><b>${esc(topicOf(item))}</b></div><div><span>Provenance</span><b>${esc(provenance)}</b></div><div class="wide"><span>${projects.length ? 'Related projects' : 'Scope'}</span><div class="feed-meta-chips">${projectChips(item, 12)}</div></div></section>
+      <section class="feed-meta-grid">${intelOf(item) ? `<div><span>Category</span><b>${esc(intelOf(item).category)}</b></div><div><span>Verification</span><b>${esc(intelOf(item).verification)}</b></div><div><span>Impact</span><b>${esc(intelOf(item).impact)}</b></div><div><span>Provenance</span><b>Infiniti original analysis of the cited sources</b></div>${(intelOf(item).entities || []).length ? `<div class="wide"><span>Involved</span><div class="feed-meta-chips">${intelOf(item).entities.map(e => `<span class="feed-chip">${esc(e)}</span>`).join('')}</div></div>` : ''}` : `<div><span>Topic</span><b>${esc(topicOf(item))}</b></div><div><span>Provenance</span><b>${esc(provenance)}</b></div>`}<div class="wide"><span>${projects.length ? 'Related projects' : 'Scope'}</span><div class="feed-meta-chips">${projectChips(item, 12)}</div></div></section>
       <section class="feed-attribution"><h3>Sources, Attribution &amp; Disclaimer</h3><dl><div><dt>Published</dt><dd class="fa-strong">${esc(stamp(item, true))}</dd></div><div><dt>Source</dt><dd class="fa-name">${esc(attr.sourceName)}</dd></div><div><dt>Publisher</dt><dd>${attr.publisherHost ? `<a href="${esc(safeHref(attr.sourceUrl || 'https://' + attr.publisherHost))}" target="_blank" rel="noopener noreferrer">${esc(attr.publisherLabel || attr.publisherHost)}</a>` : 'The publisher did not list a web address.'}</dd></div><div><dt>Source page</dt><dd>${attr.sourceUrl || item.url ? `<a id="feedCanonicalUrl" href="${esc(safeHref(attr.sourceUrl || item.url))}" target="_blank" rel="noopener noreferrer">${esc(attr.sourceUrl || item.url)}</a>` : "The feed did not publish this signal's article address."}</dd></div>${attr.links.length > 0 ? `<div><dt>Cited sources</dt><dd>${attr.links.map((l, i) => `${i > 0 ? ' · ' : ''}<a href="${esc(safeHref(l.url))}" target="_blank" rel="noopener noreferrer">${esc(l.source || l.url)}</a>`).join('')}</dd></div>` : ''}</dl>${item.kind === 'muse' && !attr.sourceUrl ? '<p class="feed-dmca-note">Original publisher article links were not supplied with this briefing.</p>' : ''}<p class="feed-dmca-note">Full attribution under the Digital Millennium Copyright Act (DMCA), 17 U.S.C. § 512: this signal is published by Canton Signals, owned and published by Infiniti Markets LLC, and summarizes the reporting of the publishers named above, links to their original work where an address is supplied, and reproduces no protected expression beyond brief factual reference and in-line attribution (“according to ${esc(attr.sourceName)}”). All rights in the underlying reporting remain with the publishers listed; nothing here implies endorsement by or affiliation with them. Rights holders may request correction, update or removal at <a href="mailto:Infiniiti@w3ai.io">Infiniiti@w3ai.io</a>.</p><p class="feed-dmca-note"><strong>Disclaimer:</strong> For information only; not investment, legal or tax advice. Canton Signals and Infiniti Markets LLC are independent and not affiliated with the Global Synchronizer Foundation or Digital Asset. Check the original sources before relying on any figure.</p></section>
     </article>`;
   }
@@ -327,6 +333,7 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
     return `<button type="button" class="feed-item ${state.selected === item.id ? 'on' : ''}" data-feed-id="${esc(item.id)}" aria-pressed="${state.selected === item.id}">
       <span class="feed-item-meta"><time datetime="${esc(item.published || '')}">${esc(stamp(item))}</time><b>${esc(srcName(item))}</b></span>
       <span class="feed-item-title">${esc(item.title)}</span>
+      ${intelOf(item) ? `<span class="feed-item-tags" style="display:flex;flex-wrap:wrap;gap:5px;margin-top:6px">${[intelOf(item).category, intelOf(item).verification, intelOf(item).impact + ' impact'].filter(Boolean).map((t, i) => `<span style="font-size:11.5px;padding:1px 7px;border:1px solid ${i ? 'var(--line)' : 'currentColor'};border-radius:999px;color:${i ? 'var(--ink3)' : 'var(--ink)'};font-weight:${i ? 400 : 600}">${esc(t)}</span>`).join('')}</span>` : ''}
       ${item.description ? `<span class="feed-item-desc">${linkifyUrls(esc(item.description))}</span>` : ''}
     </button>`;
   }
@@ -342,13 +349,13 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
   }
   function paint() {
     if (!root || !root.isConnected) return;
-    if (wantSlug) { const hit = state.items.find(i => slugOf(i) === wantSlug); if (hit) { state.selected = hit.id; if (!filtered().some(i => i.id === hit.id)) { state.q = state.source = state.project = state.topic = state.time = ''; } wantSlug = ''; } }
+    if (wantSlug) { const hit = state.items.find(i => slugOf(i) === wantSlug); if (hit) { state.selected = hit.id; if (!filtered().some(i => i.id === hit.id)) { state.q = state.source = state.project = state.topic = state.cat = state.ver = state.imp = state.time = ''; } wantSlug = ''; } }
     const rows = filtered();
     if (!rows.some(i => i.id === state.selected)) state.selected = rows[0]?.id || '';
     const selected = rows.find(i => i.id === state.selected) || null;
     $('#feedCount').textContent = `${rows.length} of ${state.items.length} signals · showing ${Math.min(state.limit, rows.length)}`;
     const clearBtn = $('.feed-clear-btn');
-    if (clearBtn) clearBtn.disabled = !(state.q || state.source || state.project || state.topic || state.time);
+    if (clearBtn) clearBtn.disabled = !(state.q || state.source || state.project || state.topic || state.cat || state.ver || state.imp || state.time);
     $('#feedList').innerHTML = rows.length ? rows.slice(0, state.limit).map(listItem).join('') + (rows.length > state.limit ? `<button type="button" class="feed-show-more" data-feed-more>Show ${Math.min(60, rows.length - state.limit)} more signals</button>` : '') : '<div class="feed-no-results"><h3>No signals match these filters</h3><p>Try a wider time range or clear the company and topic filters.</p><button type="button" class="action-btn" data-feed-clear>Clear filters</button></div>';
     $('#feedDetail').innerHTML = detail(selected);
     const nextArticle = selected?.id || '';
@@ -376,12 +383,12 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
     const ghIds = new Set(state.items.filter(i => i.kind === 'github').flatMap(i => i.projectIds || []));
     (C.GH_PROJECTS || []).forEach(id => ghIds.add(id));
     const ghProjects = [...ghIds].filter(id => C.P[id]).map(id => C.P[id]).sort(byName);
-    const sources = ['type:web', 'type:github', 'host:canton.network', ...webProjects.map(p => 'web:' + p.id), ...ghProjects.map(p => 'gh:' + p.id)];
+    const sources = ['gen:infiniti', 'type:web', 'type:github', 'host:canton.network', ...webProjects.map(p => 'web:' + p.id), ...ghProjects.map(p => 'gh:' + p.id)];
     const projectIds = [...new Set(state.items.flatMap(i => i.projectIds || []))].filter(id => C.P[id]).sort((a, b) => C.P[a].name.localeCompare(C.P[b].name));
     if (state.source && !sources.includes(state.source)) state.source = '';
     if (state.project && state.project !== '__network' && !projectIds.includes(state.project)) state.project = '';
     const opt = (v, label) => `<option value="${esc(v)}"${v === state.source ? ' selected' : ''}>${esc(label)}</option>`;
-    $('#feedSource').innerHTML = opt('', 'All sources') + opt('type:web', 'All websites & news') + opt('type:github', 'All GitHub activity') + opt('host:canton.network', 'Canton Network')
+    $('#feedSource').innerHTML = opt('', 'All sources') + opt('gen:infiniti', 'Infiniti') + opt('type:web', 'All websites & news') + opt('type:github', 'All GitHub activity') + opt('host:canton.network', 'Canton Network')
       + `<optgroup label="Registry websites">${webProjects.map(p => opt('web:' + p.id, capLabel(p.name))).join('')}</optgroup>`
       + `<optgroup label="GitHub repositories">${ghProjects.map(p => opt('gh:' + p.id, `${capLabel(p.name)} — GitHub`)).join('')}</optgroup>`;
     $('#feedProject').innerHTML = '<option value="">Registry</option><option value="__network">Canton</option>' + projectIds.map(id => `<option value="${esc(id)}"${id === state.project ? ' selected' : ''}>${esc(C.P[id].name)}</option>`).join('');
@@ -396,13 +403,13 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
   }
   function bind() {
     $('#feedSearch').addEventListener('input', e => { state.q = e.target.value; state.limit = 60; paint(); });
-    [['feedSource', 'source'], ['feedProject', 'project'], ['feedTopic', 'topic'], ['feedTime', 'time']].forEach(([id, key]) => $('#' + id).addEventListener('change', e => { state[key] = e.target.value; state.limit = 60; paint(); }));
+    [['feedSource', 'source'], ['feedProject', 'project'], ['feedTopic', 'topic'], ['feedCat', 'cat'], ['feedVer', 'ver'], ['feedImp', 'imp'], ['feedTime', 'time']].forEach(([id, key]) => $('#' + id).addEventListener('change', e => { state[key] = e.target.value; state.limit = 60; paint(); }));
     root.addEventListener('pointerover', e => { const b = e.target.closest('.feed-item[data-feed-id]'); if (b) prefetchArticle(state.items.find(i => i.id === b.dataset.feedId)); });
     root.addEventListener('click', e => {
       const story = e.target.closest('[data-feed-id]');
       if (story) { wantSlug = ''; state.selected = story.dataset.feedId; paint(); if (window.innerWidth < 900) $('#feedDetail').scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
       if (e.target.closest('[data-feed-more]')) { state.limit += 60; paint(); return; }
-      if (e.target.closest('[data-feed-clear]')) { state.q = ''; state.source = ''; state.project = ''; state.topic = ''; state.time = ''; $('#feedSearch').value = ''; $('#feedSource').value = ''; $('#feedProject').value = ''; $('#feedTopic').value = ''; $('#feedTime').value = ''; paint(); return; }
+      if (e.target.closest('[data-feed-clear]')) { state.q = ''; state.source = ''; state.project = ''; state.topic = ''; state.cat = ''; state.ver = ''; state.imp = ''; state.time = ''; $('#feedSearch').value = ''; ['#feedCat', '#feedVer', '#feedImp'].forEach(id => { const el = $(id); if (el) el.value = ''; }); $('#feedSource').value = ''; $('#feedProject').value = ''; $('#feedTopic').value = ''; $('#feedTime').value = ''; paint(); return; }
       if (e.target.closest('[data-feed-full]')) { setFull(!fullView); return; }
       if (e.target.closest('#feedRefresh')) { refresh(); return; }
       if (e.target.closest('[data-article-retry]')) { loadArticle(state.items.find(i => i.id === state.selected), true); return; }
@@ -423,7 +430,7 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
       <div class="feed-provenance"><span id="feedCoverage"></span><span>Only Canton Network and project-registry matches are included.</span></div>
       <div class="feed-notice" id="feedNotice" role="status" hidden></div>
       <div class="feed-workspace">
-        <section class="feed-stream" aria-label="Signal headlines"><div class="feed-controls"><label class="feed-search"><span aria-hidden="true">⌕</span><input type="search" id="feedSearch" placeholder="Search headlines, companies or sources" value="${esc(state.q)}" aria-label="Search signal headlines"></label><div class="feed-filter-grid"><select id="feedSource" aria-label="Filter by source"></select><select id="feedProject" aria-label="Filter by registry company"></select><select id="feedTopic" aria-label="Filter by topic"><option value="">All topics</option>${['Ecosystem', 'Product', 'Partnerships', 'Funding', 'Regulation', 'Security'].map(t => `<option value="${t}"${state.topic === t ? ' selected' : ''}>${t}</option>`).join('')}</select><select id="feedTime" aria-label="Filter by time"><option value="">Any time</option><option value="day"${state.time === 'day' ? ' selected' : ''}>Last 24 hours</option><option value="week"${state.time === 'week' ? ' selected' : ''}>Last 7 days</option><option value="month"${state.time === 'month' ? ' selected' : ''}>Last 30 days</option></select></div><div class="feed-count"><span id="feedCount" aria-live="polite"></span><button type="button" class="feed-clear-btn" data-feed-clear title="Clear all filters">Clear filters</button></div></div><div class="feed-list" id="feedList"></div></section>
+        <section class="feed-stream" aria-label="Signal headlines"><div class="feed-controls"><label class="feed-search"><span aria-hidden="true">⌕</span><input type="search" id="feedSearch" placeholder="Search headlines, companies or sources" value="${esc(state.q)}" aria-label="Search signal headlines"></label><div class="feed-filter-grid"><select id="feedSource" aria-label="Filter by source"></select><select id="feedProject" aria-label="Filter by registry company"></select><select id="feedTopic" aria-label="Filter by topic"><option value="">All topics</option>${['Ecosystem', 'Product', 'Partnerships', 'Funding', 'Regulation', 'Security'].map(t => `<option value="${t}"${state.topic === t ? ' selected' : ''}>${t}</option>`).join('')}</select><select id="feedCat" aria-label="Filter by all categories"><option value="">All categories</option>${['Breaking News', 'Institutional Adoption', 'Tokenization & RWA', 'Canton Network', 'Governance & CIP', 'Developer & Technology', 'Regulatory Intelligence', 'Ecosystem & Markets', 'Research & Analysis'].map(t => `<option value="${esc(t)}"${state.cat === t ? ' selected' : ''}>${esc(t)}</option>`).join('')}</select><select id="feedVer" aria-label="Filter by any verification"><option value="">Any verification</option>${['Official source', 'Corroborated', 'Single source'].map(t => `<option value="${esc(t)}"${state.ver === t ? ' selected' : ''}>${esc(t)}</option>`).join('')}</select><select id="feedImp" aria-label="Filter by any impact"><option value="">Any impact</option>${['High', 'Medium', 'Low'].map(t => `<option value="${esc(t)}"${state.imp === t ? ' selected' : ''}>${esc(t)}</option>`).join('')}</select><select id="feedTime" aria-label="Filter by time"><option value="">Any time</option><option value="day"${state.time === 'day' ? ' selected' : ''}>Last 24 hours</option><option value="week"${state.time === 'week' ? ' selected' : ''}>Last 7 days</option><option value="month"${state.time === 'month' ? ' selected' : ''}>Last 30 days</option></select></div><div class="feed-count"><span id="feedCount" aria-live="polite"></span><button type="button" class="feed-clear-btn" data-feed-clear title="Clear all filters">Clear filters</button></div></div><div class="feed-list" id="feedList"></div></section>
         <aside class="feed-detail" id="feedDetail" aria-label="Selected signal"></aside>
       </div>
       <div class="feed-ticker" id="feedTicker"></div>
