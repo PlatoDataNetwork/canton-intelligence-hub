@@ -406,16 +406,8 @@ html[data-theme=light] .site-hero::after { background: radial-gradient(ellipse a
   .site-actions .site-pill { padding: 0 12px; letter-spacing: .1em; }
 }
 
-/* Header links on wide screens; hamburger + drawer on smaller ones */
-.site-nav-links { display: none; align-items: center; gap: 4px; min-width: 0; flex: 1; justify-content: center; }
-.site-nav-links > a { padding: 8px 10px; font-size: 14px; color: var(--s-ink2); white-space: nowrap; border-radius: 8px; }
-.site-nav-links > a:hover, .site-nav-links > a.active { color: var(--s-ink); }
+/* Hamburger + drawer at every size; no inline header links */
 .site-burger { display: grid; }
-@media (min-width: 1240px) {
-  .site-nav-links { display: flex; }
-  .site-burger { display: none; }
-}
-@media (min-width: 1240px) and (max-width: 1440px) { .site-nav-links > a { padding: 8px 7px; font-size: 13px; } }
 .site-drawer-backdrop { position: fixed; inset: 0; background: rgb(0 0 0 / .55); z-index: 65; animation: site-fade-in .2s ease; }
 .site-drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(320px, 86vw); display: grid; align-content: start; padding: 96px 24px 24px; background: var(--s-bg); border-left: 1px solid var(--s-line); z-index: 66; overflow-y: auto; animation: site-slide-in .25s ease; }
 .site-drawer > a { padding: 14px 4px; font-size: 16px; color: var(--s-ink2); border-bottom: 1px solid var(--s-line); }
