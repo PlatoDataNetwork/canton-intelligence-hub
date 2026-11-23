@@ -687,8 +687,8 @@ html[data-theme=light] .ci-host .pc-analyse:hover{background:#e6ff6a;box-shadow:
 .ci-host .feed-article-truncated{padding:10px;border:1px solid var(--line2);border-radius:8px;color:var(--ink3);font-size:11px}
 .ci-host .feed-attribution{margin-top:24px;padding:18px;border:1px solid var(--line2);border-radius:10px;background:var(--panel)}
 .ci-host .feed-attribution h3{margin-bottom:18px;font:600 11px var(--mono);letter-spacing:.14em;text-transform:uppercase}
-.ci-host .feed-attribution .fa-strong{color:var(--ink);font-size:14px}
-.ci-host .feed-attribution .fa-name{color:var(--ink);font-size:14px;font-weight:700}
+.ci-host .feed-attribution .fa-strong{color:var(--ink);font-size:12px}
+.ci-host .feed-attribution .fa-name{color:var(--ink);font-size:12px;font-weight:700}
 .ci-host .feed-dmca-note{margin:0;padding-top:18px;border-top:1px solid var(--line);color:var(--ink3);font-size:12px;line-height:1.75}
 .ci-host .feed-attribution dl{display:grid;gap:12px;margin:0 0 18px}
 .ci-host .feed-attribution dl>div{display:grid;gap:3px}
@@ -1154,8 +1154,8 @@ html[data-theme=light] .ci-host .pc-analyse:hover{background:#e6ff6a;box-shadow:
 .ci-host .feed-article-truncated{padding:10px;border:1px solid var(--line2);border-radius:8px;color:var(--ink3);font-size:11px}
 .ci-host .feed-attribution{margin-top:24px;padding:18px;border:1px solid var(--line2);border-radius:10px;background:var(--panel)}
 .ci-host .feed-attribution h3{margin-bottom:18px;font:600 11px var(--mono);letter-spacing:.14em;text-transform:uppercase}
-.ci-host .feed-attribution .fa-strong{color:var(--ink);font-size:14px}
-.ci-host .feed-attribution .fa-name{color:var(--ink);font-size:14px;font-weight:700}
+.ci-host .feed-attribution .fa-strong{color:var(--ink);font-size:12px}
+.ci-host .feed-attribution .fa-name{color:var(--ink);font-size:12px;font-weight:700}
 .ci-host .feed-dmca-note{margin:0;padding-top:18px;border-top:1px solid var(--line);color:var(--ink3);font-size:12px;line-height:1.75}
 .ci-host .feed-attribution dl{display:grid;gap:12px;margin:0 0 18px}
 .ci-host .feed-attribution dl>div{display:grid;gap:3px}
