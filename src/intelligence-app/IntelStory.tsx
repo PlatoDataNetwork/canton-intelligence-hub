@@ -97,8 +97,9 @@ export function IntelStory({ slug, story, preloaded, resolved }: { slug: string;
   return (
     <div className="site ai-site">
       <div className={item ? "intel-story-layout site-sec" : "site-sec"}>
+      <div className="intel-story-main">
+      <p className="intel-back"><Link to="/app/intelligence">← All intelligence</Link></p>
       <article>
-        <p className="site-p" style={{ marginBottom: 28 }}><Link to="/app/intelligence">← All intelligence</Link></p>
         {item === undefined && <BriefingLoader />}
         {item && (
           <>
@@ -134,6 +135,7 @@ export function IntelStory({ slug, story, preloaded, resolved }: { slug: string;
           </>
         )}
       </article>
+      </div>
       {item && related.length > 0 && (
         <aside className="intel-related" aria-label="Related intelligence">
           <h2>Related intelligence</h2>
