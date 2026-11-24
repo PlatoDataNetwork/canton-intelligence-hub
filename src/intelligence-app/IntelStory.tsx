@@ -1,4 +1,4 @@
-import { Link, useNavigate } from "@tanstack/react-router";
+import { Link } from "@tanstack/react-router";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { feedSlug } from "@/lib/feed-slug";
 import { stripFeedPrefix, stripLeadFeedLine } from "@/lib/feed-stamp";
@@ -63,8 +63,6 @@ export function IntelStory({ slug, story, preloaded, resolved }: { slug: string;
   const [item, setItem] = useState<Item | null | undefined>(story ?? undefined);
   const [article, setArticle] = useState<Article | null>(preloaded);
   const [artErr, setArtErr] = useState("");
-  const navigate = useNavigate();
-  useEffect(() => { if (item === null || artErr) navigate({ to: "/app/intelligence", replace: true }); }, [item, artErr, navigate]);
   useEffect(() => {
     let live = true;
     if (story) { setItem(story); return; }
@@ -80,7 +78,7 @@ export function IntelStory({ slug, story, preloaded, resolved }: { slug: string;
     setArticle(null); setArtErr("");
     fetch(articleApi(), { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ url: item.url }) })
       .then(async (r) => { const d = await r.json().catch(() => null); if (!r.ok || !d?.article?.markdown) throw new Error(d?.error || "The full article could not be retrieved."); return d.article as Article; })
-      .then((a) => live && setArticle(a)).catch((e) => live && setArtErr(e.message));
+      .then((a) => live && setArticle(a)).catch(() => live && setArtErr("the full rewrite for this signal is not available yet. The summary and source are shown below."));
     return () => { live = false; };
   }, [item]);
 

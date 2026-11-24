@@ -419,7 +419,7 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
     try { await loadSynced(); state.lastRefresh = Date.now(); paint();
     } finally { state.loading = false; controller = null; paintChrome(); }
     // A story link that no longer matches any story falls back to the feed list.
-    setTimeout(() => { if (wantSlug && root && root.isConnected) { wantSlug = ''; if (C && C.go) C.go('#/feed'); else paint(); } }, 3000);
+    setTimeout(() => { if (wantSlug && root && root.isConnected) { wantSlug = ''; if (C && C.go) C.go('#/feed'); else paint(); } }, 15000);
   }
   function bind() {
     $('#feedSearch').addEventListener('input', e => { state.q = e.target.value; state.limit = 60; paint(); });
