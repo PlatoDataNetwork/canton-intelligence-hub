@@ -110,10 +110,10 @@ export async function processItems(request: Request, opts: { resume?: boolean; b
   if (state.pausedReason && !opts.resume) return { skipped: "paused", reason: state.pausedReason };
   if (state.lockUntil && state.lockUntil > now.getTime()) return { skipped: "locked" };
   const save = (v: object) => db.from("feed_sync_state").upsert({ key: "intel-process", value: v, updated_at: new Date().toISOString() });
-  await save({ lockUntil: now.getTime() + 5 * 60_000 });
+  await save({ lockUntil: now.getTime() + 55_000 });
   const done = async (r: Record<string, unknown>, extra: object = {}) => { await save({ lockUntil: 0, lastRun: now.toISOString(), lastResult: r, ...extra }); return r; };
 
-  const { data: items } = await db.from("intel_items").select("id,source_id,url,title,summary,published_at,intel_sources(name,website,priority)").eq("status", "new").order("published_at", { ascending: false, nullsFirst: false }).limit(opts.batch ?? 6);
+  const { data: items } = await db.from("intel_items").select("id,source_id,url,title,summary,published_at,intel_sources(name,website,priority)").eq("status", "new").order("published_at", { ascending: false, nullsFirst: false }).limit(opts.batch ?? 1);
   if (!items?.length) return done({ skipped: "nothing new" });
   const gw = (await import("@/lib/server/ai-gateway")).aiGateway();
   if (!gw) return done({ error: "AI not configured" });
