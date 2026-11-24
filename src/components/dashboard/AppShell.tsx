@@ -11,6 +11,15 @@ import { readOverview } from '@/components/evidence-atlas/overview-adapter';
 import type { AtlasData } from '@/components/evidence-atlas/data';
 import { isAtlasOverview } from '@/components/evidence-atlas/overview-routes';
 import { GithubRefresh } from './GithubRefresh';
+import { IntroVideoOverlay } from "@/components/site/IntroVideo";
+import teaserVideo from "@/assets/canton-signals-intro-1080.mp4.asset.json";
+import deepdiveVideo from "@/assets/canton-deepdive.mp4.asset.json";
+
+/** Sidebar entries that play a video in place instead of opening a page. */
+const VIDEO_ITEMS: Record<string, { src: string; shareUrl: string }> = {
+  teaser: { src: teaserVideo.url, shareUrl: "https://canton.w3ai.io/video" },
+  deepdive: { src: deepdiveVideo.url, shareUrl: "https://canton.w3ai.io/deepdive" },
+};
 
 const LEGACY_PATHS: Record<string, string> = { spotlight: "showcase" };
 
@@ -41,6 +50,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const hostRef = useRef<HTMLDivElement>(null);
   const [legacyOn, setLegacyOn] = useState(!native);
+  const [clip, setClip] = useState<string | null>(null);
 
   useEffect(() => {
     if (!atlasOverview || !hostRef.current) return;
@@ -101,10 +111,17 @@ export function AppShell({ children }: { children: ReactNode }) {
             <div key={group}>
               {gi > 0 && <hr />}
               {items.map(([key, label]) => (
+                VIDEO_ITEMS[key] ? (
+                  <button key={key} type="button" onClick={() => { setMobileOpen(false); setClip(key); }} title={label} className="ci-nav">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" dangerouslySetInnerHTML={{ __html: NAV_ICONS[key] ?? "" }} />
+                    <span>{label}</span>
+                  </button>
+                ) : (
                 <a key={key} href={"/app" + (key ? "/" + key : "")} onClick={go(key)} title={label} className={`ci-nav${active === key ? " on" : ""}`} aria-current={active === key ? "page" : undefined}>
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" dangerouslySetInnerHTML={{ __html: NAV_ICONS[key] ?? "" }} />
                   <span>{label}</span>
                 </a>
+                )
               ))}
             </div>
           ))}
@@ -132,6 +149,9 @@ export function AppShell({ children }: { children: ReactNode }) {
         {native && <div className="ci-page">{children}</div>}
       </div>
       <AgentFab />
+      {clip && VIDEO_ITEMS[clip] && (
+        <IntroVideoOverlay open onClose={() => setClip(null)} src={VIDEO_ITEMS[clip].src} shareUrl={VIDEO_ITEMS[clip].shareUrl} />
+      )}
     </div>
   );
 }

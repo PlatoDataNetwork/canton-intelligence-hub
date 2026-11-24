@@ -6,7 +6,7 @@ export const NAV_GROUPS: Array<[string, Array<[string, string]>]> = [
   ['Analytics', [['divergence', 'Divergence'], ['github', 'GitHub'], ['developers', 'Developers']]],
   ['Signals & Events', [['adoption', 'Adoption'], ['intelligence', 'Intelligence'], ['calendar', 'Calendar'], ['community', 'Community']]],
   ['Research', [['research', 'Research'], ['whitepapers', 'Whitepapers']]],
-  ['Provenance', [['deck', 'Deck'], ['coverage', 'Sources'], ['method', 'Methodology']]],
+  ['Provenance', [['deck', 'Deck'], ['teaser', 'Teaser'], ['deepdive', 'DeepDive'], ['coverage', 'Sources'], ['method', 'Methodology']]],
 ];
 
 /** Inline SVG bodies (24x24, stroke) for each menu item. */
@@ -39,6 +39,8 @@ export const NAV_ICONS: Record<string, string> = {
   community: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
   coverage: '<path d="m16 6 4 14"/><path d="M12 6v14"/><path d="M8 8v12"/><path d="M4 4v16"/>',
   deck: '<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4"/><path d="M8 21h8"/><path d="m10 7 5 3-5 3z"/>',
+  teaser: '<circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4z"/>',
+  deepdive: '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m10 9 5 3-5 3z"/><path d="M2 9h20"/>',
   roadmap: '<path d="M3 6h4l3 4h4l3-4h4"/><circle cx="5" cy="18" r="2"/><circle cx="12" cy="18" r="2"/><circle cx="19" cy="18" r="2"/><path d="M5 16v-6M12 16v-6M19 16v-6"/>',
   analyst: '<path d="M21 14a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M12 7.2 13 9.7l2.5 1-2.5 1-1 2.5-1-2.5L8.5 10.7 11 9.7z"/>',
   rewards: '<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/>',
