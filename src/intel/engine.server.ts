@@ -164,7 +164,7 @@ export async function publishToFeed(a: FeedArticle) {
   const url = `https://canton.w3ai.io/signals-v2/${a.slug}`;
   const lead = a.sources[0];
   const links = a.sources.map((s) => ({ source: s.name || hostOf(s.url), url: s.url }));
-  const markdown = `${a.body}\n\n**Original sources:** ${links.map((l) => `[${l.source}](${l.url})`).join(" · ")}`;
+  const markdown = a.body; // sources live in the attribution box, never repeated in the body
   const item = { id: hashId("infiniti:" + a.slug), url, title: a.title, description: a.summary, host: "canton.w3ai.io", source_type: "muse", project_ids: [], published_at: a.published_at,
     meta: { muse: true, generator: "infiniti", kind: "intelligence", slug: a.slug, source_name: lead?.name || "Infiniti", source_url: lead?.url || null, source_links: links, intel: { category: a.category, verification: a.verification, impact: a.impact, entities: a.entities } } };
   const article = { url, status: "ok", error: null, attempts: 1, article: { title: a.title, description: a.summary, language: "en", sourceUrl: lead?.url, publisher: lead?.name, statusCode: 200, publishedTime: a.published_at, modifiedTime: a.published_at, author: "Infiniti Research", markdown, truncated: false, rewritten: true, muse: true } };

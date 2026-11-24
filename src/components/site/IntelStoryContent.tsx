@@ -49,13 +49,13 @@ export function inline(s: string): ReactNode[] {
   let last = 0, m: RegExpExecArray | null, k = 0;
   while ((m = re.exec(s))) {
     if (m.index > last) out.push(s.slice(last, m.index));
-    if (m[1]) out.push(<a key={k++} href={m[2]} target="_blank" rel="noopener noreferrer">{m[1]}</a>);
+    if (m[1]) out.push(<a key={k++} href={m[2]} target="_blank" rel="nofollow noopener noreferrer">{m[1]}</a>);
     else if (m[3]) out.push(<strong key={k++}>{m[3]}</strong>);
     else {
       const raw = m[4] ?? "";
       const trail = raw.match(/[.,;:!?)\]]+$/)?.[0] ?? "";
       const url = raw.slice(0, raw.length - trail.length);
-      out.push(<a key={k++} href={url.startsWith("www.") ? `https://${url}` : url} target="_blank" rel="noopener noreferrer">{url}</a>);
+      out.push(<a key={k++} href={url.startsWith("www.") ? `https://${url}` : url} target="_blank" rel="nofollow noopener noreferrer">{url}</a>);
       if (trail) out.push(trail);
     }
     last = re.lastIndex;
@@ -77,6 +77,7 @@ export function Markdown({ text, skip }: { text: string; skip: string }) {
   for (const raw of text.replace(/\r/g, "").split("\n")) {
     const line = raw.trim();
     const last = blocks[blocks.length - 1];
+    if (/^(\*\*)?Original sources:/i.test(line)) continue;
     if (!line) { blocks.push({ kind: "p", text: "" }); continue; }
     const h = line.match(/^(#{1,6})\s+(.*)$/);
     if (h) { if ((h[2] ?? "").trim() !== skip.trim()) blocks.push({ kind: (h[1] ?? "").length <= 2 ? "h2" : "h3", text: h[2] ?? "" }); continue; }
@@ -126,9 +127,9 @@ export function IntelStoryContent({ item, article, artErr, headingLevel = 1 }: {
         <dl>
           <div><dt>Published</dt><dd className="strong">{stamp(item.published_at || item.fetched_at)}</dd></div>
           <div><dt>Source</dt><dd className="name">{a.sourceName}</dd></div>
-          <div><dt>Publisher</dt><dd>{a.publisherHost ? <a href={a.sourceUrl || `https://${a.publisherHost}`} target="_blank" rel="noopener noreferrer">{a.publisherLabel}</a> : "The publisher did not list a web address."}</dd></div>
-          <div className="wide"><dt>Source page</dt><dd>{a.sourceUrl || item.url ? <a href={a.sourceUrl || item.url} target="_blank" rel="noopener noreferrer">{a.sourceUrl || item.url}</a> : "The feed did not publish this signal's article address."}</dd></div>
-          {a.links.length > 0 && <div className="wide"><dt>Cited sources</dt><dd>{a.links.map((l, i) => <span key={l.url}>{i > 0 && " · "}<a href={l.url} target="_blank" rel="noopener noreferrer">{l.source || l.url}</a></span>)}</dd></div>}
+          <div><dt>Publisher</dt><dd>{a.publisherHost ? <a href={a.sourceUrl || `https://${a.publisherHost}`} target="_blank" rel="nofollow noopener noreferrer">{a.publisherLabel}</a> : "The publisher did not list a web address."}</dd></div>
+          <div className="wide"><dt>Source page</dt><dd>{a.sourceUrl || item.url ? <a href={a.sourceUrl || item.url} target="_blank" rel="nofollow noopener noreferrer">{a.sourceUrl || item.url}</a> : "The feed did not publish this signal's article address."}</dd></div>
+          {a.links.length > 0 && <div className="wide"><dt>Cited sources</dt><dd>{a.links.map((l, i) => <span key={l.url}>{i > 0 && " · "}<a href={l.url} target="_blank" rel="nofollow noopener noreferrer">{l.source || l.url}</a></span>)}</dd></div>}
         </dl>
         ); })()}
         {item.source_type === "muse" && !attributionOf(item).sourceUrl && <p className="dmca">Original publisher article links were not supplied with this briefing.</p>}
