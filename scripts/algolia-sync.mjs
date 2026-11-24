@@ -95,7 +95,7 @@ for (const s of intel) {
     name: s.title,
     desc: String(s.description || '').slice(0, 300),
     stars: 0,
-    href: '/intelligence/' + slugOf(s.title),
+    href: '/feed/' + slugOf(s.title),
   });
 }
 
@@ -110,7 +110,7 @@ const PAGES = [
   ['/', 'Home', 'Canton Signals overview'],
   ['/about', 'About', 'About Canton Signals'],
   ['/research', 'Research', 'Research articles and deep dives'],
-  ['/intelligence', 'Intelligence', 'Signal feed stories and briefings'],
+  ['/feed', 'Intelligence', 'Signal feed stories and briefings'],
   ['/projects', 'Projects', 'Project Registry'],
   ['/signals', 'Signals', 'Canton Signals'],
   ['/api-docs', 'API', 'API documentation'],

@@ -1,5 +1,8 @@
-import { createFileRoute, redirect } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
+import { meta } from "@/components/site/SiteLayout";
+import { IntelligencePage } from "@/components/site/IntelligencePage";
 
 export const Route = createFileRoute("/feed")({
-  beforeLoad: () => { throw redirect({ to: "/intelligence", statusCode: 301 }); },
+  head: () => meta("Intelligence Archive — Canton Signals", "The latest Canton Network intelligence: filter signals by source, signal type and date, with grid and list views."),
+  component: () => <IntelligencePage />,
 });

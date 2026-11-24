@@ -1,6 +1,6 @@
 // @ts-nocheck — imported CIP code, kept close to the source project.
 // Shared branded fallback images for CIP Signal Feed (/community) and CIP
-// Intelligence (/intelligence). Both feeds render the SAME news rows from
+// Intelligence (/feed). Both feeds render the SAME news rows from
 // `intelligence_feed`, so they MUST share the same publisher logic — when
 // you change one, change the other by editing this file.
 const coinbaseLogo = "/canton/img/cip/feed-fallback-coinbase.webp";

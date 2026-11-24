@@ -1,8 +1,6 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { meta } from "@/components/site/SiteLayout";
-import { IntelligencePage } from "@/components/site/IntelligencePage";
+import { createFileRoute, redirect } from "@tanstack/react-router";
 
+/* Old address: the signal archive now lives at /feed. */
 export const Route = createFileRoute("/intelligence")({
-  head: () => meta("Intelligence Archive — Canton Signals", "The latest Canton Network intelligence: filter signals by source, signal type and date, with grid and list views."),
-  component: () => <IntelligencePage />,
+  beforeLoad: () => { throw redirect({ to: "/feed", statusCode: 301 }); },
 });

@@ -151,7 +151,7 @@ async function runTool(
         .sort((a, b) => b.s - a.s)
         .slice(0, p.data.limit ?? 8);
       const stories = scored.map(({ r }) => {
-        const storyUrl = `https://canton.w3ai.io/intelligence/${feedSlug(r.title || "")}`;
+        const storyUrl = `https://canton.w3ai.io/feed/${feedSlug(r.title || "")}`;
         cite(r.title || "Signal", storyUrl);
         return {
           title: r.title,

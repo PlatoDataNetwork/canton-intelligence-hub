@@ -1,7 +1,7 @@
 // @ts-nocheck
 // article-summary — fetches the linked article, strips HTML, and asks
 // Lovable AI for a tight summary + CIP-flavored analysis. Used by the
-// "Ask CIP" drawer on /intelligence and /community.
+// "Ask CIP" drawer on /feed and /community.
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers":

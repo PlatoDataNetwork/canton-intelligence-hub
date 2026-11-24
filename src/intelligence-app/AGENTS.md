@@ -1,1 +1,1 @@
-- This module backs Terminal `/app/intelligence` only, kept apart from the public `/intelligence` pages so edits to one never break the other; story pages canonicalize to the public URL to avoid duplicate SEO.
+- This module backs Terminal `/app/intelligence` only, kept apart from the public `/feed` pages so edits to one never break the other; story pages canonicalize to the public URL to avoid duplicate SEO.

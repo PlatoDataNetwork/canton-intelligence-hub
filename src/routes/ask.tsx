@@ -42,7 +42,7 @@ function AskPage() {
               <aside className="intel-related owa-related" aria-label="Related intelligence">
                 <h2>Related intelligence</h2>
                 {related.map((r) => (
-                  <Link key={r.id} to="/intelligence/$slug" params={{ slug: feedSlug(r.title || "") }} className="intel-related-item">
+                  <Link key={r.id} to="/feed/$slug" params={{ slug: feedSlug(r.title || "") }} className="intel-related-item">
                     <div className="irc-meta"><span>{r.host || "Source"}</span><span>{KIND[r.source_type] || r.source_type}</span></div>
                     <b>{r.title}</b>
                     {r.description && <p>{r.description}</p>}

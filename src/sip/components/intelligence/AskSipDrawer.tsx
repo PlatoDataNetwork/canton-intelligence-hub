@@ -1,5 +1,5 @@
 // @ts-nocheck — imported CIP code, kept close to the source project.
-// Right-side overlay drawer used by /intelligence and /community when the
+// Right-side overlay drawer used by /feed and /community when the
 // user clicks "Ask CIP" on a feed card. Stacks under the navbar and shows:
 //   • Article meta (title, source, link)
 //   • Live CIPX Index sentiment gauge + $CIP token price (always in sync

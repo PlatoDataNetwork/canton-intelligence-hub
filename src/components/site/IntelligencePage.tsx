@@ -110,7 +110,7 @@ export function IntelligencePage({ app = false }: { app?: boolean }) {
   const active = kinds.length + hosts.length + (range !== "all" ? 1 : 0) + (from || to ? 1 : 0) + (q ? 1 : 0);
   const reset = () => { setKinds([]); setHosts([]); setRange("all"); setFrom(""); setTo(""); setQ(""); setHostQ(""); };
   const week = items.filter((i) => Date.now() - +new Date(dateOf(i)) < 7 * 864e5).length;
-  const href = (i: Item) => `${app ? "/app" : ""}/intelligence/${slugOf(i.title)}`;
+  const href = (i: Item) => `${app ? "/app" : ""}/feed/${slugOf(i.title)}`;
   const Meta = ({ i }: { i: Item }) => (
     <div className="intel-meta"><span className="intel-tag">{KIND[i.source_type] || i.source_type}</span><span className="intel-host">{i.host}</span><span className="intel-dot">·</span><time dateTime={dateOf(i)}>{short(dateOf(i))} ET</time></div>
   );
