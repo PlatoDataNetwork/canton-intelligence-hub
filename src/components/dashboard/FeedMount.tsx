@@ -33,5 +33,5 @@ export function FeedMount({ slug }: { slug?: string }) {
     return () => { live = false; el.removeEventListener("click", onClick); window.CantonFeed?.destroy(); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
-  return <main ref={ref}><section className="feed-page" aria-busy="true"><h1>Canton Signal Feed</h1><p className="lede">Loading Infiniti Briefings…</p></section></main>;
+  return <main ref={ref}><section className="feed-page" aria-busy="true" aria-label="Loading signals"><div className="research-loading"><span className="loader"></span></div></section></main>;
 }
