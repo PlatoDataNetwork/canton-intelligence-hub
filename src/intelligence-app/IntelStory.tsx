@@ -1,3 +1,4 @@
+import { BriefingLoader } from "@/components/BriefingLoader";
 import { Link } from "@tanstack/react-router";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { feedSlug } from "@/lib/feed-slug";
@@ -98,7 +99,7 @@ export function IntelStory({ slug, story, preloaded, resolved }: { slug: string;
       <div className={item ? "intel-story-layout site-sec" : "site-sec"}>
       <article>
         <p className="site-p" style={{ marginBottom: 28 }}><Link to="/app/intelligence">← All intelligence</Link></p>
-        {item === undefined && <p className="site-p">Loading signal…</p>}
+        {item === undefined && <BriefingLoader />}
         {item && (
           <>
             <div className="site-eyebrow">{KIND[item.source_type] || item.source_type}</div>
@@ -106,7 +107,7 @@ export function IntelStory({ slug, story, preloaded, resolved }: { slug: string;
             <p className="site-p"><strong>Canton Signals. Infiniti Markets. {etStamp(item.published_at || item.fetched_at)}</strong></p>
             {stripFeedPrefix(item.description) && <p className="site-p" style={{ fontSize: 17 }}>{inline(stripFeedPrefix(item.description))}</p>}
             <div style={{ marginTop: 24 }}>
-              {!article && !artErr && <div aria-busy="true" aria-label="Loading article" style={{ display: "grid", gap: 12 }}>{[100, 94, 97, 60].map((w) => <i key={w} style={{ display: "block", height: 12, width: `${w}%`, borderRadius: 6, background: "var(--s-line)", opacity: 0.5 }} />)}</div>}
+              {!article && !artErr && <BriefingLoader />}
               {article && <Markdown text={stripLeadFeedLine(article.markdown)} skip={item.title} />}
               {article?.truncated && <p className="site-p">This source was too long to show in full. Open the original for the complete page.</p>}
             </div>

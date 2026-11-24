@@ -667,3 +667,9 @@ html:not([data-theme=light]) {
 .blog-pages button{min-width:38px;height:38px;padding:0 12px;border:1px solid var(--s-line,#232327);border-radius:999px;background:var(--s-panel,#111113);color:var(--s-ink,#f2f2ee);cursor:pointer}
 .blog-pages button[aria-current=page]{background:var(--s-accent,#e6ff6a);border-color:var(--s-accent,#e6ff6a);color:#0b0b0c}
 .blog-pages button:disabled{opacity:.4;cursor:default}
+
+.cs-loading{display:flex;align-items:center;gap:14px;padding:22px 0;color:var(--muted-foreground)}
+.cs-loading b{color:var(--foreground);font-weight:600}
+.cs-loading p{margin:3px 0 0;font-size:12px;opacity:.8}
+.cs-loader{width:22px;height:22px;border:2px solid var(--border);border-top-color:var(--primary);border-radius:50%;animation:cs-spin .8s linear infinite;flex:none}
+@keyframes cs-spin{to{transform:rotate(360deg)}}

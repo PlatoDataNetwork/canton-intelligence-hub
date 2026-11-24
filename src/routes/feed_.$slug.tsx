@@ -1,3 +1,4 @@
+import { BriefingLoader } from "@/components/BriefingLoader";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import { SiteLayout } from "@/components/site/SiteLayout";
@@ -111,7 +112,7 @@ function Story() {
       <div className={item ? "intel-story-layout site-sec" : ""}>
       <article className={item ? "" : "site-sec"} style={item ? undefined : { maxWidth: 780, margin: "0 auto" }}>
         <p className="site-p" style={{ marginBottom: 28 }}><Link to="/feed">← All intelligence</Link></p>
-        {item === undefined && <p className="site-p">Loading signal…</p>}
+        {item === undefined && <BriefingLoader />}
         {item === null && (<><h1 className="site-h1" style={{ textAlign: "left" }}>Signal not found</h1><p className="site-p">This signal is no longer in the feed. <Link to="/feed">Browse the latest signals</Link>.</p></>)}
         {item && (
           <>
