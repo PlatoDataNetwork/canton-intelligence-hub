@@ -1,0 +1,1 @@
+Public v1 API (`src/routes/api/public/v1/*`) reads the bundled analyst snapshot via `src/lib/public-api/data.ts` (shared with MCP tools) and requires a self-serve `csk_` key: only SHA-256 hashes are stored in `api_keys`, quotas enforced atomically by the service-role-only `api_consume` RPC; keeps the API cheap and abuse-limited without login.

@@ -8,7 +8,7 @@
   "mcp": {
     "server": {
       "name": "canton-infiniti",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "title": "Canton Infiniti"
     },
     "tools": [
@@ -109,6 +109,143 @@
         "name": "ecosystem_stats",
         "title": "Ecosystem statistics",
         "description": "Headline counts for the Canton ecosystem snapshot: projects, GitHub coverage, Canton pages, news and category breakdown.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {},
+          "additionalProperties": false
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "get_project_sources",
+        "title": "Project evidence sources",
+        "description": "Evidence sources (website, socials, GitHub) for one project, each with an evidence status. Mirrors GET /v1/projects/{id}/sources.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "project_id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 120,
+              "description": "Registry id, e.g. 'digital-asset'."
+            }
+          },
+          "required": [
+            "project_id"
+          ],
+          "additionalProperties": false
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "get_project_repos",
+        "title": "Project GitHub repositories",
+        "description": "Public GitHub accounts and top repositories for one project. Mirrors GET /v1/projects/{id}/repos.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "project_id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 120,
+              "description": "Registry id, e.g. 'digital-asset'."
+            }
+          },
+          "required": [
+            "project_id"
+          ],
+          "additionalProperties": false
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "get_project_activity",
+        "title": "Project development activity",
+        "description": "Visible GitHub activity for one project over a period. An indicator only, not proof of deployment. Mirrors GET /v1/projects/{id}/activity.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "project_id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 120
+            },
+            "period": {
+              "default": "30d",
+              "type": "string",
+              "enum": [
+                "7d",
+                "30d",
+                "90d",
+                "365d"
+              ]
+            }
+          },
+          "required": [
+            "project_id"
+          ],
+          "additionalProperties": false
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "list_changes",
+        "title": "Recent ecosystem changes",
+        "description": "Signals ingested after a given time (default: last 24h). Mirrors GET /v1/changes.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "since": {
+              "description": "ISO-8601 time.",
+              "type": "string",
+              "format": "date-time",
+              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+            },
+            "limit": {
+              "default": 30,
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            }
+          },
+          "additionalProperties": false
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "dataset_metadata",
+        "title": "Dataset metadata",
+        "description": "Snapshot time, record counts, categories, license and evidence statuses. Mirrors GET /v1/datasets/metadata.",
         "annotations": {
           "readOnlyHint": true,
           "idempotentHint": true,

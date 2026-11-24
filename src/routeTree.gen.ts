@@ -119,6 +119,16 @@ import { Route as ApiPublicIntelCollectRouteImport } from './routes/api/public/i
 import { Route as ApiPublicIntelDiscoverRouteImport } from './routes/api/public/intel/discover'
 import { Route as ApiPublicIntelProcessRouteImport } from './routes/api/public/intel/process'
 import { Route as ApiPublicSipFnRouteImport } from './routes/api/public/sip.$fn'
+import { Route as ApiPublicV1ChangesRouteImport } from './routes/api/public/v1/changes'
+import { Route as ApiPublicV1HealthRouteImport } from './routes/api/public/v1/health'
+import { Route as ApiPublicV1KeysRouteImport } from './routes/api/public/v1/keys'
+import { Route as ApiPublicV1OpenapiDotjsonRouteImport } from './routes/api/public/v1/openapi[.]json'
+import { Route as ApiPublicV1DatasetsMetadataRouteImport } from './routes/api/public/v1/datasets.metadata'
+import { Route as ApiPublicV1ProjectsIndexRouteImport } from './routes/api/public/v1/projects.index'
+import { Route as ApiPublicV1ProjectsProjectIdIndexRouteImport } from './routes/api/public/v1/projects.$projectId.index'
+import { Route as ApiPublicV1ProjectsProjectIdActivityRouteImport } from './routes/api/public/v1/projects.$projectId.activity'
+import { Route as ApiPublicV1ProjectsProjectIdReposRouteImport } from './routes/api/public/v1/projects.$projectId.repos'
+import { Route as ApiPublicV1ProjectsProjectIdSourcesRouteImport } from './routes/api/public/v1/projects.$projectId.sources'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -675,6 +685,63 @@ const ApiPublicSipFnRoute = ApiPublicSipFnRouteImport.update({
   path: '/api/public/sip/$fn',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicV1ChangesRoute = ApiPublicV1ChangesRouteImport.update({
+  id: '/api/public/v1/changes',
+  path: '/api/public/v1/changes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicV1HealthRoute = ApiPublicV1HealthRouteImport.update({
+  id: '/api/public/v1/health',
+  path: '/api/public/v1/health',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicV1KeysRoute = ApiPublicV1KeysRouteImport.update({
+  id: '/api/public/v1/keys',
+  path: '/api/public/v1/keys',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicV1OpenapiDotjsonRoute =
+  ApiPublicV1OpenapiDotjsonRouteImport.update({
+    id: '/api/public/v1/openapi.json',
+    path: '/api/public/v1/openapi.json',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiPublicV1DatasetsMetadataRoute =
+  ApiPublicV1DatasetsMetadataRouteImport.update({
+    id: '/api/public/v1/datasets/metadata',
+    path: '/api/public/v1/datasets/metadata',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiPublicV1ProjectsIndexRoute =
+  ApiPublicV1ProjectsIndexRouteImport.update({
+    id: '/api/public/v1/projects/',
+    path: '/api/public/v1/projects/',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiPublicV1ProjectsProjectIdIndexRoute =
+  ApiPublicV1ProjectsProjectIdIndexRouteImport.update({
+    id: '/api/public/v1/projects/$projectId/',
+    path: '/api/public/v1/projects/$projectId/',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiPublicV1ProjectsProjectIdActivityRoute =
+  ApiPublicV1ProjectsProjectIdActivityRouteImport.update({
+    id: '/api/public/v1/projects/$projectId/activity',
+    path: '/api/public/v1/projects/$projectId/activity',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiPublicV1ProjectsProjectIdReposRoute =
+  ApiPublicV1ProjectsProjectIdReposRouteImport.update({
+    id: '/api/public/v1/projects/$projectId/repos',
+    path: '/api/public/v1/projects/$projectId/repos',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiPublicV1ProjectsProjectIdSourcesRoute =
+  ApiPublicV1ProjectsProjectIdSourcesRouteImport.update({
+    id: '/api/public/v1/projects/$projectId/sources',
+    path: '/api/public/v1/projects/$projectId/sources',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -787,6 +854,16 @@ export interface FileRoutesByFullPath {
   '/api/public/intel/discover': typeof ApiPublicIntelDiscoverRoute
   '/api/public/intel/process': typeof ApiPublicIntelProcessRoute
   '/api/public/sip/$fn': typeof ApiPublicSipFnRoute
+  '/api/public/v1/changes': typeof ApiPublicV1ChangesRoute
+  '/api/public/v1/health': typeof ApiPublicV1HealthRoute
+  '/api/public/v1/keys': typeof ApiPublicV1KeysRoute
+  '/api/public/v1/openapi.json': typeof ApiPublicV1OpenapiDotjsonRoute
+  '/api/public/v1/datasets/metadata': typeof ApiPublicV1DatasetsMetadataRoute
+  '/api/public/v1/projects/': typeof ApiPublicV1ProjectsIndexRoute
+  '/api/public/v1/projects/$projectId/activity': typeof ApiPublicV1ProjectsProjectIdActivityRoute
+  '/api/public/v1/projects/$projectId/repos': typeof ApiPublicV1ProjectsProjectIdReposRoute
+  '/api/public/v1/projects/$projectId/sources': typeof ApiPublicV1ProjectsProjectIdSourcesRoute
+  '/api/public/v1/projects/$projectId/': typeof ApiPublicV1ProjectsProjectIdIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -897,6 +974,16 @@ export interface FileRoutesByTo {
   '/api/public/intel/discover': typeof ApiPublicIntelDiscoverRoute
   '/api/public/intel/process': typeof ApiPublicIntelProcessRoute
   '/api/public/sip/$fn': typeof ApiPublicSipFnRoute
+  '/api/public/v1/changes': typeof ApiPublicV1ChangesRoute
+  '/api/public/v1/health': typeof ApiPublicV1HealthRoute
+  '/api/public/v1/keys': typeof ApiPublicV1KeysRoute
+  '/api/public/v1/openapi.json': typeof ApiPublicV1OpenapiDotjsonRoute
+  '/api/public/v1/datasets/metadata': typeof ApiPublicV1DatasetsMetadataRoute
+  '/api/public/v1/projects': typeof ApiPublicV1ProjectsIndexRoute
+  '/api/public/v1/projects/$projectId/activity': typeof ApiPublicV1ProjectsProjectIdActivityRoute
+  '/api/public/v1/projects/$projectId/repos': typeof ApiPublicV1ProjectsProjectIdReposRoute
+  '/api/public/v1/projects/$projectId/sources': typeof ApiPublicV1ProjectsProjectIdSourcesRoute
+  '/api/public/v1/projects/$projectId': typeof ApiPublicV1ProjectsProjectIdIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -1010,6 +1097,16 @@ export interface FileRoutesById {
   '/api/public/intel/discover': typeof ApiPublicIntelDiscoverRoute
   '/api/public/intel/process': typeof ApiPublicIntelProcessRoute
   '/api/public/sip/$fn': typeof ApiPublicSipFnRoute
+  '/api/public/v1/changes': typeof ApiPublicV1ChangesRoute
+  '/api/public/v1/health': typeof ApiPublicV1HealthRoute
+  '/api/public/v1/keys': typeof ApiPublicV1KeysRoute
+  '/api/public/v1/openapi.json': typeof ApiPublicV1OpenapiDotjsonRoute
+  '/api/public/v1/datasets/metadata': typeof ApiPublicV1DatasetsMetadataRoute
+  '/api/public/v1/projects/': typeof ApiPublicV1ProjectsIndexRoute
+  '/api/public/v1/projects/$projectId/activity': typeof ApiPublicV1ProjectsProjectIdActivityRoute
+  '/api/public/v1/projects/$projectId/repos': typeof ApiPublicV1ProjectsProjectIdReposRoute
+  '/api/public/v1/projects/$projectId/sources': typeof ApiPublicV1ProjectsProjectIdSourcesRoute
+  '/api/public/v1/projects/$projectId/': typeof ApiPublicV1ProjectsProjectIdIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -1124,6 +1221,16 @@ export interface FileRouteTypes {
     | '/api/public/intel/discover'
     | '/api/public/intel/process'
     | '/api/public/sip/$fn'
+    | '/api/public/v1/changes'
+    | '/api/public/v1/health'
+    | '/api/public/v1/keys'
+    | '/api/public/v1/openapi.json'
+    | '/api/public/v1/datasets/metadata'
+    | '/api/public/v1/projects/'
+    | '/api/public/v1/projects/$projectId/activity'
+    | '/api/public/v1/projects/$projectId/repos'
+    | '/api/public/v1/projects/$projectId/sources'
+    | '/api/public/v1/projects/$projectId/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -1234,6 +1341,16 @@ export interface FileRouteTypes {
     | '/api/public/intel/discover'
     | '/api/public/intel/process'
     | '/api/public/sip/$fn'
+    | '/api/public/v1/changes'
+    | '/api/public/v1/health'
+    | '/api/public/v1/keys'
+    | '/api/public/v1/openapi.json'
+    | '/api/public/v1/datasets/metadata'
+    | '/api/public/v1/projects'
+    | '/api/public/v1/projects/$projectId/activity'
+    | '/api/public/v1/projects/$projectId/repos'
+    | '/api/public/v1/projects/$projectId/sources'
+    | '/api/public/v1/projects/$projectId'
   id:
     | '__root__'
     | '/'
@@ -1346,6 +1463,16 @@ export interface FileRouteTypes {
     | '/api/public/intel/discover'
     | '/api/public/intel/process'
     | '/api/public/sip/$fn'
+    | '/api/public/v1/changes'
+    | '/api/public/v1/health'
+    | '/api/public/v1/keys'
+    | '/api/public/v1/openapi.json'
+    | '/api/public/v1/datasets/metadata'
+    | '/api/public/v1/projects/'
+    | '/api/public/v1/projects/$projectId/activity'
+    | '/api/public/v1/projects/$projectId/repos'
+    | '/api/public/v1/projects/$projectId/sources'
+    | '/api/public/v1/projects/$projectId/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -1421,6 +1548,16 @@ export interface RootRouteChildren {
   ApiPublicIntelDiscoverRoute: typeof ApiPublicIntelDiscoverRoute
   ApiPublicIntelProcessRoute: typeof ApiPublicIntelProcessRoute
   ApiPublicSipFnRoute: typeof ApiPublicSipFnRoute
+  ApiPublicV1ChangesRoute: typeof ApiPublicV1ChangesRoute
+  ApiPublicV1HealthRoute: typeof ApiPublicV1HealthRoute
+  ApiPublicV1KeysRoute: typeof ApiPublicV1KeysRoute
+  ApiPublicV1OpenapiDotjsonRoute: typeof ApiPublicV1OpenapiDotjsonRoute
+  ApiPublicV1DatasetsMetadataRoute: typeof ApiPublicV1DatasetsMetadataRoute
+  ApiPublicV1ProjectsIndexRoute: typeof ApiPublicV1ProjectsIndexRoute
+  ApiPublicV1ProjectsProjectIdActivityRoute: typeof ApiPublicV1ProjectsProjectIdActivityRoute
+  ApiPublicV1ProjectsProjectIdReposRoute: typeof ApiPublicV1ProjectsProjectIdReposRoute
+  ApiPublicV1ProjectsProjectIdSourcesRoute: typeof ApiPublicV1ProjectsProjectIdSourcesRoute
+  ApiPublicV1ProjectsProjectIdIndexRoute: typeof ApiPublicV1ProjectsProjectIdIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -2195,6 +2332,76 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicSipFnRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/v1/changes': {
+      id: '/api/public/v1/changes'
+      path: '/api/public/v1/changes'
+      fullPath: '/api/public/v1/changes'
+      preLoaderRoute: typeof ApiPublicV1ChangesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/v1/health': {
+      id: '/api/public/v1/health'
+      path: '/api/public/v1/health'
+      fullPath: '/api/public/v1/health'
+      preLoaderRoute: typeof ApiPublicV1HealthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/v1/keys': {
+      id: '/api/public/v1/keys'
+      path: '/api/public/v1/keys'
+      fullPath: '/api/public/v1/keys'
+      preLoaderRoute: typeof ApiPublicV1KeysRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/v1/openapi.json': {
+      id: '/api/public/v1/openapi.json'
+      path: '/api/public/v1/openapi.json'
+      fullPath: '/api/public/v1/openapi.json'
+      preLoaderRoute: typeof ApiPublicV1OpenapiDotjsonRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/v1/datasets/metadata': {
+      id: '/api/public/v1/datasets/metadata'
+      path: '/api/public/v1/datasets/metadata'
+      fullPath: '/api/public/v1/datasets/metadata'
+      preLoaderRoute: typeof ApiPublicV1DatasetsMetadataRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/v1/projects/': {
+      id: '/api/public/v1/projects/'
+      path: '/api/public/v1/projects'
+      fullPath: '/api/public/v1/projects/'
+      preLoaderRoute: typeof ApiPublicV1ProjectsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/v1/projects/$projectId/': {
+      id: '/api/public/v1/projects/$projectId/'
+      path: '/api/public/v1/projects/$projectId'
+      fullPath: '/api/public/v1/projects/$projectId/'
+      preLoaderRoute: typeof ApiPublicV1ProjectsProjectIdIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/v1/projects/$projectId/activity': {
+      id: '/api/public/v1/projects/$projectId/activity'
+      path: '/api/public/v1/projects/$projectId/activity'
+      fullPath: '/api/public/v1/projects/$projectId/activity'
+      preLoaderRoute: typeof ApiPublicV1ProjectsProjectIdActivityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/v1/projects/$projectId/repos': {
+      id: '/api/public/v1/projects/$projectId/repos'
+      path: '/api/public/v1/projects/$projectId/repos'
+      fullPath: '/api/public/v1/projects/$projectId/repos'
+      preLoaderRoute: typeof ApiPublicV1ProjectsProjectIdReposRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/v1/projects/$projectId/sources': {
+      id: '/api/public/v1/projects/$projectId/sources'
+      path: '/api/public/v1/projects/$projectId/sources'
+      fullPath: '/api/public/v1/projects/$projectId/sources'
+      preLoaderRoute: typeof ApiPublicV1ProjectsProjectIdSourcesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -2366,6 +2573,20 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicIntelDiscoverRoute: ApiPublicIntelDiscoverRoute,
   ApiPublicIntelProcessRoute: ApiPublicIntelProcessRoute,
   ApiPublicSipFnRoute: ApiPublicSipFnRoute,
+  ApiPublicV1ChangesRoute: ApiPublicV1ChangesRoute,
+  ApiPublicV1HealthRoute: ApiPublicV1HealthRoute,
+  ApiPublicV1KeysRoute: ApiPublicV1KeysRoute,
+  ApiPublicV1OpenapiDotjsonRoute: ApiPublicV1OpenapiDotjsonRoute,
+  ApiPublicV1DatasetsMetadataRoute: ApiPublicV1DatasetsMetadataRoute,
+  ApiPublicV1ProjectsIndexRoute: ApiPublicV1ProjectsIndexRoute,
+  ApiPublicV1ProjectsProjectIdActivityRoute:
+    ApiPublicV1ProjectsProjectIdActivityRoute,
+  ApiPublicV1ProjectsProjectIdReposRoute:
+    ApiPublicV1ProjectsProjectIdReposRoute,
+  ApiPublicV1ProjectsProjectIdSourcesRoute:
+    ApiPublicV1ProjectsProjectIdSourcesRoute,
+  ApiPublicV1ProjectsProjectIdIndexRoute:
+    ApiPublicV1ProjectsProjectIdIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

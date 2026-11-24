@@ -673,3 +673,12 @@ html:not([data-theme=light]) {
 .cs-loading p{margin:3px 0 0;font-size:12px;opacity:.8}
 .cs-loader{width:22px;height:22px;border:2px solid var(--border);border-top-color:var(--primary);border-radius:50%;animation:cs-spin .8s linear infinite;flex:none}
 @keyframes cs-spin{to{transform:rotate(360deg)}}
+
+/* API key sign-up form on /api-docs */
+.site-keyform { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; max-width: 720px; }
+.site-keyform input { flex: 1 1 220px; background: var(--s-panel); border: 1px solid var(--s-line); border-radius: 12px; padding: 12px 14px; color: var(--s-ink); font: 500 14px Inter, system-ui, sans-serif; }
+.site-keyform input:focus { outline: 2px solid var(--s-lime); outline-offset: 1px; }
+.site-keyform .hp { position: absolute; left: -9999px; width: 1px; height: 1px; }
+.site-keyout { margin-top: 18px; max-width: 720px; border: 1px solid var(--s-lime); border-radius: 14px; padding: 16px 18px; background: var(--s-panel); }
+.site-keyout code { word-break: break-all; font-size: 14px; color: var(--s-ink); }
+.site-keyerr { margin-top: 14px; color: var(--s-ink2); }

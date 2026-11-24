@@ -1,11 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useState, type FormEvent } from "react";
 import { SiteLayout, meta } from "@/components/site/SiteLayout";
 
 export const Route = createFileRoute("/api-docs")({
   head: () =>
     meta(
       "API — Canton Signals",
-      "Public API and MCP server for Canton Signals: search the registry, pull the Signal Feed, ask the analyst.",
+      "Canton Open Intelligence API and MCP server: projects, sources, repos, activity and changes. Free API key, instant.",
     ),
   component: ApiDocs,
 });
@@ -15,6 +16,22 @@ const TOOLS = [
   ["get_project", "Full profile for one company: description, categories, homepage content, GitHub organisations and top repositories, social links.", "project"],
   ["list_projects", "List registry companies (id, name, categories), optionally filtered by category text.", "category"],
   ["ecosystem_stats", "Headline counts for the snapshot: projects, GitHub coverage, Canton pages, news and category breakdown.", "—"],
+  ["get_project_sources", "Evidence sources for one project (website, socials, GitHub), each with an evidence status.", "project_id"],
+  ["get_project_repos", "Public GitHub accounts and top repositories for one project.", "project_id"],
+  ["get_project_activity", "Visible GitHub activity over 7d / 30d / 90d / 365d. An indicator, not proof of deployment.", "project_id · period"],
+  ["list_changes", "Signals ingested after a given time — the live change feed.", "since · limit"],
+  ["dataset_metadata", "Snapshot time, record counts, categories, license and evidence statuses.", "—"],
+];
+
+const V1: [string, string, string][] = [
+  ["GET", "/v1/projects?category=&q=&page=&limit=", "Paginated project list (max 100 per page), filter by category or name."],
+  ["GET", "/v1/projects/{project_id}", "One project record: description, categories, roles, links, snapshot time, evidence status."],
+  ["GET", "/v1/projects/{project_id}/sources", "Evidence sources with status: verified-source / source-reported."],
+  ["GET", "/v1/projects/{project_id}/repos", "Public GitHub accounts, stars, languages, last push and top repositories."],
+  ["GET", "/v1/projects/{project_id}/activity?period=30d", "Visible development activity for 7d, 30d, 90d or 365d."],
+  ["GET", "/v1/changes?since=ISO-time&limit=", "Signals ingested after a time, oldest first; pass next_since to page forward."],
+  ["GET", "/v1/datasets/metadata", "Record counts, categories, license and snapshot time."],
+  ["GET", "/v1/health", "Service health. No key needed."],
 ];
 
 const ENDPOINTS: [string, string, string][] = [
@@ -38,14 +55,55 @@ function ApiDocs() {
         </h1>
         <p className="site-p">
           Everything Canton Signals shows on screen is available to you as well — the registry,
-          the Signal Feed, the analyst. No key, no signup, no rate-limit games. Just ask politely and cite
-          the source when you publish.
+          the Signal Feed, the analyst. The v1 API takes a free key you get instantly below — one form,
+          once, and it never expires.
         </p>
+      </section>
+
+      <GetKey />
+
+      <section className="site-sec" style={{ paddingTop: 20 }}>
+        <div className="site-eyebrow">REST API · v1</div>
+        <h2 className="site-h2">Canton Open Intelligence API.</h2>
+        <p className="site-p">
+          Base address: <code className="site-inline">https://canton.w3ai.io/api/public</code>. Send your key in
+          the <code className="site-inline">x-api-key</code> header. Responses carry ETags (send{" "}
+          <code className="site-inline">If-None-Match</code> for free 304s) and remaining-quota headers. Full spec:{" "}
+          <a className="site-inline" href="/api/public/v1/openapi.json">OpenAPI 3.1</a>.
+        </p>
+        <div className="site-list">
+          {V1.map(([method, path, desc]) => (
+            <div className="site-endpoint" key={path}>
+              <div>
+                <span className={`site-method ${method.toLowerCase()}`}>{method}</span>
+                <code className="site-inline">{path}</code>
+              </div>
+              <p>{desc}</p>
+            </div>
+          ))}
+        </div>
+        <div className="site-code">
+          {`curl -s https://canton.w3ai.io/api/public/v1/projects?category=wallet \
+  -H 'x-api-key: csk_your_key_here'
+
+curl -s https://canton.w3ai.io/api/public/v1/projects/digital-asset/activity?period=90d \
+  -H 'x-api-key: csk_your_key_here'
+
+// JavaScript
+const res = await fetch("https://canton.w3ai.io/api/public/v1/changes?since=2026-11-01T00:00:00Z", {
+  headers: { "x-api-key": process.env.CANTON_API_KEY },
+});`}
+        </div>
+        <div className="site-grid" style={{ marginTop: 32 }}>
+          <div className="site-card"><span className="site-num">60/min</span><h3>Fair-use limits</h3><p>Each key gets 60 requests a minute and 5,000 a day. Over the limit you get a 429 with a Retry-After header.</p></div>
+          <div className="site-card"><span className="site-num">401</span><h3>Errors are typed</h3><p>Every error is JSON: {"{ error: { code, message } }"} — missing_api_key, invalid_api_key, not_found, bad_period, rate_limited_minute.</p></div>
+          <div className="site-card"><span className="site-num">KEY</span><h3>Keep it server-side</h3><p>Treat the key like a password: keep it in an environment variable, not in public web pages. Lost or leaked? Email Infiniiti@w3ai.io and we revoke it.</p></div>
+        </div>
       </section>
 
       <section className="site-sec" style={{ paddingTop: 20 }}>
         <div className="site-eyebrow">MCP server</div>
-        <h2 className="site-h2">Four tools, one address.</h2>
+        <h2 className="site-h2">Nine tools, one address.</h2>
         <p className="site-p">
           Point any MCP client at{" "}
           <code className="site-inline">https://canton.w3ai.io/mcp</code> and your
@@ -64,8 +122,8 @@ function ApiDocs() {
       </section>
 
       <section className="site-sec" style={{ paddingTop: 20 }}>
-        <div className="site-eyebrow">Endpoints</div>
-        <h2 className="site-h2">Plain HTTP, plain JSON.</h2>
+        <div className="site-eyebrow">Open endpoints</div>
+        <h2 className="site-h2">No key needed for these.</h2>
         <p className="site-p">
           Base address: <code className="site-inline">https://canton.w3ai.io</code>.
           Every one of these is public by design — they only ever return information we already publish.
@@ -95,9 +153,9 @@ curl -s -X POST https://canton.w3ai.io/api/public/analyst-chat \\
         <div className="site-grid">
           <div className="site-card">
             <span className="site-num">01</span>
-            <h3>No key needed</h3>
+            <h3>Keys for v1 only</h3>
             <p>
-              These reads are open. The two scheduled jobs that keep the feed fresh, and the AI proxy the
+              The v1 API needs a free key; the open endpoints above do not. The two scheduled jobs that keep the feed fresh, and the AI proxy the
               dashboard uses, are not for public use — they check for an internal secret.
             </p>
           </div>
@@ -124,5 +182,50 @@ curl -s -X POST https://canton.w3ai.io/api/public/analyst-chat \\
         </div>
       </section>
     </SiteLayout>
+  );
+}
+
+function GetKey() {
+  const [state, setState] = useState<{ busy?: boolean; key?: string; err?: string }>({});
+  async function submit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const f = new FormData(e.currentTarget);
+    setState({ busy: true });
+    try {
+      const res = await fetch("/api/public/v1/keys", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ email: f.get("email"), label: f.get("label") || undefined, website: f.get("website") || "" }),
+      });
+      const j = await res.json();
+      if (!res.ok) setState({ err: j?.error?.message ?? "Could not create a key." });
+      else setState({ key: j.api_key });
+    } catch {
+      setState({ err: "Network error — try again." });
+    }
+  }
+  return (
+    <section className="site-sec" id="get-key" style={{ paddingTop: 20 }}>
+      <div className="site-eyebrow">Get your API key</div>
+      <h2 className="site-h2">Free, instant, never expires.</h2>
+      <p className="site-p">Enter your email and we issue a key on the spot. Copy it once and keep it — there is no need to ask again.</p>
+      {state.key ? (
+        <div className="site-keyout">
+          <p className="site-p" style={{ margin: "0 0 10px" }}>Your key (shown only once — copy it now):</p>
+          <code>{state.key}</code>
+          <div className="site-ctas" style={{ justifyContent: "flex-start", marginTop: 14 }}>
+            <button type="button" className="site-btn primary" onClick={() => navigator.clipboard?.writeText(state.key ?? "")}>Copy key</button>
+          </div>
+        </div>
+      ) : (
+        <form className="site-keyform" onSubmit={submit}>
+          <input name="email" type="email" required maxLength={254} placeholder="you@company.com" aria-label="Email" />
+          <input name="label" maxLength={80} placeholder="Project name (optional)" aria-label="Project name" />
+          <input name="website" className="hp" tabIndex={-1} autoComplete="off" aria-hidden="true" />
+          <button className="site-btn primary" disabled={state.busy}>{state.busy ? "Creating…" : "Get API key"}</button>
+        </form>
+      )}
+      {state.err && <p className="site-keyerr" role="alert">{state.err}</p>}
+    </section>
   );
 }

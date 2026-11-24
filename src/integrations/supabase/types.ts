@@ -153,6 +153,92 @@ export type Database = {
         }
         Relationships: []
       }
+      api_key_requests: {
+        Row: {
+          created_at: string
+          email: string
+          id: number
+          ip_hash: string
+        }
+        Insert: {
+          created_at?: string
+          email: string
+          id?: number
+          ip_hash: string
+        }
+        Update: {
+          created_at?: string
+          email?: string
+          id?: number
+          ip_hash?: string
+        }
+        Relationships: []
+      }
+      api_keys: {
+        Row: {
+          created_at: string
+          email: string
+          id: string
+          key_hash: string
+          key_prefix: string
+          label: string | null
+          last_used_at: string | null
+          per_day: number
+          per_minute: number
+          revoked_at: string | null
+        }
+        Insert: {
+          created_at?: string
+          email: string
+          id?: string
+          key_hash: string
+          key_prefix: string
+          label?: string | null
+          last_used_at?: string | null
+          per_day?: number
+          per_minute?: number
+          revoked_at?: string | null
+        }
+        Update: {
+          created_at?: string
+          email?: string
+          id?: string
+          key_hash?: string
+          key_prefix?: string
+          label?: string | null
+          last_used_at?: string | null
+          per_day?: number
+          per_minute?: number
+          revoked_at?: string | null
+        }
+        Relationships: []
+      }
+      api_usage: {
+        Row: {
+          count: number
+          key_id: string
+          minute: string
+        }
+        Insert: {
+          count?: number
+          key_id: string
+          minute: string
+        }
+        Update: {
+          count?: number
+          key_id?: string
+          minute?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "api_usage_key_id_fkey"
+            columns: ["key_id"]
+            isOneToOne: false
+            referencedRelation: "api_keys"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       calendar_events: {
         Row: {
           description: string
@@ -1468,6 +1554,15 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      api_consume: {
+        Args: { _key_hash: string }
+        Returns: {
+          allowed: boolean
+          day_remaining: number
+          minute_remaining: number
+          reason: string
+        }[]
+      }
       claim_cipx_voucher: {
         Args: {
           _amount: number
