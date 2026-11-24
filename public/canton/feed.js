@@ -336,6 +336,7 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
     return `<article class="feed-story" style="position:relative">
       <div class="feed-story-top" style="position:absolute;top:14px;right:14px;margin:0;padding:0;border:0"><span class="feed-story-when">${fullBtn()}</span></div>
       <h2 style="margin-top:0;padding-right:40px">${esc(item.title)}</h2>
+      <hr class="feed-story-rule">
       <p class="feed-summary"><b class="feed-dateline">Canton Signals · ${esc(bylineStamp(item))}</b> ${item.description ? linkifyUrls(esc(summary)) : ''}</p>
       <section class="feed-full-article"><div id="feedArticleBody"></div></section>
       <section class="feed-meta-grid">${intelOf(item) ? `<div><span>Category</span><b>${esc(intelOf(item).category)}</b></div><div><span>Verification</span><b>${esc(intelOf(item).verification)}</b></div><div><span>Impact</span><b>${esc(intelOf(item).impact)}</b></div><div><span>Provenance</span><b>Infiniti original analysis of the cited sources</b></div>${(intelOf(item).entities || []).length ? `<div class="wide"><span>Involved</span><div class="feed-meta-chips">${intelOf(item).entities.map(e => `<span class="feed-chip">${esc(e)}</span>`).join('')}</div></div>` : ''}` : `<div><span>Topic</span><b>${esc(topicOf(item))}</b></div><div><span>Provenance</span><b>${esc(provenance)}</b></div>`}<div class="wide"><span>${projects.length ? 'Related projects' : 'Scope'}</span><div class="feed-meta-chips">${projectChips(item, 12)}</div></div></section>
