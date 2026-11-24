@@ -10,11 +10,11 @@ const firstSentences = (s: string | null) => {
   return m ? m[1] : t.slice(0, 240);
 };
 
-const fmt = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", month: "2-digit", day: "2-digit", year: "numeric", hour: "numeric", minute: "2-digit", hour12: true });
+const fmt = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", month: "2-digit", day: "2-digit", year: "numeric" });
 const stamp = (iso: string | null) => {
   if (!iso) return "";
   const d = new Date(iso);
-  return Number.isNaN(d.getTime()) ? "" : `${fmt.format(d).replace(",", "")} EST`;
+  return Number.isNaN(d.getTime()) ? "" : fmt.format(d);
 };
 
 /** Signal card: front = summary + CIPX Score; flipping the score shows its breakdown. */
@@ -34,8 +34,9 @@ export function IntelFlipCard({ i, kind, href }: { i: Item; kind: string; when: 
           {head}
           <p className="ifc-sum"><b>{i.title}.</b> {firstSentences(i.description)}</p>
           <button type="button" className="ifc-score" onClick={() => setFlipped(true)} aria-label="Show CIPX Score breakdown" tabIndex={flipped ? -1 : 0}>
+            <span className="ifc-score-l"><b>CIPX</b></span>
             <span className="ifc-score-n">{score.total}<small>/100</small></span>
-            <span className="ifc-score-l"><b>CIPX Score {score.star && <Star size={14} className="ifc-star" aria-label="Top signal" />}</b></span>
+            <span className="ifc-score-l"><b>Score {score.star && <Star size={14} className="ifc-star" aria-label="Top signal" />}</b></span>
             <span className="ifc-flip" aria-hidden><RefreshCw size={16} /></span>
           </button>
           <a href={href} className="ifc-cta" tabIndex={flipped ? -1 : 0}>Open Signal Page <ArrowRight size={17} /></a>
