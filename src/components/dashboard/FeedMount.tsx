@@ -14,7 +14,8 @@ export function FeedMount({ slug }: { slug?: string }) {
   const router = useRouter();
   useEffect(() => {
     let live = true;
-    const el = ref.current!;
+    const el = ref.current;
+    if (!el) return;
     const onClick = (e: MouseEvent) => {
       const a = (e.target as HTMLElement).closest("a");
       const h = a?.getAttribute("href");
@@ -24,7 +25,7 @@ export function FeedMount({ slug }: { slug?: string }) {
     // Paint the feed as soon as its script loads; the large registry file fills in names afterwards.
     const R: Reg = { projects: [], news: [] };
     const P: Record<string, Reg["projects"][number]> = {};
-    loadLegacy("/canton/feed.js?v=55", "/canton/feed.css?v=19").then(() => {
+    loadLegacy("/canton/feed.js?v=56", "/canton/feed.css?v=19").then(() => {
       if (!live || !window.CantonFeed) return;
       window.CantonFeed.render({
         view: el, R, P, esc, slug: slug ?? "",

@@ -15,7 +15,7 @@ export function museFingerprint(hashId: (s: string) => string, published: string
 }
 
 export function museRows(feed: { items?: MuseItem[] }, hashId: (s: string) => string) {
-  const items = (feed.items ?? []).filter((i) => i.url?.startsWith("https://") && i.title);
+  const items = (feed.items ?? []).filter((i) => i.url?.startsWith("https://") && i.title && String(i.content_text || i.body || "").trim());
   return items.map((i) => {
     const markdown = String(i.content_text || i.body || "").trim();
     const published = i.date_published || i.published || null;
@@ -54,7 +54,7 @@ export async function syncMuse(db: any, hashId: (s: string) => string, timeoutMs
     .map((r) => [r.id, String(r.meta?.muse_hash ?? "")]));
   const fresh = freshMuseRows(rows, known);
   if (!fresh.length) return 0;
-  await upsertChunked(db, "feed_items", fresh.map((r) => r.item), "id");
   await upsertChunked(db, "feed_articles", fresh.map((r) => r.article), "url");
+  await upsertChunked(db, "feed_items", fresh.map((r) => r.item), "id");
   return fresh.length;
 }

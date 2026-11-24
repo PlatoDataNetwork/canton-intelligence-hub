@@ -5,7 +5,7 @@ import { SiteLayout } from "@/components/site/SiteLayout";
 import { feedSlug } from "@/lib/feed-slug";
 import { IntelStoryContent, KIND, fmt, topicOf, inline, type IntelItem, type IntelArticle } from "@/components/site/IntelStoryContent";
 import { getIntelArticle, getIntelStoryBySlug } from "@/lib/intel-article.functions";
-import SNAPSHOT from "@/data/intel-snapshot.json";
+import SNAPSHOT from "@/lib/published-intel-snapshot";
 
 type Item = IntelItem;
 type Article = IntelArticle;
@@ -22,7 +22,8 @@ export const Route = createFileRoute("/feed_/$slug")({
     const story = findStory(params.slug);
     if (story) {
       const article = await getIntelArticle({ data: { url: story.url } }).catch(() => null);
-      return { story, article };
+      if (!article && story.source_type !== "github") return { story: null, article: null, resolved: true };
+      return { story, article, resolved: true };
     }
     // Newer than the built-in list: resolve story + article together on the server.
     const found = await getIntelStoryBySlug({ data: { slug: params.slug } }).catch(() => null);
@@ -60,7 +61,7 @@ export const Route = createFileRoute("/feed_/$slug")({
       { "@type": "ListItem", position: 2, name: "Intelligence", item: `${SITE}/feed` },
       { "@type": "ListItem", position: 3, name: headline, item: url },
     ] };
-    return { meta, links: [{ rel: "canonical", href: url }], scripts: [{ type: "application/ld+json", children: JSON.stringify(article) }, { type: "application/ld+json", children: JSON.stringify(crumbs) }] };
+    return { meta, links: [{ rel: "canonical", href: url }], scripts: story ? [{ type: "application/ld+json", children: JSON.stringify(article) }, { type: "application/ld+json", children: JSON.stringify(crumbs) }] : [] };
   },
   component: Story,
 });
@@ -90,7 +91,7 @@ function Story() {
     setArticle(null); setArtErr("");
     fetch(articleApi(), { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ url: item.url }) })
       .then(async (r) => { const d = await r.json().catch(() => null); if (!r.ok || !d?.article?.markdown) throw new Error(d?.error || "The full article could not be retrieved."); return d.article as Article; })
-      .then((a) => live && setArticle(a)).catch(() => live && setArtErr("the full rewrite for this signal is not available yet. The summary and source are shown below."));
+      .then((a) => live && setArticle(a)).catch(() => { if (live && item.source_type !== "github") setItem(null); });
     return () => { live = false; };
   }, [item]);
 

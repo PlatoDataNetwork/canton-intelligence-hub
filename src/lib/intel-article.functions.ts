@@ -1,5 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
+import { hasArticleBody } from "./feed-publication";
 
 // Reads the stored rewrite for a feed story during page load, so the article renders immediately.
 export const getIntelArticle = createServerFn({ method: "GET" })
@@ -12,7 +13,7 @@ export const getIntelArticle = createServerFn({ method: "GET" })
       const sb = createClient(url as string, key as string, { auth: { persistSession: false } });
       const { data: row } = await sb.rpc("get_feed_article", { _url: data.url });
       const a = row as Record<string, unknown> | null;
-      if (!a || typeof a["markdown"] !== "string") return null;
+      if (!hasArticleBody(a)) return null;
       return { markdown: a["markdown"], sourceUrl: typeof a["sourceUrl"] === "string" ? a["sourceUrl"] : undefined, truncated: !!a["truncated"] };
     } catch (e) {
       console.error("intel article read failed", e);
@@ -45,8 +46,8 @@ export const getIntelStoryBySlug = createServerFn({ method: "GET" })
       if (!story) return null;
       const { data: row } = await sb.rpc("get_feed_article", { _url: story.url });
       const a = row as Record<string, unknown> | null;
-      // Show the signal even without a full rewrite: summary, source and attribution still apply.
-      if (!a || typeof a["markdown"] !== "string") return { story, article: null };
+      // Keep GitHub activity; withhold news until its stored article is complete.
+      if (!hasArticleBody(a)) return story.source_type === "github" ? { story, article: null } : null;
       return { story, article: { markdown: a["markdown"], sourceUrl: typeof a["sourceUrl"] === "string" ? a["sourceUrl"] : undefined, truncated: !!a["truncated"] } };
     } catch (e) {
       console.error("intel story lookup failed", e);

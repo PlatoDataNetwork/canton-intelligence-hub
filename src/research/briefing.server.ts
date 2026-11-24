@@ -62,9 +62,9 @@ export async function runBriefing(request: Request, opts: { resume?: boolean } =
   const item = { id: hashId("brief:" + url), url, title: brief.title, description, host: "canton.w3ai.io", source_type: "muse", project_ids: brief.projects, published_at: published,
     meta: { muse: true, kind: "briefing", generator: "canton-signals", slug, tags: ["Canton Network"], image: null, source_name: brief.sourceName, source_url: brief.sourceUrl, source_links: brief.links } };
   const article = { url, status: "ok", error: null, attempts: 1, article: { title: brief.title, description, language: "en", sourceUrl: brief.sourceUrl, publisher: brief.sourceName, statusCode: 200, publishedTime: published, modifiedTime: published, author: "Canton Signals", markdown: brief.markdown, truncated: false, rewritten: true, muse: true } };
-  const a = await db.from("feed_items").upsert(item as never, { onConflict: "id" });
-  if (a.error) return finish({ error: a.error.message });
   const b = await db.from("feed_articles").upsert(article as never, { onConflict: "url" });
   if (b.error) return finish({ error: b.error.message });
+  const a = await db.from("feed_items").upsert(item as never, { onConflict: "id" });
+  if (a.error) return finish({ error: a.error.message });
   return finish({ published: url, headlines: brief.links.length });
 }

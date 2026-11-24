@@ -225,6 +225,13 @@
       "when": 1795529930175,
       "tag": "0031_public_api_keys",
       "breakpoints": true
+    },
+    {
+      "idx": 32,
+      "version": "7",
+      "when": 1795544621394,
+      "tag": "0032_require_completed_feed_articles",
+      "breakpoints": true
     }
   ]
 }

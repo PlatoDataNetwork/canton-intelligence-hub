@@ -6,7 +6,7 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
   /* canton.w3ai.io (Vercel) has no backend keys, so stories come from the Lovable deployment there. */
   const API_BASE = /(^|\.)w3ai\.io$/.test(location.hostname) ? 'https://canton-ecosystem-compass.lovable.app' : '';
   const ARTICLE_API = /(^|\.)w3ai\.io$/.test(location.hostname) ? 'https://canton-ecosystem-compass.lovable.app/api/public/canton-article' : '/api/public/canton-article';
-  const CACHE_KEY = 'ci-canton-feed-v1', ARTICLE_CACHE_KEY = 'ci-canton-articles-v2', VIEW_KEY = 'ci-canton-feed-view';
+  const CACHE_KEY = 'ci-canton-feed-ready-v2', ARTICLE_CACHE_KEY = 'ci-canton-articles-ready-v3', VIEW_KEY = 'ci-canton-feed-view';
   let C = null, root = null, controller = null, articleController = null, articleFor = '';
   // Layout choice (cards or list) survives visits; a blocked storage read just keeps the default.
   const readView = () => { try { return localStorage.getItem(VIEW_KEY) === 'card' ? 'card' : 'list'; } catch { return 'list'; } };
@@ -88,7 +88,7 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
       if (!response.ok || !Array.isArray(data?.items)) return;
       if (Array.isArray(data.githubProjects)) C.GH_PROJECTS = data.githubProjects;
       const rows = data.items.map(normaliseSynced).filter(validLive);
-      state.items = merge([...state.items, ...rows]); state.synced = true; saveCache();
+      state.items = merge(rows); state.synced = true; saveCache();
       if (root) { syncOptions(); paint(); }
     } catch { /* registry stories remain */ } finally { if (!state.synced && root) { state.synced = true; paint(); } }
   }

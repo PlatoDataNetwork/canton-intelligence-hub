@@ -10,7 +10,7 @@ const KIND: Record<string, string> = { github: "GitHub", muse: "Canton Briefing"
 export function IntelList() {
   const [items, setItems] = useState<Item[]>(SNAP);
   useEffect(() => {
-    fetch("/api/public/feed-items").then((r) => (r.ok ? r.json() : Promise.reject())).then((d) => { if (d.items?.length) setItems(d.items); }).catch(() => {});
+    fetch("/api/public/feed-items").then((r) => (r.ok ? r.json() : Promise.reject())).then((d) => { if (Array.isArray(d.items)) setItems(d.items); }).catch(() => {});
   }, []);
   const docs = useMemo<ArchiveDoc[]>(() => items.map((i) => ({
     id: i.id, kind: KIND[i.source_type] || i.source_type, date: i.published_at || i.fetched_at || "",

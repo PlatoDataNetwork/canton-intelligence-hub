@@ -1,5 +1,10 @@
 # Roadmap
 
+## Completed Signal publication
+- [x] Verified and explained five-minute source collection, one-minute V2 processing, fifteen-minute digests, the paused legacy rewrite and reader refresh behavior.
+- [x] Withhold unfinished articles from archive/Blog/Terminal, direct links, related startup items, sitemap and search; enforce nonempty complete bodies in shared database readers and save bodies before writer listings. Queued sources, existing articles, permissions and schedules unchanged.
+- [x] Bitkub withheld and noindexed; ready Blog/V2 articles open, both Terminal implementations and phone feed verified without runtime errors; 22 tests pass. Live pages require publishing.
+
 ## Sensitivity navigation
 - [x] Sweep native/alternate CIPX pages, Constituents, model/sample views, observation readers, daily capture and portfolio read paths; remove both remaining Live Run displays, link alternate CIPX to Sensitivity, show four observed sample rows and 30 current weight tiles. Seven tests pass; browser flows pass without errors. Saved portfolio and historical records unchanged; regressions still require verified aligned data.
 - [x] Replace Live Run tab with Sensitivity, forward old tab links and move Canton Analysis & Sensitivity out of Technicals; verified observed level, 30 holdings, four daily observations and both explicit regression-data limits in the browser. Long-sample/complete-factor estimation requires a verified aligned dataset not currently supplied.

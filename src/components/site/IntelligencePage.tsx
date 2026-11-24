@@ -15,7 +15,7 @@ import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/compone
 import { IntelStoryContent, type IntelArticle } from "@/components/site/IntelStoryContent";
 import { getIntelArticle } from "@/lib/intel-article.functions";
 import { IntelFlipCard } from "@/components/site/IntelFlipCard";
-import SNAPSHOT from "@/data/intel-snapshot.json";
+import SNAPSHOT from "@/lib/published-intel-snapshot";
 import "@/components/site/intelligence.css";
 
 type Item = { id: string; url: string; title: string; description: string | null; host: string | null; source_type: string; published_at: string | null; fetched_at: string | null };
@@ -60,12 +60,12 @@ export function IntelligencePage({ app = false }: { app?: boolean }) {
     let live = true;
     setOpenArticle(null); setOpenErr("");
     getIntelArticle({ data: { url: openItem.url } })
-      .then((a) => { if (!live) return; if (a) setOpenArticle(a); else setOpenErr("the full rewrite for this signal is still being prepared. The summary and source are shown below."); })
+      .then((a) => { if (!live) return; if (a) setOpenArticle(a); else if (openItem.source_type !== "github") setOpenItem(null); })
       .catch(() => live && setOpenErr("the article could not be loaded right now."));
     return () => { live = false; };
   }, [openItem]);
   useEffect(() => {
-    fetch("/api/public/feed-items?all=1").then((r) => (r.ok ? r.json() : Promise.reject())).then((d) => { if (d.items?.length) setItems(d.items); }).catch(() => {});
+    fetch("/api/public/feed-items").then((r) => (r.ok ? r.json() : Promise.reject())).then((d) => { if (Array.isArray(d.items)) setItems(d.items); }).catch(() => {});
   }, []);
   useEffect(() => setPage(1), [kinds, hosts, range, from, to, sort, q]);
 

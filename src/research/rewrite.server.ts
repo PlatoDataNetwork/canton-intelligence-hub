@@ -1,6 +1,7 @@
 /* Rewrites feed stories in our own words and stores them in feed_articles.
    Used on first read (canton-article route) and by the background rewrite job. */
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
+import { hasArticleBody } from "@/lib/feed-publication";
 
 const INSTRUCTIONS =
   "You are an editor at Canton Signals. Rewrite the source article as an original news report in your own words: " +
@@ -10,7 +11,7 @@ const INSTRUCTIONS =
 
 export async function getCachedArticle(url: string) {
   const { data } = await supabaseAdmin.from("feed_articles").select("article,status").eq("url", url).maybeSingle();
-  return data?.status === "ok" ? (data.article as Record<string, unknown>) : null;
+  return data?.status === "ok" && hasArticleBody(data.article) ? data.article : null;
 }
 
 /* Rejects rewrites that are empty, too thin, unstructured, or copy long runs of the source verbatim. */

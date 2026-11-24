@@ -63,12 +63,6 @@ async function handle(request: Request): Promise<Response> {
           if (cached) return Response.json({ article: cached, cached: true }, { headers: { "Cache-Control": "private, max-age=900" } });
         } catch (e) { console.error("feed_articles read failed", e); }
 
-        // Official RSS posts listed before their rewrite exists: serve the publisher's own feed summary
-        // (stored at sync time, nothing fetched live) so the signal page works the day it is published.
-        const row = known?.[0] as { title?: string; description?: string; host?: string; published_at?: string; meta?: { feed?: string } } | undefined;
-        if (row?.meta?.feed === "rss" && row.description) {
-          return Response.json({ article: { title: row.title ?? "", description: row.description, language: "en", sourceUrl: url, statusCode: 200, publishedTime: row.published_at ?? "", modifiedTime: "", author: row.host ?? "", markdown: `${row.description}\n\n[Read the full post at ${row.host ?? "the publisher"}](${url})`, truncated: true, rewritten: false } }, { headers: { "Cache-Control": "private, max-age=300" } });
-        }
         // Only stored rewrites are served; nothing is fetched or rewritten live.
         return Response.json({ error: "This story is not available." }, { status: 404 });
 }

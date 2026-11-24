@@ -161,6 +161,7 @@ export async function processItems(request: Request, opts: { resume?: boolean; b
 type FeedArticle = { slug: string; title: string; summary: string; body: string; category: string; verification: string; impact: string; entities: string[]; sources: { name?: string; url: string; published_at?: string | null }[]; published_at: string };
 /** Mirrors a published V2 article into the Canton Signal Feed (source "Infiniti") with a ready article row. */
 export async function publishToFeed(a: FeedArticle) {
+  if (!a.body.trim()) throw new Error("Cannot publish an article without a completed body.");
   const url = `https://canton.w3ai.io/signals-v2/${a.slug}`;
   const lead = a.sources[0];
   const links = a.sources.map((s) => ({ source: s.name || hostOf(s.url), url: s.url }));
@@ -168,8 +169,10 @@ export async function publishToFeed(a: FeedArticle) {
   const item = { id: hashId("infiniti:" + a.slug), url, title: a.title, description: a.summary, host: "canton.w3ai.io", source_type: "muse", project_ids: [], published_at: a.published_at,
     meta: { muse: true, generator: "infiniti", kind: "intelligence", slug: a.slug, source_name: lead?.name || "Infiniti", source_url: lead?.url || null, source_links: links, intel: { category: a.category, verification: a.verification, impact: a.impact, entities: a.entities } } };
   const article = { url, status: "ok", error: null, attempts: 1, article: { title: a.title, description: a.summary, language: "en", sourceUrl: lead?.url, publisher: lead?.name, statusCode: 200, publishedTime: a.published_at, modifiedTime: a.published_at, author: "Infiniti Research", markdown, truncated: false, rewritten: true, muse: true } };
-  await db.from("feed_items").upsert(item, { onConflict: "id" });
-  await db.from("feed_articles").upsert(article, { onConflict: "url" });
+  const saved = await db.from("feed_articles").upsert(article, { onConflict: "url" });
+  if (saved.error) throw saved.error;
+  const listed = await db.from("feed_items").upsert(item, { onConflict: "id" });
+  if (listed.error) throw listed.error;
 }
 
 export async function backfillFeed() {

@@ -79,7 +79,7 @@ export function IntelStory({ slug, story, preloaded, resolved }: { slug: string;
     setArticle(null); setArtErr("");
     fetch(articleApi(), { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ url: item.url }) })
       .then(async (r) => { const d = await r.json().catch(() => null); if (!r.ok || !d?.article?.markdown) throw new Error(d?.error || "The full article could not be retrieved."); return d.article as Article; })
-      .then((a) => live && setArticle(a)).catch(() => live && setArtErr("the full rewrite for this signal is not available yet. The summary and source are shown below."));
+      .then((a) => live && setArticle(a)).catch(() => { if (live && item.source_type !== "github") setItem(null); });
     return () => { live = false; };
   }, [item]);
 
@@ -101,6 +101,7 @@ export function IntelStory({ slug, story, preloaded, resolved }: { slug: string;
       <p className="intel-back"><Link to="/app/intelligence">← All intelligence</Link></p>
       <article>
         {item === undefined && <BriefingLoader />}
+        {item === null && <><h1 className="site-h1">Signal not found</h1><p className="site-p"><Link to="/app/intelligence">Browse the latest completed signals</Link>.</p></>}
         {item && (
           <>
             <div className="site-eyebrow">{KIND[item.source_type] || item.source_type}</div>

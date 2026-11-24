@@ -8,7 +8,8 @@ export const Route = createFileRoute("/app/intelligence/$slug")({
     const story = findStory(params.slug);
     if (story) {
       const article = await getIntelArticle({ data: { url: story.url } }).catch(() => null);
-      return { story, article: (article ?? null) as Article | null, resolved: false };
+      if (!article && story.source_type !== "github") return { story: null, article: null, resolved: true };
+      return { story, article: (article ?? null) as Article | null, resolved: true };
     }
     const found = await getIntelStoryBySlug({ data: { slug: params.slug } }).catch(() => null);
     return { story: (found?.story ?? null) as Item | null, article: (found?.article ?? null) as Article | null, resolved: true };

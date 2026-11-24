@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import SNAPSHOT from "@/data/intel-snapshot.json";
+import SNAPSHOT from "@/lib/published-intel-snapshot";
 import { feedSlug } from "@/lib/feed-slug";
 
 // Visitor-facing host (see project memory: links stay on canton.w3ai.io).
@@ -15,12 +15,12 @@ const PATHS = [
 export const Route = createFileRoute("/sitemap.xml")({
   server: {
     handlers: {
-      GET: async () => {
+      GET: async ({ request }) => {
         const pages = PATHS.map((p) => `<url><loc>${BASE_URL}${p === "/" ? "/" : p}</loc></url>`);
         // Every ready (rewritten) Intelligence story, at its /feed/<slug> address.
         // Built-in list plus every live story that has a ready article (live rows come from the public feed).
         const titles = (SNAPSHOT as { title: string }[]).map((s) => s.title || "");
-        const live = await fetch(new URL("/api/public/feed-items", BASE_URL)).then((r) => (r.ok ? r.json() : Promise.reject(new Error(`feed ${r.status}`))));
+        const live = await fetch(new URL("/api/public/feed-items", request.url)).then((r) => (r.ok ? r.json() : Promise.reject(new Error(`feed ${r.status}`)))).catch(() => ({ items: [] }));
         for (const i of (live.items ?? []) as { title: string | null }[]) titles.push(i.title || "");
         const stories = [...new Set(titles.map((t) => feedSlug(t)).filter(Boolean))].map((slug) => `<url><loc>${BASE_URL}/feed/${slug}</loc></url>`);
         const urls = [...pages, ...stories].join("");

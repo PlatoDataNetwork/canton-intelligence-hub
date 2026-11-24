@@ -4,7 +4,7 @@ import { SiteLayout, meta } from "@/components/site/SiteLayout";
 import { Input } from "@/components/ui/input";
 import { feedSlug } from "@/lib/feed-slug";
 import { KIND, fmt, type IntelItem } from "@/components/site/IntelStoryContent";
-import SNAPSHOT from "@/data/intel-snapshot.json";
+import SNAPSHOT from "@/lib/published-intel-snapshot";
 
 export const Route = createFileRoute("/blog")({
   head: () => meta("Blog — Canton Signals", "Every Canton Signals article and briefing in one place: Canton Network news, registry-company updates and sourced briefings."),
@@ -21,7 +21,7 @@ function Blog() {
   const [q, setQ] = useState("");
   const [page, setPage] = useState(1);
   useEffect(() => {
-    fetch("/api/public/feed-items?all=1").then((r) => (r.ok ? r.json() : Promise.reject())).then((d) => { if (d.items?.length) setItems(notGithub(d.items)); }).catch(() => {});
+    fetch("/api/public/feed-items").then((r) => (r.ok ? r.json() : Promise.reject())).then((d) => { if (Array.isArray(d.items)) setItems(notGithub(d.items)); }).catch(() => {});
   }, []);
   useEffect(() => setPage(1), [q]);
   const filtered = useMemo(() => { const s = q.trim().toLowerCase(); return s ? items.filter((i) => `${i.title} ${i.description || ""} ${i.host || ""}`.toLowerCase().includes(s)) : items; }, [items, q]);

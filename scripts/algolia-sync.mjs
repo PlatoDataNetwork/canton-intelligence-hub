@@ -87,8 +87,11 @@ for (const s of spotlights) {
 
 // Intelligence stories from the signal feed snapshot (src/data/intel-snapshot.json).
 const intel = JSON.parse(readFileSync(new URL('../src/data/intel-snapshot.json', import.meta.url), 'utf8'));
+const publishedIntel = new Set(JSON.parse(readFileSync(new URL('../src/data/intel-published-urls.json', import.meta.url), 'utf8')));
+const unfinishedIntel = intel.filter(s => s.source_type !== 'github' && !publishedIntel.has(s.url));
 const slugOf = t => t.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 90).replace(/-+$/, '') || 'story'; // same as src/lib/feed-slug.ts
 for (const s of intel) {
+  if (s.source_type !== 'github' && !publishedIntel.has(s.url)) continue;
   records.push({
     objectID: 'story:' + s.id,
     type: 'story',
@@ -152,6 +155,12 @@ async function api(path, method, body) {
   const text = await res.text();
   if (!res.ok) throw new Error(`Algolia ${method} ${path} failed [${res.status}]: ${text}`);
   return JSON.parse(text);
+}
+
+// Remove only unfinished article results; original source records are retained.
+if (unfinishedIntel.length) {
+  await api('/1/indexes/' + INDEX + '/batch', 'POST', { requests: unfinishedIntel.map(s => ({ action: 'deleteObject', body: { objectID: 'story:' + s.id } })) });
+  console.log(`Removed ${unfinishedIntel.length} unfinished article search results`);
 }
 
 // Settings as code: applied on every sync.
