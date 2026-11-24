@@ -435,7 +435,7 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
     if (state.source && !sources.includes(state.source)) state.source = '';
     if (state.project && state.project !== '__network' && !projectIds.includes(state.project)) state.project = '';
     const opt = (v, label) => `<option value="${esc(v)}"${v === state.source ? ' selected' : ''}>${esc(label)}</option>`;
-    $('#feedSource').innerHTML = opt('', 'All sources') + opt('gen:infiniti', 'Infiniti Briefings') + opt('type:web', 'All websites & news') + opt('type:github', 'All GitHub activity') + opt('host:canton.network', 'Canton Network');
+    $('#feedSource').innerHTML = opt('', 'All sources') + opt('gen:infiniti', 'Canton Signals') + opt('type:web', 'All websites & news') + opt('type:github', 'All GitHub activity') + opt('host:canton.network', 'Canton Network');
     void webProjects; void ghProjects; // individual companies live in the Registry dropdown
     $('#feedProject').innerHTML = '<option value="">Registry</option><option value="__network">Canton</option>' + projectIds.map(id => `<option value="${esc(id)}"${id === state.project ? ' selected' : ''}>${esc(C.P[id].name)}</option>`).join('');
   }
