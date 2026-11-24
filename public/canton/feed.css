@@ -59,7 +59,7 @@
 .feed-detail{min-width:0;min-height:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--line2) transparent;background:var(--panel)}
 .feed-story{padding:26px 28px 32px;animation:companyIn .2s ease}
 .feed-story-top{display:flex;justify-content:space-between;gap:14px;color:var(--ink3);font:9.5px var(--mono);letter-spacing:.1em}
-.feed-story h2{margin:26px 0 0;text-align:left;font-size:clamp(40px,7vw,84px);font-weight:700;line-height:1.02;letter-spacing:-.045em}
+.feed-story h2{margin:26px 0 0;text-align:left;font-size:clamp(28px,4vw,44px);font-weight:700;line-height:1.02;letter-spacing:-.045em}
 .feed-story-rule{border:0;border-top:1px solid var(--line);margin:2px 0 16px}
 .feed-story-byline{display:flex;align-items:center;gap:7px;flex-wrap:wrap;color:var(--ink3);font-size:12px}.feed-story-byline b{color:var(--ink);font-weight:700}
 .feed-source-dot{width:6px;height:6px;border-radius:50%;background:var(--blue2)}
