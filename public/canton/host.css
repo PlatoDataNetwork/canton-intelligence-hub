@@ -1095,6 +1095,8 @@ html[data-theme=light] .ci-host .pc-analyse:hover{background:#e6ff6a;box-shadow:
 .ci-host .feed-list-cards .feed-card .feed-card-foot i,.ci-host .feed-list-cards .feed-card .feed-card-foot em{white-space:nowrap}
 .ci-host .feed-list-cards .feed-card .feed-item-desc+.feed-card-foot,.ci-host .feed-list-cards .feed-card .feed-item-title+.feed-card-foot{margin-top:auto}
 .ci-host .feed-list-cards .feed-card>.feed-item-desc{margin-bottom:12px}
+.ci-host #feedDetail:not(.feed-detail-full) .feed-story{padding:12px 18px 28px}
+.ci-host #feedDetail:not(.feed-detail-full) .feed-story-top{top:10px!important;right:12px!important}
 .ci-host .feed-page{animation:companyIn .25s ease}
 .ci-host .feed-head{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;margin-bottom:14px}
 .ci-host .feed-head .lede{margin-bottom:0}
@@ -1284,3 +1286,5 @@ html[data-theme=light] .ci-host .pc-analyse:hover{background:#e6ff6a;box-shadow:
 .ci-host .feed-list-cards .feed-card .feed-card-foot i,.ci-host .feed-list-cards .feed-card .feed-card-foot em{white-space:nowrap}
 .ci-host .feed-list-cards .feed-card .feed-item-desc+.feed-card-foot,.ci-host .feed-list-cards .feed-card .feed-item-title+.feed-card-foot{margin-top:auto}
 .ci-host .feed-list-cards .feed-card>.feed-item-desc{margin-bottom:12px}
+.ci-host #feedDetail:not(.feed-detail-full) .feed-story{padding:12px 18px 28px}
+.ci-host #feedDetail:not(.feed-detail-full) .feed-story-top{top:10px!important;right:12px!important}
