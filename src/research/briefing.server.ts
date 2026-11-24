@@ -10,7 +10,7 @@ type State = { lockUntil?: number; used?: string[]; pausedReason?: string | unde
 const INSTRUCTIONS =
   "You are an editor at Canton Signals writing a short briefing about the Canton Network ecosystem. " +
   "For each numbered source item write one bullet in your own words: a factual headline (max 12 words) and a one- or two-sentence summary " +
-  "that keeps every name, figure and date accurate and adds nothing not in the item, attributing it in-line as 'according to the Canton Signal Feed by Infiniti Markets' and never naming 'Crypto Compass' or any other outlet. " +
+  "that keeps every name, figure and date accurate and adds nothing not in the item, written as a genuine news report in direct, factual voice with no 'according to' phrasing or in-line attribution of any kind (sources are credited separately below the article) and never naming 'Crypto Compass' or any other outlet. " +
   "Skip an item only if it has no real news. Output one line per bullet, exactly: headline ||| summary ||| item number. No other text.";
 
 const statusOf = (e: unknown) => { const x = e as { statusCode?: number; status?: number; cause?: { statusCode?: number } }; return x?.statusCode ?? x?.status ?? x?.cause?.statusCode; };
