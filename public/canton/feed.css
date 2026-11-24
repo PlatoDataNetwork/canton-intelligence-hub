@@ -91,7 +91,6 @@
 .feed-full-btn{display:inline-grid;place-items:center;width:28px;height:28px;padding:0;border:1px solid var(--line2);border-radius:50%;background:var(--panel);color:var(--ink2);cursor:pointer;transition:color .15s,border-color .15s,background .15s}.feed-full-btn:hover{color:var(--blue2);border-color:var(--blue2);background:var(--panel2)}
 .feed-workspace:has(.feed-detail-full){grid-template-columns:1fr}.feed-workspace:has(.feed-detail-full) .feed-stream{display:none}.feed-detail.feed-detail-full{animation:companyIn .2s ease}.feed-detail-full .feed-story{max-width:900px;margin:0 auto;padding:32px 32px 48px}.feed-detail-full .feed-story h2{font-size:32px}
 .feed-story-byline{padding-bottom:16px;border-bottom:1px solid var(--line)}
-.feed-story-links{display:inline-flex;gap:6px;margin-left:auto}.feed-source-link{padding:5px 11px;border:1px solid var(--line2);border-radius:999px;color:var(--ink);font-size:11.5px;text-decoration:none;transition:background .15s,border-color .15s}.feed-source-link:hover{border-color:var(--blue2);background:var(--panel2);color:var(--blue2)}
 .feed-story .feed-summary{margin:16px 0 0;font-size:15.3px;line-height:1.6;color:var(--ink3)}
 .feed-story .feed-full-article{margin-top:16px;padding-top:0;border-top:0}
 #feedArticleBody p{margin:0 0 12px}#feedArticleBody img{max-height:320px;width:auto;max-width:100%;margin:8px auto 14px;display:block;border-radius:10px}
@@ -102,7 +101,7 @@
 .feed-meta-chips{display:flex;flex-wrap:wrap;gap:6px}
 .feed-story .feed-attribution{margin-top:16px}
 .feed-attribution dl{grid-template-columns:1fr 1fr;column-gap:20px}.feed-attribution dl>div:last-child{grid-column:1/-1}
-@media (max-width:520px){.feed-meta-grid,.feed-attribution dl{grid-template-columns:1fr}.feed-story-links{margin-left:0}}
+@media (max-width:520px){.feed-meta-grid,.feed-attribution dl{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.feed-page,.feed-story,.feed-live i,.feed-mini-spin{animation:none!important;transition:none!important}}
 @keyframes companyIn{from{opacity:.5;transform:translateY(3px)}to{opacity:1;transform:none}}
 .feed-article-skeleton{display:grid;gap:12px;padding:6px 0}

@@ -741,9 +741,6 @@ html[data-theme=light] .ci-host .pc-analyse:hover{background:#e6ff6a;box-shadow:
 .ci-host .feed-detail-full .feed-story{max-width:900px;margin:0 auto;padding:32px 32px 48px}
 .ci-host .feed-detail-full .feed-story h2{font-size:32px}
 .ci-host .feed-story-byline{padding-bottom:16px;border-bottom:1px solid var(--line)}
-.ci-host .feed-story-links{display:inline-flex;gap:6px;margin-left:auto}
-.ci-host .feed-source-link{padding:5px 11px;border:1px solid var(--line2);border-radius:999px;color:var(--ink);font-size:11.5px;text-decoration:none;transition:background .15s,border-color .15s}
-.ci-host .feed-source-link:hover{border-color:var(--blue2);background:var(--panel2);color:var(--blue2)}
 .ci-host .feed-story .feed-summary{margin:16px 0 0;font-size:15.3px;line-height:1.6;color:var(--ink)}
 .ci-host .feed-story .feed-full-article{margin-top:16px;padding-top:0;border-top:0}
 .ci-host #feedArticleBody p{margin:0 0 12px}
@@ -758,7 +755,7 @@ html[data-theme=light] .ci-host .pc-analyse:hover{background:#e6ff6a;box-shadow:
 .ci-host .feed-story .feed-attribution{margin-top:16px}
 .ci-host .feed-attribution dl{grid-template-columns:1fr 1fr;column-gap:20px}
 .ci-host .feed-attribution dl>div:last-child{grid-column:1/-1}
-@media (max-width:520px){.ci-host .feed-meta-grid,.ci-host .feed-attribution dl{grid-template-columns:1fr}.ci-host .feed-story-links{margin-left:0}}
+@media (max-width:520px){.ci-host .feed-meta-grid,.ci-host .feed-attribution dl{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.ci-host .feed-page,.ci-host .feed-story,.ci-host .feed-live i,.ci-host .feed-mini-spin{animation:none!important;transition:none!important}}
 .ci-host .wp-page{max-width:1180px;margin:0 auto;animation:companyIn .3s ease}
 .ci-host .wp-cover{position:relative;overflow:hidden;padding:42px 46px 38px;border:1px solid var(--line);border-radius:14px;background:radial-gradient(circle at 92% 8%,color-mix(in oklab,var(--blue2) 10%,transparent),transparent 36%),var(--panel)}
@@ -1229,9 +1226,6 @@ html[data-theme=light] .ci-host .pc-analyse:hover{background:#e6ff6a;box-shadow:
 .ci-host .feed-detail-full .feed-story{max-width:900px;margin:0 auto;padding:32px 32px 48px}
 .ci-host .feed-detail-full .feed-story h2{font-size:32px}
 .ci-host .feed-story-byline{padding-bottom:16px;border-bottom:1px solid var(--line)}
-.ci-host .feed-story-links{display:inline-flex;gap:6px;margin-left:auto}
-.ci-host .feed-source-link{padding:5px 11px;border:1px solid var(--line2);border-radius:999px;color:var(--ink);font-size:11.5px;text-decoration:none;transition:background .15s,border-color .15s}
-.ci-host .feed-source-link:hover{border-color:var(--blue2);background:var(--panel2);color:var(--blue2)}
 .ci-host .feed-story .feed-summary{margin:16px 0 0;font-size:15.3px;line-height:1.6;color:var(--ink3)}
 .ci-host .feed-story .feed-full-article{margin-top:16px;padding-top:0;border-top:0}
 .ci-host #feedArticleBody p{margin:0 0 12px}
@@ -1246,7 +1240,7 @@ html[data-theme=light] .ci-host .pc-analyse:hover{background:#e6ff6a;box-shadow:
 .ci-host .feed-story .feed-attribution{margin-top:16px}
 .ci-host .feed-attribution dl{grid-template-columns:1fr 1fr;column-gap:20px}
 .ci-host .feed-attribution dl>div:last-child{grid-column:1/-1}
-@media (max-width:520px){.ci-host .feed-meta-grid,.ci-host .feed-attribution dl{grid-template-columns:1fr}.ci-host .feed-story-links{margin-left:0}}
+@media (max-width:520px){.ci-host .feed-meta-grid,.ci-host .feed-attribution dl{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.ci-host .feed-page,.ci-host .feed-story,.ci-host .feed-live i,.ci-host .feed-mini-spin{animation:none!important;transition:none!important}}
 @keyframes companyIn{from{opacity:.5;transform:translateY(3px)}to{opacity:1;transform:none}}
 .ci-host .feed-article-skeleton{display:grid;gap:12px;padding:6px 0}
