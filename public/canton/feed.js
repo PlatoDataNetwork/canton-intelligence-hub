@@ -363,7 +363,7 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
   let fitTimer; window.addEventListener('resize', () => { clearTimeout(fitTimer); fitTimer = setTimeout(() => fitDescs(document.getElementById('feedList')), 150); });
   function listItem(item) {
     return `<button type="button" class="feed-item ${state.selected === item.id ? 'on' : ''}" data-feed-id="${esc(item.id)}" aria-pressed="${state.selected === item.id}">
-      <span class="feed-item-meta"><time datetime="${esc(item.published || '')}">${esc(stamp(item))}</time><b>${esc(srcName(item))}</b></span>
+      <span class="feed-item-meta"><time datetime="${esc(item.published || '')}">${esc(stamp(item))}</time><i>${esc(srcName(item))}</i></span>
       <span class="feed-item-title">${esc(item.title)}</span>
       ${item.description ? `<span class="feed-item-desc" data-full="${esc(item.description)}">${esc(item.description)}</span>` : ''}
     </button>`;
