@@ -93,8 +93,8 @@
 .intel-overlay .site-h1 { font-size: clamp(24px, 3vw, 32px) !important; line-height: 1.2; }
 
 /* Rewards-style flip cards (grid view) */
-.ifc { perspective: 1400px; min-height: 440px; min-width: 0; }
-.ifc-inner { position: relative; height: 100%; min-height: 440px; transition: transform .6s cubic-bezier(.2,.7,.2,1); transform-style: preserve-3d; }
+.ifc { perspective: 1400px; min-height: 320px; min-width: 0; }
+.ifc-inner { position: relative; height: 100%; min-height: 320px; transition: transform .6s cubic-bezier(.2,.7,.2,1); transform-style: preserve-3d; }
 .ifc.flipped .ifc-inner { transform: rotateY(180deg); }
 .ifc-face { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 12px; padding: 20px; border-radius: 14px; border: 1px solid var(--s-line); background: var(--s-panel); color: var(--s-ink); backface-visibility: hidden; -webkit-backface-visibility: hidden; transition: border-color .2s; }
 .ifc-face:hover { border-color: color-mix(in oklab, var(--s-accent) 45%, transparent); }
@@ -122,7 +122,7 @@
 .ifc-body { flex: 1; overflow: auto; min-height: 0; }
 .ifc-body h5 { margin: 0 0 6px; font-size: 13px; }
 .ifc-body p { margin: 0; font-size: 13.5px; line-height: 1.6; color: var(--s-ink2); }
-.ifc, .ifc-inner { min-height: 360px; }
+.ifc, .ifc-inner { min-height: 320px; }
 .ifc-face .ifc-cta { margin-top: auto; }
 .ifc-switch { display: inline-flex; align-items: center; gap: 8px; margin-left: auto; background: none; border: 0; padding: 0; cursor: pointer; color: var(--s-accent); font: inherit; font-size: 16px; font-weight: 700; letter-spacing: .02em; text-transform: uppercase; white-space: nowrap; }
 .ifc-host { font-size: 15px; font-weight: 600; text-transform: none; letter-spacing: 0; color: var(--s-ink); max-width: 170px; overflow: hidden; text-overflow: ellipsis; }
@@ -130,7 +130,7 @@
 .ifc-pop-x:hover { color: var(--s-accent); border-color: var(--s-accent); }
 .ifc-switch .ifc-flip { width: 30px; height: 30px; }
 .ifc-switch:hover .ifc-flip { transform: rotate(180deg); border-color: var(--s-accent); }
-.ifc-sum { margin: 0; font-size: 13.5px; line-height: 1.55; color: var(--s-ink2); display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.ifc-sum { margin: 0; font-size: 13.5px; line-height: 1.55; color: var(--s-ink2); display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; flex: 1; }
 .ifc-sum b { color: var(--s-ink); font-weight: 600; }
 .ifc-score { position: relative; display: flex; align-items: center; gap: 14px; padding: 12px 14px; border-radius: 12px; border: 1px solid color-mix(in oklab, var(--s-accent) 30%, transparent); background: transparent; color: var(--s-ink); width: 100%; text-align: left; cursor: pointer; font: inherit; }
 .ifc-score:hover { border-color: var(--s-accent); }
@@ -140,7 +140,7 @@
 .ifc-score-l b { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; display: inline-flex; align-items: center; gap: 6px; }
 .ifc-score-l span { font-size: 12.5px; color: var(--s-ink2); }
 .ifc-star { color: var(--s-accent); fill: var(--s-accent); }
-.ifc-pop { position: absolute; left: 12px; right: 12px; bottom: 64px; z-index: 5; padding: 14px; border-radius: 12px; border: 1px solid var(--s-accent); background: var(--s-panel); box-shadow: 0 18px 40px rgba(0,0,0,.45); font-size: 12.5px; }
+.ifc-pop { position: absolute; left: 12px; right: 12px; top: 12px; bottom: 64px; z-index: 5; overflow: auto; padding: 14px; border-radius: 12px; border: 1px solid var(--s-accent); background: var(--s-panel); box-shadow: 0 18px 40px rgba(0,0,0,.45); font-size: 12.5px; }
 .ifc-pop h5 { margin: 0 0 4px; font-size: 13px; }
 .ifc-pop > p { margin: 0 0 10px; color: var(--s-ink2); line-height: 1.5; }
 .ifc-pop ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
