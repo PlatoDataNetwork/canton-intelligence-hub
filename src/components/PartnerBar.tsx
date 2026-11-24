@@ -90,13 +90,6 @@ html[data-theme=light] .pb-lang-menu button:hover{background:#efefea;color:#1414
 html[data-theme=light] .pb-lang-menu button.is-active{background:#e6ff6a;color:#0b0b0c}
 `;
 
-const SidebarIcon = (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden="true">
-    <rect x="3" y="4" width="18" height="16" rx="2" />
-    <path d="M9 4v16" />
-  </svg>
-);
-
 const GlobeIcon = (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden="true">
     <circle cx="12" cy="12" r="9" />
@@ -289,6 +282,7 @@ export function PartnerBar() {
             {theme === "dark" ? SunIcon : MoonIcon}
           </button>
           <ProfileMenu />
+          <HeaderVoucher />
           <Button
             variant="ghost"
             size="icon"
@@ -298,10 +292,8 @@ export function PartnerBar() {
             aria-label="Show or hide the menu"
             onClick={toggleSidebar}
           >
-            <span className="pb-sidebar-icon">{SidebarIcon}</span>
             <svg className="pb-hamburger-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" /></svg>
           </Button>
-          <HeaderVoucher />
         </div>
       </div>
       <IntroVideoOverlay open={videoOpen} onClose={() => setVideoOpen(false)} />

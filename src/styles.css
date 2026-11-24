@@ -454,13 +454,9 @@ html[data-theme=light] .site-hero::after { background: radial-gradient(ellipse a
 @media (max-width: 380px) { .site-actions .site-lang { display: none; } }
 .site-nav { position: sticky; top: 0; }
 .site-theme-slot { display: contents; }
-.pb-hamburger-icon { display: none; }
-.pb-sidebar-icon { display: flex; }
-@media (min-width: 641px) and (max-width: 1240px) {
-  .pb-menu-toggle { order: 10; }
-  .pb-menu-toggle .pb-sidebar-icon { display: none; }
-  .pb-menu-toggle .pb-hamburger-icon { display: block; }
-}
+/* The dashboard menu control is a plain hamburger, placed after the voucher orb. */
+.pb-hamburger-icon { display: block; }
+.pb-sidebar-icon { display: none; }
 .site-drawer-theme { display: flex; align-items: center; justify-content: space-between; margin-top: 14px; color: var(--s-ink2); font-size: 14px; }
 @media (max-width: 820px) { .site-theme-slot { display: none; } }
 
