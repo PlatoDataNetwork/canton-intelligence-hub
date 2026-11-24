@@ -1087,6 +1087,7 @@ html[data-theme=light] .ci-host .pc-analyse:hover{background:#e6ff6a;box-shadow:
 .ci-host #feedArticleBody .research-loading p{margin:3px 0 0;color:var(--ink3);font-size:12px}
 .ci-host #feedArticleBody .loader{width:22px;height:22px;border:2px solid var(--line2);border-top-color:var(--blue2);border-radius:50%;animation:feedspin .8s linear infinite;flex:none}
 @keyframes feedspin{to{transform:rotate(360deg)}}
+.ci-host .feed-controls-bar .feed-workspace{border-left:0;border-right:0;margin-left:-12px;margin-right:-12px;margin-bottom:-12px;border-bottom:0;border-radius:0 0 12px 12px}
 .ci-host .feed-page{animation:companyIn .25s ease}
 .ci-host .feed-head{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;margin-bottom:14px}
 .ci-host .feed-head .lede{margin-bottom:0}
@@ -1268,3 +1269,4 @@ html[data-theme=light] .ci-host .pc-analyse:hover{background:#e6ff6a;box-shadow:
 .ci-host #feedArticleBody .research-loading p{margin:3px 0 0;color:var(--ink3);font-size:12px}
 .ci-host #feedArticleBody .loader{width:22px;height:22px;border:2px solid var(--line2);border-top-color:var(--blue2);border-radius:50%;animation:feedspin .8s linear infinite;flex:none}
 @keyframes feedspin{to{transform:rotate(360deg)}}
+.ci-host .feed-controls-bar .feed-workspace{border-left:0;border-right:0;margin-left:-12px;margin-right:-12px;margin-bottom:-12px;border-bottom:0;border-radius:0 0 12px 12px}
