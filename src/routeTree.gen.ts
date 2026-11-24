@@ -19,6 +19,7 @@ import { Route as BlogRouteImport } from './routes/blog'
 import { Route as CipIndexRouteImport } from './routes/cip-index'
 import { Route as CipxIndexRouteImport } from './routes/cipx-index'
 import { Route as CommunityRouteImport } from './routes/community'
+import { Route as DeepdiveRouteImport } from './routes/deepdive'
 import { Route as DisclaimerRouteImport } from './routes/disclaimer'
 import { Route as EcosystemRouteImport } from './routes/ecosystem'
 import { Route as FeedRouteImport } from './routes/feed'
@@ -178,6 +179,11 @@ const CipxIndexRoute = CipxIndexRouteImport.update({
 const CommunityRoute = CommunityRouteImport.update({
   id: '/community',
   path: '/community',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DeepdiveRoute = DeepdiveRouteImport.update({
+  id: '/deepdive',
+  path: '/deepdive',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DisclaimerRoute = DisclaimerRouteImport.update({
@@ -754,6 +760,7 @@ export interface FileRoutesByFullPath {
   '/cip-index': typeof CipIndexRoute
   '/cipx-index': typeof CipxIndexRoute
   '/community': typeof CommunityRoute
+  '/deepdive': typeof DeepdiveRoute
   '/disclaimer': typeof DisclaimerRoute
   '/ecosystem': typeof EcosystemRoute
   '/feed': typeof FeedRoute
@@ -875,6 +882,7 @@ export interface FileRoutesByTo {
   '/cip-index': typeof CipIndexRoute
   '/cipx-index': typeof CipxIndexRoute
   '/community': typeof CommunityRoute
+  '/deepdive': typeof DeepdiveRoute
   '/disclaimer': typeof DisclaimerRoute
   '/ecosystem': typeof EcosystemRoute
   '/feed': typeof FeedRoute
@@ -997,6 +1005,7 @@ export interface FileRoutesById {
   '/cip-index': typeof CipIndexRoute
   '/cipx-index': typeof CipxIndexRoute
   '/community': typeof CommunityRoute
+  '/deepdive': typeof DeepdiveRoute
   '/disclaimer': typeof DisclaimerRoute
   '/ecosystem': typeof EcosystemRoute
   '/feed': typeof FeedRoute
@@ -1121,6 +1130,7 @@ export interface FileRouteTypes {
     | '/cip-index'
     | '/cipx-index'
     | '/community'
+    | '/deepdive'
     | '/disclaimer'
     | '/ecosystem'
     | '/feed'
@@ -1242,6 +1252,7 @@ export interface FileRouteTypes {
     | '/cip-index'
     | '/cipx-index'
     | '/community'
+    | '/deepdive'
     | '/disclaimer'
     | '/ecosystem'
     | '/feed'
@@ -1363,6 +1374,7 @@ export interface FileRouteTypes {
     | '/cip-index'
     | '/cipx-index'
     | '/community'
+    | '/deepdive'
     | '/disclaimer'
     | '/ecosystem'
     | '/feed'
@@ -1486,6 +1498,7 @@ export interface RootRouteChildren {
   CipIndexRoute: typeof CipIndexRoute
   CipxIndexRoute: typeof CipxIndexRoute
   CommunityRoute: typeof CommunityRoute
+  DeepdiveRoute: typeof DeepdiveRoute
   DisclaimerRoute: typeof DisclaimerRoute
   EcosystemRoute: typeof EcosystemRoute
   FeedRoute: typeof FeedRoute
@@ -1630,6 +1643,13 @@ declare module '@tanstack/react-router' {
       path: '/community'
       fullPath: '/community'
       preLoaderRoute: typeof CommunityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/deepdive': {
+      id: '/deepdive'
+      path: '/deepdive'
+      fullPath: '/deepdive'
+      preLoaderRoute: typeof DeepdiveRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/disclaimer': {
@@ -2510,6 +2530,7 @@ const rootRouteChildren: RootRouteChildren = {
   CipIndexRoute: CipIndexRoute,
   CipxIndexRoute: CipxIndexRoute,
   CommunityRoute: CommunityRoute,
+  DeepdiveRoute: DeepdiveRoute,
   DisclaimerRoute: DisclaimerRoute,
   EcosystemRoute: EcosystemRoute,
   FeedRoute: FeedRoute,

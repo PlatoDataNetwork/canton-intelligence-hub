@@ -32,7 +32,7 @@ const LINKS = [
   ...HEADER_LINKS.slice(4),
 ] as const;
 
-export function SiteLayout({ children, initialVideo = false, onVideoClose }: { children: ReactNode; initialVideo?: boolean; onVideoClose?: (() => void) | undefined }) {
+export function SiteLayout({ children, initialVideo = false, onVideoClose, videoSrc, videoShareUrl }: { children: ReactNode; initialVideo?: boolean; onVideoClose?: (() => void) | undefined; videoSrc?: string; videoShareUrl?: string }) {
   const [menu, setMenu] = useState(false);
   const [video, setVideo] = useState(initialVideo);
   useScrollMotion();
@@ -76,7 +76,7 @@ export function SiteLayout({ children, initialVideo = false, onVideoClose }: { c
           </div>
         </div>
       </header>
-      <IntroVideoOverlay open={video} onClose={() => { setVideo(false); onVideoClose?.(); }} />
+      <IntroVideoOverlay open={video} onClose={() => { setVideo(false); onVideoClose?.(); }} src={videoSrc} shareUrl={videoShareUrl} />
       {menu && (
         <>
           <div className="site-drawer-backdrop" aria-hidden="true" onClick={() => setMenu(false)} />

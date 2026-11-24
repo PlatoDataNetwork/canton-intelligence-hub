@@ -24,11 +24,11 @@ const PILLARS = [
 ];
 
 /** The Home page body; `/video` renders it with the intro video already open. */
-export function HomePage({ video = false }: { video?: boolean }) {
+export function HomePage({ video = false, videoSrc, videoShareUrl }: { video?: boolean; videoSrc?: string; videoShareUrl?: string }) {
   const navigate = useNavigate();
   const [imageReady, setImageReady] = useState(false);
   return (
-    <SiteLayout initialVideo={video} onVideoClose={video ? () => { void navigate({ to: "/" }); } : undefined}>
+    <SiteLayout initialVideo={video} onVideoClose={video ? () => { void navigate({ to: "/" }); } : undefined} videoSrc={videoSrc} videoShareUrl={videoShareUrl}>
       <section className="site-hero">
         <picture className={`site-hero-image${imageReady ? ' ready' : ''}`} aria-hidden="true">
           <source media="(max-width: 720px)" type="image/webp" srcSet={MOBILE_HERO.srcSet} sizes="100vw" />

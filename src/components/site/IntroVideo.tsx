@@ -7,7 +7,8 @@ import introVideo from "@/assets/canton-signals-intro-1080.mp4.asset.json";
  * public site header and the dashboard header; styles live in src/styles.css (.site-video-*).
  * Closes on the X, the backdrop, or Escape.
  */
-export function IntroVideoOverlay({ open, onClose }: { open: boolean; onClose: () => void }) {
+export function IntroVideoOverlay({ open, onClose, src, shareUrl }: { open: boolean; onClose: () => void; src?: string; shareUrl?: string }) {
+  const videoUrl = src ?? introVideo.url;
   useEffect(() => {
     if (!open) return;
     const esc = (e: KeyboardEvent) => e.key === "Escape" && onClose();
@@ -32,7 +33,7 @@ export function IntroVideoOverlay({ open, onClose }: { open: boolean; onClose: (
         </button>
         <video
           ref={startPlayback}
-          src={assetUrl(introVideo.url)}
+          src={assetUrl(videoUrl)}
           controls
           autoPlay
           playsInline
@@ -40,10 +41,10 @@ export function IntroVideoOverlay({ open, onClose }: { open: boolean; onClose: (
           onError={(e) => {
             // Fall back to the same-origin asset path, which works on Lovable hosts.
             const v = e.currentTarget;
-            if (v.src !== new URL(introVideo.url, location.href).href) { v.src = introVideo.url; v.play().catch(() => {}); }
+            if (v.src !== new URL(videoUrl, location.href).href) { v.src = videoUrl; v.play().catch(() => {}); }
           }}
         />
-        <ShareTray />
+        <ShareTray shareUrl={shareUrl} />
       </div>
     </div>
   );
@@ -60,9 +61,10 @@ function startPlayback(v: HTMLVideoElement | null) {
 const SHARE_URL = "https://canton.w3ai.io/video";
 const SHARE_TEXT = "Canton Signals: open to everyone, free forever.";
 
-function ShareTray() {
+function ShareTray({ shareUrl }: { shareUrl?: string }) {
   const [copied, setCopied] = useState(false);
-  const u = encodeURIComponent(SHARE_URL);
+  const url = shareUrl ?? SHARE_URL;
+  const u = encodeURIComponent(url);
   const t = encodeURIComponent(SHARE_TEXT);
   const links: [string, string][] = [
     ["X", `https://x.com/intent/tweet?url=${u}&text=${t}`],
@@ -75,7 +77,7 @@ function ShareTray() {
   ];
   const copy = async () => {
     try {
-      await navigator.clipboard.writeText(SHARE_URL);
+      await navigator.clipboard.writeText(url);
       setCopied(true);
       setTimeout(() => setCopied(false), 1800);
     } catch {
