@@ -111,6 +111,14 @@ export function IntelligencePage({ app = false }: { app?: boolean }) {
   const reset = () => { setKinds([]); setHosts([]); setRange("all"); setFrom(""); setTo(""); setQ(""); setHostQ(""); };
   const week = items.filter((i) => Date.now() - +new Date(dateOf(i)) < 7 * 864e5).length;
   const href = (i: Item) => `${app ? "/app" : ""}/feed/${slugOf(i.title)}`;
+  // Section shortcuts shown in the toolbar next to the layout switch.
+  const SECTIONS = [
+    { href: "/signals", label: "Signals" },
+    { href: "/research", label: "Research" },
+    { href: app ? "/app/feed" : "/feed", label: "Intelligence", current: true },
+    { href: "/app/showcase", label: "Showcase" },
+    { href: "/app/developers", label: "Developers" },
+  ];
   const Meta = ({ i }: { i: Item }) => (
     <div className="intel-meta"><span className="intel-tag">{KIND[i.source_type] || i.source_type}</span><span className="intel-host">{i.host}</span><span className="intel-dot">·</span><time dateTime={dateOf(i)}>{short(dateOf(i))} ET</time></div>
   );
@@ -134,6 +142,7 @@ export function IntelligencePage({ app = false }: { app?: boolean }) {
         <div className="intel-toolbar">
           <Button variant="outline" className="intel-action" aria-expanded={filtersOpen} aria-controls="intelligence-filters" onClick={() => setFiltersOpen(!filtersOpen)}><SlidersHorizontal />{filtersOpen ? "Hide filters" : "Show filters"}{active > 0 && <span className="intel-active">{active}</span>}</Button>
           {!filtersOpen && <div className="intel-seg intel-compact" aria-label="Article view">{(["grid", "list"] as const).map((v) => <Button variant="ghost" key={v} aria-pressed={view === v} onClick={() => setView(v)}>{v === "grid" ? <LayoutGrid /> : <List />}{v === "grid" ? "Grid" : "List"}</Button>)}</div>}
+          <nav className="intel-sections" aria-label="Site sections">{SECTIONS.map((s) => <a key={s.label} href={s.href} aria-current={s.current ? "page" : undefined}>{s.label}</a>)}</nav>
           {active > 0 && <Button variant="ghost" className="intel-link" onClick={reset}><X />Clear all</Button>}
         </div>
         <div className={`intel-layout${filtersOpen ? "" : " intel-layout-full"}`}>

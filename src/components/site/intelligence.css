@@ -30,6 +30,10 @@
 .intel-seg button { height: 40px; background: transparent; color: var(--s-ink2); font: 600 14px Inter,sans-serif; }
 .intel-seg button[aria-pressed=true] { background: var(--s-lime); color: var(--s-bg); }
 .intel-compact { width: 200px; }
+.intel-sections { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; padding: 4px; border: 1px solid var(--s-line); border-radius: 6px; background: var(--s-panel); }
+.intel-sections a { display: inline-flex; align-items: center; height: 40px; padding: 0 12px; border-radius: 3px; color: var(--s-ink2); font: 600 14px Inter,sans-serif; text-decoration: none; white-space: nowrap; transition: background .15s ease, color .15s ease; }
+.intel-sections a:hover, .intel-sections a[aria-current="page"] { background: var(--s-lime); color: var(--s-bg); }
+.intel-sections a:focus-visible { outline: 2px solid var(--s-accent); outline-offset: -2px; }
 .intel-action, .intel-link { height: 44px; background: var(--s-panel); color: var(--s-ink); border-color: var(--s-line); font-size: 14px; box-shadow: none; }
 .intel-action:hover, .intel-control:hover { background: var(--s-panel); border-color: var(--s-accent); color: var(--s-ink); }
 .intel-link { color: var(--s-accent); background: transparent; }
