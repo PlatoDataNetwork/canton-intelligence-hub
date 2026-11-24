@@ -638,7 +638,7 @@ html[data-theme=light] .ci-host .pc-analyse:hover{background:#e6ff6a;box-shadow:
 .ci-host .feed-item.on{border-left-color:var(--blue2);background:var(--panel2)}
 .ci-host .feed-item-meta{display:flex;align-items:center;gap:8px;min-width:0;color:var(--ink3);font:11px var(--mono);letter-spacing:.12em;text-transform:uppercase}
 .ci-host .feed-item-meta b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:400}
-.ci-host .feed-item-meta i{margin-left:auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--blue2);font:10px var(--mono);letter-spacing:.08em;text-transform:uppercase;font-style:normal}
+.ci-host .feed-item-meta i{margin-right:auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--blue2);font:10px var(--mono);letter-spacing:.08em;text-transform:uppercase;font-style:normal}
 .ci-host .feed-item-title{display:block;margin-top:4px;font-size:15.3px;font-weight:500;line-height:1.375}
 .ci-host .feed-item-desc{display:-webkit-box;margin-top:5px;overflow:hidden;color:var(--ink3);font-size:15.3px;line-height:1.4;-webkit-line-clamp:3;line-clamp:3;-webkit-box-orient:vertical}
 .ci-host .feed-item-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
@@ -1144,7 +1144,7 @@ html[data-theme=light] .ci-host .pc-analyse:hover{background:#e6ff6a;box-shadow:
 .ci-host .feed-item.on{border-left-color:var(--blue2);background:var(--panel2)}
 .ci-host .feed-item-meta{display:flex;align-items:center;gap:8px;min-width:0;color:var(--ink3);font:11px var(--mono);letter-spacing:.12em;text-transform:uppercase}
 .ci-host .feed-item-meta b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:400}
-.ci-host .feed-item-meta i{margin-left:auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--blue2);font:10px var(--mono);letter-spacing:.08em;text-transform:uppercase;font-style:normal}
+.ci-host .feed-item-meta i{margin-right:auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--blue2);font:10px var(--mono);letter-spacing:.08em;text-transform:uppercase;font-style:normal}
 .ci-host .feed-item-title{display:block;margin-top:4px;font-size:15.3px;font-weight:500;line-height:1.375}
 .ci-host .feed-item-desc{display:-webkit-box;margin-top:5px;overflow:hidden;color:var(--ink3);font-size:15.3px;line-height:1.4;-webkit-line-clamp:3;line-clamp:3;-webkit-box-orient:vertical}
 .ci-host .feed-item-projects{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:9px}
