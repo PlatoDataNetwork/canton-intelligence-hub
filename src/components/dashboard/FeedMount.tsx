@@ -21,7 +21,7 @@ export function FeedMount({ slug }: { slug?: string }) {
       if (h && h.startsWith("#/")) { e.preventDefault(); router.history.push(hashToApp(h)); }
     };
     el.addEventListener("click", onClick);
-    Promise.all([loadReg(), loadLegacy("/canton/feed.js?v=32", "/canton/feed.css?v=1")]).then(([R]) => {
+    Promise.all([loadReg(), loadLegacy("/canton/feed.js?v=37", "/canton/feed.css?v=1")]).then(([R]) => {
       if (!live || !window.CantonFeed) return;
       const P = Object.fromEntries(R.projects.map((p: Reg["projects"][number]) => [p.id, p]));
       window.CantonFeed.render({
@@ -33,5 +33,5 @@ export function FeedMount({ slug }: { slug?: string }) {
     return () => { live = false; el.removeEventListener("click", onClick); window.CantonFeed?.destroy(); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
-  return <main ref={ref}><p className="src">Loading feed…</p></main>;
+  return <main ref={ref}><section className="feed-page" aria-busy="true"><h1>Canton Signal Feed</h1><p className="lede">Loading Infiniti Briefings…</p></section></main>;
 }

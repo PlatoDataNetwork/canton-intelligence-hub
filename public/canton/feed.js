@@ -8,7 +8,7 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
   const ARTICLE_API = /(^|\.)w3ai\.io$/.test(location.hostname) ? 'https://canton-ecosystem-compass.lovable.app/api/public/canton-article' : '/api/public/canton-article';
   const CACHE_KEY = 'ci-canton-feed-v1', ARTICLE_CACHE_KEY = 'ci-canton-articles-v2';
   let C = null, root = null, controller = null, articleController = null, articleFor = '';
-  const state = { items: [], q: '', source: '', project: '', topic: '', cat: '', ver: '', imp: '', time: '', selected: '', limit: 60, loading: false, error: '', cursor: 0, lastRefresh: 0, scanned: 0, total: 0, article: null, articleLoading: false, articleError: '' };
+  const state = { synced: false, items: [], q: '', source: 'gen:infiniti', project: '', topic: '', cat: '', ver: '', imp: '', time: '', selected: '', limit: 60, loading: false, error: '', cursor: 0, lastRefresh: 0, scanned: 0, total: 0, article: null, articleLoading: false, articleError: '' };
   const $ = (s, el = root) => el && el.querySelector(s);
   const esc = value => C.esc(value);
   /* Inline SVG so the refresh mark never depends on a system glyph fallback. */
@@ -84,9 +84,9 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
       if (!response.ok || !Array.isArray(data?.items)) return;
       if (Array.isArray(data.githubProjects)) C.GH_PROJECTS = data.githubProjects;
       const rows = data.items.map(normaliseSynced).filter(validLive);
-      state.items = merge([...state.items, ...rows]);
+      state.items = merge([...state.items, ...rows]); state.synced = true; saveCache();
       if (root) { syncOptions(); paint(); }
-    } catch { /* registry stories remain */ }
+    } catch { /* registry stories remain */ } finally { if (!state.synced && root) { state.synced = true; paint(); } }
   }
   function merge(items) {
     const map = new Map();
@@ -111,7 +111,7 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
     } catch { return []; }
   }
   function saveCache() {
-    try { localStorage.setItem(CACHE_KEY, JSON.stringify({ cursor: state.cursor, lastRefresh: state.lastRefresh, scanned: state.scanned, total: state.total, items: [] })); } catch { /* storage can be unavailable in private browsing */ }
+    try { localStorage.setItem(CACHE_KEY, JSON.stringify({ cursor: state.cursor, lastRefresh: state.lastRefresh, scanned: state.scanned, total: state.total, items: [...state.items.filter(isInfiniti).slice(0, 120), ...state.items.filter(i => !isInfiniti(i)).slice(0, 80)] })); } catch { /* storage can be unavailable in private browsing */ }
   }
   function articleStore() {
     try { const value = JSON.parse(localStorage.getItem(ARTICLE_CACHE_KEY) || '{}'); return value && typeof value === 'object' ? value : {}; } catch { return {}; }
@@ -376,7 +376,7 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
     $('#feedCount').textContent = `${rows.length} of ${state.items.length} signals · showing ${Math.min(state.limit, rows.length)}`;
     const clearBtn = $('.feed-clear-btn');
     if (clearBtn) clearBtn.disabled = !(state.q || state.source || state.project || state.topic || state.cat || state.ver || state.imp || state.time);
-    $('#feedList').innerHTML = rows.length ? rows.slice(0, state.limit).map(listItem).join('') + (rows.length > state.limit ? `<button type="button" class="feed-show-more" data-feed-more>Show ${Math.min(60, rows.length - state.limit)} more signals</button>` : '') : '<div class="feed-no-results"><h3>No signals match these filters</h3><p>Try a wider time range or clear the company and topic filters.</p><button type="button" class="action-btn" data-feed-clear>Clear filters</button></div>';
+    $('#feedList').innerHTML = !rows.length && !state.synced ? '<div class="feed-article-skeleton" aria-busy="true" aria-label="Loading signals" style="padding:16px"><i></i><i></i><i></i><i></i><i></i><i></i></div>' : rows.length ? rows.slice(0, state.limit).map(listItem).join('') + (rows.length > state.limit ? `<button type="button" class="feed-show-more" data-feed-more>Show ${Math.min(60, rows.length - state.limit)} more signals</button>` : '') : '<div class="feed-no-results"><h3>No signals match these filters</h3><p>Try a wider time range or clear the company and topic filters.</p><button type="button" class="action-btn" data-feed-clear>Clear filters</button></div>';
     fitDescs($('#feedList'));
     $('#feedDetail').innerHTML = detail(selected);
     const nextArticle = selected?.id || '';
@@ -439,12 +439,12 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
   }
   function render(context) {
     destroy(); C = context; root = C.view;
-    readCache();
+    const warm = readCache();
     wantSlug = slugFromHash();
     const cached = [];
     state.total = Math.max(state.total, C.R.projects.length);
     // Only stored, rewritten stories (from feed-items) are listed.
-    state.items = [];
+    state.items = merge(warm); state.synced = false;
     root.innerHTML = `<section class="feed-page">
       <header class="feed-head"><div><div class="eyebrow">Research signals</div><h1>Canton Signal Feed</h1><p class="lede">Network and registry-company intelligence, discovered from official sites and the live web.</p></div><div class="feed-head-actions"><span class="feed-live" id="feedLive"><i></i>LIVE</span><button type="button" class="action-btn" id="feedRefresh">${REFRESH_ICON}<span>Refresh feed</span></button></div></header>
       <div class="feed-provenance"><span id="feedCoverage"></span><span>Only Canton Network and project-registry matches are included.</span></div>
@@ -457,7 +457,7 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
       <div class="feed-ticker" id="feedTicker"></div>
     </section>`;
     syncOptions(); $('#feedSearch').value = state.q; $('#feedSource').value = state.source; $('#feedProject').value = state.project;
-    bind(); paint(); if (wantSlug && !state.items.some(i => slugOf(i) === wantSlug)) loadLinked(wantSlug); loadSynced(); autoTimer = setInterval(() => { if (!document.hidden) loadSynced(); }, 5 * 60 * 1000); document.addEventListener('keydown', onKey);
+    bind(); paint(); if (wantSlug && !state.items.some(i => slugOf(i) === wantSlug)) loadLinked(wantSlug); if (Date.now() - state.lastRefresh <= 10 * 60 * 1000) loadSynced(); autoTimer = setInterval(() => { if (!document.hidden) loadSynced(); }, 5 * 60 * 1000); document.addEventListener('keydown', onKey);
     if (Date.now() - state.lastRefresh > 10 * 60 * 1000) refresh();
   }
   let autoTimer = null;
