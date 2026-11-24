@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowRight, Gauge, Radio, RefreshCw, Star, X } from "lucide-react";
+import { ArrowRight, Gauge, Globe, Radio, RefreshCw, Star, X } from "lucide-react";
 import { cipxScore } from "@/lib/cipx-score";
 
 type Item = { id: string; url: string; title: string; description: string | null; host: string | null; source_type: string; published_at: string | null; fetched_at: string | null };
@@ -47,6 +47,7 @@ export function IntelFlipCard({ i, kind, when, href }: { i: Item; kind: string; 
         <article className="ifc-face ifc-back" aria-hidden={!flipped}>
           <div className="ifc-head"><div className="ifc-co"><span className="ifc-eyebrow">Signal Details</span></div>{toggle("Show Signal Source")}</div>
           <p className="ifc-sum"><b>{i.title}.</b> {firstSentences(i.description)}</p>
+          {i.url && <a className="ifc-src" href={i.url} target="_blank" rel="nofollow noopener noreferrer"><Globe size={12} /> Source page</a>}
           <button type="button" className="ifc-score" onClick={() => setPop((v) => !v)} aria-expanded={pop} tabIndex={flipped ? 0 : -1}>
             <span className="ifc-score-n">{score.total}<small>/100</small></span>
             <span className="ifc-score-l"><b>CIPX Score {score.star && <Star size={14} className="ifc-star" aria-label="Top signal" />}</b><span>Tap for the breakdown</span></span>

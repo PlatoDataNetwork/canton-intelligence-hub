@@ -269,6 +269,9 @@ html[data-theme=light] *::-webkit-scrollbar-thumb { background: #d2d2ca; border-
 .site-btn.yellow { --s-yellow: #e6ff6a; background: var(--s-yellow); color: #0b0b0c; border: 1px solid var(--s-yellow); box-shadow: 0 10px 40px -12px var(--s-yellow); }
 .site-sec { max-width: 1240px; margin: 0 auto; padding: 100px 24px; }
 .site-eyebrow { font: 600 11px Inter, system-ui, sans-serif; letter-spacing: .18em; text-transform: uppercase; color: var(--s-accent); }
+.site-eyebrow-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.site-eyebrow-src { display: inline-flex; align-items: center; gap: 6px; font: 600 11px Inter, system-ui, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--s-accent); text-decoration: none; border: 1px solid color-mix(in oklab, var(--s-accent) 35%, transparent); border-radius: 999px; padding: 7px 12px; transition: background .2s, color .2s; }
+.site-eyebrow-src:hover { background: var(--s-accent); color: var(--s-bg); }
 .site-h2 { font-size: clamp(30px, 4vw, 52px); letter-spacing: -.035em; line-height: 1.08; margin: 14px 0 0; font-weight: 700; max-width: 820px; }
 .site-p { color: var(--s-ink2); font-size: 17px; line-height: 1.7; max-width: 720px; margin-top: 18px; }
 .site-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; margin-top: 48px; }

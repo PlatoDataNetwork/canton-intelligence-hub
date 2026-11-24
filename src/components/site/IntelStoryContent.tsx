@@ -1,5 +1,6 @@
 import { BriefingLoader } from "@/components/BriefingLoader";
 import { GithubFacts } from "./GithubFacts";
+import { Globe } from "lucide-react";
 import type { ReactNode } from "react";
 import { stripFeedPrefix, stripLeadFeedLine } from "@/lib/feed-stamp";
 
@@ -102,9 +103,14 @@ export function Markdown({ text, skip }: { text: string; skip: string }) {
 /** Full story body plus topic, attribution and DMCA notice — shared by the story page and the Intelligence overlay. */
 export function IntelStoryContent({ item, article, artErr, headingLevel = 1 }: { item: Item; article: IntelArticle | null; artErr: string; headingLevel?: 1 | 2 }) {
   const H = headingLevel === 1 ? "h1" : "h2";
+  const attr = attributionOf(item);
+  const srcHref = attr.sourceUrl || item.url;
   return (
     <>
-      <div className="site-eyebrow">{KIND[item.source_type] || item.source_type}</div>
+      <div className="site-eyebrow-row">
+        <div className="site-eyebrow">{KIND[item.source_type] || item.source_type}</div>
+        {srcHref && <a className="site-eyebrow-src" href={srcHref} target="_blank" rel="nofollow noopener noreferrer"><Globe size={12} /> Source page</a>}
+      </div>
       <H className="site-h1" style={{ textAlign: "left", fontSize: "clamp(28px, 4vw, 44px)" }}>{item.title}</H>
       <p className="site-p"><strong>Canton Signals. Infiniti Markets. {etStamp(item.published_at || item.fetched_at)}</strong></p>
       {stripFeedPrefix(item.description) && <p className="site-p" style={{ fontSize: 17 }}>{inline(stripFeedPrefix(item.description))}</p>}
