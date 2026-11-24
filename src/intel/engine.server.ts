@@ -98,7 +98,15 @@ export async function collect(batch = 15) {
 
 const INSTRUCTIONS = `You are the Canton Signals intelligence desk. For each numbered source item decide if it is about the Canton Network, its institutions, Canton governance, Daml/Canton developers, tokenization/settlement on institutional blockchain infrastructure, or related regulation. Use only facts in the item; never invent names, figures, dates or quotes; write as a genuine news article in direct, factual reporting voice; never use "according to" or any in-line attribution phrase (sources are credited in a separate attribution section) and never name "Crypto Compass" or any other outlet in the text. Distinguish announcements, proposals, pilots, tests and production.
 Return JSON only: {"items":[{"n":number,"relevant":boolean,"category":one of ${JSON.stringify(CATEGORIES)},"impact":"High"|"Medium"|"Low","entities":[string],"headline":string (max 14 words, original wording),"summary":string (2 sentences),"body":string}]}
-"body" is original Markdown (not a paraphrase) with these bold-led paragraphs: **What happened**, **Why it matters**, **How it relates to Canton**, **Who is involved**, **What changed**, **What remains uncertain**, **What to watch next**. For irrelevant items return only n and relevant:false.`;
+"body" is a news article of 500 words or fewer, written from the perspective of a journalist: a faithful reinterpretation and rewrite of the original identified article in your own words, as plain Markdown paragraphs (no bold section labels). Report only facts stated in the item; do not embellish, speculate, add context, opinions, predictions or anything not in the source, and take no liberties with the truth. Do not add a sources or links section; attribution is shown separately. For irrelevant items return only n and relevant:false.`;
+
+export function capWords(text: string, max: number): string {
+  const words = text.trim().split(/\s+/);
+  if (words.length <= max) return text.trim();
+  const cut = words.slice(0, max).join(" ");
+  const end = Math.max(cut.lastIndexOf(". "), cut.lastIndexOf(".\n"), cut.endsWith(".") ? cut.length - 1 : -1);
+  return end > 0 ? cut.slice(0, end + 1) : cut.replace(/[,;:\s]*$/, "") + ".";
+}
 
 type AiOut = { n: number; relevant: boolean; category?: string; impact?: string; entities?: string[]; headline?: string; summary?: string; body?: string };
 const statusOf = (e: unknown) => { const x = e as { statusCode?: number; status?: number; cause?: { statusCode?: number } }; return x?.statusCode ?? x?.status ?? x?.cause?.statusCode; };
@@ -134,6 +142,7 @@ export async function processItems(request: Request, opts: { resume?: boolean; b
   let published = 0, review = 0, rejected = 0;
   for (const [i, it] of (items as any[]).entries()) {
     const o = out.find((x) => x.n === i + 1);
+    if (o?.body) o.body = capWords(o.body, 500);
     if (!o?.relevant || !o.headline || !o.body) { rejected++; await db.from("intel_items").update({ status: "rejected", relevance: "unrelated" }).eq("id", it.id); continue; }
     const pri = it.intel_sources?.priority ?? "P1";
     const v = verificationOf(pri, it.title, recent ?? [], it.source_id);
