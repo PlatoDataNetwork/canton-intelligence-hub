@@ -595,6 +595,7 @@ html[data-theme=light] .ci-host .pc-analyse:hover{background:#e6ff6a;box-shadow:
 .ci-host .feed-page{animation:companyIn .25s ease}
 .ci-host .feed-head{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;margin-bottom:14px}
 .ci-host .feed-head .lede{margin-bottom:0}
+.ci-host .feed-head h1{text-align:left;font-size:clamp(28px,4vw,44px)}
 .ci-host .feed-head-actions{display:flex;align-items:center;gap:12px;padding-top:8px;flex:none}
 .ci-host #feedRefresh{gap:7px}
 .ci-host #feedRefresh svg{flex:none}
@@ -1100,6 +1101,7 @@ html[data-theme=light] .ci-host .pc-analyse:hover{background:#e6ff6a;box-shadow:
 .ci-host .feed-page{animation:companyIn .25s ease}
 .ci-host .feed-head{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;margin-bottom:14px}
 .ci-host .feed-head .lede{margin-bottom:0}
+.ci-host .feed-head h1{text-align:left;font-size:clamp(28px,4vw,44px)}
 .ci-host .feed-head-actions{display:flex;align-items:center;gap:12px;padding-top:8px;flex:none}
 .ci-host #feedRefresh{gap:7px}
 .ci-host #feedRefresh svg{flex:none}

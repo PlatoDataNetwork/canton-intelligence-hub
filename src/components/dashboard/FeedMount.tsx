@@ -3,7 +3,7 @@ import { useRouter } from "@tanstack/react-router";
 import { esc, hashToApp, loadLegacy } from "./LegacyMount";
 
 type Reg = { projects: { id: string; name: string }[]; news: unknown[] };
-declare global { interface Window { CantonFeed?: { render: (c: Record<string, unknown>) => void; destroy: () => void } } }
+declare global { interface Window { CantonFeed?: { render: (c: Record<string, unknown>) => void; destroy: () => void; update?: () => void } } }
 
 let reg: Promise<Reg> | null = null;
 const loadReg = (): Promise<Reg> => (reg ??= fetch("/canton/data/registry.json").then((r) => { if (!r.ok) { reg = null; throw new Error("registry"); } return r.json(); }));
@@ -21,14 +21,22 @@ export function FeedMount({ slug }: { slug?: string }) {
       if (h && h.startsWith("#/")) { e.preventDefault(); router.history.push(hashToApp(h)); }
     };
     el.addEventListener("click", onClick);
-    Promise.all([loadReg(), loadLegacy("/canton/feed.js?v=54", "/canton/feed.css?v=18")]).then(([R]) => {
+    // Paint the feed as soon as its script loads; the large registry file fills in names afterwards.
+    const R: Reg = { projects: [], news: [] };
+    const P: Record<string, Reg["projects"][number]> = {};
+    loadLegacy("/canton/feed.js?v=55", "/canton/feed.css?v=19").then(() => {
       if (!live || !window.CantonFeed) return;
-      const P = Object.fromEntries(R.projects.map((p: Reg["projects"][number]) => [p.id, p]));
       window.CantonFeed.render({
         view: el, R, P, esc, slug: slug ?? "",
         route: (path: string) => { const next = "/app/" + path.replace(/\/$/, ""); if (window.location.pathname !== next) window.history.replaceState(window.history.state, "", next); },
         go: (h: string) => router.history.push(hashToApp(h)),
       });
+      loadReg().then((full) => {
+        if (!live) return;
+        R.projects = full.projects; R.news = full.news;
+        for (const p of full.projects) P[p.id] = p;
+        window.CantonFeed?.update?.();
+      }).catch(() => {});
     }).catch(() => { el.innerHTML = '<h1>Canton Signal Feed</h1><p class="lede">The feed could not load. Refresh to try again.</p>'; });
     return () => { live = false; el.removeEventListener("click", onClick); window.CantonFeed?.destroy(); };
     // eslint-disable-next-line react-hooks/exhaustive-deps

@@ -48,12 +48,12 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
   const validLive = item => item && typeof item.url === 'string' && /^https:\/\//i.test(item.url) && typeof item.title === 'string' && item.title.trim();
   const normaliseLive = item => ({
     id: idFor(item.url), url: item.url, title: item.title.trim(), description: String(item.description || ''), host: String(item.host || hostOf(item.url)), favicon: String(item.favicon || ''), age: String(item.age || ''), published: String(item.age || ''),
-    kind: item.kind === 'news' ? 'news' : 'web', projectIds: Array.isArray(item.projectIds) ? item.projectIds.filter(id => C.P[id]) : [], origin: 'live', fetchedAt: new Date().toISOString(),
+    kind: item.kind === 'news' ? 'news' : 'web', projectIds: Array.isArray(item.projectIds) ? item.projectIds.slice() : [], origin: 'live', fetchedAt: new Date().toISOString(),
   });
   const normaliseSynced = row => ({
     id: row.source_type === 'github' ? row.id : idFor(row.url), url: row.url, title: String(row.title || '').trim(), description: String(row.description || ''), host: String(row.host || hostOf(row.url)), favicon: String(row.meta?.favicon || ''),
     age: row.published_at || '', published: row.published_at || '', kind: row.source_type === 'muse' ? 'muse' : row.source_type === 'news' ? 'news' : row.source_type === 'github' ? 'github' : 'web', sourceType: row.source_type === 'github' ? 'github' : 'web',
-    projectIds: Array.isArray(row.project_ids) ? row.project_ids.filter(id => C.P[id]) : [], origin: 'live', fetchedAt: row.fetched_at || '', repo: row.meta?.repo || '', meta: row.meta || null,
+    projectIds: Array.isArray(row.project_ids) ? row.project_ids.slice() : [], origin: 'live', fetchedAt: row.fetched_at || '', repo: row.meta?.repo || '', meta: row.meta || null,
   });
   const intelOf = item => (item.meta && item.meta.generator === 'infiniti' && item.meta.intel) || null;
   const srcName = item => { if (isInfiniti(item)) return 'Infiniti'; const id = (item.projectIds || [])[0]; return (id && C.P[id] && C.P[id].name) || item.host || 'Source'; };
@@ -495,5 +495,7 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
   }
   let autoTimer = null;
   function destroy() { clearInterval(autoTimer); autoTimer = null; document.removeEventListener('keydown', onKey); fullView = false; if (controller) controller.abort(); if (articleController) articleController.abort(); controller = null; articleController = null; articleFor = ''; state.article = null; state.articleLoading = false; state.articleError = ''; state.loading = false; root = null; }
-  window.CantonFeed = { render, destroy };
+  // Registry arrives after first paint; refresh names and filter lists once it does.
+  function update() { if (!root) return; syncOptions(); $('#feedProject').value = state.project; paint(); }
+  window.CantonFeed = { render, destroy, update };
 })();
