@@ -612,11 +612,25 @@ html[data-theme=light] .ci-host .pc-analyse:hover{background:#e6ff6a;box-shadow:
 .ci-host .feed-search input{width:100%!important;min-width:0!important;height:32px;padding:0!important;border:0!important;outline:0;background:transparent!important;box-shadow:none!important;font-size:13px!important}
 .ci-host .feed-filter-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:8px}
 .ci-host .feed-filter-grid select{width:100%;min-width:0;height:34px;padding:5px 26px 5px 9px;font-size:13px;text-overflow:ellipsis}
-.ci-host .feed-count{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 2px 0;color:var(--ink3);font:10px var(--mono);letter-spacing:.07em;text-transform:uppercase}
-.ci-host .feed-clear-btn{flex:none;height:22px;padding:0 9px;border:1px solid var(--line2);border-radius:999px;background:transparent;color:var(--ink3);font:9.5px var(--mono);letter-spacing:.07em;text-transform:uppercase;cursor:pointer;transition:color .15s,border-color .15s,background .15s}
+.ci-host .feed-count{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 2px 0;color:var(--ink3);font:13px var(--mono);letter-spacing:.05em;text-transform:uppercase}
+.ci-host .feed-count-tools{display:flex;align-items:center;gap:8px;flex:none}
+.ci-host .feed-view-toggle{display:flex;align-items:center;gap:2px;padding:2px;border:1px solid var(--line2);border-radius:999px;background:var(--bg)}
+.ci-host .feed-view-btn{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border:0;border-radius:999px;background:transparent;color:var(--ink3);font:12px var(--mono);letter-spacing:.05em;text-transform:uppercase;cursor:pointer;transition:color .15s,background .15s}
+.ci-host .feed-view-btn svg{flex:none}
+.ci-host .feed-view-btn:hover{color:var(--ink)}
+.ci-host .feed-view-btn[aria-pressed="true"]{color:var(--blue2);background:var(--blue-bg)}
+.ci-host .feed-clear-btn{flex:none;height:30px;padding:0 12px;border:1px solid var(--blue2);border-radius:999px;background:transparent;color:var(--blue2);font:13px var(--mono);letter-spacing:.05em;text-transform:uppercase;cursor:pointer;transition:color .15s,border-color .15s,background .15s}
 .ci-host .feed-clear-btn:hover:not(:disabled){color:var(--ink);border-color:var(--blue2);background:var(--blue-bg)}
 .ci-host .feed-clear-btn:disabled{opacity:.4;cursor:default}
 .ci-host .feed-list{flex:1;min-height:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--line2) transparent}
+.ci-host .feed-list-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));grid-auto-rows:min-content;gap:10px;padding:12px;align-content:start}
+.ci-host .feed-list-cards .feed-item{min-height:0;padding:13px 14px;border:1px solid var(--line);border-radius:11px;background:var(--panel2)}
+.ci-host .feed-list-cards .feed-item:hover{border-color:var(--line2)}
+.ci-host .feed-list-cards .feed-item.on{border-color:var(--blue2)}
+.ci-host .feed-list-cards .feed-show-more,.ci-host .feed-list-cards .feed-no-results,.ci-host .feed-list-cards .feed-article-skeleton{grid-column:1/-1}
+.ci-host .feed-card-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;padding-top:8px;border-top:1px solid var(--line);color:var(--ink3);font:10px var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.ci-host .feed-card-foot i{font-style:normal;color:var(--blue2)}
+.ci-host .feed-card-foot em{font-style:normal}
 .ci-host .feed-item{display:block;width:100%;min-height:64px;padding:12px 16px;border:0;border-bottom:1px solid var(--line);border-left:2px solid transparent;background:transparent;color:var(--ink);text-align:left;cursor:pointer;transition:background .16s,border-color .16s}
 .ci-host .feed-item:hover{background:var(--panel2)}
 .ci-host .feed-item.on{border-left-color:var(--blue2);background:var(--panel2)}
@@ -1087,11 +1101,25 @@ html[data-theme=light] .ci-host .pc-analyse:hover{background:#e6ff6a;box-shadow:
 .ci-host .feed-search input{width:100%!important;min-width:0!important;height:32px;padding:0!important;border:0!important;outline:0;background:transparent!important;box-shadow:none!important;font-size:13px!important}
 .ci-host .feed-filter-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:8px}
 .ci-host .feed-filter-grid select{width:100%;min-width:0;height:34px;padding:5px 26px 5px 9px;font-size:13px;text-overflow:ellipsis}
-.ci-host .feed-count{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 2px 0;color:var(--ink3);font:10px var(--mono);letter-spacing:.07em;text-transform:uppercase}
-.ci-host .feed-clear-btn{flex:none;height:22px;padding:0 9px;border:1px solid var(--line2);border-radius:999px;background:transparent;color:var(--ink3);font:9.5px var(--mono);letter-spacing:.07em;text-transform:uppercase;cursor:pointer;transition:color .15s,border-color .15s,background .15s}
+.ci-host .feed-count{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 2px 0;color:var(--ink3);font:13px var(--mono);letter-spacing:.05em;text-transform:uppercase}
+.ci-host .feed-count-tools{display:flex;align-items:center;gap:8px;flex:none}
+.ci-host .feed-view-toggle{display:flex;align-items:center;gap:2px;padding:2px;border:1px solid var(--line2);border-radius:999px;background:var(--bg)}
+.ci-host .feed-view-btn{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border:0;border-radius:999px;background:transparent;color:var(--ink3);font:12px var(--mono);letter-spacing:.05em;text-transform:uppercase;cursor:pointer;transition:color .15s,background .15s}
+.ci-host .feed-view-btn svg{flex:none}
+.ci-host .feed-view-btn:hover{color:var(--ink)}
+.ci-host .feed-view-btn[aria-pressed="true"]{color:var(--blue2);background:var(--blue-bg)}
+.ci-host .feed-clear-btn{flex:none;height:30px;padding:0 12px;border:1px solid var(--blue2);border-radius:999px;background:transparent;color:var(--blue2);font:13px var(--mono);letter-spacing:.05em;text-transform:uppercase;cursor:pointer;transition:color .15s,border-color .15s,background .15s}
 .ci-host .feed-clear-btn:hover:not(:disabled){color:var(--ink);border-color:var(--blue2);background:var(--blue-bg)}
 .ci-host .feed-clear-btn:disabled{opacity:.4;cursor:default}
 .ci-host .feed-list{flex:1;min-height:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--line2) transparent}
+.ci-host .feed-list-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));grid-auto-rows:min-content;gap:10px;padding:12px;align-content:start}
+.ci-host .feed-list-cards .feed-item{min-height:0;padding:13px 14px;border:1px solid var(--line);border-radius:11px;background:var(--panel2)}
+.ci-host .feed-list-cards .feed-item:hover{border-color:var(--line2)}
+.ci-host .feed-list-cards .feed-item.on{border-color:var(--blue2)}
+.ci-host .feed-list-cards .feed-show-more,.ci-host .feed-list-cards .feed-no-results,.ci-host .feed-list-cards .feed-article-skeleton{grid-column:1/-1}
+.ci-host .feed-card-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;padding-top:8px;border-top:1px solid var(--line);color:var(--ink3);font:10px var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.ci-host .feed-card-foot i{font-style:normal;color:var(--blue2)}
+.ci-host .feed-card-foot em{font-style:normal}
 .ci-host .feed-item{display:block;width:100%;min-height:64px;padding:12px 16px;border:0;border-bottom:1px solid var(--line);border-left:2px solid transparent;background:transparent;color:var(--ink);text-align:left;cursor:pointer;transition:background .16s,border-color .16s}
 .ci-host .feed-item:hover{background:var(--panel2)}
 .ci-host .feed-item.on{border-left-color:var(--blue2);background:var(--panel2)}
@@ -1112,7 +1140,7 @@ html[data-theme=light] .ci-host .pc-analyse:hover{background:#e6ff6a;box-shadow:
 .ci-host .feed-no-results p,.ci-host .feed-detail-empty p{max-width:340px;margin:0 0 16px;font-size:12px}
 .ci-host .feed-no-results .action-btn{justify-self:center}
 .ci-host .feed-empty-mark{margin-bottom:12px;color:var(--blue2);font-size:34px}
-.ci-host .feed-detail{min-width:0;min-height:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--line2) transparent;background:var(--bg)}
+.ci-host .feed-detail{min-width:0;min-height:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--line2) transparent;background:var(--panel)}
 .ci-host .feed-story{padding:26px 28px 32px;animation:companyIn .2s ease}
 .ci-host .feed-story-top{display:flex;justify-content:space-between;gap:14px;color:var(--ink3);font:9.5px var(--mono);letter-spacing:.1em}
 .ci-host .feed-story h2{margin:20px 0 12px;font-size:25px;line-height:1.22;letter-spacing:-.025em}
@@ -1143,7 +1171,7 @@ html[data-theme=light] .ci-host .pc-analyse:hover{background:#e6ff6a;box-shadow:
 .ci-host .feed-article-error b{font-size:13px}
 .ci-host .feed-article-error p{color:var(--ink3);font-size:11.5px;overflow-wrap:anywhere}
 .ci-host .feed-article-error>div{display:flex;gap:8px;flex-wrap:wrap}
-.ci-host .feed-article-markdown{color:var(--ink2);font-size:15.3px;line-height:1.78;overflow-wrap:anywhere}
+.ci-host .feed-article-markdown{color:var(--ink3);font-size:15.3px;line-height:1.78;overflow-wrap:anywhere}
 .ci-host .feed-article-markdown p{margin:0 0 18px}
 .ci-host .feed-article-markdown h2,.ci-host .feed-article-markdown h3,.ci-host .feed-article-markdown h4{margin:28px 0 12px;color:var(--ink);line-height:1.35}
 .ci-host .feed-article-markdown h2{font-size:20px}
@@ -1200,7 +1228,7 @@ html[data-theme=light] .ci-host .pc-analyse:hover{background:#e6ff6a;box-shadow:
 .ci-host .feed-story-links{display:inline-flex;gap:6px;margin-left:auto}
 .ci-host .feed-source-link{padding:5px 11px;border:1px solid var(--line2);border-radius:999px;color:var(--ink);font-size:11.5px;text-decoration:none;transition:background .15s,border-color .15s}
 .ci-host .feed-source-link:hover{border-color:var(--blue2);background:var(--panel2);color:var(--blue2)}
-.ci-host .feed-story .feed-summary{margin:16px 0 0;font-size:15.3px;line-height:1.6;color:var(--ink)}
+.ci-host .feed-story .feed-summary{margin:16px 0 0;font-size:15.3px;line-height:1.6;color:var(--ink3)}
 .ci-host .feed-story .feed-full-article{margin-top:16px;padding-top:0;border-top:0}
 .ci-host #feedArticleBody p{margin:0 0 12px}
 .ci-host #feedArticleBody img{max-height:320px;width:auto;max-width:100%;margin:8px auto 14px;display:block;border-radius:10px}
