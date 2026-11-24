@@ -194,7 +194,7 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
     const body = $('#feedArticleBody'); if (!body || !item) return;
     if (item.sourceType === 'github' || item.kind === 'github') { const f = ghFacts.get(ghRepoOf(item)); if (f) renderGithubFacts(item, f); return; }
     if (state.articleLoading) {
-      body.innerHTML = '<div class="feed-article-skeleton" aria-busy="true" aria-label="Loading article"><i></i><i></i><i></i><i></i></div>';
+      body.innerHTML = '<div class="research-loading" aria-busy="true"><span class="loader"></span><div><b>Loading Infiniti Briefing</b><p>Opening the full signal…</p></div></div>';
       return;
     }
     if (state.articleError) {
@@ -224,7 +224,7 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
   function ghRepoOf(item) { const m = String(item.url || '').match(/github\.com\/([^/?#]+)\/([^/?#]+)/i); return item.repo || (m ? `${m[1]}/${m[2]}` : ''); }
   function renderGithubFacts(item, f) {
     const body = $('#feedArticleBody'); if (!body || articleFor !== item.id) return;
-    if (!f) { body.innerHTML = '<div class="feed-article-skeleton" aria-busy="true" aria-label="Loading GitHub facts"><i></i><i></i><i></i></div>'; return; }
+    if (!f) { body.innerHTML = '<div class="research-loading" aria-busy="true"><span class="loader"></span><div><b>Loading GitHub activity</b><p>Fetching repository facts…</p></div></div>'; return; }
     const d = v => v ? `${new Date(v).toLocaleDateString('en-US', { timeZone: ET, year: 'numeric', month: 'short', day: 'numeric' })} · ${new Date(v).toLocaleTimeString('en-US', { timeZone: ET, hour: 'numeric', minute: '2-digit' })} EST` : '—';
     const n = v => v == null ? '—' : Number(v).toLocaleString();
     const r = f.repo || {}, rows = [['Repository', `<a href="https://github.com/${esc(f.name)}" target="_blank" rel="noopener noreferrer">${esc(f.name)}</a>`], ['Language', esc(r.language || '—')], ['Stars', n(r.stargazers_count)], ['Forks', n(r.forks_count)], ['Open issues', n(r.open_issues_count)], ['Last push', d(r.pushed_at)]];
@@ -336,7 +336,6 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
     return `<article class="feed-story" style="position:relative">
       <div class="feed-story-top" style="position:absolute;top:14px;right:14px;margin:0;padding:0;border:0"><span class="feed-story-when">${fullBtn()}</span></div>
       <h2 style="margin-top:0;padding-right:40px">${esc(item.title)}</h2>
-      <div class="feed-story-titlefoot">${storyTags(item)}</div>
       <p class="feed-summary"><b class="feed-dateline">Canton Signals · ${esc(bylineStamp(item))}</b> ${item.description ? linkifyUrls(esc(summary)) : ''}</p>
       <section class="feed-full-article"><div id="feedArticleBody"></div></section>
       <section class="feed-meta-grid">${intelOf(item) ? `<div><span>Category</span><b>${esc(intelOf(item).category)}</b></div><div><span>Verification</span><b>${esc(intelOf(item).verification)}</b></div><div><span>Impact</span><b>${esc(intelOf(item).impact)}</b></div><div><span>Provenance</span><b>Infiniti original analysis of the cited sources</b></div>${(intelOf(item).entities || []).length ? `<div class="wide"><span>Involved</span><div class="feed-meta-chips">${intelOf(item).entities.map(e => `<span class="feed-chip">${esc(e)}</span>`).join('')}</div></div>` : ''}` : `<div><span>Topic</span><b>${esc(topicOf(item))}</b></div><div><span>Provenance</span><b>${esc(provenance)}</b></div>`}<div class="wide"><span>${projects.length ? 'Related projects' : 'Scope'}</span><div class="feed-meta-chips">${projectChips(item, 12)}</div></div></section>
