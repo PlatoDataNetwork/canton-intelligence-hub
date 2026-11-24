@@ -15,6 +15,7 @@ import { Route as AboutRouteImport } from './routes/about'
 import { Route as ApiDocsRouteImport } from './routes/api-docs'
 import { Route as AppRouteImport } from './routes/app'
 import { Route as AskRouteImport } from './routes/ask'
+import { Route as BlogRouteImport } from './routes/blog'
 import { Route as CipIndexRouteImport } from './routes/cip-index'
 import { Route as CipxIndexRouteImport } from './routes/cipx-index'
 import { Route as CommunityRouteImport } from './routes/community'
@@ -147,6 +148,11 @@ const AppRoute = AppRouteImport.update({
 const AskRoute = AskRouteImport.update({
   id: '/ask',
   path: '/ask',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlogRoute = BlogRouteImport.update({
+  id: '/blog',
+  path: '/blog',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CipIndexRoute = CipIndexRouteImport.update({
@@ -677,6 +683,7 @@ export interface FileRoutesByFullPath {
   '/api-docs': typeof ApiDocsRoute
   '/app': typeof AppRouteWithChildren
   '/ask': typeof AskRoute
+  '/blog': typeof BlogRoute
   '/cip-index': typeof CipIndexRoute
   '/cipx-index': typeof CipxIndexRoute
   '/community': typeof CommunityRoute
@@ -787,6 +794,7 @@ export interface FileRoutesByTo {
   '/about': typeof AboutRoute
   '/api-docs': typeof ApiDocsRoute
   '/ask': typeof AskRoute
+  '/blog': typeof BlogRoute
   '/cip-index': typeof CipIndexRoute
   '/cipx-index': typeof CipxIndexRoute
   '/community': typeof CommunityRoute
@@ -898,6 +906,7 @@ export interface FileRoutesById {
   '/api-docs': typeof ApiDocsRoute
   '/app': typeof AppRouteWithChildren
   '/ask': typeof AskRoute
+  '/blog': typeof BlogRoute
   '/cip-index': typeof CipIndexRoute
   '/cipx-index': typeof CipxIndexRoute
   '/community': typeof CommunityRoute
@@ -1011,6 +1020,7 @@ export interface FileRouteTypes {
     | '/api-docs'
     | '/app'
     | '/ask'
+    | '/blog'
     | '/cip-index'
     | '/cipx-index'
     | '/community'
@@ -1121,6 +1131,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/api-docs'
     | '/ask'
+    | '/blog'
     | '/cip-index'
     | '/cipx-index'
     | '/community'
@@ -1231,6 +1242,7 @@ export interface FileRouteTypes {
     | '/api-docs'
     | '/app'
     | '/ask'
+    | '/blog'
     | '/cip-index'
     | '/cipx-index'
     | '/community'
@@ -1343,6 +1355,7 @@ export interface RootRouteChildren {
   ApiDocsRoute: typeof ApiDocsRoute
   AppRoute: typeof AppRouteWithChildren
   AskRoute: typeof AskRoute
+  BlogRoute: typeof BlogRoute
   CipIndexRoute: typeof CipIndexRoute
   CipxIndexRoute: typeof CipxIndexRoute
   CommunityRoute: typeof CommunityRoute
@@ -1452,6 +1465,13 @@ declare module '@tanstack/react-router' {
       path: '/ask'
       fullPath: '/ask'
       preLoaderRoute: typeof AskRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog': {
+      id: '/blog'
+      path: '/blog'
+      fullPath: '/blog'
+      preLoaderRoute: typeof BlogRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/cip-index': {
@@ -2279,6 +2299,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiDocsRoute: ApiDocsRoute,
   AppRoute: AppRouteWithChildren,
   AskRoute: AskRoute,
+  BlogRoute: BlogRoute,
   CipIndexRoute: CipIndexRoute,
   CipxIndexRoute: CipxIndexRoute,
   CommunityRoute: CommunityRoute,

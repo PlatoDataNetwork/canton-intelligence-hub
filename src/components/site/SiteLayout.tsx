@@ -23,6 +23,7 @@ const HEADER_LINKS = [
 
 const LINKS = [
   ...HEADER_LINKS.slice(0, 4),
+  { to: "/blog", label: "Blog" },
   { to: "/projects", label: "Projects" },
   { to: "/signals", label: "Signals" },
   { to: "/app/calendar", label: "Calendar", app: true },
