@@ -325,7 +325,7 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
     const provenance = item.origin === 'registry' ? 'Official Canton Network registry index' : 'Live web scan, matched against the project registry';
     const first = projects[0];
     return `<article class="feed-story">
-      <div class="feed-story-top"><span>CANTON SIGNAL FEED</span><span class="feed-story-when"><span>${esc(stamp(item, true))}</span>${fullBtn()}</span></div>
+      <div class="feed-story-top"><span>CANTON SIGNAL FEED</span><span class="feed-story-when">${fullBtn()}</span></div>
       ${storyTags(item)}<h2>${esc(item.title)}</h2>
       <div class="feed-story-byline"><span class="feed-source-dot"></span><b>${esc(srcName(item))}</b><span>·</span><span>${esc(kindLabel(item))}</span><span>·</span><span>${esc(stamp(item) || 'Date unavailable')}</span></div>
       ${item.description ? `<p class="feed-summary">${linkifyUrls(esc(summary))}</p>` : ''}
