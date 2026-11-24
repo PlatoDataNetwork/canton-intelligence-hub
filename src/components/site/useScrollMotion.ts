@@ -54,7 +54,7 @@ export function useScrollMotion() {
     );
     const scan = () => {
       main.querySelectorAll<HTMLElement>(REVEAL).forEach((el, i) => {
-        if (el.dataset["sm"] || el.closest(".intel")) return;
+        if (el.dataset["sm"] || el.closest(".intel, .pg, .pg-prof")) return;
         el.dataset["sm"] = "1";
         // Leave anything already on screen alone so the first paint never blinks.
         if (el.getBoundingClientRect().top < vh * 0.9) return;

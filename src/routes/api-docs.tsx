@@ -1,6 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState, type FormEvent } from "react";
 import { SiteLayout, meta } from "@/components/site/SiteLayout";
+import { ApiKeyProfile, ApiPlayground } from "@/components/site/ApiPlayground";
+import { saveKey, useSavedKey } from "@/components/site/api-key-store";
 
 export const Route = createFileRoute("/api-docs")({
   head: () =>
@@ -62,6 +64,8 @@ function ApiDocs() {
 
       <DocsJumpBar />
       <GetKey />
+      <ApiPlayground />
+      <ApiKeyProfile />
 
       <section className="site-sec" id="rest-api" style={{ paddingTop: 20 }}>
         <div className="site-eyebrow">REST API · v1</div>
@@ -188,6 +192,7 @@ curl -s -X POST https://canton.w3ai.io/api/public/analyst-chat \\
 
 function GetKey() {
   const [state, setState] = useState<{ busy?: boolean; key?: string; err?: string }>({});
+  const saved = useSavedKey();
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const f = new FormData(e.currentTarget);
@@ -200,7 +205,7 @@ function GetKey() {
       });
       const j = await res.json();
       if (!res.ok) setState({ err: j?.error?.message ?? "Could not create a key." });
-      else setState({ key: j.api_key });
+      else { setState({ key: j.api_key }); saveKey(j.api_key); }
     } catch {
       setState({ err: "Network error — try again." });
     }
@@ -210,9 +215,10 @@ function GetKey() {
       <div className="site-eyebrow">Get your API key</div>
       <h2 className="site-h2">Free, instant, never expires.</h2>
       <p className="site-p">Enter your email and we issue a key on the spot. Copy it once and keep it — there is no need to ask again.</p>
+      {saved && !state.key && <p className="pg-note">A key is already saved in this browser — open the key icon in the corner to see it, or jump to the <a href="#playground">playground</a>.</p>}
       {state.key ? (
         <div className="site-keyout">
-          <p className="site-p" style={{ margin: "0 0 10px" }}>Your key (shown only once — copy it now):</p>
+          <p className="site-p" style={{ margin: "0 0 10px" }}>Your key — copy it somewhere safe. It is also saved in this browser so the playground below is ready to use:</p>
           <code>{state.key}</code>
           <div className="site-ctas" style={{ justifyContent: "flex-start", marginTop: 14 }}>
             <button type="button" className="site-btn primary" onClick={() => navigator.clipboard?.writeText(state.key ?? "")}>Copy key</button>
@@ -233,6 +239,7 @@ function GetKey() {
 
 const JUMPS: [string, string][] = [
   ["get-key", "Get a key"],
+  ["playground", "Playground"],
   ["rest-api", "REST API"],
   ["mcp", "MCP server"],
   ["open-endpoints", "Open endpoints"],
