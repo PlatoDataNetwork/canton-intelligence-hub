@@ -65,17 +65,43 @@ function Table({ rows }: { rows: Record<string, unknown>[] }) {
   );
 }
 
-export function ApiPlayground() {
+/** REST endpoint list where each card can be run in place; the reply opens as an accordion inside the card. */
+export function EndpointList({ docs }: { docs: [string, string, string][] }) {
+  const [openId, setOpenId] = useState<string | null>(null);
+  return (
+    <div className="site-list">
+      {EPS.map((ep, i) => {
+        const d = docs[i] ?? ["GET", ep.path, ""];
+        const open = openId === ep.id;
+        return (
+          <div className={`site-endpoint${open ? " pg-open" : ""}`} key={ep.id}>
+            <div>
+              <span className={`site-method ${d[0].toLowerCase()}`}>{d[0]}</span>
+              <code className="site-inline">{d[1]}</code>
+              <button className="pg-try" aria-expanded={open} onClick={() => setOpenId(open ? null : ep.id)}>
+                {open ? <><X size={13} /> Close</> : <><Play size={13} /> Try it</>}
+              </button>
+            </div>
+            <p>{d[2]}</p>
+            {open && <EndpointRunner ep={ep} />}
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+function EndpointRunner({ ep }: { ep: Ep }) {
   const key = useSavedKey();
-  const [epId, setEpId] = useState(EPS[0]!.id);
   const [vals, setVals] = useState<Record<string, string>>({});
   const [busy, setBusy] = useState(false);
   const [res, setRes] = useState<Result | null>(null);
   const [raw, setRaw] = useState(false);
-  const ep = EPS.find((e) => e.id === epId)!;
   const url = buildUrl(ep, vals);
+  const needsKey = !key && !ep.open;
 
   async function run() {
+    if (needsKey) return;
     setBusy(true);
     const t = performance.now();
     try {
@@ -91,54 +117,43 @@ export function ApiPlayground() {
   const err = body && typeof body["error"] === "object" ? (body["error"] as { message?: string }).message : null;
 
   return (
-    <section className="site-sec" id="playground" style={{ paddingTop: 20 }}>
-      <div className="site-eyebrow">Playground</div>
-      <h2 className="site-h2">Try the API in one click.</h2>
-      <p className="site-p">Pick an endpoint and press Run. Your saved key is sent for you, and the reply is laid out as a readable report — switch to raw JSON anytime.</p>
-      {!key && <p className="pg-note">No key saved in this browser yet. Get one above, or add an existing key from the key icon in the corner. Service health works without a key.</p>}
-      <div className="pg" data-no-count>
-        <div className="pg-eps" role="tablist" aria-label="Endpoints">
-          {EPS.map((e) => (
-            <button key={e.id} role="tab" aria-selected={e.id === epId} className={e.id === epId ? "on" : ""} onClick={() => { setEpId(e.id); setRes(null); }}>
-              <span>GET</span>{e.title}
-            </button>
+    <div className="pg-acc" data-no-count>
+      <div className="pg-url"><code>{url}</code></div>
+      {ep.params.length > 0 && (
+        <div className="pg-params">
+          {ep.params.map((p) => (
+            <label key={p.name}>
+              <span>{p.label}</span>
+              {p.options ? (
+                <select value={vals[p.name] ?? p.def} onChange={(e) => setVals({ ...vals, [p.name]: e.target.value })}>{p.options.map((o) => <option key={o}>{o}</option>)}</select>
+              ) : (
+                <input value={vals[p.name] ?? p.def ?? ""} placeholder={p.placeholder} onChange={(e) => setVals({ ...vals, [p.name]: e.target.value })} />
+              )}
+            </label>
           ))}
         </div>
-        <div className="pg-main">
-          <div className="pg-url"><code>{url}</code></div>
-          {ep.params.length > 0 && (
-            <div className="pg-params">
-              {ep.params.map((p) => (
-                <label key={p.name}>
-                  <span>{p.label}</span>
-                  {p.options ? (
-                    <select value={vals[p.name] ?? p.def} onChange={(e) => setVals({ ...vals, [p.name]: e.target.value })}>{p.options.map((o) => <option key={o}>{o}</option>)}</select>
-                  ) : (
-                    <input value={vals[p.name] ?? p.def ?? ""} placeholder={p.placeholder} onChange={(e) => setVals({ ...vals, [p.name]: e.target.value })} />
-                  )}
-                </label>
-              ))}
-            </div>
-          )}
-          <button className="site-btn primary pg-run" onClick={run} disabled={busy || (!key && !ep.open)}>
-            <Play size={15} /> {busy ? "Running…" : "Run request"}
-          </button>
-          {res && (
-            <div className="pg-out" aria-live="polite">
-              <div className="pg-status">
-                <b className={res.status >= 200 && res.status < 300 ? "ok" : "bad"}>{res.status || "Error"}</b>
-                <span>{res.ms} ms</span>
-                {res.remaining && <span>{res.remaining} requests left this minute</span>}
-                <button className="pg-toggle" onClick={() => setRaw(!raw)}>{raw ? "Formatted view" : "Raw JSON"}</button>
-              </div>
-              {raw ? <pre className="pg-raw">{JSON.stringify(res.body, null, 2)}</pre>
-                : err ? <p className="pg-err">{err}</p>
-                : <div className="pg-report">{fmt(res.body)}</div>}
-            </div>
-          )}
+      )}
+      {needsKey ? (
+        <p className="pg-note">This endpoint needs a free key. <a className="site-inline" href="#get-key">Get one in seconds</a> and it's saved in this browser, so you can run it right here.</p>
+      ) : (
+        <button className="site-btn primary pg-run" onClick={run} aria-busy={busy}>
+          <Play size={15} /> {busy ? "Running…" : "Run request"}
+        </button>
+      )}
+      {res && (
+        <div className="pg-out" aria-live="polite">
+          <div className="pg-status">
+            <b className={res.status >= 200 && res.status < 300 ? "ok" : "bad"}>{res.status || "Error"}</b>
+            <span>{res.ms} ms</span>
+            {res.remaining && <span>{res.remaining} requests left this minute</span>}
+            <button className="pg-toggle" onClick={() => setRaw(!raw)}>{raw ? "Formatted view" : "Raw JSON"}</button>
+          </div>
+          {raw ? <pre className="pg-raw">{JSON.stringify(res.body, null, 2)}</pre>
+            : err ? <p className="pg-err">{err}</p>
+            : <div className="pg-report">{fmt(res.body)}</div>}
         </div>
-      </div>
-    </section>
+      )}
+    </div>
   );
 }
 
@@ -160,7 +175,7 @@ export function ApiKeyProfile() {
               <div className="pg-pop-acts">
                 <button onClick={() => setShow(!show)}>{show ? <EyeOff size={14} /> : <Eye size={14} />}{show ? "Hide" : "Reveal"}</button>
                 <button onClick={() => { navigator.clipboard?.writeText(key); setMsg("Copied."); }}><Copy size={14} />Copy</button>
-                <button onClick={() => { document.getElementById("playground")?.scrollIntoView({ behavior: "smooth" }); setOpen(false); }}><Play size={14} />Playground</button>
+                <button onClick={() => { document.getElementById("rest-api")?.scrollIntoView({ behavior: "smooth" }); setOpen(false); }}><Play size={14} />Try endpoints</button>
                 <button onClick={() => { saveKey(null); setShow(false); setMsg("Key removed from this browser."); }}><LogOut size={14} />Forget</button>
               </div>
               <p className="pg-mute">Saved in this browser only. It is never shown to anyone else.</p>
