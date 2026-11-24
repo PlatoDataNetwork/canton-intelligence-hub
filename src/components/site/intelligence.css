@@ -165,3 +165,6 @@
 .ifc-back-h h5 { margin: 0; font-size: 16px; display: inline-flex; align-items: center; gap: 6px; }
 .ifc-pop.ifc-breakdown { position: static; inset: auto; flex: 1; min-height: 0; box-shadow: none; border: 0; padding: 0; background: transparent; }
 .ifc-score-l:first-child { flex: none; }
+.ifc-score { justify-content: center; gap: 10px; }
+.ifc-score .ifc-score-l { flex: none; }
+.ifc-score > .ifc-flip { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); }
