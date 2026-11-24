@@ -24,7 +24,7 @@ const PILLARS = [
 ];
 
 /** The Home page body; `/video` renders it with the intro video already open. */
-export function HomePage({ video = false, videoSrc, videoShareUrl }: { video?: boolean; videoSrc?: string; videoShareUrl?: string }) {
+export function HomePage({ video = false, videoSrc, videoShareUrl }: { video?: boolean; videoSrc?: string | undefined; videoShareUrl?: string | undefined }) {
   const navigate = useNavigate();
   const [imageReady, setImageReady] = useState(false);
   return (

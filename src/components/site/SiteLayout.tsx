@@ -32,7 +32,7 @@ const LINKS = [
   ...HEADER_LINKS.slice(4),
 ] as const;
 
-export function SiteLayout({ children, initialVideo = false, onVideoClose, videoSrc, videoShareUrl }: { children: ReactNode; initialVideo?: boolean; onVideoClose?: (() => void) | undefined; videoSrc?: string; videoShareUrl?: string }) {
+export function SiteLayout({ children, initialVideo = false, onVideoClose, videoSrc, videoShareUrl }: { children: ReactNode; initialVideo?: boolean; onVideoClose?: (() => void) | undefined; videoSrc?: string | undefined; videoShareUrl?: string | undefined }) {
   const [menu, setMenu] = useState(false);
   const [video, setVideo] = useState(initialVideo);
   useScrollMotion();
