@@ -67,6 +67,11 @@ export function IntelligencePage({ app = false }: { app?: boolean }) {
   useEffect(() => {
     fetch("/api/public/feed-items?all=1").then((r) => (r.ok ? r.json() : Promise.reject())).then((d) => { if (d.items?.length) setItems(d.items); }).catch(() => {});
   }, []);
+  // Tiny domain -> registry project map, so website signals can link to the company page.
+  const [hostMap, setHostMap] = useState<Record<string, string>>({});
+  useEffect(() => {
+    fetch("/canton/data/host-projects.json").then((r) => (r.ok ? r.json() : Promise.reject())).then(setHostMap).catch(() => {});
+  }, []);
   useEffect(() => setPage(1), [kinds, hosts, range, from, to, sort, q]);
 
   const kindCounts = useMemo(() => { const c: Record<string, number> = {}; items.forEach((i) => { c[i.source_type] = (c[i.source_type] || 0) + 1; }); return Object.entries(c).sort((a, b) => b[1] - a[1]); }, [items]);
@@ -112,6 +117,11 @@ export function IntelligencePage({ app = false }: { app?: boolean }) {
   const reset = () => { setKinds([]); setHosts([]); setRange("all"); setFrom(""); setTo(""); setQ(""); setHostQ(""); };
   const week = items.filter((i) => Date.now() - +new Date(dateOf(i)) < 7 * 864e5).length;
   const href = (i: Item) => `${app ? "/app" : ""}/feed/${slugOf(i.title)}`;
+  const regHref = (i: Item) => {
+    const h = (i.host || "").toLowerCase().replace(/^www\./, "");
+    const id = hostMap[h];
+    return id ? `/app/project/${id}` : undefined;
+  };
   // Section shortcuts shown in the toolbar next to the layout switch. Inside the
   // Terminal every shortcut stays in the Terminal; on the public site it stays on
   // the public site, except Showcase and Developers, which have no public page yet.
@@ -190,7 +200,7 @@ export function IntelligencePage({ app = false }: { app?: boolean }) {
             </div>
             <div ref={cardsRef} className={view === "grid" ? "intel-grid" : "intel-list"}>
               {shown.map((i) => view === "grid" ? (
-                <IntelFlipCard key={`${view}-${i.id}-${i.description}`} i={i} kind={KIND[i.source_type] || i.source_type} when={short(dateOf(i))} href={href(i)} onExpand={() => setOpenItem(i)} />
+                <IntelFlipCard key={`${view}-${i.id}-${i.description}`} i={i} kind={KIND[i.source_type] || i.source_type} when={short(dateOf(i))} href={href(i)} registryHref={regHref(i)} onExpand={() => setOpenItem(i)} />
               ) : (
                 <div key={`${view}-${i.id}-${i.description}`} className="intel-card">
                   <a className="intel-card-link" href={href(i)} aria-label={i.title}>

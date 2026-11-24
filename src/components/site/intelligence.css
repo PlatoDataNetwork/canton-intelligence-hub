@@ -103,7 +103,7 @@
 .ifc-face { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 12px; padding: 20px; border-radius: 14px; border: 1px solid var(--s-line); background: var(--s-panel); color: var(--s-ink); backface-visibility: hidden; -webkit-backface-visibility: hidden; transition: border-color .2s; }
 .ifc-face:hover { border-color: color-mix(in oklab, var(--s-accent) 45%, transparent); }
 .ifc-back { transform: rotateY(180deg); border-color: color-mix(in oklab, var(--s-accent) 35%, transparent); }
-.ifc-head { display: flex; align-items: center; gap: 12px; }
+.ifc-head { display: flex; align-items: center; justify-content: center; gap: 12px; }
 .ifc-logo { width: 44px; height: 44px; border-radius: 11px; flex: none; display: grid; place-items: center; font-weight: 800; font-size: 20px; color: var(--s-accent); background: transparent; border: 1px solid color-mix(in oklab, var(--s-accent) 25%, transparent); }
 .ifc-co { display: flex; flex-direction: column; min-width: 0; flex: 1; }
 .ifc-co b { font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -122,7 +122,9 @@
 .ifc-cta { display: flex; width: 100%; align-items: center; justify-content: center; gap: 8px; height: 44px; border-radius: 11px; border: 1px solid color-mix(in oklab, var(--s-accent) 45%, transparent); background: transparent; color: var(--s-accent); font: 600 15px/1 inherit; font-family: inherit; text-decoration: none; cursor: pointer; transition: background .2s, color .2s; }
 .ifc-cta:hover { background: var(--s-accent); color: var(--s-bg, #0b0b0c); }
 .ifc-prize { display: flex; gap: 12px; align-items: center; padding: 12px 14px; border-radius: 12px; color: var(--s-accent); background: transparent; border: 1px solid color-mix(in oklab, var(--s-accent) 25%, transparent); }
-.ifc-prize b { display: block; font-size: 16px; } .ifc-prize span { font-size: 12.5px; color: var(--s-ink2); }
+.ifc-prize b { display: block; font-size: 30px; font-weight: 700; line-height: 1.05; } .ifc-prize span { font-size: 12.5px; color: var(--s-ink2); }
+.ifc-prize-link { text-decoration: none; }
+.ifc-prize-link:hover { border-color: var(--s-accent); }
 .ifc-body { flex: 1; overflow: auto; min-height: 0; }
 .ifc-body h5 { margin: 0 0 6px; font-size: 13px; }
 .ifc-body p { margin: 0; font-size: 13.5px; line-height: 1.6; color: var(--s-ink2); }
@@ -141,7 +143,7 @@
 .ifc-score-n { font-size: 30px; font-weight: 700; line-height: 1; color: var(--s-accent); font-variant-numeric: tabular-nums; }
 .ifc-score-n small { font-size: 13px; color: var(--s-ink2); font-weight: 500; }
 .ifc-score-l { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
-.ifc-score-l b { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; display: inline-flex; align-items: center; gap: 6px; }
+.ifc-score-l b { font-size: 30px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; display: inline-flex; align-items: center; gap: 6px; }
 .ifc-score-l span { font-size: 12.5px; color: var(--s-ink2); }
 .ifc-star { color: var(--s-accent); fill: var(--s-accent); }
 .ifc-pop { position: absolute; left: 12px; right: 12px; top: 12px; bottom: 64px; z-index: 5; overflow: auto; padding: 14px; border-radius: 12px; border: 1px solid var(--s-accent); background: var(--s-panel); box-shadow: 0 18px 40px rgba(0,0,0,.45); font-size: 12.5px; }
@@ -159,7 +161,7 @@
 .ifc-dl a { color: var(--s-accent); text-decoration: none; display: inline-flex; align-items: center; gap: 4px; }
 .ifc-dl-score { display: inline-flex; align-items: center; gap: 5px; font-variant-numeric: tabular-nums; }
 @media (prefers-reduced-motion: reduce) { .ifc-inner { transition: none; } }
-.ifc-date { margin-left: auto; font-size: 16px; font-weight: 700; color: var(--s-ink); white-space: nowrap; font-variant-numeric: tabular-nums; }
+
 .ifc-score-n small { font-size: inherit !important; font-weight: inherit !important; color: inherit !important; }
 .ifc-back-h { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .ifc-back-h h5 { margin: 0; font-size: 16px; display: inline-flex; align-items: center; gap: 6px; }
