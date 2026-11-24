@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowRight, Gauge, Radio, RefreshCw, Star, X } from "lucide-react";
+import { ArrowRight, Gauge, Radio, Star, X } from "lucide-react";
 import { cipxScore } from "@/lib/cipx-score";
 
 type Item = { id: string; url: string; title: string; description: string | null; host: string | null; source_type: string; published_at: string | null; fetched_at: string | null };
@@ -11,8 +11,7 @@ const firstSentences = (s: string | null) => {
 };
 
 /** Signal card: front = Signal Source, back = Signal Details with a formatted summary and the CIPX Score. */
-export function IntelFlipCard({ i, kind, when, href }: { i: Item; kind: string; when: string; href: string; onExpand?: () => void }) {
-  const [flipped, setFlipped] = useState(false);
+export function IntelFlipCard({ i, kind, href }: { i: Item; kind: string; when: string; href: string; onExpand?: () => void }) {
   const [pop, setPop] = useState(false);
   const host = (i.host || "canton.w3ai.io").replace(/^www\./, "");
   const score = cipxScore(i);
@@ -25,29 +24,13 @@ export function IntelFlipCard({ i, kind, when, href }: { i: Item; kind: string; 
     document.addEventListener("keydown", esc);
     return () => { clearTimeout(t); document.removeEventListener("click", out); document.removeEventListener("keydown", esc); };
   }, [pop]);
-  const toggle = (label: string) => (
-    <button type="button" className="ifc-switch" onClick={() => { setFlipped((v) => !v); setPop(false); }} aria-label={label} title={label}>
-      <span className="ifc-host">{host}</span><span className="ifc-flip"><RefreshCw size={15} /></span>
-    </button>
-  );
   return (
-    <div className={`ifc intel-card-flip${flipped ? " flipped" : ""}`}>
+    <div className="ifc intel-card-flip">
       <div className="ifc-inner">
-        <article className="ifc-face ifc-front" aria-hidden={flipped}>
-          <div className="ifc-head"><div className="ifc-co"><span className="ifc-eyebrow">Signal Source</span></div>{toggle("Show Signal Details")}</div>
-          <div className="ifc-prize"><Radio size={20} /><div><b>{kind} Signal</b></div></div>
-          <dl className="ifc-dl">
-            <div><dt>Signal Source</dt><dd>Canton Signals</dd></div>
-            <div><dt>Publisher</dt><dd>Canton Signals</dd></div>
-            <div><dt>Published</dt><dd>{when || "—"}</dd></div>
-            <div><dt>CIPX Score</dt><dd className="ifc-dl-score">{score.total}/100{score.star && <Star size={12} className="ifc-star" aria-label="Top signal" />}</dd></div>
-          </dl>
-          <a href={href} className="ifc-cta" tabIndex={flipped ? -1 : 0}>Open Signal Page <ArrowRight size={17} /></a>
-        </article>
-        <article className="ifc-face ifc-back" aria-hidden={!flipped}>
-          <div className="ifc-head"><div className="ifc-co"><span className="ifc-eyebrow">Signal Details</span></div>{toggle("Show Signal Source")}</div>
+        <article className="ifc-face ifc-front">
+          <div className="ifc-head"><div className="ifc-prize" style={{ margin: 0 }}><Radio size={20} /><div><b>{kind} Signal</b></div></div><span className="ifc-host">{host}</span></div>
           <p className="ifc-sum"><b>{i.title}.</b> {firstSentences(i.description)}</p>
-          <button type="button" className="ifc-score" onClick={() => setPop((v) => !v)} aria-expanded={pop} tabIndex={flipped ? 0 : -1}>
+          <button type="button" className="ifc-score" onClick={() => setPop((v) => !v)} aria-expanded={pop}>
             <span className="ifc-score-n">{score.total}<small>/100</small></span>
             <span className="ifc-score-l"><b>CIPX Score {score.star && <Star size={14} className="ifc-star" aria-label="Top signal" />}</b><span>Tap for the breakdown</span></span>
             <Gauge size={18} />
@@ -62,7 +45,7 @@ export function IntelFlipCard({ i, kind, when, href }: { i: Item; kind: string; 
               ))}</ul>
             </div>
           )}
-          <a href={href} className="ifc-cta" tabIndex={flipped ? 0 : -1}>Open Signal Page <ArrowRight size={17} /></a>
+          <a href={href} className="ifc-cta">Open Signal Page <ArrowRight size={17} /></a>
         </article>
       </div>
     </div>
