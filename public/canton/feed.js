@@ -338,17 +338,16 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
     const i = intelOf(item); if (!i) return '';
     return `<div class="feed-story-tags" style="display:flex;flex-wrap:wrap;justify-content:flex-end;gap:5px;margin:8px 0 2px">${[i.category, i.verification, i.impact ? i.impact + ' impact' : ''].filter(Boolean).map((t, n) => `<span style="font-size:11.5px;padding:1px 8px;border:1px solid ${n ? 'var(--line)' : 'currentColor'};border-radius:999px;color:${n ? 'var(--ink3)' : 'var(--ink)'};font-weight:${n ? 400 : 600}">${esc(t)}</span>`).join('')}</div>`;
   }
-  // Card summaries: show as many whole sentences as fit in three lines, always ending with a full stop.
+  // Card and list summaries: one full sentence, cut at a whole word with a full stop when it runs long.
   function fitDescs(root) {
     (root || document).querySelectorAll('.feed-item-desc[data-full]').forEach(el => {
       const full = el.dataset.full.replace(/\s+/g, ' ').trim();
       el.style.webkitLineClamp = 'unset'; el.style.display = 'block';
-      const lh = parseFloat(getComputedStyle(el).lineHeight) || 21, max = lh * 3 + 2;
+      const lh = parseFloat(getComputedStyle(el).lineHeight) || 21, max = el.closest('.feed-list-cards') ? Infinity : lh * 3 + 2;
       const fits = t => { el.textContent = t; return el.scrollHeight <= max; };
       const end = t => /[.!?]["”’)]?$/.test(t) ? t : t.replace(/[,;:\s–—-]+$/, '') + '.';
       const sents = full.split(/(?<=[.!?]["”’)]?)\s+(?=[A-Z0-9"“‘(])/).map(x => x.trim()).filter(Boolean);
-      let out = '';
-      for (const x of sents) { const next = out ? out + ' ' + x : x; if (fits(end(next))) out = next; else break; }
+      let out = fits(end(sents[0])) ? sents[0] : '';
       if (!out) { const w = sents[0].split(' '); let lo = 1, hi = w.length; while (lo < hi) { const m = (lo + hi + 1) >> 1; fits(end(w.slice(0, m).join(' '))) ? lo = m : hi = m - 1; } out = w.slice(0, lo).join(' '); }
       el.textContent = end(out);
     });
@@ -361,13 +360,12 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
       ${item.description ? `<span class="feed-item-desc" data-full="${esc(item.description)}">${esc(item.description)}</span>` : ''}
     </button>`;
   }
-  // Card layout: same signal, framed as a panel with the type and date in a footer.
+  // Card layout: same signal, framed as a panel. Title first, tray names the feed with the timestamp at the right.
   function cardItem(item) {
     return `<button type="button" class="feed-item feed-card ${state.selected === item.id ? 'on' : ''}" data-feed-id="${esc(item.id)}" aria-pressed="${state.selected === item.id}">
-      <span class="feed-item-meta"><time datetime="${esc(item.published || '')}">${esc(stamp(item))}</time><b>${esc(srcName(item))}</b></span>
       <span class="feed-item-title">${esc(item.title)}</span>
       ${item.description ? `<span class="feed-item-desc" data-full="${esc(item.description)}">${esc(item.description)}</span>` : ''}
-      <span class="feed-card-foot"><i>${esc(kindLabel(item))}</i><em>${esc(formatDate(item))}</em></span>
+      <span class="feed-card-foot"><i>Canton Signal Feed</i><em>${esc(stamp(item))}</em></span>
     </button>`;
   }
   function slugOf(item) { return String(item?.title || '').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 90).replace(/-+$/, '') || 'story'; }
