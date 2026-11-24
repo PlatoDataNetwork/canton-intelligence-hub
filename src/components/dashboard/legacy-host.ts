@@ -8,7 +8,7 @@ type CIHT = { host: boolean; hash: string; replace: (v: string) => void; quiet: 
 declare global { interface Window { CIH?: CIHT; CantonGithubStats?: { load: typeof loadGithubSnapshot; apply: typeof applyGithubSnapshot }; refreshGithubStats?: () => Promise<void> } }
 
 const SCRIPTS = ["images-data.js?v=2", "images.js?v=2", "research.config.js?v=2", "research.js?v=5", "embeddable.js?v=1", "company.js?v=113", "feed.js?v=48", "math/katex.min.js", "pdf.js?v=5", "whitepaper.js?v=13", "deck.js?v=6", "universe.js?v=dna6", "explorer.js?v=8", "cip-chart.js?v=2", "cip-nav.js?v=2", "canton-index.js?v=14", "calendar.js?v=5", "app.js?v=70", "controls.js"];
-const STYLES = ["host.css?v=14", "math/katex.min.css", "cip-chart.css?v=4", "calendar.css?v=3"];
+const STYLES = ["host.css?v=15", "math/katex.min.css", "cip-chart.css?v=4", "calendar.css?v=3"];
 
 let current = "";
 let listeners: Array<() => void> = [];
