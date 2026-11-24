@@ -122,6 +122,8 @@
 .ifc-body { flex: 1; overflow: auto; min-height: 0; }
 .ifc-body h5 { margin: 0 0 6px; font-size: 13px; }
 .ifc-body p { margin: 0; font-size: 13.5px; line-height: 1.6; color: var(--s-ink2); }
+.ifc.ifc-face { position: static; min-height: 0; transform: none; perspective: none; }
+.ifc.ifc-face .ifc-cta { margin-top: auto; }
 .ifc-dl { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0; }
 .ifc-dl div { padding: 7px 10px; border: 1px solid var(--s-line); border-radius: 9px; min-width: 0; }
 .ifc-dl dt { font-size: 10.5px; text-transform: uppercase; letter-spacing: .08em; color: var(--s-ink2); }

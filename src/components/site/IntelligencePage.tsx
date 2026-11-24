@@ -18,6 +18,8 @@ import SNAPSHOT from "@/data/intel-snapshot.json";
 import "@/components/site/intelligence.css";
 
 type Item = { id: string; url: string; title: string; description: string | null; host: string | null; source_type: string; published_at: string | null; fetched_at: string | null };
+/** The public archive leaves out GitHub activity; it stays in the Terminal Signal Feed. */
+const noGithub = (a: Item[]) => a.filter((i) => i.source_type !== "github");
 const KIND: Record<string, string> = { github: "GitHub", muse: "Briefing", search: "Feed", site: "Website", web: "Website" };
 const RANGES: [string, string, number][] = [["all", "Any time", 0], ["1", "Last 24 hours", 1], ["7", "Last 7 days", 7], ["30", "Last 30 days", 30], ["90", "Last 90 days", 90]];
 const dateOf = (i: Item) => i.published_at || i.fetched_at || "";
@@ -38,7 +40,7 @@ function DateFilter({ label, value, onChange }: { label: string; value: string; 
 
 /** Intelligence archive, shared verbatim by the public site and the Terminal. */
 export function IntelligencePage({ app = false }: { app?: boolean }) {
-  const [items, setItems] = useState<Item[]>(SNAPSHOT as Item[]);
+  const [items, setItems] = useState<Item[]>(() => noGithub(SNAPSHOT as Item[]));
   const [kinds, setKinds] = useState<string[]>([]);
   const [hosts, setHosts] = useState<string[]>([]);
   const [hostQ, setHostQ] = useState("");
@@ -64,7 +66,7 @@ export function IntelligencePage({ app = false }: { app?: boolean }) {
     return () => { live = false; };
   }, [openItem]);
   useEffect(() => {
-    fetch("/api/public/feed-items?all=1").then((r) => (r.ok ? r.json() : Promise.reject())).then((d) => { if (d.items?.length) setItems(d.items); }).catch(() => {});
+    fetch("/api/public/feed-items?all=1").then((r) => (r.ok ? r.json() : Promise.reject())).then((d) => { if (d.items?.length) setItems(noGithub(d.items)); }).catch(() => {});
   }, []);
   useEffect(() => setPage(1), [kinds, hosts, range, from, to, sort, q]);
 
