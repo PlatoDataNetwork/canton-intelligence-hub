@@ -11,17 +11,22 @@ const firstSentences = (s: string | null) => {
   return m?.[1] ?? t.slice(0, 240);
 };
 
+const fmt = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", month: "2-digit", day: "2-digit", year: "numeric" });
+const stamp = (iso: string | null) => {
+  if (!iso) return "";
+  const d = new Date(iso);
+  return Number.isNaN(d.getTime()) ? "" : fmt.format(d);
+};
+
 /** Signal card: front = summary + CIPX Score; flipping the score shows its breakdown. */
-export function IntelFlipCard({ i, kind, href, registryHref }: { i: Item; kind: string; when: string; href: string; registryHref?: string | undefined; onExpand?: () => void }) {
+export function IntelFlipCard({ i, kind, href }: { i: Item; kind: string; when: string; href: string; onExpand?: () => void }) {
   const [flipped, setFlipped] = useState(false);
   const score = cipxScore(i);
   const sum = splitSummary(i.title, firstSentences(stripSourceStamp(i.description)));
-  const pill = <><Radio size={24} /><div><b>{kind} Signal</b></div></>;
   const head = (
     <div className="ifc-head">
-      {registryHref
-        ? <a className="ifc-prize ifc-prize-link" style={{ margin: 0 }} href={registryHref} title={`Open ${i.host || "this company"} in the Project Registry`}>{pill}</a>
-        : <div className="ifc-prize" style={{ margin: 0 }}>{pill}</div>}
+      <div className="ifc-prize" style={{ margin: 0 }}><Radio size={20} /><div><b>{kind} Signal</b></div></div>
+      <span className="ifc-date">{stamp(i.published_at || i.fetched_at)}</span>
     </div>
   );
   return (
