@@ -168,3 +168,4 @@
 .ifc-score { justify-content: center; gap: 10px; }
 .ifc-score .ifc-score-l { flex: none; }
 .ifc-score > .ifc-flip { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); }
+.ifc-score > .ifc-flip-lg { width: 42px; height: 42px; border-radius: 11px; }

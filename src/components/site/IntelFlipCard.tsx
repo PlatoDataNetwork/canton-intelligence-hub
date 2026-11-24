@@ -36,8 +36,8 @@ export function IntelFlipCard({ i, kind, href }: { i: Item; kind: string; when: 
           <button type="button" className="ifc-score" onClick={() => setFlipped(true)} aria-label="Show CIPX Score breakdown" tabIndex={flipped ? -1 : 0}>
             <span className="ifc-score-l"><b>CIPX</b></span>
             <span className="ifc-score-n">{score.total}<small>/100</small></span>
-            <span className="ifc-score-l"><b>Score {score.star && <Star size={14} className="ifc-star" aria-label="Top signal" />}</b></span>
-            <span className="ifc-flip" aria-hidden><RefreshCw size={16} /></span>
+            {score.star && <Star size={16} className="ifc-star" aria-label="Top signal" />}
+            <span className="ifc-flip ifc-flip-lg" aria-hidden><RefreshCw size={22} /></span>
           </button>
           <a href={href} className="ifc-cta" tabIndex={flipped ? -1 : 0}>Open Signal Page <ArrowRight size={17} /></a>
         </article>
