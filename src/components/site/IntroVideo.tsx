@@ -7,7 +7,7 @@ import introVideo from "@/assets/canton-signals-intro-1080.mp4.asset.json";
  * public site header and the dashboard header; styles live in src/styles.css (.site-video-*).
  * Closes on the X, the backdrop, or Escape.
  */
-export function IntroVideoOverlay({ open, onClose, src, shareUrl }: { open: boolean; onClose: () => void; src?: string; shareUrl?: string }) {
+export function IntroVideoOverlay({ open, onClose, src, shareUrl }: { open: boolean; onClose: () => void; src?: string | undefined; shareUrl?: string | undefined }) {
   const videoUrl = src ?? introVideo.url;
   useEffect(() => {
     if (!open) return;
@@ -61,7 +61,7 @@ function startPlayback(v: HTMLVideoElement | null) {
 const SHARE_URL = "https://canton.w3ai.io/video";
 const SHARE_TEXT = "Canton Signals: open to everyone, free forever.";
 
-function ShareTray({ shareUrl }: { shareUrl?: string }) {
+function ShareTray({ shareUrl }: { shareUrl?: string | undefined }) {
   const [copied, setCopied] = useState(false);
   const url = shareUrl ?? SHARE_URL;
   const u = encodeURIComponent(url);
