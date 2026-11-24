@@ -153,4 +153,5 @@
 .ifc-dl dt { font-size: 10.5px; text-transform: uppercase; letter-spacing: .08em; color: var(--s-ink2); }
 .ifc-dl dd { margin: 2px 0 0; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ifc-dl a { color: var(--s-accent); text-decoration: none; display: inline-flex; align-items: center; gap: 4px; }
+.ifc-dl-score { display: inline-flex; align-items: center; gap: 5px; font-variant-numeric: tabular-nums; }
 @media (prefers-reduced-motion: reduce) { .ifc-inner { transition: none; } }

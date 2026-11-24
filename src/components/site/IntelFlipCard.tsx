@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowRight, Gauge, Globe, Radio, RefreshCw, Star, X } from "lucide-react";
+import { ArrowRight, Gauge, Radio, RefreshCw, Star, X } from "lucide-react";
 import { cipxScore } from "@/lib/cipx-score";
 
 type Item = { id: string; url: string; title: string; description: string | null; host: string | null; source_type: string; published_at: string | null; fetched_at: string | null };
@@ -40,7 +40,7 @@ export function IntelFlipCard({ i, kind, when, href }: { i: Item; kind: string; 
             <div><dt>Signal Source</dt><dd>Canton Signals</dd></div>
             <div><dt>Publisher</dt><dd>Canton Signals</dd></div>
             <div><dt>Published</dt><dd>{when || "—"}</dd></div>
-            <div><dt>Resource</dt><dd>{i.url ? <a href={i.url} target="_blank" rel="nofollow noopener noreferrer"><Globe size={12} /> Source page</a> : "—"}</dd></div>
+            <div><dt>CIPX Score</dt><dd className="ifc-dl-score">{score.total}/100{score.star && <Star size={12} className="ifc-star" aria-label="Top signal" />}</dd></div>
           </dl>
           <a href={href} className="ifc-cta" tabIndex={flipped ? -1 : 0}>Open Signal Page <ArrowRight size={17} /></a>
         </article>
