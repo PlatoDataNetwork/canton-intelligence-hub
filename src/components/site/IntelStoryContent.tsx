@@ -66,7 +66,7 @@ export function inline(s: string): ReactNode[] {
 const etStamp = (d: string | null) => {
   if (!d) return "Date unavailable";
   const dt = new Date(d), tz = "America/New_York";
-  return `${dt.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: tz })} · ${dt.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZone: tz })} ET`;
+  return `${dt.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: tz })} · ${dt.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZone: tz })}`;
 };
 
 export function Markdown({ text, skip }: { text: string; skip: string }) {
@@ -104,7 +104,7 @@ export function IntelStoryContent({ item, article, artErr, headingLevel = 1 }: {
     <>
       <div className="site-eyebrow">{KIND[item.source_type] || item.source_type}</div>
       <H className="site-h1" style={{ textAlign: "left", fontSize: "clamp(28px, 4vw, 44px)" }}>{item.title}</H>
-      <p className="site-p">Canton Signal Feed ({etStamp(item.published_at || item.fetched_at)})</p>
+      <p className="site-p"><strong>Canton Signals. Infiniti Markets. {etStamp(item.published_at || item.fetched_at)}</strong></p>
       {stripFeedPrefix(item.description) && <p className="site-p" style={{ fontSize: 17 }}>{inline(stripFeedPrefix(item.description))}</p>}
       <div style={{ marginTop: 24 }}>
         {item.source_type === "github" ? <GithubFacts url={item.url} /> : <>

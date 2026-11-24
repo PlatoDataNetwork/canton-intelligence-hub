@@ -304,6 +304,12 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
     // Feed times are shown in US Eastern time and always labelled EST.
     return `${dt.toLocaleDateString('en-US', long ? { timeZone: ET, month: 'short', day: 'numeric', year: 'numeric' } : { timeZone: ET, month: 'short', day: 'numeric' })} · ${time} EST`;
   }
+  // Article byline: "Canton Signals. Infiniti Markets. Nov 24, 2026 · 8:00 AM" (US Eastern).
+  function bylineStamp(item) {
+    const d = dateOf(item); if (!d) return formatDate(item, true);
+    const dt = new Date(d);
+    return `${dt.toLocaleDateString('en-US', { timeZone: ET, month: 'short', day: 'numeric', year: 'numeric' })} · ${dt.toLocaleTimeString('en-US', { timeZone: ET, hour: 'numeric', minute: '2-digit', hour12: true })}`;
+  }
   function relative(item) {
     const d = dateOf(item); if (!d) return '';
     const hours = Math.max(0, Math.floor((Date.now() - d) / 36e5));
@@ -327,7 +333,7 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
     return `<article class="feed-story">
       <div class="feed-story-top"><span>CANTON SIGNAL FEED</span><span class="feed-story-when">${fullBtn()}</span></div>
       ${storyTags(item)}<h2>${esc(item.title)}</h2>
-      <div class="feed-story-byline"><span class="feed-source-dot"></span><b>${esc(srcName(item))}</b><span>·</span><span>${esc(kindLabel(item))}</span><span>·</span><span>${esc(stamp(item) || 'Date unavailable')}</span></div>
+      <div class="feed-story-byline"><span class="feed-source-dot"></span><b>Canton Signals. Infiniti Markets. ${esc(bylineStamp(item))}</b></div>
       ${item.description ? `<p class="feed-summary">${linkifyUrls(esc(summary))}</p>` : ''}
       <section class="feed-full-article"><div id="feedArticleBody"></div></section>
       <section class="feed-meta-grid">${intelOf(item) ? `<div><span>Category</span><b>${esc(intelOf(item).category)}</b></div><div><span>Verification</span><b>${esc(intelOf(item).verification)}</b></div><div><span>Impact</span><b>${esc(intelOf(item).impact)}</b></div><div><span>Provenance</span><b>Infiniti original analysis of the cited sources</b></div>${(intelOf(item).entities || []).length ? `<div class="wide"><span>Involved</span><div class="feed-meta-chips">${intelOf(item).entities.map(e => `<span class="feed-chip">${esc(e)}</span>`).join('')}</div></div>` : ''}` : `<div><span>Topic</span><b>${esc(topicOf(item))}</b></div><div><span>Provenance</span><b>${esc(provenance)}</b></div>`}<div class="wide"><span>${projects.length ? 'Related projects' : 'Scope'}</span><div class="feed-meta-chips">${projectChips(item, 12)}</div></div></section>

@@ -660,8 +660,8 @@ html[data-theme=light] .ci-host .pc-analyse:hover{background:#e6ff6a;box-shadow:
 .ci-host .feed-story{padding:26px 28px 32px;animation:companyIn .2s ease}
 .ci-host .feed-story-top{display:flex;justify-content:space-between;gap:14px;color:var(--ink3);font:9.5px var(--mono);letter-spacing:.1em}
 .ci-host .feed-story h2{margin:20px 0 12px;font-size:25px;font-weight:500;line-height:1.22;letter-spacing:-.025em}
-.ci-host .feed-story-byline{display:flex;align-items:center;gap:7px;flex-wrap:wrap;color:var(--ink3);font-size:11px}
-.ci-host .feed-story-byline b{color:var(--ink2);font-weight:500}
+.ci-host .feed-story-byline{display:flex;align-items:center;gap:7px;flex-wrap:wrap;color:var(--ink3);font-size:12px}
+.ci-host .feed-story-byline b{color:var(--ink);font-weight:700}
 .ci-host .feed-source-dot{width:6px;height:6px;border-radius:50%;background:var(--blue2)}
 .ci-host .feed-summary{margin:24px 0 18px;color:var(--ink2);font-size:15.3px;line-height:1.75;white-space:pre-line}
 .ci-host .feed-story-actions{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
@@ -1145,8 +1145,8 @@ html[data-theme=light] .ci-host .pc-analyse:hover{background:#e6ff6a;box-shadow:
 .ci-host .feed-story{padding:26px 28px 32px;animation:companyIn .2s ease}
 .ci-host .feed-story-top{display:flex;justify-content:space-between;gap:14px;color:var(--ink3);font:9.5px var(--mono);letter-spacing:.1em}
 .ci-host .feed-story h2{margin:20px 0 12px;font-size:25px;font-weight:500;line-height:1.22;letter-spacing:-.025em}
-.ci-host .feed-story-byline{display:flex;align-items:center;gap:7px;flex-wrap:wrap;color:var(--ink3);font-size:11px}
-.ci-host .feed-story-byline b{color:var(--ink2);font-weight:500}
+.ci-host .feed-story-byline{display:flex;align-items:center;gap:7px;flex-wrap:wrap;color:var(--ink3);font-size:12px}
+.ci-host .feed-story-byline b{color:var(--ink);font-weight:700}
 .ci-host .feed-source-dot{width:6px;height:6px;border-radius:50%;background:var(--blue2)}
 .ci-host .feed-summary{margin:24px 0 18px;color:var(--ink2);font-size:15.3px;line-height:1.75;white-space:pre-line}
 .ci-host .feed-story-actions{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
