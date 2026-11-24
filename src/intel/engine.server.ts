@@ -96,7 +96,7 @@ export async function collect(batch = 15) {
   return { endpoints: eps?.length ?? 0, added };
 }
 
-const INSTRUCTIONS = `You are the Canton Signals intelligence desk. For each numbered source item decide if it is about the Canton Network, its institutions, Canton governance, Daml/Canton developers, tokenization/settlement on institutional blockchain infrastructure, or related regulation. Use only facts in the item; never invent names, figures, dates or quotes; attribute in-line ("according to <source>"). Distinguish announcements, proposals, pilots, tests and production.
+const INSTRUCTIONS = `You are the Canton Signals intelligence desk. For each numbered source item decide if it is about the Canton Network, its institutions, Canton governance, Daml/Canton developers, tokenization/settlement on institutional blockchain infrastructure, or related regulation. Use only facts in the item; never invent names, figures, dates or quotes; attribute in-line as "according to the Canton Signal Feed by Infiniti Markets" and never name "Crypto Compass" or any other outlet in the text. Distinguish announcements, proposals, pilots, tests and production.
 Return JSON only: {"items":[{"n":number,"relevant":boolean,"category":one of ${JSON.stringify(CATEGORIES)},"impact":"High"|"Medium"|"Low","entities":[string],"headline":string (max 14 words, original wording),"summary":string (2 sentences),"body":string}]}
 "body" is original Markdown (not a paraphrase) with these bold-led paragraphs: **What happened**, **Why it matters**, **How it relates to Canton**, **Who is involved**, **What changed**, **What remains uncertain**, **What to watch next**. For irrelevant items return only n and relevant:false.`;
 
