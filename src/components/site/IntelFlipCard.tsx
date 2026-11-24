@@ -26,13 +26,12 @@ export function IntelFlipCard({ i, kind, when, href, onExpand }: { i: Item; kind
         </article>
         <article className="ifc-face ifc-back" aria-hidden={!flipped}>
           <div className="ifc-head"><div className="ifc-co"><span className="ifc-eyebrow">Signal Details</span><b>{host.replace(/^www\./, "")}</b></div>{flip}</div>
-          <div className="ifc-prize"><Radio size={20} /><div><b>{kind} signal</b><span>{when || "Undated"}</span></div></div>
-          <div className="ifc-body"><h5>Summary</h5><p>{i.description || i.title}</p></div>
+          <div className="ifc-prize"><Radio size={20} /><div><b>{kind} signal</b></div></div>
           <dl className="ifc-dl">
             <div><dt>Signal Source</dt><dd>{kind}</dd></div>
             <div><dt>Publisher</dt><dd>{host}</dd></div>
             <div><dt>Published</dt><dd>{when || "—"}</dd></div>
-            <div><dt>Original</dt><dd>{i.url ? <a href={i.url} target="_blank" rel="noopener noreferrer"><Globe size={12} /> Source page</a> : "—"}</dd></div>
+            <div><dt>Resource</dt><dd>{i.url ? <a href={i.url} target="_blank" rel="noopener noreferrer"><Globe size={12} /> Source page</a> : "—"}</dd></div>
           </dl>
           <a href={href} className="ifc-cta" tabIndex={flipped ? 0 : -1}>Open Signal Page <ArrowRight size={17} /></a>
         </article>
