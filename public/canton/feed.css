@@ -114,3 +114,4 @@
 .feed-controls-bar .feed-filter-grid{display:flex;flex-wrap:wrap;gap:7px;margin:0;flex:100 1 auto}
 .feed-controls-bar .feed-filter-grid select{width:auto;flex:1 1 140px;max-width:220px}
 .feed-controls-bar .feed-count{flex:1 1 100%;margin:0}
+.feed-story-titlefoot{display:flex;justify-content:flex-end;padding-bottom:14px;border-bottom:1px solid var(--line);margin-top:6px}.feed-dateline{font-size:15px;font-weight:700;color:var(--ink);margin-right:4px}#feedArticleBody h2,#feedArticleBody h3,#feedArticleBody h4{display:block;font-size:15px;font-weight:700;color:var(--ink);margin:18px 0 8px}

@@ -180,6 +180,9 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
       }
       if (/^\s*>/.test(line)) { flushParagraph(); flushList(); out.push(`<blockquote>${inlineMarkdown(line.replace(/^\s*>\s?/, ''))}</blockquote>`); seenContent = true; continue; }
       if (/^\s*(---+|___+|\*\*\*+)\s*$/.test(line)) { flushParagraph(); flushList(); out.push('<hr>'); continue; }
+      // Section labels written as bold text ("**What happened**" or "**What happened:** text") start their own line.
+      const label = line.trim().match(/^\*\*([^*]{2,60}?):?\*\*:?\s*(.*)$/);
+      if (label) { flushParagraph(); flushList(); out.push(`<h3>${inlineMarkdown(label[1])}</h3>`); seenContent = true; if (label[2]) paragraph.push(label[2]); continue; }
       flushList(); paragraph.push(line.trim());
     }
     flushParagraph(); flushList();
@@ -331,10 +334,10 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
     const provenance = item.origin === 'registry' ? 'Official Canton Network registry index' : 'Live web scan, matched against the project registry';
     const first = projects[0];
     return `<article class="feed-story">
-      <div class="feed-story-top"><span>CANTON SIGNAL FEED</span><span class="feed-story-when">${fullBtn()}</span></div>
-      ${storyTags(item)}<h2>${esc(item.title)}</h2>
-      <div class="feed-story-byline"><span class="feed-source-dot"></span><b>Canton Signals. Infiniti Markets. ${esc(bylineStamp(item))}</b></div>
-      ${item.description ? `<p class="feed-summary">${linkifyUrls(esc(summary))}</p>` : ''}
+      <div class="feed-story-top" style="justify-content:flex-end"><span class="feed-story-when">${fullBtn()}</span></div>
+      <h2>${esc(item.title)}</h2>
+      <div class="feed-story-titlefoot">${storyTags(item)}</div>
+      <p class="feed-summary"><b class="feed-dateline">Canton Signals · ${esc(bylineStamp(item))}</b> ${item.description ? linkifyUrls(esc(summary)) : ''}</p>
       <section class="feed-full-article"><div id="feedArticleBody"></div></section>
       <section class="feed-meta-grid">${intelOf(item) ? `<div><span>Category</span><b>${esc(intelOf(item).category)}</b></div><div><span>Verification</span><b>${esc(intelOf(item).verification)}</b></div><div><span>Impact</span><b>${esc(intelOf(item).impact)}</b></div><div><span>Provenance</span><b>Infiniti original analysis of the cited sources</b></div>${(intelOf(item).entities || []).length ? `<div class="wide"><span>Involved</span><div class="feed-meta-chips">${intelOf(item).entities.map(e => `<span class="feed-chip">${esc(e)}</span>`).join('')}</div></div>` : ''}` : `<div><span>Topic</span><b>${esc(topicOf(item))}</b></div><div><span>Provenance</span><b>${esc(provenance)}</b></div>`}<div class="wide"><span>${projects.length ? 'Related projects' : 'Scope'}</span><div class="feed-meta-chips">${projectChips(item, 12)}</div></div></section>
       <section class="feed-attribution"><h3>Sources, Attribution &amp; Disclaimer</h3><dl><div><dt>Published</dt><dd class="fa-strong">${esc(stamp(item, true))}</dd></div><div><dt>Source</dt><dd class="fa-name">${esc(attr.sourceName)}</dd></div><div><dt>Publisher</dt><dd>${attr.publisherHost ? `<a href="${esc(safeHref(attr.sourceUrl || 'https://' + attr.publisherHost))}" target="_blank" rel="noopener noreferrer">${esc(attr.publisherLabel || attr.publisherHost)}</a>` : 'The publisher did not list a web address.'}</dd></div><div><dt>Source page</dt><dd>${attr.sourceUrl || item.url ? `<a id="feedCanonicalUrl" href="${esc(safeHref(attr.sourceUrl || item.url))}" target="_blank" rel="noopener noreferrer">${esc(attr.sourceUrl || item.url)}</a>` : "The feed did not publish this signal's article address."}</dd></div>${attr.links.length > 0 ? `<div><dt>Cited sources</dt><dd>${attr.links.map((l, i) => `${i > 0 ? ' · ' : ''}<a href="${esc(safeHref(l.url))}" target="_blank" rel="noopener noreferrer">${esc(l.source || l.url)}</a>`).join('')}</dd></div>` : ''}</dl>${item.kind === 'muse' && !attr.sourceUrl ? '<p class="feed-dmca-note">Original publisher article links were not supplied with this briefing.</p>' : ''}<p class="feed-dmca-note">Full attribution under the Digital Millennium Copyright Act (DMCA), 17 U.S.C. § 512: this signal is published by Canton Signals, owned and published by Infiniti Markets LLC, and summarizes the reporting of the publishers named above, links to their original work where an address is supplied, and reproduces no protected expression beyond brief factual reference and in-line attribution (“according to ${esc(attr.sourceName)}”). All rights in the underlying reporting remain with the publishers listed; nothing here implies endorsement by or affiliation with them. Rights holders may request correction, update or removal at <a href="mailto:Infiniiti@w3ai.io">Infiniiti@w3ai.io</a>.</p><p class="feed-dmca-note"><strong>Disclaimer:</strong> For information only; not investment, legal or tax advice. Canton Signals and Infiniti Markets LLC are independent and not affiliated with the Global Synchronizer Foundation or Digital Asset. Check the original sources before relying on any figure.</p></section>
@@ -342,7 +345,7 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
   }
   function storyTags(item) {
     const i = intelOf(item); if (!i) return '';
-    return `<div class="feed-story-tags" style="display:flex;flex-wrap:wrap;justify-content:flex-end;gap:5px;margin:8px 0 2px">${[i.category, i.verification, i.impact ? i.impact + ' impact' : ''].filter(Boolean).map((t, n) => `<span style="font-size:11.5px;padding:1px 8px;border:1px solid ${n ? 'var(--line)' : 'currentColor'};border-radius:999px;color:${n ? 'var(--ink3)' : 'var(--ink)'};font-weight:${n ? 400 : 600}">${esc(t)}</span>`).join('')}</div>`;
+    return `<div class="feed-story-tags" style="display:flex;flex-wrap:wrap;justify-content:flex-end;gap:5px;margin:0">${[i.category, i.verification, i.impact ? i.impact + ' impact' : ''].filter(Boolean).map((t, n) => `<span style="font-size:11.5px;padding:1px 8px;border:1px solid ${n ? 'var(--line)' : 'currentColor'};border-radius:999px;color:${n ? 'var(--ink3)' : 'var(--ink)'};font-weight:${n ? 400 : 600}">${esc(t)}</span>`).join('')}</div>`;
   }
   // Card and list summaries: one full sentence, cut at a whole word with a full stop when it runs long.
   function fitDescs(root) {
