@@ -43,7 +43,7 @@ type InstrumentKind = "btc" | "common" | "preferred";
 const TICKER_COLORS: Record<string, string> = {
   BTC: "#f7931a",
   MSTR: "#3b82f6",
-  STRC: "#10b981",
+  STRC: "#e6ff6a",
   STRD: "#a855f7",
   STRK: "#ec4899",
   STRF: "#f59e0b",

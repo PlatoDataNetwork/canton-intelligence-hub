@@ -7,7 +7,7 @@ import { requestCipIndex } from './cip-feed-request';
 const ID_BY_SYMBOL = new Map(CANDIDATES.map((c) => [c.symbol, c.id]));
 const NAME_BY_SYMBOL = new Map(CANDIDATES.map((c) => [c.symbol, c.name]));
 
-const UP = "#22c55e", DOWN = "#ef4444";
+const UP = "#e6ff6a", DOWN = "#ef4444";
 type C = { symbol: string; price?: number | null; change24h?: number | null; units?: number };
 type Row = C & { dir: "up" | "down" | null; key: number };
 const fp = (p: number) => p >= 1000 ? p.toLocaleString("en-US", { maximumFractionDigits: 0 }) : p >= 1 ? p.toFixed(2) : p.toPrecision(4);

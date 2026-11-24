@@ -237,7 +237,7 @@ html[data-theme=light] .ci-main .pc-more span{color:#5c5c65}
 .ci-main .pcard.static.featured .pc-face{min-height:296px}
 /* Library cards: company leads the header, paper title sits under it on one line. */
 .ci-main .pc-id span.pc-title{font-size:12.5px;line-height:1.4}
-.ci-main .pc-analyse{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;height:36px;padding:0 16px;border-radius:9px;border:1px solid color-mix(in oklab,var(--lime) 55%,transparent);background:linear-gradient(135deg,color-mix(in oklab,var(--lime) 26%,var(--panel)),color-mix(in oklab,var(--lime) 8%,var(--panel)));color:var(--lime);font:600 13px Inter,sans-serif;letter-spacing:.02em;cursor:pointer;box-shadow:0 0 12px -4px color-mix(in oklab,var(--lime) 60%,transparent);animation:paGlow 2.8s ease-in-out infinite;transition:transform .18s,box-shadow .18s,background .18s,color .18s}
+.ci-main .pc-analyse{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;height:36px;padding:0 16px;border-radius:9px;border:1px solid color-mix(in oklab,var(--lime) 55%,transparent);background:transparent;color:var(--lime);font:600 13px Inter,sans-serif;letter-spacing:.02em;cursor:pointer;box-shadow:0 0 12px -4px color-mix(in oklab,var(--lime) 60%,transparent);animation:paGlow 2.8s ease-in-out infinite;transition:transform .18s,box-shadow .18s,background .18s,color .18s}
 .ci-main .pc-analyse:hover{background:var(--lime);color:#0b0b0c;transform:translateY(-1px);box-shadow:0 0 0 3px color-mix(in oklab,var(--lime) 16%,transparent),0 0 20px -2px color-mix(in oklab,var(--lime) 80%,transparent)}
 .ci-main .pc-analyse:active{transform:translateY(0) scale(.97)}
 @keyframes paGlow{0%,100%{box-shadow:0 0 10px -5px color-mix(in oklab,var(--lime) 50%,transparent)}50%{box-shadow:0 0 18px -2px color-mix(in oklab,var(--lime) 85%,transparent)}}
@@ -371,7 +371,7 @@ main.ra .ra-grid .pcard.static.featured{height:306px}
 .vo-stage{display:grid;place-items:center;gap:16px;padding:20px 0}
 .vo-big{width:90px;height:90px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f7ffc2,#e6ff6a 45%,#6f8a00 100%);animation:vo-open 1.4s ease-in-out forwards}
 @keyframes vo-open{0%{transform:scale(.3);box-shadow:0 0 0 rgba(230,255,106,0)}60%{transform:scale(1.1) rotate(180deg);box-shadow:0 0 50px 16px rgba(230,255,106,.6)}100%{transform:scale(1.6);opacity:0;box-shadow:0 0 90px 40px rgba(230,255,106,0)}}
-.vo-ticket{margin:4px auto 16px;padding:18px;border:2px dashed #e6ff6a;border-radius:14px;background:rgba(230,255,106,.08);display:grid;gap:2px;animation:vo-in .5s ease-out}
+.vo-ticket{margin:4px auto 16px;padding:18px;border:2px dashed #e6ff6a;border-radius:14px;background:transparent;display:grid;gap:2px;animation:vo-in .5s ease-out}
 .vo-ticket small{text-transform:uppercase;letter-spacing:.12em;font-size:11px;color:var(--ink3)}
 .vo-ticket b{font-size:44px;line-height:1.1;color:var(--blue2)}
 .vo-ticket span{font-size:13px;color:var(--ink2)}

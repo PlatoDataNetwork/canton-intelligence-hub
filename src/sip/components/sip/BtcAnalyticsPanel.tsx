@@ -44,7 +44,7 @@ export type BtcAnalyticsMode = "curves" | "shock" | "regression" | "sensitivity"
 const TICKER_COLORS: Record<string, string> = {
   BTC: "#f7931a",
   MSTR: "#3b82f6",
-  STRC: "#10b981",
+  STRC: "#e6ff6a",
   STRD: "#a855f7",
   STRK: "#ec4899",
   STRF: "#f59e0b",
@@ -399,7 +399,7 @@ function Shock({
             <ReferenceLine y={0} stroke="var(--border)" />
             <Bar dataKey="pct" radius={[6, 6, 0, 0]}>
               {data.map((row) => (
-                <Cell key={row.label} fill={row.pct >= 0 ? "#10b981" : "#ef4444"} />
+                <Cell key={row.label} fill={row.pct >= 0 ? "#e6ff6a" : "#ef4444"} />
               ))}
             </Bar>
           </BarChart>
@@ -661,7 +661,7 @@ function Sensitivity({
             <ReferenceLine y={0} stroke="var(--border)" />
             <Bar dataKey="deltaPct" radius={[6, 6, 0, 0]}>
               {rows.map((r) => (
-                <Cell key={r.label} fill={r.deltaPct >= 0 ? "#10b981" : "#ef4444"} />
+                <Cell key={r.label} fill={r.deltaPct >= 0 ? "#e6ff6a" : "#ef4444"} />
               ))}
             </Bar>
           </BarChart>

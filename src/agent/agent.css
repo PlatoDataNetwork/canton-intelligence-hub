@@ -131,7 +131,7 @@ html[data-theme=light] body.owa-expanded { background: #f6f6f2; }
 .owa-card-tools button:hover { background: var(--s-lime); color: #0a0a0a; }
 
 /* Conversational bubbles + live caret while a reply streams */
-.owa-bubble { background: color-mix(in oklab, var(--s-lime) 6%, transparent); border: 1px solid color-mix(in oklab, var(--s-ink) 10%, transparent); border-radius: 4px 14px 14px 14px; padding: 10px 13px; max-width: 94%; animation: owa-in .25s ease-out; }
+.owa-bubble { background: transparent; border: 1px solid color-mix(in oklab, var(--s-ink) 10%, transparent); border-radius: 4px 14px 14px 14px; padding: 10px 13px; max-width: 94%; animation: owa-in .25s ease-out; }
 .owa-welcome p { margin: 0 0 8px; }
 .owa-welcome p:last-child { margin-bottom: 0; }
 .owa-welcome .owa-hello { font-weight: 600; color: var(--s-ink); }

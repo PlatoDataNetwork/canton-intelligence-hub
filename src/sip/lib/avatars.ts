@@ -24,7 +24,7 @@ export const SIP_AVATARS: Avatar[] = [
   { id: "tint-orange",    url: PLATO, label: "Orange",    tint: "#f97316" },
   { id: "tint-amber",     url: PLATO, label: "Amber",     tint: "#f59e0b" },
   { id: "tint-lime",      url: PLATO, label: "Lime",      tint: "#84cc16" },
-  { id: "tint-green",     url: PLATO, label: "Green",     tint: "#22c55e" },
+  { id: "tint-green",     url: PLATO, label: "Green",     tint: "#e6ff6a" },
   { id: "tint-teal",      url: PLATO, label: "Teal",      tint: "#14b8a6" },
   { id: "tint-cyan",      url: PLATO, label: "Cyan",      tint: "#06b6d4" },
   { id: "tint-sky",       url: PLATO, label: "Sky",       tint: "#0ea5e9" },

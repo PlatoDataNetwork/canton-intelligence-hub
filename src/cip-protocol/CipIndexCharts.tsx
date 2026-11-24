@@ -76,7 +76,7 @@ export function CipIndexCharts({ showContribution = true }: { showContribution?:
             <PopoverContent align="start" className="cip-chart-menu w-72 p-2">
               <Input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search constituents…" className="h-8 text-xs" />
               <div className="mt-2 flex justify-between px-1 text-[11px]"><button className="text-primary" onClick={() => setEnabled(assets.map((a) => a.symbol))}>Select all</button><button className="text-muted-foreground" onClick={() => setEnabled([])}>Clear</button></div>
-              <div className="mt-1 max-h-64 overflow-y-auto">{assets.filter((a) => `${a.symbol} ${a.name}`.toLowerCase().includes(query.toLowerCase())).map((a) => <label key={a.symbol} className="flex cursor-pointer items-center gap-2 rounded px-1.5 py-1.5 text-xs hover:bg-muted"><Checkbox checked={enabled.includes(a.symbol)} onCheckedChange={() => toggle(a.symbol)} /><span className="inline-block h-2 w-2 shrink-0 rounded-full" style={{ background: a.color }} /><span className="font-semibold">{a.symbol}</span><span className="min-w-0 flex-1 truncate text-muted-foreground">{a.name}</span>{Number.isFinite(a.chg as number) && <span className="tabular-nums" style={{ color: (a.chg as number) >= 0 ? "#22c55e" : "#ef4444" }}>{(a.chg as number) >= 0 ? "+" : ""}{(a.chg as number).toFixed(2)}%</span>}</label>)}</div>
+              <div className="mt-1 max-h-64 overflow-y-auto">{assets.filter((a) => `${a.symbol} ${a.name}`.toLowerCase().includes(query.toLowerCase())).map((a) => <label key={a.symbol} className="flex cursor-pointer items-center gap-2 rounded px-1.5 py-1.5 text-xs hover:bg-muted"><Checkbox checked={enabled.includes(a.symbol)} onCheckedChange={() => toggle(a.symbol)} /><span className="inline-block h-2 w-2 shrink-0 rounded-full" style={{ background: a.color }} /><span className="font-semibold">{a.symbol}</span><span className="min-w-0 flex-1 truncate text-muted-foreground">{a.name}</span>{Number.isFinite(a.chg as number) && <span className="tabular-nums" style={{ color: (a.chg as number) >= 0 ? "#e6ff6a" : "#ef4444" }}>{(a.chg as number) >= 0 ? "+" : ""}{(a.chg as number).toFixed(2)}%</span>}</label>)}</div>
             </PopoverContent></Popover>}
         </div>
         <div className="flex shrink-0 gap-0.5">{ranges.map((r) => <Button size="sm" className="h-7 px-2 text-xs" variant={range === r ? "secondary" : "ghost"} key={r} onClick={() => setRange(r)} aria-pressed={range === r}>{r}</Button>)}</div>
@@ -102,7 +102,7 @@ export function CipIndexCharts({ showContribution = true }: { showContribution?:
 }
 
 export { CipReferenceChart } from "./CipReferenceChart";
-const UP = "#22c55e", DOWN = "#ef4444";
+const UP = "#e6ff6a", DOWN = "#ef4444";
 /* Live weighted contribution: each holding's index points now, and points gained or lost since the last daily reset. */
 function WeightedContribution({ live }: { live: LiveCip | null }) {
   const [view, setView] = useState<"all" | "gainers" | "losers" | "top">("gainers");

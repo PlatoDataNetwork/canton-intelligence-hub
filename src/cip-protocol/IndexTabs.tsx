@@ -3,7 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { CANDIDATES } from "@/research/cip-basket";
 import type { LiveConstituent } from "./useLiveCip";
 
-const UP = "var(--chart-up, #22c55e)", DOWN = "var(--chart-down, #ef4444)";
+const UP = "var(--chart-up, #e6ff6a)", DOWN = "var(--chart-down, #ef4444)";
 const pct = (n?: number | null, signed = true) => (n == null || !Number.isFinite(n) ? "—" : `${signed && n >= 0 ? "+" : n < 0 ? "−" : ""}${Math.abs(n).toFixed(2)}%`);
 const tone = (n?: number | null) => (n == null || !Number.isFinite(n) ? undefined : n >= 0 ? UP : DOWN);
 const price = (p?: number | null) => (p == null ? "—" : `$${p.toLocaleString("en-US", { maximumSignificantDigits: p < 1 ? 4 : 6 })}`);

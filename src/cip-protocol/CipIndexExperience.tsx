@@ -29,7 +29,7 @@ function ConstituentGrid() {
   const live = useLiveCip(15_000);
   const held = heldConstituents(live);
   const fmt = (n?: number | null) => n == null ? "—" : `$${n.toLocaleString("en-US", { maximumSignificantDigits: n < 1 ? 4 : 6 })}`;
-  const chg = (n?: number | null) => n == null ? <span className="text-muted-foreground">—</span> : <span style={{ color: n >= 0 ? "#22c55e" : "#ef4444" }}>{n >= 0 ? "▲" : "▼"} {Math.abs(n).toFixed(2)}%</span>;
+  const chg = (n?: number | null) => n == null ? <span className="text-muted-foreground">—</span> : <span style={{ color: n >= 0 ? "#e6ff6a" : "#ef4444" }}>{n >= 0 ? "▲" : "▼"} {Math.abs(n).toFixed(2)}%</span>;
   return <section>
     <p className="text-xs font-semibold text-primary">Constituents</p>
     <h2 className="mt-2 text-2xl font-bold sm:text-3xl">The {held.length ? `${held.length} ` : ""}Assets That Move the Index</h2>

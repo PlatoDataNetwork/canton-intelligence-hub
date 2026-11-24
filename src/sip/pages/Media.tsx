@@ -134,7 +134,7 @@ const TABS: TabMeta[] = [
     label: "Digital Asset News",
     title: "Digital Asset News",
     description: "The latest 30 days of videos from Digital Asset News — refreshed daily.",
-    titleClass: "text-[#34D399] drop-shadow-[0_0_18px_rgba(52,211,153,0.45)]",
+    titleClass: "text-[#e6ff6a] drop-shadow-[0_0_18px_rgba(52,211,153,0.45)]",
   },
   {
     key: "unchained",
@@ -307,7 +307,7 @@ const Media = () => {
               coin_bureau: { bg: "#14B8A6", color: "#fff" },
               into_cryptoverse: { bg: "#6366F1", color: "#fff" },
               bankless: { bg: "#EC4899", color: "#fff" },
-              invest_answers: { bg: "#22C55E", color: "#000" },
+              invest_answers: { bg: "#e6ff6a", color: "#000" },
               digital_asset_news: { bg: "#EAB308", color: "#000" },
               unchained: { bg: "#8B5CF6", color: "#fff" },
               simply_bitcoin: { bg: "#F7931A", color: "#fff" },

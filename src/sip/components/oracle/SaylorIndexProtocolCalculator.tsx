@@ -53,7 +53,7 @@ const WEIGHT = 1 / 6;     // equal-dollar at inception, buy-and-hold.
 const LEG_COLORS: Record<LegKey, string> = {
   BTC: "#f7931a",   // bitcoin orange
   MSTR: "#3b82f6",  // blue
-  STRC: "#10b981",  // emerald
+  STRC: "#e6ff6a",  // emerald
   STRD: "#a855f7",  // violet
   STRK: "#ec4899",  // pink
   STRF: "#f59e0b",  // amber
