@@ -63,6 +63,31 @@ body{top:0!important}.skiptranslate iframe,.goog-te-banner-frame,#goog-gt-tt{dis
   .pb-orb-btn{display:none}
 }
 @media print{.partner-bar{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+/* Light theme: the header sits on white like the rest of the light site. */
+html[data-theme=light] .partner-bar{background:#ffffff;border-bottom-color:#e2e2dc;color-scheme:light}
+html[data-theme=light] .partner-bar .brand-name b{color:#141416}
+html[data-theme=light] .partner-bar .brand-name i{color:#8a8a92}
+html[data-theme=light] .partner-bar .brand-orb-petals{mix-blend-mode:multiply}
+html[data-theme=light] .partner-bar .brand-orb ellipse{fill:#9db52a;fill-opacity:.6}
+html[data-theme=light] .partner-bar .brand-orb > circle{fill-opacity:.5}
+html[data-theme=light] .pb-agent{background:#f6f6f2;border-color:#d8d8d0;color:#141416}
+html[data-theme=light] .pb-agent:hover{border-color:#8fa300}
+html[data-theme=light] a.pb-agent,html[data-theme=light] a.pb-agent:hover{color:#141416}
+html[data-theme=light] .pb-search{background:#f6f6f2;border-color:#d8d8d0;color:#7a7a82}
+html[data-theme=light] .pb-search:focus-within{border-color:#8fa300}
+html[data-theme=light] .pb-search input{color:#141416}
+html[data-theme=light] .pb-search input::placeholder{color:#8a8a92;opacity:1}
+html[data-theme=light] .pb-btn{background:#f6f6f2;border-color:#d8d8d0;color:#4a4a52}
+html[data-theme=light] .pb-btn:hover{border-color:#8fa300;color:#141416}
+html[data-theme=light] .pb-btn:focus-visible{outline-color:#8fa300}
+html[data-theme=light] .pb-profile-menu{background:#ffffff;border-color:#e2e2dc;box-shadow:0 10px 30px rgba(0,0,0,.12)}
+html[data-theme=light] .pb-profile-menu .pb-profile-email{color:#7a7a82;border-bottom-color:#e2e2dc}
+html[data-theme=light] .pb-profile-menu button{color:#4a4a52}
+html[data-theme=light] .pb-profile-menu button:hover{background:#efefea;color:#141416}
+html[data-theme=light] .pb-lang-menu{background:#ffffff;border-color:#e2e2dc;box-shadow:0 10px 30px rgba(0,0,0,.12)}
+html[data-theme=light] .pb-lang-menu button{color:#4a4a52}
+html[data-theme=light] .pb-lang-menu button:hover{background:#efefea;color:#141416}
+html[data-theme=light] .pb-lang-menu button.is-active{background:#e6ff6a;color:#0b0b0c}
 `;
 
 const SidebarIcon = (

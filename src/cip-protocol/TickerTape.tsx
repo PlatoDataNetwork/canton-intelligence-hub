@@ -48,7 +48,7 @@ export default function TickerTape() {
       <span className="text-[13.5px] font-semibold">{r.symbol}</span>
       {name && <span className="max-w-[150px] truncate text-[13.5px] opacity-70">{name}</span>}
       <span key={r.key} className={`text-[13.5px] font-semibold tabular-nums ${r.dir ? (r.dir === "up" ? "cip-tick-up" : "cip-tick-down") : ""}`}>${fp(r.price as number)}</span>
-      <span className="text-[13.5px] tabular-nums" style={{ color: c >= 0 ? UP : DOWN }}>{c >= 0 ? "▲" : "▼"} {Math.abs(c).toFixed(2)}%</span>
+      <span className="text-[13.5px] tabular-nums cip-tape-chg" data-dir={c >= 0 ? "up" : "down"} style={{ color: c >= 0 ? UP : DOWN }}>{c >= 0 ? "▲" : "▼"} {Math.abs(c).toFixed(2)}%</span>
     </>;
     const cls = "inline-flex shrink-0 items-center gap-2 px-4 text-[13.5px] no-underline";
     return id
