@@ -21,7 +21,7 @@ export function FeedMount({ slug }: { slug?: string }) {
       if (h && h.startsWith("#/")) { e.preventDefault(); router.history.push(hashToApp(h)); }
     };
     el.addEventListener("click", onClick);
-    Promise.all([loadReg(), loadLegacy("/canton/feed.js?v=54", "/canton/feed.css?v=16")]).then(([R]) => {
+    Promise.all([loadReg(), loadLegacy("/canton/feed.js?v=54", "/canton/feed.css?v=17")]).then(([R]) => {
       if (!live || !window.CantonFeed) return;
       const P = Object.fromEntries(R.projects.map((p: Reg["projects"][number]) => [p.id, p]));
       window.CantonFeed.render({
