@@ -52,7 +52,7 @@ export async function forwardIfExternal(request: Request): Promise<Response | nu
   const res = await fetch(HOME + u.pathname + u.search, {
     method: request.method,
     headers: h,
-    body: request.method === "GET" || request.method === "HEAD" ? undefined : await request.text(),
+    body: request.method === "GET" || request.method === "HEAD" ? null : await request.text(),
   });
   const out = new Headers(res.headers);
   out.delete("content-encoding");
