@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { SiteLayout, meta } from "@/components/site/SiteLayout";
 
 export const Route = createFileRoute("/api-docs")({
@@ -60,9 +60,10 @@ function ApiDocs() {
         </p>
       </section>
 
+      <DocsJumpBar />
       <GetKey />
 
-      <section className="site-sec" style={{ paddingTop: 20 }}>
+      <section className="site-sec" id="rest-api" style={{ paddingTop: 20 }}>
         <div className="site-eyebrow">REST API · v1</div>
         <h2 className="site-h2">Canton Open Intelligence API.</h2>
         <p className="site-p">
@@ -101,7 +102,7 @@ const res = await fetch("https://canton.w3ai.io/api/public/v1/changes?since=2026
         </div>
       </section>
 
-      <section className="site-sec" style={{ paddingTop: 20 }}>
+      <section className="site-sec" id="mcp" style={{ paddingTop: 20 }}>
         <div className="site-eyebrow">MCP server</div>
         <h2 className="site-h2">Nine tools, one address.</h2>
         <p className="site-p">
@@ -121,7 +122,7 @@ const res = await fetch("https://canton.w3ai.io/api/public/v1/changes?since=2026
         </div>
       </section>
 
-      <section className="site-sec" style={{ paddingTop: 20 }}>
+      <section className="site-sec" id="open-endpoints" style={{ paddingTop: 20 }}>
         <div className="site-eyebrow">Open endpoints</div>
         <h2 className="site-h2">No key needed for these.</h2>
         <p className="site-p">
@@ -148,7 +149,7 @@ curl -s -X POST https://canton.w3ai.io/api/public/analyst-chat \\
         </div>
       </section>
 
-      <section className="site-sec" style={{ paddingTop: 20 }}>
+      <section className="site-sec" id="ground-rules" style={{ paddingTop: 20 }}>
         <div className="site-eyebrow">Ground rules</div>
         <div className="site-grid">
           <div className="site-card">
@@ -227,5 +228,59 @@ function GetKey() {
       )}
       {state.err && <p className="site-keyerr" role="alert">{state.err}</p>}
     </section>
+  );
+}
+
+const JUMPS: [string, string][] = [
+  ["get-key", "Get a key"],
+  ["rest-api", "REST API"],
+  ["mcp", "MCP server"],
+  ["open-endpoints", "Open endpoints"],
+  ["ground-rules", "Ground rules"],
+];
+
+/** Section jump bar: slides in under the header once the reader scrolls past the intro. */
+function DocsJumpBar() {
+  const [shown, setShown] = useState(false);
+  const [active, setActive] = useState("get-key");
+  useEffect(() => {
+    const onScroll = () => {
+      const first = document.getElementById("get-key");
+      setShown(!!first && first.getBoundingClientRect().top < 120);
+      let cur = JUMPS[0]![0];
+      for (const [id] of JUMPS) {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top < 160) cur = id;
+      }
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) cur = JUMPS[JUMPS.length - 1]![0];
+      setActive(cur);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+  return (
+    <nav className={`api-jump${shown ? " on" : ""}`} aria-label="API docs sections" aria-hidden={!shown}>
+      <div className="api-jump-in">
+        {JUMPS.map(([id, label]) => (
+          <a
+            key={id}
+            href={`#${id}`}
+            tabIndex={shown ? 0 : -1}
+            className={active === id ? "on" : undefined}
+            aria-current={active === id ? "true" : undefined}
+            onClick={(e) => {
+              e.preventDefault();
+              const el = document.getElementById(id);
+              if (!el) return;
+              window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 130, behavior: "smooth" });
+              history.replaceState(null, "", `#${id}`);
+            }}
+          >
+            {label}
+          </a>
+        ))}
+      </div>
+    </nav>
   );
 }

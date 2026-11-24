@@ -682,3 +682,17 @@ html:not([data-theme=light]) {
 .site-keyout { margin-top: 18px; max-width: 720px; border: 1px solid var(--s-lime); border-radius: 14px; padding: 16px 18px; background: var(--s-panel); }
 .site-keyout code { word-break: break-all; font-size: 14px; color: var(--s-ink); }
 .site-keyerr { margin-top: 14px; color: var(--s-ink2); }
+
+/* API docs section jump bar — appears under the sticky header only after scrolling. */
+.api-jump { position: sticky; top: 76px; z-index: 60; height: 0; overflow: visible; pointer-events: none; }
+.api-jump-in { display: flex; gap: 6px; justify-content: center; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding: 10px 24px; background: color-mix(in oklab, var(--s-bg) 92%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--s-line); transform: translateY(-110%); opacity: 0; transition: transform 220ms ease, opacity 220ms ease; }
+.api-jump-in::-webkit-scrollbar { display: none; }
+.api-jump.on { pointer-events: auto; }
+.api-jump.on .api-jump-in { transform: none; opacity: 1; }
+.api-jump a { flex: none; font: 500 12px Inter, system-ui, sans-serif; letter-spacing: .04em; color: var(--s-ink2); padding: 7px 14px; border: 1px solid transparent; border-radius: 999px; }
+.api-jump a:hover { color: var(--s-ink); border-color: var(--s-line); }
+.api-jump a.on { color: var(--s-ink); border-color: var(--s-lime); }
+html[data-theme=light] .site .api-jump a.on { border-color: var(--s-accent); }
+@media (max-width: 720px) { .api-jump-in { justify-content: flex-start; } }
+@media (prefers-reduced-motion: reduce) { .api-jump-in { transition: none; } }
+@media (max-width: 720px) { .api-jump { top: 64px; } }

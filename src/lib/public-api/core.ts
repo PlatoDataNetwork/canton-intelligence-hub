@@ -34,3 +34,28 @@ export function readKey(request: Request): string | null {
   const h = request.headers.get("x-api-key") ?? request.headers.get("authorization")?.replace(/^Bearer\s+/i, "");
   return h && /^csk_[A-Za-z0-9_-]{20,64}$/.test(h.trim()) ? h.trim() : null;
 }
+
+// External hosts (e.g. the Vercel mirror at canton.w3ai.io) have no privileged backend key,
+// so key issuance and key checks are forwarded to the Lovable deployment that does.
+const HOME = "https://canton-ecosystem-compass.lovable.app";
+export async function forwardIfExternal(request: Request): Promise<Response | null> {
+  if (process.env["SUPABASE_SERVICE_ROLE_KEY"]) return null;
+  const u = new URL(request.url);
+  if (u.origin === HOME) return null;
+  const h = new Headers();
+  for (const k of ["content-type", "x-api-key", "authorization", "if-none-match"]) {
+    const v = request.headers.get(k);
+    if (v) h.set(k, v);
+  }
+  const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? request.headers.get("x-real-ip");
+  if (ip) h.set("x-client-ip", ip);
+  const res = await fetch(HOME + u.pathname + u.search, {
+    method: request.method,
+    headers: h,
+    body: request.method === "GET" || request.method === "HEAD" ? undefined : await request.text(),
+  });
+  const out = new Headers(res.headers);
+  out.delete("content-encoding");
+  out.delete("content-length");
+  return new Response(res.body, { status: res.status, headers: out });
+}

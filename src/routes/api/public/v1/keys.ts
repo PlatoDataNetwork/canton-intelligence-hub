@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { z } from "zod";
-import { apiError, CORS, newApiKey, preflight, sha256 } from "@/lib/public-api/core";
+import { apiError, CORS, forwardIfExternal, newApiKey, preflight, sha256 } from "@/lib/public-api/core";
 
 const Body = z.object({
   email: z.string().trim().toLowerCase().email().max(254),
@@ -16,10 +16,12 @@ export const Route = createFileRoute("/api/public/v1/keys")({
     handlers: {
       OPTIONS: preflight,
       POST: async ({ request }) => {
+        const fwd = await forwardIfExternal(request);
+        if (fwd) return fwd;
         const parsed = Body.safeParse(await request.json().catch(() => null));
         if (!parsed.success) return apiError(400, "bad_request", "Send a valid email address.");
         const { email, label } = parsed.data;
-        const ip = request.headers.get("cf-connecting-ip") ?? request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown";
+        const ip = request.headers.get("x-client-ip") ?? request.headers.get("cf-connecting-ip") ?? request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown";
         const ipHash = await sha256("ip:" + ip);
         const { supabaseAdmin: db } = await import("@/integrations/supabase/client.server");
         const dayAgo = new Date(Date.now() - 86400000).toISOString();

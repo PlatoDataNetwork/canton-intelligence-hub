@@ -1,5 +1,5 @@
 // Verifies an API key and counts the request against its per-minute and per-day quota.
-import { apiError, apiJson, readKey, sha256 } from "./core";
+import { apiError, apiJson, forwardIfExternal, readKey, sha256 } from "./core";
 
 type Ok = { ok: true; headers: Record<string, string> };
 export async function guard(request: Request): Promise<Ok | { ok: false; res: Response }> {
@@ -18,6 +18,8 @@ export async function guard(request: Request): Promise<Ok | { ok: false; res: Re
 /** Wraps a GET handler: key check, then JSON with ETag + quota headers. */
 export function protectedGet<P>(fn: (a: { request: Request; params: P; url: URL }) => unknown | Response) {
   return async ({ request, params }: { request: Request; params: P }) => {
+    const fwd = await forwardIfExternal(request);
+    if (fwd) return fwd;
     const g = await guard(request);
     if (!g.ok) return g.res;
     const out = await fn({ request, params, url: new URL(request.url) });
