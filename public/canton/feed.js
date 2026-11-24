@@ -333,9 +333,9 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
     const summary = item.description || `This ${kindLabel(item).toLowerCase()} is indexed from the official Canton Network source stream. Open the original report for the complete announcement.`;
     const provenance = item.origin === 'registry' ? 'Official Canton Network registry index' : 'Live web scan, matched against the project registry';
     const first = projects[0];
-    return `<article class="feed-story">
-      <div class="feed-story-top" style="justify-content:flex-end"><span class="feed-story-when">${fullBtn()}</span></div>
-      <h2>${esc(item.title)}</h2>
+    return `<article class="feed-story" style="position:relative">
+      <div class="feed-story-top" style="position:absolute;top:14px;right:14px;margin:0;padding:0;border:0"><span class="feed-story-when">${fullBtn()}</span></div>
+      <h2 style="margin-top:0;padding-right:40px">${esc(item.title)}</h2>
       <div class="feed-story-titlefoot">${storyTags(item)}</div>
       <p class="feed-summary"><b class="feed-dateline">Canton Signals · ${esc(bylineStamp(item))}</b> ${item.description ? linkifyUrls(esc(summary)) : ''}</p>
       <section class="feed-full-article"><div id="feedArticleBody"></div></section>
