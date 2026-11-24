@@ -32,13 +32,21 @@ export const getIntelStoryBySlug = createServerFn({ method: "GET" })
       const key = process.env["SUPABASE_PUBLISHABLE_KEY"] || import.meta.env["VITE_SUPABASE_PUBLISHABLE_KEY"];
       const sb = createClient(url as string, key as string, { auth: { persistSession: false } });
       const cols = "id,url,title,description,host,source_type,published_at,fetched_at,meta";
-      const pages = await Promise.all([0, 1000, 2000, 3000, 4000].map((a) => sb.from("feed_items").select(cols).order("fetched_at", { ascending: false, nullsFirst: false }).order("id").range(a, a + 999)));
-      const rows = pages.flatMap((p) => p.data ?? []);
-      const story = (rows ?? []).find((r) => feedSlug(r.title || "") === data.slug);
+      // Narrow by the slug's words in order, then confirm the exact slug; fall back to a full scan.
+      const words = data.slug.split("-").filter((w) => w && w !== "and").slice(0, 8);
+      const { data: hits } = await sb.from("feed_items").select(cols).ilike("title", "%" + words.join("%") + "%").order("published_at", { ascending: false, nullsFirst: false }).limit(50);
+      let story = (hits ?? []).find((r) => feedSlug(r.title || "") === data.slug);
+      for (let a = 0; !story && a < 60000; a += 1000) {
+        const { data: page } = await sb.from("feed_items").select("id,title").order("id").range(a, a + 999);
+        const hit = (page ?? []).find((r) => feedSlug(r.title || "") === data.slug);
+        if (hit) { const { data: full } = await sb.from("feed_items").select(cols).eq("id", hit.id).maybeSingle(); story = full ?? undefined; }
+        if (!page || page.length < 1000) break;
+      }
       if (!story) return null;
       const { data: row } = await sb.rpc("get_feed_article", { _url: story.url });
       const a = row as Record<string, unknown> | null;
-      if (!a || typeof a["markdown"] !== "string") return null;
+      // Show the signal even without a full rewrite: summary, source and attribution still apply.
+      if (!a || typeof a["markdown"] !== "string") return { story, article: null };
       return { story, article: { markdown: a["markdown"], sourceUrl: typeof a["sourceUrl"] === "string" ? a["sourceUrl"] : undefined, truncated: !!a["truncated"] } };
     } catch (e) {
       console.error("intel story lookup failed", e);

@@ -1,4 +1,4 @@
-import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { feedSlug } from "@/lib/feed-slug";
@@ -72,10 +72,7 @@ function Story() {
   const [item, setItem] = useState<Item | null | undefined>(story ?? undefined);
   const [article, setArticle] = useState<Article | null>((preloaded as Article | null) ?? null);
   const [artErr, setArtErr] = useState("");
-  const navigate = useNavigate();
-  // Missing story or missing article text: send readers back to the Intelligence page.
-  useEffect(() => { if (item === null || artErr) navigate({ to: "/feed", replace: true }); }, [item, artErr, navigate]);
-  useEffect(() => {
+    useEffect(() => {
     let live = true;
     // Show rewritten stories from the built-in list instantly; check the live list only when needed.
     const quick = story;
@@ -92,7 +89,7 @@ function Story() {
     setArticle(null); setArtErr("");
     fetch(articleApi(), { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ url: item.url }) })
       .then(async (r) => { const d = await r.json().catch(() => null); if (!r.ok || !d?.article?.markdown) throw new Error(d?.error || "The full article could not be retrieved."); return d.article as Article; })
-      .then((a) => live && setArticle(a)).catch((e) => live && setArtErr(e.message));
+      .then((a) => live && setArticle(a)).catch(() => live && setArtErr("the full rewrite for this signal is not available yet. The summary and source are shown below."));
     return () => { live = false; };
   }, [item]);
 
