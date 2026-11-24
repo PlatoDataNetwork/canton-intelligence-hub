@@ -1,13 +1,14 @@
 import { useState } from "react";
 import { ArrowRight, Radio, RefreshCw, Star, X } from "lucide-react";
 import { cipxScore } from "@/lib/cipx-score";
+import { splitSummary, stripSourceStamp } from "@/lib/summary-cap";
 
 type Item = { id: string; url: string; title: string; description: string | null; host: string | null; source_type: string; published_at: string | null; fetched_at: string | null };
 
 const firstSentences = (s: string | null) => {
   const t = (s || "").replace(/\s+/g, " ").trim();
   const m = t.match(/^(.{40,260}?[.!?])(\s|$)/);
-  return m ? m[1] : t.slice(0, 240);
+  return m?.[1] ?? t.slice(0, 240);
 };
 
 const fmt = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", month: "2-digit", day: "2-digit", year: "numeric" });
@@ -21,6 +22,7 @@ const stamp = (iso: string | null) => {
 export function IntelFlipCard({ i, kind, href }: { i: Item; kind: string; when: string; href: string; onExpand?: () => void }) {
   const [flipped, setFlipped] = useState(false);
   const score = cipxScore(i);
+  const sum = splitSummary(i.title, firstSentences(stripSourceStamp(i.description)));
   const head = (
     <div className="ifc-head">
       <div className="ifc-prize" style={{ margin: 0 }}><Radio size={20} /><div><b>{kind} Signal</b></div></div>
@@ -32,7 +34,7 @@ export function IntelFlipCard({ i, kind, href }: { i: Item; kind: string; when: 
       <div className="ifc-inner">
         <article className="ifc-face ifc-front" aria-hidden={flipped}>
           {head}
-          <p className="ifc-sum"><b>{i.title}.</b> {firstSentences(i.description)}</p>
+          <p className="ifc-sum"><b>{sum.title}.</b> {sum.body}</p>
           <button type="button" className="ifc-score" onClick={() => setFlipped(true)} aria-label="Show CIPX Score breakdown" tabIndex={flipped ? -1 : 0}>
             <span className="ifc-score-l"><b>CIPX</b></span>
             <span className="ifc-score-n">{score.total}<small>/100</small></span>

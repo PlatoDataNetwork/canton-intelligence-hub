@@ -10,6 +10,7 @@ import { Calendar } from "@/components/ui/calendar";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { feedSlug as slugOf } from "@/lib/feed-slug";
 import { fitClampedText } from "@/lib/fit-lines";
+import { splitSummary } from "@/lib/summary-cap";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { IntelStoryContent, type IntelArticle } from "@/components/site/IntelStoryContent";
 import { getIntelArticle } from "@/lib/intel-article.functions";
@@ -194,7 +195,7 @@ export function IntelligencePage({ app = false }: { app?: boolean }) {
                 <div key={`${view}-${i.id}-${i.description}`} className="intel-card">
                   <a className="intel-card-link" href={href(i)} aria-label={i.title}>
                     <Meta i={i} />
-                    <div className="intel-story"><h4>{i.title}</h4><p>{i.description}</p></div>
+                    <div className="intel-story"><h4>{i.title}</h4><p>{splitSummary(i.title, i.description).body}</p></div>
                   </a>
                   <button type="button" className="intel-expand" aria-label={`Expand: ${i.title}`} title="Read full article" onClick={() => setOpenItem(i)}><Maximize2 /></button>
                 </div>
