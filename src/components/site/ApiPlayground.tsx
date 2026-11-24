@@ -88,7 +88,7 @@ export function ApiPlayground() {
   }
 
   const body = res?.body as Record<string, unknown> | undefined;
-  const err = body && typeof body.error === "object" ? (body.error as { message?: string }).message : null;
+  const err = body && typeof body["error"] === "object" ? (body["error"] as { message?: string }).message : null;
 
   return (
     <section className="site-sec" id="playground" style={{ paddingTop: 20 }}>
