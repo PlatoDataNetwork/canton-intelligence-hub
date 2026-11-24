@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from "react";
-import { ArrowRight, Gauge, Radio, Star, X } from "lucide-react";
+import { useState } from "react";
+import { ArrowRight, Radio, RefreshCw, Star, X } from "lucide-react";
 import { cipxScore } from "@/lib/cipx-score";
 
 type Item = { id: string; url: string; title: string; description: string | null; host: string | null; source_type: string; published_at: string | null; fetched_at: string | null };
@@ -10,42 +10,48 @@ const firstSentences = (s: string | null) => {
   return m ? m[1] : t.slice(0, 240);
 };
 
-/** Signal card: front = Signal Source, back = Signal Details with a formatted summary and the CIPX Score. */
+const fmt = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", month: "2-digit", day: "2-digit", year: "numeric", hour: "numeric", minute: "2-digit", hour12: true });
+const stamp = (iso: string | null) => {
+  if (!iso) return "";
+  const d = new Date(iso);
+  return Number.isNaN(d.getTime()) ? "" : `${fmt.format(d).replace(",", "")} EST`;
+};
+
+/** Signal card: front = summary + CIPX Score; flipping the score shows its breakdown. */
 export function IntelFlipCard({ i, kind, href }: { i: Item; kind: string; when: string; href: string; onExpand?: () => void }) {
-  const [pop, setPop] = useState(false);
-  const host = (i.host || "canton.w3ai.io").replace(/^www\./, "");
+  const [flipped, setFlipped] = useState(false);
   const score = cipxScore(i);
-  const popRef = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    if (!pop) return;
-    const out = (e: MouseEvent) => { if (!popRef.current?.contains(e.target as Node)) setPop(false); };
-    const esc = (e: KeyboardEvent) => { if (e.key === "Escape") setPop(false); };
-    const t = setTimeout(() => document.addEventListener("click", out));
-    document.addEventListener("keydown", esc);
-    return () => { clearTimeout(t); document.removeEventListener("click", out); document.removeEventListener("keydown", esc); };
-  }, [pop]);
+  const head = (
+    <div className="ifc-head">
+      <div className="ifc-prize" style={{ margin: 0 }}><Radio size={20} /><div><b>{kind} Signal</b></div></div>
+      <span className="ifc-date">{stamp(i.published_at || i.fetched_at)}</span>
+    </div>
+  );
   return (
-    <div className="ifc intel-card-flip">
+    <div className={`ifc intel-card-flip${flipped ? " flipped" : ""}`}>
       <div className="ifc-inner">
-        <article className="ifc-face ifc-front">
-          <div className="ifc-head"><div className="ifc-prize" style={{ margin: 0 }}><Radio size={20} /><div><b>{kind} Signal</b></div></div><span className="ifc-host">{host}</span></div>
+        <article className="ifc-face ifc-front" aria-hidden={flipped}>
+          {head}
           <p className="ifc-sum"><b>{i.title}.</b> {firstSentences(i.description)}</p>
-          <button type="button" className="ifc-score" onClick={() => setPop((v) => !v)} aria-expanded={pop}>
+          <button type="button" className="ifc-score" onClick={() => setFlipped(true)} aria-label="Show CIPX Score breakdown" tabIndex={flipped ? -1 : 0}>
             <span className="ifc-score-n">{score.total}<small>/100</small></span>
-            <span className="ifc-score-l"><b>CIPX Score {score.star && <Star size={14} className="ifc-star" aria-label="Top signal" />}</b><span>Tap for the breakdown</span></span>
-            <Gauge size={18} />
+            <span className="ifc-score-l"><b>CIPX Score {score.star && <Star size={14} className="ifc-star" aria-label="Top signal" />}</b></span>
+            <span className="ifc-flip" aria-hidden><RefreshCw size={16} /></span>
           </button>
-          {pop && (
-            <div className="ifc-pop" ref={popRef} role="dialog" aria-label="CIPX Score breakdown">
-              <button type="button" className="ifc-pop-x" onClick={() => setPop(false)} aria-label="Close"><X size={15} /></button>
-              <h5>CIPX Score: {score.total}/100</h5>
-              <p>Five parameters, 20 points each, scored on this signal's content. Signals above 90 earn a yellow star.</p>
-              <ul>{score.parts.map((p) => (
-                <li key={p.key}><div><span>{p.label}</span><span>{p.points}/{p.max}</span></div><div className="ifc-bar"><i style={{ width: `${(p.points / p.max) * 100}%` }} /></div><p>{p.why}</p></li>
-              ))}</ul>
-            </div>
-          )}
-          <a href={href} className="ifc-cta">Open Signal Page <ArrowRight size={17} /></a>
+          <a href={href} className="ifc-cta" tabIndex={flipped ? -1 : 0}>Open Signal Page <ArrowRight size={17} /></a>
+        </article>
+        <article className="ifc-face ifc-back" aria-hidden={!flipped}>
+          <div className="ifc-back-h">
+            <h5>CIPX Score: {score.total}/100 {score.star && <Star size={14} className="ifc-star" />}</h5>
+            <button type="button" className="ifc-flip" onClick={() => setFlipped(false)} aria-label="Back to signal" tabIndex={flipped ? 0 : -1}><X size={16} /></button>
+          </div>
+          <div className="ifc-pop ifc-breakdown">
+            <p>Five parameters, 20 points each, scored on this signal's content. Signals above 90 earn a yellow star.</p>
+            <ul>{score.parts.map((p) => (
+              <li key={p.key}><div><span>{p.label}</span><span>{p.points}/{p.max}</span></div><div className="ifc-bar"><i style={{ width: `${(p.points / p.max) * 100}%` }} /></div><p>{p.why}</p></li>
+            ))}</ul>
+          </div>
+          <a href={href} className="ifc-cta" tabIndex={flipped ? 0 : -1}>Open Signal Page <ArrowRight size={17} /></a>
         </article>
       </div>
     </div>

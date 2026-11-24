@@ -159,3 +159,8 @@
 .ifc-dl a { color: var(--s-accent); text-decoration: none; display: inline-flex; align-items: center; gap: 4px; }
 .ifc-dl-score { display: inline-flex; align-items: center; gap: 5px; font-variant-numeric: tabular-nums; }
 @media (prefers-reduced-motion: reduce) { .ifc-inner { transition: none; } }
+.ifc-date { margin-left: auto; font-size: 16px; font-weight: 700; color: var(--s-ink); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ifc-score-n small { font-size: inherit !important; font-weight: inherit !important; color: inherit !important; }
+.ifc-back-h { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.ifc-back-h h5 { margin: 0; font-size: 16px; display: inline-flex; align-items: center; gap: 6px; }
+.ifc-pop.ifc-breakdown { position: static; inset: auto; flex: 1; min-height: 0; box-shadow: none; border: 0; padding: 0; background: transparent; }
