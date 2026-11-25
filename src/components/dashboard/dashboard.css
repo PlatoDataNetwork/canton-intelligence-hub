@@ -1,6 +1,6 @@
 /* Native dashboard shell: shares the static dashboard's palette so native and legacy views match. */
 .ci-dash{--bg:#0b0b0c;--panel:#111113;--panel2:#17171a;--line:#232327;--line2:#2e2e34;--ink:#f2f2f3;--ink2:#b4b4ba;--ink3:#7d7d86;--blue:var(--brand-y,#e6ff6a);--blue2:var(--brand-y,#e6ff6a);--lime:var(--brand-y,#e6ff6a);--muted:#9a9aa2;--good:#3ad29f;--bad:#ff6b6b;--warn:#f5b84a;--neutral:#8a8a93;--blue-bg:rgb(var(--brand-y-rgb,230 255 106) / .12);--mono:Inter,system-ui,-apple-system,sans-serif;--z:1;--top:calc(53px * var(--z));font:14px/1.5 Inter,system-ui,-apple-system,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
-html[data-theme=light] .ci-dash{--bg:#f6f6f2;--panel:#fff;--panel2:#efefea;--line:#e2e2dc;--line2:#d2d2ca;--ink:#141416;--ink2:#4a4a52;--ink3:#7a7a82;--blue:#1e3a8a;--blue2:#172c6b;--muted:#6a6a72;--good:#0f9a6c;--bad:#d23c3c;--warn:#b7791f;--neutral:#6a6a72;--blue-bg:rgb(var(--brand-y-rgb,230 255 106) / .30)}
+html[data-theme=light] .ci-dash{--bg:#f6f6f2;--panel:#fff;--panel2:#efefea;--line:#e2e2dc;--line2:#d2d2ca;--ink:#141416;--ink2:#4a4a52;--ink3:#7a7a82;--blue:#141416;--blue2:#000000;--muted:#6a6a72;--good:#0f9a6c;--bad:#d23c3c;--warn:#b7791f;--neutral:#6a6a72;--blue-bg:rgb(var(--brand-y-rgb,230 255 106) / .30)}
 @media (min-width:1600px){.ci-dash{--z:1.08}}@media (min-width:1900px){.ci-dash{--z:1.18}}@media (min-width:2300px){.ci-dash{--z:1.32}}@media (min-width:2800px){.ci-dash{--z:1.5}}
 @media (max-width:640px){.ci-dash{--top:calc(45px * var(--z))}}
 .ci-side{position:fixed;z-index:40;top:var(--top);left:0;bottom:0;width:209px;display:flex;flex-direction:column;background:#0b0b0c;border-right:1px solid #232327;color:#f2f2f3;transition:width .25s ease,transform .25s ease;scrollbar-width:thin;scrollbar-color:#26262b #0b0b0c}
@@ -18,9 +18,9 @@ html[data-theme=light] .ci-dash{--bg:#f6f6f2;--panel:#fff;--panel2:#efefea;--lin
 /* Light theme: the left menu sits on the site's light surface, same as the content area. */
 html[data-theme=light] .ci-side{background:#ffffff;border-right-color:#e2e2dc;color:#141416;scrollbar-color:#d2d2ca #ffffff}
 html[data-theme=light] .ci-side .ci-nav{color:#4a4a52}
-html[data-theme=light] .ci-side .ci-nav:hover,html[data-theme=light] .ci-side .ci-nav:active,html[data-theme=light] .ci-side .ci-nav.on{background:#efefea;color:#172c6b}
+html[data-theme=light] .ci-side .ci-nav:hover,html[data-theme=light] .ci-side .ci-nav:active,html[data-theme=light] .ci-side .ci-nav.on{background:#efefea;color:#000000}
 html[data-theme=light] .ci-side .ci-nav svg{color:#8a8a92}
-html[data-theme=light] .ci-side .ci-nav:hover svg,html[data-theme=light] .ci-side .ci-nav:active svg,html[data-theme=light] .ci-side .ci-nav.on svg{color:#1e3a8a}
+html[data-theme=light] .ci-side .ci-nav:hover svg,html[data-theme=light] .ci-side .ci-nav:active svg,html[data-theme=light] .ci-side .ci-nav.on svg{color:#141416}
 html[data-theme=light] .ci-side hr{border-top-color:#e2e2dc}
 html[data-theme=light] .ci-acct{border-top-color:#e2e2dc}
 html[data-theme=light] .ci-acct b{color:#141416}
@@ -54,9 +54,9 @@ html[data-theme=light] .cip-tape-shell{background:#ffffff;border-bottom-color:#e
 html[data-theme=light] .cip-tape-shell a,html[data-theme=light] .cip-tape-shell span{color:#141416}
 html[data-theme=light] .cip-tape-badge{background:#ffffff;border-right-color:#e2e2dc}
 /* On white the raw lime is unreadable: darken the tape's rises, keep falls red. */
-@keyframes cipUpL{0%{background:rgb(var(--brand-y-rgb,230 255 106) / .5);color:#172c6b}100%{background:transparent}}
+@keyframes cipUpL{0%{background:rgb(var(--brand-y-rgb,230 255 106) / .5);color:#000000}100%{background:transparent}}
 @keyframes cipDownL{0%{background:rgba(210,60,60,.28);color:#b02525}100%{background:transparent}}
-html[data-theme=light] .cip-tape-chg[data-dir="up"]{color:#1e3a8a!important}
+html[data-theme=light] .cip-tape-chg[data-dir="up"]{color:#141416!important}
 html[data-theme=light] .cip-tape-chg[data-dir="down"]{color:#c02b2b!important}
 html[data-theme=light] .cip-tick-up{animation-name:cipUpL}
 html[data-theme=light] .cip-tick-down{animation-name:cipDownL}
@@ -249,8 +249,8 @@ html[data-theme=light] .cip-tick-down{animation-name:cipDownL}
 .ci-main .pc-icon.off{opacity:.38;cursor:default;box-shadow:none}
 .ci-main .pc-icon.off:hover{border-color:var(--line);color:var(--ink3)}
 /* Light panels: a lime halo washes out on white, so deepen the rim instead. */
-html[data-theme=light] .ci-main .pc-icon,html[data-theme=light] .ci-main .pc-flip{border-color:color-mix(in oklab,var(--ink3) 45%,var(--line2));color:#172c6b}
-html[data-theme=light] .ci-main .pc-icon:hover,html[data-theme=light] .ci-main .pc-flip:hover{border-color:#2547b0;color:#172c6b;box-shadow:0 0 6px 0 color-mix(in oklab,var(--lime) 60%,transparent),0 0 18px 0 color-mix(in oklab,var(--lime) 95%,transparent)}
+html[data-theme=light] .ci-main .pc-icon,html[data-theme=light] .ci-main .pc-flip{border-color:color-mix(in oklab,var(--ink3) 45%,var(--line2));color:#000000}
+html[data-theme=light] .ci-main .pc-icon:hover,html[data-theme=light] .ci-main .pc-flip:hover{border-color:#141416;color:#000000;box-shadow:0 0 6px 0 color-mix(in oklab,var(--lime) 60%,transparent),0 0 18px 0 color-mix(in oklab,var(--lime) 95%,transparent)}
 html[data-theme=light] .ci-main .pc-icon.off,html[data-theme=light] .ci-main .pc-icon.off:hover{border-color:#d5d8c8;color:#9aa08c;box-shadow:none}
 html[data-theme=light] .ci-main .pc-more span{color:#5c5c65}
 .ci-main .pc-open:hover{filter:brightness(1.05)}
@@ -265,10 +265,10 @@ html[data-theme=light] .ci-main .pc-more span{color:#5c5c65}
 .ci-main .pc-analyse:hover{background:var(--lime);color:#0b0b0c;transform:translateY(-1px);box-shadow:0 0 0 3px color-mix(in oklab,var(--lime) 16%,transparent),0 0 20px -2px color-mix(in oklab,var(--lime) 80%,transparent)}
 .ci-main .pc-analyse:active{transform:translateY(0) scale(.97)}
 @keyframes paGlow{0%,100%{box-shadow:0 0 10px -5px color-mix(in oklab,var(--lime) 50%,transparent)}50%{box-shadow:0 0 18px -2px color-mix(in oklab,var(--lime) 85%,transparent)}}
-html[data-theme=light] .ci-main .pc-analyse{background:linear-gradient(135deg,var(--brand-y,#e6ff6a),#c3e000);color:#0b0b0c;border-color:#2547b0}
-@keyframes paGlowL{0%,100%{box-shadow:0 1px 6px -1px rgba(140,170,0,.5),0 0 0 1px rgba(140,170,0,.22)}50%{box-shadow:0 2px 14px 0 rgba(30,58,138,.72),0 0 0 1px rgba(140,170,0,.35)}}
+html[data-theme=light] .ci-main .pc-analyse{background:linear-gradient(135deg,var(--brand-y,#e6ff6a),#c3e000);color:#0b0b0c;border-color:#141416}
+@keyframes paGlowL{0%,100%{box-shadow:0 1px 6px -1px rgba(140,170,0,.5),0 0 0 1px rgba(140,170,0,.22)}50%{box-shadow:0 2px 14px 0 rgba(20,20,22,.72),0 0 0 1px rgba(140,170,0,.35)}}
 html[data-theme=light] .ci-main .pc-analyse{animation-name:paGlowL}
-html[data-theme=light] .ci-main .pc-analyse:hover{background:var(--brand-y,#e6ff6a);box-shadow:0 3px 18px 1px rgba(30,58,138,.8),0 0 0 3px color-mix(in oklab,var(--lime) 45%,transparent)}
+html[data-theme=light] .ci-main .pc-analyse:hover{background:var(--brand-y,#e6ff6a);box-shadow:0 3px 18px 1px rgba(20,20,22,.8),0 0 0 3px color-mix(in oklab,var(--lime) 45%,transparent)}
 @keyframes pcIn{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
 .ci-main #regTable.vs-out{opacity:0;transform:translateY(8px) scale(.99)}
 .ci-main #regTable.vs-in{animation:vsIn .4s both}

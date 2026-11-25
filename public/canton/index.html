@@ -149,8 +149,8 @@ svg text{font-family:Inter,system-ui,sans-serif}
 @media (max-width:900px){.shell{grid-template-columns:1fr}nav.side{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line)}main{padding:20px 16px 60px}.g2,.g3{grid-template-columns:1fr}.kv{grid-template-columns:120px minmax(0,1fr)}input[type=search]{min-width:0;width:100%}.company-head{display:block}.company-actions{justify-content:flex-start;margin-top:16px}.company-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.company-kpis>div{border-bottom:1px solid var(--line)!important}.company-kpis>div:nth-child(2n){border-right:0}.company-kpis>div:last-child{border-bottom:0!important}.research-matrix{grid-template-columns:1fr}.research-matrix>div{border-right:0!important;border-bottom:1px solid var(--line)!important}.research-matrix>div:last-child{border-bottom:0!important}.engineering-kpis,.market-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.site-meta{grid-template-columns:1fr}.company-identity h1{font-size:25px}.company-identity{gap:12px}.company-identity .logo.lg{width:44px;height:44px}.market-head{display:block}.market-price{text-align:left;margin-top:12px}.web-layout .site-shot img{height:300px}.asset-search{display:grid}}
 @media print{nav.side,.company-tabs,.company-actions,.web-actions{display:none!important}.shell{display:block}main{max-width:none;padding:0}.card{break-inside:avoid}.company-kpis{grid-template-columns:repeat(5,1fr)}}
 
-html[data-theme=light]{--bg:#f6f6f2;--panel:#ffffff;--panel2:#efefea;--line:#e2e2dc;--line2:#d2d2ca;--ink:#141416;--ink2:#4a4a52;--ink3:#7a7a82;--blue:#2547b0;--blue2:#1e3a8a;--blue-dim:#8fa6e6;--blue-bg:rgb(var(--brand-y-rgb,230 255 106) / .30)}
-html[data-theme=light] nav.side{--panel2:#efefea;--line:#e2e2dc;--line2:#d2d2ca;--ink:#141416;--ink2:#4a4a52;--ink3:#7a7a82;--blue:#1e3a8a;--blue2:#172c6b;--blue-dim:#8ea200;--blue-bg:rgb(var(--brand-y-rgb,230 255 106) / .30);background:#ffffff;color:#141416;scrollbar-color:var(--line2) #ffffff}
+html[data-theme=light]{--bg:#f6f6f2;--panel:#ffffff;--panel2:#efefea;--line:#e2e2dc;--line2:#d2d2ca;--ink:#141416;--ink2:#4a4a52;--ink3:#7a7a82;--blue:#141416;--blue2:#141416;--blue-dim:#9a9aa2;--blue-bg:rgb(var(--brand-y-rgb,230 255 106) / .30)}
+html[data-theme=light] nav.side{--panel2:#efefea;--line:#e2e2dc;--line2:#d2d2ca;--ink:#141416;--ink2:#4a4a52;--ink3:#7a7a82;--blue:#141416;--blue2:#000000;--blue-dim:#8ea200;--blue-bg:rgb(var(--brand-y-rgb,230 255 106) / .30);background:#ffffff;color:#141416;scrollbar-color:var(--line2) #ffffff}
 html[data-theme=light] nav.side ::-webkit-scrollbar-track{background:#ffffff}
 html[data-theme=light] nav.side ::-webkit-scrollbar-thumb{background:#d2d2ca}
 :root{--lime:var(--brand-y,#e6ff6a)}
@@ -239,19 +239,19 @@ body{top:0!important}.skiptranslate iframe,#goog-gt-tt,.goog-te-banner-frame{dis
 .pc-flip svg{width:13px;height:13px}
 .pc-flip:hover{border-color:color-mix(in oklab,var(--lime) 75%,transparent);color:var(--lime);box-shadow:0 0 6px 0 color-mix(in oklab,var(--lime) 45%,transparent),0 0 20px 0 color-mix(in oklab,var(--lime) 80%,transparent)}
 .pc-flip:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
-html[data-theme=light] .pc-flip{border-color:color-mix(in oklab,var(--lime) 70%,#2547b0);color:#1e3a8a}
-html[data-theme=light] .pc-flip:hover{border-color:#2547b0;color:#172c6b;box-shadow:0 0 6px 0 color-mix(in oklab,var(--lime) 60%,transparent),0 0 18px 0 color-mix(in oklab,var(--lime) 95%,transparent)}
+html[data-theme=light] .pc-flip{border-color:color-mix(in oklab,var(--lime) 70%,#141416);color:#141416}
+html[data-theme=light] .pc-flip:hover{border-color:#141416;color:#000000;box-shadow:0 0 6px 0 color-mix(in oklab,var(--lime) 60%,transparent),0 0 18px 0 color-mix(in oklab,var(--lime) 95%,transparent)}
 .pc-analyse{margin-left:auto;flex:none;display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 11px;border-radius:999px;border:1px solid color-mix(in oklab,var(--lime) 55%,transparent);background:transparent;color:var(--lime);font:600 11.5px Inter,sans-serif;letter-spacing:.02em;cursor:pointer;box-shadow:0 0 12px -4px color-mix(in oklab,var(--lime) 60%,transparent);animation:paGlow 2.8s ease-in-out infinite;transition:transform .18s,box-shadow .18s,background .18s,color .18s}
 .pc-analyse:hover{background:var(--lime);color:#0b0b0c;transform:translateY(-1px);box-shadow:0 0 0 3px color-mix(in oklab,var(--lime) 16%,transparent),0 0 20px -2px color-mix(in oklab,var(--lime) 80%,transparent)}
 .pc-analyse:active{transform:translateY(0) scale(.97)}
 .pa-orb{width:9px;height:9px;border-radius:50%;flex:none;background:radial-gradient(circle at 32% 30%,#fff,var(--lime) 55%,color-mix(in oklab,var(--lime) 60%,#0b0b0c));box-shadow:0 0 8px color-mix(in oklab,var(--lime) 85%,transparent);animation:paOrb 2.8s ease-in-out infinite}
 @keyframes paGlow{0%,100%{box-shadow:0 0 10px -5px color-mix(in oklab,var(--lime) 50%,transparent)}50%{box-shadow:0 0 18px -2px color-mix(in oklab,var(--lime) 85%,transparent)}}
 @keyframes paOrb{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.28);opacity:1}}
-html[data-theme=light] .pc-analyse{background:linear-gradient(135deg,var(--brand-y,#e6ff6a),#c3e000);color:#0b0b0c;border-color:#2547b0}
+html[data-theme=light] .pc-analyse{background:linear-gradient(135deg,var(--brand-y,#e6ff6a),#c3e000);color:#0b0b0c;border-color:#141416}
 html[data-theme=light] .pa-orb{background:radial-gradient(circle at 32% 30%,#fff,#f8ffb0 34%,#4f5d00 100%);box-shadow:0 0 0 1px rgba(11,11,12,.3)}
-@keyframes paGlowL{0%,100%{box-shadow:0 1px 6px -1px rgba(140,170,0,.5),0 0 0 1px rgba(140,170,0,.22)}50%{box-shadow:0 2px 14px 0 rgba(30,58,138,.72),0 0 0 1px rgba(140,170,0,.35)}}
+@keyframes paGlowL{0%,100%{box-shadow:0 1px 6px -1px rgba(140,170,0,.5),0 0 0 1px rgba(140,170,0,.22)}50%{box-shadow:0 2px 14px 0 rgba(20,20,22,.72),0 0 0 1px rgba(140,170,0,.35)}}
 html[data-theme=light] .pc-analyse{animation-name:paGlowL}
-html[data-theme=light] .pc-analyse:hover{background:var(--brand-y,#e6ff6a);box-shadow:0 3px 18px 1px rgba(30,58,138,.8),0 0 0 3px color-mix(in oklab,var(--lime) 45%,transparent)}
+html[data-theme=light] .pc-analyse:hover{background:var(--brand-y,#e6ff6a);box-shadow:0 3px 18px 1px rgba(20,20,22,.8),0 0 0 3px color-mix(in oklab,var(--lime) 45%,transparent)}
 @keyframes pcIn{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
 #regTable{transition:opacity .18s,transform .18s}
 #regTable.vs-out{opacity:0;transform:translateY(8px) scale(.99)}
