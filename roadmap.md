@@ -3,7 +3,8 @@
 ## Infiniti Feed drop delivery
 - [x] Identify fresh published articles, stale open-page reads, missing completed listings and the quarter-hour digest's insufficient-source state.
 - [x] Deliver articles before consuming sources; reconcile missed completed listings in the existing 15-minute callback and refresh visible readers without blanking them.
-- [ ] Verify regression tests, real Feed/article navigation, missed-listing recovery and deployment status.
+- [x] 21 focused tests pass; authenticated callback reported one repaired completed listing, preview builds pass, and real browsers verified independent fast reads and minute retries without page errors. Audited the alternate archives, direct readers, scheduled jobs and completed-body database functions.
+- [ ] Confirm live fresh article read-back after service recovery — public database reads, query tools and published Feed currently time out/return 502; publishing requested for the delivery/refresh fixes. No existing article bodies, dates, schedules or permissions changed.
 
 ## Canton market metrics and alerts
 - [x] Add private minute aggregate metrics and atomic deduplicated alerts; warning/critical thresholds 3/10 refresh failures, 20/100 rejected assets and 5-minute/1-hour fallback age. Retain 30 days and limit repeat notifications to 15 minutes, with immediate escalation.
