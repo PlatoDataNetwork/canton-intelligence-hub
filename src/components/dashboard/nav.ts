@@ -1,12 +1,12 @@
 /** Dashboard sidebar groups: [path under /app, label]. Mirrors the static dashboard's menu. */
 export const NAV_GROUPS: Array<[string, Array<[string, string]>]> = [
   ['Ecosystem', [['', 'Overview'], ['registry', 'Registry'], ['showcase', 'Showcase'], ['universe', 'Galaxy'], ['graph', 'MindMap'], ['network', 'Graph']]],
-  ['Assistant', [['feed', 'Signals'], ['analyst', 'Analyst'], ['rewards', 'Rewards']]],
-  ['Markets & Chain', [['index', 'CIPX Index'], ['explorer', 'Explorer'], ['validators', 'Validators'], ['roadmap', 'Roadmap']]],
-  ['Analytics', [['divergence', 'Divergence'], ['github', 'GitHub'], ['developers', 'Developers']]],
-  ['Signals & Events', [['adoption', 'Adoption'], ['intelligence', 'Intelligence'], ['calendar', 'Calendar'], ['community', 'Community']]],
-  ['Research', [['research', 'Research'], ['whitepapers', 'Whitepapers']]],
-  ['Provenance', [['deck', 'Deck'], ['teaser', 'Teaser'], ['deepdive', 'DeepDive'], ['coverage', 'Sources'], ['method', 'Methodology'], ['api', 'API']]],
+  ['Signals & Events', [['feed', 'Signals'], ['intelligence', 'Intelligence'], ['calendar', 'Calendar'], ['community', 'Community']]],
+  ['Markets & Chain', [['index', 'CIPX Index'], ['explorer', 'Explorer'], ['validators', 'Validators'], ['adoption', 'Adoption']]],
+  ['Developers', [['developers', 'Developers'], ['github', 'GitHub'], ['divergence', 'Divergence'], ['roadmap', 'Roadmap']]],
+  ['Research', [['research', 'Research'], ['whitepapers', 'Whitepapers'], ['deepdive', 'DeepDive'], ['deck', 'Deck'], ['teaser', 'Teaser']]],
+  ['Assistant', [['analyst', 'Analyst'], ['rewards', 'Rewards']]],
+  ['Data & API', [['coverage', 'Sources'], ['method', 'Methodology'], ['api', 'API']]],
 ];
 
 /** Inline SVG bodies (24x24, stroke) for each menu item. */
