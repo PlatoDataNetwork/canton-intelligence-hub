@@ -10,7 +10,7 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
   let C = null, root = null, controller = null, articleController = null, articleFor = '';
   // Layout choice (cards or list) survives visits; a blocked storage read just keeps the default.
   const readView = () => { try { return localStorage.getItem(VIEW_KEY) === 'card' ? 'card' : 'list'; } catch { return 'list'; } };
-  const state = { synced: false, items: [], q: '', source: 'gen:infiniti', project: '', topic: '', cat: '', ver: '', imp: '', time: '', selected: '', limit: 60, loading: false, error: '', cursor: 0, lastRefresh: 0, scanned: 0, total: 0, article: null, articleLoading: false, articleError: '', view: readView() };
+  const state = { synced: false, items: [], q: '', source: '', project: '', topic: '', cat: '', ver: '', imp: '', time: '', selected: '', limit: 60, loading: false, error: '', cursor: 0, lastRefresh: 0, scanned: 0, total: 0, article: null, articleLoading: false, articleError: '', view: readView() };
   const $ = (s, el = root) => el && el.querySelector(s);
   const esc = value => C.esc(value);
   /* Inline SVG so the refresh mark never depends on a system glyph fallback. */
@@ -83,7 +83,7 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
   }
   async function loadSynced(updates = false) {
     try {
-      const response = await fetch(API_BASE + '/api/public/feed-items' + (updates ? '?updates=1' : ''), { cache: 'no-cache', signal: AbortSignal.timeout(updates ? 10000 : 30000) });
+      const response = await fetch(API_BASE + '/api/public/feed-items' + (updates ? '?updates=1' : ''), { cache: 'no-cache', signal: AbortSignal.timeout(updates ? 15000 : 90000) });
       const data = await response.json().catch(() => null);
       if (!response.ok || !Array.isArray(data?.items)) return;
       if (Array.isArray(data.githubProjects)) C.GH_PROJECTS = data.githubProjects;
@@ -489,7 +489,8 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
     </section>`;
     syncOptions(); $('#feedSearch').value = state.q; $('#feedSource').value = state.source; $('#feedProject').value = state.project;
     bind(); paint(); if (wantSlug && !state.items.some(i => slugOf(i) === wantSlug)) loadLinked(wantSlug);
-    loadSynced();
+    // Paint the newest signals fast, then fill in the full archive behind them.
+    loadSynced(true).finally(() => { if (root) loadSynced(); });
     if (window.CantonFeedRefresh) stopRefresh = window.CantonFeedRefresh(() => loadSynced(true));
     else { loadSynced(true); autoTimer = setInterval(() => { if (!document.hidden) loadSynced(true); }, 60 * 1000); document.addEventListener('visibilitychange', onVisible); }
     document.addEventListener('keydown', onKey);
