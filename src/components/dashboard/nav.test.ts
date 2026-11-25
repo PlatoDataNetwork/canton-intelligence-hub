@@ -19,15 +19,22 @@ describe("navKey", () => {
     expect(navKey("research")).toBe("research");
   });
 
-  it("places the Analytics block above the Signals & Events block", () => {
+  it("puts Developers directly under Ecosystem and keeps every group even", () => {
     const order = NAV_GROUPS.map(([g]) => g);
-    expect(order.indexOf("Analytics")).toBeLessThan(order.indexOf("Signals & Events"));
-    const events = NAV_GROUPS.find(([g]) => g === "Signals & Events")?.[1];
-    const analytics = NAV_GROUPS.find(([g]) => g === "Analytics")?.[1];
-    expect(events?.[0]).toEqual(["adoption", "Adoption"]);
-    expect(NAV_GROUPS.find(([g]) => g === "Assistant")?.[1]?.[0]).toEqual(["feed", "Signals"]);
-    expect(analytics?.[0]).toEqual(["divergence", "Divergence"]);
-    expect(analytics).toContainEqual(["divergence", "Divergence"]);
+    expect(order).toEqual([
+      "Ecosystem", "Developers", "Signals & Events", "Markets & Chain",
+      "Research", "Assistant", "Data & API",
+    ]);
+    for (const [group, items] of NAV_GROUPS) {
+      expect(items.length % 2, `${group} has ${items.length} items`).toBe(0);
+    }
+  });
+
+  it("keeps Methodology with Research and leaves Sources and API in Data & API", () => {
+    const research = NAV_GROUPS.find(([g]) => g === "Research")?.[1] ?? [];
+    const data = NAV_GROUPS.find(([g]) => g === "Data & API")?.[1] ?? [];
+    expect(research).toContainEqual(["method", "Methodology"]);
+    expect(data).toEqual([["coverage", "Sources"], ["api", "API"]]);
   });
 
   it("maps every other page to its own section", () => {
