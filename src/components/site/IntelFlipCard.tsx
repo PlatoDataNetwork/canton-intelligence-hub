@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ArrowRight, Radio, RefreshCw, Star, X } from "lucide-react";
+import { Radio, Star, X } from "lucide-react";
 import { cipxScore } from "@/lib/cipx-score";
 import { splitSummary, stripSourceStamp } from "@/lib/summary-cap";
 import { Button } from "@/components/ui/button";
@@ -40,9 +40,8 @@ export function IntelFlipCard({ i, kind, onExpand }: { i: Item; kind: string; wh
             <span className="ifc-score-l"><b>CIPX</b></span>
             <span className="ifc-score-n">{score.total}<small>/100</small></span>
             {score.star && <Star size={16} className="ifc-star" aria-label="Top signal" />}
-            <span className="ifc-flip ifc-flip-lg" aria-hidden><RefreshCw size={22} /></span>
           </button>
-          <Button variant="outline" className="ifc-cta" onClick={onExpand} tabIndex={flipped ? -1 : 0}>Open Signal Page <ArrowRight size={22} /></Button>
+          <Button variant="outline" className="ifc-cta" onClick={onExpand} tabIndex={flipped ? -1 : 0}><Radio size={22} /> {kind}</Button>
         </article>
         <article className="ifc-face ifc-back" aria-hidden={!flipped}>
           <div className="ifc-back-h">
@@ -50,12 +49,12 @@ export function IntelFlipCard({ i, kind, onExpand }: { i: Item; kind: string; wh
             <button type="button" className="ifc-flip" onClick={() => setFlipped(false)} aria-label="Back to signal" tabIndex={flipped ? 0 : -1}><X size={16} /></button>
           </div>
           <div className="ifc-pop ifc-breakdown">
-            <p>Five parameters, 20 points each, scored on this signal's content. Signals above 90 earn a yellow star.</p>
+            <p>Five parameters, 20 points each. Signals above 90 earn a star.</p>
             <ul>{score.parts.map((p) => (
-              <li key={p.key}><div><span>{p.label}</span><span>{p.points}/{p.max}</span></div><div className="ifc-bar"><i style={{ width: `${(p.points / p.max) * 100}%` }} /></div><p>{p.why}</p></li>
+              <li key={p.key}><div><span>{p.label}</span><span className="ifc-bar"><i style={{ width: `${(p.points / p.max) * 100}%` }} /></span><span>{p.points}/{p.max}</span></div><p>{p.why}</p></li>
             ))}</ul>
           </div>
-          <Button variant="outline" className="ifc-cta" onClick={onExpand} tabIndex={flipped ? 0 : -1}>Open Signal Page <ArrowRight size={22} /></Button>
+          <Button variant="outline" className="ifc-cta" onClick={onExpand} tabIndex={flipped ? 0 : -1}><Radio size={22} /> {kind}</Button>
         </article>
       </div>
     </div>
