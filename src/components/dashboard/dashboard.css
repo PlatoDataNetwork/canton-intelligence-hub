@@ -536,3 +536,35 @@ main.ra .ra-grid .pcard.static.featured{height:306px}
 .ci-side-drag:hover,.ci-side-drag:active{background:linear-gradient(90deg,transparent 3px,#e6ff6a 3px,#e6ff6a 5px,transparent 5px)}
 @media (max-width:900px){.ci-side-drag{display:none}}
 .ci-side button.ci-nav{background:none;border:0;width:100%;font:inherit;cursor:pointer;text-align:left}
+
+/* Market alert bell + popup (sits over the ticker tape, top right) */
+.ci-alerts{position:absolute;top:0;right:8px;height:100%;display:flex;align-items:center;z-index:31}
+.ci-alerts-bell{position:relative;display:flex;align-items:center;justify-content:center;width:34px;height:34px;background:none;border:1px solid #2e2e34;border-radius:8px;color:#f2f2f3;cursor:pointer}
+.ci-alerts-bell svg{width:18px;height:18px}
+.ci-alerts-bell.warning{color:#e6ff6a;border-color:#e6ff6a}
+.ci-alerts-bell.critical{color:#ff6a6a;border-color:#ff6a6a}
+.ci-alerts-count{position:absolute;top:-6px;right:-6px;min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:#e6ff6a;color:#0b0b0c;font:700 10px/16px ui-monospace,monospace;text-align:center}
+.ci-alerts-bell.critical .ci-alerts-count{background:#ff6a6a;color:#0b0b0c}
+.ci-alerts-pop{position:absolute;top:calc(100% + 6px);right:0;width:300px;max-width:calc(100vw - 24px);background:#131316;border:1px solid #2e2e34;border-radius:10px;color:#f2f2f3;box-shadow:0 12px 32px rgba(0,0,0,.5);font:13px/1.45 Inter,system-ui,sans-serif}
+.ci-alerts-head{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border-bottom:1px solid #2e2e34}
+.ci-alerts-head b{font-size:13px;font-weight:600}
+.ci-alerts-head button{background:none;border:0;color:#f2f2f3;font-size:18px;line-height:1;cursor:pointer;padding:0 2px}
+.ci-alerts-none{margin:0;padding:14px 12px;color:#9a9aa2}
+.ci-alerts-pop ul{list-style:none;margin:0;padding:6px}
+.ci-alerts-pop li{display:flex;flex-direction:column;gap:2px;padding:8px 10px;border-radius:8px;border-left:3px solid #e6ff6a}
+.ci-alerts-pop li+li{margin-top:4px}
+.ci-alerts-pop li.critical{border-left-color:#ff6a6a}
+.ci-alerts-pop li b{font-size:13px;font-weight:600}
+.ci-alerts-pop li span{color:#c8c8ce}
+.ci-alerts-pop li time{color:#9a9aa2;font:11px ui-monospace,monospace}
+html[data-theme=light] .ci-alerts-bell{color:#141416;border-color:#e2e2dc}
+html[data-theme=light] .ci-alerts-bell.warning{color:#5c6b00;border-color:#5c6b00}
+html[data-theme=light] .ci-alerts-bell.critical{color:#b3261e;border-color:#b3261e}
+html[data-theme=light] .ci-alerts-pop{background:#ffffff;border-color:#e2e2dc;color:#141416;box-shadow:0 12px 32px rgba(0,0,0,.15)}
+html[data-theme=light] .ci-alerts-head{border-color:#e2e2dc}
+html[data-theme=light] .ci-alerts-head button{color:#141416}
+html[data-theme=light] .ci-alerts-none{color:#6a6a72}
+html[data-theme=light] .ci-alerts-pop li span{color:#3c3c44}
+html[data-theme=light] .ci-alerts-pop li time{color:#6a6a72}
+html[data-theme=light] .ci-alerts-pop li{border-left-color:#5c6b00}
+html[data-theme=light] .ci-alerts-pop li.critical{border-left-color:#b3261e}

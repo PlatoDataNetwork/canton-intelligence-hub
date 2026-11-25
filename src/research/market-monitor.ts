@@ -35,6 +35,21 @@ export function rejectionEvent(id: string, kind: string | null): MetricEvent {
   return { metric: "market_asset_rejected", reason: !/^[a-z0-9_-]{1,160}$/.test(id) ? "invalid_identifier" : knownKind ? "not_allowed" : "unsupported_kind", value: 0 };
 }
 
+export type AlertRule = "index_refresh_failure" | "index_stale_fallback" | "market_asset_rejected";
+export type AlertStatus = { rule: AlertRule; severity: "warning" | "critical"; title: string; detail: string; observedAt: string };
+
+const ALERT_COPY: Record<AlertRule, { title: string; detail: (count: number, value: number) => string }> = {
+  index_refresh_failure: { title: "Canton Index refresh failing", detail: (count) => `${count} refresh failures in the last ${MARKET_ALERT_RULES.windowMinutes} minutes` },
+  index_stale_fallback: { title: "Stale fallback prices served", detail: (_count, value) => `Newest fallback prices are ${Math.round(value / 60_000)} minutes old` },
+  market_asset_rejected: { title: "Rejected market-data requests", detail: (count) => `${count} asset requests rejected in the last ${MARKET_ALERT_RULES.windowMinutes} minutes` },
+};
+
+/** Display copy for an active alert row; values are already low-cardinality server aggregates. */
+export function describeAlert(rule: AlertRule, count: number, value: number): { title: string; detail: string } {
+  const copy = ALERT_COPY[rule];
+  return { title: copy.title, detail: copy.detail(count, value) };
+}
+
 export function alertSeverity(rule: "index_refresh_failure" | "index_stale_fallback" | "market_asset_rejected", value: number, unknownAge = false): "warning" | "critical" | null {
   const limits = rule === "index_refresh_failure" ? MARKET_ALERT_RULES.refreshFailure : rule === "market_asset_rejected" ? MARKET_ALERT_RULES.assetRejected : MARKET_ALERT_RULES.staleFallbackMs;
   return value >= limits.critical ? "critical" : value >= limits.warning || unknownAge ? "warning" : null;
