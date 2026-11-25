@@ -379,7 +379,7 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
       <section class="card"><div class="section-label">Audit trail</div><h2>Record provenance</h2><div class="scroll"><table><tr><th>Source</th><th>Kind</th><th>Fetched</th><th>Source last modified</th></tr>${p.sources.map(s => `<tr><td>${h.ext(s.url, s.url.replace(/^https?:\/\//, ''))}</td><td>${h.esc(s.kind)}</td><td class="mono">${h.esc(s.fetched_at)}</td><td class="mono">${s.source_modified ? h.esc(s.source_modified.slice(0, 10)) : '—'}</td></tr>`).join('')}</table></div></section>`;
   }
   async function searchAssetCatalog(q) {
-    if (!assetCatalog) assetCatalog = fetchJson('data/assets.json').catch(e => { assetCatalog = null; throw e; });
+    if (!assetCatalog) assetCatalog = fetchJson(CIH.abs('data/assets.json')).catch(e => { assetCatalog = null; throw e; });
     const coins = await assetCatalog, needle = q.toLowerCase();
     return coins.map(c => {
       const name = c.name.toLowerCase(), symbol = c.symbol.toLowerCase();

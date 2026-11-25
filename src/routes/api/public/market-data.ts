@@ -4,7 +4,7 @@ import ASSET_SNAPSHOT from "@/asset-page/asset-snapshot.json";
 
 // Same-origin, allow-listed CoinGecko proxy so the company Market tab uses the
 // server-side key (never sent to browsers) instead of hitting the shared rate limit.
-const ID = /^[a-z0-9-]{1,80}$/;
+const ID = /^[a-z0-9_-]{1,160}$/;
 const DAYS = new Set(["7", "30", "90", "365"]);
 
 // Only assets the app actually shows (CIPX candidates, asset pages, company Market tabs) may be requested.
@@ -15,11 +15,25 @@ const ALLOWED = new Set<string>([
   "node-2", "houdini-swap", "monerium-eur-money-2", "solv-protocol", "pyth-network", "layerzero", "chainlink", "wormhole",
 ]);
 
+// Company search uses this exact local catalog. Expand only its markets/chart
+// reads, not the more expensive profile, candles or intraday endpoints.
+let catalogIds: Set<string> | null = null;
+export async function isAllowedMarketAsset(id: string, kind: string | null) {
+  if (!ID.test(id)) return false;
+  if (ALLOWED.has(id)) return true;
+  if (kind !== "markets" && kind !== "chart") return false;
+  if (!catalogIds) {
+    const { default: catalog } = await import("../../../../public/canton/data/assets.json");
+    catalogIds = new Set(catalog.map(asset => asset.id));
+  }
+  return catalogIds.has(id);
+}
+
 export const Route = createFileRoute("/api/public/market-data")({
   server: { handlers: { GET: async ({ request }) => {
     const q = new URL(request.url).searchParams;
     const id = q.get("id") ?? "", kind = q.get("kind");
-    if (!ID.test(id) || !ALLOWED.has(id)) return Response.json({ error: "Invalid asset" }, { status: 400 });
+    if (!await isAllowedMarketAsset(id, kind)) return Response.json({ error: "Invalid asset" }, { status: 400 });
     let url: string;
     if (kind === "markets") url = `https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=${id}&price_change_percentage=24h,7d,30d,1y`;
     else if (kind === "chart" && DAYS.has(q.get("days") ?? "")) url = `https://api.coingecko.com/api/v3/coins/${id}/market_chart?vs_currency=usd&days=${q.get("days")}&interval=daily`;

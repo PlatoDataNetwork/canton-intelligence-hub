@@ -1,5 +1,12 @@
 # Roadmap
 
+## Project monitoring pricing fixes
+- [x] Verify and remove cross-request pending promises from Canton Index refreshes; preserve dated fallback values.
+- [x] Restore company Market search for catalog assets while retaining bounded provider requests and validation; fix the nested-page catalog address too.
+- [x] 29 targeted regression tests pass. Real Bitcoin selection shows prices and a yearly chart; index refresh and three simultaneous reads return 200; alternate index and constituent screens render without page errors. Both findings resolved after verification.
+- [x] Related-code audit: native index/hero/charts/Technicals/Sensitivity/constituents, ticker, portfolio, alternate SIP index, classic Index/Overview, DeckLive, Agent index tool, company search, native asset pages/overlays, compare handler and daily capture all use request-owned server reads or browser-only pending promises. No additional cross-request server promise cache found; no saved holdings, observations, permissions or settings changed.
+- [x] Limits recorded: provider misses currently return explicitly dated archived index prices; an extra 7-day chart request returned a provider 502 although the selected yearly chart loaded. Three pre-existing Overview startup tests fail on unchanged layout expectations; left outside this fix. Production runtime verification requires publishing.
+
 ## Completed Signal publication
 - [x] Verified and explained five-minute source collection, one-minute V2 processing, fifteen-minute digests, the paused legacy rewrite and reader refresh behavior.
 - [x] Withhold unfinished articles from archive/Blog/Terminal, direct links, related startup items, sitemap and search; enforce nonempty complete bodies in shared database readers and save bodies before writer listings. Queued sources, existing articles, permissions and schedules unchanged.
