@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent, type ReactNode } from "react";
 import { SiteLayout, meta } from "@/components/site/SiteLayout";
 import { ApiKeyProfile, EndpointList } from "@/components/site/ApiPlayground";
 import { saveKey, useSavedKey } from "@/components/site/api-key-store";
@@ -10,7 +10,7 @@ export const Route = createFileRoute("/api-docs")({
       "API — Canton Signals",
       "Canton Open Intelligence API and MCP server: projects, sources, repos, activity and changes. Free API key, instant.",
     ),
-  component: ApiDocs,
+  component: () => <ApiDocs />,
 });
 
 const TOOLS = [
@@ -46,9 +46,12 @@ const ENDPOINTS: [string, string, string][] = [
   ["POST", "/api/public/research-suggest", "Three suggested research prompts for a project. Body: { projectId, project }. Same-origin only."],
 ];
 
-function ApiDocs() {
+export function ApiDocs({ app = false }: { app?: boolean }) {
+  const Wrap = app
+    ? ({ children }: { children: ReactNode }) => <div className="site intel-app-shell"><main>{children}</main></div>
+    : SiteLayout;
   return (
-    <SiteLayout>
+    <Wrap>
       <section className="site-page-head">
         <div className="site-eyebrow">API</div>
         <h1 className="site-h1" style={{ textAlign: "left" }}>
@@ -62,7 +65,7 @@ function ApiDocs() {
         </p>
       </section>
 
-      <DocsJumpBar />
+      {!app && <DocsJumpBar />}
       <GetKey />
       <ApiKeyProfile />
 
@@ -171,11 +174,11 @@ curl -s -X POST https://canton.w3ai.io/api/public/analyst-chat \\
           </div>
         </div>
         <div className="site-ctas" style={{ justifyContent: "flex-start", marginTop: 56 }}>
-          <a href="/app" className="site-btn primary">100% Free Access →</a>
+          {!app && <a href="/app" className="site-btn primary">100% Free Access →</a>}
           <a href="/disclaimer" className="site-btn ghost">Read the disclaimer</a>
         </div>
       </section>
-    </SiteLayout>
+    </Wrap>
   );
 }
 

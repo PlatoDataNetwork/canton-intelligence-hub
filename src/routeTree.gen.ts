@@ -41,6 +41,7 @@ import { Route as ApiAgentRouteImport } from './routes/api/agent'
 import { Route as AppIndexRouteImport } from './routes/app.index'
 import { Route as AppSplatRouteImport } from './routes/app.$'
 import { Route as AppAnalystRouteImport } from './routes/app.analyst'
+import { Route as AppApiRouteImport } from './routes/app.api'
 import { Route as AppBacktestRouteImport } from './routes/app.backtest'
 import { Route as AppCalendarRouteImport } from './routes/app.calendar'
 import { Route as AppCipIndexRouteImport } from './routes/app.cip-index'
@@ -292,6 +293,11 @@ const AppSplatRoute = AppSplatRouteImport.update({
 const AppAnalystRoute = AppAnalystRouteImport.update({
   id: '/analyst',
   path: '/analyst',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppApiRoute = AppApiRouteImport.update({
+  id: '/api',
+  path: '/api',
   getParentRoute: () => AppRoute,
 } as any)
 const AppBacktestRoute = AppBacktestRouteImport.update({
@@ -792,6 +798,7 @@ export interface FileRoutesByFullPath {
   '/api/agent': typeof ApiAgentRoute
   '/app/$': typeof AppSplatRoute
   '/app/analyst': typeof AppAnalystRoute
+  '/app/api': typeof AppApiRoute
   '/app/backtest': typeof AppBacktestRoute
   '/app/calendar': typeof AppCalendarRoute
   '/app/cip-index': typeof AppCipIndexRoute
@@ -915,6 +922,7 @@ export interface FileRoutesByTo {
   '/api/agent': typeof ApiAgentRoute
   '/app/$': typeof AppSplatRoute
   '/app/analyst': typeof AppAnalystRoute
+  '/app/api': typeof AppApiRoute
   '/app/backtest': typeof AppBacktestRoute
   '/app/calendar': typeof AppCalendarRoute
   '/app/cip-index': typeof AppCipIndexRoute
@@ -1041,6 +1049,7 @@ export interface FileRoutesById {
   '/api/agent': typeof ApiAgentRoute
   '/app/$': typeof AppSplatRoute
   '/app/analyst': typeof AppAnalystRoute
+  '/app/api': typeof AppApiRoute
   '/app/backtest': typeof AppBacktestRoute
   '/app/calendar': typeof AppCalendarRoute
   '/app/cip-index': typeof AppCipIndexRoute
@@ -1168,6 +1177,7 @@ export interface FileRouteTypes {
     | '/api/agent'
     | '/app/$'
     | '/app/analyst'
+    | '/app/api'
     | '/app/backtest'
     | '/app/calendar'
     | '/app/cip-index'
@@ -1291,6 +1301,7 @@ export interface FileRouteTypes {
     | '/api/agent'
     | '/app/$'
     | '/app/analyst'
+    | '/app/api'
     | '/app/backtest'
     | '/app/calendar'
     | '/app/cip-index'
@@ -1416,6 +1427,7 @@ export interface FileRouteTypes {
     | '/api/agent'
     | '/app/$'
     | '/app/analyst'
+    | '/app/api'
     | '/app/backtest'
     | '/app/calendar'
     | '/app/cip-index'
@@ -1823,6 +1835,13 @@ declare module '@tanstack/react-router' {
       path: '/analyst'
       fullPath: '/app/analyst'
       preLoaderRoute: typeof AppAnalystRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/api': {
+      id: '/app/api'
+      path: '/api'
+      fullPath: '/app/api'
+      preLoaderRoute: typeof AppApiRouteImport
       parentRoute: typeof AppRoute
     }
     '/app/backtest': {
@@ -2468,6 +2487,7 @@ declare module '@tanstack/react-router' {
 interface AppRouteChildren {
   AppSplatRoute: typeof AppSplatRoute
   AppAnalystRoute: typeof AppAnalystRoute
+  AppApiRoute: typeof AppApiRoute
   AppBacktestRoute: typeof AppBacktestRoute
   AppCalendarRoute: typeof AppCalendarRoute
   AppCipIndexRoute: typeof AppCipIndexRoute
@@ -2507,6 +2527,7 @@ interface AppRouteChildren {
 const AppRouteChildren: AppRouteChildren = {
   AppSplatRoute: AppSplatRoute,
   AppAnalystRoute: AppAnalystRoute,
+  AppApiRoute: AppApiRoute,
   AppBacktestRoute: AppBacktestRoute,
   AppCalendarRoute: AppCalendarRoute,
   AppCipIndexRoute: AppCipIndexRoute,
