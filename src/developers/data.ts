@@ -1,10 +1,10 @@
 import { queryOptions } from "@tanstack/react-query";
-import { loadGithubSnapshot } from "@/research/github-snapshot";
+import { isNewerGithubMetadata, loadGithubSnapshot } from "@/research/github-snapshot";
 
 /** [repo full name, commits, commits in last 365d, first commit, last commit] */
 export type DevRepo = [string, number, number, string, string];
 export type Developer = { id: string; name: string; aka: string[]; commits: number; c365: number; first: string; last: string; months: number; repos: DevRepo[] };
-export type Repo = { n: string; d: string; l: string; s: number; f: number; o: string; u: string; st: string; m: number | null; day: number[]; c: number; k: number };
+export type Repo = { n: string; d: string; l: string; s: number; f: number; o: string; u: string; st: string; m: number | null; day: number[]; c: number; k: number; at?: string; dayEnd?: string };
 export type DevData = { generated: string; pulled?: string; dailyEnd: string; developers: Developer[]; repos: Record<string, Repo> };
 
 export const developersQuery = queryOptions({
@@ -22,9 +22,10 @@ export const developersQuery = queryOptions({
         if (fresh.latest) data.pulled = fresh.latest;
         for (const repo of Object.values(data.repos)) {
           const live = fresh.repos[repo.n.toLowerCase()];
-          if (live) { repo.s = live[0]; repo.f = live[1]; }
           const det = fresh.details?.[repo.n.toLowerCase()];
-          if (det) { repo.d = det.d ?? ""; repo.l = det.l ?? ""; }
+          if (!isNewerGithubMetadata(repo.at, det?.at)) continue;
+          if (live) { repo.s = live[0]; repo.f = live[1]; }
+          if (det) { repo.d = det.d ?? ""; repo.l = det.l ?? ""; repo.at = det.at; }
         }
       }
     } catch { /* static snapshot numbers remain; absence of pulled marks the failed supplemental read */ }

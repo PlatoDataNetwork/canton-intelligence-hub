@@ -17,14 +17,20 @@ export function useDeckStats() {
         projects: reg?.projects?.length ?? 0, links: reg?.relationships?.length ?? 0,
         devs: dev?.developers ?? 0, repos: dev?.repos ?? 0, commits: dev?.commits_365d ?? 0, tracked: dev?.tracked_repos ?? 0, accounts: dev?.accounts ?? 0, commitsAll: dev?.commits_all ?? 0,
         subSectors: new Set((reg?.projects ?? []).flatMap((p: { categories?: string[] }) => p.categories ?? [])).size,
-        news: 3786 + (reg?.news?.length ?? 0),
+        news: reg?.news?.length ?? 0,
         showcases: Array.isArray(spot) ? spot.length : 0, ghProjects: gh?.gh ? Object.keys(gh.gh).length : 0,
         whitepapers: Array.isArray(wp?.items) ? wp.items.length : 0,
         papers: Array.isArray(wp?.items) ? wp.items.slice(0, 6).map((x: { title: string }) => x.title) : [],
         research: res.reduce((a, x) => a + (Array.isArray(x) ? x.length : 0), 0),
         researchAnalyzed: 0,
         ...shape((reg?.projects ?? []) as P[]),
-      })).then(() => setS((p) => p && { ...p, researchAnalyzed: p.research + p.whitepapers }));
+      })).then(() => {
+        setS((p) => p && { ...p, researchAnalyzed: p.research + p.whitepapers });
+        // Supplemental live news totals must not hold ready snapshot statistics.
+        void j("/api/public/overview-stats").then((live) => {
+          if (typeof live?.stats?.news === "number") setS((p) => p && { ...p, news: live.stats.news });
+        });
+      });
   }, []);
   return s;
 }

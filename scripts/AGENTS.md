@@ -2,3 +2,5 @@
 - Native Registry list reads the small `registry-gh.json` (per-project repo count + momentum) built by `scripts/registry-gh-summary.py` from github.json; re-run it after GitHub refreshes so the list stays light (~8 MB smaller).
 - developers-build.py also regenerates src/research/github-repos.json, the daily per-repo refresh list; re-run it so new repos join the daily pull.
 - `scripts/github-canton-repos.py` writes `src/research/github-canton-repos.json`; every GitHub Signal writer checks `isCantonRepo` so non-Canton repos of big owners never reach the feed. Re-run after github.json refreshes.
+- Run site-stats-build.py after developer/Registry refreshes; the homepage reads its compact exact counts instead of hardcoded approximations or unsupported agent/source totals.
+- Run knowledge-projects.py --github-only after GitHub metadata refreshes to update shared Agent/Analyst/MCP statistics without rewriting research text or scraped source content.

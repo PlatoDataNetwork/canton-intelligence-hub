@@ -24,7 +24,7 @@ repo_out = {}
 for r in repos:
     a = r['analysis']
     repo_out[r['full_name']] = {'n': r['full_name'], 'd': (r.get('description') or '')[:200], 'l': r.get('language') or '', 's': r.get('stars') or 0, 'f': r.get('forks') or 0,
-        'o': r['org'], 'u': r.get('url') or 'https://github.com/' + r['full_name'], 'st': r.get('state') or '', 'm': (r.get('momentum') or {}).get('score'), 'day': a['daily_371'], 'c': a['commits_total'], 'k': a['windows']['all']['contributors']}
+        'o': r['org'], 'u': r.get('url') or 'https://github.com/' + r['full_name'], 'st': r.get('state') or '', 'm': (r.get('momentum') or {}).get('score'), 'day': a['daily_371'], 'dayEnd': datetime.datetime.fromtimestamp(a['analyzed_at'], datetime.timezone.utc).date().isoformat(), 'c': a['commits_total'], 'k': a['windows']['all']['contributors'], **({'at': r['metadata_observed_at']} if r.get('metadata_observed_at') else {})}
     for c in a['contributors']:
         k = find('i:' + c['id']); d = devs[k]
         d['names'][clean(c['name'])] += c['commits']; d['ids'].add(c['id'])

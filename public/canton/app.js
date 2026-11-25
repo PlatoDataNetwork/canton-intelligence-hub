@@ -123,12 +123,21 @@ function columns(points, { h = 150, unit = 'commits' } = {}) {
       ${i % every === 0 ? `<text x="${x + bw / 2}" y="${h + 15}" fill="#7d7d86" font-size="10" text-anchor="middle">${esc(p.tick ?? p.label)}</text>` : ''}</g>`; }).join('')}
   </svg>`;
 }
-function heat(daily) {
-  const m = Math.max(1, ...daily), end = new Date(G.generated_at * 1000);
+function observedDaily(repos) {
+  const rows = repos.map(r => ({ day: r.analysis.daily_371, end: Date.parse(new Date(r.analysis.analyzed_at * 1000).toISOString().slice(0,10) + 'T00:00:00Z') }));
+  if (!rows.length) return { days: [], end: G.generated_at * 1000 };
+  const end = Math.min(...rows.map(r => r.end));
+  const start = Math.max(...rows.map(r => r.end - (r.day.length - 1) * 864e5));
+  const days = [];
+  for (let date = start; date <= end; date += 864e5) days.push(rows.reduce((sum, r) => sum + (r.day[r.day.length - 1 - Math.round((r.end - date) / 864e5)] ?? 0), 0));
+  return { days, end };
+}
+function heat(daily, observedEnd = G.generated_at * 1000) {
+  const m = Math.max(1, ...daily), end = new Date(observedEnd);
   const shade = v => v === 0 ? '#17171a' : ['#2a3000', '#566600', '#9db800', '#e6ff6a'][Math.min(3, Math.floor(4 * Math.sqrt(v / m) - 1e-9))];
-  const pad = (new Date(end - 370 * 864e5)).getUTCDay();
+  const pad = (new Date(end - (daily.length - 1) * 864e5)).getUTCDay();
   return `<div class="scroll"><div class="heat">${'<i style="visibility:hidden"></i>'.repeat(pad)}${daily.map((v, i) => {
-    const d = new Date(end - (370 - i) * 864e5).toISOString().slice(0, 10);
+    const d = new Date(end - (daily.length - 1 - i) * 864e5).toISOString().slice(0, 10);
     return `<i style="background:${shade(v)}" data-tip="<b>${d}</b><br><span>${v} human commits</span>"></i>`; }).join('')}</div></div>`;
 }
 function series(repos, period) {
@@ -141,10 +150,13 @@ function series(repos, period) {
     }
     return out;
   }
-  const n = { '7d': 7, '30d': 30, '90d': 90 }[period], end = G.generated_at * 1000, out = [];
-  for (let i = 371 - n; i < 371; i++) {
-    let v = 0; repos.forEach(r => v += r.analysis.daily_371[i]);
-    const d = new Date(end - (370 - i) * 864e5).toISOString().slice(0, 10);
+  const n = { '7d': 7, '30d': 30, '90d': 90 }[period], { days, end } = observedDaily(repos), out = [];
+  const currentEnd = Date.parse(G.generated + 'T00:00:00Z');
+  for (let i = 0; i < n; i++) {
+    const date = currentEnd - (n - 1 - i) * 864e5;
+    const index = days.length - 1 - Math.round((end - date) / 864e5);
+    const v = date <= end && index >= 0 ? days[index] ?? null : null;
+    const d = new Date(date).toISOString().slice(0, 10);
     out.push({ label: d, v, tick: d.slice(5) });
   }
   return out;
@@ -488,7 +500,7 @@ function github() {
   const dormant = an.filter(r => (r.state === 'dormant' || r.state === 'slowing') && r.analysis.commits_total - r.analysis.commits_bot >= 20).sort((a, b) => b.idle_days - a.idle_days).slice(0, 12);
   const alerts = an.filter(r => !r.archived).map(r => { const c = r.analysis.windows['90d'].commits, p = r.analysis.commits_prev_90d; return { r, c, p, d: p ? (c - p) / p : null }; })
     .filter(x => (x.p >= 15 && x.d <= -0.6) || (x.c >= 30 && (x.p === 0 || x.d >= 1))).sort((a, b) => Math.abs(b.c - b.p) - Math.abs(a.c - a.p)).slice(0, 12);
-  const daily = Array(371).fill(0); an.forEach(r => r.analysis.daily_371.forEach((v, i) => daily[i] += v));
+  const daily = observedDaily(an);
   const shared = {}; const idx = {};
   an.forEach(r => r.analysis.contributors.filter(c => c.commits_365d > 0).forEach(c => (idx[c.id] ||= []).push(r.full_name)));
   Object.values(idx).forEach(rs => { for (let i = 0; i < rs.length; i++) for (let j = i + 1; j < rs.length; j++) { const k = [rs[i], rs[j]].sort().join(' ↔ '); shared[k] = (shared[k] || 0) + 1; } });
@@ -505,7 +517,7 @@ function github() {
     <div class="kpi"><b>${num(an.reduce((a, r) => a + r.analysis.tags.last_365d, 0))}</b><span>Tags in 12 months</span></div>
     <div class="kpi"><b>${num(an.filter(r => r.momentum.score != null).length)}</b><span>Repositories scored</span><small>method ${esc(G.method)}</small></div></div>
     <h3 style="margin-top:18px">Human commits · ${per === 'all' ? '36-month chart window' : per}</h3>${columns(series(an, per))}
-    <h3 style="margin-top:14px">Daily commit heatmap · 53 weeks</h3>${heat(daily)}</div>
+    <h3 style="margin-top:14px">Daily commit heatmap · observed through ${esc(new Date(daily.end).toISOString().slice(0,10))}</h3>${heat(daily.days, daily.end)}</div>
   <div class="grid g2">
     <div class="card"><h2>Developer activity leaderboard</h2><p class="sub">Human commits by attributed project · ${per}. Seed organisations with no directory profile are shown as organisations.</p>${board.length ? bars(board.map(b => ({ label: b.name, v: b.v, href: b.href, note: b.note })), { unit: 'commits' }) : '<p class="src">No commits in this window.</p>'}</div>
     <div class="card"><h2>Language distribution</h2><p class="sub">Source files at HEAD by extension, summed over analysed repositories. File counts, not bytes.</p>${bars(Object.entries(langs).sort((a, b) => b[1] - a[1]).slice(0, 12).map(([label, v]) => ({ label, v })), { unit: 'files' })}</div>
@@ -547,7 +559,7 @@ function repo(full) {
     <dt>Contributor retention</dt><dd>${a.retention_90d != null ? Math.round(100 * a.retention_90d) + '% of the prior quarter\'s contributors committed again' : na('No contributors in the prior 90 days')}</dd>
     <dt>Concentration (1y)</dt><dd>${a.concentration ? `top contributor ${Math.round(100 * a.concentration.top1_share)}%, top three ${Math.round(100 * a.concentration.top3_share)}%; ${a.concentration.contributors_for_half} account for half` : na('No commits in the last year')}</dd>
     <dt>Tags</dt><dd>${a.tags.total ? `${num(a.tags.total)} total, ${a.tags.last_365d} in 12 months; latest ${esc(a.tags.latest.name)} (${a.tags.latest.days_ago} days ago)` : 'none'}</dd></dl></div></div>
-  <div class="card"><h3>Monthly human commits · 36 months</h3>${columns(series([r], 'all'))}<h3 style="margin-top:14px">Daily heatmap · 53 weeks</h3>${heat(a.daily_371)}</div>
+  <div class="card"><h3>Monthly human commits · 36 months</h3>${columns(series([r], 'all'))}<h3 style="margin-top:14px">Daily heatmap · 53 weeks</h3>${heat(a.daily_371, a.analyzed_at * 1000)}</div>
   <div class="grid g2"><div class="card"><h2>Engineering signals</h2><p class="sub">Presence of files at HEAD. A signal found is not proof of quality; a signal missing is not proof of absence. No repository is described as secure.</p>
     ${t ? `<dl class="kv">${[['ci', 'CI configuration'], ['tests', 'Test files'], ['codeowners', 'CODEOWNERS'], ['dependency_bot', 'Dependency update bot'], ['lockfile', 'Dependency lockfile'], ['security_policy', 'Security policy'], ['license_file', 'Licence file'], ['readme', 'README'], ['docs_dir', 'docs/ directory'], ['contributing', 'CONTRIBUTING'], ['daml_project', 'Daml sources / daml.yaml'], ['container', 'Container / Helm']].map(([k, l]) => `<dt>${l}</dt><dd>${yes(t[k])}</dd>`).join('')}<dt>Files at HEAD</dt><dd>${num(t.files)}</dd></dl>` : na('Tree snapshot could not be fetched')}
     <p class="src" style="margin-top:12px">Not collected: test coverage, static analysis, dependency vulnerabilities, published audits, security advisories.</p></div>

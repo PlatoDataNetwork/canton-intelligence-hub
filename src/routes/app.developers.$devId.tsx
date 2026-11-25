@@ -3,6 +3,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { developersQuery, githubLink, isActive, LANG_COLORS, type Repo } from "@/developers/data";
 import { DevAvatar } from "@/developers/Avatar";
+import { aggregateGithubDays } from "@/research/github-snapshot";
 import "@/developers/developers.css";
 
 export const Route = createFileRoute("/app/developers/$devId")({
@@ -51,15 +52,14 @@ function DeveloperProfile() {
   const view = useMemo(() => {
     if (!dev) return null;
     const repos = dev.repos.map((x) => ({ x, r: data.repos[x[0]] })).filter((y): y is { x: typeof y.x; r: Repo } => !!y.r);
-    const day = new Array<number>(371).fill(0);
-    repos.forEach(({ r }) => r.day.forEach((v, i) => { day[i] = (day[i] ?? 0) + v; }));
+    const activity = aggregateGithubDays(repos.map(({ r }) => r), data.dailyEnd);
     const langs = new Map<string, number>(); repos.forEach(({ x, r }) => r.l && langs.set(r.l, (langs.get(r.l) || 0) + x[1]));
     const langList = [...langs].sort((a, b) => b[1] - a[1]); const langTotal = langList.reduce((s, l) => s + l[1], 0) || 1;
     const orgs = [...new Set(repos.map(({ r }) => r.o))];
     const peers = new Map<string, { id: string; name: string; shared: number }>();
     data.developers.forEach((p) => { if (p.id === dev.id) return; const shared = p.repos.filter((x) => dev.repos.some((y) => y[0] === x[0])).length; if (shared) peers.set(p.id, { id: p.id, name: p.name, shared }); });
     const years = [...new Set(dev.repos.flatMap((x) => { const out: string[] = []; for (let y = +x[3].slice(0, 4); y <= +x[4].slice(0, 4); y++) out.push(String(y)); return out; }))].sort().reverse();
-    return { repos, day, langList, langTotal, orgs, peers: [...peers.values()].sort((a, b) => b.shared - a.shared).slice(0, 12), years };
+    return { repos, day: activity.days, dayEnd: activity.end, langList, langTotal, orgs, peers: [...peers.values()].sort((a, b) => b.shared - a.shared).slice(0, 12), years };
   }, [dev, data]);
 
   if (!dev || !view) return <div className="dv"><h1>Developer not found</h1><p><Link to="/app/developers">Back to all developers</Link></p></div>;
@@ -100,7 +100,7 @@ function DeveloperProfile() {
         <div className="dv-act">
           <div className="dv-act-main">
             <h2>{dev.c365.toLocaleString()} commits in the last year</h2>
-            <div className="dv-box"><Heatmap days={view.day} end={data.dailyEnd} /><p className="dv-note">Daily commit activity across the repositories {dev.name} contributes to (all contributors), to {data.dailyEnd}.</p></div>
+            <div className="dv-box"><Heatmap days={view.day} end={view.dayEnd} /><p className="dv-note">Daily commit activity across the repositories {dev.name} contributes to (all contributors), to {view.dayEnd}.</p></div>
             <h2>Contribution activity</h2>
             <ol className="dv-timeline">{dev.repos.slice(0, 12).map((x) => <li key={x[0]}><span className="dv-tl-dot" /><div><b>{x[1].toLocaleString()} commits</b> to <a href={data.repos[x[0]]?.u} target="_blank" rel="noreferrer">{x[0]}</a><small>{x[3]} → {x[4]} · {x[2].toLocaleString()} in the last year</small>
               <span className="dv-tl-bar"><i style={{ width: `${(x[1] / dev.repos[0]![1]) * 100}%` }} /></span></div></li>)}</ol>

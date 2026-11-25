@@ -4,6 +4,7 @@ import hero from "@/assets/infinity-mark.webp.asset.json";
 import homeImages from '../../../public/media/home.json';
 import { responsiveSource, type ImageCatalog } from '@/lib/responsive-image';
 import { useState } from 'react';
+import siteStats from '../../../public/canton/data/site-stats.json';
 
 // Absolute: external hosts (canton.w3ai.io) proxy pages but not the asset path.
 export const HERO_URL = `https://canton-ecosystem-compass.lovable.app${hero.url}`;
@@ -56,10 +57,10 @@ export function HomePage({ video = false, videoSrc, videoShareUrl }: { video?: b
           We bring it together — openly, with every claim linked back to its source.
         </p>
         <div className="site-stats">
-          <div className="site-stat"><b>764</b><span>Projects in the Registry</span></div>
-          <div className="site-stat"><b>11k+</b><span>GitHub Repositories Tracked</span></div>
-          <div className="site-stat"><b>300+</b><span>On Demand Agents</span></div>
-          <div className="site-stat"><b>400+</b><span>Verified Data Sources</span></div>
+          <div className="site-stat"><b>{siteStats.projects.toLocaleString("en-US")}</b><span>Projects in the Registry</span></div>
+          <div className="site-stat"><b>{siteStats.repositories.toLocaleString("en-US")}</b><span>GitHub Repositories Tracked</span></div>
+          <div className="site-stat"><b>{siteStats.developers.toLocaleString("en-US")}</b><span>Developers Identified</span></div>
+          <div className="site-stat"><b>{siteStats.analysedRepositories.toLocaleString("en-US")}</b><span>Repositories Analysed</span></div>
         </div>
       </section>
 

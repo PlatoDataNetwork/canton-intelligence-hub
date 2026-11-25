@@ -1,5 +1,12 @@
 # Roadmap
 
+## Site-wide data refresh (25 Nov 2026)
+- [x] Refresh verified GitHub activity/account/repository observations and reconcile shared statistics: 11,908 tracked repositories, 725 analysed repositories, 2,280 developers, 238,889 observed human commits; latest Signals count 26,976 and non-GitHub news 2,218 at verification.
+- [x] Rebuild Developers, Registry GitHub summaries, Canton repo allow-list, constituent context and exact homepage counts. Refresh shared Agent/Analyst/MCP GitHub statistics for 315 projects and re-index 10,124 search records; preserve research/source text and older historical records.
+- [x] Correct CoinGecko Demo/Pro routing across index, daily capture, compare, portfolio/Agent reads and company/asset pricing endpoints. Capture 32 real market observations for today; verify live index, tape, profiles, charts and selected Bitcoin prices. No simulated backfill or changes to prior daily records.
+- [x] Prevent older cached GitHub overlays replacing newer observations; align mixed-date native and legacy activity charts to observed UTC dates without inventing activity. 45 targeted tests pass; Home, Overview, GitHub, Developers, a real developer profile, index refresh and constituent page verified without browser errors. Preview builds pass; publishing remains needed for committed snapshot/routing changes to reach the live site.
+- [ ] Refresh unavailable GitHub sources — blocked on Microsoft's full inventory exceeding the bounded provider budget and inaccessible/no-human-history repositories; retain their prior dated observations. Current archived histories remain deliberately unchanged rather than being relabelled fresh.
+
 ## Project monitoring pricing fixes
 - [x] Verify and remove cross-request pending promises from Canton Index refreshes; preserve dated fallback values.
 - [x] Restore company Market search for catalog assets while retaining bounded provider requests and validation; fix the nested-page catalog address too.
