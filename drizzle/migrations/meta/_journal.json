@@ -232,6 +232,13 @@
       "when": 1795544621394,
       "tag": "0032_require_completed_feed_articles",
       "breakpoints": true
+    },
+    {
+      "idx": 33,
+      "version": "7",
+      "when": 1795570368011,
+      "tag": "0033_canton_market_monitoring",
+      "breakpoints": true
     }
   ]
 }

@@ -4,6 +4,8 @@ import { buildProtocol, eligibility, RULES, type Market, type Snapshot } from ".
 export { RULES } from "./cip-math";
 
 import { CANDIDATES } from "./cip-basket";
+import { fallbackEvents, refreshEvents, type Observation } from "./market-monitor";
+import { recordMarketMetrics } from "./market-monitor.server";
 import referenceHistory from '../../public/canton/data/canton-index-history.json';
 export { CANDIDATES } from "./cip-basket";
 
@@ -37,19 +39,26 @@ async function fetchPerpsOI(): Promise<Record<string, number>> {
 }
 /* Cache only settled values across requests. A refresh must finish in its
  * originating request; Worker isolates cannot share pending I/O promises. */
-let memo: { at: number; value: Awaited<ReturnType<typeof buildIndex>> } | null = null;
+let memo: { at: number; value: Awaited<ReturnType<typeof buildIndex>>["value"]; observation: Observation } | null = null;
 const FRESH_MS = 10_000, STALE_MS = 300_000;
 export async function cantonIndex(origin: string, fresh = false) {
   const age = memo ? Date.now() - memo.at : Infinity;
-  if (memo && age < FRESH_MS) return memo.value;
+  if (memo && age < FRESH_MS) {
+    await recordMarketMetrics(fallbackEvents(memo.observation.source, memo.value.generated));
+    return memo.value;
+  }
   const fallback = memo;
+  const started = Date.now();
   try {
-    const value = await buildIndex(origin);
-    memo = { at: Date.now(), value };
+    const { value, observation } = await buildIndex(origin);
+    memo = { at: Date.now(), value, observation };
+    await recordMarketMetrics(refreshEvents(observation, Date.now() - started));
     return value;
   } catch (error) {
     // Do not relabel an older observation as fresh or extend its expiry.
-    if (!fresh && fallback && Date.now() - fallback.at < STALE_MS) return fallback.value;
+    const retained = !fresh && fallback && Date.now() - fallback.at < STALE_MS;
+    await recordMarketMetrics([...refreshEvents(null, Date.now() - started), ...(retained ? fallbackEvents("settled_cache", fallback.value.generated) : [])]);
+    if (retained) return fallback.value;
     throw error;
   }
 }
@@ -69,8 +78,10 @@ async function buildIndex(origin: string) {
   // Derivatives supplement the basket; never hold ready prices for this provider.
   let liveAt = Date.now();
   { const r = await livePromise; live = r.v; liveError = r.e || !r.v.length; }
+  const providerFailed = liveError;
+  let quoteSource: Observation["source"] = liveError ? "daily_archive" : "live";
   if (!liveError) lastLive = { at: liveAt, v: live };
-  else if (lastLive && Date.now() - lastLive.at < 6 * 3600_000) { live = lastLive.v; liveAt = lastLive.at; liveError = false; }
+  else if (lastLive && Date.now() - lastLive.at < 6 * 3600_000) { live = lastLive.v; liveAt = lastLive.at; liveError = false; quoteSource = "last_live"; }
   const oi = await oiPromise;
   if (!snapshots.length && !live.length) throw new Error("No market observations available");
   const today = new Date().toISOString().slice(0, 10);
@@ -90,5 +101,6 @@ async function buildIndex(origin: string) {
   const history = referenceHistory;
   const cc = (history.prices['canton-network'] ?? []).flatMap(point => { const [t, p] = point; return typeof t === 'number' && typeof p === 'number' ? [{ d: new Date(t).toISOString().slice(0,10), p }] : []; });
   if (quotes["canton-network"]) cc.push({ d: today, p: quotes["canton-network"].current_price });
-  return { generated: liveError ? basis.at(-1)?.captured_at ?? new Date().toISOString() : new Date(liveAt).toISOString(), rules: RULES, ...built, lastMarkets: undefined, cc, constituents, currentLevel, liveError, provisional: !snapshots.length, lastRebalance: last?.d ?? null, nextRebalance: new Date(Date.parse(today + "T00:00:00Z") + 86400_000).toISOString(), archivedDays: snapshots.length, token: { issued: false, reserveVerified: false, nav: null } };
+  const value = { generated: liveError ? basis.at(-1)?.captured_at ?? new Date().toISOString() : new Date(liveAt).toISOString(), rules: RULES, ...built, lastMarkets: undefined, cc, constituents, currentLevel, liveError, provisional: !snapshots.length, lastRebalance: last?.d ?? null, nextRebalance: new Date(Date.parse(today + "T00:00:00Z") + 86400_000).toISOString(), archivedDays: snapshots.length, token: { issued: false, reserveVerified: false, nav: null } };
+  return { value, observation: { providerFailed, source: quoteSource, generated: value.generated } };
 }

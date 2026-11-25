@@ -11,7 +11,9 @@ export const Route = createFileRoute("/api/public/canton-index")({
           const { cantonIndex } = await import("@/research/canton-index.server");
           return Response.json(await cantonIndex(url.origin, url.searchParams.has("fresh")), { headers: h });
         } catch (e) {
-          console.error(`Canton Index failed: ${e instanceof Error ? e.message : e}`);
+          const { recordMarketMetrics } = await import("@/research/market-monitor.server");
+          await recordMarketMetrics([{ metric: "index_response_failure", reason: "build_error", value: 0 }]);
+          console.error("Canton Index failed: index_unavailable");
           return Response.json({ error: "Market prices could not be loaded. Try again in a minute." }, { status: 502, headers: h });
         }
       },

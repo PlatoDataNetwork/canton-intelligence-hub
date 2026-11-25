@@ -33,7 +33,11 @@ export const Route = createFileRoute("/api/public/market-data")({
   server: { handlers: { GET: async ({ request }) => {
     const q = new URL(request.url).searchParams;
     const id = q.get("id") ?? "", kind = q.get("kind");
-    if (!await isAllowedMarketAsset(id, kind)) return Response.json({ error: "Invalid asset" }, { status: 400 });
+    if (!await isAllowedMarketAsset(id, kind)) {
+      const [{ recordMarketMetrics }, { rejectionEvent }] = await Promise.all([import("@/research/market-monitor.server"), import("@/research/market-monitor")]);
+      await recordMarketMetrics([rejectionEvent(id, kind)]);
+      return Response.json({ error: "Invalid asset" }, { status: 400 });
+    }
     let url: string;
     if (kind === "markets") url = `/coins/markets?vs_currency=usd&ids=${id}&price_change_percentage=24h,7d,30d,1y`;
     else if (kind === "chart" && DAYS.has(q.get("days") ?? "")) url = `/coins/${id}/market_chart?vs_currency=usd&days=${q.get("days")}&interval=daily`;

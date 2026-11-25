@@ -1,5 +1,11 @@
 # Roadmap
 
+## Canton market metrics and alerts
+- [x] Add private minute aggregate metrics and atomic deduplicated alerts; warning/critical thresholds 3/10 refresh failures, 20/100 rejected assets and 5-minute/1-hour fallback age. Retain 30 days and limit repeat notifications to 15 minutes, with immediate escalation.
+- [x] Instrument provider failures even when last-live fallback remains usable, cache/archive fallbacks, terminal 502s and asset validation. Public prices, flags, timestamps and allow-lists stay unchanged; no request identifiers, input strings or credentials are recorded.
+- [x] Add cron-authenticated `/api/public/market-monitor` with bounded private/no-store reads and document the rules, recovery and delivery. Use request-owned Worker background work and a two-second, fail-open storage deadline; immediate structured logs remain available on storage misses. No extra polling or email/Slack delivery is configured.
+- [x] 32 focused tests pass; PostgreSQL threshold/escalation/cooldown/recovery/counter/access assertions pass in a rolled-back privileged transaction. Real concurrent validation requests produced private metrics and one deduplicated warning; latest 12/12 concurrent increments persisted. Signed-out reads return 401, invalid windows 400, and live index reads remain 200. Preview builds pass; publish the instrumentation to enable it on the live site.
+
 ## Mobile optimization
 - [x] Keep only Media, Index and hamburger in phone headers; desktop controls remain available and were verified unchanged.
 - [x] Add the shared five-icon Home/Signals/Registry/Research/Agent tray with safe-area spacing, current-page indication and context-aware links; retain search, theme and language in menus.

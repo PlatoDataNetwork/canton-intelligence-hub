@@ -941,6 +941,75 @@ export type Database = {
         }
         Relationships: []
       }
+      market_metric_buckets: {
+        Row: {
+          bucket: string
+          count: number
+          last_at: string
+          metric: string
+          reason: string
+          value_max: number
+          value_sum: number
+        }
+        Insert: {
+          bucket: string
+          count?: number
+          last_at?: string
+          metric: string
+          reason: string
+          value_max?: number
+          value_sum?: number
+        }
+        Update: {
+          bucket?: string
+          count?: number
+          last_at?: string
+          metric?: string
+          reason?: string
+          value_max?: number
+          value_sum?: number
+        }
+        Relationships: []
+      }
+      market_monitor_alerts: {
+        Row: {
+          active: boolean
+          first_opened_at: string
+          last_notified_at: string
+          notification_count: number
+          observed_at: string
+          observed_count: number
+          observed_value: number
+          resolved_at: string | null
+          rule: string
+          severity: string
+        }
+        Insert: {
+          active?: boolean
+          first_opened_at?: string
+          last_notified_at?: string
+          notification_count?: number
+          observed_at?: string
+          observed_count?: number
+          observed_value?: number
+          resolved_at?: string | null
+          rule: string
+          severity: string
+        }
+        Update: {
+          active?: boolean
+          first_opened_at?: string
+          last_notified_at?: string
+          notification_count?: number
+          observed_at?: string
+          observed_count?: number
+          observed_value?: number
+          resolved_at?: string | null
+          rule?: string
+          severity?: string
+        }
+        Relationships: []
+      }
       message_sources: {
         Row: {
           message_id: string
@@ -1589,6 +1658,7 @@ export type Database = {
       }
       open_cipx_voucher: { Args: { _project_id: string }; Returns: Json }
       ready_article_urls: { Args: never; Returns: string[] }
+      record_market_metrics: { Args: { _events: Json }; Returns: Json }
       tour_check: { Args: { _pass: string }; Returns: boolean }
       tour_set_removed: {
         Args: { _pass: string; _removed: boolean; _src: string }
