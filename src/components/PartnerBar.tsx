@@ -9,6 +9,7 @@ import { LANGUAGES } from "@/lib/languages";
 import { HeaderSearch } from "@/components/site/HeaderSearch";
 import { IntroVideoOverlay } from "@/components/site/IntroVideo";
 import { HomeIcon, IndexIcon, ShowcaseIcon, RegistryIcon, MediaIcon } from "@/components/site/header-icons";
+import { MOBILE_HEADER_ACTIONS } from "@/components/mobile/mobile-navigation";
 
 const CSS = `
 .partner-bar{position:relative;z-index:70;background:#0a0a0a;border-bottom:1px solid #232327;color-scheme:dark;zoom:var(--z,1)}
@@ -245,10 +246,10 @@ export function PartnerBar() {
         <span className="pb-agent" title="Genesis">Genesis <i aria-hidden="true" /></span>
         <button type="button" className="pb-agent" data-ow-agent="" aria-haspopup="dialog" aria-expanded="false" title="Ask the Canton Analyst">Analyst <i aria-hidden="true" /></button>
         <a href="/" className="pb-btn" aria-label="Home" title="Home">{HomeIcon}</a>
-        <a href="/app/index" className="pb-btn" aria-label="CIPX Index" title="CIPX Index">{IndexIcon}</a>
+        <a href="/app/index" className="pb-btn" data-mobile-action={MOBILE_HEADER_ACTIONS[1]} aria-label="CIPX Index" title="CIPX Index">{IndexIcon}</a>
         <a href="/app/showcase" className="pb-btn" aria-label="Company Showcase" title="Company Showcase">{ShowcaseIcon}</a>
         <a href="/app/registry" className="pb-btn" aria-label="Project Registry" title="Project Registry">{RegistryIcon}</a>
-        <button type="button" className="pb-btn" aria-label="Play the Canton Signals intro video" title="Watch the Canton Signals intro" onClick={() => setVideoOpen(true)}>{MediaIcon}</button>
+        <Button variant="ghost" size="icon" className="pb-btn" data-mobile-action={MOBILE_HEADER_ACTIONS[0]} aria-label="Play the Canton Signals intro video" title="Watch the Canton Signals intro" onClick={() => setVideoOpen(true)}>{MediaIcon}</Button>
         <div className="pb-group">
           <div className="pb-lang" ref={langRef}>
             <button
@@ -289,6 +290,7 @@ export function PartnerBar() {
             className="pb-btn pb-menu-toggle"
             type="button"
             data-ci="sidebar"
+            data-mobile-action={MOBILE_HEADER_ACTIONS[2]}
             aria-label="Show or hide the menu"
             onClick={toggleSidebar}
           >

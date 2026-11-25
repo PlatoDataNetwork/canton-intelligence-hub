@@ -1,5 +1,12 @@
 # Roadmap
 
+## Mobile optimization
+- [x] Keep only Media, Index and hamburger in phone headers; desktop controls remain available and were verified unchanged.
+- [x] Add the shared five-icon Home/Signals/Registry/Research/Agent tray with safe-area spacing, current-page indication and context-aware links; retain search, theme and language in menus.
+- [x] Audit 18 public/native/legacy pages at iPhone, Pixel and Samsung sizes; fix clipped feed tools, endpoint wrapping, legacy frame spacing and Agent overlap. Tables, index tabs and explorer rounds retain intentional internal scrolling.
+- [x] Verify real signal/article navigation, media, menu and Agent flows in Chromium at three phone sizes; WebKit checks passed on 10 routes plus menu and Agent interactions. Verify 320px, current 440px, landscape and desktop layouts; 10 navigation tests pass and preview builds pass. Chromium video played for 7.8 seconds without errors.
+- [ ] Physical iOS/Android/Samsung Internet and Safari video playback verification — unavailable physical devices; sandbox WebKit terminated during its video attempt, so no Safari playback claim is made.
+
 ## Site-wide data refresh (25 Nov 2026)
 - [x] Refresh verified GitHub activity/account/repository observations and reconcile shared statistics: 11,908 tracked repositories, 725 analysed repositories, 2,280 developers, 238,889 observed human commits; latest Signals count 26,976 and non-GitHub news 2,218 at verification.
 - [x] Rebuild Developers, Registry GitHub summaries, Canton repo allow-list, constituent context and exact homepage counts. Refresh shared Agent/Analyst/MCP GitHub statistics for 315 projects and re-index 10,124 search records; preserve research/source text and older historical records.

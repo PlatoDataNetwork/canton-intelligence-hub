@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { AgentFab } from "@/agent/AgentFab";
+import mobileCss from "@/mobile.css?url";
 
 /** Dashboard pages that were renamed: old path -> current path. */
 const LEGACY_PATHS: Record<string, string> = { "/spotlight": "/showcase" };
@@ -36,7 +37,13 @@ export function CantonFrame({ initialPath, base = "" }: { initialPath: string; b
         .canton-frame{position:fixed;top:calc(53px * var(--z));left:0;width:100vw;height:calc(100vh - 53px * var(--z));height:calc(100dvh - 53px * var(--z));border:0;margin:0;display:block;background:#0b0b0c;}
         @media (max-width:640px){.canton-frame{top:calc(45px * var(--z));height:calc(100vh - 45px * var(--z));height:calc(100dvh - 45px * var(--z));}}
       `}</style>
-      <iframe className="canton-frame" src={src} title="Canton Signals" />
+      <iframe className="canton-frame" src={src} title="Canton Signals" onLoad={(event) => {
+        const doc = event.currentTarget.contentDocument;
+        if (!doc || doc.getElementById("mobile-shell-styles")) return;
+        const link = doc.createElement("link");
+        link.id = "mobile-shell-styles"; link.rel = "stylesheet"; link.href = mobileCss;
+        doc.head.appendChild(link);
+      }} />
       <AgentFab />
     </>
   );

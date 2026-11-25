@@ -13,6 +13,8 @@ import {
 import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
+import mobileCss from "../mobile.css?url";
+import { MobileTray } from "@/components/mobile/MobileTray";
 import { PartnerBar } from "../components/PartnerBar";
 import { AgentLauncher } from "../agent/AgentLauncher";
 import { reportLovableError } from "../lib/lovable-error-reporting";
@@ -85,7 +87,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     // twitter:image here: every page without its own would inherit the root's preview image.
     meta: [
       { charSet: "utf-8" },
-      { name: "viewport", content: "width=device-width, initial-scale=1" },
+      { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" },
       { title: "Canton Signals" },
       { name: "description", content: "Canton Signals — research and analytics across the Canton ecosystem" },
       { name: "author", content: "Infiniti Markets LLC" },
@@ -100,6 +102,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: appCss,
       },
+      { rel: "stylesheet", href: mobileCss },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" },
@@ -134,7 +137,7 @@ function RootShell({ children }: { children: ReactNode }) {
   );
 }
 
-const SITE_PATHS = new Set(["/", "/about", "/ecosystem", "/research", "/blog", "/feed", "/intelligence", "/intelligence-preview", "/cipx-index", "/community", "/api-docs", "/disclaimer", "/proposal", "/tour", "/ask", "/signals", "/projects", "/rewards", "/signals-v2"]);
+const SITE_PATHS = new Set(["/", "/about", "/ecosystem", "/research", "/blog", "/feed", "/intelligence", "/intelligence-preview", "/cip-index", "/cipx-index", "/video", "/deepdive", "/community", "/api-docs", "/disclaimer", "/proposal", "/tour", "/ask", "/signals", "/projects", "/rewards", "/signals-v2"]);
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
@@ -164,6 +167,7 @@ function RootComponent() {
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Outlet />
       {!isSite && <div className="owa-dash"><AgentLauncher /></div>}
+      <MobileTray />
     </QueryClientProvider>
   );
 }

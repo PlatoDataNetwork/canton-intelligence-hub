@@ -1,5 +1,5 @@
-import { Link } from "@tanstack/react-router";
-import { useState, type ReactNode } from "react";
+import { Link, useLocation } from "@tanstack/react-router";
+import { useEffect, useState, type ReactNode } from "react";
 import { Menu, X } from "lucide-react";
 import { ThemeToggle } from "@/components/site/ThemeToggle";
 import { LangMenu } from "@/components/site/LangMenu";
@@ -12,6 +12,8 @@ import { IntroVideoOverlay } from "@/components/site/IntroVideo";
 import { HomeIcon, IndexIcon, ShowcaseIcon, RegistryIcon, MediaIcon } from "@/components/site/header-icons";
 import "@/agent/agent.css";
 import { useScrollMotion } from "@/components/site/useScrollMotion";
+import { Button } from "@/components/ui/button";
+import { MOBILE_HEADER_ACTIONS } from "@/components/mobile/mobile-navigation";
 
 const HEADER_LINKS = [
   { to: "/about", label: "About" },
@@ -35,6 +37,14 @@ const LINKS = [
 export function SiteLayout({ children, initialVideo = false, onVideoClose, videoSrc, videoShareUrl }: { children: ReactNode; initialVideo?: boolean; onVideoClose?: (() => void) | undefined; videoSrc?: string | undefined; videoShareUrl?: string | undefined }) {
   const [menu, setMenu] = useState(false);
   const [video, setVideo] = useState(initialVideo);
+  const { pathname } = useLocation();
+  useEffect(() => { setMenu(false); }, [pathname]);
+  useEffect(() => {
+    if (!menu) return;
+    const close = (event: KeyboardEvent) => { if (event.key === "Escape") setMenu(false); };
+    window.addEventListener("keydown", close);
+    return () => window.removeEventListener("keydown", close);
+  }, [menu]);
   useScrollMotion();
   return (
     <div className="site">
@@ -63,15 +73,15 @@ export function SiteLayout({ children, initialVideo = false, onVideoClose, video
               Analyst <i className="site-dot" />
             </button>
             <a href="/" className="site-icon-btn" aria-label="Home" title="Home">{HomeIcon}</a>
-            <a href="/app/index" className="site-icon-btn" aria-label="CIPX Index" title="CIPX Index">{IndexIcon}</a>
+            <a href="/app/index" className="site-icon-btn" data-mobile-action={MOBILE_HEADER_ACTIONS[1]} aria-label="CIPX Index" title="CIPX Index">{IndexIcon}</a>
             <a href="/app/showcase" className="site-icon-btn" aria-label="Company Showcase" title="Company Showcase">{ShowcaseIcon}</a>
             <a href="/app/registry" className="site-icon-btn" aria-label="Project Registry" title="Project Registry">{RegistryIcon}</a>
-            <button type="button" className="site-icon-btn site-media-btn" aria-label="Play the Canton Signals intro video" title="Watch the Canton Signals intro" onClick={() => setVideo(true)}>{MediaIcon}</button>
+            <Button variant="ghost" size="icon" className="site-icon-btn site-media-btn" data-mobile-action={MOBILE_HEADER_ACTIONS[0]} aria-label="Play the Canton Signals intro video" title="Watch the Canton Signals intro" onClick={() => setVideo(true)}>{MediaIcon}</Button>
             <LangMenu />
             <span className="site-theme-slot"><ThemeToggle /></span>
-            <button type="button" className="site-globe site-burger" aria-label={menu ? "Close menu" : "Open menu"} aria-expanded={menu} onClick={() => setMenu((m) => !m)}>
+            <Button variant="ghost" size="icon" className="site-globe site-burger" data-mobile-action={MOBILE_HEADER_ACTIONS[2]} aria-label={menu ? "Close menu" : "Open menu"} aria-controls="site-menu" aria-expanded={menu} onClick={() => setMenu((m) => !m)}>
               {menu ? <X size={18} /> : <Menu size={18} />}
-            </button>
+            </Button>
             <span className="site-orb-slot"><HeaderVoucher /></span>
           </div>
         </div>
@@ -80,11 +90,11 @@ export function SiteLayout({ children, initialVideo = false, onVideoClose, video
       {menu && (
         <>
           <div className="site-drawer-backdrop" aria-hidden="true" onClick={() => setMenu(false)} />
-          <nav className="site-drawer" onClick={(e) => (e.target as Element).closest("a") && setMenu(false)}>
+          <nav id="site-menu" className="site-drawer" aria-label="Main menu" onClick={(e) => (e.target as Element).closest("a") && setMenu(false)}>
               <div onClick={(e) => e.stopPropagation()}>
                 <HeaderSearch fullWidth />
               </div>
-              {HEADER_LINKS.map((l) =>
+              {LINKS.map((l) =>
                 "app" in l ? <a key={l.to} href={l.to} {...("ext" in l ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{l.label}</a> : <Link key={l.to} to={l.to} activeProps={{ className: "active" }}>{l.label}</Link>,
               )}
               <div className="site-drawer-pills">
@@ -92,6 +102,8 @@ export function SiteLayout({ children, initialVideo = false, onVideoClose, video
                 <a href="/app/feed" className="site-pill">Signals <i className="site-dot" /></a>
               </div>
             <div className="site-drawer-theme">Theme <ThemeToggle /></div>
+            <div className="site-drawer-controls"><LangMenu /><a href="/app/showcase">Showcase</a><a href="/app/developers">Developers</a></div>
+            <Link to="/video">Teaser</Link><Link to="/deepdive">DeepDive</Link>
           </nav>
         </>
       )}

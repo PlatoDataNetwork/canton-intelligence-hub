@@ -14,6 +14,9 @@ import { GithubRefresh } from './GithubRefresh';
 import { IntroVideoOverlay } from "@/components/site/IntroVideo";
 import teaserVideo from "@/assets/canton-signals-intro-1080.mp4.asset.json";
 import deepdiveVideo from "@/assets/canton-deepdive.mp4.asset.json";
+import { HeaderSearch } from "@/components/site/HeaderSearch";
+import { ThemeToggle } from "@/components/site/ThemeToggle";
+import { LangMenu } from "@/components/site/LangMenu";
 
 /** Sidebar entries that play a video in place instead of opening a page. */
 const VIDEO_ITEMS: Record<string, { src: string; shareUrl: string }> = {
@@ -51,6 +54,13 @@ export function AppShell({ children }: { children: ReactNode }) {
   const hostRef = useRef<HTMLDivElement>(null);
   const [legacyOn, setLegacyOn] = useState(!native);
   const [clip, setClip] = useState<string | null>(null);
+  useEffect(() => { setMobileOpen(false); }, [location.pathname]);
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const close = (event: KeyboardEvent) => { if (event.key === "Escape") setMobileOpen(false); };
+    window.addEventListener("keydown", close);
+    return () => window.removeEventListener("keydown", close);
+  }, [mobileOpen]);
 
   useEffect(() => {
     if (!atlasOverview || !hostRef.current) return;
@@ -68,7 +78,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   useEffect(() => {
     installBridge({ push: (h) => router.history.push(h), replace: (h) => router.history.replace(h) });
     const onToggle = () => {
-      if (window.matchMedia("(max-width:900px)").matches) { setMobileOpen((o) => !o); return; }
+      if (window.matchMedia("(max-width:900px), (max-height:500px) and (pointer:coarse)").matches) { setMobileOpen((o) => !o); return; }
       setCollapsed((c) => { try { localStorage.setItem("ci-side", c ? "0" : "1"); } catch { /* ignore */ } return !c; });
     };
     try { setCollapsed(localStorage.getItem("ci-side") === "1"); } catch { /* storage unavailable */ }
@@ -107,6 +117,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       <style>{"html,body{margin:0;overflow:hidden;background:#0b0b0c}html[data-theme=light],html[data-theme=light] body{background:#f6f6f2}"}</style>
       <nav className="ci-side" aria-label="Dashboard">
         <div className="ci-side-scroll">
+          <div className="mobile-drawer-tools"><HeaderSearch fullWidth dashboard /><div><LangMenu /><ThemeToggle /></div></div>
           {NAV_GROUPS.map(([group, items], gi) => (
             <div key={group}>
               {gi > 0 && <hr />}

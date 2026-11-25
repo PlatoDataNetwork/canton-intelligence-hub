@@ -1,0 +1,26 @@
+import { describe, expect, it } from "vitest";
+import { MOBILE_HEADER_ACTIONS, MOBILE_SHORTCUTS, mobileDestination, mobileShortcutActive } from "./mobile-navigation";
+
+describe("limited mobile navigation", () => {
+  it("limits header actions to Media, Index and the hamburger", () => {
+    expect(MOBILE_HEADER_ACTIONS).toEqual(["media", "index", "menu"]);
+    expect(MOBILE_HEADER_ACTIONS.filter((key) => key !== "menu")).toHaveLength(2);
+  });
+  it("provides exactly five distinct footer shortcuts", () => {
+    expect(MOBILE_SHORTCUTS).toHaveLength(5);
+    expect(new Set(MOBILE_SHORTCUTS).size).toBe(5);
+  });
+  it("keeps navigation in the current public or dashboard context", () => {
+    expect(mobileDestination("signals", false)).toBe("/feed");
+    expect(mobileDestination("signals", true)).toBe("/app/feed");
+    expect(mobileDestination("research", true)).toBe("/app/research");
+    expect(mobileDestination("registry", false)).toBe("/app/registry");
+    expect(mobileDestination("agent", true)).toBeNull();
+  });
+  it("marks only the matching destination active, including article readers", () => {
+    expect(mobileShortcutActive("signals", "/feed/example")).toBe(true);
+    expect(mobileShortcutActive("signals", "/app/feed/example")).toBe(true);
+    expect(mobileShortcutActive("home", "/app/index")).toBe(false);
+    expect(mobileShortcutActive("registry", "/app/registry")).toBe(true);
+  });
+});
