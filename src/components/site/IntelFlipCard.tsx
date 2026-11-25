@@ -42,7 +42,7 @@ export function IntelFlipCard({ i, kind, onExpand }: { i: Item; kind: string; wh
             {score.star && <Star size={16} className="ifc-star" aria-label="Top signal" />}
             <span className="ifc-flip ifc-flip-lg" aria-hidden><RefreshCw size={22} /></span>
           </button>
-          <Button variant="outline" className="ifc-cta" onClick={onExpand} tabIndex={flipped ? -1 : 0}>Open Signal Page <ArrowRight size={17} /></Button>
+          <Button variant="outline" className="ifc-cta" onClick={onExpand} tabIndex={flipped ? -1 : 0}>Open Signal Page <ArrowRight size={22} /></Button>
         </article>
         <article className="ifc-face ifc-back" aria-hidden={!flipped}>
           <div className="ifc-back-h">
@@ -55,7 +55,7 @@ export function IntelFlipCard({ i, kind, onExpand }: { i: Item; kind: string; wh
               <li key={p.key}><div><span>{p.label}</span><span>{p.points}/{p.max}</span></div><div className="ifc-bar"><i style={{ width: `${(p.points / p.max) * 100}%` }} /></div><p>{p.why}</p></li>
             ))}</ul>
           </div>
-          <Button variant="outline" className="ifc-cta" onClick={onExpand} tabIndex={flipped ? 0 : -1}>Open Signal Page <ArrowRight size={17} /></Button>
+          <Button variant="outline" className="ifc-cta" onClick={onExpand} tabIndex={flipped ? 0 : -1}>Open Signal Page <ArrowRight size={22} /></Button>
         </article>
       </div>
     </div>
