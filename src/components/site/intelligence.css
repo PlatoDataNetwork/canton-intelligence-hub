@@ -141,7 +141,7 @@
 .ifc-score-n { font-size: 30px; font-weight: 700; line-height: 1; color: var(--s-accent); font-variant-numeric: tabular-nums; }
 .ifc-score-n small { font-size: 13px; color: var(--s-ink2); font-weight: 500; }
 .ifc-score-l { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
-.ifc-score-l b { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; display: inline-flex; align-items: center; gap: 6px; }
+.ifc-score-l b { font-size: 30px; font-weight: 700; line-height: 1; letter-spacing: 0; color: var(--s-accent); display: inline-flex; align-items: center; gap: 6px; }
 .ifc-score-l span { font-size: 12.5px; color: var(--s-ink2); }
 .ifc-star { color: var(--s-accent); fill: var(--s-accent); }
 .ifc-pop { position: absolute; left: 12px; right: 12px; top: 12px; bottom: 64px; z-index: 5; overflow: auto; padding: 14px; border-radius: 12px; border: 1px solid var(--s-accent); background: var(--s-panel); box-shadow: 0 18px 40px rgba(0,0,0,.45); font-size: 12.5px; }
@@ -169,3 +169,29 @@
 .ifc-score .ifc-score-l { flex: none; }
 .ifc-score > .ifc-flip { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); }
 .ifc-score > .ifc-flip-lg { width: 42px; height: 42px; border-radius: 11px; }
+
+/* Feed reader typography and an unframed score rail inside the shared dialog. */
+.intel-feed-overlay { width: calc(100vw - 32px); max-width: 1120px; max-height: calc(100dvh - 48px); padding: 28px; border-radius: 8px; background: var(--s-panel); --foreground: var(--s-ink); --muted-foreground: var(--s-ink3); --ring: var(--s-accent); }
+.intel-overlay-layout { display: grid; grid-template-columns: minmax(0,1fr) 280px; gap: 28px; align-items: start; }
+.intel-overlay-story { min-width: 0; }
+.intel-feed-overlay .site-h1 { margin: 0 0 24px; padding-right: 16px; font-size: 24px !important; font-weight: 500; line-height: 1.375; letter-spacing: 0; overflow-wrap: anywhere; }
+.intel-feed-overlay .site-p { font-size: 15.3px !important; line-height: 1.78; color: var(--s-ink2); }
+.intel-feed-overlay .site-p strong, .intel-feed-overlay .intel-body strong { color: var(--s-ink); }
+.intel-feed-overlay .intel-body .site-p { text-align: left; }
+.intel-feed-overlay .intel-body h2, .intel-feed-overlay .intel-body h3 { display: block; margin: 28px 0 12px !important; font-size: 20px !important; font-weight: 500; line-height: 1.35; letter-spacing: 0; }
+.intel-feed-overlay .intel-body .intel-list { display: block; list-style: revert; padding-left: 23px; }
+.intel-feed-overlay .intel-body .intel-list li { margin-bottom: 7px; }
+.intel-feed-overlay .intel-attr { border: 0; border-top: 1px solid var(--s-line); border-radius: 0; padding: 24px 0 0; }
+.intel-feed-overlay .intel-attr h3 { font-size: 13px; letter-spacing: 0; }
+.intel-feed-overlay .intel-attr dd, .intel-feed-overlay .intel-attr .dmca { font-size: 12px; line-height: 1.75; }
+.intel-score-details { padding: 20px 0 0 24px; border-left: 1px solid var(--s-line); color: var(--s-ink); }
+.intel-score-details h3 { margin: 0 0 16px; font-size: 16px; font-weight: 500; }
+.intel-score-total { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 24px; color: var(--s-accent); font-size: 30px; line-height: 1; font-variant-numeric: tabular-nums; }
+.intel-score-details ul { display: grid; gap: 20px; margin: 0; padding: 0; list-style: none; }
+.intel-score-details li > div { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; }
+.intel-score-details li p { margin: 8px 0 0; font-size: 12px; line-height: 1.6; color: var(--s-ink2); }
+.intel-score-details progress { display: block; width: 100%; height: 4px; margin-top: 8px; appearance: none; border: 0; background: var(--s-line); color: var(--s-accent); }
+.intel-score-details progress::-webkit-progress-bar { background: var(--s-line); }
+.intel-score-details progress::-webkit-progress-value { background: var(--s-accent); }
+.intel-score-details progress::-moz-progress-bar { background: var(--s-accent); }
+@media (max-width: 760px) { .intel-feed-overlay { padding: 24px 20px; max-height: calc(100dvh - 24px); } .intel-overlay-layout { grid-template-columns: minmax(0,1fr); gap: 24px; } .intel-score-details { padding: 24px 0 0; border-left: 0; border-top: 1px solid var(--s-line); } }

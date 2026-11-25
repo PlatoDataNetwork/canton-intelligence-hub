@@ -2,6 +2,7 @@ import { useState } from "react";
 import { ArrowRight, Radio, RefreshCw, Star, X } from "lucide-react";
 import { cipxScore } from "@/lib/cipx-score";
 import { splitSummary, stripSourceStamp } from "@/lib/summary-cap";
+import { Button } from "@/components/ui/button";
 
 type Item = { id: string; url: string; title: string; description: string | null; host: string | null; source_type: string; published_at: string | null; fetched_at: string | null };
 
@@ -19,7 +20,7 @@ const stamp = (iso: string | null) => {
 };
 
 /** Signal card: front = summary + CIPX Score; flipping the score shows its breakdown. */
-export function IntelFlipCard({ i, kind, href }: { i: Item; kind: string; when: string; href: string; onExpand?: () => void }) {
+export function IntelFlipCard({ i, kind, onExpand }: { i: Item; kind: string; when: string; onExpand: () => void }) {
   const [flipped, setFlipped] = useState(false);
   const score = cipxScore(i);
   const sum = splitSummary(i.title, firstSentences(stripSourceStamp(i.description)));
@@ -41,7 +42,7 @@ export function IntelFlipCard({ i, kind, href }: { i: Item; kind: string; when: 
             {score.star && <Star size={16} className="ifc-star" aria-label="Top signal" />}
             <span className="ifc-flip ifc-flip-lg" aria-hidden><RefreshCw size={22} /></span>
           </button>
-          <a href={href} className="ifc-cta" tabIndex={flipped ? -1 : 0}>Open Signal Page <ArrowRight size={17} /></a>
+          <Button variant="outline" className="ifc-cta" onClick={onExpand} tabIndex={flipped ? -1 : 0}>Open Signal Page <ArrowRight size={17} /></Button>
         </article>
         <article className="ifc-face ifc-back" aria-hidden={!flipped}>
           <div className="ifc-back-h">
@@ -54,7 +55,7 @@ export function IntelFlipCard({ i, kind, href }: { i: Item; kind: string; when: 
               <li key={p.key}><div><span>{p.label}</span><span>{p.points}/{p.max}</span></div><div className="ifc-bar"><i style={{ width: `${(p.points / p.max) * 100}%` }} /></div><p>{p.why}</p></li>
             ))}</ul>
           </div>
-          <a href={href} className="ifc-cta" tabIndex={flipped ? 0 : -1}>Open Signal Page <ArrowRight size={17} /></a>
+          <Button variant="outline" className="ifc-cta" onClick={onExpand} tabIndex={flipped ? 0 : -1}>Open Signal Page <ArrowRight size={17} /></Button>
         </article>
       </div>
     </div>

@@ -1,6 +1,6 @@
 import type React from "react";
 import { Fragment, useEffect, useMemo, useRef, useState } from "react";
-import { CalendarDays, LayoutGrid, List, SlidersHorizontal, X, ChevronLeft, ChevronRight, Maximize2, ExternalLink } from "lucide-react";
+import { CalendarDays, LayoutGrid, List, SlidersHorizontal, X, ChevronLeft, ChevronRight, Maximize2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -16,6 +16,7 @@ import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/compone
 import { IntelStoryContent, type IntelArticle } from "@/components/site/IntelStoryContent";
 import { getIntelArticle } from "@/lib/intel-article.functions";
 import { IntelFlipCard } from "@/components/site/IntelFlipCard";
+import { IntelScoreDetails } from "@/components/site/IntelScoreDetails";
 import SNAPSHOT from "@/lib/published-intel-snapshot";
 import { mergeFeedItems, watchFeedItems } from "@/lib/feed-refresh";
 import "@/components/site/intelligence.css";
@@ -62,7 +63,7 @@ export function IntelligencePage({ app = false }: { app?: boolean }) {
     let live = true;
     setOpenArticle(null); setOpenErr("");
     getIntelArticle({ data: { url: openItem.url } })
-      .then((a) => { if (!live) return; if (a) setOpenArticle(a); else if (openItem.source_type !== "github") setOpenItem(null); })
+      .then((a) => { if (!live) return; if (a) setOpenArticle(a); else if (openItem.source_type !== "github") setOpenErr("Only the published summary is available for this signal."); })
       .catch(() => live && setOpenErr("the article could not be loaded right now."));
     return () => { live = false; };
   }, [openItem]);
@@ -192,7 +193,7 @@ export function IntelligencePage({ app = false }: { app?: boolean }) {
             </div>
             <div ref={cardsRef} className={view === "grid" ? "intel-grid" : "intel-list"}>
               {shown.map((i) => view === "grid" ? (
-                <IntelFlipCard key={`${view}-${i.id}-${i.description}`} i={i} kind={KIND[i.source_type] || i.source_type} when={short(dateOf(i))} href={href(i)} onExpand={() => setOpenItem(i)} />
+                <IntelFlipCard key={`${view}-${i.id}-${i.description}`} i={i} kind={KIND[i.source_type] || i.source_type} when={short(dateOf(i))} onExpand={() => setOpenItem(i)} />
               ) : (
                 <div key={`${view}-${i.id}-${i.description}`} className="intel-card">
                   <a className="intel-card-link" href={href(i)} aria-label={i.title}>
@@ -215,14 +216,14 @@ export function IntelligencePage({ app = false }: { app?: boolean }) {
         </div>
       </div>
       <Dialog open={!!openItem} onOpenChange={(o) => { if (!o) setOpenItem(null); }}>
-        <DialogContent className="site intel-overlay">
+        <DialogContent className="site intel-overlay intel-feed-overlay">
           {openItem && (
-            <article>
+            <div className="intel-overlay-layout">
               <DialogTitle className="sr-only">{openItem.title}</DialogTitle>
               <DialogDescription className="sr-only">Full Canton Signals article with sources and attribution.</DialogDescription>
-              <a className="intel-overlay-open" href={href(openItem)}><ExternalLink />Open signal page</a>
-              <IntelStoryContent item={openItem} article={openArticle} artErr={openErr} headingLevel={2} />
-            </article>
+              <article className="intel-overlay-story"><IntelStoryContent item={openItem} article={openArticle} artErr={openErr} headingLevel={2} feedLayout /></article>
+              <IntelScoreDetails item={openItem} />
+            </div>
           )}
         </DialogContent>
       </Dialog>

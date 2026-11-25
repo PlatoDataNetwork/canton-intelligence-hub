@@ -93,19 +93,19 @@ export function Markdown({ text, skip }: { text: string; skip: string }) {
 
 
 /** Full story body plus topic, attribution and DMCA notice — shared by the story page and the Intelligence overlay. */
-export function IntelStoryContent({ item, article, artErr, headingLevel = 1 }: { item: Item; article: IntelArticle | null; artErr: string; headingLevel?: 1 | 2 }) {
+export function IntelStoryContent({ item, article, artErr, headingLevel = 1, feedLayout = false }: { item: Item; article: IntelArticle | null; artErr: string; headingLevel?: 1 | 2; feedLayout?: boolean }) {
   const H = headingLevel === 1 ? "h1" : "h2";
   const attr = attributionOf(item);
   const srcHref = attr.sourceUrl || item.url;
   return (
     <>
-      <div className="site-eyebrow-row">
+      {!feedLayout && <div className="site-eyebrow-row">
         <div className="site-eyebrow">{KIND[item.source_type] || item.source_type}</div>
         {srcHref && <a className="site-eyebrow-src" href={srcHref} target="_blank" rel="nofollow noopener noreferrer"><Globe size={12} /> Source page</a>}
-      </div>
+      </div>}
       <H className="site-h1" style={{ textAlign: "left", fontSize: "clamp(28px, 4vw, 44px)" }}>{item.title}</H>
       <p className="site-p"><strong>Canton Signals. Infiniti Markets. {etStamp(item.published_at || item.fetched_at)}</strong></p>
-      {stripFeedPrefix(item.description) && <p className="site-p" style={{ fontSize: 17 }}>{inline(stripFeedPrefix(item.description))}</p>}
+      {(!feedLayout || !article) && stripFeedPrefix(item.description) && <p className="site-p" style={{ fontSize: 17 }}>{inline(stripFeedPrefix(item.description))}</p>}
       <div style={{ marginTop: 24 }}>
         {item.source_type === "github" ? <GithubFacts url={item.url} /> : <>
         {!article && !artErr && <BriefingLoader />}
@@ -114,11 +114,11 @@ export function IntelStoryContent({ item, article, artErr, headingLevel = 1 }: {
         {article?.truncated && <p className="site-p">This source was too long to show in full. Open the original for the complete page.</p>}
         </>}
       </div>
-      <section className="intel-meta-grid">
+      {!feedLayout && <section className="intel-meta-grid">
         <div><span>Topic</span><b>{topicOf(item)}</b></div>
         <div><span>Provenance</span><b>Live web scan, matched against the project registry</b></div>
         <div className="wide"><span>Scope</span><div><span className="intel-chip">Canton Network</span></div></div>
-      </section>
+      </section>}
       <section className="intel-attr">
         <h3>Sources, Attribution &amp; Disclaimer</h3>
         {(() => { const a = attributionOf(item); return (

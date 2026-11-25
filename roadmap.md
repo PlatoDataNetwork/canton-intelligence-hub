@@ -1,5 +1,10 @@
 # Roadmap
 
+## Signal card reader overlay
+- [x] Match the CIPX label to score-number sizing and make both card actions open the reader without navigation.
+- [x] Match the reader to the Signal Feed article interface and include all five CIPX score details.
+- [x] Verified the published French Senate article from both card faces without URL changes, matching 50/100 scores and all five details, Escape closing, 30px label/number parity, and 390px dark/light layouts without overflow; two score tests pass and preview build is clean.
+
 ## Infiniti Feed drop delivery
 - [x] Identify fresh published articles, stale open-page reads, missing completed listings and the quarter-hour digest's insufficient-source state.
 - [x] Deliver articles before consuming sources; reconcile missed completed listings in the existing 15-minute callback and refresh visible readers without blanking them.
