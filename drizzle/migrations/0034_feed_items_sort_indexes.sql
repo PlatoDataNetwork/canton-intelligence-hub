@@ -1,0 +1,2 @@
+CREATE INDEX IF NOT EXISTS feed_items_fetched_id_idx ON public.feed_items (fetched_at DESC NULLS LAST, id);
+CREATE INDEX IF NOT EXISTS feed_items_published_id_idx ON public.feed_items (published_at DESC NULLS LAST, id);

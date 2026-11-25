@@ -17,7 +17,15 @@ export const Route = createFileRoute("/api/public/feed-items")({
         const countOnly = new URL(request.url).searchParams.get("count") === "1";
         const headers = { "Content-Type": "application/json", "Cache-Control": "public, max-age=30", "Access-Control-Allow-Origin": "*" };
         const cached = feedCache.get(cacheKey);
-        if (cached && Date.now() - cached.at < 30_000) return countOnly
+        // Full archive scans are the heaviest database work; every visitor shares one copy for 2 minutes.
+        const ttl = updates ? 30_000 : 120_000;
+        const edge = (globalThis as { caches?: { default?: Cache } }).caches?.default;
+        const edgeKey = new Request(`https://feed-cache.internal/${cacheKey}`);
+        if (!(cached && Date.now() - cached.at < ttl) && edge && !updates) {
+          const hit = await edge.match(edgeKey).catch(() => undefined);
+          if (hit) { const body = await hit.text(); feedCache.set(cacheKey, { body, at: Date.now() }); return countOnly ? Response.json({ count: (JSON.parse(body) as { items: unknown[] }).items.length }, { headers }) : new Response(body, { headers }); }
+        }
+        if (cached && Date.now() - cached.at < ttl) return countOnly
           ? Response.json({ count: (JSON.parse(cached.body) as { items: unknown[] }).items.length }, { headers })
           : new Response(cached.body, { headers });
         const key = process.env["SUPABASE_PUBLISHABLE_KEY"] || import.meta.env["VITE_SUPABASE_PUBLISHABLE_KEY"];
@@ -63,6 +71,7 @@ export const Route = createFileRoute("/api/public/feed-items")({
         const githubProjects = [...new Set((sources as { github: { projectIds: string[] }[] }).github.flatMap((g) => g.projectIds))];
         const body = JSON.stringify({ items, githubProjects });
         feedCache.set(cacheKey, { body, at: Date.now() });
+        if (edge && !updates) await edge.put(edgeKey, new Response(body, { headers: { "Content-Type": "application/json", "Cache-Control": "public, max-age=120" } })).catch(() => {});
         return new Response(body, { headers });
       },
     },
