@@ -5,7 +5,7 @@
 .intel-sub { color: var(--s-ink2); font-size: 16px; line-height: 1.6; margin: 0; }
 .intel-stats { display: flex; flex-shrink: 0; }
 .intel-stats div { padding: 8px 20px; border-left: 1px solid var(--s-line); }
-.intel-stats b { display: block; font-size: 24px; color: var(--s-lime, #e6ff6a); }
+.intel-stats b { display: block; font-size: 24px; color: var(--s-lime, var(--brand-y,#e6ff6a)); }
 .intel-stats span { font-size: 14px; color: var(--s-ink2); }
 .intel-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 20px 0; }
 .intel-layout { display: grid; grid-template-columns: 296px minmax(0, 1fr); gap: 24px; align-items: start; transition: grid-template-columns .3s ease, gap .3s ease; }

@@ -3,7 +3,7 @@
   --mobile-surface: var(--s-bg, #0b0b0c);
   --mobile-ink: var(--s-ink2, #b4b4ba);
   --mobile-line: var(--s-line, #232327);
-  --mobile-highlight: var(--s-lime, #e6ff6a);
+  --mobile-highlight: var(--s-lime, var(--brand-y,#e6ff6a));
   --mobile-header-height: calc(60px + env(safe-area-inset-top, 0px));
   --mobile-tray-height: calc(60px + env(safe-area-inset-bottom, 0px));
 }
