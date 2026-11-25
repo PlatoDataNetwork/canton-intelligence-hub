@@ -226,7 +226,7 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
   function renderGithubFacts(item, f) {
     const body = $('#feedArticleBody'); if (!body || articleFor !== item.id) return;
     if (!f) { body.innerHTML = '<div class="research-loading" aria-busy="true"><span class="loader"></span><div><b>Loading GitHub activity</b><p>Fetching repository facts…</p></div></div>'; return; }
-    const d = v => v ? `${new Date(v).toLocaleDateString('en-US', { timeZone: ET, year: 'numeric', month: 'short', day: 'numeric' })} · ${new Date(v).toLocaleTimeString('en-US', { timeZone: ET, hour: 'numeric', minute: '2-digit' })} EST` : '—';
+    const d = v => v ? `${new Date(v).toLocaleDateString('en-US', { timeZone: ET, year: 'numeric', month: 'short', day: 'numeric' })} · ${new Date(v).toLocaleTimeString('en-US', { timeZone: ET, hour: 'numeric', minute: '2-digit', hour12: true })} EST` : '—';
     const n = v => v == null ? '—' : Number(v).toLocaleString();
     const r = f.repo || {}, rows = [['Repository', `<a href="https://github.com/${esc(f.name)}" target="_blank" rel="nofollow noopener noreferrer">${esc(f.name)}</a>`], ['Language', esc(r.language || '—')], ['Stars', n(r.stargazers_count)], ['Forks', n(r.forks_count)], ['Open issues', n(r.open_issues_count)], ['Last push', d(r.pushed_at)]];
     const commits = (f.commits || []).slice(0, 5).map(c => `<li><a href="${esc(safeHref(c.html_url))}" target="_blank" rel="nofollow noopener noreferrer">${esc(String(c.commit?.message || '').split('\n')[0].slice(0, 110))}</a><span> — ${esc(c.commit?.author?.name || c.author?.login || '')}, ${d(c.commit?.author?.date)}</span></li>`).join('');
@@ -304,15 +304,13 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
   }
   function stamp(item, long = false) {
     const d = dateOf(item); if (!d) return formatDate(item, long);
-    const dt = new Date(d), time = dt.toLocaleTimeString('en-US', long ? { timeZone: ET, hour: 'numeric', minute: '2-digit' } : { timeZone: ET, hour: '2-digit', minute: '2-digit', hour12: false });
+    const dt = new Date(d), time = dt.toLocaleTimeString('en-US', { timeZone: ET, hour: 'numeric', minute: '2-digit', hour12: true });
     // Feed times are shown in US Eastern time and always labelled EST.
     return `${dt.toLocaleDateString('en-US', long ? { timeZone: ET, month: 'short', day: 'numeric', year: 'numeric' } : { timeZone: ET, month: 'short', day: 'numeric' })} · ${time} EST`;
   }
-  // Article byline: "Canton Signals. Infiniti Markets. Nov 24, 2026 · 8:00 AM" (US Eastern).
+  // Article byline uses the same AM/PM EST stamp as list and card times.
   function bylineStamp(item) {
-    const d = dateOf(item); if (!d) return formatDate(item, true);
-    const dt = new Date(d);
-    return `${dt.toLocaleDateString('en-US', { timeZone: ET, month: 'short', day: 'numeric', year: 'numeric' })} · ${dt.toLocaleTimeString('en-US', { timeZone: ET, hour: 'numeric', minute: '2-digit', hour12: true })}`;
+    return stamp(item, true);
   }
   function relative(item) {
     const d = dateOf(item); if (!d) return '';

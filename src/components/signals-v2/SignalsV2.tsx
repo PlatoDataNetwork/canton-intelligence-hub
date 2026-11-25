@@ -5,10 +5,11 @@ import { inline, Markdown } from "@/components/site/IntelStoryContent";
 import type { V2Article } from "@/lib/signals-v2.functions";
 import { SourcesPanel } from "./SourcesPanel";
 import { startFeedRefresh } from "@/lib/feed-refresh";
+import { feedStamp } from "@/lib/feed-stamp";
 import "./signals-v2.css";
 
 export type V2Search = { cat?: string | undefined; q?: string | undefined; v?: string | undefined; impact?: string | undefined; tab?: "sources" | undefined; sq?: string | undefined; sk?: "web" | "github" | undefined; page?: number | undefined };
-const et = (d?: string | null) => d ? new Date(d).toLocaleString("en-US", { timeZone: "America/New_York", month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit" }) + " ET" : "Date not published";
+const et = (d?: string | null) => d ? feedStamp(d) : "Date not published";
 const host = (u: string) => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch { return u; } };
 
 function Card({ a, base, big }: { a: V2Article; base: string; big?: boolean }) {

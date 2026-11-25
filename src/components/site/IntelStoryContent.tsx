@@ -2,7 +2,7 @@ import { BriefingLoader } from "@/components/BriefingLoader";
 import { GithubFacts } from "./GithubFacts";
 import { Globe } from "lucide-react";
 import type { ReactNode } from "react";
-import { stripFeedPrefix, stripLeadFeedLine } from "@/lib/feed-stamp";
+import { feedStamp, stripFeedPrefix, stripLeadFeedLine } from "@/lib/feed-stamp";
 
 export type FeedSourceLink = { source?: string; url?: string };
 export type FeedMeta = { source_name?: string | null; source_url?: string | null; source_links?: FeedSourceLink[] };
@@ -37,11 +37,7 @@ export function topicOf(i: Item) {
   if (/launch|release|product|mainnet|pilot|deploy|upgrade|ship/.test(t)) return "Product";
   return "Ecosystem";
 }
-function stamp(d: string | null) {
-  if (!d) return "Date unavailable";
-  const dt = new Date(d);
-  return `${dt.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })} · ${dt.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZoneName: "short" })}`;
-}
+const stamp = feedStamp;
 
 // Bare web addresses become links too, so every URL in a story is clickable.
 export function inline(s: string): ReactNode[] {
@@ -65,11 +61,7 @@ export function inline(s: string): ReactNode[] {
   return out;
 }
 
-const etStamp = (d: string | null) => {
-  if (!d) return "Date unavailable";
-  const dt = new Date(d), tz = "America/New_York";
-  return `${dt.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: tz })} · ${dt.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZone: tz })}`;
-};
+const etStamp = feedStamp;
 
 export function Markdown({ text, skip }: { text: string; skip: string }) {
   // Group lines into headings, lists and paragraphs; single line breaks still separate blocks.

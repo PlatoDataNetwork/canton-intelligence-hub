@@ -9,6 +9,7 @@ import { Popover, PopoverTrigger, PopoverContent } from "@/components/ui/popover
 import { Calendar } from "@/components/ui/calendar";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { feedSlug as slugOf } from "@/lib/feed-slug";
+import { feedStamp } from "@/lib/feed-stamp";
 import { fitClampedText } from "@/lib/fit-lines";
 import { splitSummary } from "@/lib/summary-cap";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
@@ -23,7 +24,7 @@ type Item = { id: string; url: string; title: string; description: string | null
 const KIND: Record<string, string> = { github: "GitHub", muse: "Briefing", search: "Feed", site: "Website", web: "Website" };
 const RANGES: [string, string, number][] = [["all", "Any time", 0], ["1", "Last 24 hours", 1], ["7", "Last 7 days", 7], ["30", "Last 30 days", 30], ["90", "Last 90 days", 90]];
 const dateOf = (i: Item) => i.published_at || i.fetched_at || "";
-const short = (d: string) => { const t = new Date(d); return isNaN(+t) ? "" : t.toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit", timeZone: "America/New_York" }); };
+const short = feedStamp;
 const PER = 24;
 
 function DateFilter({ label, value, onChange }: { label: string; value: string; onChange: (value: string) => void }) {
@@ -132,7 +133,7 @@ export function IntelligencePage({ app = false }: { app?: boolean }) {
         { href: "/app/developers", label: "Developers" },
       ];
   const Meta = ({ i }: { i: Item }) => (
-    <div className="intel-meta"><span className="intel-tag">{KIND[i.source_type] || i.source_type}</span><span className="intel-host">{i.host}</span><span className="intel-dot">·</span><time dateTime={dateOf(i)}>{short(dateOf(i))} ET</time></div>
+    <div className="intel-meta"><span className="intel-tag">{KIND[i.source_type] || i.source_type}</span><span className="intel-host">{i.host}</span><span className="intel-dot">·</span><time dateTime={dateOf(i)}>{short(dateOf(i))}</time></div>
   );
 
   return (

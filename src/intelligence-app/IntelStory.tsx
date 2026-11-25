@@ -2,7 +2,7 @@ import { BriefingLoader } from "@/components/BriefingLoader";
 import { Link } from "@tanstack/react-router";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { feedSlug } from "@/lib/feed-slug";
-import { stripFeedPrefix, stripLeadFeedLine } from "@/lib/feed-stamp";
+import { feedStamp, stripFeedPrefix, stripLeadFeedLine } from "@/lib/feed-stamp";
 import { SNAP, KIND, articleApi, fmt, stamp, topicOf, type Article, type Item } from "./shared";
 import { attributionOf } from "@/components/site/IntelStoryContent";
 import "./intel-app.css";
@@ -28,11 +28,7 @@ function inline(s: string): ReactNode[] {
   return out;
 }
 
-const etStamp = (d: string | null) => {
-  if (!d) return "Date unavailable";
-  const dt = new Date(d), tz = "America/New_York";
-  return `${dt.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: tz })} · ${dt.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZone: tz })}`;
-};
+const etStamp = feedStamp;
 
 function Markdown({ text, skip }: { text: string; skip: string }) {
   type Block = { kind: "h2" | "h3" | "p"; text: string } | { kind: "ul" | "ol"; items: string[] };

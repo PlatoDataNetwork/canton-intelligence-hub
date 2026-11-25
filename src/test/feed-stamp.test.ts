@@ -5,11 +5,23 @@ const D = "2026-11-19T20:12:00+00:00"; // 3:12 PM New York on Nov 19, 2026
 
 describe("feed attribution line", () => {
   it("stamps the feed line in Eastern time", () => {
-    expect(feedStamp(D)).toBe("Nov 19, 2026 · 3:12 PM ET");
+    expect(feedStamp(D)).toBe("Nov 19, 2026 · 3:12 PM EST");
+  });
+
+  it("includes AM and EST on morning posts", () => {
+    expect(feedStamp("2026-11-25T10:10:00Z")).toBe("Nov 25, 2026 · 5:10 AM EST");
+  });
+
+  it("keeps Eastern calendar dates across UTC midnight", () => {
+    expect(feedStamp("2026-11-25T02:10:00Z")).toBe("Nov 24, 2026 · 9:10 PM EST");
+  });
+
+  it("uses Eastern local time with the requested EST label in summer", () => {
+    expect(feedStamp("2026-07-25T10:10:00Z")).toBe("Jul 25, 2026 · 6:10 AM EST");
   });
 
   it("prefixes a plain summary once, and never doubles an existing prefix", () => {
-    expect(withFeedPrefix("Predge seeks a champion.", D)).toBe("Canton Signal Feed (Nov 19, 2026 · 3:12 PM ET) - Predge seeks a champion.");
+    expect(withFeedPrefix("Predge seeks a champion.", D)).toBe("Canton Signal Feed (Nov 19, 2026 · 3:12 PM EST) - Predge seeks a champion.");
     const already = "Canton Signal Feed (Nov 19, 2026 · 3:12 PM ET) - Predge seeks a champion.";
     expect(withFeedPrefix(already, D)).toBe(already);
   });
