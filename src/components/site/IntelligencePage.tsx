@@ -143,7 +143,7 @@ export function IntelligencePage({ app = false }: { app?: boolean }) {
         <header className="intel-head">
           <div>
             <div className="site-eyebrow">Intelligence Archive</div>
-            <h1 className="intel-h1">Canton <em>Intelligence.</em></h1>
+            <h1 className="intel-h1">Canton Signal <em>Intelligence.</em></h1>
             <p className="intel-sub">What Canton companies shipped, said and published.</p>
           </div>
           <div className="intel-stats">
