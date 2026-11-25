@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { heldConstituents, useLiveCip } from "@/cip-protocol/useLiveCip";
+import { watchFeedItems } from "@/lib/feed-refresh";
 
 /** Live figures read from the same snapshots the site pages use, so deck numbers never go stale. */
 export type DeckStats = { projects: number; links: number; devs: number; repos: number; commits: number; showcases: number; research: number; whitepapers: number; ghProjects: number; tracked: number; accounts: number; commitsAll: number; subSectors: number; news: number; researchAnalyzed: number;
@@ -45,10 +46,12 @@ function shape(ps: P[]) {
   return { utilTotals, roleTotals, utilities, roles, matrix, stages: count(ps.map((p) => p.adoption?.stage ?? "listed")),
     categories: Object.entries(cats).sort((a, b) => b[1] - a[1]).slice(0, 12) as [string, number][] };
 }
-type Sig = { title: string; host?: string; source_type?: string; published_at?: string };
+type Sig = { id: string; title: string; host?: string; source_type?: string; published_at?: string };
 function useSignals() {
   const [s, setS] = useState<Sig[] | null>(null);
-  useEffect(() => { fetch("/api/public/feed-items").then((r) => (r.ok ? r.json() : null)).then((d) => { const a = Array.isArray(d) ? d : d?.items; setS(Array.isArray(a) ? a.slice(0, 6) : []); }).catch(() => setS([])); }, []);
+  useEffect(() => {
+    return watchFeedItems<Sig>((items) => setS([...items].sort((a, b) => (b.published_at ?? "").localeCompare(a.published_at ?? "")).slice(0, 6)));
+  }, []);
   return s;
 }
 const Bars = ({ rows }: { rows: [string, number][] }) => { const max = Math.max(1, ...rows.map((r) => r[1])); return (

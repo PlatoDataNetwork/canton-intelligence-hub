@@ -3,11 +3,12 @@
  * Its scripts read/write routes through window.CIH; here CIH maps "#/path" to "/app/path".
  */
 import { loadGithubSnapshot, applyGithubSnapshot } from "@/research/github-snapshot";
+import { startFeedRefresh } from "@/lib/feed-refresh";
 type Nav = { push: (href: string) => void; replace: (href: string) => void };
 type CIHT = { host: boolean; hash: string; replace: (v: string) => void; quiet: (v: string) => void; listen: (f: () => void) => void; abs: (u: string) => string; scroller: HTMLElement | null };
 declare global { interface Window { CIH?: CIHT; CantonGithubStats?: { load: typeof loadGithubSnapshot; apply: typeof applyGithubSnapshot }; refreshGithubStats?: () => Promise<void> } }
 
-const SCRIPTS = ["images-data.js?v=2", "images.js?v=2", "research.config.js?v=2", "research.js?v=5", "embeddable.js?v=1", "company.js?v=114", "feed.js?v=56", "math/katex.min.js", "pdf.js?v=5", "whitepaper.js?v=13", "deck.js?v=6", "universe.js?v=dna6", "explorer.js?v=8", "cip-chart.js?v=2", "cip-nav.js?v=2", "canton-index.js?v=14", "calendar.js?v=5", "app.js?v=71", "controls.js"];
+const SCRIPTS = ["images-data.js?v=2", "images.js?v=2", "research.config.js?v=2", "research.js?v=5", "embeddable.js?v=1", "company.js?v=114", "feed.js?v=57", "math/katex.min.js", "pdf.js?v=5", "whitepaper.js?v=13", "deck.js?v=6", "universe.js?v=dna6", "explorer.js?v=8", "cip-chart.js?v=2", "cip-nav.js?v=2", "canton-index.js?v=14", "calendar.js?v=5", "app.js?v=71", "controls.js"];
 const STYLES = ["host.css?v=25", "math/katex.min.css", "cip-chart.css?v=4", "calendar.css?v=3"];
 
 let current = "";
@@ -20,6 +21,7 @@ const toApp = (h: string) => { const p = h.replace(/^#\/?/, ""); return "/app" +
 /** Defines the host bridge; safe to call repeatedly. */
 export function installBridge(n: Nav) {
   window.CantonGithubStats = { load: loadGithubSnapshot, apply: applyGithubSnapshot };
+  (window as unknown as { CantonFeedRefresh: typeof startFeedRefresh }).CantonFeedRefresh = startFeedRefresh;
   // Direct PDF export for the static research/deck scripts (loaded on demand).
   (window as unknown as { CantonPdfExport?: () => Promise<typeof import("@/lib/pdf-export")> }).CantonPdfExport = () => import("@/lib/pdf-export");
   nav = n;

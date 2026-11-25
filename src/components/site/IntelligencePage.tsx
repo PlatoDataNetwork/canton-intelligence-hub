@@ -16,6 +16,7 @@ import { IntelStoryContent, type IntelArticle } from "@/components/site/IntelSto
 import { getIntelArticle } from "@/lib/intel-article.functions";
 import { IntelFlipCard } from "@/components/site/IntelFlipCard";
 import SNAPSHOT from "@/lib/published-intel-snapshot";
+import { mergeFeedItems, watchFeedItems } from "@/lib/feed-refresh";
 import "@/components/site/intelligence.css";
 
 type Item = { id: string; url: string; title: string; description: string | null; host: string | null; source_type: string; published_at: string | null; fetched_at: string | null };
@@ -65,7 +66,7 @@ export function IntelligencePage({ app = false }: { app?: boolean }) {
     return () => { live = false; };
   }, [openItem]);
   useEffect(() => {
-    fetch("/api/public/feed-items").then((r) => (r.ok ? r.json() : Promise.reject())).then((d) => { if (Array.isArray(d.items)) setItems(d.items); }).catch(() => {});
+    return watchFeedItems<Item>((rows, partial) => setItems((current) => partial ? mergeFeedItems(current, rows) : rows));
   }, []);
   useEffect(() => setPage(1), [kinds, hosts, range, from, to, sort, q]);
 

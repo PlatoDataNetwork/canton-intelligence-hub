@@ -3,6 +3,7 @@ import { ResearchArchive, type ArchiveDoc } from "@/components/dashboard/Researc
 import { feedSlug } from "@/lib/feed-slug";
 import { withFeedPrefix } from "@/lib/feed-stamp";
 import { SNAP, type Item } from "./shared";
+import { mergeFeedItems, watchFeedItems } from "@/lib/feed-refresh";
 import "./intel-app.css";
 
 const KIND: Record<string, string> = { github: "GitHub", muse: "Canton Briefing", search: "Canton Feed", site: "Website" };
@@ -10,7 +11,7 @@ const KIND: Record<string, string> = { github: "GitHub", muse: "Canton Briefing"
 export function IntelList() {
   const [items, setItems] = useState<Item[]>(SNAP);
   useEffect(() => {
-    fetch("/api/public/feed-items").then((r) => (r.ok ? r.json() : Promise.reject())).then((d) => { if (Array.isArray(d.items)) setItems(d.items); }).catch(() => {});
+    return watchFeedItems<Item>((rows, partial) => setItems((current) => partial ? mergeFeedItems(current, rows) : rows));
   }, []);
   const docs = useMemo<ArchiveDoc[]>(() => items.map((i) => ({
     id: i.id, kind: KIND[i.source_type] || i.source_type, date: i.published_at || i.fetched_at || "",

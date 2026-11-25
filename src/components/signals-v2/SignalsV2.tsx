@@ -1,9 +1,10 @@
-import { Link, useNavigate } from "@tanstack/react-router";
+import { Link, useNavigate, useRouter } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { CATEGORIES } from "@/intel/intel";
 import { inline, Markdown } from "@/components/site/IntelStoryContent";
 import type { V2Article } from "@/lib/signals-v2.functions";
 import { SourcesPanel } from "./SourcesPanel";
+import { startFeedRefresh } from "@/lib/feed-refresh";
 import "./signals-v2.css";
 
 export type V2Search = { cat?: string | undefined; q?: string | undefined; v?: string | undefined; impact?: string | undefined; tab?: "sources" | undefined; sq?: string | undefined; sk?: "web" | "github" | undefined; page?: number | undefined };
@@ -25,6 +26,8 @@ function Card({ a, base, big }: { a: V2Article; base: string; big?: boolean }) {
 
 export function SignalsV2List({ data, search, base }: { data: { items: V2Article[]; featured: V2Article[]; total: number; pages: number }; search: V2Search; base: "/signals-v2" | "/app/signals-v2" }) {
   const navigate = useNavigate();
+  const router = useRouter();
+  useEffect(() => startFeedRefresh(() => router.invalidate({ filter: (match) => match.pathname === base || match.pathname === base + "/" })), [router, base]);
   const [q, setQ] = useState(search.q ?? "");
   useEffect(() => setQ(search.q ?? ""), [search.q]);
   const go = (patch: V2Search) => navigate({ to: base, search: (s: V2Search) => ({ ...s, page: undefined, ...patch }) as never });

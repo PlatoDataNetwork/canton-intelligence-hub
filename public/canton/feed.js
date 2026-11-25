@@ -30,7 +30,7 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
   // Capitalize the first letter, plus any letter that follows a digit ("21shares" -> "21Shares"),
   // while leaving brand-internal casing alone ("BitGo", "BNY", "ACME").
   const capLabel = value => value.replace(/(^|[0-9])([a-z])/g, (m, p, c) => p + c.toUpperCase());
-  const isInfiniti = item => !!(item.meta && (item.meta.generator === 'infiniti' || item.meta.generator === 'canton-signals'));
+  const isInfiniti = item => item.kind === 'muse' || !!(item.meta && (item.meta.generator === 'infiniti' || item.meta.generator === 'canton-signals'));
   const kindLabel = item => isInfiniti(item) ? 'Infiniti Briefing' : item.kind === 'muse' ? 'Signal briefing' : item.kind === 'github' ? 'GitHub activity' : item.origin === 'registry' ? ({ press_release: 'Press release', blog: 'Blog', news: 'News' }[item.kind] || 'Network update') : item.kind === 'news' ? 'News' : 'Web signal';
   const topicOf = item => {
     const t = `${item.title} ${item.description}`.toLowerCase();
@@ -81,14 +81,14 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
       if (root) { syncOptions(); paint(); }
     } catch { /* full feed still loading */ }
   }
-  async function loadSynced() {
+  async function loadSynced(updates = false) {
     try {
-      const response = await fetch(API_BASE + '/api/public/feed-items');
+      const response = await fetch(API_BASE + '/api/public/feed-items' + (updates ? '?updates=1' : ''), { cache: 'no-cache', signal: AbortSignal.timeout(updates ? 10000 : 30000) });
       const data = await response.json().catch(() => null);
       if (!response.ok || !Array.isArray(data?.items)) return;
       if (Array.isArray(data.githubProjects)) C.GH_PROJECTS = data.githubProjects;
       const rows = data.items.map(normaliseSynced).filter(validLive);
-      state.items = merge(rows); state.synced = true; saveCache();
+      state.items = merge(updates ? [...rows, ...state.items] : rows); state.synced = true; saveCache();
       if (root) { syncOptions(); paint(); }
     } catch { /* registry stories remain */ } finally { if (!state.synced && root) { state.synced = true; paint(); } }
   }
@@ -490,11 +490,16 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
       <div class="feed-ticker" id="feedTicker"></div>
     </section>`;
     syncOptions(); $('#feedSearch').value = state.q; $('#feedSource').value = state.source; $('#feedProject').value = state.project;
-    bind(); paint(); if (wantSlug && !state.items.some(i => slugOf(i) === wantSlug)) loadLinked(wantSlug); if (Date.now() - state.lastRefresh <= 10 * 60 * 1000) loadSynced(); autoTimer = setInterval(() => { if (!document.hidden) loadSynced(); }, 5 * 60 * 1000); document.addEventListener('keydown', onKey);
-    if (Date.now() - state.lastRefresh > 10 * 60 * 1000) refresh();
+    bind(); paint(); if (wantSlug && !state.items.some(i => slugOf(i) === wantSlug)) loadLinked(wantSlug);
+    loadSynced();
+    if (window.CantonFeedRefresh) stopRefresh = window.CantonFeedRefresh(() => loadSynced(true));
+    else { loadSynced(true); autoTimer = setInterval(() => { if (!document.hidden) loadSynced(true); }, 60 * 1000); document.addEventListener('visibilitychange', onVisible); }
+    document.addEventListener('keydown', onKey);
   }
   let autoTimer = null;
-  function destroy() { clearInterval(autoTimer); autoTimer = null; document.removeEventListener('keydown', onKey); fullView = false; if (controller) controller.abort(); if (articleController) articleController.abort(); controller = null; articleController = null; articleFor = ''; state.article = null; state.articleLoading = false; state.articleError = ''; state.loading = false; root = null; }
+  let stopRefresh = null;
+  const onVisible = () => { if (!document.hidden) loadSynced(true); };
+  function destroy() { stopRefresh?.(); stopRefresh = null; clearInterval(autoTimer); autoTimer = null; document.removeEventListener('visibilitychange', onVisible); document.removeEventListener('keydown', onKey); fullView = false; if (controller) controller.abort(); if (articleController) articleController.abort(); controller = null; articleController = null; articleFor = ''; state.article = null; state.articleLoading = false; state.articleError = ''; state.loading = false; root = null; }
   // Registry arrives after first paint; refresh names and filter lists once it does.
   function update() { if (!root) return; syncOptions(); $('#feedProject').value = state.project; paint(); }
   window.CantonFeed = { render, destroy, update };

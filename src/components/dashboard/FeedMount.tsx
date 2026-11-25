@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { useRouter } from "@tanstack/react-router";
 import { esc, hashToApp, loadLegacy } from "./LegacyMount";
+import { startFeedRefresh } from "@/lib/feed-refresh";
 
 type Reg = { projects: { id: string; name: string }[]; news: unknown[] };
 declare global { interface Window { CantonFeed?: { render: (c: Record<string, unknown>) => void; destroy: () => void; update?: () => void } } }
@@ -25,7 +26,8 @@ export function FeedMount({ slug }: { slug?: string }) {
     // Paint the feed as soon as its script loads; the large registry file fills in names afterwards.
     const R: Reg = { projects: [], news: [] };
     const P: Record<string, Reg["projects"][number]> = {};
-    loadLegacy("/canton/feed.js?v=56", "/canton/feed.css?v=19").then(() => {
+    (window as unknown as { CantonFeedRefresh: typeof startFeedRefresh }).CantonFeedRefresh = startFeedRefresh;
+    loadLegacy("/canton/feed.js?v=57", "/canton/feed.css?v=19").then(() => {
       if (!live || !window.CantonFeed) return;
       window.CantonFeed.render({
         view: el, R, P, esc, slug: slug ?? "",

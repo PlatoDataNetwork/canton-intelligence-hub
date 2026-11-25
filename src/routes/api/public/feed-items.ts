@@ -4,7 +4,7 @@ import sources from "@/research/feed-sources.json";
 import { githubPool } from "@/research/github-policy";
 import { isPublishedSignal } from "@/lib/feed-publication";
 
-const feedCache = new Map<boolean, { body: string; at: number }>();
+const feedCache = new Map<string, { body: string; at: number }>();
 
 /* Public read of the synced Canton Signal Feed (public news metadata only). */
 export const Route = createFileRoute("/api/public/feed-items")({
@@ -12,9 +12,11 @@ export const Route = createFileRoute("/api/public/feed-items")({
     handlers: {
       GET: async ({ request }) => {
         const all = new URL(request.url).searchParams.get("all") === "1";
+        const updates = new URL(request.url).searchParams.get("updates") === "1";
+        const cacheKey = updates ? "updates" : String(all);
         const countOnly = new URL(request.url).searchParams.get("count") === "1";
         const headers = { "Content-Type": "application/json", "Cache-Control": "public, max-age=30", "Access-Control-Allow-Origin": "*" };
-        const cached = feedCache.get(all);
+        const cached = feedCache.get(cacheKey);
         if (cached && Date.now() - cached.at < 30_000) return countOnly
           ? Response.json({ count: (JSON.parse(cached.body) as { items: unknown[] }).items.length }, { headers })
           : new Response(cached.body, { headers });
@@ -22,18 +24,28 @@ export const Route = createFileRoute("/api/public/feed-items")({
         const url = process.env["SUPABASE_URL"] || import.meta.env["VITE_SUPABASE_URL"];
         const db = createClient(url, key, {
           auth: { persistSession: false },
-          global: { fetch: (input, init) => { const h = new Headers(init?.headers); if (key.startsWith("sb_") && h.get("Authorization") === `Bearer ${key}`) h.delete("Authorization"); h.set("apikey", key); return fetch(input, { ...init, headers: h }); } },
+          global: { fetch: (input, init) => { const h = new Headers(init?.headers); if (key.startsWith("sb_") && h.get("Authorization") === `Bearer ${key}`) h.delete("Authorization"); h.set("apikey", key); return fetch(input, { ...init, headers: h, signal: AbortSignal.any([request.signal, AbortSignal.timeout(8000)]) }); } },
         });
         const page = (a: number) => db.from("feed_items").select("id,url,title,description,host,source_type,project_ids,published_at,fetched_at,meta").order("published_at", { ascending: false, nullsFirst: false }).order("id").range(a, a + 999);
         const pages = [];
+        if (updates) {
+          // Briefings have their own lane: a GitHub catch-up or full archive scan
+          // must never keep a completed quarter-hour drop off the first screen.
+          const cols = "id,url,title,description,host,source_type,project_ids,published_at,fetched_at,meta";
+          pages.push(...await Promise.all([
+            db.from("feed_items").select(cols).eq("source_type", "muse").order("published_at", { ascending: false, nullsFirst: false }).limit(1000),
+            db.from("feed_items").select(cols).order("published_at", { ascending: false, nullsFirst: false }).limit(500),
+          ]));
+        } else {
         // Do not let a busy GitHub catch-up crowd older Canton/RSS signals out of a fixed 5,000-row window.
         for (let offset = 0; ; offset += 6000) {
           const batch = await Promise.all(Array.from({ length: 6 }, (_, i) => page(offset + i * 1000)));
           pages.push(...batch);
           if (batch.some((result) => result.error || !result.data || result.data.length < 1000)) break;
         }
+        }
         const error = pages.find((p) => p.error)?.error;
-        const data = pages.flatMap((p) => p.data ?? []);
+        const data = [...new Map(pages.flatMap((p) => p.data ?? []).map((item) => [item.id, item])).values()];
         if (error) return Response.json({ error: "Feed is unavailable right now." }, { status: 502 });
         // Only stories that already have a stored rewrite are shown.
         const urls = data.filter((d) => d.source_type !== "github").map((d) => d.url).filter(Boolean);
@@ -50,7 +62,7 @@ export const Route = createFileRoute("/api/public/feed-items")({
         if (countOnly) return Response.json({ count: items.length }, { headers });
         const githubProjects = [...new Set((sources as { github: { projectIds: string[] }[] }).github.flatMap((g) => g.projectIds))];
         const body = JSON.stringify({ items, githubProjects });
-        feedCache.set(all, { body, at: Date.now() });
+        feedCache.set(cacheKey, { body, at: Date.now() });
         return new Response(body, { headers });
       },
     },

@@ -5,6 +5,7 @@ import { feedSlug } from "@/lib/feed-slug";
 import { hashId } from "@/research/feed-sync.server";
 import FEED_SOURCES from "@/research/feed-sources.json";
 import { CANTON_RX, CATEGORIES, canonicalUrl, feedCandidates, hostOf, isGithub, needsReview, parseFeed, verificationOf } from "./intel";
+import { deliverMissingArticles } from "./feed-delivery.server";
 
 const db = supabaseAdmin as any;
 const UA = { "User-Agent": "Mozilla/5.0 (compatible; CantonSignals/2.0; +https://canton.w3ai.io)" };
@@ -122,8 +123,19 @@ export async function processItems(request: Request, opts: { resume?: boolean; b
   await save({ lockUntil: now.getTime() + 55_000 });
   const done = async (r: Record<string, unknown>, extra: object = {}) => { await save({ lockUntil: 0, lastRun: now.toISOString(), lastResult: r, ...extra }); return r; };
 
-  const { data: items } = await db.from("intel_items").select("id,source_id,url,title,summary,published_at,intel_sources(name,website,priority)").eq("status", "new").order("published_at", { ascending: false, nullsFirst: false }).limit(opts.batch ?? 1);
+  const { data: items } = await db.from("intel_items").select("id,source_id,url,title,summary,published_at,article_slug,intel_sources(name,website,priority)").eq("status", "new").order("published_at", { ascending: false, nullsFirst: false }).limit(opts.batch ?? 1);
   if (!items?.length) return done({ skipped: "nothing new" });
+  // A saved article is retried as delivery, not another paid rewrite.
+  const retry = items.find((item: { article_slug?: string }) => item.article_slug);
+  if (retry) {
+    const { data: saved } = await db.from("intel_articles").select("slug,title,summary,body,category,verification,impact,entities,sources,published_at").eq("slug", retry.article_slug).eq("status", "published").maybeSingle();
+    if (saved?.body?.trim()) {
+      try { await publishToFeed(saved); }
+      catch { return done({ error: "Feed delivery failed; saved article remains queued." }); }
+      await db.from("intel_items").update({ status: "used", relevance: "relevant" }).eq("id", retry.id);
+      return done({ published: 1, recovered: true });
+    }
+  }
   const gw = (await import("@/lib/server/ai-gateway")).aiGateway();
   if (!gw) return done({ error: "AI not configured" });
   const { createResponsesCall, RESEARCH_MODEL } = await import("@/research/responses");
@@ -147,14 +159,26 @@ export async function processItems(request: Request, opts: { resume?: boolean; b
     if (!o?.relevant || !o.headline || !o.body) { rejected++; await db.from("intel_items").update({ status: "rejected", relevance: "unrelated" }).eq("id", it.id); continue; }
     const pri = it.intel_sources?.priority ?? "P1";
     const v = verificationOf(pri, it.title, recent ?? [], it.source_id);
-    const impact = ["High", "Medium", "Low"].includes(o.impact!) ? o.impact! : "Medium";
+    const impact = o.impact && ["High", "Medium", "Low"].includes(o.impact) ? o.impact : "Medium";
+    const category = o.category && CATEGORIES.includes(o.category as never) ? o.category : "Ecosystem & Markets";
     const support = v === "Corroborated" ? (recent ?? []).filter((r: any) => r.source_id !== it.source_id && r.id !== it.id && [...new Set(r.title.toLowerCase().split(/\W+/))].filter((w) => (w as string).length > 3 && it.title.toLowerCase().includes(w as string)).length >= 3).slice(0, 4) : [];
     const sources = [{ name: it.intel_sources?.name, url: it.url, published_at: it.published_at }, ...support.map((r: any) => ({ name: r.intel_sources?.name, url: r.url, published_at: r.published_at }))];
     const slug = feedSlug(o.headline);
     const status = needsReview(impact, v) ? "review" : "published";
-    const { error } = await db.from("intel_articles").upsert({ slug, title: o.headline, summary: o.summary ?? "", body: o.body, category: CATEGORIES.includes(o.category as never) ? o.category : "Ecosystem & Markets", verification: v, impact, entities: (o.entities ?? []).slice(0, 12), sources, item_ids: [it.id, ...support.map((r: any) => r.id)], status, published_at: now.toISOString(), updated_at: now.toISOString() }, { onConflict: "slug", ignoreDuplicates: true });
-    await db.from("intel_items").update({ status: error ? "error" : "used", relevance: "relevant", article_slug: slug }).eq("id", it.id);
-    if (!error) { status === "review" ? review++ : published++; if (status === "published") await publishToFeed({ slug, title: o.headline, summary: o.summary ?? "", body: o.body, category: CATEGORIES.includes(o.category as never) ? o.category! : "Ecosystem & Markets", verification: v, impact, entities: (o.entities ?? []).slice(0, 12), sources, published_at: now.toISOString() }); }
+    const { error } = await db.from("intel_articles").upsert({ slug, title: o.headline, summary: o.summary ?? "", body: o.body, category, verification: v, impact, entities: (o.entities ?? []).slice(0, 12), sources, item_ids: [it.id, ...support.map((r: any) => r.id)], status, published_at: now.toISOString(), updated_at: now.toISOString() }, { onConflict: "slug", ignoreDuplicates: true });
+    if (error) return done({ error: "Article save failed; source retained for retry." });
+    await db.from("intel_items").update({ article_slug: slug, relevance: "relevant" }).eq("id", it.id);
+    if (status === "published") {
+      try {
+        const { data: saved, error: readError } = await db.from("intel_articles").select("slug,title,summary,body,category,verification,impact,entities,sources,published_at").eq("slug", slug).eq("status", "published").maybeSingle();
+        if (readError || !saved) throw new Error("Saved article unavailable");
+        await publishToFeed(saved);
+      } catch {
+        return done({ error: "Feed delivery failed; completed article retained for reconciliation." });
+      }
+    }
+    await db.from("intel_items").update({ status: "used", relevance: "relevant", article_slug: slug }).eq("id", it.id);
+    status === "review" ? review++ : published++;
   }
   return done({ published, review, rejected });
 }
@@ -177,7 +201,5 @@ export async function publishToFeed(a: FeedArticle) {
 }
 
 export async function backfillFeed() {
-  const { data } = await db.from("intel_articles").select("slug,title,summary,body,category,verification,impact,entities,sources,published_at").eq("status", "published");
-  for (const a of data ?? []) await publishToFeed(a);
-  return data?.length ?? 0;
+  return deliverMissingArticles(db, publishToFeed);
 }

@@ -1,5 +1,10 @@
 # Roadmap
 
+## Infiniti Feed drop delivery
+- [x] Identify fresh published articles, stale open-page reads, missing completed listings and the quarter-hour digest's insufficient-source state.
+- [x] Deliver articles before consuming sources; reconcile missed completed listings in the existing 15-minute callback and refresh visible readers without blanking them.
+- [ ] Verify regression tests, real Feed/article navigation, missed-listing recovery and deployment status.
+
 ## Canton market metrics and alerts
 - [x] Add private minute aggregate metrics and atomic deduplicated alerts; warning/critical thresholds 3/10 refresh failures, 20/100 rejected assets and 5-minute/1-hour fallback age. Retain 30 days and limit repeat notifications to 15 minutes, with immediate escalation.
 - [x] Instrument provider failures even when last-live fallback remains usable, cache/archive fallbacks, terminal 502s and asset validation. Public prices, flags, timestamps and allow-lists stay unchanged; no request identifiers, input strings or credentials are recorded.
