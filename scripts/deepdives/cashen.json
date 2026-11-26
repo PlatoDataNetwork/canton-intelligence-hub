@@ -1,0 +1,147 @@
+{
+  "name": "Cashen",
+  "tagline": "Capital flows on Canton",
+  "sector": "Institutional credit infrastructure",
+  "desc": "A bilateral marketplace where institutional Canton Coin holders delegate locked capital to Featured Apps and Super Validators.",
+  "og_sub": "CC locking marketplace, institutional onboarding and proposed cashBTC",
+  "summary": [
+    "Cashen matches institutional CC suppliers with Canton Featured Apps and Super Validators that need qualifying locked capital. Suppliers retain their coins in their own custody rather than transferring principal to borrowers. Counterparties negotiate deal economics bilaterally, using a shared platform agreement and an institutional onboarding process. [1][2]",
+    "CEO Luke Farrell says Cashen launched on June 9, 2026, after a roadmap pivot from collateralized lending to delegated locking. In its June 20 account, the company reported 210.6 million CC across 23 live deals and 35 onboarded Featured Apps. These are company-reported adoption figures, not audited financial results. [3]",
+    "The Registry snapshot classifies Cashen as a validator. Its own launch account also states that it is a Canton Foundation member. Membership and application use do not establish a Super Validator role; Cashen’s customers include Super Validators, which is a different relationship. [3][4]"
+  ],
+  "profile": [
+    [
+      "Name",
+      "Cashen; directory identifies Cashen Labs Inc [4]"
+    ],
+    [
+      "Founded",
+      "2026 operating launch; incorporation date not verified [3]"
+    ],
+    [
+      "Headquarters",
+      "Not independently established; directory lists United States [4]"
+    ],
+    [
+      "Tagline",
+      "Capital flows on Canton [1]"
+    ],
+    [
+      "Scale",
+      "Company website reports 500M+ CC live locking deals and 75+ institutions [1]"
+    ],
+    [
+      "Funding / ownership",
+      "Farrell identifies DRW Labs backing; amount and ownership terms undisclosed [3]"
+    ],
+    [
+      "Canton role",
+      "Validator in supplied Registry; company states Foundation membership [3][4]"
+    ],
+    [
+      "Links",
+      "https://cashen.cc | https://x.com/cashen_cc"
+    ]
+  ],
+  "canton": [
+    "Cashen’s original market opportunity follows two Canton governance frameworks. CIP-105 links forward Super Validator weight to locked CC commitments, while CIP-116 establishes continuous locking requirements for Featured Apps. These policies create demand for usable lock commitments rather than conventional borrowed principal. [5][6] The distinction between the two frameworks matters commercially. Super Validator locking relates to continuing governance weight and aggregate reward history; Featured App locking relates to application status. A single marketplace can serve both groups, but the relevant compliance calculation and consequences need not be identical. Cashen’s product pages accordingly separate supplier, Featured App and Super Validator use cases. Network rules are the source of the requirement; the marketplace supplies a way to arrange eligible capital, not an independent authority to grant Canton status. [2][5][6]",
+    "Cashen’s design has a supplier lock coins in its own wallet on behalf of an application. The application pays interest for that commitment without receiving the principal. This distinction explains the company’s “no principal credit risk” claim, but it does not remove CC market risk, interest-payment risk, operational risk or contractual enforcement risk. [2][3]",
+    "A substitution workflow is intended to let an application replace a supplier without allowing its qualifying lock to lapse. Continuity matters because an application’s ability to keep network privileges depends on meeting the relevant locking requirements. The shared Network Participation Agreement allows approved institutions to face one another without negotiating a fresh master agreement for every match. [2][3]",
+    "The reviewed sources support a commercial infrastructure role and company-stated Foundation membership, not a Foundation board seat or committee appointment. The supplied people context names Phillip Olesen and Luke Farrell as SIG participants; Farrell’s CEO role is separately supported by his signed company article. [3]"
+  ],
+  "business": [
+    "Cashen’s marketplace charges suppliers 10% of interest, according to its current FAQ. Featured Apps pay the agreed deal APR. Interest accrues each Canton round, described as approximately ten minutes, and is settled monthly through off-platform invoices; fully onchain settlement is described as a later phase. A product interface promising settlement should not override this more specific FAQ disclosure. [2] This fee structure also limits what can be inferred from total locked CC. A large principal commitment is not itself platform revenue, and an average quoted APR cannot safely be multiplied by a headline balance to estimate earnings without knowing timing, duration, fee eligibility and collection. The homepage’s aggregate indicators are snapshots of activity, whereas revenue would depend on interest actually generated and the supplier-side fee applied. No such reconciliation or audited income statement was available in the reviewed materials. [1][2]",
+    "Onboarding requires KYB review followed by execution of the platform-wide Network Participation Agreement. Cashen says it is not a legal counterparty to individual marketplace deals. The model is therefore bilateral intermediation rather than a disclosed principal-lending balance sheet. Public sources reviewed here do not establish revenue, profitability, financing size or counterparty concentration. [2] The network agreement is described as uniform across participants and not individually modifiable. Its stated purpose is speeding bilateral matching and enabling continuity when a supplier recalls a lock. That common legal layer complements, rather than replaces, negotiated deal-specific terms. The minimum lock period, notice period and breach rate are therefore central to the economic commitment: a supplier’s ability to recall capital should not be equated with the ability to exit every deal instantly without contractual consequences. [2]",
+    "The current website claims more than 500 million CC in live deals, more than 75 institutions and a 5.07% average deal APR. These figures are issuer-reported and time-sensitive; they should not be treated as a guaranteed yield or as assets transferred to Cashen. The October 13 company-hosted milestone article describes the same 500 million threshold. [1][7]",
+    "Cashen has also announced cashBTC, while its main website labels that product as coming in Q1 2027. Its product page describes BTC held by a licensed trustee in qualified custody with 1:1 backing. That design statement does not itself verify live circulating supply, completed redemptions or an operational launch. [1][8]"
+  ],
+  "technology": [
+    "The marketplace records amount, fixed APR, minimum lock period, recall notice and a breach rate at origination. Listings can be amended, and dashboards show accruing interest and active positions. These are negotiated institutional commitments rather than algorithmically floating pool rates. [2] Supplier custody retention is the key architectural difference from a conventional collateralized loan. The supplier provides a network-recognized commitment while the application obtains the benefit of that commitment, not possession of the coins. A recall creates a need to manage replacement and continuing compliance, which is why substitution is a first-order feature. The platform’s stated lack of principal credit risk describes the absence of principal lent to the counterparty; it does not establish uninterrupted access, risk-free interest or a guarantee that replacement suppliers will always be available on the same economics. [2][3]",
+    "The cashBTC materials describe minting against incoming reserve BTC, burning before reserve release, independently verified mint/redemption actions and reserve transparency dashboards. BitGo Bank & Trust is named as reserve custodian. Until launch and live reserve evidence are checked, these should be described as the proposed operating architecture rather than audited implementation facts. [8]"
+  ],
+  "products": [
+    [
+      "CC Locking Marketplace",
+      "Bilateral locked-CC delegation for Featured Apps, Super Validators and institutional suppliers. [2]"
+    ],
+    [
+      "Marketplace dashboard",
+      "Listings, negotiated deals, accrued interest and position monitoring. [2]"
+    ],
+    [
+      "cashBTC",
+      "Announced Canton-native bitcoin representation; homepage says coming Q1 2027. [1][8]"
+    ]
+  ],
+  "partners": {
+    "intro": [
+      "Public materials name backing and infrastructure relationships, but do not disclose their financial terms. Customer endorsements are evidence of stated relationships, not independently measured usage. [1][3]"
+    ],
+    "rows": [
+      [
+        "DRW Labs",
+        "Farrell says Cashen began with DRW Labs backing. [3]"
+      ],
+      [
+        "BitGo Bank & Trust",
+        "Named reserve custodian in cashBTC product materials. [8]"
+      ],
+      [
+        "Canton Strategic Holdings",
+        "Website carries a customer endorsement from CEO Mark Wendland. [1]"
+      ],
+      [
+        "Bitsafe",
+        "Website carries a customer endorsement describing locking across Featured Apps. [1]"
+      ]
+    ]
+  },
+  "people_intro": [
+    "Luke Farrell identifies himself as CEO and says he previously spent four years as a PIMCO portfolio manager and two years leading capital markets at Maple Finance. These career details are self-reported in Cashen’s launch account. [3]"
+  ],
+  "leaders": [
+    [
+      "Luke Farrell",
+      "CEO [3]"
+    ]
+  ],
+  "analysis": {
+    "strengths": "Purpose-built delegation addresses network compliance demand without requiring the supplier to transfer CC principal. Shared onboarding and substitution address practical bilateral-market friction. [2][3] The launch account gives a dated explanation of the product decision, the launch date and early activity, rather than relying solely on an undated ecosystem description. It also makes the two-sided nature of demand explicit: institutions holding CC seek returns while applications seek qualifying commitments without buying and immobilizing the full amount themselves. Those are commercially coherent counterparties, although the size and durability of the opportunity remain dependent on actual network policy and demand. [3][5][6]",
+    "risks": "Demand depends on Canton locking policy and participant economics. Suppliers retain CC price exposure, while interest collection and replacement liquidity remain relevant risks despite the no-principal-credit-risk positioning. [2][5][6] Company-reported scale remains distinct from independently verified financial performance. [1][2]",
+    "watch": "Verify actual onchain interest settlement, supplier concentration, lock continuity during recalls, and cashBTC launch and redemption evidence. Marketplace CC commitments are not Cashen-owned assets. For cashBTC, evidence should distinguish an announced trust-and-custody structure from live operating results. Relevant checks include whether minting is open to onboarded institutions, whether reserve addresses and circulating supply can be reconciled, and whether redemptions follow the described burn-before-release process. The product page differentiates permissioned minting and redemption from subsequent holding and transfer by Canton users. These are separate access layers, so institutional issuance controls do not by themselves imply that every secondary holder has direct redemption rights. [8]"
+  },
+  "sources": [
+    [
+      "Cashen — Capital flows on Canton (undated)",
+      "https://cashen.cc/"
+    ],
+    [
+      "Cashen — Canton Coin Locking Marketplace (undated)",
+      "https://cashen.cc/cc-locking"
+    ],
+    [
+      "Cashen — Chapter One (June 20, 2026)",
+      "https://www.cashen.cc/insights/cashen-chapter-one"
+    ],
+    [
+      "CCTools — Cashen ecosystem profile (undated)",
+      "https://cctools.network/ecosystem/cashen"
+    ],
+    [
+      "Canton Foundation — CIP-0105: SV Locking & Long-Term Commitment Framework (approved March 2, 2026)",
+      "https://raw.githubusercontent.com/canton-foundation/cips/main/cip-0105/cip-0105.md"
+    ],
+    [
+      "Canton Foundation — CIP-0116: Featured App locking requirements",
+      "https://raw.githubusercontent.com/canton-foundation/cips/main/cip-0116/cip-0116.md"
+    ],
+    [
+      "Cashen — Passes 500 million locked Canton Coin (October 13, 2026)",
+      "https://www.cashen.cc/insights/cashen-passes-500-million-locked-canton-coin-worth-over-usd60-million"
+    ],
+    [
+      "cashBTC — Trust-held bitcoin on Canton (undated)",
+      "https://cashbtc.cc/"
+    ]
+  ]
+}

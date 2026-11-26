@@ -1,0 +1,176 @@
+{
+  "name": "Kaiko",
+  "tagline": "Providing trusted information, from all markets, on all networks.",
+  "sector": "Market data and financial infrastructure",
+  "desc": "An institutional digital-asset data, analytics and indices provider building data infrastructure for tokenized markets.",
+  "og_sub": "Canton Super Validator, data distribution, strategic funding and institutional analytics",
+  "summary": [
+    "Kaiko provides digital-asset market data, analytics, indices and infrastructure to banks, asset managers, exchanges and other financial institutions. Founded in 2014, it now positions its business around compliant data services for onchain finance as well as its established crypto market-data franchise. Its website lists offices in Paris, London, New York and Singapore. [1]",
+    "Kaiko announced a $53 million Series B in June 2022. A September 2026 strategic investment announcement says S&P Global led an extension bringing the Series B to $110 million. The latter is an extended round total, not an additional $110 million; neither figure alone establishes total lifetime funding or current valuation. [2][3]",
+    "Kaiko announced Super Validator approval on June 12, 2025. CIP-0063 connects a proposed weight of 6.5 to delivery milestones over 18 months. Its Canton role combines network infrastructure with applications for offchain-to-onchain data distribution, extraction of permitted onchain activity and automated data workflows. Maximum proposed weight should not be represented as verified current earned weight. [4][5]"
+  ],
+  "profile": [
+    [
+      "Name",
+      "Kaiko [1]"
+    ],
+    [
+      "Founded",
+      "2014 [1]"
+    ],
+    [
+      "Headquarters",
+      "Paris-centered global office network; offices also in London, New York and Singapore [1]"
+    ],
+    [
+      "Tagline",
+      "Providing trusted information, from all markets, on all networks. [1]"
+    ],
+    [
+      "Scale",
+      "Company reports coverage of more than 150 exchanges and protocols in its 2026 funding announcement [3]"
+    ],
+    [
+      "Funding / ownership",
+      "Privately financed; company says Series B extended to $110M in 2026 [3]"
+    ],
+    [
+      "Canton role",
+      "Super Validator; Registry also records Foundation membership, validator and Featured App roles [4][5]"
+    ],
+    [
+      "Links",
+      "https://www.kaiko.com/"
+    ]
+  ],
+  "canton": [
+    "CIP-0063 records Kaiko’s commitment to make Canton activity data available offchain through its API, bring external data onto Canton, support privacy-enabled third-party publishing and contribute research and engineering feedback. These are distinct functions: observing permitted network data is not the same as gaining access to all confidential Canton transactions. [5]",
+    "The June 2025 announcement organizes the dedicated data-layer proposition around distribution, readability and auditability, and workflow automation. Distribution is intended to preserve data-owner control of intellectual property; activity-derived feeds support reporting; middleware supports multiparty processes using trusted inputs. The announcement describes an intended platform, not independent proof that every workflow was then in production. [4] The data-layer proposition is relevant precisely because privacy-preserving settlement does not remove institutional reporting requirements. A participant may need a controlled feed for internal risk systems, a valuation input for a smart contract, or an auditable record of a multiparty workflow. Kaiko’s announcement addresses those needs as separate capabilities rather than asserting that one public explorer can serve every purpose. The business opportunity is in organizing authorized information flows, not in making all confidential transaction details universally visible. [4][5][7][8]",
+    "Current infrastructure materials describe data on-ramps and off-ramps. The on-ramp distributes proprietary data onchain while retaining access control; the off-ramp turns permitted blockchain activity into standardized data for existing systems. This connects Kaiko’s pre-existing market-data business to institutional requirements such as valuation, audit and collateral operations. [6][7][8]",
+    "The Registry’s Foundation member and Featured App classifications supply ecosystem context. The reviewed sources do not establish a Foundation board seat or committee appointment. Charles Desmonty appears in the supplied Canton SIG context, but that affiliation should not be turned into an unsupported executive role. [4][5]"
+  ],
+  "business": [
+    "Kaiko’s established model supplies institutional market data, analytics and benchmarks for functions including trading, valuation and risk management. Its infrastructure offering adds support for onchain applications, pricing and data integration. The reviewed sources do not disclose segment revenue, profitability or the contribution of Canton-related activities. Product breadth is therefore not a basis for a financial forecast. [1][6]",
+    "The 2022 financing was led by Eight Roads with Revaia and existing investors. The 2026 extension lists strategic investors including BNP Paribas, Broadridge, Coinbase Ventures, DRW Venture Capital, Nasdaq Ventures and Royal Bank of Canada alongside S&P Global and others. It also establishes a Kaiko-chaired Strategic Industry Working Group. These are company-reported financing and collaboration relationships, not proof of specific customer purchase commitments. [2][3] The working group is described as giving participating institutions a role in shaping data infrastructure for tokenized markets. That is evidence of a stated collaboration mechanism, not a grant of Canton governance rights to every investor. The release also names Canton and Stellar among strategic participants. These names should remain in their disclosed financing context; the announcement does not by itself establish that either ecosystem endorses every Kaiko product or that the investment determines where customers must deploy applications. [3]",
+    "The 2026 announcement says Kaiko completed acquisitions of Cometh and Amberdata, extending infrastructure and market-data capabilities. It describes Kaiko Indices’ EU benchmark-administrator authorization and Cometh’s AMF authorization under MiCA. These entity-specific regulatory statements should not be generalized into a blanket authorization covering every group product or jurisdiction. [3]",
+    "Kaiko also announced work with Cboe to support bitcoin and ether continuous futures. This illustrates a pricing and benchmark relationship in regulated market infrastructure rather than a direct measure of Canton adoption. Investors, data distributors, index users and infrastructure partners are separate relationship categories and should remain distinguished. [10]"
+  ],
+  "technology": [
+    "Kaiko’s infrastructure materials explicitly refer to centralized oracle services and controlled data distribution. Trusted offchain inputs remain a dependency even when subsequent delivery and settlement take place onchain. Blockchain verifiability does not, by itself, establish that the underlying market input is economically correct. [6][7]",
+    "The data on-ramp emphasizes entitlement management and control over proprietary information; the off-ramp supports integration with reporting, business-intelligence and audit systems. This architecture addresses a practical institutional constraint: market-data rights and confidentiality do not disappear when a workflow moves to a distributed ledger. [7][8] Potential applications listed by Kaiko include fund NAV calculation, collateral marks, tokenized-asset valuation and corporate-action workflows. They illustrate the range of data dependencies the infrastructure is designed to address, but are not a verified count of production customers. In each case, distribution and permissions are only part of the problem: methodologies, update frequency and source quality still determine whether the information is suitable for a particular use. This report therefore distinguishes the breadth of described use cases from demonstrated deployment scale. [6]",
+    "Kaiko’s compliance materials and funding release discuss attestations and regulated benchmark services. Such controls are relevant to procurement and operational assurance, but should not be presented as guarantees against incorrect prices, outages or integration failures. The legal entity and exact product scope remain material. [3][9]"
+  ],
+  "products": [
+    [
+      "Market data and analytics",
+      "Digital-asset information for institutional trading, valuation and risk workflows. [1]"
+    ],
+    [
+      "Kaiko Indices",
+      "Reference rates and indices; regulatory scope is entity-specific. [3]"
+    ],
+    [
+      "Data on-ramp",
+      "Controlled distribution of external data into blockchain applications. [7]"
+    ],
+    [
+      "Data off-ramp",
+      "Standardized data extraction for offchain systems and reporting. [8]"
+    ],
+    [
+      "Data infrastructure",
+      "Integration and oracle services for tokenized finance. [6]"
+    ]
+  ],
+  "partners": {
+    "intro": [
+      "Kaiko’s disclosed relationships span investors, financial infrastructure and data users; no contract values are established here. [2][3][10]"
+    ],
+    "rows": [
+      [
+        "S&P Global",
+        "Lead strategic investor in the 2026 Series B extension; indices collaboration also described. [3]"
+      ],
+      [
+        "Eight Roads",
+        "Led the original $53M Series B announced in 2022. [2]"
+      ],
+      [
+        "Cboe",
+        "Pricing relationship supporting bitcoin and ether continuous futures. [10]"
+      ],
+      [
+        "Canton",
+        "Super Validator and data-layer development relationship. [4][5]"
+      ]
+    ]
+  },
+  "people_intro": [
+    "CEO and chairman Ambre Soubiran previously worked in equity derivatives at HSBC Global Markets, according to Kaiko. Current company biographies also name Karamvir Singh as CPTO and Elodie de Marchi-Chouard as COO. The company’s 2014 founding date does not establish that every current executive was an original founder. [1]"
+  ],
+  "leaders": [
+    [
+      "Ambre Soubiran",
+      "CEO and chairman [1]"
+    ],
+    [
+      "Karamvir Singh",
+      "Chief Product Technology Officer [1]"
+    ],
+    [
+      "Elodie de Marchi-Chouard",
+      "COO [1]"
+    ],
+    [
+      "Bediss Cherif",
+      "Chief Revenue Officer [1]"
+    ]
+  ],
+  "analysis": {
+    "strengths": "An established institutional data business, disclosed strategic capital and a specific Canton delivery mandate create a credible bridge between market information and onchain workflows. [1][3][5]",
+    "risks": "Data quality, licensing, oracle dependence and execution across an expanded acquisition footprint remain material. Current Canton revenue and earned SV weight were not independently verified. [3][5][6] The company’s current pages also use different scale descriptions across different contexts, including exchange coverage, protocols and institutional users. Those categories cannot be combined into one customer figure, and an older executive biography should not override a newer dated financing disclosure. The report uses the 2026 release’s coverage statement with explicit attribution, without treating it as an independently audited census or a measure of Canton activity. [1][3][6]",
+    "watch": "Track delivered CIP milestones, paid data integrations, acquisition integration and clear separation between benchmark regulation, oracle operations and broader group products. A useful next check is whether the on-ramp and off-ramp become repeatable products with identifiable institutional use, rather than remaining broad integration propositions. Evidence should identify what data is delivered, who is authorized to receive it, and what operational workflow depends on it. For the Canton mandate, publication of milestones and earned weight would help distinguish announced commitments from accepted delivery. None of those operational measures should be replaced with the size of the company’s financing round. [3][5][7][8]"
+  },
+  "sources": [
+    [
+      "Kaiko — About Kaiko (undated)",
+      "https://www.kaiko.com/about-kaiko"
+    ],
+    [
+      "Kaiko — Announcing $53M in Series B Funding (June 28, 2022)",
+      "https://www.kaiko.com/news/kaikos-next-phase-announcing-53m-in-series-b-funding"
+    ],
+    [
+      "Kaiko — S&P Global Leads Strategic Investment, Extending Series B to $110 Million (September 14, 2026)",
+      "https://www.kaiko.com/news/sp-global-leads-strategic-investment-in-kaiko-extending-series-b-to-110-million"
+    ],
+    [
+      "Kaiko — Becomes a Strategic Partner on the Canton Network (June 12, 2025)",
+      "https://www.kaiko.com/news/kaiko-becomes-a-strategic-partner-on-the-canton-network"
+    ],
+    [
+      "Canton Foundation — CIP-0063: Add Kaiko as a Super Validator",
+      "https://raw.githubusercontent.com/canton-foundation/cips/main/cip-0063/cip-0063.md"
+    ],
+    [
+      "Kaiko — Data Infrastructure (undated)",
+      "https://www.kaiko.com/data-infrastructure"
+    ],
+    [
+      "Kaiko — Data On-Ramp (undated)",
+      "https://www.kaiko.com/data-infrastructure/data-on-ramp"
+    ],
+    [
+      "Kaiko — Data Off-Ramp (undated)",
+      "https://www.kaiko.com/data-infrastructure/data-off-ramp"
+    ],
+    [
+      "Kaiko — Compliance (undated)",
+      "https://www.kaiko.com/compliance"
+    ],
+    [
+      "Kaiko — Partners with Cboe to Power Bitcoin and Ether Continuous Futures",
+      "https://www.kaiko.com/news/kaiko-partners-with-cboe-to-power-bitcoin-and-ether-continuous-futures"
+    ]
+  ]
+}

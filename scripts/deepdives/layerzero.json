@@ -1,0 +1,169 @@
+{
+  "name": "LayerZero",
+  "tagline": "Powering the global movement and exchange of value.",
+  "sector": "Blockchain interoperability",
+  "desc": "An interoperability technology developer connecting applications and digital assets across blockchains through configurable messaging and verification.",
+  "og_sub": "Canton integration, Super Validator framework, Virtual Endpoint Rollup and institutional asset connectivity",
+  "summary": [
+    "LayerZero Labs develops crosschain messaging infrastructure, asset standards and related financial technology. Its protocol transports arbitrary application messages, allowing issuers and developers to coordinate assets and actions across different blockchains. The current company website presents interoperability alongside newer products including Zero and ATLAS. These products should not be treated as interchangeable with the core messaging protocol. [1][2]",
+    "TechCrunch reported a $120 million Series B at a $3 billion valuation on April 4, 2023, attributing the figures to the company. That is a historical financing valuation, not a current enterprise value or the market capitalization of ZRO. The report names a16z crypto, Circle Ventures, Sequoia Capital, OpenSea and Samsung Next among participants. [3]",
+    "LayerZero announced its Canton integration on March 26, 2026, describing itself as the first interoperability protocol live on the network. The announcement claimed connectivity to more than 165 blockchains and $95 billion in secured assets across 750 applications. These are LayerZero-wide company claims, not independently measured Canton bridge volumes or Canton assets transferred. [4]"
+  ],
+  "profile": [
+    [
+      "Name",
+      "LayerZero / LayerZero Labs [2][3]"
+    ],
+    [
+      "Founded",
+      "Not independently established from the primary company pages reviewed for this draft"
+    ],
+    [
+      "Headquarters",
+      "Not independently verified in this draft"
+    ],
+    [
+      "Tagline",
+      "Powering the global movement and exchange of value. [1]"
+    ],
+    [
+      "Scale",
+      "March 2026 release claims 165+ connected chains and 750 applications across LayerZero [4]"
+    ],
+    [
+      "Funding / ownership",
+      "Historical $120M Series B at $3B valuation reported April 2023 [3]"
+    ],
+    [
+      "Canton role",
+      "Registry Foundation member and Super Validator; CIP-0065 defines bridge-related SV framework [5]"
+    ],
+    [
+      "Links",
+      "https://layerzero.network/ | https://x.com/layerzero_core"
+    ]
+  ],
+  "canton": [
+    "CIP-0065, approved July 14, 2025, sets out equivalent arrangements for LayerZero, Wormhole and Chainlink: weight 3 each and a weight-5 bonus pool. Its stated motivation is compensating the engineering, testing and security work needed to connect Canton, with additional incentives linked to deployment and scale. The headline weights are governance terms, not a verified reading of current earned weight or rewards. [5]",
+    "The March 2026 integration announcement identifies two intended capital flows: external stablecoins funding purchases of Canton-based assets, and Canton-issued assets reaching other chains when issuers permit it. Token connectivity does not override securities law, transfer restrictions or issuer controls. Nor does the announcement imply that every asset represented on Canton is freely bridgeable. [4]",
+    "Canton’s execution and privacy model requires a different implementation from a conventional EVM endpoint. LayerZero’s Canton documentation describes a Virtual Endpoint Rollup: applications create request contracts, a quorum of independent VER validators executes endpoint logic, and results are committed to Canton for settlement by application contracts. This is a specific architectural dependency that should not be hidden behind generic crosschain terminology. [6] VER validators and Canton Super Validators perform different functions in this description. The former participate in LayerZero endpoint execution, while the latter are part of Canton’s shared infrastructure and governance framework. Using the word validator for both does not make the groups interchangeable. Developers assessing a crosschain transaction need to understand the LayerZero execution and verification dependencies as well as the Canton settlement environment; a Super Validator listing alone does not explain the complete path by which a message is accepted. [5][6][7]",
+    "The same documentation says Canton integration is not yet self-service: packages and deployment tooling are not public, and teams must coordinate integration steps with LayerZero Labs. It identifies a mainnet endpoint and a developer test deployment on Global Synchronizer DevNet, explicitly not Canton TestNet. Live network support and unrestricted developer access are therefore separate claims. [6]",
+    "The supplied Registry records Foundation membership and Super Validator status. The supplied people context identifies Jack Charlesworth as a SIG participant in token standards and financial workflows; it does not establish a board seat, committee appointment or corporate executive position. [5][6]"
+  ],
+  "business": [
+    "LayerZero’s customer proposition is enabling issuers and applications to expand across chains without rebuilding every connectivity stack independently. Message verification, token standards and delivery infrastructure are related components, but their existence does not establish public-company-style segment revenue. This draft found no audited revenue or profitability figures in the opened sources. [1][7][8] The distinction between messages, assets secured and value transferred is equally important. A protocol can carry instructions that are not token transfers, and a token enabled for crosschain use need not be moving continuously. Consequently, the release’s secured-asset figure cannot be interpreted as annual transaction volume, current bridge liquidity, company assets or revenue. Any comparison with other interoperability providers needs a matched definition, network coverage and observation period before headline numbers become economically meaningful. [3][4][7]",
+    "The 2023 Series B report describes 33 participating investors and a funding objective centered on strategic alignment. Those investors backed the company at a particular historical point; their participation is not evidence that they guarantee protocol security or back every asset using the infrastructure. The financing should also remain separate from protocol token ownership and economics. [3]",
+    "In 2026 LayerZero’s website expanded its product presentation to include Zero, described as a heterogeneous blockchain, and ATLAS, described as a headless exchange. The homepage labels ATLAS and Console as launching later in the year. Those statements are roadmap disclosures rather than independently verified production activity or evidence of use on Canton. [1][9][10]",
+    "The Canton launch release names PayPal USD, Ethena, the State of Wyoming and BitGo among organizations or assets using LayerZero. These are LayerZero-attributed ecosystem references. The announcement does not disclose the commercial contract values, fee contribution or Canton-specific traffic associated with each name. [4]"
+  ],
+  "technology": [
+    "LayerZero V2 separates application messaging from configurable verification and execution. Applications select Decentralized Verifier Networks and security thresholds rather than inheriting a single universal configuration. Security analysis must therefore examine the application’s chosen verifier set and configuration, not just the LayerZero brand. [7][8] Separating verification from execution allows applications to choose their own security arrangements, but it also means two applications using the same transport can have different trust assumptions. Documentation of a general architecture therefore does not validate a specific asset deployment. A review needs the applicable verifier set, threshold and destination behavior, together with any issuer-controlled permissions. Those dependencies are particularly relevant when a product is marketed for regulated assets whose legal transfer conditions may be narrower than their technical message-delivery capabilities. [4][7][8]",
+    "The Omnichain Fungible Token model supports a coordinated token supply across supported chains. Its technical design should not be confused with a legal claim that tokens are equivalent under every jurisdiction or that all backing and redemption arrangements are identical. The issuer’s controls and deployment choices still matter. [11]",
+    "On Canton, identities are parties, state consists of private contracts, packages are uploaded and vetted on participant nodes, and network usage is paid through traffic purchased with CC. Receiving parties must register before receiving tokens from another chain. These differences impose concrete integration and onboarding requirements beyond merely deploying an EVM contract. [6]"
+  ],
+  "products": [
+    [
+      "LayerZero messaging",
+      "Configurable crosschain application messaging. [7][8]"
+    ],
+    [
+      "OFT standard",
+      "Technical framework for interoperable fungible-token deployments. [11]"
+    ],
+    [
+      "Canton VER integration",
+      "Canton-specific endpoint execution and settlement architecture. [6]"
+    ],
+    [
+      "Zero",
+      "Separate blockchain product described in 2026 company materials. [9]"
+    ],
+    [
+      "ATLAS",
+      "Headless-exchange product; homepage describes future launch. [1][10]"
+    ]
+  ],
+  "partners": {
+    "intro": [
+      "Named relationships include infrastructure integration and historical investment; they do not establish Canton-specific revenue or exclusive bridge status. [3][4][5]"
+    ],
+    "rows": [
+      [
+        "Canton / Digital Asset",
+        "March 2026 integration announcement includes Digital Asset network-growth commentary. [4]"
+      ],
+      [
+        "a16z crypto and Sequoia Capital",
+        "Named participants in the historical Series B financing. [3]"
+      ],
+      [
+        "Circle Ventures",
+        "Named historical financing participant. [3]"
+      ],
+      [
+        "Wormhole and Chainlink",
+        "Other bridge operators included in the same Canton governance framework, not described here as LayerZero subcontractors. [5]"
+      ]
+    ]
+  },
+  "people_intro": [
+    "Bryan Pellegrino is identified as LayerZero Labs CEO in the Canton announcement and as CEO and co-founder in the 2023 financing coverage. The supplied Canton SIG contact is not treated as an executive without separate evidence. [3][4]"
+  ],
+  "leaders": [
+    [
+      "Bryan Pellegrino",
+      "CEO and co-founder [3][4]"
+    ]
+  ],
+  "analysis": {
+    "strengths": "A live announced Canton integration and Canton-specific technical documentation provide more concrete evidence than a membership listing. Configurable messaging and token tooling address crosschain distribution needs. [4][6]",
+    "risks": "Verifier configuration, endpoint implementation, destination-chain behavior and issuer restrictions all affect outcomes. Canton integrations remain team-assisted, and company-wide secured-asset figures are not Canton bridge TVL. [4][6][8] No independently reconciled Canton-specific revenue, secured-asset balance or historical transfer series is established by the sources used in this report. [4][6]",
+    "watch": "Check public deployment tooling, independently measured bridge traffic, asset-specific restrictions and milestone-earned SV weight. Keep Zero and ATLAS activity separate from core interoperability and Canton adoption. For Canton specifically, track whether integration remains team-assisted and whether publicly accessible deployment materials are released. The current documentation’s distinction between DevNet and Canton TestNet also matters for evaluating demonstrations: success on a developer deployment is not evidence of mainnet transaction volumes or institutional settlement at scale. Future announcements should identify the actual network, asset, issuing party and transfer permissions before being classified as production adoption. [6]"
+  },
+  "sources": [
+    [
+      "LayerZero — Official website (undated)",
+      "https://layerzero.network/"
+    ],
+    [
+      "LayerZero — About (undated)",
+      "https://layerzero.network/about"
+    ],
+    [
+      "TechCrunch — LayerZero raises $120M, hitting $3B valuation (April 4, 2023)",
+      "https://techcrunch.com/2023/04/04/blockchain-messaging-protocol-layerzero-raises-120m-hitting-3b-valuation/"
+    ],
+    [
+      "LayerZero — Partners with Canton to Bring Institutional Assets to Global Crypto Markets (March 26, 2026)",
+      "https://layerzero.network/blog/canton-network-goes-live"
+    ],
+    [
+      "Canton Foundation — CIP-0065: Add Layer Zero, Wormhole, and Chainlink as SVs (approved July 14, 2025)",
+      "https://raw.githubusercontent.com/canton-foundation/cips/main/cip-0065/cip-0065.md"
+    ],
+    [
+      "LayerZero Documentation — LayerZero on Canton (undated)",
+      "https://docs.layerzero.network/v2/developers/canton/overview"
+    ],
+    [
+      "LayerZero Documentation — Protocol Architecture (undated)",
+      "https://docs.layerzero.network/v2/concepts/layerzero-protocol-architecture"
+    ],
+    [
+      "LayerZero Documentation — Modular Security and DVNs (undated)",
+      "https://docs.layerzero.network/v2/concepts/modular-security/security-stack-dvns"
+    ],
+    [
+      "LayerZero — Zero: The Decentralized Multi-Core World Computer",
+      "https://layerzero.network/blog/zero-the-decentralized-multi-core-world-computer"
+    ],
+    [
+      "LayerZero — Introducing ATLAS",
+      "https://layerzero.network/blog/introducing-atlas"
+    ],
+    [
+      "LayerZero Documentation — OFT Technical Reference (undated)",
+      "https://docs.layerzero.network/v2/concepts/technical-reference/oft-reference"
+    ]
+  ]
+}

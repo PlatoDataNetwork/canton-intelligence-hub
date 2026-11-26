@@ -1,0 +1,141 @@
+{
+  "name": "Alpend",
+  "tagline": "Programmable Credit Infrastructure",
+  "sector": "DeFi / Credit",
+  "desc": "A Canton-native, confidential money market for supplying digital assets and borrowing against collateral.",
+  "og_sub": "Canton-native lending, mainnet beta, validator operations and distributed protocol controls",
+  "summary": [
+    "Alpend is a decentralized money market built exclusively on Canton. It lets approved users supply assets for lending yield and borrow against existing collateral without publishing individual positions to a shared public ledger. Current documentation describes mainnet beta markets in Canton Coin, USDCx and CBTC, accessed through the Loop wallet. Permissioned access and market caps remain in place; this is not an unrestricted retail lending service. [1][2]",
+    "The website identifies Alpend as a Palladium Labs product, while its platform terms name Moonshot Investment Corp in Panama City as the contracting company. These disclosures describe different aspects of the business and should not be collapsed into an assumed parent-subsidiary structure. Alpend says it is backed by Draper Associates and Boost VC, but the reviewed primary sources do not disclose financing amounts, valuation or revenue. [1][3][4][5]",
+    "Alpend identifies itself as a Canton Foundation General Member and active validator. Its website dates its Foundation membership announcement to March 18, 2026, Featured App announcement to April 7, and restricted beta launch announcement to April 11. These are company announcements, not evidence of unrestricted availability or independently verified adoption. [1][2]"
+  ],
+  "profile": [
+    [
+      "Name",
+      "Alpend; platform terms name Moonshot Investment Corp [4]"
+    ],
+    [
+      "Founded",
+      "Not established in reviewed primary sources"
+    ],
+    [
+      "Headquarters",
+      "Terms give a Panama City company address; operating headquarters not established [4]"
+    ],
+    [
+      "Tagline",
+      "Programmable Credit Infrastructure [1]"
+    ],
+    [
+      "Scale",
+      "Three documented markets; mainnet beta with whitelisting and caps [2]"
+    ],
+    [
+      "Funding / ownership",
+      "Company says backed by Draper Associates and Boost VC; amounts undisclosed [3]"
+    ],
+    [
+      "Canton role",
+      "General Member, active validator and company-announced Featured App [1][2]"
+    ],
+    [
+      "Links",
+      "https://alpend.com/ | https://x.com/alpendhq"
+    ]
+  ],
+  "canton": [
+    "Alpend is a native Daml application rather than an EVM lending protocol bridged onto Canton. Its confidentiality comes from Canton’s selective disclosure architecture: contract data is visible to authorized participants, not universally public. Confidentiality does not mean that a position is hidden from every infrastructure operator or authorized counterparty. [2][6]",
+    "The application provides a credit use case for Canton assets: owners can seek liquidity against holdings, while suppliers can put assets into lending pools. Its own documentation describes separately configured markets and parameters. The available sources do not establish a Foundation board position, committee seat or Super Validator mandate; ordinary validator activity should not be presented as Super Validator status. [2][3] The three supported assets also define the current product boundary. References to institutional credit rails and future tokenized-asset finance should not be read as a verified inventory of supported securities, funds or real-world collateral. The documentation identifies CC, USDCx and CBTC today, with additional assets subject to governance review. Asset onboarding considers Canton compatibility, oracle availability and liquidity, so the ability to represent an asset on Canton does not automatically make it eligible collateral in Alpend. This is an important distinction between network-level tokenization opportunities and the lending markets actually documented by the application. [2][8]",
+    "Production operation remains deliberately constrained through whitelisting, deposit and borrow caps, approved liquidators and market-specific pause controls. These restrictions are part of the documented deployment posture, not merely future roadmap features. The Canton people supplied for this company provide technical working-group context but are not, on that basis alone, evidence of corporate executive titles. [2][6][8]"
+  ],
+  "business": [
+    "The economic model is pooled lending: borrowers pay utilization-sensitive interest and suppliers earn lending yield. Governance sets a reserve factor, defined as the share of borrower interest retained by the protocol. Reviewed documentation does not disclose realized protocol revenue or audited financial statements, and the existence of a reserve factor should not be translated into a revenue estimate. [3][8] The published parameter framework separates maximum loan-to-value, liquidation threshold, liquidation bonus, deposit cap, borrow cap, interest-rate model and reserve factor. These govern different economic decisions: borrowing capacity is not the same as the point at which liquidation can begin, and a pool’s deposit capacity is not evidence of actual supplied liquidity. Current values are displayed in the application rather than fixed in the documentation. Consequently, no single headline borrowing ratio or yield is carried into this report as a permanent product term. [8]",
+    "Alpend also advertises Ascent II Canton Coin incentives on supplied balances. Each incentivized market has a fixed daily reward budget distributed pro rata; the effective reward rate changes with total supplied balances. Promotional emissions and borrower-funded lending returns are separate components of the user proposition. [3] The FAQ also distinguishes reward seasons from changes to the underlying protocol. Earlier positions require a migration transaction to accrue Ascent II rewards, while claims against the Ascent I snapshot remain independent of migration. That is a concrete user-operation requirement rather than a claim that existing positions automatically benefit from every upgrade. The documented process uses an in-app signature without a manual withdrawal and redeposit. Reward eligibility, protocol position accounting and asset withdrawal availability should therefore be checked separately when evaluating an existing account. [3]",
+    "The terms exclude users in specified jurisdictions, including the United States, and state that users interact through non-custodial wallet software. These eligibility restrictions qualify the website’s global-access positioning. Neither non-custodial access nor institutional marketing establishes a lending license or eliminates legal risk. [4]"
+  ],
+  "technology": [
+    "Borrow rates follow a two-slope utilization curve, while an hourly global borrow index tracks debt. A health factor below 1.0 makes a position eligible for liquidation by an approved liquidator. Withdrawals depend on available liquidity and collateral health; they are not unconditional redemptions. [3]",
+    "Alpend says it uses Loop multiparty hosting and BitSafe DecMan to distribute sensitive controls across independent nodes. Parameter changes require multisig approval and a timelock, whereas emergency pause flags deliberately bypass the delay. This distinction matters because governance can pause withdrawals in exceptional circumstances. [6][8]",
+    "The company’s audit page describes a Halborn assessment conducted June 8–19, 2026, with 30 findings, all reported resolved. This is an issuer-published description of an independent review; the underlying report was not independently examined for this draft. The page explicitly excludes oracle-provider behavior, economic parameter choices, key management and Canton itself from the audit’s scope. [7] The audit disclosure lists zero critical, one high, nine medium, sixteen low and four informational findings. Reported remediation addresses fee and reserve accounting, oracle handling, liquidation safety and parameter controls. The company identifies both an audited commit and a remediation commit, which provides a more precise reference than simply saying the protocol is audited. However, a security assessment is point-in-time evidence: the report’s usefulness for a current deployment depends on the deployed code and configuration matching the assessed scope. No inference about loss guarantees or insurance follows from the disclosed finding count. [7]"
+  ],
+  "products": [
+    [
+      "Money markets",
+      "Supply and borrow CC, USDCx and CBTC under separately configured market parameters. [2][3]"
+    ],
+    [
+      "Ascent II",
+      "Fixed daily CC incentive budgets supplement lending yield. [3]"
+    ],
+    [
+      "Composable credit layer",
+      "Website invites integrations for vaults, strategies and other interfaces; no external integration volumes verified. [1]"
+    ]
+  ],
+  "partners": {
+    "intro": [
+      "The documented relationships concern infrastructure, controls and security review; they should not be interpreted as disclosed commercial contract values. [6][7]"
+    ],
+    "rows": [
+      [
+        "Palladium Labs",
+        "Identifies Alpend as its live flagship credit product. [5]"
+      ],
+      [
+        "Loop",
+        "Supported wallet and multiparty hosting infrastructure. [2][6]"
+      ],
+      [
+        "BitSafe",
+        "DecMan distributes sensitive administrative controls. [6][8]"
+      ],
+      [
+        "Halborn",
+        "Named assessor of Alpend Market contracts. [7]"
+      ]
+    ]
+  },
+  "people_intro": [
+    "The supplied Canton people context names Akshay Sinha and Akash Gaurav as SIG participants. This draft does not infer executive appointments from those affiliations; verified corporate biographies remain a research gap."
+  ],
+  "leaders": [],
+  "analysis": {
+    "strengths": "A live, documented Canton-native credit application, explicit market controls and published security disclosures provide more substance than an ecosystem listing alone. [2][6][7]",
+    "risks": "Beta-stage smart-contract, oracle, liquidity and governance risks remain. Withdrawal pauses and restricted liquidation participation are material operational dependencies. Funding and financial performance are undisclosed. [3][6][8] The terms explicitly reserve the ability to refuse or limit access and identify restricted jurisdictions. Combined with whitelisting and governance pause powers, this means users should distinguish control of their wallet keys from unrestricted access to every protocol function. Likewise, selective disclosure protects confidentiality but does not eliminate the need for authorized infrastructure and liquidators to perform their roles. Those are documented design boundaries, not a contradiction that can be resolved by applying a blanket decentralized label. [2][4][6][8] These restrictions also mean that documented mainnet availability should not be equated with unrestricted public access or suitability for every institutional user. [2][4]",
+    "watch": "Track removal or expansion of caps, independently verified market activity, governance changes and the audited code’s correspondence to deployed packages; do not substitute incentive-driven supply for demonstrated recurring demand. Operational evidence should include available liquidity relative to borrowing demand, actual use of the three supported markets and whether newly announced integrations move beyond marketing. Aggregate market statistics and private individual positions are compatible: the FAQ says aggregate supply, borrowing and utilization can be observed without publishing each position. Any future scale comparison should use like-for-like measures and a stated observation date rather than decorative homepage examples or parent-company network activity. [1][3][5]"
+  },
+  "sources": [
+    [
+      "Alpend — Official website (undated; includes 2026 announcements)",
+      "https://alpend.com/"
+    ],
+    [
+      "Alpend Docs — What is Alpend (undated)",
+      "https://docs.alpend.com/"
+    ],
+    [
+      "Alpend Docs — FAQ (undated)",
+      "https://docs.alpend.com/resources/faq"
+    ],
+    [
+      "Alpend — Terms of Use (undated)",
+      "https://alpend.com/terms"
+    ],
+    [
+      "Palladium Labs — The Credit Layer for Canton (undated)",
+      "https://palladiumlabs.org/"
+    ],
+    [
+      "Alpend Docs — Security Model (undated)",
+      "https://docs.alpend.com/security/model"
+    ],
+    [
+      "Alpend Docs — Audits (June 2026 assessment described)",
+      "https://docs.alpend.com/security/audits"
+    ],
+    [
+      "Alpend Docs — Governance (undated)",
+      "https://docs.alpend.com/security/governance"
+    ]
+  ]
+}

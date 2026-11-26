@@ -1,5 +1,65 @@
 [
   {
+    "id": "layerzero-deep-dive",
+    "title": "LayerZero: Powering the global movement and exchange of value.",
+    "desc": "An interoperability technology developer connecting applications and digital assets across blockchains through configurable messaging and verification.",
+    "kind": "Infiniti Deep Dive",
+    "sector": "Blockchain interoperability",
+    "date": "November 26, 2026",
+    "author": "Infiniti Research",
+    "file": "research/layerzero-deep-dive.article.html",
+    "wordCount": 1988,
+    "time": "4:30 AM"
+  },
+  {
+    "id": "kaiko-deep-dive",
+    "title": "Kaiko: Providing trusted information, from all markets, on all networks.",
+    "desc": "An institutional digital-asset data, analytics and indices provider building data infrastructure for tokenized markets.",
+    "kind": "Infiniti Deep Dive",
+    "sector": "Market data and financial infrastructure",
+    "date": "November 26, 2026",
+    "author": "Infiniti Research",
+    "file": "research/kaiko-deep-dive.article.html",
+    "wordCount": 1986,
+    "time": "4:30 AM"
+  },
+  {
+    "id": "bit-dynamics-deep-dive",
+    "title": "Bit Dynamics: The tooling layer for the Canton Network",
+    "desc": "An open-source Canton tooling developer building LocalNet lifecycle, package inspection and token-testing workflows.",
+    "kind": "Infiniti Deep Dive",
+    "sector": "Developer infrastructure",
+    "date": "November 26, 2026",
+    "author": "Infiniti Research",
+    "file": "research/bit-dynamics-deep-dive.article.html",
+    "wordCount": 2030,
+    "time": "4:30 AM"
+  },
+  {
+    "id": "cashen-deep-dive",
+    "title": "Cashen: Capital flows on Canton",
+    "desc": "A bilateral marketplace where institutional Canton Coin holders delegate locked capital to Featured Apps and Super Validators.",
+    "kind": "Infiniti Deep Dive",
+    "sector": "Institutional credit infrastructure",
+    "date": "November 26, 2026",
+    "author": "Infiniti Research",
+    "file": "research/cashen-deep-dive.article.html",
+    "wordCount": 1972,
+    "time": "4:30 AM"
+  },
+  {
+    "id": "alpend-deep-dive",
+    "title": "Alpend: Programmable Credit Infrastructure",
+    "desc": "A Canton-native, confidential money market for supplying digital assets and borrowing against collateral.",
+    "kind": "Infiniti Deep Dive",
+    "sector": "DeFi / Credit",
+    "date": "November 26, 2026",
+    "author": "Infiniti Research",
+    "file": "research/alpend-deep-dive.article.html",
+    "wordCount": 2005,
+    "time": "4:30 AM"
+  },
+  {
     "id": "send-deep-dive",
     "title": "Send: The Future Of Money",
     "desc": "Consumer-facing financial application ecosystem spanning Base payments and Canton wallets, multisignature accounts, swaps, and stablecoin distribution.",
