@@ -2,9 +2,9 @@
 
 ## Canton Briefing social agent
 - [x] Verify model availability and existing social connections; prepare the shared Canton Briefing timestamped post format.
-- [ ] Connect Grok — no Grok model in the authenticated Gateway catalog; waiting for the user's choice about their own xAI account.
-- [ ] Configure publishing destinations and cadence — waiting for LinkedIn/X/Facebook/Telegram destinations and schedule. Built-in X is read-only; Facebook needs a publishing-capable connection. Bryan's Telegram connection requires project-owner Can use access before linking.
-- [ ] Rotate supplied images and match the Facebook example — waiting for image uploads and an example screenshot.
+- [x] Use built-in Lovable AI instead of Grok, as requested; no xAI key is needed. Inference implementation and verification remain part of the publishing processor task.
+- [ ] Configure publishing connections for the supplied destinations and hourly cadence. Built-in X is read-only; Facebook needs a publishing-capable connection and resolved Page identity. Bryan's Telegram connection requires project-owner Can use access before linking; LinkedIn profile and company Page publishing scopes remain unverified.
+- [x] Save all eight supplied images and both videos as CDN assets; prepare tested image rotation and retain the MOV original with a compatible MP4 copy. Actual media posting remains blocked on publishing connections; the Facebook example remains uninspected.
 - [ ] Build and verify private publishing controls, bounded durable queue, duplicate prevention, pause/recovery and channel delivery; keep automatic posting off until the above prerequisites are resolved.
 
 ## Signal card reader overlay
