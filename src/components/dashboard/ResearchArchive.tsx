@@ -52,6 +52,8 @@ type ArchiveProps = {
   footLabel?: string;
   /** Fixed right-hand footer label for feed cards (replaces the date). */
   footRight?: string;
+  /** Numeric date/time stamp in the card's top-right corner instead of the footer. */
+  stampTop?: boolean;
   /** Feed cards per row on wide screens (default 2). */
   feedCols?: 2 | 3 | 4;
   /** Summary lines shown on feed cards. */
@@ -60,7 +62,7 @@ type ArchiveProps = {
   hideTitle?: boolean;
 };
 
-export function ResearchArchive({ items, title = "Infiniti Research.", lede = "Long-form research on the Canton Network, institutional tokenization and real-world assets.", head = "RESEARCH PAPERS", placeholder = "Search topics...", storageKey = "ci-research-view", base = "research", art = "birds", hrefFor, sourceDateFor = "", footDate = true, card = "default", footLabel = "Canton Signals", footRight, feedCols = 2, bodyLines = 3, hideTitle = false }: ArchiveProps) {
+export function ResearchArchive({ items, title = "Infiniti Research.", lede = "Long-form research on the Canton Network, institutional tokenization and real-world assets.", head = "RESEARCH PAPERS", placeholder = "Search topics...", storageKey = "ci-research-view", base = "research", art = "birds", hrefFor, sourceDateFor = "", footDate = true, card = "default", footLabel = "Canton Signals", footRight, feedCols = 2, stampTop = false, bodyLines = 3, hideTitle = false }: ArchiveProps) {
   const [q, setQ] = useState("");
   const [cat, setCat] = useState("");
   const [src, setSrc] = useState("");
@@ -158,12 +160,12 @@ export function ResearchArchive({ items, title = "Infiniti Research.", lede = "L
               {x.org
                 ? <div className="ra-meta"><span className="ra-org">{x.org}</span><span>{x.kind}</span></div>
                 : feed
-                  ? <div className="ra-meta"><span>{x.source}</span><span>{x.kind}</span></div>
+                  ? <div className="ra-meta"><span>{x.source}</span><span className={stampTop ? "ra-stamp" : undefined} style={stampTop ? { whiteSpace: "nowrap" } : undefined}>{stampTop ? (hasDate ? new Date(Date.parse(x.date)).toLocaleDateString("en-US", { month: "2-digit", day: "2-digit", year: "numeric" }) : x.date) + (x.time ? ` · ${x.time} EST` : "") : x.kind}</span></div>
                   : <div className="ra-meta"><span>{x.kind}</span><span>{sourceDateFor && x.source === sourceDateFor && hasDate ? fmt(x.date) : x.source}</span></div>}
               <h2 className={x.org ? "ra-h2" : undefined}>{x.title}</h2>
               <p>{x.desc}</p>
               {feed
-                ? <div className="ra-meta ra-foot"><span>{footLabel}</span><span className="ra-stamp" style={{ whiteSpace: "nowrap", textAlign: "right" }}>{footRight ?? `${hasDate ? new Date(Date.parse(x.date)).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }) : x.date || "Date unavailable"}${x.time ? ` · ${x.time} EST` : ""}`}</span></div>
+                ? <div className="ra-meta ra-foot"><span>{footLabel}</span><span>{footRight ?? (stampTop ? x.kind : hasDate ? fmtLong(x.date) : x.date || "Date unavailable")}</span></div>
                 : <div className="ra-meta ra-foot"><span>{aFirst}</span><span>{aTail}{footDate && hasDate && <span className="ra-date">{fmt(x.date)}</span>}</span></div>}
             </div>
           </>);

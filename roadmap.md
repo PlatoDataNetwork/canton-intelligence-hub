@@ -162,3 +162,4 @@
 - [x] Social destinations recorded (LinkedIn profile + Infiniti Page, Facebook, Telegram @infinitimarkets, X @infinitisignals)
 - [ ] Social agent posting (hourly) — blocked on: images, Grok/xAI key, publishing-capable connections
 - [x] Research cards (/app/research): date & time stamp in lower-right corner
+- [x] Research cards: date top-right, numeric format

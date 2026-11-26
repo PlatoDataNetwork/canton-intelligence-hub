@@ -31,5 +31,5 @@ export const Route = createFileRoute("/app/research/")({
 
 function ResearchPage() {
   const { data } = useSuspenseQuery(researchQuery);
-  return <ResearchArchive items={data} title="Canton Research." footDate={false} card="feed" footLabel="Canton Signals" />;
+  return <ResearchArchive items={data} title="Canton Research." footDate={false} card="feed" footLabel="Canton Signals" stampTop />;
 }
