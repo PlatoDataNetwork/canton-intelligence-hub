@@ -24,3 +24,13 @@ describe("Signals V2 rules", () => {
     expect(needsReview("High", "Single source")).toBe(false);
   });
 });
+
+import { parseSitemap } from "./intel";
+describe("parseSitemap", () => {
+  it("keeps only direct posts under the prefix in the URL fragment", () => {
+    const xml = `<urlset><url><loc>https://x.io/insights/blog/a-post</loc><lastmod>2026-06-24T07:59:43Z</lastmod></url><url><loc>https://x.io/insights/blog</loc></url><url><loc>https://x.io/about</loc></url></urlset>`;
+    const out = parseSitemap(xml, "https://x.io/sitemap.xml#/insights/blog/");
+    expect(out.map((i) => i.url)).toEqual(["https://x.io/insights/blog/a-post"]);
+    expect(out[0]!.title).toBe("A post");
+  });
+});

@@ -40,6 +40,19 @@ export function parseFeed(body: string, base: string): { kind: "rss" | "atom" | 
   }
   return { kind: null, items: [] };
 }
+/** Sitemap endpoint for sites without a feed: the URL fragment names the path prefix to keep (e.g. sitemap.xml#/insights/blog/). */
+export function parseSitemap(body: string, base: string): FeedEntry[] {
+  if (!/<urlset[\s>]/i.test(body)) return [];
+  let prefix = "/";
+  try { prefix = decodeURIComponent(new URL(base).hash.slice(1)) || "/"; } catch { /* keep root */ }
+  return [...body.matchAll(/<url>([\s\S]*?)<\/url>/g)].map(([, x]) => {
+    const url = strip(tag(x!, "loc"));
+    let path = ""; try { path = new URL(url).pathname; } catch { /* skip */ }
+    const slug = path.slice(prefix.length).replace(/\/$/, "");
+    const title = slug.replace(/-+/g, " ").replace(/^./, (c) => c.toUpperCase());
+    return { url, title, summary: "", published_at: iso(strip(tag(x!, "lastmod"))), _ok: path.startsWith(prefix) && slug.length > 0 && !slug.includes("/") };
+  }).filter((i) => i._ok).map(({ _ok, ...i }) => i).filter(ok);
+}
 const ok = (i: FeedEntry) => i.url.startsWith("http") && !!i.title;
 
 /** Feed addresses the page itself advertises, then common conventions to test. Never trusted until parsed. */

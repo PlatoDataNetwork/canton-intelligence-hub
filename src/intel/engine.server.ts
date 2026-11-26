@@ -4,7 +4,9 @@ import { supabaseAdmin } from "@/integrations/supabase/client.server";
 import { feedSlug } from "@/lib/feed-slug";
 import { hashId } from "@/research/feed-sync.server";
 import FEED_SOURCES from "@/research/feed-sources.json";
-import { CANTON_RX, CATEGORIES, canonicalUrl, feedCandidates, hostOf, isGithub, needsReview, parseFeed, verificationOf } from "./intel";
+import { CANTON_RX, CATEGORIES, canonicalUrl, feedCandidates, hostOf, isGithub, needsReview, parseFeed, parseSitemap, verificationOf } from "./intel";
+/** Sources whose every post is rewritten and published, even when it is not about Canton. */
+export const FULL_COVERAGE = new Set(["hypernative"]);
 import { deliverMissingArticles } from "./feed-delivery.server";
 import { MAX_BODY_LINKS, limitBodyLinks, readOriginal, type SourceLink } from "./source-links";
 
@@ -83,7 +85,8 @@ export async function collect(batch = 15) {
     const next = new Date(now.getTime() + e.interval_minutes * 60_000).toISOString();
     try {
       const r = await get(e.url, 2500);
-      const items = parseFeed(r.text, e.url).items.filter((i) => !isGithub(i.url) && (e.intel_sources?.priority === "P0" || CANTON_RX.test(`${i.title} ${i.summary}`)));
+      const parsed = e.kind === "sitemap" ? parseSitemap(r.text, e.url) : parseFeed(r.text, e.url).items;
+      const items = parsed.filter((i) => !isGithub(i.url) && (e.intel_sources?.priority === "P0" || FULL_COVERAGE.has(e.source_id) || CANTON_RX.test(`${i.title} ${i.summary}`)));
       const cutoff = now.getTime() - 14 * 86400_000;
       const rows = items.filter((i) => !i.published_at || Date.parse(i.published_at) > cutoff).slice(0, 30).map((i) => {
         const canon = canonicalUrl(i.url);
@@ -147,7 +150,8 @@ export async function processItems(request: Request, opts: { resume?: boolean; b
     const o = originals[i];
     const full = o && o.text.length > (it.summary || "").length + 200 ? `\nOriginal article:\n${o.text}` : "";
     const links = cited[i]?.length ? `\nCited links:\n${cited[i]!.map((l) => `- ${l.text}: ${l.url}`).join("\n")}` : "\nCited links: none";
-    return `${i + 1}. Source: ${it.intel_sources?.name}\nPublished: ${it.published_at ?? "unknown"}\nTitle: ${it.title}\nDetails: ${(it.summary || "").slice(0, 900)}\nURL: ${it.url}${full}${links}`;
+    const full_ = FULL_COVERAGE.has(it.source_id) ? "\nEditorial note: Canton Signals covers this source in full; treat this item as relevant." : "";
+    return `${i + 1}. Source: ${it.intel_sources?.name}${full_}\nPublished: ${it.published_at ?? "unknown"}\nTitle: ${it.title}\nDetails: ${(it.summary || "").slice(0, 900)}\nURL: ${it.url}${full}${links}`;
   }).join("\n\n");
   let out: AiOut[] = [];
   try {
@@ -165,7 +169,7 @@ export async function processItems(request: Request, opts: { resume?: boolean; b
   for (const [i, it] of (items as any[]).entries()) {
     const o = out.find((x) => x.n === i + 1);
     if (o?.body) o.body = capWords(limitBodyLinks(o.body, cited[i] ?? [], it.url), BRIEFING_MAX_WORDS);
-    if (!o?.relevant || !o.headline || !o.body) { rejected++; await db.from("intel_items").update({ status: "rejected", relevance: "unrelated" }).eq("id", it.id); continue; }
+    if (!(o?.relevant || FULL_COVERAGE.has(it.source_id)) || !o?.headline || !o?.body) { rejected++; await db.from("intel_items").update({ status: "rejected", relevance: "unrelated" }).eq("id", it.id); continue; }
     const pri = it.intel_sources?.priority ?? "P1";
     const v = verificationOf(pri, it.title, recent ?? [], it.source_id);
     const impact = o.impact && ["High", "Medium", "Low"].includes(o.impact) ? o.impact : "Medium";
