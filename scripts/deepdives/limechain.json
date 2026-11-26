@@ -1,0 +1,157 @@
+{
+  "name": "LimeChain",
+  "tagline": "Build, Explore, and Expand Your Onchain Vision",
+  "sector": "Consulting & Engineering",
+  "desc": "Blockchain engineering and consulting firm building Canton applications, Daml workflows, and institutional digital-asset infrastructure.",
+  "og_sub": "Canton Foundation membership, Daml engineering, validator operations, and Lime Institutional",
+  "summary": [
+    "LimeChain is a blockchain consulting and engineering company serving protocol teams, enterprises, financial institutions, and application developers. Its official website spans core protocol engineering, smart contracts, tokenization, applications, design, and development tooling. Canton is one supported ecosystem within a broader multichain practice rather than the company’s sole technology platform or a separately disclosed business segment. [1]",
+    "The company says it began in 2017 with four friends. Its Canton service page advertises more than 290 delivered projects and over eight years of blockchain experience, while its June 12, 2026 Lime Institutional announcement cites more than 300 projects. These are company claims from different pages and dates, not audited production deployments or a Canton-specific count. The opened primary sources do not establish revenue, funding, ownership percentages, or a reliable current headcount. [2][3][4]",
+    "Canton’s ecosystem directory lists LimeChain as a Canton Foundation member and service provider. Its own materials offer Daml engineering, institutional applications, tokenization, wallet integration, and consulting; the core-protocol page additionally says it runs Canton validators. Foundation developer records identify employees contributing across token standards, Daml tooling, and package lifecycle discussions. The evidence supports an engineering-and-operations role, not a verified Super Validator appointment. [3][5][6][7]"
+  ],
+  "profile": [
+    [
+      "Name",
+      "LimeChain [1]"
+    ],
+    [
+      "Founded",
+      "2017, according to the official company story. [2]"
+    ],
+    [
+      "Headquarters",
+      "Not established in the opened primary company pages; no unsupported location is assigned."
+    ],
+    [
+      "Tagline",
+      "Build, Explore, and Expand Your Onchain Vision [1]"
+    ],
+    [
+      "Scale",
+      "Company claims 290+ projects on its Canton services page and 300+ in its June 2026 institutional announcement; neither is Canton-only. [3][4]"
+    ],
+    [
+      "Funding / ownership",
+      "Current financing, ownership details, and profitability were not disclosed in the reviewed sources."
+    ],
+    [
+      "Canton role",
+      "Foundation member and service provider; company reports validator operations; named employees participate in SIGs. [5][6][7]"
+    ],
+    [
+      "Links",
+      "Official website: https://limechain.tech/ [1]"
+    ]
+  ],
+  "canton": [
+    "The Canton ecosystem entry describes LimeChain as combining strategic consulting with hands-on engineering, from use-case definition and architecture through production and support. It explicitly connects the firm’s broader blockchain background with practical Daml and Canton knowledge. The listing is evidence of membership and service-provider classification, but does not specify the original joining date, a board appointment, or an exclusive relationship with Digital Asset. [5]",
+    "The Canton development page is explicit about what clients can procure: institution-focused applications, Daml smart contracts, real-world asset tokenization, financing and DeFi systems, wallet and custody integration, and architecture consulting. It describes a dedicated Canton team and milestone-based delivery. These are offered capabilities and engagement claims. They are not proof that each product category has a disclosed named production client on Canton. [3]",
+    "The core-protocol services page states that LimeChain runs validators on Canton and Solana. This provides stronger operating context than an ecosystem logo alone, but it is still a first-party statement. No validator identity, operating scale, rewards total, or uptime record was verified in this research. Running a validator should not be upgraded to Super Validator status, which is a different role requiring its own supporting record. [6]",
+    "The Foundation SIG directory and supplied company contacts place Ivaylo Bakalov in token standards, Hristiyan Georgiev in Daml tooling and package lifecycle, and Georgi Radev in package lifecycle discussions. Those areas fit the company’s advertised implementation work: application developers need consistent token interfaces, maintainable Daml code, and coordinated package deployment. SIG participation is collaborative technical involvement rather than formal committee voting authority. [7]",
+    "No opened source identifies a particular LimeChain-branded Canton financial application with independently reported assets or transaction volumes. That is an important distinction for evaluating its role. LimeChain is documented as a builder and implementation partner whose clients may own the deployed products. The absence of public project metrics limits attribution; it does not establish that the company has no confidential clients or operating deployments. [3][5]"
+  ],
+  "business": [
+    "LimeChain’s business is framed around technical delivery rather than a balance-sheet asset product. The website offers project engineering, consulting, and continuing support across chains. Its core-protocol page describes choosing among an advisory sprint, fixed scope, or embedded team after understanding the work. These engagement types imply different delivery responsibilities, but no standard prices or contract margins are published in the reviewed materials. [1][6]",
+    "The most significant opened 2026 corporate announcement is Lime Institutional, introduced on June 12 as a specialized division for financial institutions entering digital assets. The announcement emphasizes involving senior consultants, engineers, and architects from the first engagement and introducing a proprietary AI-assisted LIME Diagnostic framework. It names Nick Todorov as CEO of Lime Institutional. The page is an announcement of positioning and methodology, not a funding round or financial-results release. [4]",
+    "The institutional announcement cites complex procurement, risk committees, regulatory context, and integration with legacy banking and enterprise software. This is a useful description of the target customer problem: a functioning tokenization product requires more than a contract deployment. However, claims about delivery expertise and the portfolio size remain company assertions. No conversion rates, signed pipeline, average implementation duration, or revenue attributable to the new division are established. [4]",
+    "The tokenization service page says LimeChain built Project Diamond with Coinbase Asset Management. That is a specific company-claimed delivery reference, but it should not be mislabeled a Canton deployment or used to assign Coinbase assets to LimeChain’s own balance sheet. The same page emphasizes legal-rights alignment, eligibility, custody, settlement, reporting, corporate actions, and redemption. These functions explain the implementation scope without supplying independently audited customer economics. [8]"
+  ],
+  "technology": [
+    "LimeChain’s smart-contract services distinguish Daml for Canton from Solidity for EVM networks and Rust for Solana. The page describes defining invariants, documenting administrative powers and upgrade paths, testing, review, and deployment rehearsals. These are published engineering practices, not guarantees that every delivered contract is free of vulnerabilities. A Canton implementation must still scope application permissions and workflow visibility correctly; general security language cannot replace a project-specific threat model. [9]",
+    "The tokenization workflow begins with mapping the asset, eligible holders, target markets, and lifecycle events, then translating advisers’ legal constraints into product rules. LimeChain distinguishes internally built components from third-party custody, KYC, payments, and transfer agency. That separation matters because blockchain code does not itself supply legal title, regulatory authorization, or independent custody. A complete workflow needs the off-chain and on-chain responsibilities to remain aligned after issuance. [8]",
+    "For core protocols, the company describes consensus, execution, storage, networking, client software, failure testing, and staged releases. Its stated process includes measuring targets and testing partitions and misbehaving peers. Combined with its Canton validator statement, this establishes a claimed infrastructure competency alongside application engineering. The materials do not demonstrate that LimeChain authored Canton’s consensus protocol or owns the underlying network technology, and no such attribution is made here. [6]"
+  ],
+  "products": [
+    [
+      "Canton application engineering",
+      "Institutional applications and Daml workflows, plus wallet, custody, and legacy-system integrations. [3]"
+    ],
+    [
+      "RWA tokenization delivery",
+      "Asset lifecycle infrastructure spanning issuance, eligibility, transfer restrictions, settlement, servicing, and redemption. [8]"
+    ],
+    [
+      "Core protocol development",
+      "Engineering services for blockchain clients and infrastructure; the firm says it operates Canton and Solana validators. [6]"
+    ],
+    [
+      "Lime Institutional / LIME Diagnostic",
+      "June 2026 institutional-services initiative with a company-described AI-assisted diagnostic framework. [4]"
+    ]
+  ],
+  "partners": {
+    "intro": [
+      "Public references need to be classified carefully. A network membership, a technical contribution, and a client project are different relationships. The opened sources provide one specific tokenization project reference and a clear Canton ecosystem classification, but not a complete verified list of Canton customers. Neither relationship should be expanded into a claim that LimeChain manages partners’ assets or controls their production systems. [5][8]"
+    ],
+    "rows": [
+      [
+        "Canton Foundation",
+        "Listed as a Foundation member; employees participate in developer SIGs. [5][7]"
+      ],
+      [
+        "Coinbase Asset Management",
+        "LimeChain says it built Project Diamond with the firm; this source does not identify the project as a Canton deployment. [8]"
+      ],
+      [
+        "Hedera",
+        "Core-protocol page describes a technical partnership and open-source contributions, illustrating multichain experience rather than a Canton-only practice. [6]"
+      ],
+      [
+        "Institutional implementation clients",
+        "Target customers include financial institutions and enterprise teams; specific Canton contracts and commercial terms were not disclosed. [3][4]"
+      ]
+    ]
+  },
+  "people_intro": [
+    "The official company story says LimeChain began with four friends in 2017 but does not identify all founders in its accessible text. Rather than reconstructing the founding group from inconsistent biographies, this report limits named executive attribution to the reviewed announcement: Nick Todorov is described there as CEO of Lime Institutional. The supplied Canton people are technical contributors whose group affiliations should not be treated as evidence of company-wide executive titles. [2][4][7]"
+  ],
+  "leaders": [
+    [
+      "Nick Todorov",
+      "CEO of Lime Institutional, as identified in June 2026 [4]"
+    ]
+  ],
+  "analysis": {
+    "strengths": "The documented breadth is relevant to institutional projects that span application logic, integration, and operations. Dedicated Canton service descriptions, Daml language coverage, validator experience claimed by the firm, and developer-group participation provide several distinct signals of engagement. The tokenization lifecycle explanation also recognizes responsibilities beyond minting a token. These are evidence-based capabilities, not a quantified competitive ranking or proof of every advertised production outcome. [3][6][7][8][9]",
+    "risks": "Delivery firms can be difficult to assess when named deployments, revenues, and customer concentration are not disclosed. Broad project counts cover multiple chains and project types, so they should not be used as Canton adoption statistics. Security and regulatory language on marketing pages also requires project-level validation. The institutional division’s launch does not establish profitable growth, a completed procurement pipeline, or independently verified effectiveness of its proprietary diagnostic framework. [3][4][9]",
+    "watch": "Useful next disclosures would include named Canton production case studies, clear responsibility matrices for custody and application administration, independent security reviews, and evidence of repeat institutional engagements. Dated membership or validator records could also tighten the operating history. These are research priorities rather than forecasts; the existing evidence establishes participation and offered services more clearly than commercial scale or deployment-level results. [3][5][6][8]"
+  },
+  "sources": [
+    [
+      "LimeChain — Official website (undated)",
+      "https://limechain.tech/"
+    ],
+    [
+      "LimeChain — About us and company story (undated)",
+      "https://limechain.tech/about-us"
+    ],
+    [
+      "LimeChain — Canton Network Development Services (undated)",
+      "https://limechain.tech/canton-network-development-services"
+    ],
+    [
+      "LimeChain — Announcing Lime Institutional (June 12, 2026)",
+      "https://limechain.tech/blog/announcing-lime-institutional-limechains-new-division-for-financial-institutions-entering-the-world-of-digital-assets"
+    ],
+    [
+      "Canton Ecosystem — LimeChain (undated)",
+      "https://www.cantonecosystem.com/ecosystem/limechain"
+    ],
+    [
+      "LimeChain — Core Protocol Development (undated)",
+      "https://limechain.tech/solutions/protocol-engineering/core-protocol-development"
+    ],
+    [
+      "Canton Foundation — Special Interest Groups directory (undated)",
+      "https://raw.githubusercontent.com/canton-foundation/canton-dev-fund/main/sig-directory.md"
+    ],
+    [
+      "LimeChain — RWA Tokenization and Digital Asset Infrastructure (undated)",
+      "https://limechain.tech/solutions/end-to-end-tech-development/rwa-tokenization"
+    ],
+    [
+      "LimeChain — Smart Contract Development (undated)",
+      "https://limechain.tech/solutions/end-to-end-tech-development/smart-contract-development"
+    ]
+  ]
+}

@@ -1,0 +1,156 @@
+{
+  "name": "Proof Group",
+  "tagline": "We partner with builders of the most important technologies of our era.",
+  "sector": "Investment & Infrastructure",
+  "desc": "Digital-asset investment firm operating Canton infrastructure, public data tooling, and enterprise connectivity services.",
+  "og_sub": "Canton Super Validator, Cantonscan, node services, and tokenomics governance",
+  "summary": [
+    "Proof Group combines digital-asset investing with hands-on infrastructure operations. Its website describes backing new networks, operating validators, supplying liquidity, and connecting founders with institutional users. It names Aptos, Sui, Ondo, Farcaster, Lightspark, Karak, and Allium among builders it partnered with at inception. These are company-reported relationships, not a complete audited investment portfolio or evidence of present ownership in every named business. [1]",
+    "Founded by Noah Jessop in 2021, Proof Group manages funds with liquid and private investments, according to its June 2025 Canton announcement. Its website places the firm in Menlo Park and describes ten-year funds and a long-term investment horizon. The reviewed sources do not disclose assets under management, fund commitments, current revenue, or infrastructure profitability. Its economic scale therefore cannot be inferred from the prominence of its portfolio names. [1][2]",
+    "Canton’s ecosystem directory identifies Proof Group as a Super Validator, Canton Foundation member, and service provider offering node-as-a-service connectivity. Its most visible public contribution is Cantonscan, the explorer formally announced on June 4, 2025. Chris Matturri also appears on the Foundation’s Tokenomics Committee roster as a voting representative and technology-and-operations liaison, giving the firm a documented policy role alongside infrastructure operations. [2][3][4]"
+  ],
+  "profile": [
+    [
+      "Name",
+      "Proof Group [1]"
+    ],
+    [
+      "Founded",
+      "2021; founded by Noah Jessop, according to the Canton-hosted announcement. [2]"
+    ],
+    [
+      "Headquarters",
+      "Menlo Park, California, as described by the firm. [1]"
+    ],
+    [
+      "Tagline",
+      "We partner with builders of the most important technologies of our era. [1]"
+    ],
+    [
+      "Scale",
+      "Liquid and private investment funds; no verified AUM or revenue disclosed in reviewed sources. [2]"
+    ],
+    [
+      "Funding / ownership",
+      "Investment-fund business; reviewed sources do not establish management-company ownership or fund sizes. [1][2]"
+    ],
+    [
+      "Canton role",
+      "Super Validator, Foundation member, service provider, explorer builder, and tokenomics committee representation. [2][3][4]"
+    ],
+    [
+      "Links",
+      "Official website: https://proofgroup.xyz/ [1]"
+    ]
+  ],
+  "canton": [
+    "The ecosystem listing establishes Proof Group’s infrastructure and membership classifications, but does not supply an original joining date. This distinction matters: a current directory entry is evidence of a listed role, not a dated admission record. No additional board seat or specific Super Validator reward allocation is asserted here because the reviewed documents do not establish either. [3]",
+    "On April 10, 2025, Canton published a Buildcast featuring Proof Group’s Chris and Kyle demonstrating an on-chain data explorer. The description explicitly framed the tool as exposing useful network information while maintaining Canton’s privacy properties. The subsequent June 4 release is the formal launch announcement, so the earlier demonstration and later announcement should not be confused with contradictory product launch dates. [5][2]",
+    "The June announcement describes balance histories, validator connections and performance, actor profiles, and a live activity feed. Its opening language broadly mentions transfers and governance, but its detailed feature list labels burn monitoring, transfers and tokenomics, governance proposals, and app subscriptions as coming soon. This report treats those items as launch-time roadmap statements rather than verified delivery of every capability. [2]",
+    "Matturri’s committee role is independently visible in the Foundation roster. The committee reviews incentives, validator and Featured App requests, Super Validator proposals, and tokenomics policy. That creates a concrete link between Proof Group’s operational experience and network-level economic decisions. Committee participation should not be read as unilateral decision-making authority, ownership of Canton, or control over applications operated by other organizations. [4]",
+    "The commercial connectivity angle complements the public explorer. Canton Nodes markets a free rate-limited API, dedicated RPC access, and enterprise infrastructure for exchanges and financial institutions. These services address access and integration, whereas the explorer addresses observability. The reviewed pages do not quantify Proof Group’s Canton customer count, commercial contract values, or share of total validator infrastructure. [3][6]"
+  ],
+  "business": [
+    "The firm’s stated model extends beyond writing venture checks. It says it operates infrastructure for itself and large institutions and funds, provides ecosystem liquidity, and helps founders connect with organizations that may use their products. These activities create several potential economic channels, but the website does not provide a revenue split. Investment returns, operating fees, and liquidity economics should therefore remain separate analytical categories rather than being combined into an invented recurring-revenue figure. [1]",
+    "Canton Nodes publishes an Experiment tier at no charge, a Prototype tier advertised at $899 monthly with 200,000 requests, and a custom-priced Professional tier. The Professional description includes dedicated infrastructure, support, integrations, and on-premise options. These are vendor-published offer terms, not realized average contract values. Pricing can change, and published request allowances do not demonstrate actual usage, paid subscribers, or service-level performance. [6]",
+    "Proof Group also describes purchasing distressed technology and infrastructure companies, sometimes through bankruptcy. This is supported by historical reporting: Fortune identified Proof Group as a member of Fahrenheit, the consortium selected in the Celsius auction in May 2023. That report concerns the successful bid and proposed restructuring at that time; it does not by itself establish the eventual structure, current ownership, or realized financial return of that investment. [1][7]",
+    "The strongest dated 2025 operating evidence is the Canton explorer announcement and preceding demonstration. The current website also links a public Hyperliquid archive RPC service, illustrating that Proof Group’s infrastructure activity is not limited to Canton. No independently verified 2025–2026 financial statements were found among the opened sources. The absence of those disclosures limits comparisons with listed infrastructure providers or managers reporting audited assets under management. [1][2][5]"
+  ],
+  "technology": [
+    "Cantonscan is described as proprietary technology adapted to Canton’s privacy-preserving structure. An explorer in this setting should not be equated with a universal public copy of institutional transactions. The Buildcast specifically couples network insights with privacy, and the launch release describes particular visible data categories. The supported conclusion is that the product makes selected network information easier to inspect, not that it exposes every business workflow on Canton. [2][5]",
+    "Canton Nodes describes public API access, dedicated RPC endpoints, distributed infrastructure, monitoring, failover protection, and custom integrations. These are operator claims about product design and services. They were not validated through load tests, incident records, or a customer audit in this research. Its public example queries the round of latest data, offering a concrete illustration of a data-access interface rather than only a generic infrastructure marketing description. [6]"
+  ],
+  "products": [
+    [
+      "Cantonscan",
+      "Canton explorer announced in June 2025, with launch-time network activity and participant views and additional roadmap features. [2]"
+    ],
+    [
+      "Canton infrastructure services",
+      "Ecosystem-listed node-as-a-service offering for firms connecting to Canton. [3]"
+    ],
+    [
+      "Canton Nodes API / RPC",
+      "Advertised free public endpoint, paid dedicated access, and custom enterprise deployments. Published prices are vendor claims. [6]"
+    ],
+    [
+      "Investment and ecosystem operations",
+      "Liquid and private investments combined with validator operations, liquidity provision, and institutional introductions. [1][2]"
+    ]
+  ],
+  "partners": {
+    "intro": [
+      "The relevant relationships span investments, network participation, and a historical restructuring consortium. Their categories differ materially: being a portfolio builder, technology collaborator, or consortium participant does not establish the same commercial rights. The reviewed materials do not identify a complete list of paying Canton infrastructure customers or authorize treating all named organizations as customers. [1][2][7]"
+    ],
+    "rows": [
+      [
+        "Digital Asset / Canton",
+        "Hosted the explorer demonstration and published its formal launch announcement; Digital Asset’s Eric Saraniecki commented on the project. [2][5]"
+      ],
+      [
+        "Canton Foundation",
+        "Foundation membership appears in the ecosystem directory; Matturri appears on the tokenomics roster. [3][4]"
+      ],
+      [
+        "Aptos, Sui, Ondo, Farcaster, Lightspark, Karak, Allium",
+        "Company-listed early builder relationships; current holdings and investment sizes are not disclosed. [1]"
+      ],
+      [
+        "Fahrenheit consortium",
+        "Fortune reported Proof Group’s participation in the successful Celsius auction consortium in May 2023. [7]"
+      ]
+    ]
+  },
+  "people_intro": [
+    "The website says Jessop founded Proof Group after selling Honeyminer to Core Scientific and working on Facebook’s digital-currency project. It describes team experience at Goldman Sachs, CME, and early crypto institutions without assigning every background to a named executive. The June 2025 announcement identifies Matturri as Head of Infrastructure. Those published biographies support an investment-and-operations positioning, but are not a substitute for a complete organizational chart. [1][2]"
+  ],
+  "leaders": [
+    [
+      "Noah Jessop",
+      "Founder [1][2]"
+    ],
+    [
+      "Chris Matturri",
+      "Head of Infrastructure, as identified in June 2025 [2]"
+    ]
+  ],
+  "analysis": {
+    "strengths": "The clearest evidenced strength is the combination of capital allocation, operator services, and network-specific tooling. A publicly accessible explorer can help users inspect selected activity, while connectivity services support firms integrating with Canton. The Foundation committee roster adds a documented governance channel. These complementary activities are more concrete evidence of ecosystem involvement than a portfolio logo alone, although their individual profitability is not disclosed. [1][2][3][4]",
+    "risks": "Financial opacity prevents a reliable assessment of business resilience or dependence on investment returns versus infrastructure fees. An explorer’s selective visibility also creates interpretation risk: visible network metrics should not automatically be extrapolated to all private institutional activity. Finally, the explorer announcement contains roadmap language, and vendor claims about reliability should not be mistaken for independently verified operating outcomes. [1][2][5][6]",
+    "watch": "Useful follow-up evidence would include dated delivery of the launch roadmap, customer adoption disclosures, transparent API service-level reporting, and public records of material governance decisions involving infrastructure or incentives. These are diligence questions, not forecasts. The Foundation’s committee remit provides a practical place to track policy developments, while product documentation and announcements can establish whether proposed functionality has actually shipped. [2][4][6]"
+  },
+  "sources": [
+    [
+      "Proof Group — Official website (undated)",
+      "https://proofgroup.xyz/"
+    ],
+    [
+      "Canton — Proof Group Launches First-Ever Canton Block Explorer (June 4, 2025)",
+      "https://www.canton.network/canton-network-press-releases/proof-group-launches-first-ever-canton-block-explorer"
+    ],
+    [
+      "Canton Ecosystem — Proof Group (undated)",
+      "https://www.cantonecosystem.com/ecosystem/proof-group"
+    ],
+    [
+      "Canton Foundation — Tokenomics Committee roster (undated)",
+      "https://intro.canton.foundation/committee-tokenomics.html"
+    ],
+    [
+      "Canton — Buildcast Ep. 5 with Proof Group (April 10, 2025)",
+      "https://www.canton.network/blog/canton-buildcast-ep5-with-proofgroup"
+    ],
+    [
+      "Canton Nodes — RPC and API services and pricing (undated)",
+      "https://cantonnodes.com/"
+    ],
+    [
+      "Fortune — Celsius turns to Fahrenheit to oversee bankruptcy exit (May 25, 2023)",
+      "https://fortune.com/crypto/2023/05/25/celsius-fahrenheit-crypto-bankruptcy-auction/"
+    ],
+    [
+      "Canton Foundation — Special Interest Groups directory (undated)",
+      "https://raw.githubusercontent.com/canton-foundation/canton-dev-fund/main/sig-directory.md"
+    ]
+  ]
+}

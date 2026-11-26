@@ -1,0 +1,165 @@
+{
+  "name": "BitSafe (CBTC)",
+  "tagline": "Decentralized infrastructure for limitless finance.",
+  "sector": "Digital Assets & Decentralization",
+  "desc": "Canton asset and infrastructure developer behind CBTC, BETH, and open-source Decentralization Manager tooling.",
+  "og_sub": "CBTC Bitcoin collateral, threshold attestation, Decentralization Manager, and Canton integrations",
+  "summary": [
+    "BitSafe builds institutional assets and decentralization infrastructure on Canton. Its flagship CBTC represents Bitcoin on the network, while the current website also markets BETH for ETH exposure and Decentralization Manager for shared control of Canton parties. The website identifies the operator as DLC-Link, Inc. doing business as BitSafe. That first-party legal disclosure is used here rather than inconsistent entity descriptions in third-party ecosystem summaries. [1]",
+    "CBTC is described by BitSafe as a one-for-one Bitcoin-backed token secured through distributed attestors and FROST threshold signatures. The company says users hold the Canton token non-custodially while underlying Bitcoin is controlled through a threshold arrangement. The distinction matters: user control of the token does not mean the reserve Bitcoin is spendable by the token holder alone. Reserve security and redemption still depend on the documented attestor architecture. [2]",
+    "A Canton-hosted article dated August 5, 2025 states that CBTC was live and identifies Kiln and Figment as attestation-node examples. The current offering extends beyond the wrapper to open-source tooling for co-validation, shared approvals, and operating decentralized parties. Reviewed sources do not establish audited revenue, total funding, current reserves, or live assets under management. Product architecture is better documented than financial scale. [1][3][4]"
+  ],
+  "profile": [
+    [
+      "Name",
+      "BitSafe; official website identifies DLC-Link, Inc. dba BitSafe as operator. [1]"
+    ],
+    [
+      "Founded",
+      "A separate founding date for the BitSafe brand was not established in opened primary sources."
+    ],
+    [
+      "Headquarters",
+      "Not established by the opened primary sources."
+    ],
+    [
+      "Tagline",
+      "Decentralized infrastructure for limitless finance. [1]"
+    ],
+    [
+      "Scale",
+      "CBTC and BETH are marketed assets; independently verified current backing totals and revenue were not established. [1][2]"
+    ],
+    [
+      "Funding / ownership",
+      "Reviewed primary sources do not disclose complete funding or ownership details."
+    ],
+    [
+      "Canton role",
+      "Asset developer, attestor-network coordinator, decentralization tooling supplier, and SIG participant through named personnel. [1][3][8]"
+    ],
+    [
+      "Links",
+      "Official website: https://bitsafe.finance/ [1]"
+    ]
+  ],
+  "canton": [
+    "The August 2025 Canton article provides a dated milestone for live CBTC availability, but is authored by a BitSafe product manager. It is therefore a first-party product explanation hosted by the network, not an independent custody audit. Its statements about institutional utility, privacy, and economic participation should be read in that context. An exact original admission date or a Foundation board appointment is not established by these materials. [3]",
+    "CBTC gives Canton applications a Bitcoin-linked asset for potential trading, lending, margin, and collateral workflows. The commercial rationale is to combine Bitcoin exposure with Canton’s permissioned transaction visibility and programmable settlement. These are described uses and capabilities, not proof that every listed institutional workflow already has significant production volume. The underlying Bitcoin reserve remains on Bitcoin while CBTC circulates within Canton applications. [2][3]",
+    "BitSafe says CBTC complies with CIP-56. Canton describes CIP-56 as an interface standard for balances, transfers, and transaction history, with features for privacy and regulated workflows. Interface compliance can reduce integration friction for wallets and venues, but it does not itself certify reserve sufficiency, redemption availability, credit quality, or the legal enforceability of an asset holder’s claim. Those are separate diligence questions. [2][6]",
+    "Decentralization Manager broadens the company’s network role. Its documentation defines a Decentralized Party as a Canton party jointly hosted and governed by independent participants while retaining a stable party ID. The software coordinates topology, package distribution, peers, governance, and workflows. This addresses application and operator control, not only the act of issuing a Bitcoin wrapper, and makes the infrastructure relevant to other assets and governed financial applications. [4]",
+    "The Foundation’s SIG directory identifies BitSafe personnel in decentralized attestor and multisignature discussions, DeFi and liquidity, token standards, and governance modeling. The supplied context includes Aki Balogh, Ferenc Fabian, Gabija Tuinaite, and Robert Tera. Working-group involvement is not equivalent to a Foundation board seat, formal committee voting rights, or Super Validator status. None of those additional roles is inferred here. [8]"
+  ],
+  "business": [
+    "The current site presents three lines: decentralized assets, Decentralization Manager, and decentralization services. Its services description includes advisory work, custom builds, matching applications with node operators, and data services after launch. This suggests an asset-plus-engineering proposition, but the reviewed pages do not publish a revenue breakdown, standard consulting rates, annual recurring revenue, or customer concentration. An open-source software component should not automatically be treated as a paid software subscription business. [1]",
+    "The company’s CBTC onboarding guide shows that institutional deployment requires more than buying a token ticker. It lists a Canton participant node, credentials, a party ID, relevant Daml packages, and a minter credential for minting and burning. The registrar issues that credential during onboarding. This is evidence of controlled issuance access; it should not be confused with a promise that any anonymous user can immediately mint or redeem without eligibility checks. [5]",
+    "The August 2025 article describes credential-based economic participation, including minter and holder categories. Such arrangements are distinct from Bitcoin’s own price performance and from a guaranteed yield on a reserve asset. The current website warns that Canton Coin incentives are set by the network and can change. No promotional reward rate is adopted here as a durable return assumption, and no company revenue is inferred from gross protocol incentives. [1][3]",
+    "By the current website presentation, the strategy includes BETH and reusable infrastructure as well as CBTC. The site says Decentralization Manager has been used by CBTC, BETH, and Alpend and says it has been audited by Quantstamp. These are company claims; this research did not inspect the underlying audit report or verify deployed-version coverage. The company’s evolving product breadth is visible, but its commercial contribution remains undisclosed. [1]"
+  ],
+  "technology": [
+    "FROST distributes signing authority across attestors rather than giving a single operator the complete private key. BitSafe describes withdrawals as requiring a threshold to produce a standard Schnorr signature and deposits as using Taproot-compatible Bitcoin addresses. The documentation explicitly bases security on an honest-majority assumption for the attestor network. Claims that the arrangement eliminates custody or bridge risk should therefore not be repeated literally: it changes the trust and failure model rather than removing every risk. [2]",
+    "Decentralization Manager allows governed changes to members and approval thresholds, encrypted peer workflows over Noise, Daml package distribution and comparison, and governed action execution. Documentation also describes signing through local participant vaults or AWS KMS and automated CIP-104 reward-coupon assignment. Each organization controls its own node, authentication, local state, and upgrades. A workflow coordinator’s role ends with the workflow and does not confer permanent control of the shared party. [4]",
+    "The developer quick start describes a Rust SDK and warns that APIs have no formal versioning policy, with breaking changes communicated through a changelog. That is a material integration caveat for institutions expecting stable interfaces. It also separates active setup time from Bitcoin confirmation time. Cross-network issuance consequently has operational dependencies beyond Canton settlement itself, including Bitcoin confirmation, credential provisioning, node configuration, and the availability of the attestor process. [5]"
+  ],
+  "products": [
+    [
+      "CBTC",
+      "BitSafe-described 1:1 Bitcoin-backed Canton asset using FROST threshold-controlled reserves and CIP-56 interfaces. [2]"
+    ],
+    [
+      "BETH",
+      "Company-marketed 1:1 ETH-backed asset on Canton with threshold-controlled issuance and redemption. [1]"
+    ],
+    [
+      "Decentralization Manager",
+      "Open-source software for shared party hosting, governance, approvals, and node coordination. [4][7]"
+    ],
+    [
+      "Decentralization Services",
+      "Advisory, custom development, operator matching, and operational data services described by BitSafe. [1]"
+    ]
+  ],
+  "partners": {
+    "intro": [
+      "The best-supported collaborators are infrastructure operators named in the launch explanation and the ecosystem platforms on which the software depends. These relationships should not be conflated with reserve guarantees. An attestor’s participation is a technical role; it does not establish unlimited liability for holders, a government guarantee, or an independently verified minimum reserve ratio. Current operator composition should be checked separately before deployment. [2][3]"
+    ],
+    "rows": [
+      [
+        "Kiln",
+        "Named as a decentralized attestation-node example in the August 2025 CBTC article. [3]"
+      ],
+      [
+        "Figment",
+        "Also named as an attestation-node example; exact current voting weights are not disclosed there. [3]"
+      ],
+      [
+        "Canton Network",
+        "Settlement and smart-contract environment for CBTC and decentralized-party applications. [2][4]"
+      ],
+      [
+        "Quantstamp",
+        "BitSafe’s website claims an audit of Decentralization Manager; report scope was not independently checked here. [1]"
+      ]
+    ]
+  },
+  "people_intro": [
+    "The current official website names Aki Balogh as co-founder and CEO, Jesse Eisenberg as co-founder and CTO, Gabi Tuinaite as Head of Product, Kadeem Clarke as Director of Marketing, and Anna Matusova as VP of Finance. The team presentation supports a mix of engineering, product, and finance functions. Biographical details and historical employment are not expanded beyond the opened sources, and the supplied Canton contacts remain separately attributed to their documented working groups. [1][8]"
+  ],
+  "leaders": [
+    [
+      "Aki Balogh",
+      "Co-Founder & CEO [1]"
+    ],
+    [
+      "Jesse Eisenberg",
+      "Co-Founder & CTO [1]"
+    ],
+    [
+      "Gabi Tuinaite",
+      "Head of Product [1]"
+    ],
+    [
+      "Anna Matusova",
+      "VP of Finance [1]"
+    ]
+  ],
+  "analysis": {
+    "strengths": "BitSafe addresses both a usable asset and the infrastructure required to distribute control over it. CBTC documentation, a developer quick start, and a public repository provide concrete implementation evidence. The reusable decentralized-party model could serve workflows beyond wrapped Bitcoin, but that is a capability assessment, not a forecast of market share. Published APIs and explicit operating boundaries improve the basis for technical diligence. [2][4][5][7]",
+    "risks": "Threshold reserve control still depends on sufficient honest and available operators, correct software, and functioning cross-network processes. Company claims of 1:1 backing and audit completion were not independently validated against live reserve balances or audit reports here. API instability is expressly disclosed. Incentive changes, liquidity fragmentation, legal redemption terms, and the distinction between token control and reserve control are important diligence topics, not risks extinguished by Canton privacy. [1][2][5]",
+    "watch": "Priority evidence includes current reserve attestations, redemption terms, attestor composition and thresholds, audit scope against deployed code, and dated integration announcements from actual venues or applications. Stable API versioning would also matter for institutional adoption. These are verification gaps rather than accusations of a shortfall, and no yield, adoption rate, or financial outcome is projected from the available materials. [1][2][4][5]"
+  },
+  "sources": [
+    [
+      "BitSafe — Official products, team, and operator disclosures (undated)",
+      "https://bitsafe.finance/"
+    ],
+    [
+      "BitSafe Docs — CBTC architecture (undated)",
+      "https://docs.bitsafe.finance/product-suite/assets/cbtc/"
+    ],
+    [
+      "Canton / BitSafe — CBTC Launch on Canton Network (August 5, 2025)",
+      "https://www.canton.network/blog/cbtc-launch-on-canton-network-wrapped-bitcoin-as-institutional-grade-collateral"
+    ],
+    [
+      "BitSafe Docs — Decentralization Manager overview (undated)",
+      "https://docs.bitsafe.finance/decentralization-manager"
+    ],
+    [
+      "BitSafe Docs — CBTC Quick Start and API stability disclaimer (undated)",
+      "https://docs.bitsafe.finance/developers/cbtc-quick-start/"
+    ],
+    [
+      "Canton — What is CIP-56? (October 2, 2025)",
+      "https://www.canton.network/blog/what-is-cip-56-a-guide-to-cantons-token-standard"
+    ],
+    [
+      "DLC-link GitHub — Decentralization Manager repository (undated)",
+      "https://github.com/DLC-link/decentralization-manager"
+    ],
+    [
+      "Canton Foundation — Special Interest Groups directory (undated)",
+      "https://raw.githubusercontent.com/canton-foundation/canton-dev-fund/main/sig-directory.md"
+    ]
+  ]
+}

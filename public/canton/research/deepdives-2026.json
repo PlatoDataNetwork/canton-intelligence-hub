@@ -1,5 +1,65 @@
 [
   {
+    "id": "send-deep-dive",
+    "title": "Send: The Future Of Money",
+    "desc": "Consumer-facing financial application ecosystem spanning Base payments and Canton wallets, multisignature accounts, swaps, and stablecoin distribution.",
+    "kind": "Infiniti Deep Dive",
+    "sector": "Wallets & Payments",
+    "date": "November 26, 2026",
+    "author": "Infiniti Research",
+    "file": "research/send-deep-dive.article.html",
+    "wordCount": 2175,
+    "time": "4:30 AM"
+  },
+  {
+    "id": "limechain-deep-dive",
+    "title": "LimeChain: Build, Explore, and Expand Your Onchain Vision",
+    "desc": "Blockchain engineering and consulting firm building Canton applications, Daml workflows, and institutional digital-asset infrastructure.",
+    "kind": "Infiniti Deep Dive",
+    "sector": "Consulting & Engineering",
+    "date": "November 26, 2026",
+    "author": "Infiniti Research",
+    "file": "research/limechain-deep-dive.article.html",
+    "wordCount": 2115,
+    "time": "4:30 AM"
+  },
+  {
+    "id": "bitsafe-deep-dive",
+    "title": "BitSafe (CBTC): Decentralized infrastructure for limitless finance.",
+    "desc": "Canton asset and infrastructure developer behind CBTC, BETH, and open-source Decentralization Manager tooling.",
+    "kind": "Infiniti Deep Dive",
+    "sector": "Digital Assets & Decentralization",
+    "date": "November 26, 2026",
+    "author": "Infiniti Research",
+    "file": "research/bitsafe-deep-dive.article.html",
+    "wordCount": 2180,
+    "time": "4:30 AM"
+  },
+  {
+    "id": "blockdaemon-deep-dive",
+    "title": "Blockdaemon: Powering Institutional Blockchain Infrastructure",
+    "desc": "Institutional blockchain infrastructure provider supplying Canton validator operations, API access, and self-hosted wallet technology.",
+    "kind": "Infiniti Deep Dive",
+    "sector": "Institutional Infrastructure",
+    "date": "November 26, 2026",
+    "author": "Infiniti Research",
+    "file": "research/blockdaemon-deep-dive.article.html",
+    "wordCount": 2054,
+    "time": "4:30 AM"
+  },
+  {
+    "id": "proof-group-deep-dive",
+    "title": "Proof Group: We partner with builders of the most important technologies of our era.",
+    "desc": "Digital-asset investment firm operating Canton infrastructure, public data tooling, and enterprise connectivity services.",
+    "kind": "Infiniti Deep Dive",
+    "sector": "Investment & Infrastructure",
+    "date": "November 26, 2026",
+    "author": "Infiniti Research",
+    "file": "research/proof-group-deep-dive.article.html",
+    "wordCount": 1998,
+    "time": "4:30 AM"
+  },
+  {
     "id": "intellecteu-deep-dive",
     "title": "IntellectEU (CatalyX): Where Innovation Meets Expertise",
     "desc": "IntellectEU supplies financial technology integration and the CatalyX suite for Canton infrastructure, Daml application delivery and institutional operations.",

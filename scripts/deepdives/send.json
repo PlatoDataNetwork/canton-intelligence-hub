@@ -1,0 +1,185 @@
+{
+  "name": "Send",
+  "tagline": "The Future Of Money",
+  "sector": "Wallets & Payments",
+  "desc": "Consumer-facing financial application ecosystem spanning Base payments and Canton wallets, multisignature accounts, swaps, and stablecoin distribution.",
+  "og_sub": "Canton Wallet, Send Safe, Pool Party, CUSD, and disclosed validator migration",
+  "summary": [
+    "Send develops a non-custodial payments and wallet ecosystem that combines consumer-oriented account access with digital-asset services. Its website distinguishes the Send App on Base from Send Canton Wallet, Pool Party, and CUSD on Canton. Passkeys and human-readable Sendtags are central to its usability proposition. This is not a claim that every product, asset, or transaction in the broader Send ecosystem operates on Canton. [1]",
+    "The company’s published timeline begins with the SEND token in 2023 and describes Sendtags, Base adoption, passkeys, and Canton expansion over subsequent years. It reports 20,000 Sendtags claimed as a 2024 milestone. That is a company-claimed username registration measure, not verified current active users or paying customers. The opened sources do not establish total funding, audited revenue, current headcount, or a current headquarters. [2]",
+    "Its documented Canton products include private transfers, multisignature accounts, an AMM called Pool Party, and CUSD distribution. The company says it added a second Canton validator in August 2025. A support article updated November 20, 2026 also discloses that Canton Wallet had been offline and moved to a new validator. This operational event is material context for a product whose value depends on accessible, reliable wallet hosting. [3][4][5]"
+  ],
+  "profile": [
+    [
+      "Name",
+      "Send; public legal disclosures reference Send Foundation and Send Inc. [1]"
+    ],
+    [
+      "Founded",
+      "Public product timeline starts in 2023; separate incorporation date not verified. [2]"
+    ],
+    [
+      "Headquarters",
+      "Not established in the opened primary sources."
+    ],
+    [
+      "Tagline",
+      "The Future Of Money [1]"
+    ],
+    [
+      "Scale",
+      "20,000 Sendtags claimed in 2024, according to the company; not a current active-user measure. [2]"
+    ],
+    [
+      "Funding / ownership",
+      "No complete funding, ownership, or audited financial disclosure established in opened sources."
+    ],
+    [
+      "Canton role",
+      "Wallet and app developer, validator operator by company account, stablecoin distributor, and developer SIG participant. [3][7]"
+    ],
+    [
+      "Links",
+      "Official website: https://send.it/ [1]"
+    ]
+  ],
+  "canton": [
+    "Send’s published history describes a founding validator role in 2025, while its Canton strategy article says a second validator was added in August that year. These are company-reported milestones. Neither statement alone establishes Super Validator status, Foundation board representation, or a formal tokenomics committee vote. Its documented developer-group participation is separately visible in the Foundation SIG directory and should not be conflated with those governance roles. [2][3][7]",
+    "Pool Party’s launch announcement describes swaps among CC, CUSD, and USDCx, liquidity provision across three pairs, and a route for USDC on Ethereum to become USDCx on Canton. The product documentation says Pool Party launched in February 2026 and uses an automated-market-maker model. The claim that it was Canton’s first AMM comes from Send and is not treated here as an independently established ranking. [4][8]",
+    "Launch access was not described as universally immediate. The announcement offered priority invites to verified Send users meeting specified conditions, with other users joining a waitlist. Current documentation describes permissionless trading, while the historical launch had staged onboarding. Those statements concern different aspects and periods of access. The source evidence should not be compressed into a blanket claim that every user had unrestricted launch-day access. [4][8]",
+    "Send Safe adds shared control of Canton assets through signing thresholds and per-signer passkeys. Its documentation describes proposing transfers, adding or removing signers, and modifying approval thresholds through a quorum. This is a treasury-control function distinct from a personal wallet login. It remains necessary to understand recovery, signer availability, and the governance rules rather than assuming biometric access alone makes an account operationally resilient. [6]",
+    "The November 2026 support notice says Canton Wallet was back online after moving to a new validator. Users were asked to approve a one-time hosting change with their passkey; the company said party IDs and assets stayed unchanged and some incoming transfers would not resume until approval. The article does not establish a fund loss or an exploit, and neither is inferred. It does establish a disruption and a user-dependent migration step. [5]"
+  ],
+  "business": [
+    "Send presents an ecosystem rather than a single wallet: the mobile app, card, Canton wallet, shared accounts, swaps, stablecoin, and SEND token have different functions. The official website says Send is not a bank, broker-dealer, investment adviser, or custodian. It also says SEND does not represent equity, ownership, voting rights, or a claim on revenue or assets. Token participation should therefore not be modeled as a shareholder interest in the operating organization. [1]",
+    "CUSD’s issuer is Brale, according to Send’s product FAQ and legal disclosures. Brale is described as responsible for compliance, minting, redemption, and reserve management, while Send distributes CUSD and does not custody the reserves. The website claims one-for-one USD-denominated backing and monthly attestations, but this research did not inspect those reserve reports. The stablecoin’s scale cannot be inferred from the availability of a wallet or trading pair. [9]",
+    "Send’s product materials describe incentives, trading fees for liquidity providers, and other participation mechanisms. Those flows need not equal revenue retained by Send. Its legal disclosures explicitly warn that rewards may change or stop and that returns are not guaranteed. Savings products are described as exposed to underlying DeFi protocol risks and without deposit insurance. No wallet, token, or stablecoin is treated here as equivalent to an insured bank deposit. [1]",
+    "The most concrete 2026 developments in the opened sources are Pool Party’s launch, the broader Canton product strategy, and the disclosed validator migration. None provides an audited income statement, customer acquisition cost, retained-user cohort, or consolidated fee revenue. Send’s registered-user or Sendtag milestones and ecosystem incentives can describe distribution efforts, but they are insufficient to establish sustainable unit economics or profitable consumer adoption. [2][3][4][5]"
+  ],
+  "technology": [
+    "The user interface replaces repeated use of raw wallet addresses and seed phrases with passkeys and Sendtags. Send’s website presents this as a usability and self-custody improvement. Canton provides the permissioned visibility model for the Canton-native products, while Base remains relevant to the broader payments app. A unified brand and interface do not mean the two networks share identical privacy, settlement, recovery, or asset-issuance assumptions. [1]",
+    "Send Safe documentation describes quorum approvals, visible policies and pending transactions, and confidential Canton settlement. A shared account remains in draft until required participants join and setup completes. Threshold changes and signer removal require an existing quorum. Those rules can reduce unilateral control, but the resulting safety depends on signer independence, correct configuration, and available recovery arrangements. The documentation establishes the proposed control model rather than a guarantee against all loss. [6]",
+    "The validator migration notice illustrates a Canton-specific operational distinction: a user’s party identifier can remain the same while hosting participants change. The support flow identifies the new and old participants and requires passkey approval. That is not described as a normal token transfer and carries no migration fee according to Send. The case shows why non-custodial signing and uninterrupted service availability are related but separate attributes. [5]"
+  ],
+  "products": [
+    [
+      "Send App",
+      "Consumer payments and savings interface; the official FAQ identifies Base as its operating network. [1]"
+    ],
+    [
+      "Send Canton Wallet",
+      "Canton asset management and confidential transfers using passkey access. [1][5]"
+    ],
+    [
+      "Send Safe",
+      "Threshold-controlled shared accounts on Canton with multiple approving signers. [6]"
+    ],
+    [
+      "Pool Party",
+      "Canton AMM for supported assets, liquidity provision, and USDC-to-USDCx onboarding. [4][8]"
+    ],
+    [
+      "CUSD distribution",
+      "Brale-issued dollar stablecoin distributed through the Send ecosystem; reserve management is attributed to Brale. [9]"
+    ],
+    [
+      "Send Connect / Asset Relayer",
+      "Listed components of the broader Canton product strategy; implementation details were not independently evaluated here. [3]"
+    ]
+  ],
+  "partners": {
+    "intro": [
+      "The clearest relationships are infrastructure dependencies and the stablecoin issuance arrangement. These should not be merged into an assertion that every named network or issuer guarantees Send’s products. Circle-related USDCx functionality, Brale’s CUSD role, and Canton’s settlement services have different responsibilities. The opened sources do not establish a complete partner-contract inventory or commercial revenue-sharing percentages. [1][4][9]"
+    ],
+    "rows": [
+      [
+        "Brale",
+        "Identified by Send as CUSD issuer and manager of minting, redemption, compliance, and reserves. [9]"
+      ],
+      [
+        "Canton Network",
+        "Settlement environment for Canton Wallet, Send Safe, Pool Party, and CUSD. [1][3]"
+      ],
+      [
+        "Base",
+        "Network used by the Send App according to the official FAQ. [1]"
+      ],
+      [
+        "Circle xReserve / USDCx",
+        "Pool Party’s launch announcement identifies USDCx as USDC-backed through Circle xReserve; no separate contractual partnership was verified. [4]"
+      ]
+    ]
+  },
+  "people_intro": [
+    "Send’s team documentation names Ethen as CEO, Allen as CTO, Brandon as CIO, Erick as Executive Councilor, and Bill as CFO. It describes Allen’s engineering work at AdLibertas and SendNodes, Brandon’s enterprise-healthcare and DevOps experience, and Erick’s prior Coinbase and AWS roles. The supplied Canton directory context identifies Allen Eubank, Brandon Young, and Erick Ho for technical participation. These biographical claims remain attributed to the published team documentation. [7][10]"
+  ],
+  "leaders": [
+    [
+      "Ethen",
+      "Chief Executive Officer, as listed in team documentation [10]"
+    ],
+    [
+      "Allen",
+      "Chief Technology Officer [10]"
+    ],
+    [
+      "Brandon",
+      "Chief Information Officer [10]"
+    ],
+    [
+      "Erick",
+      "Executive Councilor [10]"
+    ],
+    [
+      "Bill",
+      "Chief Financial Officer [10]"
+    ]
+  ],
+  "analysis": {
+    "strengths": "Send has a coherent distribution proposition: make Canton’s infrastructure accessible through familiar account access, payments, shared treasury controls, and swaps. Product documentation and a dated AMM launch give substance beyond a broad consumer-finance vision. Explicit issuer and custody disclosures also make important responsibility boundaries visible. These are qualitative strengths, not evidence of a verified market-leading user count, deep liquidity, or profitable growth. [1][4][6][9]",
+    "risks": "The disclosed outage and user-approved validator migration show that operational accessibility matters even with non-custodial signing. Stablecoin, AMM, bridge, and DeFi savings risks remain distinct from account authentication. Company-wide traction metrics are limited, and token rewards may obscure underlying retention or fee generation. Send’s legal disclosures warn that incentives are discretionary and products are not insured bank deposits; promotional privacy language should not be read as exemption from legal obligations. [1][2][5]",
+    "watch": "Useful next evidence would include a detailed operational postmortem, uptime and recovery arrangements, active-user retention without subsidies, independent security-review scope, and current issuer reserve reports. Liquidity depth and realized trading volumes would clarify Pool Party adoption better than launch availability alone. These are diligence questions rather than claims of a specific deficiency, loss, or future return. [4][5][6][9]"
+  },
+  "sources": [
+    [
+      "Send — Official website, network FAQ, and legal disclosures (undated)",
+      "https://send.it/"
+    ],
+    [
+      "Send — About and product timeline (undated)",
+      "https://send.it/about"
+    ],
+    [
+      "Send — Why Send Is Building on Canton Network (2026)",
+      "https://send.it/blogs/why-send-is-building-on-canton-network"
+    ],
+    [
+      "Send — Pool Party Is Live: Swap, Earn, and Bridge (2026)",
+      "https://send.it/blogs/pool-party-is-live---swap-earn-bridge-on-canton-network"
+    ],
+    [
+      "Send Support — Canton Wallet security upgrade: 10 November 2026 (updated November 20, 2026)",
+      "https://support.send.app/en/articles/18329297-canton-wallet-security-upgrade-10-november-2026"
+    ],
+    [
+      "Send Docs — Send Safe (undated)",
+      "https://info.send.it/docs/send-safe/safe"
+    ],
+    [
+      "Canton Foundation — Special Interest Groups directory (undated)",
+      "https://raw.githubusercontent.com/canton-foundation/canton-dev-fund/main/sig-directory.md"
+    ],
+    [
+      "Send Docs — Pool Party overview (undated)",
+      "https://info.send.it/docs/pool-party/overview"
+    ],
+    [
+      "Send — CUSD stablecoin and issuer FAQ (undated)",
+      "https://send.it/product/cusd-stablecoin"
+    ],
+    [
+      "Send Docs — Team (undated)",
+      "https://info.send.it/docs/welcome/team"
+    ]
+  ]
+}
