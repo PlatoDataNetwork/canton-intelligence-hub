@@ -1,0 +1,153 @@
+{
+  "name": "BNY",
+  "tagline": "The Digital Revolution",
+  "sector": "Banking and asset servicing",
+  "desc": "Global financial services group linking institutional fund servicing and bank deposits with digital-asset infrastructure.",
+  "og_sub": "Tokenized MMF records, digital deposits and Canton investment",
+  "summary": [
+    "BNY is the corporate brand of The Bank of New York Mellon Corporation, a New York-headquartered financial services company listed on the NYSE under BK. Its institutional activities include asset servicing, liquidity and collateral services, and investment management. Its relevance to Canton comes from operational integrations, an investment in Digital Asset and Foundation governance, not from a claim that its entire custody franchise has moved onto a public blockchain. [1][3][7]",
+    "BNY reported $55.8 trillion in assets under custody and/or administration and $2.1 trillion in assets under management as of June 30, 2025. A later release reported $57.8 trillion and $2.1 trillion, respectively, at September 30, 2025. These company-reported measures have different meanings and must not be added together as a single tokenization balance. Neither figure measures assets on Canton or BNY’s corporate balance sheet. [1][2]",
+    "In July 2025, BNY and Goldman Sachs announced mirrored tokenization of selected money market fund holdings using BNY’s LiquidityDirect and Digital Assets platforms with GS DAP. In December 2025, Digital Asset announced BNY as a strategic investor. BNY then launched an on-chain deposit representation capability in January 2026 on its own private, permissioned blockchain. These are connected strategic developments but are not the same product or network deployment. [1][2][3]"
+  ],
+  "profile": [
+    [
+      "Name",
+      "The Bank of New York Mellon Corporation; corporate brand BNY. [1]"
+    ],
+    [
+      "Founded",
+      "Bank of New York heritage dates to 1784; not the incorporation date of the current holding company. [5]"
+    ],
+    [
+      "Headquarters",
+      "New York City. [1]"
+    ],
+    [
+      "Tagline",
+      "The Digital Revolution — title of BNY’s published research, not a verified corporate slogan. [9]"
+    ],
+    [
+      "Scale",
+      "Company-reported $57.8 trillion custody/administration and $2.1 trillion AUM at September 30, 2025. [2]"
+    ],
+    [
+      "Funding / ownership",
+      "Publicly listed, NYSE: BK. [1]"
+    ],
+    [
+      "Canton role",
+      "Digital Asset investor, connected institutional workflows and Foundation board participation. [1][3][7]"
+    ],
+    [
+      "Links",
+      "https://www.bny.com"
+    ]
+  ],
+  "canton": [
+    "The July 23, 2025 fund announcement described connectivity between BNY’s LiquidityDirect service and Goldman Sachs’ GS DAP through BNY’s Digital Assets platform. Clients could subscribe and redeem selected MMFs while corresponding holdings were represented through mirrored records on GS DAP, which uses Digital Asset technology. BNY remained responsible for official books, records and settlements within existing approved guidelines. A mirror record is not a replacement for the underlying legal fund share. [1]",
+    "The initial managers named were BlackRock, BNY Investments Dreyfus, Federated Hermes, Fidelity Investments and Goldman Sachs Asset Management. Their participation is evidence of a defined launch cohort, not evidence that every fund managed by those institutions is tokenized or transferable across the public network. The release described collateral utility and greater transferability as future opportunities rather than asserting unrestricted secondary-market use at launch. [1]",
+    "Digital Asset’s December 4, 2025 announcement identified BNY, iCapital, Nasdaq and S&P Global as new strategic investors. The reviewed release did not disclose BNY’s individual investment amount or ownership percentage. An equity investment in Digital Asset is not equivalent to ownership of the Canton Network, a purchase of Canton Coin or a commitment to route all BNY business through Canton. [3]",
+    "BNY’s January 9, 2026 deposit capability operates on a private, permissioned blockchain. It creates digital book entries representing existing demand deposit claims while traditional systems continue recording client balances. The announcement includes ecosystem commentary, but that does not establish that these deposits were generally available as native assets on the public Canton Network. Network interoperability should be verified separately for each workflow. [2]",
+    "The supplied people directory identifies Patrick Corker as BNY’s Foundation board representative. Foundation governance is a separate layer from product operation and strategic investing. The Foundation itself explains that it coordinates Super Validators and operates a node for members; membership alone does not verify a distinct BNY Super Validator deployment, reward allocation or application operating status. [7][8]"
+  ],
+  "business": [
+    "BNY’s tokenization strategy is rooted in institutional services rather than a new retail distribution channel. Money market funds, cash balances and collateral are already central to treasury operations. Adding digital records can potentially make those instruments easier to coordinate across platforms, while preserving the regulated service relationships and accounting systems clients already use. The relevant commercial question is whether clients use the functionality repeatedly and pay for incremental services. [1][2]",
+    "The MMF initiative retains conventional subscriptions, redemptions and official records while adding a programmable representation layer. This is an incremental adoption model: institutions can experiment with token utility without immediately replacing their entire operating environment. It also creates an important limitation for analysts: the existence of a mirror token does not prove the asset can be freely pledged, transferred or liquidated in every external application. [1]",
+    "The January 2026 deposit launch initially focuses on collateral and margin workflows. BNY described rules-based near-real-time cash movement as a future objective. Talos separately described support for the initiative and characterized the tokens as representations of existing bank deposits rather than a new form of money. Neither announcement provides a Canton-specific revenue line, public-network settlement balance or independently measured liquidity saving. [2][6]"
+  ],
+  "technology": [
+    "The fund architecture separates the official position from its digital representation. LiquidityDirect supplies fund access, BNY’s Digital Assets platform supplies integration, and GS DAP maintains the mirrored token record. This arrangement makes record reconciliation and authority over changes central operational questions. Tokenization is useful only if the representation remains synchronized with the legally authoritative holding and its servicing events. [1]",
+    "Deposit tokenization similarly leaves the underlying claim against the bank intact. BNY says traditional systems continue supporting regulatory reporting and accounting integrity. These deposits should not be casually described as stablecoins, public-network bearer cash or central bank money. The broader technology objective is programmable coordination across institutional workflows, while the actual permissions and transfer capabilities depend on the specific platform and participating institutions. [2][6]"
+  ],
+  "products": [
+    [
+      "LiquidityDirect",
+      "Institutional MMF access platform connected to the mirrored-token solution. [1]"
+    ],
+    [
+      "Digital Assets platform",
+      "Integration layer for the fund-record and deposit initiatives. [1][2]"
+    ],
+    [
+      "Tokenized deposit capability",
+      "Private-ledger representation of participating clients’ demand deposit balances. [2]"
+    ]
+  ],
+  "partners": {
+    "intro": [
+      "The announced relationships cover distinct functions: technology, investment, fund management and institutional connectivity. They do not establish that each partner offers the same products or assumes the same legal obligations. [1][3]"
+    ],
+    "rows": [
+      [
+        "Goldman Sachs",
+        "GS DAP technology and collaboration on mirrored MMF records. [1]"
+      ],
+      [
+        "Digital Asset",
+        "Technology ecosystem provider and recipient of BNY’s strategic investment. [3]"
+      ],
+      [
+        "Five initial fund managers",
+        "BlackRock, Dreyfus, Federated Hermes, Fidelity and Goldman Sachs Asset Management. [1]"
+      ],
+      [
+        "Talos",
+        "Described support for BNY’s tokenized deposit initiative. [6]"
+      ]
+    ]
+  },
+  "people_intro": [
+    "BNY’s July 2025 announcement quotes Laide Majiyagbe as global head of liquidity, financing and collateral, framing tokenized MMF records as a bridge between conventional finance and digital infrastructure. The supplied people record separately identifies Patrick Corker’s Foundation governance role; the automatically generated people table should remain the source for that affiliation. [1][7]"
+  ],
+  "leaders": [
+    [
+      "Laide Majiyagbe",
+      "Global Head of Liquidity, Financing and Collateral, as identified in July 2025"
+    ]
+  ],
+  "analysis": {
+    "strengths": "BNY can connect existing institutional cash and fund workflows with digital representations rather than building distribution from scratch. Named fund managers and retained official records make the launch more concrete than an undifferentiated tokenization ambition. Its investment also demonstrates strategic alignment with Digital Asset. [1][3]",
+    "risks": "Private-ledger functionality is easily overstated as public-network availability. Mirror records require reconciliation and do not automatically create legal transferability or collateral eligibility. The cited sources do not establish public Canton deposit liquidity, BNY-specific network revenue or realized financial benefits. [1][2]",
+    "watch": "Track which fund shares and deposit balances become usable in documented cross-platform transactions, under what legal terms and with what recurring volume. Separately monitor official-record authority, redemption conditions, counterparties and operational availability. Large custody balances are context, not a substitute for these adoption measures. [1][2][4]"
+  },
+  "sources": [
+    [
+      "BNY — Tokenized Money Market Funds Solution (July 23, 2025)",
+      "https://www.bny.com/corporate/global/en/about-us/newsroom/company-news/bny-and-goldman-sachs-launch-tokenized-money-market-funds-solution.html"
+    ],
+    [
+      "BNY — Digital Cash Capabilities (January 9, 2026)",
+      "https://www.bny.com/corporate/global/en/about-us/newsroom/company-news/bny-extends-digital-cash-capabilities-for-institutional-clients.html"
+    ],
+    [
+      "Digital Asset — Strategic Investments from BNY and others (December 4, 2025)",
+      "https://blog.digitalasset.com/press-release/digital-asset-announces-strategic-investments-from-bny-icapital-nasdaq-and-sp-global"
+    ],
+    [
+      "BNY — Always-On Connected Financial Markets (October 13, 2026)",
+      "https://www.bny.com/corporate/global/en/institute/driving-towards-always-on-connected-programmable-markets.html"
+    ],
+    [
+      "BNY — A Brief History of the Bank of New York",
+      "https://www.bny.com/assets/corporate/documents/pdf/a-brief-history.pdf"
+    ],
+    [
+      "Talos — BNY tokenized deposits (accessed November 26, 2026)",
+      "https://www.talos.com/insights/talos-joins-bnys-tokenized-deposit-initiative-to-support-real-time-always-on-settlement"
+    ],
+    [
+      "Canton Foundation — About the Foundation",
+      "https://canton.foundation/about-the-foundation/"
+    ],
+    [
+      "Canton Foundation — Join the Foundation",
+      "https://canton.foundation/join-the-foundation/"
+    ],
+    [
+      "BNY — The Digital Revolution (November 2025)",
+      "https://www.bny.com/assets/corporate/documents/pdf/insights/bny-digital-revolution.pdf"
+    ]
+  ],
+  "date": "November 26, 2026",
+  "time": "4:30 AM"
+}

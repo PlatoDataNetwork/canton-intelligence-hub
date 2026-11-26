@@ -1,0 +1,161 @@
+{
+  "name": "HSBC",
+  "tagline": "Opening up a world of opportunity",
+  "sector": "Banking",
+  "desc": "International banking group developing digital securities and tokenized deposit workflows, including Canton pilots.",
+  "og_sub": "Orion, tokenized deposits and corporate treasury pilots",
+  "summary": [
+    "HSBC is an international banking group whose digital-assets activities span securities issuance and bank-issued digital cash. Its stated purpose is “opening up a world of opportunity.” For Canton research, the important distinction is between the bank’s own infrastructure, controlled public-network simulations and later multi-party pilot transactions. Those categories have different evidentiary weight and should not be presented as one universal production service. [1][3][5][9]",
+    "HSBC reported that Orion had supported more than US$3.5 billion in digitally native bond issuance by February 12, 2026. That cumulative company-claimed issuance measure is not assets under management, an outstanding token balance or public Canton transaction volume. The same announcement concerned the UK Treasury’s selection of Orion for the Digital Gilt Instrument pilot, not confirmation that the planned gilt had already been issued. [1]",
+    "HSBC’s April 2026 Canton work simulated tokenized deposit issuance, transfer and atomic settlement. In October 2026, HSBC and partners announced an Uber treasury pilot using tokenized deposits to buy Franklin Templeton tokenized money market funds through Tradeweb and Fireblocks on Canton. The latter is a more specific multi-party use case, but it remains described as a pilot rather than unrestricted service availability for all clients. [2][3]"
+  ],
+  "profile": [
+    [
+      "Name",
+      "HSBC; the October treasury pilot names HSBC Bank USA, N.A. [2]"
+    ],
+    [
+      "Founded",
+      "More than 160 years of history, according to HSBC’s strategy materials. [10]"
+    ],
+    [
+      "Headquarters",
+      "London-based banking group; the reviewed project announcements involve multiple legal entities. [1][2]"
+    ],
+    [
+      "Tagline",
+      "Opening up a world of opportunity. [9]"
+    ],
+    [
+      "Scale",
+      "Orion issuance above US$3.5 billion by February 2026, according to HSBC. [1]"
+    ],
+    [
+      "Funding / ownership",
+      "Established banking group, not a standalone Canton startup. [1][10]"
+    ],
+    [
+      "Canton role",
+      "Digital-asset applications, tokenized deposit pilots and Foundation governance. [2][3][7]"
+    ],
+    [
+      "Links",
+      "https://www.hsbc.com"
+    ]
+  ],
+  "canton": [
+    "HSBC’s ecosystem entry identifies it as an Orion provider and a participant in Canton-based pilots, with connections to applications such as HKEX Synapse. This establishes a technology and institutional ecosystem relationship, but it does not mean every Orion deployment uses the public Canton Network. A technology family, a private deployment and a public-network application are different architectural claims. [6]",
+    "The April 13, 2026 network announcement explicitly described a pilot simulating issuance, transfer and atomic settlement of HSBC’s Tokenised Deposit Service on Canton. Ledger Insights reported that the bank’s previous service used private infrastructure and that this exercise was its first public-blockchain TDS pilot. The word “simulated” is essential: the reviewed account does not establish a general production deposit balance on Canton in April. [3][4]",
+    "On October 30, 2026, HSBC announced a pilot with Uber, Franklin Templeton, Tradeweb and Fireblocks. Uber used HSBC tokenized deposits to purchase tokenized MMF holdings through delivery-versus-payment transactions on Canton. The release also described partial liquidation, including over a weekend. Those details demonstrate a corporate treasury workflow rather than only isolated token transfers. [2]",
+    "The business problem is the tradeoff between holding liquid operational cash and earning yield on invested balances. HSBC says the pilot showed potential to reduce idle cash buffers while preserving liquidity access. The announcement does not quantify an independently verified improvement in Uber’s yield, working capital or cost of capital. It also does not establish that redemption and bank payment services are universally available outside business hours for all users. [2]",
+    "The supplied Canton people record identifies John O’Neill as HSBC’s Foundation board representative. Governance involvement should be kept distinct from application functionality and validator operation. The Foundation describes a member-governed structure and a node it operates for members; those statements alone do not establish HSBC’s own Super Validator deployment. [7][8]"
+  ],
+  "business": [
+    "HSBC’s digital-assets strategy combines the securities and payments sides of institutional finance. Orion supports digitally native bond issuance, while tokenized deposits concern commercial bank money. Bringing the two into coordinated transactions could be useful to issuers, investors and corporate treasurers, but these products have different legal claims, operating rules and risk exposures. A bond token and a bank deposit token should not be treated as interchangeable instruments. [1][2]",
+    "The UK Treasury’s February 2026 choice of Orion for DIGIT is a significant platform mandate. HSBC framed the project as a way to explore faster securities issuance and settlement. Selection is not the same as a completed sovereign issuance or an award of every supporting market function. The cited announcement describes an intended pilot and prior Orion issuance experience, rather than realized economics from the future gilt transaction. [1]",
+    "The Uber initiative adds an identifiable corporate treasury use case. Tradeweb supplied the investment execution channel, Franklin Templeton the tokenized MMF instrument, Fireblocks infrastructure and HSBC the tokenized deposit component. That division of responsibilities matters because the bank cannot by itself determine every fund, custody or execution rule. The reviewed sources disclose neither recurring client volume nor Canton-specific revenue, and they provide no basis for estimating those figures. [2]"
+  ],
+  "technology": [
+    "Atomic delivery versus payment links the asset and cash legs so that the intended exchanges complete together. In the October pilot, deposits represented the bank-money side and tokenized MMFs represented the investment side. Coordinated settlement can reduce timing mismatch, but it does not remove the fund’s investment risk, the bank’s credit risk or requirements for client eligibility, authorization and compliant transaction processing. [2][3]",
+    "The deposit service should not be confused with a stablecoin or central bank currency. The reviewed reporting describes tokenized deposits as representations of fiat balances within bank infrastructure. The critical implementation questions are where the authoritative deposit record sits, who may hold and transfer the representation and how it converts into ordinary payment liquidity. Public-network connectivity does not by itself make a bank liability permissionless. [3][4]"
+  ],
+  "products": [
+    [
+      "HSBC Orion",
+      "Digital-assets platform used for digitally native securities issuance and selected for the DIGIT pilot. [1]"
+    ],
+    [
+      "Tokenised Deposit Service",
+      "Bank deposit representation capability tested on public Canton in a simulation. [3][4]"
+    ],
+    [
+      "Corporate treasury pilot",
+      "Canton workflow linking deposit cash and tokenized MMF investment for Uber. [2]"
+    ]
+  ],
+  "partners": {
+    "intro": [
+      "The October 2026 announcement identifies a coordinated pilot with distinct product and infrastructure providers. It does not disclose a permanent commercial joint venture or a generally available package with identical terms for every corporate client. [2]"
+    ],
+    "rows": [
+      [
+        "Uber",
+        "Named corporate treasury pilot client. [2]"
+      ],
+      [
+        "Franklin Templeton",
+        "Provider of the tokenized MMF investment instrument. [2]"
+      ],
+      [
+        "Tradeweb",
+        "Execution channel for the tokenized fund transactions. [2]"
+      ],
+      [
+        "Fireblocks",
+        "Infrastructure used in the Canton pilot workflow. [2]"
+      ],
+      [
+        "HM Treasury",
+        "Selected Orion as platform provider for the DIGIT pilot. [1]"
+      ]
+    ]
+  },
+  "people_intro": [
+    "HSBC’s DIGIT announcement quotes Patrick George as global head of markets and securities services. The project’s people record separately supplies John O’Neill’s Foundation board affiliation. These roles connect banking and securities expertise with digital-market development, but they should not be used to imply personal responsibility for every implementation or regulatory decision. [1][7]"
+  ],
+  "leaders": [
+    [
+      "Patrick George",
+      "Global Head of Markets & Securities Services, as identified in February 2026"
+    ]
+  ],
+  "analysis": {
+    "strengths": "HSBC can address the cash and securities sides of tokenized workflows, and the Uber pilot names a concrete corporate user and investment process. Orion’s issuance history provides evidence of digital-securities experience beyond a single public-network experiment. [1][2]",
+    "risks": "Simulated settlement, pilot completion and commercial rollout are different milestones. The public material does not quantify recurring usage, realized customer savings or Canton-specific earnings. Operational access to bank money and fund redemptions may remain subject to legal, eligibility and timing constraints even when transfers can occur on-chain. [2][3][4]",
+    "watch": "Monitor whether the Uber workflow becomes a documented commercial service, with published eligibility, operating hours and redemption rules. Check DIGIT issuance separately from the platform award. More useful adoption metrics would include recurring client activity, actual invested balances and verified liquidity benefits rather than the number of pilot partners. [1][2]"
+  },
+  "sources": [
+    [
+      "HSBC — Orion awarded DIGIT platform mandate (February 12, 2026)",
+      "https://www.hsbc.com/news-and-views/news/media-releases/2026/hsbc-orion-awarded-digit-platform-mandate"
+    ],
+    [
+      "HSBC USA — Uber on-chain liquidity and settlement pilot (October 30, 2026)",
+      "https://www.about.us.hsbc.com/newsroom/press-releases/uber-completes-pilot-of-a-first-ever-on-chain-liquidity-and-settlement-solution-on-a-public-network"
+    ],
+    [
+      "Canton — HSBC completes tokenised deposit pilot (April 13, 2026)",
+      "https://www.canton.network/news/hsbc-completes-tokenised-deposit-pilot-on-canton-network"
+    ],
+    [
+      "Ledger Insights — HSBC conducts tokenized deposit pilot (April 13, 2026)",
+      "https://www.ledgerinsights.com/hsbc-conducts-tokenized-deposit-pilot-on-canton-network/"
+    ],
+    [
+      "FinTech Futures — HSBC pilots tokenised deposit settlements (April 14, 2026)",
+      "https://www.fintechfutures.com/tokenisation/hsbc-pilots-tokenised-deposit-settlements-on-canton-network"
+    ],
+    [
+      "Canton Ecosystem — HSBC",
+      "https://www.cantonecosystem.com/ecosystem/hsbc"
+    ],
+    [
+      "Canton Foundation — About the Foundation",
+      "https://canton.foundation/about-the-foundation/"
+    ],
+    [
+      "Canton Foundation — Join the Foundation",
+      "https://canton.foundation/join-the-foundation/"
+    ],
+    [
+      "HSBC — Brand identity",
+      "https://create.hsbc/external/newsfeed/brand-identity.html"
+    ],
+    [
+      "HSBC — Our strategy",
+      "https://www.hsbc.com/who-we-are/our-strategy-and-values/our-strategy"
+    ]
+  ],
+  "date": "November 26, 2026",
+  "time": "4:30 AM"
+}

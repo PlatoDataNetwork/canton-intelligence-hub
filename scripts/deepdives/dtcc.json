@@ -1,0 +1,161 @@
+{
+  "name": "DTCC",
+  "tagline": "Financial Markets. Forward.",
+  "sector": "Market infrastructure",
+  "desc": "Industry-owned post-trade infrastructure connecting securities custody and settlement with regulated tokenization on Canton.",
+  "og_sub": "DTC tokenization, ComposerX, Canton governance and collateral mobility",
+  "summary": [
+    "The Depository Trust & Clearing Corporation is a post-trade infrastructure group whose subsidiaries support clearing, settlement, custody, reporting and related services. Its customers include broker-dealers, custodian banks and asset managers. DTCC is industry owned and governed, rather than a venture-funded blockchain company. Its digital-assets strategy extends existing market infrastructure into tokenized markets; it does not imply replacement of the legal entities and operational controls underpinning traditional securities processing. [1][2]",
+    "The scale of DTCC’s conventional business is important context but must not be confused with Canton adoption. DTCC’s public materials report approximately $114 trillion in securities held by its depository subsidiary and $4.7 quadrillion of securities transactions processed by its subsidiaries in 2025. These are company-reported custody and transaction measures, respectively, not tokenized assets, company assets under management, Canton settlement volume or revenue. [2]",
+    "DTCC and Digital Asset announced their Canton partnership on December 17, 2025, initially targeting DTC-custodied U.S. Treasuries. DTCC also announced that it would co-chair the Canton Foundation alongside Euroclear. The chronology has since advanced: on October 28, 2026, DTC announced the launch of the DTCC Tokenization Service. That production milestone should be distinguished from earlier controlled-environment targets and individual demonstration transactions. [3][9]"
+  ],
+  "profile": [
+    [
+      "Name",
+      "The Depository Trust & Clearing Corporation (DTCC). [1]"
+    ],
+    [
+      "Founded",
+      "More than 50 years of operating history, according to DTCC; this review does not assign a single founding date across its subsidiaries. [1]"
+    ],
+    [
+      "Headquarters",
+      "U.S.-based infrastructure group with a global operating footprint. [1][2]"
+    ],
+    [
+      "Tagline",
+      "Financial Markets. Forward., wording used in DTCC’s public materials. [1]"
+    ],
+    [
+      "Scale",
+      "Company reports $114 trillion in depository custody; this is not Canton-native value. [2][9]"
+    ],
+    [
+      "Funding / ownership",
+      "Industry owned and governed. [2]"
+    ],
+    [
+      "Canton role",
+      "Tokenization partner and announced Foundation co-chair alongside Euroclear. [3]"
+    ],
+    [
+      "Links",
+      "https://www.dtcc.com"
+    ]
+  ],
+  "canton": [
+    "The December 2025 partnership was explicitly framed as the first step in making DTC-custodied assets available on-chain. The initial plan was to mint representations of a subset of U.S. Treasury securities on Canton, using DTCC’s ComposerX suite. The announcement targeted a minimum viable product in a controlled production environment in the first half of 2026, with expansion dependent on client interest. Those dates describe the plan at announcement, not independently verified completion dates. [3]",
+    "The regulatory backdrop was DTC’s December 2025 receipt of an SEC staff no-action letter. DTCC described a three-year framework for a service on pre-approved blockchains covering specified liquid securities, including U.S. Treasuries, certain equities and index-tracking ETFs. A no-action position is a conditional staff enforcement posture, not an unrestricted approval of every blockchain, asset or downstream activity. The broader service rollout was originally anticipated for the second half of 2026. [4]",
+    "The Foundation relationship is organizational as well as technical. DTCC’s announcement identified a co-chair role with Euroclear; the project’s supplied people record identifies Johnna Powell as DTCC’s Foundation board representative. Foundation membership, board representation and application deployment should not be collapsed into a claim that DTCC operates a separately verified Super Validator. The Foundation explains that it coordinates Super Validators and itself runs a node for members. [3][7][8]",
+    "Canton’s appeal in the announcement is the combination of privacy and coordinated movement of regulated assets. A July 1, 2026 Tradeweb announcement described Franklin Templeton transferring a tokenized Treasury to Virtu Financial against USDCx, with Tradeweb supplying execution and Canton supplying synchronized settlement. That transaction is evidence of an implemented workflow, not proof that all DTC securities were already freely transferable on Canton or that market-wide liquidity had migrated. [6]",
+    "By October 28, 2026, DTCC reported DTS live and said 20 DTC Participants had signed access agreements. The service creates tokenized representations of DTC-held securities whose traditional ownership rights and economic entitlements are retained. Signed agreements are not the same as active wallets or recurring settlement volume. The launch materially changes the status from a purely proposed service, but the cited release alone does not quantify sustained Canton-specific use. [9]"
+  ],
+  "business": [
+    "DTCC’s economic role is embedded in the processing lifecycle of financial transactions. Its subsidiaries standardize and centralize functions that otherwise require extensive bilateral coordination, reconciliation and risk controls. The digital-assets proposition builds on that institutional position: clients need onboarding, asset servicing, reporting and reconciliation as well as token issuance. A tokenization announcement therefore has to be evaluated against an existing operating franchise rather than as a standalone crypto protocol launch. [1][2]",
+    "ComposerX, announced February 4, 2025, packages lifecycle and data-management capabilities for institutions. DTCC presents the suite as supporting issuance, distribution, servicing and reporting. Its stated DLT-agnostic approach matters commercially because institutions may need to work across more than one network and retain legacy books and records. Canton participation is therefore a component of a wider technology strategy, not evidence of contractual exclusivity to one ledger. [2]",
+    "The custody base is a potentially significant distribution advantage, but eligibility and adoption are separate filters. A security held at DTC is not automatically tokenized, and a participant’s agreement to use DTS does not establish its transaction frequency. The reviewed releases disclose no Canton-specific service revenue, tokenization take rate, recurring client activity or realized cost savings. Treating custody value as a revenue opportunity without accounting for eligible securities, participant demand and pricing would overstate what the evidence supports. [3][4][9]"
+  ],
+  "technology": [
+    "ComposerX comprises Capital Markets Platform, Factory and LedgerScan. Capital Markets Platform supports lifecycle functions such as investor onboarding, transaction processing, corporate actions and transfer agency activities. Factory is a tokenization and data-schema engine; LedgerScan monitors and reconciles token activity across systems. These are DTCC’s product descriptions, not independent performance benchmarks. Their practical purpose is to connect token state with institutional operational and reporting requirements. [2]",
+    "DTCC says its Compliance Aware Token Framework supports enforcement of regulatory and transactional rules as transactions execute. This addresses a different problem from consensus: a ledger can agree that a transfer happened while an institution still needs to know whether the transfer was permitted and how it should be serviced. Likewise, synchronized on-chain exchange can reduce timing mismatch between legs without eliminating issuer, custody, liquidity or operational risk. [2][6]"
+  ],
+  "products": [
+    [
+      "DTCC Tokenization Service",
+      "Tokenized representations of eligible DTC-custodied securities, launched October 2026. [9]"
+    ],
+    [
+      "ComposerX Capital Markets Platform",
+      "Token lifecycle processing, investor onboarding and servicing. [2]"
+    ],
+    [
+      "ComposerX Factory",
+      "Token creation with structured data and policy capabilities. [2]"
+    ],
+    [
+      "ComposerX LedgerScan",
+      "Cross-system token monitoring, reporting and reconciliation. [2]"
+    ]
+  ],
+  "partners": {
+    "intro": [
+      "DTCC’s relationships span technology providers, governance peers and execution venues. Their roles are not interchangeable: a technology partnership does not establish a counterparty’s custody role or imply a revenue-sharing agreement. [3][6]"
+    ],
+    "rows": [
+      [
+        "Digital Asset",
+        "Partner for bringing DTC-custodied Treasury representations to Canton. [3]"
+      ],
+      [
+        "Euroclear",
+        "Announced fellow co-chair of the Canton Foundation. [3]"
+      ],
+      [
+        "Tradeweb",
+        "Execution venue in a July 2026 tokenized Treasury transaction. [6]"
+      ],
+      [
+        "Franklin Templeton / Virtu Financial",
+        "Named counterparties in that Treasury-for-USDCx transaction. [6]"
+      ]
+    ]
+  },
+  "people_intro": [
+    "Frank La Salla is DTCC’s president and chief executive officer. Nadine Chakar leads DTCC Digital Assets and presented ComposerX as part of an institutional digital-finance infrastructure strategy. The supplied Canton people directory separately identifies Johnna Powell’s Foundation board affiliation; the builder supplies that governance table. These operating and governance responsibilities should remain distinct. [1][2][7]"
+  ],
+  "leaders": [
+    [
+      "Frank La Salla",
+      "President and Chief Executive Officer"
+    ],
+    [
+      "Nadine Chakar",
+      "Global Head of DTCC Digital Assets"
+    ]
+  ],
+  "analysis": {
+    "strengths": "DTCC combines an established securities-processing role with lifecycle software and direct access to institutional participants. The October 2026 service launch is stronger evidence of operational progress than an exploratory memorandum alone. Its significance rests on connecting tokenized representations with existing ownership and servicing arrangements, rather than merely increasing the number of tokens issued. [1][2][9]",
+    "risks": "Conditional regulatory frameworks, network eligibility, operational resilience and reconciliation remain central constraints. Greater transfer availability does not itself create liquidity or guarantee economic benefits. Aggregate custody figures and the count of signed participants should not be interpreted as Canton settlement volume, and the reviewed material provides no independently measured return on investment. [4][9]",
+    "watch": "Track eligible assets, active participants, supported networks, actual transfer volumes and evidence that servicing works reliably after issuance. Distinguish conversion windows from subsequent token-transfer hours and verify the latest operational documentation before describing the service as universally always-on. Canton-specific recurring activity, rather than the total depository balance, is the more useful adoption indicator. [4][9]"
+  },
+  "sources": [
+    [
+      "DTCC — About DTCC (accessed November 26, 2026)",
+      "https://www.dtcc.com/about"
+    ],
+    [
+      "DTCC — DTCC Announces ComposerX (February 4, 2025)",
+      "https://www.dtcc.com/press-releases/2025/dtcc-announces-composerx"
+    ],
+    [
+      "DTCC — DTCC and Digital Asset Partner to Tokenize DTC-Custodied U.S. Treasury Securities (December 17, 2025)",
+      "https://www.dtcc.com/press-releases/2025/dtcc-and-digital-asset-partner-to-tokenize-dtc-custodied-us-treasury-securities"
+    ],
+    [
+      "DTCC — Paving the Way to Tokenized DTC-Custodied Assets (December 11, 2025)",
+      "https://www.dtcc.com/press-releases/2025/paving-the-way-to-tokenized-dtc-custodied-assets"
+    ],
+    [
+      "Tradeweb — On-Chain US Treasury Financing (August 12, 2025)",
+      "https://www.tradeweb.com/newsroom/media-center/in-the-news/digital-asset-and-industry-working-group-complete-groundbreaking-on-chain-us-treasury-financing-on-canton-network/"
+    ],
+    [
+      "Tradeweb — Landmark On-Chain U.S. Treasuries Transaction (July 1, 2026)",
+      "https://www.tradeweb.com/newsroom/media-center/news-releases/tradeweb-facilitates-landmark-on-chain-u.s.-treasuries-transaction-on-the-canton-network"
+    ],
+    [
+      "Canton Foundation — About the Foundation (accessed November 26, 2026)",
+      "https://canton.foundation/about-the-foundation/"
+    ],
+    [
+      "Canton Foundation — Join the Foundation (accessed November 26, 2026)",
+      "https://canton.foundation/join-the-foundation/"
+    ],
+    [
+      "DTCC — DTCC Tokenization Service Goes Live (October 28, 2026)",
+      "https://www.dtcc.com/press-releases/2026/dtcc-tokenization-service-goes-live"
+    ]
+  ],
+  "date": "November 26, 2026",
+  "time": "4:30 AM"
+}

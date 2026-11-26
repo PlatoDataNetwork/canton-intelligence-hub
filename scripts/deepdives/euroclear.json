@@ -1,0 +1,148 @@
+{
+  "name": "Euroclear",
+  "tagline": "Digital assets",
+  "sector": "Market infrastructure",
+  "desc": "European post-trade infrastructure provider studying and testing tokenized collateral mobility on Canton.",
+  "og_sub": "Collateral mobility, digital securities and Canton governance",
+  "summary": [
+    "Euroclear provides securities settlement, custody and collateral services. Its Canton work concerns the movement and use of collateral across institutional workflows, rather than a consumer cryptocurrency product. Its own digital-assets materials emphasize connecting innovation with trusted infrastructure and operational resilience. The digital-assets heading used here is official website wording, not a verified corporate advertising slogan. [1]",
+    "Euroclear reported €1.1 billion in net profit for 2025, with underlying business income, excluding Russian impacts, rising 6% to nearly €1.9 billion. These are company-reported group results, not Canton revenue. Its financial release distinguishes ordinary business performance from interest income and sanctions-related effects; those categories should not be combined when assessing the economics of its digital-assets initiatives. [9]",
+    "The documented Canton chronology includes a 2024 collateral pilot, a February 2025 roadmap initiative with Digital Asset and participation in a February 2026 cross-border repo working-group milestone. These represent different stages of development. A completed pilot or working-group transaction does not establish a generally available, scaled Euroclear collateral service on the public network. [2][3][6]"
+  ],
+  "profile": [
+    [
+      "Name",
+      "Euroclear. [1]"
+    ],
+    [
+      "Founded",
+      "Not re-established from the reviewed sources."
+    ],
+    [
+      "Headquarters",
+      "Brussels, Belgium. [2][9]"
+    ],
+    [
+      "Tagline",
+      "Digital assets — official website section heading; corporate slogan not verified. [1]"
+    ],
+    [
+      "Scale",
+      "Company-reported 2025 underlying business income of nearly €1.9 billion. [9]"
+    ],
+    [
+      "Funding / ownership",
+      "Established financial market infrastructure group; no funding round for the Canton initiative disclosed in the reviewed sources. [2][9]"
+    ],
+    [
+      "Canton role",
+      "Collateral mobility collaborator and Foundation governance participant. [2][7]"
+    ],
+    [
+      "Links",
+      "https://www.euroclear.com"
+    ]
+  ],
+  "canton": [
+    "In October 2024, Euroclear described a pilot with Digital Asset and the World Gold Council involving tokenized gold, Gilts and Eurobonds. The company reported 27 participants, 11 distributed applications, 14 Canton nodes and 500 transactions. These are pilot-specific figures supplied by Euroclear, not independently audited production throughput or current network size. Digital twins were used to demonstrate real-time collateral workflows and control over pledged assets. [3]",
+    "The next documented step was the first phase of the tokenized collateral mobility initiative for the Canton Global Collateral Network. The press page is dated February 25, 2025, while its announcement text is datelined February 24. Phase one aimed to define a strategic roadmap with industry participants and a consultancy, including potential support for crypto-derivatives collateral and margin needs. It should be described as a design and exploration phase, not a production launch. [2][5]",
+    "A February 24, 2026 working-group announcement named Euroclear among participants in a fourth set of Canton transactions. The reported milestone included tokenized Gilts in cross-border intraday repo and a cross-currency transaction against non-GBP tokenized deposits. The participant list establishes involvement in the consortium; it does not identify Euroclear as the issuer, cash bank or principal counterparty in every transaction. No Euroclear-specific notional amount was supplied in the reviewed account. [6]",
+    "The supplied people record identifies Stéphanie Lheureux as Euroclear’s Foundation board representative and Jørgen Ouaknine as previously announced. That distinction matters when discussing governance over time. Foundation participation should not be treated as proof of a separately verified Euroclear-operated Super Validator. The Foundation explains that it coordinates Super Validators and runs a node for members, which is a different organizational arrangement from each member operating its own infrastructure. [7][8]"
+  ],
+  "business": [
+    "Euroclear’s commercial position comes from the securities lifecycle: clients need custody, settlement and collateral services that function across institutions and jurisdictions. Its Canton project addresses a specific friction within that franchise, namely making eligible assets available for collateral purposes without relying entirely on traditional movement windows and disconnected records. The company has framed digital finance as an extension of trusted market infrastructure rather than the removal of intermediaries. [1][2]",
+    "For 2025, Euroclear reported underlying interest and banking income down 5% to €1.1 billion, largely because of lower rates, while core business income grew. The distinction shows why group profitability cannot be attributed simply to settlement technology or tokenization. The same release reported adjusted net profit of €1.199 billion; that adjusted figure is not interchangeable with the €1.1 billion reported net profit. No Canton-specific earnings contribution was identified. [9]",
+    "Euroclear’s December 2025 policy commentary also highlighted its D-FMI platform and digitally native bond issuance service, launched in 2023. These broader initiatives demonstrate that the group’s digital-assets strategy is larger than the Canton collateral workstream. They should not automatically be relabeled as public Canton deployments. Platform architecture, legal issuance arrangements and actual network connectivity must be checked for each service individually. [4]"
+  ],
+  "technology": [
+    "The 2024 pilot connected registry and margin applications to show how tokenized representations could be used in atomic transactions. The technical proposition is coordinated control over cash, collateral and obligations across participating applications. The relevant question is not simply whether an asset can be represented by a token, but whether its owner can use it in a legally and operationally coherent collateral workflow. [3]",
+    "The 2025 roadmap specifically recognized privacy and control requirements alongside interoperability and scalability. These are design requirements rather than independently demonstrated service guarantees. Atomic settlement can coordinate transaction legs, but it does not by itself resolve eligibility schedules, valuation disputes, liquidation procedures, insolvency treatment or the obligations of the legal custodian. Those implementation details remain essential when comparing pilots with existing collateral infrastructure. [2][3]"
+  ],
+  "products": [
+    [
+      "Collateral mobility initiative",
+      "Phase-one roadmap with Digital Asset for potential tokenized collateral services. [2]"
+    ],
+    [
+      "D-FMI",
+      "Separate digital financial market infrastructure and digital bond issuance initiative described by Euroclear. [4]"
+    ],
+    [
+      "Collateral pilot",
+      "Completed demonstration using tokenized gold, Gilts and Eurobonds; not a general production product. [3]"
+    ]
+  ],
+  "partners": {
+    "intro": [
+      "The reviewed partnerships combine market-infrastructure expertise with ledger technology and asset-specific knowledge. The announcements do not disclose a dedicated project valuation, commercial pricing or revenue split. [2][3]"
+    ],
+    "rows": [
+      [
+        "Digital Asset",
+        "Technology and project collaborator on the pilot and collateral roadmap. [2][3]"
+      ],
+      [
+        "World Gold Council",
+        "Collaborator in the 2024 gold, Gilt and Eurobond pilot. [3]"
+      ],
+      [
+        "Tradeweb / LSEG / other working-group firms",
+        "Named participants in the February 2026 intraday repo initiative. [6]"
+      ]
+    ]
+  },
+  "people_intro": [
+    "Euroclear’s digital-assets materials quote Usman Ahmad as head of digital assets. The earlier collateral announcement quotes Marije Verhelst on collateral management. These business roles are distinct from the governance representatives supplied in the project people directory, which the builder adds automatically. No personal profile links have been added to this draft. [1][2][7]"
+  ],
+  "leaders": [
+    [
+      "Usman Ahmad",
+      "Head of Digital Assets, as identified in Euroclear’s digital-assets materials"
+    ]
+  ],
+  "analysis": {
+    "strengths": "Euroclear brings existing collateral-management expertise and institutional relationships to a problem that requires more than token issuance. The sequence from pilot to roadmap and working-group transactions provides evidence of sustained engagement, though not yet a quantified standalone business outcome. [2][3][6]",
+    "risks": "Pilot transaction counts are not production adoption measures. The reviewed material does not disclose Euroclear-specific recurring Canton volume, pricing, service-level commitments or realized savings. Legal rights and collateral enforceability need to remain aligned with token movements. [2][3][6]",
+    "watch": "Look for a clearly identified production launch, eligible assets and clients, legal documentation and recurring activity. Track changes in Foundation representation against dated records rather than assuming historical board announcements remain current. Financial reporting should separately identify any material digital-assets contribution before group earnings are used as evidence of Canton monetization. [7][9]"
+  },
+  "sources": [
+    [
+      "Euroclear — Digital assets (accessed November 26, 2026)",
+      "https://www.euroclear.com/innovation/en/digital-assets.html"
+    ],
+    [
+      "Euroclear — Euroclear & Digital Asset to mobilise collateral assets (February 25, 2025)",
+      "https://www.euroclear.com/newsandinsights/en/press/2025/mr-09-digital-asset-and-euroclear.html"
+    ],
+    [
+      "Euroclear — Using DLT to enhance collateral mobility (October 2, 2024)",
+      "https://www.euroclear.com/newsandinsights/en/Format/Whitepapers-Reports/dlt-to-enhance-collateral-mobility.html"
+    ],
+    [
+      "Euroclear — Europe’s digital asset future (December 11, 2025)",
+      "https://www.euroclear.com/newsandinsights/en/Format/Articles/europe-digital-asset-future.html"
+    ],
+    [
+      "Finextra — Euroclear and Digital Asset team on tokenised collateral mobility (February 27, 2025)",
+      "https://www.finextra.com/newsarticle/45572/euroclear-and-digital-asset-team-on-tokenised-collateral-mobility"
+    ],
+    [
+      "Tradeweb — Industry Working Group Advances Cross-Border Collateral Mobility (February 24, 2026)",
+      "https://www.tradeweb.com/newsroom/media-center/in-the-news/cantons-industry-working-group-advances-cross-border-collateral-mobility-on-canton/"
+    ],
+    [
+      "Canton Foundation — About the Foundation",
+      "https://canton.foundation/about-the-foundation/"
+    ],
+    [
+      "Canton Foundation — Join the Foundation",
+      "https://canton.foundation/join-the-foundation/"
+    ],
+    [
+      "Euroclear — Strong 2025 results (February 4, 2026)",
+      "https://www.euroclear.com/newsandinsights/en/press/2026/mr-06-euroclear-delivers-strong-2025-results.html"
+    ]
+  ],
+  "date": "November 26, 2026",
+  "time": "4:30 AM"
+}

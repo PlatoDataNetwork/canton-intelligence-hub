@@ -1,0 +1,165 @@
+{
+  "name": "Tradeweb",
+  "tagline": "The speed of market evolution is increasing",
+  "sector": "Electronic trading",
+  "desc": "Institutional electronic trading operator providing execution and price discovery for Canton-enabled tokenized asset transactions.",
+  "og_sub": "On-chain execution, repo, treasury workflows and governance",
+  "summary": [
+    "Tradeweb operates electronic trading infrastructure across asset classes. Its Canton role is primarily execution and connectivity: matching institutional trading workflows with synchronized digital settlement. That differs from issuing the underlying securities, providing commercial bank deposits or acting as a universal custodian. The company also has investment and Foundation governance relationships with the ecosystem. [1][4][5][8]",
+    "In its 2025 annual report, Tradeweb reported approximately $2.1 billion of revenue, $2.6 trillion in average daily trading volume and more than 3,000 clients. These are company-reported business-wide measures, not Canton-only activity. The report also says it crossed $10 million in digital-asset revenue associated with services on Canton. That is a more direct commercialization indicator, but it still needs to be distinguished from conventional execution fees and the total value of assets represented on-chain. [10]",
+    "Documented Canton activity includes August 2025 Treasury financing against USDC, July 2026 Treasury trading against USDCx, an August 2026 sovereign digital bond repo and the October 2026 Uber treasury pilot. Each announcement describes a particular transaction or pilot. The series demonstrates expanding workflow coverage, but the individual milestones do not by themselves establish continuous deep secondary-market liquidity. [2][3][4][5]"
+  ],
+  "profile": [
+    [
+      "Name",
+      "Tradeweb Markets Inc. [10]"
+    ],
+    [
+      "Founded",
+      "Not independently re-established in the reviewed source set."
+    ],
+    [
+      "Headquarters",
+      "New York, as identified in the reviewed transaction announcements. [3][5]"
+    ],
+    [
+      "Tagline",
+      "The speed of market evolution is increasing — wording in the 2025 annual report; corporate slogan not verified. [10]"
+    ],
+    [
+      "Scale",
+      "Company reports $2.1 billion 2025 revenue and $2.6 trillion average daily volume. [10]"
+    ],
+    [
+      "Funding / ownership",
+      "Public company; strategic investor in Digital Asset. [1][10]"
+    ],
+    [
+      "Canton role",
+      "Execution venue, ecosystem investor and Foundation governance participant. [1][5][8]"
+    ],
+    [
+      "Links",
+      "https://www.tradeweb.com"
+    ]
+  ],
+  "canton": [
+    "Tradeweb and DRW Venture Capital led Digital Asset’s $135 million strategic funding round announced June 24, 2025 and reproduced on Tradeweb’s site in July. The total belongs to Digital Asset’s financing round, not to Tradeweb’s own fundraising, and the announcement does not disclose Tradeweb’s individual check size. Equity investment should not be interpreted as ownership of Canton or as a disclosed Canton Coin position. [1]",
+    "On August 12, 2025, an industry working-group announcement described on-chain Treasury financing against USDC executed on Tradeweb, including outside traditional market hours. The announcement emphasized simultaneous movement of cash and collateral on Canton. It is evidence of a completed workflow, not proof that every working-group member was a direct counterparty or that all Treasury instruments were available to trade through the same mechanism. [4]",
+    "The July 1, 2026 announcement described Franklin Templeton transferring a tokenized U.S. Treasury to Virtu Financial against USDCx. Tradeweb provided execution and price discovery while Canton supplied synchronized settlement. This is a useful separation of responsibilities: the venue’s function was trading access and execution, rather than creating the underlying custody entitlement. The announcement connected the milestone with progress toward DTCC’s tokenization services. [5]",
+    "An August 27, 2026 release described a repo using USDM1, a digitally native sovereign bond issued by the Republic of the Marshall Islands. The announcement said the full repo cycle completed in under ten minutes and characterized it as a first-of-its-kind transaction. These timing and priority claims come from the participants, not an independent market-wide survey. USDM1 is not a U.S. Treasury simply because it is backed by short-dated Treasuries. [3]",
+    "In October 2026, Tradeweb participated in the Uber treasury pilot with HSBC, Franklin Templeton and Fireblocks. The workflow used HSBC tokenized deposits to acquire tokenized MMF holdings and included partial liquidation outside ordinary market hours. Separately, the supplied people directory identifies Justin Peterson on the Foundation board and Jeff Garrett as a Technology and Operations core contributor. Neither governance role should be substituted for verification of an independently operated Super Validator. [2][7][8]"
+  ],
+  "business": [
+    "Tradeweb’s core franchise is institutional electronic execution. Tokenized markets potentially extend that franchise if clients want familiar trading workflows while moving the asset and payment legs through new settlement infrastructure. The July 2026 Treasury announcement illustrates this model clearly: execution and price discovery remain venue functions, while settlement is coordinated through Canton. Tokenization changes the settlement integration without eliminating the economic need for trading liquidity and execution tools. [5]",
+    "The 2025 annual report provides a useful scale comparison. Total revenue of roughly $2.1 billion dwarfs the reported milestone of more than $10 million in digital-asset revenue associated with Canton services. The latter establishes that the relationship is not described only in terms of pilot publicity. It does not, however, reveal a complete breakdown by execution commissions, infrastructure services, network rewards or individual application. A precise earnings-quality assessment requires the underlying accounting disclosures. [10]",
+    "Working-group participation expanded beyond U.S. Treasury transactions. In February 2026, an announcement named Tradeweb among institutions testing cross-border intraday repo involving tokenized Gilts and non-GBP deposits. Asset and currency diversification matter because institutions manage funding across jurisdictions. Still, a broader list of tested instruments is not equivalent to an always-available catalogue, executable market depth or a guaranteed client service level. [6]"
+  ],
+  "technology": [
+    "The reviewed transactions connect Tradeweb’s execution layer with Canton’s synchronized settlement capabilities. Atomic exchange aims to link delivery and payment so that the intended legs complete together. It addresses settlement coordination, not every trading risk. Liquidity, valuation, collateral eligibility, legal enforceability and participants’ operational readiness still determine whether a workflow is useful beyond a demonstration. [4][5]",
+    "The examples also use different cash and asset instruments. USDC, USDCx and HSBC tokenized deposits should not be treated as identical liabilities or settlement arrangements. Likewise, a DTC-related Treasury representation, a tokenized MMF holding and a Marshall Islands sovereign bond have different underlying rights. The technology analysis must preserve those distinctions rather than grouping every transaction under an undifferentiated “tokenized Treasuries” label. [2][3][4][5]"
+  ],
+  "products": [
+    [
+      "Electronic execution and price discovery",
+      "Trading functions supplied in the July 2026 Treasury transaction. [5]"
+    ],
+    [
+      "On-chain financing workflow",
+      "Treasury financing against USDC through the industry working group. [4]"
+    ],
+    [
+      "Digital sovereign repo workflow",
+      "Repo using Marshall Islands-issued USDM1 with synchronized on-chain settlement. [3]"
+    ],
+    [
+      "Corporate treasury execution",
+      "Tokenized MMF transaction channel in the Uber pilot. [2]"
+    ]
+  ],
+  "partners": {
+    "intro": [
+      "The announcements show Tradeweb connecting to technology providers, market makers, issuers and a bank cash leg. The roles vary by transaction, and the existence of one partnership does not imply the same commercial arrangement in every workflow. [2][3][5]"
+    ],
+    "rows": [
+      [
+        "Digital Asset",
+        "Strategic investment recipient and Canton technology collaborator. [1][4]"
+      ],
+      [
+        "DRW Venture Capital",
+        "Fellow lead investor in Digital Asset’s 2025 round. [1]"
+      ],
+      [
+        "Franklin Templeton / Virtu Financial",
+        "Counterparties in the July 2026 Treasury exchange. [5]"
+      ],
+      [
+        "M1X Global / Virtu Financial",
+        "Partners in the USDM1 repo announcement. [3]"
+      ],
+      [
+        "HSBC / Fireblocks / Uber",
+        "Cash provider, infrastructure partner and corporate client in the October pilot. [2]"
+      ]
+    ]
+  },
+  "people_intro": [
+    "Justin Peterson’s Foundation board role and Jeff Garrett’s Technology and Operations contributor role come from the supplied project people record. The reviewed July 2026 announcement quotes Elisabeth Kirby as head of market structure. These affiliations connect venue expertise with market-design and infrastructure work, but do not establish individual responsibility for every network decision. The builder supplies the separate Canton people table. [5][7][8]"
+  ],
+  "leaders": [
+    [
+      "Elisabeth Kirby",
+      "Head of Market Structure, as identified in July 2026"
+    ]
+  ],
+  "analysis": {
+    "strengths": "Tradeweb provides an existing institutional execution channel and has participated in several distinct on-chain workflows. Its annual-report disclosure of digital-asset revenue associated with Canton offers stronger evidence of commercialization than transaction announcements alone. [2][5][10]",
+    "risks": "A handful of completed trades cannot establish continuous market depth or recurring customer demand. Participant claims of firsts and speed need independent context. Revenue classification, incentive exposure and the split between trading fees and other services need closer examination before extrapolating digital-market profitability. [3][10]",
+    "watch": "Monitor recurring volumes, active counterparties, instrument availability and the composition of digital-asset revenue. Track whether pilot workflows become ordinary client services with clear rules and support arrangements. Execution quality and usable liquidity are more informative than counting partnerships or assuming that aggregate conventional trading volume will migrate on-chain. [2][5][10]"
+  },
+  "sources": [
+    [
+      "Tradeweb — Digital Asset Raises $135 Million (July 9, 2025; announcement June 24)",
+      "https://www.tradeweb.com/newsroom/media-center/in-the-news/digital-asset-raises-$135-million-to-accelerate-adoption-of-canton-network/"
+    ],
+    [
+      "Tradeweb — Uber on-chain liquidity pilot (October 30, 2026)",
+      "https://www.tradeweb.com/newsroom/media-center/in-the-news/uber-completes-pilot-of-a-first-ever-on-chain-liquidity-and-settlement-solution-on-a-public-network-pioneered-by-hsbc-franklin-templeton-tradeweb-and-fireblocks-on-canton/"
+    ],
+    [
+      "Tradeweb — Sovereign Digital Bond Repo (August 27, 2026)",
+      "https://www.tradeweb.com/newsroom/media-center/in-the-news/first-fully-onchain-repo-transaction-completed-using-sovereign-digital-bond/"
+    ],
+    [
+      "Tradeweb — On-Chain US Treasury Financing (August 12, 2025)",
+      "https://www.tradeweb.com/newsroom/media-center/in-the-news/digital-asset-and-industry-working-group-complete-groundbreaking-on-chain-us-treasury-financing-on-canton-network/"
+    ],
+    [
+      "Tradeweb — On-Chain U.S. Treasuries Transaction (July 1, 2026)",
+      "https://www.tradeweb.com/newsroom/media-center/news-releases/tradeweb-facilitates-landmark-on-chain-u.s.-treasuries-transaction-on-the-canton-network"
+    ],
+    [
+      "Tradeweb — Cross-Border Collateral Mobility (February 24, 2026)",
+      "https://www.tradeweb.com/newsroom/media-center/in-the-news/cantons-industry-working-group-advances-cross-border-collateral-mobility-on-canton/"
+    ],
+    [
+      "Canton Foundation — Technology and Operations Committee",
+      "https://intro.canton.foundation/committee-technology-operations.html"
+    ],
+    [
+      "Canton Foundation — About the Foundation",
+      "https://canton.foundation/about-the-foundation/"
+    ],
+    [
+      "Canton Foundation — Join the Foundation",
+      "https://canton.foundation/join-the-foundation/"
+    ],
+    [
+      "Tradeweb — 2025 Annual Report",
+      "https://tradeweb.gcs-web.com/static-files/37191c08-eecc-483f-86e8-e92727a3a2af"
+    ]
+  ],
+  "date": "November 26, 2026",
+  "time": "4:30 AM"
+}

@@ -1,0 +1,155 @@
+{
+  "name": "Zenith",
+  "tagline": "Bring your Ethereum applications to Canton",
+  "sector": "Infrastructure",
+  "desc": "Canton Super Validator and execution infrastructure project bringing Ethereum-compatible applications and atomic composability to Canton.",
+  "og_sub": "EVM execution, conditional SV rewards, developer infrastructure",
+  "summary": [
+    "Zenith develops execution infrastructure intended to let Ethereum applications interact atomically with Canton applications. Its initial focus is the Ethereum Virtual Machine, with Solana Virtual Machine support described as a subsequent expansion. The commercial proposition is straightforward: institutions and developers should be able to reuse Solidity contracts and familiar Ethereum tools rather than rebuild their application entirely around a different execution environment. Zenith markets both a shared EVM environment and a managed, customizable chain stack. These are company descriptions of the offering, not evidence that every advertised configuration has reached production. [1][2][3]",
+    "The governance record identifies Zenith as a protocol developed by ZkCloud, an Equilibrium Labs spinout in Helsinki. The reviewed sources do not establish a current standalone valuation, revenue figure, audited customer count or complete financing history. Zenith advertises throughput above 100,000 transactions per second and sub-second confirmations; those are company performance claims, not independently benchmarked results established by this review. Its public-testnet announcement is a concrete development milestone, but neither the original launch target nor the existence of a testnet alone verifies a production MainNet release. [1][4][5]",
+    "CIP-0091, approved on November 4, 2025, authorized Zenith as a Super Validator with a maximum potential weight of 10. That headline needs qualification: four units relate to technical integration and six to growth and adoption, with rewards released through an escrow and milestone process. The proposal therefore links economic participation to delivered interoperability and measurable use rather than awarding the full economic benefit simply for being approved. Zenith also contributes to the Foundation’s technical governance through the people identified in its committee roster. [4][6]"
+  ],
+  "profile": [
+    [
+      "Name",
+      "Zenith; the governance applicant is described as developed by ZkCloud. [4]"
+    ],
+    [
+      "Founded",
+      "Not publicly disclosed"
+    ],
+    [
+      "Headquarters",
+      "Not publicly disclosed"
+    ],
+    [
+      "Tagline",
+      "Bring your Ethereum applications to Canton. [1]"
+    ],
+    [
+      "Scale",
+      "Public EVM testnet announced; 100,000+ TPS and sub-second confirmation are company claims, not independently verified production measurements. [1][5]"
+    ],
+    [
+      "Funding / ownership",
+      "Not publicly disclosed"
+    ],
+    [
+      "Canton role",
+      "Approved Super Validator; maximum potential weight 10 subject to technical and adoption milestones. [4]"
+    ],
+    [
+      "Links",
+      "https://zenith.network/ | https://docs.zenith.network/introduction"
+    ]
+  ],
+  "canton": [
+    "CIP-0091 was created on October 17, 2025, and approved on November 4. It positions Zenith as an implementation of Canton’s polyglot direction: applications using different virtual machines should be able to participate in workflows with Canton subnets. The proposal discusses EVM, SVM and MoveVM possibilities, but that architectural scope should not be confused with a claim that all those runtimes are already available. The approved document is the strongest source for the conditions attached to Zenith’s validator economics. [4]",
+    "The integration allocation totals four weight units. One is tied to an MVP covering Canton-to-EVM transaction processing, verification functionality, a local multi-node testnet and upstream pull requests. A further three depend on demonstrated composability against Canton and Splice main branches, including an atomic swap between an EVM asset and a Daml-native asset. These are acceptance criteria, not a list of milestones this report independently confirms as completed. [4]",
+    "The remaining six units depend on adoption after the relevant MainNet upgrade. The approved schedule assigns up to 1.5 for qualifying enterprise deployments with more than $10 million of TVL per approved institution, up to three for attributed Canton Coin burn, and 1.5 for more than $1 billion of RWA issuance. Burn rewards accrue at 0.5 weight per 10 million CC burned. These figures are contractual program thresholds, not Zenith’s achieved TVL, issuance or burn. [4]",
+    "The proposal places unearned rewards in an escrow mechanism and requires evidence and committee approval before release. Its text also provides for removal of remaining weight when deliverables are missed. Separately, the current Technology and Operations Committee lists Heslin Kim as a voting representative and Norbert Vadas as a core contributor. Those positions show involvement in technical direction; they do not establish that Zenith controls network policy or has completed the commercial milestones. [4][6]",
+    "The public EVM testnet announcement describes standard Solidity deployment, Ethereum JSON-RPC endpoints and a transaction explorer linking EVM transactions to Canton updates. That matters because developers need an inspectable cross-environment workflow, not merely a compatibility claim. The original announcement targeted Q2 2026 for MainNet; the reviewed evidence here confirms the announced testnet and development design, not fulfillment of that earlier production timetable. [2][5]"
+  ],
+  "business": [
+    "Zenith has two related routes to market. Zenith EVM is presented as an environment into which teams can deploy Ethereum applications directly. Zenith Stack is aimed at enterprises wanting a customized Ethereum-compatible chain connected to Canton. The Stack page says Zenith operates the Canton participant, sequencer, RPC endpoints, validation and zero-knowledge proving or verification infrastructure. In commercial terms, the project is selling access and operations rather than asking every customer to assemble the entire infrastructure stack. [1][3]",
+    "The launch article describes a pay-per-use cost structure and configurable economics, native assets and chain parameters. Public materials reviewed do not provide a rate card, customer-level contract terms, gross margins or an audited split between infrastructure income and network rewards. Those omissions prevent a reliable revenue model. Likewise, the trillions of dollars discussed in Canton-wide market statistics are not Zenith revenue, addressable assets already committed to Zenith, or assets under Zenith’s control. [2]",
+    "The testnet expands the developer acquisition funnel by reducing migration work. Supported familiar tools include Foundry, Hardhat and MetaMask, while the shared execution environment exposes conventional Ethereum interfaces. The specific commercial hurdle is converting compatibility into applications that institutions can approve and actually use. The governance program makes that distinction explicit by separating integration deliverables from production deployments, coin burn and RWA issuance. A technically successful demonstration is not equivalent to a recurring paying customer. [4][5]"
+  ],
+  "technology": [
+    "The original CIP describes virtual blockchains in a model where a Canton participant also operates or sequences the external execution environment. It proposes external_call() to invoke deterministic local services and verify() to establish the integrity of settled state roots, including possible zero-knowledge proof verification. That is the proposal’s architectural description. The later testnet article describes a Reth-based EVM extension with transactions processed through Canton consensus, rather than an ordinary bridge or a conventional Ethereum L2 settling only state roots. These source descriptions document the design’s evolution and should not be flattened into a single unsupported implementation claim. [4][5]",
+    "For developers, the important interfaces are Solidity bytecode compatibility, standard RPC behavior, transaction receipts, events and ABI decoding. For institutions, the important questions extend beyond syntax: who operates each environment, which permissions apply, how transaction visibility is configured, and what happens on failure. Zenith’s documentation emphasizes atomic composability, privacy and regulatory compliance as design priorities. Such priorities are not a blanket legal authorization or an assurance that every deployed contract inherits an institution’s required controls automatically. [5][7]"
+  ],
+  "products": [
+    [
+      "Zenith EVM",
+      "Ethereum-compatible execution environment for deploying Solidity applications that compose with Canton; public testnet announced. [1][5]"
+    ],
+    [
+      "Zenith Stack",
+      "Managed, customizable Ethereum-compatible chain infrastructure anchored to Canton. [3]"
+    ],
+    [
+      "Zenith SVM",
+      "Solana-compatible execution expansion described as coming soon; not treated here as a verified live product. [1]"
+    ],
+    [
+      "EVM Explorer",
+      "Testnet explorer with linked views between EVM transactions and Canton updates. [5]"
+    ]
+  ],
+  "partners": {
+    "intro": [
+      "The sources establish a development relationship with the Canton ecosystem and an Equilibrium Labs lineage. They do not justify treating every institution named in Canton-wide announcements as a Zenith customer or commercial partner. [2][4]"
+    ],
+    "rows": [
+      [
+        "Digital Asset / Canton developers",
+        "The testnet announcement quotes Digital Asset co-founder Shaul Kfir; the CIP requires upstream integration and maintainer acceptance. [4][5]"
+      ],
+      [
+        "Equilibrium Labs / ZkCloud",
+        "CIP-0091 identifies ZkCloud as developer and Equilibrium Labs as the spinout origin. [4]"
+      ],
+      [
+        "Canton Foundation",
+        "Validator milestone oversight and participation in technical governance. [4][6]"
+      ]
+    ]
+  },
+  "people_intro": [
+    "Teemu Päivinen is identified in the launch and testnet announcements as CEO and co-founder. Norbert Vadas, Teemu Paivinen, Heslin Kim and Henri Kamarainen are credited as CIP-0091 authors. The Foundation’s current technical committee roster separately documents Kim’s voting role and Vadas’s core-contributor role. These are the verified connections relevant to execution and governance; detailed biographical claims beyond the reviewed records are not added. [2][4][5][6]"
+  ],
+  "leaders": [
+    [
+      "Teemu Päivinen",
+      "Chief Executive Officer and co-founder"
+    ],
+    [
+      "Heslin Kim",
+      "CIP-0091 co-author; Technology and Operations voting representative"
+    ],
+    [
+      "Norbert Vadas",
+      "CIP-0091 co-author; Technology and Operations core contributor"
+    ]
+  ],
+  "analysis": {
+    "strengths": "The strongest documented advantages are a familiar Ethereum development surface, a managed infrastructure option and explicit alignment between validator economics and delivered network utility. The public testnet supplies a more tangible developer entry point than a whitepaper alone. These observations concern positioning and disclosed delivery, not proof of production-scale market share. [3][4][5]",
+    "risks": "The largest evidence gap is the distance between advertised capabilities and independently verified production activity. Performance claims lack an independent benchmark in the reviewed material. Multi-VM ambitions, upstream protocol dependencies and conditional rewards introduce execution complexity; a weight-10 approval should not be valued as an unconditional, fully active reward stream. Funding visibility is also limited. [1][4][5]",
+    "watch": "Track the MainNet release evidence, accepted upstream changes, formal milestone approvals and actual active reward weight. The most decision-useful adoption indicators are the CIP’s own qualifying enterprise deployments, attributable CC burn and RWA issuance, followed by disclosed paying customers and commercial terms. These should be measured separately from ecosystem-wide transaction volumes and promotional market forecasts. [2][4]"
+  },
+  "sources": [
+    [
+      "Zenith — Official website (accessed November 2026)",
+      "https://zenith.network/"
+    ],
+    [
+      "Zenith — Announcing Zenith: Ethereum applications on Canton (undated)",
+      "https://zenith.network/resources/blog/announcing-zenith-ethereum-applications-on-canton"
+    ],
+    [
+      "Zenith — Zenith Stack (undated)",
+      "https://zenith.network/solutions/zenith-stack"
+    ],
+    [
+      "Canton Foundation CIPs — CIP-0091 (approved November 4, 2025; updated 2026)",
+      "https://raw.githubusercontent.com/canton-foundation/cips/main/cip-0091/cip-0091.md"
+    ],
+    [
+      "Zenith — Introducing the Zenith EVM Testnet (undated)",
+      "https://zenith.network/resources/blog/introducing-the-zenith-evm-testnet"
+    ],
+    [
+      "Canton Foundation — Technology and Operations Committee (current roster)",
+      "https://intro.canton.foundation/committee-technology-operations.html"
+    ],
+    [
+      "Zenith Documentation — Introduction to Zenith (undated)",
+      "https://docs.zenith.network/introduction"
+    ],
+    [
+      "Canton Foundation — About the Foundation (current governance context)",
+      "https://canton.foundation/about-the-foundation/"
+    ]
+  ]
+}
