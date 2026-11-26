@@ -1,0 +1,176 @@
+{
+  "name": "Bitwave",
+  "tagline": "Building the Back Office Infrastructure for the Digital Asset Economy",
+  "sector": "Accounting and financial operations",
+  "desc": "Enterprise digital-asset accounting and financial-operations platform, Canton Foundation founding member and Featured App.",
+  "og_sub": "Canton accounting, institutional reconciliation, finance controls",
+  "summary": [
+    "Bitwave provides software connecting digital-asset transactions with enterprise accounting and financial operations. Founded in 2018 by Pat White and Amy Kalnoki, it describes its core offering as a digital-asset subledger linking onchain activity with the systems finance teams already use. Its current product scope includes reconciliation, tax and reporting, stablecoin payments, institutional operations and programmatic access for AI agents. The company’s claim to be the number-one enterprise digital-asset platform is marketing language, not an independently established ranking in this report. [1]",
+    "The company announced a $15 million Series A in December 2022 led by Hack VC and Blockchain Capital. That announcement named OpenSea, Compound and Polygon as customers at the time. The historical financing and customer references should not be treated as a current valuation, total lifetime funding figure or verified present customer count. Bitwave’s current company page describes a fully remote team distributed across more than seven countries, a company-reported indicator rather than audited workforce data. [1][2]",
+    "Bitwave’s Canton role is application and governance infrastructure for institutional finance teams. It announced participation in the Global Synchronizer Foundation on July 1, 2024, and the Foundation lists it as a General Founding Member. In May 2025, Bitwave announced approval as a Featured App after a Tokenomics Committee vote. Its integration tracks Canton Coin transfers, validator rewards and transaction fees for accounting purposes. These are distinct from operating a Super Validator, a role not established for Bitwave by the reviewed evidence. [3][4][5]"
+  ],
+  "profile": [
+    [
+      "Name",
+      "Bitwave; the Canton ecosystem directory identifies Bitalpha dba Bitwave. [7]"
+    ],
+    [
+      "Founded",
+      "2018, by Pat White and Amy Kalnoki, according to the company. [1]"
+    ],
+    [
+      "Headquarters",
+      "Not publicly disclosed"
+    ],
+    [
+      "Tagline",
+      "Building the Back Office Infrastructure for the Digital Asset Economy. [1]"
+    ],
+    [
+      "Scale",
+      "Company describes a remote team in 7+ countries; current revenue and customer count: Not publicly disclosed. [1]"
+    ],
+    [
+      "Funding / ownership",
+      "$15 million Series A announced December 2022, led by Hack VC and Blockchain Capital; current valuation: Not publicly disclosed. [2]"
+    ],
+    [
+      "Canton role",
+      "Foundation General Founding Member, accounting integration and Featured App; Amy Kalnoki is listed on the Foundation board. [4][5][8]"
+    ],
+    [
+      "Links",
+      "https://www.bitwave.io/about"
+    ]
+  ],
+  "canton": [
+    "The earliest opened company announcement is dated July 1, 2024. It states that Bitwave would support Global Synchronizer operations, governance and continued development as a founding participant. The same announcement describes a direct Canton integration for recording different transaction, reward and fee types. This chronology matters because a February 2025 article again celebrates founding membership: that later article is not evidence that the relationship began only in 2025. [3][6]",
+    "The Foundation’s February 2025 founding-member overview independently lists Bitwave among General Founding Members. The current Foundation board materials list Amy Kalnoki, matching the supplied people roster. A company’s membership category and an individual’s board appointment are separate governance facts. Neither establishes exclusive access to the network or authority to approve its own application incentives. This report does not infer technical committee positions or personal roles beyond those documented. [4][8]",
+    "In its May 13, 2025 article, Bitwave said the Tokenomics Committee had approved it as a Featured App. The Canton ecosystem directory separately identifies the business as an accounting and tax automation provider and a Featured App. That status supplies evidence of ecosystem recognition, but it does not establish a specific amount of Canton Coin income, active usage or profitable economics. No current app-reward statement or independently reconciled volume series was established in the reviewed sources. [5][7]",
+    "The practical integration addresses a finance problem that persists after settlement: institutions must identify the transaction, determine its accounting treatment, price relevant token movements and reconcile them with financial systems. Bitwave’s July 2024 announcement explicitly includes Canton Coin transfers, Super Validator rewards and transaction fees. Its later membership article names ERP integrations including Oracle NetSuite, QuickBooks and Sage. These are software-integration claims, not evidence that every named ERP vendor is an investor or a Canton validator. [3][6]",
+    "The significance for Canton is therefore operational rather than headline asset issuance. A participant earning CC rewards or paying network fees needs records that can feed its existing close and reporting process. Bitwave seeks to supply that layer without requiring a finance department to replace its entire ERP. The materials describe audit-ready reporting; they do not imply that software alone determines the right accounting policy, satisfies every jurisdiction’s tax rules or guarantees an auditor’s opinion. [3][6]"
+  ],
+  "business": [
+    "Bitwave’s core commercial proposition is enterprise software that automates digital-asset financial workflows. Its current company page organizes the offering around onchain accounting, B2B stablecoin payments, institutional finance and agentic finance infrastructure. Public materials reviewed do not establish a standard subscription rate, implementation fee schedule, annual recurring revenue, gross margin or revenue contribution from Canton. Those figures are Not publicly disclosed in this report rather than estimated from blockchain volume or the number of supported integrations. [1]",
+    "The 2022 Series A announcement also launched Bitwave Institutional. The company described additional controls for financial institutions, including segregated balance-sheet tracking, internal and external reconciliations, and proof-of-liabilities and reserve publishing. The identified target users included organizations holding, managing or investing digital assets. The distinction from the basic corporate accounting use case is the complexity of customer assets and institutional controls, not simply a larger number of wallet transactions. [2]",
+    "Bitwave announced a strategic alliance with Deloitte in September 2023, combining software with accounting and advisory capabilities. Its announcement described data ingestion from more than 70 blockchains and DeFi ecosystems and integration with ERP systems such as NetSuite and Sage Intacct. That number is a dated company claim about integration scope, not a current count independently verified here. The alliance should not be presented as Deloitte certifying every output, underwriting Bitwave or serving as auditor to every customer. [9]",
+    "The most relevant 2025 developments in the gathered evidence are the February founding-member article and May Featured App approval announcement. The current website broadens the positioning to stablecoin payment management and AI-agent access, but those pages do not disclose a financial contribution from each product. Separately, the November 2025 Tharimmune financing announcement names Bitwave among participating investors. That establishes an ecosystem investment connection, not the size of Bitwave’s investment or a quantified return. [1][5][6][10]"
+  ],
+  "technology": [
+    "The digital-asset subledger is the organizing concept. It captures onchain activity, supports classification and reconciliation, and connects the resulting records to established enterprise systems. For Canton specifically, the company describes handling transfers, rewards and fees that require differentiated accounting treatment. The ERP connection is important because a blockchain transaction record and a financial statement entry are not interchangeable: pricing, categorization and reconciliation still need to be applied in the institution’s financial context. [1][3]",
+    "Bitwave’s materials refer to SOC 1 and SOC 2 Type 2 reporting and audit-ready processes. These are company-described assurance credentials and capabilities; this review did not inspect the underlying reports, scope or exceptions. They should not be rewritten as a guarantee of legal compliance or complete absence of reporting risk. Institutions evaluating the system would still need to review their data permissions, control responsibilities, reconciliation procedures and the specific assurance documentation supplied for the contracted service. [5][6]"
+  ],
+  "products": [
+    [
+      "Digital-asset subledger",
+      "Reconciliation, accounting, tax, reporting and integration with enterprise financial systems. [1]"
+    ],
+    [
+      "Bitwave Institutional",
+      "Institutional controls, segregated tracking, reconciliation and proof-of-liability or reserve reporting capabilities. [2]"
+    ],
+    [
+      "Stablecoin B2B payments",
+      "Invoicing, approvals, accounts payable and receivable workflows. [1]"
+    ],
+    [
+      "Canton integration",
+      "Accounting for Canton Coin transfers, validator rewards and transaction fees. [3]"
+    ],
+    [
+      "Agentic finance infrastructure",
+      "Programmatic access to digital-asset finance data, workflows and controls for AI agents and finance teams. [1]"
+    ]
+  ],
+  "partners": {
+    "intro": [
+      "Commercial alliances, software integrations, historical customer references and ecosystem investment are different relationships. The sources support the specific descriptions below without establishing exclusive contracts or current contract values. [2][9][10]"
+    ],
+    "rows": [
+      [
+        "Deloitte",
+        "Strategic accounting and advisory alliance announced September 2023. [9]"
+      ],
+      [
+        "Oracle NetSuite, QuickBooks and Sage",
+        "Enterprise-system integrations named in Bitwave’s Canton membership article. [6]"
+      ],
+      [
+        "Hack VC and Blockchain Capital",
+        "Lead investors in the announced 2022 Series A. [2]"
+      ],
+      [
+        "OpenSea, Compound and Polygon",
+        "Customers named in the 2022 financing announcement; current relationships not independently reverified. [2]"
+      ],
+      [
+        "Canton Strategic Holdings / Tharimmune",
+        "Bitwave was named as a participating investor in the November 2025 placement. [10]"
+      ]
+    ]
+  },
+  "people_intro": [
+    "The company identifies Pat White as CEO and co-founder and Amy Kalnoki as COO and co-founder. Both are described as technology entrepreneurs who founded Bitwave in 2018. Kalnoki’s presence on the Foundation board connects Bitwave’s financial-operations perspective with network governance. The company page also identifies Joe Hoffend as Head of Product. No additional personal profile links are included; the project’s supplied roster remains the source for the automatically generated Canton people table. [1][8]"
+  ],
+  "leaders": [
+    [
+      "Pat White",
+      "Chief Executive Officer and co-founder"
+    ],
+    [
+      "Amy Kalnoki",
+      "Chief Operating Officer and co-founder"
+    ],
+    [
+      "Joe Hoffend",
+      "Head of Product"
+    ]
+  ],
+  "analysis": {
+    "strengths": "Bitwave targets a concrete adoption requirement: reconciling digital-asset activity with institutional financial records. Its Canton integration is documented from the Global Synchronizer launch period, with separate Foundation membership corroboration and a later Featured App announcement. Existing ERP connectivity and the institutional control product create a broader workflow proposition than token transaction tracking alone. [2][3][4][5]",
+    "risks": "Financial visibility is limited, and dated customer references or integration counts do not establish current commercial scale. Accounting outputs remain dependent on data completeness, pricing, configuration and appropriate policies. Featured App status does not remove those responsibilities or establish a durable reward income stream. Company assurance language needs to be checked against underlying reports. [2][5][6]",
+    "watch": "The useful indicators are current Canton customer adoption, reconciliation coverage, implementation requirements and recurring software revenue, rather than network-wide tokenized asset totals. Watch for updated assurance documentation and clearer distinction between software fees and application rewards. These are diligence priorities; undisclosed financial or usage figures are not filled with estimates. [1][3][5]"
+  },
+  "sources": [
+    [
+      "Bitwave — About and Leadership (current)",
+      "https://www.bitwave.io/about"
+    ],
+    [
+      "Bitwave — $15 Million Series A and Bitwave Institutional (December 5, 2022)",
+      "https://www.bitwave.io/blog/bitwave-announces-15-million-in-series-a-round-and-new-product-bitwave-institutional"
+    ],
+    [
+      "Bitwave — Joins Global Synchronizer Foundation (July 1, 2024)",
+      "https://www.bitwave.io/blog/bitwave-joins-global-synchronizer-foundation-canton-network"
+    ],
+    [
+      "Canton Foundation — Founding Members (February 17, 2025)",
+      "https://canton.foundation/meet-the-founding-members-of-the-global-synchronizer-foundation/"
+    ],
+    [
+      "Bitwave — Named a GSF Featured App (May 13, 2025)",
+      "https://www.bitwave.io/blog/bitwave-named-a-gsf-featured-app"
+    ],
+    [
+      "Bitwave — Founding Member of the Global Synchronizer Foundation (February 20, 2025)",
+      "https://www.bitwave.io/blog/bitwave-joins-as-a-founding-member-of-the-global-synchronizer-foundation"
+    ],
+    [
+      "Canton Ecosystem — Bitalpha dba Bitwave (current directory)",
+      "https://www.cantonecosystem.com/ecosystem/bitalpha-dba-bitwave"
+    ],
+    [
+      "Canton Foundation — About the Foundation (current board)",
+      "https://canton.foundation/about-the-foundation/"
+    ],
+    [
+      "Bitwave — Deloitte Alliance (September 12, 2023)",
+      "https://www.bitwave.io/blog/bitwave-deloitte-partnership-digital-asset-accounting-and-compliance"
+    ],
+    [
+      "Tharimmune / PR Newswire — $545 Million Placement Closed (November 6, 2025)",
+      "https://www.prnewswire.com/news-releases/tharimmune-inc-closes-545-million-private-placement-to-establish-canton-coin-treasury-strategy-302607840.html"
+    ]
+  ]
+}

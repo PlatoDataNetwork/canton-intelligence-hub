@@ -1,5 +1,29 @@
 [
   {
+    "id": "7ridge-deep-dive",
+    "title": "7Ridge: A private markets asset manager",
+    "desc": "London-based private markets investment manager, Digital Asset investor and Canton Foundation Premier Founding Member associated with 7Trust.",
+    "kind": "Infiniti Deep Dive",
+    "sector": "Investment management",
+    "date": "November 26, 2026",
+    "author": "Infiniti Research",
+    "file": "research/7ridge-deep-dive.article.html",
+    "wordCount": 2167,
+    "time": "4:30 AM"
+  },
+  {
+    "id": "bitwave-deep-dive",
+    "title": "Bitwave: Building the Back Office Infrastructure for the Digital Asset Economy",
+    "desc": "Enterprise digital-asset accounting and financial-operations platform, Canton Foundation founding member and Featured App.",
+    "kind": "Infiniti Deep Dive",
+    "sector": "Accounting and financial operations",
+    "date": "November 26, 2026",
+    "author": "Infiniti Research",
+    "file": "research/bitwave-deep-dive.article.html",
+    "wordCount": 2123,
+    "time": "4:30 AM"
+  },
+  {
     "id": "layerzero-deep-dive",
     "title": "LayerZero: Powering the global movement and exchange of value.",
     "desc": "An interoperability technology developer connecting applications and digital assets across blockchains through configurable messaging and verification.",
