@@ -1,0 +1,1 @@
+- Sites without a feed can use a `sitemap` endpoint (URL fragment = path prefix, parsed by `parseSitemap`); sources in `FULL_COVERAGE` (engine.server.ts) publish every post, not only Canton-related ones.
