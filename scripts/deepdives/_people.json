@@ -1,0 +1,720 @@
+{
+ "bitwave": {
+  "org": "Bitwave",
+  "people": [
+   {
+    "name": "Amy Kalnoki",
+    "affiliation": "Foundation board member",
+    "sigs": "",
+    "linkedin": "https://www.linkedin.com/in/amykalnoki",
+    "sources": [
+     "https://canton.foundation/about-the-foundation/"
+    ]
+   }
+  ]
+ },
+ "cumberland": {
+  "org": "Cumberland",
+  "people": [
+   {
+    "name": "Chris Zuehlke",
+    "affiliation": "Foundation board member | Tokenomics Committee \u00b7 Chair and voting representative",
+    "sigs": "",
+    "linkedin": "https://www.linkedin.com/in/chris-zuehlke-507aa4110",
+    "sources": [
+     "https://canton.foundation/about-the-foundation/",
+     "https://intro.canton.foundation/committee-tokenomics.html"
+    ]
+   },
+   {
+    "name": "Alex Chen",
+    "affiliation": "Tech & Ops \u00b7 Alternate",
+    "sigs": "",
+    "linkedin": "https://www.linkedin.com/in/alextonychen",
+    "sources": [
+     "https://intro.canton.foundation/committee-technology-operations.html"
+    ]
+   },
+   {
+    "name": "Michael Gaare",
+    "affiliation": "SIG participant",
+    "sigs": "dApp Integration | Canton APIs (Ledger API, SQL API, Admin API)",
+    "linkedin": "https://www.linkedin.com/in/michael-gaare",
+    "sources": [
+     "https://github.com/canton-foundation/canton-dev-fund/blob/main/sig-directory.md"
+    ]
+   },
+   {
+    "name": "Jeremy Alons",
+    "affiliation": "SIG participant",
+    "sigs": "Node Deployment & Operations",
+    "linkedin": "https://www.linkedin.com/in/jeremyalons",
+    "sources": [
+     "https://github.com/canton-foundation/canton-dev-fund/blob/main/sig-directory.md"
+    ]
+   }
+  ]
+ },
+ "broadridge": {
+  "org": "Broadridge",
+  "people": [
+   {
+    "name": "German Soto Sanchez",
+    "affiliation": "Foundation board member",
+    "sigs": "",
+    "linkedin": "",
+    "sources": [
+     "https://canton.foundation/about-the-foundation/"
+    ]
+   }
+  ]
+ },
+ "liquidity-tech": {
+  "org": "LTP",
+  "people": [
+   {
+    "name": "Jack Yang",
+    "affiliation": "Foundation board member",
+    "sigs": "",
+    "linkedin": "https://sg.linkedin.com/in/jack-yang-ltp",
+    "sources": [
+     "https://canton.foundation/about-the-foundation/"
+    ]
+   }
+  ]
+ },
+ "liberty-city-ventures": {
+  "org": "Liberty City Ventures",
+  "people": [
+   {
+    "name": "James Lang",
+    "affiliation": "Foundation board member",
+    "sigs": "",
+    "linkedin": "https://www.linkedin.com/in/jamesdlang",
+    "sources": [
+     "https://canton.foundation/about-the-foundation/"
+    ]
+   }
+  ]
+ },
+ "hsbc": {
+  "org": "HSBC",
+  "people": [
+   {
+    "name": "John O\u2019Neill",
+    "affiliation": "Foundation board member",
+    "sigs": "",
+    "linkedin": "https://hk.linkedin.com/in/johnpatrickoneill",
+    "sources": [
+     "https://canton.foundation/about-the-foundation/"
+    ]
+   }
+  ]
+ },
+ "dtcc": {
+  "org": "DTCC",
+  "people": [
+   {
+    "name": "Johnna Powell",
+    "affiliation": "Foundation board member",
+    "sigs": "",
+    "linkedin": "https://www.linkedin.com/in/johnnapowell",
+    "sources": [
+     "https://canton.foundation/about-the-foundation/"
+    ]
+   }
+  ]
+ },
+ "intellecteu": {
+  "org": "IntellectEU",
+  "people": [
+   {
+    "name": "Jonathan Mayeur",
+    "affiliation": "Foundation board member | Tech & Ops \u00b7 Voting",
+    "sigs": "Daml Language & Developer Tooling | DAR Package Management & App Lifecycle | Node Deployment & Operations | Financial Workflows & Composability",
+    "linkedin": "https://be.linkedin.com/in/jonathan-mayeur",
+    "sources": [
+     "https://canton.foundation/about-the-foundation/",
+     "https://intro.canton.foundation/committee-technology-operations.html",
+     "https://github.com/canton-foundation/canton-dev-fund/blob/main/sig-directory.md"
+    ]
+   },
+   {
+    "name": "Christopher Kelly",
+    "affiliation": "Tokenomics Committee \u00b7 Voting representative",
+    "sigs": "",
+    "linkedin": "",
+    "sources": [
+     "https://intro.canton.foundation/committee-tokenomics.html"
+    ]
+   }
+  ]
+ },
+ "fairmint": {
+  "org": "Fairmint",
+  "people": [
+   {
+    "name": "Joris Delanoue",
+    "affiliation": "Foundation board member",
+    "sigs": "",
+    "linkedin": "https://www.linkedin.com/in/delanoue",
+    "sources": [
+     "https://canton.foundation/about-the-foundation/"
+    ]
+   }
+  ]
+ },
+ "tradeweb": {
+  "org": "Tradeweb",
+  "people": [
+   {
+    "name": "Justin Peterson",
+    "affiliation": "Foundation board member",
+    "sigs": "",
+    "linkedin": "https://www.linkedin.com/in/justin-peterson-0421259",
+    "sources": [
+     "https://canton.foundation/about-the-foundation/"
+    ]
+   },
+   {
+    "name": "Jeff Garrett",
+    "affiliation": "Tech & Ops \u00b7 Core contributor",
+    "sigs": "",
+    "linkedin": "https://www.linkedin.com/in/jeff-garrett-dev",
+    "sources": [
+     "https://intro.canton.foundation/committee-technology-operations.html"
+    ]
+   }
+  ]
+ },
+ "mpch": {
+  "org": "MPCH",
+  "people": [
+   {
+    "name": "Kinga Bosse",
+    "affiliation": "Foundation board member | Tokenomics Committee \u00b7 Alternate",
+    "sigs": "",
+    "linkedin": "https://www.linkedin.com/in/kingabo",
+    "sources": [
+     "https://canton.foundation/about-the-foundation/",
+     "https://intro.canton.foundation/committee-tokenomics.html"
+    ]
+   },
+   {
+    "name": "Richard Domikis",
+    "affiliation": "Tech & Ops \u00b7 Security",
+    "sigs": "Security",
+    "linkedin": "https://www.linkedin.com/in/richard-domikis-501a461",
+    "sources": [
+     "https://intro.canton.foundation/committee-technology-operations.html",
+     "https://github.com/canton-foundation/canton-dev-fund/blob/main/sig-directory.md"
+    ]
+   }
+  ]
+ },
+ "t-rize": {
+  "org": "T-RIZE",
+  "people": [
+   {
+    "name": "Madani Boukalba",
+    "affiliation": "Foundation board member",
+    "sigs": "",
+    "linkedin": "https://ca.linkedin.com/in/madani-boukalba",
+    "sources": [
+     "https://canton.foundation/about-the-foundation/"
+    ]
+   },
+   {
+    "name": "Eduardo Furtado",
+    "affiliation": "Tech & Ops \u00b7 Voting",
+    "sigs": "",
+    "linkedin": "https://ca.linkedin.com/in/eduardofromthefuture",
+    "sources": [
+     "https://intro.canton.foundation/committee-technology-operations.html"
+    ]
+   },
+   {
+    "name": "Helmi Trabelsi",
+    "affiliation": "Tech & Ops \u00b7 Core contributor",
+    "sigs": "",
+    "linkedin": "https://ca.linkedin.com/in/helmi-trabelsi",
+    "sources": [
+     "https://intro.canton.foundation/committee-technology-operations.html"
+    ]
+   }
+  ]
+ },
+ "canton-strategic-holdings": {
+  "org": "Canton Strategic Holdings",
+  "people": [
+   {
+    "name": "Mark Wendland",
+    "affiliation": "Foundation board member",
+    "sigs": "",
+    "linkedin": "https://www.linkedin.com/in/mark-wendland-1b2a0515",
+    "sources": [
+     "https://canton.foundation/about-the-foundation/"
+    ]
+   }
+  ]
+ },
+ "bny": {
+  "org": "BNY",
+  "people": [
+   {
+    "name": "Patrick Corker",
+    "affiliation": "Foundation board member",
+    "sigs": "",
+    "linkedin": "https://www.linkedin.com/in/patrickcorker",
+    "sources": [
+     "https://canton.foundation/about-the-foundation/"
+    ]
+   }
+  ]
+ },
+ "obsidian-systems": {
+  "org": "Obsidian Systems",
+  "people": [
+   {
+    "name": "Ryan Trinkle",
+    "affiliation": "Foundation board member",
+    "sigs": "",
+    "linkedin": "https://pr.linkedin.com/in/ryantrinkle",
+    "sources": [
+     "https://canton.foundation/about-the-foundation/"
+    ]
+   },
+   {
+    "name": "Ali Abrar",
+    "affiliation": "Tech & Ops \u00b7 Voting",
+    "sigs": "",
+    "linkedin": "https://www.linkedin.com/in/aliabrar",
+    "sources": [
+     "https://intro.canton.foundation/committee-technology-operations.html"
+    ]
+   },
+   {
+    "name": "Divam Narula",
+    "affiliation": "Tech & Ops \u00b7 Core contributor",
+    "sigs": "",
+    "linkedin": "https://jp.linkedin.com/in/dfordivam",
+    "sources": [
+     "https://intro.canton.foundation/committee-technology-operations.html"
+    ]
+   },
+   {
+    "name": "Nate",
+    "affiliation": "SIG participant",
+    "sigs": "DeFi Protocols & Liquidity",
+    "linkedin": "",
+    "sources": [
+     "https://github.com/canton-foundation/canton-dev-fund/blob/main/sig-directory.md"
+    ]
+   }
+  ]
+ },
+ "euroclear": {
+  "org": "Euroclear",
+  "people": [
+   {
+    "name": "St\u00e9phanie Lheureux",
+    "affiliation": "Foundation board member",
+    "sigs": "",
+    "linkedin": "",
+    "sources": [
+     "https://canton.foundation/about-the-foundation/"
+    ]
+   },
+   {
+    "name": "J\u00f8rgen Ouaknine",
+    "affiliation": "Previously announced board member",
+    "sigs": "",
+    "linkedin": "https://www.linkedin.com/in/jorgen-ouaknine",
+    "sources": [
+     "https://www.linkedin.com/posts/cantonfoundation_the-canton-foundation-board-brings-together-activity-7449467720145993728-IDb-"
+    ]
+   }
+  ]
+ },
+ "7ridge": {
+  "org": "7Ridge",
+  "people": [
+   {
+    "name": "Veronica Augustsson",
+    "affiliation": "Foundation board member | Tokenomics Committee \u00b7 Voting representative",
+    "sigs": "",
+    "linkedin": "https://se.linkedin.com/in/veronicaaugustsson",
+    "sources": [
+     "https://canton.foundation/about-the-foundation/",
+     "https://intro.canton.foundation/committee-tokenomics.html"
+    ]
+   }
+  ]
+ },
+ "five-north": {
+  "org": "Five North",
+  "people": [
+   {
+    "name": "Yiannis Varelas",
+    "affiliation": "Foundation board member",
+    "sigs": "Tokenomics (Modeling & Monitoring)",
+    "linkedin": "https://www.linkedin.com/in/yiannis-varelas",
+    "sources": [
+     "https://canton.foundation/about-the-foundation/",
+     "https://github.com/canton-foundation/canton-dev-fund/blob/main/sig-directory.md"
+    ]
+   }
+  ]
+ },
+ "zenith": {
+  "org": "Zenith",
+  "people": [
+   {
+    "name": "Heslin Kim",
+    "affiliation": "Tech & Ops \u00b7 Voting",
+    "sigs": "",
+    "linkedin": "https://sg.linkedin.com/in/heslinkim",
+    "sources": [
+     "https://intro.canton.foundation/committee-technology-operations.html"
+    ]
+   },
+   {
+    "name": "Norbert Vadas",
+    "affiliation": "Tech & Ops \u00b7 Core contributor",
+    "sigs": "",
+    "linkedin": "https://hu.linkedin.com/in/norbert-vadas-1b32b9242",
+    "sources": [
+     "https://intro.canton.foundation/committee-technology-operations.html"
+    ]
+   }
+  ]
+ },
+ "sbi": {
+  "org": "SBI",
+  "people": [
+   {
+    "name": "Stanislav German-Evtushenko",
+    "affiliation": "Tech & Ops \u00b7 Security",
+    "sigs": "Node Deployment & Operations | Security",
+    "linkedin": "https://jp.linkedin.com/in/giner",
+    "sources": [
+     "https://intro.canton.foundation/committee-technology-operations.html",
+     "https://github.com/canton-foundation/canton-dev-fund/blob/main/sig-directory.md"
+    ]
+   }
+  ]
+ },
+ "proof-group": {
+  "org": "Proof Group",
+  "people": [
+   {
+    "name": "Chris Matturri",
+    "affiliation": "Tokenomics Committee \u00b7 Voting representative and Tech & Ops liaison",
+    "sigs": "",
+    "linkedin": "https://www.linkedin.com/in/chris-matturri",
+    "sources": [
+     "https://intro.canton.foundation/committee-tokenomics.html"
+    ]
+   }
+  ]
+ },
+ "send": {
+  "org": "Send",
+  "people": [
+   {
+    "name": "Allen Eubank",
+    "affiliation": "SIG participant",
+    "sigs": "dApp Integration",
+    "linkedin": "",
+    "sources": [
+     "https://github.com/canton-foundation/canton-dev-fund/blob/main/sig-directory.md"
+    ]
+   },
+   {
+    "name": "Brandon Young",
+    "affiliation": "SIG participant",
+    "sigs": "Wallet Apps | Node Deployment & Operations",
+    "linkedin": "",
+    "sources": [
+     "https://github.com/canton-foundation/canton-dev-fund/blob/main/sig-directory.md"
+    ]
+   },
+   {
+    "name": "Erick Ho",
+    "affiliation": "SIG participant",
+    "sigs": "Decentralized Attestor Pools / Decentralized Autonomous Organizations and MultiSig | DeFi Protocols & Liquidity",
+    "linkedin": "https://www.linkedin.com/in/erickhols",
+    "sources": [
+     "https://github.com/canton-foundation/canton-dev-fund/blob/main/sig-directory.md"
+    ]
+   }
+  ]
+ },
+ "peaceful-studio": {
+  "org": "Peaceful Studio",
+  "people": [
+   {
+    "name": "Matthieu Le Berre",
+    "affiliation": "SIG participant",
+    "sigs": "dApp Integration | Token Standards / Asset Standards | Daml Language & Developer Tooling | DAR Package Management & App Lifecycle | Canton APIs (Ledger API, SQL API, Admin API) | Node Deployment & Operations",
+    "linkedin": "https://uk.linkedin.com/in/mattbzh",
+    "sources": [
+     "https://github.com/canton-foundation/canton-dev-fund/blob/main/sig-directory.md"
+    ]
+   }
+  ]
+ },
+ "upflam": {
+  "org": "Upflam",
+  "people": [
+   {
+    "name": "Vinh Nguy\u1ec5n",
+    "affiliation": "SIG participant",
+    "sigs": "dApp Integration | Wallet Apps | Token Standards / Asset Standards | Daml Language & Developer Tooling | Canton Protocol & Multi-Synchronizer | Node Deployment & Operations",
+    "linkedin": "https://www.linkedin.com/in/3vinh",
+    "sources": [
+     "https://github.com/canton-foundation/canton-dev-fund/blob/main/sig-directory.md"
+    ]
+   }
+  ]
+ },
+ "cashen": {
+  "org": "Cashen",
+  "people": [
+   {
+    "name": "Phillip Olesen",
+    "affiliation": "SIG participant",
+    "sigs": "dApp Integration",
+    "linkedin": "",
+    "sources": [
+     "https://github.com/canton-foundation/canton-dev-fund/blob/main/sig-directory.md"
+    ]
+   },
+   {
+    "name": "Luke Farrell",
+    "affiliation": "SIG participant",
+    "sigs": "DeFi Protocols & Liquidity",
+    "linkedin": "https://www.linkedin.com/in/luke-farrell-31655a20",
+    "sources": [
+     "https://github.com/canton-foundation/canton-dev-fund/blob/main/sig-directory.md"
+    ]
+   }
+  ]
+ },
+ "blockdaemon": {
+  "org": "Blockdaemon",
+  "people": [
+   {
+    "name": "Chien-An Lin",
+    "affiliation": "SIG participant",
+    "sigs": "Wallet Apps | Daml Language & Developer Tooling",
+    "linkedin": "",
+    "sources": [
+     "https://github.com/canton-foundation/canton-dev-fund/blob/main/sig-directory.md"
+    ]
+   },
+   {
+    "name": "Jesse Farese",
+    "affiliation": "SIG participant",
+    "sigs": "Token Standards / Asset Standards | Tokenomics (Modeling & Monitoring)",
+    "linkedin": "https://www.linkedin.com/in/jesse-farese-72b9b9a5",
+    "sources": [
+     "https://github.com/canton-foundation/canton-dev-fund/blob/main/sig-directory.md"
+    ]
+   },
+   {
+    "name": "Caleb Bolden",
+    "affiliation": "SIG participant",
+    "sigs": "Node Deployment & Operations",
+    "linkedin": "https://www.linkedin.com/in/caleb-bolden",
+    "sources": [
+     "https://github.com/canton-foundation/canton-dev-fund/blob/main/sig-directory.md"
+    ]
+   },
+   {
+    "name": "Marijus Kasperavicius",
+    "affiliation": "SIG participant",
+    "sigs": "Node Deployment & Operations",
+    "linkedin": "",
+    "sources": [
+     "https://github.com/canton-foundation/canton-dev-fund/blob/main/sig-directory.md"
+    ]
+   }
+  ]
+ },
+ "bitsafe": {
+  "org": "BitSafe",
+  "people": [
+   {
+    "name": "Aki Balogh",
+    "affiliation": "SIG participant",
+    "sigs": "Decentralized Attestor Pools / Decentralized Autonomous Organizations and MultiSig | DeFi Protocols & Liquidity | Token Standards / Asset Standards",
+    "linkedin": "https://www.linkedin.com/in/akibalogh",
+    "sources": [
+     "https://github.com/canton-foundation/canton-dev-fund/blob/main/sig-directory.md"
+    ]
+   },
+   {
+    "name": "Ferenc Fabian",
+    "affiliation": "SIG participant",
+    "sigs": "Decentralized Attestor Pools / Decentralized Autonomous Organizations and MultiSig | Token Standards / Asset Standards",
+    "linkedin": "",
+    "sources": [
+     "https://github.com/canton-foundation/canton-dev-fund/blob/main/sig-directory.md"
+    ]
+   },
+   {
+    "name": "Gabija Tuinaite",
+    "affiliation": "SIG participant",
+    "sigs": "Decentralized Attestor Pools / Decentralized Autonomous Organizations and MultiSig | DeFi Protocols & Liquidity | Onchain Governance Modeling",
+    "linkedin": "",
+    "sources": [
+     "https://github.com/canton-foundation/canton-dev-fund/blob/main/sig-directory.md"
+    ]
+   },
+   {
+    "name": "Robert Tera",
+    "affiliation": "SIG participant",
+    "sigs": "Decentralized Attestor Pools / Decentralized Autonomous Organizations and MultiSig | Onchain Governance Modeling",
+    "linkedin": "",
+    "sources": [
+     "https://github.com/canton-foundation/canton-dev-fund/blob/main/sig-directory.md"
+    ]
+   }
+  ]
+ },
+ "alpend": {
+  "org": "Alpend",
+  "people": [
+   {
+    "name": "Akshay Sinha",
+    "affiliation": "SIG participant",
+    "sigs": "Decentralized Attestor Pools / Decentralized Autonomous Organizations and MultiSig | Token Standards / Asset Standards | DAR Package Management & App Lifecycle",
+    "linkedin": "",
+    "sources": [
+     "https://github.com/canton-foundation/canton-dev-fund/blob/main/sig-directory.md"
+    ]
+   },
+   {
+    "name": "Akash Gaurav",
+    "affiliation": "SIG participant",
+    "sigs": "DeFi Protocols & Liquidity | Tokenomics (Modeling & Monitoring) | Canton APIs (Ledger API, SQL API, Admin API) | Financial Workflows & Composability",
+    "linkedin": "https://www.linkedin.com/in/akashgaurav",
+    "sources": [
+     "https://github.com/canton-foundation/canton-dev-fund/blob/main/sig-directory.md"
+    ]
+   }
+  ]
+ },
+ "temple-digital-group": {
+  "org": "Temple Digital Group",
+  "people": [
+   {
+    "name": "Evan Varsamis",
+    "affiliation": "SIG participant",
+    "sigs": "DeFi Protocols & Liquidity | Tokenomics (Modeling & Monitoring)",
+    "linkedin": "https://www.linkedin.com/in/evanvarsamis",
+    "sources": [
+     "https://github.com/canton-foundation/canton-dev-fund/blob/main/sig-directory.md"
+    ]
+   }
+  ]
+ },
+ "edge-and-node": {
+  "org": "Edge & Node",
+  "people": [
+   {
+    "name": "Zhi Zhang",
+    "affiliation": "SIG participant",
+    "sigs": "Party Portability & Data Resilience | Identity & Metadata",
+    "linkedin": "https://ca.linkedin.com/in/zhihezhang",
+    "sources": [
+     "https://github.com/canton-foundation/canton-dev-fund/blob/main/sig-directory.md"
+    ]
+   }
+  ]
+ },
+ "kaiko": {
+  "org": "Kaiko",
+  "people": [
+   {
+    "name": "Charles Desmonty",
+    "affiliation": "SIG participant",
+    "sigs": "Token Standards / Asset Standards | Financial Workflows & Composability",
+    "linkedin": "",
+    "sources": [
+     "https://github.com/canton-foundation/canton-dev-fund/blob/main/sig-directory.md"
+    ]
+   }
+  ]
+ },
+ "layerzero": {
+  "org": "LayerZero",
+  "people": [
+   {
+    "name": "Jack Charlesworth",
+    "affiliation": "SIG participant",
+    "sigs": "Token Standards / Asset Standards | Financial Workflows & Composability",
+    "linkedin": "",
+    "sources": [
+     "https://github.com/canton-foundation/canton-dev-fund/blob/main/sig-directory.md"
+    ]
+   }
+  ]
+ },
+ "limechain": {
+  "org": "LimeChain",
+  "people": [
+   {
+    "name": "Ivaylo Bakalov",
+    "affiliation": "SIG participant",
+    "sigs": "Token Standards / Asset Standards",
+    "linkedin": "",
+    "sources": [
+     "https://github.com/canton-foundation/canton-dev-fund/blob/main/sig-directory.md"
+    ]
+   },
+   {
+    "name": "Hristiyan Georgiev",
+    "affiliation": "SIG participant",
+    "sigs": "Daml Language & Developer Tooling | DAR Package Management & App Lifecycle",
+    "linkedin": "https://bg.linkedin.com/in/hristiyangeorgiev",
+    "sources": [
+     "https://github.com/canton-foundation/canton-dev-fund/blob/main/sig-directory.md"
+    ]
+   },
+   {
+    "name": "Georgi Radev",
+    "affiliation": "SIG participant",
+    "sigs": "DAR Package Management & App Lifecycle",
+    "linkedin": "https://bg.linkedin.com/in/georgi-radev-84b250171",
+    "sources": [
+     "https://github.com/canton-foundation/canton-dev-fund/blob/main/sig-directory.md"
+    ]
+   }
+  ]
+ },
+ "bit-dynamics": {
+  "org": "BitDynamics",
+  "people": [
+   {
+    "name": "Srikanth",
+    "affiliation": "SIG participant",
+    "sigs": "Daml Language & Developer Tooling | Node Deployment & Operations",
+    "linkedin": "https://ae.linkedin.com/in/srikanth-yeleswarapu",
+    "sources": [
+     "https://github.com/canton-foundation/canton-dev-fund/blob/main/sig-directory.md"
+    ]
+   },
+   {
+    "name": "Zhe Li",
+    "affiliation": "SIG participant",
+    "sigs": "DAR Package Management & App Lifecycle | Node Deployment & Operations",
+    "linkedin": "https://se.linkedin.com/in/zhe",
+    "sources": [
+     "https://github.com/canton-foundation/canton-dev-fund/blob/main/sig-directory.md"
+    ]
+   }
+  ]
+ }
+}
