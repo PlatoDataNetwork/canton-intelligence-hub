@@ -1,0 +1,94 @@
+/* Social publisher: every 15 minutes posts up to 4 new article signals ("Canton Signals") to each
+   connected channel, and at the top of each hour a "Canton Briefings" post of 6 headlines from the past
+   hour. Bounded, single-flight, deduplicated per channel in social_posts; a channel that rejects its
+   credentials is paused until it is reconnected. No AI is used: copy comes from the published feed. */
+import { supabaseAdmin } from "@/integrations/supabase/client.server";
+import { briefingRows, formatBriefingPost, formatSignalPost, pickSignals, type Channel, type FeedRow } from "@/lib/social-briefing";
+import { socialBriefingImage } from "@/lib/social-media";
+
+const db = supabaseAdmin as any;
+const GATEWAY = "https://connector-gateway.lovable.dev";
+const MEDIA_HOST = "https://canton-ecosystem-compass.lovable.app"; // serves stored artwork to the platforms
+type State = { lockUntil?: number; paused?: Partial<Record<Channel, string>>; seq?: number; lastRun?: string; lastResult?: unknown };
+
+type Sender = (text: string, imageUrl: string) => Promise<string>;
+async function gw(path: string, key: string, body: unknown, extra: Record<string, string> = {}) {
+  const r = await fetch(`${GATEWAY}/${path}`, { method: "POST", headers: { Authorization: `Bearer ${process.env["LOVABLE_API_KEY"]}`, "X-Connection-Api-Key": key, "Content-Type": "application/json", ...extra }, body: JSON.stringify(body), signal: AbortSignal.timeout(15_000) });
+  const text = await r.text();
+  if (!r.ok) throw Object.assign(new Error(`[${r.status}] ${text.slice(0, 300)}`), { status: r.status });
+  return { text, headers: r.headers };
+}
+
+/** Channels with a linked connection. X and Facebook are added here once publishing access is connected. */
+function senders(): Partial<Record<Channel, Sender>> {
+  const out: Partial<Record<Channel, Sender>> = {};
+  const tg = process.env["TELEGRAM_API_KEY"];
+  if (tg) out.telegram = async (text, photo) => {
+    const chat_id = process.env["SOCIAL_TELEGRAM_CHAT"] || "@infinitimarkets";
+    const res = text.length <= 1024
+      ? await gw("telegram/sendPhoto", tg, { chat_id, photo, caption: text })
+      : await gw("telegram/sendMessage", tg, { chat_id, text });
+    const j = JSON.parse(res.text); if (!j.ok) throw new Error(j.description || "Telegram rejected the post");
+    return String(j.result?.message_id ?? "");
+  };
+  const li = process.env["LINKEDIN_API_KEY"];
+  if (li) out.linkedin = async (text) => {
+    const me = await fetch(`${GATEWAY}/linkedin/v2/userinfo`, { headers: { Authorization: `Bearer ${process.env["LOVABLE_API_KEY"]}`, "X-Connection-Api-Key": li } });
+    if (!me.ok) throw Object.assign(new Error(`[${me.status}] ${(await me.text()).slice(0, 200)}`), { status: me.status });
+    const { sub } = (await me.json()) as { sub: string };
+    const res = await gw("linkedin/v2/ugcPosts", li, { author: `urn:li:person:${sub}`, lifecycleState: "PUBLISHED", specificContent: { "com.linkedin.ugc.ShareContent": { shareCommentary: { text }, shareMediaCategory: "NONE" } }, visibility: { "com.linkedin.ugc.MemberNetworkVisibility": "PUBLIC" } }, { "X-Restli-Protocol-Version": "2.0.0" });
+    return res.headers.get("x-restli-id") ?? "";
+  };
+  return out;
+}
+
+export async function runSocial(now = new Date()) {
+  const { data: st } = await db.from("feed_sync_state").select("value").eq("key", "social").maybeSingle();
+  const state = (st?.value ?? {}) as State;
+  if (state.lockUntil && state.lockUntil > now.getTime()) return { skipped: "locked" };
+  const save = (v: State) => db.from("feed_sync_state").upsert({ key: "social", value: v, updated_at: new Date().toISOString() });
+  await save({ ...state, lockUntil: now.getTime() + 4 * 60_000 });
+
+  const channels = Object.entries(senders()).filter(([c]) => !state.paused?.[c as Channel]) as [Channel, Sender][];
+  if (!channels.length) { await save({ ...state, lockUntil: 0, lastRun: now.toISOString(), lastResult: "no connected channels" }); return { skipped: "no connected channels", paused: state.paused ?? {} }; }
+
+  const since = new Date(now.getTime() - 6 * 3600_000).toISOString();
+  const { data: rows } = await db.from("feed_items").select("url,title,description,source_type,published_at").neq("source_type", "github").gte("published_at", since).order("published_at", { ascending: false }).limit(200);
+  const feed = (rows ?? []) as FeedRow[];
+  const paused = { ...(state.paused ?? {}) };
+  let seq = state.seq ?? 0;
+  const result: Record<string, { sent: number; failed: number }> = {};
+
+  // Hourly briefing slot: the first run in each hour (Eastern and UTC hours align on the minute).
+  const hourKey = now.toISOString().slice(0, 13);
+  const brief = briefingRows(feed, now);
+
+  for (const [channel, send] of channels) {
+    const tally = (result[channel] = { sent: 0, failed: 0 });
+    const { data: done } = await db.from("social_posts").select("dedupe_key").eq("channel", channel).eq("kind", "signal").gte("created_at", new Date(now.getTime() - 3 * 86400_000).toISOString());
+    const posted = new Set<string>((done ?? []).map((d: { dedupe_key: string }) => d.dedupe_key));
+    const jobs: { kind: "signal" | "briefing"; key: string; urls: string[]; text: string }[] = pickSignals(feed, posted).map((r) => ({ kind: "signal", key: r.url, urls: [r.url], text: formatSignalPost(r, now, channel) }));
+    if (brief.length) jobs.push({ kind: "briefing", key: hourKey, urls: brief.map((r) => r.url), text: formatBriefingPost(brief, now, channel) });
+    for (const job of jobs) {
+      const image = socialBriefingImage(seq);
+      // Claim first: the unique key makes a second run skip this post instead of duplicating it.
+      const { data: claim } = await db.from("social_posts").insert({ channel, kind: job.kind, dedupe_key: job.key, item_urls: job.urls, body: job.text, image_id: image.id }).select("id").maybeSingle();
+      if (!claim) continue;
+      seq++;
+      try {
+        const id = await send(job.text, MEDIA_HOST + image.asset.url);
+        await db.from("social_posts").update({ status: "sent", platform_post_id: id, posted_at: new Date().toISOString() }).eq("id", claim.id);
+        tally.sent++;
+      } catch (e) {
+        const status = (e as { status?: number }).status;
+        await db.from("social_posts").update({ status: "failed", error: String((e as Error).message).slice(0, 500) }).eq("id", claim.id);
+        tally.failed++;
+        if (status === 401 || status === 403) { paused[channel] = `Access denied (${status}) at ${now.toISOString()}`; break; }
+        if (status === 429) break;
+      }
+    }
+  }
+  const out = { channels: result, briefing: brief.length, paused };
+  await save({ lockUntil: 0, paused, seq, lastRun: now.toISOString(), lastResult: out });
+  return out;
+}

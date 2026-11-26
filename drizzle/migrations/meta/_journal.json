@@ -246,6 +246,13 @@
       "when": 1795605152514,
       "tag": "0034_feed_items_sort_indexes",
       "breakpoints": true
+    },
+    {
+      "idx": 35,
+      "version": "7",
+      "when": 1795681571574,
+      "tag": "0035_social_posts",
+      "breakpoints": true
     }
   ]
 }

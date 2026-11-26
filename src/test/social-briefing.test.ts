@@ -1,0 +1,32 @@
+import { describe, expect, it } from "vitest";
+import { briefingRows, formatBriefingPost, formatSignalPost, pickSignals, type FeedRow } from "@/lib/social-briefing";
+
+const at = new Date("2026-11-26T13:00:00Z");
+const row = (i: number, mins: number, type = "muse"): FeedRow => ({ url: `https://src.example/${i}`, title: `Story number ${i}`, description: `Canton Signal Feed (x) - First sentence ${i}. Second one.`, source_type: type, published_at: new Date(at.getTime() - mins * 60_000).toISOString() });
+
+describe("social posts", () => {
+  it("picks at most 4 unposted articles and never GitHub", () => {
+    const rows = [row(1, 1, "github"), row(2, 2), row(3, 3), row(4, 4), row(5, 5), row(6, 6)];
+    expect(pickSignals(rows, new Set(["https://src.example/2"])).map((r) => r.url)).toEqual(["https://src.example/3", "https://src.example/4", "https://src.example/5", "https://src.example/6"]);
+  });
+  it("labels signal posts Canton Signals with Eastern date and time and the canton.w3ai.io link", () => {
+    const t = formatSignalPost(row(2, 2), at, "telegram");
+    expect(t.startsWith("Canton Signals >> Nov 26, 2026 · 8:00 AM EST")).toBe(true);
+    expect(t).toContain("https://canton.w3ai.io/feed/story-number-2");
+    expect(t).toContain("First sentence 2.");
+    expect(t).not.toContain("Second one");
+  });
+  it("hourly briefing has 6 headlines from the past hour only, linking to canton.w3ai.io", () => {
+    const rows = [1, 2, 3, 4, 5, 6, 7].map((i) => row(i, i * 5)).concat(row(9, 90));
+    const pick = briefingRows(rows, at);
+    expect(pick).toHaveLength(6);
+    const t = formatBriefingPost(pick, at, "linkedin");
+    expect(t.startsWith("Canton Briefings >> Nov 26, 2026 · 8:00 AM EST")).toBe(true);
+    expect(t).not.toContain("Story number 9");
+    expect(t.match(/canton\.w3ai\.io\/feed\//g)).toHaveLength(6);
+  });
+  it("keeps X posts within 280 characters", () => {
+    const long = { ...row(1, 1), title: "A ".repeat(200) + "end" };
+    expect(formatSignalPost(long, at, "x").replace(/https:\S+/, "x".repeat(23)).length).toBeLessThanOrEqual(280);
+  });
+});

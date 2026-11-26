@@ -1511,6 +1511,51 @@ export type Database = {
           },
         ]
       }
+      social_posts: {
+        Row: {
+          body: string
+          channel: string
+          created_at: string
+          dedupe_key: string
+          error: string | null
+          id: string
+          image_id: string | null
+          item_urls: string[]
+          kind: string
+          platform_post_id: string | null
+          posted_at: string | null
+          status: string
+        }
+        Insert: {
+          body?: string
+          channel: string
+          created_at?: string
+          dedupe_key: string
+          error?: string | null
+          id?: string
+          image_id?: string | null
+          item_urls?: string[]
+          kind: string
+          platform_post_id?: string | null
+          posted_at?: string | null
+          status?: string
+        }
+        Update: {
+          body?: string
+          channel?: string
+          created_at?: string
+          dedupe_key?: string
+          error?: string | null
+          id?: string
+          image_id?: string | null
+          item_urls?: string[]
+          kind?: string
+          platform_post_id?: string | null
+          posted_at?: string | null
+          status?: string
+        }
+        Relationships: []
+      }
       sources: {
         Row: {
           base_url: string

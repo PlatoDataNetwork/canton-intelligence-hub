@@ -102,6 +102,7 @@ import { Route as ApiPublicResearchRouteImport } from './routes/api/public/resea
 import { Route as ApiPublicResearchSearchRouteImport } from './routes/api/public/research-search'
 import { Route as ApiPublicResearchSuggestRouteImport } from './routes/api/public/research-suggest'
 import { Route as ApiPublicSignalsRouteImport } from './routes/api/public/signals'
+import { Route as ApiPublicSocialPublishRouteImport } from './routes/api/public/social-publish'
 import { Route as ApiPublicWhitepaperPdfRouteImport } from './routes/api/public/whitepaper-pdf'
 import { Route as AppAssetIdRouteImport } from './routes/app.asset.$id'
 import { Route as AppCipMediaIndexRouteImport } from './routes/app.cip-media.index'
@@ -604,6 +605,11 @@ const ApiPublicSignalsRoute = ApiPublicSignalsRouteImport.update({
   path: '/api/public/signals',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicSocialPublishRoute = ApiPublicSocialPublishRouteImport.update({
+  id: '/api/public/social-publish',
+  path: '/api/public/social-publish',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicWhitepaperPdfRoute = ApiPublicWhitepaperPdfRouteImport.update({
   id: '/api/public/whitepaper-pdf',
   path: '/api/public/whitepaper-pdf',
@@ -861,6 +867,7 @@ export interface FileRoutesByFullPath {
   '/api/public/research-search': typeof ApiPublicResearchSearchRoute
   '/api/public/research-suggest': typeof ApiPublicResearchSuggestRoute
   '/api/public/signals': typeof ApiPublicSignalsRoute
+  '/api/public/social-publish': typeof ApiPublicSocialPublishRoute
   '/api/public/whitepaper-pdf': typeof ApiPublicWhitepaperPdfRoute
   '/app/asset/$id': typeof AppAssetIdRoute
   '/app/cip-media/$channel': typeof AppCipMediaChannelRoute
@@ -985,6 +992,7 @@ export interface FileRoutesByTo {
   '/api/public/research-search': typeof ApiPublicResearchSearchRoute
   '/api/public/research-suggest': typeof ApiPublicResearchSuggestRoute
   '/api/public/signals': typeof ApiPublicSignalsRoute
+  '/api/public/social-publish': typeof ApiPublicSocialPublishRoute
   '/api/public/whitepaper-pdf': typeof ApiPublicWhitepaperPdfRoute
   '/app/asset/$id': typeof AppAssetIdRoute
   '/app/cip-media/$channel': typeof AppCipMediaChannelRoute
@@ -1112,6 +1120,7 @@ export interface FileRoutesById {
   '/api/public/research-search': typeof ApiPublicResearchSearchRoute
   '/api/public/research-suggest': typeof ApiPublicResearchSuggestRoute
   '/api/public/signals': typeof ApiPublicSignalsRoute
+  '/api/public/social-publish': typeof ApiPublicSocialPublishRoute
   '/api/public/whitepaper-pdf': typeof ApiPublicWhitepaperPdfRoute
   '/app/asset/$id': typeof AppAssetIdRoute
   '/app/cip-media/$channel': typeof AppCipMediaChannelRoute
@@ -1240,6 +1249,7 @@ export interface FileRouteTypes {
     | '/api/public/research-search'
     | '/api/public/research-suggest'
     | '/api/public/signals'
+    | '/api/public/social-publish'
     | '/api/public/whitepaper-pdf'
     | '/app/asset/$id'
     | '/app/cip-media/$channel'
@@ -1364,6 +1374,7 @@ export interface FileRouteTypes {
     | '/api/public/research-search'
     | '/api/public/research-suggest'
     | '/api/public/signals'
+    | '/api/public/social-publish'
     | '/api/public/whitepaper-pdf'
     | '/app/asset/$id'
     | '/app/cip-media/$channel'
@@ -1490,6 +1501,7 @@ export interface FileRouteTypes {
     | '/api/public/research-search'
     | '/api/public/research-suggest'
     | '/api/public/signals'
+    | '/api/public/social-publish'
     | '/api/public/whitepaper-pdf'
     | '/app/asset/$id'
     | '/app/cip-media/$channel'
@@ -1593,6 +1605,7 @@ export interface RootRouteChildren {
   ApiPublicResearchSearchRoute: typeof ApiPublicResearchSearchRoute
   ApiPublicResearchSuggestRoute: typeof ApiPublicResearchSuggestRoute
   ApiPublicSignalsRoute: typeof ApiPublicSignalsRoute
+  ApiPublicSocialPublishRoute: typeof ApiPublicSocialPublishRoute
   ApiPublicWhitepaperPdfRoute: typeof ApiPublicWhitepaperPdfRoute
   ApiPublicAiProxySplatRoute: typeof ApiPublicAiProxySplatRoute
   ApiPublicIntelCollectRoute: typeof ApiPublicIntelCollectRoute
@@ -2264,6 +2277,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicSignalsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/social-publish': {
+      id: '/api/public/social-publish'
+      path: '/api/public/social-publish'
+      fullPath: '/api/public/social-publish'
+      preLoaderRoute: typeof ApiPublicSocialPublishRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/whitepaper-pdf': {
       id: '/api/public/whitepaper-pdf'
       path: '/api/public/whitepaper-pdf'
@@ -2651,6 +2671,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicResearchSearchRoute: ApiPublicResearchSearchRoute,
   ApiPublicResearchSuggestRoute: ApiPublicResearchSuggestRoute,
   ApiPublicSignalsRoute: ApiPublicSignalsRoute,
+  ApiPublicSocialPublishRoute: ApiPublicSocialPublishRoute,
   ApiPublicWhitepaperPdfRoute: ApiPublicWhitepaperPdfRoute,
   ApiPublicAiProxySplatRoute: ApiPublicAiProxySplatRoute,
   ApiPublicIntelCollectRoute: ApiPublicIntelCollectRoute,
