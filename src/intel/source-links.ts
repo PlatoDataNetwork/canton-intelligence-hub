@@ -12,8 +12,33 @@ const decode = (s: string) => s.replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").r
 
 export type SourceLink = { url: string; text: string };
 
-/** Readable body text and cited outbound links from an article's HTML. */
-export function extractArticle(html: string, articleUrl: string): { text: string; links: SourceLink[] } {
+/** Reads the original publication date, preferring structured article metadata. Date-only values are
+   anchored at noon UTC so the original calendar date survives conversion to North American timezones. */
+export function sourcePublicationDate(html: string): string | null {
+  let value = "";
+  const visit = (node: unknown) => {
+    if (value || !node || typeof node !== "object") return;
+    if (Array.isArray(node)) { for (const child of node) visit(child); return; }
+    const obj = node as Record<string, unknown>;
+    const types = Array.isArray(obj["@type"]) ? obj["@type"] : [obj["@type"]];
+    if (types.some((type) => type === "BlogPosting" || type === "Article" || type === "NewsArticle") && typeof obj["datePublished"] === "string") value = obj["datePublished"];
+    for (const child of Object.values(obj)) if (!value) visit(child);
+  };
+  for (const match of html.matchAll(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)) {
+    try { visit(JSON.parse(match[1] ?? "")); } catch { /* Try the next metadata block. */ }
+    if (value) break;
+  }
+  // Some valid pages emit malformed JSON-LD; the field itself is still authoritative.
+  if (!value) value = html.match(/["']datePublished["']\s*:\s*["']([^"']+)["']/i)?.[1] ?? "";
+  if (!value) return null;
+  const dateOnly = value.match(/^\d{4}-\d{2}-\d{2}$/);
+  const candidate = dateOnly ? `${value}T12:00:00.000Z` : value;
+  const time = Date.parse(candidate);
+  return Number.isFinite(time) ? new Date(time).toISOString() : null;
+}
+
+/** Readable body text, cited outbound links and original publication date from an article's HTML. */
+export function extractArticle(html: string, articleUrl: string): { text: string; links: SourceLink[]; published_at: string | null } {
   const publisher = host(articleUrl);
   const body = (html.match(/<article[\s\S]*?<\/article>/i)?.[0] ?? html.match(/<main[\s\S]*?<\/main>/i)?.[0] ?? html)
     .replace(/<(script|style|nav|header|footer|form|svg|noscript|aside)[\s\S]*?<\/\1>/gi, " ");
@@ -29,7 +54,7 @@ export function extractArticle(html: string, articleUrl: string): { text: string
   }
   const text = decode(body.replace(/<\/(p|div|li|h\d)>|<br\s*\/?>/gi, "\n").replace(/<[^>]+>/g, " "))
     .replace(/[ \t]+/g, " ").replace(/\n\s*\n\s*(\n\s*)+/g, "\n\n").trim();
-  return { text: text.slice(0, 12_000), links };
+  return { text: text.slice(0, 12_000), links, published_at: sourcePublicationDate(html) };
 }
 
 /** Keeps at most MAX_BODY_LINKS Markdown links whose URL the original article cited; all others become plain text. */

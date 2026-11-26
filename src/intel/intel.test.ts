@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { canonicalUrl, feedCandidates, isGithub, needsReview, parseFeed, verificationOf } from "./intel";
+import { articlePublishedAt, canonicalUrl, feedCandidates, isGithub, needsReview, parseFeed, verificationOf } from "./intel";
 
 describe("Signals V2 rules", () => {
   it("never collects GitHub", () => {
@@ -22,6 +22,11 @@ describe("Signals V2 rules", () => {
   });
   it("publishes every relevant article without approval", () => {
     expect(needsReview("High", "Single source")).toBe(false);
+  });
+  it("uses the original date only for Hypernative rewrites", () => {
+    expect(articlePublishedAt("hypernative", "2024-04-04T12:00:00.000Z", "2026-11-26T10:33:01.000Z")).toBe("2024-04-04T12:00:00.000Z");
+    expect(articlePublishedAt("canton-network", "2024-04-04T12:00:00.000Z", "2026-11-26T10:33:01.000Z")).toBe("2026-11-26T10:33:01.000Z");
+    expect(articlePublishedAt("hypernative", null, "2026-11-26T10:33:01.000Z")).toBeNull();
   });
 });
 

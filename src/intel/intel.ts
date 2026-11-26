@@ -1,6 +1,9 @@
 /* Signals V2 pure helpers: feed parsing, endpoint discovery, canonical URLs, scoring. No I/O. */
 export type FeedEntry = { url: string; title: string; summary: string; published_at: string | null };
 export const CATEGORIES = ["Breaking News", "Institutional Adoption", "Tokenization & RWA", "Canton Network", "Governance & CIP", "Developer & Technology", "Regulatory Intelligence", "Ecosystem & Markets", "Research & Analysis"] as const;
+/** Hypernative rewrites retain the original post's date; other rewrites retain their publication time. */
+export const articlePublishedAt = (sourceId: string, originalDate: string | null, rewriteDate: string): string | null =>
+  sourceId === "hypernative" ? originalDate : rewriteDate;
 export type Category = (typeof CATEGORIES)[number];
 export type Verification = "Official source" | "Corroborated" | "Single source";
 

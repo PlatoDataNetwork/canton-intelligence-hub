@@ -1,1 +1,2 @@
 - Sites without a feed can use a `sitemap` endpoint (URL fragment = path prefix, parsed by `parseSitemap`); sources in `FULL_COVERAGE` (engine.server.ts) publish every post, not only Canton-related ones.
+- Hypernative sitemap `lastmod` values are modification times, not publication dates. Hypernative rewrites use the original page's `datePublished`; leave the item queued if that date cannot be read. Other sources keep their existing publication timestamps.

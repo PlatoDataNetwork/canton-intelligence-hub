@@ -4,7 +4,7 @@ import { supabaseAdmin } from "@/integrations/supabase/client.server";
 import { feedSlug } from "@/lib/feed-slug";
 import { hashId } from "@/research/feed-sync.server";
 import FEED_SOURCES from "@/research/feed-sources.json";
-import { CANTON_RX, CATEGORIES, canonicalUrl, feedCandidates, hostOf, isGithub, needsReview, parseFeed, parseSitemap, verificationOf } from "./intel";
+import { CANTON_RX, CATEGORIES, articlePublishedAt, canonicalUrl, feedCandidates, hostOf, isGithub, needsReview, parseFeed, parseSitemap, verificationOf } from "./intel";
 /** Sources whose every post is rewritten and published, even when it is not about Canton. */
 export const FULL_COVERAGE = new Set(["hypernative"]);
 import { deliverMissingArticles } from "./feed-delivery.server";
@@ -146,12 +146,15 @@ export async function processItems(request: Request, opts: { resume?: boolean; b
   // Read each original article so the rewrite has the full story and the links it cites.
   const originals = await Promise.all((items as any[]).map((it) => readOriginal(it.url)));
   const cited: SourceLink[][] = originals.map((o) => o?.links ?? []);
+  const articleDates = (items as any[]).map((it, i) => articlePublishedAt(it.source_id, originals[i]?.published_at ?? null, now.toISOString()));
+  if (articleDates.some((date) => !date)) return done({ error: "Hypernative original publication date unavailable; source retained for retry." });
   const prompt = items.map((it: any, i: number) => {
     const o = originals[i];
     const full = o && o.text.length > (it.summary || "").length + 200 ? `\nOriginal article:\n${o.text}` : "";
     const links = cited[i]?.length ? `\nCited links:\n${cited[i]!.map((l) => `- ${l.text}: ${l.url}`).join("\n")}` : "\nCited links: none";
     const full_ = FULL_COVERAGE.has(it.source_id) ? "\nEditorial note: Canton Signals covers this source in full; treat this item as relevant." : "";
-    return `${i + 1}. Source: ${it.intel_sources?.name}${full_}\nPublished: ${it.published_at ?? "unknown"}\nTitle: ${it.title}\nDetails: ${(it.summary || "").slice(0, 900)}\nURL: ${it.url}${full}${links}`;
+    const promptDate = it.source_id === "hypernative" ? articleDates[i] : it.published_at;
+    return `${i + 1}. Source: ${it.intel_sources?.name}${full_}\nPublished: ${promptDate ?? "unknown"}\nTitle: ${it.title}\nDetails: ${(it.summary || "").slice(0, 900)}\nURL: ${it.url}${full}${links}`;
   }).join("\n\n");
   let out: AiOut[] = [];
   try {
@@ -175,10 +178,12 @@ export async function processItems(request: Request, opts: { resume?: boolean; b
     const impact = o.impact && ["High", "Medium", "Low"].includes(o.impact) ? o.impact : "Medium";
     const category = o.category && CATEGORIES.includes(o.category as never) ? o.category : "Ecosystem & Markets";
     const support = v === "Corroborated" ? (recent ?? []).filter((r: any) => r.source_id !== it.source_id && r.id !== it.id && [...new Set(r.title.toLowerCase().split(/\W+/))].filter((w) => (w as string).length > 3 && it.title.toLowerCase().includes(w as string)).length >= 3).slice(0, 4) : [];
-    const sources = [{ name: it.intel_sources?.name, url: it.url, published_at: it.published_at }, ...support.map((r: any) => ({ name: r.intel_sources?.name, url: r.url, published_at: r.published_at }))];
+    const sourceDate = it.source_id === "hypernative" ? articleDates[i] : it.published_at;
+    const sources = [{ name: it.intel_sources?.name, url: it.url, published_at: sourceDate }, ...support.map((r: any) => ({ name: r.intel_sources?.name, url: r.url, published_at: r.published_at }))];
     const slug = feedSlug(o.headline);
     const status = needsReview(impact, v) ? "review" : "published";
-    const { error } = await db.from("intel_articles").upsert({ slug, title: o.headline, summary: o.summary ?? "", body: o.body, category, verification: v, impact, entities: (o.entities ?? []).slice(0, 12), sources, item_ids: [it.id, ...support.map((r: any) => r.id)], status, published_at: now.toISOString(), updated_at: now.toISOString() }, { onConflict: "slug", ignoreDuplicates: true });
+    if (it.source_id === "hypernative") await db.from("intel_items").update({ published_at: articleDates[i] }).eq("id", it.id);
+    const { error } = await db.from("intel_articles").upsert({ slug, title: o.headline, summary: o.summary ?? "", body: o.body, category, verification: v, impact, entities: (o.entities ?? []).slice(0, 12), sources, item_ids: [it.id, ...support.map((r: any) => r.id)], status, published_at: articleDates[i]!, updated_at: now.toISOString() }, { onConflict: "slug", ignoreDuplicates: true });
     if (error) return done({ error: "Article save failed; source retained for retry." });
     await db.from("intel_items").update({ article_slug: slug, relevance: "relevant" }).eq("id", it.id);
     if (status === "published") {
