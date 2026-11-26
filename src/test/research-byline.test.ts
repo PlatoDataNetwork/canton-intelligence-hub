@@ -20,7 +20,7 @@ describe('Deep-dive report header', () => {
 
   it('opens every deep dive with the byline, then a plain Disclaimer section', () => {
     for (const body of [foundation, digital]) {
-      expect(body.startsWith('<p class="rs-byline">By Infiniti Canton Research · Published')).toBe(true);
+      expect(body.startsWith('<p class="rs-byline">By Canton Signals · Published')).toBe(true);
       expect(body).toContain('<h2>Disclaimer</h2><p>Independent research created with the assistance of AI.');
       expect(body).not.toContain('rs-note');
       expect(body).not.toContain('rs-pubmeta');

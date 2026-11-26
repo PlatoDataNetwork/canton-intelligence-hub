@@ -28,7 +28,7 @@ def build(i):
     ax.set_title(title,loc="left",fontweight="bold");fig.tight_layout();fig.savefig(IMGD+f"{i}-c{n}.png",dpi=110);plt.close()
     return f'<figure style="margin:20px 0"><img src="/canton/research/img/{i}-c{n}.png?v=1" alt="{E(title)}" style="width:100%;height:auto;border-radius:8px;background:#0a0a0a" loading="lazy"></figure>'
   D=d.get("date","November 26, 2026"); T=d.get("time","4:30 AM")
-  o=[f'<p class="rs-byline">By Infiniti Canton Research · Published {D}, {T} EST</p>\n<h2>Disclaimer</h2><p>Independent research created with the assistance of AI. Not an investment offering or financial advice. Figures, companies and dates come from public sources and may have changed or contain errors, so check the originals. See the full disclosures at the end.</p>']
+  o=[f'<p class="rs-byline">By Canton Signals · Published {D}, {T} EST</p>\n<h2>Disclaimer</h2><p>Independent research created with the assistance of AI. Not an investment offering or financial advice. Figures, companies and dates come from public sources and may have changed or contain errors, so check the originals. See the full disclosures at the end.</p>']
   o.append("<h2>Executive summary</h2>"+P(d["summary"]))
   o.append("<h2>Company profile</h2>"+table([["Field","Detail"]]+[[E(a),fmt(b)] for a,b in d["profile"]]))
   cp=""
@@ -56,7 +56,7 @@ def build(i):
   for ln in textwrap.wrap(d["tagline"],40)[:3]: g.text((72,y+10),ln,font=f("Regular",40),fill="#bdbdbd"); y+=52
   g.text((72,540),d.get("og_sub","Canton relationship, business, technology, people"),font=f("Regular",26),fill="#8a8a8a"); g.text((72,578),"canton.w3ai.io",font=f("SemiBold",26),fill="#e6ff6a")
   im.save(f"public/canton/research/og/{aid}.png",optimize=True)
-  item={"id":aid,"title":f"{d['name']}: {d['tagline']}","desc":d["desc"],"kind":"Infiniti Deep Dive","sector":d.get("sector","Ecosystem"),"date":D,"author":"Infiniti Research","file":f"research/{aid}.article.html","wordCount":wc,"time":T}
+  item={"id":aid,"title":f"{d['name']}: {d['tagline']}","desc":d["desc"],"kind":"Infiniti Deep Dive","sector":d.get("sector","Ecosystem"),"date":D,"author":"Canton Signals","file":f"research/{aid}.article.html","wordCount":wc,"time":T}
   cp_=Path("public/canton/research/deepdives-2026.json"); ex=[x for x in json.loads(cp_.read_text()) if x["id"]!=aid]; cp_.write_text(json.dumps([item]+ex,indent=2)+"\n")
   print("ok",aid,wc)
 ids=[p.stem for p in sorted(DD.glob("*.json")) if not p.stem.startswith("_")] if "--all" in sys.argv else sys.argv[1:]

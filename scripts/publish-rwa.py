@@ -26,7 +26,7 @@ def publish(articles):
         file = a["id"] + ".article.html"
         pub.DATE = a.get("date", DATE)
         (pub.DEST / file).write_text(pub.render(a))
-        catalog.append({"id": a["id"], "title": a["title"], "desc": a["desc"], "kind": KIND, "sector": a["sector"], "date": pub.DATE, "author": "Infiniti Research", "file": "research/" + file, "wordCount": pub.word_count(a["sections"])})
+        catalog.append({"id": a["id"], "title": a["title"], "desc": a["desc"], "kind": KIND, "sector": a["sector"], "date": pub.DATE, "author": "Canton Signals", "file": "research/" + file, "wordCount": pub.word_count(a["sections"])})
     (pub.DEST / "rwa-2026.json").write_text(json.dumps(catalog, indent=2, ensure_ascii=False) + "\n")
     print(f"Published {len(catalog)} RWA spotlights")
 

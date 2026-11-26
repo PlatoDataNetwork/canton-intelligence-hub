@@ -49,7 +49,7 @@ def build(p, site):
     if isinstance(j, str): j = json.loads(j)
     n = html.escape(p["name"])
     intro = clean(j["intro"], urls)
-    body = [f'<p class="rs-byline"><em>By Infiniti Research · Published {DATE}</em></p>',
+    body = [f'<p class="rs-byline"><em>By Canton Signals · Published {DATE}</em></p>',
             intro if intro.startswith("<p") else f"<p>{intro}</p>"]
     for s in j["sections"]:
         body.append(f"<h2>{html.escape(s['q'])}</h2>{clean(s['html'], urls)}")
@@ -62,9 +62,9 @@ def build(p, site):
     for s in p.get("sources", []):
         src.append(f'<li><a href="{html.escape(s["url"])}">{n} Project Profile - {html.escape(s["name"])}</a></li>')
     body.append("<h2>Sources</h2><ul>" + "".join(src) + "</ul>")
-    body.append(f"<h2>About the author</h2>\n<p><strong>Infiniti Research</strong></p>\n<p><em>On sources: this showcase is based on {n}&#39;s public website and the Canton ecosystem directory. Last reviewed {DATE}.</em></p>")
+    body.append(f"<h2>About the author</h2>\n<p><strong>Canton Signals</strong></p>\n<p><em>On sources: this showcase is based on {n}&#39;s public website and the Canton ecosystem directory. Last reviewed {DATE}.</em></p>")
     if web: body.append(f'<p><a href="{html.escape(web)}">Visit {n}</a></p>')
-    body.append('<aside class="rs-disclaimer"><strong>Disclaimer</strong><p>This research was prepared with the assistance of artificial intelligence and reviewed by Infiniti Research. It is provided for informational purposes only and does not constitute financial, investment, legal or tax advice, or an offer or solicitation to buy or sell any security or digital asset. AI-assisted content may contain errors or omissions; verify all information with the original sources before making any decision.</p></aside>')
+    body.append('<aside class="rs-disclaimer"><strong>Disclaimer</strong><p>This research was prepared with the assistance of artificial intelligence and reviewed by Canton Signals. It is provided for informational purposes only and does not constitute financial, investment, legal or tax advice, or an offer or solicitation to buy or sell any security or digital asset. AI-assisted content may contain errors or omissions; verify all information with the original sources before making any decision.</p></aside>')
     open(f"{DIR}/{p['id']}.article.html", "w").write("\n".join(body) + "\n")
     return {"id": f"spotlight-{p['id']}", "pid": p["id"], "title": f"Showcase: {p['name']} — {j['tagline']}",
             "desc": j["desc"], "name": p["name"], "file": f"research/spotlights/{p['id']}.article.html"}

@@ -31,7 +31,7 @@ def render(article):
             return f'<a href="{html.escape(sources[index]["url"], quote=True)}">[{index + 1}]</a>'
         return re.sub(r"\[(\d+)\]", link, html.escape(text))
 
-    body = [f'<p class="rs-byline"><em>By Infiniti Research · Published {DATE}</em></p>']
+    body = [f'<p class="rs-byline"><em>By Canton Signals · Published {DATE}</em></p>']
     for section in article["sections"]:
         if section["heading"]:
             body.append(f'<h2>{html.escape(section["heading"])}</h2>')
@@ -39,7 +39,7 @@ def render(article):
     body.append('<h2>Sources</h2><ol>')
     body.extend(f'<li><a href="{html.escape(s["url"], quote=True)}">{html.escape(s["title"])}</a></li>' for s in sources)
     body.extend([
-        '</ol><h2>About the author</h2><p><strong>Infiniti Research</strong></p>',
+        '</ol><h2>About the author</h2><p><strong>Canton Signals</strong></p>',
         f'<p><em>Prepared {DATE}. Source statements are attributed to their publishers; analysis and illustrative workflows are not independent verification of deployment or performance.</em></p>',
         '<aside class="rs-disclaimer"><strong>Disclaimer</strong><p>This research was prepared with the assistance of artificial intelligence. It is provided for informational purposes only and does not constitute financial, investment, legal or tax advice, or an offer or solicitation to buy or sell any security or digital asset. AI-assisted content may contain errors or omissions; verify information with the original sources before making any decision.</p></aside>',
     ])
@@ -61,7 +61,7 @@ def publish(articles):
             raise ValueError("Each article needs at least three HTTPS sources")
         file = a["id"] + ".article.html"
         rendered.append((file, render(a)))
-        catalog.append({"id": a["id"], "title": a["title"], "desc": a["desc"], "kind": "Research article", "date": DATE, "author": "Infiniti Research", "file": "research/" + file, "wordCount": count})
+        catalog.append({"id": a["id"], "title": a["title"], "desc": a["desc"], "kind": "Research article", "date": DATE, "author": "Canton Signals", "file": "research/" + file, "wordCount": count})
     for file, body in rendered:
         (DEST / file).write_text(body)
     (DEST / "editorial-2026.json").write_text(json.dumps(articles, indent=2, ensure_ascii=False) + "\n")

@@ -6,7 +6,7 @@
     "kind": "Validator Series",
     "sector": "Overview",
     "date": "November 17, 2026",
-    "author": "Infiniti Research",
+    "author": "Canton Signals",
     "file": "research/validators-canton-node-network-overview.article.html",
     "wordCount": 362
   },
@@ -17,7 +17,7 @@
     "kind": "Validator Series",
     "sector": "Players",
     "date": "November 17, 2026",
-    "author": "Infiniti Research",
+    "author": "Canton Signals",
     "file": "research/validators-who-runs-canton.article.html",
     "wordCount": 320
   },
@@ -28,7 +28,7 @@
     "kind": "Validator Series",
     "sector": "How it functions",
     "date": "November 17, 2026",
-    "author": "Infiniti Research",
+    "author": "Canton Signals",
     "file": "research/validators-transaction-lifecycle.article.html",
     "wordCount": 292
   },
@@ -39,7 +39,7 @@
     "kind": "Validator Series",
     "sector": "Security",
     "date": "November 17, 2026",
-    "author": "Infiniti Research",
+    "author": "Canton Signals",
     "file": "research/validators-security-model.article.html",
     "wordCount": 313
   },
@@ -50,7 +50,7 @@
     "kind": "Validator Series",
     "sector": "Incentives",
     "date": "November 17, 2026",
-    "author": "Infiniti Research",
+    "author": "Canton Signals",
     "file": "research/validators-incentives-rewards.article.html",
     "wordCount": 318
   },
@@ -61,7 +61,7 @@
     "kind": "Validator Series",
     "sector": "Costs",
     "date": "November 17, 2026",
-    "author": "Infiniti Research",
+    "author": "Canton Signals",
     "file": "research/validators-operating-costs.article.html",
     "wordCount": 288
   },
@@ -72,7 +72,7 @@
     "kind": "Validator Series",
     "sector": "Governance",
     "date": "November 17, 2026",
-    "author": "Infiniti Research",
+    "author": "Canton Signals",
     "file": "research/validators-governance.article.html",
     "wordCount": 211
   },
@@ -83,7 +83,7 @@
     "kind": "Validator Series",
     "sector": "Outlook",
     "date": "November 17, 2026",
-    "author": "Infiniti Research",
+    "author": "Canton Signals",
     "file": "research/validators-risks-outlook.article.html",
     "wordCount": 213
   },
@@ -94,7 +94,7 @@
     "kind": "Infiniti Deep Dive",
     "sector": "Infiniti Deep Dive",
     "date": "November 17, 2026",
-    "author": "Infiniti Research",
+    "author": "Canton Signals",
     "file": "research/canton-for-dummies.article.html",
     "wordCount": 342
   }
