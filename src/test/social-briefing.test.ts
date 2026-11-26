@@ -1,10 +1,24 @@
 import { describe, expect, it } from "vitest";
 import { briefingRows, formatBriefingPost, formatSignalPost, pickSignals, type FeedRow } from "@/lib/social-briefing";
+import { socialHashtags } from "@/lib/social-hashtags";
 
 const at = new Date("2026-11-26T13:00:00Z");
 const row = (i: number, mins: number, type = "muse"): FeedRow => ({ url: `https://src.example/${i}`, title: `Story number ${i}`, description: `Canton Signal Feed (x) - First sentence ${i}. Second one.`, source_type: type, published_at: new Date(at.getTime() - mins * 60_000).toISOString() });
 
 describe("social posts", () => {
+  it("includes at least three hashtags and #InfinitiMarkets on every channel and post kind", () => {
+    for (const channel of ["telegram", "linkedin", "x", "facebook"] as const) {
+      for (const text of [formatSignalPost(row(1, 1), at, channel), formatBriefingPost([row(1, 1)], at, channel)]) {
+        expect(text.match(/#[A-Za-z]+/g)?.length ?? 0).toBeGreaterThanOrEqual(3);
+        expect(text).toContain("#InfinitiMarkets");
+      }
+    }
+  });
+  it("selects relevant hashtags from the article topic", () => {
+    expect(socialHashtags("Hypernative prevents security exploits")).toBe("#InfinitiMarkets #CantonNetwork #BlockchainSecurity");
+    expect(socialHashtags("Tokenization of real-world assets")).toBe("#InfinitiMarkets #CantonNetwork #Tokenization");
+    expect(socialHashtags("Stablecoin settlement payments")).toBe("#InfinitiMarkets #CantonNetwork #DigitalPayments");
+  });
   it("picks at most 4 unposted articles and never GitHub", () => {
     const rows = [row(1, 1, "github"), row(2, 2), row(3, 3), row(4, 4), row(5, 5), row(6, 6)];
     expect(pickSignals(rows, new Set(["https://src.example/2"])).map((r) => r.url)).toEqual(["https://src.example/3", "https://src.example/4", "https://src.example/5", "https://src.example/6"]);

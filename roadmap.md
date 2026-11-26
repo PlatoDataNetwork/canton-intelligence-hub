@@ -1,5 +1,9 @@
 # Roadmap
 
+## Social post hashtags
+- [x] Add at least three relevant hashtags including #InfinitiMarkets to signals, hourly briefings and every X thread reply; preserve X length limits.
+- [x] All 16 focused social formatting, mocked X delivery and media tests pass; preview build is clean. Live scheduled posts receive the change after publication.
+
 ## X publishing
 - [x] Connect saved X OAuth credentials for the confirmed @infinitimarkets destination to the existing fifteen-minute social publisher, attach rotating artwork, and deliver all six hourly headlines as a thread.
 - [x] Verify the authorized account, four real article deliveries with image read-back, six-headline thread delivery, 14 tests and callback authentication.

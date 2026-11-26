@@ -26,6 +26,8 @@ describe("X publishing", () => {
     parts.forEach((part, i) => {
       expect(part).toContain(`${i + 1}. Headline ${i + 1}`);
       expect(part).toContain("https://canton.w3ai.io/feed/");
+      expect(part).toContain("#InfinitiMarkets");
+      expect(part.match(/#[A-Za-z]+/g)?.length ?? 0).toBeGreaterThanOrEqual(3);
       expect(xLength(part)).toBeLessThanOrEqual(280);
     });
   });
@@ -44,6 +46,12 @@ describe("X publishing", () => {
     expect(await publisher.send(formatBriefingPost(rows, at, "x"), "https://art.example/image.webp")).toBe("1,2,3,4,5,6");
     expect(bodies[0]?.['media']).toEqual({ media_ids: ["media-1"] });
     expect(bodies[5]?.['reply']).toEqual({ in_reply_to_tweet_id: "5" });
+    for (const body of bodies) {
+      const text = String(body['text']);
+      expect(text).toContain("#InfinitiMarkets");
+      expect(text.match(/#[A-Za-z]+/g)?.length ?? 0).toBeGreaterThanOrEqual(3);
+      expect(xLength(text)).toBeLessThanOrEqual(280);
+    }
   });
   it("refuses to publish to an unintended account", async () => {
     const request = vi.fn<typeof fetch>(async () => Response.json({ data: { username: "other-account" } }));

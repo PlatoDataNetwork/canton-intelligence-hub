@@ -1,3 +1,5 @@
+import { socialHashtags } from "./social-hashtags";
+
 /** Conservative X length: t.co URLs cost 23; non-ASCII characters cost at most two. */
 export function xLength(text: string): number {
   return Array.from(text.replace(/https?:\/\/\S+/g, "x".repeat(23))).reduce((n, c) => n + ((c.codePointAt(0) ?? 0) > 127 ? 2 : 1), 0);
@@ -26,6 +28,7 @@ export function xPostParts(text: string): string[] {
     const title = lines[0] ?? "";
     const url = lines[1] ?? "";
     if (!url.startsWith("https://canton.w3ai.io/feed/")) throw new Error("Invalid briefing article URL");
-    return `${head}\n\n${xFit(title, 280 - xLength(head) - 27)}\n\n${url}`;
+    const tags = socialHashtags(title);
+    return `${head}\n\n${xFit(title, 280 - xLength(head) - 23 - xLength(tags) - 6)}\n\n${url}\n\n${tags}`;
   });
 }
