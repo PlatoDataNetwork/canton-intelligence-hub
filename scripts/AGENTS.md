@@ -4,3 +4,4 @@
 - `scripts/github-canton-repos.py` writes `src/research/github-canton-repos.json`; every GitHub Signal writer checks `isCantonRepo` so non-Canton repos of big owners never reach the feed. Re-run after github.json refreshes.
 - Run site-stats-build.py after developer/Registry refreshes; the homepage reads its compact exact counts instead of hardcoded approximations or unsupported agent/source totals.
 - Run knowledge-projects.py --github-only after GitHub metadata refreshes to update shared Agent/Analyst/MCP statistics without rewriting research text or scraped source content.
+- Company deep dives: scripts/deepdives/<id>.json rendered by scripts/publish-company-deepdive.py; people/LinkedIn links only from _people.json.
