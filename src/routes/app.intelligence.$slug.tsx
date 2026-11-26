@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { IntelStory } from "@/intelligence-app/IntelStory";
 import { findStory, type Article, type Item } from "@/intelligence-app/shared";
 import { getIntelArticle, getIntelStoryBySlug } from "@/lib/intel-article.functions";
+import { POST_TAGLINE } from "@/lib/site-meta";
 
 export const Route = createFileRoute("/app/intelligence/$slug")({
   loader: async ({ params }) => {
@@ -16,10 +17,9 @@ export const Route = createFileRoute("/app/intelligence/$slug")({
   },
   head: ({ params, loaderData }) => {
     const headline = loaderData?.story?.title || params.slug.replace(/-/g, " ");
-    const d = (loaderData?.story?.description || `${headline}. Canton Network intelligence.`).replace(/\s+/g, " ").slice(0, 160);
     // The public /feed/<slug> page is the canonical copy for search engines.
     return {
-      meta: [{ title: `${headline} | Canton Signals` }, { name: "description", content: d }, { property: "og:title", content: headline }, { property: "og:description", content: d }, { property: "og:type", content: "article" }, { name: "twitter:card", content: "summary_large_image" }],
+      meta: [{ title: `${headline} | Canton Signals` }, { name: "description", content: POST_TAGLINE }, { property: "og:title", content: headline }, { property: "og:description", content: POST_TAGLINE }, { property: "og:type", content: "article" }, { name: "twitter:card", content: "summary_large_image" }, { name: "twitter:description", content: POST_TAGLINE }],
       links: [{ rel: "canonical", href: `https://canton.w3ai.io/feed/${params.slug}` }],
     };
   },

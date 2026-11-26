@@ -6,6 +6,7 @@ import { feedSlug } from "@/lib/feed-slug";
 import { IntelStoryContent, KIND, fmt, topicOf, inline, type IntelItem, type IntelArticle } from "@/components/site/IntelStoryContent";
 import { getIntelArticle, getIntelStoryBySlug } from "@/lib/intel-article.functions";
 import SNAPSHOT from "@/lib/published-intel-snapshot";
+import { POST_TAGLINE } from "@/lib/site-meta";
 
 type Item = IntelItem;
 type Article = IntelArticle;
@@ -37,11 +38,11 @@ export const Route = createFileRoute("/feed_/$slug")({
     const d = (story?.description || `${headline}. Canton Network intelligence with full source attribution from Canton Signals.`).replace(/\s+/g, " ").slice(0, 160);
     const published = story?.published_at || story?.fetched_at || undefined;
     const meta: Record<string, string>[] = [
-      { title: t }, { name: "description", content: d },
-      { property: "og:title", content: headline }, { property: "og:description", content: d },
+      { title: t }, { name: "description", content: POST_TAGLINE },
+      { property: "og:title", content: headline }, { property: "og:description", content: POST_TAGLINE },
       { property: "og:type", content: "article" }, { property: "og:url", content: url },
       { property: "og:site_name", content: "Canton Signals" },
-      { name: "twitter:card", content: "summary_large_image" }, { name: "twitter:title", content: headline }, { name: "twitter:description", content: d },
+      { name: "twitter:card", content: "summary_large_image" }, { name: "twitter:title", content: headline }, { name: "twitter:description", content: POST_TAGLINE },
     ];
     if (published) meta.push({ property: "article:published_time", content: published });
     meta.push({ property: "article:author", content: "Canton Signals" });
