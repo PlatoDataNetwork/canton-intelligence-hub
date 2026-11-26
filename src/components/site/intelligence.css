@@ -174,6 +174,25 @@
 .ifc-score .ifc-score-l { flex: none; }
 
 /* Feed reader typography and an unframed score rail inside the shared dialog. */
+.intel-research-cards .intel-grid { gap: 14px; }
+.intel-research-cards .ifc, .intel-research-cards .ifc-inner { min-height: 340px; }
+.intel-research-cards .ifc-face.site-card { justify-content: flex-start; gap: 8px; padding: 20px; border-radius: 12px; transition: border-color .16s; }
+.intel-research-cards .ifc-face.site-card:hover { border-color: var(--s-accent); transform: none; }
+.intel-research-cards .ifc-back.site-card { transform: rotateY(180deg); border-color: var(--s-line); }
+.intel-research-cards .ifc-back.site-card:hover { transform: rotateY(180deg); border-color: var(--s-accent); }
+.intel-research-cards .ifc-head { flex-wrap: wrap; align-items: baseline; gap: 8px; margin-bottom: 4px; }
+.intel-research-cards .ifc-prize { padding: 0; border: 0; border-radius: 0; gap: 6px; color: var(--s-ink3); }
+.intel-research-cards .ifc-prize svg { width: 14px; height: 14px; }
+.intel-research-cards .ifc-prize b, .intel-research-cards .ifc-date { font: 10px/1.6 Inter, system-ui, sans-serif; text-transform: uppercase; letter-spacing: 0; color: var(--s-ink3); }
+.intel-research-cards .ifc-front h3 { min-height: 4.05em; max-height: 4.05em; overflow: hidden; overflow-wrap: anywhere; }
+.intel-research-cards .ifc-front .ifc-research-summary { flex: 1; max-height: 4.8em; overflow: hidden; overflow-wrap: anywhere; }
+.intel-research-cards .ifc-score { margin-top: auto; padding: 12px 0 0; border: 0; border-top: 1px solid var(--s-line); border-radius: 0; justify-content: space-between; }
+.intel-research-cards .ifc-score-l b, .intel-research-cards .ifc-score-n { font-size: 16px; }
+.intel-research-cards .ifc-face .ifc-cta { width: fit-content; height: 32px; padding: 0; border: 0; border-radius: 0; justify-content: flex-start; font-size: 16px; gap: 6px; color: var(--s-accent); background: transparent; }
+.intel-research-cards .ifc-face .ifc-cta:hover { text-decoration: underline; }
+.intel-research-cards .ifc-face .ifc-cta svg { width: 16px; height: 16px; }
+@media (prefers-reduced-motion: reduce) { .intel-research-cards .ifc-face.site-card { transition: none; } }
+
 .intel-feed-overlay { width: calc(100vw - 32px); max-width: 1120px; max-height: calc(100dvh - 48px); padding: 28px; border-radius: 8px; background: var(--s-panel); --foreground: var(--s-ink); --muted-foreground: var(--s-ink3); --ring: var(--s-accent); }
 .intel-overlay-layout { display: grid; grid-template-columns: minmax(0,1fr) 280px; gap: 28px; align-items: start; }
 .intel-overlay-story { min-width: 0; }

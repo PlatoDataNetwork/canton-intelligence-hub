@@ -100,6 +100,10 @@ export function IntelligencePage({ app = false }: { app?: boolean }) {
       frame = requestAnimationFrame(() => {
         fitClampedText(root, ".intel-story h4", 2);
         fitClampedText(root, ".intel-story p", 5);
+        if (!app) {
+          fitClampedText(root, ".ifc-front h3", 3);
+          fitClampedText(root, ".ifc-research-summary", 3);
+        }
       });
     };
     const observer = new ResizeObserver(fit);
@@ -107,7 +111,7 @@ export function IntelligencePage({ app = false }: { app?: boolean }) {
     fit();
     void document.fonts.ready.then(fit);
     return () => { active = false; observer.disconnect(); cancelAnimationFrame(frame); };
-  }, [view, page, filtered]);
+  }, [app, view, page, filtered]);
   const nums = Array.from({ length: pages }, (_, i) => i + 1).filter((n) => n === 1 || n === pages || Math.abs(n - page) <= 1);
   const go = (n: number) => { setPage(n); document.querySelector(".intel-main")?.scrollIntoView({ behavior: "smooth" }); };
   const toggle = (list: string[], set: (v: string[]) => void, v: string) => set(list.includes(v) ? list.filter((x) => x !== v) : [...list, v]);
@@ -139,7 +143,7 @@ export function IntelligencePage({ app = false }: { app?: boolean }) {
 
   return (
     <Shell app={app}>
-      <div className="intel">
+      <div className={`intel${app ? "" : " intel-research-cards"}`}>
         <header className="intel-head">
           <div>
             <div className="site-eyebrow">Intelligence Archive</div>
@@ -193,7 +197,7 @@ export function IntelligencePage({ app = false }: { app?: boolean }) {
             </div>
             <div ref={cardsRef} className={view === "grid" ? "intel-grid" : "intel-list"}>
               {shown.map((i) => view === "grid" ? (
-                <IntelFlipCard key={`${view}-${i.id}-${i.description}`} i={i} kind={KIND[i.source_type] || i.source_type} when={short(dateOf(i))} onExpand={() => setOpenItem(i)} />
+                <IntelFlipCard key={`${view}-${i.id}-${i.description}`} i={i} kind={KIND[i.source_type] || i.source_type} when={short(dateOf(i))} onExpand={() => setOpenItem(i)} researchStyle={!app} />
               ) : (
                 <div key={`${view}-${i.id}-${i.description}`} className="intel-card">
                   <a className="intel-card-link" href={href(i)} aria-label={i.title}>

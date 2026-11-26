@@ -20,7 +20,7 @@ const stamp = (iso: string | null) => {
 };
 
 /** Signal card: front = summary + CIPX Score; flipping the score shows its breakdown. */
-export function IntelFlipCard({ i, kind, onExpand }: { i: Item; kind: string; when: string; onExpand: () => void }) {
+export function IntelFlipCard({ i, kind, onExpand, researchStyle = false }: { i: Item; kind: string; when: string; onExpand: () => void; researchStyle?: boolean }) {
   const [flipped, setFlipped] = useState(false);
   const score = cipxScore(i);
   const sum = splitSummary(i.title, firstSentences(stripSourceStamp(i.description)));
@@ -33,9 +33,9 @@ export function IntelFlipCard({ i, kind, onExpand }: { i: Item; kind: string; wh
   return (
     <div className={`ifc intel-card-flip${flipped ? " flipped" : ""}`}>
       <div className="ifc-inner">
-        <article className="ifc-face ifc-front" aria-hidden={flipped}>
+        <article className={`ifc-face ifc-front${researchStyle ? " site-card" : ""}`} aria-hidden={flipped}>
           {head}
-          <p className="ifc-sum"><b>{sum.title}.</b> {sum.body}</p>
+          {researchStyle ? <><h3>{i.title}</h3><p className="ifc-research-summary">{sum.body}</p></> : <p className="ifc-sum"><b>{sum.title}.</b> {sum.body}</p>}
           <button type="button" className="ifc-score" onClick={() => setFlipped(true)} aria-label="Show CIPX Score breakdown" tabIndex={flipped ? -1 : 0}>
             <span className="ifc-score-l"><b>CIPX</b></span>
             <span className="ifc-score-n">{score.total}<small>/100</small></span>
@@ -43,7 +43,7 @@ export function IntelFlipCard({ i, kind, onExpand }: { i: Item; kind: string; wh
           </button>
           <Button variant="outline" className="ifc-cta" onClick={onExpand} tabIndex={flipped ? -1 : 0}><Radio size={22} /> {kind}</Button>
         </article>
-        <article className="ifc-face ifc-back" aria-hidden={!flipped}>
+        <article className={`ifc-face ifc-back${researchStyle ? " site-card" : ""}`} aria-hidden={!flipped}>
           <div className="ifc-back-h">
             <h5>CIPX Score: {score.total}/100 {score.star && <Star size={14} className="ifc-star" />}</h5>
             <button type="button" className="ifc-flip" onClick={() => setFlipped(false)} aria-label="Back to signal" tabIndex={flipped ? 0 : -1}><X size={16} /></button>
