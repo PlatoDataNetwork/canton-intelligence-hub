@@ -1,5 +1,17 @@
 [
   {
+    "id": "hypernative-deep-dive",
+    "title": "Hypernative: Proactive Security for Onchain Finance",
+    "desc": "Company overview, Canton Super Validator relationship, business, technology, leadership and partners of the onchain security platform.",
+    "kind": "Infiniti Deep Dive",
+    "sector": "Security",
+    "date": "November 26, 2026",
+    "author": "Infiniti Research",
+    "file": "research/hypernative-deep-dive.article.html",
+    "wordCount": 1850,
+    "time": "3:50 AM"
+  },
+  {
     "id": "canton-foundation-deep-dive",
     "title": "Canton Foundation Deep Dive: Who Governs the Canton Network",
     "desc": "Profile, governance model, Super Validator coalition, network activity and Canton Coin returns, with summaries and links for every Super Validator and Premier member.",

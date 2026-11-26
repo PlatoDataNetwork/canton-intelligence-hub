@@ -3,7 +3,7 @@ import json,sys,textwrap
 from PIL import Image,ImageDraw,ImageFont
 FD=sys.argv[1] if len(sys.argv)>1 else "/tmp/f/extras/otf"
 f=lambda w,s:ImageFont.truetype(f"{FD}/Inter-{w}.otf",s)
-SUB={"canton-foundation-deep-dive":"Governance, Super Validators, network activity","digital-asset-deep-dive":"Funding, institutional activity, relationships"}
+SUB={"canton-foundation-deep-dive":"Governance, Super Validators, network activity","digital-asset-deep-dive":"Funding, institutional activity, relationships","hypernative-deep-dive":"Canton Super Validator, technology, people, partners"}
 for x in json.load(open("public/canton/research/deepdives-2026.json")):
   im=Image.new("RGB",(1200,630),"#0a0a0a");d=ImageDraw.Draw(im)
   d.rectangle([0,0,1200,8],fill="#e6ff6a")
