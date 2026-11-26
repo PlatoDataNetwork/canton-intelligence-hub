@@ -1,5 +1,12 @@
 # Roadmap
 
+## Canton Briefing social agent
+- [x] Verify model availability and existing social connections; prepare the shared Canton Briefing timestamped post format.
+- [ ] Connect Grok — no Grok model in the authenticated Gateway catalog; waiting for the user's choice about their own xAI account.
+- [ ] Configure publishing destinations and cadence — waiting for LinkedIn/X/Facebook/Telegram destinations and schedule. Built-in X is read-only; Facebook needs a publishing-capable connection. Bryan's Telegram connection requires project-owner Can use access before linking.
+- [ ] Rotate supplied images and match the Facebook example — waiting for image uploads and an example screenshot.
+- [ ] Build and verify private publishing controls, bounded durable queue, duplicate prevention, pause/recovery and channel delivery; keep automatic posting off until the above prerequisites are resolved.
+
 ## Signal card reader overlay
 - [x] Match the CIPX label to score-number sizing and make both card actions open the reader without navigation.
 - [x] Match the reader to the Signal Feed article interface and include all five CIPX score details.
