@@ -6,6 +6,7 @@ import { hashId } from "@/research/feed-sync.server";
 import FEED_SOURCES from "@/research/feed-sources.json";
 import { CANTON_RX, CATEGORIES, canonicalUrl, feedCandidates, hostOf, isGithub, needsReview, parseFeed, verificationOf } from "./intel";
 import { deliverMissingArticles } from "./feed-delivery.server";
+import { MAX_BODY_LINKS, limitBodyLinks, readOriginal, type SourceLink } from "./source-links";
 
 const db = supabaseAdmin as any;
 const UA = { "User-Agent": "Mozilla/5.0 (compatible; CantonSignals/2.0; +https://canton.w3ai.io)" };
@@ -100,7 +101,7 @@ export async function collect(batch = 15) {
 
 const INSTRUCTIONS = `You are the Canton Signals intelligence desk. For each numbered source item decide if it is about the Canton Network, its institutions, Canton governance, Daml/Canton developers, tokenization/settlement on institutional blockchain infrastructure, or related regulation. Use only facts in the item; never invent names, figures, dates or quotes; write as a genuine news article in direct, factual reporting voice; never use "according to" or any in-line attribution phrase (sources are credited in a separate attribution section) and never name "Crypto Compass" or any other outlet in the text. Distinguish announcements, proposals, pilots, tests and production.
 Return JSON only: {"items":[{"n":number,"relevant":boolean,"category":one of ${JSON.stringify(CATEGORIES)},"impact":"High"|"Medium"|"Low","entities":[string],"headline":string (max 14 words, original wording),"summary":string (2 sentences),"body":string}]}
-"body" is a news article of up to ${BRIEFING_MAX_WORDS} words, written from the perspective of a journalist: a faithful reinterpretation and rewrite of the original identified article in your own words, as plain Markdown paragraphs (no bold section labels). Use the additional space only for facts supported by the item; write a shorter article when the source has fewer facts, never pad or repeat content to reach the limit. Report only facts stated in the item; do not embellish, speculate, add context, opinions, predictions or anything not in the source, and take no liberties with the truth. Do not add a sources or links section; attribution is shown separately. For irrelevant items return only n and relevant:false.`;
+"body" is a news article of up to ${BRIEFING_MAX_WORDS} words, written from the perspective of a journalist: a faithful reinterpretation and rewrite of the original identified article in your own words, as plain Markdown paragraphs (no bold section labels). Use the additional space only for facts supported by the item; write a shorter article when the source has fewer facts, never pad or repeat content to reach the limit. Report only facts stated in the item; do not embellish, speculate, add context, opinions, predictions or anything not in the source, and take no liberties with the truth. When "Original article" text is given, use it as the main source so the article covers all the reported facts, figures, names and context in depth (aim for at least 350 words when the source supports it). Do not add a sources or links section; attribution is shown separately. You may include up to ${MAX_BODY_LINKS} inline Markdown links [descriptive words](url) inside the body, using ONLY URLs from the item's "Cited links" list (links the original article itself references); never link to the publisher or to any other URL. For irrelevant items return only n and relevant:false.`;
 
 export function capWords(text: string, max: number): string {
   const words = text.trim().split(/\s+/);
@@ -139,7 +140,15 @@ export async function processItems(request: Request, opts: { resume?: boolean; b
   const gw = (await import("@/lib/server/ai-gateway")).aiGateway();
   if (!gw) return done({ error: "AI not configured" });
   const { createResponsesCall, RESEARCH_MODEL } = await import("@/research/responses");
-  const prompt = items.map((it: any, i: number) => `${i + 1}. Source: ${it.intel_sources?.name}\nPublished: ${it.published_at ?? "unknown"}\nTitle: ${it.title}\nDetails: ${(it.summary || "").slice(0, 900)}\nURL: ${it.url}`).join("\n\n");
+  // Read each original article so the rewrite has the full story and the links it cites.
+  const originals = await Promise.all((items as any[]).map((it) => readOriginal(it.url)));
+  const cited: SourceLink[][] = originals.map((o) => o?.links ?? []);
+  const prompt = items.map((it: any, i: number) => {
+    const o = originals[i];
+    const full = o && o.text.length > (it.summary || "").length + 200 ? `\nOriginal article:\n${o.text}` : "";
+    const links = cited[i]?.length ? `\nCited links:\n${cited[i]!.map((l) => `- ${l.text}: ${l.url}`).join("\n")}` : "\nCited links: none";
+    return `${i + 1}. Source: ${it.intel_sources?.name}\nPublished: ${it.published_at ?? "unknown"}\nTitle: ${it.title}\nDetails: ${(it.summary || "").slice(0, 900)}\nURL: ${it.url}${full}${links}`;
+  }).join("\n\n");
   let out: AiOut[] = [];
   try {
     const { result } = createResponsesCall(request, { ...gw, model: RESEARCH_MODEL }, [{ role: "user", content: prompt }], INSTRUCTIONS);
@@ -155,7 +164,7 @@ export async function processItems(request: Request, opts: { resume?: boolean; b
   let published = 0, review = 0, rejected = 0;
   for (const [i, it] of (items as any[]).entries()) {
     const o = out.find((x) => x.n === i + 1);
-    if (o?.body) o.body = capWords(o.body, BRIEFING_MAX_WORDS);
+    if (o?.body) o.body = capWords(limitBodyLinks(o.body, cited[i] ?? [], it.url), BRIEFING_MAX_WORDS);
     if (!o?.relevant || !o.headline || !o.body) { rejected++; await db.from("intel_items").update({ status: "rejected", relevance: "unrelated" }).eq("id", it.id); continue; }
     const pri = it.intel_sources?.priority ?? "P1";
     const v = verificationOf(pri, it.title, recent ?? [], it.source_id);
