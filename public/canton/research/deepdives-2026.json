@@ -1,5 +1,41 @@
 [
   {
+    "id": "cumberland-deep-dive",
+    "title": "Cumberland (DRW): Providing deep, dependable liquidity in cryptoassets.",
+    "desc": "Cumberland is DRW\u2019s institutional cryptoasset trading business and a participant in Canton infrastructure, governance and collateral-workflow design.",
+    "kind": "Infiniti Deep Dive",
+    "sector": "Liquidity & Trading",
+    "date": "November 26, 2026",
+    "author": "Infiniti Research",
+    "file": "research/cumberland-deep-dive.article.html",
+    "wordCount": 2117,
+    "time": "4:30 AM"
+  },
+  {
+    "id": "sbi-deep-dive",
+    "title": "SBI Group: Strategic Business Innovator",
+    "desc": "SBI Group combines Canton investment and Super Validator participation with institutional infrastructure development through SBI Digital Practice, formerly SBI Security Solutions.",
+    "kind": "Infiniti Deep Dive",
+    "sector": "Financial institutions",
+    "date": "November 26, 2026",
+    "author": "Infiniti Research",
+    "file": "research/sbi-deep-dive.article.html",
+    "wordCount": 2068,
+    "time": "4:30 AM"
+  },
+  {
+    "id": "bit-dynamics-deep-dive",
+    "title": "Bit Dynamics: The tooling layer for the Canton Network",
+    "desc": "An open-source Canton tooling developer building LocalNet lifecycle, package inspection and token-testing workflows.",
+    "kind": "Infiniti Deep Dive",
+    "sector": "Developer infrastructure",
+    "date": "November 26, 2026",
+    "author": "Infiniti Research",
+    "file": "research/bit-dynamics-deep-dive.article.html",
+    "wordCount": 2049,
+    "time": "4:30 AM"
+  },
+  {
     "id": "7ridge-deep-dive",
     "title": "7Ridge: A private markets asset manager",
     "desc": "London-based private markets investment manager, Digital Asset investor and Canton Foundation Premier Founding Member associated with 7Trust.",
@@ -8,7 +44,43 @@
     "date": "November 26, 2026",
     "author": "Infiniti Research",
     "file": "research/7ridge-deep-dive.article.html",
-    "wordCount": 2167,
+    "wordCount": 2169,
+    "time": "4:30 AM"
+  },
+  {
+    "id": "liquidity-tech-deep-dive",
+    "title": "Liquidity Tech (LTP): The Leading Multi Asset Prime Brokerage for Institutions",
+    "desc": "LTP provides institutional trading, financing, custody connectivity and asset-management services and is a Canton Foundation member.",
+    "kind": "Infiniti Deep Dive",
+    "sector": "Prime brokerage",
+    "date": "November 26, 2026",
+    "author": "Infiniti Research",
+    "file": "research/liquidity-tech-deep-dive.article.html",
+    "wordCount": 1815,
+    "time": "4:30 AM"
+  },
+  {
+    "id": "fairmint-deep-dive",
+    "title": "Fairmint: Recordkeeping and liquidity on the same rail.",
+    "desc": "Fairmint develops onchain equity recordkeeping and transfer infrastructure, including the Open Cap Table Protocol on Canton.",
+    "kind": "Infiniti Deep Dive",
+    "sector": "Equity infrastructure",
+    "date": "November 26, 2026",
+    "author": "Infiniti Research",
+    "file": "research/fairmint-deep-dive.article.html",
+    "wordCount": 2028,
+    "time": "4:30 AM"
+  },
+  {
+    "id": "mpch-deep-dive",
+    "title": "MPCH: Re-establish human control",
+    "desc": "Cryptographic infrastructure and key-management company, Canton founding infrastructure provider and Super Validator operator.",
+    "kind": "Infiniti Deep Dive",
+    "sector": "Security infrastructure",
+    "date": "November 26, 2026",
+    "author": "Infiniti Research",
+    "file": "research/mpch-deep-dive.article.html",
+    "wordCount": 2141,
     "time": "4:30 AM"
   },
   {
@@ -45,18 +117,6 @@
     "author": "Infiniti Research",
     "file": "research/kaiko-deep-dive.article.html",
     "wordCount": 1986,
-    "time": "4:30 AM"
-  },
-  {
-    "id": "bit-dynamics-deep-dive",
-    "title": "Bit Dynamics: The tooling layer for the Canton Network",
-    "desc": "An open-source Canton tooling developer building LocalNet lifecycle, package inspection and token-testing workflows.",
-    "kind": "Infiniti Deep Dive",
-    "sector": "Developer infrastructure",
-    "date": "November 26, 2026",
-    "author": "Infiniti Research",
-    "file": "research/bit-dynamics-deep-dive.article.html",
-    "wordCount": 2030,
     "time": "4:30 AM"
   },
   {
@@ -180,18 +240,6 @@
     "time": "4:30 AM"
   },
   {
-    "id": "cumberland-deep-dive",
-    "title": "Cumberland (DRW): Providing deep, dependable liquidity in cryptoassets.",
-    "desc": "Cumberland is DRW\u2019s institutional cryptoasset trading business and a participant in Canton infrastructure, governance and collateral-workflow design.",
-    "kind": "Infiniti Deep Dive",
-    "sector": "Liquidity & Trading",
-    "date": "November 26, 2026",
-    "author": "Infiniti Research",
-    "file": "research/cumberland-deep-dive.article.html",
-    "wordCount": 2142,
-    "time": "4:30 AM"
-  },
-  {
     "id": "broadridge-deep-dive",
     "title": "Broadridge: Distributed Ledger Repo (DLR)",
     "desc": "Broadridge operates Canton-based repo infrastructure and a broader digital-asset platform alongside its financial technology and investor communications businesses.",
@@ -201,18 +249,6 @@
     "author": "Infiniti Research",
     "file": "research/broadridge-deep-dive.article.html",
     "wordCount": 2128,
-    "time": "4:30 AM"
-  },
-  {
-    "id": "sbi-deep-dive",
-    "title": "SBI Group: Strategic Business Innovator",
-    "desc": "SBI Group combines Canton investment and Super Validator participation with institutional infrastructure development through SBI Digital Practice, formerly SBI Security Solutions.",
-    "kind": "Infiniti Deep Dive",
-    "sector": "Financial institutions",
-    "date": "November 26, 2026",
-    "author": "Infiniti Research",
-    "file": "research/sbi-deep-dive.article.html",
-    "wordCount": 2077,
     "time": "4:30 AM"
   },
   {
@@ -228,18 +264,6 @@
     "time": "4:30 AM"
   },
   {
-    "id": "liquidity-tech-deep-dive",
-    "title": "Liquidity Tech (LTP): The Leading Multi Asset Prime Brokerage for Institutions",
-    "desc": "LTP provides institutional trading, financing, custody connectivity and asset-management services and is a Canton Foundation member.",
-    "kind": "Infiniti Deep Dive",
-    "sector": "Prime brokerage",
-    "date": "November 26, 2026",
-    "author": "Infiniti Research",
-    "file": "research/liquidity-tech-deep-dive.article.html",
-    "wordCount": 1816,
-    "time": "4:30 AM"
-  },
-  {
     "id": "liberty-city-ventures-deep-dive",
     "title": "Liberty City Ventures: New York, New York",
     "desc": "Liberty City Ventures is a venture investor and incubator with financial and governance exposure to the Canton ecosystem.",
@@ -252,18 +276,6 @@
     "time": "4:30 AM"
   },
   {
-    "id": "fairmint-deep-dive",
-    "title": "Fairmint: Recordkeeping and liquidity on the same rail.",
-    "desc": "Fairmint develops onchain equity recordkeeping and transfer infrastructure, including the Open Cap Table Protocol on Canton.",
-    "kind": "Infiniti Deep Dive",
-    "sector": "Equity infrastructure",
-    "date": "November 26, 2026",
-    "author": "Infiniti Research",
-    "file": "research/fairmint-deep-dive.article.html",
-    "wordCount": 2030,
-    "time": "4:30 AM"
-  },
-  {
     "id": "canton-strategic-holdings-deep-dive",
     "title": "Canton Strategic Holdings: Advancing institutional blockchain adoption to drive the digitization of financial markets.",
     "desc": "Nasdaq-listed Canton Coin treasury and operating company with Super Validator operations and locking-as-a-service.",
@@ -273,18 +285,6 @@
     "author": "Infiniti Research",
     "file": "research/canton-strategic-holdings-deep-dive.article.html",
     "wordCount": 2097,
-    "time": "4:30 AM"
-  },
-  {
-    "id": "mpch-deep-dive",
-    "title": "MPCH: Re-establish human control",
-    "desc": "Cryptographic infrastructure and key-management company, Canton founding infrastructure provider and Super Validator operator.",
-    "kind": "Infiniti Deep Dive",
-    "sector": "Security infrastructure",
-    "date": "November 26, 2026",
-    "author": "Infiniti Research",
-    "file": "research/mpch-deep-dive.article.html",
-    "wordCount": 2091,
     "time": "4:30 AM"
   },
   {
