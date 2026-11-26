@@ -160,4 +160,4 @@
 - [x] Verified at 1240-1920px: no overflow, no clipped search label, overlay opens and closes via X, backdrop and Escape.
 - [x] Fixed two stale test fixtures (article body length, nav group order); full suite 206 passed.
 - [x] Social destinations recorded (LinkedIn profile + Infiniti Page, Facebook, Telegram @infinitimarkets, X @infinitisignals)
-- [ ] Social agent posting — blocked on: schedule, images, Grok/xAI key, publishing-capable connections
+- [ ] Social agent posting (hourly) — blocked on: images, Grok/xAI key, publishing-capable connections
