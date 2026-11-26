@@ -1,0 +1,172 @@
+{
+  "name": "Temple Digital Group",
+  "tagline": "Capital Markets Built on Canton",
+  "sector": "Trading & Exchanges",
+  "desc": "Temple develops non-custodial trading, tokenization and market infrastructure on Canton.",
+  "og_sub": "Canton-native exchange, asset registry, institutional orderbooks and strategic investors",
+  "summary": [
+    "Temple Digital Group is a New York-based financial infrastructure developer established in 2025, according to its website. It builds trading, issuance and registry services specifically for Canton. Its proposition is to combine institutional execution workflows with private transactions and settlement without requiring users to deposit their assets with the venue. The homepage describes the business as capital markets infrastructure, rather than simply a cryptocurrency exchange. That distinction is reflected in its expanding product menu, which includes tokenization and software for institutions operating their own markets. [1][2]",
+    "Temple reports a $5 million seed financing led by Paper Ventures and a subsequent strategic round led by SBI Group. The seed announcement identifies a broad investor syndicate but does not establish audited financial performance. The strategic-round announcement, dated May 20, 2026, does not disclose the amount raised or valuation. Capital raised should therefore not be confused with trading liquidity, assets held by customers, or recurring revenue. The company also publishes performance and network-ranking claims that require attribution rather than treatment as independently measured results. [3][4]",
+    "The supplied registry identifies Temple as a featured application and validator, with exchange, liquidity and tokenized-asset utilities. Its official ecosystem description emphasizes compliant, privacy-centric trading, issuance and registry services. Its own launch announcement documents a Canton Coin/USDCx market and Loop wallet support. This establishes a concrete application relationship to Canton, but the reviewed material does not establish Super Validator status, a Foundation board seat or committee appointment. [5][9]"
+  ],
+  "profile": [
+    [
+      "Name",
+      "Temple Digital Group [1]"
+    ],
+    [
+      "Founded",
+      "2025, according to the company website [1]"
+    ],
+    [
+      "Headquarters",
+      "New York; company contact address: 228 Park Ave S [1]"
+    ],
+    [
+      "Tagline",
+      "Capital Markets Built on Canton [1]"
+    ],
+    [
+      "Scale",
+      "No independently verified revenue, customer count or trading volume established in the reviewed sources."
+    ],
+    [
+      "Funding / ownership",
+      "$5 million seed round reported by Temple; SBI-led strategic round of undisclosed size [3][4]"
+    ],
+    [
+      "Canton role",
+      "Native trading and asset infrastructure application; registry also classifies Temple as a validator [5][9]"
+    ],
+    [
+      "Links",
+      "https://templedigitalgroup.com/ | https://x.com/temple_ny | https://www.linkedin.com/company/templedigitalgroup/"
+    ]
+  ],
+  "canton": [
+    "Temple presents Canton as its primary operating environment, not a secondary chain integration. Its about page connects the choice to privacy, compliance and composability and describes plans for a native trading platform, global asset registry and issuance platform. The official ecosystem description is consistent with this positioning. Neither source supplies evidence that those application roles confer responsibility for governing the Global Synchronizer. Application development and network governance should remain separate categories. [2][9]",
+    "The trading launch announcement says Temple opened with Canton Coin/USDCx, support for non-custodial wallets such as Loop, and bridging from Ethereum. It describes additional native cryptocurrencies and tokenized partner assets as future additions at that announcement date. This is useful launch evidence, not a current exhaustive market inventory. Claims about the first native trading platform are Temple’s characterization; the reviewed sources do not independently reconstruct every competing venue’s launch chronology. [5]",
+    "The Asset Registry is designed to connect existing securities holdings with Canton representations. Its documentation says the underlying holding remains where the institution holds it and that the operating firm controls its own register. Crucially, Temple explicitly says it is not a transfer agent, custodian or registrar of record. Official books and records remain with the appropriate issuer or regulated intermediary. Those legal and operational boundaries matter more than a generic claim that an asset is tokenized. [7]",
+    "Virtual Orderbooks extend the same infrastructure into institution-controlled venues. Temple describes a matching-engine instance inside the customer’s validator, optional connections between counterparties and programmable jurisdictional or asset-specific rules. These are company-described deployment capabilities, not proof that every advertised configuration is in production. Evan Varsamis also appears in the supplied Canton people context for liquidity and tokenomics SIG participation; that context should not be elevated into a board or Super Validator claim. [8]"
+  ],
+  "business": [
+    "Temple addresses funds, proprietary traders, market makers, asset managers, banks, broker-dealers, custodians and issuers. Its menu spans public trading, RFQ, institutional access, bridges, vaults and developer tools. This creates several potential commercial relationships: venue access, enterprise market infrastructure and tokenization workflows. The reviewed pages do not provide a consolidated revenue breakdown, audited accounts or enough contractual detail to quantify the contribution from each activity. The homepage’s yield-on-idle-cash offering is explicitly marked coming soon. [1]",
+    "The company-reported seed financing was led by Paper Ventures, with participants including YZi, CMT Digital, Sfermion, Halo Capital, Protagonist, 5N Canton, Eterna Capital, AMA, GSR, Selini, Presto and G20. Temple says the funding supports additional assets, instruments and Canton integrations. The announcement supports the existence of a reported financing and named investors; it does not establish the company’s current cash balance, burn rate or runway. [3]",
+    "The May 2026 strategic-round announcement links SBI’s investment to institutional and real-world-asset market infrastructure. It also describes preparations for regulated markets in the second half of 2026. Preparations are not confirmation that a particular securities license has been issued or that all proposed instruments are legally available. The reviewed evidence does not establish completion of that regulatory roadmap, and references to other institutions using Canton should not be recast as direct Temple customer relationships. [4]",
+    "Tokenization economics are described as membership and mint/redeem pricing subject to final commercial terms. The registry documentation labels North American coverage available, with eligibility assessed asset by asset, while European and Asian expansion is planned. Those labels constrain the addressable product today. A software platform capable of supporting several jurisdictions is not equivalent to blanket permission to distribute every listed security to every investor. [7]"
+  ],
+  "technology": [
+    "The trading product is designed around a non-custodial model on Canton. Temple combines order handling and execution infrastructure with ledger settlement rather than describing venue custody as a necessary intermediary step. Its launch materials connect this to privacy and immediate settlement, while the broader product pages distinguish public exchange access from institution-operated infrastructure. Users still need to evaluate the actual wallet, counterparty, asset and operational arrangements for a particular transaction. [5][6][8]",
+    "Temple reports that its Lightspeed upgrade supports sub-second matching and 100,000 orders per second. A separate Virtual Orderbooks page advertises a nine-nanosecond match-latency figure. These are company claims about different performance descriptions, not interchangeable measurements of end-to-end Canton settlement. No independent benchmark methodology was established in the reviewed material, so this profile does not chart them as verified throughput or use them to rank Canton venues. [4][8]",
+    "The registry’s privacy model is described as position-level disclosure to entitled parties. Its mint, use and redeem workflow remains subject to custody, depository, release and settlement requirements outside Temple’s software. The technical ability to record an onchain position does not remove the need to reconcile that position with authoritative securities records. The product page explicitly preserves that distinction and makes eligibility and permitted downstream uses conditional. [7]"
+  ],
+  "products": [
+    [
+      "Spot trading",
+      "Canton-native execution; launch market was Canton Coin/USDCx [5][6]"
+    ],
+    [
+      "Temple Asset Registry",
+      "Institution-operated mint, redeem and transfer record for eligible tokenized positions [7]"
+    ],
+    [
+      "Virtual Orderbooks",
+      "Configurable institution-controlled matching infrastructure inside a validator [8]"
+    ],
+    [
+      "RFQ and institutional services",
+      "Product lines advertised in the company navigation; specific availability and terms require confirmation [1]"
+    ]
+  ],
+  "partners": {
+    "intro": [
+      "The strongest evidenced relationships are financing and product compatibility. These should not be merged with the much larger list of financial institutions participating elsewhere on Canton. An investor, supported wallet and ecosystem platform each play different roles in Temple’s business. [3][4][5]"
+    ],
+    "rows": [
+      [
+        "Paper Ventures",
+        "Reported lead investor in the $5 million seed round [3]"
+      ],
+      [
+        "SBI Group",
+        "Reported lead in the strategic round announced in May 2026; amount undisclosed [4]"
+      ],
+      [
+        "Loop",
+        "Non-custodial wallet named in the trading launch announcement [5]"
+      ],
+      [
+        "Canton",
+        "Underlying network and official ecosystem listing [5][9]"
+      ]
+    ]
+  },
+  "people_intro": [
+    "Temple identifies Evan Varsamis as founder and CEO, Dan Simerman as co-founder and chief strategy officer, and John Antoniou as co-founder and CTO. Its biographies attribute fintech-building experience to Varsamis, banking technology and IOTA experience to Simerman, and engineering experience across several blockchain environments to Antoniou. These are company biographies rather than independently audited career histories. The website also identifies dedicated capital-markets, compliance, engineering and operating leadership. No personal profile links are added here. [2]"
+  ],
+  "leaders": [
+    [
+      "Evan Varsamis",
+      "Founder and Chief Executive Officer [2]"
+    ],
+    [
+      "Dan Simerman",
+      "Co-Founder and Chief Strategy Officer [2]"
+    ],
+    [
+      "John Antoniou",
+      "Co-Founder and Chief Technology Officer [2]"
+    ],
+    [
+      "Travis Hayes",
+      "Head of Capital Markets [2]"
+    ],
+    [
+      "Manfred Bekeris",
+      "Chief Compliance Officer [2]"
+    ]
+  ],
+  "analysis": {
+    "strengths": "The documented combination of live trading, institution-operated orderbooks and an explicitly bounded asset-registry model gives Temple a clearer product identity than a generic tokenization narrative. Reported backing from Paper Ventures and SBI adds financing and strategic context, but does not itself verify adoption or profitability. [3][4][5][7][8]",
+    "risks": "Current revenue, independently measured liquidity, enterprise deployment counts and regulatory authorizations were not established. Performance claims are company-provided. Tokenized securities remain dependent on authoritative records, custody arrangements and asset-specific permissions. [4][7][8]",
+    "watch": "Watch for named production deployments, transparent liquidity and execution-quality data, disclosed commercial terms, confirmed licenses and evidence that planned regional registry coverage has become operational. Distinguish new announcements from measured recurring usage and completed regulatory approvals. [4][7]"
+  },
+  "sources": [
+    [
+      "Temple — Homepage (accessed for this review)",
+      "https://templedigitalgroup.com/"
+    ],
+    [
+      "Temple — About and executive team",
+      "https://templedigitalgroup.com/about"
+    ],
+    [
+      "Temple — $5 million seed announcement (undated page)",
+      "https://templedigitalgroup.com/news/temple-raises-5-million-round"
+    ],
+    [
+      "Temple — SBI strategic round (May 20, 2026)",
+      "https://templedigitalgroup.com/news/sbi-group-leads-private-round-in-temple-digital-group"
+    ],
+    [
+      "Temple — Trading is live (undated page)",
+      "https://templedigitalgroup.com/news/temple-trading-is-live"
+    ],
+    [
+      "Temple — Trading platform",
+      "https://templedigitalgroup.com/trading-overview"
+    ],
+    [
+      "Temple — Tokenization and Asset Registry",
+      "https://templedigitalgroup.com/tokenization"
+    ],
+    [
+      "Temple — Virtual Orderbooks",
+      "https://templedigitalgroup.com/virtual-orderbooks"
+    ],
+    [
+      "Canton Network — Ecosystem",
+      "https://www.canton.network/ecosystem"
+    ]
+  ]
+}

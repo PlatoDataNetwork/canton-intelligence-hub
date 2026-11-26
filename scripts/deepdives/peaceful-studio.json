@@ -1,0 +1,152 @@
+{
+  "name": "Peaceful Studio",
+  "tagline": "Engineered for peace of mind.",
+  "sector": "Infrastructure & Developer Tools",
+  "desc": "Peaceful Studio is an Estonian software studio offering architecture, Canton and .NET engineering, validator operations and AI workshops.",
+  "og_sub": "Canton .NET SDK, validator operations, Daml integration and engineering services",
+  "summary": [
+    "Peaceful Studio OÜ describes itself as a small, independent Estonian software studio with experience in banking, hedge funds, crypto exchanges and blockchain protocols. Its business is broader than Canton: it offers software and infrastructure architecture, .NET development and practical AI workshops. Canton and Daml are named specializations, supported by public tooling rather than only a consulting claim. The company homepage identifies registry code 14907347 and a Tallinn address. The reviewed pages do not establish a founding date or a verified current employee count. [1][2]",
+    "The most concrete Canton deliverable is its open-source Canton .NET SDK, published through GitHub and NuGet. The studio says this work is built under a Canton Foundation Development Fund grant, but the reviewed material does not establish the award amount, payment schedule or total grant income. Public source code and release announcements establish a visible development record; they do not independently measure paying customers, production assets, recurring revenue or profitability. [3][5][9]",
+    "The supplied registry classifies Peaceful Studio as a validator, initially on independent-directory evidence. The company’s engineering page directly states that it operates its own Canton validator and offers deployment and operation for others. It explicitly limits node operations to working hours, with no uptime guarantee or round-the-clock on-call. This is a material service boundary for institutions comparing the studio with a fully staffed managed-infrastructure operator. No reviewed source establishes Super Validator status or a Foundation board seat. [3][8]"
+  ],
+  "profile": [
+    [
+      "Name",
+      "Peaceful Studio OÜ; registry code 14907347 [1]"
+    ],
+    [
+      "Founded",
+      "Not established in reviewed sources."
+    ],
+    [
+      "Headquarters",
+      "Company gives Vesivärava tn 50-301, 10152 Tallinn, Estonia [1]"
+    ],
+    [
+      "Tagline",
+      "Engineered for peace of mind. [1][2]"
+    ],
+    [
+      "Scale",
+      "Self-described small independent studio; current headcount and revenue not verified [2]"
+    ],
+    [
+      "Funding / ownership",
+      "Independent studio; company says SDK development is supported by a Canton Foundation Development Fund grant; amount not established [2][3]"
+    ],
+    [
+      "Canton role",
+      "Validator operator, Canton/Daml engineering provider and open-source .NET tooling developer [3]"
+    ],
+    [
+      "Links",
+      "https://peaceful.studio/ | https://github.com/peacefulstudio | https://www.nuget.org/profiles/peaceful"
+    ]
+  ],
+  "canton": [
+    "Peaceful Studio’s Canton role has three distinct components: developer tooling, application integration and node operations. Its engineering page offers Daml templates and workflows, party and privacy architecture, .NET ledger integration, local test networks and infrastructure as code. These are advertised engineering capabilities rather than evidence that every service has a named production customer. The studio also says it operates its own validator, providing first-party corroboration beyond the registry’s independent listing. [3][8]",
+    "The SDK targets a practical integration gap: teams whose existing systems use C# and .NET need typed access to Canton contracts and ledger operations. The studio describes a Daml-to-C# code generator, runtime types and gRPC and JSON Ledger API clients. Its public repository and package distribution make implementation work inspectable. The grant attribution is specifically a company statement about SDK development, not proof of unrestricted Foundation membership, governance authority or a perpetual maintenance commitment. [3][5][9]",
+    "An October 15, 2026 forum announcement describes SDK 0.7.0 for Canton 3.6. It lists typed code generation, ledger submission, Participant Query Store access, external-signing hash checks, in-memory test doubles and OpenTelemetry tracing. It tells teams on Canton 3.5 to remain on the 0.6 release line. That version boundary is important: a package’s existence does not mean it can be installed without checking the Canton deployment it is intended to support. [7]",
+    "A November 10, 2026 release announcement introduces SDK 0.8.0 for Canton 3.7, with specifications pinned to Canton 3.7.1 and generated Splice bindings from 0.10.0. It describes atomic command batches, recovery of uncertain write outcomes, typed token-registry interactions and ASP.NET Core problem responses. The announcement says the clients support Canton 3.7 only. These are specific announced capabilities, not claims of independently audited correctness across all possible institutional workflows. [6]",
+    "The supplied people context identifies Matthieu Le Berre as a SIG participant across dApp integration, token standards, Daml tooling, package lifecycle, APIs and node operations. The SDK release posts are consistent with a practical developer-tooling presence. The profile does not infer a formal Foundation committee seat, a board mandate or Super Validator status from that SIG context. It also does not add personal profile links, since the builder supplies the approved people table separately. [6][7]"
+  ],
+  "business": [
+    "Peaceful Studio sells engineering work around system design, integration, modernization, testing and infrastructure. Its site mentions Kubernetes, Helm, Terraform and GitHub Actions, with experience on AWS and OVHcloud and a preference for using the customer’s existing cloud. The studio promises scoped work, documentation and systems that can be handed over. Its about page says the person communicating with a client does the work, which describes delivery continuity but is not a reliable basis for asserting a specific legal headcount. [2][3]",
+    "Canton work includes architecture, smart contracts, typed .NET integration, local-network testing and validator deployment or operation. The studio says it can set up a validator, run upgrades with Canton and Splice releases, configure monitoring and provide handover documentation. The absence of round-the-clock on-call and uptime guarantees is explicitly disclosed. A prospective customer should assess that published scope against its own incident-response requirements rather than assuming enterprise service levels from the word managed. [3]",
+    "AI workshops form a separate commercial line. The advertised one-day workshop, or two half-days, supports up to eight people and starts at €2,500 per team. A three-to-four-week build sprint starts at €9,000, and ongoing care starts at €500 per month. These are company-published starting prices, not reported sales or realized average contract values. AI-provider subscriptions or API costs are paid separately by the customer. The workshop page reports pilots in architecture, solar energy, real estate and education without supplying named client case studies. [4]",
+    "No reviewed source establishes external equity investors, a valuation, annual revenue or a financing total. The disclosed Development Fund support is relevant to one tooling project, but it cannot be used as a proxy for the studio’s wider business finances. Similarly, package availability and download counters do not reveal how many institutions have put the SDK into production or whether those users purchase engineering services. This profile therefore omits a scale or funding chart. [3][9]"
+  ],
+  "technology": [
+    "The SDK’s core proposition is a typed path from Daml contracts to C# code and ledger calls. Generated records and choices allow developers to work with contract structures rather than hand-assembled payloads. The 0.7 announcement describes one client submitting over gRPC or JSON and querying through PQS with generated types. Testing and telemetry are part of the package’s announced design, which matters for integrating Canton with conventional enterprise application delivery. [5][7]",
+    "The 0.8 announcement adds handling for uncertain transaction outcomes, including a recovery method that consults the completion stream. It also describes atomic submission of several typed commands and decoding of disclosed-contract details before use. Such features address operational ambiguity as well as developer convenience. They should still be evaluated against the pinned Canton, Daml and Splice versions. The release is described as targeting .NET 10 under the Apache-2.0 license. [6]",
+    "The broader service stack includes reproducible local test networks, Terraform-based infrastructure and validator deployments on Kubernetes with Helm. Public code can support technical due diligence, but open source alone is not an external security audit or an operational guarantee. The company’s stated approach is to make systems testable, documented and transferable, with a clear distinction between project handover and optional ongoing operations. [2][3]"
+  ],
+  "products": [
+    [
+      "Canton .NET SDK",
+      "Open-source Daml-to-C# code generation, runtime types and ledger clients [3][5]"
+    ],
+    [
+      "Canton engineering",
+      "Architecture, Daml workflows, integration and local-network testing [3]"
+    ],
+    [
+      "Validator services",
+      "Deployment, upgrades and monitoring, explicitly limited to working-hours support [3]"
+    ],
+    [
+      "Architecture and .NET services",
+      "System design, modernization, integration, Kubernetes and infrastructure as code [3]"
+    ],
+    [
+      "AI workshops and build sprints",
+      "Practical training, workflow implementation and optional ongoing care [4]"
+    ]
+  ],
+  "partners": {
+    "intro": [
+      "Reviewed evidence establishes a reported funding relationship and distribution channels, not a broad roster of named customers. Publishing packages on a platform is not equivalent to that platform investing in, endorsing or purchasing the studio’s services. Cloud providers listed as prior experience should likewise not be promoted into strategic partnerships. [3][9]"
+    ],
+    "rows": [
+      [
+        "Canton Foundation Development Fund",
+        "Studio attributes SDK development to a grant; financial terms not established [3]"
+      ],
+      [
+        "GitHub",
+        "Public source and release-discussion channel for the SDK [5][6]"
+      ],
+      [
+        "NuGet",
+        "Distribution channel for public .NET packages [9]"
+      ]
+    ]
+  },
+  "people_intro": [
+    "The company describes experience across financial services and blockchain protocol engineering without naming a complete executive roster on the reviewed about page. Matthieu Le Berre is identified in the supplied Canton SIG context, and release announcements provide evidence of a public engineering contribution. This profile does not invent a founder title, appointment date or previous employer list that the reviewed sources do not establish. [2][6][7]"
+  ],
+  "leaders": [],
+  "analysis": {
+    "strengths": "An inspectable SDK, version-specific release notes and explicit service boundaries give technical buyers concrete material for evaluation. Combining C# integration, Daml work and validator experience addresses several related delivery requirements. [3][5][6][7]",
+    "risks": "Verified customer adoption, financial scale and grant terms are absent. Version changes create maintenance work for SDK users, while working-hours operations may not meet continuous-service requirements. Package downloads should not be treated as institutional customers. [3][6][9]",
+    "watch": "Track release compatibility, independent users or named production references, grant milestones and support commitments. For operational engagements, confirm incident coverage and upgrade responsibilities in the actual contract; for SDK adoption, test the exact ledger and package versions in use. [3][6][7]"
+  },
+  "sources": [
+    [
+      "Peaceful Studio — Homepage",
+      "https://peaceful.studio/"
+    ],
+    [
+      "Peaceful Studio — About",
+      "https://peaceful.studio/about.html"
+    ],
+    [
+      "Peaceful Studio — Engineering services",
+      "https://peaceful.studio/services.html"
+    ],
+    [
+      "Peaceful Studio — AI workshops and pricing",
+      "https://peaceful.studio/ai-workshops.html"
+    ],
+    [
+      "GitHub — Canton .NET SDK",
+      "https://github.com/peacefulstudio/canton-dotnet-sdk"
+    ],
+    [
+      "GitHub — SDK 0.8.0 release announcement (November 10, 2026)",
+      "https://github.com/peacefulstudio/canton-dotnet-sdk/discussions/125"
+    ],
+    [
+      "Canton Forum — SDK 0.7.0 (October 15, 2026)",
+      "https://forum.canton.network/t/canton-net-sdk-0-7-0-from-a-daml-model-to-a-tested-net-app-on-canton-3-6/9313"
+    ],
+    [
+      "CCTools — Peaceful Studio ecosystem profile",
+      "https://cctools.network/ecosystem/peaceful-studio"
+    ],
+    [
+      "NuGet — Peaceful package profile",
+      "https://www.nuget.org/profiles/peaceful"
+    ]
+  ]
+}

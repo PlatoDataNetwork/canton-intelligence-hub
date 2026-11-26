@@ -1,5 +1,53 @@
 [
   {
+    "id": "upflam-deep-dive",
+    "title": "Upflam: Privacy-first payment platform for Canton",
+    "desc": "Upflam provides hosted Canton payment acceptance, wallets, organizational controls and network observability tools.",
+    "kind": "Infiniti Deep Dive",
+    "sector": "Payments & Wallets",
+    "date": "November 26, 2026",
+    "author": "Infiniti Research",
+    "file": "research/upflam-deep-dive.article.html",
+    "wordCount": 2010,
+    "time": "4:30 AM"
+  },
+  {
+    "id": "peaceful-studio-deep-dive",
+    "title": "Peaceful Studio: Engineered for peace of mind.",
+    "desc": "Peaceful Studio is an Estonian software studio offering architecture, Canton and .NET engineering, validator operations and AI workshops.",
+    "kind": "Infiniti Deep Dive",
+    "sector": "Infrastructure & Developer Tools",
+    "date": "November 26, 2026",
+    "author": "Infiniti Research",
+    "file": "research/peaceful-studio-deep-dive.article.html",
+    "wordCount": 2052,
+    "time": "4:30 AM"
+  },
+  {
+    "id": "edge-and-node-deep-dive",
+    "title": "Edge & Node: We build infrastructure for blockchain data.",
+    "desc": "Edge & Node develops blockchain data infrastructure, agent-payment tools and advisory services for institutions and developers.",
+    "kind": "Infiniti Deep Dive",
+    "sector": "Infrastructure",
+    "date": "November 26, 2026",
+    "author": "Infiniti Research",
+    "file": "research/edge-and-node-deep-dive.article.html",
+    "wordCount": 1990,
+    "time": "4:30 AM"
+  },
+  {
+    "id": "temple-digital-group-deep-dive",
+    "title": "Temple Digital Group: Capital Markets Built on Canton",
+    "desc": "Temple develops non-custodial trading, tokenization and market infrastructure on Canton.",
+    "kind": "Infiniti Deep Dive",
+    "sector": "Trading & Exchanges",
+    "date": "November 26, 2026",
+    "author": "Infiniti Research",
+    "file": "research/temple-digital-group-deep-dive.article.html",
+    "wordCount": 1979,
+    "time": "4:30 AM"
+  },
+  {
     "id": "hypernative-deep-dive",
     "title": "Hypernative: Proactive Security for Onchain Finance",
     "desc": "Company overview, Canton Super Validator relationship, business, technology, leadership and partners of the onchain security platform.",

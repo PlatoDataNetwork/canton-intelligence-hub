@@ -1,0 +1,172 @@
+{
+  "name": "Edge & Node",
+  "tagline": "We build infrastructure for blockchain data.",
+  "sector": "Infrastructure",
+  "desc": "Edge & Node develops blockchain data infrastructure, agent-payment tools and advisory services for institutions and developers.",
+  "og_sub": "The Graph origins, Amp data infrastructure, Canton validator and Foundation participation",
+  "summary": [
+    "Edge & Node builds blockchain data infrastructure and identifies itself as the team behind The Graph. Its current portfolio includes Amp, a platform for bringing blockchain data into customer-controlled storage and querying it with SQL; ampersend, an AI-agent payments product; institutional advisory services; and The House, a community space in San Francisco. Its homepage dates the team’s infrastructure work to 2018. That is a statement about the team’s history, not sufficient evidence by itself for the incorporation date of every associated legal entity. [1][2]",
+    "The company’s institutional positioning emphasizes verifiable datasets, customer-controlled deployment and open-source indexing experience. Its website claims that The Graph has served trillions of queries and that its own infrastructure run rate fell by about 84% over two years. Those are company-reported operating claims, not audited Edge & Node revenue or independently reproduced cost benchmarks. The reviewed evidence does not establish current financing totals, valuation, revenue, assets under management or a verified institutional customer count. [1]",
+    "In an August 24, 2026 company announcement, Edge & Node said it had joined the Canton Foundation and was operating a Canton validator. It also described SIG participation, Canton Improvement Proposal contributions and development of proposals for the Protocol Development Fund. The supplied registry labels it a validator, based on an independent directory. The announcement provides stronger first-party support for participation, but it does not establish Super Validator status, a board seat or an approved development grant. [7][8]"
+  ],
+  "profile": [
+    [
+      "Name",
+      "Edge & Node; website footer identifies Edge & Node Ventures, Inc. [1]"
+    ],
+    [
+      "Founded",
+      "Team describes blockchain infrastructure work since 2018; incorporation date not verified [1]"
+    ],
+    [
+      "Headquarters",
+      "San Francisco association is supported by its community space and independent directory; legal headquarters not independently established [2][8]"
+    ],
+    [
+      "Tagline",
+      "We build infrastructure for blockchain data. [1]"
+    ],
+    [
+      "Scale",
+      "No verified revenue, institutional customer count or current headcount established."
+    ],
+    [
+      "Funding / ownership",
+      "Current capital raised, ownership and valuation not established by the reviewed material."
+    ],
+    [
+      "Canton role",
+      "Company-announced Foundation member, validator and SIG/CIP participant [7]"
+    ],
+    [
+      "Links",
+      "https://edgeandnode.com/ | https://github.com/edgeandnode | https://x.com/edgeandnode"
+    ]
+  ],
+  "canton": [
+    "The August 2026 announcement frames Canton participation as an extension of Edge & Node’s work with regulated institutions. It describes the Canton Foundation as governing the Global Synchronizer and links membership to the standards and protocol decisions underlying institutional settlement. This supports a governance-participation narrative, not a claim that Edge & Node individually controls the synchronizer or that its validator is a Super Validator. The latter designation needs separate evidence. [7]",
+    "Running a validator is a concrete infrastructure role. Edge & Node also says its involvement includes special interest groups and Canton Improvement Proposals. The announcement does not identify a numbered CIP as authored, accepted or implemented by the company. Accordingly, the evidentiary conclusion is participation in protocol work, rather than delivery of an unspecified protocol upgrade. The registry’s independent directory entry broadly repeats the same validator and governance positioning. [7][8]",
+    "The supplied approved people context identifies Zhi Zhang as a participant in Party Portability & Data Resilience and Identity & Metadata SIGs. The company leadership page separately identifies Zhi Zhang as Director, Data & AI Solutions Architect. This provides useful organizational context for work on resilient institutional data and identity standards. It is not evidence of a Foundation committee appointment or a product contract with another SIG participant. [2]",
+    "The announcement also says Edge & Node is developing proposals for the Protocol Development Fund. A proposal pipeline is distinct from an awarded grant, signed contract or released deliverable. No grant amount or award decision was established in the reviewed sources. Likewise, the existence of a Canton validator does not by itself prove that Amp has a production Canton connector, supports every Canton privacy arrangement or is deployed at the financial institutions named in the network announcement. [3][7]"
+  ],
+  "business": [
+    "Edge & Node’s commercial architecture combines software infrastructure, operational support and advisory work. Amp can run on customer machines, in customer cloud environments or under Edge & Node operation. The consulting practice describes a fixed-scope, fixed-fee Compliance Architecture Assessment followed by alignment, implementation support and a data-infrastructure roadmap. This supports a professional-services route into enterprise deployments, but public material reviewed here does not disclose contract values, conversion rates or the split between software and services revenue. [3][4]",
+    "The advisory page targets regulated institutions that need compliance and engineering teams to agree on blockchain data requirements. Deliverables include a map of applicable obligations, a gap analysis and a proposed infrastructure roadmap. Its FAQ describes a typical four-week assessment and offers enterprise onboarding, priority support and production service-level agreements. These are offered engagement terms, not evidence that all customers complete deployment within that period or achieve a particular compliance outcome. [4]",
+    "The company also operates ampersend, which is presented as a control layer for agent spending and earning. The company page describes budgets, approvals and audit trails built around the x402 standard; the product website labels the service beta. This is a separate commercial and technical proposition from Amp’s data pipelines. Its appearance in the portfolio should not be read as proof that ampersend settles payments on Canton or that Canton validators automatically use it. [2][6]",
+    "Recent positioning is therefore broader than the company’s historical association with The Graph. The website emphasizes enterprise data ownership, agent payments and advisory services alongside continuing open-source contributions. Current financial results and financing terms were not established. The company’s open-source pedigree is relevant to engineering credibility, but historical ecosystem query counts cannot substitute for current paid adoption, recurring revenue or business profitability. [1][2]"
+  ],
+  "technology": [
+    "Amp extracts chain data into Parquet files held in the customer’s storage and exposes SQL through Arrow Flight. The product page describes extracting blocks, transactions and logs, verifying data against hashes, decoding formats at query time and streaming query results with cursor-based recovery and reorganization handling. This brings blockchain data into familiar analytics tools instead of requiring every application to make repeated low-level RPC calls. The supported examples on the reviewed page include Ethereum, Base and Solana. [3]",
+    "The page publishes freshness, query-speed and storage comparisons. These are company benchmarks with particular datasets and measurement bases, not universal guarantees. In particular, its Solana storage discussion differentiates physical storage from logical bytes used in query billing. Comparing one with the other without explaining the basis would overstate the result. No chart is included here because independently reproduced company-level performance or financial series were not established. [3]",
+    "The security page says Amp is SOC 2 Type I certified and aligned with NIST and ISO 27001. It also lists encryption, access controls, audit logging, monitoring and private-cloud or on-premises deployment. These are company representations; underlying reports are available by request rather than reproduced in this review. ISO alignment should not be restated as ISO certification, and a Type I claim should not be upgraded to a Type II opinion. [5]"
+  ],
+  "products": [
+    [
+      "Amp",
+      "Customer-controlled blockchain datasets, Parquet storage, SQL queries and streaming [3]"
+    ],
+    [
+      "Consulting",
+      "Fixed-scope compliance architecture assessment and implementation advisory [4]"
+    ],
+    [
+      "ampersend",
+      "Beta agent-payment controls, including budgets, approvals and audit trails [2][6]"
+    ],
+    [
+      "Datasets",
+      "Custom onchain dataset product labeled coming soon on the homepage [1]"
+    ],
+    [
+      "The House",
+      "Co-creation and community space in San Francisco’s Presidio [2]"
+    ]
+  ],
+  "partners": {
+    "intro": [
+      "The reviewed material most clearly establishes ecosystem contributions and membership relationships, rather than a verified customer roster. Named financial institutions in Canton-related messaging should not automatically be classified as paying Edge & Node clients. Data-tool compatibility likewise indicates an integration target, not necessarily a corporate partnership. [3][7]"
+    ],
+    "rows": [
+      [
+        "The Graph",
+        "Protocol and open-source indexing infrastructure the company’s team says it created; continuing upstream contributions [1][2]"
+      ],
+      [
+        "Canton Foundation",
+        "Company-announced membership and protocol-governance participation [7]"
+      ],
+      [
+        "Canton Network",
+        "Company-announced validator operation [7]"
+      ],
+      [
+        "x402 ecosystem",
+        "Standard underlying the ampersend agent-payment proposition [2]"
+      ]
+    ]
+  },
+  "people_intro": [
+    "The company currently lists Rodrigo Coelho as CEO, Sebastian Lorenz as CTO, Noëlle Becker Moreno as CMO and Aaron Kelly as general counsel. Its description emphasizes experience across The Graph, finance and enterprise software. Zhi Zhang’s data and AI architecture role is particularly relevant to the supplied Canton SIG context. These current website roles are more appropriate for this profile than assuming that every historical founder remains in the same executive position. [2]"
+  ],
+  "leaders": [
+    [
+      "Rodrigo Coelho",
+      "Chief Executive Officer [2]"
+    ],
+    [
+      "Sebastian Lorenz",
+      "Chief Technology Officer [2]"
+    ],
+    [
+      "Noëlle Becker Moreno",
+      "Chief Marketing Officer [2]"
+    ],
+    [
+      "Aaron Kelly",
+      "General Counsel [2]"
+    ],
+    [
+      "Zhi Zhang",
+      "Director, Data & AI Solutions Architect [2]"
+    ]
+  ],
+  "analysis": {
+    "strengths": "A defined data platform, open-source indexing history and advisory route to regulated clients support a concrete infrastructure proposition. Company-announced Canton membership and validator operation establish ecosystem involvement beyond marketing interest alone. [1][3][4][7]",
+    "risks": "Current financial scale and named production Canton deployments were not established. Enterprise security and benchmark statements are company-provided. Validator operation, Foundation membership, grant proposals and implemented protocol changes are different milestones and must not be conflated. [3][5][7]",
+    "watch": "Look for identified Canton connectors or production case studies, numbered CIP contributions, approved fund awards, accessible security attestations and measurable paid adoption. Distinguish beta agent-payment features and planned datasets from general availability, and separate partner logos from confirmed customer contracts. [1][3][6][7]"
+  },
+  "sources": [
+    [
+      "Edge & Node — Homepage",
+      "https://edgeandnode.com/"
+    ],
+    [
+      "Edge & Node — Company and leadership",
+      "https://edgeandnode.com/company"
+    ],
+    [
+      "Edge & Node — Amp",
+      "https://edgeandnode.com/amp"
+    ],
+    [
+      "Edge & Node — Consulting",
+      "https://edgeandnode.com/consulting"
+    ],
+    [
+      "Edge & Node — Trust and Security",
+      "https://edgeandnode.com/security"
+    ],
+    [
+      "ampersend — Product website",
+      "https://ampersend.ai/"
+    ],
+    [
+      "Edge & Node — Canton Foundation and validator announcement (August 24, 2026)",
+      "https://www.linkedin.com/posts/edgeandnode_edge-node-has-joined-the-canton-foundation-activity-7497745775498727424-4j__"
+    ],
+    [
+      "CCTools — Edge & Node ecosystem profile",
+      "https://cctools.network/ecosystem/edge-node"
+    ]
+  ]
+}
