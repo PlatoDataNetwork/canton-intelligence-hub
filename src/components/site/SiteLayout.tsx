@@ -9,7 +9,7 @@ import { BrandMark } from "@/components/BrandMark";
 import { HeaderSearch } from "@/components/site/HeaderSearch";
 import { HeaderVoucher } from "@/components/dashboard/VoucherOrb";
 import { IntroVideoOverlay } from "@/components/site/IntroVideo";
-import { HomeIcon, IndexIcon, ShowcaseIcon, RegistryIcon, MediaIcon } from "@/components/site/header-icons";
+import { SignalsIcon, IndexIcon, ShowcaseIcon, RegistryIcon, MediaIcon } from "@/components/site/header-icons";
 import "@/agent/agent.css";
 import { useScrollMotion } from "@/components/site/useScrollMotion";
 import { Button } from "@/components/ui/button";
@@ -72,7 +72,7 @@ export function SiteLayout({ children, initialVideo = false, onVideoClose, video
             <button type="button" className="site-pill" data-ow-agent="" aria-haspopup="dialog" aria-expanded={false} title="Ask the Canton Analyst">
               Analyst <i className="site-dot" />
             </button>
-            <a href="/" className="site-icon-btn" aria-label="Home" title="Home">{HomeIcon}</a>
+            <a href="/feed" className="site-icon-btn" data-mobile-action={MOBILE_HEADER_ACTIONS[3]} aria-label="Signals" title="Signals">{SignalsIcon}</a>
             <a href="/app/index" className="site-icon-btn" data-mobile-action={MOBILE_HEADER_ACTIONS[1]} aria-label="CIPX Index" title="CIPX Index">{IndexIcon}</a>
             <a href="/app/showcase" className="site-icon-btn" aria-label="Company Showcase" title="Company Showcase">{ShowcaseIcon}</a>
             <a href="/app/registry" className="site-icon-btn" aria-label="Project Registry" title="Project Registry">{RegistryIcon}</a>

@@ -8,7 +8,7 @@ import { currentLang, ensureTranslator, setLanguage } from "@/lib/translate";
 import { LANGUAGES } from "@/lib/languages";
 import { HeaderSearch } from "@/components/site/HeaderSearch";
 import { IntroVideoOverlay } from "@/components/site/IntroVideo";
-import { HomeIcon, IndexIcon, ShowcaseIcon, RegistryIcon, MediaIcon } from "@/components/site/header-icons";
+import { SignalsIcon, IndexIcon, ShowcaseIcon, RegistryIcon, MediaIcon } from "@/components/site/header-icons";
 import { MOBILE_HEADER_ACTIONS } from "@/components/mobile/mobile-navigation";
 
 const CSS = `
@@ -245,7 +245,7 @@ export function PartnerBar() {
         <a href="/app/feed" className="pb-agent" title="Canton Signal Feed">Signals <i aria-hidden="true" /></a>
         <span className="pb-agent" title="Genesis">Genesis <i aria-hidden="true" /></span>
         <button type="button" className="pb-agent" data-ow-agent="" aria-haspopup="dialog" aria-expanded="false" title="Ask the Canton Analyst">Analyst <i aria-hidden="true" /></button>
-        <a href="/" className="pb-btn" aria-label="Home" title="Home">{HomeIcon}</a>
+        <a href="/app/feed" className="pb-btn" data-mobile-action={MOBILE_HEADER_ACTIONS[3]} aria-label="Signals" title="Signals">{SignalsIcon}</a>
         <a href="/app/index" className="pb-btn" data-mobile-action={MOBILE_HEADER_ACTIONS[1]} aria-label="CIPX Index" title="CIPX Index">{IndexIcon}</a>
         <a href="/app/showcase" className="pb-btn" aria-label="Company Showcase" title="Company Showcase">{ShowcaseIcon}</a>
         <a href="/app/registry" className="pb-btn" aria-label="Project Registry" title="Project Registry">{RegistryIcon}</a>

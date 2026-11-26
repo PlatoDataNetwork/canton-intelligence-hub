@@ -6,11 +6,14 @@ const svg = (children: React.ReactNode) => (
   </svg>
 );
 
-/** Home: house, returns to the Canton Signals home page. */
-export const HomeIcon = svg(
+/** Signals: broadcast waves, the same artwork the phone tray uses for Signals. */
+export const SignalsIcon = svg(
   <>
-    <path d="M3 9.5 12 3l9 6.5V20a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 20Z" />
-    <path d="M9.5 21.5V13h5v8.5" />
+    <path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9" />
+    <path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5" />
+    <circle cx="12" cy="12" r="2" />
+    <path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5" />
+    <path d="M19.1 4.9C23 8.8 23 15.2 19.1 19.1" />
   </>,
 );
 
