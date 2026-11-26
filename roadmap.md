@@ -165,4 +165,4 @@
 - [x] Research cards: date top-right, numeric format
 
 ## Company deep dives (Nov 26)
-- [ ] 34 approved companies from the LinkedIn tab (not the 4 unclear: Modulo Labs, Cosimo Capital, Avro Digital, FTP) — research files in scripts/deepdives/, publish when all are built.
+- [x] 34 approved companies from the LinkedIn tab (not the 4 unclear: Modulo Labs, Cosimo Capital, Avro Digital, FTP) — research files in scripts/deepdives/, publish when all are built.
