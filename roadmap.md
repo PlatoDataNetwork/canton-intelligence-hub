@@ -161,3 +161,4 @@
 - [x] Fixed two stale test fixtures (article body length, nav group order); full suite 206 passed.
 - [x] Social destinations recorded (LinkedIn profile + Infiniti Page, Facebook, Telegram @infinitimarkets, X @infinitisignals)
 - [ ] Social agent posting (hourly) — blocked on: images, Grok/xAI key, publishing-capable connections
+- [x] Research cards (/app/research): date & time stamp in lower-right corner

@@ -13,7 +13,8 @@ const SIZES = "(max-width: 640px) 100vw, (max-width: 1100px) 50vw, 400px";
 const BIRDS = [1, 2, 3, 4, 5, 6, 7, 8, 9].map((i) => imgSet(`bird-${i}`));
 const ANDROID = imgSet("infiniti-android");
 
-export type ArchiveDoc = { id: string; kind: string; date: string; author: string; source: string; title: string; desc: string;
+export type ArchiveDoc = {
+  time?: string | undefined; id: string; kind: string; date: string; author: string; source: string; title: string; desc: string;
   /** Company name shown as the card's first line; when set, the title reads as its headline. */
   org?: string };
 
@@ -162,7 +163,7 @@ export function ResearchArchive({ items, title = "Infiniti Research.", lede = "L
               <h2 className={x.org ? "ra-h2" : undefined}>{x.title}</h2>
               <p>{x.desc}</p>
               {feed
-                ? <div className="ra-meta ra-foot"><span>{footLabel}</span><span>{footRight ?? (hasDate ? fmtLong(x.date) : x.date || "Date unavailable")}</span></div>
+                ? <div className="ra-meta ra-foot"><span>{footLabel}</span><span className="ra-stamp" style={{ whiteSpace: "nowrap", textAlign: "right" }}>{footRight ?? `${hasDate ? new Date(Date.parse(x.date)).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }) : x.date || "Date unavailable"}${x.time ? ` · ${x.time} EST` : ""}`}</span></div>
                 : <div className="ra-meta ra-foot"><span>{aFirst}</span><span>{aTail}{footDate && hasDate && <span className="ra-date">{fmt(x.date)}</span>}</span></div>}
             </div>
           </>);

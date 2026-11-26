@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 import { ResearchArchive, type ArchiveDoc } from "@/components/dashboard/ResearchArchive";
 
-type Doc = { id: string; kind: string; date: string; author?: string; title: string; desc: string };
+type Doc = { id: string; kind: string; date: string; author?: string; time?: string; title: string; desc: string };
 
 const researchQuery = queryOptions({
   queryKey: ["research-docs"],
@@ -13,7 +13,7 @@ const researchQuery = queryOptions({
       return (await r.json()) as Doc[];
     }))) as [Doc[], Doc[], Doc[], Doc[], Doc[]];
     // Newest first: the library catalog is appended in publication order, so reverse it ahead of the core set.
-    const tag = (list: Doc[], source: string) => list.map((d) => ({ id: d.id, kind: d.kind, date: d.date, author: "Canton Signals|Research", source, title: d.title, desc: d.desc }));
+    const tag = (list: Doc[], source: string) => list.map((d) => ({ id: d.id, kind: d.kind, date: d.date, time: d.time, author: "Canton Signals|Research", source, title: d.title, desc: d.desc }));
     return [...tag(deep, "Infiniti Deep Dive"), ...tag(vals, "Validator Series"), ...tag(rwa, "RWA Series"), ...tag(library.slice().reverse(), "Research Library"), ...tag(core, "Core Research")];
   },
   staleTime: 60 * 60_000,
@@ -31,5 +31,5 @@ export const Route = createFileRoute("/app/research/")({
 
 function ResearchPage() {
   const { data } = useSuspenseQuery(researchQuery);
-  return <ResearchArchive items={data} title="Canton Research." footDate={false} card="feed" footLabel="Canton Signals" footRight="Research" />;
+  return <ResearchArchive items={data} title="Canton Research." footDate={false} card="feed" footLabel="Canton Signals" />;
 }
