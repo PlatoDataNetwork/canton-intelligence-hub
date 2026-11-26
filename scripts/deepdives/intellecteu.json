@@ -1,0 +1,177 @@
+{
+  "name": "IntellectEU (CatalyX)",
+  "tagline": "Where Innovation Meets Expertise",
+  "sector": "Developer Infrastructure",
+  "desc": "IntellectEU supplies financial technology integration and the CatalyX suite for Canton infrastructure, Daml application delivery and institutional operations.",
+  "og_sub": "CatalyX, Canton operations, Daml applications and governance",
+  "summary": [
+    "IntellectEU is a financial technology services and product company working across capital-markets innovation, payment modernization and AI-enabled solutions. CatalyX is its blockchain product suite, not a separate blockchain or an unrelated custody exchange. The official site presents the business as an integrator connecting new digital-market infrastructure to existing back-office systems, payment rails and identity services. Canton infrastructure and Daml development are part of that broader offering. [1][2]",
+    "The company announced the rebrand from Catalyst Blockchain Manager to CatalyX by IntellectEU on March 26, 2026. That announcement reported support for more than 110 Canton validators and described an expanded application-centric suite. Those are company-reported operating figures, not audited revenue or a count of unique institutional customers. Its current onboarding page uses a broader claim of more than 100 production validators and more than 10 applications brought to production. [3][4]",
+    "Its Canton relationship includes application engineering, managed validator operations, Super Validator services and Foundation governance. The Foundation lists IntellectEU among Super Validators and Premier Members; Jonathan Mayeur is a board representative and technical committee voting member, while Christopher Kelly is a Tokenomics voting representative. Named delivery evidence includes the company’s November 2025 account of supporting Société Générale’s first US digital bond issuance as a node operator. [5][6][7][8]"
+  ],
+  "profile": [
+    [
+      "Name",
+      "IntellectEU; CatalyX is its blockchain product suite. [1][3]"
+    ],
+    [
+      "Founded",
+      "A precise legal founding year is not established by the selected primary sources; historical experience claims are not used as incorporation dates."
+    ],
+    [
+      "Headquarters",
+      "Official materials list offices including Antwerp, New York, Lisbon and Miami; no single legal headquarters is asserted here. [1][3]"
+    ],
+    [
+      "Tagline",
+      "Where Innovation Meets Expertise. [1]"
+    ],
+    [
+      "Scale",
+      "Company reported 110+ supported Canton validators at the March 2026 rebrand; not a unique-customer count. [3]"
+    ],
+    [
+      "Funding / ownership",
+      "The reviewed primary materials do not disclose consolidated revenue, a complete funding history or a current valuation."
+    ],
+    [
+      "Canton role",
+      "Foundation-listed Super Validator and Premier Member; managed infrastructure, Daml development and application tooling. [2][4][5]"
+    ],
+    [
+      "Links",
+      "Official websites: https://www.intellecteu.com/ and https://www.catalyx.solutions/"
+    ]
+  ],
+  "canton": [
+    "IntellectEU’s Canton services page describes a founding network role and experience with successive Daml generations. These descriptions establish the company’s claimed background, not a precise date for every current service. The Foundation’s independent roster confirms a present Super Validator and Premier Member position. Its mission statement distinguishes Global Synchronizer oversight from the operation of individual applications, an important boundary when describing an infrastructure integrator. [2][5]",
+    "The Foundation people and committee records show multiple governance channels. Jonathan Mayeur is listed on the board and as a voting representative on Technology and Operations, whose remit includes standards, tooling and operational readiness. Christopher Kelly appears as a voting representative on Tokenomics, which reviews incentives and participant proposals. Those positions provide governance context but do not guarantee approval of a client’s Featured App or Super Validator application. [5][6][7]",
+    "Application packaging is part of the ecosystem contribution. IntellectEU describes CatalyX Package Manager as a registry and distribution mechanism for Daml packages and artifacts. Its engineering services span application design, smart-contract implementation and integration. These functions sit above node provisioning: deploying a validator alone does not design an instrument’s legal terms, build its application or ensure a counterparty can use it in production. [2][3]",
+    "The November 19, 2025 company announcement says IntellectEU supported Société Générale’s first digital bond issuance in the United States on Canton, alongside Broadridge and Société Générale–FORGE. It describes IntellectEU as node operator and infrastructure enabler. The current page uses CatalyX branding even though the separate rebrand announcement is dated March 2026; the safest chronology is to describe the 2025 work as delivered through its infrastructure suite rather than treating the present product name as proof of an earlier rebrand. [3][8]",
+    "By November 2026, Blockchain Manager 2.0 was announced with fuller validator-stack provisioning, hardened key-management support, multiparty hosting resilience and a Wallet Gateway. The current onboarding package additionally advertises Super Validator operations, weight hosting, custody connectivity, application distribution and back-office orchestration. These are service capabilities; specific customer deployment, uptime and cost outcomes still need their own operating evidence. [4][9]"
+  ],
+  "business": [
+    "The business combines integration services with productized infrastructure tooling. Its homepage emphasizes payment modernization and Swift-related systems expertise as well as capital markets. This is relevant because tokenized financial workflows must still connect to cash, compliance, identity and operational systems. The selected sources do not separate CatalyX revenue from professional services, quantify recurring software margins or disclose the share of revenue attributable to Canton. [1][2]",
+    "The March 2026 rebrand announcement framed CatalyX as a modular suite evolving beyond node management toward application utility. It reported 110-plus supported Canton validators, continuing 24/7 support and planned expansion through partnerships and integrations. A supported validator is not necessarily a distinct paying institution, and different pages use different date-specific scale claims. No growth rate is calculated here from marketing counts whose definitions and observation dates are not fully standardized. [3][4]",
+    "The current onboarding proposition consolidates infrastructure, wallet and custody connectivity, Daml delivery, distribution, orchestration and ongoing support under one engagement. CatalyX says nodes can run in the customer’s cloud or its own environment and that customers can transition operations in house. It advertises custom service-level agreements up to 99.9%, which is an offered contractual ceiling, not an independently verified historical availability statistic for all clients. [4]",
+    "Recent product evidence includes the November 4, 2026 Blockchain Manager 2.0 announcement. The company presents a move from infrastructure management to a broader operations platform, including wallet connectivity and initial marketplace functionality. Its public onboarding page names use cases involving Stratalink, Texture Capital and Archax. These are company-published examples; the selected sources do not disclose their contract values, paid seat counts or combined contribution to IntellectEU’s earnings. [4][9]"
+  ],
+  "technology": [
+    "The infrastructure layer provisions and manages Canton validators across customer-selected environments. The onboarding page describes support for AWS, Azure, Google Cloud and on-premises deployment. Blockchain Manager 2.0 adds support for hardened key-management solutions and for a party hosted on several validators to improve resilience. These descriptions establish the intended architecture and available features, not a claim that every deployment uses the same redundancy or security configuration. [4][9]",
+    "Application and key-control functions are deliberately separated. Wallet Gateway is described as connecting applications to validators while signing remains with the client’s signing or custody provider. Package Manager handles distribution and lifecycle management of Daml artifacts. The rebrand announcement also introduced a Daml Coding Assistant and described Wallet Manager as coming soon at that time; a roadmap label should not be silently converted into a verified production release. [3][9]",
+    "The operating model also includes integrations with institutional back-office, custody and compliance workflows through the advertised Orchestration Manager. Qualified-custody preservation and customer infrastructure ownership are company-described service principles. They should be evaluated against the actual customer agreement, provider authorizations and implementation design rather than taken as universal legal conclusions. The selected evidence does not independently certify every supported deployment’s custody status or security posture. [4]"
+  ],
+  "products": [
+    [
+      "CatalyX Blockchain Manager",
+      "Validator deployment and operations tooling; version 2.0 broadens stack provisioning, resilience and key-management support. [4][9]"
+    ],
+    [
+      "CatalyX Package Manager",
+      "Distribution and lifecycle management for Daml packages and application artifacts. [2][3]"
+    ],
+    [
+      "Daml Coding Assistant",
+      "Development tooling included in the March 2026 suite announcement; no quantified productivity improvement established. [3]"
+    ],
+    [
+      "Wallet Gateway",
+      "Application-to-validator connectivity with signing retained by a client signing or custody provider. [9]"
+    ],
+    [
+      "Canton Onboarding Package",
+      "Managed infrastructure, custody connectivity, application delivery, orchestration and support in one engagement. [4]"
+    ],
+    [
+      "Wallet Manager",
+      "Listed as coming soon in March 2026; that source alone does not establish general availability. [3]"
+    ]
+  ],
+  "partners": {
+    "intro": [
+      "The disclosed relationships combine named delivery work with product integrations and ecosystem governance. A provider’s appearance in an integration list does not establish an equity investment, an exclusive relationship or permission to replace the client’s own custody and compliance obligations. [3][4][5][8]"
+    ],
+    "rows": [
+      [
+        "Canton Foundation",
+        "Premier membership, Super Validator listing and board and committee participation. [5][6][7]"
+      ],
+      [
+        "Société Générale / SG–FORGE",
+        "Company-reported infrastructure and node-operation support for the first US digital bond issuance. [8]"
+      ],
+      [
+        "Broadridge",
+        "Named alongside Société Générale–FORGE in the November 2025 issuance account. [8]"
+      ],
+      [
+        "Dfns / Zodia Custody",
+        "Named among existing collaborations in the 2026 CatalyX rebrand announcement. [3]"
+      ],
+      [
+        "Noves / 7trust / Zenith",
+        "Named among collaborations informing the expanded product suite. [3]"
+      ],
+      [
+        "Archax / Texture Capital / Stratalink",
+        "Company-published examples of infrastructure or application support on the current onboarding page. [4]"
+      ]
+    ]
+  },
+  "people_intro": [
+    "Jonathan Mayeur is identified as Head of Product in the rebrand announcement and the Blockchain Manager 2.0 article. His Foundation board and technical committee positions connect product development with ecosystem operations. Christopher Kelly’s Tokenomics role adds another governance channel. The reviewed primary materials do not establish complete founder biographies or a definitive current corporate executive roster, so third-party employment estimates and inferred career histories are excluded. [3][5][6][7][9]"
+  ],
+  "leaders": [
+    [
+      "Jonathan Mayeur",
+      "Head of Product; Foundation board representative and Technology and Operations voting representative"
+    ],
+    [
+      "Christopher Kelly",
+      "Tokenomics Committee voting representative"
+    ]
+  ],
+  "analysis": {
+    "strengths": "The product-and-services combination addresses the gap between deploying a node and operating a usable institutional application. Foundation records independently substantiate formal ecosystem roles, while the named bond-support announcement provides a concrete delivery example. Customer infrastructure ownership and application portability are meaningful advertised design principles, although their implementation must be assessed case by case. [2][4][5][8]",
+    "risks": "Scale, production examples and service-level claims are mostly vendor reported, and supported validators are not a proxy for distinct customers or revenue. The public material does not establish audited CatalyX economics or uniformly verified uptime. Product renaming can also obscure chronology, as the present-day branding on an older announcement illustrates. Roadmap features must be kept separate from released capabilities. [3][4][8][9]",
+    "watch": "Look for independently confirmed customer deployments, broader adoption of Blockchain Manager 2.0 and evidence that application tooling converts into recurring commercial usage. Track changes in supported-validator definitions, customer concentration, custody integration coverage and release status for tools previously marked forthcoming. Governance activity is relevant context, but measurable application operation and disclosed economics would be stronger evidence of durable business scale. [3][4][5][9]"
+  },
+  "sources": [
+    [
+      "IntellectEU — Official website (current)",
+      "https://www.intellecteu.com/"
+    ],
+    [
+      "IntellectEU — Canton Network Support and Blockchain Development (current)",
+      "https://www.intellecteu.com/services/canton-network-support-blockchain-development"
+    ],
+    [
+      "IntellectEU — Catalyst Blockchain Manager Is Now CatalyX (March 26, 2026)",
+      "https://www.intellecteu.com/blog/catalyst-blockchain-manager-is-now-catalyx-by-intellecteu"
+    ],
+    [
+      "CatalyX — Canton Network Onboarding and Validator Operations (current)",
+      "https://www.catalyx.solutions/canton-network"
+    ],
+    [
+      "Canton Foundation — About the Foundation (current directory)",
+      "https://canton.foundation/about-the-foundation/"
+    ],
+    [
+      "Canton Foundation — Technology and Operations Committee (current roster)",
+      "https://intro.canton.foundation/committee-technology-operations.html"
+    ],
+    [
+      "Canton Foundation — Tokenomics Committee (current roster)",
+      "https://intro.canton.foundation/committee-tokenomics.html"
+    ],
+    [
+      "IntellectEU — Supports Société Générale’s First US Digital Bond Issuance (November 19, 2025)",
+      "https://www.intellecteu.com/blog/intellecteu-supports-societe-generales-first-u-s-digital-bond-issuance"
+    ],
+    [
+      "IntellectEU — CatalyX Blockchain Manager 2.0 (November 4, 2026)",
+      "https://www.intellecteu.com/blog/catalyx-by-intellecteu-releases-blockchain-manager-2-0"
+    ]
+  ]
+}

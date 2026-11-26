@@ -1,0 +1,150 @@
+{
+  "name": "Liberty City Ventures",
+  "tagline": "New York, New York",
+  "sector": "Venture capital",
+  "desc": "Liberty City Ventures is a venture investor and incubator with financial and governance exposure to the Canton ecosystem.",
+  "og_sub": "Capital, Digital Asset investment and Canton governance",
+  "summary": [
+    "Liberty City Ventures is a New York venture investment firm with a long-running blockchain focus. Its sparse public website identifies its location but provides little financial detail. Historical reporting dates the firm to 2012 and describes both investing and hands-on assistance to portfolio businesses. This is an investment and incubation model, not a brokerage platform or a tokenization application sold to end users. [1][6][7]",
+    "The most concrete Canton-linked capital events in the reviewed material are participation in Digital Asset’s announced $135 million financing in June 2025 and co-leading Tharimmune’s announced approximately $540 million private placement in November 2025. Neither number is LCV’s own investment, fund size or assets under management. The releases do not disclose its individual allocation. The Tharimmune release described expected proceeds under subscription agreements, rather than a final independently verified proceeds statement. [4][5]",
+    "Canton’s ecosystem directory identifies LCV as one of the original 30 strategic launch partners and lists Foundation membership and a Super Validator role. The Foundation separately lists the firm among Super Validators and names James Lang on its board. These records support a capital-plus-governance position; they do not establish a proprietary LCV application or an exclusive commercial relationship with Canton participants. [2][3]"
+  ],
+  "profile": [
+    [
+      "Name",
+      "Liberty City Ventures. [1]"
+    ],
+    [
+      "Founded",
+      "2012, according to historical reporting and Dealroom. [6][7]"
+    ],
+    [
+      "Headquarters",
+      "New York, New York, according to the official website. [1]"
+    ],
+    [
+      "Tagline",
+      "New York, New York — official website location line; no substantive marketing tagline was available. [1]"
+    ],
+    [
+      "Scale",
+      "Current independently verified AUM, fund commitments and employee count not established."
+    ],
+    [
+      "Funding / ownership",
+      "Private investment firm; current fund ownership and limited-partner composition not disclosed in reviewed sources."
+    ],
+    [
+      "Canton role",
+      "Launch partner, Foundation member and Super Validator; James Lang listed on Foundation board. [2][3]"
+    ],
+    [
+      "Links",
+      "https://www.libertycityventures.com/"
+    ]
+  ],
+  "canton": [
+    "The ecosystem directory explicitly ties LCV to Canton’s original strategic partner group. Canton’s May 2023 launch commentary supplies the broader timing of the network’s public introduction. The distinction between announcing a network and later running production synchronization infrastructure matters: launch participation should not be treated as a dated record of node uptime or production service-level performance. The current Foundation listing is the clearer evidence of the firm’s recognized Super Validator status. [2][3][8]",
+    "The Foundation’s stated purpose is to facilitate the governance and development of the Global Synchronizer. Its materials explain that Super Validators are entitled to vote on relevant governance matters and changes to code and services. LCV therefore appears in the institutional layer supporting shared interoperability, not merely in a venture-investor list. The reviewed records do not disclose its operating cost, rewards earned, subcontracting arrangements or the economics of that role. [3]",
+    "In June 2025, Digital Asset named LCV among participants in a $135 million strategic round led by DRW Venture Capital and Tradeweb. The announcement said funding would accelerate Canton adoption and real-world-asset integration. This is equity exposure to a company developing the ecosystem, distinct from holding Canton Coin or operating a validator. No individual LCV investment amount, valuation or resulting ownership percentage was disclosed. [4]",
+    "The November 2025 Tharimmune announcement named DRW and LCV as lead investors in a proposed approximately $540 million placement intended to establish a Canton Coin treasury strategy. The participant list included infrastructure firms, financial institutions and the Foundation. This adds a public-company treasury channel to LCV’s Canton exposure. A shared investor list is not proof that the participants coordinate network votes or guarantee one another’s financial obligations. [5]"
+  ],
+  "business": [
+    "Historical reporting describes LCV as an early-stage investor that also contributes operational help in areas including management and marketing. A 2014 interview reported a $15 million Digital Currency Fund launched in May 2013. That historical fund is evidence of early sector interest, not a current AUM figure. Current public data aggregators present portfolio information, but their company counts and inferred holdings should not be substituted for audited fund reporting. [6][7]",
+    "The Foundation biography of Lang provides unusually concrete evidence of the incubation model. It says he has been with LCV since inception, worked in exchange operations and OTC trading at Paxos, and participated in Lukka’s launch as director of operations. Those experiences suggest a focus on the practical infrastructure surrounding digital assets. They do not imply that LCV owns either company outright or that every incubated business is a direct Canton service provider. [3]",
+    "The 2025 financing announcements demonstrate access to syndicates containing both traditional market infrastructure and crypto-native firms. They do not disclose LCV management fees, carried interest, realized returns, cash balances or capital available for follow-on investments. A financial assessment should therefore focus on identifiable transactions and roles rather than extrapolating earnings from headline financing totals. Private portfolio marks and token treasury valuations would require separate evidence. [4][5]"
+  ],
+  "technology": [
+    "LCV is not presented in the reviewed sources as the author of a smart-contract language, custody system or chain protocol. Its technical relationship to Canton is the recognized Super Validator role and investment in Digital Asset. Canton documentation describes selective disclosure and atomic multi-party workflows as network capabilities. These should be attributed to Canton, not repackaged as proprietary LCV intellectual property. [2][3][4][9]",
+    "The infrastructure thesis is that regulated financial applications need privacy and synchronization across organizational boundaries. A venture investor can support this thesis through capital and governance, but the success of any particular application still depends on issuer adoption, legal permissions, operations and demand. The reviewed evidence contains no public LCV product roadmap, benchmark suite or application-level service commitments. [3][4][9]"
+  ],
+  "products": [
+    [
+      "Venture investment",
+      "Capital participation evidenced by Digital Asset’s June 2025 financing; individual allocation undisclosed. [4]"
+    ],
+    [
+      "Incubation and operating support",
+      "Foundation biography documents Lang’s operational involvement with Paxos and Lukka. [3]"
+    ],
+    [
+      "Canton Super Validator participation",
+      "Recognized infrastructure/governance role, not a separately documented retail product. [2][3]"
+    ]
+  ],
+  "partners": {
+    "intro": [
+      "Publicly documented counterparties are best described by transaction or governance function. Co-investment does not establish exclusivity, ownership control or a general distribution agreement. [3][4][5]"
+    ],
+    "rows": [
+      [
+        "Digital Asset",
+        "LCV participated in the announced June 2025 strategic financing. [4]"
+      ],
+      [
+        "DRW and Tradeweb",
+        "Fellow investors in Digital Asset; DRW also co-led the announced Tharimmune placement with LCV. [4][5]"
+      ],
+      [
+        "Tharimmune",
+        "Public issuer announcing an approximately $540M placement for a Canton Coin treasury strategy. [5]"
+      ],
+      [
+        "Paxos and Lukka",
+        "Companies associated with LCV incubation and Lang’s operational background in the Foundation biography. [3]"
+      ]
+    ]
+  },
+  "people_intro": [
+    "James Lang is identified by the Foundation as LCV managing director, investment-team leader and investment-committee member. His biography includes hedge-fund portfolio management and trading before LCV, followed by operating roles at incubated businesses. Historical reporting identifies Andrew Chang as a founding partner, while current aggregator data lists other investment leaders; this report does not treat those mixed-date lists as a complete verified present-day management roster. [3][6][7]"
+  ],
+  "leaders": [
+    [
+      "James Lang",
+      "Managing director; investment-team leader and investment-committee member, per Foundation biography. [3]"
+    ]
+  ],
+  "analysis": {
+    "strengths": "LCV combines documented early sector involvement, incubation experience and participation in institutional Canton financing. Its Foundation and Super Validator positions add a governance dimension that differs from passive venture exposure. These are verifiable relationships, not proof of superior returns. [2][3][4][6]",
+    "risks": "Disclosure is thin. Fund size, allocation amounts, portfolio valuations, leverage and current performance were not established. Equity investment, Super Validator operations and a token-treasury transaction also create different economic exposures that should not be collapsed into one asset. Portfolio and network exposure may be correlated during adverse digital-asset conditions. [3][4][5]",
+    "watch": "Look for transaction closing evidence, independently reported fund metrics, follow-on commitments and transparent operational contributions. Distinguish an announced financing amount from LCV’s check and an ecosystem governance role from commercial control. Further primary disclosure would improve assessment more than additional unverified portfolio counts. [3][4][5]"
+  },
+  "sources": [
+    [
+      "Liberty City Ventures — Official website (undated)",
+      "https://www.libertycityventures.com/"
+    ],
+    [
+      "Canton ecosystem — Liberty City Ventures (undated)",
+      "https://www.cantonecosystem.com/ecosystem/liberty-city-ventures"
+    ],
+    [
+      "Canton Foundation — About the Foundation (undated; accessed for this report)",
+      "https://canton.foundation/about-the-foundation/"
+    ],
+    [
+      "Canton / Digital Asset — Digital Asset Raises $135 Million (June 24, 2025)",
+      "https://www.canton.network/canton-network-press-releases/digital-asset-raises-135-million-to-accelerate-adoption-of-canton-network"
+    ],
+    [
+      "Tharimmune / PR Newswire — Approximately $540 Million Private Placement Announcement (November 3, 2025)",
+      "https://www.prnewswire.com/news-releases/tharimmune-inc-announces-private-placement-of-approximately-540-million-led-by-drw-and-liberty-city-ventures-to-establish-canton-coin-treasury-strategy-302602608.html"
+    ],
+    [
+      "AlleyWatch — A New York VC Spotlight: Andrew Chang (May 20, 2014)",
+      "https://www.alleywatch.com/2014/05/a-new-york-vc-spotlight-andrew-chang/"
+    ],
+    [
+      "Dealroom — Liberty City Ventures investor profile (living database)",
+      "https://dealroom.co/investors/liberty-city-ventures/"
+    ],
+    [
+      "Canton — Network Launch Signals Tokenization (May 25, 2023)",
+      "https://www.canton.network/news/canton-network-launch-signals-the-tokenization-of-the-real-economy-has-arrived"
+    ],
+    [
+      "Canton documentation — What is Canton Network? (living documentation)",
+      "https://docs.canton.network/overview/understand/what-is-canton"
+    ]
+  ]
+}

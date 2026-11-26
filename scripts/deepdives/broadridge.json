@@ -1,0 +1,187 @@
+{
+  "name": "Broadridge",
+  "tagline": "Distributed Ledger Repo (DLR)",
+  "sector": "Market Infrastructure",
+  "desc": "Broadridge operates Canton-based repo infrastructure and a broader digital-asset platform alongside its financial technology and investor communications businesses.",
+  "og_sub": "Canton infrastructure, DLR, DLX, partners and governance",
+  "summary": [
+    "Broadridge Financial Solutions is a listed financial technology provider whose Canton exposure sits within a much larger securities-processing, governance and communications business. Its Distributed Ledger Repo platform, or DLR, applies shared records and smart contracts to securities financing. This is operational market infrastructure rather than a crypto exchange, token issuer or investment fund. Digital Asset reports that DLR migrated from VMware blockchain technology to Canton in 2023. [1][2]",
+    "The strongest public evidence of scale is Broadridge’s own recurring volume reporting. It reported average daily DLR transactions of $385 billion in October 2025 and $345 billion in October 2026, with the latter month totaling $7.6 trillion. These are company-reported transaction flows, not company revenue, unique collateral inventory, customer assets under management or Canton Coin market capitalization. The observations also show that monthly activity can decline rather than rise continuously. [4][5]",
+    "Its relationship with Canton spans production applications, shared-network governance and data distribution. The Foundation lists Broadridge as a Super Validator and Premier Member, while Kaiko distributes aggregated DLR metrics through a Canton application. Broadridge’s September 2026 DLX launch broadens the commercial proposition beyond repo to multi-asset tokenization and connectivity with traditional infrastructure. DLX is described as multi-chain; it should not be represented as an exclusively Canton product. [3][6][9]"
+  ],
+  "profile": [
+    [
+      "Name",
+      "Broadridge Financial Solutions, Inc.; NYSE: BR. [4]"
+    ],
+    [
+      "Founded",
+      "The reviewed product and transaction sources do not establish an incorporation or spin-off date; none is inferred."
+    ],
+    [
+      "Headquarters",
+      "The cited announcements are issued from New York; a precise registered headquarters is not established here. [4][5]"
+    ],
+    [
+      "Tagline",
+      "Distributed Ledger Repo (DLR), the title used on its official product page. [1]"
+    ],
+    [
+      "Scale",
+      "Company-reported October 2026 DLR average daily transactions: $345 billion; monthly volume: $7.6 trillion. [5]"
+    ],
+    [
+      "Funding / ownership",
+      "Publicly traded company; the sources do not disclose standalone DLR revenue, valuation or funding. [4][5]"
+    ],
+    [
+      "Canton role",
+      "Canton-based application provider; Foundation-listed Super Validator and Premier Member. [2][3]"
+    ],
+    [
+      "Links",
+      "Official website: https://www.broadridge.com/"
+    ]
+  ],
+  "canton": [
+    "The clearest dated technical milestone is the 2023 migration. Digital Asset’s June 2024 customer account states that Broadridge successfully moved DLR from VMware’s blockchain to Canton and was processing all DLR transactions through Canton infrastructure. That establishes a production technology relationship, not merely attendance at a pilot. It does not establish that every DLR lifecycle action consumes the public Global Synchronizer or creates a proportionate amount of Canton Coin demand. [2]",
+    "The Foundation’s current directory separately establishes Broadridge’s governance and operator position: it appears among Super Validators and Premier Members. The Foundation describes Super Validators as entitled to vote on changes to the Global Synchronizer’s code and services. Its board listing includes German Soto Sanchez. Application operation, a Foundation seat and shared-infrastructure governance are distinct responsibilities and should not be collapsed into one generic validator label. [3]",
+    "Broadridge extended its observable Canton footprint in September 2025 through Kaiko. Its announcement says daily and historical repo par value, turnover and trade counts are distributed as aggregated metrics through Kaiko’s application, with subscribers including RWA.xyz. Broadridge retains data-owner access controls and auditability. This is evidence of a second workflow around the repo platform—controlled information distribution—not proof that individual counterparties’ confidential trade records are publicly visible. [6]",
+    "DLX, launched on September 9, 2026, is the next announced expansion. Broadridge says it launched with capabilities connecting to the DTCC Tokenization Service through Canton and other networks. The platform spans issuance, trading, financing, settlement, custody, governance and distribution. The announcement describes platform capabilities and planned broader use cases; it does not supply a separately measured DLX revenue base or establish that every supported asset class is already materially active. [9]",
+    "Collateral interoperability is another area to monitor. Ledger Insights reported in April 2026 that Broadridge and Digital Asset invested in HQLAᵡ as that company announced plans to migrate from Corda to Canton. The investment amount was undisclosed, and the publication characterized the DLR and HQLAᵡ propositions as complementary. An announced migration should remain an announced migration until implementation is independently documented. [10]"
+  ],
+  "chart": {
+    "title": "DLR average daily transactions — company reported [4][5]",
+    "unit": "B USD",
+    "bars": [
+      [
+        "Oct 2024",
+        65
+      ],
+      [
+        "Oct 2025",
+        385
+      ],
+      [
+        "Oct 2026",
+        345
+      ]
+    ]
+  },
+  "business": [
+    "DLR addresses an existing institutional market: repo financing backed by securities. Its official offering emphasizes lower settlement and operational costs, intraday liquidity, reduced reconciliation and improved collateral mobility. The buyer proposition is operational improvement inside established financial institutions, rather than speculative exposure to a newly issued token. The reviewed materials do not disclose subscription prices, transaction take rates, segment profitability or the share of Broadridge revenue attributable to DLR. [1][2]",
+    "Named customer deployments provide stronger adoption evidence than market-size forecasts. UBS went live on Broadridge’s sponsored repo solution in October 2023; HSBC followed in November as the second client on that particular solution. Both announcements discuss digitizing existing sponsored repo flows. Those releases support named production relationships, but not a claim that all UBS or HSBC repo activity moved to DLR or that their deployments made all associated cash balances native digital money. [7][8]",
+    "The 2025 and 2026 volume releases should be read consistently. October 2025’s $385 billion daily average was compared with $65 billion a year earlier. October 2026’s $345 billion daily average is a subsequent observation, not a continuation of the earlier growth rate. Monthly turnover can count repeated use of financing and collateral; it cannot be added to an asset-stock estimate without a separate methodology. The releases do not disclose unique asset balances or revenue per dollar settled. [4][5]",
+    "DLX extends the addressable workflow rather than simply renaming DLR. Broadridge presents it as a connected operating layer for traditional and on-chain markets, including programmable contracts and institutional workflow orchestration. That creates a broader distribution opportunity through existing institutional relationships, but the source supplies no product-specific earnings forecast. The HQLAᵡ minority investment adds strategic exposure to adjacent collateral mobility without revealing the size of the financial commitment. [9][10]"
+  ],
+  "technology": [
+    "Digital Asset describes DLR as a shared ledger on which participants agree, execute and settle repo transactions. Daml encodes roles, rights, obligations and lifecycle events; Canton supplies privacy and synchronization. The design can immobilize the underlying securities while transferring ownership through smart contracts. Importantly, the case study explicitly describes an arrangement in which cash remains off chain. Tokenized collateral should therefore not be confused with every settlement leg being an on-chain bearer instrument. [2]",
+    "The integration model matters as much as the ledger. Digital Asset says DLR works with existing depositories, payment rails and participant technology, while Broadridge promotes cross-border and intraday workflows. These are infrastructure capabilities whose practical benefits depend on counterparty participation and legal-operational integration. No independent benchmark of settlement savings, uptime or avoided capital charges is established by the sources used here. [1][2]",
+    "DLX introduces a broader multi-chain architecture and common operating layer. Kaiko’s separate data workflow illustrates that interoperability can also concern access-controlled information rather than asset movement. Neither a multi-chain platform announcement nor a Canton data application alone establishes bridge volumes, cross-application atomic transaction counts or a specific contribution to public-network fees. Those measures need their own evidence. [6][9]"
+  ],
+  "products": [
+    [
+      "DLR",
+      "Repo agreement, lifecycle and settlement infrastructure using Daml and Canton, integrated with existing market rails. [1][2]"
+    ],
+    [
+      "Sponsored repo solution",
+      "DLR-based offering with announced UBS and HSBC production deployments in 2023. [7][8]"
+    ],
+    [
+      "DLX",
+      "Multi-chain digital-asset infrastructure extending beyond repo across issuance, trading, settlement and servicing. [9]"
+    ],
+    [
+      "DLR aggregated market data",
+      "Repo statistics distributed through Kaiko’s Canton application; not a public feed of identifiable client trades. [6]"
+    ]
+  ],
+  "partners": {
+    "intro": [
+      "The disclosed ecosystem combines technology supply, institutional users and data distribution. These relationships have different contractual and operational meanings; a customer deployment is not an equity investment, and a data subscriber is not necessarily a repo counterparty. [2][6][7][8][10]"
+    ],
+    "rows": [
+      [
+        "Digital Asset",
+        "Canton and Daml technology relationship; also named as an HQLAᵡ investor alongside Broadridge. [2][10]"
+      ],
+      [
+        "UBS",
+        "Named production user of the sponsored repo solution from October 2023. [7]"
+      ],
+      [
+        "HSBC",
+        "Named second sponsored repo client in November 2023. [8]"
+      ],
+      [
+        "Kaiko / RWA.xyz",
+        "Kaiko distributes aggregated DLR data, with RWA.xyz named as a subscriber. [6]"
+      ],
+      [
+        "HQLAᵡ",
+        "Recipient of an undisclosed minority investment reported in April 2026 alongside planned Canton migration. [10]"
+      ]
+    ]
+  },
+  "people_intro": [
+    "Horacio Barakat is identified in the 2026 announcements as Global Head of Digital Innovation and explains Broadridge’s expansion from DLR to DLX. German Soto Sanchez appears in the Foundation’s board roster. These source-supported roles connect the commercial platform strategy with ecosystem governance; no unsupported founder biography or personal profile is required to establish either relationship. [3][5][9]"
+  ],
+  "leaders": [
+    [
+      "Horacio Barakat",
+      "Global Head of Digital Innovation, as identified in 2026 releases"
+    ],
+    [
+      "German Soto Sanchez",
+      "Canton Foundation board representative"
+    ]
+  ],
+  "analysis": {
+    "strengths": "The evidence supports a production-led position: a documented Canton migration, named bank deployments, recurring activity disclosures and a route into broader workflows through DLX. The combination is more concrete than an undated tokenization pipeline. However, the reported transaction values describe platform usage, not the economic margin captured by Broadridge or any guaranteed benefit to Canton Coin holders. [2][4][5][7][8][9]",
+    "risks": "Public materials provide limited product-level economics and no independently verified conversion between repo turnover and network fees. Legacy payment and custody integration remains part of the design. October 2026 activity was below the October 2025 reported daily average, so extrapolating a permanent hypergrowth rate would be unsupported. Multi-chain expansion also means that not every future DLX transaction is necessarily Canton activity. [2][4][5][9]",
+    "watch": "Prioritize disclosed DLX production customers and volumes, completed HQLAᵡ migration milestones, comparable monthly DLR statistics and transparent product economics. Track separately whether applications use Canton technology, interact through the Global Synchronizer or generate measurable public-network fees. These are related but non-equivalent indicators of adoption, and the reviewed sources do not supply a complete reconciliation among them. [3][5][9][10]"
+  },
+  "sources": [
+    [
+      "Broadridge — Distributed Ledger Repo Solutions (undated product page)",
+      "https://www.broadridge.com/capability/middle-and-back-office-solutions/post-trade-processing/distributed-ledger-repo-solutions"
+    ],
+    [
+      "Digital Asset — Customer Story: Broadridge (June 21, 2024)",
+      "https://blog.digitalasset.com/blog/customer-story-broadridge"
+    ],
+    [
+      "Canton Foundation — About the Foundation (current directory)",
+      "https://canton.foundation/about-the-foundation/"
+    ],
+    [
+      "Broadridge — DLR Platform Processes $385 Billion in October (November 10, 2025)",
+      "https://www.broadridge.com/press-release/2025/broadridges-dlr-platform-processes-385-billion-dollars-in-average-daily-trade-volumes-in-october"
+    ],
+    [
+      "Broadridge — DLR Processes $7.6 Trillion in October (November 6, 2026)",
+      "https://www.broadridge.com/press-release/2026/broadridges-distributed-ledger-repo-processes-7-point-6-trillion-in-october"
+    ],
+    [
+      "Broadridge — $280 Billion in Average Daily Processed Trade Volumes; Kaiko data application (September 10, 2025)",
+      "https://www.broadridge.com/press-release/2025/billions-in-average-daily-processed-trade-volumes-on-broadridge-dlt-repo-platform"
+    ],
+    [
+      "Broadridge — UBS Goes Live on Sponsored Repo Solution (October 2, 2023)",
+      "https://www.broadridge.com/press-release/2023/ubs-goes-live-on-broadridges-new-distributed-ledger-sponsored-repo-solution"
+    ],
+    [
+      "Broadridge — HSBC Goes Live on Sponsored Repo Solution (November 15, 2023)",
+      "https://www.broadridge.com/press-release/2023/hsbc-to-go-live-on-broadridge-distributed-ledger-sponsored-repo-solution"
+    ],
+    [
+      "Broadridge — Broadridge Launches DLX (September 9, 2026)",
+      "https://www.broadridge.com/press-release/2026/broadridge-launches-dlx"
+    ],
+    [
+      "Ledger Insights — Broadridge, DA Back HQLAᵡ for Canton Migration (April 21, 2026)",
+      "https://www.ledgerinsights.com/broadridge-da-back-dlt-collateral-mobility-firm-hqla%E1%B5%A1-for-canton-migration/"
+    ]
+  ]
+}

@@ -1,0 +1,177 @@
+{
+  "name": "T-RIZE Group",
+  "tagline": "Institutional Tokenization Infrastructure",
+  "sector": "Tokenization",
+  "desc": "T-RIZE Group is a Canadian tokenization infrastructure company coordinating structuring, digital issuance and instrument lifecycle workflows on Canton.",
+  "og_sub": "Canton tokenization, private credit, real estate and governance",
+  "summary": [
+    "T-RIZE Group describes itself as a Montréal-based institutional tokenization infrastructure provider working across private credit, real estate and other financial instruments. Its role extends from deal structuring and eligibility controls to digital issuance, distribution connectivity and administration. The company’s current positioning is as an infrastructure and coordination partner, not a claim that it becomes the issuer, fund manager or placement agent for every instrument represented by its technology. [1][2][3]",
+    "Its headline commercial figures require careful qualification. A December 2024 company-issued release announced a $300 million agreement concerning the 960-unit Project Champfleury development and described a $2 billion global pipeline. A June 2026 announcement referred to more than $2 billion in MOUs and onboarding agreements. These are company-claimed project and pipeline figures, not verified funded assets, revenue or completed token issuance. [4][5]",
+    "The Canton Foundation lists T-RIZE as a Premier Member and Madani Boukalba as a board representative. The company says it operates a validator and Featured Apps, while the technical committee lists Eduardo Furtado and Helmi Trabelsi. Its current private-credit case study contains a decisive limitation: implementation was completed, but the programme remained pre-issuance, no token was minted and no allocation was distributed. That qualification takes precedence over any implication that technical delivery alone proves issuance. [3][6][7][8]"
+  ],
+  "profile": [
+    [
+      "Name",
+      "T-RIZE Group. [1]"
+    ],
+    [
+      "Founded",
+      "A founding year is not established by the selected primary materials."
+    ],
+    [
+      "Headquarters",
+      "Montréal, Canada, according to the company FAQ. [2]"
+    ],
+    [
+      "Tagline",
+      "Institutional Tokenization Infrastructure. [1]"
+    ],
+    [
+      "Scale",
+      "Company-claimed MOUs and onboarding agreements above $2 billion in June 2026; not an independently verified issued-asset total. [5]"
+    ],
+    [
+      "Funding / ownership",
+      "No consolidated funding total, valuation or audited revenue disclosed in the reviewed sources."
+    ],
+    [
+      "Canton role",
+      "Premier Member and board participation; company-described validator and Featured Apps. Not identified as a standalone Super Validator in the reviewed Foundation roster. [6][8]"
+    ],
+    [
+      "Links",
+      "Official website: https://www.t-rize.io/"
+    ]
+  ],
+  "canton": [
+    "T-RIZE’s website places Canton at the center of its institutional issuance workflow. The FAQ calls it an early validator operator and Premier Member. The Foundation directory independently confirms Premier membership and board representation. Importantly, its current Super Validator roster does not list T-RIZE under that name. Ordinary validator operation, Featured App status and a Foundation seat should therefore not be rewritten as verified standalone Super Validator operation. [2][6]",
+    "The Technology and Operations Committee lists Eduardo Furtado as a voting representative and Helmi Trabelsi as a core participant. The committee covers technical direction, operational readiness, tooling, standards and network operations. T-RIZE’s October 2026 Chainlink announcement also says it contributes to the Foundation’s Collateral Subcommittee and operates two Featured Apps covering tokenization and risk analytics. Those latter app and subcommittee details are attributed to the company announcement. [7][8]",
+    "An October 2025 company announcement described a Canadian new-construction equity offering available for subscription through Republic for US accredited and other eligible international investors. It framed the offering as the first tranche of a US$200 million real-estate issuance plan on Canton. This supports an announced offering and distribution channel; it does not independently establish the full amount subscribed, a completed $200 million raise or a liquid secondary market. [9]",
+    "The private-credit case study is more explicit about the boundary between delivered code and financial issuance. T-RIZE says it built eligibility rules, transfer restrictions, governance approvals, operational controls and lifecycle functions connected to Canton, institutional signing and external data. The issuer retained issuance authority, the programme manager retained origination and servicing, and distribution agents retained placement. The programme remained pre-issuance, with no minted tokens or distributed allocations. [3]",
+    "On October 21, 2026, T-RIZE announced a completed Chainlink CCIP integration supporting transfers between Canton and supported EVM networks. It also described production EVM infrastructure supporting ERC-3643. The announcement emphasizes preserving legal rights, permissions, custody and servicing requirements across networks. These are company-reported capabilities; the release does not supply independently verified transfer volume or prove unrestricted portability of every regulated instrument. [8]"
+  ],
+  "business": [
+    "The commercial proposition is an execution service around institutional tokenization: making the legal, financial and operational arrangement usable rather than simply minting a token. The website describes deal structuring, asset preparation, issuance and distribution connectivity. The FAQ adds lifecycle administration and coordination with legal counsel, custodians and administrators. Pricing, recurring service fees, revenue recognition and the allocation of economics among partners are not disclosed in the reviewed sources. [1][2]",
+    "Project Champfleury provides a useful example of why headline amounts need classification. The December 17, 2024 release said T-RIZE had entered a strategic agreement for a $300 million tokenization deal involving a 960-unit Canadian development. It also promoted a $2 billion pipeline. These are issuer-supplied claims in a distributed press release. The release does not demonstrate that $300 million of securities had been minted, purchased or settled on Canton, or that the pipeline constituted contracted recurring revenue. [4]",
+    "The 2025 Republic announcement moves the evidence toward a defined subscription channel, but its US$200 million issuance plan remains separate from actual subscriptions and closings. The reviewed materials do not reconcile that plan to the earlier $300 million project announcement, so the amounts should not be added, treated as successive funding rounds or assumed to describe identical securities. The meaningful operating milestones are issuance, allocation, servicing and redemptions, each requiring its own evidence. [4][9]",
+    "In June 2026, T-RIZE announced adoption of Chainlink for insurance-coverage information in a private-credit programme and again cited a multi-billion-dollar agreement pipeline. Its current case study separately states that the programme remained pre-issuance. The safe conclusion is that the company reports completed technology work, not that the programme’s announced value became live assets. No audited financial statement or independent issued-asset reconciliation is supplied in this source set. [3][5]"
+  ],
+  "technology": [
+    "The private-credit architecture is designed around enforceable instrument rules. It describes permissioned participants, transfers that fail when eligibility is not satisfied, approval thresholds for reserved actions, pause and freeze capabilities, and auditable material actions. These controls distinguish the instrument from an unrestricted bearer token. The legal issuer’s authority remains separate from the infrastructure provider’s technical implementation. Completion of this control layer was not a completed issuance. [3]",
+    "T-RIZE’s Chainlink announcements cover two different capabilities. The June 2026 insurance-data work concerns external information used by authorized participants; the October CCIP work concerns cross-network token transfers. Recording coverage information is not the same as underwriting an insurance policy or eliminating insurer credit risk. Likewise, cross-network messaging does not remove investor eligibility, jurisdictional restrictions or instrument-specific custody arrangements. [5][8]",
+    "The website also discusses privacy-preserving federated learning for risk assessment, while the CCIP release associates a Featured App with decentralized machine-learning analytics. That describes a research and software direction, not proof of superior risk-adjusted investment performance. The reviewed evidence does not publish a validated predictive-accuracy series, a regulated credit rating attributable to the models or a guarantee that tokenization creates liquidity for an underlying illiquid asset. [1][8]"
+  ],
+  "products": [
+    [
+      "Institutional tokenization infrastructure",
+      "Structuring coordination, digital issuance controls, distribution connectivity and lifecycle workflows. [1][2]"
+    ],
+    [
+      "Permissioned private-credit control layer",
+      "Completed technology implementation with eligibility and governance controls; programme remained pre-issuance. [3]"
+    ],
+    [
+      "Insurance data integration",
+      "Company-announced Chainlink work enabling verification of digital insurance-coverage information. [5]"
+    ],
+    [
+      "CCIP integration",
+      "Company-announced interoperability between Canton and supported EVM networks, subject to instrument controls. [8]"
+    ],
+    [
+      "Risk analytics",
+      "Company-described decentralized machine-learning and federated-learning work; investment outcomes not independently established. [1][8]"
+    ]
+  ],
+  "partners": {
+    "intro": [
+      "T-RIZE’s partners play different roles in the instrument lifecycle. Technology integration, distribution and academic research should not be treated as endorsements of investment returns or evidence that a particular security has completed issuance. The company’s own private-credit disclaimer makes that separation especially important. [3][5][8][9]"
+    ],
+    "rows": [
+      [
+        "Canton Foundation",
+        "Premier membership and board participation; technical committee roles documented separately. [6][7]"
+      ],
+      [
+        "Republic",
+        "Named subscription and distribution channel in the October 2025 real-estate announcement. [9]"
+      ],
+      [
+        "Chainlink",
+        "Company-announced insurance-data and CCIP integrations. [5][8]"
+      ],
+      [
+        "École de technologie supérieure",
+        "Company describes a T-RIZE Industrial Research Chair supporting blockchain and federated-learning work. [8][10]"
+      ]
+    ]
+  },
+  "people_intro": [
+    "Madani Boukalba is identified by the company as founder and chief executive. Its official team feed identifies Eduardo Furtado as co-founder and CTO, Michael Duchesne as co-founder and Head of Engineering, and Thien Duy Tran as co-founder and Head of Market Strategy. The Foundation and technical rosters independently establish the relevant Canton governance positions; the company biographies are not a basis for assuming unlisted licenses or past employment. [6][7][10]"
+  ],
+  "leaders": [
+    [
+      "Madani Boukalba",
+      "Founder and CEO; Canton Foundation board representative"
+    ],
+    [
+      "Eduardo Furtado",
+      "Co-founder and CTO; Technology and Operations voting representative"
+    ],
+    [
+      "Michael Duchesne",
+      "Co-founder and Head of Engineering"
+    ],
+    [
+      "Thien Duy Tran",
+      "Co-founder and Head of Market Strategy"
+    ]
+  ],
+  "analysis": {
+    "strengths": "The proposition addresses practical coordination across legal structuring, eligibility, issuance and administration rather than treating token creation as the full product. Foundation membership and technical committee participation are independently visible. Its current case study is unusually useful because it explicitly distinguishes a completed technical build from a completed financial issuance. Named distribution and interoperability integrations add specificity to the business description. [1][3][6][7][8][9]",
+    "risks": "Large pipeline and project amounts are company-claimed and must not be equated with live tokenized assets, cash raised or revenue. The reviewed sources provide no audited financials, verified funded-asset ledger or complete subscription reconciliation. A token cannot independently remove credit, construction, insurance, legal or liquidity risk. The private-credit case study specifically prevents using that programme as evidence of completed token issuance. [3][4][5][9]",
+    "watch": "Require instrument-level evidence of minting, subscription closings, investor allocations, custody and ongoing servicing. Track actual CCIP usage separately from integration completion. Reconcile announced project values with issued notional and funded balances without adding overlapping pipeline categories. Research and governance progress are relevant, but the next decisive commercial evidence is independently documented operating activity and financial disclosure. [3][5][8][9]"
+  },
+  "sources": [
+    [
+      "T-RIZE Group — Institutional Tokenization Infrastructure (current website; public page content)",
+      "https://www.t-rize.io/"
+    ],
+    [
+      "T-RIZE Group — Frequently Asked Questions (current; page content reviewed in official site asset)",
+      "https://www.t-rize.io/learn/faq"
+    ],
+    [
+      "T-RIZE Group — Permissioned Private Credit on Canton (current case study; official site content)",
+      "https://www.t-rize.io/use-cases/permissioned-private-credit"
+    ],
+    [
+      "T-RIZE / PR Newswire — $300M Champfleury Agreement and $2B Pipeline (December 17, 2024)",
+      "https://www.prnewswire.com/news-releases/t-rize-group-secured-a-300m-tokenization-deal-supercharging-a-2b-global-pipeline-and-redefining-decarbonized-institutional-grade-real-world-asset-rwa-investments-302333212.html"
+    ],
+    [
+      "T-RIZE Group — Chainlink Insurance Data Announcement (June 24, 2026; official news feed)",
+      "https://www.t-rize.io/news/institutional-tokenization-platform-TRIZE-adopts-chainlink"
+    ],
+    [
+      "Canton Foundation — About the Foundation (current directory)",
+      "https://canton.foundation/about-the-foundation/"
+    ],
+    [
+      "Canton Foundation — Technology and Operations Committee (current roster)",
+      "https://intro.canton.foundation/committee-technology-operations.html"
+    ],
+    [
+      "T-RIZE Group — Chainlink CCIP Integration on Canton (October 21, 2026; official news feed)",
+      "https://www.t-rize.io/news/T-RIZE-Integrates-Chainlink-CCIP-on-Canton"
+    ],
+    [
+      "T-RIZE Group — Republic and Canton Real-Estate Offering (release body dated October 30, 2025)",
+      "https://www.t-rize.io/news/1JKnqv5hxqP9WHbQJSGDuJ"
+    ],
+    [
+      "T-RIZE Group — Official Public Team Content Feed (current)",
+      "https://www.t-rize.io/api/contentful/team?locale=en"
+    ]
+  ]
+}

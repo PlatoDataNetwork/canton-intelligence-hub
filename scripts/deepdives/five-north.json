@@ -1,0 +1,172 @@
+{
+  "name": "Five North (5N)",
+  "tagline": "Infrastructure, products and capital for Canton.",
+  "sector": "Network infrastructure",
+  "desc": "Five North operates Canton infrastructure, invests in ecosystem teams and builds the Loop wallet, data and SDK product suite.",
+  "og_sub": "Super Validator, Loop Suite, developer tools and capital",
+  "summary": [
+    "Five North combines network operations, software products and investment capital around Canton. Its website identifies it as an investor, Super Validator and builder of Loop Suite. Hosted validators and operational tools address institutions and developers that need to connect to the network; the Loop products address asset access, transaction signing and network intelligence. These functions are connected commercially but are not interchangeable measures of business scale. [1][2][3]",
+    "The company’s public materials do not establish audited revenue, profitability, fund commitments or external financing totals. Loop’s website claims more than four billion indexed transactions, 120,000 created wallets and 20 million daily API calls. These are operator-reported metrics with different meanings: indexing is not economic transaction value, wallets are not necessarily unique customers, and API calls are not paying subscriptions. They should not be aggregated into a single adoption figure. [4]",
+    "The Foundation lists 5North as a Super Validator and member, and founder Yiannis Varelas on its board. A September 2026 announcement separates Five North’s fund and infrastructure brand from Loop’s product brand. November 2026 transaction materials additionally identify Five North as the selling shareholder in initial reported tokenized CNTN share trades. These establish infrastructure, governance, product and trading relationships, not a single monolithic service. [5][6][9]"
+  ],
+  "profile": [
+    [
+      "Name",
+      "Five North, also styled 5N or 5North; Loop is the product brand. [1][5][6]"
+    ],
+    [
+      "Founded",
+      "Corporate formation date not established from the reviewed primary materials."
+    ],
+    [
+      "Headquarters",
+      "Not established from reviewed primary materials."
+    ],
+    [
+      "Tagline",
+      "Infrastructure, products and capital for Canton. [1]"
+    ],
+    [
+      "Scale",
+      "Loop reports 4B+ indexed transactions, 120K+ wallets and 20M+ daily API calls; company claims, not audited financials. [4]"
+    ],
+    [
+      "Funding / ownership",
+      "Investment activity described; fund size, capitalization and ownership breakdown not disclosed in reviewed sources. [1]"
+    ],
+    [
+      "Canton role",
+      "Super Validator, Foundation member, hosted infrastructure provider and Loop builder; founder on Foundation board. [1][6]"
+    ],
+    [
+      "Links",
+      "https://fivenorth.io/ ; https://looptech.io/"
+    ]
+  ],
+  "canton": [
+    "Five North is unusually Canton-specific: its current homepage explicitly centers infrastructure, products and capital on the network. The Foundation’s Super Validator listing corroborates the infrastructure role, while the company markets hosted nodes and tools for customers operating their own validators. A Super Validator designation should not be confused with every hosted customer becoming a Super Validator or acquiring governance rights simply by purchasing infrastructure services. [1][2][6]",
+    "The September 29, 2026 forum announcement describes a brand split, not a documented corporate spin-off. Five North retained the fund and network-operations identity; Loop became the home of Loop Suite. Cantonloop was renamed Loop Wallet and Lighthouse became Loop Data. The announcement says wallet balances were unaffected and moving to the new domain was optional. No separate ownership transaction or external funding round is established by this rebranding. [5]",
+    "That announcement also says the team began its Canton wallet and explorer work in August 2025 and brought in the first 100,000 external parties. Those are company assertions published through an ecosystem forum, including an unsupported priority claim. They should not be presented as independently verified firsts or equated with 100,000 active human users. Current wallet and data-site metrics use different definitions and are not directly comparable. [4][5]",
+    "On November 4, 2026, Canton Strategic Holdings reported that Five North sold tokenized CNTN shares to DRW Cumberland in trades using TSV and Tradecraft, with Flowdesk providing liquidity and Fairmint recording ownership. The announcement links the reported securities to a verified Loop Wallet and describes atomic Canton settlement. This is evidence of a named workflow and participant role, not proof that Loop itself is a securities exchange or that Five North operates the venue. [9]",
+    "Varelas is named on the Foundation board, and the supplied governance context is consistent with the Foundation’s developer-fund SIG directory covering tokenomics modeling and monitoring. Governance involvement is separate from product custody, client account permissions and investment management. The reviewed record does not establish that Five North controls Canton’s fee policy or independently determines network-wide upgrades. [6][10]"
+  ],
+  "business": [
+    "The website presents three complementary activities. Network operations include Super Validator participation and hosted validator services. Products include Loop Wallet, Loop Data and Loop SDK. Investment activity is described as long-term capital for infrastructure, applications and teams building on Canton. The sources do not disclose the revenue split, customer concentration, pricing of hosted services or how investment entities and operating entities share costs and ownership. [1][2][3]",
+    "Loop Data advertises five API plans, wallet monitoring and access rates up to 50 requests per second. This provides evidence of a tiered data-access offering, but not paid customer count or annual recurring revenue. Loop Wallet emphasizes asset transfers, swaps, holdings and access to Canton applications. Supporting a user action does not establish that Loop supplies the underlying liquidity, issues the assets or guarantees settlement for every integrated application. [4]",
+    "The current products page labels 5N Seaport and 5N ID as beta or in-development offerings, while the documentation already explains identity and credential functionality. Availability should therefore be checked per product and version rather than assuming all documented features are fully released. The brand transition and November transaction are material 2026 developments, but neither reveals audited financial performance. [3][5][7][9]"
+  ],
+  "technology": [
+    "Loop SDK’s public repository describes mobile and desktop wallet connectivity, holdings and contract reads, and user signing of Daml transactions. It also provides a server SDK for backends holding their own keys. These are materially different trust models: requesting user authorization through a wallet is not equivalent to a backend controlling signing keys. The repository documents a read-only API flow separately, which matters for reconciliation without signing authority. [8]",
+    "Five North’s infrastructure documentation describes Time Machine as subscribing to ledger updates and saving them into PostgreSQL. Its website says the tool preserves updates through pruning and migrations. Dashboard addresses applications, users and parties on a validator, while hosted-node services transfer operational work to a provider. These tools support maintenance and observability but do not by themselves guarantee complete recovery, regulatory retention compliance or uninterrupted service. [2][7]",
+    "Canton’s privacy architecture also limits what any explorer can know: selective disclosure differs from global replication of every private contract. Loop Data’s indexing claims should therefore be understood in the context of the data it is entitled to observe and expose. Indexed-record counts cannot establish visibility into all institutional positions or every private application’s business activity. [4][11]"
+  ],
+  "products": [
+    [
+      "Loop Wallet",
+      "Canton asset management, signing and application access; advertises multi-hosted party support. [4][8]"
+    ],
+    [
+      "Loop Data",
+      "Formerly Lighthouse; explorer, governance visibility, network analytics and APIs. [4][5]"
+    ],
+    [
+      "Loop SDK",
+      "JavaScript wallet integration and separate server-side flows; public source repository. [7][8]"
+    ],
+    [
+      "5N Nodes / Dashboard",
+      "Hosted validator operations and administrative tools for applications, users and parties. [2]"
+    ],
+    [
+      "5N Time Machine",
+      "Ledger-update preservation using a PostgreSQL-backed history store. [2][7]"
+    ],
+    [
+      "5N Seaport / 5N ID",
+      "Daml deployment and identity/credential tools; product page marks development/beta status. [3]"
+    ]
+  ],
+  "partners": {
+    "intro": [
+      "The November securities transaction is a useful concrete counterparty map. It demonstrates different participants performing defined functions, rather than a general claim that every Canton institution is a Five North customer. [9]"
+    ],
+    "rows": [
+      [
+        "Canton Foundation",
+        "Membership, Super Validator listing and founder board representation. [6]"
+      ],
+      [
+        "Canton Strategic Holdings",
+        "Issuer of the shares sold by Five North in the reported November transaction. [9]"
+      ],
+      [
+        "Fairmint TA LLC",
+        "Transfer agent recording the tokenized shares in the described workflow. [9]"
+      ],
+      [
+        "DRW Cumberland / Flowdesk / TSV",
+        "Buyer, liquidity provider and venue respectively; not evidence of exclusive contracts. [9]"
+      ]
+    ]
+  },
+  "people_intro": [
+    "The Foundation identifies Yiannis Varelas as founder and describes Five North as a proprietary trading and venture studio grounded in engineering, market research and risk-taking. That biography supports the firm’s mixed infrastructure-and-capital identity, but does not supply audited trading results or a complete management roster. No additional leader titles are inferred from social-profile aggregators. [6]"
+  ],
+  "leaders": [
+    [
+      "Yiannis Varelas",
+      "Founder. [6]"
+    ]
+  ],
+  "analysis": {
+    "strengths": "The combination of operating infrastructure and publishing usable developer tools creates concrete touchpoints with Canton users. The public SDK permits closer inspection than marketing alone, while the reported CNTN workflow demonstrates a named integration context. Concentrated Canton expertise can support faster integration, although it is not proof of commercial success. [2][8][9]",
+    "risks": "The same concentration creates dependence on one ecosystem’s adoption, economics and upgrades. Wallet key management, hosted-validator continuity, SDK compatibility and data completeness require separate diligence. Fund size, revenue mix, customer retention and independent security assurance remain unestablished. Operator-reported metrics should not substitute for unique users or revenue. [1][4][7][8]",
+    "watch": "Look for product-specific release status, independently scoped audits, outage reporting, paid adoption of Loop Data and hosted nodes, and repeat securities workflows. The rebranding warrants careful mapping of legal counterparties, support obligations and key-control models. Public SDK evolution and interoperability support are more informative than raw wallet counts alone. [3][5][8][9]"
+  },
+  "sources": [
+    [
+      "Five North — Homepage (undated)",
+      "https://fivenorth.io/"
+    ],
+    [
+      "Five North — Infrastructure (undated)",
+      "https://fivenorth.io/infrastructure"
+    ],
+    [
+      "Five North — Products (undated)",
+      "https://fivenorth.io/products"
+    ],
+    [
+      "Loop — Homepage (undated)",
+      "https://looptech.io/"
+    ],
+    [
+      "Canton forum — Five North and Loop Split into Separate Brands (September 29, 2026)",
+      "https://forum.canton.network/t/five-north-and-loop-split-into-separate-brands/9244"
+    ],
+    [
+      "Canton Foundation — About the Foundation (undated; accessed for this report)",
+      "https://canton.foundation/about-the-foundation/"
+    ],
+    [
+      "Five North — Operating Documents (living documentation)",
+      "https://docs.fivenorth.io/"
+    ],
+    [
+      "Five North — Loop SDK public repository (living documentation)",
+      "https://github.com/fivenorth-io/loop-sdk"
+    ],
+    [
+      "Canton Strategic Holdings — First Trades of Tokenized U.S. Equity (November 4, 2026)",
+      "https://www.cantonstrategic.com/news/first-trades-of-tokenized-u-s-equity-under-sec-innovation-exemption-executed-on-the-canton-network"
+    ],
+    [
+      "Canton Foundation — Developer Fund SIG Directory (living document)",
+      "https://github.com/canton-foundation/canton-dev-fund/blob/main/sig-directory.md"
+    ],
+    [
+      "Canton documentation — What is Canton Network? (living documentation)",
+      "https://docs.canton.network/overview/understand/what-is-canton"
+    ]
+  ]
+}

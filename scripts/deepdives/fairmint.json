@@ -1,0 +1,159 @@
+{
+  "name": "Fairmint",
+  "tagline": "Recordkeeping and liquidity on the same rail.",
+  "sector": "Equity infrastructure",
+  "desc": "Fairmint develops onchain equity recordkeeping and transfer infrastructure, including the Open Cap Table Protocol on Canton.",
+  "og_sub": "Onchain equity, transfer agency, OCP and Canton governance",
+  "summary": [
+    "Fairmint builds equity infrastructure around the authoritative shareholder register rather than a token that merely references an offchain security. Its website describes recordkeeping, capital formation and permissioned transaction workflows as operating today, with additional financing and secondary-market capabilities being developed with regulated participants. Fairmint TA LLC is identified in transaction announcements as its SEC-registered transfer-agent subsidiary. Registration is a regulatory status, not SEC endorsement of the business, its technology or any security. [1][7]",
+    "The company says it has been building equity infrastructure since 2019. Its current website reports more than $1.6 billion of equity administered and more than 180 issuers and funds; these are company-claimed operating figures, not audited revenue, assets owned by Fairmint or publicly traded liquidity. A June 2025 announcement reported crossing $1 billion in administered onchain equity, providing a dated earlier milestone. Funding terms and current profitability were not established from the sources reviewed. [1][3]",
+    "Fairmint announced Foundation membership and a Canton validator on June 25, 2025, initially describing its plan to port the Open Cap Table Protocol to Canton. It subsequently announced Observer Nodes and, in November 2026, reported providing the transfer-agent infrastructure for tokenized Canton Strategic Holdings shares. These are distinct stages: ecosystem entry, oversight tooling and a reported executed transaction. The Foundation lists co-founder Joris Delanoue on its board. The reviewed evidence supports a validator role, not an assertion that Fairmint itself is a Super Validator. [4][5][6][7][8]"
+  ],
+  "profile": [
+    [
+      "Name",
+      "Fairmint; transfer-agent subsidiary Fairmint TA LLC. [1][7]"
+    ],
+    [
+      "Founded",
+      "2019 incorporation, according to the company timeline. [1]"
+    ],
+    [
+      "Headquarters",
+      "Not independently established; press releases use a New York dateline, which is not sufficient evidence of headquarters. [2][4]"
+    ],
+    [
+      "Tagline",
+      "Recordkeeping and liquidity on the same rail. [1]"
+    ],
+    [
+      "Scale",
+      "Company reports $1.6B+ equity administered and 180+ issuers and funds; not revenue or company AUM. [1]"
+    ],
+    [
+      "Funding / ownership",
+      "Private-company financing and ownership breakdown not established in the reviewed sources."
+    ],
+    [
+      "Canton role",
+      "Foundation member; validator announced June 2025; OCP and Observer Nodes; CEO listed on Foundation board. [4][5][8]"
+    ],
+    [
+      "Links",
+      "https://www.fairmint.com/"
+    ]
+  ],
+  "canton": [
+    "The June 25, 2025 joining announcement is the clearest dated starting point for Fairmint’s formal Canton relationship. It says the company joined the Global Synchronizer Foundation as an active member and became a validator. The release framed the OCP port as an initiative, so its wording should not be retrospectively treated as proof that every proposed equity workflow was already live that day. Foundation membership and node operation also do not mean every institution mentioned in the ecosystem is a direct Fairmint customer. [4]",
+    "OCP takes standardized capitalization-table data into a programmable ownership system. Fairmint connects it to the Open Cap Table Format maintained by the Open Cap Table Coalition. The distinction matters: a common file format enables data exchange, while an operational protocol is intended to let authorized parties work against shared state. The company’s current site labels OCP on Canton live, while its May 2025 whitepaper describes the design and its legal-compatibility objectives. [1][2]",
+    "On September 4, 2025, Fairmint announced Observer Nodes for Canton equity oversight. Its description gives observers read-only automated tools for flagging potential violations without general access to personally identifiable information. This is a company-described oversight architecture, not evidence that a named regulator has approved the product or adopted a node. The stated purpose is selective visibility: preserve routine confidentiality while making material information accessible during investigations. [5]",
+    "On November 4, 2026, Fairmint and Canton Strategic Holdings reported executed trades in issuer-sponsored tokenized CNTN shares. The issuer identified Five North as the existing shareholder and seller, DRW Cumberland as buyer, Flowdesk as liquidity provider and TSV’s Tradecraft-powered permissioned venue as the execution environment. Fairmint TA LLC recorded ownership. The parties said settlement was atomic and shareholders retained the rights of the issuer’s common stock. These transaction claims are attributed to participants; they do not establish broad continuous market liquidity or transaction volume. [6][7]",
+    "Delanoue’s Foundation board position adds a governance relationship separate from Fairmint’s application and transfer-agent work. Canton’s Foundation describes its mandate as facilitating Global Synchronizer governance, while Super Validators vote on relevant network changes. A board seat should therefore not be confused with unilateral authority over Canton, a securities license or ownership of the network. [8]"
+  ],
+  "business": [
+    "Fairmint’s commercial proposition combines issuer administration with infrastructure that other regulated financial intermediaries can use. The company identifies operating companies, funds and special-purpose vehicles among the structures its register can support. It describes issuance, investor eligibility and transfer restrictions as part of the recordkeeping workflow. The reviewed materials do not disclose a dependable fee schedule, recurring-revenue split or customer concentration, so an investment assessment cannot derive unit economics from administered-equity totals. [1]",
+    "The 2025 milestones trace a progression from protocol specification to a larger administered base and then Canton participation. The May whitepaper emphasized programmable cap tables rather than tokens detached from their legal record. June’s $1 billion announcement described immutable audit trails and automated compliance. Those statements evidence the company’s product strategy, but claims that transfers move from weeks to seconds are promotional descriptions rather than an independently measured service-level guarantee across all securities and jurisdictions. [2][3][4]",
+    "The October 29 and November 4, 2026 CNTN announcements extend the story into public-company equity. The October account described an intended arrangement; the November accounts described completed initial transactions. Fairmint’s broader homepage still distinguishes live recordkeeping from financing and secondary capabilities being built subject to regulatory approval. The prudent reading is product- and venue-specific: one announced execution does not make every proposed activity generally available or remove the need for eligible counterparties and compliant market infrastructure. [1][6][7][9]"
+  ],
+  "technology": [
+    "The core design joins a legally significant register with smart-contract permissions. Fairmint says transfer-agent oversight, holder eligibility and transfer restrictions can be embedded in the workflow instead of reconciled after trading. The OCP whitepaper positions the protocol as an open-source standard compatible with existing securities obligations. Open specifications may reduce dependence on proprietary data formats, but operational adoption still requires correct implementation, governance and authorization of each participant. [1][2]",
+    "Canton provides selective transaction visibility and atomic cross-application workflows. In Fairmint’s use case, these properties are relevant because shareholder identities, positions and financing terms are commercially sensitive. Privacy is not a substitute for legally required disclosure: the Observer Node initiative explicitly attempts to balance the two. Neither the protocol description nor an observer architecture by itself demonstrates that all corporate actions, transfer restrictions or exception-handling cases have been independently tested. [4][5]"
+  ],
+  "products": [
+    [
+      "Open Cap Table Protocol",
+      "Programmable ownership record derived from standardized cap-table data; the current site labels its Canton deployment live. [1][2]"
+    ],
+    [
+      "Onchain transfer agency",
+      "Authoritative equity recordkeeping; Fairmint TA LLC is the subsidiary named in the CNTN transaction. [1][7]"
+    ],
+    [
+      "Capital formation workflows",
+      "Issuance, investor onboarding and eligibility linked to the register; described as live by Fairmint. [1]"
+    ],
+    [
+      "Observer Nodes",
+      "Read-only oversight tools announced for onchain equity on Canton in September 2025. [5]"
+    ]
+  ],
+  "partners": {
+    "intro": [
+      "The strongest named relationships in the reviewed evidence concern standards and the CNTN transaction. They should not be generalized into revenue-generating partnerships with every Canton member. Each participant supplies a different layer of the securities workflow. [1][7]"
+    ],
+    "rows": [
+      [
+        "Open Cap Table Coalition",
+        "Maintains the Open Cap Table Format on which Fairmint says OCP builds. [1][2]"
+      ],
+      [
+        "Canton Strategic Holdings",
+        "Issuer whose tokenized shares use Fairmint TA LLC for the ownership record. [7][9]"
+      ],
+      [
+        "TSV / Tradecraft",
+        "Permissioned venue and protocol used for the reported CNTN trades. [7]"
+      ],
+      [
+        "Five North, DRW Cumberland and Flowdesk",
+        "Respectively seller, buyer and liquidity provider in the reported initial trades; not evidence of exclusive relationships. [7]"
+      ]
+    ]
+  },
+  "people_intro": [
+    "Joris Delanoue is co-founder and CEO; Thibauld Favre is identified as co-founder and CTO in the OCP announcement. The Foundation biography says Delanoue previously built and exited two European technology ventures and later worked on distributed-ledger applications through Singularity University. His Foundation board service links company leadership with network governance, while the product and legal roles remain institutionally separate. [2][8]"
+  ],
+  "leaders": [
+    [
+      "Joris Delanoue",
+      "Co-founder and CEO. [1][2]"
+    ],
+    [
+      "Thibauld Favre",
+      "Co-founder and CTO, as identified in the May 2025 announcement. [2]"
+    ]
+  ],
+  "analysis": {
+    "strengths": "Fairmint addresses a concrete bottleneck: reconciling a tradable token with the issuer’s authoritative ownership record. Transfer-agent operations, a standardized data model and permissioned workflows form a more specific proposition than generic token issuance. The dated Canton entry, oversight launch and participant-reported CNTN execution provide observable milestones, although most operational evidence remains issuer- or company-supplied. [1][2][4][5][7]",
+    "risks": "Administered equity does not measure monetization, liquidity or credit quality. Securities-law requirements remain relevant to eligible holders, venues and intermediaries even when settlement is automated. Key diligence gaps include independently verified financials, customer concentration, contract pricing, security assurance and the precise scope of regulatory permissions for each planned service. The company itself labels some financing and secondary capabilities as still being developed. [1][3]",
+    "watch": "Track additional issuer-sponsored deployments, repeat trading rather than one-off demonstrations, independently documented operational resilience and whether approved intermediaries connect to the register at meaningful scale. Separate product launch dates from adoption figures and distinguish transfer-agent registration from authorization for broker-dealer or venue activities. Further evidence of OCP interoperability across independent implementations would strengthen the open-standard thesis. [1][2][7]"
+  },
+  "sources": [
+    [
+      "Fairmint — Homepage and operating timeline (undated)",
+      "https://www.fairmint.com/"
+    ],
+    [
+      "Fairmint — OCP Whitepaper Release (May 15, 2025)",
+      "https://www.fairmint.com/press/fairmint-releases-whitepaper-for-open-cap-table-protocol-to-advanced-on-chain-equity-securities/"
+    ],
+    [
+      "Fairmint — Surpasses $1 Billion in Onchain Equity (June 9, 2025)",
+      "https://www.fairmint.com/press/fairmint-surpasses-1-billion-in-onchain-equity-as-cap-tables-move-from-spreadsheets-to-smart-contracts/"
+    ],
+    [
+      "Fairmint — Joins Canton Institutional Blockchain Ecosystem (June 25, 2025)",
+      "https://www.fairmint.com/press/fairmint-joins-goldman-sachs-j-p-morgan-and-bny-mellon-in-canton-networks-institutional-blockchain-ecosystem/"
+    ],
+    [
+      "Fairmint — Launches Observer Nodes (September 4, 2025)",
+      "https://www.fairmint.com/press/fairmint-launches-observer-nodes-on-canton-network-enabling-oversight-for-tokenized-equity/"
+    ],
+    [
+      "Fairmint — Brings Public Equity Onchain (November 4, 2026)",
+      "https://www.fairmint.com/blog/fairmint-brings-public-equity-onchain-with-canton-strategic-holdings/"
+    ],
+    [
+      "Canton Strategic Holdings — First Trades of Tokenized U.S. Equity (November 4, 2026)",
+      "https://www.cantonstrategic.com/news/first-trades-of-tokenized-u-s-equity-under-sec-innovation-exemption-executed-on-the-canton-network"
+    ],
+    [
+      "Canton Foundation — About the Foundation (undated; accessed for this report)",
+      "https://canton.foundation/about-the-foundation/"
+    ],
+    [
+      "Fairmint — CNTN Selects Fairmint (October 29, 2026)",
+      "https://www.fairmint.com/blog/what-issuer-sponsored-tokenized-stock-looks-like-cntn-selects-fairmint/"
+    ]
+  ]
+}
