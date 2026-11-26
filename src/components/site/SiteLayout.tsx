@@ -72,7 +72,7 @@ export function SiteLayout({ children, initialVideo = false, onVideoClose, video
             <button type="button" className="site-pill" data-ow-agent="" aria-haspopup="dialog" aria-expanded={false} title="Ask the Canton Analyst">
               Analyst <i className="site-dot" />
             </button>
-            <a href="/feed" className="site-icon-btn" data-mobile-action={MOBILE_HEADER_ACTIONS[3]} aria-label="Signals" title="Signals">{SignalsIcon}</a>
+            <a href="/app/feed" className="site-icon-btn" data-mobile-action={MOBILE_HEADER_ACTIONS[3]} aria-label="Signals" title="Signals">{SignalsIcon}</a>
             <a href="/app/index" className="site-icon-btn" data-mobile-action={MOBILE_HEADER_ACTIONS[1]} aria-label="CIPX Index" title="CIPX Index">{IndexIcon}</a>
             <a href="/app/showcase" className="site-icon-btn" aria-label="Company Showcase" title="Company Showcase">{ShowcaseIcon}</a>
             <a href="/app/registry" className="site-icon-btn" aria-label="Project Registry" title="Project Registry">{RegistryIcon}</a>
