@@ -46,7 +46,7 @@ def build(i):
   o.append("<h2>The people</h2>"+P(d.get("people_intro",[]))+(table([["Name","Role"]]+[[E(a),E(c)] for a,c in d["leaders"]]) if d.get("leaders") else ""))
   a=d["analysis"]; o.append(f"<h2>Analysis</h2><p><strong>Strengths.</strong> {fmt(a['strengths'])}</p><p><strong>Risks.</strong> {fmt(a['risks'])}</p><p><strong>What to watch.</strong> {fmt(a['watch'])}</p>")
   o.append("<h2>Sources</h2><ol>"+"".join(f'<li><a href="{E(u)}">{E(t)}</a></li>' for t,u in src)+"</ol>")
-  o.append(f'<h2>About the author</h2><p><strong>Canton Research</strong></p><p><em>Prepared {D} from {E(d["name"])}’s public materials, Canton governance records and public announcements.</em></p>'+disclosure_html(d["name"],D))
+  o.append(f'<h2>About the author</h2><p><strong>Canton Signals</strong></p><p><em>Prepared {D} from {E(d["name"])}’s public materials, Canton governance records and public announcements.</em></p>'+disclosure_html(d["name"],D))
   body="\n".join(o)+"\n"; aid=f"{i}-deep-dive"; Path(f"public/canton/research/{aid}.article.html").write_text(body)
   wc=len(re.sub("<[^>]+>"," ",body).split())
   f=lambda w,s:ImageFont.truetype(f"scripts/fonts/Inter-{w}.ttf",s)

@@ -116,7 +116,7 @@ for n,s_,u,r,_ in port:
   dom=re.sub(r"^https?://(www\.)?","",u).split("/")[0]; pr.append([f'<strong>{E(n)}</strong><br><a href="{E(u)}">{E(dom)}</a>',E(r),E(s_)])
 o.append("<h2>Digital Asset relationships</h2>"+table(pr))
 o.append("<h2>Sources</h2><ol>"+"".join(f'<li><a href="{u}">{E(t)}</a></li>' for t,u in src)+"</ol>")
-o.append(f'<h2>About the author</h2><p><strong>Canton Research</strong></p><p><em>Prepared {D}. Relationship data comes from public directory profiles and announcements in the Canton Signals Registry.</em></p>'+disclosure_html("Digital Asset",D))
+o.append(f'<h2>About the author</h2><p><strong>Canton Signals</strong></p><p><em>Prepared {D}. Relationship data comes from public directory profiles and announcements in the Canton Signals Registry.</em></p>'+disclosure_html("Digital Asset",D))
 body="\n".join(o)+"\n"; Path("public/canton/research/digital-asset-deep-dive.article.html").write_text(body)
 wc=len(re.sub("<[^>]+>"," ",body).split())
 cat=[{"id":"digital-asset-deep-dive","title":"Digital Asset Deep Dive: The Company and Capital Behind Canton","desc":"Profile, funding history, institutional activity, Canton Coin as a network indicator, and summaries with links for every mapped Digital Asset relationship.","kind":"Infiniti Deep Dive","sector":"Company","date":D,"author":"Canton Signals","file":"research/digital-asset-deep-dive.article.html","wordCount":wc}]
