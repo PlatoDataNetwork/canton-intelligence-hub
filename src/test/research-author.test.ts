@@ -29,7 +29,7 @@ describe('Research author credit', () => {
     for (const f of bodies) {
       const html = readFileSync(f, 'utf8');
       for (const m of html.matchAll(/About the author<\/h2><p><strong>([^<]+)<\/strong>/g)) {
-        expect(m[1], f).toBe('Canton Signals');
+        expect(m[1] ?? '', f).toBe('Canton Signals');
       }
     }
   });
@@ -39,7 +39,7 @@ describe('Research author credit', () => {
       const html = readFileSync(f, 'utf8');
       expect(html, f).not.toContain('Canton Research');
       for (const m of html.matchAll(/<p class="rs-byline">By ([^·<]+)·/g)) {
-        expect(m[1].trim(), f).toBe('Canton Signals');
+        expect((m[1] ?? '').trim(), f).toBe('Canton Signals');
       }
     }
   });
