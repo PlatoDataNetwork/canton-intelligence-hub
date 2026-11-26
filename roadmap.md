@@ -1,5 +1,10 @@
 # Roadmap
 
+## X publishing
+- [x] Connect saved X OAuth credentials for the confirmed @infinitimarkets destination to the existing fifteen-minute social publisher, attach rotating artwork, and deliver all six hourly headlines as a thread.
+- [x] Verify the authorized account, four real article deliveries with image read-back, six-headline thread delivery, 14 tests and callback authentication.
+- [ ] Activate recurring X delivery on the live schedule — app publication is required; Telegram remains active and unchanged.
+
 ## Canton Briefing social agent
 - [x] Verify model availability and existing social connections; prepare the shared Canton Briefing timestamped post format.
 - [x] Use built-in Lovable AI instead of Grok, as requested; no xAI key is needed. Inference implementation and verification remain part of the publishing processor task.

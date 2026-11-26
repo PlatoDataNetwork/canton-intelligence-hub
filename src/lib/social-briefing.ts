@@ -1,5 +1,6 @@
 import { feedStamp, stripFeedPrefix } from "./feed-stamp";
 import { feedSlug } from "./feed-slug";
+import { xFit, xLength } from "./social-x";
 
 /* Provider-independent social copy. Never publishes; the server publisher sends what these return. */
 export const SITE = "https://canton.w3ai.io";
@@ -39,8 +40,8 @@ export function formatSignalPost(r: FeedRow, at: Date, channel: Channel): string
   const head = `Canton Signals >> ${feedStamp(at.toISOString())}`;
   const url = articleUrl(r.title);
   if (channel === "x") {
-    const room = 280 - head.length - 23 - 4; // X counts every link as 23 characters
-    const title = r.title.length > room ? r.title.slice(0, room - 1).trimEnd() + "…" : r.title;
+    const room = 280 - xLength(head) - 23 - 4; // X counts every link as 23 characters
+    const title = xFit(r.title.trim(), room);
     return `${head}\n\n${title}\n\n${url}`;
   }
   return [head, r.title.trim(), summarySentence(r.description), url].filter(Boolean).join("\n\n");
@@ -48,10 +49,6 @@ export function formatSignalPost(r: FeedRow, at: Date, channel: Channel): string
 
 export function formatBriefingPost(rows: FeedRow[], at: Date, channel: Channel): string {
   const head = `Canton Briefings >> ${feedStamp(at.toISOString())}`;
-  if (channel === "x") {
-    let out = `${head}\n`;
-    for (const [i, r] of rows.entries()) { const line = `\n${i + 1}. ${r.title}`; if (out.length + line.length > 280 - 30) break; out += line; }
-    return `${out}\n\n${SITE}/feed`;
-  }
+  // X sends this complete briefing as a six-headline reply thread.
   return `${head}\n\n${rows.map((r, i) => `${i + 1}. ${r.title.trim()}\n${articleUrl(r.title)}`).join("\n\n")}\n\nAll signals: ${SITE}/feed`;
 }

@@ -5,6 +5,7 @@
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
 import { briefingRows, formatBriefingPost, formatSignalPost, pickSignals, type Channel, type FeedRow } from "@/lib/social-briefing";
 import { socialBriefingImage } from "@/lib/social-media";
+import { createXPublisher } from "./social-x.server";
 
 const db = supabaseAdmin as any;
 const GATEWAY = "https://connector-gateway.lovable.dev";
@@ -19,9 +20,13 @@ async function gw(path: string, key: string, body: unknown, extra: Record<string
   return { text, headers: r.headers };
 }
 
-/** Channels with a linked connection. X and Facebook are added here once publishing access is connected. */
+/** Telegram/LinkedIn use connectors; X uses the explicitly supplied publishing credentials. */
 function senders(): Partial<Record<Channel, Sender>> {
   const out: Partial<Record<Channel, Sender>> = {};
+  const consumerKey = process.env["X_CONSUMER_KEY"];
+  const consumerSecret = process.env["X_CONSUMER_SECRET"];
+  const accessToken = process.env["X_ACCESS_TOKEN"];
+  const accessSecret = process.env["X_ACCESS_TOKEN_SECRET"];
   const tg = process.env["TELEGRAM_API_KEY"];
   if (tg) out.telegram = async (text, photo) => {
     const chat_id = process.env["SOCIAL_TELEGRAM_CHAT"] || "@infinitimarkets";
@@ -39,17 +44,20 @@ function senders(): Partial<Record<Channel, Sender>> {
     const res = await gw("linkedin/v2/ugcPosts", li, { author: `urn:li:person:${sub}`, lifecycleState: "PUBLISHED", specificContent: { "com.linkedin.ugc.ShareContent": { shareCommentary: { text }, shareMediaCategory: "NONE" } }, visibility: { "com.linkedin.ugc.MemberNetworkVisibility": "PUBLIC" } }, { "X-Restli-Protocol-Version": "2.0.0" });
     return res.headers.get("x-restli-id") ?? "";
   };
+  if (consumerKey && consumerSecret && accessToken && accessSecret) {
+    out.x = createXPublisher({ consumerKey, consumerSecret, accessToken, accessSecret }).send;
+  }
   return out;
 }
 
-export async function runSocial(now = new Date()) {
+export async function runSocial(now = new Date(), onlyChannel?: Channel) {
   const { data: st } = await db.from("feed_sync_state").select("value").eq("key", "social").maybeSingle();
   const state = (st?.value ?? {}) as State;
   if (state.lockUntil && state.lockUntil > now.getTime()) return { skipped: "locked" };
   const save = (v: State) => db.from("feed_sync_state").upsert({ key: "social", value: v, updated_at: new Date().toISOString() });
   await save({ ...state, lockUntil: now.getTime() + 4 * 60_000 });
 
-  const channels = Object.entries(senders()).filter(([c]) => !state.paused?.[c as Channel]) as [Channel, Sender][];
+  const channels = Object.entries(senders()).filter(([c]) => (!onlyChannel || c === onlyChannel) && !state.paused?.[c as Channel]) as [Channel, Sender][];
   if (!channels.length) { await save({ ...state, lockUntil: 0, lastRun: now.toISOString(), lastResult: "no connected channels" }); return { skipped: "no connected channels", paused: state.paused ?? {} }; }
 
   const since = new Date(now.getTime() - 6 * 3600_000).toISOString();
