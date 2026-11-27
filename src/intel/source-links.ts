@@ -40,7 +40,10 @@ export function sourcePublicationDate(html: string): string | null {
 /** Readable body text, cited outbound links and original publication date from an article's HTML. */
 export function extractArticle(html: string, articleUrl: string): { text: string; links: SourceLink[]; published_at: string | null } {
   const publisher = host(articleUrl);
-  const body = (html.match(/<article[\s\S]*?<\/article>/i)?.[0] ?? html.match(/<main[\s\S]*?<\/main>/i)?.[0] ?? html)
+  // Many publishers use nested <article> elements for related-story cards. Prefer the page's main
+  // content and remove those cards so a short recommendation never replaces the original article.
+  const body = (html.match(/<main[\s\S]*?<\/main>/i)?.[0] ?? html.match(/<article[\s\S]*?<\/article>/i)?.[0] ?? html)
+    .replace(/<article\b[^>]*class=["'][^"']*related[^"']*["'][^>]*>[\s\S]*?<\/article>/gi, " ")
     .replace(/<(script|style|nav|header|footer|form|svg|noscript|aside)[\s\S]*?<\/\1>/gi, " ");
   const links: SourceLink[] = [];
   const seen = new Set<string>();

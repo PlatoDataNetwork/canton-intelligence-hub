@@ -1,5 +1,9 @@
 # Roadmap
 
+## Longer Signal Feed articles
+- [x] Read the full original article instead of related-story cards and target 600–800 words when the source supports it, without padding.
+- [x] Expand existing short Infiniti articles in the one-minute processor, preserve their publication dates and verify fresh read-back; the first three now contain 750, 658 and 610 words. Publish to activate continued automatic expansion on the live schedule.
+
 ## Social post hashtags
 - [x] Add at least three relevant hashtags including #InfinitiMarkets to signals, hourly briefings and every X thread reply; preserve X length limits.
 - [x] All 16 focused social formatting, mocked X delivery and media tests pass; preview build is clean. Live scheduled posts receive the change after publication.

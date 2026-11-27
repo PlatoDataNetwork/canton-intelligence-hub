@@ -26,4 +26,12 @@ describe("source links", () => {
   it("recovers datePublished when the surrounding JSON-LD is malformed", () => {
     expect(sourcePublicationDate(`<script type="application/ld+json">{"@type":"BlogPosting","datePublished":"2026-10-30",broken}</script>`)).toBe("2026-10-30T12:00:00.000Z");
   });
+  it("reads the main article instead of a short related-story card", () => {
+    const page = `<main><h1>Original report</h1><div class="prose"><p>${Array.from({ length: 80 }, () => "Original reporting fact.").join(" ")}</p></div><article class="related-card"><p>Unrelated recommendation.</p></article></main>`;
+    const { text } = extractArticle(page, SRC);
+    expect(text).toContain("Original report");
+    expect(text).toContain("Original reporting fact.");
+    expect(text).not.toContain("Unrelated recommendation.");
+    expect(text.split(/\s+/).length).toBeGreaterThan(200);
+  });
 });

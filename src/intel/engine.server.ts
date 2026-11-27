@@ -104,7 +104,7 @@ export async function collect(batch = 15) {
 
 const INSTRUCTIONS = `You are the Canton Signals intelligence desk. For each numbered source item decide if it is about the Canton Network, its institutions, Canton governance, Daml/Canton developers, tokenization/settlement on institutional blockchain infrastructure, or related regulation. Use only facts in the item; never invent names, figures, dates or quotes; write as a genuine news article in direct, factual reporting voice; never use "according to" or any in-line attribution phrase (sources are credited in a separate attribution section) and never name "Crypto Compass" or any other outlet in the text. Distinguish announcements, proposals, pilots, tests and production.
 Return JSON only: {"items":[{"n":number,"relevant":boolean,"category":one of ${JSON.stringify(CATEGORIES)},"impact":"High"|"Medium"|"Low","entities":[string],"headline":string (max 14 words, original wording),"summary":string (2 sentences),"body":string}]}
-"body" is a news article of up to ${BRIEFING_MAX_WORDS} words, written from the perspective of a journalist: a faithful reinterpretation and rewrite of the original identified article in your own words, as plain Markdown paragraphs (no bold section labels). Use the additional space only for facts supported by the item; write a shorter article when the source has fewer facts, never pad or repeat content to reach the limit. Report only facts stated in the item; do not embellish, speculate, add context, opinions, predictions or anything not in the source, and take no liberties with the truth. When "Original article" text is given, use it as the main source so the article covers all the reported facts, figures, names and context in depth (aim for at least 350 words when the source supports it). Do not add a sources or links section; attribution is shown separately. You may include up to ${MAX_BODY_LINKS} inline Markdown links [descriptive words](url) inside the body, using ONLY URLs from the item's "Cited links" list (links the original article itself references); never link to the publisher or to any other URL. For irrelevant items return only n and relevant:false.`;
+"body" is a news article of up to ${BRIEFING_MAX_WORDS} words, written from the perspective of a journalist: a faithful reinterpretation and rewrite of the original identified article in your own words, as plain Markdown paragraphs (no bold section labels). When the original contains enough material, write 600–800 words and cover its reported facts, figures, names and context in depth; do not stop after a brief summary. Use the additional space only for facts supported by the item; write a shorter article when the source has fewer facts, never pad or repeat content to reach the target. Report only facts stated in the item; do not embellish, speculate, add context, opinions, predictions or anything not in the source, and take no liberties with the truth. Do not add a sources or links section; attribution is shown separately. You may include up to ${MAX_BODY_LINKS} inline Markdown links [descriptive words](url) inside the body, using ONLY URLs from the item's "Cited links" list (links the original article itself references); never link to the publisher or to any other URL. For irrelevant items return only n and relevant:false.`;
 
 export function capWords(text: string, max: number): string {
   const words = text.trim().split(/\s+/);
@@ -116,6 +116,59 @@ export function capWords(text: string, max: number): string {
 
 type AiOut = { n: number; relevant: boolean; category?: string; impact?: string; entities?: string[]; headline?: string; summary?: string; body?: string };
 const statusOf = (e: unknown) => { const x = e as { statusCode?: number; status?: number; cause?: { statusCode?: number } }; return x?.statusCode ?? x?.status ?? x?.cause?.statusCode; };
+const wordCount = (text: string) => text.trim() ? text.trim().split(/\s+/).length : 0;
+const EXPAND_BELOW_WORDS = 350;
+
+type Finish = (result: Record<string, unknown>, extra?: object) => Promise<unknown>;
+
+/** Uses otherwise idle processing runs to expand older short posts from their full originals.
+   Attempts are remembered so an unusable source is not sent to paid AI again every minute. */
+async function expandShortArticle(request: Request, done: Finish) {
+  const { data: stateRow } = await db.from("feed_sync_state").select("value").eq("key", "intel-expand").maybeSingle();
+  const attempted = ((stateRow?.value ?? {}) as { attempted?: Record<string, string> }).attempted ?? {};
+  const { data: articles } = await db.from("intel_articles")
+    .select("slug,title,summary,body,category,verification,impact,entities,sources,published_at")
+    .eq("status", "published").order("updated_at", { ascending: false }).limit(1000);
+  const article = (articles ?? []).find((a: FeedArticle) => wordCount(a.body) < EXPAND_BELOW_WORDS && !attempted[a.slug] && a.sources?.[0]?.url);
+  if (!article) return done({ skipped: "nothing new", expansion: "no unattempted short articles" });
+  const lead = article.sources[0];
+  const remember = async (result: string) => {
+    await db.from("feed_sync_state").upsert({ key: "intel-expand", value: { attempted: { ...attempted, [article.slug]: result } }, updated_at: new Date().toISOString() });
+  };
+  const original = await readOriginal(lead.url);
+  if (!original || wordCount(original.text) < EXPAND_BELOW_WORDS) {
+    await remember("source unavailable or too short");
+    return done({ expanded: 0, slug: article.slug, reason: "Original article unavailable or too short" });
+  }
+  const gw = (await import("@/lib/server/ai-gateway")).aiGateway();
+  if (!gw) return done({ error: "AI not configured" });
+  const { createResponsesCall, RESEARCH_MODEL } = await import("@/research/responses");
+  const cited = original.links;
+  const prompt = `1. Source: ${lead.name || hostOf(lead.url)}\nPublished: ${lead.published_at ?? article.published_at}\nTitle: ${article.title}\nDetails: ${article.summary}\nURL: ${lead.url}\nEditorial note: This item was already accepted for publication; return relevant:true and expand its factual coverage.\nOriginal article:\n${original.text}\nCited links:\n${cited.length ? cited.map((l) => `- ${l.text}: ${l.url}`).join("\n") : "none"}`;
+  let out: AiOut[] = [];
+  try {
+    const { result } = createResponsesCall(request, { ...gw, model: RESEARCH_MODEL }, [{ role: "user", content: prompt }], INSTRUCTIONS);
+    const text = await result.text;
+    out = (JSON.parse(text.slice(text.indexOf("{"), text.lastIndexOf("}") + 1)) as { items: AiOut[] }).items ?? [];
+  } catch (e) {
+    const code = statusOf(e);
+    if (code === 402 || code === 403) return done({ paused: code }, { pausedReason: `AI ${code}`, pausedAt: new Date().toISOString() });
+    return done({ error: String((e as Error)?.message ?? e).slice(0, 300) });
+  }
+  const written = out.find((x) => x.n === 1);
+  const body = written?.body ? capWords(limitBodyLinks(written.body, cited, lead.url), BRIEFING_MAX_WORDS) : "";
+  const previousWords = wordCount(article.body), words = wordCount(body);
+  if (!written?.relevant || words < EXPAND_BELOW_WORDS || words < previousWords + 100) {
+    await remember(`no factual expansion (${words} words)`);
+    return done({ expanded: 0, slug: article.slug, previousWords, words, reason: "Rewrite was not substantially longer" });
+  }
+  const { error } = await db.from("intel_articles").update({ body, updated_at: new Date().toISOString() }).eq("slug", article.slug).eq("status", "published");
+  if (error) return done({ error: "Expanded article save failed" });
+  try { await publishToFeed({ ...article, body }); }
+  catch { return done({ error: "Expanded Feed delivery failed; article retained for retry." }); }
+  await remember(`expanded to ${words} words`);
+  return done({ expanded: 1, slug: article.slug, previousWords, words });
+}
 
 export async function processItems(request: Request, opts: { resume?: boolean; batch?: number } = {}) {
   const now = new Date();
@@ -128,7 +181,7 @@ export async function processItems(request: Request, opts: { resume?: boolean; b
   const done = async (r: Record<string, unknown>, extra: object = {}) => { await save({ lockUntil: 0, lastRun: now.toISOString(), lastResult: r, ...extra }); return r; };
 
   const { data: items } = await db.from("intel_items").select("id,source_id,url,title,summary,published_at,article_slug,intel_sources(name,website,priority)").eq("status", "new").order("published_at", { ascending: false, nullsFirst: false }).limit(opts.batch ?? 1);
-  if (!items?.length) return done({ skipped: "nothing new" });
+  if (!items?.length) return expandShortArticle(request, done);
   // A saved article is retried as delivery, not another paid rewrite.
   const retry = items.find((item: { article_slug?: string }) => item.article_slug);
   if (retry) {
