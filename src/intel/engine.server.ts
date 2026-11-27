@@ -13,7 +13,7 @@ import { MAX_BODY_LINKS, limitBodyLinks, readOriginal, type SourceLink } from ".
 const db = supabaseAdmin as any;
 const UA = { "User-Agent": "Mozilla/5.0 (compatible; CantonSignals/2.0; +https://canton.w3ai.io)" };
 const INTERVAL: Record<string, number> = { P0: 15, P1: 30, P2: 60, P3: 240 };
-export const BRIEFING_MAX_WORDS = 750;
+export const BRIEFING_MAX_WORDS = 800;
 
 const OFFICIAL = [
   { id: "canton-network", name: "Canton Network", website: "https://www.canton.network", priority: "P0", category: "official" },
