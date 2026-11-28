@@ -7,7 +7,7 @@ describe("sitemap groups", () => {
     expect(feedSitemapChildPaths(1)).toEqual(["/sitemap-pages.xml", "/sitemap-registry.xml", "/sitemap-feed.xml?page=1"]);
     expect(feedSitemapChildPaths(1000)).toEqual(["/sitemap-pages.xml", "/sitemap-registry.xml", "/sitemap-feed.xml?page=1"]);
     expect(feedSitemapChildPaths(1001)).toEqual(["/sitemap-pages.xml", "/sitemap-registry.xml", "/sitemap-feed.xml?page=1", "/sitemap-feed.xml?page=2"]);
-    expect(feedSitemapChildPaths(9441)).toHaveLength(11);
+    expect(feedSitemapChildPaths(9441)).toHaveLength(12);
   });
 
   it("keeps the parent as an index of core pages and numbered feed groups", () => {
