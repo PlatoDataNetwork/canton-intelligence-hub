@@ -21,6 +21,7 @@ export function feedSitemapChildPaths(storyCount: number): string[] {
   const feedGroups = Math.ceil(Math.max(0, storyCount) / SITEMAP_PAGE_SIZE);
   return [
     "/sitemap-pages.xml",
+    "/sitemap-registry.xml",
     ...Array.from({ length: feedGroups }, (_, index) => `/sitemap-feed.xml?page=${index + 1}`),
   ];
 }

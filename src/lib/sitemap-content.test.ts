@@ -3,10 +3,10 @@ import { SITEMAP_PAGE_PATHS, feedSitemapChildPaths, feedSitemapPaths, sitemapInd
 
 describe("sitemap groups", () => {
   it("lists one numbered feed sitemap per 1,000 stories", () => {
-    expect(feedSitemapChildPaths(0)).toEqual(["/sitemap-pages.xml"]);
-    expect(feedSitemapChildPaths(1)).toEqual(["/sitemap-pages.xml", "/sitemap-feed.xml?page=1"]);
-    expect(feedSitemapChildPaths(1000)).toEqual(["/sitemap-pages.xml", "/sitemap-feed.xml?page=1"]);
-    expect(feedSitemapChildPaths(1001)).toEqual(["/sitemap-pages.xml", "/sitemap-feed.xml?page=1", "/sitemap-feed.xml?page=2"]);
+    expect(feedSitemapChildPaths(0)).toEqual(["/sitemap-pages.xml", "/sitemap-registry.xml"]);
+    expect(feedSitemapChildPaths(1)).toEqual(["/sitemap-pages.xml", "/sitemap-registry.xml", "/sitemap-feed.xml?page=1"]);
+    expect(feedSitemapChildPaths(1000)).toEqual(["/sitemap-pages.xml", "/sitemap-registry.xml", "/sitemap-feed.xml?page=1"]);
+    expect(feedSitemapChildPaths(1001)).toEqual(["/sitemap-pages.xml", "/sitemap-registry.xml", "/sitemap-feed.xml?page=1", "/sitemap-feed.xml?page=2"]);
     expect(feedSitemapChildPaths(9441)).toHaveLength(11);
   });
 

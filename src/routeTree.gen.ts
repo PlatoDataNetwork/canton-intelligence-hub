@@ -28,6 +28,7 @@ import { Route as SignalWaveRouteImport } from './routes/signal-wave'
 import { Route as SignalsRouteImport } from './routes/signals'
 import { Route as SitemapFeedDotxmlRouteImport } from './routes/sitemap-feed[.]xml'
 import { Route as SitemapPagesDotxmlRouteImport } from './routes/sitemap-pages[.]xml'
+import { Route as SitemapRegistryDotxmlRouteImport } from './routes/sitemap-registry[.]xml'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TourRouteImport } from './routes/tour'
 import { Route as VideoRouteImport } from './routes/video'
@@ -231,6 +232,11 @@ const SitemapFeedDotxmlRoute = SitemapFeedDotxmlRouteImport.update({
 const SitemapPagesDotxmlRoute = SitemapPagesDotxmlRouteImport.update({
   id: '/sitemap-pages.xml',
   path: '/sitemap-pages.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapRegistryDotxmlRoute = SitemapRegistryDotxmlRouteImport.update({
+  id: '/sitemap-registry.xml',
+  path: '/sitemap-registry.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
@@ -825,6 +831,7 @@ export interface FileRoutesByFullPath {
   '/signals': typeof SignalsRoute
   '/sitemap-feed.xml': typeof SitemapFeedDotxmlRoute
   '/sitemap-pages.xml': typeof SitemapPagesDotxmlRoute
+  '/sitemap-registry.xml': typeof SitemapRegistryDotxmlRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/tour': typeof TourRoute
   '/video': typeof VideoRoute
@@ -954,6 +961,7 @@ export interface FileRoutesByTo {
   '/signals': typeof SignalsRoute
   '/sitemap-feed.xml': typeof SitemapFeedDotxmlRoute
   '/sitemap-pages.xml': typeof SitemapPagesDotxmlRoute
+  '/sitemap-registry.xml': typeof SitemapRegistryDotxmlRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/tour': typeof TourRoute
   '/video': typeof VideoRoute
@@ -1086,6 +1094,7 @@ export interface FileRoutesById {
   '/signals': typeof SignalsRoute
   '/sitemap-feed.xml': typeof SitemapFeedDotxmlRoute
   '/sitemap-pages.xml': typeof SitemapPagesDotxmlRoute
+  '/sitemap-registry.xml': typeof SitemapRegistryDotxmlRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/tour': typeof TourRoute
   '/video': typeof VideoRoute
@@ -1218,6 +1227,7 @@ export interface FileRouteTypes {
     | '/signals'
     | '/sitemap-feed.xml'
     | '/sitemap-pages.xml'
+    | '/sitemap-registry.xml'
     | '/sitemap.xml'
     | '/tour'
     | '/video'
@@ -1347,6 +1357,7 @@ export interface FileRouteTypes {
     | '/signals'
     | '/sitemap-feed.xml'
     | '/sitemap-pages.xml'
+    | '/sitemap-registry.xml'
     | '/sitemap.xml'
     | '/tour'
     | '/video'
@@ -1478,6 +1489,7 @@ export interface FileRouteTypes {
     | '/signals'
     | '/sitemap-feed.xml'
     | '/sitemap-pages.xml'
+    | '/sitemap-registry.xml'
     | '/sitemap.xml'
     | '/tour'
     | '/video'
@@ -1610,6 +1622,7 @@ export interface RootRouteChildren {
   SignalsRoute: typeof SignalsRoute
   SitemapFeedDotxmlRoute: typeof SitemapFeedDotxmlRoute
   SitemapPagesDotxmlRoute: typeof SitemapPagesDotxmlRoute
+  SitemapRegistryDotxmlRoute: typeof SitemapRegistryDotxmlRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TourRoute: typeof TourRoute
   VideoRoute: typeof VideoRoute
@@ -1807,6 +1820,13 @@ declare module '@tanstack/react-router' {
       path: '/sitemap-pages.xml'
       fullPath: '/sitemap-pages.xml'
       preLoaderRoute: typeof SitemapPagesDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap-registry.xml': {
+      id: '/sitemap-registry.xml'
+      path: '/sitemap-registry.xml'
+      fullPath: '/sitemap-registry.xml'
+      preLoaderRoute: typeof SitemapRegistryDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/sitemap.xml': {
@@ -2718,6 +2738,7 @@ const rootRouteChildren: RootRouteChildren = {
   SignalsRoute: SignalsRoute,
   SitemapFeedDotxmlRoute: SitemapFeedDotxmlRoute,
   SitemapPagesDotxmlRoute: SitemapPagesDotxmlRoute,
+  SitemapRegistryDotxmlRoute: SitemapRegistryDotxmlRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   TourRoute: TourRoute,
   VideoRoute: VideoRoute,
