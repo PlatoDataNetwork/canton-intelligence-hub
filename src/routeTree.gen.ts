@@ -10,63 +10,80 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as SplatRouteImport } from './routes/$'
+import { Route as DashboardRouteImport } from './routes/_dashboard'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as ApiDocsRouteImport } from './routes/api-docs'
-import { Route as AppRouteImport } from './routes/app'
 import { Route as AskRouteImport } from './routes/ask'
 import { Route as BlogRouteImport } from './routes/blog'
-import { Route as CipIndexRouteImport } from './routes/cip-index'
-import { Route as CipxIndexRouteImport } from './routes/cipx-index'
 import { Route as CommunityRouteImport } from './routes/community'
 import { Route as DeepdiveRouteImport } from './routes/deepdive'
 import { Route as DisclaimerRouteImport } from './routes/disclaimer'
 import { Route as EcosystemRouteImport } from './routes/ecosystem'
 import { Route as FeedRouteImport } from './routes/feed'
-import { Route as IntelligenceRouteImport } from './routes/intelligence'
 import { Route as IntelligencePreviewRouteImport } from './routes/intelligence-preview'
 import { Route as McpRouteImport } from './routes/mcp'
 import { Route as ProjectsRouteImport } from './routes/projects'
 import { Route as ProposalRouteImport } from './routes/proposal'
-import { Route as ResearchRouteImport } from './routes/research'
 import { Route as SignalWaveRouteImport } from './routes/signal-wave'
 import { Route as SignalsRouteImport } from './routes/signals'
-import { Route as SignalsV2RouteImport } from './routes/signals-v2'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TourRouteImport } from './routes/tour'
 import { Route as VideoRouteImport } from './routes/video'
-import { Route as AppChar91indexChar93RouteImport } from './routes/app.[index]'
+import { Route as DashboardChar91indexChar93RouteImport } from './routes/_dashboard.[index]'
 import { Route as Char91DotwellKnownChar93OauthProtectedResourceRouteImport } from './routes/[.well-known]/oauth-protected-resource'
+import { Route as DashboardSplatRouteImport } from './routes/_dashboard.$'
+import { Route as DashboardAdoptionRouteImport } from './routes/_dashboard.adoption'
+import { Route as DashboardAnalystRouteImport } from './routes/_dashboard.analyst'
+import { Route as DashboardApiRouteImport } from './routes/_dashboard.api'
+import { Route as DashboardBacktestRouteImport } from './routes/_dashboard.backtest'
+import { Route as DashboardCalendarRouteImport } from './routes/_dashboard.calendar'
+import { Route as DashboardCipIndexRouteImport } from './routes/_dashboard.cip-index'
+import { Route as DashboardCipOracleRouteImport } from './routes/_dashboard.cip-oracle'
+import { Route as DashboardCipSentimentRouteImport } from './routes/_dashboard.cip-sentiment'
+import { Route as DashboardCipStackRouteImport } from './routes/_dashboard.cip-stack'
+import { Route as DashboardCipxIndexRouteImport } from './routes/_dashboard.cipx-index'
+import { Route as DashboardCoverageRouteImport } from './routes/_dashboard.coverage'
+import { Route as DashboardDeckRouteImport } from './routes/_dashboard.deck'
+import { Route as DashboardDivergenceRouteImport } from './routes/_dashboard.divergence'
+import { Route as DashboardExplorerRouteImport } from './routes/_dashboard.explorer'
+import { Route as DashboardGithubRouteImport } from './routes/_dashboard.github'
+import { Route as DashboardGraphRouteImport } from './routes/_dashboard.graph'
+import { Route as DashboardMethodRouteImport } from './routes/_dashboard.method'
+import { Route as DashboardNetworkRouteImport } from './routes/_dashboard.network'
+import { Route as DashboardOverviewRouteImport } from './routes/_dashboard.overview'
+import { Route as DashboardOverviewDigitalRouteImport } from './routes/_dashboard.overview-digital'
+import { Route as DashboardOverviewOriginalRouteImport } from './routes/_dashboard.overview-original'
+import { Route as DashboardOverviewPreviewRouteImport } from './routes/_dashboard.overview-preview'
+import { Route as DashboardRegistryRouteImport } from './routes/_dashboard.registry'
+import { Route as DashboardRewardsRouteImport } from './routes/_dashboard.rewards'
+import { Route as DashboardRoadmapRouteImport } from './routes/_dashboard.roadmap'
+import { Route as DashboardSearchRouteImport } from './routes/_dashboard.search'
+import { Route as DashboardSocialRouteImport } from './routes/_dashboard.social'
+import { Route as DashboardUniverseRouteImport } from './routes/_dashboard.universe'
+import { Route as DashboardValidatorsRouteImport } from './routes/_dashboard.validators'
 import { Route as ApiAgentRouteImport } from './routes/api/agent'
 import { Route as AppIndexRouteImport } from './routes/app.index'
 import { Route as AppSplatRouteImport } from './routes/app.$'
-import { Route as AppAnalystRouteImport } from './routes/app.analyst'
-import { Route as AppApiRouteImport } from './routes/app.api'
-import { Route as AppBacktestRouteImport } from './routes/app.backtest'
-import { Route as AppCalendarRouteImport } from './routes/app.calendar'
-import { Route as AppCipIndexRouteImport } from './routes/app.cip-index'
-import { Route as AppCipOracleRouteImport } from './routes/app.cip-oracle'
-import { Route as AppCipSentimentRouteImport } from './routes/app.cip-sentiment'
-import { Route as AppCipStackRouteImport } from './routes/app.cip-stack'
-import { Route as AppCipxIndexRouteImport } from './routes/app.cipx-index'
-import { Route as AppDeckRouteImport } from './routes/app.deck'
-import { Route as AppOverviewRouteImport } from './routes/app.overview'
-import { Route as AppOverviewDigitalRouteImport } from './routes/app.overview-digital'
-import { Route as AppOverviewOriginalRouteImport } from './routes/app.overview-original'
-import { Route as AppOverviewPreviewRouteImport } from './routes/app.overview-preview'
-import { Route as AppRegistryRouteImport } from './routes/app.registry'
-import { Route as AppRewardsRouteImport } from './routes/app.rewards'
-import { Route as AppRoadmapRouteImport } from './routes/app.roadmap'
-import { Route as AppSearchRouteImport } from './routes/app.search'
-import { Route as AppValidatorsRouteImport } from './routes/app.validators'
 import { Route as FeedSlugRouteImport } from './routes/feed_.$slug'
-import { Route as IntelligenceSlugRouteImport } from './routes/intelligence_.$slug'
 import { Route as ProjectsIndexRouteImport } from './routes/projects.index'
 import { Route as ProjectsSlugRouteImport } from './routes/projects.$slug'
-import { Route as RewardsIndexRouteImport } from './routes/rewards.index'
 import { Route as RewardsProgramIdRouteImport } from './routes/rewards.$programId'
 import { Route as RewardsSubmitRouteImport } from './routes/rewards.submit'
-import { Route as SignalsV2SlugRouteImport } from './routes/signals-v2_.$slug'
+import { Route as DashboardAssetIdRouteImport } from './routes/_dashboard.asset.$id'
+import { Route as DashboardCipMediaIndexRouteImport } from './routes/_dashboard.cip-media.index'
+import { Route as DashboardCipMediaChannelRouteImport } from './routes/_dashboard.cip-media.$channel'
+import { Route as DashboardDevelopersIndexRouteImport } from './routes/_dashboard.developers.index'
+import { Route as DashboardDevelopersDevIdRouteImport } from './routes/_dashboard.developers.$devId'
+import { Route as DashboardIntelligenceIndexRouteImport } from './routes/_dashboard.intelligence.index'
+import { Route as DashboardIntelligenceSlugRouteImport } from './routes/_dashboard.intelligence.$slug'
+import { Route as DashboardResearchIndexRouteImport } from './routes/_dashboard.research.index'
+import { Route as DashboardShowcaseIndexRouteImport } from './routes/_dashboard.showcase.index'
+import { Route as DashboardSignalIndexRouteImport } from './routes/_dashboard.signal.index'
+import { Route as DashboardSignalSlugRouteImport } from './routes/_dashboard.signal.$slug'
+import { Route as DashboardSignalsV2IndexRouteImport } from './routes/_dashboard.signals-v2.index'
+import { Route as DashboardSignalsV2SlugRouteImport } from './routes/_dashboard.signals-v2.$slug'
+import { Route as DashboardSpotlightIndexRouteImport } from './routes/_dashboard.spotlight.index'
+import { Route as DashboardWhitepapersIndexRouteImport } from './routes/_dashboard.whitepapers.index'
 import { Route as ApiPublicAgentProxyRouteImport } from './routes/api/public/agent-proxy'
 import { Route as ApiPublicAgentsRouteImport } from './routes/api/public/agents'
 import { Route as ApiPublicAnalystChatRouteImport } from './routes/api/public/analyst-chat'
@@ -104,23 +121,6 @@ import { Route as ApiPublicResearchSuggestRouteImport } from './routes/api/publi
 import { Route as ApiPublicSignalsRouteImport } from './routes/api/public/signals'
 import { Route as ApiPublicSocialPublishRouteImport } from './routes/api/public/social-publish'
 import { Route as ApiPublicWhitepaperPdfRouteImport } from './routes/api/public/whitepaper-pdf'
-import { Route as AppAssetIdRouteImport } from './routes/app.asset.$id'
-import { Route as AppCipMediaIndexRouteImport } from './routes/app.cip-media.index'
-import { Route as AppCipMediaChannelRouteImport } from './routes/app.cip-media.$channel'
-import { Route as AppDevelopersIndexRouteImport } from './routes/app.developers.index'
-import { Route as AppDevelopersDevIdRouteImport } from './routes/app.developers.$devId'
-import { Route as AppFeedIndexRouteImport } from './routes/app.feed.index'
-import { Route as AppFeedSlugRouteImport } from './routes/app.feed.$slug'
-import { Route as AppIntelligenceIndexRouteImport } from './routes/app.intelligence.index'
-import { Route as AppIntelligenceSlugRouteImport } from './routes/app.intelligence.$slug'
-import { Route as AppResearchIndexRouteImport } from './routes/app.research.index'
-import { Route as AppShowcaseIndexRouteImport } from './routes/app.showcase.index'
-import { Route as AppSignalIndexRouteImport } from './routes/app.signal.index'
-import { Route as AppSignalSlugRouteImport } from './routes/app.signal.$slug'
-import { Route as AppSignalsV2IndexRouteImport } from './routes/app.signals-v2.index'
-import { Route as AppSignalsV2SlugRouteImport } from './routes/app.signals-v2.$slug'
-import { Route as AppSpotlightIndexRouteImport } from './routes/app.spotlight.index'
-import { Route as AppWhitepapersIndexRouteImport } from './routes/app.whitepapers.index'
 import { Route as ApiPublicAiProxySplatRouteImport } from './routes/api/public/ai-proxy/$'
 import { Route as ApiPublicIntelCollectRouteImport } from './routes/api/public/intel/collect'
 import { Route as ApiPublicIntelDiscoverRouteImport } from './routes/api/public/intel/discover'
@@ -142,9 +142,8 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const SplatRoute = SplatRouteImport.update({
-  id: '/$',
-  path: '/$',
+const DashboardRoute = DashboardRouteImport.update({
+  id: '/_dashboard',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AboutRoute = AboutRouteImport.update({
@@ -157,11 +156,6 @@ const ApiDocsRoute = ApiDocsRouteImport.update({
   path: '/api-docs',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AppRoute = AppRouteImport.update({
-  id: '/app',
-  path: '/app',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const AskRoute = AskRouteImport.update({
   id: '/ask',
   path: '/ask',
@@ -170,16 +164,6 @@ const AskRoute = AskRouteImport.update({
 const BlogRoute = BlogRouteImport.update({
   id: '/blog',
   path: '/blog',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CipIndexRoute = CipIndexRouteImport.update({
-  id: '/cip-index',
-  path: '/cip-index',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CipxIndexRoute = CipxIndexRouteImport.update({
-  id: '/cipx-index',
-  path: '/cipx-index',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CommunityRoute = CommunityRouteImport.update({
@@ -207,11 +191,6 @@ const FeedRoute = FeedRouteImport.update({
   path: '/feed',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IntelligenceRoute = IntelligenceRouteImport.update({
-  id: '/intelligence',
-  path: '/intelligence',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const IntelligencePreviewRoute = IntelligencePreviewRouteImport.update({
   id: '/intelligence-preview',
   path: '/intelligence-preview',
@@ -232,11 +211,6 @@ const ProposalRoute = ProposalRouteImport.update({
   path: '/proposal',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ResearchRoute = ResearchRouteImport.update({
-  id: '/research',
-  path: '/research',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const SignalWaveRoute = SignalWaveRouteImport.update({
   id: '/signal-wave',
   path: '/signal-wave',
@@ -245,11 +219,6 @@ const SignalWaveRoute = SignalWaveRouteImport.update({
 const SignalsRoute = SignalsRouteImport.update({
   id: '/signals',
   path: '/signals',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SignalsV2Route = SignalsV2RouteImport.update({
-  id: '/signals-v2',
-  path: '/signals-v2',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
@@ -267,135 +236,189 @@ const VideoRoute = VideoRouteImport.update({
   path: '/video',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AppChar91indexChar93Route = AppChar91indexChar93RouteImport.update({
-  id: '/index',
-  path: '/index',
-  getParentRoute: () => AppRoute,
-} as any)
+const DashboardChar91indexChar93Route =
+  DashboardChar91indexChar93RouteImport.update({
+    id: '/index',
+    path: '/index',
+    getParentRoute: () => DashboardRoute,
+  } as any)
 const Char91DotwellKnownChar93OauthProtectedResourceRoute =
   Char91DotwellKnownChar93OauthProtectedResourceRouteImport.update({
     id: '/.well-known/oauth-protected-resource',
     path: '/.well-known/oauth-protected-resource',
     getParentRoute: () => rootRouteImport,
   } as any)
+const DashboardSplatRoute = DashboardSplatRouteImport.update({
+  id: '/$',
+  path: '/$',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardAdoptionRoute = DashboardAdoptionRouteImport.update({
+  id: '/adoption',
+  path: '/adoption',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardAnalystRoute = DashboardAnalystRouteImport.update({
+  id: '/analyst',
+  path: '/analyst',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardApiRoute = DashboardApiRouteImport.update({
+  id: '/api',
+  path: '/api',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardBacktestRoute = DashboardBacktestRouteImport.update({
+  id: '/backtest',
+  path: '/backtest',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardCalendarRoute = DashboardCalendarRouteImport.update({
+  id: '/calendar',
+  path: '/calendar',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardCipIndexRoute = DashboardCipIndexRouteImport.update({
+  id: '/cip-index',
+  path: '/cip-index',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardCipOracleRoute = DashboardCipOracleRouteImport.update({
+  id: '/cip-oracle',
+  path: '/cip-oracle',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardCipSentimentRoute = DashboardCipSentimentRouteImport.update({
+  id: '/cip-sentiment',
+  path: '/cip-sentiment',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardCipStackRoute = DashboardCipStackRouteImport.update({
+  id: '/cip-stack',
+  path: '/cip-stack',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardCipxIndexRoute = DashboardCipxIndexRouteImport.update({
+  id: '/cipx-index',
+  path: '/cipx-index',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardCoverageRoute = DashboardCoverageRouteImport.update({
+  id: '/coverage',
+  path: '/coverage',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardDeckRoute = DashboardDeckRouteImport.update({
+  id: '/deck',
+  path: '/deck',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardDivergenceRoute = DashboardDivergenceRouteImport.update({
+  id: '/divergence',
+  path: '/divergence',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardExplorerRoute = DashboardExplorerRouteImport.update({
+  id: '/explorer',
+  path: '/explorer',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardGithubRoute = DashboardGithubRouteImport.update({
+  id: '/github',
+  path: '/github',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardGraphRoute = DashboardGraphRouteImport.update({
+  id: '/graph',
+  path: '/graph',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardMethodRoute = DashboardMethodRouteImport.update({
+  id: '/method',
+  path: '/method',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardNetworkRoute = DashboardNetworkRouteImport.update({
+  id: '/network',
+  path: '/network',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardOverviewRoute = DashboardOverviewRouteImport.update({
+  id: '/overview',
+  path: '/overview',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardOverviewDigitalRoute =
+  DashboardOverviewDigitalRouteImport.update({
+    id: '/overview-digital',
+    path: '/overview-digital',
+    getParentRoute: () => DashboardRoute,
+  } as any)
+const DashboardOverviewOriginalRoute =
+  DashboardOverviewOriginalRouteImport.update({
+    id: '/overview-original',
+    path: '/overview-original',
+    getParentRoute: () => DashboardRoute,
+  } as any)
+const DashboardOverviewPreviewRoute =
+  DashboardOverviewPreviewRouteImport.update({
+    id: '/overview-preview',
+    path: '/overview-preview',
+    getParentRoute: () => DashboardRoute,
+  } as any)
+const DashboardRegistryRoute = DashboardRegistryRouteImport.update({
+  id: '/registry',
+  path: '/registry',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardRewardsRoute = DashboardRewardsRouteImport.update({
+  id: '/rewards',
+  path: '/rewards',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardRoadmapRoute = DashboardRoadmapRouteImport.update({
+  id: '/roadmap',
+  path: '/roadmap',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardSearchRoute = DashboardSearchRouteImport.update({
+  id: '/search',
+  path: '/search',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardSocialRoute = DashboardSocialRouteImport.update({
+  id: '/social',
+  path: '/social',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardUniverseRoute = DashboardUniverseRouteImport.update({
+  id: '/universe',
+  path: '/universe',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardValidatorsRoute = DashboardValidatorsRouteImport.update({
+  id: '/validators',
+  path: '/validators',
+  getParentRoute: () => DashboardRoute,
+} as any)
 const ApiAgentRoute = ApiAgentRouteImport.update({
   id: '/api/agent',
   path: '/api/agent',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AppIndexRoute = AppIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => AppRoute,
+  id: '/app/',
+  path: '/app/',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const AppSplatRoute = AppSplatRouteImport.update({
-  id: '/$',
-  path: '/$',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppAnalystRoute = AppAnalystRouteImport.update({
-  id: '/analyst',
-  path: '/analyst',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppApiRoute = AppApiRouteImport.update({
-  id: '/api',
-  path: '/api',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppBacktestRoute = AppBacktestRouteImport.update({
-  id: '/backtest',
-  path: '/backtest',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppCalendarRoute = AppCalendarRouteImport.update({
-  id: '/calendar',
-  path: '/calendar',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppCipIndexRoute = AppCipIndexRouteImport.update({
-  id: '/cip-index',
-  path: '/cip-index',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppCipOracleRoute = AppCipOracleRouteImport.update({
-  id: '/cip-oracle',
-  path: '/cip-oracle',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppCipSentimentRoute = AppCipSentimentRouteImport.update({
-  id: '/cip-sentiment',
-  path: '/cip-sentiment',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppCipStackRoute = AppCipStackRouteImport.update({
-  id: '/cip-stack',
-  path: '/cip-stack',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppCipxIndexRoute = AppCipxIndexRouteImport.update({
-  id: '/cipx-index',
-  path: '/cipx-index',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppDeckRoute = AppDeckRouteImport.update({
-  id: '/deck',
-  path: '/deck',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppOverviewRoute = AppOverviewRouteImport.update({
-  id: '/overview',
-  path: '/overview',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppOverviewDigitalRoute = AppOverviewDigitalRouteImport.update({
-  id: '/overview-digital',
-  path: '/overview-digital',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppOverviewOriginalRoute = AppOverviewOriginalRouteImport.update({
-  id: '/overview-original',
-  path: '/overview-original',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppOverviewPreviewRoute = AppOverviewPreviewRouteImport.update({
-  id: '/overview-preview',
-  path: '/overview-preview',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppRegistryRoute = AppRegistryRouteImport.update({
-  id: '/registry',
-  path: '/registry',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppRewardsRoute = AppRewardsRouteImport.update({
-  id: '/rewards',
-  path: '/rewards',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppRoadmapRoute = AppRoadmapRouteImport.update({
-  id: '/roadmap',
-  path: '/roadmap',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppSearchRoute = AppSearchRouteImport.update({
-  id: '/search',
-  path: '/search',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppValidatorsRoute = AppValidatorsRouteImport.update({
-  id: '/validators',
-  path: '/validators',
-  getParentRoute: () => AppRoute,
+  id: '/app/$',
+  path: '/app/$',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const FeedSlugRoute = FeedSlugRouteImport.update({
   id: '/feed_/$slug',
   path: '/feed/$slug',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const IntelligenceSlugRoute = IntelligenceSlugRouteImport.update({
-  id: '/intelligence_/$slug',
-  path: '/intelligence/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ProjectsIndexRoute = ProjectsIndexRouteImport.update({
@@ -408,11 +431,6 @@ const ProjectsSlugRoute = ProjectsSlugRouteImport.update({
   path: '/$slug',
   getParentRoute: () => ProjectsRoute,
 } as any)
-const RewardsIndexRoute = RewardsIndexRouteImport.update({
-  id: '/rewards/',
-  path: '/rewards/',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const RewardsProgramIdRoute = RewardsProgramIdRouteImport.update({
   id: '/rewards/$programId',
   path: '/rewards/$programId',
@@ -423,11 +441,87 @@ const RewardsSubmitRoute = RewardsSubmitRouteImport.update({
   path: '/rewards/submit',
   getParentRoute: () => rootRouteImport,
 } as any)
-const SignalsV2SlugRoute = SignalsV2SlugRouteImport.update({
-  id: '/signals-v2_/$slug',
-  path: '/signals-v2/$slug',
-  getParentRoute: () => rootRouteImport,
+const DashboardAssetIdRoute = DashboardAssetIdRouteImport.update({
+  id: '/asset/$id',
+  path: '/asset/$id',
+  getParentRoute: () => DashboardRoute,
 } as any)
+const DashboardCipMediaIndexRoute = DashboardCipMediaIndexRouteImport.update({
+  id: '/cip-media/',
+  path: '/cip-media/',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardCipMediaChannelRoute =
+  DashboardCipMediaChannelRouteImport.update({
+    id: '/cip-media/$channel',
+    path: '/cip-media/$channel',
+    getParentRoute: () => DashboardRoute,
+  } as any)
+const DashboardDevelopersIndexRoute =
+  DashboardDevelopersIndexRouteImport.update({
+    id: '/developers/',
+    path: '/developers/',
+    getParentRoute: () => DashboardRoute,
+  } as any)
+const DashboardDevelopersDevIdRoute =
+  DashboardDevelopersDevIdRouteImport.update({
+    id: '/developers/$devId',
+    path: '/developers/$devId',
+    getParentRoute: () => DashboardRoute,
+  } as any)
+const DashboardIntelligenceIndexRoute =
+  DashboardIntelligenceIndexRouteImport.update({
+    id: '/intelligence/',
+    path: '/intelligence/',
+    getParentRoute: () => DashboardRoute,
+  } as any)
+const DashboardIntelligenceSlugRoute =
+  DashboardIntelligenceSlugRouteImport.update({
+    id: '/intelligence/$slug',
+    path: '/intelligence/$slug',
+    getParentRoute: () => DashboardRoute,
+  } as any)
+const DashboardResearchIndexRoute = DashboardResearchIndexRouteImport.update({
+  id: '/research/',
+  path: '/research/',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardShowcaseIndexRoute = DashboardShowcaseIndexRouteImport.update({
+  id: '/showcase/',
+  path: '/showcase/',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardSignalIndexRoute = DashboardSignalIndexRouteImport.update({
+  id: '/signal/',
+  path: '/signal/',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardSignalSlugRoute = DashboardSignalSlugRouteImport.update({
+  id: '/signal/$slug',
+  path: '/signal/$slug',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardSignalsV2IndexRoute = DashboardSignalsV2IndexRouteImport.update({
+  id: '/signals-v2/',
+  path: '/signals-v2/',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardSignalsV2SlugRoute = DashboardSignalsV2SlugRouteImport.update({
+  id: '/signals-v2/$slug',
+  path: '/signals-v2/$slug',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardSpotlightIndexRoute = DashboardSpotlightIndexRouteImport.update({
+  id: '/spotlight/',
+  path: '/spotlight/',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardWhitepapersIndexRoute =
+  DashboardWhitepapersIndexRouteImport.update({
+    id: '/whitepapers/',
+    path: '/whitepapers/',
+    getParentRoute: () => DashboardRoute,
+  } as any)
 const ApiPublicAgentProxyRoute = ApiPublicAgentProxyRouteImport.update({
   id: '/api/public/agent-proxy',
   path: '/api/public/agent-proxy',
@@ -617,91 +711,6 @@ const ApiPublicWhitepaperPdfRoute = ApiPublicWhitepaperPdfRouteImport.update({
   path: '/api/public/whitepaper-pdf',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AppAssetIdRoute = AppAssetIdRouteImport.update({
-  id: '/asset/$id',
-  path: '/asset/$id',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppCipMediaIndexRoute = AppCipMediaIndexRouteImport.update({
-  id: '/cip-media/',
-  path: '/cip-media/',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppCipMediaChannelRoute = AppCipMediaChannelRouteImport.update({
-  id: '/cip-media/$channel',
-  path: '/cip-media/$channel',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppDevelopersIndexRoute = AppDevelopersIndexRouteImport.update({
-  id: '/developers/',
-  path: '/developers/',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppDevelopersDevIdRoute = AppDevelopersDevIdRouteImport.update({
-  id: '/developers/$devId',
-  path: '/developers/$devId',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppFeedIndexRoute = AppFeedIndexRouteImport.update({
-  id: '/feed/',
-  path: '/feed/',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppFeedSlugRoute = AppFeedSlugRouteImport.update({
-  id: '/feed/$slug',
-  path: '/feed/$slug',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppIntelligenceIndexRoute = AppIntelligenceIndexRouteImport.update({
-  id: '/intelligence/',
-  path: '/intelligence/',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppIntelligenceSlugRoute = AppIntelligenceSlugRouteImport.update({
-  id: '/intelligence/$slug',
-  path: '/intelligence/$slug',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppResearchIndexRoute = AppResearchIndexRouteImport.update({
-  id: '/research/',
-  path: '/research/',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppShowcaseIndexRoute = AppShowcaseIndexRouteImport.update({
-  id: '/showcase/',
-  path: '/showcase/',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppSignalIndexRoute = AppSignalIndexRouteImport.update({
-  id: '/signal/',
-  path: '/signal/',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppSignalSlugRoute = AppSignalSlugRouteImport.update({
-  id: '/signal/$slug',
-  path: '/signal/$slug',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppSignalsV2IndexRoute = AppSignalsV2IndexRouteImport.update({
-  id: '/signals-v2/',
-  path: '/signals-v2/',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppSignalsV2SlugRoute = AppSignalsV2SlugRouteImport.update({
-  id: '/signals-v2/$slug',
-  path: '/signals-v2/$slug',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppSpotlightIndexRoute = AppSpotlightIndexRouteImport.update({
-  id: '/spotlight/',
-  path: '/spotlight/',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppWhitepapersIndexRoute = AppWhitepapersIndexRouteImport.update({
-  id: '/whitepapers/',
-  path: '/whitepapers/',
-  getParentRoute: () => AppRoute,
-} as any)
 const ApiPublicAiProxySplatRoute = ApiPublicAiProxySplatRouteImport.update({
   id: '/api/public/ai-proxy/$',
   path: '/api/public/ai-proxy/$',
@@ -787,63 +796,70 @@ const ApiPublicV1ProjectsProjectIdSourcesRoute =
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/$': typeof SplatRoute
   '/about': typeof AboutRoute
   '/api-docs': typeof ApiDocsRoute
-  '/app': typeof AppRouteWithChildren
   '/ask': typeof AskRoute
   '/blog': typeof BlogRoute
-  '/cip-index': typeof CipIndexRoute
-  '/cipx-index': typeof CipxIndexRoute
   '/community': typeof CommunityRoute
   '/deepdive': typeof DeepdiveRoute
   '/disclaimer': typeof DisclaimerRoute
   '/ecosystem': typeof EcosystemRoute
   '/feed': typeof FeedRoute
-  '/intelligence': typeof IntelligenceRoute
   '/intelligence-preview': typeof IntelligencePreviewRoute
   '/mcp': typeof McpRoute
   '/projects': typeof ProjectsRouteWithChildren
   '/proposal': typeof ProposalRoute
-  '/research': typeof ResearchRoute
   '/signal-wave': typeof SignalWaveRoute
   '/signals': typeof SignalsRoute
-  '/signals-v2': typeof SignalsV2Route
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/tour': typeof TourRoute
   '/video': typeof VideoRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
+  '/$': typeof DashboardSplatRoute
+  '/adoption': typeof DashboardAdoptionRoute
+  '/analyst': typeof DashboardAnalystRoute
+  '/api': typeof DashboardApiRoute
+  '/backtest': typeof DashboardBacktestRoute
+  '/calendar': typeof DashboardCalendarRoute
+  '/cip-index': typeof DashboardCipIndexRoute
+  '/cip-oracle': typeof DashboardCipOracleRoute
+  '/cip-sentiment': typeof DashboardCipSentimentRoute
+  '/cip-stack': typeof DashboardCipStackRoute
+  '/cipx-index': typeof DashboardCipxIndexRoute
+  '/coverage': typeof DashboardCoverageRoute
+  '/deck': typeof DashboardDeckRoute
+  '/divergence': typeof DashboardDivergenceRoute
+  '/explorer': typeof DashboardExplorerRoute
+  '/github': typeof DashboardGithubRoute
+  '/graph': typeof DashboardGraphRoute
+  '/index': typeof DashboardChar91indexChar93Route
+  '/method': typeof DashboardMethodRoute
+  '/network': typeof DashboardNetworkRoute
+  '/overview': typeof DashboardOverviewRoute
+  '/overview-digital': typeof DashboardOverviewDigitalRoute
+  '/overview-original': typeof DashboardOverviewOriginalRoute
+  '/overview-preview': typeof DashboardOverviewPreviewRoute
+  '/registry': typeof DashboardRegistryRoute
+  '/rewards': typeof DashboardRewardsRoute
+  '/roadmap': typeof DashboardRoadmapRoute
+  '/search': typeof DashboardSearchRoute
+  '/social': typeof DashboardSocialRoute
+  '/universe': typeof DashboardUniverseRoute
+  '/validators': typeof DashboardValidatorsRoute
   '/api/agent': typeof ApiAgentRoute
   '/app/$': typeof AppSplatRoute
-  '/app/analyst': typeof AppAnalystRoute
-  '/app/api': typeof AppApiRoute
-  '/app/backtest': typeof AppBacktestRoute
-  '/app/calendar': typeof AppCalendarRoute
-  '/app/cip-index': typeof AppCipIndexRoute
-  '/app/cip-oracle': typeof AppCipOracleRoute
-  '/app/cip-sentiment': typeof AppCipSentimentRoute
-  '/app/cip-stack': typeof AppCipStackRoute
-  '/app/cipx-index': typeof AppCipxIndexRoute
-  '/app/deck': typeof AppDeckRoute
-  '/app/index': typeof AppChar91indexChar93Route
-  '/app/overview': typeof AppOverviewRoute
-  '/app/overview-digital': typeof AppOverviewDigitalRoute
-  '/app/overview-original': typeof AppOverviewOriginalRoute
-  '/app/overview-preview': typeof AppOverviewPreviewRoute
-  '/app/registry': typeof AppRegistryRoute
-  '/app/rewards': typeof AppRewardsRoute
-  '/app/roadmap': typeof AppRoadmapRoute
-  '/app/search': typeof AppSearchRoute
-  '/app/validators': typeof AppValidatorsRoute
   '/feed/$slug': typeof FeedSlugRoute
-  '/intelligence/$slug': typeof IntelligenceSlugRoute
   '/projects/$slug': typeof ProjectsSlugRoute
   '/rewards/$programId': typeof RewardsProgramIdRoute
   '/rewards/submit': typeof RewardsSubmitRoute
-  '/signals-v2/$slug': typeof SignalsV2SlugRoute
   '/app/': typeof AppIndexRoute
   '/projects/': typeof ProjectsIndexRoute
-  '/rewards/': typeof RewardsIndexRoute
+  '/asset/$id': typeof DashboardAssetIdRoute
+  '/cip-media/$channel': typeof DashboardCipMediaChannelRoute
+  '/developers/$devId': typeof DashboardDevelopersDevIdRoute
+  '/intelligence/$slug': typeof DashboardIntelligenceSlugRoute
+  '/signal/$slug': typeof DashboardSignalSlugRoute
+  '/signals-v2/$slug': typeof DashboardSignalsV2SlugRoute
   '/api/public/agent-proxy': typeof ApiPublicAgentProxyRoute
   '/api/public/agents': typeof ApiPublicAgentsRoute
   '/api/public/analyst-chat': typeof ApiPublicAnalystChatRoute
@@ -881,23 +897,15 @@ export interface FileRoutesByFullPath {
   '/api/public/signals': typeof ApiPublicSignalsRoute
   '/api/public/social-publish': typeof ApiPublicSocialPublishRoute
   '/api/public/whitepaper-pdf': typeof ApiPublicWhitepaperPdfRoute
-  '/app/asset/$id': typeof AppAssetIdRoute
-  '/app/cip-media/$channel': typeof AppCipMediaChannelRoute
-  '/app/developers/$devId': typeof AppDevelopersDevIdRoute
-  '/app/feed/$slug': typeof AppFeedSlugRoute
-  '/app/intelligence/$slug': typeof AppIntelligenceSlugRoute
-  '/app/signal/$slug': typeof AppSignalSlugRoute
-  '/app/signals-v2/$slug': typeof AppSignalsV2SlugRoute
-  '/app/cip-media/': typeof AppCipMediaIndexRoute
-  '/app/developers/': typeof AppDevelopersIndexRoute
-  '/app/feed/': typeof AppFeedIndexRoute
-  '/app/intelligence/': typeof AppIntelligenceIndexRoute
-  '/app/research/': typeof AppResearchIndexRoute
-  '/app/showcase/': typeof AppShowcaseIndexRoute
-  '/app/signal/': typeof AppSignalIndexRoute
-  '/app/signals-v2/': typeof AppSignalsV2IndexRoute
-  '/app/spotlight/': typeof AppSpotlightIndexRoute
-  '/app/whitepapers/': typeof AppWhitepapersIndexRoute
+  '/cip-media/': typeof DashboardCipMediaIndexRoute
+  '/developers/': typeof DashboardDevelopersIndexRoute
+  '/intelligence/': typeof DashboardIntelligenceIndexRoute
+  '/research/': typeof DashboardResearchIndexRoute
+  '/showcase/': typeof DashboardShowcaseIndexRoute
+  '/signal/': typeof DashboardSignalIndexRoute
+  '/signals-v2/': typeof DashboardSignalsV2IndexRoute
+  '/spotlight/': typeof DashboardSpotlightIndexRoute
+  '/whitepapers/': typeof DashboardWhitepapersIndexRoute
   '/api/public/ai-proxy/$': typeof ApiPublicAiProxySplatRoute
   '/api/public/intel/collect': typeof ApiPublicIntelCollectRoute
   '/api/public/intel/discover': typeof ApiPublicIntelDiscoverRoute
@@ -916,61 +924,69 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/$': typeof SplatRoute
   '/about': typeof AboutRoute
   '/api-docs': typeof ApiDocsRoute
   '/ask': typeof AskRoute
   '/blog': typeof BlogRoute
-  '/cip-index': typeof CipIndexRoute
-  '/cipx-index': typeof CipxIndexRoute
   '/community': typeof CommunityRoute
   '/deepdive': typeof DeepdiveRoute
   '/disclaimer': typeof DisclaimerRoute
   '/ecosystem': typeof EcosystemRoute
   '/feed': typeof FeedRoute
-  '/intelligence': typeof IntelligenceRoute
   '/intelligence-preview': typeof IntelligencePreviewRoute
   '/mcp': typeof McpRoute
   '/proposal': typeof ProposalRoute
-  '/research': typeof ResearchRoute
   '/signal-wave': typeof SignalWaveRoute
   '/signals': typeof SignalsRoute
-  '/signals-v2': typeof SignalsV2Route
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/tour': typeof TourRoute
   '/video': typeof VideoRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
+  '/$': typeof DashboardSplatRoute
+  '/adoption': typeof DashboardAdoptionRoute
+  '/analyst': typeof DashboardAnalystRoute
+  '/api': typeof DashboardApiRoute
+  '/backtest': typeof DashboardBacktestRoute
+  '/calendar': typeof DashboardCalendarRoute
+  '/cip-index': typeof DashboardCipIndexRoute
+  '/cip-oracle': typeof DashboardCipOracleRoute
+  '/cip-sentiment': typeof DashboardCipSentimentRoute
+  '/cip-stack': typeof DashboardCipStackRoute
+  '/cipx-index': typeof DashboardCipxIndexRoute
+  '/coverage': typeof DashboardCoverageRoute
+  '/deck': typeof DashboardDeckRoute
+  '/divergence': typeof DashboardDivergenceRoute
+  '/explorer': typeof DashboardExplorerRoute
+  '/github': typeof DashboardGithubRoute
+  '/graph': typeof DashboardGraphRoute
+  '/index': typeof DashboardChar91indexChar93Route
+  '/method': typeof DashboardMethodRoute
+  '/network': typeof DashboardNetworkRoute
+  '/overview': typeof DashboardOverviewRoute
+  '/overview-digital': typeof DashboardOverviewDigitalRoute
+  '/overview-original': typeof DashboardOverviewOriginalRoute
+  '/overview-preview': typeof DashboardOverviewPreviewRoute
+  '/registry': typeof DashboardRegistryRoute
+  '/rewards': typeof DashboardRewardsRoute
+  '/roadmap': typeof DashboardRoadmapRoute
+  '/search': typeof DashboardSearchRoute
+  '/social': typeof DashboardSocialRoute
+  '/universe': typeof DashboardUniverseRoute
+  '/validators': typeof DashboardValidatorsRoute
   '/api/agent': typeof ApiAgentRoute
   '/app/$': typeof AppSplatRoute
-  '/app/analyst': typeof AppAnalystRoute
-  '/app/api': typeof AppApiRoute
-  '/app/backtest': typeof AppBacktestRoute
-  '/app/calendar': typeof AppCalendarRoute
-  '/app/cip-index': typeof AppCipIndexRoute
-  '/app/cip-oracle': typeof AppCipOracleRoute
-  '/app/cip-sentiment': typeof AppCipSentimentRoute
-  '/app/cip-stack': typeof AppCipStackRoute
-  '/app/cipx-index': typeof AppCipxIndexRoute
-  '/app/deck': typeof AppDeckRoute
-  '/app/index': typeof AppChar91indexChar93Route
-  '/app/overview': typeof AppOverviewRoute
-  '/app/overview-digital': typeof AppOverviewDigitalRoute
-  '/app/overview-original': typeof AppOverviewOriginalRoute
-  '/app/overview-preview': typeof AppOverviewPreviewRoute
-  '/app/registry': typeof AppRegistryRoute
-  '/app/rewards': typeof AppRewardsRoute
-  '/app/roadmap': typeof AppRoadmapRoute
-  '/app/search': typeof AppSearchRoute
-  '/app/validators': typeof AppValidatorsRoute
   '/feed/$slug': typeof FeedSlugRoute
-  '/intelligence/$slug': typeof IntelligenceSlugRoute
   '/projects/$slug': typeof ProjectsSlugRoute
   '/rewards/$programId': typeof RewardsProgramIdRoute
   '/rewards/submit': typeof RewardsSubmitRoute
-  '/signals-v2/$slug': typeof SignalsV2SlugRoute
   '/app': typeof AppIndexRoute
   '/projects': typeof ProjectsIndexRoute
-  '/rewards': typeof RewardsIndexRoute
+  '/asset/$id': typeof DashboardAssetIdRoute
+  '/cip-media/$channel': typeof DashboardCipMediaChannelRoute
+  '/developers/$devId': typeof DashboardDevelopersDevIdRoute
+  '/intelligence/$slug': typeof DashboardIntelligenceSlugRoute
+  '/signal/$slug': typeof DashboardSignalSlugRoute
+  '/signals-v2/$slug': typeof DashboardSignalsV2SlugRoute
   '/api/public/agent-proxy': typeof ApiPublicAgentProxyRoute
   '/api/public/agents': typeof ApiPublicAgentsRoute
   '/api/public/analyst-chat': typeof ApiPublicAnalystChatRoute
@@ -1008,23 +1024,15 @@ export interface FileRoutesByTo {
   '/api/public/signals': typeof ApiPublicSignalsRoute
   '/api/public/social-publish': typeof ApiPublicSocialPublishRoute
   '/api/public/whitepaper-pdf': typeof ApiPublicWhitepaperPdfRoute
-  '/app/asset/$id': typeof AppAssetIdRoute
-  '/app/cip-media/$channel': typeof AppCipMediaChannelRoute
-  '/app/developers/$devId': typeof AppDevelopersDevIdRoute
-  '/app/feed/$slug': typeof AppFeedSlugRoute
-  '/app/intelligence/$slug': typeof AppIntelligenceSlugRoute
-  '/app/signal/$slug': typeof AppSignalSlugRoute
-  '/app/signals-v2/$slug': typeof AppSignalsV2SlugRoute
-  '/app/cip-media': typeof AppCipMediaIndexRoute
-  '/app/developers': typeof AppDevelopersIndexRoute
-  '/app/feed': typeof AppFeedIndexRoute
-  '/app/intelligence': typeof AppIntelligenceIndexRoute
-  '/app/research': typeof AppResearchIndexRoute
-  '/app/showcase': typeof AppShowcaseIndexRoute
-  '/app/signal': typeof AppSignalIndexRoute
-  '/app/signals-v2': typeof AppSignalsV2IndexRoute
-  '/app/spotlight': typeof AppSpotlightIndexRoute
-  '/app/whitepapers': typeof AppWhitepapersIndexRoute
+  '/cip-media': typeof DashboardCipMediaIndexRoute
+  '/developers': typeof DashboardDevelopersIndexRoute
+  '/intelligence': typeof DashboardIntelligenceIndexRoute
+  '/research': typeof DashboardResearchIndexRoute
+  '/showcase': typeof DashboardShowcaseIndexRoute
+  '/signal': typeof DashboardSignalIndexRoute
+  '/signals-v2': typeof DashboardSignalsV2IndexRoute
+  '/spotlight': typeof DashboardSpotlightIndexRoute
+  '/whitepapers': typeof DashboardWhitepapersIndexRoute
   '/api/public/ai-proxy/$': typeof ApiPublicAiProxySplatRoute
   '/api/public/intel/collect': typeof ApiPublicIntelCollectRoute
   '/api/public/intel/discover': typeof ApiPublicIntelDiscoverRoute
@@ -1044,63 +1052,71 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/$': typeof SplatRoute
+  '/_dashboard': typeof DashboardRouteWithChildren
   '/about': typeof AboutRoute
   '/api-docs': typeof ApiDocsRoute
-  '/app': typeof AppRouteWithChildren
   '/ask': typeof AskRoute
   '/blog': typeof BlogRoute
-  '/cip-index': typeof CipIndexRoute
-  '/cipx-index': typeof CipxIndexRoute
   '/community': typeof CommunityRoute
   '/deepdive': typeof DeepdiveRoute
   '/disclaimer': typeof DisclaimerRoute
   '/ecosystem': typeof EcosystemRoute
   '/feed': typeof FeedRoute
-  '/intelligence': typeof IntelligenceRoute
   '/intelligence-preview': typeof IntelligencePreviewRoute
   '/mcp': typeof McpRoute
   '/projects': typeof ProjectsRouteWithChildren
   '/proposal': typeof ProposalRoute
-  '/research': typeof ResearchRoute
   '/signal-wave': typeof SignalWaveRoute
   '/signals': typeof SignalsRoute
-  '/signals-v2': typeof SignalsV2Route
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/tour': typeof TourRoute
   '/video': typeof VideoRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
+  '/_dashboard/$': typeof DashboardSplatRoute
+  '/_dashboard/adoption': typeof DashboardAdoptionRoute
+  '/_dashboard/analyst': typeof DashboardAnalystRoute
+  '/_dashboard/api': typeof DashboardApiRoute
+  '/_dashboard/backtest': typeof DashboardBacktestRoute
+  '/_dashboard/calendar': typeof DashboardCalendarRoute
+  '/_dashboard/cip-index': typeof DashboardCipIndexRoute
+  '/_dashboard/cip-oracle': typeof DashboardCipOracleRoute
+  '/_dashboard/cip-sentiment': typeof DashboardCipSentimentRoute
+  '/_dashboard/cip-stack': typeof DashboardCipStackRoute
+  '/_dashboard/cipx-index': typeof DashboardCipxIndexRoute
+  '/_dashboard/coverage': typeof DashboardCoverageRoute
+  '/_dashboard/deck': typeof DashboardDeckRoute
+  '/_dashboard/divergence': typeof DashboardDivergenceRoute
+  '/_dashboard/explorer': typeof DashboardExplorerRoute
+  '/_dashboard/github': typeof DashboardGithubRoute
+  '/_dashboard/graph': typeof DashboardGraphRoute
+  '/_dashboard/index': typeof DashboardChar91indexChar93Route
+  '/_dashboard/method': typeof DashboardMethodRoute
+  '/_dashboard/network': typeof DashboardNetworkRoute
+  '/_dashboard/overview': typeof DashboardOverviewRoute
+  '/_dashboard/overview-digital': typeof DashboardOverviewDigitalRoute
+  '/_dashboard/overview-original': typeof DashboardOverviewOriginalRoute
+  '/_dashboard/overview-preview': typeof DashboardOverviewPreviewRoute
+  '/_dashboard/registry': typeof DashboardRegistryRoute
+  '/_dashboard/rewards': typeof DashboardRewardsRoute
+  '/_dashboard/roadmap': typeof DashboardRoadmapRoute
+  '/_dashboard/search': typeof DashboardSearchRoute
+  '/_dashboard/social': typeof DashboardSocialRoute
+  '/_dashboard/universe': typeof DashboardUniverseRoute
+  '/_dashboard/validators': typeof DashboardValidatorsRoute
   '/api/agent': typeof ApiAgentRoute
   '/app/$': typeof AppSplatRoute
-  '/app/analyst': typeof AppAnalystRoute
-  '/app/api': typeof AppApiRoute
-  '/app/backtest': typeof AppBacktestRoute
-  '/app/calendar': typeof AppCalendarRoute
-  '/app/cip-index': typeof AppCipIndexRoute
-  '/app/cip-oracle': typeof AppCipOracleRoute
-  '/app/cip-sentiment': typeof AppCipSentimentRoute
-  '/app/cip-stack': typeof AppCipStackRoute
-  '/app/cipx-index': typeof AppCipxIndexRoute
-  '/app/deck': typeof AppDeckRoute
-  '/app/index': typeof AppChar91indexChar93Route
-  '/app/overview': typeof AppOverviewRoute
-  '/app/overview-digital': typeof AppOverviewDigitalRoute
-  '/app/overview-original': typeof AppOverviewOriginalRoute
-  '/app/overview-preview': typeof AppOverviewPreviewRoute
-  '/app/registry': typeof AppRegistryRoute
-  '/app/rewards': typeof AppRewardsRoute
-  '/app/roadmap': typeof AppRoadmapRoute
-  '/app/search': typeof AppSearchRoute
-  '/app/validators': typeof AppValidatorsRoute
   '/feed_/$slug': typeof FeedSlugRoute
-  '/intelligence_/$slug': typeof IntelligenceSlugRoute
   '/projects/$slug': typeof ProjectsSlugRoute
   '/rewards/$programId': typeof RewardsProgramIdRoute
   '/rewards/submit': typeof RewardsSubmitRoute
-  '/signals-v2_/$slug': typeof SignalsV2SlugRoute
   '/app/': typeof AppIndexRoute
   '/projects/': typeof ProjectsIndexRoute
-  '/rewards/': typeof RewardsIndexRoute
+  '/_dashboard/asset/$id': typeof DashboardAssetIdRoute
+  '/_dashboard/cip-media/$channel': typeof DashboardCipMediaChannelRoute
+  '/_dashboard/developers/$devId': typeof DashboardDevelopersDevIdRoute
+  '/_dashboard/intelligence/$slug': typeof DashboardIntelligenceSlugRoute
+  '/_dashboard/signal/$slug': typeof DashboardSignalSlugRoute
+  '/_dashboard/signals-v2/$slug': typeof DashboardSignalsV2SlugRoute
   '/api/public/agent-proxy': typeof ApiPublicAgentProxyRoute
   '/api/public/agents': typeof ApiPublicAgentsRoute
   '/api/public/analyst-chat': typeof ApiPublicAnalystChatRoute
@@ -1138,23 +1154,15 @@ export interface FileRoutesById {
   '/api/public/signals': typeof ApiPublicSignalsRoute
   '/api/public/social-publish': typeof ApiPublicSocialPublishRoute
   '/api/public/whitepaper-pdf': typeof ApiPublicWhitepaperPdfRoute
-  '/app/asset/$id': typeof AppAssetIdRoute
-  '/app/cip-media/$channel': typeof AppCipMediaChannelRoute
-  '/app/developers/$devId': typeof AppDevelopersDevIdRoute
-  '/app/feed/$slug': typeof AppFeedSlugRoute
-  '/app/intelligence/$slug': typeof AppIntelligenceSlugRoute
-  '/app/signal/$slug': typeof AppSignalSlugRoute
-  '/app/signals-v2/$slug': typeof AppSignalsV2SlugRoute
-  '/app/cip-media/': typeof AppCipMediaIndexRoute
-  '/app/developers/': typeof AppDevelopersIndexRoute
-  '/app/feed/': typeof AppFeedIndexRoute
-  '/app/intelligence/': typeof AppIntelligenceIndexRoute
-  '/app/research/': typeof AppResearchIndexRoute
-  '/app/showcase/': typeof AppShowcaseIndexRoute
-  '/app/signal/': typeof AppSignalIndexRoute
-  '/app/signals-v2/': typeof AppSignalsV2IndexRoute
-  '/app/spotlight/': typeof AppSpotlightIndexRoute
-  '/app/whitepapers/': typeof AppWhitepapersIndexRoute
+  '/_dashboard/cip-media/': typeof DashboardCipMediaIndexRoute
+  '/_dashboard/developers/': typeof DashboardDevelopersIndexRoute
+  '/_dashboard/intelligence/': typeof DashboardIntelligenceIndexRoute
+  '/_dashboard/research/': typeof DashboardResearchIndexRoute
+  '/_dashboard/showcase/': typeof DashboardShowcaseIndexRoute
+  '/_dashboard/signal/': typeof DashboardSignalIndexRoute
+  '/_dashboard/signals-v2/': typeof DashboardSignalsV2IndexRoute
+  '/_dashboard/spotlight/': typeof DashboardSpotlightIndexRoute
+  '/_dashboard/whitepapers/': typeof DashboardWhitepapersIndexRoute
   '/api/public/ai-proxy/$': typeof ApiPublicAiProxySplatRoute
   '/api/public/intel/collect': typeof ApiPublicIntelCollectRoute
   '/api/public/intel/discover': typeof ApiPublicIntelDiscoverRoute
@@ -1175,63 +1183,70 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
-    | '/$'
     | '/about'
     | '/api-docs'
-    | '/app'
     | '/ask'
     | '/blog'
-    | '/cip-index'
-    | '/cipx-index'
     | '/community'
     | '/deepdive'
     | '/disclaimer'
     | '/ecosystem'
     | '/feed'
-    | '/intelligence'
     | '/intelligence-preview'
     | '/mcp'
     | '/projects'
     | '/proposal'
-    | '/research'
     | '/signal-wave'
     | '/signals'
-    | '/signals-v2'
     | '/sitemap.xml'
     | '/tour'
     | '/video'
     | '/.well-known/oauth-protected-resource'
+    | '/$'
+    | '/adoption'
+    | '/analyst'
+    | '/api'
+    | '/backtest'
+    | '/calendar'
+    | '/cip-index'
+    | '/cip-oracle'
+    | '/cip-sentiment'
+    | '/cip-stack'
+    | '/cipx-index'
+    | '/coverage'
+    | '/deck'
+    | '/divergence'
+    | '/explorer'
+    | '/github'
+    | '/graph'
+    | '/index'
+    | '/method'
+    | '/network'
+    | '/overview'
+    | '/overview-digital'
+    | '/overview-original'
+    | '/overview-preview'
+    | '/registry'
+    | '/rewards'
+    | '/roadmap'
+    | '/search'
+    | '/social'
+    | '/universe'
+    | '/validators'
     | '/api/agent'
     | '/app/$'
-    | '/app/analyst'
-    | '/app/api'
-    | '/app/backtest'
-    | '/app/calendar'
-    | '/app/cip-index'
-    | '/app/cip-oracle'
-    | '/app/cip-sentiment'
-    | '/app/cip-stack'
-    | '/app/cipx-index'
-    | '/app/deck'
-    | '/app/index'
-    | '/app/overview'
-    | '/app/overview-digital'
-    | '/app/overview-original'
-    | '/app/overview-preview'
-    | '/app/registry'
-    | '/app/rewards'
-    | '/app/roadmap'
-    | '/app/search'
-    | '/app/validators'
     | '/feed/$slug'
-    | '/intelligence/$slug'
     | '/projects/$slug'
     | '/rewards/$programId'
     | '/rewards/submit'
-    | '/signals-v2/$slug'
     | '/app/'
     | '/projects/'
-    | '/rewards/'
+    | '/asset/$id'
+    | '/cip-media/$channel'
+    | '/developers/$devId'
+    | '/intelligence/$slug'
+    | '/signal/$slug'
+    | '/signals-v2/$slug'
     | '/api/public/agent-proxy'
     | '/api/public/agents'
     | '/api/public/analyst-chat'
@@ -1269,23 +1284,15 @@ export interface FileRouteTypes {
     | '/api/public/signals'
     | '/api/public/social-publish'
     | '/api/public/whitepaper-pdf'
-    | '/app/asset/$id'
-    | '/app/cip-media/$channel'
-    | '/app/developers/$devId'
-    | '/app/feed/$slug'
-    | '/app/intelligence/$slug'
-    | '/app/signal/$slug'
-    | '/app/signals-v2/$slug'
-    | '/app/cip-media/'
-    | '/app/developers/'
-    | '/app/feed/'
-    | '/app/intelligence/'
-    | '/app/research/'
-    | '/app/showcase/'
-    | '/app/signal/'
-    | '/app/signals-v2/'
-    | '/app/spotlight/'
-    | '/app/whitepapers/'
+    | '/cip-media/'
+    | '/developers/'
+    | '/intelligence/'
+    | '/research/'
+    | '/showcase/'
+    | '/signal/'
+    | '/signals-v2/'
+    | '/spotlight/'
+    | '/whitepapers/'
     | '/api/public/ai-proxy/$'
     | '/api/public/intel/collect'
     | '/api/public/intel/discover'
@@ -1304,61 +1311,69 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
-    | '/$'
     | '/about'
     | '/api-docs'
     | '/ask'
     | '/blog'
-    | '/cip-index'
-    | '/cipx-index'
     | '/community'
     | '/deepdive'
     | '/disclaimer'
     | '/ecosystem'
     | '/feed'
-    | '/intelligence'
     | '/intelligence-preview'
     | '/mcp'
     | '/proposal'
-    | '/research'
     | '/signal-wave'
     | '/signals'
-    | '/signals-v2'
     | '/sitemap.xml'
     | '/tour'
     | '/video'
     | '/.well-known/oauth-protected-resource'
+    | '/$'
+    | '/adoption'
+    | '/analyst'
+    | '/api'
+    | '/backtest'
+    | '/calendar'
+    | '/cip-index'
+    | '/cip-oracle'
+    | '/cip-sentiment'
+    | '/cip-stack'
+    | '/cipx-index'
+    | '/coverage'
+    | '/deck'
+    | '/divergence'
+    | '/explorer'
+    | '/github'
+    | '/graph'
+    | '/index'
+    | '/method'
+    | '/network'
+    | '/overview'
+    | '/overview-digital'
+    | '/overview-original'
+    | '/overview-preview'
+    | '/registry'
+    | '/rewards'
+    | '/roadmap'
+    | '/search'
+    | '/social'
+    | '/universe'
+    | '/validators'
     | '/api/agent'
     | '/app/$'
-    | '/app/analyst'
-    | '/app/api'
-    | '/app/backtest'
-    | '/app/calendar'
-    | '/app/cip-index'
-    | '/app/cip-oracle'
-    | '/app/cip-sentiment'
-    | '/app/cip-stack'
-    | '/app/cipx-index'
-    | '/app/deck'
-    | '/app/index'
-    | '/app/overview'
-    | '/app/overview-digital'
-    | '/app/overview-original'
-    | '/app/overview-preview'
-    | '/app/registry'
-    | '/app/rewards'
-    | '/app/roadmap'
-    | '/app/search'
-    | '/app/validators'
     | '/feed/$slug'
-    | '/intelligence/$slug'
     | '/projects/$slug'
     | '/rewards/$programId'
     | '/rewards/submit'
-    | '/signals-v2/$slug'
     | '/app'
     | '/projects'
-    | '/rewards'
+    | '/asset/$id'
+    | '/cip-media/$channel'
+    | '/developers/$devId'
+    | '/intelligence/$slug'
+    | '/signal/$slug'
+    | '/signals-v2/$slug'
     | '/api/public/agent-proxy'
     | '/api/public/agents'
     | '/api/public/analyst-chat'
@@ -1396,23 +1411,15 @@ export interface FileRouteTypes {
     | '/api/public/signals'
     | '/api/public/social-publish'
     | '/api/public/whitepaper-pdf'
-    | '/app/asset/$id'
-    | '/app/cip-media/$channel'
-    | '/app/developers/$devId'
-    | '/app/feed/$slug'
-    | '/app/intelligence/$slug'
-    | '/app/signal/$slug'
-    | '/app/signals-v2/$slug'
-    | '/app/cip-media'
-    | '/app/developers'
-    | '/app/feed'
-    | '/app/intelligence'
-    | '/app/research'
-    | '/app/showcase'
-    | '/app/signal'
-    | '/app/signals-v2'
-    | '/app/spotlight'
-    | '/app/whitepapers'
+    | '/cip-media'
+    | '/developers'
+    | '/intelligence'
+    | '/research'
+    | '/showcase'
+    | '/signal'
+    | '/signals-v2'
+    | '/spotlight'
+    | '/whitepapers'
     | '/api/public/ai-proxy/$'
     | '/api/public/intel/collect'
     | '/api/public/intel/discover'
@@ -1431,63 +1438,71 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
-    | '/$'
+    | '/_dashboard'
     | '/about'
     | '/api-docs'
-    | '/app'
     | '/ask'
     | '/blog'
-    | '/cip-index'
-    | '/cipx-index'
     | '/community'
     | '/deepdive'
     | '/disclaimer'
     | '/ecosystem'
     | '/feed'
-    | '/intelligence'
     | '/intelligence-preview'
     | '/mcp'
     | '/projects'
     | '/proposal'
-    | '/research'
     | '/signal-wave'
     | '/signals'
-    | '/signals-v2'
     | '/sitemap.xml'
     | '/tour'
     | '/video'
     | '/.well-known/oauth-protected-resource'
+    | '/_dashboard/$'
+    | '/_dashboard/adoption'
+    | '/_dashboard/analyst'
+    | '/_dashboard/api'
+    | '/_dashboard/backtest'
+    | '/_dashboard/calendar'
+    | '/_dashboard/cip-index'
+    | '/_dashboard/cip-oracle'
+    | '/_dashboard/cip-sentiment'
+    | '/_dashboard/cip-stack'
+    | '/_dashboard/cipx-index'
+    | '/_dashboard/coverage'
+    | '/_dashboard/deck'
+    | '/_dashboard/divergence'
+    | '/_dashboard/explorer'
+    | '/_dashboard/github'
+    | '/_dashboard/graph'
+    | '/_dashboard/index'
+    | '/_dashboard/method'
+    | '/_dashboard/network'
+    | '/_dashboard/overview'
+    | '/_dashboard/overview-digital'
+    | '/_dashboard/overview-original'
+    | '/_dashboard/overview-preview'
+    | '/_dashboard/registry'
+    | '/_dashboard/rewards'
+    | '/_dashboard/roadmap'
+    | '/_dashboard/search'
+    | '/_dashboard/social'
+    | '/_dashboard/universe'
+    | '/_dashboard/validators'
     | '/api/agent'
     | '/app/$'
-    | '/app/analyst'
-    | '/app/api'
-    | '/app/backtest'
-    | '/app/calendar'
-    | '/app/cip-index'
-    | '/app/cip-oracle'
-    | '/app/cip-sentiment'
-    | '/app/cip-stack'
-    | '/app/cipx-index'
-    | '/app/deck'
-    | '/app/index'
-    | '/app/overview'
-    | '/app/overview-digital'
-    | '/app/overview-original'
-    | '/app/overview-preview'
-    | '/app/registry'
-    | '/app/rewards'
-    | '/app/roadmap'
-    | '/app/search'
-    | '/app/validators'
     | '/feed_/$slug'
-    | '/intelligence_/$slug'
     | '/projects/$slug'
     | '/rewards/$programId'
     | '/rewards/submit'
-    | '/signals-v2_/$slug'
     | '/app/'
     | '/projects/'
-    | '/rewards/'
+    | '/_dashboard/asset/$id'
+    | '/_dashboard/cip-media/$channel'
+    | '/_dashboard/developers/$devId'
+    | '/_dashboard/intelligence/$slug'
+    | '/_dashboard/signal/$slug'
+    | '/_dashboard/signals-v2/$slug'
     | '/api/public/agent-proxy'
     | '/api/public/agents'
     | '/api/public/analyst-chat'
@@ -1525,23 +1540,15 @@ export interface FileRouteTypes {
     | '/api/public/signals'
     | '/api/public/social-publish'
     | '/api/public/whitepaper-pdf'
-    | '/app/asset/$id'
-    | '/app/cip-media/$channel'
-    | '/app/developers/$devId'
-    | '/app/feed/$slug'
-    | '/app/intelligence/$slug'
-    | '/app/signal/$slug'
-    | '/app/signals-v2/$slug'
-    | '/app/cip-media/'
-    | '/app/developers/'
-    | '/app/feed/'
-    | '/app/intelligence/'
-    | '/app/research/'
-    | '/app/showcase/'
-    | '/app/signal/'
-    | '/app/signals-v2/'
-    | '/app/spotlight/'
-    | '/app/whitepapers/'
+    | '/_dashboard/cip-media/'
+    | '/_dashboard/developers/'
+    | '/_dashboard/intelligence/'
+    | '/_dashboard/research/'
+    | '/_dashboard/showcase/'
+    | '/_dashboard/signal/'
+    | '/_dashboard/signals-v2/'
+    | '/_dashboard/spotlight/'
+    | '/_dashboard/whitepapers/'
     | '/api/public/ai-proxy/$'
     | '/api/public/intel/collect'
     | '/api/public/intel/discover'
@@ -1561,39 +1568,32 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  SplatRoute: typeof SplatRoute
+  DashboardRoute: typeof DashboardRouteWithChildren
   AboutRoute: typeof AboutRoute
   ApiDocsRoute: typeof ApiDocsRoute
-  AppRoute: typeof AppRouteWithChildren
   AskRoute: typeof AskRoute
   BlogRoute: typeof BlogRoute
-  CipIndexRoute: typeof CipIndexRoute
-  CipxIndexRoute: typeof CipxIndexRoute
   CommunityRoute: typeof CommunityRoute
   DeepdiveRoute: typeof DeepdiveRoute
   DisclaimerRoute: typeof DisclaimerRoute
   EcosystemRoute: typeof EcosystemRoute
   FeedRoute: typeof FeedRoute
-  IntelligenceRoute: typeof IntelligenceRoute
   IntelligencePreviewRoute: typeof IntelligencePreviewRoute
   McpRoute: typeof McpRoute
   ProjectsRoute: typeof ProjectsRouteWithChildren
   ProposalRoute: typeof ProposalRoute
-  ResearchRoute: typeof ResearchRoute
   SignalWaveRoute: typeof SignalWaveRoute
   SignalsRoute: typeof SignalsRoute
-  SignalsV2Route: typeof SignalsV2Route
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TourRoute: typeof TourRoute
   VideoRoute: typeof VideoRoute
   Char91DotwellKnownChar93OauthProtectedResourceRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   ApiAgentRoute: typeof ApiAgentRoute
+  AppSplatRoute: typeof AppSplatRoute
   FeedSlugRoute: typeof FeedSlugRoute
-  IntelligenceSlugRoute: typeof IntelligenceSlugRoute
   RewardsProgramIdRoute: typeof RewardsProgramIdRoute
   RewardsSubmitRoute: typeof RewardsSubmitRoute
-  SignalsV2SlugRoute: typeof SignalsV2SlugRoute
-  RewardsIndexRoute: typeof RewardsIndexRoute
+  AppIndexRoute: typeof AppIndexRoute
   ApiPublicAgentProxyRoute: typeof ApiPublicAgentProxyRoute
   ApiPublicAgentsRoute: typeof ApiPublicAgentsRoute
   ApiPublicAnalystChatRoute: typeof ApiPublicAnalystChatRoute
@@ -1657,11 +1657,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/$': {
-      id: '/$'
-      path: '/$'
-      fullPath: '/$'
-      preLoaderRoute: typeof SplatRouteImport
+    '/_dashboard': {
+      id: '/_dashboard'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof DashboardRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/about': {
@@ -1678,13 +1678,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiDocsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/app': {
-      id: '/app'
-      path: '/app'
-      fullPath: '/app'
-      preLoaderRoute: typeof AppRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/ask': {
       id: '/ask'
       path: '/ask'
@@ -1697,20 +1690,6 @@ declare module '@tanstack/react-router' {
       path: '/blog'
       fullPath: '/blog'
       preLoaderRoute: typeof BlogRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/cip-index': {
-      id: '/cip-index'
-      path: '/cip-index'
-      fullPath: '/cip-index'
-      preLoaderRoute: typeof CipIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/cipx-index': {
-      id: '/cipx-index'
-      path: '/cipx-index'
-      fullPath: '/cipx-index'
-      preLoaderRoute: typeof CipxIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/community': {
@@ -1748,13 +1727,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FeedRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/intelligence': {
-      id: '/intelligence'
-      path: '/intelligence'
-      fullPath: '/intelligence'
-      preLoaderRoute: typeof IntelligenceRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/intelligence-preview': {
       id: '/intelligence-preview'
       path: '/intelligence-preview'
@@ -1783,13 +1755,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProposalRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/research': {
-      id: '/research'
-      path: '/research'
-      fullPath: '/research'
-      preLoaderRoute: typeof ResearchRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/signal-wave': {
       id: '/signal-wave'
       path: '/signal-wave'
@@ -1802,13 +1767,6 @@ declare module '@tanstack/react-router' {
       path: '/signals'
       fullPath: '/signals'
       preLoaderRoute: typeof SignalsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/signals-v2': {
-      id: '/signals-v2'
-      path: '/signals-v2'
-      fullPath: '/signals-v2'
-      preLoaderRoute: typeof SignalsV2RouteImport
       parentRoute: typeof rootRouteImport
     }
     '/sitemap.xml': {
@@ -1832,12 +1790,12 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof VideoRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/app/index': {
-      id: '/app/index'
+    '/_dashboard/index': {
+      id: '/_dashboard/index'
       path: '/index'
-      fullPath: '/app/index'
-      preLoaderRoute: typeof AppChar91indexChar93RouteImport
-      parentRoute: typeof AppRoute
+      fullPath: '/index'
+      preLoaderRoute: typeof DashboardChar91indexChar93RouteImport
+      parentRoute: typeof DashboardRoute
     }
     '/.well-known/oauth-protected-resource': {
       id: '/.well-known/oauth-protected-resource'
@@ -1845,6 +1803,216 @@ declare module '@tanstack/react-router' {
       fullPath: '/.well-known/oauth-protected-resource'
       preLoaderRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/_dashboard/$': {
+      id: '/_dashboard/$'
+      path: '/$'
+      fullPath: '/$'
+      preLoaderRoute: typeof DashboardSplatRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/_dashboard/adoption': {
+      id: '/_dashboard/adoption'
+      path: '/adoption'
+      fullPath: '/adoption'
+      preLoaderRoute: typeof DashboardAdoptionRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/_dashboard/analyst': {
+      id: '/_dashboard/analyst'
+      path: '/analyst'
+      fullPath: '/analyst'
+      preLoaderRoute: typeof DashboardAnalystRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/_dashboard/api': {
+      id: '/_dashboard/api'
+      path: '/api'
+      fullPath: '/api'
+      preLoaderRoute: typeof DashboardApiRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/_dashboard/backtest': {
+      id: '/_dashboard/backtest'
+      path: '/backtest'
+      fullPath: '/backtest'
+      preLoaderRoute: typeof DashboardBacktestRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/_dashboard/calendar': {
+      id: '/_dashboard/calendar'
+      path: '/calendar'
+      fullPath: '/calendar'
+      preLoaderRoute: typeof DashboardCalendarRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/_dashboard/cip-index': {
+      id: '/_dashboard/cip-index'
+      path: '/cip-index'
+      fullPath: '/cip-index'
+      preLoaderRoute: typeof DashboardCipIndexRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/_dashboard/cip-oracle': {
+      id: '/_dashboard/cip-oracle'
+      path: '/cip-oracle'
+      fullPath: '/cip-oracle'
+      preLoaderRoute: typeof DashboardCipOracleRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/_dashboard/cip-sentiment': {
+      id: '/_dashboard/cip-sentiment'
+      path: '/cip-sentiment'
+      fullPath: '/cip-sentiment'
+      preLoaderRoute: typeof DashboardCipSentimentRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/_dashboard/cip-stack': {
+      id: '/_dashboard/cip-stack'
+      path: '/cip-stack'
+      fullPath: '/cip-stack'
+      preLoaderRoute: typeof DashboardCipStackRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/_dashboard/cipx-index': {
+      id: '/_dashboard/cipx-index'
+      path: '/cipx-index'
+      fullPath: '/cipx-index'
+      preLoaderRoute: typeof DashboardCipxIndexRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/_dashboard/coverage': {
+      id: '/_dashboard/coverage'
+      path: '/coverage'
+      fullPath: '/coverage'
+      preLoaderRoute: typeof DashboardCoverageRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/_dashboard/deck': {
+      id: '/_dashboard/deck'
+      path: '/deck'
+      fullPath: '/deck'
+      preLoaderRoute: typeof DashboardDeckRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/_dashboard/divergence': {
+      id: '/_dashboard/divergence'
+      path: '/divergence'
+      fullPath: '/divergence'
+      preLoaderRoute: typeof DashboardDivergenceRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/_dashboard/explorer': {
+      id: '/_dashboard/explorer'
+      path: '/explorer'
+      fullPath: '/explorer'
+      preLoaderRoute: typeof DashboardExplorerRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/_dashboard/github': {
+      id: '/_dashboard/github'
+      path: '/github'
+      fullPath: '/github'
+      preLoaderRoute: typeof DashboardGithubRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/_dashboard/graph': {
+      id: '/_dashboard/graph'
+      path: '/graph'
+      fullPath: '/graph'
+      preLoaderRoute: typeof DashboardGraphRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/_dashboard/method': {
+      id: '/_dashboard/method'
+      path: '/method'
+      fullPath: '/method'
+      preLoaderRoute: typeof DashboardMethodRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/_dashboard/network': {
+      id: '/_dashboard/network'
+      path: '/network'
+      fullPath: '/network'
+      preLoaderRoute: typeof DashboardNetworkRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/_dashboard/overview': {
+      id: '/_dashboard/overview'
+      path: '/overview'
+      fullPath: '/overview'
+      preLoaderRoute: typeof DashboardOverviewRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/_dashboard/overview-digital': {
+      id: '/_dashboard/overview-digital'
+      path: '/overview-digital'
+      fullPath: '/overview-digital'
+      preLoaderRoute: typeof DashboardOverviewDigitalRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/_dashboard/overview-original': {
+      id: '/_dashboard/overview-original'
+      path: '/overview-original'
+      fullPath: '/overview-original'
+      preLoaderRoute: typeof DashboardOverviewOriginalRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/_dashboard/overview-preview': {
+      id: '/_dashboard/overview-preview'
+      path: '/overview-preview'
+      fullPath: '/overview-preview'
+      preLoaderRoute: typeof DashboardOverviewPreviewRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/_dashboard/registry': {
+      id: '/_dashboard/registry'
+      path: '/registry'
+      fullPath: '/registry'
+      preLoaderRoute: typeof DashboardRegistryRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/_dashboard/rewards': {
+      id: '/_dashboard/rewards'
+      path: '/rewards'
+      fullPath: '/rewards'
+      preLoaderRoute: typeof DashboardRewardsRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/_dashboard/roadmap': {
+      id: '/_dashboard/roadmap'
+      path: '/roadmap'
+      fullPath: '/roadmap'
+      preLoaderRoute: typeof DashboardRoadmapRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/_dashboard/search': {
+      id: '/_dashboard/search'
+      path: '/search'
+      fullPath: '/search'
+      preLoaderRoute: typeof DashboardSearchRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/_dashboard/social': {
+      id: '/_dashboard/social'
+      path: '/social'
+      fullPath: '/social'
+      preLoaderRoute: typeof DashboardSocialRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/_dashboard/universe': {
+      id: '/_dashboard/universe'
+      path: '/universe'
+      fullPath: '/universe'
+      preLoaderRoute: typeof DashboardUniverseRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/_dashboard/validators': {
+      id: '/_dashboard/validators'
+      path: '/validators'
+      fullPath: '/validators'
+      preLoaderRoute: typeof DashboardValidatorsRouteImport
+      parentRoute: typeof DashboardRoute
     }
     '/api/agent': {
       id: '/api/agent'
@@ -1855,163 +2023,23 @@ declare module '@tanstack/react-router' {
     }
     '/app/': {
       id: '/app/'
-      path: '/'
+      path: '/app'
       fullPath: '/app/'
       preLoaderRoute: typeof AppIndexRouteImport
-      parentRoute: typeof AppRoute
+      parentRoute: typeof rootRouteImport
     }
     '/app/$': {
       id: '/app/$'
-      path: '/$'
+      path: '/app/$'
       fullPath: '/app/$'
       preLoaderRoute: typeof AppSplatRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/app/analyst': {
-      id: '/app/analyst'
-      path: '/analyst'
-      fullPath: '/app/analyst'
-      preLoaderRoute: typeof AppAnalystRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/app/api': {
-      id: '/app/api'
-      path: '/api'
-      fullPath: '/app/api'
-      preLoaderRoute: typeof AppApiRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/app/backtest': {
-      id: '/app/backtest'
-      path: '/backtest'
-      fullPath: '/app/backtest'
-      preLoaderRoute: typeof AppBacktestRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/app/calendar': {
-      id: '/app/calendar'
-      path: '/calendar'
-      fullPath: '/app/calendar'
-      preLoaderRoute: typeof AppCalendarRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/app/cip-index': {
-      id: '/app/cip-index'
-      path: '/cip-index'
-      fullPath: '/app/cip-index'
-      preLoaderRoute: typeof AppCipIndexRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/app/cip-oracle': {
-      id: '/app/cip-oracle'
-      path: '/cip-oracle'
-      fullPath: '/app/cip-oracle'
-      preLoaderRoute: typeof AppCipOracleRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/app/cip-sentiment': {
-      id: '/app/cip-sentiment'
-      path: '/cip-sentiment'
-      fullPath: '/app/cip-sentiment'
-      preLoaderRoute: typeof AppCipSentimentRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/app/cip-stack': {
-      id: '/app/cip-stack'
-      path: '/cip-stack'
-      fullPath: '/app/cip-stack'
-      preLoaderRoute: typeof AppCipStackRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/app/cipx-index': {
-      id: '/app/cipx-index'
-      path: '/cipx-index'
-      fullPath: '/app/cipx-index'
-      preLoaderRoute: typeof AppCipxIndexRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/app/deck': {
-      id: '/app/deck'
-      path: '/deck'
-      fullPath: '/app/deck'
-      preLoaderRoute: typeof AppDeckRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/app/overview': {
-      id: '/app/overview'
-      path: '/overview'
-      fullPath: '/app/overview'
-      preLoaderRoute: typeof AppOverviewRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/app/overview-digital': {
-      id: '/app/overview-digital'
-      path: '/overview-digital'
-      fullPath: '/app/overview-digital'
-      preLoaderRoute: typeof AppOverviewDigitalRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/app/overview-original': {
-      id: '/app/overview-original'
-      path: '/overview-original'
-      fullPath: '/app/overview-original'
-      preLoaderRoute: typeof AppOverviewOriginalRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/app/overview-preview': {
-      id: '/app/overview-preview'
-      path: '/overview-preview'
-      fullPath: '/app/overview-preview'
-      preLoaderRoute: typeof AppOverviewPreviewRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/app/registry': {
-      id: '/app/registry'
-      path: '/registry'
-      fullPath: '/app/registry'
-      preLoaderRoute: typeof AppRegistryRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/app/rewards': {
-      id: '/app/rewards'
-      path: '/rewards'
-      fullPath: '/app/rewards'
-      preLoaderRoute: typeof AppRewardsRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/app/roadmap': {
-      id: '/app/roadmap'
-      path: '/roadmap'
-      fullPath: '/app/roadmap'
-      preLoaderRoute: typeof AppRoadmapRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/app/search': {
-      id: '/app/search'
-      path: '/search'
-      fullPath: '/app/search'
-      preLoaderRoute: typeof AppSearchRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/app/validators': {
-      id: '/app/validators'
-      path: '/validators'
-      fullPath: '/app/validators'
-      preLoaderRoute: typeof AppValidatorsRouteImport
-      parentRoute: typeof AppRoute
+      parentRoute: typeof rootRouteImport
     }
     '/feed_/$slug': {
       id: '/feed_/$slug'
       path: '/feed/$slug'
       fullPath: '/feed/$slug'
       preLoaderRoute: typeof FeedSlugRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/intelligence_/$slug': {
-      id: '/intelligence_/$slug'
-      path: '/intelligence/$slug'
-      fullPath: '/intelligence/$slug'
-      preLoaderRoute: typeof IntelligenceSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/projects/': {
@@ -2028,13 +2056,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProjectsSlugRouteImport
       parentRoute: typeof ProjectsRoute
     }
-    '/rewards/': {
-      id: '/rewards/'
-      path: '/rewards'
-      fullPath: '/rewards/'
-      preLoaderRoute: typeof RewardsIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/rewards/$programId': {
       id: '/rewards/$programId'
       path: '/rewards/$programId'
@@ -2049,12 +2070,110 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RewardsSubmitRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/signals-v2_/$slug': {
-      id: '/signals-v2_/$slug'
+    '/_dashboard/asset/$id': {
+      id: '/_dashboard/asset/$id'
+      path: '/asset/$id'
+      fullPath: '/asset/$id'
+      preLoaderRoute: typeof DashboardAssetIdRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/_dashboard/cip-media/': {
+      id: '/_dashboard/cip-media/'
+      path: '/cip-media'
+      fullPath: '/cip-media/'
+      preLoaderRoute: typeof DashboardCipMediaIndexRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/_dashboard/cip-media/$channel': {
+      id: '/_dashboard/cip-media/$channel'
+      path: '/cip-media/$channel'
+      fullPath: '/cip-media/$channel'
+      preLoaderRoute: typeof DashboardCipMediaChannelRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/_dashboard/developers/': {
+      id: '/_dashboard/developers/'
+      path: '/developers'
+      fullPath: '/developers/'
+      preLoaderRoute: typeof DashboardDevelopersIndexRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/_dashboard/developers/$devId': {
+      id: '/_dashboard/developers/$devId'
+      path: '/developers/$devId'
+      fullPath: '/developers/$devId'
+      preLoaderRoute: typeof DashboardDevelopersDevIdRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/_dashboard/intelligence/': {
+      id: '/_dashboard/intelligence/'
+      path: '/intelligence'
+      fullPath: '/intelligence/'
+      preLoaderRoute: typeof DashboardIntelligenceIndexRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/_dashboard/intelligence/$slug': {
+      id: '/_dashboard/intelligence/$slug'
+      path: '/intelligence/$slug'
+      fullPath: '/intelligence/$slug'
+      preLoaderRoute: typeof DashboardIntelligenceSlugRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/_dashboard/research/': {
+      id: '/_dashboard/research/'
+      path: '/research'
+      fullPath: '/research/'
+      preLoaderRoute: typeof DashboardResearchIndexRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/_dashboard/showcase/': {
+      id: '/_dashboard/showcase/'
+      path: '/showcase'
+      fullPath: '/showcase/'
+      preLoaderRoute: typeof DashboardShowcaseIndexRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/_dashboard/signal/': {
+      id: '/_dashboard/signal/'
+      path: '/signal'
+      fullPath: '/signal/'
+      preLoaderRoute: typeof DashboardSignalIndexRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/_dashboard/signal/$slug': {
+      id: '/_dashboard/signal/$slug'
+      path: '/signal/$slug'
+      fullPath: '/signal/$slug'
+      preLoaderRoute: typeof DashboardSignalSlugRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/_dashboard/signals-v2/': {
+      id: '/_dashboard/signals-v2/'
+      path: '/signals-v2'
+      fullPath: '/signals-v2/'
+      preLoaderRoute: typeof DashboardSignalsV2IndexRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/_dashboard/signals-v2/$slug': {
+      id: '/_dashboard/signals-v2/$slug'
       path: '/signals-v2/$slug'
       fullPath: '/signals-v2/$slug'
-      preLoaderRoute: typeof SignalsV2SlugRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof DashboardSignalsV2SlugRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/_dashboard/spotlight/': {
+      id: '/_dashboard/spotlight/'
+      path: '/spotlight'
+      fullPath: '/spotlight/'
+      preLoaderRoute: typeof DashboardSpotlightIndexRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/_dashboard/whitepapers/': {
+      id: '/_dashboard/whitepapers/'
+      path: '/whitepapers'
+      fullPath: '/whitepapers/'
+      preLoaderRoute: typeof DashboardWhitepapersIndexRouteImport
+      parentRoute: typeof DashboardRoute
     }
     '/api/public/agent-proxy': {
       id: '/api/public/agent-proxy'
@@ -2315,125 +2434,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicWhitepaperPdfRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/app/asset/$id': {
-      id: '/app/asset/$id'
-      path: '/asset/$id'
-      fullPath: '/app/asset/$id'
-      preLoaderRoute: typeof AppAssetIdRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/app/cip-media/': {
-      id: '/app/cip-media/'
-      path: '/cip-media'
-      fullPath: '/app/cip-media/'
-      preLoaderRoute: typeof AppCipMediaIndexRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/app/cip-media/$channel': {
-      id: '/app/cip-media/$channel'
-      path: '/cip-media/$channel'
-      fullPath: '/app/cip-media/$channel'
-      preLoaderRoute: typeof AppCipMediaChannelRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/app/developers/': {
-      id: '/app/developers/'
-      path: '/developers'
-      fullPath: '/app/developers/'
-      preLoaderRoute: typeof AppDevelopersIndexRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/app/developers/$devId': {
-      id: '/app/developers/$devId'
-      path: '/developers/$devId'
-      fullPath: '/app/developers/$devId'
-      preLoaderRoute: typeof AppDevelopersDevIdRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/app/feed/': {
-      id: '/app/feed/'
-      path: '/feed'
-      fullPath: '/app/feed/'
-      preLoaderRoute: typeof AppFeedIndexRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/app/feed/$slug': {
-      id: '/app/feed/$slug'
-      path: '/feed/$slug'
-      fullPath: '/app/feed/$slug'
-      preLoaderRoute: typeof AppFeedSlugRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/app/intelligence/': {
-      id: '/app/intelligence/'
-      path: '/intelligence'
-      fullPath: '/app/intelligence/'
-      preLoaderRoute: typeof AppIntelligenceIndexRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/app/intelligence/$slug': {
-      id: '/app/intelligence/$slug'
-      path: '/intelligence/$slug'
-      fullPath: '/app/intelligence/$slug'
-      preLoaderRoute: typeof AppIntelligenceSlugRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/app/research/': {
-      id: '/app/research/'
-      path: '/research'
-      fullPath: '/app/research/'
-      preLoaderRoute: typeof AppResearchIndexRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/app/showcase/': {
-      id: '/app/showcase/'
-      path: '/showcase'
-      fullPath: '/app/showcase/'
-      preLoaderRoute: typeof AppShowcaseIndexRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/app/signal/': {
-      id: '/app/signal/'
-      path: '/signal'
-      fullPath: '/app/signal/'
-      preLoaderRoute: typeof AppSignalIndexRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/app/signal/$slug': {
-      id: '/app/signal/$slug'
-      path: '/signal/$slug'
-      fullPath: '/app/signal/$slug'
-      preLoaderRoute: typeof AppSignalSlugRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/app/signals-v2/': {
-      id: '/app/signals-v2/'
-      path: '/signals-v2'
-      fullPath: '/app/signals-v2/'
-      preLoaderRoute: typeof AppSignalsV2IndexRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/app/signals-v2/$slug': {
-      id: '/app/signals-v2/$slug'
-      path: '/signals-v2/$slug'
-      fullPath: '/app/signals-v2/$slug'
-      preLoaderRoute: typeof AppSignalsV2SlugRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/app/spotlight/': {
-      id: '/app/spotlight/'
-      path: '/spotlight'
-      fullPath: '/app/spotlight/'
-      preLoaderRoute: typeof AppSpotlightIndexRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/app/whitepapers/': {
-      id: '/app/whitepapers/'
-      path: '/whitepapers'
-      fullPath: '/app/whitepapers/'
-      preLoaderRoute: typeof AppWhitepapersIndexRouteImport
-      parentRoute: typeof AppRoute
-    }
     '/api/public/ai-proxy/$': {
       id: '/api/public/ai-proxy/$'
       path: '/api/public/ai-proxy/$'
@@ -2542,91 +2542,107 @@ declare module '@tanstack/react-router' {
   }
 }
 
-interface AppRouteChildren {
-  AppSplatRoute: typeof AppSplatRoute
-  AppAnalystRoute: typeof AppAnalystRoute
-  AppApiRoute: typeof AppApiRoute
-  AppBacktestRoute: typeof AppBacktestRoute
-  AppCalendarRoute: typeof AppCalendarRoute
-  AppCipIndexRoute: typeof AppCipIndexRoute
-  AppCipOracleRoute: typeof AppCipOracleRoute
-  AppCipSentimentRoute: typeof AppCipSentimentRoute
-  AppCipStackRoute: typeof AppCipStackRoute
-  AppCipxIndexRoute: typeof AppCipxIndexRoute
-  AppDeckRoute: typeof AppDeckRoute
-  AppChar91indexChar93Route: typeof AppChar91indexChar93Route
-  AppOverviewRoute: typeof AppOverviewRoute
-  AppOverviewDigitalRoute: typeof AppOverviewDigitalRoute
-  AppOverviewOriginalRoute: typeof AppOverviewOriginalRoute
-  AppOverviewPreviewRoute: typeof AppOverviewPreviewRoute
-  AppRegistryRoute: typeof AppRegistryRoute
-  AppRewardsRoute: typeof AppRewardsRoute
-  AppRoadmapRoute: typeof AppRoadmapRoute
-  AppSearchRoute: typeof AppSearchRoute
-  AppValidatorsRoute: typeof AppValidatorsRoute
-  AppIndexRoute: typeof AppIndexRoute
-  AppAssetIdRoute: typeof AppAssetIdRoute
-  AppCipMediaChannelRoute: typeof AppCipMediaChannelRoute
-  AppDevelopersDevIdRoute: typeof AppDevelopersDevIdRoute
-  AppFeedSlugRoute: typeof AppFeedSlugRoute
-  AppIntelligenceSlugRoute: typeof AppIntelligenceSlugRoute
-  AppSignalSlugRoute: typeof AppSignalSlugRoute
-  AppSignalsV2SlugRoute: typeof AppSignalsV2SlugRoute
-  AppCipMediaIndexRoute: typeof AppCipMediaIndexRoute
-  AppDevelopersIndexRoute: typeof AppDevelopersIndexRoute
-  AppFeedIndexRoute: typeof AppFeedIndexRoute
-  AppIntelligenceIndexRoute: typeof AppIntelligenceIndexRoute
-  AppResearchIndexRoute: typeof AppResearchIndexRoute
-  AppShowcaseIndexRoute: typeof AppShowcaseIndexRoute
-  AppSignalIndexRoute: typeof AppSignalIndexRoute
-  AppSignalsV2IndexRoute: typeof AppSignalsV2IndexRoute
-  AppSpotlightIndexRoute: typeof AppSpotlightIndexRoute
-  AppWhitepapersIndexRoute: typeof AppWhitepapersIndexRoute
+interface DashboardRouteChildren {
+  DashboardSplatRoute: typeof DashboardSplatRoute
+  DashboardAdoptionRoute: typeof DashboardAdoptionRoute
+  DashboardAnalystRoute: typeof DashboardAnalystRoute
+  DashboardApiRoute: typeof DashboardApiRoute
+  DashboardBacktestRoute: typeof DashboardBacktestRoute
+  DashboardCalendarRoute: typeof DashboardCalendarRoute
+  DashboardCipIndexRoute: typeof DashboardCipIndexRoute
+  DashboardCipOracleRoute: typeof DashboardCipOracleRoute
+  DashboardCipSentimentRoute: typeof DashboardCipSentimentRoute
+  DashboardCipStackRoute: typeof DashboardCipStackRoute
+  DashboardCipxIndexRoute: typeof DashboardCipxIndexRoute
+  DashboardCoverageRoute: typeof DashboardCoverageRoute
+  DashboardDeckRoute: typeof DashboardDeckRoute
+  DashboardDivergenceRoute: typeof DashboardDivergenceRoute
+  DashboardExplorerRoute: typeof DashboardExplorerRoute
+  DashboardGithubRoute: typeof DashboardGithubRoute
+  DashboardGraphRoute: typeof DashboardGraphRoute
+  DashboardChar91indexChar93Route: typeof DashboardChar91indexChar93Route
+  DashboardMethodRoute: typeof DashboardMethodRoute
+  DashboardNetworkRoute: typeof DashboardNetworkRoute
+  DashboardOverviewRoute: typeof DashboardOverviewRoute
+  DashboardOverviewDigitalRoute: typeof DashboardOverviewDigitalRoute
+  DashboardOverviewOriginalRoute: typeof DashboardOverviewOriginalRoute
+  DashboardOverviewPreviewRoute: typeof DashboardOverviewPreviewRoute
+  DashboardRegistryRoute: typeof DashboardRegistryRoute
+  DashboardRewardsRoute: typeof DashboardRewardsRoute
+  DashboardRoadmapRoute: typeof DashboardRoadmapRoute
+  DashboardSearchRoute: typeof DashboardSearchRoute
+  DashboardSocialRoute: typeof DashboardSocialRoute
+  DashboardUniverseRoute: typeof DashboardUniverseRoute
+  DashboardValidatorsRoute: typeof DashboardValidatorsRoute
+  DashboardAssetIdRoute: typeof DashboardAssetIdRoute
+  DashboardCipMediaChannelRoute: typeof DashboardCipMediaChannelRoute
+  DashboardDevelopersDevIdRoute: typeof DashboardDevelopersDevIdRoute
+  DashboardIntelligenceSlugRoute: typeof DashboardIntelligenceSlugRoute
+  DashboardSignalSlugRoute: typeof DashboardSignalSlugRoute
+  DashboardSignalsV2SlugRoute: typeof DashboardSignalsV2SlugRoute
+  DashboardCipMediaIndexRoute: typeof DashboardCipMediaIndexRoute
+  DashboardDevelopersIndexRoute: typeof DashboardDevelopersIndexRoute
+  DashboardIntelligenceIndexRoute: typeof DashboardIntelligenceIndexRoute
+  DashboardResearchIndexRoute: typeof DashboardResearchIndexRoute
+  DashboardShowcaseIndexRoute: typeof DashboardShowcaseIndexRoute
+  DashboardSignalIndexRoute: typeof DashboardSignalIndexRoute
+  DashboardSignalsV2IndexRoute: typeof DashboardSignalsV2IndexRoute
+  DashboardSpotlightIndexRoute: typeof DashboardSpotlightIndexRoute
+  DashboardWhitepapersIndexRoute: typeof DashboardWhitepapersIndexRoute
 }
 
-const AppRouteChildren: AppRouteChildren = {
-  AppSplatRoute: AppSplatRoute,
-  AppAnalystRoute: AppAnalystRoute,
-  AppApiRoute: AppApiRoute,
-  AppBacktestRoute: AppBacktestRoute,
-  AppCalendarRoute: AppCalendarRoute,
-  AppCipIndexRoute: AppCipIndexRoute,
-  AppCipOracleRoute: AppCipOracleRoute,
-  AppCipSentimentRoute: AppCipSentimentRoute,
-  AppCipStackRoute: AppCipStackRoute,
-  AppCipxIndexRoute: AppCipxIndexRoute,
-  AppDeckRoute: AppDeckRoute,
-  AppChar91indexChar93Route: AppChar91indexChar93Route,
-  AppOverviewRoute: AppOverviewRoute,
-  AppOverviewDigitalRoute: AppOverviewDigitalRoute,
-  AppOverviewOriginalRoute: AppOverviewOriginalRoute,
-  AppOverviewPreviewRoute: AppOverviewPreviewRoute,
-  AppRegistryRoute: AppRegistryRoute,
-  AppRewardsRoute: AppRewardsRoute,
-  AppRoadmapRoute: AppRoadmapRoute,
-  AppSearchRoute: AppSearchRoute,
-  AppValidatorsRoute: AppValidatorsRoute,
-  AppIndexRoute: AppIndexRoute,
-  AppAssetIdRoute: AppAssetIdRoute,
-  AppCipMediaChannelRoute: AppCipMediaChannelRoute,
-  AppDevelopersDevIdRoute: AppDevelopersDevIdRoute,
-  AppFeedSlugRoute: AppFeedSlugRoute,
-  AppIntelligenceSlugRoute: AppIntelligenceSlugRoute,
-  AppSignalSlugRoute: AppSignalSlugRoute,
-  AppSignalsV2SlugRoute: AppSignalsV2SlugRoute,
-  AppCipMediaIndexRoute: AppCipMediaIndexRoute,
-  AppDevelopersIndexRoute: AppDevelopersIndexRoute,
-  AppFeedIndexRoute: AppFeedIndexRoute,
-  AppIntelligenceIndexRoute: AppIntelligenceIndexRoute,
-  AppResearchIndexRoute: AppResearchIndexRoute,
-  AppShowcaseIndexRoute: AppShowcaseIndexRoute,
-  AppSignalIndexRoute: AppSignalIndexRoute,
-  AppSignalsV2IndexRoute: AppSignalsV2IndexRoute,
-  AppSpotlightIndexRoute: AppSpotlightIndexRoute,
-  AppWhitepapersIndexRoute: AppWhitepapersIndexRoute,
+const DashboardRouteChildren: DashboardRouteChildren = {
+  DashboardSplatRoute: DashboardSplatRoute,
+  DashboardAdoptionRoute: DashboardAdoptionRoute,
+  DashboardAnalystRoute: DashboardAnalystRoute,
+  DashboardApiRoute: DashboardApiRoute,
+  DashboardBacktestRoute: DashboardBacktestRoute,
+  DashboardCalendarRoute: DashboardCalendarRoute,
+  DashboardCipIndexRoute: DashboardCipIndexRoute,
+  DashboardCipOracleRoute: DashboardCipOracleRoute,
+  DashboardCipSentimentRoute: DashboardCipSentimentRoute,
+  DashboardCipStackRoute: DashboardCipStackRoute,
+  DashboardCipxIndexRoute: DashboardCipxIndexRoute,
+  DashboardCoverageRoute: DashboardCoverageRoute,
+  DashboardDeckRoute: DashboardDeckRoute,
+  DashboardDivergenceRoute: DashboardDivergenceRoute,
+  DashboardExplorerRoute: DashboardExplorerRoute,
+  DashboardGithubRoute: DashboardGithubRoute,
+  DashboardGraphRoute: DashboardGraphRoute,
+  DashboardChar91indexChar93Route: DashboardChar91indexChar93Route,
+  DashboardMethodRoute: DashboardMethodRoute,
+  DashboardNetworkRoute: DashboardNetworkRoute,
+  DashboardOverviewRoute: DashboardOverviewRoute,
+  DashboardOverviewDigitalRoute: DashboardOverviewDigitalRoute,
+  DashboardOverviewOriginalRoute: DashboardOverviewOriginalRoute,
+  DashboardOverviewPreviewRoute: DashboardOverviewPreviewRoute,
+  DashboardRegistryRoute: DashboardRegistryRoute,
+  DashboardRewardsRoute: DashboardRewardsRoute,
+  DashboardRoadmapRoute: DashboardRoadmapRoute,
+  DashboardSearchRoute: DashboardSearchRoute,
+  DashboardSocialRoute: DashboardSocialRoute,
+  DashboardUniverseRoute: DashboardUniverseRoute,
+  DashboardValidatorsRoute: DashboardValidatorsRoute,
+  DashboardAssetIdRoute: DashboardAssetIdRoute,
+  DashboardCipMediaChannelRoute: DashboardCipMediaChannelRoute,
+  DashboardDevelopersDevIdRoute: DashboardDevelopersDevIdRoute,
+  DashboardIntelligenceSlugRoute: DashboardIntelligenceSlugRoute,
+  DashboardSignalSlugRoute: DashboardSignalSlugRoute,
+  DashboardSignalsV2SlugRoute: DashboardSignalsV2SlugRoute,
+  DashboardCipMediaIndexRoute: DashboardCipMediaIndexRoute,
+  DashboardDevelopersIndexRoute: DashboardDevelopersIndexRoute,
+  DashboardIntelligenceIndexRoute: DashboardIntelligenceIndexRoute,
+  DashboardResearchIndexRoute: DashboardResearchIndexRoute,
+  DashboardShowcaseIndexRoute: DashboardShowcaseIndexRoute,
+  DashboardSignalIndexRoute: DashboardSignalIndexRoute,
+  DashboardSignalsV2IndexRoute: DashboardSignalsV2IndexRoute,
+  DashboardSpotlightIndexRoute: DashboardSpotlightIndexRoute,
+  DashboardWhitepapersIndexRoute: DashboardWhitepapersIndexRoute,
 }
 
-const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)
+const DashboardRouteWithChildren = DashboardRoute._addFileChildren(
+  DashboardRouteChildren,
+)
 
 interface ProjectsRouteChildren {
   ProjectsSlugRoute: typeof ProjectsSlugRoute
@@ -2644,40 +2660,33 @@ const ProjectsRouteWithChildren = ProjectsRoute._addFileChildren(
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  SplatRoute: SplatRoute,
+  DashboardRoute: DashboardRouteWithChildren,
   AboutRoute: AboutRoute,
   ApiDocsRoute: ApiDocsRoute,
-  AppRoute: AppRouteWithChildren,
   AskRoute: AskRoute,
   BlogRoute: BlogRoute,
-  CipIndexRoute: CipIndexRoute,
-  CipxIndexRoute: CipxIndexRoute,
   CommunityRoute: CommunityRoute,
   DeepdiveRoute: DeepdiveRoute,
   DisclaimerRoute: DisclaimerRoute,
   EcosystemRoute: EcosystemRoute,
   FeedRoute: FeedRoute,
-  IntelligenceRoute: IntelligenceRoute,
   IntelligencePreviewRoute: IntelligencePreviewRoute,
   McpRoute: McpRoute,
   ProjectsRoute: ProjectsRouteWithChildren,
   ProposalRoute: ProposalRoute,
-  ResearchRoute: ResearchRoute,
   SignalWaveRoute: SignalWaveRoute,
   SignalsRoute: SignalsRoute,
-  SignalsV2Route: SignalsV2Route,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   TourRoute: TourRoute,
   VideoRoute: VideoRoute,
   Char91DotwellKnownChar93OauthProtectedResourceRoute:
     Char91DotwellKnownChar93OauthProtectedResourceRoute,
   ApiAgentRoute: ApiAgentRoute,
+  AppSplatRoute: AppSplatRoute,
   FeedSlugRoute: FeedSlugRoute,
-  IntelligenceSlugRoute: IntelligenceSlugRoute,
   RewardsProgramIdRoute: RewardsProgramIdRoute,
   RewardsSubmitRoute: RewardsSubmitRoute,
-  SignalsV2SlugRoute: SignalsV2SlugRoute,
-  RewardsIndexRoute: RewardsIndexRoute,
+  AppIndexRoute: AppIndexRoute,
   ApiPublicAgentProxyRoute: ApiPublicAgentProxyRoute,
   ApiPublicAgentsRoute: ApiPublicAgentsRoute,
   ApiPublicAnalystChatRoute: ApiPublicAnalystChatRoute,

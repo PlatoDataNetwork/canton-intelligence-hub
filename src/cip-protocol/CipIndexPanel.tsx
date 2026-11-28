@@ -12,7 +12,7 @@ export function CipSummaryCard() {
     <div className="text-4xl font-bold tabular-nums">1,000.00</div>
     <p className="text-sm text-muted-foreground">50% Canton Coin · 29 ecosystem assets · Daily reset at 00:00 UTC</p>
     <p className="text-xs text-muted-foreground">Inception 19 November 2026, 10:34 UTC · base 1,000 · No simulated performance history</p>
-    <Button asChild variant="outline" size="sm" className="mt-auto self-start"><Link to="/app/index">View CIPX Index <ArrowUpRight className="w-4 h-4 ml-2" /></Link></Button>
+    <Button asChild variant="outline" size="sm" className="mt-auto self-start"><Link to="/index">View CIPX Index <ArrowUpRight className="w-4 h-4 ml-2" /></Link></Button>
   </div>;
 }
 
@@ -41,7 +41,7 @@ export default function CipIndexPanel() {
         <pre className="overflow-x-auto bg-muted p-4 rounded-md text-xs">I(d) = I(d−1) × [0.50 × P(CC,d)/P(CC,d−1) + (0.50/N) × Σ P(i,d)/P(i,d−1)]</pre>
         <p>Value yesterday’s holdings before resetting the weights. If any held asset lacks a price, pause the reset, retain the previous units and record the skipped day; never mark it to zero.</p>
         <p>A 10% rise in CC with all ecosystem assets unchanged moves the index from 1,000 to 1,050 (+5%). Fees, slippage, taxes, custody costs and staking yield are excluded.</p>
-        <Button asChild variant="outline"><Link to="/app/whitepapers"><BookOpen className="w-4 h-4 mr-2" /> Read the full whitepaper</Link></Button>
+        <Button asChild variant="outline"><Link to="/whitepapers"><BookOpen className="w-4 h-4 mr-2" /> Read the full whitepaper</Link></Button>
       </TabsContent>
     </Tabs>
     <section className="border-t border-border pt-6 space-y-4">

@@ -50,7 +50,7 @@ export function VoucherModal({ projectId, onClose }: { projectId: string; onClos
   const auth = async (e: React.FormEvent) => {
     e.preventDefault(); setBusy(true); setErr("");
     const r = mode === "up"
-      ? await supabase.auth.signUp({ email, password: pw, options: { emailRedirectTo: `${window.location.origin}/app/registry` } })
+      ? await supabase.auth.signUp({ email, password: pw, options: { emailRedirectTo: `${window.location.origin}/registry` } })
       : await supabase.auth.signInWithPassword({ email, password: pw });
     setBusy(false);
     if (r.error) {

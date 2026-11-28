@@ -8,7 +8,7 @@ import { useSaved } from "@/rewards/useSaved";
 export const Route = createFileRoute("/rewards/$programId")({
   loader: ({ params }) => { const p = PROGRAMS.find((x) => x.id === params.programId); if (!p) throw notFound(); return p; },
   head: ({ loaderData }) => meta(loaderData ? `${loaderData.title} | Infiniti Rewards` : "Program | Infiniti Rewards", loaderData?.about.slice(0, 155) ?? "Canton ecosystem reward program."),
-  notFoundComponent: () => <RewardsShell><div className="rw"><p>Program not found. <Link to="/app/rewards">Back to Rewards</Link></p></div></RewardsShell>,
+  notFoundComponent: () => <RewardsShell><div className="rw"><p>Program not found. <Link to="/rewards">Back to Rewards</Link></p></div></RewardsShell>,
   component: Detail,
 });
 
@@ -17,7 +17,7 @@ function Detail() {
   return (
     <RewardsShell savedCount={Object.keys(saved).length}>
       <div className="rw" style={{ maxWidth: 900 }}>
-        <Link to="/app/rewards" style={{ fontSize: 14, opacity: .7 }}>← All programs</Link>
+        <Link to="/rewards" style={{ fontSize: 14, opacity: .7 }}>← All programs</Link>
         <section className="rw-hero" style={{ marginTop: 16 }}>
           <div className="rw-eyebrow">{p.category} · {p.company}</div>
           <h1 style={{ fontSize: 36 }}>{p.title}</h1>

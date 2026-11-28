@@ -6,6 +6,7 @@ import {
   createRootRouteWithContext,
   useRouter,
   useLocation,
+  useMatches,
   HeadContent,
   Scripts,
   type ErrorComponentProps,
@@ -143,12 +144,13 @@ function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const { pathname } = useLocation();
   const clean = pathname.replace(/\/$/, "") || "/";
-  const isSite = SITE_PATHS.has(clean) || clean.startsWith("/feed/") || clean.startsWith("/feed/") || clean.startsWith("/projects/") || clean.startsWith("/rewards/") || clean.startsWith("/signals-v2/");
+  const dashboard = useMatches().some((match) => match.routeId === "/_dashboard");
+  const isSite = !dashboard && (SITE_PATHS.has(clean) || clean.startsWith("/feed/") || clean.startsWith("/feed/") || clean.startsWith("/projects/") || clean.startsWith("/rewards/") || clean.startsWith("/signals-v2/"));
 
   const bare = clean === "/signal-wave";
   // rewards.canton.w3ai.io opens the in-app Rewards page.
   useEffect(() => {
-    if (location.hostname.startsWith("rewards.") && clean === "/") location.replace("/app/rewards");
+    if (location.hostname.startsWith("rewards.") && clean === "/") location.replace("/rewards");
   }, [clean]);
 
   if (bare) {

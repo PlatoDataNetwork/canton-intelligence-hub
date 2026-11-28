@@ -171,7 +171,7 @@ export function ResearchArchive({ items, title = "Infiniti Research.", lede = "L
           </>);
           return hrefFor
             ? <a key={x.id} className={cls} href={hrefFor(x)}>{inner}</a>
-            : <Link key={x.id} className={cls} to="/app/$" params={{ _splat: `${base}/${x.id}` }}>{inner}</Link>;
+            : <Link key={x.id} className={cls} to="/$" params={{ _splat: `${base}/${x.id}` }}>{inner}</Link>;
         })}
       </div>
       {!shown.length && <p className="ra-lede">Nothing matched. Try a shorter word or clear a filter.</p>}

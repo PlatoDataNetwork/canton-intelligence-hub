@@ -1,3 +1,4 @@
+import { dashboardHref } from "@/lib/dashboard-path";
 import type { AtlasData, Metric, Ranking } from './data';
 
 /** "1,234" -> 1234, "95.9" -> 95.9, "—"/"" -> null. Never invents a zero. */
@@ -7,11 +8,11 @@ export function parseFigure(text: string | null | undefined): number | null {
   return Number(clean);
 }
 
-/** Legacy "#/registry?util=x" or onclick "CIH.hash='#/x'" -> "/app/registry?util=x". */
+/** Legacy "#/registry?util=x" or onclick "CIH.hash='#/x'" -> "/registry?util=x". */
 export function toAppHref(raw: string | null | undefined): string | undefined {
   if (!raw) return undefined;
   const m = raw.match(/#\/([^'"]*)/);
-  if (m) return '/app/' + m[1];
+  if (m) return dashboardHref(m[1] ?? "");
   return raw.startsWith('http') ? raw : undefined;
 }
 
@@ -59,7 +60,7 @@ export function readOverview(view: Element): AtlasData | null {
     }),
     modules: Array.from(live?.querySelectorAll('tr.row') ?? []).map((r) => {
       const td = r.querySelectorAll('td'); const status = text(td[1]);
-      return { label: text(td[0]), status, available: status === 'Live', description: text(td[2]), href: toAppHref(r.getAttribute('onclick')) ?? '/app' };
+      return { label: text(td[0]), status, available: status === 'Live', description: text(td[2]), href: toAppHref(r.getAttribute('onclick')) ?? '/overview' };
     }),
   };
 }

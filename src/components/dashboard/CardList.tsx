@@ -27,7 +27,7 @@ export function CardList({ eyebrow, title, lede, items, label }: { eyebrow: stri
       </div>
       <div className="rs-grid">
         {shown.map((x) => (
-          <Link key={x.id} className="rs-card" to="/app/$" params={{ _splat: `research/${x.id}` }}>
+          <Link key={x.id} className="rs-card" to="/$" params={{ _splat: `research/${x.id}` }}>
             <span className="rs-kind">{x.kind}</span>
             <h2>{x.title}</h2>
             <p>{x.desc}</p>

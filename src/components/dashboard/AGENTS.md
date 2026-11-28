@@ -1,3 +1,5 @@
 # Dashboard routing
 
-- Signal routes use /app/signal and signal-path.ts translates legacy feed hash paths; retain old dashboard redirects and public /feed/<slug> readers so shared links keep working.
+- Dashboard content lives under the pathless `_dashboard` layout; `dashboard-path.ts` translates canonical root URLs and original legacy renderer keys so all dashboard navigation stays prefix-free.
+- Keep `/app` and `/app/$` as compatibility redirects, public `/feed/<slug>` readers unchanged, `/community` on the website and dashboard Community at `/social`; this preserves shared links and distinct website content.
+- `/overview` is the dashboard entry while `/` stays the public home page; determine dashboard header/mobile context from the matched layout, never from a URL prefix.

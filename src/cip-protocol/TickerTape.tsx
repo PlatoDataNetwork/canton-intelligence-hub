@@ -52,7 +52,7 @@ export default function TickerTape() {
     </>;
     const cls = "inline-flex shrink-0 items-center gap-2 px-4 text-[13.5px] no-underline";
     return id
-      ? <Link key={`${r.symbol}-${i}`} to="/app/asset/$id" params={{ id }} className={cls} title={`${r.symbol} individual pricing`}>{body}</Link>
+      ? <Link key={`${r.symbol}-${i}`} to="/asset/$id" params={{ id }} className={cls} title={`${r.symbol} individual pricing`}>{body}</Link>
       : <span key={`${r.symbol}-${i}`} className={cls}>{body}</span>;
   };
   return <div className="cip-tape-shell flex h-9 items-center overflow-hidden border-b">

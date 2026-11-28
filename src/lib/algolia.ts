@@ -1,3 +1,4 @@
+import { dashboardHref } from "@/lib/dashboard-path";
 /** Shared Algolia config: public search-only key restricted to the "canton" index
    (see scripts/algolia-sync.mjs). Safe to use in the browser. */
 export const ALGOLIA = { app: "QJ6HNLBSO1", key: "c82c4791f07a59b9990a22bf5ba31ed6", index: "canton" } as const;
@@ -29,7 +30,8 @@ export async function algoliaQuery(body: Record<string, unknown>): Promise<{ hit
 /** Dashboard hash hrefs ("#/project/x") become real /app links; absolute site paths stay internal; external URLs pass through. */
 export function hitHref(h: AlgoliaHit): { to: string; external: boolean } {
   const href = String(h.href ?? "");
-  if (href.startsWith("#/")) return { to: "/app/" + href.slice(2), external: false };
+  if (href.startsWith("/app/") || href === "/app") return { to: dashboardHref(href), external: false };
+  if (href.startsWith("#/")) return { to: dashboardHref(href), external: false };
   if (href.startsWith("/")) return { to: href, external: false };
   return { to: href, external: true };
 }

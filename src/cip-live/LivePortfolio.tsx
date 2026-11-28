@@ -62,8 +62,8 @@ export default function LivePortfolio({ data: given, updated: givenAt, constitue
         {constituentView ? <>
           <thead><tr className="border-b border-border text-[11px] uppercase text-muted-foreground">{["Name", "Symbol", "Market Cap", "CIPX Ranking", "Price", "Volume"].map((label, i) => <th key={label} className={`whitespace-nowrap p-3 font-medium ${i < 2 ? "text-left!" : "text-right!"}`}>{label}</th>)}</tr></thead>
           <tbody>{rows.map((r) => <tr key={r.id} className="border-b border-border/50 tabular-nums last:border-0 hover:bg-muted/30">
-            <td className="p-3 font-medium"><Link to="/app/asset/$id" params={{ id: r.id }} className="hover:text-primary hover:underline">{names[r.id] ?? r.symbol}</Link></td>
-            <td className="p-3 font-semibold text-muted-foreground"><Link to="/app/asset/$id" params={{ id: r.id }} className="hover:text-primary">{r.symbol}</Link></td>
+            <td className="p-3 font-medium"><Link to="/asset/$id" params={{ id: r.id }} className="hover:text-primary hover:underline">{names[r.id] ?? r.symbol}</Link></td>
+            <td className="p-3 font-semibold text-muted-foreground"><Link to="/asset/$id" params={{ id: r.id }} className="hover:text-primary">{r.symbol}</Link></td>
             <td className="p-3 text-right">{mc(caps[r.id])}</td><td className="p-3 text-right">{ranks.has(r.id) ? `#${ranks.get(r.id)}` : "—"}</td>
             <td className="p-3 text-right">{constituentPrice(r.price)}{r.stale ? " *" : ""}</td><td className="p-3 text-right">{volumes[r.id] == null ? "—" : mc(volumes[r.id])}</td>
           </tr>)}</tbody>

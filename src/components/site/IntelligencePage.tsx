@@ -118,24 +118,24 @@ export function IntelligencePage({ app = false }: { app?: boolean }) {
   const active = kinds.length + hosts.length + (range !== "all" ? 1 : 0) + (from || to ? 1 : 0) + (q ? 1 : 0);
   const reset = () => { setKinds([]); setHosts([]); setRange("all"); setFrom(""); setTo(""); setQ(""); setHostQ(""); };
   const week = items.filter((i) => Date.now() - +new Date(dateOf(i)) < 7 * 864e5).length;
-  const href = (i: Item) => `${app ? "/app" : ""}/feed/${slugOf(i.title)}`;
+  const href = (i: Item) => `${app ? "/signal" : "/feed"}/${slugOf(i.title)}`;
   // Section shortcuts shown in the toolbar next to the layout switch. Inside the
   // Terminal every shortcut stays in the Terminal; on the public site it stays on
   // the public site, except Showcase and Developers, which have no public page yet.
   const SECTIONS = app
     ? [
-        { href: "/app/signal", label: "Signals" },
-        { href: "/app/research", label: "Research" },
-        { href: "/app/intelligence", label: "Intelligence", current: true },
-        { href: "/app/showcase", label: "Showcase" },
-        { href: "/app/developers", label: "Developers" },
+        { href: "/signal", label: "Signals" },
+        { href: "/research", label: "Research" },
+        { href: "/intelligence", label: "Intelligence", current: true },
+        { href: "/showcase", label: "Showcase" },
+        { href: "/developers", label: "Developers" },
       ]
     : [
         { href: "/signals", label: "Signals" },
         { href: "/research", label: "Research" },
         { href: "/feed", label: "Intelligence", current: true },
-        { href: "/app/showcase", label: "Showcase" },
-        { href: "/app/developers", label: "Developers" },
+        { href: "/showcase", label: "Showcase" },
+        { href: "/developers", label: "Developers" },
       ];
   const Meta = ({ i }: { i: Item }) => (
     <div className="intel-meta"><span className="intel-tag">{KIND[i.source_type] || i.source_type}</span><span className="intel-host">{i.host}</span><span className="intel-dot">·</span><time dateTime={dateOf(i)}>{short(dateOf(i))}</time></div>

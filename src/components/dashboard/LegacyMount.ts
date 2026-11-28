@@ -1,4 +1,4 @@
-import { signalPath } from "@/lib/signal-path";
+import { dashboardHref } from "@/lib/dashboard-path";
 /** Loads a static dashboard script + stylesheet once, for widgets mounted natively. */
 const loaded = new Map<string, Promise<void>>();
 export function loadLegacy(js: string, css?: string) {
@@ -15,4 +15,4 @@ export function loadLegacy(js: string, css?: string) {
 }
 export const esc = (s: unknown) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 /** Turns legacy "#/path" into the native "/app/path". */
-export const hashToApp = (h: string) => "/app/" + signalPath(h.replace(/^#\/?/, ""));
+export const hashToApp = (h: string) => dashboardHref(h);

@@ -242,13 +242,13 @@ export function PartnerBar() {
         </a>
         <span className="pb-spacer" />
         <HeaderSearch dashboard />
-        <a href="/app/signal" className="pb-agent" title="Canton Signal Feed">Signals <i aria-hidden="true" /></a>
+        <a href="/signal" className="pb-agent" title="Canton Signal Feed">Signals <i aria-hidden="true" /></a>
         <span className="pb-agent" title="Genesis">Genesis <i aria-hidden="true" /></span>
         <button type="button" className="pb-agent" data-ow-agent="" aria-haspopup="dialog" aria-expanded="false" title="Ask the Canton Analyst">Analyst <i aria-hidden="true" /></button>
-        <a href="/app/signal" className="pb-btn" data-mobile-action={MOBILE_HEADER_ACTIONS[3]} aria-label="Signals" title="Signals">{SignalsIcon}</a>
-        <a href="/app/index" className="pb-btn" data-mobile-action={MOBILE_HEADER_ACTIONS[1]} aria-label="CIPX Index" title="CIPX Index">{IndexIcon}</a>
-        <a href="/app/showcase" className="pb-btn" aria-label="Company Showcase" title="Company Showcase">{ShowcaseIcon}</a>
-        <a href="/app/registry" className="pb-btn" aria-label="Project Registry" title="Project Registry">{RegistryIcon}</a>
+        <a href="/signal" className="pb-btn" data-mobile-action={MOBILE_HEADER_ACTIONS[3]} aria-label="Signals" title="Signals">{SignalsIcon}</a>
+        <a href="/index" className="pb-btn" data-mobile-action={MOBILE_HEADER_ACTIONS[1]} aria-label="CIPX Index" title="CIPX Index">{IndexIcon}</a>
+        <a href="/showcase" className="pb-btn" aria-label="Company Showcase" title="Company Showcase">{ShowcaseIcon}</a>
+        <a href="/registry" className="pb-btn" aria-label="Project Registry" title="Project Registry">{RegistryIcon}</a>
         <Button variant="ghost" size="icon" className="pb-btn" data-mobile-action={MOBILE_HEADER_ACTIONS[0]} aria-label="Play the Canton Signals intro video" title="Watch the Canton Signals intro" onClick={() => setVideoOpen(true)}>{MediaIcon}</Button>
         <div className="pb-group">
           <div className="pb-lang" ref={langRef}>

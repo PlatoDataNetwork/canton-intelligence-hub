@@ -91,8 +91,8 @@ export function ecosystemStats() {
 const SITE = "https://canton.w3ai.io";
 /** Our own page for a doc: Showcase profiles for projects, our white paper pages; external only when we host no copy. */
 export function siteUrl(d: Doc): string {
-  if (d.k === "project") return `${SITE}/app/research/showcase-${d.id}`;
-  if (d.url?.startsWith("/")) return `${SITE}/app${d.url}`;
+  if (d.k === "project") return `${SITE}/research/showcase-${d.id}`;
+  if (d.url?.startsWith("/")) return `${SITE}${d.url}`;
   return d.url || SITE;
 }
 

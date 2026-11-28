@@ -18,7 +18,7 @@ function Head({ kicker, title, text }: { kicker: string; title: string; text: st
 const Empty = () => <div className="h-40 animate-pulse rounded-xl border border-border/60 bg-muted/30" />;
 
 const assetId = (sym: string) => CANDIDATES.find((c) => c.symbol === sym)?.id;
-function assetLink(sym: string, label: React.ReactNode, cls = "hover:underline") { const id = assetId(sym); return id ? <Link to="/app/asset/$id" params={{ id }} className={cls}>{label}</Link> : label; }
+function assetLink(sym: string, label: React.ReactNode, cls = "hover:underline") { const id = assetId(sym); return id ? <Link to="/asset/$id" params={{ id }} className={cls}>{label}</Link> : label; }
 
 export function FundamentalsTab({ constituents }: { constituents: LiveConstituent[] }) {
   const h = held(constituents);

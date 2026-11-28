@@ -25,7 +25,7 @@ function Card({ a, base, big }: { a: V2Article; base: string; big?: boolean }) {
   );
 }
 
-export function SignalsV2List({ data, search, base }: { data: { items: V2Article[]; featured: V2Article[]; total: number; pages: number }; search: V2Search; base: "/signals-v2" | "/app/signals-v2" }) {
+export function SignalsV2List({ data, search, base }: { data: { items: V2Article[]; featured: V2Article[]; total: number; pages: number }; search: V2Search; base: "/signals-v2" }) {
   const navigate = useNavigate();
   const router = useRouter();
   useEffect(() => startFeedRefresh(() => router.invalidate({ filter: (match) => match.pathname === base || match.pathname === base + "/" })), [router, base]);
@@ -60,7 +60,7 @@ export function SignalsV2List({ data, search, base }: { data: { items: V2Article
   );
 }
 
-export function SignalV2Detail({ article: a, related, base }: { article: V2Article; related: { slug: string; title: string; published_at: string }[]; base: "/signals-v2" | "/app/signals-v2" }) {
+export function SignalV2Detail({ article: a, related, base }: { article: V2Article; related: { slug: string; title: string; published_at: string }[]; base: "/signals-v2" }) {
   const lead = a.sources[0];
   return (
     <article className="v2 v2-detail">

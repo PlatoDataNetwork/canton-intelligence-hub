@@ -1,74 +1,7 @@
 import { createFileRoute, redirect } from "@tanstack/react-router";
-import deepDives from "../../public/canton/research/deepdives-2026.json";
-
-const SITE = "https://canton.w3ai.io";
-
-/** Removed pages keep working for old shared links: they open the CIPX Index instead. */
-const MOVED: Record<string, string> = { "index-compare": "/app/index" };
-
+import { dashboardHref } from "@/lib/dashboard-path";
 export const Route = createFileRoute("/app/$")({
-  beforeLoad: ({ params }) => {
-    const to = MOVED[params._splat ?? ""];
-    if (to) throw redirect({ to, replace: true });
+  beforeLoad: ({ params, location }) => {
+    throw redirect({ href: dashboardHref(params._splat ?? "") + location.searchStr + (location.hash ? "#" + location.hash : ""), statusCode: 301 });
   },
-  head: ({ params }) => {
-    if (params._splat === 'github') return { meta: [
-      { title: 'GitHub Intelligence — Canton Signals' },
-      { name: 'description', content: 'Canton repository intelligence: dated commit history, contributor activity, releases and GitHub stats from the latest saved pull.' },
-      { property: 'og:title', content: 'GitHub Intelligence — Canton Signals' },
-      { property: 'og:description', content: 'Explore Canton repositories, contributor activity and the latest saved GitHub stats.' },
-      { property: 'og:type', content: 'website' }, { name: 'twitter:card', content: 'summary_large_image' },
-    ] };
-    if (params._splat === 'explorer') return { meta: [
-      { title: 'Canton Explorer — CantonSignals Network Activity' },
-      { name: 'description', content: 'Explore Canton network totals, transaction history and recent transfers with timestamped observations and automatic updates.' },
-      { property: 'og:title', content: 'Canton Explorer — CantonSignals Network Activity' },
-      { property: 'og:description', content: 'Canton network totals, transaction history and recent transfers with timestamped observations.' },
-      { property: 'og:type', content: 'website' }, { name: 'twitter:card', content: 'summary_large_image' }, { property: "og:image", content: "https://canton.w3ai.io/og-image.jpg?v=5" }, { name: "twitter:image", content: "https://canton.w3ai.io/og-image.jpg?v=5" },
-    ] };
-    const rid = params._splat?.startsWith("research/") ? params._splat.slice(9) : "";
-    const dd = rid ? (deepDives as Array<{ id: string; title: string; desc: string }>).find((x) => x.id === rid) : undefined;
-    if (dd) {
-      const img = `${SITE}/canton/research/og/${dd.id}.png`;
-      return {
-        meta: [
-          { title: `${dd.title} | Canton Signals` },
-          { name: "description", content: dd.desc },
-          { property: "og:title", content: dd.title },
-          { property: "og:description", content: dd.desc },
-          { property: "og:type", content: "article" },
-          { property: "og:url", content: `${SITE}/app/research/${dd.id}` },
-          { property: "og:image", content: img },
-          { property: "og:image:width", content: "1200" },
-          { property: "og:image:height", content: "630" },
-          { name: "twitter:card", content: "summary_large_image" },
-          { name: "twitter:image", content: img },
-        ],
-      };
-    }
-    const isPaper = params._splat === "whitepapers/canton-index-protocol";
-    if (isPaper) return {
-      meta: [
-        { title: "CIPX Whitepaper — Basket mathematics, CIPX and short-position economics" },
-        { name: "description", content: "Canton Index Protocol methodology, self-financing basket mathematics, hypothetical CIPX assumptions and whole-basket short-account economics and risks." },
-        { property: "og:title", content: "CIPX Whitepaper — Mathematics and short-position economics" },
-        { property: "og:description", content: "Read the 50% Canton Coin basket methodology and hypothetical short-position accounting, costs, collateral and limitations." },
-        { property: "og:type", content: "article" },
-        { name: "twitter:card", content: "summary_large_image" }, { property: "og:image", content: "https://canton.w3ai.io/og-image.jpg?v=5" }, { name: "twitter:image", content: "https://canton.w3ai.io/og-image.jpg?v=5" },
-      ],
-    };
-    return {
-    meta: [
-      { title: "Canton Signals — Ecosystem dashboard" },
-      { name: "description", content: "Research and analytics across the Canton ecosystem." },
-      { property: "og:title", content: "Canton Signals — Ecosystem dashboard" },
-      { property: "og:description", content: "Research and analytics across the Canton ecosystem." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" }, { property: "og:image", content: "https://canton.w3ai.io/og-image.jpg?v=5" }, { name: "twitter:image", content: "https://canton.w3ai.io/og-image.jpg?v=5" },
-    ],
-    };
-  },
-  // Rendered by the /app layout's legacy view until this page is ported.
-  component: () => null,
 });
-

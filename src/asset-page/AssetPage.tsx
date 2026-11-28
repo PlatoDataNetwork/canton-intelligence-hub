@@ -149,7 +149,7 @@ export function AssetPage({ id, embedded = false }: { id: string; embedded?: boo
   const toggle = (k: Overlay) => setOverlays((s) => { const n = new Set(s); n.has(k) ? n.delete(k) : n.add(k); return n; });
 
   return <div className="as">
-    {!embedded && <Link to="/app/index" className="as-back">← CIPX Index constituents</Link>}
+    {!embedded && <Link to="/index" className="as-back">← CIPX Index constituents</Link>}
     <header className="as-head">
       <div className="as-id">
         {(coin.data?.image?.large || snap?.logo) && <LogoImage src={coin.data?.image?.large || snap?.logo} alt="" width={64} height={64} loading="eager" />}
@@ -197,15 +197,15 @@ export function AssetPage({ id, embedded = false }: { id: string; embedded?: boo
 
     <div className="as-grid2 wide">
       <section className="as-card"><h2>Latest Canton news</h2>
-        {news.length ? <ul className="as-news">{news.map((n) => <li key={n.url}><Link to="/app/intelligence/$slug" params={{ slug: feedSlug(n.title) }}><b>{n.title}</b><small>{n.host} · {n.published_at ? new Date(n.published_at).toLocaleDateString("en-US", { dateStyle: "medium" }) : ""}</small></Link></li>)}</ul>
+        {news.length ? <ul className="as-news">{news.map((n) => <li key={n.url}><Link to="/intelligence/$slug" params={{ slug: feedSlug(n.title) }}><b>{n.title}</b><small>{n.host} · {n.published_at ? new Date(n.published_at).toLocaleDateString("en-US", { dateStyle: "medium" }) : ""}</small></Link></li>)}</ul>
           : <p className="as-muted">{feed.isLoading ? "Loading stories…" : "No Signal Feed stories mention this project yet."}</p>}
       </section>
       <section className="as-card"><h2>About</h2>
         <p className="as-about">{snap?.desc || strip(coin.data?.description?.en || "").slice(0, 600) || cand.connection || "Public token of a Canton registry project."}</p>
         {cand.connection && <p className="as-muted">Canton link: {cand.connection}{cand.source && <> · <a href={cand.source} target="_blank" rel="noreferrer">source ↗</a></>}</p>}
         <div className="as-links">
-          {cand.pid && <a className="primary" href={`/app/project/${cand.pid}`}>Registry profile</a>}
-          {snap?.showcase && <a href={`/app/research/${snap.showcase}`}>Showcase</a>}
+          {cand.pid && <a className="primary" href={`/project/${cand.pid}`}>Registry profile</a>}
+          {snap?.showcase && <a href={`/research/${snap.showcase}`}>Showcase</a>}
           {links.map((l) => <a key={l.u} href={l.u} target="_blank" rel="noreferrer">{l.l} ↗</a>)}
         </div></section>
     </div>

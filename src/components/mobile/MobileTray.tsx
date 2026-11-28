@@ -1,4 +1,4 @@
-import { useLocation, useRouter } from "@tanstack/react-router";
+import { useLocation, useRouter, useMatches } from "@tanstack/react-router";
 import { Home, Radio, Network, BookOpen, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { MOBILE_SHORTCUTS, mobileDestination, mobileShortcutActive } from "./mobile-navigation";
@@ -9,7 +9,7 @@ const LABELS = { home: "Home", signals: "Signals", registry: "Project Registry",
 export function MobileTray() {
   const { pathname } = useLocation();
   const router = useRouter();
-  const dashboard = pathname === "/app" || pathname.startsWith("/app/");
+  const dashboard = useMatches().some((match) => match.routeId === "/_dashboard");
   return (
     <nav className="mobile-tray" aria-label="Mobile shortcuts">
       {MOBILE_SHORTCUTS.map((key) => {

@@ -10,7 +10,7 @@ export type Program = {
 
 // Snapshot of Canton ecosystem reward campaigns; links go to each company's official site.
 export const PROGRAMS = (data as Program[]).map((p) => ({ ...p, summary: p.about }));
-export const officialUrl = (p: Program) => p.url ?? (p.registryId ? `/projects/${p.registryId}` : "/app/rewards");
+export const officialUrl = (p: Program) => p.url ?? (p.registryId ? `/projects/${p.registryId}` : "/rewards");
 export const isLive = (p: Program) => p.status !== "Ended";
 export const CATEGORIES = ["All", "Learn & Earn", "Community", "On-Chain", "Rewards"] as const;
 

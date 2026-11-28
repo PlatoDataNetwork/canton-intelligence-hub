@@ -17,7 +17,7 @@ import { MOBILE_HEADER_ACTIONS } from "@/components/mobile/mobile-navigation";
 
 const HEADER_LINKS = [
   { to: "/about", label: "About" },
-  { to: "/app/index", label: "CIPX Index", app: true },
+  { to: "/index", label: "CIPX Index", app: true },
   { to: "/research", label: "Research" },
   { to: "/feed", label: "Intelligence" },
   { to: "/api-docs", label: "API" },
@@ -27,9 +27,9 @@ const LINKS = [
   ...HEADER_LINKS.slice(0, 4),
   { to: "/blog", label: "Blog" },
   { to: "/projects", label: "Projects" },
-  { to: "/app/signal", label: "Signals", app: true },
-  { to: "/app/calendar", label: "Calendar", app: true },
-  { to: "/app/community", label: "Community", app: true },
+  { to: "/signal", label: "Signals", app: true },
+  { to: "/calendar", label: "Calendar", app: true },
+  { to: "/social", label: "Community", app: true },
   { to: "/disclaimer", label: "Disclaimer" },
   ...HEADER_LINKS.slice(4),
 ] as const;
@@ -63,7 +63,7 @@ export function SiteLayout({ children, initialVideo = false, onVideoClose, video
           </div>
           <div className="site-actions">
             <HeaderSearch />
-            <a href="/app/signal" className="site-pill">
+            <a href="/signal" className="site-pill">
               Signals <i className="site-dot" />
             </a>
             <span className="site-pill">
@@ -72,10 +72,10 @@ export function SiteLayout({ children, initialVideo = false, onVideoClose, video
             <button type="button" className="site-pill" data-ow-agent="" aria-haspopup="dialog" aria-expanded={false} title="Ask the Canton Analyst">
               Analyst <i className="site-dot" />
             </button>
-            <a href="/app/signal" className="site-icon-btn" data-mobile-action={MOBILE_HEADER_ACTIONS[3]} aria-label="Signals" title="Signals">{SignalsIcon}</a>
-            <a href="/app/index" className="site-icon-btn" data-mobile-action={MOBILE_HEADER_ACTIONS[1]} aria-label="CIPX Index" title="CIPX Index">{IndexIcon}</a>
-            <a href="/app/showcase" className="site-icon-btn" aria-label="Company Showcase" title="Company Showcase">{ShowcaseIcon}</a>
-            <a href="/app/registry" className="site-icon-btn" aria-label="Project Registry" title="Project Registry">{RegistryIcon}</a>
+            <a href="/signal" className="site-icon-btn" data-mobile-action={MOBILE_HEADER_ACTIONS[3]} aria-label="Signals" title="Signals">{SignalsIcon}</a>
+            <a href="/index" className="site-icon-btn" data-mobile-action={MOBILE_HEADER_ACTIONS[1]} aria-label="CIPX Index" title="CIPX Index">{IndexIcon}</a>
+            <a href="/showcase" className="site-icon-btn" aria-label="Company Showcase" title="Company Showcase">{ShowcaseIcon}</a>
+            <a href="/registry" className="site-icon-btn" aria-label="Project Registry" title="Project Registry">{RegistryIcon}</a>
             <Button variant="ghost" size="icon" className="site-icon-btn site-media-btn" data-mobile-action={MOBILE_HEADER_ACTIONS[0]} aria-label="Play the Canton Signals intro video" title="Watch the Canton Signals intro" onClick={() => setVideo(true)}>{MediaIcon}</Button>
             <LangMenu />
             <span className="site-theme-slot"><ThemeToggle /></span>
@@ -99,10 +99,10 @@ export function SiteLayout({ children, initialVideo = false, onVideoClose, video
               )}
               <div className="site-drawer-pills">
                 <span className="site-pill">Genesis</span>
-                <a href="/app/signal" className="site-pill">Signals <i className="site-dot" /></a>
+                <a href="/signal" className="site-pill">Signals <i className="site-dot" /></a>
               </div>
             <div className="site-drawer-theme">Theme <ThemeToggle /></div>
-            <div className="site-drawer-controls"><LangMenu /><a href="/app/showcase">Showcase</a><a href="/app/developers">Developers</a></div>
+            <div className="site-drawer-controls"><LangMenu /><a href="/showcase">Showcase</a><a href="/developers">Developers</a></div>
             <Link to="/video">Teaser</Link><Link to="/deepdive">DeepDive</Link>
           </nav>
         </>
@@ -119,7 +119,7 @@ export function SiteLayout({ children, initialVideo = false, onVideoClose, video
                 <Link key={l.to} to={l.to}>{l.label}</Link>
               ),
             )}
-            <a href="/app">Dashboard</a>
+            <a href="/overview">Dashboard</a>
           </nav>
         </div>
       </footer>

@@ -1,5 +1,5 @@
 import { NAV_GROUPS } from "./nav";
-import { ALGOLIA } from "@/lib/algolia";
+import { ALGOLIA, hitHref } from "@/lib/algolia";
 
 export type Filters = { q: string; type: string; cat: string; git: string; field: string; sort: string; kind: string; exact: boolean };
 export type Hit = { name: string; desc: string; href: string; kind: string; published: string; stars: number; git?: boolean; external: boolean };
@@ -25,7 +25,7 @@ export async function algoliaSearch(F: Filters): Promise<Results> {
   const f = j.facets?.type ?? {};
   const out: Results = { projects: [], research: [], repos: [], news: [], counts: { projects: f['project'] || 0, research: f['research'] || 0, repos: f['repo'] || 0, news: f['news'] || 0 } };
   for (const h of j.hits) {
-    const item: Hit = { name: String(h.name ?? ""), desc: String(h.desc ?? ""), href: String(h.href ?? ""), kind: String(h.kind ?? ""), published: String(h.published ?? ""), stars: Number(h.stars) || 0, git: !!h.git, external: !!h.external };
+    const item: Hit = { name: String(h.name ?? ""), desc: String(h.desc ?? ""), href: hitHref({ objectID: "", href: String(h.href ?? "") }).to, kind: String(h.kind ?? ""), published: String(h.published ?? ""), stars: Number(h.stars) || 0, git: !!h.git, external: !!h.external };
     const k = ({ project: "projects", research: "research", repo: "repos", news: "news" } as const)[String(h.type) as "project"];
     if (k) out[k].push(item);
   }

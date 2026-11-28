@@ -62,7 +62,7 @@ export function HeaderSearch({ fullWidth = false, dashboard = false }: { fullWid
     if (external) window.open(to, "_blank", "noopener,noreferrer");
     else window.location.assign(to);
   };
-  const seeAll = () => window.location.assign(`/app/search?q=${encodeURIComponent(q.trim())}`);
+  const seeAll = () => window.location.assign(`/search?q=${encodeURIComponent(q.trim())}`);
   let index = -1;
   return (
     <Dialog open={open} onOpenChange={setOpen}>

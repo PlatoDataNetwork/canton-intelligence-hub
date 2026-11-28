@@ -99,7 +99,7 @@ function Disclaimer() {
           .
         </p>
         <div className="site-ctas" style={{ justifyContent: "flex-start", marginTop: 44 }}>
-          <a href="/app" className="site-btn primary">100% Free Access →</a>
+          <a href="/overview" className="site-btn primary">100% Free Access →</a>
           <a href="/api-docs" className="site-btn ghost">API</a>
         </div>
       </section>

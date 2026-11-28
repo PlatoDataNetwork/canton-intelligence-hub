@@ -7,16 +7,16 @@ const BASE_URL = "https://canton.w3ai.io";
 
 // Public, indexable pages. Add new public pages here.
 const PATHS = [
-  "/", "/video", "/deepdive", "/about", "/cipx-index", "/research", "/community", "/disclaimer", "/api-docs", "/app/signal", "/blog",
-  "/app", "/app/registry", "/app/research", "/app/showcase", "/app/whitepapers",
-  "/app/calendar", "/app/backtest", "/app/search",
+  "/", "/video", "/deepdive", "/about", "/cipx-index", "/research", "/community", "/disclaimer", "/api-docs", "/signal", "/blog",
+  "/overview", "/registry", "/research", "/showcase", "/whitepapers",
+  "/calendar", "/backtest", "/search", "/social", "/rewards", "/index", "/developers", "/validators", "/api",
 ];
 
 export const Route = createFileRoute("/sitemap.xml")({
   server: {
     handlers: {
       GET: async ({ request }) => {
-        const pages = PATHS.map((p) => `<url><loc>${BASE_URL}${p === "/" ? "/" : p}</loc></url>`);
+        const pages = [...new Set(PATHS)].map((p) => `<url><loc>${BASE_URL}${p === "/" ? "/" : p}</loc></url>`);
         // Every ready (rewritten) Intelligence story, at its /feed/<slug> address.
         // Built-in list plus every live story that has a ready article (live rows come from the public feed).
         const titles = (SNAPSHOT as { title: string }[]).map((s) => s.title || "");

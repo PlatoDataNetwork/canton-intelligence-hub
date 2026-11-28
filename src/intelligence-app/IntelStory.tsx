@@ -94,10 +94,10 @@ export function IntelStory({ slug, story, preloaded, resolved }: { slug: string;
     <div className="site ai-site">
       <div className={item ? "intel-story-layout site-sec" : "site-sec"}>
       <div className="intel-story-main">
-      <p className="intel-back"><Link to="/app/intelligence">← All intelligence</Link></p>
+      <p className="intel-back"><Link to="/intelligence">← All intelligence</Link></p>
       <article>
         {item === undefined && <BriefingLoader />}
-        {item === null && <><h1 className="site-h1">Signal not found</h1><p className="site-p"><Link to="/app/intelligence">Browse the latest completed signals</Link>.</p></>}
+        {item === null && <><h1 className="site-h1">Signal not found</h1><p className="site-p"><Link to="/intelligence">Browse the latest completed signals</Link>.</p></>}
         {item && (
           <>
             <div className="site-eyebrow">{KIND[item.source_type] || item.source_type}</div>
@@ -137,7 +137,7 @@ export function IntelStory({ slug, story, preloaded, resolved }: { slug: string;
         <aside className="intel-related" aria-label="Related intelligence">
           <h2>Related intelligence</h2>
           {related.map((r) => (
-            <Link key={r.id} to="/app/intelligence/$slug" params={{ slug: feedSlug(r.title || "") }} className="intel-related-item">
+            <Link key={r.id} to="/intelligence/$slug" params={{ slug: feedSlug(r.title || "") }} className="intel-related-item">
               <div className="irc-meta"><span>{r.host || "Source"}</span><span>{KIND[r.source_type] || r.source_type}</span></div>
               <b>{r.title}</b>
               {r.description && <p>{r.description}</p>}

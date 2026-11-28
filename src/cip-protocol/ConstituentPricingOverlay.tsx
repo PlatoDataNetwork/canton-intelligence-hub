@@ -12,8 +12,8 @@ export function ConstituentPricingOverlay({ children }: { children: ReactNode })
     const link = event.target.closest<HTMLAnchorElement>("a[href]");
     if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     const url = new URL(link.href, window.location.origin);
-    if (url.origin !== window.location.origin || !url.pathname.startsWith("/app/asset/")) return;
-    const asset = decodeURIComponent(url.pathname.slice("/app/asset/".length));
+    if (url.origin !== window.location.origin || !url.pathname.startsWith("/asset/")) return;
+    const asset = decodeURIComponent(url.pathname.slice("/asset/".length));
     if (!CANDIDATES.some((c) => c.id === asset)) return;
     event.preventDefault(); event.stopPropagation(); setId(asset);
   }}>

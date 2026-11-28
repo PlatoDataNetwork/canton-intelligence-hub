@@ -64,7 +64,7 @@ dirrows=[]; matched=0
 for n in names:
   p=find(n); 
   status=", ".join(x for x in [("Super Validator" if n in roleof else ""),("Premier member" if n in PREMIER else "")] if x)
-  if p: matched+=1; u=site(p) or "https://canton.w3ai.io/app/registry"; s=summ(p) or f"{roleof.get(n,'Member')} participant in Canton governance."
+  if p: matched+=1; u=site(p) or "https://canton.w3ai.io/registry"; s=summ(p) or f"{roleof.get(n,'Member')} participant in Canton governance."
   else: u=f"https://www.google.com/search?q={n.replace(' ','+')}+Canton+Network"; s=f"{roleof.get(n,'Premier member')} in Canton Foundation governance; not yet profiled in our Registry."
   u=OVR.get(n,u if "google.com" not in u else "https://canton.foundation/about-the-foundation/")
   dirrows.append((n,u,status,roleof.get(n,"Premier member"),s))
@@ -79,7 +79,7 @@ src=[("Linux Foundation — Market participants form the Global Synchronizer Fou
 ("CoinDesk — DTCC picks Canton Network; joins Canton Foundation as co-chair (Dec 17, 2025)","https://www.coindesk.com/business/2025/12/17/wall-street-giant-dtcc-picks-privacy-focused-blockchain-canton-network-for-tokenization"),
 ("Canton Foundation on GitHub","https://github.com/canton-foundation"),
 ("Canton Network documentation","https://docs.canton.network"),
-("Canton Signals — Explorer and validator snapshot (18 Nov 2026)","https://canton.w3ai.io/app/validators")]
+("Canton Signals — Explorer and validator snapshot (18 Nov 2026)","https://canton.w3ai.io/validators")]
 c=lambda *n:"".join(f'<a href="{src[i-1][1]}">[{i}]</a>' for i in n)
 pct=lambda x:f"{x*100:+.1f}%"
 o=[f'<p class="rs-byline">By Canton Signals · Published {D}, 3:39 PM EST</p>\n<h2>Disclaimer</h2><p>Independent research created with the assistance of AI. Not an investment offering or financial advice. Figures, companies and dates come from public sources and may have changed or contain errors, so check the originals.  See the full disclosures at the end.</p>']

@@ -7,7 +7,7 @@ import { Input } from "@/components/ui/input";
 
 /** One company: its Registry record joined with its published Showcase article. */
 export type ShowcaseItem = {
-  /** Article id, e.g. "spotlight-1a1z" — the dashboard route under /app/research/. */
+  /** Article id, e.g. "spotlight-1a1z" — the dashboard route under /research/. */
   id: string;
   /** Registry project id, e.g. "1a1z". */
   pid: string;
@@ -129,7 +129,7 @@ export function ShowcaseBrowser({ items, total }: { items: ShowcaseItem[]; total
           <option value="">All Sectors</option>
           {sectors.map(([x]) => <option key={x} value={x}>{x}</option>)}
         </KitSelect>
-        <KitSelect className="sc-pick" value="" aria-label="Open a company profile" onChange={(e) => { const id = e.target.value; if (id) navigate({ to: "/app/$", params: { _splat: `research/${id}` } }); }}>
+        <KitSelect className="sc-pick" value="" aria-label="Open a company profile" onChange={(e) => { const id = e.target.value; if (id) navigate({ to: "/$", params: { _splat: `research/${id}` } }); }}>
           <option value="">All Companies</option>
           {allSorted.map((x) => <option key={x.id} value={x.id}>{x.name}</option>)}
         </KitSelect>
@@ -179,7 +179,7 @@ export function ShowcaseBrowser({ items, total }: { items: ShowcaseItem[]; total
 function Card({ x, eager }: { x: ShowcaseItem; eager: boolean }) {
   const [bad, setBad] = useState(false);
   return (
-    <Link className="sc-card" to="/app/$" params={{ _splat: `research/${x.id}` }}>
+    <Link className="sc-card" to="/$" params={{ _splat: `research/${x.id}` }}>
       <div className="sc-head">
         {x.logo && !bad
           ? <LogoImage className="sc-logo" src={x.logo} width={42} height={42} alt="" loading={eager ? "eager" : "lazy"} decoding="async" onError={() => setBad(true)} />

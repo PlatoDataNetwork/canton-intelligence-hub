@@ -1,4 +1,4 @@
-/* Dashboard Intelligence pages only (/app/intelligence). Story layout mirrors the Showcase profile. */
+/* Dashboard Intelligence pages only (/intelligence). Story layout mirrors the Showcase profile. */
 /* Clear gap between the Terminal menu and the page content. */
 .app-intel { padding: 8px 0 40px 56px; }
 @media (max-width: 900px) { .app-intel { padding-left: 0; } }

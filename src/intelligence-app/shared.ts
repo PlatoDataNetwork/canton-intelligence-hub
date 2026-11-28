@@ -1,4 +1,4 @@
-// Dashboard (/app/intelligence) copy of the Intelligence helpers, kept separate from the public site pages.
+// Dashboard (/intelligence) copy of the Intelligence helpers, kept separate from the public site pages.
 import { feedSlug } from "@/lib/feed-slug";
 import { feedStamp } from "@/lib/feed-stamp";
 import SNAPSHOT from "@/lib/published-intel-snapshot";

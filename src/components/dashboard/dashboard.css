@@ -303,7 +303,7 @@ html[data-theme=light] .ci-main .pc-analyse:hover{background:var(--brand-y,#e6ff
 .ci-main select:not(.gt_selector),.ci-host select:not(.gt_selector),.ci-filter select{-webkit-appearance:none;appearance:none;padding-right:30px;background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(135deg,var(--ink) 50%,transparent 50%);background-position:calc(100% - 16px) 50%,calc(100% - 11px) 50%;background-size:5px 5px;background-repeat:no-repeat}
 .ci-main select option,.ci-host select option,.ci-filter select option{background:var(--panel);color:var(--ink)}
 
-/* Research archive (/app/research) — Infiniti Intelligence style */
+/* Research archive (/research) — Infiniti Intelligence style */
 .ra{max-width:1220px}
 .ra-title{font-size:clamp(36px,5vw,64px);font-weight:800;letter-spacing:-.03em;line-height:1.05;margin:4px 0 10px}
 .ra-lede{color:var(--ink2,#9a9a9a);font-size:15px;margin:0 0 22px}
@@ -441,7 +441,7 @@ main.ra .ra-grid .pcard.static.featured{height:306px}
 @keyframes sd-blink{0%,90%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
 @keyframes sd-grin{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.15)}}
 @media (prefers-reduced-motion:reduce){.sd-smile,.sd-eyes,.sd-mouth{animation:none}}
-/* ---- Showcase browser (/app/showcase): search-first directory of every Registry company ---- */
+/* ---- Showcase browser (/showcase): search-first directory of every Registry company ---- */
 .sc{max-width:1220px}
 .sc-intro{padding:4px 0 18px;border-bottom:1px solid var(--line,#232327)}
 .sc-title{font-size:clamp(34px,4.6vw,58px);font-weight:800;letter-spacing:-.03em;line-height:1.04;margin:6px 0 10px}

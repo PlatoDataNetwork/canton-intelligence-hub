@@ -43,7 +43,7 @@ export function HomePage({ video = false, videoSrc, videoShareUrl }: { video?: b
             Canton is where the world's institutions are quietly putting real assets on-chain. Canton Signals turns that ecosystem into something anyone can explore, understand and build on.
           </p>
           <div className="site-ctas">
-            <a href="/app" className="site-btn yellow">Explore the Terminal</a>
+            <a href="/overview" className="site-btn yellow">Explore the Terminal</a>
           </div>
         </div>
       </section>
@@ -74,7 +74,7 @@ export function HomePage({ video = false, videoSrc, videoShareUrl }: { video?: b
                 <span className="site-num">{n}</span>
                 <h3>{t}</h3>
                 <p>{d}</p>
-                {n === "09" && <a href="/app/calendar" className="site-btn ghost">Open Calendar →</a>}
+                {n === "09" && <a href="/calendar" className="site-btn ghost">Open Calendar →</a>}
               </div>
             ))}
           </div>

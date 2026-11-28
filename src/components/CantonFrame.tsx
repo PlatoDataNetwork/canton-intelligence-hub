@@ -1,3 +1,4 @@
+import { dashboardHref } from "@/lib/dashboard-path";
 import { useEffect, useState } from "react";
 import { AgentFab } from "@/agent/AgentFab";
 import mobileCss from "@/mobile.css?url";
@@ -18,7 +19,7 @@ export function CantonFrame({ initialPath, base = "" }: { initialPath: string; b
   useEffect(() => {
     const onMessage = (e: MessageEvent) => {
       if (e.origin !== window.location.origin || e.data?.type !== "ci:route") return;
-      const next = base + "/" + String(e.data.path || "");
+      const next = dashboardHref(String(e.data.path || ""));
       if (next !== window.location.pathname + window.location.search)
         window.history.replaceState(window.history.state, "", next);
     };

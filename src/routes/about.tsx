@@ -19,15 +19,15 @@ const VALUES = [
 ];
 
 const TOOLS = [
-  ["Project Registry", "Browse every company building on Canton, with profiles, websites, whitepapers and live views.", "/app/registry"],
+  ["Project Registry", "Browse every company building on Canton, with profiles, websites, whitepapers and live views.", "/registry"],
   ["Canton Signal Feed", "Hourly news from Canton and the registry, with Muse briefings and full source attribution.", "/feed"],
-  ["GitHub Analytics", "Commits, contributors, languages and releases across thousands of repositories.", "/app/registry"],
-  ["Canton Universe", "Fly through 300+ Canton Network pages arranged as an interactive 3D map.", "/app/universe"],
-  ["Canton Showcase", "A showcase of every company building on Canton, written from its own website.", "/app/showcase"],
-  ["Whitepapers", "Long-form papers on the Canton Network, starting with our ecosystem deep dive.", "/app/whitepapers"],
-  ["Divergence Monitor", "Where engineering activity and official announcements move in different directions.", "/app/divergence"],
-  ["Knowledge Graph", "Evidence-cited relationships between projects, repos and categories, mapped visually.", "/app/graph"],
-  ["Canton Index", "A daily-rebalanced reference basket of Canton Coin and the ecosystem's publicly traded tokens, priced from live market data.", "/app/index"],
+  ["GitHub Analytics", "Commits, contributors, languages and releases across thousands of repositories.", "/registry"],
+  ["Canton Universe", "Fly through 300+ Canton Network pages arranged as an interactive 3D map.", "/universe"],
+  ["Canton Showcase", "A showcase of every company building on Canton, written from its own website.", "/showcase"],
+  ["Whitepapers", "Long-form papers on the Canton Network, starting with our ecosystem deep dive.", "/whitepapers"],
+  ["Divergence Monitor", "Where engineering activity and official announcements move in different directions.", "/divergence"],
+  ["Knowledge Graph", "Evidence-cited relationships between projects, repos and categories, mapped visually.", "/graph"],
+  ["Canton Index", "A daily-rebalanced reference basket of Canton Coin and the ecosystem's publicly traded tokens, priced from live market data.", "/index"],
 ];
 
 function About() {

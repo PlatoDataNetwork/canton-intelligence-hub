@@ -1,25 +1,28 @@
+import { dashboardHref } from "@/lib/dashboard-path";
 // Minimal react-router-dom compatibility layer so the imported CIP pages run on TanStack Router.
 import { forwardRef, useEffect, type AnchorHTMLAttributes } from "react";
 import { useRouter, useRouterState } from "@tanstack/react-router";
 
 const MAP: Array<[string, string]> = [
-  ["/sentiment", "/app/cip-sentiment"],
-  ["/analyst", "/app/cip-sentiment"],
-  ["/cipx-index", "/app/cipx-index"],
-  ["/media", "/app/cip-media"],
-  ["/cip-stack", "/app/cip-stack"],
-  ["/oracle", "/app/cip-oracle"],
+  ["/sentiment", "/cip-sentiment"],
+  ["/analyst", "/cip-sentiment"],
+  ["/cipx-index", "/cipx-index"],
+  ["/media", "/cip-media"],
+  ["/cip-stack", "/cip-stack"],
+  ["/oracle", "/cip-oracle"],
 ];
 
 /** Old CIP path -> path inside this app. Unknown CIP paths fall back to CIPX Index. */
 export function mapPath(to: string): string {
-  if (/^https?:/.test(to) || to.startsWith("/app/")) return to;
+  if (/^https?:/.test(to)) return to;
+  if (to.startsWith("/app/")) return dashboardHref(to);
+  if (MAP.some(([, dest]) => to === dest || to.startsWith(dest + "/"))) return to;
   const [path, rest = ""] = to.split(/(?=[?#])/);
   const clean = (path ?? "").replace(/^\/(en|es|fr|de|pt|zh|ja|ko)(?=\/|$)/, "") || "/";
   for (const [from, dest] of MAP) {
     if (clean === from || clean.startsWith(from + "/")) return dest + clean.slice(from.length) + rest;
   }
-  return "/app/cipx-index";
+  return "/cipx-index";
 }
 function unmap(pathname: string): string {
   for (const [from, dest] of MAP) if (from !== "/analyst" && pathname.startsWith(dest)) return from + pathname.slice(dest.length);

@@ -66,7 +66,7 @@ def site(p):
   if p.get("website"): return p["website"]
   for l in p.get("links",[]):
     if l["type"]=="website": return l["url"]
-  return f"https://canton.w3ai.io/app/registry"
+  return f"https://canton.w3ai.io/registry"
 def summ(p):
   t=(p.get("descriptions") or [{}])[0].get("text") or p.get("tagline") or ""
   if isinstance(t,dict): t=t.get("text") or t.get("value") or ""

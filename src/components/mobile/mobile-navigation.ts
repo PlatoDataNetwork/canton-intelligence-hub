@@ -5,18 +5,18 @@ export type MobileShortcut = (typeof MOBILE_SHORTCUTS)[number];
 
 export function mobileDestination(key: MobileShortcut, dashboard: boolean): string | null {
   switch (key) {
-    case "home": return dashboard ? "/app" : "/";
-    case "signals": return dashboard ? "/app/signal" : "/feed";
-    case "registry": return "/app/registry";
-    case "research": return dashboard ? "/app/research" : "/research";
+    case "home": return dashboard ? "/overview" : "/";
+    case "signals": return "/signal";
+    case "registry": return "/registry";
+    case "research": return "/research";
     case "agent": return null;
   }
 }
 
 export function mobileShortcutActive(key: MobileShortcut, pathname: string): boolean {
-  if (key === "home") return pathname === "/" || pathname === "/app" || pathname === "/app/";
-  if (key === "signals") return /^\/(?:app\/)?(?:feed|signal|intelligence)(?:\/|$)/.test(pathname);
-  if (key === "registry") return /^\/app\/registry(?:\/|$)/.test(pathname) || /^\/projects(?:\/|$)/.test(pathname);
-  if (key === "research") return /^\/(?:app\/)?research(?:\/|$)/.test(pathname);
-  return /^\/(?:ask|app\/analyst)(?:\/|$)/.test(pathname);
+  if (key === "home") return pathname === "/" || pathname === "/overview";
+  if (key === "signals") return /^\/(?:feed|signal|intelligence)(?:\/|$)/.test(pathname);
+  if (key === "registry") return /^\/registry(?:\/|$)/.test(pathname) || /^\/projects(?:\/|$)/.test(pathname);
+  if (key === "research") return /^\/research(?:\/|$)/.test(pathname);
+  return /^\/(?:ask|analyst)(?:\/|$)/.test(pathname);
 }

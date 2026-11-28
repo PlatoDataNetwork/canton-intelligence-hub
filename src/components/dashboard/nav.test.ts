@@ -33,7 +33,7 @@ describe("navKey", () => {
     // Intelligence was turned off in the menu, so Signals & Events holds three
     // items; every other group stays even.
     expect(NAV_GROUPS.find(([g]) => g === "Signals & Events")?.[1]).toEqual([
-      ["signal", "Signals"], ["calendar", "Calendar"], ["community", "Community"],
+      ["signal", "Signals"], ["calendar", "Calendar"], ["social", "Community"],
     ]);
     for (const [group, items] of NAV_GROUPS) {
       if (group === "Signals & Events") continue;

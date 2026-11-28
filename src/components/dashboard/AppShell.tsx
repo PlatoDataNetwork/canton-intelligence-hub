@@ -1,4 +1,4 @@
-import { signalPath } from "@/lib/signal-path";
+import { dashboardHref, dashboardKey } from "@/lib/dashboard-path";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useLocation, useRouter } from "@tanstack/react-router";
 import { AgentFab } from "@/agent/AgentFab";
@@ -26,19 +26,14 @@ const VIDEO_ITEMS: Record<string, { src: string; shareUrl: string }> = {
   deepdive: { src: deepdiveVideo.url, shareUrl: "https://canton.w3ai.io/deepdive" },
 };
 
-const LEGACY_PATHS: Record<string, string> = { spotlight: "showcase" };
-
-/** "/app/registry/x?y" -> "registry/x?y" */
+/** Browser addresses map back to the static dashboard's original keys. */
 function framePath(pathname: string, search: string) {
-  const p = pathname.replace(/^\/app\/?/, "").replace(/\/$/, "");
-  const seg = p.split("/")[0] ?? "";
-  const canon = LEGACY_PATHS[seg] ? LEGACY_PATHS[seg] + p.slice(seg.length) : p;
-  return canon + (search || "");
+  return dashboardKey(pathname) + (search || "");
 }
 
 /** Native pages handle exactly their list path; sub-pages (readers, decks) still use the legacy view. */
 export function isNativePath(pathname: string) {
-  const p = pathname.replace(/^\/app\/?/, "").replace(/\/$/, "");
+  const p = pathname.replace(/^\//, "").replace(/\/$/, "");
   return NATIVE_PAGES.has(p) || p.startsWith("signal/") || p.startsWith("feed/") || p.startsWith("signals-v2/") || p.startsWith("developers/") || p.startsWith("asset/") || p.startsWith("intelligence/") || p.startsWith("sip-");
 }
 
@@ -49,7 +44,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   const native = isNativePath(location.pathname);
   const current = framePath(location.pathname, location.searchStr || "");
   const atlasOverview = isAtlasOverview(location.pathname);
-  const active = atlasOverview ? '' : navKey(current);
+  const active = atlasOverview ? '' : navKey(location.pathname.replace(/^\//, "").replace(/^overview$/, ""));
   const [atlas, setAtlas] = useState<AtlasData | null>(null);
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -103,14 +98,14 @@ export function AppShell({ children }: { children: ReactNode }) {
     const h = a?.getAttribute("href");
     if (!h || !h.startsWith("#/") || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
     e.preventDefault();
-    router.history.push("/app/" + signalPath(h.slice(2)));
+    router.history.push(dashboardHref(h));
   };
 
   const go = (key: string) => (e: React.MouseEvent) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
     e.preventDefault();
     setMobileOpen(false);
-    const href = "/app" + (key ? "/" + key : "");
+    const href = dashboardHref(key);
     router.history.push(href);
   };
 
@@ -130,7 +125,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                     <span>{label}</span>
                   </button>
                 ) : (
-                <a key={key} href={"/app" + (key ? "/" + key : "")} onClick={go(key)} title={label} className={`ci-nav${active === key ? " on" : ""}`} aria-current={active === key ? "page" : undefined}>
+                <a key={key} href={dashboardHref(key)} onClick={go(key)} title={label} className={`ci-nav${active === key ? " on" : ""}`} aria-current={active === key ? "page" : undefined}>
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" dangerouslySetInnerHTML={{ __html: NAV_ICONS[key] ?? "" }} />
                   <span>{label}</span>
                 </a>

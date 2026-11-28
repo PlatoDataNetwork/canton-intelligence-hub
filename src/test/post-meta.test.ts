@@ -3,14 +3,14 @@ import { describe, expect, it } from 'vitest';
 import { POST_TAGLINE } from '@/lib/site-meta';
 
 const postRoutes = {
-  terminalPost: 'src/routes/app.signal.$slug.tsx',
+  terminalPost: 'src/routes/_dashboard.signal.$slug.tsx',
   publicPost: 'src/routes/feed_.$slug.tsx',
-  legacyPost: 'src/routes/app.intelligence.$slug.tsx',
+  legacyPost: 'src/routes/_dashboard.intelligence.$slug.tsx',
 };
 
 /* The user fixed the post meta tag: one brand tagline, formatted properly, on every
-   single-post page — public /feed/<slug>, Terminal /app/signal/<slug> and legacy
-   /app/intelligence/<slug>. */
+   single-post page — public /feed/<slug>, Terminal /signal/<slug> and legacy
+   /intelligence/<slug>. */
 describe('Post meta tagline', () => {
   it('is the brand tagline, formatted with one separator and no double spaces', () => {
     expect(POST_TAGLINE).toBe(

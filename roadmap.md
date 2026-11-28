@@ -185,5 +185,5 @@
 - [x] Verified live-data archive, article selection, old dashboard redirects and unchanged public article URLs; 18 tests passed.
 
 ## Remove dashboard URL prefix
-- [ ] Remove /app from dashboard addresses and update navigation, legacy mappings and compatible old links — waiting on whether overlapping website pages should be replaced or kept at distinct addresses.
-- [ ] Verify direct dashboard loading, article readers, menu navigation and unaffected public share links after the address decision.
+- [x] Remove /app from dashboard addresses and update navigation, legacy mappings and compatible old links — confirmed: dashboard /research replaces website Research, website /community stays and dashboard Community becomes /social, dashboard Rewards becomes /rewards.
+- [x] Verified all 25 menu destinations, Research and Signal reader selection, old URL redirects, website Community, unchanged public Feed links and mobile navigation; 28 focused tests pass and preview builds are clean. The full suite also surfaced existing Muse write-order/Overview fixtures and a Worker-only import limitation.

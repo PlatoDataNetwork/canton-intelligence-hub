@@ -105,7 +105,7 @@ for (const s of intel) {
 // Infiniti feed sources (src/data/infiniti-sources.json, built by scripts/infiniti-sources.py).
 const infSources = JSON.parse(readFileSync(new URL('../src/data/infiniti-sources.json', import.meta.url), 'utf8'));
 for (const s of infSources) {
-  records.push({ objectID: 'source:' + s.url, type: 'source', name: s.name, desc: s.url.replace(/^https?:\/\//, ''), kind: s.kind === 'github' ? 'GitHub organisation' : 'Website', stars: 0, href: '/app/signals-v2?tab=sources&sq=' + encodeURIComponent(s.name) });
+  records.push({ objectID: 'source:' + s.url, type: 'source', name: s.name, desc: s.url.replace(/^https?:\/\//, ''), kind: s.kind === 'github' ? 'GitHub organisation' : 'Website', stars: 0, href: '/signals-v2?tab=sources&sq=' + encodeURIComponent(s.name) });
 }
 
 // Site pages, so the header search can jump to sections directly.
@@ -119,22 +119,22 @@ const PAGES = [
   ['/api-docs', 'API', 'API documentation'],
   ['/disclaimer', 'Disclaimer', 'Disclosure and DMCA'],
   ['/cip-index', 'CIPX Index', 'Canton Index overview'],
-  ['/app/index', 'CIPX Index dashboard', 'Live index pricing and charts'],
-  ['/app/registry', 'Registry dashboard', 'Projects, sectors and momentum'],
-  ['/app/validators', 'Validators', 'Validator and super validator rankings'],
-  ['/app/developers', 'Developers', 'Developer directory and activity'],
-  ['/app/feed', 'Signal Feed', 'Live Canton signal stream'],
-  ['/app/calendar', 'Calendar', 'Canton ecosystem events'],
-  ['/app/community', 'Community', 'Community links and channels'],
-  ['/app/analyst', 'Ask the Analyst', 'AI analyst chat'],
-  ['/app/graph', 'MindMap', 'Ecosystem graph'],
-  ['/app/showcase', 'Showcase', 'Company profiles'],
-  ['/app/whitepapers', 'White papers', 'White paper library'],
-  ['/app/backtest', 'Backtest', 'Index backtesting'],
-  ['/app/explorer', 'Explorer', 'Canton network explorer'],
-  ['/app/search', 'Search', 'Full search page'],
-  ['/app/signals-v2', 'Signals V2', 'Infiniti Canton intelligence feed'],
-  ['/app/signals-v2?tab=sources', 'Infiniti feed sources', 'Every company and publisher the Infiniti feed watches'],
+  ['/index', 'CIPX Index dashboard', 'Live index pricing and charts'],
+  ['/registry', 'Registry dashboard', 'Projects, sectors and momentum'],
+  ['/validators', 'Validators', 'Validator and super validator rankings'],
+  ['/developers', 'Developers', 'Developer directory and activity'],
+  ['/signal', 'Signal Feed', 'Live Canton signal stream'],
+  ['/calendar', 'Calendar', 'Canton ecosystem events'],
+  ['/social', 'Community', 'Community links and channels'],
+  ['/analyst', 'Ask the Analyst', 'AI analyst chat'],
+  ['/graph', 'MindMap', 'Ecosystem graph'],
+  ['/showcase', 'Showcase', 'Company profiles'],
+  ['/whitepapers', 'White papers', 'White paper library'],
+  ['/backtest', 'Backtest', 'Index backtesting'],
+  ['/explorer', 'Explorer', 'Canton network explorer'],
+  ['/search', 'Search', 'Full search page'],
+  ['/signals-v2', 'Signals V2', 'Infiniti Canton intelligence feed'],
+  ['/signals-v2?tab=sources', 'Infiniti feed sources', 'Every company and publisher the Infiniti feed watches'],
 ];
 for (const [href, name, desc] of PAGES) {
   records.push({ objectID: 'page:' + href, type: 'page', name, desc, stars: 0, href });

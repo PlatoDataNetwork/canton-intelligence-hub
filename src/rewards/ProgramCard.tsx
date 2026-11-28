@@ -28,7 +28,7 @@ export function ProgramCard({ p, saved, onToggle }: { p: Program; saved: boolean
           <div className="rwc-chips">
             <span className="rwc-chip rew"><Gift size={15} /> {p.reward}</span>
             <span className="rwc-chip"><BarChart3 size={15} /> {p.difficulty}</span>
-            {(() => { const t = tokenFor(p); return t ? <a className="rwc-chip rwc-token" href={`/app/asset/${t.id}`} title={`${t.symbol} live pricing`}>${t.symbol} price</a> : null; })()}
+            {(() => { const t = tokenFor(p); return t ? <a className="rwc-chip rwc-token" href={`/asset/${t.id}`} title={`${t.symbol} live pricing`}>${t.symbol} price</a> : null; })()}
           </div>
           <div className="rwc-meta">
             <span><Calendar size={15} /> {p.dates ?? "Ongoing"}</span>

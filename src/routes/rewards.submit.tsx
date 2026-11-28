@@ -32,7 +32,7 @@ function Submit() {
   return (
     <RewardsShell>
       <div className="rw" style={{ maxWidth: 820 }}>
-        <Link to="/app/rewards" style={{ fontSize: 14, opacity: .7 }}>← All programs</Link>
+        <Link to="/rewards" style={{ fontSize: 14, opacity: .7 }}>← All programs</Link>
         <h1 className="site-h1" style={{ textAlign: "left", marginTop: 16 }}>List your program</h1>
         <p className="site-p">Every submission is reviewed before it's published.</p>
         {state === "done" ? <div className="rw-panel"><h2>Thanks — received.</h2><p>We'll review it and reach out by email.</p></div> : (

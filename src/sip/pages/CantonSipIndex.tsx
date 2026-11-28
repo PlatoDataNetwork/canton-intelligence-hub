@@ -1,5 +1,5 @@
 // @ts-nocheck — CIPX Index layout converted to Canton Coin + Canton Index constituents.
-// Data comes from the same /api/public/canton-index feed as /app/index, so levels,
+// Data comes from the same /api/public/canton-index feed as /index, so levels,
 // weights and eligibility never drift between the two pages.
 import { useEffect, useMemo, useState } from "react";
 import { motion } from "framer-motion";
@@ -51,7 +51,7 @@ function ConstituentCard({ c }) {
         <div className="mt-3"><ConstituentSentimentBar changePct24h={d24} inceptionPct={incep} brand="CIP" mode={mode} onModeChange={setMode} hideToggle negativeTone="brand" /></div>
         <div className="mt-3 flex items-center justify-between gap-2">
           <SentimentModeToggle brand="CIP" mode={mode} onChange={setMode} />
-          {c.pid ? <a href={`/app/project/${c.pid}?tab=market`} className="inline-flex h-6 items-center gap-1 rounded-md border border-border px-2 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground hover:text-foreground">Market ↗</a> : null}
+          {c.pid ? <a href={`/project/${c.pid}?tab=market`} className="inline-flex h-6 items-center gap-1 rounded-md border border-border px-2 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground hover:text-foreground">Market ↗</a> : null}
         </div>
       </CardContent>
     </Card>
@@ -112,7 +112,7 @@ export default function CantonSipIndex() {
                   CIP anchors 50% in Canton Coin (CC) and splits the other 50% equally across every publicly traded token in the Canton ecosystem that passes the daily liquidity screen — one ticker for the whole Canton token stack.
                 </p>
                 <div className="mt-6 flex flex-wrap gap-3">
-                  <Button asChild size="lg" className="gap-2"><a href="/app/old-index">Classic index view <ArrowRight className="h-4 w-4" /></a></Button>
+                  <Button asChild size="lg" className="gap-2"><a href="/old-index">Classic index view <ArrowRight className="h-4 w-4" /></a></Button>
                   <Button asChild size="lg" variant="outline"><a href="/cipx-index">How CIP works</a></Button>
                 </div>
               </div>
@@ -147,7 +147,7 @@ export default function CantonSipIndex() {
           </div>
         </section>
 
-        <section className="mx-auto max-w-7xl px-4 pt-12 sm:px-6"><Button asChild variant="outline"><a href="/app/index?tab=sensitivity">Sensitivity</a></Button></section>
+        <section className="mx-auto max-w-7xl px-4 pt-12 sm:px-6"><Button asChild variant="outline"><a href="/index?tab=sensitivity">Sensitivity</a></Button></section>
         <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
           <div className="mb-6 text-xs font-semibold uppercase tracking-[0.2em] text-primary">Canton Coin (CC) · price history</div>
           <Card className="border-border/60"><CardContent className="p-5">{data ? <Line points={data.cc} /> : <div className="py-16" data-loading="" />}</CardContent></Card>

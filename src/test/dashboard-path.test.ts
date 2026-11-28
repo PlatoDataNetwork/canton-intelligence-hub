@@ -1,0 +1,37 @@
+import { describe, expect, it } from "vitest";
+import { dashboardHref, dashboardKey } from "@/lib/dashboard-path";
+import { hitHref } from "@/lib/algolia";
+
+describe("prefix-free dashboard addresses", () => {
+  it("moves dashboard Research to /research", () => {
+    expect(dashboardHref("/app/research")).toBe("/research");
+    expect(dashboardHref("#/research/hypernative-deep-dive")).toBe("/research/hypernative-deep-dive");
+  });
+  it("moves dashboard Community to /social, retaining its original renderer", () => {
+    expect(dashboardHref("/app/community")).toBe("/social");
+    expect(dashboardKey("/social")).toBe("community");
+    expect(hitHref({ objectID: "community", href: "/community" }).to).toBe("/community");
+  });
+  it("moves dashboard Rewards to /rewards", () => {
+    expect(dashboardHref("/app/rewards")).toBe("/rewards");
+  });
+  it("keeps the website home separate from dashboard Overview", () => {
+    expect(dashboardHref("/app")).toBe("/overview");
+    expect(dashboardKey("/overview")).toBe("");
+    expect(hitHref({ objectID: "home", href: "/" }).to).toBe("/");
+  });
+  it("preserves article slugs and query strings on new Signal URLs", () => {
+    expect(dashboardHref("/app/feed/example?source=infiniti")).toBe("/signal/example?source=infiniti");
+    expect(dashboardHref("/app/signal/example")).toBe("/signal/example");
+    expect(dashboardKey("/signal/example")).toBe("feed/example");
+  });
+  it("leaves public article share URLs unchanged", () => {
+    expect(hitHref({ objectID: "article", href: "/feed/example" }).to).toBe("/feed/example");
+  });
+  it("maps cached search links and legacy menu links without /app", () => {
+    expect(hitHref({ objectID: "registry", href: "/app/registry" }).to).toBe("/registry");
+    expect(hitHref({ objectID: "social", href: "#/community" }).to).toBe("/social");
+    expect(dashboardHref("#/whitepapers/paper")).toBe("/whitepapers/paper");
+    expect(dashboardHref("/app/index-compare")).toBe("/index");
+  });
+});

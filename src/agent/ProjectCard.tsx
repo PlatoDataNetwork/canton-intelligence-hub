@@ -29,7 +29,7 @@ export function ProjectCard({ focus, onClose }: { focus: Focus; onClose: () => v
             </div>
           </div>
           <p className="owa-card-sum">{focus.summary || "No registry summary yet — ask the Agent below."}</p>
-          <a className="owa-card-explore" href={`/app/project/${encodeURIComponent(focus.id)}`} tabIndex={flipped ? -1 : 0}>Explore Project →</a>
+          <a className="owa-card-explore" href={`/project/${encodeURIComponent(focus.id)}`} tabIndex={flipped ? -1 : 0}>Explore Project →</a>
         </div>
         <div className="owa-card-face owa-card-back" aria-hidden={!flipped}>
           <b>All links</b>
