@@ -27,7 +27,7 @@ const LINKS = [
   ...HEADER_LINKS.slice(0, 4),
   { to: "/blog", label: "Blog" },
   { to: "/projects", label: "Projects" },
-  { to: "/signals", label: "Signals" },
+  { to: "/app/feed", label: "Signals", app: true },
   { to: "/app/calendar", label: "Calendar", app: true },
   { to: "/app/community", label: "Community", app: true },
   { to: "/disclaimer", label: "Disclaimer" },
