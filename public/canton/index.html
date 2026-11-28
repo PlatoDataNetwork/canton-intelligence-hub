@@ -16,10 +16,10 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:var(--cardano-navy,#00011f); --panel:var(--cardano-panel,#080d26); --panel2:var(--cardano-raised,#111a38); --line:var(--cardano-line,#26375f); --line2:var(--cardano-soft-blue,#6684ce);
-  --ink:var(--cardano-ink,#edf2ff); --ink2:var(--cardano-muted,#a8b3d1); --ink3:var(--cardano-dim,#7280a5);
-  --blue:var(--brand-y,#e6ff6a); --blue2:var(--brand-y,#e6ff6a); --blue-dim:var(--cardano-soft-blue,#6684ce); --blue-bg:rgb(var(--brand-y-rgb,230 255 106) / .14);
-  --good:var(--brand-y,#e6ff6a); --warn:var(--cardano-amber,#ffb300); --bad:#e0605a; --neutral:var(--cardano-dim,#7280a5);
+  --bg:#0b0b0c; --panel:#111113; --panel2:#17171a; --line:#232327; --line2:#2e2e34;
+  --ink:#f2f2f3; --ink2:#b4b4ba; --ink3:#7d7d86;
+  --blue:var(--brand-y,#e6ff6a); --blue2:var(--brand-y,#e6ff6a); --blue-dim:#8ea200; --blue-bg:rgb(var(--brand-y-rgb,230 255 106) / .14);
+  --good:#3fb47c; --warn:#d9a441; --bad:#e0605a; --neutral:#6f6f78;
   --mono:Inter,system-ui,-apple-system,sans-serif;
 }
 *{box-sizing:border-box}
@@ -149,10 +149,10 @@ svg text{font-family:Inter,system-ui,sans-serif}
 @media (max-width:900px){.shell{grid-template-columns:1fr}nav.side{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line)}main{padding:20px 16px 60px}.g2,.g3{grid-template-columns:1fr}.kv{grid-template-columns:120px minmax(0,1fr)}input[type=search]{min-width:0;width:100%}.company-head{display:block}.company-actions{justify-content:flex-start;margin-top:16px}.company-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.company-kpis>div{border-bottom:1px solid var(--line)!important}.company-kpis>div:nth-child(2n){border-right:0}.company-kpis>div:last-child{border-bottom:0!important}.research-matrix{grid-template-columns:1fr}.research-matrix>div{border-right:0!important;border-bottom:1px solid var(--line)!important}.research-matrix>div:last-child{border-bottom:0!important}.engineering-kpis,.market-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.site-meta{grid-template-columns:1fr}.company-identity h1{font-size:25px}.company-identity{gap:12px}.company-identity .logo.lg{width:44px;height:44px}.market-head{display:block}.market-price{text-align:left;margin-top:12px}.web-layout .site-shot img{height:300px}.asset-search{display:grid}}
 @media print{nav.side,.company-tabs,.company-actions,.web-actions{display:none!important}.shell{display:block}main{max-width:none;padding:0}.card{break-inside:avoid}.company-kpis{grid-template-columns:repeat(5,1fr)}}
 
-html[data-theme=light]{--bg:var(--background,#f4f6fc);--panel:var(--card,#ffffff);--panel2:var(--accent,#e8edfa);--line:var(--border,#d8e0f2);--line2:var(--cardano-soft-blue,#6684ce);--ink:var(--foreground,#10162c);--ink2:var(--muted-foreground,#44506e);--ink3:#6c7690;--blue:var(--cardano-blue,#0033ad);--blue2:var(--cardano-blue,#0033ad);--blue-dim:var(--cardano-soft-blue,#6684ce);--blue-bg:rgba(0,51,173,.08)}
-html[data-theme=light] nav.side{--panel2:var(--accent,#e8edfa);--line:var(--border,#d8e0f2);--line2:var(--cardano-soft-blue,#6684ce);--ink:var(--foreground,#10162c);--ink2:var(--muted-foreground,#44506e);--ink3:#6c7690;--blue:var(--cardano-blue,#0033ad);--blue2:var(--cardano-blue,#0033ad);--blue-dim:var(--cardano-soft-blue,#6684ce);--blue-bg:rgba(0,51,173,.08);background:var(--background,#f4f6fc);color:var(--foreground,#10162c);scrollbar-color:var(--line2) var(--background,#f4f6fc)}
-html[data-theme=light] nav.side ::-webkit-scrollbar-track{background:var(--background,#f4f6fc)}
-html[data-theme=light] nav.side ::-webkit-scrollbar-thumb{background:var(--border,#d8e0f2)}
+html[data-theme=light]{--bg:#f6f6f2;--panel:#ffffff;--panel2:#efefea;--line:#e2e2dc;--line2:#d2d2ca;--ink:#141416;--ink2:#4a4a52;--ink3:#7a7a82;--blue:#141416;--blue2:#141416;--blue-dim:#9a9aa2;--blue-bg:rgb(var(--brand-y-rgb,230 255 106) / .30)}
+html[data-theme=light] nav.side{--panel2:#efefea;--line:#e2e2dc;--line2:#d2d2ca;--ink:#141416;--ink2:#4a4a52;--ink3:#7a7a82;--blue:#141416;--blue2:#000000;--blue-dim:#8ea200;--blue-bg:rgb(var(--brand-y-rgb,230 255 106) / .30);background:#ffffff;color:#141416;scrollbar-color:var(--line2) #ffffff}
+html[data-theme=light] nav.side ::-webkit-scrollbar-track{background:#ffffff}
+html[data-theme=light] nav.side ::-webkit-scrollbar-thumb{background:#d2d2ca}
 :root{--lime:var(--brand-y,#e6ff6a)}
 .brand{display:flex;align-items:center;gap:10px;padding:0 6px 6px}
 .brand svg{width:34px;height:34px;flex:none}

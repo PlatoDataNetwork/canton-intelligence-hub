@@ -1,12 +1,11 @@
 import { dashboardHref, dashboardKey } from "@/lib/dashboard-path";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useLocation, useRouter } from "@tanstack/react-router";
-import { ChevronRight } from "lucide-react";
 import { AgentFab } from "@/agent/AgentFab";
 import TickerTape from "@/cip-protocol/TickerTape";
 import { ConstituentPricingOverlay } from "@/cip-protocol/ConstituentPricingOverlay";
 import { installBridge, startLegacy, goLegacy } from "./legacy-host";
-import { NAV_GROUPS, NAV_ICONS, NATIVE_PAGES, navGroupForKey, navKey } from "./nav";
+import { NAV_GROUPS, NAV_ICONS, NATIVE_PAGES, navKey } from "./nav";
 import "./dashboard.css";
 import EvidenceAtlas from '@/components/evidence-atlas/EvidenceAtlas';
 import { readOverview } from '@/components/evidence-atlas/overview-adapter';
@@ -46,18 +45,13 @@ export function AppShell({ children }: { children: ReactNode }) {
   const current = framePath(location.pathname, location.searchStr || "");
   const atlasOverview = isAtlasOverview(location.pathname);
   const active = atlasOverview ? '' : navKey(location.pathname.replace(/^\//, "").replace(/^overview$/, ""));
-  const activeGroup = navGroupForKey(active);
   const [atlas, setAtlas] = useState<AtlasData | null>(null);
   const [collapsed, setCollapsed] = useState(false);
-  const [openGroups, setOpenGroups] = useState<Set<string>>(() => new Set([activeGroup]));
   const [mobileOpen, setMobileOpen] = useState(false);
   const hostRef = useRef<HTMLDivElement>(null);
   const [legacyOn, setLegacyOn] = useState(!native);
   const [clip, setClip] = useState<string | null>(null);
   useEffect(() => { setMobileOpen(false); }, [location.pathname]);
-  useEffect(() => {
-    setOpenGroups((groups) => groups.has(activeGroup) ? groups : new Set(groups).add(activeGroup));
-  }, [activeGroup]);
   useEffect(() => {
     if (!mobileOpen) return;
     const close = (event: KeyboardEvent) => { if (event.key === "Escape") setMobileOpen(false); };
@@ -117,48 +111,28 @@ export function AppShell({ children }: { children: ReactNode }) {
 
   return (
     <div className={`ci-dash${collapsed ? " collapsed" : ""}${mobileOpen ? " m-open" : ""}`}>
-      <style>{"html,body{margin:0;overflow:hidden;background:var(--cardano-navy)}html[data-theme=light],html[data-theme=light] body{background:var(--background)}"}</style>
+      <style>{"html,body{margin:0;overflow:hidden;background:#0b0b0c}html[data-theme=light],html[data-theme=light] body{background:#f6f6f2}"}</style>
       <nav className="ci-side" aria-label="Dashboard">
         <div className="ci-side-scroll">
           <div className="mobile-drawer-tools"><HeaderSearch fullWidth dashboard /><div><LangMenu /><ThemeToggle /></div></div>
-          {NAV_GROUPS.map(([group, items], gi) => {
-            const open = collapsed || openGroups.has(group);
-            const groupId = `ci-nav-group-${gi}`;
-            return (
-              <section key={group} className={`ci-nav-section${items.some(([key]) => key === active) ? " has-active" : ""}`}>
-                <button
-                  type="button"
-                  className="ci-nav-group-toggle"
-                  aria-expanded={open}
-                  aria-controls={groupId}
-                  onClick={() => setOpenGroups((groups) => {
-                    const next = new Set(groups);
-                    if (next.has(group)) next.delete(group); else next.add(group);
-                    return next;
-                  })}
-                >
-                  <span>{group}</span>
-                  <small>{items.length}</small>
-                  <ChevronRight aria-hidden="true" />
-                </button>
-                <div id={groupId} className="ci-nav-group-items" hidden={!open}>
-                  {items.map(([key, label]) => (
-                    VIDEO_ITEMS[key] ? (
-                      <button key={key} type="button" onClick={() => { setMobileOpen(false); setClip(key); }} title={label} className="ci-nav">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" dangerouslySetInnerHTML={{ __html: NAV_ICONS[key] ?? "" }} />
-                        <span>{label}</span>
-                      </button>
-                    ) : (
-                    <a key={key} href={dashboardHref(key)} onClick={go(key)} title={label} className={`ci-nav${active === key ? " on" : ""}`} aria-current={active === key ? "page" : undefined}>
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" dangerouslySetInnerHTML={{ __html: NAV_ICONS[key] ?? "" }} />
-                      <span>{label}</span>
-                    </a>
-                    )
-                  ))}
-                </div>
-              </section>
-            );
-          })}
+          {NAV_GROUPS.map(([group, items], gi) => (
+            <div key={group}>
+              {gi > 0 && <hr />}
+              {items.map(([key, label]) => (
+                VIDEO_ITEMS[key] ? (
+                  <button key={key} type="button" onClick={() => { setMobileOpen(false); setClip(key); }} title={label} className="ci-nav">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" dangerouslySetInnerHTML={{ __html: NAV_ICONS[key] ?? "" }} />
+                    <span>{label}</span>
+                  </button>
+                ) : (
+                <a key={key} href={dashboardHref(key)} onClick={go(key)} title={label} className={`ci-nav${active === key ? " on" : ""}`} aria-current={active === key ? "page" : undefined}>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" dangerouslySetInnerHTML={{ __html: NAV_ICONS[key] ?? "" }} />
+                  <span>{label}</span>
+                </a>
+                )
+              ))}
+            </div>
+          ))}
         </div>
         <div className="ci-side-drag" role="separator" aria-orientation="vertical" aria-label="Drag to collapse or expand the menu" title="Drag to collapse or expand"
           onPointerDown={(e) => {

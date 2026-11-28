@@ -1,10 +1,5 @@
 # Roadmap
 
-## Cardano-informed palette and contextual navigation
-- [ ] Incorporate Cardano’s royal blue, soft blue, cyan and deep navy across public and dashboard themes while retaining Canton yellow as the primary action accent.
-- [ ] Reorganize every dashboard destination into contextually related, evenly sized collapsible sections; preserve active-page highlighting, icon-rail mode and mobile navigation.
-- [ ] Verify both themes, section toggles, representative public/dashboard pages and focused navigation tests.
-
 ## Longer Signal Feed articles
 - [x] Read the full original article instead of related-story cards and target 600–800 words when the source supports it, without padding.
 - [x] Expand existing short Infiniti articles in the one-minute processor, preserve their publication dates and verify fresh read-back; the first three now contain 750, 658 and 610 words. Publish to activate continued automatic expansion on the live schedule.

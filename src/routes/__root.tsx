@@ -82,7 +82,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
-  head: ({ matches }) => ({
+  head: () => ({
     // Replace these placeholders with the app's name and description when first building the app.
     // Each content route, / included, must still set its own head(). Never add og:image or
     // twitter:image here: every page without its own would inherit the root's preview image.
@@ -99,13 +99,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:site", content: "@Lovable" },
     ],
     links: [
-      // Self-referencing canonical on every page (leaf routes may add their own; first wins in crawlers only if identical).
-      ...(() => {
-        const last = matches[matches.length - 1];
-        const path = (last?.pathname ?? "/").replace(/\/+$/, "") || "/";
-        const ownCanonical = matches.some((m) => (m.links ?? []).some((l) => l?.rel === "canonical"));
-        return ownCanonical ? [] : [{ rel: "canonical", href: `https://canton.w3ai.io${path === "/" ? "" : path}` }];
-      })(),
       {
         rel: "stylesheet",
         href: appCss,
