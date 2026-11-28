@@ -1,0 +1,1 @@
+- The /seo dashboard page reads Botric (AI visibility, audit, GA4, Search Console) server-side via the udc_botric connector in src/seo/botric.functions.ts, cached 10 minutes; Botric already syncs GA4/GSC so no separate Google connectors are needed.

@@ -81,4 +81,3 @@ use the editor.
 - Site search (header box + /app/search) queries the Algolia "canton" index from the browser with a search-only key (src/lib/algolia.ts); re-index offline with scripts/algolia-sync.mjs after registry, research or intel-snapshot refreshes.
 - Public v1 API: see src/lib/public-api/AGENTS.md.
 
-- The /seo dashboard page reads Botric (AI visibility, audit, GA4, Search Console) server-side via the udc_botric connector in src/seo/botric.functions.ts, cached 10 minutes; Botric already syncs GA4/GSC so no separate Google connectors are needed.
