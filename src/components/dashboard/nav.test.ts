@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
-import { NAV_GROUPS, NAV_ICONS, NATIVE_PAGES, navKey } from "./nav";
+import { NAV_GROUPS, NAV_ICONS, NATIVE_PAGES, navGroupForKey, navKey } from "./nav";
 import { SignalsIcon } from "../site/header-icons";
 
 /** Shape attributes (path `d`, circle position/radius) that define an icon's artwork. */
@@ -35,26 +35,28 @@ describe("navKey", () => {
     expect(navKey("research")).toBe("research");
   });
 
-  it("puts Developers directly under Ecosystem and keeps every group even", () => {
-    const order = NAV_GROUPS.map(([g]) => g);
-    expect(order).toEqual([
-      "Ecosystem", "Developers", "Signals & Events", "Markets & Chain",
-      "Research", "Assistant", "Data & API",
+  it("groups related destinations into evenly sized contextual sections", () => {
+    expect(NAV_GROUPS).toEqual([
+      ["Ecosystem & Participation", [["", "Overview"], ["registry", "Registry"], ["showcase", "Showcase"], ["rewards", "Rewards"]]],
+      ["Network & Adoption", [["universe", "Galaxy"], ["graph", "MindMap"], ["network", "Graph"], ["explorer", "Explorer"], ["validators", "Validators"], ["adoption", "Adoption"]]],
+      ["Signals & Community", [["signal", "Signals"], ["calendar", "Calendar"], ["social", "Social"], ["coverage", "Sources"]]],
+      ["Markets & Analytics", [["index", "CIPX Index"], ["seo", "Analytics"]]],
+      ["Developers", [["developers", "Developers"], ["github", "GitHub"], ["divergence", "Divergence"], ["roadmap", "Roadmap"]]],
+      ["Research & Media", [["research", "Research"], ["whitepapers", "Whitepapers"], ["method", "Methodology"], ["deepdive", "DeepDive"], ["deck", "Deck"], ["teaser", "Teaser"]]],
+      ["Agent & API", [["analyst", "Analyst"], ["api", "API"]]],
     ]);
-    expect(NAV_GROUPS.find(([g]) => g === "Signals & Events")?.[1]).toEqual([
-      ["signal", "Signals"], ["calendar", "Calendar"], ["social", "Social"], ["seo", "Analytics"],
-    ]);
-    for (const [, items] of NAV_GROUPS) {
-      const group = "";
-      expect(items.length % 2, `${group}${items.length} items`).toBe(0);
+    for (const [group, items] of NAV_GROUPS) {
+      expect(items.length % 2, `${group} has an even number of items`).toBe(0);
     }
+    const destinations = NAV_GROUPS.flatMap(([, items]) => items.map(([key]) => key));
+    expect(new Set(destinations).size).toBe(destinations.length);
   });
 
-  it("keeps Methodology with Research and leaves Sources and API in Data & API", () => {
-    const research = NAV_GROUPS.find(([g]) => g === "Research")?.[1] ?? [];
-    const data = NAV_GROUPS.find(([g]) => g === "Data & API")?.[1] ?? [];
-    expect(research).toContainEqual(["method", "Methodology"]);
-    expect(data).toEqual([["coverage", "Sources"], ["api", "API"]]);
+  it("opens the section containing the active destination", () => {
+    expect(navGroupForKey("signal")).toBe("Signals & Community");
+    expect(navGroupForKey("index")).toBe("Markets & Analytics");
+    expect(navGroupForKey("api")).toBe("Agent & API");
+    expect(navGroupForKey("")).toBe("Ecosystem & Participation");
   });
 
   it("maps every other page to its own section", () => {

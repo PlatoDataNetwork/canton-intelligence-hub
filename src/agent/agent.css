@@ -78,12 +78,12 @@ html[data-theme=light] .owa-send { background: var(--s-accent); border-color: va
 @keyframes owa-in { from { transform: translateX(24px); opacity: 0; } }
 @keyframes owa-pulse { to { opacity: .3; } }
 @media (prefers-reduced-motion: reduce) { .owa-panel, .site { animation: none; transition: none; } }
-body.owa-docked, body.owa-expanded { background: #0b0b0c; }
-html[data-theme=light] body.owa-docked { background: #f6f6f2; }
+body.owa-docked, body.owa-expanded { background: var(--cardano-navy); }
+html[data-theme=light] body.owa-docked { background: var(--background); }
 body.owa-docked .ac-fab, body.owa-expanded .ac-fab, body.owa-docked .ac-launch, body.owa-expanded .ac-launch { display: none; }
 @media (max-width: 1560px) { body.owa-docked .site-links { display: none; } }
 /* Dashboard host: same panel, dashboard's dark palette; narrows the top bar and the dashboard frame */
-.owa-dash { --owa-dock: 380px; --s-bg: #0b0b0c; --s-panel: #111113; --s-line: #232327; --s-ink: #f2f2ee; --s-ink2: #a8a8b0; --s-ink3: #6e6e76; --s-lime: var(--brand-y,#e6ff6a); font-family: Inter, system-ui, sans-serif; }
+.owa-dash { --owa-dock: 380px; --s-bg: var(--cardano-navy); --s-panel: var(--cardano-panel); --s-line: var(--cardano-line); --s-ink: var(--cardano-ink); --s-ink2: var(--cardano-muted); --s-ink3: var(--cardano-dim); --s-lime: var(--brand-y); font-family: Inter, system-ui, sans-serif; }
 .owa-dash .owa { width: 380px; }
 .owa-dash .owa.owa-wide { width: 100%; }
 body.owa-docked .partner-bar { margin-right: 380px; }
@@ -100,8 +100,8 @@ body.owa-docked .canton-frame { width: calc(100vw - 380px) !important; }
 .owa-focus em { font-style: normal; font-size: 11px; opacity: .75; }
 .owa-focus button { background: transparent; border: 0; color: inherit; font-size: 16px; cursor: pointer; line-height: 1; }
 .owa-follow { margin-top: 14px; }
-html[data-theme=light] .owa-dash { --s-bg: #f6f6f2; --s-panel: #ffffff; --s-line: #dcdcd4; --s-ink: #141416; --s-ink2: #4a4a52; --s-ink3: #7a7a82; --s-accent: #141416; }
-html[data-theme=light] body.owa-expanded { background: #f6f6f2; }
+html[data-theme=light] .owa-dash { --s-bg: var(--background); --s-panel: var(--card); --s-line: var(--border); --s-ink: var(--foreground); --s-ink2: var(--muted-foreground); --s-ink3: oklch(0.5671 0.0420 268.53); --s-accent: var(--cardano-blue); }
+html[data-theme=light] body.owa-expanded { background: var(--background); }
 
 /* Project flip card */
 .owa-card { position: relative; perspective: 1200px; }

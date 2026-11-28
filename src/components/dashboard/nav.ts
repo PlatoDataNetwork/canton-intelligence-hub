@@ -1,13 +1,18 @@
-/** Dashboard sidebar groups: [path under /app, label]. Mirrors the static dashboard's menu. */
+/** Dashboard sidebar groups: related destinations stay together in collapsible sections. */
 export const NAV_GROUPS: Array<[string, Array<[string, string]>]> = [
-  ['Ecosystem', [['', 'Overview'], ['registry', 'Registry'], ['showcase', 'Showcase'], ['universe', 'Galaxy'], ['graph', 'MindMap'], ['network', 'Graph']]],
+  ['Ecosystem & Participation', [['', 'Overview'], ['registry', 'Registry'], ['showcase', 'Showcase'], ['rewards', 'Rewards']]],
+  ['Network & Adoption', [['universe', 'Galaxy'], ['graph', 'MindMap'], ['network', 'Graph'], ['explorer', 'Explorer'], ['validators', 'Validators'], ['adoption', 'Adoption']]],
+  ['Signals & Community', [['signal', 'Signals'], ['calendar', 'Calendar'], ['social', 'Social'], ['coverage', 'Sources']]],
+  ['Markets & Analytics', [['index', 'CIPX Index'], ['seo', 'Analytics']]],
   ['Developers', [['developers', 'Developers'], ['github', 'GitHub'], ['divergence', 'Divergence'], ['roadmap', 'Roadmap']]],
-  ['Signals & Events', [['signal', 'Signals'], ['calendar', 'Calendar'], ['social', 'Social'], ['seo', 'Analytics']]],
-  ['Markets & Chain', [['index', 'CIPX Index'], ['explorer', 'Explorer'], ['validators', 'Validators'], ['adoption', 'Adoption']]],
-  ['Research', [['research', 'Research'], ['whitepapers', 'Whitepapers'], ['deepdive', 'DeepDive'], ['deck', 'Deck'], ['teaser', 'Teaser'], ['method', 'Methodology']]],
-  ['Assistant', [['analyst', 'Analyst'], ['rewards', 'Rewards']]],
-  ['Data & API', [['coverage', 'Sources'], ['api', 'API']]],
+  ['Research & Media', [['research', 'Research'], ['whitepapers', 'Whitepapers'], ['method', 'Methodology'], ['deepdive', 'DeepDive'], ['deck', 'Deck'], ['teaser', 'Teaser']]],
+  ['Agent & API', [['analyst', 'Analyst'], ['api', 'API']]],
 ];
+
+/** The collapsible section containing the current destination. */
+export function navGroupForKey(key: string): string {
+  return NAV_GROUPS.find(([, items]) => items.some(([item]) => item === key))?.[0] ?? NAV_GROUPS[0]![0];
+}
 
 /** Inline SVG bodies (24x24, stroke) for each menu item. */
 export const NAV_ICONS: Record<string, string> = {
