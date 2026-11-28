@@ -29,7 +29,7 @@ const LINKS = [
   { to: "/projects", label: "Projects" },
   { to: "/signal", label: "Signals", app: true },
   { to: "/calendar", label: "Calendar", app: true },
-  { to: "/social", label: "Community", app: true },
+  { to: "/community", label: "Community" },
   { to: "/disclaimer", label: "Disclaimer" },
   ...HEADER_LINKS.slice(4),
 ] as const;
