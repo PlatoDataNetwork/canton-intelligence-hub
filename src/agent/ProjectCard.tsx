@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { BookOpen, Github, Globe, Linkedin, MessageCircle, RotateCw, Send, Twitter, X } from "lucide-react";
 import type { Focus } from "./useAgent";
 import { ResponsiveImage } from '@/components/ResponsiveImage';
@@ -16,9 +16,28 @@ export function ProjectCard({ focus, onClose }: { focus: Focus; onClose: () => v
     .filter((l, i, a) => a.findIndex((x) => x.url === l.url) === i);
   const socials = links.filter((l) => !["website", "docs"].includes(l.type));
   const flip = () => setFlipped((f) => !f);
+  // The full card scrolls away with the chat; once it is out of view a slim bar sticks to the top instead.
+  const ref = useRef<HTMLDivElement>(null);
+  const [hidden, setHidden] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => setHidden(!!e && !e.isIntersecting), { root: el.closest(".owa-log"), threshold: 0 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  const toTop = () => ref.current?.closest(".owa-log")?.scrollTo({ top: 0, behavior: "smooth" });
 
   return (
-    <div className={`owa-card${flipped ? " flipped" : ""}`}>
+    <>
+    <div className={`owa-card-mini${hidden ? " on" : ""}`} aria-hidden={!hidden}>
+      <button type="button" onClick={toTop} tabIndex={hidden ? 0 : -1} title="Show project card">
+        {focus.logo ? <ResponsiveImage src={focus.logo} alt="" width={22} height={22} loading="eager" /> : <span className="owa-card-ph">{focus.name[0]}</span>}
+        <b>{focus.name}</b>
+      </button>
+      <a href={`/project/${encodeURIComponent(focus.id)}`} target="_blank" rel="noopener noreferrer" tabIndex={hidden ? 0 : -1}>Explore →</a>
+    </div>
+    <div ref={ref} className={`owa-card${flipped ? " flipped" : ""}`}>
       <div className="owa-card-inner">
         <div className="owa-card-face owa-card-front" aria-hidden={flipped}>
           <div className="owa-card-head">
@@ -48,5 +67,6 @@ export function ProjectCard({ focus, onClose }: { focus: Focus; onClose: () => v
         <button type="button" onClick={onClose} aria-label="Stop focusing on this project"><X size={12} /></button>
       </div>
     </div>
+    </>
   );
 }
