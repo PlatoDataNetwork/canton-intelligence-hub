@@ -1,7 +1,7 @@
 import { feedSlug } from "@/lib/feed-slug";
 
 export const SITEMAP_BASE_URL = "https://canton.w3ai.io";
-export const SITEMAP_CHILD_PATHS = ["/sitemap-pages.xml", "/sitemap-feed.xml"] as const;
+export const SITEMAP_PAGE_SIZE = 1000;
 
 // Public, indexable pages. Add new public pages here.
 export const SITEMAP_PAGE_PATHS = [
@@ -17,7 +17,15 @@ const escapeXml = (value: string) => value.replace(
 
 const absoluteUrl = (path: string) => escapeXml(new URL(path, SITEMAP_BASE_URL).href);
 
-export function sitemapIndexXml(paths: readonly string[] = SITEMAP_CHILD_PATHS): string {
+export function feedSitemapChildPaths(storyCount: number): string[] {
+  const feedGroups = Math.ceil(Math.max(0, storyCount) / SITEMAP_PAGE_SIZE);
+  return [
+    "/sitemap-pages.xml",
+    ...Array.from({ length: feedGroups }, (_, index) => `/sitemap-feed.xml?page=${index + 1}`),
+  ];
+}
+
+export function sitemapIndexXml(paths: readonly string[]): string {
   const sitemaps = [...new Set(paths)].map((path) => `<sitemap><loc>${absoluteUrl(path)}</loc></sitemap>`).join("");
   return `<?xml version="1.0" encoding="UTF-8"?><sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${sitemaps}</sitemapindex>`;
 }

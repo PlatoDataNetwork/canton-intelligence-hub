@@ -253,6 +253,20 @@
       "when": 1795681571574,
       "tag": "0035_social_posts",
       "breakpoints": true
+    },
+    {
+      "idx": 36,
+      "version": "7",
+      "when": 1795885822689,
+      "tag": "0036_paginate_feed_sitemaps",
+      "breakpoints": true
+    },
+    {
+      "idx": 37,
+      "version": "7",
+      "when": 1795885950932,
+      "tag": "0037_deduplicate_feed_sitemap_titles",
+      "breakpoints": true
     }
   ]
 }

@@ -1690,6 +1690,11 @@ export type Database = {
         Returns: number
       }
       feed_rewritten_urls: { Args: { _urls: string[] }; Returns: string[] }
+      feed_sitemap_count: { Args: never; Returns: number }
+      feed_sitemap_page: {
+        Args: { _limit: number; _offset: number }
+        Returns: string[]
+      }
       genesis_passes_sold: { Args: { check_env?: string }; Returns: number }
       get_feed_article: { Args: { _url: string }; Returns: Json }
       log_agent_exchange: {

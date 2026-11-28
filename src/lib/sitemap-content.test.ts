@@ -1,12 +1,21 @@
 import { describe, expect, it } from "vitest";
-import { SITEMAP_PAGE_PATHS, feedSitemapPaths, sitemapIndexXml, urlSetXml } from "./sitemap-content";
+import { SITEMAP_PAGE_PATHS, feedSitemapChildPaths, feedSitemapPaths, sitemapIndexXml, urlSetXml } from "./sitemap-content";
 
 describe("sitemap groups", () => {
-  it("keeps the parent as a lightweight index of both child sitemaps", () => {
-    const xml = sitemapIndexXml();
+  it("lists one numbered feed sitemap per 1,000 stories", () => {
+    expect(feedSitemapChildPaths(0)).toEqual(["/sitemap-pages.xml"]);
+    expect(feedSitemapChildPaths(1)).toEqual(["/sitemap-pages.xml", "/sitemap-feed.xml?page=1"]);
+    expect(feedSitemapChildPaths(1000)).toEqual(["/sitemap-pages.xml", "/sitemap-feed.xml?page=1"]);
+    expect(feedSitemapChildPaths(1001)).toEqual(["/sitemap-pages.xml", "/sitemap-feed.xml?page=1", "/sitemap-feed.xml?page=2"]);
+    expect(feedSitemapChildPaths(9441)).toHaveLength(11);
+  });
+
+  it("keeps the parent as an index of core pages and numbered feed groups", () => {
+    const xml = sitemapIndexXml(feedSitemapChildPaths(1001));
     expect(xml).toContain("<sitemapindex");
     expect(xml).toContain("<loc>https://canton.w3ai.io/sitemap-pages.xml</loc>");
-    expect(xml).toContain("<loc>https://canton.w3ai.io/sitemap-feed.xml</loc>");
+    expect(xml).toContain("<loc>https://canton.w3ai.io/sitemap-feed.xml?page=1</loc>");
+    expect(xml).toContain("<loc>https://canton.w3ai.io/sitemap-feed.xml?page=2</loc>");
     expect(xml).not.toContain("<urlset");
     expect(xml).not.toContain("/feed/canton-");
   });
