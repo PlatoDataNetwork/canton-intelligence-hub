@@ -12,14 +12,14 @@ describe("limited mobile navigation", () => {
   });
   it("keeps navigation in the current public or dashboard context", () => {
     expect(mobileDestination("signals", false)).toBe("/feed");
-    expect(mobileDestination("signals", true)).toBe("/app/feed");
+    expect(mobileDestination("signals", true)).toBe("/app/signal");
     expect(mobileDestination("research", true)).toBe("/app/research");
     expect(mobileDestination("registry", false)).toBe("/app/registry");
     expect(mobileDestination("agent", true)).toBeNull();
   });
   it("marks only the matching destination active, including article readers", () => {
     expect(mobileShortcutActive("signals", "/feed/example")).toBe(true);
-    expect(mobileShortcutActive("signals", "/app/feed/example")).toBe(true);
+    expect(mobileShortcutActive("signals", "/app/signal/example")).toBe(true);
     expect(mobileShortcutActive("home", "/app/index")).toBe(false);
     expect(mobileShortcutActive("registry", "/app/registry")).toBe(true);
   });

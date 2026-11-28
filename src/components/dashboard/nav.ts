@@ -2,7 +2,7 @@
 export const NAV_GROUPS: Array<[string, Array<[string, string]>]> = [
   ['Ecosystem', [['', 'Overview'], ['registry', 'Registry'], ['showcase', 'Showcase'], ['universe', 'Galaxy'], ['graph', 'MindMap'], ['network', 'Graph']]],
   ['Developers', [['developers', 'Developers'], ['github', 'GitHub'], ['divergence', 'Divergence'], ['roadmap', 'Roadmap']]],
-  ['Signals & Events', [['feed', 'Signals'], ['calendar', 'Calendar'], ['community', 'Community']]],
+  ['Signals & Events', [['signal', 'Signals'], ['calendar', 'Calendar'], ['community', 'Community']]],
   ['Markets & Chain', [['index', 'CIPX Index'], ['explorer', 'Explorer'], ['validators', 'Validators'], ['adoption', 'Adoption']]],
   ['Research', [['research', 'Research'], ['whitepapers', 'Whitepapers'], ['deepdive', 'DeepDive'], ['deck', 'Deck'], ['teaser', 'Teaser'], ['method', 'Methodology']]],
   ['Assistant', [['analyst', 'Analyst'], ['rewards', 'Rewards']]],
@@ -25,7 +25,7 @@ export const NAV_ICONS: Record<string, string> = {
   explorer: '<circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>',
   index: '<path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/>',
   intelligence: '<path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/><path d="M9 21h6"/>',
-  feed: '<path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-4 0V9"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6z"/>',
+  signal: '<path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-4 0V9"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6z"/>',
   'signals-v2': '<path d="M2 12h4l3-8 4 16 3-8h6"/>',
   calendar: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/>',
   research: '<path d="M10 2v6.3a2 2 0 0 1-.17.82L4.7 19.5A1 1 0 0 0 5.62 21h12.76a1 1 0 0 0 .92-1.5l-5.13-10.38a2 2 0 0 1-.17-.82V2"/><path d="M8.5 2h7"/><path d="M7 16h10"/>',
@@ -49,7 +49,7 @@ export const NAV_ICONS: Record<string, string> = {
 };
 
 /** Dashboard pages rendered natively in React; everything else still loads the legacy view. */
-export const NATIVE_PAGES = new Set(["whitepapers", "research", "showcase", "calendar", "feed", "search", "registry", "backtest", "index", "cip-sentiment", "cip-index", "cipx-index", "cip-media", "cip-stack", "cip-oracle", "validators", "developers", "deck", "intelligence", "roadmap", "analyst", "rewards", "signals-v2", "api"]);
+export const NATIVE_PAGES = new Set(["whitepapers", "research", "showcase", "calendar", "signal", "feed", "search", "registry", "backtest", "index", "cip-sentiment", "cip-index", "cipx-index", "cip-media", "cip-stack", "cip-oracle", "validators", "developers", "deck", "intelligence", "roadmap", "analyst", "rewards", "signals-v2", "api"]);
 
 /**
  * Which sidebar entry a dashboard path belongs to.

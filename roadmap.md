@@ -179,3 +179,7 @@
 
 ## Company deep dives (Nov 26)
 - [x] 34 approved companies from the LinkedIn tab (not the 4 unclear: Modulo Labs, Cosimo Capital, Avro Digital, FTP) — research files in scripts/deepdives/, publish when all are built.
+
+## Dashboard Signal address
+- [x] Move dashboard feed and readers to /app/signal, update navigation and preserve public article URLs.
+- [x] Verified live-data archive, article selection, old dashboard redirects and unchanged public article URLs; 18 tests passed.

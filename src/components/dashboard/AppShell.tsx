@@ -1,3 +1,4 @@
+import { signalPath } from "@/lib/signal-path";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useLocation, useRouter } from "@tanstack/react-router";
 import { AgentFab } from "@/agent/AgentFab";
@@ -38,7 +39,7 @@ function framePath(pathname: string, search: string) {
 /** Native pages handle exactly their list path; sub-pages (readers, decks) still use the legacy view. */
 export function isNativePath(pathname: string) {
   const p = pathname.replace(/^\/app\/?/, "").replace(/\/$/, "");
-  return NATIVE_PAGES.has(p) || p.startsWith("feed/") || p.startsWith("signals-v2/") || p.startsWith("developers/") || p.startsWith("asset/") || p.startsWith("intelligence/") || p.startsWith("sip-");
+  return NATIVE_PAGES.has(p) || p.startsWith("signal/") || p.startsWith("feed/") || p.startsWith("signals-v2/") || p.startsWith("developers/") || p.startsWith("asset/") || p.startsWith("intelligence/") || p.startsWith("sip-");
 }
 
 /** Dashboard layout: native React sidebar, native pages, and the legacy view for pages not yet ported. */
@@ -102,7 +103,7 @@ export function AppShell({ children }: { children: ReactNode }) {
     const h = a?.getAttribute("href");
     if (!h || !h.startsWith("#/") || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
     e.preventDefault();
-    router.history.push("/app/" + h.slice(2));
+    router.history.push("/app/" + signalPath(h.slice(2)));
   };
 
   const go = (key: string) => (e: React.MouseEvent) => {

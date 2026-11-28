@@ -1,3 +1,4 @@
+import { signalPath } from "@/lib/signal-path";
 /**
  * Runs the static dashboard (public/canton/*.js) inside the /app document instead of an iframe.
  * Its scripts read/write routes through window.CIH; here CIH maps "#/path" to "/app/path".
@@ -16,7 +17,7 @@ let listeners: Array<() => void> = [];
 let nav: Nav | null = null;
 let started = false;
 
-const toApp = (h: string) => { const p = h.replace(/^#\/?/, ""); return "/app" + (p ? "/" + p : ""); };
+const toApp = (h: string) => { const p = h.replace(/^#\/?/, ""); return "/app" + (p ? "/" + signalPath(p) : ""); };
 
 /** Defines the host bridge; safe to call repeatedly. */
 export function installBridge(n: Nav) {

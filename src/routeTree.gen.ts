@@ -115,6 +115,8 @@ import { Route as AppIntelligenceIndexRouteImport } from './routes/app.intellige
 import { Route as AppIntelligenceSlugRouteImport } from './routes/app.intelligence.$slug'
 import { Route as AppResearchIndexRouteImport } from './routes/app.research.index'
 import { Route as AppShowcaseIndexRouteImport } from './routes/app.showcase.index'
+import { Route as AppSignalIndexRouteImport } from './routes/app.signal.index'
+import { Route as AppSignalSlugRouteImport } from './routes/app.signal.$slug'
 import { Route as AppSignalsV2IndexRouteImport } from './routes/app.signals-v2.index'
 import { Route as AppSignalsV2SlugRouteImport } from './routes/app.signals-v2.$slug'
 import { Route as AppSpotlightIndexRouteImport } from './routes/app.spotlight.index'
@@ -670,6 +672,16 @@ const AppShowcaseIndexRoute = AppShowcaseIndexRouteImport.update({
   path: '/showcase/',
   getParentRoute: () => AppRoute,
 } as any)
+const AppSignalIndexRoute = AppSignalIndexRouteImport.update({
+  id: '/signal/',
+  path: '/signal/',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppSignalSlugRoute = AppSignalSlugRouteImport.update({
+  id: '/signal/$slug',
+  path: '/signal/$slug',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppSignalsV2IndexRoute = AppSignalsV2IndexRouteImport.update({
   id: '/signals-v2/',
   path: '/signals-v2/',
@@ -874,6 +886,7 @@ export interface FileRoutesByFullPath {
   '/app/developers/$devId': typeof AppDevelopersDevIdRoute
   '/app/feed/$slug': typeof AppFeedSlugRoute
   '/app/intelligence/$slug': typeof AppIntelligenceSlugRoute
+  '/app/signal/$slug': typeof AppSignalSlugRoute
   '/app/signals-v2/$slug': typeof AppSignalsV2SlugRoute
   '/app/cip-media/': typeof AppCipMediaIndexRoute
   '/app/developers/': typeof AppDevelopersIndexRoute
@@ -881,6 +894,7 @@ export interface FileRoutesByFullPath {
   '/app/intelligence/': typeof AppIntelligenceIndexRoute
   '/app/research/': typeof AppResearchIndexRoute
   '/app/showcase/': typeof AppShowcaseIndexRoute
+  '/app/signal/': typeof AppSignalIndexRoute
   '/app/signals-v2/': typeof AppSignalsV2IndexRoute
   '/app/spotlight/': typeof AppSpotlightIndexRoute
   '/app/whitepapers/': typeof AppWhitepapersIndexRoute
@@ -999,6 +1013,7 @@ export interface FileRoutesByTo {
   '/app/developers/$devId': typeof AppDevelopersDevIdRoute
   '/app/feed/$slug': typeof AppFeedSlugRoute
   '/app/intelligence/$slug': typeof AppIntelligenceSlugRoute
+  '/app/signal/$slug': typeof AppSignalSlugRoute
   '/app/signals-v2/$slug': typeof AppSignalsV2SlugRoute
   '/app/cip-media': typeof AppCipMediaIndexRoute
   '/app/developers': typeof AppDevelopersIndexRoute
@@ -1006,6 +1021,7 @@ export interface FileRoutesByTo {
   '/app/intelligence': typeof AppIntelligenceIndexRoute
   '/app/research': typeof AppResearchIndexRoute
   '/app/showcase': typeof AppShowcaseIndexRoute
+  '/app/signal': typeof AppSignalIndexRoute
   '/app/signals-v2': typeof AppSignalsV2IndexRoute
   '/app/spotlight': typeof AppSpotlightIndexRoute
   '/app/whitepapers': typeof AppWhitepapersIndexRoute
@@ -1127,6 +1143,7 @@ export interface FileRoutesById {
   '/app/developers/$devId': typeof AppDevelopersDevIdRoute
   '/app/feed/$slug': typeof AppFeedSlugRoute
   '/app/intelligence/$slug': typeof AppIntelligenceSlugRoute
+  '/app/signal/$slug': typeof AppSignalSlugRoute
   '/app/signals-v2/$slug': typeof AppSignalsV2SlugRoute
   '/app/cip-media/': typeof AppCipMediaIndexRoute
   '/app/developers/': typeof AppDevelopersIndexRoute
@@ -1134,6 +1151,7 @@ export interface FileRoutesById {
   '/app/intelligence/': typeof AppIntelligenceIndexRoute
   '/app/research/': typeof AppResearchIndexRoute
   '/app/showcase/': typeof AppShowcaseIndexRoute
+  '/app/signal/': typeof AppSignalIndexRoute
   '/app/signals-v2/': typeof AppSignalsV2IndexRoute
   '/app/spotlight/': typeof AppSpotlightIndexRoute
   '/app/whitepapers/': typeof AppWhitepapersIndexRoute
@@ -1256,6 +1274,7 @@ export interface FileRouteTypes {
     | '/app/developers/$devId'
     | '/app/feed/$slug'
     | '/app/intelligence/$slug'
+    | '/app/signal/$slug'
     | '/app/signals-v2/$slug'
     | '/app/cip-media/'
     | '/app/developers/'
@@ -1263,6 +1282,7 @@ export interface FileRouteTypes {
     | '/app/intelligence/'
     | '/app/research/'
     | '/app/showcase/'
+    | '/app/signal/'
     | '/app/signals-v2/'
     | '/app/spotlight/'
     | '/app/whitepapers/'
@@ -1381,6 +1401,7 @@ export interface FileRouteTypes {
     | '/app/developers/$devId'
     | '/app/feed/$slug'
     | '/app/intelligence/$slug'
+    | '/app/signal/$slug'
     | '/app/signals-v2/$slug'
     | '/app/cip-media'
     | '/app/developers'
@@ -1388,6 +1409,7 @@ export interface FileRouteTypes {
     | '/app/intelligence'
     | '/app/research'
     | '/app/showcase'
+    | '/app/signal'
     | '/app/signals-v2'
     | '/app/spotlight'
     | '/app/whitepapers'
@@ -1508,6 +1530,7 @@ export interface FileRouteTypes {
     | '/app/developers/$devId'
     | '/app/feed/$slug'
     | '/app/intelligence/$slug'
+    | '/app/signal/$slug'
     | '/app/signals-v2/$slug'
     | '/app/cip-media/'
     | '/app/developers/'
@@ -1515,6 +1538,7 @@ export interface FileRouteTypes {
     | '/app/intelligence/'
     | '/app/research/'
     | '/app/showcase/'
+    | '/app/signal/'
     | '/app/signals-v2/'
     | '/app/spotlight/'
     | '/app/whitepapers/'
@@ -2368,6 +2392,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppShowcaseIndexRouteImport
       parentRoute: typeof AppRoute
     }
+    '/app/signal/': {
+      id: '/app/signal/'
+      path: '/signal'
+      fullPath: '/app/signal/'
+      preLoaderRoute: typeof AppSignalIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/signal/$slug': {
+      id: '/app/signal/$slug'
+      path: '/signal/$slug'
+      fullPath: '/app/signal/$slug'
+      preLoaderRoute: typeof AppSignalSlugRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/app/signals-v2/': {
       id: '/app/signals-v2/'
       path: '/signals-v2'
@@ -2532,6 +2570,7 @@ interface AppRouteChildren {
   AppDevelopersDevIdRoute: typeof AppDevelopersDevIdRoute
   AppFeedSlugRoute: typeof AppFeedSlugRoute
   AppIntelligenceSlugRoute: typeof AppIntelligenceSlugRoute
+  AppSignalSlugRoute: typeof AppSignalSlugRoute
   AppSignalsV2SlugRoute: typeof AppSignalsV2SlugRoute
   AppCipMediaIndexRoute: typeof AppCipMediaIndexRoute
   AppDevelopersIndexRoute: typeof AppDevelopersIndexRoute
@@ -2539,6 +2578,7 @@ interface AppRouteChildren {
   AppIntelligenceIndexRoute: typeof AppIntelligenceIndexRoute
   AppResearchIndexRoute: typeof AppResearchIndexRoute
   AppShowcaseIndexRoute: typeof AppShowcaseIndexRoute
+  AppSignalIndexRoute: typeof AppSignalIndexRoute
   AppSignalsV2IndexRoute: typeof AppSignalsV2IndexRoute
   AppSpotlightIndexRoute: typeof AppSpotlightIndexRoute
   AppWhitepapersIndexRoute: typeof AppWhitepapersIndexRoute
@@ -2572,6 +2612,7 @@ const AppRouteChildren: AppRouteChildren = {
   AppDevelopersDevIdRoute: AppDevelopersDevIdRoute,
   AppFeedSlugRoute: AppFeedSlugRoute,
   AppIntelligenceSlugRoute: AppIntelligenceSlugRoute,
+  AppSignalSlugRoute: AppSignalSlugRoute,
   AppSignalsV2SlugRoute: AppSignalsV2SlugRoute,
   AppCipMediaIndexRoute: AppCipMediaIndexRoute,
   AppDevelopersIndexRoute: AppDevelopersIndexRoute,
@@ -2579,6 +2620,7 @@ const AppRouteChildren: AppRouteChildren = {
   AppIntelligenceIndexRoute: AppIntelligenceIndexRoute,
   AppResearchIndexRoute: AppResearchIndexRoute,
   AppShowcaseIndexRoute: AppShowcaseIndexRoute,
+  AppSignalIndexRoute: AppSignalIndexRoute,
   AppSignalsV2IndexRoute: AppSignalsV2IndexRoute,
   AppSpotlightIndexRoute: AppSpotlightIndexRoute,
   AppWhitepapersIndexRoute: AppWhitepapersIndexRoute,

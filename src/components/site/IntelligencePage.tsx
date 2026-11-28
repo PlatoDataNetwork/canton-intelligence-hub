@@ -124,7 +124,7 @@ export function IntelligencePage({ app = false }: { app?: boolean }) {
   // the public site, except Showcase and Developers, which have no public page yet.
   const SECTIONS = app
     ? [
-        { href: "/app/feed", label: "Signals" },
+        { href: "/app/signal", label: "Signals" },
         { href: "/app/research", label: "Research" },
         { href: "/app/intelligence", label: "Intelligence", current: true },
         { href: "/app/showcase", label: "Showcase" },

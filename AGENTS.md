@@ -80,3 +80,4 @@ use the editor.
 - Public Intelligence uses aligned grid text slots with resize-aware word fitting, full List text and an inert animated filter wrapper for consistent cards and safe focus.
 - Site search (header box + /app/search) queries the Algolia "canton" index from the browser with a search-only key (src/lib/algolia.ts); re-index offline with scripts/algolia-sync.mjs after registry, research or intel-snapshot refreshes.
 - Public v1 API: see src/lib/public-api/AGENTS.md.
+
