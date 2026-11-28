@@ -1,11 +1,22 @@
 import { describe, expect, it } from "vitest";
-import { NAV_GROUPS, NATIVE_PAGES, navKey } from "./nav";
+import { renderToStaticMarkup } from "react-dom/server";
+import { NAV_GROUPS, NAV_ICONS, NATIVE_PAGES, navKey } from "./nav";
+import { SignalsIcon } from "../site/header-icons";
+
+/** Shape attributes (path `d`, circle position/radius) that define an icon's artwork. */
+function shapeMarks(markup: string): string[] {
+  return [...markup.matchAll(/(?:d|cx|cy|r)="([^"]+)"/g)].map((m) => m[1] ?? "");
+}
 
 describe("navKey", () => {
   it("uses the new Signal address for the sidebar and article readers", () => {
     expect(NAV_GROUPS.flatMap(([, items]) => items)).toContainEqual(["signal", "Signals"]);
     expect(NATIVE_PAGES.has("signal")).toBe(true);
     expect(navKey("signal/example")).toBe("signal");
+  });
+
+  it("draws the sidebar Signals entry with the header's broadcast-waves icon", () => {
+    expect(shapeMarks(renderToStaticMarkup(SignalsIcon))).toEqual(shapeMarks(NAV_ICONS.signal ?? ""));
   });
   it("keeps the menu on Showcase while a company profile is open", () => {
     expect(navKey("research/spotlight-1a1z")).toBe("showcase");
@@ -33,7 +44,7 @@ describe("navKey", () => {
     // Intelligence was turned off in the menu, so Signals & Events holds three
     // items; every other group stays even.
     expect(NAV_GROUPS.find(([g]) => g === "Signals & Events")?.[1]).toEqual([
-      ["signal", "Signals"], ["calendar", "Calendar"], ["social", "Community"],
+      ["signal", "Signals"], ["calendar", "Calendar"], ["social", "Social"],
     ]);
     for (const [group, items] of NAV_GROUPS) {
       if (group === "Signals & Events") continue;
