@@ -15,7 +15,7 @@ Rule: a completed Infiniti article must be readable in Canton Signal Feed immedi
 - Native `FeedMount` and in-page `legacy-host`: both install the shared refresh bridge; the static dashboard has a minute/visibility fallback for standalone use. Both use the updated script version.
 - Public/Terminal V2 archives: shared `SignalsV2List` refreshes only the current V2 listing loader; complete-body public reads already enforced by `signals-v2.functions.ts`.
 - Public/Terminal direct story loaders, `/api/public/feed-story`, and `getIntelStoryBySlug`/`getIntelArticle`: resolve stored completed articles on open; no requirement to rewrite settled article bodies.
-- `sitemap.xml`: reads live completed Feed entries on each uncached generation; its existing one-hour search-engine cache remains unchanged.
+- `sitemap.xml`: lightweight parent index for `sitemap-pages.xml` and `sitemap-feed.xml`. Only the feed child reads live completed Feed entries, once per uncached generation; the complete XML is cached for one hour and source failures never return a partial archive.
 - Public v1 API/MCP snapshot directory data is not a live briefing list; its `/v1/changes` surface reads live feed ingestion. `/signals` uses the independent `signals` table, not Infiniti publications; unchanged.
 
 ## Verification

@@ -26,6 +26,8 @@ import { Route as ProjectsRouteImport } from './routes/projects'
 import { Route as ProposalRouteImport } from './routes/proposal'
 import { Route as SignalWaveRouteImport } from './routes/signal-wave'
 import { Route as SignalsRouteImport } from './routes/signals'
+import { Route as SitemapFeedDotxmlRouteImport } from './routes/sitemap-feed[.]xml'
+import { Route as SitemapPagesDotxmlRouteImport } from './routes/sitemap-pages[.]xml'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TourRouteImport } from './routes/tour'
 import { Route as VideoRouteImport } from './routes/video'
@@ -219,6 +221,16 @@ const SignalWaveRoute = SignalWaveRouteImport.update({
 const SignalsRoute = SignalsRouteImport.update({
   id: '/signals',
   path: '/signals',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapFeedDotxmlRoute = SitemapFeedDotxmlRouteImport.update({
+  id: '/sitemap-feed.xml',
+  path: '/sitemap-feed.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapPagesDotxmlRoute = SitemapPagesDotxmlRouteImport.update({
+  id: '/sitemap-pages.xml',
+  path: '/sitemap-pages.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
@@ -811,6 +823,8 @@ export interface FileRoutesByFullPath {
   '/proposal': typeof ProposalRoute
   '/signal-wave': typeof SignalWaveRoute
   '/signals': typeof SignalsRoute
+  '/sitemap-feed.xml': typeof SitemapFeedDotxmlRoute
+  '/sitemap-pages.xml': typeof SitemapPagesDotxmlRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/tour': typeof TourRoute
   '/video': typeof VideoRoute
@@ -938,6 +952,8 @@ export interface FileRoutesByTo {
   '/proposal': typeof ProposalRoute
   '/signal-wave': typeof SignalWaveRoute
   '/signals': typeof SignalsRoute
+  '/sitemap-feed.xml': typeof SitemapFeedDotxmlRoute
+  '/sitemap-pages.xml': typeof SitemapPagesDotxmlRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/tour': typeof TourRoute
   '/video': typeof VideoRoute
@@ -1068,6 +1084,8 @@ export interface FileRoutesById {
   '/proposal': typeof ProposalRoute
   '/signal-wave': typeof SignalWaveRoute
   '/signals': typeof SignalsRoute
+  '/sitemap-feed.xml': typeof SitemapFeedDotxmlRoute
+  '/sitemap-pages.xml': typeof SitemapPagesDotxmlRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/tour': typeof TourRoute
   '/video': typeof VideoRoute
@@ -1198,6 +1216,8 @@ export interface FileRouteTypes {
     | '/proposal'
     | '/signal-wave'
     | '/signals'
+    | '/sitemap-feed.xml'
+    | '/sitemap-pages.xml'
     | '/sitemap.xml'
     | '/tour'
     | '/video'
@@ -1325,6 +1345,8 @@ export interface FileRouteTypes {
     | '/proposal'
     | '/signal-wave'
     | '/signals'
+    | '/sitemap-feed.xml'
+    | '/sitemap-pages.xml'
     | '/sitemap.xml'
     | '/tour'
     | '/video'
@@ -1454,6 +1476,8 @@ export interface FileRouteTypes {
     | '/proposal'
     | '/signal-wave'
     | '/signals'
+    | '/sitemap-feed.xml'
+    | '/sitemap-pages.xml'
     | '/sitemap.xml'
     | '/tour'
     | '/video'
@@ -1584,6 +1608,8 @@ export interface RootRouteChildren {
   ProposalRoute: typeof ProposalRoute
   SignalWaveRoute: typeof SignalWaveRoute
   SignalsRoute: typeof SignalsRoute
+  SitemapFeedDotxmlRoute: typeof SitemapFeedDotxmlRoute
+  SitemapPagesDotxmlRoute: typeof SitemapPagesDotxmlRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TourRoute: typeof TourRoute
   VideoRoute: typeof VideoRoute
@@ -1767,6 +1793,20 @@ declare module '@tanstack/react-router' {
       path: '/signals'
       fullPath: '/signals'
       preLoaderRoute: typeof SignalsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap-feed.xml': {
+      id: '/sitemap-feed.xml'
+      path: '/sitemap-feed.xml'
+      fullPath: '/sitemap-feed.xml'
+      preLoaderRoute: typeof SitemapFeedDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap-pages.xml': {
+      id: '/sitemap-pages.xml'
+      path: '/sitemap-pages.xml'
+      fullPath: '/sitemap-pages.xml'
+      preLoaderRoute: typeof SitemapPagesDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/sitemap.xml': {
@@ -2676,6 +2716,8 @@ const rootRouteChildren: RootRouteChildren = {
   ProposalRoute: ProposalRoute,
   SignalWaveRoute: SignalWaveRoute,
   SignalsRoute: SignalsRoute,
+  SitemapFeedDotxmlRoute: SitemapFeedDotxmlRoute,
+  SitemapPagesDotxmlRoute: SitemapPagesDotxmlRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   TourRoute: TourRoute,
   VideoRoute: VideoRoute,
