@@ -76,7 +76,7 @@ export function AgentChat({ compact = false, focus = null, onClearFocus, persist
         {focus && <ProjectCard focus={focus} onClose={() => { started.current = null; onClearFocus?.(); reset(); setIdeas([]); }} />}
         {focus && !turns.length && (
           <div className="owa-a owa-bubble owa-welcome">
-            <p className="owa-hello">Hello — I'm the Canton Signals analyst.</p>
+            <p className="owa-hello">Hello — I'm the Canton Signals agent.</p>
             <p>
               I've pulled up <strong>{focus.name}</strong> for you. Ask me anything about what they do,
               how they use the Canton Network, their GitHub activity, or recent news — I'll answer from
@@ -123,10 +123,10 @@ export function AgentChat({ compact = false, focus = null, onClearFocus, persist
                 <div className="owa-src">
                   <span>Sources</span>
                   {citedOnly(t.content, t.sources).map((s, n) => (
-                    <button key={s.url} type="button" className="owa-chip" onClick={() => setPanel(s)}>
+                    <a key={s.url} className="owa-chip" href={s.url} target="_blank" rel="nofollow noopener noreferrer">
                       <i>{n + 1}</i>
                       <em>{s.title}</em>
-                    </button>
+                    </a>
                   ))}
                 </div>
               )}

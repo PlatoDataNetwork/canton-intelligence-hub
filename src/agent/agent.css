@@ -1,7 +1,7 @@
 /* Canton Agent: layout only, painted with the site's own tokens (--s-*). */
 .site { --owa-dock: 380px; transition: margin-right .28s ease; }
 body.owa-docked .site { margin-right: var(--owa-dock); }
-.owa { position: fixed; inset: 0 0 0 auto; width: var(--owa-dock); z-index: 60; }
+.owa { position: fixed; inset: 0 0 0 auto; width: var(--owa-dock); z-index: 75; }
 .owa.owa-wide { width: 100%; }
 .owa-panel { height: 100%; display: flex; flex-direction: column; background: var(--s-panel); color: var(--s-ink); border-left: 1px solid var(--s-line); animation: owa-in .28s ease; }
 .owa-panel > header { display: flex; align-items: center; gap: 4px; padding: 14px 12px 14px 18px; border-bottom: 1px solid var(--s-line); }
@@ -26,7 +26,7 @@ body.owa-docked .site { margin-right: var(--owa-dock); }
 .owa-err { color: var(--s-orange, #ff6a00); font-size: 13px; }
 .owa-src { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; font-size: 12px; }
 .owa-src span { width: 100%; color: var(--s-ink3); text-transform: uppercase; letter-spacing: .12em; font-size: 10px; }
-.owa-chip { display: inline-flex; align-items: center; gap: 6px; max-width: 100%; border: 1px solid var(--s-line); border-radius: 999px; padding: 3px 10px; background: transparent; color: var(--s-ink2); font-size: 12px; cursor: pointer; }
+.owa-chip { display: inline-flex; align-items: center; gap: 6px; max-width: 100%; border: 1px solid var(--s-line); border-radius: 999px; padding: 3px 10px; background: transparent; color: var(--s-ink2); font-size: 12px; cursor: pointer; text-decoration: none; }
 .owa-chip i { font-style: normal; font-size: 10px; font-weight: 700; color: var(--s-lime); flex: none; }
 .owa-chip em { font-style: normal; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .owa-chip:hover { border-color: var(--s-lime); color: var(--s-ink); }
@@ -104,7 +104,7 @@ html[data-theme=light] .owa-dash { --s-bg: #f6f6f2; --s-panel: #ffffff; --s-line
 html[data-theme=light] body.owa-expanded { background: #f6f6f2; }
 
 /* Project flip card */
-.owa-card { position: sticky; top: 0; z-index: 5; perspective: 1200px; margin-bottom: 14px; padding-top: 2px; background: var(--s-bg, var(--background)); }
+.owa-card { position: sticky; top: -18px; z-index: 5; perspective: 1200px; margin: -18px -18px 0; padding: 18px 18px 12px; background: var(--s-panel, var(--background)); box-shadow: 0 10px 14px -12px rgb(0 0 0 / .5); }
 .owa-card-explore { display: inline-flex; align-items: center; margin-top: 2px; padding: 7px 14px; border-radius: 999px; background: var(--s-lime); color: #0a0a0a; font-weight: 600; font-size: 12px; text-decoration: none; }
 .owa-card-explore:hover { filter: brightness(1.08); }
 .owa-card-flip { padding: 5px !important; }
