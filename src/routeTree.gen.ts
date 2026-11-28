@@ -61,6 +61,7 @@ import { Route as DashboardRegistryRouteImport } from './routes/_dashboard.regis
 import { Route as DashboardRewardsRouteImport } from './routes/_dashboard.rewards'
 import { Route as DashboardRoadmapRouteImport } from './routes/_dashboard.roadmap'
 import { Route as DashboardSearchRouteImport } from './routes/_dashboard.search'
+import { Route as DashboardSeoRouteImport } from './routes/_dashboard.seo'
 import { Route as DashboardSocialRouteImport } from './routes/_dashboard.social'
 import { Route as DashboardUniverseRouteImport } from './routes/_dashboard.universe'
 import { Route as DashboardValidatorsRouteImport } from './routes/_dashboard.validators'
@@ -402,6 +403,11 @@ const DashboardRoadmapRoute = DashboardRoadmapRouteImport.update({
 const DashboardSearchRoute = DashboardSearchRouteImport.update({
   id: '/search',
   path: '/search',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardSeoRoute = DashboardSeoRouteImport.update({
+  id: '/seo',
+  path: '/seo',
   getParentRoute: () => DashboardRoute,
 } as any)
 const DashboardSocialRoute = DashboardSocialRouteImport.update({
@@ -864,6 +870,7 @@ export interface FileRoutesByFullPath {
   '/rewards': typeof DashboardRewardsRoute
   '/roadmap': typeof DashboardRoadmapRoute
   '/search': typeof DashboardSearchRoute
+  '/seo': typeof DashboardSeoRoute
   '/social': typeof DashboardSocialRoute
   '/universe': typeof DashboardUniverseRoute
   '/validators': typeof DashboardValidatorsRoute
@@ -994,6 +1001,7 @@ export interface FileRoutesByTo {
   '/rewards': typeof DashboardRewardsRoute
   '/roadmap': typeof DashboardRoadmapRoute
   '/search': typeof DashboardSearchRoute
+  '/seo': typeof DashboardSeoRoute
   '/social': typeof DashboardSocialRoute
   '/universe': typeof DashboardUniverseRoute
   '/validators': typeof DashboardValidatorsRoute
@@ -1127,6 +1135,7 @@ export interface FileRoutesById {
   '/_dashboard/rewards': typeof DashboardRewardsRoute
   '/_dashboard/roadmap': typeof DashboardRoadmapRoute
   '/_dashboard/search': typeof DashboardSearchRoute
+  '/_dashboard/seo': typeof DashboardSeoRoute
   '/_dashboard/social': typeof DashboardSocialRoute
   '/_dashboard/universe': typeof DashboardUniverseRoute
   '/_dashboard/validators': typeof DashboardValidatorsRoute
@@ -1260,6 +1269,7 @@ export interface FileRouteTypes {
     | '/rewards'
     | '/roadmap'
     | '/search'
+    | '/seo'
     | '/social'
     | '/universe'
     | '/validators'
@@ -1390,6 +1400,7 @@ export interface FileRouteTypes {
     | '/rewards'
     | '/roadmap'
     | '/search'
+    | '/seo'
     | '/social'
     | '/universe'
     | '/validators'
@@ -1522,6 +1533,7 @@ export interface FileRouteTypes {
     | '/_dashboard/rewards'
     | '/_dashboard/roadmap'
     | '/_dashboard/search'
+    | '/_dashboard/seo'
     | '/_dashboard/social'
     | '/_dashboard/universe'
     | '/_dashboard/validators'
@@ -2051,6 +2063,13 @@ declare module '@tanstack/react-router' {
       path: '/search'
       fullPath: '/search'
       preLoaderRoute: typeof DashboardSearchRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/_dashboard/seo': {
+      id: '/_dashboard/seo'
+      path: '/seo'
+      fullPath: '/seo'
+      preLoaderRoute: typeof DashboardSeoRouteImport
       parentRoute: typeof DashboardRoute
     }
     '/_dashboard/social': {
@@ -2631,6 +2650,7 @@ interface DashboardRouteChildren {
   DashboardRewardsRoute: typeof DashboardRewardsRoute
   DashboardRoadmapRoute: typeof DashboardRoadmapRoute
   DashboardSearchRoute: typeof DashboardSearchRoute
+  DashboardSeoRoute: typeof DashboardSeoRoute
   DashboardSocialRoute: typeof DashboardSocialRoute
   DashboardUniverseRoute: typeof DashboardUniverseRoute
   DashboardValidatorsRoute: typeof DashboardValidatorsRoute
@@ -2680,6 +2700,7 @@ const DashboardRouteChildren: DashboardRouteChildren = {
   DashboardRewardsRoute: DashboardRewardsRoute,
   DashboardRoadmapRoute: DashboardRoadmapRoute,
   DashboardSearchRoute: DashboardSearchRoute,
+  DashboardSeoRoute: DashboardSeoRoute,
   DashboardSocialRoute: DashboardSocialRoute,
   DashboardUniverseRoute: DashboardUniverseRoute,
   DashboardValidatorsRoute: DashboardValidatorsRoute,

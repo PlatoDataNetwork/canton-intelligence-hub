@@ -35,20 +35,18 @@ describe("navKey", () => {
     expect(navKey("research")).toBe("research");
   });
 
-  it("puts Developers directly under Ecosystem and keeps every group even, except Signals & Events", () => {
+  it("puts Developers directly under Ecosystem and keeps every group even", () => {
     const order = NAV_GROUPS.map(([g]) => g);
     expect(order).toEqual([
       "Ecosystem", "Developers", "Signals & Events", "Markets & Chain",
       "Research", "Assistant", "Data & API",
     ]);
-    // Intelligence was turned off in the menu, so Signals & Events holds three
-    // items; every other group stays even.
     expect(NAV_GROUPS.find(([g]) => g === "Signals & Events")?.[1]).toEqual([
-      ["signal", "Signals"], ["calendar", "Calendar"], ["social", "Social"],
+      ["signal", "Signals"], ["calendar", "Calendar"], ["social", "Social"], ["seo", "SEO & AI"],
     ]);
-    for (const [group, items] of NAV_GROUPS) {
-      if (group === "Signals & Events") continue;
-      expect(items.length % 2, `${group} has ${items.length} items`).toBe(0);
+    for (const [, items] of NAV_GROUPS) {
+      const group = "";
+      expect(items.length % 2, `${group}${items.length} items`).toBe(0);
     }
   });
 
