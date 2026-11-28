@@ -16,7 +16,7 @@ describe("navKey", () => {
   });
 
   it("draws the sidebar Signals entry with the header's broadcast-waves icon", () => {
-    expect(shapeMarks(renderToStaticMarkup(SignalsIcon))).toEqual(shapeMarks(NAV_ICONS.signal ?? ""));
+    expect(shapeMarks(renderToStaticMarkup(SignalsIcon))).toEqual(shapeMarks(NAV_ICONS["signal"] ?? ""));
   });
   it("keeps the menu on Showcase while a company profile is open", () => {
     expect(navKey("research/spotlight-1a1z")).toBe("showcase");
