@@ -183,3 +183,7 @@
 ## Dashboard Signal address
 - [x] Move dashboard feed and readers to /app/signal, update navigation and preserve public article URLs.
 - [x] Verified live-data archive, article selection, old dashboard redirects and unchanged public article URLs; 18 tests passed.
+
+## Remove dashboard URL prefix
+- [ ] Remove /app from dashboard addresses and update navigation, legacy mappings and compatible old links — waiting on whether overlapping website pages should be replaced or kept at distinct addresses.
+- [ ] Verify direct dashboard loading, article readers, menu navigation and unaffected public share links after the address decision.
