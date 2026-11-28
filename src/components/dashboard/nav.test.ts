@@ -42,7 +42,7 @@ describe("navKey", () => {
       "Research", "Assistant", "Data & API",
     ]);
     expect(NAV_GROUPS.find(([g]) => g === "Signals & Events")?.[1]).toEqual([
-      ["signal", "Signals"], ["calendar", "Calendar"], ["social", "Social"], ["seo", "SEO & AI"],
+      ["signal", "Signals"], ["calendar", "Calendar"], ["social", "Social"], ["seo", "Analytics"],
     ]);
     for (const [, items] of NAV_GROUPS) {
       const group = "";

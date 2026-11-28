@@ -12,7 +12,7 @@ const pct = (v: any, d = 1) => (typeof v === "number" ? `${(v * 100).toFixed(d)}
 const tone = (s: number) => (s >= 70 ? "good" : s >= 45 ? "warn" : "bad");
 const day = (s?: string) => (s ? new Date(s).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }) : "—");
 
-const TABS = ["Overview", "AI Visibility", "Prompts", "Competitors", "Citations", "Brand Perception", "Site Audit", "Recommendations", "Google Analytics", "Search Console"] as const;
+const TABS = ["Overview", "Traffic", "AI Visibility", "Prompts", "Competitors", "Citations", "Brand Perception", "Recommendations", "Indexing", "Site Audit"] as const;
 type Tab = (typeof TABS)[number];
 
 function Card({ title, sub, children }: { title?: ReactNode; sub?: ReactNode; children: ReactNode }) {
@@ -59,16 +59,12 @@ export function SeoPage() {
     <h1>SEO &amp; AI Visibility</h1>
     <div className="seo-sub">How AI assistants and search engines see {d?.workspace?.url ?? "canton.w3ai.io"} · Data from Botric{d ? ` · updated ${new Date(d.fetchedAt).toLocaleString("en-US")}` : ""}</div>
     <nav className="seo-tabs" role="tablist">
-      {TABS.map((t) => <button key={t} role="tab" aria-selected={tab === t} onClick={() => setTab(t)}>{t}{badge(t, d)}</button>)}
+      {TABS.map((t) => <button key={t} role="tab" aria-selected={tab === t} onClick={() => setTab(t)}>{t}</button>)}
     </nav>
     {q.isLoading && <div className="canton-loader" style={{ padding: 40, textAlign: "center" }}><span className="spinner" /> Loading…</div>}
     {q.error && <Card title="Couldn't load data"><p className="seo-mut">{String((q.error as Error).message)}</p></Card>}
     {d && <Body tab={tab} d={d} go={setTab} />}
   </div>;
-}
-function badge(t: Tab, d?: BotricBundle) {
-  const c = t === "Recommendations" ? d?.recs?.recommendations?.recommendations?.length : t === "Site Audit" ? d?.audit?.totalIssues : t === "Prompts" ? d?.prompts?.length : undefined;
-  return c ? <span className="n">{c}</span> : null;
 }
 
 function Body({ tab, d, go }: { tab: Tab; d: BotricBundle; go: (t: Tab) => void }) {
@@ -79,10 +75,10 @@ function Body({ tab, d, go }: { tab: Tab; d: BotricBundle; go: (t: Tab) => void 
     case "Competitors": return <Competitors d={d} />;
     case "Citations": return <Citations d={d} />;
     case "Brand Perception": return <Brand d={d} />;
+    case "Traffic": return <GA d={d} />;
+    case "Indexing": return <GSC d={d} />;
     case "Site Audit": return <Audit d={d} />;
     case "Recommendations": return <Recs d={d} />;
-    case "Google Analytics": return <GA d={d} />;
-    case "Search Console": return <GSC d={d} />;
   }
 }
 
