@@ -39,7 +39,19 @@ const attachAuth = createMiddleware({ type: "function" }).client(async ({ next }
   return next(t ? { headers: { Authorization: `Bearer ${t}` } } : undefined);
 });
 
+// Baseline browser security headers on every page response (audit: missing headers).
+const securityHeaders = createMiddleware().server(async ({ next }) => {
+  const result = await next();
+  const h = result.response?.headers;
+  if (h) {
+    if (!h.has("X-Content-Type-Options")) h.set("X-Content-Type-Options", "nosniff");
+    if (!h.has("Referrer-Policy")) h.set("Referrer-Policy", "strict-origin-when-cross-origin");
+    if (!h.has("Permissions-Policy")) h.set("Permissions-Policy", "camera=(), microphone=(), geolocation=()");
+  }
+  return result;
+});
+
 export const startInstance = createStart(() => ({
-  requestMiddleware: [errorMiddleware, csrfMiddleware],
+  requestMiddleware: [errorMiddleware, csrfMiddleware, securityHeaders],
   functionMiddleware: [attachAuth],
 }));

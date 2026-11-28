@@ -1,4 +1,5 @@
-import { createFileRoute, redirect } from "@tanstack/react-router";
+import { createFileRoute, notFound, redirect } from "@tanstack/react-router";
+import { NATIVE_PAGES } from "@/components/dashboard/nav";
 import deepDives from "../../public/canton/research/deepdives-2026.json";
 
 const SITE = "https://canton.w3ai.io";
@@ -6,10 +7,15 @@ const SITE = "https://canton.w3ai.io";
 /** Removed pages keep working for old shared links: they open the CIPX Index instead. */
 const MOVED: Record<string, string> = { "index-compare": "/index", spotlight: "/showcase" };
 
+/** Page keys the legacy dashboard renders; anything else is a real 404 (no soft 404s). */
+const LEGACY_KEYS = new Set(["overview", "registry", "project", "github", "repo", "search", "feed", "signal", "calendar", "research", "showcase", "graph", "network", "adoption", "divergence", "community", "social", "coverage", "whitepapers", "whitepaper", "method", "old-index", "index", "explorer", "galaxy", "universe"]);
+
 export const Route = createFileRoute("/_dashboard/$")({
   beforeLoad: ({ params }) => {
     const to = MOVED[params._splat ?? ""];
     if (to) throw redirect({ to, replace: true });
+    const key = (params._splat ?? "").split("/")[0] ?? "";
+    if (key && !LEGACY_KEYS.has(key) && !NATIVE_PAGES.has(key) && !key.startsWith("sip-")) throw notFound();
   },
   head: ({ params }) => {
     if (params._splat === 'github') return { meta: [
