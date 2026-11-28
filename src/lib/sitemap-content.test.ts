@@ -34,3 +34,16 @@ describe("sitemap groups", () => {
     ]);
   });
 });
+
+import { urlSetXml as urlSet2, feedSitemapEntries } from "./sitemap-content";
+describe("sitemap url tags", () => {
+  it("writes lastmod from the signal's publish date plus changefreq and priority", () => {
+    const xml = urlSet2(feedSitemapEntries([{ title: "Hello World", published_at: "2026-11-20T15:00:00Z" }]));
+    expect(xml).toContain("<lastmod>2026-11-20T15:00:00.000Z</lastmod><changefreq>monthly</changefreq><priority>0.5</priority>");
+  });
+  it("omits lastmod when there is no page-specific date", () => {
+    const xml = urlSet2(["/registry"], { changefreq: "weekly", priority: 0.7 });
+    expect(xml).not.toContain("<lastmod>");
+    expect(xml).toContain("<changefreq>weekly</changefreq><priority>0.7</priority>");
+  });
+});

@@ -1695,6 +1695,13 @@ export type Database = {
         Args: { _limit: number; _offset: number }
         Returns: string[]
       }
+      feed_sitemap_page_dated: {
+        Args: { _limit: number; _offset: number }
+        Returns: {
+          published_at: string
+          title: string
+        }[]
+      }
       genesis_passes_sold: { Args: { check_env?: string }; Returns: number }
       get_feed_article: { Args: { _url: string }; Returns: Json }
       log_agent_exchange: {

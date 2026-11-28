@@ -31,9 +31,30 @@ export function sitemapIndexXml(paths: readonly string[]): string {
   return `<?xml version="1.0" encoding="UTF-8"?><sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${sitemaps}</sitemapindex>`;
 }
 
-export function urlSetXml(paths: readonly string[]): string {
-  const urls = [...new Set(paths)].map((path) => `<url><loc>${absoluteUrl(path)}</loc></url>`).join("");
+export type SitemapEntry = { path: string; lastmod?: string | null; changefreq?: string; priority?: number };
+
+// lastmod is only written from a page-specific content timestamp; never from "now".
+export function urlSetXml(entries: readonly (string | SitemapEntry)[], defaults: { changefreq?: string; priority?: number } = {}): string {
+  const seen = new Set<string>();
+  const urls = entries.map((e) => (typeof e === "string" ? { path: e } : e)).filter((e) => !seen.has(e.path) && seen.add(e.path)).map((e) => {
+    const changefreq = e.changefreq ?? defaults.changefreq;
+    const priority = e.priority ?? defaults.priority;
+    const date = e.lastmod ? new Date(e.lastmod) : null;
+    const lastmod = date && !Number.isNaN(date.getTime()) ? `<lastmod>${date.toISOString()}</lastmod>` : "";
+    return `<url><loc>${absoluteUrl(e.path)}</loc>${lastmod}${changefreq ? `<changefreq>${changefreq}</changefreq>` : ""}${priority != null ? `<priority>${priority.toFixed(1)}</priority>` : ""}</url>`;
+  }).join("");
   return `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls}</urlset>`;
+}
+
+/** Fixed pages: home highest, live feeds daily, reference pages weekly. */
+export function pageSitemapEntries(paths: readonly string[]): SitemapEntry[] {
+  const DAILY = new Set(["/", "/signal", "/blog", "/overview", "/registry", "/calendar", "/index", "/cipx-index", "/research"]);
+  return paths.map((path) => ({ path, changefreq: DAILY.has(path) ? "daily" : "weekly", priority: path === "/" ? 1 : DAILY.has(path) ? 0.8 : 0.6 }));
+}
+
+export function feedSitemapEntries(rows: readonly { title: string; published_at: string | null }[]): SitemapEntry[] {
+  return rows.filter((r) => r.title.trim()).map((r) => ({ path: `/feed/${feedSlug(r.title)}`, lastmod: r.published_at, changefreq: "monthly", priority: 0.5 }))
+    .filter((e) => e.path !== "/feed/");
 }
 
 export function feedSitemapPaths(titles: readonly string[]): string[] {

@@ -1,6 +1,6 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Database } from "@/integrations/supabase/types";
-import { SITEMAP_BASE_URL, SITEMAP_PAGE_SIZE, feedSitemapPaths, urlSetXml } from "@/lib/sitemap-content";
+import { SITEMAP_BASE_URL, SITEMAP_PAGE_SIZE, feedSitemapEntries, urlSetXml } from "@/lib/sitemap-content";
 
 type PublicClient = SupabaseClient<Database>;
 
@@ -27,7 +27,7 @@ export async function feedSitemapPage(db: PublicClient, page: number): Promise<s
   const cached = memoryCache.get(page);
   if (cached && Date.now() - cached.at < TTL_MS) return cached.body;
 
-  const cacheKey = new Request(`${SITEMAP_BASE_URL}/sitemap-feed-v2.xml?page=${page}`);
+  const cacheKey = new Request(`${SITEMAP_BASE_URL}/sitemap-feed-v3.xml?page=${page}`);
   const edge = (globalThis as { caches?: { default?: Cache } }).caches?.default;
   if (edge) {
     const hit = await edge.match(cacheKey).catch(() => undefined);
@@ -42,7 +42,7 @@ export async function feedSitemapPage(db: PublicClient, page: number): Promise<s
   if (existing) return existing;
 
   const request = (async () => {
-    const { data, error } = await db.rpc("feed_sitemap_page", {
+    const { data, error } = await db.rpc("feed_sitemap_page_dated", {
       _offset: (page - 1) * SITEMAP_PAGE_SIZE,
       _limit: SITEMAP_PAGE_SIZE,
     });
@@ -50,7 +50,7 @@ export async function feedSitemapPage(db: PublicClient, page: number): Promise<s
     if (!Array.isArray(data)) throw new Error("Feed sitemap page returned an invalid response");
     if (data.length === 0 && page > 1) throw new RangeError("Sitemap page is outside the archive");
 
-    const body = urlSetXml(feedSitemapPaths(data));
+    const body = urlSetXml(feedSitemapEntries(data));
     memoryCache.set(page, { body, at: Date.now() });
     if (edge) await edge.put(cacheKey, new Response(body, { headers: XML_HEADERS })).catch(() => {});
     return body;
