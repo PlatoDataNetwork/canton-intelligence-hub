@@ -69,8 +69,8 @@ export function SiteLayout({ children, initialVideo = false, onVideoClose, video
             <span className="site-pill">
               Genesis <i className="site-dot" />
             </span>
-            <button type="button" className="site-pill" data-ow-agent="" aria-haspopup="dialog" aria-expanded={false} title="Ask the Canton Analyst">
-              Analyst <i className="site-dot" />
+            <button type="button" className="site-pill" data-ow-agent="" aria-haspopup="dialog" aria-expanded={false} title="Ask the Canton Agent">
+              Agent <i className="site-dot" />
             </button>
             <a href="/signal" className="site-icon-btn" data-mobile-action={MOBILE_HEADER_ACTIONS[3]} aria-label="Signals" title="Signals">{SignalsIcon}</a>
             <a href="/index" className="site-icon-btn" data-mobile-action={MOBILE_HEADER_ACTIONS[1]} aria-label="CIPX Index" title="CIPX Index">{IndexIcon}</a>
