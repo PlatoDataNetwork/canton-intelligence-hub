@@ -1,8 +1,7 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { meta } from "@/components/site/SiteLayout";
-import { IntelligencePage } from "@/components/site/IntelligencePage";
+import { createFileRoute, redirect } from "@tanstack/react-router";
 
+/* The public signal archive now opens in the Terminal feed at /app/feed.
+   Individual signals keep their public /feed/<slug> addresses. */
 export const Route = createFileRoute("/feed")({
-  head: () => meta("Canton Signal Intelligence — Canton Signals", "The latest Canton Network intelligence: filter signals by source, signal type and date, with grid and list views."),
-  component: () => <IntelligencePage />,
+  beforeLoad: () => { throw redirect({ to: "/app/feed", statusCode: 302 }); },
 });
