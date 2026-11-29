@@ -41,6 +41,8 @@ function versionedEndpoints(v: ApiVersion): [string, string, string][] {
     ["GET", `${p}/health`, "Returns live API status and current server timestamp so you can check uptime. No API key needed."],
   ];
   if (v === "v2") {
+    list.push(["GET", "/v2/signals?type=briefing&q=&project=&since=&until=&page=&limit=&format=json", "v2 only — lists the latest signals, newest first. Filter by type (articles, briefing, news, github, all), keyword, project, source host or date range; add format=csv to download."]);
+    list.push(["GET", "/v2/signals/{signal_id}", "v2 only — returns one signal with its published article text when available."]);
     list.push(["GET", "/v2/export/data.{format}?silos=&q=&since=&page=&limit=", "v2 only — returns ready-to-republish or LLM-ready bundles in JSON Feed (.json), RSS 2.0 (.rss) or Markdown (.md) across any public dataset."]);
   }
   return list;

@@ -1,9 +1,9 @@
 import { z } from "zod";
-import { apiError, CORS, forwardIfExternal, newApiKey, sha256 } from "./core";
+import { apiError, apiJson, CORS, forwardIfExternal, newApiKey, sha256 } from "./core";
 import { exportAccess } from "./export-auth";
 import { EXPORT_USAGE, formatExport, parseExport } from "./export";
 import { EXPORT_DISCLOSURE } from "./export-disclosure";
-import { protectedGet } from "./guard";
+import { guard, protectedGet } from "./guard";
 import { datasetMetadata, findProject, listProjects, PERIODS, projectActivity, projectDetail, projectRepos, projectSources, type Period } from "./data";
 import { publicDb } from "@/lib/server/public-db";
 
@@ -111,3 +111,77 @@ export async function handleKeys({ request }: { request: Request }) {
     { status: 201, headers: { ...CORS, "Cache-Control": "no-store" } },
   );
 }
+// ---- v2 Signals: list/filter/download and single signal ----
+const SIGNAL_TYPES = ["web", "muse", "github"] as const;
+const SIGNAL_COLS = "id,title,description,url,host,source_type,project_ids,published_at,fetched_at";
+const SignalQuery = z.object({
+  q: z.string().trim().max(120).optional(),
+  type: z.enum(["all", "articles", "briefing", "news", "github"]).optional(),
+  source_type: z.string().max(40).optional(),
+  project: z.string().trim().regex(/^[a-z0-9._-]{1,80}$/i).optional(),
+  host: z.string().trim().regex(/^[a-z0-9.-]{1,120}$/i).optional(),
+  since: z.string().datetime({ offset: true }).optional(),
+  until: z.string().datetime({ offset: true }).optional(),
+  page: z.coerce.number().int().min(1).max(10000).default(1),
+  limit: z.coerce.number().int().min(1).max(200).default(50),
+  format: z.enum(["json", "csv"]).default("json"),
+});
+
+/** Parses signal filters; exported for tests. Defaults to article signals (web + muse), newest first. */
+export function parseSignalQuery(url: URL) {
+  const raw = Object.fromEntries([...url.searchParams].filter(([, v]) => v !== ""));
+  const r = SignalQuery.safeParse(raw);
+  if (!r.success) return { error: r.error.issues.map((i) => `${i.path.join(".")}: ${i.message}`).join("; ") };
+  const byType: Record<string, string> = { all: "web,muse,github", articles: "web,muse", briefing: "muse", news: "web", github: "github" };
+  const types = (r.data.source_type ?? byType[r.data.type ?? "articles"] ?? "web,muse").split(",").map((s) => s.trim().toLowerCase()).filter(Boolean);
+  const bad = types.find((t) => !(SIGNAL_TYPES as readonly string[]).includes(t));
+  if (bad) return { error: `source_type must be a comma list of ${SIGNAL_TYPES.join(", ")}.` };
+  return { value: { ...r.data, source_types: types } };
+}
+
+function csvCell(v: unknown) {
+  const s = v == null ? "" : Array.isArray(v) ? v.join("|") : String(v);
+  const safe = /^[=+\-@\t\r]/.test(s) ? "'" + s : s; // block spreadsheet formula injection
+  return /[",\n\r]/.test(safe) ? `"${safe.replace(/"/g, '""')}"` : safe;
+}
+export function signalsCsv(rows: Record<string, unknown>[]) {
+  const cols = ["id", "title", "description", "url", "host", "source_type", "project_ids", "published_at", "fetched_at"];
+  return [cols.join(","), ...rows.map((r) => cols.map((c) => csvCell(r[c])).join(","))].join("\r\n") + "\r\n";
+}
+
+export async function handleSignals({ request }: { request: Request; params: unknown }) {
+  const fwd = await forwardIfExternal(request);
+  if (fwd) return fwd;
+  const parsed = parseSignalQuery(new URL(request.url));
+  if ("error" in parsed) return apiError(400, "bad_request", parsed.error ?? "Invalid filters.");
+  const g = await guard(request);
+  if (!g.ok) return g.res;
+  const o = parsed.value;
+  let query = publicDb().from("feed_items").select(SIGNAL_COLS, { count: "exact" }).in("source_type", o.source_types)
+    .order("published_at", { ascending: false, nullsFirst: false }).order("id");
+  if (o.q) query = query.ilike("title", `%${o.q.replace(/[%_\\]/g, "")}%`);
+  if (o.project) query = query.contains("project_ids", [o.project]);
+  if (o.host) query = query.eq("host", o.host.toLowerCase());
+  if (o.since) query = query.gte("published_at", o.since);
+  if (o.until) query = query.lte("published_at", o.until);
+  const start = (o.page - 1) * o.limit;
+  const { data, error, count } = await query.range(start, start + o.limit - 1);
+  if (error) return apiError(502, "upstream_error", "Signal archive is unavailable right now.");
+  const rows = (data ?? []) as Record<string, unknown>[];
+  if (o.format === "csv") {
+    return new Response(signalsCsv(rows), { headers: { ...CORS, ...g.headers, "Content-Type": "text/csv; charset=utf-8", "Content-Disposition": `attachment; filename="canton-signals-p${o.page}.csv"`, "Cache-Control": "private, no-store", "X-Content-Type-Options": "nosniff" } });
+  }
+  const total = count ?? null;
+  const filters = { type: o.type ?? (o.source_type ? null : "articles"), q: o.q ?? null, source_type: o.source_types, project: o.project ?? null, host: o.host ?? null, since: o.since ?? null, until: o.until ?? null };
+  return apiJson(request, { filters, page: o.page, limit: o.limit, total, next_page: total != null && start + rows.length < total ? o.page + 1 : null, data: rows }, g.headers);
+}
+
+export const handleSignalDetail = protectedGet<{ signalId: string }>(async ({ params }) => {
+  const id = params.signalId.slice(0, 200);
+  const db = publicDb();
+  const { data, error } = await db.from("feed_items").select(SIGNAL_COLS).eq("id", id).maybeSingle();
+  if (error) return apiError(502, "upstream_error", "Signal archive is unavailable right now.");
+  if (!data) return apiError(404, "not_found", `No signal with id "${id}".`);
+  const { data: article } = await db.rpc("get_feed_article", { _url: data.url });
+  return { data: { ...data, article: article ?? null } };
+});

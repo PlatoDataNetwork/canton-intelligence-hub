@@ -149,6 +149,8 @@ import { Route as ApiPublicV1ProjectsIndexRouteImport } from './routes/api/publi
 import { Route as ApiPublicV2DatasetsMetadataRouteImport } from './routes/api/public/v2/datasets.metadata'
 import { Route as ApiPublicV2ExportFormatRouteImport } from './routes/api/public/v2/export.$format'
 import { Route as ApiPublicV2ProjectsIndexRouteImport } from './routes/api/public/v2/projects.index'
+import { Route as ApiPublicV2SignalsIndexRouteImport } from './routes/api/public/v2/signals.index'
+import { Route as ApiPublicV2SignalsSignalIdRouteImport } from './routes/api/public/v2/signals.$signalId'
 import { Route as ApiPublicV1ProjectsProjectIdIndexRouteImport } from './routes/api/public/v1/projects.$projectId.index'
 import { Route as ApiPublicV1ProjectsProjectIdActivityRouteImport } from './routes/api/public/v1/projects.$projectId.activity'
 import { Route as ApiPublicV1ProjectsProjectIdReposRouteImport } from './routes/api/public/v1/projects.$projectId.repos'
@@ -879,6 +881,17 @@ const ApiPublicV2ProjectsIndexRoute =
     path: '/api/public/v2/projects/',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiPublicV2SignalsIndexRoute = ApiPublicV2SignalsIndexRouteImport.update({
+  id: '/api/public/v2/signals/',
+  path: '/api/public/v2/signals/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicV2SignalsSignalIdRoute =
+  ApiPublicV2SignalsSignalIdRouteImport.update({
+    id: '/api/public/v2/signals/$signalId',
+    path: '/api/public/v2/signals/$signalId',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiPublicV1ProjectsProjectIdIndexRoute =
   ApiPublicV1ProjectsProjectIdIndexRouteImport.update({
     id: '/api/public/v1/projects/$projectId/',
@@ -1066,8 +1079,10 @@ export interface FileRoutesByFullPath {
   '/api/public/v1/export/$format': typeof ApiPublicV1ExportFormatRoute
   '/api/public/v2/datasets/metadata': typeof ApiPublicV2DatasetsMetadataRoute
   '/api/public/v2/export/$format': typeof ApiPublicV2ExportFormatRoute
+  '/api/public/v2/signals/$signalId': typeof ApiPublicV2SignalsSignalIdRoute
   '/api/public/v1/projects/': typeof ApiPublicV1ProjectsIndexRoute
   '/api/public/v2/projects/': typeof ApiPublicV2ProjectsIndexRoute
+  '/api/public/v2/signals/': typeof ApiPublicV2SignalsIndexRoute
   '/api/public/v1/projects/$projectId/activity': typeof ApiPublicV1ProjectsProjectIdActivityRoute
   '/api/public/v1/projects/$projectId/repos': typeof ApiPublicV1ProjectsProjectIdReposRoute
   '/api/public/v1/projects/$projectId/sources': typeof ApiPublicV1ProjectsProjectIdSourcesRoute
@@ -1214,8 +1229,10 @@ export interface FileRoutesByTo {
   '/api/public/v1/export/$format': typeof ApiPublicV1ExportFormatRoute
   '/api/public/v2/datasets/metadata': typeof ApiPublicV2DatasetsMetadataRoute
   '/api/public/v2/export/$format': typeof ApiPublicV2ExportFormatRoute
+  '/api/public/v2/signals/$signalId': typeof ApiPublicV2SignalsSignalIdRoute
   '/api/public/v1/projects': typeof ApiPublicV1ProjectsIndexRoute
   '/api/public/v2/projects': typeof ApiPublicV2ProjectsIndexRoute
+  '/api/public/v2/signals': typeof ApiPublicV2SignalsIndexRoute
   '/api/public/v1/projects/$projectId/activity': typeof ApiPublicV1ProjectsProjectIdActivityRoute
   '/api/public/v1/projects/$projectId/repos': typeof ApiPublicV1ProjectsProjectIdReposRoute
   '/api/public/v1/projects/$projectId/sources': typeof ApiPublicV1ProjectsProjectIdSourcesRoute
@@ -1365,8 +1382,10 @@ export interface FileRoutesById {
   '/api/public/v1/export/$format': typeof ApiPublicV1ExportFormatRoute
   '/api/public/v2/datasets/metadata': typeof ApiPublicV2DatasetsMetadataRoute
   '/api/public/v2/export/$format': typeof ApiPublicV2ExportFormatRoute
+  '/api/public/v2/signals/$signalId': typeof ApiPublicV2SignalsSignalIdRoute
   '/api/public/v1/projects/': typeof ApiPublicV1ProjectsIndexRoute
   '/api/public/v2/projects/': typeof ApiPublicV2ProjectsIndexRoute
+  '/api/public/v2/signals/': typeof ApiPublicV2SignalsIndexRoute
   '/api/public/v1/projects/$projectId/activity': typeof ApiPublicV1ProjectsProjectIdActivityRoute
   '/api/public/v1/projects/$projectId/repos': typeof ApiPublicV1ProjectsProjectIdReposRoute
   '/api/public/v1/projects/$projectId/sources': typeof ApiPublicV1ProjectsProjectIdSourcesRoute
@@ -1516,8 +1535,10 @@ export interface FileRouteTypes {
     | '/api/public/v1/export/$format'
     | '/api/public/v2/datasets/metadata'
     | '/api/public/v2/export/$format'
+    | '/api/public/v2/signals/$signalId'
     | '/api/public/v1/projects/'
     | '/api/public/v2/projects/'
+    | '/api/public/v2/signals/'
     | '/api/public/v1/projects/$projectId/activity'
     | '/api/public/v1/projects/$projectId/repos'
     | '/api/public/v1/projects/$projectId/sources'
@@ -1664,8 +1685,10 @@ export interface FileRouteTypes {
     | '/api/public/v1/export/$format'
     | '/api/public/v2/datasets/metadata'
     | '/api/public/v2/export/$format'
+    | '/api/public/v2/signals/$signalId'
     | '/api/public/v1/projects'
     | '/api/public/v2/projects'
+    | '/api/public/v2/signals'
     | '/api/public/v1/projects/$projectId/activity'
     | '/api/public/v1/projects/$projectId/repos'
     | '/api/public/v1/projects/$projectId/sources'
@@ -1814,8 +1837,10 @@ export interface FileRouteTypes {
     | '/api/public/v1/export/$format'
     | '/api/public/v2/datasets/metadata'
     | '/api/public/v2/export/$format'
+    | '/api/public/v2/signals/$signalId'
     | '/api/public/v1/projects/'
     | '/api/public/v2/projects/'
+    | '/api/public/v2/signals/'
     | '/api/public/v1/projects/$projectId/activity'
     | '/api/public/v1/projects/$projectId/repos'
     | '/api/public/v1/projects/$projectId/sources'
@@ -1915,8 +1940,10 @@ export interface RootRouteChildren {
   ApiPublicV1ExportFormatRoute: typeof ApiPublicV1ExportFormatRoute
   ApiPublicV2DatasetsMetadataRoute: typeof ApiPublicV2DatasetsMetadataRoute
   ApiPublicV2ExportFormatRoute: typeof ApiPublicV2ExportFormatRoute
+  ApiPublicV2SignalsSignalIdRoute: typeof ApiPublicV2SignalsSignalIdRoute
   ApiPublicV1ProjectsIndexRoute: typeof ApiPublicV1ProjectsIndexRoute
   ApiPublicV2ProjectsIndexRoute: typeof ApiPublicV2ProjectsIndexRoute
+  ApiPublicV2SignalsIndexRoute: typeof ApiPublicV2SignalsIndexRoute
   ApiPublicV1ProjectsProjectIdActivityRoute: typeof ApiPublicV1ProjectsProjectIdActivityRoute
   ApiPublicV1ProjectsProjectIdReposRoute: typeof ApiPublicV1ProjectsProjectIdReposRoute
   ApiPublicV1ProjectsProjectIdSourcesRoute: typeof ApiPublicV1ProjectsProjectIdSourcesRoute
@@ -2909,6 +2936,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicV2ProjectsIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/v2/signals/': {
+      id: '/api/public/v2/signals/'
+      path: '/api/public/v2/signals'
+      fullPath: '/api/public/v2/signals/'
+      preLoaderRoute: typeof ApiPublicV2SignalsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/v2/signals/$signalId': {
+      id: '/api/public/v2/signals/$signalId'
+      path: '/api/public/v2/signals/$signalId'
+      fullPath: '/api/public/v2/signals/$signalId'
+      preLoaderRoute: typeof ApiPublicV2SignalsSignalIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/v1/projects/$projectId/': {
       id: '/api/public/v1/projects/$projectId/'
       path: '/api/public/v1/projects/$projectId'
@@ -3178,8 +3219,10 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicV1ExportFormatRoute: ApiPublicV1ExportFormatRoute,
   ApiPublicV2DatasetsMetadataRoute: ApiPublicV2DatasetsMetadataRoute,
   ApiPublicV2ExportFormatRoute: ApiPublicV2ExportFormatRoute,
+  ApiPublicV2SignalsSignalIdRoute: ApiPublicV2SignalsSignalIdRoute,
   ApiPublicV1ProjectsIndexRoute: ApiPublicV1ProjectsIndexRoute,
   ApiPublicV2ProjectsIndexRoute: ApiPublicV2ProjectsIndexRoute,
+  ApiPublicV2SignalsIndexRoute: ApiPublicV2SignalsIndexRoute,
   ApiPublicV1ProjectsProjectIdActivityRoute:
     ApiPublicV1ProjectsProjectIdActivityRoute,
   ApiPublicV1ProjectsProjectIdReposRoute:

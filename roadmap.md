@@ -191,3 +191,4 @@
 ## Remove dashboard URL prefix
 - [x] Remove /app from dashboard addresses and update navigation, legacy mappings and compatible old links — confirmed: dashboard /research replaces website Research, website /community stays and dashboard Community becomes /social, dashboard Rewards becomes /rewards.
 - [x] Verified all 25 menu destinations, Research and Signal reader selection, old URL redirects, website Community, unchanged public Feed links and mobile navigation; 28 focused tests pass and preview builds are clean. The full suite also surfaced existing Muse write-order/Overview fixtures and a Worker-only import limitation.
+- [x] v2 signal endpoints with type filters (briefing, github, news, all) + CSV download

@@ -38,6 +38,15 @@ export const OPENAPI_V2 = {
   info: { title: "Canton Open Intelligence API", version: API_V2_VERSION, description: "Read-only, provenance-aware ecosystem data and on-the-fly Markdown, JSON Feed, and RSS dataset exports for Canton projects. Published by Infiniti Markets LLC (Canton Signals).", contact: { email: "Infiniiti@w3ai.io" } },
   paths: {
     ...corePaths("/v2"),
+    "/v2/signals": { get: { summary: "List or download signals, newest first", parameters: [
+      { name: "type", in: "query", schema: { enum: ["articles", "briefing", "news", "github", "all"], default: "articles" } },
+      { name: "source_type", in: "query", schema: { type: "string" }, example: "web,muse" },
+      { name: "q", in: "query", schema: { type: "string" } }, { name: "project", in: "query", schema: { type: "string" }, example: "digital-asset" },
+      { name: "host", in: "query", schema: { type: "string" } },
+      { name: "since", in: "query", schema: { type: "string", format: "date-time" } }, { name: "until", in: "query", schema: { type: "string", format: "date-time" } },
+      { name: "page", in: "query", schema: { type: "integer", minimum: 1 } }, { name: "limit", in: "query", schema: { type: "integer", minimum: 1, maximum: 200 } },
+      { name: "format", in: "query", schema: { enum: ["json", "csv"], default: "json" } }], responses: ok("Signals (JSON or CSV download)") } },
+    "/v2/signals/{signalId}": { get: { summary: "One signal with its published article when available", parameters: [{ name: "signalId", in: "path", required: true, schema: { type: "string" } }], responses: ok("Signal") } },
     "/v2/export/data.{format}": {
       get: {
         summary: "Export selected public datasets as Markdown, JSON Feed, or RSS",

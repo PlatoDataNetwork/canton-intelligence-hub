@@ -42,6 +42,15 @@ function endpointsFor(version: "v1" | "v2"): Ep[] {
     { id: "health", title: "Service health", path: `${p}/health`, params: [], open: true },
   ];
   if (version === "v2") {
+    base.push(
+      { id: "sig", title: "Latest signals", path: "/v2/signals", params: [
+        { name: "type", label: "Type", options: [{ value: "articles", label: "Articles (news + briefings)" }, { value: "briefing", label: "Infiniti Briefings" }, { value: "news", label: "News / websites" }, { value: "github", label: "GitHub" }, { value: "all", label: "Everything" }], def: "articles" },
+        { name: "q", label: "Search title", placeholder: "e.g. stablecoin" },
+        { name: "project", label: "Project ID", placeholder: "e.g. digital-asset" },
+        { name: "since", label: "Since (ISO time)", placeholder: "2026-11-01T00:00:00Z" },
+        { name: "limit", label: "Per page", def: "10" }, { name: "page", label: "Page", def: "1" } ] },
+      { id: "sig1", title: "Signal by ID", path: "/v2/signals/{signal_id}", params: [{ name: "signal_id", label: "Signal ID", placeholder: "Paste an id from Latest signals" }] },
+    );
     base.push({
       id: "export",
       title: "Data exports (JSON / RSS / Markdown)",
