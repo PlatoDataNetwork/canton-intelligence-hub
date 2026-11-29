@@ -10,8 +10,8 @@ export const Route = createFileRoute("/api/public/botric-proxy")({
         if (!validProxyToken(request.headers.get("X-AI-Proxy-Secret"), process.env["AI_PROXY_SECRET"]))
           return Response.json({ error: "Unauthorized" }, { status: 401 });
         try {
-          const { loadBotric } = await import("@/seo/botric.server");
-          const data = await loadBotric();
+          const { readAnalytics } = await import("@/seo/botric-snapshot.server");
+          const data = await readAnalytics();
           return Response.json(data, { headers: { "Cache-Control": "no-store" } });
         } catch (error) {
           console.error("Botric proxy failed", error);

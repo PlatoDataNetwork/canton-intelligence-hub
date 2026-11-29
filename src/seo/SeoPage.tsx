@@ -52,7 +52,7 @@ function Line({ pts, y }: { pts: any[]; y: string }) {
 
 export function SeoPage() {
   const fn = useServerFn(getBotric);
-  const q = useQuery({ queryKey: ["botric"], queryFn: () => fn(), staleTime: 5 * 60_000 });
+  const q = useQuery({ queryKey: ["botric"], queryFn: () => fn(), staleTime: 60 * 60_000, gcTime: 24 * 60 * 60_000 });
   const [tab, setTab] = useState<Tab>("Overview");
   const d = q.data;
   return <div className="seo">

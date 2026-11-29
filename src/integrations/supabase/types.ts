@@ -153,6 +153,30 @@ export type Database = {
         }
         Relationships: []
       }
+      analytics_snapshots: {
+        Row: {
+          attempted_at: string
+          data: Json
+          fetched_at: string
+          last_error: string | null
+          source: string
+        }
+        Insert: {
+          attempted_at?: string
+          data: Json
+          fetched_at: string
+          last_error?: string | null
+          source: string
+        }
+        Update: {
+          attempted_at?: string
+          data?: Json
+          fetched_at?: string
+          last_error?: string | null
+          source?: string
+        }
+        Relationships: []
+      }
       api_key_requests: {
         Row: {
           created_at: string

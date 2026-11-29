@@ -1,4 +1,4 @@
-export const ANALYTICS_FIX_ID = "vercel-botric-proxy-2026-11-29";
+export const ANALYTICS_FIX_ID = "daily-analytics-snapshot-2026-11-29";
 export const LIVE_ANALYTICS_HEALTH_URL = "https://canton.w3ai.io/api/public/analytics-health";
 
 export type AnalyticsHealthPayload = {

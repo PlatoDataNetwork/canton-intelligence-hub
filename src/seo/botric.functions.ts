@@ -1,11 +1,12 @@
 import { createServerFn } from "@tanstack/react-start";
-import { readBotricForHost, type BotricBundle } from "./botric.server";
+import type { BotricBundle } from "./botric.server";
 import { isCurrentAnalyticsHealth, LIVE_ANALYTICS_HEALTH_URL, type LiveAnalyticsHealth } from "./analytics-health";
 
 export type { BotricBundle } from "./botric.server";
 
 export const getBotric = createServerFn({ method: "GET" }).handler(async (): Promise<BotricBundle> => {
-  return readBotricForHost();
+  const { readAnalytics } = await import("./botric-snapshot.server");
+  return readAnalytics();
 });
 
 export const getLiveAnalyticsHealth = createServerFn({ method: "GET" }).handler(async (): Promise<LiveAnalyticsHealth> => {

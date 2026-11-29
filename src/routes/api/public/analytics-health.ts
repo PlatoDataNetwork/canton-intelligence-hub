@@ -9,8 +9,8 @@ export const Route = createFileRoute("/api/public/analytics-health")({
         const { ANALYTICS_FIX_ID } = await import("@/seo/analytics-health");
         const headers = { "Cache-Control": "no-store, no-transform" };
         try {
-          const { readBotricForHost } = await import("@/seo/botric.server");
-          const data = await readBotricForHost();
+          const { readAnalytics } = await import("@/seo/botric-snapshot.server");
+          const data = await readAnalytics();
           return Response.json({
             service: "canton-analytics",
             fix: ANALYTICS_FIX_ID,

@@ -92,6 +92,7 @@ import { Route as ApiPublicAgentProxyRouteImport } from './routes/api/public/age
 import { Route as ApiPublicAgentsRouteImport } from './routes/api/public/agents'
 import { Route as ApiPublicAnalystChatRouteImport } from './routes/api/public/analyst-chat'
 import { Route as ApiPublicAnalyticsHealthRouteImport } from './routes/api/public/analytics-health'
+import { Route as ApiPublicAnalyticsSyncRouteImport } from './routes/api/public/analytics-sync'
 import { Route as ApiPublicBotricProxyRouteImport } from './routes/api/public/botric-proxy'
 import { Route as ApiPublicBriefingBuildRouteImport } from './routes/api/public/briefing-build'
 import { Route as ApiPublicCalendarEventsRouteImport } from './routes/api/public/calendar-events'
@@ -569,6 +570,11 @@ const ApiPublicAnalyticsHealthRoute =
     path: '/api/public/analytics-health',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiPublicAnalyticsSyncRoute = ApiPublicAnalyticsSyncRouteImport.update({
+  id: '/api/public/analytics-sync',
+  path: '/api/public/analytics-sync',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicBotricProxyRoute = ApiPublicBotricProxyRouteImport.update({
   id: '/api/public/botric-proxy',
   path: '/api/public/botric-proxy',
@@ -905,6 +911,7 @@ export interface FileRoutesByFullPath {
   '/api/public/agents': typeof ApiPublicAgentsRoute
   '/api/public/analyst-chat': typeof ApiPublicAnalystChatRoute
   '/api/public/analytics-health': typeof ApiPublicAnalyticsHealthRoute
+  '/api/public/analytics-sync': typeof ApiPublicAnalyticsSyncRoute
   '/api/public/botric-proxy': typeof ApiPublicBotricProxyRoute
   '/api/public/briefing-build': typeof ApiPublicBriefingBuildRoute
   '/api/public/calendar-events': typeof ApiPublicCalendarEventsRoute
@@ -1038,6 +1045,7 @@ export interface FileRoutesByTo {
   '/api/public/agents': typeof ApiPublicAgentsRoute
   '/api/public/analyst-chat': typeof ApiPublicAnalystChatRoute
   '/api/public/analytics-health': typeof ApiPublicAnalyticsHealthRoute
+  '/api/public/analytics-sync': typeof ApiPublicAnalyticsSyncRoute
   '/api/public/botric-proxy': typeof ApiPublicBotricProxyRoute
   '/api/public/briefing-build': typeof ApiPublicBriefingBuildRoute
   '/api/public/calendar-events': typeof ApiPublicCalendarEventsRoute
@@ -1174,6 +1182,7 @@ export interface FileRoutesById {
   '/api/public/agents': typeof ApiPublicAgentsRoute
   '/api/public/analyst-chat': typeof ApiPublicAnalystChatRoute
   '/api/public/analytics-health': typeof ApiPublicAnalyticsHealthRoute
+  '/api/public/analytics-sync': typeof ApiPublicAnalyticsSyncRoute
   '/api/public/botric-proxy': typeof ApiPublicBotricProxyRoute
   '/api/public/briefing-build': typeof ApiPublicBriefingBuildRoute
   '/api/public/calendar-events': typeof ApiPublicCalendarEventsRoute
@@ -1310,6 +1319,7 @@ export interface FileRouteTypes {
     | '/api/public/agents'
     | '/api/public/analyst-chat'
     | '/api/public/analytics-health'
+    | '/api/public/analytics-sync'
     | '/api/public/botric-proxy'
     | '/api/public/briefing-build'
     | '/api/public/calendar-events'
@@ -1443,6 +1453,7 @@ export interface FileRouteTypes {
     | '/api/public/agents'
     | '/api/public/analyst-chat'
     | '/api/public/analytics-health'
+    | '/api/public/analytics-sync'
     | '/api/public/botric-proxy'
     | '/api/public/briefing-build'
     | '/api/public/calendar-events'
@@ -1578,6 +1589,7 @@ export interface FileRouteTypes {
     | '/api/public/agents'
     | '/api/public/analyst-chat'
     | '/api/public/analytics-health'
+    | '/api/public/analytics-sync'
     | '/api/public/botric-proxy'
     | '/api/public/briefing-build'
     | '/api/public/calendar-events'
@@ -1674,6 +1686,7 @@ export interface RootRouteChildren {
   ApiPublicAgentsRoute: typeof ApiPublicAgentsRoute
   ApiPublicAnalystChatRoute: typeof ApiPublicAnalystChatRoute
   ApiPublicAnalyticsHealthRoute: typeof ApiPublicAnalyticsHealthRoute
+  ApiPublicAnalyticsSyncRoute: typeof ApiPublicAnalyticsSyncRoute
   ApiPublicBotricProxyRoute: typeof ApiPublicBotricProxyRoute
   ApiPublicBriefingBuildRoute: typeof ApiPublicBriefingBuildRoute
   ApiPublicCalendarEventsRoute: typeof ApiPublicCalendarEventsRoute
@@ -2309,6 +2322,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicAnalyticsHealthRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/analytics-sync': {
+      id: '/api/public/analytics-sync'
+      path: '/api/public/analytics-sync'
+      fullPath: '/api/public/analytics-sync'
+      preLoaderRoute: typeof ApiPublicAnalyticsSyncRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/botric-proxy': {
       id: '/api/public/botric-proxy'
       path: '/api/public/botric-proxy'
@@ -2816,6 +2836,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicAgentsRoute: ApiPublicAgentsRoute,
   ApiPublicAnalystChatRoute: ApiPublicAnalystChatRoute,
   ApiPublicAnalyticsHealthRoute: ApiPublicAnalyticsHealthRoute,
+  ApiPublicAnalyticsSyncRoute: ApiPublicAnalyticsSyncRoute,
   ApiPublicBotricProxyRoute: ApiPublicBotricProxyRoute,
   ApiPublicBriefingBuildRoute: ApiPublicBriefingBuildRoute,
   ApiPublicCalendarEventsRoute: ApiPublicCalendarEventsRoute,

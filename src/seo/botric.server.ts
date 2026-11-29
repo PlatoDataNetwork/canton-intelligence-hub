@@ -35,8 +35,8 @@ export async function readBotricForHost(): Promise<BotricBundle> {
   return loadBotric();
 }
 
-export async function loadBotric(): Promise<BotricBundle> {
-  if (cache && Date.now() - cache.at < TTL) return cache.data;
+export async function loadBotric(opts: { fresh?: boolean } = {}): Promise<BotricBundle> {
+  if (!opts.fresh && cache && Date.now() - cache.at < TTL) return cache.data;
   const lk = process.env["LOVABLE_API_KEY"];
   const ck = process.env["UDC_BOTRIC_API_KEY"];
   if (!lk || !ck) throw new Error("Botric connection is not configured");

@@ -274,6 +274,13 @@
       "when": 1795887964023,
       "tag": "0038_feed_sitemap_page_dated",
       "breakpoints": true
+    },
+    {
+      "idx": 39,
+      "version": "7",
+      "when": 1795954275801,
+      "tag": "0039_create_analytics_snapshots",
+      "breakpoints": true
     }
   ]
 }
