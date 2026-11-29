@@ -281,6 +281,13 @@
       "when": 1795954275801,
       "tag": "0039_create_analytics_snapshots",
       "breakpoints": true
+    },
+    {
+      "idx": 40,
+      "version": "7",
+      "when": 1795954796120,
+      "tag": "0040_narrow_analytics_snapshot_read",
+      "breakpoints": true
     }
   ]
 }

@@ -1,0 +1,2 @@
+DROP POLICY "Analytics snapshots are publicly readable" ON public.analytics_snapshots;
+CREATE POLICY "Published analytics snapshot is publicly readable" ON public.analytics_snapshots FOR SELECT TO anon, authenticated USING (source = 'botric');
