@@ -99,11 +99,13 @@ export function ApiDocs({ app = false }: { app?: boolean }) {
         <section className="site-sec !pt-5" id="data-exports">
           <div className="site-eyebrow">Data Exports · v2</div>
           <h2 className="site-h2">Your datasets. Three formats.</h2>
-          <Link to={app ? "/exports" : "/data-export"} onClick={() => pickVersion("v2")} className="site-btn primary inline-flex items-center gap-2">
-            <Download size={16} />
-            Data Exports · Markdown / JSON / RSS
-          </Link>
-          <p className="site-p mt-4">API-key access, selectable public datasets and unlimited export requests for now via <code className="site-inline">/api/public/v2/export/data.{"{md|json|rss}"}</code>. Existing endpoint quotas are unchanged.</p>
+          <p className="site-p mt-3">Pick any public datasets and download them as Markdown, JSON Feed or RSS with your API key — unlimited export requests for now. Endpoint: <code className="site-inline">/api/public/v2/export/data.{"{md|json|rss}"}</code>. Existing endpoint quotas are unchanged.</p>
+          <div className="mt-6">
+            <Link to={app ? "/exports" : "/data-export"} onClick={() => pickVersion("v2")} className="site-btn primary inline-flex items-center gap-2">
+              <Download size={16} />
+              Open Data Exports
+            </Link>
+          </div>
         </section>
       )}
 
