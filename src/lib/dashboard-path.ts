@@ -2,7 +2,7 @@
 export function dashboardHref(path: string): string {
   const raw = path.replace(/^#\/?/, "").replace(/^\/app(?:\/|$)/, "").replace(/^\//, "");
   const [key = ""] = raw.split(/[/?#]/);
-  const mapped = key === "community" ? "social" : key === "feed" ? "signal" : key === "spotlight" ? "showcase" : key === "index-compare" ? "index" : key;
+  const mapped = key === "community" ? "social" : key === "feed" ? "signal" : key === "spotlight" ? "showcase" : key === "index-compare" ? "index" : key === "data-export" ? "exports" : key;
   return raw ? "/" + mapped + raw.slice(key.length) : "/overview";
 }
 

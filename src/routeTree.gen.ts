@@ -16,6 +16,7 @@ import { Route as ApiDocsRouteImport } from './routes/api-docs'
 import { Route as AskRouteImport } from './routes/ask'
 import { Route as BlogRouteImport } from './routes/blog'
 import { Route as CommunityRouteImport } from './routes/community'
+import { Route as DataExportRouteImport } from './routes/data-export'
 import { Route as DeepdiveRouteImport } from './routes/deepdive'
 import { Route as DisclaimerRouteImport } from './routes/disclaimer'
 import { Route as EcosystemRouteImport } from './routes/ecosystem'
@@ -49,6 +50,7 @@ import { Route as DashboardCoverageRouteImport } from './routes/_dashboard.cover
 import { Route as DashboardDeckRouteImport } from './routes/_dashboard.deck'
 import { Route as DashboardDivergenceRouteImport } from './routes/_dashboard.divergence'
 import { Route as DashboardExplorerRouteImport } from './routes/_dashboard.explorer'
+import { Route as DashboardExportsRouteImport } from './routes/_dashboard.exports'
 import { Route as DashboardGithubRouteImport } from './routes/_dashboard.github'
 import { Route as DashboardGraphRouteImport } from './routes/_dashboard.graph'
 import { Route as DashboardMethodRouteImport } from './routes/_dashboard.method'
@@ -137,12 +139,24 @@ import { Route as ApiPublicV1ChangesRouteImport } from './routes/api/public/v1/c
 import { Route as ApiPublicV1HealthRouteImport } from './routes/api/public/v1/health'
 import { Route as ApiPublicV1KeysRouteImport } from './routes/api/public/v1/keys'
 import { Route as ApiPublicV1OpenapiDotjsonRouteImport } from './routes/api/public/v1/openapi[.]json'
+import { Route as ApiPublicV2ChangesRouteImport } from './routes/api/public/v2/changes'
+import { Route as ApiPublicV2HealthRouteImport } from './routes/api/public/v2/health'
+import { Route as ApiPublicV2KeysRouteImport } from './routes/api/public/v2/keys'
+import { Route as ApiPublicV2OpenapiDotjsonRouteImport } from './routes/api/public/v2/openapi[.]json'
 import { Route as ApiPublicV1DatasetsMetadataRouteImport } from './routes/api/public/v1/datasets.metadata'
+import { Route as ApiPublicV1ExportFormatRouteImport } from './routes/api/public/v1/export.$format'
 import { Route as ApiPublicV1ProjectsIndexRouteImport } from './routes/api/public/v1/projects.index'
+import { Route as ApiPublicV2DatasetsMetadataRouteImport } from './routes/api/public/v2/datasets.metadata'
+import { Route as ApiPublicV2ExportFormatRouteImport } from './routes/api/public/v2/export.$format'
+import { Route as ApiPublicV2ProjectsIndexRouteImport } from './routes/api/public/v2/projects.index'
 import { Route as ApiPublicV1ProjectsProjectIdIndexRouteImport } from './routes/api/public/v1/projects.$projectId.index'
 import { Route as ApiPublicV1ProjectsProjectIdActivityRouteImport } from './routes/api/public/v1/projects.$projectId.activity'
 import { Route as ApiPublicV1ProjectsProjectIdReposRouteImport } from './routes/api/public/v1/projects.$projectId.repos'
 import { Route as ApiPublicV1ProjectsProjectIdSourcesRouteImport } from './routes/api/public/v1/projects.$projectId.sources'
+import { Route as ApiPublicV2ProjectsProjectIdIndexRouteImport } from './routes/api/public/v2/projects.$projectId.index'
+import { Route as ApiPublicV2ProjectsProjectIdActivityRouteImport } from './routes/api/public/v2/projects.$projectId.activity'
+import { Route as ApiPublicV2ProjectsProjectIdReposRouteImport } from './routes/api/public/v2/projects.$projectId.repos'
+import { Route as ApiPublicV2ProjectsProjectIdSourcesRouteImport } from './routes/api/public/v2/projects.$projectId.sources'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -176,6 +190,11 @@ const BlogRoute = BlogRouteImport.update({
 const CommunityRoute = CommunityRouteImport.update({
   id: '/community',
   path: '/community',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DataExportRoute = DataExportRouteImport.update({
+  id: '/data-export',
+  path: '/data-export',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DeepdiveRoute = DeepdiveRouteImport.update({
@@ -343,6 +362,11 @@ const DashboardDivergenceRoute = DashboardDivergenceRouteImport.update({
 const DashboardExplorerRoute = DashboardExplorerRouteImport.update({
   id: '/explorer',
   path: '/explorer',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardExportsRoute = DashboardExportsRouteImport.update({
+  id: '/exports',
+  path: '/exports',
   getParentRoute: () => DashboardRoute,
 } as any)
 const DashboardGithubRoute = DashboardGithubRouteImport.update({
@@ -800,16 +824,59 @@ const ApiPublicV1OpenapiDotjsonRoute =
     path: '/api/public/v1/openapi.json',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiPublicV2ChangesRoute = ApiPublicV2ChangesRouteImport.update({
+  id: '/api/public/v2/changes',
+  path: '/api/public/v2/changes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicV2HealthRoute = ApiPublicV2HealthRouteImport.update({
+  id: '/api/public/v2/health',
+  path: '/api/public/v2/health',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicV2KeysRoute = ApiPublicV2KeysRouteImport.update({
+  id: '/api/public/v2/keys',
+  path: '/api/public/v2/keys',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicV2OpenapiDotjsonRoute =
+  ApiPublicV2OpenapiDotjsonRouteImport.update({
+    id: '/api/public/v2/openapi.json',
+    path: '/api/public/v2/openapi.json',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiPublicV1DatasetsMetadataRoute =
   ApiPublicV1DatasetsMetadataRouteImport.update({
     id: '/api/public/v1/datasets/metadata',
     path: '/api/public/v1/datasets/metadata',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiPublicV1ExportFormatRoute = ApiPublicV1ExportFormatRouteImport.update({
+  id: '/api/public/v1/export/$format',
+  path: '/api/public/v1/export/$format',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicV1ProjectsIndexRoute =
   ApiPublicV1ProjectsIndexRouteImport.update({
     id: '/api/public/v1/projects/',
     path: '/api/public/v1/projects/',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiPublicV2DatasetsMetadataRoute =
+  ApiPublicV2DatasetsMetadataRouteImport.update({
+    id: '/api/public/v2/datasets/metadata',
+    path: '/api/public/v2/datasets/metadata',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiPublicV2ExportFormatRoute = ApiPublicV2ExportFormatRouteImport.update({
+  id: '/api/public/v2/export/$format',
+  path: '/api/public/v2/export/$format',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicV2ProjectsIndexRoute =
+  ApiPublicV2ProjectsIndexRouteImport.update({
+    id: '/api/public/v2/projects/',
+    path: '/api/public/v2/projects/',
     getParentRoute: () => rootRouteImport,
   } as any)
 const ApiPublicV1ProjectsProjectIdIndexRoute =
@@ -836,6 +903,30 @@ const ApiPublicV1ProjectsProjectIdSourcesRoute =
     path: '/api/public/v1/projects/$projectId/sources',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiPublicV2ProjectsProjectIdIndexRoute =
+  ApiPublicV2ProjectsProjectIdIndexRouteImport.update({
+    id: '/api/public/v2/projects/$projectId/',
+    path: '/api/public/v2/projects/$projectId/',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiPublicV2ProjectsProjectIdActivityRoute =
+  ApiPublicV2ProjectsProjectIdActivityRouteImport.update({
+    id: '/api/public/v2/projects/$projectId/activity',
+    path: '/api/public/v2/projects/$projectId/activity',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiPublicV2ProjectsProjectIdReposRoute =
+  ApiPublicV2ProjectsProjectIdReposRouteImport.update({
+    id: '/api/public/v2/projects/$projectId/repos',
+    path: '/api/public/v2/projects/$projectId/repos',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiPublicV2ProjectsProjectIdSourcesRoute =
+  ApiPublicV2ProjectsProjectIdSourcesRouteImport.update({
+    id: '/api/public/v2/projects/$projectId/sources',
+    path: '/api/public/v2/projects/$projectId/sources',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -844,6 +935,7 @@ export interface FileRoutesByFullPath {
   '/ask': typeof AskRoute
   '/blog': typeof BlogRoute
   '/community': typeof CommunityRoute
+  '/data-export': typeof DataExportRoute
   '/deepdive': typeof DeepdiveRoute
   '/disclaimer': typeof DisclaimerRoute
   '/ecosystem': typeof EcosystemRoute
@@ -876,6 +968,7 @@ export interface FileRoutesByFullPath {
   '/deck': typeof DashboardDeckRoute
   '/divergence': typeof DashboardDivergenceRoute
   '/explorer': typeof DashboardExplorerRoute
+  '/exports': typeof DashboardExportsRoute
   '/github': typeof DashboardGithubRoute
   '/graph': typeof DashboardGraphRoute
   '/index': typeof DashboardChar91indexChar93Route
@@ -965,12 +1058,24 @@ export interface FileRoutesByFullPath {
   '/api/public/v1/health': typeof ApiPublicV1HealthRoute
   '/api/public/v1/keys': typeof ApiPublicV1KeysRoute
   '/api/public/v1/openapi.json': typeof ApiPublicV1OpenapiDotjsonRoute
+  '/api/public/v2/changes': typeof ApiPublicV2ChangesRoute
+  '/api/public/v2/health': typeof ApiPublicV2HealthRoute
+  '/api/public/v2/keys': typeof ApiPublicV2KeysRoute
+  '/api/public/v2/openapi.json': typeof ApiPublicV2OpenapiDotjsonRoute
   '/api/public/v1/datasets/metadata': typeof ApiPublicV1DatasetsMetadataRoute
+  '/api/public/v1/export/$format': typeof ApiPublicV1ExportFormatRoute
+  '/api/public/v2/datasets/metadata': typeof ApiPublicV2DatasetsMetadataRoute
+  '/api/public/v2/export/$format': typeof ApiPublicV2ExportFormatRoute
   '/api/public/v1/projects/': typeof ApiPublicV1ProjectsIndexRoute
+  '/api/public/v2/projects/': typeof ApiPublicV2ProjectsIndexRoute
   '/api/public/v1/projects/$projectId/activity': typeof ApiPublicV1ProjectsProjectIdActivityRoute
   '/api/public/v1/projects/$projectId/repos': typeof ApiPublicV1ProjectsProjectIdReposRoute
   '/api/public/v1/projects/$projectId/sources': typeof ApiPublicV1ProjectsProjectIdSourcesRoute
+  '/api/public/v2/projects/$projectId/activity': typeof ApiPublicV2ProjectsProjectIdActivityRoute
+  '/api/public/v2/projects/$projectId/repos': typeof ApiPublicV2ProjectsProjectIdReposRoute
+  '/api/public/v2/projects/$projectId/sources': typeof ApiPublicV2ProjectsProjectIdSourcesRoute
   '/api/public/v1/projects/$projectId/': typeof ApiPublicV1ProjectsProjectIdIndexRoute
+  '/api/public/v2/projects/$projectId/': typeof ApiPublicV2ProjectsProjectIdIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -979,6 +1084,7 @@ export interface FileRoutesByTo {
   '/ask': typeof AskRoute
   '/blog': typeof BlogRoute
   '/community': typeof CommunityRoute
+  '/data-export': typeof DataExportRoute
   '/deepdive': typeof DeepdiveRoute
   '/disclaimer': typeof DisclaimerRoute
   '/ecosystem': typeof EcosystemRoute
@@ -1010,6 +1116,7 @@ export interface FileRoutesByTo {
   '/deck': typeof DashboardDeckRoute
   '/divergence': typeof DashboardDivergenceRoute
   '/explorer': typeof DashboardExplorerRoute
+  '/exports': typeof DashboardExportsRoute
   '/github': typeof DashboardGithubRoute
   '/graph': typeof DashboardGraphRoute
   '/index': typeof DashboardChar91indexChar93Route
@@ -1099,12 +1206,24 @@ export interface FileRoutesByTo {
   '/api/public/v1/health': typeof ApiPublicV1HealthRoute
   '/api/public/v1/keys': typeof ApiPublicV1KeysRoute
   '/api/public/v1/openapi.json': typeof ApiPublicV1OpenapiDotjsonRoute
+  '/api/public/v2/changes': typeof ApiPublicV2ChangesRoute
+  '/api/public/v2/health': typeof ApiPublicV2HealthRoute
+  '/api/public/v2/keys': typeof ApiPublicV2KeysRoute
+  '/api/public/v2/openapi.json': typeof ApiPublicV2OpenapiDotjsonRoute
   '/api/public/v1/datasets/metadata': typeof ApiPublicV1DatasetsMetadataRoute
+  '/api/public/v1/export/$format': typeof ApiPublicV1ExportFormatRoute
+  '/api/public/v2/datasets/metadata': typeof ApiPublicV2DatasetsMetadataRoute
+  '/api/public/v2/export/$format': typeof ApiPublicV2ExportFormatRoute
   '/api/public/v1/projects': typeof ApiPublicV1ProjectsIndexRoute
+  '/api/public/v2/projects': typeof ApiPublicV2ProjectsIndexRoute
   '/api/public/v1/projects/$projectId/activity': typeof ApiPublicV1ProjectsProjectIdActivityRoute
   '/api/public/v1/projects/$projectId/repos': typeof ApiPublicV1ProjectsProjectIdReposRoute
   '/api/public/v1/projects/$projectId/sources': typeof ApiPublicV1ProjectsProjectIdSourcesRoute
+  '/api/public/v2/projects/$projectId/activity': typeof ApiPublicV2ProjectsProjectIdActivityRoute
+  '/api/public/v2/projects/$projectId/repos': typeof ApiPublicV2ProjectsProjectIdReposRoute
+  '/api/public/v2/projects/$projectId/sources': typeof ApiPublicV2ProjectsProjectIdSourcesRoute
   '/api/public/v1/projects/$projectId': typeof ApiPublicV1ProjectsProjectIdIndexRoute
+  '/api/public/v2/projects/$projectId': typeof ApiPublicV2ProjectsProjectIdIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -1115,6 +1234,7 @@ export interface FileRoutesById {
   '/ask': typeof AskRoute
   '/blog': typeof BlogRoute
   '/community': typeof CommunityRoute
+  '/data-export': typeof DataExportRoute
   '/deepdive': typeof DeepdiveRoute
   '/disclaimer': typeof DisclaimerRoute
   '/ecosystem': typeof EcosystemRoute
@@ -1147,6 +1267,7 @@ export interface FileRoutesById {
   '/_dashboard/deck': typeof DashboardDeckRoute
   '/_dashboard/divergence': typeof DashboardDivergenceRoute
   '/_dashboard/explorer': typeof DashboardExplorerRoute
+  '/_dashboard/exports': typeof DashboardExportsRoute
   '/_dashboard/github': typeof DashboardGithubRoute
   '/_dashboard/graph': typeof DashboardGraphRoute
   '/_dashboard/index': typeof DashboardChar91indexChar93Route
@@ -1236,12 +1357,24 @@ export interface FileRoutesById {
   '/api/public/v1/health': typeof ApiPublicV1HealthRoute
   '/api/public/v1/keys': typeof ApiPublicV1KeysRoute
   '/api/public/v1/openapi.json': typeof ApiPublicV1OpenapiDotjsonRoute
+  '/api/public/v2/changes': typeof ApiPublicV2ChangesRoute
+  '/api/public/v2/health': typeof ApiPublicV2HealthRoute
+  '/api/public/v2/keys': typeof ApiPublicV2KeysRoute
+  '/api/public/v2/openapi.json': typeof ApiPublicV2OpenapiDotjsonRoute
   '/api/public/v1/datasets/metadata': typeof ApiPublicV1DatasetsMetadataRoute
+  '/api/public/v1/export/$format': typeof ApiPublicV1ExportFormatRoute
+  '/api/public/v2/datasets/metadata': typeof ApiPublicV2DatasetsMetadataRoute
+  '/api/public/v2/export/$format': typeof ApiPublicV2ExportFormatRoute
   '/api/public/v1/projects/': typeof ApiPublicV1ProjectsIndexRoute
+  '/api/public/v2/projects/': typeof ApiPublicV2ProjectsIndexRoute
   '/api/public/v1/projects/$projectId/activity': typeof ApiPublicV1ProjectsProjectIdActivityRoute
   '/api/public/v1/projects/$projectId/repos': typeof ApiPublicV1ProjectsProjectIdReposRoute
   '/api/public/v1/projects/$projectId/sources': typeof ApiPublicV1ProjectsProjectIdSourcesRoute
+  '/api/public/v2/projects/$projectId/activity': typeof ApiPublicV2ProjectsProjectIdActivityRoute
+  '/api/public/v2/projects/$projectId/repos': typeof ApiPublicV2ProjectsProjectIdReposRoute
+  '/api/public/v2/projects/$projectId/sources': typeof ApiPublicV2ProjectsProjectIdSourcesRoute
   '/api/public/v1/projects/$projectId/': typeof ApiPublicV1ProjectsProjectIdIndexRoute
+  '/api/public/v2/projects/$projectId/': typeof ApiPublicV2ProjectsProjectIdIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -1252,6 +1385,7 @@ export interface FileRouteTypes {
     | '/ask'
     | '/blog'
     | '/community'
+    | '/data-export'
     | '/deepdive'
     | '/disclaimer'
     | '/ecosystem'
@@ -1284,6 +1418,7 @@ export interface FileRouteTypes {
     | '/deck'
     | '/divergence'
     | '/explorer'
+    | '/exports'
     | '/github'
     | '/graph'
     | '/index'
@@ -1373,12 +1508,24 @@ export interface FileRouteTypes {
     | '/api/public/v1/health'
     | '/api/public/v1/keys'
     | '/api/public/v1/openapi.json'
+    | '/api/public/v2/changes'
+    | '/api/public/v2/health'
+    | '/api/public/v2/keys'
+    | '/api/public/v2/openapi.json'
     | '/api/public/v1/datasets/metadata'
+    | '/api/public/v1/export/$format'
+    | '/api/public/v2/datasets/metadata'
+    | '/api/public/v2/export/$format'
     | '/api/public/v1/projects/'
+    | '/api/public/v2/projects/'
     | '/api/public/v1/projects/$projectId/activity'
     | '/api/public/v1/projects/$projectId/repos'
     | '/api/public/v1/projects/$projectId/sources'
+    | '/api/public/v2/projects/$projectId/activity'
+    | '/api/public/v2/projects/$projectId/repos'
+    | '/api/public/v2/projects/$projectId/sources'
     | '/api/public/v1/projects/$projectId/'
+    | '/api/public/v2/projects/$projectId/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -1387,6 +1534,7 @@ export interface FileRouteTypes {
     | '/ask'
     | '/blog'
     | '/community'
+    | '/data-export'
     | '/deepdive'
     | '/disclaimer'
     | '/ecosystem'
@@ -1418,6 +1566,7 @@ export interface FileRouteTypes {
     | '/deck'
     | '/divergence'
     | '/explorer'
+    | '/exports'
     | '/github'
     | '/graph'
     | '/index'
@@ -1507,12 +1656,24 @@ export interface FileRouteTypes {
     | '/api/public/v1/health'
     | '/api/public/v1/keys'
     | '/api/public/v1/openapi.json'
+    | '/api/public/v2/changes'
+    | '/api/public/v2/health'
+    | '/api/public/v2/keys'
+    | '/api/public/v2/openapi.json'
     | '/api/public/v1/datasets/metadata'
+    | '/api/public/v1/export/$format'
+    | '/api/public/v2/datasets/metadata'
+    | '/api/public/v2/export/$format'
     | '/api/public/v1/projects'
+    | '/api/public/v2/projects'
     | '/api/public/v1/projects/$projectId/activity'
     | '/api/public/v1/projects/$projectId/repos'
     | '/api/public/v1/projects/$projectId/sources'
+    | '/api/public/v2/projects/$projectId/activity'
+    | '/api/public/v2/projects/$projectId/repos'
+    | '/api/public/v2/projects/$projectId/sources'
     | '/api/public/v1/projects/$projectId'
+    | '/api/public/v2/projects/$projectId'
   id:
     | '__root__'
     | '/'
@@ -1522,6 +1683,7 @@ export interface FileRouteTypes {
     | '/ask'
     | '/blog'
     | '/community'
+    | '/data-export'
     | '/deepdive'
     | '/disclaimer'
     | '/ecosystem'
@@ -1554,6 +1716,7 @@ export interface FileRouteTypes {
     | '/_dashboard/deck'
     | '/_dashboard/divergence'
     | '/_dashboard/explorer'
+    | '/_dashboard/exports'
     | '/_dashboard/github'
     | '/_dashboard/graph'
     | '/_dashboard/index'
@@ -1643,12 +1806,24 @@ export interface FileRouteTypes {
     | '/api/public/v1/health'
     | '/api/public/v1/keys'
     | '/api/public/v1/openapi.json'
+    | '/api/public/v2/changes'
+    | '/api/public/v2/health'
+    | '/api/public/v2/keys'
+    | '/api/public/v2/openapi.json'
     | '/api/public/v1/datasets/metadata'
+    | '/api/public/v1/export/$format'
+    | '/api/public/v2/datasets/metadata'
+    | '/api/public/v2/export/$format'
     | '/api/public/v1/projects/'
+    | '/api/public/v2/projects/'
     | '/api/public/v1/projects/$projectId/activity'
     | '/api/public/v1/projects/$projectId/repos'
     | '/api/public/v1/projects/$projectId/sources'
+    | '/api/public/v2/projects/$projectId/activity'
+    | '/api/public/v2/projects/$projectId/repos'
+    | '/api/public/v2/projects/$projectId/sources'
     | '/api/public/v1/projects/$projectId/'
+    | '/api/public/v2/projects/$projectId/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -1659,6 +1834,7 @@ export interface RootRouteChildren {
   AskRoute: typeof AskRoute
   BlogRoute: typeof BlogRoute
   CommunityRoute: typeof CommunityRoute
+  DataExportRoute: typeof DataExportRoute
   DeepdiveRoute: typeof DeepdiveRoute
   DisclaimerRoute: typeof DisclaimerRoute
   EcosystemRoute: typeof EcosystemRoute
@@ -1731,12 +1907,24 @@ export interface RootRouteChildren {
   ApiPublicV1HealthRoute: typeof ApiPublicV1HealthRoute
   ApiPublicV1KeysRoute: typeof ApiPublicV1KeysRoute
   ApiPublicV1OpenapiDotjsonRoute: typeof ApiPublicV1OpenapiDotjsonRoute
+  ApiPublicV2ChangesRoute: typeof ApiPublicV2ChangesRoute
+  ApiPublicV2HealthRoute: typeof ApiPublicV2HealthRoute
+  ApiPublicV2KeysRoute: typeof ApiPublicV2KeysRoute
+  ApiPublicV2OpenapiDotjsonRoute: typeof ApiPublicV2OpenapiDotjsonRoute
   ApiPublicV1DatasetsMetadataRoute: typeof ApiPublicV1DatasetsMetadataRoute
+  ApiPublicV1ExportFormatRoute: typeof ApiPublicV1ExportFormatRoute
+  ApiPublicV2DatasetsMetadataRoute: typeof ApiPublicV2DatasetsMetadataRoute
+  ApiPublicV2ExportFormatRoute: typeof ApiPublicV2ExportFormatRoute
   ApiPublicV1ProjectsIndexRoute: typeof ApiPublicV1ProjectsIndexRoute
+  ApiPublicV2ProjectsIndexRoute: typeof ApiPublicV2ProjectsIndexRoute
   ApiPublicV1ProjectsProjectIdActivityRoute: typeof ApiPublicV1ProjectsProjectIdActivityRoute
   ApiPublicV1ProjectsProjectIdReposRoute: typeof ApiPublicV1ProjectsProjectIdReposRoute
   ApiPublicV1ProjectsProjectIdSourcesRoute: typeof ApiPublicV1ProjectsProjectIdSourcesRoute
+  ApiPublicV2ProjectsProjectIdActivityRoute: typeof ApiPublicV2ProjectsProjectIdActivityRoute
+  ApiPublicV2ProjectsProjectIdReposRoute: typeof ApiPublicV2ProjectsProjectIdReposRoute
+  ApiPublicV2ProjectsProjectIdSourcesRoute: typeof ApiPublicV2ProjectsProjectIdSourcesRoute
   ApiPublicV1ProjectsProjectIdIndexRoute: typeof ApiPublicV1ProjectsProjectIdIndexRoute
+  ApiPublicV2ProjectsProjectIdIndexRoute: typeof ApiPublicV2ProjectsProjectIdIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -1788,6 +1976,13 @@ declare module '@tanstack/react-router' {
       path: '/community'
       fullPath: '/community'
       preLoaderRoute: typeof CommunityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/data-export': {
+      id: '/data-export'
+      path: '/data-export'
+      fullPath: '/data-export'
+      preLoaderRoute: typeof DataExportRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/deepdive': {
@@ -2019,6 +2214,13 @@ declare module '@tanstack/react-router' {
       path: '/explorer'
       fullPath: '/explorer'
       preLoaderRoute: typeof DashboardExplorerRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/_dashboard/exports': {
+      id: '/_dashboard/exports'
+      path: '/exports'
+      fullPath: '/exports'
+      preLoaderRoute: typeof DashboardExportsRouteImport
       parentRoute: typeof DashboardRoute
     }
     '/_dashboard/github': {
@@ -2637,6 +2839,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicV1OpenapiDotjsonRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/v2/changes': {
+      id: '/api/public/v2/changes'
+      path: '/api/public/v2/changes'
+      fullPath: '/api/public/v2/changes'
+      preLoaderRoute: typeof ApiPublicV2ChangesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/v2/health': {
+      id: '/api/public/v2/health'
+      path: '/api/public/v2/health'
+      fullPath: '/api/public/v2/health'
+      preLoaderRoute: typeof ApiPublicV2HealthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/v2/keys': {
+      id: '/api/public/v2/keys'
+      path: '/api/public/v2/keys'
+      fullPath: '/api/public/v2/keys'
+      preLoaderRoute: typeof ApiPublicV2KeysRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/v2/openapi.json': {
+      id: '/api/public/v2/openapi.json'
+      path: '/api/public/v2/openapi.json'
+      fullPath: '/api/public/v2/openapi.json'
+      preLoaderRoute: typeof ApiPublicV2OpenapiDotjsonRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/v1/datasets/metadata': {
       id: '/api/public/v1/datasets/metadata'
       path: '/api/public/v1/datasets/metadata'
@@ -2644,11 +2874,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicV1DatasetsMetadataRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/v1/export/$format': {
+      id: '/api/public/v1/export/$format'
+      path: '/api/public/v1/export/$format'
+      fullPath: '/api/public/v1/export/$format'
+      preLoaderRoute: typeof ApiPublicV1ExportFormatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/v1/projects/': {
       id: '/api/public/v1/projects/'
       path: '/api/public/v1/projects'
       fullPath: '/api/public/v1/projects/'
       preLoaderRoute: typeof ApiPublicV1ProjectsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/v2/datasets/metadata': {
+      id: '/api/public/v2/datasets/metadata'
+      path: '/api/public/v2/datasets/metadata'
+      fullPath: '/api/public/v2/datasets/metadata'
+      preLoaderRoute: typeof ApiPublicV2DatasetsMetadataRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/v2/export/$format': {
+      id: '/api/public/v2/export/$format'
+      path: '/api/public/v2/export/$format'
+      fullPath: '/api/public/v2/export/$format'
+      preLoaderRoute: typeof ApiPublicV2ExportFormatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/v2/projects/': {
+      id: '/api/public/v2/projects/'
+      path: '/api/public/v2/projects'
+      fullPath: '/api/public/v2/projects/'
+      preLoaderRoute: typeof ApiPublicV2ProjectsIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/public/v1/projects/$projectId/': {
@@ -2679,6 +2937,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicV1ProjectsProjectIdSourcesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/v2/projects/$projectId/': {
+      id: '/api/public/v2/projects/$projectId/'
+      path: '/api/public/v2/projects/$projectId'
+      fullPath: '/api/public/v2/projects/$projectId/'
+      preLoaderRoute: typeof ApiPublicV2ProjectsProjectIdIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/v2/projects/$projectId/activity': {
+      id: '/api/public/v2/projects/$projectId/activity'
+      path: '/api/public/v2/projects/$projectId/activity'
+      fullPath: '/api/public/v2/projects/$projectId/activity'
+      preLoaderRoute: typeof ApiPublicV2ProjectsProjectIdActivityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/v2/projects/$projectId/repos': {
+      id: '/api/public/v2/projects/$projectId/repos'
+      path: '/api/public/v2/projects/$projectId/repos'
+      fullPath: '/api/public/v2/projects/$projectId/repos'
+      preLoaderRoute: typeof ApiPublicV2ProjectsProjectIdReposRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/v2/projects/$projectId/sources': {
+      id: '/api/public/v2/projects/$projectId/sources'
+      path: '/api/public/v2/projects/$projectId/sources'
+      fullPath: '/api/public/v2/projects/$projectId/sources'
+      preLoaderRoute: typeof ApiPublicV2ProjectsProjectIdSourcesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -2698,6 +2984,7 @@ interface DashboardRouteChildren {
   DashboardDeckRoute: typeof DashboardDeckRoute
   DashboardDivergenceRoute: typeof DashboardDivergenceRoute
   DashboardExplorerRoute: typeof DashboardExplorerRoute
+  DashboardExportsRoute: typeof DashboardExportsRoute
   DashboardGithubRoute: typeof DashboardGithubRoute
   DashboardGraphRoute: typeof DashboardGraphRoute
   DashboardChar91indexChar93Route: typeof DashboardChar91indexChar93Route
@@ -2748,6 +3035,7 @@ const DashboardRouteChildren: DashboardRouteChildren = {
   DashboardDeckRoute: DashboardDeckRoute,
   DashboardDivergenceRoute: DashboardDivergenceRoute,
   DashboardExplorerRoute: DashboardExplorerRoute,
+  DashboardExportsRoute: DashboardExportsRoute,
   DashboardGithubRoute: DashboardGithubRoute,
   DashboardGraphRoute: DashboardGraphRoute,
   DashboardChar91indexChar93Route: DashboardChar91indexChar93Route,
@@ -2808,6 +3096,7 @@ const rootRouteChildren: RootRouteChildren = {
   AskRoute: AskRoute,
   BlogRoute: BlogRoute,
   CommunityRoute: CommunityRoute,
+  DataExportRoute: DataExportRoute,
   DeepdiveRoute: DeepdiveRoute,
   DisclaimerRoute: DisclaimerRoute,
   EcosystemRoute: EcosystemRoute,
@@ -2881,16 +3170,32 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicV1HealthRoute: ApiPublicV1HealthRoute,
   ApiPublicV1KeysRoute: ApiPublicV1KeysRoute,
   ApiPublicV1OpenapiDotjsonRoute: ApiPublicV1OpenapiDotjsonRoute,
+  ApiPublicV2ChangesRoute: ApiPublicV2ChangesRoute,
+  ApiPublicV2HealthRoute: ApiPublicV2HealthRoute,
+  ApiPublicV2KeysRoute: ApiPublicV2KeysRoute,
+  ApiPublicV2OpenapiDotjsonRoute: ApiPublicV2OpenapiDotjsonRoute,
   ApiPublicV1DatasetsMetadataRoute: ApiPublicV1DatasetsMetadataRoute,
+  ApiPublicV1ExportFormatRoute: ApiPublicV1ExportFormatRoute,
+  ApiPublicV2DatasetsMetadataRoute: ApiPublicV2DatasetsMetadataRoute,
+  ApiPublicV2ExportFormatRoute: ApiPublicV2ExportFormatRoute,
   ApiPublicV1ProjectsIndexRoute: ApiPublicV1ProjectsIndexRoute,
+  ApiPublicV2ProjectsIndexRoute: ApiPublicV2ProjectsIndexRoute,
   ApiPublicV1ProjectsProjectIdActivityRoute:
     ApiPublicV1ProjectsProjectIdActivityRoute,
   ApiPublicV1ProjectsProjectIdReposRoute:
     ApiPublicV1ProjectsProjectIdReposRoute,
   ApiPublicV1ProjectsProjectIdSourcesRoute:
     ApiPublicV1ProjectsProjectIdSourcesRoute,
+  ApiPublicV2ProjectsProjectIdActivityRoute:
+    ApiPublicV2ProjectsProjectIdActivityRoute,
+  ApiPublicV2ProjectsProjectIdReposRoute:
+    ApiPublicV2ProjectsProjectIdReposRoute,
+  ApiPublicV2ProjectsProjectIdSourcesRoute:
+    ApiPublicV2ProjectsProjectIdSourcesRoute,
   ApiPublicV1ProjectsProjectIdIndexRoute:
     ApiPublicV1ProjectsProjectIdIndexRoute,
+  ApiPublicV2ProjectsProjectIdIndexRoute:
+    ApiPublicV2ProjectsProjectIdIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

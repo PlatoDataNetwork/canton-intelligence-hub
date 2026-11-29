@@ -3,3 +3,4 @@
 - Dashboard content lives under the pathless `_dashboard` layout; `dashboard-path.ts` translates canonical root URLs and original legacy renderer keys so all dashboard navigation stays prefix-free.
 - Keep `/app` and `/app/$` as compatibility redirects, public `/feed/<slug>` readers unchanged, `/community` on the website and dashboard Community at `/social`; this preserves shared links and distinct website content.
 - `/overview` is the dashboard entry while `/` stays the public home page; determine dashboard header/mobile context from the matched layout, never from a URL prefix.
+- Terminal Data Exports lives at `/exports` (old `/app/data-export` maps there via `dashboardHref`) because public `/data-export` already owns that URL; `/api-docs` and Terminal `/api` both render the shared `ApiDocs`.

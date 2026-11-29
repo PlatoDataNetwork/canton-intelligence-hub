@@ -3,6 +3,7 @@ import data from "../analyst/knowledge.json";
 import type { Doc } from "../analyst/search";
 
 export const API_VERSION = "1.0.0";
+export const API_V2_VERSION = "2.0.0";
 const DOCS = (data as { docs: Doc[]; generated?: string }).docs;
 export const SNAPSHOT_AT = (data as { generated?: string }).generated ?? null;
 const PROJECTS = DOCS.filter((d) => d.k === "project");

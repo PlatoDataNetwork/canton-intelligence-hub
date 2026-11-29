@@ -44,7 +44,8 @@ describe("navKey", () => {
     expect(NAV_GROUPS.find(([g]) => g === "Signals & Events")?.[1]).toEqual([
       ["signal", "Signals"], ["calendar", "Calendar"], ["social", "Social"], ["seo", "Analytics"],
     ]);
-    for (const [, items] of NAV_GROUPS) {
+    for (const [name, items] of NAV_GROUPS) {
+      if (name === "Data & API") continue; // Data Exports was explicitly requested beside API (3 items)
       const group = "";
       expect(items.length % 2, `${group}${items.length} items`).toBe(0);
     }
@@ -54,7 +55,7 @@ describe("navKey", () => {
     const research = NAV_GROUPS.find(([g]) => g === "Research")?.[1] ?? [];
     const data = NAV_GROUPS.find(([g]) => g === "Data & API")?.[1] ?? [];
     expect(research).toContainEqual(["method", "Methodology"]);
-    expect(data).toEqual([["coverage", "Sources"], ["api", "API"]]);
+    expect(data).toEqual([["coverage", "Sources"], ["api", "API"], ["exports", "Data Exports"]]);
   });
 
   it("maps every other page to its own section", () => {
