@@ -1,5 +1,9 @@
 # Roadmap
 
+## Live Analytics deployment health
+- [x] Add a data-free public health probe and an Overview status that verifies the exact Analytics forwarding fix and a successful dated data read on canton.w3ai.io.
+- [ ] Confirm the live check turns healthy after Vercel deploys this version; the current live domain still serves the previous deployment.
+
 ## Longer Signal Feed articles
 - [x] Read the full original article instead of related-story cards and target 600–800 words when the source supports it, without padding.
 - [x] Expand existing short Infiniti articles in the one-minute processor, preserve their publication dates and verify fresh read-back; the first three now contain 750, 658 and 610 words. Publish to activate continued automatic expansion on the live schedule.

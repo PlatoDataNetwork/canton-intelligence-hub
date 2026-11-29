@@ -10,6 +10,31 @@ export type BotricBundle = {
 let cache: { at: number; data: BotricBundle } | null = null;
 const TTL = 10 * 60 * 1000;
 
+export async function fetchExternalBotric(
+  proxyUrl: string | undefined,
+  secret: string | undefined,
+  fetcher: typeof fetch = fetch,
+): Promise<BotricBundle | null> {
+  if (!proxyUrl || !secret) return null;
+  const target = new URL(proxyUrl);
+  if (target.protocol !== "https:") throw new Error("Analytics proxy address is invalid");
+  const response = await fetcher(`${target.origin}/api/public/botric-proxy`, {
+    headers: { "X-AI-Proxy-Secret": secret, Accept: "application/json" },
+    redirect: "manual",
+  });
+  if (!response.ok) throw new Error(`Analytics data request failed [${response.status}]`);
+  return await response.json() as BotricBundle;
+}
+
+export async function readBotricForHost(): Promise<BotricBundle> {
+  if (!process.env["LOVABLE_API_KEY"] || !process.env["UDC_BOTRIC_API_KEY"]) {
+    const external = await fetchExternalBotric(process.env["AI_PROXY_URL"], process.env["AI_PROXY_SECRET"]);
+    if (external) return external;
+    throw new Error("Analytics connection is not configured on this host");
+  }
+  return loadBotric();
+}
+
 export async function loadBotric(): Promise<BotricBundle> {
   if (cache && Date.now() - cache.at < TTL) return cache.data;
   const lk = process.env["LOVABLE_API_KEY"];

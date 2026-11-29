@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { fetchExternalBotric } from "./botric.functions";
+import { fetchExternalBotric } from "./botric.server";
 
 describe("external Analytics forwarding", () => {
   it("reuses the configured secure proxy origin without sending credentials elsewhere", async () => {

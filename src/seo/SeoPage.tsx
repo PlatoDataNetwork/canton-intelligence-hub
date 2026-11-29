@@ -2,7 +2,7 @@
 import { useState, type ReactNode } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
-import { getBotric, type BotricBundle } from "./botric.functions";
+import { getBotric, getLiveAnalyticsHealth, type BotricBundle } from "./botric.functions";
 import "./seo.css";
 
 const ENG: Record<string, string> = { perplexity: "Perplexity", google_ai_overview: "AI Overview", gemini: "Gemini", gpt: "ChatGPT", anthropic: "Claude" };
@@ -82,10 +82,26 @@ function Body({ tab, d, go }: { tab: Tab; d: BotricBundle; go: (t: Tab) => void 
   }
 }
 
+function LiveDeploymentHealth() {
+  const check = useServerFn(getLiveAnalyticsHealth);
+  const q = useQuery({ queryKey: ["live-analytics-health"], queryFn: () => check(), staleTime: 60_000, refetchOnWindowFocus: true });
+  const health = q.data;
+  return <section className={`seo-health ${health?.active ? "is-active" : ""}`} aria-live="polite">
+    <div>
+      <b>Live-site deployment</b>
+      <span className="seo-health-status">{q.isLoading ? "Checking canton.w3ai.io…" : health?.active ? "Analytics fix active on Vercel" : "Latest Vercel deployment needed"}</span>
+      <p>{health?.detail ?? "Checking the live domain for the Analytics connection fix."}</p>
+      {health && <small>Checked {new Date(health.checkedAt).toLocaleString("en-US")}{health.dataFetchedAt ? ` · Analytics data ${new Date(health.dataFetchedAt).toLocaleString("en-US")}` : ""}</small>}
+    </div>
+    <button className="chip" type="button" onClick={() => void q.refetch()} disabled={q.isFetching}>{q.isFetching ? "Checking…" : "Check again"}</button>
+  </section>;
+}
+
 function Overview({ d, go }: { d: BotricBundle; go: (t: Tab) => void }) {
   const v = d.visibility ?? {}, a = d.audit ?? {}, g = d.ga4?.overview ?? {}, s = d.gsc?.summaryKpis ?? {};
   const sov = d.competitors?.overview?.shareOfVoice;
   return <div className="seo-grid">
+    <LiveDeploymentHealth />
     <div className="seo-grid g5">
       <Kpi l="AI mention rate" v={`${v.mentionRate ?? "—"}%`} s={`${v.promptsTested ?? 0} prompts · 5 engines`} />
       <Kpi l="Share of voice" v={`${sov?.pct ?? "—"}%`} s={`Rank #${d.competitors?.overview?.rank?.position ?? "—"} of ${d.competitors?.overview?.rank?.of ?? "—"}`} />
