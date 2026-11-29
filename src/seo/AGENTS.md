@@ -1,1 +1,2 @@
-- The /seo dashboard page reads Botric (AI visibility, audit, GA4, Search Console) server-side via the udc_botric connector in src/seo/botric.functions.ts, cached 10 minutes; Botric already syncs GA4/GSC so no separate Google connectors are needed.
+- The /seo dashboard page reads Botric (AI visibility, audit, GA4, Search Console) server-side via the udc_botric connector in src/seo/botric.server.ts, cached 10 minutes; Botric already syncs GA4/GSC so no separate Google connectors are needed.
+- External hosts without connector credentials reuse AI_PROXY_URL and AI_PROXY_SECRET to call authenticated /api/public/botric-proxy; never expose either secret to browsers or bypass the proxy token check.
