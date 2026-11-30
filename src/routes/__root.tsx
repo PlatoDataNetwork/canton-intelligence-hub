@@ -96,7 +96,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:description", content: "Canton Signals — research and analytics across the Canton ecosystem" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
+      { name: "twitter:site", content: "@infinitisignals" },
+      { name: "theme-color", content: "#0b0b0c", media: "(prefers-color-scheme: dark)" },
+      { name: "theme-color", content: "#f6f6f2", media: "(prefers-color-scheme: light)" },
     ],
     links: [
       {
@@ -109,8 +111,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" },
       { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
       { rel: "icon", href: "/favicon.png", type: "image/png" },
+      { rel: "alternate", type: "application/rss+xml", title: "Canton Signals — Signal Feed", href: "https://canton.w3ai.io/rss.xml" },
     ],
     scripts: [
+      { type: "application/ld+json", children: JSON.stringify(SITE_SCHEMA) },
       { async: true, src: "https://www.googletagmanager.com/gtm.js?id=GTM-KN58V8VP" },
       {
         children:
@@ -124,11 +128,35 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   errorComponent: ErrorComponent,
 });
 
+const SITE_URL = "https://canton.w3ai.io";
+const SITE_SCHEMA = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization", "@id": `${SITE_URL}/#organization`, name: "Canton Signals", legalName: "Infiniti Markets LLC",
+      url: SITE_URL, logo: `${SITE_URL}/favicon.png`, email: "Infiniiti@w3ai.io",
+      contactPoint: { "@type": "ContactPoint", contactType: "customer support", email: "Infiniiti@w3ai.io", availableLanguage: "English" },
+      sameAs: ["https://www.linkedin.com/company/infinitimarkets/", "https://x.com/infinitisignals", "https://t.me/infinitimarkets", "https://www.facebook.com/share/1FdPnhs9EP/"],
+    },
+    {
+      "@type": "WebSite", "@id": `${SITE_URL}/#website`, name: "Canton Signals", url: SITE_URL, inLanguage: "en",
+      description: "Free, open intelligence on every project building on the Canton Network: registry, GitHub activity, signals and research.",
+      publisher: { "@id": `${SITE_URL}/#organization` },
+      potentialAction: { "@type": "SearchAction", target: `${SITE_URL}/search?q={search_term_string}`, "query-input": "required name=search_term_string" },
+    },
+  ],
+};
+/** Pages that publish their own canonical link in head(). */
+const OWN_CANONICAL = (path: string) => path === "/video" || path === "/deepdive" || path.startsWith("/feed/");
+
 function RootShell({ children }: { children: ReactNode }) {
+  const { pathname } = useLocation();
+  const clean = pathname.replace(/\/+$/, "") || "/";
   return (
     <html lang="en">
       <head>
         <HeadContent />
+        {!OWN_CANONICAL(clean) && <link rel="canonical" href={SITE_URL + (clean === "/" ? "/" : clean)} />}
       </head>
       <body>
         {children}

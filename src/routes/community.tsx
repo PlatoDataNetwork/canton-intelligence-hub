@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { SiteLayout, meta } from "@/components/site/SiteLayout";
 
 export const Route = createFileRoute("/community")({
-  head: () => meta("Community — Canton Signals", "Join the Canton Signals community: follow the feed, ask the analyst, suggest projects and share research."),
+  head: () => meta("Canton Signals Community — Build Canton Intelligence Together", "Join the Canton Signals community: follow the Signal Feed, ask the Agent, suggest new Canton projects and share open research with other builders."),
   component: Community,
 });
 
@@ -29,7 +29,7 @@ function Community() {
           {WAYS.map(([t, d, href], i) => (
             <a className="site-card" key={t} href={href}>
               <span className="site-num">0{i + 1}</span>
-              <h3>{t}</h3>
+              <h2 className="site-h3">{t}</h2>
               <p>{d}</p>
               <span className="site-read">Open →</span>
             </a>

@@ -8,7 +8,7 @@ import SNAPSHOT from "@/lib/published-intel-snapshot";
 import { mergeFeedItems, watchFeedItems } from "@/lib/feed-refresh";
 
 export const Route = createFileRoute("/blog")({
-  head: () => meta("Blog — Canton Signals", "Every Canton Signals article and briefing in one place: Canton Network news, registry-company updates and sourced briefings."),
+  head: () => meta("Canton Signals Blog — Canton Network News and Briefings", "Every Canton Signals article and briefing in one place: Canton Network news, registry-company updates and sourced briefings."),
   component: Blog,
 });
 

@@ -19,8 +19,8 @@ const researchQuery = queryOptions({
   staleTime: 60 * 60_000,
 });
 
-const T = "Research — Canton Signals";
-const D = "Published long-form research on the Canton Network and institutional tokenization.";
+const T = "Canton Network Research and Deep Dives — Canton Signals";
+const D = "Long-form research on the Canton Network, institutional tokenization, ecosystem companies and the CIPX index, written and sourced by Canton Signals.";
 export const Route = createFileRoute("/_dashboard/research/")({
   head: () => ({ meta: [{ title: T }, { name: "description", content: D }, { property: "og:title", content: T }, { property: "og:description", content: D }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }, { property: "og:image", content: "https://canton.w3ai.io/og-image.jpg?v=5" }, { name: "twitter:image", content: "https://canton.w3ai.io/og-image.jpg?v=5" }] }),
   ssr: false,

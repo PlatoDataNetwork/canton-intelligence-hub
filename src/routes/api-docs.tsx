@@ -8,8 +8,8 @@ import { saveKey, useSavedKey } from "@/components/site/api-key-store";
 export const Route = createFileRoute("/api-docs")({
   head: () =>
     meta(
-      "API — Canton Signals",
-      "Canton Open Intelligence API and MCP server: projects, sources, repos, activity and changes. Free API key, instant.",
+      "Canton Signals API — Open Canton Network Data and MCP Server",
+      "Free Canton Open Intelligence API and MCP server: projects, sources, repositories, signals, activity and changes, with an instant free API key.",
     ),
   component: () => <ApiDocs />,
 });

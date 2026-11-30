@@ -17,6 +17,30 @@ const errorMiddleware = createMiddleware().server(async ({ next }) => {
   }
 });
 
+// Baseline security headers on the public hosts. Skipped on the editor preview, which is framed by Lovable.
+const SECURITY_HEADERS: Record<string, string> = {
+  "Content-Security-Policy": "upgrade-insecure-requests; frame-ancestors 'self'; base-uri 'self'; object-src 'none'",
+  "X-Frame-Options": "SAMEORIGIN",
+  "X-Content-Type-Options": "nosniff",
+  "Referrer-Policy": "strict-origin-when-cross-origin",
+  "Permissions-Policy": "camera=(), microphone=(), geolocation=(), payment=()",
+};
+const securityHeadersMiddleware = createMiddleware().server(async ({ next, request }) => {
+  const result = await next();
+  const host = new URL(request.url).hostname;
+  if (/^(id-preview--|preview--)|lovableproject\.com$|^localhost$|^127\./.test(host)) return result;
+  const type = result.response.headers.get("content-type") ?? "";
+  if (!type.includes("text/html")) return result;
+  try {
+    for (const [k, v] of Object.entries(SECURITY_HEADERS)) if (!result.response.headers.has(k)) result.response.headers.set(k, v);
+    return result;
+  } catch {
+    const headers = new Headers(result.response.headers);
+    for (const [k, v] of Object.entries(SECURITY_HEADERS)) if (!headers.has(k)) headers.set(k, v);
+    return { ...result, response: new Response(result.response.body, { status: result.response.status, statusText: result.response.statusText, headers }) };
+  }
+});
+
 // Start installs this automatically when src/start.ts is absent; defining the
 // file opts out, so re-add it explicitly to keep server functions protected
 // from cross-site requests.
@@ -40,6 +64,6 @@ const attachAuth = createMiddleware({ type: "function" }).client(async ({ next }
 });
 
 export const startInstance = createStart(() => ({
-  requestMiddleware: [errorMiddleware, csrfMiddleware],
+  requestMiddleware: [errorMiddleware, csrfMiddleware, securityHeadersMiddleware],
   functionMiddleware: [attachAuth],
 }));

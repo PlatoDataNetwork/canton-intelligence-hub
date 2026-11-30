@@ -1,0 +1,13 @@
+{
+  "name": "Canton Signals",
+  "provider": "Infiniti Markets LLC",
+  "price": "free",
+  "capabilities": [
+    { "name": "Project Registry", "url": "https://canton.w3ai.io/registry", "description": "Every Canton ecosystem project with links, categories and evidence." },
+    { "name": "Signal Feed", "url": "https://canton.w3ai.io/signal", "description": "Sourced Canton Network news and hourly Infiniti Briefings." },
+    { "name": "Research", "url": "https://canton.w3ai.io/research", "description": "Long-form research, company deep dives and white papers." },
+    { "name": "CIPX Index", "url": "https://canton.w3ai.io/cipx-index", "description": "Daily-rebalanced Canton token index anchored 50% in Canton Coin." },
+    { "name": "Public API and MCP server", "url": "https://canton.w3ai.io/api-docs", "description": "REST v1/v2 endpoints and an MCP server with a free API key." },
+    { "name": "Data Exports", "url": "https://canton.w3ai.io/data-export", "description": "Download Canton datasets as JSON or CSV." }
+  ]
+}

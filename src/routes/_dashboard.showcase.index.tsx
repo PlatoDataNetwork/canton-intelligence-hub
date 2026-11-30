@@ -46,9 +46,9 @@ const showcaseQuery = queryOptions({
 });
 
 const T = "Canton Showcase — Canton Signals";
-const D = "Every Canton ecosystem company, profiled from its own website and directory listing.";
+const D = "Every Canton ecosystem company profiled from its own website and directory listing, with links to its code, social channels and research.";
 export const Route = createFileRoute("/_dashboard/showcase/")({
-  head: () => ({ meta: [{ title: T }, { name: "description", content: D }, { property: "og:title", content: T }, { property: "og:description", content: D }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }] }),
+  head: () => ({ meta: [{ title: T }, { name: "description", content: D }, { property: "og:title", content: T }, { property: "og:description", content: D }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }, { property: "og:image", content: "https://canton.w3ai.io/og-image.jpg?v=5" }, { name: "twitter:image", content: "https://canton.w3ai.io/og-image.jpg?v=5" }] }),
   ssr: false,
   loader: ({ context }) => context.queryClient.ensureQueryData(showcaseQuery),
   component: ShowcasePage,

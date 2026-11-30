@@ -7,7 +7,7 @@ export const Route = createFileRoute('/_dashboard/overview')({
     { property: 'og:title', content: 'Ecosystem Overview — Canton Signals' },
     { property: 'og:description', content: 'Explore current Canton ecosystem figures, adoption evidence and developer activity.' },
     { property: 'og:type', content: 'website' },
-    { name: 'twitter:card', content: 'summary_large_image' },
+    { name: 'twitter:card', content: 'summary_large_image' }, { property: "og:image", content: "https://canton.w3ai.io/og-image.jpg?v=5" }, { name: "twitter:image", content: "https://canton.w3ai.io/og-image.jpg?v=5" },
   ] }),
   component: () => null,
 });

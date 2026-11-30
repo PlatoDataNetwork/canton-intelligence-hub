@@ -27,8 +27,8 @@ const libraryQuery = queryOptions({
 export const Route = createFileRoute("/_dashboard/whitepapers/")({
   head: () => ({
     meta: [
-      { title: "Whitepapers — Canton Signals" },
-      { name: "description", content: "Canton research and white papers from Canton and registry companies, with PDF downloads and original sources." },
+      { title: "Canton Network Whitepapers Library — Canton Signals" },
+      { name: "description", content: "Canton research and white papers from Canton and registry companies, collected in one library with full text, summaries and original sources." },
       { property: "og:title", content: "Whitepapers — Canton Signals" },
       { property: "og:description", content: "Canton research and white papers from Canton and registry companies, with PDF downloads and original sources." },
       { property: "og:type", content: "website" },

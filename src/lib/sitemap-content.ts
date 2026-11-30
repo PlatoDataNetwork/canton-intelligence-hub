@@ -7,7 +7,8 @@ export const SITEMAP_PAGE_SIZE = 1000;
 export const SITEMAP_PAGE_PATHS = [
   "/", "/video", "/deepdive", "/about", "/cipx-index", "/research", "/community", "/disclaimer", "/api-docs", "/signal", "/blog",
   "/overview", "/registry", "/showcase", "/whitepapers", "/calendar", "/backtest", "/search", "/social", "/rewards", "/index",
-  "/developers", "/validators", "/api",
+  "/developers", "/validators", "/api", "/adoption", "/analyst", "/coverage", "/data-export", "/deck", "/divergence", "/explorer",
+  "/exports", "/github", "/graph", "/network", "/universe", "/roadmap", "/method", "/seo",
 ] as const;
 
 const escapeXml = (value: string) => value.replace(

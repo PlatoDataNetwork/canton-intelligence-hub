@@ -4,7 +4,7 @@ import { SiteLayout, meta } from "@/components/site/SiteLayout";
 export const Route = createFileRoute("/disclaimer")({
   head: () =>
     meta(
-      "Disclaimer — Canton Signals",
+      "Disclaimer and Attribution Policy — Canton Signals",
       "Canton Signals is informational only: not financial advice, AI-assisted research, public sources with attribution, and how to request a correction or removal.",
     ),
   component: Disclaimer,

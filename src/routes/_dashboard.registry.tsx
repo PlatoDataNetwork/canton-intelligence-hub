@@ -29,7 +29,7 @@ export const Route = createFileRoute("/_dashboard/registry")({
     for (const k of ["q", "src", "role", "util", "tag", "stage", "sort"] as const) { const v = str(s[k]); if (v) o[k] = v; }
     return o;
   },
-  head: () => ({ meta: [{ title: T }, { name: "description", content: D }, { property: "og:title", content: T }, { property: "og:description", content: D }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }] }),
+  head: () => ({ meta: [{ title: T }, { name: "description", content: D }, { property: "og:title", content: T }, { property: "og:description", content: D }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }, { property: "og:image", content: "https://canton.w3ai.io/og-image.jpg?v=5" }, { name: "twitter:image", content: "https://canton.w3ai.io/og-image.jpg?v=5" }] }),
   ssr: false,
   loader: ({ context }) => {
     void context.queryClient.prefetchQuery(spotQuery);

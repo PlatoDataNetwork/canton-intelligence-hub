@@ -338,7 +338,7 @@ html[data-theme=light] .site .brand-orb > circle { fill-opacity: .5; }
 .site-tool { font: 600 17px Inter, system-ui, sans-serif !important; letter-spacing: -.01em; }
 .site-args { margin-top: 14px; font: 500 11px Inter, system-ui, sans-serif; letter-spacing: .06em; color: var(--s-ink2); text-transform: uppercase; }
 .site-block { border: 1px solid var(--s-line); background: var(--s-panel); border-radius: 14px; padding: 24px 26px; }
-.site-block h3 { font-size: 18px; letter-spacing: -.02em; margin: 0; }
+.site-block h3, .site-h3 { font-size: 18px; letter-spacing: -.02em; margin: 0; font-weight: 600; }
 .site-block p { color: var(--s-ink2); font-size: 15px; line-height: 1.7; margin: 10px 0 0; }
 .site-code { margin-top: 28px; font: 500 12.5px/1.8 Inter, system-ui, sans-serif; background: var(--s-panel); border: 1px solid var(--s-line); border-radius: 14px; padding: 20px 22px; overflow-x: auto; white-space: pre; color: var(--s-ink2); }
 
@@ -872,3 +872,8 @@ html[data-theme=light] { --dx-accent-ink: #ffffff; }
 .dx-btn-quiet:disabled { opacity: .4; }
 .dx-card-on { border-color: var(--s-accent); }
 .dx-check { accent-color: var(--s-accent); }
+
+/* Home FAQ */
+.site-faq { display: grid; gap: 18px; margin: 24px 0; }
+.site-faq dt { font-weight: 600; font-size: 17px; color: var(--foreground); }
+.site-faq dd { margin: 6px 0 0; color: var(--muted-foreground); line-height: 1.6; }

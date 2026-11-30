@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { SiteLayout, meta } from "@/components/site/SiteLayout";
 
 export const Route = createFileRoute("/about")({
-  head: () => meta("About — Canton Signals", "Why we are building free, open, sourced intelligence for the Canton Network community — and every tool we publish: the project registry, GitHub analytics, the Intelligence feed, the Canton Index, the 3D Canton Universe and long-form research."),
+  head: () => meta("About Canton Signals — Open Intelligence for the Canton Network", "Why Infiniti Markets builds free, sourced intelligence for the Canton Network: the Project Registry, GitHub analytics, Signal Feed, CIPX and research."),
   component: About,
 });
 

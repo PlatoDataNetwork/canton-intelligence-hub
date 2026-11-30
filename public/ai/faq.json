@@ -1,0 +1,9 @@
+{
+  "faq": [
+    { "question": "What is Canton Signals?", "answer": "Canton Signals is a free, open intelligence site for the Canton Network. It maps more than 750 ecosystem projects, tracks their public GitHub code and publishes sourced news briefings and research." },
+    { "question": "What is the Canton Network?", "answer": "The Canton Network is a privacy-enabled public blockchain built for regulated finance, where banks, exchanges and asset managers tokenize and settle real-world assets such as treasuries, funds and equities." },
+    { "question": "Who publishes Canton Signals?", "answer": "Canton Signals is owned and published by Infiniti Markets LLC. Every article links back to its original source, and correction or rights requests go to Infiniiti@w3ai.io." },
+    { "question": "Is Canton Signals free to use?", "answer": "Yes. The Project Registry, Signal Feed, research library and a public API with a free key are open to everyone, with no paywall and no account required to read." },
+    { "question": "What is the CIPX Index?", "answer": "CIPX, the Canton Index Protocol, is a daily-rebalanced reference basket that holds Canton Coin at 50% and screened Canton ecosystem tokens at the other 50%." }
+  ]
+}

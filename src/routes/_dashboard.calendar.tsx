@@ -26,7 +26,7 @@ export const Route = createFileRoute("/_dashboard/calendar")({
     { property: "og:title", content: "Canton Calendar — Official events & network schedule" },
     { property: "og:description", content: "Official Canton Foundation and Canton Network schedules, confirmed and tentative plans, event details and calendar exports." },
     { property: "og:type", content: "website" },
-    { name: "twitter:card", content: "summary_large_image" },
+    { name: "twitter:card", content: "summary_large_image" }, { property: "og:image", content: "https://canton.w3ai.io/og-image.jpg?v=5" }, { name: "twitter:image", content: "https://canton.w3ai.io/og-image.jpg?v=5" },
   ] }),
   ssr: false,
   component: CalendarPage,

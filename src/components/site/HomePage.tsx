@@ -24,6 +24,15 @@ const PILLARS = [
   ["09", "Canton Calendar", "Official Canton events, network upgrades and community gatherings, with dates from the official calendars."],
 ];
 
+/** Visible home FAQ; the home route publishes the same questions as FAQPage data. */
+export const HOME_FAQ: Array<[string, string]> = [
+  ["What is Canton Signals?", "Canton Signals is a free, open intelligence site for the Canton Network. It maps more than 750 ecosystem projects, tracks their public GitHub code and publishes sourced news briefings and research."],
+  ["What is the Canton Network?", "The Canton Network is a privacy-enabled public blockchain built for regulated finance, where banks, exchanges and asset managers tokenize and settle real-world assets such as treasuries, funds and equities."],
+  ["Who publishes Canton Signals?", "Canton Signals is owned and published by Infiniti Markets LLC. Every article links back to its original source, and correction or rights requests go to Infiniiti@w3ai.io."],
+  ["Is Canton Signals free to use?", "Yes. The Project Registry, Signal Feed, research library and a public API with a free key are open to everyone, with no paywall and no account required to read."],
+  ["What is the CIPX Index?", "CIPX, the Canton Index Protocol, is a daily-rebalanced reference basket that holds Canton Coin at 50% and screened Canton ecosystem tokens at the other 50%."],
+];
+
 /** The Home page body; `/video` renders it with the intro video already open. */
 export function HomePage({ video = false, videoSrc, videoShareUrl }: { video?: boolean; videoSrc?: string | undefined; videoShareUrl?: string | undefined }) {
   const navigate = useNavigate();
@@ -33,12 +42,14 @@ export function HomePage({ video = false, videoSrc, videoShareUrl }: { video?: b
       <section className="site-hero">
         <picture className={`site-hero-image${imageReady ? ' ready' : ''}`} aria-hidden="true">
           <source media="(max-width: 720px)" type="image/webp" srcSet={MOBILE_HERO.srcSet} sizes="100vw" />
-          <img {...DESKTOP_HERO} alt="" loading="eager" decoding="async" fetchPriority="high"
+          <img {...DESKTOP_HERO} alt="Canton Signals infinity mark over a dark network background" loading="eager" decoding="async" fetchPriority="high"
             onLoad={() => setImageReady(true)} ref={(image) => { if (image?.complete && image.naturalWidth > 0) setImageReady(true); }} />
         </picture>
         <div>
           <span className="site-badge"><i className="site-dot" /> Open to Everyone. Free Forever.</span>
-          <h1 className="site-h1">Canton Signals<br /><em>Network Index Protocol</em></h1>
+          {video
+            ? <h1 className="site-h1">Canton Signals <br /><em>Intro Video</em></h1>
+            : <h1 className="site-h1">Canton Signals <br /><em>Network Index Protocol</em></h1>}
           <p className="site-lead">
             Canton is where the world's institutions are quietly putting real assets on-chain. Canton Signals turns that ecosystem into something anyone can explore, understand and build on.
           </p>
@@ -79,6 +90,20 @@ export function HomePage({ video = false, videoSrc, videoShareUrl }: { video?: b
             ))}
           </div>
         </div>
+      </section>
+
+      <section className="site-sec" aria-labelledby="home-faq">
+        <div className="site-eyebrow">Questions</div>
+        <h2 className="site-h2" id="home-faq">Frequently asked questions</h2>
+        <dl className="site-faq">
+          {HOME_FAQ.map(([q, a]) => (
+            <div key={q}><dt>{q}</dt><dd>{a}</dd></div>
+          ))}
+        </dl>
+        <p className="site-p">
+          Sources: the <a href="https://www.canton.network/" target="_blank" rel="noopener noreferrer">Canton Network</a> and the{" "}
+          <a href="https://canton.foundation/" target="_blank" rel="noopener noreferrer">Canton Foundation</a> official websites.
+        </p>
       </section>
 
       <section className="site-sec">

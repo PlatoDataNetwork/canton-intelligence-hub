@@ -1,0 +1,37 @@
+# Canton Signals — full reference
+
+> Canton Signals (https://canton.w3ai.io) is a free, open intelligence site for the Canton Network, owned and published by Infiniti Markets LLC. Contact: Infiniiti@w3ai.io.
+
+## What the site covers
+
+Canton Signals maps the Canton Network ecosystem in one place. The Project Registry lists 764 projects merged from the official Canton directory, the independent Canton Wiki and CCTools. Each project links to its website, social channels and GitHub organisations. Canton Signals tracks 11,908 public GitHub repositories and has identified 2,280 developers from commit history.
+
+The Signal Feed gathers news from the Canton Network, the Canton Foundation and registry companies. Stories are rewritten as factual briefings, and every one links to its original source. Infiniti Briefings summarise the most important signals of each hour.
+
+The research library holds long-form reports and company deep dives, plus white papers from Canton and registry companies. The Canton Calendar lists official events and network upgrades.
+
+## CIPX Index
+
+CIPX, the Canton Index Protocol, is a daily-rebalanced reference basket. Canton Coin holds 50% of the basket and screened Canton ecosystem tokens hold the other 50%. The methodology, constituents and backtests are public at https://canton.w3ai.io/cipx-index and https://canton.w3ai.io/whitepapers/canton-index-protocol.
+
+## API
+
+The Canton Open Intelligence API offers v1 and v2 REST endpoints for projects, sources, repositories, activity, changes and signals, plus an MCP server for AI agents. A free key is issued instantly at https://canton.w3ai.io/api-docs.
+
+## Frequently asked questions
+
+### What is Canton Signals?
+A free, open intelligence site for the Canton Network that maps ecosystem projects, tracks public GitHub code and publishes sourced news and research.
+
+### What is the Canton Network?
+A privacy-enabled public blockchain built for regulated finance, where institutions tokenize and settle real-world assets such as treasuries, funds and equities. Official site: https://www.canton.network/
+
+### Who publishes Canton Signals?
+Infiniti Markets LLC. Correction and rights requests go to Infiniiti@w3ai.io.
+
+### Is it free?
+Yes. Reading, the public API key and data exports are free.
+
+## Disclaimer
+
+Canton Signals is informational only and is not financial advice. See https://canton.w3ai.io/disclaimer.

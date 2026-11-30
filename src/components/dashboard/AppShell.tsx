@@ -37,6 +37,26 @@ export function isNativePath(pathname: string) {
   return NATIVE_PAGES.has(p) || p.startsWith("signal/") || p.startsWith("feed/") || p.startsWith("signals-v2/") || p.startsWith("developers/") || p.startsWith("asset/") || p.startsWith("intelligence/") || p.startsWith("sip-");
 }
 
+const NAV_LABELS = new Map(NAV_GROUPS.flatMap(([, items]) => items));
+const PAGE_HEADINGS: Record<string, string> = { "": "Canton Ecosystem Overview", backtest: "CIPX Basket Backtesting", "cipx-index": "CIPX Index", index: "CIPX Index", whitepapers: "Canton Network Whitepapers", research: "Canton Network Research", showcase: "Canton Company Showcase", calendar: "Canton Calendar", registry: "Canton Project Registry" };
+
+/** Fallback main heading for crawlers: shown only until the page renders its own H1. */
+function PageHeading({ pageKey }: { pageKey: string }) {
+  const [own, setOwn] = useState(false);
+  useEffect(() => {
+    const check = () => setOwn(document.querySelectorAll(".ci-main h1:not(.ci-fallback-h1)").length > 0);
+    check();
+    const observer = new MutationObserver(check);
+    const root = document.querySelector(".ci-main");
+    if (root) observer.observe(root, { childList: true, subtree: true });
+    return () => observer.disconnect();
+  }, [pageKey]);
+  if (own) return null;
+  const seg = pageKey.split(/[/?]/)[0] ?? "";
+  const text = PAGE_HEADINGS[seg] ?? `${NAV_LABELS.get(seg) ?? seg.replace(/-/g, " ")} — Canton Signals`;
+  return <h1 className="ci-fallback-h1 sr-only">{text}</h1>;
+}
+
 /** Dashboard layout: native React sidebar, native pages, and the legacy view for pages not yet ported. */
 export function AppShell({ children }: { children: ReactNode }) {
   const router = useRouter();
@@ -149,6 +169,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       </nav>
       <div className="ci-scrim" onClick={() => setMobileOpen(false)} />
       <div className="ci-main">
+        <PageHeading pageKey={active} />
         <div className="ci-tape"><ConstituentPricingOverlay><TickerTape /></ConstituentPricingOverlay><MarketAlertsBell /></div>
         {legacyOn && <div ref={hostRef} className="ci-page ci-host" onClick={onHostClick} style={{ display: native ? "none" : undefined }}>
           {current.split('?')[0] === 'github' && <GithubRefresh refresh={async () => { if (!window.refreshGithubStats) throw new Error('GitHub is still loading'); await window.refreshGithubStats(); }} />}
