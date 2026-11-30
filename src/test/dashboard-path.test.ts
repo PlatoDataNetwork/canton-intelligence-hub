@@ -35,3 +35,9 @@ describe("prefix-free dashboard addresses", () => {
     expect(dashboardHref("/app/index-compare")).toBe("/index");
   });
 });
+
+import { dashboardHref as _h, dashboardKey as _k } from "@/lib/dashboard-path";
+describe("registry company addresses", () => {
+  it("links company pages under /registry", () => { expect(_h("#/project/1a1z?tab=github")).toBe("/registry/1a1z?tab=github"); });
+  it("renders /registry/{id} as the company page", () => { expect(_k("/registry/1a1z")).toBe("project/1a1z"); expect(_k("/registry")).toBe("registry"); });
+});

@@ -35,7 +35,7 @@ export function ProjectCard({ focus, onClose }: { focus: Focus; onClose: () => v
         {focus.logo ? <ResponsiveImage src={focus.logo} alt="" width={22} height={22} loading="eager" /> : <span className="owa-card-ph">{focus.name[0]}</span>}
         <b>{focus.name}</b>
       </button>
-      <a href={`/project/${encodeURIComponent(focus.id)}`} target="_blank" rel="noopener noreferrer" tabIndex={hidden ? 0 : -1}>Explore →</a>
+      <a href={`/registry/${encodeURIComponent(focus.id)}`} target="_blank" rel="noopener noreferrer" tabIndex={hidden ? 0 : -1}>Explore →</a>
     </div>
     <div ref={ref} className={`owa-card${flipped ? " flipped" : ""}`}>
       <div className="owa-card-inner">
@@ -48,7 +48,7 @@ export function ProjectCard({ focus, onClose }: { focus: Focus; onClose: () => v
             </div>
           </div>
           <p className="owa-card-sum">{focus.summary || "No registry summary yet — ask the Agent below."}</p>
-          <a className="owa-card-explore" href={`/project/${encodeURIComponent(focus.id)}`} target="_blank" rel="noopener noreferrer" tabIndex={flipped ? -1 : 0}>Explore Project →</a>
+          <a className="owa-card-explore" href={`/registry/${encodeURIComponent(focus.id)}`} target="_blank" rel="noopener noreferrer" tabIndex={flipped ? -1 : 0}>Explore Project →</a>
         </div>
         <div className="owa-card-face owa-card-back" aria-hidden={!flipped}>
           <b>All links</b>

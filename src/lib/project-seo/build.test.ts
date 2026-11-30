@@ -4,8 +4,8 @@ import { buildProjectSeo, clip } from "./build";
 const base = { id: "acme", name: "Acme", descriptions: [{ text: "Acme builds custody rails on Canton." }] };
 
 describe("buildProjectSeo", () => {
-  it("points the page at its /project/{id} address", () => {
-    expect(buildProjectSeo(base).url).toBe("https://canton.w3ai.io/project/acme");
+  it("points the page at its /registry/{id} address", () => {
+    expect(buildProjectSeo(base).url).toBe("https://canton.w3ai.io/registry/acme");
   });
   it("adds SoftwareSourceCode only when a GitHub link exists", () => {
     const types = (p: Parameters<typeof buildProjectSeo>[0]) =>

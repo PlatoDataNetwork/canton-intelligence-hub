@@ -24,7 +24,7 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
     'houdini-swap': { id: 'houdini-swap', note: 'LOCK — Houdini Swap' },
     'monerium': { id: 'monerium-eur-money-2', note: 'EURe — Monerium EUR emoney' },
   };
-  const TABS = [['brief', 'Intelligence'], ['github', 'GitHub'], ['market', 'Market'], ['web', 'Web'], ['social', 'Social'], ['evidence', 'Evidence & sources'], ['analyst', 'Analyst']];
+  const TABS = [['brief', 'Intelligence'], ['github', 'GitHub'], ['market', 'Market'], ['web', 'Web'], ['social', 'Social'], ['evidence', 'Evidence & sources']];
   const cache = { web: new Map(), market: new Map(), chart: new Map() };
   const selectedAssets = {};
   let assetCatalog;

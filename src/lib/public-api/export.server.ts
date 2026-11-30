@@ -39,7 +39,7 @@ export async function collectExport(request: Request, opts: ReturnType<typeof pa
           const p = findProject(summary.project_id);
           if (!p) continue;
           const data = silo === "registry" ? projectDetail(p) : silo === "sources" ? { ...summary, sources: projectSources(p) } : { ...summary, accounts: projectRepos(p) };
-          const r = record(silo, { ...data, id: p.id, title: p.title, url: `https://canton.w3ai.io/project/${p.id}` });
+          const r = record(silo, { ...data, id: p.id, title: p.title, url: `https://canton.w3ai.io/registry/${p.id}` });
           r.source_urls = projectSources(p).map(s => s.url).filter(s => /^https?:\/\//.test(s));
           all.push(r);
         }

@@ -17,13 +17,16 @@ export const Route = createFileRoute("/_dashboard/$")({
     const splat = params._splat ?? "";
     const to = MOVED[splat];
     if (to) throw redirect({ to, replace: true });
+    // Company pages live at /registry/{id}; old /project/{id} links redirect permanently.
+    const old = /^project\/([^/]+)\/?$/.exec(splat);
+    if (old?.[1]) throw redirect({ href: "/registry/" + old[1], statusCode: 301 });
     // Unknown addresses must answer 404, not an empty dashboard page with status 200.
     const seg = splat.replace(/\/+$/, "").split("/")[0] ?? "";
     if (!KNOWN.has(seg) && !seg.startsWith("sip-") && !(seg in MOVED)) throw notFound();
   },
   // Registry company pages get their own title, description and Schema.org data; a failed lookup falls back to the generic tags.
   loader: async ({ params }) => {
-    const m = /^project\/([^/]+)\/?$/.exec(params._splat ?? "");
+    const m = /^registry\/([^/]+)\/?$/.exec(params._splat ?? "");
     if (!m?.[1]) return { projectSeo: null };
     try {
       return { projectSeo: await getProjectSeo({ data: { id: decodeURIComponent(m[1]) } }) };

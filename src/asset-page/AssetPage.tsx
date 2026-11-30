@@ -204,7 +204,7 @@ export function AssetPage({ id, embedded = false }: { id: string; embedded?: boo
         <p className="as-about">{snap?.desc || strip(coin.data?.description?.en || "").slice(0, 600) || cand.connection || "Public token of a Canton registry project."}</p>
         {cand.connection && <p className="as-muted">Canton link: {cand.connection}{cand.source && <> · <a href={cand.source} target="_blank" rel="noreferrer">source ↗</a></>}</p>}
         <div className="as-links">
-          {cand.pid && <a className="primary" href={`/project/${cand.pid}`}>Registry profile</a>}
+          {cand.pid && <a className="primary" href={`/registry/${cand.pid}`}>Registry profile</a>}
           {snap?.showcase && <a href={`/research/${snap.showcase}`}>Showcase</a>}
           {links.map((l) => <a key={l.u} href={l.u} target="_blank" rel="noreferrer">{l.l} ↗</a>)}
         </div></section>

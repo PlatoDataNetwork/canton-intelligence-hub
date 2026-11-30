@@ -3,7 +3,7 @@ import registry from "../../public/canton/data/registry.json";
 import { urlSetXml } from "@/lib/sitemap-content";
 
 const PATHS = (registry as { projects: { id: string }[] }).projects
-  .map((p) => `/project/${encodeURIComponent(p.id)}`);
+  .map((p) => `/registry/${encodeURIComponent(p.id)}`);
 
 export const Route = createFileRoute("/sitemap-registry.xml")({
   server: {

@@ -41,7 +41,7 @@ export function clip(text: string, max: number): string {
 }
 
 export function buildProjectSeo(p: RegistryProject): ProjectSeo {
-  const url = `${SITE}/project/${encodeURIComponent(p.id)}`;
+  const url = `${SITE}/registry/${encodeURIComponent(p.id)}`;
   const raw = p.descriptions?.find((d) => d.text?.trim())?.text || p.tagline?.text || `${p.name} in the Canton Network ecosystem.`;
   const description = clip(raw, 160);
   const links = (p.links ?? []).filter((l) => typeof l.url === "string" && /^https:\/\//.test(l.url));
