@@ -1,0 +1,1 @@
+- Registry company pages (`/project/{id}`) get title, description and Schema.org JSON-LD from `src/lib/project-seo/` via a server function in the `_dashboard.$` loader, so the large registry snapshot never ships to the browser; publish only facts present in the snapshot.

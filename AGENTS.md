@@ -81,4 +81,3 @@ use the editor.
 - Site search (header box + /app/search) queries the Algolia "canton" index from the browser with a search-only key (src/lib/algolia.ts); re-index offline with scripts/algolia-sync.mjs after registry, research or intel-snapshot refreshes.
 - Public v1 API: see src/lib/public-api/AGENTS.md.
 
-- Registry company pages (`/project/{id}`) get title, description and Schema.org JSON-LD from `src/lib/project-seo/` via a server function in the `_dashboard.$` loader, so the large registry snapshot never ships to the browser; publish only facts present in the snapshot.
