@@ -1,0 +1,1 @@
+ALTER TABLE public.site_captures ADD COLUMN image_data text, ADD COLUMN image_type text;

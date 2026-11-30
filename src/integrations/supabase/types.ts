@@ -1535,6 +1535,42 @@ export type Database = {
           },
         ]
       }
+      site_captures: {
+        Row: {
+          attempted_at: string
+          captured_at: string | null
+          image_data: string | null
+          image_type: string | null
+          image_url: string | null
+          last_error: string | null
+          meta: Json
+          project_id: string
+          url: string
+        }
+        Insert: {
+          attempted_at?: string
+          captured_at?: string | null
+          image_data?: string | null
+          image_type?: string | null
+          image_url?: string | null
+          last_error?: string | null
+          meta?: Json
+          project_id: string
+          url: string
+        }
+        Update: {
+          attempted_at?: string
+          captured_at?: string | null
+          image_data?: string | null
+          image_type?: string | null
+          image_url?: string | null
+          last_error?: string | null
+          meta?: Json
+          project_id?: string
+          url?: string
+        }
+        Relationships: []
+      }
       social_posts: {
         Row: {
           body: string

@@ -288,6 +288,20 @@
       "when": 1795954796120,
       "tag": "0040_narrow_analytics_snapshot_read",
       "breakpoints": true
+    },
+    {
+      "idx": 41,
+      "version": "7",
+      "when": 1796053549741,
+      "tag": "0041_create_site_captures",
+      "breakpoints": true
+    },
+    {
+      "idx": 42,
+      "version": "7",
+      "when": 1796053573687,
+      "tag": "0042_site_captures_image_data",
+      "breakpoints": true
     }
   ]
 }

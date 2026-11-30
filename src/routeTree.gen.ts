@@ -129,6 +129,8 @@ import { Route as ApiPublicResearchRouteImport } from './routes/api/public/resea
 import { Route as ApiPublicResearchSearchRouteImport } from './routes/api/public/research-search'
 import { Route as ApiPublicResearchSuggestRouteImport } from './routes/api/public/research-suggest'
 import { Route as ApiPublicSignalsRouteImport } from './routes/api/public/signals'
+import { Route as ApiPublicSiteCaptureRouteImport } from './routes/api/public/site-capture'
+import { Route as ApiPublicSiteCaptureImageRouteImport } from './routes/api/public/site-capture-image'
 import { Route as ApiPublicSocialPublishRouteImport } from './routes/api/public/social-publish'
 import { Route as ApiPublicWhitepaperPdfRouteImport } from './routes/api/public/whitepaper-pdf'
 import { Route as ApiPublicAiProxySplatRouteImport } from './routes/api/public/ai-proxy/$'
@@ -776,6 +778,17 @@ const ApiPublicSignalsRoute = ApiPublicSignalsRouteImport.update({
   path: '/api/public/signals',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicSiteCaptureRoute = ApiPublicSiteCaptureRouteImport.update({
+  id: '/api/public/site-capture',
+  path: '/api/public/site-capture',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicSiteCaptureImageRoute =
+  ApiPublicSiteCaptureImageRouteImport.update({
+    id: '/api/public/site-capture-image',
+    path: '/api/public/site-capture-image',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiPublicSocialPublishRoute = ApiPublicSocialPublishRouteImport.update({
   id: '/api/public/social-publish',
   path: '/api/public/social-publish',
@@ -1058,6 +1071,8 @@ export interface FileRoutesByFullPath {
   '/api/public/research-search': typeof ApiPublicResearchSearchRoute
   '/api/public/research-suggest': typeof ApiPublicResearchSuggestRoute
   '/api/public/signals': typeof ApiPublicSignalsRoute
+  '/api/public/site-capture': typeof ApiPublicSiteCaptureRoute
+  '/api/public/site-capture-image': typeof ApiPublicSiteCaptureImageRoute
   '/api/public/social-publish': typeof ApiPublicSocialPublishRoute
   '/api/public/whitepaper-pdf': typeof ApiPublicWhitepaperPdfRoute
   '/cip-media/': typeof DashboardCipMediaIndexRoute
@@ -1209,6 +1224,8 @@ export interface FileRoutesByTo {
   '/api/public/research-search': typeof ApiPublicResearchSearchRoute
   '/api/public/research-suggest': typeof ApiPublicResearchSuggestRoute
   '/api/public/signals': typeof ApiPublicSignalsRoute
+  '/api/public/site-capture': typeof ApiPublicSiteCaptureRoute
+  '/api/public/site-capture-image': typeof ApiPublicSiteCaptureImageRoute
   '/api/public/social-publish': typeof ApiPublicSocialPublishRoute
   '/api/public/whitepaper-pdf': typeof ApiPublicWhitepaperPdfRoute
   '/cip-media': typeof DashboardCipMediaIndexRoute
@@ -1363,6 +1380,8 @@ export interface FileRoutesById {
   '/api/public/research-search': typeof ApiPublicResearchSearchRoute
   '/api/public/research-suggest': typeof ApiPublicResearchSuggestRoute
   '/api/public/signals': typeof ApiPublicSignalsRoute
+  '/api/public/site-capture': typeof ApiPublicSiteCaptureRoute
+  '/api/public/site-capture-image': typeof ApiPublicSiteCaptureImageRoute
   '/api/public/social-publish': typeof ApiPublicSocialPublishRoute
   '/api/public/whitepaper-pdf': typeof ApiPublicWhitepaperPdfRoute
   '/_dashboard/cip-media/': typeof DashboardCipMediaIndexRoute
@@ -1517,6 +1536,8 @@ export interface FileRouteTypes {
     | '/api/public/research-search'
     | '/api/public/research-suggest'
     | '/api/public/signals'
+    | '/api/public/site-capture'
+    | '/api/public/site-capture-image'
     | '/api/public/social-publish'
     | '/api/public/whitepaper-pdf'
     | '/cip-media/'
@@ -1668,6 +1689,8 @@ export interface FileRouteTypes {
     | '/api/public/research-search'
     | '/api/public/research-suggest'
     | '/api/public/signals'
+    | '/api/public/site-capture'
+    | '/api/public/site-capture-image'
     | '/api/public/social-publish'
     | '/api/public/whitepaper-pdf'
     | '/cip-media'
@@ -1821,6 +1844,8 @@ export interface FileRouteTypes {
     | '/api/public/research-search'
     | '/api/public/research-suggest'
     | '/api/public/signals'
+    | '/api/public/site-capture'
+    | '/api/public/site-capture-image'
     | '/api/public/social-publish'
     | '/api/public/whitepaper-pdf'
     | '/_dashboard/cip-media/'
@@ -1934,6 +1959,8 @@ export interface RootRouteChildren {
   ApiPublicResearchSearchRoute: typeof ApiPublicResearchSearchRoute
   ApiPublicResearchSuggestRoute: typeof ApiPublicResearchSuggestRoute
   ApiPublicSignalsRoute: typeof ApiPublicSignalsRoute
+  ApiPublicSiteCaptureRoute: typeof ApiPublicSiteCaptureRoute
+  ApiPublicSiteCaptureImageRoute: typeof ApiPublicSiteCaptureImageRoute
   ApiPublicSocialPublishRoute: typeof ApiPublicSocialPublishRoute
   ApiPublicWhitepaperPdfRoute: typeof ApiPublicWhitepaperPdfRoute
   ApiPublicAiProxySplatRoute: typeof ApiPublicAiProxySplatRoute
@@ -2809,6 +2836,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicSignalsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/site-capture': {
+      id: '/api/public/site-capture'
+      path: '/api/public/site-capture'
+      fullPath: '/api/public/site-capture'
+      preLoaderRoute: typeof ApiPublicSiteCaptureRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/site-capture-image': {
+      id: '/api/public/site-capture-image'
+      path: '/api/public/site-capture-image'
+      fullPath: '/api/public/site-capture-image'
+      preLoaderRoute: typeof ApiPublicSiteCaptureImageRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/social-publish': {
       id: '/api/public/social-publish'
       path: '/api/public/social-publish'
@@ -3221,6 +3262,8 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicResearchSearchRoute: ApiPublicResearchSearchRoute,
   ApiPublicResearchSuggestRoute: ApiPublicResearchSuggestRoute,
   ApiPublicSignalsRoute: ApiPublicSignalsRoute,
+  ApiPublicSiteCaptureRoute: ApiPublicSiteCaptureRoute,
+  ApiPublicSiteCaptureImageRoute: ApiPublicSiteCaptureImageRoute,
   ApiPublicSocialPublishRoute: ApiPublicSocialPublishRoute,
   ApiPublicWhitepaperPdfRoute: ApiPublicWhitepaperPdfRoute,
   ApiPublicAiProxySplatRoute: ApiPublicAiProxySplatRoute,

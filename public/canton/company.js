@@ -314,12 +314,12 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
   function liveHtml(url, title) { const { h } = C; return canEmbed(url) ? `<div class="lv-layer" id="liveSite" hidden><div class="lv-scrim" data-close></div><aside class="lv-panel" role="dialog" aria-modal="true" aria-label="Interactive live view of ${h.esc(title)}"><button class="lv-close" data-close aria-label="Close live view">×</button><iframe data-src="${h.esc(url)}" title="Interactive live view of ${h.esc(title)}" referrerpolicy="no-referrer"></iframe></aside></div>` : ''; }
   function websiteHtml(data, url, compact) {
     const { h } = C, shot = safeUrl(data.screenshot?.url), title = data.title || h.host(url), desc = data.description || 'No meta description was published or detected.';
-    return `<div class="web-heading"><div><div class="section-label">Live web research</div><h2>${h.esc(title)}</h2><p>${h.esc(desc)}</p></div><span class="live-badge"><i></i> public capture</span></div>
+    return `<div class="web-heading"><div><div class="section-label">Live web research</div><h2>${h.esc(title)}</h2><p>${h.esc(desc)}</p></div><span class="live-badge"><i></i> ${data.stored ? 'saved capture' : 'public capture'}</span></div>
       ${shot ? `<button class="site-shot ${compact ? 'compact' : ''}" id="expandShot" aria-label="Expand website screenshot"><img src="${h.esc(shot)}" alt="Captured homepage of ${h.esc(title)}" loading="lazy"><span>Click to inspect screenshot</span></button>` : `<div class="empty-research"><p>No screenshot was returned. Metadata below is still available.</p></div>`}</div>
       <div class="web-actions">${canEmbed(url) ? '<button class="action-btn" id="toggleLive">Open interactive live view</button>' : ''}<a class="action-btn" href="${h.esc(url)}" target="_blank" rel="noopener noreferrer">Open original site ↗</a>${data.screenshot?.url ? `<a class="action-btn" href="${h.esc(data.screenshot.url)}" target="_blank" rel="noopener noreferrer">Full capture ↗</a>` : ''}</div>
       ${liveHtml(url, title)}
       <dl class="site-meta"><div><dt>Publisher</dt><dd>${h.esc(data.publisher || 'Not detected')}</dd></div><div><dt>Canonical URL</dt><dd>${data.url ? h.ext(data.url, h.host(data.url)) : h.ext(url, h.host(url))}</dd></div><div><dt>Author</dt><dd>${h.esc(data.author || 'Not detected')}</dd></div><div><dt>Published / updated</dt><dd>${h.esc((data.date || '').slice(0, 10) || 'Not detected')}</dd></div></dl>
-      <p class="src">Metadata and screenshot requested on demand from Microlink. Capture reflects the public page at request time; site claims are not independently verified.</p>
+      <p class="src">${data.stored ? `Saved homepage capture${data.capturedAt ? ' from ' + h.esc(String(data.capturedAt).slice(0, 10)) : ''}, refreshed monthly. Site claims are not independently verified.` : 'Metadata and screenshot requested on demand from Microlink. Capture reflects the public page at request time; site claims are not independently verified.'}</p>
       <dialog class="shot-dialog" id="shotDialog"><button class="dialog-close" id="closeShot" aria-label="Close screenshot">×</button><img src="${h.esc(shot)}" alt="Expanded homepage capture of ${h.esc(title)}"></dialog>`;
   }
   function bindWebsite(url) {
@@ -342,9 +342,16 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
     try {
       let entry = cache.web.get(key);
       if (!entry || Date.now() - entry.fetched > 30 * 60e3) {
-        const result = await fetchJson(`https://api.microlink.io/?url=${encodeURIComponent(url)}&screenshot=true&meta=true`, 40000);
-        if (result.status !== 'success' || !result.data) throw new Error(result.message || 'The website capture service could not read this public URL.');
-        entry = { data: result.data, fetched: Date.now() }; cache.web.set(key, entry);
+        // Saved homepage capture from the database first; live capture only if none is stored.
+        let saved = null;
+        try { saved = await fetchJson(CIH.abs(`/api/public/site-capture?id=${encodeURIComponent(C.id)}`), 45000); } catch (_) { saved = null; }
+        if (saved && saved.screenshot?.url) entry = { data: { ...saved, screenshot: { url: new URL(saved.screenshot.url, location.origin).href }, stored: true }, fetched: Date.now() };
+        else {
+          const result = await fetchJson(`https://api.microlink.io/?url=${encodeURIComponent(url)}&screenshot=true&meta=true`, 40000);
+          if (result.status !== 'success' || !result.data) throw new Error(result.message || 'The website capture service could not read this public URL.');
+          entry = { data: result.data, fetched: Date.now() };
+        }
+        cache.web.set(key, entry);
       }
       if (version !== renderVersion || !mount.isConnected) return;
       const markup = websiteHtml(entry.data, url, compact);
