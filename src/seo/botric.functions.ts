@@ -30,3 +30,9 @@ export const getLiveAnalyticsHealth = createServerFn({ method: "GET" }).handler(
     return { active: false, checkedAt, dataFetchedAt: null, detail: "The live health check could not be reached. Check the Vercel deployment and try again." };
   }
 });
+
+export const refreshBotricNow = createServerFn({ method: "POST" }).handler(async () => {
+  const { manualRefreshAnalytics } = await import("./botric-snapshot.server");
+  try { return await manualRefreshAnalytics(); }
+  catch { return { ok: false, message: "Refresh failed; the previous data is still shown." }; }
+});

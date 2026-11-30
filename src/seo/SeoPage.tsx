@@ -1,8 +1,8 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { useState, type ReactNode } from "react";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
-import { getBotric, getLiveAnalyticsHealth, type BotricBundle } from "./botric.functions";
+import { getBotric, getLiveAnalyticsHealth, refreshBotricNow, type BotricBundle } from "./botric.functions";
 import "./seo.css";
 
 const ENG: Record<string, string> = { perplexity: "Perplexity", google_ai_overview: "AI Overview", gemini: "Gemini", gpt: "ChatGPT", anthropic: "Claude" };
@@ -55,9 +55,21 @@ export function SeoPage() {
   const q = useQuery({ queryKey: ["botric"], queryFn: () => fn(), staleTime: 60 * 60_000, gcTime: 24 * 60 * 60_000 });
   const [tab, setTab] = useState<Tab>("Overview");
   const d = q.data;
+  const qc = useQueryClient();
+  const refreshFn = useServerFn(refreshBotricNow);
+  const [busy, setBusy] = useState(false);
+  const [note, setNote] = useState<string | null>(null);
+  const refresh = async () => {
+    setBusy(true); setNote(null);
+    try { const r = await refreshFn(); setNote(r.message); if (r.ok) await qc.invalidateQueries({ queryKey: ["botric"] }); }
+    catch { setNote("Refresh failed; the previous data is still shown."); }
+    finally { setBusy(false); }
+  };
   return <div className="seo">
     <h1>SEO &amp; AI Visibility</h1>
-    <div className="seo-sub">How AI assistants and search engines see {d?.workspace?.url ?? "canton.w3ai.io"} · Data from Botric{d ? ` · updated ${new Date(d.fetchedAt).toLocaleString("en-US")}` : ""}</div>
+    <div className="seo-sub">How AI assistants and search engines see {d?.workspace?.url ?? "canton.w3ai.io"} · Data from Botric{d ? ` · updated ${new Date(d.fetchedAt).toLocaleString("en-US")}` : ""}
+      {" "}<button type="button" className="seo-refresh" onClick={refresh} disabled={busy}>{busy ? "Refreshing…" : "Refresh now"}</button>
+      {note && <span className="seo-refresh-note" role="status"> {note}</span>}</div>
     <nav className="seo-tabs" role="tablist">
       {TABS.map((t) => <button key={t} role="tab" aria-selected={tab === t} onClick={() => setTab(t)}>{t}</button>)}
     </nav>

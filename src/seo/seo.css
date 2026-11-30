@@ -44,3 +44,7 @@
 .gauge{display:flex;gap:18px;align-items:center}
 .gauge svg{width:120px;height:120px;flex:none}
 .seo-scroll{overflow-x:auto}
+.seo .seo-refresh{margin-left:8px;padding:4px 12px;border:1px solid var(--line);border-radius:6px;background:transparent;color:var(--ink);font:inherit;cursor:pointer}
+.seo .seo-refresh:hover:not(:disabled){border-color:var(--ink3)}
+.seo .seo-refresh:disabled{opacity:.6;cursor:wait}
+.seo .seo-refresh-note{color:var(--ink3)}

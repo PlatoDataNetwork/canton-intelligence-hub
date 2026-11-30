@@ -70,3 +70,19 @@ export async function readAnalytics(): Promise<BotricBundle> {
     throw error;
   }
 }
+
+export const MANUAL_REFRESH_COOLDOWN_MS = 10 * 60_000;
+
+/* "Refresh now" from the public page: limited to one pull per cooldown window
+   (checked against the last attempt) so visitors cannot hammer Botric. */
+export async function manualRefreshAnalytics(): Promise<{ ok: boolean; message: string; fetchedAt?: string }> {
+  if (!process.env["SUPABASE_SERVICE_ROLE_KEY"]) return { ok: false, message: "Refreshing isn't available on this site yet." };
+  const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+  const { data } = await supabaseAdmin.from("analytics_snapshots").select("attempted_at").eq("source", SOURCE).maybeSingle();
+  const last = data?.attempted_at ? Date.parse(data.attempted_at) : 0;
+  const wait = last + MANUAL_REFRESH_COOLDOWN_MS - Date.now();
+  if (wait > 0) return { ok: false, message: `Data was refreshed moments ago. Try again in ${Math.ceil(wait / 60_000)} min.` };
+  await supabaseAdmin.from("analytics_snapshots").update({ attempted_at: new Date().toISOString() }).eq("source", SOURCE);
+  const r = await refreshAnalyticsSnapshot();
+  return r.saved ? { ok: true, message: "Data refreshed.", fetchedAt: r.fetchedAt } : { ok: false, message: "Botric returned incomplete data, so the previous data was kept." };
+}
