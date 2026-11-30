@@ -23,4 +23,13 @@ describe("fail-open, request-owned monitoring", () => {
     expect(log).toHaveBeenCalledWith(expect.stringContaining("canton_market_monitor_write_failed"));
     expect(log.mock.calls.flat().join("")).not.toContain("private credential");
   });
+  it("skips the default write silently when privileged credentials are absent", async () => {
+    const url = process.env["SUPABASE_URL"], key = process.env["SUPABASE_SERVICE_ROLE_KEY"];
+    delete process.env["SUPABASE_URL"]; delete process.env["SUPABASE_SERVICE_ROLE_KEY"];
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    const err = vi.spyOn(console, "error").mockImplementation(() => {});
+    await recordMarketMetrics([{ metric: "index_refresh_attempt", reason: "none", value: 1 }]);
+    expect(warn).not.toHaveBeenCalled(); expect(err).not.toHaveBeenCalled();
+    if (url) process.env["SUPABASE_URL"] = url; if (key) process.env["SUPABASE_SERVICE_ROLE_KEY"] = key;
+  });
 });

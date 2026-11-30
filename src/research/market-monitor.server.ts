@@ -15,9 +15,16 @@ async function writeMetrics(events: MetricEvent[]): Promise<Notification[]> {
   return Array.isArray(data) ? data as unknown as Notification[] : [];
 }
 
+export function hasPrivilegedStore(): boolean {
+  return Boolean(process.env["SUPABASE_URL"] && process.env["SUPABASE_SERVICE_ROLE_KEY"]);
+}
+
 /** Request-owned waitUntil work on Workers; bounded awaited writes elsewhere. */
 export async function recordMarketMetrics(events: MetricEvent[], store: Store = writeMetrics): Promise<void> {
   if (!events.length) return;
+  // External hosts (e.g. Vercel) intentionally lack privileged credentials; monitoring
+  // storage is optional there, so skip the write instead of erroring on every request.
+  if (store === writeMetrics && !hasPrivilegedStore()) return;
   console.info(JSON.stringify({ event: "canton_market_metrics", version: 1, metrics: events }));
   await runInBackground(async () => {
     try {
