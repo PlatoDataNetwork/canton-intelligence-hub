@@ -43,7 +43,7 @@ export const Route = createFileRoute("/_dashboard/$")({
         { property: "og:url", content: ps.url },
         { name: "twitter:card", content: "summary_large_image" }, { property: "og:image", content: "https://canton.w3ai.io/og-image.jpg?v=5" }, { name: "twitter:image", content: "https://canton.w3ai.io/og-image.jpg?v=5" },
       ],
-      scripts: [{ type: "application/ld+json", children: JSON.stringify(ps.jsonLd).replace(/</g, "\\u003c") }],
+      scripts: [{ type: "application/ld+json", children: ps.jsonLd }],
     };
     if (params._splat === 'github') return { meta: [
       { title: 'GitHub Intelligence — Canton Signals' },
