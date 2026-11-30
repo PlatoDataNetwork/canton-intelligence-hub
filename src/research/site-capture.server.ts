@@ -5,7 +5,7 @@ export const CAPTURE_FRESH_MS = 30 * 24 * 3600e3; // recapture monthly
 const RETRY_MS = 24 * 3600e3; // failed captures wait a day
 const MAX_IMAGE_BYTES = 1_500_000;
 
-export type CaptureMeta = { title?: string; description?: string; publisher?: string; author?: string; date?: string; url?: string };
+export type CaptureMeta = { title?: string | undefined; description?: string | undefined; publisher?: string | undefined; author?: string | undefined; date?: string | undefined; url?: string | undefined };
 export type StoredCapture = { project_id: string; url: string; image_url: string | null; meta: CaptureMeta; captured_at: string | null; attempted_at: string; last_error: string | null };
 
 let sites: Map<string, string> | null = null;
@@ -42,12 +42,12 @@ export async function readCapture(id: string): Promise<StoredCapture | null> {
   return (data as StoredCapture | null) ?? null;
 }
 
-export async function readCaptureImage(id: string): Promise<{ bytes: Uint8Array; type: string } | null> {
+export async function readCaptureImage(id: string): Promise<{ bytes: Uint8Array<ArrayBuffer>; type: string } | null> {
   const db = (await adminDb()) ?? (await publicDb());
   const { data } = await db.from("site_captures").select("image_data, image_type").eq("project_id", id).not("image_url", "is", null).maybeSingle();
   if (!data?.image_data) return null;
   const bin = atob(data.image_data);
-  const bytes = new Uint8Array(bin.length);
+  const bytes = new Uint8Array(new ArrayBuffer(bin.length));
   for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
   return { bytes, type: data.image_type || "image/jpeg" };
 }
