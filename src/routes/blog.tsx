@@ -37,6 +37,7 @@ function Blog() {
         <h1 className="site-h1" style={{ textAlign: "left" }}>Canton Signals Blog.</h1>
         <p className="site-p">Every article and briefing from Canton Signals, newest first. {filtered.length.toLocaleString()} articles.</p>
         <div style={{ maxWidth: 480, margin: "24px 0 28px" }}><Input type="search" placeholder="Search articles" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search articles" /></div>
+        <h2 className="sr-only">Latest Canton Signals articles</h2>
         <div className="blog-grid">
           {shown.map((r) => (
             <Link key={r.id} to="/feed/$slug" params={{ slug: feedSlug(r.title || "") }} className="intel-related-item">

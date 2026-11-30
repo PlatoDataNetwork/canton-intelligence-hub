@@ -253,10 +253,41 @@ function Audit({ d }: { d: BotricBundle }) {
   </div>;
 }
 
+/** Builds a Markdown copy of the Recommendations tab and downloads it. */
+function downloadRecsMd(r: any, d: BotricBundle) {
+  const lines: string[] = ["# Canton Signals — AI Search Recommendations", "", `Exported ${new Date().toLocaleString()}${(d as any).fetchedAt ? ` · data from ${new Date((d as any).fetchedAt).toLocaleString()}` : ""}`, ""];
+  lines.push("## Recommendations", "");
+  for (const x of r.recommendations?.recommendations ?? []) {
+    lines.push(`### ${x.action}`, "", `- Impact: ${x.impact ?? "—"}`, `- Effort: ${x.effort ?? "—"}`);
+    if (x.timeline) lines.push(`- Timeline: ${x.timeline}`);
+    lines.push("");
+    if (x.why) lines.push(x.why, "");
+    if (x.details) lines.push(x.details, "");
+    if (x.competitor_example) lines.push(`_Competitor example:_ ${x.competitor_example}`, "");
+  }
+  lines.push("## Content gaps", "");
+  for (const g of r.contentGaps?.gaps ?? []) lines.push(`- **${g.gap}** (${g.impact ?? "—"}) — ${g.why_it_matters ?? ""}`);
+  lines.push("", "## Action plan", "");
+  for (const [k, items] of Object.entries(r.actionPlan?.timeline_based_plan ?? {})) {
+    lines.push(`### ${label(k)}`, "");
+    for (const x of Array.isArray(items) ? items : []) lines.push(`- ${(x as any).action}`);
+    lines.push("");
+  }
+  const blob = new Blob([lines.join("\n")], { type: "text/markdown;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url; a.download = `canton-signals-recommendations-${new Date().toISOString().slice(0, 10)}.md`;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 30_000);
+}
+
 function Recs({ d }: { d: BotricBundle }) {
   const r = d.recs ?? {};
   const plan = r.actionPlan?.timeline_based_plan ?? {};
   return <div className="seo-grid">
+    <div style={{ display: "flex", justifyContent: "flex-end" }}>
+      <button type="button" className="seo-refresh" onClick={() => downloadRecsMd(r, d)}>Download .md</button>
+    </div>
     <Card title="Recommendations" sub={`${r.recommendations?.recommendations?.length ?? 0} actions`}><div className="seo-list">{(r.recommendations?.recommendations ?? []).map((x: any) => <div className="seo-item" key={x.recommendation_id ?? x.action}><b>{x.action}</b> <span className="chip">impact {x.impact}</span><span className="chip">effort {x.effort}</span>{x.timeline && <span className="chip">{x.timeline}</span>}<p>{x.why}</p>{x.competitor_example && <p className="seo-mut">Competitor example: {x.competitor_example}</p>}</div>)}</div></Card>
     <div className="seo-grid g2">
       <Card title="Content gaps"><div className="seo-list">{(r.contentGaps?.gaps ?? []).map((g: any) => <div className="seo-item" key={g.gap_id ?? g.gap}><b>{g.gap}</b> <span className="chip">{g.impact}</span><p>{g.why_it_matters}</p></div>)}</div></Card>

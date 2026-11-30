@@ -92,6 +92,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { title: "Canton Signals" },
       { name: "description", content: "Canton Signals — research and analytics across the Canton ecosystem" },
       { name: "author", content: "Infiniti Markets LLC" },
+      { name: "msvalidate.01", content: "DC302E7D5FFA7B0CFE00C9EA944E8F08" },
       { property: "og:title", content: "Canton Signals" },
       { property: "og:description", content: "Canton Signals — research and analytics across the Canton ecosystem" },
       { property: "og:type", content: "website" },

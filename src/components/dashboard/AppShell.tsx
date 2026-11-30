@@ -43,18 +43,25 @@ const PAGE_HEADINGS: Record<string, string> = { "": "Canton Ecosystem Overview",
 /** Fallback main heading for crawlers: shown only until the page renders its own H1. */
 function PageHeading({ pageKey }: { pageKey: string }) {
   const [own, setOwn] = useState(false);
+  const [ownH2, setOwnH2] = useState(false);
   useEffect(() => {
-    const check = () => setOwn(document.querySelectorAll(".ci-main h1:not(.ci-fallback-h1)").length > 0);
+    const check = () => {
+      setOwn(document.querySelectorAll(".ci-main h1:not(.ci-fallback-h1)").length > 0);
+      setOwnH2(document.querySelectorAll(".ci-main h2:not(.ci-fallback-h2)").length > 0);
+    };
     check();
     const observer = new MutationObserver(check);
     const root = document.querySelector(".ci-main");
     if (root) observer.observe(root, { childList: true, subtree: true });
     return () => observer.disconnect();
   }, [pageKey]);
-  if (own) return null;
   const seg = pageKey.split(/[/?]/)[0] ?? "";
   const text = PAGE_HEADINGS[seg] ?? `${NAV_LABELS.get(seg) ?? seg.replace(/-/g, " ")} — Canton Signals`;
-  return <h1 className="ci-fallback-h1 sr-only">{text}</h1>;
+  if (own && ownH2) return null;
+  return <>
+    {!own && <h1 className="ci-fallback-h1 sr-only">{text}</h1>}
+    {!ownH2 && <h2 className="ci-fallback-h2 sr-only">{text}: live data and analysis</h2>}
+  </>;
 }
 
 /** Dashboard layout: native React sidebar, native pages, and the legacy view for pages not yet ported. */

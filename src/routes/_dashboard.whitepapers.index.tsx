@@ -33,6 +33,8 @@ export const Route = createFileRoute("/_dashboard/whitepapers/")({
       { property: "og:description", content: "Canton research and white papers from Canton and registry companies, with PDF downloads and original sources." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { property: "og:image", content: "https://canton.w3ai.io/og-image.jpg?v=5" },
+      { name: "twitter:image", content: "https://canton.w3ai.io/og-image.jpg?v=5" },
     ],
   }),
   // The library is a same-origin static file, so it is loaded in the browser.
