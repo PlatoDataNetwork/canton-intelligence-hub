@@ -116,6 +116,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     ],
     scripts: [
       { type: "application/ld+json", children: JSON.stringify(SITE_SCHEMA) },
+      { defer: true, src: "https://zephyr.w3ai.io/analytics/tracker.js", "data-site-id": "wa_68d1fe5f92f7" },
       { async: true, src: "https://www.googletagmanager.com/gtm.js?id=GTM-KN58V8VP" },
       {
         children:
