@@ -1,5 +1,6 @@
 import { createFileRoute, notFound, redirect } from "@tanstack/react-router";
 import { NAV_GROUPS, NAV_ICONS, NATIVE_PAGES } from "@/components/dashboard/nav";
+import { getProjectSeo } from "@/lib/project-seo/project-seo.functions";
 import deepDives from "../../public/canton/research/deepdives-2026.json";
 
 const SITE = "https://canton.w3ai.io";
@@ -20,7 +21,30 @@ export const Route = createFileRoute("/_dashboard/$")({
     const seg = splat.replace(/\/+$/, "").split("/")[0] ?? "";
     if (!KNOWN.has(seg) && !seg.startsWith("sip-") && !(seg in MOVED)) throw notFound();
   },
-  head: ({ params }) => {
+  // Registry company pages get their own title, description and Schema.org data; a failed lookup falls back to the generic tags.
+  loader: async ({ params }) => {
+    const m = /^project\/([^/]+)\/?$/.exec(params._splat ?? "");
+    if (!m?.[1]) return { projectSeo: null };
+    try {
+      return { projectSeo: await getProjectSeo({ data: { id: decodeURIComponent(m[1]) } }) };
+    } catch {
+      return { projectSeo: null };
+    }
+  },
+  head: ({ params, loaderData }) => {
+    const ps = loaderData?.projectSeo;
+    if (ps) return {
+      meta: [
+        { title: ps.title },
+        { name: "description", content: ps.description },
+        { property: "og:title", content: ps.title },
+        { property: "og:description", content: ps.description },
+        { property: "og:type", content: "profile" },
+        { property: "og:url", content: ps.url },
+        { name: "twitter:card", content: "summary_large_image" }, { property: "og:image", content: "https://canton.w3ai.io/og-image.jpg?v=5" }, { name: "twitter:image", content: "https://canton.w3ai.io/og-image.jpg?v=5" },
+      ],
+      scripts: [{ type: "application/ld+json", children: JSON.stringify(ps.jsonLd).replace(/</g, "\\u003c") }],
+    };
     if (params._splat === 'github') return { meta: [
       { title: 'GitHub Intelligence — Canton Signals' },
       { name: 'description', content: 'Canton repository intelligence: dated commit history, contributor activity, releases and GitHub stats from the latest saved pull.' },
