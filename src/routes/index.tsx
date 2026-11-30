@@ -5,6 +5,7 @@ import { HomePage, DESKTOP_HERO, MOBILE_HERO, HOME_FAQ } from "@/components/site
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
+      { name: "msvalidate.01", content: "DC302E7D5FFA7B0CFE00C9EA944E8F08" },
       { title: "Canton Signals — Open research for the Canton Network" },
       { name: "description", content: "Free, open intelligence on every project building on the Canton Network: registry, GitHub activity, signals and research." },
       { property: "og:title", content: "Canton Signals — Open Source Network Intelligence" },
