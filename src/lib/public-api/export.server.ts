@@ -24,7 +24,7 @@ export async function collectExport(request: Request, opts: ReturnType<typeof pa
   const record = (silo: Silo, r: Row, snapshot: string | null = SNAPSHOT_AT): ExportRecord => ({
     id: text(r["id"]) || text(r["project_id"]) || text(r["url"]), silo,
     title: text(r["title"]) || text(r["name"]) || silo,
-    url: text(r["url"]) || text(r["website"]) || `https://canton.w3ai.io/app/${silo === "registry" ? "registry" : silo}`,
+    url: text(r["url"]) || text(r["website"]) || `https://canton.w3ai.io/${silo === "registry" ? "registry" : silo}`,
     content_markdown: text(r["markdown"]) || text(r["description"]) || text(r["desc"]) || JSON.stringify(r, null, 2),
     published_at: text(r["published_at"]) || null, source_urls: /^https?:\/\//.test(text(r["url"])) ? [text(r["url"])] : [], snapshot_at: snapshot, data: r,
   });
@@ -39,7 +39,7 @@ export async function collectExport(request: Request, opts: ReturnType<typeof pa
           const p = findProject(summary.project_id);
           if (!p) continue;
           const data = silo === "registry" ? projectDetail(p) : silo === "sources" ? { ...summary, sources: projectSources(p) } : { ...summary, accounts: projectRepos(p) };
-          const r = record(silo, { ...data, id: p.id, title: p.title, url: `https://canton.w3ai.io/app/registry/${p.id}` });
+          const r = record(silo, { ...data, id: p.id, title: p.title, url: `https://canton.w3ai.io/project/${p.id}` });
           r.source_urls = projectSources(p).map(s => s.url).filter(s => /^https?:\/\//.test(s));
           all.push(r);
         }
@@ -83,7 +83,7 @@ export async function collectExport(request: Request, opts: ReturnType<typeof pa
       alreadyPaged = true;
     } else if (silo === "research" || silo === "showcase") {
       const lists = await Promise.all((silo === "showcase" ? ["spotlights"] : CATALOGS).map(name => load(`/canton/research/${name}.json`)));
-      all = [...new Map(lists.flatMap(rows).map(r => [text(r["id"]), r])).values()].map(r => record(silo, { ...r, url: `https://canton.w3ai.io/app/research/${text(r["id"])}` }));
+      all = [...new Map(lists.flatMap(rows).map(r => [text(r["id"]), r])).values()].map(r => record(silo, { ...r, url: `https://canton.w3ai.io/research/${text(r["id"])}` }));
     } else if (silo === "calendar") {
       const response = await fetch(origin + "/api/public/calendar-events", { signal: AbortSignal.any([request.signal, AbortSignal.timeout(15000)]) });
       if (response.status === 503) unavailableReason = "No readable calendar snapshot is available in this project yet.";
@@ -98,7 +98,7 @@ export async function collectExport(request: Request, opts: ReturnType<typeof pa
       if (!path) throw new Error("Unknown dataset.");
       const snapshot = obj(await load(`/canton/data/${path}.json`));
       const stamp = text(snapshot["capturedAt"]) || text(snapshot["generated_at"]) || text(snapshot["generated"]) || null;
-      if (silo === "developers") all = rows(snapshot["developers"]).map(r => record(silo, { ...r, url: `https://canton.w3ai.io/app/developers/${text(r["id"])}` }, stamp));
+      if (silo === "developers") all = rows(snapshot["developers"]).map(r => record(silo, { ...r, url: `https://canton.w3ai.io/developers/${text(r["id"])}` }, stamp));
       if (silo === "network") all = [record(silo, { id: "chain-snapshot", title: "Canton Network observations", ...obj(snapshot["data"]) }, stamp)];
       if (silo === "validators") all = (Array.isArray(snapshot["validators"]) ? snapshot["validators"] : []).map((v: unknown) => {
         const a = Array.isArray(v) ? v : [];
