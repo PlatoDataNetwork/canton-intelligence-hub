@@ -1,5 +1,10 @@
 # Roadmap
 
+## Infiniti Markets feed mirror
+- [ ] Add safe incremental feed sync tracking and an API-key-protected full-row sync endpoint here.
+- [ ] Test cursor pagination and authenticated source reads.
+- [ ] Prepare the local table, five-minute puller and schedule setup for Infiniti Markets; destination changes require its own project chat.
+
 ## Plural Signals address
 - [x] Make `/signals` the canonical dashboard feed and article-reader address; update navigation, static references, metadata and sitemaps.
 - [x] Permanently redirect `/signal`, `/app/signal`, `/app/feed` and bare `/feed` while preserving public `/feed/<slug>` article URLs and query/search state.
