@@ -23,7 +23,8 @@ describe("sitemap groups", () => {
   it("keeps core pages separate and removes duplicate paths", () => {
     const xml = urlSetXml([...SITEMAP_PAGE_PATHS, "/research"]);
     expect(xml).toContain("<loc>https://canton.w3ai.io/research</loc>");
-    expect(xml).toContain("<loc>https://canton.w3ai.io/signal</loc>");
+    expect(xml).toContain("<loc>https://canton.w3ai.io/signals</loc>");
+    expect(xml).not.toContain("<loc>https://canton.w3ai.io/signal</loc>");
     expect(xml).not.toContain("/sitemap.xml</loc>");
     expect(xml.match(/<url>/g)).toHaveLength(SITEMAP_PAGE_PATHS.length);
   });

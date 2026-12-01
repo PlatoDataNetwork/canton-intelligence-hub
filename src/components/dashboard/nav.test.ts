@@ -10,13 +10,13 @@ function shapeMarks(markup: string): string[] {
 
 describe("navKey", () => {
   it("uses the new Signal address for the sidebar and article readers", () => {
-    expect(NAV_GROUPS.flatMap(([, items]) => items)).toContainEqual(["signal", "Signals"]);
-    expect(NATIVE_PAGES.has("signal")).toBe(true);
-    expect(navKey("signal/example")).toBe("signal");
+    expect(NAV_GROUPS.flatMap(([, items]) => items)).toContainEqual(["signals", "Signals"]);
+    expect(NATIVE_PAGES.has("signals")).toBe(true);
+    expect(navKey("signals/example")).toBe("signals");
   });
 
   it("draws the sidebar Signals entry with the header's broadcast-waves icon", () => {
-    expect(shapeMarks(renderToStaticMarkup(SignalsIcon))).toEqual(shapeMarks(NAV_ICONS["signal"] ?? ""));
+    expect(shapeMarks(renderToStaticMarkup(SignalsIcon))).toEqual(shapeMarks(NAV_ICONS["signals"] ?? ""));
   });
   it("keeps the menu on Showcase while a company profile is open", () => {
     expect(navKey("research/spotlight-1a1z")).toBe("showcase");
@@ -42,7 +42,7 @@ describe("navKey", () => {
       "Research", "Assistant", "Data & API",
     ]);
     expect(NAV_GROUPS.find(([g]) => g === "Signals & Events")?.[1]).toEqual([
-      ["signal", "Signals"], ["calendar", "Calendar"], ["social", "Social"], ["seo", "Analytics"],
+      ["signals", "Signals"], ["calendar", "Calendar"], ["social", "Social"], ["seo", "Analytics"],
     ]);
     for (const [name, items] of NAV_GROUPS) {
       if (name === "Data & API") continue; // Data Exports was explicitly requested beside API (3 items)

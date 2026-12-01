@@ -1,4 +1,4 @@
-import { dashboardHref } from "@/lib/dashboard-path";
+import { dashboardLocationHref } from "@/lib/dashboard-path";
 import { useEffect, useRef } from "react";
 import { useRouter } from "@tanstack/react-router";
 import { esc, hashToApp, loadLegacy } from "./LegacyMount";
@@ -10,7 +10,7 @@ declare global { interface Window { CantonFeed?: { render: (c: Record<string, un
 let reg: Promise<Reg> | null = null;
 const loadReg = (): Promise<Reg> => (reg ??= fetch("/canton/data/registry.json").then((r) => { if (!r.ok) { reg = null; throw new Error("registry"); } return r.json(); }));
 
-/** Mounts the static Signal Feed natively; story slugs map to /signal/<slug>. */
+/** Mounts the static Signal Feed natively; story slugs map to /signals/<slug>. */
 export function FeedMount({ slug }: { slug?: string }) {
   const ref = useRef<HTMLElement>(null);
   const router = useRouter();
@@ -32,7 +32,11 @@ export function FeedMount({ slug }: { slug?: string }) {
       if (!live || !window.CantonFeed) return;
       window.CantonFeed.render({
         view: el, R, P, esc, slug: slug ?? "",
-        route: (path: string) => { const next = dashboardHref(path.replace(/\/$/, "")); if (window.location.pathname !== next) window.history.replaceState(window.history.state, "", next); },
+        route: (path: string) => {
+          const href = dashboardLocationHref(path, window.location.search, window.location.hash);
+          const current = window.location.pathname + window.location.search + window.location.hash;
+          if (current !== href) window.history.replaceState(window.history.state, "", href);
+        },
         go: (h: string) => router.history.push(hashToApp(h)),
       });
       loadReg().then((full) => {

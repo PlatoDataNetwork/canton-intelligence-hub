@@ -27,7 +27,6 @@ import { Route as ProjectsRouteImport } from './routes/projects'
 import { Route as ProposalRouteImport } from './routes/proposal'
 import { Route as RssDotxmlRouteImport } from './routes/rss[.]xml'
 import { Route as SignalWaveRouteImport } from './routes/signal-wave'
-import { Route as SignalsRouteImport } from './routes/signals'
 import { Route as SitemapFeedDotxmlRouteImport } from './routes/sitemap-feed[.]xml'
 import { Route as SitemapPagesDotxmlRouteImport } from './routes/sitemap-pages[.]xml'
 import { Route as SitemapRegistryDotxmlRouteImport } from './routes/sitemap-registry[.]xml'
@@ -85,10 +84,10 @@ import { Route as DashboardIntelligenceIndexRouteImport } from './routes/_dashbo
 import { Route as DashboardIntelligenceSlugRouteImport } from './routes/_dashboard.intelligence.$slug'
 import { Route as DashboardResearchIndexRouteImport } from './routes/_dashboard.research.index'
 import { Route as DashboardShowcaseIndexRouteImport } from './routes/_dashboard.showcase.index'
-import { Route as DashboardSignalIndexRouteImport } from './routes/_dashboard.signal.index'
-import { Route as DashboardSignalSlugRouteImport } from './routes/_dashboard.signal.$slug'
 import { Route as DashboardSignalsV2IndexRouteImport } from './routes/_dashboard.signals-v2.index'
 import { Route as DashboardSignalsV2SlugRouteImport } from './routes/_dashboard.signals-v2.$slug'
+import { Route as DashboardSignalsIndexRouteImport } from './routes/_dashboard.signals.index'
+import { Route as DashboardSignalsSlugRouteImport } from './routes/_dashboard.signals.$slug'
 import { Route as DashboardSpotlightIndexRouteImport } from './routes/_dashboard.spotlight.index'
 import { Route as DashboardWhitepapersIndexRouteImport } from './routes/_dashboard.whitepapers.index'
 import { Route as ApiPublicAgentProxyRouteImport } from './routes/api/public/agent-proxy'
@@ -250,11 +249,6 @@ const RssDotxmlRoute = RssDotxmlRouteImport.update({
 const SignalWaveRoute = SignalWaveRouteImport.update({
   id: '/signal-wave',
   path: '/signal-wave',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SignalsRoute = SignalsRouteImport.update({
-  id: '/signals',
-  path: '/signals',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SitemapFeedDotxmlRoute = SitemapFeedDotxmlRouteImport.update({
@@ -552,16 +546,6 @@ const DashboardShowcaseIndexRoute = DashboardShowcaseIndexRouteImport.update({
   path: '/showcase/',
   getParentRoute: () => DashboardRoute,
 } as any)
-const DashboardSignalIndexRoute = DashboardSignalIndexRouteImport.update({
-  id: '/signal/',
-  path: '/signal/',
-  getParentRoute: () => DashboardRoute,
-} as any)
-const DashboardSignalSlugRoute = DashboardSignalSlugRouteImport.update({
-  id: '/signal/$slug',
-  path: '/signal/$slug',
-  getParentRoute: () => DashboardRoute,
-} as any)
 const DashboardSignalsV2IndexRoute = DashboardSignalsV2IndexRouteImport.update({
   id: '/signals-v2/',
   path: '/signals-v2/',
@@ -570,6 +554,16 @@ const DashboardSignalsV2IndexRoute = DashboardSignalsV2IndexRouteImport.update({
 const DashboardSignalsV2SlugRoute = DashboardSignalsV2SlugRouteImport.update({
   id: '/signals-v2/$slug',
   path: '/signals-v2/$slug',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardSignalsIndexRoute = DashboardSignalsIndexRouteImport.update({
+  id: '/signals/',
+  path: '/signals/',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardSignalsSlugRoute = DashboardSignalsSlugRouteImport.update({
+  id: '/signals/$slug',
+  path: '/signals/$slug',
   getParentRoute: () => DashboardRoute,
 } as any)
 const DashboardSpotlightIndexRoute = DashboardSpotlightIndexRouteImport.update({
@@ -978,7 +972,6 @@ export interface FileRoutesByFullPath {
   '/proposal': typeof ProposalRoute
   '/rss.xml': typeof RssDotxmlRoute
   '/signal-wave': typeof SignalWaveRoute
-  '/signals': typeof SignalsRoute
   '/sitemap-feed.xml': typeof SitemapFeedDotxmlRoute
   '/sitemap-pages.xml': typeof SitemapPagesDotxmlRoute
   '/sitemap-registry.xml': typeof SitemapRegistryDotxmlRoute
@@ -1031,8 +1024,8 @@ export interface FileRoutesByFullPath {
   '/cip-media/$channel': typeof DashboardCipMediaChannelRoute
   '/developers/$devId': typeof DashboardDevelopersDevIdRoute
   '/intelligence/$slug': typeof DashboardIntelligenceSlugRoute
-  '/signal/$slug': typeof DashboardSignalSlugRoute
   '/signals-v2/$slug': typeof DashboardSignalsV2SlugRoute
+  '/signals/$slug': typeof DashboardSignalsSlugRoute
   '/api/public/agent-proxy': typeof ApiPublicAgentProxyRoute
   '/api/public/agents': typeof ApiPublicAgentsRoute
   '/api/public/analyst-chat': typeof ApiPublicAnalystChatRoute
@@ -1080,8 +1073,8 @@ export interface FileRoutesByFullPath {
   '/intelligence/': typeof DashboardIntelligenceIndexRoute
   '/research/': typeof DashboardResearchIndexRoute
   '/showcase/': typeof DashboardShowcaseIndexRoute
-  '/signal/': typeof DashboardSignalIndexRoute
   '/signals-v2/': typeof DashboardSignalsV2IndexRoute
+  '/signals/': typeof DashboardSignalsIndexRoute
   '/spotlight/': typeof DashboardSpotlightIndexRoute
   '/whitepapers/': typeof DashboardWhitepapersIndexRoute
   '/api/public/ai-proxy/$': typeof ApiPublicAiProxySplatRoute
@@ -1131,7 +1124,6 @@ export interface FileRoutesByTo {
   '/proposal': typeof ProposalRoute
   '/rss.xml': typeof RssDotxmlRoute
   '/signal-wave': typeof SignalWaveRoute
-  '/signals': typeof SignalsRoute
   '/sitemap-feed.xml': typeof SitemapFeedDotxmlRoute
   '/sitemap-pages.xml': typeof SitemapPagesDotxmlRoute
   '/sitemap-registry.xml': typeof SitemapRegistryDotxmlRoute
@@ -1184,8 +1176,8 @@ export interface FileRoutesByTo {
   '/cip-media/$channel': typeof DashboardCipMediaChannelRoute
   '/developers/$devId': typeof DashboardDevelopersDevIdRoute
   '/intelligence/$slug': typeof DashboardIntelligenceSlugRoute
-  '/signal/$slug': typeof DashboardSignalSlugRoute
   '/signals-v2/$slug': typeof DashboardSignalsV2SlugRoute
+  '/signals/$slug': typeof DashboardSignalsSlugRoute
   '/api/public/agent-proxy': typeof ApiPublicAgentProxyRoute
   '/api/public/agents': typeof ApiPublicAgentsRoute
   '/api/public/analyst-chat': typeof ApiPublicAnalystChatRoute
@@ -1233,8 +1225,8 @@ export interface FileRoutesByTo {
   '/intelligence': typeof DashboardIntelligenceIndexRoute
   '/research': typeof DashboardResearchIndexRoute
   '/showcase': typeof DashboardShowcaseIndexRoute
-  '/signal': typeof DashboardSignalIndexRoute
   '/signals-v2': typeof DashboardSignalsV2IndexRoute
+  '/signals': typeof DashboardSignalsIndexRoute
   '/spotlight': typeof DashboardSpotlightIndexRoute
   '/whitepapers': typeof DashboardWhitepapersIndexRoute
   '/api/public/ai-proxy/$': typeof ApiPublicAiProxySplatRoute
@@ -1287,7 +1279,6 @@ export interface FileRoutesById {
   '/proposal': typeof ProposalRoute
   '/rss.xml': typeof RssDotxmlRoute
   '/signal-wave': typeof SignalWaveRoute
-  '/signals': typeof SignalsRoute
   '/sitemap-feed.xml': typeof SitemapFeedDotxmlRoute
   '/sitemap-pages.xml': typeof SitemapPagesDotxmlRoute
   '/sitemap-registry.xml': typeof SitemapRegistryDotxmlRoute
@@ -1340,8 +1331,8 @@ export interface FileRoutesById {
   '/_dashboard/cip-media/$channel': typeof DashboardCipMediaChannelRoute
   '/_dashboard/developers/$devId': typeof DashboardDevelopersDevIdRoute
   '/_dashboard/intelligence/$slug': typeof DashboardIntelligenceSlugRoute
-  '/_dashboard/signal/$slug': typeof DashboardSignalSlugRoute
   '/_dashboard/signals-v2/$slug': typeof DashboardSignalsV2SlugRoute
+  '/_dashboard/signals/$slug': typeof DashboardSignalsSlugRoute
   '/api/public/agent-proxy': typeof ApiPublicAgentProxyRoute
   '/api/public/agents': typeof ApiPublicAgentsRoute
   '/api/public/analyst-chat': typeof ApiPublicAnalystChatRoute
@@ -1389,8 +1380,8 @@ export interface FileRoutesById {
   '/_dashboard/intelligence/': typeof DashboardIntelligenceIndexRoute
   '/_dashboard/research/': typeof DashboardResearchIndexRoute
   '/_dashboard/showcase/': typeof DashboardShowcaseIndexRoute
-  '/_dashboard/signal/': typeof DashboardSignalIndexRoute
   '/_dashboard/signals-v2/': typeof DashboardSignalsV2IndexRoute
+  '/_dashboard/signals/': typeof DashboardSignalsIndexRoute
   '/_dashboard/spotlight/': typeof DashboardSpotlightIndexRoute
   '/_dashboard/whitepapers/': typeof DashboardWhitepapersIndexRoute
   '/api/public/ai-proxy/$': typeof ApiPublicAiProxySplatRoute
@@ -1443,7 +1434,6 @@ export interface FileRouteTypes {
     | '/proposal'
     | '/rss.xml'
     | '/signal-wave'
-    | '/signals'
     | '/sitemap-feed.xml'
     | '/sitemap-pages.xml'
     | '/sitemap-registry.xml'
@@ -1496,8 +1486,8 @@ export interface FileRouteTypes {
     | '/cip-media/$channel'
     | '/developers/$devId'
     | '/intelligence/$slug'
-    | '/signal/$slug'
     | '/signals-v2/$slug'
+    | '/signals/$slug'
     | '/api/public/agent-proxy'
     | '/api/public/agents'
     | '/api/public/analyst-chat'
@@ -1545,8 +1535,8 @@ export interface FileRouteTypes {
     | '/intelligence/'
     | '/research/'
     | '/showcase/'
-    | '/signal/'
     | '/signals-v2/'
+    | '/signals/'
     | '/spotlight/'
     | '/whitepapers/'
     | '/api/public/ai-proxy/$'
@@ -1596,7 +1586,6 @@ export interface FileRouteTypes {
     | '/proposal'
     | '/rss.xml'
     | '/signal-wave'
-    | '/signals'
     | '/sitemap-feed.xml'
     | '/sitemap-pages.xml'
     | '/sitemap-registry.xml'
@@ -1649,8 +1638,8 @@ export interface FileRouteTypes {
     | '/cip-media/$channel'
     | '/developers/$devId'
     | '/intelligence/$slug'
-    | '/signal/$slug'
     | '/signals-v2/$slug'
+    | '/signals/$slug'
     | '/api/public/agent-proxy'
     | '/api/public/agents'
     | '/api/public/analyst-chat'
@@ -1698,8 +1687,8 @@ export interface FileRouteTypes {
     | '/intelligence'
     | '/research'
     | '/showcase'
-    | '/signal'
     | '/signals-v2'
+    | '/signals'
     | '/spotlight'
     | '/whitepapers'
     | '/api/public/ai-proxy/$'
@@ -1751,7 +1740,6 @@ export interface FileRouteTypes {
     | '/proposal'
     | '/rss.xml'
     | '/signal-wave'
-    | '/signals'
     | '/sitemap-feed.xml'
     | '/sitemap-pages.xml'
     | '/sitemap-registry.xml'
@@ -1804,8 +1792,8 @@ export interface FileRouteTypes {
     | '/_dashboard/cip-media/$channel'
     | '/_dashboard/developers/$devId'
     | '/_dashboard/intelligence/$slug'
-    | '/_dashboard/signal/$slug'
     | '/_dashboard/signals-v2/$slug'
+    | '/_dashboard/signals/$slug'
     | '/api/public/agent-proxy'
     | '/api/public/agents'
     | '/api/public/analyst-chat'
@@ -1853,8 +1841,8 @@ export interface FileRouteTypes {
     | '/_dashboard/intelligence/'
     | '/_dashboard/research/'
     | '/_dashboard/showcase/'
-    | '/_dashboard/signal/'
     | '/_dashboard/signals-v2/'
+    | '/_dashboard/signals/'
     | '/_dashboard/spotlight/'
     | '/_dashboard/whitepapers/'
     | '/api/public/ai-proxy/$'
@@ -1907,7 +1895,6 @@ export interface RootRouteChildren {
   ProposalRoute: typeof ProposalRoute
   RssDotxmlRoute: typeof RssDotxmlRoute
   SignalWaveRoute: typeof SignalWaveRoute
-  SignalsRoute: typeof SignalsRoute
   SitemapFeedDotxmlRoute: typeof SitemapFeedDotxmlRoute
   SitemapPagesDotxmlRoute: typeof SitemapPagesDotxmlRoute
   SitemapRegistryDotxmlRoute: typeof SitemapRegistryDotxmlRoute
@@ -2120,13 +2107,6 @@ declare module '@tanstack/react-router' {
       path: '/signal-wave'
       fullPath: '/signal-wave'
       preLoaderRoute: typeof SignalWaveRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/signals': {
-      id: '/signals'
-      path: '/signals'
-      fullPath: '/signals'
-      preLoaderRoute: typeof SignalsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/sitemap-feed.xml': {
@@ -2528,20 +2508,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardShowcaseIndexRouteImport
       parentRoute: typeof DashboardRoute
     }
-    '/_dashboard/signal/': {
-      id: '/_dashboard/signal/'
-      path: '/signal'
-      fullPath: '/signal/'
-      preLoaderRoute: typeof DashboardSignalIndexRouteImport
-      parentRoute: typeof DashboardRoute
-    }
-    '/_dashboard/signal/$slug': {
-      id: '/_dashboard/signal/$slug'
-      path: '/signal/$slug'
-      fullPath: '/signal/$slug'
-      preLoaderRoute: typeof DashboardSignalSlugRouteImport
-      parentRoute: typeof DashboardRoute
-    }
     '/_dashboard/signals-v2/': {
       id: '/_dashboard/signals-v2/'
       path: '/signals-v2'
@@ -2554,6 +2520,20 @@ declare module '@tanstack/react-router' {
       path: '/signals-v2/$slug'
       fullPath: '/signals-v2/$slug'
       preLoaderRoute: typeof DashboardSignalsV2SlugRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/_dashboard/signals/': {
+      id: '/_dashboard/signals/'
+      path: '/signals'
+      fullPath: '/signals/'
+      preLoaderRoute: typeof DashboardSignalsIndexRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/_dashboard/signals/$slug': {
+      id: '/_dashboard/signals/$slug'
+      path: '/signals/$slug'
+      fullPath: '/signals/$slug'
+      preLoaderRoute: typeof DashboardSignalsSlugRouteImport
       parentRoute: typeof DashboardRoute
     }
     '/_dashboard/spotlight/': {
@@ -3108,15 +3088,15 @@ interface DashboardRouteChildren {
   DashboardCipMediaChannelRoute: typeof DashboardCipMediaChannelRoute
   DashboardDevelopersDevIdRoute: typeof DashboardDevelopersDevIdRoute
   DashboardIntelligenceSlugRoute: typeof DashboardIntelligenceSlugRoute
-  DashboardSignalSlugRoute: typeof DashboardSignalSlugRoute
   DashboardSignalsV2SlugRoute: typeof DashboardSignalsV2SlugRoute
+  DashboardSignalsSlugRoute: typeof DashboardSignalsSlugRoute
   DashboardCipMediaIndexRoute: typeof DashboardCipMediaIndexRoute
   DashboardDevelopersIndexRoute: typeof DashboardDevelopersIndexRoute
   DashboardIntelligenceIndexRoute: typeof DashboardIntelligenceIndexRoute
   DashboardResearchIndexRoute: typeof DashboardResearchIndexRoute
   DashboardShowcaseIndexRoute: typeof DashboardShowcaseIndexRoute
-  DashboardSignalIndexRoute: typeof DashboardSignalIndexRoute
   DashboardSignalsV2IndexRoute: typeof DashboardSignalsV2IndexRoute
+  DashboardSignalsIndexRoute: typeof DashboardSignalsIndexRoute
   DashboardSpotlightIndexRoute: typeof DashboardSpotlightIndexRoute
   DashboardWhitepapersIndexRoute: typeof DashboardWhitepapersIndexRoute
 }
@@ -3159,15 +3139,15 @@ const DashboardRouteChildren: DashboardRouteChildren = {
   DashboardCipMediaChannelRoute: DashboardCipMediaChannelRoute,
   DashboardDevelopersDevIdRoute: DashboardDevelopersDevIdRoute,
   DashboardIntelligenceSlugRoute: DashboardIntelligenceSlugRoute,
-  DashboardSignalSlugRoute: DashboardSignalSlugRoute,
   DashboardSignalsV2SlugRoute: DashboardSignalsV2SlugRoute,
+  DashboardSignalsSlugRoute: DashboardSignalsSlugRoute,
   DashboardCipMediaIndexRoute: DashboardCipMediaIndexRoute,
   DashboardDevelopersIndexRoute: DashboardDevelopersIndexRoute,
   DashboardIntelligenceIndexRoute: DashboardIntelligenceIndexRoute,
   DashboardResearchIndexRoute: DashboardResearchIndexRoute,
   DashboardShowcaseIndexRoute: DashboardShowcaseIndexRoute,
-  DashboardSignalIndexRoute: DashboardSignalIndexRoute,
   DashboardSignalsV2IndexRoute: DashboardSignalsV2IndexRoute,
+  DashboardSignalsIndexRoute: DashboardSignalsIndexRoute,
   DashboardSpotlightIndexRoute: DashboardSpotlightIndexRoute,
   DashboardWhitepapersIndexRoute: DashboardWhitepapersIndexRoute,
 }
@@ -3209,7 +3189,6 @@ const rootRouteChildren: RootRouteChildren = {
   ProposalRoute: ProposalRoute,
   RssDotxmlRoute: RssDotxmlRoute,
   SignalWaveRoute: SignalWaveRoute,
-  SignalsRoute: SignalsRoute,
   SitemapFeedDotxmlRoute: SitemapFeedDotxmlRoute,
   SitemapPagesDotxmlRoute: SitemapPagesDotxmlRoute,
   SitemapRegistryDotxmlRoute: SitemapRegistryDotxmlRoute,

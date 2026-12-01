@@ -1,28 +1,24 @@
 import { createFileRoute, notFound, redirect } from "@tanstack/react-router";
 import { NAV_GROUPS, NAV_ICONS, NATIVE_PAGES } from "@/components/dashboard/nav";
+import { dashboardRedirect } from "@/lib/dashboard-path";
 import { getProjectSeo } from "@/lib/project-seo/project-seo.functions";
 import deepDives from "../../public/canton/research/deepdives-2026.json";
 
 const SITE = "https://canton.w3ai.io";
-
-/** Removed pages keep working for old shared links: they open the CIPX Index instead. */
-const MOVED: Record<string, string> = { "index-compare": "/index", spotlight: "/showcase" };
 
 /** First path segments the legacy dashboard (public/canton/app.js route()) actually renders. */
 const LEGACY_PAGES = ["", "overview", "registry", "project", "github", "repo", "search", "feed", "calendar", "research", "showcase", "graph", "network", "adoption", "divergence", "community", "social", "coverage", "whitepapers", "whitepaper", "method", "old-index", "index", "explorer", "galaxy", "universe", "teaser", "deepdive"];
 const KNOWN = new Set<string>([...LEGACY_PAGES, ...NATIVE_PAGES, ...Object.keys(NAV_ICONS), ...NAV_GROUPS.flatMap(([, items]) => items.map(([k]) => k))]);
 
 export const Route = createFileRoute("/_dashboard/$")({
-  beforeLoad: ({ params }) => {
+  beforeLoad: ({ params, location }) => {
     const splat = params._splat ?? "";
-    const to = MOVED[splat];
-    if (to) throw redirect({ to, replace: true });
-    // Company pages live at /registry/{id}; old /project/{id} links redirect permanently.
-    const old = /^project\/([^/]+)\/?$/.exec(splat);
-    if (old?.[1]) throw redirect({ href: "/registry/" + old[1], statusCode: 301 });
+    // One shared slug map handles old dashboard links, retaining story suffixes and browser state.
+    const to = dashboardRedirect(splat);
+    if (to) throw redirect({ href: to + location.searchStr + (location.hash ? "#" + location.hash : ""), statusCode: 301 });
     // Unknown addresses must answer 404, not an empty dashboard page with status 200.
     const seg = splat.replace(/\/+$/, "").split("/")[0] ?? "";
-    if (!KNOWN.has(seg) && !seg.startsWith("sip-") && !(seg in MOVED)) throw notFound();
+    if (!KNOWN.has(seg) && !seg.startsWith("sip-")) throw notFound();
   },
   // Registry company pages get their own title, description and Schema.org data; a failed lookup falls back to the generic tags.
   loader: async ({ params }) => {

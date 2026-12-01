@@ -5,7 +5,7 @@ export const SITEMAP_PAGE_SIZE = 1000;
 
 // Public, indexable pages. Add new public pages here.
 export const SITEMAP_PAGE_PATHS = [
-  "/", "/video", "/deepdive", "/about", "/cipx-index", "/research", "/community", "/disclaimer", "/api-docs", "/signal", "/blog", "/projects",
+  "/", "/video", "/deepdive", "/about", "/cipx-index", "/research", "/community", "/disclaimer", "/api-docs", "/signals", "/blog", "/projects",
   "/overview", "/registry", "/showcase", "/whitepapers", "/calendar", "/backtest", "/search", "/social", "/rewards", "/index",
   "/developers", "/validators", "/api", "/adoption", "/analyst", "/coverage", "/data-export", "/deck", "/divergence", "/explorer",
   "/exports", "/github", "/graph", "/network", "/universe", "/roadmap", "/method", "/seo",
@@ -49,7 +49,7 @@ export function urlSetXml(entries: readonly (string | SitemapEntry)[], defaults:
 
 /** Fixed pages: home highest, live feeds daily, reference pages weekly. */
 export function pageSitemapEntries(paths: readonly string[]): SitemapEntry[] {
-  const DAILY = new Set(["/", "/signal", "/blog", "/overview", "/registry", "/calendar", "/index", "/cipx-index", "/research"]);
+  const DAILY = new Set(["/", "/signals", "/blog", "/overview", "/registry", "/calendar", "/index", "/cipx-index", "/research"]);
   return paths.map((path) => ({ path, changefreq: DAILY.has(path) ? "daily" : "weekly", priority: path === "/" ? 1 : DAILY.has(path) ? 0.8 : 0.6 }));
 }
 

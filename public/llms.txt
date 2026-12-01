@@ -21,7 +21,7 @@ Every article links back to its original source. Corrections and rights requests
 
 ## News and research
 
-- [Signal Feed](https://canton.w3ai.io/signal): sourced Canton Network news and Infiniti Briefings
+- [Signal Feed](https://canton.w3ai.io/signals): sourced Canton Network news and Infiniti Briefings
 - [Blog](https://canton.w3ai.io/blog): every Canton Signals article in one archive
 - [Research](https://canton.w3ai.io/research): long-form research and company deep dives
 - [Whitepapers](https://canton.w3ai.io/whitepapers): white papers from Canton and registry companies

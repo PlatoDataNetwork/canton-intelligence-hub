@@ -1,5 +1,10 @@
 # Roadmap
 
+## Plural Signals address
+- [x] Make `/signals` the canonical dashboard feed and article-reader address; update navigation, static references, metadata and sitemaps.
+- [x] Permanently redirect `/signal`, `/app/signal`, `/app/feed` and bare `/feed` while preserving public `/feed/<slug>` article URLs and query/search state.
+- [x] Add a shared redirect map/rule for future slug renames and verify routes, sitemap output, static references and focused tests.
+
 ## Live Analytics deployment health
 - [x] Add a data-free public health probe and an Overview status that verifies the exact Analytics forwarding fix and a successful dated data read on canton.w3ai.io.
 - [ ] Confirm the live check turns healthy after Vercel deploys this version; the current live domain still serves the previous deployment.

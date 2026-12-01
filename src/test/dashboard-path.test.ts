@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { dashboardHref, dashboardKey } from "@/lib/dashboard-path";
+import { dashboardHref, dashboardKey, dashboardLocationHref, dashboardRedirect } from "@/lib/dashboard-path";
 import { hitHref } from "@/lib/algolia";
 
 describe("prefix-free dashboard addresses", () => {
@@ -20,10 +20,19 @@ describe("prefix-free dashboard addresses", () => {
     expect(dashboardKey("/overview")).toBe("");
     expect(hitHref({ objectID: "home", href: "/" }).to).toBe("/");
   });
-  it("preserves article slugs and query strings on new Signal URLs", () => {
-    expect(dashboardHref("/app/feed/example?source=infiniti")).toBe("/signal/example?source=infiniti");
-    expect(dashboardHref("/app/signal/example")).toBe("/signal/example");
+  it("preserves article slugs and query strings on plural Signal URLs", () => {
+    expect(dashboardHref("/app/feed/example?source=infiniti")).toBe("/signals/example?source=infiniti");
+    expect(dashboardHref("/app/signal/example")).toBe("/signals/example");
+    expect(dashboardHref("signal/example")).toBe("/signals/example");
+    expect(dashboardKey("/signals/example")).toBe("feed/example");
     expect(dashboardKey("/signal/example")).toBe("feed/example");
+    expect(dashboardLocationHref("feed/example", "?source=infiniti", "#story")).toBe("/signals/example?source=infiniti#story");
+  });
+  it("uses the shared slug map for permanent catch-all redirects", () => {
+    expect(dashboardRedirect("signal/example")).toBe("/signals/example");
+    expect(dashboardRedirect("feed?source=infiniti")).toBe("/signals?source=infiniti");
+    expect(dashboardRedirect("signals/example")).toBeNull();
+    expect(dashboardRedirect("project/1a1z")).toBe("/registry/1a1z");
   });
   it("leaves public article share URLs unchanged", () => {
     expect(hitHref({ objectID: "article", href: "/feed/example" }).to).toBe("/feed/example");

@@ -6,7 +6,7 @@ export type MobileShortcut = (typeof MOBILE_SHORTCUTS)[number];
 export function mobileDestination(key: MobileShortcut, dashboard: boolean): string | null {
   switch (key) {
     case "home": return dashboard ? "/overview" : "/";
-    case "signals": return "/signal";
+    case "signals": return "/signals";
     case "registry": return "/registry";
     case "research": return "/research";
     case "agent": return null;
@@ -15,7 +15,7 @@ export function mobileDestination(key: MobileShortcut, dashboard: boolean): stri
 
 export function mobileShortcutActive(key: MobileShortcut, pathname: string): boolean {
   if (key === "home") return pathname === "/" || pathname === "/overview";
-  if (key === "signals") return /^\/(?:feed|signal|intelligence)(?:\/|$)/.test(pathname);
+  if (key === "signals") return /^\/(?:feed|signals?|intelligence)(?:\/|$)/.test(pathname);
   if (key === "registry") return /^\/registry(?:\/|$)/.test(pathname) || /^\/projects(?:\/|$)/.test(pathname);
   if (key === "research") return /^\/research(?:\/|$)/.test(pathname);
   return /^\/(?:ask|analyst)(?:\/|$)/.test(pathname);

@@ -242,10 +242,10 @@ export function PartnerBar() {
         </a>
         <span className="pb-spacer" />
         <HeaderSearch dashboard />
-        <a href="/signal" className="pb-agent" title="Canton Signal Feed">Signals <i aria-hidden="true" /></a>
+        <a href="/signals" className="pb-agent" title="Canton Signal Feed">Signals <i aria-hidden="true" /></a>
         <span className="pb-agent" title="Genesis">Genesis <i aria-hidden="true" /></span>
         <button type="button" className="pb-agent" data-ow-agent="" aria-haspopup="dialog" aria-expanded="false" title="Ask the Canton Agent">Agent <i aria-hidden="true" /></button>
-        <a href="/signal" className="pb-btn" data-mobile-action={MOBILE_HEADER_ACTIONS[3]} aria-label="Signals" title="Signals">{SignalsIcon}</a>
+        <a href="/signals" className="pb-btn" data-mobile-action={MOBILE_HEADER_ACTIONS[3]} aria-label="Signals" title="Signals">{SignalsIcon}</a>
         <a href="/index" className="pb-btn" data-mobile-action={MOBILE_HEADER_ACTIONS[1]} aria-label="CIPX Index" title="CIPX Index">{IndexIcon}</a>
         <a href="/showcase" className="pb-btn" aria-label="Company Showcase" title="Company Showcase">{ShowcaseIcon}</a>
         <a href="/registry" className="pb-btn" aria-label="Project Registry" title="Project Registry">{RegistryIcon}</a>
