@@ -12,7 +12,7 @@ const pct = (v: any, d = 1) => (typeof v === "number" ? `${(v * 100).toFixed(d)}
 const tone = (s: number) => (s >= 70 ? "good" : s >= 45 ? "warn" : "bad");
 const day = (s?: string) => (s ? new Date(s).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }) : "—");
 
-const TABS = ["Overview", "Traffic", "AI Visibility", "Prompts", "Competitors", "Citations", "Brand Perception", "Recommendations", "Indexing", "Site Audit"] as const;
+const TABS = ["Overview", "Traffic", "AI Visibility", "Prompts", "Competitors", "Citations", "Brand Perception", "Recommendations", "Site Audit"] as const;
 type Tab = (typeof TABS)[number];
 
 function Card({ title, sub, children }: { title?: ReactNode; sub?: ReactNode; children: ReactNode }) {
@@ -88,7 +88,6 @@ function Body({ tab, d, go }: { tab: Tab; d: BotricBundle; go: (t: Tab) => void 
     case "Citations": return <Citations d={d} />;
     case "Brand Perception": return <Brand d={d} />;
     case "Traffic": return <GA d={d} />;
-    case "Indexing": return <GSC d={d} />;
     case "Site Audit": return <Audit d={d} />;
     case "Recommendations": return <Recs d={d} />;
   }
@@ -321,20 +320,3 @@ function GA({ d }: { d: BotricBundle }) {
   </div>;
 }
 
-function GSC({ d }: { d: BotricBundle }) {
-  const g = d.gsc ?? {}, k = g.summaryKpis ?? {};
-  const T = ({ rows, h }: { rows: any[]; h: string }) => rows?.length ? <table className="seo-t"><thead><tr><th>{h}</th><th className="r">Clicks</th><th className="r">Impr.</th><th className="r">CTR</th><th className="r">Pos.</th></tr></thead><tbody>{rows.map((r) => <tr key={r.key}><td>{r.key}</td><td className="r">{n(r.clicks)}</td><td className="r">{n(r.impressions)}</td><td className="r">{pct(r.ctr)}</td><td className="r">{Number(r.position).toFixed(1)}</td></tr>)}</tbody></table> : <p className="seo-mut">No data yet — Google needs more search activity.</p>;
-  return <div className="seo-grid">
-    <div className="seo-sub">Google Search Console · {g.siteUrl} · {g.range?.startDate} → {g.range?.endDate}</div>
-    <div className="seo-grid g5">
-      <Kpi l="Clicks" v={n(k.clicks)} /><Kpi l="Impressions" v={n(k.impressions)} /><Kpi l="CTR" v={pct(k.ctr)} /><Kpi l="Avg. position" v={typeof k.position === "number" ? k.position.toFixed(1) : "—"} />
-    </div>
-    <Card title="Daily impressions"><Line pts={g.dailyTotals ?? []} y="impressions" /></Card>
-    <div className="seo-grid g2">
-      <Card title="Top queries"><T rows={g.topQueries} h="Query" /></Card>
-      <Card title="Top pages"><T rows={g.topPages} h="Page" /></Card>
-      <Card title="Countries"><T rows={g.topCountries} h="Country" /></Card>
-      <Card title="Devices"><T rows={g.topDevices} h="Device" /></Card>
-    </div>
-  </div>;
-}
