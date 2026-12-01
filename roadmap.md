@@ -1,10 +1,10 @@
 # Roadmap
 
 ## Infiniti Markets feed mirror
-- [ ] Add safe incremental feed sync tracking and an API-key-protected full-row sync endpoint here.
-- [ ] Test cursor pagination and authenticated source reads.
-- [ ] Create the missing local `feed_items` table and sync-state storage in Infiniti Markets before inserting data; destination schema/code changes require its own project chat.
-- [ ] Prepare its five-minute puller and schedule to insert new rows and update existing rows by id.
+- [ ] Add safe incremental sync tracking and API-key-protected full-row endpoints here for `feed_items` and the completed rewritten `feed_articles` shown on `/signals`.
+- [ ] Test cursor pagination and authenticated source reads for items and rewrites.
+- [ ] Create the missing local feed tables, required public read functions and sync-state storage in Infiniti Markets before inserting data; destination schema/code changes require its own project chat.
+- [ ] Prepare its five-minute puller and schedule to insert/update items by id and rewrites by source URL.
 
 ## Plural Signals address
 - [x] Make `/signals` the canonical dashboard feed and article-reader address; update navigation, static references, metadata and sitemaps.
