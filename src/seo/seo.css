@@ -48,3 +48,25 @@
 .seo .seo-refresh:hover:not(:disabled){border-color:var(--ink3)}
 .seo .seo-refresh:disabled{opacity:.6;cursor:wait}
 .seo .seo-refresh-note{color:var(--ink3)}
+/* Network tab */
+.net{--n1:oklch(0.93 0.2 115);--n2:oklch(0.72 0.2 25);--n3:oklch(0.75 0.15 200);--n4:oklch(0.7 0.22 320);--n5:oklch(0.8 0.17 70);--n6:oklch(0.72 0.19 155)}
+.net .c1{--c:var(--n1)}.net .c2{--c:var(--n2)}.net .c3{--c:var(--n3)}.net .c4{--c:var(--n4)}.net .c5{--c:var(--n5)}.net .c6{--c:var(--n6)}
+.net-hero{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;padding:22px;border:1px solid var(--line);border-radius:14px;background:radial-gradient(circle at 10% 0%,color-mix(in oklab,var(--n4) 22%,transparent),transparent 55%),radial-gradient(circle at 90% 100%,color-mix(in oklab,var(--n3) 22%,transparent),transparent 55%),var(--panel)}
+.net-hero h2{font-size:26px;font-weight:600;margin:8px 0 6px}.net-hero p{color:var(--ink2);font-size:14px;margin:0;max-width:720px}
+.net-live{font-size:12px;color:var(--n1);display:inline-flex;gap:6px;align-items:center}.net-live i{width:8px;height:8px;border-radius:50%;background:var(--n1);animation:netb 1.4s infinite}
+@keyframes netb{50%{opacity:.25;transform:scale(1.6)}}
+.net-win{display:flex;border:1px solid var(--line2);border-radius:8px;overflow:hidden}.net-win button{background:none;border:0;color:var(--ink2);padding:6px 12px;cursor:pointer;font:inherit;font-size:13px}.net-win button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.net-kpi{border-top:3px solid var(--c)}.net-kpi .v{color:var(--c)}
+.net-map{width:100%;height:auto}.net-edge{stroke:var(--c);opacity:.35;transition:opacity .2s}.net-edge.dim,.net-node.dim{opacity:.12}
+.net-node circle{fill:var(--c);fill-opacity:.85;stroke:var(--bg);stroke-width:2;cursor:pointer;transition:r .2s}.net-node:hover circle{fill-opacity:1}.net-node text{fill:var(--ink);font-size:11px;pointer-events:none}
+.net-hub{fill:var(--ink);filter:drop-shadow(0 0 14px var(--n1))}.net-hub-t{fill:var(--bg);font-size:10px;font-weight:700;letter-spacing:.08em}
+.net-pulse{fill:var(--c);offset-distance:0;animation:netp 2.8s linear infinite}@keyframes netp{to{offset-distance:100%}}
+.net-legend{display:flex;flex-wrap:wrap;gap:8px}.net-tog{display:inline-flex;gap:6px;align-items:center;background:none;border:1px solid var(--line2);color:var(--ink);border-radius:8px;padding:5px 10px;cursor:pointer;font:inherit;font-size:13px}.net-tog i{width:10px;height:10px;border-radius:3px;background:var(--c)}.net-tog[aria-pressed=false]{opacity:.4}.net-tog b{color:var(--ink3);font-weight:500}
+.net-stack{display:flex;height:12px;border-radius:6px;overflow:hidden;margin-top:12px;gap:2px}.net-stack i{background:var(--c);transition:flex-grow .4s}
+.net-bars{display:flex;align-items:flex-end;gap:3px;height:120px}.net-col{flex:1;height:100%;display:flex;flex-direction:column-reverse}.net-col i{background:var(--c);transition:height .4s}.net-col:hover{outline:1px solid var(--line2)}
+.net-proj{display:grid;grid-template-columns:minmax(0,160px) 1fr 50px;gap:10px;align-items:center;font-size:13px;color:var(--ink);text-decoration:none}.net-proj span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.net-proj b{text-align:right;font-weight:500}.net-proj .bar i.c1,.net-proj .bar i[class]{background:var(--c,var(--lime))}
+.net-chain>div{display:flex;flex-direction:column;gap:4px;padding:10px;border:1px solid var(--line);border-radius:10px}.net-chain span{font-size:12px;color:var(--ink3)}.net-chain b{font-size:22px;font-weight:600;color:var(--c)}
+.net-stream{display:flex;flex-direction:column}.net-stream a{display:grid;grid-template-columns:10px 1fr auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:13px;animation:netin .5s both}.net-stream a:hover .t{text-decoration:underline}.net-stream i{width:8px;height:8px;border-radius:50%;background:var(--c)}.net-stream .m{color:var(--ink3);font-size:12px;white-space:nowrap}
+@keyframes netin{from{opacity:0;transform:translateY(4px)}}
+@media (max-width:640px){.net-hero{flex-direction:column;align-items:flex-start}.net-stream a{grid-template-columns:10px 1fr}.net-stream .m{grid-column:2}}
+@media (prefers-reduced-motion:reduce){.net-pulse,.net-live i,.net-stream a{animation:none}}
