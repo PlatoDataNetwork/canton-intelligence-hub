@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { ChevronLeft, ChevronRight, Download, Loader2, Lock, RotateCcw, Trash2 } from "lucide-react";
+import { ChevronLeft, ChevronRight, Download, Loader2, RotateCcw, Trash2 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { SiteLayout, meta } from "@/components/site/SiteLayout";
 import SHOTS from "@/tour/tour-manifest.json";
@@ -8,7 +8,6 @@ import { zipStore } from "@/tour/zip-store";
 import "@/tour/tour.css";
 import { getTourUrls } from "@/tour/tour-urls.functions";
 import { KitSelect } from "@/components/ui/kit-select";
-import { Input } from "@/components/ui/input";
 
 type Shot = { section: string; page: string; route: string; part: string; n: number; of: number; src: string; thumb: string; file: string; kind: string; h: number };
 const ALL = SHOTS as Shot[];
@@ -36,45 +35,11 @@ function save(blob: Blob | string, name: string) {
 const PASS_KEY = "tour-pass";
 const stored = () => { try { return window.sessionStorage.getItem(PASS_KEY) ?? ""; } catch { return ""; } };
 
-/** The page opens only after the shared password is confirmed by the backend; it is kept for this browser tab only. */
+/** Viewing and downloads are public; existing editor sessions retain protected removal controls. */
 function Tour() {
   const [pass, setPass] = useState("");
-  const [checking, setChecking] = useState(true);
-  const [entry, setEntry] = useState("");
-  const [gateError, setGateError] = useState("");
-
-  const unlock = useCallback(async (value: string, silent = false) => {
-    if (!value) { setChecking(false); return; }
-    setChecking(true); setGateError("");
-    const { data, error } = await supabase.rpc("tour_check", { _pass: value });
-    setChecking(false);
-    if (error) { if (!silent) setGateError("The password could not be checked. Please try again."); return; }
-    if (!data) { try { window.sessionStorage.removeItem(PASS_KEY); } catch { /* storage unavailable */ } if (!silent) setGateError("That password is not correct."); return; }
-    try { window.sessionStorage.setItem(PASS_KEY, value); } catch { /* storage unavailable */ }
-    setPass(value);
-  }, []);
-
-  useEffect(() => { void unlock(stored(), true); }, [unlock]);
-
-  if (pass) return <Viewer pass={pass} />;
-  return (
-    <SiteLayout>
-      <section className="site-page-head tour-gate">
-        <div className="site-eyebrow">Brand · Site tour</div>
-        <h1 className="site-h1" style={{ textAlign: "left" }}>This page is<br /><em>password protected.</em></h1>
-        <form className="tour-gate-form" onSubmit={(e) => { e.preventDefault(); void unlock(entry); }}>
-          <label htmlFor="tour-pass">Password</label>
-          <div className="tour-gate-row">
-            <Input id="tour-pass" type="password" autoComplete="current-password" value={entry} onChange={(e) => setEntry(e.target.value)} disabled={checking} required />
-            <button type="submit" className="site-btn yellow tour-btn" disabled={checking || !entry}>
-              {checking ? <Loader2 size={16} className="tour-spin" /> : <Lock size={16} />} {checking ? "Checking" : "Open the tour"}
-            </button>
-          </div>
-          {gateError && <p className="tour-error" role="alert">{gateError}</p>}
-        </form>
-      </section>
-    </SiteLayout>
-  );
+  useEffect(() => { setPass(stored()); }, []);
+  return <Viewer pass={pass} />;
 }
 
 function Viewer({ pass }: { pass: string }) {
@@ -93,9 +58,9 @@ function Viewer({ pass }: { pass: string }) {
   const [urls, setUrls] = useState<Record<string, string>>({});
   useEffect(() => {
     let alive = true;
-    getTourUrls({ data: { pass } }).then((r) => { if (alive && r.ok) setUrls(r.urls); }).catch(() => {});
+    getTourUrls().then((r) => { if (alive && r.ok) setUrls(r.urls); }).catch(() => {});
     return () => { alive = false; };
-  }, [pass]);
+  }, []);
 
   useEffect(() => {
     let alive = true;
@@ -249,7 +214,7 @@ function Viewer({ pass }: { pass: string }) {
               <button type="button" className="site-btn ghost tour-btn" disabled={!!zip} onClick={downloadSet}>
                 {zip ? <><Loader2 size={16} className="tour-spin" /> {zip.done} / {zip.total}</> : <><Download size={16} /> Download {shots.length === pool.length ? "all" : "these"} {shots.length} (.zip)</>}
               </button>
-              {showRemoved ? (
+              {pass && (showRemoved ? (
                 <button type="button" className="site-btn ghost tour-btn" disabled={busy} onClick={() => setRemovedFor(shot.src, false)}>
                   {busy ? <Loader2 size={16} className="tour-spin" /> : <RotateCcw size={16} />} Restore image
                 </button>
@@ -264,8 +229,8 @@ function Viewer({ pass }: { pass: string }) {
                 <button type="button" className="site-btn ghost tour-btn" onClick={() => setConfirming(true)}>
                   <Trash2 size={16} /> Delete image
                 </button>
-              )}
-              {confirmAll ? (
+              ))}
+              {pass && (confirmAll ? (
                 <>
                   <button type="button" className="site-btn tour-btn tour-danger" disabled={busy} onClick={() => setRemovedAll(!showRemoved)}>
                     {busy ? <Loader2 size={16} className="tour-spin" /> : showRemoved ? <RotateCcw size={16} /> : <Trash2 size={16} />} Confirm {showRemoved ? "restore" : "delete"} all {shots.length}
@@ -276,7 +241,7 @@ function Viewer({ pass }: { pass: string }) {
                 <button type="button" className="site-btn ghost tour-btn" disabled={busy} onClick={() => setConfirmAll(true)}>
                   {showRemoved ? <RotateCcw size={16} /> : <Trash2 size={16} />} {showRemoved ? "Restore" : "Delete"} all {shots.length}
                 </button>
-              )}
+              ))}
             </div>
           </figcaption>
           {confirmAll && <p className="tour-note">{showRemoved ? "This restores every screenshot in the current view." : "This removes every screenshot in the current view from the tour and its downloads for everyone. They can be restored from Show removed."}</p>}

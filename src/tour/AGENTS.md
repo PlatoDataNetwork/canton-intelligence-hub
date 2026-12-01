@@ -1,1 +1,1 @@
-- Tour screenshots live in the private `tour` storage bucket; `src/tour/tour-urls.functions.ts` returns short-lived signed links only after `tour_check` confirms the password, so images are never public files (re-upload there after `scripts/tour-build.py`).
+- Tour viewing and downloads are public through manifest-only short-lived signed links from `tour-urls.functions.ts`; keep the `tour` bucket private and preserve the password check on `tour_set_removed` so public viewing never grants deletion rights.
