@@ -46,6 +46,13 @@ export const OPENAPI_V2 = {
       { name: "since", in: "query", schema: { type: "string", format: "date-time" } }, { name: "until", in: "query", schema: { type: "string", format: "date-time" } },
       { name: "page", in: "query", schema: { type: "integer", minimum: 1 } }, { name: "limit", in: "query", schema: { type: "integer", minimum: 1, maximum: 200 } },
       { name: "format", in: "query", schema: { enum: ["json", "csv"], default: "json" } }], responses: ok("Signals (JSON or CSV download)") } },
+    "/v2/signals/sync": { get: { summary: "Complete feed_items mirror batch in stable modification order", parameters: [
+      { name: "since", in: "query", schema: { type: "string", format: "date-time" } }, { name: "after", in: "query", schema: { type: "string" } },
+      { name: "limit", in: "query", schema: { type: "integer", minimum: 1, maximum: 1000, default: 500 } }], responses: ok("Feed rows and next cursor") } },
+    "/v2/signals/articles/sync": { get: { summary: "Completed rewritten feed_articles mirror batch", parameters: [
+      { name: "since", in: "query", schema: { type: "string", format: "date-time" } }, { name: "after", in: "query", description: "Last source URL from the previous cursor", schema: { type: "string" } },
+      { name: "limit", in: "query", schema: { type: "integer", minimum: 1, maximum: 1000, default: 500 } }], responses: ok("Completed rewrites and next cursor") } },
+    "/v2/signals/context": { get: { summary: "Registry project lookup and GitHub-project coverage used by Signals", responses: ok("Signals context") } },
     "/v2/signals/{signalId}": { get: { summary: "One signal with its published article when available", parameters: [{ name: "signalId", in: "path", required: true, schema: { type: "string" } }], responses: ok("Signal") } },
     "/v2/export/data.{format}": {
       get: {

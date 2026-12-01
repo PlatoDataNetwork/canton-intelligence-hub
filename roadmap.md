@@ -1,11 +1,11 @@
 # Roadmap
 
 ## Infiniti Markets Signals clone
-- [ ] Trace every `/signals` list, filter, card, reader, CIPX-detail and relationship dependency so all visible data is included.
-- [ ] Add safe incremental sync tracking and API-key-protected full-row endpoints here for feed items, completed rewrites and every required related dataset.
-- [ ] Test cursor pagination and authenticated source reads for each synced resource.
-- [ ] Create the missing local tables, required read functions and sync-state storage in Infiniti Markets before inserting data; destination schema/code changes require its own project chat.
-- [ ] Prepare its complete `/signals` clone and five-minute puller/schedule to insert and update all required data without sharing private database credentials.
+- [x] Trace every `/signals` list, filter, card, reader and relationship dependency; required content is feed items, completed rewrites, Registry context and GitHub-project coverage, not CIPX scoring or unrelated tables.
+- [x] Add safe incremental sync tracking and API-key-protected full-row endpoints here for feed items, completed rewrites and Registry/GitHub context.
+- [x] Test cursor pagination and authenticated source reads for each synced resource; 24 public API tests pass and temporary verification keys are revoked.
+- [x] Prepare `docs/infiniti-markets-signals-clone.md` with destination schema, local read functions, complete FeedMount UI/reader, resumable backfill and five-minute schedule.
+- [ ] Install and verify the destination schema, local API/page and schedule in Infiniti Markets; blocked on running its own project chat because this chat has read-only access there.
 
 ## Plural Signals address
 - [x] Make `/signals` the canonical dashboard feed and article-reader address; update navigation, static references, metadata and sitemaps.

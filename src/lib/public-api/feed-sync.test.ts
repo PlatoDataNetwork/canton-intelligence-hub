@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { FEED_SYNC_COLUMNS, FEED_SYNC_EPOCH, feedSyncCursorFilter, feedSyncPage, parseFeedSyncQuery } from "./feed-sync";
+import { FEED_SYNC_COLUMNS, FEED_SYNC_EPOCH, articleSyncPage, feedSyncCursorFilter, feedSyncPage, parseArticleSyncQuery, parseFeedSyncQuery } from "./feed-sync";
 
 const parse = (query = "") => parseFeedSyncQuery(new URL(`https://example.test/api/public/v2/signals/sync${query}`));
 
@@ -44,5 +44,25 @@ describe("feed mirror sync query", () => {
     for (const column of ["id", "url", "title", "description", "host", "source_type", "project_ids", "published_at", "fetched_at", "meta", "updated_at"]) {
       expect(FEED_SYNC_COLUMNS.split(",")).toContain(column);
     }
+  });
+
+  it("accepts a complete source URL as the article cursor without placing it in a filter expression", () => {
+    const since = "2026-12-01T15:40:00+00:00";
+    const after = "https://example.test/story?id=42&lang=en";
+    const result = parseArticleSyncQuery(new URL(`https://x.test/?since=${encodeURIComponent(since)}&after=${encodeURIComponent(after)}&limit=750`));
+    expect(result.value).toEqual({ since, after, limit: 750 });
+  });
+
+  it("continues article batches by source URL", () => {
+    const rows = [
+      { url: "https://example.test/a", updated_at: "2026-12-01T15:40:00+00:00" },
+      { url: "https://example.test/b", updated_at: "2026-12-01T15:41:00+00:00" },
+      { url: "https://example.test/c", updated_at: "2026-12-01T15:42:00+00:00" },
+    ];
+    expect(articleSyncPage(rows, 2)).toEqual({
+      data: rows.slice(0, 2),
+      has_more: true,
+      next_cursor: { since: "2026-12-01T15:41:00+00:00", after: "https://example.test/b" },
+    });
   });
 });
