@@ -6,3 +6,4 @@
 - Every slug rename must update `DASHBOARD_SLUG_REDIRECTS`, navigation/search/static references and `SITEMAP_PAGE_PATHS` together; retain a 301 for the old path and test story suffixes and browser state before removing its route.
 - `/overview` is the dashboard entry while `/` stays the public home page; determine dashboard header/mobile context from the matched layout, never from a URL prefix.
 - Terminal Data Exports lives at `/exports` (old `/app/data-export` maps there via `dashboardHref`) because public `/data-export` already owns that URL; `/api-docs` and Terminal `/api` both render the shared `ApiDocs`.
+- Terminal Analytics lives at `/network/analytics` (old `/seo` permanently redirects there); `/network` stays the Graph page, so the two-segment address needs `network.index.tsx` rather than a `network.tsx` layout to keep one set of page tags.

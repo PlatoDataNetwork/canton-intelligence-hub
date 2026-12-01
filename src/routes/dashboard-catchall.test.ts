@@ -11,6 +11,10 @@ describe("dashboard catch-all", () => {
     expect(() => run("explorer")).not.toThrow();
     expect(() => run("research/some-report")).not.toThrow();
   });
+  it("redirects the old Analytics address to its new home", () => {
+    expect(() => run("seo")).toThrow();
+    expect(() => run("network/analytics")).not.toThrow();
+  });
   it("redirects singular feed addresses but accepts the canonical plural reader", () => {
     expect(() => run("signal/example")).toThrow();
     expect(() => run("feed/example")).toThrow();

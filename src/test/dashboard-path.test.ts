@@ -28,6 +28,12 @@ describe("prefix-free dashboard addresses", () => {
     expect(dashboardKey("/signal/example")).toBe("feed/example");
     expect(dashboardLocationHref("feed/example", "?source=infiniti", "#story")).toBe("/signals/example?source=infiniti#story");
   });
+  it("moves dashboard Analytics to /network/analytics", () => {
+    expect(dashboardHref("/app/seo")).toBe("/network/analytics");
+    expect(dashboardHref("#/seo")).toBe("/network/analytics");
+    expect(dashboardRedirect("seo")).toBe("/network/analytics");
+    expect(dashboardRedirect("network/analytics")).toBeNull();
+  });
   it("uses the shared slug map for permanent catch-all redirects", () => {
     expect(dashboardRedirect("signal/example")).toBe("/signals/example");
     expect(dashboardRedirect("feed?source=infiniti")).toBe("/signals?source=infiniti");

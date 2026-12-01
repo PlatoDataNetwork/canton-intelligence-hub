@@ -42,7 +42,7 @@ describe("navKey", () => {
       "Research", "Assistant", "Data & API",
     ]);
     expect(NAV_GROUPS.find(([g]) => g === "Signals & Events")?.[1]).toEqual([
-      ["signals", "Signals"], ["calendar", "Calendar"], ["social", "Social"], ["seo", "Analytics"],
+      ["signals", "Signals"], ["calendar", "Calendar"], ["social", "Social"], ["network/analytics", "Analytics"],
     ]);
     for (const [name, items] of NAV_GROUPS) {
       if (name === "Data & API") continue; // Data Exports was explicitly requested beside API (3 items)

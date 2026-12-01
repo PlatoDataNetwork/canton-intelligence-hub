@@ -38,7 +38,7 @@ export function isNativePath(pathname: string) {
 }
 
 const NAV_LABELS = new Map(NAV_GROUPS.flatMap(([, items]) => items));
-const PAGE_HEADINGS: Record<string, string> = { "": "Canton Ecosystem Overview", backtest: "CIPX Basket Backtesting", "cipx-index": "CIPX Index", index: "CIPX Index", whitepapers: "Canton Network Whitepapers", research: "Canton Network Research", showcase: "Canton Company Showcase", calendar: "Canton Calendar", registry: "Canton Project Registry" };
+const PAGE_HEADINGS: Record<string, string> = { "": "Canton Ecosystem Overview", backtest: "CIPX Basket Backtesting", "cipx-index": "CIPX Index", index: "CIPX Index", whitepapers: "Canton Network Whitepapers", research: "Canton Network Research", showcase: "Canton Company Showcase", calendar: "Canton Calendar", registry: "Canton Project Registry", "network/analytics": "Analytics" };
 
 /** Fallback main heading for crawlers: shown only until the page renders its own H1. */
 function PageHeading({ pageKey }: { pageKey: string }) {
@@ -56,7 +56,7 @@ function PageHeading({ pageKey }: { pageKey: string }) {
     return () => observer.disconnect();
   }, [pageKey]);
   const seg = pageKey.split(/[/?]/)[0] ?? "";
-  const text = PAGE_HEADINGS[seg] ?? `${NAV_LABELS.get(seg) ?? seg.replace(/-/g, " ")} — Canton Signals`;
+  const text = PAGE_HEADINGS[pageKey] ?? PAGE_HEADINGS[seg] ?? `${NAV_LABELS.get(seg) ?? seg.replace(/-/g, " ")} — Canton Signals`;
   if (own && ownH2) return null;
   return <>
     {!own && <h1 className="ci-fallback-h1 sr-only">{text}</h1>}

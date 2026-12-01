@@ -6,6 +6,7 @@ export const DASHBOARD_SLUG_REDIRECTS: Readonly<Record<string, string>> = {
   spotlight: "showcase",
   "index-compare": "index",
   "data-export": "exports",
+  seo: "network/analytics",
 };
 
 /** Translate dashboard keys without changing public Community or public Feed articles. */

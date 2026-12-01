@@ -54,7 +54,6 @@ import { Route as DashboardExportsRouteImport } from './routes/_dashboard.export
 import { Route as DashboardGithubRouteImport } from './routes/_dashboard.github'
 import { Route as DashboardGraphRouteImport } from './routes/_dashboard.graph'
 import { Route as DashboardMethodRouteImport } from './routes/_dashboard.method'
-import { Route as DashboardNetworkRouteImport } from './routes/_dashboard.network'
 import { Route as DashboardOverviewRouteImport } from './routes/_dashboard.overview'
 import { Route as DashboardOverviewDigitalRouteImport } from './routes/_dashboard.overview-digital'
 import { Route as DashboardOverviewOriginalRouteImport } from './routes/_dashboard.overview-original'
@@ -63,7 +62,6 @@ import { Route as DashboardRegistryRouteImport } from './routes/_dashboard.regis
 import { Route as DashboardRewardsRouteImport } from './routes/_dashboard.rewards'
 import { Route as DashboardRoadmapRouteImport } from './routes/_dashboard.roadmap'
 import { Route as DashboardSearchRouteImport } from './routes/_dashboard.search'
-import { Route as DashboardSeoRouteImport } from './routes/_dashboard.seo'
 import { Route as DashboardSocialRouteImport } from './routes/_dashboard.social'
 import { Route as DashboardUniverseRouteImport } from './routes/_dashboard.universe'
 import { Route as DashboardValidatorsRouteImport } from './routes/_dashboard.validators'
@@ -82,6 +80,8 @@ import { Route as DashboardDevelopersIndexRouteImport } from './routes/_dashboar
 import { Route as DashboardDevelopersDevIdRouteImport } from './routes/_dashboard.developers.$devId'
 import { Route as DashboardIntelligenceIndexRouteImport } from './routes/_dashboard.intelligence.index'
 import { Route as DashboardIntelligenceSlugRouteImport } from './routes/_dashboard.intelligence.$slug'
+import { Route as DashboardNetworkIndexRouteImport } from './routes/_dashboard.network.index'
+import { Route as DashboardNetworkAnalyticsRouteImport } from './routes/_dashboard.network.analytics'
 import { Route as DashboardResearchIndexRouteImport } from './routes/_dashboard.research.index'
 import { Route as DashboardShowcaseIndexRouteImport } from './routes/_dashboard.showcase.index'
 import { Route as DashboardSignalsV2IndexRouteImport } from './routes/_dashboard.signals-v2.index'
@@ -388,11 +388,6 @@ const DashboardMethodRoute = DashboardMethodRouteImport.update({
   path: '/method',
   getParentRoute: () => DashboardRoute,
 } as any)
-const DashboardNetworkRoute = DashboardNetworkRouteImport.update({
-  id: '/network',
-  path: '/network',
-  getParentRoute: () => DashboardRoute,
-} as any)
 const DashboardOverviewRoute = DashboardOverviewRouteImport.update({
   id: '/overview',
   path: '/overview',
@@ -434,11 +429,6 @@ const DashboardRoadmapRoute = DashboardRoadmapRouteImport.update({
 const DashboardSearchRoute = DashboardSearchRouteImport.update({
   id: '/search',
   path: '/search',
-  getParentRoute: () => DashboardRoute,
-} as any)
-const DashboardSeoRoute = DashboardSeoRouteImport.update({
-  id: '/seo',
-  path: '/seo',
   getParentRoute: () => DashboardRoute,
 } as any)
 const DashboardSocialRoute = DashboardSocialRouteImport.update({
@@ -534,6 +524,17 @@ const DashboardIntelligenceSlugRoute =
   DashboardIntelligenceSlugRouteImport.update({
     id: '/intelligence/$slug',
     path: '/intelligence/$slug',
+    getParentRoute: () => DashboardRoute,
+  } as any)
+const DashboardNetworkIndexRoute = DashboardNetworkIndexRouteImport.update({
+  id: '/network/',
+  path: '/network/',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardNetworkAnalyticsRoute =
+  DashboardNetworkAnalyticsRouteImport.update({
+    id: '/network/analytics',
+    path: '/network/analytics',
     getParentRoute: () => DashboardRoute,
   } as any)
 const DashboardResearchIndexRoute = DashboardResearchIndexRouteImport.update({
@@ -999,7 +1000,6 @@ export interface FileRoutesByFullPath {
   '/graph': typeof DashboardGraphRoute
   '/index': typeof DashboardChar91indexChar93Route
   '/method': typeof DashboardMethodRoute
-  '/network': typeof DashboardNetworkRoute
   '/overview': typeof DashboardOverviewRoute
   '/overview-digital': typeof DashboardOverviewDigitalRoute
   '/overview-original': typeof DashboardOverviewOriginalRoute
@@ -1008,7 +1008,6 @@ export interface FileRoutesByFullPath {
   '/rewards': typeof DashboardRewardsRoute
   '/roadmap': typeof DashboardRoadmapRoute
   '/search': typeof DashboardSearchRoute
-  '/seo': typeof DashboardSeoRoute
   '/social': typeof DashboardSocialRoute
   '/universe': typeof DashboardUniverseRoute
   '/validators': typeof DashboardValidatorsRoute
@@ -1024,6 +1023,7 @@ export interface FileRoutesByFullPath {
   '/cip-media/$channel': typeof DashboardCipMediaChannelRoute
   '/developers/$devId': typeof DashboardDevelopersDevIdRoute
   '/intelligence/$slug': typeof DashboardIntelligenceSlugRoute
+  '/network/analytics': typeof DashboardNetworkAnalyticsRoute
   '/signals-v2/$slug': typeof DashboardSignalsV2SlugRoute
   '/signals/$slug': typeof DashboardSignalsSlugRoute
   '/api/public/agent-proxy': typeof ApiPublicAgentProxyRoute
@@ -1071,6 +1071,7 @@ export interface FileRoutesByFullPath {
   '/cip-media/': typeof DashboardCipMediaIndexRoute
   '/developers/': typeof DashboardDevelopersIndexRoute
   '/intelligence/': typeof DashboardIntelligenceIndexRoute
+  '/network/': typeof DashboardNetworkIndexRoute
   '/research/': typeof DashboardResearchIndexRoute
   '/showcase/': typeof DashboardShowcaseIndexRoute
   '/signals-v2/': typeof DashboardSignalsV2IndexRoute
@@ -1151,7 +1152,6 @@ export interface FileRoutesByTo {
   '/graph': typeof DashboardGraphRoute
   '/index': typeof DashboardChar91indexChar93Route
   '/method': typeof DashboardMethodRoute
-  '/network': typeof DashboardNetworkRoute
   '/overview': typeof DashboardOverviewRoute
   '/overview-digital': typeof DashboardOverviewDigitalRoute
   '/overview-original': typeof DashboardOverviewOriginalRoute
@@ -1160,7 +1160,6 @@ export interface FileRoutesByTo {
   '/rewards': typeof DashboardRewardsRoute
   '/roadmap': typeof DashboardRoadmapRoute
   '/search': typeof DashboardSearchRoute
-  '/seo': typeof DashboardSeoRoute
   '/social': typeof DashboardSocialRoute
   '/universe': typeof DashboardUniverseRoute
   '/validators': typeof DashboardValidatorsRoute
@@ -1176,6 +1175,7 @@ export interface FileRoutesByTo {
   '/cip-media/$channel': typeof DashboardCipMediaChannelRoute
   '/developers/$devId': typeof DashboardDevelopersDevIdRoute
   '/intelligence/$slug': typeof DashboardIntelligenceSlugRoute
+  '/network/analytics': typeof DashboardNetworkAnalyticsRoute
   '/signals-v2/$slug': typeof DashboardSignalsV2SlugRoute
   '/signals/$slug': typeof DashboardSignalsSlugRoute
   '/api/public/agent-proxy': typeof ApiPublicAgentProxyRoute
@@ -1223,6 +1223,7 @@ export interface FileRoutesByTo {
   '/cip-media': typeof DashboardCipMediaIndexRoute
   '/developers': typeof DashboardDevelopersIndexRoute
   '/intelligence': typeof DashboardIntelligenceIndexRoute
+  '/network': typeof DashboardNetworkIndexRoute
   '/research': typeof DashboardResearchIndexRoute
   '/showcase': typeof DashboardShowcaseIndexRoute
   '/signals-v2': typeof DashboardSignalsV2IndexRoute
@@ -1306,7 +1307,6 @@ export interface FileRoutesById {
   '/_dashboard/graph': typeof DashboardGraphRoute
   '/_dashboard/index': typeof DashboardChar91indexChar93Route
   '/_dashboard/method': typeof DashboardMethodRoute
-  '/_dashboard/network': typeof DashboardNetworkRoute
   '/_dashboard/overview': typeof DashboardOverviewRoute
   '/_dashboard/overview-digital': typeof DashboardOverviewDigitalRoute
   '/_dashboard/overview-original': typeof DashboardOverviewOriginalRoute
@@ -1315,7 +1315,6 @@ export interface FileRoutesById {
   '/_dashboard/rewards': typeof DashboardRewardsRoute
   '/_dashboard/roadmap': typeof DashboardRoadmapRoute
   '/_dashboard/search': typeof DashboardSearchRoute
-  '/_dashboard/seo': typeof DashboardSeoRoute
   '/_dashboard/social': typeof DashboardSocialRoute
   '/_dashboard/universe': typeof DashboardUniverseRoute
   '/_dashboard/validators': typeof DashboardValidatorsRoute
@@ -1331,6 +1330,7 @@ export interface FileRoutesById {
   '/_dashboard/cip-media/$channel': typeof DashboardCipMediaChannelRoute
   '/_dashboard/developers/$devId': typeof DashboardDevelopersDevIdRoute
   '/_dashboard/intelligence/$slug': typeof DashboardIntelligenceSlugRoute
+  '/_dashboard/network/analytics': typeof DashboardNetworkAnalyticsRoute
   '/_dashboard/signals-v2/$slug': typeof DashboardSignalsV2SlugRoute
   '/_dashboard/signals/$slug': typeof DashboardSignalsSlugRoute
   '/api/public/agent-proxy': typeof ApiPublicAgentProxyRoute
@@ -1378,6 +1378,7 @@ export interface FileRoutesById {
   '/_dashboard/cip-media/': typeof DashboardCipMediaIndexRoute
   '/_dashboard/developers/': typeof DashboardDevelopersIndexRoute
   '/_dashboard/intelligence/': typeof DashboardIntelligenceIndexRoute
+  '/_dashboard/network/': typeof DashboardNetworkIndexRoute
   '/_dashboard/research/': typeof DashboardResearchIndexRoute
   '/_dashboard/showcase/': typeof DashboardShowcaseIndexRoute
   '/_dashboard/signals-v2/': typeof DashboardSignalsV2IndexRoute
@@ -1461,7 +1462,6 @@ export interface FileRouteTypes {
     | '/graph'
     | '/index'
     | '/method'
-    | '/network'
     | '/overview'
     | '/overview-digital'
     | '/overview-original'
@@ -1470,7 +1470,6 @@ export interface FileRouteTypes {
     | '/rewards'
     | '/roadmap'
     | '/search'
-    | '/seo'
     | '/social'
     | '/universe'
     | '/validators'
@@ -1486,6 +1485,7 @@ export interface FileRouteTypes {
     | '/cip-media/$channel'
     | '/developers/$devId'
     | '/intelligence/$slug'
+    | '/network/analytics'
     | '/signals-v2/$slug'
     | '/signals/$slug'
     | '/api/public/agent-proxy'
@@ -1533,6 +1533,7 @@ export interface FileRouteTypes {
     | '/cip-media/'
     | '/developers/'
     | '/intelligence/'
+    | '/network/'
     | '/research/'
     | '/showcase/'
     | '/signals-v2/'
@@ -1613,7 +1614,6 @@ export interface FileRouteTypes {
     | '/graph'
     | '/index'
     | '/method'
-    | '/network'
     | '/overview'
     | '/overview-digital'
     | '/overview-original'
@@ -1622,7 +1622,6 @@ export interface FileRouteTypes {
     | '/rewards'
     | '/roadmap'
     | '/search'
-    | '/seo'
     | '/social'
     | '/universe'
     | '/validators'
@@ -1638,6 +1637,7 @@ export interface FileRouteTypes {
     | '/cip-media/$channel'
     | '/developers/$devId'
     | '/intelligence/$slug'
+    | '/network/analytics'
     | '/signals-v2/$slug'
     | '/signals/$slug'
     | '/api/public/agent-proxy'
@@ -1685,6 +1685,7 @@ export interface FileRouteTypes {
     | '/cip-media'
     | '/developers'
     | '/intelligence'
+    | '/network'
     | '/research'
     | '/showcase'
     | '/signals-v2'
@@ -1767,7 +1768,6 @@ export interface FileRouteTypes {
     | '/_dashboard/graph'
     | '/_dashboard/index'
     | '/_dashboard/method'
-    | '/_dashboard/network'
     | '/_dashboard/overview'
     | '/_dashboard/overview-digital'
     | '/_dashboard/overview-original'
@@ -1776,7 +1776,6 @@ export interface FileRouteTypes {
     | '/_dashboard/rewards'
     | '/_dashboard/roadmap'
     | '/_dashboard/search'
-    | '/_dashboard/seo'
     | '/_dashboard/social'
     | '/_dashboard/universe'
     | '/_dashboard/validators'
@@ -1792,6 +1791,7 @@ export interface FileRouteTypes {
     | '/_dashboard/cip-media/$channel'
     | '/_dashboard/developers/$devId'
     | '/_dashboard/intelligence/$slug'
+    | '/_dashboard/network/analytics'
     | '/_dashboard/signals-v2/$slug'
     | '/_dashboard/signals/$slug'
     | '/api/public/agent-proxy'
@@ -1839,6 +1839,7 @@ export interface FileRouteTypes {
     | '/_dashboard/cip-media/'
     | '/_dashboard/developers/'
     | '/_dashboard/intelligence/'
+    | '/_dashboard/network/'
     | '/_dashboard/research/'
     | '/_dashboard/showcase/'
     | '/_dashboard/signals-v2/'
@@ -2298,13 +2299,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardMethodRouteImport
       parentRoute: typeof DashboardRoute
     }
-    '/_dashboard/network': {
-      id: '/_dashboard/network'
-      path: '/network'
-      fullPath: '/network'
-      preLoaderRoute: typeof DashboardNetworkRouteImport
-      parentRoute: typeof DashboardRoute
-    }
     '/_dashboard/overview': {
       id: '/_dashboard/overview'
       path: '/overview'
@@ -2359,13 +2353,6 @@ declare module '@tanstack/react-router' {
       path: '/search'
       fullPath: '/search'
       preLoaderRoute: typeof DashboardSearchRouteImport
-      parentRoute: typeof DashboardRoute
-    }
-    '/_dashboard/seo': {
-      id: '/_dashboard/seo'
-      path: '/seo'
-      fullPath: '/seo'
-      preLoaderRoute: typeof DashboardSeoRouteImport
       parentRoute: typeof DashboardRoute
     }
     '/_dashboard/social': {
@@ -2492,6 +2479,20 @@ declare module '@tanstack/react-router' {
       path: '/intelligence/$slug'
       fullPath: '/intelligence/$slug'
       preLoaderRoute: typeof DashboardIntelligenceSlugRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/_dashboard/network/': {
+      id: '/_dashboard/network/'
+      path: '/network'
+      fullPath: '/network/'
+      preLoaderRoute: typeof DashboardNetworkIndexRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/_dashboard/network/analytics': {
+      id: '/_dashboard/network/analytics'
+      path: '/network/analytics'
+      fullPath: '/network/analytics'
+      preLoaderRoute: typeof DashboardNetworkAnalyticsRouteImport
       parentRoute: typeof DashboardRoute
     }
     '/_dashboard/research/': {
@@ -3071,7 +3072,6 @@ interface DashboardRouteChildren {
   DashboardGraphRoute: typeof DashboardGraphRoute
   DashboardChar91indexChar93Route: typeof DashboardChar91indexChar93Route
   DashboardMethodRoute: typeof DashboardMethodRoute
-  DashboardNetworkRoute: typeof DashboardNetworkRoute
   DashboardOverviewRoute: typeof DashboardOverviewRoute
   DashboardOverviewDigitalRoute: typeof DashboardOverviewDigitalRoute
   DashboardOverviewOriginalRoute: typeof DashboardOverviewOriginalRoute
@@ -3080,7 +3080,6 @@ interface DashboardRouteChildren {
   DashboardRewardsRoute: typeof DashboardRewardsRoute
   DashboardRoadmapRoute: typeof DashboardRoadmapRoute
   DashboardSearchRoute: typeof DashboardSearchRoute
-  DashboardSeoRoute: typeof DashboardSeoRoute
   DashboardSocialRoute: typeof DashboardSocialRoute
   DashboardUniverseRoute: typeof DashboardUniverseRoute
   DashboardValidatorsRoute: typeof DashboardValidatorsRoute
@@ -3088,11 +3087,13 @@ interface DashboardRouteChildren {
   DashboardCipMediaChannelRoute: typeof DashboardCipMediaChannelRoute
   DashboardDevelopersDevIdRoute: typeof DashboardDevelopersDevIdRoute
   DashboardIntelligenceSlugRoute: typeof DashboardIntelligenceSlugRoute
+  DashboardNetworkAnalyticsRoute: typeof DashboardNetworkAnalyticsRoute
   DashboardSignalsV2SlugRoute: typeof DashboardSignalsV2SlugRoute
   DashboardSignalsSlugRoute: typeof DashboardSignalsSlugRoute
   DashboardCipMediaIndexRoute: typeof DashboardCipMediaIndexRoute
   DashboardDevelopersIndexRoute: typeof DashboardDevelopersIndexRoute
   DashboardIntelligenceIndexRoute: typeof DashboardIntelligenceIndexRoute
+  DashboardNetworkIndexRoute: typeof DashboardNetworkIndexRoute
   DashboardResearchIndexRoute: typeof DashboardResearchIndexRoute
   DashboardShowcaseIndexRoute: typeof DashboardShowcaseIndexRoute
   DashboardSignalsV2IndexRoute: typeof DashboardSignalsV2IndexRoute
@@ -3122,7 +3123,6 @@ const DashboardRouteChildren: DashboardRouteChildren = {
   DashboardGraphRoute: DashboardGraphRoute,
   DashboardChar91indexChar93Route: DashboardChar91indexChar93Route,
   DashboardMethodRoute: DashboardMethodRoute,
-  DashboardNetworkRoute: DashboardNetworkRoute,
   DashboardOverviewRoute: DashboardOverviewRoute,
   DashboardOverviewDigitalRoute: DashboardOverviewDigitalRoute,
   DashboardOverviewOriginalRoute: DashboardOverviewOriginalRoute,
@@ -3131,7 +3131,6 @@ const DashboardRouteChildren: DashboardRouteChildren = {
   DashboardRewardsRoute: DashboardRewardsRoute,
   DashboardRoadmapRoute: DashboardRoadmapRoute,
   DashboardSearchRoute: DashboardSearchRoute,
-  DashboardSeoRoute: DashboardSeoRoute,
   DashboardSocialRoute: DashboardSocialRoute,
   DashboardUniverseRoute: DashboardUniverseRoute,
   DashboardValidatorsRoute: DashboardValidatorsRoute,
@@ -3139,11 +3138,13 @@ const DashboardRouteChildren: DashboardRouteChildren = {
   DashboardCipMediaChannelRoute: DashboardCipMediaChannelRoute,
   DashboardDevelopersDevIdRoute: DashboardDevelopersDevIdRoute,
   DashboardIntelligenceSlugRoute: DashboardIntelligenceSlugRoute,
+  DashboardNetworkAnalyticsRoute: DashboardNetworkAnalyticsRoute,
   DashboardSignalsV2SlugRoute: DashboardSignalsV2SlugRoute,
   DashboardSignalsSlugRoute: DashboardSignalsSlugRoute,
   DashboardCipMediaIndexRoute: DashboardCipMediaIndexRoute,
   DashboardDevelopersIndexRoute: DashboardDevelopersIndexRoute,
   DashboardIntelligenceIndexRoute: DashboardIntelligenceIndexRoute,
+  DashboardNetworkIndexRoute: DashboardNetworkIndexRoute,
   DashboardResearchIndexRoute: DashboardResearchIndexRoute,
   DashboardShowcaseIndexRoute: DashboardShowcaseIndexRoute,
   DashboardSignalsV2IndexRoute: DashboardSignalsV2IndexRoute,
