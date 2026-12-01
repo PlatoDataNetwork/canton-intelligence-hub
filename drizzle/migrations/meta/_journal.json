@@ -309,6 +309,13 @@
       "when": 1796139799560,
       "tag": "0043_track_feed_item_updates",
       "breakpoints": true
+    },
+    {
+      "idx": 44,
+      "version": "7",
+      "when": 1796140050645,
+      "tag": "0044_sync_ready_feed_articles",
+      "breakpoints": true
     }
   ]
 }

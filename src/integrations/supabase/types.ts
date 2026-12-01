@@ -591,6 +591,7 @@ export type Database = {
           created_at: string
           error: string | null
           status: string
+          updated_at: string
           url: string
         }
         ComputedFields: never
@@ -600,6 +601,7 @@ export type Database = {
           created_at?: string
           error?: string | null
           status?: string
+          updated_at?: string
           url: string
         }
         Update: {
@@ -608,6 +610,7 @@ export type Database = {
           created_at?: string
           error?: string | null
           status?: string
+          updated_at?: string
           url?: string
         }
         Relationships: []
@@ -1804,6 +1807,24 @@ export type Database = {
           _wallet: string
         }
         Returns: number
+      }
+      feed_articles_sync: {
+        Args: { _after: string; _limit: number; _since: string }
+        Returns: {
+          article: NonNullable<Json>
+          attempts: number
+          created_at: string
+          error: string | null
+          status: string
+          updated_at: string
+          url: string
+        }[]
+        SetofOptions: {
+          from: "*"
+          to: "feed_articles"
+          isOneToOne: false
+          isSetofReturn: true
+        }
       }
       feed_rewritten_urls: { Args: { _urls: string[] }; Returns: string[] }
       feed_sitemap_count: { Args: Record<PropertyKey, never>; Returns: number }

@@ -93,7 +93,7 @@ export async function readSnapshot(login: string): Promise<{ payload: OwnerPaylo
 
 export async function writeSnapshot(login: string, payload: OwnerPayload): Promise<void> {
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-  const { error } = await supabaseAdmin.from("github_owner_snapshots").upsert({ login: login.toLowerCase(), payload: payload as unknown as import("@/integrations/supabase/types").Json, fetched_at: new Date().toISOString() });
+  const { error } = await supabaseAdmin.from("github_owner_snapshots").upsert({ login: login.toLowerCase(), payload: payload as unknown as NonNullable<import("@/integrations/supabase/types").Json>, fetched_at: new Date().toISOString() });
   if (error) throw error;
 }
 
@@ -222,7 +222,7 @@ export async function runRepoSync(deadline = Date.now() + GITHUB_JOB_BUDGET_MS):
         const { error } = await supabaseAdmin.from("feed_items").upsert({ id: hashId(`ghrepo:${n.toLowerCase()}:${pushed}`), url: `${payload["url"] ?? `https://github.com/${n}`}/commits`, title: `${n}: new commits pushed`, description: String(payload["description"] ?? "").slice(0, 400), host: "github.com", source_type: "github", project_ids: owners.get(owner) ?? [], published_at: pushed, meta: { repo: n, event: "RepoPush", login: owner, via: "repo-sync" } }, { onConflict: "id" });
         if (error) throw error;
       }
-      const { error } = await supabaseAdmin.from("github_repo_snapshots").upsert({ full_name: n.toLowerCase(), payload: payload as import("@/integrations/supabase/types").Json, fetched_at: new Date().toISOString() });
+      const { error } = await supabaseAdmin.from("github_repo_snapshots").upsert({ full_name: n.toLowerCase(), payload: payload as unknown as NonNullable<import("@/integrations/supabase/types").Json>, fetched_at: new Date().toISOString() });
       if (error) throw error;
       return { n, ok: true };
     } catch (error) { console.error(`GitHub repo ${n}:`, String(error)); return { n, ok: false }; }
