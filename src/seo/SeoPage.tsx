@@ -66,7 +66,7 @@ export function SeoPage() {
     finally { setBusy(false); }
   };
   return <div className="seo">
-    <h1>SEO &amp; AI Visibility</h1>
+    <h1>Network Analytics</h1>
     <div className="seo-sub">How AI assistants and search engines see {d?.workspace?.url ?? "canton.w3ai.io"} · Data from Botric{d ? ` · updated ${new Date(d.fetchedAt).toLocaleString("en-US")}` : ""}
       {" "}<button type="button" className="seo-refresh" onClick={refresh} disabled={busy}>{busy ? "Refreshing…" : "Refresh now"}</button>
       {note && <span className="seo-refresh-note" role="status"> {note}</span>}</div>
