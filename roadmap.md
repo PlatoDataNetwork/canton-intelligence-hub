@@ -3,7 +3,8 @@
 ## Infiniti Markets feed mirror
 - [ ] Add safe incremental feed sync tracking and an API-key-protected full-row sync endpoint here.
 - [ ] Test cursor pagination and authenticated source reads.
-- [ ] Prepare the local table, five-minute puller and schedule setup for Infiniti Markets; destination changes require its own project chat.
+- [ ] Create the missing local `feed_items` table and sync-state storage in Infiniti Markets before inserting data; destination schema/code changes require its own project chat.
+- [ ] Prepare its five-minute puller and schedule to insert new rows and update existing rows by id.
 
 ## Plural Signals address
 - [x] Make `/signals` the canonical dashboard feed and article-reader address; update navigation, static references, metadata and sitemaps.

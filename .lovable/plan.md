@@ -6,9 +6,10 @@
 - Add focused tests for cursor validation, page limits, ordering and continuation; run the relevant API tests and verify the endpoint with an authenticated request.
 
 ## Destination project (Infiniti Markets)
-- Prepare a self-contained setup guide for its own project chat: create a local `feed_items` mirror and sync-state storage, call the source endpoint with a secret API key, upsert rows, and save the cursor.
+- First create its missing local `feed_items` table and sync-state storage in its own Lovable Cloud database; no data can be inserted until that schema exists.
+- Prepare a self-contained setup guide for its own project chat: call the source endpoint with a secret API key, insert new rows and update existing rows by `id`, then save the last sync cursor.
 - Use the confirmed five-minute schedule (288 checks per day), with bounded batches and retry-safe idempotent writes.
-- Apply and verify the destination changes from the Infiniti Markets chat because cross-project access here is read-only.
+- Apply and verify the destination schema and code from the Infiniti Markets chat because this chat has read-only access to that project and cannot insert into its database directly.
 
 ## Safety and scope
 - One-way synchronization only: Canton Signals to Infiniti Markets.
