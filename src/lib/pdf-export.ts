@@ -110,9 +110,9 @@ async function save(pages: HTMLElement[], filename: string, orientation: "portra
   for (let i = 0; i < pages.length; i++) {
     const page = pages[i];
     if (!page) continue;
-    const canvas = await html2canvas(page, { scale: 2, backgroundColor: null, useCORS: true, logging: false });
+    const canvas = await html2canvas(page, { scale: 1.6, backgroundColor: null, useCORS: true, logging: false });
     if (i) pdf.addPage("a4", orientation);
-    pdf.addImage(canvas.toDataURL("image/jpeg", 0.92), "JPEG", 0, 0, W, H, undefined, "FAST");
+    pdf.addImage(canvas.toDataURL("image/jpeg", 0.7), "JPEG", 0, 0, W, H, undefined, "FAST");
     const bounds = page.getBoundingClientRect();
     page.querySelectorAll<HTMLAnchorElement>("a[href]").forEach(link => {
       const href = link.getAttribute("href") ?? "";
