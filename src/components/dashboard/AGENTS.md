@@ -7,3 +7,4 @@
 - `/overview` is the dashboard entry while `/` stays the public home page; determine dashboard header/mobile context from the matched layout, never from a URL prefix.
 - Terminal Data Exports lives at `/exports` (old `/app/data-export` maps there via `dashboardHref`) because public `/data-export` already owns that URL; `/api-docs` and Terminal `/api` both render the shared `ApiDocs`.
 - Terminal Analytics lives at `/network/analytics` (old `/seo` permanently redirects there); `/network` stays the Graph page, so the two-segment address needs `network.index.tsx` rather than a `network.tsx` layout to keep one set of page tags.
+- DocumentActions portals shared React buttons into the legacy paper's empty slot; deck previews use isolated renderers and return their own cleanup so overlays cannot mutate routes or disrupt the underlying reader. Downloads reuse the live light-paper/dark-deck export pipeline with the complete shared disclosure.

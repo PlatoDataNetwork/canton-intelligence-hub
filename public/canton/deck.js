@@ -2,9 +2,9 @@
 (function () {
   const DECKS = {
     'canton-network-ecosystem-deep-dive': {
-      short: 'Canton Ecosystem Deck', kicker: 'Infiniti Signals · Ecosystem Deck', paper: 'The Canton Network Ecosystem',
+      short: 'Canton Ecosystem Deck', kicker: 'Canton Signals · Ecosystem Deck', paper: 'The Canton Network Ecosystem',
       slides: [
-        { cover: true, t: 'The Canton Network<br>Ecosystem', s: 'Institutional blockchain at scale — for investors and the community', m: ['16 slides', 'Based on the Infiniti Deep Dive white paper', 'Nov 2026'] },
+        { cover: true, t: 'The Canton Network<br>Ecosystem', s: 'Institutional blockchain at scale — for investors and the community', m: ['16 slides', 'Canton Signals Deep Dive', 'Original Nov 2026 edition'] },
         { k: 'Executive summary', t: 'A different model of blockchain that institutions actually use', b: ['Live since July 2024 as a privacy-native “network of networks”', 'More than $6T in real-world-asset value processed in 2025', 'Governance roster includes Goldman Sachs, DTCC, Visa, BNY and LSEG'], inv: 'Usage and fee revenue are compounding.', com: 'The full picture includes real criticism, not just highlights.' },
         { k: 'Scale', t: 'Usage numbers that rival the largest chains', st: [['$6T', 'RWA value processed in 2025'], ['$350B', 'daily settlement volume'], ['678K', 'average daily transactions']], inv: 'Activity is sustained, not a one-off spike.', com: '~28,500 daily active users on average since Nov 2025.' },
         { k: '1 · Fee revenue', t: 'The fee story outshines the token-price story', tb: [['30-day fees', '$65.52M', '$29.9M', '$6.6M'], ['24h revenue', '$2.13M', '$763,592', '$585,910']], th: ['Metric', 'Canton', 'Tron', 'Ethereum'], inv: 'Nearly 3× Tron and ~4× Ethereum on 30-day fees (DefiLlama).', com: 'Real fees come from real usage on the network.' },
@@ -44,7 +44,7 @@
       ],
     },
     'canton-issued-carbon-credits': {
-      short: 'Carbon Credits Deck', kicker: 'Infiniti Signals · Carbon Markets Deck', paper: 'Canton Issued Carbon Credits',
+      short: 'Carbon Credits Deck', kicker: 'Canton Signals · Carbon Markets Deck', paper: 'Canton Issued Carbon Credits',
       slides: [
         { cover: true, t: 'Canton Issued<br>Carbon Credits', s: 'The carbon credit market and Canton\'s approach to high-value market infrastructure', m: ['16 slides', 'Based on the Carbon Credits white paper', 'Nov 2026'] },
         { k: 'Executive summary', t: 'A huge market held back by its plumbing', b: ['Compliance carbon markets already trade hundreds of billions a year', 'The voluntary market is projected at $50–100B by 2030', 'Registries are fragmented, settlement is slow, double counting persists'], inv: 'Infrastructure, not demand, is the bottleneck.', com: 'Better rails mean more trustworthy climate claims.' },
@@ -93,8 +93,8 @@
       <div class="dk-foot"><span>${esc(D.paper)}</span><span>${i + 1} / ${n}</span></div></section>`;
   }
 
-  function render({ view, esc, slug, n }) {
-    destroy();
+  function render({ view, esc, slug, n, isolated = false }) {
+    if (!isolated) destroy();
     const D0 = DECKS[slug] || DECKS['canton-network-ecosystem-deep-dive'], D = { ...D0, slides: ordered(D0.slides) };
     const key = DECKS[slug] ? slug : 'canton-network-ecosystem-deep-dive';
     const total = D.slides.length;
@@ -104,7 +104,7 @@
       <div class="dk-stage" id="dkStage"><div class="dk-frame" id="dkFrame"></div></div>
       <div class="dk-bar"><button class="action-btn" id="dkPrev2">← Prev</button>
         <div class="dk-dots">${D.slides.map((_, j) => `<button data-j="${j}" aria-label="Slide ${j + 1}">${j + 1}</button>`).join('')}</div>
-        <button class="action-btn" id="dkNext2">Next →</button><button class="action-btn primary" id="dkZoom">Zoom ⤢</button><button class="action-btn" id="dkPdf">Download PDF ↓</button></div>
+        <button class="action-btn" id="dkNext2">Next →</button><button class="action-btn" id="dkZoom"${isolated ? ' hidden' : ''}>Zoom ⤢</button><button class="action-btn" id="dkPdf"${isolated ? ' hidden' : ''}>Download PDF ↓</button></div>
       <p class="dk-hint">Use ← → keys, swipe, or the numbers. Zoom opens full screen; Esc to close.</p>
     </div><div class="dk-zoom" id="dkZoomLayer" hidden><div class="dk-zframe" id="dkZFrame"></div><button class="dk-close" id="dkClose" aria-label="Close zoom">✕</button>
       <button class="dk-arrow l" id="dkZPrev" aria-label="Previous slide">‹</button><button class="dk-arrow r" id="dkZNext" aria-label="Next slide">›</button></div>`;
@@ -114,8 +114,10 @@
       $('dkFrame').innerHTML = html; $('dkZFrame').innerHTML = html;
       view.querySelectorAll('.dk-dots button').forEach((b, j) => b.classList.toggle('on', j === i));
       const h = `#/whitepapers/${key}/deck/${i + 1}`;
-      if (CIH.hash !== h) CIH.quiet(h);
-      try { if (parent !== window) parent.postMessage({ type: 'ci:route', path: h.replace(/^#\/?/, '') }, location.origin); } catch (e) {}
+      if (!isolated) {
+        if (CIH.hash !== h) CIH.quiet(h);
+        try { if (parent !== window) parent.postMessage({ type: 'ci:route', path: h.replace(/^#\/?/, '') }, location.origin); } catch (e) {}
+      }
     };
     const go = d => { i = Math.min(Math.max(i + d, 0), total - 1); draw(); };
     const open = () => { layer.hidden = false; document.body.style.overflow = 'hidden'; };
@@ -143,10 +145,23 @@
     let sx = null;
     const ts = e => { sx = e.touches[0].clientX; }, te = e => { if (sx == null) return; const dx = e.changedTouches[0].clientX - sx; sx = null; if (Math.abs(dx) > 50) go(dx < 0 ? 1 : -1); };
     document.addEventListener('keydown', key$); view.addEventListener('touchstart', ts, { passive: true }); view.addEventListener('touchend', te);
-    cleanup = () => { document.removeEventListener('keydown', key$); view.removeEventListener('touchstart', ts); view.removeEventListener('touchend', te); document.body.style.overflow = ''; };
+    const dispose = () => { document.removeEventListener('keydown', key$); view.removeEventListener('touchstart', ts); view.removeEventListener('touchend', te); if (!isolated) document.body.style.overflow = ''; };
+    if (!isolated) cleanup = dispose;
     draw();
+    return dispose;
   }
 
-  window.CantonDeck = { render, destroy, has: s => !!DECKS[s] };
+  async function download(slug, esc, disclosure = []) {
+    const D0 = DECKS[slug];
+    if (!D0 || !window.CantonPDF) throw new Error('The deck is still loading. Please try again.');
+    const appendix = [];
+    for (let i = 0; i < disclosure.length; i += 2) {
+      appendix.push({ k: 'Research Disclaimer & Important Disclosures', t: 'Infiniti Markets LLC — full disclosure', b: disclosure.slice(i, i + 2), inv: 'Information only. Not investment advice.', com: 'Canton Signals · canton.w3ai.io' });
+    }
+    const slides = [...ordered(D0.slides), ...appendix];
+    slides[0] = { ...slides[0], m: [`${slides.length} slides including disclosures`, 'Canton Signals Deep Dive', 'Original Nov 2026 edition'] };
+    return window.CantonPDF.deck({ title: D0.paper + ' Dark', slides: slides.map((s, i) => slideHTML(D0, s, i, slides.length, esc, slug)) });
+  }
+  window.CantonDeck = { render, destroy, download, has: s => !!DECKS[s] };
 })();
 document.addEventListener('click', e => { const d = e.target.closest && e.target.closest('[data-deck]'); if (d) { e.preventDefault(); e.stopPropagation(); CIH.hash = '#/whitepapers/' + d.dataset.deck + '/deck'; } }, true);

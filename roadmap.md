@@ -210,3 +210,8 @@
 - [x] Audit all 36 original citations; remove two missing pages and verify retained claims against current primary sources.
 - [x] Correct Foundation/resource names, Daml semantics, directory redirects and unsupported or outdated claims; preserve unrelated pages.
 - [x] Verify the real reader, source links, contents navigation and 20 focused tests; document checks in docs/canton-ecosystem-paper-review-2026-12-02.md. Live Vercel deployment remains a publication step.
+
+## White paper six-button controls
+- [x] Add six dark/grey actions for paper, deck, light paper download, dark deck download and both video overlays.
+- [x] Replace paper branding and deck labels with the Canton Signals orb/wordmark; isolated deck overlays leave the reader URL unchanged. The deck remains its original November edition.
+- [x] Verify all four overlays, slide navigation, video playback and both themes at 390/1060px; downloaded and visually inspected all 11 light-paper and 21 dark-deck PDF pages (including full disclosures). Fixed transparent overlay shell and deck slide-count mismatch; 29 focused tests passed. Live Vercel deployment remains required.

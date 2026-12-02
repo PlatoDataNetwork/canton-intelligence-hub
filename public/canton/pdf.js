@@ -120,7 +120,7 @@
       const name = slugify(title);
       if (isDeck) await go(mod, [...holder.children].map(x => x.firstElementChild), name);
       else { const parts = {}; holder.querySelectorAll(':scope > .pp-x').forEach(x => { parts[x.dataset.k] = x.innerHTML; }); await go(mod, parts, name); }
-    } catch (e) { console.error('PDF export failed, falling back to print', e); }
+    } catch (e) { console.error('PDF export failed', e); throw e; }
     finally { holder.remove(); busy = false; btns.forEach(b => { b.textContent = b.dataset.label || 'Download PDF ↓'; b.disabled = false; }); }
   }
 

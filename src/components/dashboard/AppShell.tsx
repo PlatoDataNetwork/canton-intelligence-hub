@@ -19,6 +19,7 @@ import deepdiveVideo from "@/assets/canton-deepdive.mp4.asset.json";
 import { HeaderSearch } from "@/components/site/HeaderSearch";
 import { ThemeToggle } from "@/components/site/ThemeToggle";
 import { LangMenu } from "@/components/site/LangMenu";
+import { DocumentActions } from "./DocumentActions";
 
 /** Sidebar entries that play a video in place instead of opening a page. */
 const VIDEO_ITEMS: Record<string, { src: string; shareUrl: string }> = {
@@ -185,6 +186,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         {native && <div className="ci-page">{children}</div>}
       </div>
       <AgentFab />
+      <DocumentActions path={location.pathname} />
       {clip && VIDEO_ITEMS[clip] && (
         <IntroVideoOverlay open onClose={() => setClip(null)} src={VIDEO_ITEMS[clip].src} shareUrl={VIDEO_ITEMS[clip].shareUrl} />
       )}

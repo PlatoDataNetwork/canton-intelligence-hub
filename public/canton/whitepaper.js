@@ -109,18 +109,19 @@
         <p>Nothing here implies endorsement by, or affiliation with, the Canton Network, Digital Asset, or any company, institution or publisher named. All names, logos and trademarks remain the property of their owners.</p>`;
       view.innerHTML = `<article class="wp-page">
         <header class="wp-cover">
-          <div class="wp-brand notranslate" translate="no"><span class="wp-brand-mark">∞</span><span>${D.author ? esc(D.author) : 'Infiniti <b>Signals</b>'}</span></div>
+          <div class="wp-brand notranslate" translate="no"><img class="wp-logo" src="/canton/orb.svg" alt="" width="34" height="34"><span class="wp-wordmark"><b>Canton</b>Signals</span></div>
           <div class="wp-kicker">${D.kicker}</div>
           <h1>${D.title}</h1>
           <p class="wp-subtitle">${D.subtitle}</p>
           <div class="wp-cover-rule"></div>
           <p class="wp-prepared">${D.prepared}</p>
           <div class="wp-meta">${D.meta.map(m => `<span>${m}</span>`).join('')}${sourceCount ? `<span>${sourceCount} sources</span>` : ''}</div>
-          <div class="wp-actions">
+          <div class="wp-actions"${CIH.host && key === 'canton-network-ecosystem-deep-dive' ? ` data-document-actions="${key}"` : ''}>
+            ${CIH.host && key === 'canton-network-ecosystem-deep-dive' ? '' : `
             ${D.pdfs ? `<a class="action-btn primary" href="/api/public/whitepaper-pdf?slug=canton-deep-dive-dark" target="_blank" rel="noopener" download="Canton-Ecosystem-Whitepaper-Dark.pdf">Download dark PDF ↓</a>
             <a class="action-btn" href="/api/public/whitepaper-pdf?slug=canton-deep-dive-light" target="_blank" rel="noopener" download="Canton-Ecosystem-Whitepaper-Light.pdf">Download light PDF ↓</a>` : ''}
             <a class="action-btn primary" href="#/whitepapers/${key in DOCS ? key : 'canton-network-ecosystem-deep-dive'}/deck">${D.deckLabel || 'View 16-slide deck ⤢'}</a>
-            <button class="action-btn" type="button" id="wpPrint">Download PDF ↓</button>
+            <button class="action-btn" type="button" id="wpPrint">Download PDF ↓</button>`}
           </div>
         </header>
         <div class="wp-layout">
@@ -145,7 +146,8 @@
         if (visible[0]) activate(visible[0].target.id);
       }, { rootMargin: '-12% 0px -72% 0px', threshold: 0 });
       view.querySelectorAll('.wp-section-heading').forEach(heading => observer.observe(heading));
-      view.querySelector('#wpPrint').onclick = () => window.CantonPDF ? window.CantonPDF.doc({ title: D.title, kicker: D.kicker, subtitle: D.subtitle, meta: [...D.meta, D.prepared], body: view.querySelector('.wp-article').innerHTML, disclaimer: false }) : window.print();
+      const printButton = view.querySelector('#wpPrint');
+      if (printButton) printButton.onclick = () => window.CantonPDF ? window.CantonPDF.doc({ title: D.title, kicker: D.kicker, subtitle: D.subtitle, meta: [...D.meta, D.prepared], body: view.querySelector('.wp-article').innerHTML, disclaimer: false }) : window.print();
       view.querySelector('#wpTop').onclick = () => window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     } catch (error) {
       if (error.name === 'AbortError' || current !== renderId) return;

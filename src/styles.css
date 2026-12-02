@@ -112,6 +112,10 @@
 }
 
 :root {
+  --document-dark: #111113;
+  --document-grey: #b4b4ba;
+  --document-line: #2e2e34;
+  --document-hover: #17171a;
   --overview-background: oklch(0.15 0.002 285);
   --overview-foreground: oklch(0.95 0.002 285);
   --overview-muted: oklch(0.73 0.005 285);
