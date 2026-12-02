@@ -9,6 +9,17 @@ import "./power25.css";
 
 const players = catalog.players;
 const sectors = [...new Set(players.map(p => p.sector))];
+// Concentric grid rings reserve a full, non-overlapping slot for every player.
+const slots = [
+  [2, 2],
+  [2, 1], [3, 1], [3, 2], [3, 3], [2, 3], [1, 3], [1, 2], [1, 1],
+  [2, 0], [3, 0], [4, 0], [4, 1], [4, 2], [4, 3], [4, 4], [3, 4],
+  [2, 4], [1, 4], [0, 4], [0, 3], [0, 2], [0, 1], [0, 0], [1, 0],
+];
+const mapPlayers = players.map((player, i) => {
+  const slot = slots[i];
+  return { ...player, x: 102 + (slot?.[0] ?? 2) * 174, y: 90 + (slot?.[1] ?? 2) * 120 };
+});
 
 export function Power25() {
   const [selected, setSelected] = useState(1);
@@ -31,16 +42,14 @@ export function Power25() {
     </div>
     <div className="power25-total" aria-live="polite">{filtered.length} / 25 players <span>Editorial selection · not a scored ranking</span></div>
     {!active ? <p role="status">No matching players.</p> : mode === "galaxy" ? <>
-      <div className="power25-map-scroll"><svg className="power25-map" viewBox="0 0 700 640" aria-label="Canton Power 25 membership map">
-        <circle className="power25-ring" cx="350" cy="320" r="170" /><circle className="power25-ring" cx="350" cy="320" r="270" />
-        {players.map((p, i) => {
-          const radius = i === 0 ? 0 : i <= 12 ? 170 : 270;
-          const angle = ((i <= 12 ? i - 1 : i - 13) / 12) * Math.PI * 2 - Math.PI / 2;
-          const x = 350 + Math.cos(angle) * radius, y = 320 + Math.sin(angle) * radius;
+      <div className="power25-map-scroll" tabIndex={0} role="region" aria-label="Scrollable Power 25 chart"><svg className="power25-map" viewBox="0 0 900 660" aria-label="Canton Power 25 membership map">
+        <g className="power25-connectors" aria-hidden="true">
+          {mapPlayers.slice(1).map(p => <line key={p.id} className={`${filtered.some(f => f.rank === p.rank) ? "" : "power25-muted"}${active.rank === p.rank ? " power25-selected" : ""}`} x1="450" y1="330" x2={p.x} y2={p.y} />)}
+        </g>
+        {mapPlayers.map(p => {
           const visible = filtered.some(f => f.rank === p.rank);
           return <g key={p.id} className={`power25-star${visible ? "" : " power25-muted"}${active.rank === p.rank ? " power25-selected" : ""}`}>
-            {i > 0 && <line x1="350" y1="320" x2={x} y2={y} />}
-            <foreignObject x={x - 51} y={y - 29} width="102" height="58"><Button variant="outline" className="power25-node" disabled={!visible} aria-label={`Select ${p.name}`} aria-pressed={active.rank === p.rank} onClick={() => setSelected(p.rank)}><span>{String(p.rank).padStart(2, "0")}</span><img src={p.logo} alt="" width="20" height="20" /><b>{p.name}</b></Button></foreignObject>
+            <foreignObject x={p.x - 73} y={p.y - 44} width="146" height="88"><Button variant="outline" className="power25-node" disabled={!visible} aria-label={`Select ${p.name}`} aria-pressed={active.rank === p.rank} onClick={() => setSelected(p.rank)}><span>{String(p.rank).padStart(2, "0")}</span><img src={p.logo} alt="" width="24" height="24" /><b>{p.name}</b></Button></foreignObject>
           </g>;
         })}
       </svg></div>
