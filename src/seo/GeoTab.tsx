@@ -125,7 +125,10 @@ export function GeoTab({ d }: { d: BotricBundle }) {
         return <div key={e.engine} className={`geo-eng ${PAL[i % PAL.length]}`}>
           <div className="h"><b>{ENGINE_NAME[e.engine] ?? e.engine}</b><span>{e.mentioned}/{e.total} answers</span></div>
           <div className="geo-meter"><i style={{ width: `${rate}%` }} /></div>
-          <div className="f"><span>Mention rate {rate.toFixed(0)}%</span><span>GEO score <b>{e.geoScore ?? "—"}</b></span></div>
+          <div className="f">
+            <div><span>Mention rate</span><b>{rate.toFixed(0)}%</b></div>
+            <div><span>GEO score</span><b>{e.geoScore ?? "—"}</b></div>
+          </div>
         </div>;
       }) : <p className="seo-mut">No per-engine results in the saved Analytics run yet.</p>}</div>
     </section>
