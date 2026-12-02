@@ -75,10 +75,6 @@
 .geo-run{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex:none}.geo-run small{color:var(--ink3);font-size:12px}
 .geo-btn{background:var(--n1);color:#111;border:0;border-radius:8px;padding:9px 16px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;transition:transform .15s,filter .15s}.geo-btn:hover:not(:disabled){filter:brightness(1.08);transform:translateY(-1px)}.geo-btn:disabled{opacity:.6;cursor:wait}
 .geo .net-kpi .s{color:var(--ink3)}
-.geo-readiness-kpis dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;margin:0}
-.geo-readiness-kpis dl>div{display:flex;justify-content:space-between;align-items:baseline;gap:6px;font-size:12px}
-.geo-readiness-kpis dt{color:var(--ink3)}
-.geo-readiness-kpis dd{margin:0;color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
 .geo-node{cursor:pointer;outline:none}.geo-node circle{stroke-width:3;stroke:var(--good)}.geo-node.geo-partial circle{stroke:var(--warn)}.geo-node.geo-blocked circle{stroke:var(--bad);fill-opacity:.25}
 .geo-node.on circle,.geo-node:focus-visible circle{stroke-width:5;filter:drop-shadow(0 0 10px var(--c))}.geo-node .geo-score{fill:#111;font-size:12px;font-weight:700}
 .net-edge.geo-blocked{stroke:var(--bad);stroke-dasharray:4 5}
