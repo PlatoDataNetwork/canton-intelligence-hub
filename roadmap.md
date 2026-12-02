@@ -1,5 +1,10 @@
 # Roadmap
 
+## White paper navigation and Canton Power 25
+- [x] Make contents navigation reach the cover and all sections in the actual reader scroll container; verify real contents scrolling and cover return on desktop/phone.
+- [x] Add a sourced editorial Power 25 with sectors, summaries, websites and Registry links; Canton Network first, Canton Foundation second, IntellectEU and Hypernative included. Network links explicitly to creator Digital Asset because it has no standalone Registry record.
+- [x] Build and verify an interactive Galaxy-style section plus complete readable/exportable list, search, sector filter and isolated overlay; 24 focused tests pass, no browser errors. Live deployment remains required.
+
 ## Infiniti Markets Signals clone
 - [x] Trace every `/signals` list, filter, card, reader and relationship dependency; required content is feed items, completed rewrites, Registry context and GitHub-project coverage, not CIPX scoring or unrelated tables.
 - [x] Add safe incremental sync tracking and API-key-protected full-row endpoints here for feed items, completed rewrites and Registry/GitHub context.

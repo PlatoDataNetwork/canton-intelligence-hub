@@ -51,7 +51,9 @@ export function DocumentActions({ path }: { path: string }) {
   const showPaper = () => {
     const cover = page?.querySelector(".wp-cover")?.cloneNode(true) as HTMLElement | undefined;
     cover?.querySelector(".wp-actions")?.remove();
-    setPaper(`${cover?.outerHTML ?? ""}<div class="wp-article">${page?.querySelector(".wp-article")?.innerHTML ?? ""}</div>`);
+    const article = page?.querySelector(".wp-article")?.cloneNode(true) as HTMLElement | undefined;
+    article?.querySelectorAll("[data-power25]").forEach(slot => { slot.replaceChildren(); });
+    setPaper(`${cover?.outerHTML ?? ""}<div class="wp-article">${article?.innerHTML ?? ""}</div>`);
     setOpen("paper");
   };
   const download = async (kind: "paper" | "deck") => {
@@ -65,6 +67,7 @@ export function DocumentActions({ path }: { path: string }) {
       } else {
         if (!tools.CantonPDF || !page) throw new Error("The white paper is still loading. Please try again.");
         const body = page.querySelector(".wp-article")?.cloneNode(true) as HTMLElement | undefined;
+        body?.querySelectorAll("[data-power25]").forEach(slot => slot.remove());
         const disclaimer = body?.querySelector("#wp-disclaimer");
         if (disclaimer) { while (disclaimer.nextSibling) disclaimer.nextSibling.remove(); disclaimer.remove(); }
         await tools.CantonPDF.doc({

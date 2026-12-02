@@ -22,6 +22,7 @@
       if (!skippedCover && /^#\s+/.test(trimmed)) { skippedCover = true; continue; }
       if (skippedCover && !headings.length && /^Nov 11, 2026/.test(trimmed)) continue;
       if (!trimmed) continue;
+      if (trimmed === ':::power25') { out.push('<div data-power25></div>'); continue; }
 
       const figure = trimmed.match(/^!\[([^\]]+)\]\((\/canton\/figures\/[a-z0-9-]+\.svg)\)$/);
       if (figure) {
@@ -71,7 +72,7 @@
         continue;
       }
       const paragraph = [trimmed];
-      while (i + 1 < lines.length && lines[i + 1].trim() && !/^(?:#{1,3}\s+|[-*]\s+|\||:::equation )/.test(lines[i + 1].trim())) {
+      while (i + 1 < lines.length && lines[i + 1].trim() && !/^(?:#{1,3}\s+|[-*]\s+|\||:::power25|:::equation )/.test(lines[i + 1].trim())) {
         paragraph.push(lines[++i].trim());
       }
       out.push(`<p>${inline(paragraph.join(' '), esc)}</p>`);
@@ -90,7 +91,7 @@
   }
 
   const DOCS = {
-    'canton-network-ecosystem-deep-dive': { src: 'data/whitepaper.md?v=20261202-validators', short: 'Canton Ecosystem Deep Dive', kicker: 'Canton Signals · Community Intelligence Brief', title: 'The Canton Network<br>Ecosystem', subtitle: 'A Deep Dive White Paper', prepared: 'Published November 11, 2026 · Validator economics and revenue reviewed December 2, 2026', meta: ['Reviewed Dec 2, 2026', '16 research sections', 'Canton Signals'], author: 'Canton Signals', asOf: 'December 2, 2026', deckLabel: 'Reviewed ecosystem deck ⤢', pdfs: false },
+    'canton-network-ecosystem-deep-dive': { src: 'data/whitepaper.md?v=20261202-power25', short: 'Canton Ecosystem Deep Dive', kicker: 'Canton Signals · Community Intelligence Brief', title: 'The Canton Network<br>Ecosystem', subtitle: 'A Deep Dive White Paper', prepared: 'Published November 11, 2026 · Reviewed December 2, 2026 · Canton Power 25 edition', meta: ['Reviewed Dec 2, 2026', '17 research sections', 'Canton Signals'], author: 'Canton Signals', asOf: 'December 2, 2026', deckLabel: 'Reviewed ecosystem deck ⤢', pdfs: false },
     'canton-index-protocol': { src: 'data/cip-whitepaper.md?v=6', short: 'CIPX Whitepaper', kicker: 'Canton Index Protocol · Whitepaper', title: 'Canton Index Protocol<br>(CIPX)', subtitle: 'Open Intelligence for the Canton Network', prepared: 'Reference basket · token not issued · CC-BY-4.0', meta: ['Nov 19, 2026', '50% Canton Coin', '30 constituents'], pdfs: false },
     'canton-issued-carbon-credits': { src: 'data/carbon-credits-whitepaper.md', short: 'Carbon Credits Whitepaper', kicker: 'Infiniti Deep Dive White Paper', title: 'Canton Issued<br>Carbon Credits', subtitle: 'The carbon credit market and Canton\'s approach to high-value market infrastructure', prepared: 'Prepared for the Canton Community Dashboard · November 2026', meta: ['Nov 16, 2026', 'Carbon markets', 'Market infrastructure'], pdfs: false },
   };
@@ -131,7 +132,7 @@
           </div>
         </header>
         <div class="wp-layout">
-          <aside class="wp-toc"><details open><summary>Contents <span>${document.headings.length} sections</span></summary><nav aria-label="White-paper contents">${contents(document.headings, esc)}</nav></details><div class="wp-toc-note">Research as of ${D.asOf || 'November 2026'}<br>${D.author || 'Infiniti Signals'}</div></aside>
+          <aside class="wp-toc"><button class="action-btn wp-cover-link" type="button" id="wpCoverTop">↑ Back to cover</button><details open><summary>Contents <span>${document.headings.length} sections</span></summary><nav aria-label="White-paper contents">${contents(document.headings, esc)}</nav></details><div class="wp-toc-note">Research as of ${D.asOf || 'November 2026'}<br>${D.author || 'Infiniti Signals'}</div></aside>
           <div class="wp-document"><div class="wp-reading-label">${D.short} <span>Full text</span></div><div class="wp-article">${document.html}</div>
             <footer class="wp-footer"><div class="wp-footer-brand notranslate" translate="no">${D.author || 'Infiniti Signals'}</div><p>This brief is prepared by ${D.author || 'Infiniti Signals'} for the Canton Community Dashboard. It synthesizes publicly available data and reporting as of ${D.asOf || 'November 2026'} and should not be construed as financial, investment, or legal advice. Figures cited from third-party and self-reported sources may be revised; see Sources for provenance.</p><button type="button" class="action-btn" id="wpTop">Back to top ↑</button></footer>
           </div>
@@ -154,7 +155,15 @@
       view.querySelectorAll('.wp-section-heading').forEach(heading => observer.observe(heading));
       const printButton = view.querySelector('#wpPrint');
       if (printButton) printButton.onclick = () => window.CantonPDF ? window.CantonPDF.doc({ title: D.title, kicker: D.kicker, subtitle: D.subtitle, meta: [...D.meta, D.prepared], body: view.querySelector('.wp-article').innerHTML, disclaimer: false }) : window.print();
-      view.querySelector('#wpTop').onclick = () => window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      const backToCover = () => {
+        const behavior = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+        const scroller = view.closest('.document-dialog-scroll') || CIH.scroller;
+        if (scroller) scroller.scrollTo({ top: 0, behavior }); else window.scrollTo({ top: 0, behavior });
+        view.querySelector('.wp-toc nav').scrollTop = 0;
+        buttons.forEach(button => button.classList.remove('on'));
+      };
+      view.querySelector('#wpTop').onclick = backToCover;
+      view.querySelector('#wpCoverTop').onclick = backToCover;
     } catch (error) {
       if (error.name === 'AbortError' || current !== renderId) return;
       view.innerHTML = `<div class="wp-error"><div class="eyebrow">Provenance</div><h1>${D.short}</h1><p>The document could not be loaded. ${esc(error.message)}</p><button type="button" class="action-btn" id="wpRetry">Try again</button></div>`;

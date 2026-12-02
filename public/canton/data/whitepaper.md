@@ -280,6 +280,166 @@ The research agenda follows directly: obtain longitudinal, comparable applicatio
 
 Readers can triangulate the [Project Registry](https://canton.w3ai.io/registry), [Signals](https://canton.w3ai.io/signals), [Network Analytics](https://canton.w3ai.io/network/analytics), [API documentation](https://canton.w3ai.io/api) and [Data Exports](https://canton.w3ai.io/exports). Network Analytics describes the site's observed network and traffic context; it is not a comprehensive chain audit. API access depends on endpoint scope and authorization, and an export preserves the source's limits rather than removing them. This framework is informational research, not investment, legal or tax advice.
 
+## 17. Canton Power 25 — An Editorial Ecosystem Map
+
+Canton Signals selects 25 influential ecosystem players across protocol, governance, market infrastructure, banking, payments, custody, security and development. This is an editorial research shortlist, not a quantitative league table, investment recommendation, Foundation endorsement or claim that every named product is live on the Global Synchronizer. Canton Network is #1 and Canton Foundation is #2 by editorial placement. Other positions organize the research narrative; they are not measured scores. Reviewed December 2, 2026.
+
+The name “Intellieu” is interpreted as **IntellectEU**, represented by its CatalyX Registry profile. Canton Network is a network rather than a company and has no standalone Registry entry; its Registry link explicitly points to creator Digital Asset. Galaxy spokes indicate shortlist membership only, not commercial partnerships between players.
+
+:::power25
+
+### Full Canton Power 25 Roster
+
+### 01. Canton Network — Protocol
+
+Privacy-preserving interoperability connects independently operated financial applications. The Global Synchronizer coordinates entitled participants without broadcasting every application’s plaintext state. Evidence reviewed 2026-12-02; a dated directory observation is not a claim of fresh production status.
+
+[Company / organization website](https://www.canton.network/) · [Creator: Digital Asset](https://canton.w3ai.io/registry/digital-asset) · [Canton relationship evidence](https://docs.canton.network/overview/learn/global-synchronizer-architecture)
+
+### 02. Canton Foundation — Governance
+
+Supports Global Synchronizer development and facilitates its governance. Foundation membership, Super Validator operation and operational voting are distinct roles. Evidence reviewed 2026-12-02; a dated directory observation is not a claim of fresh production status.
+
+[Company / organization website](https://canton.foundation/) · [Project Registry](https://canton.w3ai.io/registry/canton-foundation) · [Canton relationship evidence](https://canton.foundation/about-the-foundation/)
+
+### 03. Digital Asset — Protocol
+
+Creator of Canton and Daml, providing institutional application development, tokenization tools and enterprise support. Company funding is not capital deposited into the network. Evidence reviewed 2026-12-02; a dated directory observation is not a claim of fresh production status.
+
+[Company / organization website](https://www.digitalasset.com/) · [Project Registry](https://canton.w3ai.io/registry/digital-asset) · [Canton relationship evidence](https://www.canton.network/ecosystem)
+
+### 04. DTCC — Market infrastructure
+
+Post-trade infrastructure provider working with Digital Asset on DTC-custodied Treasury tokenization. The partnership does not imply that DTCC’s entire custody inventory is already tokenized on Canton. Evidence reviewed 2026-12-02; a dated directory observation is not a claim of fresh production status.
+
+[Company / organization website](https://www.dtcc.com/) · [Project Registry](https://canton.w3ai.io/registry/dtcc) · [Canton relationship evidence](https://www.canton.network/dtcc-tokenization-service-on-canton)
+
+### 05. Broadridge — Market infrastructure
+
+Operates Distributed Ledger Repo using Canton technology and offers institutional tokenization services. Repo turnover describes application activity, not unique assets locked. Evidence reviewed 2026-12-02; a dated directory observation is not a claim of fresh production status.
+
+[Company / organization website](https://www.broadridge.com/) · [Project Registry](https://canton.w3ai.io/registry/broadridge) · [Canton relationship evidence](https://www.canton.network/ecosystem)
+
+### 06. Euroclear — Market infrastructure
+
+Securities settlement and collateral infrastructure provider. The Canton directory documents participation in tokenized gold, Eurobond and gilt collateral initiatives, rather than migration of its entire business. Evidence reviewed 2026-12-02; a dated directory observation is not a claim of fresh production status.
+
+[Company / organization website](https://www.euroclear.com/) · [Project Registry](https://canton.w3ai.io/registry/euroclear) · [Canton relationship evidence](https://www.canton.network/ecosystem)
+
+### 07. Tradeweb — Trading & liquidity
+
+Electronic markets operator with a Canton financing application supporting collateral-network initiatives and connections to asset providers. Evidence reviewed 2026-11-10; a dated directory observation is not a claim of fresh production status.
+
+[Company / organization website](https://www.tradeweb.com/) · [Project Registry](https://canton.w3ai.io/registry/tradeweb) · [Canton relationship evidence](https://www.canton.network/ecosystem)
+
+### 08. Goldman Sachs — Banking
+
+Provides the Goldman Sachs Digital Asset Platform using Canton technology. Platform participation is not evidence that all bank operations use the Global Synchronizer. Evidence reviewed 2026-12-02; a dated directory observation is not a claim of fresh production status.
+
+[Company / organization website](https://www.goldmansachs.com/) · [Project Registry](https://canton.w3ai.io/registry/goldman-sachs) · [Canton relationship evidence](https://www.canton.network/ecosystem)
+
+### 09. HSBC — Banking
+
+Provides HSBC Orion and participates in Canton-based applications and pilots, including connections to HKEX Synapse. Individual platforms and deployments have their own access arrangements. Evidence reviewed 2026-12-02; a dated directory observation is not a claim of fresh production status.
+
+[Company / organization website](https://www.hsbc.com/) · [Project Registry](https://canton.w3ai.io/registry/hsbc) · [Canton relationship evidence](https://www.canton.network/ecosystem)
+
+### 10. BNP Paribas — Banking
+
+Operates the Neobonds tokenization platform and is identified in the Canton directory as a strategic launch partner. This establishes a named relationship, not a network-wide asset balance. Evidence reviewed 2026-12-02; a dated directory observation is not a claim of fresh production status.
+
+[Company / organization website](https://group.bnpparibas/) · [Project Registry](https://canton.w3ai.io/registry/bnp-paribas) · [Canton relationship evidence](https://www.canton.network/ecosystem)
+
+### 11. HKEX — Market infrastructure
+
+HKEX Synapse uses Canton technology to standardize and accelerate Northbound Stock Connect post-trade workflows. This is a specific settlement application, not an assertion that all exchange trading is on-chain. Evidence reviewed 2026-12-02; a dated directory observation is not a claim of fresh production status.
+
+[Company / organization website](https://www.hkex.com.hk/) · [Project Registry](https://canton.w3ai.io/registry/hkex) · [Canton relationship evidence](https://www.canton.network/ecosystem)
+
+### 12. London Stock Exchange — Market infrastructure
+
+The Canton directory identifies the organization with Digital Settlement House (DiSH Cash), connecting settlement across independent payment networks. Scope is the named initiative, not all LSEG services. Evidence reviewed 2026-11-10; a dated directory observation is not a claim of fresh production status.
+
+[Company / organization website](https://www.londonstockexchange.com/) · [Project Registry](https://canton.w3ai.io/registry/london-stock-exchange) · [Canton relationship evidence](https://www.canton.network/ecosystem)
+
+### 13. Circle — Payments & assets
+
+Stablecoin and digital-asset infrastructure provider associated in the Canton directory with USDCx and USYC. Each product has its own issuer, eligibility and redemption conditions. Evidence reviewed 2026-12-02; a dated directory observation is not a claim of fresh production status.
+
+[Company / organization website](https://www.circle.com/) · [Project Registry](https://canton.w3ai.io/registry/circle) · [Canton relationship evidence](https://www.canton.network/ecosystem)
+
+### 14. SG-FORGE — Payments & assets
+
+Société Générale’s digital-asset subsidiary is pursuing Canton stablecoin and tokenized-collateral initiatives. Product regulation and availability must be checked for the specific asset and jurisdiction. Evidence reviewed 2026-11-10; a dated directory observation is not a claim of fresh production status.
+
+[Company / organization website](https://www.sgforge.com/) · [Project Registry](https://canton.w3ai.io/registry/sg-forge) · [Canton relationship evidence](https://www.canton.network/ecosystem)
+
+### 15. Cumberland — Trading & liquidity
+
+Institutional crypto trading firm identified by Canton as a strategic partner, Super Validator and Foundation member, with participation in network applications. Evidence reviewed 2026-12-02; a dated directory observation is not a claim of fresh production status.
+
+[Company / organization website](https://www.cumberland.io/) · [Project Registry](https://canton.w3ai.io/registry/cumberland-sv) · [Canton relationship evidence](https://www.canton.network/ecosystem)
+
+### 16. Chainlink — Interoperability
+
+Provides data and interoperability infrastructure for onchain finance and is listed in the Canton ecosystem. A directory listing does not establish that every Chainlink service is live on Canton. Evidence reviewed 2026-12-02; a dated directory observation is not a claim of fresh production status.
+
+[Company / organization website](https://chain.link/) · [Project Registry](https://canton.w3ai.io/registry/chainlink) · [Canton relationship evidence](https://www.canton.network/ecosystem)
+
+### 17. Fireblocks — Custody
+
+Provides institutional custody and tokenization infrastructure for Canton participants to issue, manage and move digital assets. Custody and permissions remain deployment-specific. Evidence reviewed 2026-12-02; a dated directory observation is not a claim of fresh production status.
+
+[Company / organization website](https://www.fireblocks.com/) · [Project Registry](https://canton.w3ai.io/registry/fireblocks) · [Canton relationship evidence](https://www.canton.network/ecosystem)
+
+### 18. BitGo — Custody
+
+Digital-asset custody, wallet and settlement infrastructure provider listed in the Canton ecosystem. Product availability and regulatory coverage depend on entity and jurisdiction. Evidence reviewed 2026-12-02; a dated directory observation is not a claim of fresh production status.
+
+[Company / organization website](https://www.bitgo.com/) · [Project Registry](https://canton.w3ai.io/registry/bitgo) · [Canton relationship evidence](https://www.canton.network/ecosystem)
+
+### 19. Taurus — Custody
+
+Provides infrastructure to custody, issue and manage digital assets and is identified as a Canton Foundation member. Membership is not a security certification for every product. Evidence reviewed 2026-11-10; a dated directory observation is not a claim of fresh production status.
+
+[Company / organization website](https://www.taurushq.com/) · [Project Registry](https://canton.w3ai.io/registry/taurus) · [Canton relationship evidence](https://www.canton.network/ecosystem)
+
+### 20. IntellectEU / CatalyX — Developer infrastructure
+
+CatalyX, IntellectEU’s digital-assets unit, supplies Canton node infrastructure, Super Validator operations, wallet connectivity, Daml development and ongoing operations. Evidence reviewed 2026-12-02; a dated directory observation is not a claim of fresh production status.
+
+[Company / organization website](https://www.intellecteu.com/) · [Project Registry](https://canton.w3ai.io/registry/catalyx-by-intellecteu) · [Canton relationship evidence](https://www.catalyx.solutions/canton-network)
+
+### 21. Hypernative — Security
+
+Provides real-time onchain risk monitoring and automated threat response. Its October 27, 2025 announcement confirms a Canton Super Validator role; additional monitoring capabilities were described as future development. Evidence reviewed 2026-12-02; a dated directory observation is not a claim of fresh production status.
+
+[Company / organization website](https://www.hypernative.io/) · [Project Registry](https://canton.w3ai.io/registry/hypernative) · [Canton relationship evidence](https://www.hypernative.io/insights/blog/hypernative-joins-the-canton-network-as-super-validator)
+
+### 22. Archax — Payments & assets
+
+Digital-asset exchange, broker and custodian listed in Canton’s ecosystem, offering issuance, trading and safeguarding infrastructure for tokenized assets and securities. Evidence reviewed 2026-12-02; a dated directory observation is not a claim of fresh production status.
+
+[Company / organization website](https://archax.com/) · [Project Registry](https://canton.w3ai.io/registry/archax) · [Canton relationship evidence](https://www.canton.network/ecosystem)
+
+### 23. Obligate — Payments & assets
+
+Provides digital-securities issuance and settlement infrastructure, including legally structured onchain debt and issuer-investor distribution workflows. Evidence reviewed 2026-11-10; a dated directory observation is not a claim of fresh production status.
+
+[Company / organization website](https://www.obligate.com/) · [Project Registry](https://canton.w3ai.io/registry/obligate) · [Canton relationship evidence](https://www.canton.network/ecosystem)
+
+### 24. Kiln — Developer infrastructure
+
+Provides wallet and node services to Canton users. Infrastructure services should not be read as a guaranteed validator yield or equal Super Validator reward allocation. Evidence reviewed 2026-12-02; a dated directory observation is not a claim of fresh production status.
+
+[Company / organization website](https://www.kiln.fi/) · [Project Registry](https://canton.w3ai.io/registry/kiln) · [Canton relationship evidence](https://www.canton.network/ecosystem)
+
+### 25. Figment — Developer infrastructure
+
+Institutional blockchain infrastructure and staking-services provider listed in the Canton ecosystem. Participation does not establish a passive staking yield for Canton Coin. Evidence reviewed 2026-12-02; a dated directory observation is not a claim of fresh production status.
+
+[Company / organization website](https://figment.io/) · [Project Registry](https://canton.w3ai.io/registry/figment) · [Canton relationship evidence](https://www.canton.network/ecosystem)
+
 ## Conclusion
 
 Canton's distinctive proposition is privacy-preserving interoperability for independently operated financial applications. Evidence of institutional participation and funded development is meaningful, but it should be presented with precise deployment stages and measurement boundaries. Daml's immutable contracts, consuming and nonconsuming choices, and explicit authorization model are central to understanding the system; they are not a guarantee that every application is secure.
