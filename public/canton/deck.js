@@ -11,7 +11,7 @@
       "t": "The Canton Network<br>Ecosystem",
       "s": "Reviewed institutional research · capabilities, evidence and practical diligence",
       "m": [
-        "29 slides",
+        "30 slides",
         "Canton Signals Deep Dive",
         "Reviewed Dec 2, 2026"
       ]
@@ -404,13 +404,25 @@
         "No offer, custody, asset management or verified reserve backing",
         "AI-assisted public-source research; verify original sources"
       ]
+    },
+    {
+      "k": "Thank you",
+      "t": "Thank you",
+      "thanks": true,
+      "email": "zephr@w3ai.io",
+      "s": "Questions, corrections and rights requests",
+      "b": [
+        "Open informational research published by Infiniti Markets LLC — not investment, legal or tax advice",
+        "No offer or solicitation, no custody or asset management, no verified reserve backing",
+        "AI-assisted public-source research; verify every figure at its original publisher"
+      ]
     }
   ]
 },
     'canton-index-protocol': {
       short: 'CIPX Deck', kicker: 'Canton Index Protocol · Deck', paper: 'Canton Index Protocol (CIPX)',
       slides: [
-        { cover: true, t: 'Canton Index Protocol<br>(CIPX)', s: 'Open intelligence for the Canton Network — for investors and the community', m: ['16 slides', 'Based on the CIPX white paper', 'Token not issued'] },
+        { cover: true, t: 'Canton Index Protocol<br>(CIPX)', s: 'Open intelligence for the Canton Network — for investors and the community', m: ['17 slides', 'Based on the CIPX white paper', 'Token not issued'] },
         { k: 'What is CIPX?', t: 'One number that tracks the Canton ecosystem', b: ['A reference basket of Canton-connected public tokens', 'Canton Coin anchored at 50%; the rest split equally', 'Reset every day at 00:00 UTC'], inv: 'A benchmark for Canton-wide exposure.', com: 'An easy way to see how the ecosystem is doing.' },
         { k: '1 · Approach', t: 'A fixed native anchor, not a cap weight', b: ['Canton Coin always holds 50% of the basket', 'Market-cap weighting would let one token dominate', 'A fixed anchor keeps the index about Canton itself'], inv: 'Exposure stays centered on the network’s native asset.', com: 'Canton Coin is the heart of the index.' },
         { k: '1 · Approach', t: 'Equal dollars across the ecosystem, reset daily', b: ['Every other constituent holds the same dollar weight', 'Small and large projects count the same', 'Observation, not simulation: built from real published prices'], inv: 'Broad ecosystem signal, not a few large caps.', com: 'Every eligible project gets an equal voice.' },
@@ -426,12 +438,13 @@
         { k: 'Status', t: 'What CIPX is — and is not — today', b: ['A reference basket and measurement instrument', 'Token not issued; reserves and supply unverified', 'Historical comparison lines are not reconstructed CIPX performance'], inv: 'Not investment advice; no custody connected.', com: 'Status is structural, not a disclaimer.' },
         { k: 'Conclusion', t: 'A transparent benchmark for the Canton economy', b: ['50% Canton Coin, 50% equal-weighted ecosystem', 'Daily self-financing reset with published math', 'Built in the open under CC-BY-4.0'], inv: 'Track the ecosystem with one honest number.', com: 'Read the full white paper and explore the index.', end: true },
         { k: 'Disclaimer', t: 'Infiniti Markets LLC — full disclosure', b: ['Published by Infiniti Markets LLC as open research — informational only, not investment, legal or tax advice', 'No offer or solicitation to buy, sell or hold any asset, token or security', 'Infiniti Markets LLC does not manage money, hold client assets, or act as a broker, adviser or exchange', 'AI-assisted research from public sources; verify figures at the original publishers'], inv: 'Modelled NAV and basket values are illustrative — not proof of backing.', com: 'No endorsement by or affiliation with Canton, Digital Asset, or anyone named.' },
+        { k: 'Thank you', t: 'Thank you', thanks: true, email: 'zephr@w3ai.io', s: 'Questions, corrections and rights requests', b: ['Open informational research published by Infiniti Markets LLC — not investment, legal or tax advice', 'No offer or solicitation, no custody or asset management, no verified reserve backing', 'AI-assisted public-source research; verify every figure at its original publisher'] },
       ],
     },
     'canton-issued-carbon-credits': {
       short: 'Carbon Credits Deck', kicker: 'Canton Signals · Carbon Markets Deck', paper: 'Canton Issued Carbon Credits',
       slides: [
-        { cover: true, t: 'Canton Issued<br>Carbon Credits', s: 'The carbon credit market and Canton\'s approach to high-value market infrastructure', m: ['16 slides', 'Based on the Carbon Credits white paper', 'Nov 2026'] },
+        { cover: true, t: 'Canton Issued<br>Carbon Credits', s: 'The carbon credit market and Canton\'s approach to high-value market infrastructure', m: ['17 slides', 'Based on the Carbon Credits white paper', 'Nov 2026'] },
         { k: 'Executive summary', t: 'A huge market held back by its plumbing', b: ['Compliance carbon markets already trade hundreds of billions a year', 'The voluntary market is projected at $50–100B by 2030', 'Registries are fragmented, settlement is slow, double counting persists'], inv: 'Infrastructure, not demand, is the bottleneck.', com: 'Better rails mean more trustworthy climate claims.' },
         { k: '1 · Compliance demand', t: 'Mandatory markets prove the demand is real', st: [['~24%', 'of global emissions under carbon pricing'], ['$100B+', 'public revenue raised in 2024'], ['€55–100', 'EU allowance price range 2023–25']], inv: 'Policy-driven demand is durable, not cyclical.', com: 'Carbon is already a balance-sheet asset.' },
         { k: '1 · Voluntary market', t: 'Small today, structural tomorrow', st: [['$1–2B', 'traded in 2023–24'], ['$50–100B', 'projected annually by 2030'], ['2027', 'CORSIA becomes mandatory']], inv: 'Integrity reforms are restoring buyer confidence.', com: '4,000+ companies have net-zero targets to meet.' },
@@ -447,6 +460,7 @@
         { k: '7 · Roadmap', t: 'Three phases to market scale', b: ['Phase 1: pilot a bounded pool of CORSIA-eligible credits with one registry partner', 'Phase 2: connect venues and custody, add forward and financing contracts', 'Phase 3: Article 6 linkage — Canton as the settlement layer between markets'], inv: 'Start narrow, prove DvP, then scale.', com: 'Each phase is measurable and public.' },
         { k: 'Conclusion', t: 'The next high-value market on institutional rails', b: ['Carbon value touching institutional settlement could reach trillions this decade', 'Canton already runs the rails: privacy, atomicity, interoperability', 'Carbon credits are the natural adjacent asset class'], inv: 'The settlement layer position is the prize.', com: 'Read the full white paper for every source.', end: true },
         { k: 'Disclaimer', t: 'Infiniti Markets LLC — full disclosure', b: ['Published by Infiniti Markets LLC as open research — informational only, not investment, legal or tax advice', 'No offer or solicitation to buy, sell or hold any asset, token or security', 'Infiniti Markets LLC does not manage money, hold client assets, or act as a broker, adviser or exchange', 'AI-assisted research from public sources; verify figures at the original publishers'], inv: 'Market projections are third-party estimates, not forecasts by Infiniti Markets LLC.', com: 'No endorsement by or affiliation with Canton, Digital Asset, or anyone named.' },
+        { k: 'Thank you', t: 'Thank you', thanks: true, email: 'zephr@w3ai.io', s: 'Questions, corrections and rights requests', b: ['Open informational research published by Infiniti Markets LLC — not investment, legal or tax advice', 'No offer or solicitation, no custody or asset management, no verified reserve backing', 'AI-assisted public-source research; verify every figure at its original publisher'] },
       ],
     },
   };
@@ -473,6 +487,8 @@
     };
     const body = s.cover
       ? `<h1>${s.t}</h1><p class="dk-sub">${esc(s.s)}</p><div class="wp-cover-rule"></div><div class="wp-meta">${s.m.map(x => `<span>${esc(x)}</span>`).join('')}</div>`
+      : s.thanks
+      ? `<h1>${esc(s.t)}</h1><p class="dk-sub">${esc(s.s)}</p><div class="wp-cover-rule"></div><div class="dk-thanks-contacts"><a class="dk-thanks-mail" href="mailto:${esc(s.email)}">${esc(s.email)}</a><a class="dk-thanks-site" href="https://canton.w3ai.io" target="_blank" rel="noopener noreferrer">canton.w3ai.io</a></div><div class="dk-thanks-disclosure">${s.b.map(x => `<p>${esc(x)}</p>`).join('')}</div>`
       : `<div class="wp-kicker">${esc(String(s.k).replace(/^\d+\s*·\s*/, ''))}</div><h2>${esc(s.t)}</h2>
         ${s.b ? `<ul class="dk-list">${s.b.map(x => `<li class="dk-z">${esc(x)}</li>`).join('')}</ul>` : ''}
         ${editorial ? `<div class="dk-editorial-body">${editorialBodies[s.k] || ''}</div>` : s.figure ? `<img class="dk-research-figure" src="${esc(s.figure)}" alt="${esc(s.figureAlt)}" width="900" height="480">` : ''}
@@ -483,7 +499,7 @@
         ${s.notes ? `<div class="dk-source-notes">${s.notes.map(note => `<p>${esc(note)}</p>`).join('')}</div>` : ''}
         <div class="dk-aud"><div class="dk-z"><em>For investors</em>${esc(s.inv)}</div><div class="dk-z"><em>For the community</em>${esc(s.com)}</div></div>
         `;
-    return `<section class="dk-slide wp-cover${s.cover ? ' dk-cover' : ''}${s.networkSt ? ' dk-revenue-slide' : ''}${editorial ? ' dk-editorial-slide' : ''}">
+    return `<section class="dk-slide wp-cover${s.cover ? ' dk-cover' : ''}${s.networkSt ? ' dk-revenue-slide' : ''}${editorial ? ' dk-editorial-slide' : ''}${s.thanks ? ' dk-thanks-slide' : ''}">
       ${BRAND}
       ${body}
       <div class="dk-foot"><span>${esc(D.paper)}</span><span>${i + 1} / ${n}</span></div></section>`;

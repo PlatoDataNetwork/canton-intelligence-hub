@@ -128,4 +128,20 @@
   .document-dialog .ci-host .dk-research-figure { max-height: 200px; }
   .document-dialog .ci-host .dk-resources { gap: 14px; font-size: 13px; }
   .document-dialog .ci-host .dk-source-notes { font-size: 10px; margin: 12px 0; }
+}/* Closing thank-you slide */
+.ci-host .dk-thanks-slide .wp-cover-rule { height:.15cqw; margin:.4cqw 0 0; }
+.ci-host .dk-thanks-slide .dk-sub { margin:1.2cqw 0 0; }
+.dk-thanks-contacts { position:relative; z-index:1; display:flex; flex-wrap:wrap; align-items:center; gap:1.4cqw; margin:1.6cqw 0 1.2cqw; }
+.dk-thanks-mail { display:inline-flex; align-items:center; border:1px solid var(--blue2); border-radius:999px; padding:.7cqw 1.7cqw; background:color-mix(in oklab,var(--blue2) 14%,transparent); color:var(--ink); font-size:1.9cqw; font-weight:500; letter-spacing:-.01em; text-decoration:none; }
+.dk-thanks-mail:hover { background:color-mix(in oklab,var(--blue2) 26%,transparent); }
+.dk-thanks-site { color:var(--blue2); font-size:1.15cqw; letter-spacing:.08em; text-transform:uppercase; text-decoration:none; border-bottom:1px solid color-mix(in oklab,var(--blue2) 45%,transparent); }
+.dk-thanks-disclosure { position:relative; z-index:1; margin-top:auto; border-top:1px solid var(--line); padding-top:1.1cqw; max-width:82%; }
+.dk-thanks-disclosure p { margin:0 0 .45cqw; font-size:1.05cqw; line-height:1.5; color:var(--ink3); }
+.dk-thanks-disclosure p:last-child { margin-bottom:0; }
+@media (max-width:600px) {
+  .dk-thanks-contacts { gap:14px; margin:18px 0 14px; }
+  .dk-thanks-mail { padding:9px 18px; font-size:17px; }
+  .dk-thanks-site { font-size:11px; }
+  .dk-thanks-disclosure { padding-top:14px; max-width:100%; }
+  .dk-thanks-disclosure p { font-size:11px; margin-bottom:6px; }
 }
