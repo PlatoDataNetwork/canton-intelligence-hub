@@ -115,7 +115,17 @@ export function GeoTab({ d }: { d: BotricBundle }) {
         ["AI mention rate", v.mentionRate != null ? `${v.mentionRate}%` : "—", `${v.promptsTested ?? 0} prompts tested`, "c3"],
         ["Crawlers allowed", robots ? `${allowed}/${crawlers.length}` : "—", `${named} named in robots.txt`, "c6"],
         ["Addresses in sitemaps", files.length ? fmt(urls) : "—", files.every((f) => f.ok) ? `${files.length} sitemap files` : `partial: ${files.filter((f) => !f.ok).length} files failed`, "c5"],
-      ] as const).map(([l, val, s, c]) => <section key={l} className={`seo-card kpi net-kpi ${c}`}><div className="l">{l}</div><div className="v">{val}</div><div className="s">{s}</div></section>)}
+      ] as const).map(([l, val, s, c]) => <section key={l} className={`seo-card kpi net-kpi ${c}`}><div className="l">{l}</div><div className="v">{val}</div><div className="s">{s}</div>
+        {l === "Technical readiness" && <div className="geo-readiness-kpis">
+          <div className="geo-meter" role="progressbar" aria-label="Live checks passing" aria-valuemin={0} aria-valuemax={100} {...(done.length ? { "aria-valuenow": ready } : {})}><i style={{ width: `${ready}%` }} /></div>
+          <dl>
+            <div><dt>Passed</dt><dd>{passed}</dd></div>
+            <div><dt>Failed</dt><dd>{done.length - passed}</dd></div>
+            <div><dt>Pending</dt><dd>{checks.length - done.length}</dd></div>
+            <div><dt>Total checks</dt><dd>{checks.length}</dd></div>
+          </dl>
+        </div>}
+      </section>)}
     </div>
 
     <section className="seo-card">
