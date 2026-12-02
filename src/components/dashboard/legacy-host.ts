@@ -20,12 +20,37 @@ let started = false;
 
 const toApp = dashboardHref;
 
+/**
+ * Loads the PDF exporter on demand. After a redeploy an open tab may still
+ * reference an old, deleted chunk ("Importing a module script failed."), so
+ * retry once, then reload the page once to pick up the current build.
+ */
+async function loadPdfExport() {
+  try {
+    return await import("@/lib/pdf-export");
+  } catch (first) {
+    await new Promise((r) => setTimeout(r, 400));
+    try {
+      return await import("@/lib/pdf-export");
+    } catch {
+      const key = "canton-pdf-chunk-reload";
+      const last = Number(sessionStorage.getItem(key) || 0);
+      if (Date.now() - last > 60_000) {
+        sessionStorage.setItem(key, String(Date.now()));
+        window.location.reload();
+        return new Promise<never>(() => {});
+      }
+      throw first;
+    }
+  }
+}
+
 /** Defines the host bridge; safe to call repeatedly. */
 export function installBridge(n: Nav) {
   window.CantonGithubStats = { load: loadGithubSnapshot, apply: applyGithubSnapshot };
   (window as unknown as { CantonFeedRefresh: typeof startFeedRefresh }).CantonFeedRefresh = startFeedRefresh;
   // Direct PDF export for the static research/deck scripts (loaded on demand).
-  (window as unknown as { CantonPdfExport?: () => Promise<typeof import("@/lib/pdf-export")> }).CantonPdfExport = () => import("@/lib/pdf-export");
+  (window as unknown as { CantonPdfExport?: () => Promise<typeof import("@/lib/pdf-export")> }).CantonPdfExport = loadPdfExport;
   (window as Window & { CantonResearchDisclosure?: string }).CantonResearchDisclosure = EXPORT_DISCLOSURE;
   nav = n;
   if (window.CIH?.host) return;
