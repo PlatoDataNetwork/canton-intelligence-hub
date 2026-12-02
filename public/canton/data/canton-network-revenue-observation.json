@@ -1,0 +1,17 @@
+{
+  "capturedAt": "2026-12-02T09:44:12Z",
+  "sourceUpdatedAt": "2026-09-30T09:20:51.683Z",
+  "source": "https://www.coinduck.io/fees-and-revenue/protocol/canton",
+  "methodologySource": "https://raw.githubusercontent.com/DefiLlama/dimension-adapters/master/fees/canton.ts",
+  "currency": "USD",
+  "fees24h": 1734855,
+  "fees30d": 48857312,
+  "revenue24h": 1734855,
+  "revenue30d": 48857312,
+  "scope": "Historical publisher-reported Canton protocol fee burns; the DefiLlama adapter defines revenue as all these fees burned, not operator cash income or app revenue.",
+  "methodology": "Includes traffic purchase, preapproval burn, preapproval renew burn, setup burn, dust expire, holding fee, sender change fees",
+  "historical": true,
+  "windowStart": null,
+  "windowEndExclusive": null,
+  "limitation": "The publisher exposes a September 30 update timestamp but no daily history or exact rolling-window boundaries. These are not verified December 2 totals; daily reconciliation is unavailable."
+}

@@ -1,5 +1,9 @@
 # Roadmap
 
+## Slide 5 network revenue
+- [x] Check protocol-level Canton revenue separately from apps. CoinDuck reports $48,857,312 / $1,734,855 fee burns with a September 30 update timestamp; archive exact values and explicitly mark historical, not December 2 revenue. Exact rolling-window dates and daily reconciliation are unavailable.
+- [x] Add Network Revenue before App Statistics on slide 5 with matching statistic boxes and source-date caveats. Five tests pass; desktop/phone slide and actual 33-page deck download verified without clipping.
+
 ## Download-only report front matter
 - [x] Create a dedicated branded cover as PDF page 1 and a complete Table of Contents as page 2, without left navigation in the download.
 - [x] Remove the research-section count from the report header and change its review label to Updated Dec 2, 2026.

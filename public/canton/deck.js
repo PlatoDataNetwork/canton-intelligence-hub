@@ -39,8 +39,9 @@
       ]
     },
     {
-      "k": "1 · Dated app revenue",
-      "t": "30-day and 24-hour revenue: exact scope",
+      "k": "1 · Network and app economics",
+      "t": "Revenue: distinguish burns from app income",
+      "networkSt": [["$48,857,312", "30-day network fee burns [N1]"], ["$1,734,855", "24-hour network fee burns [N1]"]],
       "st": [
         [
           "$193,515.61",
@@ -51,14 +52,16 @@
           "24-hour app revenue [R2]"
         ]
       ],
-      "inv": "Tracked apps only. Not whole-network CC burns or operator income.",
-      "com": "Source: DefiLlama Canton app-revenue API; archived daily sum reconciled.",
+      "inv": "Network revenue means fee burns, not operator cash income. Dates differ: do not compare periods.",
+      "com": "Network: historical CoinDuck snapshot. Apps: reconciled DefiLlama daily values.",
       "notes": [
+        "[N1] Historical: source updated Sep 30, 2026 09:20:51 UTC; retrieved Dec 2, 2026. Exact rolling-window dates unavailable; NOT current Dec 2 totals.",
         "[R1] Nov 2, 2026 00:00 UTC → Dec 2, 2026 00:00 UTC (end excluded).",
         "[R2] Dec 1, 2026 00:00 UTC → Dec 2, 2026 00:00 UTC (end excluded).",
-        "Retrieved 2026-12-02T09:08:00Z; current-day Dec 2 bucket excluded."
+        "Apps retrieved Dec 2, 2026 09:08 UTC; current-day bucket excluded."
       ],
       "links": [
+        ["Network source and limitations", "https://canton.w3ai.io/canton/data/canton-network-revenue-observation.json"],
         [
           "Source and dated daily values",
           "https://canton.w3ai.io/canton/data/canton-economics-review-2026-12-02.json"
@@ -449,12 +452,13 @@
         ${s.b ? `<ul class="dk-list">${s.b.map(x => `<li class="dk-z">${esc(x)}</li>`).join('')}</ul>` : ''}
         ${s.figure ? `<img class="dk-research-figure" src="${esc(s.figure)}" alt="${esc(s.figureAlt)}" width="900" height="480">` : ''}
         ${s.links ? `<nav class="dk-resources" aria-label="Research resources">${s.links.map(([label, url]) => `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)}</a>`).join('')}</nav>` : ''}
+        ${s.networkSt ? `<h3 class="dk-metric-label">Network Revenue · historical fee burns</h3><div class="dk-stats">${s.networkSt.map(x => `<div class="dk-stat dk-z"><b>${esc(x[0])}</b><span>${esc(x[1])}</span></div>`).join('')}</div><h3 class="dk-metric-label">App Statistics · tracked app revenue</h3>` : ''}
         ${s.st ? `<div class="dk-stats">${s.st.map(x => `<div class="dk-stat dk-z"><b>${esc(x[0])}</b><span>${esc(x[1])}</span></div>`).join('')}</div>` : ''}
         ${s.tb ? `<table class="dk-table dk-z"><thead><tr>${s.th.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${s.tb.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>` : ''}
         ${s.notes ? `<div class="dk-source-notes">${s.notes.map(note => `<p>${esc(note)}</p>`).join('')}</div>` : ''}
         <div class="dk-aud"><div class="dk-z"><em>For investors</em>${esc(s.inv)}</div><div class="dk-z"><em>For the community</em>${esc(s.com)}</div></div>
         `;
-    return `<section class="dk-slide wp-cover${s.cover ? ' dk-cover' : ''}">
+    return `<section class="dk-slide wp-cover${s.cover ? ' dk-cover' : ''}${s.networkSt ? ' dk-revenue-slide' : ''}">
       ${BRAND}
       ${body}
       <div class="dk-foot"><span>${esc(D.paper)}</span><span>${i + 1} / ${n}</span></div></section>`;
