@@ -1,6 +1,5 @@
 import { EXPORT_DISCLOSURE } from "@/lib/public-api/export-disclosure";
 import { dashboardHref } from "@/lib/dashboard-path";
-import * as pdfExport from "@/lib/pdf-export";
 /**
  * Runs the static dashboard (public/canton/*.js) inside the /app document instead of an iframe.
  * Its scripts read/write routes through window.CIH; here CIH maps "#/path" to "/app/path".
@@ -11,7 +10,7 @@ type Nav = { push: (href: string) => void; replace: (href: string) => void };
 type CIHT = { host: boolean; hash: string; replace: (v: string) => void; quiet: (v: string) => void; listen: (f: () => void) => void; abs: (u: string) => string; scroller: HTMLElement | null };
 declare global { interface Window { CIH?: CIHT; CantonGithubStats?: { load: typeof loadGithubSnapshot; apply: typeof applyGithubSnapshot }; refreshGithubStats?: () => Promise<void> } }
 
-const SCRIPTS = ["images-data.js?v=2", "images.js?v=2", "research.config.js?v=2", "research.js?v=5", "embeddable.js?v=1", "company.js?v=115", "feed.js?v=58", "math/katex.min.js", "pdf.js?v=9", "whitepaper.js?v=22", "deck.js?v=17", "universe.js?v=dna6", "explorer.js?v=8", "cip-chart.js?v=2", "cip-nav.js?v=2", "canton-index.js?v=15", "calendar.js?v=5", "app.js?v=72", "controls.js"];
+const SCRIPTS = ["images-data.js?v=2", "images.js?v=2", "research.config.js?v=2", "research.js?v=5", "embeddable.js?v=1", "company.js?v=115", "feed.js?v=58", "math/katex.min.js", "pdf.js?v=8", "whitepaper.js?v=22", "deck.js?v=17", "universe.js?v=dna6", "explorer.js?v=8", "cip-chart.js?v=2", "cip-nav.js?v=2", "canton-index.js?v=15", "calendar.js?v=5", "app.js?v=72", "controls.js"];
 const STYLES = ["host.css?v=25", "research-figures.css?v=9", "math/katex.min.css", "cip-chart.css?v=4", "calendar.css?v=3"];
 
 let current = "";
@@ -25,9 +24,8 @@ const toApp = dashboardHref;
 export function installBridge(n: Nav) {
   window.CantonGithubStats = { load: loadGithubSnapshot, apply: applyGithubSnapshot };
   (window as unknown as { CantonFeedRefresh: typeof startFeedRefresh }).CantonFeedRefresh = startFeedRefresh;
-  // Keep the exporter in the loaded dashboard graph: a long-open tab must not
-  // request an old, deployment-specific PDF chunk only when Download is clicked.
-  (window as unknown as { CantonPdfExport?: () => Promise<typeof pdfExport> }).CantonPdfExport = async () => pdfExport;
+  // Direct PDF export for the static research/deck scripts (loaded on demand).
+  (window as unknown as { CantonPdfExport?: () => Promise<typeof import("@/lib/pdf-export")> }).CantonPdfExport = () => import("@/lib/pdf-export");
   (window as Window & { CantonResearchDisclosure?: string }).CantonResearchDisclosure = EXPORT_DISCLOSURE;
   nav = n;
   if (window.CIH?.host) return;

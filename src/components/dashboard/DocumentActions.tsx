@@ -1,8 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Button } from "@/components/ui/button";
-import { ChevronDown, Moon, Sun } from "lucide-react";
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { IntroVideoOverlay } from "@/components/site/IntroVideo";
 import teaserVideo from "@/assets/canton-signals-intro-1080.mp4.asset.json";
@@ -10,7 +8,7 @@ import deepDiveVideo from "@/assets/canton-deepdive.mp4.asset.json";
 import { EXPORT_DISCLOSURE } from "@/lib/public-api/export-disclosure";
 import "./document-actions.css";
 
-type PdfDocument = { title: string; kicker: string; subtitle: string; meta: string[]; body: string; disclaimer: boolean; reportCover?: boolean; frontMatter?: string; theme?: "light" | "dark" };
+type PdfDocument = { title: string; kicker: string; subtitle: string; meta: string[]; body: string; disclaimer: boolean; reportCover?: boolean; frontMatter?: string };
 type DocumentTools = {
   CantonDeck?: {
     render: (options: { view: HTMLElement; esc: (text: string) => string; slug: string; isolated: boolean }) => (() => void) | undefined;
@@ -60,7 +58,7 @@ export function DocumentActions({ path }: { path: string }) {
     setPaper(`${cover?.outerHTML ?? ""}${front}${contents?.outerHTML ?? ""}<div class="wp-article">${article?.innerHTML ?? ""}</div>`);
     setOpen("paper");
   };
-  const download = async (kind: "paper" | "deck", theme: "light" | "dark" = "dark") => {
+  const download = async (kind: "paper" | "deck") => {
     if (busy) return;
     setBusy(kind); setError("");
     try {
@@ -78,8 +76,7 @@ export function DocumentActions({ path }: { path: string }) {
           title: page.querySelector("h1")?.innerHTML ?? "Canton Network Ecosystem",
           kicker: "Canton Signals · White Paper",
           subtitle: page.querySelector(".wp-subtitle")?.textContent ?? "",
-          meta: ["Updated Dec 2, 2026", "Published November 11, 2026", theme === "dark" ? "Dark edition" : "Light edition"],
-          theme,
+          meta: ["Updated Dec 2, 2026", "Published November 11, 2026", "Light edition"],
           reportCover: true,
           frontMatter: page.querySelector(".wp-front-disclaimer")?.innerHTML ?? "",
           body: `${body?.innerHTML ?? ""}<h2>Research Disclaimer &amp; Important Disclosures</h2>${EXPORT_DISCLOSURE.split("\n\n").map(p => `<p>${escapeHtml(p)}</p>`).join("")}`,
@@ -93,15 +90,7 @@ export function DocumentActions({ path }: { path: string }) {
     {createPortal(<div className="document-actions">
       <Button variant="outline" className="document-action" onClick={showPaper}>Whitepaper</Button>
       <Button variant="outline" className="document-action" onClick={() => setOpen("deck")}>Deck</Button>
-      <DropdownMenu>
-        <DropdownMenuTrigger asChild>
-          <Button variant="outline" className="document-action" title="Download the dark or light white paper" disabled={!!busy}>{busy === "paper" ? "Preparing…" : "Download WP"}<ChevronDown className="size-3 shrink-0" aria-hidden="true" /></Button>
-        </DropdownMenuTrigger>
-        <DropdownMenuContent align="start">
-          <DropdownMenuItem onSelect={() => void download("paper", "dark")}><Moon className="mr-2 size-4" aria-hidden="true" />Dark PDF</DropdownMenuItem>
-          <DropdownMenuItem onSelect={() => void download("paper", "light")}><Sun className="mr-2 size-4" aria-hidden="true" />Light PDF</DropdownMenuItem>
-        </DropdownMenuContent>
-      </DropdownMenu>
+      <Button variant="outline" className="document-action" title="Download the light white paper" disabled={!!busy} onClick={() => void download("paper")}>{busy === "paper" ? "Preparing…" : "Download WP"}</Button>
       <Button variant="outline" className="document-action" title="Download the dark deck" disabled={!!busy} onClick={() => void download("deck")}>{busy === "deck" ? "Preparing…" : "Download Deck"}</Button>
       <Button variant="outline" className="document-action" onClick={() => setOpen("teaser")}>Video Teaser</Button>
       <Button variant="outline" className="document-action" onClick={() => setOpen("deepdive")}>Video Deep Dive</Button>
