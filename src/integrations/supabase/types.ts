@@ -1839,6 +1839,7 @@ export type Database = {
           title: string
         }[]
       }
+      feed_title_slug: { Args: { t: string }; Returns: string }
       genesis_passes_sold: { Args: { check_env?: string }; Returns: number }
       get_feed_article: { Args: { _url: string }; Returns: Json }
       log_agent_exchange: {
