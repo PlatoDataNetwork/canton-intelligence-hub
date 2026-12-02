@@ -21,10 +21,21 @@ async function readSitemaps() {
   const index = await text("/sitemap.xml");
   const children = sitemapChildren(index.body);
   if (!children.length) return { files: [{ path: "/sitemap.xml", kind: "Pages" as const, count: countLocs(index.body), ok: true }] };
-  const files = await Promise.all(children.map(async (path) => {
-    try { return { path, kind: sitemapKind(path), count: countLocs((await text(path)).body), ok: true }; }
-    catch { return { path, kind: sitemapKind(path), count: 0, ok: false }; }
-  }));
+  // A few at a time with one retry: asking for every story sitemap at once makes some of them fail.
+  const files: { path: string; kind: ReturnType<typeof sitemapKind>; count: number; ok: boolean }[] = new Array(children.length);
+  let next = 0;
+  const worker = async () => {
+    for (let i = next++; i < children.length; i = next++) {
+      const path = children[i]!;
+      let count = 0, ok = false;
+      for (let attempt = 0; attempt < 2 && !ok; attempt++) {
+        try { count = countLocs((await text(path)).body); ok = true; }
+        catch { await new Promise((r) => setTimeout(r, 600)); }
+      }
+      files[i] = { path, kind: sitemapKind(path), count, ok };
+    }
+  };
+  await Promise.all(Array.from({ length: Math.min(4, children.length) }, worker));
   return { files };
 }
 
@@ -66,7 +77,7 @@ export function GeoTab({ d }: { d: BotricBundle }) {
     { label: "Claude search crawler allowed", pass: robots ? access("Claude-SearchBot") !== "blocked" : null, detail: "Claude-SearchBot" },
     { label: "Google and Bing crawlers allowed", pass: robots ? access("Googlebot") !== "blocked" && access("Bingbot") !== "blocked" : null, detail: "Googlebot · Bingbot" },
     { label: "Sitemap declared in robots.txt", pass: robots ? robots.sitemaps.length > 0 : null, detail: robots?.sitemaps[0] ?? "No Sitemap line" },
-    { label: "Sitemap files load", pass: mapQ.isLoading ? null : files.length > 0 && files.every((f) => f.ok), detail: files.length ? `${files.length} files · ${fmt(urls)} addresses` : "Could not be read" },
+    { label: "Sitemap files load", pass: mapQ.isLoading ? null : files.length > 0 && files.every((f) => f.ok), detail: files.length ? (files.every((f) => f.ok) ? `${files.length} files · ${fmt(urls)} addresses` : `${files.filter((f) => !f.ok).length} of ${files.length} files failed to load`) : "Could not be read" },
     { label: "llms.txt served as plain text", pass: llmsQ.isLoading ? null : llmsOk, detail: llmsOk ? `${llmsLinks} linked pages` : "Missing or not plain text" },
   ];
   const done = checks.filter((c) => c.pass != null);
@@ -103,7 +114,7 @@ export function GeoTab({ d }: { d: BotricBundle }) {
         ["GEO score", v.geoScore ?? "—", "Latest Analytics run", "c4"],
         ["AI mention rate", v.mentionRate != null ? `${v.mentionRate}%` : "—", `${v.promptsTested ?? 0} prompts tested`, "c3"],
         ["Crawlers allowed", robots ? `${allowed}/${crawlers.length}` : "—", `${named} named in robots.txt`, "c6"],
-        ["Addresses in sitemaps", files.length ? fmt(urls) : "—", `${files.length} sitemap files`, "c5"],
+        ["Addresses in sitemaps", files.length ? fmt(urls) : "—", files.every((f) => f.ok) ? `${files.length} sitemap files` : `partial: ${files.filter((f) => !f.ok).length} files failed`, "c5"],
       ] as const).map(([l, val, s, c]) => <section key={l} className={`seo-card kpi net-kpi ${c}`}><div className="l">{l}</div><div className="v">{val}</div><div className="s">{s}</div></section>)}
     </div>
 
