@@ -4,6 +4,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { getBotric, getLiveAnalyticsHealth, refreshBotricNow, type BotricBundle } from "./botric.functions";
 import { NetworkTab } from "./NetworkTab";
+import { GeoTab } from "./GeoTab";
 import "./seo.css";
 
 const ENG: Record<string, string> = { perplexity: "Perplexity", google_ai_overview: "AI Overview", gemini: "Gemini", gpt: "ChatGPT", anthropic: "Claude" };
@@ -13,7 +14,7 @@ const pct = (v: any, d = 1) => (typeof v === "number" ? `${(v * 100).toFixed(d)}
 const tone = (s: number) => (s >= 70 ? "good" : s >= 45 ? "warn" : "bad");
 const day = (s?: string) => (s ? new Date(s).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }) : "—");
 
-const TABS = ["Overview", "Network", "Traffic", "AI Visibility", "Prompts", "Competitors", "Citations", "Brand Perception", "Site Audit"] as const;
+const TABS = ["Overview", "GEO", "Network", "Traffic", "AI Visibility", "Prompts", "Competitors", "Citations", "Brand Perception", "Site Audit"] as const;
 type Tab = (typeof TABS)[number];
 
 function Card({ title, sub, children }: { title?: ReactNode; sub?: ReactNode; children: ReactNode }) {
@@ -91,6 +92,7 @@ function Body({ tab, d, go }: { tab: Tab; d: BotricBundle; go: (t: Tab) => void 
     case "Traffic": return <GA d={d} />;
     case "Site Audit": return <Audit d={d} />;
     case "Network": return <NetworkTab />;
+    case "GEO": return <GeoTab d={d} />;
   }
 }
 
