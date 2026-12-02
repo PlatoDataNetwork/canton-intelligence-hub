@@ -131,8 +131,8 @@
             <button class="action-btn" type="button" id="wpPrint">Download PDF ↓</button>`}
           </div>
         </header>
-        <div class="wp-layout">
-          <aside class="wp-toc"><button class="action-btn wp-cover-link" type="button" id="wpCoverTop">↑ Back to cover</button><details open><summary>Contents <span>${document.headings.length} sections</span></summary><nav aria-label="White-paper contents">${contents(document.headings, esc)}</nav></details><div class="wp-toc-note">Research as of ${D.asOf || 'November 2026'}<br>${D.author || 'Infiniti Signals'}</div></aside>
+        <div class="wp-layout${key === 'canton-network-ecosystem-deep-dive' ? ' wp-layout-inline' : ''}">
+          <section class="wp-toc${key === 'canton-network-ecosystem-deep-dive' ? ' wp-inline-contents' : ''}"><button class="action-btn wp-cover-link" type="button" id="wpCoverTop">↑ Back to cover</button><details open><summary>Table of Contents <span>${document.headings.length} sections</span></summary><nav aria-label="White-paper contents">${contents(document.headings, esc)}</nav></details><div class="wp-toc-note">Research as of ${D.asOf || 'November 2026'}<br>${D.author || 'Infiniti Signals'}</div></section>
           <div class="wp-document"><div class="wp-reading-label">${D.short} <span>Full text</span></div><div class="wp-article">${document.html}</div>
             <footer class="wp-footer"><div class="wp-footer-brand notranslate" translate="no">${D.author || 'Infiniti Signals'}</div><p>This brief is prepared by ${D.author || 'Infiniti Signals'} for the Canton Community Dashboard. It synthesizes publicly available data and reporting as of ${D.asOf || 'November 2026'} and should not be construed as financial, investment, or legal advice. Figures cited from third-party and self-reported sources may be revised; see Sources for provenance.</p><button type="button" class="action-btn" id="wpTop">Back to top ↑</button></footer>
           </div>
@@ -146,7 +146,7 @@
         if (target) target.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
         activate(button.dataset.wpTarget);
         const details = button.closest('details');
-        if (details && innerWidth <= 900) details.open = false;
+        if (details && innerWidth <= 900 && !details.closest('.wp-inline-contents')) details.open = false;
       }; });
       observer = new IntersectionObserver(entries => {
         const visible = entries.filter(entry => entry.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);

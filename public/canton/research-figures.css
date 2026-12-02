@@ -1,4 +1,12 @@
 .wp-research-figure { margin: 28px 0; break-inside: avoid; }
+.ci-host .wp-layout.wp-layout-inline { display:block; }
+.ci-host .wp-toc.wp-inline-contents { position:static; max-height:none; display:block; margin:0 0 38px; }
+.ci-host .wp-toc.wp-inline-contents details[open] { display:block; }
+.ci-host .wp-toc.wp-inline-contents nav { max-height:none; overflow:visible; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px 24px; }
+.ci-host .wp-inline-contents button[data-wp-target] { font-size:13px; padding:10px 8px; }
+.ci-host .wp-inline-contents summary { font-size:20px; }
+.ci-host .wp-toc.wp-inline-contents .wp-cover-link { display:none; }
+@media(max-width:600px) { .ci-host .wp-toc.wp-inline-contents nav { grid-template-columns:1fr; } }
 .ci-host .wp-toc { top:16px; max-height:calc(100dvh - 125px); display:flex; flex-direction:column; align-self:start; }
 .ci-host .wp-toc details[open] { display:flex; flex-direction:column; min-height:0; }
 .ci-host .wp-toc nav { min-height:0; max-height:max(100px,calc(100dvh - 300px)); overflow-y:auto; overscroll-behavior:auto; scrollbar-gutter:stable; }

@@ -1,5 +1,8 @@
 # Roadmap
 
+## Main-page report contents
+- [x] Removed the report's left contents column and placed the complete interactive list beneath the cover/Deck actions before the report text; verified desktop and phone section navigation and return to top, with three focused tests passing.
+
 ## Deck scrolling
 - [x] Restore content scrolling with Page Up/Down, Home/End and vertical touch gestures; preserve button Space activation, horizontal swipe and arrow-key slide navigation.
 - [x] Enable throttled wheel slide navigation when content fits; long slides retain native scrolling. Fix the phone control layout and keep the overlay heading fixed.
