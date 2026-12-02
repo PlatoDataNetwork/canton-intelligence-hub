@@ -85,8 +85,8 @@ export function DocumentActions({ path }: { path: string }) {
       <Button variant="outline" className="document-action" onClick={() => setOpen("deck")}>Deck</Button>
       <Button variant="outline" className="document-action" title="Download the light white paper" disabled={!!busy} onClick={() => void download("paper")}>{busy === "paper" ? "Preparing…" : "Download WP"}</Button>
       <Button variant="outline" className="document-action" title="Download the dark deck" disabled={!!busy} onClick={() => void download("deck")}>{busy === "deck" ? "Preparing…" : "Download Deck"}</Button>
-      <Button variant="outline" className="document-action" onClick={() => setOpen("teaser")}>Teaser</Button>
-      <Button variant="outline" className="document-action" onClick={() => setOpen("deepdive")}>Deep Dive</Button>
+      <Button variant="outline" className="document-action" onClick={() => setOpen("teaser")}>Video Teaser</Button>
+      <Button variant="outline" className="document-action" onClick={() => setOpen("deepdive")}>Video Deep Dive</Button>
       {error && <p className="document-action-note" role="alert">{error}</p>}
     </div>, slot)}
     <Dialog open={open === "paper" || open === "deck"} onOpenChange={(value) => { if (!value) setOpen(null); }}>
