@@ -235,6 +235,12 @@
         "Read the original source before repeating a deployment claim",
         "Distinguish publication, collection and rewrite timestamps",
         "Compare company context with later updates and public activity"
+      ],
+      "st": [
+        [
+          "11,908",
+          "GitHub repositories tracked · Nov 25, 2026"
+        ]
       ]
     },
     {
