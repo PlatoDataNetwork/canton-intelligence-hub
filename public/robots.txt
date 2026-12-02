@@ -24,6 +24,65 @@ Allow: /
 User-agent: OAI-AdsBot
 Allow: /
 
+# Other AI answer engines and search crawlers, explicitly allowed.
+# Perplexity: search index and user-requested fetches
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+# Google: Gemini use of content (Google-Extended) and Google's other crawlers; Googlebot is above
+User-agent: Google-Extended
+Allow: /
+
+User-agent: GoogleOther
+Allow: /
+
+# DuckDuckGo: search and DuckAssist answers
+User-agent: DuckDuckBot
+Allow: /
+
+User-agent: DuckAssistBot
+Allow: /
+
+# Brave Search
+User-agent: Bravebot
+Allow: /
+
+# Anthropic Claude: search, user-requested fetches, training
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+# Apple: Siri and Spotlight, and Apple Intelligence
+User-agent: Applebot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+# Meta AI, Amazon, You.com, Mistral, Common Crawl
+User-agent: Meta-ExternalAgent
+Allow: /
+
+User-agent: Amazonbot
+Allow: /
+
+User-agent: YouBot
+Allow: /
+
+User-agent: MistralAI-User
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
 User-agent: *
 Allow: /
 
