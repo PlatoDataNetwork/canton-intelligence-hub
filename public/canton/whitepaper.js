@@ -23,6 +23,12 @@
       if (skippedCover && !headings.length && /^Nov 11, 2026/.test(trimmed)) continue;
       if (!trimmed) continue;
 
+      const figure = trimmed.match(/^!\[([^\]]+)\]\((\/canton\/figures\/[a-z0-9-]+\.svg)\)$/);
+      if (figure) {
+        out.push(`<figure class="wp-research-figure"><img src="${figure[2]}" alt="${esc(figure[1])}" width="900" height="480"><figcaption>${esc(figure[1])}</figcaption></figure>`);
+        continue;
+      }
+
       if (trimmed.startsWith(':::equation ')) {
         const label = trimmed.slice(12), formula = [];
         while (i + 1 < lines.length && lines[i + 1].trim() !== ':::') formula.push(lines[++i]);
@@ -84,7 +90,7 @@
   }
 
   const DOCS = {
-    'canton-network-ecosystem-deep-dive': { src: 'data/whitepaper.md?v=20261202', short: 'Canton Ecosystem Deep Dive', kicker: 'Canton Signals · Community Intelligence Brief', title: 'The Canton Network<br>Ecosystem', subtitle: 'A Deep Dive White Paper', prepared: 'Published November 11, 2026 · Facts and links reviewed December 2, 2026', meta: ['Reviewed Dec 2, 2026', 'Canton Signals'], author: 'Canton Signals', asOf: 'December 2, 2026', deckLabel: 'Original Nov 2026 deck ⤢', pdfs: false },
+    'canton-network-ecosystem-deep-dive': { src: 'data/whitepaper.md?v=20261202-expanded', short: 'Canton Ecosystem Deep Dive', kicker: 'Canton Signals · Community Intelligence Brief', title: 'The Canton Network<br>Ecosystem', subtitle: 'A Deep Dive White Paper', prepared: 'Published November 11, 2026 · Reviewed and expanded December 2, 2026', meta: ['Reviewed Dec 2, 2026', '16 research sections', 'Canton Signals'], author: 'Canton Signals', asOf: 'December 2, 2026', deckLabel: 'Reviewed ecosystem deck ⤢', pdfs: false },
     'canton-index-protocol': { src: 'data/cip-whitepaper.md?v=6', short: 'CIPX Whitepaper', kicker: 'Canton Index Protocol · Whitepaper', title: 'Canton Index Protocol<br>(CIPX)', subtitle: 'Open Intelligence for the Canton Network', prepared: 'Reference basket · token not issued · CC-BY-4.0', meta: ['Nov 19, 2026', '50% Canton Coin', '30 constituents'], pdfs: false },
     'canton-issued-carbon-credits': { src: 'data/carbon-credits-whitepaper.md', short: 'Carbon Credits Whitepaper', kicker: 'Infiniti Deep Dive White Paper', title: 'Canton Issued<br>Carbon Credits', subtitle: 'The carbon credit market and Canton\'s approach to high-value market infrastructure', prepared: 'Prepared for the Canton Community Dashboard · November 2026', meta: ['Nov 16, 2026', 'Carbon markets', 'Market infrastructure'], pdfs: false },
   };

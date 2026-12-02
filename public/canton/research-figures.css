@@ -1,0 +1,28 @@
+.wp-research-figure { margin: 28px 0; break-inside: avoid; }
+.wp-research-figure img { display: block; width: 100%; height: auto; }
+.wp-research-figure figcaption { margin-top: 10px; color: var(--ink3); font-size: 12px; line-height: 1.6; }
+.dk-research-figure { display: block; width: 100%; max-height: 26cqw; object-fit: contain; margin: 1cqw 0; flex-shrink: 0; }
+.dk-resources { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1cqw 2cqw; margin: 1cqw 0; font-size: inherit; }
+.dk-resources a { color: var(--ink); text-decoration: underline; overflow-wrap: anywhere; }
+@media (max-width: 600px) { .wp-research-figure figcaption { font-size: 11px; } }
+@media (max-width: 600px) {
+  .document-dialog .ci-host .dk-slide { aspect-ratio: auto; height: 620px; padding: 22px 18px !important; font-size: 14px; }
+  .document-dialog .ci-host .dk-slide .wp-brand { font-size: 16px; margin-bottom: 24px; }
+  .document-dialog .ci-host .dk-slide .dk-orb { width: 24px; height: 24px; }
+  .document-dialog .ci-host .dk-slide .wp-kicker { font-size: 10px; margin: 12px 0; }
+  .document-dialog .ci-host .dk-slide h2 { font-size: 22px; line-height: 1.2; margin-bottom: 20px; }
+  .document-dialog .ci-host .dk-slide h1 { font-size: 30px !important; }
+  .document-dialog .ci-host .dk-sub { font-size: 16px; }
+  .document-dialog .ci-host .dk-list { gap: 12px; }
+  .document-dialog .ci-host .dk-list li { font-size: 14px; padding-left: 12px; }
+  .document-dialog .ci-host .dk-aud { gap: 12px; }
+  .document-dialog .ci-host .dk-aud div { font-size: 12px; padding: 8px; }
+  .document-dialog .ci-host .dk-aud em { font-size: 9px; }
+  .document-dialog .ci-host .dk-foot { font-size: 9px; margin-top: 16px; }
+  .document-dialog .ci-host .dk-table { font-size: 13px; }
+  .document-dialog .ci-host .dk-table th { font-size: 11px; }
+  .document-dialog .ci-host .dk-stat b { font-size: 24px; }
+  .document-dialog .ci-host .dk-stat span { font-size: 11px; }
+  .document-dialog .ci-host .dk-research-figure { max-height: 200px; }
+  .document-dialog .ci-host .dk-resources { gap: 14px; font-size: 13px; }
+}

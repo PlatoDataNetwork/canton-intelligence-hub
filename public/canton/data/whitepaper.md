@@ -107,6 +107,100 @@ The SEC page also links the October 30, 2026 incoming submission. The earlier as
 
 DTCC's separate tokenization no-action process concerns its described service, not a general regulator endorsement of the network. The Digital Asset/DTCC release should be read with that distinction in mind. An institution's banking, custody or payment authorization in a jurisdiction also does not automatically authorize all Canton applications. Compliance remains specific to the entity, asset, activity and applicable rules ([DTCC partnership announcement](https://blog.digitalasset.com/press-release/dtcc-and-digital-asset-partner-to-tokenize-dtc-custodied-u.s.-treasury-securities-on-the-canton-network)).
 
+## 9. An Evidence Map: From Protocol Capability to Investable Claims
+
+A credible ecosystem thesis needs an evidence ladder. Protocol documentation explains what the system can support; a company directory identifies organizations worth investigating; application evidence establishes whether a workflow has reached production; market observations show how a traded instrument is priced. Moving from one layer to the next requires additional evidence. Privacy documentation cannot establish a company's revenue, and a Registry profile cannot establish that its token captures fees.
+
+![Figure 1 — Four evidence layers: protocol, organizations, applications and markets.](/canton/figures/canton-evidence-layers.svg)
+
+The central insight is that **ecosystem breadth and economic adoption are related but different**. A larger discovery directory can improve research coverage without implying more settled assets. Conversely, one high-volume application can matter economically even if the directory count barely changes. Readers can start at the [Project Registry](https://canton.w3ai.io/registry), inspect company-level evidence, and compare those findings with the [Sources coverage page](https://canton.w3ai.io/coverage). These are Canton Signals research tools, not Foundation certifications.
+
+For an institutional claim, record the named organization, application, instrument, environment, announcement date and latest evidence of use. If any field is missing, describe the gap rather than filling it with an estimate. The Foundation directory and canonical documentation remain the primary references for organization roles and protocol properties ([Foundation](https://canton.foundation/); [Canton documentation](https://docs.canton.network)).
+
+## 10. Delivery-versus-Payment: Where Atomicity Starts and Stops
+
+Delivery-versus-payment, or DvP, couples an asset transfer with its payment. The documented cross-synchronizer example begins with buyer cash and seller securities assigned to different synchronizers. A common settlement synchronizer is available to the required parties and signatories; eligible contracts are reassigned there before the DvP transaction. The included transfer legs then commit atomically. This is more precise than claiming every asset anywhere in the network is automatically available for simultaneous settlement ([1](https://docs.canton.network/overview/reference/cross-sync-dvp-example)).
+
+![Figure 2 — Prepare assets, align them on a common synchronizer, authorize the trade and commit both included legs.](/canton/figures/canton-dvp-flow.svg)
+
+**Reassignment and trade execution are separate stages.** Atomic execution of the paired transfer is not a guarantee that every preparatory operation is instantaneous or cannot fail. Connectivity, contract eligibility and authorization must be in place. Nor does protocol atomicity settle legal title, custody arrangements or the finality of an external bank payment that is not part of the transaction.
+
+The economic opportunity is conditional: fewer partially completed settlement legs can reduce a specific form of principal risk, while the benefits for collateral reuse depend on the application's operational design. The diagram is a conceptual workflow, not a latency benchmark or a claim of a particular product launch. Compare dated public activity in [Explorer](https://canton.w3ai.io/explorer) with named application announcements, recognizing that private workflows may not be fully visible in public telemetry.
+
+## 11. Privacy Is an Information-Design Problem
+
+Privacy should be assessed at contract and workflow level, not through a blanket label. Canton defines informees and witnesses in its ledger model; a party's view depends on its role and the transaction structure. A signatory, observer or choice controller is not simply a universal reader of every related business record. Disclosure and participant hosting also affect what is available to an application or operator ([2](https://docs.canton.network/overview/reference/ledger-model/privacy)).
+
+A useful diligence exercise is a visibility matrix: list the buyer, seller, issuer, custodian, auditor and service provider; then specify which contract data each can see and which actions each can authorize. Audit access must be designed explicitly. The existence of sub-transaction privacy does not itself prove that a regulator has sufficient access, that an application meets data-retention rules, or that a compromised participant cannot expose entitled data.
+
+| Review question | Evidence to request | Why it matters |
+| --- | --- | --- |
+| Who hosts each party? | Participant and hosting arrangements | Entitled data is processed by that hosting infrastructure |
+| Who can observe a contract? | Signatory, observer and disclosure definitions | Visibility is distinct from authority to act |
+| Who can exercise a choice? | Controller and authorization logic | Incorrect permissions remain an application risk |
+| How is audit access provided? | Explicit access and retention design | Privacy must coexist with applicable oversight |
+
+The practical insight is that privacy and accountability can coexist, but neither is automatic. Use the [Research library](https://canton.w3ai.io/research) for company context and the official privacy and integrity references for the underlying guarantees; independently verify application-specific assurances.
+
+## 12. Validator Diversity, Governance and Operational Resilience
+
+A node count is not a decentralization score. Separate the number of nodes, the number of independently controlled operators, infrastructure concentration, voting rules and reward allocation. Multiple nodes operated by one organization can improve redundancy without producing the same governance diversity as independent operators. The Foundation homepage's dated figures in Section 2 therefore cannot, alone, establish control concentration or fault tolerance.
+
+Super Validators participate in the DSO's operational governance, while application participants validate the views relevant to their parties. The documentation describes voting and confirmation requirements; a Foundation member directory is not a substitute for those rules. A meaningful resilience review would examine operator independence, hosting dependencies, upgrade coordination and recovery procedures ([Super Validator governance](https://docs.canton.network/overview/reference/sv-governance-reference); [Architecture](https://docs.canton.network/overview/learn/global-synchronizer-architecture)).
+
+The [Validators page](https://canton.w3ai.io/validators) combines a dated startup observation with subsequent public reads. [Explorer](https://canton.w3ai.io/explorer) provides complementary public activity. Check their capture timestamps before interpreting a quiet chart as a network outage. A failed data provider, an old snapshot and a genuine network interruption are different events. Public readings are a monitoring aid, not a service-level certification or a complete private-transaction audit.
+
+## 13. Builder Activity: What Repository Data Can and Cannot Prove
+
+Canton Signals' committed Registry snapshot contains **764 projects**, dated November 10, 2026. The shared November 25 research statistics report **11,908 tracked repositories**, **725 analysed repositories** and **2,280 identity-merged developer records**. The contributor summary records **40,549 commits in its trailing 365-day observation window**. These figures describe this application's research coverage; they are not official counts of Canton production developers, unique active companies or Canton-specific code commits.
+
+![Figure 3 — Dated Canton Signals coverage: 764 projects, 11,908 tracked repositories, 725 analysed repositories and 2,280 developers.](/canton/figures/canton-research-coverage.svg)
+
+The inventory includes repositories associated with researched organizations, whose broader public work may extend beyond Canton. The analysed subset is smaller because public-history analysis and inclusion rules differ from inventory discovery. Private institutional code is not observable here. Contributor identity merging reduces duplicate records but cannot prove the population of employed engineers or eliminate every attribution ambiguity.
+
+For diligence, examine relevant releases, contributor continuity, documentation quality and the link between a repository and a deployed product. A burst of commits can reflect maintenance or generated work rather than adoption. The [GitHub directory](https://canton.w3ai.io/github) and [Developers directory](https://canton.w3ai.io/developers) make those observations explorable. The [dated statistics file](https://canton.w3ai.io/canton/data/site-stats.json) and [developer summary](https://canton.w3ai.io/canton/data/developers-summary.json) provide reproducible sources for the graphic; newer pages may show later observations.
+
+## 14. Signals as a Research Trail, Not a Market Oracle
+
+The [Signals feed](https://canton.w3ai.io/signals) organizes source material, completed rewritten articles and briefings alongside supported activity types. A rewritten article is a research presentation of source material, not an independent confirmation that a claimed deployment occurred. A GitHub event establishes public repository activity, not a financial product's usage. Briefings aggregate developments and should be read together with their linked evidence.
+
+Source publication time, collection time and rewrite time answer different questions. An older announcement collected today is not new deployment evidence. Where an article supplies original links, inspect them before repeating the headline. Attribution identifies the origin of a claim; it does not certify its accuracy. Source coverage can also be uneven because of inaccessible websites, private releases, API limits or delayed processing.
+
+A useful reading sequence is: select the company, read the original announcement, identify its deployment stage, inspect the company's Registry context, then check for a subsequent update. The [Calendar](https://canton.w3ai.io/calendar) adds dated event context but does not independently certify that a scheduled event occurred. This sequence turns a stream of headlines into a traceable research trail without treating publication frequency as a measure of network success.
+
+## 15. A Market Benchmark Is Not Network Asset Backing
+
+Canton Signals' [CIPX Index](https://canton.w3ai.io/index) is a modeled basket measurement, not an issued claim on verified reserves. Its current target structure assigns 50% to Canton Coin, 40% to qualifying Registry and ecosystem-partner tokens, 5% to the Registry-only sleeve and 5% to the specified NUTS, NODE, LOCK, RIZE and HAI group. Eligibility, actual holdings, observations and exceptional conditions must be read in the implementation and current methodology rather than inferred from the target percentages alone.
+
+| Target sleeve | Weight | Interpretation |
+| --- | --- | --- |
+| Canton Coin | 50% | Native anchor, not institutional asset backing |
+| Qualifying Registry and partner tokens | 40% | Screened public-token exposure |
+| Registry-only sleeve | 5% | Separate eligibility category |
+| NUTS, NODE, LOCK, RIZE and HAI group | 5% | Named small-cap group; volume floor waived |
+
+A rising basket does not prove rising settled assets; a falling basket does not prove declining application use. Market price, token eligibility and institutional adoption can move independently. Historical constituent comparisons normalized to 100 are not reconstructed historical CIPX basket returns. Modeled NAV requires explicit capital, holdings, prices and float assumptions; it is not derived from index points alone. Custody, reserves and issuance remain unverified.
+
+For research, compare a dated basket observation with a dated operational measure instead of searching for a guaranteed price relationship. This section summarizes the tool's interpretation boundaries and does not alter its calculations, holdings or eligibility rules. Thin liquidity, missing prices and changing membership remain material limitations for anyone attempting to replicate an illustrative basket.
+
+## 16. A Practical Diligence Scorecard and Research Agenda
+
+The most useful next step is a repeatable evidence checklist, not a single composite hype score. Each row below asks a different question and deliberately avoids assigning unsupported numerical ratings. An unresolved field should remain unresolved. A primary source can be strong evidence of an announcement while still offering limited evidence of production scale.
+
+| Dimension | Minimum evidence | Unresolved risk |
+| --- | --- | --- |
+| Affiliation | Named Canton relationship and original source | Association mistaken for official membership |
+| Deployment | Identified application, environment and dated status | Pilot presented as general production |
+| Asset and rights | Issuer, instrument, custody and redemption terms | Token representation mistaken for enforceable title |
+| Operations | Participant access, resilience and recovery arrangements | Hidden dependency or single-operator concentration |
+| Economics | Units, period, provider definition and attribution | Turnover confused with assets or holder revenue |
+| Security | Authorization design, review scope and incident evidence | Protocol features treated as application immunity |
+| Legal scope | Entity-, activity- and jurisdiction-specific documents | Conditional staff position treated as blanket approval |
+
+The research agenda follows directly: obtain longitudinal, comparable application metrics; document operator concentration with named entities; verify deployment progression; and separate token-market observations from cash-flow claims. These are proposed research priorities, not assertions that Canton Signals already has complete answers.
+
+Readers can triangulate the [Project Registry](https://canton.w3ai.io/registry), [Signals](https://canton.w3ai.io/signals), [Network Analytics](https://canton.w3ai.io/network/analytics), [API documentation](https://canton.w3ai.io/api) and [Data Exports](https://canton.w3ai.io/exports). Network Analytics describes the site's observed network and traffic context; it is not a comprehensive chain audit. API access depends on endpoint scope and authorization, and an export preserves the source's limits rather than removing them. This framework is informational research, not investment, legal or tax advice.
+
 ## Conclusion
 
 Canton's distinctive proposition is privacy-preserving interoperability for independently operated financial applications. Evidence of institutional participation and funded development is meaningful, but it should be presented with precise deployment stages and measurement boundaries. Daml's immutable contracts, consuming and nonconsuming choices, and explicit authorization model are central to understanding the system; they are not a guarantee that every application is secure.
@@ -138,3 +232,28 @@ The most useful next steps for readers are practical: check the Canton Foundatio
 - [Canton Network — Historical ecosystem introduction](https://www.canton.network/blog/the-ultimate-guide-to-canton-networks-ecosystem)
 - [CoinGecko — Live CC market reference, not an archived observation](https://www.coingecko.com/en/coins/canton-network)
 - [DefiLlama — Provider-defined Canton DeFi metrics](https://defillama.com/chain/Canton)
+
+### Canton Signals — Application Links and Research Resources
+
+These same-application resources support discovery and reproducibility. They are published by Canton Signals / Infiniti Markets LLC, not the Canton Foundation. Dated local files substantiate this report's coverage figures; current pages can contain newer observations. Internal pages supplement, rather than replace, the primary sources above.
+
+- [Project Registry — Company discovery and sourced Canton relationships](https://canton.w3ai.io/registry)
+- [Sources — Research coverage and source context](https://canton.w3ai.io/coverage)
+- [Signals — Article, briefing and activity research trail](https://canton.w3ai.io/signals)
+- [Research — Company deep dives and thematic reports](https://canton.w3ai.io/research)
+- [Showcase — Company research profiles](https://canton.w3ai.io/showcase)
+- [Graph — Explore researched ecosystem relationships](https://canton.w3ai.io/network)
+- [Galaxy — Visual exploration of Registry coverage](https://canton.w3ai.io/universe)
+- [Validators — Timestamped validator observations](https://canton.w3ai.io/validators)
+- [Explorer — Public chain activity and capture dates](https://canton.w3ai.io/explorer)
+- [GitHub — Public repository observations](https://canton.w3ai.io/github)
+- [Developers — Public contributor profiles and research coverage](https://canton.w3ai.io/developers)
+- [Calendar — Official-source event snapshots](https://canton.w3ai.io/calendar)
+- [CIPX Index — Modeled market basket, not verified backing](https://canton.w3ai.io/index)
+- [Network Analytics — Site traffic and observed network context](https://canton.w3ai.io/network/analytics)
+- [API — Endpoint documentation and access requirements](https://canton.w3ai.io/api)
+- [Data Exports — Supported research downloads](https://canton.w3ai.io/exports)
+- [Registry snapshot — November 10, 2026 research inventory](https://canton.w3ai.io/canton/data/registry.json)
+- [Research statistics — November 25, 2026 coverage figures](https://canton.w3ai.io/canton/data/site-stats.json)
+- [Developer summary — November 25, 2026 observation scope](https://canton.w3ai.io/canton/data/developers-summary.json)
+- [Research Disclaimer & Important Disclosures — Infiniti Markets LLC](https://canton.w3ai.io/disclaimer)

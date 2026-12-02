@@ -1,27 +1,375 @@
-/* Interactive 16-slide decks built from the whitepapers. Route: #/whitepapers/<slug>/deck[/n] */
+/* Interactive decks built from the whitepapers. Route: #/whitepapers/<slug>/deck[/n] */
 (function () {
   const DECKS = {
     'canton-network-ecosystem-deep-dive': {
-      short: 'Canton Ecosystem Deck', kicker: 'Canton Signals · Ecosystem Deck', paper: 'The Canton Network Ecosystem',
-      slides: [
-        { cover: true, t: 'The Canton Network<br>Ecosystem', s: 'Institutional blockchain at scale — for investors and the community', m: ['16 slides', 'Canton Signals Deep Dive', 'Original Nov 2026 edition'] },
-        { k: 'Executive summary', t: 'A different model of blockchain that institutions actually use', b: ['Live since July 2024 as a privacy-native “network of networks”', 'More than $6T in real-world-asset value processed in 2025', 'Governance roster includes Goldman Sachs, DTCC, Visa, BNY and LSEG'], inv: 'Usage and fee revenue are compounding.', com: 'The full picture includes real criticism, not just highlights.' },
-        { k: 'Scale', t: 'Usage numbers that rival the largest chains', st: [['$6T', 'RWA value processed in 2025'], ['$350B', 'daily settlement volume'], ['678K', 'average daily transactions']], inv: 'Activity is sustained, not a one-off spike.', com: '~28,500 daily active users on average since Nov 2025.' },
-        { k: '1 · Fee revenue', t: 'The fee story outshines the token-price story', tb: [['30-day fees', '$65.52M', '$29.9M', '$6.6M'], ['24h revenue', '$2.13M', '$763,592', '$585,910']], th: ['Metric', 'Canton', 'Tron', 'Ethereum'], inv: 'Nearly 3× Tron and ~4× Ethereum on 30-day fees (DefiLlama).', com: 'Real fees come from real usage on the network.' },
-        { k: '1 · Canton Coin', t: 'The tension: usage up, token price down', st: [['~$0.089', 'CC price, Nov 2026'], ['~40%', 'decline since April 2026'], ['$3.58B', 'market cap']], inv: 'Price and usage have decoupled — watch for convergence.', com: 'DeFi TVL ($13.4M) is the wrong lens for this network.' },
-        { k: '1 · Tokenomics', t: 'Issuance tied to activity, governance tightening rewards', b: ['CC minted in rounds every 10 minutes, proportional to activity', 'CIP-0078 removed transfer and lock fees', 'CIP-0096 phased out the validator liveness bonus by Apr 30, 2026'], inv: 'Value capture is moving toward fee-burning activity.', com: 'Gap: exact minting-curve parameters are not published.' },
-        { k: '2 · Institutional backing', t: 'A blue-chip cap table with real money behind it', st: [['$355M', 'raise led by a16z crypto (Jun 2026)'], ['~$2B', 'Digital Asset valuation'], ['$545M', 'Canton Strategic Holdings placement']], inv: 'Backers are also the network’s operators.', com: 'DTCC, Citadel Securities, Goldman Sachs and others participate.' },
-        { k: '3 · Architecture', t: 'Sub-transaction privacy is the real moat', b: ['Each transaction is split into views by stakeholder', 'Each view is encrypted only to its intended recipients', 'Unlike “replicate everything to everyone” public chains'], inv: 'Privacy is what lets regulated institutions participate.', com: 'You only see the parts of a transaction you are party to.' },
-        { k: '4 · Developers', t: 'Builder momentum: real but still maturing', b: ['HackCanton Season 1: 300+ teams from 15+ countries', 'Tracks across DeFi, RWA, governance and AI', 'Ecosystem is smaller and more gated than permissionless chains'], inv: 'Early traction with room to grow.', com: 'Hackathons are an open door for new builders.' },
-        { k: '5 · RWA market', t: 'Winning the most valuable segment of tokenization', b: ['On-chain RWA holdings ~$26–36B (late 2025, ex-stablecoins)', 'Canton positioned at the institutional, regulated end', 'Market infrastructure — DTCC, Broadridge, Euroclear — chooses Canton'], inv: 'The highest-value mandate in finance is settlement.', com: 'Tokenized treasuries and repo run on Canton today.' },
-        { k: '6 · Registry', t: 'Inside the ecosystem: what the registry shows', b: ['No single official machine-readable registry exists', 'Directories: cantonecosystem.com and sync.global Featured Apps', 'This dashboard tracks hundreds of projects with sourced evidence'], inv: 'Diligence requires combining several sources.', com: 'Explore every project in the Registry.' },
-        { k: '7 · Payments', t: 'Stablecoins and deposit tokens: the fastest-growing vertical', b: ['SG-FORGE deploying EURCV and USDCV on Canton (May 2026)', 'Used for collateral, repo and cash management', 'A blue-chip roster of bank and stablecoin entrants'], inv: 'Payments add a second growth engine beside RWA.', com: 'Stable value on-chain makes settlement practical.' },
-        { k: '8 · Regulation', t: 'Regulatory posture and geographic expansion', b: ['SEC no-action letter (Nov 2026): Canton Coin a “digital commodity”', 'Conditioned on programmatic, non-discretionary minting', 'DTCC’s SEC-cleared Treasury tokenization mandate'], inv: 'Regulatory clarity lowers institutional adoption risk.', com: 'Clear rules help more participants join.' },
-        { k: 'Risks', t: 'What the community should watch', b: ['Token price weakness despite strong usage', 'Disputes over what headline TVL and volume figures mean', 'Permissioned validator model draws governance criticism'], inv: 'Credibility, not hype, decides the outcome.', com: 'Ask hard questions — that is how networks improve.' },
-        { k: 'Conclusion', t: 'Canton has executed the hardest part of the problem', b: ['Institutions settle trillions on shared, private infrastructure', 'Fee revenue is beating Ethereum’s', 'Next: close transparency gaps and broaden participation'], inv: 'A confident thesis, with risks named.', com: 'Read the full white paper for every source.', end: true },
-        { k: 'Disclaimer', t: 'Infiniti Markets LLC — full disclosure', b: ['Published by Infiniti Markets LLC as open research — informational only, not investment, legal or tax advice', 'No offer or solicitation to buy, sell or hold any asset, token or security', 'Infiniti Markets LLC does not manage money, hold client assets, or act as a broker, adviser or exchange', 'AI-assisted research from public sources; verify figures at the original publishers'], inv: 'No custody, reserves or issued tokens are connected to this research.', com: 'No endorsement by or affiliation with Canton, Digital Asset, or anyone named.' },
-      ],
+  "short": "Canton Ecosystem Deck",
+  "kicker": "Canton Signals · Reviewed Ecosystem Deck",
+  "paper": "The Canton Network Ecosystem",
+  "slides": [
+    {
+      "cover": true,
+      "t": "The Canton Network<br>Ecosystem",
+      "s": "Reviewed institutional research · capabilities, evidence and practical diligence",
+      "m": [
+        "26 slides",
+        "Canton Signals Deep Dive",
+        "Reviewed Dec 2, 2026"
+      ]
     },
+    {
+      "k": "Executive summary",
+      "t": "Capabilities are not the same as adoption",
+      "inv": "Verify dates and scope before relying on a claim.",
+      "com": "Read the paper and original sources for context.",
+      "b": [
+        "Privacy-preserving synchronization for independently operated applications",
+        "Institutional participation supported by named announcements",
+        "Application deployment and token-market evidence must be evaluated separately"
+      ]
+    },
+    {
+      "k": "Evidence",
+      "t": "Read each measurement in its own units",
+      "inv": "Verify dates and scope before relying on a claim.",
+      "com": "Read the paper and original sources for context.",
+      "b": [
+        "Turnover is not unique assets held",
+        "Custody inventory is not already-tokenized supply",
+        "CC market capitalization is not institutional asset backing"
+      ]
+    },
+    {
+      "k": "1 · Historical fees",
+      "t": "A dated comparison, not a current ranking",
+      "inv": "Reported Canton/Ethereum ratio ≈ 3.6×; definitions matter.",
+      "com": "Source: Genfinity, April 30, 2026. Not December readings.",
+      "th": [
+        "April 30, 2026 report",
+        "24h revenue"
+      ],
+      "tb": [
+        [
+          "Canton",
+          "$2.13M"
+        ],
+        [
+          "Tron",
+          "$763,592"
+        ],
+        [
+          "Ethereum",
+          "$585,910"
+        ]
+      ]
+    },
+    {
+      "k": "1 · Tokenomics",
+      "t": "Issuance, activity and burning are separate steps",
+      "inv": "Verify dates and scope before relying on a claim.",
+      "com": "Source: docs.canton.network · Canton Coin tokenomics.",
+      "b": [
+        "New minting rounds begin every 10 minutes by default; governance can change this",
+        "CC is burned to purchase traffic; issuance follows a documented schedule",
+        "Maximum minting curve limits issuance rate, not a fixed terminal supply"
+      ]
+    },
+    {
+      "k": "2 · Foundation",
+      "t": "Canton Foundation governs through distinct roles",
+      "inv": "Digital Asset confirmed a $355M raise on June 11, 2026; no valuation disclosed.",
+      "com": "65 SV nodes / 756 total validators: Foundation homepage observation, Dec 2, 2026.",
+      "b": [
+        "Current organization: Canton Foundation — canton.foundation",
+        "Membership, investment and Super Validator operation are different roles",
+        "DSO operational proposals and votes follow documented confirmation rules"
+      ]
+    },
+    {
+      "k": "3 · Daml",
+      "t": "Immutable instances, explicit authorization",
+      "inv": "Verify dates and scope before relying on a claim.",
+      "com": "Daml is a language; Canton is the executing and synchronizing infrastructure.",
+      "b": [
+        "A template defines contract data, signatories, observers and choices",
+        "Consuming choices archive their contract; nonconsuming choices leave it active",
+        "Controllers may depend on contract data and choice arguments"
+      ]
+    },
+    {
+      "k": "3 · Privacy",
+      "t": "Visibility follows roles, not blanket secrecy",
+      "inv": "Verify dates and scope before relying on a claim.",
+      "com": "Read the paper and original sources for context.",
+      "b": [
+        "Participants process the views their hosted parties are entitled to see",
+        "Sequencers and mediators handle encrypted messages and operational metadata",
+        "Application disclosure, hosting and authorization still require security review"
+      ]
+    },
+    {
+      "k": "4 · Builders",
+      "t": "One technical documentation site; distinct learning resources",
+      "inv": "Sponsors, allowlisting and environment requirements must be checked.",
+      "com": "Open local development is not the same as unrestricted MainNet onboarding.",
+      "b": [
+        "docs.canton.network — canonical technical documentation",
+        "guide.canton.foundation — onboarding and Development Fund guide",
+        "Awesome Canton — community-curated resources, not official documentation"
+      ]
+    },
+    {
+      "k": "5 · Institutional tokenization",
+      "t": "An announcement is not a full production rollout",
+      "inv": "Verify dates and scope before relying on a claim.",
+      "com": "Read the paper and original sources for context.",
+      "b": [
+        "DTCC partnership announced December 17, 2025 for a subset of DTC Treasuries",
+        "Initial MVP and subsequent expansion have distinct deployment stages",
+        "More than $100T in custody inventory describes opportunity, not Canton issuance"
+      ]
+    },
+    {
+      "k": "6 · Directories",
+      "t": "Research coverage is not official certification",
+      "inv": "Verify dates and scope before relying on a claim.",
+      "com": "No sync.global source is required; use the current Foundation resources.",
+      "b": [
+        "Canton ecosystem directory: cantonecosystem.com",
+        "Canton Foundation: current membership and SV information",
+        "Canton Signals Project Registry: community research coverage"
+      ]
+    },
+    {
+      "k": "7 · Payments",
+      "t": "Stablecoins, deposits and CBDCs are different instruments",
+      "inv": "Verify dates and scope before relying on a claim.",
+      "com": "Read the paper and original sources for context.",
+      "b": [
+        "Issuer terms determine backing, redemption and user eligibility",
+        "SG-FORGE coverage describes a Canton stablecoin and collateral initiative",
+        "Atomic workflows do not establish balances or universal regulatory permission"
+      ]
+    },
+    {
+      "k": "8 · Regulation",
+      "t": "A conditional staff position, not blanket approval",
+      "inv": "Verify dates and scope before relying on a claim.",
+      "com": "Read the response and linked incoming submission at the SEC.",
+      "b": [
+        "SEC Canton Coin staff response dated November 3, 2026",
+        "Relies on representations; different facts could change the position",
+        "Explicitly an enforcement position, not a legal conclusion"
+      ]
+    },
+    {
+      "k": "9 · Evidence map",
+      "t": "Four layers of evidence",
+      "inv": "Do not infer token cash flows from protocol capabilities.",
+      "com": "Registry inclusion is not Foundation endorsement.",
+      "figure": "/canton/figures/canton-evidence-layers.svg",
+      "figureAlt": "Protocol, organizations, applications and markets require different evidence."
+    },
+    {
+      "k": "10 · Settlement",
+      "t": "Atomicity starts with the included trade",
+      "inv": "Reassignment is preparation; the trade commits atomically after it.",
+      "com": "Conceptual example, not timing data. Source: official cross-synchronizer DvP example.",
+      "figure": "/canton/figures/canton-dvp-flow.svg",
+      "figureAlt": "Prepare, align, authorize and commit the included cash and securities legs."
+    },
+    {
+      "k": "11 · Information design",
+      "t": "Build a visibility and authorization matrix",
+      "inv": "Verify dates and scope before relying on a claim.",
+      "com": "Source: official ledger-model privacy and integrity references.",
+      "b": [
+        "Identify hosting participants and entitled readers",
+        "Separate observation rights from choice authority",
+        "Specify auditor access and retention explicitly"
+      ]
+    },
+    {
+      "k": "12 · Resilience",
+      "t": "Node totals cannot prove operator independence",
+      "inv": "Verify dates and scope before relying on a claim.",
+      "com": "Read the paper and original sources for context.",
+      "b": [
+        "Distinguish nodes, organizations, voting and reward allocation",
+        "Assess hosting concentration and recovery arrangements",
+        "Check capture dates before interpreting a quiet chart as an outage"
+      ]
+    },
+    {
+      "k": "13 · Builder evidence",
+      "t": "A dated research snapshot, not a network census",
+      "inv": "Registry dated Nov 10; repository/developer statistics dated Nov 25, 2026.",
+      "com": "Public company repositories are not all Canton-specific; private code is unobserved.",
+      "figure": "/canton/figures/canton-research-coverage.svg",
+      "figureAlt": "764 Registry projects; 11,908 tracked repositories; 725 analysed; 2,280 developers."
+    },
+    {
+      "k": "14 · Research trail",
+      "t": "Signals are evidence pointers, not a market oracle",
+      "inv": "Verify dates and scope before relying on a claim.",
+      "com": "Read the paper and original sources for context.",
+      "b": [
+        "Read the original source before repeating a deployment claim",
+        "Distinguish publication, collection and rewrite timestamps",
+        "Compare company context with later updates and public activity"
+      ]
+    },
+    {
+      "k": "15 · Market interpretation",
+      "t": "CIPX is modeled exposure, not verified reserves",
+      "inv": "No verified custody, backing or issuance is represented.",
+      "com": "Current modeled targets; membership and missing-price rules require the methodology.",
+      "st": [
+        [
+          "50%",
+          "Canton Coin target"
+        ],
+        [
+          "40%",
+          "Qualifying-token target"
+        ],
+        [
+          "5% + 5%",
+          "Registry-only + named group"
+        ]
+      ]
+    },
+    {
+      "k": "16 · Diligence",
+      "t": "A checklist instead of an unsupported score",
+      "inv": "An unresolved evidence field must remain unresolved.",
+      "com": "Research priorities are proposals, not claims that answers already exist.",
+      "b": [
+        "Verify affiliation and named deployment environment",
+        "Review asset rights, authorization and resilience",
+        "Separate economics, security and jurisdiction-specific legal scope"
+      ]
+    },
+    {
+      "k": "Application resources",
+      "t": "Discover, read and cross-check",
+      "inv": "Verify dates and scope before relying on a claim.",
+      "com": "Canton Signals / Infiniti Markets LLC tools; not Foundation certification.",
+      "links": [
+        [
+          "Project Registry",
+          "https://canton.w3ai.io/registry"
+        ],
+        [
+          "Signals",
+          "https://canton.w3ai.io/signals"
+        ],
+        [
+          "Research",
+          "https://canton.w3ai.io/research"
+        ],
+        [
+          "Sources",
+          "https://canton.w3ai.io/coverage"
+        ],
+        [
+          "Validators",
+          "https://canton.w3ai.io/validators"
+        ],
+        [
+          "Explorer",
+          "https://canton.w3ai.io/explorer"
+        ]
+      ]
+    },
+    {
+      "k": "Application resources",
+      "t": "Explore the network research environment",
+      "inv": "Verify dates and scope before relying on a claim.",
+      "com": "Current pages may show later data than the paper’s dated snapshots.",
+      "links": [
+        [
+          "GitHub",
+          "https://canton.w3ai.io/github"
+        ],
+        [
+          "Developers",
+          "https://canton.w3ai.io/developers"
+        ],
+        [
+          "Graph",
+          "https://canton.w3ai.io/network"
+        ],
+        [
+          "Calendar",
+          "https://canton.w3ai.io/calendar"
+        ],
+        [
+          "CIPX Index",
+          "https://canton.w3ai.io/index"
+        ],
+        [
+          "Network Analytics",
+          "https://canton.w3ai.io/network/analytics"
+        ]
+      ]
+    },
+    {
+      "k": "Sources",
+      "t": "Reproduce the research; preserve its limits",
+      "inv": "Verify dates and scope before relying on a claim.",
+      "com": "The white paper contains full original-source citations and internal resources.",
+      "links": [
+        [
+          "Canton Foundation",
+          "https://canton.foundation/"
+        ],
+        [
+          "Technical documentation",
+          "https://docs.canton.network"
+        ],
+        [
+          "Foundation guide",
+          "https://guide.canton.foundation"
+        ],
+        [
+          "API documentation",
+          "https://canton.w3ai.io/api"
+        ],
+        [
+          "Data Exports",
+          "https://canton.w3ai.io/exports"
+        ],
+        [
+          "Dated coverage statistics",
+          "https://canton.w3ai.io/canton/data/site-stats.json"
+        ]
+      ]
+    },
+    {
+      "k": "Conclusion",
+      "t": "A specific thesis, with measurable boundaries",
+      "inv": "Verify dates and scope before relying on a claim.",
+      "com": "Read the paper and original sources for context.",
+      "b": [
+        "Privacy and multi-party authorization support institutional workflows",
+        "Named evidence and deployment stages matter more than headline totals",
+        "Next: comparable application metrics, operator independence and verified rights"
+      ],
+      "end": true
+    },
+    {
+      "k": "Disclaimer",
+      "t": "Infiniti Markets LLC — full disclosure",
+      "inv": "Verify dates and scope before relying on a claim.",
+      "com": "No endorsement by or affiliation with Canton, Digital Asset or named companies.",
+      "b": [
+        "Open informational research; not investment, legal or tax advice",
+        "No offer, custody, asset management or verified reserve backing",
+        "AI-assisted public-source research; verify original sources"
+      ]
+    }
+  ]
+},
     'canton-index-protocol': {
       short: 'CIPX Deck', kicker: 'Canton Index Protocol · Deck', paper: 'Canton Index Protocol (CIPX)',
       slides: [
@@ -83,6 +431,8 @@
       ? `<h1>${s.t}</h1><p class="dk-sub">${esc(s.s)}</p><div class="wp-cover-rule"></div><div class="wp-meta">${s.m.map(x => `<span>${esc(x)}</span>`).join('')}</div>`
       : `<div class="wp-kicker">${esc(s.k)}</div><h2>${esc(s.t)}</h2>
         ${s.b ? `<ul class="dk-list">${s.b.map(x => `<li class="dk-z">${esc(x)}</li>`).join('')}</ul>` : ''}
+        ${s.figure ? `<img class="dk-research-figure" src="${esc(s.figure)}" alt="${esc(s.figureAlt)}" width="900" height="480">` : ''}
+        ${s.links ? `<nav class="dk-resources" aria-label="Research resources">${s.links.map(([label, url]) => `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)}</a>`).join('')}</nav>` : ''}
         ${s.st ? `<div class="dk-stats">${s.st.map(x => `<div class="dk-stat dk-z"><b>${esc(x[0])}</b><span>${esc(x[1])}</span></div>`).join('')}</div>` : ''}
         ${s.tb ? `<table class="dk-table dk-z"><thead><tr>${s.th.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${s.tb.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>` : ''}
         <div class="dk-aud"><div class="dk-z"><em>For investors</em>${esc(s.inv)}</div><div class="dk-z"><em>For the community</em>${esc(s.com)}</div></div>
@@ -159,7 +509,7 @@
       appendix.push({ k: 'Research Disclaimer & Important Disclosures', t: 'Infiniti Markets LLC — full disclosure', b: disclosure.slice(i, i + 2), inv: 'Information only. Not investment advice.', com: 'Canton Signals · canton.w3ai.io' });
     }
     const slides = [...ordered(D0.slides), ...appendix];
-    slides[0] = { ...slides[0], m: [`${slides.length} slides including disclosures`, 'Canton Signals Deep Dive', 'Original Nov 2026 edition'] };
+    slides[0] = { ...slides[0], m: [`${slides.length} slides including disclosures`, 'Canton Signals Deep Dive', D0.slides[0].m[D0.slides[0].m.length - 1]] };
     return window.CantonPDF.deck({ title: D0.paper + ' Dark', slides: slides.map((s, i) => slideHTML(D0, s, i, slides.length, esc, slug)) });
   }
   window.CantonDeck = { render, destroy, download, has: s => !!DECKS[s] };

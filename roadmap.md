@@ -215,3 +215,8 @@
 - [x] Add six dark/grey actions for paper, deck, light paper download, dark deck download and both video overlays.
 - [x] Replace paper branding and deck labels with the Canton Signals orb/wordmark; isolated deck overlays leave the reader URL unchanged. The deck remains its original November edition.
 - [x] Verify all four overlays, slide navigation, video playback and both themes at 390/1060px; downloaded and visually inspected all 11 light-paper and 21 dark-deck PDF pages (including full disclosures). Fixed transparent overlay shell and deck slide-count mismatch; 29 focused tests passed. Live Vercel deployment remains required.
+
+## Expanded ecosystem white paper and deck
+- [x] Add eight sourced analytical sections, three factual graphics and 20 internal Canton Signals application/resource links in Sources, preserving dates and evidence limits.
+- [x] Align the ecosystem deck with the reviewed paper and new sections in 26 slides; preserve the six controls and unrelated decks.
+- [x] Verify all graphics and 26 slides at 1110/390px, all 20 resource URLs, actual 18-page light paper and 31-page dark deck downloads with visual inspection; 29 focused regressions pass and preview build is clean. Live Vercel deployment remains required.
