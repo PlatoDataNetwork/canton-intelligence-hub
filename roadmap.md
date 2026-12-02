@@ -1,5 +1,10 @@
 # Roadmap
 
+## Deck scrolling
+- [x] Restore content scrolling with Page Up/Down, Home/End and vertical touch gestures; preserve button Space activation, horizontal swipe and arrow-key slide navigation.
+- [x] Enable throttled wheel slide navigation when content fits; long slides retain native scrolling. Fix the phone control layout and keep the overlay heading fixed.
+- [x] Verify 2615×1634 desktop, 390×844 phone and standalone deck navigation, wheel/keyboard scrolling and diagonal vertical touch without unwanted slide changes; no page errors, five focused tests pass. Live deployment remains required.
+
 ## Slide 5 network revenue
 - [x] Check protocol-level Canton revenue separately from apps. CoinDuck reports $48,857,312 / $1,734,855 fee burns with a September 30 update timestamp; archive exact values and explicitly mark historical, not December 2 revenue. Exact rolling-window dates and daily reconciliation are unavailable.
 - [x] Add Network Revenue before App Statistics on slide 5 with matching statistic boxes and source-date caveats. Five tests pass; desktop/phone slide and actual 33-page deck download verified without clipping.

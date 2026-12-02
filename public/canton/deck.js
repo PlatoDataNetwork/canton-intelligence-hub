@@ -480,6 +480,7 @@
     </div><div class="dk-zoom" id="dkZoomLayer" hidden><div class="dk-zframe" id="dkZFrame"></div><button class="dk-close" id="dkClose" aria-label="Close zoom">✕</button>
       <button class="dk-arrow l" id="dkZPrev" aria-label="Previous slide">‹</button><button class="dk-arrow r" id="dkZNext" aria-label="Next slide">›</button></div>`;
     const $ = id => view.querySelector('#' + id), layer = $('dkZoomLayer');
+    const scroller = view.closest('.document-dialog-scroll') || (window.CIH?.scroller?.contains(view) ? window.CIH.scroller : null);
     const draw = () => {
       const html = slideHTML(D, D.slides[i], i, total, esc, key);
       $('dkFrame').innerHTML = html; $('dkZFrame').innerHTML = html;
@@ -507,16 +508,36 @@
       if (z && !was) z.classList.add('focus');
     };
     const key$ = e => {
-      if (e.target.closest('input,textarea')) return;
-      if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); go(1); }
-      else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); go(-1); }
+      if (e.target.closest('input,textarea,select,[contenteditable]') || (isolated && !view.closest('.document-dialog'))) return;
+      if (e.key === ' ' && e.target.closest('button,a')) return;
+      if (e.key === 'ArrowRight') { e.preventDefault(); go(1); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); }
+      else if (scroller && ['PageDown', 'PageUp', 'Home', 'End', ' '].includes(e.key)) {
+        e.preventDefault();
+        const top = e.key === 'Home' ? 0 : e.key === 'End' ? scroller.scrollHeight : scroller.scrollTop + (e.key === 'PageUp' || (e.key === ' ' && e.shiftKey) ? -1 : 1) * scroller.clientHeight * .85;
+        scroller.scrollTo({ top, behavior: 'auto' });
+      }
       else if (e.key === 'Escape') close();
-      else if (e.key === 'Home') { i = 0; draw(); } else if (e.key === 'End') { i = total - 1; draw(); }
     };
-    let sx = null;
-    const ts = e => { sx = e.touches[0].clientX; }, te = e => { if (sx == null) return; const dx = e.changedTouches[0].clientX - sx; sx = null; if (Math.abs(dx) > 50) go(dx < 0 ? 1 : -1); };
-    document.addEventListener('keydown', key$); view.addEventListener('touchstart', ts, { passive: true }); view.addEventListener('touchend', te);
-    const dispose = () => { document.removeEventListener('keydown', key$); view.removeEventListener('touchstart', ts); view.removeEventListener('touchend', te); if (!isolated) document.body.style.overflow = ''; };
+    let touch = null, lastWheel = 0;
+    const ts = e => { const point = e.touches[0]; touch = point ? { x: point.clientX, y: point.clientY } : null; };
+    const te = e => {
+      const point = e.changedTouches[0], start = touch; touch = null;
+      if (!point || !start) return;
+      const dx = point.clientX - start.x, dy = point.clientY - start.y;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) go(dx < 0 ? 1 : -1);
+    };
+    const wheel = e => {
+      // A fitting slide has nothing to scroll: wheel through slides instead.
+      // Long slides retain native scrolling all the way to their controls.
+      if (e.ctrlKey || Math.abs(e.deltaY) < 12 || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+      if (scroller && scroller.scrollHeight > scroller.clientHeight + 2) return;
+      e.preventDefault();
+      if (performance.now() - lastWheel < 700) return;
+      lastWheel = performance.now(); go(e.deltaY > 0 ? 1 : -1);
+    };
+    document.addEventListener('keydown', key$); view.addEventListener('touchstart', ts, { passive: true }); view.addEventListener('touchend', te); $('dkStage').addEventListener('wheel', wheel, { passive: false });
+    const dispose = () => { document.removeEventListener('keydown', key$); view.removeEventListener('touchstart', ts); view.removeEventListener('touchend', te); $('dkStage')?.removeEventListener('wheel', wheel); if (!isolated) document.body.style.overflow = ''; };
     if (!isolated) cleanup = dispose;
     draw();
     return dispose;
