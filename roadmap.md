@@ -1,5 +1,10 @@
 # Roadmap
 
+## White paper Adoption and Social Pulse graphics
+- [x] Add sections 18–19 with three branded graphics: Adoption ladder, Adoption sector heatmap and Social Footprint by sector, using the existing dashboard calculations.
+- [x] Preserve November 10 Registry dates and December 2 review dates; distinguish directory presence and source claims from verified production, followers or engagement.
+- [x] Verify 12 focused tests, desktop/phone rendering, contents links, overlay inclusion and original Adoption/Social pages. Downloaded 32-page light paper includes all three graphics. Live Vercel deployment remains required.
+
 ## White paper navigation and Canton Power 25
 - [x] Make contents navigation reach the cover and all sections in the actual reader scroll container; verify real contents scrolling and cover return on desktop/phone.
 - [x] Add a sourced editorial Power 25 with sectors, summaries, websites and Registry links; Canton Network first, Canton Foundation second, IntellectEU and Hypernative included. Network links explicitly to creator Digital Asset because it has no standalone Registry record.

@@ -440,6 +440,36 @@ Institutional blockchain infrastructure and staking-services provider listed in 
 
 [Company / organization website](https://figment.io/) · [Project Registry](https://canton.w3ai.io/registry/figment) · [Canton relationship evidence](https://www.canton.network/ecosystem)
 
+## 18. Adoption Evidence — From Directory Listing to Volume Claims
+
+The [Adoption chart](https://canton.w3ai.io/adoption) classifies each Registry project at the highest stage supported by a sentence in directory material or Canton news. The white paper reproduces the unfiltered chart against the same **764-project Registry snapshot**, generated November 10, 2026 and reviewed for these graphics December 2, 2026. This is a dated view of published claims, not a new census of current production deployments.
+
+![Figure 8 — Adoption evidence ladder: 677 listed, 44 announced, 12 pilot claims, 28 production claims, one measurable-volume claim and two recurring-volume claims.](/canton/figures/canton-adoption-ladder.svg)
+
+**677 projects remain at Listed**, meaning no higher-stage triggering sentence was recorded under these rules. The other **87 projects** comprise 44 announced, 12 pilot claimed, 28 production claimed, one measurable-volume claimed and two recurring-volume claimed. These mutually exclusive highest-stage counts total 764. The 31 profiles classified at production or a volume stage are **not 31 independently verified production applications**. Absence of a triggering sentence can reflect sparse or outdated coverage rather than absence of activity.
+
+![Figure 9 — Adoption sector heatmap for the ten largest Registry categories; stage counts use the same rules as the Adoption page.](/canton/figures/canton-adoption-sectors.svg)
+
+The sector heatmap breaks those claims down across the ten largest category groups. A project can appear in several categories, so sector rows must not be added to estimate unique organizations. Node Operations, Infrastructure and DeFi are different research labels, not necessarily independent businesses. The full [interactive Adoption page](https://canton.w3ai.io/adoption) supports category, stage, utility, directory and news filters and links the classification back to the strongest source sentence.
+
+The useful insight is the **distance between discoverability and evidenced use**: a listing is a research starting point, an announcement supplies intent, a pilot establishes a claimed test, and production or volume wording needs confirmation of environment, dates, units and counterparties. The chart does not measure assets, revenue, transaction throughput or market share. For a particular company, inspect its Registry source quotation and seek more recent primary evidence before relying on the classified stage.
+
+**Source and date:** [Registry snapshot](https://canton.w3ai.io/canton/data/registry.json), generated November 10, 2026; chart reproduction reviewed December 2, 2026. Exact aggregated counts are preserved in the [directory-chart observation record](https://canton.w3ai.io/canton/data/whitepaper-directory-observation.json). The current dashboard can change when its source snapshot changes; these paper figures remain dated.
+
+## 19. Social Footprint — Where the Ecosystem Publishes
+
+The [Canton Social Pulse page](https://canton.w3ai.io/social) measures the channels linked from Registry profiles and cross-reads them with available Signal Feed activity. The chart below reproduces its **Social footprint by sector** calculation for the 14 largest categories with at least three profiles, using the same November 10, 2026 Registry snapshot. Each cell is the percentage of profiles in that category with at least one link of the specified platform type, rounded to the nearest whole percent. Multiple links to the same platform count once per profile.
+
+![Figure 10 — Social footprint by sector from Canton Social Pulse: X, LinkedIn, GitHub and Docs link coverage across 14 categories.](/canton/figures/canton-social-footprint.svg)
+
+Across all 764 profiles, **516 link at least one of six social platforms**: X, LinkedIn, Discord, Telegram, YouTube or Medium. That is approximately **68% of profiles**, not 68% of unique legal entities or active social accounts. There are **468 profiles with X links, 244 with LinkedIn links, 320 with GitHub links and 207 with documentation links**. Platform counts overlap and must not be added to estimate unique projects or an audience. GitHub and Docs are developer/publishing channels shown alongside social platforms, not social-audience measurements.
+
+The sector comparison reveals where a researcher can find an organization’s public narrative, professional presence, code and technical explanation. A high X percentage establishes directory-linked account presence, not frequent posting or influence; a GitHub link establishes a public code destination, not Canton-specific engineering activity or a security audit. A Docs link does not certify documentation completeness. Missing links can reflect collection gaps and should not be interpreted as a company having no public presence.
+
+Social Pulse also exposes channel combinations, overlap, social posture and a source-stacked 12-week Signal Feed pulse. The paper deliberately separates the **static footprint** from the **changing feed**: feed collections can be partial, stories can mention several projects, and a GitHub event is not a social post. No follower totals, engagement, sentiment, unique audience or verified commercial-adoption measures are inferred from this chart.
+
+**Source and date:** [Social Pulse](https://canton.w3ai.io/social) channel-presence and sector rules over the [Registry snapshot](https://canton.w3ai.io/canton/data/registry.json), generated November 10, 2026; figure reviewed December 2, 2026. Category denominators, platform counts and rounded percentages are preserved in the [directory-chart observation record](https://canton.w3ai.io/canton/data/whitepaper-directory-observation.json). Use the live page for filters and current feed context, and retain these dates when quoting the paper.
+
 ## Conclusion
 
 Canton's distinctive proposition is privacy-preserving interoperability for independently operated financial applications. Evidence of institutional participation and funded development is meaningful, but it should be presented with precise deployment stages and measurement boundaries. Daml's immutable contracts, consuming and nonconsuming choices, and explicit authorization model are central to understanding the system; they are not a guarantee that every application is secure.
@@ -498,6 +528,10 @@ These same-application resources support discovery and reproducibility. They are
 - [Research Disclaimer & Important Disclosures — Infiniti Markets LLC](https://canton.w3ai.io/disclaimer)
 
 ### Revenue and Validator Primary References
+
+- [Adoption — Interactive evidence ladder, sector heatmap and supporting company quotations](https://canton.w3ai.io/adoption)
+- [Social Pulse — Social footprint by sector, channel presence and source-stacked feed activity](https://canton.w3ai.io/social)
+- [Canton Signals — Dated Adoption and Social Footprint chart observations](https://canton.w3ai.io/canton/data/whitepaper-directory-observation.json)
 
 - [DefiLlama — Tracked Canton application revenue](https://defillama.com/revenue/chain/canton)
 - [DefiLlama — Tracked Canton application fees](https://defillama.com/fees/chain/canton)

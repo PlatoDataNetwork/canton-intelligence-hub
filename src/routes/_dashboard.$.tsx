@@ -81,9 +81,9 @@ export const Route = createFileRoute("/_dashboard/$")({
     if (params._splat === "whitepapers/canton-network-ecosystem-deep-dive") return {
       meta: [
         { title: "The Canton Network Ecosystem — Reviewed Deep Dive | Canton Signals" },
-        { name: "description", content: "Seventeen sourced Canton ecosystem sections with an interactive Canton Power 25, validator economics, evidence graphics and company resources. Reviewed December 2, 2026." },
+        { name: "description", content: "Nineteen sourced Canton ecosystem sections with Canton Power 25, Adoption evidence and Social Footprint charts, validator economics and company resources. Reviewed December 2, 2026." },
         { property: "og:title", content: "The Canton Network Ecosystem — Canton Signals Deep Dive" },
-        { property: "og:description", content: "Expanded Canton ecosystem research with validator and Super Validator economics, seven evidence graphics, precisely dated app revenue and a matching reviewed deck." },
+        { property: "og:description", content: "Canton ecosystem research with ten evidence graphics, Adoption and Social Footprint charts, Canton Power 25, validator economics and precisely dated app revenue." },
         { property: "og:type", content: "article" },
         { name: "twitter:card", content: "summary_large_image" },
       ],

@@ -1,0 +1,368 @@
+{
+  "reviewed": "2026-12-02",
+  "registryGenerated": "2026-11-10",
+  "projectCount": 764,
+  "stages": {
+    "listed": 677,
+    "pilot": 12,
+    "announced": 44,
+    "production": 28,
+    "measurable": 1,
+    "recurring": 2
+  },
+  "adoptionSectors": [
+    {
+      "category": "Node Operations",
+      "total": 80,
+      "stages": [
+        80,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "category": "Infrastructure",
+      "total": 71,
+      "stages": [
+        60,
+        5,
+        2,
+        4,
+        0,
+        0
+      ]
+    },
+    {
+      "category": "DeFi",
+      "total": 69,
+      "stages": [
+        64,
+        2,
+        0,
+        3,
+        0,
+        0
+      ]
+    },
+    {
+      "category": "Tokenized Assets",
+      "total": 63,
+      "stages": [
+        49,
+        8,
+        1,
+        3,
+        1,
+        1
+      ]
+    },
+    {
+      "category": "Financial Institution",
+      "total": 45,
+      "stages": [
+        35,
+        7,
+        2,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "category": "Data & Analytics",
+      "total": 34,
+      "stages": [
+        29,
+        2,
+        1,
+        2,
+        0,
+        0
+      ]
+    },
+    {
+      "category": "Services",
+      "total": 31,
+      "stages": [
+        27,
+        1,
+        2,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "category": "Wallet",
+      "total": 31,
+      "stages": [
+        28,
+        0,
+        1,
+        1,
+        0,
+        1
+      ]
+    },
+    {
+      "category": "NaaS (Node-as-a-Service)",
+      "total": 29,
+      "stages": [
+        26,
+        2,
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "category": "Trading",
+      "total": 29,
+      "stages": [
+        26,
+        1,
+        0,
+        2,
+        0,
+        0
+      ]
+    }
+  ],
+  "socialSectors": [
+    {
+      "category": "Node Operations",
+      "total": 80,
+      "linked": {
+        "x": 31,
+        "linkedin": 6,
+        "github": 19,
+        "docs": 5
+      },
+      "percent": {
+        "x": 39,
+        "linkedin": 8,
+        "github": 24,
+        "docs": 6
+      }
+    },
+    {
+      "category": "Infrastructure",
+      "total": 71,
+      "linked": {
+        "x": 44,
+        "linkedin": 19,
+        "github": 35,
+        "docs": 23
+      },
+      "percent": {
+        "x": 62,
+        "linkedin": 27,
+        "github": 49,
+        "docs": 32
+      }
+    },
+    {
+      "category": "DeFi",
+      "total": 69,
+      "linked": {
+        "x": 39,
+        "linkedin": 11,
+        "github": 26,
+        "docs": 22
+      },
+      "percent": {
+        "x": 57,
+        "linkedin": 16,
+        "github": 38,
+        "docs": 32
+      }
+    },
+    {
+      "category": "Tokenized Assets",
+      "total": 63,
+      "linked": {
+        "x": 43,
+        "linkedin": 28,
+        "github": 21,
+        "docs": 27
+      },
+      "percent": {
+        "x": 68,
+        "linkedin": 44,
+        "github": 33,
+        "docs": 43
+      }
+    },
+    {
+      "category": "Financial Institution",
+      "total": 45,
+      "linked": {
+        "x": 16,
+        "linkedin": 18,
+        "github": 6,
+        "docs": 2
+      },
+      "percent": {
+        "x": 36,
+        "linkedin": 40,
+        "github": 13,
+        "docs": 4
+      }
+    },
+    {
+      "category": "Data & Analytics",
+      "total": 34,
+      "linked": {
+        "x": 27,
+        "linkedin": 15,
+        "github": 19,
+        "docs": 15
+      },
+      "percent": {
+        "x": 79,
+        "linkedin": 44,
+        "github": 56,
+        "docs": 44
+      }
+    },
+    {
+      "category": "Services",
+      "total": 31,
+      "linked": {
+        "x": 19,
+        "linkedin": 16,
+        "github": 19,
+        "docs": 3
+      },
+      "percent": {
+        "x": 61,
+        "linkedin": 52,
+        "github": 61,
+        "docs": 10
+      }
+    },
+    {
+      "category": "Wallet",
+      "total": 31,
+      "linked": {
+        "x": 22,
+        "linkedin": 7,
+        "github": 15,
+        "docs": 11
+      },
+      "percent": {
+        "x": 71,
+        "linkedin": 23,
+        "github": 48,
+        "docs": 35
+      }
+    },
+    {
+      "category": "NaaS (Node-as-a-Service)",
+      "total": 29,
+      "linked": {
+        "x": 24,
+        "linkedin": 18,
+        "github": 22,
+        "docs": 13
+      },
+      "percent": {
+        "x": 83,
+        "linkedin": 62,
+        "github": 76,
+        "docs": 45
+      }
+    },
+    {
+      "category": "Trading",
+      "total": 29,
+      "linked": {
+        "x": 18,
+        "linkedin": 16,
+        "github": 8,
+        "docs": 0
+      },
+      "percent": {
+        "x": 62,
+        "linkedin": 55,
+        "github": 28,
+        "docs": 0
+      }
+    },
+    {
+      "category": "Exchange",
+      "total": 28,
+      "linked": {
+        "x": 14,
+        "linkedin": 5,
+        "github": 5,
+        "docs": 2
+      },
+      "percent": {
+        "x": 50,
+        "linkedin": 18,
+        "github": 18,
+        "docs": 7
+      }
+    },
+    {
+      "category": "Payments",
+      "total": 27,
+      "linked": {
+        "x": 19,
+        "linkedin": 6,
+        "github": 11,
+        "docs": 11
+      },
+      "percent": {
+        "x": 70,
+        "linkedin": 22,
+        "github": 41,
+        "docs": 41
+      }
+    },
+    {
+      "category": "Trading & Exchanges",
+      "total": 21,
+      "linked": {
+        "x": 20,
+        "linkedin": 11,
+        "github": 13,
+        "docs": 11
+      },
+      "percent": {
+        "x": 95,
+        "linkedin": 52,
+        "github": 62,
+        "docs": 52
+      }
+    },
+    {
+      "category": "Investor",
+      "total": 19,
+      "linked": {
+        "x": 14,
+        "linkedin": 8,
+        "github": 5,
+        "docs": 0
+      },
+      "percent": {
+        "x": 74,
+        "linkedin": 42,
+        "github": 26,
+        "docs": 0
+      }
+    }
+  ],
+  "socialPresent": 516,
+  "platforms": {
+    "x": 468,
+    "linkedin": 244,
+    "github": 320,
+    "docs": 207
+  }
+}
