@@ -21,6 +21,8 @@ import { ThemeToggle } from "@/components/site/ThemeToggle";
 import { LangMenu } from "@/components/site/LangMenu";
 import { DocumentActions } from "./DocumentActions";
 import { Power25Mount } from "./Power25";
+import { Button } from "@/components/ui/button";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 
 /** Sidebar entries that play a video in place instead of opening a page. */
 const VIDEO_ITEMS: Record<string, { src: string; shareUrl: string }> = {
@@ -141,7 +143,22 @@ export function AppShell({ children }: { children: ReactNode }) {
   return (
     <div className={`ci-dash${collapsed ? " collapsed" : ""}${mobileOpen ? " m-open" : ""}`}>
       <style>{"html,body{margin:0;overflow:hidden;background:#0b0b0c}html[data-theme=light],html[data-theme=light] body{background:#f6f6f2}"}</style>
-      <nav className="ci-side" aria-label="Dashboard">
+      <nav id="dashboard-menu" className="ci-side" aria-label="Dashboard">
+        <div className="ci-side-toggle-row">
+          <Button variant="ghost" size="icon" className="ci-side-toggle"
+            aria-label={collapsed ? "Expand left menu" : "Collapse left menu"}
+            title={collapsed ? "Expand left menu" : "Collapse left menu"}
+            aria-expanded={!collapsed} aria-controls="dashboard-menu"
+            onClick={() => {
+              setCollapsed((value) => {
+                const next = !value;
+                try { localStorage.setItem("ci-side", next ? "1" : "0"); } catch { /* storage unavailable */ }
+                return next;
+              });
+            }}>
+            {collapsed ? <ChevronRight /> : <ChevronLeft />}
+          </Button>
+        </div>
         <div className="ci-side-scroll">
           <div className="mobile-drawer-tools"><HeaderSearch fullWidth dashboard /><div><LangMenu /><ThemeToggle /></div></div>
           {NAV_GROUPS.map(([group, items], gi) => (
