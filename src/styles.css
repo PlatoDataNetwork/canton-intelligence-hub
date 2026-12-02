@@ -114,6 +114,7 @@
 :root {
   --document-dark: #111113;
   --document-grey: #b4b4ba;
+  --document-accent: #e6ff6a;
   --document-line: #2e2e34;
   --document-hover: #17171a;
   --overview-background: oklch(0.15 0.002 285);

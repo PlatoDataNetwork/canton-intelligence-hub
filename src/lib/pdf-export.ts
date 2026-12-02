@@ -6,7 +6,7 @@
 import { jsPDF } from "jspdf";
 import html2canvas from "html2canvas-pro";
 
-export type DocParts = { cover: string; toc: string; body: string; disclaimer: string; head: string; foot: string; frontMatter?: string };
+export type DocParts = { cover: string; toc: string; body: string; disclaimer: string; head: string; foot: string; frontMatter?: string; theme?: "light" | "dark" };
 
 const A4 = { w: 794, h: 1123 }; // CSS px at 96dpi
 
@@ -40,7 +40,7 @@ function splitBlock(el: HTMLElement): HTMLElement[] | null {
 }
 
 export async function exportDoc(parts: DocParts, filename: string) {
-  const s = stage("pp-doc");
+  const s = stage(parts.theme === "dark" ? "pp-doc pp-dark" : "pp-doc");
   const pages: HTMLElement[] = [];
   const newPage = () => {
     const p = document.createElement("div");
