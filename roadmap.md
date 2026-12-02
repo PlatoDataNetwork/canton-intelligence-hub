@@ -1,5 +1,9 @@
 # Roadmap
 
+## Report disclaimer and contents navigation
+- [x] Added full shared disclaimer before contents online, in overlay and PDF; preserved closing export disclosure.
+- [x] Matched contents to body text, added section and return links online/overlay and embedded PDF links; desktop/phone flows passed, actual 43-page PDF has cover page 1, full disclaimer page 2, contents page 3.
+
 ## Slides 18–21 redesign
 - [x] Redesigned only slides 18–21 with role comparisons, economic inflow/cost layout, dated metric grid and builder coverage hierarchy; preserved facts and dates. Verified desktop/mobile, arrow navigation and actual 33-page dark deck export; five focused tests pass, build OK. Live deployment remains required.
 

@@ -2,11 +2,21 @@
 .ci-host .wp-layout.wp-layout-inline { display:block; }
 .ci-host .wp-toc.wp-inline-contents { position:static; max-height:none; display:block; margin:0 0 38px; }
 .ci-host .wp-toc.wp-inline-contents details[open] { display:block; }
-.ci-host .wp-toc.wp-inline-contents nav { max-height:none; overflow:visible; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px 24px; }
-.ci-host .wp-inline-contents button[data-wp-target] { font-size:13px; padding:10px 8px; }
+.ci-host .wp-toc.wp-inline-contents nav { max-height:none; overflow:visible; display:grid; grid-template-columns:1fr; gap:2px; }
+.ci-host .wp-inline-contents a[data-wp-target] { display:flex; gap:16px; font-size:15px; line-height:1.85; padding:5px 0; color:var(--ink2); text-decoration:none; border-bottom:1px solid var(--line); }
+.ci-host .wp-inline-contents a:hover { color:var(--blue2); }
+.ci-host .wp-inline-contents a span { color:var(--ink3); min-width:24px; }
+.wp-front-disclaimer { margin:38px 0; padding:28px 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+.ci-host .wp-front-disclaimer p { font-size:15px; line-height:1.85; color:var(--ink2); margin:0 0 16px; }
+.wp-front-disclaimer h2 { font-size:24px; color:var(--ink); margin:0 0 22px; }
+.ci-host .wp-section-heading:has(.wp-contents-return) { display:flex; align-items:flex-start; justify-content:space-between; gap:16px; }
+.wp-section-heading>span { min-width:0; }
+.ci-host .wp-contents-return { flex:none; display:inline-flex; border:1px solid var(--line2); border-radius:4px; padding:6px 9px; font-size:11px; line-height:1.4; color:var(--ink2); text-decoration:none; font-weight:400; }
+#wp-contents { scroll-margin-top:24px; }
+@media(max-width:600px) { .ci-host .wp-section-heading:has(.wp-contents-return) { flex-wrap:wrap; }.ci-host .wp-contents-return { margin-left:auto; } }
 .ci-host .wp-inline-contents summary { font-size:20px; }
 .ci-host .wp-toc.wp-inline-contents .wp-cover-link { display:none; }
-@media(max-width:600px) { .ci-host .wp-toc.wp-inline-contents nav { grid-template-columns:1fr; } }
+@media(max-width:600px) { .ci-host .wp-toc.wp-inline-contents nav { grid-template-columns:1fr; }.ci-host .wp-inline-contents a[data-wp-target],.ci-host .wp-front-disclaimer p { font-size:14px; } }
 .ci-host .wp-toc { top:16px; max-height:calc(100dvh - 125px); display:flex; flex-direction:column; align-self:start; }
 .ci-host .wp-toc details[open] { display:flex; flex-direction:column; min-height:0; }
 .ci-host .wp-toc nav { min-height:0; max-height:max(100px,calc(100dvh - 300px)); overflow-y:auto; overscroll-behavior:auto; scrollbar-gutter:stable; }

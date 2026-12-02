@@ -81,7 +81,7 @@
   }
 
   function contents(headings, esc) {
-    return headings.map((heading, index) => `<button type="button" data-wp-target="${heading.id}"><span>${String(index + 1).padStart(2, '0')}</span>${esc(heading.title)}</button>`).join('');
+    return headings.map((heading, index) => `<a href="#${heading.id}" data-wp-target="${heading.id}"><span>${String(index + 1).padStart(2, '0')}</span>${esc(heading.title)}</a>`).join('');
   }
 
   function destroy() {
@@ -114,6 +114,10 @@
         <p>Infiniti Markets LLC does not manage money, hold client assets, or act as a broker, adviser or exchange. No custody, reserves or issued tokens are connected to this research, and any modelled figures — including index values, NAV or basket compositions — are illustrative measurements, not representations of real backing.</p>
         <p>The paper is AI-assisted research built from public sources. Figures cited from third-party and self-reported sources may be revised; verify them at the original publishers listed in Sources before relying on them.</p>
         <p>Nothing here implies endorsement by, or affiliation with, the Canton Network, Digital Asset, or any company, institution or publisher named. All names, logos and trademarks remain the property of their owners.</p>`;
+      const isReport = key === 'canton-network-ecosystem-deep-dive';
+      const fullDisclosure = window.CantonResearchDisclosure || '';
+      const frontDisclaimer = isReport && fullDisclosure ? `<section class="wp-front-disclaimer"><h2>Research Disclaimer &amp; Important Disclosures</h2>${fullDisclosure.split('\n\n').map(p => `<p>${esc(p)}</p>`).join('')}</section>` : '';
+      if (isReport) document.html = document.html.replace(/(<h2[^>]*class="wp-section-heading"[^>]*>)([\s\S]*?)(<\/h2>)/g, '$1<span>$2</span><a class="wp-contents-return" href="#wp-contents" data-wp-target="wp-contents">Table of Content ↑</a>$3');
       view.innerHTML = `<article class="wp-page">
         <header class="wp-cover">
           <div class="wp-brand notranslate" translate="no"><img class="wp-logo" src="/canton/orb.svg" alt="" width="34" height="34"><span class="wp-wordmark"><b>Canton</b>Signals</span></div>
@@ -131,8 +135,9 @@
             <button class="action-btn" type="button" id="wpPrint">Download PDF ↓</button>`}
           </div>
         </header>
+        ${frontDisclaimer}
         <div class="wp-layout${key === 'canton-network-ecosystem-deep-dive' ? ' wp-layout-inline' : ''}">
-          <section class="wp-toc${key === 'canton-network-ecosystem-deep-dive' ? ' wp-inline-contents' : ''}"><button class="action-btn wp-cover-link" type="button" id="wpCoverTop">↑ Back to cover</button><details open><summary>Table of Contents <span>${document.headings.length} sections</span></summary><nav aria-label="White-paper contents">${contents(document.headings, esc)}</nav></details><div class="wp-toc-note">Research as of ${D.asOf || 'November 2026'}<br>${D.author || 'Infiniti Signals'}</div></section>
+          <section id="wp-contents" class="wp-toc${key === 'canton-network-ecosystem-deep-dive' ? ' wp-inline-contents' : ''}"><button class="action-btn wp-cover-link" type="button" id="wpCoverTop">↑ Back to cover</button><details open><summary>Table of Contents <span>${document.headings.length} sections</span></summary><nav aria-label="White-paper contents">${contents(document.headings, esc)}</nav></details><div class="wp-toc-note">Research as of ${D.asOf || 'November 2026'}<br>${D.author || 'Infiniti Signals'}</div></section>
           <div class="wp-document"><div class="wp-reading-label">${D.short} <span>Full text</span></div><div class="wp-article">${document.html}</div>
             <footer class="wp-footer"><div class="wp-footer-brand notranslate" translate="no">${D.author || 'Infiniti Signals'}</div><p>This brief is prepared by ${D.author || 'Infiniti Signals'} for the Canton Community Dashboard. It synthesizes publicly available data and reporting as of ${D.asOf || 'November 2026'} and should not be construed as financial, investment, or legal advice. Figures cited from third-party and self-reported sources may be revised; see Sources for provenance.</p><button type="button" class="action-btn" id="wpTop">Back to top ↑</button></footer>
           </div>
@@ -141,7 +146,8 @@
 
       const buttons = [...view.querySelectorAll('[data-wp-target]')];
       const activate = id => buttons.forEach(button => button.classList.toggle('on', button.dataset.wpTarget === id));
-      buttons.forEach(button => { button.onclick = () => {
+      buttons.forEach(button => { button.onclick = event => {
+        event.preventDefault();
         const target = view.querySelector('#' + button.dataset.wpTarget);
         if (target) target.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
         activate(button.dataset.wpTarget);
@@ -154,7 +160,7 @@
       }, { rootMargin: '-12% 0px -72% 0px', threshold: 0 });
       view.querySelectorAll('.wp-section-heading').forEach(heading => observer.observe(heading));
       const printButton = view.querySelector('#wpPrint');
-      if (printButton) printButton.onclick = () => window.CantonPDF ? window.CantonPDF.doc({ title: D.title, kicker: D.kicker, subtitle: D.subtitle, meta: [...D.meta, D.prepared], body: view.querySelector('.wp-article').innerHTML, disclaimer: false }) : window.print();
+      if (printButton) printButton.onclick = () => window.CantonPDF ? window.CantonPDF.doc({ title: D.title, kicker: D.kicker, subtitle: D.subtitle, meta: [...D.meta, D.prepared], body: view.querySelector('.wp-article').innerHTML, frontMatter: frontDisclaimer, reportCover: isReport, disclaimer: false }) : window.print();
       const backToCover = () => {
         const behavior = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
         const scroller = view.closest('.document-dialog-scroll') || CIH.scroller;

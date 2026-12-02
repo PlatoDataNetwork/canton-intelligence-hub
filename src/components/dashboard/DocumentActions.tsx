@@ -8,7 +8,7 @@ import deepDiveVideo from "@/assets/canton-deepdive.mp4.asset.json";
 import { EXPORT_DISCLOSURE } from "@/lib/public-api/export-disclosure";
 import "./document-actions.css";
 
-type PdfDocument = { title: string; kicker: string; subtitle: string; meta: string[]; body: string; disclaimer: boolean; reportCover?: boolean };
+type PdfDocument = { title: string; kicker: string; subtitle: string; meta: string[]; body: string; disclaimer: boolean; reportCover?: boolean; frontMatter?: string };
 type DocumentTools = {
   CantonDeck?: {
     render: (options: { view: HTMLElement; esc: (text: string) => string; slug: string; isolated: boolean }) => (() => void) | undefined;
@@ -53,7 +53,9 @@ export function DocumentActions({ path }: { path: string }) {
     cover?.querySelector(".wp-actions")?.remove();
     const article = page?.querySelector(".wp-article")?.cloneNode(true) as HTMLElement | undefined;
     article?.querySelectorAll("[data-power25]").forEach(slot => { slot.replaceChildren(); });
-    setPaper(`${cover?.outerHTML ?? ""}<div class="wp-article">${article?.innerHTML ?? ""}</div>`);
+    const contents = page?.querySelector(".wp-toc")?.cloneNode(true) as HTMLElement | undefined;
+    const front = page?.querySelector(".wp-front-disclaimer")?.outerHTML ?? "";
+    setPaper(`${cover?.outerHTML ?? ""}${front}${contents?.outerHTML ?? ""}<div class="wp-article">${article?.innerHTML ?? ""}</div>`);
     setOpen("paper");
   };
   const download = async (kind: "paper" | "deck") => {
@@ -76,6 +78,7 @@ export function DocumentActions({ path }: { path: string }) {
           subtitle: page.querySelector(".wp-subtitle")?.textContent ?? "",
           meta: ["Updated Dec 2, 2026", "Published November 11, 2026", "Light edition"],
           reportCover: true,
+          frontMatter: page.querySelector(".wp-front-disclaimer")?.innerHTML ?? "",
           body: `${body?.innerHTML ?? ""}<h2>Research Disclaimer &amp; Important Disclosures</h2>${EXPORT_DISCLOSURE.split("\n\n").map(p => `<p>${escapeHtml(p)}</p>`).join("")}`,
           disclaimer: false,
         });
@@ -97,7 +100,16 @@ export function DocumentActions({ path }: { path: string }) {
       <DialogContent className="document-dialog" aria-describedby={undefined}>
         <DialogTitle className="document-dialog-heading">{open === "deck" ? "Canton Signals — Ecosystem Deck" : "Canton Signals — White Paper"}</DialogTitle>
         <div className="document-dialog-scroll ci-host">
-          {open === "deck" ? <DeckPreview slug={slug} /> : <div dangerouslySetInnerHTML={{ __html: paper }} />}
+          {open === "deck" ? <DeckPreview slug={slug} /> : <div onClick={event => {
+            const target = event.target;
+            if (!(target instanceof Element)) return;
+            const link = target.closest<HTMLAnchorElement>("[data-wp-target]");
+            if (!link) return;
+            event.preventDefault();
+            const id = link.dataset['wpTarget'];
+            if (!id) return;
+            event.currentTarget.querySelector(`#${CSS.escape(id)}`)?.scrollIntoView({ block: "start", behavior: "auto" });
+          }} dangerouslySetInnerHTML={{ __html: paper }} />}
         </div>
       </DialogContent>
     </Dialog>

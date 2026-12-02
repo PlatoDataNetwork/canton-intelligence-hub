@@ -6,7 +6,7 @@
 import { jsPDF } from "jspdf";
 import html2canvas from "html2canvas-pro";
 
-export type DocParts = { cover: string; toc: string; body: string; disclaimer: string; head: string; foot: string };
+export type DocParts = { cover: string; toc: string; body: string; disclaimer: string; head: string; foot: string; frontMatter?: string };
 
 const A4 = { w: 794, h: 1123 }; // CSS px at 96dpi
 
@@ -45,16 +45,17 @@ export async function exportDoc(parts: DocParts, filename: string) {
   const newPage = () => {
     const p = document.createElement("div");
     p.className = "pp-page";
-    p.innerHTML = `${parts.head}<div class="pp-content pp-body"></div>${parts.foot}`;
+    p.innerHTML = `${parts.head}${parts.frontMatter ? '<div class="pp-page-navigation"><a href="#pp-contents-heading">Table of Content ↑</a></div>' : ''}<div class="pp-content pp-body"></div>${parts.foot}`;
     s.appendChild(p); pages.push(p);
     return p.querySelector(".pp-content") as HTMLElement;
   };
   const over = (c: HTMLElement) => c.scrollHeight > c.clientHeight + 1;
   const place = (blocks: HTMLElement[], fresh = true) => {
-    let c = fresh ? newPage() : (pages[pages.length - 1]!.querySelector(".pp-content") as HTMLElement);
+    let c = fresh ? newPage() : (pages.at(-1)?.querySelector(".pp-content") as HTMLElement ?? newPage());
     const queue = [...blocks];
     while (queue.length) {
-      const b = queue.shift()!;
+      const b = queue.shift();
+      if (!b) continue;
       c.appendChild(b);
       if (!over(c)) continue;
       c.removeChild(b);
@@ -73,8 +74,14 @@ export async function exportDoc(parts: DocParts, filename: string) {
   };
   const blocksOf = (html: string) => { const t = document.createElement("div"); t.innerHTML = html; return [...t.children] as HTMLElement[]; };
 
-  const coverC = newPage(); coverC.innerHTML = parts.cover; pages[0]!.classList.add("pp-page-cover");
-  if (parts.toc) { const c = newPage(); c.innerHTML = parts.toc; }
+  const coverC = newPage(); coverC.innerHTML = parts.cover; pages[0]?.classList.add("pp-page-cover");
+  pages[0]?.querySelector(".pp-page-navigation")?.remove();
+  if (parts.frontMatter) place(blocksOf(parts.frontMatter));
+  if (parts.toc) {
+    const toc = document.createElement("div"); toc.innerHTML = parts.toc;
+    const section = toc.firstElementChild;
+    if (section) place([...section.children] as HTMLElement[]);
+  }
   place(blocksOf(parts.body));
   if (parts.disclaimer) { const c = newPage(); c.innerHTML = parts.disclaimer; }
   pages.forEach((p, i) => { const n = p.querySelector(".pp-num"); if (n) n.textContent = `${i + 1} / ${pages.length}`; });
@@ -93,10 +100,28 @@ async function save(pages: HTMLElement[], filename: string, orientation: "portra
   await document.fonts?.ready;
   const pdf = new jsPDF({ orientation, unit: "pt", format: "a4", compress: true });
   const W = pdf.internal.pageSize.getWidth(), H = pdf.internal.pageSize.getHeight();
+  const destinations = new Map<string, { pageNumber: number; top: number }>();
+  pages.forEach((page, index) => {
+    const bounds = page.getBoundingClientRect();
+    page.querySelectorAll<HTMLElement>("[id]").forEach(el => {
+      if (!destinations.has(el.id)) destinations.set(el.id, { pageNumber: index + 1, top: (el.getBoundingClientRect().top - bounds.top) * H / bounds.height });
+    });
+  });
   for (let i = 0; i < pages.length; i++) {
-    const canvas = await html2canvas(pages[i]!, { scale: 2, backgroundColor: null, useCORS: true, logging: false });
+    const page = pages[i];
+    if (!page) continue;
+    const canvas = await html2canvas(page, { scale: 2, backgroundColor: null, useCORS: true, logging: false });
     if (i) pdf.addPage("a4", orientation);
     pdf.addImage(canvas.toDataURL("image/jpeg", 0.92), "JPEG", 0, 0, W, H, undefined, "FAST");
+    const bounds = page.getBoundingClientRect();
+    page.querySelectorAll<HTMLAnchorElement>("a[href]").forEach(link => {
+      const href = link.getAttribute("href") ?? "";
+      const destination = href.startsWith("#") ? destinations.get(href.slice(1)) : undefined;
+      if (!destination && !/^https?:|^mailto:/.test(href)) return;
+      for (const rect of link.getClientRects()) {
+        pdf.link((rect.left - bounds.left) * W / bounds.width, (rect.top - bounds.top) * H / bounds.height, rect.width * W / bounds.width, rect.height * H / bounds.height, destination ? { ...destination, magFactor: "XYZ" } : { url: href });
+      }
+    });
   }
   pdf.save(filename.endsWith(".pdf") ? filename : `${filename}.pdf`);
 }
