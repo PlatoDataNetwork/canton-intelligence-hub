@@ -92,6 +92,18 @@
 .pp-page-navigation{display:flex;justify-content:flex-end;margin:0 0 10px;font-size:8pt}
 .pp-page-navigation a{border:1px solid #d2d2ca;border-radius:4px;padding:4px 7px;color:#4a4a52!important}
 .pp-front-disclosure{break-after:page}
+/* Dark edition of documents */
+.pp-dark .pp-page{background:#0b0b0c!important;color:#d6d6da}
+.pp-dark .pp-page *{border-color:#2e2e34!important}
+.pp-dark .pp-page h1,.pp-dark .pp-page h2,.pp-dark .pp-page h3,.pp-dark .pp-page h4,.pp-dark .pp-brand,.pp-dark .pp-page strong,.pp-dark .pp-page b,.pp-dark .pp-body th,.pp-dark .pp-body td{color:#f2f2f3!important}
+.pp-dark .pp-page p,.pp-dark .pp-page li,.pp-dark .pp-sub,.pp-dark .pp-meta span,.pp-dark blockquote{color:#c4c4ca!important}
+.pp-dark .pp-head,.pp-dark .pp-foot,.pp-dark figcaption,.pp-dark .pp-cover-note{color:#8a8a92!important}
+.pp-dark .pp-page a,.pp-dark .pp-kicker{color:#e6ff6a!important}
+.pp-dark .pp-report-cover{--report-ink:#f2f2f3;--report-muted:#b4b4ba;--report-line:#2e2e34;border-top-color:#e6ff6a!important}
+.pp-dark .pp-body th{background:#1d1f12!important}
+.pp-dark .pp-body tbody tr:nth-child(even) td{background:#141416!important}
+.pp-dark .pp-body tbody tr td{background:#0b0b0c}
+.pp-dark .pp-page-navigation a{color:#e6ff6a!important}
 .pp-export.pp-deck .pp-slide-page{width:1123px;height:794px}
 `;
   let style;
@@ -119,12 +131,12 @@
 
 
   let busy = false;
-  async function exportVia(payload, title, go, isDeck) {
+  async function exportVia(payload, title, go, isDeck, dark) {
     if (busy) return; busy = true;
     ensureStyle();
     const btns = [...document.querySelectorAll('#rsPdf,#wpPrint,#dkPdf')];
     btns.forEach(b => { b.dataset.label = b.textContent; b.textContent = 'Preparing PDF…'; b.disabled = true; });
-    const holder = document.createElement('div'); holder.className = 'pp-export pp-holder'; holder.style.cssText = 'position:fixed;left:-20000px;top:0;width:794px';
+    const holder = document.createElement('div'); holder.className = 'pp-export pp-holder' + (dark ? ' pp-dark' : ''); holder.style.cssText = 'position:fixed;left:-20000px;top:0;width:794px';
     try {
       // Hold everything in the live page first so an active translation applies to it.
       const keys = isDeck ? null : Object.keys(payload);
@@ -141,7 +153,7 @@
   }
 
   /* Long-form paper: cover, contents, body, disclaimer, repeating header/footer. */
-  function doc({ title, kicker, subtitle, meta = [], body, disclaimer = true, reportCover = false, frontMatter = '' }) {
+  function doc({ title, kicker, subtitle, meta = [], body, disclaimer = true, reportCover = false, frontMatter = '', dark = false }) {
     const root = document.createElement('div'); root.id = 'ciPrint';
     const tmp = document.createElement('div'); tmp.innerHTML = body;
     tmp.querySelectorAll('script,button,.action-btn,[data-no-print],.wp-toc,.wp-contents-return').forEach(n => n.remove());
@@ -155,7 +167,7 @@
       cover: `<section class="pp-cover${reportCover ? ' pp-report-cover' : ''}">${BRAND}<div class="pp-kicker">${kicker || 'Canton Signals Research'}</div><h1>${title}</h1>${subtitle ? `<p class="pp-sub">${subtitle}</p>` : ''}<div class="pp-meta">${meta.filter(Boolean).map(m => `<span>${m}</span>`).join('')}</div><p class="pp-cover-note">Published by Infiniti Markets LLC for the Canton community. Informational research only; see the full disclosure in this document.</p></section>`,
       frontMatter, toc, body: tmp.innerHTML, disclaimer: disclaimer ? DISCLAIMER : ''
     };
-    if (window.CantonPdfExport) return exportVia(P, plain, (m, parts, name) => m.exportDoc(parts, name));
+    if (window.CantonPdfExport) return exportVia(P, plain, (m, parts, name) => m.exportDoc(dark ? { ...parts, dark: true } : parts, name), false, dark);
     root.innerHTML = `<table class="pp-frame"><thead><tr><td><div class="pp-head">${BRAND}<span>${plain}</span></div></td></tr></thead>
       <tfoot><tr><td><div class="pp-foot"><span>© Infiniti Markets LLC · canton.w3ai.io</span><span>Information only. Not investment advice.</span></div></td></tr></tfoot>
       <tbody><tr><td>

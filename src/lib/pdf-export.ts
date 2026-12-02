@@ -6,7 +6,7 @@
 import { jsPDF } from "jspdf";
 import html2canvas from "html2canvas-pro";
 
-export type DocParts = { cover: string; toc: string; body: string; disclaimer: string; head: string; foot: string; frontMatter?: string };
+export type DocParts = { cover: string; toc: string; body: string; disclaimer: string; head: string; foot: string; frontMatter?: string; dark?: boolean };
 
 const A4 = { w: 794, h: 1123 }; // CSS px at 96dpi
 
@@ -40,7 +40,7 @@ function splitBlock(el: HTMLElement): HTMLElement[] | null {
 }
 
 export async function exportDoc(parts: DocParts, filename: string) {
-  const s = stage("pp-doc");
+  const s = stage(parts.dark ? "pp-doc pp-dark" : "pp-doc");
   const pages: HTMLElement[] = [];
   const newPage = () => {
     const p = document.createElement("div");
@@ -110,9 +110,9 @@ async function save(pages: HTMLElement[], filename: string, orientation: "portra
   for (let i = 0; i < pages.length; i++) {
     const page = pages[i];
     if (!page) continue;
-    const canvas = await html2canvas(page, { scale: 1.6, backgroundColor: null, useCORS: true, logging: false });
+    const canvas = await html2canvas(page, { scale: 1.5, backgroundColor: null, useCORS: true, logging: false });
     if (i) pdf.addPage("a4", orientation);
-    pdf.addImage(canvas.toDataURL("image/jpeg", 0.7), "JPEG", 0, 0, W, H, undefined, "FAST");
+    pdf.addImage(canvas.toDataURL("image/jpeg", 0.55), "JPEG", 0, 0, W, H, undefined, "FAST");
     const bounds = page.getBoundingClientRect();
     page.querySelectorAll<HTMLAnchorElement>("a[href]").forEach(link => {
       const href = link.getAttribute("href") ?? "";

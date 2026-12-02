@@ -264,3 +264,4 @@
 - [x] Expand Section 12 with official-source roles, processing, rewards, operating costs and dated stats; add four branded figures, with no invented TPS or passive yield.
 - [x] Replace Slide 5 with verified $193,515.61 30-day and $5,978.09 24-hour tracked-app revenue, exact completed UTC windows and source/capture footnotes; add three validator slides (28 total).
 - [x] Verify 12 source URLs, all seven reader images and all 28 slides at 1110/390px, actual 24-page light paper and 33-page dark deck downloads; visually inspect every PDF page. 32 focused tests pass; preview build OK. Whole-network revenue/TPS remains unverified and explicitly excluded; live deployment still requires Vercel.
+- [x] Download WP uses dark compressed version only

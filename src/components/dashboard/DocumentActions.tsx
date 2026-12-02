@@ -8,7 +8,7 @@ import deepDiveVideo from "@/assets/canton-deepdive.mp4.asset.json";
 import { EXPORT_DISCLOSURE } from "@/lib/public-api/export-disclosure";
 import "./document-actions.css";
 
-type PdfDocument = { title: string; kicker: string; subtitle: string; meta: string[]; body: string; disclaimer: boolean; reportCover?: boolean; frontMatter?: string };
+type PdfDocument = { title: string; kicker: string; subtitle: string; meta: string[]; body: string; disclaimer: boolean; reportCover?: boolean; frontMatter?: string; dark?: boolean };
 type DocumentTools = {
   CantonDeck?: {
     render: (options: { view: HTMLElement; esc: (text: string) => string; slug: string; isolated: boolean }) => (() => void) | undefined;
@@ -76,8 +76,9 @@ export function DocumentActions({ path }: { path: string }) {
           title: page.querySelector("h1")?.innerHTML ?? "Canton Network Ecosystem",
           kicker: "Canton Signals · White Paper",
           subtitle: page.querySelector(".wp-subtitle")?.textContent ?? "",
-          meta: ["Updated Dec 2, 2026", "Published November 11, 2026", "Light edition"],
+          meta: ["Updated Dec 2, 2026", "Published November 11, 2026", "Dark edition"],
           reportCover: true,
+          dark: true,
           frontMatter: page.querySelector(".wp-front-disclaimer")?.innerHTML ?? "",
           body: `${body?.innerHTML ?? ""}<h2>Research Disclaimer &amp; Important Disclosures</h2>${EXPORT_DISCLOSURE.split("\n\n").map(p => `<p>${escapeHtml(p)}</p>`).join("")}`,
           disclaimer: false,
@@ -90,7 +91,7 @@ export function DocumentActions({ path }: { path: string }) {
     {createPortal(<div className="document-actions">
       <Button variant="outline" className="document-action" onClick={showPaper}>Whitepaper</Button>
       <Button variant="outline" className="document-action" onClick={() => setOpen("deck")}>Deck</Button>
-      <Button variant="outline" className="document-action" title="Download the light white paper" disabled={!!busy} onClick={() => void download("paper")}>{busy === "paper" ? "Preparing…" : "Download WP"}</Button>
+      <Button variant="outline" className="document-action" title="Download the dark white paper" disabled={!!busy} onClick={() => void download("paper")}>{busy === "paper" ? "Preparing…" : "Download WP"}</Button>
       <Button variant="outline" className="document-action" title="Download the dark deck" disabled={!!busy} onClick={() => void download("deck")}>{busy === "deck" ? "Preparing…" : "Download Deck"}</Button>
       <Button variant="outline" className="document-action" onClick={() => setOpen("teaser")}>Video Teaser</Button>
       <Button variant="outline" className="document-action" onClick={() => setOpen("deepdive")}>Video Deep Dive</Button>
