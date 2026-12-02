@@ -1,5 +1,10 @@
 # Roadmap
 
+## Download-only report front matter
+- [x] Create a dedicated branded cover as PDF page 1 and a complete Table of Contents as page 2, without left navigation in the download.
+- [x] Remove the research-section count from the report header and change its review label to Updated Dec 2, 2026.
+- [x] Verify the actual 32-page PDF, complete front matter with no clipping, nine focused tests and desktop/phone headers. Online navigation and other reports/decks remain unchanged; live Vercel deployment remains required.
+
 ## White paper Adoption and Social Pulse graphics
 - [x] Add sections 18–19 with three branded graphics: Adoption ladder, Adoption sector heatmap and Social Footprint by sector, using the existing dashboard calculations.
 - [x] Preserve November 10 Registry dates and December 2 review dates; distinguish directory presence and source claims from verified production, followers or engagement.

@@ -35,6 +35,19 @@
   .pp-meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:auto}
   .pp-meta span{border:1px solid #d2d2ca;border-radius:999px;padding:3px 10px;font-size:8.5pt;color:#4a4a52}
   .pp-cover-note{margin-top:30mm;font-size:8pt;color:#7a7a82;border-top:1px solid #e2e2dc;padding-top:8px}
+  .pp-report-cover{--report-ink:#141416;--report-muted:#4a4a52;--report-line:#d2d2ca;border-left:0;border-top:4px solid var(--report-ink);padding:16mm 4mm 8mm;color:var(--report-ink)}
+  .pp-report-cover .pp-brand{font-size:22pt;gap:14px}.pp-report-cover .pp-orb{width:64px;height:64px}
+  .pp-report-cover .pp-kicker{color:var(--report-muted);letter-spacing:0;margin-top:38mm}
+  .pp-report-cover h1{font-size:40pt;line-height:1.12;letter-spacing:0;margin:16px 0 22px}
+  .pp-report-cover .pp-sub{font-size:16pt;color:var(--report-muted)}
+  .pp-report-cover .pp-meta{display:block;border-top:1px solid var(--report-line);padding-top:16px;margin-top:12px}
+  .pp-report-cover .pp-meta span{display:block;border:0;border-radius:0;padding:3px 0;font-size:10pt;color:var(--report-muted)}
+  .pp-report-cover .pp-meta span:first-child{font-weight:700;color:var(--report-ink)}
+  .pp-report-cover .pp-cover-note{margin-top:16mm}
+  .pp-report-toc h2{font-size:22pt;margin-bottom:18px}
+  .pp-report-toc ol{list-style:none;padding-left:0}
+  .pp-report-toc li{padding:5px 0;font-size:9pt;line-height:1.35}
+  .pp-report-toc a{color:var(--report-ink,#141416)}
   .pp-toc{break-after:page}
   .pp-toc h2,.pp-disclaimer h2{font-size:16pt;margin:0 0 12px;color:#141416}
   .pp-toc ol{padding-left:20px;margin:0}.pp-toc li{padding:4px 0;border-bottom:1px dotted #d2d2ca}
@@ -125,27 +138,25 @@
   }
 
   /* Long-form paper: cover, contents, body, disclaimer, repeating header/footer. */
-  function doc({ title, kicker, subtitle, meta = [], body, disclaimer = true }) {
+  function doc({ title, kicker, subtitle, meta = [], body, disclaimer = true, reportCover = false }) {
     const root = document.createElement('div'); root.id = 'ciPrint';
     const tmp = document.createElement('div'); tmp.innerHTML = body;
-    tmp.querySelectorAll('script,button,.action-btn,[data-no-print]').forEach(n => n.remove());
+    tmp.querySelectorAll('script,button,.action-btn,[data-no-print],.wp-toc').forEach(n => n.remove());
     const heads = [...tmp.querySelectorAll('h2')];
     heads.forEach((h, i) => { if (!h.id) h.id = 'pp-s' + i; });
-    const toc = heads.length >= 3 ? `<section class="pp-toc"><h2>Contents</h2><ol>${heads.map(h => `<li><a href="#${h.id}">${h.textContent.trim()}</a></li>`).join('')}</ol></section>` : '';
+    const toc = heads.length >= 3 ? `<section class="pp-toc${reportCover ? ' pp-report-toc' : ''}"><h2>${reportCover ? 'Table of Contents' : 'Contents'}</h2><ol>${heads.map(h => `<li><a href="#${h.id}">${h.textContent.trim()}</a></li>`).join('')}</ol></section>` : '';
     const plain = strip(title);
     const P = {
       head: `<div class="pp-head">${BRAND}<span>${plain}</span></div>`,
       foot: `<div class="pp-foot"><span>© Infiniti Markets LLC · canton.w3ai.io</span><span>Information only. Not investment advice.</span><span class="pp-num"></span></div>`,
-      cover: `<section class="pp-cover">${BRAND}<div class="pp-kicker">${kicker || 'Canton Signals Research'}</div><h1>${title}</h1>${subtitle ? `<p class="pp-sub">${subtitle}</p>` : ''}<div class="pp-meta">${meta.filter(Boolean).map(m => `<span>${m}</span>`).join('')}</div><p class="pp-cover-note">Published by Infiniti Markets LLC for the Canton community. Informational research only; see the disclaimer at the end of this document.</p></section>`,
+      cover: `<section class="pp-cover${reportCover ? ' pp-report-cover' : ''}">${BRAND}<div class="pp-kicker">${kicker || 'Canton Signals Research'}</div><h1>${title}</h1>${subtitle ? `<p class="pp-sub">${subtitle}</p>` : ''}<div class="pp-meta">${meta.filter(Boolean).map(m => `<span>${m}</span>`).join('')}</div><p class="pp-cover-note">Published by Infiniti Markets LLC for the Canton community. Informational research only; see the disclaimer at the end of this document.</p></section>`,
       toc, body: tmp.innerHTML, disclaimer: disclaimer ? DISCLAIMER : ''
     };
     if (window.CantonPdfExport) return exportVia(P, plain, (m, parts, name) => m.exportDoc(parts, name));
     root.innerHTML = `<table class="pp-frame"><thead><tr><td><div class="pp-head">${BRAND}<span>${plain}</span></div></td></tr></thead>
       <tfoot><tr><td><div class="pp-foot"><span>© Infiniti Markets LLC · canton.w3ai.io</span><span>Information only. Not investment advice.</span></div></td></tr></tfoot>
       <tbody><tr><td>
-        <section class="pp-cover">${BRAND}<div class="pp-kicker">${kicker || 'Canton Signals Research'}</div><h1>${title}</h1>${subtitle ? `<p class="pp-sub">${subtitle}</p>` : ''}
-          <div class="pp-meta">${meta.filter(Boolean).map(m => `<span>${m}</span>`).join('')}</div>
-          <p class="pp-cover-note">Published by Infiniti Markets LLC for the Canton community. Informational research only; see the disclaimer at the end of this document.</p></section>
+        ${P.cover}
         ${toc}<div class="pp-body">${tmp.innerHTML}</div>${disclaimer ? DISCLAIMER : ''}
       </td></tr></tbody></table>`;
     run(root, title);
