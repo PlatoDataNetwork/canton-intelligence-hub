@@ -196,4 +196,4 @@ export function GeoTab({ d }: { d: BotricBundle }) {
   </div>;
 }
 
-const ENGINE_NAME: Record<string, string> = { perplexity: "Perplexity", google_ai_overview: "Google AI Overview", gemini: "Gemini", gpt: "ChatGPT", anthropic: "Claude" };
+const ENGINE_NAME: Record<string, string> = { perplexity: "Perplexity", google_ai_overview: "Google AI", gemini: "Gemini", gpt: "ChatGPT", anthropic: "Claude" };
