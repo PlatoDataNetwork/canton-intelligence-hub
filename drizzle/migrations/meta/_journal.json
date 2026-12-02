@@ -316,6 +316,13 @@
       "when": 1796140050645,
       "tag": "0044_sync_ready_feed_articles",
       "breakpoints": true
+    },
+    {
+      "idx": 45,
+      "version": "7",
+      "when": 1796212192744,
+      "tag": "0045_sitemap_include_all_feed_items",
+      "breakpoints": true
     }
   ]
 }

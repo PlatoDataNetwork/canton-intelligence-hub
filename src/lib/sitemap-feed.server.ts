@@ -27,7 +27,7 @@ export async function feedSitemapPage(db: PublicClient, page: number): Promise<s
   const cached = memoryCache.get(page);
   if (cached && Date.now() - cached.at < TTL_MS) return cached.body;
 
-  const cacheKey = new Request(`${SITEMAP_BASE_URL}/sitemap-feed-v3.xml?page=${page}`);
+  const cacheKey = new Request(`${SITEMAP_BASE_URL}/sitemap-feed-v4.xml?page=${page}`);
   const edge = (globalThis as { caches?: { default?: Cache } }).caches?.default;
   if (edge) {
     const hit = await edge.match(cacheKey).catch(() => undefined);
