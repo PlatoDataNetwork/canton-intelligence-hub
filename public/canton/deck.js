@@ -4,7 +4,7 @@
     'canton-network-ecosystem-deep-dive': {
   "short": "Canton Ecosystem Deck",
   "kicker": "Canton Signals · Reviewed Ecosystem Deck",
-  "paper": "The Canton Network Ecosystem",
+  "paper": "Infiniti Markerts LLC",
   "slides": [
     {
       "cover": true,
