@@ -11,7 +11,7 @@
       "t": "The Canton Network<br>Ecosystem",
       "s": "Reviewed institutional research · capabilities, evidence and practical diligence",
       "m": [
-        "28 slides",
+        "29 slides",
         "Canton Signals Deep Dive",
         "Reviewed Dec 2, 2026"
       ]
@@ -212,11 +212,11 @@
     },
     {
       "k": "12 · Processing and stats",
-      "t": "Dated observations, not a TPS promise",
+      "t": "Dated network observations",
       "figure": "/canton/figures/canton-validator-stats.svg",
-      "figureAlt": "65 SV nodes and 756 total validators observed Dec 2; 6744 example traffic bytes.",
-      "inv": "10-minute round starts are not transaction latency. Unlimited allowance ≠ unlimited TPS.",
-      "com": "Foundation figures observed Dec 2, 2026; FAQ example logs dated Jul 10, 2025."
+      "figureAlt": "65 SV nodes and 756 total validators observed Dec 2, 2026.",
+      "inv": "10-minute round starts are not transaction latency.",
+      "com": "Foundation figures observed Dec 2, 2026."
     },
     {
       "k": "13 · Builder evidence",
@@ -235,6 +235,18 @@
         "Read the original source before repeating a deployment claim",
         "Distinguish publication, collection and rewrite timestamps",
         "Compare company context with later updates and public activity"
+      ]
+    },
+    {
+      "k": "CIPX Index",
+      "t": "What the Canton Index Protocol is",
+      "inv": "CIPX is a modeled index — not a token offering, fund or verified reserve.",
+      "com": "Methodology and live dashboard: canton.w3ai.io/cip-index and /index.",
+      "b": [
+        "A rules-based index tracking Canton Coin and Canton-anchored projects",
+        "Weights: 50% Canton Coin, 40% criteria-met projects, 5% Registry-only, 5% selected small caps",
+        "Observed daily market snapshots at midnight UTC; constituents marked at current prices",
+        "Designed as a transparent benchmark for ecosystem exposure, with published membership rules"
       ]
     },
     {
@@ -450,12 +462,12 @@
     const editorialBodies = {
       '12 · Validator roles': `<div class="dk-role-comparison"><div><span class="dk-editorial-label">APPLICATION LAYER</span><h3>Validators</h3><p>Host parties and local ledger views</p><p>Execute and validate entitled Daml views</p><p>Send confirmation or rejection</p></div><div><span class="dk-editorial-label">SHARED INFRASTRUCTURE</span><h3>Super Validators</h3><p>Sequencers order encrypted messages</p><p>Mediators coordinate confirmations</p><p>Participate in DSO operational governance</p></div></div><div class="dk-process-strip"><span>Encrypted views</span><b>→</b><span>Ordered delivery</span><b>→</b><span>Participant checks</span><b>→</b><span>Coordinated result</span></div><p class="dk-editorial-caveat">Neither role receives every application's business plaintext simply by operating a node.</p>`,
       '12 · Operator economics': `<div class="dk-economics-headline"><strong>$0</strong><div><span class="dk-editorial-label">LIVENESS-ONLY REWARD CAP</span><p>Effective April 30, 2026 · CIP-0096</p></div></div><div class="dk-economic-ledger"><div><span class="dk-editorial-label">ELIGIBLE INFLOWS</span><h3>Activity + approved rights</h3><p>Validator activity rewards</p><p>Governed SV minting rights</p><p>Contracted service income, where applicable</p></div><b class="dk-ledger-minus">−</b><div><span class="dk-editorial-label">REAL OPERATING COSTS</span><h3>Traffic + operations</h3><p>Hosting, storage and paid traffic</p><p>Staffing and operational overhead</p><p>Beneficiary distributions, where applicable</p></div></div><p class="dk-editorial-caveat">Net economics depend on realized rewards and costs — not a promised staking APY.</p>`,
-      '12 · Processing and stats': `<div class="dk-observation-grid"><div><strong>65</strong><h3>Super Validator nodes</h3><p>Foundation homepage · Dec 2, 2026</p></div><div><strong>756</strong><h3>Total validators</h3><p>Same dated homepage observation</p></div><div><strong>10<span> min</span></strong><h3>Default round starts</h3><p>Governance-adjustable accounting interval</p></div><div><strong>6,744<span> bytes</span></strong><h3>Worked traffic example</h3><p>FAQ logs · Jul 10, 2025 · not an average</p></div></div><p class="dk-editorial-caveat">Node counts ≠ independent operators. Round intervals ≠ settlement latency. No verified TPS claim.</p>`,
+      '12 · Processing and stats': `<div class="dk-observation-grid"><div><strong>65</strong><h3>Super Validator nodes</h3><p>Foundation homepage · Dec 2, 2026</p></div><div><strong>756</strong><h3>Total validators</h3><p>Same dated homepage observation</p></div><div><strong>10<span> min</span></strong><h3>Default round starts</h3><p>Governance-adjustable accounting interval</p></div><div><strong>1</strong><h3>Global Synchronizer</h3><p>Shared infrastructure operated by Super Validators</p></div></div><p class="dk-editorial-caveat">Node counts ≠ independent operators. Round intervals ≠ settlement latency.</p>`,
       '13 · Builder evidence': `<div class="dk-coverage-lead"><strong>11,908</strong><div><span class="dk-editorial-label">TRACKED REPOSITORIES</span><p>Discovery inventory, not all Canton-specific code</p></div></div><div class="dk-coverage-grid"><div><strong>764</strong><h3>Registry projects</h3><p>Snapshot · Nov 10, 2026</p></div><div><strong>725</strong><h3>Analysed repositories</h3><p>Research subset · Nov 25, 2026</p></div><div><strong>2,280</strong><h3>Developer records</h3><p>Identity-merged · Nov 25, 2026</p></div></div><div class="dk-coverage-track"><span>Discover organizations</span><b>→</b><span>Inspect relevant code</span><b>→</b><span>Verify deployment evidence</span></div><p class="dk-editorial-caveat">Research coverage is not a census of production applications or employed engineers.</p>`,
     };
     const body = s.cover
       ? `<h1>${s.t}</h1><p class="dk-sub">${esc(s.s)}</p><div class="wp-cover-rule"></div><div class="wp-meta">${s.m.map(x => `<span>${esc(x)}</span>`).join('')}</div>`
-      : `<div class="wp-kicker">${esc(s.k)}</div><h2>${esc(s.t)}</h2>
+      : `<div class="wp-kicker">${esc(String(s.k).replace(/^\d+\s*·\s*/, ''))}</div><h2>${esc(s.t)}</h2>
         ${s.b ? `<ul class="dk-list">${s.b.map(x => `<li class="dk-z">${esc(x)}</li>`).join('')}</ul>` : ''}
         ${editorial ? `<div class="dk-editorial-body">${editorialBodies[s.k] || ''}</div>` : s.figure ? `<img class="dk-research-figure" src="${esc(s.figure)}" alt="${esc(s.figureAlt)}" width="900" height="480">` : ''}
         ${s.links ? `<nav class="dk-resources" aria-label="Research resources">${s.links.map(([label, url]) => `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)}</a>`).join('')}</nav>` : ''}
