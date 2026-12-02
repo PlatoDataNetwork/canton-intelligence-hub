@@ -205,3 +205,8 @@
 - [x] Verified all 25 menu destinations, Research and Signal reader selection, old URL redirects, website Community, unchanged public Feed links and mobile navigation; 28 focused tests pass and preview builds are clean. The full suite also surfaced existing Muse write-order/Overview fixtures and a Worker-only import limitation.
 - [x] v2 signal endpoints with type filters (briefing, github, news, all) + CSV download
 - [x] Registry company URLs /registry/{id}, sitemap updated, Analyst tab removed
+
+## Canton ecosystem white paper corrections
+- [x] Audit all 36 original citations; remove two missing pages and verify retained claims against current primary sources.
+- [x] Correct Foundation/resource names, Daml semantics, directory redirects and unsupported or outdated claims; preserve unrelated pages.
+- [x] Verify the real reader, source links, contents navigation and 20 focused tests; document checks in docs/canton-ecosystem-paper-review-2026-12-02.md. Live Vercel deployment remains a publication step.

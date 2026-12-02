@@ -84,7 +84,7 @@
   }
 
   const DOCS = {
-    'canton-network-ecosystem-deep-dive': { src: 'data/whitepaper.md', short: 'Infiniti Deep Dive', kicker: 'Infiniti Signals · Community Intelligence Brief', title: 'The Canton Network<br>Ecosystem', subtitle: 'An Infiniti Deep Dive White Paper', prepared: 'Prepared for the Canton Community Dashboard · November 2026', meta: ['Nov 11, 2026', '@Bryan', '14-page PDF'], pdfs: true },
+    'canton-network-ecosystem-deep-dive': { src: 'data/whitepaper.md?v=20261202', short: 'Canton Ecosystem Deep Dive', kicker: 'Canton Signals · Community Intelligence Brief', title: 'The Canton Network<br>Ecosystem', subtitle: 'A Deep Dive White Paper', prepared: 'Published November 11, 2026 · Facts and links reviewed December 2, 2026', meta: ['Reviewed Dec 2, 2026', 'Canton Signals'], author: 'Canton Signals', asOf: 'December 2, 2026', deckLabel: 'Original Nov 2026 deck ⤢', pdfs: false },
     'canton-index-protocol': { src: 'data/cip-whitepaper.md?v=6', short: 'CIPX Whitepaper', kicker: 'Canton Index Protocol · Whitepaper', title: 'Canton Index Protocol<br>(CIPX)', subtitle: 'Open Intelligence for the Canton Network', prepared: 'Reference basket · token not issued · CC-BY-4.0', meta: ['Nov 19, 2026', '50% Canton Coin', '30 constituents'], pdfs: false },
     'canton-issued-carbon-credits': { src: 'data/carbon-credits-whitepaper.md', short: 'Carbon Credits Whitepaper', kicker: 'Infiniti Deep Dive White Paper', title: 'Canton Issued<br>Carbon Credits', subtitle: 'The carbon credit market and Canton\'s approach to high-value market infrastructure', prepared: 'Prepared for the Canton Community Dashboard · November 2026', meta: ['Nov 16, 2026', 'Carbon markets', 'Market infrastructure'], pdfs: false },
   };
@@ -109,7 +109,7 @@
         <p>Nothing here implies endorsement by, or affiliation with, the Canton Network, Digital Asset, or any company, institution or publisher named. All names, logos and trademarks remain the property of their owners.</p>`;
       view.innerHTML = `<article class="wp-page">
         <header class="wp-cover">
-          <div class="wp-brand notranslate" translate="no"><span class="wp-brand-mark">∞</span><span>Infiniti <b>Signals</b></span></div>
+          <div class="wp-brand notranslate" translate="no"><span class="wp-brand-mark">∞</span><span>${D.author ? esc(D.author) : 'Infiniti <b>Signals</b>'}</span></div>
           <div class="wp-kicker">${D.kicker}</div>
           <h1>${D.title}</h1>
           <p class="wp-subtitle">${D.subtitle}</p>
@@ -119,14 +119,14 @@
           <div class="wp-actions">
             ${D.pdfs ? `<a class="action-btn primary" href="/api/public/whitepaper-pdf?slug=canton-deep-dive-dark" target="_blank" rel="noopener" download="Canton-Ecosystem-Whitepaper-Dark.pdf">Download dark PDF ↓</a>
             <a class="action-btn" href="/api/public/whitepaper-pdf?slug=canton-deep-dive-light" target="_blank" rel="noopener" download="Canton-Ecosystem-Whitepaper-Light.pdf">Download light PDF ↓</a>` : ''}
-            <a class="action-btn primary" href="#/whitepapers/${key in DOCS ? key : 'canton-network-ecosystem-deep-dive'}/deck">View 16-slide deck ⤢</a>
+            <a class="action-btn primary" href="#/whitepapers/${key in DOCS ? key : 'canton-network-ecosystem-deep-dive'}/deck">${D.deckLabel || 'View 16-slide deck ⤢'}</a>
             <button class="action-btn" type="button" id="wpPrint">Download PDF ↓</button>
           </div>
         </header>
         <div class="wp-layout">
-          <aside class="wp-toc"><details open><summary>Contents <span>${document.headings.length} sections</span></summary><nav aria-label="White-paper contents">${contents(document.headings, esc)}</nav></details><div class="wp-toc-note">Research as of November 2026<br>Infiniti Signals</div></aside>
+          <aside class="wp-toc"><details open><summary>Contents <span>${document.headings.length} sections</span></summary><nav aria-label="White-paper contents">${contents(document.headings, esc)}</nav></details><div class="wp-toc-note">Research as of ${D.asOf || 'November 2026'}<br>${D.author || 'Infiniti Signals'}</div></aside>
           <div class="wp-document"><div class="wp-reading-label">${D.short} <span>Full text</span></div><div class="wp-article">${document.html}</div>
-            <footer class="wp-footer"><div class="wp-footer-brand notranslate" translate="no">Infiniti Signals</div><p>This brief is prepared by Infiniti Signals for the Canton Community Dashboard. It synthesizes publicly available data and reporting as of November 2026 and should not be construed as financial, investment, or legal advice. Figures cited from third-party and self-reported sources may be revised; see Sources for provenance.</p><button type="button" class="action-btn" id="wpTop">Back to top ↑</button></footer>
+            <footer class="wp-footer"><div class="wp-footer-brand notranslate" translate="no">${D.author || 'Infiniti Signals'}</div><p>This brief is prepared by ${D.author || 'Infiniti Signals'} for the Canton Community Dashboard. It synthesizes publicly available data and reporting as of ${D.asOf || 'November 2026'} and should not be construed as financial, investment, or legal advice. Figures cited from third-party and self-reported sources may be revised; see Sources for provenance.</p><button type="button" class="action-btn" id="wpTop">Back to top ↑</button></footer>
           </div>
         </div>
       </article>`;
