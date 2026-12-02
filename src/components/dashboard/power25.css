@@ -12,3 +12,6 @@
 .power25-links { display:flex; flex-wrap:wrap; gap:10px; align-items:center; font-size:12px; }.power25-links a { color:var(--ink)!important; }.power25-list article { border-bottom:1px solid var(--line); padding:20px 0; }.power25-list article>div:first-child { display:flex; flex-wrap:wrap; gap:12px; align-items:baseline; }.power25-list article>div>span { color:var(--blue2); }.power25-list small { color:var(--ink3); }
 @media(max-width:600px) { .power25-mast { flex-wrap:wrap; }.power25-mast strong span { display:block; margin:0; }.power25-tools { grid-template-columns:minmax(0,1fr) auto; }.power25-tools>.cip-input-wrap { grid-column:1/-1; }.power25-total { flex-direction:column; gap:3px; }.power25-detail-heading { flex-wrap:wrap; }.power25-detail-heading .power25-modes { margin-left:auto; } }
 @media print { [data-power25] { display:none; } }
+.power25-node img.power25-canton-logo { grid-column:2/-1; width:88px; height:24px; }
+.power25-detail-heading img.power25-canton-logo { width:100px; height:40px; }
+html[data-theme=light] .power25-canton-logo { filter:brightness(0); }
