@@ -11,7 +11,7 @@
       "t": "The Canton Network<br>Ecosystem",
       "s": "Reviewed institutional research · capabilities, evidence and practical diligence",
       "m": [
-        "26 slides",
+        "28 slides",
         "Canton Signals Deep Dive",
         "Reviewed Dec 2, 2026"
       ]
@@ -39,26 +39,29 @@
       ]
     },
     {
-      "k": "1 · Historical fees",
-      "t": "A dated comparison, not a current ranking",
-      "inv": "Reported Canton/Ethereum ratio ≈ 3.6×; definitions matter.",
-      "com": "Source: Genfinity, April 30, 2026. Not December readings.",
-      "th": [
-        "April 30, 2026 report",
-        "24h revenue"
+      "k": "1 · Dated app revenue",
+      "t": "30-day and 24-hour revenue: exact scope",
+      "st": [
+        [
+          "$193,515.61",
+          "30-day app revenue [R1]"
+        ],
+        [
+          "$5,978.09",
+          "24-hour app revenue [R2]"
+        ]
       ],
-      "tb": [
+      "inv": "Tracked apps only. Not whole-network CC burns or operator income.",
+      "com": "Source: DefiLlama Canton app-revenue API; archived daily sum reconciled.",
+      "notes": [
+        "[R1] Nov 2, 2026 00:00 UTC → Dec 2, 2026 00:00 UTC (end excluded).",
+        "[R2] Dec 1, 2026 00:00 UTC → Dec 2, 2026 00:00 UTC (end excluded).",
+        "Retrieved 2026-12-02T09:08:00Z; current-day Dec 2 bucket excluded."
+      ],
+      "links": [
         [
-          "Canton",
-          "$2.13M"
-        ],
-        [
-          "Tron",
-          "$763,592"
-        ],
-        [
-          "Ethereum",
-          "$585,910"
+          "Source and dated daily values",
+          "https://canton.w3ai.io/canton/data/canton-economics-review-2026-12-02.json"
         ]
       ]
     },
@@ -189,15 +192,28 @@
       ]
     },
     {
-      "k": "12 · Resilience",
-      "t": "Node totals cannot prove operator independence",
-      "inv": "Verify dates and scope before relying on a claim.",
-      "com": "Read the paper and original sources for context.",
-      "b": [
-        "Distinguish nodes, organizations, voting and reward allocation",
-        "Assess hosting concentration and recovery arrangements",
-        "Check capture dates before interpreting a quiet chart as an outage"
-      ]
+      "k": "12 · Validator roles",
+      "t": "Validators process; SVs synchronize",
+      "figure": "/canton/figures/canton-validator-roles.svg",
+      "figureAlt": "Validators validate entitled views; SVs run shared sequencing and mediation.",
+      "inv": "Ordinary validator license is not an SV governance vote.",
+      "com": "Source: official architecture and governance; reviewed Dec 2, 2026."
+    },
+    {
+      "k": "12 · Operator economics",
+      "t": "Activity rewards are not passive yield",
+      "figure": "/canton/figures/canton-validator-economics.svg",
+      "figureAlt": "Liveness rewards capped at zero; activity and approved SV rights remain distinct.",
+      "inv": "Validator liveness cap $0 effective Apr 30, 2026 (CIP-0096).",
+      "com": "No guaranteed APY or identical SV payout. Sources: tokenomics, traffic, SV rewards."
+    },
+    {
+      "k": "12 · Processing and stats",
+      "t": "Dated observations, not a TPS promise",
+      "figure": "/canton/figures/canton-validator-stats.svg",
+      "figureAlt": "65 SV nodes and 756 total validators observed Dec 2; 6744 example traffic bytes.",
+      "inv": "10-minute round starts are not transaction latency. Unlimited allowance ≠ unlimited TPS.",
+      "com": "Foundation figures observed Dec 2, 2026; FAQ example logs dated Jul 10, 2025."
     },
     {
       "k": "13 · Builder evidence",
@@ -435,6 +451,7 @@
         ${s.links ? `<nav class="dk-resources" aria-label="Research resources">${s.links.map(([label, url]) => `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)}</a>`).join('')}</nav>` : ''}
         ${s.st ? `<div class="dk-stats">${s.st.map(x => `<div class="dk-stat dk-z"><b>${esc(x[0])}</b><span>${esc(x[1])}</span></div>`).join('')}</div>` : ''}
         ${s.tb ? `<table class="dk-table dk-z"><thead><tr>${s.th.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${s.tb.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>` : ''}
+        ${s.notes ? `<div class="dk-source-notes">${s.notes.map(note => `<p>${esc(note)}</p>`).join('')}</div>` : ''}
         <div class="dk-aud"><div class="dk-z"><em>For investors</em>${esc(s.inv)}</div><div class="dk-z"><em>For the community</em>${esc(s.com)}</div></div>
         `;
     return `<section class="dk-slide wp-cover${s.cover ? ' dk-cover' : ''}">

@@ -16,7 +16,17 @@ The strongest analytical case is therefore specific: privacy, multi-party author
 
 Four measurements are often conflated in Canton coverage: the value of assets represented by applications, gross transaction or settlement volume over a period, fees or coin burns, and the market capitalization of Canton Coin (CC). These have different units and denominators. A repo asset may be reused in many transactions, so monthly turnover is not a measure of distinct assets locked. A financial institution's custody inventory is not automatically tokenized supply.
 
-An April 30, 2026 Genfinity article reported Canton 24-hour revenue of $2.13 million, compared with $763,592 for Tron and $585,910 for Ethereum. These are historical figures from that article, not December readings. The ratio to Ethereum is approximately 3.6 times, and the ratio to Tron approximately 2.8 times. Comparing fees, revenue and burns requires the underlying provider's definitions; this report does not extrapolate that historical ranking to the present ([Genfinity, April 30, 2026](https://genfinity.io/2026/04/30/canton-network-tops-blockchain-revenue-65-million-fees/)).
+### Current Revenue Observation — Completed UTC Days
+
+DefiLlama's Canton application-revenue dataset reports **$193,515.61 over 30 completed daily buckets** and **$5,978.09 for the latest completed 24-hour bucket**. The 30-day window is November 2, 2026 at 00:00 UTC through December 2, 2026 at 00:00 UTC, excluding the endpoint. The 24-hour window is December 1 at 00:00 UTC through December 2 at 00:00 UTC. The sum of the 30 archived daily values reproduces the reported total to the cent; the separate December 2 current-day bucket is excluded. [R1] These are **tracked application revenues**, not a verified measure of all Global Synchronizer traffic burns, institutional settlement revenue, or validator/Super Validator income.
+
+![Figure 4 — Canton tracked-app revenue and fees, exact completed UTC windows and retrieval date.](/canton/figures/canton-app-revenue.svg)
+
+For the same completed-day windows, tracked application **fees** were $219,996 over 30 days and $6,439 over 24 hours. Revenue is the portion retained under each tracked protocol's definition; fees can include amounts paid to other participants such as liquidity providers. DefiLlama's page lists Temple and Cantex, and its displayed per-protocol rows and current-day entries can refresh on a different cadence from completed-day aggregates. We use the dated aggregate plus reconciled daily history, not a mix of those readings. [R2]
+
+**[R1] Revenue source and exact date:** [DefiLlama Canton revenue](https://defillama.com/revenue/chain/canton) and its [daily-revenue API](https://api.llama.fi/overview/fees/Canton?dataType=dailyRevenue&excludeTotalDataChart=false&excludeTotalDataChartBreakdown=true), retrieved 2026-12-02T09:08:00Z. Daily dates and values are preserved in the [Canton Signals observation record](https://canton.w3ai.io/canton/data/canton-economics-review-2026-12-02.json). The website rounds the same totals to $193,516 and $5,978.
+
+**[R2] Fee source and exact date:** [DefiLlama Canton app fees](https://defillama.com/fees/chain/canton) and [daily-fees API](https://api.llama.fi/overview/fees/Canton?excludeTotalDataChart=false&excludeTotalDataChartBreakdown=true), retrieved 2026-12-02T09:08:00Z. These fee totals are not labeled revenue. No current, comparable whole-Global-Synchronizer revenue total was verified in this review; the earlier April 30 $2.13 million comparison is therefore not reused as a current figure or substituted for app revenue.
 
 | Measure | What it can show | What it does not establish |
 | --- | --- | --- |
@@ -142,13 +152,82 @@ A useful diligence exercise is a visibility matrix: list the buyer, seller, issu
 
 The practical insight is that privacy and accountability can coexist, but neither is automatic. Use the [Research library](https://canton.w3ai.io/research) for company context and the official privacy and integrity references for the underlying guarantees; independently verify application-specific assurances.
 
-## 12. Validator Diversity, Governance and Operational Resilience
+## 12. Validators vs Super Validators: Processing, Economics and Resilience
 
-A node count is not a decentralization score. Separate the number of nodes, the number of independently controlled operators, infrastructure concentration, voting rules and reward allocation. Multiple nodes operated by one organization can improve redundancy without producing the same governance diversity as independent operators. The Foundation homepage's dated figures in Section 2 therefore cannot, alone, establish control concentration or fault tolerance.
+### Validators — The Application and Party-Hosting Layer
 
-Super Validators participate in the DSO's operational governance, while application participants validate the views relevant to their parties. The documentation describes voting and confirmation requirements; a Foundation member directory is not a substitute for those rules. A meaningful resilience review would examine operator independence, hosting dependencies, upgrade coordination and recovery procedures ([Super Validator governance](https://docs.canton.network/overview/reference/sv-governance-reference); [Architecture](https://docs.canton.network/overview/learn/global-synchronizer-architecture)).
+A regular validator connects to the Global Synchronizer as a client. Its participant node hosts ledger parties, accepts application submissions, executes Daml logic and validates the transaction views those hosted parties are entitled to see. It checks consistency and authorization, communicates confirmation or rejection, and applies an approved result to its local ledger. It does not obtain every other application's plaintext state merely because it is a validator. Standard validators do not operate the Global Synchronizer's sequencer or mediator components; the official architecture describes outbound connections to SV endpoints rather than inbound connectivity for standard validators. [V1]
 
-The [Validators page](https://canton.w3ai.io/validators) combines a dated startup observation with subsequent public reads. [Explorer](https://canton.w3ai.io/explorer) provides complementary public activity. Check their capture timestamps before interpreting a quiet chart as a network outage. A failed data provider, an old snapshot and a genuine network interruption are different events. Public readings are a monitoring aid, not a service-level certification or a complete private-transaction audit.
+A validator can support several users, parties or applications; “one node” does not equal “one business” or “one user.” Managed hosting and self-hosting are operating choices with different cost and data-control implications. Onboarding requires the applicable license, sponsorship and environment rules described by the Foundation guide. A regular validator license is not an automatic right to operate an SV or vote in the DSO. [V1, V2]
+
+### Super Validators — Shared Ordering, Coordination and Governance
+
+Super Validators operate the distributed infrastructure supporting the shared synchronizer, including sequencers and mediators. Sequencers order encrypted messages and deliver them to addressed participants. Mediators collect the required confirmation responses and coordinate approval or rejection. The application's participants validate the entitled contract views; shared infrastructure coordinates the outcome without receiving plaintext transaction payloads merely by performing those roles. Addressing and operational metadata remain visible as required for delivery. [V1]
+
+SVs also perform DSO operational governance under the documented voting and confirmation rules. This is not the same as Foundation membership, Digital Asset investment or an equal allocation of CC reward rights. The system's fault tolerance depends on its actual consensus and confirmation configuration; a public SV node count alone cannot establish an exact number of independently controlled operators or the failure threshold of every component. [V2]
+
+![Figure 5 — Validators process entitled application views; Super Validators order encrypted messages, coordinate outcomes and participate in operational governance.](/canton/figures/canton-validator-roles.svg)
+
+| Function | Regular validator | Super Validator infrastructure |
+| --- | --- | --- |
+| Hosts application parties and local ledger views | Yes, for its hosted parties | SV deployments also have participants for their own required roles |
+| Executes and checks business-contract logic | Participant validates entitled views | Synchronization role does not replace participant validation |
+| Orders Global Synchronizer messages | Connects as a client | Sequencers provide shared ordering |
+| Coordinates transaction confirmations | Sends required responses | Mediators coordinate approval or rejection |
+| Sees all business plaintext | No | No, not by virtue of sequencing or mediation |
+| DSO operational voting | Not granted by ordinary validator license | Documented SV governance role |
+
+The comparison above summarizes role boundaries from the official architecture and governance references, not a list of every process in every deployment. [V1, V2]
+
+### Validator Economics — Activity Matters; Uptime Alone No Longer Pays
+
+The official FAQ, tokenomics reference and CIP-0096 agree: **validator liveness-only rewards were capped at $0 effective April 30, 2026**. A live validator can still record liveness, but that record is not a current paid uptime bonus. Presenting a fixed passive CC yield for merely keeping a node online would therefore be inaccurate. Validators now rely on eligible activity rewards under the applicable rules. The tokenomics reference identifies `ValidatorRewardCoupon` activity for calls to `AmuletRules_Transfer` or CC burning; exact reward realization follows round accounting, eligibility and collection, not a universal payment per transaction. [V3]
+
+An app provider's featured-app reward is a distinct entitlement. The current documentation distinguishes CIP-0104 traffic-based rewards from the legacy marker mechanism and says activation is governed separately per network. It would be wrong to assume that every hosted application earns featured-app rewards or that a validator operator automatically owns every app-provider coupon. Delegation and beneficiary-sharing arrangements must be checked before attributing income. [V3]
+
+For an operator, net economics are **realized eligible rewards and contracted service income, less infrastructure, paid traffic, operational overhead and any beneficiary distributions**. USD profitability also depends on the price actually realized for CC and costs paid in other currencies. This is a cost framework, not an APY forecast. No verified operator-specific profit, equal reward allocation or guaranteed return is asserted here.
+
+### Super Validator Economics — Approved Rights, Not Uniform Staking Yield
+
+The official SV rewards reference says an SV creates an `SvRewardCoupon` each round. Minting rights are granted through the Tokenomics Committee and recorded through the CIP process in exchange for operating an SV or contributing key infrastructure or activity. These rights can reflect different approved contributions; multiplying the number of nodes by a supposed identical daily payout is not a valid reward estimate. Reward rights, organizational independence and governance voting must be evaluated separately. [V4]
+
+SV operators fund shared services and operational resilience, not just a party-hosting endpoint. Their economic analysis needs actual approved reward rights, realized minting, staffing, hosting, storage, availability requirements and any sharing agreements. CC issuance rewards are newly minted under the schedule, whereas traffic purchases burn CC. The two flows should not be described as a direct distribution of every dollar of user fees to SVs or CC holders. [V3, V4]
+
+![Figure 6 — Validator activity rewards, governed SV minting rights, traffic budgets and real operating costs are separate economic inputs.](/canton/figures/canton-validator-economics.svg)
+
+### Processing Capabilities — Bytes, Validation and Fan-Out, Not Invented TPS
+
+The transaction-processing sequence is specific: a submitting participant sends encrypted views; sequencers order and deliver messages; entitled participants decrypt and validate their views; mediators collect responses; the result returns through sequencing; participants update their ledgers. The workload can include confirmation requests, confirmation responses, topology updates, reward-collection workflows and active-contract-set commitments. Traffic therefore measures sequenced message work, not simply the number of user trades. [V1, V5]
+
+Traffic is accounted **per participant**, so hosted parties share its balance. The free base allowance is consumed before purchased extra traffic. When both are exhausted, attempted writes are denied until allowance recovery or a top-up; validator-app safeguards can pause earlier to reserve top-up capacity. The traffic reference says SV participants and mediators have unlimited traffic allowance. That is an exemption from that traffic quota, **not unlimited CPU, bandwidth, TPS or instantaneous settlement**. [V5]
+
+For an exact transaction, the official FAQ recommends the preparation endpoint's cost estimate or participant logs for actual traffic. Its worked logs dated **July 10, 2025** show a 6,093-byte confirmation request plus a 651-byte confirmation response: **6,744 bytes in that example**. This is not an average across the network or a current fee quote. The documentation's sample configuration is likewise not proof of today's MainNet price per MB; current prices and allowances must be read from the relevant live contracts. [V6]
+
+Processing capacity depends on application logic, number and size of views, recipient fan-out, participant resources, database performance, network latency and synchronization configuration. **No audited current per-validator or per-SV TPS/latency benchmark was established from the reviewed sources.** Transaction counts, dollar settlement turnover and default minting-round intervals cannot fill that gap. A new round every 10 minutes is an accounting parameter, not a ten-minute block time or settlement-time promise. [V1, V3, V5]
+
+### Dated Statistics and What They Do Not Prove
+
+| Observation | Exact observation date or source date | Interpretation boundary |
+| --- | --- | --- |
+| 65 Super Validator nodes | Canton Foundation homepage retrieved December 2, 2026; The Tie attribution | Not 65 proven independent organizations or equal reward rights |
+| 756 total validators | Same homepage retrieval, December 2, 2026 | Homepage label; do not infer 691 ordinary validators by subtraction |
+| $0 liveness-reward cap | Effective April 30, 2026 under CIP-0096 | Does not eliminate eligible activity rewards |
+| 10-minute default round starts | Tokenomics reference reviewed December 2, 2026 | Governance-adjustable accounting interval; not latency |
+| 6,744 example traffic bytes | FAQ example logs July 10, 2025; reviewed December 2, 2026 | Single example, not network average, TPS or price |
+
+![Figure 7 — Dated validator labels, accounting interval and example traffic cost, with explicit throughput limits.](/canton/figures/canton-validator-stats.svg)
+
+A node count is not a decentralization score. Independent operator control, hosting concentration, actual voting configuration and recovery processes are the substantive resilience questions. The [Validators page](https://canton.w3ai.io/validators) and [Explorer](https://canton.w3ai.io/explorer) expose timestamped public observations. Check capture dates before interpreting an old snapshot or a failed provider as a network outage. These are research tools, not service-level certifications or a complete audit of private activity.
+
+### Validator Fact-Check References
+
+- **[V1]** [Official Global Synchronizer architecture](https://docs.canton.network/overview/learn/global-synchronizer-architecture), reviewed December 2, 2026: participant validation, sequencers, mediators and standard-validator connectivity.
+- **[V2]** [Official SV governance](https://docs.canton.network/overview/reference/sv-governance-reference) and [Foundation onboarding guide](https://guide.canton.foundation), reviewed December 2, 2026: role-specific operations and entry requirements.
+- **[V3]** [Official Canton Coin tokenomics](https://docs.canton.network/overview/reference/canton-coin-tokenomics), [Validator liveness](https://docs.canton.network/global-synchronizer/splice-fundamentals/validator-liveness) and [CIP-0096](https://github.com/canton-foundation/cips/blob/main/cip-0096/cip-0096.md), reviewed December 2, 2026: $0 cap effective April 30, 2026, activity coupons and round accounting.
+- **[V4]** [Official Super Validator rewards](https://docs.canton.network/global-synchronizer/splice-fundamentals/sv-live-tokenomics), reviewed December 2, 2026: coupon creation and governed minting rights.
+- **[V5]** [Official synchronizer traffic](https://docs.canton.network/global-synchronizer/deployment/synchronizer-traffic), reviewed December 2, 2026: shared budgets, quota exhaustion, message accounting and SV traffic allowances.
+- **[V6]** [Official FAQ](https://docs.canton.network/global-synchronizer/faq), reviewed December 2, 2026: traffic estimation and the July 10, 2025 worked log example.
+- **[V7]** [Canton Foundation homepage](https://canton.foundation/) retrieved 2026-12-02T09:08:00Z: 65 SV nodes and 756 total validators, attributed to The Tie. Retrieval dates are not asserted as an underlying node-census timestamp; the page does not provide one here.
 
 ## 13. Builder Activity: What Repository Data Can and Cannot Prove
 
@@ -257,3 +336,14 @@ These same-application resources support discovery and reproducibility. They are
 - [Research statistics — November 25, 2026 coverage figures](https://canton.w3ai.io/canton/data/site-stats.json)
 - [Developer summary — November 25, 2026 observation scope](https://canton.w3ai.io/canton/data/developers-summary.json)
 - [Research Disclaimer & Important Disclosures — Infiniti Markets LLC](https://canton.w3ai.io/disclaimer)
+
+### Revenue and Validator Primary References
+
+- [DefiLlama — Tracked Canton application revenue](https://defillama.com/revenue/chain/canton)
+- [DefiLlama — Tracked Canton application fees](https://defillama.com/fees/chain/canton)
+- [Canton Signals — Dated economics observation and daily revenue history](https://canton.w3ai.io/canton/data/canton-economics-review-2026-12-02.json)
+- [Canton documentation — Validator liveness and reward cessation](https://docs.canton.network/global-synchronizer/splice-fundamentals/validator-liveness)
+- [Canton documentation — Super Validator reward rights](https://docs.canton.network/global-synchronizer/splice-fundamentals/sv-live-tokenomics)
+- [Canton documentation — Traffic accounting and allowances](https://docs.canton.network/global-synchronizer/deployment/synchronizer-traffic)
+- [Canton documentation — FAQ and example traffic logs](https://docs.canton.network/global-synchronizer/faq)
+- [Canton Foundation CIP-0096 — Removal of liveness rewards](https://github.com/canton-foundation/cips/blob/main/cip-0096/cip-0096.md)

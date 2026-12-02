@@ -4,6 +4,8 @@
 .dk-research-figure { display: block; width: 100%; max-height: 26cqw; object-fit: contain; margin: 1cqw 0; flex-shrink: 0; }
 .dk-resources { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1cqw 2cqw; margin: 1cqw 0; font-size: inherit; }
 .dk-resources a { color: var(--ink); text-decoration: underline; overflow-wrap: anywhere; }
+.dk-source-notes { color: var(--ink3); font-size: 1.15cqw; line-height: 1.5; margin: 1cqw 0; }
+.dk-source-notes p { margin: .4cqw 0; }
 @media (max-width: 600px) { .wp-research-figure figcaption { font-size: 11px; } }
 @media (max-width: 600px) {
   .document-dialog .ci-host .dk-slide { aspect-ratio: auto; height: 620px; padding: 22px 18px !important; font-size: 14px; }
@@ -25,4 +27,5 @@
   .document-dialog .ci-host .dk-stat span { font-size: 11px; }
   .document-dialog .ci-host .dk-research-figure { max-height: 200px; }
   .document-dialog .ci-host .dk-resources { gap: 14px; font-size: 13px; }
+  .document-dialog .ci-host .dk-source-notes { font-size: 10px; margin: 12px 0; }
 }

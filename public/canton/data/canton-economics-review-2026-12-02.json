@@ -1,0 +1,150 @@
+{
+  "capturedAt": "2026-12-02T09:08:00Z",
+  "reviewDate": "2026-12-02",
+  "scope": "DefiLlama tracked application revenue on Canton; not whole Global Synchronizer revenue, CC burns or validator income",
+  "source": "https://api.llama.fi/overview/fees/Canton?dataType=dailyRevenue&excludeTotalDataChart=false&excludeTotalDataChartBreakdown=true",
+  "page": "https://defillama.com/revenue/chain/canton",
+  "currency": "USD",
+  "windowStart": "2026-11-02T00:00:00Z",
+  "windowEndExclusive": "2026-12-02T00:00:00Z",
+  "dailyStart": "2026-12-01T00:00:00Z",
+  "dailyEndExclusive": "2026-12-02T00:00:00Z",
+  "revenue24h": 5978.09,
+  "revenue30d": 193515.61,
+  "fees24h": 6439,
+  "fees30d": 219996,
+  "dailyRevenue": [
+    {
+      "timestamp": 1793577600,
+      "usd": 7244.47
+    },
+    {
+      "timestamp": 1793664000,
+      "usd": 6759.87
+    },
+    {
+      "timestamp": 1793750400,
+      "usd": 7828
+    },
+    {
+      "timestamp": 1793836800,
+      "usd": 5232
+    },
+    {
+      "timestamp": 1793923200,
+      "usd": 7268
+    },
+    {
+      "timestamp": 1794009600,
+      "usd": 7794.67
+    },
+    {
+      "timestamp": 1794096000,
+      "usd": 6593.3
+    },
+    {
+      "timestamp": 1794182400,
+      "usd": 7309.05
+    },
+    {
+      "timestamp": 1794268800,
+      "usd": 7159.06
+    },
+    {
+      "timestamp": 1794355200,
+      "usd": 7414.67
+    },
+    {
+      "timestamp": 1794441600,
+      "usd": 6273.86
+    },
+    {
+      "timestamp": 1794528000,
+      "usd": 6866
+    },
+    {
+      "timestamp": 1794614400,
+      "usd": 7159
+    },
+    {
+      "timestamp": 1794700800,
+      "usd": 5639.43
+    },
+    {
+      "timestamp": 1794787200,
+      "usd": 6479.83
+    },
+    {
+      "timestamp": 1794873600,
+      "usd": 6152
+    },
+    {
+      "timestamp": 1794960000,
+      "usd": 5665
+    },
+    {
+      "timestamp": 1795046400,
+      "usd": 6268
+    },
+    {
+      "timestamp": 1795132800,
+      "usd": 6576
+    },
+    {
+      "timestamp": 1795219200,
+      "usd": 6326.11
+    },
+    {
+      "timestamp": 1795305600,
+      "usd": 5690.51
+    },
+    {
+      "timestamp": 1795392000,
+      "usd": 6645.29
+    },
+    {
+      "timestamp": 1795478400,
+      "usd": 6747.78
+    },
+    {
+      "timestamp": 1795564800,
+      "usd": 6707
+    },
+    {
+      "timestamp": 1795651200,
+      "usd": 5340.76
+    },
+    {
+      "timestamp": 1795737600,
+      "usd": 5775.87
+    },
+    {
+      "timestamp": 1795824000,
+      "usd": 5072.36
+    },
+    {
+      "timestamp": 1795910400,
+      "usd": 5471.88
+    },
+    {
+      "timestamp": 1795996800,
+      "usd": 6077.75
+    },
+    {
+      "timestamp": 1796083200,
+      "usd": 5978.09
+    }
+  ],
+  "excludedCurrentDay": {
+    "timestamp": 1796169600,
+    "usd": 6446.09
+  },
+  "foundationObservation": {
+    "capturedAt": "2026-12-02T09:08:00Z",
+    "source": "https://canton.foundation/",
+    "superValidatorNodes": 65,
+    "totalValidators": 756,
+    "attribution": "The Tie",
+    "caution": "Homepage labels; not unique operators or a TPS benchmark."
+  }
+}
