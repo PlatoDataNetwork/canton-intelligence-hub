@@ -10,6 +10,20 @@ Allow: /
 User-agent: facebookexternalhit
 Allow: /
 
+# OpenAI crawlers, explicitly allowed: ChatGPT search (OAI-SearchBot),
+# user-requested fetches (ChatGPT-User), model training (GPTBot), ad checks (OAI-AdsBot).
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-AdsBot
+Allow: /
+
 User-agent: *
 Allow: /
 
