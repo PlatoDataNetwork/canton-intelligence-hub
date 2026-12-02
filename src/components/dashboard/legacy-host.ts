@@ -1,5 +1,6 @@
 import { EXPORT_DISCLOSURE } from "@/lib/public-api/export-disclosure";
 import { dashboardHref } from "@/lib/dashboard-path";
+import * as pdfExport from "@/lib/pdf-export";
 /**
  * Runs the static dashboard (public/canton/*.js) inside the /app document instead of an iframe.
  * Its scripts read/write routes through window.CIH; here CIH maps "#/path" to "/app/path".
@@ -24,8 +25,9 @@ const toApp = dashboardHref;
 export function installBridge(n: Nav) {
   window.CantonGithubStats = { load: loadGithubSnapshot, apply: applyGithubSnapshot };
   (window as unknown as { CantonFeedRefresh: typeof startFeedRefresh }).CantonFeedRefresh = startFeedRefresh;
-  // Direct PDF export for the static research/deck scripts (loaded on demand).
-  (window as unknown as { CantonPdfExport?: () => Promise<typeof import("@/lib/pdf-export")> }).CantonPdfExport = () => import("@/lib/pdf-export");
+  // Keep the exporter in the loaded dashboard graph: a long-open tab must not
+  // request an old, deployment-specific PDF chunk only when Download is clicked.
+  (window as unknown as { CantonPdfExport?: () => Promise<typeof pdfExport> }).CantonPdfExport = async () => pdfExport;
   (window as Window & { CantonResearchDisclosure?: string }).CantonResearchDisclosure = EXPORT_DISCLOSURE;
   nav = n;
   if (window.CIH?.host) return;
