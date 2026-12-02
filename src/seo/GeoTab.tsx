@@ -118,6 +118,18 @@ export function GeoTab({ d }: { d: BotricBundle }) {
       ] as const).map(([l, val, s, c]) => <section key={l} className={`seo-card kpi net-kpi ${c}`}><div className="l">{l}</div><div className="v">{val}</div><div className="s">{s}</div></section>)}
     </div>
 
+    <section className="seo-card">
+      <h3>Visibility by AI engine<small>latest Analytics run · share of tested answers that name Canton Signals</small></h3>
+      <div className="geo-engines">{(v.engines ?? []).length ? (v.engines as any[]).map((e, i) => {
+        const rate = e.total ? (e.mentioned / e.total) * 100 : 0;
+        return <div key={e.engine} className={`geo-eng ${PAL[i % PAL.length]}`}>
+          <div className="h"><b>{ENGINE_NAME[e.engine] ?? e.engine}</b><span>{e.mentioned}/{e.total} answers</span></div>
+          <div className="geo-meter"><i style={{ width: `${rate}%` }} /></div>
+          <div className="f"><span>Mention rate {rate.toFixed(0)}%</span><span>GEO score <b>{e.geoScore ?? "—"}</b></span></div>
+        </div>;
+      }) : <p className="seo-mut">No per-engine results in the saved Analytics run yet.</p>}</div>
+    </section>
+
     <div className="seo-grid g2">
       <section className="seo-card">
         <h3>AI engine reach<small>click an engine to filter · size = visibility score</small></h3>
@@ -181,17 +193,6 @@ export function GeoTab({ d }: { d: BotricBundle }) {
       </section>
     </div>
 
-    <section className="seo-card">
-      <h3>Visibility by AI engine<small>latest Analytics run · share of tested answers that name Canton Signals</small></h3>
-      <div className="geo-engines">{(v.engines ?? []).length ? (v.engines as any[]).map((e, i) => {
-        const rate = e.total ? (e.mentioned / e.total) * 100 : 0;
-        return <div key={e.engine} className={`geo-eng ${PAL[i % PAL.length]}`}>
-          <div className="h"><b>{ENGINE_NAME[e.engine] ?? e.engine}</b><span>{e.mentioned}/{e.total} answers</span></div>
-          <div className="geo-meter"><i style={{ width: `${rate}%` }} /></div>
-          <div className="f"><span>Mention rate {rate.toFixed(0)}%</span><span>GEO score <b>{e.geoScore ?? "—"}</b></span></div>
-        </div>;
-      }) : <p className="seo-mut">No per-engine results in the saved Analytics run yet.</p>}</div>
-    </section>
   </div>;
 }
 
