@@ -9,8 +9,8 @@ type Nav = { push: (href: string) => void; replace: (href: string) => void };
 type CIHT = { host: boolean; hash: string; replace: (v: string) => void; quiet: (v: string) => void; listen: (f: () => void) => void; abs: (u: string) => string; scroller: HTMLElement | null };
 declare global { interface Window { CIH?: CIHT; CantonGithubStats?: { load: typeof loadGithubSnapshot; apply: typeof applyGithubSnapshot }; refreshGithubStats?: () => Promise<void> } }
 
-const SCRIPTS = ["images-data.js?v=2", "images.js?v=2", "research.config.js?v=2", "research.js?v=5", "embeddable.js?v=1", "company.js?v=115", "feed.js?v=58", "math/katex.min.js", "pdf.js?v=7", "whitepaper.js?v=21", "deck.js?v=11", "universe.js?v=dna6", "explorer.js?v=8", "cip-chart.js?v=2", "cip-nav.js?v=2", "canton-index.js?v=15", "calendar.js?v=5", "app.js?v=72", "controls.js"];
-const STYLES = ["host.css?v=25", "research-figures.css?v=6", "math/katex.min.css", "cip-chart.css?v=4", "calendar.css?v=3"];
+const SCRIPTS = ["images-data.js?v=2", "images.js?v=2", "research.config.js?v=2", "research.js?v=5", "embeddable.js?v=1", "company.js?v=115", "feed.js?v=58", "math/katex.min.js", "pdf.js?v=7", "whitepaper.js?v=21", "deck.js?v=12", "universe.js?v=dna6", "explorer.js?v=8", "cip-chart.js?v=2", "cip-nav.js?v=2", "canton-index.js?v=15", "calendar.js?v=5", "app.js?v=72", "controls.js"];
+const STYLES = ["host.css?v=25", "research-figures.css?v=7", "math/katex.min.css", "cip-chart.css?v=4", "calendar.css?v=3"];
 
 let current = "";
 let listeners: Array<() => void> = [];

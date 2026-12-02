@@ -446,11 +446,18 @@
     return [rest[0], slides[d], ...rest.slice(1)];
   }
   function slideHTML(D, s, i, n, esc, slug) {
+    const editorial = slug === 'canton-network-ecosystem-deep-dive' && i >= 17 && i <= 20;
+    const editorialBodies = {
+      '12 · Validator roles': `<div class="dk-role-comparison"><div><span class="dk-editorial-label">APPLICATION LAYER</span><h3>Validators</h3><p>Host parties and local ledger views</p><p>Execute and validate entitled Daml views</p><p>Send confirmation or rejection</p></div><div><span class="dk-editorial-label">SHARED INFRASTRUCTURE</span><h3>Super Validators</h3><p>Sequencers order encrypted messages</p><p>Mediators coordinate confirmations</p><p>Participate in DSO operational governance</p></div></div><div class="dk-process-strip"><span>Encrypted views</span><b>→</b><span>Ordered delivery</span><b>→</b><span>Participant checks</span><b>→</b><span>Coordinated result</span></div><p class="dk-editorial-caveat">Neither role receives every application's business plaintext simply by operating a node.</p>`,
+      '12 · Operator economics': `<div class="dk-economics-headline"><strong>$0</strong><div><span class="dk-editorial-label">LIVENESS-ONLY REWARD CAP</span><p>Effective April 30, 2026 · CIP-0096</p></div></div><div class="dk-economic-ledger"><div><span class="dk-editorial-label">ELIGIBLE INFLOWS</span><h3>Activity + approved rights</h3><p>Validator activity rewards</p><p>Governed SV minting rights</p><p>Contracted service income, where applicable</p></div><b class="dk-ledger-minus">−</b><div><span class="dk-editorial-label">REAL OPERATING COSTS</span><h3>Traffic + operations</h3><p>Hosting, storage and paid traffic</p><p>Staffing and operational overhead</p><p>Beneficiary distributions, where applicable</p></div></div><p class="dk-editorial-caveat">Net economics depend on realized rewards and costs — not a promised staking APY.</p>`,
+      '12 · Processing and stats': `<div class="dk-observation-grid"><div><strong>65</strong><h3>Super Validator nodes</h3><p>Foundation homepage · Dec 2, 2026</p></div><div><strong>756</strong><h3>Total validators</h3><p>Same dated homepage observation</p></div><div><strong>10<span> min</span></strong><h3>Default round starts</h3><p>Governance-adjustable accounting interval</p></div><div><strong>6,744<span> bytes</span></strong><h3>Worked traffic example</h3><p>FAQ logs · Jul 10, 2025 · not an average</p></div></div><p class="dk-editorial-caveat">Node counts ≠ independent operators. Round intervals ≠ settlement latency. No verified TPS claim.</p>`,
+      '13 · Builder evidence': `<div class="dk-coverage-lead"><strong>11,908</strong><div><span class="dk-editorial-label">TRACKED REPOSITORIES</span><p>Discovery inventory, not all Canton-specific code</p></div></div><div class="dk-coverage-grid"><div><strong>764</strong><h3>Registry projects</h3><p>Snapshot · Nov 10, 2026</p></div><div><strong>725</strong><h3>Analysed repositories</h3><p>Research subset · Nov 25, 2026</p></div><div><strong>2,280</strong><h3>Developer records</h3><p>Identity-merged · Nov 25, 2026</p></div></div><div class="dk-coverage-track"><span>Discover organizations</span><b>→</b><span>Inspect relevant code</span><b>→</b><span>Verify deployment evidence</span></div><p class="dk-editorial-caveat">Research coverage is not a census of production applications or employed engineers.</p>`,
+    };
     const body = s.cover
       ? `<h1>${s.t}</h1><p class="dk-sub">${esc(s.s)}</p><div class="wp-cover-rule"></div><div class="wp-meta">${s.m.map(x => `<span>${esc(x)}</span>`).join('')}</div>`
       : `<div class="wp-kicker">${esc(s.k)}</div><h2>${esc(s.t)}</h2>
         ${s.b ? `<ul class="dk-list">${s.b.map(x => `<li class="dk-z">${esc(x)}</li>`).join('')}</ul>` : ''}
-        ${s.figure ? `<img class="dk-research-figure" src="${esc(s.figure)}" alt="${esc(s.figureAlt)}" width="900" height="480">` : ''}
+        ${editorial ? `<div class="dk-editorial-body">${editorialBodies[s.k] || ''}</div>` : s.figure ? `<img class="dk-research-figure" src="${esc(s.figure)}" alt="${esc(s.figureAlt)}" width="900" height="480">` : ''}
         ${s.links ? `<nav class="dk-resources" aria-label="Research resources">${s.links.map(([label, url]) => `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)}</a>`).join('')}</nav>` : ''}
         ${s.networkSt ? `<h3 class="dk-metric-label">Network Revenue · historical fee burns</h3><div class="dk-stats">${s.networkSt.map(x => `<div class="dk-stat dk-z"><b>${esc(x[0])}</b><span>${esc(x[1])}</span></div>`).join('')}</div><h3 class="dk-metric-label">App Statistics · tracked app revenue</h3>` : ''}
         ${s.st ? `<div class="dk-stats">${s.st.map(x => `<div class="dk-stat dk-z"><b>${esc(x[0])}</b><span>${esc(x[1])}</span></div>`).join('')}</div>` : ''}
@@ -458,7 +465,7 @@
         ${s.notes ? `<div class="dk-source-notes">${s.notes.map(note => `<p>${esc(note)}</p>`).join('')}</div>` : ''}
         <div class="dk-aud"><div class="dk-z"><em>For investors</em>${esc(s.inv)}</div><div class="dk-z"><em>For the community</em>${esc(s.com)}</div></div>
         `;
-    return `<section class="dk-slide wp-cover${s.cover ? ' dk-cover' : ''}${s.networkSt ? ' dk-revenue-slide' : ''}">
+    return `<section class="dk-slide wp-cover${s.cover ? ' dk-cover' : ''}${s.networkSt ? ' dk-revenue-slide' : ''}${editorial ? ' dk-editorial-slide' : ''}">
       ${BRAND}
       ${body}
       <div class="dk-foot"><span>${esc(D.paper)}</span><span>${i + 1} / ${n}</span></div></section>`;

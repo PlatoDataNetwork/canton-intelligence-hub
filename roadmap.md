@@ -1,5 +1,8 @@
 # Roadmap
 
+## Slides 18–21 redesign
+- [x] Redesigned only slides 18–21 with role comparisons, economic inflow/cost layout, dated metric grid and builder coverage hierarchy; preserved facts and dates. Verified desktop/mobile, arrow navigation and actual 33-page dark deck export; five focused tests pass, build OK. Live deployment remains required.
+
 ## Technical storytelling edition
 - [x] Added five sourced technical sections plus Canton For Dummies, nine new branded figures (19 total), and placed revenue, onboarding and privacy graphics in relevant existing sections.
 - [x] Republished Canton For Dummies as a corrected, attributed white-paper section linked to the updated original article.

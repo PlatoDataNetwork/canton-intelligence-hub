@@ -16,6 +16,64 @@
 .wp-research-figure img { display: block; width: 100%; height: auto; }
 .wp-research-figure figcaption { margin-top: 10px; color: var(--ink3); font-size: 12px; line-height: 1.6; }
 .dk-research-figure { display: block; width: 100%; max-height: 26cqw; object-fit: contain; margin: 1cqw 0; flex-shrink: 0; }
+.ci-host .dk-editorial-slide { padding:2.4cqw 4cqw 2cqw!important; }
+.ci-host .dk-editorial-slide::after { display:none; }
+.ci-host .dk-editorial-slide .dk-brand { margin-bottom:0; }
+.ci-host .dk-editorial-slide .wp-kicker { margin:1.6cqw 0 .8cqw; }
+.ci-host .dk-editorial-slide h2 { max-width:100%; font-size:3.3cqw; line-height:1.12; letter-spacing:0; margin-bottom:1.6cqw; }
+.dk-editorial-body { position:relative; z-index:1; }
+.dk-editorial-label { display:block; font-size:.95cqw; font-weight:600; color:var(--ink3); letter-spacing:0; }
+.dk-role-comparison,.dk-economic-ledger { display:grid; grid-template-columns:1fr 1fr; gap:3cqw; }
+.dk-role-comparison>div { border-top:.25cqw solid var(--blue2); padding-top:1.2cqw; }
+.dk-role-comparison>div+div { border-color:var(--ink2); }
+.dk-editorial-body h3 { color:var(--ink); font-size:2cqw; line-height:1.2; margin:.5cqw 0 1cqw; }
+.dk-editorial-body p { font-size:1.2cqw; line-height:1.45; color:var(--ink2); margin:.4cqw 0; }
+.dk-process-strip,.dk-coverage-track { display:flex; align-items:center; justify-content:space-between; gap:1cqw; border-top:1px solid var(--line); border-bottom:1px solid var(--line); padding:1.2cqw 0; margin:1.4cqw 0 .7cqw; color:var(--ink); font-size:1.15cqw; }
+.dk-process-strip b,.dk-coverage-track b { color:var(--blue2); }
+.dk-editorial-body .dk-editorial-caveat { font-size:1.05cqw; color:var(--ink3); }
+.dk-economics-headline,.dk-coverage-lead { display:flex; align-items:center; gap:2cqw; padding-bottom:1.3cqw; margin-bottom:1.2cqw; border-bottom:1px solid var(--line); }
+.dk-economics-headline strong,.dk-coverage-lead strong { font-size:6.5cqw; line-height:1; font-weight:500; color:var(--blue2); }
+.dk-economic-ledger { grid-template-columns:1fr auto 1fr; gap:1.8cqw; }
+.dk-ledger-minus { align-self:center; color:var(--ink3); font-size:3cqw; font-weight:400; }
+.dk-economic-ledger h3 { font-size:1.65cqw; }
+.dk-observation-grid { display:grid; grid-template-columns:1fr 1fr; gap:1.5cqw 3cqw; }
+.dk-observation-grid>div,.dk-coverage-grid>div { border-top:1px solid var(--line); padding-top:1cqw; }
+.dk-observation-grid strong,.dk-coverage-grid strong { display:block; font-size:4.1cqw; line-height:1; color:var(--blue2); font-weight:500; }
+.dk-observation-grid strong span { font-size:1.35cqw; color:var(--ink2); }
+.dk-observation-grid h3,.dk-coverage-grid h3 { font-size:1.35cqw; margin:.5cqw 0 .3cqw; }
+.dk-observation-grid p,.dk-coverage-grid p { font-size:1.05cqw; }
+.dk-coverage-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:2cqw; }
+.dk-coverage-lead strong { font-size:5.8cqw; }
+.ci-host .dk-editorial-slide .dk-aud { gap:2cqw; padding-top:1cqw; }
+.ci-host .dk-editorial-slide .dk-aud div { font-size:1.05cqw; }
+.ci-host .dk-editorial-slide .dk-aud div+div { border-color:var(--ink2); }
+.ci-host .dk-editorial-slide .dk-foot { font-size:.9cqw; margin-top:1cqw; }
+@media(max-width:600px) {
+  .document-dialog .ci-host .dk-slide.dk-editorial-slide { height:auto; min-height:730px; padding:22px 18px!important; }
+  .document-dialog .ci-host .dk-editorial-slide h2 { font-size:25px; margin-bottom:22px; }
+  .document-dialog .ci-host .dk-editorial-slide .dk-brand { margin-bottom:0; }
+  .dk-editorial-label { font-size:10px; }
+  .dk-role-comparison,.dk-economic-ledger { grid-template-columns:1fr; gap:18px; }
+  .dk-role-comparison>div { border-top-width:2px; padding-top:10px; }
+  .dk-editorial-body h3 { font-size:20px; margin:5px 0 8px; }
+  .dk-editorial-body p { font-size:13px; margin:4px 0; }
+  .dk-process-strip,.dk-coverage-track { flex-wrap:wrap; justify-content:flex-start; gap:8px; font-size:12px; margin:18px 0 10px; padding:12px 0; }
+  .dk-editorial-body .dk-editorial-caveat { font-size:11px; }
+  .dk-economics-headline,.dk-coverage-lead { gap:16px; padding-bottom:16px; margin-bottom:20px; flex-wrap:wrap; }
+  .dk-economics-headline strong,.dk-coverage-lead strong { font-size:58px; }
+  .dk-ledger-minus { font-size:28px; line-height:1; }
+  .dk-observation-grid { gap:22px 14px; }
+  .dk-observation-grid>div,.dk-coverage-grid>div { padding-top:12px; }
+  .dk-observation-grid strong { font-size:38px; }
+  .dk-observation-grid strong span { font-size:12px; }
+  .dk-observation-grid h3,.dk-coverage-grid h3 { font-size:14px; }
+  .dk-observation-grid p,.dk-coverage-grid p { font-size:11px; }
+  .dk-coverage-grid { grid-template-columns:1fr; gap:18px; }
+  .dk-coverage-grid strong { font-size:38px; }
+  .document-dialog .ci-host .dk-editorial-slide .dk-aud { margin-top:20px; }
+  .document-dialog .ci-host .dk-editorial-slide .dk-aud div { font-size:11px; }
+  .document-dialog .ci-host .dk-editorial-slide .dk-foot { font-size:9px; margin-top:16px; }
+}
 .dk-resources { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1cqw 2cqw; margin: 1cqw 0; font-size: inherit; }
 .dk-resources a { color: var(--ink); text-decoration: underline; overflow-wrap: anywhere; }
 .dk-source-notes { color: var(--ink3); font-size: 1.15cqw; line-height: 1.5; margin: 1cqw 0; }
