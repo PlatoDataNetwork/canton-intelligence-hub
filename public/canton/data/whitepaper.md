@@ -28,6 +28,10 @@ For the same completed-day windows, tracked application **fees** were $219,996 o
 
 **[R2] Fee source and exact date:** [DefiLlama Canton app fees](https://defillama.com/fees/chain/canton) and [daily-fees API](https://api.llama.fi/overview/fees/Canton?excludeTotalDataChart=false&excludeTotalDataChartBreakdown=true), retrieved 2026-12-02T09:08:00Z. These fee totals are not labeled revenue. No current, comparable whole-Global-Synchronizer revenue total was verified in this review; the earlier April 30 $2.13 million comparison is therefore not reused as a current figure or substituted for app revenue.
 
+![Figure 11 — Daily tracked application revenue, November 2–December 1, 2026 UTC, from the archived DefiLlama observation; not whole-network income.](/canton/figures/canton-revenue-timeline.svg)
+
+The daily chart reveals variation hidden by a single rolling total. Each bar is a completed UTC day's tracked-app revenue, using a zero-based USD axis and the same 30 observations as [R1]. It does not measure adoption, transaction counts or validator payouts. A higher bar cannot establish which business workflow caused the change without application-level evidence.
+
 | Measure | What it can show | What it does not establish |
 | --- | --- | --- |
 | Gross settlement or repo volume | Turnover during a stated period | Unique assets locked or token backing |
@@ -72,6 +76,8 @@ Finally, privacy and immutable contracts change the threat model but do not make
 The canonical technical documentation site is **docs.canton.network**. Its sections cover the network overview, app development, Global Synchronizer operations, integrations, SDKs and tools, and API references. The Foundation's **guide.canton.foundation** is a separate onboarding and development-fund guide, not a competing technical documentation site. **Awesome Canton**, maintained in the canton-network-devs GitHub organization, is a community-curated resource list rather than official protocol documentation ([Canton documentation](https://docs.canton.network); [Foundation guide](https://guide.canton.foundation); [Awesome Canton](https://github.com/canton-network-devs/Awesome-canton)).
 
 The Foundation guide starts app builders with the Daml Package Manager, `dpm`, and local development. It then describes self-hosted or managed validator infrastructure, static egress IPs, a Super Validator sponsor and progression through DevNet, TestNet and MainNet. Validator-only operators can skip the app-building steps. The guide specifies separate allowlisted egress IPs for each network and Tokenomics Committee approval before a validator joins TestNet or MainNet. These requirements should be checked at the guide when onboarding; this report does not invent an approval-time guarantee ([Foundation guide](https://guide.canton.foundation)).
+
+![Figure 12 — Builder journey from local Daml development to network-specific onboarding and production controls; not an approval-time commitment.](/canton/figures/canton-builder-path.svg)
 
 The same guide explains two Development Fund proposal paths. Its stated allocation targets 80% of the budget toward Foundation requests for proposals and reserves up to 20% for individual initiatives. Proposals proceed through roadmap alignment, a pull request, Special Interest Group feedback, review and voting, with milestone-based funding. This is a process description, not an assurance that an applicant will receive a grant ([Foundation guide](https://guide.canton.foundation)).
 
@@ -142,6 +148,8 @@ The economic opportunity is conditional: fewer partially completed settlement le
 Privacy should be assessed at contract and workflow level, not through a blanket label. Canton defines informees and witnesses in its ledger model; a party's view depends on its role and the transaction structure. A signatory, observer or choice controller is not simply a universal reader of every related business record. Disclosure and participant hosting also affect what is available to an application or operator ([2](https://docs.canton.network/overview/reference/ledger-model/privacy)).
 
 A useful diligence exercise is a visibility matrix: list the buyer, seller, issuer, custodian, auditor and service provider; then specify which contract data each can see and which actions each can authorize. Audit access must be designed explicitly. The existence of sub-transaction privacy does not itself prove that a regulator has sufficient access, that an application meets data-retention rules, or that a compromised participant cannot expose entitled data.
+
+![Figure 13 — Entitlement matrix for the official Alice–Bob–Charlie example; actual visibility follows each application's contract and disclosure design.](/canton/figures/canton-privacy-matrix.svg)
 
 | Review question | Evidence to request | Why it matters |
 | --- | --- | --- |
@@ -470,6 +478,100 @@ Social Pulse also exposes channel combinations, overlap, social posture and a so
 
 **Source and date:** [Social Pulse](https://canton.w3ai.io/social) channel-presence and sector rules over the [Registry snapshot](https://canton.w3ai.io/canton/data/registry.json), generated November 10, 2026; figure reviewed December 2, 2026. Category denominators, platform counts and rounded percentages are preserved in the [directory-chart observation record](https://canton.w3ai.io/canton/data/whitepaper-directory-observation.json). Use the live page for filters and current feed context, and retain these dates when quoting the paper.
 
+## 20. Inside a Transaction — From Encrypted Submission to Local Commit
+
+The network's transaction path separates **business validation** from **shared coordination**. A submitting participant prepares transaction views and encrypts them for the entitled participants. Sequencers establish a consistent message order and deliver the addressed messages. Receiving participants decrypt their views, check the relevant contract changes and return confirmation or rejection. Mediators collect the required responses and determine the result; that result returns through sequencing and is applied by the involved participants to their local ledgers ([official architecture](https://docs.canton.network/overview/learn/global-synchronizer-architecture), reviewed December 2, 2026).
+
+![Figure 14 — Six transaction stages: submit, order, validate, decide, return the result and apply locally; arrows indicate sequence, not latency.](/canton/figures/canton-transaction-lifecycle.svg)
+
+**A successfully submitted command is not the same as an approved ledger change.** A workflow can fail authorization, encounter an inactive input contract or run into an operational deadline. Applications should distinguish submission acceptance, the transaction's final outcome and the business-side response. A user interface that reports “settled” before reading the approved result risks confusing those stages.
+
+The diagram does not show a public global database of every business position. Each participant stores the entitled local view. Coordination supports the included transaction's common outcome without giving shared ordering infrastructure every application's plaintext. Addressing and operational metadata still exist; encryption is not a claim of total metadata invisibility.
+
+For an engineering review, request evidence of completion handling, rejection handling, contract-state contention and reconciliation between the application and its participant. Measure latency under a specified payload, recipient count and load before publishing a performance claim. A six-step diagram is not six blocks, six seconds or an audited throughput result. The [Explorer](https://canton.w3ai.io/explorer) offers public observations, not a complete trace of every private workflow.
+
+## 21. Daml Under the Hood — Contract Lifecycles and Authorization
+
+A Daml template describes data and permitted behavior. Its contracts are immutable instances, not mutable balances in a generic account. A consuming choice archives the input contract; a nonconsuming choice leaves it active. The choice may create other contracts if its code says so. A transfer that creates a replacement is a useful example, but it is not the behavior of every Daml action ([Daml language reference](https://docs.canton.network/appdev/reference/daml-language-reference)).
+
+![Figure 15 — Branching Daml contract lifecycle: consuming choices archive the input; nonconsuming choices retain it; replacement creation depends on application code.](/canton/figures/canton-daml-lifecycle.svg)
+
+This distinction changes how developers design a financial workflow. A trade proposal, acceptance, settlement instruction and issued asset can be separate contract types with separate signatories and choices. The code should make those stages explicit rather than assuming that a visible record can be modified by whoever reads it. **Observers provide visibility; controllers define the authorization required for a choice.** Signatories authorize contract creation, and nested authorization follows the ledger model rather than requiring a new signature from every signatory for every nested operation.
+
+Two submissions that attempt to consume the same active contract are not two independently valid spends. Ledger consistency disallows use of an already consumed contract. Applications must nevertheless handle a rejected competing submission and show the user the resulting state. The protocol check does not eliminate the need for concurrency-aware application design ([ledger integrity](https://docs.canton.network/overview/reference/ledger-model/integrity)).
+
+The practical review is to trace each asset's lifecycle: who can create it, who may observe it, who controls each choice, which inputs are consumed and what outputs may be created. Then test missing authorization, stale inputs and unexpected choice arguments. This is a technical diligence framework, not a claim that any particular application has passed those tests. The [Developers directory](https://canton.w3ai.io/developers) helps locate public engineering context but cannot reveal private contract implementations.
+
+## 22. Two Responsibilities — Ordered Messages and Valid Ledger Changes
+
+Consistent ordering and correct business state answer different questions. Sequencing establishes the order of messages across the shared synchronizer. Participants validate the entitled transaction content; mediators coordinate the confirmations needed for its result. Reaching agreement on message order does not authorize an invalid transfer or fix defective application logic ([architecture](https://docs.canton.network/overview/learn/global-synchronizer-architecture)).
+
+The official ledger-integrity reference names three conditions. **Consistency** prevents acting on inactive contracts. **Conformance** requires actions to match contract logic. **Authorization** requires the appropriate parties' authority. These are conjunctive conditions, not alternative routes to validity. An ordered message that tries to spend a consumed asset still fails consistency; a proposed DvP that omits a leg required by its code fails conformance; acting for another party without its required authority fails authorization ([ledger integrity](https://docs.canton.network/overview/reference/ledger-model/integrity), reviewed December 2, 2026).
+
+![Figure 16 — Three ledger-integrity gates: consistency, conformance and authorization; no gate substitutes for another.](/canton/figures/canton-integrity-gates.svg)
+
+The distributed synchronizer has Byzantine-fault-tolerant design, but resilience claims must specify the actual component and consensus configuration. It would be misleading to turn the Foundation's homepage node count into an audited failure threshold or independent-operator count. A failure test needs deployment-specific assumptions about operator control, connectivity and the confirmation rules.
+
+The engineering takeaway is **defense in layers**. Review shared-infrastructure resilience, participant operation and contract correctness separately. Even a protocol-valid ledger change can encode economically undesirable terms if the authorized parties approved those terms. It also does not independently prove that an external price was accurate or that a token confers enforceable legal title. Network integrity and business correctness are related, but they are not interchangeable guarantees.
+
+## 23. Traffic, Fan-Out and Capacity — Why TPS Alone Is Not Enough
+
+A Canton transaction generates message work, not just a single trade counter increment. Encrypted views, confirmation requests, responses and other protocol messages consume resources. View size and recipient fan-out affect the work a participant must send, receive and validate. Two transactions with the same business label can therefore have different operational costs ([synchronizer traffic](https://docs.canton.network/global-synchronizer/deployment/synchronizer-traffic); [FAQ](https://docs.canton.network/global-synchronizer/faq)).
+
+![Figure 17 — Participant traffic-budget path: base allowance, extra purchased traffic and write denial when both are exhausted; not a current fee quote.](/canton/figures/canton-traffic-budget.svg)
+
+The documented traffic balance is per participant, not a separate allowance for every hosted user. The base allowance is consumed before purchased extra traffic. When neither is available, attempted writes are denied until recovery or a top-up. Validator-app safeguards may pause earlier to retain top-up capacity. Exempt SV participants and mediators having unlimited traffic allowance does not mean they have unlimited computing power, storage or bandwidth. These are quota rules, not throughput benchmarks.
+
+An operational dashboard should separate at least four dimensions: **traffic consumption**, **completion latency**, **accepted versus rejected work**, and **resource headroom**. Report the workload definition, sample window, recipient count, message bytes and environment alongside any result. The July 10, 2025 FAQ example's 6,744 bytes remains one documented request/response example, not a universal average.
+
+Capacity planning should include busy periods, retry policy, traffic replenishment and competing workloads on a shared participant. A successful small local demonstration does not establish production capacity. Nor can settlement dollars be divided by assumed trade size to reconstruct a reliable public TPS figure. This report supplies a measurement framework; it does not invent a current network TPS or fee per MB. Timestamped [Validators](https://canton.w3ai.io/validators) and [Explorer](https://canton.w3ai.io/explorer) observations are useful context, not substitutes for an instrumented workload test.
+
+## 24. Integration Boundaries — APIs, Oracles and External Settlement
+
+Canton applications are part of larger financial systems. An institution may connect an application to custody records, pricing feeds, identity controls, payment rails and reporting systems. The important technical question is which actions are included in the authorized Canton transaction and which remain external. An adapter can connect two systems without making their failure modes identical.
+
+![Figure 18 — External systems, application adapters and the included Canton transaction have different control and finality boundaries.](/canton/figures/canton-integration-boundary.svg)
+
+The documented cross-synchronizer DvP example first reassigns eligible contracts to a common synchronizer before executing the paired settlement. Preparation and the atomic trade are distinct stages. The common synchronizer must be available to the required participants and contracts; it is not an invisible universal bridge between every ledger ([cross-synchronizer DvP](https://docs.canton.network/overview/reference/cross-sync-dvp-example)).
+
+For an external payment, confirm what its on-ledger representation means: a reservation, an instruction, a claim or a completed bank transfer. The protocol cannot, by itself, guarantee that an unrelated payment system has performed an action outside the transaction. Likewise, an oracle input needs provenance, freshness and validation; authorized contract execution does not automatically make its supplied market price correct.
+
+A robust integration review asks for explicit state mapping, authenticated API access, safe retry handling, reconciliation and a documented path for exceptions. Repeating a command after a lost response should not silently create a second business obligation. These are recommended application controls, not automatic properties bestowed on every integration by Canton.
+
+The [Project Registry](https://canton.w3ai.io/registry) can identify custody, data and interoperability providers. Its categories are discovery labels rather than proof of a live integration, regulatory approval or shared service level. Confirm the actual product, network environment, supported instrument and dated deployment evidence with the provider before treating a directory connection as a working settlement route.
+
+## 25. Canton For Dummies
+
+**Republished and updated by Canton Signals, December 2, 2026.** This plain-language section adapts our November 17 explainer, corrects the Foundation name and documentation links, and qualifies its privacy and settlement analogies. Original source: [Canton For Dummies — Canton Signals](https://canton.w3ai.io/research/canton-for-dummies). The article and this section are educational research, not official Foundation guidance.
+
+### What Is Canton?
+
+Imagine a playground where children trade stickers, but each child keeps a separate sticker book. Canton supplies rules and coordination so an agreed trade can update the relevant books consistently. In the real network, the “stickers” can represent application-defined financial assets or obligations. Whether that representation carries legal ownership or redemption rights depends on the actual product and its terms.
+
+### Secret Notes, Not Magic Invisibility
+
+The application decides who is entitled to see each part of a transaction. Think of sealed notes sent to the people involved, rather than every child reading every sticker book. Your hosting participant processes the records you are entitled to see. The synchronizer routes encrypted messages and sees the addressing information needed for delivery, not every business detail. Privacy is not a promise that nobody else can ever see your data: signatories, observers, disclosures and hosting arrangements matter ([privacy model](https://docs.canton.network/overview/learn/privacy-model)).
+
+### Helpers and Playground Monitors
+
+Your **validator** is the helper that hosts your ledger party and checks the transaction views relevant to you. **Super Validators** run shared sequencing and mediation infrastructure. The playground analogy calls them monitors, but they do not simply read everyone's books and approve every business deal. Participants check the entitled contract logic; sequencers order messages; mediators coordinate required confirmations ([architecture](https://docs.canton.network/overview/learn/global-synchronizer-architecture)).
+
+![Figure 19 — Canton without jargon: applications define the deal, validators check entitled records and the Global Synchronizer coordinates messages and results.](/canton/figures/canton-for-dummies.svg)
+
+### All or Nothing — Within the Agreed Transaction
+
+If a correctly designed, authorized trade says “my dinosaur sticker for your rocket sticker,” its included transfer legs commit together rather than completing only one leg. That does not guarantee that every external bank payment or preparatory operation is included. Canton reduces a specific partial-settlement risk; it does not remove every commercial, custody or application risk ([DvP example](https://docs.canton.network/overview/reference/cross-sync-dvp-example)).
+
+### Canton Coin and the People Making Rules
+
+Canton Coin pays for Global Synchronizer traffic. Buying traffic burns CC, while eligible activity and governed reward rights can support minting under the rules. This is not a guaranteed reward for simply keeping a validator online, nor a fixed investment return ([tokenomics](https://docs.canton.network/overview/reference/canton-coin-tokenomics)).
+
+The organization is now the **Canton Foundation**, at [canton.foundation](https://canton.foundation/). It facilitates development and governance; Super Validators perform documented DSO operational voting. Foundation membership, validator operation and SV governance are different roles. A familiar organization appearing in the ecosystem is not proof that all its business has moved onto Canton.
+
+### The One-Sentence Version
+
+**Canton connects independently operated applications using private entitled views, explicit authorization and coordinated, all-or-nothing included transactions.** Start with [docs.canton.network](https://docs.canton.network) for technical facts, [guide.canton.foundation](https://guide.canton.foundation) for onboarding, and the [original Canton Signals explainer](https://canton.w3ai.io/research/canton-for-dummies) for the beginner's narrative. Simplified language is a starting point, not a replacement for checking an actual application.
+
 ## Conclusion
 
 Canton's distinctive proposition is privacy-preserving interoperability for independently operated financial applications. Evidence of institutional participation and funded development is meaningful, but it should be presented with precise deployment stages and measurement boundaries. Daml's immutable contracts, consuming and nonconsuming choices, and explicit authorization model are central to understanding the system; they are not a guarantee that every application is secure.
@@ -510,6 +612,7 @@ These same-application resources support discovery and reproducibility. They are
 - [Sources — Research coverage and source context](https://canton.w3ai.io/coverage)
 - [Signals — Article, briefing and activity research trail](https://canton.w3ai.io/signals)
 - [Research — Company deep dives and thematic reports](https://canton.w3ai.io/research)
+- [Canton For Dummies — Original Canton Signals explainer, updated December 2, 2026](https://canton.w3ai.io/research/canton-for-dummies)
 - [Showcase — Company research profiles](https://canton.w3ai.io/showcase)
 - [Graph — Explore researched ecosystem relationships](https://canton.w3ai.io/network)
 - [Galaxy — Visual exploration of Registry coverage](https://canton.w3ai.io/universe)

@@ -1,5 +1,10 @@
 # Roadmap
 
+## Technical storytelling edition
+- [ ] Add sourced technical sections and branded diagrams, with additional evidence charts placed in relevant existing sections.
+- [ ] Republish Canton For Dummies as a corrected, attributed white-paper section linked to the original article.
+- [ ] Verify reader, overlay and downloaded report on desktop/phone, run focused tests, and republish the updated site.
+
 ## Main-page report contents
 - [x] Removed the report's left contents column and placed the complete interactive list beneath the cover/Deck actions before the report text; verified desktop and phone section navigation and return to top, with three focused tests passing.
 

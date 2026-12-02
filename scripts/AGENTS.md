@@ -6,3 +6,4 @@
 - Run knowledge-projects.py --github-only after GitHub metadata refreshes to update shared Agent/Analyst/MCP statistics without rewriting research text or scraped source content.
 - Company deep dives: scripts/deepdives/<id>.json rendered by scripts/publish-company-deepdive.py; people/LinkedIn links only from _people.json.
 - Rebuild white-paper directory figures with whitepaper-directory-figures.py after Registry updates; mirror Adoption/Social Pulse rules and preserve underlying snapshot dates so charts remain reproducible rather than appearing freshly measured.
+- Build technical report diagrams with whitepaper-technical-figures.py; keep conceptual flows distinct from the archived-data revenue chart so explanations never masquerade as measured benchmarks.
