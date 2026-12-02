@@ -49,7 +49,7 @@ export function HomePage({ video = false, videoSrc, videoShareUrl }: { video?: b
           <span className="site-badge"><i className="site-dot" /> Open to Everyone. Free Forever.</span>
           {video
             ? <h1 className="site-h1">Canton Signals <br /><em>Intro Video</em></h1>
-            : <h1 className="site-h1">Canton Signals <br /><em>Network Index Protocol</em></h1>}
+            : <h1 className="site-h1">Canton Signals <br /><em>Open Source Intelligence</em></h1>}
           <p className="site-lead">
             Canton is where the world's institutions are quietly putting real assets on-chain. Canton Signals turns that ecosystem into something anyone can explore, understand and build on.
           </p>
