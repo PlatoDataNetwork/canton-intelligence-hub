@@ -1,5 +1,17 @@
 [
   {
+    "id": "canton-ecosystem-intokenization",
+    "title": "Canton Ecosystem inTokenization: 2026 Year in Review and Outlook for 2027",
+    "desc": "An independent review of the Canton Network's tokenization ecosystem: what is live, what is a pilot and what is scheduled for 2027. Includes the 49-page research report and the slide deck.",
+    "kind": "Infiniti Deep Dive",
+    "sector": "Tokenization",
+    "date": "December 3, 2026",
+    "author": "Canton Signals",
+    "file": "research/canton-ecosystem-intokenization.article.html",
+    "wordCount": 2063,
+    "time": "12:15 PM"
+  },
+  {
     "id": "cumberland-deep-dive",
     "title": "Cumberland (DRW): Providing deep, dependable liquidity in cryptoassets.",
     "desc": "Cumberland is DRW\u2019s institutional cryptoasset trading business and a participant in Canton infrastructure, governance and collateral-workflow design.",
