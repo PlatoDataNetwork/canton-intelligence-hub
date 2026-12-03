@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { publicDb } from "@/lib/server/public-db";
 import { describeAlert, type AlertStatus } from "@/research/market-monitor";
 
 /**
@@ -8,15 +9,13 @@ import { describeAlert, type AlertStatus } from "@/research/market-monitor";
  */
 export const Route = createFileRoute("/api/public/market-alerts")({
   server: { handlers: { GET: async () => {
-    const { supabaseAdmin: db } = await import("@/integrations/supabase/client.server");
     try {
-      const { data, error } = await db
-        .from("market_monitor_alerts")
-        .select("rule,severity,observed_count,observed_value,observed_at")
-        .eq("active", true)
-        .abortSignal(AbortSignal.timeout(2000));
+      // The alerts table is private; active_market_alerts() exposes only the active rows' display fields,
+      // so this works with the publishable key the live site has.
+      const { data, error } = await publicDb().rpc("active_market_alerts").abortSignal(AbortSignal.timeout(2000));
       if (error) throw new Error("Alerts unavailable");
-      const alerts: AlertStatus[] = (data ?? []).map((row) => ({
+      const rows = (data ?? []) as { rule: string; severity: string; observed_count: number | null; observed_value: number | null; observed_at: string }[];
+      const alerts: AlertStatus[] = rows.map((row) => ({
         rule: row.rule as AlertStatus["rule"],
         severity: row.severity as AlertStatus["severity"],
         ...describeAlert(row.rule as AlertStatus["rule"], row.observed_count ?? 0, row.observed_value ?? 0),
