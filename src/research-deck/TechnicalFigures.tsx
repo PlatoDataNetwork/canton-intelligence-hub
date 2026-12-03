@@ -6,8 +6,8 @@ function FigureNote({ children }: { children: React.ReactNode }) {
 
 export function TechnicalFigure({ figure }: { figure: string }) {
   if (figure === 'canton-adoption-ladder.svg') return <div className="rd-native-figure rd-adoption-graphic">
-    <div className="rd-adoption-total"><span className="rd-diagram-eyebrow">Registry projects</span><strong>764</strong><h2>Adoption evidence:<br />what sources claim</h2><p>Highest classified stage per project. Source claims, not independently verified deployments or transaction volume.</p></div>
-    <div className="rd-adoption-bars">{[['Listed',677],['Announced',44],['Pilot claimed',12],['Production claimed',28],['Measurable volume',1],['Recurring volume',2]].map(([label,value]) => <div className="rd-adoption-row" key={label}><span>{label}</span><progress max={677} value={Number(value)} aria-label={`${label}: ${value}`} /><strong>{value}</strong></div>)}</div>
+    <div className="rd-adoption-total"><span className="rd-diagram-eyebrow">Registry projects</span><strong>764</strong><h2>Projects by<br />network utility</h2><p>Tags assigned by the official directory. A project can carry several.</p></div>
+    <div className="rd-adoption-bars">{[['Tokenized Assets',140],['Liquidity',104],['NaaS Provider',102],['Developer Tools',88],['Payments',79],['Exchanges',72],['Wallets',53],['Custody',49],['Interoperability',48],['Financing',36],['Stablecoins',35],['Compliance',34],['Data & Analytics',27],['Forensics & Security',18],['System Integrators',4]].map(([label,value]) => <div className="rd-adoption-row" key={label}><span>{label}</span><progress max={140} value={Number(value)} aria-label={`${label}: ${value}`} /><strong>{value}</strong></div>)}</div>
     <FigureNote>Registry snapshot: Nov 10, 2026 · Graphics reviewed: Dec 2, 2026 · Source: canton.w3ai.io/canton/data/registry.json · Categories can overlap</FigureNote>
   </div>;
   if (figure === 'canton-transaction-lifecycle.svg') {
