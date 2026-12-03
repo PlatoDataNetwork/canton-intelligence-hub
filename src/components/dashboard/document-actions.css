@@ -28,3 +28,7 @@
   .document-dialog-scroll .dk-slide h2 { max-width:100%; }
 }.document-research-deck{overflow:auto;height:100%}
 .document-research-deck .rd-preview{min-height:0}
+.document-dialog-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.document-dialog-title{font:inherit;margin:0;flex:1;min-width:0}
+.document-dialog-actions{display:flex;gap:8px}
+.document-dialog-bar .document-action-note{flex-basis:100%;margin:0}

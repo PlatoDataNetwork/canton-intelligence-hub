@@ -8,7 +8,8 @@ import { REVIEW_POWER_25 } from './players';
 import { TechnicalFigure } from './TechnicalFigures';
 import './research-deck.css';
 import './technical-figures.css';
-import { downloadDeckMarkdown } from './deck-markdown';
+import { deckMarkdown } from './deck-markdown';
+import { downloadMarkdown } from '@/lib/dom-markdown';
 
 function Brand() { return <div className="rd-brand"><img src="/canton/orb.svg" alt="" />CantonSignals</div>; }
 
@@ -52,7 +53,7 @@ function ScaledSlide({ slide, index }: { slide: ResearchSlide; index: number }) 
   return <div ref={holder} className="rd-slide-holder"><div className="rd-scaled" ref={content}><ResearchSlideView slide={slide} index={index} /></div></div>;
 }
 
-export function ResearchDeck({ current, print, onNavigate, published = false }: { current: number; print: boolean; onNavigate: (n: number) => void; published?: boolean }) {
+export function ResearchDeck({ current, print, onNavigate, published = false, embedded = false }: { current: number; print: boolean; onNavigate: (n: number) => void; published?: boolean; embedded?: boolean }) {
   const [grid, setGrid] = useState(false);
   const [fullscreen, setFullscreen] = useState(false);
   const stage = useRef<HTMLDivElement>(null);
@@ -76,7 +77,7 @@ export function ResearchDeck({ current, print, onNavigate, published = false }: 
   if (print) return <div className="rd-print">{RESEARCH_SLIDES.map((s, i) => <ResearchSlideView slide={s} index={i} key={s.title} />)}</div>;
   if (!slide) return null;
   return <main className="rd-preview">
-    <div className="rd-toolbar"><Brand /><span className="rd-review-label">Canton Deep Research{published ? '' : ' · Review edition'}</span><div className="rd-tools">{published && <><Button variant="ghost" size="sm" className="rd-download" title="Download the deck as a PDF" onClick={() => { window.location.href = '/api/public/whitepaper-pdf?slug=canton-deep-research-deck'; }}><Download />Download Deck</Button><Button variant="ghost" size="sm" className="rd-download" title="Download the deck as Markdown" onClick={downloadDeckMarkdown}><Download />Download .md</Button></>}<Button variant="ghost" size="icon" title={grid ? 'Presentation view' : 'All slides'} aria-label={grid ? 'Presentation view' : 'All slides'} onClick={() => setGrid(v => !v)}>{grid ? <Presentation /> : <Grid2X2 />}</Button><Button variant="ghost" size="icon" title="Present full screen" aria-label="Present full screen" onClick={() => stage.current?.requestFullscreen().catch(() => undefined)}><Maximize /></Button></div></div>
+    <div className="rd-toolbar"><Brand /><span className="rd-review-label">Canton Deep Research{published ? '' : ' · Review edition'}</span><div className="rd-tools">{published && !embedded && <><Button variant="ghost" size="sm" className="rd-download" title="Download the deck as a PDF" onClick={() => { window.location.href = '/api/public/whitepaper-pdf?slug=canton-deep-research-deck'; }}><Download />Download Deck</Button><Button variant="ghost" size="sm" className="rd-download" title="Download the deck as Markdown" onClick={() => downloadMarkdown(deckMarkdown(), 'Canton-Deep-Research.md')}><Download />Download .md</Button></>}<Button variant="ghost" size="icon" title={grid ? 'Presentation view' : 'All slides'} aria-label={grid ? 'Presentation view' : 'All slides'} onClick={() => setGrid(v => !v)}>{grid ? <Presentation /> : <Grid2X2 />}</Button><Button variant="ghost" size="icon" title="Present full screen" aria-label="Present full screen" onClick={() => stage.current?.requestFullscreen().catch(() => undefined)}><Maximize /></Button></div></div>
     {grid ? <div className="rd-grid">{RESEARCH_SLIDES.map((s, i) => <Button variant="ghost" key={s.title} className="rd-thumbnail" onClick={() => { onNavigate(i + 1); setGrid(false); }} aria-label={`Open slide ${i + 1}`}><ScaledSlide slide={s} index={i} /><span>{String(i + 1).padStart(2, '0')} · {s.title}</span></Button>)}</div> : <div ref={stage} className="rd-stage" onTouchStart={e => { const t = e.touches[0]; if (t) touch.current = { x:t.clientX, y:t.clientY }; }} onTouchEnd={e => { const t=e.changedTouches[0], start=touch.current; touch.current=null; if(t && start && Math.abs(t.clientX-start.x)>45 && Math.abs(t.clientX-start.x)>Math.abs(t.clientY-start.y)*1.4) onNavigate(boundedSlide(current+(t.clientX<start.x?1:-1))); }}>
       <ScaledSlide key={current} slide={slide} index={current - 1} />
       {fullscreen && <Button variant="ghost" size="icon" className="rd-exit" aria-label="Exit full screen" onClick={() => document.exitFullscreen()}><X /></Button>}

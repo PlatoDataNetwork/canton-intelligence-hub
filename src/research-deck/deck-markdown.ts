@@ -17,10 +17,3 @@ export function deckMarkdown(): string {
   return parts.join('\n');
 }
 
-export function downloadDeckMarkdown() {
-  const url = URL.createObjectURL(new Blob([deckMarkdown()], { type: 'text/markdown;charset=utf-8' }));
-  const a = document.createElement('a');
-  a.href = url; a.download = 'Canton-Deep-Research-Deck.md';
-  document.body.appendChild(a); a.click(); a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 30000);
-}
