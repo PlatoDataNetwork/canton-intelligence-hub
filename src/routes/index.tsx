@@ -5,13 +5,13 @@ import { HomePage, DESKTOP_HERO, MOBILE_HERO, HOME_FAQ } from "@/components/site
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Canton Signals — Open research for the Canton Network" },
-      { name: "description", content: "Free, open intelligence on every project building on the Canton Network: registry, GitHub activity, signals and research." },
-      { property: "og:title", content: "Canton Signals — Open Source Network Intelligence" },
-      { property: "og:description", content: "Open Source Registry of every project building on the Canton Network." },
+      { title: "Canton Signals" },
+      { name: "description", content: "Open Source Intelligence across the Canton Ecosystym. Full Privacy. Free Forever. canton.w3ai.io" },
+      { property: "og:title", content: "Canton Signals" },
+      { property: "og:description", content: "Open Source Intelligence across the Canton Ecosystym. Full Privacy. Free Forever. canton.w3ai.io" },
       { property: "og:url", content: "https://canton.w3ai.io/" },
-      { name: "twitter:title", content: "Canton Signals — Open Source Network Intelligence" },
-      { name: "twitter:description", content: "Open Source Registry of every project building on the Canton Network." },
+      { name: "twitter:title", content: "Canton Signals" },
+      { name: "twitter:description", content: "Open Source Intelligence across the Canton Ecosystym. Full Privacy. Free Forever. canton.w3ai.io" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { property: "og:image", content: "https://canton.w3ai.io/og-image.jpg?v=5" },
