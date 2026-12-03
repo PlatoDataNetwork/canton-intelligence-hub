@@ -3,7 +3,7 @@ import { ArrowLeft, ArrowRight, Grid2X2, Maximize, Presentation, X, ShieldCheck,
 import { Button } from '@/components/ui/button';
 import { BrandOrb } from '@/components/BrandMark';
 import { EXPORT_DISCLOSURE } from '@/lib/public-api/export-disclosure';
-import { RESEARCH_SLIDES, boundedSlide, COVER_FOOTER, type ResearchSlide } from './slides';
+import { RESEARCH_SLIDES, boundedSlide, COVER_FOOTER, COVER_DATE, type ResearchSlide } from './slides';
 import { REVIEW_POWER_25 } from './players';
 import { TechnicalFigure } from './TechnicalFigures';
 import './research-deck.css';
@@ -17,8 +17,8 @@ export function ResearchSlideView({ slide, index }: { slide: ResearchSlide; inde
     <header className="rd-slide-header">{index !== 0 && <><Brand /><span>DEEP RESEARCH · DECEMBER 2026</span></>}</header>
     <div className="rd-slide-body">
       {slide.type !== 'cover' && <p className="rd-kicker">{slide.kicker}</p>}
-      {slide.type === 'cover' ? <div className="rd-cover-heading"><div><p className="rd-kicker rd-cover-kicker">{slide.kicker}</p><h1 className="rd-title-hero">{slide.title}</h1>{slide.summary && <p className="rd-summary">{slide.summary}</p>}</div><BrandOrb size={528} className="rd-cover-orb" /></div> : <><h1 className={hero ? 'rd-title-hero' : 'rd-title'}>{slide.title}</h1>{slide.summary && <p className="rd-summary">{slide.summary}</p>}</>}
-      {slide.type === 'cover' && <div className="rd-cover-bottom"><span>Privacy · Institutions · Economics · Evidence</span></div>}
+      {slide.type === 'cover' ? <div className="rd-cover-heading"><div><p className="rd-kicker rd-cover-kicker">{slide.kicker}</p><h1 className="rd-title-hero">{slide.title}</h1>{slide.summary && <p className="rd-summary">{slide.summary}</p>}<span className="rd-cover-rule" /><p className="rd-cover-date">{COVER_DATE}</p></div><BrandOrb size={460} className="rd-cover-orb" /></div> : <><h1 className={hero ? 'rd-title-hero' : 'rd-title'}>{slide.title}</h1>{slide.summary && <p className="rd-summary">{slide.summary}</p>}</>}
+      {slide.type === 'cover' && <div className="rd-cover-bottom"><span>Privacy</span><span>Institutions</span><span>Economics</span><span>Evidence</span></div>}
       {slide.type === 'power25' && <div className="rd-company-grid">{REVIEW_POWER_25.map(player => <a className="rd-company" key={player.id} href={`https://canton.w3ai.io${player.registry}`} target="_blank" rel="noreferrer"><span className="rd-company-rank">{String(player.rank).padStart(2, '0')}</span><img src={player.logo} alt={`${player.name} logo`} /><div><h2>{player.name}</h2><p>{player.sector}</p></div></a>)}</div>}
       {slide.figure && <TechnicalFigure figure={slide.figure} />}
       {slide.points && <div className="rd-points">{slide.points.map(([title, detail], i) => <section key={`${i}-${title}`} className="rd-point"><span className="rd-point-index">{String(i + 1).padStart(2, '0')}{slide.type === 'roles' && (i === 0 ? <ShieldCheck aria-hidden="true" /> : <Network aria-hidden="true" />)}</span><h2>{title}</h2><p>{detail}</p>{slide.type === 'social' && <progress max={764} value={Number(title)} aria-label={detail} />}</section>)}</div>}

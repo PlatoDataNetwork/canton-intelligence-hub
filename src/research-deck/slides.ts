@@ -10,7 +10,7 @@ export interface ResearchSlide {
   source: string;
 }
 export const RESEARCH_SLIDES: readonly ResearchSlide[] = [
-  { type:'cover', kicker:'Canton Signals · Independent Research', title:'Canton Signals', summary:'Open Source Intelligence', source:'Based on the supplied white paper' },
+  { type:'cover', kicker:'Independent Research', title:'Canton Signals', summary:'Open Source Intelligence', source:'Based on the supplied white paper' },
   { type:'disclosure', kicker:'Read this first', title:'About this research', summary:'An independent, AI-assisted synthesis of public evidence—not an investment offering or a network audit.', points:[['Independent','Published by Infiniti Markets LLC. No named company commissioned or endorsed this research.'],['Dated evidence','Snapshots retain their original dates. Announcements are not proof of production use.'],['No investment advice','No offering, guaranteed return, custody or verified reserve backing is asserted.']], source:'Full Research Disclaimer & Important Disclosures: slide 19 · canton.w3ai.io/disclaimer' },
   { type:'pillars', kicker:'Executive thesis', title:'How Canton works', summary:'Canton connects independently operated applications without broadcasting every application’s full state to every node.', points:[['Privacy','Transaction views follow party entitlements.'],['Authorization','Contract logic and required parties govern valid actions.'],['Atomicity','Included transaction legs succeed or fail together.']], source:'Uploaded report: Executive Summary and §3 · docs.canton.network · Reviewed Dec 2, 2026' },
   { type:'players', kicker:'Institutional ecosystem', title:'Key players in the Canton ecosystem', summary:'Selected organizations and their roles, from protocol development to settlement and infrastructure. Participation does not imply that all services are live on Canton.', points:FEATURED_PLAYERS, source:'Uploaded report §17 · Relationships reviewed Dec 2, 2026 · canton.w3ai.io/registry' },
@@ -35,3 +35,4 @@ export const RESEARCH_SLIDES: readonly ResearchSlide[] = [
 export const COVER_FOOTER = 'Infiniti Markets LLC. Open Source Intelligence. canton.w3ai.io. All Rights Reserved @2026.';
 export function boundedSlide(value: number, total = RESEARCH_SLIDES.length) {  return Math.min(total, Math.max(1, Number.isFinite(value) ? Math.floor(value) : 1));
 }
+export const COVER_DATE = 'December 3, 2026';

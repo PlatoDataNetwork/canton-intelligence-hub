@@ -5,7 +5,7 @@ describe('20-slide Canton Deep Research review', () => {
   it('keeps the requested deck to exactly 20 slides', () => { expect(RESEARCH_SLIDES).toHaveLength(20); });
   it('keeps the cover copy the user asked for', () => {
     const cover = RESEARCH_SLIDES[0];
-    expect(cover?.kicker).toBe('Canton Signals · Independent Research');
+    expect(cover?.kicker).toBe('Independent Research');
     expect(cover?.summary).toBe('Open Source Intelligence');
     expect(COVER_FOOTER).toBe('Infiniti Markets LLC. Open Source Intelligence. canton.w3ai.io. All Rights Reserved @2026.');
   });
