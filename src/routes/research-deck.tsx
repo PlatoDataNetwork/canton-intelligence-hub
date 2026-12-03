@@ -3,7 +3,7 @@ import { ResearchDeck } from '@/research-deck/ResearchDeck';
 import { boundedSlide } from '@/research-deck/slides';
 
 const title = 'Canton Deep Research Deck | Canton Signals';
-const description = 'The 20-slide Canton Network deep research deck: institutions, adoption, privacy, validators, economics and CIPX, published by Infiniti Markets LLC.';
+const description = 'The 19-slide Canton Network deep research deck: institutions, adoption, privacy, validators, economics and CIPX, published by Infiniti Markets LLC.';
 export const Route = createFileRoute('/research-deck')({
   validateSearch: (search: Record<string, unknown>) => ({ slide: boundedSlide(Number(search['slide'] ?? 1)), print: search['print'] === true || search['print'] === 'true' }),
   head: () => ({ meta: [{ title }, { name:'description', content:description }, { property:'og:title', content:title }, { property:'og:description', content:description }, { property:'og:type', content:'website' }, { name:'twitter:card', content:'summary' }], links:[{ rel:'canonical', href:'https://canton.w3ai.io/research-deck' }] }),

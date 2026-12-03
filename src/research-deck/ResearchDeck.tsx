@@ -11,6 +11,8 @@ import './technical-figures.css';
 
 function Brand() { return <div className="rd-brand"><img src="/canton/orb.svg" alt="" />CantonSignals</div>; }
 
+const TOTAL = RESEARCH_SLIDES.length;
+
 export function ResearchSlideView({ slide, index }: { slide: ResearchSlide; index: number }) {
   const hero = slide.type === 'cover' || slide.type === 'contact';
   return <article className={`rd-slide rd-${slide.type}`} aria-label={`Slide ${index + 1}: ${slide.title}`}>
@@ -21,14 +23,14 @@ export function ResearchSlideView({ slide, index }: { slide: ResearchSlide; inde
       {slide.type === 'cover' && <div className="rd-cover-bottom"><span>Privacy</span><span>Institutions</span><span>Economics</span><span>Evidence</span></div>}
       {slide.type === 'power25' && <div className="rd-company-grid">{REVIEW_POWER_25.map(player => <a className="rd-company" key={player.id} href={`https://canton.w3ai.io${player.registry}`} target="_blank" rel="noreferrer"><span className="rd-company-rank">{String(player.rank).padStart(2, '0')}</span><img src={player.logo} alt={`${player.name} logo`} /><div><h2>{player.name}</h2><p>{player.sector}</p></div></a>)}</div>}
       {slide.figure && <TechnicalFigure figure={slide.figure} />}
-      {slide.points && <div className="rd-points">{slide.points.map(([title, detail], i) => <section key={`${i}-${title}`} className="rd-point"><span className="rd-point-index">{String(i + 1).padStart(2, '0')}{slide.type === 'roles' && (i === 0 ? <ShieldCheck aria-hidden="true" /> : <Network aria-hidden="true" />)}</span><h2>{title}</h2><p>{detail}</p>{slide.type === 'social' && <progress max={764} value={Number(title)} aria-label={detail} />}</section>)}</div>}
+      {slide.points && <div className="rd-points">{slide.points.map(([title, detail], i) => <section key={`${i}-${title}`} className="rd-point"><span className="rd-point-index">{String(i + 1).padStart(2, '0')}{slide.type === 'roles' && (i === 0 ? <ShieldCheck aria-hidden="true" /> : <Network aria-hidden="true" />)}</span><h2>{title}</h2><p>{detail}</p></section>)}</div>}
       {slide.type === 'basket' && <div className="rd-basket-bar" aria-label="CIPX target weights"><span>50%</span><span>40%</span><span>5%</span><span>5%</span></div>}
       {slide.type === 'roles' && <p className="rd-callout">Participant validation and shared coordination are separate layers. A validator license alone does not confer SV governance rights.</p>}
       {slide.type === 'sources' && <div className="rd-source-links"><a href="https://canton.w3ai.io/whitepapers/canton-network-ecosystem-deep-dive" target="_blank" rel="noreferrer">Read the full report ↗</a><a href="https://docs.canton.network" target="_blank" rel="noreferrer">Official Canton documentation ↗</a><a href="https://canton.foundation" target="_blank" rel="noreferrer">Canton Foundation ↗</a><a href="https://guide.canton.foundation" target="_blank" rel="noreferrer">Foundation guide ↗</a></div>}
       {slide.type === 'full-disclosure' && <div className="rd-full-disclosure">{EXPORT_DISCLOSURE.split('\n\n').map(text => <p key={text}>{text}</p>)}</div>}
       {slide.type === 'contact' && <div className="rd-contact-details"><a href="mailto:zephr@w3ai.io">zephr@w3ai.io</a><a href="https://canton.w3ai.io/">canton.w3ai.io</a><p>Corrections and rights requests: <a href="mailto:Infiniiti@w3ai.io">Infiniiti@w3ai.io</a></p><Brand /></div>}
     </div>
-    <footer className="rd-slide-footer"><span>{index === 0 ? COVER_FOOTER : <>{slide.source}<br />Information only. Not investment advice. © 2026 Infiniti Markets LLC.</>}</span><strong>{String(index + 1).padStart(2, '0')} / 20</strong></footer>
+    <footer className="rd-slide-footer"><span>{index === 0 ? COVER_FOOTER : <>{slide.source}<br />Information only. Not investment advice. © 2026 Infiniti Markets LLC.</>}</span><strong>{String(index + 1).padStart(2, '0')} / {TOTAL}</strong></footer>
   </article>;
 }
 
@@ -55,13 +57,13 @@ export function ResearchDeck({ current, print, onNavigate, published = false }: 
   const touch = useRef<{ x: number; y: number } | null>(null);
   const slide = RESEARCH_SLIDES[current - 1] ?? RESEARCH_SLIDES[0];
   useEffect(() => {
-    if (!print) document.title = `${current}/20 — ${slide?.title ?? 'Canton Deep Research'} — Canton Signals`;
+    if (!print) document.title = `${current}/${TOTAL} — ${slide?.title ?? 'Canton Deep Research'} — Canton Signals`;
     const key = (e: KeyboardEvent) => {
       if (print || (e.target instanceof HTMLElement && e.target.closest('input,textarea,select,a,button'))) return;
       if (['ArrowRight', ' ', 'PageDown'].includes(e.key)) { e.preventDefault(); onNavigate(boundedSlide(current + 1)); }
       if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); onNavigate(boundedSlide(current - 1)); }
       if (e.key === 'Home') onNavigate(1);
-      if (e.key === 'End') onNavigate(20);
+      if (e.key === 'End') onNavigate(TOTAL);
       if (e.key.toLowerCase() === 'g') setGrid(v => !v);
     };
     const change = () => setFullscreen(Boolean(document.fullscreenElement));
@@ -76,7 +78,7 @@ export function ResearchDeck({ current, print, onNavigate, published = false }: 
     {grid ? <div className="rd-grid">{RESEARCH_SLIDES.map((s, i) => <Button variant="ghost" key={s.title} className="rd-thumbnail" onClick={() => { onNavigate(i + 1); setGrid(false); }} aria-label={`Open slide ${i + 1}`}><ScaledSlide slide={s} index={i} /><span>{String(i + 1).padStart(2, '0')} · {s.title}</span></Button>)}</div> : <div ref={stage} className="rd-stage" onTouchStart={e => { const t = e.touches[0]; if (t) touch.current = { x:t.clientX, y:t.clientY }; }} onTouchEnd={e => { const t=e.changedTouches[0], start=touch.current; touch.current=null; if(t && start && Math.abs(t.clientX-start.x)>45 && Math.abs(t.clientX-start.x)>Math.abs(t.clientY-start.y)*1.4) onNavigate(boundedSlide(current+(t.clientX<start.x?1:-1))); }}>
       <ScaledSlide key={current} slide={slide} index={current - 1} />
       {fullscreen && <Button variant="ghost" size="icon" className="rd-exit" aria-label="Exit full screen" onClick={() => document.exitFullscreen()}><X /></Button>}
-      <nav className="rd-nav" aria-label="Slide navigation"><Button variant="ghost" size="icon" aria-label="Previous slide" title="Previous slide" disabled={current===1} onClick={() => onNavigate(current-1)}><ArrowLeft /></Button><span>{String(current).padStart(2,'0')} / 20</span><Button variant="ghost" size="icon" aria-label="Next slide" title="Next slide" disabled={current===20} onClick={() => onNavigate(current+1)}><ArrowRight /></Button></nav>
+      <nav className="rd-nav" aria-label="Slide navigation"><Button variant="ghost" size="icon" aria-label="Previous slide" title="Previous slide" disabled={current===1} onClick={() => onNavigate(current-1)}><ArrowLeft /></Button><span>{String(current).padStart(2,'0')} / {TOTAL}</span><Button variant="ghost" size="icon" aria-label="Next slide" title="Next slide" disabled={current===TOTAL} onClick={() => onNavigate(current+1)}><ArrowRight /></Button></nav>
     </div>}
     <div className="rd-strip">{RESEARCH_SLIDES.map((s,i) => <Button key={s.title} variant="ghost" size="sm" title={s.title} aria-label={`Slide ${i+1}`} aria-current={current===i+1 ? 'step' : undefined} onClick={() => {onNavigate(i+1);setGrid(false);}}>{String(i+1).padStart(2,'0')}</Button>)}</div>
   </main>;
