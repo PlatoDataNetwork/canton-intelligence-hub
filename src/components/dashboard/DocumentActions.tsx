@@ -22,10 +22,10 @@ function DeckPreview({ slug }: { slug: string }) {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const view = ref.current;
-    if (!view) return;
+    if (!view || slug === 'canton-network-ecosystem-deep-dive') return;
     return (window as Window & DocumentTools).CantonDeck?.render({ view, esc: escapeHtml, slug, isolated: true });
   }, [slug]);
-  return <div ref={ref} />;
+  return slug === 'canton-network-ecosystem-deep-dive' ? <iframe className="document-research-deck" src="/research-deck" title="Canton Deep Research Deck" allow="fullscreen" /> : <div ref={ref} />;
 }
 
 /** React controls mounted into the legacy paper's dedicated, otherwise empty action slot. */
@@ -64,6 +64,15 @@ export function DocumentActions({ path }: { path: string }) {
     try {
       const tools = window as Window & DocumentTools;
       if (kind === "deck") {
+        if (slug === 'canton-network-ecosystem-deep-dive') {
+          const response = await fetch('/api/public/whitepaper-pdf?slug=canton-deep-research-deck');
+          if (!response.ok) throw new Error('The deck could not be downloaded. Please try again.');
+          const url = URL.createObjectURL(await response.blob());
+          const link = document.createElement('a');
+          link.href = url; link.download = 'Canton-Deep-Research-Deck-Dark.pdf'; link.click();
+          setTimeout(() => URL.revokeObjectURL(url), 60000);
+          return;
+        }
         if (!tools.CantonDeck) throw new Error("The deck is still loading. Please try again.");
         await tools.CantonDeck.download(slug, escapeHtml, EXPORT_DISCLOSURE.split("\n\n"));
       } else {

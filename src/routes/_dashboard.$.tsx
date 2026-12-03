@@ -13,6 +13,8 @@ const KNOWN = new Set<string>([...LEGACY_PAGES, ...NATIVE_PAGES, ...Object.keys(
 export const Route = createFileRoute("/_dashboard/$")({
   beforeLoad: ({ params, location }) => {
     const splat = params._splat ?? "";
+    const researchDeck = /^whitepapers\/canton-network-ecosystem-deep-dive\/deck(?:\/(\d+))?\/?$/.exec(splat);
+    if (researchDeck) throw redirect({ href: `/research-deck?slide=${researchDeck[1] ?? '1'}`, statusCode: 301 });
     // One shared slug map handles old dashboard links, retaining story suffixes and browser state.
     const to = dashboardRedirect(splat);
     if (to) throw redirect({ href: to + location.searchStr + (location.hash ? "#" + location.hash : ""), statusCode: 301 });

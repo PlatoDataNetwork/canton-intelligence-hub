@@ -1,5 +1,10 @@
 # Roadmap
 
+## Install approved Deep Dive deck
+- [x] Change the title-slide headline to Canton Signals and supporting line to Open Source Intelligence, including the downloadable deck.
+- [x] Replace the ecosystem paper's Deck overlay and Download Deck with the approved 20-slide dark research deck; preserve old numbered deck links and other decks.
+- [x] Verify the paper-to-deck flow, actual 20-page 1.03 MB PDF download with new cover, numbered links and phone layout; all pages inspected, 16 tests pass, preview clean. Live sites receive this replacement after deployment.
+
 ## Review slides 6–11 visual redesign
 - [x] Rebuild adoption, transaction, privacy, settlement and Daml diagrams at slide scale; retain all research content and polish the validator comparison with matching icon treatments.
 - [x] Verify all six slides, phone navigation and all 20 exported pages: no clipped content or overlaps, five tests pass, preview clean; delivered revised dark review PDF v4.

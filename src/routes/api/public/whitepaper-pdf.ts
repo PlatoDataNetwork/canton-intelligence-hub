@@ -1,9 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { WP_FILES } from "@/research/whitepaper-files";
 import deckPdf from "@/assets/deck-v2/deck.pdf.asset.json";
+import researchDeckPdf from "@/assets/canton-signals-open-source-intelligence-deck.pdf.asset.json";
 
 // The interactive Deck's PDF is served through the same route.
-const EXTRA: Record<string, { path: string; name: string }> = { "cantonsignals-deck": { path: deckPdf.url, name: "CantonSignals-Deck.pdf" } };
+const EXTRA: Record<string, { path: string; name: string }> = { "cantonsignals-deck": { path: deckPdf.url, name: "CantonSignals-Deck.pdf" }, "canton-deep-research-deck": { path: researchDeckPdf.url, name: "Canton-Deep-Research-Deck-Dark.pdf" } };
 
 /* Same-origin white paper downloads.
 
