@@ -1,8 +1,14 @@
 import { describe, expect, it } from 'vitest';
-import { RESEARCH_SLIDES, boundedSlide } from '../research-deck/slides';
+import { RESEARCH_SLIDES, boundedSlide, COVER_FOOTER } from '../research-deck/slides';
 import { FEATURED_PLAYERS, REVIEW_POWER_25 } from '../research-deck/players';
 describe('20-slide Canton Deep Research review', () => {
   it('keeps the requested deck to exactly 20 slides', () => { expect(RESEARCH_SLIDES).toHaveLength(20); });
+  it('keeps the cover copy the user asked for', () => {
+    const cover = RESEARCH_SLIDES[0];
+    expect(cover?.kicker).toBe('Canton Signals · Independent Research');
+    expect(cover?.summary).toBe('Open Source Intelligence');
+    expect(COVER_FOOTER).toBe('Infiniti Markets LLC. Open Source Intelligence. canton.w3ai.io. All Rights Reserved @2026.');
+  });
   it('keeps Hypernative in Canton Power 25', () => {
     expect(REVIEW_POWER_25.some(player => player.id === 'hypernative')).toBe(true);
   });

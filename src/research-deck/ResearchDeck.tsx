@@ -3,7 +3,7 @@ import { ArrowLeft, ArrowRight, Grid2X2, Maximize, Presentation, X, ShieldCheck,
 import { Button } from '@/components/ui/button';
 import { BrandOrb } from '@/components/BrandMark';
 import { EXPORT_DISCLOSURE } from '@/lib/public-api/export-disclosure';
-import { RESEARCH_SLIDES, boundedSlide, type ResearchSlide } from './slides';
+import { RESEARCH_SLIDES, boundedSlide, COVER_FOOTER, type ResearchSlide } from './slides';
 import { REVIEW_POWER_25 } from './players';
 import { TechnicalFigure } from './TechnicalFigures';
 import './research-deck.css';
@@ -14,10 +14,10 @@ function Brand() { return <div className="rd-brand"><img src="/canton/orb.svg" a
 export function ResearchSlideView({ slide, index }: { slide: ResearchSlide; index: number }) {
   const hero = slide.type === 'cover' || slide.type === 'contact';
   return <article className={`rd-slide rd-${slide.type}`} aria-label={`Slide ${index + 1}: ${slide.title}`}>
-    <header className="rd-slide-header">{index !== 0 && <Brand />}<span>DEEP RESEARCH · DECEMBER 2026</span></header>
+    <header className="rd-slide-header">{index !== 0 && <><Brand /><span>DEEP RESEARCH · DECEMBER 2026</span></>}</header>
     <div className="rd-slide-body">
-      <p className="rd-kicker">{slide.kicker}</p>
-      {slide.type === 'cover' ? <div className="rd-cover-heading"><div><h1 className="rd-title-hero">{slide.title}</h1>{slide.summary && <p className="rd-summary">{slide.summary}</p>}</div><BrandOrb size={528} className="rd-cover-orb" /></div> : <><h1 className={hero ? 'rd-title-hero' : 'rd-title'}>{slide.title}</h1>{slide.summary && <p className="rd-summary">{slide.summary}</p>}</>}
+      {slide.type !== 'cover' && <p className="rd-kicker">{slide.kicker}</p>}
+      {slide.type === 'cover' ? <div className="rd-cover-heading"><div><p className="rd-kicker rd-cover-kicker">{slide.kicker}</p><h1 className="rd-title-hero">{slide.title}</h1>{slide.summary && <p className="rd-summary">{slide.summary}</p>}</div><BrandOrb size={528} className="rd-cover-orb" /></div> : <><h1 className={hero ? 'rd-title-hero' : 'rd-title'}>{slide.title}</h1>{slide.summary && <p className="rd-summary">{slide.summary}</p>}</>}
       {slide.type === 'cover' && <div className="rd-cover-bottom"><span>Privacy · Institutions · Economics · Evidence</span></div>}
       {slide.type === 'power25' && <div className="rd-company-grid">{REVIEW_POWER_25.map(player => <a className="rd-company" key={player.id} href={`https://canton.w3ai.io${player.registry}`} target="_blank" rel="noreferrer"><span className="rd-company-rank">{String(player.rank).padStart(2, '0')}</span><img src={player.logo} alt={`${player.name} logo`} /><div><h2>{player.name}</h2><p>{player.sector}</p></div></a>)}</div>}
       {slide.figure && <TechnicalFigure figure={slide.figure} />}
@@ -28,7 +28,7 @@ export function ResearchSlideView({ slide, index }: { slide: ResearchSlide; inde
       {slide.type === 'full-disclosure' && <div className="rd-full-disclosure">{EXPORT_DISCLOSURE.split('\n\n').map(text => <p key={text}>{text}</p>)}</div>}
       {slide.type === 'contact' && <div className="rd-contact-details"><a href="mailto:zephr@w3ai.io">zephr@w3ai.io</a><a href="https://canton.w3ai.io/">canton.w3ai.io</a><p>Corrections and rights requests: <a href="mailto:Infiniiti@w3ai.io">Infiniiti@w3ai.io</a></p><Brand /></div>}
     </div>
-    <footer className="rd-slide-footer"><span>{slide.source}<br />Information only. Not investment advice. © 2026 Infiniti Markets LLC.</span><strong>{String(index + 1).padStart(2, '0')} / 20</strong></footer>
+    <footer className="rd-slide-footer"><span>{index === 0 ? COVER_FOOTER : <>{slide.source}<br />Information only. Not investment advice. © 2026 Infiniti Markets LLC.</>}</span><strong>{String(index + 1).padStart(2, '0')} / 20</strong></footer>
   </article>;
 }
 
