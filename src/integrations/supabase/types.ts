@@ -1818,6 +1818,16 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      active_market_alerts: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          observed_at: string
+          observed_count: number
+          observed_value: number
+          rule: string
+          severity: string
+        }[]
+      }
       api_consume: {
         Args: { _key_hash: string }
         Returns: {
