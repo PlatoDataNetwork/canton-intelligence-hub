@@ -7,6 +7,8 @@ import teaserVideo from "@/assets/canton-signals-intro-1080.mp4.asset.json";
 import deepDiveVideo from "@/assets/canton-deepdive.mp4.asset.json";
 import { EXPORT_DISCLOSURE } from "@/lib/public-api/export-disclosure";
 import "./document-actions.css";
+import { ResearchDeck } from "@/research-deck/ResearchDeck";
+import { downloadDeckMarkdown } from "@/research-deck/deck-markdown";
 
 type PdfDocument = { title: string; kicker: string; subtitle: string; meta: string[]; body: string; disclaimer: boolean; reportCover?: boolean; frontMatter?: string; dark?: boolean };
 type DocumentTools = {
@@ -20,12 +22,13 @@ const escapeHtml = (text: string) => text.replace(/[&<>"']/g, (char) => ({ "&": 
 
 function DeckPreview({ slug }: { slug: string }) {
   const ref = useRef<HTMLDivElement>(null);
+  const [slide, setSlide] = useState(1);
   useEffect(() => {
     const view = ref.current;
     if (!view || slug === 'canton-network-ecosystem-deep-dive') return;
     return (window as Window & DocumentTools).CantonDeck?.render({ view, esc: escapeHtml, slug, isolated: true });
   }, [slug]);
-  return slug === 'canton-network-ecosystem-deep-dive' ? <iframe className="document-research-deck" src="/research-deck" title="Canton Deep Research Deck" allow="fullscreen" /> : <div ref={ref} />;
+  return slug === 'canton-network-ecosystem-deep-dive' ? <div className="document-research-deck"><ResearchDeck current={slide} print={false} published onNavigate={setSlide} /></div> : <div ref={ref} />;
 }
 
 /** React controls mounted into the legacy paper's dedicated, otherwise empty action slot. */
@@ -102,14 +105,15 @@ export function DocumentActions({ path }: { path: string }) {
       <Button variant="outline" className="document-action" onClick={() => setOpen("deck")}>Deck</Button>
       <Button variant="outline" className="document-action" title="Download the dark white paper" disabled={!!busy} onClick={() => void download("paper")}>{busy === "paper" ? "Preparing…" : "Download WP"}</Button>
       <Button variant="outline" className="document-action" title="Download the dark deck" disabled={!!busy} onClick={() => void download("deck")}>{busy === "deck" ? "Preparing…" : "Download Deck"}</Button>
+      {slug === 'canton-network-ecosystem-deep-dive' && <Button variant="outline" className="document-action" title="Download the deck as Markdown" onClick={downloadDeckMarkdown}>Download .md</Button>}
       <Button variant="outline" className="document-action" onClick={() => setOpen("teaser")}>Video Teaser</Button>
       <Button variant="outline" className="document-action" onClick={() => setOpen("deepdive")}>Video Deep Dive</Button>
       {error && <p className="document-action-note" role="alert">{error}</p>}
     </div>, slot)}
     <Dialog open={open === "paper" || open === "deck"} onOpenChange={(value) => { if (!value) setOpen(null); }}>
       <DialogContent className="document-dialog" aria-describedby={undefined}>
-        <DialogTitle className="document-dialog-heading">{open === "deck" ? "Canton Signals — Ecosystem Deck" : "Canton Signals — White Paper"}</DialogTitle>
-        <div className="document-dialog-scroll ci-host">
+        <DialogTitle className="document-dialog-heading">{open === "deck" ? "Canton Deep Research Deck" : "Canton Signals — White Paper"}</DialogTitle>
+        <div className={open === "deck" && slug === "canton-network-ecosystem-deep-dive" ? "document-dialog-scroll" : "document-dialog-scroll ci-host"}>
           {open === "deck" ? <DeckPreview slug={slug} /> : <div onClick={event => {
             const target = event.target;
             if (!(target instanceof Element)) return;

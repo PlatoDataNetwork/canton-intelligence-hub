@@ -26,4 +26,5 @@
   .document-dialog-scroll { padding:16px; }
   .document-dialog-scroll .wp-cover { padding:22px; }
   .document-dialog-scroll .dk-slide h2 { max-width:100%; }
-}
+}.document-research-deck{overflow:auto;height:100%}
+.document-research-deck .rd-preview{min-height:0}

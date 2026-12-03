@@ -21,3 +21,5 @@
 .rd-scaled{-webkit-transform:scale(var(--rd-scale,0));will-change:transform}
 .rd-stage:fullscreen>.rd-slide-holder{height:100%;aspect-ratio:auto}
 @media(max-width:720px){.rd-stage{height:auto;padding-bottom:65px}}
+.rd-download{gap:6px;font-size:13px}
+@media(max-width:720px){.rd-download{padding:0 6px;font-size:12px}.rd-toolbar .rd-brand{font-size:15px}}
