@@ -81,4 +81,4 @@ use the editor.
 - Site search (header box + /app/search) queries the Algolia "canton" index from the browser with a search-only key (src/lib/algolia.ts); re-index offline with scripts/algolia-sync.mjs after registry, research or intel-snapshot refreshes.
 - Public v1 API: see src/lib/public-api/AGENTS.md.
 
-- External (Vercel) deploys proxy `/__l5e/*` to the Lovable-hosted app via `vercel.json` rewrites, because Lovable Assets URLs are relative and only Lovable hosting serves them.
+- Vercel deploys proxy `/__l5e/*` to Lovable via `vercel.json` (asset URLs are relative).
