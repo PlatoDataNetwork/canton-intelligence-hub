@@ -531,6 +531,37 @@ export type Database = {
           },
         ]
       }
+      crawler_visits: {
+        Row: {
+          crawler: string
+          day: string
+          first_seen: string
+          hits: number
+          last_seen: string
+          last_status: number
+          path: string
+        }
+        ComputedFields: never
+        Insert: {
+          crawler: string
+          day?: string
+          first_seen?: string
+          hits?: number
+          last_seen?: string
+          last_status?: number
+          path: string
+        }
+        Update: {
+          crawler?: string
+          day?: string
+          first_seen?: string
+          hits?: number
+          last_seen?: string
+          last_status?: number
+          path?: string
+        }
+        Relationships: []
+      }
       dashboard_docs: {
         Row: {
           collection: string
@@ -1808,6 +1839,7 @@ export type Database = {
         }
         Returns: number
       }
+      crawler_visit_stats: { Args: { p_days?: number }; Returns: Json }
       feed_articles_sync: {
         Args: { _after: string; _limit: number; _since: string }
         Returns: {
@@ -1849,6 +1881,10 @@ export type Database = {
           p_question: string
           p_sources: Json
         }
+        Returns: undefined
+      }
+      log_crawler_visit: {
+        Args: { p_crawler: string; p_path: string; p_status: number }
         Returns: undefined
       }
       open_cipx_voucher: { Args: { _project_id: string }; Returns: Json }

@@ -330,6 +330,13 @@
       "when": 1796212510428,
       "tag": "0046_unique_feed_titles",
       "breakpoints": true
+    },
+    {
+      "idx": 47,
+      "version": "7",
+      "when": 1796298728270,
+      "tag": "0047_crawler_visits",
+      "breakpoints": true
     }
   ]
 }
