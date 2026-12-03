@@ -25,6 +25,7 @@ import { Route as IntelligencePreviewRouteImport } from './routes/intelligence-p
 import { Route as McpRouteImport } from './routes/mcp'
 import { Route as ProjectsRouteImport } from './routes/projects'
 import { Route as ProposalRouteImport } from './routes/proposal'
+import { Route as ResearchDeckPreviewRouteImport } from './routes/research-deck-preview'
 import { Route as RssDotxmlRouteImport } from './routes/rss[.]xml'
 import { Route as SignalWaveRouteImport } from './routes/signal-wave'
 import { Route as SitemapFeedDotxmlRouteImport } from './routes/sitemap-feed[.]xml'
@@ -242,6 +243,11 @@ const ProjectsRoute = ProjectsRouteImport.update({
 const ProposalRoute = ProposalRouteImport.update({
   id: '/proposal',
   path: '/proposal',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResearchDeckPreviewRoute = ResearchDeckPreviewRouteImport.update({
+  id: '/research-deck-preview',
+  path: '/research-deck-preview',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RssDotxmlRoute = RssDotxmlRouteImport.update({
@@ -991,6 +997,7 @@ export interface FileRoutesByFullPath {
   '/mcp': typeof McpRoute
   '/projects': typeof ProjectsRouteWithChildren
   '/proposal': typeof ProposalRoute
+  '/research-deck-preview': typeof ResearchDeckPreviewRoute
   '/rss.xml': typeof RssDotxmlRoute
   '/signal-wave': typeof SignalWaveRoute
   '/sitemap-feed.xml': typeof SitemapFeedDotxmlRoute
@@ -1146,6 +1153,7 @@ export interface FileRoutesByTo {
   '/intelligence-preview': typeof IntelligencePreviewRoute
   '/mcp': typeof McpRoute
   '/proposal': typeof ProposalRoute
+  '/research-deck-preview': typeof ResearchDeckPreviewRoute
   '/rss.xml': typeof RssDotxmlRoute
   '/signal-wave': typeof SignalWaveRoute
   '/sitemap-feed.xml': typeof SitemapFeedDotxmlRoute
@@ -1304,6 +1312,7 @@ export interface FileRoutesById {
   '/mcp': typeof McpRoute
   '/projects': typeof ProjectsRouteWithChildren
   '/proposal': typeof ProposalRoute
+  '/research-deck-preview': typeof ResearchDeckPreviewRoute
   '/rss.xml': typeof RssDotxmlRoute
   '/signal-wave': typeof SignalWaveRoute
   '/sitemap-feed.xml': typeof SitemapFeedDotxmlRoute
@@ -1462,6 +1471,7 @@ export interface FileRouteTypes {
     | '/mcp'
     | '/projects'
     | '/proposal'
+    | '/research-deck-preview'
     | '/rss.xml'
     | '/signal-wave'
     | '/sitemap-feed.xml'
@@ -1617,6 +1627,7 @@ export interface FileRouteTypes {
     | '/intelligence-preview'
     | '/mcp'
     | '/proposal'
+    | '/research-deck-preview'
     | '/rss.xml'
     | '/signal-wave'
     | '/sitemap-feed.xml'
@@ -1774,6 +1785,7 @@ export interface FileRouteTypes {
     | '/mcp'
     | '/projects'
     | '/proposal'
+    | '/research-deck-preview'
     | '/rss.xml'
     | '/signal-wave'
     | '/sitemap-feed.xml'
@@ -1932,6 +1944,7 @@ export interface RootRouteChildren {
   McpRoute: typeof McpRoute
   ProjectsRoute: typeof ProjectsRouteWithChildren
   ProposalRoute: typeof ProposalRoute
+  ResearchDeckPreviewRoute: typeof ResearchDeckPreviewRoute
   RssDotxmlRoute: typeof RssDotxmlRoute
   SignalWaveRoute: typeof SignalWaveRoute
   SitemapFeedDotxmlRoute: typeof SitemapFeedDotxmlRoute
@@ -2135,6 +2148,13 @@ declare module '@tanstack/react-router' {
       path: '/proposal'
       fullPath: '/proposal'
       preLoaderRoute: typeof ProposalRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/research-deck-preview': {
+      id: '/research-deck-preview'
+      path: '/research-deck-preview'
+      fullPath: '/research-deck-preview'
+      preLoaderRoute: typeof ResearchDeckPreviewRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/rss.xml': {
@@ -3250,6 +3270,7 @@ const rootRouteChildren: RootRouteChildren = {
   McpRoute: McpRoute,
   ProjectsRoute: ProjectsRouteWithChildren,
   ProposalRoute: ProposalRoute,
+  ResearchDeckPreviewRoute: ResearchDeckPreviewRoute,
   RssDotxmlRoute: RssDotxmlRoute,
   SignalWaveRoute: SignalWaveRoute,
   SitemapFeedDotxmlRoute: SitemapFeedDotxmlRoute,

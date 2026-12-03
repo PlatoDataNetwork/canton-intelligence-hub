@@ -112,6 +112,14 @@
 }
 
 :root {
+  --rd-background: var(--overview-background);
+  --rd-foreground: var(--overview-foreground);
+  --rd-muted: var(--overview-muted);
+  --rd-line: var(--overview-border);
+  --rd-surface: var(--overview-surface);
+  --rd-accent: var(--overview-lime);
+  --rd-cyan: oklch(0.8 0.14 215);
+  --rd-amber: oklch(0.81 0.16 80);
   --document-dark: #111113;
   --document-grey: #b4b4ba;
   --document-line: #2e2e34;

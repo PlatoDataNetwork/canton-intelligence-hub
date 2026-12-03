@@ -1,5 +1,9 @@
 # Roadmap
 
+## Canton Deep Research 20-slide preview
+- [x] Build an isolated branded review deck from the uploaded report, with dated evidence, cover, full disclaimer and contact; current published decks unchanged.
+- [x] Verify all 20 slides on desktop and phone, navigation and reload; correct slide-transition and print issues, inspect every final PDF page and deliver the 20-page dark review PDF (0.49 MB).
+
 ## Report disclaimer and contents navigation
 - [x] Added full shared disclaimer before contents online, in overlay and PDF; preserved closing export disclosure.
 - [x] Matched contents to body text, added section and return links online/overlay and embedded PDF links; desktop/phone flows passed, actual 43-page PDF has cover page 1, full disclaimer page 2, contents page 3.
