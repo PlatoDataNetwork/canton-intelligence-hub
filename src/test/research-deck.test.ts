@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { RESEARCH_SLIDES, boundedSlide, COVER_FOOTER } from '../research-deck/slides';
+import { RESEARCH_SLIDES, boundedSlide, COVER_FOOTER, COVER_TOPICS } from '../research-deck/slides';
 import { FEATURED_PLAYERS, REVIEW_POWER_25 } from '../research-deck/players';
 describe('19-slide Canton Deep Research review', () => {
   it('keeps the requested deck to exactly 19 slides', () => { expect(RESEARCH_SLIDES).toHaveLength(19); });
@@ -11,6 +11,7 @@ describe('19-slide Canton Deep Research review', () => {
     expect(cover?.kicker).toBe('Independent Research');
     expect(cover?.summary).toBe('Open Source Intelligence');
     expect(COVER_FOOTER).toBe('Infiniti Markets LLC. Open Source Intelligence. canton.w3ai.io. All Rights Reserved @2026.');
+    expect(COVER_TOPICS).toEqual(['Privacy', 'Open Source', 'Innovations', 'Economics']);
   });
   it('keeps Hypernative in Canton Power 25', () => {
     expect(REVIEW_POWER_25.some(player => player.id === 'hypernative')).toBe(true);

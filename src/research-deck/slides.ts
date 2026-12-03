@@ -35,3 +35,5 @@ export const COVER_FOOTER = 'Infiniti Markets LLC. Open Source Intelligence. can
 export function boundedSlide(value: number, total = RESEARCH_SLIDES.length) {  return Math.min(total, Math.max(1, Number.isFinite(value) ? Math.floor(value) : 1));
 }
 export const COVER_DATE = 'December 3, 2026';
+/** Topic words shown in the deck cover's bottom row. */
+export const COVER_TOPICS = ['Privacy', 'Open Source', 'Innovations', 'Economics'];

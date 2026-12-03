@@ -3,7 +3,7 @@ import { ArrowLeft, ArrowRight, Grid2X2, Maximize, Presentation, X, ShieldCheck,
 import { Button } from '@/components/ui/button';
 import { BrandOrb } from '@/components/BrandMark';
 import { EXPORT_DISCLOSURE } from '@/lib/public-api/export-disclosure';
-import { RESEARCH_SLIDES, boundedSlide, COVER_FOOTER, COVER_DATE, type ResearchSlide } from './slides';
+import { RESEARCH_SLIDES, boundedSlide, COVER_FOOTER, COVER_DATE, COVER_TOPICS, type ResearchSlide } from './slides';
 import { REVIEW_POWER_25 } from './players';
 import { TechnicalFigure } from './TechnicalFigures';
 import './research-deck.css';
@@ -20,7 +20,7 @@ export function ResearchSlideView({ slide, index }: { slide: ResearchSlide; inde
     <div className="rd-slide-body">
       {slide.type !== 'cover' && <p className="rd-kicker">{slide.kicker}</p>}
       {slide.type === 'cover' ? <div className="rd-cover-heading"><div><p className="rd-kicker rd-cover-kicker">{slide.kicker}</p><h1 className="rd-title-hero">{slide.title}</h1>{slide.summary && <p className="rd-summary">{slide.summary}</p>}<span className="rd-cover-rule" /><p className="rd-cover-date">{COVER_DATE}</p></div><BrandOrb size={460} className="rd-cover-orb" /></div> : <><h1 className={hero ? 'rd-title-hero' : 'rd-title'}>{slide.title}</h1>{slide.summary && <p className="rd-summary">{slide.summary}</p>}</>}
-      {slide.type === 'cover' && <div className="rd-cover-bottom"><span>Privacy</span><span>Institutions</span><span>Economics</span><span>Evidence</span></div>}
+      {slide.type === 'cover' && <div className="rd-cover-bottom">{COVER_TOPICS.map(topic => <span key={topic}>{topic}</span>)}</div>}
       {slide.type === 'power25' && <div className="rd-company-grid">{REVIEW_POWER_25.map(player => <a className="rd-company" key={player.id} href={`https://canton.w3ai.io${player.registry}`} target="_blank" rel="noreferrer"><span className="rd-company-rank">{String(player.rank).padStart(2, '0')}</span><img src={player.logo} alt={`${player.name} logo`} /><div><h2>{player.name}</h2><p>{player.sector}</p></div></a>)}</div>}
       {slide.figure && <TechnicalFigure figure={slide.figure} />}
       {slide.type === 'rewards' && <div className="rd-rw"><div className="rd-rw-eq" aria-label="Operator net economics"><section className="rd-rw-in"><span>Income</span><h2>Eligible rewards</h2><p>Minted for approved activity</p></section><b>+</b><section className="rd-rw-in"><span>Income</span><h2>Service income</h2><p>Fees from apps and clients</p></section><b>−</b><section className="rd-rw-out"><span>Costs</span><h2>Operating costs</h2><p>Infrastructure, traffic, operations, sharing</p></section><b>=</b><section className="rd-rw-net"><span>Result</span><h2>Net economics</h2><p>Realized, not guaranteed</p></section></div><div className="rd-rw-facts">{slide.points?.slice(0, 3).map(([v, d]) => <section key={v}><h2>{v}</h2><p>{d}</p></section>)}</div></div>}
