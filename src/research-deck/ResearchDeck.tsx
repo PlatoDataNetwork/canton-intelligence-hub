@@ -1,10 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowLeft, ArrowRight, Grid2X2, Maximize, Presentation, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Grid2X2, Maximize, Presentation, X, ShieldCheck, Network } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { EXPORT_DISCLOSURE } from '@/lib/public-api/export-disclosure';
 import { RESEARCH_SLIDES, boundedSlide, type ResearchSlide } from './slides';
 import { REVIEW_POWER_25 } from './players';
+import { TechnicalFigure } from './TechnicalFigures';
 import './research-deck.css';
+import './technical-figures.css';
 
 function Brand() { return <div className="rd-brand"><img src="/canton/orb.svg" alt="" />CantonSignals</div>; }
 
@@ -18,8 +20,8 @@ export function ResearchSlideView({ slide, index }: { slide: ResearchSlide; inde
       {slide.summary && <p className="rd-summary">{slide.summary}</p>}
       {slide.type === 'cover' && <div className="rd-cover-bottom"><span>Privacy · Institutions · Economics · Evidence</span><strong>Updated December 2, 2026</strong><span>20-slide research edition · Prepared December 3, 2026</span><img src="/canton/orb.svg" alt="Canton Signals orb" /></div>}
       {slide.type === 'power25' && <div className="rd-company-grid">{REVIEW_POWER_25.map(player => <a className="rd-company" key={player.id} href={`https://canton.w3ai.io${player.registry}`} target="_blank" rel="noreferrer"><span className="rd-company-rank">{String(player.rank).padStart(2, '0')}</span><img src={player.logo} alt={`${player.name} logo`} /><div><h2>{player.name}</h2><p>{player.sector}</p></div></a>)}</div>}
-      {slide.figure && <img className="rd-figure" src={`/canton/figures/${slide.figure}`} alt={slide.title} />}
-      {slide.points && <div className="rd-points">{slide.points.map(([title, detail], i) => <section key={`${i}-${title}`} className="rd-point"><span className="rd-point-index">{String(i + 1).padStart(2, '0')}</span><h2>{title}</h2><p>{detail}</p>{slide.type === 'social' && <progress max={764} value={Number(title)} aria-label={detail} />}</section>)}</div>}
+      {slide.figure && <TechnicalFigure figure={slide.figure} />}
+      {slide.points && <div className="rd-points">{slide.points.map(([title, detail], i) => <section key={`${i}-${title}`} className="rd-point"><span className="rd-point-index">{String(i + 1).padStart(2, '0')}{slide.type === 'roles' && (i === 0 ? <ShieldCheck aria-hidden="true" /> : <Network aria-hidden="true" />)}</span><h2>{title}</h2><p>{detail}</p>{slide.type === 'social' && <progress max={764} value={Number(title)} aria-label={detail} />}</section>)}</div>}
       {slide.type === 'basket' && <div className="rd-basket-bar" aria-label="CIPX target weights"><span>50%</span><span>40%</span><span>5%</span><span>5%</span></div>}
       {slide.type === 'roles' && <p className="rd-callout">Participant validation and shared coordination are separate layers. A validator license alone does not confer SV governance rights.</p>}
       {slide.type === 'sources' && <div className="rd-source-links"><a href="https://canton.w3ai.io/whitepapers/canton-network-ecosystem-deep-dive" target="_blank" rel="noreferrer">Read the full report ↗</a><a href="https://docs.canton.network" target="_blank" rel="noreferrer">Official Canton documentation ↗</a><a href="https://canton.foundation" target="_blank" rel="noreferrer">Canton Foundation ↗</a><a href="https://guide.canton.foundation" target="_blank" rel="noreferrer">Foundation guide ↗</a></div>}

@@ -1,5 +1,9 @@
 # Roadmap
 
+## Review slides 6–11 visual redesign
+- [x] Rebuild adoption, transaction, privacy, settlement and Daml diagrams at slide scale; retain all research content and polish the validator comparison with matching icon treatments.
+- [x] Verify all six slides, phone navigation and all 20 exported pages: no clipped content or overlaps, five tests pass, preview clean; delivered revised dark review PDF v4.
+
 ## Review deck editorial update
 - [x] Use plain-language titles, remove Hypernative from the separate featured players slide, and add Broadridge, Euroclear and Chainlink to the eight-player slide.
 - [x] Add a complete Power 25 company-logo slide; preserve 20 pages by replacing the standalone sources slide (references remain in footers). All slides and PDF pages inspected, 25 logos loaded, no overlaps or phone overflow, five tests pass; revised review PDF provided.
