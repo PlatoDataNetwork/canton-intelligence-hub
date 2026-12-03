@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { useMemo, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { CrawlerVisits } from "./CrawlerVisits";
 import type { BotricBundle } from "./botric.functions";
 import { PURPOSE_LABEL, countLocs, engineAccess, parseRobots, sitemapChildren, sitemapKind, type Access, type Purpose } from "./geo-crawlers";
 
@@ -180,7 +181,9 @@ export function GeoTab({ d }: { d: BotricBundle }) {
         </tbody></table></div>
       </section>
 
-      <section className="seo-card">
+      <CrawlerVisits />
+
+    <section className="seo-card">
         <h3>What engines can discover<small>{files.length ? `${fmt(urls)} addresses` : mapQ.isLoading ? "counting…" : "unavailable"}</small></h3>
         <div className="net-stack geo-stack">{kinds.map((k, i) => <i key={k.k} className={PAL[(i + 2) % PAL.length]} style={{ flexGrow: Math.max(k.n, urls * 0.02) }} title={`${k.k}: ${fmt(k.n)}`} />)}</div>
         <div className="seo-list geo-kinds">{kinds.map((k, i) => <div key={k.k} className="net-proj"><span>{k.k}</span><div className="bar"><i className={PAL[(i + 2) % PAL.length]} style={{ width: `${(k.n / Math.max(1, ...kinds.map((x) => x.n))) * 100}%` }} /></div><b>{fmt(k.n)}</b></div>)}</div>

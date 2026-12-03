@@ -109,6 +109,7 @@ import { Route as ApiPublicChatRouteImport } from './routes/api/public/chat'
 import { Route as ApiPublicCipCompareRouteImport } from './routes/api/public/cip-compare'
 import { Route as ApiPublicCipPortfolioRouteImport } from './routes/api/public/cip-portfolio'
 import { Route as ApiPublicCipSyncRouteImport } from './routes/api/public/cip-sync'
+import { Route as ApiPublicCrawlerVisitsRouteImport } from './routes/api/public/crawler-visits'
 import { Route as ApiPublicExplorerRouteImport } from './routes/api/public/explorer'
 import { Route as ApiPublicFeedItemsRouteImport } from './routes/api/public/feed-items'
 import { Route as ApiPublicFeedRewriteRouteImport } from './routes/api/public/feed-rewrite'
@@ -679,6 +680,11 @@ const ApiPublicCipSyncRoute = ApiPublicCipSyncRouteImport.update({
   path: '/api/public/cip-sync',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicCrawlerVisitsRoute = ApiPublicCrawlerVisitsRouteImport.update({
+  id: '/api/public/crawler-visits',
+  path: '/api/public/crawler-visits',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicExplorerRoute = ApiPublicExplorerRouteImport.update({
   id: '/api/public/explorer',
   path: '/api/public/explorer',
@@ -1077,6 +1083,7 @@ export interface FileRoutesByFullPath {
   '/api/public/cip-compare': typeof ApiPublicCipCompareRoute
   '/api/public/cip-portfolio': typeof ApiPublicCipPortfolioRoute
   '/api/public/cip-sync': typeof ApiPublicCipSyncRoute
+  '/api/public/crawler-visits': typeof ApiPublicCrawlerVisitsRoute
   '/api/public/explorer': typeof ApiPublicExplorerRoute
   '/api/public/feed-items': typeof ApiPublicFeedItemsRoute
   '/api/public/feed-rewrite': typeof ApiPublicFeedRewriteRoute
@@ -1234,6 +1241,7 @@ export interface FileRoutesByTo {
   '/api/public/cip-compare': typeof ApiPublicCipCompareRoute
   '/api/public/cip-portfolio': typeof ApiPublicCipPortfolioRoute
   '/api/public/cip-sync': typeof ApiPublicCipSyncRoute
+  '/api/public/crawler-visits': typeof ApiPublicCrawlerVisitsRoute
   '/api/public/explorer': typeof ApiPublicExplorerRoute
   '/api/public/feed-items': typeof ApiPublicFeedItemsRoute
   '/api/public/feed-rewrite': typeof ApiPublicFeedRewriteRoute
@@ -1394,6 +1402,7 @@ export interface FileRoutesById {
   '/api/public/cip-compare': typeof ApiPublicCipCompareRoute
   '/api/public/cip-portfolio': typeof ApiPublicCipPortfolioRoute
   '/api/public/cip-sync': typeof ApiPublicCipSyncRoute
+  '/api/public/crawler-visits': typeof ApiPublicCrawlerVisitsRoute
   '/api/public/explorer': typeof ApiPublicExplorerRoute
   '/api/public/feed-items': typeof ApiPublicFeedItemsRoute
   '/api/public/feed-rewrite': typeof ApiPublicFeedRewriteRoute
@@ -1554,6 +1563,7 @@ export interface FileRouteTypes {
     | '/api/public/cip-compare'
     | '/api/public/cip-portfolio'
     | '/api/public/cip-sync'
+    | '/api/public/crawler-visits'
     | '/api/public/explorer'
     | '/api/public/feed-items'
     | '/api/public/feed-rewrite'
@@ -1711,6 +1721,7 @@ export interface FileRouteTypes {
     | '/api/public/cip-compare'
     | '/api/public/cip-portfolio'
     | '/api/public/cip-sync'
+    | '/api/public/crawler-visits'
     | '/api/public/explorer'
     | '/api/public/feed-items'
     | '/api/public/feed-rewrite'
@@ -1870,6 +1881,7 @@ export interface FileRouteTypes {
     | '/api/public/cip-compare'
     | '/api/public/cip-portfolio'
     | '/api/public/cip-sync'
+    | '/api/public/crawler-visits'
     | '/api/public/explorer'
     | '/api/public/feed-items'
     | '/api/public/feed-rewrite'
@@ -1990,6 +2002,7 @@ export interface RootRouteChildren {
   ApiPublicCipCompareRoute: typeof ApiPublicCipCompareRoute
   ApiPublicCipPortfolioRoute: typeof ApiPublicCipPortfolioRoute
   ApiPublicCipSyncRoute: typeof ApiPublicCipSyncRoute
+  ApiPublicCrawlerVisitsRoute: typeof ApiPublicCrawlerVisitsRoute
   ApiPublicExplorerRoute: typeof ApiPublicExplorerRoute
   ApiPublicFeedItemsRoute: typeof ApiPublicFeedItemsRoute
   ApiPublicFeedRewriteRoute: typeof ApiPublicFeedRewriteRoute
@@ -2751,6 +2764,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicCipSyncRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/crawler-visits': {
+      id: '/api/public/crawler-visits'
+      path: '/api/public/crawler-visits'
+      fullPath: '/api/public/crawler-visits'
+      preLoaderRoute: typeof ApiPublicCrawlerVisitsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/explorer': {
       id: '/api/public/explorer'
       path: '/api/public/explorer'
@@ -3325,6 +3345,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicCipCompareRoute: ApiPublicCipCompareRoute,
   ApiPublicCipPortfolioRoute: ApiPublicCipPortfolioRoute,
   ApiPublicCipSyncRoute: ApiPublicCipSyncRoute,
+  ApiPublicCrawlerVisitsRoute: ApiPublicCrawlerVisitsRoute,
   ApiPublicExplorerRoute: ApiPublicExplorerRoute,
   ApiPublicFeedItemsRoute: ApiPublicFeedItemsRoute,
   ApiPublicFeedRewriteRoute: ApiPublicFeedRewriteRoute,

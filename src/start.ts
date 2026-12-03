@@ -41,6 +41,16 @@ const securityHeadersMiddleware = createMiddleware().server(async ({ next, reque
   }
 });
 
+// Records page reads by catalogued AI and search crawlers for the GEO tab. Everyone else passes straight through.
+const crawlerVisitMiddleware = createMiddleware().server(async ({ next, request }) => {
+  const result = await next();
+  if (request.headers.get("user-agent")) {
+    const { recordCrawlerVisit } = await import("./seo/crawler-log.server");
+    await recordCrawlerVisit(request, result.response.status);
+  }
+  return result;
+});
+
 // Start installs this automatically when src/start.ts is absent; defining the
 // file opts out, so re-add it explicitly to keep server functions protected
 // from cross-site requests.
@@ -64,6 +74,6 @@ const attachAuth = createMiddleware({ type: "function" }).client(async ({ next }
 });
 
 export const startInstance = createStart(() => ({
-  requestMiddleware: [errorMiddleware, csrfMiddleware, securityHeadersMiddleware],
+  requestMiddleware: [errorMiddleware, csrfMiddleware, crawlerVisitMiddleware, securityHeadersMiddleware],
   functionMiddleware: [attachAuth],
 }));
