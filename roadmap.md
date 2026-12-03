@@ -1,8 +1,9 @@
 # Roadmap
 
 ## Review deck editorial update
-- [x] Use plain-language titles, remove Hypernative from this review deck, and add Broadridge, Euroclear and Chainlink to the eight-player slide.
-- [x] Add a complete Power 25 company-logo slide with Nasdaq replacing Hypernative; preserve 20 pages by replacing the standalone sources slide (references remain in footers). All slides and PDF pages inspected, 25 logos loaded, no overlaps or phone overflow, five tests pass; revised review PDF provided.
+- [x] Use plain-language titles, remove Hypernative from the separate featured players slide, and add Broadridge, Euroclear and Chainlink to the eight-player slide.
+- [x] Add a complete Power 25 company-logo slide; preserve 20 pages by replacing the standalone sources slide (references remain in footers). All slides and PDF pages inspected, 25 logos loaded, no overlaps or phone overflow, five tests pass; revised review PDF provided.
+- [x] Restore Hypernative in Power 25 as requested; verified its logo and Registry link, all 20 PDF pages, five tests and clean preview; updated review PDF v3.
 
 ## Canton Deep Research 20-slide preview
 - [x] Build an isolated branded review deck from the uploaded report, with dated evidence, cover, full disclaimer and contact; current published decks unchanged.

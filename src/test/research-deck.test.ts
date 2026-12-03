@@ -3,8 +3,8 @@ import { RESEARCH_SLIDES, boundedSlide } from '../research-deck/slides';
 import { FEATURED_PLAYERS, REVIEW_POWER_25 } from '../research-deck/players';
 describe('20-slide Canton Deep Research review', () => {
   it('keeps the requested deck to exactly 20 slides', () => { expect(RESEARCH_SLIDES).toHaveLength(20); });
-  it('excludes Hypernative from the review roster', () => {
-    expect(REVIEW_POWER_25.some(player => player.id === 'hypernative')).toBe(false);
+  it('keeps Hypernative in Canton Power 25', () => {
+    expect(REVIEW_POWER_25.some(player => player.id === 'hypernative')).toBe(true);
   });
   it('includes 25 distinct players in Power 25', () => {
     expect(REVIEW_POWER_25).toHaveLength(25);
