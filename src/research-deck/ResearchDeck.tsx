@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowRight, Grid2X2, Maximize, Presentation, X } from 'lucid
 import { Button } from '@/components/ui/button';
 import { EXPORT_DISCLOSURE } from '@/lib/public-api/export-disclosure';
 import { RESEARCH_SLIDES, boundedSlide, type ResearchSlide } from './slides';
+import { REVIEW_POWER_25 } from './players';
 import './research-deck.css';
 
 function Brand() { return <div className="rd-brand"><img src="/canton/orb.svg" alt="" />CantonSignals</div>; }
@@ -16,6 +17,7 @@ export function ResearchSlideView({ slide, index }: { slide: ResearchSlide; inde
       <h1 className={hero ? 'rd-title-hero' : 'rd-title'}>{slide.title}</h1>
       {slide.summary && <p className="rd-summary">{slide.summary}</p>}
       {slide.type === 'cover' && <div className="rd-cover-bottom"><span>Privacy · Institutions · Economics · Evidence</span><strong>Updated December 2, 2026</strong><span>20-slide research edition · Prepared December 3, 2026</span><img src="/canton/orb.svg" alt="Canton Signals orb" /></div>}
+      {slide.type === 'power25' && <div className="rd-company-grid">{REVIEW_POWER_25.map(player => <a className="rd-company" key={player.id} href={`https://canton.w3ai.io${player.registry}`} target="_blank" rel="noreferrer"><span className="rd-company-rank">{String(player.rank).padStart(2, '0')}</span><img src={player.logo} alt={`${player.name} logo`} /><div><h2>{player.name}</h2><p>{player.sector}</p></div></a>)}</div>}
       {slide.figure && <img className="rd-figure" src={`/canton/figures/${slide.figure}`} alt={slide.title} />}
       {slide.points && <div className="rd-points">{slide.points.map(([title, detail], i) => <section key={`${i}-${title}`} className="rd-point"><span className="rd-point-index">{String(i + 1).padStart(2, '0')}</span><h2>{title}</h2><p>{detail}</p>{slide.type === 'social' && <progress max={764} value={Number(title)} aria-label={detail} />}</section>)}</div>}
       {slide.type === 'basket' && <div className="rd-basket-bar" aria-label="CIPX target weights"><span>50%</span><span>40%</span><span>5%</span><span>5%</span></div>}
