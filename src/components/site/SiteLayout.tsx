@@ -14,6 +14,7 @@ import "@/agent/agent.css";
 import { useScrollMotion } from "@/components/site/useScrollMotion";
 import { Button } from "@/components/ui/button";
 import { MOBILE_HEADER_ACTIONS } from "@/components/mobile/mobile-navigation";
+import { MAIN_MENU_LINKS, MENU_TRAY_LINKS } from "@/components/site/menu-navigation";
 
 const HEADER_LINKS = [
   { to: "/about", label: "About" },
@@ -94,16 +95,12 @@ export function SiteLayout({ children, initialVideo = false, onVideoClose, video
               <div onClick={(e) => e.stopPropagation()}>
                 <HeaderSearch fullWidth />
               </div>
-              {LINKS.map((l) =>
-                "app" in l ? <a key={l.to} href={l.to} {...("ext" in l ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{l.label}</a> : <Link key={l.to} to={l.to} activeProps={{ className: "active" }}>{l.label}</Link>,
-              )}
-              <div className="site-drawer-pills">
-                <span className="site-pill">Genesis</span>
-                <a href="/signals" className="site-pill">Signals <i className="site-dot" /></a>
-              </div>
+              {MAIN_MENU_LINKS.map((l) => <a key={l.to} href={l.to} className={pathname === l.to ? "active" : undefined}>{l.label}</a>)}
+            <div className="site-drawer-tray" aria-label="Developers and API">
+              {MENU_TRAY_LINKS.map((l) => <a key={l.to} href={l.to}>{l.label}</a>)}
+            </div>
             <div className="site-drawer-theme">Theme <ThemeToggle /></div>
-            <div className="site-drawer-controls"><LangMenu /><a href="/showcase">Showcase</a><a href="/developers">Developers</a></div>
-            <Link to="/video">Teaser</Link><Link to="/deepdive">DeepDive</Link>
+            <div className="site-drawer-controls"><LangMenu /></div>
           </nav>
         </>
       )}
