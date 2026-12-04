@@ -6,12 +6,14 @@ import { Button } from "@/components/ui/button";
 import tokenizationVideo from "@/assets/canton-in-tokenization.mp4.asset.json";
 import tokenizationCover from "@/assets/canton-in-tokenization-cover.jpg.asset.json";
 import deepdiveVideo from "@/assets/canton-deepdive.mp4.asset.json";
+import deepdiveCover from "@/assets/canton-deepdive-cover.jpg.asset.json";
+import teaserCover from "@/assets/canton-teaser-cover.jpg.asset.json";
 import teaserVideo from "@/assets/canton-signals-intro-1080.mp4.asset.json";
 
 const videos = [
   { id: "canton-in-tokenization", title: "Canton in Tokenization", src: tokenizationVideo.url, poster: tokenizationCover.url, duration: "5:33" },
-  { id: "deepdive", title: "Canton Signals Deep Dive", src: deepdiveVideo.url, poster: null, duration: null },
-  { id: "teaser", title: "Canton Signals Teaser", src: teaserVideo.url, poster: null, duration: null },
+  { id: "deepdive", title: "Canton Signals Deep Dive", src: deepdiveVideo.url, poster: deepdiveCover.url, duration: "4:16" },
+  { id: "teaser", title: "Canton Signals Teaser", src: teaserVideo.url, poster: teaserCover.url, duration: "1:00" },
 ];
 const title = "Video Library — Canton Signals";
 const description = "Watch Canton in Tokenization and Canton Signals research videos.";
@@ -39,7 +41,7 @@ function VideoLibrary() {
           {videos.map((v) => (
             <Button key={v.id} variant="outline" className="h-auto min-w-0 flex-col items-stretch overflow-hidden rounded-lg p-0 text-left whitespace-normal" onClick={() => { void navigate({ search: { video: v.id } }); }}>
               <span className="relative flex aspect-video w-full items-center justify-center overflow-hidden bg-muted">
-                {v.poster ? <img src={v.poster} alt="Canton in Tokenization video cover" className="h-full w-full object-cover" /> : <Play className="h-12 w-12 text-primary" aria-hidden="true" />}
+                {v.poster ? <img src={v.poster} alt={`${v.title} video cover`} className="h-full w-full object-cover" /> : <Play className="h-12 w-12 text-primary" aria-hidden="true" />}
               </span>
               <span className="flex min-h-24 flex-col gap-2 p-4">
                 <span className="text-base font-semibold text-foreground">{v.title}</span>
