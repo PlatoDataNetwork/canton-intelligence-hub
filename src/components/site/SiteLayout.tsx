@@ -99,8 +99,6 @@ export function SiteLayout({ children, initialVideo = false, onVideoClose, video
             <div className="site-drawer-tray" aria-label="Developers and API">
               {MENU_TRAY_LINKS.map((l) => <a key={l.to} href={l.to}>{l.label}</a>)}
             </div>
-            <div className="site-drawer-theme">Theme <ThemeToggle /></div>
-            <div className="site-drawer-controls"><LangMenu /></div>
           </nav>
         </>
       )}
