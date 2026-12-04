@@ -4,7 +4,7 @@ export const NAV_GROUPS: Array<[string, Array<[string, string]>]> = [
   ['Developers', [['developers', 'Developers'], ['github', 'GitHub'], ['divergence', 'Divergence'], ['roadmap', 'Roadmap']]],
   ['Signals & Events', [['signals', 'Signals'], ['calendar', 'Calendar'], ['social', 'Social'], ['network/analytics', 'Analytics']]],
   ['Markets & Chain', [['index', 'CIPX Index'], ['explorer', 'Explorer'], ['validators', 'Validators'], ['adoption', 'Adoption']]],
-  ['Research', [['research', 'Research'], ['whitepapers', 'Whitepapers'], ['deepdive', 'DeepDive'], ['deck', 'Deck'], ['teaser', 'Teaser'], ['method', 'Methodology']]],
+  ['Research', [['research', 'Research'], ['whitepapers', 'Whitepapers'], ['videos', 'Video Library'], ['deepdive', 'DeepDive'], ['deck', 'Deck'], ['teaser', 'Teaser'], ['method', 'Methodology']]],
   ['Assistant', [['analyst', 'Analyst'], ['rewards', 'Rewards']]],
   ['Data & API', [['coverage', 'Sources'], ['api', 'API'], ['exports', 'Data Exports']]],
 ];
@@ -43,6 +43,7 @@ export const NAV_ICONS: Record<string, string> = {
   api: '<path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="M10 20h4"/>',
   deck: '<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4"/><path d="M8 21h8"/><path d="m10 7 5 3-5 3z"/>',
   teaser: '<circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4z"/>',
+  videos: '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m10 9 5 3-5 3z"/>',
   deepdive: '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m10 9 5 3-5 3z"/><path d="M2 9h20"/>',
   roadmap: '<path d="M3 6h4l3 4h4l3-4h4"/><circle cx="5" cy="18" r="2"/><circle cx="12" cy="18" r="2"/><circle cx="19" cy="18" r="2"/><path d="M5 16v-6M12 16v-6M19 16v-6"/>',
   analyst: '<path d="M21 14a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M12 7.2 13 9.7l2.5 1-2.5 1-1 2.5-1-2.5L8.5 10.7 11 9.7z"/>',

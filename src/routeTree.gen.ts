@@ -35,6 +35,7 @@ import { Route as SitemapRegistryDotxmlRouteImport } from './routes/sitemap-regi
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TourRouteImport } from './routes/tour'
 import { Route as VideoRouteImport } from './routes/video'
+import { Route as VideosRouteImport } from './routes/videos'
 import { Route as DashboardChar91indexChar93RouteImport } from './routes/_dashboard.[index]'
 import { Route as Char91DotwellKnownChar93OauthProtectedResourceRouteImport } from './routes/[.well-known]/oauth-protected-resource'
 import { Route as DashboardSplatRouteImport } from './routes/_dashboard.$'
@@ -295,6 +296,11 @@ const TourRoute = TourRouteImport.update({
 const VideoRoute = VideoRouteImport.update({
   id: '/video',
   path: '/video',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VideosRoute = VideosRouteImport.update({
+  id: '/videos',
+  path: '/videos',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DashboardChar91indexChar93Route =
@@ -1019,6 +1025,7 @@ export interface FileRoutesByFullPath {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/tour': typeof TourRoute
   '/video': typeof VideoRoute
+  '/videos': typeof VideosRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/$': typeof DashboardSplatRoute
   '/adoption': typeof DashboardAdoptionRoute
@@ -1177,6 +1184,7 @@ export interface FileRoutesByTo {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/tour': typeof TourRoute
   '/video': typeof VideoRoute
+  '/videos': typeof VideosRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/$': typeof DashboardSplatRoute
   '/adoption': typeof DashboardAdoptionRoute
@@ -1338,6 +1346,7 @@ export interface FileRoutesById {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/tour': typeof TourRoute
   '/video': typeof VideoRoute
+  '/videos': typeof VideosRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/_dashboard/$': typeof DashboardSplatRoute
   '/_dashboard/adoption': typeof DashboardAdoptionRoute
@@ -1499,6 +1508,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/tour'
     | '/video'
+    | '/videos'
     | '/.well-known/oauth-protected-resource'
     | '/$'
     | '/adoption'
@@ -1657,6 +1667,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/tour'
     | '/video'
+    | '/videos'
     | '/.well-known/oauth-protected-resource'
     | '/$'
     | '/adoption'
@@ -1817,6 +1828,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/tour'
     | '/video'
+    | '/videos'
     | '/.well-known/oauth-protected-resource'
     | '/_dashboard/$'
     | '/_dashboard/adoption'
@@ -1978,6 +1990,7 @@ export interface RootRouteChildren {
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TourRoute: typeof TourRoute
   VideoRoute: typeof VideoRoute
+  VideosRoute: typeof VideosRoute
   Char91DotwellKnownChar93OauthProtectedResourceRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   ApiAgentRoute: typeof ApiAgentRoute
   AppSplatRoute: typeof AppSplatRoute
@@ -2244,6 +2257,13 @@ declare module '@tanstack/react-router' {
       path: '/video'
       fullPath: '/video'
       preLoaderRoute: typeof VideoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/videos': {
+      id: '/videos'
+      path: '/videos'
+      fullPath: '/videos'
+      preLoaderRoute: typeof VideosRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_dashboard/index': {
@@ -3320,6 +3340,7 @@ const rootRouteChildren: RootRouteChildren = {
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   TourRoute: TourRoute,
   VideoRoute: VideoRoute,
+  VideosRoute: VideosRoute,
   Char91DotwellKnownChar93OauthProtectedResourceRoute:
     Char91DotwellKnownChar93OauthProtectedResourceRoute,
   ApiAgentRoute: ApiAgentRoute,
