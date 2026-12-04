@@ -1,0 +1,80 @@
+/* Screen reading uses content-driven pages; the supplied PDF is unchanged. */
+@media screen {
+  html, body { background: var(--bg); overflow: visible; }
+  body { width: 100%; }
+  .page { width: 100%; max-width: 816px; height: auto; min-height: 1056px; overflow: visible; }
+  .page:not(.cover) { display: flex; flex-direction: column; padding: 30px 58px 28px; }
+  .page + .page { border-top: 1px solid var(--line); }
+  .page .rh, .page .pb, .page .rf { position: static; width: 100%; height: auto; }
+  .page .rh { flex-shrink: 0; margin-bottom: 20px; gap: 16px; }
+  .page .pb { flex: 1; min-width: 0; }
+  .page .rf { flex-shrink: 0; margin-top: 24px; display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 12px; }
+  .page .rf span { min-width: 0; }
+  .disc .grid { gap: 24px; }
+  .disc .grid > div { gap: 18px; }
+  .grid > *, .flow > *, .score > * { min-width: 0; }
+  .slidep .callout { margin-top: 18px; }
+  .page p, .page li, .page td, .page th { overflow-wrap: anywhere; }
+  .page table { table-layout: fixed; }
+  .cover { height: 1056px; }
+  .cover .glow { right: 0; max-width: 100%; overflow: hidden; }
+}
+@media screen and (max-width: 640px) {
+  body { font-size: 16px; line-height: 1.6; }
+  .page { min-height: 0; }
+  .page:not(.cover) { padding: 22px 20px 24px; }
+  .page .rh { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
+  .rh .rt { max-width: 130px; text-align: right; font-size: 9px; }
+  .wm { font-size: 13px; letter-spacing: 0; }
+  .page h1 { font-size: 28px; letter-spacing: 0; }
+  .page h2 { font-size: 21px; letter-spacing: 0; margin-top: 22px; }
+  .page h3 { font-size: 18px; }
+  .page p { margin-bottom: 12px; }
+  .lead { font-size: 16px; }
+  .kick { font-size: 11px; }
+  .g2, .g3, .g4 { grid-template-columns: minmax(0, 1fr); }
+  .g4, .score { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .card p, .stat span, .disc .grid p, .slidep ul li, .card ul.xs li { font-size: 15px; line-height: 1.6; }
+  .card h3 { font-size: 18px; }
+  .stat b { font-size: 24px; letter-spacing: 0; }
+  .note, .stat small, figcaption, .figure .sub { font-size: 12px; line-height: 1.5; }
+  .callout p { font-size: 15px; }
+  figure { padding: 12px; }
+  figure h4 { font-size: 16px; }
+  figure .sub { font-size: 12px; }
+  table.t, .t.sum td, .ledger { font-size: 14px; line-height: 1.6; }
+  .t th { font-size: 11px; letter-spacing: 0; }
+  .t th[style], .t td[style] { width: auto !important; }
+  .v { white-space: normal; overflow-wrap: anywhere; letter-spacing: 0; max-width: 100%; }
+  .chips span { white-space: normal; max-width: 100%; }
+  .t.sum td { font-size: 15px; }
+  .t.sum tr { display: block; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .t.sum td { display: block; width: 100%; border: 0; padding: 4px 0; }
+  .t.sum th { display: none; }
+  .ledger td.cl, .ledger td.ar, .ledger td.n { width: auto; }
+  .ledger tr { display: grid; grid-template-columns: 28px minmax(0, 1fr); border-bottom: 1px solid var(--line); padding: 10px 0; }
+  .ledger td { border: 0; grid-column: 2; }
+  .ledger td.n { grid-column: 1; grid-row: 1 / span 4; }
+  .ledger th { display: none; }
+  .tl li { grid-template-columns: 78px minmax(0, 1fr); gap: 10px; font-size: 15px; }
+  .tl time { font-size: 12px; }
+  .toc li { font-size: 15px; padding: 9px 0; }
+  .toc li span { min-width: 0; }
+  .toc li b { flex-shrink: 0; }
+  .src li { font-size: 13px; line-height: 1.6; padding: 8px 0; }
+  .flow { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .flow .ar { transform: rotate(90deg); }
+  .flow .bx span { font-size: 14px; }
+  .page .rf { grid-template-columns: minmax(0, 1fr) auto; font-size: 11px; line-height: 1.5; }
+  .rf span:first-child { grid-column: 1 / -1; }
+  .rf b { justify-self: end; }
+  .cover { height: auto; min-height: 0; padding: 24px 20px; overflow: hidden; }
+  .cover .top { gap: 12px; }
+  .cover .top .wm { font-size: 16px; }
+  .cover .top .rt { max-width: 120px; font-size: 9px; text-align: right; }
+  .cover .ttl { position: relative; inset: auto; margin: 72px 0 50px; }
+  .cover .ttl h1 { font-size: 40px; line-height: 1.1; letter-spacing: 0; overflow-wrap: anywhere; }
+  .cover .ttl .by { flex-wrap: wrap; white-space: normal; gap: 8px 0; font-size: 12px; }
+  .cover .cfoot { position: relative; inset: auto; display: grid; gap: 10px; font-size: 12px; }
+  .cover .glow { display: none; }
+}

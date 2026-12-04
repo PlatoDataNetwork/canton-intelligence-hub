@@ -1,5 +1,9 @@
 # Roadmap
 
+## Canton inTokenization mobile formatting
+- [x] Replace fixed screen page heights and miniature scaling with readable, content-driven pages; preserve text, slides, URL and original PDF.
+- [x] Verify all 49 report pages in phone WebKit at 390px, Chrome at 320/430px and desktop at 1105px: no footer collisions, horizontal overflow, broken images or browser errors; measured iframe height matches content. Visually checked summary margins and stacked stats. Physical-device testing and live deployment remain outside this check.
+
 ## Install approved Deep Dive deck
 - [x] Change the title-slide headline to Canton Signals and supporting line to Open Source Intelligence, including the downloadable deck.
 - [x] Replace the ecosystem paper's Deck overlay and Download Deck with the approved 20-slide dark research deck; preserve old numbered deck links and other decks.
