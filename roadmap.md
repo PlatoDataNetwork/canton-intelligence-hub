@@ -1,5 +1,9 @@
 # Roadmap
 
+## Expanded Signal news rail
+- [x] Add an automatic You.com related-news rail to full-width Signal articles, with cached results, source links, safe loading/error states and no search requests in the split view.
+- [x] Give the expanded article a taller reading area and sticky desktop rail; stack the news below the article on phones. Verified eight real You.com results, one search per uncached headline, external-link targets, Chrome/WebKit desktop and phone layouts, no horizontal overflow or page errors; 16 focused tests pass.
+
 ## Canton Wiki
 - [x] Build a source-linked topic library, learning paths, search, saved topics and related-topic navigation; add Canton Wiki to the left menu.
 - [x] Add an on-demand contextual Agent using the existing production service, keeping the initial Wiki independent of AI and live requests.
