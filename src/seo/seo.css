@@ -42,6 +42,7 @@
 .seo-chart path.ar{fill:var(--lime);opacity:.12}
 .seo-chart text{fill:var(--ink3);font-size:10px}
 .gauge{display:flex;gap:18px;align-items:center}
+.gauge-top{align-items:flex-start}
 .gauge svg{width:120px;height:120px;flex:none}
 .seo-scroll{overflow-x:auto}
 .seo .seo-refresh{margin-left:8px;padding:4px 12px;border:1px solid var(--line);border-radius:6px;background:transparent;color:var(--ink);font:inherit;cursor:pointer}

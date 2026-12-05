@@ -131,7 +131,7 @@ function Overview({ d, go }: { d: BotricBundle; go: (t: Tab) => void }) {
             <button className="chip" onClick={() => go("AI Visibility")}>Open →</button></div></div>
       </Card>
       <Card title="Site Audit" sub={`${a.pagesAnalyzed ?? 0} pages · ${day(a.createdAt)}`}>
-        <div className="gauge"><Gauge v={a.score ?? 0} label={`Grade ${a.grade ?? ""}`} />
+        <div className="gauge gauge-top"><Gauge v={a.score ?? 0} label={`Grade ${a.grade ?? ""}`} />
           <table className="seo-t"><tbody>{(a.categories ?? []).slice(0, 6).map((c: any) => <tr key={c.category}><td>{label(c.category)}</td><td style={{ width: "40%" }}><Bar v={c.score ?? 0} /></td><td className="r">{c.score ?? "—"}</td></tr>)}</tbody></table></div>
       </Card>
     </div>
