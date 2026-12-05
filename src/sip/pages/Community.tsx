@@ -621,13 +621,13 @@ const IntegrationPanel = ({
 
   let headline: string;
   if (ok) {
-    headline = `You.com news feed connected · ${integration.news_count} stories`;
+    headline = `News feed connected · ${integration.news_count} stories`;
   } else if (keyMissing) {
-    headline = "You.com API key not configured — feed unavailable";
+    headline = "News source not configured — feed unavailable";
   } else if (integration.error) {
-    headline = `You.com unavailable — ${integration.error.slice(0, 90)}`;
+    headline = `News source unavailable — ${integration.error.slice(0, 90)}`;
   } else {
-    headline = "You.com returned no stories";
+    headline = "No stories returned";
   }
 
   return (
@@ -648,7 +648,7 @@ const IntegrationPanel = ({
       {open && (
         <div className="mt-3 space-y-2 border-t border-current/20 pt-3 text-foreground/80">
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-            <Stat label="Provider" value="You.com" />
+            <Stat label="Provider" value="Web news" />
             <Stat label="API key" value={integration.api_key_configured ? "Configured" : "Missing"} />
             <Stat label="Stories" value={String(integration.news_count)} />
           </div>
