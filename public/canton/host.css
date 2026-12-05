@@ -136,6 +136,7 @@
 .ci-host .action-btn:hover{border-color:var(--ink3);color:var(--ink);text-decoration:none}
 .ci-host .action-btn.primary{background:var(--blue);border-color:var(--blue);color:#0b0b0c}
 .ci-host .company-head .action-btn.primary{background:var(--lime,var(--brand-y,#e6ff6a));border-color:var(--lime,var(--brand-y,#e6ff6a));color:#0b0b0c}
+html[data-theme=light] .ci-host .company-head .action-btn.primary{color:var(--panel)}
 .ci-host .action-btn.primary:hover{background:color-mix(in oklab,var(--blue2) 82%,#fff)}
 .ci-host .company-head .action-btn.primary:hover{background:color-mix(in oklab,var(--lime,var(--brand-y,#e6ff6a)) 82%,#fff)}
 .ci-host .company-kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border:1px solid var(--line);border-radius:12px;background:var(--panel);margin-bottom:16px;overflow:hidden}
