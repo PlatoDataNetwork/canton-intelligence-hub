@@ -43,10 +43,26 @@ export function getProjectById(id: string): Doc | undefined {
   return DOCS.find((d) => d.k === "project" && d.id === n);
 }
 
+/** Resolve whole identifiers/names, never isolated tokens from a longer query. */
+export function resolveProject(input: string): { doc: Doc; matched: { kind: "exact_id" | "exact_name" | "fuzzy"; query: string; resolved_id: string } } | undefined {
+  const query = input.trim();
+  const n = query.toLowerCase();
+  const projects = DOCS.filter(d => d.k === "project");
+  const exactId = projects.find(d => d.id.toLowerCase() === n);
+  const exactName = projects.find(d => d.title.toLowerCase() === n);
+  const exact = exactId ?? exactName;
+  if (exact) return { doc: exact, matched: { kind: exactId ? "exact_id" : "exact_name", query, resolved_id: exact.id } };
+  // Whole-name punctuation/spacing variations are useful; partial tokens and short guesses are not.
+  const normalize = (value: string) => value.toLowerCase().replace(/[^a-z0-9]/g, "");
+  const whole = normalize(query);
+  if (whole.length < 5) return undefined;
+  const candidates = projects.filter(d => normalize(d.id) === whole || normalize(d.title) === whole);
+  const doc = candidates.length === 1 ? candidates[0] : undefined;
+  return doc ? { doc, matched: { kind: "fuzzy", query, resolved_id: doc.id } } : undefined;
+}
+
 export function getProject(idOrName: string): Doc | undefined {
-  const n = idOrName.toLowerCase().trim();
-  return DOCS.find((d) => d.k === "project" && (d.id === n || d.title.toLowerCase() === n)) ??
-    searchKnowledge(idOrName, { kind: "project", limit: 1 })[0];
+  return resolveProject(idOrName)?.doc;
 }
 
 export function listProjects(category?: string): { id: string; name: string; categories: unknown }[] {
@@ -78,7 +94,8 @@ export function ecosystemStats() {
     });
   return {
     projects: projects.length,
-    top_github_by_stars: [...gsum].sort((a, b) => b.stars - a.stars).slice(0, 12),
+    github_scope: "Whole public GitHub organisation footprints, not Canton-specific repository or development totals.",
+    top_github_organisation_footprints_by_stars: [...gsum].sort((a, b) => b.stars - a.stars).slice(0, 12),
     most_recent_github_pushes: [...gsum].sort((a, b) => b.last_push.localeCompare(a.last_push)).slice(0, 12),
     projects_with_github: gh,
     canton_pages: DOCS.filter((d) => d.k === "canton").length,

@@ -464,7 +464,7 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
     const dec = t => { const x = document.createElement('textarea'); x.innerHTML = t; return x.value; };
     const pct = (arr, v) => arr.length ? Math.round(100 * arr.filter(x => x < v).length / arr.length + 50 * arr.filter(x => x === v).length / arr.length) : 0;
     try {
-      feedCache ||= await fetchJson('/api/public/feed-items', 20000);
+      feedCache ||= await fetchJson('/api/public/feed-items?all=1', 20000);
       if (version !== renderVersion || !el.isConnected) return;
       const items = feedCache?.items || [], now = Date.now(), D = 864e5;
       const byProj = {}; items.forEach(i => (i.project_ids || []).forEach(id => (byProj[id] ||= []).push(i)));

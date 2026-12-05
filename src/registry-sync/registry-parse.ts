@@ -56,7 +56,7 @@ function shell(id: string, name: string, src: string, srcUrl: string, kind: stri
 }
 
 export function buildOfficialProject(c: Candidate, now: string) {
-  return shell(c.id, c.name, "canton.network", "https://www.canton.network/ecosystem", "official directory", now, c.url ? [c.url] : [], c.description ?? "", c.logo);
+  return shell(c.id, c.name, "canton.network", "https://www.cantonecosystem.com/", "official directory", now, c.url ? [c.url] : [], c.description ?? "", c.logo);
 }
 
 const ROLE: Record<string, string> = { "featured app": "Apps (Featured)", "service provider": "Service Provider", validator: "Validator", "super validator": "Super Validator",

@@ -83,7 +83,7 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
   }
   async function loadSynced(updates = false) {
     try {
-      const response = await fetch(API_BASE + '/api/public/feed-items' + (updates ? '?updates=1' : ''), { cache: 'no-cache', signal: AbortSignal.timeout(updates ? 10000 : 30000) });
+      const response = await fetch(API_BASE + '/api/public/feed-items' + (updates ? '?updates=1' : '?all=1'), { signal: AbortSignal.timeout(updates ? 10000 : 30000) });
       const data = await response.json().catch(() => null);
       if (!response.ok || !Array.isArray(data?.items)) return;
       if (Array.isArray(data.githubProjects)) C.GH_PROJECTS = data.githubProjects;

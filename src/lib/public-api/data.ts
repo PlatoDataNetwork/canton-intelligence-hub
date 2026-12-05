@@ -2,8 +2,8 @@
 import data from "../analyst/knowledge.json";
 import type { Doc } from "../analyst/search";
 
-export const API_VERSION = "1.0.0";
-export const API_V2_VERSION = "2.0.0";
+import { API_V2_VERSION } from "./versions";
+export { API_VERSION, API_V2_VERSION } from "./versions";
 const DOCS = (data as { docs: Doc[]; generated?: string }).docs;
 export const SNAPSHOT_AT = (data as { generated?: string }).generated ?? null;
 const PROJECTS = DOCS.filter((d) => d.k === "project");
@@ -61,7 +61,15 @@ export function projectSources(p: Doc) {
   if (str(p.url)) out.push({ type: "website", url: p.url, evidence: "source-reported" });
   for (const l of (p["links"] as Link[] | undefined) ?? []) if (l.u !== p.url) out.push({ type: l.t, url: l.u, evidence: "source-reported" });
   for (const g of (p["github"] as Gh[] | undefined) ?? []) out.push({ type: "github", url: g.url, evidence: "verified-source" });
-  return out;
+  const rank: Record<string, number> = { "verified-source": 4, "source-reported": 3, inferred: 2, unverified: 1 };
+  const unique = new Map<string, (typeof out)[number]>();
+  for (const row of out) {
+    let key = row.url.trim();
+    try { const u = new URL(key); u.hash = ""; u.hostname = u.hostname.toLowerCase(); key = u.toString().replace(/\/$/, ""); } catch { /* Preserve source fidelity for non-URL references. */ }
+    const previous = unique.get(key);
+    if (!previous || (rank[row.evidence] ?? 0) > (rank[previous.evidence] ?? 0)) unique.set(key, row);
+  }
+  return [...unique.values()];
 }
 
 export function projectRepos(p: Doc) {
@@ -96,16 +104,24 @@ export function projectActivity(p: Doc, period: Period, now = Date.now()) {
   };
 }
 
-export function datasetMetadata() {
+/** Snapshot age is observation age, never the build or request time. */
+export function snapshotFreshness(now = Date.now()) {
+  const observed = SNAPSHOT_AT ? Date.parse(SNAPSHOT_AT) : NaN;
+  const age = Number.isFinite(observed) ? Math.max(0, Math.floor((now - observed) / 1000)) : null;
+  return { snapshot_age_seconds: age, snapshot_stale: age === null || age > 86400, snapshot_stale_after_seconds: 86400 };
+}
+
+export function datasetMetadata(version = API_V2_VERSION, now = Date.now()) {
   const cats: Record<string, number> = {};
   for (const p of PROJECTS) for (const c of (p["categories"] as string[]) ?? []) cats[c] = (cats[c] ?? 0) + 1;
   return {
-    api_version: API_VERSION,
+    api_version: version,
+    ...snapshotFreshness(now),
     snapshot_at: SNAPSHOT_AT,
     records: { projects: PROJECTS.length, projects_with_github: PROJECTS.filter((p) => ((p["github"] as Gh[]) ?? []).length).length },
     categories: cats,
     license: "Attribution required: Canton Signals, Infiniti Markets LLC. Source copyrights remain with publishers.",
     evidence_statuses: ["verified-source", "source-reported", "inferred", "unverified"],
-    refresh: "Snapshot rebuilt on a schedule; /v1/changes reflects live Signal Feed ingestion.",
+    refresh: `Registry is a bundled, dated snapshot rebuilt offline; /v${version.startsWith("1") ? "1" : "2"}/changes reflects live Signal Feed ingestion.`,
   };
 }

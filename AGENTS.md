@@ -28,7 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
-- The outer `/` and `/$` routes host the static dashboard in an iframe; the dashboard posts `ci:route` messages and the parent mirrors them into the address bar with replaceState (the iframe's hash changes already create history entries, so pushing would double Back).
+- No brown/tan/maroon/sienna/chocolate or muted dark orange/red; no stone-*, amber/orange/yellow 700+, or red-900. Warm colors on dark surfaces are solid text/lines/borders only, never rgba fills.
+- Legacy host compatibility: see src/components/dashboard/AGENTS.md.
 - Analyst chat and MCP server share `src/lib/analyst/search.ts` over the static snapshot `src/lib/analyst/knowledge.json` (rebuilt from `public/canton/data/*`, incl. scraped homepages in `sites.json`); keeps answers grounded and the Worker free of runtime scraping.
 - GitHub refresh: `scripts/github-expand.py` (inventory Registry-linked accounts) then `scripts/github-analyse.py` (merge into github.json, re-analyse in-scope repos from history-only clones); then developers-build.py. Keeps the Registry, GitHub and Developers pages on one snapshot.
 - Canton Signal Feed is filled by the 5-minute `/api/public/feed-sync` schedule into `feed_items` (websites rotate in batches, GitHub accounts hourly, fetched in parallel); the static dashboard reads it from `/api/public/feed-items`, and `src/research/feed-sources.json` is derived from the registry snapshot.
@@ -81,4 +82,4 @@ use the editor.
 - Site search (header box + /app/search) queries the Algolia "canton" index from the browser with a search-only key (src/lib/algolia.ts); re-index offline with scripts/algolia-sync.mjs after registry, research or intel-snapshot refreshes.
 - Public v1 API: see src/lib/public-api/AGENTS.md.
 
-- Vercel deploys proxy `/__l5e/*` to Lovable via `vercel.json` (asset URLs are relative).
+- Asset proxy: vercel.json.

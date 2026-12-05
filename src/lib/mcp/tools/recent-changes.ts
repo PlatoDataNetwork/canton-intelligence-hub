@@ -5,7 +5,7 @@ import { publicDb } from "../../server/public-db";
 export default defineTool({
   name: "list_changes",
   title: "Recent ecosystem changes",
-  description: "Signals ingested after a given time (default: last 24h). Mirrors GET /v1/changes.",
+  description: "Signals ingested after a given time (default: last 24h). Mirrors GET /v2/changes.",
   inputSchema: {
     since: z.string().datetime().optional().describe("ISO-8601 time."),
     limit: z.number().int().min(1).max(100).default(30),

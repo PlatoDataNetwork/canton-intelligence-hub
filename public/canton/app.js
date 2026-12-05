@@ -241,7 +241,7 @@ function overview() {
   ];
   if (window.__ciOverviewStats == null) { window.__ciOverviewStats = {}; const apply = st => { Object.assign(window.__ciOverviewStats, st); const S = window.__ciOverviewStats; const set = (k, v) => { if (typeof v === 'number') document.querySelectorAll(k).forEach(el => { el.textContent = num(v); }); }; set('[data-overview-signals]', S.signals); set('[data-overview-news]', S.news); if (typeof S.registryAdditions === 'number') set('[data-overview-projects]', R.projects.length + S.registryAdditions); };
     fetch('/api/public/overview-stats').then(r => r.ok ? r.json() : null).then(j => { if (j && j.stats) apply(j.stats); }).catch(() => {});
-    fetch('/api/public/feed-items?count=1').then(r => r.ok ? r.json() : null).then(j => { if (j && typeof j.count === 'number') apply({ signals: j.count }); }).catch(() => {}); }
+    fetch('/api/public/feed-items?count=1&all=1').then(r => r.ok ? r.json() : null).then(j => { if (j && typeof j.count === 'number') apply({ signals: j.count }); }).catch(() => {}); }
   const OS = window.__ciOverviewStats || {};
   const capDot = { live: 'good', partial: 'warn', off: '' }, capWord = { live: 'Live', partial: 'Partial', off: 'Not connected' };
   view.innerHTML = `
@@ -893,7 +893,7 @@ function community() {
   document.getElementById('creset').onclick = () => { state.comm = null; community(); };
   const cached = window.__ciFeedItems;
   if (cached) { items = cached; draw(); }
-  else { draw(); fetch('/api/public/feed-items').then(r => r.json()).then(d => { items = window.__ciFeedItems = (d.items || []).filter(i => i.published_at); if (out.isConnected) draw(); }).catch(() => {}); }
+  else { draw(); fetch('/api/public/feed-items?all=1').then(r => r.json()).then(d => { items = window.__ciFeedItems = (d.items || []).filter(i => i.published_at); if (out.isConnected) draw(); }).catch(() => {}); }
 }
 
 let INF_SRC = null;

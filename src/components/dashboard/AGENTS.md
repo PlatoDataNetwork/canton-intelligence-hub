@@ -9,3 +9,7 @@
 - Terminal Analytics lives at `/network/analytics` (old `/seo` permanently redirects there); `/network` stays the Graph page, so the two-segment address needs `network.index.tsx` rather than a `network.tsx` layout to keep one set of page tags.
 - DocumentActions portals shared React buttons into the legacy paper's empty slot; the Canton ecosystem Deep Dive uses the shared React research deck at `/research-deck` in a same-origin overlay, with old deck URLs redirecting there and an allow-listed stored dark PDF download. Other decks keep isolated legacy renderers; this replaces only the approved Deep Dive without disrupting the paper.
 - Power25 uses one dated static editorial catalog and React portals in dedicated paper/overlay slots; keep the full sourced Markdown roster for exports and strip portal markup when cloning to avoid stale controls.
+
+- The outer `/` and `/$` routes host the static dashboard in an iframe; the dashboard posts `ci:route` messages and the parent mirrors them into the address bar with replaceState (the iframe's hash changes already create history entries, so pushing would double Back).
+
+- Vercel deploys proxy `/__l5e/*` to Lovable via `vercel.json` (asset URLs are relative).

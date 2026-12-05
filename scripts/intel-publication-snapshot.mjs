@@ -3,7 +3,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 
 const snapshot = JSON.parse(readFileSync(new URL("../src/data/intel-snapshot.json", import.meta.url), "utf8"));
-const endpoint = new URL("/api/public/feed-items", process.env["FEED_ORIGIN"] || "http://localhost:8080");
+const endpoint = new URL("/api/public/feed-items?all=1", process.env["FEED_ORIGIN"] || "http://localhost:8080");
 const response = await fetch(endpoint);
 if (!response.ok) throw new Error(`Completed feed unavailable (${response.status})`);
 const data = await response.json();

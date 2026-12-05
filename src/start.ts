@@ -1,11 +1,15 @@
 import { createStart, createCsrfMiddleware, createMiddleware } from "@tanstack/react-start";
 
+import { apiBoundary } from "./lib/public-api/boundary";
+import { apiError } from "./lib/public-api/core";
+
 import { renderErrorPage } from "./lib/error-page";
 
-const errorMiddleware = createMiddleware().server(async ({ next }) => {
+const errorMiddleware = createMiddleware().server(async ({ next, request }) => {
   try {
     return await next();
   } catch (error) {
+    if (new URL(request.url).pathname.startsWith("/api/")) return apiError(500, "server_error");
     if (error != null && typeof error === "object" && "statusCode" in error) {
       throw error;
     }
@@ -15,6 +19,16 @@ const errorMiddleware = createMiddleware().server(async ({ next }) => {
       headers: { "content-type": "text/html; charset=utf-8" },
     });
   }
+});
+
+const apiBoundaryMiddleware = createMiddleware().server(async ({ next, request }) => {
+  const denied = apiBoundary(request);
+  if (denied) return denied;
+  const result = await next();
+  if (new URL(request.url).pathname.startsWith("/api/") && result.response.headers.get("content-type")?.includes("text/html")) {
+    return { ...result, response: apiError(500, "server_error") };
+  }
+  return result;
 });
 
 // Baseline security headers on the public hosts. Skipped on the editor preview, which is framed by Lovable.
@@ -74,6 +88,6 @@ const attachAuth = createMiddleware({ type: "function" }).client(async ({ next }
 });
 
 export const startInstance = createStart(() => ({
-  requestMiddleware: [errorMiddleware, csrfMiddleware, crawlerVisitMiddleware, securityHeadersMiddleware],
+  requestMiddleware: [errorMiddleware, apiBoundaryMiddleware, csrfMiddleware, crawlerVisitMiddleware, securityHeadersMiddleware],
   functionMiddleware: [attachAuth],
 }));

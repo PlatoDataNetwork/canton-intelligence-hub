@@ -1,5 +1,15 @@
 # Roadmap
 
+## December 5 public API contract fixes
+- [x] 1/8/10/11: Safe shared MCP identity resolution, V2 metadata, truthful organisation-footprint labels and evidence deduplication; five real no-match reproductions passed.
+- [x] 2: Bounded default feed with ETag/304 and buffered cache headers; explicit archive/update compatibility documented. Handler content-length tested; preview adapter strips it on the wire.
+- [x] 3–6/13–14: JSON API boundary, canonical auth/errors, Bearer keys, complete schemas, generated types and spec-driven public/Terminal docs; atomic quota headers and auth-before-validation verified.
+- [x] 7: Expose snapshot age/staleness in health, metadata, docs and Overview; diagnose active collectors versus absent bundled rebuild and fix official-directory redirect/pagination plus independent source fetching.
+- [ ] 7: Complete fresh bundled snapshot and reliable automatic rebuild — blocked on source fetch timeouts and an external repository/deployment refresh mechanism; authenticated preview callback still partial (199 official entries, CC Tools timeout).
+- [x] 9/12: Preserve keyed REST and public MCP with explicit documented differences; user chose to hold the custom IP limiter, so anonymous access/limits remain unchanged.
+- [x] Verify 84 focused tests, real production-data keyed flows, pagination/downloads, V1 compatibility, Chrome/WebKit desktop/mobile themes; temporary key revoked. See docs/api-contract-fixes-2026-12-05.md.
+- [ ] Verify production Content-Length, CDN HIT and live keyed requests/downloads after approved Lovable publication and canton.w3ai.io deployment — blocked on deployment; nothing published automatically.
+
 ## Latest sandbox API documentation transfer
 - [x] Inspect authoritative sandbox source and transfer API-only page, key flow, playground, scoped presentation and Signals downloads; preserve production credentials, tables and snapshots.
 - [x] Verify real production-data issuance/existing-key flows, all V1/V2 core reads, filtered Signals pagination, JSON/CSV/RSS/Markdown files, all 11 export datasets, dropdown keyboard focus, synchronized/direct version controls, public/Terminal parity, desktop/mobile themes and Safari engine. 47 tests pass; no page errors or sandbox requests. See docs/api-sandbox-transfer-review.md for deliberate compatibility differences.

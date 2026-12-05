@@ -1,3 +1,4 @@
+import { API_ERRORS, type ApiErrorCode } from "./errors";
 // Shared helpers for /api/public/v1: key hashing, JSON responses, ETags, typed errors.
 export const CORS: Record<string, string> = {
   "Access-Control-Allow-Origin": "*",
@@ -16,23 +17,27 @@ export function newApiKey(): string {
   return "csk_" + btoa(String.fromCharCode(...b)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 }
 
-export function apiError(status: number, code: string, message: string, extra: Record<string, string> = {}) {
+export function apiError(status: number, code: ApiErrorCode, message: string = API_ERRORS[code], extra: Record<string, string> = {}) {
   return Response.json({ error: { code, message } }, { status, headers: { ...CORS, ...extra } });
 }
 
 export async function apiJson(request: Request, body: unknown, headers: Record<string, string> = {}) {
   const text = JSON.stringify(body);
   const etag = `W/"${(await sha256(text)).slice(0, 32)}"`;
-  const h = { ...CORS, ...headers, ETag: etag, "Cache-Control": "private, max-age=60", "Content-Type": "application/json" };
+  const h = { ...CORS, "Cache-Control": "private, max-age=60", "Content-Type": "application/json; charset=utf-8", ...headers, ETag: etag };
+  if (request.headers.get("if-none-match")?.split(",").some(value => value.trim() === etag || value.trim() === "*")) return new Response(null, { status: 304, headers: h });
+  const complete = { ...h, "Content-Length": String(new TextEncoder().encode(text).byteLength) };
   if (request.headers.get("if-none-match") === etag) return new Response(null, { status: 304, headers: h });
-  return new Response(text, { status: 200, headers: h });
+  return new Response(text, { status: 200, headers: complete });
 }
 
 export const preflight = () => new Response(null, { status: 204, headers: CORS });
 
 export function readKey(request: Request): string | null {
-  const h = request.headers.get("x-api-key") ?? request.headers.get("authorization")?.replace(/^Bearer\s+/i, "");
-  return h && /^csk_[A-Za-z0-9_-]{20,64}$/.test(h.trim()) ? h.trim() : null;
+  const explicit = request.headers.get("x-api-key")?.trim();
+  if (explicit) return explicit;
+  const bearer = request.headers.get("authorization")?.match(/^Bearer\s+(.+)$/i)?.[1]?.trim();
+  return bearer || null;
 }
 
 // External hosts (e.g. the Vercel mirror at canton.w3ai.io) have no privileged backend key,
@@ -57,5 +62,8 @@ export async function forwardIfExternal(request: Request): Promise<Response | nu
   const out = new Headers(res.headers);
   out.delete("content-encoding");
   out.delete("content-length");
-  return new Response(res.body, { status: res.status, headers: out });
+  if (res.status === 304 || res.status === 204) return new Response(null, { status: res.status, headers: out });
+  const body = await res.arrayBuffer();
+  out.set("Content-Length", String(body.byteLength));
+  return new Response(body, { status: res.status, headers: out });
 }

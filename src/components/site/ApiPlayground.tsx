@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from "react";
 import { KeyRound, Play, Copy, Eye, EyeOff, LogOut, X, Download, ChevronDown, Search, Check } from "lucide-react";
+import { apiOperations } from "@/lib/public-api/openapi";
+import { PROJECT_CATEGORIES as SUPPORTED_CATEGORIES } from "@/lib/public-api/options";
 import { SILOS } from "@/lib/public-api/export";
 import { isValidKey, maskKey, saveKey, useSavedKey } from "./api-key-store";
 
@@ -8,18 +10,9 @@ import { Button } from "@/components/ui/button";
 import { ApiKeyDialog } from "./ApiKeyDialog";
 
 type Param = { name: string; label: string; placeholder?: string; options?: ParamOption[]; def?: string };
-type Ep = { id: string; title: string; path: string; params: Param[]; open?: boolean };
+type Ep = { id: string; title: string; path: string; params: Param[]; method?: string; open?: boolean };
 
-const PROJECT_CATEGORIES: ParamOption[] = [
-  { value: "", label: "All categories" },
-  "AI & Agents", "Analytics", "Blockchain Explorers", "Bridge", "Bridges & Oracles",
-  "Compliance", "Custody", "DEX", "Data & Analytics", "DeFi", "Developer Tools",
-  "Exchange", "Exchanges (CEX)", "Financial Institution", "Forensics & Security",
-  "Identity & KYC", "Infrastructure", "Interoperability", "Investor",
-  "NFT & Marketplace", "NaaS (Node-as-a-Service)", "Node Operations", "Other",
-  "Payments", "RWA", "Research & Indices", "Security", "Services", "Social",
-  "Stablecoin", "Tokenized Assets", "Tools", "Trading", "Trading & Exchanges", "Wallet",
-];
+const PROJECT_CATEGORIES: ParamOption[] = [{ value: "", label: "All categories" }, ...SUPPORTED_CATEGORIES];
 
 const EXPORT_SILO_OPTIONS: ParamOption[] = [
   { value: "signals,registry", label: "Signals + Project Registry" },
@@ -27,49 +20,19 @@ const EXPORT_SILO_OPTIONS: ParamOption[] = [
 ];
 
 function endpointsFor(version: "v1" | "v2"): Ep[] {
-  const p = `/${version}`;
-  const base: Ep[] = [
-    { id: "list", title: "List projects", path: `${p}/projects`, params: [
-      { name: "q", label: "Search name", placeholder: "e.g. digital" },
-      { name: "category", label: "Category", options: PROJECT_CATEGORIES, def: "" },
-      { name: "limit", label: "Per page", def: "10" }, { name: "page", label: "Page", def: "1" } ] },
-    { id: "one", title: "Project profile", path: `${p}/projects/{project_id}`, params: [{ name: "project_id", label: "Project ID", def: "digital-asset" }] },
-    { id: "src", title: "Project sources", path: `${p}/projects/{project_id}/sources`, params: [{ name: "project_id", label: "Project ID", def: "digital-asset" }] },
-    { id: "repo", title: "Project repositories", path: `${p}/projects/{project_id}/repos`, params: [{ name: "project_id", label: "Project ID", def: "digital-asset" }] },
-    { id: "act", title: "Project activity", path: `${p}/projects/{project_id}/activity`, params: [
-      { name: "project_id", label: "Project ID", def: "digital-asset" }, { name: "period", label: "Period", options: ["7d", "30d", "90d", "365d"], def: "30d" } ] },
-    { id: "chg", title: "Recent changes", path: `${p}/changes`, params: [{ name: "since", label: "Since (ISO time)", placeholder: "2026-11-01T00:00:00Z" }, { name: "limit", label: "Limit", def: "10" }] },
-    { id: "meta", title: "Dataset metadata", path: `${p}/datasets/metadata`, params: [] },
-    { id: "health", title: "Service health", path: `${p}/health`, params: [], open: true },
-  ];
-  if (version === "v2") {
-    base.push({
-      id: "export",
-      title: "Data exports (JSON / RSS / Markdown)",
-      path: "/v2/export/data.{format}",
-      params: [
-        { name: "format", label: "Format", options: ["json", "rss", "md"], def: "json" },
-        { name: "silos", label: "Dataset", options: EXPORT_SILO_OPTIONS, def: "signals,registry" },
-        { name: "q", label: "Search", placeholder: "Company or topic" },
-        { name: "limit", label: "Per dataset", def: "5" },
-        { name: "page", label: "Page", def: "1" },
-      ],
-    });
-    const signalParams: Param[] = [
-      { name: "q", label: "Search titles", placeholder: "Company or topic" },
-      { name: "since", label: "Published since (ISO time)", placeholder: "2026-11-01T00:00:00Z" },
-      { name: "page", label: "Page", def: "1" },
-      { name: "limit", label: "Per page (max 100)", def: "25" },
-    ];
-    base.push(
-      { id: "signals", title: "Latest Signals", path: "/v2/signals", params: signalParams },
-      { id: "signal-download", title: "Download Signals", path: "/v2/signals/download/data.{format}", params: [
-        { name: "format", label: "Format", options: ["json", "rss", "md"], def: "json" },
-        ...signalParams,
-      ] },
-    );
-  }
-  return base;
+  const labels: Record<string, string> = { projectId: "Project ID", signalId: "Signal ID", q: "Search name", category: "Category", limit: "Per page", page: "Page", since: "Since (ISO time)", after: "After cursor", period: "Period", format: "Format", silos: "Dataset" };
+  return apiOperations(version).map(operation => ({
+    id: operation.path.split("/").slice(2).join("-").replace(/[{}]/g, "") || "endpoint",
+    title: operation.summary,
+    path: operation.path,
+    method: operation.method,
+    open: operation.security?.length === 0,
+    params: (operation.parameters ?? []).map(parameter => {
+      const options: ParamOption[] | undefined = parameter.name === "category" ? PROJECT_CATEGORIES : parameter.name === "silos" ? EXPORT_SILO_OPTIONS : Array.isArray(parameter.schema["enum"]) ? parameter.schema["enum"].map(String) : undefined;
+      const value = parameter.example ?? parameter.schema["default"] ?? (parameter.name === "projectId" ? "digital-asset" : "");
+      return { name: parameter.name, label: labels[parameter.name] ?? parameter.name, ...(options ? { options } : {}), ...(value !== "" ? { def: String(value) } : {}) };
+    }),
+  }));
 }
 
 type Result = { status: number; ms: number; remaining?: string | null; body: unknown; text?: string; url: string };
@@ -305,7 +268,8 @@ export function EndpointList({ docs, version = "v1" }: { docs: [string, string, 
   return (
     <div className="site-list">
       {eps.map((ep, i) => {
-        const d = docs[i] ?? ["GET", ep.path, ""];
+        const operation = apiOperations(version)[i];
+        const d: [string, string, string] = [ep.method ?? "GET", ep.path, operation?.description ?? docs[i]?.[2] ?? ""];
         const open = openId === ep.id;
         return (
           <div className={`site-endpoint${open ? " pg-open" : ""}`} key={ep.id}>
@@ -345,6 +309,7 @@ function EndpointRunner({ ep, onRequireKey }: { ep: Ep; onRequireKey: () => void
   const [raw, setRaw] = useState(false);
   const url = buildUrl(ep, vals);
   const needsKey = !key && !ep.open;
+  if (ep.method === "POST") return <div className="pg-acc"><Button variant="ghost" className="site-btn primary" onClick={onRequireKey}><KeyRound size={15} />Generate new key</Button></div>;
 
   async function run() {
     if (needsKey) return;

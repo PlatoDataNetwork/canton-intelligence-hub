@@ -3,6 +3,9 @@ import { Download, GitBranch } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
 import { SiteLayout, meta } from "@/components/site/SiteLayout";
 import { ApiKeyProfile, EndpointList } from "@/components/site/ApiPlayground";
+import { apiOperations } from "@/lib/public-api/openapi";
+import { SnapshotFreshness } from "@/components/site/SnapshotFreshness";
+import { API_ERRORS } from "@/lib/public-api/errors";
 import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/api-docs")({
@@ -31,27 +34,11 @@ const TOOLS = [
 type ApiVersion = "v1" | "v2";
 
 function versionedEndpoints(v: ApiVersion): [string, string, string][] {
-  const p = `/${v}`;
-  const list: [string, string, string][] = [
-    ["GET", `${p}/projects?category=&q=&page=&limit=`, "Returns a paginated list of Canton Registry companies (id, name, categories, summary, links) filtered by category or keyword."],
-    ["GET", `${p}/projects/{project_id}`, "Returns the full profile for one company: description, categories, ecosystem roles, website, social links, snapshot time and evidence status."],
-    ["GET", `${p}/projects/{project_id}/sources`, "Returns the verified and source-reported reference links (website, docs, socials, GitHub) backing a company's profile."],
-    ["GET", `${p}/projects/{project_id}/repos`, "Returns a company's tracked public GitHub accounts, star counts, primary languages, last push date and top repositories."],
-    ["GET", `${p}/projects/{project_id}/activity?period=30d`, "Returns visible public GitHub commit and repository activity over 7d, 30d, 90d or 365d."],
-    ["GET", `${p}/changes?since=ISO-time&limit=`, "Returns newly ingested signals and updates after a timestamp (oldest first), with a next_since cursor for polling."],
-    ["GET", `${p}/datasets/metadata`, "Returns snapshot freshness, total record counts, the full list of project categories, license and attribution rules."],
-    ["GET", `${p}/health`, "Returns live API status and current server timestamp so you can check uptime. No API key needed."],
-  ];
-  if (v === "v2") {
-    list.push(["GET", "/v2/export/data.{format}?silos=&q=&since=&page=&limit=", "v2 only — returns ready-to-republish or LLM-ready bundles in JSON Feed (.json), RSS 2.0 (.rss) or Markdown (.md) across any public dataset."]);
-    list.push(["GET", "/v2/signals?q=&since=&page=&limit=", "v2 only — downloads the latest non-GitHub Signal articles as JSON Feed, newest first, with full available content, original-source links and timestamps. Filter titles with q or publication dates with since (ISO time). Defaults: page 1, limit 25 (maximum 100); follow next_page to retrieve all matches. Archived summary-only records are explicitly labelled. Uses your API key; unlimited export requests for now."]);
-    list.push(["GET", "/v2/signals/download/data.{format}?q=&since=&page=&limit=", "v2 only — downloads the same filtered Signals as JSON Feed (.json), RSS (.rss) or Markdown (.md). Supports q, since, page and limit; no dataset selection needed. Source attribution and disclosures travel with each file. Uses your API key; unlimited export requests for now."]);
-  }
-  return list;
+  return apiOperations(v).map(operation => [operation.method, operation.path, operation.description ?? operation.summary]);
 }
 
 const ENDPOINTS: [string, string, string][] = [
-  ["GET", "/api/public/feed-items", "The whole Signal Feed as JSON: id, url, title, description, host, source_type, project_ids, published_at, fetched_at, meta — plus the projects with GitHub coverage. Cached for 30 seconds, open to any origin."],
+  ["GET", "/api/public/feed-items", "Bounded Signal Feed pages: limit defaults to 50 (max 100), page defaults to 1; follow next_page. Pages scan source rows then withhold unfinished articles, so may contain fewer than limit. Includes GitHub activity. ETag/304 and shared 30-second caching. Existing archive consumers explicitly use all=1; updates=1 is the legacy recent-update batch. These opt-ins retain the old unpaginated items/githubProjects shape. No IP throttle is currently configured."],
   ["POST", "/api/public/analyst-chat", "Ask the research analyst. Body: { messages: [{ role, content }], page? }. Streams back a cited answer."],
   ["POST", "/api/public/canton-article", "Rewritten version of one signal, in our own words, facts and figures intact. Body: { url } — any HTTPS article address. Saved after the first rewrite, so later reads are instant."],
   ["POST", "/api/public/canton-feed", "Scan a batch of company websites for new signals. Body: { cursor, sites: [{ id, name, website }] }. This is what the dashboard's Refresh feed button calls."],
@@ -98,10 +85,11 @@ export function ApiDocs({ app = false }: { app?: boolean }) {
         </div>
         <dl className="api-connection-details">
           <div><dt>Base address</dt><dd><code>https://canton.w3ai.io/api/public</code></dd></div>
-          <div><dt>Authentication</dt><dd>Send your key in the <code>x-api-key</code> header.</dd></div>
+          <div><dt>Authentication</dt><dd>Send your key in <code>x-api-key</code> or <code>Authorization: Bearer</code>.</dd></div>
           <div><dt>Specification</dt><dd><a href={`/api/public/${version}/openapi.json`}>OpenAPI 3.1 · {version}</a></dd></div>
         </dl>
-        <p className="api-response-note">Standard JSON responses include ETags and remaining-quota headers. Send <code>If-None-Match</code> to reuse unchanged responses with a 304. Export files use separate download headers.</p>
+        <p className="api-response-note">Standard JSON responses include ETags and remaining-quota headers. Send <code>If-None-Match</code> to reuse unchanged responses with a 304. Export files use separate download headers and validate non-revoked keys without consuming standard quotas. Anonymous IP rate limits are not configured.</p>
+        <SnapshotFreshness />
       </section>
 
       <DocsJumpBar version={version} onVersionChange={pickVersion} app={app} />
@@ -133,7 +121,7 @@ const res = await fetch("https://canton.w3ai.io/api/public/${version}/changes?si
         </div>
         <div className="site-grid" style={{ marginTop: 32 }}>
           <div className="site-card"><span className="site-num">60/min</span><h3>Fair-use limits</h3><p>Each key gets 60 requests a minute and 5,000 a day. Over the limit you get a 429 with a Retry-After header.</p></div>
-          <div className="site-card"><span className="site-num">401</span><h3>Errors are typed</h3><p>Every error is JSON: {"{ error: { code, message } }"} — missing_api_key, invalid_api_key, not_found, bad_period, rate_limited_minute.</p></div>
+          <div className="site-card"><span className="site-num">401</span><h3>Errors are typed</h3><p>Every error is JSON: {"{ error: { code, message } }"} — {Object.keys(API_ERRORS).join(", ")}.</p></div>
           <div className="site-card"><span className="site-num">KEY</span><h3>Keep it server-side</h3><p>Treat the key like a password: keep it in an environment variable, not in public web pages. Lost or leaked? Email Infiniiti@w3ai.io and we revoke it.</p></div>
         </div>
       </section>
@@ -144,7 +132,7 @@ const res = await fetch("https://canton.w3ai.io/api/public/${version}/changes?si
         <p className="site-p">
           Point any MCP client at{" "}
           <code className="site-inline">https://canton.w3ai.io/mcp</code> and your
-          agent can search the Canton ecosystem the way our analyst does.
+          agent can search the intentionally public registry, sources, repositories, activity, changes and snapshot search without a key or session. MCP currently has no IP quota. REST data reads still require a key for per-key quotas and attribution; health and key issuance are key-free. Baseline key-free REST reads are not currently offered.
         </p>
         <div className="site-grid">
           {TOOLS.map(([name, desc, args], i) => (
@@ -200,7 +188,7 @@ curl -s -X POST https://canton.w3ai.io/api/public/analyst-chat \\
             <span className="site-num">02</span>
             <h3>It is a snapshot</h3>
             <p>
-              Registry, GitHub and homepage data are refreshed on a schedule, so counts move during the day.
+              Registry, GitHub and homepage records are dated snapshots rebuilt offline, separate from live collection. Health and metadata expose their age and mark them stale after 24 hours.
               The feed itself updates every five minutes.
             </p>
           </div>

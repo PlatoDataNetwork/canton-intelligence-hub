@@ -58,18 +58,18 @@ export const handleChanges = protectedGet(async ({ url }) => {
   return { since: since.toISOString(), next_since: rows.at(-1)?.fetched_at ?? null, data: rows };
 });
 
-export const handleDatasetsMetadata = protectedGet(() => datasetMetadata());
+export const handleDatasetsMetadata = protectedGet(({ url }) => datasetMetadata(url.pathname.includes("/v1/") ? "1.0.0" : "2.0.0"));
 
 export function handleExport(schemaVersion: "1.0" | "2.0", fixedSilos?: Silo[]) {
   return async ({ request, params }: { request: Request; params: { format: string } }) => {
-    const format = params.format.replace(/^data\./, "");
-    if (format !== "md" && format !== "json" && format !== "rss") return apiError(400, "bad_format", "Choose data.md, data.json or data.rss.");
-    let opts;
-    try { const url = new URL(request.url); if (fixedSilos) url.searchParams.set("silos", fixedSilos.join(",")); opts = parseExport(url); } catch (e) { return apiError(400, "bad_request", e instanceof Error ? e.message : "Invalid selection."); }
     const forwarded = await forwardIfExternal(request);
     if (forwarded) return forwarded;
     const denied = await exportAccess(request);
     if (denied) return denied;
+    const format = params.format.replace(/^data\./, "");
+    if (format !== "md" && format !== "json" && format !== "rss") return apiError(400, "bad_format", "Choose data.md, data.json or data.rss.");
+    let opts;
+    try { const url = new URL(request.url); if (fixedSilos) url.searchParams.set("silos", fixedSilos.join(",")); opts = parseExport(url); } catch (e) { return apiError(400, "bad_request", e instanceof Error ? e.message : "Invalid selection."); }
     try {
       const { collectExport } = await import("@/lib/public-api/export.server");
       const datasets = await collectExport(request, opts);
@@ -152,10 +152,10 @@ export function signalsCsv(rows: Record<string, unknown>[]) {
 export async function handleLegacySignals({ request }: { request: Request; params?: unknown }) {
   const fwd = await forwardIfExternal(request);
   if (fwd) return fwd;
-  const parsed = parseSignalQuery(new URL(request.url));
-  if ("error" in parsed) return apiError(400, "bad_request", parsed.error ?? "Invalid filters.");
   const g = await guard(request);
   if (!g.ok) return g.res;
+  const parsed = parseSignalQuery(new URL(request.url));
+  if ("error" in parsed) return apiError(400, "bad_request", parsed.error ?? "Invalid filters.");
   const o = parsed.value;
   let query = publicDb().from("feed_items").select(SIGNAL_COLS, { count: "exact" }).in("source_type", o.source_types)
     .order("published_at", { ascending: false, nullsFirst: false }).order("id");

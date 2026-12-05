@@ -15,7 +15,8 @@ describe("directory check parsers", () => {
   });
   it("builds a CC Tools company with roles and utilities", () => {
     const ld = JSON.stringify({ "@type": "Organization", name: "Zed", sameAs: ["https://zed.xyz", "https://x.com/zed"], knowsAbout: ["Wallet", "Validator"], description: "A wallet" });
-    const p = buildCctoolsProject("zed", `<script type="application/ld+json">${ld}</script>`, "2026-11-19T00:00:00Z")!;
+    const p = buildCctoolsProject("zed", `<script type="application/ld+json">${ld}</script>`, "2026-11-19T00:00:00Z");
+    if (!p) throw new Error("Missing CC Tools fixture");
     expect(p.domain).toBe("zed.xyz");
     expect(p.roles).toEqual(["Validator"]);
     expect(p.utilities).toEqual(["Wallets"]);

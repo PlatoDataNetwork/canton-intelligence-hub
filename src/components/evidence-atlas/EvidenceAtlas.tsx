@@ -1,3 +1,4 @@
+import { SnapshotFreshness } from "@/components/site/SnapshotFreshness";
 import { useRef } from 'react';
 import { Icon, PlaneGraphic, WireGlobe } from './Graphics';
 import type { AtlasData, Metric } from './data';
@@ -29,6 +30,7 @@ export default function EvidenceAtlas({ data, onNavigate }: { data: AtlasData; o
     <main id="atlas-content" className="atlas-content">
       <section className="atlas-hero" data-reveal><div className="hero-copy"><span className="eyebrow">Evidence Atlas</span><h1 className="notranslate" translate="no">{data.brand}</h1><p>{data.introduction}</p>
         <div className="concept-label">Registry snapshot {data.registryDate ?? '—'} <span>—</span> GitHub snapshot {data.githubDate ?? '—'}</div>
+        <SnapshotFreshness className="concept-label" />
         <a className="hero-total" href={data.projectHref} onClick={go(data.projectHref)}><strong><Count value={data.projectCount} /></strong><span>Projects in Registry</span></a></div>
         <div className="hero-art" aria-hidden="true"><PlaneGraphic /><div className="art-caption"><span>People<br />Projects<br />Data<br />Connections<br />Real-world<br />Impact</span><i /><span>The Canton<br />ecosystem<br />in context</span></div></div></section>
       <section className="overview-metrics" aria-label="Ecosystem statistics" data-reveal><MetricRail metrics={data.metrics} /></section>

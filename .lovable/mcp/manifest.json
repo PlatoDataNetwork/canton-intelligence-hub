@@ -125,7 +125,7 @@
       {
         "name": "get_project_sources",
         "title": "Project evidence sources",
-        "description": "Evidence sources (website, socials, GitHub) for one project, each with an evidence status. Mirrors GET /v1/projects/{id}/sources.",
+        "description": "Evidence sources (website, socials, GitHub) for one project, each with an evidence status. Mirrors GET /v2/projects/{id}/sources.",
         "annotations": {
           "readOnlyHint": true,
           "idempotentHint": true,
@@ -152,7 +152,7 @@
       {
         "name": "get_project_repos",
         "title": "Project GitHub repositories",
-        "description": "Public GitHub accounts and top repositories for one project. Mirrors GET /v1/projects/{id}/repos.",
+        "description": "Public GitHub accounts and top repositories for one project. Mirrors GET /v2/projects/{id}/repos.",
         "annotations": {
           "readOnlyHint": true,
           "idempotentHint": true,
@@ -179,7 +179,7 @@
       {
         "name": "get_project_activity",
         "title": "Project development activity",
-        "description": "Visible GitHub activity for one project over a period. An indicator only, not proof of deployment. Mirrors GET /v1/projects/{id}/activity.",
+        "description": "Visible GitHub activity for one project over a period. An indicator only, not proof of deployment. Mirrors GET /v2/projects/{id}/activity.",
         "annotations": {
           "readOnlyHint": true,
           "idempotentHint": true,
@@ -215,7 +215,7 @@
       {
         "name": "list_changes",
         "title": "Recent ecosystem changes",
-        "description": "Signals ingested after a given time (default: last 24h). Mirrors GET /v1/changes.",
+        "description": "Signals ingested after a given time (default: last 24h). Mirrors GET /v2/changes.",
         "annotations": {
           "readOnlyHint": true,
           "idempotentHint": true,
@@ -245,7 +245,7 @@
       {
         "name": "dataset_metadata",
         "title": "Dataset metadata",
-        "description": "Snapshot time, record counts, categories, license and evidence statuses. Mirrors GET /v1/datasets/metadata.",
+        "description": "Snapshot time, record counts, categories, license and evidence statuses. Mirrors GET /v2/datasets/metadata.",
         "annotations": {
           "readOnlyHint": true,
           "idempotentHint": true,

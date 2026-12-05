@@ -4,7 +4,7 @@ import known from "./known.json";
 import { buildCctoolsProject, buildOfficialProject, norm, domainOf, parseOfficialModals, cctoolsSlugs, type Candidate } from "./registry-parse";
 
 const UA = { "User-Agent": "Mozilla/5.0 (compatible; CantonSignals registry check)" };
-const OFFICIAL = "https://www.canton.network/ecosystem";
+const OFFICIAL = "https://www.cantonecosystem.com/";
 const BUDGET_MS = 3800;
 
 async function text(url: string, ms = 2500) {
@@ -29,7 +29,11 @@ export async function runRegistrySync() {
   const errors: string[] = [];
 
   // Official directory: paginated Webflow list, ~100 companies per page.
-  const pages = await Promise.allSettled([1, 2, 3, 4, 5, 6].map((n) => text(`${OFFICIAL}?f30afd7b_page=${n}`)));
+  // Both official sources start together so an official-site delay cannot starve CC Tools.
+  const [pages, ccSitemap] = await Promise.all([
+    Promise.allSettled([1, 2, 3, 4, 5, 6].map((n) => text(`${OFFICIAL}?f30afd7b_page=${n}`, 1800))),
+    text("https://cctools.network/sitemap.xml", 2500).then(value => ({ ok: true as const, value }), error => ({ ok: false as const, error })),
+  ]);
   const official: Candidate[] = [];
   const seen = new Set<string>();
   for (const p of pages) {
@@ -41,7 +45,8 @@ export async function runRegistrySync() {
 
   // CC Tools: ecosystem slugs from the sitemap, then each new profile's JSON-LD.
   try {
-    const slugs = cctoolsSlugs(await text("https://cctools.network/sitemap.xml"));
+    if (!ccSitemap.ok) throw ccSitemap.error;
+    const slugs = cctoolsSlugs(ccSitemap.value);
     run.cctools_seen = slugs.length;
     const fresh = slugs.filter((s) => !ids.has(s));
     const batch = fresh.slice(0, 12);
