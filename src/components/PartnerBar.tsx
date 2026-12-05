@@ -13,7 +13,7 @@ import { MOBILE_HEADER_ACTIONS } from "@/components/mobile/mobile-navigation";
 
 const CSS = `
 .partner-bar{position:relative;z-index:70;background:#0a0a0a;border-bottom:1px solid #232327;color-scheme:dark;zoom:var(--z,1)}
-.partner-bar .pb-in{display:flex;align-items:center;gap:14px;height:52px;padding:0 max(24px,calc((100% - 1672px)/2 + 24px)) 0 17px;margin:0 auto}
+.partner-bar .pb-in{display:flex;align-items:center;gap:14px;height:52px;padding:0 24px 0 17px;margin:0 auto}
 .partner-bar a{display:inline-flex;align-items:center;border-radius:6px;outline-offset:4px}
 .partner-bar a:focus-visible{outline:2px solid #e6ff6a}
 .partner-bar img{display:block;height:25px;width:auto}
