@@ -1292,11 +1292,11 @@ html[data-theme=light] .ci-host .pc-analyse:hover{background:var(--brand-y,#e6ff
 .ci-host #feedDetail:not(.feed-detail-full) .feed-story-top{top:10px!important;right:12px!important}
 .ci-host .feed-story-main{min-width:0}
 .ci-host .feed-news-rail{display:none}
-.ci-host .feed-workspace:has(.feed-detail-full){height:max(680px,calc(100vh - 160px));height:max(680px,calc(100dvh - 160px));max-height:none}
+.ci-host .feed-workspace:has(.feed-detail-full){height:auto;max-height:none}
 .ci-host .feed-detail-full .feed-story{max-width:none;margin:0;padding:32px 32px 48px}
 .ci-host .feed-detail-full .feed-story-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,380px);gap:32px;align-items:start}
-.ci-host .feed-detail-full .feed-story-main{min-height:calc(100vh - 224px);min-height:calc(100dvh - 224px)}
-.ci-host .feed-detail-full .feed-news-rail{display:block;position:sticky;top:0;min-width:0;min-height:480px;max-height:calc(100vh - 224px);max-height:calc(100dvh - 224px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--line2) transparent;border-left:1px solid var(--line);padding-left:0;margin:-32px -32px -48px 0;align-self:stretch;min-height:calc(100% + 80px);max-height:calc(100dvh - 144px)}
+.ci-host .feed-detail-full .feed-story-main{min-height:0}
+.ci-host .feed-detail-full .feed-news-rail{display:block;position:sticky;top:0;min-width:0;max-height:calc(100dvh - 224px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--line2) transparent;border-left:1px solid var(--line);padding-left:0;margin:-32px -32px -48px 0;align-self:start;min-height:0;height:auto;max-height:calc(100dvh - 144px);padding-bottom:24px}
 .ci-host .feed-detail-full .feed-news-head{padding:20px 72px 18px 24px;margin:0}
 .ci-host .feed-detail-full .feed-news-results{padding:4px 24px 24px}
 .ci-host .feed-news-head{display:grid;grid-template-columns:36px minmax(0,1fr);align-items:center;gap:14px;padding:0 0 16px;margin-bottom:8px;border-bottom:1px solid var(--line)}
