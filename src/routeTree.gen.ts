@@ -168,6 +168,7 @@ import { Route as ApiPublicV2ProjectsProjectIdActivityRouteImport } from './rout
 import { Route as ApiPublicV2ProjectsProjectIdReposRouteImport } from './routes/api/public/v2/projects.$projectId.repos'
 import { Route as ApiPublicV2ProjectsProjectIdSourcesRouteImport } from './routes/api/public/v2/projects.$projectId.sources'
 import { Route as ApiPublicV2SignalsArticlesSyncRouteImport } from './routes/api/public/v2/signals.articles.sync'
+import { Route as ApiPublicV2SignalsDownloadFormatRouteImport } from './routes/api/public/v2/signals.download.$format'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -998,6 +999,12 @@ const ApiPublicV2SignalsArticlesSyncRoute =
     path: '/api/public/v2/signals/articles/sync',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiPublicV2SignalsDownloadFormatRoute =
+  ApiPublicV2SignalsDownloadFormatRouteImport.update({
+    id: '/api/public/v2/signals/download/$format',
+    path: '/api/public/v2/signals/download/$format',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -1156,6 +1163,7 @@ export interface FileRoutesByFullPath {
   '/api/public/v2/projects/$projectId/repos': typeof ApiPublicV2ProjectsProjectIdReposRoute
   '/api/public/v2/projects/$projectId/sources': typeof ApiPublicV2ProjectsProjectIdSourcesRoute
   '/api/public/v2/signals/articles/sync': typeof ApiPublicV2SignalsArticlesSyncRoute
+  '/api/public/v2/signals/download/$format': typeof ApiPublicV2SignalsDownloadFormatRoute
   '/api/public/v1/projects/$projectId/': typeof ApiPublicV1ProjectsProjectIdIndexRoute
   '/api/public/v2/projects/$projectId/': typeof ApiPublicV2ProjectsProjectIdIndexRoute
 }
@@ -1315,6 +1323,7 @@ export interface FileRoutesByTo {
   '/api/public/v2/projects/$projectId/repos': typeof ApiPublicV2ProjectsProjectIdReposRoute
   '/api/public/v2/projects/$projectId/sources': typeof ApiPublicV2ProjectsProjectIdSourcesRoute
   '/api/public/v2/signals/articles/sync': typeof ApiPublicV2SignalsArticlesSyncRoute
+  '/api/public/v2/signals/download/$format': typeof ApiPublicV2SignalsDownloadFormatRoute
   '/api/public/v1/projects/$projectId': typeof ApiPublicV1ProjectsProjectIdIndexRoute
   '/api/public/v2/projects/$projectId': typeof ApiPublicV2ProjectsProjectIdIndexRoute
 }
@@ -1477,6 +1486,7 @@ export interface FileRoutesById {
   '/api/public/v2/projects/$projectId/repos': typeof ApiPublicV2ProjectsProjectIdReposRoute
   '/api/public/v2/projects/$projectId/sources': typeof ApiPublicV2ProjectsProjectIdSourcesRoute
   '/api/public/v2/signals/articles/sync': typeof ApiPublicV2SignalsArticlesSyncRoute
+  '/api/public/v2/signals/download/$format': typeof ApiPublicV2SignalsDownloadFormatRoute
   '/api/public/v1/projects/$projectId/': typeof ApiPublicV1ProjectsProjectIdIndexRoute
   '/api/public/v2/projects/$projectId/': typeof ApiPublicV2ProjectsProjectIdIndexRoute
 }
@@ -1639,6 +1649,7 @@ export interface FileRouteTypes {
     | '/api/public/v2/projects/$projectId/repos'
     | '/api/public/v2/projects/$projectId/sources'
     | '/api/public/v2/signals/articles/sync'
+    | '/api/public/v2/signals/download/$format'
     | '/api/public/v1/projects/$projectId/'
     | '/api/public/v2/projects/$projectId/'
   fileRoutesByTo: FileRoutesByTo
@@ -1798,6 +1809,7 @@ export interface FileRouteTypes {
     | '/api/public/v2/projects/$projectId/repos'
     | '/api/public/v2/projects/$projectId/sources'
     | '/api/public/v2/signals/articles/sync'
+    | '/api/public/v2/signals/download/$format'
     | '/api/public/v1/projects/$projectId'
     | '/api/public/v2/projects/$projectId'
   id:
@@ -1959,6 +1971,7 @@ export interface FileRouteTypes {
     | '/api/public/v2/projects/$projectId/repos'
     | '/api/public/v2/projects/$projectId/sources'
     | '/api/public/v2/signals/articles/sync'
+    | '/api/public/v2/signals/download/$format'
     | '/api/public/v1/projects/$projectId/'
     | '/api/public/v2/projects/$projectId/'
   fileRoutesById: FileRoutesById
@@ -2071,6 +2084,7 @@ export interface RootRouteChildren {
   ApiPublicV2ProjectsProjectIdReposRoute: typeof ApiPublicV2ProjectsProjectIdReposRoute
   ApiPublicV2ProjectsProjectIdSourcesRoute: typeof ApiPublicV2ProjectsProjectIdSourcesRoute
   ApiPublicV2SignalsArticlesSyncRoute: typeof ApiPublicV2SignalsArticlesSyncRoute
+  ApiPublicV2SignalsDownloadFormatRoute: typeof ApiPublicV2SignalsDownloadFormatRoute
   ApiPublicV1ProjectsProjectIdIndexRoute: typeof ApiPublicV1ProjectsProjectIdIndexRoute
   ApiPublicV2ProjectsProjectIdIndexRoute: typeof ApiPublicV2ProjectsProjectIdIndexRoute
 }
@@ -3190,6 +3204,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicV2SignalsArticlesSyncRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/v2/signals/download/$format': {
+      id: '/api/public/v2/signals/download/$format'
+      path: '/api/public/v2/signals/download/$format'
+      fullPath: '/api/public/v2/signals/download/$format'
+      preLoaderRoute: typeof ApiPublicV2SignalsDownloadFormatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -3428,6 +3449,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicV2ProjectsProjectIdSourcesRoute:
     ApiPublicV2ProjectsProjectIdSourcesRoute,
   ApiPublicV2SignalsArticlesSyncRoute: ApiPublicV2SignalsArticlesSyncRoute,
+  ApiPublicV2SignalsDownloadFormatRoute: ApiPublicV2SignalsDownloadFormatRoute,
   ApiPublicV1ProjectsProjectIdIndexRoute:
     ApiPublicV1ProjectsProjectIdIndexRoute,
   ApiPublicV2ProjectsProjectIdIndexRoute:

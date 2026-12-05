@@ -7,6 +7,10 @@ import { SiteLayout } from "./SiteLayout";
 import { getSavedKey, saveKey } from "./api-key-store";
 import { SILOS, type Silo } from "@/lib/public-api/export";
 
+function TerminalExportsLayout({ children }: { children: ReactNode }) {
+  return <div className="site intel-app-shell"><main>{children}</main></div>;
+}
+
 export function DataExports({ app = false }: { app?: boolean }) {
   const [key, setKey] = useState("");
   const [connected, setConnected] = useState(false);
@@ -24,7 +28,7 @@ export function DataExports({ app = false }: { app?: boolean }) {
   if (query) params.set("q", query);
   if (since) params.set("since", new Date(since + "T00:00:00Z").toISOString());
   const path = `/api/public/v2/export/data.${format}?${params}`;
-  const Wrap = app ? ({ children }: { children: ReactNode }) => <div className="site intel-app-shell"><main>{children}</main></div> : SiteLayout;
+  const Wrap = app ? TerminalExportsLayout : SiteLayout;
   async function fetchFile(pathname: string, credential: string) {
     const res = await fetch(pathname, { headers: { "x-api-key": credential.trim() } });
     if (!res.ok) {
@@ -55,7 +59,7 @@ export function DataExports({ app = false }: { app?: boolean }) {
     const url = URL.createObjectURL(blob), a = document.createElement("a");
     a.href = url; a.download = `canton-signals.${result.format}`; a.click(); URL.revokeObjectURL(url);
   }
-  return <Wrap>
+  return <Wrap><div className="api-docs-content">
     <section className="site-page-head">
       <div className="site-eyebrow">Canton Open Intelligence API · v2 · Data Exports</div>
       <h1 className="site-h1 text-left">Canton Signals.<br /><em>Your data, your format.</em></h1>
@@ -97,5 +101,5 @@ export function DataExports({ app = false }: { app?: boolean }) {
       {result && <div className="mt-8"><div className="flex justify-between flex-wrap gap-3 mb-3"><h3 className="text-lg font-medium">canton-signals.{result.format}</h3><div className="flex gap-2"><Button variant="outline" className="dx-btn-quiet" onClick={async () => { try { await navigator.clipboard.writeText(result.body); setCopied(true); setTimeout(() => setCopied(false), 2000); } catch { setError("Clipboard unavailable. Download the file instead."); } }}><Copy />{copied ? "Copied" : "Copy"}</Button><Button className="dx-btn-primary" onClick={download}><Download />Download</Button></div></div><pre className="border border-border bg-muted text-foreground p-4 rounded-md overflow-auto max-h-96 text-xs whitespace-pre-wrap break-words">{result.body.slice(0, 18000)}{result.body.length > 18000 ? "\n… preview shortened; the download includes the full file." : ""}</pre></div>}
       <div className="mt-12"><div className="site-eyebrow">API request</div><pre className="site-code overflow-x-auto whitespace-pre-wrap break-words">{`curl 'https://canton.w3ai.io${path}' \\\n  -H 'x-api-key: YOUR_CANTON_API_KEY' \\\n  -o canton-signals.${format}`}</pre><p className="text-sm text-muted-foreground mt-4">RSS readers must support an authentication header. API keys are never placed in subscription URLs. Pagination details are included in each file.</p></div>
     </section>
-  </Wrap>;
+  </div></Wrap>;
 }

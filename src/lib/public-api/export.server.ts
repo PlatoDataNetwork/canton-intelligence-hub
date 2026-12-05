@@ -59,10 +59,10 @@ export async function collectExport(request: Request, opts: ReturnType<typeof pa
       const ready = new Map(rows(articles.data).filter(r => hasArticleBody(r["article"])).map(r => [text(r["url"]), obj(r["article"])]));
       for (const r of selected) {
         const article = ready.get(text(r["url"]));
-        if (!article) continue;
-        const item = record(silo, { ...r, markdown: article["markdown"], url: `https://canton.w3ai.io/feed/${feedSlug(text(r["title"]))}` }, text(r["fetched_at"]) || null);
-        item.source_urls = [...new Set([text(article["sourceUrl"]), text(r["url"])].filter(u => /^https?:\/\//.test(u)))];
-        item.data = { ...r, article }; all.push(item);
+        const item = record(silo, { ...r, markdown: article?.["markdown"] ?? text(r["description"]), url: `https://canton.w3ai.io/feed/${feedSlug(text(r["title"]))}` }, text(r["fetched_at"]) || null);
+        item.source_urls = [...new Set([text(article?.["sourceUrl"]), text(r["url"])].filter(u => /^https?:\/\//.test(u)))];
+        item.data = article ? { ...r, article, content_status: "full_article", full_article_available: true } : { ...r, content_status: "archived_summary_only", full_article_available: false };
+        all.push(item);
       }
       // A remix can have an empty live archive. Preserve the approved published snapshot,
       // explicitly as metadata/summary only, never inventing missing full article content.
@@ -71,7 +71,8 @@ export async function collectExport(request: Request, opts: ReturnType<typeof pa
       if (archiveCount?.count === 0) {
         const { default: snapshot } = await import("@/lib/published-intel-snapshot");
         const archive = rows(snapshot).filter(r => r["source_type"] !== "github");
-        const filtered = archive.filter(r => !opts.q || text(r["title"]).toLowerCase().includes(opts.q.toLowerCase())).filter(r => !opts.since || text(r["published_at"]) >= opts.since);
+        const filtered = archive.filter(r => !opts.q || text(r["title"]).toLowerCase().includes(opts.q.toLowerCase())).filter(r => !opts.since || text(r["published_at"]) >= opts.since)
+          .sort((a, b) => (Date.parse(text(b["published_at"])) || 0) - (Date.parse(text(a["published_at"])) || 0) || text(a["id"]).localeCompare(text(b["id"])));
         hasMore = filtered.length > start + opts.limit;
         all = filtered.slice(start, start + opts.limit).map(r => {
           const item = record(silo, { ...r, url: `https://canton.w3ai.io/feed/${feedSlug(text(r["title"]))}` }, text(r["fetched_at"]) || null);

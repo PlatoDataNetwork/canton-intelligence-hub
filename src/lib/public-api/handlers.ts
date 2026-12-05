@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { apiError, apiJson, CORS, forwardIfExternal, newApiKey, sha256 } from "./core";
 import { exportAccess } from "./export-auth";
-import { EXPORT_USAGE, formatExport, parseExport } from "./export";
+import { EXPORT_USAGE, formatExport, parseExport, type Silo } from "./export";
 import { EXPORT_DISCLOSURE } from "./export-disclosure";
 import { guard, protectedGet } from "./guard";
 import { datasetMetadata, findProject, listProjects, PERIODS, projectActivity, projectDetail, projectRepos, projectSources, type Period } from "./data";
@@ -60,12 +60,12 @@ export const handleChanges = protectedGet(async ({ url }) => {
 
 export const handleDatasetsMetadata = protectedGet(() => datasetMetadata());
 
-export function handleExport(schemaVersion: "1.0" | "2.0") {
+export function handleExport(schemaVersion: "1.0" | "2.0", fixedSilos?: Silo[]) {
   return async ({ request, params }: { request: Request; params: { format: string } }) => {
     const format = params.format.replace(/^data\./, "");
     if (format !== "md" && format !== "json" && format !== "rss") return apiError(400, "bad_format", "Choose data.md, data.json or data.rss.");
     let opts;
-    try { opts = parseExport(new URL(request.url)); } catch (e) { return apiError(400, "bad_request", e instanceof Error ? e.message : "Invalid selection."); }
+    try { const url = new URL(request.url); if (fixedSilos) url.searchParams.set("silos", fixedSilos.join(",")); opts = parseExport(url); } catch (e) { return apiError(400, "bad_request", e instanceof Error ? e.message : "Invalid selection."); }
     const forwarded = await forwardIfExternal(request);
     if (forwarded) return forwarded;
     const denied = await exportAccess(request);
@@ -149,7 +149,7 @@ export function signalsCsv(rows: Record<string, unknown>[]) {
   return [cols.join(","), ...rows.map((r) => cols.map((c) => csvCell(r[c])).join(","))].join("\r\n") + "\r\n";
 }
 
-export async function handleSignals({ request }: { request: Request; params: unknown }) {
+export async function handleLegacySignals({ request }: { request: Request; params?: unknown }) {
   const fwd = await forwardIfExternal(request);
   if (fwd) return fwd;
   const parsed = parseSignalQuery(new URL(request.url));
@@ -185,3 +185,11 @@ export const handleSignalDetail = protectedGet<{ signalId: string }>(async ({ pa
   const { data: article } = await db.rpc("get_feed_article", { _url: data.url });
   return { data: { ...data, article: article ?? null } };
 });
+
+export const handleSignalDownload = handleExport("2.0", ["signals"]);
+/** Explicit legacy filters retain their existing standard-quota response contract. */
+export function handleSignals({ request }: { request: Request; params?: unknown }) {
+  const url = new URL(request.url);
+  if (["type", "source_type", "project", "host", "until", "format"].some(name => url.searchParams.has(name))) return handleLegacySignals({ request });
+  return handleSignalDownload({ request, params: { format: "json" } });
+}

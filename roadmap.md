@@ -1,5 +1,10 @@
 # Roadmap
 
+## Latest sandbox API documentation transfer
+- [x] Inspect authoritative sandbox source and transfer API-only page, key flow, playground, scoped presentation and Signals downloads; preserve production credentials, tables and snapshots.
+- [x] Verify real production-data issuance/existing-key flows, all V1/V2 core reads, filtered Signals pagination, JSON/CSV/RSS/Markdown files, all 11 export datasets, dropdown keyboard focus, synchronized/direct version controls, public/Terminal parity, desktop/mobile themes and Safari engine. 47 tests pass; no page errors or sandbox requests. See docs/api-sandbox-transfer-review.md for deliberate compatibility differences.
+- [ ] After approval and publishing, repeat API request and downloads on canton.w3ai.io; blocked on approval and deployment.
+
 ## Canton inTokenization mobile formatting
 - [x] Replace fixed screen page heights and miniature scaling with readable, content-driven pages; preserve text, slides, URL and original PDF.
 - [x] Verify all 49 report pages in phone WebKit at 390px, Chrome at 320/430px and desktop at 1105px: no footer collisions, horizontal overflow, broken images or browser errors; measured iframe height matches content. Visually checked summary margins and stacked stats. Physical-device testing and live deployment remain outside this check.

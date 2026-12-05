@@ -5,6 +5,7 @@ import { isValidKey, maskKey, saveKey, useSavedKey } from "./api-key-store";
 
 import { filterOptions, type ParamOption } from "./combobox-options";
 import { Button } from "@/components/ui/button";
+import { ApiKeyDialog } from "./ApiKeyDialog";
 
 type Param = { name: string; label: string; placeholder?: string; options?: ParamOption[]; def?: string };
 type Ep = { id: string; title: string; path: string; params: Param[]; open?: boolean };
@@ -42,15 +43,6 @@ function endpointsFor(version: "v1" | "v2"): Ep[] {
     { id: "health", title: "Service health", path: `${p}/health`, params: [], open: true },
   ];
   if (version === "v2") {
-    base.push(
-      { id: "sig", title: "Latest signals", path: "/v2/signals", params: [
-        { name: "type", label: "Type", options: [{ value: "articles", label: "Articles (news + briefings)" }, { value: "briefing", label: "Infiniti Briefings" }, { value: "news", label: "News / websites" }, { value: "github", label: "GitHub" }, { value: "all", label: "Everything" }], def: "articles" },
-        { name: "q", label: "Search title", placeholder: "e.g. stablecoin" },
-        { name: "project", label: "Project ID", placeholder: "e.g. digital-asset" },
-        { name: "since", label: "Since (ISO time)", placeholder: "2026-11-01T00:00:00Z" },
-        { name: "limit", label: "Per page", def: "10" }, { name: "page", label: "Page", def: "1" } ] },
-      { id: "sig1", title: "Signal by ID", path: "/v2/signals/{signal_id}", params: [{ name: "signal_id", label: "Signal ID", placeholder: "Paste an id from Latest signals" }] },
-    );
     base.push({
       id: "export",
       title: "Data exports (JSON / RSS / Markdown)",
@@ -63,6 +55,19 @@ function endpointsFor(version: "v1" | "v2"): Ep[] {
         { name: "page", label: "Page", def: "1" },
       ],
     });
+    const signalParams: Param[] = [
+      { name: "q", label: "Search titles", placeholder: "Company or topic" },
+      { name: "since", label: "Published since (ISO time)", placeholder: "2026-11-01T00:00:00Z" },
+      { name: "page", label: "Page", def: "1" },
+      { name: "limit", label: "Per page (max 100)", def: "25" },
+    ];
+    base.push(
+      { id: "signals", title: "Latest Signals", path: "/v2/signals", params: signalParams },
+      { id: "signal-download", title: "Download Signals", path: "/v2/signals/download/data.{format}", params: [
+        { name: "format", label: "Format", options: ["json", "rss", "md"], def: "json" },
+        ...signalParams,
+      ] },
+    );
   }
   return base;
 }
@@ -137,7 +142,7 @@ function Fields({ obj }: { obj: Record<string, unknown> }) {
 }
 function Table({ rows }: { rows: Record<string, unknown>[] }) {
   if (!rows.length) return <p className="pg-mute">No records.</p>;
-  const cols = Object.keys(rows[0]!).filter((k) => rows.some((r) => r[k] == null || typeof r[k] !== "object" || (Array.isArray(r[k]) && (r[k] as unknown[]).every((x) => typeof x !== "object")))).slice(0, 6);
+  const cols = Object.keys(rows[0] ?? {}).filter((k) => rows.some((r) => r[k] == null || typeof r[k] !== "object" || (Array.isArray(r[k]) && (r[k] as unknown[]).every((x) => typeof x !== "object")))).slice(0, 6);
   return (
     <div className="pg-tablewrap"><table className="pg-table">
       <thead><tr>{cols.map((c) => <th key={c}>{label(c)}</th>)}</tr></thead>
@@ -233,7 +238,7 @@ function Combobox({
 
   return (
     <div className="pg-cb" ref={wrap} onKeyDown={onKey}>
-      <button
+      <Button variant="ghost"
         ref={trigger}
         type="button"
         className="pg-cb-btn"
@@ -244,7 +249,7 @@ function Combobox({
       >
         <span className="pg-cb-val">{current?.label ?? labelText}</span>
         <ChevronDown size={14} className="pg-cb-chev" aria-hidden="true" />
-      </button>
+      </Button>
       {open && (
         <div className="pg-cb-pop">
           {searchable && (
@@ -258,9 +263,9 @@ function Combobox({
                 aria-label={`Search ${labelText}`}
               />
               {q && (
-                <button type="button" className="pg-cb-clear" aria-label="Clear search" onClick={() => { setQ(""); search.current?.focus(); }}>
+                <Button variant="ghost" type="button" className="pg-cb-clear" aria-label="Clear search" onClick={() => { setQ(""); search.current?.focus(); }}>
                   <X size={12} />
-                </button>
+                </Button>
               )}
             </div>
           )}
@@ -269,7 +274,7 @@ function Combobox({
               <p className="pg-cb-none">Nothing matches “{q.trim()}”.</p>
             ) : (
               shown.map((o, i) => (
-                <button
+                <Button variant="ghost"
                   key={o.value || "__any"}
                   type="button"
                   role="option"
@@ -281,7 +286,7 @@ function Combobox({
                 >
                   <span className="pg-cb-opt-lbl"><Hit text={o.label} q={q} /></span>
                   {o.value === value && <Check size={13} aria-hidden="true" />}
-                </button>
+                </Button>
               ))
             )}
           </div>
@@ -294,6 +299,8 @@ function Combobox({
 /** REST endpoint list where each card can be run in place; the reply opens as an accordion inside the card. */
 export function EndpointList({ docs, version = "v1" }: { docs: [string, string, string][]; version?: "v1" | "v2" }) {
   const [openId, setOpenId] = useState<string | null>(null);
+  const [keyPrompt, setKeyPrompt] = useState(false);
+  const key = useSavedKey();
   const eps = endpointsFor(version);
   return (
     <div className="site-list">
@@ -308,7 +315,7 @@ export function EndpointList({ docs, version = "v1" }: { docs: [string, string, 
               aria-label={`${open ? "Close" : "Try"} ${ep.title}`}
               aria-expanded={open}
               aria-controls={`pg-panel-${version}-${ep.id}`}
-              onClick={() => setOpenId(open ? null : ep.id)}
+              onClick={() => { setOpenId(open ? null : ep.id); if (!open && !ep.open && !key) setKeyPrompt(true); }}
             >
             <span className="pg-card-heading">
               <span className={`site-method ${d[0].toLowerCase()}`}>{d[0]}</span>
@@ -320,16 +327,17 @@ export function EndpointList({ docs, version = "v1" }: { docs: [string, string, 
             <span className="pg-card-description">{d[2]}</span>
             </Button>
             <div id={`pg-panel-${version}-${ep.id}`} hidden={!open}>
-              {open && <EndpointRunner ep={ep} />}
+              {open && <EndpointRunner ep={ep} onRequireKey={() => setKeyPrompt(true)} />}
             </div>
           </div>
         );
       })}
+      <ApiKeyDialog open={keyPrompt} onOpenChange={setKeyPrompt} version={version} />
     </div>
   );
 }
 
-function EndpointRunner({ ep }: { ep: Ep }) {
+function EndpointRunner({ ep, onRequireKey }: { ep: Ep; onRequireKey: () => void }) {
   const key = useSavedKey();
   const [vals, setVals] = useState<Record<string, string>>({});
   const [busy, setBusy] = useState(false);
@@ -383,11 +391,11 @@ function EndpointRunner({ ep }: { ep: Ep }) {
         </div>
       )}
       {needsKey ? (
-        <p className="pg-note">This endpoint needs a free key. <a className="site-inline" href="#get-key">Get one in seconds</a> and it's saved in this browser, so you can run it right here.</p>
+        <Button variant="outline" className="mt-3" onClick={onRequireKey}><KeyRound size={15} />Use or generate an API key</Button>
       ) : (
-        <button className="site-btn primary pg-run" onClick={run} aria-busy={busy}>
+        <Button variant="ghost" className="site-btn primary pg-run" onClick={run} disabled={busy} aria-busy={busy}>
           <Play size={15} /> {busy ? "Running…" : "Run request"}
-        </button>
+        </Button>
       )}
       {res && (
         <div className="pg-out" aria-live="polite">
@@ -398,16 +406,16 @@ function EndpointRunner({ ep }: { ep: Ep }) {
             <div className="pg-actions">
               {res.text === undefined ? (
                 <>
-                  <button className="pg-toggle" onClick={() => setRaw(!raw)}>{raw ? "Formatted view" : "Raw JSON"}</button>
-                  <button className="pg-toggle" onClick={() => downloadFile(JSON.stringify(res.body, null, 2), `canton-${ep.id}.json`, "application/json")}>
+                  <Button variant="ghost" className="pg-toggle" onClick={() => setRaw(!raw)}>{raw ? "Formatted view" : "Raw JSON"}</Button>
+                  <Button variant="ghost" className="pg-toggle" onClick={() => downloadFile(JSON.stringify(res.body, null, 2), `canton-${ep.id}.json`, "application/json")}>
                     <Download size={12} aria-hidden="true" /> JSON
-                  </button>
-                  <button className="pg-toggle" onClick={() => downloadFile(toCsv(res.body), `canton-${ep.id}.csv`, "text/csv;charset=utf-8")}>
+                  </Button>
+                  <Button variant="ghost" className="pg-toggle" onClick={() => downloadFile(toCsv(res.body), `canton-${ep.id}.csv`, "text/csv;charset=utf-8")}>
                     <Download size={12} aria-hidden="true" /> CSV
-                  </button>
+                  </Button>
                 </>
               ) : (
-                <button
+                <Button variant="ghost"
                   className="pg-toggle"
                   onClick={() => {
                     const ext = vals["format"] === "rss" ? "rss" : vals["format"] === "md" ? "md" : "txt";
@@ -415,7 +423,7 @@ function EndpointRunner({ ep }: { ep: Ep }) {
                   }}
                 >
                   <Download size={12} aria-hidden="true" /> Download
-                </button>
+                </Button>
               )}
             </div>
           </div>
@@ -430,41 +438,44 @@ function EndpointRunner({ ep }: { ep: Ep }) {
 }
 
 /** Corner profile button: shows, copies, adds or forgets the key saved in this browser. */
-export function ApiKeyProfile() {
+export function ApiKeyProfile({ version = "v2" }: { version?: "v1" | "v2" }) {
   const key = useSavedKey();
   const [open, setOpen] = useState(false);
   const [show, setShow] = useState(false);
   const [draft, setDraft] = useState("");
   const [msg, setMsg] = useState("");
+  const [keyPrompt, setKeyPrompt] = useState(false);
   return (
     <div className="pg-prof" data-no-count>
       {open && (
         <div className="pg-pop" role="dialog" aria-label="Your API key">
-          <div className="pg-pop-head"><b>Your API key</b><button aria-label="Close" onClick={() => setOpen(false)}><X size={16} /></button></div>
+          <div className="pg-pop-head"><b>Your API key</b><Button variant="ghost" aria-label="Close" onClick={() => setOpen(false)}><X size={16} /></Button></div>
           {key ? (
             <>
               <code className="pg-key">{show ? key : maskKey(key)}</code>
               <div className="pg-pop-acts">
-                <button onClick={() => setShow(!show)}>{show ? <EyeOff size={14} /> : <Eye size={14} />}{show ? "Hide" : "Reveal"}</button>
-                <button onClick={() => { navigator.clipboard?.writeText(key); setMsg("Copied."); }}><Copy size={14} />Copy</button>
-                <button onClick={() => { document.getElementById("rest-api")?.scrollIntoView({ behavior: "smooth" }); setOpen(false); }}><Play size={14} />Try endpoints</button>
-                <button onClick={() => { saveKey(null); setShow(false); setMsg("Key removed from this browser."); }}><LogOut size={14} />Forget</button>
+                <Button variant="ghost" onClick={() => setShow(!show)}>{show ? <EyeOff size={14} /> : <Eye size={14} />}{show ? "Hide" : "Reveal"}</Button>
+                <Button variant="ghost" onClick={() => { navigator.clipboard?.writeText(key); setMsg("Copied."); }}><Copy size={14} />Copy</Button>
+                <Button variant="ghost" onClick={() => { document.getElementById("rest-api")?.scrollIntoView({ behavior: "smooth" }); setOpen(false); }}><Play size={14} />Try endpoints</Button>
+                <Button variant="ghost" onClick={() => { saveKey(null); setShow(false); setMsg("Key removed from this browser."); }}><LogOut size={14} />Forget</Button>
               </div>
               <p className="pg-mute">Saved in this browser only. It is never shown to anyone else.</p>
             </>
           ) : (
             <form onSubmit={(e) => { e.preventDefault(); if (isValidKey(draft)) { saveKey(draft.trim()); setDraft(""); setMsg("Key saved."); } else setMsg("That doesn't look like a Canton Signals key (csk_…)."); }}>
-              <p className="pg-mute">Paste a key you already have, or get a new one on this page.</p>
+              <p className="pg-mute">Paste a key you already have.</p>
               <input value={draft} onChange={(e) => setDraft(e.target.value)} placeholder="csk_…" aria-label="API key" />
-              <button className="site-btn primary" type="submit">Save key</button>
+              <Button variant="ghost" className="site-btn primary" type="submit">Save key</Button>
+              <Button variant="outline" type="button" onClick={() => { setOpen(false); setKeyPrompt(true); }}>Generate new key</Button>
             </form>
           )}
           {msg && <p className="pg-mute" role="status">{msg}</p>}
         </div>
       )}
-      <button className={`pg-prof-btn${key ? " has" : ""}`} title="Your API key" aria-label="Your API key" aria-expanded={open} onClick={() => { setOpen(!open); setMsg(""); }}>
+      <Button variant="ghost" className={`pg-prof-btn${key ? " has" : ""}`} title="Your API key" aria-label="Your API key" aria-expanded={open} onClick={() => { setOpen(!open); setMsg(""); }}>
         <KeyRound size={20} />
-      </button>
+      </Button>
+      <ApiKeyDialog open={keyPrompt} onOpenChange={setKeyPrompt} version={version} />
     </div>
   );
 }

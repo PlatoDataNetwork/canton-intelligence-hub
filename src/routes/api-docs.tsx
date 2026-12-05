@@ -1,16 +1,18 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Download, GitBranch } from "lucide-react";
-import { useEffect, useState, type FormEvent, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { SiteLayout, meta } from "@/components/site/SiteLayout";
 import { ApiKeyProfile, EndpointList } from "@/components/site/ApiPlayground";
-import { saveKey, useSavedKey } from "@/components/site/api-key-store";
+import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/api-docs")({
-  head: () =>
-    meta(
-      "Canton Signals API — Open Canton Network Data and MCP Server",
-      "Free Canton Open Intelligence API and MCP server: projects, sources, repositories, signals, activity and changes, with an instant free API key.",
-    ),
+  head: () => ({
+    meta: meta(
+      "Canton Signals Open Intelligence API & MCP Documentation",
+      "Explore the Canton Signals REST API v1/v2, free instant API keys, on-the-fly data exports, and MCP server for projects, repos, activity and signals.",
+    ).meta.filter(tag => !("property" in tag && tag.property === "og:image") && !("name" in tag && tag.name === "twitter:image")),
+    links: [{ rel: "canonical", href: "https://canton.w3ai.io/api-docs" }],
+  }),
   component: () => <ApiDocs />,
 });
 
@@ -41,9 +43,9 @@ function versionedEndpoints(v: ApiVersion): [string, string, string][] {
     ["GET", `${p}/health`, "Returns live API status and current server timestamp so you can check uptime. No API key needed."],
   ];
   if (v === "v2") {
-    list.push(["GET", "/v2/signals?type=briefing&q=&project=&since=&until=&page=&limit=&format=json", "v2 only — lists the latest signals, newest first. Filter by type (articles, briefing, news, github, all), keyword, project, source host or date range; add format=csv to download."]);
-    list.push(["GET", "/v2/signals/{signal_id}", "v2 only — returns one signal with its published article text when available."]);
     list.push(["GET", "/v2/export/data.{format}?silos=&q=&since=&page=&limit=", "v2 only — returns ready-to-republish or LLM-ready bundles in JSON Feed (.json), RSS 2.0 (.rss) or Markdown (.md) across any public dataset."]);
+    list.push(["GET", "/v2/signals?q=&since=&page=&limit=", "v2 only — downloads the latest non-GitHub Signal articles as JSON Feed, newest first, with full available content, original-source links and timestamps. Filter titles with q or publication dates with since (ISO time). Defaults: page 1, limit 25 (maximum 100); follow next_page to retrieve all matches. Archived summary-only records are explicitly labelled. Uses your API key; unlimited export requests for now."]);
+    list.push(["GET", "/v2/signals/download/data.{format}?q=&since=&page=&limit=", "v2 only — downloads the same filtered Signals as JSON Feed (.json), RSS (.rss) or Markdown (.md). Supports q, since, page and limit; no dataset selection needed. Source attribution and disclosures travel with each file. Uses your API key; unlimited export requests for now."]);
   }
   return list;
 }
@@ -58,6 +60,10 @@ const ENDPOINTS: [string, string, string][] = [
   ["POST", "/api/public/research-suggest", "Three suggested research prompts for a project. Body: { projectId, project }. Same-origin only."],
 ];
 
+function TerminalDocsLayout({ children }: { children: ReactNode }) {
+  return <div className="site intel-app-shell"><main>{children}</main></div>;
+}
+
 export function ApiDocs({ app = false }: { app?: boolean }) {
   const [version, setVersion] = useState<ApiVersion>("v2");
   useEffect(() => {
@@ -68,58 +74,41 @@ export function ApiDocs({ app = false }: { app?: boolean }) {
     setVersion(next);
     const url = new URL(window.location.href);
     url.searchParams.set("v", next);
-    history.replaceState(null, "", url.pathname + url.search + url.hash);
+    history.replaceState(history.state, "", url.pathname + url.search + url.hash);
   }
-  const Wrap = app
-    ? ({ children }: { children: ReactNode }) => <div className="site intel-app-shell"><main>{children}</main></div>
-    : SiteLayout;
+  const Wrap = app ? TerminalDocsLayout : SiteLayout;
   const isV2 = version === "v2";
   return (
     <Wrap>
+      <div className="api-docs-content">
       <section className="site-page-head">
         <div className="api-head">
           <div className="api-head-main">
             <div className="site-eyebrow">API</div>
-            <h1 className="site-h1" style={{ textAlign: "left" }}>
-              Ask the ecosystem.<br />
-              <em>Programmatically.</em>
+            <h1 className="site-h1 api-title" style={{ textAlign: "left" }}>
+              Canton Open Intelligence API.
+              <em>Ask the ecosystem. Programmatically.</em>
             </h1>
             <p className="site-p">
               Everything Canton Signals shows on screen is available to you as well — the registry,
-              the Signal Feed, the analyst. The {version} API takes a free key you get instantly below — one form,
-              once, and it never expires.
+              the Signal Feed, the analyst. Browse the {version} requests below. Use your existing API key or generate a free one when you try a request.
             </p>
           </div>
-          <VersionSwitcher version={version} onChange={pickVersion} />
+          <div className="api-toolbar"><VersionSwitcher version={version} onChange={pickVersion} /><ExportAction app={app} onSelect={() => pickVersion("v2")} /></div>
         </div>
+        <dl className="api-connection-details">
+          <div><dt>Base address</dt><dd><code>https://canton.w3ai.io/api/public</code></dd></div>
+          <div><dt>Authentication</dt><dd>Send your key in the <code>x-api-key</code> header.</dd></div>
+          <div><dt>Specification</dt><dd><a href={`/api/public/${version}/openapi.json`}>OpenAPI 3.1 · {version}</a></dd></div>
+        </dl>
+        <p className="api-response-note">Standard JSON responses include ETags and remaining-quota headers. Send <code>If-None-Match</code> to reuse unchanged responses with a 304. Export files use separate download headers.</p>
       </section>
 
-      {!app && <DocsJumpBar version={version} onVersionChange={pickVersion} />}
-      <GetKey version={version} />
-      <ApiKeyProfile />
-      {isV2 && (
-        <section className="site-sec !pt-5" id="data-exports">
-          <div className="site-eyebrow">Data Exports · v2</div>
-          <h2 className="site-h2">Your datasets. Three formats.</h2>
-          <p className="site-p mt-3">Pick any public datasets and download them as Markdown, JSON Feed or RSS with your API key — unlimited export requests for now. Endpoint: <code className="site-inline">/api/public/v2/export/data.{"{md|json|rss}"}</code>. Existing endpoint quotas are unchanged.</p>
-          <div className="mt-6">
-            <Link to={app ? "/exports" : "/data-export"} onClick={() => pickVersion("v2")} className="site-btn primary inline-flex items-center gap-2">
-              <Download size={16} />
-              Open Data Exports
-            </Link>
-          </div>
-        </section>
-      )}
+      <DocsJumpBar version={version} onVersionChange={pickVersion} app={app} />
+      <ApiKeyProfile version={version} />
 
       <section className="site-sec" id="rest-api" style={{ paddingTop: 20 }}>
         <div className="site-eyebrow">REST API · {version}</div>
-        <h2 className="site-h2">Canton Open Intelligence API.</h2>
-        <p className="site-p">
-          Base address: <code className="site-inline">https://canton.w3ai.io/api/public</code>. Send your key in
-          the <code className="site-inline">x-api-key</code> header. Responses carry ETags (send{" "}
-          <code className="site-inline">If-None-Match</code> for free 304s) and remaining-quota headers. Full spec:{" "}
-          <a className="site-inline" href={`/api/public/${version}/openapi.json`}>OpenAPI 3.1 ({version})</a>.
-        </p>
         <EndpointList key={version} docs={versionedEndpoints(version)} version={version} />
         <div className="site-code">
           {`curl -s https://canton.w3ai.io/api/public/${version}/projects?category=wallet \\
@@ -129,7 +118,13 @@ curl -s https://canton.w3ai.io/api/public/${version}/projects/digital-asset/acti
   -H 'x-api-key: csk_your_key_here'${isV2 ? `
 
 curl -s 'https://canton.w3ai.io/api/public/v2/export/data.rss?silos=signals,registry&limit=25' \\
-  -H 'x-api-key: csk_your_key_here'` : ""}
+  -H 'x-api-key: csk_your_key_here'
+
+curl -s 'https://canton.w3ai.io/api/public/v2/signals?limit=25' \\
+  -H 'x-api-key: csk_your_key_here' -o signals.json
+
+curl -s 'https://canton.w3ai.io/api/public/v2/signals/download/data.rss?q=Canton&since=2026-11-01T00:00:00Z' \\
+  -H 'x-api-key: csk_your_key_here' -o signals.rss` : ""}
 
 // JavaScript
 const res = await fetch("https://canton.w3ai.io/api/public/${version}/changes?since=2026-11-01T00:00:00Z", {
@@ -223,88 +218,51 @@ curl -s -X POST https://canton.w3ai.io/api/public/analyst-chat \\
           <a href="/disclaimer" className="site-btn ghost">Read the disclaimer</a>
         </div>
       </section>
+      </div>
     </Wrap>
   );
 }
 
-function GetKey({ version }: { version: ApiVersion }) {
-  const [state, setState] = useState<{ busy?: boolean; key?: string; err?: string }>({});
-  const saved = useSavedKey();
-  async function submit(e: FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    const f = new FormData(e.currentTarget);
-    setState({ busy: true });
-    try {
-      const res = await fetch(`/api/public/${version}/keys`, {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({ email: f.get("email"), label: f.get("label") || undefined, website: f.get("website") || "" }),
-      });
-      const j = await res.json();
-      if (!res.ok) setState({ err: j?.error?.message ?? "Could not create a key." });
-      else { setState({ key: j.api_key }); saveKey(j.api_key); }
-    } catch {
-      setState({ err: "Network error — try again." });
-    }
-  }
-  return (
-    <section className="site-sec" id="get-key" style={{ paddingTop: 20 }}>
-      <div className="site-eyebrow">Get your API key</div>
-      <h2 className="site-h2">Free, instant, never expires.</h2>
-      <p className="site-p">Enter your email and we issue a key on the spot. Copy it once and keep it — there is no need to ask again.</p>
-      {saved && !state.key && <p className="pg-note">A key is already saved in this browser — open the key icon in the corner to see it, or press <b>Try it</b> on any endpoint <a href="#rest-api">below</a>.</p>}
-      {state.key ? (
-        <div className="site-keyout">
-          <p className="site-p" style={{ margin: "0 0 10px" }}>Your key — copy it somewhere safe. It is also saved in this browser so you can press Try it on any endpoint below:</p>
-          <code>{state.key}</code>
-          <div className="site-ctas" style={{ justifyContent: "flex-start", marginTop: 14 }}>
-            <button type="button" className="site-btn primary" onClick={() => navigator.clipboard?.writeText(state.key ?? "")}>Copy key</button>
-          </div>
-        </div>
-      ) : (
-        <form className="site-keyform" onSubmit={submit}>
-          <input name="email" type="email" required maxLength={254} placeholder="you@company.com" aria-label="Email" />
-          <input name="label" maxLength={80} placeholder="Project name (optional)" aria-label="Project name" />
-          <input name="website" className="hp" tabIndex={-1} autoComplete="off" aria-hidden="true" />
-          <button className="site-btn primary" disabled={state.busy}>{state.busy ? "Creating…" : "Get API key"}</button>
-        </form>
-      )}
-      {state.err && <p className="site-keyerr" role="alert">{state.err}</p>}
-    </section>
-  );
+function ExportAction({ app, onSelect, tabbable = true }: { app: boolean; onSelect: () => void; tabbable?: boolean }) {
+  return <Button asChild className="api-export-action api-export-toolbar">
+    <Link to={app ? "/exports" : "/data-export"} onClick={onSelect} tabIndex={tabbable ? 0 : -1}>
+      <Download size={16} aria-hidden="true" />Data Exports
+    </Link>
+  </Button>;
 }
 
 /** Section jump bar: slides in under the header once the reader scrolls past the intro. */
-function DocsJumpBar({ version, onVersionChange }: { version: ApiVersion; onVersionChange: (v: ApiVersion) => void }) {
-  const isV2 = version === "v2";
+function DocsJumpBar({ version, onVersionChange, app }: { version: ApiVersion; onVersionChange: (v: ApiVersion) => void; app: boolean }) {
   const jumps: [string, string][] = [
-    ["get-key", "Get a key"],
-    ...(isV2 ? ([["data-exports", "Data Exports"]] as [string, string][]) : []),
     ["rest-api", "REST API"],
     ["mcp", "MCP server"],
     ["open-endpoints", "Open endpoints"],
     ["ground-rules", "Ground rules"],
   ];
   const [shown, setShown] = useState(false);
-  const [active, setActive] = useState("get-key");
+  const [active, setActive] = useState("rest-api");
   useEffect(() => {
+    const container = app ? document.getElementById("rest-api")?.closest<HTMLElement>(".ci-page") : null;
+    const target = container ?? window;
     const onScroll = () => {
-      const first = document.getElementById("get-key");
-      setShown(!!first && first.getBoundingClientRect().top < 120);
-      let cur = jumps[0]![0];
+      const top = container?.getBoundingClientRect().top ?? 0;
+      const first = document.getElementById("rest-api");
+      setShown(!!first && first.getBoundingClientRect().top - top < 120);
+      let cur = jumps[0]?.[0] ?? "rest-api";
       for (const [id] of jumps) {
         const el = document.getElementById(id);
-        if (el && el.getBoundingClientRect().top < 160) cur = id;
+        if (el && el.getBoundingClientRect().top - top < 160) cur = id;
       }
-      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) cur = jumps[jumps.length - 1]![0];
+      const atBottom = container ? container.clientHeight + container.scrollTop >= container.scrollHeight - 4 : window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+      if (atBottom) cur = jumps.at(-1)?.[0] ?? cur;
       setActive(cur);
     };
     onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, [isV2]);
+    target.addEventListener("scroll", onScroll, { passive: true });
+    return () => target.removeEventListener("scroll", onScroll);
+  }, [app]);
   return (
-    <nav className={`api-jump${shown ? " on" : ""}`} aria-label="API docs sections" aria-hidden={!shown}>
+    <nav className={`api-jump${shown ? " on" : ""}${app ? " api-jump--app" : ""}`} aria-label="API docs sections" aria-hidden={!shown}>
       <div className="api-jump-in">
         <div className="api-jump-wrap">
           <div className="api-jump-links">
@@ -319,15 +277,19 @@ function DocsJumpBar({ version, onVersionChange }: { version: ApiVersion; onVers
                   e.preventDefault();
                   const el = document.getElementById(id);
                   if (!el) return;
-                  window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 130, behavior: "smooth" });
-                  history.replaceState(null, "", `#${id}`);
+                  const container = app ? el.closest<HTMLElement>(".ci-page") : null;
+                  if (container) container.scrollTo({ top: el.getBoundingClientRect().top - container.getBoundingClientRect().top + container.scrollTop - 110, behavior: "smooth" });
+                  else window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 130, behavior: "smooth" });
+                  const url = new URL(window.location.href);
+                  url.hash = id;
+                  history.replaceState(history.state, "", url.pathname + url.search + url.hash);
                 }}
               >
                 {label}
               </a>
             ))}
           </div>
-          <VersionSwitcher version={version} onChange={onVersionChange} compact tabbable={shown} />
+          <div className="api-toolbar api-toolbar--compact"><VersionSwitcher version={version} onChange={onVersionChange} compact tabbable={shown} /><ExportAction app={app} onSelect={() => onVersionChange("v2")} tabbable={shown} /></div>
         </div>
       </div>
     </nav>
@@ -354,7 +316,8 @@ function VersionSwitcher({
       </span>
       <div className="api-ver-seg" role="group" aria-label="Switch API version">
         {(["v2", "v1"] as ApiVersion[]).map((v) => (
-          <button
+          <Button
+            variant="ghost"
             key={v}
             type="button"
             aria-pressed={version === v}
@@ -364,7 +327,7 @@ function VersionSwitcher({
           >
             {v}
             <small>{v === "v2" ? "Latest" : "Legacy"}</small>
-          </button>
+          </Button>
         ))}
       </div>
     </div>
