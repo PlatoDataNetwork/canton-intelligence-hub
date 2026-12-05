@@ -79,6 +79,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   const active = atlasOverview ? '' : navKey(location.pathname.replace(/^\//, "").replace(/^overview$/, ""));
   const [atlas, setAtlas] = useState<AtlasData | null>(null);
   const [collapsed, setCollapsed] = useState(false);
+  const [closedGroups, setClosedGroups] = useState<Record<string, boolean>>({});
   const [mobileOpen, setMobileOpen] = useState(false);
   const hostRef = useRef<HTMLDivElement>(null);
   const [legacyOn, setLegacyOn] = useState(!native);
@@ -111,6 +112,10 @@ export function AppShell({ children }: { children: ReactNode }) {
       setCollapsed((c) => { try { localStorage.setItem("ci-side", c ? "0" : "1"); } catch { /* ignore */ } return !c; });
     };
     try { setCollapsed(localStorage.getItem("ci-side") === "1"); } catch { /* storage unavailable */ }
+    try {
+      const saved = localStorage.getItem("ci-side-sections");
+      if (saved) setClosedGroups(JSON.parse(saved) as Record<string, boolean>);
+    } catch { /* storage unavailable */ }
     const onClose = () => setMobileOpen(false);
     window.addEventListener("ci:sidebar", onToggle);
     window.addEventListener("ci:close-drawer", onClose);
@@ -141,6 +146,14 @@ export function AppShell({ children }: { children: ReactNode }) {
     router.history.push(href);
   };
 
+  const toggleGroup = (group: string) => {
+    setClosedGroups((prev) => {
+      const next = { ...prev, [group]: !prev[group] };
+      try { localStorage.setItem("ci-side-sections", JSON.stringify(next)); } catch { /* ignore */ }
+      return next;
+    });
+  };
+
   return (
     <div className={`ci-dash${collapsed ? " collapsed" : ""}${mobileOpen ? " m-open" : ""}`}>
       <style>{"html,body{margin:0;overflow:hidden;background:#0b0b0c}html[data-theme=light],html[data-theme=light] body{background:#f6f6f2}"}</style>
@@ -162,24 +175,37 @@ export function AppShell({ children }: { children: ReactNode }) {
         </div>
         <div className="ci-side-scroll">
           <div className="mobile-drawer-tools"><HeaderSearch fullWidth dashboard /><div><LangMenu /><ThemeToggle /></div></div>
-          {NAV_GROUPS.map(([group, items], gi) => (
-            <div key={group}>
-              {gi > 0 && <hr />}
-              {items.map(([key, label]) => (
-                VIDEO_ITEMS[key] ? (
-                  <button key={key} type="button" onClick={() => { setMobileOpen(false); setClip(key); }} title={label} className="ci-nav">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" dangerouslySetInnerHTML={{ __html: NAV_ICONS[key] ?? "" }} />
-                    <span>{label}</span>
-                  </button>
-                ) : (
-                <a key={key} href={dashboardHref(key)} onClick={go(key)} title={label} className={`ci-nav${active === key ? " on" : ""}`} aria-current={active === key ? "page" : undefined}>
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" dangerouslySetInnerHTML={{ __html: NAV_ICONS[key] ?? "" }} />
-                  <span>{label}</span>
-                </a>
-                )
-              ))}
-            </div>
-          ))}
+          {NAV_GROUPS.map(([group, items], gi) => {
+            const isOpen = collapsed || !closedGroups[group];
+            const hasActive = items.some(([key]) => active === key);
+            const secId = `ci-sec-${gi}`;
+            return (
+              <div key={group} className={`ci-sec${isOpen ? " open" : ""}${hasActive ? " has-active" : ""}`}>
+                {gi > 0 && <hr />}
+                <button type="button" className="ci-sec-head" aria-expanded={isOpen} aria-controls={secId} onClick={() => toggleGroup(group)}>
+                  <span>{group}</span>
+                  <svg className="ci-sec-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+                </button>
+                {isOpen && (
+                  <div id={secId} className="ci-sec-items">
+                    {items.map(([key, label]) => (
+                      VIDEO_ITEMS[key] ? (
+                        <button key={key} type="button" onClick={() => { setMobileOpen(false); setClip(key); }} title={label} className="ci-nav">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" dangerouslySetInnerHTML={{ __html: NAV_ICONS[key] ?? "" }} />
+                          <span>{label}</span>
+                        </button>
+                      ) : (
+                        <a key={key} href={dashboardHref(key)} onClick={go(key)} title={label} className={`ci-nav${active === key ? " on" : ""}`} aria-current={active === key ? "page" : undefined}>
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" dangerouslySetInnerHTML={{ __html: NAV_ICONS[key] ?? "" }} />
+                          <span>{label}</span>
+                        </a>
+                      )
+                    ))}
+                  </div>
+                )}
+              </div>
+            );
+          })}
         </div>
         <div className="ci-side-drag" role="separator" aria-orientation="vertical" aria-label="Drag to collapse or expand the menu" title="Drag to collapse or expand"
           onPointerDown={(e) => {
