@@ -63,7 +63,7 @@ const TOOLS: Anthropic.Beta.BetaTool[] = [
   { name: "search_feed", description: "Search our own Signal Feed (canton.w3ai.io). Returns signal titles, dates, summaries and our own signal page URLs — cite these for news.", input_schema: obj({ query: { type: "string" }, limit: { type: "integer", description: "1-12, default 8" } }, ["query"]) },
   {
     name: "you_search",
-    description: "Search the live web using you.com's Web Search API. Returns ranked web and news results with snippets, titles, URLs, and timestamps for grounding analyst answers.",
+    description: "Search the live web using a web search API. Returns ranked web and news results with snippets, titles, URLs, and timestamps for grounding analyst answers.",
     input_schema: obj({
       query: { type: "string", description: "The natural language search query." },
       count: { type: "integer", description: "1-100, default 10." },

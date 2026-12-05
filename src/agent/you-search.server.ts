@@ -29,7 +29,7 @@ export async function youSearch(opts: {
   extraction?: YouExtraction | undefined;
 }): Promise<YouResult[]> {
   const key = process.env["YOU_API_KEY"];
-  if (!key) throw new Error("you.com search is not configured.");
+  if (!key) throw new Error("Web search is not configured.");
 
   const p = new URLSearchParams({
     query: opts.query,
@@ -55,7 +55,7 @@ export async function youSearch(opts: {
     headers: { "X-API-Key": key, Accept: "application/json" },
     signal: AbortSignal.timeout(25000),
   });
-  if (!res.ok) throw new Error(`you.com search failed (${res.status}).`);
+  if (!res.ok) throw new Error(`Web search failed (${res.status}).`);
   const data = (await res.json()) as {
     results?: { web?: Record<string, unknown>[]; news?: Record<string, unknown>[] };
   };
