@@ -54,3 +54,10 @@ export function formatBriefingPost(rows: FeedRow[], at: Date, channel: Channel):
   // X sends this complete briefing as a six-headline reply thread.
   return `${head}\n\n${rows.map((r, i) => `${i + 1}. ${r.title.trim()}\n${articleUrl(r.title)}`).join("\n\n")}\n\nAll signals: ${SITE}/feed\n\n${socialHashtags(rows.map((r) => `${r.title} ${r.description}`).join(" "))}`;
 }
+
+/** Trade posting on X is paused: trading/price/market stories never go to X; other channels are unaffected. */
+const TRADE_RE = /\b(trad(e|es|ed|ing|er|ers)|price[sd]?|pricing|market ?cap|buy(s|ing)?|sell(s|ing|off)?|rall(y|ies|ied)|surge[sd]?|plunge[sd]?|bullish|bearish|long(s)?|short(s|ing)?|liquidat\w*|exchange listing|listed on|lists? (CC|Canton Coin)|perps?|futures|spot etf|OTC desk)\b/i;
+export const isTradeRelated = (r: Pick<FeedRow, "title" | "description">) => TRADE_RE.test(`${r.title} ${r.description}`);
+export const X_TRADE_POSTS_PAUSED = true;
+export const rowsForChannel = (rows: FeedRow[], channel: Channel) =>
+  channel === "x" && X_TRADE_POSTS_PAUSED ? rows.filter((r) => !isTradeRelated(r)) : rows;

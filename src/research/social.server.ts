@@ -3,7 +3,7 @@
    hour. Bounded, single-flight, deduplicated per channel in social_posts; a channel that rejects its
    credentials is paused until it is reconnected. No AI is used: copy comes from the published feed. */
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
-import { briefingRows, formatBriefingPost, formatSignalPost, pickSignals, type Channel, type FeedRow } from "@/lib/social-briefing";
+import { briefingRows, formatBriefingPost, formatSignalPost, pickSignals, rowsForChannel, type Channel, type FeedRow } from "@/lib/social-briefing";
 import { socialBriefingImage } from "@/lib/social-media";
 import { createXPublisher } from "./social-x.server";
 
@@ -69,13 +69,14 @@ export async function runSocial(now = new Date(), onlyChannel?: Channel) {
 
   // Hourly briefing slot: the first run in each hour (Eastern and UTC hours align on the minute).
   const hourKey = now.toISOString().slice(0, 13);
-  const brief = briefingRows(feed, now);
-
+  
   for (const [channel, send] of channels) {
+    const rows = rowsForChannel(feed, channel);
+    const brief = briefingRows(rows, now);
     const tally = (result[channel] = { sent: 0, failed: 0 });
     const { data: done } = await db.from("social_posts").select("dedupe_key").eq("channel", channel).eq("kind", "signal").gte("created_at", new Date(now.getTime() - 3 * 86400_000).toISOString());
     const posted = new Set<string>((done ?? []).map((d: { dedupe_key: string }) => d.dedupe_key));
-    const jobs: { kind: "signal" | "briefing"; key: string; urls: string[]; text: string }[] = pickSignals(feed, posted).map((r) => ({ kind: "signal", key: r.url, urls: [r.url], text: formatSignalPost(r, now, channel) }));
+    const jobs: { kind: "signal" | "briefing"; key: string; urls: string[]; text: string }[] = pickSignals(rows, posted).map((r) => ({ kind: "signal", key: r.url, urls: [r.url], text: formatSignalPost(r, now, channel) }));
     if (brief.length) jobs.push({ kind: "briefing", key: hourKey, urls: brief.map((r) => r.url), text: formatBriefingPost(brief, now, channel) });
     for (const job of jobs) {
       const image = socialBriefingImage(seq);
@@ -96,7 +97,7 @@ export async function runSocial(now = new Date(), onlyChannel?: Channel) {
       }
     }
   }
-  const out = { channels: result, briefing: brief.length, paused };
+  const out = { channels: result, paused };
   await save({ lockUntil: 0, paused, seq, lastRun: now.toISOString(), lastResult: out });
   return out;
 }

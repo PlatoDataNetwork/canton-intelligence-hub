@@ -44,3 +44,15 @@ describe("social posts", () => {
     expect(formatSignalPost(long, at, "x").replace(/https:\S+/, "x".repeat(23)).length).toBeLessThanOrEqual(280);
   });
 });
+
+import { rowsForChannel as _rfc } from "@/lib/social-briefing";
+describe("X trade pause", () => {
+  const rows = [
+    { url: "https://a.com/1", title: "Canton Coin price surges 20%", description: "", source_type: "web", published_at: null },
+    { url: "https://a.com/2", title: "Bank joins Canton Network", description: "", source_type: "web", published_at: null },
+  ];
+  it("drops trade stories on X only", () => {
+    expect(_rfc(rows, "x").map((r) => r.url)).toEqual(["https://a.com/2"]);
+    expect(_rfc(rows, "telegram")).toHaveLength(2);
+  });
+});
