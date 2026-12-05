@@ -559,14 +559,15 @@ main.ra .ra-grid .pcard.static.featured{height:306px}
 .ci-side button.ci-nav{background:none;border:0;width:100%;font:inherit;cursor:pointer;text-align:left}
 
 /* Market alert bell + popup (sits over the ticker tape, top right) */
-.ci-alerts{position:absolute;top:0;right:8px;height:100%;display:flex;align-items:center;z-index:31}
-.ci-alerts-bell{position:relative;display:flex;align-items:center;justify-content:center;width:34px;height:34px;background:none;border:1px solid #2e2e34;border-radius:8px;color:#f2f2f3;cursor:pointer}
-.ci-alerts-bell svg{width:18px;height:18px}
+.ci-alerts{position:relative;display:flex;align-items:center;flex:none}
+.ci-alerts-bell{position:relative;display:flex;align-items:center;justify-content:center;width:34px;height:34px;background:none;border:1px solid #2e2e34;border-radius:8px;background:#111113;color:#b4b4ba;cursor:pointer;padding:0}
+.ci-alerts-bell svg{width:16px;height:16px}
+html[data-theme=light] .ci-alerts-bell{background:#f6f6f2;border-color:#d8d8d0;color:#4a4a52}
 .ci-alerts-bell.warning{color:var(--brand-y,#e6ff6a);border-color:var(--brand-y,#e6ff6a)}
 .ci-alerts-bell.critical{color:#ff6a6a;border-color:#ff6a6a}
 .ci-alerts-count{position:absolute;top:-6px;right:-6px;min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:var(--brand-y,#e6ff6a);color:#0b0b0c;font:700 10px/16px ui-monospace,monospace;text-align:center}
 .ci-alerts-bell.critical .ci-alerts-count{background:#ff6a6a;color:#0b0b0c}
-.ci-alerts-pop{position:absolute;top:calc(100% + 6px);right:0;width:300px;max-width:calc(100vw - 24px);background:#131316;border:1px solid #2e2e34;border-radius:10px;color:#f2f2f3;box-shadow:0 12px 32px rgba(0,0,0,.5);font:13px/1.45 Inter,system-ui,sans-serif}
+.ci-alerts-pop{z-index:60;position:absolute;top:calc(100% + 6px);right:0;width:300px;max-width:calc(100vw - 24px);background:#131316;border:1px solid #2e2e34;border-radius:10px;color:#f2f2f3;box-shadow:0 12px 32px rgba(0,0,0,.5);font:13px/1.45 Inter,system-ui,sans-serif}
 .ci-alerts-head{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border-bottom:1px solid #2e2e34}
 .ci-alerts-head b{font-size:13px;font-weight:600}
 .ci-alerts-head button{background:none;border:0;color:#f2f2f3;font-size:18px;line-height:1;cursor:pointer;padding:0 2px}

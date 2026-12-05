@@ -6,6 +6,7 @@ import { HeaderVoucher } from "@/components/dashboard/VoucherOrb";
 import { supabase } from "@/integrations/supabase/client";
 import { currentLang, ensureTranslator, setLanguage } from "@/lib/translate";
 import { LANGUAGES } from "@/lib/languages";
+import { MarketAlertsBell } from "@/components/dashboard/MarketAlertsBell";
 import { HeaderSearch } from "@/components/site/HeaderSearch";
 import { IntroVideoOverlay } from "@/components/site/IntroVideo";
 import { SignalsIcon, IndexIcon, ShowcaseIcon, RegistryIcon, MediaIcon } from "@/components/site/header-icons";
@@ -13,17 +14,17 @@ import { MOBILE_HEADER_ACTIONS } from "@/components/mobile/mobile-navigation";
 
 const CSS = `
 .partner-bar{position:relative;z-index:70;background:#0a0a0a;border-bottom:1px solid #232327;color-scheme:dark;zoom:var(--z,1)}
-.partner-bar .pb-in{display:flex;align-items:center;gap:14px;height:52px;padding:0 24px 0 17px;margin:0 auto}
+.partner-bar .pb-in{display:flex;align-items:center;gap:12px;height:52px;padding:0 24px 0 17px;margin:0 auto}
 .partner-bar a{display:inline-flex;align-items:center;border-radius:6px;outline-offset:4px}
 .partner-bar a:focus-visible{outline:2px solid #e6ff6a}
 .partner-bar img{display:block;height:25px;width:auto}
 .partner-bar .brand-name b{color:#fff}
 .partner-bar .brand-name i{color:#9e9e9e}
 .pb-spacer{flex:1}
-.pb-agent{display:inline-flex;align-items:center;gap:8px;height:34px;flex:none;padding:0 14px;border:1px solid #2e2e34;border-radius:999px;background:#111113;color:#f2f2f3;font:500 11px Inter,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+.pb-agent{display:inline-flex;align-items:center;gap:8px;height:34px;flex:none;padding:0 14px;border:1px solid #2e2e34;border-radius:8px;background:#111113;color:#f2f2f3;font:500 11px Inter,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
 .pb-agent:hover{border-color:#e6ff6a}
 .pb-agent i{width:7px;height:7px;border-radius:50%;background:oklch(0.78 0.2 150)}
-a.pb-agent{border-radius:999px;text-decoration:none;color:#f2f2f3}
+a.pb-agent{border-radius:8px;text-decoration:none;color:#f2f2f3}
 a.pb-agent:hover{border-color:#e6ff6a;color:#f2f2f3}
 span.pb-agent{cursor:default}
 .pb-search{display:flex;align-items:center;gap:8px;flex:0 1 340px;min-width:0;height:34px;padding:0;border:1px solid #2e2e34;border-radius:8px;background:#111113;color:#7d7d86}
@@ -240,7 +241,6 @@ export function PartnerBar() {
           <BrandMark size={24} />
         </a>
         <span className="pb-spacer" />
-        <HeaderSearch dashboard />
         <a href="/signals" className="pb-agent" title="Canton Signal Feed">Signals <i aria-hidden="true" /></a>
         <span className="pb-agent" title="Genesis">Genesis <i aria-hidden="true" /></span>
         <button type="button" className="pb-agent" data-ow-agent="" aria-haspopup="dialog" aria-expanded="false" title="Ask the Canton Agent">Agent <i aria-hidden="true" /></button>
@@ -272,6 +272,7 @@ export function PartnerBar() {
               </div>
             )}
           </div>
+          <HeaderSearch dashboard compact />
           <button
             className="pb-btn"
             type="button"
@@ -281,6 +282,7 @@ export function PartnerBar() {
           >
             {theme === "dark" ? SunIcon : MoonIcon}
           </button>
+          <MarketAlertsBell />
           <ProfileMenu />
           <HeaderVoucher />
           <Button

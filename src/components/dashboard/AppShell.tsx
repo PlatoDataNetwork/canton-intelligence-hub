@@ -12,7 +12,6 @@ import { readOverview } from '@/components/evidence-atlas/overview-adapter';
 import type { AtlasData } from '@/components/evidence-atlas/data';
 import { isAtlasOverview } from '@/components/evidence-atlas/overview-routes';
 import { GithubRefresh } from './GithubRefresh';
-import { MarketAlertsBell } from './MarketAlertsBell';
 import { IntroVideoOverlay } from "@/components/site/IntroVideo";
 import teaserVideo from "@/assets/canton-signals-intro-1080.mp4.asset.json";
 import deepdiveVideo from "@/assets/canton-deepdive.mp4.asset.json";
@@ -223,7 +222,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       <div className="ci-scrim" onClick={() => setMobileOpen(false)} />
       <div className="ci-main">
         <PageHeading pageKey={active} />
-        <div className="ci-tape"><ConstituentPricingOverlay><TickerTape /></ConstituentPricingOverlay><MarketAlertsBell /></div>
+        <div className="ci-tape"><ConstituentPricingOverlay><TickerTape /></ConstituentPricingOverlay></div>
         {legacyOn && <div ref={hostRef} className="ci-page ci-host" onClick={onHostClick} style={{ display: native ? "none" : undefined }}>
           {current.split('?')[0] === '' || current.split('?')[0] === 'overview' ? <SnapshotFreshness className="sub" /> : null}
           {current.split('?')[0] === 'github' && <GithubRefresh refresh={async () => { if (!window.refreshGithubStats) throw new Error('GitHub is still loading'); await window.refreshGithubStats(); }} />}

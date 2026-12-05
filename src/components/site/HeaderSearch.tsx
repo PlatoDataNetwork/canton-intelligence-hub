@@ -14,7 +14,7 @@ const ORDER = [["page", "Pages & sections"], ["project", "Project Registry"],
   ["source", "Sources"], ["repo", "Repositories"], ["news", "News"]] as const;
 
 /** One browser-only Algolia search experience for public and dashboard headers. */
-export function HeaderSearch({ fullWidth = false, dashboard = false }: { fullWidth?: boolean; dashboard?: boolean }) {
+export function HeaderSearch({ fullWidth = false, dashboard = false, compact = false }: { fullWidth?: boolean; dashboard?: boolean; compact?: boolean }) {
   const [q, setQ] = useState("");
   const [open, setOpen] = useState(false);
   const [category, setCategory] = useState("");
@@ -66,11 +66,11 @@ export function HeaderSearch({ fullWidth = false, dashboard = false }: { fullWid
   let index = -1;
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <div className={`site-search${fullWidth ? " full" : ""}${dashboard ? " dashboard-search" : ""}`}>
+      {compact ? <Button variant="ghost" size="icon" className="pb-btn" aria-label="Search Canton Signals" title="Search" aria-haspopup="dialog" onClick={() => setOpen(true)}><Search size={16} aria-hidden="true" /></Button> : <div className={`site-search${fullWidth ? " full" : ""}${dashboard ? " dashboard-search" : ""}`}>
         <Button variant="ghost" className="search-launch" aria-label="Search Canton Signals" aria-haspopup="dialog" onClick={() => setOpen(true)}>
           <Search size={16} aria-hidden="true" /><span>Search Canton Signals…</span>
         </Button>
-      </div>
+      </div>}
       <DialogContent className="canton-search-dialog" aria-describedby={undefined} onOpenAutoFocus={event => { event.preventDefault(); inputRef.current?.focus(); }}>
         <header className="search-modal-header"><DialogTitle>Canton Signals <span>Search</span></DialogTitle></header>
         <div className="search-modal-input">
