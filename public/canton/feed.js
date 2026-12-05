@@ -285,7 +285,9 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
   function newsStamp(source) {
     const raw = String(source?.age || '').trim();
     if (!raw) return '';
-    return Date.parse(raw) ? stamp({ published: raw }) : raw;
+    const t = Date.parse(raw); if (!t) return raw;
+    const m = Math.max(0, Math.round((Date.now() - t) / 60000));
+    return m < 60 ? `${m || 1}m ago` : m < 1440 ? `${Math.round(m / 60)}h ago` : m < 43200 ? `${Math.round(m / 1440)}d ago` : stamp({ published: raw });
   }
   function paintNews(item, sources) {
     const box = $('#feedNewsResults'); if (!box || !item || newsQuery(item) !== newsFor) return;
