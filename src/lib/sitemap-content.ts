@@ -8,7 +8,7 @@ export const SITEMAP_PAGE_PATHS = [
   "/", "/video", "/deepdive", "/about", "/cipx-index", "/research", "/community", "/disclaimer", "/api-docs", "/signals", "/blog", "/projects",
   "/overview", "/registry", "/showcase", "/whitepapers", "/calendar", "/backtest", "/search", "/social", "/rewards", "/index",
   "/developers", "/validators", "/api", "/adoption", "/analyst", "/coverage", "/data-export", "/deck", "/divergence", "/explorer",
-  "/exports", "/github", "/graph", "/network", "/universe", "/roadmap", "/method", "/network/analytics",
+  "/wiki", "/exports", "/github", "/graph", "/network", "/universe", "/roadmap", "/method", "/network/analytics",
 ] as const;
 
 const escapeXml = (value: string) => value.replace(

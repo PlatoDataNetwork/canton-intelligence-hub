@@ -68,6 +68,7 @@ import { Route as DashboardSearchRouteImport } from './routes/_dashboard.search'
 import { Route as DashboardSocialRouteImport } from './routes/_dashboard.social'
 import { Route as DashboardUniverseRouteImport } from './routes/_dashboard.universe'
 import { Route as DashboardValidatorsRouteImport } from './routes/_dashboard.validators'
+import { Route as DashboardWikiRouteImport } from './routes/_dashboard.wiki'
 import { Route as ApiAgentRouteImport } from './routes/api/agent'
 import { Route as AppIndexRouteImport } from './routes/app.index'
 import { Route as AppSplatRouteImport } from './routes/app.$'
@@ -467,6 +468,11 @@ const DashboardUniverseRoute = DashboardUniverseRouteImport.update({
 const DashboardValidatorsRoute = DashboardValidatorsRouteImport.update({
   id: '/validators',
   path: '/validators',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardWikiRoute = DashboardWikiRouteImport.update({
+  id: '/wiki',
+  path: '/wiki',
   getParentRoute: () => DashboardRoute,
 } as any)
 const ApiAgentRoute = ApiAgentRouteImport.update({
@@ -1065,6 +1071,7 @@ export interface FileRoutesByFullPath {
   '/social': typeof DashboardSocialRoute
   '/universe': typeof DashboardUniverseRoute
   '/validators': typeof DashboardValidatorsRoute
+  '/wiki': typeof DashboardWikiRoute
   '/api/agent': typeof ApiAgentRoute
   '/app/$': typeof AppSplatRoute
   '/feed/$slug': typeof FeedSlugRoute
@@ -1225,6 +1232,7 @@ export interface FileRoutesByTo {
   '/social': typeof DashboardSocialRoute
   '/universe': typeof DashboardUniverseRoute
   '/validators': typeof DashboardValidatorsRoute
+  '/wiki': typeof DashboardWikiRoute
   '/api/agent': typeof ApiAgentRoute
   '/app/$': typeof AppSplatRoute
   '/feed/$slug': typeof FeedSlugRoute
@@ -1388,6 +1396,7 @@ export interface FileRoutesById {
   '/_dashboard/social': typeof DashboardSocialRoute
   '/_dashboard/universe': typeof DashboardUniverseRoute
   '/_dashboard/validators': typeof DashboardValidatorsRoute
+  '/_dashboard/wiki': typeof DashboardWikiRoute
   '/api/agent': typeof ApiAgentRoute
   '/app/$': typeof AppSplatRoute
   '/feed_/$slug': typeof FeedSlugRoute
@@ -1551,6 +1560,7 @@ export interface FileRouteTypes {
     | '/social'
     | '/universe'
     | '/validators'
+    | '/wiki'
     | '/api/agent'
     | '/app/$'
     | '/feed/$slug'
@@ -1711,6 +1721,7 @@ export interface FileRouteTypes {
     | '/social'
     | '/universe'
     | '/validators'
+    | '/wiki'
     | '/api/agent'
     | '/app/$'
     | '/feed/$slug'
@@ -1873,6 +1884,7 @@ export interface FileRouteTypes {
     | '/_dashboard/social'
     | '/_dashboard/universe'
     | '/_dashboard/validators'
+    | '/_dashboard/wiki'
     | '/api/agent'
     | '/app/$'
     | '/feed_/$slug'
@@ -2502,6 +2514,13 @@ declare module '@tanstack/react-router' {
       path: '/validators'
       fullPath: '/validators'
       preLoaderRoute: typeof DashboardValidatorsRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/_dashboard/wiki': {
+      id: '/_dashboard/wiki'
+      path: '/wiki'
+      fullPath: '/wiki'
+      preLoaderRoute: typeof DashboardWikiRouteImport
       parentRoute: typeof DashboardRoute
     }
     '/api/agent': {
@@ -3246,6 +3265,7 @@ interface DashboardRouteChildren {
   DashboardSocialRoute: typeof DashboardSocialRoute
   DashboardUniverseRoute: typeof DashboardUniverseRoute
   DashboardValidatorsRoute: typeof DashboardValidatorsRoute
+  DashboardWikiRoute: typeof DashboardWikiRoute
   DashboardAssetIdRoute: typeof DashboardAssetIdRoute
   DashboardCipMediaChannelRoute: typeof DashboardCipMediaChannelRoute
   DashboardDevelopersDevIdRoute: typeof DashboardDevelopersDevIdRoute
@@ -3297,6 +3317,7 @@ const DashboardRouteChildren: DashboardRouteChildren = {
   DashboardSocialRoute: DashboardSocialRoute,
   DashboardUniverseRoute: DashboardUniverseRoute,
   DashboardValidatorsRoute: DashboardValidatorsRoute,
+  DashboardWikiRoute: DashboardWikiRoute,
   DashboardAssetIdRoute: DashboardAssetIdRoute,
   DashboardCipMediaChannelRoute: DashboardCipMediaChannelRoute,
   DashboardDevelopersDevIdRoute: DashboardDevelopersDevIdRoute,

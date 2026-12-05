@@ -1,5 +1,11 @@
 # Roadmap
 
+## Canton Wiki
+- [x] Build a source-linked topic library, learning paths, search, saved topics and related-topic navigation; add Canton Wiki to the left menu.
+- [x] Add an on-demand contextual Agent using the existing production service, keeping the initial Wiki independent of AI and live requests.
+- [x] Verify 19 focused tests, search and saved-topic readback, menu/deep links, a real cited Daml Agent answer, and Chrome desktop/WebKit phone dark/light layouts without page errors or horizontal overflow. Existing Agent reports live-source read/search failures explicitly; Wiki remains independent of those services. Nothing published.
+
+
 ## December 5 public API contract fixes
 - [x] 1/8/10/11: Safe shared MCP identity resolution, V2 metadata, truthful organisation-footprint labels and evidence deduplication; five real no-match reproductions passed.
 - [x] 2: Bounded default feed with ETag/304 and buffered cache headers; explicit archive/update compatibility documented. Handler content-length tested; preview adapter strips it on the wire.
