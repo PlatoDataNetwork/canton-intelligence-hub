@@ -20,7 +20,6 @@ import { ThemeToggle } from "@/components/site/ThemeToggle";
 import { LangMenu } from "@/components/site/LangMenu";
 import { DocumentActions } from "./DocumentActions";
 import { Power25Mount } from "./Power25";
-import { SnapshotFreshness } from "@/components/site/SnapshotFreshness";
 import { Button } from "@/components/ui/button";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
@@ -224,7 +223,6 @@ export function AppShell({ children }: { children: ReactNode }) {
         <PageHeading pageKey={active} />
         <div className="ci-tape"><ConstituentPricingOverlay><TickerTape /></ConstituentPricingOverlay></div>
         {legacyOn && <div ref={hostRef} className="ci-page ci-host" onClick={onHostClick} style={{ display: native ? "none" : undefined }}>
-          {current.split('?')[0] === '' || current.split('?')[0] === 'overview' ? <SnapshotFreshness className="sub" /> : null}
           {current.split('?')[0] === 'github' && <GithubRefresh refresh={async () => { if (!window.refreshGithubStats) throw new Error('GitHub is still loading'); await window.refreshGithubStats(); }} />}
           {atlasOverview && atlas && <EvidenceAtlas data={atlas} onNavigate={(h) => router.history.push(h)} />}
           <main id="view" style={atlasOverview && atlas ? { display: 'none' } : undefined}><div className="loading-slot" data-loading="" /></main><div className="tip" id="tip" /></div>}
