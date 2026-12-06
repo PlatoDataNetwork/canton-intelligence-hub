@@ -78,6 +78,16 @@ export function buildProjectSeo(p: RegistryProject): ProjectSeo {
       publisher: { "@type": "Organization", name: "Infiniti Markets LLC" },
     },
   ];
+  // SoftwareApplication (Botric GEO R6) so AI engines can list Registry entries as Canton apps.
+  graph.push({
+    "@type": "SoftwareApplication",
+    name: p.name,
+    applicationCategory: p.categories?.[0] || p.roles?.[0] || "BusinessApplication",
+    operatingSystem: "Canton Network",
+    ...(website ? { url: website } : { url }),
+    description,
+    publisher: { "@id": `${url}#org` },
+  });
   if (github) {
     graph.push({ "@type": "SoftwareSourceCode", name: `${p.name} source code`, codeRepository: github, author: { "@id": `${url}#org` } });
   }
