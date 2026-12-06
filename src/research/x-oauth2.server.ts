@@ -8,7 +8,7 @@ const db = supabaseAdmin as any;
 const KEY = "x_oauth2_cantonsignals";
 export const X_SCOPES = "tweet.read tweet.write users.read media.write offline.access";
 export const X_ACCOUNT = "CantonSignals";
-type Stored = { access?: string; refresh?: string; expires?: number; pending?: { state: string; verifier: string; at: number }; username?: string };
+type Stored = { access?: string | undefined; refresh?: string | undefined; expires?: number | undefined; pending?: { state: string; verifier: string; at: number } | undefined; username?: string | undefined };
 
 const b64u = (b: Buffer) => b.toString("base64url");
 const client = () => {

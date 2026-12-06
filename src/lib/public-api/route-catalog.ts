@@ -495,5 +495,11 @@ export const API_ROUTE_METHODS = [
     "methods": [
       "GET"
     ]
+  },
+  {
+    "path": "/api/public/x-oauth",
+    "methods": [
+      "GET"
+    ]
   }
 ] as const;

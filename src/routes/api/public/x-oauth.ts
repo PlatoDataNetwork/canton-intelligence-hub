@@ -2,7 +2,10 @@ import { createFileRoute } from "@tanstack/react-router";
 
 /* Owner sign-in for @CantonSignals. Harmless to strangers: the callback only keeps tokens that
    belong to @CantonSignals, and no token is ever returned in a response. */
-const page = (msg: string, status = 200) => new Response(`<!doctype html><meta name=robots content=noindex><body style="font-family:sans-serif;background:#0b0b0c;color:#eee;padding:40px"><h1>Canton Signals · X</h1><p>${msg.replace(/</g, "&lt;")}</p>`, { status, headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" } });
+const page = (msg: string, status = 200) => new Response(`Canton Signals · X
+
+${msg}
+`, { status, headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store", "X-Robots-Tag": "noindex" } }); // API boundary forbids HTML
 
 export const Route = createFileRoute("/api/public/x-oauth")({
   server: {
