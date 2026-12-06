@@ -84,3 +84,4 @@ use the editor.
 
 - Asset proxy: vercel.json.
 
+- X Data (`/x-data`, `src/xdata/`) reads both owned X accounts server-side (@infinitimarkets via OAuth 1.0a keys, @CantonSignals via its stored OAuth 2.0 token) and caches the bundle in feed_sync_state for 30 minutes, because the page is public and every X read costs credits.

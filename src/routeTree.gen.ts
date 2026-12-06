@@ -70,6 +70,7 @@ import { Route as DashboardSocialRouteImport } from './routes/_dashboard.social'
 import { Route as DashboardUniverseRouteImport } from './routes/_dashboard.universe'
 import { Route as DashboardValidatorsRouteImport } from './routes/_dashboard.validators'
 import { Route as DashboardWikiRouteImport } from './routes/_dashboard.wiki'
+import { Route as DashboardXDataRouteImport } from './routes/_dashboard.x-data'
 import { Route as ApiAgentRouteImport } from './routes/api/agent'
 import { Route as AppIndexRouteImport } from './routes/app.index'
 import { Route as AppSplatRouteImport } from './routes/app.$'
@@ -480,6 +481,11 @@ const DashboardValidatorsRoute = DashboardValidatorsRouteImport.update({
 const DashboardWikiRoute = DashboardWikiRouteImport.update({
   id: '/wiki',
   path: '/wiki',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardXDataRoute = DashboardXDataRouteImport.update({
+  id: '/x-data',
+  path: '/x-data',
   getParentRoute: () => DashboardRoute,
 } as any)
 const ApiAgentRoute = ApiAgentRouteImport.update({
@@ -1085,6 +1091,7 @@ export interface FileRoutesByFullPath {
   '/universe': typeof DashboardUniverseRoute
   '/validators': typeof DashboardValidatorsRoute
   '/wiki': typeof DashboardWikiRoute
+  '/x-data': typeof DashboardXDataRoute
   '/api/agent': typeof ApiAgentRoute
   '/app/$': typeof AppSplatRoute
   '/feed/$slug': typeof FeedSlugRoute
@@ -1248,6 +1255,7 @@ export interface FileRoutesByTo {
   '/universe': typeof DashboardUniverseRoute
   '/validators': typeof DashboardValidatorsRoute
   '/wiki': typeof DashboardWikiRoute
+  '/x-data': typeof DashboardXDataRoute
   '/api/agent': typeof ApiAgentRoute
   '/app/$': typeof AppSplatRoute
   '/feed/$slug': typeof FeedSlugRoute
@@ -1414,6 +1422,7 @@ export interface FileRoutesById {
   '/_dashboard/universe': typeof DashboardUniverseRoute
   '/_dashboard/validators': typeof DashboardValidatorsRoute
   '/_dashboard/wiki': typeof DashboardWikiRoute
+  '/_dashboard/x-data': typeof DashboardXDataRoute
   '/api/agent': typeof ApiAgentRoute
   '/app/$': typeof AppSplatRoute
   '/feed_/$slug': typeof FeedSlugRoute
@@ -1580,6 +1589,7 @@ export interface FileRouteTypes {
     | '/universe'
     | '/validators'
     | '/wiki'
+    | '/x-data'
     | '/api/agent'
     | '/app/$'
     | '/feed/$slug'
@@ -1743,6 +1753,7 @@ export interface FileRouteTypes {
     | '/universe'
     | '/validators'
     | '/wiki'
+    | '/x-data'
     | '/api/agent'
     | '/app/$'
     | '/feed/$slug'
@@ -1908,6 +1919,7 @@ export interface FileRouteTypes {
     | '/_dashboard/universe'
     | '/_dashboard/validators'
     | '/_dashboard/wiki'
+    | '/_dashboard/x-data'
     | '/api/agent'
     | '/app/$'
     | '/feed_/$slug'
@@ -2553,6 +2565,13 @@ declare module '@tanstack/react-router' {
       path: '/wiki'
       fullPath: '/wiki'
       preLoaderRoute: typeof DashboardWikiRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/_dashboard/x-data': {
+      id: '/_dashboard/x-data'
+      path: '/x-data'
+      fullPath: '/x-data'
+      preLoaderRoute: typeof DashboardXDataRouteImport
       parentRoute: typeof DashboardRoute
     }
     '/api/agent': {
@@ -3306,6 +3325,7 @@ interface DashboardRouteChildren {
   DashboardUniverseRoute: typeof DashboardUniverseRoute
   DashboardValidatorsRoute: typeof DashboardValidatorsRoute
   DashboardWikiRoute: typeof DashboardWikiRoute
+  DashboardXDataRoute: typeof DashboardXDataRoute
   DashboardAssetIdRoute: typeof DashboardAssetIdRoute
   DashboardCipMediaChannelRoute: typeof DashboardCipMediaChannelRoute
   DashboardDevelopersDevIdRoute: typeof DashboardDevelopersDevIdRoute
@@ -3359,6 +3379,7 @@ const DashboardRouteChildren: DashboardRouteChildren = {
   DashboardUniverseRoute: DashboardUniverseRoute,
   DashboardValidatorsRoute: DashboardValidatorsRoute,
   DashboardWikiRoute: DashboardWikiRoute,
+  DashboardXDataRoute: DashboardXDataRoute,
   DashboardAssetIdRoute: DashboardAssetIdRoute,
   DashboardCipMediaChannelRoute: DashboardCipMediaChannelRoute,
   DashboardDevelopersDevIdRoute: DashboardDevelopersDevIdRoute,
