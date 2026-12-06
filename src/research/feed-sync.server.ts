@@ -89,7 +89,7 @@ export async function runFeedSync() {
   try {
     // 0a. CantonNews.org + canton.network articles, hourly, only new ones.
     if (now - (state.rssAt ?? 0) > 3_600_000) {
-      try { const { syncRss } = await import("./rss-sync.server"); report.rss = await syncRss(db, hashId, Math.max(500, Math.min(1500, left() - 1500))); state.rssAt = now; }
+      try { const { syncRss } = await import("./rss-sync.server"); report.rss = await syncRss(db, hashId, Math.max(800, Math.min(2500, left() - 500))); state.rssAt = now; }
       catch (e) { console.error("RSS sync failed", (e as Error).message); report.errors++; }
     }
     // 0. Muse briefings, stored verbatim (never rewritten) — only what is new or changed.

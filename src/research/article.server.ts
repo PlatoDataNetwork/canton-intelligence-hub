@@ -81,6 +81,12 @@ export async function scrapeArticle(url: string): Promise<ReturnType<typeof norm
     if (!r.ok) throw new ArticleScrapeError(`The publisher returned ${r.status}.`, 502);
     return htmlToArticle(await r.text(), url);
   }
-  // Third-party page reading is switched off; only stored articles are served.
-  throw new ArticleScrapeError("This signal is not available yet.", 404);
+  // Third-party publishers (crypto outlets, company sites) are read with a plain fetch too — still no
+  // paid scraping service — so their stories can be summarised with attribution.
+  if (!/^https:/.test(url)) throw new ArticleScrapeError("This signal is not available yet.", 404);
+  const r = await fetch(url, { headers: { "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36", Accept: "text/html" }, redirect: "follow", signal: AbortSignal.timeout(10_000) });
+  if (!r.ok) throw new ArticleScrapeError(`The publisher returned ${r.status}.`, 502);
+  const article = htmlToArticle(await r.text(), url);
+  if (article.markdown.length < 400) throw new ArticleScrapeError("The publisher page had no readable article.", 422);
+  return article;
 }

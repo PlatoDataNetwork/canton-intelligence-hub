@@ -75,7 +75,8 @@ export async function runRewriteBatch(request: Request, opts: { resume?: boolean
     if (!data || data.length < 1000) break;
   }
   const { data: items } = await db.from("feed_items").select("url").order("published_at", { ascending: false, nullsFirst: false }).limit(5000);
-  const todo = (items ?? []).map((i) => i.url).filter((u) => u.startsWith("https://") && !done.has(u));
+  // GitHub activity is published without a rewrite, so it never takes a slot from news stories.
+  const todo = (items ?? []).map((i) => i.url).filter((u) => u.startsWith("https://") && !u.startsWith("https://github.com/") && !done.has(u));
   // Explicit URLs (e.g. official posts) are rewritten on request even while the background job is paused.
   const batch = opts.urls ? opts.urls.filter((u) => !done.has(u)).slice(0, BATCH) : todo.slice(0, BATCH);
 
