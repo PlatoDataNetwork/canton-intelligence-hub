@@ -324,3 +324,9 @@
 - [x] Refresh saved startup data and rebuild Registry/GitHub/Developers/maps/Agent/API/search dependencies from verified observations; retain failed sources and unconfirmed additions.
 - [x] Verify updated data through the platform and report exact updates, unchanged historical material and external-source blockers; 78 focused tests and desktop/mobile readback passed. No automatic publication or social posting.
 - [ ] @CantonSignals X posting via OAuth 2.0 (user sign-in, auto-refresh tokens)
+
+## Add Canton Signals to the Project Registry (6 Dec 2026)
+- [x] Add a sourced first-party Canton Signals record with brand, website, documentation and published social links.
+- [x] Build its Showcase profile and connect Registry, Web, Social, Evidence, graph, sitemap, search and Agent knowledge views.
+- [x] Link and populate the confirmed official repository: https://github.com/PlatoDataNetwork/canton-intelligence-hub; keep unrelated repositories and market claims un-attributed.
+- [x] Rebuild dependent snapshots and verify desktop/mobile company pages, search, metadata and tests.

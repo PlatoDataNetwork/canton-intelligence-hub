@@ -1146,6 +1146,14 @@
 "Infrastructure"
 ]
 },
+"canton-signals": {
+"blurb": "Free, source-linked Canton Network research, project data, public code activity and market intelligence.",
+"tags": [
+"Market Intelligence",
+"Research",
+"Public Data"
+]
+},
 "canton-strategic-holdings": {
 "blurb": "A publicly traded company supports market digitization and network security.",
 "tags": [

@@ -8402,5 +8402,16 @@
   "summary": "The self-custodial wallet is being developed as a browser extension, built natively for use within the Canton Network ecosystem.",
   "sub": "Self-custodial browser extension wallet being built for the Canton Network",
   "org": "Zoff Wallet"
+ },
+ {
+  "id": "spotlight-canton-signals",
+  "pid": "canton-signals",
+  "title": "Showcase: Canton Signals — Open Intelligence for the Canton Network",
+  "desc": "Canton Signals is a free Canton Network intelligence platform from Infiniti Markets LLC, combining project records, public code activity, sourced news, research and developer interfaces.",
+  "name": "Canton Signals",
+  "file": "research/spotlights/canton-signals.article.html",
+  "summary": "Canton Signals combines a living project registry, public code activity, sourced news and long-form research in a free intelligence platform.",
+  "sub": "Free, source-linked intelligence across Canton projects, code and news",
+  "org": "Canton Signals"
  }
 ]

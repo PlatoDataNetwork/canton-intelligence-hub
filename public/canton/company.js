@@ -63,7 +63,7 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
   function loadWP() { return wpLoading ||= fetch(CIH.abs('data/whitepapers.json?v=1')).then(r => r.ok ? r.json() : null).catch(() => null).then(d => { WP = d || { projects: {} }; const b = document.getElementById('exportResearch'); if (C && b) b.insertAdjacentHTML('beforebegin', wpBtn(C.id)); }); }
   function projectHeader() {
     const { p, g, h, id } = C, v = h.VERIF[p.verification], website = p.links.find(l => l.type === 'website');
-    const gh = g.repos[0]?.url;
+    const gh = g.repos[0]?.url || p.links.find(l => l.type === 'github')?.url;
     return `<div class="crumb"><a href="#/registry">Project Registry</a> / ${esc(p.name)}</div>
       <header class="company-head">
         <div class="company-identity">${h.logo(p, 'lg')}<div>
@@ -105,7 +105,7 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
   }
   function relationshipsBlock(limit = 6) {
     const { p, R, P, h } = C, rel = R.relationships.filter(e => e.a === p.id || e.b === p.id);
-    const KIND = { same_legal_entity: 'Same legal entity', shares_domain: 'Shares website domain', mentioned_in_profile: 'Mentioned in profile', co_announced: 'Named together in news' };
+    const KIND = { same_legal_entity: 'Same legal entity', shares_domain: 'Shares website domain', mentioned_in_profile: 'Mentioned in profile', co_announced: 'Named together in news', canton_network: 'Canton Network' };
     return rel.length ? `<div class="relation-list">${rel.slice(0, limit).map(e => { const o = P[e.a === p.id ? e.b : e.a]; return `<a href="#/project/${o.id}"><span><b>${h.esc(o.name)}</b><small>${h.esc(KIND[e.kind])}</small></span><span>→</span></a>`; }).join('')}</div>${rel.length ? `<p class="src" style="margin-top:12px"><a href="#/graph?focus=${p.id}">Explore all ${rel.length} relationships in the graph →</a></p>` : ''}` : '<p class="src">No evidence-cited relationships in the current graph.</p>';
   }
   function drawBrief() {
@@ -145,14 +145,16 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
   }
   let GHP = null, ghpLoading = null;
   function loadGHP() { return ghpLoading ||= fetch(CIH.abs('data/github-projects.json?v=4'), { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null).then(d => { GHP = d || { owners: {}, projects: {} }; if (C && C.state.companyTab === 'github') drawBody(); }); }
-  function ghLinked() { if (!GHP) { loadGHP(); return 0; } return (GHP.projects[C.id] || []).reduce((a, o) => a + (GHP.owners[o]?.repos.filter(r => !r.fork).length || 0), 0); }
+  /* A repository-level Registry link attributes only that repository, never the account's whole portfolio. */
+  function ownerRepos(o, id) { const allow = new Set((GHP?.project_repos?.[id] || []).map(x => x.toLowerCase())); return (o?.repos || []).filter(r => !allow.size || allow.has(String(r.full || '').toLowerCase())); }
+  function ghLinked() { if (!GHP) { loadGHP(); return 0; } return (GHP.projects[C.id] || []).reduce((a, o) => a + ownerRepos(GHP.owners[o], C.id).filter(r => !r.fork).length, 0); }
   function ghDashboard() {
     const { id, h } = C;
     if (!GHP) { loadGHP(); return `<section class="card">${loading('Loading GitHub dashboard', 'Reading the repository data snapshot…')}</section>`; }
-    const owners = (GHP.projects[id] || []).map(o => GHP.owners[o]).filter(Boolean);
+    const owners = (GHP.projects[id] || []).map(o => GHP.owners[o]).filter(o => o && ownerRepos(o, id).length);
     if (!owners.length) return '';
     if (ghUI.pid !== id) Object.assign(ghUI, { pid: id, q: '', lang: '', sort: 'stars', dir: -1, repo: '', arch: true });
-    const repos = owners.flatMap(o => o.repos), own = repos.filter(r => !r.fork);
+    const repos = owners.flatMap(o => ownerRepos(o, id)), own = repos.filter(r => !r.fork);
     if (!own.length) return `<section class="card ghd"><div class="section-label">GitHub</div><h2>No public repositories yet</h2><p class="sub">${h.esc(C.p.name)} has ${owners.length > 1 ? owners.length + ' linked GitHub accounts' : 'a linked GitHub account'}, but GitHub lists no public${repos.length ? ' original (non-fork)' : ''} repositories on ${owners.length > 1 ? 'them' : 'it'}. Its code may be private or hosted elsewhere.</p><div class="grid g2">${owners.map(o => `<a class="card" style="display:flex;gap:12px;align-items:center;text-decoration:none" href="${h.esc(o.url || 'https://github.com/' + o.login)}" target="_blank" rel="noopener noreferrer">${o.avatar ? `<img src="${h.esc(o.avatar)}&s=80" alt="" width="40" height="40" style="border-radius:8px" loading="lazy">` : ''}<span><b>${h.esc(o.name || o.login)}</b><br><small class="src">@${h.esc(o.login)} · ${h.esc(o.type || 'Account')}${o.followers != null ? ' · ' + h.num(o.followers) + ' followers' : ''}${repos.length ? ' · ' + repos.length + ' forks' : ''}</small></span><span style="margin-left:auto">↗</span></a>`).join('')}</div><div style="margin-top:16px"><a class="action-btn" href="#/github">Explore ecosystem GitHub intelligence →</a></div></section>`;
     const has = (r, k) => !!((r.sync && r.sync[k]) || (r.detailed && k !== 'languages' && k !== 'pulls') || (k === 'languages' && r.languages) || (k === 'pulls' && r.pulls_total != null));
     const cov = k => own.filter(r => has(r, k)), det = cov('contributors'), cW = cov('weekly'), cR = cov('releases'), cP = cov('pulls'), cL = cov('languages');
@@ -187,7 +189,7 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
     const key = { stars: r => r.stars, forks: r => r.forks, issues: r => r.issues, pushed: r => r.pushed, created: r => r.created, name: r => r.name.toLowerCase(), size: r => r.size }[ghUI.sort];
     list.sort((a, b) => { const x = key(a), y = key(b); return (x > y ? 1 : x < y ? -1 : 0) * ghUI.dir; });
     const th = (k, l, n) => `<th class="${n ? 'n ' : ''}ghd-sort${ghUI.sort === k ? ' on' : ''}" data-sort="${k}">${l}${ghUI.sort === k ? (ghUI.dir < 0 ? ' ↓' : ' ↑') : ''}</th>`;
-    return `<div id="ghDash"><section class="card ghd"><div class="section-label">GitHub dashboard</div><h2>Repository data sets</h2><p class="sub">Every public repository on ${owners.length > 1 ? `${owners.length} GitHub accounts` : 'the GitHub account'} linked to ${h.esc(C.p.name)}, pulled from the GitHub API. Grey “not synced” marks mean the data hasn't been fetched yet; a 0 means GitHub reported no activity.</p>${covBar}
+    return `<div id="ghDash"><section class="card ghd"><div class="section-label">GitHub dashboard</div><h2>Repository data sets</h2><p class="sub">Public repositories explicitly linked to ${h.esc(C.p.name)}, pulled from the GitHub API. A repository-level link excludes every other repository on its account. Grey “not synced” marks mean the data hasn't been fetched yet; a 0 means GitHub reported no activity.</p>${covBar}
       <div class="ghd-owners">${ownerCards}</div>
       <div class="kpis ghd-kpis"><div class="kpi"><b>${h.num(own.length)}</b><span>Original repositories</span><small>${h.num(repos.length - own.length)} forks · ${h.num(own.filter(r => r.archived).length)} archived</small></div><div class="kpi"><b>${h.num(sum('stars'))}</b><span>Stars</span><small>${h.num(sum('forks'))} forks · ${h.num(sum('watchers'))} watchers</small></div><div class="kpi"><b>${cW.length ? h.num(commits52) : '—'}</b><span>Commits · 52 weeks</span><small>${cW.length ? `${wkRepos.length} active of ${cW.length} synced` : NS()}</small></div><div class="kpi"><b>${active30}</b><span>Updated in 30 days</span><small>${active365} in the past year</small></div><div class="kpi"><b>${det.length ? h.num(Object.keys(people).length) : '—'}</b><span>Contributors${det.length && det.length < own.length ? ` <em class="src">(${det.length}/${own.length} repos)</em>` : ''}</span><small>${h.num(sum('issues'))} open issues & PRs</small></div></div></section>
       <section class="card"><div class="chart-heading"><div><div class="section-label">Cadence</div><h3>Weekly commits · past 52 weeks</h3></div><span class="src">Hover a bar · pick a repository</span></div>${wkRepos.length > 1 ? `<div class="ghd-chips"><button data-repo="" class="${!ghUI.repo ? 'on' : ''}">All repos</button>${wkRepos.slice(0, 12).map(r => `<button data-repo="${h.esc(r.full)}" class="${ghUI.repo === r.full ? 'on' : ''}">${h.esc(r.name)}</button>`).join('')}</div>` : ''}${wkRepos.length ? h.columns(wk) : empty(cW, 'GitHub reports zero commits in the past 52 weeks')}
@@ -208,7 +210,7 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
     const redraw = () => { const y = scrollY; drawBody(); scrollTo(0, y); };
     root.onclick = e => {
       const t = e.target.closest('[data-lang],[data-repo],[data-sort],[data-q],#ghdCsv'); if (!t) return;
-      if (t.id === 'ghdCsv') { const owners = (GHP.projects[C.id] || []).map(o => GHP.owners[o]).filter(Boolean), rows = owners.flatMap(o => o.repos), cols = ['full', 'desc', 'lang', 'stars', 'forks', 'watchers', 'issues', 'size', 'license', 'fork', 'archived', 'created', 'pushed', 'homepage'];
+      if (t.id === 'ghdCsv') { const owners = (GHP.projects[C.id] || []).map(o => GHP.owners[o]).filter(Boolean), rows = owners.flatMap(o => ownerRepos(o, C.id)), cols = ['full', 'desc', 'lang', 'stars', 'forks', 'watchers', 'issues', 'size', 'license', 'fork', 'archived', 'created', 'pushed', 'homepage'];
         const csv = [cols.join(','), ...rows.map(r => cols.map(c => { let v = String(r[c] ?? ''); if (/^[=+\-@\t\r]/.test(v)) v = "'" + v; return `"${v.replace(/"/g, '""')}"`; }).join(','))].join('\n'); const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = C.id + '-github-repositories.csv'; a.click(); return; }
       e.preventDefault();
       if (t.dataset.lang != null) ghUI.lang = ghUI.lang === t.dataset.lang ? '' : t.dataset.lang;
@@ -373,7 +375,7 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
   function drawEvidence() {
     const { p, R, P, h } = C, f = p.facts, rel = R.relationships.filter(e => e.a === p.id || e.b === p.id);
     const fact = (k, label) => `<dt>${label || k}</dt><dd>${f[k] ? `${h.esc(f[k].value)} <span class="src">· ${h.ext(f[k].url, f[k].source)}</span>` : h.na()}</dd>`;
-    const KIND = { same_legal_entity: 'Same legal entity', shares_domain: 'Shares website domain', mentioned_in_profile: 'Mentioned in profile', co_announced: 'Named together in news' };
+    const KIND = { same_legal_entity: 'Same legal entity', shares_domain: 'Shares website domain', mentioned_in_profile: 'Mentioned in profile', co_announced: 'Named together in news', canton_network: 'Canton Network' };
     const typeOrder = ['website', 'docs', 'github', 'gitlab', 'x', 'linkedin', 'discord', 'telegram', 'youtube', 'medium'];
     const links = [...p.links].sort((a, b) => typeOrder.indexOf(a.type) - typeOrder.indexOf(b.type));
     return `<div class="grid g2"><div><section class="card"><div class="section-label">Source descriptions</div><h2>Public record</h2>${p.descriptions.length ? p.descriptions.map(d => `<p class="research-copy">${h.esc(d.text)}</p><p class="src">Source: ${h.ext(d.url, d.source)} — the source's own wording</p>`).join('') : `<p>${h.na('Neither directory publishes a description')}</p>`}</section>

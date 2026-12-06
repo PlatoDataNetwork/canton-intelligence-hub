@@ -11,10 +11,11 @@ owners = {login.lower(): owner for login, owner in G['owners'].items()}
 gh = {}
 for pid, logins in G['projects'].items():
     rows = []
+    allowed = {x.lower() for x in (G.get('project_repos', {}).get(pid) or [])}
     for login in logins:
         o = owners.get(login.lower())
         if not o: continue
-        repos = o.get('repos') or []
+        repos = [r for r in (o.get('repos') or []) if not allowed or (r.get('full') or '').lower() in allowed]
         rows.append({'owner': o.get('login') or login, 'url': o.get('url') or 'https://github.com/' + login,
             'repos': len(repos), 'stars': sum(r.get('stars') or 0 for r in repos), 'forks': sum(r.get('forks') or 0 for r in repos),
             'followers': o.get('followers') or 0, 'last_push': max((r.get('pushed') or '' for r in repos), default=''),

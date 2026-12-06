@@ -52,7 +52,9 @@ HUB = 'canton-foundation'
 if HUB in ids:
     for p in P:
         if p['id'] != HUB:
-            add(p['id'], HUB, 'canton_network', f'{p["name"]} is listed in the Canton Network ecosystem directory', f'https://canton.wiki/projects/{p["id"]}')
+            source = next((s for s in p.get('sources', []) if s.get('name') == 'canton.wiki'), None) or next((s for s in p.get('sources', []) if s.get('name') == 'cctools.network'), None) or (p.get('sources') or [{}])[0]
+            source_name = source.get('name', 'Project Registry')
+            add(p['id'], HUB, 'canton_network', f'{p["name"]} has a Canton Network ecosystem Registry record sourced from {source_name}', source.get('url'))
 cnt = {}
 for e in rel: cnt[e['a']] = cnt.get(e['a'], 0) + 1; cnt[e['b']] = cnt.get(e['b'], 0) + 1
 for p in P: p['relationship_count'] = cnt.get(p['id'], 0)

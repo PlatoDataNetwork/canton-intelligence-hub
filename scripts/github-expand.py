@@ -28,18 +28,28 @@ def get(path):
 
 def accounts():
     reg = json.load(open(os.path.join(ROOT, "registry.json")))["projects"]
-    acc = {}
+    acc, repo_filters = {}, {}
     for p in reg:
         for l in p.get("links", []):
-            m = re.search(r"github\.com/([A-Za-z0-9_.-]+)", l.get("url") or "")
+            m = re.search(r"github\.com/([A-Za-z0-9_.-]+)(?:/([A-Za-z0-9_.-]+))?", l.get("url") or "")
             if m and m.group(1).lower() not in ("orgs", "sponsors", "features", "topics", "about"):
                 acc.setdefault(m.group(1), set()).add(p["id"])
-    return acc
+                # A link to owner/repository attributes that repository only; an account link keeps the whole public footprint.
+                if m.group(2):
+                    full = f"{m.group(1)}/{m.group(2).removesuffix('.git')}"
+                    repo_filters.setdefault(m.group(1).lower(), {}).setdefault(p["id"], set()).add(full)
+    return acc, repo_filters
 
 def main():
     inv = json.load(open(OUT)) if os.path.exists(OUT) else {}
-    for login, pids in sorted(accounts().items()):
-        if login.lower() in {k.lower() for k in inv}: continue
+    linked, repo_filters = accounts()
+    for login, pids in sorted(linked.items()):
+        existing = next((k for k in inv if k.lower() == login.lower()), None)
+        if existing:
+            inv[existing]["projects"] = sorted(set(inv[existing].get("projects") or []) | pids)
+            if repo_filters.get(login.lower()):
+                inv[existing]["project_repos"] = {pid: sorted(repos) for pid, repos in repo_filters[login.lower()].items()}
+            continue
         if time.time() > DEADLINE: break
         st, u = get(f"users/{login}")
         if st != 200: inv[login] = {"status": f"http_{st}", "projects": sorted(pids), "repos": []}; continue
@@ -51,8 +61,14 @@ def main():
             repos += d
             if len(d) < 100: break
             page += 1
+        filters = repo_filters.get(login.lower(), {})
+        if filters and all(pid in filters for pid in pids):
+            allowed = {name.lower() for repos_for_project in filters.values() for name in repos_for_project}
+            repos = [r for r in repos if (r.get("full_name") or "").lower() in allowed]
         inv[u["login"]] = {"status": "ok", "projects": sorted(pids), "meta": {k: u.get(k) for k in ("name", "blog", "type", "bio", "public_repos", "created_at", "html_url", "avatar_url", "followers")},
                            "repos": [{k: r.get(k) for k in ("id", "full_name", "name", "description", "html_url", "created_at", "pushed_at", "default_branch", "language", "stargazers_count", "forks_count", "open_issues_count", "archived", "fork", "size", "topics", "has_discussions", "license")} for r in repos]}
+        if repo_filters.get(login.lower()):
+            inv[u["login"]]["project_repos"] = {pid: sorted(repos) for pid, repos in repo_filters[login.lower()].items()}
         if len(inv) % 20 == 0: json.dump(inv, open(OUT, "w"))
     json.dump(inv, open(OUT, "w"))
     print("accounts", len(inv), "repos", sum(len(v["repos"]) for v in inv.values()), "failed", sum(v["status"] != "ok" for v in inv.values()))

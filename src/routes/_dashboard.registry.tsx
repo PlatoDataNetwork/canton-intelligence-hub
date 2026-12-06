@@ -26,7 +26,7 @@ const D = "Every Canton ecosystem project in one record, merged from the officia
 /** Schema.org Dataset so AI engines read the Registry as a queryable dataset, not plain text. */
 const DATASET = {
   "@context": "https://schema.org", "@type": "Dataset", name: "Canton Project Registry", url: "https://canton.w3ai.io/registry",
-  description: "Open directory of 764 Canton Network ecosystem projects, merged from the official Canton directory, the Canton Wiki and CCTools, with linked public sources and GitHub activity.",
+  description: "Open directory of 765 Canton Network ecosystem projects, merged from the official Canton directory, the Canton Wiki and CCTools, with linked public sources and GitHub activity.",
   keywords: ["Canton Network", "Canton ecosystem projects", "Canton project directory", "Daml", "tokenization", "RWA"],
   isAccessibleForFree: true, license: "https://canton.w3ai.io/disclaimer",
   creator: { "@type": "Organization", name: "Canton Signals", url: "https://canton.w3ai.io/" },

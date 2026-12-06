@@ -148,7 +148,12 @@ def main():
                      pushed_at=r["pushed_at"], default_branch=r["default_branch"], language=r["language"], license=(r["license"] or {}).get("spdx_id"),
                      stars=r["stargazers_count"], forks=r["forks_count"], open_issues_and_prs=r["open_issues_count"], archived=r["archived"], fork=r["fork"],
                      size_kb=r["size"], topics=r["topics"] or [], has_discussions=r["has_discussions"])
-            x["projects"] = sorted(set(x.get("projects") or []) | set(v["projects"]))
+            current = set(x.get("projects") or [])
+            for pid in v["projects"]:
+                allowed = {name.lower() for name in (v.get("project_repos", {}).get(pid) or [])}
+                if allowed and r["full_name"].lower() not in allowed: current.discard(pid)
+                else: current.add(pid)
+            x["projects"] = sorted(current)
     todo = [x for x in g["repos"] if not x.get("fork") and not x.get("archived") and not x.get("out_of_scope")][:LIMIT]
     print("analysing", len(todo), flush=True)
     done = 0

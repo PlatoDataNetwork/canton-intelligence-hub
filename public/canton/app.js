@@ -412,7 +412,7 @@ function legacyProject(id) {
   const p = P[id]; if (!p) { view.innerHTML = `<h1>Unknown project</h1><p class="lede"><a href="#/registry">Back to the registry</a></p>`; return; }
   const g = projGh(id), v = VERIF[p.verification], rel = R.relationships.filter(e => e.a === id || e.b === id), f = p.facts;
   const fact = (k, label) => `<dt>${label || k}</dt><dd>${f[k] ? `${esc(f[k].value)} <span class="src">· ${ext(f[k].url, f[k].source)}</span>` : na()}</dd>`;
-  const KIND = { same_legal_entity: 'Same legal entity', shares_domain: 'Shares website domain', mentioned_in_profile: 'Mentioned in profile', co_announced: 'Named together in news' };
+  const KIND = { same_legal_entity: 'Same legal entity', shares_domain: 'Shares website domain', mentioned_in_profile: 'Mentioned in profile', co_announced: 'Named together in news', canton_network: 'Canton Network' };
   const typeOrder = ['website', 'docs', 'github', 'gitlab', 'x', 'linkedin', 'discord', 'telegram', 'youtube', 'medium'];
   const links = [...p.links].sort((a, b) => typeOrder.indexOf(a.type) - typeOrder.indexOf(b.type));
   const missingLinks = ['website', 'docs', 'github', 'x', 'linkedin', 'discord', 'telegram', 'youtube'].filter(t => !p.links.some(l => l.type === t));
@@ -569,7 +569,7 @@ function repo(full) {
 }
 
 function graph(q) {
-  const KIND = { same_legal_entity: 'Same legal entity', shares_domain: 'Shares website domain', mentioned_in_profile: 'Mentioned in profile', co_announced: 'Named together in news' };
+  const KIND = { same_legal_entity: 'Same legal entity', shares_domain: 'Shares website domain', mentioned_in_profile: 'Mentioned in profile', co_announced: 'Named together in news', canton_network: 'Canton Network' };
   const M = state.mm || (state.mm = { open: {} });
   const id = P[q.get('focus')] ? q.get('focus') : '', p = P[id];
   const go = x => `#/graph${x ? '?focus=' + x : ''}`;
@@ -625,7 +625,7 @@ function graph(q) {
 
 function network(q) {
   const id = P[q.get('focus')] ? q.get('focus') : 'digital-asset', p = P[id] || R.projects[0];
-  const KIND = { same_legal_entity: 'Same legal entity', shares_domain: 'Shares website domain', mentioned_in_profile: 'Mentioned in profile', co_announced: 'Named together in news' };
+  const KIND = { same_legal_entity: 'Same legal entity', shares_domain: 'Shares website domain', mentioned_in_profile: 'Mentioned in profile', co_announced: 'Named together in news', canton_network: 'Canton Network' };
   const rel = R.relationships.filter(e => e.a === p.id || e.b === p.id);
   const neigh = {}; rel.forEach(e => { const o = e.a === p.id ? e.b : e.a; (neigh[o] ||= []).push(e); });
   const projs = Object.keys(neigh).sort((a, b) => neigh[b].length - neigh[a].length).slice(0, 26);
