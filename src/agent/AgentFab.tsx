@@ -12,7 +12,7 @@ export function AgentFab() {
         aria-label="Open the Agent"
         title="Ask the Agent"
       >
-        <img src="/favicon.svg" alt="" />
+        <img src="/favicon.svg" alt="Canton Signals Agent" />
       </button>
     </>
   );

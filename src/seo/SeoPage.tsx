@@ -5,10 +5,10 @@ import { useServerFn } from "@tanstack/react-start";
 import { getBotric, getLiveAnalyticsHealth, refreshBotricNow, type BotricBundle } from "./botric.functions";
 import { NetworkTab } from "./NetworkTab";
 import { GeoTab } from "./GeoTab";
+import { AiPlatformIcon, AiPlatformName, aiPlatformName } from "./AiPlatformIcon";
 import "./seo.css";
 
-const ENG: Record<string, string> = { perplexity: "Perplexity", google_ai_overview: "AI Overview", gemini: "Gemini", gpt: "ChatGPT", anthropic: "Claude" };
-const eng = (k: string) => ENG[k] ?? k;
+const eng = aiPlatformName;
 const n = (v: any) => (typeof v === "number" ? v.toLocaleString("en-US") : "—");
 const pct = (v: any, d = 1) => (typeof v === "number" ? `${(v * 100).toFixed(d)}%` : "—");
 const tone = (s: number) => (s >= 70 ? "good" : s >= 45 ? "warn" : "bad");
@@ -154,7 +154,7 @@ function Visibility({ d }: { d: BotricBundle }) {
     <div className="seo-grid g3">
       <Card title="AI Visibility score"><div className="gauge"><Gauge v={v.geoScore ?? 0} /><p className="seo-mut">Across {v.promptsTested} prompts on 5 AI platforms. Each fix raises your chance of being named and cited.</p></div></Card>
       <Card title="AI platforms"><table className="seo-t"><thead><tr><th>Engine</th><th className="r">Mentions</th><th className="r">Score</th></tr></thead><tbody>
-        {(v.engines ?? []).map((e: any) => <tr key={e.engine}><td>{eng(e.engine)}</td><td className="r">{e.mentioned}/{e.total}</td><td className={`r ${tone(e.geoScore)}`}>{e.geoScore}</td></tr>)}</tbody></table></Card>
+        {(v.engines ?? []).map((e: any) => <tr key={e.engine}><td><AiPlatformName engine={e.engine} /></td><td className="r">{e.mentioned}/{e.total}</td><td className={`r ${tone(e.geoScore)}`}>{e.geoScore}</td></tr>)}</tbody></table></Card>
       <Card title="This scan"><table className="seo-t"><tbody>
         <tr><td>AI mentions</td><td className="r">{v.totalMentions}/{(v.promptsTested ?? 0) * 5}</td></tr>
         <tr><td>Citations naming you</td><td className="r">{n(v.citationsNamingYou)}/{n(v.totalCitations)}</td></tr>
@@ -170,11 +170,11 @@ function Visibility({ d }: { d: BotricBundle }) {
 function PromptTable({ rows }: { rows: any[] }) {
   return <div className="seo-scroll"><table className="seo-t"><thead><tr><th>Prompt</th><th>Engines</th><th className="r">Competitors</th></tr></thead><tbody>
     {rows.map((p) => <tr key={p.intentId}><td>{p.prompt}<div><span className="chip">{p.category}</span></div></td>
-      <td><div className="dots" title={(p.engines ?? []).map((e: any) => `${eng(e.engine)}: ${e.mentioned ? "mentioned" : "no"}`).join(", ")}>{(p.engines ?? []).map((e: any) => <i key={e.engine} className={e.mentioned ? "on" : ""} />)}</div><div className="seo-mut">{p.mentionedByEngines}/5</div></td>
+      <td><div className="platform-dots">{(p.engines ?? []).map((e: any) => <span key={e.engine} className={e.mentioned ? "on" : ""} title={`${eng(e.engine)}: ${e.mentioned ? "mentioned" : "not mentioned"}`} aria-label={`${eng(e.engine)}: ${e.mentioned ? "mentioned" : "not mentioned"}`}><AiPlatformIcon engine={e.engine} size={17} /></span>)}</div><div className="seo-mut">{p.mentionedByEngines}/5</div></td>
       <td className="r">{p.competitors?.length ?? 0}</td></tr>)}</tbody></table></div>;
 }
 function Prompts({ d }: { d: BotricBundle }) {
-  return <Card title="Prompts tracked" sub={`${d.prompts.length} prompts · dots show which of the 5 AI engines mention you`}><PromptTable rows={d.prompts} /></Card>;
+  return <Card title="Prompts tracked" sub={`${d.prompts.length} prompts · platform icons show which of the 5 AI engines mention you`}><PromptTable rows={d.prompts} /></Card>;
 }
 
 function Competitors({ d }: { d: BotricBundle }) {
@@ -190,7 +190,7 @@ function Competitors({ d }: { d: BotricBundle }) {
       <Kpi l="Comparable GEO score" v={o.comparableGeoScore ?? "—"} s="Benchmarked against peers" />
     </div>
     <Card title="Share of voice"><table className="seo-t"><tbody>{brands.map((b: any) => <tr key={b.name} className={b.isTarget ? "me" : ""}><td>{b.name}<div className="seo-mut">{b.domain}</div></td><td style={{ width: "45%" }}><Bar v={b.pct} max={brands[0]?.pct} /></td><td className="r">{b.pct}%</td><td className="r">{b.mentions}</td></tr>)}</tbody></table></Card>
-    <Card title="Where you rank vs competitors" sub="GEO score per AI engine"><div className="seo-scroll"><table className="seo-t"><thead><tr><th>Company</th>{models.map((m) => <th key={m} className="r">{eng(m)}</th>)}<th className="r">Overall</th></tr></thead><tbody>
+    <Card title="Where you rank vs competitors" sub="GEO score per AI engine"><div className="seo-scroll"><table className="seo-t"><thead><tr><th>Company</th>{models.map((m) => <th key={m} className="r"><AiPlatformName engine={m} /></th>)}<th className="r">Overall</th></tr></thead><tbody>
       {bench.map((b: any) => <tr key={b.key} className={b.isTarget ? "me" : ""}><td>{b.name}</td>{models.map((m) => <td key={m} className="r">{b.perModel?.[m]?.geoScore ?? "—"}</td>)}<td className="r">{b.geoScore}</td></tr>)}</tbody></table></div></Card>
   </div>;
 }
@@ -220,10 +220,10 @@ function Brand({ d }: { d: BotricBundle }) {
       <Card title="Positioning clarity"><div className="kpi"><div className="v good">{h.positioning_clarity_percent}%</div><div className="s">{h.positioning_clarity?.passed}/{h.positioning_clarity?.total_checks} checks · {h.engines_scored} engines scored</div></div><Bar v={h.positioning_clarity_percent ?? 0} /></Card>
       <Card title="Your brand profile"><p className="seo-mut" style={{ lineHeight: 1.6 }}><b>{b.businessProfile?.business_name}</b> · {b.businessProfile?.summary}</p></Card>
     </div>
-    <div className="seo-grid g3">{(b.engines ?? []).map((e: any) => <Card key={e.engine} title={eng(e.engine === "anthropic" ? "anthropic" : e.engine)} sub={`${e.passed}/${e.totalChecks}`}><p className="seo-mut" style={{ lineHeight: 1.6 }}>{e.saysSummary}</p></Card>)}</div>
-    <Card title="Check by check"><div className="seo-scroll"><table className="seo-t"><thead><tr><th>Check</th>{Object.keys(b.grid?.[0]?.verdicts ?? {}).map((k) => <th key={k}>{eng(k)}</th>)}</tr></thead><tbody>
+    <div className="seo-grid g3">{(b.engines ?? []).map((e: any) => <Card key={e.engine} title={<AiPlatformName engine={e.engine} />} sub={`${e.passed}/${e.totalChecks}`}><p className="seo-mut" style={{ lineHeight: 1.6 }}>{e.saysSummary}</p></Card>)}</div>
+    <Card title="Check by check"><div className="seo-scroll"><table className="seo-t"><thead><tr><th>Check</th>{Object.keys(b.grid?.[0]?.verdicts ?? {}).map((k) => <th key={k}><AiPlatformName engine={k} /></th>)}</tr></thead><tbody>
       {(b.grid ?? []).map((g: any) => <tr key={g.dimension}><td>{g.label}<div className="seo-mut">{g.checks}</div></td>{Object.entries(g.verdicts ?? {}).map(([k, v]: any) => <td key={k} className={v?.verdict === "pass" ? "good" : v?.verdict === "fail" ? "bad" : "warn"}>{v?.verdict ?? "—"}</td>)}</tr>)}</tbody></table></div></Card>
-    <Card title="Accuracy flags" sub={`${h.accuracy_flags?.total ?? 0} open`}><div className="seo-list">{(b.flags ?? []).map((f: any) => <div className="seo-item" key={f.id}><b>{label(f.dimension)}</b> <span className="chip">{f.severity}</span>{(f.byEngine ?? []).slice(0, 2).map((x: any) => <p key={x.engine}><i>{eng(x.engine)}:</i> “{x.theySaid}”</p>)}<p className="seo-mut">Profile says: {f.bpSays}</p></div>)}</div></Card>
+    <Card title="Accuracy flags" sub={`${h.accuracy_flags?.total ?? 0} open`}><div className="seo-list">{(b.flags ?? []).map((f: any) => <div className="seo-item" key={f.id}><b>{label(f.dimension)}</b> <span className="chip">{f.severity}</span>{(f.byEngine ?? []).slice(0, 2).map((x: any) => <p key={x.engine}><span className="ai-platform-quote"><AiPlatformIcon engine={x.engine} /><i>{eng(x.engine)}:</i></span> “{x.theySaid}”</p>)}<p className="seo-mut">Profile says: {f.bpSays}</p></div>)}</div></Card>
   </div>;
 }
 

@@ -1,5 +1,11 @@
 # Roadmap
 
+## Homepage GEO audit and Analytics platform icons
+- [x] Reconcile the uploaded November 30 Botric PDF/JSON with the current homepage; implement every applicable outstanding recommendation without inventing reviews, profiles, products or unsupported claims.
+- [x] Add live homepage/schema/discovery checks to the GEO view and recognizable AI-platform icons wherever Analytics names an engine.
+- [x] Run 23 focused tests and verify the homepage source, discovery files and Analytics desktop/mobile interactions in Chrome/WebKit; all 22 live GEO checks pass with no page errors or overflow. See docs/geo-audit-remediation-2026-12-06.md.
+- [ ] Verify the external Botric score after public deployment and a fresh audit — blocked on deployment/rescan; the saved 48 remains unchanged and is not presented as a live result.
+
 ## Expanded Signal news rail
 - [x] Add an automatic You.com related-news rail to full-width Signal articles, with cached results, source links, safe loading/error states and no search requests in the split view.
 - [x] Give the expanded article a taller reading area and sticky desktop rail; stack the news below the article on phones. Verified eight real You.com results, one search per uncached headline, external-link targets, Chrome/WebKit desktop and phone layouts, no horizontal overflow or page errors; 16 focused tests pass.

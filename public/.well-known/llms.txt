@@ -2,7 +2,7 @@
 
 > Canton Signals is free, open intelligence on every project building on the Canton Network: a Project Registry of 764 companies, GitHub activity across 11,908 repositories, a sourced Signal Feed, research, the CIPX index and a public API. Owned and published by Infiniti Markets LLC.
 
-Every article links back to its original source. Corrections and rights requests: Infiniiti@w3ai.io.
+Updated: 2026-12-06. Every article links back to its original source. Corrections and rights requests: Infiniiti@w3ai.io.
 
 ## Start here
 
@@ -21,7 +21,7 @@ Every article links back to its original source. Corrections and rights requests
 
 ## News and research
 
-- [Signal Feed](https://canton.w3ai.io/signal): sourced Canton Network news and Infiniti Briefings
+- [Signal Feed](https://canton.w3ai.io/signals): sourced Canton Network news and Infiniti Briefings
 - [Blog](https://canton.w3ai.io/blog): every Canton Signals article in one archive
 - [Research](https://canton.w3ai.io/research): long-form research and company deep dives
 - [Whitepapers](https://canton.w3ai.io/whitepapers): white papers from Canton and registry companies

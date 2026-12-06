@@ -49,6 +49,7 @@ export function SiteLayout({ children, initialVideo = false, onVideoClose, video
   useScrollMotion();
   return (
     <div className="site">
+      <a className="skip-link" href="#main-content">Skip to main content</a>
       <header className="site-nav">
         <div className="site-nav-in">
           <div className="site-id">
@@ -102,7 +103,7 @@ export function SiteLayout({ children, initialVideo = false, onVideoClose, video
           </nav>
         </>
       )}
-      <main>{children}</main>
+      <main id="main-content">{children}</main>
       <footer className="site-foot">
         <div className="site-foot-in">
           <span>© {new Date().getFullYear()} Canton Signals · Owned and published by Infiniti Markets LLC</span>

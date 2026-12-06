@@ -3,7 +3,7 @@ import { SeoPage } from "@/seo/SeoPage";
 
 const T = "Canton Signals. Open Source Intelligence. Network Analytics.";
 const D = "Canton Signals. Open Source Intelligence. Network Analytics.";
-const URL = "https://canton-ecosystem-compass.lovable.app/network/analytics";
+const URL = "https://canton.w3ai.io/network/analytics";
 export const Route = createFileRoute("/_dashboard/network/analytics")({
   head: () => ({
     meta: [

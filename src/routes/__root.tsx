@@ -20,6 +20,7 @@ import { PartnerBar } from "../components/PartnerBar";
 import { AgentLauncher } from "../agent/AgentLauncher";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { ImageLoading } from '@/components/ImageLoading';
+import { HOME_DESCRIPTION } from "@/components/site/home-geo";
 
 function NotFoundComponent() {
   return (
@@ -113,6 +114,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
       { rel: "icon", href: "/favicon.png", type: "image/png" },
       { rel: "alternate", type: "application/rss+xml", title: "Canton Signals — Signal Feed", href: "https://canton.w3ai.io/rss.xml" },
+      { rel: "sitemap", type: "application/xml", title: "Canton Signals sitemap", href: "https://canton.w3ai.io/sitemap.xml" },
     ],
     scripts: [
       { type: "application/ld+json", children: JSON.stringify(SITE_SCHEMA) },
@@ -136,13 +138,14 @@ const SITE_SCHEMA = {
   "@graph": [
     {
       "@type": "Organization", "@id": `${SITE_URL}/#organization`, name: "Canton Signals", legalName: "Infiniti Markets LLC",
-      url: SITE_URL, logo: `${SITE_URL}/favicon.png`, email: "Infiniiti@w3ai.io",
+      url: SITE_URL, logo: `${SITE_URL}/favicon.png`, email: "Infiniiti@w3ai.io", description: HOME_DESCRIPTION,
+      knowsAbout: ["Canton Network", "tokenization", "real-world assets", "public GitHub activity", "CIPX Index"],
       contactPoint: { "@type": "ContactPoint", contactType: "customer support", email: "Infiniiti@w3ai.io", availableLanguage: "English" },
       sameAs: ["https://www.linkedin.com/company/infinitimarkets/", "https://x.com/infinitisignals", "https://t.me/infinitimarkets", "https://www.facebook.com/share/1FdPnhs9EP/"],
     },
     {
       "@type": "WebSite", "@id": `${SITE_URL}/#website`, name: "Canton Signals", url: SITE_URL, inLanguage: "en",
-      description: "Free, open intelligence on every project building on the Canton Network: registry, GitHub activity, signals and research.",
+      description: HOME_DESCRIPTION,
       publisher: { "@id": `${SITE_URL}/#organization` },
       potentialAction: { "@type": "SearchAction", target: `${SITE_URL}/search?q={search_term_string}`, "query-input": "required name=search_term_string" },
     },

@@ -6,6 +6,7 @@
   "description": "Free, open intelligence on every project building on the Canton Network: Project Registry, GitHub activity, sourced Signal Feed, research, the CIPX index and a public API.",
   "topics": ["Canton Network", "Canton Coin", "tokenization", "real-world assets", "blockchain research", "CIPX index"],
   "language": "en",
+  "updated": "2026-12-06",
   "llms": "https://canton.w3ai.io/llms.txt",
   "sitemap": "https://canton.w3ai.io/sitemap.xml",
   "feed": "https://canton.w3ai.io/rss.xml"

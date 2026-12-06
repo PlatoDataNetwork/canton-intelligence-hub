@@ -1,0 +1,29 @@
+{
+  "name": "Canton Signals",
+  "description": "Free, read-only discovery tools for Canton Network projects, research and sourced news.",
+  "homepage": "https://canton.w3ai.io/",
+  "documentation": "https://canton.w3ai.io/api-docs",
+  "tools": [
+    {
+      "name": "search_projects",
+      "description": "Find Canton ecosystem projects in the public Project Registry.",
+      "url": "https://canton.w3ai.io/api/public/v2/projects",
+      "method": "GET",
+      "authentication": "Free API key"
+    },
+    {
+      "name": "read_signals",
+      "description": "Read paginated, source-linked Canton Signal Feed articles.",
+      "url": "https://canton.w3ai.io/api/public/v2/signals",
+      "method": "GET",
+      "authentication": "Free API key"
+    },
+    {
+      "name": "read_site_summary",
+      "description": "Read the site's machine-readable description and discovery links without credentials.",
+      "url": "https://canton.w3ai.io/ai/summary.json",
+      "method": "GET",
+      "authentication": "None"
+    }
+  ]
+}

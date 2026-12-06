@@ -1,6 +1,6 @@
 # Canton Signals — full reference
 
-> Canton Signals (https://canton.w3ai.io) is a free, open intelligence site for the Canton Network, owned and published by Infiniti Markets LLC. Contact: Infiniiti@w3ai.io.
+> Canton Signals (https://canton.w3ai.io) is a free, open intelligence site for the Canton Network, owned and published by Infiniti Markets LLC. Contact: Infiniiti@w3ai.io. Updated: 2026-12-06.
 
 ## What the site covers
 

@@ -2,6 +2,7 @@
   "name": "Canton Signals",
   "provider": "Infiniti Markets LLC",
   "price": "free",
+  "updated": "2026-12-06",
   "capabilities": [
     { "name": "Project Registry", "url": "https://canton.w3ai.io/registry", "description": "Every Canton ecosystem project with links, categories and evidence." },
     { "name": "Signal Feed", "url": "https://canton.w3ai.io/signals", "description": "Sourced Canton Network news and hourly Infiniti Briefings." },
