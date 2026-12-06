@@ -83,3 +83,4 @@ use the editor.
 - Public v1 API: see src/lib/public-api/AGENTS.md.
 
 - Asset proxy: vercel.json.
+
