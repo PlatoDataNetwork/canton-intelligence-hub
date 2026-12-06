@@ -22,7 +22,7 @@ let githubPulled = '';
 window.refreshGithubStats = async () => {
   if (!window.CantonGithubStats || !G) throw new Error('GitHub is still loading');
   const [response, snapshot] = await Promise.all([
-    fetch(CIH.abs('data/github.json') + '?refresh=' + Date.now(), { cache: 'no-store', signal: AbortSignal.timeout(20000) }),
+    fetch(CIH.abs('data/github.json.asset.json'), { cache: 'no-store' }).then(r => { if (!r.ok) throw new Error('GitHub snapshot pointer unavailable'); return r.json(); }).then(asset => fetch(asset.url, { signal: AbortSignal.timeout(20000) })),
     window.CantonGithubStats.load(),
   ]);
   if (!response.ok) throw new Error('GitHub snapshot unavailable');
@@ -1365,7 +1365,7 @@ const regFull = softJson('/api/public/registry-additions');
 const mergeExtra = (r, ex) => { let n = 0; const have = new Set(r.projects.map(p => p.id)); (ex?.projects || []).forEach(p => { if (p?.id && !have.has(p.id)) { p.descriptions ||= []; p.links ||= []; p.sources ||= []; p.roles ||= []; p.utilities ||= []; p.facts ||= {}; r.projects.push(p); have.add(p.id); n++; } }); return n; };
 /* Don't hold the first paint on daily additions: wait briefly, then merge late arrivals and repaint. */
 const regExtra = Promise.race([regFull, new Promise(ok => setTimeout(() => ok(undefined), 600))]);
-Promise.all(['data/registry.json', 'data/github.json', 'research/core-2026.json', 'research/library-2026.json', 'research/rwa-2026.json', 'research/validators-2026.json', 'research/deepdives-2026.json'].map(u => fetch(CIH.abs(u), { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(u + ' → HTTP ' + r.status); return r.json(); })))
+Promise.all(['data/registry.json', 'data/github.json', 'research/core-2026.json', 'research/library-2026.json', 'research/rwa-2026.json', 'research/validators-2026.json', 'research/deepdives-2026.json'].map(u => fetch(CIH.abs(u === 'data/github.json' ? 'data/github.json.asset.json' : u), { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(u + ' → HTTP ' + r.status); return r.json(); }).then(data => u === 'data/github.json' ? fetch(data.url).then(r => { if (!r.ok) throw new Error('GitHub snapshot unavailable'); return r.json(); }) : data)))
   .then(([r, g, core, articles, rwa, vals, deep]) => regExtra.then(ex => { if (ex === undefined) regFull.then(late => { if (mergeExtra(r, late)) { r.projects.forEach(p => P[p.id] = p); window.__ciKeepScroll = true; route(); } }); else mergeExtra(r, ex); return [r, g, core, articles, rwa, vals, deep]; }))
   .then(([r, g, core, articles, rwa, vals, deep]) => { R = r; G = g; RESEARCH_DOCS.push(...deep.concat(vals, rwa, core, articles).map(a => ({ ...a, href: '#/research/' + a.id }))); R.projects.forEach(p => P[p.id] = p); G.repos.forEach(x => { x.momentum ||= { score: null }; x.projects ||= []; }); G.repos.forEach(x => x.projects.forEach(id => (repoBy[id] ||= []).push(x)));
     return imagesReady.then(() => { CIH.listen(route); route(); }); })

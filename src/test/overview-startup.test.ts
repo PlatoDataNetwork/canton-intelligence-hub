@@ -3,7 +3,7 @@ import { runInNewContext } from 'node:vm';
 import { describe, expect, it, vi } from 'vitest';
 
 const script = readFileSync('public/canton/app.js', 'utf8');
-const snapshot = (url: string) => JSON.parse(readFileSync(`public${url}`, 'utf8'));
+const snapshot = (url: string) => JSON.parse(readFileSync(url.includes('/__l5e/assets-v1/') ? 'public/canton/data/github.json' : `public${url}`, 'utf8'));
 
 // The client loads its image helpers through a <script> tag before the first
 // render; the harness has no network, so the mock reports the load as failed

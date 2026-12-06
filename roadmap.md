@@ -318,3 +318,8 @@
 - [x] Replace Slide 5 with verified $193,515.61 30-day and $5,978.09 24-hour tracked-app revenue, exact completed UTC windows and source/capture footnotes; add three validator slides (28 total).
 - [x] Verify 12 source URLs, all seven reader images and all 28 slides at 1110/390px, actual 24-page light paper and 33-page dark deck downloads; visually inspect every PDF page. 32 focused tests pass; preview build OK. Whole-network revenue/TPS remains unverified and explicitly excluded; live deployment still requires Vercel.
 - [x] Download WP uses dark compressed version only
+
+## Platform-wide data refresh (6 Dec 2026)
+- [x] Refresh existing live collection jobs: Registry checks, GitHub, Signals, Calendar, Analytics, Overview and current market observations; retain prior successful data on failures.
+- [x] Refresh saved startup data and rebuild Registry/GitHub/Developers/maps/Agent/API/search dependencies from verified observations; retain failed sources and unconfirmed additions.
+- [x] Verify updated data through the platform and report exact updates, unchanged historical material and external-source blockers; 78 focused tests and desktop/mobile readback passed. No automatic publication or social posting.
