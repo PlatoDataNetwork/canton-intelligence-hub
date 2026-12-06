@@ -108,7 +108,7 @@ export function AssetPage({ id, embedded = false }: { id: string; embedded?: boo
   const chart = useQuery({ queryKey: ["asset-chart", id, range], queryFn: () => md<Chart>(intraday ? `kind=intraday&id=${id}&days=${range}` : `kind=chart&id=${id}&days=${range}`), staleTime: 2 * 60_000, retry: 1 });
   const ohlc = useQuery({ queryKey: ["asset-ohlc", id, range], enabled: intraday, queryFn: () => md<[number, number, number, number, number][]>(`kind=ohlc&id=${id}&days=${range}`), staleTime: 2 * 60_000, retry: 1 });
   const yearly = useQuery({ queryKey: ["asset-chart", id, "365"], queryFn: () => md<Chart>(`kind=chart&id=${id}&days=365`), staleTime: 15 * 60_000, retry: 1 });
-  const feed = useQuery({ queryKey: ["feed-items"], queryFn: async () => (await fetch("/api/public/feed-items")).json() as Promise<Feed>, staleTime: 60_000 });
+  const feed = useQuery({ queryKey: ["feed-items"], queryFn: async () => (await fetch("/api/public/feed-items?all=1")).json() as Promise<Feed>, staleTime: 60_000 });
 
   const { candles, vols } = useMemo(() => {
     const prices = chart.data?.prices ?? [];

@@ -81,7 +81,7 @@ function Story() {
     const quick = story;
     if (quick) { setItem(quick); return; }
     if (resolved) { setItem(null); return; }
-    const synced = fetch("/api/public/feed-items").then((r) => (r.ok ? r.json() : Promise.reject())).then((d) => (d.items as Item[]) || []).catch(() => [] as Item[]);
+    const synced = fetch("/api/public/feed-items?all=1").then((r) => (r.ok ? r.json() : Promise.reject())).then((d) => (d.items as Item[]) || []).catch(() => [] as Item[]);
     synced.then((a) => { if (live) setItem(a.find((i) => feedSlug(i.title || "") === slug) ?? null); });
     return () => { live = false; };
   }, [slug]);

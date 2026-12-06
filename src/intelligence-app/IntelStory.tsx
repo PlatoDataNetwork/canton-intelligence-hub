@@ -64,7 +64,7 @@ export function IntelStory({ slug, story, preloaded, resolved }: { slug: string;
     let live = true;
     if (story) { setItem(story); return; }
     if (resolved) { setItem(null); return; }
-    fetch("/api/public/feed-items").then((r) => (r.ok ? r.json() : Promise.reject())).then((d) => (d.items as Item[]) || []).catch(() => [] as Item[])
+    fetch("/api/public/feed-items?all=1").then((r) => (r.ok ? r.json() : Promise.reject())).then((d) => (d.items as Item[]) || []).catch(() => [] as Item[])
       .then((a) => { if (live) setItem(a.find((i) => feedSlug(i.title || "") === slug) ?? null); });
     return () => { live = false; };
   }, [slug, story, resolved]);

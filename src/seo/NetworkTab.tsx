@@ -14,7 +14,7 @@ const PAL = ["c1", "c2", "c3", "c4", "c5", "c6"];
 export function NetworkTab() {
   const site = useQuery({ queryKey: ["net-site"], queryFn: () => get("/canton/data/site-stats.json"), staleTime: 3600_000 });
   const over = useQuery({ queryKey: ["net-over"], queryFn: () => get("/api/public/overview-stats"), staleTime: 600_000 });
-  const feed = useQuery({ queryKey: ["net-feed"], queryFn: () => get("/api/public/feed-items"), staleTime: 300_000 });
+  const feed = useQuery({ queryKey: ["net-feed"], queryFn: () => get("/api/public/feed-items?all=1"), staleTime: 300_000 });
   const chain = useQuery({ queryKey: ["net-chain"], queryFn: () => get("/canton/data/validators-startup.json"), staleTime: 3600_000 });
   const [off, setOff] = useState<Set<string>>(new Set());
   const [hover, setHover] = useState<string | null>(null);

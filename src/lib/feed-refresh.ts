@@ -10,7 +10,7 @@ export function watchFeedItems<T extends { id: string }>(receive: (items: T[], p
   let active = true;
   let recent: T[] = [];
   const read = async (partial: boolean) => {
-    const response = await fetch("/api/public/feed-items" + (partial ? "?updates=1" : ""), {
+    const response = await fetch("/api/public/feed-items" + (partial ? "?updates=1" : "?all=1"), {
       cache: "no-cache", signal: AbortSignal.timeout(partial ? 10_000 : 30_000),
     });
     if (!response.ok) return;
