@@ -13,3 +13,4 @@
 - The outer `/` and `/$` routes host the static dashboard in an iframe; the dashboard posts `ci:route` messages and the parent mirrors them into the address bar with replaceState (the iframe's hash changes already create history entries, so pushing would double Back).
 
 - Vercel deploys proxy `/__l5e/*` to Lovable via `vercel.json` (asset URLs are relative).
+- Terminal side spacing is owned by `--terminal-gutter` in dashboard.css, matching Analytics' centered 1400px frame with 24px desktop/16px mobile inner gutters; apply it to page wrappers, not cards or overlays, to keep native, legacy and imported views aligned.

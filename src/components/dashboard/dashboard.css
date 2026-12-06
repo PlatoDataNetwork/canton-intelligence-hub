@@ -590,6 +590,13 @@ html[data-theme=light] .ci-alerts-pop li span{color:#3c3c44}
 html[data-theme=light] .ci-alerts-pop li time{color:#6a6a72}
 html[data-theme=light] .ci-alerts-pop li{border-left-color:#5c6b00}
 html[data-theme=light] .ci-alerts-pop li.critical{border-left-color:#b3261e}
-/* Content fills the full width beside the menu, with no centred cap leaving empty space on the right. */
-.ci-dash .ci-host{--ci-max:none}
-.ci-dash .dv,.ci-dash .wk,.ci-dash .ci-page>main,.ci-dash .ci-page>main.ana-page,.ci-dash .ra,.ci-dash .sc,.ci-dash .vx,.ci-dash .as{max-width:none}
+/* Match Analytics' centred 1400px frame and 24px inner gutters on every Terminal page. */
+.ci-dash .ci-page{--terminal-gutter:max(24px,calc((100% - 1400px)/2 + 24px))}
+.ci-dash .ci-host{--ci-max:none;zoom:1}
+.ci-dash .ci-page>main,.ci-dash .ci-page>.seo,.ci-dash .ci-page>.dv,.ci-dash .ci-page>.wk,.ci-dash .ci-page>.vx,.ci-dash .ci-page>.as{width:100%;max-width:none;margin-inline:0;padding-inline:var(--terminal-gutter);box-sizing:border-box}
+.ci-dash .ci-page>main.ana-page{max-width:none;padding-inline:var(--terminal-gutter)}
+.ci-dash .ra,.ci-dash .sc{max-width:none}
+.ci-dash .ci-page>.sip-root{padding-inline:var(--terminal-gutter)}
+.ci-dash .ci-page>.sip-root .max-w-7xl{width:100%;max-width:none;padding-inline:0}
+.ci-dash .ci-page>.intel-app-shell .site-page-head,.ci-dash .ci-page>.intel-app-shell .site-sec,.ci-dash .ci-page>.intel-app-shell .intel,.ci-dash .ci-page>.rwa-embed>.rw,.ci-dash .ci-page>.atlas-root.embedded>.atlas-content{width:100%;max-width:none;margin-inline:0;padding-inline:var(--terminal-gutter);box-sizing:border-box}
+@media(max-width:900px){.ci-dash .ci-page{--terminal-gutter:16px}}
