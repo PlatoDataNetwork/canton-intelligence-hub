@@ -981,3 +981,11 @@ html[data-theme=light] { --dx-accent-ink: #ffffff; }
 .api-docs-content .pg-prof { bottom: 88px; }
 .api-docs-content .site-list { grid-template-columns: minmax(0, 1fr); }
 html[data-theme=light] .api-docs-content { --s-lime: var(--s-ink); --s-accent: var(--s-ink); }
+
+/* Header parity with the sandbox: squared pills, compact search icon, orb before the menu. */
+.site-actions .site-pill { border-radius: 10px; letter-spacing: .12em; }
+.site-search-slot { display: inline-flex; }
+.site-search-slot .pb-btn { width: 36px; height: 36px; padding: 0; border: 1px solid var(--s-line); border-radius: 10px; background: transparent; color: var(--s-ink); }
+.site-search-slot .pb-btn:hover { border-color: var(--s-lime); background: transparent; }
+html[data-theme=light] .site-search-slot .pb-btn:hover { border-color: var(--s-accent); }
+@media (max-width: 640px) { .site-search-slot { display: none; } }

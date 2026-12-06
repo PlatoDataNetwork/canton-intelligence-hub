@@ -64,7 +64,6 @@ export function SiteLayout({ children, initialVideo = false, onVideoClose, video
             </a>
           </div>
           <div className="site-actions">
-            <HeaderSearch />
             <a href="/signals" className="site-pill">
               Signals <i className="site-dot" />
             </a>
@@ -80,11 +79,12 @@ export function SiteLayout({ children, initialVideo = false, onVideoClose, video
             <a href="/registry" className="site-icon-btn" aria-label="Project Registry" title="Project Registry">{RegistryIcon}</a>
             <Button variant="ghost" size="icon" className="site-icon-btn site-media-btn" data-mobile-action={MOBILE_HEADER_ACTIONS[0]} aria-label="Play the Canton Signals intro video" title="Watch the Canton Signals intro" onClick={() => setVideo(true)}>{MediaIcon}</Button>
             <LangMenu />
+            <span className="site-search-slot"><HeaderSearch compact /></span>
             <span className="site-theme-slot"><ThemeToggle /></span>
+            <span className="site-orb-slot"><HeaderVoucher /></span>
             <Button variant="ghost" size="icon" className="site-globe site-burger" data-mobile-action={MOBILE_HEADER_ACTIONS[2]} aria-label={menu ? "Close menu" : "Open menu"} aria-controls="site-menu" aria-expanded={menu} onClick={() => setMenu((m) => !m)}>
               {menu ? <X size={18} /> : <Menu size={18} />}
             </Button>
-            <span className="site-orb-slot"><HeaderVoucher /></span>
           </div>
         </div>
       </header>
