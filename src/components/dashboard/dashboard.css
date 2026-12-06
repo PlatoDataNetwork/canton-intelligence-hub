@@ -593,7 +593,7 @@ html[data-theme=light] .ci-alerts-pop li.critical{border-left-color:#b3261e}
 /* Match Analytics' centred 1400px frame and 24px inner gutters on every Terminal page. */
 .ci-dash .ci-page{--terminal-gutter:max(24px,calc((100% - 1400px)/2 + 24px))}
 .ci-dash .ci-host{--ci-max:none;zoom:1}
-.ci-dash .ci-page>main,.ci-dash .ci-page>.seo,.ci-dash .ci-page>.dv,.ci-dash .ci-page>.wk,.ci-dash .ci-page>.vx,.ci-dash .ci-page>.as{width:100%;max-width:none;margin-inline:0;padding-inline:var(--terminal-gutter);box-sizing:border-box}
+.ci-dash .ci-page>main,.ci-dash .ci-page>.seo,.ci-dash .ci-page>.dv,.ci-dash .ci-page>.wk,.ci-dash .ci-page>.vx,.ci-dash .ci-page>.as,.ci-dash .ci-page>.rm{width:100%;max-width:none;margin-inline:0;padding-inline:var(--terminal-gutter);box-sizing:border-box}
 .ci-dash .ci-page>main.ana-page{max-width:none;padding-inline:var(--terminal-gutter)}
 .ci-dash .ra,.ci-dash .sc{max-width:none}
 .ci-dash .ci-page>.sip-root{padding-inline:var(--terminal-gutter)}
