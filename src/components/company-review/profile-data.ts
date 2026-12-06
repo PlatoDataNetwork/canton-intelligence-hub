@@ -10,7 +10,7 @@ export type ProfileProject = Omit<Project, 'descriptions' | 'facts' | 'adoption'
 };
 export type SourceLink = { label: string; url: string };
 export type NarrativeSection = { title: string; paragraphs: string[] };
-export type CompanyProfile = { project: ProfileProject; github: Gh; sections: NarrativeSection[]; sources: SourceLink[] };
+export type CompanyProfile = { project: ProfileProject; github: Gh; sections: NarrativeSection[]; sources: SourceLink[]; headline: string; summary: string; connections: { id: string; name: string; kind: string; evidence: string; url?: string }[] };
 
 /** Canonical company facts are read from the Registry, never copied into a review fixture. */
 export const REVIEW_PROJECT_ID = 'canton-signals';
@@ -37,10 +37,11 @@ export function profileHref(url: string): string {
 }
 
 export async function loadCompanyProfile(): Promise<CompanyProfile> {
-  const [registry, github, article] = await Promise.all([
-    fetch('/canton/data/registry.json').then(async (r) => { if (!r.ok) throw new Error('Company record is unavailable.'); return r.json() as Promise<{ projects: ProfileProject[] }>; }),
+  const [registry, github, article, showcases] = await Promise.all([
+    fetch('/canton/data/registry.json').then(async (r) => { if (!r.ok) throw new Error('Company record is unavailable.'); return r.json() as Promise<{ projects: ProfileProject[]; relationships: { a: string; b: string; kind: string; evidence: string; url?: string }[] }>; }),
     fetch('/canton/data/registry-gh.json').then(async (r) => { if (!r.ok) throw new Error('Code snapshot is unavailable.'); return r.json() as Promise<{ gh: Record<string, Gh> }>; }),
     fetch('/canton/research/spotlights/canton-signals.article.html').then(async (r) => { if (!r.ok) throw new Error('Company research is unavailable.'); return r.text(); }),
+    fetch('/canton/research/spotlights.json').then(async (r) => { if (!r.ok) throw new Error('Showcase is unavailable.'); return r.json() as Promise<{ pid: string; title: string; desc: string }[]>; }),
   ]);
   const project = registry.projects.find((p) => p.id === REVIEW_PROJECT_ID);
   if (!project) throw new Error('Canton Signals is not in the saved Project Registry.');
@@ -64,5 +65,12 @@ export async function loadCompanyProfile(): Promise<CompanyProfile> {
     ...Object.entries(project.facts).flatMap(([label, f]) => f.url ? [{ label: `${label} · ${f.source || 'Source'}`, url: f.url }] : []),
     ...Array.from(doc.querySelectorAll<HTMLAnchorElement>('a[href]')).map((a) => ({ label: a.textContent?.trim() || a.href, url: a.getAttribute('href') || '' })),
   ]);
-  return { project, github: github.gh[project.id] ?? { repos: 0, score: null }, sections, sources };
+  const showcase = showcases.find((s) => s.pid === project.id);
+  const connections = registry.relationships.filter((e) => e.a === project.id || e.b === project.id).flatMap((e) => {
+    const other = registry.projects.find((p) => p.id === (e.a === project.id ? e.b : e.a));
+    return other ? [{ id: other.id, name: other.name, kind: e.kind, evidence: e.evidence, ...(e.url ? { url: e.url } : {}) }] : [];
+  });
+  return { project, github: github.gh[project.id] ?? { repos: 0, score: null }, sections, sources, connections,
+    headline: showcase?.title.replace(/^Showcase:\s*[^—]*—\s*/, '') || project.tagline?.text || project.name,
+    summary: showcase?.desc || project.descriptions[0]?.text || '' };
 }

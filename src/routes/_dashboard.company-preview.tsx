@@ -10,7 +10,7 @@ const description = 'A consolidated Canton Signals company profile combining sou
 
 export const Route = createFileRoute('/_dashboard/company-preview')({
   ssr: false,
-  head: () => ({ meta: [
+  head: () => ({ links: [{ rel: 'stylesheet', href: '/canton/host.css' }], meta: [
     { title }, { name: 'description', content: description }, { property: 'og:title', content: title },
     { property: 'og:description', content: description }, { property: 'og:type', content: 'website' },
     { name: 'twitter:card', content: 'summary' }, { name: 'robots', content: 'noindex, nofollow' },

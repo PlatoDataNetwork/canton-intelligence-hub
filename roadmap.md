@@ -1,6 +1,7 @@
 # Roadmap
 
 ## Consolidated company review page (6 Dec 2026)
+- [x] Correct /company-preview to use the approved Showcase single-page layout, with Registry information in the continuous article, not the substitute tabbed design; desktop/mobile contents navigation and field readback verified, four focused tests pass, original pages preserved.
 - [x] Create /company-preview as a separate static-snapshot Canton Signals profile combining Showcase narrative and structured Registry data without changing either original page or duplicating company records; keep it noindexed and outside the public menu/sitemap.
 - [x] Verify Overview, Registry data, GitHub and Evidence, deduplicated sources, original Showcase navigation and desktop/phone layouts with no overflow or page errors; 13 focused tests pass and preview build OK. Rollout to other companies and publication remain intentionally unimplemented pending review.
 
