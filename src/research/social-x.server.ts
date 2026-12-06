@@ -6,7 +6,7 @@ export type XCredentials = { consumerKey: string; consumerSecret: string; access
 const API = "https://api.x.com";
 
 /** Instantiated inside the cron handler; no credentials or pending requests survive a run. */
-export function createXPublisher(credentials: XCredentials, request: typeof fetch = fetch) {
+export function createXPublisher(credentials: XCredentials, request: typeof fetch = fetch, username = "infinitimarkets") {
   const oauth = new OAuth({ consumer: { key: credentials.consumerKey, secret: credentials.consumerSecret }, signature_method: "HMAC-SHA1", hash_function: (base, key) => createHmac("sha1", key).update(base).digest("base64") });
   oauth.getNonce = () => crypto.randomUUID().replaceAll("-", "");
   const token = { key: credentials.accessToken, secret: credentials.accessSecret };
@@ -30,7 +30,7 @@ export function createXPublisher(credentials: XCredentials, request: typeof fetc
 
   async function verify() {
     const account = await call("/2/users/me");
-    if (account.data?.username?.toLowerCase() !== "infinitimarkets") throw Object.assign(new Error("X credentials must belong to @infinitimarkets"), { status: 403 });
+    if (account.data?.username?.toLowerCase() !== username.toLowerCase()) throw Object.assign(new Error(`X credentials must belong to @${username}`), { status: 403 });
     verified = true;
     return account.data;
   }

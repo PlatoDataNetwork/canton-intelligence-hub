@@ -7,7 +7,9 @@ import { socialHashtags } from "./social-hashtags";
 export const SITE = "https://canton.w3ai.io";
 export const SIGNALS_PER_RUN = 4;
 export const BRIEFING_HEADLINES = 6;
-export type Channel = "telegram" | "linkedin" | "x" | "facebook";
+export type Channel = "telegram" | "linkedin" | "x" | "x_canton" | "facebook";
+/** Both X accounts (@infinitimarkets and @CantonSignals) share X formatting and rules. */
+export const isXChannel = (c: Channel) => c === "x" || c === "x_canton";
 export type FeedRow = { url: string; title: string; description: string; source_type: string; published_at: string | null };
 
 export const articleUrl = (title: string) => `${SITE}/feed/${feedSlug(title)}`;
@@ -41,7 +43,7 @@ export function formatSignalPost(r: FeedRow, at: Date, channel: Channel): string
   const head = `Canton Signals >> ${feedStamp(at.toISOString())}`;
   const url = articleUrl(r.title);
   const tags = socialHashtags(`${r.title} ${r.description}`);
-  if (channel === "x") {
+  if (isXChannel(channel)) {
     const room = 280 - xLength(head) - 23 - xLength(tags) - 6; // Reserve all hashtags and separators.
     const title = xFit(r.title.trim(), room);
     return `${head}\n\n${title}\n\n${url}\n\n${tags}`;
@@ -60,4 +62,4 @@ const TRADE_RE = /\b(trad(e|es|ed|ing|er|ers)|price[sd]?|pricing|market ?cap|buy
 export const isTradeRelated = (r: Pick<FeedRow, "title" | "description">) => TRADE_RE.test(`${r.title} ${r.description}`);
 export const X_TRADE_POSTS_PAUSED = true;
 export const rowsForChannel = (rows: FeedRow[], channel: Channel) =>
-  channel === "x" && X_TRADE_POSTS_PAUSED ? rows.filter((r) => !isTradeRelated(r)) : rows;
+  isXChannel(channel) && X_TRADE_POSTS_PAUSED ? rows.filter((r) => !isTradeRelated(r)) : rows;

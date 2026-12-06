@@ -47,6 +47,14 @@ function senders(): Partial<Record<Channel, Sender>> {
   if (consumerKey && consumerSecret && accessToken && accessSecret) {
     out.x = createXPublisher({ consumerKey, consumerSecret, accessToken, accessSecret }).send;
   }
+  // @CantonSignals: same schedule and copy as @infinitimarkets; may reuse the same X developer app keys.
+  const cToken = process.env["CANTON_X_ACCESS_TOKEN"];
+  const cSecret = process.env["CANTON_X_ACCESS_TOKEN_SECRET"];
+  const cKey = process.env["CANTON_X_CONSUMER_KEY"] || consumerKey;
+  const cKeySecret = process.env["CANTON_X_CONSUMER_SECRET"] || consumerSecret;
+  if (cKey && cKeySecret && cToken && cSecret) {
+    out.x_canton = createXPublisher({ consumerKey: cKey, consumerSecret: cKeySecret, accessToken: cToken, accessSecret: cSecret }, fetch, "CantonSignals").send;
+  }
   return out;
 }
 

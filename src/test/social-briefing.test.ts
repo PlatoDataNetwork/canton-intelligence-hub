@@ -56,3 +56,13 @@ describe("X trade pause", () => {
     expect(_rfc(rows, "telegram")).toHaveLength(2);
   });
 });
+
+describe("@CantonSignals X channel", () => {
+  it("uses the same X format and trade pause as @infinitimarkets", async () => {
+    const m = await import("@/lib/social-briefing");
+    const row = { url: "https://a.com/1", title: "CC price surges", description: "Trading jumps.", source_type: "web", published_at: "2026-12-06T15:00:00Z" };
+    const at = new Date("2026-12-06T15:05:00Z");
+    expect(m.formatSignalPost(row, at, "x_canton")).toBe(m.formatSignalPost(row, at, "x"));
+    expect(m.rowsForChannel([row], "x_canton")).toEqual([]);
+  });
+});
