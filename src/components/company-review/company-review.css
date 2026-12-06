@@ -1,0 +1,38 @@
+.company-review{color:var(--ink);letter-spacing:0}
+.company-review .cr-breadcrumb{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:20px;font-size:12px;color:var(--ink2)}
+.company-review .cr-breadcrumb a{color:var(--ink2);text-decoration:none}.company-review .cr-breadcrumb a:hover{color:var(--lime)}
+.company-review .cr-breadcrumb span{color:var(--lime)}
+.company-review .cr-cover{position:relative;padding:24px 0 30px;border-top:1px solid var(--line2);border-bottom:1px solid var(--line2)}
+.company-review .cr-cover::before{content:'';position:absolute;top:-1px;left:0;width:100px;border-top:2px solid var(--lime)}
+.company-review .cr-cover-top{display:flex;align-items:center;gap:24px}
+.company-review .cr-logo{width:100px;height:100px;flex:none;object-fit:contain;padding:14px;background:var(--panel);border:1px solid var(--line2);border-radius:8px}
+.ci-dash .company-review h1{font-size:48px;line-height:1.1;letter-spacing:0;margin:8px 0 10px;overflow-wrap:anywhere}
+.company-review .cr-kicker{font-size:11px;color:var(--ink2)}
+.company-review .cr-tagline{font-size:18px;line-height:1.45;color:var(--ink2);margin:0;max-width:720px}
+.company-review .cr-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.company-review .cr-actions a{max-width:100%}
+.company-review .cr-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:28px;padding-top:24px;border-top:1px solid var(--line)}
+.company-review .cr-stats b{font-size:21px;display:block;font-weight:600}.company-review .cr-stats span{color:var(--ink2);font-size:12px}
+.company-review .cr-tabs{display:flex;gap:6px;padding:16px 0;border-bottom:1px solid var(--line);margin-bottom:28px;overflow-x:auto}
+.company-review .cr-tabs button{flex:none;background:transparent;color:var(--ink2);border-radius:4px;border-bottom:2px solid transparent}
+.company-review .cr-tabs button[aria-selected=true]{border-color:var(--lime);color:var(--ink)}
+.company-review .cr-tabs button:hover{background:var(--panel2);color:var(--ink)}
+.company-review .cr-layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:40px;align-items:start}
+.company-review .cr-content{min-width:0}.company-review .cr-content section{margin-bottom:32px;scroll-margin-top:16px}
+.company-review h2{font-size:20px;line-height:1.4;font-weight:600;margin:0 0 14px;letter-spacing:0}
+.company-review p{font-size:15px;line-height:1.8;margin:0 0 16px;color:var(--ink2)}
+.company-review .cr-content a{color:var(--lime);text-underline-offset:4px;overflow-wrap:anywhere}
+.company-review .cr-sidebar{position:sticky;top:20px;border-left:1px solid var(--line);padding-left:24px;min-width:0}
+.company-review .cr-sidebar h2{font-size:13px;margin:0 0 16px}.company-review .cr-sidebar section+section{margin-top:28px;padding-top:24px;border-top:1px solid var(--line)}
+.company-review dl{margin:0}.company-review dl div{padding:12px 0;border-bottom:1px solid var(--line)}
+.company-review dt{color:var(--ink2);font-size:12px}.company-review dd{color:var(--ink);font-size:14px;margin:4px 0 0;overflow-wrap:anywhere}
+.company-review .cr-sidebar a{color:var(--ink2);font-size:13px;text-decoration:none;display:block;padding:6px 0}.company-review .cr-sidebar a:hover{color:var(--lime)}
+.company-review .cr-field-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}
+.company-review .cr-note{border-left:2px solid var(--lime);padding:4px 0 4px 16px;margin:24px 0;color:var(--ink2)}
+.company-review .cr-note p{font-size:13px;margin:0}
+.company-review .cr-source{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:16px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.company-review .cr-source small{color:var(--ink2);display:block;margin-top:4px;overflow-wrap:anywhere}.company-review .cr-source svg{width:16px;height:16px;flex:none}
+.company-review .cr-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}.company-review .cr-tags span{border:1px solid var(--line2);color:var(--ink2);padding:3px 8px;font-size:12px;border-radius:4px}
+.company-review .cr-footer{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);font-size:12px;color:var(--ink2)}
+@media(max-width:1100px){.company-review .cr-layout{grid-template-columns:minmax(0,1fr) 250px;gap:24px}}
+@media(max-width:760px){.company-review .cr-layout{grid-template-columns:1fr}.company-review .cr-sidebar{position:static;border-left:0;border-top:1px solid var(--line);padding:24px 0 0}.company-review .cr-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.ci-dash .company-review h1{font-size:32px}.company-review .cr-cover-top{gap:14px;align-items:flex-start}.company-review .cr-logo{width:64px;height:64px;padding:8px}.company-review .cr-tagline{font-size:15px}.company-review .cr-field-grid{grid-template-columns:1fr}.company-review .cr-tabs{gap:0}.company-review .cr-tabs button{padding-left:10px;padding-right:10px}}

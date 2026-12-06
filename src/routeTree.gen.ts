@@ -49,6 +49,7 @@ import { Route as DashboardCipOracleRouteImport } from './routes/_dashboard.cip-
 import { Route as DashboardCipSentimentRouteImport } from './routes/_dashboard.cip-sentiment'
 import { Route as DashboardCipStackRouteImport } from './routes/_dashboard.cip-stack'
 import { Route as DashboardCipxIndexRouteImport } from './routes/_dashboard.cipx-index'
+import { Route as DashboardCompanyPreviewRouteImport } from './routes/_dashboard.company-preview'
 import { Route as DashboardCoverageRouteImport } from './routes/_dashboard.coverage'
 import { Route as DashboardDeckRouteImport } from './routes/_dashboard.deck'
 import { Route as DashboardDivergenceRouteImport } from './routes/_dashboard.divergence'
@@ -371,6 +372,11 @@ const DashboardCipStackRoute = DashboardCipStackRouteImport.update({
 const DashboardCipxIndexRoute = DashboardCipxIndexRouteImport.update({
   id: '/cipx-index',
   path: '/cipx-index',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardCompanyPreviewRoute = DashboardCompanyPreviewRouteImport.update({
+  id: '/company-preview',
+  path: '/company-preview',
   getParentRoute: () => DashboardRoute,
 } as any)
 const DashboardCoverageRoute = DashboardCoverageRouteImport.update({
@@ -1057,6 +1063,7 @@ export interface FileRoutesByFullPath {
   '/cip-sentiment': typeof DashboardCipSentimentRoute
   '/cip-stack': typeof DashboardCipStackRoute
   '/cipx-index': typeof DashboardCipxIndexRoute
+  '/company-preview': typeof DashboardCompanyPreviewRoute
   '/coverage': typeof DashboardCoverageRoute
   '/deck': typeof DashboardDeckRoute
   '/divergence': typeof DashboardDivergenceRoute
@@ -1219,6 +1226,7 @@ export interface FileRoutesByTo {
   '/cip-sentiment': typeof DashboardCipSentimentRoute
   '/cip-stack': typeof DashboardCipStackRoute
   '/cipx-index': typeof DashboardCipxIndexRoute
+  '/company-preview': typeof DashboardCompanyPreviewRoute
   '/coverage': typeof DashboardCoverageRoute
   '/deck': typeof DashboardDeckRoute
   '/divergence': typeof DashboardDivergenceRoute
@@ -1384,6 +1392,7 @@ export interface FileRoutesById {
   '/_dashboard/cip-sentiment': typeof DashboardCipSentimentRoute
   '/_dashboard/cip-stack': typeof DashboardCipStackRoute
   '/_dashboard/cipx-index': typeof DashboardCipxIndexRoute
+  '/_dashboard/company-preview': typeof DashboardCompanyPreviewRoute
   '/_dashboard/coverage': typeof DashboardCoverageRoute
   '/_dashboard/deck': typeof DashboardDeckRoute
   '/_dashboard/divergence': typeof DashboardDivergenceRoute
@@ -1549,6 +1558,7 @@ export interface FileRouteTypes {
     | '/cip-sentiment'
     | '/cip-stack'
     | '/cipx-index'
+    | '/company-preview'
     | '/coverage'
     | '/deck'
     | '/divergence'
@@ -1711,6 +1721,7 @@ export interface FileRouteTypes {
     | '/cip-sentiment'
     | '/cip-stack'
     | '/cipx-index'
+    | '/company-preview'
     | '/coverage'
     | '/deck'
     | '/divergence'
@@ -1875,6 +1886,7 @@ export interface FileRouteTypes {
     | '/_dashboard/cip-sentiment'
     | '/_dashboard/cip-stack'
     | '/_dashboard/cipx-index'
+    | '/_dashboard/company-preview'
     | '/_dashboard/coverage'
     | '/_dashboard/deck'
     | '/_dashboard/divergence'
@@ -2394,6 +2406,13 @@ declare module '@tanstack/react-router' {
       path: '/cipx-index'
       fullPath: '/cipx-index'
       preLoaderRoute: typeof DashboardCipxIndexRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/_dashboard/company-preview': {
+      id: '/_dashboard/company-preview'
+      path: '/company-preview'
+      fullPath: '/company-preview'
+      preLoaderRoute: typeof DashboardCompanyPreviewRouteImport
       parentRoute: typeof DashboardRoute
     }
     '/_dashboard/coverage': {
@@ -3265,6 +3284,7 @@ interface DashboardRouteChildren {
   DashboardCipSentimentRoute: typeof DashboardCipSentimentRoute
   DashboardCipStackRoute: typeof DashboardCipStackRoute
   DashboardCipxIndexRoute: typeof DashboardCipxIndexRoute
+  DashboardCompanyPreviewRoute: typeof DashboardCompanyPreviewRoute
   DashboardCoverageRoute: typeof DashboardCoverageRoute
   DashboardDeckRoute: typeof DashboardDeckRoute
   DashboardDivergenceRoute: typeof DashboardDivergenceRoute
@@ -3317,6 +3337,7 @@ const DashboardRouteChildren: DashboardRouteChildren = {
   DashboardCipSentimentRoute: DashboardCipSentimentRoute,
   DashboardCipStackRoute: DashboardCipStackRoute,
   DashboardCipxIndexRoute: DashboardCipxIndexRoute,
+  DashboardCompanyPreviewRoute: DashboardCompanyPreviewRoute,
   DashboardCoverageRoute: DashboardCoverageRoute,
   DashboardDeckRoute: DashboardDeckRoute,
   DashboardDivergenceRoute: DashboardDivergenceRoute,

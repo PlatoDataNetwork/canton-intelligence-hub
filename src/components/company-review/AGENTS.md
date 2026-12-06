@@ -1,0 +1,2 @@
+- The isolated company preview reads canonical Registry/GitHub snapshots and the existing Showcase narrative at runtime; do not create a second company record or include repeated fact/link sections in the narrative, so edits remain synchronized without migrating the original pages.
+- Keep the review route noindexed and outside the sidebar and sitemap until its design is approved, so a one-company test cannot replace the public directory by accident.

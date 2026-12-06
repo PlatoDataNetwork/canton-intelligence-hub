@@ -37,7 +37,7 @@ function framePath(pathname: string, search: string) {
 /** Native pages handle exactly their list path; sub-pages (readers, decks) still use the legacy view. */
 export function isNativePath(pathname: string) {
   const p = pathname.replace(/^\//, "").replace(/\/$/, "");
-  return NATIVE_PAGES.has(p) || p.startsWith("signals/") || p.startsWith("signal/") || p.startsWith("feed/") || p.startsWith("signals-v2/") || p.startsWith("developers/") || p.startsWith("asset/") || p.startsWith("intelligence/") || p.startsWith("sip-");
+  return p === "company-preview" || NATIVE_PAGES.has(p) || p.startsWith("signals/") || p.startsWith("signal/") || p.startsWith("feed/") || p.startsWith("signals-v2/") || p.startsWith("developers/") || p.startsWith("asset/") || p.startsWith("intelligence/") || p.startsWith("sip-");
 }
 
 const NAV_LABELS = new Map(NAV_GROUPS.flatMap(([, items]) => items));

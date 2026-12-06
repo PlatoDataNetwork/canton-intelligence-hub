@@ -1,5 +1,9 @@
 # Roadmap
 
+## Consolidated company review page (6 Dec 2026)
+- [x] Create /company-preview as a separate static-snapshot Canton Signals profile combining Showcase narrative and structured Registry data without changing either original page or duplicating company records; keep it noindexed and outside the public menu/sitemap.
+- [x] Verify Overview, Registry data, GitHub and Evidence, deduplicated sources, original Showcase navigation and desktop/phone layouts with no overflow or page errors; 13 focused tests pass and preview build OK. Rollout to other companies and publication remain intentionally unimplemented pending review.
+
 ## Homepage GEO audit and Analytics platform icons
 - [x] Reconcile the uploaded November 30 Botric PDF/JSON with the current homepage; implement every applicable outstanding recommendation without inventing reviews, profiles, products or unsupported claims.
 - [x] Add live homepage/schema/discovery checks to the GEO view and recognizable AI-platform icons wherever Analytics names an engine.
