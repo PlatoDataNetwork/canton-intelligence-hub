@@ -23,13 +23,23 @@ const str = (v: unknown) => (typeof v === "string" && v ? v : undefined);
 
 const T = "Project Registry — Canton Signals";
 const D = "Every Canton ecosystem project in one record, merged from the official directory, the independent Canton Wiki and CCTools.";
+/** Schema.org Dataset so AI engines read the Registry as a queryable dataset, not plain text. */
+const DATASET = {
+  "@context": "https://schema.org", "@type": "Dataset", name: "Canton Project Registry", url: "https://canton.w3ai.io/registry",
+  description: "Open directory of 764 Canton Network ecosystem projects, merged from the official Canton directory, the Canton Wiki and CCTools, with linked public sources and GitHub activity.",
+  keywords: ["Canton Network", "Canton ecosystem projects", "Canton project directory", "Daml", "tokenization", "RWA"],
+  isAccessibleForFree: true, license: "https://canton.w3ai.io/disclaimer",
+  creator: { "@type": "Organization", name: "Canton Signals", url: "https://canton.w3ai.io/" },
+  publisher: { "@type": "Organization", name: "Infiniti Markets LLC" },
+  distribution: [{ "@type": "DataDownload", encodingFormat: "application/json", contentUrl: "https://canton.w3ai.io/api-docs" }],
+};
 export const Route = createFileRoute("/_dashboard/registry")({
   validateSearch: (s: Record<string, unknown>): S => {
     const o: S = {};
     for (const k of ["q", "src", "role", "util", "tag", "stage", "sort"] as const) { const v = str(s[k]); if (v) o[k] = v; }
     return o;
   },
-  head: () => ({ meta: [{ title: T }, { name: "description", content: D }, { property: "og:title", content: T }, { property: "og:description", content: D }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }, { property: "og:image", content: "https://canton.w3ai.io/og-image.jpg?v=5" }, { name: "twitter:image", content: "https://canton.w3ai.io/og-image.jpg?v=5" }] }),
+  head: () => ({ meta: [{ title: T }, { name: "description", content: D }, { property: "og:title", content: T }, { property: "og:description", content: D }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }, { property: "og:image", content: "https://canton.w3ai.io/og-image.jpg?v=5" }, { name: "twitter:image", content: "https://canton.w3ai.io/og-image.jpg?v=5" }], links: [{ rel: "canonical", href: "https://canton.w3ai.io/registry" }], scripts: [{ type: "application/ld+json", children: JSON.stringify(DATASET) }] }),
   ssr: false,
   loader: ({ context }) => {
     void context.queryClient.prefetchQuery(spotQuery);
