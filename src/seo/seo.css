@@ -1,4 +1,4 @@
-.seo{padding:20px 24px 48px;color:var(--ink);max-width:1400px;margin:0 auto}
+.seo{--ai-chatgpt:#000000;--ai-chatgpt-surface:#ffffff;--ai-perplexity:#1fb8cd;--ai-gemini:#8e75b2;--ai-claude:#d97757;--ai-google:#4285f4;padding:20px 24px 48px;color:var(--ink);max-width:1400px;margin:0 auto}
 .seo h1{font-size:22px;font-weight:600;margin:0}
 .seo-sub{color:var(--ink3);font-size:13px;margin-top:4px}
 .seo-tabs{display:flex;gap:2px;border-bottom:1px solid var(--line);margin:18px 0 20px;overflow-x:auto;position:sticky;top:0;background:var(--bg);z-index:5}
@@ -34,6 +34,11 @@
 .dots{display:flex;gap:4px}.dots i{width:9px;height:9px;border-radius:50%;background:var(--line2)}.dots i.on{background:var(--lime)}
 .ai-platform-name{display:inline-flex;align-items:center;gap:7px;min-width:0;font:inherit;color:inherit;white-space:nowrap}
 .ai-platform-icon{display:block;flex:none}
+.ai-platform-icon.ai-platform-chatgpt{color:var(--ai-chatgpt);background:var(--ai-chatgpt-surface);border:1px solid var(--line);border-radius:50%;padding:2px;box-sizing:border-box}
+.ai-platform-icon.ai-platform-perplexity{color:var(--ai-perplexity)}
+.ai-platform-icon.ai-platform-gemini{color:var(--ai-gemini)}
+.ai-platform-icon.ai-platform-claude{color:var(--ai-claude)}
+.ai-platform-icon.ai-platform-google{color:var(--ai-google)}
 .platform-dots{display:flex;align-items:center;gap:7px;min-height:22px}
 .platform-dots>span{display:inline-flex;color:var(--ink3);opacity:.35}
 .platform-dots>span.on{color:var(--lime);opacity:1}
