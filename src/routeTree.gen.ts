@@ -137,6 +137,7 @@ import { Route as ApiPublicSiteCaptureRouteImport } from './routes/api/public/si
 import { Route as ApiPublicSiteCaptureImageRouteImport } from './routes/api/public/site-capture-image'
 import { Route as ApiPublicSocialPublishRouteImport } from './routes/api/public/social-publish'
 import { Route as ApiPublicWhitepaperPdfRouteImport } from './routes/api/public/whitepaper-pdf'
+import { Route as ApiPublicXOauthRouteImport } from './routes/api/public/x-oauth'
 import { Route as ApiPublicAiProxySplatRouteImport } from './routes/api/public/ai-proxy/$'
 import { Route as ApiPublicIntelCollectRouteImport } from './routes/api/public/intel/collect'
 import { Route as ApiPublicIntelDiscoverRouteImport } from './routes/api/public/intel/discover'
@@ -828,6 +829,11 @@ const ApiPublicWhitepaperPdfRoute = ApiPublicWhitepaperPdfRouteImport.update({
   path: '/api/public/whitepaper-pdf',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicXOauthRoute = ApiPublicXOauthRouteImport.update({
+  id: '/api/public/x-oauth',
+  path: '/api/public/x-oauth',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicAiProxySplatRoute = ApiPublicAiProxySplatRouteImport.update({
   id: '/api/public/ai-proxy/$',
   path: '/api/public/ai-proxy/$',
@@ -1130,6 +1136,7 @@ export interface FileRoutesByFullPath {
   '/api/public/site-capture-image': typeof ApiPublicSiteCaptureImageRoute
   '/api/public/social-publish': typeof ApiPublicSocialPublishRoute
   '/api/public/whitepaper-pdf': typeof ApiPublicWhitepaperPdfRoute
+  '/api/public/x-oauth': typeof ApiPublicXOauthRoute
   '/cip-media/': typeof DashboardCipMediaIndexRoute
   '/developers/': typeof DashboardDevelopersIndexRoute
   '/intelligence/': typeof DashboardIntelligenceIndexRoute
@@ -1291,6 +1298,7 @@ export interface FileRoutesByTo {
   '/api/public/site-capture-image': typeof ApiPublicSiteCaptureImageRoute
   '/api/public/social-publish': typeof ApiPublicSocialPublishRoute
   '/api/public/whitepaper-pdf': typeof ApiPublicWhitepaperPdfRoute
+  '/api/public/x-oauth': typeof ApiPublicXOauthRoute
   '/cip-media': typeof DashboardCipMediaIndexRoute
   '/developers': typeof DashboardDevelopersIndexRoute
   '/intelligence': typeof DashboardIntelligenceIndexRoute
@@ -1455,6 +1463,7 @@ export interface FileRoutesById {
   '/api/public/site-capture-image': typeof ApiPublicSiteCaptureImageRoute
   '/api/public/social-publish': typeof ApiPublicSocialPublishRoute
   '/api/public/whitepaper-pdf': typeof ApiPublicWhitepaperPdfRoute
+  '/api/public/x-oauth': typeof ApiPublicXOauthRoute
   '/_dashboard/cip-media/': typeof DashboardCipMediaIndexRoute
   '/_dashboard/developers/': typeof DashboardDevelopersIndexRoute
   '/_dashboard/intelligence/': typeof DashboardIntelligenceIndexRoute
@@ -1619,6 +1628,7 @@ export interface FileRouteTypes {
     | '/api/public/site-capture-image'
     | '/api/public/social-publish'
     | '/api/public/whitepaper-pdf'
+    | '/api/public/x-oauth'
     | '/cip-media/'
     | '/developers/'
     | '/intelligence/'
@@ -1780,6 +1790,7 @@ export interface FileRouteTypes {
     | '/api/public/site-capture-image'
     | '/api/public/social-publish'
     | '/api/public/whitepaper-pdf'
+    | '/api/public/x-oauth'
     | '/cip-media'
     | '/developers'
     | '/intelligence'
@@ -1943,6 +1954,7 @@ export interface FileRouteTypes {
     | '/api/public/site-capture-image'
     | '/api/public/social-publish'
     | '/api/public/whitepaper-pdf'
+    | '/api/public/x-oauth'
     | '/_dashboard/cip-media/'
     | '/_dashboard/developers/'
     | '/_dashboard/intelligence/'
@@ -2066,6 +2078,7 @@ export interface RootRouteChildren {
   ApiPublicSiteCaptureImageRoute: typeof ApiPublicSiteCaptureImageRoute
   ApiPublicSocialPublishRoute: typeof ApiPublicSocialPublishRoute
   ApiPublicWhitepaperPdfRoute: typeof ApiPublicWhitepaperPdfRoute
+  ApiPublicXOauthRoute: typeof ApiPublicXOauthRoute
   ApiPublicAiProxySplatRoute: typeof ApiPublicAiProxySplatRoute
   ApiPublicIntelCollectRoute: typeof ApiPublicIntelCollectRoute
   ApiPublicIntelDiscoverRoute: typeof ApiPublicIntelDiscoverRoute
@@ -2999,6 +3012,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicWhitepaperPdfRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/x-oauth': {
+      id: '/api/public/x-oauth'
+      path: '/api/public/x-oauth'
+      fullPath: '/api/public/x-oauth'
+      preLoaderRoute: typeof ApiPublicXOauthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/ai-proxy/$': {
       id: '/api/public/ai-proxy/$'
       path: '/api/public/ai-proxy/$'
@@ -3434,6 +3454,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicSiteCaptureImageRoute: ApiPublicSiteCaptureImageRoute,
   ApiPublicSocialPublishRoute: ApiPublicSocialPublishRoute,
   ApiPublicWhitepaperPdfRoute: ApiPublicWhitepaperPdfRoute,
+  ApiPublicXOauthRoute: ApiPublicXOauthRoute,
   ApiPublicAiProxySplatRoute: ApiPublicAiProxySplatRoute,
   ApiPublicIntelCollectRoute: ApiPublicIntelCollectRoute,
   ApiPublicIntelDiscoverRoute: ApiPublicIntelDiscoverRoute,

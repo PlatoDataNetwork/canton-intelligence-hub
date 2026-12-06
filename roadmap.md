@@ -323,3 +323,4 @@
 - [x] Refresh existing live collection jobs: Registry checks, GitHub, Signals, Calendar, Analytics, Overview and current market observations; retain prior successful data on failures.
 - [x] Refresh saved startup data and rebuild Registry/GitHub/Developers/maps/Agent/API/search dependencies from verified observations; retain failed sources and unconfirmed additions.
 - [x] Verify updated data through the platform and report exact updates, unchanged historical material and external-source blockers; 78 focused tests and desktop/mobile readback passed. No automatic publication or social posting.
+- [ ] @CantonSignals X posting via OAuth 2.0 (user sign-in, auto-refresh tokens)

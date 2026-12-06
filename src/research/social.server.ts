@@ -6,6 +6,7 @@ import { supabaseAdmin } from "@/integrations/supabase/client.server";
 import { briefingRows, formatBriefingPost, formatSignalPost, pickSignals, rowsForChannel, type Channel, type FeedRow } from "@/lib/social-briefing";
 import { socialBriefingImage } from "@/lib/social-media";
 import { createXPublisher } from "./social-x.server";
+import { xBearer } from "./x-oauth2.server";
 
 const db = supabaseAdmin as any;
 const GATEWAY = "https://connector-gateway.lovable.dev";
@@ -52,7 +53,9 @@ function senders(): Partial<Record<Channel, Sender>> {
   const cSecret = process.env["CANTON_X_ACCESS_TOKEN_SECRET"];
   const cKey = process.env["CANTON_X_CONSUMER_KEY"] || consumerKey;
   const cKeySecret = process.env["CANTON_X_CONSUMER_SECRET"] || consumerSecret;
-  if (cKey && cKeySecret && cToken && cSecret) {
+  if (process.env["CANTON_X_CLIENT_ID"]) {
+    out.x_canton = createXPublisher({ bearer: xBearer }, fetch, "CantonSignals").send; // OAuth 2.0 (preferred)
+  } else if (cKey && cKeySecret && cToken && cSecret) {
     out.x_canton = createXPublisher({ consumerKey: cKey, consumerSecret: cKeySecret, accessToken: cToken, accessSecret: cSecret }, fetch, "CantonSignals").send;
   }
   return out;

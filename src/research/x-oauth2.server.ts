@@ -1,0 +1,65 @@
+/* OAuth 2.0 (PKCE) user-context tokens for @CantonSignals. X apps created after Dec 1 2026 have no
+   OAuth 1.0a. Tokens live server-side in feed_sync_state (service role only); refresh tokens rotate,
+   so each refresh stores the replacement immediately. */
+import { createHash, randomBytes } from "node:crypto";
+import { supabaseAdmin } from "@/integrations/supabase/client.server";
+
+const db = supabaseAdmin as any;
+const KEY = "x_oauth2_cantonsignals";
+export const X_SCOPES = "tweet.read tweet.write users.read media.write offline.access";
+export const X_ACCOUNT = "CantonSignals";
+type Stored = { access?: string; refresh?: string; expires?: number; pending?: { state: string; verifier: string; at: number }; username?: string };
+
+const b64u = (b: Buffer) => b.toString("base64url");
+const client = () => {
+  const id = process.env["CANTON_X_CLIENT_ID"]; const secret = process.env["CANTON_X_CLIENT_SECRET"];
+  if (!id) throw new Error("CANTON_X_CLIENT_ID is not configured");
+  return { id, secret };
+};
+async function load(): Promise<Stored> { const { data } = await db.from("feed_sync_state").select("value").eq("key", KEY).maybeSingle(); return (data?.value ?? {}) as Stored; }
+const store = (v: Stored) => db.from("feed_sync_state").upsert({ key: KEY, value: v, updated_at: new Date().toISOString() });
+
+export const xOAuthConfigured = () => !!process.env["CANTON_X_CLIENT_ID"];
+
+export async function startAuthorize(redirectUri: string) {
+  const { id } = client();
+  const state = b64u(randomBytes(24)); const verifier = b64u(randomBytes(48));
+  const challenge = b64u(createHash("sha256").update(verifier).digest());
+  await store({ ...(await load()), pending: { state, verifier, at: Date.now() } });
+  const q = new URLSearchParams({ response_type: "code", client_id: id, redirect_uri: redirectUri, scope: X_SCOPES, state, code_challenge: challenge, code_challenge_method: "S256" });
+  return `https://x.com/i/oauth2/authorize?${q}`;
+}
+
+async function token(body: Record<string, string>) {
+  const { id, secret } = client();
+  const headers: Record<string, string> = { "Content-Type": "application/x-www-form-urlencoded" };
+  if (secret) headers["Authorization"] = "Basic " + btoa(`${id}:${secret}`);
+  const r = await fetch("https://api.x.com/2/oauth2/token", { method: "POST", headers, body: new URLSearchParams({ ...body, client_id: id }), signal: AbortSignal.timeout(15_000) });
+  const raw = await r.text();
+  if (!r.ok) throw Object.assign(new Error(`X token [${r.status}] ${raw.slice(0, 300)}`), { status: r.status === 400 ? 401 : r.status });
+  return JSON.parse(raw) as { access_token: string; refresh_token?: string; expires_in: number };
+}
+
+export async function finishAuthorize(code: string, state: string, redirectUri: string) {
+  const cur = await load();
+  if (!cur.pending || cur.pending.state !== state || Date.now() - cur.pending.at > 15 * 60_000) throw new Error("Sign-in expired or invalid; start again.");
+  const t = await token({ grant_type: "authorization_code", code, redirect_uri: redirectUri, code_verifier: cur.pending.verifier });
+  const me = await fetch("https://api.x.com/2/users/me", { headers: { Authorization: `Bearer ${t.access_token}` } }).then((r) => r.json()) as { data?: { username?: string } };
+  const username = me.data?.username ?? "";
+  if (username.toLowerCase() !== X_ACCOUNT.toLowerCase()) { await store({ ...cur, pending: undefined }); throw new Error(`Signed in as @${username || "unknown"}; please sign in as @${X_ACCOUNT}.`); }
+  await store({ access: t.access_token, refresh: t.refresh_token, expires: Date.now() + t.expires_in * 1000, username });
+  return username;
+}
+
+/** Current access token, refreshed (and the rotated refresh token saved) a minute before expiry. */
+export async function xBearer(): Promise<string> {
+  const cur = await load();
+  if (!cur.refresh && !cur.access) throw Object.assign(new Error(`@${X_ACCOUNT} has not signed in`), { status: 401 });
+  if (cur.access && (cur.expires ?? 0) > Date.now() + 60_000) return cur.access;
+  if (!cur.refresh) throw Object.assign(new Error("X access expired and no refresh token"), { status: 401 });
+  const t = await token({ grant_type: "refresh_token", refresh_token: cur.refresh });
+  await store({ ...cur, access: t.access_token, refresh: t.refresh_token ?? cur.refresh, expires: Date.now() + t.expires_in * 1000 });
+  return t.access_token;
+}
+
+export async function xOAuthStatus() { const c = await load(); return { connected: !!c.refresh, username: c.username ?? null }; }

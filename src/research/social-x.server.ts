@@ -3,10 +3,13 @@ import { createHmac } from "node:crypto";
 import { xPostParts } from "@/lib/social-x";
 
 export type XCredentials = { consumerKey: string; consumerSecret: string; accessToken: string; accessSecret: string };
+/** OAuth 2.0 user-context: returns a current access token (refreshing as needed). */
+export type XBearer = { bearer: () => Promise<string> };
 const API = "https://api.x.com";
 
 /** Instantiated inside the cron handler; no credentials or pending requests survive a run. */
-export function createXPublisher(credentials: XCredentials, request: typeof fetch = fetch, username = "infinitimarkets") {
+export function createXPublisher(auth: XCredentials | XBearer, request: typeof fetch = fetch, username = "infinitimarkets") {
+  const credentials: XCredentials = "bearer" in auth ? { consumerKey: "-", consumerSecret: "-", accessToken: "-", accessSecret: "-" } : auth;
   const oauth = new OAuth({ consumer: { key: credentials.consumerKey, secret: credentials.consumerSecret }, signature_method: "HMAC-SHA1", hash_function: (base, key) => createHmac("sha1", key).update(base).digest("base64") });
   oauth.getNonce = () => crypto.randomUUID().replaceAll("-", "");
   const token = { key: credentials.accessToken, secret: credentials.accessSecret };
@@ -14,7 +17,7 @@ export function createXPublisher(credentials: XCredentials, request: typeof fetc
 
   async function call(path: string, method = "GET", body?: unknown) {
     const url = API + path;
-    const signed = oauth.toHeader(oauth.authorize({ url, method }, token));
+    const signed: Record<string, string> = "bearer" in auth ? { Authorization: `Bearer ${await auth.bearer()}` } : { ...oauth.toHeader(oauth.authorize({ url, method }, token)) };
     const response = await request(url, {
       method, headers: { ...signed, ...(body ? { "Content-Type": "application/json" } : {}) },
       ...(body ? { body: JSON.stringify(body) } : {}), signal: AbortSignal.timeout(15_000),
@@ -22,7 +25,7 @@ export function createXPublisher(credentials: XCredentials, request: typeof fetc
     const raw = await response.text();
     if (!response.ok) {
       let safe = raw;
-      for (const secret of Object.values(credentials)) safe = safe.replaceAll(secret, "[redacted]");
+      for (const secret of Object.values(credentials)) if (secret.length > 1) safe = safe.replaceAll(secret, "[redacted]");
       throw Object.assign(new Error(`X [${response.status}] ${safe.slice(0, 1000)}`), { status: response.status });
     }
     return JSON.parse(raw) as { data?: { id?: string; username?: string; text?: string }; errors?: unknown[] };
