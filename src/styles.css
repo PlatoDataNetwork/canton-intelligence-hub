@@ -473,6 +473,26 @@ html[data-theme=light] .site-btn.primary { box-shadow: 0 10px 30px -12px #141416
 html[data-theme=light] .site-hero::after { background: radial-gradient(ellipse at center, rgb(11 11 12 / .55), rgb(11 11 12 / .3) 70%), linear-gradient(180deg, transparent 70%, #0b0b0c); }
 .ac-panel:not(.show) { box-shadow: none; }
 
+/* The website header keeps its dark treatment in the light theme, like the hero. */
+html[data-theme=light] .site .site-nav {
+  --s-bg: #0b0b0c; --s-panel: #111113; --s-line: #232327;
+  --s-ink: #f2f2ee; --s-ink2: #a8a8b0; --s-ink3: #6e6e76;
+  --s-lime: #e6ff6a; --s-accent: #e6ff6a; --s-green: #e6ff6a; --s-orange: #ff6a00;
+  --brand-y: #e6ff6a; --brand-y-rgb: 230 255 106;
+  background: #0b0b0c;
+  border-bottom-color: #232327;
+  color: var(--s-ink);
+}
+html[data-theme=light] .site .site-nav .brand-orb-petals { mix-blend-mode: screen; }
+html[data-theme=light] .site .site-nav .brand-orb ellipse { fill: #e6ff6a; fill-opacity: .3; }
+html[data-theme=light] .site .site-nav .brand-orb > circle { fill-opacity: 1; }
+html[data-theme=light] .site .site-nav .site-pill:hover,
+html[data-theme=light] .site .site-nav .site-globe:hover,
+html[data-theme=light] .site .site-nav .site-icon-btn:hover,
+html[data-theme=light] .site .site-nav .site-search-slot .pb-btn:hover { border-color: var(--s-lime); }
+html[data-theme=light] .site .site-nav .site-lang-menu { box-shadow: 0 12px 30px rgb(0 0 0 / .5); }
+html[data-theme=light] .site .site-nav .site-lang-menu button.is-active { color: #0b0b0c; }
+
 /* Header fit: tighten, then move menu links to their own row so nothing overflows the page */
 .site { overflow-x: clip; }
 @media (max-width: 1440px) {
