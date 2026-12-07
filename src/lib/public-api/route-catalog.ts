@@ -503,6 +503,12 @@ export const API_ROUTE_METHODS = [
     ]
   },
   {
+    "path": "/api/public/x-data",
+    "methods": [
+      "GET"
+    ]
+  },
+  {
     "path": "/api/public/x-oauth",
     "methods": [
       "GET"
