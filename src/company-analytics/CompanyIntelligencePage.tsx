@@ -70,8 +70,8 @@ export function CompanyIntelligencePage() {
     <main className="py-6">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <div className="flex items-center gap-2"><h1 className="text-2xl font-semibold text-foreground">Company Intelligence</h1></div>
-          <p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">Consent-based company network attribution across the Project Registry, with acquisition sources, on-site actions and public GitHub context.</p>
+          <div className="flex items-center gap-2"><h1 className="text-2xl font-semibold text-foreground">IPX Data</h1></div>
+          <p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">Company network attribution across the Project Registry, with acquisition sources, on-site actions and public GitHub context.</p>
         </div>
       </div>
       {intelligence.isPending && <p className="mt-8 text-sm text-muted-foreground">Loading company activity…</p>}
@@ -109,7 +109,7 @@ function Dashboard({ data, companies, companyMap, github, events, summaries, vis
     </div>
     <div className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
       <Stat label="Attributed companies" value={summaries.length} detail="Registry-linked organizations" />
-      <Stat label="Consented tab sessions" value={sessions} detail="Not returning-visitor identities" />
+      <Stat label="Tab sessions" value={sessions} detail="Not returning-visitor identities" />
       <Stat label="Verified companies" value={verifiedCompanies} detail="Matched to an active CIDR" />
       <Stat label="Active CIDR records" value={data.networks.filter((network) => network.active).length} detail="Administrator verified" />
     </div>
@@ -139,6 +139,6 @@ function Dashboard({ data, companies, companyMap, github, events, summaries, vis
     <section className="mt-6 rounded-xl border border-border bg-card/40 p-5"><h2 className="text-base font-semibold text-foreground">{selectedSummary ? `${companyName(selectedSummary.slug)} activity` : "Attributed activity timeline"}</h2><div className="mt-3 divide-y divide-border">{selectedEvents.slice(0, 100).map((event) => <div key={event.id} className="grid gap-2 py-3 text-sm md:grid-cols-[150px_minmax(0,1fr)_150px_180px]"><span className="text-muted-foreground">{when(event.occurred_at)}</span><span className="min-w-0 text-foreground"><span className="font-medium">{event.event_type.replaceAll("_", " ")}</span> · {event.path}{event.target ? ` → ${event.target}` : ""}</span><span className="text-muted-foreground">{confidence(event.attribution_confidence)}</span><span className="font-mono text-xs text-muted-foreground">{event.network_prefix}</span></div>)}</div>{!selectedEvents.length && <p className="py-6 text-sm text-muted-foreground">No attributed actions are available yet.</p>}</section>
 
     <div className="mt-6"><NetworkRegistry networks={data.networks} companies={companies} onChanged={refresh} readOnly /></div>
-    <section className="mt-6 rounded-xl border border-border bg-card/40 p-5"><h2 className="text-base font-semibold text-foreground">Data governance & handling</h2><div className="mt-4 grid gap-4 text-sm leading-6 text-muted-foreground md:grid-cols-2 xl:grid-cols-4"><p><strong className="text-foreground">No full IPs.</strong> The server keeps a salted HMAC-SHA256 hash and IPv4 /24 or IPv6 /48 prefix. Full addresses are discarded.</p><p><strong className="text-foreground">Consent first.</strong> Collection starts only after a visitor accepts company analytics. Rejecting stores no company-attribution event.</p><p><strong className="text-foreground">Limited retention.</strong> Events expire after 30 days. Cached RIPE organization hints expire after seven days; failed lookups expire after one hour.</p><p><strong className="text-foreground">Restricted access.</strong> Only server-verified administrators can read events or manage CIDRs. Exports contain no IP hash and no individual profile.</p></div></section>
+    <section className="mt-6 rounded-xl border border-border bg-card/40 p-5"><h2 className="text-base font-semibold text-foreground">Data governance & handling</h2><div className="mt-4 grid gap-4 text-sm leading-6 text-muted-foreground md:grid-cols-2 xl:grid-cols-4"><p><strong className="text-foreground">No full IPs.</strong> The server keeps a salted HMAC-SHA256 hash and IPv4 /24 or IPv6 /48 prefix. Full addresses are discarded.</p><p><strong className="text-foreground">Site-wide collection.</strong> Page views, downloads and outbound clicks are recorded for every visitor.</p><p><strong className="text-foreground">Limited retention.</strong> Events expire after 30 days. Cached RIPE organization hints expire after seven days; failed lookups expire after one hour.</p><p><strong className="text-foreground">Public view.</strong> Anyone can view this dashboard; only administrators can manage CIDRs. Exports contain no IP hash and no individual profile.</p></div></section>
   </>;
 }

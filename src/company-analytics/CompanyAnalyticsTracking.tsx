@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from "react";
 import { useLocation } from "@tanstack/react-router";
-import { Button } from "@/components/ui/button";
 import { COMPANY_ANALYTICS_CONSENT_EVENT, readCompanyAnalyticsConsent, saveCompanyAnalyticsConsent, type CompanyAnalyticsConsent } from "./consent";
 import type { AnalyticsEventType } from "./types";
 
@@ -72,14 +71,14 @@ export function CompanyAnalyticsTracker() {
     return () => window.removeEventListener(COMPANY_ANALYTICS_CONSENT_EVENT, update);
   }, []);
   useEffect(() => {
-    if (choice !== "accepted") return;
+    if (choice === "rejected") return;
     const key = `${location.pathname}${location.searchStr}`;
     if (lastPage.current === key) return;
     lastPage.current = key;
     send("page_view", location.pathname, location.searchStr);
   }, [choice, location.pathname, location.searchStr]);
   useEffect(() => {
-    if (choice !== "accepted") return;
+    if (choice === "rejected") return;
     const click = (event: MouseEvent) => {
       if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey) return;
       const anchor = (event.target as HTMLElement).closest("a");
@@ -96,39 +95,4 @@ export function CompanyAnalyticsTracker() {
     return () => document.removeEventListener("click", click, true);
   }, [choice, location.pathname, location.searchStr]);
   return null;
-}
-
-export function CompanyAnalyticsConsent() {
-  const [choice, setChoice] = useState<CompanyAnalyticsConsent>(null);
-  const [visible, setVisible] = useState(false);
-  const [ready, setReady] = useState(false);
-  useEffect(() => {
-    const saved = readCompanyAnalyticsConsent();
-    setChoice(saved);
-    setVisible(saved === null);
-    setReady(true);
-  }, []);
-  const choose = (value: "accepted" | "rejected") => {
-    saveCompanyAnalyticsConsent(value);
-    setChoice(value);
-    setVisible(false);
-  };
-  if (!ready) return null;
-  if (!visible) return (
-    <button type="button" onClick={() => setVisible(true)} className="fixed bottom-3 right-20 z-[90] max-sm:bottom-16 max-sm:right-4 rounded-md border border-border bg-background/95 px-2.5 py-1.5 text-xs text-muted-foreground shadow-lg hover:text-foreground">
-      Analytics choice{choice === "accepted" ? ": on" : ": off"}
-    </button>
-  );
-  return (
-    <section aria-label="Company analytics choice" className="fixed inset-x-3 bottom-3 z-[90] mx-auto max-w-xl rounded-xl border border-border bg-background p-4 text-foreground shadow-2xl sm:p-5">
-      <h2 className="text-sm font-semibold">Optional company-level analytics</h2>
-      <p className="mt-2 text-sm leading-6 text-muted-foreground">
-        With your consent, Canton Signals records page paths, referral sources, downloads and outbound-link hosts to understand company visits. It stores a salted IP hash and shortened network prefix—never a full IP address. Events expire after 30 days.
-      </p>
-      <div className="mt-4 flex justify-end gap-2">
-        <Button type="button" variant="outline" onClick={() => choose("rejected")}>Reject</Button>
-        <Button type="button" onClick={() => choose("accepted")}>Accept company analytics</Button>
-      </div>
-    </section>
-  );
 }

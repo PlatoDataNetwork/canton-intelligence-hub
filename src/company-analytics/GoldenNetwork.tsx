@@ -16,7 +16,7 @@ export function GoldenNetwork({ companies, registry, github, selected, onSelect 
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <h2 className="text-base font-semibold text-foreground">Company network map</h2>
-          <p className="mt-1 text-sm text-muted-foreground">Select a company to inspect its consented activity and public GitHub footprint.</p>
+          <p className="mt-1 text-sm text-muted-foreground">Select a company to inspect its activity and public GitHub footprint.</p>
         </div>
         <span className="rounded-md border border-primary px-2 py-1 text-xs text-primary">Golden angle · 137.5°</span>
       </div>
