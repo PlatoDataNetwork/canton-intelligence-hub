@@ -489,6 +489,45 @@ window.CIAnalyse = (id, p) => {
   CIH.hash = `#/project/${encodeURIComponent(id)}?tab=analyst&new=1`;
 };
 
+/* Research articles expose a "Watch Video" action that opens the report's video in a
+   full-screen overlay; one shared helper keeps the markup and close behavior in one place. */
+window.CIWatchVideo = (src, title) => {
+  const old = document.getElementById('ci-video-overlay');
+  if (old) old.remove();
+  const box = document.createElement('div');
+  box.id = 'ci-video-overlay';
+  box.setAttribute('role', 'dialog');
+  box.setAttribute('aria-modal', 'true');
+  box.setAttribute('aria-label', title || 'Video');
+  box.style.cssText = 'position:fixed;inset:0;z-index:2147483000;background:rgba(5,5,7,.93);display:flex;align-items:center;justify-content:center;padding:56px 24px 24px;box-sizing:border-box';
+  const wrap = document.createElement('div');
+  wrap.style.cssText = 'position:relative;max-width:1080px;width:100%';
+  const v = document.createElement('video');
+  v.src = src;
+  v.controls = true;
+  v.autoplay = true;
+  v.playsInline = true;
+  v.preload = 'auto';
+  v.style.cssText = 'display:block;width:100%;max-height:80vh;border-radius:12px;border:1px solid rgba(230,255,106,.35);background:#0B0B0C';
+  const close = document.createElement('button');
+  close.type = 'button';
+  close.setAttribute('aria-label', 'Close video');
+  close.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+  close.style.cssText = 'position:absolute;top:-46px;right:0;width:36px;height:36px;border-radius:999px;border:1px solid rgba(230,255,106,.45);background:#141417;color:#e6ff6a;cursor:pointer;display:flex;align-items:center;justify-content:center';
+  const kill = () => { box.remove(); document.removeEventListener('keydown', esc); document.documentElement.style.overflow = ''; document.body.style.overflow = ''; };
+  const esc = (e) => { if (e.key === 'Escape') kill(); };
+  close.addEventListener('click', kill);
+  box.addEventListener('click', (e) => { if (e.target === box) kill(); });
+  document.addEventListener('keydown', esc);
+  wrap.appendChild(v);
+  wrap.appendChild(close);
+  box.appendChild(wrap);
+  document.body.appendChild(box);
+  document.documentElement.style.overflow = 'hidden';
+  document.body.style.overflow = 'hidden';
+  v.play().catch(() => {});
+};
+
 function github() {
   const scopeRepos = G.repos.filter(inScope), an = analysed(scopeRepos), per = state.period;
   const tot = an.reduce((a, r) => a + r.analysis.windows[per].commits, 0), act = an.filter(r => r.analysis.windows[per].commits > 0);
