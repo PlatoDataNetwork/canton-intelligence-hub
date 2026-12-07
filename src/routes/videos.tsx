@@ -16,7 +16,7 @@ const videos = [
   { id: "deepdive", title: "Canton Signals Deep Dive", src: deepdiveVideo.url, poster: deepdiveCover.url, duration: "4:16" },
   { id: "teaser", title: "Canton Signals Teaser", src: teaserVideo.url, poster: teaserCover.url, duration: "1:00" },
 ];
-const title = "Media Library — Canton Signals";
+const title = "Media — Canton Signals";
 const description = "Watch Canton in Tokenization and Canton Signals research videos.";
 
 export const Route = createFileRoute("/videos")({
@@ -37,7 +37,7 @@ function MediaLibrary() {
   return (
     <SiteLayout>
       <main className="mx-auto w-full max-w-6xl px-5 py-12">
-        <h1 className="mb-8 text-3xl font-semibold text-foreground">Media Library</h1>
+        <h1 className="mb-8 text-3xl font-semibold text-foreground">Media</h1>
         <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
           {videos.map((v) => (
             <Button key={v.id} variant="outline" className="h-auto min-w-0 flex-col items-stretch overflow-hidden rounded-lg p-0 text-left whitespace-normal" onClick={() => { void navigate({ search: { video: v.id } }); }}>
