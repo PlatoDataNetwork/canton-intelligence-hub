@@ -64,31 +64,45 @@ body{top:0!important}.skiptranslate iframe,.goog-te-banner-frame,#goog-gt-tt{dis
   .pb-orb-btn{display:none}
 }
 @media print{.partner-bar{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
-/* Light theme: the header sits on white like the rest of the light site. */
-html[data-theme=light] .partner-bar{background:#ffffff;border-bottom-color:#e2e2dc;color-scheme:light}
-html[data-theme=light] .partner-bar .brand-name b{color:#141416}
-html[data-theme=light] .partner-bar .brand-name i{color:#8a8a92}
-html[data-theme=light] .partner-bar .brand-orb-petals{mix-blend-mode:multiply}
-html[data-theme=light] .partner-bar .brand-orb ellipse{fill:#9db52a;fill-opacity:.6}
-html[data-theme=light] .partner-bar .brand-orb > circle{fill-opacity:.5}
-html[data-theme=light] .pb-agent{background:#f6f6f2;border-color:#d8d8d0;color:#141416}
-html[data-theme=light] .pb-agent:hover{border-color:#141416}
-html[data-theme=light] a.pb-agent,html[data-theme=light] a.pb-agent:hover{color:#141416}
-html[data-theme=light] .pb-search{background:#f6f6f2;border-color:#d8d8d0;color:#7a7a82}
-html[data-theme=light] .pb-search:focus-within{border-color:#141416}
-html[data-theme=light] .pb-search input{color:#141416}
-html[data-theme=light] .pb-search input::placeholder{color:#8a8a92;opacity:1}
-html[data-theme=light] .pb-btn{background:#f6f6f2;border-color:#d8d8d0;color:#4a4a52}
-html[data-theme=light] .pb-btn:hover{border-color:#141416;color:#141416}
-html[data-theme=light] .pb-btn:focus-visible{outline-color:#141416}
-html[data-theme=light] .pb-profile-menu{background:#ffffff;border-color:#e2e2dc;box-shadow:0 10px 30px rgba(0,0,0,.12)}
-html[data-theme=light] .pb-profile-menu .pb-profile-email{color:#7a7a82;border-bottom-color:#e2e2dc}
-html[data-theme=light] .pb-profile-menu button{color:#4a4a52}
-html[data-theme=light] .pb-profile-menu button:hover{background:#efefea;color:#141416}
-html[data-theme=light] .pb-lang-menu{background:#ffffff;border-color:#e2e2dc;box-shadow:0 10px 30px rgba(0,0,0,.12)}
-html[data-theme=light] .pb-lang-menu button{color:#4a4a52}
-html[data-theme=light] .pb-lang-menu button:hover{background:#efefea;color:#141416}
-html[data-theme=light] .pb-lang-menu button.is-active{background:#e6ff6a;color:#0b0b0c}
+/* The header keeps its dark treatment in the light theme, like the website header. */
+html[data-theme=light] .partner-bar{background:#0a0a0a;border-bottom-color:#232327;color-scheme:dark}
+html[data-theme=light] .partner-bar .brand-name b{color:#fff}
+html[data-theme=light] .partner-bar .brand-name i{color:#9e9e9e}
+html[data-theme=light] .partner-bar .pb-agent{background:#111113;border-color:#2e2e34;color:#f2f2f3}
+html[data-theme=light] .partner-bar .pb-agent:hover{border-color:#e6ff6a}
+html[data-theme=light] .partner-bar a.pb-agent,html[data-theme=light] .partner-bar a.pb-agent:hover{color:#f2f2f3}
+html[data-theme=light] .partner-bar .pb-search{background:#111113;border-color:#2e2e34;color:#7d7d86}
+html[data-theme=light] .partner-bar .pb-search:focus-within{border-color:#e6ff6a}
+html[data-theme=light] .partner-bar .pb-search input{color:#f2f2f3}
+html[data-theme=light] .partner-bar .pb-search input::placeholder{color:#f2f2f3;opacity:.5}
+html[data-theme=light] .partner-bar .pb-btn{background:#111113;border-color:#2e2e34;color:#b4b4ba}
+html[data-theme=light] .partner-bar .pb-btn:hover{border-color:#e6ff6a;color:#f2f2f3}
+html[data-theme=light] .partner-bar .pb-btn:focus-visible{outline-color:#e6ff6a}
+html[data-theme=light] .partner-bar .pb-btn.pb-orb-btn{border:0;background:none}
+html[data-theme=light] .partner-bar .pb-profile-btn{background:#e6ff6a;border-color:#e6ff6a;color:#0b0b0c}
+html[data-theme=light] .partner-bar .pb-profile-menu{background:#111113;border-color:#2e2e34;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+html[data-theme=light] .partner-bar .pb-profile-menu .pb-profile-email{color:#7d7d86;border-bottom-color:#232327}
+html[data-theme=light] .partner-bar .pb-profile-menu button{color:#b4b4ba}
+html[data-theme=light] .partner-bar .pb-profile-menu button:hover{background:#17171a;color:#f2f2f3}
+html[data-theme=light] .partner-bar .pb-lang-menu{background:#111113;border-color:#2e2e34;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+html[data-theme=light] .partner-bar .pb-lang-menu button{color:#b4b4ba}
+html[data-theme=light] .partner-bar .pb-lang-menu button:hover{background:#17171a;color:#f2f2f3}
+html[data-theme=light] .partner-bar .pb-lang-menu button.is-active{background:#e6ff6a;color:#0b0b0c}
+/* The alert bell and its popup live in the header, so they keep the dark treatment too. */
+html[data-theme=light] .partner-bar .ci-alerts-bell{background:#111113;border-color:#2e2e34;color:#b4b4ba}
+html[data-theme=light] .partner-bar .ci-alerts-bell:hover{border-color:#e6ff6a;color:#f2f2f3}
+html[data-theme=light] .partner-bar .ci-alerts-bell.warning{color:#e6ff6a;border-color:#e6ff6a}
+html[data-theme=light] .partner-bar .ci-alerts-bell.critical{color:#ff6a6a;border-color:#ff6a6a}
+html[data-theme=light] .partner-bar .ci-alerts-pop{background:#131316;border-color:#2e2e34;color:#f2f2f3;box-shadow:0 12px 32px rgba(0,0,0,.5)}
+html[data-theme=light] .partner-bar .ci-alerts-head{border-color:#2e2e34}
+html[data-theme=light] .partner-bar .ci-alerts-head b{color:#f2f2f3}
+html[data-theme=light] .partner-bar .ci-alerts-head button{color:#f2f2f3}
+html[data-theme=light] .partner-bar .ci-alerts-none{color:#9a9aa2}
+html[data-theme=light] .partner-bar .ci-alerts-pop li b{color:#f2f2f3}
+html[data-theme=light] .partner-bar .ci-alerts-pop li span{color:#c8c8ce}
+html[data-theme=light] .partner-bar .ci-alerts-pop li time{color:#9a9aa2}
+html[data-theme=light] .partner-bar .ci-alerts-pop li{border-left-color:#e6ff6a}
+html[data-theme=light] .partner-bar .ci-alerts-pop li.critical{border-left-color:#ff6a6a}
 `;
 
 const GlobeIcon = (
