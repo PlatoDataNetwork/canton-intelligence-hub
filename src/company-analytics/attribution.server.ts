@@ -1,6 +1,6 @@
 import { createHmac } from "node:crypto";
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { bestVerifiedMatch, formatIp, matchRegistryOrganization, networkPrefix, parseIp, type RegistryMatch } from "./ip-math";
+import { bestVerifiedMatch, formatIp, isPublicIp, matchRegistryOrganization, networkPrefix, parseIp, type RegistryMatch } from "./ip-math";
 
 export type CompanyEventInput = {
   eventId: string;
@@ -82,6 +82,7 @@ async function attribute(db: SupabaseClient, ip: string, prefix: string, origin:
   const networks = await db.from("company_ip_registry").select("company_slug,cidr").eq("active", true).limit(5000);
   const verified = bestVerifiedMatch(ip, networks.data ?? []);
   if (verified) return { companySlug: verified.company_slug, confidence: "verified_network" as const, organization: null, asn: null };
+  if (!isPublicIp(ip)) return { companySlug: null, confidence: "unattributed" as const, organization: null, asn: null };
   const observation = await observeNetwork(db, ip, prefix);
   if (!observation.organization) return { companySlug: null, confidence: "unattributed" as const, ...observation };
   const match = matchRegistryOrganization(observation.organization, await registryMatches(origin));

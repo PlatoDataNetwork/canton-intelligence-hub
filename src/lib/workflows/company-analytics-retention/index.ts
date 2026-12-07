@@ -5,9 +5,10 @@ export const companyAnalyticsRetention = createWorkflow({
   version: "v1",
   description: "Deletes expired company-attribution events and cached network-organization observations.",
 }).handler(async (ctx) => {
+  const cutoff = await ctx.now({ id: "retention-cutoff", meta: { title: "Set retention cutoff", description: "Reads the current time for this retention run." } });
   return ctx.step("purge-expired-company-analytics", async () => {
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const now = new Date().toISOString();
+    const now = new Date(cutoff).toISOString();
     const events = await supabaseAdmin.from("company_analytics_events").delete().lt("expires_at", now).select("id");
     const observations = await supabaseAdmin.from("company_network_observations").delete().lt("expires_at", now).select("network_prefix");
     if (events.error) throw new Error("Expired company analytics could not be deleted");

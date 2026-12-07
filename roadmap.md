@@ -338,8 +338,8 @@
 
 ## Company Network Intelligence (7 Dec 2026)
 - [x] Confirm privacy-first storage and collection only after analytics consent.
-- [ ] Add admin-only event, network observation, role and verified company CIDR records with expiry.
-- [ ] Build consent-aware first-party collection and confidence-labelled company attribution.
-- [ ] Build the interactive Company Intelligence dashboard with acquisition, actions, Registry/GitHub joins and golden-angle mapping.
-- [ ] Add daily retention, governance controls, focused tests and signed-out/admin browser verification.
+- [x] Add admin-only event, network observation, role and verified company CIDR records with expiry.
+- [x] Build consent-aware first-party collection and confidence-labelled company attribution.
+- [x] Build the interactive Company Intelligence dashboard with acquisition, actions, Registry/GitHub joins and golden-angle mapping.
+- [x] Add daily retention, governance controls, focused tests and signed-out/admin browser verification; test records and test role removed.
 - [ ] Grant the first permanent administrator after the owner nominates a signed-in email.

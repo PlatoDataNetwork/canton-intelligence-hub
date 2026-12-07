@@ -115,7 +115,7 @@ export function CompanyAnalyticsConsent() {
   };
   if (!ready) return null;
   if (!visible) return (
-    <button type="button" onClick={() => setVisible(true)} className="fixed bottom-3 right-20 z-[90] rounded-md border border-border bg-background/95 px-2.5 py-1.5 text-xs text-muted-foreground shadow-lg hover:text-foreground">
+    <button type="button" onClick={() => setVisible(true)} className="fixed bottom-3 right-20 z-[90] max-sm:bottom-16 max-sm:right-4 rounded-md border border-border bg-background/95 px-2.5 py-1.5 text-xs text-muted-foreground shadow-lg hover:text-foreground">
       Analytics choice{choice === "accepted" ? ": on" : ": off"}
     </button>
   );

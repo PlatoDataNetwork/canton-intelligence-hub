@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { bestVerifiedMatch, cidrContains, matchRegistryOrganization, networkPrefix, parseIp, validCidr } from "./ip-math";
+import { bestVerifiedMatch, cidrContains, isPublicIp, matchRegistryOrganization, networkPrefix, parseIp, validCidr } from "./ip-math";
 import { acquisitionLabel, goldenAnglePosition, summarizeCompanies } from "./analytics-math";
 import type { AnalyticsEvent } from "./types";
 
@@ -14,6 +14,14 @@ describe("privacy-first IP math", () => {
 
   it("normalizes IPv4-mapped IPv6 without retaining the full address", () => {
     expect(networkPrefix("::ffff:198.51.100.88")).toBe("198.51.100.0/24");
+  });
+
+  it("keeps local, private and documentation addresses away from external lookups", () => {
+    expect(isPublicIp("127.0.0.1")).toBe(false);
+    expect(isPublicIp("192.168.1.4")).toBe(false);
+    expect(isPublicIp("2001:db8::1")).toBe(false);
+    expect(isPublicIp("8.8.8.8")).toBe(true);
+    expect(isPublicIp("203.0.114.1")).toBe(true);
   });
 
   it("rejects invalid addresses and network declarations", () => {
@@ -65,8 +73,10 @@ describe("activity and golden-angle layout", () => {
     expect(rows[0]?.sessions.size).toBe(1);
     expect(rows[0]?.verified).toBe(true);
   });
-  it("places one node at the center and spaces many nodes within the map", () => {
-    expect(goldenAnglePosition(0, 1, 800, 500)).toEqual({ x: 400, y: 250 });
+  it("offsets one node from the hub and spaces many nodes within the map", () => {
+    const single = goldenAnglePosition(0, 1, 800, 500);
+    expect(single.x).toBe(400);
+    expect(single.y).toBeLessThan(250);
     const positions = Array.from({ length: 40 }, (_, i) => goldenAnglePosition(i, 40, 800, 500));
     expect(positions.every((p) => p.x >= 0 && p.x <= 800 && p.y >= 0 && p.y <= 500)).toBe(true);
     expect(new Set(positions.map((p) => `${p.x},${p.y}`)).size).toBe(40);

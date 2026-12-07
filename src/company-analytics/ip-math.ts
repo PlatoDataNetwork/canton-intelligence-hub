@@ -94,6 +94,30 @@ export function cidrContains(cidr: string, rawIp: string): boolean {
   return (parsedAddress.value >> shift) === (parsedIp.value >> shift);
 }
 
+export function isPublicIp(raw: string): boolean {
+  const parsed = parseIp(raw);
+  if (!parsed) return false;
+  if (parsed.family === 6) {
+    const first = Number((parsed.value >> 112n) & 0xffffn);
+    const second = Number((parsed.value >> 96n) & 0xffffn);
+    if (parsed.value === 0n || parsed.value === 1n) return false;
+    if ((first & 0xfe00) === 0xfc00 || (first & 0xffc0) === 0xfe80 || (first & 0xff00) === 0xff00) return false;
+    return !(first === 0x2001 && second === 0x0db8);
+  }
+  const [a = 0, b = 0, c = 0] = formatIp(parsed).split(".").map(Number);
+  if ([0, 10, 127].includes(a) || a >= 224) return false;
+  if (a === 169 && b === 254) return false;
+  if (a === 172 && b >= 16 && b <= 31) return false;
+  if (a === 192 && b === 168) return false;
+  if (a === 100 && b >= 64 && b <= 127) return false;
+  if (a === 198 && (b === 18 || b === 19)) return false;
+  if (a === 192 && b === 0 && (c === 0 || c === 2)) return false;
+  if (a === 192 && b === 88 && c === 99) return false;
+  if (a === 198 && b === 51 && c === 100) return false;
+  if (a === 203 && b === 0 && c === 113) return false;
+  return true;
+}
+
 export function validCidr(cidr: string): boolean {
   const [address, rawPrefix, extra] = cidr.trim().split("/");
   const parsed = address ? parseIp(address) : null;

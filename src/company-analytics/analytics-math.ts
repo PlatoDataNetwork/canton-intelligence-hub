@@ -1,9 +1,9 @@
 import type { AnalyticsEvent, CompanySummary } from "./types";
 
 export function goldenAnglePosition(index: number, total: number, width: number, height: number) {
-  if (total <= 1) return { x: width / 2, y: height / 2 };
+  const safeTotal = Math.max(1, total);
   const angle = index * 137.50776405003785 * (Math.PI / 180) - Math.PI / 2;
-  const radius = Math.min(width, height) * 0.39 * Math.sqrt((index + 0.5) / total);
+  const radius = Math.min(width, height) * 0.39 * Math.sqrt((index + 0.5) / safeTotal);
   return { x: width / 2 + Math.cos(angle) * radius * 1.25, y: height / 2 + Math.sin(angle) * radius };
 }
 
