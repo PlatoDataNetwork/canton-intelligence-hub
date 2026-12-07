@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useQueryClient, useSuspenseQuery, queryOptions } from "@tanstack/react-query";
 import { getXData, refreshXData } from "./x-data.functions";
-import { dailyCounts, engagement, reportedProfileVisits, summarize, type XAccountData, type XPost } from "./x-data";
+import { dailyCounts, engagement, summarize, type XAccountData, type XPost } from "./x-data";
 
 export const xDataQuery = queryOptions({ queryKey: ["x-data"], queryFn: () => getXData(), staleTime: 5 * 60_000 });
 
@@ -32,8 +32,8 @@ function PerformanceGrid({ posts }: { posts: XPost[] }) {
       <Stat label="Reposts" value={fmt(s.reposts)} />
       <Stat label="Bookmarks" value={fmt(s.bookmarks)} />
       <Stat label="Quotes" value={fmt(s.quotes)} />
-      <Stat label="Profile clicks" value={metric(s.profileClicks)} />
-      <Stat label="Link clicks" value={metric(s.linkClicks)} />
+      {s.profileClicks !== null && <Stat label="Profile clicks" value={metric(s.profileClicks)} />}
+      {s.linkClicks !== null && <Stat label="Link clicks" value={metric(s.linkClicks)} />}
     </div>
   );
 }
@@ -68,7 +68,6 @@ function PostChart({ posts }: { posts: XPost[] }) {
 
 function Account({ a }: { a: XAccountData }) {
   const posts = a.posts ?? [];
-  const visits = reportedProfileVisits(a.handle);
   const s = summarize(posts);
   const top = [...posts].sort((x, y) => engagement(y) - engagement(x)).slice(0, 5);
   return (
@@ -80,11 +79,6 @@ function Account({ a }: { a: XAccountData }) {
           <a href={`https://x.com/${a.handle}`} target="_blank" rel="noreferrer" className="text-sm text-primary hover:underline">@{a.handle}</a>
         </div>
       </header>
-      <div className="mt-4">
-        <Stat label="Profile visits" value={metric(visits?.value)} note={visits
-          ? `${visits.periodDays} days · ${visits.source} · Reported Dec 7, 2026 · Not live`
-          : "Account-level visits not supplied by the current X data read"} />
-      </div>
       {a.error ? (
         <p className="mt-4 text-sm text-muted-foreground">X data is unavailable for this account right now: {a.error}</p>
       ) : (
