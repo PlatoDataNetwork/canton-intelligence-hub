@@ -21,6 +21,7 @@ import { AgentLauncher } from "../agent/AgentLauncher";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { ImageLoading } from '@/components/ImageLoading';
 import { HOME_DESCRIPTION } from "@/components/site/home-geo";
+import { CompanyAnalyticsConsent, CompanyAnalyticsTracker } from "@/company-analytics/CompanyAnalyticsTracking";
 
 function NotFoundComponent() {
   return (
@@ -197,6 +198,8 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       <ImageLoading />
+      <CompanyAnalyticsConsent />
+      <CompanyAnalyticsTracker />
       <TopProgress />
       {!isSite && <PartnerBar />}
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}

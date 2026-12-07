@@ -335,3 +335,11 @@
 - [x] Build its Showcase profile and connect Registry, Web, Social, Evidence, graph, sitemap, search and Agent knowledge views.
 - [x] Link and populate the confirmed official repository: https://github.com/PlatoDataNetwork/canton-intelligence-hub; keep unrelated repositories and market claims un-attributed.
 - [x] Rebuild dependent snapshots and verify desktop/mobile company pages, search, metadata and tests.
+
+## Company Network Intelligence (7 Dec 2026)
+- [x] Confirm privacy-first storage and collection only after analytics consent.
+- [ ] Add admin-only event, network observation, role and verified company CIDR records with expiry.
+- [ ] Build consent-aware first-party collection and confidence-labelled company attribution.
+- [ ] Build the interactive Company Intelligence dashboard with acquisition, actions, Registry/GitHub joins and golden-angle mapping.
+- [ ] Add daily retention, governance controls, focused tests and signed-out/admin browser verification.
+- [ ] Grant the first permanent administrator after the owner nominates a signed-in email.

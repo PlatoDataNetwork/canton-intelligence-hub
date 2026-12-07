@@ -2,7 +2,7 @@
 export const NAV_GROUPS: Array<[string, Array<[string, string]>]> = [
   ['Ecosystem', [['', 'Overview'], ['registry', 'Registry'], ['showcase', 'Showcase'], ['universe', 'Galaxy'], ['graph', 'MindMap'], ['network', 'Graph']]],
   ['Developers', [['developers', 'Developers'], ['github', 'GitHub'], ['divergence', 'Divergence'], ['roadmap', 'Roadmap']]],
-  ['Signals & Events', [['signals', 'Signals'], ['calendar', 'Calendar'], ['social', 'Social'], ['network/analytics', 'Analytics'], ['x-data', 'X Data']]],
+  ['Signals & Events', [['signals', 'Signals'], ['calendar', 'Calendar'], ['social', 'Social'], ['network/analytics', 'Analytics'], ['x-data', 'X Data'], ['company-intelligence', 'Company Intelligence']]],
   ['Markets & Chain', [['index', 'CIPX Index'], ['explorer', 'Explorer'], ['validators', 'Validators'], ['adoption', 'Adoption']]],
   ['Research', [['wiki', 'Canton Wiki'], ['research', 'Research'], ['whitepapers', 'Whitepapers'], ['videos', 'Media Library'], ['deepdive', 'DeepDive'], ['deck', 'Deck'], ['teaser', 'Teaser'], ['method', 'Methodology']]],
   ['Assistant', [['analyst', 'Analyst'], ['rewards', 'Rewards']]],
@@ -12,6 +12,7 @@ export const NAV_GROUPS: Array<[string, Array<[string, string]>]> = [
 /** Inline SVG bodies (24x24, stroke) for each menu item. */
 export const NAV_ICONS: Record<string, string> = {
   'x-data': '<path d="M4 4l16 16"/><path d="M20 4 4 20"/>',
+  'company-intelligence': '<circle cx="12" cy="12" r="3"/><circle cx="4" cy="6" r="2"/><circle cx="20" cy="6" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="m6 7 3 3m6 0 3-3M10 14l-3 3m8-3 3 3"/>',
   'cip-sentiment': '<path d="M12 2a10 10 0 1 0 10 10"/><path d="M12 12 19 5"/>',
   'cip-index': '<path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/>',
   'cipx-index': '<path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/>',
@@ -54,7 +55,7 @@ export const NAV_ICONS: Record<string, string> = {
 };
 
 /** Dashboard pages rendered natively in React; everything else still loads the legacy view. */
-export const NATIVE_PAGES = new Set(["wiki", "whitepapers", "research", "showcase", "calendar", "signals", "signal", "feed", "search", "registry", "backtest", "index", "cip-sentiment", "cip-index", "cipx-index", "cip-media", "cip-stack", "cip-oracle", "validators", "developers", "deck", "intelligence", "roadmap", "analyst", "rewards", "signals-v2", "api", "exports", "network/analytics", "x-data"]);
+export const NATIVE_PAGES = new Set(["wiki", "whitepapers", "research", "showcase", "calendar", "signals", "signal", "feed", "search", "registry", "backtest", "index", "cip-sentiment", "cip-index", "cipx-index", "cip-media", "cip-stack", "cip-oracle", "validators", "developers", "deck", "intelligence", "roadmap", "analyst", "rewards", "signals-v2", "api", "exports", "network/analytics", "x-data", "company-intelligence"]);
 
 /**
  * Which sidebar entry a dashboard path belongs to.

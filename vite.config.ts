@@ -13,6 +13,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import type { Plugin } from "vite";
 import { mcpPlugin } from "@lovable.dev/mcp-js/stacks/tanstack/vite";
+import { workflowsPlugin } from "@lovable.dev/workflows-sdk/vite";
 
 /* The static Canton app is hosted byte-for-byte at public/canton/index.html.
    Production serves that file directly; in dev, TanStack's SPA fallback claims
@@ -105,6 +106,6 @@ export default defineConfig({
     server: { entry: "server" },
   },
   vite: {
-    plugins: [cantonDevEntry(), mcpPlugin()],
+    plugins: [cantonDevEntry(), mcpPlugin(), workflowsPlugin()],
   },
 });

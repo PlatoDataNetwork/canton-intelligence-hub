@@ -121,6 +121,12 @@ export const API_ROUTE_METHODS = [
     ]
   },
   {
+    "path": "/api/public/company-analytics",
+    "methods": [
+      "POST"
+    ]
+  },
+  {
     "path": "/api/public/crawler-visits",
     "methods": [
       "GET"
@@ -500,6 +506,12 @@ export const API_ROUTE_METHODS = [
     "path": "/api/public/x-oauth",
     "methods": [
       "GET"
+    ]
+  },
+  {
+    "path": "/api/workflows/$workflowId/steps",
+    "methods": [
+      "POST"
     ]
   }
 ] as const;

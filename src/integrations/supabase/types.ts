@@ -495,6 +495,141 @@ export type Database = {
         }
         Relationships: []
       }
+      company_analytics_events: {
+        Row: {
+          asn: number | null
+          attribution_confidence: string
+          client_event_id: string
+          company_slug: string | null
+          event_type: string
+          expires_at: string
+          id: string
+          ip_hash: string
+          network_prefix: unknown
+          occurred_at: string
+          organization: string | null
+          path: string
+          referrer_host: string | null
+          session_key: string
+          target: string | null
+          utm_campaign: string | null
+          utm_medium: string | null
+          utm_source: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          asn?: number | null
+          attribution_confidence?: string
+          client_event_id: string
+          company_slug?: string | null
+          event_type: string
+          expires_at?: string
+          id?: string
+          ip_hash: string
+          network_prefix: unknown
+          occurred_at?: string
+          organization?: string | null
+          path: string
+          referrer_host?: string | null
+          session_key: string
+          target?: string | null
+          utm_campaign?: string | null
+          utm_medium?: string | null
+          utm_source?: string | null
+        }
+        Update: {
+          asn?: number | null
+          attribution_confidence?: string
+          client_event_id?: string
+          company_slug?: string | null
+          event_type?: string
+          expires_at?: string
+          id?: string
+          ip_hash?: string
+          network_prefix?: unknown
+          occurred_at?: string
+          organization?: string | null
+          path?: string
+          referrer_host?: string | null
+          session_key?: string
+          target?: string | null
+          utm_campaign?: string | null
+          utm_medium?: string | null
+          utm_source?: string | null
+        }
+        Relationships: []
+      }
+      company_ip_registry: {
+        Row: {
+          active: boolean
+          cidr: unknown
+          company_slug: string
+          created_at: string
+          created_by: string | null
+          id: string
+          label: string
+          notes: string | null
+          source: string
+          updated_at: string
+          verified_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          active?: boolean
+          cidr: unknown
+          company_slug: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          label: string
+          notes?: string | null
+          source: string
+          updated_at?: string
+          verified_at?: string
+        }
+        Update: {
+          active?: boolean
+          cidr?: unknown
+          company_slug?: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          label?: string
+          notes?: string | null
+          source?: string
+          updated_at?: string
+          verified_at?: string
+        }
+        Relationships: []
+      }
+      company_network_observations: {
+        Row: {
+          asn: number | null
+          expires_at: string
+          network_prefix: unknown
+          observed_at: string
+          organization: string | null
+          source: string
+        }
+        ComputedFields: never
+        Insert: {
+          asn?: number | null
+          expires_at?: string
+          network_prefix: unknown
+          observed_at?: string
+          organization?: string | null
+          source?: string
+        }
+        Update: {
+          asn?: number | null
+          expires_at?: string
+          network_prefix?: unknown
+          observed_at?: string
+          organization?: string | null
+          source?: string
+        }
+        Relationships: []
+      }
       conversations: {
         Row: {
           agent_id: string | null
@@ -1777,6 +1912,28 @@ export type Database = {
         }
         Relationships: []
       }
+      user_roles: {
+        Row: {
+          created_at: string
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
       whitepapers: {
         Row: {
           abstract: string
@@ -1884,6 +2041,13 @@ export type Database = {
       feed_title_slug: { Args: { t: string }; Returns: string }
       genesis_passes_sold: { Args: { check_env?: string }; Returns: number }
       get_feed_article: { Args: { _url: string }; Returns: Json }
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
       log_agent_exchange: {
         Args: {
           p_answer: string
@@ -1910,7 +2074,7 @@ export type Database = {
       }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "admin" | "moderator" | "user"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -2037,6 +2201,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["admin", "moderator", "user"],
+    },
   },
 } as const

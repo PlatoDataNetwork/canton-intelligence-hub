@@ -49,6 +49,7 @@ import { Route as DashboardCipOracleRouteImport } from './routes/_dashboard.cip-
 import { Route as DashboardCipSentimentRouteImport } from './routes/_dashboard.cip-sentiment'
 import { Route as DashboardCipStackRouteImport } from './routes/_dashboard.cip-stack'
 import { Route as DashboardCipxIndexRouteImport } from './routes/_dashboard.cipx-index'
+import { Route as DashboardCompanyIntelligenceRouteImport } from './routes/_dashboard.company-intelligence'
 import { Route as DashboardCompanyPreviewRouteImport } from './routes/_dashboard.company-preview'
 import { Route as DashboardCoverageRouteImport } from './routes/_dashboard.coverage'
 import { Route as DashboardDeckRouteImport } from './routes/_dashboard.deck'
@@ -113,6 +114,7 @@ import { Route as ApiPublicChatRouteImport } from './routes/api/public/chat'
 import { Route as ApiPublicCipCompareRouteImport } from './routes/api/public/cip-compare'
 import { Route as ApiPublicCipPortfolioRouteImport } from './routes/api/public/cip-portfolio'
 import { Route as ApiPublicCipSyncRouteImport } from './routes/api/public/cip-sync'
+import { Route as ApiPublicCompanyAnalyticsRouteImport } from './routes/api/public/company-analytics'
 import { Route as ApiPublicCrawlerVisitsRouteImport } from './routes/api/public/crawler-visits'
 import { Route as ApiPublicExplorerRouteImport } from './routes/api/public/explorer'
 import { Route as ApiPublicFeedItemsRouteImport } from './routes/api/public/feed-items'
@@ -153,6 +155,7 @@ import { Route as ApiPublicV2ChangesRouteImport } from './routes/api/public/v2/c
 import { Route as ApiPublicV2HealthRouteImport } from './routes/api/public/v2/health'
 import { Route as ApiPublicV2KeysRouteImport } from './routes/api/public/v2/keys'
 import { Route as ApiPublicV2OpenapiDotjsonRouteImport } from './routes/api/public/v2/openapi[.]json'
+import { Route as ApiWorkflowsWorkflowIdStepsRouteImport } from './routes/api/workflows/$workflowId/steps'
 import { Route as ApiPublicV1DatasetsMetadataRouteImport } from './routes/api/public/v1/datasets.metadata'
 import { Route as ApiPublicV1ExportFormatRouteImport } from './routes/api/public/v1/export.$format'
 import { Route as ApiPublicV1ProjectsIndexRouteImport } from './routes/api/public/v1/projects.index'
@@ -375,6 +378,12 @@ const DashboardCipxIndexRoute = DashboardCipxIndexRouteImport.update({
   path: '/cipx-index',
   getParentRoute: () => DashboardRoute,
 } as any)
+const DashboardCompanyIntelligenceRoute =
+  DashboardCompanyIntelligenceRouteImport.update({
+    id: '/company-intelligence',
+    path: '/company-intelligence',
+    getParentRoute: () => DashboardRoute,
+  } as any)
 const DashboardCompanyPreviewRoute = DashboardCompanyPreviewRouteImport.update({
   id: '/company-preview',
   path: '/company-preview',
@@ -706,6 +715,12 @@ const ApiPublicCipSyncRoute = ApiPublicCipSyncRouteImport.update({
   path: '/api/public/cip-sync',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicCompanyAnalyticsRoute =
+  ApiPublicCompanyAnalyticsRouteImport.update({
+    id: '/api/public/company-analytics',
+    path: '/api/public/company-analytics',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiPublicCrawlerVisitsRoute = ApiPublicCrawlerVisitsRouteImport.update({
   id: '/api/public/crawler-visits',
   path: '/api/public/crawler-visits',
@@ -913,6 +928,12 @@ const ApiPublicV2OpenapiDotjsonRoute =
     path: '/api/public/v2/openapi.json',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiWorkflowsWorkflowIdStepsRoute =
+  ApiWorkflowsWorkflowIdStepsRouteImport.update({
+    id: '/api/workflows/$workflowId/steps',
+    path: '/api/workflows/$workflowId/steps',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiPublicV1DatasetsMetadataRoute =
   ApiPublicV1DatasetsMetadataRouteImport.update({
     id: '/api/public/v1/datasets/metadata',
@@ -1069,6 +1090,7 @@ export interface FileRoutesByFullPath {
   '/cip-sentiment': typeof DashboardCipSentimentRoute
   '/cip-stack': typeof DashboardCipStackRoute
   '/cipx-index': typeof DashboardCipxIndexRoute
+  '/company-intelligence': typeof DashboardCompanyIntelligenceRoute
   '/company-preview': typeof DashboardCompanyPreviewRoute
   '/coverage': typeof DashboardCoverageRoute
   '/deck': typeof DashboardDeckRoute
@@ -1124,6 +1146,7 @@ export interface FileRoutesByFullPath {
   '/api/public/cip-compare': typeof ApiPublicCipCompareRoute
   '/api/public/cip-portfolio': typeof ApiPublicCipPortfolioRoute
   '/api/public/cip-sync': typeof ApiPublicCipSyncRoute
+  '/api/public/company-analytics': typeof ApiPublicCompanyAnalyticsRoute
   '/api/public/crawler-visits': typeof ApiPublicCrawlerVisitsRoute
   '/api/public/explorer': typeof ApiPublicExplorerRoute
   '/api/public/feed-items': typeof ApiPublicFeedItemsRoute
@@ -1174,6 +1197,7 @@ export interface FileRoutesByFullPath {
   '/api/public/v2/health': typeof ApiPublicV2HealthRoute
   '/api/public/v2/keys': typeof ApiPublicV2KeysRoute
   '/api/public/v2/openapi.json': typeof ApiPublicV2OpenapiDotjsonRoute
+  '/api/workflows/$workflowId/steps': typeof ApiWorkflowsWorkflowIdStepsRoute
   '/api/public/v1/datasets/metadata': typeof ApiPublicV1DatasetsMetadataRoute
   '/api/public/v1/export/$format': typeof ApiPublicV1ExportFormatRoute
   '/api/public/v2/datasets/metadata': typeof ApiPublicV2DatasetsMetadataRoute
@@ -1233,6 +1257,7 @@ export interface FileRoutesByTo {
   '/cip-sentiment': typeof DashboardCipSentimentRoute
   '/cip-stack': typeof DashboardCipStackRoute
   '/cipx-index': typeof DashboardCipxIndexRoute
+  '/company-intelligence': typeof DashboardCompanyIntelligenceRoute
   '/company-preview': typeof DashboardCompanyPreviewRoute
   '/coverage': typeof DashboardCoverageRoute
   '/deck': typeof DashboardDeckRoute
@@ -1288,6 +1313,7 @@ export interface FileRoutesByTo {
   '/api/public/cip-compare': typeof ApiPublicCipCompareRoute
   '/api/public/cip-portfolio': typeof ApiPublicCipPortfolioRoute
   '/api/public/cip-sync': typeof ApiPublicCipSyncRoute
+  '/api/public/company-analytics': typeof ApiPublicCompanyAnalyticsRoute
   '/api/public/crawler-visits': typeof ApiPublicCrawlerVisitsRoute
   '/api/public/explorer': typeof ApiPublicExplorerRoute
   '/api/public/feed-items': typeof ApiPublicFeedItemsRoute
@@ -1338,6 +1364,7 @@ export interface FileRoutesByTo {
   '/api/public/v2/health': typeof ApiPublicV2HealthRoute
   '/api/public/v2/keys': typeof ApiPublicV2KeysRoute
   '/api/public/v2/openapi.json': typeof ApiPublicV2OpenapiDotjsonRoute
+  '/api/workflows/$workflowId/steps': typeof ApiWorkflowsWorkflowIdStepsRoute
   '/api/public/v1/datasets/metadata': typeof ApiPublicV1DatasetsMetadataRoute
   '/api/public/v1/export/$format': typeof ApiPublicV1ExportFormatRoute
   '/api/public/v2/datasets/metadata': typeof ApiPublicV2DatasetsMetadataRoute
@@ -1400,6 +1427,7 @@ export interface FileRoutesById {
   '/_dashboard/cip-sentiment': typeof DashboardCipSentimentRoute
   '/_dashboard/cip-stack': typeof DashboardCipStackRoute
   '/_dashboard/cipx-index': typeof DashboardCipxIndexRoute
+  '/_dashboard/company-intelligence': typeof DashboardCompanyIntelligenceRoute
   '/_dashboard/company-preview': typeof DashboardCompanyPreviewRoute
   '/_dashboard/coverage': typeof DashboardCoverageRoute
   '/_dashboard/deck': typeof DashboardDeckRoute
@@ -1455,6 +1483,7 @@ export interface FileRoutesById {
   '/api/public/cip-compare': typeof ApiPublicCipCompareRoute
   '/api/public/cip-portfolio': typeof ApiPublicCipPortfolioRoute
   '/api/public/cip-sync': typeof ApiPublicCipSyncRoute
+  '/api/public/company-analytics': typeof ApiPublicCompanyAnalyticsRoute
   '/api/public/crawler-visits': typeof ApiPublicCrawlerVisitsRoute
   '/api/public/explorer': typeof ApiPublicExplorerRoute
   '/api/public/feed-items': typeof ApiPublicFeedItemsRoute
@@ -1505,6 +1534,7 @@ export interface FileRoutesById {
   '/api/public/v2/health': typeof ApiPublicV2HealthRoute
   '/api/public/v2/keys': typeof ApiPublicV2KeysRoute
   '/api/public/v2/openapi.json': typeof ApiPublicV2OpenapiDotjsonRoute
+  '/api/workflows/$workflowId/steps': typeof ApiWorkflowsWorkflowIdStepsRoute
   '/api/public/v1/datasets/metadata': typeof ApiPublicV1DatasetsMetadataRoute
   '/api/public/v1/export/$format': typeof ApiPublicV1ExportFormatRoute
   '/api/public/v2/datasets/metadata': typeof ApiPublicV2DatasetsMetadataRoute
@@ -1567,6 +1597,7 @@ export interface FileRouteTypes {
     | '/cip-sentiment'
     | '/cip-stack'
     | '/cipx-index'
+    | '/company-intelligence'
     | '/company-preview'
     | '/coverage'
     | '/deck'
@@ -1622,6 +1653,7 @@ export interface FileRouteTypes {
     | '/api/public/cip-compare'
     | '/api/public/cip-portfolio'
     | '/api/public/cip-sync'
+    | '/api/public/company-analytics'
     | '/api/public/crawler-visits'
     | '/api/public/explorer'
     | '/api/public/feed-items'
@@ -1672,6 +1704,7 @@ export interface FileRouteTypes {
     | '/api/public/v2/health'
     | '/api/public/v2/keys'
     | '/api/public/v2/openapi.json'
+    | '/api/workflows/$workflowId/steps'
     | '/api/public/v1/datasets/metadata'
     | '/api/public/v1/export/$format'
     | '/api/public/v2/datasets/metadata'
@@ -1731,6 +1764,7 @@ export interface FileRouteTypes {
     | '/cip-sentiment'
     | '/cip-stack'
     | '/cipx-index'
+    | '/company-intelligence'
     | '/company-preview'
     | '/coverage'
     | '/deck'
@@ -1786,6 +1820,7 @@ export interface FileRouteTypes {
     | '/api/public/cip-compare'
     | '/api/public/cip-portfolio'
     | '/api/public/cip-sync'
+    | '/api/public/company-analytics'
     | '/api/public/crawler-visits'
     | '/api/public/explorer'
     | '/api/public/feed-items'
@@ -1836,6 +1871,7 @@ export interface FileRouteTypes {
     | '/api/public/v2/health'
     | '/api/public/v2/keys'
     | '/api/public/v2/openapi.json'
+    | '/api/workflows/$workflowId/steps'
     | '/api/public/v1/datasets/metadata'
     | '/api/public/v1/export/$format'
     | '/api/public/v2/datasets/metadata'
@@ -1897,6 +1933,7 @@ export interface FileRouteTypes {
     | '/_dashboard/cip-sentiment'
     | '/_dashboard/cip-stack'
     | '/_dashboard/cipx-index'
+    | '/_dashboard/company-intelligence'
     | '/_dashboard/company-preview'
     | '/_dashboard/coverage'
     | '/_dashboard/deck'
@@ -1952,6 +1989,7 @@ export interface FileRouteTypes {
     | '/api/public/cip-compare'
     | '/api/public/cip-portfolio'
     | '/api/public/cip-sync'
+    | '/api/public/company-analytics'
     | '/api/public/crawler-visits'
     | '/api/public/explorer'
     | '/api/public/feed-items'
@@ -2002,6 +2040,7 @@ export interface FileRouteTypes {
     | '/api/public/v2/health'
     | '/api/public/v2/keys'
     | '/api/public/v2/openapi.json'
+    | '/api/workflows/$workflowId/steps'
     | '/api/public/v1/datasets/metadata'
     | '/api/public/v1/export/$format'
     | '/api/public/v2/datasets/metadata'
@@ -2076,6 +2115,7 @@ export interface RootRouteChildren {
   ApiPublicCipCompareRoute: typeof ApiPublicCipCompareRoute
   ApiPublicCipPortfolioRoute: typeof ApiPublicCipPortfolioRoute
   ApiPublicCipSyncRoute: typeof ApiPublicCipSyncRoute
+  ApiPublicCompanyAnalyticsRoute: typeof ApiPublicCompanyAnalyticsRoute
   ApiPublicCrawlerVisitsRoute: typeof ApiPublicCrawlerVisitsRoute
   ApiPublicExplorerRoute: typeof ApiPublicExplorerRoute
   ApiPublicFeedItemsRoute: typeof ApiPublicFeedItemsRoute
@@ -2116,6 +2156,7 @@ export interface RootRouteChildren {
   ApiPublicV2HealthRoute: typeof ApiPublicV2HealthRoute
   ApiPublicV2KeysRoute: typeof ApiPublicV2KeysRoute
   ApiPublicV2OpenapiDotjsonRoute: typeof ApiPublicV2OpenapiDotjsonRoute
+  ApiWorkflowsWorkflowIdStepsRoute: typeof ApiWorkflowsWorkflowIdStepsRoute
   ApiPublicV1DatasetsMetadataRoute: typeof ApiPublicV1DatasetsMetadataRoute
   ApiPublicV1ExportFormatRoute: typeof ApiPublicV1ExportFormatRoute
   ApiPublicV2DatasetsMetadataRoute: typeof ApiPublicV2DatasetsMetadataRoute
@@ -2418,6 +2459,13 @@ declare module '@tanstack/react-router' {
       path: '/cipx-index'
       fullPath: '/cipx-index'
       preLoaderRoute: typeof DashboardCipxIndexRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/_dashboard/company-intelligence': {
+      id: '/_dashboard/company-intelligence'
+      path: '/company-intelligence'
+      fullPath: '/company-intelligence'
+      preLoaderRoute: typeof DashboardCompanyIntelligenceRouteImport
       parentRoute: typeof DashboardRoute
     }
     '/_dashboard/company-preview': {
@@ -2868,6 +2916,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicCipSyncRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/company-analytics': {
+      id: '/api/public/company-analytics'
+      path: '/api/public/company-analytics'
+      fullPath: '/api/public/company-analytics'
+      preLoaderRoute: typeof ApiPublicCompanyAnalyticsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/crawler-visits': {
       id: '/api/public/crawler-visits'
       path: '/api/public/crawler-visits'
@@ -3148,6 +3203,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicV2OpenapiDotjsonRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/workflows/$workflowId/steps': {
+      id: '/api/workflows/$workflowId/steps'
+      path: '/api/workflows/$workflowId/steps'
+      fullPath: '/api/workflows/$workflowId/steps'
+      preLoaderRoute: typeof ApiWorkflowsWorkflowIdStepsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/v1/datasets/metadata': {
       id: '/api/public/v1/datasets/metadata'
       path: '/api/public/v1/datasets/metadata'
@@ -3303,6 +3365,7 @@ interface DashboardRouteChildren {
   DashboardCipSentimentRoute: typeof DashboardCipSentimentRoute
   DashboardCipStackRoute: typeof DashboardCipStackRoute
   DashboardCipxIndexRoute: typeof DashboardCipxIndexRoute
+  DashboardCompanyIntelligenceRoute: typeof DashboardCompanyIntelligenceRoute
   DashboardCompanyPreviewRoute: typeof DashboardCompanyPreviewRoute
   DashboardCoverageRoute: typeof DashboardCoverageRoute
   DashboardDeckRoute: typeof DashboardDeckRoute
@@ -3357,6 +3420,7 @@ const DashboardRouteChildren: DashboardRouteChildren = {
   DashboardCipSentimentRoute: DashboardCipSentimentRoute,
   DashboardCipStackRoute: DashboardCipStackRoute,
   DashboardCipxIndexRoute: DashboardCipxIndexRoute,
+  DashboardCompanyIntelligenceRoute: DashboardCompanyIntelligenceRoute,
   DashboardCompanyPreviewRoute: DashboardCompanyPreviewRoute,
   DashboardCoverageRoute: DashboardCoverageRoute,
   DashboardDeckRoute: DashboardDeckRoute,
@@ -3470,6 +3534,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicCipCompareRoute: ApiPublicCipCompareRoute,
   ApiPublicCipPortfolioRoute: ApiPublicCipPortfolioRoute,
   ApiPublicCipSyncRoute: ApiPublicCipSyncRoute,
+  ApiPublicCompanyAnalyticsRoute: ApiPublicCompanyAnalyticsRoute,
   ApiPublicCrawlerVisitsRoute: ApiPublicCrawlerVisitsRoute,
   ApiPublicExplorerRoute: ApiPublicExplorerRoute,
   ApiPublicFeedItemsRoute: ApiPublicFeedItemsRoute,
@@ -3510,6 +3575,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicV2HealthRoute: ApiPublicV2HealthRoute,
   ApiPublicV2KeysRoute: ApiPublicV2KeysRoute,
   ApiPublicV2OpenapiDotjsonRoute: ApiPublicV2OpenapiDotjsonRoute,
+  ApiWorkflowsWorkflowIdStepsRoute: ApiWorkflowsWorkflowIdStepsRoute,
   ApiPublicV1DatasetsMetadataRoute: ApiPublicV1DatasetsMetadataRoute,
   ApiPublicV1ExportFormatRoute: ApiPublicV1ExportFormatRoute,
   ApiPublicV2DatasetsMetadataRoute: ApiPublicV2DatasetsMetadataRoute,
