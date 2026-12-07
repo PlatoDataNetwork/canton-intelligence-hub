@@ -1,11 +1,7 @@
-import { useEffect, useMemo, useState } from "react";
-import { useNavigate } from "@tanstack/react-router";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
-import type { User } from "@supabase/supabase-js";
-import { Download, RefreshCw, ShieldCheck } from "lucide-react";
-import { supabase } from "@/integrations/supabase/client";
+import { useMemo, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { Download, RefreshCw } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { getCompanyIntelligence } from "./company-intelligence.functions";
 import { acquisitionLabel, countBy, summarizeCompanies } from "./analytics-math";
 import { GoldenNetwork } from "./GoldenNetwork";
@@ -19,33 +15,6 @@ function Stat({ label, value, detail }: { label: string; value: string | number;
   return <div className="rounded-lg border border-border bg-card/40 p-4"><div className="text-xs uppercase tracking-wide text-muted-foreground">{label}</div><div className="mt-2 text-2xl font-semibold tabular-nums text-foreground">{value}</div><div className="mt-1 text-xs text-muted-foreground">{detail}</div></div>;
 }
 
-function SignIn({ onSignedIn }: { onSignedIn: (user: User) => void }) {
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState("");
-  const submit = async (event: React.FormEvent) => {
-    event.preventDefault(); setBusy(true); setError("");
-    const result = await supabase.auth.signInWithPassword({ email, password });
-    setBusy(false);
-    if (result.error || !result.data.user) { setError(result.error?.message ?? "Sign in failed"); return; }
-    onSignedIn(result.data.user);
-  };
-  return (
-    <section className="mx-auto mt-10 max-w-md rounded-xl border border-border bg-card/40 p-6">
-      <ShieldCheck className="h-7 w-7 text-primary" aria-hidden="true" />
-      <h2 className="mt-4 text-lg font-semibold text-foreground">Administrator sign in</h2>
-      <p className="mt-2 text-sm leading-6 text-muted-foreground">Company activity, shortened networks and verified CIDR records are private. Sign in with an administrator account to view them.</p>
-      <form onSubmit={submit} className="mt-5 grid gap-3">
-        <Input type="email" required autoComplete="email" placeholder="Email" value={email} onChange={(event) => setEmail(event.target.value)} />
-        <Input type="password" required autoComplete="current-password" placeholder="Password" value={password} onChange={(event) => setPassword(event.target.value)} />
-        <Button disabled={busy}>{busy ? "Signing in…" : "Sign in"}</Button>
-      </form>
-      {error && <p role="alert" className="mt-3 text-sm text-destructive">{error}</p>}
-    </section>
-  );
-}
-
 function csvCell(value: unknown) { return `"${String(value ?? "").replaceAll('"', '""')}"`; }
 function exportEvents(events: AnalyticsEvent[]) {
   const columns = ["occurred_at", "company_slug", "attribution_confidence", "event_type", "path", "target", "referrer_host", "utm_source", "utm_medium", "utm_campaign", "network_prefix", "organization", "asn", "session_key", "expires_at"];
@@ -57,23 +26,11 @@ function exportEvents(events: AnalyticsEvent[]) {
 }
 
 export function CompanyIntelligencePage() {
-  const navigate = useNavigate();
-  const queryClient = useQueryClient();
-  const [user, setUser] = useState<User | null>(null);
-  const [authReady, setAuthReady] = useState(false);
   const [selected, setSelected] = useState<string | null>(null);
   const [filter, setFilter] = useState<"all" | "verified_network" | "organization_hint">("all");
-  useEffect(() => {
-    void supabase.auth.getUser().then(({ data }) => { setUser(data.user); setAuthReady(true); });
-    const { data: listener } = supabase.auth.onAuthStateChange((event, session) => {
-      if (event === "SIGNED_IN" || event === "SIGNED_OUT" || event === "USER_UPDATED") setUser(session?.user ?? null);
-    });
-    return () => listener.subscription.unsubscribe();
-  }, []);
   const intelligence = useQuery({
     queryKey: ["company-intelligence"],
     queryFn: () => getCompanyIntelligence(),
-    enabled: authReady && !!user,
     retry: false,
     refetchOnWindowFocus: false,
   });
@@ -109,26 +66,16 @@ export function CompanyIntelligencePage() {
   const github = githubQuery.data ?? {};
   const companyName = (slug: string | null) => slug ? companyMap.get(slug)?.name ?? slug : "Unattributed";
 
-  const signOut = async () => {
-    await queryClient.cancelQueries();
-    queryClient.clear();
-    await supabase.auth.signOut();
-    await navigate({ to: "/", replace: true });
-  };
-
   return (
     <main className="py-6">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <div className="flex items-center gap-2"><h1 className="text-2xl font-semibold text-foreground">Company Intelligence</h1><span className="rounded-md border border-primary px-2 py-0.5 text-[11px] uppercase tracking-wide text-primary">Private</span></div>
+          <div className="flex items-center gap-2"><h1 className="text-2xl font-semibold text-foreground">Company Intelligence</h1></div>
           <p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">Consent-based company network attribution across the Project Registry, with acquisition sources, on-site actions and public GitHub context.</p>
         </div>
-        {user && <Button variant="outline" onClick={() => void signOut()}>Sign out</Button>}
       </div>
-      {!authReady && <p className="mt-8 text-sm text-muted-foreground">Checking administrator access…</p>}
-      {authReady && !user && <SignIn onSignedIn={(nextUser) => { setUser(nextUser); void queryClient.invalidateQueries({ queryKey: ["company-intelligence"] }); }} />}
-      {authReady && !!user && intelligence.isPending && <p className="mt-8 text-sm text-muted-foreground">Loading private company activity…</p>}
-      {authReady && !!user && intelligence.isError && <section className="mt-8 max-w-2xl rounded-xl border border-border bg-card/40 p-5"><h2 className="text-base font-semibold text-foreground">Administrator access required</h2><p className="mt-2 text-sm leading-6 text-muted-foreground">This account is signed in but has no administrator role. No company analytics records have been returned.</p></section>}
+      {intelligence.isPending && <p className="mt-8 text-sm text-muted-foreground">Loading company activity…</p>}
+      {intelligence.isError && <p role="alert" className="mt-8 text-sm text-destructive">Company activity could not be loaded. Please refresh.</p>}
       {data && <Dashboard data={data} companies={companies} companyMap={companyMap} github={github} events={events} summaries={summaries} visibleSummaries={visibleSummaries} selected={selected} setSelected={setSelected} selectedSummary={selectedSummary} selectedEvents={selectedEvents} acquisition={acquisition} filter={filter} setFilter={setFilter} companyName={companyName} refreshing={intelligence.isFetching} refresh={async () => { await intelligence.refetch(); }} />}
     </main>
   );
@@ -191,7 +138,7 @@ function Dashboard({ data, companies, companyMap, github, events, summaries, vis
 
     <section className="mt-6 rounded-xl border border-border bg-card/40 p-5"><h2 className="text-base font-semibold text-foreground">{selectedSummary ? `${companyName(selectedSummary.slug)} activity` : "Attributed activity timeline"}</h2><div className="mt-3 divide-y divide-border">{selectedEvents.slice(0, 100).map((event) => <div key={event.id} className="grid gap-2 py-3 text-sm md:grid-cols-[150px_minmax(0,1fr)_150px_180px]"><span className="text-muted-foreground">{when(event.occurred_at)}</span><span className="min-w-0 text-foreground"><span className="font-medium">{event.event_type.replaceAll("_", " ")}</span> · {event.path}{event.target ? ` → ${event.target}` : ""}</span><span className="text-muted-foreground">{confidence(event.attribution_confidence)}</span><span className="font-mono text-xs text-muted-foreground">{event.network_prefix}</span></div>)}</div>{!selectedEvents.length && <p className="py-6 text-sm text-muted-foreground">No attributed actions are available yet.</p>}</section>
 
-    <div className="mt-6"><NetworkRegistry networks={data.networks} companies={companies} onChanged={refresh} /></div>
+    <div className="mt-6"><NetworkRegistry networks={data.networks} companies={companies} onChanged={refresh} readOnly /></div>
     <section className="mt-6 rounded-xl border border-border bg-card/40 p-5"><h2 className="text-base font-semibold text-foreground">Data governance & handling</h2><div className="mt-4 grid gap-4 text-sm leading-6 text-muted-foreground md:grid-cols-2 xl:grid-cols-4"><p><strong className="text-foreground">No full IPs.</strong> The server keeps a salted HMAC-SHA256 hash and IPv4 /24 or IPv6 /48 prefix. Full addresses are discarded.</p><p><strong className="text-foreground">Consent first.</strong> Collection starts only after a visitor accepts company analytics. Rejecting stores no company-attribution event.</p><p><strong className="text-foreground">Limited retention.</strong> Events expire after 30 days. Cached RIPE organization hints expire after seven days; failed lookups expire after one hour.</p><p><strong className="text-foreground">Restricted access.</strong> Only server-verified administrators can read events or manage CIDRs. Exports contain no IP hash and no individual profile.</p></div></section>
   </>;
 }

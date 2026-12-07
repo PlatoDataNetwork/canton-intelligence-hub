@@ -10,10 +10,11 @@ async function assertAdmin(db: SupabaseClient, userId: string) {
   if (error || !data) throw new Error("Administrator access required");
 }
 
+// Public read: the owner chose to make this dashboard viewable without sign-in.
 export const getCompanyIntelligence = createServerFn({ method: "GET" })
-  .middleware([requireSupabaseAuth])
-  .handler(async ({ context }): Promise<CompanyIntelligenceData> => {
-    await assertAdmin(context.supabase, context.userId);
+  .handler(async (): Promise<CompanyIntelligenceData> => {
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const context = { supabase: supabaseAdmin };
     const since = new Date(Date.now() - 30 * 86_400_000).toISOString();
     const [events, networks] = await Promise.all([
       context.supabase.from("company_analytics_events").select("id,session_key,network_prefix,event_type,path,target,referrer_host,utm_source,utm_medium,utm_campaign,company_slug,attribution_confidence,organization,asn,occurred_at,expires_at").gte("occurred_at", since).order("occurred_at", { ascending: false }).limit(10000),
