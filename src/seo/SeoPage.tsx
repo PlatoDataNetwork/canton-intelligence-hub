@@ -150,19 +150,20 @@ const label = (k: string) => k.replace(/_/g, " ").replace(/\b\w/g, (c) => c.toUp
 
 function Visibility({ d }: { d: BotricBundle }) {
   const v = d.visibility ?? {}, s = d.sentiment ?? {};
+  const geo = v.geoScore ?? 0;
   return <div className="seo-grid">
-    <div className="seo-grid g3">
-      <Card title="AI Visibility score"><div className="gauge"><Gauge v={v.geoScore ?? 0} /><p className="seo-mut">Across {v.promptsTested} prompts on 5 AI platforms. Each fix raises your chance of being named and cited.</p></div></Card>
-      <Card title="AI platforms"><table className="seo-t"><thead><tr><th>Engine</th><th className="r">Mentions</th><th className="r">Score</th></tr></thead><tbody>
-        {(v.engines ?? []).map((e: any) => <tr key={e.engine}><td><AiPlatformName engine={e.engine} /></td><td className="r">{e.mentioned}/{e.total}</td><td className={`r ${tone(e.geoScore)}`}>{e.geoScore}</td></tr>)}</tbody></table></Card>
-      <Card title="This scan"><table className="seo-t"><tbody>
-        <tr><td>AI mentions</td><td className="r">{v.totalMentions}/{(v.promptsTested ?? 0) * 5}</td></tr>
-        <tr><td>Citations naming you</td><td className="r">{n(v.citationsNamingYou)}/{n(v.totalCitations)}</td></tr>
-        <tr><td>Mention rate</td><td className="r">{v.mentionRate}%</td></tr>
-        <tr><td>Sentiment</td><td className="r">{v.sentiment?.label} {v.sentiment?.score}</td></tr></tbody></table></Card>
+    <div className="seo-grid g5">
+      <Kpi l="GEO score" v={geo} s={geo >= 70 ? "Strong" : geo >= 45 ? "Fair" : "Needs improvement"} cls={tone(geo)} />
+      <Kpi l="Prompts tested" v={v.promptsTested ?? "—"} s="on 5 AI platforms" />
+      <Kpi l="AI mentions" v={`${v.totalMentions ?? "—"}/${(v.promptsTested ?? 0) * 5}`} s={`${v.mentionRate ?? "—"}% mention rate`} />
+      <Kpi l="Citations naming you" v={`${n(v.citationsNamingYou)}/${n(v.totalCitations)}`} s="AI sources" />
+      <Kpi l="Sentiment" v={v.sentiment?.score ?? "—"} s={v.sentiment?.label} />
     </div>
-    <Card title="Sentiment by prompt type" sub={`${s.answersAnalyzed ?? 0} answers analysed`}><table className="seo-t"><thead><tr><th>Type</th><th className="r">Prompts</th><th>Avg score</th><th className="r" /></tr></thead><tbody>
-      {Object.entries(s.breakdown?.by_intent_type ?? {}).map(([k, x]: any) => <tr key={k}><td>{label(k)}</td><td className="r">{x.intent_count}</td><td style={{ width: "40%" }}><Bar v={x.avg_score} /></td><td className="r">{x.avg_score}</td></tr>)}</tbody></table></Card>
+    <div className="seo-grid g2">
+      <Card title="AI platform scores"><table className="seo-t"><tbody>{(v.engines ?? []).map((e: any) => <tr key={e.engine}><td><AiPlatformName engine={e.engine} /></td><td style={{ width: "45%" }}><Bar v={e.geoScore ?? 0} /></td><td className={`r ${tone(e.geoScore ?? 0)}`}>{e.geoScore ?? "—"}</td><td className="r seo-mut">{e.mentioned}/{e.total} mentions</td></tr>)}</tbody></table></Card>
+      <Card title="Sentiment by prompt type" sub={`${s.answersAnalyzed ?? 0} answers analysed`}><table className="seo-t"><tbody>
+        {Object.entries(s.breakdown?.by_intent_type ?? {}).map(([k, x]: any) => <tr key={k}><td>{label(k)}</td><td style={{ width: "45%" }}><Bar v={x.avg_score} /></td><td className="r">{x.avg_score}</td><td className="r seo-mut">{x.intent_count} prompts</td></tr>)}</tbody></table></Card>
+    </div>
     {d.changes?.prompts?.length ? <Card title="Changes since previous run"><pre className="seo-mut">{JSON.stringify(d.changes.counts)}</pre></Card> : <Card title="Changes since previous run"><p className="seo-mut">This is the first run, so there's nothing to compare yet.</p></Card>}
   </div>;
 }
