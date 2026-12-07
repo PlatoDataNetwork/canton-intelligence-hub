@@ -38,7 +38,7 @@ async function read(url: string, headers: Record<string, string>) {
 const bearerCaller: Caller = async (path) => read(API + path, { Authorization: `Bearer ${await xBearer()}` });
 
 const USER_FIELDS = "public_metrics,profile_image_url,description,created_at,verified";
-const TWEET_FIELDS = "public_metrics,created_at,non_public_metrics,organic_metrics";
+const TWEET_FIELDS = "public_metrics,created_at,referenced_tweets,non_public_metrics,organic_metrics";
 
 async function account(handle: string, call: Caller | null): Promise<XAccountData> {
   const base = { handle, fetchedAt: new Date().toISOString() };
@@ -48,13 +48,16 @@ async function account(handle: string, call: Caller | null): Promise<XAccountDat
     const u = me.data;
     let tweets: any;
     try { tweets = await call(`/2/users/${u.id}/tweets?max_results=50&exclude=retweets&tweet.fields=${TWEET_FIELDS}`); }
-    catch { tweets = await call(`/2/users/${u.id}/tweets?max_results=50&exclude=retweets&tweet.fields=public_metrics,created_at`); }
+    catch { tweets = await call(`/2/users/${u.id}/tweets?max_results=50&exclude=retweets&tweet.fields=public_metrics,created_at,referenced_tweets`); }
     const posts: XPost[] = (tweets.data ?? []).map((t: any) => ({
       id: t.id, text: String(t.text).replaceAll("&gt;", ">").replaceAll("&lt;", "<").replaceAll("&amp;", "&"), createdAt: t.created_at,
       likes: t.public_metrics?.like_count ?? 0, reposts: t.public_metrics?.retweet_count ?? 0,
       replies: t.public_metrics?.reply_count ?? 0, quotes: t.public_metrics?.quote_count ?? 0,
       bookmarks: t.public_metrics?.bookmark_count ?? 0,
       impressions: t.non_public_metrics?.impression_count ?? t.public_metrics?.impression_count ?? 0,
+      reply: Boolean(t.referenced_tweets?.some((r: any) => r.type === "replied_to")),
+      profileClicks: t.non_public_metrics?.user_profile_clicks ?? t.organic_metrics?.user_profile_clicks ?? null,
+      linkClicks: t.non_public_metrics?.url_link_clicks ?? t.organic_metrics?.url_link_clicks ?? null,
     }));
     return {
       ...base, handle: u.username, name: u.name, avatar: u.profile_image_url, description: u.description,

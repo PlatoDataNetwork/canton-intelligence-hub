@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { XDataPage, xDataQuery } from "@/xdata/XDataPage";
 
 const T = "X Data — Canton Signals & Infiniti Markets X Analytics";
-const D = "Followers, impressions and engagement for the @infinitimarkets and @CantonSignals X accounts.";
+const D = "Followers, impressions, engagement, replies, reposts, bookmarks and click analytics for @infinitimarkets and @CantonSignals.";
 export const Route = createFileRoute("/_dashboard/x-data")({
   loader: ({ context }) => context.queryClient.ensureQueryData(xDataQuery),
   head: () => ({
