@@ -4,9 +4,9 @@ html[data-theme=light] .ci-dash{--bg:#f6f6f2;--panel:#fff;--panel2:#efefea;--lin
 @media (min-width:1600px){.ci-dash{--z:1.08}}@media (min-width:1900px){.ci-dash{--z:1.18}}@media (min-width:2300px){.ci-dash{--z:1.32}}@media (min-width:2800px){.ci-dash{--z:1.5}}
 @media (max-width:640px){.ci-dash{--top:calc(45px * var(--z))}}
 .ci-side{position:fixed;z-index:40;top:var(--top);left:0;bottom:0;width:209px;display:flex;flex-direction:column;background:#0b0b0c;border-right:1px solid #232327;color:#f2f2f3;transition:width .25s ease,transform .25s ease;scrollbar-width:thin;scrollbar-color:#26262b #0b0b0c}
-.ci-side-scroll{flex:1;overflow-y:auto;padding:8px 0 10px}
+.ci-side-scroll{flex:1;overflow-y:auto;padding:2px 0 10px}
 /* Find box: the first thing in the sidebar, above the menu groups. */
-.ci-side-search-row{flex:none;padding:12px 8px 10px}
+.ci-side-search-row{flex:none;padding:6px 8px 4px}
 .ci-side-search{display:block;width:100%}
 .ci-side .ci-side-search-box{width:100%;justify-content:flex-start;gap:8px;height:32px;padding:0 8px 0 10px;border:1px solid var(--line);background:var(--panel);color:var(--ink3);border-radius:8px;font:13px Inter,system-ui,sans-serif;overflow:hidden}
 .ci-side .ci-side-search-box:hover{background:var(--panel2);color:var(--ink)}
@@ -57,7 +57,7 @@ html[data-theme=light] .ci-acct span{color:#7a7a82}
   .ci-dash.collapsed .ci-side .ci-nav,html[data-ci-side="1"] .ci-dash .ci-side .ci-nav{justify-content:center;gap:0;padding:8px 0}
   .ci-dash.collapsed .ci-side .ci-nav span,html[data-ci-side="1"] .ci-dash .ci-side .ci-nav span{display:none}
   .ci-dash.collapsed .ci-side hr,html[data-ci-side="1"] .ci-dash .ci-side hr{margin:6px -6px}
-  .ci-dash.collapsed .ci-side-search-row,html[data-ci-side="1"] .ci-dash .ci-side-search-row{padding:12px 6px 10px}
+  .ci-dash.collapsed .ci-side-search-row,html[data-ci-side="1"] .ci-dash .ci-side-search-row{padding:6px 6px 4px}
   .ci-dash.collapsed .ci-side .ci-side-search-box,html[data-ci-side="1"] .ci-dash .ci-side-search-box{justify-content:center;padding:0}
   .ci-dash.collapsed .ci-side .ci-side-search-box span,html[data-ci-side="1"] .ci-dash .ci-side-search-box span,
   .ci-dash.collapsed .ci-side .ci-side-search-box kbd,html[data-ci-side="1"] .ci-dash .ci-side-search-box kbd{display:none}
