@@ -1,5 +1,8 @@
 # Roadmap
 
+## X Data Profile visits (7 Dec 2026)
+- [x] Show the owner-reported 18,358 @infinitimarkets profile visits with its confirmed 7-day period, separately from live post clicks; seven tests pass, desktop/mobile card readback verified without page errors or overflow. Preview only.
+
 ## Consolidated company review page (6 Dec 2026)
 - [x] Correct /company-preview to use the approved Showcase single-page layout, with Registry information in the continuous article, not the substitute tabbed design; desktop/mobile contents navigation and field readback verified, four focused tests pass, original pages preserved.
 - [x] Create /company-preview as a separate static-snapshot Canton Signals profile combining Showcase narrative and structured Registry data without changing either original page or duplicating company records; keep it noindexed and outside the public menu/sitemap.

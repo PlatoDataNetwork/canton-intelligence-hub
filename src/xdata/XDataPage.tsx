@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useQueryClient, useSuspenseQuery, queryOptions } from "@tanstack/react-query";
 import { getXData, refreshXData } from "./x-data.functions";
-import { dailyCounts, engagement, summarize, type XAccountData, type XPost } from "./x-data";
+import { dailyCounts, engagement, reportedProfileVisits, summarize, type XAccountData, type XPost } from "./x-data";
 
 export const xDataQuery = queryOptions({ queryKey: ["x-data"], queryFn: () => getXData(), staleTime: 5 * 60_000 });
 
@@ -10,11 +10,12 @@ const metric = (n: number | null | undefined) => n == null ? "—" : fmt(n);
 const pct = (n: number) => `${(n * 100).toFixed(2)}%`;
 const when = (iso: string) => new Date(iso).toLocaleString("en-US", { timeZone: "America/New_York", month: "short", day: "numeric", hour: "numeric", minute: "2-digit", hour12: true }) + " EST";
 
-function Stat({ label, value }: { label: string; value: string }) {
+function Stat({ label, value, note }: { label: string; value: string; note?: string }) {
   return (
     <div className="rounded-lg border border-border bg-card p-4">
       <div className="text-xs uppercase tracking-wide text-muted-foreground">{label}</div>
       <div className="mt-1 text-2xl font-semibold tabular-nums text-foreground">{value}</div>
+      {note && <p className="mt-2 text-xs text-muted-foreground">{note}</p>}
     </div>
   );
 }
@@ -67,6 +68,7 @@ function PostChart({ posts }: { posts: XPost[] }) {
 
 function Account({ a }: { a: XAccountData }) {
   const posts = a.posts ?? [];
+  const visits = reportedProfileVisits(a.handle);
   const s = summarize(posts);
   const top = [...posts].sort((x, y) => engagement(y) - engagement(x)).slice(0, 5);
   return (
@@ -78,6 +80,11 @@ function Account({ a }: { a: XAccountData }) {
           <a href={`https://x.com/${a.handle}`} target="_blank" rel="noreferrer" className="text-sm text-primary hover:underline">@{a.handle}</a>
         </div>
       </header>
+      <div className="mt-4">
+        <Stat label="Profile visits" value={metric(visits?.value)} note={visits
+          ? `${visits.periodDays} days · ${visits.source} · Reported Dec 7, 2026 · Not live`
+          : "Account-level visits not supplied by the current X data read"} />
+      </div>
       {a.error ? (
         <p className="mt-4 text-sm text-muted-foreground">X data is unavailable for this account right now: {a.error}</p>
       ) : (

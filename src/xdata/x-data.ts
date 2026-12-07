@@ -12,6 +12,12 @@ export type XAccountData = {
 };
 export type XDataBundle = { generatedAt: string; accounts: XAccountData[] };
 
+/** Account-level Creator Studio observations, not sums of post-level profile clicks. */
+export function reportedProfileVisits(handle: string) {
+  if (handle.toLowerCase().replace(/^@/, "") !== "infinitimarkets") return null;
+  return { value: 18_358, reportedAt: "2026-12-07", source: "Owner-reported X Creator Studio", periodDays: 7 };
+}
+
 export const engagement = (p: XPost) => p.likes + p.reposts + p.replies + p.quotes + p.bookmarks;
 
 function optionalTotal(posts: XPost[], key: "profileClicks" | "linkClicks") {
