@@ -2,12 +2,10 @@ export type ImageVariant = { width: number; height: number; url: string; bytes: 
 export type ImageSource = { width: number; height: number; originalBytes: number; variants: ImageVariant[] };
 export type ImageCatalog = Record<string, ImageSource>;
 
-// External deployments do not proxy Lovable's asset endpoint. Keep their existing
-// working asset origin, rather than breaking pictures on those deployments.
-const ASSET_HOST = 'https://canton-ecosystem-compass.lovable.app';
+// Keep visitor-facing media on the host serving the page. The custom-domain
+// deployment proxies /__l5e/* to the current published asset storage.
 export function assetUrl(url: string): string {
-  if (!url.startsWith('/__l5e/')) return url;
-  return ASSET_HOST + url;
+  return url;
 }
 
 export function imageKey(src: string): string {

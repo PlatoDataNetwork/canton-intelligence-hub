@@ -3,7 +3,7 @@ export const MAIN_MENU_LINKS = [
   { to: "/about", label: "About" },
   { to: "/index", label: "CIPX Index" },
   { to: "/research", label: "Research" },
-  { to: "/videos", label: "Video Library" },
+  { to: "/videos", label: "Media Library" },
   { to: "/blog", label: "Blog" },
   { to: "/projects", label: "Projects" },
   { to: "/signals", label: "Signals" },

@@ -1,5 +1,5 @@
 {
   "rewrites": [
-    { "source": "/__l5e/:path*", "destination": "https://canton-ecosystem-compass.lovable.app/__l5e/:path*" }
+    { "source": "/__l5e/:path*", "destination": "https://canton-signals.lovable.app/__l5e/:path*" }
   ]
 }

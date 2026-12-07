@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { HomePage } from "@/components/site/HomePage";
 import deepdiveVideo from "@/assets/canton-deepdive.mp4.asset.json";
 
-const VIDEO_URL = `https://canton-ecosystem-compass.lovable.app${deepdiveVideo.url}`;
+const VIDEO_URL = `https://canton.w3ai.io${deepdiveVideo.url}`;
 const PAGE_URL = "https://canton.w3ai.io/deepdive";
 const IMAGE = "https://canton.w3ai.io/og-image.jpg?v=5";
 const TITLE = "Watch: Canton Signals Deep Dive";

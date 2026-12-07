@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { HomePage } from "@/components/site/HomePage";
 import introVideo from "@/assets/canton-signals-intro-1080.mp4.asset.json";
 
-const VIDEO_URL = `https://canton-ecosystem-compass.lovable.app${introVideo.url}`;
+const VIDEO_URL = `https://canton.w3ai.io${introVideo.url}`;
 const PAGE_URL = "https://canton.w3ai.io/video";
 const IMAGE = "https://canton.w3ai.io/og-image.jpg?v=5";
 const TITLE = "Watch: CantonSignals in one minute";
