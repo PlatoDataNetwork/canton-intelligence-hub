@@ -14,7 +14,7 @@ const ORDER = [["page", "Pages & sections"], ["project", "Project Registry"],
   ["source", "Sources"], ["repo", "Repositories"], ["news", "News"]] as const;
 
 /** One browser-only Algolia search experience for public and dashboard headers. */
-export function HeaderSearch({ fullWidth = false, dashboard = false, compact = false }: { fullWidth?: boolean; dashboard?: boolean; compact?: boolean }) {
+export function HeaderSearch({ fullWidth = false, dashboard = false, compact = false, sidebar = false }: { fullWidth?: boolean; dashboard?: boolean; compact?: boolean; sidebar?: boolean }) {
   const [q, setQ] = useState("");
   const [open, setOpen] = useState(false);
   const [category, setCategory] = useState("");
@@ -25,6 +25,20 @@ export function HeaderSearch({ fullWidth = false, dashboard = false, compact = f
   const seq = useRef(0);
   const inputRef = useRef<HTMLInputElement>(null);
   const resultsRef = useRef<HTMLDivElement>(null);
+
+  // The sidebar box carries an "F" keycap, so that key really does open the search.
+  useEffect(() => {
+    if (!sidebar) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (open || event.key.toLowerCase() !== "f" || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+      const target = event.target as HTMLElement | null;
+      if (target && (target.isContentEditable || /^(input|textarea|select)$/i.test(target.tagName))) return;
+      event.preventDefault();
+      setOpen(true);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [sidebar, open]);
 
   useEffect(() => {
     const id = ++seq.current;
@@ -66,7 +80,11 @@ export function HeaderSearch({ fullWidth = false, dashboard = false, compact = f
   let index = -1;
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      {compact ? <Button variant="ghost" size="icon" className="pb-btn" aria-label="Search Canton Signals" title="Search" aria-haspopup="dialog" onClick={() => setOpen(true)}><Search size={16} aria-hidden="true" /></Button> : <div className={`site-search${fullWidth ? " full" : ""}${dashboard ? " dashboard-search" : ""}`}>
+      {compact ? <Button variant="ghost" size="icon" className="pb-btn" aria-label="Search Canton Signals" title="Search" aria-haspopup="dialog" onClick={() => setOpen(true)}><Search size={16} aria-hidden="true" /></Button> : sidebar ? <div className="ci-side-search">
+        <Button variant="ghost" className="ci-side-search-box" aria-label="Search Canton Signals" title="Search Canton Signals (press F)" aria-haspopup="dialog" onClick={() => setOpen(true)}>
+          <Search size={14} aria-hidden="true" /><span>Find</span><kbd aria-hidden="true">F</kbd>
+        </Button>
+      </div> : <div className={`site-search${fullWidth ? " full" : ""}${dashboard ? " dashboard-search" : ""}`}>
         <Button variant="ghost" className="search-launch" aria-label="Search Canton Signals" aria-haspopup="dialog" onClick={() => setOpen(true)}>
           <Search size={16} aria-hidden="true" /><span>Search Canton Signals…</span>
         </Button>

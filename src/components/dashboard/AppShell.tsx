@@ -171,6 +171,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             {collapsed ? <ChevronRight /> : <ChevronLeft />}
           </Button>
         </div>
+        <div className="ci-side-search-row"><HeaderSearch sidebar /></div>
         <div className="ci-side-scroll">
           <div className="mobile-drawer-tools"><HeaderSearch fullWidth dashboard /><div><LangMenu /><ThemeToggle /></div></div>
           {NAV_GROUPS.map(([group, items], gi) => {
