@@ -127,33 +127,40 @@ export async function runRewriteBatch(request: Request, opts: { resume?: boolean
   const save = (v: RewriteState) => db.from("feed_sync_state").upsert({ key: "rewrite", value: v as never, updated_at: new Date().toISOString() });
   await save({ ...state, ...(opts.urls ? {} : { pausedReason: undefined }), lockUntil: now + 5 * 60_000 });
 
-  const done = new Set<string>();
-  for (let from = 0; ; from += 1000) {
-    const { data } = await db.from("feed_articles").select("url,status,attempts").range(from, from + 999);
-    for (const r of data ?? []) if (r.status === "ok" || r.attempts >= MAX_ATTEMPTS) done.add(r.url);
-    if (!data || data.length < 1000) break;
-  }
-  const { data: items } = await db.from("feed_items").select("url").order("published_at", { ascending: false, nullsFirst: false }).limit(5000);
-  // GitHub activity is published without a rewrite, so it never takes a slot from news stories.
-  const todo = (items ?? []).map((i) => i.url).filter((u) => u.startsWith("https://") && !u.startsWith("https://github.com/") && !done.has(u));
-  // Explicit URLs (e.g. official posts) are rewritten on request even while the background job is paused.
-  const batch = opts.urls ? opts.urls.filter((u) => !done.has(u)).slice(0, BATCH) : todo.slice(0, BATCH);
-
-  let ok = 0, failed = 0, pausedReason: string | undefined;
-  await Promise.all(batch.map(async (url) => {
-    try { await rewriteAndStore(request, url); ok++; }
-    catch (e) {
-      const code = statusOf(e);
-      if (code === 402 || code === 403 || code === 429) pausedReason = code === 429 ? undefined : `AI gateway ${code}: ${(e as Error).message}`;
-      if (code === 402 || code === 403 || code === 429) return; // not the story's fault; retry later
-      failed++;
-      const { data: prev } = await db.from("feed_articles").select("attempts").eq("url", url).maybeSingle();
-      await db.from("feed_articles").upsert({ url, article: {}, status: "failed", error: String((e as Error)?.message ?? e).slice(0, 500), attempts: (prev?.attempts ?? 0) + 1 });
+  try {
+    const done = new Set<string>();
+    for (let from = 0; ; from += 1000) {
+      const { data } = await db.from("feed_articles").select("url,status,attempts").range(from, from + 999);
+      for (const r of data ?? []) if (r.status === "ok" || r.attempts >= MAX_ATTEMPTS) done.add(r.url);
+      if (!data || data.length < 1000) break;
     }
-  }));
-  let retitled = 0;
-  if (!opts.urls && !pausedReason) { try { retitled = (await retitleBatch(request)).retitled; } catch (e) { console.error("Retitle failed", (e as Error).message); } }
-  const lastResult = { ok, failed, retitled, remaining: Math.max(0, todo.length - ok - failed) };
-  await save(opts.urls ? { ...state, lockUntil: 0 } : { lockUntil: 0, lastRun: new Date().toISOString(), lastResult, ...(pausedReason ? { pausedReason, pausedAt: new Date().toISOString() } : {}) });
-  return { ...lastResult, pausedReason };
+    // Filter before limiting: GitHub's much larger event archive must not crowd
+    // older web/news discoveries out of the candidate window.
+    const { data: items } = await db.from("feed_items").select("url").in("source_type", ["web", "news"]).order("published_at", { ascending: false, nullsFirst: false }).limit(5000);
+    const todo = (items ?? []).map((i) => i.url).filter((u) => u.startsWith("https://") && !done.has(u));
+    // Explicit URLs (e.g. official posts) are rewritten on request even while the background job is paused.
+    const batch = opts.urls ? opts.urls.filter((u) => !done.has(u)).slice(0, BATCH) : todo.slice(0, BATCH);
+
+    let ok = 0, failed = 0, pausedReason: string | undefined;
+    await Promise.all(batch.map(async (url) => {
+      try { await rewriteAndStore(request, url); ok++; }
+      catch (e) {
+        const code = statusOf(e);
+        if (code === 402 || code === 403 || code === 429) pausedReason = code === 429 ? undefined : `AI gateway ${code}: ${(e as Error).message}`;
+        if (code === 402 || code === 403 || code === 429) return; // not the story's fault; retry later
+        failed++;
+        const { data: prev } = await db.from("feed_articles").select("attempts").eq("url", url).maybeSingle();
+        await db.from("feed_articles").upsert({ url, article: {}, status: "failed", error: String((e as Error)?.message ?? e).slice(0, 500), attempts: (prev?.attempts ?? 0) + 1 });
+      }
+    }));
+    let retitled = 0;
+    if (!opts.urls && !pausedReason) { try { retitled = (await retitleBatch(request)).retitled; } catch (e) { console.error("Retitle failed", (e as Error).message); } }
+    const lastResult = { ok, failed, retitled, remaining: Math.max(0, todo.length - ok - failed) };
+    await save(opts.urls ? { ...state, lockUntil: 0 } : { lockUntil: 0, lastRun: new Date().toISOString(), lastResult, ...(pausedReason ? { pausedReason, pausedAt: new Date().toISOString() } : {}) });
+    return { ...lastResult, pausedReason };
+  } catch (error) {
+    // A database or provider failure must not stall every later scheduled batch.
+    await save({ ...state, lockUntil: 0 });
+    throw error;
+  }
 }
