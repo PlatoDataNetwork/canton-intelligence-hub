@@ -5,6 +5,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { getBotric, getLiveAnalyticsHealth, refreshBotricNow, type BotricBundle } from "./botric.functions";
 import { NetworkTab } from "./NetworkTab";
 import { GeoTab } from "./GeoTab";
+import { GeoSummary } from "./GeoSummary";
 import { AiPlatformIcon, AiPlatformName, aiPlatformName } from "./AiPlatformIcon";
 import "./seo.css";
 
@@ -115,6 +116,7 @@ function Overview({ d, go }: { d: BotricBundle; go: (t: Tab) => void }) {
   const v = d.visibility ?? {}, a = d.audit ?? {}, g = d.ga4?.overview ?? {}, s = d.gsc?.summaryKpis ?? {};
   const sov = d.competitors?.overview?.shareOfVoice;
   return <div className="seo-grid">
+    <GeoSummary d={d} />
     <LiveDeploymentHealth />
     <div className="seo-grid g5">
       <Kpi l="AI mention rate" v={`${v.mentionRate ?? "—"}%`} s={`${v.promptsTested ?? 0} prompts · 5 engines`} />
