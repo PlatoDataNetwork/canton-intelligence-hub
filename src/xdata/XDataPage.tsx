@@ -128,7 +128,7 @@ export function XDataPage() {
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h1 className="text-2xl font-semibold text-foreground">X Data</h1>
-          <p className="text-sm text-muted-foreground">Audience and post performance for @infinitimarkets and @CantonSignals. Updated {when(data.generatedAt)}.</p>
+          <p className="text-sm text-muted-foreground">Audience and post performance for @infinitimarkets, @CantonSignals and @infinitisignals. Updated {when(data.generatedAt)}.</p>
         </div>
         <button
           disabled={busy}

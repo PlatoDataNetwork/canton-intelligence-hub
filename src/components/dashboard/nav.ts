@@ -58,7 +58,7 @@ export const NAV_ICONS: Record<string, string> = {
 };
 
 /** Dashboard pages rendered natively in React; everything else still loads the legacy view. */
-export const NATIVE_PAGES = new Set(["dev-fund", "wiki", "whitepapers", "research", "showcase", "calendar", "signals", "signal", "feed", "search", "registry", "backtest", "index", "cip-sentiment", "cip-index", "cipx-index", "cip-media", "cip-stack", "cip-oracle", "validators", "developers", "deck", "intelligence", "roadmap", "analyst", "rewards", "signals-v2", "api", "exports", "data-export", "api-docs", "network/analytics", "x-data", "company-intelligence"]);
+export const NATIVE_PAGES = new Set(["dev-fund", "wiki", "whitepapers", "research", "showcase", "calendar", "signals", "signal", "feed", "search", "registry", "backtest", "index", "cip-sentiment", "cip-index", "cipx-index", "cip-media", "cip-stack", "cip-oracle", "validators", "developers", "deck", "intelligence", "roadmap", "analyst", "rewards", "signals-v2", "api", "exports", "data-export", "api-docs", "network/analytics", "x-data", "rss", "company-intelligence"]);
 
 /**
  * Which sidebar entry a dashboard path belongs to.

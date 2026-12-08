@@ -87,7 +87,7 @@ export function DataExports({ app = false }: { app?: boolean }) {
     a.href = url; a.download = `canton-signals.${result.format}`; a.click(); URL.revokeObjectURL(url);
   }
   const reset = () => setResult(null);
-  const FORMATS = [["json", FileJson, "JSON Feed", "Structured, machine-readable"], ["rss", Rss, "RSS", "For feed readers"], ["md", FileText, "Markdown", "Readable reports"], ["csv", Sheet, "CSV", "Spreadsheets & Excel"]] as const;
+  const FORMATS = [["json", FileJson, "JSON Feed", "Structured, machine-readable"], ["md", FileText, "Markdown", "Readable reports"], ["csv", Sheet, "CSV", "Spreadsheets & Excel"], ["rss", Rss, "RSS", "For feed readers"]] as const;
   return <Wrap><ApiKeyProfile /><div className="api-docs-content dx">
     <section className="site-page-head">
       <div className="site-eyebrow">Canton Open Intelligence API · v2 · Data Exports</div>
@@ -106,17 +106,18 @@ export function DataExports({ app = false }: { app?: boolean }) {
             {!connected && <IssueKey onKey={(k) => setKey(k)} />}
           </div>
           <div className="dx-panel">
-            <div className="dx-panel-head"><span className="dx-num">2</span><div><h2>Choose datasets</h2><p>{selection.length} of {SILOS.length} selected</p></div><Button variant="outline" size="sm" className="dx-btn-quiet" onClick={() => { setSelection(selection.length === SILOS.length ? [] : SILOS.map(([id]) => id)); setPage(1); reset(); }}>{selection.length === SILOS.length ? "Clear all" : "Select all"}</Button></div>
+            <div className="dx-panel-head"><span className="dx-num">2</span><div><h2>File format</h2><p>Same data, four shapes.</p></div></div>
+            <div className="dx-formats" role="group" aria-label="File format">{FORMATS.map(([id, Icon, name, hint]) => <button type="button" key={id} aria-pressed={format === id} className={`dx-format ${format === id ? "dx-card-on" : ""}`} onClick={() => { setFormat(id); reset(); }}>{format === id && <span className="dx-tick" aria-hidden="true"><Check size={12} /></span>}<Icon size={20} /><span className="dx-card-t">{name} <span className="dx-ext">.{id}</span></span><span className="dx-card-d">{hint}</span></button>)}</div>
+            <p className="dx-note"><Rss size={14} className="inline -mt-0.5 mr-1" />Public RSS feed: <a href="/rss" className="underline">canton.w3ai.io/rss</a></p>
+          </div>
+          <div className="dx-panel">
+            <div className="dx-panel-head"><span className="dx-num">3</span><div><h2>Choose datasets</h2><p>{selection.length} of {SILOS.length} selected</p></div><Button variant="outline" size="sm" className="dx-btn-quiet" onClick={() => { setSelection(selection.length === SILOS.length ? [] : SILOS.map(([id]) => id)); setPage(1); reset(); }}>{selection.length === SILOS.length ? "Clear all" : "Select all"}</Button></div>
             <div className="dx-cards">
               {SILOS.map(([id, label, desc]) => <label key={id} className={`dx-card ${selection.includes(id) ? "dx-card-on" : ""}`}>
                 <input type="checkbox" className="dx-check size-4 shrink-0 mt-0.5" checked={selection.includes(id)} onChange={e => { setSelection(e.target.checked ? [...selection, id] : selection.filter(x => x !== id)); setPage(1); reset(); }} />
                 <span><span className="dx-card-t">{label}</span><span className="dx-card-d">{desc}</span></span>
               </label>)}
             </div>
-          </div>
-          <div className="dx-panel">
-            <div className="dx-panel-head"><span className="dx-num">3</span><div><h2>File format</h2><p>Same data, four shapes.</p></div></div>
-            <div className="dx-formats" role="group" aria-label="File format">{FORMATS.map(([id, Icon, name, hint]) => <button type="button" key={id} aria-pressed={format === id} className={`dx-format ${format === id ? "dx-card-on" : ""}`} onClick={() => { setFormat(id); reset(); }}>{format === id && <span className="dx-tick" aria-hidden="true"><Check size={12} /></span>}<Icon size={20} /><span className="dx-card-t">{name} <span className="dx-ext">.{id}</span></span><span className="dx-card-d">{hint}</span></button>)}</div>
           </div>
           <div className="dx-panel">
             <div className="dx-panel-head"><span className="dx-num">4</span><div><h2>Live preview</h2><p>{connected ? `All records from ${selection.length} dataset${selection.length === 1 ? "" : "s"}, shown exactly as the ${format.toUpperCase()} file — updates as you change datasets or format.` : "Connect a key in step 1 to see your data here."}</p></div>{preview.busy && <LoaderCircle className="animate-spin" size={18} />}</div>

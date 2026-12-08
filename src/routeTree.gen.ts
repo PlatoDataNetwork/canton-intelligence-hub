@@ -67,6 +67,7 @@ import { Route as DashboardOverviewPreviewRouteImport } from './routes/_dashboar
 import { Route as DashboardRegistryRouteImport } from './routes/_dashboard.registry'
 import { Route as DashboardRewardsRouteImport } from './routes/_dashboard.rewards'
 import { Route as DashboardRoadmapRouteImport } from './routes/_dashboard.roadmap'
+import { Route as DashboardRssRouteImport } from './routes/_dashboard.rss'
 import { Route as DashboardSearchRouteImport } from './routes/_dashboard.search'
 import { Route as DashboardSocialRouteImport } from './routes/_dashboard.social'
 import { Route as DashboardUniverseRouteImport } from './routes/_dashboard.universe'
@@ -476,6 +477,11 @@ const DashboardRewardsRoute = DashboardRewardsRouteImport.update({
 const DashboardRoadmapRoute = DashboardRoadmapRouteImport.update({
   id: '/roadmap',
   path: '/roadmap',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardRssRoute = DashboardRssRouteImport.update({
+  id: '/rss',
+  path: '/rss',
   getParentRoute: () => DashboardRoute,
 } as any)
 const DashboardSearchRoute = DashboardSearchRouteImport.update({
@@ -1146,6 +1152,7 @@ export interface FileRoutesByFullPath {
   '/registry': typeof DashboardRegistryRoute
   '/rewards': typeof DashboardRewardsRoute
   '/roadmap': typeof DashboardRoadmapRoute
+  '/rss': typeof DashboardRssRoute
   '/search': typeof DashboardSearchRoute
   '/social': typeof DashboardSocialRoute
   '/universe': typeof DashboardUniverseRoute
@@ -1319,6 +1326,7 @@ export interface FileRoutesByTo {
   '/registry': typeof DashboardRegistryRoute
   '/rewards': typeof DashboardRewardsRoute
   '/roadmap': typeof DashboardRoadmapRoute
+  '/rss': typeof DashboardRssRoute
   '/search': typeof DashboardSearchRoute
   '/social': typeof DashboardSocialRoute
   '/universe': typeof DashboardUniverseRoute
@@ -1495,6 +1503,7 @@ export interface FileRoutesById {
   '/_dashboard/registry': typeof DashboardRegistryRoute
   '/_dashboard/rewards': typeof DashboardRewardsRoute
   '/_dashboard/roadmap': typeof DashboardRoadmapRoute
+  '/_dashboard/rss': typeof DashboardRssRoute
   '/_dashboard/search': typeof DashboardSearchRoute
   '/_dashboard/social': typeof DashboardSocialRoute
   '/_dashboard/universe': typeof DashboardUniverseRoute
@@ -1671,6 +1680,7 @@ export interface FileRouteTypes {
     | '/registry'
     | '/rewards'
     | '/roadmap'
+    | '/rss'
     | '/search'
     | '/social'
     | '/universe'
@@ -1844,6 +1854,7 @@ export interface FileRouteTypes {
     | '/registry'
     | '/rewards'
     | '/roadmap'
+    | '/rss'
     | '/search'
     | '/social'
     | '/universe'
@@ -2019,6 +2030,7 @@ export interface FileRouteTypes {
     | '/_dashboard/registry'
     | '/_dashboard/rewards'
     | '/_dashboard/roadmap'
+    | '/_dashboard/rss'
     | '/_dashboard/search'
     | '/_dashboard/social'
     | '/_dashboard/universe'
@@ -2661,6 +2673,13 @@ declare module '@tanstack/react-router' {
       path: '/roadmap'
       fullPath: '/roadmap'
       preLoaderRoute: typeof DashboardRoadmapRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/_dashboard/rss': {
+      id: '/_dashboard/rss'
+      path: '/rss'
+      fullPath: '/rss'
+      preLoaderRoute: typeof DashboardRssRouteImport
       parentRoute: typeof DashboardRoute
     }
     '/_dashboard/search': {
@@ -3504,6 +3523,7 @@ interface DashboardRouteChildren {
   DashboardRegistryRoute: typeof DashboardRegistryRoute
   DashboardRewardsRoute: typeof DashboardRewardsRoute
   DashboardRoadmapRoute: typeof DashboardRoadmapRoute
+  DashboardRssRoute: typeof DashboardRssRoute
   DashboardSearchRoute: typeof DashboardSearchRoute
   DashboardSocialRoute: typeof DashboardSocialRoute
   DashboardUniverseRoute: typeof DashboardUniverseRoute
@@ -3562,6 +3582,7 @@ const DashboardRouteChildren: DashboardRouteChildren = {
   DashboardRegistryRoute: DashboardRegistryRoute,
   DashboardRewardsRoute: DashboardRewardsRoute,
   DashboardRoadmapRoute: DashboardRoadmapRoute,
+  DashboardRssRoute: DashboardRssRoute,
   DashboardSearchRoute: DashboardSearchRoute,
   DashboardSocialRoute: DashboardSocialRoute,
   DashboardUniverseRoute: DashboardUniverseRoute,

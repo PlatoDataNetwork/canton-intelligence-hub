@@ -40,11 +40,11 @@ const bearerCaller: Caller = async (path) => read(API + path, { Authorization: `
 const USER_FIELDS = "public_metrics,profile_image_url,description,created_at,verified";
 const TWEET_FIELDS = "public_metrics,created_at,referenced_tweets,non_public_metrics,organic_metrics";
 
-async function account(handle: string, call: Caller | null): Promise<XAccountData> {
+async function account(handle: string, call: Caller | null, lookup = false): Promise<XAccountData> {
   const base = { handle, fetchedAt: new Date().toISOString() };
   if (!call) return { ...base, error: "Credentials are not configured" };
   try {
-    const me = await call(`/2/users/me?user.fields=${USER_FIELDS}`);
+    const me = await call(lookup ? `/2/users/by/username/${handle}?user.fields=${USER_FIELDS}` : `/2/users/me?user.fields=${USER_FIELDS}`);
     const u = me.data;
     let tweets: any;
     try { tweets = await call(`/2/users/${u.id}/tweets?max_results=50&exclude=retweets&tweet.fields=${TWEET_FIELDS}`); }
@@ -73,10 +73,10 @@ export async function readXData(force = false): Promise<XDataBundle> {
   const { data } = await db.from("feed_sync_state").select("value").eq("key", KEY).maybeSingle();
   const cached = data?.value as XDataBundle | undefined;
   const age = cached ? Date.now() - Date.parse(cached.generatedAt) : Infinity;
-  if (cached && (age < CACHE_MS || (force && age < 5 * 60_000))) return cached;
-  const accounts = await Promise.all([account("infinitimarkets", oauth1Caller()), account("CantonSignals", bearerCaller)]);
+  if (cached && cached.accounts.length >= 3 && (age < CACHE_MS || (force && age < 5 * 60_000))) return cached;
+  const accounts = await Promise.all([account("infinitimarkets", oauth1Caller()), account("CantonSignals", bearerCaller), account("infinitisignals", oauth1Caller(), true)]);
   // Keep the previous good account if this read failed, so a credit/limit hiccup doesn't blank the page.
-  const merged = accounts.map((a, i) => (a.error && cached?.accounts[i] && !cached.accounts[i]!.error ? { ...cached.accounts[i]!, staleReason: a.error } : a));
+  const merged = accounts.map((a, i) => (a.error && cached?.accounts[i] && !cached.accounts[i]!.error && cached.accounts[i]!.handle.toLowerCase() === a.handle.toLowerCase() ? { ...cached.accounts[i]!, staleReason: a.error } : a));
   const bundle: XDataBundle = { generatedAt: new Date().toISOString(), accounts: merged };
   await db.from("feed_sync_state").upsert({ key: KEY, value: bundle, updated_at: bundle.generatedAt });
   return bundle;

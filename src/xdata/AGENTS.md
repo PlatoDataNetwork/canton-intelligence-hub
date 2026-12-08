@@ -1,2 +1,2 @@
-- X Data (`/x-data`, `src/xdata/`) reads both owned X accounts server-side (@infinitimarkets via OAuth 1.0a keys, @CantonSignals via its stored OAuth 2.0 token) and caches the bundle in feed_sync_state for 30 minutes, because the page is public and every X read costs credits.
+- X Data (`/x-data`, `src/xdata/`) reads owned X accounts server-side (@infinitimarkets via OAuth 1.0a keys, @CantonSignals via its stored OAuth 2.0 token, @infinitisignals by public username lookup with the OAuth 1.0a keys) and caches the bundle in feed_sync_state for 30 minutes, because the page is public and every X read costs credits.
 - X Data shows only live X API values; hide cards X does not return instead of showing hand-entered numbers, so every figure stays verifiable.
