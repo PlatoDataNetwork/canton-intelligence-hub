@@ -7,6 +7,12 @@ export const API_ROUTE_METHODS = [
     ]
   },
   {
+    "path": "/api/public/",
+    "methods": [
+      "GET"
+    ]
+  },
+  {
     "path": "/api/public/agent-proxy",
     "methods": [
       "POST"

@@ -98,6 +98,7 @@ import { Route as DashboardSignalsIndexRouteImport } from './routes/_dashboard.s
 import { Route as DashboardSignalsSlugRouteImport } from './routes/_dashboard.signals.$slug'
 import { Route as DashboardSpotlightIndexRouteImport } from './routes/_dashboard.spotlight.index'
 import { Route as DashboardWhitepapersIndexRouteImport } from './routes/_dashboard.whitepapers.index'
+import { Route as ApiPublicIndexRouteImport } from './routes/api/public/index'
 import { Route as ApiPublicAgentProxyRouteImport } from './routes/api/public/agent-proxy'
 import { Route as ApiPublicAgentsRouteImport } from './routes/api/public/agents'
 import { Route as ApiPublicAnalystChatRouteImport } from './routes/api/public/analyst-chat'
@@ -637,6 +638,11 @@ const DashboardWhitepapersIndexRoute =
     path: '/whitepapers/',
     getParentRoute: () => DashboardRoute,
   } as any)
+const ApiPublicIndexRoute = ApiPublicIndexRouteImport.update({
+  id: '/api/public/',
+  path: '/api/public/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicAgentProxyRoute = ApiPublicAgentProxyRouteImport.update({
   id: '/api/public/agent-proxy',
   path: '/api/public/agent-proxy',
@@ -1206,6 +1212,7 @@ export interface FileRoutesByFullPath {
   '/signals/': typeof DashboardSignalsIndexRoute
   '/spotlight/': typeof DashboardSpotlightIndexRoute
   '/whitepapers/': typeof DashboardWhitepapersIndexRoute
+  '/api/public/': typeof ApiPublicIndexRoute
   '/api/public/ai-proxy/$': typeof ApiPublicAiProxySplatRoute
   '/api/public/intel/collect': typeof ApiPublicIntelCollectRoute
   '/api/public/intel/discover': typeof ApiPublicIntelDiscoverRoute
@@ -1376,6 +1383,7 @@ export interface FileRoutesByTo {
   '/signals': typeof DashboardSignalsIndexRoute
   '/spotlight': typeof DashboardSpotlightIndexRoute
   '/whitepapers': typeof DashboardWhitepapersIndexRoute
+  '/api/public': typeof ApiPublicIndexRoute
   '/api/public/ai-proxy/$': typeof ApiPublicAiProxySplatRoute
   '/api/public/intel/collect': typeof ApiPublicIntelCollectRoute
   '/api/public/intel/discover': typeof ApiPublicIntelDiscoverRoute
@@ -1549,6 +1557,7 @@ export interface FileRoutesById {
   '/_dashboard/signals/': typeof DashboardSignalsIndexRoute
   '/_dashboard/spotlight/': typeof DashboardSpotlightIndexRoute
   '/_dashboard/whitepapers/': typeof DashboardWhitepapersIndexRoute
+  '/api/public/': typeof ApiPublicIndexRoute
   '/api/public/ai-proxy/$': typeof ApiPublicAiProxySplatRoute
   '/api/public/intel/collect': typeof ApiPublicIntelCollectRoute
   '/api/public/intel/discover': typeof ApiPublicIntelDiscoverRoute
@@ -1722,6 +1731,7 @@ export interface FileRouteTypes {
     | '/signals/'
     | '/spotlight/'
     | '/whitepapers/'
+    | '/api/public/'
     | '/api/public/ai-proxy/$'
     | '/api/public/intel/collect'
     | '/api/public/intel/discover'
@@ -1892,6 +1902,7 @@ export interface FileRouteTypes {
     | '/signals'
     | '/spotlight'
     | '/whitepapers'
+    | '/api/public'
     | '/api/public/ai-proxy/$'
     | '/api/public/intel/collect'
     | '/api/public/intel/discover'
@@ -2064,6 +2075,7 @@ export interface FileRouteTypes {
     | '/_dashboard/signals/'
     | '/_dashboard/spotlight/'
     | '/_dashboard/whitepapers/'
+    | '/api/public/'
     | '/api/public/ai-proxy/$'
     | '/api/public/intel/collect'
     | '/api/public/intel/discover'
@@ -2182,6 +2194,7 @@ export interface RootRouteChildren {
   ApiPublicWhitepaperPdfRoute: typeof ApiPublicWhitepaperPdfRoute
   ApiPublicXDataRoute: typeof ApiPublicXDataRoute
   ApiPublicXOauthRoute: typeof ApiPublicXOauthRoute
+  ApiPublicIndexRoute: typeof ApiPublicIndexRoute
   ApiPublicAiProxySplatRoute: typeof ApiPublicAiProxySplatRoute
   ApiPublicIntelCollectRoute: typeof ApiPublicIntelCollectRoute
   ApiPublicIntelDiscoverRoute: typeof ApiPublicIntelDiscoverRoute
@@ -2842,6 +2855,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/whitepapers/'
       preLoaderRoute: typeof DashboardWhitepapersIndexRouteImport
       parentRoute: typeof DashboardRoute
+    }
+    '/api/public/': {
+      id: '/api/public/'
+      path: '/api/public'
+      fullPath: '/api/public/'
+      preLoaderRoute: typeof ApiPublicIndexRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/api/public/agent-proxy': {
       id: '/api/public/agent-proxy'
@@ -3626,6 +3646,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicWhitepaperPdfRoute: ApiPublicWhitepaperPdfRoute,
   ApiPublicXDataRoute: ApiPublicXDataRoute,
   ApiPublicXOauthRoute: ApiPublicXOauthRoute,
+  ApiPublicIndexRoute: ApiPublicIndexRoute,
   ApiPublicAiProxySplatRoute: ApiPublicAiProxySplatRoute,
   ApiPublicIntelCollectRoute: ApiPublicIntelCollectRoute,
   ApiPublicIntelDiscoverRoute: ApiPublicIntelDiscoverRoute,
