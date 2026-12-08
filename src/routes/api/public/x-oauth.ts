@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-/* Owner sign-in for @CantonSignals. Harmless to strangers: the callback only keeps tokens that
-   belong to @CantonSignals, and no token is ever returned in a response. */
+/* Owner sign-in for @CantonSignals (default) or @infinitisignals (?account=infinitisignals). Harmless to strangers: the callback only keeps tokens that
+   belong to the requested account, and no token is ever returned in a response. */
 const page = (msg: string, status = 200) => new Response(`Canton Signals · X
 
 ${msg}
@@ -14,12 +14,15 @@ export const Route = createFileRoute("/api/public/x-oauth")({
         const url = new URL(request.url);
         const redirect = `${url.origin}/api/public/x-oauth`;
         const m = await import("@/research/x-oauth2.server");
+        // Which account is signing in travels in the state value ("<account>.<nonce>") through X.
+        const state0 = url.searchParams.get("state") ?? "";
+        const account = m.pickAccount(url.searchParams.get("account") ?? state0.split(".")[0]);
         try {
           const code = url.searchParams.get("code"); const state = url.searchParams.get("state");
           if (url.searchParams.get("error")) return page(`X sign-in was cancelled (${url.searchParams.get("error")}).`, 400);
-          if (code && state) return page(`Connected as @${await m.finishAuthorize(code, state, redirect)}. Posting will start on the next scheduled run.`);
-          if (url.searchParams.get("status") !== null) { const s = await m.xOAuthStatus(); return page(s.connected ? `Connected as @${s.username}.` : "Not connected yet."); }
-          return Response.redirect(await m.startAuthorize(redirect), 302);
+          if (code && state) return page(`Connected as @${await m.finishAuthorize(code, state, redirect, account)}. Posting will start on the next scheduled run.`);
+          if (url.searchParams.get("status") !== null) { const s = await m.xOAuthStatus(account); return page(s.connected ? `Connected as @${s.username}.` : "Not connected yet."); }
+          return Response.redirect(await m.startAuthorize(redirect, account), 302);
         } catch (e) { return page((e as Error).message, 400); }
       },
     },

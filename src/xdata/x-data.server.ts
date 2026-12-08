@@ -1,7 +1,7 @@
 /* X Data: reads profile + recent-post metrics for the two owned X accounts. Results are cached in
    feed_sync_state for CACHE_MS because the page is public and every X API read costs credits. */
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
-import { xBearer } from "@/research/x-oauth2.server";
+import { xBearer, xOAuthStatus } from "@/research/x-oauth2.server";
 import type { XAccountData, XDataBundle, XPost } from "./x-data";
 
 const db = supabaseAdmin as any;
@@ -35,7 +35,8 @@ async function read(url: string, headers: Record<string, string>) {
   return JSON.parse(raw);
 }
 
-const bearerCaller: Caller = async (path) => read(API + path, { Authorization: `Bearer ${await xBearer()}` });
+const bearerFor = (a: "CantonSignals" | "infinitisignals"): Caller => async (path) => read(API + path, { Authorization: `Bearer ${await xBearer(a)}` });
+const bearerCaller = bearerFor("CantonSignals");
 
 const USER_FIELDS = "public_metrics,profile_image_url,description,created_at,verified";
 const TWEET_FIELDS = "public_metrics,created_at,referenced_tweets,non_public_metrics,organic_metrics";
@@ -74,7 +75,7 @@ export async function readXData(force = false): Promise<XDataBundle> {
   const cached = data?.value as XDataBundle | undefined;
   const age = cached ? Date.now() - Date.parse(cached.generatedAt) : Infinity;
   if (cached && cached.accounts.length >= 3 && (age < CACHE_MS || (force && age < 5 * 60_000))) return cached;
-  const accounts = await Promise.all([account("infinitimarkets", oauth1Caller()), account("CantonSignals", bearerCaller), account("infinitisignals", oauth1Caller(), true)]);
+  const accounts = await Promise.all([account("infinitimarkets", oauth1Caller()), account("CantonSignals", bearerCaller), account("infinitisignals", (await xOAuthStatus("infinitisignals").catch(() => ({ connected: false }))).connected ? bearerFor("infinitisignals") : oauth1Caller(), true)]);
   // Keep the previous good account if this read failed, so a credit/limit hiccup doesn't blank the page.
   const merged = accounts.map((a, i) => (a.error && cached?.accounts[i] && !cached.accounts[i]!.error && cached.accounts[i]!.handle.toLowerCase() === a.handle.toLowerCase() ? { ...cached.accounts[i]!, staleReason: a.error } : a));
   const bundle: XDataBundle = { generatedAt: new Date().toISOString(), accounts: merged };

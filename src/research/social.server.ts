@@ -55,7 +55,7 @@ function senders(): Partial<Record<Channel, Sender>> {
   const cKey = process.env["CANTON_X_CONSUMER_KEY"] || consumerKey;
   const cKeySecret = process.env["CANTON_X_CONSUMER_SECRET"] || consumerSecret;
   if (process.env["CANTON_X_CLIENT_ID"]) {
-    out.x_canton = createXPublisher({ bearer: xBearer }, fetch, "CantonSignals").send; // OAuth 2.0 (preferred)
+    out.x_canton = createXPublisher({ bearer: () => xBearer("CantonSignals") }, fetch, "CantonSignals").send; // OAuth 2.0 (preferred)
   } else if (cKey && cKeySecret && cToken && cSecret) {
     out.x_canton = createXPublisher({ consumerKey: cKey, consumerSecret: cKeySecret, accessToken: cToken, accessSecret: cSecret }, fetch, "CantonSignals").send;
   }
@@ -64,7 +64,9 @@ function senders(): Partial<Record<Channel, Sender>> {
   const iSecret = process.env["INFINITISIGNALS_X_ACCESS_TOKEN_SECRET"];
   const iKey = process.env["INFINITISIGNALS_X_CONSUMER_KEY"] || consumerKey;
   const iKeySecret = process.env["INFINITISIGNALS_X_CONSUMER_SECRET"] || consumerSecret;
-  if (iKey && iKeySecret && iToken && iSecret) {
+  if (process.env["CANTON_X_CLIENT_ID"] && !iToken) {
+    out.x_infiniti = createXPublisher({ bearer: () => xBearer("infinitisignals") }, fetch, "infinitisignals").send; // OAuth 2.0 sign-in
+  } else if (iKey && iKeySecret && iToken && iSecret) {
     out.x_infiniti = createXPublisher({ consumerKey: iKey, consumerSecret: iKeySecret, accessToken: iToken, accessSecret: iSecret }, fetch, "infinitisignals").send;
   }
   return out;
