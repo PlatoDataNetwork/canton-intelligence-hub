@@ -12,7 +12,6 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as DashboardRouteImport } from './routes/_dashboard'
 import { Route as AboutRouteImport } from './routes/about'
-import { Route as ApiDocsRouteImport } from './routes/api-docs'
 import { Route as AskRouteImport } from './routes/ask'
 import { Route as BlogRouteImport } from './routes/blog'
 import { Route as CommunityRouteImport } from './routes/community'
@@ -41,6 +40,7 @@ import { Route as DashboardSplatRouteImport } from './routes/_dashboard.$'
 import { Route as DashboardAdoptionRouteImport } from './routes/_dashboard.adoption'
 import { Route as DashboardAnalystRouteImport } from './routes/_dashboard.analyst'
 import { Route as DashboardApiRouteImport } from './routes/_dashboard.api'
+import { Route as DashboardApiDocsRouteImport } from './routes/_dashboard.api-docs'
 import { Route as DashboardBacktestRouteImport } from './routes/_dashboard.backtest'
 import { Route as DashboardCalendarRouteImport } from './routes/_dashboard.calendar'
 import { Route as DashboardCipIndexRouteImport } from './routes/_dashboard.cip-index'
@@ -197,11 +197,6 @@ const AboutRoute = AboutRouteImport.update({
   path: '/about',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiDocsRoute = ApiDocsRouteImport.update({
-  id: '/api-docs',
-  path: '/api-docs',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const AskRoute = AskRouteImport.update({
   id: '/ask',
   path: '/ask',
@@ -342,6 +337,11 @@ const DashboardAnalystRoute = DashboardAnalystRouteImport.update({
 const DashboardApiRoute = DashboardApiRouteImport.update({
   id: '/api',
   path: '/api',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardApiDocsRoute = DashboardApiDocsRouteImport.update({
+  id: '/api-docs',
+  path: '/api-docs',
   getParentRoute: () => DashboardRoute,
 } as any)
 const DashboardBacktestRoute = DashboardBacktestRouteImport.update({
@@ -1091,7 +1091,6 @@ const ApiPublicV2SignalsDownloadFormatRoute =
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
-  '/api-docs': typeof ApiDocsRoute
   '/ask': typeof AskRoute
   '/blog': typeof BlogRoute
   '/community': typeof CommunityRoute
@@ -1119,6 +1118,7 @@ export interface FileRoutesByFullPath {
   '/adoption': typeof DashboardAdoptionRoute
   '/analyst': typeof DashboardAnalystRoute
   '/api': typeof DashboardApiRoute
+  '/api-docs': typeof DashboardApiDocsRoute
   '/backtest': typeof DashboardBacktestRoute
   '/calendar': typeof DashboardCalendarRoute
   '/cip-index': typeof DashboardCipIndexRoute
@@ -1265,7 +1265,6 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
-  '/api-docs': typeof ApiDocsRoute
   '/ask': typeof AskRoute
   '/blog': typeof BlogRoute
   '/community': typeof CommunityRoute
@@ -1292,6 +1291,7 @@ export interface FileRoutesByTo {
   '/adoption': typeof DashboardAdoptionRoute
   '/analyst': typeof DashboardAnalystRoute
   '/api': typeof DashboardApiRoute
+  '/api-docs': typeof DashboardApiDocsRoute
   '/backtest': typeof DashboardBacktestRoute
   '/calendar': typeof DashboardCalendarRoute
   '/cip-index': typeof DashboardCipIndexRoute
@@ -1440,7 +1440,6 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/_dashboard': typeof DashboardRouteWithChildren
   '/about': typeof AboutRoute
-  '/api-docs': typeof ApiDocsRoute
   '/ask': typeof AskRoute
   '/blog': typeof BlogRoute
   '/community': typeof CommunityRoute
@@ -1468,6 +1467,7 @@ export interface FileRoutesById {
   '/_dashboard/adoption': typeof DashboardAdoptionRoute
   '/_dashboard/analyst': typeof DashboardAnalystRoute
   '/_dashboard/api': typeof DashboardApiRoute
+  '/_dashboard/api-docs': typeof DashboardApiDocsRoute
   '/_dashboard/backtest': typeof DashboardBacktestRoute
   '/_dashboard/calendar': typeof DashboardCalendarRoute
   '/_dashboard/cip-index': typeof DashboardCipIndexRoute
@@ -1616,7 +1616,6 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/about'
-    | '/api-docs'
     | '/ask'
     | '/blog'
     | '/community'
@@ -1644,6 +1643,7 @@ export interface FileRouteTypes {
     | '/adoption'
     | '/analyst'
     | '/api'
+    | '/api-docs'
     | '/backtest'
     | '/calendar'
     | '/cip-index'
@@ -1790,7 +1790,6 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/about'
-    | '/api-docs'
     | '/ask'
     | '/blog'
     | '/community'
@@ -1817,6 +1816,7 @@ export interface FileRouteTypes {
     | '/adoption'
     | '/analyst'
     | '/api'
+    | '/api-docs'
     | '/backtest'
     | '/calendar'
     | '/cip-index'
@@ -1964,7 +1964,6 @@ export interface FileRouteTypes {
     | '/'
     | '/_dashboard'
     | '/about'
-    | '/api-docs'
     | '/ask'
     | '/blog'
     | '/community'
@@ -1992,6 +1991,7 @@ export interface FileRouteTypes {
     | '/_dashboard/adoption'
     | '/_dashboard/analyst'
     | '/_dashboard/api'
+    | '/_dashboard/api-docs'
     | '/_dashboard/backtest'
     | '/_dashboard/calendar'
     | '/_dashboard/cip-index'
@@ -2140,7 +2140,6 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   DashboardRoute: typeof DashboardRouteWithChildren
   AboutRoute: typeof AboutRoute
-  ApiDocsRoute: typeof ApiDocsRoute
   AskRoute: typeof AskRoute
   BlogRoute: typeof BlogRoute
   CommunityRoute: typeof CommunityRoute
@@ -2277,13 +2276,6 @@ declare module '@tanstack/react-router' {
       path: '/about'
       fullPath: '/about'
       preLoaderRoute: typeof AboutRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api-docs': {
-      id: '/api-docs'
-      path: '/api-docs'
-      fullPath: '/api-docs'
-      preLoaderRoute: typeof ApiDocsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/ask': {
@@ -2480,6 +2472,13 @@ declare module '@tanstack/react-router' {
       path: '/api'
       fullPath: '/api'
       preLoaderRoute: typeof DashboardApiRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/_dashboard/api-docs': {
+      id: '/_dashboard/api-docs'
+      path: '/api-docs'
+      fullPath: '/api-docs'
+      preLoaderRoute: typeof DashboardApiDocsRouteImport
       parentRoute: typeof DashboardRoute
     }
     '/_dashboard/backtest': {
@@ -3477,6 +3476,7 @@ interface DashboardRouteChildren {
   DashboardAdoptionRoute: typeof DashboardAdoptionRoute
   DashboardAnalystRoute: typeof DashboardAnalystRoute
   DashboardApiRoute: typeof DashboardApiRoute
+  DashboardApiDocsRoute: typeof DashboardApiDocsRoute
   DashboardBacktestRoute: typeof DashboardBacktestRoute
   DashboardCalendarRoute: typeof DashboardCalendarRoute
   DashboardCipIndexRoute: typeof DashboardCipIndexRoute
@@ -3534,6 +3534,7 @@ const DashboardRouteChildren: DashboardRouteChildren = {
   DashboardAdoptionRoute: DashboardAdoptionRoute,
   DashboardAnalystRoute: DashboardAnalystRoute,
   DashboardApiRoute: DashboardApiRoute,
+  DashboardApiDocsRoute: DashboardApiDocsRoute,
   DashboardBacktestRoute: DashboardBacktestRoute,
   DashboardCalendarRoute: DashboardCalendarRoute,
   DashboardCipIndexRoute: DashboardCipIndexRoute,
@@ -3608,7 +3609,6 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   DashboardRoute: DashboardRouteWithChildren,
   AboutRoute: AboutRoute,
-  ApiDocsRoute: ApiDocsRoute,
   AskRoute: AskRoute,
   BlogRoute: BlogRoute,
   CommunityRoute: CommunityRoute,

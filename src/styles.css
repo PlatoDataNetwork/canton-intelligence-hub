@@ -903,7 +903,7 @@ mark.pg-cb-hit { padding: 0 1px; border-radius: 3px; background: color-mix(in ok
 .pg-table th { text-align: left; font: 500 10.5px Inter, system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--s-ink3); padding: 9px 12px; border-bottom: 1px solid var(--s-line); white-space: nowrap; background: var(--s-bg); }
 .pg-table td { padding: 9px 12px; border-bottom: 1px solid var(--s-line); color: var(--s-ink); vertical-align: top; max-width: 320px; }
 .pg-table tr:last-child td { border-bottom: 0; }
-.pg-prof { position: fixed; right: 22px; bottom: 22px; z-index: 80; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
+.pg-prof { position: fixed; right: 22px; bottom: 92px; z-index: 80; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
 .pg-prof-btn { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: var(--s-panel); border: 1px solid var(--s-line); color: var(--s-ink2); cursor: pointer; }
 .pg-prof-btn.has { border-color: var(--s-lime); color: var(--s-lime); }
 .pg-prof-btn:hover { border-color: var(--s-lime); }

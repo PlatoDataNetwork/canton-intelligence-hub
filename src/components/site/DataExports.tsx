@@ -7,6 +7,7 @@ import { SiteLayout } from "./SiteLayout";
 import { getSavedKey, saveKey } from "./api-key-store";
 import { SILOS, type Silo } from "@/lib/public-api/export";
 import { EXPORT_DISCLOSURE } from "@/lib/public-api/export-disclosure";
+import { ApiKeyProfile } from "./ApiPlayground";
 import { rowsFromFeed, toCsv } from "./v3/convert";
 import { Check, Sheet } from "lucide-react";
 
@@ -87,7 +88,7 @@ export function DataExports({ app = false }: { app?: boolean }) {
   }
   const reset = () => setResult(null);
   const FORMATS = [["json", FileJson, "JSON Feed", "Structured, machine-readable"], ["rss", Rss, "RSS", "For feed readers"], ["md", FileText, "Markdown", "Readable reports"], ["csv", Sheet, "CSV", "Spreadsheets & Excel"]] as const;
-  return <Wrap><div className="api-docs-content dx">
+  return <Wrap><ApiKeyProfile /><div className="api-docs-content dx">
     <section className="site-page-head">
       <div className="site-eyebrow">Canton Open Intelligence API · v2 · Data Exports</div>
       <h1 className="site-h1 text-left" style={{ fontWeight: 700, letterSpacing: "-0.03em", lineHeight: 1.02 }}>Canton Signals.<br />Our Data. Your Edge.</h1>

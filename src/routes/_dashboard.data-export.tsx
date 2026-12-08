@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ApiDocs } from "./api-docs";
+import { ApiDocs } from "@/components/site/ApiDocsPage";
 
 const T = "API — Terminal — Canton Signals";
 const D = "The Canton Open Intelligence API and MCP server inside the Terminal: get a free key and try every endpoint live.";

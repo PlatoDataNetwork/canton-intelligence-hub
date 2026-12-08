@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { Link } from "@tanstack/react-router";
 import { Download, Copy, GitBranch } from "lucide-react";
 import { useEffect, useState, type FormEvent, type ReactNode } from "react";
 import { SiteLayout, meta } from "@/components/site/SiteLayout";
@@ -9,17 +9,6 @@ import { SnapshotFreshness } from "@/components/site/SnapshotFreshness";
 import { API_ERRORS } from "@/lib/public-api/errors";
 import { Button } from "@/components/ui/button";
 import { SimpleApi } from "@/components/site/v3/SimpleApi";
-
-export const Route = createFileRoute("/api-docs")({
-  head: () => ({
-    meta: meta(
-      "Canton Signals Open Intelligence API & MCP Documentation",
-      "Explore the Canton Signals REST API v1/v2, free instant API keys, on-the-fly data exports, and MCP server for projects, repos, activity and signals.",
-    ).meta.filter(tag => !("property" in tag && tag.property === "og:image") && !("name" in tag && tag.name === "twitter:image")),
-    links: [{ rel: "canonical", href: "https://canton.w3ai.io/api-docs" }],
-  }),
-  component: () => <ApiDocs />,
-});
 
 const TOOLS = [
   ["search_ecosystem", "Keyword search across registry companies, their scraped homepages and GitHub summaries, canton.network pages, the Infiniti Deep Dive white paper and news.", "query · kind · limit"],
@@ -67,6 +56,7 @@ export function ApiDocs({ app = false }: { app?: boolean }) {
           <p className="site-p">Everything Canton Signals shows on screen — Signals, the Project Registry, research, GitHub, validators and more — in one place. Free key, no sign-up, export as JSON, Markdown or CSV.</p>
         </section>
         <SimpleApi />
+        <ApiKeyProfile />
       </div>
     </Wrap>
   );
