@@ -23,7 +23,7 @@ export function xPostParts(text: string): string[] {
     if (xLength(text) > 280) throw new Error("X signal exceeds 280 characters");
     return [text];
   }
-  return blocks.slice(1).filter((b) => /^\d+\. /.test(b)).map((block) => {
+  return blocks.slice(1).filter((b) => /^\d+\. /.test(b)).flatMap((block) => {
     const lines = block.split("\n");
     const title = lines[0] ?? "";
     const url = lines[1] ?? "";
@@ -32,9 +32,9 @@ export function xPostParts(text: string): string[] {
     const tags = socialHashtags(title);
     // X counts every link as 23 characters (it shows it shortened); headline first, summary fills the rest.
     const room = 280 - xLength(head) - 23 - xLength(tags) - 8;
-    const t = xFit(title, Math.min(room, 140));
-    const left = room - xLength(t);
-    const sum = summary && left > 30 ? xFit(summary, left) : "";
-    return [head, t, sum, url, tags].filter(Boolean).join("\n\n");
+    // Never publish cut-off text: the headline and summary go out whole, or not at all.
+    if (xLength(title) > room) return [];
+    const sum = summary && /[.!?]["')\]]?$/.test(summary) && xLength(title) + xLength(summary) <= room ? summary : "";
+    return [[head, title, sum, url, tags].filter(Boolean).join("\n\n")];
   });
 }

@@ -7,8 +7,8 @@ import { socialHashtags } from "./social-hashtags";
 export const SITE = "https://canton.w3ai.io";
 export const SIGNALS_PER_RUN = 4;
 export const BRIEFING_HEADLINES = 6;
-/** X briefing threads carry three stories, each with headline, summary and link. */
-export const X_BRIEFING_HEADLINES = 3;
+/** X briefing threads carry two stories, each with headline, summary and link. */
+export const X_BRIEFING_HEADLINES = 2;
 export type Channel = "telegram" | "linkedin" | "x" | "x_canton" | "x_infiniti" | "facebook";
 /** Both X accounts (@infinitimarkets and @CantonSignals) share X formatting and rules. */
 export const isXChannel = (c: Channel) => c === "x" || c === "x_canton" || c === "x_infiniti";
@@ -30,7 +30,7 @@ export const isArticle = (r: FeedRow) => r.source_type !== "github" && !/github\
 export function summarySentence(desc: string): string {
   const s = stripFeedPrefix(desc).replace(/\s+/g, " ").trim();
   const m = s.match(/^.*?[.!?](?=\s|$)/);
-  return (m ? m[0] : s).slice(0, 400);
+  return m ? m[0] : s;
 }
 
 /** Newest article signals not yet posted, at most SIGNALS_PER_RUN. */
