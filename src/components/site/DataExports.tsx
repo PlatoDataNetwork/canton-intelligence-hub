@@ -1,3 +1,4 @@
+import { ExportPreview } from "./ExportPreview";
 import { useEffect, useState, type FormEvent, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { Database, Download, KeyRound, LoaderCircle, Copy, ChevronLeft, ChevronRight, LogOut, FileJson, FileText, Rss } from "lucide-react";
@@ -124,7 +125,7 @@ export function DataExports({ app = false }: { app?: boolean }) {
           <div className="dx-panel">
             <div className="dx-panel-head"><span className="dx-num">4</span><div><h2>Live preview</h2><p>{connected ? `All records from ${selection.length} dataset${selection.length === 1 ? "" : "s"}, shown exactly as the ${format.toUpperCase()} file — updates as you change datasets or format.` : "Connect a key in step 1 to see your data here."}</p></div>{preview.busy && <LoaderCircle className="animate-spin" size={18} />}</div>
             {preview.err && <p role="alert" className="dx-err">{preview.err}</p>}
-            {preview.body ? <pre className="dx-code dx-preview max-h-[32rem] overflow-auto whitespace-pre-wrap">{preview.body}</pre> : connected && !preview.busy && !preview.err ? <p className="dx-note">{selection.length ? "No records to preview." : "Choose at least one dataset."}</p> : null}
+            {preview.body ? <ExportPreview body={preview.body} format={format} /> : connected && !preview.busy && !preview.err ? <p className="dx-note">{selection.length ? "No records to preview." : "Choose at least one dataset."}</p> : null}
           </div>
         </div>
         <aside className="dx-side">

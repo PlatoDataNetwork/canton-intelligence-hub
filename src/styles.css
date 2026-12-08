@@ -1110,3 +1110,35 @@ h1 *, .site-h1 *, .site-h2 *, .brand-name * {
 .dx .dx-preview td:first-child, .dx .dx-preview td:last-child { white-space: nowrap; color: var(--s-dim, var(--muted-foreground)); }
 .dx .dx-preview a { text-decoration: underline; text-decoration-color: #e6ff6a; }
 .dx .dx-tick svg { color: #0b0b0c !important; stroke: #0b0b0c !important; width: 12px; height: 12px; }
+
+/* Data Export live preview — format-specific styling */
+.xp { max-height: 32rem; overflow: auto; border: 1px solid var(--s-line, var(--border)); border-radius: 10px; background: color-mix(in oklab, var(--s-ink, var(--foreground)) 4%, transparent); margin-top: 4px; }
+.xp-code { margin: 0; padding: 16px 18px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; line-height: 1.65; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--s-ink, var(--foreground)); tab-size: 2; }
+.xp-key { color: #e6ff6a; }
+.xp-str { color: var(--s-ink, var(--foreground)); opacity: .82; }
+.xp-num, .xp-lit { color: #e6ff6a; opacity: .75; }
+.xp-attr { color: var(--s-dim, var(--muted-foreground)); }
+.xp-dim { color: var(--s-dim, var(--muted-foreground)); }
+.xp-md { padding: 20px 24px; font-size: 14px; line-height: 1.7; color: var(--s-ink, var(--foreground)); overflow-wrap: anywhere; }
+.xp-md h1 { font-size: 22px; font-weight: 600; margin: 0 0 12px; }
+.xp-md h2 { font-size: 18px; font-weight: 600; margin: 28px 0 10px; padding-bottom: 6px; border-bottom: 1px solid var(--s-line, var(--border)); }
+.xp-md h3 { font-size: 15px; font-weight: 600; margin: 20px 0 8px; }
+.xp-md p { margin: 0 0 12px; }
+.xp-md ul, .xp-md ol { margin: 0 0 12px; padding-left: 22px; }
+.xp-md ul { list-style: disc; } .xp-md ol { list-style: decimal; }
+.xp-md li { margin: 4px 0; }
+.xp-md a { text-decoration: underline; text-decoration-color: #e6ff6a; }
+.xp-md hr { border: 0; border-top: 1px solid var(--s-line, var(--border)); margin: 20px 0; }
+.xp-md blockquote { border-left: 3px solid #e6ff6a; padding-left: 12px; color: var(--s-dim, var(--muted-foreground)); margin: 0 0 12px; }
+.xp-md code { font-family: ui-monospace, monospace; font-size: 12.5px; padding: 1px 5px; border-radius: 4px; background: color-mix(in oklab, var(--s-ink, var(--foreground)) 8%, transparent); }
+.xp-md pre { padding: 12px; border-radius: 8px; overflow: auto; background: color-mix(in oklab, var(--s-ink, var(--foreground)) 8%, transparent); margin: 0 0 12px; }
+.xp-md pre code { padding: 0; background: none; }
+.xp-md table { border-collapse: collapse; margin: 0 0 12px; font-size: 13px; }
+.xp-md th, .xp-md td { border: 1px solid var(--s-line, var(--border)); padding: 6px 10px; text-align: left; }
+.xp-table-wrap { overflow: auto; }
+.xp-table { border-collapse: collapse; font-size: 13px; min-width: 100%; }
+.xp-table th { position: sticky; top: 0; z-index: 1; text-align: left; padding: 10px 12px; font-weight: 600; white-space: nowrap; color: var(--s-dim, var(--muted-foreground)); background: var(--s-bg, var(--background)); border-bottom: 1px solid var(--s-line, var(--border)); }
+.xp-table td { padding: 9px 12px; border-bottom: 1px solid var(--s-line, var(--border)); vertical-align: top; max-width: 420px; line-height: 1.5; }
+.xp-table tbody tr:nth-child(even) td { background: color-mix(in oklab, var(--s-ink, var(--foreground)) 3%, transparent); }
+.xp-table a { text-decoration: underline; text-decoration-color: #e6ff6a; overflow-wrap: anywhere; }
+.xp-more { padding: 10px 16px; font-size: 12px; color: var(--s-dim, var(--muted-foreground)); border-top: 1px solid var(--s-line, var(--border)); margin: 0; }
