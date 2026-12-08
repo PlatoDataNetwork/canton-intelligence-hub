@@ -59,47 +59,71 @@ export function DataExports({ app = false }: { app?: boolean }) {
     const url = URL.createObjectURL(blob), a = document.createElement("a");
     a.href = url; a.download = `canton-signals.${result.format}`; a.click(); URL.revokeObjectURL(url);
   }
-  return <Wrap><div className="api-docs-content">
+  const reset = () => setResult(null);
+  const FORMATS = [["json", FileJson, "JSON Feed", "Structured, machine-readable"], ["rss", Rss, "RSS", "For feed readers"], ["md", FileText, "Markdown", "Readable reports"]] as const;
+  return <Wrap><div className="api-docs-content dx">
     <section className="site-page-head">
       <div className="site-eyebrow">Canton Open Intelligence API · v2 · Data Exports</div>
       <h1 className="site-h1 text-left">Canton Signals.<br /><em>Your data, your format.</em></h1>
-      <div className="flex flex-wrap items-center gap-4 mt-6 text-muted-foreground">
-        <span className="flex items-center gap-2"><Database size={17} /> Public network data</span>
-        <span>Unlimited requests for now</span>
-        <Button variant="link" asChild><Link to={app ? "/api" : "/api-docs"}>API documentation</Link></Button>
-      </div>
+      <p className="dx-lede">Pick datasets, choose a format, refine the filters and download. Every file carries source attribution and disclosures.</p>
     </section>
-    <section className="site-sec !pt-5">
-      <div className="border-y border-border py-6 mb-10">
-        <div className="flex items-center justify-between gap-3 mb-4"><h2 className="site-h2 !text-2xl !m-0 flex items-center gap-3"><KeyRound size={22} /> API key access</h2>{connected && <Button variant="ghost" onClick={() => { setConnected(false); setKey(""); saveKey(null); setResult(null); }}><LogOut />Disconnect</Button>}</div>
-        {connected ? <p className="text-primary">Connected · Unlimited export requests</p> : <form onSubmit={connect} className="flex flex-wrap items-center gap-3 max-w-3xl">
-          <div className="flex-1 min-w-48"><Input type="password" aria-label="API key" placeholder="csk_…" value={key} onChange={e => setKey(e.target.value)} autoComplete="off" /></div>
-          <Button type="submit" className="dx-btn-primary" disabled={busy}>{busy ? <LoaderCircle className="animate-spin" /> : <KeyRound />}Connect key</Button>
-          <Button variant="link" asChild><Link to={app ? "/api" : "/api-docs"} hash="get-key">Get a free key</Link></Button>
-        </form>}
-      </div>
-      <div className="flex flex-wrap justify-between items-center gap-4 mb-6"><div><div className="site-eyebrow">01 · Datasets</div><h2 className="site-h2 !m-0">Choose your data.</h2></div><Button variant="outline" className="dx-btn-quiet" onClick={() => { setSelection(selection.length === SILOS.length ? [] : SILOS.map(([id]) => id)); setPage(1); setResult(null); }}>{selection.length === SILOS.length ? "Clear selection" : "Select all"}</Button></div>
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-        {SILOS.map(([id, label, desc]) => <label key={id} className={`flex gap-3 p-4 border rounded-md cursor-pointer ${selection.includes(id) ? "dx-card-on" : "border-border"}`}>
-          <input type="checkbox" className="mt-1 dx-check size-4 shrink-0" checked={selection.includes(id)} onChange={e => { setSelection(e.target.checked ? [...selection, id] : selection.filter(x => x !== id)); setPage(1); setResult(null); }} />
-          <span><span className="block font-medium text-foreground">{label}</span><span className="block text-sm text-muted-foreground mt-1">{desc}</span></span>
-        </label>)}
-      </div>
-      <div className="border-y border-border py-8 mt-9">
-        <div className="site-eyebrow">02 · File format</div>
-        <div className="flex flex-wrap gap-2 mb-6" role="group" aria-label="File format">{([ ["json", FileJson, "JSON Feed"], ["rss", Rss, "RSS"], ["md", FileText, "Markdown"] ] as const).map(([id, Icon, name]) => <Button key={id} variant={format === id ? "default" : "outline"} className={format === id ? "dx-btn-primary" : "dx-btn-quiet"} aria-pressed={format === id} onClick={() => { setFormat(id); setResult(null); }}><Icon />{name} <span className="opacity-70">.{id}</span></Button>)}</div>
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <label className="text-sm">Search<Input type="search" placeholder="Company or topic" value={query} onChange={e => { setQuery(e.target.value); setPage(1); setResult(null); }} maxLength={200} /></label>
-          <label className="text-sm">Published since (UTC)<Input type="date" value={since} onChange={e => { setSince(e.target.value); setPage(1); setResult(null); }} /></label>
-          <label className="text-sm">Records per dataset<Input aria-label="Records per dataset" type="number" min={1} max={100} value={limit} onChange={e => { setLimit(Math.min(100, Math.max(1, Number(e.target.value) || 1))); setResult(null); }} /></label>
-          <div className="text-sm">Page<div className="flex gap-2 items-center h-10"><Button variant="outline" size="icon" className="dx-btn-quiet" aria-label="Previous page" disabled={page === 1} onClick={() => { setPage(page - 1); setResult(null); }}><ChevronLeft /></Button><span className="min-w-8 text-center">{page}</span><Button variant="outline" size="icon" className="dx-btn-quiet" aria-label="Next page" onClick={() => { setPage(page + 1); setResult(null); }}><ChevronRight /></Button></div></div>
+    <section className="site-sec !pt-2">
+      <div className="dx-grid">
+        <div className="dx-steps">
+          <div className="dx-panel">
+            <div className="dx-panel-head"><span className="dx-num">1</span><div><h2>Connect your API key</h2><p>Free key, unlimited export requests for now. <Link to="/api-docs">Get a key</Link></p></div>{connected && <Button variant="ghost" size="sm" onClick={() => { setConnected(false); setKey(""); saveKey(null); setResult(null); }}><LogOut />Disconnect</Button>}</div>
+            {connected ? <p className="dx-ok"><KeyRound size={16} /> Connected · Unlimited export requests</p> : <form onSubmit={connect} className="dx-row">
+              <Input type="password" aria-label="API key" placeholder="csk_…" value={key} onChange={e => setKey(e.target.value)} autoComplete="off" className="flex-1 min-w-48" />
+              <Button type="submit" className="dx-btn-primary" disabled={busy}>{busy ? <LoaderCircle className="animate-spin" /> : <KeyRound />}Connect key</Button>
+            </form>}
+          </div>
+          <div className="dx-panel">
+            <div className="dx-panel-head"><span className="dx-num">2</span><div><h2>Choose datasets</h2><p>{selection.length} of {SILOS.length} selected</p></div><Button variant="outline" size="sm" className="dx-btn-quiet" onClick={() => { setSelection(selection.length === SILOS.length ? [] : SILOS.map(([id]) => id)); setPage(1); reset(); }}>{selection.length === SILOS.length ? "Clear all" : "Select all"}</Button></div>
+            <div className="dx-cards">
+              {SILOS.map(([id, label, desc]) => <label key={id} className={`dx-card ${selection.includes(id) ? "dx-card-on" : ""}`}>
+                <input type="checkbox" className="dx-check size-4 shrink-0 mt-0.5" checked={selection.includes(id)} onChange={e => { setSelection(e.target.checked ? [...selection, id] : selection.filter(x => x !== id)); setPage(1); reset(); }} />
+                <span><span className="dx-card-t">{label}</span><span className="dx-card-d">{desc}</span></span>
+              </label>)}
+            </div>
+          </div>
+          <div className="dx-panel">
+            <div className="dx-panel-head"><span className="dx-num">3</span><div><h2>File format</h2><p>Same data, three shapes.</p></div></div>
+            <div className="dx-formats" role="group" aria-label="File format">{FORMATS.map(([id, Icon, name, hint]) => <button type="button" key={id} aria-pressed={format === id} className={`dx-format ${format === id ? "dx-card-on" : ""}`} onClick={() => { setFormat(id); reset(); }}><Icon size={20} /><span className="dx-card-t">{name} <span className="dx-ext">.{id}</span></span><span className="dx-card-d">{hint}</span></button>)}</div>
+          </div>
+          <div className="dx-panel">
+            <div className="dx-panel-head"><span className="dx-num">4</span><div><h2>Refine</h2><p>Optional filters.</p></div></div>
+            <div className="dx-fields">
+              <label>Search<Input type="search" placeholder="Company or topic" value={query} onChange={e => { setQuery(e.target.value); setPage(1); reset(); }} maxLength={200} /></label>
+              <label>Published since (UTC)<Input type="date" value={since} onChange={e => { setSince(e.target.value); setPage(1); reset(); }} /></label>
+              <label>Records per dataset<Input aria-label="Records per dataset" type="number" min={1} max={100} value={limit} onChange={e => { setLimit(Math.min(100, Math.max(1, Number(e.target.value) || 1))); reset(); }} /></label>
+              <div className="dx-field">Page<div className="dx-pager"><Button variant="outline" size="icon" className="dx-btn-quiet" aria-label="Previous page" disabled={page === 1} onClick={() => { setPage(page - 1); reset(); }}><ChevronLeft /></Button><span>{page}</span><Button variant="outline" size="icon" className="dx-btn-quiet" aria-label="Next page" onClick={() => { setPage(page + 1); reset(); }}><ChevronRight /></Button></div></div>
+            </div>
+            <p className="dx-note">Publication-date filters exclude undated records. Snapshots keep their original observation dates. If the live Signal archive is empty, archived summaries are identified as summary-only, not full articles.</p>
+          </div>
         </div>
-        <p className="text-sm text-muted-foreground mt-4">Publication-date filters exclude undated records. Snapshots keep their original observation dates. Each file includes source attribution and disclosures. If the live Signal archive is empty, archived summaries are identified as summary-only, not full articles.</p>
+        <aside className="dx-side">
+          <div className="dx-panel">
+            <div className="site-eyebrow !mb-3">Your export</div>
+            <dl className="dx-sum">
+              <div><dt>Key</dt><dd>{connected ? "Connected" : "Not connected"}</dd></div>
+              <div><dt>Datasets</dt><dd>{selection.length ? selection.length : "None"}</dd></div>
+              <div><dt>Format</dt><dd>.{format}</dd></div>
+              <div><dt>Records</dt><dd>{limit} / dataset · page {page}</dd></div>
+              {query && <div><dt>Search</dt><dd>{query}</dd></div>}
+              {since && <div><dt>Since</dt><dd>{since}</dd></div>}
+            </dl>
+            <Button size="lg" className="dx-btn-primary w-full mt-4" disabled={!connected || busy || !selection.length} onClick={generate}>{busy ? <LoaderCircle className="animate-spin" /> : <Database />} {busy ? "Generating…" : "Generate export"}</Button>
+            {!connected && <p className="dx-note">Connect a key in step 1 to generate.</p>}
+            {error && <p role="alert" className="text-destructive text-sm mt-3">{error}</p>}
+          </div>
+          <div className="dx-panel">
+            <div className="site-eyebrow !mb-3">API request</div>
+            <pre className="dx-code">{`curl 'https://canton.w3ai.io${path}' \\\n  -H 'x-api-key: YOUR_CANTON_API_KEY' \\\n  -o canton-signals.${format}`}</pre>
+            <p className="dx-note">RSS readers must support an authentication header. Keys are never placed in subscription URLs.</p>
+          </div>
+        </aside>
       </div>
-      {error && <p role="alert" className="text-destructive mt-5">{error}</p>}
-      <div className="flex flex-wrap items-center gap-3 mt-6"><Button size="lg" className="dx-btn-primary" disabled={!connected || busy || !selection.length} onClick={generate}>{busy ? <LoaderCircle className="animate-spin" /> : <Database />} {busy ? "Generating…" : "Generate export"}</Button><span className="text-sm text-muted-foreground">{selection.length} datasets · .{format}</span></div>
-      {result && <div className="mt-8"><div className="flex justify-between flex-wrap gap-3 mb-3"><h3 className="text-lg font-medium">canton-signals.{result.format}</h3><div className="flex gap-2"><Button variant="outline" className="dx-btn-quiet" onClick={async () => { try { await navigator.clipboard.writeText(result.body); setCopied(true); setTimeout(() => setCopied(false), 2000); } catch { setError("Clipboard unavailable. Download the file instead."); } }}><Copy />{copied ? "Copied" : "Copy"}</Button><Button className="dx-btn-primary" onClick={download}><Download />Download</Button></div></div><pre className="border border-border bg-muted text-foreground p-4 rounded-md overflow-auto max-h-96 text-xs whitespace-pre-wrap break-words">{result.body.slice(0, 18000)}{result.body.length > 18000 ? "\n… preview shortened; the download includes the full file." : ""}</pre></div>}
-      <div className="mt-12"><div className="site-eyebrow">API request</div><pre className="site-code overflow-x-auto whitespace-pre-wrap break-words">{`curl 'https://canton.w3ai.io${path}' \\\n  -H 'x-api-key: YOUR_CANTON_API_KEY' \\\n  -o canton-signals.${format}`}</pre><p className="text-sm text-muted-foreground mt-4">RSS readers must support an authentication header. API keys are never placed in subscription URLs. Pagination details are included in each file.</p></div>
+      {result && <div className="dx-panel mt-6"><div className="flex justify-between items-center flex-wrap gap-3 mb-3"><h3 className="text-lg font-medium">canton-signals.{result.format}</h3><div className="flex gap-2"><Button variant="outline" className="dx-btn-quiet" onClick={async () => { try { await navigator.clipboard.writeText(result.body); setCopied(true); setTimeout(() => setCopied(false), 2000); } catch { setError("Clipboard unavailable. Download the file instead."); } }}><Copy />{copied ? "Copied" : "Copy"}</Button><Button className="dx-btn-primary" onClick={download}><Download />Download</Button></div></div><pre className="dx-code max-h-96">{result.body.slice(0, 18000)}{result.body.length > 18000 ? "\n… preview shortened; the download includes the full file." : ""}</pre></div>}
     </section>
   </div></Wrap>;
 }
