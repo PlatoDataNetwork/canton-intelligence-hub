@@ -82,6 +82,7 @@ import { Route as ProjectsIndexRouteImport } from './routes/projects.index'
 import { Route as ProjectsSlugRouteImport } from './routes/projects.$slug'
 import { Route as RewardsProgramIdRouteImport } from './routes/rewards.$programId'
 import { Route as RewardsSubmitRouteImport } from './routes/rewards.submit'
+import { Route as DashboardApiDocumentationRouteImport } from './routes/_dashboard.api_.documentation'
 import { Route as DashboardAssetIdRouteImport } from './routes/_dashboard.asset.$id'
 import { Route as DashboardCipMediaIndexRouteImport } from './routes/_dashboard.cip-media.index'
 import { Route as DashboardCipMediaChannelRouteImport } from './routes/_dashboard.cip-media.$channel'
@@ -554,6 +555,12 @@ const RewardsSubmitRoute = RewardsSubmitRouteImport.update({
   path: '/rewards/submit',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DashboardApiDocumentationRoute =
+  DashboardApiDocumentationRouteImport.update({
+    id: '/api_/documentation',
+    path: '/api/documentation',
+    getParentRoute: () => DashboardRoute,
+  } as any)
 const DashboardAssetIdRoute = DashboardAssetIdRouteImport.update({
   id: '/asset/$id',
   path: '/asset/$id',
@@ -1167,6 +1174,7 @@ export interface FileRoutesByFullPath {
   '/rewards/submit': typeof RewardsSubmitRoute
   '/app/': typeof AppIndexRoute
   '/projects/': typeof ProjectsIndexRoute
+  '/api/documentation': typeof DashboardApiDocumentationRoute
   '/asset/$id': typeof DashboardAssetIdRoute
   '/cip-media/$channel': typeof DashboardCipMediaChannelRoute
   '/developers/$devId': typeof DashboardDevelopersDevIdRoute
@@ -1341,6 +1349,7 @@ export interface FileRoutesByTo {
   '/rewards/submit': typeof RewardsSubmitRoute
   '/app': typeof AppIndexRoute
   '/projects': typeof ProjectsIndexRoute
+  '/api/documentation': typeof DashboardApiDocumentationRoute
   '/asset/$id': typeof DashboardAssetIdRoute
   '/cip-media/$channel': typeof DashboardCipMediaChannelRoute
   '/developers/$devId': typeof DashboardDevelopersDevIdRoute
@@ -1518,6 +1527,7 @@ export interface FileRoutesById {
   '/rewards/submit': typeof RewardsSubmitRoute
   '/app/': typeof AppIndexRoute
   '/projects/': typeof ProjectsIndexRoute
+  '/_dashboard/api_/documentation': typeof DashboardApiDocumentationRoute
   '/_dashboard/asset/$id': typeof DashboardAssetIdRoute
   '/_dashboard/cip-media/$channel': typeof DashboardCipMediaChannelRoute
   '/_dashboard/developers/$devId': typeof DashboardDevelopersDevIdRoute
@@ -1695,6 +1705,7 @@ export interface FileRouteTypes {
     | '/rewards/submit'
     | '/app/'
     | '/projects/'
+    | '/api/documentation'
     | '/asset/$id'
     | '/cip-media/$channel'
     | '/developers/$devId'
@@ -1869,6 +1880,7 @@ export interface FileRouteTypes {
     | '/rewards/submit'
     | '/app'
     | '/projects'
+    | '/api/documentation'
     | '/asset/$id'
     | '/cip-media/$channel'
     | '/developers/$devId'
@@ -2045,6 +2057,7 @@ export interface FileRouteTypes {
     | '/rewards/submit'
     | '/app/'
     | '/projects/'
+    | '/_dashboard/api_/documentation'
     | '/_dashboard/asset/$id'
     | '/_dashboard/cip-media/$channel'
     | '/_dashboard/developers/$devId'
@@ -2779,6 +2792,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/rewards/submit'
       preLoaderRoute: typeof RewardsSubmitRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/_dashboard/api_/documentation': {
+      id: '/_dashboard/api_/documentation'
+      path: '/api/documentation'
+      fullPath: '/api/documentation'
+      preLoaderRoute: typeof DashboardApiDocumentationRouteImport
+      parentRoute: typeof DashboardRoute
     }
     '/_dashboard/asset/$id': {
       id: '/_dashboard/asset/$id'
@@ -3530,6 +3550,7 @@ interface DashboardRouteChildren {
   DashboardValidatorsRoute: typeof DashboardValidatorsRoute
   DashboardWikiRoute: typeof DashboardWikiRoute
   DashboardXDataRoute: typeof DashboardXDataRoute
+  DashboardApiDocumentationRoute: typeof DashboardApiDocumentationRoute
   DashboardAssetIdRoute: typeof DashboardAssetIdRoute
   DashboardCipMediaChannelRoute: typeof DashboardCipMediaChannelRoute
   DashboardDevelopersDevIdRoute: typeof DashboardDevelopersDevIdRoute
@@ -3589,6 +3610,7 @@ const DashboardRouteChildren: DashboardRouteChildren = {
   DashboardValidatorsRoute: DashboardValidatorsRoute,
   DashboardWikiRoute: DashboardWikiRoute,
   DashboardXDataRoute: DashboardXDataRoute,
+  DashboardApiDocumentationRoute: DashboardApiDocumentationRoute,
   DashboardAssetIdRoute: DashboardAssetIdRoute,
   DashboardCipMediaChannelRoute: DashboardCipMediaChannelRoute,
   DashboardDevelopersDevIdRoute: DashboardDevelopersDevIdRoute,

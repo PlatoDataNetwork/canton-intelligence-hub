@@ -34,3 +34,9 @@
 .ag-check{list-style:none!important;padding-left:0!important}
 .ag-check li::before{content:"☐ ";color:#e6ff6a}
 @media (max-width:760px){.ag-body{grid-template-columns:1fr;padding:12px}.ag-toc{position:static;flex-direction:row;flex-wrap:wrap}.ag-toc p{width:100%}.ag-md{padding:18px}}
+
+.ag-panel{display:flex;flex-direction:column;height:100%;min-height:0}
+.ag-page{max-width:1280px;margin:0 auto;padding:24px}
+.ag-page .ag-body{overflow:visible;padding:24px 0}
+.ag-page .ag-toc{top:72px}
+.ag-open{margin-left:auto;display:inline-flex;gap:4px;align-items:center;color:#e6ff6a;font-size:13px;margin-right:32px}

@@ -25,24 +25,30 @@ const TOC: Record<Tab, [string, string][]> = {
   deploy: [["deploy-overview", "Overview"], ["env", "Environment"], ["cron", "Scheduled sync"], ["vercel", "Vercel / Node"], ["worker", "Cloudflare Worker"], ["checklist", "Go-live checklist"]],
 };
 
-export function ApiGuide() {
+export function ApiDocsView({ page = false }: { page?: boolean }) {
   const [tab, setTab] = useState<Tab>("guide");
   const go = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+  return <div className={page ? "ag-page" : "ag-panel"}>
+    <header className="ag-top">
+      <div className="ag-crumb"><FileText size={16} /><span>canton-signals / api /</span><strong>README.md</strong>{!page && <Link to="/api/documentation" className="ag-open">Open as page <ExternalLink size={13} /></Link>}</div>
+      <nav className="ag-tabs" role="tablist">{TABS.map(([id, label, Icon]) => <button key={id} role="tab" aria-selected={tab === id} className={tab === id ? "on" : ""} onClick={() => setTab(id)}><Icon size={15} />{label}</button>)}</nav>
+    </header>
+    <div className="ag-body">
+      <aside className="ag-toc"><p>On this page</p>{TOC[tab].map(([id, l]) => <button key={id} onClick={() => go(id)}>{l}</button>)}
+        <Link to="/api-docs" className="ag-full">Full API Docs <ExternalLink size={13} /></Link></aside>
+      <article className="ag-md">{tab === "guide" ? <Guide /> : tab === "reference" ? <Reference /> : <Deploy />}</article>
+    </div>
+  </div>;
+}
+
+export function ApiGuide() {
   return <div className="ag-actions">
     <Sheet>
       <SheetTrigger asChild><Button variant="outline" size="sm"><BookOpen />Documentation</Button></SheetTrigger>
       <SheetContent side="right" className="ag-sheet">
-        <header className="ag-top">
-          <div className="ag-crumb"><FileText size={16} /><span>canton-signals / api /</span><strong>README.md</strong></div>
-          <SheetTitle className="sr-only">Canton Signals API documentation</SheetTitle>
-          <SheetDescription className="sr-only">Instructions, endpoint reference and deployment guide.</SheetDescription>
-          <nav className="ag-tabs" role="tablist">{TABS.map(([id, label, Icon]) => <button key={id} role="tab" aria-selected={tab === id} className={tab === id ? "on" : ""} onClick={() => setTab(id)}><Icon size={15} />{label}</button>)}</nav>
-        </header>
-        <div className="ag-body">
-          <aside className="ag-toc"><p>On this page</p>{TOC[tab].map(([id, l]) => <button key={id} onClick={() => go(id)}>{l}</button>)}
-            <Link to="/api-docs" className="ag-full">Full API Docs <ExternalLink size={13} /></Link></aside>
-          <article className="ag-md">{tab === "guide" ? <Guide /> : tab === "reference" ? <Reference /> : <Deploy />}</article>
-        </div>
+        <SheetTitle className="sr-only">Canton Signals API documentation</SheetTitle>
+        <SheetDescription className="sr-only">Instructions, endpoint reference and deployment guide.</SheetDescription>
+        <ApiDocsView />
       </SheetContent>
     </Sheet>
     <Button variant="ghost" size="sm" asChild><Link to="/api-docs"><FileText />API Docs</Link></Button>

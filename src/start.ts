@@ -1,6 +1,6 @@
 import { createStart, createCsrfMiddleware, createMiddleware } from "@tanstack/react-start";
 
-import { apiBoundary } from "./lib/public-api/boundary";
+import { apiBoundary, isApiHtmlPage } from "./lib/public-api/boundary";
 import { apiError } from "./lib/public-api/core";
 
 import { renderErrorPage } from "./lib/error-page";
@@ -9,7 +9,7 @@ const errorMiddleware = createMiddleware().server(async ({ next, request }) => {
   try {
     return await next();
   } catch (error) {
-    if (new URL(request.url).pathname.startsWith("/api/")) return apiError(500, "server_error");
+    if (new URL(request.url).pathname.startsWith("/api/") && !isApiHtmlPage(new URL(request.url).pathname)) return apiError(500, "server_error");
     if (error != null && typeof error === "object" && "statusCode" in error) {
       throw error;
     }
@@ -25,7 +25,7 @@ const apiBoundaryMiddleware = createMiddleware().server(async ({ next, request }
   const denied = apiBoundary(request);
   if (denied) return denied;
   const result = await next();
-  if (new URL(request.url).pathname.startsWith("/api/") && result.response.headers.get("content-type")?.includes("text/html")) {
+  if (new URL(request.url).pathname.startsWith("/api/") && !isApiHtmlPage(new URL(request.url).pathname) && result.response.headers.get("content-type")?.includes("text/html")) {
     return { ...result, response: apiError(500, "server_error") };
   }
   return result;

@@ -8,10 +8,13 @@ export function apiMethods(path: string): readonly string[] | undefined {
   });
   return found?.methods;
 }
+/** Website pages that intentionally live under /api/ and render HTML. */
+export const API_HTML_PAGES = new Set(["/api/documentation"]);
+export const isApiHtmlPage = (path: string) => API_HTML_PAGES.has(path.replace(/\/$/, ""));
 /** Run before the website catch-all; /api can never be an HTML navigation. */
 export function apiBoundary(request: Request): Response | null {
   const path = new URL(request.url).pathname;
-  if (!path.startsWith("/api/")) return null;
+  if (!path.startsWith("/api/") || isApiHtmlPage(path)) return null;
   const methods = apiMethods(path);
   if (!methods) return apiError(404, "not_found");
   if (!methods.includes(request.method)) return apiError(405, "method_not_allowed", undefined, { Allow: methods.join(", ") });
