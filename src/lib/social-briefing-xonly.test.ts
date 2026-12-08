@@ -15,3 +15,17 @@ describe("X posting rules", () => {
     expect(briefingRows(rows, now, used).map((r) => r.url)).toEqual(["https://s.example/3"]);
   });
 });
+
+import { formatBriefingPost, X_BRIEFING_HEADLINES } from "./social-briefing";
+import { xLength, xPostParts } from "./social-x";
+describe("X briefing format", () => {
+  it("posts three stories, each with headline, summary and link, within 280 characters", () => {
+    const now = new Date("2026-12-08T14:00:00Z");
+    const rows = [1, 2, 3, 4].map((i) => ({ url: `https://s.example/${i}`, title: `Bank ${i} launches tokenized deposits on Canton Network`, description: `Bank ${i} said the pilot settles deposits on-chain for institutional clients. More detail follows here.`, source_type: "web", published_at: new Date(now.getTime() - i * 60_000).toISOString() }));
+    const pick = briefingRows(rows, now, new Set(), X_BRIEFING_HEADLINES);
+    expect(pick).toHaveLength(3);
+    const parts = xPostParts(formatBriefingPost(pick, now, "x"));
+    expect(parts).toHaveLength(3);
+    for (const p of parts) { expect(p).toMatch(/settles deposits on-chain/); expect(p).toMatch(/https:\/\/canton\.w3ai\.io\/feed\//); expect(xLength(p)).toBeLessThanOrEqual(280); }
+  });
+});

@@ -27,8 +27,14 @@ export function xPostParts(text: string): string[] {
     const lines = block.split("\n");
     const title = lines[0] ?? "";
     const url = lines[1] ?? "";
+    const summary = (lines[2] ?? "").trim();
     if (!url.startsWith("https://canton.w3ai.io/feed/")) throw new Error("Invalid briefing article URL");
     const tags = socialHashtags(title);
-    return `${head}\n\n${xFit(title, 280 - xLength(head) - 23 - xLength(tags) - 6)}\n\n${url}\n\n${tags}`;
+    // X counts every link as 23 characters (it shows it shortened); headline first, summary fills the rest.
+    const room = 280 - xLength(head) - 23 - xLength(tags) - 8;
+    const t = xFit(title, Math.min(room, 140));
+    const left = room - xLength(t);
+    const sum = summary && left > 30 ? xFit(summary, left) : "";
+    return [head, t, sum, url, tags].filter(Boolean).join("\n\n");
   });
 }

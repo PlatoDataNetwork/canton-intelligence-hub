@@ -7,6 +7,8 @@ import { socialHashtags } from "./social-hashtags";
 export const SITE = "https://canton.w3ai.io";
 export const SIGNALS_PER_RUN = 4;
 export const BRIEFING_HEADLINES = 6;
+/** X briefing threads carry three stories, each with headline, summary and link. */
+export const X_BRIEFING_HEADLINES = 3;
 export type Channel = "telegram" | "linkedin" | "x" | "x_canton" | "x_infiniti" | "facebook";
 /** Both X accounts (@infinitimarkets and @CantonSignals) share X formatting and rules. */
 export const isXChannel = (c: Channel) => c === "x" || c === "x_canton" || c === "x_infiniti";
@@ -41,9 +43,9 @@ export function pickSignals(rows: FeedRow[], posted: Set<string>, n = SIGNALS_PE
 }
 
 /** Six newest articles from the past hour. */
-export function briefingRows(rows: FeedRow[], now: Date, used: Set<string> = new Set()): FeedRow[] {
+export function briefingRows(rows: FeedRow[], now: Date, used: Set<string> = new Set(), n = BRIEFING_HEADLINES): FeedRow[] {
   const from = now.getTime() - 3600_000;
-  return pickSignals(rows.filter((r) => { const t = Date.parse(r.published_at ?? ""); return t > from && t <= now.getTime(); }), used, BRIEFING_HEADLINES);
+  return pickSignals(rows.filter((r) => { const t = Date.parse(r.published_at ?? ""); return t > from && t <= now.getTime(); }), used, n);
 }
 
 export function formatSignalPost(r: FeedRow, at: Date, channel: Channel): string {
@@ -61,7 +63,8 @@ export function formatSignalPost(r: FeedRow, at: Date, channel: Channel): string
 export function formatBriefingPost(rows: FeedRow[], at: Date, channel: Channel): string {
   const head = `Canton Briefings >> ${feedStamp(at.toISOString())}`;
   // X sends this complete briefing as a six-headline reply thread.
-  return `${head}\n\n${rows.map((r, i) => `${i + 1}. ${r.title.trim()}\n${articleUrl(r.title)}`).join("\n\n")}\n\nAll signals: ${SITE}/feed\n\n${socialHashtags(rows.map((r) => `${r.title} ${r.description}`).join(" "))}`;
+  const x = isXChannel(channel);
+  return `${head}\n\n${rows.map((r, i) => `${i + 1}. ${r.title.trim()}\n${articleUrl(r.title)}${x ? `\n${summarySentence(r.description)}` : ""}`).join("\n\n")}\n\nAll signals: ${SITE}/feed\n\n${socialHashtags(rows.map((r) => `${r.title} ${r.description}`).join(" "))}`;
 }
 
 /** Trade posting on X is paused: trading/price/market stories never go to X; other channels are unaffected. */

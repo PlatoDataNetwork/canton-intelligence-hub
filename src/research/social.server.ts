@@ -2,7 +2,7 @@
    "Canton Signals" posts on X); Telegram/LinkedIn also get up to 4 single signals and an hourly briefing. Bounded, single-flight, deduplicated per channel in social_posts; a channel that rejects its
    credentials is paused until it is reconnected. No AI is used: copy comes from the published feed. */
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
-import { briefingRows, briefingSlotKey, isXChannel, postsSignals, usedUrls, formatBriefingPost, formatSignalPost, pickSignals, rowsForChannel, type Channel, type FeedRow } from "@/lib/social-briefing";
+import { briefingRows, briefingSlotKey, isXChannel, postsSignals, usedUrls, X_BRIEFING_HEADLINES, formatBriefingPost, formatSignalPost, pickSignals, rowsForChannel, type Channel, type FeedRow } from "@/lib/social-briefing";
 import { socialBriefingImage } from "@/lib/social-media";
 import { createXPublisher } from "./social-x.server";
 import { xBearer } from "./x-oauth2.server";
@@ -98,7 +98,7 @@ export async function runSocial(now = new Date(), onlyChannel?: Channel) {
     // Never repeat a story this account already carried in any format (briefing or single post).
     const { data: prior } = await db.from("social_posts").select("kind,dedupe_key,item_urls").eq("channel", channel).in("status", ["sent", "pending"]).gte("created_at", new Date(now.getTime() - 3 * 86400_000).toISOString());
     const used = usedUrls(prior ?? []);
-    const brief = briefingRows(rows, now, used);
+    const brief = briefingRows(rows, now, used, isXChannel(channel) ? X_BRIEFING_HEADLINES : undefined);
     const tally = (result[channel] = { sent: 0, failed: 0 });
     const jobs: { kind: "signal" | "briefing"; key: string; urls: string[]; text: string }[] = [];
     // Briefing first: it is the post every account must get this slot.
