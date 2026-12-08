@@ -4,8 +4,8 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
    registry company and persist locally so each visit builds on earlier scans. */
 (() => {
   /* canton.w3ai.io (Vercel) has no backend keys, so stories come from the Lovable deployment there. */
-  const API_BASE = /(^|\.)w3ai\.io$/.test(location.hostname) ? 'https://canton-ecosystem-compass.lovable.app' : '';
-  const ARTICLE_API = /(^|\.)w3ai\.io$/.test(location.hostname) ? 'https://canton-ecosystem-compass.lovable.app/api/public/canton-article' : '/api/public/canton-article';
+  const API_BASE = /(^|\.)w3ai\.io$/.test(location.hostname) ? 'https://project--0010867a-6723-40dc-979c-6835a3042bf7.lovable.app' : '';
+  const ARTICLE_API = /(^|\.)w3ai\.io$/.test(location.hostname) ? 'https://project--0010867a-6723-40dc-979c-6835a3042bf7.lovable.app/api/public/canton-article' : '/api/public/canton-article';
   const CACHE_KEY = 'ci-canton-feed-ready-v2', ARTICLE_CACHE_KEY = 'ci-canton-articles-ready-v3', VIEW_KEY = 'ci-canton-feed-view';
   let C = null, root = null, controller = null, articleController = null, articleFor = '';
   let newsController = null, newsFor = '';

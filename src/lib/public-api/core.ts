@@ -42,7 +42,7 @@ export function readKey(request: Request): string | null {
 
 // External hosts (e.g. the Vercel mirror at canton.w3ai.io) have no privileged backend key,
 // so key issuance and key checks are forwarded to the Lovable deployment that does.
-const HOME = "https://canton-ecosystem-compass.lovable.app";
+const HOME = "https://project--0010867a-6723-40dc-979c-6835a3042bf7.lovable.app"; // stable across project renames
 export async function forwardIfExternal(request: Request): Promise<Response | null> {
   if (process.env["SUPABASE_SERVICE_ROLE_KEY"]) return null;
   const u = new URL(request.url);

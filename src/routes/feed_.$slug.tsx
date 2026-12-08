@@ -12,7 +12,7 @@ type Item = IntelItem;
 type Article = IntelArticle;
 export { inline };
 
-const articleApi = () => (/(^|\.)w3ai\.io$/.test(location.hostname) ? "https://canton-ecosystem-compass.lovable.app" : "") + "/api/public/canton-article";
+const articleApi = () => (/(^|\.)w3ai\.io$/.test(location.hostname) ? "https://project--0010867a-6723-40dc-979c-6835a3042bf7.lovable.app" : "") + "/api/public/canton-article";
 const title = (s: string) => s.replace(/-/g, " ").replace(/^\w/, (c) => c.toUpperCase());
 
 const SITE = "https://canton.w3ai.io";

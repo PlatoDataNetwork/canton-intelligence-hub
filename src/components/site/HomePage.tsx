@@ -8,7 +8,7 @@ import siteStats from '../../../public/canton/data/site-stats.json';
 import { HOME_FAQ, HOME_MODIFIED } from "./home-geo";
 
 // Absolute: external hosts (canton.w3ai.io) proxy pages but not the asset path.
-export const HERO_URL = `https://canton-ecosystem-compass.lovable.app${hero.url}`;
+export const HERO_URL = `https://project--0010867a-6723-40dc-979c-6835a3042bf7.lovable.app${hero.url}`;
 const HOME = homeImages as ImageCatalog;
 export const DESKTOP_HERO = responsiveSource(HOME['/home-background'], '100vw', HERO_URL);
 export const MOBILE_HERO = responsiveSource(HOME['/home-background-mobile'], '100vw', HERO_URL);

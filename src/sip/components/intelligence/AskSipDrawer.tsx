@@ -29,7 +29,7 @@ import {
 } from "@/sip/lib/sipIndex";
 import { supabase } from "@/sip/sb";
 import { scrubSentimentBlob } from "@/sip/lib/scrubSentimentBlob";
-import sipIcon__a from "@/sip/assets/sip-flower.png.asset.json"; const sipIconUrl = "https://canton-ecosystem-compass.lovable.app" + sipIcon__a.url; // asset path does not exist on canton.w3ai.io
+import sipIcon__a from "@/sip/assets/sip-flower.png.asset.json"; const sipIconUrl = "https://project--0010867a-6723-40dc-979c-6835a3042bf7.lovable.app" + sipIcon__a.url; // asset path does not exist on canton.w3ai.io
 
 export type AskSipArticle = {
   url: string;

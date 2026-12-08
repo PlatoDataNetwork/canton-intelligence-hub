@@ -9,7 +9,7 @@ export type Article = { markdown: string; sourceUrl?: string; author?: string; t
 export const SNAP = SNAPSHOT as Item[];
 export const KIND: Record<string, string> = { github: "GitHub", muse: "Canton Briefing", search: "News", site: "Website" };
 export const findStory = (slug: string) => SNAP.find((i) => feedSlug(i.title || "") === slug) ?? null;
-export const articleApi = () => (/(^|\.)w3ai\.io$/.test(location.hostname) ? "https://canton-ecosystem-compass.lovable.app" : "") + "/api/public/canton-article";
+export const articleApi = () => (/(^|\.)w3ai\.io$/.test(location.hostname) ? "https://project--0010867a-6723-40dc-979c-6835a3042bf7.lovable.app" : "") + "/api/public/canton-article";
 export const fmt = (d: string | null) => (d ? new Date(d).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" }) : "Date unavailable");
 
 export function topicOf(i: Item) {

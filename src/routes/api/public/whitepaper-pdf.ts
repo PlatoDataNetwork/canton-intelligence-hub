@@ -14,7 +14,7 @@ const EXTRA: Record<string, { path: string; name: string }> = { "cantonsignals-d
    the current site's own URL. Only slugs listed in the generated map are
    servable, so this can never be pointed at an arbitrary address. */
 
-const HOST = "https://canton-ecosystem-compass.lovable.app";
+const HOST = "https://project--0010867a-6723-40dc-979c-6835a3042bf7.lovable.app";
 // The asset host rejects non-browser user agents, so ask like a browser does.
 const UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36";
 

@@ -19,7 +19,7 @@ export const Route = createFileRoute("/")({
     ],
     scripts: [{ type: "application/ld+json", children: JSON.stringify(HOME_SCHEMA) }],
     links: [
-      { rel: "preconnect", href: "https://canton-ecosystem-compass.lovable.app" },
+      { rel: "preconnect", href: "https://project--0010867a-6723-40dc-979c-6835a3042bf7.lovable.app" },
       { rel: "alternate", hrefLang: "en", href: HOME_URL },
       { rel: "alternate", hrefLang: "x-default", href: HOME_URL },
       { rel: "alternate", type: "application/json", title: "Canton Signals AI agent tools", href: "/.well-known/webmcp.json" },

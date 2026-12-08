@@ -24,7 +24,7 @@ import { Card, CardContent } from "@/sip/components/ui/card";
 import { Badge } from "@/sip/components/ui/badge";
 import { Button } from "@/sip/components/ui/button";
 import AskSipDrawer, { type AskSipArticle } from "@/sip/components/intelligence/AskSipDrawer";
-import sipIconUrl__a from "@/sip/assets/sip-flower.png.asset.json"; const sipIconUrl = "https://canton-ecosystem-compass.lovable.app" + sipIconUrl__a.url; // asset path does not exist on canton.w3ai.io
+import sipIconUrl__a from "@/sip/assets/sip-flower.png.asset.json"; const sipIconUrl = "https://project--0010867a-6723-40dc-979c-6835a3042bf7.lovable.app" + sipIconUrl__a.url; // asset path does not exist on canton.w3ai.io
 const saylorHero = "/canton/img/cip/saylor-2028-hero.webp";
 const sipLogoThumb = "/canton/img/cip/sip-logo-thumbnail.webp";
 

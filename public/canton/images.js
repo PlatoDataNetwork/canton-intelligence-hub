@@ -2,7 +2,7 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
 /* Responsive images shared by the classic dashboard and its native host. */
 (function () {
   const catalog = window.CantonImageCatalog || {};
-  const host = 'https://canton-ecosystem-compass.lovable.app';
+  const host = 'https://project--0010867a-6723-40dc-979c-6835a3042bf7.lovable.app';
   const escape = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
   const key = src => {
     try { const u = new URL(src, location.origin); return u.pathname.startsWith('/__l5e/') || u.origin === location.origin ? u.pathname : src; }
