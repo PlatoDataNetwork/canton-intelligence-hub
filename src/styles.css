@@ -112,6 +112,7 @@
 }
 
 :root {
+  --heading-letter-spacing: 0;
   --rd-background: var(--overview-background);
   --rd-foreground: var(--overview-foreground);
   --rd-muted: var(--overview-muted);
@@ -358,7 +359,7 @@ html[data-theme=light] *::-webkit-scrollbar-thumb { background: #d2d2ca; border-
 .brand-mark { display: inline-flex; align-items: center; gap: 6px; flex: none; }
 .brand-orb { display: block; flex: none; animation: brandOrbPulse 4.5s ease-in-out infinite; }
 .brand-orb-petals { mix-blend-mode: screen; }
-.brand-name { display: inline-flex; gap: 0; font: 700 20px/1 Inter, system-ui, sans-serif; letter-spacing: -.015em; white-space: nowrap; }
+.brand-name { display: inline-flex; gap: 0; font: 700 20px/1 Inter, system-ui, sans-serif; letter-spacing: var(--heading-letter-spacing); white-space: nowrap; }
 .brand-name b, .brand-name i { font-weight: 700; }
 .brand-name i { font-style: normal; }
 @keyframes brandOrbPulse {
@@ -1009,3 +1010,12 @@ html[data-theme=light] .api-docs-content { --s-lime: var(--s-ink); --s-accent: v
 .site-search-slot .pb-btn:hover { border-color: var(--s-lime); background: transparent; }
 html[data-theme=light] .site-search-slot .pb-btn:hover { border-color: var(--s-accent); }
 @media (max-width: 640px) { .site-search-slot { display: none; } }
+
+/* Page/hero titles share the wordmark's natural tracking across native,
+   imported and legacy content, regardless of local title styles. */
+h1, .site-h1, .site-h2 {
+  letter-spacing: var(--heading-letter-spacing) !important;
+}
+h1 *, .site-h1 *, .site-h2 *, .brand-name * {
+  letter-spacing: inherit !important;
+}
