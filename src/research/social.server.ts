@@ -1,9 +1,8 @@
-/* Social publisher: every 15 minutes posts up to 4 new article signals ("Canton Signals") to each
-   connected channel, and at the top of each hour a "Canton Briefings" post of 6 headlines from the past
-   hour. Bounded, single-flight, deduplicated per channel in social_posts; a channel that rejects its
+/* Social publisher: at :00 and :30 each X account gets one "Canton Briefings" thread (no single
+   "Canton Signals" posts on X); Telegram/LinkedIn also get up to 4 single signals and an hourly briefing. Bounded, single-flight, deduplicated per channel in social_posts; a channel that rejects its
    credentials is paused until it is reconnected. No AI is used: copy comes from the published feed. */
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
-import { briefingRows, briefingSlotKey, isXChannel, formatBriefingPost, formatSignalPost, pickSignals, rowsForChannel, type Channel, type FeedRow } from "@/lib/social-briefing";
+import { briefingRows, briefingSlotKey, isXChannel, postsSignals, usedUrls, formatBriefingPost, formatSignalPost, pickSignals, rowsForChannel, type Channel, type FeedRow } from "@/lib/social-briefing";
 import { socialBriefingImage } from "@/lib/social-media";
 import { createXPublisher } from "./social-x.server";
 import { xBearer } from "./x-oauth2.server";
@@ -93,23 +92,23 @@ export async function runSocial(now = new Date(), onlyChannel?: Channel) {
   // channel+kind+key claim gives each account exactly one briefing per slot, even on retries/overlaps.
   const slotKey = briefingSlotKey(now);
   
-  for (const [channel, send] of channels) {
+  // Channels run side by side so one slow account cannot use up the run and starve the others.
+  await Promise.all(channels.map(async ([channel, send]) => {
     const rows = rowsForChannel(feed, channel);
-    // Never repeat a story this account already carried in an earlier briefing.
-    const { data: prior } = await db.from("social_posts").select("item_urls").eq("channel", channel).eq("kind", "briefing").eq("status", "sent").gte("created_at", new Date(now.getTime() - 12 * 3600_000).toISOString());
-    const used = new Set<string>((prior ?? []).flatMap((p: { item_urls: string[] | null }) => p.item_urls ?? []));
+    // Never repeat a story this account already carried in any format (briefing or single post).
+    const { data: prior } = await db.from("social_posts").select("kind,dedupe_key,item_urls").eq("channel", channel).in("status", ["sent", "pending"]).gte("created_at", new Date(now.getTime() - 3 * 86400_000).toISOString());
+    const used = usedUrls(prior ?? []);
     const brief = briefingRows(rows, now, used);
     const tally = (result[channel] = { sent: 0, failed: 0 });
-    const { data: done } = await db.from("social_posts").select("dedupe_key").eq("channel", channel).eq("kind", "signal").gte("created_at", new Date(now.getTime() - 3 * 86400_000).toISOString());
-    const posted = new Set<string>((done ?? []).map((d: { dedupe_key: string }) => d.dedupe_key));
-    const jobs: { kind: "signal" | "briefing"; key: string; urls: string[]; text: string }[] = (channel === "x_infiniti" ? [] : pickSignals(rows, posted)).map((r) => ({ kind: "signal", key: r.url, urls: [r.url], text: formatSignalPost(r, now, channel) }));
+    const jobs: { kind: "signal" | "briefing"; key: string; urls: string[]; text: string }[] = [];
+    // Briefing first: it is the post every account must get this slot.
     if (brief.length) jobs.push({ kind: "briefing", key: isXChannel(channel) ? slotKey : now.toISOString().slice(0, 13), urls: brief.map((r) => r.url), text: formatBriefingPost(brief, now, channel) });
+    if (postsSignals(channel)) for (const r of pickSignals(rows, new Set([...used, ...brief.map((b) => b.url)]))) jobs.push({ kind: "signal", key: r.url, urls: [r.url], text: formatSignalPost(r, now, channel) });
     for (const job of jobs) {
-      const image = socialBriefingImage(seq);
+      const image = socialBriefingImage(seq++);
       // Claim first: the unique key makes a second run skip this post instead of duplicating it.
       const { data: claim } = await db.from("social_posts").insert({ channel, kind: job.kind, dedupe_key: job.key, item_urls: job.urls, body: job.text, image_id: image.id }).select("id").maybeSingle();
       if (!claim) continue;
-      seq++;
       try {
         const id = await send(job.text, MEDIA_HOST + image.asset.url);
         await db.from("social_posts").update({ status: "sent", platform_post_id: id, posted_at: new Date().toISOString() }).eq("id", claim.id);
@@ -124,7 +123,7 @@ export async function runSocial(now = new Date(), onlyChannel?: Channel) {
         if (status === 429) break;
       }
     }
-  }
+  }));
   const out = { channels: result, paused };
   await save({ lockUntil: 0, paused, seq, lastRun: now.toISOString(), lastResult: out });
   return out;

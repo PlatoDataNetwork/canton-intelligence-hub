@@ -12,6 +12,11 @@ export type Channel = "telegram" | "linkedin" | "x" | "x_canton" | "x_infiniti" 
 export const isXChannel = (c: Channel) => c === "x" || c === "x_canton" || c === "x_infiniti";
 /** Half-hour briefing slot (UTC ISO minute floored to :00 or :30), e.g. "2026-12-08T11:30". */
 export const briefingSlotKey = (now: Date) => { const d = new Date(now); d.setUTCSeconds(0, 0); d.setUTCMinutes(d.getUTCMinutes() < 30 ? 0 : 30); return d.toISOString().slice(0, 16); };
+/** X accounts get only the "Canton Briefings" thread; single "Canton Signals" posts stay on Telegram/LinkedIn. */
+export const postsSignals = (c: Channel) => !isXChannel(c);
+/** Every story URL an account already carried, in any format (signal or briefing), so nothing repeats. */
+export const usedUrls = (posts: { item_urls?: string[] | null; dedupe_key?: string | null; kind?: string | null }[]) =>
+  new Set<string>(posts.flatMap((p) => [...(p.item_urls ?? []), ...(p.kind === "signal" && p.dedupe_key ? [p.dedupe_key] : [])]));
 export type FeedRow = { url: string; title: string; description: string; source_type: string; published_at: string | null };
 
 export const articleUrl = (title: string) => `${SITE}/feed/${feedSlug(title)}`;
