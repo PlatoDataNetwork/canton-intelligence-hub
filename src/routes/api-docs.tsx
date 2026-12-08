@@ -8,6 +8,7 @@ import { apiOperations } from "@/lib/public-api/openapi";
 import { SnapshotFreshness } from "@/components/site/SnapshotFreshness";
 import { API_ERRORS } from "@/lib/public-api/errors";
 import { Button } from "@/components/ui/button";
+import { SimpleApi } from "@/components/site/v3/SimpleApi";
 
 export const Route = createFileRoute("/api-docs")({
   head: () => ({
@@ -32,9 +33,9 @@ const TOOLS = [
   ["dataset_metadata", "Snapshot time, record counts, categories, license and evidence statuses.", "—"],
 ];
 
-type ApiVersion = "v1" | "v2";
+type ApiVersion = "v1" | "v2" | "v3";
 
-function versionedEndpoints(v: ApiVersion): [string, string, string][] {
+function versionedEndpoints(v: "v1" | "v2"): [string, string, string][] {
   return apiOperations(v).map(operation => [operation.method, operation.path, operation.description ?? operation.summary]);
 }
 
@@ -56,7 +57,7 @@ export function ApiDocs({ app = false }: { app?: boolean }) {
   const [version, setVersion] = useState<ApiVersion>("v2");
   useEffect(() => {
     const q = new URLSearchParams(window.location.search).get("v");
-    if (q === "v1" || q === "v2") setVersion(q);
+    if (q === "v1" || q === "v2" || q === "v3") setVersion(q);
   }, []);
   function pickVersion(next: ApiVersion) {
     setVersion(next);
@@ -65,7 +66,8 @@ export function ApiDocs({ app = false }: { app?: boolean }) {
     history.replaceState(history.state, "", url.pathname + url.search + url.hash);
   }
   const Wrap = app ? TerminalDocsLayout : SiteLayout;
-  const isV2 = version === "v2";
+  const dv: "v1" | "v2" = version === "v1" ? "v1" : "v2";
+  const isV2 = dv === "v2";
   return (
     <Wrap>
       <div className="api-docs-content">
@@ -87,25 +89,26 @@ export function ApiDocs({ app = false }: { app?: boolean }) {
         <dl className="api-connection-details">
           <div><dt>Base address</dt><dd><code>https://canton.w3ai.io/api/public</code></dd></div>
           <div><dt>Authentication</dt><dd>Send your key in <code>x-api-key</code> or <code>Authorization: Bearer</code>.</dd></div>
-          <div><dt>Specification</dt><dd><a href={`/api/public/${version}/openapi.json`}>OpenAPI 3.1 · {version}</a></dd></div>
+          <div><dt>Specification</dt><dd><a href={`/api/public/${dv}/openapi.json`}>OpenAPI 3.1 · {dv}</a></dd></div>
         </dl>
         <p className="api-response-note">Standard JSON responses include ETags and remaining-quota headers. Send <code>If-None-Match</code> to reuse unchanged responses with a 304. Export files use separate download headers and validate non-revoked keys without consuming standard quotas. Anonymous IP rate limits are not configured.</p>
         <SnapshotFreshness />
       </section>
 
+      {version === "v3" ? <SimpleApi /> : <>
       <DocsJumpBar version={version} onVersionChange={pickVersion} app={app} />
-      <ApiKeyProfile version={version} />
+      <ApiKeyProfile version={dv} />
 
-      <FirstSteps version={version} />
+      <FirstSteps version={dv} />
 
       <section className="site-sec" id="rest-api" style={{ paddingTop: 20 }}>
-        <div className="site-eyebrow">REST API · {version}</div>
-        <EndpointList key={version} docs={versionedEndpoints(version)} version={version} />
+        <div className="site-eyebrow">REST API · {dv}</div>
+        <EndpointList key={dv} docs={versionedEndpoints(dv)} version={dv} />
         <div className="site-code">
-          {`curl -s https://canton.w3ai.io/api/public/${version}/projects?category=wallet \\
+          {`curl -s https://canton.w3ai.io/api/public/${dv}/projects?category=wallet \\
   -H 'x-api-key: csk_your_key_here'
 
-curl -s https://canton.w3ai.io/api/public/${version}/projects/digital-asset/activity?period=90d \\
+curl -s https://canton.w3ai.io/api/public/${dv}/projects/digital-asset/activity?period=90d \\
   -H 'x-api-key: csk_your_key_here'${isV2 ? `
 
 curl -s 'https://canton.w3ai.io/api/public/v2/export/data.rss?silos=signals,registry&limit=25' \\
@@ -118,7 +121,7 @@ curl -s 'https://canton.w3ai.io/api/public/v2/signals/download/data.rss?q=Canton
   -H 'x-api-key: csk_your_key_here' -o signals.rss` : ""}
 
 // JavaScript
-const res = await fetch("https://canton.w3ai.io/api/public/${version}/changes?since=2026-11-01T00:00:00Z", {
+const res = await fetch("https://canton.w3ai.io/api/public/${dv}/changes?since=2026-11-01T00:00:00Z", {
   headers: { "x-api-key": process.env.CANTON_API_KEY },
 });`}
         </div>
@@ -209,13 +212,14 @@ curl -s -X POST https://canton.w3ai.io/api/public/analyst-chat \\
           <a href="/disclaimer" className="site-btn ghost">Read the disclaimer</a>
         </div>
       </section>
+      </>}
       </div>
     </Wrap>
   );
 }
 
 /** First steps: get a free key, then send it with your first request. */
-function FirstSteps({ version }: { version: ApiVersion }) {
+function FirstSteps({ version }: { version: "v1" | "v2" }) {
   const saved = useSavedKey();
   const [state, setState] = useState<{ busy?: boolean; key?: string; err?: string }>({});
   const [show, setShow] = useState(false);
@@ -398,7 +402,7 @@ function VersionSwitcher({
         API version
       </span>
       <div className="api-ver-seg" role="group" aria-label="Switch API version">
-        {(["v2", "v1"] as ApiVersion[]).map((v) => (
+        {(["v3", "v2", "v1"] as ApiVersion[]).map((v) => (
           <Button
             variant="ghost"
             key={v}
@@ -409,7 +413,7 @@ function VersionSwitcher({
             onClick={() => onChange(v)}
           >
             {v}
-            <small>{v === "v2" ? "Latest" : "Legacy"}</small>
+            <small>{v === "v3" ? "Simple" : v === "v2" ? "Latest" : "Legacy"}</small>
           </Button>
         ))}
       </div>
