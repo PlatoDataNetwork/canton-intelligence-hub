@@ -4,14 +4,13 @@ import "@/components/dashboard/deck.css";
 import { LiveSlide, useDeckStats, type LiveKind } from "@/components/dashboard/DeckLive";
 import deckImages from '../../public/media/deck.json';
 import { ResponsiveImage } from '@/components/ResponsiveImage';
-import { imageKey, responsiveSource, type ImageCatalog } from '@/lib/responsive-image';
+import { assetUrl, imageKey, responsiveSource, type ImageCatalog } from '@/lib/responsive-image';
 
-/* Slide pictures live on the Lovable asset host; canton.w3ai.io (Vercel) has no /__l5e/ path and returned HTML for them, so always load them absolutely. */
-const ASSET_HOST = "https://canton-ecosystem-compass.lovable.app";
+/* Same-origin assets work in preview and through the custom-domain asset rewrite. */
 const DECK_IMAGES = deckImages as ImageCatalog;
 const SLIDE_SIZES = '(max-width: 720px) calc(100vw - 32px), (max-width: 1500px) calc(100vw - 300px), 1200px';
 const imgs = Object.entries(import.meta.glob("@/assets/deck-v2/s-*.jpg.asset.json", { eager: true, import: "default" }) as Record<string, { url: string }>)
-  .sort(([a], [b]) => a.localeCompare(b)).map(([, v]) => ASSET_HOST + v.url);
+  .sort(([a], [b]) => a.localeCompare(b)).map(([, v]) => assetUrl(v.url));
 
 
 /** Picture slides that carry no figures; every slide with numbers is rendered live from current site data so it never goes stale. */
