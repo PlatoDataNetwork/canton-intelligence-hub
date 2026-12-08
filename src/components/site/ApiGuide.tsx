@@ -35,7 +35,7 @@ export function ApiDocsView({ page = false }: { page?: boolean }) {
     </header>
     <div className="ag-body">
       <aside className="ag-toc"><p>On this page</p>{TOC[tab].map(([id, l]) => <button key={id} onClick={() => go(id)}>{l}</button>)}
-        <Link to="/api-docs" className="ag-full">Full API Docs <ExternalLink size={13} /></Link></aside>
+        <Link to="/api" className="ag-full">Full API Docs <ExternalLink size={13} /></Link></aside>
       <article className="ag-md">{tab === "guide" ? <Guide /> : tab === "reference" ? <Reference /> : <Deploy />}</article>
     </div>
   </div>;
@@ -51,7 +51,7 @@ export function ApiGuide() {
         <ApiDocsView />
       </SheetContent>
     </Sheet>
-    <Button variant="ghost" size="sm" asChild><Link to="/api-docs"><FileText />API Docs</Link></Button>
+    <Button variant="ghost" size="sm" asChild><Link to="/api"><FileText />API Docs</Link></Button>
   </div>;
 }
 

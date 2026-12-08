@@ -14,5 +14,5 @@ export const MAIN_MENU_LINKS = [
 
 export const MENU_TRAY_LINKS = [
   { to: "/developers", label: "Developers" },
-  { to: "/api-docs", label: "API" },
+  { to: "/api", label: "API" },
 ] as const;

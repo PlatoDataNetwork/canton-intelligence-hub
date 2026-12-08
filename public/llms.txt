@@ -34,7 +34,7 @@ Updated: 2026-12-06. Every article links back to its original source. Correction
 
 ## API
 
-- [API documentation](https://canton.w3ai.io/api-docs): v1 and v2 REST endpoints and the MCP server, free API key
+- [API documentation](https://canton.w3ai.io/api): v1 and v2 REST endpoints and the MCP server, free API key
 - [OpenAPI v2 spec](https://canton.w3ai.io/api/public/v2/openapi.json): machine-readable API description
 - [Data Exports](https://canton.w3ai.io/data-export): download datasets as JSON or CSV
 

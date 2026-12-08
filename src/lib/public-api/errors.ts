@@ -1,6 +1,6 @@
 /** One documented vocabulary shared by auth, REST handlers and OpenAPI. */
 export const API_ERRORS = {
-  missing_api_key: "Send your key in x-api-key or Authorization: Bearer. Get one free at https://canton.w3ai.io/api-docs#get-key",
+  missing_api_key: "Send your key in x-api-key or Authorization: Bearer. Get one free at https://canton.w3ai.io/api#get-key",
   invalid_api_key: "This key is unknown or revoked.",
   not_found: "The requested API resource was not found.",
   method_not_allowed: "This HTTP method is not supported for this API resource.",

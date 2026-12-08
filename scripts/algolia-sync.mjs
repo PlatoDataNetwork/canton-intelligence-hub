@@ -115,7 +115,7 @@ const PAGES = [
   ['/research', 'Research', 'Research articles and deep dives'],
   ['/feed', 'Intelligence', 'Signal feed stories and briefings'],
   ['/projects', 'Projects', 'Project Registry'],
-  ['/api-docs', 'API', 'API documentation'],
+  ['/api', 'API', 'API documentation'],
   ['/disclaimer', 'Disclaimer', 'Disclosure and DMCA'],
   ['/cip-index', 'CIPX Index', 'Canton Index overview'],
   ['/index', 'CIPX Index dashboard', 'Live index pricing and charts'],

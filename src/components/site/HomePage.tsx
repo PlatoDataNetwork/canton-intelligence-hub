@@ -29,15 +29,15 @@ const PILLARS = [
 const TECHNICAL_TERMS = [
   ["Daml smart contracts", "Daml is the smart-contract language used to define parties, rights and obligations in Canton applications. Its authorization and disclosure model helps each participant see only the contracts and data intended for them.", "https://docs.canton.network/", "Read the official documentation"],
   ["Global Synchronizer", "The Global Synchronizer coordinates ordered messages across the network without giving every participant a copy of every transaction. Validator and Super Validator nodes have different operating roles.", "https://docs.canton.network/", "Explore the architecture"],
-  ["REST and OpenAPI", "The Canton Signals public API exposes Registry and Signal data through versioned REST endpoints. The OpenAPI document describes requests, responses and authentication so developers and agents can inspect the contract.", "/api-docs", "Open the API documentation"],
-  ["MCP server", "The Model Context Protocol server gives compatible AI assistants a structured way to query the same public project evidence. It complements the REST API; neither service requires a paid subscription.", "/api-docs", "See agent access"],
+  ["REST and OpenAPI", "The Canton Signals public API exposes Registry and Signal data through versioned REST endpoints. The OpenAPI document describes requests, responses and authentication so developers and agents can inspect the contract.", "/api", "Open the API documentation"],
+  ["MCP server", "The Model Context Protocol server gives compatible AI assistants a structured way to query the same public project evidence. It complements the REST API; neither service requires a paid subscription.", "/api", "See agent access"],
 ] as const;
 
 const TOOL_COMPARISON = [
   ["Project Registry", "Identify a company or compare ecosystem sectors", "Directory records, company websites and public code links", "/registry"],
   ["Signal Feed", "Follow current announcements and source-linked reporting", "Original publisher feeds and attributed public articles", "/signals"],
   ["Research", "Read a structured explanation or deep dive", "Dated primary sources, methodology and disclosures", "/research"],
-  ["Public API", "Build a repeatable data or agent workflow", "Versioned REST, OpenAPI and MCP interfaces", "/api-docs"],
+  ["Public API", "Build a repeatable data or agent workflow", "Versioned REST, OpenAPI and MCP interfaces", "/api"],
 ];
 
 /** The Home page body; `/video` renders it with the intro video already open. */
@@ -174,7 +174,7 @@ export function HomePage({ video = false, videoSrc, videoShareUrl }: { video?: b
         <div className="site-ctas" style={{ justifyContent: "flex-start" }}>
           <Link to="/community" className="site-btn primary">Join the community</Link>
           <Link to="/research" className="site-btn ghost">Explore the research</Link>
-          <Link to="/api-docs" className="site-btn ghost">Get a free API key</Link>
+          <Link to="/api" className="site-btn ghost">Get a free API key</Link>
         </div>
       </section>
     </SiteLayout>

@@ -9,7 +9,7 @@ describe("hamburger navigation limits", () => {
   it("keeps Developers and API in the separate tray, not the main menu", () => {
     expect(MENU_TRAY_LINKS).toEqual([
       { to: "/developers", label: "Developers" },
-      { to: "/api-docs", label: "API" },
+      { to: "/api", label: "API" },
     ]);
     expect(MAIN_MENU_LINKS.some((link) => MENU_TRAY_LINKS.some((tray) => tray.to === String(link.to)))).toBe(false);
   });

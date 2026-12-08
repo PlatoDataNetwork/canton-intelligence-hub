@@ -6,7 +6,7 @@ export const NAV_GROUPS: Array<[string, Array<[string, string]>]> = [
   ['Markets & Chain', [['index', 'CIPX Index'], ['explorer', 'Explorer'], ['validators', 'Validators'], ['adoption', 'Adoption']]],
   ['Research', [['wiki', 'Canton Wiki'], ['research', 'Research'], ['whitepapers', 'Whitepapers'], ['videos', 'Media'], ['deepdive', 'DeepDive'], ['deck', 'Deck'], ['teaser', 'Teaser'], ['method', 'Methodology']]],
   ['Assistant', [['analyst', 'Analyst'], ['rewards', 'Rewards']]],
-  ['Data & API', [['coverage', 'Sources'], ['api', 'API & Data Export'], ['data-export', 'Data Exports'], ['api-docs', 'API Docs']]],
+  ['Data & API', [['coverage', 'Sources'], ['api', 'API'], ['data-export', 'Data Exports']]],
 ];
 
 /** Inline SVG bodies (24x24, stroke) for each menu item. */

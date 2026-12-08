@@ -21,7 +21,7 @@ const HEADER_LINKS = [
   { to: "/index", label: "CIPX Index", app: true },
   { to: "/research", label: "Research" },
   { to: "/feed", label: "Intelligence" },
-  { to: "/api-docs", label: "API" },
+  { to: "/api", label: "API" },
 ] as const;
 
 const LINKS = [

@@ -8,7 +8,7 @@
     { "name": "Signal Feed", "url": "https://canton.w3ai.io/signals", "description": "Sourced Canton Network news and hourly Infiniti Briefings." },
     { "name": "Research", "url": "https://canton.w3ai.io/research", "description": "Long-form research, company deep dives and white papers." },
     { "name": "CIPX Index", "url": "https://canton.w3ai.io/cipx-index", "description": "Daily-rebalanced Canton token index anchored 50% in Canton Coin." },
-    { "name": "Public API and MCP server", "url": "https://canton.w3ai.io/api-docs", "description": "REST v1/v2 endpoints and an MCP server with a free API key." },
+    { "name": "Public API and MCP server", "url": "https://canton.w3ai.io/api", "description": "REST v1/v2 endpoints and an MCP server with a free API key." },
     { "name": "Data Exports", "url": "https://canton.w3ai.io/data-export", "description": "Download Canton datasets as JSON or CSV." }
   ]
 }

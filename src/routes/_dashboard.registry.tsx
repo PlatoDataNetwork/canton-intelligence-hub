@@ -31,7 +31,7 @@ const DATASET = {
   isAccessibleForFree: true, license: "https://canton.w3ai.io/disclaimer",
   creator: { "@type": "Organization", name: "Canton Signals", url: "https://canton.w3ai.io/" },
   publisher: { "@type": "Organization", name: "Infiniti Markets LLC" },
-  distribution: [{ "@type": "DataDownload", encodingFormat: "application/json", contentUrl: "https://canton.w3ai.io/api-docs" }],
+  distribution: [{ "@type": "DataDownload", encodingFormat: "application/json", contentUrl: "https://canton.w3ai.io/api" }],
 };
 export const Route = createFileRoute("/_dashboard/registry")({
   validateSearch: (s: Record<string, unknown>): S => {

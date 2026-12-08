@@ -53,7 +53,7 @@ describe("navKey", () => {
     const research = NAV_GROUPS.find(([g]) => g === "Research")?.[1] ?? [];
     const data = NAV_GROUPS.find(([g]) => g === "Data & API")?.[1] ?? [];
     expect(research).toContainEqual(["method", "Methodology"]);
-    expect(data).toEqual([["coverage", "Sources"], ["api", "API & Data Export"], ["data-export", "Data Exports"], ["api-docs", "API Docs"]]);
+    expect(data).toEqual([["coverage", "Sources"], ["api", "API"], ["data-export", "Data Exports"]]);
   });
 
   it("maps every other page to its own section", () => {

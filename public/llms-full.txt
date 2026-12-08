@@ -16,7 +16,7 @@ CIPX, the Canton Index Protocol, is a daily-rebalanced reference basket. Canton 
 
 ## API
 
-The Canton Open Intelligence API offers v1 and v2 REST endpoints for projects, sources, repositories, activity, changes and signals, plus an MCP server for AI agents. A free key is issued instantly at https://canton.w3ai.io/api-docs.
+The Canton Open Intelligence API offers v1 and v2 REST endpoints for projects, sources, repositories, activity, changes and signals, plus an MCP server for AI agents. A free key is issued instantly at https://canton.w3ai.io/api.
 
 ## Frequently asked questions
 
