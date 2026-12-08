@@ -1094,3 +1094,7 @@ h1 *, .site-h1 *, .site-h2 *, .brand-name * {
 @keyframes v3in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 .v3-empty { padding: 26px 0; text-align: center; }
 @media (max-width: 640px) { .v3-step { padding: 14px; gap: 12px; } .v3-input, .v3-dd-btn { min-width: 0; width: 100%; max-width: none; } .v3-dd { width: 100%; } }
+.dx .dx-issue { margin-top: 10px; position: relative; }
+.dx .dx-issued { margin-top: 10px; }
+.dx .dx-keycode { padding: 8px 12px; border: 1px solid #e6ff6a; border-radius: 8px; font: 600 12.5px ui-monospace, monospace; word-break: break-all; color: var(--s-ink, var(--foreground)); }
+.dx .dx-err { color: #ff6b6b; font-size: 12.5px; margin: 4px 0 0; }

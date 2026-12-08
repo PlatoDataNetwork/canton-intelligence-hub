@@ -1,6 +1,6 @@
 import { createFileRoute, redirect } from "@tanstack/react-router";
 
-// Data Exports was merged into the single API page.
+// Terminal Data Exports now lives at /data-export.
 export const Route = createFileRoute("/_dashboard/exports")({
-  beforeLoad: () => { throw redirect({ to: "/api", statusCode: 301 }); },
+  beforeLoad: () => { throw redirect({ to: "/data-export", statusCode: 301 }); },
 });

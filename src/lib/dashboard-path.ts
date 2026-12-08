@@ -5,7 +5,7 @@ export const DASHBOARD_SLUG_REDIRECTS: Readonly<Record<string, string>> = {
   signal: "signals",
   spotlight: "showcase",
   "index-compare": "index",
-  "data-export": "exports",
+  exports: "data-export",
   seo: "network/analytics",
 };
 

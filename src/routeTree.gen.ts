@@ -16,7 +16,6 @@ import { Route as ApiDocsRouteImport } from './routes/api-docs'
 import { Route as AskRouteImport } from './routes/ask'
 import { Route as BlogRouteImport } from './routes/blog'
 import { Route as CommunityRouteImport } from './routes/community'
-import { Route as DataExportRouteImport } from './routes/data-export'
 import { Route as DeepdiveRouteImport } from './routes/deepdive'
 import { Route as DisclaimerRouteImport } from './routes/disclaimer'
 import { Route as EcosystemRouteImport } from './routes/ecosystem'
@@ -52,6 +51,7 @@ import { Route as DashboardCipxIndexRouteImport } from './routes/_dashboard.cipx
 import { Route as DashboardCompanyIntelligenceRouteImport } from './routes/_dashboard.company-intelligence'
 import { Route as DashboardCompanyPreviewRouteImport } from './routes/_dashboard.company-preview'
 import { Route as DashboardCoverageRouteImport } from './routes/_dashboard.coverage'
+import { Route as DashboardDataExportRouteImport } from './routes/_dashboard.data-export'
 import { Route as DashboardDeckRouteImport } from './routes/_dashboard.deck'
 import { Route as DashboardDevFundRouteImport } from './routes/_dashboard.dev-fund'
 import { Route as DashboardDivergenceRouteImport } from './routes/_dashboard.divergence'
@@ -215,11 +215,6 @@ const BlogRoute = BlogRouteImport.update({
 const CommunityRoute = CommunityRouteImport.update({
   id: '/community',
   path: '/community',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const DataExportRoute = DataExportRouteImport.update({
-  id: '/data-export',
-  path: '/data-export',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DeepdiveRoute = DeepdiveRouteImport.update({
@@ -398,6 +393,11 @@ const DashboardCompanyPreviewRoute = DashboardCompanyPreviewRouteImport.update({
 const DashboardCoverageRoute = DashboardCoverageRouteImport.update({
   id: '/coverage',
   path: '/coverage',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardDataExportRoute = DashboardDataExportRouteImport.update({
+  id: '/data-export',
+  path: '/data-export',
   getParentRoute: () => DashboardRoute,
 } as any)
 const DashboardDeckRoute = DashboardDeckRouteImport.update({
@@ -1095,7 +1095,6 @@ export interface FileRoutesByFullPath {
   '/ask': typeof AskRoute
   '/blog': typeof BlogRoute
   '/community': typeof CommunityRoute
-  '/data-export': typeof DataExportRoute
   '/deepdive': typeof DeepdiveRoute
   '/disclaimer': typeof DisclaimerRoute
   '/ecosystem': typeof EcosystemRoute
@@ -1130,6 +1129,7 @@ export interface FileRoutesByFullPath {
   '/company-intelligence': typeof DashboardCompanyIntelligenceRoute
   '/company-preview': typeof DashboardCompanyPreviewRoute
   '/coverage': typeof DashboardCoverageRoute
+  '/data-export': typeof DashboardDataExportRoute
   '/deck': typeof DashboardDeckRoute
   '/dev-fund': typeof DashboardDevFundRoute
   '/divergence': typeof DashboardDivergenceRoute
@@ -1269,7 +1269,6 @@ export interface FileRoutesByTo {
   '/ask': typeof AskRoute
   '/blog': typeof BlogRoute
   '/community': typeof CommunityRoute
-  '/data-export': typeof DataExportRoute
   '/deepdive': typeof DeepdiveRoute
   '/disclaimer': typeof DisclaimerRoute
   '/ecosystem': typeof EcosystemRoute
@@ -1303,6 +1302,7 @@ export interface FileRoutesByTo {
   '/company-intelligence': typeof DashboardCompanyIntelligenceRoute
   '/company-preview': typeof DashboardCompanyPreviewRoute
   '/coverage': typeof DashboardCoverageRoute
+  '/data-export': typeof DashboardDataExportRoute
   '/deck': typeof DashboardDeckRoute
   '/dev-fund': typeof DashboardDevFundRoute
   '/divergence': typeof DashboardDivergenceRoute
@@ -1444,7 +1444,6 @@ export interface FileRoutesById {
   '/ask': typeof AskRoute
   '/blog': typeof BlogRoute
   '/community': typeof CommunityRoute
-  '/data-export': typeof DataExportRoute
   '/deepdive': typeof DeepdiveRoute
   '/disclaimer': typeof DisclaimerRoute
   '/ecosystem': typeof EcosystemRoute
@@ -1479,6 +1478,7 @@ export interface FileRoutesById {
   '/_dashboard/company-intelligence': typeof DashboardCompanyIntelligenceRoute
   '/_dashboard/company-preview': typeof DashboardCompanyPreviewRoute
   '/_dashboard/coverage': typeof DashboardCoverageRoute
+  '/_dashboard/data-export': typeof DashboardDataExportRoute
   '/_dashboard/deck': typeof DashboardDeckRoute
   '/_dashboard/dev-fund': typeof DashboardDevFundRoute
   '/_dashboard/divergence': typeof DashboardDivergenceRoute
@@ -1620,7 +1620,6 @@ export interface FileRouteTypes {
     | '/ask'
     | '/blog'
     | '/community'
-    | '/data-export'
     | '/deepdive'
     | '/disclaimer'
     | '/ecosystem'
@@ -1655,6 +1654,7 @@ export interface FileRouteTypes {
     | '/company-intelligence'
     | '/company-preview'
     | '/coverage'
+    | '/data-export'
     | '/deck'
     | '/dev-fund'
     | '/divergence'
@@ -1794,7 +1794,6 @@ export interface FileRouteTypes {
     | '/ask'
     | '/blog'
     | '/community'
-    | '/data-export'
     | '/deepdive'
     | '/disclaimer'
     | '/ecosystem'
@@ -1828,6 +1827,7 @@ export interface FileRouteTypes {
     | '/company-intelligence'
     | '/company-preview'
     | '/coverage'
+    | '/data-export'
     | '/deck'
     | '/dev-fund'
     | '/divergence'
@@ -1968,7 +1968,6 @@ export interface FileRouteTypes {
     | '/ask'
     | '/blog'
     | '/community'
-    | '/data-export'
     | '/deepdive'
     | '/disclaimer'
     | '/ecosystem'
@@ -2003,6 +2002,7 @@ export interface FileRouteTypes {
     | '/_dashboard/company-intelligence'
     | '/_dashboard/company-preview'
     | '/_dashboard/coverage'
+    | '/_dashboard/data-export'
     | '/_dashboard/deck'
     | '/_dashboard/dev-fund'
     | '/_dashboard/divergence'
@@ -2144,7 +2144,6 @@ export interface RootRouteChildren {
   AskRoute: typeof AskRoute
   BlogRoute: typeof BlogRoute
   CommunityRoute: typeof CommunityRoute
-  DataExportRoute: typeof DataExportRoute
   DeepdiveRoute: typeof DeepdiveRoute
   DisclaimerRoute: typeof DisclaimerRoute
   EcosystemRoute: typeof EcosystemRoute
@@ -2306,13 +2305,6 @@ declare module '@tanstack/react-router' {
       path: '/community'
       fullPath: '/community'
       preLoaderRoute: typeof CommunityRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/data-export': {
-      id: '/data-export'
-      path: '/data-export'
-      fullPath: '/data-export'
-      preLoaderRoute: typeof DataExportRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/deepdive': {
@@ -2558,6 +2550,13 @@ declare module '@tanstack/react-router' {
       path: '/coverage'
       fullPath: '/coverage'
       preLoaderRoute: typeof DashboardCoverageRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/_dashboard/data-export': {
+      id: '/_dashboard/data-export'
+      path: '/data-export'
+      fullPath: '/data-export'
+      preLoaderRoute: typeof DashboardDataExportRouteImport
       parentRoute: typeof DashboardRoute
     }
     '/_dashboard/deck': {
@@ -3488,6 +3487,7 @@ interface DashboardRouteChildren {
   DashboardCompanyIntelligenceRoute: typeof DashboardCompanyIntelligenceRoute
   DashboardCompanyPreviewRoute: typeof DashboardCompanyPreviewRoute
   DashboardCoverageRoute: typeof DashboardCoverageRoute
+  DashboardDataExportRoute: typeof DashboardDataExportRoute
   DashboardDeckRoute: typeof DashboardDeckRoute
   DashboardDevFundRoute: typeof DashboardDevFundRoute
   DashboardDivergenceRoute: typeof DashboardDivergenceRoute
@@ -3544,6 +3544,7 @@ const DashboardRouteChildren: DashboardRouteChildren = {
   DashboardCompanyIntelligenceRoute: DashboardCompanyIntelligenceRoute,
   DashboardCompanyPreviewRoute: DashboardCompanyPreviewRoute,
   DashboardCoverageRoute: DashboardCoverageRoute,
+  DashboardDataExportRoute: DashboardDataExportRoute,
   DashboardDeckRoute: DashboardDeckRoute,
   DashboardDevFundRoute: DashboardDevFundRoute,
   DashboardDivergenceRoute: DashboardDivergenceRoute,
@@ -3611,7 +3612,6 @@ const rootRouteChildren: RootRouteChildren = {
   AskRoute: AskRoute,
   BlogRoute: BlogRoute,
   CommunityRoute: CommunityRoute,
-  DataExportRoute: DataExportRoute,
   DeepdiveRoute: DeepdiveRoute,
   DisclaimerRoute: DisclaimerRoute,
   EcosystemRoute: EcosystemRoute,

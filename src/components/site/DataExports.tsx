@@ -71,11 +71,12 @@ export function DataExports({ app = false }: { app?: boolean }) {
       <div className="dx-grid">
         <div className="dx-steps">
           <div className="dx-panel">
-            <div className="dx-panel-head"><span className="dx-num">1</span><div><h2>Connect your API key</h2><p>Free key, unlimited export requests for now. <Link to="/api-docs">Get a key</Link></p></div>{connected && <Button variant="ghost" size="sm" onClick={() => { setConnected(false); setKey(""); saveKey(null); setResult(null); }}><LogOut />Disconnect</Button>}</div>
+            <div className="dx-panel-head"><span className="dx-num">1</span><div><h2>Connect your API key</h2><p>Free key, unlimited export requests for now. No key yet? Generate one below.</p></div>{connected && <Button variant="ghost" size="sm" onClick={() => { setConnected(false); setKey(""); saveKey(null); setResult(null); }}><LogOut />Disconnect</Button>}</div>
             {connected ? <p className="dx-ok"><KeyRound size={16} /> Connected · Unlimited export requests</p> : <form onSubmit={connect} className="dx-row">
               <Input type="password" aria-label="API key" placeholder="csk_…" value={key} onChange={e => setKey(e.target.value)} autoComplete="off" className="flex-1 min-w-48" />
               <Button type="submit" className="dx-btn-primary" disabled={busy}>{busy ? <LoaderCircle className="animate-spin" /> : <KeyRound />}Connect key</Button>
             </form>}
+            {!connected && <IssueKey onKey={(k) => setKey(k)} />}
           </div>
           <div className="dx-panel">
             <div className="dx-panel-head"><span className="dx-num">2</span><div><h2>Choose datasets</h2><p>{selection.length} of {SILOS.length} selected</p></div><Button variant="outline" size="sm" className="dx-btn-quiet" onClick={() => { setSelection(selection.length === SILOS.length ? [] : SILOS.map(([id]) => id)); setPage(1); reset(); }}>{selection.length === SILOS.length ? "Clear all" : "Select all"}</Button></div>
@@ -126,4 +127,38 @@ export function DataExports({ app = false }: { app?: boolean }) {
       {result && <div className="dx-panel mt-6"><div className="flex justify-between items-center flex-wrap gap-3 mb-3"><h3 className="text-lg font-medium">canton-signals.{result.format}</h3><div className="flex gap-2"><Button variant="outline" className="dx-btn-quiet" onClick={async () => { try { await navigator.clipboard.writeText(result.body); setCopied(true); setTimeout(() => setCopied(false), 2000); } catch { setError("Clipboard unavailable. Download the file instead."); } }}><Copy />{copied ? "Copied" : "Copy"}</Button><Button className="dx-btn-primary" onClick={download}><Download />Download</Button></div></div><pre className="dx-code max-h-96">{result.body.slice(0, 18000)}{result.body.length > 18000 ? "\n… preview shortened; the download includes the full file." : ""}</pre></div>}
     </section>
   </div></Wrap>;
+}
+
+
+/** Generate a free key right on the export page; the full key is shown once, then filled in above. */
+function IssueKey({ onKey }: { onKey: (key: string) => void }) {
+  const [state, setState] = useState<{ busy?: boolean; key?: string; err?: string; copied?: boolean }>({});
+  async function submit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const f = new FormData(e.currentTarget);
+    setState({ busy: true });
+    try {
+      const res = await fetch("/api/public/v2/keys", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ email: f.get("email"), label: "Data Export", website: f.get("website") || "" }) });
+      const j = await res.json().catch(() => null);
+      if (!res.ok || typeof j?.api_key !== "string") setState({ err: j?.error?.message ?? "Could not create a key." });
+      else { saveKey(j.api_key); onKey(j.api_key); setState({ key: j.api_key }); }
+    } catch { setState({ err: "Network error — try again." }); }
+  }
+  if (state.key) return (
+    <div className="dx-issued">
+      <p className="dx-note">Your new key (shown only once — copy and save it). It's filled in above; press Connect key.</p>
+      <div className="dx-row">
+        <code className="dx-keycode">{state.key}</code>
+        <Button type="button" variant="outline" size="sm" className="dx-btn-quiet" onClick={() => { navigator.clipboard?.writeText(state.key!); setState(s => ({ ...s, copied: true })); }}>{state.copied ? "Copied" : "Copy"}</Button>
+      </div>
+    </div>
+  );
+  return (
+    <form onSubmit={submit} className="dx-row dx-issue">
+      <Input type="email" name="email" required aria-label="Email for a new API key" placeholder="Email for a free key" className="flex-1 min-w-48" />
+      <input name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ position: "absolute", left: -9999 }} />
+      <Button type="submit" variant="outline" className="dx-btn-quiet" disabled={state.busy}>{state.busy ? <LoaderCircle className="animate-spin" /> : <KeyRound />}Generate API key</Button>
+      {state.err && <p className="dx-err w-full">{state.err}</p>}
+    </form>
+  );
 }

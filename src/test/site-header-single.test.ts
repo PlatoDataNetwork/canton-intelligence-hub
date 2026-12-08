@@ -59,8 +59,4 @@ describe("single header on site pages", () => {
       .filter(({ path }) => !covers(path));
     expect(offenders.map((o) => `${o.file} → ${o.path}`)).toEqual([]);
   });
-
-  it("keeps the data export page on one header", () => {
-    expect(covers("/data-export")).toBe(true);
-  });
 });
