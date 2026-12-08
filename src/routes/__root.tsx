@@ -172,7 +172,7 @@ function RootShell({ children }: { children: ReactNode }) {
   );
 }
 
-const SITE_PATHS = new Set(["/", "/about", "/ecosystem", "/research", "/blog", "/feed", "/intelligence", "/intelligence-preview", "/cip-index", "/cipx-index", "/video", "/deepdive", "/community", "/api-docs", "/disclaimer", "/proposal", "/tour", "/ask", "/projects", "/rewards", "/signals-v2"]);
+const SITE_PATHS = new Set(["/", "/about", "/ecosystem", "/research", "/blog", "/feed", "/intelligence", "/intelligence-preview", "/cip-index", "/cipx-index", "/video", "/deepdive", "/community", "/api-docs", "/data-export", "/disclaimer", "/proposal", "/tour", "/ask", "/projects", "/rewards", "/signals-v2"]);
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
