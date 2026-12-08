@@ -30,7 +30,8 @@ export async function collectExport(request: Request, opts: ReturnType<typeof pa
   });
   const datasets: Record<string, { records: ExportRecord[]; next_page: number | null; snapshot_at: string | null; unavailable_reason: string | null }> = {};
   // Bounded pages are independent of request quotas; download subsequent pages without a usage cap.
-  for (const silo of opts.silos) {
+  // Datasets load in parallel; one unreadable dataset is reported via unavailable_reason instead of failing the whole file.
+  await Promise.all(opts.silos.map(async (silo) => { try {
     let all: ExportRecord[] = [], alreadyPaged = false, hasMore = false, unavailableReason: string | null = null;
     if (["registry", "sources", "github"].includes(silo)) {
       const total = listProjects({ limit: 100 }).total;
@@ -123,12 +124,18 @@ export async function collectExport(request: Request, opts: ReturnType<typeof pa
           r.source_urls = [...new Set(rows(data["sources"]).map(s => text(s["url"])).filter(u => /^https?:\/\//.test(u)))];
           return;
         }
-        if (!/^research\/[a-zA-Z0-9_./-]+\.html$/.test(path) || path.includes("..")) throw new Error("Report body path is unavailable.");
-        r.content_markdown = md.turndown(String(await load(`/canton/${path}`, true)));
+        // A missing or unreadable report body keeps the catalog summary rather than failing the export.
+        if (!/^research\/[a-zA-Z0-9_./-]+\.html$/.test(path) || path.includes("..")) return;
+        try { r.content_markdown = md.turndown(String(await load(`/canton/${path}`, true))); } catch { return; }
         r.source_urls = [...new Set([...r.content_markdown.matchAll(/\]\((https?:\/\/[^\s)]+)\)/g)].map(m => m[1]).filter((u): u is string => Boolean(u)))];
       }));
     }
     datasets[silo] = { records: all, next_page: hasMore ? opts.page + 1 : null, snapshot_at: all[0]?.snapshot_at ?? null, unavailable_reason: unavailableReason };
-  }
-  return datasets;
+  } catch (e) {
+    if (request.signal.aborted) throw e;
+    console.error("Export dataset unavailable", silo, e instanceof Error ? e.message : "Unknown failure");
+    datasets[silo] = { records: [], next_page: null, snapshot_at: null, unavailable_reason: "This dataset could not be read right now; retry later." };
+  } }));
+  // Keep the caller's dataset order.
+  return Object.fromEntries(opts.silos.filter(s => datasets[s]).map(s => [s, datasets[s]!]));
 }
