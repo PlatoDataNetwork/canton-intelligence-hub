@@ -89,7 +89,7 @@ export function DataExports({ app = false }: { app?: boolean }) {
   return <Wrap><div className="api-docs-content dx">
     <section className="site-page-head">
       <div className="site-eyebrow">Canton Open Intelligence API · v2 · Data Exports</div>
-      <h1 className="site-h1 text-left">Canton Signals.<br /><em>Your data, your format.</em></h1>
+      <h1 className="site-h1 text-left" style={{ fontWeight: 700, letterSpacing: "-0.03em", lineHeight: 1.02 }}>Canton Signals.<br />Our Data. Your Edge.</h1>
       <p className="dx-lede">Pick datasets, choose a format, preview it live and download. Every file carries source attribution and disclosures.</p>
     </section>
     <section className="site-sec !pt-2">
