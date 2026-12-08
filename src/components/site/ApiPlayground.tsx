@@ -402,45 +402,59 @@ function EndpointRunner({ ep, onRequireKey }: { ep: Ep; onRequireKey: () => void
   );
 }
 
-/** Corner profile button: shows, copies, adds or forgets the key saved in this browser. */
-export function ApiKeyProfile({ version = "v2" }: { version?: "v1" | "v2" }) {
+/**
+ * The key saved in this browser: masked, with reveal / copy / try / forget,
+ * or a paste-and-generate form when nothing is saved yet. Shared by the corner
+ * popover and the card shown inline on the API page.
+ */
+export function ApiKeyPanel({ version = "v2", onClose, onTryEndpoints }: { version?: "v1" | "v2"; onClose?: () => void; onTryEndpoints?: () => void }) {
   const key = useSavedKey();
-  const [open, setOpen] = useState(false);
   const [show, setShow] = useState(false);
   const [draft, setDraft] = useState("");
   const [msg, setMsg] = useState("");
   const [keyPrompt, setKeyPrompt] = useState(false);
   return (
+    <>
+      <div className="pg-pop-head"><b>Your API key</b>{onClose && <Button variant="ghost" aria-label="Close" onClick={onClose}><X size={16} /></Button>}</div>
+      {key ? (
+        <>
+          <code className="pg-key">{show ? key : maskKey(key)}</code>
+          <div className="pg-pop-acts">
+            <Button variant="ghost" onClick={() => setShow(!show)}>{show ? <EyeOff size={14} /> : <Eye size={14} />}{show ? "Hide" : "Reveal"}</Button>
+            <Button variant="ghost" onClick={() => { navigator.clipboard?.writeText(key); setMsg("Copied."); }}><Copy size={14} />Copy</Button>
+            <Button variant="ghost" onClick={() => { if (onTryEndpoints) onTryEndpoints(); else document.getElementById("rest-api")?.scrollIntoView({ behavior: "smooth" }); onClose?.(); }}><Play size={14} />Try endpoints</Button>
+            <Button variant="ghost" onClick={() => { saveKey(null); setShow(false); setMsg("Key removed from this browser."); }}><LogOut size={14} />Forget</Button>
+          </div>
+          <p className="pg-mute">Saved in this browser only. It is never shown to anyone else.</p>
+        </>
+      ) : (
+        <form onSubmit={(e) => { e.preventDefault(); if (isValidKey(draft)) { saveKey(draft.trim()); setDraft(""); setMsg("Key saved."); } else setMsg("That doesn't look like a Canton Signals key (csk_…)."); }}>
+          <p className="pg-mute">Paste a key you already have.</p>
+          <input value={draft} onChange={(e) => setDraft(e.target.value)} placeholder="csk_…" aria-label="API key" />
+          <Button variant="ghost" className="site-btn primary" type="submit">Save key</Button>
+          <Button variant="outline" type="button" onClick={() => setKeyPrompt(true)}>Generate new key</Button>
+        </form>
+      )}
+      {msg && <p className="pg-mute" role="status">{msg}</p>}
+      <ApiKeyDialog open={keyPrompt} onOpenChange={setKeyPrompt} version={version} />
+    </>
+  );
+}
+
+/** Corner profile button: shows, copies, adds or forgets the key saved in this browser. */
+export function ApiKeyProfile({ version = "v2" }: { version?: "v1" | "v2" }) {
+  const key = useSavedKey();
+  const [open, setOpen] = useState(false);
+  return (
     <div className="pg-prof" data-no-count>
       {open && (
         <div className="pg-pop" role="dialog" aria-label="Your API key">
-          <div className="pg-pop-head"><b>Your API key</b><Button variant="ghost" aria-label="Close" onClick={() => setOpen(false)}><X size={16} /></Button></div>
-          {key ? (
-            <>
-              <code className="pg-key">{show ? key : maskKey(key)}</code>
-              <div className="pg-pop-acts">
-                <Button variant="ghost" onClick={() => setShow(!show)}>{show ? <EyeOff size={14} /> : <Eye size={14} />}{show ? "Hide" : "Reveal"}</Button>
-                <Button variant="ghost" onClick={() => { navigator.clipboard?.writeText(key); setMsg("Copied."); }}><Copy size={14} />Copy</Button>
-                <Button variant="ghost" onClick={() => { document.getElementById("rest-api")?.scrollIntoView({ behavior: "smooth" }); setOpen(false); }}><Play size={14} />Try endpoints</Button>
-                <Button variant="ghost" onClick={() => { saveKey(null); setShow(false); setMsg("Key removed from this browser."); }}><LogOut size={14} />Forget</Button>
-              </div>
-              <p className="pg-mute">Saved in this browser only. It is never shown to anyone else.</p>
-            </>
-          ) : (
-            <form onSubmit={(e) => { e.preventDefault(); if (isValidKey(draft)) { saveKey(draft.trim()); setDraft(""); setMsg("Key saved."); } else setMsg("That doesn't look like a Canton Signals key (csk_…)."); }}>
-              <p className="pg-mute">Paste a key you already have.</p>
-              <input value={draft} onChange={(e) => setDraft(e.target.value)} placeholder="csk_…" aria-label="API key" />
-              <Button variant="ghost" className="site-btn primary" type="submit">Save key</Button>
-              <Button variant="outline" type="button" onClick={() => { setOpen(false); setKeyPrompt(true); }}>Generate new key</Button>
-            </form>
-          )}
-          {msg && <p className="pg-mute" role="status">{msg}</p>}
+          <ApiKeyPanel version={version} onClose={() => setOpen(false)} />
         </div>
       )}
-      <Button variant="ghost" className={`pg-prof-btn${key ? " has" : ""}`} title="Your API key" aria-label="Your API key" aria-expanded={open} onClick={() => { setOpen(!open); setMsg(""); }}>
+      <Button variant="ghost" className={`pg-prof-btn${key ? " has" : ""}`} title="Your API key" aria-label="Your API key" aria-expanded={open} onClick={() => setOpen(!open)}>
         <KeyRound size={20} />
       </Button>
-      <ApiKeyDialog open={keyPrompt} onOpenChange={setKeyPrompt} version={version} />
     </div>
   );
 }

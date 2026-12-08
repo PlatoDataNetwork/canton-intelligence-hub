@@ -850,8 +850,8 @@ html[data-theme=light] .site .api-jump a.on { border-color: var(--s-accent); }
 .pg-url code { display: block; font: 13px ui-monospace, monospace; color: var(--s-ink); background: var(--s-bg); border: 1px solid var(--s-line); border-radius: 10px; padding: 10px 12px; overflow-x: auto; white-space: nowrap; }
 .pg-params { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; margin-top: 14px; }
 .pg-params label { display: flex; flex-direction: column; gap: 6px; font: 500 11px Inter, system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--s-ink3); }
-.pg-params input, .pg-params select, .pg-pop input { background: var(--s-bg); border: 1px solid var(--s-line); border-radius: 10px; padding: 9px 11px; color: var(--s-ink); font: 500 14px Inter, system-ui, sans-serif; text-transform: none; letter-spacing: 0; }
-.pg-params input:focus, .pg-params select:focus, .pg-pop input:focus { outline: 2px solid var(--s-lime); outline-offset: 1px; }
+.pg-params input, .pg-params select, .pg-pop input, .dx-keycard input { background: var(--s-bg); border: 1px solid var(--s-line); border-radius: 10px; padding: 9px 11px; color: var(--s-ink); font: 500 14px Inter, system-ui, sans-serif; text-transform: none; letter-spacing: 0; }
+.pg-params input:focus, .pg-params select:focus, .pg-pop input:focus, .dx-keycard input:focus { outline: 2px solid var(--s-lime); outline-offset: 1px; }
 /* Custom option picker: opens a panel with its own search box so long lists can be filtered by typing. */
 .pg-cb { position: relative; }
 .pg-cb-btn { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; background: var(--s-bg); border: 1px solid var(--s-line); border-radius: 10px; padding: 9px 11px; color: var(--s-ink); font: 500 14px Inter, system-ui, sans-serif; text-transform: none; letter-spacing: 0; text-align: left; cursor: pointer; }
@@ -1024,6 +1024,9 @@ h1 *, .site-h1 *, .site-h2 *, .brand-name * {
 .dx .dx-grid { display: grid; grid-template-columns: minmax(0,1fr) 340px; gap: 24px; align-items: start; }
 .dx .dx-steps { display: grid; gap: 16px; min-width: 0; }
 .dx .dx-side { position: sticky; top: 88px; display: grid; gap: 16px; min-width: 0; }
+.dx .dx-keycard { display: flex; flex-direction: column; gap: 10px; }
+.dx .dx-keycard form { display: flex; flex-direction: column; gap: 10px; }
+.dx .dx-keycard .pg-pop-head b { font-size: 15px; font-weight: 600; }
 .dx .dx-panel { border: 1px solid color-mix(in oklab, var(--s-ink) 14%, transparent); border-radius: 12px; padding: 20px; background: color-mix(in oklab, var(--s-ink) 2%, transparent); }
 .dx .dx-panel-head { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 16px; }
 .dx .dx-panel-head > div { flex: 1; min-width: 0; }

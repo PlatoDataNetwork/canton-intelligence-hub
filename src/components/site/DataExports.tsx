@@ -4,11 +4,11 @@ import { Database, Download, KeyRound, LoaderCircle, Copy, ChevronLeft, ChevronR
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { SiteLayout } from "./SiteLayout";
-import { getSavedKey, saveKey } from "./api-key-store";
+import { getSavedKey, saveKey, useSavedKey } from "./api-key-store";
 import { SILOS, type Silo, type ExportRecord } from "@/lib/public-api/export";
 import { PreviewBrowser } from "./PreviewBrowser";
 import { EXPORT_DISCLOSURE } from "@/lib/public-api/export-disclosure";
-import { ApiKeyProfile } from "./ApiPlayground";
+import { ApiKeyPanel } from "./ApiPlayground";
 import { ApiGuide } from "./ApiGuide";
 import { rowsFromFeed, toCsv } from "./v3/convert";
 import { Check, Sheet } from "lucide-react";
@@ -35,6 +35,24 @@ export function DataExports({ app = false }: { app?: boolean }) {
   // Preview loads only when asked; changing the selection clears stale results and errors.
   const [records, setRecords] = useState<ExportRecord[] | null>(null);
   useEffect(() => { setRecords(null); setPreview({ body: "", busy: false, err: "" }); setError(""); }, [connected, silosKey, format]);
+  const savedKey = useSavedKey();
+  const [checking, setChecking] = useState(false);
+  // The key saved in this browser connects the page on its own; forgetting it disconnects again.
+  useEffect(() => {
+    if (!savedKey) { setConnected(false); setKey(""); return; }
+    if (connected && key === savedKey) return;
+    let alive = true;
+    setChecking(true);
+    fetch("/api/public/v2/export/data.json?silos=registry&limit=1", { headers: { "x-api-key": savedKey } })
+      .then((res) => {
+        if (!alive) return;
+        if (res.ok) { setKey(savedKey); setConnected(true); }
+        else if (res.status === 401 || res.status === 403) saveKey(null);
+      })
+      .catch(() => { /* offline: stay disconnected, the saved key is kept */ })
+      .finally(() => { if (alive) setChecking(false); });
+    return () => { alive = false; };
+  }, [savedKey, connected, key]);
   async function loadPreview() {
     setPreview({ body: "", busy: true, err: "" }); setError("");
     try {
@@ -88,7 +106,7 @@ export function DataExports({ app = false }: { app?: boolean }) {
   }
   const reset = () => setResult(null);
   const FORMATS = [["json", FileJson, "JSON Feed", "Structured, machine-readable"], ["md", FileText, "Markdown", "Readable reports"], ["csv", Sheet, "CSV", "Spreadsheets & Excel"], ["rss", Rss, "RSS", "For feed readers"]] as const;
-  return <Wrap><ApiKeyProfile /><div className="api-docs-content dx">
+  return <Wrap><div className="api-docs-content dx">
     <section className="site-page-head">
       <div className="site-eyebrow">Canton Open Intelligence API · v2 · Data Exports</div>
       <h1 className="site-h1 text-left" style={{ fontWeight: 700, letterSpacing: "-0.03em", lineHeight: 1.02 }}>Canton Signals.<br />Our Data. Your Edge.</h1>
@@ -130,10 +148,13 @@ export function DataExports({ app = false }: { app?: boolean }) {
           </div>
         </div>
         <aside className="dx-side">
+          <div className="dx-panel dx-keycard" data-no-count>
+            <ApiKeyPanel version="v2" onTryEndpoints={() => document.getElementById("dx-request")?.scrollIntoView({ behavior: "smooth", block: "start" })} />
+          </div>
           <div className="dx-panel">
             <div className="site-eyebrow !mb-3">Your export</div>
             <dl className="dx-sum">
-              <div><dt>Key</dt><dd>{connected ? "Connected" : "Not connected"}</dd></div>
+              <div><dt>Key</dt><dd>{checking ? "Checking…" : connected ? "Connected" : "Not connected"}</dd></div>
               <div><dt>Datasets</dt><dd>{selection.length ? selection.length : "None"}</dd></div>
               <div><dt>Format</dt><dd>.{format}</dd></div>
               <div><dt>Records</dt><dd>{limit} / dataset</dd></div>
@@ -142,7 +163,7 @@ export function DataExports({ app = false }: { app?: boolean }) {
             {!connected && <p className="dx-note">Connect a key in step 1 to generate.</p>}
             {error && <p role="alert" className="text-destructive text-sm mt-3">{error}</p>}
           </div>
-          <div className="dx-panel">
+          <div className="dx-panel" id="dx-request">
             <div className="site-eyebrow !mb-3">API request</div>
             <pre className="dx-code">{`curl 'https://canton.w3ai.io${path}' \\\n  -H 'x-api-key: YOUR_CANTON_API_KEY' \\\n  -o canton-signals.${format === "csv" ? "json" : format}`}</pre>
             <p className="dx-note">RSS readers must support an authentication header. Keys are never placed in subscription URLs.</p>
@@ -171,7 +192,7 @@ function IssueKey({ onKey }: { onKey: (key: string) => void }) {
   }
   if (state.key) return (
     <div className="dx-issued">
-      <p className="dx-note">Your new key (shown only once — copy and save it). It's filled in above; press Connect key.</p>
+      <p className="dx-note">Your new key (shown only once — copy and save it). It is saved in this browser and connected.</p>
       <div className="dx-row">
         <code className="dx-keycode">{state.key}</code>
         <Button type="button" variant="outline" size="sm" className="dx-btn-quiet" onClick={() => { navigator.clipboard?.writeText(state.key!); setState(s => ({ ...s, copied: true })); }}>{state.copied ? "Copied" : "Copy"}</Button>
