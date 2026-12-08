@@ -1030,8 +1030,9 @@ html[data-theme=light] {
   --page-heading-foreground: oklch(0.192 0.004 286);
   --page-heading-secondary: oklch(0.448 0.012 286);
 }
-h1:not(:where(.ag-md *, .xp-md *, .rs-article *, .wp-article *, .dk-slide *, .rd-slide *, [role=dialog] *, .ci-fallback-h1)),
-html body :is(.ci-main, .site, .sip-root) h1:not(:where(.ag-md *, .xp-md *, .rs-article *, .wp-article *, .dk-slide *, .rd-slide *, [role=dialog] *, .ci-fallback-h1)),
+/* The embedded tokenization report owns its two-line title treatment. */
+h1:not(:where(.ag-md *, .xp-md *, .rs-article *, .wp-article *, .dk-slide *, .rd-slide *, [role=dialog] *, .ci-fallback-h1, #view > h1:has(~ .rs-article .ik-report))),
+html body :is(.ci-main, .site, .sip-root) h1:not(:where(.ag-md *, .xp-md *, .rs-article *, .wp-article *, .dk-slide *, .rd-slide *, [role=dialog] *, .ci-fallback-h1, #view > h1:has(~ .rs-article .ik-report))),
 .site-h1-sub {
   font-size: var(--page-heading-size) !important;
   font-weight: 700 !important;
