@@ -7,7 +7,7 @@ export const SITEMAP_PAGE_SIZE = 1000;
 export const SITEMAP_PAGE_PATHS = [
   "/", "/video", "/deepdive", "/about", "/cipx-index", "/research", "/community", "/disclaimer", "/api-docs", "/signals", "/blog", "/projects",
   "/overview", "/registry", "/showcase", "/whitepapers", "/calendar", "/backtest", "/search", "/social", "/rewards", "/index",
-  "/developers", "/dev-fund", "/validators", "/api", "/adoption", "/analyst", "/coverage", "/deck", "/divergence", "/explorer",
+  "/developers", "/dev-fund", "/validators", "/api", "/adoption", "/analyst", "/coverage", "/data-export", "/deck", "/divergence", "/explorer",
   "/wiki", "/exports", "/github", "/graph", "/network", "/universe", "/roadmap", "/method", "/network/analytics",
 ] as const;
 
