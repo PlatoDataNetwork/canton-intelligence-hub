@@ -4,6 +4,8 @@ import { compareVersion, fromRaw, fromSlim, reliability, score, sponsorRanking, 
 import "@/validators/validators.css";
 import { KitSelect } from "@/components/ui/kit-select";
 import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
+import { SuperValidators } from "@/validators/SuperValidators";
 
 const T = "Validators & Super Validators — CantonSignals";
 const D = "Live Canton Network validator and super validator activity: rankings, reward yields, transactions and transfers with filters.";
@@ -60,6 +62,7 @@ function Spark({ values }: { values: number[] }) {
 
 function ValidatorsPage() {
   const now = useNow(1000);
+  const [tab, setTab] = useState<"validators" | "super">("validators");
   const [vals, setVals] = useState<Validator[]>([]);
   const [rounds, setRounds] = useState<Round[]>([]);
   const [stats, setStats] = useState<Stats>({});
@@ -86,9 +89,9 @@ function ValidatorsPage() {
       if (!alive || !j.transfers) return;
       setTransfers((cur) => { const known = new Set(cur.map((t) => t.id)); setFresh(new Set(j.transfers.filter((t) => !known.has(t.id) && cur.length).map((t) => t.id))); return j.transfers; });
     }).catch(() => {});
-    loadTx(); loadStats(); loadRounds(); setTimeout(loadVals, 1500);
+    loadTx(); loadStats(); loadRounds(); const start = setTimeout(loadVals, 1500);
     timers.push(setInterval(loadTx, 10_000), setInterval(loadStats, 60_000), setInterval(loadRounds, 30_000), setInterval(loadVals, 300_000));
-    return () => { alive = false; timers.forEach(clearInterval); };
+    return () => { alive = false; clearTimeout(start); timers.forEach(clearInterval); };
   }, []);
 
   const scored = useMemo(() => vals.map((v) => ({ v, s: status(v, now), score: score(v, now), rel: reliability(v) })), [vals, Math.floor(now / 60000)]);
@@ -101,7 +104,7 @@ function ValidatorsPage() {
     const needle = q.trim().toLowerCase();
     const list = ranked.filter((x) => (st === "all" || x.s === st) && (!sponsor || x.v.sponsor === sponsor) && (!version || x.v.version === version) && (!needle || x.v.id.toLowerCase().includes(needle) || x.v.sponsor.toLowerCase().includes(needle)));
     const key: Record<string, (x: (typeof list)[number]) => number | string> = { score: (x) => x.score, name: (x) => x.v.name.toLowerCase(), rel: (x) => x.rel, rounds: (x) => x.v.last - x.v.first, seen: (x) => x.v.lastSeen ? Date.parse(x.v.lastSeen) : 0, created: (x) => x.v.created, sponsor: (x) => x.v.sponsor.toLowerCase() };
-    const f = key[sort.k] ?? key['score']!;
+    const f = key[sort.k] ?? ((x: (typeof list)[number]) => x.score);
     return list.sort((a, b) => { const A = f(a), B = f(b); return (A < B ? -1 : A > B ? 1 : 0) * sort.dir || a.rank - b.rank; });
   }, [ranked, q, st, sponsor, version, sort]);
   useEffect(() => setPage(0), [q, st, sponsor, version, sort]);
@@ -112,29 +115,36 @@ function ValidatorsPage() {
   const yields = rounds.slice().reverse();
   const flow = transfers.reduce((s, t) => s + (Number(t.amount) || 0), 0);
   const svMax = Math.max(1, ...sponsors.slice(0, 12).map((s) => s.total));
-  const head = (k: string, label: string) => <th><button className={sort.k === k ? "on" : ""} onClick={() => setSort((s) => ({ k, dir: s.k === k ? (s.dir === 1 ? -1 : 1) : k === "name" || k === "sponsor" ? 1 : -1 }))}>{label}{sort.k === k ? (sort.dir === 1 ? " ▲" : " ▼") : ""}</button></th>;
+  const head = (k: string, label: string) => <th><Button variant="ghost" className={sort.k === k ? "on" : ""} onClick={() => setSort((s) => ({ k, dir: s.k === k ? (s.dir === 1 ? -1 : 1) : k === "name" || k === "sponsor" ? 1 : -1 }))}>{label}{sort.k === k ? (sort.dir === 1 ? " ▲" : " ▼") : ""}</Button></th>;
 
   return <div className="vx">
+    <div className="vx-tabs" role="tablist" aria-label="Validator network dashboards">
+      <Button variant="ghost" role="tab" id="validators-tab" aria-controls="validators-panel" aria-selected={tab === "validators"} className={tab === "validators" ? "on" : ""} onClick={() => setTab("validators")}>Validators</Button>
+      <Button variant="ghost" role="tab" id="super-tab" aria-controls="super-panel" aria-selected={tab === "super"} className={tab === "super" ? "on" : ""} onClick={() => setTab("super")}>Super Validators</Button>
+    </div>
+    {tab === "super" && <div id="super-panel" role="tabpanel" aria-labelledby="super-tab"><SuperValidators validators={vals} now={now} /></div>}
+    <div id="validators-panel" role="tabpanel" aria-labelledby="validators-tab" hidden={tab !== "validators"}>
     <header className="vx-head">
-      <div><p className="vx-eyebrow"><i className="vx-dot" /> Canton Network · Live</p><h1>Validators &amp; Super Validators</h1>
-        <p className="vx-lede">Who runs the Canton Network right now — ranked by reliability, recency and tenure, with reward yields per round and live transfer flow.</p></div>
+      <div><p className="vx-eyebrow"><i className="vx-dot" /> Canton Network · MainNet</p><h1>Validators</h1>
+        <p className="vx-lede">MainNet validator activity, reliability, reward issuance and network transfer flow.</p></div>
       <div className="vx-fresh">{observed.live ? "Live" : "Snapshot"} · updated {observed.at ? ago(observed.at, now) : "…"}{r0 && <> · Round <b>{fmt(r0.round)}</b></>}</div>
     </header>
 
     <section className="vx-kpis">
       <Kpi label="Licensed validators" value={stats.total_validator ?? vals.length} sub={`${fmt(counts.live)} live in the last hour`} />
-      <Kpi label="Super validators" value={stats.total_sv ?? 0} sub="Operate the Global Synchronizer" />
+      <Kpi label="Mean round reliability" value={vals.length ? scored.reduce((sum, x) => sum + x.rel * 100, 0) / vals.length : NaN} digits={1} sub="Percent of license rounds not missed" />
       <Kpi label="Total transactions" value={stats.total_transaction ?? NaN} compactNum sub={`${compact(stats.history_tx_14d?.at(-2)?.tx_count ?? NaN)} yesterday`} />
       <Kpi label="Parties" value={stats.total_parties ?? NaN} compactNum sub={`${fmt(stats.featured_app_count ?? NaN)} featured apps`} />
       <Kpi label="CC rewards issued" value={Number(stats.total_reward) || NaN} compactNum sub={price ? `≈ $${compact(Number(stats.total_reward) * price)}` : undefined} />
       <Kpi label="Canton Coin" value={price} digits={4} prefix="$" sub={`Supply ${compact(Number(stats.total_cc))} CC`} />
     </section>
 
+    <section className="vx-version-band"><h2>Validator version distribution</h2><div>{versions.map(([v, count]) => <Button key={v} variant="outline" size="sm" aria-pressed={version === v} onClick={() => setVersion(version === v ? "" : v)}>v{v} <span>{count}</span></Button>)}{!versions.length && <span className="vx-src">No reported versions in this observation.</span>}</div></section>
     <section className="vx-grid">
       <article className="vx-card vx-span2"><h2>Transactions · last 14 days</h2><p className="vx-src">Daily network transactions (today is partial).</p>{stats.history_tx_14d ? <Bars data={stats.history_tx_14d} /> : <div className="vx-skel" />}</article>
       <article className="vx-card"><h2>Validator health</h2><p className="vx-src">Last time each license was active. Click to filter.</p>
-        <div className="vx-health">{(["live", "recent", "idle", "dormant"] as Status[]).map((s) => <button key={s} className={`vx-hs ${s} ${st === s ? "on" : ""}`} onClick={() => setSt(st === s ? "all" : s)}>
-          <span>{s === "live" ? "Live (≤1h)" : s === "recent" ? "Active 24h" : s === "idle" ? "Active 30d" : "Dormant"}</span><b>{fmt(counts[s])}</b><i style={{ width: `${(counts[s] / Math.max(1, vals.length)) * 100}%` }} /></button>)}</div>
+        <div className="vx-health">{(["live", "recent", "idle", "dormant"] as Status[]).map((s) => <Button variant="ghost" key={s} className={`vx-hs ${s} ${st === s ? "on" : ""}`} onClick={() => setSt(st === s ? "all" : s)}>
+          <span>{s === "live" ? "Live (≤1h)" : s === "recent" ? "Active 24h" : s === "idle" ? "Active 30d" : "Dormant"}</span><b>{fmt(counts[s])}</b><i style={{ width: `${(counts[s] / Math.max(1, vals.length)) * 100}%` }} /></Button>)}</div>
       </article>
     </section>
 
@@ -147,8 +157,8 @@ function ValidatorsPage() {
         </div> : <div className="vx-skel" />}
       </article>
       <article className="vx-card"><h2>Super validators · sponsorship ranking</h2><p className="vx-src">Validators onboarded by each sponsor. Click a bar to filter the table.</p>
-        <ol className="vx-sv">{sponsors.slice(0, 12).map((s, i) => <li key={s.name}><button className={sponsor === s.name ? "on" : ""} onClick={() => setSponsor(sponsor === s.name ? "" : s.name)}>
-          <span className="vx-rank">{i + 1}</span><span className="vx-svn">{s.name}</span><span className="vx-svbar"><i style={{ width: `${(s.total / svMax) * 100}%`, animationDelay: `${i * 50}ms` }} /></span><b>{s.total}</b><em>{s.live} live</em></button></li>)}</ol>
+        <ol className="vx-sv">{sponsors.slice(0, 12).map((s, i) => <li key={s.name}><Button variant="ghost" className={sponsor === s.name ? "on" : ""} onClick={() => setSponsor(sponsor === s.name ? "" : s.name)}>
+          <span className="vx-rank">{i + 1}</span><span className="vx-svn">{s.name}</span><span className="vx-svbar"><i style={{ width: `${(s.total / svMax) * 100}%`, animationDelay: `${i * 50}ms` }} /></span><b>{s.total}</b><em>{s.live} live</em></Button></li>)}</ol>
         <a className="vx-ext" href={`${LH}/super-validators`} target="_blank" rel="noreferrer">Super validators on Lighthouse ↗</a>
       </article>
       <article className="vx-card"><h2>Live transfers</h2><p className="vx-src">{transfers.length ? `${fmt(flow, 0)} CC across the last ${transfers.length} transfers · refreshes every 10s` : "Waiting for the live stream…"}</p>
@@ -166,7 +176,7 @@ function ValidatorsPage() {
         <KitSelect value={st} onChange={(e) => setSt(e.target.value as typeof st)} aria-label="Status"><option value="all">All statuses</option>{(["live", "recent", "idle", "dormant"] as Status[]).map((s) => <option key={s} value={s}>{STATUS_LABEL[s]}</option>)}</KitSelect>
         <KitSelect value={sponsor} onChange={(e) => setSponsor(e.target.value)} aria-label="Sponsor"><option value="">All sponsors</option>{sponsors.map((s) => <option key={s.name} value={s.name}>{s.name} ({s.total})</option>)}</KitSelect>
         <KitSelect value={version} onChange={(e) => setVersion(e.target.value)} aria-label="Version"><option value="">All versions</option>{versions.map(([v, n]) => <option key={v} value={v}>{v} ({n})</option>)}</KitSelect>
-        {(q || st !== "all" || sponsor || version) && <button className="vx-clear" onClick={() => { setQ(""); setSt("all"); setSponsor(""); setVersion(""); }}>Clear</button>}
+        {(q || st !== "all" || sponsor || version) && <Button variant="ghost" className="vx-clear" onClick={() => { setQ(""); setSt("all"); setSponsor(""); setVersion(""); }}>Clear</Button>}
       </div>
       <p className="vx-src">Score = 50% rounds not missed · 30% recency · 20% tenure. Rank is network-wide.</p>
       <div className="vx-scroll"><table className="vx-table">
@@ -174,18 +184,19 @@ function ValidatorsPage() {
         <tbody>{shown.map((x) => <tr key={x.v.id}>
           <td className="vx-r">{x.rank}</td>
           <td><span className={`vx-st ${x.s}`} title={STATUS_LABEL[x.s]} />{x.v.name}</td>
-          <td><button className="vx-link" onClick={() => setSponsor(x.v.sponsor)}>{x.v.sponsor}</button></td>
+          <td><Button variant="ghost" className="vx-link" onClick={() => setSponsor(x.v.sponsor)}>{x.v.sponsor}</Button></td>
           <td><span className="vx-score"><span className="vx-sb"><i style={{ width: `${x.score}%` }} /></span><b>{x.score}</b></span></td>
           <td>{fmt(x.rel * 100, 1)}%</td>
           <td>{fmt(x.v.last - x.v.first)}</td>
           <td>{ago(x.v.lastSeen, now)}</td>
-          <td>{x.v.version ? <button className="vx-link" onClick={() => setVersion(x.v.version)}>{x.v.version}</button> : "—"}</td>
+          <td>{x.v.version ? <Button variant="ghost" className="vx-link" onClick={() => setVersion(x.v.version)}>{x.v.version}</Button> : "—"}</td>
           <td>{x.v.created}</td>
           <td><a className="vx-ext" href={`${LH}/validators/${encodeURIComponent(x.v.id)}`} target="_blank" rel="noreferrer" aria-label={`Open ${x.v.name} on Lighthouse`}>↗</a></td>
         </tr>)}{!shown.length && <tr><td colSpan={10} className="vx-empty">{vals.length ? "No validators match these filters." : "Loading validators…"}</td></tr>}</tbody>
       </table></div>
-      <div className="vx-pager"><button disabled={page === 0} onClick={() => setPage(page - 1)}>← Prev</button><span>Page {page + 1} of {pages}</span><button disabled={page >= pages - 1} onClick={() => setPage(page + 1)}>Next →</button></div>
+      <div className="vx-pager"><Button variant="ghost" disabled={page === 0} onClick={() => setPage(page - 1)}>← Prev</Button><span>Page {page + 1} of {pages}</span><Button variant="ghost" disabled={page >= pages - 1} onClick={() => setPage(page + 1)}>Next →</Button></div>
     </section>
-    <p className="vx-src vx-foot">Source: Canton Network data via Lighthouse (cantonloop.com). Scores are CantonSignals' own composite, not an official rating.</p>
+    <p className="vx-src vx-foot">Source: Canton Network MainNet data via Lighthouse (cantonloop.com). Activity windows are not uptime guarantees. Scores are CantonSignals' own composite, not an official rating.</p>
+    </div>
   </div>;
 }

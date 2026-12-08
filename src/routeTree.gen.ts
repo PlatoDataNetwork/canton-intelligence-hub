@@ -140,6 +140,7 @@ import { Route as ApiPublicSignalsRouteImport } from './routes/api/public/signal
 import { Route as ApiPublicSiteCaptureRouteImport } from './routes/api/public/site-capture'
 import { Route as ApiPublicSiteCaptureImageRouteImport } from './routes/api/public/site-capture-image'
 import { Route as ApiPublicSocialPublishRouteImport } from './routes/api/public/social-publish'
+import { Route as ApiPublicValidatorNetworkRouteImport } from './routes/api/public/validator-network'
 import { Route as ApiPublicWhitepaperPdfRouteImport } from './routes/api/public/whitepaper-pdf'
 import { Route as ApiPublicXDataRouteImport } from './routes/api/public/x-data'
 import { Route as ApiPublicXOauthRouteImport } from './routes/api/public/x-oauth'
@@ -852,6 +853,12 @@ const ApiPublicSocialPublishRoute = ApiPublicSocialPublishRouteImport.update({
   path: '/api/public/social-publish',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicValidatorNetworkRoute =
+  ApiPublicValidatorNetworkRouteImport.update({
+    id: '/api/public/validator-network',
+    path: '/api/public/validator-network',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiPublicWhitepaperPdfRoute = ApiPublicWhitepaperPdfRouteImport.update({
   id: '/api/public/whitepaper-pdf',
   path: '/api/public/whitepaper-pdf',
@@ -1178,6 +1185,7 @@ export interface FileRoutesByFullPath {
   '/api/public/site-capture': typeof ApiPublicSiteCaptureRoute
   '/api/public/site-capture-image': typeof ApiPublicSiteCaptureImageRoute
   '/api/public/social-publish': typeof ApiPublicSocialPublishRoute
+  '/api/public/validator-network': typeof ApiPublicValidatorNetworkRoute
   '/api/public/whitepaper-pdf': typeof ApiPublicWhitepaperPdfRoute
   '/api/public/x-data': typeof ApiPublicXDataRoute
   '/api/public/x-oauth': typeof ApiPublicXOauthRoute
@@ -1346,6 +1354,7 @@ export interface FileRoutesByTo {
   '/api/public/site-capture': typeof ApiPublicSiteCaptureRoute
   '/api/public/site-capture-image': typeof ApiPublicSiteCaptureImageRoute
   '/api/public/social-publish': typeof ApiPublicSocialPublishRoute
+  '/api/public/validator-network': typeof ApiPublicValidatorNetworkRoute
   '/api/public/whitepaper-pdf': typeof ApiPublicWhitepaperPdfRoute
   '/api/public/x-data': typeof ApiPublicXDataRoute
   '/api/public/x-oauth': typeof ApiPublicXOauthRoute
@@ -1517,6 +1526,7 @@ export interface FileRoutesById {
   '/api/public/site-capture': typeof ApiPublicSiteCaptureRoute
   '/api/public/site-capture-image': typeof ApiPublicSiteCaptureImageRoute
   '/api/public/social-publish': typeof ApiPublicSocialPublishRoute
+  '/api/public/validator-network': typeof ApiPublicValidatorNetworkRoute
   '/api/public/whitepaper-pdf': typeof ApiPublicWhitepaperPdfRoute
   '/api/public/x-data': typeof ApiPublicXDataRoute
   '/api/public/x-oauth': typeof ApiPublicXOauthRoute
@@ -1688,6 +1698,7 @@ export interface FileRouteTypes {
     | '/api/public/site-capture'
     | '/api/public/site-capture-image'
     | '/api/public/social-publish'
+    | '/api/public/validator-network'
     | '/api/public/whitepaper-pdf'
     | '/api/public/x-data'
     | '/api/public/x-oauth'
@@ -1856,6 +1867,7 @@ export interface FileRouteTypes {
     | '/api/public/site-capture'
     | '/api/public/site-capture-image'
     | '/api/public/social-publish'
+    | '/api/public/validator-network'
     | '/api/public/whitepaper-pdf'
     | '/api/public/x-data'
     | '/api/public/x-oauth'
@@ -2026,6 +2038,7 @@ export interface FileRouteTypes {
     | '/api/public/site-capture'
     | '/api/public/site-capture-image'
     | '/api/public/social-publish'
+    | '/api/public/validator-network'
     | '/api/public/whitepaper-pdf'
     | '/api/public/x-data'
     | '/api/public/x-oauth'
@@ -2153,6 +2166,7 @@ export interface RootRouteChildren {
   ApiPublicSiteCaptureRoute: typeof ApiPublicSiteCaptureRoute
   ApiPublicSiteCaptureImageRoute: typeof ApiPublicSiteCaptureImageRoute
   ApiPublicSocialPublishRoute: typeof ApiPublicSocialPublishRoute
+  ApiPublicValidatorNetworkRoute: typeof ApiPublicValidatorNetworkRoute
   ApiPublicWhitepaperPdfRoute: typeof ApiPublicWhitepaperPdfRoute
   ApiPublicXDataRoute: typeof ApiPublicXDataRoute
   ApiPublicXOauthRoute: typeof ApiPublicXOauthRoute
@@ -3111,6 +3125,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicSocialPublishRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/validator-network': {
+      id: '/api/public/validator-network'
+      path: '/api/public/validator-network'
+      fullPath: '/api/public/validator-network'
+      preLoaderRoute: typeof ApiPublicValidatorNetworkRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/whitepaper-pdf': {
       id: '/api/public/whitepaper-pdf'
       path: '/api/public/whitepaper-pdf'
@@ -3580,6 +3601,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicSiteCaptureRoute: ApiPublicSiteCaptureRoute,
   ApiPublicSiteCaptureImageRoute: ApiPublicSiteCaptureImageRoute,
   ApiPublicSocialPublishRoute: ApiPublicSocialPublishRoute,
+  ApiPublicValidatorNetworkRoute: ApiPublicValidatorNetworkRoute,
   ApiPublicWhitepaperPdfRoute: ApiPublicWhitepaperPdfRoute,
   ApiPublicXDataRoute: ApiPublicXDataRoute,
   ApiPublicXOauthRoute: ApiPublicXOauthRoute,

@@ -497,6 +497,12 @@ export const API_ROUTE_METHODS = [
     ]
   },
   {
+    "path": "/api/public/validator-network",
+    "methods": [
+      "GET"
+    ]
+  },
+  {
     "path": "/api/public/whitepaper-pdf",
     "methods": [
       "GET"

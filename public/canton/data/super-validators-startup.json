@@ -1,0 +1,277 @@
+[
+  {
+    "network": "mainnet",
+    "capturedAt": "2026-12-08T06:20:06.653540+00:00",
+    "deployment": {
+      "network": "mainnet",
+      "sv": {
+        "migration_id": 4,
+        "serial_id": 7,
+        "version": "0.10.5"
+      },
+      "synchronizer": {
+        "current": {
+          "serial_id": 7,
+          "version": "0.10.5"
+        },
+        "legacy": null,
+        "successor": null
+      }
+    },
+    "nodes": [
+      {
+        "name": "C7-Technology-Services-Limited",
+        "scanUrl": "https://scan.sv-1.global.canton.network.c7.digital",
+        "version": "0.10.5"
+      },
+      {
+        "name": "Cumberland-1",
+        "scanUrl": "https://scan.sv-1.global.canton.network.cumberland.io",
+        "version": "0.10.5"
+      },
+      {
+        "name": "Cumberland-2",
+        "scanUrl": "https://scan.sv-2.global.canton.network.cumberland.io",
+        "version": "0.10.5"
+      },
+      {
+        "name": "Digital-Asset-1",
+        "scanUrl": "https://scan.sv-1.global.canton.network.digitalasset.com",
+        "version": "0.10.5"
+      },
+      {
+        "name": "Digital-Asset-2",
+        "scanUrl": "https://scan.sv-2.global.canton.network.digitalasset.com",
+        "version": "0.10.5"
+      },
+      {
+        "name": "Five-North-1",
+        "scanUrl": "https://scan.sv-1.global.canton.network.fivenorth.io",
+        "version": "0.10.5"
+      },
+      {
+        "name": "Global-Synchronizer-Foundation",
+        "scanUrl": "https://scan.sv-1.global.canton.network.sync.global",
+        "version": "0.10.5"
+      },
+      {
+        "name": "Liberty-City-Ventures-1",
+        "scanUrl": "https://scan.sv-1.global.canton.network.lcv.mpch.io",
+        "version": "0.10.5"
+      },
+      {
+        "name": "MPC-Holding-Inc",
+        "scanUrl": "https://scan.sv-1.global.canton.network.mpch.io",
+        "version": "0.10.5"
+      },
+      {
+        "name": "Orb-1-LP-1",
+        "scanUrl": "https://scan.sv-1.global.canton.network.orb1lp.mpch.io",
+        "version": "0.10.5"
+      },
+      {
+        "name": "Proof-Group-1",
+        "scanUrl": "https://scan.sv-1.global.canton.network.proofgroup.xyz",
+        "version": "0.10.5"
+      },
+      {
+        "name": "SV-Nodeops-Limited",
+        "scanUrl": "https://scan.sv.global.canton.network.sv-nodeops.com",
+        "version": "0.10.5"
+      },
+      {
+        "name": "Tradeweb-Markets-1",
+        "scanUrl": "https://scan.sv-1.global.canton.network.tradeweb.com",
+        "version": "0.10.5"
+      }
+    ],
+    "stale": true
+  },
+  {
+    "network": "testnet",
+    "capturedAt": "2026-12-08T06:20:06.653748+00:00",
+    "deployment": {
+      "network": "testnet",
+      "sv": {
+        "migration_id": 1,
+        "serial_id": 5,
+        "version": "0.10.5"
+      },
+      "synchronizer": {
+        "current": {
+          "serial_id": 5,
+          "version": "0.10.5"
+        },
+        "legacy": {
+          "serial_id": "4",
+          "version": "0.10.2"
+        },
+        "successor": null
+      }
+    },
+    "nodes": [
+      {
+        "name": "C7-Technology-Services-Limited",
+        "scanUrl": "https://scan.sv-1.test.global.canton.network.c7.digital",
+        "version": "0.10.5"
+      },
+      {
+        "name": "Cumberland-1",
+        "scanUrl": "https://scan.sv-1.test.global.canton.network.cumberland.io",
+        "version": "0.10.5"
+      },
+      {
+        "name": "Cumberland-2",
+        "scanUrl": "https://scan.sv-2.test.global.canton.network.cumberland.io",
+        "version": "0.10.5"
+      },
+      {
+        "name": "Digital-Asset-1",
+        "scanUrl": "https://scan.sv-1.test.global.canton.network.digitalasset.com",
+        "version": "0.10.5"
+      },
+      {
+        "name": "Digital-Asset-2",
+        "scanUrl": "https://scan.sv-2.test.global.canton.network.digitalasset.com",
+        "version": "0.10.5"
+      },
+      {
+        "name": "Five-North-1",
+        "scanUrl": "https://scan.sv-1.test.global.canton.network.fivenorth.io",
+        "version": "0.10.5"
+      },
+      {
+        "name": "Global-Synchronizer-Foundation",
+        "scanUrl": "https://scan.sv-1.test.global.canton.network.sync.global",
+        "version": "0.10.5"
+      },
+      {
+        "name": "Liberty-City-Ventures-1",
+        "scanUrl": "https://scan.sv-1.test.global.canton.network.lcv.mpch.io",
+        "version": "0.10.5"
+      },
+      {
+        "name": "MPC-Holding-Inc",
+        "scanUrl": "https://scan.sv-1.test.global.canton.network.mpch.io",
+        "version": "0.10.5"
+      },
+      {
+        "name": "Orb-1-LP-1",
+        "scanUrl": "https://scan.sv-1.test.global.canton.network.orb1lp.mpch.io",
+        "version": "0.10.5"
+      },
+      {
+        "name": "Proof-Group-1",
+        "scanUrl": "https://scan.sv-1.test.global.canton.network.proofgroup.xyz",
+        "version": "0.10.5"
+      },
+      {
+        "name": "SV-Nodeops-Limited",
+        "scanUrl": "https://scan.sv.test.global.canton.network.sv-nodeops.com",
+        "version": "0.10.5"
+      },
+      {
+        "name": "Tradeweb-Markets-1",
+        "scanUrl": "https://scan.sv.test.global.canton.network.tradeweb.com",
+        "version": "0.10.5"
+      }
+    ],
+    "stale": true
+  },
+  {
+    "network": "devnet",
+    "capturedAt": "2026-12-08T06:20:06.653864+00:00",
+    "deployment": {
+      "network": "devnet",
+      "sv": {
+        "migration_id": 1,
+        "serial_id": 8,
+        "version": "0.10.5"
+      },
+      "synchronizer": {
+        "current": {
+          "serial_id": 8,
+          "version": "0.10.5"
+        },
+        "legacy": {
+          "serial_id": 7,
+          "version": "0.10.2"
+        },
+        "successor": null
+      }
+    },
+    "nodes": [
+      {
+        "name": "C7-Technology-Services-Limited",
+        "scanUrl": "https://scan.sv-1.dev.global.canton.network.c7.digital",
+        "version": "0.10.5"
+      },
+      {
+        "name": "Cumberland-1",
+        "scanUrl": "https://scan.sv-1.dev.global.canton.network.cumberland.io",
+        "version": "0.10.5"
+      },
+      {
+        "name": "Cumberland-2",
+        "scanUrl": "https://scan.sv-2.dev.global.canton.network.cumberland.io",
+        "version": "0.10.5"
+      },
+      {
+        "name": "DA-Helm-Test-Node",
+        "scanUrl": "https://scan.sv.dev.global.canton.network.digitalasset.com",
+        "version": "0.10.5"
+      },
+      {
+        "name": "Digital-Asset-1",
+        "scanUrl": "https://scan.sv-1.dev.global.canton.network.digitalasset.com",
+        "version": "0.10.5"
+      },
+      {
+        "name": "Digital-Asset-2",
+        "scanUrl": "https://scan.sv-2.dev.global.canton.network.digitalasset.com",
+        "version": "0.10.5"
+      },
+      {
+        "name": "Five-North-1",
+        "scanUrl": "https://scan.sv-1.dev.global.canton.network.fivenorth.io",
+        "version": "0.10.5"
+      },
+      {
+        "name": "Global-Synchronizer-Foundation",
+        "scanUrl": "https://scan.sv-1.dev.global.canton.network.sync.global",
+        "version": "0.10.5"
+      },
+      {
+        "name": "Liberty-City-Ventures-1",
+        "scanUrl": "https://scan.sv-1.dev.global.canton.network.lcv.mpch.io",
+        "version": "0.10.5"
+      },
+      {
+        "name": "MPC-Holding-Inc",
+        "scanUrl": "https://scan.sv-1.dev.global.canton.network.mpch.io",
+        "version": "0.10.5"
+      },
+      {
+        "name": "Orb-1-LP-1",
+        "scanUrl": "https://scan.sv-1.dev.global.canton.network.orb1lp.mpch.io",
+        "version": "0.10.5"
+      },
+      {
+        "name": "Proof-Group-1",
+        "scanUrl": "https://scan.sv-1.dev.global.canton.network.proofgroup.xyz",
+        "version": "0.10.5"
+      },
+      {
+        "name": "SV-Nodeops-Limited",
+        "scanUrl": "https://scan.sv.dev.global.canton.network.sv-nodeops.com",
+        "version": "0.10.5"
+      },
+      {
+        "name": "Tradeweb-Markets-1",
+        "scanUrl": "https://scan.sv-1.dev.global.canton.network.tradeweb.com",
+        "version": "0.10.5"
+      }
+    ],
+    "stale": true
+  }
+]

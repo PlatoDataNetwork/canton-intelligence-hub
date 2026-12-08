@@ -1,5 +1,10 @@
 # Roadmap
 
+## Validators and Super Validators network analytics (8 Dec 2026)
+- [x] Add two dashboard tabs, preserving validator rankings and activity analytics, with mean round reliability and version filters.
+- [x] Connect official MainNet, TestNet and DevNet Super Validator deployment/version data with dated fallback observations, network comparisons, search, version filters and cross-network node details.
+- [x] Verify real source reads (13/13/14 nodes), both tabs and desktop/mobile layouts without page errors or overflow; network math, source resilience and API boundary tests pass. Publication remains separate; version alignment is not presented as uptime.
+
 ## X Data Profile visits (7 Dec 2026)
 - [x] Show the owner-reported 18,358 @infinitimarkets profile visits with its confirmed 7-day period, separately from live post clicks; seven tests pass, desktop/mobile card readback verified without page errors or overflow. Preview only.
 
