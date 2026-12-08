@@ -7,7 +7,7 @@ import { SiteLayout } from "./SiteLayout";
 import { getSavedKey, saveKey } from "./api-key-store";
 import { SILOS, type Silo } from "@/lib/public-api/export";
 import { EXPORT_DISCLOSURE } from "@/lib/public-api/export-disclosure";
-import { rowsFromFeed, toCsv, type V3Row } from "./v3/convert";
+import { rowsFromFeed, toCsv } from "./v3/convert";
 import { Check, Sheet } from "lucide-react";
 
 function TerminalExportsLayout({ children }: { children: ReactNode }) {
@@ -21,31 +21,27 @@ export function DataExports({ app = false }: { app?: boolean }) {
   const [error, setError] = useState("");
   const [selection, setSelection] = useState<Silo[]>(["signals"]);
   const [format, setFormat] = useState<"md" | "json" | "rss" | "csv">("json");
-  const page = 1, limit = 25;
+  const page = 1, limit = 100;
   const setPage = (_: number) => {};
-  const [preview, setPreview] = useState<{ rows: V3Row[]; busy: boolean; err: string }>({ rows: [], busy: false, err: "" });
+  const [preview, setPreview] = useState<{ body: string; busy: boolean; err: string }>({ body: "", busy: false, err: "" });
   const [result, setResult] = useState<{ body: string; format: string } | null>(null);
   const [copied, setCopied] = useState(false);
   const params = new URLSearchParams({ silos: selection.join(","), page: String(page), limit: String(limit) });
   const path = `/api/public/v2/export/data.${format === "csv" ? "json" : format}?${params}`;
   const silosKey = selection.join(",");
-  // Live preview: a few records from each chosen dataset, refreshed when the selection changes.
+  // Live preview: the full export in the chosen format, exactly as it will download.
   useEffect(() => {
-    if (!connected || !selection.length) { setPreview({ rows: [], busy: false, err: "" }); return; }
+    if (!connected || !selection.length) { setPreview({ body: "", busy: false, err: "" }); return; }
     let live = true;
     setPreview(p => ({ ...p, busy: true, err: "" }));
     const t = setTimeout(async () => {
       try {
-        const res = await fetch(`/api/public/v2/export/data.json?silos=${silosKey}&limit=5`, { headers: { "x-api-key": key.trim() } });
-        const j = await res.json().catch(() => null);
-        if (!res.ok || !j) throw new Error(j?.error?.message ?? "Preview unavailable right now.");
-        const items: { tags?: string[] }[] = Array.isArray(j.items) ? j.items : [];
-        const rows = items.flatMap(it => rowsFromFeed(it.tags?.[0] ?? "", { items: [it] }));
-        if (live) setPreview({ rows, busy: false, err: "" });
-      } catch (e) { if (live) setPreview({ rows: [], busy: false, err: e instanceof Error ? e.message : "Preview unavailable." }); }
+        const body = await buildBody(path, key, format);
+        if (live) setPreview({ body, busy: false, err: "" });
+      } catch (e) { if (live) setPreview({ body: "", busy: false, err: e instanceof Error ? e.message : "Preview unavailable." }); }
     }, 350);
     return () => { live = false; clearTimeout(t); };
-  }, [connected, silosKey]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [connected, silosKey, format]); // eslint-disable-line react-hooks/exhaustive-deps
   const Wrap = app ? TerminalExportsLayout : SiteLayout;
   async function fetchFile(pathname: string, credential: string) {
     const res = await fetch(pathname, { headers: { "x-api-key": credential.trim() } });
@@ -55,6 +51,16 @@ export function DataExports({ app = false }: { app?: boolean }) {
       throw new Error(data?.error?.message ?? "Export unavailable. Please try again.");
     }
     return res.text();
+  }
+  async function buildBody(pathname: string, credential: string, fmt: string) {
+    const body = await fetchFile(pathname, credential);
+    if (fmt === "csv") {
+      const feed = JSON.parse(body) as { items?: { tags?: string[] }[] };
+      const rows = (feed.items ?? []).flatMap(it => rowsFromFeed(it.tags?.[0] ?? "", { items: [it] }));
+      return toCsv(rows, EXPORT_DISCLOSURE);
+    }
+    if (fmt === "json") { try { return JSON.stringify(JSON.parse(body), null, 2); } catch { return body; } }
+    return body;
   }
   async function connect(e: FormEvent) {
     e.preventDefault(); setBusy(true); setError("");
@@ -68,12 +74,7 @@ export function DataExports({ app = false }: { app?: boolean }) {
   async function generate() {
     setBusy(true); setError(""); setResult(null);
     try {
-      const body = await fetchFile(path, key);
-      if (format === "csv") {
-        const feed = JSON.parse(body) as { items?: { tags?: string[] }[] };
-        const rows = (feed.items ?? []).flatMap(it => rowsFromFeed(it.tags?.[0] ?? "", { items: [it] }));
-        setResult({ body: toCsv(rows, EXPORT_DISCLOSURE), format });
-      } else setResult({ body, format });
+      setResult({ body: await buildBody(path, key, format), format });
     }
     catch (e) { setError(e instanceof Error ? e.message : "Unable to generate export."); }
     finally { setBusy(false); }
@@ -117,9 +118,9 @@ export function DataExports({ app = false }: { app?: boolean }) {
             <div className="dx-formats" role="group" aria-label="File format">{FORMATS.map(([id, Icon, name, hint]) => <button type="button" key={id} aria-pressed={format === id} className={`dx-format ${format === id ? "dx-card-on" : ""}`} onClick={() => { setFormat(id); reset(); }}>{format === id && <span className="dx-tick" aria-hidden="true"><Check size={12} /></span>}<Icon size={20} /><span className="dx-card-t">{name} <span className="dx-ext">.{id}</span></span><span className="dx-card-d">{hint}</span></button>)}</div>
           </div>
           <div className="dx-panel">
-            <div className="dx-panel-head"><span className="dx-num">4</span><div><h2>Live preview</h2><p>{connected ? `First records from ${selection.length} dataset${selection.length === 1 ? "" : "s"} — updates as you change the selection.` : "Connect a key in step 1 to see your data here."}</p></div>{preview.busy && <LoaderCircle className="animate-spin" size={18} />}</div>
+            <div className="dx-panel-head"><span className="dx-num">4</span><div><h2>Live preview</h2><p>{connected ? `All records from ${selection.length} dataset${selection.length === 1 ? "" : "s"}, shown exactly as the ${format.toUpperCase()} file — updates as you change datasets or format.` : "Connect a key in step 1 to see your data here."}</p></div>{preview.busy && <LoaderCircle className="animate-spin" size={18} />}</div>
             {preview.err && <p role="alert" className="dx-err">{preview.err}</p>}
-            {preview.rows.length ? <div className="dx-preview"><table><thead><tr><th>Dataset</th><th>Title</th><th>Published</th></tr></thead><tbody>{preview.rows.map((r, i) => <tr key={`${r.id}-${i}`}><td>{SILOS.find(([id]) => id === r.dataset)?.[1] ?? r.dataset}</td><td>{r.url ? <a href={r.url} target="_blank" rel="noreferrer">{r.title || r.id}</a> : r.title || r.id}</td><td>{r.published ? r.published.slice(0, 10) : "—"}</td></tr>)}</tbody></table></div> : connected && !preview.busy && !preview.err ? <p className="dx-note">{selection.length ? "No records to preview." : "Choose at least one dataset."}</p> : null}
+            {preview.body ? <pre className="dx-code dx-preview max-h-[32rem] overflow-auto whitespace-pre-wrap">{preview.body}</pre> : connected && !preview.busy && !preview.err ? <p className="dx-note">{selection.length ? "No records to preview." : "Choose at least one dataset."}</p> : null}
           </div>
         </div>
         <aside className="dx-side">
