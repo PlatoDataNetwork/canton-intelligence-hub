@@ -154,7 +154,7 @@ export function SimpleApi() {
             <div className="v3-row">
               <button type="button" className="site-btn ghost" disabled={!rows.length} onClick={() => downloadText(toJson(rows, EXPORT_DISCLOSURE), `canton-signals-${stamp}.json`, "application/json")}><Download size={14} /> JSON</button>
               <button type="button" className="site-btn ghost" disabled={!rows.length} onClick={() => downloadText(toMarkdown(rows, EXPORT_DISCLOSURE), `canton-signals-${stamp}.md`, "text/markdown")}><Download size={14} /> .md</button>
-              <button type="button" className="site-btn ghost" disabled={!rows.length} onClick={() => downloadText(toCsv(rows), `canton-signals-${stamp}.csv`, "text/csv")}><Download size={14} /> CSV</button>
+              <button type="button" className="site-btn ghost" disabled={!rows.length} onClick={() => downloadText(toCsv(rows, EXPORT_DISCLOSURE), `canton-signals-${stamp}.csv`, "text/csv")}><Download size={14} /> CSV</button>
             </div>
           </div>
         </li>

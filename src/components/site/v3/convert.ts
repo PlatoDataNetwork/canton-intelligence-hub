@@ -24,8 +24,10 @@ export function csvCell(v: string): string {
   return /[",\n\r]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v;
 }
 
-export function toCsv(rows: V3Row[]): string {
-  return [COLS.join(","), ...rows.map((r) => COLS.map((c) => csvCell(r[c])).join(","))].join("\r\n") + "\r\n";
+export function toCsv(rows: V3Row[], disclosure?: string): string {
+  const lines = [COLS.join(","), ...rows.map((r) => COLS.map((c) => csvCell(r[c])).join(","))];
+  if (disclosure) lines.push("", csvCell(`Disclaimer & Important Disclosures: ${disclosure}`));
+  return lines.join("\r\n") + "\r\n";
 }
 
 export function toMarkdown(rows: V3Row[], disclosure: string): string {
