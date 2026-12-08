@@ -161,7 +161,7 @@ export function XDataPage() {
     <div className="site intel-app-shell"><main>
       <section className="site-page-head">
         <div className="site-eyebrow">Canton Signals · X Analytics · Live from the X API</div>
-        <h1 className="site-h1 text-left" style={{ fontWeight: 700, letterSpacing: "-0.03em", lineHeight: 1.02 }}>X Data.<br />Our Reach. Live.</h1>
+        <h1 className="site-h1 text-left">X Data.<br /><em>Our Reach. Live.</em></h1>
         <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
           <p className="max-w-2xl text-muted-foreground">Audience and post performance for our X accounts. Updated {when(data.generatedAt)}.</p>
           <button disabled={busy} onClick={async () => { setBusy(true); try { qc.setQueryData(xDataQuery.queryKey, await refreshXData()); } finally { setBusy(false); } }}

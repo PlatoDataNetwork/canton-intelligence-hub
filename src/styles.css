@@ -77,6 +77,8 @@
   --radius-4xl: calc(var(--radius) + 16px);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-page-heading: var(--page-heading-foreground);
+  --color-page-heading-secondary: var(--page-heading-secondary);
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
   --color-popover: var(--popover);
@@ -113,6 +115,9 @@
 
 :root {
   --heading-letter-spacing: 0;
+  --page-heading-size: 64px;
+  --page-heading-foreground: oklch(0.960039267 0.005303423 106.498964);
+  --page-heading-secondary: oklch(0.686 0.011 286);
   --rd-background: var(--overview-background);
   --rd-foreground: var(--overview-foreground);
   --rd-muted: var(--overview-muted);
@@ -1019,6 +1024,37 @@ h1, .site-h1, .site-h2 {
 h1 *, .site-h1 *, .site-h2 *, .brand-name * {
   letter-spacing: inherit !important;
 }
+/* Page titles share the API scale, without resizing document bodies,
+   previews, dialogs or fixed-format slides. Local page styles can load later. */
+html[data-theme=light] {
+  --page-heading-foreground: oklch(0.192 0.004 286);
+  --page-heading-secondary: oklch(0.448 0.012 286);
+}
+h1:not(:where(.ag-md *, .xp-md *, .rs-article *, .wp-article *, .dk-slide *, .rd-slide *, [role=dialog] *, .ci-fallback-h1)),
+html body :is(.ci-main, .site, .sip-root) h1:not(:where(.ag-md *, .xp-md *, .rs-article *, .wp-article *, .dk-slide *, .rd-slide *, [role=dialog] *, .ci-fallback-h1)),
+.site-h1-sub {
+  font-size: var(--page-heading-size) !important;
+  font-weight: 700 !important;
+  line-height: 1.02 !important;
+  letter-spacing: var(--heading-letter-spacing) !important;
+  color: var(--page-heading-foreground) !important;
+  max-width: 100%;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.site-h1 em, .intel-h1 em, .site-h1-sub em,
+.page-heading-secondary {
+  color: var(--page-heading-secondary) !important;
+  font-style: normal;
+}
+.page-heading-primary { color: var(--page-heading-foreground) !important; }
+.page-heading-subtitle {
+  display: block;
+  font: inherit;
+  margin-top: 6px;
+}
+@media (max-width: 1024px) { :root { --page-heading-size: 48px; } }
+@media (max-width: 640px) { :root { --page-heading-size: 36px; } }
 /* Data Exports layout */
 .dx .dx-lede { margin-top: 16px; max-width: 640px; color: var(--s-dim, var(--muted-foreground)); font-size: 16px; line-height: 1.55; }
 .dx .dx-grid { display: grid; grid-template-columns: minmax(0,1fr) 340px; gap: 24px; align-items: start; }

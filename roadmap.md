@@ -1,5 +1,9 @@
 # Roadmap
 
+## Shared page heading pattern (8 Dec 2026)
+- [x] Apply the API heading scale and primary/secondary contrast across page headers; use the requested pale primary text on the API headline and match the Registry reference.
+- [x] Verify 24 desktop/phone pages, light-mode contrast and unchanged documentation overlay typography; 16 existing API/navigation tests pass. Preview only.
+
 ## Dev Fund and expanded validator analytics (8 Dec 2026)
 - [x] Expand MainNet license participation/onboarding and SV operator weights, hosted/escrow configuration counts and complete 30-day issued rewards using documented Lighthouse data without placeholder balances or cross-network totals.
 - [x] Add /dev-fund and menu with 44 official SIG discussions across 20 groups, Canton/GitHub evidence, funding realization and recipient rankings, grant pagination, beneficiaries, search and filters; forum evidence is a dated offline catalog, ledger observations refresh every five minutes with dated fallback.

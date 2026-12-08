@@ -153,7 +153,7 @@ function RegistryPage() {
   return (
     <main>
       <div className="eyebrow">Master ecosystem database</div>
-      <h1>Project Registry</h1>
+      <h1>Project Registry.<span className="page-heading-subtitle page-heading-secondary">Canonical ecosystem directory.</span></h1>
       <p className="lede">One canonical record per project, merged from the official directory, the independent Canton Wiki and CCTools. Records merge only on identical names, or same website domain plus a name prefix; everything else stays separate and is linked in the graph.</p>
       <div className="tools reg-tools">
         <div className="reg-search">
