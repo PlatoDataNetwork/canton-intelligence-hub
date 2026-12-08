@@ -141,7 +141,7 @@ function AccountView({ a }: { a: XAccountData }) {
   );
 }
 
-function AccountTab({ active, onClick, avatar, name, handle }: { active: boolean; onClick: () => void; avatar?: string; name: string; handle?: string }) {
+function AccountTab({ active, onClick, avatar, name, handle }: { active: boolean; onClick: () => void; avatar?: string | undefined; name: string; handle?: string }) {
   return (
     <button type="button" onClick={onClick} aria-pressed={active} className={`flex w-full items-center gap-3 rounded-full px-4 py-3 text-left transition-colors ${active ? "bg-accent text-foreground" : "text-muted-foreground hover:text-foreground"}`}>
       {avatar ? <img src={avatar} alt="" className="h-9 w-9 shrink-0 rounded-lg" /> : <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg border border-border text-sm font-bold text-foreground">X</span>}
