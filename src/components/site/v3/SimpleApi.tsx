@@ -78,11 +78,7 @@ export function SimpleApi() {
 
   return (
     <section className="site-sec v3" id="simple-api" style={{ paddingTop: 20 }}>
-      <div className="site-eyebrow">API v3 · Simple</div>
-      <h2 className="site-h2">Five steps from zero to data.</h2>
-      <p className="site-p">No code needed. Get a free key, paste it, pick your datasets and press Run — the results fill in below, ready to download.</p>
-
-      <ol className="v3-steps">
+      <ol className="v3-steps" style={{ marginTop: 0 }}>
         <li className="v3-step">
           <span className="v3-n">1</span>
           <div className="v3-body">

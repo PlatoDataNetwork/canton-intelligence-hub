@@ -54,165 +54,19 @@ function TerminalDocsLayout({ children }: { children: ReactNode }) {
 }
 
 export function ApiDocs({ app = false }: { app?: boolean }) {
-  const [version, setVersion] = useState<ApiVersion>("v2");
-  useEffect(() => {
-    const q = new URLSearchParams(window.location.search).get("v");
-    if (q === "v1" || q === "v2" || q === "v3") setVersion(q);
-  }, []);
-  function pickVersion(next: ApiVersion) {
-    setVersion(next);
-    const url = new URL(window.location.href);
-    url.searchParams.set("v", next);
-    history.replaceState(history.state, "", url.pathname + url.search + url.hash);
-  }
   const Wrap = app ? TerminalDocsLayout : SiteLayout;
-  const dv: "v1" | "v2" = version === "v1" ? "v1" : "v2";
-  const isV2 = dv === "v2";
   return (
     <Wrap>
       <div className="api-docs-content">
-      <section className="site-page-head">
-        <div className="api-head">
-          <div className="api-head-main">
-            <div className="site-eyebrow">API</div>
-            <h1 className="site-h1 api-title" style={{ textAlign: "left" }}>
-              Canton Open Intelligence API.
-              <em>Ask the ecosystem. Programmatically.</em>
-            </h1>
-            <p className="site-p">
-              Everything Canton Signals shows on screen is available to you as well — the registry,
-              the Signal Feed, the analyst. Browse the {version} requests below. Use your existing API key or generate a free one when you try a request.
-            </p>
-          </div>
-          <div className="api-toolbar"><VersionSwitcher version={version} onChange={pickVersion} /><ExportAction app={app} onSelect={() => pickVersion("v2")} /></div>
-        </div>
-        <dl className="api-connection-details">
-          <div><dt>Base address</dt><dd><code>https://canton.w3ai.io/api/public</code></dd></div>
-          <div><dt>Authentication</dt><dd>Send your key in <code>x-api-key</code> or <code>Authorization: Bearer</code>.</dd></div>
-          <div><dt>Specification</dt><dd><a href={`/api/public/${dv}/openapi.json`}>OpenAPI 3.1 · {dv}</a></dd></div>
-        </dl>
-        <p className="api-response-note">Standard JSON responses include ETags and remaining-quota headers. Send <code>If-None-Match</code> to reuse unchanged responses with a 304. Export files use separate download headers and validate non-revoked keys without consuming standard quotas. Anonymous IP rate limits are not configured.</p>
-        <SnapshotFreshness />
-      </section>
-
-      {version === "v3" ? <SimpleApi /> : <>
-      <DocsJumpBar version={version} onVersionChange={pickVersion} app={app} />
-      <ApiKeyProfile version={dv} />
-
-      <FirstSteps version={dv} />
-
-      <section className="site-sec" id="rest-api" style={{ paddingTop: 20 }}>
-        <div className="site-eyebrow">REST API · {dv}</div>
-        <EndpointList key={dv} docs={versionedEndpoints(dv)} version={dv} />
-        <div className="site-code">
-          {`curl -s https://canton.w3ai.io/api/public/${dv}/projects?category=wallet \\
-  -H 'x-api-key: csk_your_key_here'
-
-curl -s https://canton.w3ai.io/api/public/${dv}/projects/digital-asset/activity?period=90d \\
-  -H 'x-api-key: csk_your_key_here'${isV2 ? `
-
-curl -s 'https://canton.w3ai.io/api/public/v2/export/data.rss?silos=signals,registry&limit=25' \\
-  -H 'x-api-key: csk_your_key_here'
-
-curl -s 'https://canton.w3ai.io/api/public/v2/signals?limit=25' \\
-  -H 'x-api-key: csk_your_key_here' -o signals.json
-
-curl -s 'https://canton.w3ai.io/api/public/v2/signals/download/data.rss?q=Canton&since=2026-11-01T00:00:00Z' \\
-  -H 'x-api-key: csk_your_key_here' -o signals.rss` : ""}
-
-// JavaScript
-const res = await fetch("https://canton.w3ai.io/api/public/${dv}/changes?since=2026-11-01T00:00:00Z", {
-  headers: { "x-api-key": process.env.CANTON_API_KEY },
-});`}
-        </div>
-        <div className="site-grid" style={{ marginTop: 32 }}>
-          <div className="site-card"><span className="site-num">60/min</span><h3>Fair-use limits</h3><p>Each key gets 60 requests a minute and 5,000 a day. Over the limit you get a 429 with a Retry-After header.</p></div>
-          <div className="site-card"><span className="site-num">401</span><h3>Errors are typed</h3><p>Every error is JSON: {"{ error: { code, message } }"} — {Object.keys(API_ERRORS).join(", ")}.</p></div>
-          <div className="site-card"><span className="site-num">KEY</span><h3>Keep it server-side</h3><p>Treat the key like a password: keep it in an environment variable, not in public web pages. Lost or leaked? Email Infiniiti@w3ai.io and we revoke it.</p></div>
-        </div>
-      </section>
-
-      <section className="site-sec" id="mcp" style={{ paddingTop: 20 }}>
-        <div className="site-eyebrow">MCP server</div>
-        <h2 className="site-h2">Nine tools, one address.</h2>
-        <p className="site-p">
-          Point any MCP client at{" "}
-          <code className="site-inline">https://canton.w3ai.io/mcp</code> and your
-          agent can search the intentionally public registry, sources, repositories, activity, changes and snapshot search without a key or session. MCP currently has no IP quota. REST data reads still require a key for per-key quotas and attribution; health and key issuance are key-free. Baseline key-free REST reads are not currently offered.
-        </p>
-        <div className="site-grid">
-          {TOOLS.map(([name, desc, args], i) => (
-            <div className="site-card" key={name}>
-              <span className="site-num">0{i + 1}</span>
-              <h3 className="site-tool">{name}</h3>
-              <p>{desc}</p>
-              <div className="site-args">{args}</div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <section className="site-sec" id="open-endpoints" style={{ paddingTop: 20 }}>
-        <div className="site-eyebrow">Open endpoints</div>
-        <h2 className="site-h2">No key needed for these.</h2>
-        <p className="site-p">
-          Base address: <code className="site-inline">https://canton.w3ai.io</code>.
-          Every one of these is public by design — they only ever return information we already publish.
-        </p>
-        <div className="site-list">
-          {ENDPOINTS.map(([method, path, desc]) => (
-            <div className="site-endpoint" key={method + path}>
-              <div>
-                <span className={`site-method ${method.toLowerCase()}`}>{method}</span>
-                <code className="site-inline">{path}</code>
-              </div>
-              <p>{desc}</p>
-            </div>
-          ))}
-        </div>
-        <div className="site-code">
-          {`curl -s https://canton.w3ai.io/api/public/feed-items | head -c 400
-
-curl -s -X POST https://canton.w3ai.io/api/public/analyst-chat \\
-  -H 'content-type: application/json' \\
-  -d '{"messages":[{"role":"user","content":"Who is building custody on Canton?"}]}'`}
-        </div>
-      </section>
-
-      <section className="site-sec" id="ground-rules" style={{ paddingTop: 20 }}>
-        <div className="site-eyebrow">Ground rules</div>
-        <div className="site-grid">
-          <div className="site-card">
-            <span className="site-num">01</span>
-            <h3>Keys for v1 &amp; v2</h3>
-            <p>
-              The v1 and v2 APIs share the same free key; the open endpoints above do not. The two scheduled jobs that keep the feed fresh, and the AI proxy the
-              dashboard uses, are not for public use — they check for an internal secret.
-            </p>
-          </div>
-          <div className="site-card">
-            <span className="site-num">02</span>
-            <h3>It is a snapshot</h3>
-            <p>
-              Registry, GitHub and homepage records are dated snapshots rebuilt offline, separate from live collection. Health and metadata expose their age and mark them stale after 24 hours.
-              The feed itself updates every five minutes.
-            </p>
-          </div>
-          <div className="site-card">
-            <span className="site-num">03</span>
-            <h3>Cite, don't launder</h3>
-            <p>
-              Signals are rewritten in our own words and link back to the publisher. If you republish, keep
-              the original source address with it.
-            </p>
-          </div>
-        </div>
-        <div className="site-ctas" style={{ justifyContent: "flex-start", marginTop: 56 }}>
-          {!app && <a href="/overview" className="site-btn primary">100% Free Access →</a>}
-          <a href="/disclaimer" className="site-btn ghost">Read the disclaimer</a>
-        </div>
-      </section>
-      </>}
+        <section className="site-page-head">
+          <div className="site-eyebrow">API &amp; Data Export</div>
+          <h1 className="site-h1 api-title" style={{ textAlign: "left" }}>
+            Canton data, on demand.
+            <em>Get a key. Pick datasets. Download.</em>
+          </h1>
+          <p className="site-p">Everything Canton Signals shows on screen — Signals, the Project Registry, research, GitHub, validators and more — in one place. Free key, no sign-up, export as JSON, Markdown or CSV.</p>
+        </section>
+        <SimpleApi />
       </div>
     </Wrap>
   );
