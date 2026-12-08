@@ -8,6 +8,7 @@ import { getSavedKey, saveKey } from "./api-key-store";
 import { SILOS, type Silo } from "@/lib/public-api/export";
 import { EXPORT_DISCLOSURE } from "@/lib/public-api/export-disclosure";
 import { ApiKeyProfile } from "./ApiPlayground";
+import { ApiGuide } from "./ApiGuide";
 import { rowsFromFeed, toCsv } from "./v3/convert";
 import { Check, Sheet } from "lucide-react";
 
@@ -93,6 +94,7 @@ export function DataExports({ app = false }: { app?: boolean }) {
       <div className="site-eyebrow">Canton Open Intelligence API · v2 · Data Exports</div>
       <h1 className="site-h1 text-left" style={{ fontWeight: 700, letterSpacing: "-0.03em", lineHeight: 1.02 }}>Canton Signals.<br />Our Data. Your Edge.</h1>
       <p className="dx-lede">Pick datasets, choose a format, preview it live and download. Every file carries source attribution and disclosures.</p>
+      <ApiGuide />
     </section>
     <section className="site-sec !pt-2">
       <div className="dx-grid">
