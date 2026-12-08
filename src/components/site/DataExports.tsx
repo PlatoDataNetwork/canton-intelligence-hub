@@ -1,4 +1,3 @@
-import { ExportPreview } from "./ExportPreview";
 import { useEffect, useState, type FormEvent, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { Database, Download, KeyRound, LoaderCircle, Copy, ChevronLeft, ChevronRight, LogOut, FileJson, FileText, Rss } from "lucide-react";
@@ -6,7 +5,8 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { SiteLayout } from "./SiteLayout";
 import { getSavedKey, saveKey } from "./api-key-store";
-import { SILOS, type Silo } from "@/lib/public-api/export";
+import { SILOS, type Silo, type ExportRecord } from "@/lib/public-api/export";
+import { PreviewBrowser } from "./PreviewBrowser";
 import { EXPORT_DISCLOSURE } from "@/lib/public-api/export-disclosure";
 import { ApiKeyProfile } from "./ApiPlayground";
 import { ApiGuide } from "./ApiGuide";
@@ -32,19 +32,17 @@ export function DataExports({ app = false }: { app?: boolean }) {
   const params = new URLSearchParams({ silos: selection.join(","), page: String(page), limit: String(limit) });
   const path = `/api/public/v2/export/data.${format === "csv" ? "json" : format}?${params}`;
   const silosKey = selection.join(",");
-  // Live preview: the full export in the chosen format, exactly as it will download.
-  useEffect(() => {
-    if (!connected || !selection.length) { setPreview({ body: "", busy: false, err: "" }); return; }
-    let live = true;
-    setPreview(p => ({ ...p, busy: true, err: "" }));
-    const t = setTimeout(async () => {
-      try {
-        const body = await buildBody(path, key, format);
-        if (live) setPreview({ body, busy: false, err: "" });
-      } catch (e) { if (live) setPreview({ body: "", busy: false, err: e instanceof Error ? e.message : "Preview unavailable." }); }
-    }, 350);
-    return () => { live = false; clearTimeout(t); };
-  }, [connected, silosKey, format]); // eslint-disable-line react-hooks/exhaustive-deps
+  // Preview loads only when asked; changing the selection clears stale results and errors.
+  const [records, setRecords] = useState<ExportRecord[] | null>(null);
+  useEffect(() => { setRecords(null); setPreview({ body: "", busy: false, err: "" }); setError(""); }, [connected, silosKey, format]);
+  async function loadPreview() {
+    setPreview({ body: "", busy: true, err: "" }); setError("");
+    try {
+      const feed = JSON.parse(await fetchFile(`/api/public/v2/export/data.json?${params}`, key)) as { items?: { _canton?: ExportRecord }[] };
+      setRecords((feed.items ?? []).map(i => i._canton).filter((r): r is ExportRecord => Boolean(r)));
+      setPreview({ body: "", busy: false, err: "" });
+    } catch (e) { setPreview({ body: "", busy: false, err: e instanceof Error ? e.message : "Preview unavailable." }); }
+  }
   const Wrap = app ? TerminalExportsLayout : SiteLayout;
   async function fetchFile(pathname: string, credential: string) {
     const res = await fetch(pathname, { headers: { "x-api-key": credential.trim() } });
@@ -103,7 +101,7 @@ export function DataExports({ app = false }: { app?: boolean }) {
           <div className="dx-panel">
             <div className="dx-panel-head"><span className="dx-num">1</span><div><h2>Connect your API key</h2><p>Free key, unlimited export requests for now. No key yet? Generate one below.</p></div>{connected && <Button variant="ghost" size="sm" onClick={() => { setConnected(false); setKey(""); saveKey(null); setResult(null); }}><LogOut />Disconnect</Button>}</div>
             {connected ? <p className="dx-ok"><KeyRound size={16} /> Connected · Unlimited export requests</p> : <form onSubmit={connect} className="dx-row">
-              <Input type="password" aria-label="API key" placeholder="csk_…" value={key} onChange={e => setKey(e.target.value)} autoComplete="off" className="flex-1 min-w-48" />
+              <Input type="password" aria-label="API key" placeholder="csk_…" value={key} onChange={e => { setKey(e.target.value); setError(""); }} autoComplete="off" className="flex-1 min-w-48" />
               <Button type="submit" className="dx-btn-primary" disabled={busy}>{busy ? <LoaderCircle className="animate-spin" /> : <KeyRound />}Connect key</Button>
             </form>}
             {!connected && <IssueKey onKey={(k) => setKey(k)} />}
@@ -123,9 +121,12 @@ export function DataExports({ app = false }: { app?: boolean }) {
             </div>
           </div>
           <div className="dx-panel">
-            <div className="dx-panel-head"><span className="dx-num">4</span><div><h2>Live preview</h2><p>{connected ? `All records from ${selection.length} dataset${selection.length === 1 ? "" : "s"}, shown exactly as the ${format.toUpperCase()} file — updates as you change datasets or format.` : "Connect a key in step 1 to see your data here."}</p></div>{preview.busy && <LoaderCircle className="animate-spin" size={18} />}</div>
-            {preview.err && <p role="alert" className="dx-err">{preview.err}</p>}
-            {preview.body ? <ExportPreview body={preview.body} format={format} /> : connected && !preview.busy && !preview.err ? <p className="dx-note">{selection.length ? "No records to preview." : "Choose at least one dataset."}</p> : null}
+            <div className="dx-panel-head"><span className="dx-num">4</span><div><h2>Live preview</h2><p>{connected ? "Load your selection to browse, search and page through the records before downloading." : "Connect a key in step 1 to preview your data."}</p></div>{records && <Button variant="outline" size="sm" className="dx-btn-quiet" disabled={preview.busy} onClick={loadPreview}>Refresh</Button>}</div>
+            {preview.err && <div role="alert" className="dx-err">{preview.err} <Button variant="outline" size="sm" className="dx-btn-quiet ml-2" onClick={loadPreview}>Try again</Button></div>}
+            {records ? <PreviewBrowser key={silosKey + format} records={records} format={format} /> : connected && <div className="pb-empty">
+              <p className="dx-note !m-0">{selection.length ? `${selection.length} dataset${selection.length === 1 ? "" : "s"} selected · up to ${limit} records each` : "Choose at least one dataset."}</p>
+              <Button className="dx-btn-primary" disabled={!selection.length || preview.busy} onClick={loadPreview}>{preview.busy ? <LoaderCircle className="animate-spin" /> : <Database />}{preview.busy ? "Loading preview…" : "Preview data"}</Button>
+            </div>}
           </div>
         </div>
         <aside className="dx-side">
