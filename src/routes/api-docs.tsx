@@ -1,8 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Download, GitBranch } from "lucide-react";
-import { useEffect, useState, type ReactNode } from "react";
+import { Download, Copy, GitBranch } from "lucide-react";
+import { useEffect, useState, type FormEvent, type ReactNode } from "react";
 import { SiteLayout, meta } from "@/components/site/SiteLayout";
 import { ApiKeyProfile, EndpointList } from "@/components/site/ApiPlayground";
+import { isValidKey, maskKey, saveKey, useSavedKey } from "@/components/site/api-key-store";
 import { apiOperations } from "@/lib/public-api/openapi";
 import { SnapshotFreshness } from "@/components/site/SnapshotFreshness";
 import { API_ERRORS } from "@/lib/public-api/errors";
@@ -94,6 +95,8 @@ export function ApiDocs({ app = false }: { app?: boolean }) {
 
       <DocsJumpBar version={version} onVersionChange={pickVersion} app={app} />
       <ApiKeyProfile version={version} />
+
+      <FirstSteps version={version} />
 
       <section className="site-sec" id="rest-api" style={{ paddingTop: 20 }}>
         <div className="site-eyebrow">REST API · {version}</div>
@@ -211,6 +214,97 @@ curl -s -X POST https://canton.w3ai.io/api/public/analyst-chat \\
   );
 }
 
+/** First steps: get a free key, then send it with your first request. */
+function FirstSteps({ version }: { version: ApiVersion }) {
+  const saved = useSavedKey();
+  const [state, setState] = useState<{ busy?: boolean; key?: string; err?: string }>({});
+  const [show, setShow] = useState(false);
+  const [copied, setCopied] = useState(false);
+  const [askNew, setAskNew] = useState(false);
+
+  async function submit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const f = new FormData(e.currentTarget);
+    setState({ busy: true });
+    setCopied(false);
+    try {
+      const res = await fetch(`/api/public/${version}/keys`, {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ email: f.get("email"), label: f.get("label") || undefined, website: f.get("website") || "" }),
+      });
+      const j = await res.json();
+      if (!res.ok || typeof j?.api_key !== "string" || !isValidKey(j.api_key)) setState({ err: j?.error?.message ?? "Could not create a key." });
+      else { saveKey(j.api_key); setState({ key: j.api_key }); }
+    } catch {
+      setState({ err: "Network error — try again." });
+    }
+  }
+
+  const issued = state.key;
+  const existing = askNew ? null : saved;
+
+  return (
+    <section className="site-sec" id="first-steps" style={{ paddingTop: 20 }}>
+      <div className="site-eyebrow">First steps</div>
+      <h2 className="site-h2">Get your API key, then make your first call.</h2>
+      <p className="site-p">
+        Keys are free, issued on the spot and never expire. Enter your email and we hand you a key right here — no sign-up, no approval wait.
+      </p>
+      <div className="site-grid">
+        <div className="site-card">
+          <span className="site-num">01</span>
+          <h3>Ask for a key</h3>
+          <p>Drop your email below and we create one immediately. A project name is optional and only helps you tell your keys apart.</p>
+        </div>
+        <div className="site-card">
+          <span className="site-num">02</span>
+          <h3>Copy it once</h3>
+          <p>The full key is shown one time and never again — we keep only a hash. Store it in a password manager or an environment variable.</p>
+        </div>
+        <div className="site-card">
+          <span className="site-num">03</span>
+          <h3>Send it with every request</h3>
+          <p>Add it as <code className="site-inline">x-api-key: csk_…</code> or <code className="site-inline">Authorization: Bearer csk_…</code> and the API answers with your quota left in the headers.</p>
+        </div>
+      </div>
+
+      {issued ? (
+        <div className="site-keyout">
+          <p className="site-p" style={{ margin: "0 0 10px" }}>Your key (shown only once — copy it now):</p>
+          <code>{issued}</code>
+          <div className="site-ctas" style={{ justifyContent: "flex-start", marginTop: 14 }}>
+            <button type="button" className="site-btn primary" onClick={() => { navigator.clipboard?.writeText(issued); setCopied(true); }}>
+              <Copy size={14} aria-hidden="true" />{copied ? "Copied" : "Copy key"}
+            </button>
+            <a href="#rest-api" className="site-btn ghost">Try an endpoint</a>
+          </div>
+        </div>
+      ) : existing ? (
+        <div className="site-keyout">
+          <p className="site-p" style={{ margin: "0 0 10px" }}>Key saved in this browser:</p>
+          <code>{show ? existing : maskKey(existing)}</code>
+          <div className="site-ctas" style={{ justifyContent: "flex-start", marginTop: 14 }}>
+            <button type="button" className="site-btn ghost" onClick={() => setShow(!show)}>{show ? "Hide" : "Reveal"}</button>
+            <button type="button" className="site-btn ghost" onClick={() => { navigator.clipboard?.writeText(existing); setCopied(true); }}>
+              <Copy size={14} aria-hidden="true" />{copied ? "Copied" : "Copy key"}
+            </button>
+            <button type="button" className="site-btn ghost" onClick={() => { setAskNew(true); setCopied(false); }}>Get another key</button>
+          </div>
+        </div>
+      ) : (
+        <form className="site-keyform" onSubmit={submit}>
+          <input name="email" type="email" required maxLength={254} placeholder="you@company.com" aria-label="Email" />
+          <input name="label" maxLength={80} placeholder="Project name (optional)" aria-label="Project name" />
+          <input name="website" className="hp" tabIndex={-1} autoComplete="off" aria-hidden="true" />
+          <button className="site-btn primary" disabled={state.busy}>{state.busy ? "Creating…" : "Get API key"}</button>
+        </form>
+      )}
+      {state.err && <p className="site-keyerr" role="alert">{state.err}</p>}
+    </section>
+  );
+}
+
 function ExportAction({ app, onSelect, tabbable = true }: { app: boolean; onSelect: () => void; tabbable?: boolean }) {
   return <Button asChild className="api-export-action api-export-toolbar">
     <Link to={app ? "/exports" : "/data-export"} onClick={onSelect} tabIndex={tabbable ? 0 : -1}>
@@ -222,6 +316,7 @@ function ExportAction({ app, onSelect, tabbable = true }: { app: boolean; onSele
 /** Section jump bar: slides in under the header once the reader scrolls past the intro. */
 function DocsJumpBar({ version, onVersionChange, app }: { version: ApiVersion; onVersionChange: (v: ApiVersion) => void; app: boolean }) {
   const jumps: [string, string][] = [
+    ["first-steps", "First steps"],
     ["rest-api", "REST API"],
     ["mcp", "MCP server"],
     ["open-endpoints", "Open endpoints"],
