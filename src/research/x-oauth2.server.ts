@@ -27,7 +27,7 @@ export const xOAuthConfigured = () => !!process.env["CANTON_X_CLIENT_ID"];
 
 export async function startAuthorize(redirectUri: string, account: XAccount = "CantonSignals") {
   const { id } = client();
-  const state = `${account}.${b64u(randomBytes(24))}`; const verifier = b64u(randomBytes(48));
+  const state = b64u(randomBytes(24)); const verifier = b64u(randomBytes(48));
   const challenge = b64u(createHash("sha256").update(verifier).digest());
   await store(account, { ...(await load(account)), pending: { state, verifier, at: Date.now() } });
   const q = new URLSearchParams({ response_type: "code", client_id: id, redirect_uri: redirectUri, scope: X_SCOPES, state, code_challenge: challenge, code_challenge_method: "S256" });
@@ -64,6 +64,12 @@ export async function xBearer(account: XAccount = "CantonSignals"): Promise<stri
   const t = await token({ grant_type: "refresh_token", refresh_token: cur.refresh });
   await store(account, { ...cur, access: t.access_token, refresh: t.refresh_token ?? cur.refresh, expires: Date.now() + t.expires_in * 1000 });
   return t.access_token;
+}
+
+/** Which account a returning sign-in belongs to, found by its pending state value. */
+export async function accountForState(state: string): Promise<XAccount> {
+  for (const a of X_ACCOUNTS) if ((await load(a)).pending?.state === state) return a;
+  return "CantonSignals";
 }
 
 export async function xOAuthStatus(account: XAccount = "CantonSignals") { const c = await load(account); return { connected: !!c.refresh, username: c.username ?? null }; }

@@ -14,9 +14,9 @@ export const Route = createFileRoute("/api/public/x-oauth")({
         const url = new URL(request.url);
         const redirect = `${url.origin}/api/public/x-oauth`;
         const m = await import("@/research/x-oauth2.server");
-        // Which account is signing in travels in the state value ("<account>.<nonce>") through X.
-        const state0 = url.searchParams.get("state") ?? "";
-        const account = m.pickAccount(url.searchParams.get("account") ?? state0.split(".")[0]);
+        // On the way back from X, the pending state value tells which account started the sign-in.
+        const state0 = url.searchParams.get("state");
+        const account = state0 ? await m.accountForState(state0) : m.pickAccount(url.searchParams.get("account"));
         try {
           const code = url.searchParams.get("code"); const state = url.searchParams.get("state");
           if (url.searchParams.get("error")) return page(`X sign-in was cancelled (${url.searchParams.get("error")}).`, 400);
