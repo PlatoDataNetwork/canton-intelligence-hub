@@ -309,6 +309,12 @@ export const API_ROUTE_METHODS = [
     ]
   },
   {
+    "path": "/api/public/v1/",
+    "methods": [
+      "GET"
+    ]
+  },
+  {
     "path": "/api/public/v1/changes",
     "methods": [
       "OPTIONS",
@@ -381,6 +387,12 @@ export const API_ROUTE_METHODS = [
     "path": "/api/public/v1/projects/$projectId/sources",
     "methods": [
       "OPTIONS",
+      "GET"
+    ]
+  },
+  {
+    "path": "/api/public/v2/",
+    "methods": [
       "GET"
     ]
   },

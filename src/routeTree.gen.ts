@@ -151,10 +151,12 @@ import { Route as ApiPublicIntelCollectRouteImport } from './routes/api/public/i
 import { Route as ApiPublicIntelDiscoverRouteImport } from './routes/api/public/intel/discover'
 import { Route as ApiPublicIntelProcessRouteImport } from './routes/api/public/intel/process'
 import { Route as ApiPublicSipFnRouteImport } from './routes/api/public/sip.$fn'
+import { Route as ApiPublicV1IndexRouteImport } from './routes/api/public/v1/index'
 import { Route as ApiPublicV1ChangesRouteImport } from './routes/api/public/v1/changes'
 import { Route as ApiPublicV1HealthRouteImport } from './routes/api/public/v1/health'
 import { Route as ApiPublicV1KeysRouteImport } from './routes/api/public/v1/keys'
 import { Route as ApiPublicV1OpenapiDotjsonRouteImport } from './routes/api/public/v1/openapi[.]json'
+import { Route as ApiPublicV2IndexRouteImport } from './routes/api/public/v2/index'
 import { Route as ApiPublicV2ChangesRouteImport } from './routes/api/public/v2/changes'
 import { Route as ApiPublicV2HealthRouteImport } from './routes/api/public/v2/health'
 import { Route as ApiPublicV2KeysRouteImport } from './routes/api/public/v2/keys'
@@ -911,6 +913,11 @@ const ApiPublicSipFnRoute = ApiPublicSipFnRouteImport.update({
   path: '/api/public/sip/$fn',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicV1IndexRoute = ApiPublicV1IndexRouteImport.update({
+  id: '/api/public/v1/',
+  path: '/api/public/v1/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicV1ChangesRoute = ApiPublicV1ChangesRouteImport.update({
   id: '/api/public/v1/changes',
   path: '/api/public/v1/changes',
@@ -932,6 +939,11 @@ const ApiPublicV1OpenapiDotjsonRoute =
     path: '/api/public/v1/openapi.json',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiPublicV2IndexRoute = ApiPublicV2IndexRouteImport.update({
+  id: '/api/public/v2/',
+  path: '/api/public/v2/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicV2ChangesRoute = ApiPublicV2ChangesRouteImport.update({
   id: '/api/public/v2/changes',
   path: '/api/public/v2/changes',
@@ -1227,6 +1239,8 @@ export interface FileRoutesByFullPath {
   '/api/public/v2/keys': typeof ApiPublicV2KeysRoute
   '/api/public/v2/openapi.json': typeof ApiPublicV2OpenapiDotjsonRoute
   '/api/workflows/$workflowId/steps': typeof ApiWorkflowsWorkflowIdStepsRoute
+  '/api/public/v1/': typeof ApiPublicV1IndexRoute
+  '/api/public/v2/': typeof ApiPublicV2IndexRoute
   '/api/public/v1/datasets/metadata': typeof ApiPublicV1DatasetsMetadataRoute
   '/api/public/v1/export/$format': typeof ApiPublicV1ExportFormatRoute
   '/api/public/v2/datasets/metadata': typeof ApiPublicV2DatasetsMetadataRoute
@@ -1398,6 +1412,8 @@ export interface FileRoutesByTo {
   '/api/public/v2/keys': typeof ApiPublicV2KeysRoute
   '/api/public/v2/openapi.json': typeof ApiPublicV2OpenapiDotjsonRoute
   '/api/workflows/$workflowId/steps': typeof ApiWorkflowsWorkflowIdStepsRoute
+  '/api/public/v1': typeof ApiPublicV1IndexRoute
+  '/api/public/v2': typeof ApiPublicV2IndexRoute
   '/api/public/v1/datasets/metadata': typeof ApiPublicV1DatasetsMetadataRoute
   '/api/public/v1/export/$format': typeof ApiPublicV1ExportFormatRoute
   '/api/public/v2/datasets/metadata': typeof ApiPublicV2DatasetsMetadataRoute
@@ -1572,6 +1588,8 @@ export interface FileRoutesById {
   '/api/public/v2/keys': typeof ApiPublicV2KeysRoute
   '/api/public/v2/openapi.json': typeof ApiPublicV2OpenapiDotjsonRoute
   '/api/workflows/$workflowId/steps': typeof ApiWorkflowsWorkflowIdStepsRoute
+  '/api/public/v1/': typeof ApiPublicV1IndexRoute
+  '/api/public/v2/': typeof ApiPublicV2IndexRoute
   '/api/public/v1/datasets/metadata': typeof ApiPublicV1DatasetsMetadataRoute
   '/api/public/v1/export/$format': typeof ApiPublicV1ExportFormatRoute
   '/api/public/v2/datasets/metadata': typeof ApiPublicV2DatasetsMetadataRoute
@@ -1746,6 +1764,8 @@ export interface FileRouteTypes {
     | '/api/public/v2/keys'
     | '/api/public/v2/openapi.json'
     | '/api/workflows/$workflowId/steps'
+    | '/api/public/v1/'
+    | '/api/public/v2/'
     | '/api/public/v1/datasets/metadata'
     | '/api/public/v1/export/$format'
     | '/api/public/v2/datasets/metadata'
@@ -1917,6 +1937,8 @@ export interface FileRouteTypes {
     | '/api/public/v2/keys'
     | '/api/public/v2/openapi.json'
     | '/api/workflows/$workflowId/steps'
+    | '/api/public/v1'
+    | '/api/public/v2'
     | '/api/public/v1/datasets/metadata'
     | '/api/public/v1/export/$format'
     | '/api/public/v2/datasets/metadata'
@@ -2090,6 +2112,8 @@ export interface FileRouteTypes {
     | '/api/public/v2/keys'
     | '/api/public/v2/openapi.json'
     | '/api/workflows/$workflowId/steps'
+    | '/api/public/v1/'
+    | '/api/public/v2/'
     | '/api/public/v1/datasets/metadata'
     | '/api/public/v1/export/$format'
     | '/api/public/v2/datasets/metadata'
@@ -2209,6 +2233,8 @@ export interface RootRouteChildren {
   ApiPublicV2KeysRoute: typeof ApiPublicV2KeysRoute
   ApiPublicV2OpenapiDotjsonRoute: typeof ApiPublicV2OpenapiDotjsonRoute
   ApiWorkflowsWorkflowIdStepsRoute: typeof ApiWorkflowsWorkflowIdStepsRoute
+  ApiPublicV1IndexRoute: typeof ApiPublicV1IndexRoute
+  ApiPublicV2IndexRoute: typeof ApiPublicV2IndexRoute
   ApiPublicV1DatasetsMetadataRoute: typeof ApiPublicV1DatasetsMetadataRoute
   ApiPublicV1ExportFormatRoute: typeof ApiPublicV1ExportFormatRoute
   ApiPublicV2DatasetsMetadataRoute: typeof ApiPublicV2DatasetsMetadataRoute
@@ -3227,6 +3253,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicSipFnRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/v1/': {
+      id: '/api/public/v1/'
+      path: '/api/public/v1'
+      fullPath: '/api/public/v1/'
+      preLoaderRoute: typeof ApiPublicV1IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/v1/changes': {
       id: '/api/public/v1/changes'
       path: '/api/public/v1/changes'
@@ -3253,6 +3286,13 @@ declare module '@tanstack/react-router' {
       path: '/api/public/v1/openapi.json'
       fullPath: '/api/public/v1/openapi.json'
       preLoaderRoute: typeof ApiPublicV1OpenapiDotjsonRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/v2/': {
+      id: '/api/public/v2/'
+      path: '/api/public/v2'
+      fullPath: '/api/public/v2/'
+      preLoaderRoute: typeof ApiPublicV2IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/public/v2/changes': {
@@ -3661,6 +3701,8 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicV2KeysRoute: ApiPublicV2KeysRoute,
   ApiPublicV2OpenapiDotjsonRoute: ApiPublicV2OpenapiDotjsonRoute,
   ApiWorkflowsWorkflowIdStepsRoute: ApiWorkflowsWorkflowIdStepsRoute,
+  ApiPublicV1IndexRoute: ApiPublicV1IndexRoute,
+  ApiPublicV2IndexRoute: ApiPublicV2IndexRoute,
   ApiPublicV1DatasetsMetadataRoute: ApiPublicV1DatasetsMetadataRoute,
   ApiPublicV1ExportFormatRoute: ApiPublicV1ExportFormatRoute,
   ApiPublicV2DatasetsMetadataRoute: ApiPublicV2DatasetsMetadataRoute,
