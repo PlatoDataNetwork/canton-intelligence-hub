@@ -55,8 +55,8 @@ export function SimpleApi() {
       setProgress((p) => ({ ...p, [silo]: "load" }));
       try {
         const res = await fetch(`/api/public/v2/export/data.json?silos=${silo}&limit=${limit}`, { headers: { "x-api-key": pasted.trim() } });
-        const j = await res.json();
-        if (!res.ok) throw new Error(j?.error?.message ?? `Request failed (${res.status})`);
+        const j = await res.json().catch(() => null);
+        if (!res.ok || !j) throw new Error(`${label(silo)}: ${j?.error?.message ?? `the server did not return data (${res.status}). Try again or pick fewer records.`}`);
         const next = rowsFromFeed(silo, j);
         // Reveal rows a few at a time so the table fills in as data arrives.
         for (let i = 0; i < next.length; i += 5) {

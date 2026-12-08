@@ -115,7 +115,14 @@ export async function collectExport(request: Request, opts: ReturnType<typeof pa
     }
     if (silo === "research" || silo === "showcase") {
       for (let i = 0; i < all.length; i += 6) await Promise.all(all.slice(i, i + 6).map(async r => {
-        const path = text(obj(r.data)["file"]);
+        const data = obj(r.data);
+        const path = text(data["file"]);
+        // Editorial reports keep their text inline as sections instead of a separate HTML file.
+        if (!path && Array.isArray(data["sections"])) {
+          r.content_markdown = rows(data["sections"]).map(s => `${text(s["heading"]) ? `## ${text(s["heading"])}\n\n` : ""}${text(s["text"])}`).join("\n\n");
+          r.source_urls = [...new Set(rows(data["sources"]).map(s => text(s["url"])).filter(u => /^https?:\/\//.test(u)))];
+          return;
+        }
         if (!/^research\/[a-zA-Z0-9_./-]+\.html$/.test(path) || path.includes("..")) throw new Error("Report body path is unavailable.");
         r.content_markdown = md.turndown(String(await load(`/canton/${path}`, true)));
         r.source_urls = [...new Set([...r.content_markdown.matchAll(/\]\((https?:\/\/[^\s)]+)\)/g)].map(m => m[1]).filter((u): u is string => Boolean(u)))];
