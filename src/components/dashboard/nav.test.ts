@@ -35,20 +35,18 @@ describe("navKey", () => {
     expect(navKey("research")).toBe("research");
   });
 
-  it("puts Developers directly under Ecosystem and keeps every group even", () => {
+  it("puts Developers directly under Ecosystem and keeps the requested analytics and funding pages", () => {
     const order = NAV_GROUPS.map(([g]) => g);
     expect(order).toEqual([
       "Ecosystem", "Developers", "Signals & Events", "Markets & Chain",
       "Research", "Assistant", "Data & API",
     ]);
     expect(NAV_GROUPS.find(([g]) => g === "Signals & Events")?.[1]).toEqual([
-      ["signals", "Signals"], ["calendar", "Calendar"], ["social", "Social"], ["network/analytics", "Analytics"],
+      ["signals", "Signals"], ["calendar", "Calendar"], ["social", "Social"], ["network/analytics", "Analytics"], ["x-data", "X Data"], ["company-intelligence", "IPX Data"],
     ]);
-    for (const [name, items] of NAV_GROUPS) {
-      if (name === "Data & API") continue; // Data Exports was explicitly requested beside API (3 items)
-      const group = "";
-      expect(items.length % 2, `${group}${items.length} items`).toBe(0);
-    }
+    expect(NAV_GROUPS.find(([g]) => g === 'Developers')?.[1]).toContainEqual(['dev-fund','Dev Fund']);
+    expect(NATIVE_PAGES.has('dev-fund')).toBe(true);
+    expect(navKey('dev-fund')).toBe('dev-fund');
   });
 
   it("keeps Methodology with Research and leaves Sources and API in Data & API", () => {

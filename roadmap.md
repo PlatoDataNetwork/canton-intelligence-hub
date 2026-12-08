@@ -1,5 +1,10 @@
 # Roadmap
 
+## Dev Fund and expanded validator analytics (8 Dec 2026)
+- [x] Expand MainNet license participation/onboarding and SV operator weights, hosted/escrow configuration counts and complete 30-day issued rewards using documented Lighthouse data without placeholder balances or cross-network totals.
+- [x] Add /dev-fund and menu with 44 official SIG discussions across 20 groups, Canton/GitHub evidence, funding realization and recipient rankings, grant pagination, beneficiaries, search and filters; forum evidence is a dated offline catalog, ledger observations refresh every five minutes with dated fallback.
+- [x] Verify real Rust grant evidence, pagination to 190 events, 36 beneficiaries, 13 operating configurations, Cumberland reward readback and desktop/mobile without overflow or page errors; 35 focused tests pass. Preview only; publication remains separate.
+
 ## Validators and Super Validators network analytics (8 Dec 2026)
 - [x] Add two dashboard tabs, preserving validator rankings and activity analytics, with mean round reliability and version filters.
 - [x] Connect official MainNet, TestNet and DevNet Super Validator deployment/version data with dated fallback observations, network comparisons, search, version filters and cross-network node details.

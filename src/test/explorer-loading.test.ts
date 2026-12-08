@@ -8,6 +8,16 @@ afterEach(() => { document.body.innerHTML = ''; vi.useRealTimers(); });
 const snapshot = JSON.parse(readFileSync('public/canton/data/explorer-startup.json', 'utf8'));
 
 describe('Explorer first-screen loading', () => {
+  it('preserves the Dev Fund observation date and validates bounded requests', async () => {
+    const at = '2026-12-08T06:42:00Z';
+    const read = createExplorerProxy({capturedAt:at,data:{'dev-fund':{total_beneficiaries:36}}},vi.fn(),()=>Date.parse(at)+86400000);
+    const result=await read(new Request('https://example.test/api/public/explorer?p=dev-fund'),undefined);
+    expect(result.headers.get('X-Observed-At')).toBe('2026-12-08T06:42:00.000Z');
+    expect(result.headers.get('X-Stale')).toBe('1');
+    expect((await result.json()).total_beneficiaries).toBe(36);
+    expect((await read(new Request('https://example.test/api/public/explorer?p=dev-fund/grants&limit=501'),'test')).status).toBe(400);
+    expect((await read(new Request('https://example.test/api/public/explorer?p=svs/rewards&window=invalid'),'test')).status).toBe(400);
+  });
   it('shows real snapshot totals and transfers while all live requests are pending', async () => {
     const view = document.createElement('main'); document.body.append(view);
     const host: { CantonExplorer?: { render: (args: unknown) => void; destroy: () => void } } = {};

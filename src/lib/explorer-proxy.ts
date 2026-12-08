@@ -1,4 +1,4 @@
-const TTL: Record<string, number> = { stats: 60, transactions: 10, transfers: 10, rounds: 30, validators: 300, search: 60, governance: 300, prices: 60, 'stats/tx-history': 1800 };
+const TTL: Record<string, number> = { stats: 60, transactions: 10, transfers: 10, rounds: 30, validators: 300, search: 60, governance: 300, prices: 60, 'stats/tx-history': 1800, svs: 300, 'svs/rewards': 300, 'dev-fund': 300, 'dev-fund/beneficiaries': 300, 'dev-fund/grants': 300 };
 const HEADERS = { 'Access-Control-Allow-Origin': '*', 'Content-Type': 'application/json' };
 type Entry = { at: number; body: string };
 
@@ -8,7 +8,7 @@ export function createExplorerProxy(seed: { capturedAt: string; data: Record<str
   const pending = new Map<string, Promise<Response>>();
   let retryAt = 0;
   for (const [p, data] of Object.entries(seed.data)) {
-    const suffix = p === 'transfers' ? 'limit=25' : p === 'rounds' ? 'limit=12' : p === 'stats/tx-history' ? 'window=6m' : '';
+    const suffix = p === 'transfers' ? 'limit=25' : p === 'rounds' ? 'limit=12' : p === 'stats/tx-history' ? 'window=6m' : p === 'svs/rewards' ? 'window=30d' : p === 'dev-fund/beneficiaries' || p === 'dev-fund/grants' ? 'limit=100' : '';
     cache.set(`${p}?${suffix}`, { at: Date.parse(seed.capturedAt), body: JSON.stringify(data) });
   }
   const answer = (hit: Entry, ttl: number, stale = false) => new Response(hit.body, { headers: {
@@ -19,8 +19,12 @@ export function createExplorerProxy(seed: { capturedAt: string; data: Record<str
   return async (request: Request, apiKey: string | undefined): Promise<Response> => {
     const u = new URL(request.url), p = u.searchParams.get('p') || '', ttl = TTL[p];
     if (!ttl) return Response.json({ error: 'Unknown data set.' }, { status: 400, headers: HEADERS });
+    if (p.startsWith('dev-fund') || p.startsWith('svs')) {
+      const limit = u.searchParams.get('limit'), cursor = u.searchParams.get('cursor_id'), window = u.searchParams.get('window'), status = u.searchParams.get('status'), direction = u.searchParams.get('direction');
+      if ((limit !== null && (!/^\d+$/.test(limit) || Number(limit) < 1 || Number(limit) > 500)) || (cursor !== null && (!/^\d+$/.test(cursor) || !Number.isSafeInteger(Number(cursor)))) || (window !== null && !['24h','7d','30d','all'].includes(window)) || (status !== null && !['allocated','minted','withdrawn','expired','rejected'].includes(status)) || (direction !== null && !['next','previous'].includes(direction))) return Response.json({ error: 'Invalid data filter.' }, { status: 400, headers: HEADERS });
+    }
     const qs = new URLSearchParams();
-    for (const k of ['limit', 'cursor', 'q', 'window']) { const v = u.searchParams.get(k); if (v) qs.set(k, v.slice(0, 200)); }
+    for (const k of ['limit', 'cursor', 'q', 'window', 'cursor_id', 'direction', 'status']) { const v = u.searchParams.get(k); if (v) qs.set(k, v.slice(0, 200)); }
     const key = `${p}?${qs}`, hit = cache.get(key);
     if (hit && now() - hit.at < ttl * 1000) return answer(hit, ttl);
     const unavailable = () => hit ? answer(hit, ttl, true) : Response.json({ error: 'The network data service is busy. Retrying shortly.' }, { status: 503, headers: { ...HEADERS, 'Retry-After': '15', 'Cache-Control': 'no-store' } });

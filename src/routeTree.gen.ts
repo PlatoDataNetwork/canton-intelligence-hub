@@ -53,6 +53,7 @@ import { Route as DashboardCompanyIntelligenceRouteImport } from './routes/_dash
 import { Route as DashboardCompanyPreviewRouteImport } from './routes/_dashboard.company-preview'
 import { Route as DashboardCoverageRouteImport } from './routes/_dashboard.coverage'
 import { Route as DashboardDeckRouteImport } from './routes/_dashboard.deck'
+import { Route as DashboardDevFundRouteImport } from './routes/_dashboard.dev-fund'
 import { Route as DashboardDivergenceRouteImport } from './routes/_dashboard.divergence'
 import { Route as DashboardExplorerRouteImport } from './routes/_dashboard.explorer'
 import { Route as DashboardExportsRouteImport } from './routes/_dashboard.exports'
@@ -399,6 +400,11 @@ const DashboardCoverageRoute = DashboardCoverageRouteImport.update({
 const DashboardDeckRoute = DashboardDeckRouteImport.update({
   id: '/deck',
   path: '/deck',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardDevFundRoute = DashboardDevFundRouteImport.update({
+  id: '/dev-fund',
+  path: '/dev-fund',
   getParentRoute: () => DashboardRoute,
 } as any)
 const DashboardDivergenceRoute = DashboardDivergenceRouteImport.update({
@@ -1107,6 +1113,7 @@ export interface FileRoutesByFullPath {
   '/company-preview': typeof DashboardCompanyPreviewRoute
   '/coverage': typeof DashboardCoverageRoute
   '/deck': typeof DashboardDeckRoute
+  '/dev-fund': typeof DashboardDevFundRoute
   '/divergence': typeof DashboardDivergenceRoute
   '/explorer': typeof DashboardExplorerRoute
   '/exports': typeof DashboardExportsRoute
@@ -1276,6 +1283,7 @@ export interface FileRoutesByTo {
   '/company-preview': typeof DashboardCompanyPreviewRoute
   '/coverage': typeof DashboardCoverageRoute
   '/deck': typeof DashboardDeckRoute
+  '/dev-fund': typeof DashboardDevFundRoute
   '/divergence': typeof DashboardDivergenceRoute
   '/explorer': typeof DashboardExplorerRoute
   '/exports': typeof DashboardExportsRoute
@@ -1448,6 +1456,7 @@ export interface FileRoutesById {
   '/_dashboard/company-preview': typeof DashboardCompanyPreviewRoute
   '/_dashboard/coverage': typeof DashboardCoverageRoute
   '/_dashboard/deck': typeof DashboardDeckRoute
+  '/_dashboard/dev-fund': typeof DashboardDevFundRoute
   '/_dashboard/divergence': typeof DashboardDivergenceRoute
   '/_dashboard/explorer': typeof DashboardExplorerRoute
   '/_dashboard/exports': typeof DashboardExportsRoute
@@ -1620,6 +1629,7 @@ export interface FileRouteTypes {
     | '/company-preview'
     | '/coverage'
     | '/deck'
+    | '/dev-fund'
     | '/divergence'
     | '/explorer'
     | '/exports'
@@ -1789,6 +1799,7 @@ export interface FileRouteTypes {
     | '/company-preview'
     | '/coverage'
     | '/deck'
+    | '/dev-fund'
     | '/divergence'
     | '/explorer'
     | '/exports'
@@ -1960,6 +1971,7 @@ export interface FileRouteTypes {
     | '/_dashboard/company-preview'
     | '/_dashboard/coverage'
     | '/_dashboard/deck'
+    | '/_dashboard/dev-fund'
     | '/_dashboard/divergence'
     | '/_dashboard/explorer'
     | '/_dashboard/exports'
@@ -2514,6 +2526,13 @@ declare module '@tanstack/react-router' {
       path: '/deck'
       fullPath: '/deck'
       preLoaderRoute: typeof DashboardDeckRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/_dashboard/dev-fund': {
+      id: '/_dashboard/dev-fund'
+      path: '/dev-fund'
+      fullPath: '/dev-fund'
+      preLoaderRoute: typeof DashboardDevFundRouteImport
       parentRoute: typeof DashboardRoute
     }
     '/_dashboard/divergence': {
@@ -3410,6 +3429,7 @@ interface DashboardRouteChildren {
   DashboardCompanyPreviewRoute: typeof DashboardCompanyPreviewRoute
   DashboardCoverageRoute: typeof DashboardCoverageRoute
   DashboardDeckRoute: typeof DashboardDeckRoute
+  DashboardDevFundRoute: typeof DashboardDevFundRoute
   DashboardDivergenceRoute: typeof DashboardDivergenceRoute
   DashboardExplorerRoute: typeof DashboardExplorerRoute
   DashboardExportsRoute: typeof DashboardExportsRoute
@@ -3465,6 +3485,7 @@ const DashboardRouteChildren: DashboardRouteChildren = {
   DashboardCompanyPreviewRoute: DashboardCompanyPreviewRoute,
   DashboardCoverageRoute: DashboardCoverageRoute,
   DashboardDeckRoute: DashboardDeckRoute,
+  DashboardDevFundRoute: DashboardDevFundRoute,
   DashboardDivergenceRoute: DashboardDivergenceRoute,
   DashboardExplorerRoute: DashboardExplorerRoute,
   DashboardExportsRoute: DashboardExportsRoute,

@@ -1,0 +1,1118 @@
+{
+  "capturedAt": "2026-12-08T06:42:07.577931+00:00",
+  "source": "https://forum.canton.network/c/sigs/62",
+  "groups": [
+    {
+      "id": 63,
+      "name": "Attestor Pools Daos Multisig",
+      "url": "https://forum.canton.network/c/sig-attestor-pools-daos-multisig/63"
+    },
+    {
+      "id": 64,
+      "name": "Canton Apis",
+      "url": "https://forum.canton.network/c/sig-canton-apis/64"
+    },
+    {
+      "id": 65,
+      "name": "Canton Protocol Multi Synchronizer",
+      "url": "https://forum.canton.network/c/sig-canton-protocol-multi-synchronizer/65"
+    },
+    {
+      "id": 66,
+      "name": "Daml Tooling",
+      "url": "https://forum.canton.network/c/sig-daml-tooling/66"
+    },
+    {
+      "id": 67,
+      "name": "Dapp Integration",
+      "url": "https://forum.canton.network/c/sig-dapp-integration/67"
+    },
+    {
+      "id": 68,
+      "name": "Dar App Management",
+      "url": "https://forum.canton.network/c/sig-dar-app-management/68"
+    },
+    {
+      "id": 69,
+      "name": "Defi Liquidity",
+      "url": "https://forum.canton.network/c/sig-defi-liquidity/69"
+    },
+    {
+      "id": 70,
+      "name": "Financial Workflows Composability",
+      "url": "https://forum.canton.network/c/sig-financial-workflows-composability/70"
+    },
+    {
+      "id": 71,
+      "name": "General",
+      "url": "https://forum.canton.network/c/sig-general/71"
+    },
+    {
+      "id": 72,
+      "name": "Global Synchronizer Scaling",
+      "url": "https://forum.canton.network/c/sig-global-synchronizer-scaling/72"
+    },
+    {
+      "id": 73,
+      "name": "Governance",
+      "url": "https://forum.canton.network/c/sig-governance/73"
+    },
+    {
+      "id": 74,
+      "name": "Identity And Metadata",
+      "url": "https://forum.canton.network/c/sig-identity-and-metadata/74"
+    },
+    {
+      "id": 75,
+      "name": "Node Deployment Operations",
+      "url": "https://forum.canton.network/c/sig-node-deployment-operations/75"
+    },
+    {
+      "id": 76,
+      "name": "Onchain Governance",
+      "url": "https://forum.canton.network/c/sig-onchain-governance/76"
+    },
+    {
+      "id": 77,
+      "name": "Party Portability Data Resilience",
+      "url": "https://forum.canton.network/c/sig-party-portability-data-resilience/77"
+    },
+    {
+      "id": 78,
+      "name": "Regulatory Compliance",
+      "url": "https://forum.canton.network/c/sig-regulatory-compliance/78"
+    },
+    {
+      "id": 79,
+      "name": "Security",
+      "url": "https://forum.canton.network/c/sig-security/79"
+    },
+    {
+      "id": 80,
+      "name": "Token Asset Standards",
+      "url": "https://forum.canton.network/c/sig-token-asset-standards/80"
+    },
+    {
+      "id": 81,
+      "name": "Tokenomics",
+      "url": "https://forum.canton.network/c/sig-tokenomics/81"
+    },
+    {
+      "id": 82,
+      "name": "Wallet Apps",
+      "url": "https://forum.canton.network/c/sig-wallet-apps/82"
+    }
+  ],
+  "topics": [
+    {
+      "id": 9448,
+      "title": "Ditto yield vaults on Canton: feedback on integration priorities",
+      "sig": "Defi Liquidity",
+      "url": "https://forum.canton.network/t/ditto-yield-vaults-on-canton-feedback-on-integration-priorities/9448",
+      "summary": "Hi everyone, I’m Vlad, co-founder of Ditto. We build DeFi yield and automation products. We operate a Canton MainNet validator and have developed a private prototype for Canton DevNet using Canton Token Standard interfaces, with application accounting and processing queues currently maintained off-ledger. Our goal is to bring working yield-vault products to Canton and automate their operating workflows using the ecosystem’s existing standards and infrastructure. We’ve reviewed some approved vault-standard proposals and we’d like to understand where another vault builder could contribute a useful integration that complements those efforts.",
+      "replies": 1,
+      "views": 52,
+      "likes": 1,
+      "updatedAt": "2026-12-07T15:12:32.198Z",
+      "createdAt": "2026-11-03T16:28:33.922Z",
+      "closed": false,
+      "github": [],
+      "canton": [],
+      "links": []
+    },
+    {
+      "id": 9590,
+      "title": "RFP 20 proposal: CCTools Network Record, a public daily record of Canton activity",
+      "sig": "Tokenomics",
+      "url": "https://forum.canton.network/t/rfp-20-proposal-cctools-network-record-a-public-daily-record-of-canton-activity/9590",
+      "summary": "We filed an RFP 20 proposal for a public daily record of Canton activity, network-wide and per featured application: Proposal: CCTools Network Record, a public daily record of Canton activity (RFP 20) by 0xScoutr · Pull Request #1119 · canton-foundation/canton-dev-fund · GitHub The network half is already live: one row per UTC day since 2026-03-26, keyless, CC BY 4.0, with the source of every value, gap reasons, revisions and a public verifier. The proposal funds the per-application half: rewards, CIP-0104 attributed traffic and transactions per featured application, traffic purchases per node and the network’s traffic burn, reconciled per",
+      "replies": 0,
+      "views": 39,
+      "likes": 0,
+      "updatedAt": "2026-12-07T13:54:45.691Z",
+      "createdAt": "2026-11-27T22:09:53.847Z",
+      "closed": false,
+      "github": [
+        "https://github.com/0xScoutr/cctools-network-record",
+        "https://github.com/canton-foundation/canton-dev-fund/pull/1119"
+      ],
+      "canton": [],
+      "links": [
+        "https://github.com/0xScoutr/cctools-network-record",
+        "https://github.com/canton-foundation/canton-dev-fund/pull/1119"
+      ]
+    },
+    {
+      "id": 9619,
+      "title": "RFP 27: Canton Execution Evidence & Recovery Toolkit — Seeking Champion and Technical Feedback",
+      "sig": "Security",
+      "url": "https://forum.canton.network/t/rfp-27-canton-execution-evidence-recovery-toolkit-seeking-champion-and-technical-feedback/9619",
+      "summary": "Hi everyone, I’m the founder of LLORIX. When a Canton application loses a transaction confirmation, how can it establish whether the intended business effect has already occurred without blindly resubmitting the operation? We’ve submitted an RFP 27 proposal to build an open-source toolkit addressing this problem through operation-level evidence correlation, interrupted execution recovery and evidence applicability. Our existing non-production reference implementation and reproducible challenges are available at: LLORIX Execution Lab | LLORIX Explore recorded execution failures, inspect public evidence and reproduce an independent synthetic",
+      "replies": 0,
+      "views": 8,
+      "likes": 0,
+      "updatedAt": "2026-12-05T15:13:04.058Z",
+      "createdAt": "2026-12-05T15:13:04.024Z",
+      "closed": false,
+      "github": [
+        "https://github.com/canton-foundation/canton-dev-fund/pull/1345",
+        "https://github.com/canton-foundation/canton-dev-fund/pull/1345/files",
+        "https://github.com/llorix218"
+      ],
+      "canton": [],
+      "links": [
+        "https://github.com/canton-foundation/canton-dev-fund/pull/1345",
+        "https://github.com/canton-foundation/canton-dev-fund/pull/1345/files",
+        "https://github.com/llorix218",
+        "https://www.llorix.com/lab"
+      ]
+    },
+    {
+      "id": 9539,
+      "title": "RFP 13: Open, agnostic fiat connector for Canton. Seeking a champion",
+      "sig": "Financial Workflows Composability",
+      "url": "https://forum.canton.network/t/rfp-13-open-agnostic-fiat-connector-for-canton-seeking-a-champion/9539",
+      "summary": "Hi all, I’m Matheus Almeida, co-founder and COO of PagFinance. PagFinance is a Brazilian payments infrastructure company that converts stablecoins to BRL and settles over PIX in production today. We’ve submitted a Development Fund proposal under RFP 13 (Payments and DeFi), and we’re looking for SIG feedback and a Tech & Ops champion. The problem: Canton has no documented, reusable bridge between on-ledger token settlement and an actual off-ledger bank rail (PIX, ACH, wire, SEPA, SWIFT). The documented path today is to tokenize the cash leg first. That only works if a tokenized proxy already exists in the target currency, and for BRL and most",
+      "replies": 0,
+      "views": 28,
+      "likes": 0,
+      "updatedAt": "2026-12-05T05:16:41.483Z",
+      "createdAt": "2026-11-18T14:31:16.114Z",
+      "closed": false,
+      "github": [
+        "https://github.com/PagFinance/canton-dev-fund/blob/proposal/pagfinance-fiat-connector/proposals/2026-09-PagFinance-fiat-connector.md"
+      ],
+      "canton": [],
+      "links": [
+        "https://github.com/PagFinance/canton-dev-fund/blob/proposal/pagfinance-fiat-connector/proposals/2026-09-PagFinance-fiat-connector.md",
+        "https://www.llorix.com"
+      ]
+    },
+    {
+      "id": 9550,
+      "title": "[Feedback wanted] Treasury Policy Module: open-source Daml multisig with signing policies (RFP 26)",
+      "sig": "Attestor Pools Daos Multisig",
+      "url": "https://forum.canton.network/t/feedback-wanted-treasury-policy-module-open-source-daml-multisig-with-signing-policies-rfp-26/9550",
+      "summary": "Hi all, We’re Protofire. We have deployed and operated Safe on 120+ EVM networks, and we’re preparing a Dev Fund proposal for RFP 26 (Key Management and Signing Controls). Before we open the PR, we’d like this SIG’s view on the scope and design. There’s no budget in this post on purpose: we want to get the scope right first. The problem Treasuries, funds and DAOs on Canton that hold shared assets either rely on a custodian’s off-chain approval rules or write their own approval logic. Canton already has strong building blocks for shared control (decentralized parties, multi-hosting, external signing, and BitSafe’s Decentralization Manager for",
+      "replies": 2,
+      "views": 100,
+      "likes": 1,
+      "updatedAt": "2026-12-05T02:49:56.395Z",
+      "createdAt": "2026-11-23T13:37:16.765Z",
+      "closed": false,
+      "github": [
+        "https://github.com/canton-foundation/canton-dev-fund/pull/1117"
+      ],
+      "canton": [],
+      "links": [
+        "https://github.com/canton-foundation/canton-dev-fund/pull/1117",
+        "https://www.llorix.com"
+      ]
+    },
+    {
+      "id": 9558,
+      "title": "CIP draft: Universal Canton Accounts, one key, every wallet [Seeking Feedback + Champion]",
+      "sig": "Wallet Apps",
+      "url": "https://forum.canton.network/t/cip-draft-universal-canton-accounts-one-key-every-wallet-seeking-feedback-champion/9558",
+      "summary": "A Canton account today is tied to the wallet that created it. The same recovery phrase imported into another wallet usually yields a different key or a different party. Even with the right party, the other wallet cannot see the account’s non-CC holdings or build transactions on them, because those contracts are visible only to the party’s hosting validator. This CIP defines six parts that make a Canton account work in every conforming wallet, the way an EVM address does: UCA-1 Key derivation: one derivation path on the registered SLIP-0044 coin type, plus a registry of named legacy schemes so existing accounts stay importable. UCA-2",
+      "replies": 5,
+      "views": 19,
+      "likes": 0,
+      "updatedAt": "2026-12-05T02:46:09.630Z",
+      "createdAt": "2026-11-24T20:32:59.909Z",
+      "closed": false,
+      "github": [
+        "https://github.com/canton-foundation/cips/pull/303",
+        "https://github.com/llorix218/the-anti-demo"
+      ],
+      "canton": [],
+      "links": [
+        "https://github.com/canton-foundation/cips/pull/303",
+        "https://github.com/llorix218/the-anti-demo",
+        "https://lists.sync.global/g/cip-discuss/topic/draft_cip_universal_canton/122435364"
+      ]
+    },
+    {
+      "id": 9452,
+      "title": "#621 Compliance Middleware SDK for Zenith EVM: acting on an issuer's decision recorded on Canton, seeking a champion",
+      "sig": "Regulatory Compliance",
+      "url": "https://forum.canton.network/t/621-compliance-middleware-sdk-for-zenith-evm-acting-on-an-issuers-decision-recorded-on-canton-seeking-a-champion/9452",
+      "summary": "Hi all, I’m Mykola from Woof. We build and run DeFi infrastructure for Compound, and we’re proposing to bring part of that work to Canton. #621 is not yet funded. We’re proposing an open-source SDK that lets a Solidity contract on Zenith EVM act on a compliance decision that stays on Canton. The application operator runs an authorizing service that reads the issuer’s or operator’s record through the Ledger API, checks the current decision and the address-to-party binding, and signs a short-lived permit for one specific EVM action. The contract trusts a configured signer and checks the permit’s binding, expiry, single use and the revocation",
+      "replies": 4,
+      "views": 38,
+      "likes": 2,
+      "updatedAt": "2026-12-03T15:47:14.492Z",
+      "createdAt": "2026-11-04T11:29:36.905Z",
+      "closed": false,
+      "github": [
+        "https://github.com/canton-foundation/canton-dev-fund/pull/621",
+        "https://github.com/woof-software/canton-compliance-poc",
+        "https://github.com/woof-software/canton-localnet-poc"
+      ],
+      "canton": [],
+      "links": [
+        "https://github.com/canton-foundation/canton-dev-fund/pull/621",
+        "https://github.com/woof-software/canton-compliance-poc",
+        "https://github.com/woof-software/canton-localnet-poc"
+      ]
+    },
+    {
+      "id": 9536,
+      "title": "RFP 25: Access rulebook and read-only checker for validator logins, seeking a Tech & Ops champion",
+      "sig": "Security",
+      "url": "https://forum.canton.network/t/rfp-25-access-rulebook-and-read-only-checker-for-validator-logins-seeking-a-tech-ops-champion/9536",
+      "summary": "Hi all, I’m Raghav Verma at Obsidian Systems. Two systems decide what a login can do on a Canton validator: the company’s identity provider, and Canton’s own users and rights. Canton’s rights also control who can act for each party and use its wallet. Today operators have no common standard for setting these up, and no tool that shows them where their own setup stands. In practice, logins get shared between people and programs, services hold more rights than they need, and people who have left keep their access. Splice’s validator guide even describes giving another user the operator’s wallet by copying the operator’s token from the browser,",
+      "replies": 1,
+      "views": 29,
+      "likes": 0,
+      "updatedAt": "2026-12-03T12:56:33.957Z",
+      "createdAt": "2026-11-17T22:18:52.600Z",
+      "closed": false,
+      "github": [],
+      "canton": [],
+      "links": []
+    },
+    {
+      "id": 9605,
+      "title": "Governed Attachments (CIP #245): retention, legal hold and disposal on Canton, feedback welcome",
+      "sig": "Regulatory Compliance",
+      "url": "https://forum.canton.network/t/governed-attachments-cip-245-retention-legal-hold-and-disposal-on-canton-feedback-welcome/9605",
+      "summary": "Hi all, sharing our Dev Fund proposal for an open Daml standard for governing the documents behind contracts, such as loan packs, KYC files and signed agreements. Retention periods, legal holds, access and disposal are recorded as on-ledger events that an auditor can verify without seeing the file. That includes confirming deletion from external storage, using a deletion receipt or key destruction. We’d value input from compliance and audit teams on: Disposal evidence: would a storage deletion receipt, or key destruction for content-addressed storage, satisfy audit requirements? Retention and legal hold: what rules does your institution need",
+      "replies": 0,
+      "views": 7,
+      "likes": 0,
+      "updatedAt": "2026-12-03T12:23:37.899Z",
+      "createdAt": "2026-12-03T12:23:37.845Z",
+      "closed": false,
+      "github": [
+        "https://github.com/canton-foundation/canton-dev-fund/pull/1113"
+      ],
+      "canton": [
+        "https://forum.canton.network/t/9603"
+      ],
+      "links": [
+        "https://forum.canton.network/t/9603",
+        "https://github.com/canton-foundation/canton-dev-fund/pull/1113"
+      ]
+    },
+    {
+      "id": 9604,
+      "title": "Governed Attachments (CIP #245): Dev Fund proposal, feedback welcome",
+      "sig": "Identity And Metadata",
+      "url": "https://forum.canton.network/t/governed-attachments-cip-245-dev-fund-proposal-feedback-welcome/9604",
+      "summary": "Hi all, Sharing our Dev Fund proposal for the reference implementation of CIP #245 , an open Daml standard for attaching off-ledger files to contracts. Canton holds the file’s fingerprint, a pointer to it, permissions, and lifecycle events, while the file itself stays in the institution’s own storage. Zhi Zhang has offered to champion it. Where this SIG’s input would help most: File identity: is a canonical fingerprint per document class the right identity primitive, and how should it work with CIP #204 credentials? Reuse detection: a registry party that sees only fingerprints. Should it be a single market-utility party or threshold-governed",
+      "replies": 0,
+      "views": 11,
+      "likes": 0,
+      "updatedAt": "2026-12-03T12:22:13.521Z",
+      "createdAt": "2026-12-03T12:22:13.486Z",
+      "closed": false,
+      "github": [
+        "https://github.com/canton-foundation/canton-dev-fund/pull/1113"
+      ],
+      "canton": [
+        "https://forum.canton.network/t/9603"
+      ],
+      "links": [
+        "https://forum.canton.network/t/9603",
+        "https://github.com/canton-foundation/canton-dev-fund/pull/1113"
+      ]
+    },
+    {
+      "id": 9592,
+      "title": "Qibly × Canton — Building the Internet of Community Economies | Seeking Collaboration & Champion",
+      "sig": "Dapp Integration",
+      "url": "https://forum.canton.network/t/qibly-x-canton-building-the-internet-of-community-economies-seeking-collaboration-champion/9592",
+      "summary": "Hello Canton community! The internet connected people. Social media connected communities. Qibly aims to connect community economies. I’m the founder of Qibly, a shared-economy platform designed to enable independent communities to become financially sustainable and economically interconnected. The Internet of Community Economies Imagine thousands of independent communities, each with its own marketplace, educational ecosystem, professional network, community treasury, and configurable revenue-sharing policies. Now imagine these communities becoming economically interconnected through commerce, collaboration, and shared prosperity. Rather",
+      "replies": 1,
+      "views": 40,
+      "likes": 0,
+      "updatedAt": "2026-12-03T11:47:31.113Z",
+      "createdAt": "2026-11-29T16:24:07.649Z",
+      "closed": false,
+      "github": [
+        "https://github.com/canton-foundation/canton-dev-fund/pull/1122",
+        "https://github.com/canton-foundation/canton-dev-fund/pull/1122/files",
+        "https://github.com/hues4x"
+      ],
+      "canton": [],
+      "links": [
+        "https://github.com/canton-foundation/canton-dev-fund/pull/1122",
+        "https://github.com/canton-foundation/canton-dev-fund/pull/1122/files",
+        "https://github.com/hues4x",
+        "https://qibly.xyz",
+        "https://www.qibly.xyz/docs/qibly-overview.pdf"
+      ]
+    },
+    {
+      "id": 9597,
+      "title": "Proposal: Proof of Traffic – dSync traffic and burn checks (Dev Fund PR #1132)",
+      "sig": "Canton Protocol Multi Synchronizer",
+      "url": "https://forum.canton.network/t/proposal-proof-of-traffic-dsync-traffic-and-burn-checks-dev-fund-pr-1132/9597",
+      "summary": "Hi all, we’ve submitted a Dev Fund proposal under RFP 5: Proposal: Proof of Traffic — dSync Traffic Parameter Checks and Burn Reconciliation by Amit-fs · Pull Request #1132 · canton-foundation/canton-dev-fund · GitHub Proof of Traffic is a read-only CLI for dedicated synchronizers under CIP-0132 Phase 1. It checks traffic cost parameters against the Global Synchronizer, compares operator traffic reports with participant traffic receipts, and matches paymaster burns against both. We’re looking for feedback from dSync operators and SIG members, and a champion if anyone is interested. Comments welcome here or on the PR. Amit,",
+      "replies": 1,
+      "views": 20,
+      "likes": 0,
+      "updatedAt": "2026-12-03T07:46:28.294Z",
+      "createdAt": "2026-12-01T10:58:11.127Z",
+      "closed": false,
+      "github": [
+        "https://github.com/canton-foundation/canton-dev-fund/pull/1132"
+      ],
+      "canton": [],
+      "links": [
+        "https://github.com/canton-foundation/canton-dev-fund/pull/1132"
+      ]
+    },
+    {
+      "id": 9449,
+      "title": "Seeking Champion for our Proposal: Delegated Automation capability",
+      "sig": "Dapp Integration",
+      "url": "https://forum.canton.network/t/seeking-champion-for-our-proposal-delegated-automation-capability/9449",
+      "summary": "Pull request canton-foundation/canton-dev-fund Proposal: Delegated Automation Capability (#627) main ← vacuumlabs:proposal/vacuumlabs-delegated-automation-capability kocisevic opened 04:02PM - 09 Aug 26 UTC +515 -0 ## Development Fund Proposal Submission **Proposal file:** `rfps/protocol- … infrastructure-scalability-resilience/2026-08-Vacuumlabs-delegated-automation-capability.md` --- ## Summary This proposal introduces a reusable delegated automation capability for Canton applications, allowing users to authorize bounded, typed automated actions without giving an automation service access to their signing credentials or principal `actAs`",
+      "replies": 0,
+      "views": 29,
+      "likes": 0,
+      "updatedAt": "2026-12-03T01:50:33.700Z",
+      "createdAt": "2026-11-04T11:19:27.382Z",
+      "closed": false,
+      "github": [
+        "https://github.com/canton-foundation/canton-dev-fund/pull/627",
+        "https://github.com/canton-foundation/canton-dev-fund/pull/627/files",
+        "https://github.com/kocisevic"
+      ],
+      "canton": [],
+      "links": [
+        "https://github.com/canton-foundation/canton-dev-fund/pull/627",
+        "https://github.com/canton-foundation/canton-dev-fund/pull/627/files",
+        "https://github.com/kocisevic"
+      ]
+    },
+    {
+      "id": 9589,
+      "title": "RFP 20: CantonGrid Invariants, exact financial reconciliation checks for Canton apps. Seeking a Champion, validator support and feedback",
+      "sig": "Sigs",
+      "url": "https://forum.canton.network/t/rfp-20-cantongrid-invariants-exact-financial-reconciliation-checks-for-canton-apps-seeking-a-champion-validator-support-and-feedback/9589",
+      "summary": "Hi all, I’ve opened a Dev Fund proposal under RFP 20 (Indexers) and would value feedback before review. The problem. A Canton app keeps its value across many contracts: reserves, positions, collateral, escrowed orders, fee pools. When these stop agreeing, nothing on the participant reports it. A reserve may stop covering positions, or fee shares may stop adding up to the fee pool. Teams write ad hoc SQL against PQS, which often: uses floating-point sums; treats missing rows as zero; ignores which parties’ data the query could actually see. On Canton, that last point means a check can say “all clear” while hidden contracts disagree. What I’m",
+      "replies": 2,
+      "views": 39,
+      "likes": 1,
+      "updatedAt": "2026-12-02T17:36:48.271Z",
+      "createdAt": "2026-11-27T16:32:34.954Z",
+      "closed": false,
+      "github": [
+        "https://github.com/canton-foundation/canton-dev-fund/pull/1118",
+        "https://github.com/kunal171/cantongrid",
+        "https://github.com/kunal171/cantongrid/pull/41"
+      ],
+      "canton": [],
+      "links": [
+        "https://crates.io/crates/cantongrid-cli",
+        "https://crates.io/crates/cantongrid-models",
+        "https://crates.io/search?q=cantongrid",
+        "https://github.com/canton-foundation/canton-dev-fund/pull/1118",
+        "https://github.com/kunal171/cantongrid",
+        "https://github.com/kunal171/cantongrid/pull/41",
+        "https://shady-3.gitbook.io/cantongrid"
+      ]
+    },
+    {
+      "id": 9537,
+      "title": "RFP 26: Clear signing for every Canton app, seeking a Tech & Ops champion",
+      "sig": "Security",
+      "url": "https://forum.canton.network/t/rfp-26-clear-signing-for-every-canton-app-seeking-a-tech-ops-champion/9537",
+      "summary": "Hi all, I’m Raghav Verma at Obsidian Systems. On Canton, users who hold their own keys approve each transaction in an external wallet. For most transactions, that wallet can’t show what the user is approving. Today’s wallets decode a handful of transaction types, mostly transfers, and each wallet does it with its own code, one type at a time. For any other app, the user sees little more than a fingerprint of the transaction. If the app’s website, the user’s machine or the node that prepares the transaction is compromised, the wallet screen is the user’s last chance to catch it. Blind signing played a part in the 2025 Bybit theft on Ethereum.",
+      "replies": 0,
+      "views": 100,
+      "likes": 0,
+      "updatedAt": "2026-12-02T16:56:35.077Z",
+      "createdAt": "2026-11-17T22:21:27.266Z",
+      "closed": false,
+      "github": [
+        "https://github.com/canton-foundation/canton-dev-fund/pull/109/changes",
+        "https://github.com/canton-foundation/cips/pull/299",
+        "https://github.com/canton-foundation/cips/pull/299/files",
+        "https://github.com/mjuchli-da"
+      ],
+      "canton": [],
+      "links": [
+        "https://eips.ethereum.org/EIPS/eip-7730",
+        "https://github.com/canton-foundation/canton-dev-fund/pull/109/changes",
+        "https://github.com/canton-foundation/cips/pull/299",
+        "https://github.com/canton-foundation/cips/pull/299/files",
+        "https://github.com/mjuchli-da"
+      ]
+    },
+    {
+      "id": 9599,
+      "title": "Native U256 in Daml: 256-bit integers in contracts and the Ledger API (Dev Fund PR #903)",
+      "sig": "Sigs",
+      "url": "https://forum.canton.network/t/native-u256-in-daml-256-bit-integers-in-contracts-and-the-ledger-api-dev-fund-pr-903/9599",
+      "summary": "Hi everyone, Daml can’t hold a 256-bit number today. The widest integer is Numeric , at 38 digits, so EVM-sized amounts like token balances don’t fit. We’d like to fix that, so we opened a Dev Fund proposal to add U256 as a native Daml type, like Int and Numeric . What’s in the proposal: a contract can hold a U256 field, compute with it, and send it over the gRPC and JSON Ledger APIs. Overflow aborts the transaction instead of wrapping, like Solidity’s checked arithmetic. The first milestone is a design note on daml#22827, agreed with the Daml language team before any code is written. PR Proposal(RFP 16): Proposal: Daml U256 Native Type by",
+      "replies": 0,
+      "views": 6,
+      "likes": 0,
+      "updatedAt": "2026-12-02T09:32:50.637Z",
+      "createdAt": "2026-12-02T09:32:50.576Z",
+      "closed": false,
+      "github": [
+        "https://github.com/canton-foundation/canton-dev-fund/pull/903",
+        "https://github.com/digital-asset/daml/issues/22827",
+        "https://github.com/walnuthq/canton-dev-fund/blob/pr/daml-u256/rfps/developer-experience-tooling-education/2026-10-Walnut-daml-u256-native-type.md"
+      ],
+      "canton": [],
+      "links": [
+        "https://docs.walnut.dev/",
+        "https://github.com/canton-foundation/canton-dev-fund/pull/903",
+        "https://github.com/digital-asset/daml/issues/22827",
+        "https://github.com/walnuthq/canton-dev-fund/blob/pr/daml-u256/rfps/developer-experience-tooling-education/2026-10-Walnut-daml-u256-native-type.md",
+        "https://walnut.dev/"
+      ]
+    },
+    {
+      "id": 9489,
+      "title": "Seeking a champion (RFP 13): conditional x402 payments on Canton, released by a signed delivery verdict",
+      "sig": "Financial Workflows Composability",
+      "url": "https://forum.canton.network/t/seeking-a-champion-rfp-13-conditional-x402-payments-on-canton-released-by-a-signed-delivery-verdict/9489",
+      "summary": "Hi all, Amir from Predge ( predge.io ). The Canton Foundation suggested posting here to get feedback and find a Tech & Ops Committee champion. Problem. x402 on Canton works today (FTP’s facilitator, PR #78 , and ChainSafe’s). The payment is final at the moment of the call. If the paid call or job isn’t delivered, there is no way back short of a manual refund. That holds back larger and longer jobs: data deliveries, compute rentals, multi-step agent tasks. What we’d build. A conditional-payment module on top of the existing facilitators, not another bridge: When the x402 payment is made, the amount is locked in a Daml escrow contract instead",
+      "replies": 5,
+      "views": 43,
+      "likes": 2,
+      "updatedAt": "2026-12-02T09:21:54.402Z",
+      "createdAt": "2026-11-13T19:19:49.652Z",
+      "closed": false,
+      "github": [],
+      "canton": [],
+      "links": [
+        "https://api.predge.io/.well-known/predge-keys.json",
+        "https://calendly.com/hello-predge/30min",
+        "https://explorer.arc.io/tx/0x7fe890383fd7abe807e5dbcc21f61798b6efcad899470e9d8b2a414795b54b16",
+        "https://predge.io/docs#verify",
+        "https://predge.io/docs#what-is-signed",
+        "https://t.me/llori218"
+      ]
+    },
+    {
+      "id": 9582,
+      "title": "Agentic activity, tokenized stocks, and vaults on the ASPERN platform",
+      "sig": "Sigs",
+      "url": "https://forum.canton.network/t/agentic-activity-tokenized-stocks-and-vaults-on-the-aspern-platform/9582",
+      "summary": "Hi everyone, I’m Jaromir from ASPERN , an independent platform that monitors DeFi vaults, risk, capital flows, and AI agent activity across multiple networks. We would like to add Canton Network to ASPERN. Our goal is to understand what can be monitored through existing public interfaces and what would require explicit cooperation or permission from an application, vault operator, or other relevant parties. We understand that Canton uses selective disclosure and that a participant node or public explorer does not provide universal visibility into private application activity. We are not looking to expose private positions or counterparties",
+      "replies": 0,
+      "views": 18,
+      "likes": 0,
+      "updatedAt": "2026-11-27T09:05:35.297Z",
+      "createdAt": "2026-11-27T09:05:35.241Z",
+      "closed": false,
+      "github": [],
+      "canton": [],
+      "links": [
+        "https://aspern.org"
+      ]
+    },
+    {
+      "id": 9572,
+      "title": "Technical / Adoption Feedback wanted on Canton ecosystem metadata (Dev Fund PR #1109)",
+      "sig": "Sigs",
+      "url": "https://forum.canton.network/t/technical-adoption-feedback-wanted-on-canton-ecosystem-metadata-dev-fund-pr-1109/9572",
+      "summary": "Hi all, I’m Bryan Feinberg from Infiniti Markets, the team behind Canton Signals. We’ve submitted a Dev Fund proposal as an individual initiative and would appreciate this SIG’s feedback on the data model, overlap with existing work, and what would make the API useful to your team. Dev Fund proposal #1109 Pull request canton-foundation/canton-dev-fund Proposal: Canton Signals — Open Ecosystem Data API & SDK (#1109) main ← InfinitiMarkets:proposal/canton-open-intelligence InfinitiMarkets opened 10:56AM - 25 Nov 26 UTC +284 -0 ## Development Fund Proposal Submission **Proposal file:** [`proposals/2026-11- …",
+      "replies": 0,
+      "views": 42,
+      "likes": 0,
+      "updatedAt": "2026-11-25T15:00:11.378Z",
+      "createdAt": "2026-11-25T15:00:11.328Z",
+      "closed": false,
+      "github": [
+        "https://github.com/InfinitiMarkets",
+        "https://github.com/canton-foundation/canton-dev-fund/pull/1109",
+        "https://github.com/canton-foundation/canton-dev-fund/pull/1109/files"
+      ],
+      "canton": [],
+      "links": [
+        "https://github.com/InfinitiMarkets",
+        "https://github.com/canton-foundation/canton-dev-fund/pull/1109",
+        "https://github.com/canton-foundation/canton-dev-fund/pull/1109/files"
+      ]
+    },
+    {
+      "id": 9560,
+      "title": "Canton Signals Open API & SDK — Dev Fund proposal Seeking Feedback, Testers & Champion",
+      "sig": "Sigs",
+      "url": "https://forum.canton.network/t/canton-signals-open-api-sdk-dev-fund-proposal-seeking-feedback-testers-champion/9560",
+      "summary": "Hello All, We have submitted a Development Fund proposal and are looking for feedback and a Tech & Ops champion: Canton Signals is an open intelligence platform for the Canton Network ecosystem. It connects projects and organizations to their public GitHub activity, releases, and original sources, giving developers and researchers a way to see who’s building what, track changes, and verify what they find while respecting the privacy of Canton ledger activity. Project: Proposal: Canton Signals — Open Ecosystem Data API & SDK by InfinitiMarkets · Pull Request #1109 · canton-foundation/canton-dev-fund · GitHub Web: https://canton.w3ai.io Teaser",
+      "replies": 0,
+      "views": 37,
+      "likes": 0,
+      "updatedAt": "2026-11-25T12:46:31.690Z",
+      "createdAt": "2026-11-25T12:46:31.630Z",
+      "closed": false,
+      "github": [
+        "https://github.com/canton-foundation/canton-dev-fund/pull/1109"
+      ],
+      "canton": [],
+      "links": [
+        "https://canton.w3ai.io",
+        "https://canton.w3ai.io/deepdive",
+        "https://canton.w3ai.io/video",
+        "https://github.com/canton-foundation/canton-dev-fund/pull/1109"
+      ]
+    },
+    {
+      "id": 9451,
+      "title": "Seeking Champion for our proposal: Canton Flash Liquidity",
+      "sig": "Defi Liquidity",
+      "url": "https://forum.canton.network/t/seeking-champion-for-our-proposal-canton-flash-liquidity/9451",
+      "summary": "We are seeking a champion for our proposal: Canton Flash Liquidity (RFP 13, Payments and DeFi) Pull request canton-foundation/canton-dev-fund Proposal: Canton Flash Liquidity (#761) main ← vacuumlabs:proposal/flash-liquidity arpitkarnatak opened 08:37AM - 07 Sep 26 UTC +363 -0 ## Development Fund Proposal Submission **Proposal file:** `rfps/financial … -markets-standards-verification/2026-09-Vacuumlabs-Flash-Liquidity-Primitive.md` ### Applicant **Organization:** Vacuumlabs **Author / Primary Contact:** Uroš Kočišević uros.kocisevic@vacuumlabs.com **Champion:** `Needs Champion`. --- ### Proposal Classification **Proposal Type:** - [x]",
+      "replies": 0,
+      "views": 37,
+      "likes": 0,
+      "updatedAt": "2026-11-24T10:39:26.308Z",
+      "createdAt": "2026-11-04T11:27:37.873Z",
+      "closed": false,
+      "github": [
+        "https://github.com/arpitkarnatak",
+        "https://github.com/canton-foundation/canton-dev-fund/pull/761",
+        "https://github.com/canton-foundation/canton-dev-fund/pull/761/files"
+      ],
+      "canton": [],
+      "links": [
+        "https://github.com/arpitkarnatak",
+        "https://github.com/canton-foundation/canton-dev-fund/pull/761",
+        "https://github.com/canton-foundation/canton-dev-fund/pull/761/files"
+      ]
+    },
+    {
+      "id": 9555,
+      "title": "RFP 22: dpm-disclose, a CI check on which parties can see each Daml contract, seeking a Tech & Ops champion",
+      "sig": "Security",
+      "url": "https://forum.canton.network/t/rfp-22-dpm-disclose-a-ci-check-on-which-parties-can-see-each-daml-contract-seeking-a-tech-ops-champion/9555",
+      "summary": "Hi all, I’m Maheswaran, an independent developer in the Daml Language & Developer Tooling SIG. Who can see a Daml contract is decided by the signatory, observer, controller and choice observer clauses on each template. Nothing in the toolchain reports that set or fails a build when it grows. Adding one observer broker line to a Trade template gives the broker the notional on every trade, and on every consuming choice too. In review it looks like a field addition. dpm-disclose works out that set for every template and choice in a package, checks it against a disclosure.yaml the team writes, and exits non-zero when a new version widens it. The",
+      "replies": 0,
+      "views": 98,
+      "likes": 0,
+      "updatedAt": "2026-11-23T18:54:46.114Z",
+      "createdAt": "2026-11-23T18:54:46.068Z",
+      "closed": false,
+      "github": [
+        "https://github.com/canton-foundation/canton-dev-fund/pull/1074",
+        "https://github.com/canton-foundation/canton-dev-fund/pull/1074/files",
+        "https://github.com/soloking1412",
+        "https://github.com/soloking1412/dpm-disclose",
+        "https://github.com/soloking1412/dpm-disclose/blob/bae6e8a5fe1a52c048de673fe091fcbc012071fa/docs/2026-08-public-package-sweep.md"
+      ],
+      "canton": [],
+      "links": [
+        "https://github.com/canton-foundation/canton-dev-fund/pull/1074",
+        "https://github.com/canton-foundation/canton-dev-fund/pull/1074/files",
+        "https://github.com/soloking1412",
+        "https://github.com/soloking1412/dpm-disclose",
+        "https://github.com/soloking1412/dpm-disclose/blob/bae6e8a5fe1a52c048de673fe091fcbc012071fa/docs/2026-08-public-package-sweep.md"
+      ]
+    },
+    {
+      "id": 9552,
+      "title": "CantonGrid Update",
+      "sig": "Sigs",
+      "url": "https://forum.canton.network/t/cantongrid-update/9552",
+      "summary": "Continuing the discussion from CantonGrid - Development Update (21 November 2026) : Hi everyone, A short update on CantonGrid since my last post: Stable v0.4.0 released , adding scoped joins, direct contract lineage, historical contract queries and developer inspection tools. Durable event delivery now supports subscriptions, replay, acknowledgements and an atomic snapshot-to-feed handoff. v0.5.0-alpha.1 published , adding versioned exact-value reconciliation policies, model preflight and bounded indexed-contract checks. All 10 Rust crates are available on crates.io , with verified READMEs and CLI installation. Reconciliation REST/GraphQL",
+      "replies": 0,
+      "views": 14,
+      "likes": 0,
+      "updatedAt": "2026-11-23T16:48:20.353Z",
+      "createdAt": "2026-11-23T16:48:20.312Z",
+      "closed": false,
+      "github": [
+        "https://github.com/kunal171/cantongrid",
+        "https://github.com/kunal171/cantongrid/blob/c90529bd4a9e1c7f1928a8348a021e65419820be/docs/verification.md",
+        "https://github.com/kunal171/cantongrid/releases"
+      ],
+      "canton": [
+        "https://forum.canton.network/t/cantongrid-development-update-21-november-2026/9546"
+      ],
+      "links": [
+        "https://crates.io/crates/cantongrid-cli/0.5.0-alpha.1",
+        "https://forum.canton.network/t/cantongrid-development-update-21-november-2026/9546",
+        "https://github.com/kunal171/cantongrid",
+        "https://github.com/kunal171/cantongrid/blob/c90529bd4a9e1c7f1928a8348a021e65419820be/docs/verification.md",
+        "https://github.com/kunal171/cantongrid/releases"
+      ]
+    },
+    {
+      "id": 9548,
+      "title": "RFP 19:Daml Traffic Cost Attribution, per-choice traffic cost for Daml developers. Feedback welcome, seeking a Tech & Ops champion",
+      "sig": "Daml Tooling",
+      "url": "https://forum.canton.network/t/rfp-19-daml-traffic-cost-attribution-per-choice-traffic-cost-for-daml-developers-feedback-welcome-seeking-a-tech-ops-champion/9548",
+      "summary": "Hi Daml Language & Developer Tooling SIG, We are CURG, a blockchain research society of professionals working in the blockchain industry. Our two developers hold Daml certifications issued by Digital Asset. We submitted a Development Fund proposal for RFP 19 (DPM Components) and RFP 18 (SDLC integration). We would like the SIG’s feedback, and we are looking for a Tech & Ops Committee champion. Proposal PR: Proposal: Daml Traffic Cost Attribution (RFP 19, RFP 18) by sleeg00 · Pull Request #1072 · canton-foundation/canton-dev-fund · GitHub Problem On the Global Synchronizer, every transaction pays for its sequenced bytes at the MainNet extra",
+      "replies": 0,
+      "views": 39,
+      "likes": 0,
+      "updatedAt": "2026-11-22T06:33:10.800Z",
+      "createdAt": "2026-11-22T06:33:10.752Z",
+      "closed": false,
+      "github": [
+        "https://github.com/canton-foundation/canton-dev-fund/pull/1072"
+      ],
+      "canton": [],
+      "links": [
+        "https://github.com/canton-foundation/canton-dev-fund/pull/1072"
+      ]
+    },
+    {
+      "id": 9546,
+      "title": "CantonGrid - Development Update (21 November 2026)",
+      "sig": "Sigs",
+      "url": "https://forum.canton.network/t/cantongrid-development-update-21-november-2026/9546",
+      "summary": "Continuing the discussion from RFP #20: CantonGrid — Open-Source Canton Indexer | Seeking a Champion, Contributors & Development Fund Support : Hi everyone, Since my original post, CantonGrid has made significant progress towards becoming a reusable, privacy-aware application data framework for Canton. Latest developments: Stable v0.3.0 release: PostgreSQL 17.12 compatibility and successful staged model rebuild verification with 261 actual LocalNet Daml contracts, including concurrent activity, restart recovery, authorization revocation and rollback. Declarative aggregations: Privacy-aware grouped counts and exact numerical sums, with",
+      "replies": 0,
+      "views": 16,
+      "likes": 0,
+      "updatedAt": "2026-11-21T08:44:37.269Z",
+      "createdAt": "2026-11-21T08:44:37.216Z",
+      "closed": false,
+      "github": [
+        "https://github.com/kunal171/cantongrid",
+        "https://github.com/kunal171/cantongrid/blob/79ad2d37fb5442e50595642e5c64765eb07482c1/docs/verification.md",
+        "https://github.com/kunal171/cantongrid/pull/26",
+        "https://github.com/kunal171/cantongrid/releases"
+      ],
+      "canton": [
+        "https://forum.canton.network/t/rfp-20-cantongrid-open-source-canton-indexer-seeking-a-champion-contributors-development-fund-support/9542"
+      ],
+      "links": [
+        "https://crates.io/crates/cantongrid-cli",
+        "https://forum.canton.network/t/rfp-20-cantongrid-open-source-canton-indexer-seeking-a-champion-contributors-development-fund-support/9542",
+        "https://github.com/kunal171/cantongrid",
+        "https://github.com/kunal171/cantongrid/blob/79ad2d37fb5442e50595642e5c64765eb07482c1/docs/verification.md",
+        "https://github.com/kunal171/cantongrid/pull/26",
+        "https://github.com/kunal171/cantongrid/releases",
+        "https://shady-3.gitbook.io/cantongrid/"
+      ]
+    },
+    {
+      "id": 9544,
+      "title": "[Proposal Champion Request] xReserve Forwarding Addresses: deposit from any exchange, withdraw privately",
+      "sig": "Financial Workflows Composability",
+      "url": "https://forum.canton.network/t/proposal-champion-request-xreserve-forwarding-addresses-deposit-from-any-exchange-withdraw-privately/9544",
+      "summary": "We’re Gloam, private stablecoin payments live on six mainnets including Ethereum. Funding a Canton party with USDC today needs an Ethereum wallet that calls approve and depositToRemote, so exchanges and payroll providers can’t send directly. And when USDCx is redeemed, it lands on a public Ethereum address, where Canton’s privacy ends. We’re proposing open-source forwarding addresses: one per Canton party that forwards any plain USDC transfer into xReserve, and a fresh one per withdrawal that deposits straight into a shielded pool. No owner, no upgrades, Apache-2.0, with an SDK and a permissionless keeper. Aligned with RFP-13 Payments and",
+      "replies": 0,
+      "views": 27,
+      "likes": 0,
+      "updatedAt": "2026-11-20T10:08:36.144Z",
+      "createdAt": "2026-11-20T10:08:36.110Z",
+      "closed": false,
+      "github": [
+        "https://github.com/canton-foundation/canton-dev-fund/pull/1071"
+      ],
+      "canton": [],
+      "links": [
+        "https://github.com/canton-foundation/canton-dev-fund/pull/1071"
+      ]
+    },
+    {
+      "id": 9543,
+      "title": "RFP 22: DamlSec, automated security analysis of compiled Daml packages, seeking a Tech & Ops champion",
+      "sig": "Security",
+      "url": "https://forum.canton.network/t/rfp-22-damlsec-automated-security-analysis-of-compiled-daml-packages-seeking-a-tech-ops-champion/9543",
+      "summary": "Hi all, I’m Giorgio Bonuccelli at Dedaub. Daml contracts on Canton have almost no automated adversarial security tooling, and manual review does not enumerate every path through a choice. DamlSec is our Dev Fund proposal under RFP 22 (Daml Security Standards and Secure Development), filed as PR #971: Proposal: DamlSec, Automated Security Analysis of DAML Contracts (RFP 22) - resubmission of #194 by georgeiv76 · Pull Request #971 · canton-foundation/canton-dev-fund · GitHub DamlSec is an open-source CLI and library. It takes a compiled .dar, symbolically executes the choices of each template, and reports authorization, conservation,",
+      "replies": 0,
+      "views": 14,
+      "likes": 0,
+      "updatedAt": "2026-11-19T12:08:47.169Z",
+      "createdAt": "2026-11-19T12:08:47.047Z",
+      "closed": false,
+      "github": [
+        "https://github.com/canton-foundation/canton-dev-fund/pull/971"
+      ],
+      "canton": [
+        "https://forum.canton.network/t/9463"
+      ],
+      "links": [
+        "https://forum.canton.network/t/9463",
+        "https://github.com/canton-foundation/canton-dev-fund/pull/971"
+      ]
+    },
+    {
+      "id": 9453,
+      "title": "#665 Canton Risk Engine: governed risk parameters for lending and vaults, seeking a champion",
+      "sig": "Defi Liquidity",
+      "url": "https://forum.canton.network/t/665-canton-risk-engine-governed-risk-parameters-for-lending-and-vaults-seeking-a-champion/9453",
+      "summary": "Hi all, Mykola from Woof. We build and run DeFi infrastructure for Compound, and we’re proposing to bring the risk-management patterns we run there to Canton and Zenith: the Configurator pattern for governed parameter changes, the CAPO approach to correlated-asset prices, and reserve-growth tracking. #665 is not yet funded. The deliverables would be MIT and Apache-2.0, and nothing depends on a service Woof runs: Milestone 1: an on-chain risk-parameter Registry in Solidity. Each namespace has its own governance and timelock, risk-reducing changes apply after approval while loosening ones wait the full timelock, there is an emergency pause,",
+      "replies": 0,
+      "views": 37,
+      "likes": 0,
+      "updatedAt": "2026-11-19T09:12:19.867Z",
+      "createdAt": "2026-11-04T11:30:05.145Z",
+      "closed": false,
+      "github": [
+        "https://github.com/canton-foundation/canton-dev-fund/pull/665"
+      ],
+      "canton": [],
+      "links": [
+        "https://github.com/canton-foundation/canton-dev-fund/pull/665"
+      ]
+    },
+    {
+      "id": 9457,
+      "title": "Looking for a Dev Fund Champion: self-hosted KMS drivers for validators (OpenBao/Vault, Scaleway, PKCS#11)",
+      "sig": "Security",
+      "url": "https://forum.canton.network/t/looking-for-a-dev-fund-champion-self-hosted-kms-drivers-for-validators-openbao-vault-scaleway-pkcs-11/9457",
+      "summary": "The validator security guide says to keep participant keys in a KMS or HSM. Today the only supported options are AWS KMS and Google Cloud KMS (and I think Azure), so operators who self-host, run on another cloud, or have to use their own HSM have no maintained way to follow that advice. Saxon has released two Apache-2.0 Canton KMS drivers: OpenBao / HashiCorp Vault Transit: GitHub - saxon-xyz/canton-kms-driver-openbao: Canton KMS driver for the OpenBao / HashiCorp Vault Transit engine: keep Canton participant keys in a self-hosted key service, on any provider · GitHub Scaleway Key Manager: GitHub - saxon-xyz/canton-kms-driver-scaleway:",
+      "replies": 0,
+      "views": 97,
+      "likes": 0,
+      "updatedAt": "2026-11-18T21:25:46.890Z",
+      "createdAt": "2026-11-04T22:24:56.863Z",
+      "closed": false,
+      "github": [
+        "https://github.com/canton-foundation/canton-dev-fund/pull/950",
+        "https://github.com/saxon-xyz/canton-kms-driver-openbao",
+        "https://github.com/saxon-xyz/canton-kms-driver-scaleway"
+      ],
+      "canton": [],
+      "links": [
+        "https://github.com/canton-foundation/canton-dev-fund/pull/950",
+        "https://github.com/saxon-xyz/canton-kms-driver-openbao",
+        "https://github.com/saxon-xyz/canton-kms-driver-scaleway"
+      ]
+    },
+    {
+      "id": 9542,
+      "title": "RFP #20: CantonGrid — Open-Source Canton Indexer | Seeking a Champion, Contributors & Development Fund Support",
+      "sig": "Sigs",
+      "url": "https://forum.canton.network/t/rfp-20-cantongrid-open-source-canton-indexer-seeking-a-champion-contributors-development-fund-support/9542",
+      "summary": "Hi Canton community, I’m Kunal , a Rust and blockchain engineer with 5+ years of experience building backend systems, blockchain infrastructure, and indexers. I’m developing CantonGrid , an open-source, Rust-based indexing framework for Canton Network. I started building CantonGrid while working on Outcomia , my Daml-based prediction-market application. I needed a reliable way to index Daml contracts, query application data, and maintain Canton’s privacy boundaries. I decided to make the indexer reusable and open-source so other Canton developers could benefit from it. What’s implemented so far Core indexer: Authorized Canton PQS",
+      "replies": 0,
+      "views": 39,
+      "likes": 0,
+      "updatedAt": "2026-11-18T17:26:46.264Z",
+      "createdAt": "2026-11-18T17:26:46.169Z",
+      "closed": false,
+      "github": [
+        "https://github.com/kunal171/cantongrid",
+        "https://github.com/kunal171/cantongrid/blob/main/docs/guide/poc.md",
+        "https://github.com/kunal171/cantongrid/blob/main/docs/roadmap.md"
+      ],
+      "canton": [],
+      "links": [
+        "https://github.com/kunal171/cantongrid",
+        "https://github.com/kunal171/cantongrid/blob/main/docs/guide/poc.md",
+        "https://github.com/kunal171/cantongrid/blob/main/docs/roadmap.md",
+        "https://shady-3.gitbook.io/cantongrid/"
+      ]
+    },
+    {
+      "id": 9535,
+      "title": "RFP 12.2: Canton standard for personal data in Daml contracts, seeking a Tech & Ops champion",
+      "sig": "Regulatory Compliance",
+      "url": "https://forum.canton.network/t/rfp-12-2-canton-standard-for-personal-data-in-daml-contracts-seeking-a-tech-ops-champion/9535",
+      "summary": "Hi all, I’m Raghav Verma at Obsidian Systems. Institutions come to Canton for one system of record across many organizations. But once a workflow carries regulated personal data, such as beneficiary names, investor accreditation, KYC status, or authority to act, that data usually goes into a separate vault. That brings back a second system, reconciliation, and a separate erasure process for every adopter. Hosted validators make it harder, because the hosting provider ends up holding its tenants’ customer data. And no Canton mechanism today lets an organization ask a counterparty to erase personal data and then verify that it did. We’re",
+      "replies": 0,
+      "views": 17,
+      "likes": 0,
+      "updatedAt": "2026-11-17T22:17:51.056Z",
+      "createdAt": "2026-11-17T22:17:51.012Z",
+      "closed": false,
+      "github": [],
+      "canton": [],
+      "links": []
+    },
+    {
+      "id": 9533,
+      "title": "RFP 18: STL, a Sandbox testing library for JS/TS. Feedback welcome, seeking a champion",
+      "sig": "Daml Tooling",
+      "url": "https://forum.canton.network/t/rfp-18-stl-a-sandbox-testing-library-for-js-ts-feedback-welcome-seeking-a-champion/9533",
+      "summary": "Hi everyone, We’re CoBuilders. We have submitted a Development Fund proposal under RFP 18, Integration into SDLCs, and we’d like feedback from this SIG. We are also looking for a champion. The problem. Teams that test JavaScript or TypeScript code against the Canton Sandbox each write their own harness: start the Sandbox, wait until the Ledger API is ready, avoid port clashes, upload DARs, allocate parties and users, control ledger time, and tear it all down cleanly. We found 15 public repositories that start the Sandbox from their own code. Each team maintains that setup separately, so fixes are not automatically shared. What STL does. STL",
+      "replies": 0,
+      "views": 22,
+      "likes": 0,
+      "updatedAt": "2026-11-17T15:49:42.210Z",
+      "createdAt": "2026-11-17T15:49:42.165Z",
+      "closed": false,
+      "github": [
+        "https://github.com/CoBuilders-xyz/canton-dev-fund/blob/proposal/stl-sandbox-testing-library/rfps/developer-experience-tooling-education/2026-11-RFP-18-CoBuilders-stl-sandbox-testing-library.md",
+        "https://github.com/CoBuilders-xyz/canton-stl-oz-tests"
+      ],
+      "canton": [],
+      "links": [
+        "https://github.com/CoBuilders-xyz/canton-dev-fund/blob/proposal/stl-sandbox-testing-library/rfps/developer-experience-tooling-education/2026-11-RFP-18-CoBuilders-stl-sandbox-testing-library.md",
+        "https://github.com/CoBuilders-xyz/canton-stl-oz-tests",
+        "https://www.npmjs.com/package/@cobuilders/canton-stl"
+      ]
+    },
+    {
+      "id": 9513,
+      "title": "Support Ed25519 based Daml verification on-ledger",
+      "sig": "Daml Tooling",
+      "url": "https://forum.canton.network/t/support-ed25519-based-daml-verification-on-ledger/9513",
+      "summary": "Hi team, quick question. Looking at DA.Crypto.Text, it seems the only signature scheme Daml can verify on-ledger is secp256k1 (ECDSA). There’s nothing for Ed25519. Is that right? If so, is Ed25519 verification on the roadmap, and roughly when? I saw daml#23605 asking for the same. Many of our features and security enhancements are pending due to this, and I guess many other Apps would also benefit from this, as Ed25519 is a widely used scheme and also Canton supports it at the protocol Level so most of the external parties on the participant nodes are onboarded using Ed25519 scheme and if they want certain messages to be signed and verified",
+      "replies": 0,
+      "views": 61,
+      "likes": 0,
+      "updatedAt": "2026-11-17T13:52:36.429Z",
+      "createdAt": "2026-11-16T11:57:57.016Z",
+      "closed": false,
+      "github": [
+        "https://github.com/canton-foundation/canton-dev-fund/pull/928",
+        "https://github.com/digital-asset/daml/issues/23605"
+      ],
+      "canton": [],
+      "links": [
+        "https://github.com/canton-foundation/canton-dev-fund/pull/928",
+        "https://github.com/digital-asset/daml/issues/23605"
+      ]
+    },
+    {
+      "id": 9531,
+      "title": "RFP 16: Bytes, cryptography and structured data for Daml, seeking feedback and a champion",
+      "sig": "Daml Tooling",
+      "url": "https://forum.canton.network/t/rfp-16-bytes-cryptography-and-structured-data-for-daml-seeking-feedback-and-a-champion/9531",
+      "summary": "I have a Development Fund proposal open for review: Bytes, Cryptography and Structured Data for Daml . I am building a shielded asset protocol and I need this library for its Daml verifier. The proposal is an Apache-2.0 Daml library plus a DPM component. It primarily addresses RFP 16, Daml / Developer Usability Gaps, which explicitly names native bytes type support. It also addresses RFP 19, DPM components. I am asking for 300,000 CC over nine weeks: three milestones of three weeks at 100,000 CC each. The PR has been open since 23 October with no review yet. Its status is Needs Champion. Under CIP-0100, an external proposal needs a Tech &",
+      "replies": 0,
+      "views": 19,
+      "likes": 0,
+      "updatedAt": "2026-11-17T13:50:24.722Z",
+      "createdAt": "2026-11-17T13:50:24.685Z",
+      "closed": false,
+      "github": [
+        "https://github.com/canton-foundation/canton-dev-fund/pull/928"
+      ],
+      "canton": [],
+      "links": [
+        "https://github.com/canton-foundation/canton-dev-fund/pull/928"
+      ]
+    },
+    {
+      "id": 9512,
+      "title": "Seeking feedback on technical architecture, wallet integration, signing security, milestones and ecosystem value, and also needs a champion (RFP #14)",
+      "sig": "Sigs",
+      "url": "https://forum.canton.network/t/seeking-feedback-on-technical-architecture-wallet-integration-signing-security-milestones-and-ecosystem-value-and-also-needs-a-champion-rfp-14/9512",
+      "summary": "Hi, I’ve submitted a Development Fund proposal for BlockBot under RFP #14 – Wallet and dApp Integration Tooling. BlockBot is a WhatsApp-based AI wallet interface designed to make Canton interactions more accessible, while providing reusable wallet and dApp integration tooling. I’d appreciate a technical review from the Wallet Apps / dApp Integration SIG, particularly around the proposed wallet architecture, signing flow, security model and overall alignment with Canton’s ecosystem priorities. PR: [RFP #14] Proposal: BlockBot – WhatsApp AI Wallet & Canton dApp Integration Framework by stanfy79 · Pull Request #1056 ·",
+      "replies": 0,
+      "views": 20,
+      "likes": 0,
+      "updatedAt": "2026-11-16T08:48:58.422Z",
+      "createdAt": "2026-11-16T08:48:58.375Z",
+      "closed": false,
+      "github": [
+        "https://github.com/canton-foundation/canton-dev-fund/pull/1056"
+      ],
+      "canton": [],
+      "links": [
+        "https://github.com/canton-foundation/canton-dev-fund/pull/1056"
+      ]
+    },
+    {
+      "id": 9475,
+      "title": "Why Dev Fund proposals fail, measured from the repository",
+      "sig": "Sigs",
+      "url": "https://forum.canton.network/t/why-dev-fund-proposals-fail-measured-from-the-repository/9475",
+      "summary": "Disclosure first: proposal #860 is mine, and no vote has ever been opened on it. Every number below comes from a tool anyone can run. I went looking for why some proposals sit still and found something more useful than I expected. Seven votes have failed. Six recorded no vote against at all. They ran out of their 21 days while the eligible voters did not vote. The threshold is 51% of allowed voters rather than of votes cast, so an absence counts exactly like a no. Four of those seven were reopened within days of expiring. #813 the same day, #866 and #453 on 9 November, and #577 on 10 November. So a failed vote is a restarted clock, not a",
+      "replies": 1,
+      "views": 77,
+      "likes": 2,
+      "updatedAt": "2026-11-13T18:39:04.254Z",
+      "createdAt": "2026-11-10T18:50:10.517Z",
+      "closed": false,
+      "github": [
+        "https://github.com/dominicrume/cantor8_kya_rails/blob/68e920b4c6f1a2ab904f730b72b11181bc806fe8/docs/dev-fund-vote-mechanism.md"
+      ],
+      "canton": [
+        "https://guide.canton.foundation/localnet"
+      ],
+      "links": [
+        "https://github.com/dominicrume/cantor8_kya_rails/blob/68e920b4c6f1a2ab904f730b72b11181bc806fe8/docs/dev-fund-vote-mechanism.md",
+        "https://guide.canton.foundation/localnet"
+      ]
+    },
+    {
+      "id": 9470,
+      "title": "Weighted Voting - State of the Discussion",
+      "sig": "Sigs",
+      "url": "https://forum.canton.network/t/weighted-voting-state-of-the-discussion/9470",
+      "summary": "We’ve analyzed the current discussion around weighted voting and the different modes of accruing or assigning weight. We want to use this thread to further the understanding of where the community is at the moment and what could be good to implement into Canton governance in the future. The public CIP Discuss thread shows support for broader participation, with different views on how to get there. A May draft used existing active SV reward weight. Eric Saraniecki reported strong feedback to find another basis, and the July v0.5 draft instead uses capped locked CC . Self-operated SVs get full credit up to a proposed 350M CC cap. Hosted SVs",
+      "replies": 0,
+      "views": 53,
+      "likes": 1,
+      "updatedAt": "2026-11-13T10:28:28.657Z",
+      "createdAt": "2026-11-09T13:58:45.484Z",
+      "closed": false,
+      "github": [],
+      "canton": [],
+      "links": [
+        "https://canada1.discourse-cdn.com/flex034/uploads/canton/original/2X/9/92a7808434ff70a01f0a274e3f6be66101e38dec.png",
+        "https://docs.colony.io/learn/governance/motions/",
+        "https://docs.convexfinance.com/convexfinance/general-information/why-convex/voting-and-gauge-weights",
+        "https://lists.sync.global/g/cip-discuss/topic/sv_governance_cips/119218581"
+      ]
+    },
+    {
+      "id": 9469,
+      "title": "Canton IBC: native IBC v2 between Canton and Cosmos chains",
+      "sig": "Sigs",
+      "url": "https://forum.canton.network/t/canton-ibc-native-ibc-v2-between-canton-and-cosmos-chains/9469",
+      "summary": "Summary I’m looking for a Tech & Ops Committee champion for a Development Fund proposal that makes Canton a native IBC v2 counterparty. Any Cosmos chain on a recent ibc-go could then send assets to Canton through its existing ICS-20 transfer module, with no custom bridge per chain. Received assets would land as CIP-56 holdings, so they work in existing Canton wallets and apps. Problem There is no path today between native Canton assets and the Cosmos ecosystem. The Cosmos team has opened cosmos/ibc#1525 (“Canton support”) and notes that full IBC “would also require a Daml implementation.” Their Zenith PoC covers EVM chains built on Canton,",
+      "replies": 0,
+      "views": 28,
+      "likes": 0,
+      "updatedAt": "2026-11-09T09:56:35.843Z",
+      "createdAt": "2026-11-09T09:56:35.800Z",
+      "closed": false,
+      "github": [],
+      "canton": [],
+      "links": []
+    },
+    {
+      "id": 9463,
+      "title": "RFP 22: a machine-checked semantics of Daml-LF 2, seeking a Tech & Ops champion",
+      "sig": "Security",
+      "url": "https://forum.canton.network/t/rfp-22-a-machine-checked-semantics-of-daml-lf-2-seeking-a-tech-ops-champion/9463",
+      "summary": "Hi all, I’m Frank Gruber at Obsidian Systems. Every Daml analysis tool works from its own model of how Daml behaves. No public, machine-checked semantics of Daml-LF 2 exists to test those models against. A tool with a wrong model can report an unsafe package as safe. We’re preparing a Dev Fund proposal under RFP 22 (Daml Security Standards and Secure Development) to build an executable semantics of Daml-LF 2.x and the Canton ledger model in Agda, in a public Apache-2.0 repository. Over 12 months it delivers: A core semantics that agrees with the Daml engine on the Daml Script tests of 20 real packages and rejects seeded authorization",
+      "replies": 0,
+      "views": 67,
+      "likes": 0,
+      "updatedAt": "2026-11-05T18:43:21.990Z",
+      "createdAt": "2026-11-05T18:43:21.913Z",
+      "closed": false,
+      "github": [
+        "https://github.com/canton-foundation/canton-dev-fund/blob/0943eebe75de6f780670d2e42af41f42c2bc01d1/2026-2028-strategic-roadmap.md"
+      ],
+      "canton": [],
+      "links": [
+        "https://github.com/canton-foundation/canton-dev-fund/blob/0943eebe75de6f780670d2e42af41f42c2bc01d1/2026-2028-strategic-roadmap.md"
+      ]
+    },
+    {
+      "id": 9454,
+      "title": "Dpm trace: inspect Canton transactions, feedback welcome",
+      "sig": "Daml Tooling",
+      "url": "https://forum.canton.network/t/dpm-trace-inspect-canton-transactions-feedback-welcome/9454",
+      "summary": "Hey everyone I’m Marija from Walnut. We built dpm trace a DPM component that shows what a Canton transaction did, right in your terminal. The demo submits a command, reads a failed submission, and compares two transactions . Give it an update ID, and it prints the transaction as a tree: which choice was exercised, what got created and archived, who signed and who observed. If a submission failed, it shows you why. You can also preview a command without committing it, compare two transactions, or step through one interactively with --visualize . It only shows what your parties are allowed to see, and nothing gets uploaded anywhere. To install",
+      "replies": 0,
+      "views": 111,
+      "likes": 0,
+      "updatedAt": "2026-11-04T12:42:07.703Z",
+      "createdAt": "2026-11-04T12:42:07.641Z",
+      "closed": false,
+      "github": [
+        "https://github.com/canton-foundation/canton-dev-fund/issues/824",
+        "https://github.com/walnuthq/dpm-trace/issues",
+        "https://github.com/walnuthq/dpm-trace/tree/main/examples"
+      ],
+      "canton": [],
+      "links": [
+        "https://docs.walnut.dev/quickstart",
+        "https://github.com/canton-foundation/canton-dev-fund/issues/824",
+        "https://github.com/walnuthq/dpm-trace/issues",
+        "https://github.com/walnuthq/dpm-trace/tree/main/examples"
+      ]
+    },
+    {
+      "id": 9450,
+      "title": "Seeking Champion for our Proposal: Delegated Automation capability (Repost from #sig-dapp-integration)",
+      "sig": "Wallet Apps",
+      "url": "https://forum.canton.network/t/seeking-champion-for-our-proposal-delegated-automation-capability-repost-from-sig-dapp-integration/9450",
+      "summary": "Crossposting from SIGs > #sig-dapp-integration as this proposal checks both dapp-integration and wallet-apps. Seeking Champion for our Proposal: Delegated Automation capability #sig-dapp-integration Summary A reusable standard for the delegation pattern in Daml. Delegation becomes a scoped, revocable authorization grant. A user can let another party (e.g. an automation operator) execute one specific action on their behalf. Each grant is bounded by built-in constraints (max executions, expiry, cooldown) plus any app-defined rules. All limits are enforced on-ledger, so even a faulty or compromised runner can’t exceed what was granted We’ll be",
+      "replies": 0,
+      "views": 16,
+      "likes": 0,
+      "updatedAt": "2026-11-04T11:25:47.879Z",
+      "createdAt": "2026-11-04T11:25:47.839Z",
+      "closed": false,
+      "github": [
+        "https://github.com/canton-foundation/canton-dev-fund/pull/627"
+      ],
+      "canton": [
+        "https://forum.canton.network/t/seeking-champion-for-our-proposal-delegated-automation-capability/9449"
+      ],
+      "links": [
+        "https://forum.canton.network/t/seeking-champion-for-our-proposal-delegated-automation-capability/9449",
+        "https://github.com/canton-foundation/canton-dev-fund/pull/627"
+      ]
+    },
+    {
+      "id": 9446,
+      "title": "RFP15: small Ledger API documentation exercise — seeking maintainer feedback",
+      "sig": "Canton Apis",
+      "url": "https://forum.canton.network/t/rfp15-small-ledger-api-documentation-exercise-seeking-maintainer-feedback/9446",
+      "summary": "Hello Canton API SIG, Zero Px Core would like feedback on a small contribution aligned with RFP 15: Canton 3.x Training and Documentation . The current Ledger API services guide already explains using an offset to connect a State Service snapshot with the update stream. The JSON Ledger API tutorial also includes active-contract examples. Could a version-pinned worked exercise help developers apply this material? We would first check overlap with existing documentation and proposed onboarding work. Candidate scope, subject to a maintainer’s confirmation: one read-only ACS snapshot → update-stream learning workflow, using approved public",
+      "replies": 0,
+      "views": 46,
+      "likes": 0,
+      "updatedAt": "2026-11-03T15:52:57.139Z",
+      "createdAt": "2026-11-03T15:52:57.104Z",
+      "closed": false,
+      "github": [
+        "https://github.com/canton-foundation/canton-dev-fund/blob/a1cf8cd29a07f5605e2561e9b3167a72c03f8588/2026-2028-strategic-roadmap.md"
+      ],
+      "canton": [
+        "https://docs.canton.network/appdev/modules/m4-json-api-tutorial",
+        "https://docs.canton.network/sdks-tools/api-reference/ledger-api-services"
+      ],
+      "links": [
+        "https://docs.canton.network/appdev/modules/m4-json-api-tutorial",
+        "https://docs.canton.network/sdks-tools/api-reference/ledger-api-services",
+        "https://github.com/canton-foundation/canton-dev-fund/blob/a1cf8cd29a07f5605e2561e9b3167a72c03f8588/2026-2028-strategic-roadmap.md",
+        "https://zero-px-core.junior-gpt.chatgpt.site/request-desk-documentation-sample"
+      ]
+    },
+    {
+      "id": 9433,
+      "title": "Rütli — open-source threshold KMS (FROST-Ed25519) for Canton validators: request for SIG Security review & champion",
+      "sig": "Security",
+      "url": "https://forum.canton.network/t/rutli-open-source-threshold-kms-frost-ed25519-for-canton-validators-request-for-sig-security-review-champion/9433",
+      "summary": "Hi all, I’m Vasily from Stakecraft. We’ve built Rütli, an open-source (Apache-2.0), self-hosted threshold KMS for Canton node keys: GitHub - Stakecraft/rutli: Open-source, self-hosted threshold KMS (FROST-ed25519) for Canton Network and Splice node authority keys. A Canton KMS driver plus a t-of-n cosigner cluster: no single machine ever holds the key. · GitHub It plugs into an unmodified participant through the KMS Driver SPI, with no fork. The namespace and signing keys are FROST-ed25519 shares across a t-of-n cosigner cluster, so the whole key never exists on any machine. Encryption keys (ECIES P-256) are hosted in the same cluster, and",
+      "replies": 0,
+      "views": 113,
+      "likes": 2,
+      "updatedAt": "2026-11-01T21:19:48.324Z",
+      "createdAt": "2026-10-30T18:04:43.575Z",
+      "closed": false,
+      "github": [
+        "https://github.com/Stakecraft/rutli",
+        "https://github.com/Stakecraft/rutli/blob/b4bf19a3449337f4142dbc7b89abe5628aa43344/docs/security/internal-review-2026-10.md",
+        "https://github.com/Stakecraft/rutli/blob/b4bf19a3449337f4142dbc7b89abe5628aa43344/docs/security/threat-model.md"
+      ],
+      "canton": [
+        "https://docs.canton.network/global-synchronizer/production-operations/validator-security",
+        "https://www.canton.network/ecosystem/mpch"
+      ],
+      "links": [
+        "https://builder-vault-tsm.docs.blockdaemon.com/docs/canton-kms",
+        "https://docs.canton.network/global-synchronizer/production-operations/validator-security",
+        "https://docs.digitalasset.com/operate/3.5/howtos/secure/kms/mode/external_key_storage.html",
+        "https://github.com/Stakecraft/rutli",
+        "https://github.com/Stakecraft/rutli/blob/b4bf19a3449337f4142dbc7b89abe5628aa43344/docs/security/internal-review-2026-10.md",
+        "https://github.com/Stakecraft/rutli/blob/b4bf19a3449337f4142dbc7b89abe5628aa43344/docs/security/threat-model.md",
+        "https://www.canton.network/ecosystem/mpch"
+      ]
+    },
+    {
+      "id": 9432,
+      "title": "RFP 17: Scala client contribution — feedback on scope and existing tooling",
+      "sig": "Daml Tooling",
+      "url": "https://forum.canton.network/t/rfp-17-scala-client-contribution-feedback-on-scope-and-existing-tooling/9432",
+      "summary": "Hi everyone, I’m Ayush Kumar Mishra, an independent developer exploring a Scala client contribution under RFP 17 — SDKs in different languages . Dr. Amanda Martin kindly recommended bringing this discussion to the forum for input from the Daml Language & Developer Tooling SIG and other Canton developers. What I’m trying to establish The Development Fund roadmap identifies Scala as lacking a known fully featured SDK. However, existing Scala Ledger API components, including ledger-api-core_2.13 , and maintained Java bindings/codegen already provide substantial functionality. I would like to identify the specific missing capabilities that would",
+      "replies": 0,
+      "views": 84,
+      "likes": 0,
+      "updatedAt": "2026-10-30T13:17:01.371Z",
+      "createdAt": "2026-10-30T13:17:01.320Z",
+      "closed": false,
+      "github": [
+        "https://github.com/ayushmishra2005",
+        "https://github.com/ayushmishra2005/agentic-protocol-security-lab",
+        "https://github.com/ayushmishra2005/canton-treasury-amm",
+        "https://github.com/ayushmishra2005/canton-treasury-dvp",
+        "https://github.com/canton-foundation/canton-dev-fund/blob/27da4875a9c41773fd443cffa30889c7fcbc48d1/2026-2028-strategic-roadmap.md"
+      ],
+      "canton": [],
+      "links": [
+        "https://github.com/ayushmishra2005",
+        "https://github.com/ayushmishra2005/agentic-protocol-security-lab",
+        "https://github.com/ayushmishra2005/canton-treasury-amm",
+        "https://github.com/ayushmishra2005/canton-treasury-dvp",
+        "https://github.com/canton-foundation/canton-dev-fund/blob/27da4875a9c41773fd443cffa30889c7fcbc48d1/2026-2028-strategic-roadmap.md"
+      ]
+    }
+  ]
+}

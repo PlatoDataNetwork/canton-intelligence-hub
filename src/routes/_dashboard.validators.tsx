@@ -6,6 +6,8 @@ import { KitSelect } from "@/components/ui/kit-select";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { SuperValidators } from "@/validators/SuperValidators";
+import { ValidatorActivity } from "@/validators/NetworkActivity";
+import '@/devfund/devfund.css';
 
 const T = "Validators & Super Validators — CantonSignals";
 const D = "Live Canton Network validator and super validator activity: rankings, reward yields, transactions and transfers with filters.";
@@ -139,6 +141,7 @@ function ValidatorsPage() {
       <Kpi label="Canton Coin" value={price} digits={4} prefix="$" sub={`Supply ${compact(Number(stats.total_cc))} CC`} />
     </section>
 
+    <ValidatorActivity validators={vals} />
     <section className="vx-version-band" aria-labelledby="validator-versions-title">
       <div className="vx-version-heading"><h2 id="validator-versions-title">Validator version distribution</h2><span className="vx-src">Lighthouse · MainNet · {fmt(vals.length)} validators observed</span></div>
       <p className="vx-version-description">Reported software versions across the observed MainNet validators. Each bar shows how many validators report that version and their share of the full observation—not just the filtered table. Version adoption alone does not establish uptime, security or consensus health.</p>

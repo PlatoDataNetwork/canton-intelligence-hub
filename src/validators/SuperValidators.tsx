@@ -5,6 +5,7 @@ import { Input } from "@/components/ui/input";
 import { KitSelect } from "@/components/ui/kit-select";
 import { NETWORKS, versionSummary, type Network, type NetworkObservation, type SvNode } from "./network-data";
 import { sponsorRanking, type Validator } from "./validator-math";
+import { MainnetOperators } from './NetworkActivity';
 
 const label = (network: Network) => ({ mainnet: "MainNet", testnet: "TestNet", devnet: "DevNet" })[network];
 const number = (value: number) => value.toLocaleString("en-US", { maximumFractionDigits: 1 });
@@ -65,6 +66,7 @@ export function SuperValidators({ validators, now }: { validators: Validator[]; 
       <div className="vx-scroll"><table className="vx-table sv-table"><thead><tr><th>Super Validator</th><th>Reported version</th><th>Deployment alignment</th>{network === "mainnet" && <th>Sponsored validators</th>}<th>Scan</th></tr></thead><tbody>{rows.map((node) => <tr key={node.name} className={selected?.name === node.name ? "sv-selected-row" : ""}><td><Button variant="link" className="sv-name" onClick={() => setSelected(node)}>{node.name}</Button></td><td>{node.version}</td><td>{current?.deployment.sv?.version ? node.version === current.deployment.sv.version ? "Aligned" : "Different version" : "Unknown"}</td>{network === "mainnet" && <td>{sponsors.find((s) => s.name === node.name)?.total ?? "Not matched"}</td>}<td><Button asChild variant="ghost" size="icon"><a href={node.scanUrl} target="_blank" rel="noreferrer" aria-label={`Open ${node.name} Scan`}><ExternalLink /></a></Button></td></tr>)}{!rows.length && <tr><td colSpan={5} className="vx-empty">{current ? "No nodes match these filters." : "Loading official observations…"}</td></tr>}</tbody></table></div>
     </section>
     {selected && <section className="sv-detail" aria-label="Selected Super Validator"><div className="sv-section-title"><h2><Activity size={18} />{selected.name}</h2><Button variant="ghost" size="sm" onClick={() => setSelected(null)}>Close</Button></div><div className="sv-detail-networks">{observations.map((o) => { const match = o.nodes.find((n) => n.name === selected.name); return <div key={o.network}><span>{label(o.network)}</span><b>{match ? `Version ${match.version}` : "Not listed"}</b><small>{o.stale ? "Dated snapshot" : "Official observation"}</small></div>; })}</div><Button asChild variant="link"><a href={selected.scanUrl} target="_blank" rel="noreferrer">Open {label(network)} Scan <ExternalLink /></a></Button></section>}
+    {network === 'mainnet' && <MainnetOperators />}
     <p className="vx-src vx-foot">Network totals are kept separate. Standard-validator activity is MainNet-only; TestNet and DevNet figures are not added to production totals. Refresh interval: five minutes.</p>
   </div>;
 }

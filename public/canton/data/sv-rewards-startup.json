@@ -1,0 +1,673 @@
+{
+  "capturedAt": "2026-12-08T06:42:24.554486+00:00",
+  "data": {
+    "svs/rewards": {
+      "status": "complete",
+      "window": "30d",
+      "from_round": 120813,
+      "to_round": 125018,
+      "total_issued_sv_reward": "88180552.6505338250",
+      "nodes": [
+        {
+          "party_id": "Global-Synchronizer-Foundation::1220b0867964b602f2cc7ea61324a95f000f0060e735cfaf4f23f424fdab02c170ac",
+          "name": "Global-Synchronizer-Foundation",
+          "issued_sv_reward": "37800057.6182244750",
+          "share_percent": "42.87",
+          "beneficiaries": [
+            {
+              "party_id": "GSF-SVRewards-1::12201725270d497ab23ceffd0d2acce46cc9da44586fd494786ef53cc58b6e4abd79",
+              "name": "GSF-SVRewards-1",
+              "issued_sv_reward": "3888694.7809500000"
+            },
+            {
+              "party_id": "validator_Broadridge::1220b0008ea5531b9e47d3315a822ca8b923b5bdd568c934557402d7160b8af4815d",
+              "name": "validator_Broadridge",
+              "issued_sv_reward": "3888694.7809500000"
+            },
+            {
+              "party_id": "Chainlink-Mainnet-1::1220dd5b27f9e0459ec77822784d0e9b6c106fe4a71e9d5c19bd8ac574d2ab02f50e",
+              "name": "Chainlink-Mainnet-1",
+              "issued_sv_reward": "3499825.3028550000"
+            },
+            {
+              "party_id": "Circle-SvRewardsStaking-1::12209d457bab21f1ce3d52f979cdf021c2990cb74cf01ef2dcf41bf87a79ddaf3ba8",
+              "name": "Circle-SvRewardsStaking-1",
+              "issued_sv_reward": "2722086.3466650000"
+            },
+            {
+              "party_id": "kaiko-mainnet-3::12200c178d1f0bbefe2337e1c63a8bc3017ea14b3e773b918dae2f2d426340e58491",
+              "name": "kaiko-mainnet-3",
+              "issued_sv_reward": "2527651.6076175000"
+            },
+            {
+              "party_id": "CoinMetrics-validator-1::1220b6cf34a2c8937dc72403e7a8b57c80049be8aff3e5e2d992063460bdc8636466",
+              "name": "CoinMetrics",
+              "issued_sv_reward": "2491992.2764761885"
+            },
+            {
+              "party_id": "Republic-sv-1::1220cf5c0358766265d8b67b3269d0ab15eba018449585fa9810481842f6ceeffc44",
+              "name": "Republic-sv-1",
+              "issued_sv_reward": "1555477.9123800000"
+            },
+            {
+              "party_id": "Zenith-validator-1::12207fb1d16c5b29d60aad5756041bd0e2b248a54154a4d29e49f6bf35b43fd4b488",
+              "name": "Zenith",
+              "issued_sv_reward": "1555477.9123800000"
+            },
+            {
+              "party_id": "zerohash-validator-1::1220d02b9d8aae4fa3425f6c6a5eb7972d6b7add35ed91914fff13bf242eba7b87b0",
+              "name": "zerohash",
+              "issued_sv_reward": "1361043.1733325000"
+            },
+            {
+              "party_id": "Ubyx-validator-1::12204cfc7847273bd046b70b5c5549627294a024fb2ab86f58755ee6aebeed9cc1c4",
+              "name": "Ubyx",
+              "issued_sv_reward": "1341599.6994277500"
+            },
+            {
+              "party_id": "Circle-SvRewardsActive-1::12209d457bab21f1ce3d52f979cdf021c2990cb74cf01ef2dcf41bf87a79ddaf3ba8",
+              "name": "Circle-SvRewardsActive-1",
+              "issued_sv_reward": "1166608.4342850000"
+            },
+            {
+              "party_id": "Bitgo-mainnetValidator-1::1220339ffe631ef7d0296d957d467186b6693e89b8fa654e9acfaa2b4f53437310ff",
+              "name": "Bitgo-mainnetValidator-1",
+              "issued_sv_reward": "1114772.1328549365"
+            },
+            {
+              "party_id": "fb-linkprd-1::1220f36cae436fcf2c40f31656cdc0ffe8b3db5047b6f2da1f87435393efa2bcd263",
+              "name": "fb-linkprd-1",
+              "issued_sv_reward": "1003283.2534851000"
+            },
+            {
+              "party_id": "TRM-validator-1::1220bc3dc0350c7c2479ff1e7dfc67f4af0ee25c9ab63861d953483d9bdbb36691fe",
+              "name": "TRM",
+              "issued_sv_reward": "972173.6952375000"
+            },
+            {
+              "party_id": "angelhack-mainnet-1::12205162445638c3f71c9942b74360134b4ebc953b5bea2c25adc99bff130bffd060",
+              "name": "angelhack-mainnet-1",
+              "issued_sv_reward": "972173.6952375000"
+            },
+            {
+              "party_id": "copper-mainnet-validator::122038dd7fcbdd68bde47034abfd582cbe38854d94dec10c18a7589706914e2b6e61",
+              "name": "copper-mainnet-validator",
+              "issued_sv_reward": "777738.9561900000"
+            },
+            {
+              "party_id": "Taurus-Wallet-1::122018406e4cb9114d63d33f04d6292acc029e2aa739e189c9fc35efb724ead0b57c",
+              "name": "Taurus-Wallet-1",
+              "issued_sv_reward": "699965.0605710000"
+            },
+            {
+              "party_id": "lz-vault::1220f9a30f41d8ac4c92275e6fa07c63119ea05311b905097b925910a5842099f607",
+              "name": "lz-vault",
+              "issued_sv_reward": "583304.2171425000"
+            },
+            {
+              "party_id": "sgas_sv_lock::12205b32d75cf9802fee19392299bf816c4bc6ccf979721a35b751692af0ad6fa1a5",
+              "name": "sgas_sv_lock",
+              "issued_sv_reward": "552194.6588949000"
+            },
+            {
+              "party_id": "wormhole-validator-1::122085bf64156420a95663eb8b8cce516858de1d531d95850debe9ec8d15e3f6263e",
+              "name": "wormhole",
+              "issued_sv_reward": "427756.4259045000"
+            },
+            {
+              "party_id": "Cumberland-Property-1::1220643de8d9bfdeb9187da2f770897fa50b34e17a39c0110edf91fe70d242853c25",
+              "name": "Cumberland-Property-1",
+              "issued_sv_reward": "388869.4780950000"
+            },
+            {
+              "party_id": "ObsidianSystems-validator-1::1220f8a24f975dc3d070e3111279bc2bf2d713a77c5570cbdd2064acb6a4d8d6feea",
+              "name": "ObsidianSystems",
+              "issued_sv_reward": "388869.4780950000"
+            },
+            {
+              "party_id": "figment-mainnetValidator-1::1220b46e6ce64f99510274b4aaa573b32089e69cfee0f1e918539f19f78e9ea23ba4",
+              "name": "figment-mainnetValidator-1",
+              "issued_sv_reward": "388869.4780950000"
+            },
+            {
+              "party_id": "franklintempleton-mainnet-1::1220143c4862a70e4ab934d587992a470b8207eb562f01e1b1dafbf906842a50f54d",
+              "name": "franklintempleton-mainnet-1",
+              "issued_sv_reward": "388869.4780950000"
+            },
+            {
+              "party_id": "hypernative-validator-1::122055c3d9a3ac09fbeb9fcb9da8ab1582ccf3844220adda46ef99ef946513b40f75",
+              "name": "hypernative",
+              "issued_sv_reward": "388869.4780950000"
+            },
+            {
+              "party_id": "kiln-validator-1::12209024881cf76bf1c15342e9e3b4bd751d5582947a58b42a6532eef867f83ceea3",
+              "name": "kiln",
+              "issued_sv_reward": "388869.4780950000"
+            },
+            {
+              "party_id": "ledger-ledgerops-2::12207a4859ad414f4f47c2d773ddf4ea88de8c3a1aab19abaa197e504acdbf679d3c",
+              "name": "ledger-ledgerops-2",
+              "issued_sv_reward": "388869.4780950000"
+            },
+            {
+              "party_id": "the_tie_validator::1220d3016091c253f526645cce3a0633837b685da083bac4459dad63e61d5c97b5fa",
+              "name": "the_tie_validator",
+              "issued_sv_reward": "374878.9496910000"
+            },
+            {
+              "party_id": "bitwave-finance-1::1220ab03fc0c7f77428d8f568276b64a6e6a04e340c842581a0d4e676ad7e094c1bb",
+              "name": "bitwave-finance-1",
+              "issued_sv_reward": "347388.7363530000"
+            },
+            {
+              "party_id": "Quantstamp-validator-1::1220acba2f1ab44b954a6de966678d7cc069e66a3986e4b5f4af29a6445c208f8fb1",
+              "name": "Quantstamp",
+              "issued_sv_reward": "334263.0679270000"
+            },
+            {
+              "party_id": "IntellectEU-SvRewardsStaking-1::122085181345795b9e58122cef90b8df61ddfe128cdaf9abbcb77f8cef92950c1d05",
+              "name": "IntellectEU-SvRewardsStaking-1",
+              "issued_sv_reward": "272208.6346665000"
+            },
+            {
+              "party_id": "sgas_sv_unlock::122088936884c44479a7fb83ed59f4f1363f124ae8e82e9681c78e4c5b2d8ac175d8",
+              "name": "sgas_sv_unlock",
+              "issued_sv_reward": "225544.2972951000"
+            },
+            {
+              "party_id": "Elliptic-validator-1::12205ddf609265d68ee694480f86331de14766bdac30800d04e491b93aca1a81d629",
+              "name": "Elliptic",
+              "issued_sv_reward": "194434.7390475000"
+            },
+            {
+              "party_id": "IntellectEU-SvRewardsActive-1::122085181345795b9e58122cef90b8df61ddfe128cdaf9abbcb77f8cef92950c1d05",
+              "name": "IntellectEU-SvRewardsActive-1",
+              "issued_sv_reward": "116660.8434285000"
+            },
+            {
+              "party_id": "Global-Synchronizer-Foundation::1220b0867964b602f2cc7ea61324a95f000f0060e735cfaf4f23f424fdab02c170ac",
+              "name": "Global-Synchronizer-Foundation",
+              "issued_sv_reward": "55471.2701460000"
+            },
+            {
+              "party_id": "quantstamp-validator-1::1220870d9fc4ca4f0e672a94d7d7c67543de077d90b8fd6a83e4a54cc3785cfc6aa2",
+              "name": "quantstamp-validator-1",
+              "issued_sv_reward": "54606.4101680000"
+            }
+          ]
+        },
+        {
+          "party_id": "Digital-Asset-1::12203a616cd41a519d1950ffd4df0ced808cce3bea558d684296c007bb8e12d7f649",
+          "name": "Digital-Asset-1",
+          "issued_sv_reward": "6195498.8910587500",
+          "share_percent": "7.03",
+          "beneficiaries": [
+            {
+              "party_id": "Digital-Asset-1::12203a616cd41a519d1950ffd4df0ced808cce3bea558d684296c007bb8e12d7f649",
+              "name": "Digital-Asset-1",
+              "issued_sv_reward": "6195498.8910587500"
+            }
+          ]
+        },
+        {
+          "party_id": "Digital-Asset-2::12209b21d512c6a7e2f5d215266fe6568cb732caaef7ff04e308f990a652340d3529",
+          "name": "Digital-Asset-2",
+          "issued_sv_reward": "6195498.8910587500",
+          "share_percent": "7.03",
+          "beneficiaries": [
+            {
+              "party_id": "Digital-Asset-2::12209b21d512c6a7e2f5d215266fe6568cb732caaef7ff04e308f990a652340d3529",
+              "name": "Digital-Asset-2",
+              "issued_sv_reward": "6195498.8910587500"
+            }
+          ]
+        },
+        {
+          "party_id": "Cumberland-2::1220120801da0994334c869a6db19d9321f3d5baf9e40377830a90c2af78658aede6",
+          "name": "Cumberland-2",
+          "issued_sv_reward": "5295838.5340368750",
+          "share_percent": "6.01",
+          "beneficiaries": [
+            {
+              "party_id": "Cumberland-2::1220120801da0994334c869a6db19d9321f3d5baf9e40377830a90c2af78658aede6",
+              "name": "Cumberland-2",
+              "issued_sv_reward": "5295838.5340368750"
+            }
+          ]
+        },
+        {
+          "party_id": "Cumberland-1::12201aa8a23046d5740c9edd58f7e820c83e7f5c58f25551f955f3252d3a04240860",
+          "name": "Cumberland-1",
+          "issued_sv_reward": "5290802.3695749750",
+          "share_percent": "6.00",
+          "beneficiaries": [
+            {
+              "party_id": "Cumberland-1::12201aa8a23046d5740c9edd58f7e820c83e7f5c58f25551f955f3252d3a04240860",
+              "name": "Cumberland-1",
+              "issued_sv_reward": "5290802.3695749750"
+            }
+          ]
+        },
+        {
+          "party_id": "MPC-Holding-Inc::12204783725aa3adcd787311531134baed8b9b28ccf76b100c62b8d4995842aabd6b",
+          "name": "MPC-Holding-Inc",
+          "issued_sv_reward": "4813003.3494262500",
+          "share_percent": "5.46",
+          "beneficiaries": [
+            {
+              "party_id": "CantonStrategicHoldings-SVrewards-1::12202e772b031912f34492b914d683b07edc6bbb656df6f9b75eda8c336e8ef5de5d",
+              "name": "CantonStrategicHoldings-SVrewards-1",
+              "issued_sv_reward": "3257285.0950662500"
+            },
+            {
+              "party_id": "auth0_007c6882116872613fe1d8b0aeb6::12204783725aa3adcd787311531134baed8b9b28ccf76b100c62b8d4995842aabd6b",
+              "name": "Lukka",
+              "issued_sv_reward": "388929.5635900000"
+            },
+            {
+              "party_id": "HexTrust-SVrewards-1::12209d133c58ab06046413890cf9e82473d72a821fa49f3acd4b15fb7bae3c39aba5",
+              "name": "HexTrust-SVrewards-1",
+              "issued_sv_reward": "349967.2018178000"
+            },
+            {
+              "party_id": "auth0_007c69dcad2a0dc0711745bca087::12209d133c58ab06046413890cf9e82473d72a821fa49f3acd4b15fb7bae3c39aba5",
+              "name": "auth0_007c69dcad2a0dc0711745bca087",
+              "issued_sv_reward": "272250.6945130000"
+            },
+            {
+              "party_id": "bd::1220a8bea36c4fd2fa881ec5bd68494ff5a9360beeb999da8ae7b419ba1614900fa6",
+              "name": "bd",
+              "issued_sv_reward": "182438.6435263000"
+            },
+            {
+              "party_id": "Blockdaemon-SVrewards-1::12209d133c58ab06046413890cf9e82473d72a821fa49f3acd4b15fb7bae3c39aba5",
+              "name": "Blockdaemon-SVrewards-1",
+              "issued_sv_reward": "128302.9299810000"
+            },
+            {
+              "party_id": "auth0_007c66f47b4f7dbebab8f2af6967::12204783725aa3adcd787311531134baed8b9b28ccf76b100c62b8d4995842aabd6b",
+              "name": "auth0_007c66f47b4f7dbebab8f2af6967",
+              "issued_sv_reward": "116678.8690770000"
+            },
+            {
+              "party_id": "bd::12202a7a96d9342761f3df3a522432dfae28873a0a8c556f51b68d3a1b60373bafd1",
+              "name": "bd",
+              "issued_sv_reward": "78187.9900827000"
+            },
+            {
+              "party_id": "auth0_007c69aabe2d14ed21f7ab6bf93b::122058647c52460fb30fadca42a66f992909c633577ab80a5b71bb9600cbca39c0f9",
+              "name": "auth0_007c69aabe2d14ed21f7ab6bf93b",
+              "issued_sv_reward": "38962.3617722000"
+            }
+          ]
+        },
+        {
+          "party_id": "C7-Technology-Services-Limited::122027859595a9f295312977656425f2360813ce5a2681aadc7605d2e198dc82a877",
+          "name": "C7-Technology-Services-Limited",
+          "issued_sv_reward": "4114122.4975162500",
+          "share_percent": "4.67",
+          "beneficiaries": [
+            {
+              "party_id": "C7-SvRewardsStaking-1::1220597867c9c8594630ce44b8b28fa603061c554b65cfc1a17ed74b2f62d0651402",
+              "name": "C7-SvRewardsStaking-1",
+              "issued_sv_reward": "2879885.7482613750"
+            },
+            {
+              "party_id": "C7-SvRewardsActive-1::1220597867c9c8594630ce44b8b28fa603061c554b65cfc1a17ed74b2f62d0651402",
+              "name": "C7-SvRewardsActive-1",
+              "issued_sv_reward": "1234236.7492548750"
+            }
+          ]
+        },
+        {
+          "party_id": "SV-Nodeops-Limited::1220734414a4b0658bb2be4caf33205e5a45bf8dc5207e3bfc769d361582dc72feef",
+          "name": "SV-Nodeops-Limited",
+          "issued_sv_reward": "3987683.7446375000",
+          "share_percent": "4.52",
+          "beneficiaries": [
+            {
+              "party_id": "SV-Nodeops-Limited::1220734414a4b0658bb2be4caf33205e5a45bf8dc5207e3bfc769d361582dc72feef",
+              "name": "SV-Nodeops-Limited",
+              "issued_sv_reward": "3987683.7446375000"
+            }
+          ]
+        },
+        {
+          "party_id": "Tradeweb-Markets-1::12203cd253ff9f6526c871dd6a9b3af8d1f0484ff0910e6cae75e9bcf76d1be5ff99",
+          "name": "Tradeweb-Markets-1",
+          "issued_sv_reward": "3890423.1655000000",
+          "share_percent": "4.41",
+          "beneficiaries": [
+            {
+              "party_id": "twmain-kms-01::12200ada298fab88ca8f3a0ea7b9c2817240ce33d038e24b0283536cab042743c6e4",
+              "name": "twmain-kms-01",
+              "issued_sv_reward": "3366738.3458300000"
+            },
+            {
+              "party_id": "Tradeweb-Markets-1::12203cd253ff9f6526c871dd6a9b3af8d1f0484ff0910e6cae75e9bcf76d1be5ff99",
+              "name": "Tradeweb-Markets-1",
+              "issued_sv_reward": "419482.6237700000"
+            },
+            {
+              "party_id": "12206::1220686e1836863934837cd59cb14378419c4e2a032d761243eb00f140b9010edd85",
+              "name": "12206",
+              "issued_sv_reward": "72941.5371300000"
+            },
+            {
+              "party_id": "1220f::1220f483bc2ff9ea5d18ab81e1b12b435c52ba20f734e70e32aa92c5a3931119a4e0",
+              "name": "1220f",
+              "issued_sv_reward": "31260.6587700000"
+            }
+          ]
+        },
+        {
+          "party_id": "Liberty-City-Ventures-1::1220c8a81a9d60198fd67aa596f8af90cfe57f5966964427e32f2dab1570ad0d9a25",
+          "name": "Liberty-City-Ventures-1",
+          "issued_sv_reward": "3889450.3808800000",
+          "share_percent": "4.41",
+          "beneficiaries": [
+            {
+              "party_id": "auth0_007c69ea9fbd1ad8bdd64747b386::122078c40a05ac97e98209750599560884c916e3c89878d6e5a0df3e708588b7525f",
+              "name": "auth0_007c69ea9fbd1ad8bdd64747b386",
+              "issued_sv_reward": "2722615.2666160000"
+            },
+            {
+              "party_id": "auth0_007c684b4b8ad82363a45f6ccbb3::122078c40a05ac97e98209750599560884c916e3c89878d6e5a0df3e708588b7525f",
+              "name": "auth0_007c684b4b8ad82363a45f6ccbb3",
+              "issued_sv_reward": "1166835.1142640000"
+            }
+          ]
+        },
+        {
+          "party_id": "Orb-1-LP-1::122059e5d9c6036656bba13299bf959ed190fc51e2564024b9872ecd84001f87ea92",
+          "name": "Orb-1-LP-1",
+          "issued_sv_reward": "3887728.4832100000",
+          "share_percent": "4.41",
+          "beneficiaries": [
+            {
+              "party_id": "auth0_007c67acae90ab8ef9d344b817b4::12205d4d358e9de3351c74419d9746ea9083854c113f826240fe2b2ce808a51a3a7e",
+              "name": "Nima Capital",
+              "issued_sv_reward": "1943864.2416050000"
+            },
+            {
+              "party_id": "auth0_007c6723cbcc5cee3153df57da4d::122039b0120dda65f350bbd22731b636ffe2eb757a4f04bf41a18d689c6e9351633a",
+              "name": "auth0_007c6723cbcc5cee3153df57da4d",
+              "issued_sv_reward": "1943864.2416050000"
+            }
+          ]
+        },
+        {
+          "party_id": "Five-North-1::1220520b6d396b91c4b13a1786bd5f317e4240001632d4a628c1c4f53a0b5165ba98",
+          "name": "Five-North-1",
+          "issued_sv_reward": "2334253.8993000000",
+          "share_percent": "2.65",
+          "beneficiaries": [
+            {
+              "party_id": "fivenorth-mainnet1-1::12208a2c7404062865085b75b9e8a3cbca56f272c0103bc55b0e65ca7c2dd855294a",
+              "name": "fivenorth-mainnet1-1",
+              "issued_sv_reward": "1186579.0654775000"
+            },
+            {
+              "party_id": "chainsafe-locking-1::122043f0b94e28125e4c65aa7e0f0ded912472731695f01cc83aa41ad3f03965a19b",
+              "name": "chainsafe-locking-1",
+              "issued_sv_reward": "538629.0872634750"
+            },
+            {
+              "party_id": "qcp-vault-001::1220f7ecd95d1f40ba91a3a8106348d280ad1250437fce34cafd4368246fae39c806",
+              "name": "qcp-vault-001",
+              "issued_sv_reward": "377371.0470535000"
+            },
+            {
+              "party_id": "chainsafe-sv-0::122043f0b94e28125e4c65aa7e0f0ded912472731695f01cc83aa41ad3f03965a19b",
+              "name": "chainsafe-sv-0",
+              "issued_sv_reward": "167677.2384330500"
+            },
+            {
+              "party_id": "chainsafe-sv-ext-0::122043f0b94e28125e4c65aa7e0f0ded912472731695f01cc83aa41ad3f03965a19b",
+              "name": "chainsafe-sv-ext-0",
+              "issued_sv_reward": "29567.2160578000"
+            },
+            {
+              "party_id": "sv-reward-chainsafe-2::12207ebc4da4e824f5249a17b6559a9e7d3817d45bcde71c871c10a34d9ac9e8b9ba",
+              "name": "sv-reward-chainsafe-2",
+              "issued_sv_reward": "22758.9755181750"
+            },
+            {
+              "party_id": "sv-reward-qcp-0::12207ebc4da4e824f5249a17b6559a9e7d3817d45bcde71c871c10a34d9ac9e8b9ba",
+              "name": "sv-reward-qcp-0",
+              "issued_sv_reward": "11671.2694965000"
+            }
+          ]
+        },
+        {
+          "party_id": "Proof-Group-1::1220a0027410294266f712c1a4787d2dcb9be20b712486dca010d4d9cdbe3e809385",
+          "name": "Proof-Group-1",
+          "issued_sv_reward": "486190.8261100000",
+          "share_percent": "0.55",
+          "beneficiaries": [
+            {
+              "party_id": "Proof-Group-1::1220a0027410294266f712c1a4787d2dcb9be20b712486dca010d4d9cdbe3e809385",
+              "name": "Proof-Group-1",
+              "issued_sv_reward": "486190.8261100000"
+            }
+          ]
+        }
+      ],
+      "escrow": {
+        "total_issued_sv_reward": "63862826.2777829350",
+        "beneficiaries": [
+          {
+            "party_id": "LSEG-ghost-1::12202639480c7e95ab18e696d83cdaa87cb5b92b935698ae4e69fb9cbfa2808d47ff",
+            "name": "LSEG",
+            "hosted_on": "MPC-Holding-Inc",
+            "issued_sv_reward": "3889295.6359000000"
+          },
+          {
+            "party_id": "Marex-ghost-1::12202639480c7e95ab18e696d83cdaa87cb5b92b935698ae4e69fb9cbfa2808d47ff",
+            "name": "Marex",
+            "hosted_on": "MPC-Holding-Inc",
+            "issued_sv_reward": "3889295.6359000000"
+          },
+          {
+            "party_id": "Visa-Escrow-1::12202639480c7e95ab18e696d83cdaa87cb5b92b935698ae4e69fb9cbfa2808d47ff",
+            "name": "Visa-Escrow-1",
+            "hosted_on": "MPC-Holding-Inc",
+            "issued_sv_reward": "3889295.6359000000"
+          },
+          {
+            "party_id": "a16z-ghost-1::12202639480c7e95ab18e696d83cdaa87cb5b92b935698ae4e69fb9cbfa2808d47ff",
+            "name": "a16z",
+            "hosted_on": "MPC-Holding-Inc",
+            "issued_sv_reward": "3889295.6359000000"
+          },
+          {
+            "party_id": "DTCC-ghost-1::1220f5cf298f609f538b46a2a0347d299028ddca7ea008aaed65e0ca862db974c5e2",
+            "name": "DTCC",
+            "hosted_on": "Global-Synchronizer-Foundation",
+            "issued_sv_reward": "3888694.7809500000"
+          },
+          {
+            "party_id": "Mesh-ghost-1::1220f5cf298f609f538b46a2a0347d299028ddca7ea008aaed65e0ca862db974c5e2",
+            "name": "Mesh",
+            "hosted_on": "Global-Synchronizer-Foundation",
+            "issued_sv_reward": "3888694.7809500000"
+          },
+          {
+            "party_id": "Nasdaq-ghost-1::1220f5cf298f609f538b46a2a0347d299028ddca7ea008aaed65e0ca862db974c5e2",
+            "name": "Nasdaq",
+            "hosted_on": "Global-Synchronizer-Foundation",
+            "issued_sv_reward": "3888694.7809500000"
+          },
+          {
+            "party_id": "USDT0-ghost-1::1220f5cf298f609f538b46a2a0347d299028ddca7ea008aaed65e0ca862db974c5e2",
+            "name": "USDT0",
+            "hosted_on": "Global-Synchronizer-Foundation",
+            "issued_sv_reward": "3888694.7809500000"
+          },
+          {
+            "party_id": "further-ghost-1::12207f131d493f0fa74e2ae3b2f69b469ebdf2928b84176397b8c983f3f6f6b6f951",
+            "name": "further",
+            "hosted_on": "Five-North-1",
+            "issued_sv_reward": "3112338.5324000000"
+          },
+          {
+            "party_id": "Paxos-ghost-1::1220f5cf298f609f538b46a2a0347d299028ddca7ea008aaed65e0ca862db974c5e2",
+            "name": "Paxos",
+            "hosted_on": "Global-Synchronizer-Foundation",
+            "issued_sv_reward": "2927806.6795520000"
+          },
+          {
+            "party_id": "apollo-ghost-1::12207f131d493f0fa74e2ae3b2f69b469ebdf2928b84176397b8c983f3f6f6b6f951",
+            "name": "apollo",
+            "hosted_on": "Five-North-1",
+            "issued_sv_reward": "2723296.2158500000"
+          },
+          {
+            "party_id": "Tharimmune-ghost-1::12202639480c7e95ab18e696d83cdaa87cb5b92b935698ae4e69fb9cbfa2808d47ff",
+            "name": "Tharimmune",
+            "hosted_on": "MPC-Holding-Inc",
+            "issued_sv_reward": "2576658.3587837500"
+          },
+          {
+            "party_id": "bsv-ghost-1::12207f131d493f0fa74e2ae3b2f69b469ebdf2928b84176397b8c983f3f6f6b6f951",
+            "name": "bsv",
+            "hosted_on": "Five-North-1",
+            "issued_sv_reward": "2334253.8993000000"
+          },
+          {
+            "party_id": "SocieteGenerale-ghost-1::1220f5cf298f609f538b46a2a0347d299028ddca7ea008aaed65e0ca862db974c5e2",
+            "name": "SocieteGenerale",
+            "hosted_on": "Global-Synchronizer-Foundation",
+            "issued_sv_reward": "2333216.8685700000"
+          },
+          {
+            "party_id": "Zenith-ghost-1::1220f5cf298f609f538b46a2a0347d299028ddca7ea008aaed65e0ca862db974c5e2",
+            "name": "Zenith",
+            "hosted_on": "Global-Synchronizer-Foundation",
+            "issued_sv_reward": "2333216.8685700000"
+          },
+          {
+            "party_id": "qcp-ghost-1::12207f131d493f0fa74e2ae3b2f69b469ebdf2928b84176397b8c983f3f6f6b6f951",
+            "name": "qcp",
+            "hosted_on": "Five-North-1",
+            "issued_sv_reward": "1556169.2662000000"
+          },
+          {
+            "party_id": "FranklinTempleton-ghost-1::1220f5cf298f609f538b46a2a0347d299028ddca7ea008aaed65e0ca862db974c5e2",
+            "name": "FranklinTempleton",
+            "hosted_on": "Global-Synchronizer-Foundation",
+            "issued_sv_reward": "1555477.9123800000"
+          },
+          {
+            "party_id": "TreasurySpring-ghost-1::1220f5cf298f609f538b46a2a0347d299028ddca7ea008aaed65e0ca862db974c5e2",
+            "name": "TreasurySpring",
+            "hosted_on": "Global-Synchronizer-Foundation",
+            "issued_sv_reward": "1555477.9123800000"
+          },
+          {
+            "party_id": "ZeroHash-ghost-1::1220f5cf298f609f538b46a2a0347d299028ddca7ea008aaed65e0ca862db974c5e2",
+            "name": "ZeroHash",
+            "hosted_on": "Global-Synchronizer-Foundation",
+            "issued_sv_reward": "1332010.3017442500"
+          },
+          {
+            "party_id": "YZiLabs-ghost-1::1220f5cf298f609f538b46a2a0347d299028ddca7ea008aaed65e0ca862db974c5e2",
+            "name": "YZiLabs",
+            "hosted_on": "Global-Synchronizer-Foundation",
+            "issued_sv_reward": "1079817.8120001050"
+          },
+          {
+            "party_id": "chainsafe-ghost-1::12207f131d493f0fa74e2ae3b2f69b469ebdf2928b84176397b8c983f3f6f6b6f951",
+            "name": "chainsafe",
+            "hosted_on": "Five-North-1",
+            "issued_sv_reward": "778084.6331000000"
+          },
+          {
+            "party_id": "HexTrust-ghost-1::12202639480c7e95ab18e696d83cdaa87cb5b92b935698ae4e69fb9cbfa2808d47ff",
+            "name": "HexTrust",
+            "hosted_on": "MPC-Holding-Inc",
+            "issued_sv_reward": "777859.1271800000"
+          },
+          {
+            "party_id": "Taurus-ghost-1::1220f5cf298f609f538b46a2a0347d299028ddca7ea008aaed65e0ca862db974c5e2",
+            "name": "Taurus",
+            "hosted_on": "Global-Synchronizer-Foundation",
+            "issued_sv_reward": "777738.9561900000"
+          },
+          {
+            "party_id": "Chainlink-ghost-2::1220f5cf298f609f538b46a2a0347d299028ddca7ea008aaed65e0ca862db974c5e2",
+            "name": "Chainlink-ghost-2",
+            "hosted_on": "Global-Synchronizer-Foundation",
+            "issued_sv_reward": "583304.2171425000"
+          },
+          {
+            "party_id": "LayerZero-ghost-1::1220f5cf298f609f538b46a2a0347d299028ddca7ea008aaed65e0ca862db974c5e2",
+            "name": "LayerZero",
+            "hosted_on": "Global-Synchronizer-Foundation",
+            "issued_sv_reward": "583304.2171425000"
+          },
+          {
+            "party_id": "Ubyx-ghost-1::1220f5cf298f609f538b46a2a0347d299028ddca7ea008aaed65e0ca862db974c5e2",
+            "name": "Ubyx",
+            "hosted_on": "Global-Synchronizer-Foundation",
+            "issued_sv_reward": "583304.2171425000"
+          },
+          {
+            "party_id": "Wormhole-ghost-1::1220f5cf298f609f538b46a2a0347d299028ddca7ea008aaed65e0ca862db974c5e2",
+            "name": "Wormhole",
+            "hosted_on": "Global-Synchronizer-Foundation",
+            "issued_sv_reward": "583304.2171425000"
+          },
+          {
+            "party_id": "Zodia-ghost-1::1220f5cf298f609f538b46a2a0347d299028ddca7ea008aaed65e0ca862db974c5e2",
+            "name": "Zodia",
+            "hosted_on": "Global-Synchronizer-Foundation",
+            "issued_sv_reward": "579246.4261150000"
+          },
+          {
+            "party_id": "Blockdaemon-ghost-1::12202639480c7e95ab18e696d83cdaa87cb5b92b935698ae4e69fb9cbfa2808d47ff",
+            "name": "Blockdaemon",
+            "hosted_on": "MPC-Holding-Inc",
+            "issued_sv_reward": "522586.3812240000"
+          },
+          {
+            "party_id": "CapConnectPlus-ghost-1::12202639480c7e95ab18e696d83cdaa87cb5b92b935698ae4e69fb9cbfa2808d47ff",
+            "name": "CapConnectPlus",
+            "hosted_on": "MPC-Holding-Inc",
+            "issued_sv_reward": "379159.2349850000"
+          },
+          {
+            "party_id": "Ledger-ghost-1::1220f5cf298f609f538b46a2a0347d299028ddca7ea008aaed65e0ca862db974c5e2",
+            "name": "Ledger",
+            "hosted_on": "Global-Synchronizer-Foundation",
+            "issued_sv_reward": "347547.8556690000"
+          },
+          {
+            "party_id": "GhostSV-validator-1::1220f5cf298f609f538b46a2a0347d299028ddca7ea008aaed65e0ca862db974c5e2",
+            "name": "GhostSV",
+            "hosted_on": "Global-Synchronizer-Foundation",
+            "issued_sv_reward": "281374.6948138300"
+          },
+          {
+            "party_id": "BitGo-ghost-1::1220f5cf298f609f538b46a2a0347d299028ddca7ea008aaed65e0ca862db974c5e2",
+            "name": "BitGo",
+            "hosted_on": "Global-Synchronizer-Foundation",
+            "issued_sv_reward": "231698.5704460000"
+          },
+          {
+            "party_id": "Republic-ghost-1::1220f5cf298f609f538b46a2a0347d299028ddca7ea008aaed65e0ca862db974c5e2",
+            "name": "Republic",
+            "hosted_on": "Global-Synchronizer-Foundation",
+            "issued_sv_reward": "231698.5704460000"
+          },
+          {
+            "party_id": "Talos-ghost-1::1220f5cf298f609f538b46a2a0347d299028ddca7ea008aaed65e0ca862db974c5e2",
+            "name": "Talos",
+            "hosted_on": "Global-Synchronizer-Foundation",
+            "issued_sv_reward": "90912.6639140000"
+          }
+        ]
+      }
+    }
+  }
+}
