@@ -3,14 +3,15 @@
    hour. Bounded, single-flight, deduplicated per channel in social_posts; a channel that rejects its
    credentials is paused until it is reconnected. No AI is used: copy comes from the published feed. */
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
-import { briefingRows, formatBriefingPost, formatSignalPost, pickSignals, rowsForChannel, type Channel, type FeedRow } from "@/lib/social-briefing";
+import { briefingRows, briefingSlotKey, isXChannel, formatBriefingPost, formatSignalPost, pickSignals, rowsForChannel, type Channel, type FeedRow } from "@/lib/social-briefing";
 import { socialBriefingImage } from "@/lib/social-media";
 import { createXPublisher } from "./social-x.server";
 import { xBearer } from "./x-oauth2.server";
 
 const db = supabaseAdmin as any;
 const GATEWAY = "https://connector-gateway.lovable.dev";
-const MEDIA_HOST = "https://canton-ecosystem-compass.lovable.app"; // serves stored artwork to the platforms
+// Stable project address: survives project renames (the old named host 404ed artwork from Dec 7, 2026).
+const MEDIA_HOST = "https://project--0010867a-6723-40dc-979c-6835a3042bf7.lovable.app";
 type State = { lockUntil?: number; paused?: Partial<Record<Channel, string>>; seq?: number; lastRun?: string; lastResult?: unknown };
 
 type Sender = (text: string, imageUrl: string) => Promise<string>;
@@ -58,6 +59,14 @@ function senders(): Partial<Record<Channel, Sender>> {
   } else if (cKey && cKeySecret && cToken && cSecret) {
     out.x_canton = createXPublisher({ consumerKey: cKey, consumerSecret: cKeySecret, accessToken: cToken, accessSecret: cSecret }, fetch, "CantonSignals").send;
   }
+  // @infinitisignals: briefings only, once its own access token pair is supplied.
+  const iToken = process.env["INFINITISIGNALS_X_ACCESS_TOKEN"];
+  const iSecret = process.env["INFINITISIGNALS_X_ACCESS_TOKEN_SECRET"];
+  const iKey = process.env["INFINITISIGNALS_X_CONSUMER_KEY"] || consumerKey;
+  const iKeySecret = process.env["INFINITISIGNALS_X_CONSUMER_SECRET"] || consumerSecret;
+  if (iKey && iKeySecret && iToken && iSecret) {
+    out.x_infiniti = createXPublisher({ consumerKey: iKey, consumerSecret: iKeySecret, accessToken: iToken, accessSecret: iSecret }, fetch, "infinitisignals").send;
+  }
   return out;
 }
 
@@ -78,8 +87,9 @@ export async function runSocial(now = new Date(), onlyChannel?: Channel) {
   let seq = state.seq ?? 0;
   const result: Record<string, { sent: number; failed: number }> = {};
 
-  // Hourly briefing slot: the first run in each hour (Eastern and UTC hours align on the minute).
-  const hourKey = now.toISOString().slice(0, 13);
+  // Briefing slots at :00 and :30 (Eastern and UTC half-hours align). The slot key plus the unique
+  // channel+kind+key claim gives each account exactly one briefing per slot, even on retries/overlaps.
+  const slotKey = briefingSlotKey(now);
   
   for (const [channel, send] of channels) {
     const rows = rowsForChannel(feed, channel);
@@ -87,8 +97,8 @@ export async function runSocial(now = new Date(), onlyChannel?: Channel) {
     const tally = (result[channel] = { sent: 0, failed: 0 });
     const { data: done } = await db.from("social_posts").select("dedupe_key").eq("channel", channel).eq("kind", "signal").gte("created_at", new Date(now.getTime() - 3 * 86400_000).toISOString());
     const posted = new Set<string>((done ?? []).map((d: { dedupe_key: string }) => d.dedupe_key));
-    const jobs: { kind: "signal" | "briefing"; key: string; urls: string[]; text: string }[] = pickSignals(rows, posted).map((r) => ({ kind: "signal", key: r.url, urls: [r.url], text: formatSignalPost(r, now, channel) }));
-    if (brief.length) jobs.push({ kind: "briefing", key: hourKey, urls: brief.map((r) => r.url), text: formatBriefingPost(brief, now, channel) });
+    const jobs: { kind: "signal" | "briefing"; key: string; urls: string[]; text: string }[] = (channel === "x_infiniti" ? [] : pickSignals(rows, posted)).map((r) => ({ kind: "signal", key: r.url, urls: [r.url], text: formatSignalPost(r, now, channel) }));
+    if (brief.length) jobs.push({ kind: "briefing", key: isXChannel(channel) ? slotKey : now.toISOString().slice(0, 13), urls: brief.map((r) => r.url), text: formatBriefingPost(brief, now, channel) });
     for (const job of jobs) {
       const image = socialBriefingImage(seq);
       // Claim first: the unique key makes a second run skip this post instead of duplicating it.
@@ -99,10 +109,12 @@ export async function runSocial(now = new Date(), onlyChannel?: Channel) {
         const id = await send(job.text, MEDIA_HOST + image.asset.url);
         await db.from("social_posts").update({ status: "sent", platform_post_id: id, posted_at: new Date().toISOString() }).eq("id", claim.id);
         tally.sent++;
+        console.info("Social post sent", { channel, kind: job.kind, slot: job.key, postId: id });
       } catch (e) {
         const status = (e as { status?: number }).status;
         await db.from("social_posts").update({ status: "failed", error: String((e as Error).message).slice(0, 500) }).eq("id", claim.id);
         tally.failed++;
+        console.error("Social post failed", { channel, kind: job.kind, slot: job.key, error: String((e as Error).message).slice(0, 300) });
         if (status === 401 || status === 403) { paused[channel] = `Access denied (${status}) at ${now.toISOString()}`; break; }
         if (status === 429) break;
       }

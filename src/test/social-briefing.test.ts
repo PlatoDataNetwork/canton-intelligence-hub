@@ -66,3 +66,13 @@ describe("@CantonSignals X channel", () => {
     expect(m.rowsForChannel([row], "x_canton")).toEqual([]);
   });
 });
+
+import { briefingSlotKey } from "@/lib/social-briefing";
+describe("half-hour briefing slots", () => {
+  it("maps any minute to its :00 or :30 slot", () => {
+    expect(briefingSlotKey(new Date("2026-12-08T11:00:04Z"))).toBe("2026-12-08T11:00");
+    expect(briefingSlotKey(new Date("2026-12-08T11:15:00Z"))).toBe("2026-12-08T11:00");
+    expect(briefingSlotKey(new Date("2026-12-08T11:30:00Z"))).toBe("2026-12-08T11:30");
+    expect(briefingSlotKey(new Date("2026-12-08T11:59:59Z"))).toBe("2026-12-08T11:30");
+  });
+});

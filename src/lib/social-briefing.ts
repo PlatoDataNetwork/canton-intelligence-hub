@@ -7,9 +7,11 @@ import { socialHashtags } from "./social-hashtags";
 export const SITE = "https://canton.w3ai.io";
 export const SIGNALS_PER_RUN = 4;
 export const BRIEFING_HEADLINES = 6;
-export type Channel = "telegram" | "linkedin" | "x" | "x_canton" | "facebook";
+export type Channel = "telegram" | "linkedin" | "x" | "x_canton" | "x_infiniti" | "facebook";
 /** Both X accounts (@infinitimarkets and @CantonSignals) share X formatting and rules. */
-export const isXChannel = (c: Channel) => c === "x" || c === "x_canton";
+export const isXChannel = (c: Channel) => c === "x" || c === "x_canton" || c === "x_infiniti";
+/** Half-hour briefing slot (UTC ISO minute floored to :00 or :30), e.g. "2026-12-08T11:30". */
+export const briefingSlotKey = (now: Date) => { const d = new Date(now); d.setUTCSeconds(0, 0); d.setUTCMinutes(d.getUTCMinutes() < 30 ? 0 : 30); return d.toISOString().slice(0, 16); };
 export type FeedRow = { url: string; title: string; description: string; source_type: string; published_at: string | null };
 
 export const articleUrl = (title: string) => `${SITE}/feed/${feedSlug(title)}`;

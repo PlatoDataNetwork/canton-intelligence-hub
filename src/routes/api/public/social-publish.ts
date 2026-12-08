@@ -9,7 +9,7 @@ export const Route = createFileRoute("/api/public/social-publish")({
       POST: async ({ request }) => {
         const denied = await authenticateCronRequest(request);
         if (denied) return denied;
-        const body = z.object({ channel: z.enum(["x", "x_canton", "telegram", "linkedin", "facebook"]).optional() }).safeParse(await request.json().catch(() => ({})));
+        const body = z.object({ channel: z.enum(["x", "x_canton", "x_infiniti", "telegram", "linkedin", "facebook"]).optional() }).safeParse(await request.json().catch(() => ({})));
         if (!body.success) return Response.json({ error: "Invalid social channel" }, { status: 400 });
         try {
           const { runSocial } = await import("@/research/social.server");
