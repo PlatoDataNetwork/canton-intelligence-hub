@@ -17,6 +17,7 @@ export function AgentLauncher() {
   const [open, setOpen] = useState(false);
   const [expanded, setExpanded] = useState(false);
   const [focus, setFocus] = useState<Focus | null>(null);
+  const [prompt, setPrompt] = useState<{ id: number; text: string } | null>(null);
   const visible = open && !HIDDEN.test(path);
 
   useEffect(() => {
@@ -31,6 +32,12 @@ export function AgentLauncher() {
     };
     // the dashboard frame's registry "Analyse" button: open the Agent focused on that project
     const onMessage = (e: MessageEvent) => {
+      // pages (e.g. the Wiki) can open the panel with a ready question
+      if (e.origin === window.location.origin && e.data?.type === "ci:ask" && typeof e.data.question === "string") {
+        setPrompt({ id: Date.now(), text: e.data.question.slice(0, 2000) });
+        setOpen(true);
+        return;
+      }
       if (e.origin !== window.location.origin || e.data?.type !== "ci:analyse" || !e.data.project?.id) return;
       setFocus(e.data.project as Focus);
       setOpen(true);
@@ -75,7 +82,7 @@ export function AgentLauncher() {
             <X />
           </Button>
         </header>
-        <AgentChat compact focus={focus} onClearFocus={() => setFocus(null)} />
+        <AgentChat compact focus={focus} onClearFocus={() => setFocus(null)} prompt={prompt} />
       </section>
     </div>
   );

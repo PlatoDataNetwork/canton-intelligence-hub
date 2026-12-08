@@ -8,7 +8,7 @@ import { useAgent, type Focus } from "./useAgent";
 
 // The filings assistant's chat panel, shared by the /ask page and the floating launcher.
 
-export function AgentChat({ compact = false, focus = null, onClearFocus, persist = false }: { compact?: boolean; focus?: Focus | null; onClearFocus?: () => void; persist?: boolean }) {
+export function AgentChat({ compact = false, focus = null, onClearFocus, persist = false, prompt = null }: { prompt?: { id: number; text: string } | null; compact?: boolean; focus?: Focus | null; onClearFocus?: () => void; persist?: boolean }) {
   const { turns, busy, status, ask, stop, reset } = useAgent(focus, persist);
   const [draft, setDraft] = useState("");
   const [panel, setPanel] = useState<{ title: string; url: string } | null>(null);
@@ -19,6 +19,13 @@ export function AgentChat({ compact = false, focus = null, onClearFocus, persist
   const started = useRef<string | null>(null);
 
 
+
+  const asked = useRef<number | null>(null);
+  useEffect(() => {
+    if (!prompt || asked.current === prompt.id || busy) return;
+    asked.current = prompt.id;
+    void ask(prompt.text);
+  }, [prompt, busy, ask]);
 
   // A new project focus starts a fresh chat; the greeting is a static welcome, not a generated reply.
   useEffect(() => {

@@ -1,3 +1,3 @@
 - Keep the Wiki catalog browser-safe and source-linked; local search and learning paths must render without network calls.
-- Load the Wiki Agent only on request and reuse useAgent with explicit topic context; do not add a second AI service or fabricate current network statistics.
+- Wiki "Ask Agent" opens the shared right-side Agent panel via a same-origin `ci:ask` postMessage; do not add a second chat UI or AI service.
 - Topic deep links use the typed /wiki search contract; related topics and learning paths share the same catalog to prevent dead ends.
