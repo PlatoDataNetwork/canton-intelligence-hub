@@ -42,8 +42,9 @@ export function ApiDocsView({ page = false }: { page?: boolean }) {
 }
 
 export function ApiGuide() {
+  const [open, setOpen] = useState(false);
   return <div className="ag-actions">
-    <Sheet>
+    <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger asChild><Button variant="outline" size="sm"><BookOpen />Documentation</Button></SheetTrigger>
       <SheetContent side="right" className="ag-sheet">
         <SheetTitle className="sr-only">Canton Signals API documentation</SheetTitle>
@@ -51,7 +52,7 @@ export function ApiGuide() {
         <ApiDocsView />
       </SheetContent>
     </Sheet>
-    <Button variant="ghost" size="sm" asChild><Link to="/api"><FileText />API Docs</Link></Button>
+    <Button variant="ghost" size="sm" onClick={() => setOpen(true)}><FileText />API Docs</Button>
   </div>;
 }
 
