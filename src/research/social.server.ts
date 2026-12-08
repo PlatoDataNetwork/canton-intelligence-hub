@@ -64,7 +64,7 @@ function senders(): Partial<Record<Channel, Sender>> {
   const iSecret = process.env["INFINITISIGNALS_X_ACCESS_TOKEN_SECRET"];
   const iKey = process.env["INFINITISIGNALS_X_CONSUMER_KEY"] || consumerKey;
   const iKeySecret = process.env["INFINITISIGNALS_X_CONSUMER_SECRET"] || consumerSecret;
-  if (process.env["CANTON_X_CLIENT_ID"] && !iToken) {
+  if ((process.env["INFINITISIGNALS_X_CLIENT_ID"] || process.env["CANTON_X_CLIENT_ID"]) && !iToken) {
     out.x_infiniti = createXPublisher({ bearer: () => xBearer("infinitisignals") }, fetch, "infinitisignals").send; // OAuth 2.0 sign-in
   } else if (iKey && iKeySecret && iToken && iSecret) {
     out.x_infiniti = createXPublisher({ consumerKey: iKey, consumerSecret: iKeySecret, accessToken: iToken, accessSecret: iSecret }, fetch, "infinitisignals").send;
