@@ -36,9 +36,9 @@ export function pickSignals(rows: FeedRow[], posted: Set<string>, n = SIGNALS_PE
 }
 
 /** Six newest articles from the past hour. */
-export function briefingRows(rows: FeedRow[], now: Date): FeedRow[] {
+export function briefingRows(rows: FeedRow[], now: Date, used: Set<string> = new Set()): FeedRow[] {
   const from = now.getTime() - 3600_000;
-  return pickSignals(rows.filter((r) => { const t = Date.parse(r.published_at ?? ""); return t > from && t <= now.getTime(); }), new Set(), BRIEFING_HEADLINES);
+  return pickSignals(rows.filter((r) => { const t = Date.parse(r.published_at ?? ""); return t > from && t <= now.getTime(); }), used, BRIEFING_HEADLINES);
 }
 
 export function formatSignalPost(r: FeedRow, at: Date, channel: Channel): string {

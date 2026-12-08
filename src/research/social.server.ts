@@ -95,7 +95,10 @@ export async function runSocial(now = new Date(), onlyChannel?: Channel) {
   
   for (const [channel, send] of channels) {
     const rows = rowsForChannel(feed, channel);
-    const brief = briefingRows(rows, now);
+    // Never repeat a story this account already carried in an earlier briefing.
+    const { data: prior } = await db.from("social_posts").select("item_urls").eq("channel", channel).eq("kind", "briefing").eq("status", "sent").gte("created_at", new Date(now.getTime() - 12 * 3600_000).toISOString());
+    const used = new Set<string>((prior ?? []).flatMap((p: { item_urls: string[] | null }) => p.item_urls ?? []));
+    const brief = briefingRows(rows, now, used);
     const tally = (result[channel] = { sent: 0, failed: 0 });
     const { data: done } = await db.from("social_posts").select("dedupe_key").eq("channel", channel).eq("kind", "signal").gte("created_at", new Date(now.getTime() - 3 * 86400_000).toISOString());
     const posted = new Set<string>((done ?? []).map((d: { dedupe_key: string }) => d.dedupe_key));
@@ -117,7 +120,7 @@ export async function runSocial(now = new Date(), onlyChannel?: Channel) {
         await db.from("social_posts").update({ status: "failed", error: String((e as Error).message).slice(0, 500) }).eq("id", claim.id);
         tally.failed++;
         console.error("Social post failed", { channel, kind: job.kind, slot: job.key, error: String((e as Error).message).slice(0, 300) });
-        if (status === 401 || status === 403) { paused[channel] = `Access denied (${status}) at ${now.toISOString()}`; break; }
+        if ((status === 401 || status === 403) && !/not signed in/i.test(String((e as Error).message))) { paused[channel] = `Access denied (${status}) at ${now.toISOString()}`; break; }
         if (status === 429) break;
       }
     }
