@@ -103,10 +103,21 @@ html[data-theme=light] .vx-svbar i,html[data-theme=light] .vx-bar i{background:v
 .vx-tabs button{border-radius:0;padding:0 2px 14px;height:44px;color:var(--ink3);border-bottom:2px solid transparent;background:none}
 .vx-tabs button.on{border-bottom-color:var(--blue);color:var(--ink)}
 .vx-version-band{margin-bottom:22px;padding-block:10px;border-bottom:1px solid var(--line)}
-.vx-version-band>div{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.vx-version-band button{color:var(--ink);background:var(--panel);border-color:var(--line)}
-.vx-version-band button[aria-pressed=true]{border-color:var(--blue)}
-.vx-version-band button span{color:var(--ink3)}
+.vx-version-heading,.vx-version-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.vx-version-description{max-width:880px;font-size:13px;line-height:1.7;color:var(--ink2);margin:12px 0 20px}
+.vx-version-chart{display:grid;gap:6px;max-height:320px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.vx-version-band .vx-version-row{display:grid;grid-template-columns:110px minmax(60px,1fr) 125px 65px;gap:16px;width:100%;height:42px;padding:8px 12px;border-radius:4px;color:var(--ink);text-align:left;border:1px solid transparent;background:none;font-size:13px}
+.vx-version-band .vx-version-row:hover{background:var(--panel2)}
+.vx-version-band .vx-version-row[aria-pressed=true]{border-color:var(--blue)}
+.vx-version-row progress{width:100%;height:8px;appearance:none;border:0;background:var(--line);border-radius:2px;overflow:hidden}
+.vx-version-row progress::-webkit-progress-bar{background:var(--line)}
+.vx-version-row progress::-webkit-progress-value{background:var(--blue)}
+.vx-version-row progress::-moz-progress-bar{background:var(--blue)}
+.vx-version-count,.vx-version-share{text-align:right;font-variant-numeric:tabular-nums}
+.vx-version-count small{font-weight:400;color:var(--ink3)}
+.vx-version-share{color:var(--ink2)}
+.vx-version-footer{margin-top:14px}
+@media(max-width:720px){.vx-version-band .vx-version-row{grid-template-columns:72px minmax(35px,1fr) 45px 48px;gap:8px;padding-inline:4px;font-size:12px}.vx-version-count small{display:none}}
 .sv-network-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:26px}
 .sv-network{height:auto;min-height:150px;display:flex;flex-direction:column;align-items:stretch;text-align:left;white-space:normal;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:18px;gap:16px;color:var(--ink)}
 .sv-network.selected{border-color:var(--blue)}

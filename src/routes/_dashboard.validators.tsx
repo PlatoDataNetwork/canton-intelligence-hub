@@ -139,7 +139,14 @@ function ValidatorsPage() {
       <Kpi label="Canton Coin" value={price} digits={4} prefix="$" sub={`Supply ${compact(Number(stats.total_cc))} CC`} />
     </section>
 
-    <section className="vx-version-band"><h2>Validator version distribution</h2><div>{versions.map(([v, count]) => <Button key={v} variant="outline" size="sm" aria-pressed={version === v} onClick={() => setVersion(version === v ? "" : v)}>v{v} <span>{count}</span></Button>)}{!versions.length && <span className="vx-src">No reported versions in this observation.</span>}</div></section>
+    <section className="vx-version-band" aria-labelledby="validator-versions-title">
+      <div className="vx-version-heading"><h2 id="validator-versions-title">Validator version distribution</h2><span className="vx-src">Lighthouse · MainNet · {fmt(vals.length)} validators observed</span></div>
+      <p className="vx-version-description">Reported software versions across the observed MainNet validators. Each bar shows how many validators report that version and their share of the full observation—not just the filtered table. Version adoption alone does not establish uptime, security or consensus health.</p>
+      <div className="vx-version-chart">{versions.map(([v, count]) => <Button key={v} variant="ghost" aria-pressed={version === v} aria-label={`Filter validators running version ${v}, ${count} validators`} className="vx-version-row" onClick={() => setVersion(version === v ? "" : v)}>
+        <span className="vx-version-name">v{v}</span><progress value={count} max={Math.max(1, vals.length)} aria-label={`Version ${v} share of observed validators`} /><span className="vx-version-count">{fmt(count)} <small>validators</small></span><span className="vx-version-share">{fmt(count / Math.max(1, vals.length) * 100, 1)}%</span>
+      </Button>)}{!versions.length && <span className="vx-src">No reported versions in this observation.</span>}</div>
+      <div className="vx-version-footer"><span className="vx-src">{fmt(vals.length - versions.reduce((sum, [, count]) => sum + count, 0))} validators have no reported version.</span>{version && <Button variant="ghost" size="sm" onClick={() => setVersion("")}>Clear version filter · v{version}</Button>}</div>
+    </section>
     <section className="vx-grid">
       <article className="vx-card vx-span2"><h2>Transactions · last 14 days</h2><p className="vx-src">Daily network transactions (today is partial).</p>{stats.history_tx_14d ? <Bars data={stats.history_tx_14d} /> : <div className="vx-skel" />}</article>
       <article className="vx-card"><h2>Validator health</h2><p className="vx-src">Last time each license was active. Click to filter.</p>
