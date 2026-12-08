@@ -29,12 +29,34 @@ export function xPostParts(text: string): string[] {
     const url = lines[1] ?? "";
     const summary = (lines[2] ?? "").trim();
     if (!url.startsWith("https://canton.w3ai.io/feed/")) throw new Error("Invalid briefing article URL");
-    const tags = socialHashtags(title);
-    // X counts every link as 23 characters (it shows it shortened); headline first, summary fills the rest.
-    const room = 280 - xLength(head) - 23 - xLength(tags) - 8;
-    // Never publish cut-off text: the headline and summary go out whole, or not at all.
-    if (xLength(title) > room) return [];
-    const sum = summary && /[.!?]["')\]]?$/.test(summary) && xLength(title) + xLength(summary) <= room ? summary : "";
-    return [[head, title, sum, url, tags].filter(Boolean).join("\n\n")];
+    const fit = xBriefingFit(head, title, summary, socialHashtags(title));
+    if (!fit) return [];
+    return [[head, title, fit.summary, url, fit.tags].filter(Boolean).join("\n\n")];
   });
+}
+
+/** Complete sentences (and complete semicolon clauses) of a summary, never fragments. */
+export function completeSentences(text: string): string[] {
+  const s = text.replace(/\s+/g, " ").trim();
+  const sentences = s.match(/[^.!?]+[.!?]["')\]]?(?=\s|$)/g)?.map((x) => x.trim()) ?? [];
+  const clauses = sentences.flatMap((x) => (x.includes("; ") ? [x.split("; ")[0]!.trim() + "."] : []));
+  return [...sentences, ...clauses].filter((x) => x.split(" ").length >= 5);
+}
+
+/** Budget = 280 - headline - 23 per link - hashtags; drop tags (keep #InfinitiMarkets), then use a shorter complete sentence. Never cut. */
+export function xBriefingFit(head: string, title: string, summary: string, allTags: string): { summary: string; tags: string } | null {
+  const tagList = allTags.split(" ").filter(Boolean);
+  const options = completeSentences(summary);
+  const budget = (tags: string, sum: string) => 280 - xLength(head) - xLength(title) - 23 - xLength(tags) - 2 * ([title, sum, tags].filter(Boolean).length + 1);
+  for (const sum of options) {
+    for (let n = tagList.length; n >= 1; n--) {
+      const tags = tagList.slice(0, n).join(" ");
+      if (xLength(sum) <= budget(tags, sum)) return { summary: sum, tags };
+    }
+  }
+  for (let n = tagList.length; n >= 1; n--) {
+    const tags = tagList.slice(0, n).join(" ");
+    if (budget(tags, "") >= 0) return { summary: "", tags };
+  }
+  return null;
 }
