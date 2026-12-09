@@ -114,7 +114,8 @@
 }
 
 :root {
-  --heading-letter-spacing: 0;
+  --heading-letter-spacing: 0; /* wordmark */
+  --page-heading-letter-spacing: -0.045em; /* hero and page titles, as on Monad */
   /* Heading scale: public home hero cover 84px, terminal dashboard titles 60px. */
   --hero-heading-size: 84px;
   --page-heading-size: 60px;
@@ -350,7 +351,7 @@ html[data-theme=light] *::-webkit-scrollbar-thumb { background: #d2d2ca; border-
 .site-sources a { color: var(--s-accent); text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 720px) { .site-defs,.site-methodology { grid-template-columns: minmax(0,1fr); gap: 36px; } .site-compare { min-width: 650px; } .site-h1-sub { margin-top: 4px; } }
 .site-page-head { padding: 56px 24px 20px; max-width: 1240px; margin: 0 auto; }
-.site-page-head .site-h1 { font-size: clamp(36px, 5.5vw, 64px); margin-top: 14px; text-align: left; }
+.site-page-head .site-h1 { letter-spacing: var(--page-heading-letter-spacing); overflow-wrap: anywhere; max-width: 100%; font-size: var(--page-heading-size) !important; text-align: left !important; font-weight: 700 !important; line-height: 1.02 !important; text-wrap: balance; margin: 14px 0 0 !important; }
 .site-page-head .site-p { margin-top: 14px; }
 .site-page-head + .site-sec { padding-top: 20px; }
 /* Shared page header (PageHeader.tsx / legacy pageHead()): the /api standard.
@@ -1035,8 +1036,8 @@ html[data-theme=light] .site-search-slot .pb-btn:hover { border-color: var(--s-a
 
 /* Page/hero titles share the wordmark's natural tracking across native,
    imported and legacy content, regardless of local title styles. */
-h1, .site-h1, .site-h2 {
-  letter-spacing: var(--heading-letter-spacing) !important;
+h1, .site-h1 {
+  letter-spacing: var(--page-heading-letter-spacing) !important;
 }
 h1 *, .site-h1 *, .site-h2 *, .brand-name * {
   letter-spacing: inherit !important;
@@ -1053,7 +1054,7 @@ html body :is(.ci-main, .site, .sip-root) h1:not(:where(.ag-md *, .xp-md *, .rs-
   font-size: var(--page-heading-size) !important;
   font-weight: 700 !important;
   line-height: 1.02 !important;
-  letter-spacing: var(--heading-letter-spacing) !important;
+  letter-spacing: var(--page-heading-letter-spacing) !important;
   color: var(--page-heading-foreground) !important;
   max-width: 100%;
   min-width: 0;
