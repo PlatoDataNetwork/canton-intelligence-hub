@@ -33,7 +33,6 @@ html[data-theme=light] { --mobile-surface: var(--s-bg, #ffffff); --mobile-ink: v
   .site .site-actions > [data-mobile-action] > .site-lang, .site .site-actions > [data-mobile-action] > .site-globe { width: 100%; height: 100%; }
   .site .site-actions > [data-mobile-action=menu] { order: 9; }
   .site-drawer { padding-top: calc(var(--mobile-header-height) + 16px); padding-bottom: calc(var(--mobile-tray-height) + 16px); }
-  .site-drawer > a { min-height: 44px; }
   .site-drawer-controls { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 16px; }
   .partner-bar .pb-in, .partner-bar.sb-collapsed .pb-in { display: flex !important; align-items: center; gap: 8px !important; height: var(--mobile-header-height) !important; padding: env(safe-area-inset-top, 0px) 12px 0 !important; }
   .partner-bar .pb-in > :not(:first-child):not(.pb-group) { display: none !important; }

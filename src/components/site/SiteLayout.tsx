@@ -14,7 +14,7 @@ import "@/agent/agent.css";
 import { useScrollMotion } from "@/components/site/useScrollMotion";
 import { Button } from "@/components/ui/button";
 import { MOBILE_HEADER_ACTIONS } from "@/components/mobile/mobile-navigation";
-import { MAIN_MENU_LINKS, MENU_TRAY_LINKS } from "@/components/site/menu-navigation";
+import { MENU_SECTIONS } from "@/components/site/menu-navigation";
 
 const HEADER_LINKS = [
   { to: "/about", label: "About" },
@@ -96,10 +96,12 @@ export function SiteLayout({ children, initialVideo = false, onVideoClose, video
               <div onClick={(e) => e.stopPropagation()}>
                 <HeaderSearch fullWidth />
               </div>
-              {MAIN_MENU_LINKS.map((l) => <a key={l.to} href={l.to} className={pathname === l.to ? "active" : undefined}>{l.label}</a>)}
-            <div className="site-drawer-tray" aria-label="Developers and API">
-              {MENU_TRAY_LINKS.map((l) => <a key={l.to} href={l.to}>{l.label}</a>)}
-            </div>
+              {MENU_SECTIONS.map((section) => (
+                <section key={section.label} className="site-drawer-group" aria-label={section.label}>
+                  <h2 className="site-drawer-head">{section.label}</h2>
+                  {section.links.map((l) => <a key={l.to} href={l.to} className={pathname === l.to ? "active" : undefined} aria-current={pathname === l.to ? "page" : undefined}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" dangerouslySetInnerHTML={{ __html: l.icon }} /><span>{l.label}</span></a>)}
+                </section>
+              ))}
           </nav>
         </>
       )}

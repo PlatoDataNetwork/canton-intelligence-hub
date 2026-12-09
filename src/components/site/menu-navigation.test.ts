@@ -1,16 +1,22 @@
 import { describe, expect, it } from "vitest";
-import { MAIN_MENU_LINKS, MENU_TRAY_LINKS } from "./menu-navigation";
+import { MENU_LINKS, MENU_SECTIONS } from "./menu-navigation";
 
-describe("hamburger navigation limits", () => {
-  it("has exactly ten distinct main destinations", () => {
-    expect(MAIN_MENU_LINKS).toHaveLength(10);
-    expect(new Set(MAIN_MENU_LINKS.map((link) => link.to)).size).toBe(10);
+describe("website menu", () => {
+  it("lists every destination exactly once", () => {
+    expect(new Set(MENU_LINKS.map((link) => link.to)).size).toBe(MENU_LINKS.length);
+    expect(new Set(MENU_LINKS.map((link) => link.label)).size).toBe(MENU_LINKS.length);
   });
-  it("keeps Developers and API in the separate tray, not the main menu", () => {
-    expect(MENU_TRAY_LINKS).toEqual([
-      { to: "/developers", label: "Developers" },
-      { to: "/api", label: "API" },
-    ]);
-    expect(MAIN_MENU_LINKS.some((link) => MENU_TRAY_LINKS.some((tray) => tray.to === String(link.to)))).toBe(false);
+  it("groups links into four labelled sections, none empty", () => {
+    expect(MENU_SECTIONS.map((s) => s.label)).toEqual(["Explore", "Read & watch", "Build", "Canton Signals"]);
+    for (const section of MENU_SECTIONS) expect(section.links.length).toBeGreaterThan(0);
+  });
+  it("keeps Developers and API together under Build", () => {
+    expect(MENU_SECTIONS.find((s) => s.label === "Build")?.links.map((l) => l.to)).toEqual(["/developers", "/api"]);
+  });
+});
+
+describe("website menu icons", () => {
+  it("gives every link a drawn icon", () => {
+    for (const link of MENU_LINKS) expect(link.icon).toMatch(/<(path|circle|rect)\b/);
   });
 });
