@@ -115,9 +115,12 @@
 
 :root {
   --heading-letter-spacing: 0;
-  --page-heading-size: 64px;
+  /* Heading scale: public home hero cover 84px, terminal dashboard titles 60px. */
+  --hero-heading-size: 84px;
+  --page-heading-size: 60px;
+  --heading-secondary-grey: #6e6e76;
   --page-heading-foreground: oklch(0.960039267 0.005303423 106.498964);
-  --page-heading-secondary: oklch(0.686 0.011 286);
+  --page-heading-secondary: var(--heading-secondary-grey);
   --rd-background: var(--overview-background);
   --rd-foreground: var(--overview-foreground);
   --rd-muted: var(--overview-muted);
@@ -1042,7 +1045,6 @@ h1 *, .site-h1 *, .site-h2 *, .brand-name * {
    previews, dialogs or fixed-format slides. Local page styles can load later. */
 html[data-theme=light] {
   --page-heading-foreground: oklch(0.192 0.004 286);
-  --page-heading-secondary: oklch(0.448 0.012 286);
 }
 /* The embedded tokenization report owns its two-line title treatment. */
 h1:not(:where(.ag-md *, .xp-md *, .rs-article *, .wp-article *, .dk-slide *, .rd-slide *, [role=dialog] *, .ci-fallback-h1, #view > h1:has(~ .rs-article .ik-report))),
@@ -1068,8 +1070,10 @@ html body :is(.ci-main, .site, .sip-root) h1:not(:where(.ag-md *, .xp-md *, .rs-
   font: inherit;
   margin-top: 6px;
 }
-@media (max-width: 1024px) { :root { --page-heading-size: 48px; } }
-@media (max-width: 640px) { :root { --page-heading-size: 36px; } }
+/* The public home hero cover keeps its larger scale over the shared page-title rule. */
+html body .site .site-hero :is(.site-h1, .site-h1-sub) { font-size: var(--hero-heading-size) !important; }
+@media (max-width: 1024px) { :root { --hero-heading-size: 64px; --page-heading-size: 48px; } }
+@media (max-width: 640px) { :root { --hero-heading-size: 44px; --page-heading-size: 36px; } }
 /* Data Exports layout */
 .dx .dx-lede { margin-top: 16px; max-width: 640px; color: var(--s-dim, var(--muted-foreground)); font-size: 16px; line-height: 1.55; }
 .dx .dx-grid { display: grid; grid-template-columns: minmax(0,1fr) 340px; gap: 24px; align-items: start; }
