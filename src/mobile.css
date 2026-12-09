@@ -98,6 +98,9 @@ html[data-theme=light] { --mobile-surface: var(--s-bg, #ffffff); --mobile-ink: v
   .partner-bar .pb-in > :not(:first-child):not(.pb-spacer):not(.pb-group):not([data-tablet-action]) { display: none !important; }
   .partner-bar .pb-in > .pb-btn[data-tablet-action] { display: inline-flex !important; }
   .partner-bar .pb-group { gap: 8px; }
+  /* Every tablet header button is the same 40px square, as on the phone. */
+  .site .site-actions > [data-tablet-action] { align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; flex-shrink: 0; }
+  .partner-bar .pb-btn[data-tablet-action], .partner-bar .pb-btn[data-mobile-action], .partner-bar .pb-lang > .pb-btn, .partner-bar .pb-menu-toggle { width: 40px; height: 40px; padding: 0; flex: none; }
   .partner-bar .pb-group > :not([data-mobile-action]) { display: none !important; }
 }
 @media (max-width: 360px) {
