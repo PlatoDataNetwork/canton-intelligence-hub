@@ -13,24 +13,24 @@ export type MenuSection = { readonly label: string; readonly links: readonly Men
 /** The website menu, grouped so each destination appears exactly once. Icons match the dashboard sidebar. */
 export const MENU_SECTIONS: readonly MenuSection[] = [
   { label: "Explore", links: [
-    { to: "/signals", label: "Signals", icon: NAV_ICONS.signals! },
-    { to: "/projects", label: "Projects", icon: NAV_ICONS.registry! },
+    { to: "/signals", label: "Signals", icon: NAV_ICONS["signals"]! },
+    { to: "/projects", label: "Projects", icon: NAV_ICONS["registry"]! },
     { to: "/index", label: "CIPX Index", icon: NAV_ICONS["cipx-index"]! },
-    { to: "/calendar", label: "Calendar", icon: NAV_ICONS.calendar! },
+    { to: "/calendar", label: "Calendar", icon: NAV_ICONS["calendar"]! },
   ] },
   { label: "Read & watch", links: [
-    { to: "/research", label: "Research", icon: NAV_ICONS.research! },
-    { to: "/blog", label: "Blog", icon: SITE_ICONS.blog! },
-    { to: "/videos", label: "Media", icon: NAV_ICONS.videos! },
+    { to: "/research", label: "Research", icon: NAV_ICONS["research"]! },
+    { to: "/blog", label: "Blog", icon: SITE_ICONS["blog"]! },
+    { to: "/videos", label: "Media", icon: NAV_ICONS["videos"]! },
   ] },
   { label: "Build", links: [
-    { to: "/developers", label: "Developers", icon: NAV_ICONS.developers! },
-    { to: "/api", label: "API", icon: NAV_ICONS.api! },
+    { to: "/developers", label: "Developers", icon: NAV_ICONS["developers"]! },
+    { to: "/api", label: "API", icon: NAV_ICONS["api"]! },
   ] },
   { label: "Canton Signals", links: [
-    { to: "/about", label: "About", icon: SITE_ICONS.about! },
-    { to: "/community", label: "Community", icon: NAV_ICONS.social! },
-    { to: "/disclaimer", label: "Disclaimer", icon: SITE_ICONS.disclaimer! },
+    { to: "/about", label: "About", icon: SITE_ICONS["about"]! },
+    { to: "/community", label: "Community", icon: NAV_ICONS["social"]! },
+    { to: "/disclaimer", label: "Disclaimer", icon: SITE_ICONS["disclaimer"]! },
   ] },
 ];
 
