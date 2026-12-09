@@ -2,9 +2,8 @@ import { describe, expect, it } from "vitest";
 import { MOBILE_HEADER_ACTIONS, MOBILE_SHORTCUTS, mobileDestination, mobileShortcutActive } from "./mobile-navigation";
 
 describe("limited mobile navigation", () => {
-  it("limits header actions to Signals, Media, Index and the hamburger", () => {
-    expect(MOBILE_HEADER_ACTIONS).toEqual(["media", "index", "menu", "signals"]);
-    expect(MOBILE_HEADER_ACTIONS.filter((key) => key !== "menu")).toHaveLength(3);
+  it("limits tablet and phone header actions to language, theme and the hamburger", () => {
+    expect(MOBILE_HEADER_ACTIONS).toEqual(["lang", "theme", "menu"]);
   });
   it("provides exactly five distinct footer shortcuts", () => {
     expect(MOBILE_SHORTCUTS).toHaveLength(5);

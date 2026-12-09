@@ -1,5 +1,5 @@
-/** Phone navigation is deliberately limited; all other destinations stay in the menu. */
-export const MOBILE_HEADER_ACTIONS = ["media", "index", "menu", "signals"] as const;
+/** Tablet and phone headers show only language, theme and the menu; every destination lives in the menu. */
+export const MOBILE_HEADER_ACTIONS = ["lang", "theme", "menu"] as const;
 export const MOBILE_SHORTCUTS = ["home", "signals", "registry", "research", "agent"] as const;
 export type MobileShortcut = (typeof MOBILE_SHORTCUTS)[number];
 

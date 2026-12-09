@@ -16,8 +16,6 @@ import { IntroVideoOverlay } from "@/components/site/IntroVideo";
 import teaserVideo from "@/assets/canton-signals-intro-1080.mp4.asset.json";
 import deepdiveVideo from "@/assets/canton-deepdive.mp4.asset.json";
 import { HeaderSearch } from "@/components/site/HeaderSearch";
-import { ThemeToggle } from "@/components/site/ThemeToggle";
-import { LangMenu } from "@/components/site/LangMenu";
 import { DocumentActions } from "./DocumentActions";
 import { Power25Mount } from "./Power25";
 
@@ -156,7 +154,8 @@ export function AppShell({ children }: { children: ReactNode }) {
       <nav id="dashboard-menu" className="ci-side" aria-label="Dashboard">
         <div className="ci-side-search-row"><HeaderSearch sidebar /></div>
         <div className="ci-side-scroll">
-          <div className="mobile-drawer-tools"><HeaderSearch fullWidth dashboard /><div><LangMenu /><ThemeToggle /></div></div>
+          {/* Phone/tablet drawer: the same Find box as the desktop sidebar. Language and theme live in the header. */}
+          <div className="mobile-drawer-tools"><HeaderSearch sidebar /></div>
           {NAV_GROUPS.map(([group, items], gi) => {
             const isOpen = collapsed || !closedGroups[group];
             const hasActive = items.some(([key]) => active === key);
