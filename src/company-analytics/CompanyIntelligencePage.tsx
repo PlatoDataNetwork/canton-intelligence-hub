@@ -7,6 +7,7 @@ import { acquisitionLabel, countBy, summarizeCompanies } from "./analytics-math"
 import { GoldenNetwork } from "./GoldenNetwork";
 import { NetworkRegistry } from "./NetworkRegistry";
 import type { AnalyticsEvent, CompanyIntelligenceData, RegistryCompany } from "./types";
+import { PageHeader } from "@/components/site/PageHeader";
 
 const when = (iso: string) => new Date(iso).toLocaleString("en-US", { timeZone: "America/New_York", month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit", hour12: true }) + " EST";
 const confidence = (value: AnalyticsEvent["attribution_confidence"]) => value === "verified_network" ? "Verified network" : value === "organization_hint" ? "Organization hint" : "Unattributed";
@@ -69,10 +70,7 @@ export function CompanyIntelligencePage() {
   return (
     <main className="py-6">
       <div className="flex flex-wrap items-start justify-between gap-4">
-        <div>
-          <div className="flex items-center gap-2"><h1 className="text-2xl font-semibold text-foreground">IPX Data</h1></div>
-          <p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">Company network attribution across the Project Registry, with acquisition sources, on-site actions and public GitHub context.</p>
-        </div>
+        <PageHeader as="div" className="page-head-inset" eyebrow="Terminal · Company analytics" primary="IPX Data." secondary="Who finds each company." lede="Company network attribution across the Project Registry, with acquisition sources, on-site actions and public GitHub context." />
       </div>
       {intelligence.isPending && <p className="mt-8 text-sm text-muted-foreground">Loading company activity…</p>}
       {intelligence.isError && <p role="alert" className="mt-8 text-sm text-destructive">Company activity could not be loaded. Please refresh.</p>}

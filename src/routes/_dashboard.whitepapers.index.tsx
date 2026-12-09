@@ -4,6 +4,7 @@ import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 import { fitClampedText } from "@/lib/fit-lines";
 import { KitSelect } from "@/components/ui/kit-select";
 import { Input } from "@/components/ui/input";
+import { PageHeader } from "@/components/site/PageHeader";
 
 type Paper = { slug: string; pid: string; company: string; title: string; url: string; host: string; category?: string; desc: string; pdf?: string; text?: unknown };
 
@@ -116,8 +117,7 @@ function WhitepapersPage() {
 
   return (
     <main className="ra">
-      <h1 className="ra-title">Canton Whitepapers.</h1>
-      <p className="ra-lede">Canton research plus {papers.length.toLocaleString()} white papers from Canton and {(companies - 1).toLocaleString()} registry companies — {readable.toLocaleString()} readable here.</p>
+      <PageHeader as="header" className="page-head-inset" eyebrow="Canton Signals · Library" primary="Canton Whitepapers." secondary="Read them in one place." lede={`Canton research plus ${papers.length.toLocaleString()} white papers from Canton and ${(companies - 1).toLocaleString()} registry companies — ${readable.toLocaleString()} readable here.`} />
       <div className="ra-head"><span>Whitepapers</span></div>
       <div className="ra-bar">
         <label className="ra-search">

@@ -3,6 +3,7 @@ import type React from "react";
 import { useQueryClient, useSuspenseQuery, queryOptions } from "@tanstack/react-query";
 import { getXData, refreshXData } from "./x-data.functions";
 import { dailyCounts, engagement, summarize, type XAccountData, type XPost } from "./x-data";
+import { PageHeader } from "@/components/site/PageHeader";
 
 export const xDataQuery = queryOptions({ queryKey: ["x-data"], queryFn: () => getXData(), staleTime: 5 * 60_000 });
 
@@ -159,15 +160,13 @@ export function XDataPage() {
   const cur = data.accounts.find((a) => a.handle === sel);
   return (
     <div className="site intel-app-shell"><main>
-      <section className="site-page-head">
-        <div className="site-eyebrow">Canton Signals · X Analytics · Live from the X API</div>
-        <h1 className="site-h1 text-left">X Data.<br /><em>Our Reach. Live.</em></h1>
+      <PageHeader eyebrow="Canton Signals · X Analytics · Live from the X API" primary="X Data." secondary="Our Reach. Live.">
         <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-          <p className="max-w-2xl text-muted-foreground">Audience and post performance for our X accounts. Updated {when(data.generatedAt)}.</p>
+          <p className="site-page-lede !mt-0">Audience and post performance for our X accounts. Updated {when(data.generatedAt)}.</p>
           <button disabled={busy} onClick={async () => { setBusy(true); try { qc.setQueryData(xDataQuery.queryKey, await refreshXData()); } finally { setBusy(false); } }}
             className="rounded-full border border-border px-4 py-2 text-sm text-foreground hover:border-primary hover:text-primary disabled:opacity-50">{busy ? "Refreshing…" : "Refresh"}</button>
         </div>
-      </section>
+      </PageHeader>
       <div className="mx-auto grid max-w-[1240px] gap-6 px-6 pb-12 lg:grid-cols-[260px_1fr]">
         <nav aria-label="X accounts" className="flex flex-col gap-1 lg:sticky lg:top-24 lg:self-start">
           <AccountTab active={sel === "all"} onClick={() => setSel("all")} name="All accounts" handle={`${data.accounts.length} accounts`} />

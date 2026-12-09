@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SiteLayout, meta } from "@/components/site/SiteLayout";
+import { PageHeader } from "@/components/site/PageHeader";
 
 export const Route = createFileRoute("/community")({
   head: () => meta("Canton Signals Community — Build Canton Intelligence Together", "Join the Canton Signals community: follow the Signal Feed, ask the Agent, suggest new Canton projects and share open research with other builders."),
@@ -16,14 +17,7 @@ const WAYS = [
 function Community() {
   return (
     <SiteLayout>
-      <section className="site-page-head">
-        <div className="site-eyebrow">Community</div>
-        <h1 className="site-h1" style={{ textAlign: "left" }}>Built in the open.<br /><em>Better together.</em></h1>
-        <p className="site-p">
-          Canton Signals is for builders, institutions, researchers and anyone curious about the
-          future of finance. Here is how to take part.
-        </p>
-      </section>
+      <PageHeader eyebrow="Community" primary="Built in the open." secondary="Better together." lede="Canton Signals is for builders, institutions, researchers and anyone curious about the future of finance. Here is how to take part." />
       <section className="site-sec" style={{ paddingTop: 20 }}>
         <div className="site-grid">
           {WAYS.map(([t, d, href], i) => (

@@ -1,11 +1,12 @@
 import { useEffect, useMemo, useState } from "react";
-import { Activity, ExternalLink, RefreshCw, Server, ShieldCheck } from "lucide-react";
+import { Activity, ExternalLink, RefreshCw, Server } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { KitSelect } from "@/components/ui/kit-select";
 import { NETWORKS, versionSummary, type Network, type NetworkObservation, type SvNode } from "./network-data";
 import { sponsorRanking, type Validator } from "./validator-math";
 import { MainnetOperators } from './NetworkActivity';
+import { PageHeader } from "@/components/site/PageHeader";
 
 const label = (network: Network) => ({ mainnet: "MainNet", testnet: "TestNet", devnet: "DevNet" })[network];
 const number = (value: number) => value.toLocaleString("en-US", { maximumFractionDigits: 1 });
@@ -45,7 +46,7 @@ export function SuperValidators({ validators, now }: { validators: Validator[]; 
   const changeNetwork = (value: Network) => { setNetwork(value); setSelected(null); setFilter("all"); };
 
   return <div className="sv-dashboard">
-    <header className="vx-head"><div><p className="vx-eyebrow"><ShieldCheck size={16} /> Global Synchronizer</p><h1>Super Validators</h1><p className="vx-lede">Official deployment observations across MainNet, TestNet and DevNet.</p></div><Button variant="outline" size="sm" disabled={loading} onClick={() => { void refresh(); }}><RefreshCw className={loading ? "animate-spin" : ""} />{loading ? "Refreshing" : "Refresh"}</Button></header>
+    <header className="vx-head"><PageHeader as="div" className="page-head-inset" eyebrow="Global Synchronizer" primary="Super Validators." secondary="MainNet, TestNet, DevNet." lede="Official deployment observations across MainNet, TestNet and DevNet." /><Button variant="outline" size="sm" disabled={loading} onClick={() => { void refresh(); }}><RefreshCw className={loading ? "animate-spin" : ""} />{loading ? "Refreshing" : "Refresh"}</Button></header>
     {error && <p className="sv-notice" role="status">{error}</p>}
     <div className="sv-network-grid" aria-label="Network comparison">{NETWORKS.map((n) => {
       const observation = observations.find((o) => o.network === n);

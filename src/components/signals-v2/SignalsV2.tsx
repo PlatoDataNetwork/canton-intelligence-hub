@@ -7,6 +7,7 @@ import { SourcesPanel } from "./SourcesPanel";
 import { startFeedRefresh } from "@/lib/feed-refresh";
 import { feedStamp } from "@/lib/feed-stamp";
 import "./signals-v2.css";
+import { PageHeader } from "@/components/site/PageHeader";
 
 export type V2Search = { cat?: string | undefined; q?: string | undefined; v?: string | undefined; impact?: string | undefined; tab?: "sources" | undefined; sq?: string | undefined; sk?: "web" | "github" | undefined; page?: number | undefined };
 const et = (d?: string | null) => d ? feedStamp(d) : "Date not published";
@@ -35,9 +36,7 @@ export function SignalsV2List({ data, search, base }: { data: { items: V2Article
   const page = search.page ?? 1;
   return (
     <div className="v2">
-      <div className="v2-eyebrow">Signals V2 · Infiniti</div>
-      <h1>Canton Intelligence Feed</h1>
-      <p className="v2-lede">Original analysis of verified Canton Network developments, each linked to the original publisher. Every source we watch is listed under Sources, with its website.</p>
+      <PageHeader as="header" className="page-head-inset" eyebrow="Signals V2 · Infiniti" primary="Canton Intelligence Feed." secondary="Verified and linked to source." lede="Original analysis of verified Canton Network developments, each linked to the original publisher. Every source we watch is listed under Sources, with its website." />
       <nav className="v2-tabs" aria-label="Sections">
         <button className={!search.tab && !search.cat ? "on" : ""} onClick={() => go({ cat: undefined, tab: undefined })}>All intelligence</button>
         <button className={search.tab === "sources" ? "on" : ""} onClick={() => go({ tab: "sources" })}>Sources</button>

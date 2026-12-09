@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { SuperValidators } from "@/validators/SuperValidators";
 import { ValidatorActivity } from "@/validators/NetworkActivity";
 import '@/devfund/devfund.css';
+import { PageHeader } from "@/components/site/PageHeader";
 
 const T = "Validators & Super Validators — CantonSignals";
 const D = "Live Canton Network validator and super validator activity: rankings, reward yields, transactions and transfers with filters.";
@@ -127,8 +128,7 @@ function ValidatorsPage() {
     {tab === "super" && <div id="super-panel" role="tabpanel" aria-labelledby="super-tab"><SuperValidators validators={vals} now={now} /></div>}
     <div id="validators-panel" role="tabpanel" aria-labelledby="validators-tab" hidden={tab !== "validators"}>
     <header className="vx-head">
-      <div><p className="vx-eyebrow"><i className="vx-dot" /> Canton Network · MainNet</p><h1>Validators</h1>
-        <p className="vx-lede">MainNet validator activity, reliability, reward issuance and network transfer flow.</p></div>
+      <PageHeader as="div" className="page-head-inset" eyebrow="Canton Network · MainNet" primary="Canton Validators." secondary="Activity and rewards." lede="MainNet validator activity, reliability, reward issuance and network transfer flow." />
       <div className="vx-fresh">{observed.live ? "Live" : "Snapshot"} · updated {observed.at ? ago(observed.at, now) : "…"}{r0 && <> · Round <b>{fmt(r0.round)}</b></>}</div>
     </header>
 

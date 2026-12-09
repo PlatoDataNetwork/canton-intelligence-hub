@@ -3,6 +3,7 @@ import { useMemo } from "react";
 import { AgentChat } from "@/agent/AgentChat";
 import { feedSlug } from "@/lib/feed-slug";
 import { SNAP, KIND, fmt } from "@/intelligence-app/shared";
+import { PageHeader } from "@/components/site/PageHeader";
 
 // Analyst page inside the dashboard: the same cited, streaming chat as /ask,
 // rendered in the dashboard shell so the left menu stays put.
@@ -27,11 +28,7 @@ export function AnalystPage() {
   );
   return (
     <main className="ana-page owa-dash">
-      <header className="ana-head">
-        <div className="eyebrow">Analyst</div>
-        <h1>Ask the Analyst</h1>
-        <p>Answers from the Canton registry, GitHub activity, white papers and the live web — every claim cited.</p>
-      </header>
+      <PageHeader as="header" className="page-head-inset" eyebrow="Analyst" primary="Ask the Analyst." secondary="Every claim cited." lede="Answers from the Canton registry, GitHub activity, white papers and the live web — every claim cited." />
       <div className="ana-body">
         <div className="ana-chat">
           <AgentChat persist />

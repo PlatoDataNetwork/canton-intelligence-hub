@@ -6,6 +6,7 @@ import { SiteLayout, meta } from "@/components/site/SiteLayout";
 import "@/site/oi.css";
 import { KitSelect } from "@/components/ui/kit-select";
 import { Input } from "@/components/ui/input";
+import { PageHeader } from "@/components/site/PageHeader";
 
 // Projects: searchable, filterable grid of the Canton project registry with repo and signal counts.
 
@@ -54,11 +55,7 @@ function ProjectsPage() {
   return (
     <SiteLayout>
       <div className="oi">
-        <header className="site-page-head" style={{ padding: "56px 0 20px" }}>
-          <div className="site-eyebrow">Projects</div>
-          <h1 className="site-h1">Projects</h1>
-          <p className="site-p">The Canton Network project registry — {total > 0 ? `${total} tracked companies` : "every tracked company"} with repositories, signals and research.</p>
-        </header>
+        <PageHeader as="header" className="page-head-inset" eyebrow="Projects" primary="Canton Projects." secondary="Every tracked company." lede={`The Canton Network project registry — ${total > 0 ? `${total} tracked companies` : "every tracked company"} with repositories, signals and research.`} />
         <form
           className="oi-filters"
           onSubmit={(e) => {

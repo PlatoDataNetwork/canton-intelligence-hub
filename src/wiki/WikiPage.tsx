@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { TOPICS, CATEGORIES, PATHS, searchTopics } from './topics';
 import './wiki.css';
+import { PageHeader } from "@/components/site/PageHeader";
 const askAgent = (q: string) => window.postMessage({ type: 'ci:ask', question: q }, window.location.origin);
 export function WikiPage({ topicId }: { topicId?: string }) {
   const navigate = useNavigate();
@@ -19,7 +20,7 @@ export function WikiPage({ topicId }: { topicId?: string }) {
   const items = searchTopics(q,category,savedOnly ? saved : undefined);
   const copy = async () => { try { await navigator.clipboard.writeText(`https://canton.w3ai.io/wiki?topic=${topic?.id ?? ''}`); setCopied(true); } catch { setCopied(false); } };
   return <div className="wk">
-    <header className="wk-head"><div className="wk-heading"><img src="/favicon.svg" alt="" width="48" height="48"/><div><p className="wk-kicker">CANTON SIGNALS / KNOWLEDGE</p><h1>Canton Wiki<span>.</span></h1></div></div><p className="wk-lead">A connected guide to the network, the technology and the ideas shaping tokenized finance.</p><div className="wk-meta"><span><BookOpen size={14}/>{TOPICS.length} topics</span><span>4 learning paths</span><span>Independent research</span></div></header>
+    <PageHeader as="header" className="page-head-inset wk-head" eyebrow="Canton Signals / Knowledge" primary="Canton Wiki." secondary="Follow the connections." lede="A connected guide to the network, the technology and the ideas shaping tokenized finance."><div className="wk-meta mt-4"><span><BookOpen size={14}/>{TOPICS.length} topics</span><span>4 learning paths</span><span>Independent research</span></div></PageHeader>
     <div className="wk-search"><Search size={20}/><Input value={q} onChange={e => setQ(e.target.value)} placeholder="Search Canton, privacy, validators, Daml…" aria-label="Search Wiki"/>{q && <Button variant="ghost" size="icon" onClick={() => setQ('')} aria-label="Clear Wiki search"><X/></Button>}<Button variant="ghost" onClick={() => setSavedOnly(x => !x)} aria-pressed={savedOnly} title="Saved topics" className={savedOnly ? 'wk-selected' : ''}><Bookmark/><span className="wk-saved-label">Saved</span><span>{saved.length}</span></Button></div>
     <div className="wk-categories" aria-label="Topic categories">{CATEGORIES.map(c => <Button variant="ghost" key={c} aria-pressed={c === category} onClick={() => setCategory(c)} className={c === category ? 'wk-selected' : ''}>{c}</Button>)}</div>
     {!topic && !q && !savedOnly && category === 'All topics' && <section className="wk-paths"><div className="wk-section-heading"><h2>Choose a starting point</h2><span>Follow the connections.</span></div><div className="wk-path-grid">{PATHS.map((p,i) => <Button variant="outline" className="wk-path" key={p.title} onClick={() => select(p.ids[0])}><span className="wk-path-number">0{i+1}</span><div><h3>{p.title}</h3><p>{p.subtitle}</p><span>{p.ids.length} connected topics</span></div><ArrowUpRight/></Button>)}</div></section>}

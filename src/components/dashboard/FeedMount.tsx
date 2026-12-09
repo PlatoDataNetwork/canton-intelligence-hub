@@ -3,6 +3,7 @@ import { useEffect, useRef } from "react";
 import { useRouter } from "@tanstack/react-router";
 import { esc, hashToApp, loadLegacy } from "./LegacyMount";
 import { startFeedRefresh } from "@/lib/feed-refresh";
+import "@/components/site/page-head-html";
 
 type Reg = { projects: { id: string; name: string }[]; news: unknown[] };
 declare global { interface Window { CantonFeed?: { render: (c: Record<string, unknown>) => void; destroy: () => void; update?: () => void } } }
@@ -28,7 +29,7 @@ export function FeedMount({ slug }: { slug?: string }) {
     const R: Reg = { projects: [], news: [] };
     const P: Record<string, Reg["projects"][number]> = {};
     (window as unknown as { CantonFeedRefresh: typeof startFeedRefresh }).CantonFeedRefresh = startFeedRefresh;
-    loadLegacy("/canton/feed.js?v=62", "/canton/feed.css?v=24").then(() => {
+    loadLegacy("/canton/feed.js?v=63", "/canton/feed.css?v=24").then(() => {
       if (!live || !window.CantonFeed) return;
       window.CantonFeed.render({
         view: el, R, P, esc, slug: slug ?? "",

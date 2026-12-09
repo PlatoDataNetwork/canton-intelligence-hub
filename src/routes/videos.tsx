@@ -10,6 +10,7 @@ import deepdiveVideo from "@/assets/canton-deepdive.mp4.asset.json";
 import deepdiveCover from "@/assets/canton-deepdive-cover.jpg.asset.json";
 import teaserCover from "@/assets/canton-teaser-cover.jpg.asset.json";
 import teaserVideo from "@/assets/canton-signals-intro-1080.mp4.asset.json";
+import { PageHeader } from "@/components/site/PageHeader";
 
 const videos = [
   { id: "canton-in-tokenization", title: "Canton in Tokenization", src: tokenizationVideo.url, poster: tokenizationCover.url, duration: "5:33" },
@@ -37,7 +38,7 @@ function MediaLibrary() {
   return (
     <SiteLayout>
       <main className="mx-auto w-full max-w-6xl px-5 py-12">
-        <h1 className="mb-8 text-3xl font-semibold text-foreground">Media</h1>
+        <PageHeader as="header" className="page-head-inset !pt-0 mb-4" eyebrow="Canton Signals · Media" primary="Media." secondary="Watch and listen." lede="Videos and briefings from Canton Signals on the Canton Network and tokenization." />
         <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
           {videos.map((v) => (
             <Button key={v.id} variant="outline" className="h-auto min-w-0 flex-col items-stretch overflow-hidden rounded-lg p-0 text-left whitespace-normal" onClick={() => { void navigate({ search: { video: v.id } }); }}>

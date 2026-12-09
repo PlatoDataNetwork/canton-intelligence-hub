@@ -5,6 +5,7 @@ import { loadRegistryData, STAGE_LABEL, VERIF, type Gh, type Project } from "@/c
 import { LogoImage } from '@/components/LogoImage';
 import { KitSelect } from "@/components/ui/kit-select";
 import { Input } from "@/components/ui/input";
+import { PageHeader } from "@/components/site/PageHeader";
 
 const regQuery = queryOptions({ queryKey: ["registry-data"], queryFn: loadRegistryData, staleTime: 60 * 60_000 });
 /** Project ids that have a published Showcase article, so the card's Showcase icon only links when one exists. */
@@ -152,9 +153,7 @@ function RegistryPage() {
 
   return (
     <main>
-      <div className="eyebrow">Master ecosystem database</div>
-      <h1>Project Registry.<span className="page-heading-subtitle page-heading-secondary">Canonical ecosystem directory.</span></h1>
-      <p className="lede">One canonical record per project, merged from the official directory, the independent Canton Wiki and CCTools. Records merge only on identical names, or same website domain plus a name prefix; everything else stays separate and is linked in the graph.</p>
+      <PageHeader as="header" className="page-head-inset" eyebrow="Master ecosystem database" primary="Project Registry." secondary="Canonical ecosystem directory." lede="One canonical record per project, merged from the official directory, the independent Canton Wiki and CCTools. Records merge only on identical names, or same website domain plus a name prefix; everything else stays separate and is linked in the graph." />
       <div className="tools reg-tools">
         <div className="reg-search">
           <Input type="search" placeholder="Search name, description, legal entity…" value={s.q || ""} onChange={(e) => { setN(60); set("q", e.target.value); }} />

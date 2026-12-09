@@ -5,6 +5,7 @@ import { SiteLayout, meta } from "@/components/site/SiteLayout";
 import { AgentChat } from "@/agent/AgentChat";
 import { feedSlug } from "@/lib/feed-slug";
 import { SNAP, KIND, fmt } from "@/intelligence-app/shared";
+import { PageHeader } from "@/components/site/PageHeader";
 
 // Full-height Ask the Analyst page: the same streaming chat as the floating Agent panel, with cited sources.
 
@@ -30,12 +31,7 @@ function AskPage() {
     <SiteLayout>
       <div className="owa-page">
         <div className="owa-page-in">
-          <header className="owa-page-head">
-            <h1>Ask the Analyst</h1>
-            <p>
-              Answers from the Canton registry, GitHub activity, white papers and the live web — every claim cited.
-            </p>
-          </header>
+          <PageHeader as="header" className="page-head-inset" eyebrow="Analyst" primary="Ask the Analyst." secondary="Every claim cited." lede="Answers from the Canton registry, GitHub activity, white papers and the live web — every claim cited." />
           <div className="owa-body">
             <AgentChat persist />
             {related.length > 0 && (

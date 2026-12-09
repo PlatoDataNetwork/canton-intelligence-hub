@@ -5,6 +5,7 @@ import { LiveSlide, useDeckStats, type LiveKind } from "@/components/dashboard/D
 import deckImages from '../../public/media/deck.json';
 import { ResponsiveImage } from '@/components/ResponsiveImage';
 import { assetUrl, imageKey, responsiveSource, type ImageCatalog } from '@/lib/responsive-image';
+import { PageHeader } from "@/components/site/PageHeader";
 
 /* Same-origin assets work in preview and through the custom-domain asset rewrite. */
 const DECK_IMAGES = deckImages as ImageCatalog;
@@ -85,7 +86,7 @@ function DeckPage() {
   return (
     <div className="dkx">
       <header className="dkx-head">
-        <div><div className="eyebrow">CantonSignals · Deck</div><h1>Canton Signals</h1><p className="lede">{n} slides on how Canton Signals maps, tracks and explains the Canton Network, and the index built on top of it.</p></div>
+        <PageHeader as="div" className="page-head-inset" eyebrow="CantonSignals · Deck" primary="Canton Signals." secondary="The deck." lede={`${n} slides on how Canton Signals maps, tracks and explains the Canton Network, and the index built on top of it.`} />
         <a className="dkx-btn" href="/api/public/whitepaper-pdf?slug=cantonsignals-deck">Download PDF ↓</a>
       </header>
       <div className={`dkx-stage${full ? " full" : ""}`} ref={stage}

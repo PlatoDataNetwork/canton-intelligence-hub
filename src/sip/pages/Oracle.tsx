@@ -36,6 +36,7 @@ import {
 } from "@/sip/lib/sipIndex";
 import { ANALYST_SYMBOLS } from "@/sip/lib/analystSymbols";
 import { useRouteSeoOverride } from "@/sip/hooks/useRouteSeoOverride";
+import { PageHeader } from "@/components/site/PageHeader";
 
 const WEIGHTS = SIP_INDEX_WEIGHTS;
 
@@ -116,19 +117,7 @@ const Oracle = () => {
             animate={{ opacity: 1, y: 0 }}
             className="mb-6 flex items-start justify-between gap-4"
           >
-            <div>
-              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-primary">
-                <Eye className="h-3.5 w-3.5" />
-                CIP Oracle
-              </div>
-              <h1 className="mt-2 text-3xl font-bold text-foreground sm:text-4xl">
-                CIPX Index Oracle
-              </h1>
-              <p className="mt-1 max-w-2xl text-sm text-muted-foreground">
-                A live, dynamic read on the Saylor Index Protocol — unified price action,
-                probability scoring and sentiment surfacing for the full constituent basket.
-              </p>
-            </div>
+            <PageHeader as="div" className="page-head-inset !pt-0" eyebrow="CIP Oracle" primary="CIPX Index Oracle." secondary="Price, probability, sentiment." lede="A live, dynamic read on the Saylor Index Protocol — unified price action, probability scoring and sentiment surfacing for the full constituent basket." />
             <div className="flex flex-col items-end gap-1">
               <Button
                 variant="outline"

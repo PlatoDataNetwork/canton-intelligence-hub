@@ -3,6 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { fitClampedText } from "@/lib/fit-lines";
 import { KitSelect } from "@/components/ui/kit-select";
 import { Input } from "@/components/ui/input";
+import { PageHeader } from "@/components/site/PageHeader";
 
 const TINTS = ["#FAFAFA","#9A9A9A","#3FD68B","#FF5A47","#4FB6F5","#B478F5","#FF2E9A","#3B72F0","#8B2FE8","#8A8F99","#3BFF7A","#FFD027","#FF7A1A","#F7A8D8","#3EE8E0","#5B3BF5","#C9A8E8","#8FF0C4","#FFC59B","#FF7A66","#D6203A","#F3A72E","#2E8F92","#6C7CB8","#B6FF2E","#D42EE8","#FF1E56"];
 
@@ -60,9 +61,13 @@ type ArchiveProps = {
   bodyLines?: number;
   /** Hide the built-in title/lede when the page renders its own header. */
   hideTitle?: boolean;
+  /** Small accent line above the title (shared PageHeader). */
+  eyebrow?: string;
+  /** Grey second line of the title (shared PageHeader). */
+  secondary?: string;
 };
 
-export function ResearchArchive({ items, title = "Infiniti Research.", lede = "Long-form research on the Canton Network, institutional tokenization and real-world assets.", head = "RESEARCH PAPERS", placeholder = "Search topics...", storageKey = "ci-research-view", base = "research", art = "birds", hrefFor, sourceDateFor = "", footDate = true, card = "default", footLabel = "Canton Signals", footRight, feedCols = 2, stampTop = false, bodyLines = 3, hideTitle = false }: ArchiveProps) {
+export function ResearchArchive({ items, eyebrow = "Research", secondary, title = "Infiniti Research.", lede = "Long-form research on the Canton Network, institutional tokenization and real-world assets.", head = "RESEARCH PAPERS", placeholder = "Search topics...", storageKey = "ci-research-view", base = "research", art = "birds", hrefFor, sourceDateFor = "", footDate = true, card = "default", footLabel = "Canton Signals", footRight, feedCols = 2, stampTop = false, bodyLines = 3, hideTitle = false }: ArchiveProps) {
   const [q, setQ] = useState("");
   const [cat, setCat] = useState("");
   const [src, setSrc] = useState("");
@@ -124,8 +129,7 @@ export function ResearchArchive({ items, title = "Infiniti Research.", lede = "L
 
   return (
     <main className="ra" style={{ ["--ra-body-lines" as string]: bodyLines }}>
-      {!hideTitle && <h1 className="ra-title">{title}</h1>}
-      {!hideTitle && <p className="ra-lede">{lede}</p>}
+      {!hideTitle && <PageHeader as="header" className="page-head-inset" eyebrow={eyebrow} primary={title} secondary={secondary} lede={lede} />}
       {!hideTitle && <div className="ra-head"><span>{head}</span></div>}
       <div className="ra-bar">
         <label className="ra-search">

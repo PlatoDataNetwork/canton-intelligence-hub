@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SiteLayout, meta } from "@/components/site/SiteLayout";
+import { PageHeader } from "@/components/site/PageHeader";
 
 export const Route = createFileRoute("/disclaimer")({
   head: () =>
@@ -44,17 +45,7 @@ const POINTS = [
 function Disclaimer() {
   return (
     <SiteLayout>
-      <section className="site-page-head">
-        <div className="site-eyebrow">Disclaimer</div>
-        <h1 className="site-h1" style={{ textAlign: "left" }}>
-          Read this before<br />
-          <em>you act on anything.</em>
-        </h1>
-        <p className="site-p">
-          Canton Signals is an open research project, not a financial service. Here is exactly
-          what it is, what it is not, and how to get something corrected or removed.
-        </p>
-      </section>
+      <PageHeader eyebrow="Disclaimer" primary="Read this before" secondary="you act on anything." lede="Canton Signals is an open research project, not a financial service. Here is exactly what it is, what it is not, and how to get something corrected or removed." />
 
       <section className="site-sec" style={{ paddingTop: 20 }}>
         <div className="site-list">

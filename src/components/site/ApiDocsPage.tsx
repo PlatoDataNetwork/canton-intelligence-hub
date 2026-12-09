@@ -9,6 +9,7 @@ import { SnapshotFreshness } from "@/components/site/SnapshotFreshness";
 import { API_ERRORS } from "@/lib/public-api/errors";
 import { Button } from "@/components/ui/button";
 import { SimpleApi } from "@/components/site/v3/SimpleApi";
+import { PageHeader } from "@/components/site/PageHeader";
 
 const TOOLS = [
   ["search_ecosystem", "Keyword search across registry companies, their scraped homepages and GitHub summaries, canton.network pages, the Infiniti Deep Dive white paper and news.", "query · kind · limit"],
@@ -47,14 +48,7 @@ export function ApiDocs({ app = false }: { app?: boolean }) {
   return (
     <Wrap>
       <div className="api-docs-content">
-        <section className="site-page-head">
-          <div className="site-eyebrow">API &amp; Data Export</div>
-          <h1 className="site-h1 api-title" style={{ textAlign: "left" }}>
-            Canton data, on demand.
-            <em>Get a key. Pick datasets. Download.</em>
-          </h1>
-          <p className="site-p">Everything Canton Signals shows on screen — Signals, the Project Registry, research, GitHub, validators and more — in one place. Free key, no sign-up, export as JSON, Markdown or CSV.</p>
-        </section>
+        <PageHeader eyebrow="API & Data Export" primary="Canton data, on demand." secondary="Get a key. Pick datasets. Download." lede="Everything Canton Signals shows on screen — Signals, the Project Registry, research, GitHub, validators and more — in one place. Free key, no sign-up, export as JSON, Markdown or CSV." />
         <SimpleApi />
         <ApiKeyProfile />
       </div>

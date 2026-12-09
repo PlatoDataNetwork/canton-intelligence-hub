@@ -4,6 +4,7 @@ import { z } from "zod";
 import { meta } from "@/components/site/SiteLayout";
 import { RewardsShell } from "@/rewards/RewardsShell";
 import { supabase } from "@/integrations/supabase/client";
+import { PageHeader } from "@/components/site/PageHeader";
 
 export const Route = createFileRoute("/rewards/submit")({
   head: () => meta("List Your Program | Infiniti Rewards", "Submit a Canton ecosystem reward program for review and listing on Infiniti Rewards."),
@@ -33,8 +34,7 @@ function Submit() {
     <RewardsShell>
       <div className="rw" style={{ maxWidth: 820 }}>
         <Link to="/rewards" style={{ fontSize: 14, opacity: .7 }}>← All programs</Link>
-        <h1 className="site-h1" style={{ textAlign: "left", marginTop: 16 }}>List your program</h1>
-        <p className="site-p">Every submission is reviewed before it's published.</p>
+        <PageHeader as="header" className="page-head-inset" eyebrow="Infiniti Rewards" primary="List your program." secondary="We review every submission." lede="Tell us about your rewards program below. Every submission is reviewed before it's published." />
         {state === "done" ? <div className="rw-panel"><h2>Thanks — received.</h2><p>We'll review it and reach out by email.</p></div> : (
           <form className="rw-form rw-panel" onSubmit={onSubmit} noValidate>
             <label>Project name<input name="project_name" required /></label>

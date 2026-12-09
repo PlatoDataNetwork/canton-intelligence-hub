@@ -31,6 +31,7 @@ import {
   type AnalystSymbol,
 } from "@/sip/lib/analystSymbols";
 import { useRouteSeoOverride } from "@/sip/hooks/useRouteSeoOverride";
+import { PageHeader } from "@/components/site/PageHeader";
 
 interface ResearchData {
   summary?: string;
@@ -204,13 +205,7 @@ const Analyst = () => {
           animate={{ opacity: 1, y: 0 }}
           className="mb-8"
         >
-          <h1 className="text-3xl font-bold text-foreground sm:text-4xl">
-            Sentiment Dashboard
-          </h1>
-          <p className="mt-1 text-sm text-muted-foreground">
-            Live pricing for every Strategy listing. Vote Bullish or
-            Bearish, and weigh in on community topics and governance.
-          </p>
+          <PageHeader as="div" className="page-head-inset !pt-0" eyebrow="CIP Sentiment" primary="Sentiment Dashboard." secondary="Vote Bullish or Bearish." lede="Live pricing for every Strategy listing. Vote Bullish or Bearish, and weigh in on community topics and governance." />
         </motion.div>
 
         <section className="space-y-10">

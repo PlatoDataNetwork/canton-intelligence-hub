@@ -350,6 +350,15 @@ html[data-theme=light] *::-webkit-scrollbar-thumb { background: #d2d2ca; border-
 .site-page-head .site-h1 { font-size: clamp(36px, 5.5vw, 64px); margin-top: 14px; text-align: left; }
 .site-page-head .site-p { margin-top: 14px; }
 .site-page-head + .site-sec { padding-top: 20px; }
+/* Shared page header (PageHeader.tsx / legacy pageHead()): the /api standard.
+   Outside `.site` (legacy Terminal views) --s-accent is unset, so fall back to the
+   same brand token it is built from; light theme falls back to heading ink, as `.site` does. */
+.site-page-head .site-eyebrow { color: var(--s-accent, var(--brand-y, #e6ff6a)); }
+html[data-theme=light] .site-page-head .site-eyebrow { color: var(--s-accent, var(--page-heading-foreground)); }
+.site-page-head .site-h1 { text-wrap: balance; }
+/* Inside a Terminal page wrapper that already supplies the side gutter and some top space. */
+.site-page-head.page-head-inset { padding: 28px 0 20px; max-width: none; margin: 0; }
+.site-page-lede, .site-page-head .site-page-lede { margin-top: 16px; max-width: 640px; color: var(--s-dim, var(--muted-foreground)); font-size: 16px; line-height: 1.55; text-wrap: pretty; }
 .site-foot { border-top: 1px solid var(--s-line); }
 .site-foot-in { max-width: 1240px; margin: 0 auto; padding: 40px 24px; display: flex; gap: 24px; justify-content: space-between; flex-wrap: wrap; color: var(--s-ink3); font-size: 13px; }
 .site-foot-in nav { display: flex; flex-wrap: wrap; gap: 20px; }

@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SiteLayout, meta } from "@/components/site/SiteLayout";
+import { PageHeader } from "@/components/site/PageHeader";
 
 export const Route = createFileRoute("/about")({
   head: () => meta("About Canton Signals — Open Intelligence for the Canton Network", "Why Infiniti Markets builds free, sourced intelligence for the Canton Network: the Project Registry, GitHub analytics, Signal Feed, CIPX and research."),
@@ -33,20 +34,17 @@ const TOOLS = [
 function About() {
   return (
     <SiteLayout>
-      <section className="site-page-head">
-        <div className="site-eyebrow">About</div>
-        <h1 className="site-h1" style={{ textAlign: "left" }}>Make the Canton<br /><em>Understandable to Everyone.</em></h1>
-        <p className="site-p">
+      <PageHeader eyebrow="About" primary="Make the Canton" secondary="Understandable to Everyone." lede={<>
           Canton Network connects institutions that would never share a single ledger — and lets them
           transact privately, together. It is quietly becoming the backbone of tokenized finance. Yet for
           most people, it is a black box.
-        </p>
-        <p className="site-p">
+        </>}>
+        <p className="site-page-lede">
           Canton Signals exists to open that box. Owned and published by Infiniti Markets LLC, we combine a
           living registry, code activity, a news feed and long-form research into one place, so builders,
           investors, journalists and newcomers can all start from the same facts.
         </p>
-      </section>
+      </PageHeader>
       <section className="site-sec" style={{ paddingTop: 40 }}>
         <div className="site-eyebrow">What we stand for</div>
         <div className="site-grid">

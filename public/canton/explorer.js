@@ -2,6 +2,8 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
 /* Canton Explorer — live network stats and a searchable, auto-updating feed of
    transfers and updates, read through /api/public/explorer. */
 (function () {
+  /* Shared page header (src/components/site/page-head-html.ts installs window.CantonPageHead). */
+  const pageHead = (o) => window.CantonPageHead ? window.CantonPageHead(o) : '<h1>' + o.primary + '</h1>' + (o.lede ? '<p class="lede">' + o.lede + '</p>' : '');
   const API = '/api/public/explorer';
   let generation = 0, tasks = [], requests = new Set(), loaded = new Set(), observations = {};
   const later = (fn, ms) => { const g = generation; const id = setTimeout(() => { if (alive && g === generation) fn(); }, ms); tasks.push(id); return id; };
@@ -166,7 +168,7 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
       this.destroy(); generation++; loaded = new Set(); observations = {}; hist14 = []; hist6m = null; price = 0; tab = 'transfers';
       esc = e; alive = true; paused = false; rows = []; seen.clear(); filt = ''; selId = null;
       if (!document.getElementById('cxCss')) document.head.insertAdjacentHTML('beforeend', `<style id="cxCss">${CSS}</style>`);
-      view.innerHTML = `<div class="eyebrow">Intelligence</div><h1>Canton Explorer</h1><p class="lede">Live activity on the Canton Network: totals, the last 14 days, and every new transfer and ledger update as it lands.</p>
+      view.innerHTML = `${pageHead({ eyebrow: 'Intelligence', primary: 'Canton Explorer.', secondary: 'Live network activity.', lede: 'Live activity on the Canton Network: totals, the last 14 days, and every new transfer and ledger update as it lands.' })}
       <p class="src" id="cxFresh">Connecting to network…</p><div class="cx-stats" id="cxStats">${'<div class="cx-stat"><small>Loading</small><b>…</b></div>'.repeat(15)}</div>
       <div class="cx-bar" style="margin:0 0 8px"><h3 style="margin:0 auto 0 0">Transactions per day</h3>${[[30, '30D'], [60, '60D'], [90, '90D'], [365, '1Y'], [1825, '5Y']].map(([v, l]) => `<button class="cx-tab" data-span="${v}">${l}</button>`).join('')}</div><div class="cx-spark" id="cxSpark" title="Transactions per day, last 14 days"></div><div class="cx-sparkl" id="cxSparkL"></div>
       <div class="cx-bar"><input id="cxQ" type="search" placeholder="Filter the live feed, or press Enter to search the network (party, update ID, name)" aria-label="Search transactions">

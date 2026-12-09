@@ -7,6 +7,10 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
 const $ = (s, el = document) => el.querySelector(s);
 const view = $('#view'), nav = $('#nav'), tip = $('#tip');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* Shared page header (the /api standard): window.CantonPageHead comes from
+   src/components/site/page-head-html.ts; the fallback keeps a readable header if it is absent. */
+const pageHead = (o) => window.CantonPageHead ? window.CantonPageHead(o)
+  : `<div class="eyebrow">${o.eyebrow?.raw ?? esc(o.eyebrow)}</div><h1>${o.primary?.raw ?? esc(o.primary)}</h1>${o.lede ? `<p class="lede">${o.lede.raw ?? esc(o.lede)}</p>` : ''}`;
 // Old iframe links load these helpers here; the native host already loaded them.
 const imagesReady = window.CantonImages ? Promise.resolve() : new Promise(resolve => {
   const loadImageScript = (name, done) => { const s = document.createElement('script'); s.src = '/canton/' + name; s.onload = done; s.onerror = resolve; document.head.appendChild(s); };
@@ -245,8 +249,7 @@ function overview() {
   const OS = window.__ciOverviewStats || {};
   const capDot = { live: 'good', partial: 'warn', off: '' }, capWord = { live: 'Live', partial: 'Partial', off: 'Not connected' };
   view.innerHTML = `
-  <h1 class="notranslate" translate="no">Canton Signals</h1>
-  <p class="lede">A sourced registry of the Canton Network ecosystem. Every figure below is extracted from a public source on ${esc(R.generated)}; where a source could not be read, the gap is shown instead of a number.</p>
+  ${pageHead({ eyebrow: 'Ecosystem Overview', primary: { raw: '<span class="notranslate" translate="no">Canton Signals.</span>' }, secondary: 'The ecosystem, sourced.', lede: `A sourced registry of the Canton Network ecosystem. Every figure below is extracted from a public source on ${R.generated}; where a source could not be read, the gap is shown instead of a number.` })}
   <div class="card"><div class="kpis kpis-overview">
     <a class="kpi kpi-link" href="#/registry"><b data-overview-projects>${num(R.projects.length + (OS.registryAdditions || 0))}</b><span>Projects in Registry</span></a>
     <a class="kpi kpi-link" href="#/github"><b>${num(G.repos.length)}</b><span>Repositories Tracked</span></a>
@@ -546,7 +549,7 @@ function github() {
   const pairs = Object.entries(shared).sort((a, b) => b[1] - a[1]).slice(0, 12);
   const pend = Object.entries(G.orgs).filter(([, o]) => o.status !== 'ok');
   const prAn = an.filter(r => r.activity && r.activity.prs_opened_90d != null).sort((a, b) => b.activity.prs_opened_90d - a.activity.prs_opened_90d).slice(0, 20);
-  view.innerHTML = `<div class="eyebrow">Developer intelligence</div><h1>GitHub intelligence</h1>
+  view.innerHTML = `${pageHead({ eyebrow: 'Developer intelligence', primary: 'GitHub intelligence.', secondary: 'Canton code, in the open.' })}
   <p class="src">History snapshot ${esc(G.generated || '')}${githubPulled ? ' · GitHub stats last pull ' + esc(githubPulled) : ''}</p>
   <p class="lede">Commit, contributor and release metrics computed from each repository's public git history; stars and descriptions from the GitHub API. A repository belongs to a project only when that project's directory profile links to it or its organisation.</p>
   <div class="tools">${seg(per, PERIODS, 'per')}${seg(state.ghScope, [['all', 'All tracked repositories'], ['canton', 'Canton-referencing + seed orgs']], 'scope')}</div>
@@ -651,8 +654,7 @@ function graph(q) {
       else if (!b.items.length) out += `<text x="${kx}" y="${by + 4}" text-anchor="middle" font-size="11.5" fill="var(--ink2)">None recorded</text>`;
       y += h; }); });
   const opts = [...R.projects].sort((a, b) => a.name.localeCompare(b.name)).map(x => `<option value="${x.id}"${x.id === id ? ' selected' : ''}>${esc(x.name)}</option>`).join('');
-  view.innerHTML = `<div class="eyebrow">Ecosystem MindMap</div><h1>${p ? esc(p.name) : 'The Canton ecosystem'}</h1>
-  <p class="lede">${p ? 'Everything linked to this project on one map. Click any bubble to jump there; click a branch to fold it.' : 'Choose a project from the dropdown, or click any project below to see its own map.'}</p>
+  view.innerHTML = `${pageHead({ eyebrow: 'Ecosystem MindMap', primary: p ? p.name : 'The Canton ecosystem.', secondary: 'One map per project.', lede: p ? 'Everything linked to this project on one map. Click any bubble to jump there; click a branch to fold it.' : 'Choose a project from the dropdown, or click any project below to see its own map.' })}
   <div class="tools"><select id="mmp" aria-label="Choose a project" style="min-width:260px"><option value="">Whole ecosystem</option>${opts}</select>
     ${p ? `<a class="pill" href="#/project/${p.id}">Open profile →</a><a class="pill" href="#/graph">← Whole ecosystem</a>` : ''}</div>
   <div class="card mm2"><div class="mm2-scroll"><svg viewBox="0 0 ${W} ${H}" width="100%" style="min-width:820px;display:block">${out}
@@ -678,8 +680,7 @@ function network(q) {
     return `<a href="${href}"><g data-tip="${esc(tipT)}"><line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="var(--ink2)" stroke-opacity=".55" stroke-width="${n.t === 'p' ? Math.min(3, n.n) : 1}" ${n.t === 'a' ? 'stroke-dasharray="3 4"' : ''}/>
       ${n.t === 'r' ? `<rect x="${x - 6}" y="${y - 6}" width="12" height="12" rx="2" fill="${col}" stroke="#0b0b0c" stroke-width="2"/>` : `<circle cx="${x}" cy="${y}" r="${n.t === 'p' ? 7 : 5}" fill="${col}" stroke="${n.t === 'a' ? '#8a8a94' : '#0b0b0c'}" stroke-width="2"/>`}
       <text x="${x + (right ? 12 : left ? -12 : 0)}" y="${y + (right || left ? 4 : Math.sin(ang) > 0 ? 22 : -14)}" fill="var(--ink2)" font-size="11.5" text-anchor="${right ? 'start' : left ? 'end' : 'middle'}">${esc(n.label.length > 26 ? n.label.slice(0, 25) + '…' : n.label)}</text></g></a>`; }).join('');
-  view.innerHTML = `<div class="eyebrow">Ecosystem relationship graph</div><h1>${esc(p.name)}</h1>
-  <p class="lede">Related projects, attributed repositories and Canton roles around one entity. Every edge is backed by a quoted source below — nothing is inferred from name similarity. Click a project to re-centre.</p>
+  view.innerHTML = `${pageHead({ eyebrow: 'Ecosystem relationship graph', primary: p.name, secondary: 'Every edge sourced.', lede: 'Related projects, attributed repositories and Canton roles around one entity. Every edge is backed by a quoted source below — nothing is inferred from name similarity. Click a project to re-centre.' })}
   <div class="tools"><input type="search" id="gq" list="gl" placeholder="Centre on a project…"><datalist id="gl">${R.projects.map(x => `<option value="${esc(x.name)}">`).join('')}</datalist>
     <a class="pill" href="#/project/${p.id}">Open ${esc(p.name)} profile →</a>
     <span class="src"><i class="dot blue"></i> project &nbsp; <i class="dot" style="border-radius:2px;background:#8a8a94"></i> repository &nbsp; <i class="dot" style="background:none;border:1.5px solid #8a8a94"></i> role / utility</span></div>
@@ -697,8 +698,7 @@ function adoption() {
   const opt = (v, l, cur) => `<option value="${esc(v)}"${v === cur ? ' selected' : ''}>${esc(l)}</option>`;
   const match = p => (!A.cat || (p.categories || []).includes(A.cat)) && (!A.stage || p.adoption.stage === A.stage) && (!A.util || (p.utilities || []).includes(A.util)) && (!A.verif || p.verification === A.verif) && (A.news !== 'with' || p.adoption.news_mentions > 0) && (A.news !== 'none' || !p.adoption.news_mentions) && (!A.q || p.name.toLowerCase().includes(A.q.toLowerCase()));
   const fs = 'flex:1 1 150px;min-width:140px;width:auto;margin:0';
-  view.innerHTML = `<div class="eyebrow">Institutional adoption index</div><h1>Adoption evidence ladder</h1>
-  <p class="lede dv-lede">Each project is placed at the highest stage for which a sentence exists in the official directory or canton.network news. Stages are assigned by published keyword rules and quote the sentence that triggered them.</p>
+  view.innerHTML = `${pageHead({ eyebrow: 'Institutional adoption index', primary: 'Adoption evidence', secondary: 'ladder.', lede: 'Each project is placed at the highest stage for which a sentence exists in the official directory or canton.network news. Stages are assigned by published keyword rules and quote the sentence that triggered them.' })}
   <div class="note"><b>Read this as “what has been claimed”, not “what is true”.</b><p>No transaction volume, deployment or commercial activity is independently verified in this build, and no on-chain data is connected. A “production” or “volume” stage means a source used that language about the project.</p></div>
   <div class="card adopt-filters" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
     <input id="aq" type="search" placeholder="Search projects" aria-label="Search projects" value="${esc(A.q)}" style="${fs};flex-basis:200px">
@@ -778,8 +778,7 @@ function divergence() {
   const gapTag = g => g == null ? ['No public code', ''] : g >= 25 ? ['Visibility ahead of build', 'warn'] : g <= -25 ? ['Build ahead of visibility', 'blue'] : ['Aligned', 'good'];
   const tip = (h, b) => esc(`<b>${h}</b><br><span>${b}</span>`);
   const ins = (t, v, s, tp) => `<div class="kpi"${tp ? ` data-tip="${tip(t, tp)}"` : ''}><b>${v}</b><span>${t}</span>${s ? `<small>${s}</small>` : ''}</div>`;
-  view.innerHTML = `<div class="eyebrow">Analysis</div><h1>Divergence Monitor</h1>
-  <p class="lede dv-lede">Two composite indices, each a percentile against every active Canton project: <b>Visibility</b> (news volume, news freshness, adoption stage) and <b>Build</b> (developer momentum, contributors, commits, releases, commit freshness). The gap between them shows who is louder than they build — and who builds more than they say.</p>
+  view.innerHTML = `${pageHead({ eyebrow: 'Analysis', primary: 'Divergence Monitor.', secondary: 'Visibility against build.', lede: { raw: `Two composite indices, each a percentile against every active Canton project: <b>Visibility</b> (news volume, news freshness, adoption stage) and <b>Build</b> (developer momentum, contributors, commits, releases, commit freshness). The gap between them shows who is louder than they build — and who builds more than they say.` } })}
   <div class="note"><b>Percentiles, not verdicts.</b><p>Indices rank projects against each other using public sources only (canton.network news, the official directory and linked GitHub repositories). Private repositories, social media and on-chain activity are not measured, so a gap is a research prompt, not evidence of performance or misconduct.</p></div>
   <div class="kpis">${ins('Projects scored', scored.length, `${base.length - scored.length} more have visibility only`, 'Projects with at least one linked public GitHub repository, so both a Visibility and a Build index can be computed. The rest have news or an adoption stage but no public code.')}${ins('Visibility ahead', louder.length, 'gap of 25+ points', 'Count of projects whose Visibility index exceeds their Build index by 25 percentile points or more (Gap = Visibility − Build ≥ 25).')}${ins('Build ahead', builders.length, 'gap of 25+ points', 'Count of projects whose Build index exceeds their Visibility index by 25 points or more (Gap ≤ −25).')}${ins('Aligned', aligned.length, 'within 25 points', 'Projects whose two indices are within 25 percentile points of each other.')}${louder[0] ? ins('Largest visibility lead', esc(louder[0].p.name), `+${r0(louder[0].gap)} pts`, 'The scored project with the highest positive Gap: its news and adoption percentiles sit furthest above its engineering percentiles.') : ''}${builders[0] ? ins('Largest build lead', esc(builders[0].p.name), `${r0(builders[0].gap)} pts`, 'The scored project with the most negative Gap: its engineering percentiles sit furthest above its public visibility.') : ''}</div>
   <div class="grid g2">
@@ -847,8 +846,7 @@ function community() {
   const handle = u => { const m = String(u || '').match(/(?:x|twitter)\.com\/(?:#!\/)?@?([A-Za-z0-9_]{1,15})/i); return m && !/^(intent|share|home|i)$/i.test(m[1]) ? m[1].toLowerCase() : null; };
   const pct = (arr, v) => arr.length ? Math.round(100 * (arr.filter(x => x < v).length + .5 * arr.filter(x => x === v).length) / arr.length) : 0;
   const SEG = { amplified: ['Amplified', 'Social channels and public code — talking and building in the open.'], broadcast: ['Broadcasters', 'Social channels but no public code linked — narrative ahead of visible engineering.'], quiet: ['Quiet builders', 'Public code but no social channel — building without a megaphone.'], dark: ['Dark', 'Neither social channels nor public code linked from any directory.'] };
-  view.innerHTML = `<div class="eyebrow">Community intelligence</div><h1>Canton Social Pulse</h1>
-  <p class="lede dv-lede">The whole ecosystem seen through its social footprint: every channel each of the ${R.projects.length} registry companies publishes, cross-read against Canton Signal Feed activity, public code and the Canton Forum.</p>
+  view.innerHTML = `${pageHead({ eyebrow: 'Community intelligence', primary: 'Canton Social Pulse.', secondary: 'Every channel, cross-read.', lede: `The whole ecosystem seen through its social footprint: every channel each of the ${R.projects.length} registry companies publishes, cross-read against Canton Signal Feed activity, public code and the Canton Forum.` })}
   <div class="card" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
     <input id="cq" type="search" placeholder="Search companies" aria-label="Search companies" value="${esc(C.q)}" style="flex:1;min-width:160px">
     <select id="ccat" aria-label="Filter by category">${opt('', 'All categories', C.cat)}${cats.map(c => opt(c, c, C.cat)).join('')}</select>
@@ -940,8 +938,7 @@ function coverage() {
   if (!INF_SRC) fetch('/canton/data/infiniti-sources.json').then(r => r.json()).then(d => { INF_SRC = d; if (document.getElementById('sq')) coverage(); }).catch(() => {});
   const c = R.coverage, lc = {}; R.projects.forEach(p => p.links.forEach(l => lc[l.status] = (lc[l.status] || 0) + 1));
   const SRC = { official: 'canton.network/ecosystem (all pages)', wiki: 'canton.wiki/projects + profiles', official_news: 'canton.network news, press, blog', forum: 'forum.canton.network statistics' };
-  view.innerHTML = `<div class="eyebrow">Provenance</div><h1>Sources & crawl coverage</h1>
-  <p class="lede">What was fetched, what was not, and why. robots.txt is honoured, each host is hit at most once a second, and no access control is bypassed.</p>
+  view.innerHTML = `${pageHead({ eyebrow: 'Provenance', primary: 'Sources & crawl coverage.', secondary: 'What was fetched, and why.', lede: 'What was fetched, what was not, and why. robots.txt is honoured, each host is hit at most once a second, and no access control is bypassed.' })}
   <div class="card" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
     <input id="sq" type="search" placeholder="Search sources, organisations, projects, URLs" aria-label="Search sources" style="flex:1;min-width:200px">
     <select id="ssec" aria-label="Filter by section"><option value="">All sections</option><option value="crawl">Crawl coverage</option><option value="records">Records</option><option value="links">Link checks</option><option value="pending">Not yet providing data</option><option value="github">GitHub organisations</option><option value="infiniti">Infiniti feed sources</option><option value="failures">Crawl failures</option></select>
@@ -981,7 +978,7 @@ function coverage() {
 }
 
 function method() {
-  view.innerHTML = `<div class="eyebrow">Provenance</div><h1>Methodology</h1><p class="lede">How records are merged, attributed, scored and staged. Version ${esc(G.method)}.</p>
+  view.innerHTML = `${pageHead({ eyebrow: 'Provenance', primary: 'Methodology.', secondary: 'How the records are built.', lede: `How records are merged, attributed, scored and staged. Version ${G.method}.` })}
   <div class="card"><h2>Developer Momentum Score (0–100)</h2><div class="comp" style="margin:12px 0">${Object.entries(G.weights).map(([k, w]) => `<div>${COMP_LABEL[k]}</div><div class="t"><i style="width:${w * 4}%"></i></div><div class="mono" style="text-align:right">${w}%</div>`).join('')}</div>
     <dl class="kv"><dt>Activity</dt><dd>Human commits in 90 days on a log scale (ceiling 300 for software, 80 for docs, 60 for examples), blended 75/25 with the change against the prior 90 days.</dd>
     <dt>Contributors</dt><dd>Mean of: distinct authors in 90 days (log scale, ceiling 20), share of last quarter's authors who returned, and one minus the top author's share of the year's commits.</dd>
@@ -1241,7 +1238,7 @@ function search(q) {
   const url = ch => { const o = { q: raw, type: F.type, cat: F.cat, git: F.git, field: F.field, sort: F.sort, kind: F.kind, exact: F.exact ? '1' : '', ...ch }; const u = new URLSearchParams(); Object.entries(o).forEach(([k, v]) => { if (v && !(k === 'type' && v === 'all') && !(k === 'field' && v === 'any') && !(k === 'sort' && v === 'rel')) u.set(k, v); }); return '#/search?' + u; };
   const opt = (v, l, cur) => `<option value="${esc(v)}"${v === cur ? ' selected' : ''}>${esc(l)}</option>`;
   const active = [F.cat && ['cat', F.cat], F.git && ['git', F.git === 'yes' ? 'Git connected' : 'No Git data'], F.kind && ['kind', String(F.kind).replace('_', ' ')], F.field === 'name' && ['field', 'Titles only'], F.exact && ['exact', 'Exact phrase']].filter(Boolean);
-  view.innerHTML = `<div class="eyebrow">Search</div><h1>${raw ? `Results for “${esc(raw)}”` : 'Search'}</h1>
+  view.innerHTML = `${pageHead({ eyebrow: 'Search', primary: raw ? `Results for “${raw}”` : 'Search Canton Signals.', secondary: raw ? null : 'Projects, code, research, news.' })}
   <form class="search-page" role="search" id="srchForm"><input name="q" type="search" value="${esc(raw)}" placeholder="Search projects, repositories, research, news and pages" autofocus><button class="action-btn primary">Search</button></form>
   <div class="srch-tabs" role="tablist" id="srchTabs"></div>
   <div class="srch-layout">

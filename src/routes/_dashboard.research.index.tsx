@@ -31,5 +31,5 @@ export const Route = createFileRoute("/_dashboard/research/")({
 
 function ResearchPage() {
   const { data } = useSuspenseQuery(researchQuery);
-  return <ResearchArchive items={data} title="Canton Research." footDate={false} card="feed" footLabel="Canton Signals" stampTop />;
+  return <ResearchArchive items={data} eyebrow="Canton Signals · Research" title="Canton Research." secondary="Long-form and sourced." lede="Long-form research on the Canton Network, institutional tokenization and real-world assets." footDate={false} card="feed" footLabel="Canton Signals" stampTop />;
 }

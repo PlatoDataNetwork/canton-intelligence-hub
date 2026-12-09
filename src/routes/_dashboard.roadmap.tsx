@@ -3,6 +3,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { AS_OF, MILESTONES, STATUS, THEMES, type Milestone, type Status, type Theme } from "@/roadmap/roadmap-data";
 import "@/roadmap/roadmap.css";
 import { Input } from "@/components/ui/input";
+import { PageHeader } from "@/components/site/PageHeader";
 
 const T = "Canton Network Roadmap — CantonSignals";
 const D = "Interactive Canton Network roadmap: protocol upgrades, CIPs, Canton Coin rewards and institutional milestones with status and sources.";
@@ -81,11 +82,7 @@ function RoadmapPage() {
   return (
     <div className="rm">
       <header className="rm-head">
-        <div>
-          <p className="rm-eyebrow">Canton Network · Roadmap</p>
-          <h1>From announcement to always-on upgrades</h1>
-          <p className="rm-lede">Protocol releases, governance votes, Canton Coin reward changes and institutional milestones on one zoomable timeline. Every item links to its public source; in-progress and planned items are published targets, not confirmations.</p>
-        </div>
+        <PageHeader as="div" className="page-head-inset" eyebrow="Canton Network · Roadmap" primary="From announcement" secondary="to always-on upgrades." lede="Protocol releases, governance votes, Canton Coin reward changes and institutional milestones on one zoomable timeline. Every item links to its public source; in-progress and planned items are published targets, not confirmations." />
         <div className="rm-totals">{totals.map(([s, n]) => <div key={s} className={`rm-total s-${s}`}><b>{n}</b><span>{STATUS[s]}</span></div>)}</div>
       </header>
 

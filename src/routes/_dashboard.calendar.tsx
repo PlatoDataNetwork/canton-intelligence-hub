@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import { createFileRoute } from "@tanstack/react-router";
+import "@/components/site/page-head-html";
 
 type Cal = { render: (o: { view: HTMLElement; esc: (s: unknown) => string }) => Promise<void>; destroy: () => void };
 declare global { interface Window { CantonCalendar?: Cal } }
@@ -13,7 +14,7 @@ function loadCalendar() {
     css.rel = "stylesheet"; css.href = "/canton/calendar.css?v=3";
     document.head.appendChild(css);
     const s = document.createElement("script");
-    s.src = "/canton/calendar.js?v=5"; s.onload = () => resolve(); s.onerror = () => { loading = null; reject(new Error("load")); };
+    s.src = "/canton/calendar.js?v=6"; s.onload = () => resolve(); s.onerror = () => { loading = null; reject(new Error("load")); };
     document.body.appendChild(s);
   });
   return loading;

@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SiteLayout, meta } from "@/components/site/SiteLayout";
+import { PageHeader } from "@/components/site/PageHeader";
 
 export const Route = createFileRoute("/proposal")({
   head: () =>
@@ -115,17 +116,7 @@ const RATIONALE = [
 function Proposal() {
   return (
     <SiteLayout>
-      <section className="site-page-head">
-        <div className="site-eyebrow">Development Fund Proposal</div>
-        <h1 className="site-h1" style={{ textAlign: "left" }}>
-          Infiniti Markets<br />
-          <em>Open intelligence for Canton.</em>
-        </h1>
-        <p className="site-p">
-          Our answers to each section of the Canton Development Fund proposal template. Items marked
-          "Proposed" are suggestions to confirm before submission.
-        </p>
-      </section>
+      <PageHeader eyebrow="Development Fund Proposal" primary="Infiniti Markets" secondary="Open intelligence for Canton." lede={'Our answers to each section of the Canton Development Fund proposal template. Items marked "Proposed" are suggestions to confirm before submission.'} />
 
       <section className="site-sec" style={{ paddingTop: 20 }}>
         <div className="site-list">

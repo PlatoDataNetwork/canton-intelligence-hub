@@ -6,6 +6,7 @@ import { feedSlug } from "@/lib/feed-slug";
 import { KIND, fmt, type IntelItem } from "@/components/site/IntelStoryContent";
 import SNAPSHOT from "@/lib/published-intel-snapshot";
 import { mergeFeedItems, watchFeedItems } from "@/lib/feed-refresh";
+import { PageHeader } from "@/components/site/PageHeader";
 
 export const Route = createFileRoute("/blog")({
   head: () => meta("Canton Signals Blog — Canton Network News and Briefings", "Every Canton Signals article and briefing in one place: Canton Network news, registry-company updates and sourced briefings."),
@@ -32,10 +33,8 @@ function Blog() {
   const go = (n: number) => { setPage(n); window.scrollTo({ top: 0, behavior: "smooth" }); };
   return (
     <SiteLayout>
+      <PageHeader eyebrow="Blog" primary="Canton Signals Blog." secondary="Articles and briefings." lede={`Every article and briefing from Canton Signals, newest first. ${filtered.length.toLocaleString()} articles.`} />
       <section className="site-sec">
-        <div className="site-eyebrow">Blog</div>
-        <h1 className="site-h1" style={{ textAlign: "left" }}>Canton Signals Blog.</h1>
-        <p className="site-p">Every article and briefing from Canton Signals, newest first. {filtered.length.toLocaleString()} articles.</p>
         <div style={{ maxWidth: 480, margin: "24px 0 28px" }}><Input type="search" placeholder="Search articles" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search articles" /></div>
         <h2 className="sr-only">Latest Canton Signals articles</h2>
         <div className="blog-grid">

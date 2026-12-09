@@ -21,7 +21,7 @@ export function IntelList() {
   const slugs = useMemo(() => new Map(items.map((i) => [i.id, feedSlug(i.title)])), [items]);
   return (
     <section className="app-intel">
-      <ResearchArchive items={docs} title="Canton Signals." lede="The latest from Canton companies, their websites and their public code." head="INTELLIGENCE ARCHIVE" storageKey="app-intel-view" card="feed" feedCols={4} footLabel="Canton Signals" hrefFor={(x) => `/intelligence/${slugs.get(x.id)}`} />
+      <ResearchArchive items={docs} eyebrow="Intelligence Archive" title="Canton Signals." secondary="What companies shipped." lede="The latest from Canton companies, their websites and their public code." head="INTELLIGENCE ARCHIVE" storageKey="app-intel-view" card="feed" feedCols={4} footLabel="Canton Signals" hrefFor={(x) => `/intelligence/${slugs.get(x.id)}`} />
     </section>
   );
 }

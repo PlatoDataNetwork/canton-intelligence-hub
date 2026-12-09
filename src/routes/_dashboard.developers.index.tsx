@@ -7,6 +7,7 @@ import "@/developers/developers.css";
 import { KitSelect } from "@/components/ui/kit-select";
 import { Input } from "@/components/ui/input";
 import { GithubRefresh } from "@/components/dashboard/GithubRefresh";
+import { PageHeader } from "@/components/site/PageHeader";
 
 const T = "Canton Developers — every contributor across Canton GitHub — CantonSignals";
 const D = "Directory of developers committing to Canton Network repositories on GitHub, ranked by commits, recent activity and repositories.";
@@ -39,9 +40,9 @@ function DevelopersPage() {
   const totalCommits = useMemo(() => data.developers.reduce((s, d) => s + d.commits, 0), [data]);
 
   return <div className="dv">
-    <header className="dv-head"><p className="dv-eyebrow">Canton GitHub · {Object.keys(data.repos).length} repositories analysed</p><h1>Developers</h1>
+    <PageHeader as="header" className="page-head-inset dv-head" eyebrow={`Canton GitHub · ${Object.keys(data.repos).length} repositories analysed`} primary="Canton Developers." secondary="One profile per person." lede="Every developer identified in the commit history of the Canton repositories we track, merged across repositories into one profile.">
       <GithubRefresh refresh={async () => { const result = await refetch(); if (result.error || !result.data?.pulled) throw new Error("Refresh unavailable"); }} />
-      <p className="dv-lede">Every developer identified in the commit history of the Canton repositories we track, merged across repositories into one profile.</p></header>
+    </PageHeader>
     <section className="dv-kpis">
       <div><span>Developers</span><b>{data.developers.length.toLocaleString()}</b></div>
       <div><span>Active last 90 days</span><b>{activeCount.toLocaleString()}</b></div>

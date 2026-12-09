@@ -4,6 +4,7 @@ import { PROGRAMS, CATEGORIES, isLive } from "@/rewards/programs";
 import { ProgramCard } from "@/rewards/ProgramCard";
 import { useSaved } from "@/rewards/useSaved";
 import "./rewards.css";
+import { PageHeader } from "@/components/site/PageHeader";
 
 // Rewards marketplace board, rendered inside the /app dashboard (no own sidebar).
 const ICONS: Record<string, typeof Layers> = { All: Layers, "Learn & Earn": BookOpen, Community: Users, "On-Chain": Network, Rewards: Code2 };
@@ -38,10 +39,7 @@ export function RewardsBoard() {
     <div className="rwa rwa-embed">
       <div className="rw">
         <section className="rw-hero">
-          <div className="rw-eyebrow">Infiniti Rewards</div>
-          <h1>Infiniti Rewards</h1>
-          <h2>Discover. Participate. Earn.</h2>
-          <p>Explore reward campaigns from companies building on the Canton Network. Flip any card for its reward summary, then go straight to the official program.</p>
+          <PageHeader as="div" className="page-head-inset" eyebrow="Canton ecosystem rewards" primary="Infiniti Rewards." secondary="Discover. Participate. Earn." lede="Explore reward campaigns from companies building on the Canton Network. Flip any card for its reward summary, then go straight to the official program." />
           <div className="rw-actions">
             <a href="#programs" className="rw-btn primary">Explore Programs <ArrowRight size={17} /></a>
             <a href="#watchlist" className="rw-btn">My Watchlist ({savedCount})</a>

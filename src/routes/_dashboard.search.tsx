@@ -4,6 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import { algoliaSearch, loadRegistry, localSearch, PAGES, type Filters, type Hit, type Results } from "@/components/dashboard/search-data";
 import { KitSelect } from "@/components/ui/kit-select";
 import { Input } from "@/components/ui/input";
+import { PageHeader } from "@/components/site/PageHeader";
 
 const str = (v: unknown) => (typeof v === "string" ? v : "");
 type S = { q?: string; type?: string; cat?: string; git?: string; field?: string; sort?: string; kind?: string; exact?: string };
@@ -75,8 +76,7 @@ function SearchPage() {
 
   return (
     <main>
-      <div className="eyebrow">Search</div>
-      <h1>{F.q ? `Results for “${F.q}”` : "Search"}</h1>
+      <PageHeader as="header" className="page-head-inset" eyebrow="Search" primary={F.q ? `Results for “${F.q}”` : "Search Canton Signals."} secondary={F.q ? undefined : "Projects, code, research, news."} />
       <form className="search-page" role="search" onSubmit={(e) => { e.preventDefault(); set({ q: draft.trim() }); }}>
         <Input name="q" type="search" value={draft} onChange={(e) => setDraft(e.target.value)} placeholder="Search projects, repositories, research, news and pages" />
         <button className="action-btn primary">Search</button>

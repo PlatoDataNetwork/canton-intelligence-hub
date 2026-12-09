@@ -8,6 +8,7 @@ import { GeoTab } from "./GeoTab";
 import { GeoSummary } from "./GeoSummary";
 import { AiPlatformIcon, AiPlatformName, aiPlatformName } from "./AiPlatformIcon";
 import "./seo.css";
+import { PageHeader } from "@/components/site/PageHeader";
 
 const eng = aiPlatformName;
 const n = (v: any) => (typeof v === "number" ? v.toLocaleString("en-US") : "—");
@@ -69,7 +70,7 @@ export function SeoPage() {
     finally { setBusy(false); }
   };
   return <div className="seo">
-    <h1>Network Analytics</h1>
+    <PageHeader as="header" className="page-head-inset" eyebrow="Terminal · Analytics" primary="Network Analytics." secondary="How AI and search see us." />
     <div className="seo-sub">How AI assistants and search engines see {d?.workspace?.url ?? "canton.w3ai.io"} · Data from Botric{d ? ` · updated ${new Date(d.fetchedAt).toLocaleString("en-US")}` : ""}
       {" "}<button type="button" className="seo-refresh" onClick={refresh} disabled={busy}>{busy ? "Refreshing…" : "Refresh now"}</button>
       {note && <span className="seo-refresh-note" role="status"> {note}</span>}</div>

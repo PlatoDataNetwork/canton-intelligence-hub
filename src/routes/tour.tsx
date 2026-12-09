@@ -8,6 +8,7 @@ import { zipStore } from "@/tour/zip-store";
 import "@/tour/tour.css";
 import { getTourUrls } from "@/tour/tour-urls.functions";
 import { KitSelect } from "@/components/ui/kit-select";
+import { PageHeader } from "@/components/site/PageHeader";
 
 type Shot = { section: string; page: string; route: string; part: string; n: number; of: number; src: string; thumb: string; file: string; kind: string; h: number };
 const ALL = SHOTS as Shot[];
@@ -140,18 +141,11 @@ function Viewer({ pass }: { pass: string }) {
 
   return (
     <SiteLayout>
-      <section className="site-page-head">
-        <div className="site-eyebrow">Brand · Site tour</div>
-        <h1 className="site-h1" style={{ textAlign: "left" }}>
-          Every page,<br />
-          <em>ready for the cut.</em>
-        </h1>
-        <p className="site-p">
+      <PageHeader eyebrow="Brand · Site tour" primary="Every page," secondary="ready for the cut." lede={<>
           {ALL.length - removed.size} screenshots of the Canton Signals website and dashboard at 1920 wide: single screens in scroll
           order, plus one full-page image of every screen from top to bottom. Browse them here, download a
           single image, or take a set as a zip.
-        </p>
-      </section>
+        </>} />
 
       <section className="site-sec tour">
         <div className="tour-bar">

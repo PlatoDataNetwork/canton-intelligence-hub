@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { ExternalLink, Github, Landmark, MessageSquare, Search } from 'lucide-react';
+import { ExternalLink, Github, MessageSquare, Search } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { KitSelect } from '@/components/ui/kit-select';
@@ -9,6 +9,7 @@ import { useObservation } from '@/validators/use-observation';
 import { amount, compactAmount, filterTopics, githubLinks, type FundSummary, type GrantPage, type Topic } from './data';
 import '@/validators/validators.css';
 import './devfund.css';
+import { PageHeader } from "@/components/site/PageHeader";
 
 export function DevFundPage() {
   const [tab,setTab] = useState('sigs');
@@ -26,7 +27,7 @@ export function DevFundPage() {
     try { const r=await fetch(`/api/public/explorer?p=dev-fund/grants&limit=100&cursor_id=${next}&direction=next`,{signal:AbortSignal.timeout(12000)}); if(!r.ok)throw new Error(); const page=await r.json() as GrantPage;setExtra(prev=>[...prev,...page.events]);setCursor(page.pagination.has_next?page.pagination.next_cursor_id??null:-1); }
     catch {setError('Lighthouse could not load more grant events. Existing observations remain visible.');} finally{setBusy(false);}
   };
-  return <div className="vx df"><header className="vx-head"><div><p className="vx-eyebrow"><Landmark size={16}/> Canton ecosystem funding</p><h1>Dev Fund</h1><p className="vx-lede">Follow the funding ledger, explore builder proposals and connect with Canton’s Special Interest Groups.</p></div><Button asChild variant="outline"><a href="https://guide.canton.foundation" target="_blank" rel="noreferrer">Foundation guide <ExternalLink size={16}/></a></Button></header>
+  return <div className="vx df"><header className="vx-head"><PageHeader as="div" className="page-head-inset" eyebrow="Canton ecosystem funding" primary="Canton Dev Fund." secondary="Grants, proposals and SIGs." lede="Follow the funding ledger, explore builder proposals and connect with Canton’s Special Interest Groups." /><Button asChild variant="outline"><a href="https://guide.canton.foundation" target="_blank" rel="noreferrer">Foundation guide <ExternalLink size={16}/></a></Button></header>
     <p className="vx-src">MainNet fund ledger · {summary.stale?'Dated snapshot':'Observed'} {new Date(summary.at).toISOString().slice(0,16).replace('T',' ')} UTC · Forum catalog captured {new Date(forum.capturedAt).toISOString().slice(0,16).replace('T',' ')} UTC</p>
     <section className="df-kpis">{[['Development fund',summary.data.total_dev_fund_amount,'CC · provider-reported fund amount'],['Allocated',summary.data.total_allocated_amount,'CC · provider-reported allocations'],['Minted',summary.data.total_minted_amount,'CC · provider-reported minted rewards'],['Beneficiaries',summary.data.total_beneficiaries,'On-chain recipient parties']].map(([label,n,note])=><div className="vx-kpi" key={String(label)}><span>{label}</span><b>{compactAmount(n as string|number)}</b><em>{note}</em></div>)}</section>
     <section className="df-context"><div><h2>From conversation to contribution</h2><p>Special Interest Groups (SIGs) bring builders and domain experts together to discuss Canton proposals. A forum discussion is not proof of funding approval; confirmed ledger activity appears separately under Grants.</p></div><div className="df-context-stats"><b>{forum.groups.length}<span>SIGs</span></b><b>{forum.topics.length}<span>Discussions</span></b><b>{forum.topics.filter(t=>t.github.length).length}<span>With GitHub evidence</span></b></div></section>

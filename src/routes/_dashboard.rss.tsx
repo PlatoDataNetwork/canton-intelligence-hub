@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Check, Copy, Rss } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { PageHeader } from "@/components/site/PageHeader";
 
 const FEED = "https://canton.w3ai.io/rss.xml";
 const T = "RSS Feed — Canton Signals Signal Feed";
@@ -29,11 +30,10 @@ function RssPage() {
   const copy = () => { void navigator.clipboard.writeText(FEED); setCopied(true); setTimeout(() => setCopied(false), 1500); };
   const readers = [["Feedly", `https://feedly.com/i/subscription/feed/${encodeURIComponent(FEED)}`], ["Inoreader", `https://www.inoreader.com/?add_feed=${encodeURIComponent(FEED)}`], ["NewsBlur", `https://www.newsblur.com/?url=${encodeURIComponent(FEED)}`]] as const;
   return (
-    <div className="mx-auto max-w-5xl py-6">
+    <div className="mx-auto max-w-5xl pb-6">
+      <PageHeader as="header" className="page-head-inset" eyebrow="Canton Signals · RSS" primary="Canton Signals RSS." secondary="Straight to your reader." lede="Every new Signal and Infiniti Briefing, straight to your reader. Free, no key needed, updated every 15 minutes." />
       <section className="rounded-xl border border-border bg-card p-6 md:p-8">
-        <div className="flex items-center gap-3"><span className="grid size-11 place-items-center rounded-lg border border-primary text-primary"><Rss size={22} /></span><h1 className="text-3xl font-bold tracking-tight">Canton Signals RSS</h1></div>
-        <p className="mt-3 max-w-2xl text-muted-foreground">Every new Signal and Infiniti Briefing, straight to your reader. Free, no key needed, updated every 15 minutes.</p>
-        <div className="mt-5 flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <code className="flex-1 min-w-64 rounded-md border border-border bg-background px-3 py-2 text-sm">{FEED}</code>
           <Button onClick={copy}>{copied ? <Check /> : <Copy />}{copied ? "Copied" : "Copy feed URL"}</Button>
           <Button variant="outline" asChild><a href="/rss.xml" target="_blank" rel="noreferrer">Open XML</a></Button>

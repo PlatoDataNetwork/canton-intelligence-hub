@@ -20,6 +20,7 @@ import { IntelScoreDetails } from "@/components/site/IntelScoreDetails";
 import SNAPSHOT from "@/lib/published-intel-snapshot";
 import { mergeFeedItems, watchFeedItems } from "@/lib/feed-refresh";
 import "@/components/site/intelligence.css";
+import { PageHeader } from "@/components/site/PageHeader";
 
 type Item = { id: string; url: string; title: string; description: string | null; host: string | null; source_type: string; published_at: string | null; fetched_at: string | null };
 const KIND: Record<string, string> = { github: "GitHub", muse: "Briefing", search: "Feed", site: "Website", web: "Website" };
@@ -145,11 +146,7 @@ export function IntelligencePage({ app = false }: { app?: boolean }) {
     <Shell app={app}>
       <div className={`intel${app ? "" : " intel-research-cards"}`}>
         <header className="intel-head">
-          <div>
-            <div className="site-eyebrow">Intelligence Archive</div>
-            <h1 className="intel-h1">Canton Signal <em>Intelligence.</em></h1>
-            <p className="intel-sub">What Canton companies shipped, said and published.</p>
-          </div>
+          <PageHeader as="div" className="page-head-inset" eyebrow="Intelligence Archive" primary="Canton Signal" secondary="Intelligence." lede="What Canton companies shipped, said and published." />
           <div className="intel-stats">
             <div><b>{items.length}</b><span>Signals</span></div>
             <div><b>{hostCounts.length}</b><span>Sources</span></div>

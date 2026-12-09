@@ -11,6 +11,7 @@ import { Badge } from "@/sip/components/ui/badge";
 import { Button } from "@/sip/components/ui/button";
 import { readCipFeedCache } from "@/cip-protocol/useCipIndexFeed";
 import { requestCipIndex } from '@/cip-protocol/cip-feed-request';
+import { PageHeader } from "@/components/site/PageHeader";
 
 const fmt = (n, d = 2) => (n == null || !isFinite(n) ? "—" : n.toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d }));
 const usd = (n) => (n == null ? "—" : n >= 1e9 ? `$${fmt(n / 1e9)}B` : n >= 1e6 ? `$${fmt(n / 1e6)}M` : n >= 1e3 ? `$${fmt(n / 1e3)}K` : `$${fmt(n)}`);
@@ -106,11 +107,7 @@ export default function CantonSipIndex() {
           <div className="relative mx-auto max-w-7xl px-4 pb-12 pt-28 sm:px-6 sm:pb-16 sm:pt-32">
             <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="grid gap-10 lg:grid-cols-[1.1fr_1fr] lg:items-end">
               <div>
-                <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-primary"><Activity className="h-3.5 w-3.5" />Canton Index Protocol</div>
-                <h1 className="mt-3 text-4xl font-bold leading-tight text-foreground sm:text-5xl">The Index For<br /><span className="whitespace-nowrap text-primary">The Canton Economy.</span></h1>
-                <p className="mt-4 max-w-xl text-base text-muted-foreground">
-                  CIP anchors 50% in Canton Coin (CC) and splits the other 50% equally across every publicly traded token in the Canton ecosystem that passes the daily liquidity screen — one ticker for the whole Canton token stack.
-                </p>
+                <PageHeader as="div" className="page-head-inset !pt-0" eyebrow="Canton Index Protocol" primary="The Index For" secondary="The Canton Economy." lede="CIP anchors 50% in Canton Coin (CC) and splits the other 50% equally across every publicly traded token in the Canton ecosystem that passes the daily liquidity screen — one ticker for the whole Canton token stack." />
                 <div className="mt-6 flex flex-wrap gap-3">
                   <Button asChild size="lg" className="gap-2"><a href="/old-index">Classic index view <ArrowRight className="h-4 w-4" /></a></Button>
                   <Button asChild size="lg" variant="outline"><a href="/cipx-index">How CIP works</a></Button>

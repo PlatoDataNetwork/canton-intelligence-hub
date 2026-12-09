@@ -4,6 +4,7 @@ import { fitClampedText } from "@/lib/fit-lines";
 import { LogoImage } from '@/components/LogoImage';
 import { KitSelect } from "@/components/ui/kit-select";
 import { Input } from "@/components/ui/input";
+import { PageHeader } from "@/components/site/PageHeader";
 
 /** One company: its Registry record joined with its published Showcase article. */
 export type ShowcaseItem = {
@@ -109,9 +110,7 @@ export function ShowcaseBrowser({ items, total }: { items: ShowcaseItem[]; total
   return (
     <main className="sc">
       <div className="sc-intro">
-        <div className="eyebrow">Company Showcases</div>
-        <h1 className="sc-title">Canton Showcase.</h1>
-        <p className="sc-lede">Every company building on the Canton Network, profiled from its own website and directory listing.</p>
+        <PageHeader as="header" className="page-head-inset" eyebrow="Company Showcases" primary="Canton Showcase." secondary="Every company, profiled." lede="Every company building on the Canton Network, profiled from its own website and directory listing." />
         <div className="sc-stats">
           <span><b>{num(items.length)}</b> companies profiled</span>
           <span><b>{num(sectors.length)}</b> sectors</span>
