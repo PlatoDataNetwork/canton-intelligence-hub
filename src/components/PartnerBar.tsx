@@ -9,7 +9,7 @@ import { LANGUAGES } from "@/lib/languages";
 import { MarketAlertsBell } from "@/components/dashboard/MarketAlertsBell";
 import { HeaderSearch } from "@/components/site/HeaderSearch";
 import { IntroVideoOverlay } from "@/components/site/IntroVideo";
-import { SignalsIcon, IndexIcon, ShowcaseIcon, RegistryIcon, MediaIcon } from "@/components/site/header-icons";
+import { SignalsIcon, IndexIcon, ShowcaseIcon, RegistryIcon, MediaIcon, TabletExtraLinks } from "@/components/site/header-icons";
 import { MOBILE_HEADER_ACTIONS } from "@/components/mobile/mobile-navigation";
 
 const CSS = `
@@ -262,6 +262,7 @@ export function PartnerBar() {
         <a href="/index" className="pb-btn" data-tablet-action="" aria-label="CIPX Index" title="CIPX Index">{IndexIcon}</a>
         <a href="/showcase" className="pb-btn" data-tablet-action="" aria-label="Company Showcase" title="Company Showcase">{ShowcaseIcon}</a>
         <a href="/registry" className="pb-btn" data-tablet-action="" aria-label="Project Registry" title="Project Registry">{RegistryIcon}</a>
+        <TabletExtraLinks className="pb-btn" />
         <Button variant="ghost" size="icon" className="pb-btn" data-tablet-action="" aria-label="Play the Canton Signals intro video" title="Watch the Canton Signals intro" onClick={() => setVideoOpen(true)}>{MediaIcon}</Button>
         <div className="pb-group">
           <div className="pb-lang" ref={langRef} data-mobile-action={MOBILE_HEADER_ACTIONS[0]}>
@@ -286,7 +287,7 @@ export function PartnerBar() {
               </div>
             )}
           </div>
-          <HeaderSearch dashboard compact />
+          <span className="pb-search-slot" data-tablet-action=""><HeaderSearch dashboard compact /></span>
           <button
             className="pb-btn"
             type="button"

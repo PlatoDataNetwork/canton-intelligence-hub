@@ -102,6 +102,32 @@ html[data-theme=light] { --mobile-surface: var(--s-bg, #ffffff); --mobile-ink: v
   .partner-bar .pb-btn[data-tablet-action], .partner-bar .pb-btn[data-mobile-action], .partner-bar .pb-lang > .pb-btn, .partner-bar .pb-menu-toggle { width: 40px; height: 40px; padding: 0; flex: none; }
   .partner-bar .pb-group > :not([data-mobile-action]) { display: none !important; }
 }
+/* Tablet extras: the search button joins the base set; further links appear only where they fit (8 + 1 at 641px). */
+.site .site-actions > .tablet-extra, .partner-bar .pb-in > .tablet-extra { display: none; }
+@media (min-width: 641px) and (max-width: 1180px) {
+  .partner-bar .pb-in > a:first-child { order: -2; }
+  .partner-bar .pb-group > .pb-search-slot { display: inline-flex !important; order: 1; }
+  .partner-bar .pb-group > [data-mobile-action=lang], .partner-bar .pb-group > [data-mobile-action=theme] { order: 2; }
+  .partner-bar .pb-group > [data-mobile-action=menu] { order: 3; }
+  .partner-bar .pb-group > .pb-search-slot .pb-btn, .site .site-actions > .site-search-slot .pb-btn { width: 40px; height: 40px; }
+  .site .site-actions > .site-search-slot { display: inline-flex !important; }
+  .site .site-actions > .site-search-slot { order: 1; }
+  .site .site-actions > .site-lang-slot, .site .site-actions > .site-theme-slot { order: 2; }
+  .site .site-actions > .tablet-extra[data-tier], .partner-bar .pb-in > .pb-btn.tablet-extra[data-tier] { display: none !important; }
+}
+@media (min-width: 768px) and (max-width: 1180px) {
+  .site .site-actions > .tablet-extra[data-tier="2"], .partner-bar .pb-in > .pb-btn.tablet-extra[data-tier="2"] { display: inline-flex !important; }
+}
+@media (min-width: 920px) and (max-width: 1180px) {
+  .site .site-actions > .tablet-extra[data-tier="3"], .partner-bar .pb-in > .pb-btn.tablet-extra[data-tier="3"] { display: inline-flex !important; }
+}
+@media (min-width: 1040px) and (max-width: 1180px) {
+  .site .site-actions > .tablet-extra[data-tier="4"], .partner-bar .pb-in > .pb-btn.tablet-extra[data-tier="4"] { display: inline-flex !important; }
+}
+/* Phones keep only language, theme and the menu. */
+@media (max-width: 640px) {
+  .site .site-actions > [data-tablet-action], .partner-bar .pb-in > [data-tablet-action], .partner-bar .pb-group > .pb-search-slot { display: none !important; }
+}
 @media (max-width: 360px) {
   .site .site-nav-in, .partner-bar .pb-in { padding-inline: 8px !important; }
   .brand-name { font-size: 14px !important; }

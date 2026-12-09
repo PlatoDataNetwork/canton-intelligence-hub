@@ -1,3 +1,6 @@
+import { MENU_LINKS } from "@/components/site/menu-navigation";
+
+const menuIcon = (to: string) => MENU_LINKS.find((l) => l.to === to)?.icon ?? "";
 // Shared header icon artwork, used by both the public site header and the dashboard header
 // so the two never drift apart. Sizes come from CSS (.site-icon-btn / .pb-btn), never here.
 const svg = (children: React.ReactNode) => (
@@ -46,3 +49,31 @@ export const MediaIcon = svg(
     <path d="m6.2 5.3 3.1 3.9M12.4 3.4l3.1 4M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z" />
   </>,
 );
+
+/**
+ * Extra header links shown only on tablets, in width tiers so they never crowd the logo:
+ * tier 2 from 768px, tier 3 from 920px, tier 4 from 1040px (see mobile.css). Hidden on phones and desktop.
+ */
+const navSvg = (body: string) => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" dangerouslySetInnerHTML={{ __html: body }} />
+);
+const RSS_ICON = '<path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/>';
+
+export function TabletExtraLinks({ className }: { className: string }) {
+  const links: Array<[string, string, string, number]> = [
+    ["/research", "Research", menuIcon("/research"), 2],
+    ["/calendar", "Calendar", menuIcon("/calendar"), 2],
+    ["/developers", "Developers", menuIcon("/developers"), 3],
+    ["/api", "API", menuIcon("/api"), 3],
+    ["/rss", "RSS feed", RSS_ICON, 3],
+    ["/blog", "Blog", menuIcon("/blog"), 4],
+    ["/community", "Community", menuIcon("/community"), 4],
+  ];
+  return (
+    <>
+      {links.map(([to, label, icon, tier]) => (
+        <a key={to} href={to} className={`${className} tablet-extra`} data-tablet-action="" data-tier={tier} aria-label={label} title={label}>{navSvg(icon)}</a>
+      ))}
+    </>
+  );
+}
