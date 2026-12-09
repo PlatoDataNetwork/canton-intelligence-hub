@@ -26,24 +26,21 @@ html[data-theme=light] { --mobile-surface: var(--s-bg, #ffffff); --mobile-ink: v
   .site .site-nav-in { display: grid; grid-template-columns: minmax(0, 1fr) auto; height: var(--mobile-header-height) !important; gap: 4px; padding: env(safe-area-inset-top, 0px) 12px 0 !important; }
   .site-id, .site-partner { min-width: 0; }
   .site-partner .brand-mark { max-width: 100%; }
-  .site .site-actions { display: grid; grid-template-columns: repeat(3, 44px); gap: 0; margin: 0; }
+  .site .site-actions { display: flex; align-items: center; gap: 8px; margin: 0; }
   .site .site-actions > :not([data-mobile-action]) { display: none !important; }
-  .site .site-actions > [data-mobile-action] { display: inline-flex !important; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; flex-shrink: 0; }
-  .site .site-actions > [data-mobile-action=lang] { order: 0; }
-  .site .site-actions > [data-mobile-action=theme] { order: 1; }
-  .site .site-actions > [data-mobile-action=menu] { order: 2; }
+  .site .site-actions > [data-mobile-action], .site .site-actions > [data-tablet-action] { align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; flex-shrink: 0; }
+  .site .site-actions > [data-mobile-action] { display: inline-flex !important; }
+  .site .site-actions > [data-mobile-action] > .site-lang, .site .site-actions > [data-mobile-action] > .site-globe { width: 100%; height: 100%; }
+  .site .site-actions > [data-mobile-action=menu] { order: 9; }
   .site-drawer { padding-top: calc(var(--mobile-header-height) + 16px); padding-bottom: calc(var(--mobile-tray-height) + 16px); }
   .site-drawer > a { min-height: 44px; }
   .site-drawer-controls { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 16px; }
-  .partner-bar .pb-in, .partner-bar.sb-collapsed .pb-in { display: grid !important; grid-template-columns: minmax(0, 1fr) 44px 44px 44px; gap: 0 !important; height: var(--mobile-header-height) !important; padding: env(safe-area-inset-top, 0px) 12px 0 !important; }
+  .partner-bar .pb-in, .partner-bar.sb-collapsed .pb-in { display: flex !important; align-items: center; gap: 8px !important; height: var(--mobile-header-height) !important; padding: env(safe-area-inset-top, 0px) 12px 0 !important; }
   .partner-bar .pb-in > :not(:first-child):not(.pb-group) { display: none !important; }
-  .partner-bar .pb-in > a:first-child { min-width: 0; overflow: hidden; }
+  .partner-bar .pb-in > a:first-child { min-width: 0; overflow: hidden; margin-right: auto; }
   .partner-bar .pb-group { display: contents !important; }
   .partner-bar .pb-group > :not([data-mobile-action]) { display: none !important; }
-  .partner-bar .pb-group > [data-mobile-action=lang] { grid-column: 2; grid-row: 1; }
-  .partner-bar .pb-group > [data-mobile-action=theme] { grid-column: 3; grid-row: 1; }
-  .partner-bar .pb-group > [data-mobile-action=menu] { grid-column: 4; grid-row: 1; }
-  .partner-bar .pb-btn[data-mobile-action], .partner-bar .pb-lang > .pb-btn, .partner-bar .pb-menu-toggle { width: 44px; height: 44px; padding: 0; }
+  .partner-bar .pb-btn[data-mobile-action], .partner-bar .pb-btn[data-tablet-action], .partner-bar .pb-lang > .pb-btn, .partner-bar .pb-menu-toggle { width: 40px; height: 40px; padding: 0; flex: none; }
   .partner-bar .pb-btn svg { width: 20px; height: 20px; }
   html .ci-dash { --top: var(--mobile-header-height); }
   html .canton-frame { top: var(--mobile-header-height) !important; height: calc(100dvh - var(--mobile-header-height) - var(--mobile-tray-height)) !important; }
@@ -92,11 +89,15 @@ html[data-theme=light] { --mobile-surface: var(--s-bg, #ffffff); --mobile-ink: v
   .cal-subscribe:not([open]) .cal-subscribe-menu { display: none; }
   .cal-subscribe-menu { position: fixed !important; left: 14px !important; right: 14px !important; top: calc(var(--mobile-header-height) + 48px) !important; width: auto !important; max-width: none !important; max-height: calc(100dvh - var(--mobile-header-height) - var(--mobile-tray-height) - 64px) !important; overflow: auto; }
 }
-/* Tablet: the header keeps only language, theme and the menu; every other destination is in the menu. */
-@media (min-width: 821px) and (max-width: 1180px) {
+/* Tablet (641-1180px): language, theme and menu plus the page icons (Signals, Index, Showcase, Registry, intro video). */
+@media (min-width: 641px) and (max-width: 1180px) {
   .site .site-actions { gap: 8px; }
-  .site .site-actions > :not([data-mobile-action]) { display: none !important; }
-  .partner-bar .pb-in > :not(:first-child):not(.pb-spacer):not(.pb-group) { display: none !important; }
+  .site .site-actions > :not([data-mobile-action]):not([data-tablet-action]) { display: none !important; }
+  .site .site-actions > [data-tablet-action] { display: inline-flex !important; }
+  .partner-bar .pb-in { gap: 8px !important; }
+  .partner-bar .pb-in > :not(:first-child):not(.pb-spacer):not(.pb-group):not([data-tablet-action]) { display: none !important; }
+  .partner-bar .pb-in > .pb-btn[data-tablet-action] { display: inline-flex !important; }
+  .partner-bar .pb-group { gap: 8px; }
   .partner-bar .pb-group > :not([data-mobile-action]) { display: none !important; }
 }
 @media (max-width: 360px) {
@@ -104,4 +105,9 @@ html[data-theme=light] { --mobile-surface: var(--s-bg, #ffffff); --mobile-ink: v
   .brand-name { font-size: 14px !important; }
   .brand-orb { width: 20px !important; height: 20px !important; }
 }
-@media print { .mobile-tray { display: none !important; } .site { padding-bottom: 0; } }
+@media print { .mobile-tray { display: none !important; } .site { padding-bottom: 0; } }/* Tablet and phone: the website header's language, theme and menu buttons match the bordered page icons. */
+@media (max-width: 1180px) {
+  .site .site-actions .site-lang-slot .site-globe, .site .site-actions .site-theme-slot .site-globe, .site .site-actions > .site-burger { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; border: 1px solid var(--s-line); border-radius: 10px; background: transparent; color: var(--s-ink); }
+  .site .site-actions .site-globe:hover { border-color: var(--s-lime); }
+  html[data-theme=light] .site .site-actions .site-globe:hover { border-color: var(--s-accent); }
+}

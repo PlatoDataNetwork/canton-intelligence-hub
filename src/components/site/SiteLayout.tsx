@@ -73,11 +73,11 @@ export function SiteLayout({ children, initialVideo = false, onVideoClose, video
             <button type="button" className="site-pill" data-ow-agent="" aria-haspopup="dialog" aria-expanded={false} title="Ask the Canton Agent">
               Agent <i className="site-dot" />
             </button>
-            <a href="/signals" className="site-icon-btn" aria-label="Signals" title="Signals">{SignalsIcon}</a>
-            <a href="/index" className="site-icon-btn" aria-label="CIPX Index" title="CIPX Index">{IndexIcon}</a>
-            <a href="/showcase" className="site-icon-btn" aria-label="Company Showcase" title="Company Showcase">{ShowcaseIcon}</a>
-            <a href="/registry" className="site-icon-btn" aria-label="Project Registry" title="Project Registry">{RegistryIcon}</a>
-            <Button variant="ghost" size="icon" className="site-icon-btn site-media-btn" aria-label="Play the Canton Signals intro video" title="Watch the Canton Signals intro" onClick={() => setVideo(true)}>{MediaIcon}</Button>
+            <a href="/signals" className="site-icon-btn" data-tablet-action="" aria-label="Signals" title="Signals">{SignalsIcon}</a>
+            <a href="/index" className="site-icon-btn" data-tablet-action="" aria-label="CIPX Index" title="CIPX Index">{IndexIcon}</a>
+            <a href="/showcase" className="site-icon-btn" data-tablet-action="" aria-label="Company Showcase" title="Company Showcase">{ShowcaseIcon}</a>
+            <a href="/registry" className="site-icon-btn" data-tablet-action="" aria-label="Project Registry" title="Project Registry">{RegistryIcon}</a>
+            <Button variant="ghost" size="icon" className="site-icon-btn site-media-btn" data-tablet-action="" aria-label="Play the Canton Signals intro video" title="Watch the Canton Signals intro" onClick={() => setVideo(true)}>{MediaIcon}</Button>
             <span className="site-lang-slot" data-mobile-action={MOBILE_HEADER_ACTIONS[0]}><LangMenu /></span>
             <span className="site-search-slot"><HeaderSearch compact /></span>
             <span className="site-theme-slot" data-mobile-action={MOBILE_HEADER_ACTIONS[1]}><ThemeToggle /></span>
