@@ -54,8 +54,6 @@ html[data-theme=light] { --mobile-surface: var(--s-bg, #ffffff); --mobile-ink: v
   .ci-dash.m-open .ci-scrim { display: block; position: fixed; inset: var(--mobile-header-height) 0 var(--mobile-tray-height); z-index: 55; background: color-mix(in srgb, var(--mobile-surface) 75%, transparent); }
   .ci-dash .ci-page { overscroll-behavior-y: contain; -webkit-overflow-scrolling: touch; }
   .ci-dash .ci-page > main { padding: 20px 14px 32px; min-width: 0; }
-  .ci-dash .ci-nav { min-height: 44px; }
-  .ci-dash .ci-side-scroll { padding-inline: 12px; }
   .ci-main main img, .site main img { max-width: 100%; }
   .ci-main main input, .ci-main main textarea, .ci-main main select, .site main input, .site main textarea, .site main select, .owa input, .owa textarea, #view input, #view textarea, #view select { font-size: 16px !important; }
   .site main, .ci-main main { overflow-wrap: break-word; }
