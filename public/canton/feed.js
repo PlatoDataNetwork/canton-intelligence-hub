@@ -14,7 +14,7 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
   const newsCache = new Map();
   // Layout choice (cards or list) survives visits; a blocked storage read just keeps the default.
   const readView = () => { try { return localStorage.getItem(VIEW_KEY) === 'card' ? 'card' : 'list'; } catch { return 'list'; } };
-  const state = { synced: false, items: [], q: '', source: 'gen:infiniti', project: '', topic: '', cat: '', ver: '', imp: '', time: '', selected: '', limit: 60, loading: false, error: '', cursor: 0, lastRefresh: 0, scanned: 0, total: 0, article: null, articleLoading: false, articleError: '', view: readView() };
+  const state = { synced: false, items: [], q: '', source: 'gen:infiniti', pub: '', project: '', topic: '', cat: '', ver: '', imp: '', time: '', selected: '', limit: 60, loading: false, error: '', cursor: 0, lastRefresh: 0, scanned: 0, total: 0, article: null, articleLoading: false, articleError: '', view: readView() };
   const $ = (s, el = root) => el && el.querySelector(s);
   const esc = value => C.esc(value);
   /* Inline SVG so the refresh mark never depends on a system glyph fallback. */
@@ -69,12 +69,18 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
   });
   const intelOf = item => (item.meta && item.meta.generator === 'infiniti' && item.meta.intel) || null;
   const srcName = item => { if (isInfiniti(item)) return 'Infiniti'; const id = (item.projectIds || [])[0]; return (id && C.P[id] && C.P[id].name) || item.host || 'Source'; };
+  // The publication an article originated from: the name the feed recorded, else its host.
+  const pubOf = item => {
+    const meta = item.meta || {};
+    const lead = (meta.source_links || []).find(l => l && l.url);
+    return String(meta.source_name || (lead && lead.source) || item.host || srcName(item)).trim();
+  };
   // Original-publisher attribution: prefer the source Muse supplied, else the feed host.
   function attrOf(item) {
     const meta = item.meta || {};
     const links = (meta.source_links || []).filter(l => l && l.url);
     const lead = links[0];
-    const sourceName = meta.source_name || (lead && lead.source) || item.host || srcName(item);
+    const sourceName = pubOf(item);
     const sourceUrl = meta.source_url || (lead && lead.url) || null;
     let publisherHost = item.host;
     if (sourceUrl) { try { publisherHost = new URL(sourceUrl).host; } catch (e) {} }
@@ -349,6 +355,7 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
         // (canton.network pages plus the official RSS stream, incl. CantonNews.org).
         if (kind === 'host' && item.host !== val && !(val === 'canton.network' && item.meta?.feed === 'rss')) return false;
       }
+      if (state.pub && pubOf(item).toLowerCase() !== state.pub.toLowerCase()) return false;
       if (state.project === '__network' && (item.projectIds || []).length) return false;
       if (state.project && state.project !== '__network' && !(item.projectIds || []).includes(state.project)) return false;
       if (state.topic && topicOf(item) !== state.topic) return false;
@@ -453,13 +460,13 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
   }
   function paint() {
     if (!root || !root.isConnected) return;
-    if (wantSlug) { const hit = state.items.find(i => slugOf(i) === wantSlug); if (hit) { state.selected = hit.id; if (!filtered().some(i => i.id === hit.id)) { state.q = state.source = state.project = state.topic = state.cat = state.ver = state.imp = state.time = ''; } wantSlug = ''; } }
+    if (wantSlug) { const hit = state.items.find(i => slugOf(i) === wantSlug); if (hit) { state.selected = hit.id; if (!filtered().some(i => i.id === hit.id)) { state.q = state.source = state.pub = state.project = state.topic = state.cat = state.ver = state.imp = state.time = ''; } wantSlug = ''; } }
     const rows = filtered();
     if (!rows.some(i => i.id === state.selected)) state.selected = rows[0]?.id || '';
     const selected = rows.find(i => i.id === state.selected) || null;
     $('#feedCount').textContent = `${rows.length} of ${state.items.length} signals · showing ${Math.min(state.limit, rows.length)}`;
     const clearBtn = $('.feed-clear-btn');
-    if (clearBtn) clearBtn.disabled = !(state.q || state.source || state.project || state.topic || state.cat || state.ver || state.imp || state.time);
+    if (clearBtn) clearBtn.disabled = !(state.q || state.source || state.pub || state.project || state.topic || state.cat || state.ver || state.imp || state.time);
     const listEl = $('#feedList');
     if (listEl) {
       listEl.classList.toggle('feed-list-cards', state.view === 'card');
@@ -496,11 +503,17 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
     (C.GH_PROJECTS || []).forEach(id => ghIds.add(id));
     const ghProjects = [...ghIds].filter(id => C.P[id]).map(id => C.P[id]).sort(byName);
     const sources = ['gen:infiniti', 'type:web', 'type:github', 'host:canton.network'];
+    // Every source publication the feed has indexed, alphabetized; a name drops out once no story still comes from it.
+    const pubs = new Map();
+    state.items.forEach(item => { const n = pubOf(item); if (n && !pubs.has(n.toLowerCase())) pubs.set(n.toLowerCase(), n); });
+    if (state.pub && !pubs.has(state.pub.toLowerCase())) state.pub = '';
+    const pubNames = [...pubs.values()].sort((a, b) => a.localeCompare(b, undefined, { sensitivity: 'base' }));
     const projectIds = [...new Set(state.items.flatMap(i => i.projectIds || []))].filter(id => C.P[id]).sort((a, b) => C.P[a].name.localeCompare(C.P[b].name));
     if (state.source && !sources.includes(state.source)) state.source = '';
     if (state.project && state.project !== '__network' && !projectIds.includes(state.project)) state.project = '';
     const opt = (v, label) => `<option value="${esc(v)}"${v === state.source ? ' selected' : ''}>${esc(label)}</option>`;
     $('#feedSource').innerHTML = opt('', 'All sources') + opt('gen:infiniti', 'Canton Signals') + opt('type:web', 'All websites & news') + opt('type:github', 'All GitHub activity') + opt('host:canton.network', 'Canton Network');
+    $('#feedPub').innerHTML = '<option value="">All publications</option>' + pubNames.map(n => `<option value="${esc(n)}"${n === state.pub ? ' selected' : ''}>${esc(n)}</option>`).join('');
     void webProjects; void ghProjects; // individual companies live in the Registry dropdown
     $('#feedProject').innerHTML = '<option value="">Registry</option><option value="__network">Canton</option>' + projectIds.map(id => `<option value="${esc(id)}"${id === state.project ? ' selected' : ''}>${esc(C.P[id].name)}</option>`).join('');
   }
@@ -515,7 +528,7 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
   function bind() {
     root.addEventListener('error', e => { if (e.target instanceof HTMLImageElement && e.target.hasAttribute('data-news-favicon')) e.target.outerHTML = NEWS_ICON; }, true);
     $('#feedSearch').addEventListener('input', e => { state.q = e.target.value; state.limit = 60; paint(); });
-    [['feedSource', 'source'], ['feedProject', 'project'], ['feedTopic', 'topic'], ['feedCat', 'cat'], ['feedVer', 'ver'], ['feedTime', 'time']].forEach(([id, key]) => $('#' + id).addEventListener('change', e => { state[key] = e.target.value; state.limit = 60; paint(); }));
+    [['feedSource', 'source'], ['feedPub', 'pub'], ['feedProject', 'project'], ['feedTopic', 'topic'], ['feedCat', 'cat'], ['feedVer', 'ver'], ['feedTime', 'time']].forEach(([id, key]) => $('#' + id).addEventListener('change', e => { state[key] = e.target.value; state.limit = 60; paint(); }));
     root.addEventListener('pointerover', e => { const b = e.target.closest('.feed-item[data-feed-id]'); if (b) prefetchArticle(state.items.find(i => i.id === b.dataset.feedId)); });
     root.addEventListener('click', e => {
       const story = e.target.closest('[data-feed-id]');
@@ -527,7 +540,7 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
         if (next !== state.view) { state.view = next; try { localStorage.setItem(VIEW_KEY, next); } catch { /* layout still applies for this visit */ } paint(); }
         return;
       }
-      if (e.target.closest('[data-feed-clear]')) { state.q = ''; state.source = ''; state.project = ''; state.topic = ''; state.cat = ''; state.ver = ''; state.imp = ''; state.time = ''; $('#feedSearch').value = ''; ['#feedCat', '#feedVer', '#feedImp'].forEach(id => { const el = $(id); if (el) el.value = ''; }); $('#feedSource').value = ''; $('#feedProject').value = ''; $('#feedTopic').value = ''; $('#feedTime').value = ''; paint(); return; }
+      if (e.target.closest('[data-feed-clear]')) { state.q = ''; state.source = ''; state.pub = ''; state.project = ''; state.topic = ''; state.cat = ''; state.ver = ''; state.imp = ''; state.time = ''; $('#feedSearch').value = ''; ['#feedCat', '#feedVer', '#feedImp'].forEach(id => { const el = $(id); if (el) el.value = ''; }); $('#feedSource').value = ''; $('#feedPub').value = ''; $('#feedProject').value = ''; $('#feedTopic').value = ''; $('#feedTime').value = ''; paint(); return; }
       if (e.target.closest('[data-feed-full]')) { setFull(!fullView); return; }
       if (e.target.closest('#feedRefresh')) { refresh(); return; }
       if (e.target.closest('[data-article-retry]')) { loadArticle(state.items.find(i => i.id === state.selected), true); return; }
@@ -548,14 +561,14 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
       <header class="feed-head">${pageHead({ tag: 'div', eyebrow: 'Research signals', primary: 'Canton Signal Feed.', secondary: 'Sourced from the live web.', lede: 'Network and registry-company intelligence, discovered from official sites and the live web.' })}<div class="feed-head-actions"><span class="feed-live" id="feedLive"><i></i>LIVE</span><button type="button" class="action-btn" id="feedRefresh">${REFRESH_ICON}<span>Refresh feed</span></button></div></header>
       <div class="feed-provenance"><span id="feedCoverage"></span><span>Only Canton Network and project-registry matches are included.</span></div>
       <div class="feed-notice" id="feedNotice" role="status" hidden></div>
-      <div class="feed-controls feed-controls-bar"><label class="feed-search"><span aria-hidden="true">⌕</span><input type="search" id="feedSearch" placeholder="Search headlines, companies or sources" value="${esc(state.q)}" aria-label="Search signal headlines"></label><div class="feed-filter-grid"><select id="feedSource" aria-label="Filter by source"></select><select id="feedProject" aria-label="Filter by registry company"></select><select id="feedTopic" aria-label="Filter by topic"><option value="">All topics</option>${['Ecosystem', 'Product', 'Partnerships', 'Funding', 'Regulation', 'Security'].map(t => `<option value="${t}"${state.topic === t ? ' selected' : ''}>${t}</option>`).join('')}</select><select id="feedCat" aria-label="Filter by all categories"><option value="">All categories</option>${['Breaking News', 'Institutional Adoption', 'Tokenization & RWA', 'Canton Network', 'Governance & CIP', 'Developer & Technology', 'Regulatory Intelligence', 'Ecosystem & Markets', 'Research & Analysis'].map(t => `<option value="${esc(t)}"${state.cat === t ? ' selected' : ''}>${esc(t)}</option>`).join('')}</select><select id="feedVer" aria-label="Filter by any verification"><option value="">Any verification</option>${['Official source', 'Corroborated', 'Single source'].map(t => `<option value="${esc(t)}"${state.ver === t ? ' selected' : ''}>${esc(t)}</option>`).join('')}</select><select id="feedTime" aria-label="Filter by time"><option value="">Any time</option><option value="day"${state.time === 'day' ? ' selected' : ''}>Last 24 hours</option><option value="week"${state.time === 'week' ? ' selected' : ''}>Last 7 days</option><option value="month"${state.time === 'month' ? ' selected' : ''}>Last 30 days</option></select></div><div class="feed-count"><span id="feedCount" aria-live="polite"></span><div class="feed-count-tools"><div class="feed-view-toggle" role="group" aria-label="Signal layout"><button type="button" class="feed-view-btn" data-feed-view="card" aria-pressed="false" title="Show signals as cards">${CARD_ICON}<span>Cards</span></button><button type="button" class="feed-view-btn" data-feed-view="list" aria-pressed="true" title="Show signals as a list">${LIST_ICON}<span>List</span></button></div><button type="button" class="feed-clear-btn" data-feed-clear title="Clear all filters">Clear filters</button></div></div>
+      <div class="feed-controls feed-controls-bar"><label class="feed-search"><span aria-hidden="true">⌕</span><input type="search" id="feedSearch" placeholder="Search headlines, companies or sources" value="${esc(state.q)}" aria-label="Search signal headlines"></label><div class="feed-filter-grid"><select id="feedSource" aria-label="Filter by source"></select><select id="feedPub" aria-label="Filter by source publication"></select><select id="feedProject" aria-label="Filter by registry company"></select><select id="feedTopic" aria-label="Filter by topic"><option value="">All topics</option>${['Ecosystem', 'Product', 'Partnerships', 'Funding', 'Regulation', 'Security'].map(t => `<option value="${t}"${state.topic === t ? ' selected' : ''}>${t}</option>`).join('')}</select><select id="feedCat" aria-label="Filter by all categories"><option value="">All categories</option>${['Breaking News', 'Institutional Adoption', 'Tokenization & RWA', 'Canton Network', 'Governance & CIP', 'Developer & Technology', 'Regulatory Intelligence', 'Ecosystem & Markets', 'Research & Analysis'].map(t => `<option value="${esc(t)}"${state.cat === t ? ' selected' : ''}>${esc(t)}</option>`).join('')}</select><select id="feedVer" aria-label="Filter by any verification"><option value="">Any verification</option>${['Official source', 'Corroborated', 'Single source'].map(t => `<option value="${esc(t)}"${state.ver === t ? ' selected' : ''}>${esc(t)}</option>`).join('')}</select><select id="feedTime" aria-label="Filter by time"><option value="">Any time</option><option value="day"${state.time === 'day' ? ' selected' : ''}>Last 24 hours</option><option value="week"${state.time === 'week' ? ' selected' : ''}>Last 7 days</option><option value="month"${state.time === 'month' ? ' selected' : ''}>Last 30 days</option></select></div><div class="feed-count"><span id="feedCount" aria-live="polite"></span><div class="feed-count-tools"><div class="feed-view-toggle" role="group" aria-label="Signal layout"><button type="button" class="feed-view-btn" data-feed-view="card" aria-pressed="false" title="Show signals as cards">${CARD_ICON}<span>Cards</span></button><button type="button" class="feed-view-btn" data-feed-view="list" aria-pressed="true" title="Show signals as a list">${LIST_ICON}<span>List</span></button></div><button type="button" class="feed-clear-btn" data-feed-clear title="Clear all filters">Clear filters</button></div></div>
       <div class="feed-workspace">
         <section class="feed-stream" aria-label="Signal headlines"><div class="feed-list" id="feedList"></div></section>
         <aside class="feed-detail" id="feedDetail" aria-label="Selected signal"></aside>
       </div>
       <div class="feed-ticker" id="feedTicker"></div>
     </section>`;
-    syncOptions(); $('#feedSearch').value = state.q; $('#feedSource').value = state.source; $('#feedProject').value = state.project;
+    syncOptions(); $('#feedSearch').value = state.q; $('#feedSource').value = state.source; $('#feedPub').value = state.pub; $('#feedProject').value = state.project;
     bind(); paint(); if (wantSlug && !state.items.some(i => slugOf(i) === wantSlug)) loadLinked(wantSlug);
     loadSynced();
     if (window.CantonFeedRefresh) stopRefresh = window.CantonFeedRefresh(() => loadSynced(true));
@@ -567,6 +580,6 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
   const onVisible = () => { if (!document.hidden) loadSynced(true); };
   function destroy() { stopRefresh?.(); stopRefresh = null; clearInterval(autoTimer); autoTimer = null; document.removeEventListener('visibilitychange', onVisible); document.removeEventListener('keydown', onKey); fullView = false; if (controller) controller.abort(); if (articleController) articleController.abort(); if (newsController) newsController.abort(); controller = null; articleController = null; newsController = null; articleFor = ''; newsFor = ''; state.article = null; state.articleLoading = false; state.articleError = ''; state.loading = false; root = null; }
   // Registry arrives after first paint; refresh names and filter lists once it does.
-  function update() { if (!root) return; syncOptions(); $('#feedProject').value = state.project; paint(); }
+  function update() { if (!root) return; syncOptions(); $('#feedProject').value = state.project; $('#feedPub').value = state.pub; paint(); }
   window.CantonFeed = { render, destroy, update };
 })();
