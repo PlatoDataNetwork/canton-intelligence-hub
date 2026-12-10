@@ -23,9 +23,19 @@ export function isOwnHeadline(headline: string, sourceTitle: string) {
   return shared / Math.max(bw.length, aw.size) < 0.8;
 }
 
+/* The pause flag in feed_sync_state('rewrite') stops every rewrite path,
+   headline retitles included, until it is cleared or a resume is requested. */
+export async function rewritePausedReason(): Promise<string | null> {
+  const { data } = await supabaseAdmin.from("feed_sync_state").select("value").eq("key", "rewrite").maybeSingle();
+  const reason = (data?.value as RewriteState | null)?.pausedReason;
+  return typeof reason === "string" && reason ? reason : null;
+}
+
 /* Gives already-published outside stories their own headline when they still carry the publisher's. */
 export async function retitleBatch(request: Request, size = 25) {
   const db = supabaseAdmin;
+  const paused = await rewritePausedReason();
+  if (paused) return { retitled: 0, remaining: 0, scanned: 0, skipped: "paused", reason: paused };
   type R = { id: string; url: string; title: string; description: string | null; meta: unknown };
   const todo: R[] = []; let scanned = 0;
   for (let from = 0; from < 20_000 && todo.length < size; from += 150) {
