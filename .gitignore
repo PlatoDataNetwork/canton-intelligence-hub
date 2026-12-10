@@ -33,3 +33,6 @@ dist-ssr
 
 # Public GitHub snapshot is stored intact in Lovable Assets; restore before offline rebuilds.
 /public/canton/data/github.json
+
+# GitHub REST cache for scripts/developers-build.py
+.cache/
