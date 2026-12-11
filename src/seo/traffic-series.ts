@@ -1,5 +1,5 @@
 export type TrafficDay = { date: string; activeUsers?: number; newUsers?: number; sessions?: number; screenPageViews?: number };
-export type TrafficRange = "7" | "14" | "30" | "all" | "custom";
+export type TrafficRange = "1" | "7" | "14" | "30" | "all" | "custom";
 
 export function validTrafficDate(date: string): boolean {
   return /^\d{4}-\d{2}-\d{2}$/.test(date) && Number.isFinite(Date.parse(`${date}T00:00:00Z`)) && new Date(`${date}T00:00:00Z`).toISOString().slice(0, 10) === date;

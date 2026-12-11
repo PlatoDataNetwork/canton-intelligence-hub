@@ -17,7 +17,7 @@ export function TrafficSeries({ rows, endDate, startDate }: { rows: TrafficDay[]
     <div className="seo-traffic-toolbar">
       <h2>Traffic time series</h2>
       <div className="seo-traffic-controls" role="group" aria-label="Time range">
-        {(["7", "14", "30", "all", "custom"] as const).map((value) => <Button key={value} size="sm" variant="outline" aria-pressed={range === value} onClick={() => setRange(value)}>{value === "all" ? "All available" : value === "custom" ? "Custom" : `${value} days`}</Button>)}
+        {([["1", "24HR"], ["7", "7D"], ["14", "14D"], ["30", "30 Day"], ["custom", "Custom"]] as const).map(([value, label]) => <Button key={value} size="sm" variant="outline" aria-pressed={range === value} onClick={() => setRange(value)}>{label}</Button>)}
       </div>
     </div>
     {range === "custom" && <div className="seo-traffic-dates">
