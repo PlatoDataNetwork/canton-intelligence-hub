@@ -14,9 +14,9 @@ import { CIP } from "./cip";
 import { exportCipObservation } from "./cipPresentation";
 import { useLiveCip, type LiveCip } from "./useLiveCip";
 import { chartAxis, chartTooltip, chartTooltipProps } from "./chartTheme";
+import { CIPX_RANGES, cipxWindow, type CipxRange } from "./cipx-range";
 
 const axis = chartAxis;
-const ranges = ["7D", "30D", "90D", "All"];
 export { chartAxis, chartTooltip };
 
 export function downloadObservation() {
@@ -29,7 +29,9 @@ export function downloadObservation() {
 }
 
 export function CipIndexCharts({ showContribution = true }: { showContribution?: boolean } = {}) {
-  const [range, setRange] = useState("All");
+  const [range, setRange] = useState<CipxRange>("All");
+  const [start, setStart] = useState("");
+  const [end, setEnd] = useState("");
   const [compare, setCompare] = useState(true);
   const [enabled, setEnabled] = useState<string[]>([]);
   const live = useLiveCip();
@@ -42,7 +44,7 @@ export function CipIndexCharts({ showContribution = true }: { showContribution?:
   }, [assets]);
   const [query, setQuery] = useState("");
   const fmt = (n: number) => n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-  const rows = useMemo(() => {
+  const allRows = useMemo(() => {
     const out: Record<string, number | string>[] = (live?.series ?? [{ d: CIP.inception, v: CIP.base }]).map((p) => ({ date: p.d, value: p.v, ...Object.fromEntries(assets.map((a) => [a.symbol, 100])) }));
     if (live && !live.liveError && Number.isFinite(live.currentLevel)) {
       const today = live.generated.slice(0, 10);
@@ -50,12 +52,14 @@ export function CipIndexCharts({ showContribution = true }: { showContribution?:
       const point = { date: today, value: live.currentLevel, ...marks } as Record<string, number | string>;
       if (out.at(-1)?.["date"] === today) out[out.length - 1] = point; else out.push(point);
     }
-    const days = range === "All" ? Infinity : parseInt(range, 10);
-    const end = Date.parse(String(out.at(-1)?.["date"]));
-    return out.filter((r) => Date.parse(String(r["date"])) >= end - days * 86400000);
-  }, [live, range, assets]);
+    return out;
+  }, [live, assets]);
+  const win = useMemo(() => cipxWindow(allRows, range, start, end), [allRows, range, start, end]);
+  const rows = win.rows;
   const level = live?.currentLevel ?? CIP.base;
-  const values = rows.map((r) => Number(r["value"]));
+  const values = rows.length ? rows.map((r) => Number(r["value"])) : [level];
+  const first = values[0] ?? level, periodChg = first ? (values.at(-1)! / first - 1) * 100 : 0;
+  const low = Math.min(...values);
   const high = Math.max(...values);
   let peak = -Infinity, dd = 0; for (const v of values) { peak = Math.max(peak, v); dd = Math.min(dd, v / peak - 1); }
   const prev = rows.length > 1 ? Number(rows[rows.length - 2]?.["value"]) : null;
@@ -79,9 +83,11 @@ export function CipIndexCharts({ showContribution = true }: { showContribution?:
               <div className="mt-1 max-h-64 overflow-y-auto">{assets.filter((a) => `${a.symbol} ${a.name}`.toLowerCase().includes(query.toLowerCase())).map((a) => <label key={a.symbol} className="flex cursor-pointer items-center gap-2 rounded px-1.5 py-1.5 text-xs hover:bg-muted"><Checkbox checked={enabled.includes(a.symbol)} onCheckedChange={() => toggle(a.symbol)} /><span className="inline-block h-2 w-2 shrink-0 rounded-full" style={{ background: a.color }} /><span className="font-semibold">{a.symbol}</span><span className="min-w-0 flex-1 truncate text-muted-foreground">{a.name}</span>{Number.isFinite(a.chg as number) && <span className="tabular-nums" style={{ color: (a.chg as number) >= 0 ? "#e6ff6a" : "#ef4444" }}>{(a.chg as number) >= 0 ? "+" : ""}{(a.chg as number).toFixed(2)}%</span>}</label>)}</div>
             </PopoverContent></Popover>}
         </div>
-        <div className="flex shrink-0 gap-0.5">{ranges.map((r) => <Button size="sm" className="h-7 px-2 text-xs" variant={range === r ? "secondary" : "ghost"} key={r} onClick={() => setRange(r)} aria-pressed={range === r}>{r}</Button>)}</div>
+        <div role="group" aria-label="CIPX time range" className="flex shrink-0 flex-wrap gap-0.5 rounded-lg border border-border bg-muted/30 p-1">{CIPX_RANGES.map((r) => <Button size="sm" className="h-7 px-2.5 text-xs" variant={range === r ? "default" : "ghost"} key={r} onClick={() => { if (r === "Custom" && !start) { setStart(String(allRows[0]?.["date"] ?? "")); setEnd(String(allRows.at(-1)?.["date"] ?? "")); } setRange(r); }} aria-pressed={range === r}>{r}</Button>)}</div>
       </div>
-      <div className="mt-5 h-[240px] min-w-0 w-full sm:h-[300px]" role="img" aria-label={`CIPX index chart, currently ${fmt(level)}`}>
+      {range === "Custom" && <div className="mt-3 flex flex-wrap items-center gap-2 text-xs"><label className="flex items-center gap-2">From<Input type="date" value={start} min={String(allRows[0]?.["date"] ?? "")} max={end || undefined} onChange={(e) => setStart(e.target.value)} className="h-8 w-40 text-xs" aria-label="Start date" /></label><label className="flex items-center gap-2">To<Input type="date" value={end} min={start || undefined} max={String(allRows.at(-1)?.["date"] ?? "")} onChange={(e) => setEnd(e.target.value)} className="h-8 w-40 text-xs" aria-label="End date" /></label>{win.error && <span className="text-destructive">{win.error}</span>}</div>}
+      <p className="mt-3 text-xs text-muted-foreground">{rows.length ? <>Showing <span className="font-semibold text-foreground">{dateLabel(String(rows[0]?.["date"]))} – {dateLabel(String(rows.at(-1)?.["date"]))}</span> · {rows.length} observation{rows.length === 1 ? "" : "s"} · <span className={periodChg >= 0 ? "font-semibold text-primary" : "font-semibold text-destructive"}>{periodChg >= 0 ? "+" : ""}{periodChg.toFixed(2)}% in range</span></> : "No observations in this range."}</p>
+      <div className="mt-4 h-[280px] min-w-0 w-full sm:h-[380px]" role="img" aria-label={`CIPX index chart, currently ${fmt(level)}`}>
         <ResponsiveContainer width="100%" height="100%"><ComposedChart data={rows} margin={{ top: 10, right: 0, bottom: 4, left: -4 }}>
           <defs><linearGradient id="cip-index-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="var(--primary)" stopOpacity={0.35} /><stop offset="100%" stopColor="var(--primary)" stopOpacity={0} /></linearGradient></defs>
           <CartesianGrid stroke="var(--border)" strokeDasharray="3 3" vertical={false} />
@@ -90,11 +96,11 @@ export function CipIndexCharts({ showContribution = true }: { showContribution?:
           {compare && <YAxis yAxisId="compare" orientation="right" domain={cmpDomain} tick={axis} axisLine={false} tickLine={false} width={36} />}
           <Tooltip cursor={{ fill: "color-mix(in srgb, var(--primary) 8%, transparent)", stroke: "var(--border)" }} {...chartTooltipProps} labelFormatter={(v) => dateLabel(String(v))} formatter={(v: number) => Number(v).toFixed(2)} />
           <ReferenceLine yAxisId="index" y={1000} stroke="var(--muted-foreground)" strokeDasharray="4 4" />
-          <Area yAxisId="index" dataKey="value" name="CIPX Index" stroke="var(--primary)" fill="url(#cip-index-fill)" strokeWidth={2} dot={{ r: 4 }} isAnimationActive={false} />
-          {compare && assets.filter((asset) => enabled.includes(asset.symbol)).map((asset) => <Line key={asset.symbol} yAxisId="compare" dataKey={asset.symbol} name={`${asset.symbol} · indexed to 100`} stroke={asset.color} strokeWidth={1.5} dot={{ r: 3 }} connectNulls isAnimationActive={false} />)}
+          <Area yAxisId="index" dataKey="value" name="CIPX Index" stroke="var(--primary)" fill="url(#cip-index-fill)" strokeWidth={2} dot={rows.length < 12 ? { r: 3 } : false} activeDot={{ r: 5 }} isAnimationActive={false} />
+          {compare && assets.filter((asset) => enabled.includes(asset.symbol)).map((asset) => <Line key={asset.symbol} yAxisId="compare" dataKey={asset.symbol} name={`${asset.symbol} · indexed to 100`} stroke={asset.color} strokeWidth={1.5} dot={rows.length < 12 ? { r: 2 } : false} connectNulls isAnimationActive={false} />)}
         </ComposedChart></ResponsiveContainer>
       </div>
-      <div className="grid grid-cols-2 gap-4 border-t border-border pt-4 sm:grid-cols-4">{[["Index value", fmt(level)], ["Since previous close", prev ? `${level >= prev ? "+" : ""}${((level / prev - 1) * 100).toFixed(2)}%` : "Unavailable"], ["High · range", fmt(high)], ["Max drawdown", rows.length > 1 ? `${dd < -5e-5 ? (dd * 100).toFixed(2) : "0.00"}%` : "Insufficient history"]].map(([label, value]) => <div key={label}><p className="text-[11px] text-muted-foreground">{label}</p><p className="mt-1 text-sm font-semibold tabular-nums">{value}</p></div>)}</div>
+      <div className="grid grid-cols-2 gap-4 border-t border-border pt-4 sm:grid-cols-5">{[["Index value", fmt(level)], ["Since previous close", prev ? `${level >= prev ? "+" : ""}${((level / prev - 1) * 100).toFixed(2)}%` : "Unavailable"], ["Range change", rows.length > 1 ? `${periodChg >= 0 ? "+" : ""}${periodChg.toFixed(2)}%` : "Insufficient history"], ["Range high · low", `${fmt(high)} · ${fmt(low)}`], ["Max drawdown", rows.length > 1 ? `${dd < -5e-5 ? (dd * 100).toFixed(2) : "0.00"}%` : "Insufficient history"]].map(([label, value]) => <div key={label}><p className="text-[11px] text-muted-foreground">{label}</p><p className="mt-1 text-sm font-semibold tabular-nums">{value}</p></div>)}</div>
       <p className="mt-4 text-[11px] text-muted-foreground">Component lines are each coin's own price indexed to 100 at inception; they are not CIPX basket performance. Refreshes every 30 seconds.</p>
     </div>
     {showContribution && <WeightedContribution live={live} />}
