@@ -85,6 +85,11 @@
 .seo-traffic-dates{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:14px}
 .seo-traffic-dates label{display:grid;gap:6px;font-size:12px;color:var(--ink2);min-width:0;max-width:100%}
 .seo-traffic-point{fill:var(--lime)}
+.seo-chart-readout{min-height:88px;padding-top:8px}
+.seo-chart-tooltip{border:1px solid var(--line);border-radius:6px;padding:10px 14px;background:var(--panel);color:var(--ink);font-size:12px;width:fit-content;max-width:100%}
+.seo-chart-tooltip strong{font-weight:600}.seo-chart-tooltip dl{display:flex;flex-wrap:wrap;gap:8px 20px;margin:6px 0 0}.seo-chart-tooltip dt{color:var(--ink3)}.seo-chart-tooltip dd{margin:2px 0 0;font-weight:600;font-variant-numeric:tabular-nums}
+.seo-chart-crosshair{stroke:var(--ink3);stroke-dasharray:4 4;pointer-events:none}
+.seo-chart-hit{fill:transparent;cursor:crosshair}.seo-chart-hit:focus-visible{outline:1px solid var(--lime)}
 .seo-traffic-grid{stroke:var(--line);stroke-width:1}
 @media(max-width:1100px){.seo .g5{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:600px){.seo{padding:16px 16px 36px}.seo .g5{grid-template-columns:repeat(2,minmax(0,1fr))}.seo .g2,.seo .g3{grid-template-columns:minmax(0,1fr)}.seo-grid{gap:20px}.seo .kpi .v{font-size:23px}.seo .gauge{flex-wrap:wrap}.seo .geo-eng{padding:14px;border-radius:8px}.seo-card h3 small{width:100%;line-height:1.6}.seo-traffic-controls button{font-size:12px}.seo-tabs{margin-top:24px}.seo-t{font-size:12px}}

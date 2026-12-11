@@ -12,6 +12,7 @@ import { PageHeader } from "@/components/site/PageHeader";
 import { Button } from "@/components/ui/button";
 import { Copy, ExternalLink, Check, RefreshCw, ArrowRight } from "lucide-react";
 import { TrafficSeries } from "./TrafficSeries";
+import { AnalyticsChart } from "./AnalyticsChart";
 
 const eng = aiPlatformName;
 const n = (v: any) => (typeof v === "number" ? v.toLocaleString("en-US") : "—");
@@ -42,19 +43,8 @@ function Gauge({ v, label }: { v: number; label?: string }) {
 }
 function Line({ pts, y }: { pts: any[]; y: string }) {
   if (!pts?.length) return <div className="seo-mut">No data yet.</div>;
-  const W = 600, H = 180, P = 22;
-  const vals = pts.map((p) => Number(p[y]) || 0);
-  const max = Math.max(1, ...vals);
-  const x = (i: number) => P + (i * (W - 2 * P)) / Math.max(1, pts.length - 1);
-  const yy = (v: number) => H - P - (v / max) * (H - 2 * P);
-  const d = vals.map((v, i) => `${i ? "L" : "M"}${x(i)},${yy(v)}`).join("");
-  return <svg className="seo-chart" viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none">
-    <path className="ar" d={`${d}L${x(vals.length - 1)},${H - P}L${x(0)},${H - P}Z`} />
-    <path className="ln" d={d} />
-    <text x={P} y={12}>{n(max)}</text>
-    <text x={P} y={H - 6}>{String(pts[0].date).slice(5)}</text>
-    <text x={W - P} y={H - 6} textAnchor="end">{String(pts[pts.length - 1].date).slice(5)}</text>
-  </svg>;
+  const metric = { key: y, label: y === "totalSessions" ? "AI assistant sessions" : label(y) };
+  return <AnalyticsChart rows={pts.map((p) => ({ date: String(p.date), values: { [y]: typeof p[y] === "number" ? p[y] : undefined } }))} metric={metric} metrics={[metric]} />;
 }
 
 export function SeoPage() {
