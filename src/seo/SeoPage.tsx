@@ -9,6 +9,8 @@ import { GeoSummary } from "./GeoSummary";
 import { AiPlatformIcon, AiPlatformName, aiPlatformName } from "./AiPlatformIcon";
 import "./seo.css";
 import { PageHeader } from "@/components/site/PageHeader";
+import { Button } from "@/components/ui/button";
+import { Copy, ExternalLink, Check } from "lucide-react";
 
 const eng = aiPlatformName;
 const n = (v: any) => (typeof v === "number" ? v.toLocaleString("en-US") : "—");
@@ -16,7 +18,7 @@ const pct = (v: any, d = 1) => (typeof v === "number" ? `${(v * 100).toFixed(d)}
 const tone = (s: number) => (s >= 70 ? "good" : s >= 45 ? "warn" : "bad");
 const day = (s?: string) => (s ? new Date(s).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }) : "—");
 
-const TABS = ["Overview", "GEO", "Network", "Traffic", "AI Visibility", "Prompts", "Competitors", "Citations", "Brand Perception", "Site Audit"] as const;
+const TABS = ["Overview", "GEO", "Network", "Traffic", "Video campaigns", "AI Visibility", "Prompts", "Competitors", "Citations", "Brand Perception", "Site Audit"] as const;
 type Tab = (typeof TABS)[number];
 
 function Card({ title, sub, children }: { title?: ReactNode; sub?: ReactNode; children: ReactNode }) {
@@ -77,10 +79,50 @@ export function SeoPage() {
     <nav className="seo-tabs" role="tablist">
       {TABS.map((t) => <button key={t} role="tab" aria-selected={tab === t} onClick={() => setTab(t)}>{t}</button>)}
     </nav>
-    {q.isLoading && <div className="canton-loader" style={{ padding: 40, textAlign: "center" }}><span className="spinner" /> Loading…</div>}
-    {q.error && <Card title="Couldn't load data"><p className="seo-mut">{String((q.error as Error).message)}</p></Card>}
-    {d && <Body tab={tab} d={d} go={setTab} />}
+    {tab === "Video campaigns" ? <VideoCampaigns /> : <>
+      {(tab === "Overview" || tab === "Traffic") && <VideoCampaigns />}
+      {q.isLoading && <div className="canton-loader" style={{ padding: 40, textAlign: "center" }}><span className="spinner" /> Loading…</div>}
+      {q.error && <Card title="Couldn't load data"><p className="seo-mut">{String((q.error as Error).message)}</p></Card>}
+      {d && <Body tab={tab} d={d} go={setTab} />}
+    </>}
   </div>;
+}
+
+const VIDEO_CAMPAIGNS = [
+  { title: "Canton Signals Teaser", campaign: "teaser", url: "https://canton.w3ai.io/video/teaser?utm_source=share&utm_medium=link&utm_campaign=teaser" },
+  { title: "Canton InTokenization", campaign: "canton_in_tokenization", url: "https://canton.w3ai.io/videos?video=canton-in-tokenization&utm_source=share&utm_medium=link&utm_campaign=canton_in_tokenization" },
+] as const;
+
+function VideoCampaigns() {
+  const [copied, setCopied] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  async function copy(url: string) {
+    setError(null);
+    try { await navigator.clipboard.writeText(url); setCopied(url); }
+    catch { setError("Couldn't copy the link. Select the address to copy it manually."); }
+  }
+  return <section className="seo-video-campaigns" aria-label="Video campaigns">
+    <h2>Video campaigns</h2>
+    <div className="seo-grid g2">
+      {VIDEO_CAMPAIGNS.map((video) => <article className="seo-card" key={video.campaign}>
+        <h3>{video.title}</h3>
+        <dl className="seo-campaign-tags">
+          <div><dt>Source</dt><dd>share</dd></div>
+          <div><dt>Medium</dt><dd>link</dd></div>
+          <div><dt>Campaign</dt><dd>{video.campaign}</dd></div>
+        </dl>
+        <a className="seo-campaign-url" href={video.url} target="_blank" rel="noreferrer">{video.url}</a>
+        <div className="seo-campaign-actions">
+          <Button variant="outline" size="sm" onClick={() => void copy(video.url)} aria-label={`Copy ${video.title} campaign link`}>
+            {copied === video.url ? <Check /> : <Copy />}{copied === video.url ? "Copied" : "Copy link"}
+          </Button>
+          <Button asChild variant="ghost" size="sm"><a href={video.url} target="_blank" rel="noreferrer"><ExternalLink />Open video</a></Button>
+        </div>
+      </article>)}
+    </div>
+    {error && <p className="seo-mut" role="alert">{error}</p>}
+    {copied && <span className="sr-only" role="status">Campaign link copied.</span>}
+  </section>;
 }
 
 function Body({ tab, d, go }: { tab: Tab; d: BotricBundle; go: (t: Tab) => void }) {
@@ -95,6 +137,7 @@ function Body({ tab, d, go }: { tab: Tab; d: BotricBundle; go: (t: Tab) => void 
     case "Site Audit": return <Audit d={d} />;
     case "Network": return <NetworkTab />;
     case "GEO": return <GeoTab d={d} />;
+    case "Video campaigns": return <VideoCampaigns />;
   }
 }
 

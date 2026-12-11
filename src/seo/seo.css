@@ -62,6 +62,15 @@
 .seo .seo-refresh:hover:not(:disabled){border-color:var(--ink3)}
 .seo .seo-refresh:disabled{opacity:.6;cursor:wait}
 .seo .seo-refresh-note{color:var(--ink3)}
+.seo-video-campaigns{margin-bottom:20px;min-width:0}
+.seo-video-campaigns h2{font-size:18px;font-weight:600;margin:0 0 12px}
+.seo-video-campaigns .seo-card{border-radius:8px}
+.seo-campaign-tags{display:flex;flex-wrap:wrap;gap:12px 24px;margin:0 0 12px;font-size:12px}
+.seo-campaign-tags dt{color:var(--ink3)}
+.seo-campaign-tags dd{margin:3px 0 0;color:var(--ink);overflow-wrap:anywhere}
+.seo-campaign-url{display:block;font-size:12px;line-height:1.6;color:var(--ink2);overflow-wrap:anywhere;text-decoration:underline;text-underline-offset:3px}
+.seo-campaign-url:hover{color:var(--lime)}
+.seo-campaign-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 /* Network tab */
 .net{--n1:oklch(0.93 0.2 115);--n2:oklch(0.72 0.2 25);--n3:oklch(0.75 0.15 200);--n4:oklch(0.7 0.22 320);--n5:oklch(0.8 0.17 70);--n6:oklch(0.72 0.19 155)}
 .net .c1{--c:var(--n1)}.net .c2{--c:var(--n2)}.net .c3{--c:var(--n3)}.net .c4{--c:var(--n4)}.net .c5{--c:var(--n5)}.net .c6{--c:var(--n6)}
