@@ -10,7 +10,7 @@ import { AiPlatformIcon, AiPlatformName, aiPlatformName } from "./AiPlatformIcon
 import "./seo.css";
 import { PageHeader } from "@/components/site/PageHeader";
 import { Button } from "@/components/ui/button";
-import { Copy, ExternalLink, Check } from "lucide-react";
+import { Copy, ExternalLink, Check, RefreshCw, ArrowRight } from "lucide-react";
 import { TrafficSeries } from "./TrafficSeries";
 
 const eng = aiPlatformName;
@@ -73,19 +73,23 @@ export function SeoPage() {
     finally { setBusy(false); }
   };
   return <div className="seo">
-    <PageHeader as="header" className="page-head-inset" eyebrow="Terminal · Analytics" primary="Network Analytics." secondary="How AI and search see us." />
-    <div className="seo-sub">How AI assistants and search engines see {d?.workspace?.url ?? "canton.w3ai.io"} · Data from Botric{d ? ` · updated ${new Date(d.fetchedAt).toLocaleString("en-US")}` : ""}
-      {" "}<button type="button" className="seo-refresh" onClick={refresh} disabled={busy}>{busy ? "Refreshing…" : "Refresh now"}</button>
-      {note && <span className="seo-refresh-note" role="status"> {note}</span>}</div>
-    <nav className="seo-tabs" role="tablist">
-      {TABS.map((t) => <button key={t} role="tab" aria-selected={tab === t} onClick={() => setTab(t)}>{t}</button>)}
+    <PageHeader as="header" className="page-head-inset" eyebrow="Canton Signals · Network intelligence" primary="Network Analytics." secondary="How AI and search see us.">
+      <div className="seo-snapshot">
+        <p className="seo-sub">{d?.workspace?.url ?? "canton.w3ai.io"} · Botric snapshot{d ? ` · ${new Date(d.fetchedAt).toLocaleString("en-US")}` : ""}</p>
+        <Button variant="outline" onClick={refresh} disabled={busy}><RefreshCw className={busy ? "animate-spin" : ""} />{busy ? "Refreshing…" : "Refresh now"}</Button>
+      </div>
+      {note && <p className="seo-refresh-note seo-sub" role="status">{note}</p>}
+    </PageHeader>
+    <nav className="seo-tabs" role="tablist" aria-label="Analytics views">
+      {TABS.map((t) => <Button variant="ghost" key={t} id={`analytics-tab-${t.replaceAll(" ", "-")}`} role="tab" aria-selected={tab === t} aria-controls="analytics-content" onClick={() => setTab(t)}>{t}</Button>)}
     </nav>
+    <div id="analytics-content" role="tabpanel" aria-labelledby={`analytics-tab-${tab.replaceAll(" ", "-")}`}>
     {tab === "Video campaigns" ? <VideoCampaigns /> : <>
-      {(tab === "Overview" || tab === "Traffic") && <VideoCampaigns />}
       {q.isLoading && <div className="canton-loader" style={{ padding: 40, textAlign: "center" }}><span className="spinner" /> Loading…</div>}
       {q.error && <Card title="Couldn't load data"><p className="seo-mut">{String((q.error as Error).message)}</p></Card>}
       {d && <Body tab={tab} d={d} go={setTab} />}
     </>}
+    </div>
   </div>;
 }
 
@@ -153,7 +157,7 @@ function LiveDeploymentHealth() {
       <p>{health?.detail ?? "Checking the live domain for the Analytics connection fix."}</p>
       {health && <small>Checked {new Date(health.checkedAt).toLocaleString("en-US")}{health.dataFetchedAt ? ` · Analytics data ${new Date(health.dataFetchedAt).toLocaleString("en-US")}` : ""}</small>}
     </div>
-    <button className="chip" type="button" onClick={() => void q.refetch()} disabled={q.isFetching}>{q.isFetching ? "Checking…" : "Check again"}</button>
+    <Button variant="outline" size="sm" onClick={() => void q.refetch()} disabled={q.isFetching}><RefreshCw />{q.isFetching ? "Checking…" : "Check again"}</Button>
   </section>;
 }
 
@@ -161,8 +165,9 @@ function Overview({ d, go }: { d: BotricBundle; go: (t: Tab) => void }) {
   const v = d.visibility ?? {}, a = d.audit ?? {}, g = d.ga4?.overview ?? {}, s = d.gsc?.summaryKpis ?? {};
   const sov = d.competitors?.overview?.shareOfVoice;
   return <div className="seo-grid">
-    <GeoSummary d={d} />
-    <LiveDeploymentHealth />
+    <TrafficSeries rows={d.ga4?.trend ?? []} startDate={d.ga4?.range?.startDate ?? ""} endDate={d.ga4?.range?.endDate ?? ""} />
+    <Card title="AI assistant traffic" sub={`${n(d.aiTraffic?.totals?.sessions)} AI sessions of ${n(d.aiTraffic?.totals?.totalSessions)} · saved period`}><Line pts={d.aiTraffic?.trend ?? []} y="totalSessions" /></Card>
+    <div className="seo-section-heading"><h2>Performance summary</h2><span className="seo-mut">Latest saved results · full reporting periods</span></div>
     <div className="seo-grid g5">
       <Kpi l="AI mention rate" v={`${v.mentionRate ?? "—"}%`} s={`${v.promptsTested ?? 0} prompts · 5 engines`} />
       <Kpi l="Share of voice" v={`${sov?.pct ?? "—"}%`} s={`Rank #${d.competitors?.overview?.rank?.position ?? "—"} of ${d.competitors?.overview?.rank?.of ?? "—"}`} />
@@ -170,12 +175,13 @@ function Overview({ d, go }: { d: BotricBundle; go: (t: Tab) => void }) {
       <Kpi l="Visitors · 30d" v={n(g.activeUsers)} s={`${n(g.sessions)} sessions`} />
       <Kpi l="Search clicks · 30d" v={n(s.clicks)} s={`${n(s.impressions)} impressions`} />
     </div>
+    <GeoSummary d={d} />
     <div className="seo-grid g2">
       <Card title="AI Visibility (GEO)" sub={`last run ${day(v.completedAt)}`}>
         <div className="gauge"><Gauge v={v.geoScore ?? 0} label="GEO score" />
           <div><b className={tone(v.geoScore ?? 0)}>{(v.geoScore ?? 0) >= 70 ? "Strong" : (v.geoScore ?? 0) >= 45 ? "Fair" : "Needs improvement"}</b>
             <p className="seo-mut">{n(v.citationsNamingYou)} of {n(v.totalCitations)} AI sources cite you · sentiment {v.sentiment?.label} ({v.sentiment?.score})</p>
-            <button className="chip" onClick={() => go("AI Visibility")}>Open →</button></div></div>
+            <Button variant="link" size="sm" onClick={() => go("AI Visibility")}>AI Visibility<ArrowRight /></Button></div></div>
       </Card>
       <Card title="Site Audit" sub={`${a.pagesAnalyzed ?? 0} pages · ${day(a.createdAt)}`}>
         <div className="gauge gauge-top"><Gauge v={a.score ?? 0} label={`Grade ${a.grade ?? ""}`} />
@@ -183,13 +189,10 @@ function Overview({ d, go }: { d: BotricBundle; go: (t: Tab) => void }) {
       </Card>
     </div>
     <div className="seo-grid g2">
-      <Card title="Visitors" sub="Google Analytics · daily"><Line pts={d.ga4?.trend ?? []} y="activeUsers" /></Card>
-      <Card title="AI assistant traffic" sub={`${n(d.aiTraffic?.totals?.sessions)} AI sessions of ${n(d.aiTraffic?.totals?.totalSessions)}`}><Line pts={d.aiTraffic?.trend ?? []} y="totalSessions" /></Card>
+      <Card title="Top prompts mentioning you" sub={<Button variant="link" size="sm" onClick={() => go("Prompts")}>View all<ArrowRight /></Button>}><PromptTable rows={d.prompts.slice(0, 6)} /></Card>
+      <Card title="Sites citing you" sub={<Button variant="link" size="sm" onClick={() => go("Citations")}>View all<ArrowRight /></Button>}><SourceTable rows={(d.citations?.sources ?? []).slice(0, 6)} /></Card>
     </div>
-    <div className="seo-grid g2">
-      <Card title="Top prompts mentioning you" sub={<button className="chip" onClick={() => go("Prompts")}>View all</button>}><PromptTable rows={d.prompts.slice(0, 6)} /></Card>
-      <Card title="Sites citing you" sub={<button className="chip" onClick={() => go("Citations")}>All</button>}><SourceTable rows={(d.citations?.sources ?? []).slice(0, 6)} /></Card>
-    </div>
+    <LiveDeploymentHealth />
   </div>;
 }
 
@@ -369,6 +372,7 @@ function GA({ d }: { d: BotricBundle }) {
       <Card title="Sources"><table className="seo-t"><tbody>{(g.sources ?? []).map((s: any) => <tr key={s.sourceMedium}><td>{s.sourceMedium}</td><td className="r">{n(s.sessions)}</td></tr>)}</tbody></table></Card>
       <Card title="Events"><table className="seo-t"><tbody>{(g.events ?? []).map((e: any) => <tr key={e.eventName}><td>{e.eventName}</td><td className="r">{n(e.eventCount)}</td><td className="r seo-mut">{n(e.activeUsers)} users</td></tr>)}</tbody></table></Card>
     </div>
+    <VideoCampaigns />
   </div>;
 }
 

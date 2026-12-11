@@ -37,6 +37,7 @@ export function TrafficSeries({ rows, endDate, startDate }: { rows: TrafficDay[]
     </div>
     <p className="seo-mut" role="status">{window.error ?? `${window.from} → ${window.to} · ${window.rows.length} observed days · ${metric.label}`}</p>
     {window.error ? <p role="alert" className="seo-mut">{window.error}</p> : !points.length ? <p className="seo-mut">No observations in this date range.</p> : table ? <div className="seo-scroll"><table className="seo-t"><thead><tr><th>Date</th>{METRICS.map((m) => <th className="r" key={m.key}>{m.label}</th>)}</tr></thead><tbody>{window.rows.map((r) => <tr key={r.date}><td>{r.date}</td>{METRICS.map((m) => <td className="r" key={m.key}>{r[m.key]?.toLocaleString("en-US") ?? "—"}</td>)}</tr>)}</tbody></table></div> : <svg className="seo-chart" viewBox="0 0 600 180" role="img" aria-label={`${metric.label}, ${window.from} to ${window.to}, ${points.length} daily observations`}>
+      {[0, .5, 1].map((v) => <line key={v} className="seo-traffic-grid" x1="24" x2="576" y1={156 - v * 128} y2={156 - v * 128} />)}
       <path className="ln" d={path} />
       {points.map((p) => <circle key={p.date} cx={p.x} cy={p.y} r="3" className="seo-traffic-point"><title>{p.date}: {p.value?.toLocaleString("en-US") ?? "Unavailable"} {metric.label.toLowerCase()}</title></circle>)}
       <text x="24" y="15">{max.toLocaleString("en-US")}</text>

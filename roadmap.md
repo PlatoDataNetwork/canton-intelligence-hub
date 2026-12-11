@@ -1,5 +1,9 @@
 # Roadmap
 
+## Analytics chart-first layout (11 Dec 2026)
+- [x] Remove Video campaigns from Overview; retain the dedicated tab and Traffic section.
+- [x] Reuse existing analytics data and charts in an X Data-style layout, with charts first and responsive metrics/tables; verified saved snapshot filters, chart/table switching, both campaign locations and a fresh phone visit without page errors; 19 focused tests pass. Preview only.
+
 ## Distinct video links and tracking (11 Dec 2026)
 - [x] Keep /video as the main library; give all three videos distinct /video/<id> links, preserve old query links and UTM parameters, and verify sharing, playback and phone layout. Preview only.
 - [x] Provide the requested tokenization query link with share/link UTM tags and its own campaign name.
