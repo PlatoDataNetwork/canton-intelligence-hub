@@ -120,7 +120,6 @@ function Overview({ d, go }: { d: BotricBundle; go: (t: Tab) => void }) {
   const sov = d.competitors?.overview?.shareOfVoice;
   return <div className="seo-grid">
     <TrafficSeries rows={d.ga4?.trend ?? []} startDate={d.ga4?.range?.startDate ?? ""} endDate={d.ga4?.range?.endDate ?? ""} />
-    <Card title="AI assistant traffic" sub={`${n(d.aiTraffic?.totals?.sessions)} AI sessions of ${n(d.aiTraffic?.totals?.totalSessions)} · saved period`}><Line pts={d.aiTraffic?.trend ?? []} y="totalSessions" /></Card>
     <div className="seo-section-heading"><h2>Performance summary</h2><span className="seo-mut">Latest saved results · full reporting periods</span></div>
     <div className="seo-grid g5">
       <Kpi l="AI mention rate" v={`${v.mentionRate ?? "—"}%`} s={`${v.promptsTested ?? 0} prompts · 5 engines`} />
