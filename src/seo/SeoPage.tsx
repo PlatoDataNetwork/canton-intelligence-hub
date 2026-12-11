@@ -10,7 +10,8 @@ import { AiPlatformIcon, AiPlatformName, aiPlatformName } from "./AiPlatformIcon
 import "./seo.css";
 import { PageHeader } from "@/components/site/PageHeader";
 import { Button } from "@/components/ui/button";
-import { Copy, ExternalLink, Check, RefreshCw, ArrowRight } from "lucide-react";
+import { RefreshCw, ArrowRight } from "lucide-react";
+import { VideoCampaigns } from "./VideoCampaigns";
 import { TrafficSeries } from "./TrafficSeries";
 import { AnalyticsChart } from "./AnalyticsChart";
 
@@ -81,43 +82,6 @@ export function SeoPage() {
     </>}
     </div>
   </div>;
-}
-
-const VIDEO_CAMPAIGNS = [
-  { title: "Canton Signals Teaser", campaign: "teaser", url: "https://canton.w3ai.io/video/teaser?utm_source=share&utm_medium=link&utm_campaign=teaser" },
-  { title: "Canton InTokenization", campaign: "canton_in_tokenization", url: "https://canton.w3ai.io/videos?video=canton-in-tokenization&utm_source=share&utm_medium=link&utm_campaign=canton_in_tokenization" },
-] as const;
-
-function VideoCampaigns() {
-  const [copied, setCopied] = useState<string | null>(null);
-  const [error, setError] = useState<string | null>(null);
-  async function copy(url: string) {
-    setError(null);
-    try { await navigator.clipboard.writeText(url); setCopied(url); }
-    catch { setError("Couldn't copy the link. Select the address to copy it manually."); }
-  }
-  return <section className="seo-video-campaigns" aria-label="Video campaigns">
-    <h2>Video campaigns</h2>
-    <div className="seo-grid g2">
-      {VIDEO_CAMPAIGNS.map((video) => <article className="seo-card" key={video.campaign}>
-        <h3>{video.title}</h3>
-        <dl className="seo-campaign-tags">
-          <div><dt>Source</dt><dd>share</dd></div>
-          <div><dt>Medium</dt><dd>link</dd></div>
-          <div><dt>Campaign</dt><dd>{video.campaign}</dd></div>
-        </dl>
-        <a className="seo-campaign-url" href={video.url} target="_blank" rel="noreferrer">{video.url}</a>
-        <div className="seo-campaign-actions">
-          <Button variant="outline" size="sm" onClick={() => void copy(video.url)} aria-label={`Copy ${video.title} campaign link`}>
-            {copied === video.url ? <Check /> : <Copy />}{copied === video.url ? "Copied" : "Copy link"}
-          </Button>
-          <Button asChild variant="ghost" size="sm"><a href={video.url} target="_blank" rel="noreferrer"><ExternalLink />Open video</a></Button>
-        </div>
-      </article>)}
-    </div>
-    {error && <p className="seo-mut" role="alert">{error}</p>}
-    {copied && <span className="sr-only" role="status">Campaign link copied.</span>}
-  </section>;
 }
 
 function Body({ tab, d, go }: { tab: Tab; d: BotricBundle; go: (t: Tab) => void }) {

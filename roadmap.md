@@ -1,5 +1,9 @@
 # Roadmap
 
+## Interactive video campaign analytics (11 Dec 2026)
+- [x] Build filters, real recorded-event charts, campaign comparison, event pagination and CSV for both tracked video links; preserve links and exclude unmeasured playback claims.
+- [x] Verified the one recorded InTokenization page view/session, Teaser empty state, date/source filters, chart rollover, daily table, CSV readback and phone layout; six focused tests pass. Preview only; plays, completion and watch time remain unmeasured.
+
 ## Analytics chart-first layout (11 Dec 2026)
 - [x] Remove Video campaigns from Overview; retain the dedicated tab and Traffic section.
 - [x] Reuse existing analytics data and charts in an X Data-style layout, with charts first and responsive metrics/tables; verified saved snapshot filters, chart/table switching, both campaign locations and a fresh phone visit without page errors; 19 focused tests pass. Preview only.

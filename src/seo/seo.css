@@ -77,6 +77,10 @@
 .seo-campaign-url{display:block;font-size:12px;line-height:1.6;color:var(--ink2);overflow-wrap:anywhere;text-decoration:underline;text-underline-offset:3px}
 .seo-campaign-url:hover{color:var(--lime)}
 .seo-campaign-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.seo-campaign-filters{display:flex;align-items:center;flex-wrap:wrap;gap:10px;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.seo-campaign-filters label{display:grid;gap:4px;font-size:12px;color:var(--ink3)}
+.seo-campaign-chart{min-width:0;border-top:1px solid var(--line);padding-top:20px}.seo-campaign-chart h3{font-size:16px;font-weight:600;margin:0 0 12px}
+.seo-campaign-empty{min-height:308px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px;text-align:center;border-bottom:1px solid var(--line);font-size:14px}
 .seo-traffic-series{min-width:0;border-top:1px solid var(--line);padding:22px 0 0}
 .seo-traffic-toolbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:12px}
 .seo-traffic-toolbar h2,.seo-traffic-summary{font-size:18px;font-weight:600;margin:0}
