@@ -101,10 +101,12 @@ export const developerQuery = (id: string, shards = DEV_SHARDS, repoShards = REP
   staleTime: 60 * 60_000,
 });
 
-/** Scope filter value: one scope, "all", or the default Canton core + Directory. */
+/** Scope filter value: one scope, the default "all", or Canton core + Directory. */
 export type ScopeFilter = Scope | "all" | "canton";
-export const SCOPE_FILTERS: [ScopeFilter, string][] = [["canton", "Canton core + Directory"], ["all", "All scopes"], ["canton_core", "Canton core"], ["directory", "Directory"], ["feed", "Feed"], ["org", "Org"]];
-export const DEFAULT_SCOPE: ScopeFilter = "canton";
+export const SCOPE_FILTERS: [ScopeFilter, string][] = [["all", "All scopes"], ["canton_core", "Canton core"], ["canton", "Canton core + Directory"], ["directory", "Directory"], ["org", "Org"], ["feed", "Feed"]];
+export const DEFAULT_SCOPE: ScopeFilter = "all";
+/** List order across scopes: Canton core first, then Directory, Org, Feed; the chosen sort applies within each. */
+export const SCOPE_ORDER: Record<Scope, number> = { canton_core: 0, directory: 1, org: 2, feed: 3 };
 export const scopeMatches = (f: ScopeFilter, s: Scope) => f === "all" || (f === "canton" ? s === "canton_core" || s === "directory" : s === f);
 
 /** Rank within the developer's own group: Canton core + Directory together, Feed apart, Org unranked. */

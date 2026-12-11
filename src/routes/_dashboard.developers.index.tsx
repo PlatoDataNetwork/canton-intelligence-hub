@@ -1,7 +1,7 @@
 import { useCallback, useMemo, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery, useSuspenseQuery } from "@tanstack/react-query";
-import { DEFAULT_SCOPE, developerIndexQuery, isActive, LANG_COLORS, needsFeedIndex, rankRows, resetGithubSnapshot, SCOPE_FILTERS, scopeMatches, type DevRow, type ScopeFilter } from "@/developers/data";
+import { DEFAULT_SCOPE, developerIndexQuery, isActive, LANG_COLORS, needsFeedIndex, rankRows, resetGithubSnapshot, SCOPE_FILTERS, SCOPE_ORDER, scopeMatches, type DevRow, type ScopeFilter } from "@/developers/data";
 import { DevAvatar } from "@/developers/Avatar";
 import "@/developers/developers.css";
 import { KitSelect } from "@/components/ui/kit-select";
@@ -47,7 +47,7 @@ function DevelopersPage() {
       (!needle || d.name.toLowerCase().includes(needle) || !!d.login?.toLowerCase().includes(needle) || d.aka.some((a) => a.toLowerCase().includes(needle)) || d.repos.some((r) => r.toLowerCase().includes(needle))) &&
       (!org || orgsOf(d).has(org)) && (!lang || d.repos.some((r) => repoMeta[r]?.l === lang)) && (!active || isActive(d, main.dailyEnd)));
     const key = { commits: (x: typeof list[0]) => x.d.commits, c365: (x: typeof list[0]) => x.d.c365 ?? 0, repos: (x: typeof list[0]) => x.d.repos.length, recent: (x: typeof list[0]) => x.d.last ? Date.parse(x.d.last) : 0, tenure: (x: typeof list[0]) => x.d.months ?? 0 }[sort];
-    return list.sort((a, b) => key(b) - key(a) || b.d.commits - a.d.commits);
+    return list.sort((a, b) => SCOPE_ORDER[a.d.scope] - SCOPE_ORDER[b.d.scope] || key(b) - key(a) || b.d.commits - a.d.commits);
   }, [scoped, q, sort, org, lang, active, repoMeta, orgsOf, main.dailyEnd]);
   const orgs = useMemo(() => { const m = new Map<string, number>(); scoped.forEach(({ d }) => orgsOf(d).forEach((o) => o && m.set(o, (m.get(o) || 0) + 1))); return [...m].sort((a, b) => b[1] - a[1]); }, [scoped, orgsOf]);
   const langs = useMemo(() => { const m = new Map<string, number>(); Object.values(repoMeta).forEach((r) => r.l && m.set(r.l, (m.get(r.l) || 0) + 1)); return [...m].sort((a, b) => b[1] - a[1]); }, [repoMeta]);

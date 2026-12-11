@@ -1,14 +1,19 @@
 import { readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { DEFAULT_SCOPE, DEV_SHARDS, needsFeedIndex, parseIndex, rankRows, REPO_SHARDS, SCOPE_FILTERS, scopeMatches, shardOf, type DevRow, type Scope } from "./data";
+import { DEFAULT_SCOPE, DEV_SHARDS, needsFeedIndex, parseIndex, rankRows, REPO_SHARDS, SCOPE_FILTERS, SCOPE_ORDER, scopeMatches, shardOf, type DevRow, type Scope } from "./data";
 
 const DIR = path.resolve(__dirname, "../../public/canton/data/developers");
 const read = (f: string) => JSON.parse(readFileSync(path.join(DIR, f), "utf8"));
 
 describe("scope filter", () => {
-  it("defaults to Canton core + Directory", () => {
-    expect(DEFAULT_SCOPE).toBe("canton");
+  it("defaults to all scopes, listed All first and then Canton core", () => {
+    expect(DEFAULT_SCOPE).toBe("all");
+    expect(SCOPE_FILTERS.map(([k]) => k)).toEqual(["all", "canton_core", "canton", "directory", "org", "feed"]);
+    const order = (["feed", "org", "directory", "canton_core"] as Scope[]).sort((a, b) => SCOPE_ORDER[a] - SCOPE_ORDER[b]);
+    expect(order).toEqual(["canton_core", "directory", "org", "feed"]);
+  });
+  it("Canton core + Directory still matches both", () => {
     expect(scopeMatches("canton", "canton_core")).toBe(true);
     expect(scopeMatches("canton", "directory")).toBe(true);
     expect(scopeMatches("canton", "feed")).toBe(false);
