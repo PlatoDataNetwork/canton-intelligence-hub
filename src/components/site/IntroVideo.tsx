@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { assetUrl } from "@/lib/responsive-image";
 import introVideo from "@/assets/canton-signals-intro-1080.mp4.asset.json";
+import { VIDEOS, videoShareUrl } from "@/lib/video-catalog";
 
 /**
  * The Canton Signals intro video, shown in a dark overlay. One implementation for the
@@ -44,7 +45,7 @@ export function IntroVideoOverlay({ open, onClose, src, shareUrl }: { open: bool
             if (v.src !== new URL(videoUrl, location.href).href) { v.src = videoUrl; v.play().catch(() => {}); }
           }}
         />
-        <ShareTray shareUrl={shareUrl} />
+        <ShareTray shareUrl={VIDEOS.find((video) => video.src === videoUrl) ? videoShareUrl(VIDEOS.find((video) => video.src === videoUrl)?.id ?? "teaser") : shareUrl} />
       </div>
     </div>
   );
@@ -57,8 +58,8 @@ function startPlayback(v: HTMLVideoElement | null) {
   v.play().catch(() => { v.muted = true; v.play().catch(() => {}); });
 }
 
-// Shares the dedicated /video page, which opens the clip on arrival instead of the plain Home page.
-const SHARE_URL = "https://canton.w3ai.io/video";
+// Shares the dedicated clip address, not the media library.
+const SHARE_URL = videoShareUrl("teaser");
 const SHARE_TEXT = "Canton Signals: open to everyone, free forever.";
 
 function ShareTray({ shareUrl }: { shareUrl?: string | undefined }) {

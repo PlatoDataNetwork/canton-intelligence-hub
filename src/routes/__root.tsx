@@ -153,7 +153,7 @@ const SITE_SCHEMA = {
   ],
 };
 /** Pages that publish their own canonical link in head(). */
-const OWN_CANONICAL = (path: string) => path === "/videos" || path === "/video" || path === "/deepdive" || path === "/network/analytics" || path.startsWith("/feed/");
+const OWN_CANONICAL = (path: string) => path === "/videos" || path === "/video" || path.startsWith("/video/") || path === "/deepdive" || path === "/network/analytics" || path.startsWith("/feed/");
 
 function RootShell({ children }: { children: ReactNode }) {
   const { pathname } = useLocation();
@@ -179,7 +179,7 @@ function RootComponent() {
   const { pathname } = useLocation();
   const clean = pathname.replace(/\/$/, "") || "/";
   const dashboard = useMatches().some((match) => match.routeId === "/_dashboard");
-  const isSite = !dashboard && (clean === "/videos" || SITE_PATHS.has(clean) || clean.startsWith("/feed/") || clean.startsWith("/feed/") || clean.startsWith("/projects/") || clean.startsWith("/rewards/") || clean.startsWith("/signals-v2/"));
+  const isSite = !dashboard && (clean === "/videos" || clean.startsWith("/video/") || SITE_PATHS.has(clean) || clean.startsWith("/feed/") || clean.startsWith("/feed/") || clean.startsWith("/projects/") || clean.startsWith("/rewards/") || clean.startsWith("/signals-v2/"));
 
   const bare = clean === "/signal-wave" || clean === "/research-deck-preview" || clean === "/research-deck";
   // rewards.canton.w3ai.io opens the in-app Rewards page.

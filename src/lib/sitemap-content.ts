@@ -5,7 +5,7 @@ export const SITEMAP_PAGE_SIZE = 1000;
 
 // Public, indexable pages. Add new public pages here.
 export const SITEMAP_PAGE_PATHS = [
-  "/", "/video", "/deepdive", "/about", "/cipx-index", "/research", "/community", "/disclaimer", "/signals", "/blog", "/projects",
+  "/", "/video", "/video/canton-in-tokenization", "/video/deepdive", "/video/teaser", "/deepdive", "/about", "/cipx-index", "/research", "/community", "/disclaimer", "/signals", "/blog", "/projects",
   "/overview", "/registry", "/showcase", "/whitepapers", "/calendar", "/backtest", "/search", "/social", "/rewards", "/index",
   "/developers", "/dev-fund", "/validators", "/api", "/adoption", "/analyst", "/coverage", "/data-export", "/deck", "/divergence", "/explorer",
   "/wiki", "/exports", "/github", "/graph", "/network", "/universe", "/roadmap", "/method", "/network/analytics",

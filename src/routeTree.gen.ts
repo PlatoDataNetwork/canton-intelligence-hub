@@ -82,6 +82,7 @@ import { Route as ProjectsIndexRouteImport } from './routes/projects.index'
 import { Route as ProjectsSlugRouteImport } from './routes/projects.$slug'
 import { Route as RewardsProgramIdRouteImport } from './routes/rewards.$programId'
 import { Route as RewardsSubmitRouteImport } from './routes/rewards.submit'
+import { Route as VideoVideoIdRouteImport } from './routes/video_.$videoId'
 import { Route as DashboardApiDocumentationRouteImport } from './routes/_dashboard.api_.documentation'
 import { Route as DashboardAssetIdRouteImport } from './routes/_dashboard.asset.$id'
 import { Route as DashboardCipMediaIndexRouteImport } from './routes/_dashboard.cip-media.index'
@@ -553,6 +554,11 @@ const RewardsProgramIdRoute = RewardsProgramIdRouteImport.update({
 const RewardsSubmitRoute = RewardsSubmitRouteImport.update({
   id: '/rewards/submit',
   path: '/rewards/submit',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VideoVideoIdRoute = VideoVideoIdRouteImport.update({
+  id: '/video_/$videoId',
+  path: '/video/$videoId',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DashboardApiDocumentationRoute =
@@ -1172,6 +1178,7 @@ export interface FileRoutesByFullPath {
   '/projects/$slug': typeof ProjectsSlugRoute
   '/rewards/$programId': typeof RewardsProgramIdRoute
   '/rewards/submit': typeof RewardsSubmitRoute
+  '/video/$videoId': typeof VideoVideoIdRoute
   '/app/': typeof AppIndexRoute
   '/projects/': typeof ProjectsIndexRoute
   '/api/documentation': typeof DashboardApiDocumentationRoute
@@ -1347,6 +1354,7 @@ export interface FileRoutesByTo {
   '/projects/$slug': typeof ProjectsSlugRoute
   '/rewards/$programId': typeof RewardsProgramIdRoute
   '/rewards/submit': typeof RewardsSubmitRoute
+  '/video/$videoId': typeof VideoVideoIdRoute
   '/app': typeof AppIndexRoute
   '/projects': typeof ProjectsIndexRoute
   '/api/documentation': typeof DashboardApiDocumentationRoute
@@ -1525,6 +1533,7 @@ export interface FileRoutesById {
   '/projects/$slug': typeof ProjectsSlugRoute
   '/rewards/$programId': typeof RewardsProgramIdRoute
   '/rewards/submit': typeof RewardsSubmitRoute
+  '/video_/$videoId': typeof VideoVideoIdRoute
   '/app/': typeof AppIndexRoute
   '/projects/': typeof ProjectsIndexRoute
   '/_dashboard/api_/documentation': typeof DashboardApiDocumentationRoute
@@ -1703,6 +1712,7 @@ export interface FileRouteTypes {
     | '/projects/$slug'
     | '/rewards/$programId'
     | '/rewards/submit'
+    | '/video/$videoId'
     | '/app/'
     | '/projects/'
     | '/api/documentation'
@@ -1878,6 +1888,7 @@ export interface FileRouteTypes {
     | '/projects/$slug'
     | '/rewards/$programId'
     | '/rewards/submit'
+    | '/video/$videoId'
     | '/app'
     | '/projects'
     | '/api/documentation'
@@ -2055,6 +2066,7 @@ export interface FileRouteTypes {
     | '/projects/$slug'
     | '/rewards/$programId'
     | '/rewards/submit'
+    | '/video_/$videoId'
     | '/app/'
     | '/projects/'
     | '/_dashboard/api_/documentation'
@@ -2193,6 +2205,7 @@ export interface RootRouteChildren {
   FeedSlugRoute: typeof FeedSlugRoute
   RewardsProgramIdRoute: typeof RewardsProgramIdRoute
   RewardsSubmitRoute: typeof RewardsSubmitRoute
+  VideoVideoIdRoute: typeof VideoVideoIdRoute
   AppIndexRoute: typeof AppIndexRoute
   ApiPublicAgentProxyRoute: typeof ApiPublicAgentProxyRoute
   ApiPublicAgentsRoute: typeof ApiPublicAgentsRoute
@@ -2791,6 +2804,13 @@ declare module '@tanstack/react-router' {
       path: '/rewards/submit'
       fullPath: '/rewards/submit'
       preLoaderRoute: typeof RewardsSubmitRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/video_/$videoId': {
+      id: '/video_/$videoId'
+      path: '/video/$videoId'
+      fullPath: '/video/$videoId'
+      preLoaderRoute: typeof VideoVideoIdRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_dashboard/api_/documentation': {
@@ -3681,6 +3701,7 @@ const rootRouteChildren: RootRouteChildren = {
   FeedSlugRoute: FeedSlugRoute,
   RewardsProgramIdRoute: RewardsProgramIdRoute,
   RewardsSubmitRoute: RewardsSubmitRoute,
+  VideoVideoIdRoute: VideoVideoIdRoute,
   AppIndexRoute: AppIndexRoute,
   ApiPublicAgentProxyRoute: ApiPublicAgentProxyRoute,
   ApiPublicAgentsRoute: ApiPublicAgentsRoute,
