@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { summarize, dailyCounts, type XPost } from "./x-data";
+import { summarize, dailyCounts, totalAccountPosts, type XPost } from "./x-data";
 
 const p = (d: string, impressions: number, likes: number, extra: Partial<XPost> = {}): XPost => ({
   id: d, text: "", createdAt: d, likes, reposts: 0, replies: 0, quotes: 0, bookmarks: 0, impressions,
@@ -7,6 +7,25 @@ const p = (d: string, impressions: number, likes: number, extra: Partial<XPost> 
 });
 
 describe("x data", () => {
+  const accounts = [
+    { handle: "CantonSignals", fetchedAt: "2026-12-11T21:47:00Z", postCount: 1200, posts: [p("2026-12-11T01:00:00Z", 200, 3)] },
+    { handle: "infinitimarkets", fetchedAt: "2026-12-11T21:47:00Z", postCount: 3400, posts: [] },
+  ];
+  it("uses X account totals instead of the recent-post sample", () => {
+    expect(totalAccountPosts(accounts)).toBe(4600);
+  });
+  it("uses the selected account's total independently of its loaded posts", () => {
+    expect(totalAccountPosts(accounts, "infinitimarkets")).toBe(3400);
+  });
+  it("does not report an incomplete combined total when X omits an account count", () => {
+    expect(totalAccountPosts([...accounts, { handle: "infinitisignals", fetchedAt: "2026-12-11T21:47:00Z" }])).toBeNull();
+  });
+  it("preserves a genuine zero and rejects invalid or unavailable counts", () => {
+    expect(totalAccountPosts([{ handle: "zero", fetchedAt: "", postCount: 0 }])).toBe(0);
+    expect(totalAccountPosts([{ handle: "invalid", fetchedAt: "", postCount: -1 }])).toBeNull();
+    expect(totalAccountPosts([{ handle: "failed", fetchedAt: "", postCount: 10, error: "Unavailable" }])).toBeNull();
+    expect(totalAccountPosts(accounts, "missing")).toBeNull();
+  });
   it("keeps post profile clicks from X", () => {
     expect(summarize([p("2026-12-07T01:00:00Z", 200, 3, { profileClicks: 7 })]).profileClicks).toBe(7);
   });

@@ -12,6 +12,12 @@ export type XAccountData = {
 };
 export type XDataBundle = { generatedAt: string; accounts: XAccountData[] };
 
+/** X's account-wide post totals, never the loaded or filtered timeline size. */
+export function totalAccountPosts(accounts: XAccountData[], handle = "all"): number | null {
+  const selected = accounts.filter((a) => handle === "all" || a.handle === handle);
+  if (!selected.length || selected.some((a) => a.error || typeof a.postCount !== "number" || !Number.isSafeInteger(a.postCount) || a.postCount < 0)) return null;
+  return selected.reduce((total, a) => total + (a.postCount ?? 0), 0);
+}
 
 export const engagement = (p: XPost) => p.likes + p.reposts + p.replies + p.quotes + p.bookmarks;
 

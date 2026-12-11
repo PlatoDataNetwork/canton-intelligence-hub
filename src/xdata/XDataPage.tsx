@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useQueryClient, useSuspenseQuery, queryOptions } from "@tanstack/react-query";
 import { getXData, refreshXData } from "./x-data.functions";
-import { engagement, summarize } from "./x-data";
+import { engagement, summarize, totalAccountPosts } from "./x-data";
 import { filterPosts, type AccountPost, type PostFilters } from "./x-filters";
 import { PageHeader } from "@/components/site/PageHeader";
 import { Button } from "@/components/ui/button";
@@ -54,6 +54,9 @@ export function XDataPage() {
   const update = (patch: Partial<PostFilters>) => { setFilters((f) => ({ ...f, ...patch })); setPage(1); };
   const posts = filterPosts(data.accounts, filters, data.generatedAt);
   const s = summarize(posts);
+  const totalPosts = totalAccountPosts(data.accounts, filters.account);
+  const selectedAccounts = data.accounts.filter((a) => filters.account === "all" || a.handle === filters.account);
+  const totalPostsNote = totalPosts === null ? "Account total unavailable from X" : selectedAccounts.some((a) => a.staleReason) ? "X account total · last successful snapshot" : "X account total · all time";
   const pages = Math.max(1, Math.ceil(posts.length / PAGE_SIZE));
   const currentPage = Math.min(page, pages);
   const shown = posts.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE);
@@ -85,7 +88,7 @@ export function XDataPage() {
         {filters.days === "custom" && <><label>From<Input type="date" aria-label="Post start date" value={filters.start} onChange={(e) => update({ start: e.target.value })} /></label><label>To<Input type="date" aria-label="Post end date" value={filters.end} onChange={(e) => update({ end: e.target.value })} /></label></>}
       </div>
       {invalidRange && <p role="alert" className="xd-subtle mb-4">Choose valid dates with the start on or before the end.</p>}
-      <div className="xd-metrics"><Stat label="Filtered posts" value={fmt(s.posts)} /><Stat label="Impressions" value={fmt(s.impressions)} /><Stat label="Engagements" value={fmt(s.engagements)} /><Stat label="Engagement rate" value={s.impressions ? pct(s.rate) : "—"} /><Stat label="Link clicks" value={fmt(s.linkClicks)} note={s.linkClicks === null ? "Not returned by X" : undefined} /><Stat label="Profile clicks" value={fmt(s.profileClicks)} note={s.profileClicks === null ? "Not returned by X" : undefined} /></div>
+      <div className="xd-metrics"><Stat label="Total posts" value={fmt(totalPosts)} note={totalPostsNote} /><Stat label="Impressions" value={fmt(s.impressions)} /><Stat label="Engagements" value={fmt(s.engagements)} /><Stat label="Engagement rate" value={s.impressions ? pct(s.rate) : "—"} /><Stat label="Link clicks" value={fmt(s.linkClicks)} note={s.linkClicks === null ? "Not returned by X" : undefined} /><Stat label="Profile clicks" value={fmt(s.profileClicks)} note={s.profileClicks === null ? "Not returned by X" : undefined} /></div>
       <section className="xd-section" aria-label="Activity trend"><div className="xd-section-head"><div><h2>Activity trend</h2><p className="xd-subtle">Lifetime metrics grouped by post publication date · UTC · loaded posts only</p></div><div className="xd-switch" role="group" aria-label="Chart metric">{(["impressions", "engagements", "posts"] as const).map((m) => <Button variant="outline" size="sm" key={m} aria-pressed={chartMetric === m} onClick={() => setChartMetric(m)}>{m[0]?.toUpperCase()}{m.slice(1)}</Button>)}</div></div><ActivityChart posts={posts} metric={chartMetric} /></section>
       <section className="xd-section" aria-label="Account comparison"><div className="xd-section-head"><h2>Account comparison</h2><span className="xd-subtle">Current audience · filtered post metrics</span></div><div className="xd-table-scroll"><table className="xd-table"><thead><tr><th>Account</th><th className="num">Followers</th><th className="num">Posts</th><th className="num">Impressions</th><th className="num">Engagements</th><th className="num">Eng. rate</th></tr></thead><tbody>{data.accounts.filter((a) => filters.account === "all" || filters.account === a.handle).map((a) => { const summary = summarize(posts.filter((p) => p.handle === a.handle)); return <tr key={a.handle}><td><Button variant="link" size="sm" onClick={() => update({ account: a.handle })}>@{a.handle}</Button></td><td className="num">{fmt(a.followers)}</td><td className="num">{summary.posts}</td><td className="num">{fmt(summary.impressions)}</td><td className="num">{fmt(summary.engagements)}</td><td className="num">{summary.impressions ? pct(summary.rate) : "—"}</td></tr>; })}</tbody></table></div></section>
       <section className="xd-section" aria-label="Post performance"><div className="xd-section-head"><div><h2>Post performance</h2><span className="xd-subtle">{posts.length} matching posts of {loaded} loaded</span></div><div className="xd-switch"><Button variant="outline" size="icon" title="Table view" aria-label="Table view" aria-pressed={view === "table"} onClick={() => setView("table")}><List /></Button><Button variant="outline" size="icon" title="Card view" aria-label="Card view" aria-pressed={view === "cards"} onClick={() => setView("cards")}><LayoutGrid /></Button><Button variant="outline" size="sm" disabled={!posts.length} onClick={() => exportPosts(posts)}><Download />Export CSV</Button></div></div>
