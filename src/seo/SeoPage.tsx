@@ -11,6 +11,7 @@ import "./seo.css";
 import { PageHeader } from "@/components/site/PageHeader";
 import { Button } from "@/components/ui/button";
 import { Copy, ExternalLink, Check } from "lucide-react";
+import { TrafficSeries } from "./TrafficSeries";
 
 const eng = aiPlatformName;
 const n = (v: any) => (typeof v === "number" ? v.toLocaleString("en-US") : "—");
@@ -349,6 +350,8 @@ function GA({ d }: { d: BotricBundle }) {
   const g = d.ga4 ?? {}, o = g.overview ?? {};
   const mins = Math.floor((o.averageSessionDuration ?? 0) / 60), secs = Math.round((o.averageSessionDuration ?? 0) % 60);
   return <div className="seo-grid">
+    <TrafficSeries rows={g.trend ?? []} startDate={g.range?.startDate ?? ""} endDate={g.range?.endDate ?? ""} />
+    <h2 className="seo-traffic-summary">Full-period summary</h2>
     <div className="seo-sub">Google Analytics · {g.property?.displayName} · {g.range?.startDate} → {g.range?.endDate}</div>
     <div className="seo-grid g5">
       <Kpi l="Active users" v={n(o.activeUsers)} s={`${n(o.newUsers)} new`} />
@@ -357,7 +360,6 @@ function GA({ d }: { d: BotricBundle }) {
       <Kpi l="Engagement rate" v={pct(o.engagementRate)} s={`Bounce ${pct(o.bounceRate)}`} />
       <Kpi l="Avg. session" v={`${mins}m ${secs}s`} />
     </div>
-    <Card title="Daily active users"><Line pts={g.trend ?? []} y="activeUsers" /></Card>
     <div className="seo-grid g2">
       <Card title="Channels"><table className="seo-t"><thead><tr><th>Channel</th><th className="r">Sessions</th><th className="r">Users</th><th className="r">Engaged</th></tr></thead><tbody>{(g.channels ?? []).map((c: any) => <tr key={c.channel}><td>{c.channel}</td><td className="r">{n(c.sessions)}</td><td className="r">{n(c.activeUsers)}</td><td className="r">{pct(c.engagementRate, 0)}</td></tr>)}</tbody></table></Card>
       <Card title="Countries"><table className="seo-t"><thead><tr><th>Country</th><th className="r">Users</th><th className="r">Sessions</th></tr></thead><tbody>{(g.countries ?? []).slice(0, 10).map((c: any) => <tr key={c.country}><td>{c.country}</td><td className="r">{n(c.activeUsers)}</td><td className="r">{n(c.sessions)}</td></tr>)}</tbody></table></Card>
