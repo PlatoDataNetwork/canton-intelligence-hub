@@ -1,6 +1,6 @@
 {
   "manifestVersion": 1,
-  "sdkVersion": "0.0.0-dev.70",
+  "sdkVersion": "0.0.0-dev.75",
   "workflowId": "company-analytics-retention",
   "description": "Deletes expired company-attribution events and cached network-organization observations.",
   "workflowVersion": "v1",
