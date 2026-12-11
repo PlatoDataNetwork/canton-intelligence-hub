@@ -1,5 +1,9 @@
 # Roadmap
 
+## Distinct video links and tracking (11 Dec 2026)
+- [x] Keep /video as the main library; give all three videos distinct /video/<id> links, preserve old query links and UTM parameters, and verify sharing, playback and phone layout. Preview only.
+- [x] Provide the requested tokenization query link with share/link UTM tags and its own campaign name.
+
 ## Shared page heading pattern (8 Dec 2026)
 - [x] Apply the API heading scale and primary/secondary contrast across page headers; use the requested pale primary text on the API headline and match the Registry reference.
 - [x] Verify 24 desktop/phone pages, light-mode contrast and unchanged documentation overlay typography; 16 existing API/navigation tests pass. Preview only.
