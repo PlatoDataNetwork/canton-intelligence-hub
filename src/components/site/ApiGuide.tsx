@@ -13,8 +13,11 @@ function Code({ children }: { children: string }) {
   const [done, setDone] = useState(false);
   return <div className="ag-code"><button type="button" aria-label="Copy code" onClick={() => { void navigator.clipboard.writeText(children); setDone(true); setTimeout(() => setDone(false), 1500); }}>{done ? <Check size={14} /> : <Copy size={14} />}</button><pre><code>{children}</code></pre></div>;
 }
-function Shot({ src, alt }: { src: string; alt: string }) {
-  return <figure className="ag-shot"><img src={IMG + src} alt={alt} loading="lazy" /><figcaption>{alt}</figcaption></figure>;
+// Real sizes reserve each screenshot's space while it loads (the slow preview server otherwise shows a thin bar).
+const SHOT_SIZE: Record<string, [number, number]> = { "1-overview": [1280, 900], "step-1": [659, 196], "step-2": [659, 255], "step-3": [659, 582], "step-4": [659, 105] };
+function Shot({ src, alt, eager }: { src: string; alt: string; eager?: boolean }) {
+  const name = src.replace(/\.png$/, ""), [w, h] = SHOT_SIZE[name] ?? [1280, 720];
+  return <figure className="ag-shot"><picture><source srcSet={`${IMG}${name}.webp`} type="image/webp" /><img src={IMG + src} alt={alt} width={w} height={h} loading={eager ? "eager" : "lazy"} decoding="async" /></picture><figcaption>{alt}</figcaption></figure>;
 }
 function H({ id, children }: { id: string; children: ReactNode }) { return <h2 id={id}><a href={`#${id}`}>{children}</a></h2>; }
 
@@ -51,7 +54,7 @@ export function ApiDocsView({ page = false, initialTab = "guide", lang: langProp
   const go = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
   return <div className={page ? "ag-page" : "ag-panel"}>
     <header className="ag-top">
-      <div className="ag-crumb"><FileText size={16} /><span>canton-signals / api /</span><strong>README.md</strong>{!page && <Link to="/api/documentation" className="ag-open">Open as page <ExternalLink size={13} /></Link>}</div>
+      {!page && <div className="ag-crumb"><Link to="/api/documentation" className="ag-open">Open as page <ExternalLink size={13} /></Link></div>}
       <nav className="ag-tabs" role="tablist">{TABS.map(([id, label, Icon]) => <button key={id} role="tab" aria-selected={tab === id} className={tab === id ? "on" : ""} onClick={() => setTab(id)}><Icon size={15} />{label}</button>)}</nav>
     </header>
     <div className="ag-body">
@@ -88,7 +91,7 @@ function Guide({ onCode }: { onCode: () => void }) {
     <h1>Canton Signals Data API</h1>
     <p className="ag-lead">Export Canton ecosystem data — Signals, Registry, Research, GitHub, Validators and more — as JSON Feed, Markdown, CSV or RSS. This guide walks through the Data Exports page step by step.</p>
     <H id="overview">Overview</H>
-    <Shot src="1-overview.png" alt="The Data Exports page: steps on the left, export summary and API request on the right" />
+    <Shot src="1-overview.png" eager alt="The Data Exports page: steps on the left, export summary and API request on the right" />
     <p>The page has four numbered steps. The right column always shows your current selection and the exact <code>curl</code> request that reproduces it.</p>
     <H id="key">1. Get an API key</H>
     <ol><li>Enter your email and press <strong>Generate API key</strong>.</li><li>Copy the <code>csk_…</code> key immediately — it is shown only once. We store only a hash.</li><li>Paste it into the key field and press <strong>Connect key</strong>.</li></ol>
