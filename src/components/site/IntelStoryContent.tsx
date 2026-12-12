@@ -25,7 +25,8 @@ export type IntelArticle = { markdown: string; sourceUrl?: string | undefined; a
 type Item = IntelItem;
 
 export const KIND: Record<string, string> = { github: "GitHub", muse: "CANTON BRIEFING", search: "News", site: "Website" };
-export const fmt = (d: string | null) => (d ? new Date(d).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" }) : "Date unavailable");
+// A fixed time zone (the site stamps stories in Eastern time) so the server and the browser print the same date.
+export const fmt = (d: string | null) => (d ? new Date(d).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "America/New_York" }) : "Date unavailable");
 
 // Same topic rules and date stamp as the dashboard Signal Feed reader, so both pages match.
 export function topicOf(i: Item) {

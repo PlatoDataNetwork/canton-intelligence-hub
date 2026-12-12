@@ -33,7 +33,7 @@ function Blog() {
   const go = (n: number) => { setPage(n); window.scrollTo({ top: 0, behavior: "smooth" }); };
   return (
     <SiteLayout>
-      <PageHeader eyebrow="Blog" primary="Canton Signals Blog." secondary="Articles and briefings." lede={`Every article and briefing from Canton Signals, newest first. ${filtered.length.toLocaleString()} articles.`} />
+      <PageHeader eyebrow="Blog" primary="Canton Signals Blog." secondary="Articles and briefings." lede={`Every article and briefing from Canton Signals, newest first. ${filtered.length.toLocaleString("en-US")} articles.`} />
       <section className="site-sec">
         <div style={{ maxWidth: 480, margin: "24px 0 28px" }}><Input type="search" placeholder="Search articles" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search articles" /></div>
         <h2 className="sr-only">Latest Canton Signals articles</h2>
