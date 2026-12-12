@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { BookOpen, FileText, Rocket, ExternalLink, Copy, Check, Code2, ChevronRight } from "lucide-react";
 import { Sheet, SheetContent, SheetTitle, SheetDescription, SheetTrigger } from "@/components/ui/sheet";
@@ -42,7 +42,11 @@ function initialLang(): Lang {
 
 export function ApiDocsView({ page = false, initialTab = "guide", lang: langProp, exportPath }: { page?: boolean; initialTab?: Tab | undefined; lang?: Lang | undefined; exportPath?: string | undefined }) {
   const [tab, setTab] = useState<Tab>(initialTab ?? "guide");
-  const [lang, setLangState] = useState<Lang>(() => langProp ?? initialLang());
+  const [lang, setLangState] = useState<Lang>(() => {
+    // A language picked from the page's buttons is remembered too, not only one picked in here.
+    if (langProp) { try { localStorage.setItem(LANG_STORE, langProp); } catch { /* storage blocked */ } return langProp; }
+    return initialLang();
+  });
   const setLang = (l: Lang) => { setLangState(l); try { localStorage.setItem(LANG_STORE, l); } catch { /* storage blocked */ } };
   const go = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
   return <div className={page ? "ag-page" : "ag-panel"}>
@@ -114,11 +118,17 @@ const csv = await res.text();`}</Code>
 
 function CodeExamples({ lang, setLang, exportPath }: { lang: Lang; setLang: (l: Lang) => void; exportPath?: string | undefined }) {
   const samples = codeSamples(lang, exportPath);
+  const bar = useRef<HTMLDivElement>(null);
+  // On a phone the bar scrolls sideways: keep the chosen language in view.
+  useEffect(() => {
+    const el = bar.current, on = el?.querySelector<HTMLElement>("button.on");
+    if (el && on && el.scrollWidth > el.clientWidth) el.scrollLeft = on.offsetLeft - (el.clientWidth - on.offsetWidth) / 2;
+  }, [lang]);
   const label = LANGS.find(([id]) => id === lang)?.[1] ?? lang;
   return <>
     <h1>Code examples</h1>
     <p className="ag-lead">Complete, copy-ready calls for every common task. Pick a language; your choice is remembered. Set <code>{API_SITE.keyEnv}</code> to your <code>{API_SITE.keyPrefix}…</code> key first.</p>
-    <div className="ag-langs" role="tablist" aria-label="Language">{LANGS.map(([id, l]) => <button key={id} type="button" role="tab" aria-selected={lang === id} className={lang === id ? "on" : ""} onClick={() => setLang(id)}>{l}</button>)}</div>
+    <div ref={bar} className="ag-langs" role="tablist" aria-label="Language">{LANGS.map(([id, l]) => <button key={id} type="button" role="tab" aria-selected={lang === id} className={lang === id ? "on" : ""} onClick={() => setLang(id)}>{l}</button>)}</div>
     {SAMPLE_SECTIONS.map(([id, title, note]) => <section key={id} aria-label={`${title} in ${label}`}>
       <H id={`code-${id}`}>{title}</H>
       <p>{note}</p>

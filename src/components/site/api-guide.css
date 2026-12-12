@@ -53,3 +53,4 @@
 .ag-more{display:inline-flex;align-items:center;gap:4px;font-weight:500;color:var(--foreground);text-decoration:underline;text-underline-offset:3px}
 .ag-more:hover{text-decoration-color:var(--s-accent,var(--ring))}
 @media (max-width:760px){.ag-langs{top:-18px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.ag-langs::-webkit-scrollbar{display:none}.ag-langs button{flex:none;padding:6px 12px}}
+@media (max-width:560px){.ag-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible}.ag-tabs button{min-width:0;min-height:40px;white-space:normal;text-align:left}}
