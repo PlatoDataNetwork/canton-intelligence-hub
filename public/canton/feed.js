@@ -354,18 +354,21 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
       if (got) { state.article = got; state.articleLoading = false; renderArticle(item); return; }
     }
     state.articleLoading = true; renderArticle(item);
-    articleController = new AbortController();
+    // Each request keeps its own controller. When the feed is torn down and mounted again (the first
+    // load does this as the address changes to the story), cancelling the old request must also stop
+    // its retry; otherwise its late result redraws the article after the page was translated.
+    const ctl = articleController = new AbortController();
     try {
-      const ask = () => fetch(ARTICLE_API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: articleController.signal, body: JSON.stringify({ url: item.url }) });
+      const ask = () => fetch(ARTICLE_API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: ctl.signal, body: JSON.stringify({ url: item.url }) });
       let response = await ask();
-      if (response.status === 429 || response.status >= 500) { await new Promise((r) => setTimeout(r, 4000)); if (articleFor !== item.id) return; response = await ask(); }
+      if (response.status === 429 || response.status >= 500) { await new Promise((r) => setTimeout(r, 4000)); if (ctl.signal.aborted || articleFor !== item.id) return; response = await ask(); }
       const data = await response.json().catch(() => null);
-      if (!response.ok) throw new Error(data?.error || 'The article source could not be retrieved.');
+      if (!response.ok) throw new Error((typeof data?.error === 'string' ? data.error : data?.error?.message) || 'The article source could not be retrieved.');
       if (!data?.article?.markdown) throw new Error('The source returned no readable article text.');
-      if (articleFor !== item.id) return;
+      if (ctl.signal.aborted || articleFor !== item.id) return;
       state.article = data.article; state.articleLoading = false; cacheArticle(data.article); renderArticle(item);
     } catch (error) {
-      if (error?.name === 'AbortError' || articleFor !== item.id) return;
+      if (error?.name === 'AbortError' || ctl.signal.aborted || articleFor !== item.id) return;
       state.articleLoading = false; state.articleError = error.message || 'The full article could not be retrieved.'; renderArticle(item);
     }
   }
