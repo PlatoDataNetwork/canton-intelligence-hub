@@ -1,11 +1,12 @@
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
-import { BookOpen, FileText, Rocket, ExternalLink, Copy, Check } from "lucide-react";
+import { BookOpen, FileText, Rocket, ExternalLink, Copy, Check, Code2, ChevronRight } from "lucide-react";
 import { Sheet, SheetContent, SheetTitle, SheetDescription, SheetTrigger } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
 import "./api-guide.css";
+import { API_SITE, LANGS, SAMPLE_SECTIONS, codeSamples, type Lang } from "./api-code-samples";
 
-const BASE = "https://canton.w3ai.io/api/public/v2";
+const BASE = API_SITE.base;
 const IMG = "/media/api-guide/";
 
 function Code({ children }: { children: string }) {
@@ -17,16 +18,32 @@ function Shot({ src, alt }: { src: string; alt: string }) {
 }
 function H({ id, children }: { id: string; children: ReactNode }) { return <h2 id={id}><a href={`#${id}`}>{children}</a></h2>; }
 
-const TABS = [["guide", "Getting started", BookOpen], ["reference", "Endpoint reference", FileText], ["deploy", "Deployment guide", Rocket]] as const;
-type Tab = (typeof TABS)[number][0];
+const TABS = [["guide", "Getting started", BookOpen], ["code", "Code examples", Code2], ["reference", "Endpoint reference", FileText], ["deploy", "Deployment guide", Rocket]] as const;
+export type Tab = (typeof TABS)[number][0];
 const TOC: Record<Tab, [string, string][]> = {
   guide: [["overview", "Overview"], ["key", "1. Get an API key"], ["format", "2. Choose a format"], ["datasets", "3. Pick datasets"], ["preview", "4. Preview & download"], ["code", "5. Call it from code"]],
+  code: SAMPLE_SECTIONS.map(([id, label]) => [`code-${id}`, label] as [string, string]),
   reference: [["auth", "Authentication"], ["endpoints", "Endpoints"], ["params", "Parameters"], ["errors", "Errors & limits"]],
   deploy: [["deploy-overview", "Overview"], ["env", "Environment"], ["cron", "Scheduled sync"], ["vercel", "Vercel / Node"], ["worker", "Cloudflare Worker"], ["checklist", "Go-live checklist"]],
 };
 
-export function ApiDocsView({ page = false }: { page?: boolean }) {
-  const [tab, setTab] = useState<Tab>("guide");
+type DocsTarget = { tab?: Tab; lang?: Lang };
+const OPEN_EVENT = "api-docs:open";
+/** Opens the documentation overlay from anywhere on the page, optionally on a tab and language. */
+export function openApiDocs(target: DocsTarget = {}) {
+  window.dispatchEvent(new CustomEvent<DocsTarget>(OPEN_EVENT, { detail: target }));
+}
+
+const LANG_STORE = "api-code-lang";
+function initialLang(): Lang {
+  try { const v = localStorage.getItem(LANG_STORE); if (LANGS.some(([id]) => id === v)) return v as Lang; } catch { /* storage blocked */ }
+  return "curl";
+}
+
+export function ApiDocsView({ page = false, initialTab = "guide", lang: langProp, exportPath }: { page?: boolean; initialTab?: Tab | undefined; lang?: Lang | undefined; exportPath?: string | undefined }) {
+  const [tab, setTab] = useState<Tab>(initialTab ?? "guide");
+  const [lang, setLangState] = useState<Lang>(() => langProp ?? initialLang());
+  const setLang = (l: Lang) => { setLangState(l); try { localStorage.setItem(LANG_STORE, l); } catch { /* storage blocked */ } };
   const go = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
   return <div className={page ? "ag-page" : "ag-panel"}>
     <header className="ag-top">
@@ -36,27 +53,33 @@ export function ApiDocsView({ page = false }: { page?: boolean }) {
     <div className="ag-body">
       <aside className="ag-toc"><p>On this page</p>{TOC[tab].map(([id, l]) => <button key={id} onClick={() => go(id)}>{l}</button>)}
         <Link to="/api" className="ag-full">Full API Docs <ExternalLink size={13} /></Link></aside>
-      <article className="ag-md">{tab === "guide" ? <Guide /> : tab === "reference" ? <Reference /> : <Deploy />}</article>
+      <article className="ag-md">{tab === "guide" ? <Guide onCode={() => setTab("code")} /> : tab === "code" ? <CodeExamples lang={lang} setLang={setLang} exportPath={exportPath} /> : tab === "reference" ? <Reference /> : <Deploy />}</article>
     </div>
   </div>;
 }
 
-export function ApiGuide() {
+export function ApiGuide({ exportPath }: { exportPath?: string }) {
   const [open, setOpen] = useState(false);
+  const [target, setTarget] = useState<DocsTarget>({});
+  useEffect(() => {
+    const onOpen = (e: Event) => { setTarget({ ...(e as CustomEvent<DocsTarget>).detail }); setOpen(true); };
+    window.addEventListener(OPEN_EVENT, onOpen);
+    return () => window.removeEventListener(OPEN_EVENT, onOpen);
+  }, []);
   return <div className="ag-actions">
     <Sheet open={open} onOpenChange={setOpen}>
-      <SheetTrigger asChild><Button variant="outline" size="sm"><BookOpen />Documentation</Button></SheetTrigger>
+      <SheetTrigger asChild><Button variant="outline" size="sm" onClick={() => setTarget({})}><BookOpen />Documentation</Button></SheetTrigger>
       <SheetContent side="right" className="ag-sheet">
         <SheetTitle className="sr-only">Canton Signals API documentation</SheetTitle>
         <SheetDescription className="sr-only">Instructions, endpoint reference and deployment guide.</SheetDescription>
-        <ApiDocsView />
+        <ApiDocsView key={`${target.tab ?? "guide"}-${target.lang ?? ""}`} initialTab={target.tab} lang={target.lang} exportPath={exportPath} />
       </SheetContent>
     </Sheet>
-    <Button variant="ghost" size="sm" onClick={() => setOpen(true)}><FileText />API Docs</Button>
+    <Button variant="ghost" size="sm" onClick={() => { setTarget({ tab: "reference" }); setOpen(true); }}><FileText />API Docs</Button>
   </div>;
 }
 
-function Guide() {
+function Guide({ onCode }: { onCode: () => void }) {
   return <>
     <h1>Canton Signals Data API</h1>
     <p className="ag-lead">Export Canton ecosystem data — Signals, Registry, Research, GitHub, Validators and more — as JSON Feed, Markdown, CSV or RSS. This guide walks through the Data Exports page step by step.</p>
@@ -85,6 +108,22 @@ function Guide() {
   headers: { "x-api-key": process.env.CANTON_API_KEY! },
 });
 const csv = await res.text();`}</Code>
+    <p><button type="button" className="ag-more" onClick={onCode}>The same calls in Node.js, Python, PHP, C# and Go <ChevronRight size={14} /></button></p>
+  </>;
+}
+
+function CodeExamples({ lang, setLang, exportPath }: { lang: Lang; setLang: (l: Lang) => void; exportPath?: string | undefined }) {
+  const samples = codeSamples(lang, exportPath);
+  const label = LANGS.find(([id]) => id === lang)?.[1] ?? lang;
+  return <>
+    <h1>Code examples</h1>
+    <p className="ag-lead">Complete, copy-ready calls for every common task. Pick a language; your choice is remembered. Set <code>{API_SITE.keyEnv}</code> to your <code>{API_SITE.keyPrefix}…</code> key first.</p>
+    <div className="ag-langs" role="tablist" aria-label="Language">{LANGS.map(([id, l]) => <button key={id} type="button" role="tab" aria-selected={lang === id} className={lang === id ? "on" : ""} onClick={() => setLang(id)}>{l}</button>)}</div>
+    {SAMPLE_SECTIONS.map(([id, title, note]) => <section key={id} aria-label={`${title} in ${label}`}>
+      <H id={`code-${id}`}>{title}</H>
+      <p>{note}</p>
+      <Code>{samples[id]}</Code>
+    </section>)}
   </>;
 }
 

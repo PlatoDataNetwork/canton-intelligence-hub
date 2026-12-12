@@ -9,7 +9,8 @@ import { SILOS, type Silo, type ExportRecord } from "@/lib/public-api/export";
 import { PreviewBrowser } from "./PreviewBrowser";
 import { EXPORT_DISCLOSURE } from "@/lib/public-api/export-disclosure";
 import { ApiKeyPanel } from "./ApiPlayground";
-import { ApiGuide } from "./ApiGuide";
+import { ApiGuide, openApiDocs } from "./ApiGuide";
+import { LANGS } from "./api-code-samples";
 import { rowsFromFeed, toCsv } from "./v3/convert";
 import { Check, Sheet } from "lucide-react";
 
@@ -111,7 +112,7 @@ export function DataExports({ app = false }: { app?: boolean }) {
       <div className="site-eyebrow">Canton Open Intelligence API · v2 · Data Exports</div>
       <h1 className="site-h1 text-left"><span className="page-heading-primary">Canton Signals.</span><br /><span className="page-heading-secondary">Our Data. Your Edge.</span></h1>
       <p className="dx-lede">Pick datasets, choose a format, preview it live and download. Every file carries source attribution and disclosures.</p>
-      <ApiGuide />
+      <ApiGuide exportPath={path} />
     </section>
     <section className="site-sec !pt-2">
       <div className="dx-grid">
@@ -165,7 +166,9 @@ export function DataExports({ app = false }: { app?: boolean }) {
           </div>
           <div className="dx-panel" id="dx-request">
             <div className="site-eyebrow !mb-3">API request</div>
-            <pre className="dx-code">{`curl 'https://canton.w3ai.io${path}' \\\n  -H 'x-api-key: YOUR_CANTON_API_KEY' \\\n  -o canton-signals.${format === "csv" ? "json" : format}`}</pre>
+            <p className="dx-req"><span>GET</span><code title={path}>{path.replace("/api/public/v2", "")}</code></p>
+            <p className="dx-note">Run this request from code. Each language opens the documentation with setup, paging, sync and error handling.</p>
+            <div className="dx-langs">{LANGS.map(([id, label]) => <button type="button" key={id} onClick={() => openApiDocs({ tab: "code", lang: id })}>{label}<ChevronRight size={14} aria-hidden="true" /></button>)}</div>
             <p className="dx-note">RSS readers must support an authentication header. Keys are never placed in subscription URLs.</p>
           </div>
         </aside>
