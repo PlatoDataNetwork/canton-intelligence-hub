@@ -30,6 +30,57 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
   const CLOSE_ICON = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>';
   const reduceMotion = () => !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   let fullTimer = 0;
+  /* Translation. Google's page translator translates what is on the page when it runs and never
+     what is written afterwards. So while a language is selected the translator waits until the
+     list, the story and its article are on screen (C.ready), and from then on the page is not
+     redrawn: a story opens as an ordinary page load of its own address, a filter change reloads
+     the list with the same settings, and new stories wait behind a "new signals" button.
+     Without a language, everything stays instant and in place. */
+  const NAV_KEY = 'ci-canton-feed-nav';
+  const translating = () => { const m = document.cookie.match(/(?:^|;\s*)googtrans=\/[^/]*\/([^;]+)/); return (!!m && decodeURIComponent(m[1]) !== 'en') || /translated-(ltr|rtl)/.test(document.documentElement.className); };
+  let frozen = false, readySent = false, readyTimer = 0, registryReady = false, archiveLoaded = false, archiveJob = null, frozenTop = 0, restoreScroll = null;
+  let lastListSig = '', detailFor = null, tickerSig = '', chromeSig = '';
+  // The full archive is only needed for search, other filters and older pages; the first view reads recent stories.
+  const needsArchive = () => !!(state.q || state.source !== 'gen:infiniti' || state.pub || state.project || state.topic || state.cat || state.ver || state.time || state.limit > 60);
+  function ensureArchive() {
+    if (archiveLoaded) return Promise.resolve();
+    if (!archiveJob) archiveJob = loadSynced(false).finally(() => { archiveJob = null; });
+    return archiveJob;
+  }
+  function markReady(why = 'content') {
+    if (readySent || !root) return;
+    readySent = true; clearTimeout(readyTimer);
+    root.dataset.feedReady = why;
+    if (translating()) { frozen = true; frozenTop = state.items.reduce((m, i) => Math.max(m, dateOf(i)), 0); }
+    try { if (C.ready) C.ready(); } catch { /* the translator also has its own deadline */ }
+    if (!frozen && !archiveLoaded) setTimeout(() => { if (root) ensureArchive(); }, 4000);
+  }
+  function checkReady() {
+    if (readySent || !root || !state.synced || wantSlug) return;
+    if (!registryReady && !C.R.projects.length) return;
+    if (needsArchive() && !archiveLoaded) return;
+    if (state.selected && state.articleLoading) return;
+    markReady();
+  }
+  function noteFresh() {
+    const el = $('#feedFresh'); if (!el) return;
+    const n = filtered().filter(i => dateOf(i) > frozenTop).length;
+    el.hidden = !n;
+    if (n) el.innerHTML = `<button type="button" class="feed-fresh-btn" data-feed-reload>${REFRESH_ICON}<span>${n} new signal${n === 1 ? '' : 's'}</span></button>`;
+  }
+  function saveNav(extra) {
+    const list = $('#feedList');
+    try { sessionStorage.setItem(NAV_KEY, JSON.stringify({ q: state.q, source: state.source, pub: state.pub, project: state.project, topic: state.topic, cat: state.cat, ver: state.ver, time: state.time, limit: state.limit, view: state.view, list: list ? list.scrollTop : 0, y: window.scrollY, ...extra })); } catch { /* the reload still works, from the top */ }
+  }
+  function readNav() {
+    try { const v = JSON.parse(sessionStorage.getItem(NAV_KEY) || 'null'); sessionStorage.removeItem(NAV_KEY); return v && typeof v === 'object' ? v : null; } catch { return null; }
+  }
+  const storyHref = item => (C.href ? C.href(`feed/${slugOf(item)}/`) : `#/feed/${slugOf(item)}/`);
+  const listHref = () => (C.href ? C.href('feed') : '#/feed');
+  // Translated page: a story is its own page load, so the translator sees it whole.
+  function openStory(item) { saveNav(); location.assign(storyHref(item)); }
+  // Translated page: a different list is a fresh page load of the list, with the same settings.
+  function reloadList(extra) { saveNav(extra); const href = listHref(); if (location.pathname + location.search + location.hash === href) location.reload(); else location.assign(href); }
   /* Full screen is a short two-step move: the list and story fade out, the layout
      changes while nothing is visible, then the story rises in and the web results
      slide in from the right. The search was already started when the story was
@@ -133,9 +184,10 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
       if (!response.ok || !Array.isArray(data?.items)) return;
       if (Array.isArray(data.githubProjects)) C.GH_PROJECTS = data.githubProjects;
       const rows = data.items.map(normaliseSynced).filter(validLive);
-      state.items = merge(updates ? [...rows, ...state.items] : rows); state.synced = true; saveCache();
-      if (root) { syncOptions(); paint(); }
-    } catch { /* registry stories remain */ } finally { if (!state.synced && root) { state.synced = true; paint(); } }
+      state.items = merge([...rows, ...state.items]); state.synced = true; saveCache();
+      if (!updates) archiveLoaded = true;
+      if (root) { if (frozen) noteFresh(); else { syncOptions(); paint(); } }
+    } catch { /* registry stories remain */ } finally { if (!state.synced && root) { state.synced = true; if (!frozen) paint(); } if (root) checkReady(); }
   }
   function merge(items) {
     const map = new Map();
@@ -237,6 +289,7 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
     return window.CantonImages?.html(markup) || markup;
   }
   function renderArticle(item) {
+    queueMicrotask(checkReady);
     const body = $('#feedArticleBody'); if (!body || !item) return;
     if (item.sourceType === 'github' || item.kind === 'github') { const f = ghFacts.get(ghRepoOf(item)); if (f) renderGithubFacts(item, f); return; }
     if (state.articleLoading) {
@@ -513,29 +566,45 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
     const rows = filtered();
     if (!rows.some(i => i.id === state.selected)) state.selected = rows[0]?.id || '';
     const selected = rows.find(i => i.id === state.selected) || null;
-    $('#feedCount').textContent = `${rows.length} of ${state.items.length} signals · showing ${Math.min(state.limit, rows.length)}`;
+    const countText = `${rows.length} of ${state.items.length} signals · showing ${Math.min(state.limit, rows.length)}`;
+    if ($('#feedCount').textContent !== countText) $('#feedCount').textContent = countText;
     const clearBtn = $('.feed-clear-btn');
     if (clearBtn) clearBtn.disabled = !(state.q || state.source || state.pub || state.project || state.topic || state.cat || state.ver || state.imp || state.time);
     const listEl = $('#feedList');
     if (listEl) {
-      listEl.classList.toggle('feed-list-cards', state.view === 'card');
       const card = state.view === 'card';
-      listEl.innerHTML = !rows.length && !state.synced ? '<div class="feed-article-skeleton" aria-busy="true" aria-label="Loading signals" style="padding:16px"><i></i><i></i><i></i><i></i><i></i><i></i></div>' : rows.length ? rows.slice(0, state.limit).map(item => (card ? cardItem(item) : listItem(item))).join('') + (rows.length > state.limit ? `<button type="button" class="feed-show-more" data-feed-more>Show ${Math.min(60, rows.length - state.limit)} more signals</button>` : '') : '<div class="feed-no-results"><h3>No signals match these filters</h3><p>Try a wider time range or clear the company and topic filters.</p><button type="button" class="action-btn" data-feed-clear>Clear filters</button></div>';
+      // Rebuild the list only when what it shows changes; picking a story just moves the highlight.
+      const sig = [state.view, state.synced, archiveLoaded, rows.length, state.limit, ...rows.slice(0, state.limit).map(i => i.id)].join('|');
+      if (sig !== lastListSig) {
+        lastListSig = sig;
+        listEl.classList.toggle('feed-list-cards', card);
+        listEl.innerHTML = !rows.length && !state.synced ? '<div class="feed-article-skeleton" aria-busy="true" aria-label="Loading signals" style="padding:16px"><i></i><i></i><i></i><i></i><i></i><i></i></div>' : rows.length ? rows.slice(0, state.limit).map(item => (card ? cardItem(item) : listItem(item))).join('') + (rows.length > state.limit ? `<button type="button" class="feed-show-more" data-feed-more>Show ${Math.min(60, rows.length - state.limit)} more signals</button>` : !archiveLoaded && state.synced ? '<button type="button" class="feed-show-more" data-feed-more>Load older signals</button>' : '') : '<div class="feed-no-results"><h3>No signals match these filters</h3><p>Try a wider time range or clear the company and topic filters.</p><button type="button" class="action-btn" data-feed-clear>Clear filters</button></div>';
+        fitDescs(listEl);
+      }
+      listEl.querySelectorAll('.feed-item[data-feed-id]').forEach(b => { const on = b.dataset.feedId === state.selected; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
+      if (restoreScroll && state.synced) { const at = restoreScroll; restoreScroll = null; listEl.scrollTop = at.list; requestAnimationFrame(() => window.scrollTo(0, at.y)); }
     }
     root.querySelectorAll('[data-feed-view]').forEach(b => b.setAttribute('aria-pressed', String((b.dataset.feedView === 'card' ? 'card' : 'list') === state.view)));
-    fitDescs($('#feedList'));
-    $('#feedDetail').innerHTML = detail(selected);
-    const nextArticle = selected?.id || '';
-    if (nextArticle !== articleFor) { loadArticle(selected); if (selected) prefetchNews(selected, 600); } else renderArticle(selected);
-    if (fullView) loadNews(selected);
+    // The story pane is rebuilt only when a different story is shown, never by a background refresh.
+    const detailId = selected?.id || '';
+    if (detailId !== detailFor) {
+      detailFor = detailId;
+      $('#feedDetail').innerHTML = detail(selected);
+      if (detailId !== articleFor) { loadArticle(selected); if (selected) prefetchNews(selected, 600); } else renderArticle(selected);
+      if (fullView) loadNews(selected);
+    }
     if (!wantSlug) syncSlug(selected);
     warmVisible(rows.slice(0, state.limit));
-    const ticker = rows.slice(0, 12);
-    $('#feedTicker').innerHTML = `<span class="feed-ticker-label">LATEST SIGNALS</span><div>${ticker.map(i => `<button type="button" data-feed-id="${esc(i.id)}">${esc(i.title)}</button>`).join('<i>◆</i>') || '<span>No matching headlines</span>'}</div>`;
+    const ticker = rows.slice(0, 12), tsig = ticker.map(i => i.id).join('|');
+    if (tsig !== tickerSig) tickerSig = tsig, $('#feedTicker').innerHTML = `<span class="feed-ticker-label">LATEST SIGNALS</span><div>${ticker.map(i => `<button type="button" data-feed-id="${esc(i.id)}">${esc(i.title)}</button>`).join('<i>◆</i>') || '<span>No matching headlines</span>'}</div>`;
     paintChrome();
+    checkReady();
   }
   function paintChrome() {
     if (!root) return;
+    const csig = [state.loading, state.error, state.scanned, state.total, C.R.projects.length, C.R.news.length].join('|');
+    if (csig === chromeSig) return;
+    chromeSig = csig;
     const live = $('#feedLive'), button = $('#feedRefresh'), notice = $('#feedNotice');
     live.classList.toggle('scanning', state.loading);
     live.innerHTML = `<i></i>${state.loading ? 'SCANNING' : 'LIVE'}`;
@@ -576,27 +645,34 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
   }
   function bind() {
     root.addEventListener('error', e => { if (e.target instanceof HTMLImageElement && e.target.hasAttribute('data-news-favicon')) e.target.outerHTML = NEWS_ICON; }, true);
-    $('#feedSearch').addEventListener('input', e => { state.q = e.target.value; state.limit = 60; paint(); });
-    [['feedSource', 'source'], ['feedPub', 'pub'], ['feedProject', 'project'], ['feedTopic', 'topic'], ['feedCat', 'cat'], ['feedVer', 'ver'], ['feedTime', 'time']].forEach(([id, key]) => $('#' + id).addEventListener('change', e => { state[key] = e.target.value; state.limit = 60; paint(); }));
+    $('#feedSearch').addEventListener('input', e => { if (frozen) return; state.q = e.target.value; state.limit = 60; if (needsArchive()) ensureArchive(); paint(); });
+    $('#feedSearch').addEventListener('change', e => { if (!frozen) return; state.q = e.target.value; state.limit = 60; reloadList({ list: 0 }); });
+    [['feedSource', 'source'], ['feedPub', 'pub'], ['feedProject', 'project'], ['feedTopic', 'topic'], ['feedCat', 'cat'], ['feedVer', 'ver'], ['feedTime', 'time']].forEach(([id, key]) => $('#' + id).addEventListener('change', e => { state[key] = e.target.value; state.limit = 60; if (frozen) { reloadList({ list: 0 }); return; } if (needsArchive()) ensureArchive(); paint(); }));
     root.addEventListener('pointerover', e => {
       const b = e.target.closest('.feed-item[data-feed-id]'); if (b) prefetchArticle(state.items.find(i => i.id === b.dataset.feedId));
       if (!fullView && e.target.closest('[data-feed-full]')) prefetchNews(state.items.find(i => i.id === state.selected));
     });
     root.addEventListener('click', e => {
       const story = e.target.closest('[data-feed-id]');
+      if (story && frozen) { const item = state.items.find(i => i.id === story.dataset.feedId); if (item) { openStory(item); return; } }
       if (story) { wantSlug = ''; state.selected = story.dataset.feedId; paint(); if (window.innerWidth < 900) $('#feedDetail').scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
-      if (e.target.closest('[data-feed-more]')) { state.limit += 60; paint(); return; }
+      if (e.target.closest('[data-feed-more]')) {
+        if (frozen) { state.limit += 60; saveNav(); location.reload(); return; }
+        if (!archiveLoaded) ensureArchive(); else state.limit += 60;
+        paint(); return;
+      }
+      if (e.target.closest('[data-feed-reload]')) { reloadList({ list: 0, y: 0 }); return; }
       const viewBtn = e.target.closest('[data-feed-view]');
       if (viewBtn) {
         const next = viewBtn.dataset.feedView === 'card' ? 'card' : 'list';
-        if (next !== state.view) { state.view = next; try { localStorage.setItem(VIEW_KEY, next); } catch { /* layout still applies for this visit */ } paint(); }
+        if (next !== state.view) { state.view = next; try { localStorage.setItem(VIEW_KEY, next); } catch { /* layout still applies for this visit */ } if (frozen) { saveNav(); location.reload(); return; } paint(); }
         return;
       }
-      if (e.target.closest('[data-feed-clear]')) { state.q = ''; state.source = ''; state.pub = ''; state.project = ''; state.topic = ''; state.cat = ''; state.ver = ''; state.imp = ''; state.time = ''; $('#feedSearch').value = ''; ['#feedCat', '#feedVer', '#feedImp'].forEach(id => { const el = $(id); if (el) el.value = ''; }); $('#feedSource').value = ''; $('#feedPub').value = ''; $('#feedProject').value = ''; $('#feedTopic').value = ''; $('#feedTime').value = ''; paint(); return; }
+      if (e.target.closest('[data-feed-clear]')) { state.q = ''; state.source = ''; state.pub = ''; state.project = ''; state.topic = ''; state.cat = ''; state.ver = ''; state.imp = ''; state.time = ''; $('#feedSearch').value = ''; ['#feedCat', '#feedVer', '#feedImp'].forEach(id => { const el = $(id); if (el) el.value = ''; }); $('#feedSource').value = ''; $('#feedPub').value = ''; $('#feedProject').value = ''; $('#feedTopic').value = ''; $('#feedTime').value = ''; if (frozen) { reloadList({ list: 0 }); return; } paint(); return; }
       if (e.target.closest('[data-feed-full]')) { setFull(!fullView); return; }
       if (e.target.closest('[data-feed-back]')) { setFull(false); return; }
       if (e.target.closest('[data-news-close]')) { setFull(false); return; }
-      if (e.target.closest('#feedRefresh')) { refresh(); return; }
+      if (e.target.closest('#feedRefresh')) { if (frozen) { reloadList({ list: 0, y: 0 }); return; } refresh(); return; }
       if (e.target.closest('[data-article-retry]')) { loadArticle(state.items.find(i => i.id === state.selected), true); return; }
       if (e.target.closest('[data-news-retry]')) { loadNews(state.items.find(i => i.id === state.selected), true); return; }
       const analyse = e.target.closest('[data-feed-analyse]');
@@ -611,10 +687,19 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
     state.total = Math.max(state.total, C.R.projects.length);
     // Only stored, rewritten stories (from feed-items) are listed.
     state.items = merge(warm); state.synced = false;
+    // Settings carried over a translated page load (filters, layout, scroll).
+    const nav = readNav();
+    if (nav) {
+      ['q', 'source', 'pub', 'project', 'topic', 'cat', 'ver', 'time'].forEach(k => { if (typeof nav[k] === 'string') state[k] = nav[k]; });
+      state.limit = Number(nav.limit) > 60 ? Number(nav.limit) : 60;
+      if (nav.view === 'card' || nav.view === 'list') state.view = nav.view;
+      restoreScroll = { list: Number(nav.list) || 0, y: Number(nav.y) || 0 };
+    }
     root.innerHTML = `<section class="feed-page">
       <header class="feed-head">${pageHead({ tag: 'div', eyebrow: 'Research signals', primary: 'Canton Signal Feed.', secondary: 'Intel across 35 languages', lede: 'Network and registry-company intelligence, discovered from official sites and the live web.' })}<div class="feed-head-actions"><span class="feed-live" id="feedLive"><i></i>LIVE</span><button type="button" class="action-btn" id="feedRefresh">${REFRESH_ICON}<span>Refresh feed</span></button></div></header>
       <div class="feed-provenance"><span id="feedCoverage"></span><span>Only Canton Network and project-registry matches are included.</span></div>
       <div class="feed-notice" id="feedNotice" role="status" hidden></div>
+      <div class="feed-fresh" id="feedFresh" role="status" hidden></div>
       <div class="feed-controls feed-controls-bar"><label class="feed-search"><span aria-hidden="true">⌕</span><input type="search" id="feedSearch" placeholder="Search headlines, companies or sources" value="${esc(state.q)}" aria-label="Search signal headlines"></label><div class="feed-filter-grid"><select id="feedSource" aria-label="Filter by source"></select><select id="feedPub" aria-label="Filter by source publication"></select><select id="feedProject" aria-label="Filter by registry company"></select><select id="feedTopic" aria-label="Filter by topic"><option value="">Topics</option>${['Ecosystem', 'Product', 'Partnerships', 'Funding', 'Regulation', 'Security'].map(t => `<option value="${t}"${state.topic === t ? ' selected' : ''}>${t}</option>`).join('')}</select><select id="feedCat" aria-label="Filter by all categories"><option value="">Categories</option>${['Breaking News', 'Institutional Adoption', 'Tokenization & RWA', 'Canton Network', 'Governance & CIP', 'Developer & Technology', 'Regulatory Intelligence', 'Ecosystem & Markets', 'Research & Analysis'].map(t => `<option value="${esc(t)}"${state.cat === t ? ' selected' : ''}>${esc(t)}</option>`).join('')}</select><select id="feedVer" aria-label="Filter by any verification"><option value="">Any verification</option>${['Official source', 'Corroborated', 'Single source'].map(t => `<option value="${esc(t)}"${state.ver === t ? ' selected' : ''}>${esc(t)}</option>`).join('')}</select><select id="feedTime" aria-label="Filter by time"><option value="">Any time</option><option value="day"${state.time === 'day' ? ' selected' : ''}>Last 24 hours</option><option value="week"${state.time === 'week' ? ' selected' : ''}>Last 7 days</option><option value="month"${state.time === 'month' ? ' selected' : ''}>Last 30 days</option></select></div><div class="feed-count"><span id="feedCount" aria-live="polite"></span><div class="feed-count-tools"><div class="feed-view-toggle" role="group" aria-label="Signal layout"><button type="button" class="feed-view-btn" data-feed-view="card" aria-pressed="false" title="Show signals as cards">${CARD_ICON}<span>Cards</span></button><button type="button" class="feed-view-btn" data-feed-view="list" aria-pressed="true" title="Show signals as a list">${LIST_ICON}<span>List</span></button></div><button type="button" class="feed-clear-btn" data-feed-clear title="Clear all filters">Clear filters</button></div></div>
       <div class="feed-workspace">
         <section class="feed-stream" aria-label="Signal headlines"><div class="feed-list" id="feedList"></div></section>
@@ -624,7 +709,9 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
     </section>`;
     syncOptions(); $('#feedSearch').value = state.q; $('#feedSource').value = state.source; $('#feedPub').value = state.pub; $('#feedProject').value = state.project;
     bind(); paint(); if (wantSlug && !state.items.some(i => slugOf(i) === wantSlug)) loadLinked(wantSlug);
-    loadSynced();
+    // Recent stories come from the refresh below (it reads at once); the archive waits until it is needed.
+    if (needsArchive()) ensureArchive();
+    readyTimer = setTimeout(() => markReady('deadline'), 9000);
     if (window.CantonFeedRefresh) stopRefresh = window.CantonFeedRefresh(() => loadSynced(true));
     else { loadSynced(true); autoTimer = setInterval(() => { if (!document.hidden) loadSynced(true); }, 60 * 1000); document.addEventListener('visibilitychange', onVisible); }
     document.addEventListener('keydown', onKey);
@@ -632,8 +719,8 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
   let autoTimer = null;
   let stopRefresh = null;
   const onVisible = () => { if (!document.hidden) loadSynced(true); };
-  function destroy() { stopRefresh?.(); stopRefresh = null; clearInterval(autoTimer); autoTimer = null; document.removeEventListener('visibilitychange', onVisible); document.removeEventListener('keydown', onKey); fullView = false; clearTimeout(fullTimer); clearTimeout(prefetchTimer); if (controller) controller.abort(); if (articleController) articleController.abort(); controller = null; articleController = null; articleFor = ''; newsFor = ''; newsShown = ''; state.article = null; state.articleLoading = false; state.articleError = ''; state.loading = false; root = null; }
+  function destroy() { frozen = false; readySent = false; clearTimeout(readyTimer); lastListSig = ''; detailFor = null; tickerSig = ''; chromeSig = ''; restoreScroll = null; stopRefresh?.(); stopRefresh = null; clearInterval(autoTimer); autoTimer = null; document.removeEventListener('visibilitychange', onVisible); document.removeEventListener('keydown', onKey); fullView = false; clearTimeout(fullTimer); clearTimeout(prefetchTimer); if (controller) controller.abort(); if (articleController) articleController.abort(); controller = null; articleController = null; articleFor = ''; newsFor = ''; newsShown = ''; state.article = null; state.articleLoading = false; state.articleError = ''; state.loading = false; root = null; }
   // Registry arrives after first paint; refresh names and filter lists once it does.
-  function update() { if (!root) return; syncOptions(); $('#feedProject').value = state.project; $('#feedPub').value = state.pub; paint(); }
+  function update() { registryReady = true; if (!root || frozen) return; syncOptions(); $('#feedProject').value = state.project; $('#feedPub').value = state.pub; detailFor = null; lastListSig = ''; paint(); }
   window.CantonFeed = { render, destroy, update };
 })();

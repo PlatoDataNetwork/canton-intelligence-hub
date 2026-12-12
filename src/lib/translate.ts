@@ -7,8 +7,27 @@ export function currentLang(): string {
   return m?.[1] ? decodeURIComponent(m[1]) : "en";
 }
 
+/* The translator translates only what is on the page when it runs. On a Signal Feed page that is
+   loaded in another language it therefore waits until the feed reports its content is on screen
+   (releaseTranslator), with a deadline so the page never stays untranslated. */
+let held = false, pending = false;
+export function releaseTranslator() {
+  if (!held) return;
+  held = false;
+  if (pending) { pending = false; ensureTranslator(); }
+}
+if (typeof window !== "undefined" && /(^|\/)signals(\/|$)/.test(window.location.pathname) && currentLang() !== "en") {
+  held = true;
+  setTimeout(releaseTranslator, 12000);
+}
+/** Whether the translator script is already on this page (a language was active before this view). */
+export function translatorLoaded(): boolean {
+  return typeof document !== "undefined" && !!document.getElementById("ci-gt-script");
+}
+
 export function ensureTranslator() {
   if (typeof document === "undefined" || document.getElementById("ci-gt-script")) return;
+  if (held) { pending = true; return; }
   const host = document.createElement("div");
   host.id = "ci_gt_el"; host.style.display = "none";
   document.body.appendChild(host);

@@ -1,4 +1,5 @@
-import { dashboardLocationHref } from "@/lib/dashboard-path";
+import { dashboardHref, dashboardLocationHref } from "@/lib/dashboard-path";
+import { currentLang, releaseTranslator, translatorLoaded } from "@/lib/translate";
 import { useEffect, useRef } from "react";
 import { useRouter } from "@tanstack/react-router";
 import { esc, hashToApp, loadLegacy } from "./LegacyMount";
@@ -19,6 +20,9 @@ export function FeedMount({ slug }: { slug?: string }) {
     let live = true;
     const el = ref.current;
     if (!el) return;
+    // Arriving here inside the app while another language is on: the translator has already run and
+    // would leave the feed in English, so load this address as a fresh page instead.
+    if (currentLang() !== "en" && translatorLoaded()) { window.location.reload(); return; }
     const onClick = (e: MouseEvent) => {
       const a = (e.target as HTMLElement).closest("a");
       const h = a?.getAttribute("href");
@@ -29,7 +33,7 @@ export function FeedMount({ slug }: { slug?: string }) {
     const R: Reg = { projects: [], news: [] };
     const P: Record<string, Reg["projects"][number]> = {};
     (window as unknown as { CantonFeedRefresh: typeof startFeedRefresh }).CantonFeedRefresh = startFeedRefresh;
-    loadLegacy("/canton/feed.js?v=67", "/canton/feed.css?v=26").then(() => {
+    loadLegacy("/canton/feed.js?v=68", "/canton/feed.css?v=27").then(() => {
       if (!live || !window.CantonFeed) return;
       window.CantonFeed.render({
         view: el, R, P, esc, slug: slug ?? "",
@@ -39,6 +43,8 @@ export function FeedMount({ slug }: { slug?: string }) {
           if (current !== href) window.history.replaceState(window.history.state, "", href);
         },
         go: (h: string) => router.history.push(hashToApp(h)),
+        href: (path: string) => dashboardHref(path),
+        ready: releaseTranslator,
       });
       loadReg().then((full) => {
         if (!live) return;
