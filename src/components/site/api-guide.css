@@ -26,7 +26,10 @@
 .ag-md th,.ag-md td{border:1px solid var(--border);padding:6px 13px;text-align:left}
 .ag-md th{font-weight:600}
 .ag-code{position:relative;margin-bottom:14px}
-.ag-code pre,.ag-code code{background:var(--muted);border-radius:6px;padding:16px;overflow:auto;font-size:13px;line-height:1.45;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.ag-code pre{background:var(--muted);border-radius:6px;padding:16px 48px 16px 16px;overflow:auto;font-size:13px;line-height:1.45;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--foreground)}
+/* The code inside a block is plain text in the block: giving it its own padding and background made
+   each wrapped line paint over the line above it. */
+.ag-code pre code{display:block;padding:0;background:none;border-radius:0;font:inherit;color:inherit;white-space:pre}
 .ag-code button{position:absolute;top:8px;right:8px;padding:6px;border:1px solid var(--border);border-radius:6px;background:var(--background);color:var(--muted-foreground)}
 .ag-shot{margin:0 0 16px;border:1px solid var(--border);border-radius:6px;overflow:hidden}
 .ag-shot img{display:block;width:100%;height:auto}
