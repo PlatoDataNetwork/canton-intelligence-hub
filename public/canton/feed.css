@@ -153,20 +153,7 @@
 /* Full screen: list-only tools hide, a back button leads to the list, and the web results rail can be closed. */
 .feed-page:has(.feed-detail-full) .feed-count-tools{display:none!important}
 .feed-detail.feed-detail-full{animation:none}
-.feed-back-btn,.feed-news-open{display:none}
-.feed-detail-full .feed-back-btn,.feed-detail-full.feed-news-closed .feed-news-open{display:inline-flex;align-items:center;gap:7px;height:30px;padding:0 13px 0 10px;border:1px solid var(--line2);border-radius:999px;background:var(--panel);color:var(--ink2);font-size:12.5px;font-weight:500;line-height:1;cursor:pointer;transition:color .15s ease-out,border-color .15s ease-out,background .15s ease-out}
 .feed-detail-full .feed-back-btn{margin:0 0 20px}
-.feed-back-btn:hover,.feed-news-open:hover{color:var(--ink);border-color:var(--ink3);background:var(--panel2)}
-.feed-back-btn:focus-visible,.feed-news-open:focus-visible,.feed-news-close:focus-visible,.feed-full-btn:focus-visible{outline:2px solid var(--blue2);outline-offset:2px}
-.feed-news-open svg{width:14px;height:14px}
-.feed-news-close{display:none;place-items:center;width:30px;height:30px;padding:0;border:1px solid var(--line2);border-radius:50%;background:var(--panel);color:var(--ink2);cursor:pointer;transition:color .15s ease-out,border-color .15s ease-out,background .15s ease-out}
-.feed-news-close:hover{color:var(--ink);border-color:var(--ink3);background:var(--panel2)}
-.feed-detail-full .feed-news-close{display:inline-grid}
-.feed-detail-full .feed-news-head{grid-template-columns:30px 36px minmax(0,1fr)}
-.feed-detail-full.feed-news-closed .feed-story-layout{grid-template-columns:minmax(0,1fr)}
-.feed-detail-full.feed-news-closed .feed-news-rail{display:none}
-.feed-detail-full.feed-news-closed .feed-story-main{width:100%;max-width:860px;margin:0 auto;animation:feedRise .32s cubic-bezier(.22,1,.36,1) both}
-.feed-detail-full.feed-news-closed h2{padding-right:190px!important}
 /* Motion: fade out, swap the layout while nothing shows, then rise and slide in. */
 .feed-stream,.feed-story-main,.feed-news-rail{transition:opacity .15s ease-out,transform .15s ease-out}
 .feed-workspace.feed-leaving .feed-stream{opacity:0;transform:translateX(-12px)}
@@ -176,12 +163,26 @@
 .feed-entering-full .feed-news-rail{animation:feedSlideIn .46s cubic-bezier(.22,1,.36,1) .06s both}
 .feed-entering-split .feed-stream{animation:feedFromLeft .38s cubic-bezier(.22,1,.36,1) both}
 .feed-entering-split .feed-story-main{animation:feedRise .38s cubic-bezier(.22,1,.36,1) .04s both}
-.feed-detail-full.feed-news-closing .feed-news-rail{opacity:0;transform:translateX(20px);transition:opacity .18s ease-out,transform .18s ease-out}
 .feed-news-reveal .feed-news-result{animation:feedRise .4s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(var(--i,0) * 45ms)}
 .feed-news-skeleton i{animation:feedSk 1.2s linear infinite;background:linear-gradient(90deg,var(--panel2),var(--line),var(--panel2));background-size:200% 100%}
 @keyframes feedRise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @keyframes feedSlideIn{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
 @keyframes feedFromLeft{from{opacity:0;transform:translateX(-16px)}to{opacity:1;transform:none}}
-@media(max-width:900px){.feed-detail-full .feed-back-btn{margin-bottom:16px}.feed-detail-full.feed-news-closed h2{padding-right:40px!important}.feed-detail-full.feed-news-closed .feed-news-open span{display:none}.feed-detail-full.feed-news-closed .feed-news-open{width:30px;padding:0;justify-content:center}}
-@media(prefers-reduced-motion:reduce){.feed-stream,.feed-story-main,.feed-news-rail,.feed-news-result,.feed-news-skeleton i,.feed-back-btn,.feed-news-open,.feed-news-close{animation:none!important;transition:none!important}}
-@media(pointer:coarse){.feed-detail-full .feed-back-btn,.feed-detail-full.feed-news-closed .feed-news-open{height:44px;padding-inline:14px 16px}.feed-detail-full.feed-news-closed .feed-news-open{width:44px;padding:0}.feed-detail-full .feed-news-close{width:44px;height:44px}.feed-detail-full .feed-news-head{grid-template-columns:44px 36px minmax(0,1fr)}}
+
+.feed-back-btn{display:none}
+.feed-detail-full .feed-back-btn{display:inline-flex;align-items:center;gap:7px;height:30px;margin:0 0 20px;padding:0 13px 0 10px;border:1px solid var(--line2);border-radius:999px;background:var(--panel);color:var(--ink2);font-size:12.5px;font-weight:500;line-height:1;cursor:pointer;transition:color .15s ease-out,border-color .15s ease-out,background .15s ease-out}
+.feed-back-btn:hover{color:var(--ink);border-color:var(--ink3);background:var(--panel2)}
+.feed-back-btn:focus-visible,.feed-news-close:focus-visible,.feed-full-btn:focus-visible{outline:2px solid var(--blue2);outline-offset:2px}
+/* The full-screen toggle stays above the web results header, so it always takes the click. */
+.feed-detail-full .feed-story-top{z-index:4}
+/* The rail no longer scrolls as a whole: its header stays put, only the results scroll. That keeps
+   the close button, which sits centred on the rail's left border, from being clipped. */
+.feed-detail-full .feed-news-rail{display:flex;flex-direction:column;overflow:visible;z-index:2}
+.feed-detail-full .feed-news-head{position:relative;flex:none}
+.feed-detail-full .feed-news-results{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--line2) transparent}
+.feed-news-close{display:none}
+.feed-detail-full .feed-news-close{display:grid;place-items:center;position:absolute;top:50%;left:0;z-index:3;width:30px;height:30px;padding:0;border:1px solid var(--line2);border-radius:50%;background:var(--panel);color:var(--ink2);cursor:pointer;transform:translate(-50%,-50%);transition:color .15s ease-out,border-color .15s ease-out,background .15s ease-out}
+.feed-detail-full .feed-news-close:hover{color:var(--ink);border-color:var(--ink3);background:var(--panel2)}
+@media(max-width:900px){.feed-detail-full .feed-back-btn{margin-bottom:16px}.feed-detail-full .feed-news-rail{display:block}.feed-detail-full .feed-news-results{overflow:visible}.feed-detail-full .feed-news-head{padding-right:44px}.feed-detail-full .feed-news-close{top:0;left:auto;right:0;transform:none}}
+@media(pointer:coarse){.feed-detail-full .feed-back-btn{height:44px;padding-inline:14px 16px}.feed-detail-full .feed-news-close{width:44px;height:44px}.feed-detail-full .feed-news-head{padding-right:52px}}
+@media(prefers-reduced-motion:reduce){.feed-stream,.feed-story-main,.feed-news-rail,.feed-news-result,.feed-news-skeleton i,.feed-back-btn,.feed-news-close{animation:none!important;transition:none!important}}

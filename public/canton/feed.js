@@ -29,8 +29,7 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
   const BACK_ICON = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>';
   const CLOSE_ICON = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>';
   const reduceMotion = () => !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-  // Web results stay open across stories once a reader closes or reopens them in this visit.
-  let newsOpen = true, fullTimer = 0, newsTimer = 0;
+  let fullTimer = 0;
   /* Full screen is a short two-step move: the list and story fade out, the layout
      changes while nothing is visible, then the story rises in and the web results
      slide in from the right. The search was already started when the story was
@@ -46,7 +45,6 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
       if (!d || !ws) return;
       ws.classList.remove('feed-leaving');
       d.classList.toggle('feed-detail-full', on);
-      d.classList.toggle('feed-news-closed', on && !newsOpen);
       const b = $('[data-feed-full]'); if (b) b.outerHTML = fullBtn();
       ws.classList.add(on ? 'feed-entering-full' : 'feed-entering-split');
       if (on) { d.scrollTop = 0; loadNews(selected); }
@@ -62,19 +60,7 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
     ws.classList.add('feed-leaving');
     fullTimer = setTimeout(swap, 150);
   }
-  function setNewsOpen(open) {
-    newsOpen = open;
-    const d = $('#feedDetail'); if (!d) return;
-    clearTimeout(newsTimer);
-    if (open) {
-      d.classList.remove('feed-news-closed', 'feed-news-closing');
-      loadNews(state.items.find(i => i.id === state.selected));
-      return;
-    }
-    if (reduceMotion()) { d.classList.add('feed-news-closed'); return; }
-    d.classList.add('feed-news-closing');
-    newsTimer = setTimeout(() => { d.classList.remove('feed-news-closing'); d.classList.add('feed-news-closed'); }, 180);
-  }
+
   const onKey = e => { if (e.key === 'Escape' && fullView) setFull(false); };
   const canon = url => { try { const u = new URL(url); u.hash = ''; u.search = ''; return u.href.replace(/\/$/, '').toLowerCase(); } catch { return String(url || '').toLowerCase(); } };
   const idFor = url => { let h = 2166136261; const s = canon(url); for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return 'f' + (h >>> 0).toString(36); };
@@ -386,7 +372,7 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
     if (delay) prefetchTimer = setTimeout(run, delay); else run();
   }
   async function loadNews(item, force = false) {
-    if (!fullView || !newsOpen || !item || !newsQuery(item)) return;
+    if (!fullView || !item || !newsQuery(item)) return;
     const query = newsQuery(item);
     if (force) newsCache.delete(query);
     newsFor = query;
@@ -466,7 +452,7 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
     const provenance = item.origin === 'registry' ? 'Official Canton Network registry index' : 'Live web scan, matched against the project registry';
     const first = projects[0];
     return `<article class="feed-story" style="position:relative"><div class="feed-story-layout"><div class="feed-story-main">
-      <div class="feed-story-top" style="position:absolute;top:14px;right:14px;margin:0;padding:0;border:0"><span class="feed-story-when"><button type="button" class="feed-news-open" data-news-open aria-label="Show web results" title="Show web results">${NEWS_ICON}<span>Web results</span></button>${fullBtn()}</span></div>
+      <div class="feed-story-top" style="position:absolute;top:14px;right:14px;margin:0;padding:0;border:0"><span class="feed-story-when">${fullBtn()}</span></div>
       <button type="button" class="feed-back-btn" data-feed-back aria-label="Back to all signals" title="Back to all signals (Esc)">${BACK_ICON}<span>All signals</span></button>
       <h2 style="margin-top:0;padding-right:40px">${esc(item.title)}</h2>
       <hr class="feed-story-rule">
@@ -474,7 +460,7 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
       <section class="feed-full-article"><div id="feedArticleBody"></div></section>
       <section class="feed-meta-grid">${intelOf(item) ? `<div><span>Category</span><b>${esc(intelOf(item).category)}</b></div><div><span>Verification</span><b>${esc(intelOf(item).verification)}</b></div><div><span>Impact</span><b>${esc(intelOf(item).impact)}</b></div><div><span>Provenance</span><b>Infiniti original analysis of the cited sources</b></div>${(intelOf(item).entities || []).length ? `<div class="wide"><span>Involved</span><div class="feed-meta-chips">${intelOf(item).entities.map(e => `<span class="feed-chip">${esc(e)}</span>`).join('')}</div></div>` : ''}` : `<div><span>Topic</span><b>${esc(topicOf(item))}</b></div><div><span>Provenance</span><b>${esc(provenance)}</b></div>`}<div class="wide"><span>${projects.length ? 'Related projects' : 'Scope'}</span><div class="feed-meta-chips">${projectChips(item, 12)}</div></div></section>
       <section class="feed-attribution"><h3>Sources, Attribution &amp; Disclaimer</h3><dl><div><dt>Published</dt><dd class="fa-strong">${esc(stamp(item, true))}</dd></div><div><dt>Source</dt><dd class="fa-name">${esc(attr.sourceName)}</dd></div><div><dt>Publisher</dt><dd>${attr.publisherHost ? `<a href="${esc(safeHref(attr.sourceUrl || 'https://' + attr.publisherHost))}" target="_blank" rel="nofollow noopener noreferrer">${esc(attr.publisherLabel || attr.publisherHost)}</a>` : 'The publisher did not list a web address.'}</dd></div><div><dt>Source page</dt><dd>${attr.sourceUrl || item.url ? `<a id="feedCanonicalUrl" href="${esc(safeHref(attr.sourceUrl || item.url))}" target="_blank" rel="nofollow noopener noreferrer">${esc(attr.sourceUrl || item.url)}</a>` : "The feed did not publish this signal's article address."}</dd></div>${attr.links.length > 0 ? `<div><dt>Cited sources</dt><dd>${attr.links.map((l, i) => `${i > 0 ? ' · ' : ''}<a href="${esc(safeHref(l.url))}" target="_blank" rel="nofollow noopener noreferrer">${esc(l.source || l.url)}</a>`).join('')}</dd></div>` : ''}</dl>${item.kind === 'muse' && !attr.sourceUrl ? '<p class="feed-dmca-note">Original publisher article links were not supplied with this briefing.</p>' : ''}<p class="feed-dmca-note">Full attribution under the Digital Millennium Copyright Act (DMCA), 17 U.S.C. § 512: this signal is published by Canton Signals, owned and published by Infiniti Markets LLC, and summarizes the reporting of the publishers named above, links to their original work where an address is supplied, and reproduces no protected expression beyond brief factual reference and in-line attribution (“according to ${esc(attr.sourceName)}”). All rights in the underlying reporting remain with the publishers listed; nothing here implies endorsement by or affiliation with them. Rights holders may request correction, update or removal at <a href="mailto:Infiniiti@w3ai.io">Infiniiti@w3ai.io</a>.</p><p class="feed-dmca-note"><strong>Disclaimer:</strong> For information only; not investment, legal or tax advice. Canton Signals and Infiniti Markets LLC are independent and not affiliated with the Global Synchronizer Foundation or Digital Asset. Check the original sources before relying on any figure.</p></section>
-      </div><aside class="feed-news-rail" aria-label="Related web results"><header class="feed-news-head"><button type="button" class="feed-news-close" data-news-close aria-label="Close web results" title="Close web results">${CLOSE_ICON}</button><span class="feed-news-glyph">${NEWS_ICON}</span><div><h3>Web results</h3><p id="feedNewsQuery">Related to this headline</p></div></header><div class="feed-news-results" id="feedNewsResults" aria-live="polite" aria-busy="false"></div></aside></div>
+      </div><aside class="feed-news-rail" aria-label="Related web results"><header class="feed-news-head"><button type="button" class="feed-news-close" data-news-close aria-label="Close and return to all signals" title="Close (Esc)">${CLOSE_ICON}</button><span class="feed-news-glyph">${NEWS_ICON}</span><div><h3>Web results</h3><p id="feedNewsQuery">Related to this headline</p></div></header><div class="feed-news-results" id="feedNewsResults" aria-live="polite" aria-busy="false"></div></aside></div>
     </article>`;
   }
   function storyTags(item) {
@@ -609,8 +595,7 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
       if (e.target.closest('[data-feed-clear]')) { state.q = ''; state.source = ''; state.pub = ''; state.project = ''; state.topic = ''; state.cat = ''; state.ver = ''; state.imp = ''; state.time = ''; $('#feedSearch').value = ''; ['#feedCat', '#feedVer', '#feedImp'].forEach(id => { const el = $(id); if (el) el.value = ''; }); $('#feedSource').value = ''; $('#feedPub').value = ''; $('#feedProject').value = ''; $('#feedTopic').value = ''; $('#feedTime').value = ''; paint(); return; }
       if (e.target.closest('[data-feed-full]')) { setFull(!fullView); return; }
       if (e.target.closest('[data-feed-back]')) { setFull(false); return; }
-      if (e.target.closest('[data-news-close]')) { setNewsOpen(false); return; }
-      if (e.target.closest('[data-news-open]')) { setNewsOpen(true); return; }
+      if (e.target.closest('[data-news-close]')) { setFull(false); return; }
       if (e.target.closest('#feedRefresh')) { refresh(); return; }
       if (e.target.closest('[data-article-retry]')) { loadArticle(state.items.find(i => i.id === state.selected), true); return; }
       if (e.target.closest('[data-news-retry]')) { loadNews(state.items.find(i => i.id === state.selected), true); return; }
@@ -647,7 +632,7 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
   let autoTimer = null;
   let stopRefresh = null;
   const onVisible = () => { if (!document.hidden) loadSynced(true); };
-  function destroy() { stopRefresh?.(); stopRefresh = null; clearInterval(autoTimer); autoTimer = null; document.removeEventListener('visibilitychange', onVisible); document.removeEventListener('keydown', onKey); fullView = false; clearTimeout(fullTimer); clearTimeout(newsTimer); clearTimeout(prefetchTimer); if (controller) controller.abort(); if (articleController) articleController.abort(); controller = null; articleController = null; articleFor = ''; newsFor = ''; newsShown = ''; state.article = null; state.articleLoading = false; state.articleError = ''; state.loading = false; root = null; }
+  function destroy() { stopRefresh?.(); stopRefresh = null; clearInterval(autoTimer); autoTimer = null; document.removeEventListener('visibilitychange', onVisible); document.removeEventListener('keydown', onKey); fullView = false; clearTimeout(fullTimer); clearTimeout(prefetchTimer); if (controller) controller.abort(); if (articleController) articleController.abort(); controller = null; articleController = null; articleFor = ''; newsFor = ''; newsShown = ''; state.article = null; state.articleLoading = false; state.articleError = ''; state.loading = false; root = null; }
   // Registry arrives after first paint; refresh names and filter lists once it does.
   function update() { if (!root) return; syncOptions(); $('#feedProject').value = state.project; $('#feedPub').value = state.pub; paint(); }
   window.CantonFeed = { render, destroy, update };
