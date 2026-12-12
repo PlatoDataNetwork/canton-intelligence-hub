@@ -1,5 +1,8 @@
 {
   "rewrites": [
-    { "source": "/__l5e/:path*", "destination": "https://canton-signals.lovable.app/__l5e/:path*" }
+    { "source": "/__l5e/:path*", "destination": "https://canton-signals.lovable.app/__l5e/:path*" },
+    { "source": "/api/public/github-snapshots", "destination": "https://project--0010867a-6723-40dc-979c-6835a3042bf7.lovable.app/api/public/github-snapshots" },
+    { "source": "/api/public/github-owner", "destination": "https://project--0010867a-6723-40dc-979c-6835a3042bf7.lovable.app/api/public/github-owner" },
+    { "source": "/api/public/x-data", "destination": "https://project--0010867a-6723-40dc-979c-6835a3042bf7.lovable.app/api/public/x-data" }
   ]
 }
