@@ -58,6 +58,7 @@ export const Route = createFileRoute("/api/public/company-analytics")({
             ...(parsed.utmMedium ? { utmMedium: parsed.utmMedium } : {}),
             ...(parsed.utmCampaign ? { utmCampaign: parsed.utmCampaign } : {}),
           }, new URL(request.url).origin);
+          if (result.status === 204) return new Response(null, { status: 204, headers: { "Cache-Control": "no-store" } });
           return reply(result.status, result.status === 202);
         } catch {
           return reply(500, false);

@@ -3,7 +3,7 @@ import { createClient } from "@supabase/supabase-js";
 import { feedSlug } from "@/lib/feed-slug";
 import { hasArticleBody } from "@/lib/feed-publication";
 
-/* One recent Signal Feed story by slug (public metadata, only if a stored rewrite exists). */
+/* One Signal Feed story by slug, with its stored article, so the page opens with the full text in one request. */
 export const Route = createFileRoute("/api/public/feed-story")({
   server: {
     handlers: {
@@ -28,12 +28,14 @@ export const Route = createFileRoute("/api/public/feed-story")({
         if (!id) return Response.json({ item: null }, { status: 404, headers: cors });
         const { data: item } = await db.from("feed_items").select("id,url,title,description,host,source_type,project_ids,published_at,fetched_at,meta").eq("id", id).maybeSingle();
         if (!item) return Response.json({ item: null }, { status: 404, headers: cors });
+        let article: (Record<string, unknown> & { markdown: string }) | null = null;
         if (item.source_type !== "github") {
-          const { data: article, error } = await db.rpc("get_feed_article", { _url: item.url });
+          const { data, error } = await db.rpc("get_feed_article", { _url: item.url });
           if (error) return Response.json({ error: "Signal unavailable" }, { status: 502, headers: cors });
-          if (!hasArticleBody(article)) return Response.json({ item: null }, { status: 404, headers: cors });
+          if (!hasArticleBody(data)) return Response.json({ item: null }, { status: 404, headers: cors });
+          article = data;
         }
-        return Response.json({ item }, { headers: { ...cors, "Cache-Control": "public, max-age=60" } });
+        return Response.json({ item, article }, { headers: { ...cors, "Cache-Control": "public, max-age=60, s-maxage=300, stale-while-revalidate=3600" } });
       },
     },
   },

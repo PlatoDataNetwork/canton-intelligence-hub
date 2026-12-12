@@ -29,11 +29,15 @@ export function FeedMount({ slug }: { slug?: string }) {
       if (h && h.startsWith("#/")) { e.preventDefault(); router.history.push(hashToApp(h)); }
     };
     el.addEventListener("click", onClick);
+    // A linked story: ask for it (with its full article) now, while feed.js is still downloading.
+    // Once feed.js has loaded it makes this request itself (and keeps the answer), so only the first mount asks.
+    const w = window as unknown as { __cantonStory?: { slug: string; response: Promise<Response> } | null };
+    if (slug && !window.CantonFeed && w.__cantonStory?.slug !== slug) w.__cantonStory = { slug, response: fetch("/api/public/feed-story?slug=" + encodeURIComponent(slug)) };
     // Paint the feed as soon as its script loads; the large registry file fills in names afterwards.
     const R: Reg = { projects: [], news: [] };
     const P: Record<string, Reg["projects"][number]> = {};
     (window as unknown as { CantonFeedRefresh: typeof startFeedRefresh }).CantonFeedRefresh = startFeedRefresh;
-    loadLegacy("/canton/feed.js?v=69", "/canton/feed.css?v=27").then(() => {
+    loadLegacy("/canton/feed.js?v=70", "/canton/feed.css?v=27").then(() => {
       if (!live || !window.CantonFeed) return;
       window.CantonFeed.render({
         view: el, R, P, esc, slug: slug ?? "",

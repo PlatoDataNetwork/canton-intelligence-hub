@@ -99,7 +99,10 @@ export async function recordCompanyEvent(db: SupabaseClient, ip: string, input: 
   const normalizedIp = formatIp(parsedIp);
   const prefix = networkPrefix(normalizedIp);
   const salt = process.env["COMPANY_ANALYTICS_IP_SALT"];
-  if (!prefix || !salt) return { status: 503 as const };
+  if (!prefix) return { status: 400 as const };
+  // Without the hashing secret (the canton.w3ai.io mirror has none) nothing is stored, and the visit
+  // is acknowledged quietly instead of failing every page view in the browser console.
+  if (!salt) return { status: 204 as const };
   const ipHash = createHmac("sha256", salt).update(normalizedIp).digest("hex");
   const since = new Date(Date.now() - 60_000).toISOString();
   const recent = await db.from("company_analytics_events").select("id", { count: "exact", head: true }).eq("ip_hash", ipHash).gte("occurred_at", since);

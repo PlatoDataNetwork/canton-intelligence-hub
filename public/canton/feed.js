@@ -166,11 +166,43 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
     return { sourceName, sourceUrl, publisherHost, publisherLabel, links };
   }
   // A linked story newer than the cached list: fetch just that one so it opens without waiting for the whole feed.
+  // One request per story returns the signal and its stored article together. canton.w3ai.io serves
+  // it itself, so the full text arrives with the page instead of from a second request afterwards.
+  const storyJobs = new Map();
+  function fetchStory(slug) {
+    if (!slug) return Promise.resolve(null);
+    if (storyJobs.has(slug)) return storyJobs.get(slug);
+    // The page starts the request for a linked story before this script has loaded; reuse it.
+    const early = window.__cantonStory && window.__cantonStory.slug === slug ? window.__cantonStory.response : null;
+    if (early) window.__cantonStory = null;
+    const ask = () => fetch('/api/public/feed-story?slug=' + encodeURIComponent(slug));
+    const job = (async () => {
+      let response = (early && await early.catch(() => null)) || await ask();
+      if (response.status >= 500) { await new Promise((r) => setTimeout(r, 1500)); response = await ask(); }
+      const data = response.ok ? await response.json().catch(() => null) : null;
+      if (data?.article?.markdown) { data.article = { ...data.article, sourceUrl: data.article.sourceUrl || data.item?.url }; cacheArticle(data.article); }
+      return data;
+    })().catch(() => null);
+    storyJobs.set(slug, job);
+    job.then((d) => { if (!d) storyJobs.delete(slug); });
+    return job;
+  }
+  // The stored article for a list item: the story request first; official registry news has no
+  // story row, so only that falls back to the article endpoint.
+  async function fetchArticle(item, signal) {
+    const story = await fetchStory(slugOf(item));
+    if (story?.article?.markdown) return story.article;
+    const response = await fetch(ARTICLE_API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, signal, body: JSON.stringify({ url: item.url }) });
+    const data = await response.json().catch(() => null);
+    if (!response.ok) throw new Error((typeof data?.error === 'string' ? data.error : data?.error?.message) || 'The article source could not be retrieved.');
+    if (!data?.article?.markdown) throw new Error('The source returned no readable article text.');
+    cacheArticle(data.article);
+    return data.article;
+  }
   async function loadLinked(slug) {
     try {
-      const response = await fetch(API_BASE + '/api/public/feed-story?slug=' + encodeURIComponent(slug));
-      const data = await response.json().catch(() => null);
-      if (!response.ok || !data?.item || wantSlug !== slug) return;
+      const data = await fetchStory(slug);
+      if (!data?.item || wantSlug !== slug) return;
       const row = normaliseSynced(data.item);
       if (!validLive(row)) return;
       state.items = merge([...state.items, row]);
@@ -309,9 +341,7 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
   const prefetching = new Map();
   function prefetchArticle(item) {
     if (!item?.url || cachedArticle(item.url) || prefetching.has(item.url)) return prefetching.get(item?.url);
-    const job = fetch(ARTICLE_API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ url: item.url }) })
-      .then(r => r.ok ? r.json() : null).then(d => { if (d?.article?.markdown) { cacheArticle(d.article); return d.article; } return null; })
-      .catch(() => null).finally(() => prefetching.delete(item.url));
+    const job = fetchArticle(item).catch(() => null).finally(() => prefetching.delete(item.url));
     prefetching.set(item.url, job); return job;
   }
   let warmTimer = 0;
@@ -345,6 +375,7 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
     if (item.sourceType === 'github' || item.kind === 'github') { if (articleController) articleController.abort(); articleFor = item.id; state.article = null; return loadGithubFacts(item); }
     if (articleController) articleController.abort();
     articleFor = item.id; state.article = null; state.articleError = '';
+    if (force) storyJobs.delete(slugOf(item));
     const cached = force ? null : cachedArticle(item.url);
     if (cached) { state.article = cached; state.articleLoading = false; renderArticle(item); return; }
     if (!force && prefetching.has(item.url)) {
@@ -359,14 +390,9 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
     // its retry; otherwise its late result redraws the article after the page was translated.
     const ctl = articleController = new AbortController();
     try {
-      const ask = () => fetch(ARTICLE_API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: ctl.signal, body: JSON.stringify({ url: item.url }) });
-      let response = await ask();
-      if (response.status === 429 || response.status >= 500) { await new Promise((r) => setTimeout(r, 4000)); if (ctl.signal.aborted || articleFor !== item.id) return; response = await ask(); }
-      const data = await response.json().catch(() => null);
-      if (!response.ok) throw new Error((typeof data?.error === 'string' ? data.error : data?.error?.message) || 'The article source could not be retrieved.');
-      if (!data?.article?.markdown) throw new Error('The source returned no readable article text.');
+      const article = await fetchArticle(item, ctl.signal);
       if (ctl.signal.aborted || articleFor !== item.id) return;
-      state.article = data.article; state.articleLoading = false; cacheArticle(data.article); renderArticle(item);
+      state.article = article; state.articleLoading = false; renderArticle(item);
     } catch (error) {
       if (error?.name === 'AbortError' || ctl.signal.aborted || articleFor !== item.id) return;
       state.articleLoading = false; state.articleError = error.message || 'The full article could not be retrieved.'; renderArticle(item);
@@ -686,6 +712,7 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
     destroy(); C = context; root = C.view;
     const warm = readCache();
     wantSlug = slugFromHash();
+    if (wantSlug) fetchStory(wantSlug);
     const cached = [];
     state.total = Math.max(state.total, C.R.projects.length);
     // Only stored, rewritten stories (from feed-items) are listed.
