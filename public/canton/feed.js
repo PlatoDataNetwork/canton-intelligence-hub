@@ -10,8 +10,8 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
   const ARTICLE_API = /(^|\.)w3ai\.io$/.test(location.hostname) ? 'https://project--0010867a-6723-40dc-979c-6835a3042bf7.lovable.app/api/public/canton-article' : '/api/public/canton-article';
   const CACHE_KEY = 'ci-canton-feed-ready-v2', ARTICLE_CACHE_KEY = 'ci-canton-articles-ready-v3', VIEW_KEY = 'ci-canton-feed-view';
   let C = null, root = null, controller = null, articleController = null, articleFor = '';
-  let newsController = null, newsFor = '';
-  const newsCache = new Map();
+  let newsFor = '', newsShown = '', prefetchTimer = 0;
+  const newsCache = new Map(), newsPending = new Map();
   // Layout choice (cards or list) survives visits; a blocked storage read just keeps the default.
   const readView = () => { try { return localStorage.getItem(VIEW_KEY) === 'card' ? 'card' : 'list'; } catch { return 'list'; } };
   const state = { synced: false, items: [], q: '', source: 'gen:infiniti', pub: '', project: '', topic: '', cat: '', ver: '', imp: '', time: '', selected: '', limit: 60, loading: false, error: '', cursor: 0, lastRefresh: 0, scanned: 0, total: 0, article: null, articleLoading: false, articleError: '', view: readView() };
@@ -26,13 +26,54 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
   const LIST_ICON = '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>';
   let fullView = false;
   const fullBtn = () => `<button type="button" class="feed-full-btn" data-feed-full aria-label="${fullView ? 'Exit full screen' : 'Open signal in full screen'}" title="${fullView ? 'Exit full screen (Esc)' : 'Open in full screen'}">${fullView ? COLLAPSE_ICON : EXPAND_ICON}</button>`;
+  const BACK_ICON = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>';
+  const CLOSE_ICON = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>';
+  const reduceMotion = () => !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  // Web results stay open across stories once a reader closes or reopens them in this visit.
+  let newsOpen = true, fullTimer = 0, newsTimer = 0;
+  /* Full screen is a short two-step move: the list and story fade out, the layout
+     changes while nothing is visible, then the story rises in and the web results
+     slide in from the right. The search was already started when the story was
+     picked, so the results are usually there by the time the rail arrives. */
   function setFull(on) {
-    fullView = on;
+    if (on === fullView) return;
+    const d = $('#feedDetail'), ws = $('.feed-workspace');
+    const selected = state.items.find(i => i.id === state.selected);
+    if (on) prefetchNews(selected);
+    clearTimeout(fullTimer);
+    const swap = () => {
+      fullView = on;
+      if (!d || !ws) return;
+      ws.classList.remove('feed-leaving');
+      d.classList.toggle('feed-detail-full', on);
+      d.classList.toggle('feed-news-closed', on && !newsOpen);
+      const b = $('[data-feed-full]'); if (b) b.outerHTML = fullBtn();
+      ws.classList.add(on ? 'feed-entering-full' : 'feed-entering-split');
+      if (on) { d.scrollTop = 0; loadNews(selected); }
+      else {
+        newsFor = '';
+        // Back on the list, the story just read stays in view and highlighted.
+        const row = state.selected && root.querySelector(`.feed-item[data-feed-id="${CSS.escape(state.selected)}"]`);
+        if (row) row.scrollIntoView({ block: 'nearest' });
+      }
+      fullTimer = setTimeout(() => ws.classList.remove('feed-entering-full', 'feed-entering-split'), 560);
+    };
+    if (!ws || reduceMotion()) { swap(); return; }
+    ws.classList.add('feed-leaving');
+    fullTimer = setTimeout(swap, 150);
+  }
+  function setNewsOpen(open) {
+    newsOpen = open;
     const d = $('#feedDetail'); if (!d) return;
-    d.classList.toggle('feed-detail-full', on);
-    const b = $('[data-feed-full]'); if (b) b.outerHTML = fullBtn();
-    if (on) { d.scrollTop = 0; loadNews(state.items.find(i => i.id === state.selected)); }
-    else { if (newsController) newsController.abort(); newsController = null; newsFor = ''; }
+    clearTimeout(newsTimer);
+    if (open) {
+      d.classList.remove('feed-news-closed', 'feed-news-closing');
+      loadNews(state.items.find(i => i.id === state.selected));
+      return;
+    }
+    if (reduceMotion()) { d.classList.add('feed-news-closed'); return; }
+    d.classList.add('feed-news-closing');
+    newsTimer = setTimeout(() => { d.classList.remove('feed-news-closing'); d.classList.add('feed-news-closed'); }, 180);
   }
   const onKey = e => { if (e.key === 'Escape' && fullView) setFull(false); };
   const canon = url => { try { const u = new URL(url); u.hash = ''; u.search = ''; return u.href.replace(/\/$/, '').toLowerCase(); } catch { return String(url || '').toLowerCase(); } };
@@ -302,9 +343,13 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
     const results = sources.filter(s => s && safeHref(s.url) && canon(s.url) !== canon(item.url)).sort((a, b) => Number(b.kind === 'news') - Number(a.kind === 'news')).slice(0, 8);
     const label = $('#feedNewsQuery'); if (label) label.textContent = `${results.length} result${results.length === 1 ? '' : 's'} for “${newsQuery(item)}”`;
     box.setAttribute('aria-busy', 'false');
-    box.innerHTML = results.length ? results.map(source => {
+    // Results cascade in the first time they show for a story; a background repaint of the same story stays still.
+    const reveal = newsShown !== newsFor && !reduceMotion();
+    newsShown = newsFor;
+    box.classList.toggle('feed-news-reveal', reveal);
+    box.innerHTML = results.length ? results.map((source, n) => {
       const href = safeHref(source.url), favicon = safeHref(source.favicon), age = newsStamp(source);
-      return `<a class="feed-news-result" href="${esc(href)}" target="_blank" rel="nofollow noopener noreferrer"><span class="feed-news-source"><span class="feed-news-favicon">${favicon ? `<img src="${esc(favicon)}" alt="" loading="lazy" referrerpolicy="no-referrer" data-news-favicon>` : NEWS_ICON}</span><span class="feed-news-host">${esc(source.host || hostOf(href))}</span>${age ? `<time>${esc(age)}</time>` : ''}</span><strong>${esc(source.title || source.host || href)}</strong>${source.description ? `<p>${esc(source.description)}</p>` : ''}</a>`;
+      return `<a class="feed-news-result" style="--i:${n}" href="${esc(href)}" target="_blank" rel="nofollow noopener noreferrer"><span class="feed-news-source"><span class="feed-news-favicon">${favicon ? `<img src="${esc(favicon)}" alt="" loading="lazy" referrerpolicy="no-referrer" data-news-favicon>` : NEWS_ICON}</span><span class="feed-news-host">${esc(source.host || hostOf(href))}</span>${age ? `<time>${esc(age)}</time>` : ''}</span><strong>${esc(source.title || source.host || href)}</strong>${source.description ? `<p>${esc(source.description)}</p>` : ''}</a>`;
     }).join('') : '<div class="feed-news-empty"><p>No related news was found for this headline.</p><button type="button" class="action-btn" data-news-retry>Search again</button></div>';
   }
   function paintNewsLoading(item) {
@@ -314,28 +359,45 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
     box.setAttribute('aria-busy', 'true');
     box.innerHTML = '<div class="feed-news-skeleton"><i></i><i></i><i></i></div><div class="feed-news-skeleton"><i></i><i></i><i></i></div><div class="feed-news-skeleton"><i></i><i></i><i></i></div>';
   }
-  async function loadNews(item, force = false) {
-    if (!fullView || !item || !newsQuery(item)) return;
+  /* One search per headline: a pick, a hover on the full-screen button and the
+     full-screen view itself all share the same request, and its answer is kept. */
+  function fetchNews(query) {
+    if (newsCache.has(query)) return Promise.resolve(newsCache.get(query));
+    if (newsPending.has(query)) return newsPending.get(query);
+    const pending = fetch('/api/public/research-search', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ question: query }) })
+      .then(async response => {
+        const data = await response.json().catch(() => null);
+        if (!response.ok || !Array.isArray(data?.sources)) throw new Error('News search unavailable');
+        const sources = data.sources.filter(s => s && typeof s.url === 'string' && /^https?:\/\//i.test(s.url));
+        newsCache.set(query, sources);
+        if (newsCache.size > 12) newsCache.delete(newsCache.keys().next().value);
+        return sources;
+      })
+      .finally(() => newsPending.delete(query));
+    newsPending.set(query, pending);
+    return pending;
+  }
+  // Start the search before full screen opens, so the rail rarely has to show a loader.
+  function prefetchNews(item, delay = 0) {
+    clearTimeout(prefetchTimer);
     const query = newsQuery(item);
-    if (!force && newsCache.has(query)) { newsFor = query; paintNews(item, newsCache.get(query)); return; }
-    if (!force && newsController && newsFor === query) { paintNewsLoading(item); return; }
-    if (newsController) newsController.abort();
+    if (!query || newsCache.has(query) || newsPending.has(query)) return;
+    const run = () => { if (root) fetchNews(query).catch(() => { /* the rail shows its own retry */ }); };
+    if (delay) prefetchTimer = setTimeout(run, delay); else run();
+  }
+  async function loadNews(item, force = false) {
+    if (!fullView || !newsOpen || !item || !newsQuery(item)) return;
+    const query = newsQuery(item);
+    if (force) newsCache.delete(query);
     newsFor = query;
+    if (newsCache.has(query)) { paintNews(item, newsCache.get(query)); return; }
     paintNewsLoading(item);
-    newsController = new AbortController();
     try {
-      const response = await fetch('/api/public/research-search', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ question: query }), signal: newsController.signal });
-      const data = await response.json().catch(() => null);
-      if (!response.ok || !Array.isArray(data?.sources)) throw new Error('News search unavailable');
-      const sources = data.sources.filter(s => s && typeof s.url === 'string' && /^https?:\/\//i.test(s.url));
-      newsCache.set(query, sources);
-      if (newsCache.size > 12) newsCache.delete(newsCache.keys().next().value);
-      if (newsFor !== query) return;
-      newsController = null;
+      const sources = await fetchNews(query);
+      if (!root || newsFor !== query) return;
       paintNews(item, sources);
     } catch (error) {
-      if (error?.name === 'AbortError' || newsFor !== query) return;
-      newsController = null;
+      if (!root || newsFor !== query) return;
       const box = $('#feedNewsResults');
       if (box) { box.setAttribute('aria-busy', 'false'); box.innerHTML = '<div class="feed-news-empty"><p>Related news is temporarily unavailable.</p><button type="button" class="action-btn" data-news-retry>Try again</button></div>'; }
       const label = $('#feedNewsQuery'); if (label) label.textContent = `Search for “${query}”`;
@@ -404,14 +466,15 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
     const provenance = item.origin === 'registry' ? 'Official Canton Network registry index' : 'Live web scan, matched against the project registry';
     const first = projects[0];
     return `<article class="feed-story" style="position:relative"><div class="feed-story-layout"><div class="feed-story-main">
-      <div class="feed-story-top" style="position:absolute;top:14px;right:14px;margin:0;padding:0;border:0"><span class="feed-story-when">${fullBtn()}</span></div>
+      <div class="feed-story-top" style="position:absolute;top:14px;right:14px;margin:0;padding:0;border:0"><span class="feed-story-when"><button type="button" class="feed-news-open" data-news-open aria-label="Show web results" title="Show web results">${NEWS_ICON}<span>Web results</span></button>${fullBtn()}</span></div>
+      <button type="button" class="feed-back-btn" data-feed-back aria-label="Back to all signals" title="Back to all signals (Esc)">${BACK_ICON}<span>All signals</span></button>
       <h2 style="margin-top:0;padding-right:40px">${esc(item.title)}</h2>
       <hr class="feed-story-rule">
       <p class="feed-summary"><b class="feed-dateline">Canton Signals · ${esc(bylineStamp(item))}</b> ${item.description ? linkifyUrls(esc(summary)) : ''}</p>
       <section class="feed-full-article"><div id="feedArticleBody"></div></section>
       <section class="feed-meta-grid">${intelOf(item) ? `<div><span>Category</span><b>${esc(intelOf(item).category)}</b></div><div><span>Verification</span><b>${esc(intelOf(item).verification)}</b></div><div><span>Impact</span><b>${esc(intelOf(item).impact)}</b></div><div><span>Provenance</span><b>Infiniti original analysis of the cited sources</b></div>${(intelOf(item).entities || []).length ? `<div class="wide"><span>Involved</span><div class="feed-meta-chips">${intelOf(item).entities.map(e => `<span class="feed-chip">${esc(e)}</span>`).join('')}</div></div>` : ''}` : `<div><span>Topic</span><b>${esc(topicOf(item))}</b></div><div><span>Provenance</span><b>${esc(provenance)}</b></div>`}<div class="wide"><span>${projects.length ? 'Related projects' : 'Scope'}</span><div class="feed-meta-chips">${projectChips(item, 12)}</div></div></section>
       <section class="feed-attribution"><h3>Sources, Attribution &amp; Disclaimer</h3><dl><div><dt>Published</dt><dd class="fa-strong">${esc(stamp(item, true))}</dd></div><div><dt>Source</dt><dd class="fa-name">${esc(attr.sourceName)}</dd></div><div><dt>Publisher</dt><dd>${attr.publisherHost ? `<a href="${esc(safeHref(attr.sourceUrl || 'https://' + attr.publisherHost))}" target="_blank" rel="nofollow noopener noreferrer">${esc(attr.publisherLabel || attr.publisherHost)}</a>` : 'The publisher did not list a web address.'}</dd></div><div><dt>Source page</dt><dd>${attr.sourceUrl || item.url ? `<a id="feedCanonicalUrl" href="${esc(safeHref(attr.sourceUrl || item.url))}" target="_blank" rel="nofollow noopener noreferrer">${esc(attr.sourceUrl || item.url)}</a>` : "The feed did not publish this signal's article address."}</dd></div>${attr.links.length > 0 ? `<div><dt>Cited sources</dt><dd>${attr.links.map((l, i) => `${i > 0 ? ' · ' : ''}<a href="${esc(safeHref(l.url))}" target="_blank" rel="nofollow noopener noreferrer">${esc(l.source || l.url)}</a>`).join('')}</dd></div>` : ''}</dl>${item.kind === 'muse' && !attr.sourceUrl ? '<p class="feed-dmca-note">Original publisher article links were not supplied with this briefing.</p>' : ''}<p class="feed-dmca-note">Full attribution under the Digital Millennium Copyright Act (DMCA), 17 U.S.C. § 512: this signal is published by Canton Signals, owned and published by Infiniti Markets LLC, and summarizes the reporting of the publishers named above, links to their original work where an address is supplied, and reproduces no protected expression beyond brief factual reference and in-line attribution (“according to ${esc(attr.sourceName)}”). All rights in the underlying reporting remain with the publishers listed; nothing here implies endorsement by or affiliation with them. Rights holders may request correction, update or removal at <a href="mailto:Infiniiti@w3ai.io">Infiniiti@w3ai.io</a>.</p><p class="feed-dmca-note"><strong>Disclaimer:</strong> For information only; not investment, legal or tax advice. Canton Signals and Infiniti Markets LLC are independent and not affiliated with the Global Synchronizer Foundation or Digital Asset. Check the original sources before relying on any figure.</p></section>
-      </div><aside class="feed-news-rail" aria-label="Related web results"><header class="feed-news-head"><span class="feed-news-glyph">${NEWS_ICON}</span><div><h3>Web results</h3><p id="feedNewsQuery">Related to this headline</p></div></header><div class="feed-news-results" id="feedNewsResults" aria-live="polite" aria-busy="false"></div></aside></div>
+      </div><aside class="feed-news-rail" aria-label="Related web results"><header class="feed-news-head"><button type="button" class="feed-news-close" data-news-close aria-label="Close web results" title="Close web results">${CLOSE_ICON}</button><span class="feed-news-glyph">${NEWS_ICON}</span><div><h3>Web results</h3><p id="feedNewsQuery">Related to this headline</p></div></header><div class="feed-news-results" id="feedNewsResults" aria-live="polite" aria-busy="false"></div></aside></div>
     </article>`;
   }
   function storyTags(item) {
@@ -477,7 +540,7 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
     fitDescs($('#feedList'));
     $('#feedDetail').innerHTML = detail(selected);
     const nextArticle = selected?.id || '';
-    if (nextArticle !== articleFor) loadArticle(selected); else renderArticle(selected);
+    if (nextArticle !== articleFor) { loadArticle(selected); if (selected) prefetchNews(selected, 600); } else renderArticle(selected);
     if (fullView) loadNews(selected);
     if (!wantSlug) syncSlug(selected);
     warmVisible(rows.slice(0, state.limit));
@@ -529,7 +592,10 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
     root.addEventListener('error', e => { if (e.target instanceof HTMLImageElement && e.target.hasAttribute('data-news-favicon')) e.target.outerHTML = NEWS_ICON; }, true);
     $('#feedSearch').addEventListener('input', e => { state.q = e.target.value; state.limit = 60; paint(); });
     [['feedSource', 'source'], ['feedPub', 'pub'], ['feedProject', 'project'], ['feedTopic', 'topic'], ['feedCat', 'cat'], ['feedVer', 'ver'], ['feedTime', 'time']].forEach(([id, key]) => $('#' + id).addEventListener('change', e => { state[key] = e.target.value; state.limit = 60; paint(); }));
-    root.addEventListener('pointerover', e => { const b = e.target.closest('.feed-item[data-feed-id]'); if (b) prefetchArticle(state.items.find(i => i.id === b.dataset.feedId)); });
+    root.addEventListener('pointerover', e => {
+      const b = e.target.closest('.feed-item[data-feed-id]'); if (b) prefetchArticle(state.items.find(i => i.id === b.dataset.feedId));
+      if (!fullView && e.target.closest('[data-feed-full]')) prefetchNews(state.items.find(i => i.id === state.selected));
+    });
     root.addEventListener('click', e => {
       const story = e.target.closest('[data-feed-id]');
       if (story) { wantSlug = ''; state.selected = story.dataset.feedId; paint(); if (window.innerWidth < 900) $('#feedDetail').scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
@@ -542,6 +608,9 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
       }
       if (e.target.closest('[data-feed-clear]')) { state.q = ''; state.source = ''; state.pub = ''; state.project = ''; state.topic = ''; state.cat = ''; state.ver = ''; state.imp = ''; state.time = ''; $('#feedSearch').value = ''; ['#feedCat', '#feedVer', '#feedImp'].forEach(id => { const el = $(id); if (el) el.value = ''; }); $('#feedSource').value = ''; $('#feedPub').value = ''; $('#feedProject').value = ''; $('#feedTopic').value = ''; $('#feedTime').value = ''; paint(); return; }
       if (e.target.closest('[data-feed-full]')) { setFull(!fullView); return; }
+      if (e.target.closest('[data-feed-back]')) { setFull(false); return; }
+      if (e.target.closest('[data-news-close]')) { setNewsOpen(false); return; }
+      if (e.target.closest('[data-news-open]')) { setNewsOpen(true); return; }
       if (e.target.closest('#feedRefresh')) { refresh(); return; }
       if (e.target.closest('[data-article-retry]')) { loadArticle(state.items.find(i => i.id === state.selected), true); return; }
       if (e.target.closest('[data-news-retry]')) { loadNews(state.items.find(i => i.id === state.selected), true); return; }
@@ -578,7 +647,7 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
   let autoTimer = null;
   let stopRefresh = null;
   const onVisible = () => { if (!document.hidden) loadSynced(true); };
-  function destroy() { stopRefresh?.(); stopRefresh = null; clearInterval(autoTimer); autoTimer = null; document.removeEventListener('visibilitychange', onVisible); document.removeEventListener('keydown', onKey); fullView = false; if (controller) controller.abort(); if (articleController) articleController.abort(); if (newsController) newsController.abort(); controller = null; articleController = null; newsController = null; articleFor = ''; newsFor = ''; state.article = null; state.articleLoading = false; state.articleError = ''; state.loading = false; root = null; }
+  function destroy() { stopRefresh?.(); stopRefresh = null; clearInterval(autoTimer); autoTimer = null; document.removeEventListener('visibilitychange', onVisible); document.removeEventListener('keydown', onKey); fullView = false; clearTimeout(fullTimer); clearTimeout(newsTimer); clearTimeout(prefetchTimer); if (controller) controller.abort(); if (articleController) articleController.abort(); controller = null; articleController = null; articleFor = ''; newsFor = ''; newsShown = ''; state.article = null; state.articleLoading = false; state.articleError = ''; state.loading = false; root = null; }
   // Registry arrives after first paint; refresh names and filter lists once it does.
   function update() { if (!root) return; syncOptions(); $('#feedProject').value = state.project; $('#feedPub').value = state.pub; paint(); }
   window.CantonFeed = { render, destroy, update };
