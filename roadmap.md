@@ -1,5 +1,9 @@
 # Roadmap
 
+## Completed research sitemap (13 Dec 2026)
+- [x] Add 90 completed reports from the five published research catalogs to the existing public pages sitemap; preserve canton.w3ai.io and omit unverified modification dates.
+- [x] Ten focused tests pass; served XML contains the flagship and 90 unique research URLs without lastmod or wrong hosts. All 90 published bodies and three representative report routes return 200; preview build OK. Publication remains separate.
+
 ## Hourly X briefings (13 Dec 2026)
 - [x] Restore social publishing every hour at :00 for @cantonsignals, @infinitimarkets and @infinitisignals; leave Kalshi trade auto-posts disabled.
 - [x] Verify all three account credentials and the latest errors; enforce per-account 24-hour story dedupe and complete-sentence X copy. Real posts succeeded on all three accounts with no errors or ellipsis; 26 focused tests and typecheck pass.

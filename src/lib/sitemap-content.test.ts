@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { SITEMAP_PAGE_PATHS, feedSitemapChildPaths, feedSitemapPaths, sitemapIndexXml, urlSetXml } from "./sitemap-content";
+import { SITEMAP_PAGE_PATHS, feedSitemapChildPaths, feedSitemapPaths, sitemapIndexXml, urlSetXml, researchSitemapEntries } from "./sitemap-content";
+import { RESEARCH_SITEMAP_ENTRIES } from "./sitemap-research";
 
 describe("sitemap groups", () => {
   it("lists one numbered feed sitemap per 1,000 stories", () => {
@@ -46,5 +47,34 @@ describe("sitemap url tags", () => {
     const xml = urlSet2(["/registry"], { changefreq: "weekly", priority: 0.7 });
     expect(xml).not.toContain("<lastmod>");
     expect(xml).toContain("<changefreq>weekly</changefreq><priority>0.7</priority>");
+  });
+});
+
+describe("completed research sitemap", () => {
+  it("includes the completed flagship report on canton.w3ai.io", () => {
+    expect(urlSetXml(RESEARCH_SITEMAP_ENTRIES)).toContain("<loc>https://canton.w3ai.io/research/canton-ecosystem-intokenization</loc>");
+  });
+  it("includes all five published research collections without duplicate reports", () => {
+    const paths = RESEARCH_SITEMAP_ENTRIES.map((entry) => entry.path);
+    expect(paths).toContain("/research/canton-vs-chainlink-dvp");
+    expect(paths).toContain("/research/dtcc-tokenization-institutional-adoption");
+    expect(paths).toContain("/research/rwa-canton-next-100-trillion");
+    expect(paths).toContain("/research/validators-canton-node-network-overview");
+    expect(paths).toContain("/research/hypernative-deep-dive");
+    expect(new Set(paths).size).toBe(paths.length);
+  });
+  it("excludes reports without a nonempty matching published body", () => {
+    const entries = researchSitemapEntries([
+      { id: "complete", file: "research/complete.article.html" },
+      { id: "missing", file: "research/missing.article.html" },
+      { id: "empty", file: "research/empty.article.html" },
+      { id: "mismatch", file: "research/complete.article.html" },
+      { id: "complete", file: "research/complete.article.html" },
+    ], { "research/complete.article.html": "<article>Published report</article>", "research/empty.article.html": "  " });
+    expect(entries.map((entry) => entry.path)).toEqual(["/research/complete"]);
+  });
+  it("omits research lastmod rather than using publication, build or current dates", () => {
+    expect(RESEARCH_SITEMAP_ENTRIES.length).toBeGreaterThan(0);
+    expect(urlSetXml(RESEARCH_SITEMAP_ENTRIES)).not.toContain("<lastmod>");
   });
 });

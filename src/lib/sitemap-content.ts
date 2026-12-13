@@ -11,9 +11,10 @@ export const SITEMAP_PAGE_PATHS = [
   "/wiki", "/exports", "/github", "/graph", "/network", "/universe", "/roadmap", "/method", "/network/analytics",
 ] as const;
 
+const XML_ENTITIES: Record<string, string> = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&apos;" };
 const escapeXml = (value: string) => value.replace(
   /[&<>"']/g,
-  (character) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&apos;" })[character]!,
+  (character) => XML_ENTITIES[character] ?? character,
 );
 
 const absoluteUrl = (path: string) => escapeXml(new URL(path, SITEMAP_BASE_URL).href);
@@ -51,6 +52,21 @@ export function urlSetXml(entries: readonly (string | SitemapEntry)[], defaults:
 export function pageSitemapEntries(paths: readonly string[]): SitemapEntry[] {
   const DAILY = new Set(["/", "/signals", "/blog", "/overview", "/registry", "/calendar", "/index", "/cipx-index", "/research"]);
   return paths.map((path) => ({ path, changefreq: DAILY.has(path) ? "daily" : "weekly", priority: path === "/" ? 1 : DAILY.has(path) ? 0.8 : 0.6 }));
+}
+
+/** Publication labels are not modification dates; omit lastmod for these reports. */
+export function researchSitemapEntries(
+  reports: readonly { id: string; file: string }[],
+  bodies: Readonly<Record<string, string>>,
+): SitemapEntry[] {
+  const seen = new Set<string>();
+  return reports.filter((report) => {
+    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(report.id)) return false;
+    if (report.file !== `research/${report.id}.article.html`) return false;
+    if (!bodies[report.file]?.trim() || seen.has(report.id)) return false;
+    seen.add(report.id);
+    return true;
+  }).map((report) => ({ path: `/research/${report.id}`, changefreq: "monthly", priority: 0.7 }));
 }
 
 export function feedSitemapEntries(rows: readonly { title: string; published_at: string | null }[]): SitemapEntry[] {
