@@ -9,17 +9,47 @@ export const SIGNALS_PER_RUN = 4;
 export const BRIEFING_HEADLINES = 6;
 /** X briefing threads carry two stories, each with headline, summary and link. */
 export const X_BRIEFING_HEADLINES = 2;
+export const SOCIAL_DEDUPE_WINDOW_MS = 24 * 60 * 60 * 1000;
 export type Channel = "telegram" | "linkedin" | "x" | "x_canton" | "x_infiniti" | "facebook";
-/** Both X accounts (@infinitimarkets and @CantonSignals) share X formatting and rules. */
+/** All three X accounts share X formatting and rules. */
 export const isXChannel = (c: Channel) => c === "x" || c === "x_canton" || c === "x_infiniti";
-/** Half-hour briefing slot (UTC ISO minute floored to :00 or :30), e.g. "2026-12-08T11:30". */
-export const briefingSlotKey = (now: Date) => { const d = new Date(now); d.setUTCSeconds(0, 0); d.setUTCMinutes(d.getUTCMinutes() < 30 ? 0 : 30); return d.toISOString().slice(0, 16); };
+/** Hourly briefing slot (UTC ISO hour), e.g. "2026-12-13T11:00". */
+export const briefingSlotKey = (now: Date) => { const d = new Date(now); d.setUTCMinutes(0, 0, 0); return d.toISOString().slice(0, 16); };
 /** X accounts get only the "Canton Briefings" thread; single "Canton Signals" posts stay on Telegram/LinkedIn. */
 export const postsSignals = (c: Channel) => !isXChannel(c);
-/** Every story URL an account already carried, in any format (signal or briefing), so nothing repeats. */
-export const usedUrls = (posts: { item_urls?: string[] | null; dedupe_key?: string | null; kind?: string | null }[]) =>
-  new Set<string>(posts.flatMap((p) => [...(p.item_urls ?? []), ...(p.kind === "signal" && p.dedupe_key ? [p.dedupe_key] : [])]));
 export type FeedRow = { url: string; title: string; description: string; source_type: string; published_at: string | null };
+
+const canonicalStoryUrl = (value: string) => {
+  try {
+    const url = new URL(value);
+    for (const key of [...url.searchParams.keys()]) if (/^(utm_|fbclid$|gclid$)/i.test(key)) url.searchParams.delete(key);
+    url.hash = "";
+    url.pathname = url.pathname.replace(/\/+$/, "") || "/";
+    return url.toString();
+  } catch { return value.trim(); }
+};
+const storyTitle = (title: string) => title.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/&/g, " and ").replace(/[^a-z0-9]+/g, " ").trim();
+/** Story identity survives tracking-parameter and article-URL changes. */
+export const storyKeys = (row: Pick<FeedRow, "url" | "title">) => [
+  `url:${canonicalStoryUrl(row.url)}`,
+  ...(storyTitle(row.title) ? [`title:${storyTitle(row.title)}`] : []),
+];
+const titlesFromPost = (body?: string | null) => {
+  if (!body) return [];
+  const blocks = body.split("\n\n");
+  if (body.startsWith("Canton Briefings >>")) return blocks.filter((b) => /^\d+\. /.test(b)).map((b) => (b.split("\n")[0] ?? "").replace(/^\d+\.\s*/, ""));
+  if (body.startsWith("Canton Signals >>")) return [(blocks[1]?.split("\n")[0] ?? "")];
+  return [];
+};
+/** Per-account story identities from every prior format, including historical post bodies. */
+export const usedStories = (posts: { item_urls?: string[] | null; dedupe_key?: string | null; kind?: string | null; body?: string | null }[]) => {
+  const used = new Set<string>();
+  for (const post of posts) {
+    for (const url of [...(post.item_urls ?? []), ...(post.kind === "signal" && post.dedupe_key ? [post.dedupe_key] : [])]) used.add(`url:${canonicalStoryUrl(url)}`);
+    for (const title of titlesFromPost(post.body)) if (storyTitle(title)) used.add(`title:${storyTitle(title)}`);
+  }
+  return used;
+};
 
 export const articleUrl = (title: string) => `${SITE}/feed/${feedSlug(title)}`;
 
@@ -38,7 +68,12 @@ export function pickSignals(rows: FeedRow[], posted: Set<string>, n = SIGNALS_PE
   const seen = new Set<string>();
   return rows.filter(isArticle)
     .sort((a, b) => Date.parse(b.published_at ?? "") - Date.parse(a.published_at ?? ""))
-    .filter((r) => { const k = feedSlug(r.title); if (posted.has(r.url) || seen.has(k)) return false; seen.add(k); return true; })
+    .filter((r) => {
+      const keys = storyKeys(r);
+      if (posted.has(r.url) || keys.some((key) => posted.has(key) || seen.has(key))) return false;
+      for (const key of keys) seen.add(key);
+      return true;
+    })
     .slice(0, n);
 }
 

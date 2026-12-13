@@ -1,8 +1,8 @@
-/* Social publisher: at :00 and :30 each X account gets one "Canton Briefings" thread (no single
+/* Social publisher: at :00 each X account gets one "Canton Briefings" thread (no single
    "Canton Signals" posts on X); Telegram/LinkedIn also get up to 4 single signals and an hourly briefing. Bounded, single-flight, deduplicated per channel in social_posts; a channel that rejects its
    credentials is paused until it is reconnected. No AI is used: copy comes from the published feed. */
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
-import { briefingRows, briefingSlotKey, isXChannel, postsSignals, usedUrls, X_BRIEFING_HEADLINES, formatBriefingPost, formatSignalPost, pickSignals, rowsForChannel, type Channel, type FeedRow } from "@/lib/social-briefing";
+import { briefingRows, briefingSlotKey, isXChannel, postsSignals, usedStories, SOCIAL_DEDUPE_WINDOW_MS, X_BRIEFING_HEADLINES, formatBriefingPost, formatSignalPost, pickSignals, rowsForChannel, type Channel, type FeedRow } from "@/lib/social-briefing";
 import { socialBriefingImage } from "@/lib/social-media";
 import { createXPublisher } from "./social-x.server";
 import { xBearer } from "./x-oauth2.server";
@@ -86,20 +86,20 @@ export async function runSocial(now = new Date(), onlyChannel?: Channel) {
   const feed = (rows ?? []) as FeedRow[];
   const paused = { ...(state.paused ?? {}) };
   let seq = state.seq ?? 0;
-  const result: Record<string, { sent: number; failed: number }> = {};
+  const result: Record<string, { sent: number; failed: number; lastError: string | null }> = {};
 
-  // Briefing slots at :00 and :30 (Eastern and UTC half-hours align). The slot key plus the unique
-  // channel+kind+key claim gives each account exactly one briefing per slot, even on retries/overlaps.
+  // The hourly slot key plus the unique channel+kind+key claim gives each account exactly one
+  // briefing per slot, even on retries/overlaps.
   const slotKey = briefingSlotKey(now);
   
   // Channels run side by side so one slow account cannot use up the run and starve the others.
   await Promise.all(channels.map(async ([channel, send]) => {
     const rows = rowsForChannel(feed, channel);
-    // Never repeat a story this account already carried in any format (briefing or single post).
-    const { data: prior } = await db.from("social_posts").select("kind,dedupe_key,item_urls").eq("channel", channel).in("status", ["sent", "pending"]).gte("created_at", new Date(now.getTime() - 3 * 86400_000).toISOString());
-    const used = usedUrls(prior ?? []);
+    // Never repeat a story this account carried in any format during the past 24 hours.
+    const { data: prior } = await db.from("social_posts").select("kind,dedupe_key,item_urls,body").eq("channel", channel).in("status", ["sent", "pending"]).gte("created_at", new Date(now.getTime() - SOCIAL_DEDUPE_WINDOW_MS).toISOString());
+    const used = usedStories(prior ?? []);
     const brief = briefingRows(rows, now, used, isXChannel(channel) ? X_BRIEFING_HEADLINES : undefined);
-    const tally = (result[channel] = { sent: 0, failed: 0 });
+    const tally: { sent: number; failed: number; lastError: string | null } = (result[channel] = { sent: 0, failed: 0, lastError: null });
     const jobs: { kind: "signal" | "briefing"; key: string; urls: string[]; text: string }[] = [];
     // Briefing first: it is the post every account must get this slot.
     if (brief.length) jobs.push({ kind: "briefing", key: isXChannel(channel) ? slotKey : now.toISOString().slice(0, 13), urls: brief.map((r) => r.url), text: formatBriefingPost(brief, now, channel) });
@@ -116,9 +116,11 @@ export async function runSocial(now = new Date(), onlyChannel?: Channel) {
         console.info("Social post sent", { channel, kind: job.kind, slot: job.key, postId: id });
       } catch (e) {
         const status = (e as { status?: number }).status;
-        await db.from("social_posts").update({ status: "failed", error: String((e as Error).message).slice(0, 500) }).eq("id", claim.id);
+        const message = String((e as Error).message).slice(0, 500);
+        await db.from("social_posts").update({ status: "failed", error: message }).eq("id", claim.id);
         tally.failed++;
-        console.error("Social post failed", { channel, kind: job.kind, slot: job.key, error: String((e as Error).message).slice(0, 300) });
+        tally.lastError = message;
+        console.error("Social post failed", { channel, kind: job.kind, slot: job.key, error: message.slice(0, 300) });
         if ((status === 401 || status === 403) && !/not signed in/i.test(String((e as Error).message))) { paused[channel] = `Access denied (${status}) at ${now.toISOString()}`; break; }
         if (status === 429) break;
       }

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { briefingRows, postsSignals, usedUrls } from "./social-briefing";
+import { briefingRows, postsSignals, usedStories } from "./social-briefing";
 
 describe("X posting rules", () => {
   it("X accounts get only the briefing thread, no single Canton Signals posts", () => {
@@ -11,8 +11,20 @@ describe("X posting rules", () => {
   it("a story already posted as a single post is never reused in a briefing", () => {
     const now = new Date("2026-12-08T13:00:00Z");
     const rows = [1, 2, 3].map((i) => ({ url: `https://s.example/${i}`, title: `Story ${i}`, description: "", source_type: "web", published_at: new Date(now.getTime() - i * 60_000).toISOString() }));
-    const used = usedUrls([{ kind: "signal", dedupe_key: "https://s.example/1", item_urls: null }, { kind: "briefing", dedupe_key: "2026-12-08T12:30", item_urls: ["https://s.example/2"] }]);
+    const used = usedStories([{ kind: "signal", dedupe_key: "https://s.example/1", item_urls: null }, { kind: "briefing", dedupe_key: "2026-12-08T12:30", item_urls: ["https://s.example/2"] }]);
     expect(briefingRows(rows, now, used).map((r) => r.url)).toEqual(["https://s.example/3"]);
+  });
+  it("recognizes the same story when its source URL changes", () => {
+    const now = new Date("2026-12-08T13:00:00Z");
+    const row = { url: "https://new.example/pilot?utm_source=feed", title: "Bank launches Canton pilot!", description: "", source_type: "web", published_at: "2026-12-08T12:45:00Z" };
+    const used = usedStories([{ kind: "briefing", item_urls: ["https://old.example/pilot"], body: "Canton Briefings >> Dec 8, 2026 · 7:00 AM EST\n\n1. Bank launches Canton pilot\nhttps://canton.w3ai.io/feed/bank-launches-canton-pilot" }]);
+    expect(briefingRows([row], now, used)).toEqual([]);
+  });
+  it("recognizes the same source story when its headline changes", () => {
+    const now = new Date("2026-12-08T13:00:00Z");
+    const row = { url: "https://s.example/pilot?utm_medium=social", title: "Updated headline", description: "", source_type: "web", published_at: "2026-12-08T12:45:00Z" };
+    const used = usedStories([{ kind: "briefing", item_urls: ["https://s.example/pilot"] }]);
+    expect(briefingRows([row], now, used)).toEqual([]);
   });
 });
 

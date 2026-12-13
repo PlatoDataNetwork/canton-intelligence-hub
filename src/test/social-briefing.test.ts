@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { briefingRows, formatBriefingPost, formatSignalPost, pickSignals, type FeedRow } from "@/lib/social-briefing";
 import { socialHashtags } from "@/lib/social-hashtags";
+import { xPostParts } from "@/lib/social-x";
 
 const at = new Date("2026-11-26T13:00:00Z");
 const row = (i: number, mins: number, type = "muse"): FeedRow => ({ url: `https://src.example/${i}`, title: `Story number ${i}`, description: `Canton Signal Feed (x) - First sentence ${i}. Second one.`, source_type: type, published_at: new Date(at.getTime() - mins * 60_000).toISOString() });
@@ -39,9 +40,9 @@ describe("social posts", () => {
     expect(t).not.toContain("Story number 9");
     expect(t.match(/canton\.w3ai\.io\/feed\//g)).toHaveLength(6);
   });
-  it("keeps X posts within 280 characters", () => {
+  it("drops an X story whose complete headline cannot fit instead of cutting it", () => {
     const long = { ...row(1, 1), title: "A ".repeat(200) + "end" };
-    expect(formatSignalPost(long, at, "x").replace(/https:\S+/, "x".repeat(23)).length).toBeLessThanOrEqual(280);
+    expect(xPostParts(formatBriefingPost([long], at, "x"))).toEqual([]);
   });
 });
 
@@ -67,12 +68,17 @@ describe("@CantonSignals X channel", () => {
   });
 });
 
-import { briefingSlotKey } from "@/lib/social-briefing";
-describe("half-hour briefing slots", () => {
-  it("maps any minute to its :00 or :30 slot", () => {
+import { briefingSlotKey, SOCIAL_DEDUPE_WINDOW_MS } from "@/lib/social-briefing";
+describe("social story retention", () => {
+  it("keeps per-account story dedupe history for exactly 24 hours", () => {
+    expect(SOCIAL_DEDUPE_WINDOW_MS).toBe(24 * 60 * 60 * 1000);
+  });
+});
+describe("hourly briefing slots", () => {
+  it("maps every minute to its hourly :00 slot", () => {
     expect(briefingSlotKey(new Date("2026-12-08T11:00:04Z"))).toBe("2026-12-08T11:00");
     expect(briefingSlotKey(new Date("2026-12-08T11:15:00Z"))).toBe("2026-12-08T11:00");
-    expect(briefingSlotKey(new Date("2026-12-08T11:30:00Z"))).toBe("2026-12-08T11:30");
-    expect(briefingSlotKey(new Date("2026-12-08T11:59:59Z"))).toBe("2026-12-08T11:30");
+    expect(briefingSlotKey(new Date("2026-12-08T11:30:00Z"))).toBe("2026-12-08T11:00");
+    expect(briefingSlotKey(new Date("2026-12-08T11:59:59Z"))).toBe("2026-12-08T11:00");
   });
 });

@@ -1,5 +1,10 @@
 # Roadmap
 
+## Hourly X briefings (13 Dec 2026)
+- [x] Restore social publishing every hour at :00 for @cantonsignals, @infinitimarkets and @infinitisignals; leave Kalshi trade auto-posts disabled.
+- [x] Verify all three account credentials and the latest errors; enforce per-account 24-hour story dedupe and complete-sentence X copy. Real posts succeeded on all three accounts with no errors or ellipsis; 26 focused tests and typecheck pass.
+- [ ] Publish and list the active schedules and enabled X accounts.
+
 ## Interactive video campaign analytics (11 Dec 2026)
 - [x] Build filters, real recorded-event charts, campaign comparison, event pagination and CSV for both tracked video links; preserve links and exclude unmeasured playback claims.
 - [x] Verified the one recorded InTokenization page view/session, Teaser empty state, date/source filters, chart rollover, daily table, CSV readback and phone layout; six focused tests pass. Preview only; plays, completion and watch time remain unmeasured.
