@@ -3,7 +3,7 @@
 ## Hourly X briefings (13 Dec 2026)
 - [x] Restore social publishing every hour at :00 for @cantonsignals, @infinitimarkets and @infinitisignals; leave Kalshi trade auto-posts disabled.
 - [x] Verify all three account credentials and the latest errors; enforce per-account 24-hour story dedupe and complete-sentence X copy. Real posts succeeded on all three accounts with no errors or ellipsis; 26 focused tests and typecheck pass.
-- [ ] Publish and list the active schedules and enabled X accounts.
+- [x] Request publication and list the active schedules and enabled X accounts; same-slot retry created no duplicates, and both published and public sites respond successfully.
 
 ## Interactive video campaign analytics (11 Dec 2026)
 - [x] Build filters, real recorded-event charts, campaign comparison, event pagination and CSV for both tracked video links; preserve links and exclude unmeasured playback claims.
