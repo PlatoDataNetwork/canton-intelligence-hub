@@ -630,4 +630,4 @@ html[data-theme=light] .ci-alerts-pop li.critical{border-left-color:#b3261e}
 html[data-theme=light] .page-pin-btn{background:#f6f6f2;border-color:#d8d8d0;color:#4a4a52}
 html[data-theme=light] .page-pin-btn:hover,html[data-theme=light] .page-pin-btn.is-pinned{border-color:#141416;color:#141416}
 /* The tablet and phone header (mobile.css, up to 1180px) shows no pinned pages, so the button is hidden there too. */
-@media (max-width:1180px){.site-page-head.has-actions{grid-template-columns:minmax(0,1fr)}.page-head-actions[data-pin-actions]{display:none}}
+@media (max-width:1180px){.site-page-head.has-actions{grid-template-columns:minmax(0,1fr)}.page-head-actions[data-pin-actions],.site-page-head.has-actions>.page-head-actions[data-pin-actions]{display:none}}
