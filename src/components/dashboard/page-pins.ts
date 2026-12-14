@@ -44,12 +44,15 @@ function findHead(root: HTMLElement): { head: HTMLElement; anchor: Element; lega
 
 function upgrade(root: HTMLElement) {
   // Fast path: the open page's header already has its button (the watcher sees every ticker update).
-  const current = root.querySelector<HTMLElement & { repaint?: () => void }>("[data-pin-actions]");
-  if (current?.parentElement?.getClientRects().length) { current.repaint?.(); return; }
+  // Look at every button, not the first: a page with tabs keeps hidden tabs' headers (and buttons) in the DOM.
+  const all = [...root.querySelectorAll<HTMLElement & { repaint?: () => void }>("[data-pin-actions]")];
+  const current = all.find((a) => a.parentElement?.getClientRects().length);
+  if (current) { current.repaint?.(); return; }
   const found = findHead(root);
   if (!found) return;
   const { head, anchor, legacy } = found;
-  const existing = head.querySelector<HTMLElement & { repaint?: () => void }>(":scope > .page-head-actions[data-pin-actions]");
+  const existing = head.querySelector<HTMLElement & { repaint?: () => void }>(":scope > .page-head-actions[data-pin-actions]")
+    ?? head.parentElement?.querySelector<HTMLElement & { repaint?: () => void }>(":scope > .page-head-actions[data-pin-actions]");
   if (existing) { if (!legacy) head.classList.add("has-actions"); existing.repaint?.(); return; }
   const here = () => window.location.pathname.replace(/\/$/, "") || "/";
   const actions: HTMLDivElement & { repaint?: () => void } = document.createElement("div");
