@@ -726,7 +726,7 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
       restoreScroll = { list: Number(nav.list) || 0, y: Number(nav.y) || 0 };
     }
     root.innerHTML = `<section class="feed-page">
-      <header class="feed-head">${pageHead({ tag: 'div', eyebrow: 'Research signals', primary: 'Canton Signal Feed.', secondary: 'Intel across 35 languages', lede: 'Network and registry-company intelligence, discovered from official sites and the live web.' })}<div class="feed-head-actions"><span class="feed-live" id="feedLive"><i></i>LIVE</span><button type="button" class="action-btn" id="feedRefresh">${REFRESH_ICON}<span>Refresh feed</span></button></div></header>
+      <header class="feed-head">${pageHead({ tag: 'div', eyebrow: 'Research signals', primary: 'Canton Signal Feed.', secondary: 'Intel across 35 languages.', lede: 'Network and registry-company intelligence, discovered from official sites and the live web.' })}<div class="feed-head-actions"><span class="feed-live" id="feedLive"><i></i>LIVE</span><button type="button" class="action-btn" id="feedRefresh">${REFRESH_ICON}<span>Refresh feed</span></button></div></header>
       <div class="feed-provenance"><span id="feedCoverage"></span><span>Only Canton Network and project-registry matches are included.</span></div>
       <div class="feed-notice" id="feedNotice" role="status" hidden></div>
       <div class="feed-fresh" id="feedFresh" role="status" hidden></div>
