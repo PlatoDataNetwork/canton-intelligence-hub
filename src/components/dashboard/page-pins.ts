@@ -89,7 +89,20 @@ function upgrade(root: HTMLElement) {
     actions.classList.add(flex ? "page-pin-end" : "page-pin-float");
     if (flex) head.append(actions); else anchor.before(actions);
   }
-  else { head.append(actions); head.classList.add("has-actions"); }
+  else {
+    // A heading that shares a flex row with the page's own controls (validators, roadmap, deck…):
+    // those sit at the bottom right, so the pin takes the row's top-right corner, level with the eyebrow.
+    const row = head.parentElement;
+    const shared = row && row.children.length > 1 && /flex/.test(getComputedStyle(row).display) && getComputedStyle(row).flexDirection.startsWith("row");
+    if (row && shared) {
+      row.classList.add("pin-row");
+      actions.classList.add("page-pin-corner");
+      row.append(actions);
+      const eyebrow = head.querySelector(".site-eyebrow") ?? head;
+      const e = eyebrow.getBoundingClientRect();
+      actions.style.top = `${Math.max(0, Math.round(e.top - row.getBoundingClientRect().top - (34 - Math.min(e.height, 34)) / 2))}px`;
+    } else { head.append(actions); head.classList.add("has-actions"); }
+  }
 }
 
 /** Keep a pin button on the open page's header as pages change. Returns the cleanup. */
