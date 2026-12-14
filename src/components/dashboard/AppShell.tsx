@@ -18,6 +18,7 @@ import deepdiveVideo from "@/assets/canton-deepdive.mp4.asset.json";
 import { HeaderSearch } from "@/components/site/HeaderSearch";
 import { DocumentActions } from "./DocumentActions";
 import { Power25Mount } from "./Power25";
+import { watchPagePins } from "./page-pins";
 
 /** Sidebar entries that play a video in place instead of opening a page. */
 const VIDEO_ITEMS: Record<string, { src: string; shareUrl: string }> = {
@@ -115,6 +116,9 @@ export function AppShell({ children }: { children: ReactNode }) {
     window.addEventListener("ci:close-drawer", onClose);
     return () => { window.removeEventListener("ci:sidebar", onToggle); window.removeEventListener("ci:close-drawer", onClose); };
   }, [router]);
+
+  // "Pin to topbar" on whichever page header the open page draws (React or the static dashboard).
+  useEffect(() => { const root = document.querySelector<HTMLElement>(".ci-dash"); return root ? watchPagePins(root) : undefined; }, []);
 
   // Legacy pages render in-page; start the static dashboard the first time one opens.
   useEffect(() => {

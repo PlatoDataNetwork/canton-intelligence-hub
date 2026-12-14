@@ -11,6 +11,8 @@ import { HeaderSearch } from "@/components/site/HeaderSearch";
 import { IntroVideoOverlay } from "@/components/site/IntroVideo";
 import { SignalsIcon, IndexIcon, ShowcaseIcon, RegistryIcon, MediaIcon, TabletExtraLinks } from "@/components/site/header-icons";
 import { MOBILE_HEADER_ACTIONS } from "@/components/mobile/mobile-navigation";
+import { readPinnedPages, PINS_CHANGED, type PinnedPage } from "@/lib/topbar-pins";
+import { pinIconFor } from "@/components/dashboard/page-pins";
 
 const CSS = `
 .partner-bar{position:relative;z-index:70;background:#0a0a0a;border-bottom:1px solid #232327;color-scheme:dark;zoom:var(--z,1)}
@@ -21,6 +23,7 @@ const CSS = `
 .partner-bar .brand-name b{color:#fff}
 .partner-bar .brand-name i{color:#9e9e9e}
 .pb-spacer{flex:1}
+.pb-pin{color:var(--brand-y,#e6ff6a)}
 .pb-agent{display:inline-flex;align-items:center;gap:8px;height:34px;flex:none;padding:0 14px;border:1px solid #2e2e34;border-radius:8px;background:#111113;color:#f2f2f3;font:500 11px Inter,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
 .pb-agent:hover{border-color:#e6ff6a}
 .pb-agent i{width:7px;height:7px;border-radius:50%;background:oklch(0.78 0.2 150)}
@@ -49,6 +52,7 @@ span.pb-agent{cursor:default}
 .pb-lang-menu button.is-active{background:#e6ff6a;color:#0b0b0c;font-weight:600}
 body{top:0!important}.skiptranslate iframe,.goog-te-banner-frame,#goog-gt-tt{display:none!important}
 .pb-logo-light{display:none!important}
+@media (max-width:1180px){.pb-pin{display:none}}
 @media (max-width:900px){
   .partner-bar .pb-in,.partner-bar.sb-collapsed .pb-in{padding-inline:16px}
 }
@@ -182,6 +186,14 @@ function ProfileMenu() {
 
 /** Global header: brand on the left, menu / language / theme controls on the right. */
 export function PartnerBar() {
+  const [pinnedPages, setPinnedPages] = useState<PinnedPage[]>([]);
+  useEffect(() => {
+    const sync = () => setPinnedPages(readPinnedPages());
+    sync();
+    window.addEventListener(PINS_CHANGED, sync);
+    window.addEventListener("storage", sync);
+    return () => { window.removeEventListener(PINS_CHANGED, sync); window.removeEventListener("storage", sync); };
+  }, []);
   const [theme, setTheme] = useState<"dark" | "light">("dark");
   const [langOpen, setLangOpen] = useState(false);
   const [lang, setLang] = useState("en");
@@ -255,10 +267,15 @@ export function PartnerBar() {
           <BrandMark size={24} />
         </a>
         <span className="pb-spacer" />
-        <a href="/signals" className="pb-agent" title="Canton Signal Feed">Signals <i aria-hidden="true" /></a>
+        <a href="/signals" className="pb-agent" data-pb-pin-anchor="" title="Canton Signal Feed">Signals <i aria-hidden="true" /></a>
         <span className="pb-agent" title="Genesis">Genesis <i aria-hidden="true" /></span>
         <button type="button" className="pb-agent" data-ow-agent="" aria-haspopup="dialog" aria-expanded="false" title="Ask the Canton Agent">Agent <i aria-hidden="true" /></button>
         <a href="/signals" className="pb-btn" data-tablet-action="" aria-label="Signals" title="Signals">{SignalsIcon}</a>
+        {pinnedPages.map((pin) => (
+          <a key={pin.path} href={pin.path} className="pb-btn pb-pin" data-pb-pin={pin.path} aria-label={pin.label} title={pin.label}>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.9} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" dangerouslySetInnerHTML={{ __html: pinIconFor(pin.path) }} />
+          </a>
+        ))}
         <a href="/index" className="pb-btn" data-tablet-action="" aria-label="CIPX Index" title="CIPX Index">{IndexIcon}</a>
         <a href="/showcase" className="pb-btn" data-tablet-action="" aria-label="Company Showcase" title="Company Showcase">{ShowcaseIcon}</a>
         <a href="/registry" className="pb-btn" data-tablet-action="" aria-label="Project Registry" title="Project Registry">{RegistryIcon}</a>
