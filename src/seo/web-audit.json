@@ -1,0 +1,2837 @@
+{
+  "meta": {
+    "id": "2c241dfd-a315-4ff3-9ee5-3dd6bf84367f",
+    "generated_at": "2026-12-14T17:57:03.166570",
+    "domain": "https://canton.w3ai.io/",
+    "pages_analyzed": 16,
+    "schema_version": 6
+  },
+  "domain": {
+    "robots_txt": {
+      "score": 100,
+      "issues": [],
+      "suggestions": [],
+      "flags": {
+        "blocks_entire_site": false,
+        "has_sitemap": true,
+        "blocks_resources": false,
+        "has_crawl_delay": false,
+        "sitemap_found": true
+      },
+      "sitemap_urls": [
+        "https://canton.w3ai.io/sitemap.xml"
+      ],
+      "crawl_delay": null,
+      "text": "User-agent: Googlebot\nAllow: /\n\nUser-agent: Bingbot\nAllow: /\n\nUser-agent: Twitterbot\nAllow: /\n\nUser-agent: facebookexternalhit\nAllow: /\n\n# OpenAI crawlers, explicitly allowed: ChatGPT search (OAI-SearchBot),\n# user-requested fetches (ChatGPT-User), model training (GPTBot), ad checks (OAI-AdsBot).\nUser-agent: OAI-SearchBot\nAllow: /\n\nUser-agent: ChatGPT-User\nAllow: /\n\nUser-agent: GPTBot\nAllow: /\n\nUser-agent: OAI-AdsBot\nAllow: /\n\n# Other AI answer engines and search crawlers, explicitly allowed.\n# Perplexity: search index and user-requested fetches\nUser-agent: PerplexityBot\nAllow: /\n\nUser-agent: Perplexity-User\nAllow: /\n\n# Google: Gemini use of content (Google-Extended) and Google's other crawlers; Googlebot is above\nUser-agent: Google-Extended\nAllow: /\n\nUser-agent: GoogleOther\nAllow: /\n\n# DuckDuckGo: search and DuckAssist answers\nUser-agent: DuckDuckBot\nAllow: /\n\nUser-agent: DuckAssistBot\nAllow: /\n\n# Brave Search\nUser-agent: Bravebot\nAllow: /\n\n# Anthropic Claude: search, user-requested fetches, training\nUser-agent: Claude-SearchBot\nAllow: /\n\nUser-agent: Claude-User\nAllow: /\n\nUser-agent: ClaudeBot\nAllow: /\n\n# Apple: Siri and Spotlight, and Apple Intelligence\nUser-agent: Applebot\nAllow: /\n\nUser-agent: Applebot-Extended\nAllow: /\n\n# Meta AI, Amazon, You.com, Mistral, Common Crawl\nUser-agent: Meta-ExternalAgent\nAllow: /\n\nUser-agent: Amazonbot\nAllow: /\n\nUser-agent: YouBot\nAllow: /\n\nUser-agent: MistralAI-User\nAllow: /\n\nUser-agent: CCBot\nAllow: /\n\nUser-agent: *\nAllow: /\n\nSitemap: https://canton.w3ai.io/sitemap.xml\n"
+    },
+    "site_files": {
+      "sitemap": {
+        "found": true,
+        "url": "https://canton.w3ai.io/sitemap.xml",
+        "source": "robots",
+        "checked": [
+          {
+            "url": "https://canton.w3ai.io/sitemap.xml",
+            "status": 200,
+            "valid": true
+          },
+          {
+            "url": "https://canton.w3ai.io/sitemap_index.xml",
+            "status": 404,
+            "valid": false
+          },
+          {
+            "url": "https://canton.w3ai.io/wp-sitemap.xml",
+            "status": 404,
+            "valid": false
+          }
+        ],
+        "declared_in_robots": true,
+        "broken_declared": []
+      },
+      "llms_txt": {
+        "found": true,
+        "url": "https://canton.w3ai.io/llms.txt",
+        "source": "default_path",
+        "checked": [
+          {
+            "url": "https://canton.w3ai.io/llms.txt",
+            "status": 200,
+            "valid": true
+          },
+          {
+            "url": "https://canton.w3ai.io/.well-known/llms.txt",
+            "status": 200,
+            "valid": true
+          }
+        ]
+      },
+      "llms_full_txt": {
+        "found": true,
+        "url": "https://canton.w3ai.io/llms-full.txt",
+        "source": "default_path",
+        "checked": [
+          {
+            "url": "https://canton.w3ai.io/llms-full.txt",
+            "status": 200,
+            "valid": true
+          },
+          {
+            "url": "https://canton.w3ai.io/.well-known/llms-full.txt",
+            "status": 200,
+            "valid": true
+          }
+        ]
+      }
+    },
+    "ai_crawlability": {
+      "status": true,
+      "summary": "Fully AI-crawlable — all 26 AI bots may fetch every one of the 9935 pages the sitemap declares",
+      "total_checked": 26,
+      "pages_measured": 9935,
+      "allowed": 26,
+      "blocked": 0,
+      "partially_blocked": 0,
+      "refused_by_server": [],
+      "allowed_bots": [
+        {
+          "name": "GPTBot",
+          "company": "OpenAI (GPT)",
+          "rule_source": "explicit"
+        },
+        {
+          "name": "ChatGPT-User",
+          "company": "OpenAI (ChatGPT)",
+          "rule_source": "explicit"
+        },
+        {
+          "name": "OAI-SearchBot",
+          "company": "OpenAI (Search)",
+          "rule_source": "explicit"
+        },
+        {
+          "name": "Google-Extended",
+          "company": "Google (Gemini)",
+          "rule_source": "explicit"
+        },
+        {
+          "name": "GoogleOther",
+          "company": "Google (Other AI)",
+          "rule_source": "explicit"
+        },
+        {
+          "name": "ClaudeBot",
+          "company": "Anthropic (Claude)",
+          "rule_source": "explicit"
+        },
+        {
+          "name": "Claude-SearchBot",
+          "company": "Anthropic (Claude search)",
+          "rule_source": "explicit"
+        },
+        {
+          "name": "Claude-User",
+          "company": "Anthropic (Claude, user-triggered)",
+          "rule_source": "explicit"
+        },
+        {
+          "name": "Claude-Web",
+          "company": "Anthropic (Claude)",
+          "rule_source": "wildcard"
+        },
+        {
+          "name": "anthropic-ai",
+          "company": "Anthropic (Claude)",
+          "rule_source": "wildcard"
+        },
+        {
+          "name": "CCBot",
+          "company": "Common Crawl (used by many AI)",
+          "rule_source": "explicit"
+        },
+        {
+          "name": "Bytespider",
+          "company": "ByteDance (TikTok/Doubao)",
+          "rule_source": "wildcard"
+        },
+        {
+          "name": "PerplexityBot",
+          "company": "Perplexity AI",
+          "rule_source": "explicit"
+        },
+        {
+          "name": "Perplexity-User",
+          "company": "Perplexity AI (user-triggered)",
+          "rule_source": "explicit"
+        },
+        {
+          "name": "cohere-ai",
+          "company": "Cohere",
+          "rule_source": "wildcard"
+        },
+        {
+          "name": "DuckAssistBot",
+          "company": "DuckDuckGo (DuckAssist)",
+          "rule_source": "explicit"
+        },
+        {
+          "name": "Meta-ExternalAgent",
+          "company": "Meta AI",
+          "rule_source": "explicit"
+        },
+        {
+          "name": "Meta-ExternalFetcher",
+          "company": "Meta AI",
+          "rule_source": "wildcard"
+        },
+        {
+          "name": "Amazonbot",
+          "company": "Amazon",
+          "rule_source": "explicit"
+        },
+        {
+          "name": "Applebot-Extended",
+          "company": "Apple AI",
+          "rule_source": "explicit"
+        },
+        {
+          "name": "AI2Bot",
+          "company": "Allen Institute for AI",
+          "rule_source": "wildcard"
+        },
+        {
+          "name": "Diffbot",
+          "company": "Diffbot",
+          "rule_source": "wildcard"
+        },
+        {
+          "name": "FacebookBot",
+          "company": "Meta (Facebook)",
+          "rule_source": "wildcard"
+        },
+        {
+          "name": "Timpibot",
+          "company": "Timpi",
+          "rule_source": "wildcard"
+        },
+        {
+          "name": "Omgilibot",
+          "company": "Omgili",
+          "rule_source": "wildcard"
+        },
+        {
+          "name": "img2dataset",
+          "company": "LAION",
+          "rule_source": "wildcard"
+        }
+      ],
+      "blocked_bots": [],
+      "partially_blocked_bots": []
+    },
+    "security": {
+      "score": 100,
+      "protocol": "https",
+      "headers": {
+        "present": {
+          "HSTS": "max-age=63072000",
+          "CSP": "upgrade-insecure-requests; frame-ancestors 'self'; base-uri 'self'; object-src 'none'",
+          "X-Frame-Options": "SAMEORIGIN",
+          "X-Content-Type-Options": "nosniff",
+          "Referrer-Policy": "strict-origin-when-cross-origin",
+          "Permissions-Policy": "camera=(), microphone=(), geolocation=(), payment=()"
+        },
+        "missing": []
+      },
+      "mixed_content": {
+        "images": [],
+        "scripts": [],
+        "links": []
+      },
+      "issues": []
+    },
+    "meta_keywords": {
+      "primary": [],
+      "secondary": [],
+      "primary_count": 0,
+      "secondary_count": 0
+    },
+    "site_health": {
+      "total_urls": 16,
+      "healthy": 16,
+      "errors": 0,
+      "redirects": 0,
+      "dropped": 0,
+      "unchecked": 0,
+      "error_pages": [],
+      "redirect_pages": [],
+      "unchecked_pages": [],
+      "dropped_pages": []
+    },
+    "ai_access": {
+      "search_bots": {
+        "OAI-SearchBot": true,
+        "PerplexityBot": true,
+        "Claude-SearchBot": true,
+        "bingbot": true
+      },
+      "server_response": {
+        "OAI-SearchBot": 200,
+        "PerplexityBot": 200,
+        "Claude-SearchBot": 200,
+        "bingbot": 200
+      },
+      "training_bots": {
+        "GPTBot": true,
+        "ClaudeBot": true,
+        "CCBot": true,
+        "Google-Extended": true,
+        "Applebot-Extended": true,
+        "meta-externalagent": true,
+        "Bytespider": true
+      },
+      "user_fetchers": {
+        "ChatGPT-User": true,
+        "Perplexity-User": true,
+        "Claude-User": true
+      },
+      "user_fetchers_named": {
+        "ChatGPT-User": true,
+        "Perplexity-User": true,
+        "Claude-User": true
+      },
+      "cloaking": {
+        "comparable": true,
+        "browser_words": 989,
+        "bot_words": 989,
+        "ratio": 1.0,
+        "cloaked": false,
+        "renditions": {}
+      }
+    }
+  },
+  "summary": {
+    "avg_score": 98,
+    "avg_score_raw": 98.4,
+    "grade": "A",
+    "score_range": {
+      "min": 94,
+      "max": 100
+    },
+    "grade_distribution": {
+      "A": 16
+    },
+    "pages_scored": 16,
+    "pages_excluded": 0,
+    "fixes_by_priority": {
+      "critical": 0,
+      "high": 0,
+      "medium": 1,
+      "low": 0,
+      "advisory": 8
+    },
+    "total_issues": 9,
+    "total_critical_issues": 0,
+    "site_health": 98,
+    "cap": {
+      "value": 99,
+      "reason": "an unresolved issue: Link redirects before reaching the page"
+    },
+    "ladder": [
+      {
+        "step": "Today",
+        "score": 98
+      },
+      {
+        "step": "After the critical items",
+        "score": 98
+      },
+      {
+        "step": "After critical and high",
+        "score": 98
+      },
+      {
+        "step": "After everything scored",
+        "score": 100
+      }
+    ]
+  },
+  "categories": {
+    "title": {
+      "avg_score": 100,
+      "avg_score_raw": 100.0,
+      "potential_gain": 0,
+      "potential_gain_raw": 0.0,
+      "pages_ok": 16,
+      "pages_with_issues": 0,
+      "issues": {},
+      "weight": 8,
+      "level": "url",
+      "covers": "every page has its own page title",
+      "name": "Title",
+      "checks": [
+        {
+          "check_id": "ti.present",
+          "label": "Title present",
+          "issue": "Page has no title",
+          "severity": "critical",
+          "how": "The title element is not empty",
+          "fix": "Add a unique page title.",
+          "gate": false,
+          "points": 70,
+          "state": "pass",
+          "scope": "pages",
+          "applicable": 16,
+          "pages_affected": 0,
+          "pages": [],
+          "gain": {
+            "site_health": 0,
+            "uncapped": 0.0
+          }
+        },
+        {
+          "check_id": "ti.unique",
+          "label": "Title is unique",
+          "issue": "Title is reused on other pages",
+          "severity": "medium",
+          "how": "No other scored page has the same title, ignoring case",
+          "fix": "Give each page its own title.",
+          "gate": false,
+          "points": 30,
+          "state": "pass",
+          "scope": "pages",
+          "applicable": 16,
+          "pages_affected": 0,
+          "pages": [],
+          "gain": {
+            "site_health": 0,
+            "uncapped": 0.0
+          }
+        }
+      ]
+    },
+    "meta_details": {
+      "avg_score": 100,
+      "avg_score_raw": 100.0,
+      "potential_gain": 0,
+      "potential_gain_raw": 0.0,
+      "pages_ok": 16,
+      "pages_with_issues": 0,
+      "issues": {},
+      "weight": 6,
+      "level": "url",
+      "covers": "description, mobile viewport tag, and og:title",
+      "name": "Meta details",
+      "checks": [
+        {
+          "check_id": "mt.desc",
+          "label": "Meta description present",
+          "issue": "Page has no meta description",
+          "severity": "high",
+          "how": "The meta description is not empty",
+          "fix": "Add a description that summarises the page.",
+          "gate": false,
+          "points": 38,
+          "state": "pass",
+          "scope": "pages",
+          "applicable": 16,
+          "pages_affected": 0,
+          "pages": [],
+          "gain": {
+            "site_health": 0,
+            "uncapped": 0.0
+          }
+        },
+        {
+          "check_id": "mt.desc_uniq",
+          "label": "Meta description is unique",
+          "issue": "Description is reused on other pages",
+          "severity": "medium",
+          "how": "No other scored page has the same description",
+          "fix": "Write a different description for each page.",
+          "gate": false,
+          "points": 19,
+          "state": "pass",
+          "scope": "pages",
+          "applicable": 16,
+          "pages_affected": 0,
+          "pages": [],
+          "gain": {
+            "site_health": 0,
+            "uncapped": 0.0
+          }
+        },
+        {
+          "check_id": "mt.viewport",
+          "label": "Viewport set for mobile",
+          "issue": "No mobile viewport tag, so the page does not fit phones",
+          "severity": "high",
+          "how": "Contains width=device-width for full points; another value earns half",
+          "fix": "Add a viewport meta tag set to width=device-width.",
+          "gate": false,
+          "points": 33,
+          "state": "pass",
+          "scope": "pages",
+          "applicable": 16,
+          "pages_affected": 0,
+          "pages": [],
+          "gain": {
+            "site_health": 0,
+            "uncapped": 0.0
+          }
+        },
+        {
+          "check_id": "mt.ogtitle",
+          "label": "og:title present",
+          "issue": "og:title is missing",
+          "severity": "medium",
+          "how": "The og:title meta tag is not empty",
+          "fix": "Add og:title. Google's title-link documentation lists it among the sources for the headline it builds.",
+          "gate": false,
+          "points": 10,
+          "state": "pass",
+          "scope": "pages",
+          "applicable": 16,
+          "pages_affected": 0,
+          "pages": [],
+          "gain": {
+            "site_health": 0,
+            "uncapped": 0.0
+          }
+        }
+      ]
+    },
+    "headings": {
+      "avg_score": 100,
+      "avg_score_raw": 100.0,
+      "potential_gain": 0,
+      "potential_gain_raw": 0.0,
+      "pages_ok": 16,
+      "pages_with_issues": 0,
+      "issues": {},
+      "weight": 6,
+      "level": "url",
+      "covers": "every page has its own main heading",
+      "name": "Headings",
+      "checks": [
+        {
+          "check_id": "hd.h1",
+          "label": "H1 present",
+          "issue": "Page has no main heading",
+          "severity": "critical",
+          "how": "At least one H1 element with text",
+          "fix": "Add one H1 that states what the page is about.",
+          "gate": false,
+          "points": 80,
+          "state": "pass",
+          "scope": "pages",
+          "applicable": 16,
+          "pages_affected": 0,
+          "pages": [],
+          "gain": {
+            "site_health": 0,
+            "uncapped": 0.0
+          }
+        },
+        {
+          "check_id": "hd.h1_uniq",
+          "label": "H1 is unique",
+          "issue": "Main heading is reused on other pages",
+          "severity": "low",
+          "how": "No other scored page has the same first H1",
+          "fix": "Give each page its own main heading.",
+          "gate": false,
+          "points": 20,
+          "state": "pass",
+          "scope": "pages",
+          "applicable": 16,
+          "pages_affected": 0,
+          "pages": [],
+          "gain": {
+            "site_health": 0,
+            "uncapped": 0.0
+          }
+        }
+      ]
+    },
+    "images": {
+      "avg_score": 100,
+      "avg_score_raw": 100.0,
+      "potential_gain": 0,
+      "potential_gain_raw": 0.0,
+      "pages_ok": 16,
+      "pages_with_issues": 0,
+      "issues": {},
+      "weight": 6,
+      "level": "url",
+      "covers": "images carry alt text",
+      "name": "Images",
+      "checks": [
+        {
+          "check_id": "im.alt",
+          "label": "Images have alt text",
+          "issue": "Images are missing the alt attribute",
+          "severity": "medium",
+          "how": "Share of images carrying an alt attribute. Tracking pixels are ignored and a page with no images scores full",
+          "fix": "Describe each meaningful image in its alt attribute, and use an empty alt for decorative ones.",
+          "gate": false,
+          "points": 70,
+          "state": "pass",
+          "scope": "pages",
+          "applicable": 16,
+          "pages_affected": 0,
+          "pages": [],
+          "gain": {
+            "site_health": 0,
+            "uncapped": 0.0
+          }
+        },
+        {
+          "check_id": "im.linkname",
+          "label": "Linked images have a text alternative",
+          "issue": "Image links have no text, so the link has no name",
+          "severity": "medium",
+          "how": "Share of images that are a link's only content and carry non-empty alt text",
+          "fix": "Give each image that is a link alt text describing where the link goes.",
+          "gate": false,
+          "points": 30,
+          "state": "na",
+          "scope": "pages",
+          "applicable": 0,
+          "pages_affected": 0,
+          "pages": [],
+          "gain": {
+            "site_health": 0,
+            "uncapped": 0.0
+          }
+        }
+      ]
+    },
+    "canonical": {
+      "avg_score": 100,
+      "avg_score_raw": 100.0,
+      "potential_gain": 0,
+      "potential_gain_raw": 0.0,
+      "pages_ok": 16,
+      "pages_with_issues": 0,
+      "issues": {},
+      "weight": 5,
+      "level": "url",
+      "covers": "each page names its own official address",
+      "name": "Canonical",
+      "checks": [
+        {
+          "check_id": "cn.state",
+          "label": "Self-referencing canonical",
+          "issue": "Canonical tag is missing or points somewhere unexpected",
+          "severity": "high",
+          "how": "A canonical naming the page's own final URL earns full. Naming another valid URL earns 90, two conflicting tags 50, a broken target 40, and no canonical 15",
+          "fix": "Add a canonical tag that points at the page's own address.",
+          "gate": false,
+          "points": 100,
+          "state": "pass",
+          "scope": "pages",
+          "applicable": 16,
+          "pages_affected": 0,
+          "pages": [],
+          "gain": {
+            "site_health": 0,
+            "uncapped": 0.0
+          }
+        }
+      ]
+    },
+    "jsonld": {
+      "avg_score": 100,
+      "avg_score_raw": 100.0,
+      "potential_gain": 0,
+      "potential_gain_raw": 0.0,
+      "pages_ok": 16,
+      "pages_with_issues": 0,
+      "issues": {},
+      "weight": 5,
+      "level": "url",
+      "covers": "the schema a page already carries is readable, truthful, and linked to your profiles",
+      "name": "Structured data",
+      "checks": [
+        {
+          "check_id": "sd.parses",
+          "label": "Structured data is readable",
+          "issue": "Structured data has a syntax error and is ignored",
+          "severity": "high",
+          "how": "Every application/ld+json block on the page parses as JSON",
+          "fix": "Fix the syntax error. Until it parses, Google and every AI engine throw the whole block away, so the markup inside it counts for nothing.",
+          "gate": false,
+          "points": 46,
+          "state": "pass",
+          "scope": "pages",
+          "applicable": 16,
+          "pages_affected": 0,
+          "pages": [],
+          "gain": {
+            "site_health": 0,
+            "uncapped": 0.0
+          }
+        },
+        {
+          "check_id": "sd.visible",
+          "label": "Structured data matches visible text",
+          "issue": "Schema describes content that is not on the page",
+          "severity": "high",
+          "how": "At least 70% of the words in each schema headline, name or FAQ question appear in the page text",
+          "fix": "Only mark up content a visitor can see. Google's structured data policies require it.",
+          "gate": false,
+          "points": 36,
+          "state": "pass",
+          "scope": "pages",
+          "applicable": 1,
+          "pages_affected": 0,
+          "pages": [],
+          "gain": {
+            "site_health": 0,
+            "uncapped": 0.0
+          }
+        },
+        {
+          "check_id": "sd.sameas",
+          "label": "Organization schema links official profiles",
+          "issue": "Organization schema has no links to your official profiles",
+          "severity": "medium",
+          "how": "Homepage only: the Organization or WebSite schema includes sameAs links",
+          "fix": "Add sameAs links to your official profiles.",
+          "gate": false,
+          "points": 18,
+          "state": "pass",
+          "scope": "pages",
+          "applicable": 1,
+          "pages_affected": 0,
+          "pages": [],
+          "gain": {
+            "site_health": 0,
+            "uncapped": 0.0
+          }
+        }
+      ]
+    },
+    "crawl_security": {
+      "avg_score": 100,
+      "avg_score_raw": 100.0,
+      "weight": 16,
+      "level": "domain",
+      "covers": "HTTPS, robots.txt, your sitemap, and whether missing pages return a proper 404",
+      "name": "Crawl & Security",
+      "potential_gain": 0,
+      "potential_gain_raw": 0.0,
+      "checks": [
+        {
+          "check_id": "cs.https",
+          "label": "Site is served over HTTPS",
+          "issue": "Site is not served over HTTPS",
+          "severity": "critical",
+          "how": "The homepage ends on an https:// URL after redirects",
+          "fix": "Serve every page over HTTPS with a valid certificate.",
+          "gate": true,
+          "points": null,
+          "state": "pass",
+          "scope": "site",
+          "pages_affected": 0,
+          "pages": [],
+          "gain": {
+            "site_health": 0,
+            "uncapped": 0.0
+          }
+        },
+        {
+          "check_id": "cs.robots_reachable",
+          "label": "robots.txt is reachable",
+          "issue": "No robots.txt",
+          "severity": "low",
+          "how": "GET /robots.txt returns 200. A missing file earns 6 of 10, because crawlers treat it as allow-all",
+          "fix": "Publish a robots.txt with a Sitemap: line.",
+          "gate": false,
+          "points": 10,
+          "state": "pass",
+          "scope": "site",
+          "pages_affected": 0,
+          "pages": [],
+          "gain": {
+            "site_health": 0,
+            "uncapped": 0.0
+          }
+        },
+        {
+          "check_id": "cs.robots_not_blocking",
+          "label": "robots.txt does not block the whole site",
+          "issue": "robots.txt blocks the whole site",
+          "severity": "critical",
+          "how": "Googlebot is allowed at / under RFC 9309: the longest rule wins and Allow breaks a tie",
+          "fix": "Remove Disallow: / for Googlebot and *.",
+          "gate": false,
+          "points": 25,
+          "state": "pass",
+          "scope": "site",
+          "pages_affected": 0,
+          "pages": [],
+          "gain": {
+            "site_health": 0,
+            "uncapped": 0.0
+          }
+        },
+        {
+          "check_id": "cs.assets",
+          "label": "CSS and JS files are crawlable",
+          "issue": "robots.txt blocks JavaScript files the pages load",
+          "severity": "high",
+          "how": "Every same-site script and stylesheet the pages load is allowed for Googlebot",
+          "fix": "Allow the script paths your own pages load, so Google can render the page as a visitor sees it.",
+          "gate": false,
+          "points": 10,
+          "state": "pass",
+          "scope": "site",
+          "pages_affected": 0,
+          "pages": [],
+          "gain": {
+            "site_health": 0,
+            "uncapped": 0.0
+          }
+        },
+        {
+          "check_id": "cs.sitemap",
+          "label": "XML sitemap found",
+          "issue": "No valid XML sitemap",
+          "severity": "high",
+          "how": "A sitemap is named in robots.txt or found at a conventional path, and lists at least one URL",
+          "fix": "Publish an XML sitemap and reference it in robots.txt.",
+          "gate": false,
+          "points": 15,
+          "state": "pass",
+          "scope": "site",
+          "pages_affected": 0,
+          "pages": [],
+          "gain": {
+            "site_health": 0,
+            "uncapped": 0.0
+          }
+        },
+        {
+          "check_id": "cs.sitemap_quality",
+          "label": "Sitemap names the final address of each page",
+          "issue": "Sitemap lists redirected, non-canonical or http:// URLs",
+          "severity": "high",
+          "how": "Share of sitemap URLs the sitemap itself gets right: not redirected, canonical to themselves, https. Broken and noindex URLs are charged on the page instead, so one mistake is not counted twice",
+          "fix": "Point each sitemap entry at the final canonical https:// URL.",
+          "gate": false,
+          "points": 15,
+          "state": "pass",
+          "scope": "site",
+          "pages_affected": 0,
+          "pages": [],
+          "gain": {
+            "site_health": 0,
+            "uncapped": 0.0
+          }
+        },
+        {
+          "check_id": "cs.http_https",
+          "label": "HTTP redirects to HTTPS",
+          "issue": "HTTP does not redirect to HTTPS",
+          "severity": "high",
+          "how": "The http:// homepage ends on an https:// URL",
+          "fix": "301-redirect every http:// URL to its https:// version.",
+          "gate": false,
+          "points": 10,
+          "state": "pass",
+          "scope": "site",
+          "pages_affected": 0,
+          "pages": [],
+          "gain": {
+            "site_health": 0,
+            "uncapped": 0.0
+          }
+        },
+        {
+          "check_id": "cs.soft404",
+          "label": "Missing URLs return 404",
+          "issue": "Missing URLs return 200 instead of 404",
+          "severity": "high",
+          "how": "A made-up URL does not end on a 200 page. Redirecting it to the homepage also counts",
+          "fix": "Return a real 404 or 410 for pages that do not exist.",
+          "gate": false,
+          "points": 15,
+          "state": "pass",
+          "scope": "site",
+          "pages_affected": 0,
+          "pages": [],
+          "gain": {
+            "site_health": 0,
+            "uncapped": 0.0
+          }
+        }
+      ],
+      "issues": {}
+    },
+    "ai_crawl": {
+      "avg_score": 100,
+      "avg_score_raw": 100.0,
+      "weight": 16,
+      "level": "domain",
+      "covers": "whether the ChatGPT, Perplexity, Claude and Bing crawlers are allowed in and served",
+      "name": "AI Crawlability",
+      "potential_gain": 0,
+      "potential_gain_raw": 0.0,
+      "checks": [
+        {
+          "check_id": "ai.oai",
+          "label": "OAI-SearchBot allowed",
+          "issue": "OAI-SearchBot is blocked, so you cannot appear in ChatGPT search",
+          "severity": "critical",
+          "how": "robots.txt allows OAI-SearchBot at /",
+          "fix": "Allow OAI-SearchBot. OpenAI states that sites opted out of OAI-SearchBot will not be shown in ChatGPT search answers.",
+          "gate": false,
+          "points": 30,
+          "state": "pass",
+          "scope": "site",
+          "pages_affected": 0,
+          "pages": [],
+          "gain": {
+            "site_health": 0,
+            "uncapped": 0.0
+          }
+        },
+        {
+          "check_id": "ai.pplx",
+          "label": "PerplexityBot allowed",
+          "issue": "PerplexityBot is blocked, so you cannot appear in Perplexity",
+          "severity": "critical",
+          "how": "robots.txt allows PerplexityBot at /",
+          "fix": "Allow PerplexityBot in robots.txt.",
+          "gate": false,
+          "points": 25,
+          "state": "pass",
+          "scope": "site",
+          "pages_affected": 0,
+          "pages": [],
+          "gain": {
+            "site_health": 0,
+            "uncapped": 0.0
+          }
+        },
+        {
+          "check_id": "ai.claude",
+          "label": "Claude-SearchBot allowed",
+          "issue": "Claude-SearchBot is blocked, so you cannot appear in Claude",
+          "severity": "critical",
+          "how": "robots.txt allows Claude-SearchBot at /",
+          "fix": "Allow Claude-SearchBot in robots.txt.",
+          "gate": false,
+          "points": 25,
+          "state": "pass",
+          "scope": "site",
+          "pages_affected": 0,
+          "pages": [],
+          "gain": {
+            "site_health": 0,
+            "uncapped": 0.0
+          }
+        },
+        {
+          "check_id": "ai.bing",
+          "label": "Bingbot allowed",
+          "issue": "Bingbot is blocked, which also hides you from Microsoft Copilot",
+          "severity": "high",
+          "how": "robots.txt allows bingbot at /. Bing's index feeds Copilot",
+          "fix": "Allow bingbot in robots.txt.",
+          "gate": false,
+          "points": 15,
+          "state": "pass",
+          "scope": "site",
+          "pages_affected": 0,
+          "pages": [],
+          "gain": {
+            "site_health": 0,
+            "uncapped": 0.0
+          }
+        },
+        {
+          "check_id": "ai.ua",
+          "label": "Server accepts AI search-bot user agents",
+          "issue": "Your server turns AI search bots away",
+          "severity": "medium",
+          "how": "Whether the homepage is served to each AI search bot's user agent, with a browser's response as the control. Each refusal costs half its share, because vendors verify crawlers by IP and a user-agent string alone can legitimately be challenged",
+          "fix": "Allow the vendors' published IP ranges through your firewall or CDN.",
+          "gate": false,
+          "points": 5,
+          "state": "pass",
+          "scope": "site",
+          "pages_affected": 0,
+          "pages": [],
+          "gain": {
+            "site_health": 0,
+            "uncapped": 0.0
+          }
+        },
+        {
+          "check_id": "ai.cloak",
+          "label": "Bots and browsers get the same content",
+          "issue": "AI crawlers are served less of the page than a visitor sees",
+          "severity": "critical",
+          "how": "Homepage word count as an AI search bot is within 30% of the browser's",
+          "fix": "Serve identical content to bots and browsers. Google's spam policies treat the difference as cloaking.",
+          "gate": true,
+          "points": null,
+          "state": "pass",
+          "scope": "site",
+          "pages_affected": 0,
+          "pages": [],
+          "gain": {
+            "site_health": 0,
+            "uncapped": 0.0
+          }
+        }
+      ],
+      "issues": {}
+    },
+    "indexability": {
+      "avg_score": 92,
+      "avg_score_raw": 92.31,
+      "weight": 21,
+      "level": "url",
+      "covers": "working pages, no accidental noindex, no broken links, nothing orphaned",
+      "name": "Indexability",
+      "potential_gain": 2,
+      "potential_gain_raw": 1.6,
+      "checks": [
+        {
+          "check_id": "ix.status",
+          "label": "Page returns 200",
+          "issue": "Page returns an error or is an empty not-found page",
+          "severity": "critical",
+          "how": "HTTP 200, and not a thin not-found page. A URL our own request could not reach is reported as unchecked instead",
+          "fix": "Fix or redirect the URL, and remove it from your links and sitemap.",
+          "gate": false,
+          "points": 25,
+          "state": "pass",
+          "scope": "pages",
+          "applicable": 16,
+          "pages_affected": 0,
+          "pages": [],
+          "gain": {
+            "site_health": 0,
+            "uncapped": 0.0
+          }
+        },
+        {
+          "check_id": "ix.chain",
+          "label": "Links point straight at the final URL",
+          "issue": "Link redirects before reaching the page",
+          "severity": "medium",
+          "how": "The URL the crawl requested is the URL it was served, with no redirect in between. One hop still costs a crawl request and dilutes the link",
+          "fix": "Point links and sitemap entries straight at the final URL.",
+          "gate": false,
+          "points": 10,
+          "state": "fail",
+          "scope": "pages",
+          "applicable": 16,
+          "pages_affected": 8,
+          "pages": [
+            "https://canton.w3ai.io/api-docs",
+            "https://canton.w3ai.io/app",
+            "https://canton.w3ai.io/app/backtest",
+            "https://canton.w3ai.io/app/calendar",
+            "https://canton.w3ai.io/app/registry",
+            "https://canton.w3ai.io/app/research",
+            "https://canton.w3ai.io/app/showcase",
+            "https://canton.w3ai.io/app/whitepapers"
+          ],
+          "gain": {
+            "site_health": 2,
+            "uncapped": 1.6
+          }
+        },
+        {
+          "check_id": "ix.indexable",
+          "label": "Page is indexable",
+          "issue": "Page is set to noindex, so search engines leave it out",
+          "severity": "critical",
+          "how": "No noindex in the robots meta tag, the googlebot meta tag or the X-Robots-Tag header. A site-wide robots.txt block is charged once under Crawl & Security instead",
+          "fix": "Remove noindex if the page should appear in search. Otherwise take it out of your sitemap.",
+          "gate": false,
+          "points": 25,
+          "state": "pass",
+          "scope": "pages",
+          "applicable": 8,
+          "pages_affected": 0,
+          "pages": [],
+          "gain": {
+            "site_health": 0,
+            "uncapped": 0.0
+          }
+        },
+        {
+          "check_id": "ix.orphan",
+          "label": "Page is linked from another page",
+          "issue": "Nothing on the site links to this page",
+          "severity": "medium",
+          "how": "At least one other crawled page links here. Checked only when the crawl covered the whole sitemap, so a crawl limit cannot invent an orphan",
+          "fix": "Link to it from at least one related page.",
+          "gate": false,
+          "points": 10,
+          "state": "na",
+          "scope": "pages",
+          "applicable": 0,
+          "pages_affected": 0,
+          "pages": [],
+          "gain": {
+            "site_health": 0,
+            "uncapped": 0.0
+          }
+        },
+        {
+          "check_id": "ix.broken",
+          "label": "No broken internal links",
+          "issue": "Page links to pages that are broken",
+          "severity": "high",
+          "how": "No same-site link returns 4xx or 5xx. A refused or unreachable link is not counted, because throttling is not a broken link",
+          "fix": "Update or remove the links that point at broken URLs.",
+          "gate": false,
+          "points": 20,
+          "state": "pass",
+          "scope": "pages",
+          "applicable": 16,
+          "pages_affected": 0,
+          "pages": [],
+          "gain": {
+            "site_health": 0,
+            "uncapped": 0.0
+          }
+        },
+        {
+          "check_id": "ix.canon_https",
+          "label": "Canonical uses HTTPS",
+          "issue": "Canonical points at an http:// URL",
+          "severity": "medium",
+          "how": "On an https page the canonical is not an http:// URL",
+          "fix": "Point the canonical at the https:// version.",
+          "gate": false,
+          "points": 5,
+          "state": "pass",
+          "scope": "pages",
+          "applicable": 16,
+          "pages_affected": 0,
+          "pages": [],
+          "gain": {
+            "site_health": 0,
+            "uncapped": 0.0
+          }
+        },
+        {
+          "check_id": "ix.mixed",
+          "label": "No mixed content",
+          "issue": "Secure page loads http:// images or scripts",
+          "severity": "medium",
+          "how": "No http:// image, script, iframe or stylesheet on an https page",
+          "fix": "Load every image, script and stylesheet over https://.",
+          "gate": false,
+          "points": 5,
+          "state": "pass",
+          "scope": "pages",
+          "applicable": 16,
+          "pages_affected": 0,
+          "pages": [],
+          "gain": {
+            "site_health": 0,
+            "uncapped": 0.0
+          }
+        }
+      ],
+      "issues": {
+        "https://canton.w3ai.io/api-docs": {
+          "score": 84.6,
+          "items": [
+            {
+              "check_id": "ix.chain",
+              "issue": "Link redirects before reaching the page",
+              "issue_description": "A redirect on the way to a page is slow for visitors and spends a crawl request to reach the same content.",
+              "how_to_fix": [
+                "Point links and sitemap entries straight at the final URL."
+              ],
+              "impact": "The URL the crawl requested is the URL it was served, with no redirect in between. One hop still costs a crawl request and dilutes the link",
+              "effort": "low",
+              "priority": "medium",
+              "example": null,
+              "best_practices": null,
+              "details": {
+                "final_url": "https://canton.w3ai.io/api"
+              }
+            }
+          ]
+        },
+        "https://canton.w3ai.io/app": {
+          "score": 84.6,
+          "items": [
+            {
+              "check_id": "ix.chain",
+              "issue": "Link redirects before reaching the page",
+              "issue_description": "A redirect on the way to a page is slow for visitors and spends a crawl request to reach the same content.",
+              "how_to_fix": [
+                "Point links and sitemap entries straight at the final URL."
+              ],
+              "impact": "The URL the crawl requested is the URL it was served, with no redirect in between. One hop still costs a crawl request and dilutes the link",
+              "effort": "low",
+              "priority": "medium",
+              "example": null,
+              "best_practices": null,
+              "details": {
+                "final_url": "https://canton.w3ai.io/overview"
+              }
+            }
+          ]
+        },
+        "https://canton.w3ai.io/app/backtest": {
+          "score": 84.6,
+          "items": [
+            {
+              "check_id": "ix.chain",
+              "issue": "Link redirects before reaching the page",
+              "issue_description": "A redirect on the way to a page is slow for visitors and spends a crawl request to reach the same content.",
+              "how_to_fix": [
+                "Point links and sitemap entries straight at the final URL."
+              ],
+              "impact": "The URL the crawl requested is the URL it was served, with no redirect in between. One hop still costs a crawl request and dilutes the link",
+              "effort": "low",
+              "priority": "medium",
+              "example": null,
+              "best_practices": null,
+              "details": {
+                "final_url": "https://canton.w3ai.io/backtest"
+              }
+            }
+          ]
+        },
+        "https://canton.w3ai.io/app/calendar": {
+          "score": 84.6,
+          "items": [
+            {
+              "check_id": "ix.chain",
+              "issue": "Link redirects before reaching the page",
+              "issue_description": "A redirect on the way to a page is slow for visitors and spends a crawl request to reach the same content.",
+              "how_to_fix": [
+                "Point links and sitemap entries straight at the final URL."
+              ],
+              "impact": "The URL the crawl requested is the URL it was served, with no redirect in between. One hop still costs a crawl request and dilutes the link",
+              "effort": "low",
+              "priority": "medium",
+              "example": null,
+              "best_practices": null,
+              "details": {
+                "final_url": "https://canton.w3ai.io/calendar"
+              }
+            }
+          ]
+        },
+        "https://canton.w3ai.io/app/registry": {
+          "score": 84.6,
+          "items": [
+            {
+              "check_id": "ix.chain",
+              "issue": "Link redirects before reaching the page",
+              "issue_description": "A redirect on the way to a page is slow for visitors and spends a crawl request to reach the same content.",
+              "how_to_fix": [
+                "Point links and sitemap entries straight at the final URL."
+              ],
+              "impact": "The URL the crawl requested is the URL it was served, with no redirect in between. One hop still costs a crawl request and dilutes the link",
+              "effort": "low",
+              "priority": "medium",
+              "example": null,
+              "best_practices": null,
+              "details": {
+                "final_url": "https://canton.w3ai.io/registry"
+              }
+            }
+          ]
+        },
+        "https://canton.w3ai.io/app/research": {
+          "score": 84.6,
+          "items": [
+            {
+              "check_id": "ix.chain",
+              "issue": "Link redirects before reaching the page",
+              "issue_description": "A redirect on the way to a page is slow for visitors and spends a crawl request to reach the same content.",
+              "how_to_fix": [
+                "Point links and sitemap entries straight at the final URL."
+              ],
+              "impact": "The URL the crawl requested is the URL it was served, with no redirect in between. One hop still costs a crawl request and dilutes the link",
+              "effort": "low",
+              "priority": "medium",
+              "example": null,
+              "best_practices": null,
+              "details": {
+                "final_url": "https://canton.w3ai.io/research"
+              }
+            }
+          ]
+        },
+        "https://canton.w3ai.io/app/showcase": {
+          "score": 84.6,
+          "items": [
+            {
+              "check_id": "ix.chain",
+              "issue": "Link redirects before reaching the page",
+              "issue_description": "A redirect on the way to a page is slow for visitors and spends a crawl request to reach the same content.",
+              "how_to_fix": [
+                "Point links and sitemap entries straight at the final URL."
+              ],
+              "impact": "The URL the crawl requested is the URL it was served, with no redirect in between. One hop still costs a crawl request and dilutes the link",
+              "effort": "low",
+              "priority": "medium",
+              "example": null,
+              "best_practices": null,
+              "details": {
+                "final_url": "https://canton.w3ai.io/showcase"
+              }
+            }
+          ]
+        },
+        "https://canton.w3ai.io/app/whitepapers": {
+          "score": 84.6,
+          "items": [
+            {
+              "check_id": "ix.chain",
+              "issue": "Link redirects before reaching the page",
+              "issue_description": "A redirect on the way to a page is slow for visitors and spends a crawl request to reach the same content.",
+              "how_to_fix": [
+                "Point links and sitemap entries straight at the final URL."
+              ],
+              "impact": "The URL the crawl requested is the URL it was served, with no redirect in between. One hop still costs a crawl request and dilutes the link",
+              "effort": "low",
+              "priority": "medium",
+              "example": null,
+              "best_practices": null,
+              "details": {
+                "final_url": "https://canton.w3ai.io/whitepapers"
+              }
+            }
+          ]
+        }
+      },
+      "pages_ok": 8,
+      "pages_with_issues": 8
+    },
+    "ai_readiness": {
+      "avg_score": 100,
+      "avg_score_raw": 100.0,
+      "weight": 11,
+      "level": "url",
+      "covers": "text readable without JavaScript, and a named author and date on posts",
+      "name": "AI Readiness",
+      "potential_gain": 0,
+      "potential_gain_raw": 0.0,
+      "checks": [
+        {
+          "check_id": "ar.nosnippet",
+          "label": "No nosnippet on content pages",
+          "issue": "nosnippet stops the page being used in AI Overviews",
+          "severity": "high",
+          "how": "No nosnippet in the robots meta or X-Robots-Tag. Skipped on legal, cart and login URLs, where suppressing a snippet is often deliberate",
+          "fix": "Remove nosnippet. Google says it also prevents the page being used as a direct input for AI Overviews and AI Mode.",
+          "gate": true,
+          "points": null,
+          "state": "pass",
+          "scope": "pages",
+          "applicable": 16,
+          "pages_affected": 0,
+          "pages": [],
+          "gain": {
+            "site_health": 0,
+            "uncapped": 0.0
+          }
+        },
+        {
+          "check_id": "ar.maxsnippet",
+          "label": "max-snippet not restrictive",
+          "issue": "max-snippet is set so low it limits AI Overviews",
+          "severity": "medium",
+          "how": "No max-snippet value between 0 and 159. A description Google displays runs to about 160 characters, so below that you are clipping your own result",
+          "fix": "Remove max-snippet, or set it to -1.",
+          "gate": true,
+          "points": null,
+          "state": "pass",
+          "scope": "pages",
+          "applicable": 16,
+          "pages_affected": 0,
+          "pages": [],
+          "gain": {
+            "site_health": 0,
+            "uncapped": 0.0
+          }
+        },
+        {
+          "check_id": "ar.nojs",
+          "label": "Main content present without JavaScript",
+          "issue": "Main text only appears after JavaScript runs",
+          "severity": "critical",
+          "how": "Content from the crawl's no-JavaScript pass divided by the rendered content: 70% or more earns full points, 40 to 69% earns half",
+          "fix": "Server-render the main content. No AI search vendor documents running JavaScript, so they may receive an empty page.",
+          "gate": false,
+          "points": 70,
+          "state": "pass",
+          "scope": "pages",
+          "applicable": 8,
+          "pages_affected": 0,
+          "pages": [],
+          "gain": {
+            "site_health": 0,
+            "uncapped": 0.0
+          }
+        },
+        {
+          "check_id": "ar.author",
+          "label": "Post has a visible author",
+          "issue": "Blog post has no named author",
+          "severity": "medium",
+          "how": "Blog and news posts only. Passes on a schema author, a meta author or article:author tag, rel=author, or an element whose class or id contains author or byline",
+          "fix": "Add a visible byline, and an author field to the article schema.",
+          "gate": false,
+          "points": 15,
+          "state": "na",
+          "scope": "pages",
+          "applicable": 0,
+          "pages_affected": 0,
+          "pages": [],
+          "gain": {
+            "site_health": 0,
+            "uncapped": 0.0
+          }
+        },
+        {
+          "check_id": "ar.date",
+          "label": "Post has a visible date",
+          "issue": "Blog post shows no publish or updated date",
+          "severity": "medium",
+          "how": "Blog and news posts only. A date on the page earns full points; a date only in the schema earns half",
+          "fix": "Show the publish or updated date on the page itself, not only in the schema.",
+          "gate": false,
+          "points": 15,
+          "state": "na",
+          "scope": "pages",
+          "applicable": 0,
+          "pages_affected": 0,
+          "pages": [],
+          "gain": {
+            "site_health": 0,
+            "uncapped": 0.0
+          }
+        }
+      ],
+      "issues": {},
+      "pages_ok": 16,
+      "pages_with_issues": 0
+    },
+    "advisory": {
+      "avg_score": null,
+      "avg_score_raw": null,
+      "weight": 0,
+      "level": "url",
+      "covers": "worth knowing about, but not scored: no vendor documents an effect, or it is a preference rather than a requirement",
+      "name": "Advisory",
+      "potential_gain": 0,
+      "potential_gain_raw": 0.0,
+      "checks": [],
+      "issues": {
+        "https://canton.w3ai.io/api-docs": {
+          "score": null,
+          "items": [
+            {
+              "check_id": null,
+              "issue": "This URL serves a different page, so what was scored is that page",
+              "issue_description": "The crawl asked for this URL and was sent to a different page of this site. What it captured -- the title, headings, canonical and schema -- belongs to the destination, which is also the URL Google indexes, so that is what was scored. Whether this URL is itself indexable was not scored, because its own directives were never served to us.",
+              "how_to_fix": [
+                "If the destination is the page you want indexed, point your sitemap and internal links straight at it so no crawl request is spent on the redirect."
+              ],
+              "impact": "Not scored: no vendor documents an effect, or it is a preference rather than a requirement.",
+              "effort": "low",
+              "priority": "advisory",
+              "example": null,
+              "best_practices": null,
+              "details": null
+            },
+            {
+              "check_id": null,
+              "issue": "Title length outside 30 to 70 characters",
+              "issue_description": "Google sets no character limit and trims the title to the width of the screen, so a long one may be cut off in results.",
+              "how_to_fix": [
+                "3 pages, so expect that many small edits unless they share a template."
+              ],
+              "impact": "Not scored: no vendor documents an effect, or it is a preference rather than a requirement.",
+              "effort": "low",
+              "priority": "advisory",
+              "example": null,
+              "best_practices": null,
+              "details": null
+            },
+            {
+              "check_id": null,
+              "issue": "Description length outside 120 to 160 characters",
+              "issue_description": "Google sets no limit and truncates long descriptions, so the end of the sentence may never be read.",
+              "how_to_fix": [
+                "3 pages, so expect that many small edits unless they share a template."
+              ],
+              "impact": "Not scored: no vendor documents an effect, or it is a preference rather than a requirement.",
+              "effort": "low",
+              "priority": "advisory",
+              "example": null,
+              "best_practices": null,
+              "details": null
+            },
+            {
+              "check_id": null,
+              "issue": "og:image missing or a relative URL",
+              "issue_description": "Without an absolute image address a shared link shows no picture, which costs clicks even though it is not a search signal.",
+              "how_to_fix": [
+                "2 pages, so expect that many small edits unless they share a template."
+              ],
+              "impact": "Not scored: no vendor documents an effect, or it is a preference rather than a requirement.",
+              "effort": "low",
+              "priority": "advisory",
+              "example": null,
+              "best_practices": null,
+              "details": null
+            },
+            {
+              "check_id": null,
+              "issue": "More than one H1 on the page",
+              "issue_description": "Modern layouts legitimately vary here, and no vendor publishes a rule, so this is reported rather than scored.",
+              "how_to_fix": [
+                "One page."
+              ],
+              "impact": "Not scored: no vendor documents an effect, or it is a preference rather than a requirement.",
+              "effort": "low",
+              "priority": "advisory",
+              "example": null,
+              "best_practices": null,
+              "details": null
+            }
+          ]
+        },
+        "https://canton.w3ai.io/app": {
+          "score": null,
+          "items": [
+            {
+              "check_id": null,
+              "issue": "This URL serves a different page, so what was scored is that page",
+              "issue_description": "The crawl asked for this URL and was sent to a different page of this site. What it captured -- the title, headings, canonical and schema -- belongs to the destination, which is also the URL Google indexes, so that is what was scored. Whether this URL is itself indexable was not scored, because its own directives were never served to us.",
+              "how_to_fix": [
+                "If the destination is the page you want indexed, point your sitemap and internal links straight at it so no crawl request is spent on the redirect."
+              ],
+              "impact": "Not scored: no vendor documents an effect, or it is a preference rather than a requirement.",
+              "effort": "low",
+              "priority": "advisory",
+              "example": null,
+              "best_practices": null,
+              "details": null
+            }
+          ]
+        },
+        "https://canton.w3ai.io/app/backtest": {
+          "score": null,
+          "items": [
+            {
+              "check_id": null,
+              "issue": "This URL serves a different page, so what was scored is that page",
+              "issue_description": "The crawl asked for this URL and was sent to a different page of this site. What it captured -- the title, headings, canonical and schema -- belongs to the destination, which is also the URL Google indexes, so that is what was scored. Whether this URL is itself indexable was not scored, because its own directives were never served to us.",
+              "how_to_fix": [
+                "If the destination is the page you want indexed, point your sitemap and internal links straight at it so no crawl request is spent on the redirect."
+              ],
+              "impact": "Not scored: no vendor documents an effect, or it is a preference rather than a requirement.",
+              "effort": "low",
+              "priority": "advisory",
+              "example": null,
+              "best_practices": null,
+              "details": null
+            }
+          ]
+        },
+        "https://canton.w3ai.io/app/calendar": {
+          "score": null,
+          "items": [
+            {
+              "check_id": null,
+              "issue": "This URL serves a different page, so what was scored is that page",
+              "issue_description": "The crawl asked for this URL and was sent to a different page of this site. What it captured -- the title, headings, canonical and schema -- belongs to the destination, which is also the URL Google indexes, so that is what was scored. Whether this URL is itself indexable was not scored, because its own directives were never served to us.",
+              "how_to_fix": [
+                "If the destination is the page you want indexed, point your sitemap and internal links straight at it so no crawl request is spent on the redirect."
+              ],
+              "impact": "Not scored: no vendor documents an effect, or it is a preference rather than a requirement.",
+              "effort": "low",
+              "priority": "advisory",
+              "example": null,
+              "best_practices": null,
+              "details": null
+            }
+          ]
+        },
+        "https://canton.w3ai.io/app/registry": {
+          "score": null,
+          "items": [
+            {
+              "check_id": null,
+              "issue": "This URL serves a different page, so what was scored is that page",
+              "issue_description": "The crawl asked for this URL and was sent to a different page of this site. What it captured -- the title, headings, canonical and schema -- belongs to the destination, which is also the URL Google indexes, so that is what was scored. Whether this URL is itself indexable was not scored, because its own directives were never served to us.",
+              "how_to_fix": [
+                "If the destination is the page you want indexed, point your sitemap and internal links straight at it so no crawl request is spent on the redirect."
+              ],
+              "impact": "Not scored: no vendor documents an effect, or it is a preference rather than a requirement.",
+              "effort": "low",
+              "priority": "advisory",
+              "example": null,
+              "best_practices": null,
+              "details": null
+            }
+          ]
+        },
+        "https://canton.w3ai.io/app/research": {
+          "score": null,
+          "items": [
+            {
+              "check_id": null,
+              "issue": "This URL serves a different page, so what was scored is that page",
+              "issue_description": "The crawl asked for this URL and was sent to a different page of this site. What it captured -- the title, headings, canonical and schema -- belongs to the destination, which is also the URL Google indexes, so that is what was scored. Whether this URL is itself indexable was not scored, because its own directives were never served to us.",
+              "how_to_fix": [
+                "If the destination is the page you want indexed, point your sitemap and internal links straight at it so no crawl request is spent on the redirect."
+              ],
+              "impact": "Not scored: no vendor documents an effect, or it is a preference rather than a requirement.",
+              "effort": "low",
+              "priority": "advisory",
+              "example": null,
+              "best_practices": null,
+              "details": null
+            }
+          ]
+        },
+        "https://canton.w3ai.io/app/showcase": {
+          "score": null,
+          "items": [
+            {
+              "check_id": null,
+              "issue": "This URL serves a different page, so what was scored is that page",
+              "issue_description": "The crawl asked for this URL and was sent to a different page of this site. What it captured -- the title, headings, canonical and schema -- belongs to the destination, which is also the URL Google indexes, so that is what was scored. Whether this URL is itself indexable was not scored, because its own directives were never served to us.",
+              "how_to_fix": [
+                "If the destination is the page you want indexed, point your sitemap and internal links straight at it so no crawl request is spent on the redirect."
+              ],
+              "impact": "Not scored: no vendor documents an effect, or it is a preference rather than a requirement.",
+              "effort": "low",
+              "priority": "advisory",
+              "example": null,
+              "best_practices": null,
+              "details": null
+            }
+          ]
+        },
+        "https://canton.w3ai.io/app/whitepapers": {
+          "score": null,
+          "items": [
+            {
+              "check_id": null,
+              "issue": "This URL serves a different page, so what was scored is that page",
+              "issue_description": "The crawl asked for this URL and was sent to a different page of this site. What it captured -- the title, headings, canonical and schema -- belongs to the destination, which is also the URL Google indexes, so that is what was scored. Whether this URL is itself indexable was not scored, because its own directives were never served to us.",
+              "how_to_fix": [
+                "If the destination is the page you want indexed, point your sitemap and internal links straight at it so no crawl request is spent on the redirect."
+              ],
+              "impact": "Not scored: no vendor documents an effect, or it is a preference rather than a requirement.",
+              "effort": "low",
+              "priority": "advisory",
+              "example": null,
+              "best_practices": null,
+              "details": null
+            }
+          ]
+        },
+        "https://canton.w3ai.io": {
+          "score": null,
+          "items": [
+            {
+              "check_id": null,
+              "issue": "Title length outside 30 to 70 characters",
+              "issue_description": "Google sets no character limit and trims the title to the width of the screen, so a long one may be cut off in results.",
+              "how_to_fix": [
+                "3 pages, so expect that many small edits unless they share a template."
+              ],
+              "impact": "Not scored: no vendor documents an effect, or it is a preference rather than a requirement.",
+              "effort": "low",
+              "priority": "advisory",
+              "example": null,
+              "best_practices": null,
+              "details": null
+            },
+            {
+              "check_id": null,
+              "issue": "Description length outside 120 to 160 characters",
+              "issue_description": "Google sets no limit and truncates long descriptions, so the end of the sentence may never be read.",
+              "how_to_fix": [
+                "3 pages, so expect that many small edits unless they share a template."
+              ],
+              "impact": "Not scored: no vendor documents an effect, or it is a preference rather than a requirement.",
+              "effort": "low",
+              "priority": "advisory",
+              "example": null,
+              "best_practices": null,
+              "details": null
+            },
+            {
+              "check_id": null,
+              "issue": "FAQPage markup has no verified effect anywhere",
+              "issue_description": "Google withdrew these rich results -- How-to in September 2023, FAQ on 7 May 2026 -- and no other engine documents them. OpenAI, Perplexity and Anthropic each publish crawler access and nothing about structured data, and the one controlled test of adding JSON-LD (Ahrefs, 1,885 pages, 2026) found no significant change in ChatGPT, AI Mode or AI Overviews citations. The markup is still valid schema.org and nobody asks you to remove it.",
+              "how_to_fix": [
+                "Nothing to change, and no reason to remove it. What every AI crawler does read is the page text, so keep the questions and answers visible on the page rather than only in the markup."
+              ],
+              "impact": "Not scored: no vendor documents an effect, or it is a preference rather than a requirement.",
+              "effort": "low",
+              "priority": "advisory",
+              "example": null,
+              "best_practices": null,
+              "details": null
+            }
+          ]
+        },
+        "https://canton.w3ai.io/video": {
+          "score": null,
+          "items": [
+            {
+              "check_id": null,
+              "issue": "Title length outside 30 to 70 characters",
+              "issue_description": "Google sets no character limit and trims the title to the width of the screen, so a long one may be cut off in results.",
+              "how_to_fix": [
+                "3 pages, so expect that many small edits unless they share a template."
+              ],
+              "impact": "Not scored: no vendor documents an effect, or it is a preference rather than a requirement.",
+              "effort": "low",
+              "priority": "advisory",
+              "example": null,
+              "best_practices": null,
+              "details": null
+            },
+            {
+              "check_id": null,
+              "issue": "Description length outside 120 to 160 characters",
+              "issue_description": "Google sets no limit and truncates long descriptions, so the end of the sentence may never be read.",
+              "how_to_fix": [
+                "3 pages, so expect that many small edits unless they share a template."
+              ],
+              "impact": "Not scored: no vendor documents an effect, or it is a preference rather than a requirement.",
+              "effort": "low",
+              "priority": "advisory",
+              "example": null,
+              "best_practices": null,
+              "details": null
+            },
+            {
+              "check_id": null,
+              "issue": "og:image missing or a relative URL",
+              "issue_description": "Without an absolute image address a shared link shows no picture, which costs clicks even though it is not a search signal.",
+              "how_to_fix": [
+                "2 pages, so expect that many small edits unless they share a template."
+              ],
+              "impact": "Not scored: no vendor documents an effect, or it is a preference rather than a requirement.",
+              "effort": "low",
+              "priority": "advisory",
+              "example": null,
+              "best_practices": null,
+              "details": null
+            },
+            {
+              "check_id": null,
+              "issue": "No H2 subheadings",
+              "issue_description": "Subheadings break a long page into sections a reader can scan.",
+              "how_to_fix": [
+                "One page."
+              ],
+              "impact": "Not scored: no vendor documents an effect, or it is a preference rather than a requirement.",
+              "effort": "low",
+              "priority": "advisory",
+              "example": null,
+              "best_practices": null,
+              "details": null
+            }
+          ]
+        },
+        "https://canton.w3ai.io/company-intelligence": {
+          "score": null,
+          "items": [
+            {
+              "check_id": null,
+              "issue": "Pages are linked from the site but missing from your sitemap",
+              "issue_description": "These were found as links but are not declared in your sitemap, so search engines may find them later than the rest and this audit did not score them.",
+              "how_to_fix": [
+                "Add them to the sitemap, or remove the links if the pages are not meant to be public."
+              ],
+              "impact": "Not scored: no vendor documents an effect, or it is a preference rather than a requirement.",
+              "effort": "low",
+              "priority": "advisory",
+              "example": null,
+              "best_practices": null,
+              "details": null
+            }
+          ]
+        },
+        "https://canton.w3ai.io/feed/agent-payment-totals-mask-limited-evidence-of-autonomous-commerce": {
+          "score": null,
+          "items": [
+            {
+              "check_id": null,
+              "issue": "Pages are linked from the site but missing from your sitemap",
+              "issue_description": "These were found as links but are not declared in your sitemap, so search engines may find them later than the rest and this audit did not score them.",
+              "how_to_fix": [
+                "Add them to the sitemap, or remove the links if the pages are not meant to be public."
+              ],
+              "impact": "Not scored: no vendor documents an effect, or it is a preference rather than a requirement.",
+              "effort": "low",
+              "priority": "advisory",
+              "example": null,
+              "best_practices": null,
+              "details": null
+            }
+          ]
+        },
+        "https://canton.w3ai.io/feed/ai-agents-emerge-as-potential-buyers-for-tokenized-assets": {
+          "score": null,
+          "items": [
+            {
+              "check_id": null,
+              "issue": "Pages are linked from the site but missing from your sitemap",
+              "issue_description": "These were found as links but are not declared in your sitemap, so search engines may find them later than the rest and this audit did not score them.",
+              "how_to_fix": [
+                "Add them to the sitemap, or remove the links if the pages are not meant to be public."
+              ],
+              "impact": "Not scored: no vendor documents an effect, or it is a preference rather than a requirement.",
+              "effort": "low",
+              "priority": "advisory",
+              "example": null,
+              "best_practices": null,
+              "details": null
+            }
+          ]
+        },
+        "https://canton.w3ai.io/feed/bank-of-america-patent-puts-xrp-ledger-into-mixed-reality-authentication-design": {
+          "score": null,
+          "items": [
+            {
+              "check_id": null,
+              "issue": "Pages are linked from the site but missing from your sitemap",
+              "issue_description": "These were found as links but are not declared in your sitemap, so search engines may find them later than the rest and this audit did not score them.",
+              "how_to_fix": [
+                "Add them to the sitemap, or remove the links if the pages are not meant to be public."
+              ],
+              "impact": "Not scored: no vendor documents an effect, or it is a preference rather than a requirement.",
+              "effort": "low",
+              "priority": "advisory",
+              "example": null,
+              "best_practices": null,
+              "details": null
+            }
+          ]
+        },
+        "https://canton.w3ai.io/feed/bis-research-links-stablecoin-inflows-to-dollar-strength-and-lower-treasury-yields": {
+          "score": null,
+          "items": [
+            {
+              "check_id": null,
+              "issue": "Pages are linked from the site but missing from your sitemap",
+              "issue_description": "These were found as links but are not declared in your sitemap, so search engines may find them later than the rest and this audit did not score them.",
+              "how_to_fix": [
+                "Add them to the sitemap, or remove the links if the pages are not meant to be public."
+              ],
+              "impact": "Not scored: no vendor documents an effect, or it is a preference rather than a requirement.",
+              "effort": "low",
+              "priority": "advisory",
+              "example": null,
+              "best_practices": null,
+              "details": null
+            }
+          ]
+        },
+        "https://canton.w3ai.io/feed/canton-tokenomics-examines-burning-minting-and-reward-allocation": {
+          "score": null,
+          "items": [
+            {
+              "check_id": null,
+              "issue": "Pages are linked from the site but missing from your sitemap",
+              "issue_description": "These were found as links but are not declared in your sitemap, so search engines may find them later than the rest and this audit did not score them.",
+              "how_to_fix": [
+                "Add them to the sitemap, or remove the links if the pages are not meant to be public."
+              ],
+              "impact": "Not scored: no vendor documents an effect, or it is a preference rather than a requirement.",
+              "effort": "low",
+              "priority": "advisory",
+              "example": null,
+              "best_practices": null,
+              "details": null
+            }
+          ]
+        },
+        "https://canton.w3ai.io/feed/cayman-tokenised-assets-top-us-1-5-billion-as-registered-funds-reach-15": {
+          "score": null,
+          "items": [
+            {
+              "check_id": null,
+              "issue": "Pages are linked from the site but missing from your sitemap",
+              "issue_description": "These were found as links but are not declared in your sitemap, so search engines may find them later than the rest and this audit did not score them.",
+              "how_to_fix": [
+                "Add them to the sitemap, or remove the links if the pages are not meant to be public."
+              ],
+              "impact": "Not scored: no vendor documents an effect, or it is a preference rather than a requirement.",
+              "effort": "low",
+              "priority": "advisory",
+              "example": null,
+              "best_practices": null,
+              "details": null
+            }
+          ]
+        },
+        "https://canton.w3ai.io/feed/cftc-sets-december-roundtable-on-round-the-clock-derivatives-trading": {
+          "score": null,
+          "items": [
+            {
+              "check_id": null,
+              "issue": "Pages are linked from the site but missing from your sitemap",
+              "issue_description": "These were found as links but are not declared in your sitemap, so search engines may find them later than the rest and this audit did not score them.",
+              "how_to_fix": [
+                "Add them to the sitemap, or remove the links if the pages are not meant to be public."
+              ],
+              "impact": "Not scored: no vendor documents an effect, or it is a preference rather than a requirement.",
+              "effort": "low",
+              "priority": "advisory",
+              "example": null,
+              "best_practices": null,
+              "details": null
+            }
+          ]
+        },
+        "https://canton.w3ai.io/feed/cftc-sets-public-trading-data-requirements-for-digital-asset-event-contracts": {
+          "score": null,
+          "items": [
+            {
+              "check_id": null,
+              "issue": "Pages are linked from the site but missing from your sitemap",
+              "issue_description": "These were found as links but are not declared in your sitemap, so search engines may find them later than the rest and this audit did not score them.",
+              "how_to_fix": [
+                "Add them to the sitemap, or remove the links if the pages are not meant to be public."
+              ],
+              "impact": "Not scored: no vendor documents an effect, or it is a preference rather than a requirement.",
+              "effort": "low",
+              "priority": "advisory",
+              "example": null,
+              "best_practices": null,
+              "details": null
+            }
+          ]
+        },
+        "https://canton.w3ai.io/feed/dtcc-launches-tokenization-as-distributed-real-world-assets-exceed-41-billion": {
+          "score": null,
+          "items": [
+            {
+              "check_id": null,
+              "issue": "Pages are linked from the site but missing from your sitemap",
+              "issue_description": "These were found as links but are not declared in your sitemap, so search engines may find them later than the rest and this audit did not score them.",
+              "how_to_fix": [
+                "Add them to the sitemap, or remove the links if the pages are not meant to be public."
+              ],
+              "impact": "Not scored: no vendor documents an effect, or it is a preference rather than a requirement.",
+              "effort": "low",
+              "priority": "advisory",
+              "example": null,
+              "best_practices": null,
+              "details": null
+            }
+          ]
+        },
+        "https://canton.w3ai.io/feed/dtcc-plans-solana-expansion-as-tokenized-equity-trading-share-reaches-42": {
+          "score": null,
+          "items": [
+            {
+              "check_id": null,
+              "issue": "Pages are linked from the site but missing from your sitemap",
+              "issue_description": "These were found as links but are not declared in your sitemap, so search engines may find them later than the rest and this audit did not score them.",
+              "how_to_fix": [
+                "Add them to the sitemap, or remove the links if the pages are not meant to be public."
+              ],
+              "impact": "Not scored: no vendor documents an effect, or it is a preference rather than a requirement.",
+              "effort": "low",
+              "priority": "advisory",
+              "example": null,
+              "best_practices": null,
+              "details": null
+            }
+          ]
+        },
+        "https://canton.w3ai.io/feed/federal-trust-charters-expand-crypto-custody-under-occ-supervision": {
+          "score": null,
+          "items": [
+            {
+              "check_id": null,
+              "issue": "Pages are linked from the site but missing from your sitemap",
+              "issue_description": "These were found as links but are not declared in your sitemap, so search engines may find them later than the rest and this audit did not score them.",
+              "how_to_fix": [
+                "Add them to the sitemap, or remove the links if the pages are not meant to be public."
+              ],
+              "impact": "Not scored: no vendor documents an effect, or it is a preference rather than a requirement.",
+              "effort": "low",
+              "priority": "advisory",
+              "example": null,
+              "best_practices": null,
+              "details": null
+            }
+          ]
+        },
+        "https://canton.w3ai.io/feed/jpmorgan-expands-public-blockchain-settlement-with-dollar-deposit-token": {
+          "score": null,
+          "items": [
+            {
+              "check_id": null,
+              "issue": "Pages are linked from the site but missing from your sitemap",
+              "issue_description": "These were found as links but are not declared in your sitemap, so search engines may find them later than the rest and this audit did not score them.",
+              "how_to_fix": [
+                "Add them to the sitemap, or remove the links if the pages are not meant to be public."
+              ],
+              "impact": "Not scored: no vendor documents an effect, or it is a preference rather than a requirement.",
+              "effort": "low",
+              "priority": "advisory",
+              "example": null,
+              "best_practices": null,
+              "details": null
+            }
+          ]
+        },
+        "https://canton.w3ai.io/feed/justoken-secures-10-million-to-expand-commodity-and-energy-tokenization": {
+          "score": null,
+          "items": [
+            {
+              "check_id": null,
+              "issue": "Pages are linked from the site but missing from your sitemap",
+              "issue_description": "These were found as links but are not declared in your sitemap, so search engines may find them later than the rest and this audit did not score them.",
+              "how_to_fix": [
+                "Add them to the sitemap, or remove the links if the pages are not meant to be public."
+              ],
+              "impact": "Not scored: no vendor documents an effect, or it is a preference rather than a requirement.",
+              "effort": "low",
+              "priority": "advisory",
+              "example": null,
+              "best_practices": null,
+              "details": null
+            }
+          ]
+        },
+        "https://canton.w3ai.io/feed/loop-wallet-adds-canton-coin-governance-locks": {
+          "score": null,
+          "items": [
+            {
+              "check_id": null,
+              "issue": "Pages are linked from the site but missing from your sitemap",
+              "issue_description": "These were found as links but are not declared in your sitemap, so search engines may find them later than the rest and this audit did not score them.",
+              "how_to_fix": [
+                "Add them to the sitemap, or remove the links if the pages are not meant to be public."
+              ],
+              "impact": "Not scored: no vendor documents an effect, or it is a preference rather than a requirement.",
+              "effort": "low",
+              "priority": "advisory",
+              "example": null,
+              "best_practices": null,
+              "details": null
+            }
+          ]
+        },
+        "https://canton.w3ai.io/feed/ondo-chainlink-and-aave-address-tokenization-data-and-lending": {
+          "score": null,
+          "items": [
+            {
+              "check_id": null,
+              "issue": "Pages are linked from the site but missing from your sitemap",
+              "issue_description": "These were found as links but are not declared in your sitemap, so search engines may find them later than the rest and this audit did not score them.",
+              "how_to_fix": [
+                "Add them to the sitemap, or remove the links if the pages are not meant to be public."
+              ],
+              "impact": "Not scored: no vendor documents an effect, or it is a preference rather than a requirement.",
+              "effort": "low",
+              "priority": "advisory",
+              "example": null,
+              "best_practices": null,
+              "details": null
+            }
+          ]
+        },
+        "https://canton.w3ai.io/feed/payward-secures-conditional-federal-approval-for-digital-asset-trust-bank": {
+          "score": null,
+          "items": [
+            {
+              "check_id": null,
+              "issue": "Pages are linked from the site but missing from your sitemap",
+              "issue_description": "These were found as links but are not declared in your sitemap, so search engines may find them later than the rest and this audit did not score them.",
+              "how_to_fix": [
+                "Add them to the sitemap, or remove the links if the pages are not meant to be public."
+              ],
+              "impact": "Not scored: no vendor documents an effect, or it is a preference rather than a requirement.",
+              "effort": "low",
+              "priority": "advisory",
+              "example": null,
+              "best_practices": null,
+              "details": null
+            }
+          ]
+        },
+        "https://canton.w3ai.io/feed/payward-wins-conditional-federal-trust-charter-for-digital-asset-custody": {
+          "score": null,
+          "items": [
+            {
+              "check_id": null,
+              "issue": "Pages are linked from the site but missing from your sitemap",
+              "issue_description": "These were found as links but are not declared in your sitemap, so search engines may find them later than the rest and this audit did not score them.",
+              "how_to_fix": [
+                "Add them to the sitemap, or remove the links if the pages are not meant to be public."
+              ],
+              "impact": "Not scored: no vendor documents an effect, or it is a preference rather than a requirement.",
+              "effort": "low",
+              "priority": "advisory",
+              "example": null,
+              "best_practices": null,
+              "details": null
+            }
+          ]
+        },
+        "https://canton.w3ai.io/feed/post-quantum-security-concerns-extend-to-tokenized-financial-assets": {
+          "score": null,
+          "items": [
+            {
+              "check_id": null,
+              "issue": "Pages are linked from the site but missing from your sitemap",
+              "issue_description": "These were found as links but are not declared in your sitemap, so search engines may find them later than the rest and this audit did not score them.",
+              "how_to_fix": [
+                "Add them to the sitemap, or remove the links if the pages are not meant to be public."
+              ],
+              "impact": "Not scored: no vendor documents an effect, or it is a preference rather than a requirement.",
+              "effort": "low",
+              "priority": "advisory",
+              "example": null,
+              "best_practices": null,
+              "details": null
+            }
+          ]
+        },
+        "https://canton.w3ai.io/feed/splice-0-10-5-fixes-critical-issue-affecting-all-canton-participant-nodes": {
+          "score": null,
+          "items": [
+            {
+              "check_id": null,
+              "issue": "Pages are linked from the site but missing from your sitemap",
+              "issue_description": "These were found as links but are not declared in your sitemap, so search engines may find them later than the rest and this audit did not score them.",
+              "how_to_fix": [
+                "Add them to the sitemap, or remove the links if the pages are not meant to be public."
+              ],
+              "impact": "Not scored: no vendor documents an effect, or it is a preference rather than a requirement.",
+              "effort": "low",
+              "priority": "advisory",
+              "example": null,
+              "best_practices": null,
+              "details": null
+            }
+          ]
+        },
+        "https://canton.w3ai.io/feed/sunrise-opens-solana-access-to-canton-coin-through-layerzero": {
+          "score": null,
+          "items": [
+            {
+              "check_id": null,
+              "issue": "Pages are linked from the site but missing from your sitemap",
+              "issue_description": "These were found as links but are not declared in your sitemap, so search engines may find them later than the rest and this audit did not score them.",
+              "how_to_fix": [
+                "Add them to the sitemap, or remove the links if the pages are not meant to be public."
+              ],
+              "impact": "Not scored: no vendor documents an effect, or it is a preference rather than a requirement.",
+              "effort": "low",
+              "priority": "advisory",
+              "example": null,
+              "best_practices": null,
+              "details": null
+            }
+          ]
+        },
+        "https://canton.w3ai.io/feed/tokenized-assets-feature-in-former-chainlink-executive-s-vision-for-ai-agent-finance": {
+          "score": null,
+          "items": [
+            {
+              "check_id": null,
+              "issue": "Pages are linked from the site but missing from your sitemap",
+              "issue_description": "These were found as links but are not declared in your sitemap, so search engines may find them later than the rest and this audit did not score them.",
+              "how_to_fix": [
+                "Add them to the sitemap, or remove the links if the pages are not meant to be public."
+              ],
+              "impact": "Not scored: no vendor documents an effect, or it is a preference rather than a requirement.",
+              "effort": "low",
+              "priority": "advisory",
+              "example": null,
+              "best_practices": null,
+              "details": null
+            }
+          ]
+        },
+        "https://canton.w3ai.io/feed/xrp-ledger-hosts-3-2-billion-in-tokenized-assets-as-xrp-slides": {
+          "score": null,
+          "items": [
+            {
+              "check_id": null,
+              "issue": "Pages are linked from the site but missing from your sitemap",
+              "issue_description": "These were found as links but are not declared in your sitemap, so search engines may find them later than the rest and this audit did not score them.",
+              "how_to_fix": [
+                "Add them to the sitemap, or remove the links if the pages are not meant to be public."
+              ],
+              "impact": "Not scored: no vendor documents an effect, or it is a preference rather than a requirement.",
+              "effort": "low",
+              "priority": "advisory",
+              "example": null,
+              "best_practices": null,
+              "details": null
+            }
+          ]
+        },
+        "https://canton.w3ai.io/feed/xrpl-lending-delay-comes-amid-custody-and-tokenization-expansion": {
+          "score": null,
+          "items": [
+            {
+              "check_id": null,
+              "issue": "Pages are linked from the site but missing from your sitemap",
+              "issue_description": "These were found as links but are not declared in your sitemap, so search engines may find them later than the rest and this audit did not score them.",
+              "how_to_fix": [
+                "Add them to the sitemap, or remove the links if the pages are not meant to be public."
+              ],
+              "impact": "Not scored: no vendor documents an effect, or it is a preference rather than a requirement.",
+              "effort": "low",
+              "priority": "advisory",
+              "example": null,
+              "best_practices": null,
+              "details": null
+            }
+          ]
+        },
+        "https://canton.w3ai.io/feed/zenith-seeks-capped-cc-payments-in-exchange-for-super-validator-reward-weight": {
+          "score": null,
+          "items": [
+            {
+              "check_id": null,
+              "issue": "Pages are linked from the site but missing from your sitemap",
+              "issue_description": "These were found as links but are not declared in your sitemap, so search engines may find them later than the rest and this audit did not score them.",
+              "how_to_fix": [
+                "Add them to the sitemap, or remove the links if the pages are not meant to be public."
+              ],
+              "impact": "Not scored: no vendor documents an effect, or it is a preference rather than a requirement.",
+              "effort": "low",
+              "priority": "advisory",
+              "example": null,
+              "best_practices": null,
+              "details": null
+            }
+          ]
+        },
+        "https://canton.w3ai.io/rss": {
+          "score": null,
+          "items": [
+            {
+              "check_id": null,
+              "issue": "Pages are linked from the site but missing from your sitemap",
+              "issue_description": "These were found as links but are not declared in your sitemap, so search engines may find them later than the rest and this audit did not score them.",
+              "how_to_fix": [
+                "Add them to the sitemap, or remove the links if the pages are not meant to be public."
+              ],
+              "impact": "Not scored: no vendor documents an effect, or it is a preference rather than a requirement.",
+              "effort": "low",
+              "priority": "advisory",
+              "example": null,
+              "best_practices": null,
+              "details": null
+            }
+          ]
+        },
+        "https://canton.w3ai.io/x-data": {
+          "score": null,
+          "items": [
+            {
+              "check_id": null,
+              "issue": "Pages are linked from the site but missing from your sitemap",
+              "issue_description": "These were found as links but are not declared in your sitemap, so search engines may find them later than the rest and this audit did not score them.",
+              "how_to_fix": [
+                "Add them to the sitemap, or remove the links if the pages are not meant to be public."
+              ],
+              "impact": "Not scored: no vendor documents an effect, or it is a preference rather than a requirement.",
+              "effort": "low",
+              "priority": "advisory",
+              "example": null,
+              "best_practices": null,
+              "details": null
+            }
+          ]
+        }
+      },
+      "pages_ok": null,
+      "pages_with_issues": 10
+    }
+  },
+  "pages": [
+    {
+      "url": "https://canton.w3ai.io",
+      "score": 100,
+      "grade": "A",
+      "scores": {
+        "indexability": 100,
+        "ai_readiness": 100,
+        "title": 100,
+        "meta_details": 100,
+        "headings": 100,
+        "images": 100,
+        "canonical": 100,
+        "jsonld": 100
+      },
+      "redirected_url": "https://canton.w3ai.io",
+      "status": 200
+    },
+    {
+      "url": "https://canton.w3ai.io/about",
+      "score": 100,
+      "grade": "A",
+      "scores": {
+        "indexability": 100,
+        "ai_readiness": 100,
+        "title": 100,
+        "meta_details": 100,
+        "headings": 100,
+        "images": 100,
+        "canonical": 100,
+        "jsonld": 100
+      },
+      "redirected_url": "https://canton.w3ai.io/about",
+      "status": 200
+    },
+    {
+      "url": "https://canton.w3ai.io/api-docs",
+      "score": 94,
+      "grade": "A",
+      "scores": {
+        "indexability": 85,
+        "ai_readiness": null,
+        "title": 100,
+        "meta_details": 100,
+        "headings": 100,
+        "images": 100,
+        "canonical": 100,
+        "jsonld": 100
+      },
+      "redirected_url": "https://canton.w3ai.io/api",
+      "status": 200
+    },
+    {
+      "url": "https://canton.w3ai.io/app",
+      "score": 94,
+      "grade": "A",
+      "scores": {
+        "indexability": 85,
+        "ai_readiness": null,
+        "title": 100,
+        "meta_details": 100,
+        "headings": 100,
+        "images": 100,
+        "canonical": 100,
+        "jsonld": 100
+      },
+      "redirected_url": "https://canton.w3ai.io/overview",
+      "status": 200
+    },
+    {
+      "url": "https://canton.w3ai.io/blog",
+      "score": 100,
+      "grade": "A",
+      "scores": {
+        "indexability": 100,
+        "ai_readiness": 100,
+        "title": 100,
+        "meta_details": 100,
+        "headings": 100,
+        "images": 100,
+        "canonical": 100,
+        "jsonld": 100
+      },
+      "redirected_url": "https://canton.w3ai.io/blog",
+      "status": 200
+    },
+    {
+      "url": "https://canton.w3ai.io/cipx-index",
+      "score": 100,
+      "grade": "A",
+      "scores": {
+        "indexability": 100,
+        "ai_readiness": 100,
+        "title": 100,
+        "meta_details": 100,
+        "headings": 100,
+        "images": 100,
+        "canonical": 100,
+        "jsonld": 100
+      },
+      "redirected_url": "https://canton.w3ai.io/cipx-index",
+      "status": 200
+    },
+    {
+      "url": "https://canton.w3ai.io/community",
+      "score": 100,
+      "grade": "A",
+      "scores": {
+        "indexability": 100,
+        "ai_readiness": 100,
+        "title": 100,
+        "meta_details": 100,
+        "headings": 100,
+        "images": 100,
+        "canonical": 100,
+        "jsonld": 100
+      },
+      "redirected_url": "https://canton.w3ai.io/community",
+      "status": 200
+    },
+    {
+      "url": "https://canton.w3ai.io/disclaimer",
+      "score": 100,
+      "grade": "A",
+      "scores": {
+        "indexability": 100,
+        "ai_readiness": 100,
+        "title": 100,
+        "meta_details": 100,
+        "headings": 100,
+        "images": 100,
+        "canonical": 100,
+        "jsonld": 100
+      },
+      "redirected_url": "https://canton.w3ai.io/disclaimer",
+      "status": 200
+    },
+    {
+      "url": "https://canton.w3ai.io/research",
+      "score": 100,
+      "grade": "A",
+      "scores": {
+        "indexability": 100,
+        "ai_readiness": 100,
+        "title": 100,
+        "meta_details": 100,
+        "headings": 100,
+        "images": 100,
+        "canonical": 100,
+        "jsonld": 100
+      },
+      "redirected_url": "https://canton.w3ai.io/research",
+      "status": 200
+    },
+    {
+      "url": "https://canton.w3ai.io/video",
+      "score": 100,
+      "grade": "A",
+      "scores": {
+        "indexability": 100,
+        "ai_readiness": 100,
+        "title": 100,
+        "meta_details": 100,
+        "headings": 100,
+        "images": 100,
+        "canonical": 100,
+        "jsonld": 100
+      },
+      "redirected_url": "https://canton.w3ai.io/video",
+      "status": 200
+    },
+    {
+      "url": "https://canton.w3ai.io/app/backtest",
+      "score": 94,
+      "grade": "A",
+      "scores": {
+        "indexability": 85,
+        "ai_readiness": null,
+        "title": 100,
+        "meta_details": 100,
+        "headings": 100,
+        "images": 100,
+        "canonical": 100,
+        "jsonld": 100
+      },
+      "redirected_url": "https://canton.w3ai.io/backtest",
+      "status": 200
+    },
+    {
+      "url": "https://canton.w3ai.io/app/calendar",
+      "score": 94,
+      "grade": "A",
+      "scores": {
+        "indexability": 85,
+        "ai_readiness": null,
+        "title": 100,
+        "meta_details": 100,
+        "headings": 100,
+        "images": 100,
+        "canonical": 100,
+        "jsonld": 100
+      },
+      "redirected_url": "https://canton.w3ai.io/calendar",
+      "status": 200
+    },
+    {
+      "url": "https://canton.w3ai.io/app/registry",
+      "score": 94,
+      "grade": "A",
+      "scores": {
+        "indexability": 85,
+        "ai_readiness": null,
+        "title": 100,
+        "meta_details": 100,
+        "headings": 100,
+        "images": 100,
+        "canonical": 100,
+        "jsonld": 100
+      },
+      "redirected_url": "https://canton.w3ai.io/registry",
+      "status": 200
+    },
+    {
+      "url": "https://canton.w3ai.io/app/research",
+      "score": 94,
+      "grade": "A",
+      "scores": {
+        "indexability": 85,
+        "ai_readiness": null,
+        "title": 100,
+        "meta_details": 100,
+        "headings": 100,
+        "images": 100,
+        "canonical": 100,
+        "jsonld": 100
+      },
+      "redirected_url": "https://canton.w3ai.io/research",
+      "status": 200
+    },
+    {
+      "url": "https://canton.w3ai.io/app/showcase",
+      "score": 94,
+      "grade": "A",
+      "scores": {
+        "indexability": 85,
+        "ai_readiness": null,
+        "title": 100,
+        "meta_details": 100,
+        "headings": 100,
+        "images": 100,
+        "canonical": 100,
+        "jsonld": 100
+      },
+      "redirected_url": "https://canton.w3ai.io/showcase",
+      "status": 200
+    },
+    {
+      "url": "https://canton.w3ai.io/app/whitepapers",
+      "score": 94,
+      "grade": "A",
+      "scores": {
+        "indexability": 85,
+        "ai_readiness": null,
+        "title": 100,
+        "meta_details": 100,
+        "headings": 100,
+        "images": 100,
+        "canonical": 100,
+        "jsonld": 100
+      },
+      "redirected_url": "https://canton.w3ai.io/whitepapers",
+      "status": 200
+    }
+  ],
+  "priorities": {
+    "critical": [],
+    "high": [],
+    "medium": [
+      {
+        "check_id": "ix.chain",
+        "category": "indexability",
+        "issue": "Link redirects before reaching the page",
+        "how_to_fix": [
+          "Point links and sitemap entries straight at the final URL."
+        ],
+        "pages_affected": 8,
+        "pages": [
+          "https://canton.w3ai.io/api-docs",
+          "https://canton.w3ai.io/app",
+          "https://canton.w3ai.io/app/backtest",
+          "https://canton.w3ai.io/app/calendar",
+          "https://canton.w3ai.io/app/registry",
+          "https://canton.w3ai.io/app/research",
+          "https://canton.w3ai.io/app/showcase",
+          "https://canton.w3ai.io/app/whitepapers"
+        ],
+        "details": {
+          "final_url": "https://canton.w3ai.io/api"
+        },
+        "gain": {
+          "site_health": 2,
+          "uncapped": 1.6
+        },
+        "where": "8 pages, so expect that many small edits unless they share a template."
+      }
+    ],
+    "low": [],
+    "advisory": [
+      {
+        "check_id": null,
+        "category": "crawl_security",
+        "issue": "Pages are linked from the site but missing from your sitemap",
+        "issue_description": "These were found as links but are not declared in your sitemap, so search engines may find them later than the rest and this audit did not score them.",
+        "how_to_fix": [
+          "Add them to the sitemap, or remove the links if the pages are not meant to be public."
+        ],
+        "impact": "Not scored: no vendor documents an effect, or it is a preference rather than a requirement.",
+        "effort": "low",
+        "details": null,
+        "severity": "advisory",
+        "pages_affected": 27,
+        "pages": [
+          "https://canton.w3ai.io/company-intelligence",
+          "https://canton.w3ai.io/feed/agent-payment-totals-mask-limited-evidence-of-autonomous-commerce",
+          "https://canton.w3ai.io/feed/ai-agents-emerge-as-potential-buyers-for-tokenized-assets",
+          "https://canton.w3ai.io/feed/bank-of-america-patent-puts-xrp-ledger-into-mixed-reality-authentication-design",
+          "https://canton.w3ai.io/feed/bis-research-links-stablecoin-inflows-to-dollar-strength-and-lower-treasury-yields",
+          "https://canton.w3ai.io/feed/canton-tokenomics-examines-burning-minting-and-reward-allocation",
+          "https://canton.w3ai.io/feed/cayman-tokenised-assets-top-us-1-5-billion-as-registered-funds-reach-15",
+          "https://canton.w3ai.io/feed/cftc-sets-december-roundtable-on-round-the-clock-derivatives-trading",
+          "https://canton.w3ai.io/feed/cftc-sets-public-trading-data-requirements-for-digital-asset-event-contracts",
+          "https://canton.w3ai.io/feed/dtcc-launches-tokenization-as-distributed-real-world-assets-exceed-41-billion",
+          "https://canton.w3ai.io/feed/dtcc-plans-solana-expansion-as-tokenized-equity-trading-share-reaches-42",
+          "https://canton.w3ai.io/feed/federal-trust-charters-expand-crypto-custody-under-occ-supervision",
+          "https://canton.w3ai.io/feed/jpmorgan-expands-public-blockchain-settlement-with-dollar-deposit-token",
+          "https://canton.w3ai.io/feed/justoken-secures-10-million-to-expand-commodity-and-energy-tokenization",
+          "https://canton.w3ai.io/feed/loop-wallet-adds-canton-coin-governance-locks",
+          "https://canton.w3ai.io/feed/ondo-chainlink-and-aave-address-tokenization-data-and-lending",
+          "https://canton.w3ai.io/feed/payward-secures-conditional-federal-approval-for-digital-asset-trust-bank",
+          "https://canton.w3ai.io/feed/payward-wins-conditional-federal-trust-charter-for-digital-asset-custody",
+          "https://canton.w3ai.io/feed/post-quantum-security-concerns-extend-to-tokenized-financial-assets",
+          "https://canton.w3ai.io/feed/splice-0-10-5-fixes-critical-issue-affecting-all-canton-participant-nodes",
+          "https://canton.w3ai.io/feed/sunrise-opens-solana-access-to-canton-coin-through-layerzero",
+          "https://canton.w3ai.io/feed/tokenized-assets-feature-in-former-chainlink-executive-s-vision-for-ai-agent-finance",
+          "https://canton.w3ai.io/feed/xrp-ledger-hosts-3-2-billion-in-tokenized-assets-as-xrp-slides",
+          "https://canton.w3ai.io/feed/xrpl-lending-delay-comes-amid-custody-and-tokenization-expansion",
+          "https://canton.w3ai.io/feed/zenith-seeks-capped-cc-payments-in-exchange-for-super-validator-reward-weight",
+          "https://canton.w3ai.io/rss",
+          "https://canton.w3ai.io/x-data"
+        ],
+        "gain": {
+          "site_health": 0,
+          "uncapped": 0.0
+        },
+        "where": "All 27 pages come from shared templates, so this is one change in the component and a redeploy."
+      },
+      {
+        "check_id": null,
+        "category": "indexability",
+        "issue": "This URL serves a different page, so what was scored is that page",
+        "issue_description": "The crawl asked for this URL and was sent to a different page of this site. What it captured -- the title, headings, canonical and schema -- belongs to the destination, which is also the URL Google indexes, so that is what was scored. Whether this URL is itself indexable was not scored, because its own directives were never served to us.",
+        "how_to_fix": [
+          "If the destination is the page you want indexed, point your sitemap and internal links straight at it so no crawl request is spent on the redirect."
+        ],
+        "impact": "Not scored: no vendor documents an effect, or it is a preference rather than a requirement.",
+        "effort": "low",
+        "details": null,
+        "severity": "advisory",
+        "pages_affected": 8,
+        "pages": [
+          "https://canton.w3ai.io/api-docs",
+          "https://canton.w3ai.io/app",
+          "https://canton.w3ai.io/app/backtest",
+          "https://canton.w3ai.io/app/calendar",
+          "https://canton.w3ai.io/app/registry",
+          "https://canton.w3ai.io/app/research",
+          "https://canton.w3ai.io/app/showcase",
+          "https://canton.w3ai.io/app/whitepapers"
+        ],
+        "gain": {
+          "site_health": 0,
+          "uncapped": 0.0
+        },
+        "where": "8 pages, so expect that many small edits unless they share a template."
+      },
+      {
+        "check_id": null,
+        "category": "title",
+        "issue": "Title length outside 30 to 70 characters",
+        "issue_description": "Google sets no character limit and trims the title to the width of the screen, so a long one may be cut off in results.",
+        "how_to_fix": [
+          "3 pages, so expect that many small edits unless they share a template."
+        ],
+        "impact": "Not scored: no vendor documents an effect, or it is a preference rather than a requirement.",
+        "effort": "low",
+        "details": null,
+        "severity": "advisory",
+        "pages_affected": 3,
+        "pages": [
+          "https://canton.w3ai.io",
+          "https://canton.w3ai.io/api-docs",
+          "https://canton.w3ai.io/video"
+        ],
+        "gain": {
+          "site_health": 0,
+          "uncapped": 0.0
+        },
+        "where": "3 pages, so expect that many small edits unless they share a template."
+      },
+      {
+        "check_id": null,
+        "category": "meta_details",
+        "issue": "Description length outside 120 to 160 characters",
+        "issue_description": "Google sets no limit and truncates long descriptions, so the end of the sentence may never be read.",
+        "how_to_fix": [
+          "3 pages, so expect that many small edits unless they share a template."
+        ],
+        "impact": "Not scored: no vendor documents an effect, or it is a preference rather than a requirement.",
+        "effort": "low",
+        "details": null,
+        "severity": "advisory",
+        "pages_affected": 3,
+        "pages": [
+          "https://canton.w3ai.io",
+          "https://canton.w3ai.io/api-docs",
+          "https://canton.w3ai.io/video"
+        ],
+        "gain": {
+          "site_health": 0,
+          "uncapped": 0.0
+        },
+        "where": "3 pages, so expect that many small edits unless they share a template."
+      },
+      {
+        "check_id": null,
+        "category": "meta_details",
+        "issue": "og:image missing or a relative URL",
+        "issue_description": "Without an absolute image address a shared link shows no picture, which costs clicks even though it is not a search signal.",
+        "how_to_fix": [
+          "2 pages, so expect that many small edits unless they share a template."
+        ],
+        "impact": "Not scored: no vendor documents an effect, or it is a preference rather than a requirement.",
+        "effort": "low",
+        "details": null,
+        "severity": "advisory",
+        "pages_affected": 2,
+        "pages": [
+          "https://canton.w3ai.io/api-docs",
+          "https://canton.w3ai.io/video"
+        ],
+        "gain": {
+          "site_health": 0,
+          "uncapped": 0.0
+        },
+        "where": "2 pages, so expect that many small edits unless they share a template."
+      },
+      {
+        "check_id": null,
+        "category": "headings",
+        "issue": "More than one H1 on the page",
+        "issue_description": "Modern layouts legitimately vary here, and no vendor publishes a rule, so this is reported rather than scored.",
+        "how_to_fix": [
+          "One page."
+        ],
+        "impact": "Not scored: no vendor documents an effect, or it is a preference rather than a requirement.",
+        "effort": "low",
+        "details": null,
+        "severity": "advisory",
+        "pages_affected": 1,
+        "pages": [
+          "https://canton.w3ai.io/api-docs"
+        ],
+        "gain": {
+          "site_health": 0,
+          "uncapped": 0.0
+        },
+        "where": "One page."
+      },
+      {
+        "check_id": null,
+        "category": "headings",
+        "issue": "No H2 subheadings",
+        "issue_description": "Subheadings break a long page into sections a reader can scan.",
+        "how_to_fix": [
+          "One page."
+        ],
+        "impact": "Not scored: no vendor documents an effect, or it is a preference rather than a requirement.",
+        "effort": "low",
+        "details": null,
+        "severity": "advisory",
+        "pages_affected": 1,
+        "pages": [
+          "https://canton.w3ai.io/video"
+        ],
+        "gain": {
+          "site_health": 0,
+          "uncapped": 0.0
+        },
+        "where": "One page."
+      },
+      {
+        "check_id": null,
+        "category": "jsonld",
+        "issue": "FAQPage markup has no verified effect anywhere",
+        "issue_description": "Google withdrew these rich results -- How-to in September 2023, FAQ on 7 May 2026 -- and no other engine documents them. OpenAI, Perplexity and Anthropic each publish crawler access and nothing about structured data, and the one controlled test of adding JSON-LD (Ahrefs, 1,885 pages, 2026) found no significant change in ChatGPT, AI Mode or AI Overviews citations. The markup is still valid schema.org and nobody asks you to remove it.",
+        "how_to_fix": [
+          "Nothing to change, and no reason to remove it. What every AI crawler does read is the page text, so keep the questions and answers visible on the page rather than only in the markup."
+        ],
+        "impact": "Not scored: no vendor documents an effect, or it is a preference rather than a requirement.",
+        "effort": "low",
+        "details": null,
+        "severity": "advisory",
+        "pages_affected": 1,
+        "pages": [
+          "https://canton.w3ai.io"
+        ],
+        "gain": {
+          "site_health": 0,
+          "uncapped": 0.0
+        },
+        "where": "One page."
+      }
+    ]
+  },
+  "coverage": {
+    "pages_audited": 16,
+    "urls_declared": 9935,
+    "sampled": true,
+    "truncated": false,
+    "unchecked_pages": [],
+    "unchecked_count": 0,
+    "unreached_links": [],
+    "unreached_link_count": 0,
+    "linked_not_in_sitemap": [
+      "https://canton.w3ai.io/company-intelligence",
+      "https://canton.w3ai.io/feed/agent-payment-totals-mask-limited-evidence-of-autonomous-commerce",
+      "https://canton.w3ai.io/feed/ai-agents-emerge-as-potential-buyers-for-tokenized-assets",
+      "https://canton.w3ai.io/feed/bank-of-america-patent-puts-xrp-ledger-into-mixed-reality-authentication-design",
+      "https://canton.w3ai.io/feed/bis-research-links-stablecoin-inflows-to-dollar-strength-and-lower-treasury-yields",
+      "https://canton.w3ai.io/feed/canton-tokenomics-examines-burning-minting-and-reward-allocation",
+      "https://canton.w3ai.io/feed/cayman-tokenised-assets-top-us-1-5-billion-as-registered-funds-reach-15",
+      "https://canton.w3ai.io/feed/cftc-sets-december-roundtable-on-round-the-clock-derivatives-trading",
+      "https://canton.w3ai.io/feed/cftc-sets-public-trading-data-requirements-for-digital-asset-event-contracts",
+      "https://canton.w3ai.io/feed/dtcc-launches-tokenization-as-distributed-real-world-assets-exceed-41-billion",
+      "https://canton.w3ai.io/feed/dtcc-plans-solana-expansion-as-tokenized-equity-trading-share-reaches-42",
+      "https://canton.w3ai.io/feed/federal-trust-charters-expand-crypto-custody-under-occ-supervision",
+      "https://canton.w3ai.io/feed/jpmorgan-expands-public-blockchain-settlement-with-dollar-deposit-token",
+      "https://canton.w3ai.io/feed/justoken-secures-10-million-to-expand-commodity-and-energy-tokenization",
+      "https://canton.w3ai.io/feed/loop-wallet-adds-canton-coin-governance-locks",
+      "https://canton.w3ai.io/feed/ondo-chainlink-and-aave-address-tokenization-data-and-lending",
+      "https://canton.w3ai.io/feed/payward-secures-conditional-federal-approval-for-digital-asset-trust-bank",
+      "https://canton.w3ai.io/feed/payward-wins-conditional-federal-trust-charter-for-digital-asset-custody",
+      "https://canton.w3ai.io/feed/post-quantum-security-concerns-extend-to-tokenized-financial-assets",
+      "https://canton.w3ai.io/feed/splice-0-10-5-fixes-critical-issue-affecting-all-canton-participant-nodes",
+      "https://canton.w3ai.io/feed/sunrise-opens-solana-access-to-canton-coin-through-layerzero",
+      "https://canton.w3ai.io/feed/tokenized-assets-feature-in-former-chainlink-executive-s-vision-for-ai-agent-finance",
+      "https://canton.w3ai.io/feed/xrp-ledger-hosts-3-2-billion-in-tokenized-assets-as-xrp-slides",
+      "https://canton.w3ai.io/feed/xrpl-lending-delay-comes-amid-custody-and-tokenization-expansion",
+      "https://canton.w3ai.io/feed/zenith-seeks-capped-cc-payments-in-exchange-for-super-validator-reward-weight",
+      "https://canton.w3ai.io/rss",
+      "https://canton.w3ai.io/x-data"
+    ]
+  }
+}

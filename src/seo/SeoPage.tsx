@@ -14,6 +14,7 @@ import { RefreshCw, ArrowRight } from "lucide-react";
 import { VideoCampaigns } from "./VideoCampaigns";
 import { TrafficSeries } from "./TrafficSeries";
 import { AnalyticsChart } from "./AnalyticsChart";
+import { WebAudit } from "./WebAudit";
 
 const eng = aiPlatformName;
 const n = (v: any) => (typeof v === "number" ? v.toLocaleString("en-US") : "—");
@@ -21,7 +22,7 @@ const pct = (v: any, d = 1) => (typeof v === "number" ? `${(v * 100).toFixed(d)}
 const tone = (s: number) => (s >= 70 ? "good" : s >= 45 ? "warn" : "bad");
 const day = (s?: string) => (s ? new Date(s).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }) : "—");
 
-const TABS = ["Overview", "GEO", "Network", "Traffic", "Video campaigns", "AI Visibility", "Prompts", "Competitors", "Citations", "Brand Perception", "Site Audit"] as const;
+const TABS = ["Overview", "GEO", "Network", "Traffic", "Video campaigns", "AI Visibility", "Prompts", "Competitors", "Citations", "Brand Perception", "Site Audit", "Web Audit"] as const;
 type Tab = (typeof TABS)[number];
 
 function Card({ title, sub, children }: { title?: ReactNode; sub?: ReactNode; children: ReactNode }) {
@@ -75,7 +76,7 @@ export function SeoPage() {
       {TABS.map((t) => <Button variant="ghost" key={t} id={`analytics-tab-${t.replaceAll(" ", "-")}`} role="tab" aria-selected={tab === t} aria-controls="analytics-content" onClick={() => setTab(t)}>{t}</Button>)}
     </nav>
     <div id="analytics-content" role="tabpanel" aria-labelledby={`analytics-tab-${tab.replaceAll(" ", "-")}`}>
-    {tab === "Video campaigns" ? <VideoCampaigns /> : <>
+    {tab === "Video campaigns" ? <VideoCampaigns /> : tab === "Web Audit" ? <WebAudit /> : <>
       {q.isLoading && <div className="canton-loader" style={{ padding: 40, textAlign: "center" }}><span className="spinner" /> Loading…</div>}
       {q.error && <Card title="Couldn't load data"><p className="seo-mut">{String((q.error as Error).message)}</p></Card>}
       {d && <Body tab={tab} d={d} go={setTab} />}
@@ -94,6 +95,7 @@ function Body({ tab, d, go }: { tab: Tab; d: BotricBundle; go: (t: Tab) => void 
     case "Brand Perception": return <Brand d={d} />;
     case "Traffic": return <GA d={d} />;
     case "Site Audit": return <Audit d={d} />;
+    case "Web Audit": return <WebAudit />;
     case "Network": return <NetworkTab />;
     case "GEO": return <GeoTab d={d} />;
     case "Video campaigns": return <VideoCampaigns />;

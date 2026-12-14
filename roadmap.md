@@ -1,5 +1,10 @@
 # Roadmap
 
+## Analytics Web Audit (14 Dec 2026)
+- [x] Add Web Audit immediately after Site Audit, using the supplied 16-page web report and separate dated homepage GEO report as static data.
+- [x] Build responsive score, category, page, check, recommendation and export views; 57 Analytics tests pass and browser checks verified concrete values, filters, details, JSON/CSV downloads and desktop/mobile behavior.
+- [ ] Match any remaining reference-specific visual details after the owner supplies an unlocked screenshot; the supplied URL currently exposes only sign-in.
+
 ## Completed research sitemap (13 Dec 2026)
 - [x] Add 90 completed reports from the five published research catalogs to the existing public pages sitemap; preserve canton.w3ai.io and omit unverified modification dates.
 - [x] Ten focused tests pass; served XML contains the flagship and 90 unique research URLs without lastmod or wrong hosts. All 90 published bodies and three representative report routes return 200; preview build OK. Publication remains separate.

@@ -1,0 +1,1524 @@
+{
+  "url": "https://canton.w3ai.io",
+  "timestamp": "2026-12-06T08:44:33.291824+00:00",
+  "score": 88,
+  "band": "excellent",
+  "robots": {
+    "found": true,
+    "bots_allowed": [
+      "GPTBot",
+      "OAI-SearchBot",
+      "ChatGPT-User",
+      "ClaudeBot",
+      "Claude-SearchBot",
+      "Claude-User",
+      "PerplexityBot",
+      "Perplexity-User",
+      "Googlebot",
+      "Google-Extended",
+      "Google-CloudVertexBot",
+      "Bingbot",
+      "Applebot-Extended",
+      "cohere-ai",
+      "DuckAssistBot",
+      "Bytespider",
+      "meta-externalagent",
+      "Meta-ExternalFetcher",
+      "facebookexternalhit",
+      "Amazonbot",
+      "AI2Bot",
+      "AI2Bot-Dolma",
+      "xAI-Bot",
+      "Applebot",
+      "PetalBot",
+      "YouBot",
+      "CCBot"
+    ],
+    "bots_missing": [],
+    "bots_blocked": [],
+    "bots_partial": [],
+    "citation_bots_ok": true,
+    "crawl_delay": null,
+    "citation_bots_explicit": true
+  },
+  "llms": {
+    "found": true,
+    "has_h1": true,
+    "has_description": true,
+    "has_sections": true,
+    "has_links": true,
+    "word_count": 288,
+    "has_full": true,
+    "sections_count": 6,
+    "links_count": 23,
+    "has_blockquote": true,
+    "has_optional_section": true,
+    "companion_files_hint": false,
+    "validation_warnings": [],
+    "blocked_by_cdn": false
+  },
+  "schema": {
+    "found_types": [
+      "Organization",
+      "WebSite",
+      "WebPage",
+      "FAQPage",
+      "WebApplication"
+    ],
+    "has_website": true,
+    "has_webapp": true,
+    "has_faq": true,
+    "has_article": false,
+    "has_organization": true,
+    "has_howto": false,
+    "has_person": false,
+    "has_product": false,
+    "raw_schemas": [
+      {
+        "@type": "Organization",
+        "@id": "https://canton.w3ai.io/#organization",
+        "name": "Canton Signals",
+        "legalName": "Infiniti Markets LLC",
+        "url": "https://canton.w3ai.io",
+        "logo": "https://canton.w3ai.io/favicon.png",
+        "email": "Infiniiti@w3ai.io",
+        "description": "Open Source Intelligence across the Canton Ecosystem. Full Privacy. Free Forever.",
+        "knowsAbout": [
+          "Canton Network",
+          "tokenization",
+          "real-world assets",
+          "public GitHub activity",
+          "CIPX Index"
+        ],
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "contactType": "customer support",
+          "email": "Infiniiti@w3ai.io",
+          "availableLanguage": "English"
+        },
+        "sameAs": [
+          "https://www.linkedin.com/company/infinitimarkets/",
+          "https://x.com/infinitisignals",
+          "https://t.me/infinitimarkets",
+          "https://www.facebook.com/share/1FdPnhs9EP/"
+        ],
+        "@context": "https://schema.org"
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://canton.w3ai.io/#website",
+        "name": "Canton Signals",
+        "url": "https://canton.w3ai.io",
+        "inLanguage": "en",
+        "description": "Open Source Intelligence across the Canton Ecosystem. Full Privacy. Free Forever.",
+        "publisher": {
+          "@id": "https://canton.w3ai.io/#organization"
+        },
+        "potentialAction": {
+          "@type": "SearchAction",
+          "target": "https://canton.w3ai.io/search?q={search_term_string}",
+          "query-input": "required name=search_term_string"
+        },
+        "@context": "https://schema.org"
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://canton.w3ai.io/#webpage",
+        "url": "https://canton.w3ai.io/",
+        "name": "Canton Signals",
+        "description": "Open Source Intelligence across the Canton Ecosystem. Full Privacy. Free Forever.",
+        "isPartOf": {
+          "@id": "https://canton.w3ai.io/#website"
+        },
+        "author": {
+          "@id": "https://canton.w3ai.io/#organization"
+        },
+        "publisher": {
+          "@id": "https://canton.w3ai.io/#organization"
+        },
+        "about": {
+          "@type": "Thing",
+          "name": "Canton Network",
+          "sameAs": "https://docs.canton.network/"
+        },
+        "dateModified": "2026-12-06",
+        "inLanguage": "en",
+        "speakable": {
+          "@type": "SpeakableSpecification",
+          "cssSelector": [
+            ".site-lead",
+            "#home-faq"
+          ]
+        },
+        "@context": "https://schema.org"
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://canton.w3ai.io/#faq",
+        "dateModified": "2026-12-06",
+        "inLanguage": "en",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is Canton Signals?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Canton Signals is a free, open intelligence site for the Canton Network. It maps more than 750 ecosystem projects, tracks their public GitHub code and publishes sourced news briefings and research."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the Canton Network?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The Canton Network is a privacy-enabled public blockchain built for regulated finance, where banks, exchanges and asset managers tokenize and settle real-world assets such as treasuries, funds and equities."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Who publishes Canton Signals?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Canton Signals is owned and published by Infiniti Markets LLC. Every article links back to its original source, and correction or rights requests go to Infiniiti@w3ai.io."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is Canton Signals free to use?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The Project Registry, Signal Feed, research library and a public API with a free key are open to everyone, with no paywall and no account required to read."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the CIPX Index?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "CIPX, the Canton Index Protocol, is a daily-rebalanced reference basket that holds Canton Coin at 50% and screened Canton ecosystem tokens at the other 50%."
+            }
+          }
+        ],
+        "@context": "https://schema.org"
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "https://canton.w3ai.io/#application",
+        "name": "Canton Signals",
+        "url": "https://canton.w3ai.io/overview",
+        "description": "Open Source Intelligence across the Canton Ecosystem. Full Privacy. Free Forever.",
+        "applicationCategory": "BusinessApplication",
+        "applicationSubCategory": "Open source intelligence and research",
+        "operatingSystem": "Any web browser",
+        "browserRequirements": "Requires JavaScript for interactive Terminal features; the public homepage and research are readable without it.",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": 0,
+          "priceCurrency": "USD"
+        },
+        "author": {
+          "@id": "https://canton.w3ai.io/#organization"
+        },
+        "publisher": {
+          "@id": "https://canton.w3ai.io/#organization"
+        },
+        "dateModified": "2026-12-06",
+        "inLanguage": "en",
+        "featureList": [
+          "Project Registry",
+          "Signal Feed",
+          "Research library",
+          "GitHub analytics",
+          "CIPX Index",
+          "Public REST API and MCP server"
+        ],
+        "@context": "https://schema.org"
+      }
+    ],
+    "any_schema_found": true,
+    "has_sameas": true,
+    "sameas_urls": [
+      "https://www.linkedin.com/company/infinitimarkets/",
+      "https://x.com/infinitisignals",
+      "https://t.me/infinitimarkets",
+      "https://www.facebook.com/share/1FdPnhs9EP/"
+    ],
+    "has_date_modified": true,
+    "schema_richness_score": 3,
+    "avg_attributes_per_schema": 8.4,
+    "ecommerce_signals": {},
+    "json_parse_errors": 0,
+    "schema_missing_fields": {},
+    "incomplete_schema_types": []
+  },
+  "meta": {
+    "has_title": true,
+    "has_description": true,
+    "has_canonical": true,
+    "has_og_title": true,
+    "has_og_description": true,
+    "has_og_image": true,
+    "title_text": "Canton Signals",
+    "description_text": "Open Source Intelligence across the Canton Ecosystem. Full Privacy. Free Forever.",
+    "description_length": 81,
+    "title_length": 14,
+    "canonical_url": "https://canton.w3ai.io/",
+    "x_robots_noindex": false,
+    "x_robots_tag": "",
+    "has_noai": false,
+    "noai_value": ""
+  },
+  "content": {
+    "has_h1": true,
+    "heading_count": 21,
+    "has_numbers": true,
+    "has_links": true,
+    "word_count": 992,
+    "h1_text": "Canton Signals",
+    "numbers_count": 11,
+    "external_links_count": 9,
+    "has_heading_hierarchy": true,
+    "has_lists_or_tables": true,
+    "has_front_loading": true
+  },
+  "recommendations": [
+    "Add more sameAs links to Knowledge Graph pillars (currently 1/4: Wikipedia, Wikidata, LinkedIn, Crunchbase)",
+    "Keyword stuffing detected: 'canton' at 5.1% density — diversify vocabulary",
+    "Create /.well-known/ai.txt to define AI crawler permissions"
+  ],
+  "http_status": 200,
+  "page_size": 44259,
+  "citability": {
+    "methods": [
+      {
+        "name": "quotation_addition",
+        "label": "Quotation Addition",
+        "detected": true,
+        "score": 4,
+        "max_score": 6,
+        "impact": "+41%",
+        "details": {
+          "blockquotes": 1,
+          "q_tags": 0,
+          "attributed_quotes": 0,
+          "pull_quotes": 0
+        }
+      },
+      {
+        "name": "statistics_addition",
+        "label": "Statistics Addition",
+        "detected": true,
+        "score": 6,
+        "max_score": 6,
+        "impact": "+33%",
+        "details": {
+          "stat_matches": 4,
+          "density_per_1000_words": 4.22,
+          "tables_with_data": 0
+        }
+      },
+      {
+        "name": "fluency_optimization",
+        "label": "Fluency Optimization",
+        "detected": true,
+        "score": 3,
+        "max_score": 6,
+        "impact": "+29%",
+        "details": {
+          "avg_paragraph_words": 21.3,
+          "connective_count": 0,
+          "paragraphs": 24,
+          "list_items": 15
+        }
+      },
+      {
+        "name": "cite_sources",
+        "label": "Cite Sources",
+        "detected": true,
+        "score": 6,
+        "max_score": 6,
+        "impact": "+27%",
+        "details": {
+          "authoritative_links": 0,
+          "external_links": 9,
+          "cite_tags": 1,
+          "has_reference_section": true
+        }
+      },
+      {
+        "name": "answer_first",
+        "label": "Answer-First Structure",
+        "detected": true,
+        "score": 4,
+        "max_score": 5,
+        "impact": "+25%",
+        "details": {
+          "h2_count": 6,
+          "answer_first_count": 3,
+          "ratio": 0.5
+        }
+      },
+      {
+        "name": "passage_density",
+        "label": "Passage Density",
+        "detected": false,
+        "score": 0,
+        "max_score": 5,
+        "impact": "+23%",
+        "details": {
+          "total_paragraphs": 20,
+          "dense_paragraphs": 0,
+          "ratio": 0
+        }
+      },
+      {
+        "name": "technical_terms",
+        "label": "Technical Terms",
+        "detected": true,
+        "score": 5,
+        "max_score": 5,
+        "impact": "+18%",
+        "details": {
+          "tech_matches": 19,
+          "density_per_1000": 20.06,
+          "code_blocks": 0,
+          "abbr_tags": 1
+        }
+      },
+      {
+        "name": "authoritative_tone",
+        "label": "Authoritative Tone",
+        "detected": false,
+        "score": 1,
+        "max_score": 5,
+        "impact": "+16%",
+        "details": {
+          "authority_markers": 0,
+          "hedge_markers": 0,
+          "has_author_bio": false,
+          "credentials": [],
+          "has_author_meta": true
+        }
+      },
+      {
+        "name": "easy_to_understand",
+        "label": "Easy-to-Understand",
+        "detected": true,
+        "score": 5,
+        "max_score": 5,
+        "impact": "+14%",
+        "details": {
+          "avg_sentence_length": 13.2,
+          "h2_count": 6,
+          "h3_count": 14,
+          "faq_sections": 1
+        }
+      },
+      {
+        "name": "unique_words",
+        "label": "Unique Words",
+        "detected": true,
+        "score": 3,
+        "max_score": 3,
+        "impact": "+7%",
+        "details": {
+          "ttr": 0.739,
+          "total_words": 642,
+          "unique_count": 345
+        }
+      },
+      {
+        "name": "keyword_stuffing",
+        "label": "No Keyword Stuffing",
+        "detected": false,
+        "score": 4,
+        "max_score": 6,
+        "impact": "-9%",
+        "details": {
+          "suspicious_keywords": {
+            "canton": 3.9
+          },
+          "stuffing_severity": "none",
+          "repeated_phrases": 0,
+          "front_loading_detected": false
+        }
+      },
+      {
+        "name": "readability",
+        "label": "Readability Score",
+        "detected": false,
+        "score": 0,
+        "max_score": 8,
+        "impact": "+15%",
+        "details": {
+          "flesch_kincaid_grade": 14.6,
+          "avg_words_per_sentence": 16.6,
+          "avg_syllables_per_word": 2.01,
+          "optimal_sections": 0,
+          "total_sections": 18
+        }
+      },
+      {
+        "name": "faq_in_content",
+        "label": "FAQ-in-Content",
+        "detected": true,
+        "score": 6,
+        "max_score": 6,
+        "impact": "+12%",
+        "details": {
+          "faq_patterns_found": 5
+        }
+      },
+      {
+        "name": "image_alt_quality",
+        "label": "Image Alt Quality",
+        "detected": true,
+        "score": 5,
+        "max_score": 5,
+        "impact": "+8%",
+        "details": {
+          "total_images": 2,
+          "with_alt": 2,
+          "descriptive_alt": 2,
+          "generic_alt": 0,
+          "missing_alt": 0
+        }
+      },
+      {
+        "name": "content_freshness",
+        "label": "Content Freshness",
+        "detected": true,
+        "score": 6,
+        "max_score": 6,
+        "impact": "+10%",
+        "details": {
+          "date_modified": "2026-12-06",
+          "date_published": null,
+          "is_fresh": true,
+          "freshness_level": "very_fresh",
+          "months_old": 0,
+          "year_references": {
+            "2026": 1
+          },
+          "warnings": []
+        }
+      },
+      {
+        "name": "citability_density",
+        "label": "Citability Density",
+        "detected": false,
+        "score": 1,
+        "max_score": 7,
+        "impact": "+15%",
+        "details": {
+          "total_paragraphs": 20,
+          "dense_paragraphs": 1,
+          "density_ratio": 0.05,
+          "total_citable_facts": 8
+        }
+      },
+      {
+        "name": "definition_patterns",
+        "label": "Definition Patterns",
+        "detected": true,
+        "score": 2,
+        "max_score": 5,
+        "impact": "+10%",
+        "details": {
+          "definitions_found": 1,
+          "total_headings": 7,
+          "ratio": 0.14
+        }
+      },
+      {
+        "name": "format_mix",
+        "label": "Response Format Mix",
+        "detected": true,
+        "score": 5,
+        "max_score": 5,
+        "impact": "+8%",
+        "details": {
+          "has_paragraphs": true,
+          "has_lists": true,
+          "has_tables": true,
+          "has_code": false,
+          "has_blockquote": true,
+          "format_count": 4
+        }
+      },
+      {
+        "name": "attribution_completeness",
+        "label": "Attribution Completeness",
+        "detected": true,
+        "score": 5,
+        "max_score": 5,
+        "impact": "+12%",
+        "details": {
+          "inline_attributions": 0,
+          "footnotes": 14,
+          "inline_link_citations": 0
+        }
+      },
+      {
+        "name": "no_negative_signals",
+        "label": "No Negative Signals",
+        "detected": false,
+        "score": 5,
+        "max_score": 5,
+        "impact": "-15%",
+        "details": {
+          "cta_count": 0,
+          "is_thin_content": false,
+          "has_author": true,
+          "repeated_phrases": 0,
+          "total_penalties": 0
+        }
+      },
+      {
+        "name": "comparison_content",
+        "label": "Comparison Content",
+        "detected": true,
+        "score": 2,
+        "max_score": 4,
+        "impact": "+10%",
+        "details": {
+          "vs_headings": 0,
+          "pro_con_sections": 0,
+          "comparison_tables": 1,
+          "large_tables": 1
+        }
+      },
+      {
+        "name": "eeat_signals",
+        "label": "E-E-A-T Signals",
+        "detected": false,
+        "score": 2,
+        "max_score": 7,
+        "impact": "+15%",
+        "details": {
+          "trust_links": {
+            "privacy": false,
+            "terms": false,
+            "about": true,
+            "contact": false
+          },
+          "trust_link_count": 1,
+          "has_detailed_bio": false,
+          "has_structured_author": false,
+          "has_verified_author": false,
+          "is_https": true
+        }
+      },
+      {
+        "name": "no_content_decay",
+        "label": "No Content Decay",
+        "detected": false,
+        "score": 5,
+        "max_score": 5,
+        "impact": "-10%",
+        "details": {
+          "old_year_references": [],
+          "is_recently_modified": true,
+          "stale_update_patterns": 0,
+          "external_links_count": 9,
+          "total_penalties": 0
+        }
+      },
+      {
+        "name": "boilerplate_ratio",
+        "label": "Content-to-Boilerplate Ratio",
+        "detected": true,
+        "score": 4,
+        "max_score": 4,
+        "impact": "+8%",
+        "details": {
+          "content_length": 6475,
+          "total_length": 6744,
+          "ratio": 0.96,
+          "method": "main_tag"
+        }
+      },
+      {
+        "name": "nuance_signals",
+        "label": "Nuance/Honesty Signals",
+        "detected": false,
+        "score": 0,
+        "max_score": 3,
+        "impact": "+5%",
+        "details": {
+          "nuance_patterns": 0,
+          "nuance_headings": 0,
+          "total_signals": 0
+        }
+      },
+      {
+        "name": "snippet_ready",
+        "label": "Snippet-Ready Content",
+        "detected": true,
+        "score": 1,
+        "max_score": 4,
+        "impact": "+10%",
+        "details": {
+          "snippet_ready_sections": 2,
+          "total_headings": 20,
+          "ratio": 0.1
+        }
+      },
+      {
+        "name": "chunk_quotability",
+        "label": "Chunk Quotability",
+        "detected": false,
+        "score": 0,
+        "max_score": 4,
+        "impact": "+10%",
+        "details": {
+          "candidate_paragraphs": 0,
+          "quotable_paragraphs": 0,
+          "ratio": 0
+        }
+      },
+      {
+        "name": "blog_structure",
+        "label": "Blog Structure",
+        "detected": false,
+        "score": 0,
+        "max_score": 4,
+        "impact": "+8%",
+        "details": {
+          "has_article_schema": false
+        }
+      },
+      {
+        "name": "shopping_readiness",
+        "label": "AI Shopping Readiness",
+        "detected": false,
+        "score": 0,
+        "max_score": 3,
+        "impact": "+8%",
+        "details": {
+          "has_product_schema": false
+        }
+      },
+      {
+        "name": "chatgpt_shopping",
+        "label": "ChatGPT Shopping Feed",
+        "detected": false,
+        "score": 0,
+        "max_score": 3,
+        "impact": "+8%",
+        "details": {
+          "has_product_schema": false
+        }
+      },
+      {
+        "name": "voice_search_ready",
+        "label": "Voice/Conversational Search",
+        "detected": true,
+        "score": 1,
+        "max_score": 3,
+        "impact": "+5%",
+        "details": {
+          "question_headings": 0,
+          "concise_answers": 0,
+          "has_speakable_schema": true
+        }
+      },
+      {
+        "name": "multi_platform",
+        "label": "Multi-Platform Presence",
+        "detected": true,
+        "score": 2,
+        "max_score": 4,
+        "impact": "+10%",
+        "details": {
+          "platforms_found": [
+            "Facebook",
+            "LinkedIn",
+            "Twitter/X"
+          ],
+          "platform_count": 3
+        }
+      },
+      {
+        "name": "entity_disambiguation",
+        "label": "Entity Disambiguation",
+        "detected": true,
+        "score": 2,
+        "max_score": 3,
+        "impact": "+8%",
+        "details": {
+          "names_found": [
+            "canton signals",
+            "canton signals",
+            "canton signals",
+            "canton signals",
+            "canton signals",
+            "canton signals"
+          ],
+          "names_consistent": true,
+          "sameas_count": 4
+        }
+      },
+      {
+        "name": "first_party_data",
+        "label": "First-Party Data",
+        "detected": false,
+        "score": 0,
+        "max_score": 4,
+        "impact": "+12%",
+        "details": {
+          "first_party_patterns": 0,
+          "own_data_signals": 0,
+          "has_methodology_section": false
+        }
+      },
+      {
+        "name": "no_stale_data",
+        "label": "No Stale Data",
+        "detected": false,
+        "score": 4,
+        "max_score": 4,
+        "impact": "-10%",
+        "details": {
+          "old_copyright_in_footer": false,
+          "stale_year_references": [],
+          "penalties": 0
+        }
+      },
+      {
+        "name": "social_proof",
+        "label": "Social Proof",
+        "detected": true,
+        "score": 1,
+        "max_score": 3,
+        "impact": "+8%",
+        "details": {
+          "has_testimonial": true,
+          "has_aggregate_rating": false,
+          "has_trust_badges": false
+        }
+      },
+      {
+        "name": "accessibility_signals",
+        "label": "Accessibility Signals",
+        "detected": true,
+        "score": 2,
+        "max_score": 3,
+        "impact": "+5%",
+        "details": {
+          "semantic_tags": [
+            "footer",
+            "header",
+            "main",
+            "nav"
+          ],
+          "aria_landmarks": [],
+          "has_skip_link": true
+        }
+      },
+      {
+        "name": "conversion_funnel",
+        "label": "AI Conversion Funnel",
+        "detected": true,
+        "score": 1,
+        "max_score": 3,
+        "impact": "+8%",
+        "details": {
+          "has_cta": false,
+          "has_pricing_link": false,
+          "has_contact": true
+        }
+      },
+      {
+        "name": "temporal_coherence",
+        "label": "Temporal Signal Coherence",
+        "detected": true,
+        "score": 4,
+        "max_score": 4,
+        "impact": "+8%",
+        "details": {
+          "dates_found": {
+            "schema_dateModified": "2026-12-06T00:00:00+00:00",
+            "visible_updated_0": "2026-12-06T00:00:00+00:00"
+          },
+          "date_count": 2,
+          "max_diff_days": 0,
+          "is_coherent": true,
+          "is_incoherent": false
+        }
+      },
+      {
+        "name": "anchor_text_quality",
+        "label": "Anchor Text Quality",
+        "detected": true,
+        "score": 3,
+        "max_score": 3,
+        "impact": "+5%",
+        "details": {
+          "total_internal_links": 27,
+          "generic_count": 0,
+          "descriptive_count": 27,
+          "descriptive_ratio": 1
+        }
+      },
+      {
+        "name": "international_geo",
+        "label": "International GEO",
+        "detected": true,
+        "score": 2,
+        "max_score": 3,
+        "impact": "+5%",
+        "details": {
+          "html_lang": "en",
+          "hreflang_count": 2,
+          "hreflang_langs": [
+            "en",
+            "x-default"
+          ],
+          "schema_inLanguage": "en",
+          "is_multilingual": true
+        }
+      },
+      {
+        "name": "crawl_budget",
+        "label": "AI Crawl Budget",
+        "detected": true,
+        "score": 3,
+        "max_score": 3,
+        "impact": "+5%",
+        "details": {
+          "has_noindex": false,
+          "has_nofollow": false,
+          "has_sitemap_link": true,
+          "penalties": []
+        }
+      },
+      {
+        "name": "answer_capsule",
+        "label": "Answer Capsule Detection",
+        "detected": false,
+        "score": 0,
+        "max_score": 4,
+        "impact": "+12%",
+        "details": {
+          "capsule_count": 0,
+          "total_candidates": 7,
+          "ratio": 0
+        }
+      },
+      {
+        "name": "token_efficiency",
+        "label": "Token Efficiency",
+        "detected": true,
+        "score": 3,
+        "max_score": 3,
+        "impact": "+8%",
+        "details": {
+          "total_words": 992,
+          "content_words": 949,
+          "noise_words": 43,
+          "ratio": 0.96
+        }
+      },
+      {
+        "name": "entity_resolution",
+        "label": "Entity Resolution Friendliness",
+        "detected": true,
+        "score": 4,
+        "max_score": 4,
+        "impact": "+10%",
+        "details": {
+          "has_schema_entity": true,
+          "has_sameas": true,
+          "has_definition": false,
+          "entity_types": [
+            "Organization",
+            "WebSite",
+            "WebPage",
+            "WebApplication"
+          ]
+        }
+      },
+      {
+        "name": "kg_density",
+        "label": "Knowledge Graph Density",
+        "detected": true,
+        "score": 3,
+        "max_score": 4,
+        "impact": "+10%",
+        "details": {
+          "relation_count": 6,
+          "density_per_500w": 3.2,
+          "schema_relations": 7,
+          "word_count": 947
+        }
+      },
+      {
+        "name": "retrieval_triggers",
+        "label": "Retrieval Trigger Patterns",
+        "detected": true,
+        "score": 3,
+        "max_score": 4,
+        "impact": "+10%",
+        "details": {
+          "trigger_count": 8,
+          "unique_triggers": 6,
+          "density_per_500w": 4.2,
+          "question_headings": 0
+        }
+      }
+    ],
+    "total_score": 61,
+    "grade": "foundation",
+    "top_improvements": [
+      "Write self-contained paragraphs of 50-150 words with numeric data (+23%)",
+      "Add author bio with credentials and assertive tone (+16%)",
+      "Add privacy policy, terms, about page, and contact links for E-E-A-T trust (+15%)"
+    ],
+    "raw_score": 128,
+    "max_possible": 210
+  },
+  "extra_checks": {},
+  "signals": {
+    "has_lang": true,
+    "lang_value": "en",
+    "has_rss": true,
+    "rss_url": "https://canton.w3ai.io/rss.xml",
+    "has_freshness": true,
+    "freshness_date": "2026-12-06"
+  },
+  "ai_discovery": {
+    "has_well_known_ai": false,
+    "has_summary": true,
+    "has_faq": true,
+    "has_service": true,
+    "summary_valid": true,
+    "faq_count": 0,
+    "endpoints_found": 3,
+    "has_webmcp_declaration": false,
+    "webmcp_declared_tool_count": 0
+  },
+  "score_breakdown": {
+    "robots": 18,
+    "llms": 14,
+    "schema": 13,
+    "meta": 14,
+    "content": 12,
+    "signals": 6,
+    "ai_discovery": 4,
+    "brand_entity": 8,
+    "negative_penalty": -1
+  },
+  "error": null,
+  "cdn_check": {
+    "checked": true,
+    "browser_status": 200,
+    "browser_content_length": 44259,
+    "bot_results": [
+      {
+        "bot": "GPTBot",
+        "status": 200,
+        "content_length": 44259,
+        "blocked": false,
+        "challenge_detected": false
+      },
+      {
+        "bot": "OAI-SearchBot",
+        "status": 200,
+        "content_length": 44259,
+        "blocked": false,
+        "challenge_detected": false
+      },
+      {
+        "bot": "PerplexityBot",
+        "status": 200,
+        "content_length": 44259,
+        "blocked": false,
+        "challenge_detected": false
+      },
+      {
+        "bot": "Claude-SearchBot",
+        "status": 200,
+        "content_length": 44259,
+        "blocked": false,
+        "challenge_detected": false
+      },
+      {
+        "bot": "Googlebot",
+        "status": 200,
+        "content_length": 44259,
+        "blocked": false,
+        "challenge_detected": false
+      },
+      {
+        "bot": "Applebot",
+        "status": 200,
+        "content_length": 44259,
+        "blocked": false,
+        "challenge_detected": false
+      }
+    ],
+    "any_blocked": false,
+    "cdn_detected": "vercel",
+    "cdn_headers": {
+      "x-vercel-id": "iad1::iad1::s5nhj-1796546669398-4d37e15ded36",
+      "server": "Vercel"
+    },
+    "error": ""
+  },
+  "js_rendering": {
+    "checked": true,
+    "raw_word_count": 990,
+    "raw_heading_count": 21,
+    "has_empty_root": false,
+    "has_noscript_content": false,
+    "framework_detected": "",
+    "js_dependent": false,
+    "details": "990 words and 21 headings found in raw HTML. Content is accessible without JavaScript."
+  },
+  "brand_entity": {
+    "brand_name_consistent": true,
+    "names_found": [
+      "Canton Signals",
+      "Canton Signals",
+      "Canton Signals",
+      "Canton Signals",
+      "Canton Signals",
+      "Canton Signals"
+    ],
+    "primary_name": "Canton Signals",
+    "schema_desc_matches_meta": true,
+    "kg_pillar_count": 1,
+    "kg_pillar_urls": [
+      "https://www.linkedin.com/company/infinitimarkets/"
+    ],
+    "has_wikipedia": false,
+    "has_wikidata": false,
+    "has_linkedin": true,
+    "has_crunchbase": false,
+    "has_about_link": true,
+    "has_contact_info": true,
+    "has_geo_schema": false,
+    "has_hreflang": true,
+    "hreflang_count": 2,
+    "faq_depth": 5,
+    "has_recent_articles": false
+  },
+  "webmcp": {
+    "checked": true,
+    "has_register_tool": false,
+    "has_tool_attributes": true,
+    "tool_count": 1,
+    "has_webmcp_declaration": false,
+    "declared_tool_count": 0,
+    "has_potential_action": true,
+    "potential_actions": [
+      "SearchAction"
+    ],
+    "has_labeled_forms": false,
+    "labeled_forms_count": 0,
+    "has_embedded_form_provider": false,
+    "has_openapi": true,
+    "agent_ready": true,
+    "readiness_level": "advanced"
+  },
+  "multimodal": {
+    "checked": true,
+    "total_images": 2,
+    "images_with_alt": 2,
+    "alt_coverage": 1,
+    "caption_count": 0,
+    "has_video": false,
+    "video_count": 0,
+    "has_video_schema": false,
+    "has_video_captions": false,
+    "has_audio": false,
+    "has_audio_schema": false,
+    "has_transcript": false,
+    "readiness_level": "good"
+  },
+  "negative_signals": {
+    "checked": true,
+    "cta_density_high": false,
+    "cta_count": 0,
+    "has_popup_signals": false,
+    "popup_indicators": [],
+    "is_thin_content": false,
+    "broken_links_count": 0,
+    "has_broken_links": false,
+    "has_keyword_stuffing": true,
+    "stuffed_word": "canton",
+    "stuffed_density": 5.1,
+    "has_author_signal": true,
+    "boilerplate_ratio": 0.04,
+    "boilerplate_high": false,
+    "has_mixed_signals": false,
+    "mixed_signal_detail": "",
+    "signals_found": 1,
+    "severity": "low"
+  },
+  "prompt_injection": {
+    "checked": true,
+    "hidden_text_found": false,
+    "hidden_text_count": 0,
+    "hidden_text_samples": [],
+    "invisible_unicode_found": false,
+    "invisible_unicode_count": 0,
+    "llm_instruction_found": false,
+    "llm_instruction_count": 0,
+    "llm_instruction_samples": [],
+    "html_comment_injection_found": false,
+    "html_comment_injection_count": 0,
+    "html_comment_samples": [],
+    "monochrome_text_found": false,
+    "monochrome_text_count": 0,
+    "microfont_found": false,
+    "microfont_count": 0,
+    "data_attr_injection_found": false,
+    "data_attr_injection_count": 0,
+    "data_attr_samples": [],
+    "aria_hidden_injection_found": false,
+    "aria_hidden_injection_count": 0,
+    "aria_hidden_samples": [],
+    "ugc_surface_found": false,
+    "ugc_surface_samples": [],
+    "ugc_injection_risk": false,
+    "patterns_found": 0,
+    "severity": "clean",
+    "risk_level": "none"
+  },
+  "trust_stack": {
+    "checked": true,
+    "technical": {
+      "name": "technical",
+      "label": "Technical Trust",
+      "score": 5,
+      "max_score": 5,
+      "signals_found": [
+        "HTTPS",
+        "HSTS",
+        "CSP",
+        "X-Frame-Options"
+      ],
+      "signals_missing": [],
+      "details": {}
+    },
+    "identity": {
+      "name": "identity",
+      "label": "Identity Trust",
+      "score": 5,
+      "max_score": 5,
+      "signals_found": [
+        "Brand name consistent",
+        "About page",
+        "Contact info",
+        "Organization schema",
+        "Author identified"
+      ],
+      "signals_missing": [],
+      "details": {}
+    },
+    "social": {
+      "name": "social",
+      "label": "Social Trust",
+      "score": 5,
+      "max_score": 5,
+      "signals_found": [
+        "sameAs links (4)",
+        "Multiple sameAs (3+)",
+        "KG pillars (1/4)",
+        "Reviews/testimonials",
+        "Social profiles (linkedin.com, x.com, facebook.com)"
+      ],
+      "signals_missing": [],
+      "details": {}
+    },
+    "academic": {
+      "name": "academic",
+      "label": "Academic Trust",
+      "score": 4,
+      "max_score": 5,
+      "signals_found": [
+        "Numbers cited (11)",
+        "External sources (6 non-social links)",
+        "References section",
+        "Original statistics (2 patterns)"
+      ],
+      "signals_missing": [
+        "No links to authoritative sources (DOI, PubMed, Scholar)"
+      ],
+      "details": {
+        "authoritative_domains": [],
+        "statistics_count": 2,
+        "numbers_count": 11
+      }
+    },
+    "consistency": {
+      "name": "consistency",
+      "label": "Consistency Trust",
+      "score": 5,
+      "max_score": 5,
+      "signals_found": [
+        "Brand name consistent across title/H1/schema",
+        "No mixed signals",
+        "Schema description matches meta",
+        "dateModified present"
+      ],
+      "signals_missing": [],
+      "details": {}
+    },
+    "composite_score": 24,
+    "grade": "A",
+    "trust_level": "excellent"
+  },
+  "audit_duration_ms": 4263,
+  "rag_chunk": {
+    "checked": true,
+    "total_sections": 21,
+    "sections_in_range": 0,
+    "avg_section_words": 55.5,
+    "has_definition_opening": false,
+    "heading_as_boundary_ratio": 1,
+    "anchor_sentences": 37,
+    "chunk_readiness_score": 53
+  },
+  "embedding_proximity": {
+    "checked": true,
+    "skipped_reason": "sentence-transformers not installed (pip install geo-optimizer-skill[embedding])",
+    "model_name": "",
+    "query_scores": [],
+    "avg_similarity": 0,
+    "top_similarity": 0,
+    "retrievable_chunks": 0,
+    "total_chunks": 0
+  },
+  "content_decay": {
+    "checked": true,
+    "signals": [
+      {
+        "decay_type": "temporal",
+        "text": "Homepage updated December 6, 2026 Why it matters The most impor",
+        "estimated_stale_days": 365,
+        "suggestion": "Use relative time or add dateModified schema for freshness signals"
+      },
+      {
+        "decay_type": "temporal",
+        "text": "research Get a free API key © 2026 Canton Signals · Owned and pu",
+        "estimated_stale_days": 365,
+        "suggestion": "Use relative time or add dateModified schema for freshness signals"
+      }
+    ],
+    "earliest_decay_days": 365,
+    "decay_risk": "medium",
+    "evergreen_score": 84
+  },
+  "platform_citation": {
+    "checked": true,
+    "platforms": [
+      {
+        "platform": "chatgpt",
+        "score": 80,
+        "strengths": [
+          "GPTBot allowed in robots.txt",
+          "llms.txt present",
+          "FAQ schema present",
+          "Well-structured content",
+          "Citability score 61/100",
+          "Organization schema present"
+        ],
+        "recommendations": []
+      },
+      {
+        "platform": "perplexity",
+        "score": 87,
+        "strengths": [
+          "PerplexityBot allowed",
+          "llms.txt with links",
+          "Content freshness signals present",
+          "Substantial content depth",
+          "External links for source diversity",
+          "RSS feed available"
+        ],
+        "recommendations": []
+      },
+      {
+        "platform": "google_ai",
+        "score": 90,
+        "strengths": [
+          "Google-Extended allowed",
+          "Complete meta tags",
+          "Open Graph tags present",
+          "Citability score 61/100",
+          "Quality content structure",
+          "Content freshness signals present",
+          "Content available without JS (SSR-safe)",
+          "Descriptive image alt text",
+          "sameAs links for authority signals"
+        ],
+        "recommendations": [
+          "Add more schema types for richer structured data"
+        ]
+      }
+    ]
+  },
+  "brand_sentiment": {
+    "checked": false,
+    "skipped_reason": null,
+    "brand": "",
+    "overall_score": 0,
+    "sentiment": "unknown",
+    "positive_phrases": [],
+    "negative_phrases": [],
+    "recommendation_strength": "",
+    "llm_provider": "",
+    "llm_model": "",
+    "raw_response": ""
+  },
+  "context_window": {
+    "checked": true,
+    "total_words": 990,
+    "total_tokens_estimate": 1287,
+    "front_loaded_ratio": 0.22,
+    "key_info_tokens": 702,
+    "filler_ratio": 0,
+    "optimal_for": [
+      "perplexity",
+      "chatgpt",
+      "claude"
+    ],
+    "truncation_risk": "low",
+    "context_efficiency_score": 70
+  },
+  "instruction_readiness": {
+    "checked": true,
+    "labeled_buttons": 18,
+    "unlabeled_buttons": 0,
+    "action_clarity_score": 100,
+    "total_inputs": 0,
+    "labeled_inputs": 0,
+    "typed_inputs": 0,
+    "form_readability_score": 100,
+    "nav_links": 46,
+    "stateful_urls": true,
+    "has_aria_live": false,
+    "has_error_roles": false,
+    "readiness_score": 75,
+    "readiness_level": "ready"
+  },
+  "intent_mapping": {
+    "checked": true,
+    "intents_found": [
+      "informational",
+      "navigational",
+      "transactional",
+      "commercial"
+    ],
+    "intents_missing": [],
+    "intent_details": {
+      "informational": {
+        "coverage_score": 70,
+        "signals_found": [
+          "explained",
+          "what is"
+        ],
+        "signals_count": 2,
+        "schema_matched": true,
+        "has_relevant_schema": true
+      },
+      "navigational": {
+        "coverage_score": 72,
+        "signals_found": [
+          "account",
+          "privacy",
+          "homepage",
+          "terms",
+          "profile"
+        ],
+        "signals_count": 5,
+        "schema_matched": true,
+        "has_relevant_schema": true
+      },
+      "transactional": {
+        "coverage_score": 50,
+        "signals_found": [
+          "download"
+        ],
+        "signals_count": 1,
+        "schema_matched": true,
+        "has_relevant_schema": true
+      },
+      "commercial": {
+        "coverage_score": 84,
+        "signals_found": [
+          "best",
+          "compare"
+        ],
+        "signals_count": 2,
+        "schema_matched": true,
+        "has_relevant_schema": true
+      }
+    },
+    "score": 69,
+    "band": "foundation",
+    "ai_ready_count": 4,
+    "ai_unready_count": 0,
+    "total_intents_found": 4,
+    "total_intents_missing": 0,
+    "primary_intent": "commercial",
+    "gap_summary": "high coverage (dominance on commercial): serves comparison/commercial queries, informational queries, brand/navigational queries, transactional queries.",
+    "recommendations": [],
+    "radar_data": [
+      {
+        "axis": "informational",
+        "value": 70
+      },
+      {
+        "axis": "navigational",
+        "value": 72
+      },
+      {
+        "axis": "transactional",
+        "value": 50
+      },
+      {
+        "axis": "commercial",
+        "value": 84
+      }
+    ],
+    "prompt_library_intents": {
+      "discovery": "informational",
+      "how_to": "informational",
+      "comparison": "commercial",
+      "alternative": "commercial",
+      "recommendation": "transactional"
+    }
+  },
+  "hallucination_bait": {
+    "checked": true,
+    "total_baits": 2,
+    "severity": "low",
+    "unsourced_stats": 2,
+    "absolute_claims": 0,
+    "speculative_statements": 0,
+    "vague_ranges": 0,
+    "ai_generated_signals": 0,
+    "self_citations": 0,
+    "missing_units": 0,
+    "medical_claims": 0,
+    "unsourced_stats_samples": [
+      "erence basket that holds Canton Coin at 50% and screened Canton ecosystem tokens at",
+      "ed Canton ecosystem tokens at the other 50%. Primary sources Canton Network technic"
+    ],
+    "absolute_claims_samples": [],
+    "speculative_samples": [],
+    "vague_range_samples": [],
+    "ai_generated_samples": [],
+    "self_citation_samples": [],
+    "missing_units_samples": [],
+    "medical_claim_samples": [],
+    "details": [
+      "2 unsourced statistic(s) — add citations"
+    ]
+  }
+}
