@@ -1,173 +1,204 @@
 import { useMemo, useState } from "react";
-import { AlertTriangle, ArrowRight, Bot, Check, Download, ExternalLink, FileCheck2, Globe2, Search, ShieldCheck } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import {
   filterWebAuditPages,
   HOMEPAGE_GEO_AUDIT,
   WEB_AUDIT,
   webAuditCategories,
   webAuditChecks,
-  webAuditDate,
   webAuditIssues,
   webAuditPagePath,
+  type WebAuditIssue,
 } from "./web-audit-data";
 import "./web-audit.css";
 
-const VIEWS = ["Overview", "Pages", "Checks", "Issues"] as const;
-type View = (typeof VIEWS)[number];
+const TABS = ["Overview", "Technical audit", "Priority fixes", "Page reports"] as const;
+type Tab = (typeof TABS)[number];
 
-function ScoreRing({ score, label, small = false }: { score: number; label: string; small?: boolean }) {
-  const radius = 52;
-  const circumference = 2 * Math.PI * radius;
-  const value = Math.max(0, Math.min(100, score));
-  return <div className={`wa-score-ring${small ? " small" : ""}`}>
-    <svg viewBox="0 0 120 120" role="img" aria-label={`${label}: ${score} out of 100`}>
-      <circle className="wa-score-track" cx="60" cy="60" r={radius} />
-      <circle className="wa-score-value" cx="60" cy="60" r={radius} strokeDasharray={`${(value / 100) * circumference} ${circumference}`} />
-    </svg>
-    <div><strong>{score}</strong><span>{label}</span></div>
-  </div>;
+const day = (value: string) => new Date(/(?:Z|[+-]\d\d:\d\d)$/.test(value) ? value : `${value}Z`)
+  .toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
+
+function Ring({ value, size = 44 }: { value: number; size?: number }) {
+  const c = 2 * Math.PI * 16;
+  return <span className="ring" style={{ "--s": `${size}px` } as React.CSSProperties}>
+    <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16" className="t" /><circle cx="20" cy="20" r="16" className="v" strokeDasharray={`${(value / 100) * c} ${c}`} /></svg>{value}
+  </span>;
 }
 
-function Meter({ value }: { value: number }) {
-  return <div className="wa-meter" aria-hidden="true"><i style={{ width: `${Math.max(0, Math.min(100, value))}%` }} /></div>;
+function Gauge({ value }: { value: number }) {
+  const len = Math.PI * 90;
+  return <div className="gauge"><svg viewBox="0 0 220 130" role="img" aria-label={`Site audit score ${value} of 100`}>
+    <path d="M20 115 A90 90 0 0 1 200 115" className="t" /><path d="M20 115 A90 90 0 0 1 200 115" className="v" strokeDasharray={`${(value / 100) * len} ${len}`} />
+    <text x="110" y="108" textAnchor="middle" className="n">{value}</text></svg></div>;
 }
 
 function download(name: string, body: string, type: string) {
   const url = URL.createObjectURL(new Blob([body], { type }));
-  const anchor = document.createElement("a");
-  anchor.href = url;
-  anchor.download = name;
-  document.body.appendChild(anchor);
-  anchor.click();
-  anchor.remove();
+  const a = Object.assign(document.createElement("a"), { href: url, download: name });
+  document.body.appendChild(a); a.click(); a.remove();
   window.setTimeout(() => URL.revokeObjectURL(url), 30_000);
 }
 
 function exportPagesCsv() {
-  const quote = (value: unknown) => `"${String(value ?? "").replaceAll('"', '""')}"`;
-  const rows = [
-    ["URL", "Final URL", "HTTP status", "Score", "Grade", ...Object.keys(WEB_AUDIT.pages[0]?.scores ?? {})],
-    ...WEB_AUDIT.pages.map((page) => [page.url, page.redirected_url, page.status, page.score, page.grade, ...Object.values(page.scores)]),
-  ];
-  download("canton-signals-web-audit-pages-2026-12-14.csv", rows.map((row) => row.map(quote).join(",")).join("\n"), "text/csv;charset=utf-8");
+  const q = (v: unknown) => `"${String(v ?? "").replaceAll('"', '""')}"`;
+  const rows = [["URL", "Final URL", "HTTP status", "Score", "Grade", ...Object.keys(WEB_AUDIT.pages[0]?.scores ?? {})],
+    ...WEB_AUDIT.pages.map((p) => [p.url, p.redirected_url, p.status, p.score, p.grade, ...Object.values(p.scores)])];
+  download("canton-signals-web-audit-pages-2026-12-14.csv", rows.map((r) => r.map(q).join(",")).join("\n"), "text/csv;charset=utf-8");
+}
+
+const issuesByPage = (() => {
+  const m = new Map<string, number>();
+  for (const i of webAuditIssues) for (const u of i.pages) m.set(u, (m.get(u) ?? 0) + 1);
+  return m;
+})();
+
+const BOT_LABEL: Record<string, string> = {
+  "OAI-SearchBot": "ChatGPT", "ChatGPT-User": "ChatGPT", GPTBot: "ChatGPT", "Claude-SearchBot": "Claude", "Claude-User": "Claude",
+  ClaudeBot: "Claude", PerplexityBot: "Perplexity", "Perplexity-User": "Perplexity", bingbot: "Copilot", CCBot: "Common Crawl",
+  "Google-Extended": "Gemini", "Applebot-Extended": "Apple", "meta-externalagent": "Meta AI", Bytespider: "ByteDance",
+};
+const group = (o: Record<string, boolean>) => ({ names: Object.keys(o).map((k) => BOT_LABEL[k] ?? k), ok: Object.values(o).filter(Boolean).length, all: Object.keys(o).length });
+
+function IssueRow({ issue, n }: { issue: WebAuditIssue; n?: number }) {
+  return <details className="issue">
+    <summary>{n != null && <span className="count">{n}</span>}<i className={`dot ${issue.priority}`} /><b>{issue.issue}</b><span className="cat">{issue.category.replaceAll("_", " ")}</span>
+      <span className="n"><span className={`chip ${issue.priority}`}>{issue.priority[0]!.toUpperCase() + issue.priority.slice(1)}</span><span className="chip">{issue.pages_affected} pages</span></span></summary>
+    <div className="in">
+      <div className="why">
+        <div><p className="h4">What it is</p><p>{issue.issue_description ?? issue.where ?? "Reported by the audit."}</p></div>
+        <div><p className="h4">How to fix</p><p>{issue.how_to_fix.join(" ")}</p></div>
+        <div><p className="h4">Why it matters</p><p>{issue.impact ?? (issue.priority === "advisory" ? "Advisory; does not move the score." : "Counts toward the site audit score.")}</p></div>
+      </div>
+      {issue.pages.length > 0 && <div><p className="h4">Affected pages</p><div className="paths">{issue.pages.map((u) => <a className="path" key={u} href={u} target="_blank" rel="noreferrer" title={u}>{webAuditPagePath(u)}</a>)}</div></div>}
+    </div>
+  </details>;
 }
 
 export function WebAudit() {
-  const [view, setView] = useState<View>("Overview");
-  const [pageQuery, setPageQuery] = useState("");
-  const [pageScore, setPageScore] = useState("all");
-  const [pageSort, setPageSort] = useState("path");
-  const [selectedUrl, setSelectedUrl] = useState<string | null>(null);
-  const [checkCategory, setCheckCategory] = useState("all");
-  const [checkState, setCheckState] = useState("all");
-  const [issueFilter, setIssueFilter] = useState("all");
+  const [tab, setTab] = useState<Tab>("Overview");
+  const [query, setQuery] = useState("");
+  const [score, setScore] = useState("all");
+  const [sort, setSort] = useState("score-asc");
+  const [sev, setSev] = useState("all");
 
-  const pages = useMemo(() => filterWebAuditPages(pageQuery, pageScore, pageSort), [pageQuery, pageScore, pageSort]);
-  const checks = webAuditChecks.filter((check) =>
-    (checkCategory === "all" || check.categoryKey === checkCategory) && (checkState === "all" || check.state === checkState));
-  const issues = webAuditIssues.filter((issue) =>
-    issueFilter === "all" || (issueFilter === "advisory" ? issue.priority === "advisory" : issue.priority !== "advisory"));
-  const selectedPage = WEB_AUDIT.pages.find((page) => page.url === selectedUrl);
-  const fixesAvailable = Object.values(WEB_AUDIT.summary.fixes_by_priority).reduce((sum, count) => sum + count, 0);
-  const generated = webAuditDate(WEB_AUDIT.meta.generated_at);
-  const geoGenerated = webAuditDate(HOMEPAGE_GEO_AUDIT.timestamp);
+  const S = WEB_AUDIT.summary, D = WEB_AUDIT.domain, host = new URL(WEB_AUDIT.meta.domain).host;
+  const run = day(WEB_AUDIT.meta.generated_at);
+  const scored = webAuditIssues.filter((i) => i.priority !== "advisory");
+  const advisory = webAuditIssues.length - scored.length;
+  const ix = webAuditCategories.find((c) => c.key === "indexability");
+  const ai = webAuditCategories.find((c) => c.key === "ai_readiness");
+  const aiCrawl = WEB_AUDIT.categories as Record<string, { avg_score?: number; weight?: number }>;
+  const pages = useMemo(() => filterWebAuditPages(query, score, sort), [query, score, sort]);
+  const lowest = useMemo(() => filterWebAuditPages("", "all", "score-asc").slice(0, 5), []);
+  const shownIssues = webAuditIssues.filter((i) => sev === "all" || i.priority === sev);
+  const searchG = group(D.ai_access.search_bots), fetchG = group(D.ai_access.user_fetchers), trainG = group(D.ai_access.training_bots);
+  const cloak = D.ai_access.cloaking;
 
-  const openChecks = (category: string) => {
-    setCheckCategory(category);
-    setCheckState("all");
-    setView("Checks");
-  };
+  const pageTable = (rows: typeof pages) => <div className="scroll"><table><thead><tr><th>Grade</th><th>URL</th><th>Final address</th><th className="num">Status</th><th className="num">Score</th><th className="num">Issues</th></tr></thead>
+    <tbody>{rows.map((p) => <tr key={p.url}><td><span className={`grade ${p.grade}`}>{p.grade}</span></td>
+      <td className="p"><a href={p.url} target="_blank" rel="noreferrer" title={p.url}>{webAuditPagePath(p.url)}</a></td>
+      <td className="t">{p.redirected_url === p.url ? "—" : webAuditPagePath(p.redirected_url)}</td>
+      <td className="num">{p.status}</td><td className="num"><Ring value={p.score} size={34} /></td><td className="num">{issuesByPage.get(p.url) ?? 0}</td></tr>)}</tbody></table>
+    {!rows.length && <p className="note pad">No audited pages match these filters.</p>}</div>;
+
+  const categories = <div>{webAuditCategories.map((c) => <div className="cat" key={c.key}>
+    <div><b>{c.name}</b><small>{c.weight}% of the score{c.pagesOk == null ? " · whole site" : ` · ${c.pagesOk} passed, ${c.pagesWithIssues ?? 0} need fixes`}</small></div>
+    <div className="track"><i style={{ width: `${c.score}%` }} /></div><div className="v">{c.score}</div></div>)}</div>;
 
   return <div className="web-audit">
-    <section className="wa-hero" aria-labelledby="web-audit-title">
-      <div className="wa-hero-copy">
-        <span className="wa-eyebrow">Technical & on-page intelligence</span>
-        <h2 id="web-audit-title">Web Audit.</h2>
-        <p>A detailed crawl of Canton Signals covering indexability, metadata, structured data, security and AI readiness.</p>
-        <div className="wa-report-meta"><Globe2 /><span>{WEB_AUDIT.meta.domain}</span><span>·</span><span>{generated}</span></div>
-      </div>
-      <ScoreRing score={WEB_AUDIT.summary.avg_score} label={`Grade ${WEB_AUDIT.summary.grade}`} />
-      <div className="wa-hero-kpis">
-        <div><span>Pages analysed</span><strong>{WEB_AUDIT.meta.pages_analyzed}</strong><small>{WEB_AUDIT.coverage.urls_declared.toLocaleString("en-US")} sitemap URLs declared</small></div>
-        <div><span>Total issues</span><strong>{WEB_AUDIT.summary.total_issues}</strong><small>{WEB_AUDIT.summary.total_critical_issues} critical</small></div>
-        <div><span>Fixes available</span><strong>{fixesAvailable}</strong><small>Across scored and advisory items</small></div>
-        <div><span>Score range</span><strong>{WEB_AUDIT.summary.score_range.min}–{WEB_AUDIT.summary.score_range.max}</strong><small>All pages received grade A</small></div>
-      </div>
-    </section>
-
-    <div className="wa-report-bar">
-      <p><FileCheck2 /> Imported report · {generated}. This is a dated audit snapshot, not a live rescan.</p>
-      <div><Button variant="outline" size="sm" onClick={() => download("canton-signals-web-audit-2026-12-14.json", JSON.stringify(WEB_AUDIT, null, 2), "application/json")}><Download /> Report JSON</Button><Button variant="outline" size="sm" onClick={exportPagesCsv}><Download /> Pages CSV</Button></div>
+    <div className="hero">
+      <div className="eyebrow">Web Audit <span className="pill">Run {run}</span></div>
+      <h2 className="wa-title">{host}, audited.<em>What search engines and AI assistants can read on every page.</em></h2>
+      <p>A technical audit of the {WEB_AUDIT.meta.pages_analyzed} pages the crawl reached from {host}: indexability, AI access, page-level issues and the fixes in priority order. Figures are the tool's; this is an imported report, not a live rescan.</p>
     </div>
 
-    <nav className="wa-views" role="tablist" aria-label="Web Audit views">
-      {VIEWS.map((item) => <Button key={item} variant="ghost" role="tab" id={`web-audit-view-${item}`} aria-selected={view === item} aria-controls="web-audit-view-panel" onClick={() => setView(item)}>{item}{item === "Pages" && <span>{WEB_AUDIT.pages.length}</span>}{item === "Checks" && <span>{webAuditChecks.length}</span>}{item === "Issues" && <span>{webAuditIssues.length}</span>}</Button>)}
-    </nav>
+    <div className="kpis">
+      <div className="kpi"><small>Site audit score</small><b>{S.avg_score}</b><span>Of 100 · grade {S.grade}</span></div>
+      <div className="kpi"><small>Pages audited</small><b>{WEB_AUDIT.meta.pages_analyzed}</b><span>{WEB_AUDIT.coverage.urls_declared.toLocaleString("en-US")} sitemap URLs declared</span></div>
+      <div className="kpi"><small>Issue types</small><b>{S.total_issues}</b><span>{scored.length} scored, {advisory} advisory</span></div>
+      <div className="kpi"><small>Critical</small><b>{S.total_critical_issues}</b><span>{S.total_critical_issues ? "Needs attention" : "None found"}</span></div>
+    </div>
 
-    <div id="web-audit-view-panel" role="tabpanel" aria-labelledby={`web-audit-view-${view}`}>
-      {view === "Overview" && <div className="wa-view-stack">
-        <div className="wa-two-col">
-          <section className="wa-panel">
-            <div className="wa-panel-head"><div><span className="wa-kicker">Score breakdown</span><h3>Category performance</h3></div><span>{webAuditCategories.length} categories</span></div>
-            <div className="wa-category-list">{webAuditCategories.map((category) => <button key={category.key} onClick={() => openChecks(category.key)} className="wa-category-row">
-              <div><strong>{category.name}</strong><small>{category.covers}</small></div>
-              <div className="wa-category-score"><Meter value={category.score} /><b>{category.score}</b></div>
-              <span className="wa-category-pages">{category.pagesWithIssues ? `${category.pagesWithIssues} with issues` : category.pagesOk == null ? "Domain-wide" : "All pages OK"}</span>
-              <ArrowRight />
-            </button>)}</div>
-          </section>
-          <div className="wa-side-stack">
-            <section className="wa-panel">
-              <div className="wa-panel-head"><div><span className="wa-kicker">Domain health</span><h3>Crawl foundation</h3></div><ShieldCheck /></div>
-              <div className="wa-health-grid">
-                <div><span>HTTPS & security</span><strong>{WEB_AUDIT.domain.security.score}/100</strong><small>{Object.keys(WEB_AUDIT.domain.security.headers.present).length} protective headers found</small></div>
-                <div><span>Healthy pages</span><strong>{WEB_AUDIT.domain.site_health.healthy}/{WEB_AUDIT.domain.site_health.total_urls}</strong><small>{WEB_AUDIT.domain.site_health.errors} crawl errors</small></div>
-                <div><span>AI crawlers allowed</span><strong>{WEB_AUDIT.domain.ai_crawlability.allowed}/{WEB_AUDIT.domain.ai_crawlability.total_checked}</strong><small>{WEB_AUDIT.domain.ai_crawlability.blocked} blocked</small></div>
-                <div><span>robots.txt</span><strong>{WEB_AUDIT.domain.robots_txt.score}/100</strong><small>Sitemap declared · no crawl delay</small></div>
-              </div>
-            </section>
-            <section className="wa-panel">
-              <div className="wa-panel-head"><div><span className="wa-kicker">Potential score</span><h3>Path to 100</h3></div><strong className="wa-cap">Cap {WEB_AUDIT.summary.cap.value}</strong></div>
-              <div className="wa-ladder">{WEB_AUDIT.summary.ladder.map((step, index) => <div key={step.step}><span>{step.step}</span><Meter value={step.score} /><strong>{step.score}</strong>{index === WEB_AUDIT.summary.ladder.length - 1 && <small>+{step.score - WEB_AUDIT.summary.avg_score}</small>}</div>)}</div>
-              <p className="wa-note">Current cap: {WEB_AUDIT.summary.cap.reason}.</p>
-            </section>
+    <div className="tabs" role="tablist" aria-label="Web Audit views">{TABS.map((t) => <button key={t} type="button" role="tab" aria-selected={tab === t} onClick={() => setTab(t)}>{t}
+      {t === "Technical audit" && <span className={`count${S.total_critical_issues ? " hot" : ""}`}>{S.total_issues}</span>}
+      {t === "Page reports" && <span className="count">{WEB_AUDIT.pages.length}</span>}</button>)}</div>
+
+    {tab === "Overview" && <>
+      <section className="panel"><header><div><h3>Audit overview</h3></div><div className="meta">{run}
+        <button type="button" className="path" onClick={() => download("canton-signals-web-audit-2026-12-14.json", JSON.stringify(WEB_AUDIT, null, 2), "application/json")}>Report JSON</button>
+        <button type="button" className="path" onClick={exportPagesCsv}>Pages CSV</button></div></header>
+        <div className="cols">
+          <div><p className="lab">Site audit</p><Gauge value={S.avg_score} /><p className="dim">Excellent. Held at {S.cap.value} because of {S.cap.reason}. Fixing every scored item takes the site to {S.ladder.at(-1)?.score ?? 100}.</p></div>
+          <div><p className="lab">Domain health</p><div className="kv">
+            <div><span>HTTPS &amp; security<small>Protocol, headers, mixed content</small></span><b>{D.security.score}/100</b></div>
+            <div><span>robots.txt<small>Sitemap declared, no crawl delay</small></span><b>{D.robots_txt.score}/100</b></div>
+            <div><span>AI crawlers allowed<small>Bots checked against robots.txt</small></span><b>{D.ai_crawlability.allowed}/{D.ai_crawlability.total_checked}</b></div>
+            <div><span>llms.txt / llms-full.txt<small>Declared for AI</small></span><b>{D.site_files.llms_txt.found ? "Found" : "Missing"} / {D.site_files.llms_full_txt.found ? "Found" : "Missing"}</b></div></div></div>
+          <div><p className="lab">This audit</p><div className="kv">
+            <div><span>Total URLs</span><b>{D.site_health.total_urls}</b></div><div><span>Healthy URLs</span><b>{D.site_health.healthy}</b></div>
+            <div><span>Error pages</span><b>{D.site_health.errors}</b></div><div><span>Redirects</span><b>{D.site_health.redirects}</b></div>
+            <div><span>Total issues</span><b className={S.total_issues ? "bad" : ""}>{S.total_issues}</b></div><div><span>Critical issues</span><b className={S.total_critical_issues ? "bad" : ""}>{S.total_critical_issues}</b></div></div></div>
+        </div></section>
+
+      {ix && <section className="panel"><header><div><h3>Indexability</h3><p>Can Google open, accept and keep each page? A page that fails here cannot rank or be cited by AI.</p></div><div className="meta"><Ring value={ix.score} /> {ix.weight}% of the site audit score</div></header>
+        <div className="body"><p className="lab">{ix.checks.filter((c) => c.state === "pass").length}/{ix.checks.filter((c) => c.state !== "na").length} checks pass</p>
+          <div className="checks">{ix.checks.map((c) => <div key={c.check_id} className={c.state}><i className={`dot ${c.state}`} />{c.label}{c.state === "fail" && <span>{c.pages_affected} pages</span>}{c.state === "na" && <span>Not measured</span>}</div>)}</div>
+          <div className="split"><i className="pass" style={{ flex: ix.pagesOk ?? 0 }} /><i className="fail" style={{ flex: ix.pagesWithIssues ?? 0 }} /></div>
+          <p className="note">{ix.pagesOk} clean · {ix.pagesWithIssues} need fixes</p></div></section>}
+
+      <section className="panel"><header><div><h3>AI readiness</h3><p>Can ChatGPT, Claude, Perplexity and Copilot get in, and read your pages once they do?</p></div>
+        <div className="meta"><span><Ring value={aiCrawl.ai_crawlability?.avg_score ?? D.robots_txt.score} /> AI crawlability, {aiCrawl.ai_crawlability?.weight ?? 16}%</span>{ai && <span><Ring value={ai.score} /> AI readiness, {ai.weight}%</span>}</div></header>
+        <div className="body stack">
+          <div><p className="lab">Who can get in · {searchG.ok === searchG.all ? `All ${searchG.all} AI search engines can find you` : `${searchG.ok} of ${searchG.all} AI search engines can find you`}</p>
+            <div className="grid">
+              {[["Scored", "ok", "Finds you in search", "The AI searches the web to answer a question.", searchG, "can find you"],
+                ["Not scored", "advisory", "Opens a shared link", "A user pastes your URL into the chat.", fetchG, "can open links"],
+                ["Not scored · your call", "advisory", "Learns from your site", "Used to train future models. Does not affect answers.", trainG, "allowed to learn"]].map(([chip, cls, h, p, g, tail]) => {
+                const gg = g as typeof searchG;
+                return <div className="card" key={h as string}><span className={`chip ${cls}`}>{chip as string}</span><h4>{h as string}</h4><p>{p as string}</p><div className="who">{gg.names.map((n) => <span key={n}>{n}</span>)}</div><p>{gg.ok} of {gg.all} {tail as string}</p></div>;
+              })}
+            </div></div>
+          <div className="two">
+            <div className="card"><p className="lab">What AI sees on the pages · homepage comparison</p><div className="equal"><div><div className="big">{cloak.browser_words.toLocaleString("en-US")} words</div><small>a person sees</small></div><div className="good">Bot gets {Math.round(cloak.ratio * 100)}% of the text</div><div><div className="big">{cloak.bot_words.toLocaleString("en-US")} words</div><small>an AI bot sees</small></div></div>
+              <p>Declared for AI, not scored: {D.site_files.llms_txt.found ? "llms.txt found" : "No llms.txt"}, {D.site_files.llms_full_txt.found ? "llms-full.txt found" : "No llms-full.txt"}.</p></div>
+            <div className="card"><div className="kv">{(ai?.checks ?? []).map((c) => <div key={c.check_id}><span>{c.label}<small>{c.state === "na" ? "Not applicable" : "All pages"}</small></span><b>{c.state === "na" ? "n/a" : `${(c.applicable ?? 0) - c.pages_affected}/${c.applicable ?? 0}`}</b></div>)}</div></div>
           </div>
-        </div>
+          <div className="card"><div className="crawlhd"><Ring value={D.robots_txt.score} /><div><h4>Crawl readiness</h4><p>What robots.txt allows every crawler, search and AI alike.</p></div></div>
+            <div className="checks">{[["Site crawlable", !D.robots_txt.flags.blocks_entire_site], ["Resources accessible", !D.robots_txt.flags.blocks_resources], ["No crawl delay", !D.robots_txt.flags.has_crawl_delay], ["Sitemap found", D.robots_txt.flags.sitemap_found]].map(([l, ok]) => <div key={l as string} className={ok ? "pass" : "fail"}><i className={`dot ${ok ? "pass" : "fail"}`} />{l as string}</div>)}</div></div>
+        </div></section>
 
-        <section className="wa-panel">
-          <div className="wa-panel-head"><div><span className="wa-kicker">Next actions</span><h3>Priority recommendations</h3></div><Button variant="link" size="sm" onClick={() => setView("Issues")}>View all {webAuditIssues.length}<ArrowRight /></Button></div>
-          <div className="wa-recommendation-grid">{webAuditIssues.slice(0, 3).map((issue) => <article key={issue.issue} className="wa-recommendation"><div><span className={`wa-priority ${issue.priority}`}>{issue.priority}</span><span>{issue.pages_affected} pages</span></div><h4>{issue.issue}</h4><p>{issue.how_to_fix[0]}</p></article>)}</div>
-        </section>
+      <section className="panel"><header><div><h3>Top priority fixes</h3><p>Start here: the most score for the least work.</p></div><div className="meta"><button type="button" className="path" onClick={() => setTab("Priority fixes")}>View all</button></div></header>
+        <div>{webAuditIssues.slice(0, 3).map((i, n) => <div className="cat fix" key={i.issue}><span className="count">{n + 1}</span><div><b>{i.issue}</b> <span className={`chip ${i.priority}`}>{i.priority[0]!.toUpperCase() + i.priority.slice(1)}</span><small>{i.category.replaceAll("_", " ")} · {i.pages_affected} pages affected</small></div>
+          <span className={`chip ${i.priority === "advisory" ? "advisory" : "ok"}`}>{i.priority === "advisory" ? "No score change" : "Moves the score"}</span></div>)}</div>
+        <p className="note pad">{scored.length} scored · {advisory} advisory · {Math.max(0, webAuditIssues.length - 3)} more behind these</p></section>
 
-        <section className="wa-panel wa-geo-panel">
-          <div className="wa-geo-summary"><div><span className="wa-kicker">Separate homepage report</span><h3>GEO audit snapshot</h3><p>Generative Engine Optimization measures how readily AI systems can discover, understand and cite the homepage. It is separate from the 98/100 technical Web Audit.</p><div className="wa-report-meta"><Bot /><span>{geoGenerated}</span></div></div><ScoreRing small score={HOMEPAGE_GEO_AUDIT.score} label={HOMEPAGE_GEO_AUDIT.band} /></div>
-          <div className="wa-geo-details"><div className="wa-geo-stat"><span>Citability</span><strong>{HOMEPAGE_GEO_AUDIT.citability.total_score}/100</strong><small>Grade {HOMEPAGE_GEO_AUDIT.citability.grade}</small></div><div className="wa-geo-stat"><span>Content words</span><strong>{HOMEPAGE_GEO_AUDIT.content.word_count.toLocaleString("en-US")}</strong><small>{HOMEPAGE_GEO_AUDIT.content.heading_count} headings</small></div><div className="wa-geo-stat"><span>AI crawler access</span><strong>{HOMEPAGE_GEO_AUDIT.robots.bots_allowed.length} allowed</strong><small>{HOMEPAGE_GEO_AUDIT.robots.bots_blocked.length} blocked</small></div></div>
-          <div className="wa-geo-recs"><h4>Report recommendations</h4><ul>{HOMEPAGE_GEO_AUDIT.recommendations.map((recommendation) => <li key={recommendation}>{recommendation}</li>)}</ul></div>
-        </section>
-      </div>}
+      <section className="panel"><header><div><h3>Page reports</h3><p>Lowest-scoring pages first</p></div><div className="meta"><button type="button" className="path" onClick={() => setTab("Page reports")}>View all {WEB_AUDIT.pages.length}</button></div></header>{pageTable(lowest)}</section>
 
-      {view === "Pages" && <div className="wa-view-stack">
-        <div className="wa-toolbar">
-          <label className="wa-search"><Search /><input type="search" value={pageQuery} onChange={(event) => setPageQuery(event.target.value)} placeholder="Search audited URLs" aria-label="Search audited URLs" /></label>
-          <label><span>Score</span><select value={pageScore} onChange={(event) => setPageScore(event.target.value)}><option value="all">All scores</option><option value="perfect">100 only</option><option value="below">Below 100</option></select></label>
-          <label><span>Sort</span><select value={pageSort} onChange={(event) => setPageSort(event.target.value)}><option value="path">Page path</option><option value="score-asc">Lowest score</option><option value="score-desc">Highest score</option></select></label>
-          <span className="wa-result-count">{pages.length} of {WEB_AUDIT.pages.length} pages</span>
-        </div>
-        <section className="wa-panel wa-table-panel"><div className="wa-table-scroll"><table className="wa-table"><thead><tr><th>Audited page</th><th>Final address</th><th>Status</th><th>Grade</th><th className="r">Score</th><th><span className="sr-only">Open</span></th></tr></thead><tbody>{pages.map((page) => <tr key={page.url} className={selectedUrl === page.url ? "selected" : ""}><td><button className="wa-page-button" onClick={() => setSelectedUrl(selectedUrl === page.url ? null : page.url)}>{webAuditPagePath(page.url)}</button></td><td>{page.redirected_url === page.url ? <span className="wa-muted">Same address</span> : <span className="wa-final-url">{webAuditPagePath(page.redirected_url)}</span>}</td><td>{page.status}</td><td><span className="wa-grade">{page.grade}</span></td><td className="r"><strong>{page.score}</strong></td><td className="r"><a href={page.redirected_url} target="_blank" rel="noreferrer" aria-label={`Open ${webAuditPagePath(page.redirected_url)}`}><ExternalLink /></a></td></tr>)}</tbody></table>{!pages.length && <div className="wa-empty">No audited pages match these filters.</div>}</div></section>
-        {selectedPage && <section className="wa-panel wa-page-detail"><div className="wa-panel-head"><div><span className="wa-kicker">Page detail</span><h3>{webAuditPagePath(selectedPage.url)}</h3></div><Button variant="ghost" size="sm" onClick={() => setSelectedUrl(null)}>Close</Button></div><p className="wa-note">{selectedPage.url}{selectedPage.redirected_url !== selectedPage.url && <> · final address {selectedPage.redirected_url}</>}</p><div className="wa-page-scores">{Object.entries(selectedPage.scores).map(([key, score]) => <div key={key}><span>{webAuditCategories.find((category) => category.key === key)?.name ?? key}</span><Meter value={score ?? 0} /><strong>{score ?? "—"}</strong></div>)}</div></section>}
-      </div>}
+      <section className="panel"><header><div><h3>Category scores</h3><p>The categories and the share of the site audit score each one carries.</p></div><div className="meta"><button type="button" className="path" onClick={() => setTab("Technical audit")}>View all issues</button></div></header>{categories}</section>
 
-      {view === "Checks" && <div className="wa-view-stack">
-        <div className="wa-toolbar"><label><span>Category</span><select value={checkCategory} onChange={(event) => setCheckCategory(event.target.value)}><option value="all">All categories</option>{webAuditCategories.map((category) => <option key={category.key} value={category.key}>{category.name}</option>)}</select></label><label><span>Result</span><select value={checkState} onChange={(event) => setCheckState(event.target.value)}><option value="all">All results</option><option value="pass">Passed</option><option value="fail">Needs attention</option><option value="na">Not applicable</option></select></label><span className="wa-result-count">{checks.length} of {webAuditChecks.length} checks</span></div>
-        <div className="wa-check-grid">{checks.map((check) => <article className="wa-check" key={`${check.categoryKey}-${check.check_id}`}><div className="wa-check-head"><span className={`wa-check-state ${check.state}`}>{check.state === "pass" ? <Check /> : check.state === "fail" ? <AlertTriangle /> : "—"}{check.state === "pass" ? "Passed" : check.state === "fail" ? "Needs attention" : "Not applicable"}</span><span>{check.category}</span></div><h3>{check.label}</h3><p>{check.how}</p><div className="wa-check-foot"><span>{check.applicable ?? 0} applicable</span><span>{check.pages_affected} affected</span><span>{check.severity}</span></div>{check.state === "fail" && <p className="wa-fix"><strong>Fix:</strong> {check.fix}</p>}</article>)}</div>
-        {!checks.length && <div className="wa-empty">No checks match these filters.</div>}
-      </div>}
+      <div className="two mt">
+        <div className="card"><h4>Grade distribution</h4><div className="bars">{Object.entries(S.grade_distribution).map(([g, n]) => <div className="bar" key={g}><span>Grade {g}</span><i style={{ width: `${(n / S.pages_scored) * 100}%` }} /><span>{n}</span></div>)}</div><p>{S.pages_scored} pages graded.</p></div>
+        <div className="card"><h4>Homepage GEO snapshot</h4><div className="kv">
+          <div><span>GEO score<small>Separate report · {day(HOMEPAGE_GEO_AUDIT.timestamp)}</small></span><b>{HOMEPAGE_GEO_AUDIT.score}/100</b></div>
+          <div><span>Citability<small>Grade {HOMEPAGE_GEO_AUDIT.citability.grade}</small></span><b>{HOMEPAGE_GEO_AUDIT.citability.total_score}/100</b></div>
+          <div><span>AI crawlers allowed<small>From the GEO report</small></span><b>{HOMEPAGE_GEO_AUDIT.robots.bots_allowed.length}</b></div></div></div>
+      </div>
+    </>}
 
-      {view === "Issues" && <div className="wa-view-stack">
-        <div className="wa-toolbar"><div className="wa-segmented" role="group" aria-label="Filter recommendations">{[["all", "All"], ["scored", "Scored"], ["advisory", "Advisory"]].map(([key, label]) => <button key={key} aria-pressed={issueFilter === key} onClick={() => setIssueFilter(key ?? "all")}>{label}</button>)}</div><span className="wa-result-count">{issues.length} recommendations</span></div>
-        <div className="wa-issue-list">{issues.map((issue, index) => <details className="wa-issue" key={`${issue.priority}-${issue.issue}`} open={index === 0 && issueFilter !== "all"}><summary><div><span className={`wa-priority ${issue.priority}`}>{issue.priority}</span><span className="wa-issue-category">{issue.category.replaceAll("_", " ")}</span><h3>{issue.issue}</h3><p>{issue.issue_description ?? issue.where}</p></div><span className="wa-affected">{issue.pages_affected}<small>pages</small></span></summary><div className="wa-issue-body"><div><h4>Recommended action</h4><ul>{issue.how_to_fix.map((fix) => <li key={fix}>{fix}</li>)}</ul>{issue.impact && <p>{issue.impact}</p>}{issue.where && <p>{issue.where}</p>}</div><div><h4>Affected URLs</h4><ul className="wa-url-list">{issue.pages.map((url) => <li key={url}><a href={url} target="_blank" rel="noreferrer">{webAuditPagePath(url)}<ExternalLink /></a></li>)}</ul></div></div></details>)}</div>
-      </div>}
-    </div>
+    {tab === "Technical audit" && <>
+      <section className="panel"><header><div><h3>Category scores</h3><p>Every scored category and its weight.</p></div><div className="meta">{webAuditChecks.length} checks</div></header>{categories}</section>
+      {webAuditCategories.map((c) => <section className="panel" key={c.key}><header><div><h3>{c.name}</h3><p>{c.covers}</p></div><div className="meta"><Ring value={c.score} /> {c.weight}% of the score</div></header>
+        <div className="body"><div className="checks">{c.checks.map((k) => <div key={k.check_id} className={k.state} title={k.state === "fail" ? k.fix : k.how}><i className={`dot ${k.state}`} />{k.label}{k.state === "fail" && <span>{k.pages_affected} pages</span>}{k.state === "na" && <span>Not applicable</span>}</div>)}</div></div></section>)}
+    </>}
+
+    {tab === "Priority fixes" && <section className="panel"><header><div><h3>All fixes</h3><p>Scored items first, then advisory.</p></div>
+      <div className="filters">{["all", "critical", "high", "medium", "low", "advisory"].map((k) => <button key={k} type="button" aria-pressed={sev === k} onClick={() => setSev(k)}>{k !== "all" && <i className={`dot ${k}`} />}{k[0]!.toUpperCase() + k.slice(1)}</button>)}</div></header>
+      <div>{shownIssues.map((i, n) => <IssueRow key={i.issue + i.priority} issue={i} n={n + 1} />)}</div>{!shownIssues.length && <p className="note pad">No fixes at this priority.</p>}</section>}
+
+    {tab === "Page reports" && <section className="panel"><header><div><h3>Page reports</h3><p>{pages.length} of {WEB_AUDIT.pages.length} pages</p></div>
+      <div className="filters"><select aria-label="Score filter" value={score} onChange={(e) => setScore(e.target.value)}><option value="all">All scores</option><option value="perfect">100 only</option><option value="below">Below 100</option></select>
+        <select aria-label="Sort" value={sort} onChange={(e) => setSort(e.target.value)}><option value="score-asc">Lowest score</option><option value="score-desc">Highest score</option><option value="path">Page path</option></select>
+        <input className="search" type="search" placeholder="Search URLs" aria-label="Search audited URLs" value={query} onChange={(e) => setQuery(e.target.value)} /></div></header>{pageTable(pages)}</section>}
+
+    <footer className="src">Source: Botric site audit for {host}, run {run}. Scores, counts and issue wording are the tool's. The GEO snapshot is a separate homepage report and is not part of the {S.avg_score}/100 site audit score.</footer>
   </div>;
 }
