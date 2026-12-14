@@ -613,6 +613,8 @@ html[data-theme=light] .ci-alerts-pop li.critical{border-left-color:#b3261e}
 
 /* "Pin to topbar" (page-pins.ts): copy on the left, the pin at the top right of the page header. */
 .site-page-head.has-actions{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:24px;align-items:start}
+/* A heading alone in a flex row (IPX Data) fills it, so its pin reaches the right edge. */
+.site-page-head.has-actions{flex:1 1 auto;min-width:0}
 .pin-row{position:relative}
 .page-pin-corner{position:absolute;right:0;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
 .site-page-head.has-actions>:not(.page-head-actions){grid-column:1}
