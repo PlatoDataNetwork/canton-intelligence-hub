@@ -86,7 +86,7 @@ export function WebAudit() {
   const advisory = webAuditIssues.length - scored.length;
   const ix = webAuditCategories.find((c) => c.key === "indexability");
   const ai = webAuditCategories.find((c) => c.key === "ai_readiness");
-  const aiCrawl = WEB_AUDIT.categories as Record<string, { avg_score?: number; weight?: number }>;
+  const aiCrawlCat = webAuditCategories.find((c) => c.key === "ai_crawlability");
   const pages = useMemo(() => filterWebAuditPages(query, score, sort), [query, score, sort]);
   const lowest = useMemo(() => filterWebAuditPages("", "all", "score-asc").slice(0, 5), []);
   const shownIssues = webAuditIssues.filter((i) => sev === "all" || i.priority === sev);
@@ -146,7 +146,7 @@ export function WebAudit() {
           <p className="note">{ix.pagesOk} clean · {ix.pagesWithIssues} need fixes</p></div></section>}
 
       <section className="panel"><header><div><h3>AI readiness</h3><p>Can ChatGPT, Claude, Perplexity and Copilot get in, and read your pages once they do?</p></div>
-        <div className="meta"><span><Ring value={aiCrawl.ai_crawlability?.avg_score ?? D.robots_txt.score} /> AI crawlability, {aiCrawl.ai_crawlability?.weight ?? 16}%</span>{ai && <span><Ring value={ai.score} /> AI readiness, {ai.weight}%</span>}</div></header>
+        <div className="meta"><span><Ring value={aiCrawlCat?.score ?? D.robots_txt.score} /> AI crawlability, {aiCrawlCat?.weight ?? 16}%</span>{ai && <span><Ring value={ai.score} /> AI readiness, {ai.weight}%</span>}</div></header>
         <div className="body stack">
           <div><p className="lab">Who can get in · {searchG.ok === searchG.all ? `All ${searchG.all} AI search engines can find you` : `${searchG.ok} of ${searchG.all} AI search engines can find you`}</p>
             <div className="grid">
