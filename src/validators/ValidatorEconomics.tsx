@@ -1,9 +1,11 @@
 import { useEffect, useMemo, useState } from "react";
 import { Server, TrendingUp } from "lucide-react";
 import { Input } from "@/components/ui/input";
+import { PageHeader } from "@/components/site/PageHeader";
 
 // Validator Economics, moved from the sandbox's /validator-economics page: an illustrative
-// revenue model plus a snapshot of the top-ranked validators from the live roster above.
+// revenue model plus a snapshot of the top-ranked validators from the live roster. Shown as its own
+// tab on /validators.
 
 type Inputs = { dailyTransactions: number; avgFeeUsd: number; uptimePct: number; ccPriceUsd: number; monthlyInfraCostUsd: number; validatorSharePct: number };
 export type EconomicsRow = { id: string; name: string; sponsor: string; rank: number; status: string };
@@ -33,9 +35,8 @@ export function ValidatorEconomics({ price, superValidators, rows, total }: { pr
   useEffect(() => { if (price > 0 && !priceSet) { setV((c) => ({ ...c, ccPriceUsd: Number(price.toFixed(4)) })); setPriceSet(true); } }, [price, priceSet]);
   const r = useMemo(() => modelValidatorEconomics(v), [v]);
 
-  return <section className="vx-econ" aria-labelledby="validator-economics-title">
-    <div className="vx-version-heading"><h2 id="validator-economics-title">Validator economics</h2><span className="vx-src">Modeled revenue and fees · {total.toLocaleString("en-US")} validators tracked</span></div>
-    <p className="vx-version-description">Model institutional validator revenue from traffic fees, uptime and infrastructure cost. The CC price starts at the live price. Data API: <code>/api/public/v2/validators</code>.</p>
+  return <section className="vx-econ" aria-label="Validator economics">
+    <header className="vx-head"><PageHeader as="div" className="page-head-inset" eyebrow="Canton Network · MainNet" primary="Validator Economics." secondary="Revenue and fees." lede="Model institutional validator revenue from traffic fees, uptime and infrastructure cost. The CC price starts at the live price." /><span className="vx-fresh">{total.toLocaleString("en-US")} validators tracked</span></header>
     <div className="vx-econ-grid">
       <article className="vx-card">
         <h2>Model assumptions</h2>

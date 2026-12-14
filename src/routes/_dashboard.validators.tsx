@@ -12,6 +12,7 @@ import '@/devfund/devfund.css';
 import { PageHeader } from "@/components/site/PageHeader";
 
 const T = "Validators & Super Validators — CantonSignals";
+type Tab = "validators" | "super" | "economics";
 const D = "Live Canton Network validator and super validator activity: rankings, reward yields, transactions and transfers with filters.";
 export const Route = createFileRoute("/_dashboard/validators")({
   head: () => ({ meta: [{ title: T }, { name: "description", content: D }, { property: "og:title", content: T }, { property: "og:description", content: D }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }] }),
@@ -66,7 +67,10 @@ function Spark({ values }: { values: number[] }) {
 
 function ValidatorsPage() {
   const now = useNow(1000);
-  const [tab, setTab] = useState<"validators" | "super">("validators");
+  const [tab, setTabState] = useState<Tab>("validators");
+  // The open tab lives in the address (#super, #economics) so it can be linked and survives a reload.
+  useEffect(() => { const h = window.location.hash.slice(1); if (h === "super" || h === "economics") setTabState(h); }, []);
+  const setTab = (t: Tab) => { setTabState(t); window.history.replaceState(null, "", t === "validators" ? window.location.pathname + window.location.search : `#${t}`); };
   const [vals, setVals] = useState<Validator[]>([]);
   const [rounds, setRounds] = useState<Round[]>([]);
   const [stats, setStats] = useState<Stats>({});
@@ -125,6 +129,7 @@ function ValidatorsPage() {
     <div className="vx-tabs" role="tablist" aria-label="Validator network dashboards">
       <Button variant="ghost" role="tab" id="validators-tab" aria-controls="validators-panel" aria-selected={tab === "validators"} className={tab === "validators" ? "on" : ""} onClick={() => setTab("validators")}>Validators</Button>
       <Button variant="ghost" role="tab" id="super-tab" aria-controls="super-panel" aria-selected={tab === "super"} className={tab === "super" ? "on" : ""} onClick={() => setTab("super")}>Super Validators</Button>
+      <Button variant="ghost" role="tab" id="economics-tab" aria-controls="economics-panel" aria-selected={tab === "economics"} className={tab === "economics" ? "on" : ""} onClick={() => setTab("economics")}>Economics</Button>
     </div>
     {tab === "super" && <div id="super-panel" role="tabpanel" aria-labelledby="super-tab"><SuperValidators validators={vals} now={now} /></div>}
     <div id="validators-panel" role="tabpanel" aria-labelledby="validators-tab" hidden={tab !== "validators"}>
@@ -207,8 +212,11 @@ function ValidatorsPage() {
       </table></div>
       <div className="vx-pager"><Button variant="ghost" disabled={page === 0} onClick={() => setPage(page - 1)}>← Prev</Button><span>Page {page + 1} of {pages}</span><Button variant="ghost" disabled={page >= pages - 1} onClick={() => setPage(page + 1)}>Next →</Button></div>
     </section>
-    <ValidatorEconomics price={price} superValidators={stats.total_sv} total={stats.total_validator ?? vals.length} rows={ranked.slice(0, 10).map((x) => ({ id: x.v.id, name: x.v.name, sponsor: x.v.sponsor, rank: x.rank, status: STATUS_LABEL[x.s] }))} />
     <p className="vx-src vx-foot">Source: Canton Network MainNet data via Lighthouse (cantonloop.com). Activity windows are not uptime guarantees. Scores are CantonSignals' own composite, not an official rating.</p>
     </div>
+    {tab === "economics" && <div id="economics-panel" role="tabpanel" aria-labelledby="economics-tab">
+      <ValidatorEconomics price={price} superValidators={stats.total_sv} total={stats.total_validator ?? vals.length} rows={ranked.slice(0, 10).map((x) => ({ id: x.v.id, name: x.v.name, sponsor: x.v.sponsor, rank: x.rank, status: STATUS_LABEL[x.s] }))} />
+      <p className="vx-src vx-foot">Illustrative model, not a forecast. Validator roster from Canton Network MainNet via Lighthouse (cantonloop.com). Data API: <code>/api/public/v2/validators</code>.</p>
+    </div>}
   </div>;
 }
