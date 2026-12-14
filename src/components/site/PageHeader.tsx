@@ -1,4 +1,7 @@
-import type { ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
+
+/** Fired once a React page header has hydrated, so the Terminal pin button may attach to it. */
+export const PAGE_HEAD_READY = "page-head-ready";
 
 /**
  * The one page header used across the site and the Terminal (the `/api` standard):
@@ -17,8 +20,16 @@ export function PageHeader({ eyebrow, primary, secondary, lede, children, classN
   className?: string;
   as?: "section" | "header" | "div";
 }) {
+  // The pin watcher must not touch this header before hydration finishes; effects run only after it.
+  const ref = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const el = ref.current as (HTMLElement & { pinReady?: boolean }) | null;
+    if (!el) return;
+    el.pinReady = true;
+    window.dispatchEvent(new Event(PAGE_HEAD_READY));
+  }, []);
   return (
-    <Tag className={`site-page-head ${className}`.trim()}>
+    <Tag ref={ref as never} data-react-head="" className={`site-page-head ${className}`.trim()}>
       <div className="site-eyebrow">{eyebrow}</div>
       <h1 className="site-h1 text-left">
         <span className="page-heading-primary">{primary}</span>

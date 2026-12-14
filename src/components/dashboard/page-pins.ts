@@ -1,4 +1,5 @@
 import { isPagePinned, togglePinnedPage, PINS_CHANGED } from "@/lib/topbar-pins";
+import { PAGE_HEAD_READY } from "@/components/site/PageHeader";
 import { NAV_GROUPS, NAV_ICONS } from "./nav";
 
 /**
@@ -51,6 +52,9 @@ function upgrade(root: HTMLElement) {
   const found = findHead(root);
   if (!found) return;
   const { head, anchor, legacy } = found;
+  // A React header must not change before React hydrates it, or hydration fails (React error 418).
+  // PageHeader marks itself ready after hydration and fires PAGE_HEAD_READY, which runs this again.
+  if (head.hasAttribute("data-react-head") && !(head as HTMLElement & { pinReady?: boolean }).pinReady) return;
   const existing = head.querySelector<HTMLElement & { repaint?: () => void }>(":scope > .page-head-actions[data-pin-actions]")
     ?? head.parentElement?.querySelector<HTMLElement & { repaint?: () => void }>(":scope > .page-head-actions[data-pin-actions]");
   if (existing) { if (!legacy) head.classList.add("has-actions"); existing.repaint?.(); return; }
@@ -123,6 +127,7 @@ export function watchPagePins(root: HTMLElement): () => void {
   const run = () => { queued = false; upgrade(root); };
   const observer = new MutationObserver(() => { if (!queued) { queued = true; requestAnimationFrame(run); } });
   observer.observe(root, { childList: true, subtree: true });
+  window.addEventListener(PAGE_HEAD_READY, run);
   run();
-  return () => observer.disconnect();
+  return () => { observer.disconnect(); window.removeEventListener(PAGE_HEAD_READY, run); };
 }
