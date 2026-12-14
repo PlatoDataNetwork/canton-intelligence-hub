@@ -613,6 +613,8 @@ html[data-theme=light] .ci-alerts-pop li.critical{border-left-color:#b3261e}
 
 /* "Pin to topbar" (page-pins.ts): copy on the left, the pin at the top right of the page header. */
 .site-page-head.has-actions{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:24px;align-items:start}
+/* Inside a page's own flex header row (validators, roadmap, deck…) the heading takes the free width, so the pin sits at the right edge. */
+.site-page-head.has-actions{flex:1 1 auto;min-width:0}
 .site-page-head.has-actions>:not(.page-head-actions){grid-column:1}
 .site-page-head.has-actions>.page-head-actions{grid-column:2;grid-row:1/span 8;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
 .page-pin-end{margin-left:auto;align-self:flex-start;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
