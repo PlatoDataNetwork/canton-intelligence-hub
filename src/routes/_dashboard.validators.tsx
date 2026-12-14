@@ -7,6 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { SuperValidators } from "@/validators/SuperValidators";
 import { ValidatorActivity } from "@/validators/NetworkActivity";
+import { ValidatorEconomics } from "@/validators/ValidatorEconomics";
 import '@/devfund/devfund.css';
 import { PageHeader } from "@/components/site/PageHeader";
 
@@ -206,6 +207,7 @@ function ValidatorsPage() {
       </table></div>
       <div className="vx-pager"><Button variant="ghost" disabled={page === 0} onClick={() => setPage(page - 1)}>← Prev</Button><span>Page {page + 1} of {pages}</span><Button variant="ghost" disabled={page >= pages - 1} onClick={() => setPage(page + 1)}>Next →</Button></div>
     </section>
+    <ValidatorEconomics price={price} superValidators={stats.total_sv} total={stats.total_validator ?? vals.length} rows={ranked.slice(0, 10).map((x) => ({ id: x.v.id, name: x.v.name, sponsor: x.v.sponsor, rank: x.rank, status: STATUS_LABEL[x.s] }))} />
     <p className="vx-src vx-foot">Source: Canton Network MainNet data via Lighthouse (cantonloop.com). Activity windows are not uptime guarantees. Scores are CantonSignals' own composite, not an official rating.</p>
     </div>
   </div>;

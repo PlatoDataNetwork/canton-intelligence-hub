@@ -148,3 +148,21 @@ html[data-theme=light] .vx-svbar i,html[data-theme=light] .vx-bar i{background:v
 .sv-detail{margin-top:24px;border-block:1px solid var(--line);padding-block:20px}
 .sv-detail-networks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:12px}.sv-detail-networks>div{display:flex;flex-direction:column;gap:8px}.sv-detail-networks span,.sv-detail-networks small{font-size:12px;color:var(--ink3)}
 @media(max-width:720px){.vx h1{font-size:26px}.sv-network-grid{grid-template-columns:1fr}.sv-network{min-height:125px}.sv-detail-networks{grid-template-columns:1fr}.sv-section-title>span{line-height:1.6}}
+/* Validator economics (moved from the sandbox /validator-economics page) */
+.vx-econ{margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+.vx-econ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;color:var(--ink)}
+.vx-econ-grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:14px;margin-bottom:14px}
+.vx-econ-fields{display:grid;gap:12px;margin-top:12px}
+.vx-econ-fields label{display:grid;gap:6px}
+.vx-econ-fields span{font-size:12px;color:var(--ink3)}
+.vx-econ-fields input{font-variant-numeric:tabular-nums}
+.vx-econ-note{margin:14px 0 0}
+.vx-econ-side{display:grid;gap:14px;align-content:start;min-width:0}
+.vx-econ-kpis{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.vx-econ-net{display:flex;align-items:center;gap:8px}
+.vx-econ-net svg{color:var(--blue)}
+.vx-econ-snaphead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+.vx-econ-snaphead .vx-src{margin:0;display:inline-flex;align-items:center;gap:6px}
+.vx-econ-status{color:var(--blue);text-transform:capitalize}
+@media (max-width:900px){.vx-econ-grid{grid-template-columns:1fr}}
+@media (max-width:520px){.vx-econ-kpis{grid-template-columns:1fr}}
