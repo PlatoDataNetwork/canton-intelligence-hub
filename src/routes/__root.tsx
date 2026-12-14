@@ -133,6 +133,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   errorComponent: ErrorComponent,
 });
 
+/**
+ * Self-heal for build files cached as 404s. The host gives every /assets/* reply a one-year
+ * "immutable" cache header, including the 404 a browser can get in the seconds a deploy switches
+ * over; that browser then keeps a broken page. When a build file fails, re-fetch the failed files
+ * past the cache (which replaces the bad copies) and reload once. Runs before any asset loads.
+ */
+const ASSET_HEAL = `(function(){var K='ci-asset-heal',T=0,S={};function heal(u){if(u&&/\\/assets\\//.test(u))S[u]=1;clearTimeout(T);T=setTimeout(function(){var n=+(sessionStorage.getItem(K)||0);if(n>=2)return;try{performance.getEntriesByType('resource').forEach(function(e){if(e.responseStatus>=400&&/\\/assets\\//.test(e.name))S[e.name]=1})}catch(x){}var l=Object.keys(S);if(!l.length)return;sessionStorage.setItem(K,n+1);Promise.all(l.map(function(u){return fetch(u,{cache:'reload'}).catch(function(){})})).then(function(){location.reload()})},300)}addEventListener('error',function(e){var t=e.target;if(t&&(t.tagName==='SCRIPT'||t.tagName==='LINK'))heal(t.src||t.href)},true);addEventListener('vite:preloadError',function(){heal()});addEventListener('unhandledrejection',function(e){if(/dynamically imported module|Importing a module script failed/i.test(String(e.reason&&e.reason.message||e.reason)))heal()});addEventListener('load',function(){setTimeout(function(){sessionStorage.removeItem(K)},15000)})})();`;
+
 const SITE_URL = "https://canton.w3ai.io";
 const SITE_SCHEMA = {
   "@context": "https://schema.org",
@@ -161,6 +169,7 @@ function RootShell({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
       <head>
+        <script dangerouslySetInnerHTML={{ __html: ASSET_HEAL }} />
         <HeadContent />
         {!OWN_CANONICAL(clean) && <link rel="canonical" href={SITE_URL + (clean === "/" ? "/" : clean)} />}
       </head>
