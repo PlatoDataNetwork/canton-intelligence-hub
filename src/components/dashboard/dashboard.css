@@ -615,6 +615,7 @@ html[data-theme=light] .ci-alerts-pop li.critical{border-left-color:#b3261e}
 .ci-dash .site-page-head.has-actions{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:24px;align-items:start}
 .ci-dash .site-page-head.has-actions>:not(.page-head-actions){grid-column:1}
 .ci-dash .site-page-head.has-actions>.page-head-actions{grid-column:2;grid-row:1/span 8;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.ci-dash .page-pin-float{float:right;display:flex;flex-direction:column;align-items:flex-end;gap:6px;margin:0 0 12px 24px}
 .ci-dash .page-pin-msg{font:500 11px Inter,system-ui,sans-serif;color:var(--ink3);white-space:nowrap}
 .ci-dash .page-pin-btn{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink2);font:500 12px Inter,system-ui,sans-serif;cursor:pointer;white-space:nowrap;transition:border-color .15s,color .15s}
 .ci-dash .page-pin-btn:hover{border-color:var(--blue);color:var(--ink)}
@@ -624,4 +625,4 @@ html[data-theme=light] .ci-alerts-pop li.critical{border-left-color:#b3261e}
 html[data-theme=light] .ci-dash .page-pin-btn{background:#f6f6f2;border-color:#d8d8d0;color:#4a4a52}
 html[data-theme=light] .ci-dash .page-pin-btn:hover,html[data-theme=light] .ci-dash .page-pin-btn.is-pinned{border-color:#141416;color:#141416}
 /* The tablet and phone header (mobile.css, up to 1180px) shows no pinned pages, so the button is hidden there too. */
-@media (max-width:1180px){.ci-dash .site-page-head.has-actions{grid-template-columns:minmax(0,1fr)}.ci-dash .site-page-head>.page-head-actions[data-pin-actions]{display:none}}
+@media (max-width:1180px){.ci-dash .site-page-head.has-actions{grid-template-columns:minmax(0,1fr)}.ci-dash .page-head-actions[data-pin-actions]{display:none}}

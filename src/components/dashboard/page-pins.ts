@@ -25,11 +25,27 @@ function labelFor(path: string, head: HTMLElement): string {
   return text.slice(0, 40) || "Page";
 }
 
+/**
+ * The header to pin from: the shared `.site-page-head`, or on pages the static dashboard script
+ * draws with its plain "eyebrow + h1" markup, that eyebrow's parent (the button then floats at the
+ * top right, before the eyebrow, without restyling the script's header). Profiles and articles,
+ * whose eyebrow is a breadcrumb link, are left alone.
+ */
+function findHead(root: HTMLElement): { head: HTMLElement; legacy: boolean } | null {
+  const shared = root.querySelector<HTMLElement>(".site-page-head");
+  if (shared) return { head: shared, legacy: false };
+  const h1 = root.querySelector<HTMLElement>("#view h1");
+  const eyebrow = h1?.previousElementSibling;
+  if (!h1 || !eyebrow || !eyebrow.classList.contains("eyebrow") || eyebrow.querySelector("a") || !h1.parentElement) return null;
+  return { head: h1.parentElement, legacy: true };
+}
+
 function upgrade(root: HTMLElement) {
-  const head = root.querySelector<HTMLElement>(".site-page-head");
-  if (!head) return;
+  const found = findHead(root);
+  if (!found) return;
+  const { head, legacy } = found;
   const existing = head.querySelector<HTMLElement & { repaint?: () => void }>(":scope > .page-head-actions[data-pin-actions]");
-  if (existing) { head.classList.add("has-actions"); existing.repaint?.(); return; }
+  if (existing) { if (!legacy) head.classList.add("has-actions"); existing.repaint?.(); return; }
   const here = () => window.location.pathname.replace(/\/$/, "") || "/";
   const actions: HTMLDivElement & { repaint?: () => void } = document.createElement("div");
   actions.className = "page-head-actions";
@@ -63,8 +79,8 @@ function upgrade(root: HTMLElement) {
   window.addEventListener(PINS_CHANGED, paint);
   window.addEventListener("storage", paint);
   actions.append(btn);
-  head.append(actions);
-  head.classList.add("has-actions");
+  if (legacy) { actions.classList.add("page-pin-float"); head.querySelector(":scope > .eyebrow")?.before(actions); }
+  else { head.append(actions); head.classList.add("has-actions"); }
 }
 
 /** Keep a pin button on the open page's header as pages change. Returns the cleanup. */
