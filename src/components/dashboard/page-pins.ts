@@ -26,24 +26,29 @@ function labelFor(path: string, head: HTMLElement): string {
 }
 
 /**
- * The header to pin from: the shared `.site-page-head`, or on pages the static dashboard script
- * draws with its plain "eyebrow + h1" markup, that eyebrow's parent (the button then floats at the
- * top right, before the eyebrow, without restyling the script's header). Profiles and articles,
- * whose eyebrow is a breadcrumb link, are left alone.
+ * The header to pin from: the shared `.site-page-head`; otherwise the page's first visible h1
+ * (pages the static dashboard script draws, and custom headers such as the feed and calendar).
+ * There the button floats at the top right of the title's block without restyling it.
+ * Profiles and articles, whose eyebrow is a breadcrumb link, are left alone.
  */
-function findHead(root: HTMLElement): { head: HTMLElement; legacy: boolean } | null {
-  const shared = root.querySelector<HTMLElement>(".site-page-head");
-  if (shared) return { head: shared, legacy: false };
-  const h1 = root.querySelector<HTMLElement>("#view h1");
-  const eyebrow = h1?.previousElementSibling;
-  if (!h1 || !eyebrow || !eyebrow.classList.contains("eyebrow") || eyebrow.querySelector("a") || !h1.parentElement) return null;
-  return { head: h1.parentElement, legacy: true };
+const OUTSIDE = ".partner-bar, nav, aside, .sr-only, dialog, [role=dialog]";
+function findHead(root: HTMLElement): { head: HTMLElement; anchor: Element; legacy: boolean } | null {
+  const shared = [...root.querySelectorAll<HTMLElement>(".site-page-head")].find((h) => !h.closest(OUTSIDE) && h.getClientRects().length);
+  if (shared) return { head: shared, anchor: shared, legacy: false };
+  const h1 = [...root.querySelectorAll<HTMLElement>("h1")].find((h) => !h.closest(OUTSIDE) && h.getBoundingClientRect().height > 0);
+  if (!h1?.parentElement) return null;
+  const eyebrow = h1.previousElementSibling;
+  if (eyebrow?.classList.contains("eyebrow") && eyebrow.querySelector("a")) return null;
+  return { head: h1.parentElement, anchor: eyebrow?.classList.contains("eyebrow") ? eyebrow : h1, legacy: true };
 }
 
 function upgrade(root: HTMLElement) {
+  // Fast path: the open page's header already has its button (the watcher sees every ticker update).
+  const current = root.querySelector<HTMLElement & { repaint?: () => void }>("[data-pin-actions]");
+  if (current?.parentElement?.getClientRects().length) { current.repaint?.(); return; }
   const found = findHead(root);
   if (!found) return;
-  const { head, legacy } = found;
+  const { head, anchor, legacy } = found;
   const existing = head.querySelector<HTMLElement & { repaint?: () => void }>(":scope > .page-head-actions[data-pin-actions]");
   if (existing) { if (!legacy) head.classList.add("has-actions"); existing.repaint?.(); return; }
   const here = () => window.location.pathname.replace(/\/$/, "") || "/";
@@ -79,12 +84,18 @@ function upgrade(root: HTMLElement) {
   window.addEventListener(PINS_CHANGED, paint);
   window.addEventListener("storage", paint);
   actions.append(btn);
-  if (legacy) { actions.classList.add("page-pin-float"); head.querySelector(":scope > .eyebrow")?.before(actions); }
+  if (legacy) {
+    const flex = /flex|grid/.test(getComputedStyle(head).display);
+    actions.classList.add(flex ? "page-pin-end" : "page-pin-float");
+    if (flex) head.append(actions); else anchor.before(actions);
+  }
   else { head.append(actions); head.classList.add("has-actions"); }
 }
 
 /** Keep a pin button on the open page's header as pages change. Returns the cleanup. */
 export function watchPagePins(root: HTMLElement): () => void {
+  // Some Terminal pages (e.g. Media) render beside the dashboard wrapper, so the watcher reads the
+  // whole page; AppShell only mounts it while the dashboard is open.
   let queued = false;
   const run = () => { queued = false; upgrade(root); };
   const observer = new MutationObserver(() => { if (!queued) { queued = true; requestAnimationFrame(run); } });

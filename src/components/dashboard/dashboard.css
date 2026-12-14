@@ -612,17 +612,18 @@ html[data-theme=light] .ci-alerts-pop li.critical{border-left-color:#b3261e}
 @media(max-width:900px){.ci-dash .ci-page{--terminal-gutter:16px}}
 
 /* "Pin to topbar" (page-pins.ts): copy on the left, the pin at the top right of the page header. */
-.ci-dash .site-page-head.has-actions{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:24px;align-items:start}
-.ci-dash .site-page-head.has-actions>:not(.page-head-actions){grid-column:1}
-.ci-dash .site-page-head.has-actions>.page-head-actions{grid-column:2;grid-row:1/span 8;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
-.ci-dash .page-pin-float{float:right;display:flex;flex-direction:column;align-items:flex-end;gap:6px;margin:0 0 12px 24px}
-.ci-dash .page-pin-msg{font:500 11px Inter,system-ui,sans-serif;color:var(--ink3);white-space:nowrap}
-.ci-dash .page-pin-btn{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink2);font:500 12px Inter,system-ui,sans-serif;cursor:pointer;white-space:nowrap;transition:border-color .15s,color .15s}
-.ci-dash .page-pin-btn:hover{border-color:var(--blue);color:var(--ink)}
-.ci-dash .page-pin-btn.is-pinned{border-color:var(--blue);color:var(--blue)}
-.ci-dash .page-pin-btn:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
-.ci-dash .page-pin-btn svg{width:14px;height:14px;flex:none}
-html[data-theme=light] .ci-dash .page-pin-btn{background:#f6f6f2;border-color:#d8d8d0;color:#4a4a52}
-html[data-theme=light] .ci-dash .page-pin-btn:hover,html[data-theme=light] .ci-dash .page-pin-btn.is-pinned{border-color:#141416;color:#141416}
+.site-page-head.has-actions{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:24px;align-items:start}
+.site-page-head.has-actions>:not(.page-head-actions){grid-column:1}
+.site-page-head.has-actions>.page-head-actions{grid-column:2;grid-row:1/span 8;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.page-pin-end{margin-left:auto;align-self:flex-start;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.page-pin-float{float:right;display:flex;flex-direction:column;align-items:flex-end;gap:6px;margin:0 0 12px 24px}
+.page-pin-msg{font:500 11px Inter,system-ui,sans-serif;color:var(--ink3,#7d7d86);white-space:nowrap}
+.page-pin-btn{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 12px;border:1px solid var(--line,#232327);border-radius:8px;background:var(--panel,#111113);color:var(--ink2,#b4b4ba);font:500 12px Inter,system-ui,sans-serif;cursor:pointer;white-space:nowrap;transition:border-color .15s,color .15s}
+.page-pin-btn:hover{border-color:var(--blue,var(--brand-y,#e6ff6a));color:var(--ink,#f2f2f3)}
+.page-pin-btn.is-pinned{border-color:var(--blue,var(--brand-y,#e6ff6a));color:var(--blue,var(--brand-y,#e6ff6a))}
+.page-pin-btn:focus-visible{outline:2px solid var(--blue,var(--brand-y,#e6ff6a));outline-offset:2px}
+.page-pin-btn svg{width:14px;height:14px;flex:none}
+html[data-theme=light] .page-pin-btn{background:#f6f6f2;border-color:#d8d8d0;color:#4a4a52}
+html[data-theme=light] .page-pin-btn:hover,html[data-theme=light] .page-pin-btn.is-pinned{border-color:#141416;color:#141416}
 /* The tablet and phone header (mobile.css, up to 1180px) shows no pinned pages, so the button is hidden there too. */
-@media (max-width:1180px){.ci-dash .site-page-head.has-actions{grid-template-columns:minmax(0,1fr)}.ci-dash .page-head-actions[data-pin-actions]{display:none}}
+@media (max-width:1180px){.site-page-head.has-actions{grid-template-columns:minmax(0,1fr)}.page-head-actions[data-pin-actions]{display:none}}

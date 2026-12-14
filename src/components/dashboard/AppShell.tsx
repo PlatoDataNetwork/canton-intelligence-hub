@@ -118,7 +118,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   }, [router]);
 
   // "Pin to topbar" on whichever page header the open page draws (React or the static dashboard).
-  useEffect(() => { const root = document.querySelector<HTMLElement>(".ci-dash"); return root ? watchPagePins(root) : undefined; }, []);
+  useEffect(() => watchPagePins(document.body), []);
 
   // Legacy pages render in-page; start the static dashboard the first time one opens.
   useEffect(() => {
