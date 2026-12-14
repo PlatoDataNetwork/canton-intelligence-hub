@@ -18,7 +18,7 @@ describe("sitemap groups", () => {
     expect(xml).toContain("<loc>https://canton.w3ai.io/sitemap-feed.xml?page=1</loc>");
     expect(xml).toContain("<loc>https://canton.w3ai.io/sitemap-feed.xml?page=2</loc>");
     expect(xml).not.toContain("<urlset");
-    expect(xml).not.toContain("/feed/canton-");
+    expect(xml).not.toContain("/signals/canton-");
   });
 
   it("keeps core pages separate and removes duplicate paths", () => {
@@ -32,7 +32,7 @@ describe("sitemap groups", () => {
 
   it("deduplicates story slugs and ignores empty titles", () => {
     expect(feedSitemapPaths(["Canton & Web3: Update", "Canton & Web3: Update", "", "  "])).toEqual([
-      "/feed/canton-and-web3-update",
+      "/signals/canton-and-web3-update",
     ]);
   });
 });

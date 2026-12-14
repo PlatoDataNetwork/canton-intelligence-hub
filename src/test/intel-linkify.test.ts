@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { isValidElement, type ReactNode } from "react";
-import { inline } from "@/routes/feed_.$slug";
+import { inline } from "@/components/site/IntelStoryContent";
 
 const links = (nodes: ReactNode[]) =>
   nodes.filter((n): n is React.ReactElement<{ href: string }> => isValidElement(n) && typeof (n.props as { href?: unknown }).href === "string");

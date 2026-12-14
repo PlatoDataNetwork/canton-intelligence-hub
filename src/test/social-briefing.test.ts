@@ -27,7 +27,7 @@ describe("social posts", () => {
   it("labels signal posts Canton Signals with Eastern date and time and the canton.w3ai.io link", () => {
     const t = formatSignalPost(row(2, 2), at, "telegram");
     expect(t.startsWith("Canton Signals >> Nov 26, 2026 · 8:00 AM EST")).toBe(true);
-    expect(t).toContain("https://canton.w3ai.io/feed/story-number-2");
+    expect(t).toContain("https://canton.w3ai.io/signals/story-number-2");
     expect(t).toContain("First sentence 2.");
     expect(t).not.toContain("Second one");
   });
@@ -38,7 +38,7 @@ describe("social posts", () => {
     const t = formatBriefingPost(pick, at, "linkedin");
     expect(t.startsWith("Canton Briefings >> Nov 26, 2026 · 8:00 AM EST")).toBe(true);
     expect(t).not.toContain("Story number 9");
-    expect(t.match(/canton\.w3ai\.io\/feed\//g)).toHaveLength(6);
+    expect(t.match(/canton\.w3ai\.io\/signals\//g)).toHaveLength(6);
   });
   it("drops an X story whose complete headline cannot fit instead of cutting it", () => {
     const long = { ...row(1, 1), title: "A ".repeat(200) + "end" };

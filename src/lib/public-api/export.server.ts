@@ -60,7 +60,7 @@ export async function collectExport(request: Request, opts: ReturnType<typeof pa
       const ready = new Map(rows(articles.data).filter(r => hasArticleBody(r["article"])).map(r => [text(r["url"]), obj(r["article"])]));
       for (const r of selected) {
         const article = ready.get(text(r["url"]));
-        const item = record(silo, { ...r, markdown: article?.["markdown"] ?? text(r["description"]), url: `https://canton.w3ai.io/feed/${feedSlug(text(r["title"]))}` }, text(r["fetched_at"]) || null);
+        const item = record(silo, { ...r, markdown: article?.["markdown"] ?? text(r["description"]), url: `https://canton.w3ai.io/signals/${feedSlug(text(r["title"]))}` }, text(r["fetched_at"]) || null);
         item.source_urls = [...new Set([text(article?.["sourceUrl"]), text(r["url"])].filter(u => /^https?:\/\//.test(u)))];
         item.data = article ? { ...r, article, content_status: "full_article", full_article_available: true } : { ...r, content_status: "archived_summary_only", full_article_available: false };
         all.push(item);
@@ -76,7 +76,7 @@ export async function collectExport(request: Request, opts: ReturnType<typeof pa
           .sort((a, b) => (Date.parse(text(b["published_at"])) || 0) - (Date.parse(text(a["published_at"])) || 0) || text(a["id"]).localeCompare(text(b["id"])));
         hasMore = filtered.length > start + opts.limit;
         all = filtered.slice(start, start + opts.limit).map(r => {
-          const item = record(silo, { ...r, url: `https://canton.w3ai.io/feed/${feedSlug(text(r["title"]))}` }, text(r["fetched_at"]) || null);
+          const item = record(silo, { ...r, url: `https://canton.w3ai.io/signals/${feedSlug(text(r["title"]))}` }, text(r["fetched_at"]) || null);
           item.source_urls = /^https?:\/\//.test(text(r["url"])) ? [text(r["url"])] : [];
           item.data = { ...r, content_status: "archived_summary_only", full_article_available: false };
           return item;

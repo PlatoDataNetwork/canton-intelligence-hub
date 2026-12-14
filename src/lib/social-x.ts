@@ -28,7 +28,7 @@ export function xPostParts(text: string): string[] {
     const title = lines[0] ?? "";
     const url = lines[1] ?? "";
     const summary = (lines[2] ?? "").trim();
-    if (!url.startsWith("https://canton.w3ai.io/feed/")) throw new Error("Invalid briefing article URL");
+    if (!/^https:\/\/canton\.w3ai\.io\/(signals|feed)\//.test(url)) throw new Error("Invalid briefing article URL");
     const fit = xBriefingFit(head, title, summary, socialHashtags(title));
     if (!fit) return [];
     return [[head, title, fit.summary, url, fit.tags].filter(Boolean).join("\n\n")];

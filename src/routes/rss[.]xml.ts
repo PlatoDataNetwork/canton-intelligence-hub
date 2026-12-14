@@ -15,7 +15,7 @@ export const Route = createFileRoute("/rss.xml")({
           .order("published_at", { ascending: false }).limit(50);
         if (error) return new Response("Feed temporarily unavailable.", { status: 502, headers: { "Cache-Control": "no-store" } });
         const items = (data ?? []).filter((r) => r.title?.trim()).map((r) => {
-          const link = `${SITE}/feed/${feedSlug(r.title)}`;
+          const link = `${SITE}/signals/${feedSlug(r.title)}`;
           return `<item><title>${esc(r.title)}</title><link>${link}</link><guid isPermaLink="true">${link}</guid>${r.published_at ? `<pubDate>${new Date(r.published_at).toUTCString()}</pubDate>` : ""}${r.description ? `<description>${esc(r.description)}</description>` : ""}</item>`;
         }).join("");
         const xml = `<?xml version="1.0" encoding="UTF-8"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Canton Signals — Signal Feed</title><link>${SITE}/</link><atom:link href="${SITE}/rss.xml" rel="self" type="application/rss+xml"/><description>Sourced Canton Network news and Infiniti Briefings from Canton Signals, published by Infiniti Markets LLC.</description><language>en</language>${items}</channel></rss>`;

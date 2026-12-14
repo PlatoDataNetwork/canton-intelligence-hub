@@ -17,10 +17,10 @@ export const Route = createFileRoute("/_dashboard/intelligence/$slug")({
   },
   head: ({ params, loaderData }) => {
     const headline = loaderData?.story?.title || params.slug.replace(/-/g, " ");
-    // The public /feed/<slug> page is the canonical copy for search engines.
+    // The Terminal /signals/<slug> page is the canonical copy for search engines.
     return {
       meta: [{ title: `${headline} | Canton Signals` }, { name: "description", content: POST_TAGLINE }, { property: "og:title", content: headline }, { property: "og:description", content: POST_TAGLINE }, { property: "og:type", content: "article" }, { name: "twitter:card", content: "summary_large_image" }, { name: "twitter:description", content: POST_TAGLINE }],
-      links: [{ rel: "canonical", href: `https://canton.w3ai.io/feed/${params.slug}` }],
+      links: [{ rel: "canonical", href: `https://canton.w3ai.io/signals/${params.slug}` }],
     };
   },
   component: StoryRoute,

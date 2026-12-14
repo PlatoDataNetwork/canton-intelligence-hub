@@ -256,11 +256,11 @@ function overview() {
     <div class="kpi"><b>${num(c90)}</b><span>Human Commits, 90 Days</span></div>
     <a class="kpi kpi-link" href="#/developers" aria-label="Open Developers"><b data-overview-developers>${DEV ? num(DEV.developers) : '—'}</b><span>Developers Identified</span></a>
     <a class="kpi kpi-link" href="#/developers" aria-label="Open Developers"><b data-overview-dev-commits>${num(commitsAll)}</b><span>Developer Commits</span></a>
-    <a class="kpi kpi-link" href="#/feed"><b data-overview-news>${num(OS.news ?? R.news.length)}</b><span>News Items Indexed</span></a>
+    <a class="kpi kpi-link" href="#/signals"><b data-overview-news>${num(OS.news ?? R.news.length)}</b><span>News Items Indexed</span></a>
     <a class="kpi kpi-link" href="#/graph"><b>${num(R.relationships.length)}</b><span>Relationships Mapped</span></a>
     <a class="kpi kpi-link" href="#/research"><b>${num(RESEARCH_DOCS.length)}</b><span>Research Papers</span></a>
     <a class="kpi kpi-link" href="#/index"><b data-overview-constituents>${ixIn != null ? num(ixIn) : '—'}</b><span>Index Constituents</span></a>
-    <a class="kpi kpi-link" href="#/feed"><b data-overview-signals>${OS.signals != null ? num(OS.signals) : '—'}</b><span>Signals</span></a>
+    <a class="kpi kpi-link" href="#/signals"><b data-overview-signals>${OS.signals != null ? num(OS.signals) : '—'}</b><span>Signals</span></a>
   </div></div>
   <div class="grid g2">
     <div class="card"><h2>Projects by network utility</h2><p class="sub">Tags assigned by the official directory. A project can carry several.</p>${bars(Object.entries(util).sort((a, b) => b[1] - a[1]).map(([label, v]) => ({ label, v, href: '#/registry?util=' + encodeURIComponent(label) })), { unit: 'projects' })}</div>

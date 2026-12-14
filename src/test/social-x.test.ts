@@ -26,7 +26,7 @@ describe("X publishing", () => {
     parts.forEach((part, i) => {
       expect(part).toContain(`${i + 1}. Headline ${i + 1}`);
       expect(part).toContain("A factual development was recorded today.");
-      expect(part).toContain("https://canton.w3ai.io/feed/");
+      expect(part).toContain("https://canton.w3ai.io/signals/");
       expect(part).toContain("#InfinitiMarkets");
       expect(part.match(/#[A-Za-z]+/g)?.length ?? 0).toBeGreaterThanOrEqual(3);
       expect(xLength(part)).toBeLessThanOrEqual(280);

@@ -38,7 +38,7 @@ describe("X briefing format", () => {
     expect(pick).toHaveLength(2);
     const parts = xPostParts(formatBriefingPost(pick, now, "x"));
     expect(parts).toHaveLength(2);
-    for (const p of parts) { expect(p).toMatch(/settles deposits on-chain/); expect(p).toMatch(/https:\/\/canton\.w3ai\.io\/feed\//); expect(xLength(p)).toBeLessThanOrEqual(280); }
+    for (const p of parts) { expect(p).toMatch(/settles deposits on-chain/); expect(p).toMatch(/https:\/\/canton\.w3ai\.io\/signals\//); expect(xLength(p)).toBeLessThanOrEqual(280); }
   });
 });
 

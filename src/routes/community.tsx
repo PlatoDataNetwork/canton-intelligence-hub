@@ -8,7 +8,7 @@ export const Route = createFileRoute("/community")({
 });
 
 const WAYS = [
-  ["Follow the Signal Feed", "The fastest way to keep up with Canton. New signals land every hour.", "/feed"],
+  ["Follow the Signal Feed", "The fastest way to keep up with Canton. New signals land every hour.", "/signals"],
   ["Ask the Analyst", "Our AI research analyst knows the whole ecosystem. Open the dashboard and tap the chat bubble.", "/overview"],
   ["Add or correct a project", "Building on Canton, or spotted something out of date? Tell us and we'll update the registry.", "/registry"],
   ["Share the research", "Every signal has its own link. Pass it on — open intelligence grows when it is shared.", "/research"],

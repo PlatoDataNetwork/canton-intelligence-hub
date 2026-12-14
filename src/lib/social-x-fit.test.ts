@@ -4,7 +4,7 @@ import { xBriefingFit, xLength } from "./social-x";
 const head = "Canton Briefings >> Dec 8, 2026 · 10:30 AM EST";
 const tags = "#InfinitiMarkets #CantonNetwork #Tokenization";
 const total = (title: string, f: { summary: string; tags: string }) =>
-  xLength([head, title, f.summary, "https://canton.w3ai.io/feed/x", f.tags].filter(Boolean).join("\n\n"));
+  xLength([head, title, f.summary, "https://canton.w3ai.io/signals/x", f.tags].filter(Boolean).join("\n\n"));
 
 describe("X briefing fit", () => {
   it("keeps the whole first sentence when it fits", () => {

@@ -70,11 +70,11 @@ export function researchSitemapEntries(
 }
 
 export function feedSitemapEntries(rows: readonly { title: string; published_at: string | null }[]): SitemapEntry[] {
-  return rows.filter((r) => r.title.trim()).map((r) => ({ path: `/feed/${feedSlug(r.title)}`, lastmod: r.published_at, changefreq: "monthly", priority: 0.5 }))
-    .filter((e) => e.path !== "/feed/");
+  return rows.filter((r) => r.title.trim()).map((r) => ({ path: `/signals/${feedSlug(r.title)}`, lastmod: r.published_at, changefreq: "monthly", priority: 0.5 }))
+    .filter((e) => e.path !== "/signals/");
 }
 
 export function feedSitemapPaths(titles: readonly string[]): string[] {
   return [...new Set(titles.filter((title) => title.trim()).map((title) => feedSlug(title)).filter(Boolean))]
-    .map((slug) => `/feed/${slug}`);
+    .map((slug) => `/signals/${slug}`);
 }

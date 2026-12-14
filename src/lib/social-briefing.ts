@@ -51,7 +51,7 @@ export const usedStories = (posts: { item_urls?: string[] | null; dedupe_key?: s
   return used;
 };
 
-export const articleUrl = (title: string) => `${SITE}/feed/${feedSlug(title)}`;
+export const articleUrl = (title: string) => `${SITE}/signals/${feedSlug(title)}`;
 
 /** Articles only: GitHub activity is never posted. */
 export const isArticle = (r: FeedRow) => r.source_type !== "github" && !/github\.com/i.test(r.url) && !!r.title.trim();
@@ -102,7 +102,7 @@ export function formatBriefingPost(rows: FeedRow[], at: Date, channel: Channel):
   const head = `Canton Briefings >> ${feedStamp(at.toISOString())}`;
   // X sends this complete briefing as a six-headline reply thread.
   const x = isXChannel(channel);
-  return `${head}\n\n${rows.map((r, i) => `${i + 1}. ${r.title.trim()}\n${articleUrl(r.title)}${x ? `\n${stripFeedPrefix(r.description).replace(/\s+/g, " ").trim()}` : ""}`).join("\n\n")}\n\nAll signals: ${SITE}/feed\n\n${socialHashtags(rows.map((r) => `${r.title} ${r.description}`).join(" "))}`;
+  return `${head}\n\n${rows.map((r, i) => `${i + 1}. ${r.title.trim()}\n${articleUrl(r.title)}${x ? `\n${stripFeedPrefix(r.description).replace(/\s+/g, " ").trim()}` : ""}`).join("\n\n")}\n\nAll signals: ${SITE}/signals\n\n${socialHashtags(rows.map((r) => `${r.title} ${r.description}`).join(" "))}`;
 }
 
 /** Trade posting on X is paused: trading/price/market stories never go to X; other channels are unaffected. */
