@@ -27,9 +27,11 @@ import { Route as ResearchDeckRouteImport } from './routes/research-deck'
 import { Route as ResearchDeckPreviewRouteImport } from './routes/research-deck-preview'
 import { Route as RssDotxmlRouteImport } from './routes/rss[.]xml'
 import { Route as SignalWaveRouteImport } from './routes/signal-wave'
+import { Route as SitemapActivityDotxmlRouteImport } from './routes/sitemap-activity[.]xml'
 import { Route as SitemapFeedDotxmlRouteImport } from './routes/sitemap-feed[.]xml'
 import { Route as SitemapPagesDotxmlRouteImport } from './routes/sitemap-pages[.]xml'
 import { Route as SitemapRegistryDotxmlRouteImport } from './routes/sitemap-registry[.]xml'
+import { Route as SitemapSignalsDotxmlRouteImport } from './routes/sitemap-signals[.]xml'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TourRouteImport } from './routes/tour'
 import { Route as VideoRouteImport } from './routes/video'
@@ -275,6 +277,11 @@ const SignalWaveRoute = SignalWaveRouteImport.update({
   path: '/signal-wave',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SitemapActivityDotxmlRoute = SitemapActivityDotxmlRouteImport.update({
+  id: '/sitemap-activity.xml',
+  path: '/sitemap-activity.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SitemapFeedDotxmlRoute = SitemapFeedDotxmlRouteImport.update({
   id: '/sitemap-feed.xml',
   path: '/sitemap-feed.xml',
@@ -288,6 +295,11 @@ const SitemapPagesDotxmlRoute = SitemapPagesDotxmlRouteImport.update({
 const SitemapRegistryDotxmlRoute = SitemapRegistryDotxmlRouteImport.update({
   id: '/sitemap-registry.xml',
   path: '/sitemap-registry.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapSignalsDotxmlRoute = SitemapSignalsDotxmlRouteImport.update({
+  id: '/sitemap-signals.xml',
+  path: '/sitemap-signals.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
@@ -1125,9 +1137,11 @@ export interface FileRoutesByFullPath {
   '/research-deck-preview': typeof ResearchDeckPreviewRoute
   '/rss.xml': typeof RssDotxmlRoute
   '/signal-wave': typeof SignalWaveRoute
+  '/sitemap-activity.xml': typeof SitemapActivityDotxmlRoute
   '/sitemap-feed.xml': typeof SitemapFeedDotxmlRoute
   '/sitemap-pages.xml': typeof SitemapPagesDotxmlRoute
   '/sitemap-registry.xml': typeof SitemapRegistryDotxmlRoute
+  '/sitemap-signals.xml': typeof SitemapSignalsDotxmlRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/tour': typeof TourRoute
   '/video': typeof VideoRoute
@@ -1301,9 +1315,11 @@ export interface FileRoutesByTo {
   '/research-deck-preview': typeof ResearchDeckPreviewRoute
   '/rss.xml': typeof RssDotxmlRoute
   '/signal-wave': typeof SignalWaveRoute
+  '/sitemap-activity.xml': typeof SitemapActivityDotxmlRoute
   '/sitemap-feed.xml': typeof SitemapFeedDotxmlRoute
   '/sitemap-pages.xml': typeof SitemapPagesDotxmlRoute
   '/sitemap-registry.xml': typeof SitemapRegistryDotxmlRoute
+  '/sitemap-signals.xml': typeof SitemapSignalsDotxmlRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/tour': typeof TourRoute
   '/video': typeof VideoRoute
@@ -1480,9 +1496,11 @@ export interface FileRoutesById {
   '/research-deck-preview': typeof ResearchDeckPreviewRoute
   '/rss.xml': typeof RssDotxmlRoute
   '/signal-wave': typeof SignalWaveRoute
+  '/sitemap-activity.xml': typeof SitemapActivityDotxmlRoute
   '/sitemap-feed.xml': typeof SitemapFeedDotxmlRoute
   '/sitemap-pages.xml': typeof SitemapPagesDotxmlRoute
   '/sitemap-registry.xml': typeof SitemapRegistryDotxmlRoute
+  '/sitemap-signals.xml': typeof SitemapSignalsDotxmlRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/tour': typeof TourRoute
   '/video': typeof VideoRoute
@@ -1659,9 +1677,11 @@ export interface FileRouteTypes {
     | '/research-deck-preview'
     | '/rss.xml'
     | '/signal-wave'
+    | '/sitemap-activity.xml'
     | '/sitemap-feed.xml'
     | '/sitemap-pages.xml'
     | '/sitemap-registry.xml'
+    | '/sitemap-signals.xml'
     | '/sitemap.xml'
     | '/tour'
     | '/video'
@@ -1835,9 +1855,11 @@ export interface FileRouteTypes {
     | '/research-deck-preview'
     | '/rss.xml'
     | '/signal-wave'
+    | '/sitemap-activity.xml'
     | '/sitemap-feed.xml'
     | '/sitemap-pages.xml'
     | '/sitemap-registry.xml'
+    | '/sitemap-signals.xml'
     | '/sitemap.xml'
     | '/tour'
     | '/video'
@@ -2013,9 +2035,11 @@ export interface FileRouteTypes {
     | '/research-deck-preview'
     | '/rss.xml'
     | '/signal-wave'
+    | '/sitemap-activity.xml'
     | '/sitemap-feed.xml'
     | '/sitemap-pages.xml'
     | '/sitemap-registry.xml'
+    | '/sitemap-signals.xml'
     | '/sitemap.xml'
     | '/tour'
     | '/video'
@@ -2192,9 +2216,11 @@ export interface RootRouteChildren {
   ResearchDeckPreviewRoute: typeof ResearchDeckPreviewRoute
   RssDotxmlRoute: typeof RssDotxmlRoute
   SignalWaveRoute: typeof SignalWaveRoute
+  SitemapActivityDotxmlRoute: typeof SitemapActivityDotxmlRoute
   SitemapFeedDotxmlRoute: typeof SitemapFeedDotxmlRoute
   SitemapPagesDotxmlRoute: typeof SitemapPagesDotxmlRoute
   SitemapRegistryDotxmlRoute: typeof SitemapRegistryDotxmlRoute
+  SitemapSignalsDotxmlRoute: typeof SitemapSignalsDotxmlRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TourRoute: typeof TourRoute
   VideoRoute: typeof VideoRoute
@@ -2421,6 +2447,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SignalWaveRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/sitemap-activity.xml': {
+      id: '/sitemap-activity.xml'
+      path: '/sitemap-activity.xml'
+      fullPath: '/sitemap-activity.xml'
+      preLoaderRoute: typeof SitemapActivityDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/sitemap-feed.xml': {
       id: '/sitemap-feed.xml'
       path: '/sitemap-feed.xml'
@@ -2440,6 +2473,13 @@ declare module '@tanstack/react-router' {
       path: '/sitemap-registry.xml'
       fullPath: '/sitemap-registry.xml'
       preLoaderRoute: typeof SitemapRegistryDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap-signals.xml': {
+      id: '/sitemap-signals.xml'
+      path: '/sitemap-signals.xml'
+      fullPath: '/sitemap-signals.xml'
+      preLoaderRoute: typeof SitemapSignalsDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/sitemap.xml': {
@@ -3687,9 +3727,11 @@ const rootRouteChildren: RootRouteChildren = {
   ResearchDeckPreviewRoute: ResearchDeckPreviewRoute,
   RssDotxmlRoute: RssDotxmlRoute,
   SignalWaveRoute: SignalWaveRoute,
+  SitemapActivityDotxmlRoute: SitemapActivityDotxmlRoute,
   SitemapFeedDotxmlRoute: SitemapFeedDotxmlRoute,
   SitemapPagesDotxmlRoute: SitemapPagesDotxmlRoute,
   SitemapRegistryDotxmlRoute: SitemapRegistryDotxmlRoute,
+  SitemapSignalsDotxmlRoute: SitemapSignalsDotxmlRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   TourRoute: TourRoute,
   VideoRoute: VideoRoute,

@@ -21,6 +21,7 @@ import { AgentLauncher } from "../agent/AgentLauncher";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { ImageLoading } from '@/components/ImageLoading';
 import { HOME_DESCRIPTION } from "@/components/site/home-geo";
+import { alternatesOf, pageLocales, splitLocale } from "@/lib/site-locales";
 import { CompanyAnalyticsTracker } from "@/company-analytics/CompanyAnalyticsTracking";
 
 function NotFoundComponent() {
@@ -173,6 +174,8 @@ function RootShell({ children }: { children: ReactNode }) {
         <script dangerouslySetInnerHTML={{ __html: ASSET_HEAL }} />
         <HeadContent />
         {!OWN_CANONICAL(clean) && <link rel="canonical" href={SITE_URL + (clean === "/" ? "/" : clean)} />}
+        {/* Language versions of this page; empty until a language is enabled in site-locales.ts. */}
+        {alternatesOf(splitLocale(clean, pageLocales()).path, pageLocales()).map((a) => <link key={a.hreflang} rel="alternate" hrefLang={a.hreflang} href={SITE_URL + (a.path === "/" ? "/" : a.path)} />)}
       </head>
       <body>
         {children}

@@ -60,11 +60,12 @@ describe("robots access", () => {
 
 describe("sitemap reading", () => {
   it("turns index entries into host-relative paths and counts addresses", () => {
-    const index = `<sitemapindex><sitemap><loc>https://canton.w3ai.io/sitemap-pages.xml</loc></sitemap><sitemap><loc>https://canton.w3ai.io/sitemap-feed.xml?page=2&amp;x=1</loc></sitemap></sitemapindex>`;
-    expect(sitemapChildren(index)).toEqual(["/sitemap-pages.xml", "/sitemap-feed.xml?page=2&x=1"]);
+    const index = `<sitemapindex><sitemap><loc>https://canton.w3ai.io/sitemap-pages.xml</loc></sitemap><sitemap><loc>https://canton.w3ai.io/sitemap-signals.xml?page=2&amp;x=1</loc></sitemap></sitemapindex>`;
+    expect(sitemapChildren(index)).toEqual(["/sitemap-pages.xml", "/sitemap-signals.xml?page=2&x=1"]);
     expect(sitemapChildren("<urlset><url><loc>https://canton.w3ai.io/</loc></url></urlset>")).toEqual([]);
     expect(countLocs("<urlset><url><loc>a</loc></url><url><loc>b</loc></url></urlset>")).toBe(2);
     expect(sitemapKind("/sitemap-feed.xml?page=2")).toBe("Stories");
+    expect(sitemapKind("/sitemap-activity.xml?page=2")).toBe("Stories");
     expect(sitemapKind("/sitemap-registry.xml")).toBe("Registry");
   });
 });

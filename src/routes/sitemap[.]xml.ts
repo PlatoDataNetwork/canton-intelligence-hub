@@ -1,25 +1,19 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { publicDb } from "@/lib/server/public-db";
-import { feedSitemapCount } from "@/lib/sitemap-feed.server";
-import { feedSitemapChildPaths, sitemapIndexXml } from "@/lib/sitemap-content";
+import { activityFileDates, signalsFileDates } from "@/lib/sitemap-signals.server";
+import { XML_HEADERS, sitemapIndexEntries, sitemapIndexXml } from "@/lib/sitemap-content";
 
+/* The sitemap index: pages, registry, editorial signals, GitHub activity; one set per enabled language. */
 export const Route = createFileRoute("/sitemap.xml")({
   server: {
     handlers: {
       GET: async () => {
         try {
-          const count = await feedSitemapCount(publicDb());
-          return new Response(sitemapIndexXml(feedSitemapChildPaths(count)), {
-            headers: {
-              "Content-Type": "application/xml; charset=utf-8",
-              "Cache-Control": "public, max-age=3600, s-maxage=3600, stale-while-revalidate=86400",
-            },
-          });
+          const db = publicDb();
+          const [signals, activity] = await Promise.all([signalsFileDates(db), activityFileDates(db)]);
+          return new Response(sitemapIndexXml(sitemapIndexEntries(signals, activity)), { headers: XML_HEADERS });
         } catch {
-          return new Response("Sitemap index is temporarily unavailable.", {
-            status: 502,
-            headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" },
-          });
+          return new Response("Sitemap index is temporarily unavailable.", { status: 502, headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" } });
         }
       },
     },

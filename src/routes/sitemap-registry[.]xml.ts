@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import registry from "../../public/canton/data/registry.json";
-import { urlSetXml } from "@/lib/sitemap-content";
+import { XML_HEADERS, sitemapLang, urlSetXml } from "@/lib/sitemap-content";
 
 const PATHS = (registry as { projects: { id: string }[] }).projects
   .map((p) => `/registry/${encodeURIComponent(p.id)}`);
@@ -8,12 +8,11 @@ const PATHS = (registry as { projects: { id: string }[] }).projects
 export const Route = createFileRoute("/sitemap-registry.xml")({
   server: {
     handlers: {
-      GET: () => new Response(urlSetXml(PATHS, { changefreq: "weekly", priority: 0.7 }), {
-        headers: {
-          "Content-Type": "application/xml; charset=utf-8",
-          "Cache-Control": "public, max-age=3600, s-maxage=3600, stale-while-revalidate=86400",
-        },
-      }),
+      GET: ({ request }) => {
+        const lang = sitemapLang(new URL(request.url));
+        if (lang === null) return new Response("Sitemap not found.", { status: 404, headers: { "Cache-Control": "no-store" } });
+        return new Response(urlSetXml(PATHS, { changefreq: "weekly", priority: 0.7 }, { lang }), { headers: XML_HEADERS });
+      },
     },
   },
 });

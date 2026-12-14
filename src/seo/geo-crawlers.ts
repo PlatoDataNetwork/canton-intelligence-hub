@@ -107,6 +107,6 @@ export function sitemapChildren(xml: string): string[] {
 export function sitemapKind(path: string): "Pages" | "Registry" | "Stories" | "Other" {
   if (path.includes("sitemap-pages")) return "Pages";
   if (path.includes("sitemap-registry")) return "Registry";
-  if (path.includes("sitemap-feed")) return "Stories";
+  if (/sitemap-(feed|signals|activity)/.test(path)) return "Stories";
   return "Other";
 }

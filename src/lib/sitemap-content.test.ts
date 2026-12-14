@@ -1,24 +1,41 @@
 import { describe, expect, it } from "vitest";
-import { SITEMAP_PAGE_PATHS, feedSitemapChildPaths, feedSitemapPaths, sitemapIndexXml, urlSetXml, researchSitemapEntries } from "./sitemap-content";
+import { SITEMAP_PAGE_PATHS, feedSitemapPaths, sitemapIndexEntries, sitemapIndexXml, urlSetXml, researchSitemapEntries } from "./sitemap-content";
 import { RESEARCH_SITEMAP_ENTRIES } from "./sitemap-research";
 
 describe("sitemap groups", () => {
-  it("lists one numbered feed sitemap per 1,000 stories", () => {
-    expect(feedSitemapChildPaths(0)).toEqual(["/sitemap-pages.xml", "/sitemap-registry.xml"]);
-    expect(feedSitemapChildPaths(1)).toEqual(["/sitemap-pages.xml", "/sitemap-registry.xml", "/sitemap-feed.xml?page=1"]);
-    expect(feedSitemapChildPaths(1000)).toEqual(["/sitemap-pages.xml", "/sitemap-registry.xml", "/sitemap-feed.xml?page=1"]);
-    expect(feedSitemapChildPaths(1001)).toEqual(["/sitemap-pages.xml", "/sitemap-registry.xml", "/sitemap-feed.xml?page=1", "/sitemap-feed.xml?page=2"]);
-    expect(feedSitemapChildPaths(9441)).toHaveLength(12);
+  it("indexes pages, registry, every signals file and every activity file, with each file's newest date", () => {
+    const entries = sitemapIndexEntries(["2026-12-14T10:00:00Z", "2026-11-01T00:00:00Z"], ["2026-12-15T09:00:00Z"], []);
+    expect(entries.map((e) => e.path)).toEqual(["/sitemap-pages.xml", "/sitemap-registry.xml", "/sitemap-signals.xml?page=1", "/sitemap-signals.xml?page=2", "/sitemap-activity.xml?page=1"]);
+    const xml = sitemapIndexXml(entries);
+    expect(xml).toContain("<sitemapindex");
+    expect(xml).toContain("<loc>https://canton.w3ai.io/sitemap-signals.xml?page=2</loc><lastmod>2026-11-01T00:00:00.000Z</lastmod>");
+    expect(xml).not.toContain("<urlset");
+    expect(xml).not.toContain("sitemap-feed");
   });
 
-  it("keeps the parent as an index of core pages and numbered feed groups", () => {
-    const xml = sitemapIndexXml(feedSitemapChildPaths(1001));
-    expect(xml).toContain("<sitemapindex");
-    expect(xml).toContain("<loc>https://canton.w3ai.io/sitemap-pages.xml</loc>");
-    expect(xml).toContain("<loc>https://canton.w3ai.io/sitemap-feed.xml?page=1</loc>");
-    expect(xml).toContain("<loc>https://canton.w3ai.io/sitemap-feed.xml?page=2</loc>");
-    expect(xml).not.toContain("<urlset");
-    expect(xml).not.toContain("/signals/canton-");
+  it("repeats every file per enabled language, English first", () => {
+    const paths = sitemapIndexEntries(["2026-12-14T10:00:00Z"], [], ["ar"]).map((e) => e.path);
+    expect(paths).toEqual(["/sitemap-pages.xml", "/sitemap-registry.xml", "/sitemap-signals.xml?page=1", "/sitemap-pages.xml?lang=ar", "/sitemap-registry.xml?lang=ar", "/sitemap-signals.xml?page=1&lang=ar"]);
+  });
+
+  it("leaves search results and redirecting aliases out of the page list", () => {
+    expect(SITEMAP_PAGE_PATHS).not.toContain("/search");
+    expect(SITEMAP_PAGE_PATHS).not.toContain("/exports");
+  });
+
+  it("writes English only, without hreflang, while no other language is enabled", () => {
+    const xml = urlSetXml(["/signals"], {}, { locales: [] });
+    expect(xml).not.toContain("xhtml:link");
+    expect(xml).toContain("<loc>https://canton.w3ai.io/signals</loc>");
+  });
+
+  it("lists every language version of a page once a language is enabled", () => {
+    const en = urlSetXml(["/signals", "/"], {}, { locales: ["ar", "zh"] });
+    expect(en).toContain('xmlns:xhtml="http://www.w3.org/1999/xhtml"');
+    expect(en).toContain('<loc>https://canton.w3ai.io/signals</loc><xhtml:link rel="alternate" hreflang="en" href="https://canton.w3ai.io/signals"/><xhtml:link rel="alternate" hreflang="ar" href="https://canton.w3ai.io/ar/signals"/><xhtml:link rel="alternate" hreflang="zh-Hans" href="https://canton.w3ai.io/zh/signals"/><xhtml:link rel="alternate" hreflang="x-default" href="https://canton.w3ai.io/signals"/>');
+    const ar = urlSetXml(["/signals", "/"], {}, { lang: "ar", locales: ["ar"] });
+    expect(ar).toContain("<loc>https://canton.w3ai.io/ar/signals</loc>");
+    expect(ar).toContain("<loc>https://canton.w3ai.io/ar</loc>");
   });
 
   it("keeps core pages separate and removes duplicate paths", () => {
