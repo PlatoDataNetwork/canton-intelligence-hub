@@ -3,6 +3,7 @@ import { publicDb } from "@/lib/server/public-db";
 import { activityFileDates, signalsFileDates } from "@/lib/sitemap-signals.server";
 import { XML_HEADERS, sitemapIndexEntries, sitemapIndexXml } from "@/lib/sitemap-content";
 
+/* SHARED FILE: identical in every site's repo. */
 /* The sitemap index: pages, registry, editorial signals, GitHub activity; one set per enabled language. */
 export const Route = createFileRoute("/sitemap.xml")({
   server: {

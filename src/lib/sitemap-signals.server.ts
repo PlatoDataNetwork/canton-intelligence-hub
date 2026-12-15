@@ -2,6 +2,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { ACTIVITY_PAGE_SIZE, SIGNALS_PAGE_SIZE } from "@/lib/sitemap-content";
 
 /*
+ * SHARED FILE: identical in every site's repo.
  * Signal pages for the sitemaps, read with the public key (anon policies apply).
  * - Editorial signals: news, web and briefing stories. A story is listed only when its page
  *   opens with a full article, exactly as /api/public/feed-story serves it; stories whose

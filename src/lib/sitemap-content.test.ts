@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { SITEMAP_PAGE_PATHS, feedSitemapPaths, sitemapIndexEntries, sitemapIndexXml, urlSetXml, researchSitemapEntries } from "./sitemap-content";
-import { RESEARCH_SITEMAP_ENTRIES } from "./sitemap-research";
+import { SITEMAP_PAGE_PATHS, feedSitemapPaths, sitemapIndexEntries, sitemapIndexXml, urlSetXml, researchSitemapEntries, SITEMAP_BASE_URL } from "./sitemap-content";
+
+/* SHARED FILE: identical in every site's repo. */
+const B = SITEMAP_BASE_URL;
 
 describe("sitemap groups", () => {
   it("indexes pages, registry, every signals file and every activity file, with each file's newest date", () => {
@@ -8,7 +10,7 @@ describe("sitemap groups", () => {
     expect(entries.map((e) => e.path)).toEqual(["/sitemap-pages.xml", "/sitemap-registry.xml", "/sitemap-signals.xml?page=1", "/sitemap-signals.xml?page=2", "/sitemap-activity.xml?page=1"]);
     const xml = sitemapIndexXml(entries);
     expect(xml).toContain("<sitemapindex");
-    expect(xml).toContain("<loc>https://canton.w3ai.io/sitemap-signals.xml?page=2</loc><lastmod>2026-11-01T00:00:00.000Z</lastmod>");
+    expect(xml).toContain(`<loc>${B}/sitemap-signals.xml?page=2</loc><lastmod>2026-11-01T00:00:00.000Z</lastmod>`);
     expect(xml).not.toContain("<urlset");
     expect(xml).not.toContain("sitemap-feed");
   });
@@ -26,23 +28,23 @@ describe("sitemap groups", () => {
   it("writes English only, without hreflang, while no other language is enabled", () => {
     const xml = urlSetXml(["/signals"], {}, { locales: [] });
     expect(xml).not.toContain("xhtml:link");
-    expect(xml).toContain("<loc>https://canton.w3ai.io/signals</loc>");
+    expect(xml).toContain(`<loc>${B}/signals</loc>`);
   });
 
   it("lists every language version of a page once a language is enabled", () => {
     const en = urlSetXml(["/signals", "/"], {}, { locales: ["ar", "zh"] });
     expect(en).toContain('xmlns:xhtml="http://www.w3.org/1999/xhtml"');
-    expect(en).toContain('<loc>https://canton.w3ai.io/signals</loc><xhtml:link rel="alternate" hreflang="en" href="https://canton.w3ai.io/signals"/><xhtml:link rel="alternate" hreflang="ar" href="https://canton.w3ai.io/ar/signals"/><xhtml:link rel="alternate" hreflang="zh-Hans" href="https://canton.w3ai.io/zh/signals"/><xhtml:link rel="alternate" hreflang="x-default" href="https://canton.w3ai.io/signals"/>');
+    expect(en).toContain(`<loc>${B}/signals</loc><xhtml:link rel="alternate" hreflang="en" href="${B}/signals"/><xhtml:link rel="alternate" hreflang="ar" href="${B}/ar/signals"/><xhtml:link rel="alternate" hreflang="zh-Hans" href="${B}/zh/signals"/><xhtml:link rel="alternate" hreflang="x-default" href="${B}/signals"/>`);
     const ar = urlSetXml(["/signals", "/"], {}, { lang: "ar", locales: ["ar"] });
-    expect(ar).toContain("<loc>https://canton.w3ai.io/ar/signals</loc>");
-    expect(ar).toContain("<loc>https://canton.w3ai.io/ar</loc>");
+    expect(ar).toContain(`<loc>${B}/ar/signals</loc>`);
+    expect(ar).toContain(`<loc>${B}/ar</loc>`);
   });
 
   it("keeps core pages separate and removes duplicate paths", () => {
-    const xml = urlSetXml([...SITEMAP_PAGE_PATHS, "/research"]);
-    expect(xml).toContain("<loc>https://canton.w3ai.io/research</loc>");
-    expect(xml).toContain("<loc>https://canton.w3ai.io/signals</loc>");
-    expect(xml).not.toContain("<loc>https://canton.w3ai.io/signal</loc>");
+    const xml = urlSetXml([...SITEMAP_PAGE_PATHS, "/signals"]);
+    expect(xml).toContain(`<loc>${B}/</loc>`);
+    expect(xml).toContain(`<loc>${B}/signals</loc>`);
+    expect(xml).not.toContain(`<loc>${B}/signal</loc>`);
     expect(xml).not.toContain("/sitemap.xml</loc>");
     expect(xml.match(/<url>/g)).toHaveLength(SITEMAP_PAGE_PATHS.length);
   });
@@ -67,19 +69,7 @@ describe("sitemap url tags", () => {
   });
 });
 
-describe("completed research sitemap", () => {
-  it("includes the completed flagship report on canton.w3ai.io", () => {
-    expect(urlSetXml(RESEARCH_SITEMAP_ENTRIES)).toContain("<loc>https://canton.w3ai.io/research/canton-ecosystem-intokenization</loc>");
-  });
-  it("includes all five published research collections without duplicate reports", () => {
-    const paths = RESEARCH_SITEMAP_ENTRIES.map((entry) => entry.path);
-    expect(paths).toContain("/research/canton-vs-chainlink-dvp");
-    expect(paths).toContain("/research/dtcc-tokenization-institutional-adoption");
-    expect(paths).toContain("/research/rwa-canton-next-100-trillion");
-    expect(paths).toContain("/research/validators-canton-node-network-overview");
-    expect(paths).toContain("/research/hypernative-deep-dive");
-    expect(new Set(paths).size).toBe(paths.length);
-  });
+describe("research sitemap entries", () => {
   it("excludes reports without a nonempty matching published body", () => {
     const entries = researchSitemapEntries([
       { id: "complete", file: "research/complete.article.html" },
@@ -89,9 +79,5 @@ describe("completed research sitemap", () => {
       { id: "complete", file: "research/complete.article.html" },
     ], { "research/complete.article.html": "<article>Published report</article>", "research/empty.article.html": "  " });
     expect(entries.map((entry) => entry.path)).toEqual(["/research/complete"]);
-  });
-  it("omits research lastmod rather than using publication, build or current dates", () => {
-    expect(RESEARCH_SITEMAP_ENTRIES.length).toBeGreaterThan(0);
-    expect(urlSetXml(RESEARCH_SITEMAP_ENTRIES)).not.toContain("<lastmod>");
   });
 });

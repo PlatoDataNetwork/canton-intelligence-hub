@@ -5,6 +5,7 @@ import { XML_HEADERS, feedSitemapEntries, sitemapLang, urlSetXml } from "@/lib/s
 
 const notFound = () => new Response("Sitemap page not found.", { status: 404, headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" } });
 
+/* SHARED FILE: identical in every site's repo. */
 /* GitHub activity signals (commits, pull requests, releases), newest first, numbered with ?page=. */
 export const Route = createFileRoute("/sitemap-activity.xml")({
   server: {

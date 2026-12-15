@@ -1,7 +1,10 @@
 import { feedSlug } from "@/lib/feed-slug";
 import { alternatesOf, localizedPath, siteLocales } from "@/lib/site-locales";
 
-export const SITEMAP_BASE_URL = "https://canton.w3ai.io";
+import { SITE_DAILY_PATHS, SITE_PAGE_PATHS, SITE_URL } from "@/site/site.config";
+
+/* SHARED FILE: identical in every site's repo. Site-specific values come from src/site/site.config.ts. */
+export const SITEMAP_BASE_URL = SITE_URL;
 /** Editorial signals per sitemap file. */
 export const SIGNALS_PAGE_SIZE = 1000;
 /** GitHub activity per sitemap file (each <url> is small; well under the 50,000-URL / 50 MB limit). */
@@ -9,14 +12,8 @@ export const ACTIVITY_PAGE_SIZE = 5000;
 /** @deprecated old name, kept for callers of the 1,000-row page size. */
 export const SITEMAP_PAGE_SIZE = SIGNALS_PAGE_SIZE;
 
-// Public, indexable pages that answer 200 without a redirect. Add new public pages here.
-// Search results (/search) and redirecting aliases (/exports → /data-export) stay out.
-export const SITEMAP_PAGE_PATHS = [
-  "/", "/video", "/video/canton-in-tokenization", "/video/deepdive", "/video/teaser", "/deepdive", "/about", "/cipx-index", "/research", "/community", "/disclaimer", "/signals", "/blog", "/projects",
-  "/overview", "/registry", "/showcase", "/whitepapers", "/calendar", "/backtest", "/social", "/rewards", "/index",
-  "/developers", "/dev-fund", "/validators", "/api", "/adoption", "/analyst", "/coverage", "/data-export", "/deck", "/divergence", "/explorer",
-  "/wiki", "/github", "/graph", "/network", "/universe", "/roadmap", "/method", "/network/analytics",
-] as const;
+/** Public, indexable pages (set per site in src/site/site.config.ts). */
+export const SITEMAP_PAGE_PATHS = SITE_PAGE_PATHS;
 
 const XML_ENTITIES: Record<string, string> = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&apos;" };
 const escapeXml = (value: string) => value.replace(/[&<>"']/g, (character) => XML_ENTITIES[character] ?? character);
@@ -100,7 +97,7 @@ export function urlSetXml(
 
 /** Fixed pages: home highest, live feeds daily, reference pages weekly. */
 export function pageSitemapEntries(paths: readonly string[]): SitemapEntry[] {
-  const DAILY = new Set(["/", "/signals", "/blog", "/overview", "/registry", "/calendar", "/index", "/cipx-index", "/research"]);
+  const DAILY = new Set(SITE_DAILY_PATHS);
   return paths.map((path) => ({ path, changefreq: DAILY.has(path) ? "daily" : "weekly", priority: path === "/" ? 1 : DAILY.has(path) ? 0.8 : 0.6 }));
 }
 

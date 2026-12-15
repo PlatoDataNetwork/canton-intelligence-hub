@@ -1,7 +1,8 @@
 import { LANGUAGES } from "@/sip/lib/i18n";
 
 /**
- * Languages the public site serves under a path prefix: canton.w3ai.io/ar/signals, /es/about…
+ * SHARED FILE: identical in every site's repo.
+ * Languages the public site serves under a path prefix: <site>/ar/signals, /es/about…
  * English is the default and has no prefix. Add a language's slug here only once its /<slug>/…
  * pages are live: the sitemaps then list every page in that language with hreflang alternates,
  * and every page's <head> links its language versions. For the sitemaps only, the SITE_LOCALES
