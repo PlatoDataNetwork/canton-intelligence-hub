@@ -6,6 +6,7 @@ import { LogoImage } from '@/components/LogoImage';
 import { KitSelect } from "@/components/ui/kit-select";
 import { Input } from "@/components/ui/input";
 import { PageHeader } from "@/components/site/PageHeader";
+import { RegistryCard } from "@/registry-card/RegistryCard";
 
 const regQuery = queryOptions({ queryKey: ["registry-data"], queryFn: loadRegistryData, staleTime: 60 * 60_000 });
 /** Project ids that have a published Showcase article, so the card's Showcase icon only links when one exists. */
@@ -79,6 +80,8 @@ function RegistryPage() {
   const [n, setN] = useState(60);
   const [viewMode, setView] = useState<"grid" | "list">(() => (typeof localStorage !== "undefined" && localStorage.getItem("ci-regview") === "list" ? "list" : "grid"));
   const [flipped, setFlipped] = useState<string | null>(null);
+  const [saved, setSaved] = useState<Record<string, true>>(() => { try { return JSON.parse(localStorage.getItem("ci-reg-saved") || "{}"); } catch { return {}; } });
+  const toggleSave = (id: string) => setSaved((o) => { const n = { ...o }; if (n[id]) delete n[id]; else n[id] = true; localStorage.setItem("ci-reg-saved", JSON.stringify(n)); return n; });
   const sort = s.sort || "name";
   const zero: Gh = { repos: 0, score: null };
   const gh = (id: string) => data.gh[id] ?? zero;
@@ -137,20 +140,6 @@ function RegistryPage() {
       </div>
     );
   };
-  /** Card header: control icons on their own line, then the logo with the name beside it. */
-  const TopRow = ({ p, ghUrl, onFlip }: { p: Project; ghUrl: string | undefined; onFlip: () => void }) => (
-    <div className="pc-head">
-      <div className="pc-top">
-        <Logo p={p} />
-        <div className="pc-id">
-          <b>{p.name}</b>
-          {p.focus && <button type="button" className="pc-util" aria-pressed={focusF === p.focus} title={`${p.name} focuses on ${p.focus}. Click to show only ${p.focus} projects; click again to clear.`} onClick={(e) => { e.stopPropagation(); setN(60); setFocusF(focusF === p.focus ? "" : p.focus!); }}>{p.focus}</button>}
-        </div>
-      </div>
-      <CornerIcons p={p} ghUrl={ghUrl} onFlip={onFlip} />
-    </div>
-  );
-
   return (
     <main>
       <PageHeader as="header" className="page-head-inset" eyebrow="Master ecosystem database" primary="Project Registry." secondary="Canonical ecosystem directory." lede="One canonical record per project, merged from the official directory, the independent Canton Wiki and CCTools. Records merge only on identical names, or same website domain plus a name prefix; everything else stays separate and is linked in the graph." />
@@ -174,38 +163,17 @@ function RegistryPage() {
       {viewMode === "grid" ? (
         <div className="reg-grid">
           <div className="reg-count">{num(rows.length)} of {num(data.projects.length)} projects</div>
-          <div className="pgrid">
-            {rows.slice(0, n).map((p, i) => {
-              const g = gh(p.id);
-              const site = p.website || p.links.find((l) => l.type === "website")?.url;
+          <div className="rwa rwa-embed reg-rwc"><div className="rw-grid">
+            {rows.slice(0, n).map((p) => {
               const ghUrl = p.links.find((l) => l.type === "github")?.url;
               const flip = () => setFlipped(flipped === p.id ? null : p.id);
-              return (
-                <div key={p.id} className={`pcard${flipped === p.id ? " flipped" : ""}`} tabIndex={0} role="button" aria-label={`${p.name} — show details`} style={{ "--i": Math.min(i, 24) } as React.CSSProperties}
-                  onClick={(e) => { if ((e.target as HTMLElement).closest("a,button")) return; flip(); }}
-                  onKeyDown={(e) => { if ((e.key === "Enter" || e.key === " ") && e.target === e.currentTarget) { e.preventDefault(); flip(); } }}>
-                  <div className="pc-inner">
-                    <div className="pc-face pc-front">
-                      <TopRow p={p} ghUrl={ghUrl} onFlip={flip} />
-                      <p className="pc-desc">{p.card?.blurb || p.tagline?.text || p.descriptions[0]?.text || "No description in the source directories."}</p>
-                      <div className="pc-tags">{cardTags(p).length ? cardTags(p).map((t) => <span key={t} className="pill">{t}</span>) : <span className="na">none tagged</span>}</div>
-                      <div className="pc-actions"><Link className="pc-open" to="/$" params={{ _splat: `project/${p.id}` }}>Open project →</Link><AnalyseBtn p={p} /></div>
-                    </div>
-                    <div className="pc-face pc-back">
-                      <TopRow p={p} ghUrl={ghUrl} onFlip={flip} />
-                      <div className="pc-more">
-                        <div><span>Adoption</span><b>{STAGE_LABEL[p.adoption.stage]}{p.adoption.news_mentions ? ` · ${p.adoption.news_mentions} news` : ""}</b></div>
-                        <div><span>Public code</span><b>{g.repos ? `${g.score != null ? g.score.toFixed(1) : "—"} · ${g.repos} repos` : "none linked"}</b></div>
-                        <div><span>Company URL</span><b>{site ? <a className="pc-url" href={site} target="_blank" rel="noopener noreferrer">{hostOf(site)}</a> : "none"}</b></div>
-                        <div><span>GitHub URL</span><b>{ghUrl ? <a className="pc-url" href={ghUrl} target="_blank" rel="noopener noreferrer">{ghUrl.replace(/^https?:\/\/(www\.)?github\.com\//, "")}</a> : "none"}</b></div>
-                      </div>
-                      <div className="pc-actions"><Link className="pc-open" to="/$" params={{ _splat: `project/${p.id}` }}>Open project →</Link><AnalyseBtn p={p} /></div>
-                    </div>
-                  </div>
-                </div>
-              );
+              return <RegistryCard key={p.id} p={p} g={gh(p.id)} tags={cardTags(p)} flipped={flipped === p.id} onFlip={flip}
+                icons={<CornerIcons p={p} ghUrl={ghUrl} onFlip={flip} />}
+                saved={!!saved[p.id]} onSave={() => toggleSave(p.id)}
+                focusOn={focusF === p.focus} onFocus={() => { setN(60); setFocusF(focusF === p.focus ? "" : p.focus || ""); }}
+                onAgent={() => analyse(p, gh(p.id))} />;
             })}
-          </div>
+          </div></div>
           {more}
         </div>
       ) : (

@@ -8,7 +8,7 @@ export type Project = {
   /** Two-line card blurb + 3 focus tags from scripts/card-copy.py. */
   card?: { blurb: string; tags: string[] } | undefined;
 };
-export type Gh = { repos: number; score: number | null };
+export type Gh = { repos: number; score: number | null; commits?: number; contributors?: number; last?: string | null };
 export type RegistryData = { projects: Project[]; stages: string[]; schemaFields: number; gh: Record<string, Gh> };
 
 
