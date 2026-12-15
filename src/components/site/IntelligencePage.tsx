@@ -122,20 +122,18 @@ export function IntelligencePage({ app = false }: { app?: boolean }) {
   const href = (i: Item) => `/signals/${slugOf(i.title)}`;
   // Section shortcuts shown in the toolbar next to the layout switch. Inside the
   // Terminal every shortcut stays in the Terminal; on the public site it stays on
-  // the public site, except Showcase and Developers, which have no public page yet.
+  // the public site, except Developers, which has no public page yet.
   const SECTIONS = app
     ? [
         { href: "/signals", label: "Signals" },
         { href: "/research", label: "Research" },
         { href: "/intelligence", label: "Intelligence", current: true },
-        { href: "/showcase", label: "Showcase" },
         { href: "/developers", label: "Developers" },
       ]
     : [
         { href: "/signals", label: "Signals" },
         { href: "/research", label: "Research" },
         { href: "/signals", label: "Intelligence", current: true },
-        { href: "/showcase", label: "Showcase" },
         { href: "/developers", label: "Developers" },
       ];
   const Meta = ({ i }: { i: Item }) => (

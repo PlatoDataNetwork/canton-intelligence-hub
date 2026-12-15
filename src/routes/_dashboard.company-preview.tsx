@@ -5,8 +5,8 @@ import { CompanyReview } from '@/components/company-review/CompanyReview';
 import { Button } from '@/components/ui/button';
 
 const profileQuery = queryOptions({ queryKey: ['company-consolidated-preview'], queryFn: loadCompanyProfile, staleTime: 60 * 60_000 });
-const title = 'Canton Signals Company Preview — Registry & Showcase';
-const description = 'A consolidated Canton Signals company profile combining sourced Showcase research with structured Project Registry facts and public code evidence.';
+const title = 'Canton Signals Company Preview — Registry';
+const description = 'A consolidated Canton Signals company profile combining sourced company research with structured Project Registry facts and public code evidence.';
 
 export const Route = createFileRoute('/_dashboard/company-preview')({
   ssr: false,

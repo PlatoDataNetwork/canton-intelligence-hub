@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { queryOptions, useQuery, useSuspenseQuery } from "@tanstack/react-query";
+import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 import { loadRegistryData, STAGE_LABEL, VERIF, type Gh, type Project } from "@/components/dashboard/registry-data";
 import { LogoImage } from '@/components/LogoImage';
 import { KitSelect } from "@/components/ui/kit-select";
@@ -9,17 +9,6 @@ import { PageHeader } from "@/components/site/PageHeader";
 import { RegistryCard } from "@/registry-card/RegistryCard";
 
 const regQuery = queryOptions({ queryKey: ["registry-data"], queryFn: loadRegistryData, staleTime: 60 * 60_000 });
-/** Project ids that have a published Showcase article, so the card's Showcase icon only links when one exists. */
-const spotQuery = queryOptions({
-  queryKey: ["spotlight-ids"],
-  queryFn: async () => {
-    const r = await fetch("/canton/research/spotlights.json");
-    if (!r.ok) throw new Error("Could not load showcases.");
-    const j = (await r.json()) as Array<{ pid?: string; id: string }>;
-    return new Set(j.map((x) => x.pid || x.id.replace(/^spotlight-/, "")));
-  },
-  staleTime: 60 * 60_000,
-});
 type S = { q?: string | undefined; src?: string | undefined; role?: string | undefined; util?: string | undefined; tag?: string | undefined; stage?: string | undefined; sort?: string | undefined };
 const str = (v: unknown) => (typeof v === "string" && v ? v : undefined);
 
@@ -44,7 +33,6 @@ export const Route = createFileRoute("/_dashboard/registry")({
   head: () => ({ meta: [{ title: T }, { name: "description", content: D }, { property: "og:title", content: T }, { property: "og:description", content: D }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }, { property: "og:image", content: "https://canton.w3ai.io/og-image.jpg?v=5" }, { name: "twitter:image", content: "https://canton.w3ai.io/og-image.jpg?v=5" }], links: [{ rel: "canonical", href: "https://canton.w3ai.io/registry" }], scripts: [{ type: "application/ld+json", children: JSON.stringify(DATASET) }] }),
   ssr: false,
   loader: ({ context }) => {
-    void context.queryClient.prefetchQuery(spotQuery);
     return context.queryClient.ensureQueryData(regQuery);
   },
   component: RegistryPage,
@@ -72,8 +60,6 @@ function analyse(p: Project, g: Gh) {
 
 function RegistryPage() {
   const data = useSuspenseQuery(regQuery).data;
-  // Showcase availability supplements the cards; it must not suspend the directory.
-  const spots = useQuery(spotQuery).data;
   const s = Route.useSearch();
   const navigate = useNavigate({ from: "/registry" });
   const set = (k: keyof S, v: string) => navigate({ search: (prev: S) => ({ ...prev, [k]: v || undefined }), replace: true });
@@ -111,9 +97,8 @@ function RegistryPage() {
   const tags = (p: Project) => [...p.roles.filter((r) => !r.startsWith("Apps (")), ...p.utilities].slice(0, 3);
   const more = rows.length > n && <div className="reg-more"><button className="more" onClick={() => setN(n + 60)}>Show {Math.min(60, rows.length - n)} more</button></div>;
   const AnalyseBtn = ({ p }: { p: Project }) => <button className="pc-analyse" type="button" aria-label={`Ask the Agent about ${p.name}`} title={`Ask the Agent about ${p.name}`} onClick={(e) => { e.stopPropagation(); analyse(p, gh(p.id)); }}>Agent</button>;
-  /** Card control strip: MindMap, GitHub, Showcase, then the flip control at the right end. */
+  /** Card control strip: MindMap, GitHub, then the flip control at the right end. */
   const CornerIcons = ({ p, ghUrl, onFlip }: { p: Project; ghUrl: string | undefined; onFlip: () => void }) => {
-    const hasSpot = spots?.has(p.id) ?? false;
     const stop = (e: React.SyntheticEvent) => e.stopPropagation();
     return (
       <div className="pc-icons">
@@ -126,13 +111,6 @@ function RegistryPage() {
             </a>
           : <span className="pc-icon off" aria-label={`No GitHub linked for ${p.name}`} title={`${p.name} has no GitHub linked yet`}>
               <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.35.77 1.05.77 2.12 0 1.53-.01 2.76-.01 3.14 0 .31.21.67.8.56A10.52 10.52 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z" /></svg>
-            </span>}
-        {hasSpot
-          ? <Link className="pc-icon" to="/$" params={{ _splat: `research/spotlight-${p.id}` }} aria-label={`${p.name} Showcase`} title={`Read the ${p.name} Showcase`} onClick={stop}>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 2l2.9 6.26 6.6 1.04-4.75 4.4 1.2 6.55L12 17l-5.95 3.25 1.2-6.55L2.5 9.3l6.6-1.04z" /></svg>
-            </Link>
-          : <span className="pc-icon off" aria-label={`No Showcase for ${p.name} yet`} title={`${p.name} has no Showcase article yet`}>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 2l2.9 6.26 6.6 1.04-4.75 4.4 1.2 6.55L12 17l-5.95 3.25 1.2-6.55L2.5 9.3l6.6-1.04z" /></svg>
             </span>}
         <button type="button" className="pc-flip" aria-label={`Flip the ${p.name} card`} title={flipped === p.id ? "Show the summary" : "Show the details"} onClick={(e) => { stop(e); onFlip(); }}>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M17 2l4 4-4 4" /><path d="M3 11V9a4 4 0 0 1 4-4h14" /><path d="M7 22l-4-4 4-4" /><path d="M21 13v2a4 4 0 0 1-4 4H3" /></svg>

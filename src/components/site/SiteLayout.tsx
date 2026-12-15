@@ -9,7 +9,7 @@ import { BrandMark } from "@/components/BrandMark";
 import { HeaderSearch } from "@/components/site/HeaderSearch";
 import { HeaderVoucher } from "@/components/dashboard/VoucherOrb";
 import { IntroVideoOverlay } from "@/components/site/IntroVideo";
-import { SignalsIcon, IndexIcon, ShowcaseIcon, RegistryIcon, MediaIcon, TabletExtraLinks } from "@/components/site/header-icons";
+import { SignalsIcon, IndexIcon, RegistryIcon, MediaIcon, TabletExtraLinks } from "@/components/site/header-icons";
 import "@/agent/agent.css";
 import { useScrollMotion } from "@/components/site/useScrollMotion";
 import { Button } from "@/components/ui/button";
@@ -75,7 +75,6 @@ export function SiteLayout({ children, initialVideo = false, onVideoClose, video
             </button>
             <a href="/signals" className="site-icon-btn" data-tablet-action="" aria-label="Signals" title="Signals">{SignalsIcon}</a>
             <a href="/index" className="site-icon-btn" data-tablet-action="" aria-label="CIPX Index" title="CIPX Index">{IndexIcon}</a>
-            <a href="/showcase" className="site-icon-btn" data-tablet-action="" aria-label="Company Showcase" title="Company Showcase">{ShowcaseIcon}</a>
             <a href="/registry" className="site-icon-btn" data-tablet-action="" aria-label="Project Registry" title="Project Registry">{RegistryIcon}</a>
             <TabletExtraLinks className="site-icon-btn" />
             <Button variant="ghost" size="icon" className="site-icon-btn site-media-btn" data-tablet-action="" aria-label="Play the Canton Signals intro video" title="Watch the Canton Signals intro" onClick={() => setVideo(true)}>{MediaIcon}</Button>

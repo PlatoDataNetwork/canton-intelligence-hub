@@ -9,7 +9,7 @@ import { LANGUAGES } from "@/lib/languages";
 import { MarketAlertsBell } from "@/components/dashboard/MarketAlertsBell";
 import { HeaderSearch } from "@/components/site/HeaderSearch";
 import { IntroVideoOverlay } from "@/components/site/IntroVideo";
-import { SignalsIcon, IndexIcon, ShowcaseIcon, RegistryIcon, MediaIcon, TabletExtraLinks } from "@/components/site/header-icons";
+import { SignalsIcon, IndexIcon, RegistryIcon, MediaIcon, TabletExtraLinks } from "@/components/site/header-icons";
 import { MOBILE_HEADER_ACTIONS } from "@/components/mobile/mobile-navigation";
 import { readPinnedPages, PINS_CHANGED, type PinnedPage } from "@/lib/topbar-pins";
 import { pinIconFor } from "@/components/dashboard/page-pins";
@@ -278,7 +278,6 @@ export function PartnerBar() {
           </a>
         ))}</span>}
         <a href="/index" className="pb-btn" data-tablet-action="" aria-label="CIPX Index" title="CIPX Index">{IndexIcon}</a>
-        <a href="/showcase" className="pb-btn" data-tablet-action="" aria-label="Company Showcase" title="Company Showcase">{ShowcaseIcon}</a>
         <a href="/registry" className="pb-btn" data-tablet-action="" aria-label="Project Registry" title="Project Registry">{RegistryIcon}</a>
         <TabletExtraLinks className="pb-btn" />
         <Button variant="ghost" size="icon" className="pb-btn" data-tablet-action="" aria-label="Play the Canton Signals intro video" title="Watch the Canton Signals intro" onClick={() => setVideoOpen(true)}>{MediaIcon}</Button>

@@ -13,6 +13,11 @@ const KNOWN = new Set<string>([...LEGACY_PAGES, ...NATIVE_PAGES, ...Object.keys(
 export const Route = createFileRoute("/_dashboard/$")({
   beforeLoad: ({ params, location }) => {
     const splat = params._splat ?? "";
+    // Showcase is archived (2026-12-16): its pages and company articles go to the Registry with a
+    // temporary redirect, so they can return later.
+    const spot = /^research\/(?:spotlight|showcase)-([^/?#]+)\/?$/.exec(splat);
+    if (spot?.[1]) throw redirect({ href: `/registry/${spot[1]}`, statusCode: 302 });
+    if (/^(?:showcase|spotlight)(?:\/|$)/.test(splat)) throw redirect({ href: "/registry", statusCode: 302 });
     const researchDeck = /^whitepapers\/canton-network-ecosystem-deep-dive\/deck(?:\/(\d+))?\/?$/.exec(splat);
     if (researchDeck) throw redirect({ href: `/research-deck?slide=${researchDeck[1] ?? '1'}`, statusCode: 301 });
     // One shared slug map handles old dashboard links, retaining story suffixes and browser state.

@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, redirect } from "@tanstack/react-router";
 import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 import { ShowcaseBrowser, type ShowcaseItem } from "@/components/dashboard/ShowcaseBrowser";
 
@@ -47,9 +47,15 @@ const showcaseQuery = queryOptions({
 
 const T = "Canton Showcase — Canton Signals";
 const D = "Every Canton ecosystem company profiled from its own website and directory listing, with links to its code, social channels and research.";
+/*
+ * ARCHIVED (2026-12-16): Showcase is taken off the site. The page code below stays in the repo so it
+ * can return; until then /showcase sends visitors to the Registry with a temporary redirect, so
+ * browsers don't cache the move. To restore, delete beforeLoad.
+ */
 export const Route = createFileRoute("/_dashboard/showcase/")({
+  beforeLoad: () => { throw redirect({ to: "/registry", statusCode: 302 }); },
   head: () => ({ meta: [{ title: T }, { name: "description", content: D }, { property: "og:title", content: T }, { property: "og:description", content: D }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }, { property: "og:image", content: "https://canton.w3ai.io/og-image.jpg?v=5" }, { name: "twitter:image", content: "https://canton.w3ai.io/og-image.jpg?v=5" }] }),
-  ssr: false,
+  // ssr: false (restore with the page): beforeLoad must run on the server for the redirect.
   loader: ({ context }) => context.queryClient.ensureQueryData(showcaseQuery),
   component: ShowcasePage,
   errorComponent: ({ error }) => <main><h1>Canton Showcase</h1><p className="lede">{error instanceof Error ? error.message : "Could not load showcases."}</p></main>,

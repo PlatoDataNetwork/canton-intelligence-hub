@@ -177,7 +177,7 @@ function projGh(id) {
 
 /* ---------- navigation ---------- */
 const ROUTES = [
-  ['Ecosystem', [['', 'Overview'], ['registry', 'Registry'], ['showcase', 'Showcase'], ['universe', 'Galaxy'], ['graph', 'MindMap'], ['network', 'Graph']]],
+  ['Ecosystem', [['', 'Overview'], ['registry', 'Registry'], ['universe', 'Galaxy'], ['graph', 'MindMap'], ['network', 'Graph']]],
   ['Markets & Chain', [['index', 'CIPX Index'], ['explorer', 'Explorer']]],
   ['Analytics', [['feed', 'Signals'], ['divergence', 'Divergence'], ['github', 'GitHub']]],
   ['Signals & Events', [['adoption', 'Adoption'], ['calendar', 'Calendar'], ['community', 'Community']]],
@@ -1097,7 +1097,7 @@ function showcaseProfile(d, p) {
   const h1c = nlen <= 18 ? '' : nlen <= 26 ? 'h1-md' : nlen <= 34 ? 'h1-sm' : 'h1-xs';
   const glance = `<aside class="scp-glance"><h3>At a glance</h3><dl>${fact('Company', p.name)}${fact('Legal name', legal)}${fact('Sector', (p.categories || []).join(', '))}${siteRow}${fact('Last verified', verified)}</dl></aside>`;
   view.innerHTML = `<div class="scp">
-  <div class="eyebrow"><a href="#/showcase">Showcase</a> / ${esc(cat)}</div>
+  <div class="eyebrow"><a href="#/registry">Registry</a> / ${esc(cat)}</div>
   <header class="scp-hero"><div class="scp-top"><div class="scp-main">
     <div class="scp-id">${logo(p, 'scp-logo')}<div><div class="scp-kicker">${esc(cat)} · Company profile</div><h1 class="${h1c}">${esc(p.name)}</h1></div></div>
     <p class="scp-head">${esc(headline)}</p>

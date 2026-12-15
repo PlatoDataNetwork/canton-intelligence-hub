@@ -4,7 +4,7 @@ import { AgentFab } from "@/agent/AgentFab";
 import mobileCss from "@/mobile.css?url";
 
 /** Dashboard pages that were renamed: old path -> current path. */
-const LEGACY_PATHS: Record<string, string> = { "/spotlight": "/showcase" };
+const LEGACY_PATHS: Record<string, string> = { "/spotlight": "/registry" };
 
 /** Hosts the static dashboard and mirrors its in-frame page to the address bar. */
 export function CantonFrame({ initialPath, base = "" }: { initialPath: string; base?: string }) {

@@ -11,7 +11,8 @@ import { KitSelect } from "@/components/ui/kit-select";
 import { PageHeader } from "@/components/site/PageHeader";
 
 type Shot = { section: string; page: string; route: string; part: string; n: number; of: number; src: string; thumb: string; file: string; kind: string; h: number };
-const ALL = SHOTS as Shot[];
+// Showcase is archived (2026-12-16): its screens stay in the manifest but are not shown.
+const ALL = (SHOTS as Shot[]).filter((s) => !/showcase|spotlight/i.test(`${s.page} ${s.route}`));
 const SECTIONS = ["All", ...new Set(ALL.map((s) => s.section))];
 const KINDS = ["All", ...new Set(ALL.map((s) => s.kind))];
 

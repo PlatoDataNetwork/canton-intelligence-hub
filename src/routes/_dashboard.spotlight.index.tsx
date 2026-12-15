@@ -1,7 +1,7 @@
 import { createFileRoute, redirect } from "@tanstack/react-router";
 
-// The section was renamed from Spotlight to Showcase; keep old shared links working.
+// Showcase (formerly Spotlight) is archived; old links go to the Registry with a temporary redirect.
 export const Route = createFileRoute("/_dashboard/spotlight/")({
-  beforeLoad: () => { throw redirect({ to: "/showcase", statusCode: 301 }); },
+  beforeLoad: () => { throw redirect({ to: "/registry", statusCode: 302 }); },
   component: () => null,
 });

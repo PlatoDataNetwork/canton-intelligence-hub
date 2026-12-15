@@ -14,7 +14,7 @@ export function CompanyReview({ profile }: { profile: CompanyProfile }) {
     { id: 'cr-github', title: 'Public code footprint' }, { id: 'cr-evidence', title: 'Canton affiliation evidence' },
     { id: 'cr-unavailable', title: 'Unverified information' }, { id: 'cr-sources', title: 'Sources & references' }];
   return <main className="company-review ci-host"><div className="scp">
-    <div className="eyebrow"><Link to="/showcase">Showcase</Link> / {p.categories[0] || 'Ecosystem'}</div>
+    <div className="eyebrow"><Link to="/registry">Registry</Link> / {p.categories[0] || 'Ecosystem'}</div>
     <header className="scp-hero">
       <div className="scp-top"><div className="scp-main">
         <div className="scp-id"><LogoImage className="scp-logo" src={profileHref(p.logo || '/favicon.svg')} alt={`${p.name} logo`} /><div><div className="scp-kicker">{p.categories[0]} · Company profile</div><h1>{p.name}</h1></div></div>

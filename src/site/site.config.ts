@@ -10,7 +10,7 @@ export const SITE_URL = "https://canton.w3ai.io";
 // Search results (/search) and redirecting aliases (/exports → /data-export) stay out.
 export const SITE_PAGE_PATHS: readonly string[] = [
   "/", "/video", "/video/canton-in-tokenization", "/video/deepdive", "/video/teaser", "/deepdive", "/about", "/cipx-index", "/research", "/community", "/disclaimer", "/signals", "/blog", "/projects",
-  "/overview", "/registry", "/showcase", "/whitepapers", "/calendar", "/backtest", "/social", "/rewards", "/index",
+  "/overview", "/registry", "/whitepapers", "/calendar", "/backtest", "/social", "/rewards", "/index",
   "/developers", "/dev-fund", "/validators", "/api", "/adoption", "/analyst", "/coverage", "/data-export", "/deck", "/divergence", "/explorer",
   "/wiki", "/github", "/graph", "/network", "/universe", "/roadmap", "/method", "/network/analytics",
 ];
