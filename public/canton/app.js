@@ -1160,7 +1160,7 @@ function research(sub) {
   if (d && d.pid && P[d.pid]) { showcaseProfile(d, P[d.pid]); return; }
   if (d) {
     view.innerHTML = `<div class="eyebrow"><a href="#/research">Research</a> / ${esc(d.kind)}</div><h1>${esc(d.title)}</h1>
-    <article class="rs-article"><p class="src">Loading article…</p></article>`;
+    <div class="research-reader"><article class="rs-article"><p class="src">Loading article…</p></article><aside class="research-web-slot" data-no-print data-research-web="${esc(d.title)}" aria-label="Related web results"></aside></div>`;
     const art = view.querySelector('.rs-article');
     fetch(CIH.abs(d.file) + '?v=3').then(r => { if (!r.ok) throw 0; return r.text(); }).then(h => { art.innerHTML = window.CantonImages?.html(h) || h; const by = art.querySelector('.rs-byline'); if (by) { by.remove(); view.querySelector('h1').insertAdjacentElement('afterend', by); } researchAttribution(art, d); art.querySelectorAll('a[href^="http"]').forEach(a => { a.target = '_blank'; a.rel = 'noopener noreferrer'; }); }).catch(() => { art.innerHTML = '<p class="src">The article could not be loaded. Refresh to try again.</p>'; });
     return;

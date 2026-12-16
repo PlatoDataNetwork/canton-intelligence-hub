@@ -20,6 +20,7 @@ import { HeaderSearch } from "@/components/site/HeaderSearch";
 import { DocumentActions } from "./DocumentActions";
 import { Power25Mount } from "./Power25";
 import { watchPagePins } from "./page-pins";
+import { ResearchWebResultsMount } from "./ResearchWebResults";
 
 /** Sidebar entries that play a video in place instead of opening a page. */
 const VIDEO_ITEMS: Record<string, { src: string; shareUrl: string }> = {
@@ -219,6 +220,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       <AgentFab />
       <DocumentActions path={location.pathname} />
       <Power25Mount path={location.pathname} />
+      <ResearchWebResultsMount path={location.pathname} />
       {clip && VIDEO_ITEMS[clip] && (
         <IntroVideoOverlay open onClose={() => setClip(null)} src={VIDEO_ITEMS[clip].src} shareUrl={VIDEO_ITEMS[clip].shareUrl} />
       )}
