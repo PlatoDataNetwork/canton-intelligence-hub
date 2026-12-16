@@ -1,0 +1,21 @@
+/* Terminal frame. Shared by every Signals site: keep this file byte-identical in each repo and copy it
+   unchanged into new projects. Imported by AppShell.tsx after dashboard.css.
+
+   1. Top bar: its icons keep the same right edge whether the left menu is open or closed.
+      (A wider right padding used to apply only when the menu was collapsed, so the icons jumped left.)
+   2. Page content: every Terminal page sits in one centred 1400px frame with 24px inner gutters
+      (16px on phones), so the content width is the same on every site and with the menu open or closed. */
+
+@media (min-width:901px){
+  :root .partner-bar .pb-in,:root .partner-bar.sb-collapsed .pb-in{padding-right:24px}
+}
+
+.ci-dash .ci-page{--terminal-gutter:max(24px,calc((100% - 1400px)/2 + 24px))}
+.ci-dash .ci-host{--ci-max:none;zoom:1}
+.ci-dash .ci-page>main,.ci-dash .ci-page>.seo,.ci-dash .ci-page>.dv,.ci-dash .ci-page>.wk,.ci-dash .ci-page>.vx,.ci-dash .ci-page>.as,.ci-dash .ci-page>.rm{width:100%;max-width:none;margin-inline:0;padding-inline:var(--terminal-gutter);box-sizing:border-box}
+.ci-dash .ci-page>main.ana-page{max-width:none;padding-inline:var(--terminal-gutter)}
+.ci-dash .ra,.ci-dash .sc{max-width:none}
+.ci-dash .ci-page>.sip-root{padding-inline:var(--terminal-gutter)}
+.ci-dash .ci-page>.sip-root .max-w-7xl{width:100%;max-width:none;padding-inline:0}
+.ci-dash .ci-page>.intel-app-shell .site-page-head,.ci-dash .ci-page>.intel-app-shell .site-sec,.ci-dash .ci-page>.intel-app-shell .intel,.ci-dash .ci-page>.rwa-embed>.rw,.ci-dash .ci-page>.atlas-root.embedded>.atlas-content{width:100%;max-width:none;margin-inline:0;padding-inline:var(--terminal-gutter);box-sizing:border-box}
+@media(max-width:900px){.ci-dash .ci-page{--terminal-gutter:16px}}

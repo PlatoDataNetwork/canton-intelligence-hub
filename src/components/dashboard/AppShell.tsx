@@ -7,6 +7,7 @@ import { ConstituentPricingOverlay } from "@/cip-protocol/ConstituentPricingOver
 import { installBridge, startLegacy, goLegacy } from "./legacy-host";
 import { NAV_GROUPS, NAV_ICONS, NATIVE_PAGES, navKey } from "./nav";
 import "./dashboard.css";
+import "./terminal-frame.css";
 import EvidenceAtlas from '@/components/evidence-atlas/EvidenceAtlas';
 import { readOverview } from '@/components/evidence-atlas/overview-adapter';
 import type { AtlasData } from '@/components/evidence-atlas/data';
