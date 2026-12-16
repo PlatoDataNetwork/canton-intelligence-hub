@@ -1,4 +1,5 @@
 .ci-main .research-page-head .site-h1{text-wrap:initial}
+.ci-main .research-page-head>.rs-byline{margin-top:16px}
 .ci-main .research-reader{display:grid;grid-template-columns:minmax(0,780px) minmax(280px,360px);gap:40px;align-items:start;justify-content:space-between}
 .ci-main .research-reader>.rs-article{min-width:0;max-width:100%}
 .research-web-slot{min-width:0;position:sticky;top:80px;border-left:1px solid var(--line);padding-left:24px}
