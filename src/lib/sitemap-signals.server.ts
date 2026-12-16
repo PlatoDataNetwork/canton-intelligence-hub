@@ -11,7 +11,8 @@ import { SIGNALS_SOURCE } from "@/site/signals-db";
  *   stories whose article never arrived would show "Signal not found" and stay out.
  * - GitHub activity: commits, pull requests and releases. Every one has a page; they get
  *   their own sitemap files so the editorial ones stay easy to find.
- * One address per slug, its newest copy. Results stay in memory for an hour; the CDN also
+ * One address per slug, its newest copy, across all files; a GitHub item whose address a story
+ * already uses is left out. Results stay in memory for an hour; the CDN also
  * caches each file for an hour.
  */
 export type SignalRow = { title: string; published_at: string | null };
@@ -20,6 +21,7 @@ const TTL_MS = 60 * 60 * 1000;
 const BATCH = 1000;
 const READY_BATCH = 200;
 const READY_PARALLEL = 5;
+const READ_PARALLEL = 8;
 
 const cache = new Map<string, { at: number; value: unknown }>();
 const pending = new Map<string, Promise<unknown>>();
@@ -118,33 +120,42 @@ export function activityCount(db: Db): Promise<number> {
   });
 }
 
-/** Newest date of each activity sitemap file (the first row of each file). */
-export function activityFileDates(db: Db): Promise<(string | null)[]> {
-  return cached("activity-dates", async () => {
-    const files = Math.ceil((await activityCount(db)) / ACTIVITY_PAGE_SIZE);
-    return Promise.all(Array.from({ length: files }, async (_, i) => {
-      const o = i * ACTIVITY_PAGE_SIZE;
-      const { data, error } = await activity(db).order("published_at", { ascending: false, nullsFirst: false }).order("id").range(o, o);
-      if (error) throw error;
-      return (data?.[0] as SignalRow | undefined)?.published_at ?? null;
-    }));
+/** Every GitHub activity address, newest first: one per slug, leaving out slugs a story already uses. */
+export function activitySignals(db: Db): Promise<SignalRow[]> {
+  return cached("activity", async () => {
+    const [count, editorial] = await Promise.all([activityCount(db), editorialSignals(db)]);
+    const starts = Array.from({ length: Math.ceil(count / BATCH) }, (_, i) => i * BATCH);
+    const rows: SignalRow[] = [];
+    // Read BATCH-sized slices of the table a few at a time; each slice is read to its end even
+    // when the server caps a reply below BATCH, and any failed read fails the whole file.
+    for (let i = 0; i < starts.length; i += READ_PARALLEL) {
+      const parts = await Promise.all(starts.slice(i, i + READ_PARALLEL).map(async (start) => {
+        const part: SignalRow[] = [];
+        for (let from = start; from < start + BATCH;) {
+          const { data, error } = await activity(db).order("id").range(from, start + BATCH - 1);
+          if (error) throw error;
+          if (!data?.length) break;
+          part.push(...(data as SignalRow[]));
+          from += data.length;
+        }
+        return part;
+      }));
+      for (const part of parts) rows.push(...part);
+    }
+    const taken = new Set(editorial.map((r) => feedSlug(r.title)));
+    return newestPerSlug(rows, taken).map((r) => ({ title: r.title, published_at: r.published_at }));
   });
 }
 
+/** Newest date of each activity sitemap file (the first row of each file). */
+export async function activityFileDates(db: Db): Promise<(string | null)[]> {
+  const all = await activitySignals(db);
+  return Array.from({ length: Math.ceil(all.length / ACTIVITY_PAGE_SIZE) }, (_, i) => all[i * ACTIVITY_PAGE_SIZE]?.published_at ?? null);
+}
+
 /** One file of GitHub activity (1-based), or null past the end. */
-export function activityPage(db: Db, page: number): Promise<SignalRow[] | null> {
-  return cached(`activity-${page}`, async () => {
-    const start = (page - 1) * ACTIVITY_PAGE_SIZE;
-    const end = start + ACTIVITY_PAGE_SIZE;
-    const rows: SignalRow[] = [];
-    for (let from = start; from < end;) {
-      const { data, error } = await activity(db).order("published_at", { ascending: false, nullsFirst: false }).order("id").range(from, Math.min(from + BATCH, end) - 1);
-      if (error) throw error;
-      if (!data?.length) break;
-      rows.push(...(data as SignalRow[]));
-      from += data.length;
-    }
-    if (!rows.length && page > 1) return null;
-    return newestPerSlug(rows);
-  });
+export async function activityPage(db: Db, page: number): Promise<SignalRow[] | null> {
+  const all = await activitySignals(db);
+  const rows = all.slice((page - 1) * ACTIVITY_PAGE_SIZE, page * ACTIVITY_PAGE_SIZE);
+  return rows.length || page === 1 ? rows : null;
 }

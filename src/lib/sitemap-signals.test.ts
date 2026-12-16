@@ -30,7 +30,7 @@ describe("sitemap signals", () => {
     await expect(readAll(async (from) => from === 0 ? { data: [1], error: null } : { data: null, error: new Error("read failed") })).rejects.toThrow("read failed");
   });
 
-  it("surfaces activity date failures instead of silently leaving them out", async () => {
+  it("fails the activity files instead of leaving rows out when a read fails", async () => {
     const query = {
       select: () => query, eq: () => query, neq: () => query, order: () => query,
       then: (resolve: (value: unknown) => void) => resolve({ count: 1, error: null }),
