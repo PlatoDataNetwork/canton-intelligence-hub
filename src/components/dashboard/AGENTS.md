@@ -16,6 +16,6 @@
 - Terminal side spacing is owned by `--terminal-gutter` in terminal-frame.css (shared, byte-identical on every site), matching Analytics' centered 1400px frame with 24px desktop/16px mobile inner gutters; apply it to page wrappers, not cards or overlays, to keep native, legacy and imported views aligned.
 - Keep the Signal Feed header fallback equivalent to the shared page heading and advance its script revision in all three entry points together, so external and cached views retain both title lines.
 
-- Research web results mount only into the legacy reader’s dedicated empty slot and reuse the same-origin Signals search endpoint; keep supplemental coverage outside the report and exports.
+- Research web results mount only into the legacy reader’s dedicated empty slot and reuse the same-origin Signals search endpoint; keep supplemental coverage outside the report and exports. Normal reader headers share the left grid column with the article, while the sticky results rail spans both rows and scrolls within the viewport.
 
 - Research reader headings use one primary-colored title without a forced subtitle break; preserve the tokenization report’s approved cover heading.
