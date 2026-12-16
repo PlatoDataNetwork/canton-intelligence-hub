@@ -18,4 +18,4 @@
 
 - Research web results mount only into the legacy reader’s dedicated empty slot and reuse the same-origin Signals search endpoint; keep supplemental coverage outside the report and exports.
 
-- Research reader headings reuse the Signals heading tokens and split existing colon subtitles onto a grey second line; preserve the tokenization report’s approved cover heading.
+- Research reader headings use one primary-colored title without a forced subtitle break; preserve the tokenization report’s approved cover heading.
