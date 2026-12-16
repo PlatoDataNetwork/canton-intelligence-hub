@@ -4,7 +4,7 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
    registry company and persist locally so each visit builds on earlier scans. */
 (() => {
   /* Shared page header (src/components/site/page-head-html.ts installs window.CantonPageHead). */
-  const pageHead = (o) => window.CantonPageHead ? window.CantonPageHead(o) : '<h1>' + o.primary + '</h1>' + (o.lede ? '<p class="lede">' + o.lede + '</p>' : '');
+  const pageHead = (o) => window.CantonPageHead ? window.CantonPageHead(o) : '<div class="site-page-head page-head-inset"><div class="site-eyebrow">' + o.eyebrow + '</div><h1 class="site-h1 text-left"><span class="page-heading-primary">' + o.primary + '</span>' + (o.secondary ? '<br><span class="page-heading-secondary">' + o.secondary + '</span>' : '') + '</h1>' + (o.lede ? '<p class="site-page-lede">' + o.lede + '</p>' : '') + '</div>';
   /* canton.w3ai.io (Vercel) has no backend keys, so stories come from the Lovable deployment there. */
   const API_BASE = /(^|\.)w3ai\.io$/.test(location.hostname) ? 'https://project--0010867a-6723-40dc-979c-6835a3042bf7.lovable.app' : '';
   const ARTICLE_API = /(^|\.)w3ai\.io$/.test(location.hostname) ? 'https://project--0010867a-6723-40dc-979c-6835a3042bf7.lovable.app/api/public/canton-article' : '/api/public/canton-article';

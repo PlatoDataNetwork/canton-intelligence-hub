@@ -14,3 +14,4 @@
 
 - Vercel deploys proxy `/__l5e/*` to Lovable via `vercel.json` (asset URLs are relative).
 - Terminal side spacing is owned by `--terminal-gutter` in terminal-frame.css (shared, byte-identical on every site), matching Analytics' centered 1400px frame with 24px desktop/16px mobile inner gutters; apply it to page wrappers, not cards or overlays, to keep native, legacy and imported views aligned.
+- Keep the Signal Feed header fallback equivalent to the shared page heading and advance its script revision in all three entry points together, so external and cached views retain both title lines.
