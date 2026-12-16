@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { publicDb } from "@/lib/server/public-db";
+import { signalsDb } from "@/site/signals-db";
 import { signalsPage } from "@/lib/sitemap-signals.server";
 import { XML_HEADERS, feedSitemapEntries, sitemapLang, urlSetXml } from "@/lib/sitemap-content";
 
@@ -16,7 +16,7 @@ export const Route = createFileRoute("/sitemap-signals.xml")({
         const lang = sitemapLang(url);
         if (!/^[1-9]\d{0,3}$/.test(page) || lang === null) return notFound();
         try {
-          const rows = await signalsPage(publicDb(), Number(page));
+          const rows = await signalsPage(signalsDb(), Number(page));
           if (!rows) return notFound();
           return new Response(urlSetXml(feedSitemapEntries(rows, 0.6), {}, { lang }), { headers: XML_HEADERS });
         } catch {

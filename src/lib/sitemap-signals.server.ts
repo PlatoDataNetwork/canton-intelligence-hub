@@ -1,20 +1,25 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
+import { feedSlug } from "@/lib/feed-slug";
 import { ACTIVITY_PAGE_SIZE, SIGNALS_PAGE_SIZE } from "@/lib/sitemap-content";
+import { SIGNALS_SOURCE } from "@/site/signals-db";
 
 /*
- * SHARED FILE: identical in every site's repo.
+ * SHARED FILE: identical in every site's repo. Which tables to read comes from src/site/signals-db.ts.
  * Signal pages for the sitemaps, read with the public key (anon policies apply).
  * - Editorial signals: news, web and briefing stories. A story is listed only when its page
- *   opens with a full article, exactly as /api/public/feed-story serves it; stories whose
- *   article never arrived would show "Signal not found" and stay out.
+ *   opens with a full article, by the same rule /api/public/feed-story uses on that site;
+ *   stories whose article never arrived would show "Signal not found" and stay out.
  * - GitHub activity: commits, pull requests and releases. Every one has a page; they get
  *   their own sitemap files so the editorial ones stay easy to find.
- * Results stay in memory for an hour; the CDN also caches each file for an hour.
+ * One address per slug, its newest copy. Results stay in memory for an hour; the CDN also
+ * caches each file for an hour.
  */
-type Row = { title: string; published_at: string | null };
+export type SignalRow = { title: string; published_at: string | null };
 type Db = SupabaseClient;
 const TTL_MS = 60 * 60 * 1000;
 const BATCH = 1000;
+const READY_BATCH = 200;
+const READY_PARALLEL = 5;
 
 const cache = new Map<string, { at: number; value: unknown }>();
 const pending = new Map<string, Promise<unknown>>();
@@ -28,43 +33,69 @@ function cached<T>(key: string, load: () => Promise<T>): Promise<T> {
   return p;
 }
 
-/** Newest first, one row per title (the newest copy). */
-function newestPerTitle<T extends Row>(rows: T[]): T[] {
-  const byTitle = new Map<string, T>();
+/** Newest first, one row per slug (its newest copy), skipping slugs in `taken`. */
+export function newestPerSlug<T extends SignalRow>(rows: readonly T[], taken: ReadonlySet<string> = new Set()): T[] {
+  const bySlug = new Map<string, T>();
   for (const r of rows) {
-    const t = r.title?.trim();
-    if (!t) continue;
-    const seen = byTitle.get(t);
-    if (!seen || String(r.published_at ?? "") > String(seen.published_at ?? "")) byTitle.set(t, r);
+    if (!r.title?.trim()) continue;
+    const slug = feedSlug(r.title);
+    if (!slug || taken.has(slug)) continue;
+    const seen = bySlug.get(slug);
+    if (!seen || String(r.published_at ?? "") > String(seen.published_at ?? "")) bySlug.set(slug, r);
   }
-  return [...byTitle.values()].sort((a, b) => String(b.published_at ?? "").localeCompare(String(a.published_at ?? "")));
+  return [...bySlug.values()].sort((a, b) => String(b.published_at ?? "").localeCompare(String(a.published_at ?? "")));
 }
 
-async function readAll<T>(query: (from: number, to: number) => PromiseLike<{ data: T[] | null; error: unknown }>): Promise<T[]> {
+/**
+ * Every row of a paged query. Moves on by the rows actually returned, so a server that caps a
+ * page below BATCH is still read to the end; any failed page fails the whole read.
+ */
+export async function readAll<T>(query: (from: number, to: number) => PromiseLike<{ data: T[] | null; error: unknown }>): Promise<T[]> {
   const out: T[] = [];
-  for (let from = 0; ; from += BATCH) {
+  for (let from = 0; ;) {
     const { data, error } = await query(from, from + BATCH - 1);
     if (error) throw error;
-    out.push(...(data ?? []));
-    if (!data || data.length < BATCH) return out;
+    if (!data?.length) return out;
+    out.push(...data);
+    from += data.length;
   }
+}
+
+/** The URLs (of `urls`) whose story page opens with a full article. */
+async function readyUrls(db: Db, urls: string[]): Promise<Set<string>> {
+  const { ready } = SIGNALS_SOURCE;
+  if ("table" in ready) {
+    const rows = await readAll<{ url: string }>((a, b) => db.from(ready.table).select("url").order("url").range(a, b));
+    return new Set(rows.map((r) => r.url));
+  }
+  const ok = new Set<string>();
+  const step = READY_BATCH * READY_PARALLEL;
+  for (let i = 0; i < urls.length; i += step) {
+    const parts = Array.from({ length: READY_PARALLEL }, (_, j) => urls.slice(i + j * READY_BATCH, i + (j + 1) * READY_BATCH)).filter((part) => part.length);
+    const results = await Promise.all(parts.map((part) => db.rpc(ready.rpc, { _urls: part })));
+    for (const { data, error } of results) {
+      if (error) throw error;
+      for (const r of (data ?? []) as (string | Record<string, string | undefined>)[]) {
+        const url = typeof r === "string" ? r : r[ready.rpc] ?? r["url"];
+        if (url) ok.add(url);
+      }
+    }
+  }
+  return ok;
 }
 
 /** Every editorial signal whose page has a full article, newest first. */
-export function editorialSignals(db: Db): Promise<Row[]> {
+export function editorialSignals(db: Db): Promise<SignalRow[]> {
   return cached("editorial", async () => {
-    const [items, ready] = await Promise.all([
-      readAll<Row & { url: string }>((a, b) => db.from("feed_items").select("title,url,published_at").neq("source_type", "github").order("id").range(a, b)),
-      // The public policy on feed_articles only exposes articles with a body.
-      readAll<{ url: string }>((a, b) => db.from("feed_articles").select("url").order("url").range(a, b)),
-    ]);
-    const live = new Set(ready.map((r) => r.url));
-    return newestPerTitle(items.filter((i) => live.has(i.url)));
+    const items = await readAll<SignalRow & { url: string }>((a, b) =>
+      db.from(SIGNALS_SOURCE.itemsTable).select("title,url,published_at").neq("source_type", "github").order("id").range(a, b));
+    const ready = await readyUrls(db, [...new Set(items.map((i) => i.url).filter(Boolean))]);
+    return newestPerSlug(items.filter((i) => ready.has(i.url))).map((r) => ({ title: r.title, published_at: r.published_at }));
   });
 }
 
 /** One file of editorial signals (1-based), or null past the end. */
-export async function signalsPage(db: Db, page: number): Promise<Row[] | null> {
+export async function signalsPage(db: Db, page: number): Promise<SignalRow[] | null> {
   const all = await editorialSignals(db);
   const rows = all.slice((page - 1) * SIGNALS_PAGE_SIZE, page * SIGNALS_PAGE_SIZE);
   return rows.length || page === 1 ? rows : null;
@@ -76,12 +107,12 @@ export async function signalsFileDates(db: Db): Promise<(string | null)[]> {
   return Array.from({ length: Math.ceil(all.length / SIGNALS_PAGE_SIZE) }, (_, i) => all[i * SIGNALS_PAGE_SIZE]?.published_at ?? null);
 }
 
-const activity = () => (db: Db) => db.from("feed_items").select("title,published_at").eq("source_type", "github").neq("title", "");
+const activity = (db: Db) => db.from(SIGNALS_SOURCE.itemsTable).select("title,published_at").eq("source_type", "github").neq("title", "");
 
 /** How many GitHub activity items there are. */
 export function activityCount(db: Db): Promise<number> {
   return cached("activity-count", async () => {
-    const { count, error } = await db.from("feed_items").select("id", { count: "exact", head: true }).eq("source_type", "github").neq("title", "");
+    const { count, error } = await db.from(SIGNALS_SOURCE.itemsTable).select("id", { count: "exact", head: true }).eq("source_type", "github").neq("title", "");
     if (error) throw error;
     return count ?? 0;
   });
@@ -93,24 +124,27 @@ export function activityFileDates(db: Db): Promise<(string | null)[]> {
     const files = Math.ceil((await activityCount(db)) / ACTIVITY_PAGE_SIZE);
     return Promise.all(Array.from({ length: files }, async (_, i) => {
       const o = i * ACTIVITY_PAGE_SIZE;
-      const { data } = await activity()(db).order("published_at", { ascending: false, nullsFirst: false }).order("id").range(o, o);
-      return (data?.[0] as Row | undefined)?.published_at ?? null;
+      const { data, error } = await activity(db).order("published_at", { ascending: false, nullsFirst: false }).order("id").range(o, o);
+      if (error) throw error;
+      return (data?.[0] as SignalRow | undefined)?.published_at ?? null;
     }));
   });
 }
 
 /** One file of GitHub activity (1-based), or null past the end. */
-export function activityPage(db: Db, page: number): Promise<Row[] | null> {
+export function activityPage(db: Db, page: number): Promise<SignalRow[] | null> {
   return cached(`activity-${page}`, async () => {
     const start = (page - 1) * ACTIVITY_PAGE_SIZE;
-    const rows: Row[] = [];
-    for (let from = start; from < start + ACTIVITY_PAGE_SIZE; from += BATCH) {
-      const { data, error } = await activity()(db).order("published_at", { ascending: false, nullsFirst: false }).order("id").range(from, Math.min(from + BATCH, start + ACTIVITY_PAGE_SIZE) - 1);
+    const end = start + ACTIVITY_PAGE_SIZE;
+    const rows: SignalRow[] = [];
+    for (let from = start; from < end;) {
+      const { data, error } = await activity(db).order("published_at", { ascending: false, nullsFirst: false }).order("id").range(from, Math.min(from + BATCH, end) - 1);
       if (error) throw error;
-      rows.push(...((data ?? []) as Row[]));
-      if (!data || data.length < BATCH) break;
+      if (!data?.length) break;
+      rows.push(...(data as SignalRow[]));
+      from += data.length;
     }
     if (!rows.length && page > 1) return null;
-    return newestPerTitle(rows);
+    return newestPerSlug(rows);
   });
 }

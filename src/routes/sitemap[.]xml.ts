@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { publicDb } from "@/lib/server/public-db";
+import { signalsDb } from "@/site/signals-db";
 import { activityFileDates, signalsFileDates } from "@/lib/sitemap-signals.server";
 import { XML_HEADERS, sitemapIndexEntries, sitemapIndexXml } from "@/lib/sitemap-content";
 
@@ -10,7 +10,7 @@ export const Route = createFileRoute("/sitemap.xml")({
     handlers: {
       GET: async () => {
         try {
-          const db = publicDb();
+          const db = signalsDb();
           const [signals, activity] = await Promise.all([signalsFileDates(db), activityFileDates(db)]);
           return new Response(sitemapIndexXml(sitemapIndexEntries(signals, activity)), { headers: XML_HEADERS });
         } catch {
