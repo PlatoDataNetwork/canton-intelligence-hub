@@ -17,3 +17,5 @@
 - Keep the Signal Feed header fallback equivalent to the shared page heading and advance its script revision in all three entry points together, so external and cached views retain both title lines.
 
 - Research web results mount only into the legacy reader’s dedicated empty slot and reuse the same-origin Signals search endpoint; keep supplemental coverage outside the report and exports.
+
+- Research reader headings reuse the Signals heading tokens and split existing colon subtitles onto a grey second line; preserve the tokenization report’s approved cover heading.

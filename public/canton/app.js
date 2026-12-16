@@ -1159,7 +1159,15 @@ function research(sub) {
   const d = docs.concat(spots).find(x => x.id === sub && x.file);
   if (d && d.pid && P[d.pid]) { showcaseProfile(d, P[d.pid]); return; }
   if (d) {
-    view.innerHTML = `<div class="eyebrow"><a href="#/research">Research</a> / ${esc(d.kind)}</div><h1>${esc(d.title)}</h1>
+    const titleBreak = d.title.indexOf(': ');
+    const primary = titleBreak >= 0 ? d.title.slice(0, titleBreak + 1) : d.title;
+    const secondary = titleBreak >= 0 ? d.title.slice(titleBreak + 2) : '';
+    const eyebrow = `<a href="#/research">Research</a> / ${esc(d.kind)}`;
+    // Preserve the tokenization report's separately approved cover heading.
+    const heading = d.id === 'canton-ecosystem-intokenization'
+      ? `<div class="eyebrow">${eyebrow}</div><h1>${esc(d.title)}</h1>`
+      : `<header class="site-page-head page-head-inset research-page-head"><div class="site-eyebrow">${eyebrow}</div><h1 class="site-h1 text-left"><span class="page-heading-primary">${esc(primary)}</span>${secondary ? `<br><span class="page-heading-secondary">${esc(secondary)}</span>` : ''}</h1></header>`;
+    view.innerHTML = `${heading}
     <div class="research-reader"><article class="rs-article"><p class="src">Loading article…</p></article><aside class="research-web-slot" data-no-print data-research-web="${esc(d.title)}" aria-label="Related web results"></aside></div>`;
     const art = view.querySelector('.rs-article');
     fetch(CIH.abs(d.file) + '?v=3').then(r => { if (!r.ok) throw 0; return r.text(); }).then(h => { art.innerHTML = window.CantonImages?.html(h) || h; const by = art.querySelector('.rs-byline'); if (by) { by.remove(); view.querySelector('h1').insertAdjacentElement('afterend', by); } researchAttribution(art, d); art.querySelectorAll('a[href^="http"]').forEach(a => { a.target = '_blank'; a.rel = 'noopener noreferrer'; }); }).catch(() => { art.innerHTML = '<p class="src">The article could not be loaded. Refresh to try again.</p>'; });
