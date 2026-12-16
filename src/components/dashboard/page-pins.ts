@@ -91,7 +91,14 @@ function upgrade(root: HTMLElement) {
   window.addEventListener(PINS_CHANGED, paint);
   window.addEventListener("storage", paint);
   actions.append(btn);
-  if (legacy) {
+  // Project pages (registry profiles): the header already has a row of buttons on the right
+  // (Visit website, Export research…); the pin goes first in that row, the same size as them.
+  const companyActions = head.closest(".company-head")?.querySelector<HTMLElement>(":scope > .company-actions");
+  if (legacy && companyActions) {
+    actions.classList.add("page-pin-inline");
+    companyActions.prepend(actions);
+  }
+  else if (legacy) {
     const flex = /flex|grid/.test(getComputedStyle(head).display);
     actions.classList.add(flex ? "page-pin-end" : "page-pin-float");
     if (flex) head.append(actions); else anchor.before(actions);

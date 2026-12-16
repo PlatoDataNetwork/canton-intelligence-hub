@@ -216,7 +216,7 @@ html[data-theme=light] .cip-tick-down{animation-name:cipDownL}
 .ci-main .reg-tools{display:grid;gap:10px;width:100%}
 .ci-main .reg-search{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center}
 .ci-main .reg-filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.ci-main .reg-tools input[type=search]{width:100%;min-width:0;height:40px}
+.ci-main .reg-tools input[type=search]{width:100%;min-width:0;height:40px;background:var(--control-surface);border-color:var(--control-border)}
 .ci-main .reg-tools select{width:100%;min-width:0;max-width:none;height:40px;padding-right:30px;text-overflow:ellipsis}
 .ci-main .vswitch{display:inline-flex;flex:none;border:1px solid var(--line2);border-radius:10px;padding:3px;gap:2px;background:var(--panel)}
 .ci-main .vswitch button{width:32px;height:28px;display:grid;place-items:center;border:0;border-radius:7px;background:transparent;color:var(--ink2);cursor:pointer;transition:background .2s,color .2s}
@@ -621,6 +621,9 @@ html[data-theme=light] .ci-alerts-pop li.critical{border-left-color:#b3261e}
 .site-page-head.has-actions>.page-head-actions{grid-column:2;grid-row:1/span 8;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
 .page-pin-end{margin-left:auto;align-self:flex-start;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
 .page-pin-float{float:right;display:flex;flex-direction:column;align-items:flex-end;gap:6px;margin:0 0 12px 24px}
+/* Project pages: the pin is the first button in the header's action row (Visit website, Export research). */
+.page-pin-inline{display:flex;align-items:center;gap:8px}
+.page-pin-inline .page-pin-btn{height:auto;align-self:stretch}
 .page-pin-msg{font:500 11px Inter,system-ui,sans-serif;color:var(--ink3,#7d7d86);white-space:nowrap}
 .page-pin-btn{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 12px;border:1px solid var(--line,#232327);border-radius:8px;background:var(--panel,#111113);color:var(--ink2,#b4b4ba);font:500 12px Inter,system-ui,sans-serif;cursor:pointer;white-space:nowrap;transition:border-color .15s,color .15s}
 .page-pin-btn:hover{border-color:var(--blue,var(--brand-y,#e6ff6a));color:var(--ink,#f2f2f3)}
