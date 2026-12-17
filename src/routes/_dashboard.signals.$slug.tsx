@@ -31,7 +31,7 @@ export const Route = createFileRoute("/_dashboard/signals/$slug")({
       links: [{ rel: "canonical", href: SHARE_SITE + path }],
     };
   },
-  ssr: false,
+  ssr: "data-only",
   component: FeedStory,
 });
 
