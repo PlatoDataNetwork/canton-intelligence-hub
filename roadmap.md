@@ -1,5 +1,11 @@
 # Roadmap
 
+## Signals archive optimization (17 Dec 2026)
+- [x] Replace dozens of archive row/rewrite requests with one read-only published-archive database result and a completed-article index.
+- [x] Stream the archive without retaining it in server memory; retain 30-second HTTP/edge caching and existing publication rules.
+- [x] Add an opt-in compact Signals archive (~22 MB versus ~31 MB), preserving the existing object archive and all displayed metadata; bump all three feed script references together and allow 60 seconds for slow cold connections.
+- [x] Verify 52,800+ unique published signals, ordering, ready/unfinished parity, normal pagination and updates; ten focused tests pass. Native cold loads completed in 10.9–19.4 seconds, standalone background loading and legacy script parity passed. Preview only; hosted edge-cache behavior remains a post-publish check.
+
 ## Index scenario tabs (17 Dec 2026)
 - [x] Separate existing observed Index and verified six-month hypothetical backtest with scenario tabs; preserve existing subtab selection.
 - [x] Show verified backtest chart, performance, frozen holdings and 50-day coverage warning; browser switching/reload/mobile and 12 backtest tests pass, build OK. Preview only.

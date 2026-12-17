@@ -140,6 +140,12 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
     id: idFor(item.url), url: item.url, title: item.title.trim(), description: String(item.description || ''), host: String(item.host || hostOf(item.url)), favicon: String(item.favicon || ''), age: String(item.age || ''), published: String(item.age || ''),
     kind: item.kind === 'news' ? 'news' : 'web', projectIds: Array.isArray(item.projectIds) ? item.projectIds.slice() : [], origin: 'live', fetchedAt: new Date().toISOString(),
   });
+  const expandSynced = (row, columns) => {
+    if (!Array.isArray(row)) return row;
+    const expanded = {};
+    (Array.isArray(columns) ? columns : ['id', 'url', 'title', 'description', 'host', 'source_type', 'project_ids', 'published_at', 'fetched_at', 'meta']).forEach((key, index) => { expanded[key] = row[index]; });
+    return expanded;
+  };
   const normaliseSynced = row => ({
     id: row.source_type === 'github' ? row.id : idFor(row.url), url: row.url, title: String(row.title || '').trim(), description: String(row.description || ''), host: String(row.host || hostOf(row.url)), favicon: String(row.meta?.favicon || ''),
     age: row.published_at || '', published: row.published_at || '', kind: row.source_type === 'muse' ? 'muse' : row.source_type === 'news' ? 'news' : row.source_type === 'github' ? 'github' : 'web', sourceType: row.source_type === 'github' ? 'github' : 'web',
@@ -211,11 +217,11 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
   }
   async function loadSynced(updates = false) {
     try {
-      const response = await fetch(API_BASE + '/api/public/feed-items' + (updates ? '?updates=1' : '?all=1'), { signal: AbortSignal.timeout(updates ? 10000 : 30000) });
+      const response = await fetch(API_BASE + '/api/public/feed-items' + (updates ? '?updates=1' : '?all=1&compact=1'), { signal: AbortSignal.timeout(updates ? 10000 : 60000) });
       const data = await response.json().catch(() => null);
       if (!response.ok || !Array.isArray(data?.items)) return;
       if (Array.isArray(data.githubProjects)) C.GH_PROJECTS = data.githubProjects;
-      const rows = data.items.map(normaliseSynced).filter(validLive);
+      const rows = data.items.map(row => normaliseSynced(expandSynced(row, data.columns))).filter(validLive);
       state.items = merge([...rows, ...state.items]); state.synced = true; saveCache();
       if (!updates) archiveLoaded = true;
       if (root) { if (frozen) noteFresh(); else { syncOptions(); paint(); } }

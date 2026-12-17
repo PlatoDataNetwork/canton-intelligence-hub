@@ -2007,6 +2007,14 @@ export type Database = {
         Returns: number
       }
       crawler_visit_stats: { Args: { p_days?: number }; Returns: Json }
+      feed_archive: {
+        Args: { _count_only?: boolean; _github_projects?: string[] }
+        Returns: Json
+      }
+      feed_archive_compact: {
+        Args: { _github_projects?: string[] }
+        Returns: Json
+      }
       feed_articles_sync: {
         Args: { _after: string; _limit: number; _since: string }
         Returns: {

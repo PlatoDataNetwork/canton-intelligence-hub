@@ -22,6 +22,12 @@ describe("bounded anonymous feed", () => {
     if (!first.success || !second.success) throw new Error("Invalid fixture");
     expect(feedCacheKey(first.data)).toBe(feedCacheKey(second.data));
   });
+  it("keeps compact Signals archives separate from full-object archive cache entries", () => {
+    const full = parseFeedPage(new URL("https://canton.w3ai.io/api/public/feed-items?all=1"));
+    const compact = parseFeedPage(new URL("https://canton.w3ai.io/api/public/feed-items?all=1&compact=1"));
+    if (!full.success || !compact.success) throw new Error("Invalid fixture");
+    expect(feedCacheKey(full.data)).not.toBe(feedCacheKey(compact.data));
+  });
   it("buffers cacheable feed JSON and returns 304 for the matching ETag", async () => {
     const request = new Request("https://canton.w3ai.io/api/public/feed-items");
     const body = { items: [{ id: "real-shaped-row" }], next_page: 2 };
