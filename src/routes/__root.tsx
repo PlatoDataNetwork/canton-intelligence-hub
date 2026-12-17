@@ -14,6 +14,7 @@ import {
 import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
+import statusTonesCss from "../styles/status-tones.css?url";
 import mobileCss from "../mobile.css?url";
 import { MobileTray } from "@/components/mobile/MobileTray";
 import { PartnerBar } from "../components/PartnerBar";
@@ -110,6 +111,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: appCss,
       },
       { rel: "stylesheet", href: mobileCss },
+      { rel: "stylesheet", href: statusTonesCss },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" },

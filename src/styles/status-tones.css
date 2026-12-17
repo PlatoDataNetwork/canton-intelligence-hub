@@ -1,0 +1,45 @@
+/*
+ * Status colours for every Infiniti Signals site, kept in one place.
+ * This file is shared: keep it byte-identical in every site's repo (src/styles/status-tones.css).
+ *
+ * No brown: on dark backgrounds a translucent amber, orange or red fill turns brown.
+ * Warm colours are used only as solid text, lines and small dots, never as tinted fills.
+ * src/test/no-brown.test.ts fails the build if a tinted warm fill comes back.
+ *
+ * The tokens are set on the elements that carry each site's palette (.ci-dash, .ci-host),
+ * so they follow the site's own dark and light theme.
+ */
+:root,
+.ci-dash,
+.ci-host {
+  --status-notice-bg: var(--panel2, #17171a);
+  --status-notice-line: var(--line2, #2e2e34);
+  --status-notice-ink: var(--ink2, #b4b4ba);
+  --status-notice-dot: var(--ink3, #7d7d86);
+}
+
+/* Signal Feed: "Feed refresh could not reach the server…" and similar notices. Neutral, never tinted. */
+.feed-notice {
+  position: relative;
+  margin-bottom: 14px;
+  padding: 10px 13px 10px 31px;
+  border: 1px solid var(--status-notice-line);
+  border-radius: 9px;
+  background: var(--status-notice-bg);
+  color: var(--status-notice-ink);
+  font-size: 12px;
+}
+.feed-notice::before {
+  content: "";
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  margin-top: -3.5px;
+  border-radius: 50%;
+  background: var(--status-notice-dot);
+}
+.feed-notice[hidden] {
+  display: none;
+}

@@ -86,7 +86,7 @@ html[data-theme=light] .cip-tape-shell a,html[data-theme=light] .cip-tape-shell 
 html[data-theme=light] .cip-tape-badge{background:#ffffff;border-right-color:#e2e2dc}
 /* On white the raw lime is unreadable: darken the tape's rises, keep falls red. */
 @keyframes cipUpL{0%{background:rgb(var(--brand-y-rgb,230 255 106) / .5);color:#000000}100%{background:transparent}}
-@keyframes cipDownL{0%{background:rgba(210,60,60,.28);color:#b02525}100%{background:transparent}}
+@keyframes cipDownL{0%{background:#fbe3e3;color:#b02525}100%{background:transparent}}
 html[data-theme=light] .cip-tape-chg[data-dir="up"]{color:#141416!important}
 html[data-theme=light] .cip-tape-chg[data-dir="down"]{color:#c02b2b!important}
 html[data-theme=light] .cip-tick-up{animation-name:cipUpL}
