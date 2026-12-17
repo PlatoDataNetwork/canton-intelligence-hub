@@ -112,16 +112,10 @@ function upgrade(root: HTMLElement) {
       row.classList.add("pin-row");
       actions.classList.add("page-pin-corner");
       row.append(actions);
-      const feedActions = row.querySelector<HTMLElement>(":scope > .feed-head-actions");
-      if (feedActions) {
-        // The feed's live/refresh controls already own the top-right corner; stack the pin below them.
-        const a = feedActions.getBoundingClientRect();
-        actions.style.top = `${Math.max(0, Math.round(a.bottom - row.getBoundingClientRect().top + 10))}px`;
-      } else {
-        const eyebrow = head.querySelector(".site-eyebrow") ?? head;
-        const e = eyebrow.getBoundingClientRect();
-        actions.style.top = `${Math.max(0, Math.round(e.top - row.getBoundingClientRect().top - (34 - Math.min(e.height, 34)) / 2))}px`;
-      }
+      // On the Signal Feed the feed's CSS puts the pin in one row with LIVE and Refresh feed, so top has no effect there.
+      const eyebrow = head.querySelector(".site-eyebrow") ?? head;
+      const e = eyebrow.getBoundingClientRect();
+      actions.style.top = `${Math.max(0, Math.round(e.top - row.getBoundingClientRect().top - (34 - Math.min(e.height, 34)) / 2))}px`;
     } else { head.append(actions); head.classList.add("has-actions"); }
   }
 }

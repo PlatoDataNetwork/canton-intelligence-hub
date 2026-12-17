@@ -1,14 +1,16 @@
 .feed-page{animation:companyIn .25s ease}
-.feed-head{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;margin-bottom:14px}
+.feed-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:14px}
+.feed-head > .page-pin-corner{order:3;position:static;flex-direction:row;align-items:center;flex:none;padding-top:28px}
+.feed-head .action-btn,.feed-head .page-pin-btn,.feed-live{box-sizing:border-box;height:34px}
 .feed-head .lede{margin-bottom:0}
 .feed-head h1{text-align:left;font-size:clamp(28px,4vw,44px)}
-.feed-head>.site-page-head{flex:1;min-width:0}
+.feed-head>.site-page-head{flex:1 1 auto;min-width:0}
 .feed-head .site-h1{text-wrap:initial}
 .feed-head .site-page-lede{max-width:640px}
-.feed-head-actions{display:flex;align-items:center;gap:12px;padding-top:8px;flex:none}
+.feed-head-actions{order:2;display:flex;align-items:center;gap:12px;flex:none;padding-top:28px}
 #feedRefresh{gap:7px}
 #feedRefresh svg{flex:none}
-.feed-live{display:inline-flex;align-items:center;gap:7px;color:var(--good);font:500 10px var(--mono);letter-spacing:.12em}
+.feed-live{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:0 12px;border:1px solid var(--line2);border-radius:8px;background:var(--panel);color:var(--good);font:500 12px var(--mono);letter-spacing:.12em;white-space:nowrap}
 .feed-live i{width:7px;height:7px;border-radius:50%;background:var(--good);box-shadow:0 0 0 4px color-mix(in oklab,var(--good) 12%,transparent)}
 .feed-live.scanning{color:var(--blue2)}.feed-live.scanning i{background:var(--blue2);animation:feedPulse 1s ease-in-out infinite}
 .feed-provenance{display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;margin-bottom:14px;color:var(--ink3);font-size:11.5px}
