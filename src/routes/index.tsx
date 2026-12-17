@@ -1,4 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { SOCIAL_SITE } from "@/lib/share-meta";
+import { socialTags } from "@/lib/story-social-meta";
 import { HomePage, DESKTOP_HERO, MOBILE_HERO } from "@/components/site/HomePage";
 import { HOME_DESCRIPTION, HOME_SCHEMA, HOME_TITLE, HOME_URL } from "@/components/site/home-geo";
 
@@ -7,15 +9,7 @@ export const Route = createFileRoute("/")({
     meta: [
       { title: HOME_TITLE },
       { name: "description", content: HOME_DESCRIPTION },
-      { property: "og:title", content: HOME_TITLE },
-      { property: "og:description", content: HOME_DESCRIPTION },
-      { property: "og:url", content: HOME_URL },
-      { name: "twitter:title", content: HOME_TITLE },
-      { name: "twitter:description", content: HOME_DESCRIPTION },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-      { property: "og:image", content: "https://canton.w3ai.io/og-image.jpg?v=5" },
-      { name: "twitter:image", content: "https://canton.w3ai.io/og-image.jpg?v=5" },
+      ...socialTags(SOCIAL_SITE, { path: "/", title: HOME_TITLE, description: HOME_DESCRIPTION }),
     ],
     scripts: [{ type: "application/ld+json", children: JSON.stringify(HOME_SCHEMA) }],
     links: [
