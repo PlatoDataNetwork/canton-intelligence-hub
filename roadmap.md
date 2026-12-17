@@ -1,5 +1,9 @@
 # Roadmap
 
+## Index scenario tabs (17 Dec 2026)
+- [x] Separate existing observed Index and verified six-month hypothetical backtest with scenario tabs; preserve existing subtab selection.
+- [x] Show verified backtest chart, performance, frozen holdings and 50-day coverage warning; browser switching/reload/mobile and 12 backtest tests pass, build OK. Preview only.
+
 ## Six-month hypothetical CIPX report (17 Dec 2026)
 - [x] Freeze 29 current assets and retrieve June 17–December 17 daily prices; LOCK lacks 50 exact-midnight observations, so 134 days are valued without substitutes.
 - [x] Calculate gap-aware hypothetical performance: gross −33.41%, net −33.83%, observed net drawdown −47.73%; verify all valuations against the shared solver and 12 tests. Deliver four-page PDF, daily CSV and reproducible audit with full disclosures; not a complete daily six-month backtest or actual CIPX history.

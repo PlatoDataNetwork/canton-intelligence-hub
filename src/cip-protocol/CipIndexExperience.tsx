@@ -17,6 +17,7 @@ import { useCipIndexFeed } from "./useCipIndexFeed";
 import { FundamentalsTab, PerformanceTab } from "./IndexTabs";
 import CipSensitivityPanel from "./CipSensitivityPanel";
 import LiveHeroCard from "./LiveHeroCard";
+import SixMonthBacktest from "./SixMonthBacktest";
 import { ConstituentPricingOverlay } from "./ConstituentPricingOverlay";
 import { CANDIDATES } from "@/research/cip-basket";
 import { Link as AssetLink } from "@tanstack/react-router";
@@ -111,9 +112,11 @@ export default function CipIndexExperience() {
   const { idx, ticks, refresh, refreshing } = useCipIndexFeed();
   const level = idx && Number.isFinite(idx.currentLevel) ? idx.currentLevel : null;
   const constituents = (idx?.constituents ?? []) as LiveConstituent[];
+  const [scenario, setScenario] = useState("observed");
   const [tab, setTab] = useState<TabKey>("overview");
   useEffect(() => {
     const url = new URL(window.location.href);
+    setScenario(url.searchParams.get("scenario") === "backtested" ? "backtested" : "observed");
     const t = url.searchParams.get("tab");
     if (t === "live-run") { setTab("sensitivity"); url.searchParams.set("tab", "sensitivity"); window.history.replaceState(window.history.state, "", url.toString()); }
     else if (isTab(t)) setTab(t);
@@ -123,10 +126,19 @@ export default function CipIndexExperience() {
     const u = new URL(window.location.href); if (t === "overview") u.searchParams.delete("tab"); else u.searchParams.set("tab", t);
     window.history.replaceState(window.history.state, "", u.toString());
   };
+  const chooseScenario = (value: string) => {
+    setScenario(value);
+    const url = new URL(window.location.href);
+    if (value === "backtested") url.searchParams.set("scenario", value); else url.searchParams.delete("scenario");
+    window.history.replaceState(window.history.state, "", url.toString());
+  };
   return <main className="min-w-0 text-foreground">
     <section className="border-b border-border bg-background"><div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10"><div className="grid gap-8 lg:grid-cols-[1.22fr_1fr] lg:items-stretch"><div className="flex flex-col"><PageHeader as="div" className="page-head-inset !pt-0" eyebrow="Canton Index Protocol" primary="Canton Index" secondary="Protocol." lede="CIPX is a daily-rebalanced reference basket, priced live. Canton Coin anchors 50%; 40% is shared equally by publicly traded Official Canton Registry and ecosystem-partner tokens that meet the Index's criteria; 10% is shared equally by other publicly traded Canton registered tokens. Weights reset every day at 00:00 UTC, so the basket follows the ecosystem's priceable assets rather than any single company, and no CIPX token has been issued." /><p className="site-page-lede">Every constituent is priced from public market data, and a missing price pauses the daily reset rather than being booked as zero, so the level never moves on a gap. The weighting rules, constituent list and rebalancing schedule are published in the protocol whitepaper for independent review. Index participants that have either Validators or Super Validators on Canton's Network are covered as well. Last updated 19 November 2026 at 10:34 UTC.</p><div className="mt-auto flex flex-wrap gap-3 pt-4"><Button asChild size="lg"><Link to="/registry">Explore Ecosystem</Link></Button><Button asChild size="lg" variant="outline"><Link to="/signals">Canton Signals</Link></Button><Button asChild size="lg" variant="outline"><Link to="/whitepapers"><BookOpen className="mr-2 h-4 w-4" />Whitepaper</Link></Button></div></div>
       <LiveHeroCard idx={idx} ticks={ticks} onRefresh={refresh} refreshing={refreshing} />
-    </div><div className="mt-8"><CipIndexCharts showContribution={false} /></div></div></section>
+    </div></div></section>
+    <Tabs value={scenario} onValueChange={chooseScenario} className="mx-auto max-w-7xl px-4 pt-6 sm:px-6"><TabsList aria-label="Index scenarios" className="h-auto w-full justify-start gap-1 bg-transparent p-0"><TabsTrigger value="observed" className={TAB_TRIGGER}>Observed Index</TabsTrigger><TabsTrigger value="backtested" className={TAB_TRIGGER}>Six-Month Backtest</TabsTrigger></TabsList></Tabs>
+    {scenario === "backtested" ? <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6"><SixMonthBacktest /></div> : <>
+    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6"><p className="mb-4 text-xs text-muted-foreground">Scenario 1 · Observed CIPX levels and live intraday marks. Hypothetical backtest results are kept in the separate scenario.</p><CipIndexCharts showContribution={false} /></div>
     <Tabs value={tab} onValueChange={choose}>
       <div className="sticky top-0 z-10 border-b border-border bg-background/95 backdrop-blur">
         <div className="mx-auto max-w-7xl overflow-x-auto px-4 py-3 sm:px-6">
@@ -155,5 +167,6 @@ export default function CipIndexExperience() {
         {tab === "lab" && <div className="-mx-4 sm:-mx-6"><AnalystPage /></div>}
       </div>
     </Tabs>
+    </>}
   </main>;
 }
