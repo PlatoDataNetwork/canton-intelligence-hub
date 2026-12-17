@@ -21,6 +21,17 @@ export type ResponsesConfig = {
   model: string;
 };
 
+/**
+ * The OpenAI-style base URL for a gateway address. The Lovable gateway needs /v1; this project's own
+ * /api/public/ai-proxy (used on external hosts such as Vercel) already maps to the gateway's /v1, so adding
+ * /v1 there would ask the gateway for /v1/v1/... and get "Not Found".
+ */
+export function responsesBaseURL(baseURL: string): string {
+  const base = baseURL.replace(/\/+$/, "");
+  if (/\/api\/public\/ai-proxy$/.test(base)) return base;
+  return `${base.replace(/\/v1$/, "")}/v1`;
+}
+
 export function createResponsesCall(
   request: Request,
   config: ResponsesConfig,
@@ -30,7 +41,7 @@ export function createResponsesCall(
 ) {
   const runIdFetch = existingRunIdFetch ?? createLovableAiGatewayRunIdFetch(getLovableAiGatewayRunId(request));
   const provider = createOpenAI({
-    baseURL: `${config.baseURL.replace(/\/+$/, "").replace(/\/v1$/, "")}/v1`,
+    baseURL: responsesBaseURL(config.baseURL),
     apiKey: config.apiKey,
     headers: { "Lovable-API-Key": config.apiKey, "X-Lovable-AIG-SDK": "vercel-ai-sdk" },
     fetch: runIdFetch.fetch,
