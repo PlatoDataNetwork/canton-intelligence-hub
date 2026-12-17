@@ -39,6 +39,13 @@ function translucentWarm(value: string): boolean {
     const alpha = raw.endsWith("%") ? parseFloat(raw) / 100 : parseFloat(raw);
     if (alpha < 0.9 && r > 120 && r > b + 40 && g < r) return true;
   }
+  // Brand colours given as channels: rgb(var(--brand-rgb, 255 45 46) / .2). Judge the fallback channels.
+  for (const m of value.matchAll(/rgba?\(\s*var\(\s*--[\w-]+\s*,\s*(\d+)[\s,]+(\d+)[\s,]+(\d+)\s*\)\s*[,/]\s*([\d.]+%?)/g)) {
+    const [r, g, b] = [Number(m[1]), Number(m[2]), Number(m[3])];
+    const raw = m[4]!;
+    const alpha = raw.endsWith("%") ? parseFloat(raw) / 100 : parseFloat(raw);
+    if (alpha < 0.9 && r > 120 && r > b + 40 && g < r) return true;
+  }
   return false;
 }
 
@@ -57,6 +64,8 @@ describe("no brown", () => {
     expect(brownFills(".x{background:color-mix(in oklab,var(--warn) 8%,var(--panel))}")).toHaveLength(1);
     expect(brownFills(".x{background:rgba(217,164,65,.12)}")).toHaveLength(1);
     expect(brownFills(".x{background:rgb(var(--bad-rgb) / .1)}")).toHaveLength(1);
+    expect(brownFills(".x{background:rgb(var(--brand-y-rgb,255 45 46) / .2)}")).toHaveLength(1);
+    expect(brownFills(".x{background:rgb(var(--brand-y-rgb,230 255 106) / .5)}")).toHaveLength(0);
     expect(brownFills(".x{color:var(--warn);border:1px solid var(--warn);background:var(--panel2)}")).toHaveLength(0);
   });
 
