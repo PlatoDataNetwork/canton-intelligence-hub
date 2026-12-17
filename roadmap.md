@@ -1,5 +1,10 @@
 # Roadmap
 
+## CIPX chart-first layout (17 Dec 2026)
+- [x] Make all 29 constituent cards equal-size, including CC, and add list/card views without changing holdings or prices.
+- [x] Move the comparison-styled CIPX chart above the tabs; place asset views before supplemental pricing and contribution in Constituents.
+- [x] Verify equal 196px card heights, list/card switching, pricing overlay, chart ordering/ranges and phone layout; seven chart-data/range tests pass and build OK. Preview only.
+
 ## Analytics Web Audit (14 Dec 2026)
 - [x] Add Web Audit immediately after Site Audit, using the supplied 16-page web report and separate dated homepage GEO report as static data.
 - [x] Build responsive score, category, page, check, recommendation and export views; 57 Analytics tests pass and browser checks verified concrete values, filters, details, JSON/CSV downloads and desktop/mobile behavior.
