@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
+import { errorMessage } from "@/lib/error-message";
+
 import type { AgentEvent } from "./agent";
 
 // Chat state for the Canton Agent: posts the conversation to /api/agent and folds the server-sent events into the
@@ -18,7 +20,11 @@ const CONVO_KEY = "canton-agent-convo";
 function load(): Turn[] {
   try {
     const raw = sessionStorage.getItem(KEY);
-    return raw ? (JSON.parse(raw) as Turn[]) : [];
+    const saved = raw ? (JSON.parse(raw) as Turn[]) : [];
+    // A chat saved by an older build may hold an error object; showing it would crash the page.
+    return Array.isArray(saved)
+      ? saved.map((t) => (t.error === undefined ? t : { ...t, error: errorMessage(t.error, "The assistant could not answer.") }))
+      : [];
   } catch {
     return [];
   }
@@ -89,10 +95,10 @@ export function useAgent(focus?: Focus | null, persist = false) {
           signal: ctrl.signal,
         });
         if (!res.ok || !res.body) {
-          const err = (await res.json().catch(() => null)) as { error?: string } | null;
+          const err: unknown = await res.json().catch(() => null);
           patchLast((t) => ({
             ...t,
-            error: err?.error ?? "The assistant is unavailable right now.",
+            error: errorMessage(err, "The assistant is unavailable right now."),
           }));
           return;
         }
@@ -129,7 +135,7 @@ export function useAgent(focus?: Focus | null, persist = false) {
               }));
             else if (e.type === "done")
               patchLast((t) => ({ ...t, content: e.text, sources: e.sources }));
-            else if (e.type === "error") patchLast((t) => ({ ...t, error: e.message }));
+            else if (e.type === "error") patchLast((t) => ({ ...t, error: errorMessage(e.message, "The assistant could not answer.") }));
           }
         }
       } catch (e) {

@@ -32,7 +32,7 @@ function labelFor(path: string, head: HTMLElement): string {
  * There the button floats at the top right of the title's block without restyling it.
  * Profiles and articles, whose eyebrow is a breadcrumb link, are left alone.
  */
-const OUTSIDE = ".partner-bar, nav, aside, .sr-only, dialog, [role=dialog]";
+const OUTSIDE = ".partner-bar, nav, aside, .sr-only, dialog, [role=dialog], [data-no-pin]";
 function findHead(root: HTMLElement): { head: HTMLElement; anchor: Element; legacy: boolean } | null {
   const shared = [...root.querySelectorAll<HTMLElement>(".site-page-head")].find((h) => !h.closest(OUTSIDE) && h.getClientRects().length);
   if (shared) return { head: shared, anchor: shared, legacy: false };
