@@ -179,6 +179,14 @@ function RootShell({ children }: { children: ReactNode }) {
       </head>
       <body>
         {children}
+        <script type="text/javascript" data-testid="datamoon-bootstrap" dangerouslySetInnerHTML={{ __html: `(function(s, p, i, c, e) {
+    s[e] = s[e] || function() { (s[e].a = s[e].a || []).push(arguments); };
+    s[e].l = 1 * new Date();
+    var t = new Date().getTime();
+    var k = c.createElement("script"), a = c.getElementsByTagName("script")[0];
+    k.async = 1, k.src = p + "?request_id=" + i + "&t=" + t, a.parentNode.insertBefore(k, a);
+    s.pixelClientId = i;
+})(window, "https://app.datamoon.com/script", "canton-signals", document, "script");` }} />
         <Scripts />
       </body>
     </html>
