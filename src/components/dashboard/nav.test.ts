@@ -9,6 +9,17 @@ function shapeMarks(markup: string): string[] {
 }
 
 describe("navKey", () => {
+  it("lists the CRM pages as one sidebar group and keeps each page active", () => {
+    const crm = NAV_GROUPS.find(([g]) => g === "CRM")?.[1] ?? [];
+    expect(crm.map(([, l]) => l)).toEqual(["Developer Directory", "Pipeline", "Tasks", "Campaigns"]);
+    for (const [key] of crm) expect(NAV_ICONS[key]).toBeTruthy();
+    expect(navKey("crm")).toBe("crm");
+    expect(navKey("crm/contacts/octocat")).toBe("crm");
+    expect(navKey("crm/pipeline")).toBe("crm/pipeline");
+    expect(navKey("crm/tasks?x=1")).toBe("crm/tasks");
+    expect(navKey("crm/campaigns/123")).toBe("crm/campaigns");
+  });
+
   it("uses the new Signal address for the sidebar and article readers", () => {
     expect(NAV_GROUPS.flatMap(([, items]) => items)).toContainEqual(["signals", "Signals"]);
     expect(NATIVE_PAGES.has("signals")).toBe(true);
@@ -39,7 +50,7 @@ describe("navKey", () => {
     const order = NAV_GROUPS.map(([g]) => g);
     expect(order).toEqual([
       "Ecosystem", "Developers", "Signals & Events", "Markets & Chain",
-      "Research", "Assistant", "Data & API",
+      "Research", "Assistant", "Data & API", "CRM",
     ]);
     expect(NAV_GROUPS.find(([g]) => g === "Signals & Events")?.[1]).toEqual([
       ["signals", "Signals"], ["calendar", "Calendar"], ["social", "Social"], ["network/analytics", "Analytics"], ["x-data", "X Data"], ["company-intelligence", "IPX Data"],

@@ -53,6 +53,7 @@ import { Route as DashboardCipxIndexRouteImport } from './routes/_dashboard.cipx
 import { Route as DashboardCompanyIntelligenceRouteImport } from './routes/_dashboard.company-intelligence'
 import { Route as DashboardCompanyPreviewRouteImport } from './routes/_dashboard.company-preview'
 import { Route as DashboardCoverageRouteImport } from './routes/_dashboard.coverage'
+import { Route as DashboardCrmRouteImport } from './routes/_dashboard.crm'
 import { Route as DashboardDataExportRouteImport } from './routes/_dashboard.data-export'
 import { Route as DashboardDeckRouteImport } from './routes/_dashboard.deck'
 import { Route as DashboardDevFundRouteImport } from './routes/_dashboard.dev-fund'
@@ -89,6 +90,11 @@ import { Route as DashboardApiDocumentationRouteImport } from './routes/_dashboa
 import { Route as DashboardAssetIdRouteImport } from './routes/_dashboard.asset.$id'
 import { Route as DashboardCipMediaIndexRouteImport } from './routes/_dashboard.cip-media.index'
 import { Route as DashboardCipMediaChannelRouteImport } from './routes/_dashboard.cip-media.$channel'
+import { Route as DashboardCrmIndexRouteImport } from './routes/_dashboard.crm.index'
+import { Route as DashboardCrmCampaignsRouteImport } from './routes/_dashboard.crm.campaigns'
+import { Route as DashboardCrmImportRouteImport } from './routes/_dashboard.crm.import'
+import { Route as DashboardCrmPipelineRouteImport } from './routes/_dashboard.crm.pipeline'
+import { Route as DashboardCrmTasksRouteImport } from './routes/_dashboard.crm.tasks'
 import { Route as DashboardDevelopersIndexRouteImport } from './routes/_dashboard.developers.index'
 import { Route as DashboardDevelopersDevIdRouteImport } from './routes/_dashboard.developers.$devId'
 import { Route as DashboardIntelligenceIndexRouteImport } from './routes/_dashboard.intelligence.index'
@@ -151,6 +157,8 @@ import { Route as ApiPublicValidatorNetworkRouteImport } from './routes/api/publ
 import { Route as ApiPublicWhitepaperPdfRouteImport } from './routes/api/public/whitepaper-pdf'
 import { Route as ApiPublicXDataRouteImport } from './routes/api/public/x-data'
 import { Route as ApiPublicXOauthRouteImport } from './routes/api/public/x-oauth'
+import { Route as DashboardCrmCampaignsIdRouteImport } from './routes/_dashboard.crm.campaigns_.$id'
+import { Route as DashboardCrmContactsLoginRouteImport } from './routes/_dashboard.crm.contacts.$login'
 import { Route as ApiPublicAiProxySplatRouteImport } from './routes/api/public/ai-proxy/$'
 import { Route as ApiPublicIntelCollectRouteImport } from './routes/api/public/intel/collect'
 import { Route as ApiPublicIntelDiscoverRouteImport } from './routes/api/public/intel/discover'
@@ -410,6 +418,11 @@ const DashboardCoverageRoute = DashboardCoverageRouteImport.update({
   path: '/coverage',
   getParentRoute: () => DashboardRoute,
 } as any)
+const DashboardCrmRoute = DashboardCrmRouteImport.update({
+  id: '/crm',
+  path: '/crm',
+  getParentRoute: () => DashboardRoute,
+} as any)
 const DashboardDataExportRoute = DashboardDataExportRouteImport.update({
   id: '/data-export',
   path: '/data-export',
@@ -595,6 +608,31 @@ const DashboardCipMediaChannelRoute =
     path: '/cip-media/$channel',
     getParentRoute: () => DashboardRoute,
   } as any)
+const DashboardCrmIndexRoute = DashboardCrmIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => DashboardCrmRoute,
+} as any)
+const DashboardCrmCampaignsRoute = DashboardCrmCampaignsRouteImport.update({
+  id: '/campaigns',
+  path: '/campaigns',
+  getParentRoute: () => DashboardCrmRoute,
+} as any)
+const DashboardCrmImportRoute = DashboardCrmImportRouteImport.update({
+  id: '/import',
+  path: '/import',
+  getParentRoute: () => DashboardCrmRoute,
+} as any)
+const DashboardCrmPipelineRoute = DashboardCrmPipelineRouteImport.update({
+  id: '/pipeline',
+  path: '/pipeline',
+  getParentRoute: () => DashboardCrmRoute,
+} as any)
+const DashboardCrmTasksRoute = DashboardCrmTasksRouteImport.update({
+  id: '/tasks',
+  path: '/tasks',
+  getParentRoute: () => DashboardCrmRoute,
+} as any)
 const DashboardDevelopersIndexRoute =
   DashboardDevelopersIndexRouteImport.update({
     id: '/developers/',
@@ -919,6 +957,17 @@ const ApiPublicXOauthRoute = ApiPublicXOauthRouteImport.update({
   path: '/api/public/x-oauth',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DashboardCrmCampaignsIdRoute = DashboardCrmCampaignsIdRouteImport.update({
+  id: '/campaigns_/$id',
+  path: '/campaigns/$id',
+  getParentRoute: () => DashboardCrmRoute,
+} as any)
+const DashboardCrmContactsLoginRoute =
+  DashboardCrmContactsLoginRouteImport.update({
+    id: '/contacts/$login',
+    path: '/contacts/$login',
+    getParentRoute: () => DashboardCrmRoute,
+  } as any)
 const ApiPublicAiProxySplatRoute = ApiPublicAiProxySplatRouteImport.update({
   id: '/api/public/ai-proxy/$',
   path: '/api/public/ai-proxy/$',
@@ -1162,6 +1211,7 @@ export interface FileRoutesByFullPath {
   '/company-intelligence': typeof DashboardCompanyIntelligenceRoute
   '/company-preview': typeof DashboardCompanyPreviewRoute
   '/coverage': typeof DashboardCoverageRoute
+  '/crm': typeof DashboardCrmRouteWithChildren
   '/data-export': typeof DashboardDataExportRoute
   '/deck': typeof DashboardDeckRoute
   '/dev-fund': typeof DashboardDevFundRoute
@@ -1198,6 +1248,10 @@ export interface FileRoutesByFullPath {
   '/api/documentation': typeof DashboardApiDocumentationRoute
   '/asset/$id': typeof DashboardAssetIdRoute
   '/cip-media/$channel': typeof DashboardCipMediaChannelRoute
+  '/crm/campaigns': typeof DashboardCrmCampaignsRoute
+  '/crm/import': typeof DashboardCrmImportRoute
+  '/crm/pipeline': typeof DashboardCrmPipelineRoute
+  '/crm/tasks': typeof DashboardCrmTasksRoute
   '/developers/$devId': typeof DashboardDevelopersDevIdRoute
   '/intelligence/$slug': typeof DashboardIntelligenceSlugRoute
   '/network/analytics': typeof DashboardNetworkAnalyticsRoute
@@ -1251,6 +1305,7 @@ export interface FileRoutesByFullPath {
   '/api/public/x-data': typeof ApiPublicXDataRoute
   '/api/public/x-oauth': typeof ApiPublicXOauthRoute
   '/cip-media/': typeof DashboardCipMediaIndexRoute
+  '/crm/': typeof DashboardCrmIndexRoute
   '/developers/': typeof DashboardDevelopersIndexRoute
   '/intelligence/': typeof DashboardIntelligenceIndexRoute
   '/network/': typeof DashboardNetworkIndexRoute
@@ -1261,6 +1316,8 @@ export interface FileRoutesByFullPath {
   '/spotlight/': typeof DashboardSpotlightIndexRoute
   '/whitepapers/': typeof DashboardWhitepapersIndexRoute
   '/api/public/': typeof ApiPublicIndexRoute
+  '/crm/campaigns/$id': typeof DashboardCrmCampaignsIdRoute
+  '/crm/contacts/$login': typeof DashboardCrmContactsLoginRoute
   '/api/public/ai-proxy/$': typeof ApiPublicAiProxySplatRoute
   '/api/public/intel/collect': typeof ApiPublicIntelCollectRoute
   '/api/public/intel/discover': typeof ApiPublicIntelDiscoverRoute
@@ -1376,6 +1433,10 @@ export interface FileRoutesByTo {
   '/api/documentation': typeof DashboardApiDocumentationRoute
   '/asset/$id': typeof DashboardAssetIdRoute
   '/cip-media/$channel': typeof DashboardCipMediaChannelRoute
+  '/crm/campaigns': typeof DashboardCrmCampaignsRoute
+  '/crm/import': typeof DashboardCrmImportRoute
+  '/crm/pipeline': typeof DashboardCrmPipelineRoute
+  '/crm/tasks': typeof DashboardCrmTasksRoute
   '/developers/$devId': typeof DashboardDevelopersDevIdRoute
   '/intelligence/$slug': typeof DashboardIntelligenceSlugRoute
   '/network/analytics': typeof DashboardNetworkAnalyticsRoute
@@ -1429,6 +1490,7 @@ export interface FileRoutesByTo {
   '/api/public/x-data': typeof ApiPublicXDataRoute
   '/api/public/x-oauth': typeof ApiPublicXOauthRoute
   '/cip-media': typeof DashboardCipMediaIndexRoute
+  '/crm': typeof DashboardCrmIndexRoute
   '/developers': typeof DashboardDevelopersIndexRoute
   '/intelligence': typeof DashboardIntelligenceIndexRoute
   '/network': typeof DashboardNetworkIndexRoute
@@ -1439,6 +1501,8 @@ export interface FileRoutesByTo {
   '/spotlight': typeof DashboardSpotlightIndexRoute
   '/whitepapers': typeof DashboardWhitepapersIndexRoute
   '/api/public': typeof ApiPublicIndexRoute
+  '/crm/campaigns/$id': typeof DashboardCrmCampaignsIdRoute
+  '/crm/contacts/$login': typeof DashboardCrmContactsLoginRoute
   '/api/public/ai-proxy/$': typeof ApiPublicAiProxySplatRoute
   '/api/public/intel/collect': typeof ApiPublicIntelCollectRoute
   '/api/public/intel/discover': typeof ApiPublicIntelDiscoverRoute
@@ -1521,6 +1585,7 @@ export interface FileRoutesById {
   '/_dashboard/company-intelligence': typeof DashboardCompanyIntelligenceRoute
   '/_dashboard/company-preview': typeof DashboardCompanyPreviewRoute
   '/_dashboard/coverage': typeof DashboardCoverageRoute
+  '/_dashboard/crm': typeof DashboardCrmRouteWithChildren
   '/_dashboard/data-export': typeof DashboardDataExportRoute
   '/_dashboard/deck': typeof DashboardDeckRoute
   '/_dashboard/dev-fund': typeof DashboardDevFundRoute
@@ -1557,6 +1622,10 @@ export interface FileRoutesById {
   '/_dashboard/api_/documentation': typeof DashboardApiDocumentationRoute
   '/_dashboard/asset/$id': typeof DashboardAssetIdRoute
   '/_dashboard/cip-media/$channel': typeof DashboardCipMediaChannelRoute
+  '/_dashboard/crm/campaigns': typeof DashboardCrmCampaignsRoute
+  '/_dashboard/crm/import': typeof DashboardCrmImportRoute
+  '/_dashboard/crm/pipeline': typeof DashboardCrmPipelineRoute
+  '/_dashboard/crm/tasks': typeof DashboardCrmTasksRoute
   '/_dashboard/developers/$devId': typeof DashboardDevelopersDevIdRoute
   '/_dashboard/intelligence/$slug': typeof DashboardIntelligenceSlugRoute
   '/_dashboard/network/analytics': typeof DashboardNetworkAnalyticsRoute
@@ -1610,6 +1679,7 @@ export interface FileRoutesById {
   '/api/public/x-data': typeof ApiPublicXDataRoute
   '/api/public/x-oauth': typeof ApiPublicXOauthRoute
   '/_dashboard/cip-media/': typeof DashboardCipMediaIndexRoute
+  '/_dashboard/crm/': typeof DashboardCrmIndexRoute
   '/_dashboard/developers/': typeof DashboardDevelopersIndexRoute
   '/_dashboard/intelligence/': typeof DashboardIntelligenceIndexRoute
   '/_dashboard/network/': typeof DashboardNetworkIndexRoute
@@ -1620,6 +1690,8 @@ export interface FileRoutesById {
   '/_dashboard/spotlight/': typeof DashboardSpotlightIndexRoute
   '/_dashboard/whitepapers/': typeof DashboardWhitepapersIndexRoute
   '/api/public/': typeof ApiPublicIndexRoute
+  '/_dashboard/crm/campaigns_/$id': typeof DashboardCrmCampaignsIdRoute
+  '/_dashboard/crm/contacts/$login': typeof DashboardCrmContactsLoginRoute
   '/api/public/ai-proxy/$': typeof ApiPublicAiProxySplatRoute
   '/api/public/intel/collect': typeof ApiPublicIntelCollectRoute
   '/api/public/intel/discover': typeof ApiPublicIntelDiscoverRoute
@@ -1702,6 +1774,7 @@ export interface FileRouteTypes {
     | '/company-intelligence'
     | '/company-preview'
     | '/coverage'
+    | '/crm'
     | '/data-export'
     | '/deck'
     | '/dev-fund'
@@ -1738,6 +1811,10 @@ export interface FileRouteTypes {
     | '/api/documentation'
     | '/asset/$id'
     | '/cip-media/$channel'
+    | '/crm/campaigns'
+    | '/crm/import'
+    | '/crm/pipeline'
+    | '/crm/tasks'
     | '/developers/$devId'
     | '/intelligence/$slug'
     | '/network/analytics'
@@ -1791,6 +1868,7 @@ export interface FileRouteTypes {
     | '/api/public/x-data'
     | '/api/public/x-oauth'
     | '/cip-media/'
+    | '/crm/'
     | '/developers/'
     | '/intelligence/'
     | '/network/'
@@ -1801,6 +1879,8 @@ export interface FileRouteTypes {
     | '/spotlight/'
     | '/whitepapers/'
     | '/api/public/'
+    | '/crm/campaigns/$id'
+    | '/crm/contacts/$login'
     | '/api/public/ai-proxy/$'
     | '/api/public/intel/collect'
     | '/api/public/intel/discover'
@@ -1916,6 +1996,10 @@ export interface FileRouteTypes {
     | '/api/documentation'
     | '/asset/$id'
     | '/cip-media/$channel'
+    | '/crm/campaigns'
+    | '/crm/import'
+    | '/crm/pipeline'
+    | '/crm/tasks'
     | '/developers/$devId'
     | '/intelligence/$slug'
     | '/network/analytics'
@@ -1969,6 +2053,7 @@ export interface FileRouteTypes {
     | '/api/public/x-data'
     | '/api/public/x-oauth'
     | '/cip-media'
+    | '/crm'
     | '/developers'
     | '/intelligence'
     | '/network'
@@ -1979,6 +2064,8 @@ export interface FileRouteTypes {
     | '/spotlight'
     | '/whitepapers'
     | '/api/public'
+    | '/crm/campaigns/$id'
+    | '/crm/contacts/$login'
     | '/api/public/ai-proxy/$'
     | '/api/public/intel/collect'
     | '/api/public/intel/discover'
@@ -2060,6 +2147,7 @@ export interface FileRouteTypes {
     | '/_dashboard/company-intelligence'
     | '/_dashboard/company-preview'
     | '/_dashboard/coverage'
+    | '/_dashboard/crm'
     | '/_dashboard/data-export'
     | '/_dashboard/deck'
     | '/_dashboard/dev-fund'
@@ -2096,6 +2184,10 @@ export interface FileRouteTypes {
     | '/_dashboard/api_/documentation'
     | '/_dashboard/asset/$id'
     | '/_dashboard/cip-media/$channel'
+    | '/_dashboard/crm/campaigns'
+    | '/_dashboard/crm/import'
+    | '/_dashboard/crm/pipeline'
+    | '/_dashboard/crm/tasks'
     | '/_dashboard/developers/$devId'
     | '/_dashboard/intelligence/$slug'
     | '/_dashboard/network/analytics'
@@ -2149,6 +2241,7 @@ export interface FileRouteTypes {
     | '/api/public/x-data'
     | '/api/public/x-oauth'
     | '/_dashboard/cip-media/'
+    | '/_dashboard/crm/'
     | '/_dashboard/developers/'
     | '/_dashboard/intelligence/'
     | '/_dashboard/network/'
@@ -2159,6 +2252,8 @@ export interface FileRouteTypes {
     | '/_dashboard/spotlight/'
     | '/_dashboard/whitepapers/'
     | '/api/public/'
+    | '/_dashboard/crm/campaigns_/$id'
+    | '/_dashboard/crm/contacts/$login'
     | '/api/public/ai-proxy/$'
     | '/api/public/intel/collect'
     | '/api/public/intel/discover'
@@ -2629,6 +2724,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardCoverageRouteImport
       parentRoute: typeof DashboardRoute
     }
+    '/_dashboard/crm': {
+      id: '/_dashboard/crm'
+      path: '/crm'
+      fullPath: '/crm'
+      preLoaderRoute: typeof DashboardCrmRouteImport
+      parentRoute: typeof DashboardRoute
+    }
     '/_dashboard/data-export': {
       id: '/_dashboard/data-export'
       path: '/data-export'
@@ -2880,6 +2982,41 @@ declare module '@tanstack/react-router' {
       fullPath: '/cip-media/$channel'
       preLoaderRoute: typeof DashboardCipMediaChannelRouteImport
       parentRoute: typeof DashboardRoute
+    }
+    '/_dashboard/crm/': {
+      id: '/_dashboard/crm/'
+      path: '/'
+      fullPath: '/crm/'
+      preLoaderRoute: typeof DashboardCrmIndexRouteImport
+      parentRoute: typeof DashboardCrmRoute
+    }
+    '/_dashboard/crm/campaigns': {
+      id: '/_dashboard/crm/campaigns'
+      path: '/campaigns'
+      fullPath: '/crm/campaigns'
+      preLoaderRoute: typeof DashboardCrmCampaignsRouteImport
+      parentRoute: typeof DashboardCrmRoute
+    }
+    '/_dashboard/crm/import': {
+      id: '/_dashboard/crm/import'
+      path: '/import'
+      fullPath: '/crm/import'
+      preLoaderRoute: typeof DashboardCrmImportRouteImport
+      parentRoute: typeof DashboardCrmRoute
+    }
+    '/_dashboard/crm/pipeline': {
+      id: '/_dashboard/crm/pipeline'
+      path: '/pipeline'
+      fullPath: '/crm/pipeline'
+      preLoaderRoute: typeof DashboardCrmPipelineRouteImport
+      parentRoute: typeof DashboardCrmRoute
+    }
+    '/_dashboard/crm/tasks': {
+      id: '/_dashboard/crm/tasks'
+      path: '/tasks'
+      fullPath: '/crm/tasks'
+      preLoaderRoute: typeof DashboardCrmTasksRouteImport
+      parentRoute: typeof DashboardCrmRoute
     }
     '/_dashboard/developers/': {
       id: '/_dashboard/developers/'
@@ -3315,6 +3452,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicXOauthRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_dashboard/crm/campaigns_/$id': {
+      id: '/_dashboard/crm/campaigns_/$id'
+      path: '/campaigns/$id'
+      fullPath: '/crm/campaigns/$id'
+      preLoaderRoute: typeof DashboardCrmCampaignsIdRouteImport
+      parentRoute: typeof DashboardCrmRoute
+    }
+    '/_dashboard/crm/contacts/$login': {
+      id: '/_dashboard/crm/contacts/$login'
+      path: '/contacts/$login'
+      fullPath: '/crm/contacts/$login'
+      preLoaderRoute: typeof DashboardCrmContactsLoginRouteImport
+      parentRoute: typeof DashboardCrmRoute
+    }
     '/api/public/ai-proxy/$': {
       id: '/api/public/ai-proxy/$'
       path: '/api/public/ai-proxy/$'
@@ -3570,6 +3721,30 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface DashboardCrmRouteChildren {
+  DashboardCrmCampaignsRoute: typeof DashboardCrmCampaignsRoute
+  DashboardCrmImportRoute: typeof DashboardCrmImportRoute
+  DashboardCrmPipelineRoute: typeof DashboardCrmPipelineRoute
+  DashboardCrmTasksRoute: typeof DashboardCrmTasksRoute
+  DashboardCrmIndexRoute: typeof DashboardCrmIndexRoute
+  DashboardCrmCampaignsIdRoute: typeof DashboardCrmCampaignsIdRoute
+  DashboardCrmContactsLoginRoute: typeof DashboardCrmContactsLoginRoute
+}
+
+const DashboardCrmRouteChildren: DashboardCrmRouteChildren = {
+  DashboardCrmCampaignsRoute: DashboardCrmCampaignsRoute,
+  DashboardCrmImportRoute: DashboardCrmImportRoute,
+  DashboardCrmPipelineRoute: DashboardCrmPipelineRoute,
+  DashboardCrmTasksRoute: DashboardCrmTasksRoute,
+  DashboardCrmIndexRoute: DashboardCrmIndexRoute,
+  DashboardCrmCampaignsIdRoute: DashboardCrmCampaignsIdRoute,
+  DashboardCrmContactsLoginRoute: DashboardCrmContactsLoginRoute,
+}
+
+const DashboardCrmRouteWithChildren = DashboardCrmRoute._addFileChildren(
+  DashboardCrmRouteChildren,
+)
+
 interface DashboardRouteChildren {
   DashboardSplatRoute: typeof DashboardSplatRoute
   DashboardAdoptionRoute: typeof DashboardAdoptionRoute
@@ -3586,6 +3761,7 @@ interface DashboardRouteChildren {
   DashboardCompanyIntelligenceRoute: typeof DashboardCompanyIntelligenceRoute
   DashboardCompanyPreviewRoute: typeof DashboardCompanyPreviewRoute
   DashboardCoverageRoute: typeof DashboardCoverageRoute
+  DashboardCrmRoute: typeof DashboardCrmRouteWithChildren
   DashboardDataExportRoute: typeof DashboardDataExportRoute
   DashboardDeckRoute: typeof DashboardDeckRoute
   DashboardDevFundRoute: typeof DashboardDevFundRoute
@@ -3646,6 +3822,7 @@ const DashboardRouteChildren: DashboardRouteChildren = {
   DashboardCompanyIntelligenceRoute: DashboardCompanyIntelligenceRoute,
   DashboardCompanyPreviewRoute: DashboardCompanyPreviewRoute,
   DashboardCoverageRoute: DashboardCoverageRoute,
+  DashboardCrmRoute: DashboardCrmRouteWithChildren,
   DashboardDataExportRoute: DashboardDataExportRoute,
   DashboardDeckRoute: DashboardDeckRoute,
   DashboardDevFundRoute: DashboardDevFundRoute,

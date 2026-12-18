@@ -7,6 +7,7 @@ export const NAV_GROUPS: Array<[string, Array<[string, string]>]> = [
   ['Research', [['wiki', 'Canton Wiki'], ['research', 'Research'], ['whitepapers', 'Whitepapers'], ['videos', 'Media'], ['deepdive', 'DeepDive'], ['deck', 'Deck'], ['teaser', 'Teaser'], ['method', 'Methodology']]],
   ['Assistant', [['analyst', 'Analyst'], ['rewards', 'Rewards']]],
   ['Data & API', [['coverage', 'Sources'], ['api', 'API']]],
+  ['CRM', [['crm', 'Developer Directory'], ['crm/pipeline', 'Pipeline'], ['crm/tasks', 'Tasks'], ['crm/campaigns', 'Campaigns']]],
 ];
 
 /** Inline SVG bodies (24x24, stroke) for each menu item. */
@@ -54,11 +55,15 @@ export const NAV_ICONS: Record<string, string> = {
   roadmap: '<path d="M3 6h4l3 4h4l3-4h4"/><circle cx="5" cy="18" r="2"/><circle cx="12" cy="18" r="2"/><circle cx="19" cy="18" r="2"/><path d="M5 16v-6M12 16v-6M19 16v-6"/>',
   analyst: '<path d="M21 14a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M12 7.2 13 9.7l2.5 1-2.5 1-1 2.5-1-2.5L8.5 10.7 11 9.7z"/>',
   rewards: '<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/>',
+  crm: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6"/><path d="M22 11h-6"/>',
+  'crm/pipeline': '<rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="11" rx="1.5"/><rect x="17" y="4" width="4" height="7" rx="1.5"/>',
+  'crm/tasks': '<rect x="3" y="5" width="6" height="6" rx="1"/><path d="m3 17 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/>',
+  'crm/campaigns': '<path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/>',
   method: '<path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/>'
 };
 
 /** Dashboard pages rendered natively in React; everything else still loads the legacy view. */
-export const NATIVE_PAGES = new Set(["dev-fund", "wiki", "whitepapers", "research", "showcase", "calendar", "signals", "signal", "feed", "search", "registry", "backtest", "index", "cip-sentiment", "cip-index", "cipx-index", "cip-media", "cip-stack", "cip-oracle", "validators", "developers", "deck", "intelligence", "roadmap", "analyst", "rewards", "signals-v2", "api", "exports", "data-export", "api-docs", "api/documentation", "network/analytics", "x-data", "rss", "company-intelligence"]);
+export const NATIVE_PAGES = new Set(["dev-fund", "wiki", "whitepapers", "research", "showcase", "calendar", "signals", "signal", "feed", "search", "registry", "backtest", "index", "cip-sentiment", "cip-index", "cipx-index", "cip-media", "cip-stack", "cip-oracle", "validators", "developers", "deck", "intelligence", "roadmap", "analyst", "rewards", "signals-v2", "api", "exports", "data-export", "api-docs", "api/documentation", "network/analytics", "x-data", "rss", "company-intelligence", "crm", "crm/pipeline", "crm/tasks", "crm/campaigns"]);
 
 /**
  * Which sidebar entry a dashboard path belongs to.
@@ -68,6 +73,10 @@ export const NATIVE_PAGES = new Set(["dev-fund", "wiki", "whitepapers", "researc
 export function navKey(current: string): string {
   if (current.startsWith("backtest") || current.startsWith("asset/")) return "index";
   if (current.startsWith("network/analytics")) return "network/analytics";
+  if (/^crm(?:[/?]|$)/.test(current)) {
+    const sub = current.split(/[?#]/)[0]!.split("/")[1];
+    return sub === "pipeline" || sub === "tasks" ? `crm/${sub}` : sub?.startsWith("campaigns") ? "crm/campaigns" : "crm";
+  }
   const seg = current.split(/[/?]/)[0] ?? "";
   if (seg === "research" && /^research\/(spotlight-|showcase-)/.test(current)) return "showcase";
   return seg;
