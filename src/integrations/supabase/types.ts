@@ -697,6 +697,325 @@ export type Database = {
         }
         Relationships: []
       }
+      crm_activities: {
+        Row: {
+          actor_id: string | null
+          contact_id: string
+          created_at: string
+          id: string
+          kind: string
+          occurred_at: string
+          summary: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          actor_id?: string | null
+          contact_id: string
+          created_at?: string
+          id?: string
+          kind: string
+          occurred_at?: string
+          summary?: string | null
+        }
+        Update: {
+          actor_id?: string | null
+          contact_id?: string
+          created_at?: string
+          id?: string
+          kind?: string
+          occurred_at?: string
+          summary?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "crm_activities_contact_id_fkey"
+            columns: ["contact_id"]
+            isOneToOne: false
+            referencedRelation: "crm_contacts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      crm_campaign_members: {
+        Row: {
+          added_at: string
+          campaign_id: string
+          contact_id: string
+          created_at: string
+          status: string
+        }
+        ComputedFields: never
+        Insert: {
+          added_at?: string
+          campaign_id: string
+          contact_id: string
+          created_at?: string
+          status?: string
+        }
+        Update: {
+          added_at?: string
+          campaign_id?: string
+          contact_id?: string
+          created_at?: string
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "crm_campaign_members_campaign_id_fkey"
+            columns: ["campaign_id"]
+            isOneToOne: false
+            referencedRelation: "crm_campaigns"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "crm_campaign_members_contact_id_fkey"
+            columns: ["contact_id"]
+            isOneToOne: false
+            referencedRelation: "crm_contacts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      crm_campaigns: {
+        Row: {
+          channel: string | null
+          created_at: string
+          created_by: string | null
+          description: string | null
+          id: string
+          name: string
+          status: string
+        }
+        ComputedFields: never
+        Insert: {
+          channel?: string | null
+          created_at?: string
+          created_by?: string | null
+          description?: string | null
+          id?: string
+          name: string
+          status?: string
+        }
+        Update: {
+          channel?: string | null
+          created_at?: string
+          created_by?: string | null
+          description?: string | null
+          id?: string
+          name?: string
+          status?: string
+        }
+        Relationships: []
+      }
+      crm_contacts: {
+        Row: {
+          avatar_url: string | null
+          bio: string | null
+          blog: string | null
+          canton_core: boolean
+          company: string | null
+          contributions: number
+          contributions_detail: NonNullable<Json>
+          created_at: string
+          followers: number
+          github_created_at: string | null
+          github_id: number | null
+          github_login: string
+          id: string
+          last_activity: string | null
+          last_touched_at: string | null
+          location: string | null
+          name: string | null
+          next_follow_up: string | null
+          orgs: string[]
+          owner_id: string | null
+          profile_url: string
+          public_email: string | null
+          public_repos: number
+          repo_count: number
+          repos: string[]
+          roles: string[]
+          scope: string
+          stage: string
+          tags: string[]
+          twitter_username: string | null
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          avatar_url?: string | null
+          bio?: string | null
+          blog?: string | null
+          canton_core?: boolean
+          company?: string | null
+          contributions?: number
+          contributions_detail?: NonNullable<Json>
+          created_at?: string
+          followers?: number
+          github_created_at?: string | null
+          github_id?: number | null
+          github_login: string
+          id?: string
+          last_activity?: string | null
+          last_touched_at?: string | null
+          location?: string | null
+          name?: string | null
+          next_follow_up?: string | null
+          orgs?: string[]
+          owner_id?: string | null
+          profile_url: string
+          public_email?: string | null
+          public_repos?: number
+          repo_count?: number
+          repos?: string[]
+          roles?: string[]
+          scope?: string
+          stage?: string
+          tags?: string[]
+          twitter_username?: string | null
+          updated_at?: string
+        }
+        Update: {
+          avatar_url?: string | null
+          bio?: string | null
+          blog?: string | null
+          canton_core?: boolean
+          company?: string | null
+          contributions?: number
+          contributions_detail?: NonNullable<Json>
+          created_at?: string
+          followers?: number
+          github_created_at?: string | null
+          github_id?: number | null
+          github_login?: string
+          id?: string
+          last_activity?: string | null
+          last_touched_at?: string | null
+          location?: string | null
+          name?: string | null
+          next_follow_up?: string | null
+          orgs?: string[]
+          owner_id?: string | null
+          profile_url?: string
+          public_email?: string | null
+          public_repos?: number
+          repo_count?: number
+          repos?: string[]
+          roles?: string[]
+          scope?: string
+          stage?: string
+          tags?: string[]
+          twitter_username?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      crm_notes: {
+        Row: {
+          author_id: string | null
+          body: string
+          contact_id: string
+          created_at: string
+          id: string
+        }
+        ComputedFields: never
+        Insert: {
+          author_id?: string | null
+          body: string
+          contact_id: string
+          created_at?: string
+          id?: string
+        }
+        Update: {
+          author_id?: string | null
+          body?: string
+          contact_id?: string
+          created_at?: string
+          id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "crm_notes_contact_id_fkey"
+            columns: ["contact_id"]
+            isOneToOne: false
+            referencedRelation: "crm_contacts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      crm_tasks: {
+        Row: {
+          assignee_id: string | null
+          contact_id: string
+          created_at: string
+          created_by: string | null
+          done: boolean
+          done_at: string | null
+          due_date: string | null
+          id: string
+          title: string
+        }
+        ComputedFields: never
+        Insert: {
+          assignee_id?: string | null
+          contact_id: string
+          created_at?: string
+          created_by?: string | null
+          done?: boolean
+          done_at?: string | null
+          due_date?: string | null
+          id?: string
+          title: string
+        }
+        Update: {
+          assignee_id?: string | null
+          contact_id?: string
+          created_at?: string
+          created_by?: string | null
+          done?: boolean
+          done_at?: string | null
+          due_date?: string | null
+          id?: string
+          title?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "crm_tasks_contact_id_fkey"
+            columns: ["contact_id"]
+            isOneToOne: false
+            referencedRelation: "crm_contacts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      crm_team_members: {
+        Row: {
+          created_at: string
+          display_name: string | null
+          email: string
+          id: string
+          role: string
+          user_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          display_name?: string | null
+          email: string
+          id?: string
+          role?: string
+          user_id?: string | null
+        }
+        Update: {
+          created_at?: string
+          display_name?: string | null
+          email?: string
+          id?: string
+          role?: string
+          user_id?: string | null
+        }
+        Relationships: []
+      }
       dashboard_docs: {
         Row: {
           collection: string
@@ -2007,6 +2326,13 @@ export type Database = {
         Returns: number
       }
       crawler_visit_stats: { Args: { p_days?: number }; Returns: Json }
+      crm_team: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          display_name: string
+          user_id: string
+        }[]
+      }
       feed_archive: {
         Args: { _count_only?: boolean; _github_projects?: string[] }
         Returns: Json
@@ -2056,6 +2382,8 @@ export type Database = {
         }
         Returns: boolean
       }
+      is_crm_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
+      is_crm_member: { Args: Record<PropertyKey, never>; Returns: boolean }
       log_agent_exchange: {
         Args: {
           p_answer: string
