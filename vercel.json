@@ -1,8 +1,40 @@
 {
   "rewrites": [
-    { "source": "/__l5e/:path*", "destination": "https://canton-signals.lovable.app/__l5e/:path*" },
-    { "source": "/api/public/github-snapshots", "destination": "https://project--0010867a-6723-40dc-979c-6835a3042bf7.lovable.app/api/public/github-snapshots" },
-    { "source": "/api/public/github-owner", "destination": "https://project--0010867a-6723-40dc-979c-6835a3042bf7.lovable.app/api/public/github-owner" },
-    { "source": "/api/public/x-data", "destination": "https://project--0010867a-6723-40dc-979c-6835a3042bf7.lovable.app/api/public/x-data" }
+    {
+      "source": "/__l5e/:path*",
+      "destination": "https://canton-signals.lovable.app/__l5e/:path*"
+    },
+    {
+      "source": "/api/public/github-snapshots",
+      "destination": "https://project--0010867a-6723-40dc-979c-6835a3042bf7.lovable.app/api/public/github-snapshots"
+    },
+    {
+      "source": "/api/public/github-owner",
+      "destination": "https://project--0010867a-6723-40dc-979c-6835a3042bf7.lovable.app/api/public/github-owner"
+    },
+    {
+      "source": "/api/public/x-data",
+      "destination": "https://project--0010867a-6723-40dc-979c-6835a3042bf7.lovable.app/api/public/x-data"
+    },
+    {
+      "source": "/api/public/market-alerts",
+      "destination": "https://project--0010867a-6723-40dc-979c-6835a3042bf7.lovable.app/api/public/market-alerts"
+    },
+    {
+      "source": "/api/public/sip/community-feed",
+      "destination": "https://project--0010867a-6723-40dc-979c-6835a3042bf7.lovable.app/api/public/sip/community-feed"
+    },
+    {
+      "source": "/api/public/sip/td-quotes",
+      "destination": "https://project--0010867a-6723-40dc-979c-6835a3042bf7.lovable.app/api/public/sip/td-quotes"
+    },
+    {
+      "source": "/api/public/sip/td-chart",
+      "destination": "https://project--0010867a-6723-40dc-979c-6835a3042bf7.lovable.app/api/public/sip/td-chart"
+    },
+    {
+      "source": "/api/public/sip/youtube-feed",
+      "destination": "https://project--0010867a-6723-40dc-979c-6835a3042bf7.lovable.app/api/public/sip/youtube-feed"
+    }
   ]
 }
