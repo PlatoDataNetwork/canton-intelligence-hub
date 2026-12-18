@@ -25,14 +25,6 @@
       "destination": "https://project--0010867a-6723-40dc-979c-6835a3042bf7.lovable.app/api/public/sip/community-feed"
     },
     {
-      "source": "/api/public/sip/td-quotes",
-      "destination": "https://project--0010867a-6723-40dc-979c-6835a3042bf7.lovable.app/api/public/sip/td-quotes"
-    },
-    {
-      "source": "/api/public/sip/td-chart",
-      "destination": "https://project--0010867a-6723-40dc-979c-6835a3042bf7.lovable.app/api/public/sip/td-chart"
-    },
-    {
       "source": "/api/public/sip/youtube-feed",
       "destination": "https://project--0010867a-6723-40dc-979c-6835a3042bf7.lovable.app/api/public/sip/youtube-feed"
     }
