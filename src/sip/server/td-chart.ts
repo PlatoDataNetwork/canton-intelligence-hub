@@ -1,6 +1,7 @@
 // @ts-nocheck
 import { isAllowedYSymbol } from "./allowed-symbols";
-// Proxy market-data candles with Twelve Data first and Yahoo fallback.
+// Proxy market-data candles with Twelve Data first and Yahoo fallback. Twelve Data is optional:
+// with no TWELVEDATA_API_KEY every chart comes from Yahoo Finance, which needs no key.
 // GET /td-chart?symbol=MSTR&range=1mo&interval=1d
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -193,13 +194,7 @@ const handler = async (req: Request): Promise<Response> => {
   }
 
   try {
-    const apiKey = process.env["TWELVEDATA_API_KEY"];
-    if (!apiKey) {
-      return new Response(JSON.stringify({ error: "TWELVEDATA_API_KEY not configured" }), {
-        status: 500,
-        headers: { ...corsHeaders, "Content-Type": "application/json" },
-      });
-    }
+    const apiKey = process.env["TWELVEDATA_API_KEY"] || undefined;
 
     const url = new URL(req.url);
     const symbol = (url.searchParams.get("symbol") || "").trim();
@@ -218,7 +213,7 @@ const handler = async (req: Request): Promise<Response> => {
     const interval = INTERVAL_OVERRIDE[reqInterval] ?? cfg.interval;
     const outputsize = cfg.outputsize;
 
-    if (Date.now() < tdBackoffUntil) {
+    if (!apiKey || Date.now() < tdBackoffUntil) {
       const yahoo = await fetchYahooChart(symbol, range, interval);
       return yahoo
         ? new Response(JSON.stringify(yahoo), {
@@ -229,7 +224,7 @@ const handler = async (req: Request): Promise<Response> => {
               "Cache-Control": "public, max-age=60",
             },
           })
-        : emptyFallback(symbol, "twelvedata_backoff");
+        : emptyFallback(symbol, apiKey ? "twelvedata_backoff" : "no_provider_available");
     }
 
     const tdUrl =

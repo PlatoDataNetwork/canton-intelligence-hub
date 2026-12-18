@@ -1,5 +1,8 @@
 // @ts-nocheck
+// Stock and Bitcoin quotes. Twelve Data is optional: with no TWELVEDATA_API_KEY (or while it is rate
+// limited) Bitcoin comes from CoinGecko and everything else from Yahoo Finance, which needs no key.
 import { isAllowedYSymbol } from "./allowed-symbols";
+import { fetchCoinGecko } from "@/research/coingecko.server";
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
@@ -123,6 +126,49 @@ const mapYahooQuote = (requestedSymbol: string, meta: YahooChartMeta) => {
   };
 };
 
+/** Requested symbols CoinGecko can price, mapped to its coin id. */
+const COINGECKO_IDS: Record<string, string> = { "BTC-USD": "bitcoin", "BTC/USD": "bitcoin" };
+
+async function fetchCoinGeckoQuote(symbol: string): Promise<QuoteShape | null> {
+  const id = COINGECKO_IDS[symbol];
+  if (!id) return null;
+  try {
+    const res = await fetchCoinGecko(`/coins/markets?vs_currency=usd&ids=${id}&price_change_percentage=24h`, 8_000);
+    if (!res.ok) return null;
+    const c = ((await res.json()) as Array<Record<string, unknown>>)?.[0];
+    const price = num(c?.current_price as number);
+    if (!c || price == null) return null;
+    const change = num(c.price_change_24h as number);
+    return {
+      symbol,
+      shortName: c.name as string,
+      longName: c.name as string,
+      regularMarketPrice: price,
+      regularMarketChange: change,
+      regularMarketChangePercent: num(c.price_change_percentage_24h as number),
+      regularMarketPreviousClose: change != null ? price - change : undefined,
+      regularMarketOpen: undefined,
+      regularMarketDayHigh: num(c.high_24h as number),
+      regularMarketDayLow: num(c.low_24h as number),
+      regularMarketVolume: num(c.total_volume as number),
+      averageDailyVolume3Month: undefined,
+      fiftyTwoWeekHigh: undefined,
+      fiftyTwoWeekLow: undefined,
+      currency: "USD",
+      fullExchangeName: "CoinGecko",
+      marketState: "REGULAR",
+      regularMarketTime: c.last_updated ? Math.floor(Date.parse(c.last_updated as string) / 1000) : undefined,
+    };
+  } catch {
+    return null;
+  }
+}
+
+/** The keyless path: CoinGecko for crypto, then Yahoo Finance. */
+async function fetchFallbackQuote(symbol: string): Promise<QuoteShape | null> {
+  return (await fetchCoinGeckoQuote(symbol)) ?? (await fetchYahooQuote(symbol));
+}
+
 type QuoteShape = ReturnType<typeof mapTdQuote>;
 type CachedQuote = { ts: number; quote: QuoteShape | null };
 const cache = new Map<string, CachedQuote>();
@@ -150,14 +196,14 @@ async function fetchYahooQuote(symbol: string): Promise<QuoteShape | null> {
   return mapYahooQuote(symbol, meta);
 }
 
-async function fetchOne(symbol: string, apiKey: string): Promise<QuoteShape | null> {
+async function fetchOne(symbol: string, apiKey: string | undefined): Promise<QuoteShape | null> {
   const cached = cache.get(symbol);
   if (cached && Date.now() - cached.ts < CACHE_TTL_MS) return cached.quote;
 
-  if (Date.now() < tdBackoffUntil) {
-    const yahooQuote = await fetchYahooQuote(symbol);
-    cache.set(symbol, { ts: Date.now(), quote: yahooQuote });
-    return yahooQuote;
+  if (!apiKey || Date.now() < tdBackoffUntil) {
+    const quote = (await fetchFallbackQuote(symbol)) ?? cached?.quote ?? null;
+    cache.set(symbol, { ts: Date.now(), quote });
+    return quote;
   }
 
   try {
@@ -182,8 +228,8 @@ async function fetchOne(symbol: string, apiKey: string): Promise<QuoteShape | nu
     tdBackoffUntil = Date.now() + TD_BACKOFF_MS;
   }
 
-  const yahooQuote = await fetchYahooQuote(symbol);
-  const nextQuote = yahooQuote ?? cached?.quote ?? null;
+  const fallbackQuote = await fetchFallbackQuote(symbol);
+  const nextQuote = fallbackQuote ?? cached?.quote ?? null;
   cache.set(symbol, { ts: Date.now(), quote: nextQuote });
   return nextQuote;
 }
@@ -194,13 +240,7 @@ const handler = async (req: Request): Promise<Response> => {
   }
 
   try {
-    const apiKey = process.env["TWELVEDATA_API_KEY"];
-    if (!apiKey) {
-      return new Response(JSON.stringify({ error: "TWELVEDATA_API_KEY not configured" }), {
-        status: 500,
-        headers: { ...corsHeaders, "Content-Type": "application/json" },
-      });
-    }
+    const apiKey = process.env["TWELVEDATA_API_KEY"] || undefined;
 
     const url = new URL(req.url);
     const raw = (url.searchParams.get("symbols") || "").trim();
