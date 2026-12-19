@@ -24,6 +24,7 @@ scripts/test_developers_match.py and `npx vitest run src/developers`.
 Output (sizes matter, the list must stay fast):
   developers/index.json        Canton core + directory developers (the list page's default scope)
   developers/index-feed.json   feed + org-only developers, fetched when those scopes are picked
+  developers/profiles.json     {id: [company, location, blog, x]} for every developer that has any (the CRM list filters on these)
   developers/d/<k>.json        profile detail shards (k = shard of the id, see shardOf in data.ts)
   developers/r/<k>.json        repository shards (k = shard of the lower-case repo name)
   developers-summary.json      totals for the Overview cards
@@ -262,6 +263,8 @@ meta = {'generated': src.get('generated'), 'dailyEnd': end, 'exported': (export.
         'counts': {s: sum(1 for d in everyone if d['scope'] == s) for s in SCOPES}, 'rankOf': {g: len(L) for g, L in groups.items()}}
 dump({**meta, **index(groups['canton'])}, OUT + '/index.json')
 dump({**meta, **index([d for d in everyone if d['scope'] in ('feed', 'org')])}, OUT + '/index-feed.json')
+PROFILE_KEYS = ('company', 'location', 'blog', 'x')
+dump({d['id']: [d.get(k) or '' for k in PROFILE_KEYS] for d in everyone if any(d.get(k) for k in PROFILE_KEYS)}, OUT + '/profiles.json')
 shards = collections.defaultdict(dict)
 for d in everyone:
     shards[shard(d['id'], DEV_SHARDS)][d['id']] = {k: v for k, v in d.items() if v is not None and v != [] or k == 'repos'}

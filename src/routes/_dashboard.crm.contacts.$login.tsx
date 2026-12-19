@@ -1,3 +1,4 @@
+import { SCOPE_LABELS as SCOPE_LABEL } from "@/developers/data";
 import { useState, type FormEvent } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
@@ -67,7 +68,7 @@ function ContactPage() {
   if (!contact.data)
     return (
       <div className="crm-page">
-        <Empty title={`@${login} isn't in the CRM`}>
+        <Empty title={`@${login} isn't in the Developers directory`}>
           <Link to="/crm">Back to the Developer Directory</Link>
         </Empty>
       </div>
@@ -109,10 +110,7 @@ function ContactView({ c }: { c: Contact }) {
         </a>
       ) : null,
     ],
-    ["Followers", fmtNum(c.followers)],
-    ["Public repos", fmtNum(c.public_repos)],
-    ["On GitHub since", fmtDate(c.github_created_at)],
-    ["Roles", c.roles.map((r) => r.replace("_", " ")).join(", ")],
+    ["Scope", SCOPE_LABEL[c.scope as keyof typeof SCOPE_LABEL] ?? c.scope],
   ];
   return (
     <div className="crm-page crm-detail">

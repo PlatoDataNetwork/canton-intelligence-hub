@@ -1204,3 +1204,7 @@ html[data-theme="light"] .crm {
     padding: 10px 16px 0;
   }
 }
+.crm-in-dash .crm-me-bar .is-pinned {
+  border-color: var(--blue);
+  color: var(--blue);
+}

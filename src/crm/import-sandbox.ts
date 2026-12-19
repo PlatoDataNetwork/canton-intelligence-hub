@@ -1,11 +1,13 @@
 import { createClient } from "@supabase/supabase-js";
 import { supabase } from "@/integrations/supabase/client";
 import { SANDBOX_KEY, SANDBOX_URL } from "./sandbox-source";
+import { ensureRows, loadDirectory } from "./directory";
 
 /**
  * One-time copy of the sandbox CRM into this site's CRM. Runs in a signed-in team member's browser, so every
- * write goes through the team-only access rules. Re-running it never creates duplicates and never overwrites
- * work done here: contacts match on GitHub login and existing ones are left alone; notes, activity, tasks,
+ * write goes through the team-only access rules. Developers themselves come from the /developers directory;
+ * only CRM work is copied, matched by GitHub login. Re-running it never creates duplicates and never overwrites
+ * work done here; notes, activity, tasks,
  * campaigns and campaign members are skipped when an identical one already exists. People ids from the sandbox
  * (owners, assignees, authors) don't exist on this site, so they are left empty.
  */
@@ -18,12 +20,6 @@ type Row = any;
 export type Progress = (step: string, done: number, total: number) => void;
 export type ImportReport = Record<string, { source: number; added: number; skipped: number }>;
 
-const CONTACT_FIELDS = [
-  "github_login", "github_id", "name", "avatar_url", "profile_url", "company", "blog", "location", "bio",
-  "public_email", "twitter_username", "followers", "public_repos", "github_created_at", "roles", "orgs", "repos",
-  "canton_core", "scope", "contributions", "repo_count", "last_activity", "contributions_detail", "stage", "tags",
-  "next_follow_up", "last_touched_at", "created_at",
-] as const;
 
 async function readAll(client: typeof sandbox | typeof live, table: string, select: string, order: string, onPage?: (n: number) => void) {
   const out: Row[] = [];
@@ -63,24 +59,34 @@ const minute = (t: unknown) => String(t ?? "").slice(0, 16);
 export async function importSandboxCrm(progress: Progress): Promise<ImportReport> {
   const report: ImportReport = {};
 
-  // Contacts
-  progress("Reading sandbox developers", 0, 0);
-  const src = await readAll(sandbox, "crm_contacts", ["id", ...CONTACT_FIELDS].join(","), "github_login", (n) =>
-    progress("Reading sandbox developers", n, 0),
-  );
+  // Developers come from the /developers directory, not from the sandbox. Only CRM work moves across:
+  // stage, tags, follow-up and email for developers the sandbox team worked on, matched by GitHub login.
+  progress("Reading sandbox CRM work", 0, 0);
+  const src = await readAll(sandbox, "crm_contacts", "id,github_login,stage,tags,next_follow_up,last_touched_at,public_email", "github_login");
   const loginBySandboxId = new Map(src.map((c) => [String(c.id), String(c.github_login)]));
-  const existing = new Set((await readAll(live, "crm_contacts", "github_login", "github_login")).map((c) => String(c.github_login)));
-  const toAdd = src
-    .filter((c) => !existing.has(String(c.github_login)))
-    .map((c) => Object.fromEntries(CONTACT_FIELDS.map((f) => [f, c[f]])));
-  await insertBatches("crm_contacts", toAdd, progress, "Copying developers", { onConflict: "github_login" });
-  report["developers"] = { source: src.length, added: toAdd.length, skipped: src.length - toAdd.length };
-
-  // Map sandbox contact ids to this site's ids through the GitHub login.
-  const liveIdByLogin = new Map(
-    (await readAll(live, "crm_contacts", "id,github_login", "github_login")).map((c) => [String(c.github_login), String(c.id)]),
+  const childIds = new Set<string>();
+  for (const t of ["crm_notes", "crm_activities", "crm_tasks", "crm_campaign_members"])
+    for (const r of await readAll(sandbox, t, "contact_id", "contact_id")) childIds.add(String(r.contact_id));
+  const worked = src.filter((c) => c.stage !== "new" || c.tags?.length || c.next_follow_up || childIds.has(String(c.id)));
+  const dir = await loadDirectory();
+  const inDir = worked.filter((c) => dir.byKey.has(String(c.github_login).toLowerCase()));
+  const ids = await ensureRows(inDir.map((c) => String(c.github_login)));
+  const liveState = new Map(
+    (await readAll(live, "crm_contacts", "id,github_login,stage,tags,next_follow_up", "github_login")).map((c) => [String(c.github_login).toLowerCase(), c]),
   );
-  const liveContact = (sandboxId: unknown) => liveIdByLogin.get(loginBySandboxId.get(String(sandboxId)) ?? "");
+  let updated = 0;
+  for (const c of inDir) {
+    const l = liveState.get(String(c.github_login).toLowerCase());
+    if (!l || l.stage !== "new" || l.tags?.length || l.next_follow_up) continue; // already worked on here: keep it
+    const { error } = await live
+      .from("crm_contacts")
+      .update({ stage: c.stage, tags: c.tags ?? [], next_follow_up: c.next_follow_up, last_touched_at: c.last_touched_at, public_email: c.public_email })
+      .eq("id", l.id);
+    if (error) throw new Error(`crm_contacts: ${error.message}`);
+    updated++;
+  }
+  report["developers worked on"] = { source: worked.length, added: updated, skipped: worked.length - updated };
+  const liveContact = (sandboxId: unknown) => ids.get((loginBySandboxId.get(String(sandboxId)) ?? "").toLowerCase());
 
   // Notes, activity and tasks: copy each once, keyed on what it says and when.
   const children: Array<{ table: string; label: string; select: string; key: (r: Row) => string; map: (r: Row, cid: string) => Row }> = [

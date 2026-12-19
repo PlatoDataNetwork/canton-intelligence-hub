@@ -1,5 +1,6 @@
 import { supabase } from "@/integrations/supabase/client";
 import type { Tables, TablesInsert } from "@/integrations/supabase/types";
+import { allDirectoryContacts, directoryContact, realIds } from "./directory";
 
 export type Contact = Tables<"crm_contacts">;
 export type Note = Tables<"crm_notes">;
@@ -52,7 +53,6 @@ export const ACTIVITY_LABEL: Record<ActivityKind, string> = {
 export const SORTS = {
   contributions: "Most contributions",
   last_activity: "Most recent activity",
-  followers: "Most followers",
   repo_count: "Most repositories",
   last_touched_at: "Recently touched",
   next_follow_up: "Next follow-up",
@@ -114,69 +114,55 @@ export type ListContact = Pick<
   | "last_touched_at"
 >;
 
-const clean = (s: string) => s.replace(/[%,()*\\]/g, " ").trim();
+const norm = (s: string) => s.trim().toLowerCase();
+const has = (v: string | null | undefined, needle: string) => !!v && v.toLowerCase().includes(needle);
 
-/* Every Supabase filter builder has these methods; typed loosely so any select() shape fits. */
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-type Loose = any;
-type FilterBuilder = {
-  or: Loose;
-  contains: Loose;
-  ilike: Loose;
-  eq: Loose;
-  is: Loose;
-  not: Loose;
-  lte: Loose;
-};
-export function applyFilters<Q extends FilterBuilder>(query: Q, f: Filters): Q {
-  let q = query;
-  const s = f.q ? clean(f.q) : "";
-  if (s)
-    q = q.or(`github_login.ilike.%${s}%,name.ilike.%${s}%,company.ilike.%${s}%,bio.ilike.%${s}%`);
-  if (f.org) q = q.contains("orgs", [f.org]);
-  if (f.repo) q = q.contains("repos", [f.repo]);
-  if (f.location && clean(f.location)) q = q.ilike("location", `%${clean(f.location)}%`);
-  if (f.company && clean(f.company)) q = q.ilike("company", `%${clean(f.company)}%`);
-  if (f.tag) q = q.contains("tags", [f.tag]);
-  if (f.stage) q = q.eq("stage", f.stage);
-  if (f.owner === "none") q = q.is("owner_id", null);
-  else if (f.owner) q = q.eq("owner_id", f.owner);
-  if (f.core) q = q.eq("canton_core", true);
-  if (f.scope) q = q.eq("scope", f.scope);
-  if (f.reach === "email") q = q.not("public_email", "is", null);
-  else if (f.reach === "x") q = q.not("twitter_username", "is", null);
-  else if (f.reach === "any")
-    q = q.or("public_email.not.is.null,twitter_username.not.is.null,blog.not.is.null");
-  if (f.due) q = q.lte("next_follow_up", new Date().toISOString().slice(0, 10));
-  return q;
+/** Filters run in the browser over the whole directory (about 20k developers). */
+export function matches(c: Contact, f: Filters, today = new Date().toISOString().slice(0, 10)) {
+  const q = f.q ? norm(f.q) : "";
+  if (q && !(has(c.github_login, q) || has(c.name, q) || has(c.company, q) || has(c.location, q))) return false;
+  if (f.org && !c.orgs.includes(f.org)) return false;
+  if (f.repo && !c.repos.includes(f.repo)) return false;
+  if (f.location && norm(f.location) && !has(c.location, norm(f.location))) return false;
+  if (f.company && norm(f.company) && !has(c.company, norm(f.company))) return false;
+  if (f.tag && !c.tags.includes(f.tag)) return false;
+  if (f.stage && c.stage !== f.stage) return false;
+  if (f.owner === "none" ? c.owner_id !== null : f.owner && c.owner_id !== f.owner) return false;
+  if (f.core && !c.canton_core) return false;
+  if (f.scope && c.scope !== f.scope) return false;
+  if (f.reach === "email" && !c.public_email) return false;
+  if (f.reach === "x" && !c.twitter_username) return false;
+  if (f.reach === "any" && !(c.public_email || c.twitter_username || c.blog)) return false;
+  if (f.due && !(c.next_follow_up && c.next_follow_up <= today)) return false;
+  return true;
+}
+
+function sorted(rows: Contact[], f: Filters) {
+  const key = f.sort ?? "contributions";
+  const dir = sortAscending(f) ? 1 : -1;
+  const val = (c: Contact) => c[key] as string | number | null;
+  return rows.sort((a, b) => {
+    const x = val(a), y = val(b);
+    if (x === y || (x == null && y == null)) return a.github_login.localeCompare(b.github_login);
+    if (x == null) return 1;
+    if (y == null) return -1;
+    return (x < y ? -1 : 1) * dir;
+  });
+}
+
+async function filtered(f: Filters) {
+  return sorted((await allDirectoryContacts()).filter((c) => matches(c, f)), f);
 }
 
 export async function listContacts(f: Filters, from: number, to: number) {
-  const sort = f.sort ?? "contributions";
-  const ascending = sortAscending(f);
-  const q = applyFilters(supabase.from("crm_contacts").select(LIST_COLUMNS, { count: "exact" }), f)
-    .order(sort, { ascending, nullsFirst: false })
-    .order("github_login", { ascending: true })
-    .range(from, to);
-  const { data, error, count } = await q;
-  if (error) throw error;
-  return { rows: (data ?? []) as ListContact[], count: count ?? 0 };
+  const rows = await filtered(f);
+  return { rows: rows.slice(from, to + 1) as ListContact[], count: rows.length };
 }
 
-/** Every matching row, 1000 at a time (PostgREST's page cap). */
-export async function allContacts(f: Filters, columns = "*", cap = Infinity) {
-  const out: Contact[] = [];
-  const sort = f.sort ?? "contributions";
-  for (let from = 0; from < cap; from += 1000) {
-    const { data, error } = await applyFilters(supabase.from("crm_contacts").select(columns), f)
-      .order(sort, { ascending: sortAscending(f), nullsFirst: false })
-      .order("github_login", { ascending: true })
-      .range(from, from + 999);
-    if (error) throw error;
-    out.push(...((data ?? []) as unknown as Contact[]));
-    if (!data || data.length < 1000) break;
-  }
-  return out.length > cap ? out.slice(0, cap) : out;
+/** Every matching developer (directory facts merged with CRM state). */
+export async function allContacts(f: Filters, _columns = "*", cap = Infinity) {
+  const rows = await filtered(f);
+  return rows.length > cap ? rows.slice(0, cap) : rows;
 }
 
 export type Facets = {
@@ -185,22 +171,13 @@ export type Facets = {
   tags: [string, number][];
   total: number;
 };
-/** Total number of contacts, without loading rows. */
+/** Total number of developers matching the filters. */
 export async function countContacts(f: Filters = {}) {
-  const { count, error } = await applyFilters(
-    supabase.from("crm_contacts").select("id", { count: "exact", head: true }),
-    f,
-  );
-  if (error) throw error;
-  return count ?? 0;
+  return (await allDirectoryContacts()).filter((c) => matches(c, f)).length;
 }
 
 export async function loadFacets(): Promise<Facets> {
-  const rows = (await allContacts({}, "orgs,repos,tags")) as unknown as {
-    orgs: string[];
-    repos: string[];
-    tags: string[];
-  }[];
+  const rows = await allDirectoryContacts();
   const count = (key: "orgs" | "repos" | "tags") => {
     const m = new Map<string, number>();
     rows.forEach((r) => r[key]?.forEach((v) => m.set(v, (m.get(v) ?? 0) + 1)));
@@ -209,17 +186,10 @@ export async function loadFacets(): Promise<Facets> {
   return { orgs: count("orgs"), repos: count("repos"), tags: count("tags"), total: rows.length };
 }
 
-export async function getContact(login: string) {
-  const { data, error } = await supabase
-    .from("crm_contacts")
-    .select("*")
-    .eq("github_login", login)
-    .maybeSingle();
-  if (error) throw error;
-  return data;
-}
+export const getContact = (login: string) => directoryContact(login);
 
-export async function updateContacts(ids: string[], patch: Partial<Contact>) {
+export async function updateContacts(given: string[], patch: Partial<Contact>) {
+  const ids = await realIds(given);
   for (let i = 0; i < ids.length; i += 200) {
     const { error } = await supabase
       .from("crm_contacts")
@@ -229,7 +199,9 @@ export async function updateContacts(ids: string[], patch: Partial<Contact>) {
   }
 }
 
-export async function logActivity(rows: TablesInsert<"crm_activities">[]) {
+export async function logActivity(given: TablesInsert<"crm_activities">[]) {
+  const ids = await realIds(given.map((r) => r.contact_id));
+  const rows = given.map((r, i) => ({ ...r, contact_id: ids[i]! }));
   for (let i = 0; i < rows.length; i += 500) {
     const { error } = await supabase.from("crm_activities").insert(rows.slice(i, i + 500));
     if (error) throw error;
@@ -304,7 +276,8 @@ export const teamLabel = (team: TeamMember[] | undefined, id: string | null | un
   return m ? m.display_name || "Team member" : "Former member";
 };
 
-export async function addToCampaign(campaignId: string, contactIds: string[]) {
+export async function addToCampaign(campaignId: string, given: string[]) {
+  const contactIds = await realIds(given);
   for (let i = 0; i < contactIds.length; i += 500) {
     const { error } = await supabase.from("crm_campaign_members").upsert(
       contactIds.slice(i, i + 500).map((contact_id) => ({ campaign_id: campaignId, contact_id })),

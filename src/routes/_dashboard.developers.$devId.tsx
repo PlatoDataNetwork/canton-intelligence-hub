@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { developerQuery, githubLink, isActive, LANG_COLORS, type DevRepo, type Repo } from "@/developers/data";
+import { OpenInCrm } from "@/crm/OpenInCrm";
 import { DevAvatar } from "@/developers/Avatar";
 import { aggregateGithubDays } from "@/research/github-snapshot";
 import "@/developers/developers.css";
@@ -79,6 +80,7 @@ function DeveloperProfile() {
         {dev.login && dev.login.toLowerCase() !== dev.name.toLowerCase() && <p className="dv-aka">@{dev.login}</p>}
         {dev.aka.length > 0 && <p className="dv-aka">Also commits as {dev.aka.join(", ")}</p>}
         <a className="dv-follow" href={githubLink(dev.name, dev.login)} target="_blank" rel="noreferrer">View on GitHub ↗</a>
+        <OpenInCrm crmKey={dev.login ?? dev.id} className="dv-follow" />
         <p className="dv-bio">{dev.repos.length ? <>Contributes to {dev.repos.length} {where} {dev.repos.length === 1 ? "repository" : "repositories"} across {view.orgs.length} {view.orgs.length === 1 ? "organisation" : "organisations"}.</> : <>Public member of {view.orgs.length} tracked {view.orgs.length === 1 ? "organisation" : "organisations"}, with no commits in the repositories we track.</>}</p>
         <ul className="dv-facts">
           {dev.rank != null && dev.rankOf != null && <li><b>#{dev.rank}</b> of {dev.rankOf.toLocaleString()} {dev.rankGroup === "feed" ? "feed developers" : "Canton developers"} by commits</li>}

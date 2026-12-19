@@ -153,8 +153,8 @@ function ContactsPage() {
           <h1>Developer Directory</h1>
           <p className="crm-muted">
             {everyone.data !== undefined
-              ? `${fmtNum(everyone.data)} developers from the Canton Signals directory.`
-              : "Developers from the Canton Signals directory."}{" "}
+              ? `${fmtNum(everyone.data)} developers from the Developers directory.`
+              : "Developers from the Developers directory."}{" "}
             Public GitHub profiles only.
           </p>
         </div>
@@ -193,7 +193,7 @@ function ContactsPage() {
       <div className="crm-filters" role="search">
         <Input
           type="search"
-          placeholder="Search login, name, company or bio…"
+          placeholder="Search name, login, company or location…"
           defaultValue={filters.q}
           key={`q${filters.q ?? ""}`}
           aria-label="Search contacts"
@@ -444,10 +444,8 @@ function ContactsPage() {
           </Empty>
         )}
         {!list.isPending && !list.isError && rows.length === 0 && (
-          <Empty title={facets.data?.total === 0 ? "No contacts yet" : "No contacts match"}>
-            {facets.data?.total === 0
-              ? "The developer export hasn't been imported into this database."
-              : "Loosen a filter or clear them all."}
+          <Empty title="No developers match">
+            Loosen a filter or clear them all.
           </Empty>
         )}
       </div>

@@ -33,8 +33,9 @@ function ImportPage() {
         <h1>Copy CRM data from the sandbox</h1>
       </div>
       <p>
-        Copies developers, notes, activity, tasks and campaigns from the sandbox CRM into this one. Developers are matched
-        by GitHub login and anything already here is kept as it is, so running it again adds nothing twice.
+        Developers come from the Developers directory. This copies only the sandbox team's work on them (stage, tags,
+        follow-ups, notes, activity, tasks and campaigns), matched by GitHub login. Anything already worked on here is
+        kept as it is, so running it again adds nothing twice.
       </p>
       <p>
         <button className="crm-btn crm-btn-primary" onClick={() => void run()} disabled={busy}>

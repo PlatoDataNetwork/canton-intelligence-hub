@@ -1,6 +1,8 @@
 import { useEffect, useState, type FormEvent } from "react";
-import { createFileRoute, Outlet } from "@tanstack/react-router";
-import { LogOut } from "lucide-react";
+import { createFileRoute, Outlet, useLocation } from "@tanstack/react-router";
+import { LogOut, Pin } from "lucide-react";
+import { isPagePinned, PINS_CHANGED, togglePinnedPage } from "@/lib/topbar-pins";
+import { NAV_GROUPS } from "@/components/dashboard/nav";
 import { supabase } from "@/integrations/supabase/client";
 import { useSession } from "@/crm/ui";
 import "@/crm/crm.css";
@@ -74,6 +76,7 @@ function CrmLayout() {
   return (
     <div className="crm crm-in-dash">
       <div className="crm-me crm-me-bar">
+        <PinButton />
         <span className="crm-me-email" title={session.user.email}>
           {session.user.email}
         </span>
@@ -82,7 +85,8 @@ function CrmLayout() {
           <span className="crm-hide-sm">Sign out</span>
         </button>
       </div>
-      <div className="crm-main">
+      {/* The page's own Pin to topbar sits in the bar above, level with Sign out. */}
+      <div className="crm-main" data-no-pin="">
         <Outlet />
       </div>
     </div>
@@ -175,5 +179,48 @@ function SignIn() {
         </button>
       </form>
     </div>
+  );
+}
+
+const NAV_LABELS = new Map(NAV_GROUPS.flatMap(([, items]) => items));
+
+/** "Pin to topbar" for the open CRM page, in the account bar so it lines up with the email and Sign out. */
+function PinButton() {
+  const path = useLocation({ select: (l) => l.pathname.replace(/\/$/, "") || "/" });
+  const [on, setOn] = useState(false);
+  const [full, setFull] = useState(false);
+  useEffect(() => {
+    const sync = () => setOn(isPagePinned(path));
+    sync();
+    window.addEventListener(PINS_CHANGED, sync);
+    window.addEventListener("storage", sync);
+    return () => {
+      window.removeEventListener(PINS_CHANGED, sync);
+      window.removeEventListener("storage", sync);
+    };
+  }, [path]);
+  const label = NAV_LABELS.get(path.replace(/^\//, "")) ?? "CRM";
+  return (
+    <>
+      {full && (
+        <span className="crm-muted" role="status">
+          No space left in topbar
+        </span>
+      )}
+      <button
+        type="button"
+        className={`crm-btn crm-btn-quiet${on ? " is-pinned" : ""}`}
+        aria-pressed={on}
+        title={on ? "Unpin from topbar" : "Pin to topbar"}
+        onClick={() => {
+          const res = togglePinnedPage(path, label);
+          setFull(res.full);
+          if (res.full) window.setTimeout(() => setFull(false), 3500);
+        }}
+      >
+        <Pin size={15} aria-hidden="true" />
+        <span className="crm-hide-sm">{on ? "Unpin" : "Pin to topbar"}</span>
+      </button>
+    </>
   );
 }
