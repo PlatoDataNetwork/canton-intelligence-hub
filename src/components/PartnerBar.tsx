@@ -40,11 +40,7 @@ span.pb-agent{cursor:default}
 .pb-btn:focus-visible{outline:2px solid #e6ff6a;outline-offset:2px}
 .pb-btn svg{width:18px;height:18px}
 .pb-profile{position:relative}
-.pb-profile-btn{font:700 13px Inter,sans-serif;color:#0b0b0c;background:#e6ff6a;border-color:#e6ff6a;border-radius:50%}
-.pb-profile-menu{position:absolute;right:0;top:42px;z-index:80;display:grid;min-width:210px;padding:6px;background:#111113;border:1px solid #2e2e34;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
-.pb-profile-menu .pb-profile-email{padding:7px 10px;color:#7d7d86;font-size:12px;word-break:break-all;border-bottom:1px solid #232327;margin-bottom:4px}
-.pb-profile-menu button{background:none;border:0;text-align:left;padding:7px 10px;border-radius:6px;color:#b4b4ba;cursor:pointer;font-size:12.5px;white-space:nowrap}
-.pb-profile-menu button:hover{background:#17171a;color:#f2f2f3}
+.pb-profile-btn{cursor:default;font:700 13px Inter,sans-serif;color:#0b0b0c;background:#e6ff6a;border-color:#e6ff6a;border-radius:50%}
 .pb-group{display:flex;align-items:center;gap:10px}
 .pb-lang{position:relative}
 .pb-lang-menu{position:absolute;right:0;top:42px;z-index:80;display:grid;min-width:170px;max-height:360px;overflow:auto;padding:6px;background:#111113;border:1px solid #2e2e34;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
@@ -85,10 +81,6 @@ html[data-theme=light] .partner-bar .pb-btn:hover{border-color:#e6ff6a;color:#f2
 html[data-theme=light] .partner-bar .pb-btn:focus-visible{outline-color:#e6ff6a}
 html[data-theme=light] .partner-bar .pb-btn.pb-orb-btn{border:0;background:none}
 html[data-theme=light] .partner-bar .pb-profile-btn{background:#e6ff6a;border-color:#e6ff6a;color:#0b0b0c}
-html[data-theme=light] .partner-bar .pb-profile-menu{background:#111113;border-color:#2e2e34;box-shadow:0 10px 30px rgba(0,0,0,.35)}
-html[data-theme=light] .partner-bar .pb-profile-menu .pb-profile-email{color:#7d7d86;border-bottom-color:#232327}
-html[data-theme=light] .partner-bar .pb-profile-menu button{color:#b4b4ba}
-html[data-theme=light] .partner-bar .pb-profile-menu button:hover{background:#17171a;color:#f2f2f3}
 html[data-theme=light] .partner-bar .pb-lang-menu{background:#111113;border-color:#2e2e34;box-shadow:0 10px 30px rgba(0,0,0,.35)}
 html[data-theme=light] .partner-bar .pb-lang-menu button{color:#b4b4ba}
 html[data-theme=light] .partner-bar .pb-lang-menu button:hover{background:#17171a;color:#f2f2f3}
@@ -130,7 +122,6 @@ const MoonIcon = (
   </svg>
 );
 
-/** Profile icon shown after the voucher orb once the visitor has an account; opens a small account menu. */
 /** The dashboard locks body overflow, which clips absolutely-positioned dropdowns; fixed positioning escapes the clip. */
 function useFixedMenu(open: boolean) {
   const btnRef = useRef<HTMLButtonElement>(null);
@@ -148,11 +139,9 @@ function useFixedMenu(open: boolean) {
   return { btnRef, style: pos ? ({ position: "fixed", top: pos.top, right: pos.right } as const) : undefined };
 }
 
+/** Profile icon shown after the voucher orb once the visitor has an account. */
 function ProfileMenu() {
   const [email, setEmail] = useState<string | null>(null);
-  const [open, setOpen] = useState(false);
-  const ref = useRef<HTMLDivElement>(null);
-  const { btnRef, style } = useFixedMenu(open);
 
   useEffect(() => {
     let live = true;
@@ -161,26 +150,13 @@ function ProfileMenu() {
     return () => { live = false; sub.subscription.unsubscribe(); };
   }, []);
 
-  useEffect(() => {
-    const onPointerDown = (e: PointerEvent) => { if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false); };
-    const onKeyDown = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(false); };
-    document.addEventListener("pointerdown", onPointerDown);
-    document.addEventListener("keydown", onKeyDown);
-    return () => { document.removeEventListener("pointerdown", onPointerDown); document.removeEventListener("keydown", onKeyDown); };
-  }, []);
-
+  // No sign-out menu: once signed in, people stay signed in. The icon only shows who is signed in.
   if (!email) return null;
   return (
-    <div className="pb-profile" ref={ref}>
-      <button ref={btnRef} type="button" className="pb-btn pb-profile-btn" aria-label="Your account" aria-expanded={open} title={email} onClick={() => setOpen((o) => !o)}>
+    <div className="pb-profile">
+      <span className="pb-btn pb-profile-btn" role="img" aria-label={`Signed in as ${email}`} title={email}>
         {email[0]!.toUpperCase()}
-      </button>
-      {open && (
-        <div className="pb-profile-menu" style={style}>
-          <span className="pb-profile-email">{email}</span>
-          <button type="button" onClick={() => { setOpen(false); void supabase.auth.signOut(); }}>Sign out</button>
-        </div>
-      )}
+      </span>
     </div>
   );
 }

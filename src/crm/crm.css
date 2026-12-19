@@ -1191,20 +1191,7 @@ html[data-theme="light"] .crm {
   margin: 8px 18px 0;
 }
 
-/* Inside the dashboard: the sidebar's CRM group is the navigation, so only a slim account bar remains. */
-.crm-in-dash .crm-me-bar {
-  justify-content: flex-end;
-  padding: 12px 24px 0;
-}
+/* Inside the dashboard: the sidebar's CRM group is the navigation and the top bar shows the account. */
 .crm-in-dash .crm-main {
   padding-top: 8px;
-}
-@media (max-width: 760px) {
-  .crm-in-dash .crm-me-bar {
-    padding: 10px 16px 0;
-  }
-}
-.crm-in-dash .crm-me-bar .is-pinned {
-  border-color: var(--blue);
-  color: var(--blue);
 }
