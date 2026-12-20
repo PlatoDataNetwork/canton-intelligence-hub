@@ -678,6 +678,19 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
     // A story link that no longer matches any story falls back to the feed list.
     setTimeout(() => { if (wantSlug && root && root.isConnected) { wantSlug = ''; if (C && C.go) C.go('#/feed'); else paint(); } }, 15000);
   }
+  // Scroll the actual page container, not the document hidden by the native host.
+  // Reset the reader even when the same card is tapped after reading further down.
+  function revealMobileArticle() {
+    if (window.innerWidth > 900) return;
+    const pane = $('#feedDetail');
+    if (!pane) return;
+    pane.scrollTop = 0;
+    let scroller = pane.parentElement;
+    while (scroller && !(/auto|scroll/.test(getComputedStyle(scroller).overflowY) && scroller.scrollHeight > scroller.clientHeight)) scroller = scroller.parentElement;
+    if (scroller) {
+      scroller.scrollTo({ top: scroller.scrollTop + pane.getBoundingClientRect().top - scroller.getBoundingClientRect().top - 12, behavior: 'instant' });
+    } else pane.scrollIntoView({ behavior: 'instant', block: 'start' });
+  }
   function bind() {
     root.addEventListener('error', e => { if (e.target instanceof HTMLImageElement && e.target.hasAttribute('data-news-favicon')) e.target.outerHTML = NEWS_ICON; }, true);
     $('#feedSearch').addEventListener('input', e => { if (frozen) return; state.q = e.target.value; state.limit = 60; if (needsArchive()) ensureArchive(); paint(); });
@@ -690,7 +703,7 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
     root.addEventListener('click', e => {
       const story = e.target.closest('[data-feed-id]');
       if (story && frozen) { const item = state.items.find(i => i.id === story.dataset.feedId); if (item) { openStory(item); return; } }
-      if (story) { wantSlug = ''; state.selected = story.dataset.feedId; paint(); if (window.innerWidth < 900) $('#feedDetail').scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+      if (story) { wantSlug = ''; state.selected = story.dataset.feedId; paint(); revealMobileArticle(); return; }
       if (e.target.closest('[data-feed-more]')) {
         if (frozen) { state.limit += 60; saveNav(); location.reload(); return; }
         if (!archiveLoaded) ensureArchive(); else state.limit += 60;
