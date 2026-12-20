@@ -188,7 +188,7 @@ function RootShell({ children }: { children: ReactNode }) {
     var k = c.createElement("script"), a = c.getElementsByTagName("script")[0];
     k.async = 1, k.src = p + "?request_id=" + i + "&t=" + t, a.parentNode.insertBefore(k, a);
     s.pixelClientId = i;
-})(window, "https://app.datamoon.com/script", "canton-signals", document, "script");` }} />
+})(window, "https://app.datamoon.com/script", "cantonsignals", document, "script");` }} />
         <Scripts />
       </body>
     </html>
