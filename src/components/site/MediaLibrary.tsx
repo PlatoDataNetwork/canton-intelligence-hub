@@ -11,7 +11,7 @@ export function MediaLibrary({ active }: { active?: LibraryVideo }) {
   return (
     <SiteLayout>
       <main className="mx-auto w-full max-w-6xl px-5 py-12">
-        <PageHeader as="header" className="page-head-inset !pt-0 mb-4" eyebrow="Canton Signals · Media" primary="Media." secondary="Watch and listen." lede="Videos and briefings from Canton Signals on the Canton Network and tokenization." />
+        <PageHeader as="header" className="page-head-inset !pt-0 mb-4" eyebrow="Canton Signals · Media" primary="Canton Signals." secondary="Watch and listen." lede="Videos and briefings from Canton Signals on the Canton Network and tokenization." />
         <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
           {VIDEOS.map((v) => (
             <Button key={v.id} asChild variant="outline" className="h-auto min-w-0 flex-col items-stretch overflow-hidden rounded-lg p-0 text-left whitespace-normal">
