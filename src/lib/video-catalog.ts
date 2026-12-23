@@ -10,7 +10,7 @@ export const VIDEOS = [
   { id: "canton-in-tokenization", title: "Canton in Tokenization", src: tokenizationVideo.url, poster: tokenizationCover.url, duration: "5:33" },
   { id: "deepdive", title: "Canton Signals Deep Dive", src: deepdiveVideo.url, poster: deepdiveCover.url, duration: "4:16" },
   { id: "teaser", title: "Canton Signals Teaser", src: teaserVideo.url, poster: teaserCover.url, duration: "1:00" },
-  { id: "x", title: "Canton Signals X", src: "/media/video/introducing-canton-signals.mp4", poster: introducingCover.url, duration: "0:40" },
+  { id: "x", title: "Canton Signals X", src: "/media/video/CantonX.mp4", poster: introducingCover.url, duration: "0:40" },
 ] as const;
 
 export type LibraryVideo = (typeof VIDEOS)[number];
