@@ -22,7 +22,7 @@ const pct = (v: any, d = 1) => (typeof v === "number" ? `${(v * 100).toFixed(d)}
 const tone = (s: number) => (s >= 70 ? "good" : s >= 45 ? "warn" : "bad");
 const day = (s?: string) => (s ? new Date(s).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }) : "—");
 
-const TABS = ["Overview", "GEO", "Network", "Traffic", "Video campaigns", "AI Visibility", "Prompts", "Competitors", "Citations", "Brand Perception", "Site Audit", "Web Audit"] as const;
+const TABS = ["Overview", "GEO", "Network", "Traffic", "Video campaigns", "Prompts", "Competitors", "Citations", "Brand Perception", "Web Audit"] as const;
 type Tab = (typeof TABS)[number];
 
 function Card({ title, sub, children }: { title?: ReactNode; sub?: ReactNode; children: ReactNode }) {
@@ -88,13 +88,11 @@ export function SeoPage() {
 function Body({ tab, d, go }: { tab: Tab; d: BotricBundle; go: (t: Tab) => void }) {
   switch (tab) {
     case "Overview": return <Overview d={d} go={go} />;
-    case "AI Visibility": return <Visibility d={d} />;
     case "Prompts": return <Prompts d={d} />;
     case "Competitors": return <Competitors d={d} />;
     case "Citations": return <Citations d={d} />;
     case "Brand Perception": return <Brand d={d} />;
     case "Traffic": return <GA d={d} />;
-    case "Site Audit": return <Audit d={d} />;
     case "Web Audit": return <WebAudit />;
     case "Network": return <NetworkTab />;
     case "GEO": return <GeoTab d={d} />;
@@ -131,18 +129,6 @@ function Overview({ d, go }: { d: BotricBundle; go: (t: Tab) => void }) {
       <Kpi l="Search clicks · 30d" v={n(s.clicks)} s={`${n(s.impressions)} impressions`} />
     </div>
     <GeoSummary d={d} />
-    <div className="seo-grid g2">
-      <Card title="AI Visibility (GEO)" sub={`last run ${day(v.completedAt)}`}>
-        <div className="gauge"><Gauge v={v.geoScore ?? 0} label="GEO score" />
-          <div><b className={tone(v.geoScore ?? 0)}>{(v.geoScore ?? 0) >= 70 ? "Strong" : (v.geoScore ?? 0) >= 45 ? "Fair" : "Needs improvement"}</b>
-            <p className="seo-mut">{n(v.citationsNamingYou)} of {n(v.totalCitations)} AI sources cite you · sentiment {v.sentiment?.label} ({v.sentiment?.score})</p>
-            <Button variant="link" size="sm" onClick={() => go("AI Visibility")}>AI Visibility<ArrowRight /></Button></div></div>
-      </Card>
-      <Card title="Site Audit" sub={`${a.pagesAnalyzed ?? 0} pages · ${day(a.createdAt)}`}>
-        <div className="gauge gauge-top"><Gauge v={a.score ?? 0} label={`Grade ${a.grade ?? ""}`} />
-          <table className="seo-t"><tbody>{(a.categories ?? []).slice(0, 6).map((c: any) => <tr key={c.category}><td>{label(c.category)}</td><td style={{ width: "40%" }}><Bar v={c.score ?? 0} /></td><td className="r">{c.score ?? "—"}</td></tr>)}</tbody></table></div>
-      </Card>
-    </div>
     <div className="seo-grid g2">
       <Card title="Top prompts mentioning you" sub={<Button variant="link" size="sm" onClick={() => go("Prompts")}>View all<ArrowRight /></Button>}><PromptTable rows={d.prompts.slice(0, 6)} /></Card>
       <Card title="Sites citing you" sub={<Button variant="link" size="sm" onClick={() => go("Citations")}>View all<ArrowRight /></Button>}><SourceTable rows={(d.citations?.sources ?? []).slice(0, 6)} /></Card>
