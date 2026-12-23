@@ -36,6 +36,8 @@
 .dv-layout{display:grid;grid-template-columns:300px minmax(0,1fr);gap:32px;margin-top:16px}
 .dv-side>.dv-av{width:100%!important;height:auto!important;aspect-ratio:1;font-size:72px!important;max-width:280px}
 .dv-side h1{font-size:26px;margin:16px 0 2px}
+/* The site-wide heading rule sizes every h1 from these two values; a profile name is a side-column label, not a page heading. */
+.dv-side{--page-heading-size:26px;--page-heading-letter-spacing:-.02em}
 .dv-aka{color:var(--ink3);margin:0 0 8px;font-size:14px}
 .dv-follow{display:block;text-align:center;margin:12px 0;padding:7px;border:1px solid var(--line2);border-radius:8px;background:var(--panel2);color:var(--ink)!important;text-decoration:none;font-weight:600;font-size:14px}
 .dv-follow:hover{border-color:var(--lime,var(--brand-y,#e6ff6a))}
