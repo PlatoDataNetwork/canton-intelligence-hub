@@ -53,7 +53,7 @@ describe("navKey", () => {
       "Research", "Assistant", "Data & API", "CRM",
     ]);
     expect(NAV_GROUPS.find(([g]) => g === "Signals & Events")?.[1]).toEqual([
-      ["signals", "Signals"], ["calendar", "Calendar"], ["social", "Social"], ["network/analytics", "Analytics"], ["x-data", "X Data"], ["company-intelligence", "IPX Data"],
+      ["signals", "Signals"], ["calendar", "Calendar"], ["social", "Social"], ["network/analytics", "Analytics"], ["x-data", "X Data"],
     ]);
     expect(NAV_GROUPS.find(([g]) => g === 'Developers')?.[1]).toContainEqual(['dev-fund','Dev Fund']);
     expect(NATIVE_PAGES.has('dev-fund')).toBe(true);
