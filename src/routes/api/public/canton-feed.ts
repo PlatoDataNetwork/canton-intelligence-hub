@@ -60,7 +60,8 @@ export const Route = createFileRoute("/api/public/canton-feed")({
             const { hashId } = await import("@/research/feed-sync.server");
             const { supabaseAdmin: db } = await import("@/integrations/supabase/client.server");
             const rows = result.items.map((i) => ({ id: hashId(i.url.split("#")[0]!.split("?")[0]!.replace(/\/$/, "").toLowerCase()), url: i.url, title: i.title, description: i.description, host: i.host, source_type: i.kind === "news" ? "news" : "web", project_ids: i.projectIds, published_at: Date.parse(i.age) ? new Date(i.age).toISOString() : null, meta: { favicon: i.favicon } }));
-            if (rows.length) await db.from("feed_items").upsert(rows as never, { onConflict: "id" });
+            // Same rule as the scheduled scan: never overwrite a stored story (it may carry our headline).
+            if (rows.length) await db.from("feed_items").upsert(rows as never, { onConflict: "id", ignoreDuplicates: true });
           } catch (e) { console.error(`Feed save failed: ${e instanceof Error ? e.message : e}`); }
           return Response.json(result, { headers: { "Cache-Control": "no-store", ...cors } });
         } catch (error) {

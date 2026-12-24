@@ -82,6 +82,7 @@ export async function syncRss(db: any, hashId: (s: string) => string, timeoutMs 
   const { data: have } = await db.from("feed_items").select("id").in("id", rows.map((r) => r.id));
   const known = new Set((have ?? []).map((r: { id: string }) => r.id));
   const fresh = rows.filter((r) => !known.has(r.id));
-  if (fresh.length) { const { error } = await db.from("feed_items").upsert(fresh, { onConflict: "id" }); if (error) throw error; }
+  // Only new rows are written, and never over a stored one (a parallel run could have just saved it with our headline).
+  if (fresh.length) { const { error } = await db.from("feed_items").upsert(fresh, { onConflict: "id", ignoreDuplicates: true }); if (error) throw error; }
   return fresh.length;
 }

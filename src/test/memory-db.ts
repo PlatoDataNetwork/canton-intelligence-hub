@@ -24,6 +24,7 @@ function from(name: string) {
     select: (c: string) => { cols = c; return q; },
     eq: (k: string, v: unknown) => { filters.push((r) => r[k] === v); return q; },
     neq: (k: string, v: unknown) => { filters.push((r) => r[k] !== v); return q; },
+    is: (k: string, v: unknown) => { const [col, key] = k.split("->>"); filters.push((r) => (key ? r[col!]?.[key] ?? null : r[k] ?? null) === v); return q; },
     gte: (k: string, v: string) => { filters.push((r) => r[k] != null && r[k] >= v); return q; },
     in: (k: string, v: unknown[]) => { filters.push((r) => v.includes(r[k])); return q; },
     order: (k: string, o?: { ascending?: boolean }) => { sort ??= [k, o?.ascending !== false]; return q; },

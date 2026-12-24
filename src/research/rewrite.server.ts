@@ -43,27 +43,45 @@ export async function rewritePausedReason(): Promise<string | null> {
   return typeof reason === "string" && reason ? reason : null;
 }
 
-/* Gives already-published outside stories their own headline when they still carry the publisher's. */
-export async function retitleBatch(request: Request, size = 25) {
+/** Rows read per page while looking for published stories that still show the publisher's headline. */
+const RETITLE_PAGE = 150;
+/* Gives already-published outside stories their own headline when they still carry the publisher's.
+   Once per story at most: a story whose stored article already holds our headline gets it back with no AI call,
+   and a story the AI was asked about is marked whatever the answer, so it is never sent again.
+   `from`/`pages` let the scheduled job look at one page per run and continue where it stopped. */
+export async function retitleBatch(request: Request, size = 25, opts: { from?: number; pages?: number } = {}) {
   const db = supabaseAdmin;
   const paused = await rewritePausedReason();
   if (paused) return { retitled: 0, remaining: 0, scanned: 0, skipped: "paused", reason: paused };
   type R = { id: string; url: string; title: string; description: string | null; meta: unknown };
-  const todo: R[] = []; let scanned = 0;
-  for (let from = 0; from < 20_000 && todo.length < size; from += 150) {
-    const { data: rows } = await db.from("feed_items").select("id,url,title,description,meta").in("source_type", ["web", "news"]).is("meta->>retitled", null).order("published_at", { ascending: false, nullsFirst: false }).order("id").range(from, from + 149);
+  type A = { title?: string; sourceTitle?: string } & Record<string, unknown>;
+  const todo: (R & { article: A })[] = []; let scanned = 0, next = 0;
+  const start = opts.from ?? 0, end = start + (opts.pages ?? 134) * RETITLE_PAGE;
+  for (let from = start; from < end && todo.length < size; from += RETITLE_PAGE) {
+    const { data: rows } = await db.from("feed_items").select("id,url,title,description,meta").in("source_type", ["web", "news"]).is("meta->>retitled", null).order("published_at", { ascending: false, nullsFirst: false }).order("id").range(from, from + RETITLE_PAGE - 1);
     if (!rows?.length) break;
     scanned += rows.length;
-    const { data: ok } = await db.from("feed_articles").select("url").eq("status", "ok").in("url", rows.map((r) => r.url));
-    const okSet = new Set((ok ?? []).map((r) => r.url));
-    todo.push(...(rows as R[]).filter((r) => okSet.has(r.url)).slice(0, size - todo.length));
-    if (rows.length < 150) break;
+    next = rows.length < RETITLE_PAGE ? 0 : from + RETITLE_PAGE;
+    // Only published stories: the ones with a finished article.
+    const { data: ok } = await db.from("feed_articles").select("url,article").eq("status", "ok").in("url", rows.map((r) => r.url));
+    const articles = new Map((ok ?? []).map((r) => [r.url, (r.article ?? {}) as A]));
+    todo.push(...(rows as R[]).flatMap((r) => (articles.has(r.url) ? [{ ...r, article: articles.get(r.url)! }] : [])).slice(0, size - todo.length));
+    if (rows.length < RETITLE_PAGE) break;
   }
-  if (!todo.length) return { retitled: 0, remaining: 0, scanned };
+  if (!todo.length) return { retitled: 0, restored: 0, remaining: 0, scanned, next };
+  const mark = (r: R, title: string, sourceTitle: string, retitled: boolean) =>
+    db.from("feed_items").update({ title, meta: { ...(r.meta as Record<string, unknown> ?? {}), source_title: sourceTitle, retitled } as never }).eq("id", r.id);
+
+  // 1. Our headline was already written for this story (a rescan overwrote the listing): put it back, no AI call.
+  const stored = todo.filter((r) => r.article.sourceTitle && r.article.title && isOwnHeadline(r.article.title, r.article.sourceTitle));
+  await Promise.all(stored.map((r) => mark(r, r.article.title!, r.article.sourceTitle!, true)));
+  // 2. Stories that never had a headline of ours: one AI call for all of them, once.
+  const fresh = todo.filter((r) => !stored.includes(r));
+  if (!fresh.length) return { retitled: 0, restored: stored.length, attempted: 0, scanned, next };
   const gw = (await import("@/lib/server/ai-gateway")).aiGateway();
   if (!gw?.apiKey) throw Object.assign(new Error("Article rewriting is not configured."), { statusCode: 503 });
   const { createResponsesCall, LOVABLE_AI_GATEWAY, RESEARCH_MODEL } = await import("./responses");
-  const list = todo.map((r, i) => `${i + 1}. Source headline: ${r.title}\n   Summary: ${String(r.description || "").slice(0, 300)}`).join("\n");
+  const list = fresh.map((r, i) => `${i + 1}. Source headline: ${r.title}\n   Summary: ${String(r.description || "").slice(0, 300)}`).join("\n");
   const { result } = createResponsesCall(request, { baseURL: gw.baseURL ?? LOVABLE_AI_GATEWAY, apiKey: gw.apiKey, model: RESEARCH_MODEL },
     [{ role: "user", content: list }],
     "You are a Canton Signals editor. For each numbered item write a NEW factual news headline in your own words (under 110 characters). Never reuse the source headline, its phrasing or word order; keep names and figures accurate; add nothing new. Return only a JSON array of strings in the same order.");
@@ -71,16 +89,15 @@ export async function retitleBatch(request: Request, size = 25) {
   let heads: unknown = [];
   try { heads = JSON.parse(text.slice(text.indexOf("["), text.lastIndexOf("]") + 1)); } catch { heads = []; }
   let n = 0;
-  await Promise.all(todo.map(async (r, i) => {
+  await Promise.all(fresh.map(async (r, i) => {
     const h = Array.isArray(heads) ? String(heads[i] ?? "").replace(/^#+\s*/, "").trim() : "";
-    if (!isOwnHeadline(h, r.title)) return;
-    const meta = { ...(r.meta as Record<string, unknown> ?? {}), source_title: r.title, retitled: true };
-    await db.from("feed_items").update({ title: h, meta: meta as never }).eq("id", r.id);
-    const { data: a } = await db.from("feed_articles").select("article").eq("url", r.url).maybeSingle();
-    if (a?.article) await db.from("feed_articles").update({ article: { ...(a.article as Record<string, unknown>), title: h, sourceTitle: r.title } as never }).eq("url", r.url);
+    // An unusable answer still marks the story (`retitled: false`), so it is not paid for again.
+    if (!isOwnHeadline(h, r.title)) { await mark(r, r.title, r.title, false); return; }
+    await mark(r, h, r.title, true);
+    await db.from("feed_articles").update({ article: { ...r.article, title: h, sourceTitle: r.title } as never }).eq("url", r.url);
     n++;
   }));
-  return { retitled: n, attempted: todo.length };
+  return { retitled: n, restored: stored.length, attempted: fresh.length, scanned, next };
 }
 
 export async function getCachedArticle(url: string) {
@@ -142,7 +159,7 @@ export async function rewriteAndStore(request: Request, url: string, story: Gate
 }
 
 const BATCH = 5;
-type RewriteState = { written?: Written[]; lockUntil?: number; pausedReason?: string | undefined; pausedAt?: string | undefined; lastRun?: string; lastResult?: unknown };
+type RewriteState = { written?: Written[]; retitleFrom?: number; lockUntil?: number; pausedReason?: string | undefined; pausedAt?: string | undefined; lastRun?: string; lastResult?: unknown };
 
 function statusOf(e: unknown): number | undefined {
   const x = e as { statusCode?: number; status?: number; cause?: { statusCode?: number } };
@@ -208,10 +225,14 @@ export async function runRewriteBatch(request: Request, opts: { resume?: boolean
       ok++;
       await tally.confirm({ url, host, title });
     }));
-    let retitled = 0;
-    if (!opts.urls && !pausedReason) { try { retitled = (await retitleBatch(request)).retitled; } catch (e) { console.error("Retitle failed", (e as Error).message); } }
-    const lastResult = { ok, failed, retitled, remaining: Math.max(0, passing.length - ok - failed - held), heldByReason };
-    await save(opts.urls ? { ...state, written: tally.list(), lockUntil: 0 } : { lockUntil: 0, written: tally.list(), lastRun: new Date().toISOString(), lastResult, ...(pausedReason ? { pausedReason, pausedAt: new Date().toISOString() } : {}) });
+    // Headline repair looks at one page of stories per run and continues from there on the next one.
+    let retitled = 0, restored = 0, retitleFrom = state.retitleFrom ?? 0;
+    if (!opts.urls && !pausedReason) {
+      try { const r = await retitleBatch(request, 25, { from: retitleFrom, pages: 1 }); retitled = r.retitled; restored = r.restored ?? 0; retitleFrom = r.next ?? 0; }
+      catch (e) { console.error("Retitle failed", (e as Error).message); }
+    }
+    const lastResult = { ok, failed, retitled, restored, remaining: Math.max(0, passing.length - ok - failed - held), heldByReason };
+    await save(opts.urls ? { ...state, written: tally.list(), lockUntil: 0 } : { lockUntil: 0, written: tally.list(), retitleFrom, lastRun: new Date().toISOString(), lastResult, ...(pausedReason ? { pausedReason, pausedAt: new Date().toISOString() } : {}) });
     return { ...lastResult, pausedReason };
   } catch (error) {
     // A database or provider failure must not stall every later scheduled batch.

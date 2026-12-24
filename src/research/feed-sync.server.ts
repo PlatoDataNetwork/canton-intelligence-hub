@@ -104,7 +104,9 @@ export async function runFeedSync() {
       if (left() > 500) {
         const web = await scanCantonFeed(PROJECTS, state.webCursor ?? 0, { batchSize: WEB_BATCH, budgetMs: Math.max(400, left() - 200) });
         const webRows: Row[] = web.items.map((i) => ({ id: hashId(i.url.split("#")[0]!.split("?")[0]!.replace(/\/$/, "").toLowerCase()), url: i.url, title: i.title, description: i.description, host: i.host, source_type: i.kind === "news" ? "news" : "web", project_ids: i.projectIds, published_at: Date.parse(i.age) ? new Date(i.age).toISOString() : null, meta: { favicon: i.favicon } }));
-        if (webRows.length) { const { error } = await db.from("feed_items").upsert(webRows as never, { onConflict: "id" }); if (error) throw error; }
+        // Insert only stories not stored yet: a rescan must never overwrite a finished row, or our headline and its
+        // `retitled`/`source_title` meta are lost and the headline is bought again on the next rewrite run.
+        if (webRows.length) { const { error } = await db.from("feed_items").upsert(webRows as never, { onConflict: "id", ignoreDuplicates: true }); if (error) throw error; }
         report.web = webRows.length; report.errors += web.meta.failed;
         state.webCursor = web.meta.nextCursor;
       }
