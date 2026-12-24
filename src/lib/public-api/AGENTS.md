@@ -7,3 +7,4 @@ Export files use a separate revoked-key-aware hash check without consumption quo
 - Generate SDK types with bun scripts/api-types.mjs after OpenAPI changes; keep schema/operation tests alongside API behavior so the public and Terminal contract cannot drift.
 
 - `live-snapshot.server.ts` and `response-cache.ts` are identical files on every Signals site; site values live in `live-config.ts`. The project list is dated by the last successful directory check and GitHub figures by the daily sync; a failed read keeps the bundle and its real date, never a newer one. `HOME` in core.ts must be the public address, because the project-- address refuses static files.
+- `vercel.json` sends keyed reads straight to the main host at the nearest edge; `/keys` is not in that list because it limits requests by visitor address, which only the function forwards.

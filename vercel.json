@@ -27,6 +27,14 @@
     {
       "source": "/api/public/sip/youtube-feed",
       "destination": "https://project--0010867a-6723-40dc-979c-6835a3042bf7.lovable.app/api/public/sip/youtube-feed"
+    },
+    {
+      "source": "/api/public/v1/:area(projects|signals|changes|datasets|export|health)/:path*",
+      "destination": "https://canton-signals.lovable.app/api/public/v1/:area/:path*"
+    },
+    {
+      "source": "/api/public/v2/:area(projects|signals|changes|datasets|export|health)/:path*",
+      "destination": "https://canton-signals.lovable.app/api/public/v2/:area/:path*"
     }
   ]
 }

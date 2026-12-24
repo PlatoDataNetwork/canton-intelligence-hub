@@ -25,9 +25,9 @@ export let GITHUB_REFRESHED_AT: string | null = null;
 export function applyDirectory(checkedAt: string | null, additions: Record<string, unknown>[]) {
   const known = new Set(BUNDLED.map((p) => p.id));
   const extra = additions.filter((p) => typeof p["id"] === "string" && typeof p["name"] === "string" && !known.has(p["id"] as string)).map((p) => ({
-    k: "project", id: p["id"], title: p["name"], url: p["website"] ?? undefined, tagline: p["tagline"], categories: p["categories"] ?? [], roles: p["roles"] ?? [],
+    k: "project", id: p["id"], title: p["name"], url: /^https?:\/\//.test(String(p["website"])) ? p["website"] : undefined, tagline: p["tagline"], categories: p["categories"] ?? [], roles: p["roles"] ?? [],
     desc: ((p["descriptions"] as { text?: string }[] | undefined) ?? []).slice(0, 2).map((d) => d.text ?? "").join(" ").slice(0, 1200),
-    github: [], links: ((p["links"] as { type?: string; kind?: string; label?: string; url?: string }[] | undefined) ?? []).filter((l) => l?.url).map((l) => ({ t: l.type ?? l.kind ?? l.label ?? "", u: l.url })),
+    github: [], links: ((p["links"] as { type?: string; kind?: string; label?: string; url?: string }[] | undefined) ?? []).filter((l) => /^https?:\/\//.test(l?.url ?? "")).map((l) => ({ t: l.type ?? l.kind ?? l.label ?? "", u: l.url })),
   }) as unknown as Doc);
   PROJECTS = extra.length ? [...BUNDLED, ...extra] : BUNDLED;
   if (checkedAt && (!PROFILES_BUILT_AT || Date.parse(checkedAt) > Date.parse(PROFILES_BUILT_AT))) SNAPSHOT_AT = new Date(checkedAt).toISOString();
