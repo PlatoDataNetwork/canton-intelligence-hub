@@ -57,6 +57,14 @@ describe("intelligence job", () => {
     expect(ai.prompts).toHaveLength(0);
   });
 
+  it("makes no AI call for an empty queue, even with short published articles", async () => {
+    table("intel_articles").push({ slug: "short", title: "Short", summary: "", body: "A short report.", status: "published", sources: [{ name: "Example", url: "https://example.com/a" }], updated_at: new Date().toISOString() });
+    expect(await run()).toEqual({ skipped: "nothing new" });
+    expect(pageReads).not.toHaveBeenCalled();
+    expect(ai.prompts).toHaveLength(0);
+    expect(table("intel_articles")[0]!["body"]).toBe("A short report.");
+  });
+
   it("rejects a story whose original page fails the gate, without an AI call", async () => {
     queue(1, { title: headline(1) });
     page = "<main><p>Only a teaser.</p></main>";
@@ -172,6 +180,7 @@ describe("feed rewrite job", () => {
     expect(await runRewriteBatch(request)).toMatchObject({ ok: 2, heldByReason: { "not about the network or a Registry company": 1 } });
     expect(ai.prompts.join("\n")).not.toMatch(/Source URL: https:\/\/(example|github)\.com/);
     expect(await runRewriteBatch(request)).toMatchObject({ ok: 0 });
+    expect(await run()).toEqual({ skipped: "nothing new" });
   });
 
   it("stores a story the writer declines as final and never sends it again", async () => {

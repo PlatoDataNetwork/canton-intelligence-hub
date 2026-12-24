@@ -120,60 +120,6 @@ export function capWords(text: string, max: number): string {
 
 type AiOut = { n: number; relevant: boolean; category?: string; impact?: string; entities?: string[]; headline?: string; summary?: string; body?: string };
 const statusOf = (e: unknown) => { const x = e as { statusCode?: number; status?: number; cause?: { statusCode?: number } }; return x?.statusCode ?? x?.status ?? x?.cause?.statusCode; };
-const wordCount = (text: string) => text.trim() ? text.trim().split(/\s+/).length : 0;
-const EXPAND_BELOW_WORDS = 350;
-
-type Finish = (result: Record<string, unknown>, extra?: object) => Promise<unknown>;
-
-/** Uses otherwise idle processing runs to expand older short posts from their full originals.
-   Attempts are remembered so an unusable source is not sent to paid AI again every minute. */
-async function expandShortArticle(request: Request, done: Finish) {
-  const { data: stateRow } = await db.from("feed_sync_state").select("value").eq("key", "intel-expand").maybeSingle();
-  const attempted = ((stateRow?.value ?? {}) as { attempted?: Record<string, string> }).attempted ?? {};
-  const { data: articles } = await db.from("intel_articles")
-    .select("slug,title,summary,body,category,verification,impact,entities,sources,published_at")
-    .eq("status", "published").order("updated_at", { ascending: false }).limit(1000);
-  const article = (articles ?? []).find((a: FeedArticle) => wordCount(a.body) < EXPAND_BELOW_WORDS && !attempted[a.slug] && a.sources?.[0]?.url);
-  if (!article) return done({ skipped: "nothing new", expansion: "no unattempted short articles" });
-  const lead = article.sources[0];
-  const remember = async (result: string) => {
-    await db.from("feed_sync_state").upsert({ key: "intel-expand", value: { attempted: { ...attempted, [article.slug]: result } }, updated_at: new Date().toISOString() });
-  };
-  const original = await readOriginal(lead.url);
-  if (!original || wordCount(original.text) < EXPAND_BELOW_WORDS) {
-    await remember("source unavailable or too short");
-    return done({ expanded: 0, slug: article.slug, reason: "Original article unavailable or too short" });
-  }
-  const gw = (await import("@/lib/server/ai-gateway")).aiGateway();
-  if (!gw) return done({ error: "AI not configured" });
-  const { createResponsesCall, RESEARCH_MODEL } = await import("@/research/responses");
-  const cited = original.links;
-  const prompt = `1. Source: ${lead.name || hostOf(lead.url)}\nPublished: ${lead.published_at ?? article.published_at}\nTitle: ${article.title}\nDetails: ${article.summary}\nURL: ${lead.url}\nEditorial note: This item was already accepted for publication; return relevant:true and expand its factual coverage.\nOriginal article:\n${original.text}\nCited links:\n${cited.length ? cited.map((l) => `- ${l.text}: ${l.url}`).join("\n") : "none"}`;
-  let out: AiOut[] = [];
-  try {
-    const { result } = createResponsesCall(request, { ...gw, model: RESEARCH_MODEL }, [{ role: "user", content: prompt }], INSTRUCTIONS);
-    const text = await result.text;
-    out = (JSON.parse(text.slice(text.indexOf("{"), text.lastIndexOf("}") + 1)) as { items: AiOut[] }).items ?? [];
-  } catch (e) {
-    const code = statusOf(e);
-    if (code === 402 || code === 403) return done({ paused: code }, { pausedReason: `AI ${code}`, pausedAt: new Date().toISOString() });
-    return done({ error: String((e as Error)?.message ?? e).slice(0, 300) });
-  }
-  const written = out.find((x) => x.n === 1);
-  const body = written?.body ? capWords(limitBodyLinks(written.body, cited, lead.url), BRIEFING_MAX_WORDS) : "";
-  const previousWords = wordCount(article.body), words = wordCount(body);
-  if (!written?.relevant || words < EXPAND_BELOW_WORDS || words < previousWords + 100) {
-    await remember(`no factual expansion (${words} words)`);
-    return done({ expanded: 0, slug: article.slug, previousWords, words, reason: "Rewrite was not substantially longer" });
-  }
-  const { error } = await db.from("intel_articles").update({ body, updated_at: new Date().toISOString() }).eq("slug", article.slug).eq("status", "published");
-  if (error) return done({ error: "Expanded article save failed" });
-  try { await publishToFeed({ ...article, body }); }
-  catch { return done({ error: "Expanded Feed delivery failed; article retained for retry." }); }
-  await remember(`expanded to ${words} words`);
-  return done({ expanded: 1, slug: article.slug, previousWords, words });
-}
-
 /** Newest queued items judged per run; the gate costs nothing, so off-topic items leave the queue quickly. */
 const GATE_QUEUE = 60;
 /** Rank of a FULL_COVERAGE post the gate would have turned down: level with ordinary company news. */
@@ -211,7 +157,8 @@ export async function processItems(request: Request, opts: { resume?: boolean } 
   const done = async (r: Record<string, unknown>, extra: object = {}) => { await save({ lockUntil: 0, written: tally.list(), failed, lastRun: now.toISOString(), lastResult: r, ...extra }); return r; };
 
   const { data: queue } = await db.from("intel_items").select("id,source_id,url,title,summary,published_at,article_slug,intel_sources(name,website,priority,category)").eq("status", "new").order("published_at", { ascending: false, nullsFirst: false }).limit(GATE_QUEUE);
-  if (!queue?.length) return expandShortArticle(request, done);
+  // An empty queue ends the run here: no article read, no AI call.
+  if (!queue?.length) return done({ skipped: "nothing new" });
   // A saved article is retried as delivery, not another paid rewrite.
   const retry = queue.find((item: { article_slug?: string }) => item.article_slug);
   if (retry) {
