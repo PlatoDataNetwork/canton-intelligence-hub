@@ -48,10 +48,14 @@ export async function syncMuse(db: any, hashId: (s: string) => string, timeoutMs
   if (!res.ok) throw new Error(`Muse feed [${res.status}]`);
   const rows = museRows(await res.json(), hashId);
   if (!rows.length) return 0;
-  const { data: stored, error: readError } = await db.from("feed_items").select("id, meta").eq("source_type", "muse");
-  if (readError) throw readError;
-  const known = new Map<string, string>(((stored ?? []) as { id: string; meta: { muse_hash?: string } }[])
-    .map((r) => [r.id, String(r.meta?.muse_hash ?? "")]));
+  // Only the fingerprints of the briefings in this feed are read, never every stored briefing.
+  const known = new Map<string, string>();
+  const ids = rows.map((r) => r.item.id);
+  for (let i = 0; i < ids.length; i += 100) {
+    const { data: stored, error: readError } = await db.from("feed_items").select("id, muse_hash:meta->>muse_hash").in("id", ids.slice(i, i + 100));
+    if (readError) throw readError;
+    for (const r of (stored ?? []) as { id: string; muse_hash?: string | null }[]) known.set(r.id, String(r.muse_hash ?? ""));
+  }
   const fresh = freshMuseRows(rows, known);
   if (!fresh.length) return 0;
   await upsertChunked(db, "feed_articles", fresh.map((r) => r.article), "url");

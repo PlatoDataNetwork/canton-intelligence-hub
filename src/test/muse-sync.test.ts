@@ -22,7 +22,7 @@ function fakeDb(stored: { id: string; meta: { muse_hash?: string } }[]) {
   return {
     writes,
     from: (table: string) => ({
-      select: () => ({ eq: async () => ({ data: table === "feed_items" ? stored : null, error: null }) }),
+      select: () => ({ in: async (_key: string, ids: string[]) => ({ data: table === "feed_items" ? stored.filter((r) => ids.includes(r.id)).map((r) => ({ id: r.id, muse_hash: r.meta.muse_hash ?? null })) : null, error: null }) }),
       upsert: async (rows: { id?: string; url?: string }[]) => {
         writes.push({ table, rows });
         return { error: null };

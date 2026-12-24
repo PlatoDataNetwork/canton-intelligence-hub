@@ -1,5 +1,5 @@
 import { publicDb } from "@/lib/server/public-db";
-import { feedSlug } from "@/lib/feed-slug";
+import { FOLDED_TITLE, SLUG_SEARCH_LIMIT, feedSlug, slugPattern, slugSearchComplete } from "@/lib/feed-slug";
 import { hasArticleBody } from "@/lib/feed-publication";
 
 export type FeedStoryItem = { id: string; url: string; title: string | null; description: string | null; host: string | null; source_type: string; project_ids: unknown; published_at: string | null; fetched_at: string | null; meta: unknown };
@@ -12,12 +12,15 @@ export type FeedStoryResult =
 export async function findFeedStory(slug: string): Promise<FeedStoryResult> {
   const db = publicDb();
   let id: string | null = null;
-  // Narrow by the slug's words in order first, then fall back to scanning every row.
-  const words = slug.split("-").filter((w) => w && w !== "and").slice(0, 8);
-  const { data: hits } = await db.from("feed_items").select("id,title").ilike("title", "%" + words.join("%") + "%").limit(50);
+  // Narrow by all of the slug's words in order. That search is complete for titles in plain text, so when it
+  // comes back short the only rows left to check are titles with folded characters; every row is scanned only
+  // when the search failed or was too wide to trust.
+  const { data: hits, error: searchError } = await db.from("feed_items").select("id,title").ilike("title", slugPattern(slug)).order("id").limit(SLUG_SEARCH_LIMIT);
   id = hits?.find((row) => feedSlug(row.title || "") === slug)?.id ?? null;
+  const complete = !searchError && !!hits && slugSearchComplete(slug, hits.length);
   for (let offset = 0; !id; offset += 1000) {
-    const { data, error } = await db.from("feed_items").select("id,title").order("id").range(offset, offset + 999);
+    const rows = db.from("feed_items").select("id,title");
+    const { data, error } = await (complete ? rows.filter("title", "match", FOLDED_TITLE) : rows).order("id").range(offset, offset + 999);
     if (error) return { status: "error" };
     id = data?.find((row) => feedSlug(row.title || "") === slug)?.id ?? null;
     if (!data || data.length < 1000) break;

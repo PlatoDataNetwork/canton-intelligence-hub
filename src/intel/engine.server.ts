@@ -232,7 +232,10 @@ export async function processItems(request: Request, opts: { resume?: boolean } 
     return giveUp({ error: String((e as Error)?.message ?? e).slice(0, 300) });
   }
   const since = new Date(now.getTime() - 7 * 86400_000).toISOString();
-  const { data: recent } = await db.from("intel_items").select("id,title,source_id,url,published_at,intel_sources(name)").gte("first_detected_at", since).limit(2000);
+  // The week's other items are only needed to see whether another source reports the same event; an official
+  // (P0) source is "Official source" whatever they say, so nothing is read for it.
+  const needsRecent = (items as any[]).some((it) => (it.intel_sources?.priority ?? "P1") !== "P0");
+  const { data: recent } = needsRecent ? await db.from("intel_items").select("id,title,source_id,url,published_at,intel_sources(name)").gte("first_detected_at", since).limit(2000) : { data: [] };
   let published = 0, review = 0, rejected = offTopic.length;
   for (const [i, it] of (items as any[]).entries()) {
     const o = out.find((x) => x.n === i + 1);

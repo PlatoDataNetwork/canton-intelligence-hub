@@ -2,7 +2,7 @@
    Used on first read (canton-article route) and by the background rewrite job. */
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
 import { hasArticleBody } from "@/lib/feed-publication";
-import type { Candidate, GateStory } from "./story-gate";
+import { GATE_MAX_AGE_MS, type Candidate, type GateStory } from "./story-gate";
 import { pickWithinLimits, roomNow, storyTally, type Written } from "./story-limits.server";
 import { feedItemStory, judgeSignal, type FeedItemRow } from "./story-select";
 
@@ -174,6 +174,8 @@ const BATCH = 2;
 /** The host stops background work about 30 seconds after the scheduler's call is answered. A run that is still
     waiting for the AI then is cut off before it saves anything, so every run ends itself well inside that. */
 export const REWRITE_BUDGET_MS = 24_000;
+/** Addresses per lookup, so the request line stays short. */
+const LOOKUP_CHUNK = 40;
 /** Kept back for saving the story's result and the run's state. */
 const SAVE_MS = 2_500;
 /** A run that dies anyway must not block the next ones for long. */
@@ -205,24 +207,43 @@ export async function runRewriteBatch(request: Request, opts: { resume?: boolean
   let ok = 0, failed = 0, held = 0, retitled = 0, restored = 0, eligible = 0, retitleFrom = state.retitleFrom ?? 0, pausedReason: string | undefined, crashed = true;
   const heldByReason: Record<string, number> = {};
   try {
-    const done = new Set<string>();
-    for (let from = 0; ; from += 1000) {
-      const { data } = await db.from("feed_articles").select("url,status,attempts").range(from, from + 999);
-      for (const r of data ?? []) if (r.status === "ok" || r.attempts >= MAX_ATTEMPTS) done.add(r.url);
-      if (!data || data.length < 1000) break;
+    // Only outside stories young enough to be news are read (the gate refuses older and undated ones anyway),
+    // never the whole archive. GitHub activity and our own briefings are filtered out in the database.
+    const COLUMNS = "url,host,title,description,project_ids,published_at";
+    const items: FeedItemRow[] = [];
+    if (opts.urls) {
+      for (let i = 0; i < opts.urls.length; i += LOOKUP_CHUNK) {
+        const { data, error } = await db.from("feed_items").select(COLUMNS).in("source_type", ["web", "news"]).in("url", opts.urls.slice(i, i + LOOKUP_CHUNK));
+        if (error) throw error;
+        items.push(...((data ?? []) as FeedItemRow[]));
+      }
+    } else {
+      const since = new Date(now - GATE_MAX_AGE_MS).toISOString();
+      for (let from = 0; ; from += 1000) {
+        const { data, error } = await db.from("feed_items").select(COLUMNS).in("source_type", ["web", "news"]).gte("published_at", since)
+          .order("published_at", { ascending: false, nullsFirst: false }).order("id").range(from, from + 999);
+        if (error) throw error;
+        items.push(...((data ?? []) as FeedItemRow[]));
+        if (!data || data.length < 1000) break;
+      }
     }
-    // Filter before limiting: GitHub's much larger event archive must not crowd
-    // older web/news discoveries out of the candidate window.
-    const { data: items } = await db.from("feed_items").select("url,host,title,description,project_ids,published_at").in("source_type", ["web", "news"]).order("published_at", { ascending: false, nullsFirst: false }).limit(5000);
     // The gate, in plain code, before any page is read or AI call is made. Explicit URLs pass the same gate.
-    const stories = new Map<string, GateStory>(), passing: Candidate[] = [];
-    for (const row of (items ?? []) as FeedItemRow[]) {
-      if (!row.url.startsWith("https://") || done.has(row.url) || stories.has(row.url) || (opts.urls && !opts.urls.includes(row.url))) continue;
+    const stories = new Map<string, GateStory>(), judged: Candidate[] = [];
+    for (const row of items) {
+      if (!row.url.startsWith("https://") || stories.has(row.url)) continue;
       const story = feedItemStory(row), verdict = judgeSignal(story, undefined, now);
       stories.set(row.url, story);
-      if (verdict.ok) passing.push({ url: row.url, host: story.host, title: story.title, score: verdict.score, publishedAt: story.publishedAt ?? "" });
+      if (verdict.ok) judged.push({ url: row.url, host: story.host, title: story.title, score: verdict.score, publishedAt: story.publishedAt ?? "" });
       else heldByReason[verdict.reason] = (heldByReason[verdict.reason] ?? 0) + 1;
     }
+    // Finished and given-up stories are looked up for the passing stories only, instead of listing every stored article.
+    const done = new Set<string>();
+    for (let i = 0; i < judged.length; i += LOOKUP_CHUNK) {
+      const { data, error } = await db.from("feed_articles").select("url,status,attempts").in("url", judged.slice(i, i + LOOKUP_CHUNK).map((c) => c.url));
+      if (error) throw error; // without it a finished story could be written again
+      for (const r of data ?? []) if (r.status === "ok" || r.attempts >= MAX_ATTEMPTS) done.add(r.url);
+    }
+    const passing = judged.filter((c) => !done.has(c.url));
     eligible = passing.length;
     // Explicit URLs (e.g. official posts) are rewritten on request even while the background job is paused. They
     // count towards the limits but are not held back by them.

@@ -36,12 +36,13 @@ export async function runBriefing(request: Request, opts: { resume?: boolean } =
     return result;
   };
 
+  // The limits first: when no story may be written now, the candidate read is skipped altogether.
+  const today = await tally.today();
+  if (!roomNow(today)) return finish({ skipped: "story limits reached" });
   const since = new Date(now.getTime() - 48 * 3600_000).toISOString();
   const { data, error } = await db.from("feed_items").select("id,url,title,description,host,source_type,project_ids,published_at,meta")
     .in("source_type", ["web", "news", "github"]).gte("published_at", since).order("published_at", { ascending: false }).limit(800);
   if (error) return finish({ error: error.message });
-  const today = await tally.today();
-  if (!roomNow(today)) return finish({ skipped: "story limits reached" });
   // The gate, in plain code, before the AI call: only stories about Canton or a Registry company are briefed.
   const cands = pickCandidates(gateCandidates((data ?? []) as BriefCandidate[], used, today), used);
   if (cands.length < BRIEF_MIN) return finish({ skipped: "not enough new signals", found: cands.length });
