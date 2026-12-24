@@ -1,7 +1,7 @@
 /* Where server code reaches the AI: OpenAI directly, on every host (Lovable and Vercel), with OPENAI_API_KEY.
    Read only inside handlers; the key must never reach browser code. */
 export const OPENAI_BASE_URL = "https://api.openai.com/v1";
-export const AI_MODEL = "gpt-6-astra";
+export const AI_MODEL = "gpt-6.1-terra";
 
 export function aiGateway(): { apiKey: string } | null {
   const apiKey = process.env["OPENAI_API_KEY"]?.trim();

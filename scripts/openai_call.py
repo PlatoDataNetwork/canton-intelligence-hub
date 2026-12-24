@@ -2,7 +2,7 @@
 import json, os, urllib.request
 
 def ask(prompt, instructions=None, as_json=False, timeout=300):
-    body = {"model": "gpt-6-astra", "store": False, "reasoning": {"effort": "low"}, "input": prompt}
+    body = {"model": "gpt-6.1-terra", "store": False, "reasoning": {"effort": "low"}, "input": prompt}
     if instructions: body["instructions"] = instructions
     if as_json: body["text"] = {"format": {"type": "json_object"}}
     req = urllib.request.Request("https://api.openai.com/v1/responses", json.dumps(body).encode(),

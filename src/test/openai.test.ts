@@ -10,7 +10,7 @@ let replies: Response[] = [];
 
 const sse = (events: Record<string, unknown>[]) =>
   new Response(events.map((e) => `data: ${JSON.stringify(e)}\n\n`).join(""), { headers: { "content-type": "text/event-stream" } });
-const created = { type: "response.created", response: { id: "r1", created_at: 1, model: "gpt-6-astra" } };
+const created = { type: "response.created", response: { id: "r1", created_at: 1, model: "gpt-6.1-terra" } };
 const completed = { type: "response.completed", response: { usage: { input_tokens: 1, output_tokens: 1 } } };
 const textReply = (text: string) => sse([created,
   { type: "response.output_item.added", output_index: 0, item: { type: "message", id: "m1" } },
@@ -44,7 +44,7 @@ describe("the Canton Agent on OpenAI", () => {
     const events = await ask();
     expect(sent.map((s) => s.url)).toEqual(Array(2).fill("https://api.openai.com/v1/responses"));
     expect(sent[0]!.auth).toBe("Bearer test-only");
-    expect(sent[0]!.body).toMatchObject({ model: "gpt-6-astra", store: false, stream: true });
+    expect(sent[0]!.body).toMatchObject({ model: "gpt-6.1-terra", store: false, stream: true });
     expect(sent[0]!.body["tools"].map((t: { name: string }) => t.name)).toContain("search_knowledge");
     expect(JSON.stringify(sent[1]!.body["input"])).toContain("function_call_output");
     expect(events).toContainEqual({ type: "status", text: "Counting the ecosystem" });

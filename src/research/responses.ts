@@ -16,7 +16,7 @@ export function openaiModel(config: ResponsesConfig) {
 
 /* store:false keeps visitors' questions out of OpenAI's stored responses. */
 export const OPENAI_OPTIONS = {
-  openai: { store: false, forceReasoning: true, reasoningEffort: "medium", include: ["reasoning.encrypted_content"] },
+  openai: { store: false, forceReasoning: true, reasoningEffort: "low", include: ["reasoning.encrypted_content"] },
 };
 
 /* The SDK replaces a refused request with a generic "no output" error and ends the text stream quietly. Callers need
