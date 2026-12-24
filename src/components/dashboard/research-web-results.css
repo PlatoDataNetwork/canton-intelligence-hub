@@ -1,24 +1,55 @@
 .ci-main .research-page-head .site-h1{text-wrap:initial}
 .ci-main .ci-page>main:has(>.research-reader-with-heading){padding-top:0}
 .ci-main .research-page-head>.rs-byline{margin-top:16px}
-.ci-main .research-reader{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,360px);gap:24px;align-items:start}
+.ci-main .research-reader{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,388px);gap:32px;align-items:start}
 .ci-main .research-reader>.rs-article{min-width:0;max-width:100%}
 .ci-main .research-reader-with-heading{row-gap:12px}
 .ci-main .research-reader-with-heading>.research-page-head{grid-column:1;grid-row:1;min-width:0;padding-top:20px;padding-bottom:0}
 .ci-main .research-reader-with-heading>.rs-article{grid-column:1;grid-row:2}
-.ci-main .research-reader-with-heading>.research-web-slot{grid-column:2;grid-row:1 / 3;margin-top:0;top:0;height:calc(100dvh - var(--top) - 36px)}
-.research-web-slot{min-width:0;position:sticky;top:80px;height:calc(100dvh - 200px);border-left:1px solid var(--line);padding-left:16px}
-.research-web-panel{height:100%;max-height:100%;display:flex;flex-direction:column}
-.research-web-head{display:flex;align-items:center;gap:14px;padding:12px 0 18px;border-bottom:1px solid var(--line);flex:none}
+.ci-main .research-reader-with-heading>.research-web-slot{grid-column:2;grid-row:1 / 3}
+
+/* The rail: same sizes, spacing and type as .feed-news-* in the site's feed.css. It runs to the
+   window edge (the page has 24px side padding), its header stays put and only the results scroll. */
+.research-web-slot{min-width:0;position:sticky;top:0;z-index:2;height:calc(100dvh - var(--top) - 36px);margin-right:-24px;border-left:1px solid var(--line)}
+.research-web-panel{display:flex;flex-direction:column;height:100%}
+.research-web-head{position:relative;flex:none;display:grid;grid-template-columns:36px minmax(0,1fr);align-items:center;gap:14px;padding:20px 24px 18px;border-bottom:1px solid var(--line)}
 .research-web-globe{display:grid;place-items:center;width:36px;height:36px;border:1px solid var(--line2);border-radius:50%;color:var(--ink2)}
-.ci-main .research-web-head h2{margin:0;font-size:18px;font-weight:500;color:var(--ink)}
-.research-web-head p{margin:3px 0 0;color:var(--ink3);font-size:12px}
-.research-web-results{overflow-y:auto;min-height:0;overscroll-behavior:contain;scrollbar-width:thin;padding-top:4px;color:var(--ink3);font-size:13px}
-.research-web-result{display:block;padding:16px 0;text-decoration:none;color:var(--ink);border-bottom:1px solid var(--line)}
-.research-web-source{display:flex;align-items:center;gap:8px;margin-bottom:8px;color:var(--ink3);font-size:12px}
-.research-web-source span{flex:1;overflow-wrap:anywhere}
-.research-web-result strong{font-size:15px;font-weight:500;line-height:1.4;color:var(--ink)}
-.research-web-result:hover strong{text-decoration:underline;text-underline-offset:3px}
-.research-web-result p{margin:7px 0 0;color:var(--ink3);font-size:13px;line-height:1.5}
-@media(max-width:1100px){.ci-main .research-reader{grid-template-columns:minmax(0,1fr) 280px;gap:24px}}
-@media(max-width:900px){.ci-main .research-reader{display:block}.research-web-slot,.ci-main .research-reader-with-heading>.research-web-slot{position:static;height:auto;margin-top:32px;border-left:0;border-top:1px solid var(--line);padding:24px 0 0}.research-web-panel{height:auto;max-height:none}.research-web-results{overflow:visible}}
+.ci-main .research-web-head h2{margin:0;padding:0;border:0;color:var(--ink);font-size:18px;font-weight:500;line-height:1.3;letter-spacing:normal}
+.research-web-head p{margin:3px 0 0;overflow:hidden;color:var(--ink3);font-size:12px;line-height:1.4;text-overflow:ellipsis;white-space:nowrap}
+.ci-main .research-web-close{position:absolute;top:50%;left:0;z-index:3;display:grid;place-items:center;width:30px;height:30px;border:1px solid var(--line2);border-radius:50%;background:var(--panel);color:var(--ink2);transform:translate(-50%,-50%);transition:color .15s ease-out,border-color .15s ease-out,background .15s ease-out}
+.ci-main .research-web-close:hover{color:var(--ink);border-color:var(--ink3);background:var(--panel2)}
+.research-web-close:focus-visible,.research-web-result:focus-visible{outline:2px solid var(--blue2);outline-offset:2px}
+.research-web-results{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--line2) transparent;padding:4px 24px 88px}
+.research-web-result{display:block;padding:14px 0;color:var(--ink);text-decoration:none;animation:researchWebRise .4s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(var(--i,0) * 45ms)}
+.research-web-result:hover{text-decoration:none}
+.research-web-result:hover>strong{text-decoration:underline;text-underline-offset:3px}
+.research-web-source{display:flex;align-items:center;gap:8px;min-width:0;margin-bottom:8px;color:var(--ink3);font-size:12px}
+.research-web-favicon{display:grid;place-items:center;flex:none;width:24px;height:24px;overflow:hidden;border:1px solid var(--line);border-radius:5px;background:#fff;color:var(--ink3)}
+.research-web-favicon img{display:block;width:100%;height:100%;object-fit:cover}
+.research-web-host{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.research-web-source time{flex:none;color:var(--ink3);font-size:10px}
+.research-web-source time::before{content:"· "}
+.research-web-result>strong{display:-webkit-box;overflow:hidden;color:var(--ink);font-size:15px;font-weight:500;line-height:1.4;overflow-wrap:anywhere;-webkit-line-clamp:2;line-clamp:2;-webkit-box-orient:vertical}
+.research-web-result>p{display:-webkit-box;margin:7px 0 0;overflow:hidden;color:var(--ink3);font-size:13px;line-height:1.5;overflow-wrap:anywhere;-webkit-line-clamp:2;line-clamp:2;-webkit-box-orient:vertical}
+.research-web-empty{padding:28px 0;color:var(--ink3);font-size:12px;line-height:1.65}
+.research-web-empty p{margin:0 0 14px}
+.research-web-empty .action-btn{font-size:11px}
+.research-web-skeleton{display:grid;gap:10px;padding:22px 0;border-bottom:1px solid var(--line)}
+.research-web-skeleton i{display:block;width:82%;height:12px;border-radius:5px;background:linear-gradient(90deg,var(--panel2),var(--line),var(--panel2));background-size:200% 100%;animation:researchWebSk 1.2s linear infinite}
+.research-web-skeleton i:first-child{width:55%;height:10px}
+.research-web-skeleton i:nth-child(2){width:96%;height:28px}
+@keyframes researchWebRise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes researchWebSk{from{background-position:200% 0}to{background-position:-200% 0}}
+@media(max-width:1100px){.ci-main .research-reader{grid-template-columns:minmax(0,1fr) minmax(270px,310px);gap:24px}}
+@media(max-width:900px){
+.ci-main .research-reader{display:block}
+.research-web-slot{position:static;height:auto;margin:28px 0 0;padding:24px 0 0;border-top:1px solid var(--line);border-left:0}
+.research-web-panel{height:auto}
+.research-web-head{padding:0 52px 16px 0}
+.ci-main .research-web-close{top:0;right:0;left:auto;transform:none}
+.research-web-results{overflow:visible;padding:4px 0 0}
+.research-web-result>p{-webkit-line-clamp:4;line-clamp:4}
+}
+@media(max-width:520px){.research-web-head{grid-template-columns:34px minmax(0,1fr)}.research-web-head p{white-space:normal}.research-web-result{padding:12px 0}}
+@media(pointer:coarse){.ci-main .research-web-close{width:44px;height:44px}}
+@media(prefers-reduced-motion:reduce){.research-web-result,.research-web-skeleton i,.ci-main .research-web-close{animation:none;transition:none}}

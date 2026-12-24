@@ -1160,15 +1160,9 @@ function research(sub) {
   if (d && d.pid && P[d.pid]) { showcaseProfile(d, P[d.pid]); return; }
   if (d) {
     const eyebrow = `<a href="#/research">Research</a> / ${esc(d.kind)}`;
-    // Preserve the tokenization report's separately approved cover heading.
-    const heading = d.id === 'canton-ecosystem-intokenization'
-      ? `<div class="eyebrow">${eyebrow}</div><h1>${esc(d.title)}</h1>`
-      : `<header class="site-page-head page-head-inset research-page-head"><div class="site-eyebrow">${eyebrow}</div><h1 class="site-h1 text-left"><span class="page-heading-primary">${esc(d.title)}</span></h1></header>`;
-    const coverHeading = d.id === 'canton-ecosystem-intokenization';
-    view.innerHTML = `${coverHeading ? heading : ''}
-    <div class="research-reader${coverHeading ? '' : ' research-reader-with-heading'}">${coverHeading ? '' : heading}<article class="rs-article"><p class="src">Loading article…</p></article><aside class="research-web-slot" data-no-print data-research-web="${esc(d.title)}" aria-label="Related web results"></aside></div>`;
+    view.innerHTML = `<div class="research-reader research-reader-with-heading"><header class="site-page-head page-head-inset research-page-head"><div class="site-eyebrow">${eyebrow}</div><h1 class="site-h1 text-left"><span class="page-heading-primary">${esc(d.title)}</span></h1></header><article class="rs-article"><p class="src">Loading article…</p></article><aside class="research-web-slot" data-no-print data-research-web="${esc(d.title)}" aria-label="Related web results"></aside></div>`;
     const art = view.querySelector('.rs-article');
-    fetch(CIH.abs(d.file) + '?v=3').then(r => { if (!r.ok) throw 0; return r.text(); }).then(h => { art.innerHTML = window.CantonImages?.html(h) || h; const by = art.querySelector('.rs-byline'); if (by) { by.remove(); view.querySelectorAll('.research-page-head > .rs-byline').forEach(p => p.remove()); view.querySelector('h1').insertAdjacentElement('afterend', by); } researchAttribution(art, d); art.querySelectorAll('a[href^="http"]').forEach(a => { a.target = '_blank'; a.rel = 'noopener noreferrer'; }); }).catch(() => { art.innerHTML = '<p class="src">The article could not be loaded. Refresh to try again.</p>'; });
+    fetch(CIH.abs(d.file) + '?v=4').then(r => { if (!r.ok) throw 0; return r.text(); }).then(h => { art.innerHTML = window.CantonImages?.html(h) || h; const by = art.querySelector('.rs-byline'); if (by) { by.remove(); view.querySelectorAll('.research-page-head > .rs-byline').forEach(p => p.remove()); view.querySelector('h1').insertAdjacentElement('afterend', by); } researchAttribution(art, d); art.querySelectorAll('a[href^="http"]').forEach(a => { a.target = '_blank'; a.rel = 'noopener noreferrer'; }); }).catch(() => { art.innerHTML = '<p class="src">The article could not be loaded. Refresh to try again.</p>'; });
     return;
   }
   view.innerHTML = `<div class="eyebrow">Research signals</div><h1>Research</h1><p class="lede">Published long-form research on the Canton Network and institutional tokenization.</p>
