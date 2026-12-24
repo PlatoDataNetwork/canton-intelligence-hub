@@ -1,7 +1,7 @@
 /* Our headline is bought once per story: a rescan never overwrites a stored row, and the retitle step never asks
    the AI again about a story that already has, or was already refused, a headline of ours. */
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { memoryDb, resetDb, table, type Row } from "./memory-db";
+import { clearWriteClock, memoryDb, resetDb, table, type Row } from "./memory-db";
 
 const ai = vi.hoisted(() => ({ prompts: [] as string[], reply: "" }));
 const scan = vi.hoisted(() => ({ items: [] as Record<string, unknown>[] }));
@@ -16,8 +16,10 @@ vi.mock("@/research/feed.server", () => ({ scanCantonFeed: vi.fn(async () => ({ 
 
 import { hashId, runFeedSync } from "@/research/feed-sync.server";
 import { syncRss } from "@/research/rss-sync.server";
-import { retitleBatch } from "@/research/rewrite.server";
+import { retitleBatch as repair } from "@/research/rewrite.server";
 
+// These tests are about paying once per story; the half-hour rule has its own (write-clock.test.ts).
+const retitleBatch: typeof repair = (...args) => { clearWriteClock(); return repair(...args); };
 const request = new Request("https://canton-signals.lovable.app/api/public/feed-rewrite");
 const URL_A = "https://example.com/news/a";
 const OURS = "Tokenized repo settles on Canton for the first time", THEIRS = "Canton Network Completes First Tokenized Repo Trade";

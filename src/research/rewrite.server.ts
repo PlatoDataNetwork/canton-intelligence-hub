@@ -5,6 +5,7 @@ import { hasArticleBody } from "@/lib/feed-publication";
 import { GATE_MAX_AGE_MS, type Candidate, type GateStory } from "./story-gate";
 import { pickWithinLimits, roomNow, storyTally, type Written } from "./story-limits.server";
 import { feedItemStory, judgeSignal, type FeedItemRow } from "./story-select";
+import { takeWriteTurn, writeWait } from "./write-clock.server";
 
 /** The writer's one-word answer for a story too weak to publish. */
 const DECLINE = "DECLINE";
@@ -80,6 +81,8 @@ export async function retitleBatch(request: Request, size = 25, opts: { from?: n
   if (!fresh.length) return { retitled: 0, restored: stored.length, attempted: 0, scanned, next };
   const gw = (await import("@/lib/server/ai-gateway")).aiGateway();
   if (!gw?.apiKey) throw Object.assign(new Error("Article rewriting is not configured."), { statusCode: 503 });
+  // `next: start`: the page that had to wait is the one the next run looks at.
+  if (!await takeWriteTurn(db, "feed_sync_state", "retitle")) return { retitled: 0, restored: stored.length, attempted: 0, scanned, next: start, skipped: "interval" };
   const { createResponsesCall, RESEARCH_MODEL } = await import("./responses");
   const list = fresh.map((r, i) => `${i + 1}. Source headline: ${r.title}\n   Summary: ${String(r.description || "").slice(0, 300)}`).join("\n");
   const { result } = createResponsesCall(request, { ...gw, model: RESEARCH_MODEL },
@@ -198,6 +201,8 @@ export async function runRewriteBatch(request: Request, opts: { resume?: boolean
   const state = (st?.value ?? {}) as RewriteState;
   if (state.pausedReason && !opts.resume && !opts.urls) return { skipped: "paused", reason: state.pausedReason };
   if (state.lockUntil && state.lockUntil > now) return { skipped: "locked" };
+  const nextAfter = await writeWait(db, "feed_sync_state", "rewrite", now);
+  if (nextAfter) return { skipped: "interval", nextAfter };
   const save = (v: RewriteState) => db.from("feed_sync_state").upsert({ key: "rewrite", value: v as never, updated_at: new Date().toISOString() });
   const locked: RewriteState = { ...state, ...(opts.urls ? {} : { pausedReason: undefined }), lockUntil: now + REWRITE_LOCK_MS };
   // The 24-hour list of written stories lives in this state row, so the limits hold between runs.
@@ -255,6 +260,7 @@ export async function runRewriteBatch(request: Request, opts: { resume?: boolean
       // A second story starts only when the first one left enough time to finish it.
       if (pausedReason || (started > 0 && left() < budget * 0.65)) break;
       if (!await tally.reserve({ url, host, title }, { ignoreLimits: !!opts.urls })) continue;
+      if (started === 0 && !await takeWriteTurn(db, "feed_sync_state", "rewrite", now)) { tally.release(url); break; }
       started++;
       try {
         await rewriteAndStore(new Request(request.url, { signal: AbortSignal.timeout(Math.max(250, left() - SAVE_MS)) }), url, stories.get(url)!);

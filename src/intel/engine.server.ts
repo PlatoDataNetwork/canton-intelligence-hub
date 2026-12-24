@@ -11,6 +11,7 @@ import { deliverMissingArticles } from "./feed-delivery.server";
 import type { Candidate, GateStory } from "@/research/story-gate";
 import { pickWithinLimits, roomNow, storyTally } from "@/research/story-limits.server";
 import { judgeSignal } from "@/research/story-select";
+import { takeWriteTurn, writeWait } from "@/research/write-clock.server";
 import { companiesNamedIn } from "@/site/story-gate-site";
 import { MAX_BODY_LINKS, limitBodyLinks, readOriginal, type SourceLink } from "./source-links";
 
@@ -183,6 +184,8 @@ export async function processItems(request: Request, opts: { resume?: boolean } 
   const [picked] = pickWithinLimits(passing.filter((c) => !failed[c.url]), today, Math.min(1, roomNow(today)));
   // Passing stories the limits leave out stay queued for a later run.
   if (!picked) return done({ published: 0, review: 0, rejected: offTopic.length, ...gated });
+  const nextAfter = await writeWait(db, "feed_sync_state", "intel", now.getTime());
+  if (nextAfter) return done({ published: 0, review: 0, rejected: offTopic.length, waiting: "interval", nextAfter, ...gated });
   const items = (queue as any[]).filter((it) => it.url === picked.url).slice(0, 1);
 
   const gw = (await import("@/lib/server/ai-gateway")).aiGateway();
@@ -213,6 +216,7 @@ export async function processItems(request: Request, opts: { resume?: boolean } 
     if (r["error"]) failed[story.url] = now.toISOString();
     return done(r, extra);
   };
+  if (!await takeWriteTurn(db, "feed_sync_state", "intel", now.getTime())) return giveUp({ skipped: "interval" });
   const prompt = items.map((it: any, i: number) => {
     const o = originals[i];
     const full = o && o.text.length > (it.summary || "").length + 200 ? `\nOriginal article:\n${o.text}` : "";

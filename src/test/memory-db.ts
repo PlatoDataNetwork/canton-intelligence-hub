@@ -7,6 +7,8 @@ const clone = <T,>(v: T): T => JSON.parse(JSON.stringify(v));
 
 export function resetDb() { for (const t of Object.keys(tables)) delete tables[t]; }
 export const table = (name: string) => (tables[name] ??= []);
+/** Forgets when each job last wrote, so a test about another rule can run a job again at once. */
+export const clearWriteClock = () => { tables["feed_sync_state"] = table("feed_sync_state").filter((r) => !String(r["key"]).startsWith("write-clock:")); };
 export const stateOf = (key: string): Row => table("feed_sync_state").find((r) => r["key"] === key)?.["value"] ?? {};
 
 function from(name: string) {

@@ -1,4 +1,4 @@
-/* Runs every 15 minutes: turns the newest Registry/Canton signals into one Canton Signals Briefing
+/* Writes at most once every 30 minutes (write-clock.server.ts): turns the newest Registry/Canton signals into one Canton Signals Briefing
    (3-4 headlines) stored like a Muse briefing so every feed view, page and attribution box shows it. */
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
 import { feedSlug } from "@/lib/feed-slug";
@@ -6,6 +6,7 @@ import { hashId } from "./feed-sync.server";
 import { BRIEF_MIN, buildBriefing, gateCandidates, parseBullets, pickCandidates, sourceNameOf, type BriefCandidate } from "./briefing";
 
 import { OWN_HOST, roomNow, storyTally, type Written } from "./story-limits.server";
+import { takeWriteTurn, writeWait } from "./write-clock.server";
 
 type State = { lockUntil?: number; used?: string[]; written?: Written[]; pausedReason?: string | undefined; pausedAt?: string; lastRun?: string; lastResult?: unknown };
 
@@ -24,6 +25,8 @@ export async function runBriefing(request: Request, opts: { resume?: boolean } =
   const state = (st?.value ?? {}) as State;
   if (state.pausedReason && !opts.resume) return { skipped: "paused", reason: state.pausedReason };
   if (state.lockUntil && state.lockUntil > now.getTime()) return { skipped: "locked" };
+  const nextAfter = await writeWait(db, "feed_sync_state", "briefing", now.getTime());
+  if (nextAfter) return { skipped: "interval", nextAfter };
   const save = (v: State) => db.from("feed_sync_state").upsert({ key: "briefing", value: v as never, updated_at: new Date().toISOString() });
   const locked: State = { ...state, pausedReason: undefined, lockUntil: now.getTime() + 4 * 60_000 };
   // One briefing counts as one story towards the hour's and day's limits shared by every writing job.
@@ -53,6 +56,7 @@ export async function runBriefing(request: Request, opts: { resume?: boolean } =
   const place = { url: `briefing:${now.toISOString()}`, host: OWN_HOST, title: cands[0]!.title };
   if (!await tally.reserve(place)) return finish({ skipped: "story limits reached" });
   const giveUp: typeof finish = (result, extra) => { tally.release(place.url); return finish(result, extra); };
+  if (!await takeWriteTurn(db, "feed_sync_state", "briefing", now.getTime())) return giveUp({ skipped: "interval" });
   const prompt = cands.map((c, i) => `${i + 1}. Source: ${sourceNameOf(c)}\nTitle: ${c.title}\nDetails: ${(c.description || "").slice(0, 900)}\nURL: ${c.url}`).join("\n\n");
   let text: string;
   try {

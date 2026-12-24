@@ -1,7 +1,7 @@
 /* The story gate inside the three jobs that write with the AI: nothing off topic is read or paid for, and the
    hourly, daily and publisher limits hold between runs and across the jobs. */
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { memoryDb, resetDb, stateOf, table, type Row } from "./memory-db";
+import { clearWriteClock, memoryDb, resetDb, stateOf, table, type Row } from "./memory-db";
 
 const ai = vi.hoisted(() => ({ prompts: [] as string[], reply: (_prompt: string): string => "", scrape: "", pending: null as Promise<string> | null, pendingAfter: 0 }));
 vi.mock("@/integrations/supabase/client.server", async () => ({ supabaseAdmin: (await import("./memory-db")).memoryDb }));
@@ -16,7 +16,7 @@ vi.mock("@/research/article.server", () => ({
 
 import { processItems } from "@/intel/engine.server";
 import { runBriefing } from "@/research/briefing.server";
-import { runRewriteBatch } from "@/research/rewrite.server";
+import { runRewriteBatch as rewriteBatch } from "@/research/rewrite.server";
 import { storyTally } from "@/research/story-limits.server";
 
 const START = Date.parse("2026-12-24T06:10:00Z"), HOUR = 3_600_000;
@@ -32,7 +32,9 @@ function queue(i: number | string, over: Row = {}) {
   table("intel_items").push({ id: `item-${i}`, source_id: "coindesk", url: `https://example${i}.com/news/${i}`, title: "", summary: "", published_at: new Date(Date.now() - 60_000).toISOString(), status: "new", article_slug: null, ...over, intel_sources: source });
 }
 const item = (i: number | string) => table("intel_items").find((r) => r["id"] === `item-${i}`)!;
-const run = () => processItems(request) as Promise<Row>;
+// These tests are about the other rules; the half-hour rule has its own (write-clock.test.ts).
+const run = () => { clearWriteClock(); return processItems(request) as Promise<Row>; };
+const runRewriteBatch: typeof rewriteBatch = (...args) => { clearWriteClock(); return rewriteBatch(...args); };
 
 beforeEach(() => {
   vi.useFakeTimers({ toFake: ["Date"], now: START });
