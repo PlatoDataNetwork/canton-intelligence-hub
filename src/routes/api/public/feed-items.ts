@@ -7,6 +7,9 @@ import { parseFeedPage, feedPage, feedCacheKey, FEED_CACHE_CONTROL } from "@/lib
 import { isPublishedSignal } from "@/lib/feed-publication";
 import { runInBackground } from "@/lib/server/background";
 
+/** How long the edge keeps one copy of the full archive before reading the database again. */
+const ARCHIVE_EDGE_SECONDS = 300;
+
 /* Public read of the synced Canton Signal Feed (public news metadata only). */
 export const Route = createFileRoute("/api/public/feed-items")({
   server: {
@@ -61,7 +64,12 @@ export const Route = createFileRoute("/api/public/feed-items")({
             status: 200,
             headers: { ...CORS, ...headers, "Content-Type": "application/json; charset=utf-8" },
           });
-          if (edge) await runInBackground(() => edge.put(edgeKey, response.clone()));
+          // The whole archive is tens of megabytes per read. Its edge copy is kept for five minutes (visitors' own
+          // cache headers are unchanged); new stories still reach the page through the 30-second `updates=1` read.
+          if (edge) {
+            const copy = response.clone();
+            await runInBackground(() => edge.put(edgeKey, new Response(copy.body, { status: 200, headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": `public, max-age=${ARCHIVE_EDGE_SECONDS}` } })));
+          }
           return response;
         }
 
