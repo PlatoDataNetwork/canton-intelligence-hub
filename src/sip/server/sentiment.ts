@@ -18,19 +18,12 @@ const handler = async (req: Request): Promise<Response> => {
       });
     }
 
-    const LOVABLE_API_KEY = (await import("@/lib/server/ai-gateway")).aiGateway()?.apiKey;
-    if (!LOVABLE_API_KEY) throw new Error("LOVABLE_API_KEY is not configured");
+    const aiKey = (await import("@/lib/server/ai-gateway")).aiGateway()?.apiKey;
+    if (!aiKey) throw new Error("OPENAI_API_KEY is not configured");
 
     const trimmed = comments.slice(-50).map((c: string) => String(c).slice(0, 500));
 
-    const response = await fetch(`${(await import("@/lib/server/ai-gateway")).aiGateway()?.baseURL}/chat/completions`, {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${LOVABLE_API_KEY}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        model: "google/gemini-3-flash-preview",
+    const response = await (await import("@/lib/server/ai-gateway")).aiChat(aiKey, {
         messages: [
           {
             role: "system",
@@ -43,8 +36,7 @@ const handler = async (req: Request): Promise<Response> => {
           },
         ],
         response_format: { type: "json_object" },
-      }),
-    });
+      });
 
     if (!response.ok) {
       const t = await response.text();

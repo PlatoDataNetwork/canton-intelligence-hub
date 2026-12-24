@@ -1,16 +1,16 @@
-import Anthropic from "@anthropic-ai/sdk";
+import { isStepCount, jsonSchema, streamText, tool, type ToolSet } from "ai";
 import { z } from "zod";
 
 import { docToText, ecosystemStats, getProject, listProjects, searchKnowledge, siteUrl } from "@/lib/analyst/search";
 import { feedSlug } from "@/lib/feed-slug";
 import { readWebPage } from "./web.server";
 import { youSearch } from "./you-search.server";
-import { createRunIdFetch } from "./gateway.server";
+import { aiGateway } from "@/lib/server/ai-gateway";
+import { OPENAI_OPTIONS, RESEARCH_MODEL, openaiModel } from "@/research/responses";
 
-// The Canton Agent: Claude with read-only tools over this project's knowledge snapshot (registry, GitHub,
+// The Canton Agent: an OpenAI model with read-only tools over this project's knowledge snapshot (registry, GitHub,
 // Canton pages, white papers, news, company sites) plus live web search and page reading. Every fact is cited.
 
-const MODEL = "anthropic/claude-opus-5-5";
 const MAX_TURNS = 10;
 
 export const SYSTEM = `You are the Canton Analyst on Canton Signals (canton.w3ai.io), a community research site about the Canton Network ecosystem owned and published by Infiniti Markets LLC.
@@ -55,7 +55,7 @@ const FeedInput = z.object({ query: z.string().min(2).max(200), limit: z.number(
 
 const obj = (properties: Record<string, unknown>, required: string[] = []) =>
   ({ type: "object" as const, properties, required, additionalProperties: false });
-const TOOLS: Anthropic.Beta.BetaTool[] = [
+const TOOLS: { name: string; description: string; input_schema: Record<string, unknown> }[] = [
   { name: "search_knowledge", description: "Keyword search over the site's Canton dataset: registry companies (links, categories, GitHub, homepage text), Canton pages, white papers, news.", input_schema: obj({ query: { type: "string" }, kind: { type: "string", enum: ["project", "canton", "whitepaper", "news"] }, limit: { type: "integer", description: "1-12, default 8" } }, ["query"]) },
   { name: "get_project", description: "Full record of one registry company or project by id or name.", input_schema: obj({ name: { type: "string" } }, ["name"]) },
   { name: "list_projects", description: "List registry companies, optionally filtered by category (e.g. Validator, DeFi, Wallet).", input_schema: obj({ category: { type: "string" } }) },
@@ -190,90 +190,49 @@ async function runTool(
 }
 
 export async function runAgent(history: ChatTurn[], emit: (e: AgentEvent) => void, signal?: AbortSignal, focus?: string): Promise<void> {
-  const apiKey = process.env["LOVABLE_API_KEY"];
-  if (!apiKey) {
-    emit({
-      type: "error",
-      message: "Lovable AI is not configured for the Canton Agent.",
-    });
+  const gw = aiGateway();
+  if (!gw) {
+    emit({ type: "error", message: "The Canton Agent is not configured yet." });
     return;
   }
-  const client = new Anthropic({ apiKey, baseURL: "https://ai.gateway.lovable.dev", maxRetries: 0, defaultHeaders: { "X-Lovable-AIG-SDK": "anthropic-sdk" }, fetch: createRunIdFetch() });
-  const today = new Date().toISOString().slice(0, 10);
-  const messages: Anthropic.Beta.BetaMessageParam[] = history.map((t) => ({
-    role: t.role,
-    content: t.content,
-  }));
   const sources = new Map<string, string>();
+  const tools: ToolSet = Object.fromEntries(TOOLS.map((t) => [t.name, tool({
+    description: t.description,
+    inputSchema: jsonSchema(t.input_schema),
+    strict: false,
+    execute: async (input: unknown) => (await runTool(t.name, input, emit, sources)).content,
+  })]));
+  const result = streamText({
+    model: openaiModel({ ...gw, model: RESEARCH_MODEL }),
+    instructions: [SYSTEM, `Today is ${new Date().toISOString().slice(0, 10)}.`, focus].filter(Boolean).join("\n\n"),
+    messages: history.map((t) => ({ role: t.role, content: t.content })),
+    tools,
+    stopWhen: isStepCount(MAX_TURNS),
+    maxOutputTokens: 16000,
+    maxRetries: 1,
+    providerOptions: OPENAI_OPTIONS,
+    onError: () => {},
+    ...(signal ? { abortSignal: signal } : {}),
+  });
   let answer = "";
-  for (let turn = 0; turn < MAX_TURNS; turn++) {
-    const stream = client.beta.messages.stream({
-      model: MODEL,
-      max_tokens: 16000,
-      output_config: { effort: "high" },
-      system: [
-        { type: "text", text: SYSTEM, cache_control: { type: "ephemeral" } },
-        { type: "text", text: `Today is ${today}.` },
-        ...(focus ? [{ type: "text" as const, text: focus }] : []),
-      ],
-      tools: TOOLS,
-      messages,
-    }, { signal });
-    stream.on("text", (delta) => {
-      answer += delta;
-      emit({ type: "text", delta });
-    });
-    let message: Anthropic.Beta.BetaMessage;
-    try {
-      message = await stream.finalMessage();
-    } catch (e) {
-      if (e instanceof Anthropic.APIError) {
-        emit({
-          type: "error",
-          message:
-            e.message,
-        });
-        return;
-      }
-      throw e;
-    }
-    if (message.stop_reason === "refusal") {
+  const say = (delta: string) => { answer += delta; emit({ type: "text", delta }); };
+  for await (const part of result.fullStream) {
+    if (part.type === "start-step" && answer) say("\n\n");
+    else if (part.type === "text-delta") say(part.text);
+    else if (part.type === "abort") return;
+    else if (part.type === "error") {
+      // Provider errors can name the account or part of the key, so visitors only see our own wording.
+      const status = (part.error as { statusCode?: number })?.statusCode;
+      console.error(`Canton Agent failed [${status ?? "?"}]: ${part.error instanceof Error ? part.error.message.slice(0, 300) : "unknown error"}`);
+      emit({ type: "error", message: status === 429 ? "The Agent is busy right now. Please try again in a minute." : "The assistant could not answer just now. Please try again." });
+      return;
+    } else if (part.type === "finish-step" && part.finishReason === "content-filter") {
       emit({ type: "error", message: "The assistant cannot help with that request." });
       return;
-    }
-    if (message.stop_reason === "pause_turn") {
-      messages.push({ role: "assistant", content: message.content });
-      continue;
-    }
-    const uses = message.content.filter(
-      (b): b is Anthropic.Beta.BetaToolUseBlock => b.type === "tool_use",
-    );
-    if (!uses.length) break;
-    if (message.stop_reason === "max_tokens") {
+    } else if (part.type === "finish-step" && part.finishReason === "length") {
       emit({ type: "error", message: "The answer ran too long. Try a narrower question." });
       return;
     }
-    messages.push({ role: "assistant", content: message.content });
-    const results = await Promise.all(
-      uses.map(async (u) => ({ id: u.id, r: await runTool(u.name, u.input, emit, sources) })),
-    );
-    messages.push({
-      role: "user",
-      content: results.map(({ id, r }) => ({
-        type: "tool_result" as const,
-        tool_use_id: id,
-        content: r.content,
-        ...(r.is_error ? { is_error: true } : {}),
-      })),
-    });
-    if (answer) {
-      answer += "\n\n";
-      emit({ type: "text", delta: "\n\n" });
-    }
   }
-  emit({
-    type: "done",
-    text: answer,
-    sources: [...sources].map(([url, title]) => ({ title, url })),
-  });
+  emit({ type: "done", text: answer, sources: [...sources].map(([url, title]) => ({ title, url })) });
 }

@@ -80,9 +80,9 @@ export async function retitleBatch(request: Request, size = 25, opts: { from?: n
   if (!fresh.length) return { retitled: 0, restored: stored.length, attempted: 0, scanned, next };
   const gw = (await import("@/lib/server/ai-gateway")).aiGateway();
   if (!gw?.apiKey) throw Object.assign(new Error("Article rewriting is not configured."), { statusCode: 503 });
-  const { createResponsesCall, LOVABLE_AI_GATEWAY, RESEARCH_MODEL } = await import("./responses");
+  const { createResponsesCall, RESEARCH_MODEL } = await import("./responses");
   const list = fresh.map((r, i) => `${i + 1}. Source headline: ${r.title}\n   Summary: ${String(r.description || "").slice(0, 300)}`).join("\n");
-  const { result } = createResponsesCall(request, { baseURL: gw.baseURL ?? LOVABLE_AI_GATEWAY, apiKey: gw.apiKey, model: RESEARCH_MODEL },
+  const { result } = createResponsesCall(request, { ...gw, model: RESEARCH_MODEL },
     [{ role: "user", content: list }],
     "You are a Canton Signals editor. For each numbered item write a NEW factual news headline in your own words (under 110 characters). Never reuse the source headline, its phrasing or word order; keep names and figures accurate; add nothing new. Return only a JSON array of strings in the same order.");
   const text = (await untilAborted(result.text, request.signal)).trim();
@@ -141,10 +141,10 @@ export async function rewriteAndStore(request: Request, url: string, story: Gate
   if (!verdict.ok) await hold(url, verdict.reason);
   const apiKey = (await import("@/lib/server/ai-gateway")).aiGateway()?.apiKey;
   if (!apiKey) throw Object.assign(new Error("Article rewriting is not configured."), { statusCode: 503 });
-  const { createResponsesCall, LOVABLE_AI_GATEWAY, RESEARCH_MODEL } = await import("./responses");
+  const { createResponsesCall, RESEARCH_MODEL } = await import("./responses");
   const { result } = createResponsesCall(
     request,
-    { baseURL: (await import("@/lib/server/ai-gateway")).aiGateway()?.baseURL ?? LOVABLE_AI_GATEWAY, apiKey, model: RESEARCH_MODEL },
+    { apiKey, model: RESEARCH_MODEL },
     [{ role: "user", content: `Source title: ${source.title}\nSource URL: ${source.sourceUrl}\n\nSource article:\n${source.markdown.slice(0, 60_000)}` }],
     INSTRUCTIONS,
   );

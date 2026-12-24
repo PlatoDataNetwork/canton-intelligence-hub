@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { z } from "zod";
 
 /* Streaming research endpoint for the Canton Signals analyst workspace.
-   Runs a You.com web search, then streams a cited answer from the Lovable AI
+   Runs a You.com web search, then streams a cited answer from OpenAI
    Gateway as NDJSON: one `sources` event, then `delta` events, then `done`.
    Public by prefix, so the caller is verified here: same-origin only. */
 
@@ -85,8 +85,6 @@ export const Route = createFileRoute("/api/public/research")({
         const line = (value: unknown) => encoder.encode(`${JSON.stringify(value)}\n`);
 
         const apiKey = (await import("@/lib/server/ai-gateway")).aiGateway()?.apiKey;
-        const { createLovableAiGatewayRunIdFetch, getLovableAiGatewayRunId } = await import("@/research/run-id");
-        const runIdFetch = createLovableAiGatewayRunIdFetch(getLovableAiGatewayRunId(request));
 
         const stream = new ReadableStream<Uint8Array>({
           start(controller) {
@@ -116,12 +114,12 @@ export const Route = createFileRoute("/api/public/research")({
             setTimeout(() => {
               void (async () => {
                 try {
-                  const { createResponsesCall, LOVABLE_AI_GATEWAY, RESEARCH_MODEL } = await import(
+                  const { createResponsesCall, RESEARCH_MODEL } = await import(
                     "@/research/responses"
                   );
                   const { result } = createResponsesCall(
                     request,
-                    { baseURL: (await import("@/lib/server/ai-gateway")).aiGateway()?.baseURL ?? LOVABLE_AI_GATEWAY, apiKey, model: RESEARCH_MODEL },
+                    { apiKey, model: RESEARCH_MODEL },
                     [
                       {
                         role: "user",
@@ -136,7 +134,6 @@ export const Route = createFileRoute("/api/public/research")({
                       },
                     ],
                     tab.systemPrompt,
-                    runIdFetch,
                   );
                   controller.enqueue(line({ type: "status", status: "writing" }));
                   for await (const text of result.textStream) {
@@ -159,7 +156,7 @@ export const Route = createFileRoute("/api/public/research")({
           },
         });
 
-        const response = new Response(stream, {
+        return new Response(stream, {
           headers: {
             "Content-Type": "application/x-ndjson; charset=utf-8",
             "Cache-Control": "no-cache, no-transform",
@@ -167,9 +164,6 @@ export const Route = createFileRoute("/api/public/research")({
             "X-Content-Type-Options": "nosniff",
           },
         });
-        const existingRunId = runIdFetch.getRunId();
-        if (existingRunId) response.headers.set("X-Lovable-AIG-Run-ID", existingRunId);
-        return response;
       },
     },
   },

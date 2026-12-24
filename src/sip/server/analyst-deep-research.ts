@@ -251,7 +251,7 @@ async function generateReport(
   name: string,
   exchange: string,
   ySymbol: string | undefined,
-  lovableKey: string,
+  aiKey: string,
   pplxKey: string,
 ): Promise<GenerateResult> {
   const quote = await fetchLiveQuote(ySymbol ?? ticker);
@@ -284,19 +284,14 @@ ${perplexityCitations.map((u, i) => `[${i + 1}] ${u}`).join("\n") || "(none)"}
 
 Now call submit_report.`;
 
-  const r = await fetch(`${(await import("@/lib/server/ai-gateway")).aiGateway()?.baseURL}/chat/completions`, {
-    method: "POST",
-    headers: { Authorization: `Bearer ${lovableKey}`, "Content-Type": "application/json" },
-    body: JSON.stringify({
-      model: "google/gemini-2.5-flash",
+  const r = await (await import("@/lib/server/ai-gateway")).aiChat(aiKey, {
       messages: [
         { role: "system", content: sys },
         { role: "user", content: userPrompt },
       ],
       tools: [REPORT_TOOL],
       tool_choice: { type: "function", function: { name: "submit_report" } },
-    }),
-  });
+    });
   if (!r.ok) {
     const txt = await r.text();
     throw new Error(`AI gateway error [${r.status}]: ${txt}`);
@@ -377,14 +372,14 @@ const handler = async (req: Request): Promise<Response> => {
       if (cached) return json({ ...cached, cached: true });
     }
 
-    const lovableKey = (await import("@/lib/server/ai-gateway")).aiGateway()?.apiKey;
-    if (!lovableKey) return json({ error: "LOVABLE_API_KEY not configured" }, 500);
+    const aiKey = (await import("@/lib/server/ai-gateway")).aiGateway()?.apiKey;
+    if (!aiKey) return json({ error: "OPENAI_API_KEY not configured" }, 500);
     const pplxKey = process.env["PERPLEXITY_API_KEY"];
     if (!pplxKey) return json({ error: "PERPLEXITY_API_KEY not configured" }, 500);
 
     let result: GenerateResult;
     try {
-      result = await generateReport(ticker, name ?? ticker, exchange ?? "", ySymbol, lovableKey, pplxKey);
+      result = await generateReport(ticker, name ?? ticker, exchange ?? "", ySymbol, aiKey, pplxKey);
     } catch (e) {
       // On failure, try to serve any stale cache rather than hard-failing.
       const stale = await readCache(ticker);

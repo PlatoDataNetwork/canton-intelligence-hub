@@ -4,7 +4,7 @@ import { analystSymbolFor } from "./allowed-symbols";
 // Cache-first: serves from `analyst_research_cache` (refreshed daily by
 // `analyst-research-refresh`) so the overlay returns instantly. On a cache
 // miss (or `force: true`) it regenerates: TwelveData live quote → Perplexity
-// sonar-pro grounded search → Lovable AI Gateway (Gemini) tool-call structuring.
+// sonar-pro grounded search → OpenAI tool-call structuring.
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers":
@@ -192,7 +192,7 @@ async function generateResearch(
   name: string,
   exchange: string,
   ySymbol: string | undefined,
-  lovableKey: string,
+  aiKey: string,
   pplxKey: string,
 ): Promise<GenerateResult> {
   const quote = await fetchLiveQuote(ySymbol ?? ticker);
@@ -222,19 +222,14 @@ ${out.citations.map((u, i) => `[${i + 1}] ${u}`).join("\n") || "(none)"}
 
 Now call submit_research.`;
 
-  const r = await fetch(`${(await import("@/lib/server/ai-gateway")).aiGateway()?.baseURL}/chat/completions`, {
-    method: "POST",
-    headers: { Authorization: `Bearer ${lovableKey}`, "Content-Type": "application/json" },
-    body: JSON.stringify({
-      model: "google/gemini-2.5-flash",
+  const r = await (await import("@/lib/server/ai-gateway")).aiChat(aiKey, {
       messages: [
         { role: "system", content: sys },
         { role: "user", content: userPrompt },
       ],
       tools: [RESEARCH_TOOL],
       tool_choice: { type: "function", function: { name: "submit_research" } },
-    }),
-  });
+    });
   if (!r.ok) {
     const txt = await r.text();
     throw new Error(`AI gateway error [${r.status}]: ${txt}`);
@@ -318,14 +313,14 @@ const handler = async (req: Request): Promise<Response> => {
       if (cached) return json({ ...cached, cached: true });
     }
 
-    const lovableKey = (await import("@/lib/server/ai-gateway")).aiGateway()?.apiKey;
-    if (!lovableKey) return json({ error: "LOVABLE_API_KEY not configured" }, 500);
+    const aiKey = (await import("@/lib/server/ai-gateway")).aiGateway()?.apiKey;
+    if (!aiKey) return json({ error: "OPENAI_API_KEY not configured" }, 500);
     const pplxKey = process.env["PERPLEXITY_API_KEY"];
     if (!pplxKey) return json({ error: "PERPLEXITY_API_KEY not configured" }, 500);
 
     let result: GenerateResult;
     try {
-      result = await generateResearch(ticker, name ?? ticker, exchange ?? "", ySymbol, lovableKey, pplxKey);
+      result = await generateResearch(ticker, name ?? ticker, exchange ?? "", ySymbol, aiKey, pplxKey);
     } catch (e) {
       // On failure, fall back to any stale cache.
       const stale = await readCache(ticker);

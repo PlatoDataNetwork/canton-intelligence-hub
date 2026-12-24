@@ -106,8 +106,7 @@ export const Route = createFileRoute("/api/public/chat")({
                 if (e.type === "error") finalText = e.message;
                 emit(e);
               };
-              const { runAgentProxied } = await import("@/agent/proxy.server");
-              if (!(await runAgentProxied(turns, onEvent, request.signal))) await runAgent(turns, onEvent, request.signal);
+              await runAgent(turns, onEvent, request.signal);
             } catch {
               emit({ type: "error", message: "The assistant could not answer just now. Please try again." });
             }

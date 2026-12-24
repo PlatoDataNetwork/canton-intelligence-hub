@@ -1,7 +1,7 @@
 // @ts-nocheck
 // Daily-cached per-equity AI research brief.
 // - GET/POST { ticker, snapshot? } → returns the cached brief if generated within
-//   the same UTC day; otherwise generates a fresh one via Lovable AI and stores it.
+//   the same UTC day; otherwise generates a fresh one via OpenAI and stores it.
 // - Cache lives in public.equity_briefs (publicly readable, written by service role).
 import { createClient } from "@supabase/supabase-js";
 
@@ -150,9 +150,9 @@ const handler = async (req: Request): Promise<Response> => {
 
     const SUPABASE_URL = process.env["SUPABASE_URL"];
     const SERVICE_KEY = process.env["SUPABASE_SERVICE_ROLE_KEY"];
-    const LOVABLE_API_KEY = (await import("@/lib/server/ai-gateway")).aiGateway()?.apiKey;
+    const aiKey = (await import("@/lib/server/ai-gateway")).aiGateway()?.apiKey;
     if (!SUPABASE_URL || !SERVICE_KEY) throw new Error("Supabase env missing");
-    if (!LOVABLE_API_KEY) throw new Error("LOVABLE_API_KEY missing");
+    if (!aiKey) throw new Error("OPENAI_API_KEY missing");
 
     const supabase = createClient(SUPABASE_URL, SERVICE_KEY);
 
@@ -195,14 +195,7 @@ const handler = async (req: Request): Promise<Response> => {
 
     const prompt = buildPrompt(ticker, snap, focus);
 
-    const aiRes = await fetch(`${(await import("@/lib/server/ai-gateway")).aiGateway()?.baseURL}/chat/completions`, {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${LOVABLE_API_KEY}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        model: "google/gemini-2.5-flash",
+    const aiRes = await (await import("@/lib/server/ai-gateway")).aiChat(aiKey, {
         messages: [
           {
             role: "system",
@@ -211,8 +204,7 @@ const handler = async (req: Request): Promise<Response> => {
           },
           { role: "user", content: prompt },
         ],
-      }),
-    });
+      });
 
     if (!aiRes.ok) {
       const t = await aiRes.text();

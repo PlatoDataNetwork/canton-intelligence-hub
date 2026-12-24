@@ -1,69 +1,50 @@
-/* Lovable AI Gateway — OpenAI Responses helper (Vercel AI SDK).
-   Copied from the gateway skill's TanStack recipe; local imports keep their .ts
-   extension because tsconfig sets allowImportingTsExtensions.
+/* OpenAI Responses helper (Vercel AI SDK), shared by the research, chat and writing features.
    Only ever imported from inside a server route handler body. */
 
 import { createOpenAI } from "@ai-sdk/openai";
 import { streamText, type ModelMessage } from "ai";
 
-import {
-  createLovableAiGatewayRunIdFetch,
-  getLovableAiGatewayRunId,
-  withLovableAiGatewayRunIdHeader,
-} from "./run-id.ts";
+import { AI_MODEL, OPENAI_BASE_URL, openaiFetch } from "@/lib/server/ai-gateway";
 
-export const LOVABLE_AI_GATEWAY = "https://ai.gateway.lovable.dev/v1";
-export const RESEARCH_MODEL = "openai/gpt-6-astra";
+export const RESEARCH_MODEL = AI_MODEL;
 
-export type ResponsesConfig = {
-  baseURL: string;
-  apiKey: string;
-  model: string;
-};
+export type ResponsesConfig = { apiKey: string; model: string };
 
-/**
- * The OpenAI-style base URL for a gateway address. The Lovable gateway needs /v1; this project's own
- * /api/public/ai-proxy (used on external hosts such as Vercel) already maps to the gateway's /v1, so adding
- * /v1 there would ask the gateway for /v1/v1/... and get "Not Found".
- */
-export function responsesBaseURL(baseURL: string): string {
-  const base = baseURL.replace(/\/+$/, "");
-  if (/\/api\/public\/ai-proxy$/.test(base)) return base;
-  return `${base.replace(/\/v1$/, "")}/v1`;
+export function openaiModel(config: ResponsesConfig) {
+  return createOpenAI({ baseURL: OPENAI_BASE_URL, apiKey: config.apiKey, fetch: openaiFetch }).responses(config.model);
 }
 
-export function createResponsesCall(
-  request: Request,
-  config: ResponsesConfig,
-  messages: ModelMessage[],
-  instructions?: string,
-  existingRunIdFetch?: ReturnType<typeof createLovableAiGatewayRunIdFetch>,
-) {
-  const runIdFetch = existingRunIdFetch ?? createLovableAiGatewayRunIdFetch(getLovableAiGatewayRunId(request));
-  const provider = createOpenAI({
-    baseURL: responsesBaseURL(config.baseURL),
-    apiKey: config.apiKey,
-    headers: { "Lovable-API-Key": config.apiKey, "X-Lovable-AIG-SDK": "vercel-ai-sdk" },
-    fetch: runIdFetch.fetch,
-  });
+/* store:false keeps visitors' questions out of OpenAI's stored responses. */
+export const OPENAI_OPTIONS = {
+  openai: { store: false, forceReasoning: true, reasoningEffort: "medium", include: ["reasoning.encrypted_content"] },
+};
 
-  const result = streamText({
-    model: provider.responses(config.model),
+/* The SDK replaces a refused request with a generic "no output" error and ends the text stream quietly. Callers need
+   the real one: the writing jobs pause on 402/403 and the research page explains the problem. */
+export function createResponsesCall(request: Request, config: ResponsesConfig, messages: ModelMessage[], instructions?: string) {
+  let failure: unknown;
+  const stream = streamText({
+    model: openaiModel(config),
     ...(instructions ? { instructions } : {}),
     messages,
     abortSignal: request.signal,
-    providerOptions: {
-      openai: {
-        store: false,
-        forceReasoning: true,
-        reasoningEffort: "medium",
-        reasoningSummary: "auto",
-        include: ["reasoning.encrypted_content"],
-      },
+    providerOptions: OPENAI_OPTIONS,
+    onError: ({ error }) => {
+      failure ??= error;
+      console.error(`AI call failed [${(error as { statusCode?: number })?.statusCode ?? "?"}]`);
     },
   });
-
-  return { result, runIdFetch };
+  const result = {
+    get text(): Promise<string> {
+      return Promise.resolve(stream.text).catch((error: unknown) => { throw failure ?? error; });
+    },
+    get textStream(): AsyncIterable<string> {
+      return (async function* () {
+        yield* stream.textStream;
+        if (failure) throw failure;
+      })();
+    },
+    toTextStreamResponse: (init?: ResponseInit) => stream.toTextStreamResponse(init),
+  };
+  return { result };
 }
-
-export { withLovableAiGatewayRunIdHeader };

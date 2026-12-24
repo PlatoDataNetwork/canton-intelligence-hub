@@ -51,10 +51,10 @@ export async function suggestQuestions(request: Request, focus: Focus, avoid: st
   ]);
   const headlines = news.flat().filter((n) => n.title).slice(0, 10)
     .map((n) => `- ${n.title}${n.snippet ? ` — ${n.snippet.slice(0, 160)}` : ""}`).join("\n");
-  const { createResponsesCall, LOVABLE_AI_GATEWAY, RESEARCH_MODEL } = await import("@/research/responses");
+  const { createResponsesCall, RESEARCH_MODEL } = await import("@/research/responses");
   const { result } = createResponsesCall(
     request,
-    { baseURL: (await import("@/lib/server/ai-gateway")).aiGateway()?.baseURL ?? LOVABLE_AI_GATEWAY, apiKey, model: RESEARCH_MODEL },
+    { apiKey, model: RESEARCH_MODEL },
     [{
       role: "user",
       content:

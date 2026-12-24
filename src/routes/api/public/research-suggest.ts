@@ -68,10 +68,10 @@ export const Route = createFileRoute("/api/public/research-suggest")({
 
         const { project } = parsed.data;
         try {
-          const { createResponsesCall, LOVABLE_AI_GATEWAY, RESEARCH_MODEL } = await import("@/research/responses");
+          const { createResponsesCall, RESEARCH_MODEL } = await import("@/research/responses");
           const { result } = createResponsesCall(
             request,
-            { baseURL: (await import("@/lib/server/ai-gateway")).aiGateway()?.baseURL ?? LOVABLE_AI_GATEWAY, apiKey, model: RESEARCH_MODEL },
+            { apiKey, model: RESEARCH_MODEL },
             [
               {
                 role: "user",

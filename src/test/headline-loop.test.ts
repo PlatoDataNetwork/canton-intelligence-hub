@@ -6,9 +6,9 @@ import { memoryDb, resetDb, table, type Row } from "./memory-db";
 const ai = vi.hoisted(() => ({ prompts: [] as string[], reply: "" }));
 const scan = vi.hoisted(() => ({ items: [] as Record<string, unknown>[] }));
 vi.mock("@/integrations/supabase/client.server", async () => ({ supabaseAdmin: (await import("./memory-db")).memoryDb }));
-vi.mock("@/lib/server/ai-gateway", () => ({ aiGateway: () => ({ baseURL: "https://ai.test/v1", apiKey: "test" }) }));
+vi.mock("@/lib/server/ai-gateway", () => ({ aiGateway: () => ({ apiKey: "test" }) }));
 vi.mock("@/research/responses", () => ({
-  RESEARCH_MODEL: "test-model", LOVABLE_AI_GATEWAY: "https://ai.test/v1",
+  RESEARCH_MODEL: "test-model",
   createResponsesCall: (_r: Request, _c: unknown, input: { content: string }[]) => { ai.prompts.push(input[0]!.content); return { result: { text: Promise.resolve(ai.reply) } }; },
 }));
 vi.mock("@/research/muse-sync.server", () => ({ syncMuse: vi.fn(async () => 0) }));

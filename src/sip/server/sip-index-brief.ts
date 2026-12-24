@@ -1,5 +1,5 @@
 // @ts-nocheck
-// Generates a concise live research brief on the CIPX Index using Lovable AI.
+// Generates a concise live research brief on the CIPX Index using OpenAI.
 // Input: { snapshot: { value, changePct, contributions:[{ticker,name,changePct,price}] } }
 // Output: { brief: string (markdown) }
 
@@ -52,8 +52,8 @@ const handler = async (req: Request): Promise<Response> => {
       return new Response(JSON.stringify({ error: "Rate limit exceeded. Try again shortly." }), { status: 429, headers: { ...corsHeaders, "Content-Type": "application/json" } });
     }
 
-    const LOVABLE_API_KEY = (await import("@/lib/server/ai-gateway")).aiGateway()?.apiKey;
-    if (!LOVABLE_API_KEY) throw new Error("LOVABLE_API_KEY is not configured");
+    const aiKey = (await import("@/lib/server/ai-gateway")).aiGateway()?.apiKey;
+    if (!aiKey) throw new Error("OPENAI_API_KEY is not configured");
 
     const lines = snap.contributions
       .slice(0, 8)
@@ -137,14 +137,7 @@ Write a detailed institutional performance brief in markdown (320–420 words, 5
 
 Tone: institutional, dense, neutral, no hype, no disclaimers. Bold section labels. Always refer to the index inception as "CIP Inception" (never just "inception").`;
 
-    const res = await fetch(`${(await import("@/lib/server/ai-gateway")).aiGateway()?.baseURL}/chat/completions`, {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${LOVABLE_API_KEY}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        model: "google/gemini-2.5-flash",
+    const res = await (await import("@/lib/server/ai-gateway")).aiChat(aiKey, {
         messages: [
           {
             role: "system",
@@ -153,8 +146,7 @@ Tone: institutional, dense, neutral, no hype, no disclaimers. Bold section label
           },
           { role: "user", content: prompt },
         ],
-      }),
-    });
+      });
 
     if (!res.ok) {
       const t = await res.text();

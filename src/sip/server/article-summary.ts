@@ -1,6 +1,6 @@
 // @ts-nocheck
 // article-summary — fetches the linked article, strips HTML, and asks
-// Lovable AI for a tight summary + CIP-flavored analysis. Used by the
+// OpenAI for a tight summary + CIP-flavored analysis. Used by the
 // "Ask CIP" drawer on /feed and /community.
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -192,10 +192,10 @@ const handler = async (req: Request): Promise<Response> => {
       console.warn("article fetch failed", e);
     }
 
-    const LOVABLE_API_KEY = (await import("@/lib/server/ai-gateway")).aiGateway()?.apiKey;
-    if (!LOVABLE_API_KEY) {
+    const aiKey = (await import("@/lib/server/ai-gateway")).aiGateway()?.apiKey;
+    if (!aiKey) {
       return new Response(
-        JSON.stringify({ error: "LOVABLE_API_KEY not configured" }),
+        JSON.stringify({ error: "OPENAI_API_KEY not configured" }),
         {
           status: 500,
           headers: { ...corsHeaders, "Content-Type": "application/json" },
@@ -255,16 +255,7 @@ the CIP token price or sentiment. Be concrete; no fluff.
    If the article is unrelated to the CIP basket, return score 0,
    label "Neutral", confidence ≤30, and say so in the rationale.`;
 
-    const aiResp = await fetch(
-      `${(await import("@/lib/server/ai-gateway")).aiGateway()?.baseURL}/chat/completions`,
-      {
-        method: "POST",
-        headers: {
-          Authorization: `Bearer ${LOVABLE_API_KEY}`,
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          model: "google/gemini-3-flash-preview",
+    const aiResp = await (await import("@/lib/server/ai-gateway")).aiChat(aiKey, {
           messages: [
             {
               role: "system",
@@ -331,9 +322,7 @@ the CIP token price or sentiment. Be concrete; no fluff.
               },
             },
           ],
-        }),
-      },
-    );
+        });
 
     if (!aiResp.ok) {
       if (aiResp.status === 429)

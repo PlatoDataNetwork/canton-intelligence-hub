@@ -1,6 +1,6 @@
 // @ts-nocheck
 // Returns 6 predefined research questions for a given ticker.
-// Uses Lovable AI Gateway with structured tool calling for reliable JSON.
+// Uses OpenAI with structured tool calling for reliable JSON.
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -65,8 +65,8 @@ const handler = async (req: Request): Promise<Response> => {
       });
     }
 
-    const LOVABLE_API_KEY = (await import("@/lib/server/ai-gateway")).aiGateway()?.apiKey;
-    if (!LOVABLE_API_KEY) throw new Error("LOVABLE_API_KEY is not configured");
+    const aiKey = (await import("@/lib/server/ai-gateway")).aiGateway()?.apiKey;
+    if (!aiKey) throw new Error("OPENAI_API_KEY is not configured");
 
     const ctx = [
       `Ticker: ${ticker}`,
@@ -76,16 +76,7 @@ const handler = async (req: Request): Promise<Response> => {
       .filter(Boolean)
       .join("\n");
 
-    const aiResponse = await fetch(
-      `${(await import("@/lib/server/ai-gateway")).aiGateway()?.baseURL}/chat/completions`,
-      {
-        method: "POST",
-        headers: {
-          Authorization: `Bearer ${LOVABLE_API_KEY}`,
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          model: "google/gemini-3-flash-preview",
+    const aiResponse = await (await import("@/lib/server/ai-gateway")).aiChat(aiKey, {
           messages: [
             {
               role: "system",
@@ -141,9 +132,7 @@ const handler = async (req: Request): Promise<Response> => {
             type: "function",
             function: { name: "return_questions" },
           },
-        }),
-      },
-    );
+        });
 
     if (!aiResponse.ok) {
       if (aiResponse.status === 429) {

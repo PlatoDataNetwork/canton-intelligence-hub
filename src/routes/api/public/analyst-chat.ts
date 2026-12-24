@@ -23,7 +23,7 @@ export const Route = createFileRoute("/api/public/analyst-chat")({
         const apiKey = (await import("@/lib/server/ai-gateway")).aiGateway()?.apiKey;
         if (!apiKey) return Response.json({ error: "The analyst is not configured." }, { status: 500 });
         const { searchKnowledge, docToText, ecosystemStats, getProject } = await import("@/lib/analyst/search");
-        const { createResponsesCall, LOVABLE_AI_GATEWAY, RESEARCH_MODEL } = await import("@/research/responses.ts");
+        const { createResponsesCall, RESEARCH_MODEL } = await import("@/research/responses.ts");
         const { page } = parsed.data;
         const raw = parsed.data.messages;
         const lastTurn = raw[raw.length - 1];
@@ -48,7 +48,7 @@ export const Route = createFileRoute("/api/public/analyst-chat")({
         try {
           const { result } = createResponsesCall(
             request,
-            { baseURL: (await import("@/lib/server/ai-gateway")).aiGateway()?.baseURL ?? LOVABLE_AI_GATEWAY, apiKey, model: RESEARCH_MODEL },
+            { apiKey, model: RESEARCH_MODEL },
             messages,
             `${PERSONA}\n\n${context}`,
           );
