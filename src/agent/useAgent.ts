@@ -86,7 +86,7 @@ export function useAgent(focus?: Focus | null, persist = false) {
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(
             persist
-              ? { ...(convo.current ? { conversation_id: convo.current } : {}), message: q }
+              ? { ...(convo.current ? { conversation_id: convo.current } : {}), message: q, history: history.slice(0, -1).slice(-11).map(({ role, content }) => ({ role, content })) }
               : {
                   messages: history.map(({ role, content }) => ({ role, content })),
                   ...(focus ? { focus } : {}),

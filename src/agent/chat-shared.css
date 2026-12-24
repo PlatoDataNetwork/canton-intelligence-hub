@@ -1,0 +1,11 @@
+/* Chat fixes shared by every sister site; keep this file identical on all of them. Painted with the site's own tokens. */
+
+/* The /ask page: the chat keeps the full height of its row and scrolls inside; related stories follow below on narrow screens. */
+.owa-page .owa-body { grid-template-rows: max(100%, 420px); grid-auto-rows: auto; overflow-y: auto; }
+
+/* Tables in answers */
+.owa-a .owa-table { overflow-x: auto; margin: 0 0 12px; border: 1px solid var(--s-line); border-radius: 10px; }
+.owa-a .owa-table table { width: 100%; border-collapse: collapse; font-size: 13px; line-height: 1.5; }
+.owa-a .owa-table th, .owa-a .owa-table td { min-width: 110px; padding: 8px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--s-line); overflow-wrap: break-word; }
+.owa-a .owa-table th { color: var(--s-ink2); font-weight: 600; }
+.owa-a .owa-table tr:last-child td { border-bottom: 0; }
