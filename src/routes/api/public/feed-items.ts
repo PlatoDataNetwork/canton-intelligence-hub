@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { createClient } from "@supabase/supabase-js";
 import sources from "@/research/feed-sources.json";
 import { githubPool } from "@/research/github-policy";
-import { CORS, apiError, apiJson } from "@/lib/public-api/core";
+import { CORS, HOME, apiError, apiJson } from "@/lib/public-api/core";
 import { parseFeedPage, feedPage, feedCacheKey, FEED_CACHE_CONTROL } from "@/lib/public-api/feed-page";
 import { isPublishedSignal } from "@/lib/feed-publication";
 import { runInBackground } from "@/lib/server/background";
@@ -32,10 +32,19 @@ export const Route = createFileRoute("/api/public/feed-items")({
           const hit = await edge?.match(edgeKey).catch(() => undefined);
           if (hit) return new Response(hit.body, { status: 200, headers: { ...CORS, ...headers, "Content-Type": "application/json; charset=utf-8" } });
 
+          // The whole archive takes longer to read than the public database role allows, so hosts without
+          // the privileged key take it from the main host, which also keeps a cached copy.
+          const serviceKey = process.env["SUPABASE_SERVICE_ROLE_KEY"];
+          if (!serviceKey) {
+            const main = await fetch(`${HOME}/api/public/feed-items${new URL(request.url).search}`, { signal: AbortSignal.any([request.signal, AbortSignal.timeout(50000)]) }).catch(() => null);
+            if (main?.ok) return new Response(main.body, { status: 200, headers: { ...CORS, ...headers, "Content-Type": "application/json; charset=utf-8" } });
+          }
+          const readKey = serviceKey || key;
+
           // One database JSON result replaces dozens of offset pages and rewrite lookups.
           // Stream it to the browser instead of retaining the whole archive in Worker memory.
-          const upstreamHeaders = new Headers({ "Content-Type": "application/json", apikey: key });
-          if (!key.startsWith("sb_")) upstreamHeaders.set("Authorization", `Bearer ${key}`);
+          const upstreamHeaders = new Headers({ "Content-Type": "application/json", apikey: readKey });
+          if (!readKey.startsWith("sb_")) upstreamHeaders.set("Authorization", `Bearer ${readKey}`);
           let upstream: Response;
           try {
             upstream = await fetch(`${url.replace(/\/$/, "")}/rest/v1/rpc/${compactArchive ? "feed_archive_compact" : "feed_archive"}`, {
