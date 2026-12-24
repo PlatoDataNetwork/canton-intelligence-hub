@@ -13,6 +13,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "public/canton/research/spotlights.json"
 spec = importlib.util.spec_from_file_location("cs", ROOT / "scripts/showcase-summary.py")
 cs = importlib.util.module_from_spec(spec); spec.loader.exec_module(cs)
+from openai_call import ask
 
 BATCH = 12
 WORKERS = 4
@@ -27,7 +28,7 @@ def compress(items):
         "ellipsis, no quotes. End with a period. Output one line per number in the form 'N. <sentence>' "
         "and nothing else.\n\n" + lines
     )
-    raw = cs.call_ai(prompt)
+    raw = ask(prompt)
     got = {}
     for line in raw.splitlines():
         m = re.match(r"^\s*(\d+)\s*[.:]\s*(.+)$", line.strip())

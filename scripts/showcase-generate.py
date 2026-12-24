@@ -8,8 +8,7 @@ Then run scripts/spotlight-links.py to add the Company links block.
 """
 import json, sys, html, re, os
 from concurrent.futures import ThreadPoolExecutor
-sys.path.insert(0, "/tmp")
-from lovable_ai import call_ai_json
+from openai_call import ask
 
 REG = "public/canton/data/registry.json"; SITES = "public/canton/data/sites.json"
 IDX = "public/canton/research/spotlights.json"; DIR = "public/canton/research/spotlights"
@@ -44,8 +43,7 @@ def clean(h, urls):
 
 def build(p, site):
     data, urls = ctx(p, site)
-    j = call_ai_json(PROMPT.format(name=p["name"], urls=json.dumps(urls), data=json.dumps(data)[:9000]),
-                     model="google/gemini-2.5-flash")
+    j = ask(PROMPT.format(name=p["name"], urls=json.dumps(urls), data=json.dumps(data)[:9000]), as_json=True)
     if isinstance(j, str): j = json.loads(j)
     n = html.escape(p["name"])
     intro = clean(j["intro"], urls)

@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Give every Registry project with no category (or 'Other') the existing category that best fits,
 using its tagline, roles and Showcase summary. Writes categories in place; re-run after imports."""
-import json, re, sys, importlib.util, concurrent.futures as cf
+import json, re, sys, concurrent.futures as cf
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 F = ROOT / 'public/canton/data/registry.json'
-spec = importlib.util.spec_from_file_location('ss', ROOT / 'scripts/showcase-summary.py'); ss = importlib.util.module_from_spec(spec); spec.loader.exec_module(ss)
+from openai_call import ask
 raw = F.read_text(); R = json.loads(raw)
 spots = {x['pid']: x for x in json.loads((ROOT / 'public/canton/research/spotlights.json').read_text())}
 CATS = sorted({c for p in R['projects'] for c in (p.get('categories') or [])} - {'Other'})
@@ -17,7 +17,7 @@ def run(batch):
     prompt = ("Classify each Canton Network company into exactly ONE category from this list, choosing the best fit:\n" + "\n".join(CATS) +
       "\n\nOutput one line per number as 'N. <category>' using the exact category text, nothing else.\n\n" + "\n".join(f"{i+1}. {desc(p)}" for i, p in enumerate(batch)))
     out = {}
-    for line in ss.call_ai(prompt).splitlines():
+    for line in ask(prompt).splitlines():
         m = re.match(r'\s*(\d+)\.\s*(.+?)\s*$', line)
         if m and m.group(2) in CATS: out[batch[int(m.group(1)) - 1]['id']] = m.group(2)
     return out

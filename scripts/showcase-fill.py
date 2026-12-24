@@ -14,6 +14,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "public/canton/research/spotlights.json"
 spec = importlib.util.spec_from_file_location("cs", ROOT / "scripts/showcase-summary.py")
 cs = importlib.util.module_from_spec(spec); spec.loader.exec_module(cs)
+from openai_call import ask
 
 SUB_MIN, SUB_MAX = 66, 76          # two full lines at the card width the site shows
 SUM_MIN, SUM_MAX = 128, 142        # three full lines at that same width
@@ -59,7 +60,7 @@ def valid_sum(s, src):
 def compress(items):
     """items: list of (idx, desc). Returns {idx: (sub, summary)}."""
     body = "\n".join(f"{n + 1}. {d}" for n, (idx, d) in enumerate(items))
-    raw = cs.call_ai(PROMPT + body)
+    raw = ask(PROMPT + body)
     got = {}
     for line in raw.splitlines():
         m = re.match(r"^\s*(\d+)\s*[.:]\s*(HEADLINE|SUBTEXT)\s*:\s*(.+)$", line.strip(), re.I)
