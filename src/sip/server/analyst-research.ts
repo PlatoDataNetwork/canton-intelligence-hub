@@ -1,36 +1,13 @@
 // @ts-nocheck
-import { analystSymbolFor } from "./allowed-symbols";
+import { citationList, stockBriefHandler, type StockBrief } from "./stock-brief";
 // Real-time AI sentiment brief for a single ticker shown on /sentiment.
-// Cache-first: serves from `analyst_research_cache` (refreshed daily by
-// `analyst-research-refresh`) so the overlay returns instantly. On a cache
-// miss (or `force: true`) it regenerates: TwelveData live quote → Perplexity
-// sonar-pro grounded search → OpenAI tool-call structuring.
-const corsHeaders = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers":
-    "authorization, x-client-info, apikey, content-type, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version",
-};
-
-const json = (body: unknown, status = 200) =>
-  new Response(JSON.stringify(body), {
-    status,
-    headers: { ...corsHeaders, "Content-Type": "application/json" },
-  });
-
-interface Payload {
-  ticker: string;
-  name?: string;
-  exchange?: string;
-  ySymbol?: string;
-  force?: boolean;
-}
-
+// Live quote → sourced web search → structured brief. Reuse and limits are in stock-brief.ts.
 const RESEARCH_TOOL = {
   type: "function" as const,
   function: {
     name: "submit_research",
     description:
-      "Return a concise structured real-time research brief for a single asset, grounded in the cited Perplexity sources and live quote.",
+      "Return a concise structured real-time research brief for a single asset, grounded in the cited web sources and live quote.",
     parameters: {
       type: "object",
       properties: {
@@ -60,7 +37,7 @@ const RESEARCH_TOOL = {
             required: ["headline", "source", "date", "url"],
             additionalProperties: false,
           },
-          description: "Pull strictly from the Perplexity citations. Prefer items dated within the last 14 days.",
+          description: "Pull strictly from the web citations. Prefer items dated within the last 14 days.",
         },
         outlook: { type: "string", enum: ["bullish", "neutral", "bearish"] },
         confidence: { type: "string", enum: ["low", "medium", "high"] },
@@ -132,7 +109,7 @@ async function fetchLiveQuote(symbol: string): Promise<LiveQuote | null> {
   }
 }
 
-async function runPerplexity(
+async function searchTheWeb(
   apiKey: string,
   ticker: string,
   name: string,
@@ -156,35 +133,8 @@ Provide a real-time market sentiment briefing. Required:
 
 Return concrete dated facts, not generic background.`;
 
-  const r = await fetch("https://api.perplexity.ai/chat/completions", {
-    method: "POST",
-    headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
-    body: JSON.stringify({
-      model: "sonar-pro",
-      messages: [
-        { role: "system", content: sys },
-        { role: "user", content: user },
-      ],
-      search_recency_filter: "week",
-      temperature: 0.1,
-    }),
-  });
-  if (!r.ok) {
-    const txt = await r.text();
-    throw new Error(`Perplexity error [${r.status}]: ${txt}`);
-  }
-  const data = await r.json();
-  return {
-    content: data?.choices?.[0]?.message?.content ?? "",
-    citations: Array.isArray(data?.citations) ? data.citations : [],
-  };
-}
-
-interface GenerateResult {
-  research: Record<string, unknown>;
-  quote: LiveQuote | null;
-  sources: string[];
-  fetchedAt: string;
+  const { webResearch } = await import("@/lib/server/ai-gateway");
+  return webResearch(apiKey, { instructions: sys, input: user, maxSearches: 4 });
 }
 
 async function generateResearch(
@@ -193,16 +143,15 @@ async function generateResearch(
   exchange: string,
   ySymbol: string | undefined,
   aiKey: string,
-  pplxKey: string,
-): Promise<GenerateResult> {
+): Promise<StockBrief> {
   const quote = await fetchLiveQuote(ySymbol ?? ticker);
-  const out = await runPerplexity(pplxKey, ticker, name, exchange, quote);
+  const out = await searchTheWeb(aiKey, ticker, name, exchange, quote);
 
   const nowIso = new Date().toISOString();
-  const sys = `You are a rigorous real-time market research analyst. Convert the live quote and Perplexity research into a structured brief by calling submit_research.
+  const sys = `You are a rigorous real-time market research analyst. Convert the live quote and web research into a structured brief by calling submit_research.
 
 Hard rules:
-- Use ONLY facts present in the live quote and Perplexity research/citations. Never invent URLs, prices, or quotes.
+- Use ONLY facts present in the live quote and web research/citations. Never invent URLs, prices, or quotes.
 - Every keyFactor and the summary must reference a specific date or number from the inputs.
 - Prefer information dated within the last 7 days.
 - recentNews items must come strictly from the provided citations.
@@ -214,11 +163,11 @@ Today (UTC): ${nowIso}
 --- LIVE QUOTE (TwelveData) ---
 ${quote ? JSON.stringify(quote, null, 2) : "(no live quote available)"}
 
---- PERPLEXITY RESEARCH (last 7 days, grounded) ---
+--- WEB RESEARCH (last 7 days, grounded) ---
 ${out.content}
 
---- PERPLEXITY CITATIONS ---
-${out.citations.map((u, i) => `[${i + 1}] ${u}`).join("\n") || "(none)"}
+--- WEB CITATIONS ---
+${citationList(out)}
 
 Now call submit_research.`;
 
@@ -243,95 +192,5 @@ Now call submit_research.`;
   return { research: parsed, quote, sources: out.citations, fetchedAt: nowIso };
 }
 
-async function readCache(ticker: string): Promise<GenerateResult | null> {
-  const url = process.env["SUPABASE_URL"];
-  const key = process.env["SUPABASE_SERVICE_ROLE_KEY"] ?? process.env["SUPABASE_ANON_KEY"];
-  if (!url || !key) return null;
-  try {
-    const r = await fetch(
-      `${url}/rest/v1/analyst_research_cache?ticker=eq.${encodeURIComponent(ticker)}&select=research,quote,sources,fetched_at`,
-      { headers: { apikey: key, Authorization: `Bearer ${key}` } },
-    );
-    if (!r.ok) return null;
-    const rows = await r.json();
-    if (!Array.isArray(rows) || rows.length === 0) return null;
-    const row = rows[0];
-    return {
-      research: row.research ?? {},
-      quote: row.quote ?? null,
-      sources: Array.isArray(row.sources) ? row.sources : [],
-      fetchedAt: row.fetched_at,
-    };
-  } catch { return null; }
-}
-
-async function writeCache(
-  ticker: string,
-  name: string,
-  exchange: string,
-  result: GenerateResult,
-): Promise<void> {
-  const url = process.env["SUPABASE_URL"];
-  const key = process.env["SUPABASE_SERVICE_ROLE_KEY"];
-  if (!url || !key) return;
-  try {
-    await fetch(`${url}/rest/v1/analyst_research_cache?on_conflict=ticker`, {
-      method: "POST",
-      headers: {
-        apikey: key,
-        Authorization: `Bearer ${key}`,
-        "Content-Type": "application/json",
-        Prefer: "resolution=merge-duplicates,return=minimal",
-      },
-      body: JSON.stringify({
-        ticker,
-        name,
-        exchange,
-        research: result.research,
-        quote: result.quote,
-        sources: result.sources,
-        fetched_at: result.fetchedAt,
-        updated_at: new Date().toISOString(),
-      }),
-    });
-  } catch { /* ignore */ }
-}
-
-const handler = async (req: Request): Promise<Response> => {
-  if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
-  try {
-    const body = (await req.json()) as Payload;
-    const known = typeof body?.ticker === "string" ? analystSymbolFor(body.ticker.trim()) : undefined;
-    if (!known) return json({ error: "unsupported ticker" }, 400);
-    // Use the server's own symbol details; never trust caller-supplied quote symbols.
-    const { ticker, name, exchange, ySymbol } = known;
-    const force = body.force === true;
-
-    // Serve from cache by default — much faster than re-running Perplexity + AI.
-    if (!force) {
-      const cached = await readCache(ticker);
-      if (cached) return json({ ...cached, cached: true });
-    }
-
-    const aiKey = (await import("@/lib/server/ai-gateway")).aiGateway()?.apiKey;
-    if (!aiKey) return json({ error: "OPENAI_API_KEY not configured" }, 500);
-    const pplxKey = process.env["PERPLEXITY_API_KEY"];
-    if (!pplxKey) return json({ error: "PERPLEXITY_API_KEY not configured" }, 500);
-
-    let result: GenerateResult;
-    try {
-      result = await generateResearch(ticker, name ?? ticker, exchange ?? "", ySymbol, aiKey, pplxKey);
-    } catch (e) {
-      // On failure, fall back to any stale cache.
-      const stale = await readCache(ticker);
-      if (stale) return json({ ...stale, cached: true, stale: true });
-      return json({ error: e instanceof Error ? e.message : String(e) }, 502);
-    }
-
-    await writeCache(ticker, name ?? ticker, exchange ?? "", result);
-    return json({ ...result, cached: false });
-  } catch (err) {
-    return json({ error: err instanceof Error ? err.message : String(err) }, 500);
-  }
-};
-export default handler;
+export default stockBriefHandler("analyst_research_cache", "research", (s, aiKey) =>
+  generateResearch(s.ticker, s.name, s.exchange ?? "", s.ySymbol, aiKey));

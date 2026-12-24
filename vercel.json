@@ -25,6 +25,10 @@
       "destination": "https://project--0010867a-6723-40dc-979c-6835a3042bf7.lovable.app/api/public/sip/community-feed"
     },
     {
+      "source": "/api/public/sip/equity-brief-daily",
+      "destination": "https://project--0010867a-6723-40dc-979c-6835a3042bf7.lovable.app/api/public/sip/equity-brief-daily"
+    },
+    {
       "source": "/api/public/sip/youtube-feed",
       "destination": "https://project--0010867a-6723-40dc-979c-6835a3042bf7.lovable.app/api/public/sip/youtube-feed"
     },

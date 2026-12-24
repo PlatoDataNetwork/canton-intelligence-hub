@@ -2,6 +2,8 @@
 // article-summary — fetches the linked article, strips HTML, and asks
 // OpenAI for a tight summary + CIP-flavored analysis. Used by the
 // "Ask CIP" drawer on /feed and /community.
+import { assertPublicHost, fetchPublicPage } from "./safe-host";
+
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers":
@@ -57,42 +59,6 @@ const extractTitle = (html: string): string => {
   return "";
 };
 
-// SSRF guard: validate a user-supplied URL before server-side fetch.
-// Rejects non-http(s) schemes and hostnames that resolve to private,
-// loopback, link-local, or otherwise reserved IP ranges.
-const PRIVATE_HOST_PATTERNS: RegExp[] = [
-  /^localhost$/i,
-  /\.localhost$/i,
-  /^ip6-\w+$/i,
-];
-
-const isPrivateIPv4 = (ip: string): boolean => {
-  const parts = ip.split(".").map((n) => Number(n));
-  if (parts.length !== 4 || parts.some((n) => !Number.isInteger(n) || n < 0 || n > 255)) return false;
-  const [a, b] = parts;
-  if (a === 10) return true;
-  if (a === 127) return true;
-  if (a === 0) return true;
-  if (a === 169 && b === 254) return true;
-  if (a === 172 && b >= 16 && b <= 31) return true;
-  if (a === 192 && b === 168) return true;
-  if (a === 100 && b >= 64 && b <= 127) return true; // CGNAT
-  if (a >= 224) return true; // multicast / reserved
-  return false;
-};
-
-const isPrivateIPv6 = (ip: string): boolean => {
-  const lower = ip.toLowerCase().replace(/^\[|\]$/g, "");
-  if (lower === "::1" || lower === "::") return true;
-  if (lower.startsWith("fc") || lower.startsWith("fd")) return true; // ULA
-  if (lower.startsWith("fe80")) return true; // link-local
-  if (lower.startsWith("::ffff:")) {
-    const v4 = lower.slice(7);
-    if (/^\d+\.\d+\.\d+\.\d+$/.test(v4)) return isPrivateIPv4(v4);
-  }
-  return false;
-};
-
 async function isKnownArticle(url: string): Promise<boolean> {
   const base = (process.env["SUPABASE_URL"] ?? import.meta.env["VITE_SUPABASE_URL"])?.replace(/\/+$/, "");
   const key = process.env["SUPABASE_ANON_KEY"] ?? import.meta.env["VITE_SUPABASE_PUBLISHABLE_KEY"];
@@ -114,36 +80,9 @@ async function assertSafeUrl(raw: string): Promise<URL> {
   } catch {
     throw new Error("invalid url");
   }
-  if (u.protocol !== "http:" && u.protocol !== "https:") {
-    throw new Error("only http(s) urls are allowed");
-  }
-  const host = u.hostname;
-  if (!host) throw new Error("invalid host");
-  if (PRIVATE_HOST_PATTERNS.some((re) => re.test(host))) {
-    throw new Error("blocked host");
-  }
-  // Literal IPs are never valid article sources.
-  if (/^\d+\.\d+\.\d+\.\d+$/.test(host) || host.includes(":") || host.startsWith("[")) throw new Error("blocked ip");
   // Only fetch articles that already appear in the app's own feeds.
   if (!(await isKnownArticle(u.toString()) || await isKnownArticle(raw))) throw new Error("unknown article");
-  if (/^\d+\.\d+\.\d+\.\d+$/.test(host)) {
-    if (isPrivateIPv4(host)) throw new Error("blocked ip");
-  } else if (host.includes(":")) {
-    if (isPrivateIPv6(host)) throw new Error("blocked ip");
-  } else {
-    // Resolve DNS and reject if any answer is private.
-    try {
-      const records = await Promise.resolve([] as string[]).catch(() => [] as string[]);
-      const records6 = await Promise.resolve([] as string[]).catch(() => [] as string[]);
-      for (const ip of records) if (isPrivateIPv4(ip)) throw new Error("blocked ip");
-      for (const ip of records6) if (isPrivateIPv6(ip)) throw new Error("blocked ip");
-      if (records.length === 0 && records6.length === 0) {
-        throw new Error("host not resolvable");
-      }
-    } catch (e) {
-      throw e instanceof Error ? e : new Error("dns error");
-    }
-  }
+  await assertPublicHost(u);
   return u;
 }
 
@@ -174,14 +113,10 @@ const handler = async (req: Request): Promise<Response> => {
     let articleText = "";
     let extractedTitle = "";
     try {
-      const r = await fetch(safeUrl.toString(), {
-        headers: {
-          "User-Agent":
-            "Mozilla/5.0 (compatible; SIPBot/1.0; +https://saylorindexprotocol.com)",
-          Accept: "text/html,application/xhtml+xml",
-        },
-        redirect: "manual",
-        signal: AbortSignal.timeout(10_000),
+      const r = await fetchPublicPage(safeUrl, {
+        "User-Agent":
+          "Mozilla/5.0 (compatible; SIPBot/1.0; +https://saylorindexprotocol.com)",
+        Accept: "text/html,application/xhtml+xml",
       });
       if (r.ok) {
         const html = await r.text();

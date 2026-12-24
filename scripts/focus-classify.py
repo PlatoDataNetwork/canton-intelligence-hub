@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Assign each registry project a one-word industry focus (e.g. Lending) via Lovable AI.
 Writes public/canton/data/focus.json {id: word}. Re-run after registry refresh; existing ids are kept."""
-import json, os, sys, urllib.request, concurrent.futures as cf
+import json, os, sys, concurrent.futures as cf
+from openai_call import ask
 REG = "public/canton/data/registry.json"; OUT = "public/canton/data/focus.json"
 reg = json.load(open(REG))["projects"]
 done = json.load(open(OUT)) if os.path.exists(OUT) and "--all" not in sys.argv else {}
@@ -16,12 +17,7 @@ SYS = ("You label companies in the Canton Network ecosystem with ONE word naming
        "Reuse the same word for similar companies. Each word must be a single capitalized word, no spaces. "
        'Reply ONLY JSON: {"<id>": "<Word>", ...}')
 def run(batch):
-    body = {"model": "google/gemini-3.8-flash", "messages": [{"role": "system", "content": SYS},
-            {"role": "user", "content": "\n".join(blurb(p) for p in batch)}], "response_format": {"type": "json_object"}}
-    req = urllib.request.Request("https://ai.gateway.lovable.dev/v1/chat/completions", json.dumps(body).encode(),
-        {"Authorization": "Bearer " + os.environ["LOVABLE_API_KEY"], "Content-Type": "application/json"})
-    r = json.load(urllib.request.urlopen(req, timeout=120))
-    return json.loads(r["choices"][0]["message"]["content"])
+    return ask("Write the JSON for:\n" + "\n".join(blurb(p) for p in batch), SYS, as_json=True)
 batches = [todo[i:i+25] for i in range(0, len(todo), 25)]
 with cf.ThreadPoolExecutor(6) as ex:
     for res in ex.map(run, batches):

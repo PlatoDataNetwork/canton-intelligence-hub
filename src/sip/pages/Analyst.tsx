@@ -108,14 +108,7 @@ const Analyst = () => {
     setResearchFetchedAt(null);
     setResearchSources([]);
     supabase.functions
-      .invoke("analyst-research", {
-        body: {
-          ticker: researchSymbol.ticker,
-          name: researchSymbol.name,
-          exchange: researchSymbol.exchange,
-          ySymbol: researchSymbol.ySymbol,
-        },
-      })
+      .invoke(`analyst-research?ticker=${encodeURIComponent(researchSymbol.ticker)}`, { method: "GET" })
       .then(({ data, error }) => {
         if (cancelled) return;
         if (error) throw error;
@@ -144,14 +137,7 @@ const Analyst = () => {
     setReportFetchedAt(null);
     setReportSources([]);
     supabase.functions
-      .invoke("analyst-deep-research", {
-        body: {
-          ticker: reportSymbol.ticker,
-          name: reportSymbol.name,
-          exchange: reportSymbol.exchange,
-          ySymbol: reportSymbol.ySymbol,
-        },
-      })
+      .invoke(`analyst-deep-research?ticker=${encodeURIComponent(reportSymbol.ticker)}`, { method: "GET" })
       .then(({ data, error }) => {
         if (cancelled) return;
         if (error) throw error;

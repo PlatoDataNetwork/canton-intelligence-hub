@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Write public/canton/data/card-copy.json {id: {blurb, tags[3]}} for Registry cards via Lovable AI.
+"""Write public/canton/data/card-copy.json {id: {blurb, tags[3]}} for Registry cards via OpenAI.
 Blurb fills exactly two card lines (~80-92 chars, ends with a period); tags follow the company's focus. Re-run after registry refresh."""
-import json, os, sys, urllib.request, concurrent.futures as cf
+import json, os, sys, concurrent.futures as cf
+from openai_call import ask
 REG="public/canton/data/registry.json"; OUT="public/canton/data/card-copy.json"; FOC="public/canton/data/focus.json"
 reg=json.load(open(REG))["projects"]; foc=json.load(open(FOC))
 done=json.load(open(OUT)) if os.path.exists(OUT) and "--all" not in sys.argv else {}
@@ -12,9 +13,7 @@ SYS=("For each Canton Network ecosystem company write: blurb = one or two comple
      "ending with a period, plain factual, do not start with the company name; tags = exactly 3 short tags (1-2 words, Title Case) describing "
      "the company's focus area, not repeating the focus word itself. Reply ONLY JSON: {\"<id>\": {\"blurb\": \"...\", \"tags\": [\"..\",\"..\",\"..\"]}}")
 def run(batch):
-    body={"model":"google/gemini-3-flash-preview","messages":[{"role":"system","content":SYS},{"role":"user","content":"\n".join(blurb(p) for p in batch)}],"response_format":{"type":"json_object"}}
-    req=urllib.request.Request("https://ai.gateway.lovable.dev/v1/chat/completions",json.dumps(body).encode(),{"Authorization":"Bearer "+os.environ["LOVABLE_API_KEY"],"Content-Type":"application/json"})
-    try: return json.loads(json.load(urllib.request.urlopen(req,timeout=150))["choices"][0]["message"]["content"])
+    try: return ask("Write the JSON for:\n"+"\n".join(blurb(p) for p in batch),SYS,as_json=True)
     except Exception as e: print("batch failed",e); return {}
 ids={p["id"] for p in reg}
 for _ in range(3):

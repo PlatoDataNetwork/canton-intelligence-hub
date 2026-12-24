@@ -18,9 +18,10 @@ describe("API routes never fall through to website HTML", () => {
     expect((await response?.json()).error.code).toBe("method_not_allowed");
     expect(response?.headers.get("content-type")).not.toContain("text/html");
   });
-  it("preserves registered routes including dynamic proxy paths and V1", () => {
+  it("preserves registered routes including dynamic paths and V1", () => {
     expect(apiBoundary(new Request("https://canton.w3ai.io/api/public/v1/projects/digital-asset"))).toBeNull();
-    expect(apiMethods("/api/public/ai-proxy/chat/completions")).toContain("POST");
+    expect(apiMethods("/api/public/sip/analyst-research")).toContain("POST");
+    expect(apiMethods("/api/public/ai-proxy/chat/completions")).toBeUndefined();
     expect(apiBoundary(new Request("https://canton.w3ai.io/research"))).toBeNull();
     expect(apiBoundary(new Request("https://canton.w3ai.io/api?v=v2"))).toBeNull();
   });

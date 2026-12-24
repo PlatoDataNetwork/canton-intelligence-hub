@@ -110,7 +110,6 @@ import { Route as DashboardSignalsSlugRouteImport } from './routes/_dashboard.si
 import { Route as DashboardSpotlightIndexRouteImport } from './routes/_dashboard.spotlight.index'
 import { Route as DashboardWhitepapersIndexRouteImport } from './routes/_dashboard.whitepapers.index'
 import { Route as ApiPublicIndexRouteImport } from './routes/api/public/index'
-import { Route as ApiPublicAgentProxyRouteImport } from './routes/api/public/agent-proxy'
 import { Route as ApiPublicAgentsRouteImport } from './routes/api/public/agents'
 import { Route as ApiPublicAnalystChatRouteImport } from './routes/api/public/analyst-chat'
 import { Route as ApiPublicAnalyticsHealthRouteImport } from './routes/api/public/analytics-health'
@@ -159,7 +158,6 @@ import { Route as ApiPublicXDataRouteImport } from './routes/api/public/x-data'
 import { Route as ApiPublicXOauthRouteImport } from './routes/api/public/x-oauth'
 import { Route as DashboardCrmCampaignsIdRouteImport } from './routes/_dashboard.crm.campaigns_.$id'
 import { Route as DashboardCrmContactsLoginRouteImport } from './routes/_dashboard.crm.contacts.$login'
-import { Route as ApiPublicAiProxySplatRouteImport } from './routes/api/public/ai-proxy/$'
 import { Route as ApiPublicIntelCollectRouteImport } from './routes/api/public/intel/collect'
 import { Route as ApiPublicIntelDiscoverRouteImport } from './routes/api/public/intel/discover'
 import { Route as ApiPublicIntelProcessRouteImport } from './routes/api/public/intel/process'
@@ -714,11 +712,6 @@ const ApiPublicIndexRoute = ApiPublicIndexRouteImport.update({
   path: '/api/public/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiPublicAgentProxyRoute = ApiPublicAgentProxyRouteImport.update({
-  id: '/api/public/agent-proxy',
-  path: '/api/public/agent-proxy',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const ApiPublicAgentsRoute = ApiPublicAgentsRouteImport.update({
   id: '/api/public/agents',
   path: '/api/public/agents',
@@ -968,11 +961,6 @@ const DashboardCrmContactsLoginRoute =
     path: '/contacts/$login',
     getParentRoute: () => DashboardCrmRoute,
   } as any)
-const ApiPublicAiProxySplatRoute = ApiPublicAiProxySplatRouteImport.update({
-  id: '/api/public/ai-proxy/$',
-  path: '/api/public/ai-proxy/$',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const ApiPublicIntelCollectRoute = ApiPublicIntelCollectRouteImport.update({
   id: '/api/public/intel/collect',
   path: '/api/public/intel/collect',
@@ -1257,7 +1245,6 @@ export interface FileRoutesByFullPath {
   '/network/analytics': typeof DashboardNetworkAnalyticsRoute
   '/signals-v2/$slug': typeof DashboardSignalsV2SlugRoute
   '/signals/$slug': typeof DashboardSignalsSlugRoute
-  '/api/public/agent-proxy': typeof ApiPublicAgentProxyRoute
   '/api/public/agents': typeof ApiPublicAgentsRoute
   '/api/public/analyst-chat': typeof ApiPublicAnalystChatRoute
   '/api/public/analytics-health': typeof ApiPublicAnalyticsHealthRoute
@@ -1318,7 +1305,6 @@ export interface FileRoutesByFullPath {
   '/api/public/': typeof ApiPublicIndexRoute
   '/crm/campaigns/$id': typeof DashboardCrmCampaignsIdRoute
   '/crm/contacts/$login': typeof DashboardCrmContactsLoginRoute
-  '/api/public/ai-proxy/$': typeof ApiPublicAiProxySplatRoute
   '/api/public/intel/collect': typeof ApiPublicIntelCollectRoute
   '/api/public/intel/discover': typeof ApiPublicIntelDiscoverRoute
   '/api/public/intel/process': typeof ApiPublicIntelProcessRoute
@@ -1442,7 +1428,6 @@ export interface FileRoutesByTo {
   '/network/analytics': typeof DashboardNetworkAnalyticsRoute
   '/signals-v2/$slug': typeof DashboardSignalsV2SlugRoute
   '/signals/$slug': typeof DashboardSignalsSlugRoute
-  '/api/public/agent-proxy': typeof ApiPublicAgentProxyRoute
   '/api/public/agents': typeof ApiPublicAgentsRoute
   '/api/public/analyst-chat': typeof ApiPublicAnalystChatRoute
   '/api/public/analytics-health': typeof ApiPublicAnalyticsHealthRoute
@@ -1503,7 +1488,6 @@ export interface FileRoutesByTo {
   '/api/public': typeof ApiPublicIndexRoute
   '/crm/campaigns/$id': typeof DashboardCrmCampaignsIdRoute
   '/crm/contacts/$login': typeof DashboardCrmContactsLoginRoute
-  '/api/public/ai-proxy/$': typeof ApiPublicAiProxySplatRoute
   '/api/public/intel/collect': typeof ApiPublicIntelCollectRoute
   '/api/public/intel/discover': typeof ApiPublicIntelDiscoverRoute
   '/api/public/intel/process': typeof ApiPublicIntelProcessRoute
@@ -1631,7 +1615,6 @@ export interface FileRoutesById {
   '/_dashboard/network/analytics': typeof DashboardNetworkAnalyticsRoute
   '/_dashboard/signals-v2/$slug': typeof DashboardSignalsV2SlugRoute
   '/_dashboard/signals/$slug': typeof DashboardSignalsSlugRoute
-  '/api/public/agent-proxy': typeof ApiPublicAgentProxyRoute
   '/api/public/agents': typeof ApiPublicAgentsRoute
   '/api/public/analyst-chat': typeof ApiPublicAnalystChatRoute
   '/api/public/analytics-health': typeof ApiPublicAnalyticsHealthRoute
@@ -1692,7 +1675,6 @@ export interface FileRoutesById {
   '/api/public/': typeof ApiPublicIndexRoute
   '/_dashboard/crm/campaigns_/$id': typeof DashboardCrmCampaignsIdRoute
   '/_dashboard/crm/contacts/$login': typeof DashboardCrmContactsLoginRoute
-  '/api/public/ai-proxy/$': typeof ApiPublicAiProxySplatRoute
   '/api/public/intel/collect': typeof ApiPublicIntelCollectRoute
   '/api/public/intel/discover': typeof ApiPublicIntelDiscoverRoute
   '/api/public/intel/process': typeof ApiPublicIntelProcessRoute
@@ -1820,7 +1802,6 @@ export interface FileRouteTypes {
     | '/network/analytics'
     | '/signals-v2/$slug'
     | '/signals/$slug'
-    | '/api/public/agent-proxy'
     | '/api/public/agents'
     | '/api/public/analyst-chat'
     | '/api/public/analytics-health'
@@ -1881,7 +1862,6 @@ export interface FileRouteTypes {
     | '/api/public/'
     | '/crm/campaigns/$id'
     | '/crm/contacts/$login'
-    | '/api/public/ai-proxy/$'
     | '/api/public/intel/collect'
     | '/api/public/intel/discover'
     | '/api/public/intel/process'
@@ -2005,7 +1985,6 @@ export interface FileRouteTypes {
     | '/network/analytics'
     | '/signals-v2/$slug'
     | '/signals/$slug'
-    | '/api/public/agent-proxy'
     | '/api/public/agents'
     | '/api/public/analyst-chat'
     | '/api/public/analytics-health'
@@ -2066,7 +2045,6 @@ export interface FileRouteTypes {
     | '/api/public'
     | '/crm/campaigns/$id'
     | '/crm/contacts/$login'
-    | '/api/public/ai-proxy/$'
     | '/api/public/intel/collect'
     | '/api/public/intel/discover'
     | '/api/public/intel/process'
@@ -2193,7 +2171,6 @@ export interface FileRouteTypes {
     | '/_dashboard/network/analytics'
     | '/_dashboard/signals-v2/$slug'
     | '/_dashboard/signals/$slug'
-    | '/api/public/agent-proxy'
     | '/api/public/agents'
     | '/api/public/analyst-chat'
     | '/api/public/analytics-health'
@@ -2254,7 +2231,6 @@ export interface FileRouteTypes {
     | '/api/public/'
     | '/_dashboard/crm/campaigns_/$id'
     | '/_dashboard/crm/contacts/$login'
-    | '/api/public/ai-proxy/$'
     | '/api/public/intel/collect'
     | '/api/public/intel/discover'
     | '/api/public/intel/process'
@@ -2328,7 +2304,6 @@ export interface RootRouteChildren {
   RewardsSubmitRoute: typeof RewardsSubmitRoute
   VideoVideoIdRoute: typeof VideoVideoIdRoute
   AppIndexRoute: typeof AppIndexRoute
-  ApiPublicAgentProxyRoute: typeof ApiPublicAgentProxyRoute
   ApiPublicAgentsRoute: typeof ApiPublicAgentsRoute
   ApiPublicAnalystChatRoute: typeof ApiPublicAnalystChatRoute
   ApiPublicAnalyticsHealthRoute: typeof ApiPublicAnalyticsHealthRoute
@@ -2376,7 +2351,6 @@ export interface RootRouteChildren {
   ApiPublicXDataRoute: typeof ApiPublicXDataRoute
   ApiPublicXOauthRoute: typeof ApiPublicXOauthRoute
   ApiPublicIndexRoute: typeof ApiPublicIndexRoute
-  ApiPublicAiProxySplatRoute: typeof ApiPublicAiProxySplatRoute
   ApiPublicIntelCollectRoute: typeof ApiPublicIntelCollectRoute
   ApiPublicIntelDiscoverRoute: typeof ApiPublicIntelDiscoverRoute
   ApiPublicIntelProcessRoute: typeof ApiPublicIntelProcessRoute
@@ -3123,13 +3097,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/public/agent-proxy': {
-      id: '/api/public/agent-proxy'
-      path: '/api/public/agent-proxy'
-      fullPath: '/api/public/agent-proxy'
-      preLoaderRoute: typeof ApiPublicAgentProxyRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/api/public/agents': {
       id: '/api/public/agents'
       path: '/api/public/agents'
@@ -3465,13 +3432,6 @@ declare module '@tanstack/react-router' {
       fullPath: '/crm/contacts/$login'
       preLoaderRoute: typeof DashboardCrmContactsLoginRouteImport
       parentRoute: typeof DashboardCrmRoute
-    }
-    '/api/public/ai-proxy/$': {
-      id: '/api/public/ai-proxy/$'
-      path: '/api/public/ai-proxy/$'
-      fullPath: '/api/public/ai-proxy/$'
-      preLoaderRoute: typeof ApiPublicAiProxySplatRouteImport
-      parentRoute: typeof rootRouteImport
     }
     '/api/public/intel/collect': {
       id: '/api/public/intel/collect'
@@ -3922,7 +3882,6 @@ const rootRouteChildren: RootRouteChildren = {
   RewardsSubmitRoute: RewardsSubmitRoute,
   VideoVideoIdRoute: VideoVideoIdRoute,
   AppIndexRoute: AppIndexRoute,
-  ApiPublicAgentProxyRoute: ApiPublicAgentProxyRoute,
   ApiPublicAgentsRoute: ApiPublicAgentsRoute,
   ApiPublicAnalystChatRoute: ApiPublicAnalystChatRoute,
   ApiPublicAnalyticsHealthRoute: ApiPublicAnalyticsHealthRoute,
@@ -3970,7 +3929,6 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicXDataRoute: ApiPublicXDataRoute,
   ApiPublicXOauthRoute: ApiPublicXOauthRoute,
   ApiPublicIndexRoute: ApiPublicIndexRoute,
-  ApiPublicAiProxySplatRoute: ApiPublicAiProxySplatRoute,
   ApiPublicIntelCollectRoute: ApiPublicIntelCollectRoute,
   ApiPublicIntelDiscoverRoute: ApiPublicIntelDiscoverRoute,
   ApiPublicIntelProcessRoute: ApiPublicIntelProcessRoute,

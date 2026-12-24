@@ -5,14 +5,13 @@ read in three card lines without an ellipsis (`summary`).
 
 Run after regenerating spotlights.json:  python3 scripts/showcase-summary.py
 """
-import json, os, re, sys, threading, urllib.request
+import json, os, re, sys, threading
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from openai_call import ask
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "public/canton/research/spotlights.json"
-GATEWAY = "https://ai.gateway.lovable.dev/v1/responses"
-MODEL = "openai/gpt-6-astra"
 LIMIT = 116          # widest text that still fits three card lines at the narrowest card
 BATCH = 20
 WORKERS = 4
@@ -65,24 +64,6 @@ def hard_fit(text, limit=LIMIT):
                 cands.append(out.rstrip(".") + ".")
     return max(cands, key=len) if cands else None
 
-def call_ai(prompt):
-    key = os.environ["LOVABLE_API_KEY"]
-    body = {"model": MODEL, "input": prompt, "stream": False, "max_output_tokens": 6000}
-    req = urllib.request.Request(GATEWAY, data=json.dumps(body).encode(),
-        headers={"Content-Type": "application/json", "Authorization": f"Bearer {key}", "Lovable-API-Key": key},
-        method="POST")
-    with urllib.request.urlopen(req, timeout=300) as r:
-        j = json.load(r)
-    if j.get("status") != "completed":
-        raise RuntimeError(f"gateway status {j.get('status')} {j.get('error')}")
-    out = []
-    for it in j.get("output", []):
-        if it.get("type") == "message":
-            for c in it.get("content", []):
-                if c.get("type") == "output_text":
-                    out.append(c.get("text", ""))
-    return "\n".join(out)
-
 INSTRUCTIONS = (
     "You compress company descriptions for a card layout. For each numbered description write ONE "
     f"complete sentence of at most {LIMIT} characters that keeps the most important facts. "
@@ -93,7 +74,7 @@ INSTRUCTIONS = (
 def compress_batch(items):
     """items: list of (index, name, desc). Returns {index: summary}."""
     prompt = INSTRUCTIONS + "\n\n" + "\n".join(f"{i + 1}. {d}" for i, (idx, nm, d) in enumerate(items))
-    raw = call_ai(prompt)
+    raw = ask(prompt)
     got = {}
     for line in raw.splitlines():
         m = re.match(r"^\s*(\d+)\s*[.:]\s*(.+)$", line.strip())

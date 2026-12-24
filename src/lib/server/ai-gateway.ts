@@ -57,3 +57,34 @@ export async function aiChat(apiKey: string, body: ChatBody): Promise<Response> 
     .map((o) => ({ id: o.call_id, type: "function", function: { name: o.name, arguments: o.arguments } }));
   return Response.json({ choices: [{ message: { role: "assistant", content, ...(calls.length ? { tool_calls: calls } : {}) } }] });
 }
+
+export type WebResearch = { content: string; citations: string[] };
+
+/* A live web search written up by the model, with the addresses it cited. Searches are billed per call, hence the cap. */
+export async function webResearch(apiKey: string, ask: { instructions: string; input: string; maxSearches: number }): Promise<WebResearch> {
+  const response = await openaiFetch(`${OPENAI_BASE_URL}/responses`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
+    body: JSON.stringify({
+      model: AI_MODEL,
+      store: false,
+      reasoning: { effort: "low" },
+      instructions: ask.instructions,
+      input: ask.input,
+      tools: [{ type: "web_search", search_context_size: "low" }],
+      max_tool_calls: ask.maxSearches,
+    }),
+    signal: AbortSignal.timeout(150_000),
+  });
+  if (!response.ok) throw new Error(`web research failed [${response.status}]: ${(await response.text()).slice(0, 300)}`);
+  const data = (await response.json()) as {
+    output?: { type: string; content?: { type: string; text?: string; annotations?: { type: string; url?: string }[] }[] }[];
+  };
+  const parts = (data.output ?? []).filter((o) => o.type === "message").flatMap((o) => o.content ?? []).filter((c) => c.type === "output_text");
+  const content = parts.map((c) => c.text ?? "").join("");
+  const citations = [...new Set(parts.flatMap((c) => c.annotations ?? []).filter((a) => a.type === "url_citation" && a.url)
+    .map((a) => a.url!.replace(/([?&])utm_source=openai(&|$)/, (_, lead: string, end: string) => (end ? lead : ""))))];
+  // Without a source nothing in the text can be checked, so it must not be shown as research.
+  if (!content || !citations.length) throw new Error("web research returned no sourced text");
+  return { content, citations };
+}
