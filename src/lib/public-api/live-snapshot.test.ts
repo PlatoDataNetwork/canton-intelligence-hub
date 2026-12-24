@@ -9,6 +9,8 @@ vi.mock("@/integrations/supabase/client.server", () => ({ supabaseAdmin: { from:
   chain["in"] = async () => ({ data: store.owners, error });
   return chain;
 } } }));
+// The rules are the same on every site, whether or not it has an official directory.
+vi.mock("./live-config", async (original) => ({ ...await original<typeof import("./live-config")>(), HAS_OFFICIAL_DIRECTORY: true }));
 
 describe("live project snapshot", () => {
   beforeEach(() => { vi.resetModules(); store.fail = false; process.env["SUPABASE_SERVICE_ROLE_KEY"] = "test"; });
@@ -31,10 +33,13 @@ describe("live project snapshot", () => {
     expect(data.SNAPSHOT_AT).toBe(data.PROFILES_BUILT_AT);
     expect(data.snapshotFreshness(Date.parse(data.PROFILES_BUILT_AT!) + 2 * 86400_000).snapshot_stale).toBe(true);
   });
-  it("replaces GitHub figures with a newer stored refresh, within any repository limit", async () => {
+  it("replaces GitHub figures with a newer stored refresh, within any repository limit", async (context) => {
     const data = await import("./data"), live = await import("./live-snapshot.server"), { REPO_LIMITS } = await import("./live-config");
-    const ids = data.listProjects({ limit: 100 }).data.map((p) => p.project_id);
-    const p = data.findProject(ids.find((id) => data.projectOwners(data.findProject(id)!).length > 0 && !REPO_LIMITS[id])!)!;
+    const pages = Math.ceil(data.listProjects({}).total / 100);
+    const ids = Array.from({ length: pages }, (_, i) => data.listProjects({ page: i + 1, limit: 100 }).data).flat().map((p) => p.project_id);
+    const id = ids.find((i) => data.projectOwners(data.findProject(i)!).length > 0 && !REPO_LIMITS[i]);
+    if (!id) return context.skip(); // This site lists no GitHub accounts.
+    const p = data.findProject(id)!;
     const owner = data.projectOwners(p)[0]!;
     store.owners = [{ login: owner, fetched_at: "2099-01-01T00:00:00Z", payload: { followers: 7, repos: [{ n: "a", s: 5, f: 1, l: "Rust", p: "2098-12-31T00:00:00Z", d: null }, { n: "b", s: 9, f: 0, l: null, p: null, d: "B" }] } }];
     await live.refreshGithub(data.projectOwners(p));
