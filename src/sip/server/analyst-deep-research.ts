@@ -178,23 +178,26 @@ async function searchTheWeb(
   const quoteLine = quote?.price
     ? `Live quote (TwelveData, as of ${quote.asOf ?? "latest"}): ${quote.price} ${quote.currency ?? ""} (${quote.percent_change ?? "?"}% intraday).`
     : `No live quote available — fetch the latest price yourself.`;
-  const user = `Today is ${today}. Produce a thorough research dossier on ${ticker} (${name}${exchange ? `, ${exchange}` : ""}).
+  const brief = (sections: string) => `Today is ${today}. Research ${ticker} (${name}${exchange ? `, ${exchange}` : ""}) for an analyst's dossier.
 ${quoteLine}
 
-Cover, with dated citations:
-1. Business / asset overview and current narrative.
-2. Fundamentals: revenue, earnings, margins, balance sheet, network metrics if crypto. Cite the most recent quarterly or on-chain figures.
-3. Technicals: price action over last 30-90 days, key support/resistance, momentum vs benchmarks.
-4. Upcoming catalysts in the next 1-3 months (earnings dates, product launches, regulatory events, halvings, etc).
-5. Material news in the last 30 days (with dates and URLs).
-6. Analyst ratings and price targets from the last 30 days.
-7. Risks (regulatory, competitive, macro, idiosyncratic).
-8. Comparable peers and relative valuation.
+Cover only these, with dated citations:
+${sections}
 
-Return concrete, dated, sourced facts. No filler.`;
-
+Return concrete, dated, sourced facts as short bullets. No filler.`;
   const { webResearch } = await import("@/lib/server/ai-gateway");
-  return webResearch(apiKey, { instructions: sys, input: user, maxSearches: 8 });
+  // Two halves at the same time: one long run keeps the first visitor waiting about two minutes.
+  const parts = await Promise.all([
+    `1. Business / asset overview and current narrative.
+2. Fundamentals: revenue, earnings, margins, balance sheet, network metrics if crypto. Cite the most recent quarterly or on-chain figures.
+3. Comparable peers and relative valuation.
+4. Risks (regulatory, competitive, macro, idiosyncratic).`,
+    `1. Technicals: price action over last 30-90 days, key support/resistance, momentum vs benchmarks.
+2. Upcoming catalysts in the next 1-3 months (earnings dates, product launches, regulatory events, halvings, etc).
+3. Material news in the last 30 days (with dates and URLs).
+4. Analyst ratings and price targets from the last 30 days.`,
+  ].map((sections) => webResearch(apiKey, { instructions: sys, input: brief(sections), maxSearches: 4 })));
+  return { content: parts.map((p) => p.content).join("\n\n"), citations: [...new Set(parts.flatMap((p) => p.citations))] };
 }
 
 async function generateReport(

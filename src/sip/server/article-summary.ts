@@ -151,7 +151,7 @@ Excerpt: ${snippet ?? ""}
 ${sourceBlock}
 
 Tasks:
-1. Produce a Markdown brief with two sections:
+1. Write a Markdown brief (the tool's "brief" field) with two sections:
 
 ## Summary
 3-5 tight bullet points covering the key facts.
@@ -195,7 +195,7 @@ the CIP token price or sentiment. Be concrete; no fluff.
             {
               role: "system",
               content:
-                "You are CIP Analyst, an AI focused on the Saylor Index Protocol (a Bitcoin-Strategy basket: MSTR, STRC, STRD, STRK, STRF, BTC). Be precise, calm, and source-grounded. Do not invent prices. If the article doesn't cover something, say so. Always (a) write the Markdown brief in the assistant message AND (b) call the article_sentiment tool exactly once.",
+                "You are CIP Analyst, an AI focused on the Saylor Index Protocol (a Bitcoin-Strategy basket: MSTR, STRC, STRD, STRK, STRF, BTC). Be precise, calm, and source-grounded. Do not invent prices. If the article doesn't cover something, say so. Reply by calling the article_sentiment tool exactly once, with the full Markdown brief in its brief field.",
             },
             { role: "user", content: userPrompt },
           ],
@@ -205,10 +205,11 @@ the CIP token price or sentiment. Be concrete; no fluff.
               function: {
                 name: "article_sentiment",
                 description:
-                  "Structured sentiment score for the CIP basket based on the article.",
+                  "The Markdown brief and the structured sentiment score for the CIP basket.",
                 parameters: {
                   type: "object",
                   properties: {
+                    brief: { type: "string", description: "The Markdown brief with its Summary and CIP Analysis sections." },
                     score: {
                       type: "integer",
                       minimum: -100,
@@ -245,6 +246,7 @@ the CIP token price or sentiment. Be concrete; no fluff.
                     rationale: { type: "string", maxLength: 240 },
                   },
                   required: [
+                    "brief",
                     "score",
                     "label",
                     "confidence",
@@ -257,6 +259,7 @@ the CIP token price or sentiment. Be concrete; no fluff.
               },
             },
           ],
+          tool_choice: { type: "function", function: { name: "article_sentiment" } },
         });
 
     if (!aiResp.ok) {
@@ -271,7 +274,7 @@ the CIP token price or sentiment. Be concrete; no fluff.
       if (aiResp.status === 402)
         return new Response(
           JSON.stringify({
-            error: "AI credits exhausted — add funds in Lovable Cloud.",
+            error: "Summaries are paused right now. Please try again later.",
           }),
           {
             status: 402,
@@ -279,8 +282,8 @@ the CIP token price or sentiment. Be concrete; no fluff.
           },
         );
       const t = await aiResp.text();
-      console.error("AI gateway error", aiResp.status, t);
-      return new Response(JSON.stringify({ error: "AI gateway error" }), {
+      console.error("AI call failed", aiResp.status, t);
+      return new Response(JSON.stringify({ error: "The summary could not be prepared. Please try again shortly." }), {
         status: 500,
         headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
@@ -288,47 +291,7 @@ the CIP token price or sentiment. Be concrete; no fluff.
 
     const data = await aiResp.json();
     const msg = data?.choices?.[0]?.message;
-    let content: string = msg?.content ?? "No response.";
-
-    // Some models emit the article_sentiment tool call as literal text in the
-    // markdown body instead of (or in addition to) using the tool channel.
-    // Scrub any such payload so it never renders in the Ask CIP drawer.
-    // Handles both `article_sentiment(...)` and JSON-like blobs, including
-    // multi-line arguments with nested brackets.
-    const stripSentimentBlob = (s: string): string => {
-      let out = s;
-      // Function-call form: article_sentiment( ... ) — balanced-paren aware.
-      for (;;) {
-        const start = out.search(/article_sentiment\s*\(/i);
-        if (start === -1) break;
-        const openIdx = out.indexOf("(", start);
-        let depth = 0;
-        let end = -1;
-        for (let i = openIdx; i < out.length; i++) {
-          const ch = out[i];
-          if (ch === "(") depth++;
-          else if (ch === ")") {
-            depth--;
-            if (depth === 0) { end = i; break; }
-          }
-        }
-        if (end === -1) { out = out.slice(0, start); break; }
-        out = out.slice(0, start) + out.slice(end + 1);
-      }
-      // Fenced code blocks that just contain the tool call.
-      out = out.replace(
-        /```[a-z]*\s*article_sentiment[\s\S]*?```/gi,
-        "",
-      );
-      // Stray key:value dumps like `"positive_drivers": [...]` on their own.
-      out = out.replace(
-        /^\s*"?(score|label|confidence|positive_drivers|negative_drivers|rationale)"?\s*[:=][^\n]*\n?/gim,
-        "",
-      );
-      return out.replace(/\n{3,}/g, "\n\n").trim();
-    };
-    content = stripSentimentBlob(content);
-
+    let content = "";
 
     // Parse sentiment from the tool call (with safe fallbacks).
     let sentiment: {
@@ -346,6 +309,7 @@ the CIP token price or sentiment. Be concrete; no fluff.
       );
       if (call?.function?.arguments) {
         const parsed = JSON.parse(call.function.arguments);
+        content = String(parsed.brief ?? "").trim();
         sentiment = {
           score: Math.max(-100, Math.min(100, Math.round(parsed.score ?? 0))),
           label: String(parsed.label ?? "Neutral"),
@@ -365,6 +329,7 @@ the CIP token price or sentiment. Be concrete; no fluff.
     } catch (e) {
       console.warn("sentiment parse failed", e);
     }
+    if (!content) throw new Error("The summary came back empty. Please try again.");
 
 
     return new Response(

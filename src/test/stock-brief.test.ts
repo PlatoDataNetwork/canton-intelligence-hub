@@ -93,3 +93,23 @@ describe("article addresses", () => {
     await expect(assertPublicHost(new URL("https://news.example.com/a"))).rejects.toThrow("lookup unavailable");
   });
 });
+
+describe("article summary", () => {
+  it("returns the brief and the score from the one forced reply", async () => {
+    vi.stubEnv("SUPABASE_URL", "https://db.example.com"); vi.stubEnv("SUPABASE_ANON_KEY", "anon");
+    const args = { brief: "## Summary\n- A fact.\n\n## CIP Analysis\n- Little effect.", score: 5, label: "Mildly Bullish", confidence: 40, positive_drivers: [], negative_drivers: [], rationale: "r" };
+    const asked: Record<string, unknown>[] = [];
+    vi.stubGlobal("fetch", vi.fn(async (input: unknown, init?: RequestInit) => {
+      const u = String(input);
+      if (u.startsWith("https://db.example.com")) return Response.json([{ url: "x" }]);
+      if (u.includes("dns-query")) return Response.json({ Answer: u.endsWith("type=A") ? [{ type: 1, data: "93.184.216.34" }] : [] });
+      if (u.includes("api.openai.com")) { asked.push(JSON.parse(String(init!.body))); return Response.json({ output: [{ type: "function_call", call_id: "c", name: "article_sentiment", arguments: JSON.stringify(args) }] }); }
+      return new Response("<title>Headline</title><p>Body text.</p>");
+    }));
+    const { default: handler } = await import("@/sip/server/article-summary");
+    const r = await (await handler(new Request("https://canton.w3ai.io/x", { method: "POST", body: JSON.stringify({ url: "https://news.example.com/a", title: "t" }) }))).json();
+    expect(r).toMatchObject({ markdown: args.brief, scraped: true, extractedTitle: "Headline", sentiment: { score: 5 } });
+    expect(asked[0]).toMatchObject({ tool_choice: { type: "function", name: "article_sentiment" } });
+    expect(JSON.stringify(asked[0])).toContain("Body text.");
+  });
+});
