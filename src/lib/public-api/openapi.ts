@@ -15,7 +15,7 @@ const ref = (name: string) => ({ $ref: `#/components/schemas/${name}` });
 const array = (items: Schema) => ({ type: "array", items });
 const object = (properties: Record<string, Schema>, required = Object.keys(properties)) => ({ type: "object", properties, required });
 const page = (row: string) => object({ data: array(ref(row)), page: integer, limit: integer, total: { type: ["integer", "null"] } });
-const freshness = { snapshot_at: timestamp, snapshot_age_seconds: { type: ["integer", "null"] }, snapshot_stale: { type: "boolean" }, snapshot_stale_after_seconds: integer };
+const freshness = { snapshot_at: timestamp, snapshot_age_seconds: { type: ["integer", "null"] }, snapshot_stale: { type: "boolean" }, snapshot_stale_after_seconds: integer, profiles_built_at: timestamp };
 export const API_SCHEMAS: Record<string, Schema> = {
   ErrorEnvelope: object({ error: object({ code: { type: "string", enum: Object.keys(API_ERRORS) }, message: text }) }),
   ProjectSummary: object({ project_id: text, name: text, tagline: nullableText, categories: array(text), roles: array(text), website: nullableText, github_accounts: integer }),
@@ -25,7 +25,7 @@ export const API_SCHEMAS: Record<string, Schema> = {
   Source: object({ type: text, url: text, evidence: { type: "string", enum: ["verified-source", "source-reported", "inferred", "unverified"] } }),
   SourcesResponse: object({ project_id: text, data: array(ref("Source")) }),
   Repository: object({ full_name: text, stars: integer, description: nullableText, url: text }),
-  GithubAccount: object({ owner: text, url: text, repos: { type: ["integer", "null"] }, stars: { type: ["integer", "null"] }, forks: { type: ["integer", "null"] }, languages: array(text), last_push: nullableText, top_repositories: array(ref("Repository")) }),
+  GithubAccount: object({ owner: text, url: text, repos: { type: ["integer", "null"] }, stars: { type: ["integer", "null"] }, forks: { type: ["integer", "null"] }, languages: array(text), last_push: nullableText, observed_at: nullableText, top_repositories: array(ref("Repository")) }),
   ReposResponse: object({ project_id: text, data: array(ref("GithubAccount")) }),
   Activity: object({ project_id: text, period: { type: "string", enum: ["7d", "30d", "90d", "365d"] }, since: timestamp, github_accounts: integer, accounts_pushed_in_period: integer, last_push: nullableText, note: text }),
   ActivityResponse: object({ data: ref("Activity") }),

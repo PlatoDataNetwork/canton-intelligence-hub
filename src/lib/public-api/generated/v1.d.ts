@@ -1239,6 +1239,7 @@ export interface components {
             forks: number | null;
             languages: string[];
             last_push: string | null;
+            observed_at: string | null;
             top_repositories: components["schemas"]["Repository"][];
         };
         ReposResponse: {
@@ -1316,6 +1317,8 @@ export interface components {
             snapshot_age_seconds: number | null;
             snapshot_stale: boolean;
             snapshot_stale_after_seconds: number;
+            /** Format: date-time */
+            profiles_built_at: string | null;
             records: {
                 projects: number;
                 projects_with_github: number;
@@ -1335,6 +1338,8 @@ export interface components {
             snapshot_age_seconds: number | null;
             snapshot_stale: boolean;
             snapshot_stale_after_seconds: number;
+            /** Format: date-time */
+            profiles_built_at: string | null;
             /** Format: date-time */
             time: string;
         };

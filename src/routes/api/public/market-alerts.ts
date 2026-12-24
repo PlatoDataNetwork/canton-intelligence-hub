@@ -12,7 +12,7 @@ export const Route = createFileRoute("/api/public/market-alerts")({
     try {
       // The alerts table is private; active_market_alerts() exposes only the active rows' display fields,
       // so this works with the publishable key the live site has.
-      const { data, error } = await publicDb().rpc("active_market_alerts").abortSignal(AbortSignal.timeout(2000));
+      const { data, error } = await publicDb().rpc("active_market_alerts").abortSignal(AbortSignal.timeout(5000));
       if (error) throw new Error("Alerts unavailable");
       const rows = (data ?? []) as { rule: string; severity: string; observed_count: number | null; observed_value: number | null; observed_at: string }[];
       const alerts: AlertStatus[] = rows.map((row) => ({

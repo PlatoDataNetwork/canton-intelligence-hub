@@ -1,8 +1,10 @@
 import TurndownService from "turndown";
 import { publicDb } from "@/lib/server/public-db";
+import { parseIndex } from "@/developers/data";
 import { feedSlug } from "@/lib/feed-slug";
 import { hasArticleBody } from "@/lib/feed-publication";
-import { findProject, listProjects, projectDetail, projectRepos, projectSources, SNAPSHOT_AT } from "./data";
+import { HOME } from "./core";
+import { findProject, listProjects, projectDetail, projectOwners, projectRepos, projectSources, SNAPSHOT_AT } from "./data";
 import { parseExport, type ExportRecord, type Silo } from "./export";
 
 type Row = Record<string, unknown>;
@@ -14,7 +16,11 @@ md.remove(["script", "style", "iframe"]);
 const CATALOGS = ["core-2026", "deepdives-2026", "library-2026", "rwa-2026", "validators-2026", "editorial-2026"];
 
 export async function collectExport(request: Request, opts: ReturnType<typeof parseExport>) {
-  const origin = new URL(request.url).origin;
+  // The internal project-- address refuses static files, so read them from the public one.
+  const requested = new URL(request.url);
+  const origin = requested.hostname.startsWith("project--") ? HOME : requested.origin;
+  const { refreshDirectory, refreshGithub } = await import("./live-snapshot.server");
+  if (opts.silos.some((s) => ["registry", "sources", "github"].includes(s))) await refreshDirectory();
   const db = publicDb();
   const load = async (path: string, html = false): Promise<unknown> => {
     const res = await fetch(origin + path, { signal: AbortSignal.any([request.signal, AbortSignal.timeout(15000)]) });
@@ -35,6 +41,13 @@ export async function collectExport(request: Request, opts: ReturnType<typeof pa
     let all: ExportRecord[] = [], alreadyPaged = false, hasMore = false, unavailableReason: string | null = null;
     if (["registry", "sources", "github"].includes(silo)) {
       const total = listProjects({ limit: 100 }).total;
+      if (silo === "github") {
+        // Only the accounts on this page of the export are loaded.
+        const matching: string[][] = [];
+        for (let page = 1; page <= Math.ceil(total / 100); page++) for (const s of listProjects({ page, limit: 100, q: opts.q }).data) { const p = findProject(s.project_id); if (p) matching.push(projectOwners(p)); }
+        const from = (opts.page - 1) * opts.limit;
+        await refreshGithub(matching.slice(from, from + opts.limit).flat());
+      }
       for (let page = 1; page <= Math.ceil(total / 100); page++) {
         for (const summary of listProjects({ page, limit: 100, q: opts.q }).data) {
           const p = findProject(summary.project_id);
@@ -95,12 +108,12 @@ export async function collectExport(request: Request, opts: ReturnType<typeof pa
         all = rows(snapshot["events"]).map(r => record(silo, r, text(snapshot["checkedAt"]) || null));
       }
     } else {
-      const paths: Partial<Record<Silo, string>> = { developers: "developers", validators: "validators-startup", network: "explorer-startup", relationships: "registry" };
+      const paths: Partial<Record<Silo, string>> = { developers: "developers/index", validators: "validators-startup", network: "explorer-startup", relationships: "registry" };
       const path = paths[silo];
       if (!path) throw new Error("Unknown dataset.");
       const snapshot = obj(await load(`/canton/data/${path}.json`));
       const stamp = text(snapshot["capturedAt"]) || text(snapshot["generated_at"]) || text(snapshot["generated"]) || null;
-      if (silo === "developers") all = rows(snapshot["developers"]).map(r => record(silo, { ...r, url: `https://canton.w3ai.io/developers/${text(r["id"])}` }, stamp));
+      if (silo === "developers") all = parseIndex(snapshot as unknown as Parameters<typeof parseIndex>[0]).rows.map(r => record(silo, { ...r, url: `https://canton.w3ai.io/developers/${text(r["id"])}` }, stamp));
       if (silo === "network") all = [record(silo, { id: "chain-snapshot", title: "Canton Network observations", ...obj(snapshot["data"]) }, stamp)];
       if (silo === "validators") all = (Array.isArray(snapshot["validators"]) ? snapshot["validators"] : []).map((v: unknown) => {
         const a = Array.isArray(v) ? v : [];

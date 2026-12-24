@@ -6,7 +6,10 @@ export const Route = createFileRoute("/api/public/registry-sync")({
     if (failure) return failure;
     try {
       const { runRegistrySync } = await import("@/registry-sync/registry-sync.server");
-      return Response.json({ success: true, ...(await runRegistrySync()) });
+      const { runInBackground } = await import("@/lib/server/background");
+      // The scheduler stops listening after about 4.5s; the outcome is stored in registry_sync_runs.
+      const run = await runInBackground(runRegistrySync);
+      return Response.json({ success: true, ...run });
     } catch (e) { console.error("registry-sync failed", e instanceof Error ? e.message : e); return Response.json({ error: "Directory check failed; Registry unchanged" }, { status: 502 }); }
   } } },
 });

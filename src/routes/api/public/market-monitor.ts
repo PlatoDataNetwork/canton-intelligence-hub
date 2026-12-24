@@ -5,6 +5,8 @@ import { MARKET_ALERT_RULES } from "@/research/market-monitor";
 /** Private operational reader. The public prefix is not authorization. */
 export const Route = createFileRoute("/api/public/market-monitor")({
   server: { handlers: { GET: async ({ request }) => {
+    // A host without the job credential can't authorize anyone, so it refuses instead of failing.
+    if (!process.env["LOVABLE_CRON_SECRET"]) return new Response("Unauthorized", { status: 401 });
     const authFailure = await authenticateCronRequest(request);
     if (authFailure) return authFailure;
     const hours = new URL(request.url).searchParams.get("hours") ?? "1";

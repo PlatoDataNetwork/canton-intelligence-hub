@@ -4,10 +4,22 @@ import { exportAccess } from "./export-auth";
 import { EXPORT_USAGE, formatExport, parseExport, type Silo } from "./export";
 import { EXPORT_DISCLOSURE } from "./export-disclosure";
 import { guard, protectedGet } from "./guard";
-import { datasetMetadata, findProject, listProjects, PERIODS, projectActivity, projectDetail, projectRepos, projectSources, type Period } from "./data";
+import { cachedAnswer } from "./response-cache";
+import { datasetMetadata, findProject, listProjects, PERIODS, projectActivity, projectDetail, projectOwners, projectRepos, projectSources, type Period } from "./data";
 import { publicDb } from "@/lib/server/public-db";
 
-export const handleProjects = protectedGet(({ url }) =>
+/** Keyed project reads use the daily directory check and stored GitHub figures, not only the bundle. */
+function projectGet<P>(fn: (a: { request: Request; params: P; url: URL }) => unknown | Response, github = false) {
+  return protectedGet<P>(async (a) => {
+    const { refreshDirectory, refreshGithub } = await import("./live-snapshot.server");
+    await refreshDirectory();
+    const p = github ? findProject((a.params as { projectId: string }).projectId) : undefined;
+    if (p) await refreshGithub(projectOwners(p));
+    return fn(a);
+  });
+}
+
+export const handleProjects = projectGet(({ url }) =>
   listProjects({
     category: url.searchParams.get("category")?.slice(0, 80),
     q: url.searchParams.get("q")?.slice(0, 120),
@@ -16,31 +28,31 @@ export const handleProjects = protectedGet(({ url }) =>
   }),
 );
 
-export const handleProjectDetail = protectedGet<{ projectId: string }>(({ params }) => {
+export const handleProjectDetail = projectGet<{ projectId: string }>(({ params }) => {
   const p = findProject(params.projectId);
   if (!p) return apiError(404, "not_found", `No project with id "${params.projectId}".`);
   return { data: projectDetail(p) };
 });
 
-export const handleProjectSources = protectedGet<{ projectId: string }>(({ params }) => {
+export const handleProjectSources = projectGet<{ projectId: string }>(({ params }) => {
   const p = findProject(params.projectId);
   if (!p) return apiError(404, "not_found", `No project with id "${params.projectId}".`);
   return { project_id: p.id, data: projectSources(p) };
 });
 
-export const handleProjectRepos = protectedGet<{ projectId: string }>(({ params }) => {
+export const handleProjectRepos = projectGet<{ projectId: string }>(({ params }) => {
   const p = findProject(params.projectId);
   if (!p) return apiError(404, "not_found", `No project with id "${params.projectId}".`);
   return { project_id: p.id, data: projectRepos(p) };
-});
+}, true);
 
-export const handleProjectActivity = protectedGet<{ projectId: string }>(({ params, url }) => {
+export const handleProjectActivity = projectGet<{ projectId: string }>(({ params, url }) => {
   const p = findProject(params.projectId);
   if (!p) return apiError(404, "not_found", `No project with id "${params.projectId}".`);
   const period = (url.searchParams.get("period") ?? "30d") as Period;
   if (!(period in PERIODS)) return apiError(400, "bad_period", "period must be one of 7d, 30d, 90d, 365d.");
   return { data: projectActivity(p, period) };
-});
+}, true);
 
 export const handleChanges = protectedGet(async ({ url }) => {
   const raw = url.searchParams.get("since") ?? new Date(Date.now() - 86400000).toISOString();
@@ -58,7 +70,7 @@ export const handleChanges = protectedGet(async ({ url }) => {
   return { since: since.toISOString(), next_since: rows.at(-1)?.fetched_at ?? null, data: rows };
 });
 
-export const handleDatasetsMetadata = protectedGet(({ url }) => datasetMetadata(url.pathname.includes("/v1/") ? "1.0.0" : "2.0.0"));
+export const handleDatasetsMetadata = projectGet(({ url }) => datasetMetadata(url.pathname.includes("/v1/") ? "1.0.0" : "2.0.0"));
 
 export function handleExport(schemaVersion: "1.0" | "2.0", fixedSilos?: Silo[]) {
   return async ({ request, params }: { request: Request; params: { format: string } }) => {
@@ -70,12 +82,23 @@ export function handleExport(schemaVersion: "1.0" | "2.0", fixedSilos?: Silo[]) 
     if (format !== "md" && format !== "json" && format !== "rss") return apiError(400, "bad_format", "Choose data.md, data.json or data.rss.");
     let opts;
     try { const url = new URL(request.url); if (fixedSilos) url.searchParams.set("silos", fixedSilos.join(",")); opts = parseExport(url); } catch (e) { return apiError(400, "bad_request", e instanceof Error ? e.message : "Invalid selection."); }
-    try {
+    const selection = opts;
+    const build = async (req: Request) => {
       const { collectExport } = await import("@/lib/public-api/export.server");
-      const datasets = await collectExport(request, opts);
+      const datasets = await collectExport(req, selection);
       const records = Object.values(datasets).flatMap((d) => d.records);
-      const metadata = { generated_at: new Date().toISOString(), schema_version: schemaVersion, selection: opts, usage: EXPORT_USAGE, datasets: Object.fromEntries(Object.entries(datasets).map(([silo, d]) => [silo, { count: d.records.length, snapshot_at: d.snapshot_at, next_page: d.next_page, unavailable_reason: d.unavailable_reason }])), note: "Snapshots retain observation dates; generation time is not data freshness. since filters recorded publication dates only. No private chats, account data or credentials are exported. Check unavailable_reason for datasets that have no readable snapshot." };
-      return new Response(formatExport(format, records, metadata, EXPORT_DISCLOSURE), { headers: { ...CORS, "Content-Type": format === "json" ? "application/feed+json; charset=utf-8" : format === "rss" ? "application/rss+xml; charset=utf-8" : "text/markdown; charset=utf-8", "Content-Disposition": `attachment; filename="canton-signals.${format}"`, "Cache-Control": "private, no-store", "X-Content-Type-Options": "nosniff" } });
+      const metadata = { generated_at: new Date().toISOString(), schema_version: schemaVersion, selection, usage: EXPORT_USAGE, datasets: Object.fromEntries(Object.entries(datasets).map(([silo, d]) => [silo, { count: d.records.length, snapshot_at: d.snapshot_at, next_page: d.next_page, unavailable_reason: d.unavailable_reason }])), note: "Snapshots retain observation dates; generation time is not data freshness. since filters recorded publication dates only. No private chats, account data or credentials are exported. Check unavailable_reason for datasets that have no readable snapshot." };
+      const response = new Response(formatExport(format, records, metadata, EXPORT_DISCLOSURE), { headers: { ...CORS, "Content-Type": format === "json" ? "application/feed+json; charset=utf-8" : format === "rss" ? "application/rss+xml; charset=utf-8" : "text/markdown; charset=utf-8", "Content-Disposition": `attachment; filename="canton-signals.${format}"`, "Cache-Control": "private, no-store", "X-Content-Type-Options": "nosniff" } });
+      return { response, keep: records.length > 0 && Object.values(datasets).every((d) => !d.unavailable_reason) };
+    };
+    try {
+      // The key was checked above, so only the answer itself is shared between callers.
+      let first = true;
+      return await cachedAnswer(JSON.stringify(["export", schemaVersion, format, selection]), () => {
+        const req = first && !request.signal.aborted ? request : new Request(request.url);
+        first = false;
+        return build(req);
+      });
     } catch (e) {
       console.error("Export unavailable", e instanceof Error ? e.message : "Unknown failure");
       return apiError(502, "dataset_unavailable", "A selected dataset could not be read. Retry or select fewer datasets; no partial file was returned.");

@@ -5,7 +5,8 @@ import { buildCctoolsProject, buildOfficialProject, norm, domainOf, parseOfficia
 
 const UA = { "User-Agent": "Mozilla/5.0 (compatible; CantonSignals registry check)" };
 const OFFICIAL = "https://www.cantonecosystem.com/";
-const BUDGET_MS = 3800;
+// Runs after the scheduler has its answer (see the route), so slow directories get time to respond.
+const BUDGET_MS = 22_000;
 
 async function text(url: string, ms = 2500) {
   const r = await fetch(url, { headers: UA, signal: AbortSignal.timeout(ms) });
@@ -31,8 +32,8 @@ export async function runRegistrySync() {
   // Official directory: paginated Webflow list, ~100 companies per page.
   // Both official sources start together so an official-site delay cannot starve CC Tools.
   const [pages, ccSitemap] = await Promise.all([
-    Promise.allSettled([1, 2, 3, 4, 5, 6].map((n) => text(`${OFFICIAL}?f30afd7b_page=${n}`, 1800))),
-    text("https://cctools.network/sitemap.xml", 2500).then(value => ({ ok: true as const, value }), error => ({ ok: false as const, error })),
+    Promise.allSettled([1, 2, 3, 4, 5, 6].map((n) => text(`${OFFICIAL}?f30afd7b_page=${n}`, 8000))),
+    text("https://cctools.network/sitemap.xml", 12_000).then(value => ({ ok: true as const, value }), error => ({ ok: false as const, error })),
   ]);
   const official: Candidate[] = [];
   const seen = new Set<string>();
@@ -51,7 +52,7 @@ export async function runRegistrySync() {
     const fresh = slugs.filter((s) => !ids.has(s));
     const batch = fresh.slice(0, 12);
     const left = BUDGET_MS - (Date.now() - t0);
-    const pagesCc = left > 600 ? await Promise.allSettled(batch.map((s) => text(`https://cctools.network/ecosystem/${s}`, Math.min(2500, left - 300)).then((h) => ({ s, h })))) : [];
+    const pagesCc = left > 600 ? await Promise.allSettled(batch.map((s) => text(`https://cctools.network/ecosystem/${s}`, Math.min(8000, left - 300)).then((h) => ({ s, h })))) : [];
     let done = 0;
     for (const p of pagesCc) {
       if (p.status !== "fulfilled") continue;
