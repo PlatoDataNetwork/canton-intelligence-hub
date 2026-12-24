@@ -8,6 +8,10 @@ import { CANTON_RX, CATEGORIES, articlePublishedAt, canonicalUrl, feedCandidates
 /** Sources whose every post is rewritten and published, even when it is not about Canton. */
 export const FULL_COVERAGE = new Set(["hypernative"]);
 import { deliverMissingArticles } from "./feed-delivery.server";
+import type { Candidate, GateStory } from "@/research/story-gate";
+import { pickWithinLimits, roomNow, storyTally } from "@/research/story-limits.server";
+import { judgeSignal } from "@/research/story-select";
+import { companiesNamedIn } from "@/site/story-gate-site";
 import { MAX_BODY_LINKS, limitBodyLinks, readOriginal, type SourceLink } from "./source-links";
 
 const db = supabaseAdmin as any;
@@ -102,9 +106,9 @@ export async function collect(batch = 15) {
   return { endpoints: eps?.length ?? 0, added };
 }
 
-const INSTRUCTIONS = `You are the Canton Signals intelligence desk. For each numbered source item decide if it is about the Canton Network, its institutions, Canton governance, Daml/Canton developers, tokenization/settlement on institutional blockchain infrastructure, or related regulation. Use only facts in the item; never invent names, figures, dates or quotes; write as a genuine news article in direct, factual reporting voice; never use "according to" or any in-line attribution phrase (sources are credited in a separate attribution section) and never name "Crypto Compass" or any other outlet in the text. Distinguish announcements, proposals, pilots, tests and production.
+const INSTRUCTIONS = `You are the Canton Signals intelligence desk. For each numbered source item decide if it is about the Canton Network, its institutions, Canton governance, Daml/Canton developers, tokenization/settlement on institutional blockchain infrastructure, or related regulation. An item that mentions Canton or a Registry company only in passing, or is a guide, advertisement or price prediction, is not relevant; decline it. Never give trading advice or price predictions. Prefer a short complete report to a padded one. Use only facts in the item; never invent names, figures, dates or quotes; write as a genuine news article in direct, factual reporting voice; never use "according to" or any in-line attribution phrase (sources are credited in a separate attribution section) and never name "Crypto Compass" or any other outlet in the text. Distinguish announcements, proposals, pilots, tests and production.
 Return JSON only: {"items":[{"n":number,"relevant":boolean,"category":one of ${JSON.stringify(CATEGORIES)},"impact":"High"|"Medium"|"Low","entities":[string],"headline":string (max 14 words, original wording),"summary":string (2 sentences),"body":string}]}
-"body" is a news article of up to ${BRIEFING_MAX_WORDS} words, written from the perspective of a journalist: a faithful reinterpretation and rewrite of the original identified article in your own words, as plain Markdown paragraphs (no bold section labels). When the original contains enough material, write 600–800 words and cover its reported facts, figures, names and context in depth; do not stop after a brief summary. Use the additional space only for facts supported by the item; write a shorter article when the source has fewer facts, never pad or repeat content to reach the target. Report only facts stated in the item; do not embellish, speculate, add context, opinions, predictions or anything not in the source, and take no liberties with the truth. Do not add a sources or links section; attribution is shown separately. You may include up to ${MAX_BODY_LINKS} inline Markdown links [descriptive words](url) inside the body, using ONLY URLs from the item's "Cited links" list (links the original article itself references); never link to the publisher or to any other URL. For irrelevant items return only n and relevant:false.`;
+"body" is a news article of up to ${BRIEFING_MAX_WORDS} words, written from the perspective of a journalist: a faithful reinterpretation and rewrite of the original identified article in your own words, as plain Markdown paragraphs (no bold section labels). Let the source set the length: cover its reported facts, figures, names and context in depth when it has them, write a shorter article when it has fewer, and never pad or repeat content. Report only facts stated in the item; do not embellish, speculate, add context, opinions, predictions or anything not in the source, and take no liberties with the truth. Do not add a sources or links section; attribution is shown separately. You may include up to ${MAX_BODY_LINKS} inline Markdown links [descriptive words](url) inside the body, using ONLY URLs from the item's "Cited links" list (links the original article itself references); never link to the publisher or to any other URL. For irrelevant items return only n and relevant:false.`;
 
 export function capWords(text: string, max: number): string {
   const words = text.trim().split(/\s+/);
@@ -170,20 +174,46 @@ async function expandShortArticle(request: Request, done: Finish) {
   return done({ expanded: 1, slug: article.slug, previousWords, words });
 }
 
-export async function processItems(request: Request, opts: { resume?: boolean; batch?: number } = {}) {
+/** Newest queued items judged per run; the gate costs nothing, so off-topic items leave the queue quickly. */
+const GATE_QUEUE = 60;
+/** Rank of a FULL_COVERAGE post the gate would have turned down: level with ordinary company news. */
+const FULL_COVERAGE_SCORE = 50;
+/** Longer than a slow AI answer, shorter than the one-minute schedule. */
+const LOCK_MS = 55_000;
+/** A story that failed for a technical reason waits this long, so the strongest one is not paid for again every run. */
+const RETRY_MS = 6 * 3600_000;
+
+/** A queued item as the gate sees it. A Registry site speaks for its own company; anyone else must name one. */
+function storyOf(it: any): GateStory {
+  const ownSite = it.intel_sources?.category === "registry";
+  return {
+    url: it.url, host: hostOf(it.url).toLowerCase(), title: it.title, description: it.summary ?? "", ownSite,
+    projectIds: ownSite ? [it.source_id] : companiesNamedIn(`${it.title}\n${it.summary ?? ""}`), publishedAt: it.published_at,
+  };
+}
+/** A refused item is final: it leaves the queue and is never judged, read or paid for again. */
+const reject = (ids: string[]) => db.from("intel_items").update({ status: "rejected", relevance: "unrelated" }).in("id", ids);
+
+/** Writes at most one story: the strongest queued item that passes the gate, within the hour's, day's and publisher's
+    limits shared with the rewrite and briefing jobs. Off-topic items are rejected in plain code, before any page read or AI call. */
+export async function processItems(request: Request, opts: { resume?: boolean } = {}) {
   const now = new Date();
   const { data: st } = await db.from("feed_sync_state").select("value").eq("key", "intel-process").maybeSingle();
-  const state = (st?.value ?? {}) as { lockUntil?: number; pausedReason?: string };
+  const state = (st?.value ?? {}) as { lockUntil?: number; pausedReason?: string; written?: unknown; failed?: Record<string, string> };
   if (state.pausedReason && !opts.resume) return { skipped: "paused", reason: state.pausedReason };
   if (state.lockUntil && state.lockUntil > now.getTime()) return { skipped: "locked" };
   const save = (v: object) => db.from("feed_sync_state").upsert({ key: "intel-process", value: v, updated_at: new Date().toISOString() });
-  await save({ lockUntil: now.getTime() + 55_000 });
-  const done = async (r: Record<string, unknown>, extra: object = {}) => { await save({ lockUntil: 0, lastRun: now.toISOString(), lastResult: r, ...extra }); return r; };
+  const lockUntil = now.getTime() + LOCK_MS;
+  // The 24-hour list of written stories lives in this state row, so the limits hold between runs.
+  const failed = Object.fromEntries(Object.entries(state.failed ?? {}).filter(([, at]) => now.getTime() - Date.parse(at) < RETRY_MS));
+  const tally = storyTally(db, "intel-process", state.written, (written) => save({ lockUntil, written, failed }));
+  await save({ lockUntil, written: tally.list(), failed });
+  const done = async (r: Record<string, unknown>, extra: object = {}) => { await save({ lockUntil: 0, written: tally.list(), failed, lastRun: now.toISOString(), lastResult: r, ...extra }); return r; };
 
-  const { data: items } = await db.from("intel_items").select("id,source_id,url,title,summary,published_at,article_slug,intel_sources(name,website,priority)").eq("status", "new").order("published_at", { ascending: false, nullsFirst: false }).limit(opts.batch ?? 1);
-  if (!items?.length) return expandShortArticle(request, done);
+  const { data: queue } = await db.from("intel_items").select("id,source_id,url,title,summary,published_at,article_slug,intel_sources(name,website,priority,category)").eq("status", "new").order("published_at", { ascending: false, nullsFirst: false }).limit(GATE_QUEUE);
+  if (!queue?.length) return expandShortArticle(request, done);
   // A saved article is retried as delivery, not another paid rewrite.
-  const retry = items.find((item: { article_slug?: string }) => item.article_slug);
+  const retry = queue.find((item: { article_slug?: string }) => item.article_slug);
   if (retry) {
     const { data: saved } = await db.from("intel_articles").select("slug,title,summary,body,category,verification,impact,entities,sources,published_at").eq("slug", retry.article_slug).eq("status", "published").maybeSingle();
     if (saved?.body?.trim()) {
@@ -193,6 +223,21 @@ export async function processItems(request: Request, opts: { resume?: boolean; b
       return done({ published: 1, recovered: true });
     }
   }
+  // The gate, before any page is read or AI call is made. Hypernative is covered in full but counts in the limits.
+  const offTopic: string[] = [], passing: Candidate[] = [], heldByReason: Record<string, number> = {};
+  for (const it of queue as any[]) {
+    const story = storyOf(it), verdict = judgeSignal(story);
+    if (verdict.ok || FULL_COVERAGE.has(it.source_id)) passing.push({ url: it.url, host: story.host, title: it.title, score: verdict.ok ? verdict.score : FULL_COVERAGE_SCORE, publishedAt: it.published_at ?? "" });
+    else { offTopic.push(it.id); heldByReason[verdict.reason] = (heldByReason[verdict.reason] ?? 0) + 1; }
+  }
+  if (offTopic.length) await reject(offTopic);
+  const gated = { eligible: passing.length, heldByReason };
+  const today = await tally.today();
+  const [picked] = pickWithinLimits(passing.filter((c) => !failed[c.url]), today, Math.min(1, roomNow(today)));
+  // Passing stories the limits leave out stay queued for a later run.
+  if (!picked) return done({ published: 0, review: 0, rejected: offTopic.length, ...gated });
+  const items = (queue as any[]).filter((it) => it.url === picked.url).slice(0, 1);
+
   const gw = (await import("@/lib/server/ai-gateway")).aiGateway();
   if (!gw) return done({ error: "AI not configured" });
   const { createResponsesCall, RESEARCH_MODEL } = await import("@/research/responses");
@@ -200,7 +245,27 @@ export async function processItems(request: Request, opts: { resume?: boolean; b
   const originals = await Promise.all((items as any[]).map((it) => readOriginal(it.url)));
   const cited: SourceLink[][] = originals.map((o) => o?.links ?? []);
   const articleDates = (items as any[]).map((it, i) => articlePublishedAt(it.source_id, originals[i]?.published_at ?? null, now.toISOString()));
-  if (articleDates.some((date) => !date)) return done({ error: "Hypernative original publication date unavailable; source retained for retry." });
+  if (articleDates.some((date) => !date)) {
+    failed[picked.url] = now.toISOString();
+    return done({ error: "Hypernative original publication date unavailable; source retained for retry." });
+  }
+  // The gate again with the original's text, still before the AI call.
+  if (originals[0] && !FULL_COVERAGE.has(items[0].source_id)) {
+    const verdict = judgeSignal(storyOf(items[0]), originals[0].text);
+    if (!verdict.ok) {
+      await reject([items[0].id]);
+      heldByReason[verdict.reason] = (heldByReason[verdict.reason] ?? 0) + 1;
+      return done({ published: 0, review: 0, rejected: offTopic.length + 1, ...gated });
+    }
+  }
+  const story = { url: picked.url, host: picked.host, title: picked.title };
+  if (!await tally.reserve(story)) return done({ published: 0, review: 0, rejected: offTopic.length, waiting: "another job used the last place", ...gated });
+  /** Ends a run that wrote nothing: its place is free again. */
+  const giveUp = (r: Record<string, unknown>, extra: object = {}) => {
+    tally.release(story.url);
+    if (r["error"]) failed[story.url] = now.toISOString();
+    return done(r, extra);
+  };
   const prompt = items.map((it: any, i: number) => {
     const o = originals[i];
     const full = o && o.text.length > (it.summary || "").length + 200 ? `\nOriginal article:\n${o.text}` : "";
@@ -216,16 +281,17 @@ export async function processItems(request: Request, opts: { resume?: boolean; b
     out = (JSON.parse(text.slice(text.indexOf("{"), text.lastIndexOf("}") + 1)) as { items: AiOut[] }).items ?? [];
   } catch (e) {
     const code = statusOf(e);
-    if (code === 402 || code === 403) return done({ paused: code }, { pausedReason: `AI ${code}`, pausedAt: now.toISOString() });
-    return done({ error: String((e as Error)?.message ?? e).slice(0, 300) });
+    if (code === 402 || code === 403) return giveUp({ paused: code }, { pausedReason: `AI ${code}`, pausedAt: now.toISOString() });
+    return giveUp({ error: String((e as Error)?.message ?? e).slice(0, 300) });
   }
   const since = new Date(now.getTime() - 7 * 86400_000).toISOString();
   const { data: recent } = await db.from("intel_items").select("id,title,source_id,url,published_at,intel_sources(name)").gte("first_detected_at", since).limit(2000);
-  let published = 0, review = 0, rejected = 0;
+  let published = 0, review = 0, rejected = offTopic.length;
   for (const [i, it] of (items as any[]).entries()) {
     const o = out.find((x) => x.n === i + 1);
     if (o?.body) o.body = capWords(limitBodyLinks(o.body, cited[i] ?? [], it.url), BRIEFING_MAX_WORDS);
-    if (!(o?.relevant || FULL_COVERAGE.has(it.source_id)) || !o?.headline || !o?.body) { rejected++; await db.from("intel_items").update({ status: "rejected", relevance: "unrelated" }).eq("id", it.id); continue; }
+    // The writer may decline a weak story: it is rejected for good and its place is free again.
+    if (!(o?.relevant || FULL_COVERAGE.has(it.source_id)) || !o?.headline || !o?.body) { rejected++; tally.release(it.url); await reject([it.id]); continue; }
     const pri = it.intel_sources?.priority ?? "P1";
     const v = verificationOf(pri, it.title, recent ?? [], it.source_id);
     const impact = o.impact && ["High", "Medium", "Low"].includes(o.impact) ? o.impact : "Medium";
@@ -237,7 +303,8 @@ export async function processItems(request: Request, opts: { resume?: boolean; b
     const status = needsReview(impact, v) ? "review" : "published";
     if (it.source_id === "hypernative") await db.from("intel_items").update({ published_at: articleDates[i] }).eq("id", it.id);
     const { error } = await db.from("intel_articles").upsert({ slug, title: o.headline, summary: o.summary ?? "", body: o.body, category, verification: v, impact, entities: (o.entities ?? []).slice(0, 12), sources, item_ids: [it.id, ...support.map((r: any) => r.id)], status, published_at: articleDates[i]!, updated_at: now.toISOString() }, { onConflict: "slug", ignoreDuplicates: true });
-    if (error) return done({ error: "Article save failed; source retained for retry." });
+    if (error) return giveUp({ error: "Article save failed; source retained for retry." });
+    await tally.confirm(story);
     await db.from("intel_items").update({ article_slug: slug, relevance: "relevant" }).eq("id", it.id);
     if (status === "published") {
       try {
@@ -251,7 +318,7 @@ export async function processItems(request: Request, opts: { resume?: boolean; b
     await db.from("intel_items").update({ status: "used", relevance: "relevant", article_slug: slug }).eq("id", it.id);
     status === "review" ? review++ : published++;
   }
-  return done({ published, review, rejected });
+  return done({ published, review, rejected, ...gated });
 }
 
 type FeedArticle = { slug: string; title: string; summary: string; body: string; category: string; verification: string; impact: string; entities: string[]; sources: { name?: string; url: string; published_at?: string | null }[]; published_at: string };

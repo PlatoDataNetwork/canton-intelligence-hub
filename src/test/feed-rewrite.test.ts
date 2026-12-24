@@ -12,7 +12,7 @@ vi.mock("@/integrations/supabase/client.server", () => ({
   supabaseAdmin: {
     from: (table: string) => {
       if (table === "feed_sync_state") return {
-        select: () => ({ eq: () => ({ maybeSingle: async () => ({ data: env.paused ? { value: { pausedReason: env.paused } } : null }) }) }),
+        select: () => ({ eq: () => ({ maybeSingle: async () => ({ data: env.paused ? { value: { pausedReason: env.paused } } : null }) }), in: async () => ({ data: [], error: null }) }),
         upsert: async (row: { value: Record<string, unknown> }) => { env.writes.push(row.value); return { error: null }; },
       };
       if (table === "feed_articles") return {

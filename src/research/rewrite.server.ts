@@ -2,6 +2,15 @@
    Used on first read (canton-article route) and by the background rewrite job. */
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
 import { hasArticleBody } from "@/lib/feed-publication";
+import type { Candidate, GateStory } from "./story-gate";
+import { pickWithinLimits, roomNow, storyTally, type Written } from "./story-limits.server";
+import { feedItemStory, judgeSignal, type FeedItemRow } from "./story-select";
+
+/** The writer's one-word answer for a story too weak to publish. */
+const DECLINE = "DECLINE";
+const MAX_ATTEMPTS = 3;
+/** Stored on a story the gate or the writer turned down; with MAX_ATTEMPTS it is final and never retried. */
+export const HELD_PREFIX = "Rewrite rejected: held - ";
 
 const INSTRUCTIONS =
   "You are an editor at Canton Signals. Rewrite the source article as an original news report in your own words: " +
@@ -9,7 +18,10 @@ const INSTRUCTIONS =
   "Use a neutral, professional tone, a short lede paragraph, then 3-6 sections with '## ' headings, and short bullet lists where useful. " +
   "Drop navigation, ads, cookie text, author bios and image captions. " +
   "Start with one line '# ' followed by a NEW headline written by you: never reuse the source headline or its wording order, keep it factual and under 110 characters. " +
-  "Do not repeat the headline in the body. Return markdown only.";
+  "Do not repeat the headline in the body. Return markdown only. " +
+  "Let the source set the length: never pad, repeat or add background to make the report longer. " +
+  "If the source is not a real news story about the Canton Network or a company building on it (a guide, an advertisement, a price prediction, " +
+  `a listing page, or a page that mentions them only in passing), reply with exactly ${DECLINE} and nothing else.`;
 
 const norm = (t: string) => t.toLowerCase().replace(/&[a-z#0-9]+;/g, " ").replace(/[^a-z0-9]+/g, " ").trim();
 /** Our headline must differ from the publisher's: not identical, not one containing the other, and not mostly the same words in order. */
@@ -87,9 +99,19 @@ export function validateRewrite(markdown: string, source: string): string | null
   return null;
 }
 
-export async function rewriteAndStore(request: Request, url: string) {
+/** Stores a refusal as final (no page read, no AI call ever again) and reports it to the batch. */
+async function hold(url: string, reason: string): Promise<never> {
+  const { error } = await supabaseAdmin.from("feed_articles").upsert({ url, article: {}, status: "failed", error: HELD_PREFIX + reason, attempts: MAX_ATTEMPTS });
+  if (error) throw new Error(`Article save failed: ${error.message}`);
+  throw Object.assign(new Error(HELD_PREFIX + reason), { held: reason });
+}
+
+export async function rewriteAndStore(request: Request, url: string, story: GateStory) {
   const { scrapeArticle } = await import("./article.server");
   const source = await scrapeArticle(url);
+  // The gate again, now with the full source text, before anything is spent on the AI.
+  const verdict = judgeSignal(story, source.markdown);
+  if (!verdict.ok) await hold(url, verdict.reason);
   const apiKey = (await import("@/lib/server/ai-gateway")).aiGateway()?.apiKey;
   if (!apiKey) throw Object.assign(new Error("Article rewriting is not configured."), { statusCode: 503 });
   const { createResponsesCall, LOVABLE_AI_GATEWAY, RESEARCH_MODEL } = await import("./responses");
@@ -100,6 +122,8 @@ export async function rewriteAndStore(request: Request, url: string) {
     INSTRUCTIONS,
   );
   const raw = (await result.text).trim();
+  // The writer may decline a weak story; that is final too.
+  if (/^\W*DECLINE\W*$/i.test(raw.slice(0, 40))) await hold(url, "declined by the writer");
   const head = raw.match(/^#\s+(.+)\n/);
   const headline = head?.[1]?.trim() ?? "";
   const markdown = head ? raw.slice(head[0].length).trim() : raw;
@@ -110,7 +134,7 @@ export async function rewriteAndStore(request: Request, url: string) {
   const publisher = (() => { try { return new URL(source.sourceUrl || url).hostname.replace(/^www\./, ""); } catch { return ""; } })();
   const article = { ...source, title: headline, sourceTitle: source.title, sourceUrl: source.sourceUrl || url, publisher, author: source.author || publisher, markdown, truncated: false, rewritten: true };
   const { error } = await supabaseAdmin.from("feed_articles").upsert({ url, article, status: "ok", error: null });
-  if (error) console.error("feed_articles save failed", error.message);
+  if (error) throw Object.assign(new Error(`Article save failed: ${error.message}`), { statusCode: 502 });
   // Lists and story pages read the item title, so it carries our headline; the publisher's stays in meta.
   const { data: item } = await supabaseAdmin.from("feed_items").select("id,title,meta").eq("url", url).in("source_type", ["web", "news"]).maybeSingle();
   if (item) await supabaseAdmin.from("feed_items").update({ title: headline, meta: { ...(item.meta as Record<string, unknown> ?? {}), source_title: item.title, retitled: true } as never }).eq("id", item.id);
@@ -118,15 +142,15 @@ export async function rewriteAndStore(request: Request, url: string) {
 }
 
 const BATCH = 5;
-const MAX_ATTEMPTS = 3;
-type RewriteState = { lockUntil?: number; pausedReason?: string | undefined; pausedAt?: string | undefined; lastRun?: string; lastResult?: unknown };
+type RewriteState = { written?: Written[]; lockUntil?: number; pausedReason?: string | undefined; pausedAt?: string | undefined; lastRun?: string; lastResult?: unknown };
 
 function statusOf(e: unknown): number | undefined {
   const x = e as { statusCode?: number; status?: number; cause?: { statusCode?: number } };
   return x?.statusCode ?? x?.status ?? x?.cause?.statusCode;
 }
 
-/* Bounded, single-flight batch: rewrites up to BATCH stories that have no stored rewrite yet. */
+/* Bounded, single-flight batch: rewrites up to BATCH stories that pass the gate and have no stored rewrite yet,
+   within the limits shared with the other writing jobs. */
 export async function runRewriteBatch(request: Request, opts: { resume?: boolean; urls?: string[] } = {}) {
   const db = supabaseAdmin;
   const now = Date.now();
@@ -135,7 +159,10 @@ export async function runRewriteBatch(request: Request, opts: { resume?: boolean
   if (state.pausedReason && !opts.resume && !opts.urls) return { skipped: "paused", reason: state.pausedReason };
   if (state.lockUntil && state.lockUntil > now) return { skipped: "locked" };
   const save = (v: RewriteState) => db.from("feed_sync_state").upsert({ key: "rewrite", value: v as never, updated_at: new Date().toISOString() });
-  await save({ ...state, ...(opts.urls ? {} : { pausedReason: undefined }), lockUntil: now + 5 * 60_000 });
+  const locked: RewriteState = { ...state, ...(opts.urls ? {} : { pausedReason: undefined }), lockUntil: now + 5 * 60_000 };
+  // The 24-hour list of written stories lives in this state row, so the limits hold between runs.
+  const tally = storyTally(db, "rewrite", state.written, (written) => save({ ...locked, written }));
+  await save({ ...locked, written: tally.list() });
 
   try {
     const done = new Set<string>();
@@ -146,31 +173,49 @@ export async function runRewriteBatch(request: Request, opts: { resume?: boolean
     }
     // Filter before limiting: GitHub's much larger event archive must not crowd
     // older web/news discoveries out of the candidate window.
-    const { data: items } = await db.from("feed_items").select("url").in("source_type", ["web", "news"]).order("published_at", { ascending: false, nullsFirst: false }).limit(5000);
-    const todo = (items ?? []).map((i) => i.url).filter((u) => u.startsWith("https://") && !done.has(u));
-    // Explicit URLs (e.g. official posts) are rewritten on request even while the background job is paused.
-    const batch = opts.urls ? opts.urls.filter((u) => !done.has(u)).slice(0, BATCH) : todo.slice(0, BATCH);
+    const { data: items } = await db.from("feed_items").select("url,host,title,description,project_ids,published_at").in("source_type", ["web", "news"]).order("published_at", { ascending: false, nullsFirst: false }).limit(5000);
+    // The gate, in plain code, before any page is read or AI call is made. Explicit URLs pass the same gate.
+    const stories = new Map<string, GateStory>(), passing: Candidate[] = [], heldByReason: Record<string, number> = {};
+    for (const row of (items ?? []) as FeedItemRow[]) {
+      if (!row.url.startsWith("https://") || done.has(row.url) || stories.has(row.url) || (opts.urls && !opts.urls.includes(row.url))) continue;
+      const story = feedItemStory(row), verdict = judgeSignal(story, undefined, now);
+      stories.set(row.url, story);
+      if (verdict.ok) passing.push({ url: row.url, host: story.host, title: story.title, score: verdict.score, publishedAt: story.publishedAt ?? "" });
+      else heldByReason[verdict.reason] = (heldByReason[verdict.reason] ?? 0) + 1;
+    }
+    // Explicit URLs (e.g. official posts) are rewritten on request even while the background job is paused. They
+    // count towards the limits but are not held back by them.
+    const today = await tally.today();
+    const picked = opts.urls ? passing.slice(0, BATCH) : pickWithinLimits(passing, today, Math.min(BATCH, roomNow(today)));
+    const batch: Candidate[] = [];
+    for (const c of picked) if (await tally.reserve({ url: c.url, host: c.host, title: c.title }, { ignoreLimits: !!opts.urls })) batch.push(c);
 
-    let ok = 0, failed = 0, pausedReason: string | undefined;
-    await Promise.all(batch.map(async (url) => {
-      try { await rewriteAndStore(request, url); ok++; }
+    let ok = 0, failed = 0, held = 0, pausedReason: string | undefined;
+    await Promise.all(batch.map(async ({ url, host, title }) => {
+      try { await rewriteAndStore(request, url, stories.get(url)!); }
       catch (e) {
+        tally.release(url);
+        const reason = (e as { held?: string })?.held;
+        if (reason) { held++; heldByReason[reason] = (heldByReason[reason] ?? 0) + 1; return; } // already stored as final
         const code = statusOf(e);
         if (code === 402 || code === 403 || code === 429) pausedReason = code === 429 ? undefined : `AI gateway ${code}: ${(e as Error).message}`;
         if (code === 402 || code === 403 || code === 429) return; // not the story's fault; retry later
         failed++;
         const { data: prev } = await db.from("feed_articles").select("attempts").eq("url", url).maybeSingle();
         await db.from("feed_articles").upsert({ url, article: {}, status: "failed", error: String((e as Error)?.message ?? e).slice(0, 500), attempts: (prev?.attempts ?? 0) + 1 });
+        return;
       }
+      ok++;
+      await tally.confirm({ url, host, title });
     }));
     let retitled = 0;
     if (!opts.urls && !pausedReason) { try { retitled = (await retitleBatch(request)).retitled; } catch (e) { console.error("Retitle failed", (e as Error).message); } }
-    const lastResult = { ok, failed, retitled, remaining: Math.max(0, todo.length - ok - failed) };
-    await save(opts.urls ? { ...state, lockUntil: 0 } : { lockUntil: 0, lastRun: new Date().toISOString(), lastResult, ...(pausedReason ? { pausedReason, pausedAt: new Date().toISOString() } : {}) });
+    const lastResult = { ok, failed, retitled, remaining: Math.max(0, passing.length - ok - failed - held), heldByReason };
+    await save(opts.urls ? { ...state, written: tally.list(), lockUntil: 0 } : { lockUntil: 0, written: tally.list(), lastRun: new Date().toISOString(), lastResult, ...(pausedReason ? { pausedReason, pausedAt: new Date().toISOString() } : {}) });
     return { ...lastResult, pausedReason };
   } catch (error) {
     // A database or provider failure must not stall every later scheduled batch.
-    await save({ ...state, lockUntil: 0 });
+    await save({ ...state, written: tally.list(), lockUntil: 0 });
     throw error;
   }
 }

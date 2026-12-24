@@ -1,6 +1,10 @@
 /* Canton Signals Briefing (Muse stand-in): pure helpers shared by the 15-minute job and its tests.
    A briefing is one Signal holding 3-4 headline bullets, written in the Muse template:
    stamp line, "- **Headline** — summary (Source)" bullets, then "Original sources:". */
+import { DAILY_MAX, type Candidate } from "./story-gate";
+import { pickWithinLimits } from "./story-limits.server";
+import { feedItemStory, judgeSignal } from "./story-select";
+
 export type BriefCandidate = { id: string; url: string; title: string; description: string; host: string; source_type: string; project_ids: string[]; published_at: string | null; meta: Record<string, unknown> | null };
 export type BriefBullet = { headline: string; summary: string; index: number };
 
@@ -23,6 +27,17 @@ export function briefScore(c: BriefCandidate): number {
   if (c.source_type !== "github" && c.project_ids?.length) return 2;
   if (c.source_type === "github" && /\breleased\b|pull request (merged|closed)/i.test(c.title)) return 1;
   return 0;
+}
+
+/** Unused rows that pass the shared story gate, at most three per publisher (the network's own hosts excepted) and
+   one per event, leaving out events already written in the last 24 hours (`today`). Plain code, before the AI call. */
+export function gateCandidates(rows: BriefCandidate[], used: Set<string>, today: { host: string; title: string }[], now?: number) {
+  const passing = rows.filter((r) => !used.has(r.id)).flatMap((r): Candidate[] => {
+    const story = feedItemStory(r), verdict = judgeSignal(story, undefined, now);
+    return verdict.ok ? [{ url: r.url, host: story.host, title: r.title, score: verdict.score, publishedAt: r.published_at ?? "" }] : [];
+  });
+  const picked = new Set(pickWithinLimits(passing, today, DAILY_MAX).map((c) => c.url));
+  return rows.filter((r) => picked.has(r.url));
 }
 
 /** Picks up to BRIEF_MAX unused, distinct, rankable candidates (newest first within a rank, one per project). */
