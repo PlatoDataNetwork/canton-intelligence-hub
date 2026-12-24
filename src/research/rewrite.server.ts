@@ -85,7 +85,7 @@ export async function retitleBatch(request: Request, size = 25, opts: { from?: n
   const { result } = createResponsesCall(request, { baseURL: gw.baseURL ?? LOVABLE_AI_GATEWAY, apiKey: gw.apiKey, model: RESEARCH_MODEL },
     [{ role: "user", content: list }],
     "You are a Canton Signals editor. For each numbered item write a NEW factual news headline in your own words (under 110 characters). Never reuse the source headline, its phrasing or word order; keep names and figures accurate; add nothing new. Return only a JSON array of strings in the same order.");
-  const text = (await result.text).trim();
+  const text = (await untilAborted(result.text, request.signal)).trim();
   let heads: unknown = [];
   try { heads = JSON.parse(text.slice(text.indexOf("["), text.lastIndexOf("]") + 1)); } catch { heads = []; }
   let n = 0;
@@ -116,6 +116,16 @@ export function validateRewrite(markdown: string, source: string): string | null
   return null;
 }
 
+/** Rejects when `signal` fires, even if the pending call never settles. */
+function untilAborted<T>(pending: PromiseLike<T>, signal: AbortSignal): Promise<T> {
+  return new Promise<T>((resolve, reject) => {
+    const stop = () => reject(Object.assign(new Error("Rewrite stopped: no answer inside the run's time limit"), { statusCode: 504 }));
+    if (signal.aborted) return stop();
+    signal.addEventListener("abort", stop, { once: true });
+    Promise.resolve(pending).then(resolve, reject);
+  });
+}
+
 /** Stores a refusal as final (no page read, no AI call ever again) and reports it to the batch. */
 async function hold(url: string, reason: string): Promise<never> {
   const { error } = await supabaseAdmin.from("feed_articles").upsert({ url, article: {}, status: "failed", error: HELD_PREFIX + reason, attempts: MAX_ATTEMPTS });
@@ -138,7 +148,8 @@ export async function rewriteAndStore(request: Request, url: string, story: Gate
     [{ role: "user", content: `Source title: ${source.title}\nSource URL: ${source.sourceUrl}\n\nSource article:\n${source.markdown.slice(0, 60_000)}` }],
     INSTRUCTIONS,
   );
-  const raw = (await result.text).trim();
+  // Our own deadline ends the wait, so the run can still save its result before the host stops it.
+  const raw = (await untilAborted(result.text, request.signal)).trim();
   // The writer may decline a weak story; that is final too.
   if (/^\W*DECLINE\W*$/i.test(raw.slice(0, 40))) await hold(url, "declined by the writer");
   const head = raw.match(/^#\s+(.+)\n/);
@@ -158,7 +169,15 @@ export async function rewriteAndStore(request: Request, url: string, story: Gate
   return article;
 }
 
-const BATCH = 5;
+/** Stories per run, one after the other; the second starts only when the first left most of the run's time. */
+const BATCH = 2;
+/** The host stops background work about 30 seconds after the scheduler's call is answered. A run that is still
+    waiting for the AI then is cut off before it saves anything, so every run ends itself well inside that. */
+export const REWRITE_BUDGET_MS = 24_000;
+/** Kept back for saving the story's result and the run's state. */
+const SAVE_MS = 2_500;
+/** A run that dies anyway must not block the next ones for long. */
+const REWRITE_LOCK_MS = 2 * 60_000;
 type RewriteState = { written?: Written[]; retitleFrom?: number; lockUntil?: number; pausedReason?: string | undefined; pausedAt?: string | undefined; lastRun?: string; lastResult?: unknown };
 
 function statusOf(e: unknown): number | undefined {
@@ -167,20 +186,24 @@ function statusOf(e: unknown): number | undefined {
 }
 
 /* Bounded, single-flight batch: rewrites up to BATCH stories that pass the gate and have no stored rewrite yet,
-   within the limits shared with the other writing jobs. */
-export async function runRewriteBatch(request: Request, opts: { resume?: boolean; urls?: string[] } = {}) {
+   within the limits shared with the other writing jobs. Stories are written one at a time and each result is saved
+   as soon as it exists; the run stops itself inside the host's time limit and always writes its state. */
+export async function runRewriteBatch(request: Request, opts: { resume?: boolean; urls?: string[]; budgetMs?: number } = {}) {
   const db = supabaseAdmin;
-  const now = Date.now();
+  const now = Date.now(), budget = opts.budgetMs ?? REWRITE_BUDGET_MS;
+  const left = () => budget - (Date.now() - now);
   const { data: st } = await db.from("feed_sync_state").select("value").eq("key", "rewrite").maybeSingle();
   const state = (st?.value ?? {}) as RewriteState;
   if (state.pausedReason && !opts.resume && !opts.urls) return { skipped: "paused", reason: state.pausedReason };
   if (state.lockUntil && state.lockUntil > now) return { skipped: "locked" };
   const save = (v: RewriteState) => db.from("feed_sync_state").upsert({ key: "rewrite", value: v as never, updated_at: new Date().toISOString() });
-  const locked: RewriteState = { ...state, ...(opts.urls ? {} : { pausedReason: undefined }), lockUntil: now + 5 * 60_000 };
+  const locked: RewriteState = { ...state, ...(opts.urls ? {} : { pausedReason: undefined }), lockUntil: now + REWRITE_LOCK_MS };
   // The 24-hour list of written stories lives in this state row, so the limits hold between runs.
   const tally = storyTally(db, "rewrite", state.written, (written) => save({ ...locked, written }));
   await save({ ...locked, written: tally.list() });
 
+  let ok = 0, failed = 0, held = 0, retitled = 0, restored = 0, eligible = 0, retitleFrom = state.retitleFrom ?? 0, pausedReason: string | undefined, crashed = true;
+  const heldByReason: Record<string, number> = {};
   try {
     const done = new Set<string>();
     for (let from = 0; ; from += 1000) {
@@ -192,7 +215,7 @@ export async function runRewriteBatch(request: Request, opts: { resume?: boolean
     // older web/news discoveries out of the candidate window.
     const { data: items } = await db.from("feed_items").select("url,host,title,description,project_ids,published_at").in("source_type", ["web", "news"]).order("published_at", { ascending: false, nullsFirst: false }).limit(5000);
     // The gate, in plain code, before any page is read or AI call is made. Explicit URLs pass the same gate.
-    const stories = new Map<string, GateStory>(), passing: Candidate[] = [], heldByReason: Record<string, number> = {};
+    const stories = new Map<string, GateStory>(), passing: Candidate[] = [];
     for (const row of (items ?? []) as FeedItemRow[]) {
       if (!row.url.startsWith("https://") || done.has(row.url) || stories.has(row.url) || (opts.urls && !opts.urls.includes(row.url))) continue;
       const story = feedItemStory(row), verdict = judgeSignal(story, undefined, now);
@@ -200,43 +223,45 @@ export async function runRewriteBatch(request: Request, opts: { resume?: boolean
       if (verdict.ok) passing.push({ url: row.url, host: story.host, title: story.title, score: verdict.score, publishedAt: story.publishedAt ?? "" });
       else heldByReason[verdict.reason] = (heldByReason[verdict.reason] ?? 0) + 1;
     }
+    eligible = passing.length;
     // Explicit URLs (e.g. official posts) are rewritten on request even while the background job is paused. They
     // count towards the limits but are not held back by them.
     const today = await tally.today();
     const picked = opts.urls ? passing.slice(0, BATCH) : pickWithinLimits(passing, today, Math.min(BATCH, roomNow(today)));
-    const batch: Candidate[] = [];
-    for (const c of picked) if (await tally.reserve({ url: c.url, host: c.host, title: c.title }, { ignoreLimits: !!opts.urls })) batch.push(c);
 
-    let ok = 0, failed = 0, held = 0, pausedReason: string | undefined;
-    await Promise.all(batch.map(async ({ url, host, title }) => {
-      try { await rewriteAndStore(request, url, stories.get(url)!); }
-      catch (e) {
+    let started = 0;
+    for (const { url, host, title } of picked) {
+      // A second story starts only when the first one left enough time to finish it.
+      if (pausedReason || (started > 0 && left() < budget * 0.65)) break;
+      if (!await tally.reserve({ url, host, title }, { ignoreLimits: !!opts.urls })) continue;
+      started++;
+      try {
+        await rewriteAndStore(new Request(request.url, { signal: AbortSignal.timeout(Math.max(250, left() - SAVE_MS)) }), url, stories.get(url)!);
+        ok++;
+        await tally.confirm({ url, host, title }); // saved now: it counts even if the run ends here
+      } catch (e) {
         tally.release(url);
         const reason = (e as { held?: string })?.held;
-        if (reason) { held++; heldByReason[reason] = (heldByReason[reason] ?? 0) + 1; return; } // already stored as final
+        if (reason) { held++; heldByReason[reason] = (heldByReason[reason] ?? 0) + 1; continue; } // already stored as final
         const code = statusOf(e);
-        if (code === 402 || code === 403 || code === 429) pausedReason = code === 429 ? undefined : `AI gateway ${code}: ${(e as Error).message}`;
-        if (code === 402 || code === 403 || code === 429) return; // not the story's fault; retry later
+        if (code === 402 || code === 403 || code === 429) { pausedReason = code === 429 ? undefined : `AI gateway ${code}: ${(e as Error).message}`; if (code !== 429) break; continue; } // not the story's fault; retry later
         failed++;
+        // Saved at once, so a story that keeps failing (or keeps running out of time) stops after MAX_ATTEMPTS.
         const { data: prev } = await db.from("feed_articles").select("attempts").eq("url", url).maybeSingle();
         await db.from("feed_articles").upsert({ url, article: {}, status: "failed", error: String((e as Error)?.message ?? e).slice(0, 500), attempts: (prev?.attempts ?? 0) + 1 });
-        return;
       }
-      ok++;
-      await tally.confirm({ url, host, title });
-    }));
-    // Headline repair looks at one page of stories per run and continues from there on the next one.
-    let retitled = 0, restored = 0, retitleFrom = state.retitleFrom ?? 0;
-    if (!opts.urls && !pausedReason) {
-      try { const r = await retitleBatch(request, 25, { from: retitleFrom, pages: 1 }); retitled = r.retitled; restored = r.restored ?? 0; retitleFrom = r.next ?? 0; }
+    }
+    // Headline repair looks at one page of stories per run and continues from there on the next one. It runs
+    // only in a run that wrote nothing, so its one AI call always has the whole time limit.
+    if (!opts.urls && !pausedReason && started === 0 && left() > budget / 2) {
+      try { const r = await retitleBatch(new Request(request.url, { signal: AbortSignal.timeout(Math.max(250, left() - SAVE_MS)) }), 25, { from: retitleFrom, pages: 1 }); retitled = r.retitled; restored = r.restored ?? 0; retitleFrom = r.next ?? 0; }
       catch (e) { console.error("Retitle failed", (e as Error).message); }
     }
-    const lastResult = { ok, failed, retitled, restored, remaining: Math.max(0, passing.length - ok - failed - held), heldByReason };
+    crashed = false;
+    return { ok, failed, retitled, restored, remaining: Math.max(0, eligible - ok - failed - held), heldByReason, pausedReason };
+  } finally {
+    // Always written, whatever happened above: the lock is released and the run is on record.
+    const lastResult = { ok, failed, retitled, restored, remaining: Math.max(0, eligible - ok - failed - held), heldByReason, ...(crashed ? { error: "run ended early" } : {}) };
     await save(opts.urls ? { ...state, written: tally.list(), lockUntil: 0 } : { lockUntil: 0, written: tally.list(), retitleFrom, lastRun: new Date().toISOString(), lastResult, ...(pausedReason ? { pausedReason, pausedAt: new Date().toISOString() } : {}) });
-    return { ...lastResult, pausedReason };
-  } catch (error) {
-    // A database or provider failure must not stall every later scheduled batch.
-    await save({ ...state, written: tally.list(), lockUntil: 0 });
-    throw error;
   }
 }

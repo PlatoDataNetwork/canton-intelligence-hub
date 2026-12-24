@@ -3,12 +3,12 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { memoryDb, resetDb, stateOf, table, type Row } from "./memory-db";
 
-const ai = vi.hoisted(() => ({ prompts: [] as string[], reply: (_prompt: string): string => "", scrape: "" }));
+const ai = vi.hoisted(() => ({ prompts: [] as string[], reply: (_prompt: string): string => "", scrape: "", pending: null as Promise<string> | null, pendingAfter: 0 }));
 vi.mock("@/integrations/supabase/client.server", async () => ({ supabaseAdmin: (await import("./memory-db")).memoryDb }));
 vi.mock("@/lib/server/ai-gateway", () => ({ aiGateway: () => ({ baseURL: "https://ai.test/v1", apiKey: "test" }) }));
 vi.mock("@/research/responses", () => ({
   RESEARCH_MODEL: "test-model", LOVABLE_AI_GATEWAY: "https://ai.test/v1",
-  createResponsesCall: (_r: Request, _c: unknown, input: { content: string }[]) => { ai.prompts.push(input[0]!.content); return { result: { text: Promise.resolve(ai.reply(input[0]!.content)) } }; },
+  createResponsesCall: (_r: Request, _c: unknown, input: { content: string }[]) => { ai.prompts.push(input[0]!.content); return { result: { text: ai.pending && ai.prompts.length > ai.pendingAfter ? ai.pending : ai.pendingAfter && ai.prompts.length > ai.pendingAfter ? new Promise<string>(() => {}) : Promise.resolve(ai.reply(input[0]!.content)) } }; },
 }));
 vi.mock("@/research/article.server", () => ({
   scrapeArticle: async (url: string) => ({ title: "Scraped page", description: "", language: "en", sourceUrl: url, statusCode: 200, publishedTime: "", modifiedTime: "", author: "", markdown: ai.scrape, truncated: false }),
@@ -37,7 +37,7 @@ const run = () => processItems(request) as Promise<Row>;
 beforeEach(() => {
   vi.useFakeTimers({ toFake: ["Date"], now: START });
   resetDb();
-  ai.prompts.length = 0; ai.scrape = sourceText;
+  ai.prompts.length = 0; ai.scrape = sourceText; ai.pending = null; ai.pendingAfter = 0;
   ai.reply = () => JSON.stringify({ items: [{ n: 1, relevant: true, category: "Canton Network", impact: "Low", entities: [], headline: `Fresh report number ${ai.prompts.length} from our desk`, summary: "A summary.", body: "A complete short report." }] });
   page = `<main><p>Canton Network ${sourceText}</p></main>`;
   pageReads.mockReset().mockImplementation(async () => new Response(page, { headers: { "content-type": "text/html" } }));
@@ -200,6 +200,39 @@ describe("feed rewrite job", () => {
     await runRewriteBatch(request);
     expect(ai.prompts).toHaveLength(0);
     expect(table("feed_articles")[0]).toMatchObject({ status: "failed", error: "Rewrite rejected: held - too little source text" });
+  });
+});
+
+describe("rewrite runs inside the host's time limit", () => {
+  const never = new Promise<string>(() => {});
+  beforeEach(() => { vi.useRealTimers(); });
+
+  it("stops waiting for an AI call that outlasts the run, records the attempt and always writes its state", async () => {
+    feedItem("slow", { title: headline(1) });
+    ai.pending = never;
+    const started = Date.now();
+    expect(await runRewriteBatch(request, { budgetMs: 400 })).toMatchObject({ ok: 0, failed: 1 });
+    expect(Date.now() - started).toBeLessThan(2_000);
+    expect(table("feed_articles")[0]).toMatchObject({ status: "failed", attempts: 1 });
+    expect(stateOf("rewrite")).toMatchObject({ lockUntil: 0, written: [], lastResult: { ok: 0, failed: 1 } });
+    expect(stateOf("rewrite")["lastRun"]).toBeTruthy();
+    // After three such attempts the story is final: no fourth AI call.
+    await runRewriteBatch(request, { budgetMs: 400 }); await runRewriteBatch(request, { budgetMs: 400 });
+    const calls = ai.prompts.length;
+    expect(await runRewriteBatch(request, { budgetMs: 400 })).toMatchObject({ ok: 0, failed: 0 });
+    expect(ai.prompts).toHaveLength(calls);
+  });
+
+  it("saves each story as soon as it is written, before a later one runs out of time", async () => {
+    feedItem("a", { title: headline(1), host: "a.com" });
+    feedItem("b", { title: headline(2), host: "b.com" });
+    let call = 0;
+    ai.reply = () => `# Desk report number ${++call} explains the news\n${REPORT}`;
+    ai.pendingAfter = 1;
+    expect(await runRewriteBatch(request, { budgetMs: 600 })).toMatchObject({ ok: 1, failed: 1 });
+    expect(table("feed_articles").filter((r) => r["status"] === "ok")).toHaveLength(1);
+    expect(stateOf("rewrite")["written"]).toHaveLength(1);
+    expect(stateOf("rewrite")["lockUntil"]).toBe(0);
   });
 });
 
