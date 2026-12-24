@@ -83,7 +83,7 @@ export async function webResearch(apiKey: string, ask: { instructions: string; i
   const parts = (data.output ?? []).filter((o) => o.type === "message").flatMap((o) => o.content ?? []).filter((c) => c.type === "output_text");
   const content = parts.map((c) => c.text ?? "").join("");
   const citations = [...new Set(parts.flatMap((c) => c.annotations ?? []).filter((a) => a.type === "url_citation" && a.url)
-    .map((a) => a.url!.replace(/([?&])utm_source=openai(&|$)/, (_, lead: string, end: string) => (end ? lead : ""))))];
+    .map((a) => a.url!.replace(/([?&])utm_source=openai(&|(?=#)|$)/, (_, lead: string, end: string) => (end ? lead : ""))))];
   // Without a source nothing in the text can be checked, so it must not be shown as research.
   if (!content || !citations.length) throw new Error("web research returned no sourced text");
   return { content, citations };

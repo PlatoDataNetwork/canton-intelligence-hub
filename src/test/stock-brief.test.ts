@@ -15,9 +15,9 @@ afterEach(() => { vi.unstubAllGlobals(); vi.unstubAllEnvs(); vi.restoreAllMocks(
 describe("web research", () => {
   const ask = { instructions: "Be exact.", input: "BTC", maxSearches: 4 };
   it("searches through OpenAI and returns each cited address once", async () => {
-    const f = vi.fn(async (_u: unknown, _i?: RequestInit) => searched("BTC rose.", ["https://a.com/x?utm_source=openai", "https://a.com/x", "https://b.com/?p=1&utm_source=openai"]));
+    const f = vi.fn(async (_u: unknown, _i?: RequestInit) => searched("BTC rose.", ["https://a.com/x?utm_source=openai", "https://a.com/x", "https://b.com/?p=1&utm_source=openai", "https://c.com/f.pdf?utm_source=openai#page=2"]));
     vi.stubGlobal("fetch", f);
-    expect(await webResearch("k", ask)).toEqual({ content: "BTC rose.", citations: ["https://a.com/x", "https://b.com/?p=1"] });
+    expect(await webResearch("k", ask)).toEqual({ content: "BTC rose.", citations: ["https://a.com/x", "https://b.com/?p=1", "https://c.com/f.pdf#page=2"] });
     expect(String(f.mock.calls[0]![0])).toBe("https://api.openai.com/v1/responses");
     expect(JSON.parse(String(f.mock.calls[0]![1]!.body))).toMatchObject({ tools: [{ type: "web_search" }], max_tool_calls: 4, store: false });
   });
