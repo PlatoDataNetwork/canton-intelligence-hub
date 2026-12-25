@@ -131,7 +131,7 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
     const provenance = p.sources.map(s => `<li><a href="${h.esc(safeHref(s.url))}" target="_blank" rel="noopener noreferrer">${h.esc(s.name || s.kind)} ↗</a><span>${h.esc(s.kind)} · fetched ${h.esc(s.fetched_at || 'date unavailable')}</span></li>`).join('');
     const prepared = new Date().toISOString();
     const masthead = `<header class="tear-masthead"><b>Canton Signals<span>Company Research</span></b><span>Independent intelligence<br>Infiniti Markets LLC</span></header>`;
-    const footer = page => `<footer class="tear-footer"><b>Canton Signals · Page ${page} of 2</b><span>Published by Infiniti Markets LLC · Information only, not investment advice. <a href="/disclaimer">Disclosures ↗</a></span></footer>`;
+    const footer = page => `<footer class="tear-footer"><b>Canton Signals · Page ${page} of 2<br><a href="https://canton.w3ai.io">canton.w3ai.io</a></b><span>Published by Infiniti Markets LLC · Information only, not investment advice. <a href="https://canton.w3ai.io/disclaimer">Disclosures ↗</a></span></footer>`;
     return `<article class="company-tearsheet" aria-label="${h.esc(p.name)} company research tearsheet">
       <section class="tear-page" aria-label="Company overview — page 1 of 2">${masthead}
       <div class="tear-body"><div class="tear-edition">Company tearsheet · ${h.esc(p.id)}<span>Page 1 of 2 · Overview</span></div>
@@ -150,8 +150,8 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
       ${section('06', 'Company events', 'Latest indexed announcements', newsBlock(4))}
       ${section('07', 'Ecosystem connections', 'Relationship evidence', relationshipsBlock(4))}
       ${section('08', 'Diligence agenda', 'What to verify next', `<ul class="tear-watch"><li>Confirm current ownership, leadership and regulatory status with primary records.</li><li>Check deployment and customer claims against dated announcements, not directory labels.</li><li>Request current commercial terms; do not treat published token prices as company valuation.</li><li>${h.esc(p.unavailable?.length ? `${p.unavailable.length} profile fields remain unrecorded, including ${p.unavailable.slice(0, 4).map(k => k.replace(/_/g, ' ')).join(', ')}.` : 'Reconfirm the freshness of recorded facts before relying on them.')}</li></ul>`)}
-      ${section('09', 'Sources & method', 'Where the research comes from', `<ul class="tear-sources">${provenance || '<li>No primary profile sources recorded.</li>'}</ul><p class="tear-note">Rebuilt on every screen refresh from the shared Registry, GitHub and indexed-news snapshots, dated separately above. Refresh does not commission new web research or independently verify company claims. This two-page overview covers every research section; the Research download retains expanded descriptions, announcements and repository detail.</p>`, true)}
-      </div>${footer(2)}</div></section></article>`;
+      ${section('09', 'Sources & method', 'Where the research comes from', `<ul class="tear-sources">${provenance || '<li>No primary profile sources recorded.</li>'}</ul><p class="tear-note">Rebuilt on every screen refresh from the shared Registry, GitHub and indexed-news snapshots, dated separately above. Refresh does not commission new web research or independently verify company claims. The Research PDF contains these two overview pages and the full disclosure appendix.</p>`, true)}
+      </div><aside class="tear-short-disclaimer"><b>Research disclaimer</b><p>Independent, AI-assisted research published by Infiniti Markets LLC for information only—not investment, financial, legal or tax advice. Public records may be incomplete or outdated; verify claims against original sources. No named company endorses this report. <a href="https://canton.w3ai.io/disclaimer">Full disclosures ↗</a></p></aside>${footer(2)}</div></section></article>`;
   }
   const ghUI = { q: '', lang: '', sort: 'stars', dir: -1, repo: '', arch: true };
   const PAL = ['#e6ff6a', '#9be15d', '#5ee7c4', '#57c7ff', '#a78bfa', '#f472b6', '#fb923c', '#facc15', '#94a3b8', '#64748b'];
@@ -449,6 +449,22 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
       } catch (err) { out.innerHTML = `<p class="src">${C.h.esc(err.message)}</p>`; }
     };
   }
+  async function exportResearchPdf() {
+    const button = document.getElementById('exportResearch');
+    let holder;
+    if (button) { button.disabled = true; button.textContent = 'Preparing PDF…'; }
+    try {
+      if (!window.CantonPdfExport) throw new Error('PDF export is not available. Please reload and try again.');
+      holder = document.createElement('div'); holder.className = 'ci-host'; holder.style.cssText = 'position:fixed;left:-10000px;width:794px'; holder.innerHTML = drawTearsheet(); document.body.appendChild(holder);
+      const report = document.querySelector('.company-tearsheet') || holder.firstElementChild;
+      const exporter = await window.CantonPdfExport();
+      await exporter.exportTearsheet(report, `${C.id}-canton-research.pdf`);
+    } catch (err) {
+      if (button) { button.textContent = 'Retry PDF'; button.title = err.message || 'PDF export failed. Please retry.'; }
+      return;
+    } finally { holder?.remove(); if (button) button.disabled = false; }
+    if (button) button.textContent = 'Research';
+  }
   function exportResearch() {
     const { p, g, R, h, id } = C, lines = [`# ${p.name} — Canton Signals research`, '', `Exported: ${new Date().toISOString()}`, `Registry snapshot: ${R.generated}`, `GitHub snapshot: ${C.G.generated}`, '', '## Research briefing', '', ...researchNarrative(), '', '## Registry', '', `- Adoption evidence: ${h.STAGE_LABEL[p.adoption.stage]} (source claims, not independent verification)`, `- Record completeness: ${p.completeness}%`, `- Relationships: ${p.relationship_count}`, `- Website: ${p.website || 'not published'}`, '', '## Public engineering', '', g.repos.length ? `- ${g.repos.length} attributed repositories; ${g.an.length} analysed\n- ${g.c90} human commits in the last 90 days; ${g.prev90} in the prior 90 days\n- Momentum: ${g.score == null ? 'not scored' : g.score.toFixed(1) + '/100'}` : 'No public repository is asserted by the source profiles.', '', '### Largest repositories by annual activity', ''];
     g.an.sort((a, b) => b.analysis.windows['365d'].commits - a.analysis.windows['365d'].commits).slice(0, 20).forEach(r => lines.push(`- ${r.full_name}: ${r.analysis.windows['365d'].commits} human commits (1y), ${r.stars} stars — ${r.url}`));
@@ -563,7 +579,7 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
     C.view.innerHTML = (C.state.companyTab === 'analyst' ? companyTabs() : projectHeader()) + '<div id="companyContent" class="company-content"></div>';
     document.querySelectorAll('.company-tabs button').forEach(b => b.onclick = () => { C.state.companyTab = b.dataset.tab; const h = CIH.hash.split('?')[0] + '?tab=' + b.dataset.tab; if (CIH.hash !== h && /^#\/project\//.test(CIH.hash)) { window.__ciKeepScroll = true; CIH.hash = h; } else render(context); });
     const exportButton = document.getElementById('exportResearch');
-    if (exportButton) exportButton.onclick = exportResearch;
+    if (exportButton) { exportButton.title = 'Download company research as PDF'; exportButton.onclick = exportResearchPdf; }
     const refreshButton = document.getElementById('refreshResearch');
     if (refreshButton) refreshButton.onclick = () => {
       refreshButton.disabled = true; refreshButton.textContent = '↻ Rebuilding…';

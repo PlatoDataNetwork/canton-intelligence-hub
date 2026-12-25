@@ -125,8 +125,8 @@
 .ci-host .company-research-sections p{font-size:13px;line-height:1.75;color:var(--ink2);margin:0;overflow-wrap:anywhere}
 .ci-host .company-research-summary .company-research-sections{grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:20px}
 .ci-host .company-research-summary .company-research-sections>section{padding-top:14px;border-top:2px solid var(--lime,var(--brand-y,#e6ff6a))}
-.ci-host .company-tearsheet{--paper:var(--research-paper,oklch(1 0 0));--paper-ink:var(--research-ink,oklch(.2 .004 285));--paper-muted:var(--research-muted,oklch(.48 .004 285));--paper-line:var(--research-line,oklch(.9 .002 285));--paper-soft:var(--research-soft,oklch(.98 .001 285));background:var(--paper);color:var(--paper-ink);max-width:1050px;margin:0 auto 24px;border:1px solid var(--paper-line);border-radius:3px;overflow:hidden;font-family:Inter,sans-serif}
-.ci-host .tear-masthead{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 32px;background:var(--research-masthead,oklch(.15 .002 285));color:var(--paper);border-bottom:4px solid var(--research-accent,oklch(.963 .174 116))}
+.ci-host .company-tearsheet{--paper:var(--panel,oklch(.18 .002 285));--paper-ink:var(--ink,oklch(.96 .002 285));--paper-muted:var(--ink2,oklch(.72 .002 285));--paper-line:var(--line,oklch(.32 .002 285));--paper-soft:var(--panel2,oklch(.22 .002 285));background:var(--paper);color:var(--paper-ink);max-width:1050px;margin:0 auto 24px;border:1px solid var(--paper-line);border-radius:3px;overflow:hidden;font-family:Inter,sans-serif}
+.ci-host .tear-masthead{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 32px;background:var(--research-masthead,oklch(.15 .002 285));color:oklch(.98 .002 285);border-bottom:4px solid var(--research-accent,oklch(.963 .174 116))}
 .ci-host .tear-masthead b{font-size:23px;letter-spacing:0}
 .ci-host .tear-masthead b span{display:block;font-size:10px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--research-accent,oklch(.963 .174 116));margin-top:6px}
 .ci-host .tear-masthead>span{text-align:right;font-size:10px;line-height:1.7}
@@ -187,6 +187,22 @@
 .ci-host .tear-page .tear-sources li{overflow-wrap:anywhere}
 @media(max-width:1100px){.ci-host .tear-page .tear-wide .company-research-sections{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:680px){.ci-host .tear-page{min-height:0}.ci-host .tear-page .tear-body{padding:20px 16px}.ci-host .tear-page .tear-wide .company-research-sections,.ci-host .tear-page .tear-sources{grid-template-columns:1fr}}
+.ci-host .tear-short-disclaimer{border-top:1px solid var(--paper-line);padding:14px 0;font-size:10px;color:var(--paper-muted)}
+.ci-host .tear-short-disclaimer p{font-size:10px;line-height:1.6;margin-top:6px}
+.ci-host .company-pdf-stage .tear-body{padding:20px 24px}
+.ci-host .company-pdf-stage .company-tearsheet p{font-size:10px;line-height:1.5}
+.ci-host .company-pdf-stage .company-research-sections p{font-size:9px;line-height:1.5}
+.ci-host .company-pdf-stage .tear-section{padding:12px}
+.ci-host .company-pdf-stage .tear-title h2{font-size:28px}
+.ci-host .company-pdf-stage .tear-inbrief{padding:14px 16px}
+.ci-host .company-pdf-stage .tear-facts>div{padding:6px 0}
+.ci-host .company-pdf-stage .tear-watch{font-size:10px;line-height:1.5}
+.ci-host .company-pdf-stage .tear-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ci-host .company-pdf-stage .tear-metrics{grid-template-columns:repeat(6,minmax(0,1fr))}
+.ci-host .company-pdf-stage .tear-wide .company-research-sections{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ci-host .company-pdf-stage .tear-sources{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ci-host .company-pdf-stage .tear-footer{display:flex}
+.ci-host .company-pdf-stage .tear-title{flex-direction:row}
 @media print{.ci-host .company-tearsheet{border:0;max-width:none;print-color-adjust:exact}.ci-host .tear-page{border:0;margin:0;min-height:0;break-after:page}.ci-host .tear-page:last-child{break-after:auto}.ci-host .tear-section{break-inside:avoid}.ci-host .tear-masthead{print-color-adjust:exact}}
 .ci-host .more{background:none;border:1px solid var(--line2);border-radius:8px;padding:7px 14px;color:var(--ink2);cursor:pointer;margin-top:12px}
 .ci-host .more:hover{color:var(--ink);border-color:var(--ink3)}

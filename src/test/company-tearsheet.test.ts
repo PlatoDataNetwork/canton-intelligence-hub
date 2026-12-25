@@ -10,7 +10,10 @@ function company() {
   const reload = vi.fn();
   const quiet = vi.fn();
   const fetch = vi.fn(async () => ({ ok: true, json: async () => ({ projects: {} }) }));
-  const w: { CompanyDashboard?: { render: (c: unknown) => void } } = {};
+  const exportTearsheet = vi.fn(async () => {});
+  const w: { CompanyDashboard?: { render: (c: unknown) => void }; CantonPdfExport: () => Promise<{ exportTearsheet: typeof exportTearsheet }> } = {
+    CantonPdfExport: async () => ({ exportTearsheet }),
+  };
   runInNewContext(readFileSync('public/canton/company.js', 'utf8'), {
     window: w, document, fetch, location: { reload }, URL, Date, setTimeout, clearTimeout,
     CIH: { abs: (s: string) => s, hash: '#/project/sample?tab=brief', quiet },
@@ -21,7 +24,7 @@ function company() {
     g: { repos: [], an: [] }, G: { generated: '2026-12-25' }, R: { generated: '2026-12-06', relationships: [], news: [] }, P: {},
     h: { esc: String, logo: () => '', pill: String, dot: () => '', num: String, STAGE_LABEL: { listed: 'Listed' }, VERIF: { independent: ['Independent directory only', 'gray'] } },
   });
-  return { view, reload, fetch, quiet };
+  return { view, reload, fetch, quiet, exportTearsheet };
 }
 
 it('uses the existing snapshots without a live research or AI request', () => {
@@ -61,4 +64,15 @@ it('rebuilds the preparation time on screen refresh without changing source date
   expect(after.view.querySelector('time')?.dateTime).toBe('2026-12-25T13:21:00.000Z');
   expect(after.view.querySelector('.tear-dates')?.textContent).toContain('Registry snapshot 2026-12-06');
   expect(after.view.querySelector('.tear-dates')?.textContent).toContain('GitHub snapshot 2026-12-25');
+});
+
+it('exports the two report pages as PDF with the canonical site link and short disclaimer', async () => {
+  const { view, exportTearsheet } = company();
+  view.querySelector<HTMLButtonElement>('#exportResearch')?.click();
+  await vi.waitFor(() => expect(exportTearsheet).toHaveBeenCalledOnce());
+  const args = exportTearsheet.mock.calls[0] as unknown as [HTMLElement, string];
+  expect(args[1]).toBe('sample-canton-research.pdf');
+  expect(args[0].querySelectorAll('.tear-page')).toHaveLength(2);
+  expect(args[0].querySelector('a[href="https://canton.w3ai.io"]')).not.toBeNull();
+  expect(args[0].querySelector('.tear-short-disclaimer')?.textContent).toContain('not investment');
 });

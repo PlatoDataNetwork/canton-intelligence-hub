@@ -418,3 +418,8 @@
 - [x] Rebuild and timestamp the company tearsheet on screen refresh, organizing existing sourced research into two numbered pages.
 - [x] Verified refresh from Intelligence and Research, source dates, expanded Markdown download, sparse records and phone layout; four tests pass. Preview only.
 - [x] Owner confirmed the latest saved records, with no new AI charges or external research.
+
+## Themed company research PDF (25 Dec 2026)
+- [x] Matched dark/light screens; added canonical site URL and short closing disclaimer.
+- [x] Research downloads the two report pages as PDF with clickable source/site links and full disclosure appendix.
+- [x] Verified both themes, actual downloads, 15 canonical link annotations, three PDF pages, phone layout and five report tests. Fixed stretched export text by preserving proportions and compacting PDF spacing. Preview only.

@@ -5,6 +5,7 @@
  */
 import { jsPDF } from "jspdf";
 import html2canvas from "html2canvas-pro";
+import { EXPORT_DISCLOSURE } from "./public-api/export-disclosure";
 
 export type DocParts = { cover: string; toc: string; body: string; disclaimer: string; head: string; foot: string; frontMatter?: string; dark?: boolean };
 
@@ -96,7 +97,46 @@ export async function exportDeck(slides: HTMLElement[], filename: string) {
   s.remove();
 }
 
-async function save(pages: HTMLElement[], filename: string, orientation: "portrait" | "landscape") {
+/** Company report: two overview sheets followed by the required full disclosures. */
+export async function exportTearsheet(report: HTMLElement, filename: string) {
+  const s = stage("ci-host company-pdf-stage");
+  s.style.cssText = "position:fixed;left:-10000px;top:0;width:794px;";
+  const clone = report.cloneNode(true) as HTMLElement;
+  clone.classList.add("company-pdf-stage");
+  const computed = getComputedStyle(report);
+  for (const token of ["--paper", "--paper-ink", "--paper-muted", "--paper-line", "--paper-soft", "--research-accent", "--research-masthead"]) {
+    clone.style.setProperty(token, computed.getPropertyValue(token));
+  }
+  clone.style.width = "794px";
+  s.appendChild(clone);
+  const pages = [...clone.querySelectorAll<HTMLElement>(".tear-page")];
+  pages.forEach(page => { page.style.width = "794px"; page.style.minHeight = "1123px"; page.style.margin = "0"; });
+  const disclosure = document.createElement("section");
+  disclosure.className = "tear-page tear-disclosure-page";
+  disclosure.style.cssText = "width:794px;min-height:1123px;margin:0;padding:36px;box-sizing:border-box;";
+  const title = document.createElement("h3");
+  title.textContent = "Research Disclaimer & Important Disclosures";
+  disclosure.appendChild(title);
+  EXPORT_DISCLOSURE.split("\n\n").forEach(text => {
+    const p = document.createElement("p"); p.textContent = text;
+    p.style.cssText = "font-size:12px;line-height:1.7;margin:0 0 16px";
+    disclosure.appendChild(p);
+  });
+  const link = document.createElement("a");
+  link.href = "https://canton.w3ai.io/disclaimer"; link.textContent = "canton.w3ai.io/disclaimer";
+  disclosure.appendChild(link); clone.appendChild(disclosure); pages.push(disclosure);
+  // Canonicalise dashboard hash links and relative URLs for portable PDFs.
+  clone.querySelectorAll<HTMLAnchorElement>("a[href]").forEach(link => {
+    const href = link.getAttribute("href") ?? "";
+    if (href.startsWith("#/project/")) link.href = "https://canton.w3ai.io/registry/" + href.slice(10);
+    else if (href.startsWith("#/")) link.href = "https://canton.w3ai.io/" + href.slice(2);
+    else if (href.startsWith("/")) link.href = new URL(href, "https://canton.w3ai.io").href;
+  });
+  try { await save(pages, filename, "portrait", true); }
+  finally { s.remove(); }
+}
+
+async function save(pages: HTMLElement[], filename: string, orientation: "portrait" | "landscape", preserveAspect = false) {
   await document.fonts?.ready;
   const pdf = new jsPDF({ orientation, unit: "pt", format: "a4", compress: true });
   const W = pdf.internal.pageSize.getWidth(), H = pdf.internal.pageSize.getHeight();
@@ -112,14 +152,23 @@ async function save(pages: HTMLElement[], filename: string, orientation: "portra
     if (!page) continue;
     const canvas = await html2canvas(page, { scale: 1.5, backgroundColor: null, useCORS: true, logging: false });
     if (i) pdf.addPage("a4", orientation);
-    pdf.addImage(canvas.toDataURL("image/jpeg", 0.55), "JPEG", 0, 0, W, H, undefined, "FAST");
     const bounds = page.getBoundingClientRect();
+    const scale = Math.min(W / bounds.width, H / bounds.height);
+    const width = preserveAspect ? bounds.width * scale : W;
+    const height = preserveAspect ? bounds.height * scale : H;
+    const left = (W - width) / 2;
+    if (preserveAspect) {
+      const match = getComputedStyle(page).backgroundColor.match(/[\d.]+/g);
+      if (match && match.length >= 3) pdf.setFillColor(Number(match[0]), Number(match[1]), Number(match[2]));
+      pdf.rect(0, 0, W, H, "F");
+    }
+    pdf.addImage(canvas.toDataURL("image/jpeg", preserveAspect ? 0.75 : 0.55), "JPEG", left, 0, width, height, undefined, "FAST");
     page.querySelectorAll<HTMLAnchorElement>("a[href]").forEach(link => {
       const href = link.getAttribute("href") ?? "";
       const destination = href.startsWith("#") ? destinations.get(href.slice(1)) : undefined;
       if (!destination && !/^https?:|^mailto:/.test(href)) return;
       for (const rect of link.getClientRects()) {
-        pdf.link((rect.left - bounds.left) * W / bounds.width, (rect.top - bounds.top) * H / bounds.height, rect.width * W / bounds.width, rect.height * H / bounds.height, destination ? { ...destination, magFactor: "XYZ" } : { url: href });
+        pdf.link(left + (rect.left - bounds.left) * width / bounds.width, (rect.top - bounds.top) * height / bounds.height, rect.width * width / bounds.width, rect.height * height / bounds.height, destination ? { ...destination, magFactor: "XYZ" } : { url: href });
       }
     });
   }
