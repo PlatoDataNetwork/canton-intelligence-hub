@@ -128,7 +128,7 @@
 .ci-host .company-head .company-identity .logo.lg{width:64px;height:64px;padding:8px;border:1px solid var(--line);border-radius:16px;background:var(--bg)}
 .ci-host .company-identity .eyebrow{font-size:10px;letter-spacing:.14em;color:var(--ink3)}
 .ci-host .company-identity h1{margin:0 0 12px;font-size:28px;line-height:1.1;letter-spacing:-.02em}
-.ci-host .company-identity p{margin:0 0 7px;color:var(--ink2);max-width:820px;font-size:12.5px;line-height:1.35}
+.ci-host .company-identity p{margin:0 0 14px;color:var(--ink2);max-width:820px;font-size:12.5px;line-height:1.35}
 .ci-host .company-tags{display:flex;gap:6px;flex-wrap:wrap}
 .ci-host .company-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;flex:none}
 .ci-host .company-head .action-btn{background:color-mix(in srgb,var(--bg) 70%,transparent)}
