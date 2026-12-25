@@ -1,0 +1,14 @@
+.genesis-screen {
+  --genesis-screen: #0b0b0c;
+  position: fixed;
+  inset: 0;
+  height: 100dvh;
+  background: var(--genesis-screen);
+}
+
+.genesis-video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}

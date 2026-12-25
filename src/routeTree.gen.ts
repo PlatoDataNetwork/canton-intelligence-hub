@@ -19,6 +19,7 @@ import { Route as DeepdiveRouteImport } from './routes/deepdive'
 import { Route as DisclaimerRouteImport } from './routes/disclaimer'
 import { Route as EcosystemRouteImport } from './routes/ecosystem'
 import { Route as FeedRouteImport } from './routes/feed'
+import { Route as GenesisRouteImport } from './routes/genesis'
 import { Route as IntelligencePreviewRouteImport } from './routes/intelligence-preview'
 import { Route as McpRouteImport } from './routes/mcp'
 import { Route as MediaRouteImport } from './routes/media'
@@ -246,6 +247,11 @@ const EcosystemRoute = EcosystemRouteImport.update({
 const FeedRoute = FeedRouteImport.update({
   id: '/feed',
   path: '/feed',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GenesisRoute = GenesisRouteImport.update({
+  id: '/genesis',
+  path: '/genesis',
   getParentRoute: () => rootRouteImport,
 } as any)
 const IntelligencePreviewRoute = IntelligencePreviewRouteImport.update({
@@ -1198,6 +1204,7 @@ export interface FileRoutesByFullPath {
   '/disclaimer': typeof DisclaimerRoute
   '/ecosystem': typeof EcosystemRoute
   '/feed': typeof FeedRoute
+  '/genesis': typeof GenesisRoute
   '/intelligence-preview': typeof IntelligencePreviewRoute
   '/mcp': typeof McpRoute
   '/media': typeof MediaRoute
@@ -1388,6 +1395,7 @@ export interface FileRoutesByTo {
   '/disclaimer': typeof DisclaimerRoute
   '/ecosystem': typeof EcosystemRoute
   '/feed': typeof FeedRoute
+  '/genesis': typeof GenesisRoute
   '/intelligence-preview': typeof IntelligencePreviewRoute
   '/mcp': typeof McpRoute
   '/media': typeof MediaRoute
@@ -1578,6 +1586,7 @@ export interface FileRoutesById {
   '/disclaimer': typeof DisclaimerRoute
   '/ecosystem': typeof EcosystemRoute
   '/feed': typeof FeedRoute
+  '/genesis': typeof GenesisRoute
   '/intelligence-preview': typeof IntelligencePreviewRoute
   '/mcp': typeof McpRoute
   '/media': typeof MediaRoute
@@ -1770,6 +1779,7 @@ export interface FileRouteTypes {
     | '/disclaimer'
     | '/ecosystem'
     | '/feed'
+    | '/genesis'
     | '/intelligence-preview'
     | '/mcp'
     | '/media'
@@ -1960,6 +1970,7 @@ export interface FileRouteTypes {
     | '/disclaimer'
     | '/ecosystem'
     | '/feed'
+    | '/genesis'
     | '/intelligence-preview'
     | '/mcp'
     | '/media'
@@ -2149,6 +2160,7 @@ export interface FileRouteTypes {
     | '/disclaimer'
     | '/ecosystem'
     | '/feed'
+    | '/genesis'
     | '/intelligence-preview'
     | '/mcp'
     | '/media'
@@ -2341,6 +2353,7 @@ export interface RootRouteChildren {
   DisclaimerRoute: typeof DisclaimerRoute
   EcosystemRoute: typeof EcosystemRoute
   FeedRoute: typeof FeedRoute
+  GenesisRoute: typeof GenesisRoute
   IntelligencePreviewRoute: typeof IntelligencePreviewRoute
   McpRoute: typeof McpRoute
   MediaRoute: typeof MediaRoute
@@ -2522,6 +2535,13 @@ declare module '@tanstack/react-router' {
       path: '/feed'
       fullPath: '/feed'
       preLoaderRoute: typeof FeedRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/genesis': {
+      id: '/genesis'
+      path: '/genesis'
+      fullPath: '/genesis'
+      preLoaderRoute: typeof GenesisRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/intelligence-preview': {
@@ -3963,6 +3983,7 @@ const rootRouteChildren: RootRouteChildren = {
   DisclaimerRoute: DisclaimerRoute,
   EcosystemRoute: EcosystemRoute,
   FeedRoute: FeedRoute,
+  GenesisRoute: GenesisRoute,
   IntelligencePreviewRoute: IntelligencePreviewRoute,
   McpRoute: McpRoute,
   MediaRoute: MediaRoute,
