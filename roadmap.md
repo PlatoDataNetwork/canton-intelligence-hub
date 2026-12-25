@@ -413,3 +413,8 @@
 - [x] Replace Product research with structured company research in Intelligence; add a Canton Signals yellow-accented single-page Research tab beside Social.
 - [x] Rename Export research to Research; add a refresh action immediately to its right; verified navigation, refresh, Markdown download with disclosure, sparse records and mobile/light/dark layout. Three company tests pass; build OK. Preview only.
 - [x] Use the supplied weekly-page screenshot’s dark masthead, yellow rule, metric strip, numbered paired research blocks and source footer in a continuous company tearsheet.
+
+## Two-page company report refresh (25 Dec 2026)
+- [x] Rebuild and timestamp the company tearsheet on screen refresh, organizing existing sourced research into two numbered pages.
+- [x] Verified refresh from Intelligence and Research, source dates, expanded Markdown download, sparse records and phone layout; four tests pass. Preview only.
+- [x] Owner confirmed the latest saved records, with no new AI charges or external research.

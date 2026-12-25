@@ -2,17 +2,18 @@ import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
 import { afterEach, expect, it, vi } from 'vitest';
 
-afterEach(() => { document.body.innerHTML = ''; });
+afterEach(() => { document.body.innerHTML = ''; vi.useRealTimers(); });
 
 function company() {
   const view = document.createElement('main');
   document.body.append(view);
   const reload = vi.fn();
+  const quiet = vi.fn();
   const fetch = vi.fn(async () => ({ ok: true, json: async () => ({ projects: {} }) }));
   const w: { CompanyDashboard?: { render: (c: unknown) => void } } = {};
   runInNewContext(readFileSync('public/canton/company.js', 'utf8'), {
-    window: w, document, fetch, location: { reload }, URL, setTimeout, clearTimeout,
-    CIH: { abs: (s: string) => s, hash: '#/project/sample?tab=research' },
+    window: w, document, fetch, location: { reload }, URL, Date, setTimeout, clearTimeout,
+    CIH: { abs: (s: string) => s, hash: '#/project/sample?tab=brief', quiet },
   });
   w.CompanyDashboard?.render({
     view, id: 'sample', state: { companyTab: 'research' },
@@ -20,7 +21,7 @@ function company() {
     g: { repos: [], an: [] }, G: { generated: '2026-12-25' }, R: { generated: '2026-12-06', relationships: [], news: [] }, P: {},
     h: { esc: String, logo: () => '', pill: String, dot: () => '', num: String, STAGE_LABEL: { listed: 'Listed' }, VERIF: { independent: ['Independent directory only', 'gray'] } },
   });
-  return { view, reload, fetch };
+  return { view, reload, fetch, quiet };
 }
 
 it('uses the existing snapshots without a live research or AI request', () => {
@@ -31,9 +32,33 @@ it('uses the existing snapshots without a live research or AI request', () => {
   expect(fetch).toHaveBeenCalledTimes(1); // Existing supplemental whitepaper lookup only.
 });
 
-it('refresh reloads the current company URL without launching a research job', () => {
-  const { view, reload, fetch } = company();
+it('refresh opens the rebuilt Research report without launching a research job', () => {
+  const { view, reload, fetch, quiet } = company();
   view.querySelector<HTMLButtonElement>('#refreshResearch')?.click();
+  expect(quiet).toHaveBeenCalledWith('#/project/sample?tab=research');
   expect(reload).toHaveBeenCalledOnce();
   expect(fetch).toHaveBeenCalledTimes(1);
+});
+
+it('keeps all nine research sections in two numbered pages', () => {
+  const { view } = company();
+  const pages = view.querySelectorAll('.tear-page');
+  expect(pages).toHaveLength(2);
+  expect(pages[0]?.textContent).toContain('04 — Business research');
+  expect(pages[1]?.textContent).toContain('05 — Public engineering');
+  expect(pages[1]?.textContent).toContain('09 — Sources & method');
+  expect(pages[1]?.textContent).toContain('No primary profile sources recorded');
+});
+
+it('rebuilds the preparation time on screen refresh without changing source dates', () => {
+  vi.useFakeTimers();
+  vi.setSystemTime(new Date('2026-12-25T13:20:00Z'));
+  const before = company();
+  expect(before.view.querySelector('time')?.dateTime).toBe('2026-12-25T13:20:00.000Z');
+  document.body.innerHTML = ''; // A screen reload replaces the previous document.
+  vi.setSystemTime(new Date('2026-12-25T13:21:00Z'));
+  const after = company();
+  expect(after.view.querySelector('time')?.dateTime).toBe('2026-12-25T13:21:00.000Z');
+  expect(after.view.querySelector('.tear-dates')?.textContent).toContain('Registry snapshot 2026-12-06');
+  expect(after.view.querySelector('.tear-dates')?.textContent).toContain('GitHub snapshot 2026-12-25');
 });

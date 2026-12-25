@@ -129,9 +129,13 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
     const metrics = [[p.completeness + '%', 'Record coverage'], [p.sources.length, 'Profile sources'], [g.repos.length, 'Public repos'], [g.an.length ? h.num(g.c90) : '—', 'Human commits · 90d'], [p.news.length, 'Indexed news'], [p.relationship_count, 'Graph links']];
     const narrative = researchNarrative();
     const provenance = p.sources.map(s => `<li><a href="${h.esc(safeHref(s.url))}" target="_blank" rel="noopener noreferrer">${h.esc(s.name || s.kind)} ↗</a><span>${h.esc(s.kind)} · fetched ${h.esc(s.fetched_at || 'date unavailable')}</span></li>`).join('');
+    const prepared = new Date().toISOString();
+    const masthead = `<header class="tear-masthead"><b>Canton Signals<span>Company Research</span></b><span>Independent intelligence<br>Infiniti Markets LLC</span></header>`;
+    const footer = page => `<footer class="tear-footer"><b>Canton Signals · Page ${page} of 2</b><span>Published by Infiniti Markets LLC · Information only, not investment advice. <a href="/disclaimer">Disclosures ↗</a></span></footer>`;
     return `<article class="company-tearsheet" aria-label="${h.esc(p.name)} company research tearsheet">
-      <header class="tear-masthead"><b>Canton Signals<span>Company Research</span></b><span>Independent intelligence<br>Infiniti Markets LLC</span></header>
-      <div class="tear-body"><div class="tear-edition">Company tearsheet · ${h.esc(p.id)}<span>Registry ${h.esc(R.generated)}</span></div>
+      <section class="tear-page" aria-label="Company overview — page 1 of 2">${masthead}
+      <div class="tear-body"><div class="tear-edition">Company tearsheet · ${h.esc(p.id)}<span>Page 1 of 2 · Overview</span></div>
+      <div class="tear-dates"><span>Report rebuilt <time data-prepared="${prepared}" datetime="${prepared}">${h.esc(new Date(prepared).toLocaleString('en-US', { timeZone: 'America/New_York', month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit', second: '2-digit' }))} EST</time></span><span>Registry snapshot ${h.esc(R.generated)} · GitHub snapshot ${h.esc(G.generated)}</span></div>
       <div class="tear-title"><div><h2>${h.esc(p.name)}</h2><p>${h.esc(p.tagline?.text || p.categories.join(' · ') || 'Canton ecosystem company')}</p></div><span class="tear-category">${h.esc(p.categories[0] || 'Ecosystem')}</span></div>
       <section class="tear-inbrief"><div class="tear-label">01 — The company in brief</div><h3>${h.esc(p.tagline?.text || p.name + ' at a glance')}</h3><p>${h.esc(narrative[0])}</p><span>Published source claims, not independently audited company fundamentals.</span></section>
       <div class="tear-metrics">${metrics.map(([v, l]) => `<div><b>${v}</b><span>${l}</span></div>`).join('')}</div>
@@ -139,12 +143,15 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
       ${section('02', 'Company profile', 'The public record', `<dl class="tear-facts">${facts.map(k => `<div><dt>${k}</dt><dd>${p.facts[k] ? `${h.esc(p.facts[k].value)} <a href="${h.esc(safeHref(p.facts[k].url))}" target="_blank" rel="noopener noreferrer" aria-label="Source for ${k}">↗</a>` : 'Not disclosed in this record'}</dd></div>`).join('')}</dl>`)}
       ${section('03', 'Network position', 'Where it fits', `<p>${h.esc([...p.roles, ...p.utilities].join(' · ') || 'No official role or utility classification is recorded.')}</p><p>Adoption language: <b>${h.esc(h.STAGE_LABEL[p.adoption.stage])}</b>. This classifies a source claim, not independently verified production usage.</p><p class="tear-note">${h.esc(h.VERIF[p.verification][0])} · record last verified ${h.esc(p.last_verified || 'date unavailable')}</p>`)}
       ${section('04', 'Business research', 'What the company does', researchSections(), true)}
+      </div>${footer(1)}</div></section>
+      <section class="tear-page" aria-label="Evidence and diligence — page 2 of 2">${masthead}
+      <div class="tear-body"><div class="tear-edition">${h.esc(p.name)} · Evidence & diligence<span>Page 2 of 2</span></div><div class="tear-grid">
       ${section('05', 'Public engineering', 'What the code shows', `<p>${h.esc(narrative[1])}</p><p class="tear-note">GitHub snapshot ${h.esc(G.generated)} · ${g.an.length} analysed / ${g.repos.length} attributed repositories. Missing history is not zero development.</p>`)}
       ${section('06', 'Company events', 'Latest indexed announcements', newsBlock(4))}
       ${section('07', 'Ecosystem connections', 'Relationship evidence', relationshipsBlock(4))}
       ${section('08', 'Diligence agenda', 'What to verify next', `<ul class="tear-watch"><li>Confirm current ownership, leadership and regulatory status with primary records.</li><li>Check deployment and customer claims against dated announcements, not directory labels.</li><li>Request current commercial terms; do not treat published token prices as company valuation.</li><li>${h.esc(p.unavailable?.length ? `${p.unavailable.length} profile fields remain unrecorded, including ${p.unavailable.slice(0, 4).map(k => k.replace(/_/g, ' ')).join(', ')}.` : 'Reconfirm the freshness of recorded facts before relying on them.')}</li></ul>`)}
-      ${section('09', 'Sources & method', 'Where the research comes from', `<ul class="tear-sources">${provenance}</ul><p class="tear-note">Compiled from the shared Registry, GitHub and indexed-news snapshots. Refresh reloads available snapshots; it does not commission new research or independently verify company claims.</p>`, true)}
-      </div><footer class="tear-footer"><b>Canton Signals · Company Research</b><span>Published by Infiniti Markets LLC · Information only, not investment advice. <a href="/disclaimer">Disclosures ↗</a></span></footer></div></article>`;
+      ${section('09', 'Sources & method', 'Where the research comes from', `<ul class="tear-sources">${provenance || '<li>No primary profile sources recorded.</li>'}</ul><p class="tear-note">Rebuilt on every screen refresh from the shared Registry, GitHub and indexed-news snapshots, dated separately above. Refresh does not commission new web research or independently verify company claims. This two-page overview covers every research section; the Research download retains expanded descriptions, announcements and repository detail.</p>`, true)}
+      </div>${footer(2)}</div></section></article>`;
   }
   const ghUI = { q: '', lang: '', sort: 'stars', dir: -1, repo: '', arch: true };
   const PAL = ['#e6ff6a', '#9be15d', '#5ee7c4', '#57c7ff', '#a78bfa', '#f472b6', '#fb923c', '#facc15', '#94a3b8', '#64748b'];
@@ -558,7 +565,13 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
     const exportButton = document.getElementById('exportResearch');
     if (exportButton) exportButton.onclick = exportResearch;
     const refreshButton = document.getElementById('refreshResearch');
-    if (refreshButton) refreshButton.onclick = () => { refreshButton.disabled = true; refreshButton.textContent = '↻ Reloading…'; location.reload(); };
+    if (refreshButton) refreshButton.onclick = () => {
+      refreshButton.disabled = true; refreshButton.textContent = '↻ Rebuilding…';
+      const next = CIH.hash.split('?')[0] + '?tab=research';
+      if (CIH.quiet) CIH.quiet(next);
+      else history.replaceState(null, '', next);
+      location.reload();
+    };
     drawBody(version);
   }
   window.CompanyDashboard = { render };
