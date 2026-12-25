@@ -70,7 +70,10 @@ export function RegistryCard({ p, g, icons, flipped, onFlip, saved, onSave, focu
     ro.observe(face);
     return () => ro.disconnect();
   }, [p.id]);
-  const open = <Link {...toProject} className="rwc-cta">Open Project <ArrowRight size={17} /></Link>;
+  const actions = (active: boolean) => <div className="rwc-row">
+    <Link {...toProject} className="rwc-cta" tabIndex={active ? 0 : -1}>Open Project <ArrowRight size={17} /></Link>
+    <button type="button" className="rwc-agent" onClick={onAgent} aria-label={`Ask the Agent about ${p.name}`} tabIndex={active ? 0 : -1}><Bot size={17} /> Agent</button>
+  </div>;
   return (
     <div className={`rwc${flipped ? " flipped" : ""}`}>
       <div className="rwc-inner">
@@ -97,7 +100,7 @@ export function RegistryCard({ p, g, icons, flipped, onFlip, saved, onSave, focu
           <div className="rwc-bar" title={`${commits.toLocaleString()} commits in the last 12 months`}><i style={{ width: `${bar}%` }} /></div>
           <div className="rwc-meta sm"><span><GitCommit size={14} /> {commits ? `${commits.toLocaleString()} commits · ${g.contributors ?? 0} devs (12 mo)` : "No public commits yet"}</span>
             <button type="button" className={`rwc-bm${saved ? " on" : ""}`} onClick={onSave} aria-label={saved ? "Remove from watchlist" : "Add to watchlist"}><Bookmark size={16} fill={saved ? "currentColor" : "none"} /></button></div>
-          {open}
+          {actions(!flipped)}
         </article>
         <article ref={backRef} className="rwc-face rwc-back" aria-hidden={!flipped}>
           <div className="rwc-head"><div className="rwc-co"><span className="rwc-eyebrow">Project Summary</span><b>{p.name}</b></div>
@@ -114,7 +117,7 @@ export function RegistryCard({ p, g, icons, flipped, onFlip, saved, onSave, focu
             <div><dt>Website</dt><dd>{site ? <a href={site} target="_blank" rel="noopener noreferrer"><Globe size={12} /> {hostOf(site)}</a> : "None"}</dd></div>
             <div><dt>GitHub</dt><dd>{ghUrl ? <a href={ghUrl} target="_blank" rel="noopener noreferrer">{ghUrl.replace(/^https?:\/\/(www\.)?github\.com\//, "")}</a> : "None"}</dd></div>
           </dl>
-          <div className="rwc-row">{open}<button type="button" className="rwc-agent" onClick={onAgent} aria-label={`Ask the Agent about ${p.name}`}><Bot size={17} /> Agent</button></div>
+          {actions(flipped)}
         </article>
       </div>
     </div>
