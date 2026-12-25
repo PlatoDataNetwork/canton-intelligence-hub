@@ -10,7 +10,7 @@ import { useNetworkBridge } from "@/network/agent-bridge";
 // The filings assistant's chat panel, shared by the /ask page and the floating launcher.
 
 export function AgentChat({ compact = false, focus = null, onClearFocus, persist = false, prompt = null }: { prompt?: { id: number; text: string } | null; compact?: boolean; focus?: Focus | null; onClearFocus?: () => void; persist?: boolean }) {
-  const { turns, busy, status, ask, stop, reset } = useAgent(focus, persist);
+  const { ready, turns, busy, status, ask, stop, reset } = useAgent(focus, persist);
   const page = useNetworkBridge();
   const [draft, setDraft] = useState("");
   const [panel, setPanel] = useState<{ title: string; url: string } | null>(null);
@@ -24,10 +24,11 @@ export function AgentChat({ compact = false, focus = null, onClearFocus, persist
 
   const asked = useRef<number | null>(null);
   useEffect(() => {
-    if (!prompt || asked.current === prompt.id || busy) return;
+    // Wait for the saved chat: asking first would drop it, or have it overwrite this question.
+    if (!ready || !prompt || asked.current === prompt.id || busy) return;
     asked.current = prompt.id;
     void ask(prompt.text);
-  }, [prompt, busy, ask]);
+  }, [ready, prompt, busy, ask]);
 
   // A new project focus starts a fresh chat; the greeting is a static welcome, not a generated reply.
   useEffect(() => {

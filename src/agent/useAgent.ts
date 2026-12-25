@@ -176,5 +176,5 @@ export function useAgent(focus?: Focus | null, persist = false) {
     }
   }, []);
 
-  return { turns, busy, status, ask, stop, reset };
+  return { ready, turns, busy, status, ask, stop, reset };
 }
