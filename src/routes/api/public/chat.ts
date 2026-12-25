@@ -32,7 +32,7 @@ export const Route = createFileRoute("/api/public/chat")({
         if (!allowed(ip))
           return Response.json({ error: "Too many questions. Please wait a minute." }, { status: 429, headers: CORS });
 
-        const body = (await request.json().catch(() => null)) as { conversation_id?: unknown; message?: unknown; history?: unknown } | null;
+        const body = (await request.json().catch(() => null)) as { conversation_id?: unknown; message?: unknown; history?: unknown; answer_mode?: unknown } | null;
         const message = String(body?.message ?? "").trim();
         if (!message || message.length > 2000)
           return Response.json({ error: "Ask a question of up to 2,000 characters." }, { status: 400, headers: CORS });
@@ -94,6 +94,8 @@ export const Route = createFileRoute("/api/public/chat")({
         const latest = { role: "user" as const, content: message };
         const turns = db ? [...history, latest] : foldHistory([...cleanTurns(body?.history), latest]);
         const { runAgent } = await import("@/agent/agent");
+        const { modeNote, parseMode } = await import("@/agent/modes");
+        const mode = parseMode(body?.answer_mode);
 
         const enc = new TextEncoder();
         const stream = new ReadableStream({
@@ -109,7 +111,7 @@ export const Route = createFileRoute("/api/public/chat")({
                 if (e.type === "error") finalText = e.message;
                 emit(e);
               };
-              await runAgent(turns, onEvent, request.signal);
+              await runAgent(turns, onEvent, request.signal, mode ? modeNote(mode) : undefined);
             } catch {
               emit({ type: "error", message: "The assistant could not answer just now. Please try again." });
             }

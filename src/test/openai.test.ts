@@ -47,7 +47,7 @@ describe("the Canton Agent on OpenAI", () => {
     expect(sent[0]!.body).toMatchObject({ model: "gpt-6.1-terra", store: false, stream: true });
     expect(sent[0]!.body["tools"].map((t: { name: string }) => t.name)).toContain("search_knowledge");
     expect(JSON.stringify(sent[1]!.body["input"])).toContain("function_call_output");
-    expect(events).toContainEqual({ type: "status", text: "Counting the ecosystem" });
+    expect(events).toContainEqual({ type: "status", text: "Counting the ecosystem", via: "site" });
     expect(events.at(-1)).toEqual({ type: "done", text: "There are many projects.", sources: [] });
   });
 

@@ -1,6 +1,6 @@
 import { Fragment, useEffect, useState, type ReactNode } from "react";
 import { PageHeader } from "@/components/site/PageHeader";
-import { AnalystPage } from "@/routes/_dashboard.analyst";
+import { AnalystDesk } from "@/analyst-desk/AnalystDesk";
 import { CipLink as Link } from "./link";
 import { Activity, BookOpen, Layers, LayoutGrid, List, Scale, Workflow } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
@@ -164,7 +164,7 @@ export default function CipIndexExperience() {
           <section><div className="grid gap-10 lg:grid-cols-[1fr_1.2fr]"><div><p className="text-xs font-semibold text-primary">Methodology</p><h2 className="mt-2 text-2xl font-bold sm:text-3xl">How the index is priced.</h2><p className="mt-3 text-sm text-muted-foreground">CIPX is a daily-reset basket, not the Strategy buy-and-hold model. The supplied CIPX whitepaper governs every weight and eligibility rule.</p><ol className="mt-6 space-y-4 text-sm">{[["Observe and screen", "Public USD prices are required. Registry assets need at least $100,000 in 24H volume and $1,000,000 market cap. Stablecoins are excluded."], ["Value prior holdings", "Calculate each held asset’s price ratio and aggregate using the prior reset weights."], ["Reset at 00:00 UTC", "Canton Coin receives 50%; eligible ecosystem assets share 50% equally. Pause the reset if a held price is missing."], ["Publish with provenance", "Record the observation date, level and freshness. Do not invent missing history or claim an issued CIPX token."], ["Attribute constituent moves", "Show each held token’s target and observed weight alongside its 24-hour return. Positive returns are green, negative returns red; missing quotes remain neutral."], ["Measure observed risk", "Sharpe and Sortino use consecutive observed daily returns, without annualization, with a 0% risk-free rate and downside target. Gaps are excluded; insufficient or zero-variance samples remain unavailable."], ["Separate shocks from performance", "Canton Shock applies hypothetical Canton Coin and ecosystem moves at reset weights. Scenarios exclude fees, slippage and staking yield and never enter observed index history."]].map(([title, text], i) => <li className="flex gap-3" key={title}><span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary/10 text-xs font-bold text-primary">{i + 1}</span><div><p className="font-semibold">{title}</p><p className="mt-1 text-muted-foreground">{text}</p></div></li>)}</ol></div><Card className="rounded-lg border-border/60"><CardHeader><CardTitle className="text-xs font-semibold text-primary">Pricing Formula</CardTitle></CardHeader><CardContent className="space-y-4"><FormulaConstituents /></CardContent></Card></div></section>
           <section><h2 className="mb-6 text-2xl font-bold">Basket Details & Economic Model</h2><CipIndexPanel /></section>
         </Block>}
-        {tab === "lab" && <div className="-mx-4 sm:-mx-6"><AnalystPage /></div>}
+        {tab === "lab" && <div className="dsk-embed -mx-4 sm:-mx-6"><AnalystDesk /></div>}
       </div>
     </Tabs>
     </>}

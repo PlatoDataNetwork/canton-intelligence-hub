@@ -2,7 +2,8 @@ import { useCallback, useEffect, useRef, useState } from "react";
 
 import { errorMessage } from "@/lib/error-message";
 
-import type { AgentEvent } from "./agent";
+import type { AgentEvent, Via } from "./agent";
+import type { AnalystMode } from "./modes";
 
 // Chat state for the Canton Agent: posts the conversation to /api/agent and folds the server-sent events into the
 // last assistant turn as they arrive. The conversation survives page changes within the tab (sessionStorage).
@@ -10,9 +11,14 @@ import type { AgentEvent } from "./agent";
 export type Turn = {
   role: "user" | "assistant";
   content: string;
-  sources?: { title: string; url: string }[];
+  sources?: Source[];
   error?: string;
+  /** What the analyst did to get here, in order, and how long it took. */
+  steps?: { text: string; via?: Via | undefined }[];
+  ms?: number;
+  mode?: AnalystMode;
 };
+export type Source = { title: string; url: string; via?: Via | undefined; date?: string | undefined };
 
 const KEY = "canton-agent-chat";
 const CONVO_KEY = "canton-agent-convo";
@@ -67,17 +73,18 @@ export function useAgent(focus?: Focus | null, persist = false) {
     setTurns((ts) => (ts.length ? [...ts.slice(0, -1), f(ts[ts.length - 1]!)] : ts));
 
   const ask = useCallback(
-    async (question: string) => {
+    async (question: string, mode?: AnalystMode) => {
       const q = question.trim();
       if (!q || busy) return;
       const history = [...turns.filter((t) => !t.error), { role: "user" as const, content: q }];
       setTurns([
         ...turns,
         { role: "user", content: q },
-        { role: "assistant", content: "", sources: [] },
+        { role: "assistant", content: "", sources: [], steps: [], ...(mode ? { mode } : {}) },
       ]);
       setBusy(true);
       setStatus("Checking the Canton database");
+      const started = Date.now();
       const ctrl = new AbortController();
       abort.current = ctrl;
       try {
@@ -86,10 +93,11 @@ export function useAgent(focus?: Focus | null, persist = false) {
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(
             persist
-              ? { ...(convo.current ? { conversation_id: convo.current } : {}), message: q, history: history.slice(0, -1).slice(-11).map(({ role, content }) => ({ role, content })) }
+              ? { ...(convo.current ? { conversation_id: convo.current } : {}), message: q, history: history.slice(0, -1).slice(-11).map(({ role, content }) => ({ role, content })), ...(mode ? { answer_mode: mode } : {}) }
               : {
                   messages: history.map(({ role, content }) => ({ role, content })),
                   ...(focus ? { focus } : {}),
+                  ...(mode ? { answer_mode: mode } : {}),
                 },
           ),
           signal: ctrl.signal,
@@ -126,15 +134,18 @@ export function useAgent(focus?: Focus | null, persist = false) {
               } catch {
                 /* private mode */
               }
-            } else if (e.type === "status") setStatus(e.text);
+            } else if (e.type === "status") {
+              setStatus(e.text);
+              patchLast((t) => ({ ...t, steps: [...(t.steps ?? []), { text: e.text, via: e.via }] }));
+            }
             else if (e.type === "text") patchLast((t) => ({ ...t, content: t.content + e.delta }));
             else if (e.type === "source")
               patchLast((t) => ({
                 ...t,
-                sources: [...(t.sources ?? []), { title: e.title, url: e.url }],
+                sources: [...(t.sources ?? []), { title: e.title, url: e.url, via: e.via, date: e.date }],
               }));
             else if (e.type === "done")
-              patchLast((t) => ({ ...t, content: e.text, sources: e.sources }));
+              patchLast((t) => ({ ...t, content: e.text, sources: t.sources?.length ? t.sources : e.sources, ms: Date.now() - started }));
             else if (e.type === "error") patchLast((t) => ({ ...t, error: errorMessage(e.message, "The assistant could not answer.") }));
           }
         }
@@ -147,7 +158,7 @@ export function useAgent(focus?: Focus | null, persist = false) {
         abort.current = null;
       }
     },
-    [busy, turns, focus],
+    [busy, turns, focus, persist],
   );
 
   const stop = useCallback(() => abort.current?.abort(), []);

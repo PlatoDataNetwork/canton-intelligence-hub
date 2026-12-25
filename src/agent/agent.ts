@@ -3,6 +3,8 @@ import { z } from "zod";
 
 import { docToText, ecosystemStats, getProject, listProjects, searchKnowledge, siteUrl } from "@/lib/analyst/search";
 import { feedSlug } from "@/lib/feed-slug";
+import { isPublishedSignal } from "@/lib/feed-publication";
+import { rankSignals, type FeedRow } from "./rank-signals";
 import { readWebPage } from "./web.server";
 import { youSearch } from "./you-search.server";
 import { aiGateway } from "@/lib/server/ai-gateway";
@@ -51,7 +53,7 @@ const YouSearchInput = z.object({
   extraction_mode: z.enum(["snippets", "highlights", "full_page"]).optional(),
 });
 const ReadInput = z.object({ url: z.string().url().max(500) });
-const FeedInput = z.object({ query: z.string().min(2).max(200), limit: z.number().int().min(1).max(12).optional() });
+const FeedInput = z.object({ query: z.string().min(2).max(200), limit: z.number().int().min(1).max(12).optional(), days: z.number().int().min(1).max(90).optional() });
 
 const obj = (properties: Record<string, unknown>, required: string[] = []) =>
   ({ type: "object" as const, properties, required, additionalProperties: false });
@@ -60,7 +62,7 @@ const TOOLS: { name: string; description: string; input_schema: Record<string, u
   { name: "get_project", description: "Full record of one registry company or project by id or name.", input_schema: obj({ name: { type: "string" } }, ["name"]) },
   { name: "list_projects", description: "List registry companies, optionally filtered by category (e.g. Validator, DeFi, Wallet).", input_schema: obj({ category: { type: "string" } }) },
   { name: "ecosystem_stats", description: "Totals for the ecosystem: project counts, categories, top GitHub repos, snapshot date.", input_schema: obj({}) },
-  { name: "search_feed", description: "Search our own Signal Feed (canton.w3ai.io). Returns signal titles, dates, summaries and our own signal page URLs — cite these for news.", input_schema: obj({ query: { type: "string" }, limit: { type: "integer", description: "1-12, default 8" } }, ["query"]) },
+  { name: "search_feed", description: "Search our own Signal Feed (canton.w3ai.io). Returns signal titles, dates, summaries and our own signal page URLs — cite these for news.", input_schema: obj({ query: { type: "string" }, limit: { type: "integer", description: "1-12, default 8" }, days: { type: "integer", description: "Only signals from the last N days (1-90). With days set, a query like \"latest\" lists the newest signals." } }, ["query"]) },
   {
     name: "you_search",
     description: "Search the live web using a web search API. Returns ranked web and news results with snippets, titles, URLs, and timestamps for grounding analyst answers.",
@@ -76,10 +78,13 @@ const TOOLS: { name: string; description: string; input_schema: Record<string, u
   { name: "read_page", description: "Read one public web page as text (https only).", input_schema: obj({ url: { type: "string" } }, ["url"]) },
 ];
 
+/** Where a step looked: this site's own data, You.com's live web search, or one page read in full. */
+export type Via = "site" | "web" | "page";
+
 export type AgentEvent =
-  | { type: "status"; text: string }
+  | { type: "status"; text: string; via?: Via }
   | { type: "text"; delta: string }
-  | { type: "source"; title: string; url: string }
+  | { type: "source"; title: string; url: string; via?: Via; date?: string }
   | { type: "done"; text: string; sources: { title: string; url: string }[] }
   | { type: "error"; message: string };
 
@@ -91,14 +96,15 @@ async function runTool(
   emit: (e: AgentEvent) => void,
   sources: Map<string, string>,
 ): Promise<{ content: string; is_error?: boolean }> {
-  const cite = (title: string, url: string) => {
-    if (url && /^https?:/.test(url) && !sources.has(url)) { sources.set(url, title); emit({ type: "source", title, url }); }
+  const via: Via = name === "you_search" ? "web" : name === "read_page" ? "page" : "site";
+  const cite = (title: string, url: string, date?: string | null) => {
+    if (url && /^https?:/.test(url) && !sources.has(url)) { sources.set(url, title); emit({ type: "source", title, url, via, ...(date ? { date } : {}) }); }
   };
   const bad = (e: z.ZodError) => ({ content: `Invalid input: ${e.message}`, is_error: true });
   try {
     if (name === "search_knowledge") {
       const p = SearchInput.safeParse(input); if (!p.success) return bad(p.error);
-      emit({ type: "status", text: `Searching Canton data for ${p.data.query}` });
+      emit({ type: "status", text: `Searching Canton data for ${p.data.query}`, via });
       const docs = searchKnowledge(p.data.query, { kind: p.data.kind, limit: p.data.limit ?? 8 });
       for (const d of docs) cite(d.title, siteUrl(d));
       return { content: docs.map((d) => docToText(d, 1500)).join("\n\n") || "No matches." };
@@ -107,21 +113,21 @@ async function runTool(
       const p = ProjectInput.safeParse(input); if (!p.success) return bad(p.error);
       const d = getProject(p.data.name);
       if (!d) return { content: "No such project." };
-      emit({ type: "status", text: `Reading ${d.title}` });
+      emit({ type: "status", text: `Reading ${d.title}`, via });
       cite(d.title, siteUrl(d));
       return { content: docToText(d, 6000) };
     }
     if (name === "list_projects") {
       const p = ListInput.safeParse(input); if (!p.success) return bad(p.error);
-      emit({ type: "status", text: "Listing projects" });
+      emit({ type: "status", text: "Listing projects", via });
       return { content: JSON.stringify(listProjects(p.data.category).slice(0, 300)) };
     }
     if (name === "ecosystem_stats") {
-      emit({ type: "status", text: "Counting the ecosystem" });
+      emit({ type: "status", text: "Counting the ecosystem", via });
       return { content: JSON.stringify(ecosystemStats()) };
     }
     if (name === "get_cip_index") {
-      emit({ type: "status", text: "Reading the Canton Index Protocol" });
+      emit({ type: "status", text: "Reading the Canton Index Protocol", via });
       const { cantonIndex } = await import("@/research/canton-index.server");
       const idx: any = await cantonIndex("https://canton.w3ai.io");
       cite("CIPX Index — Canton Signals", "https://canton.w3ai.io/index");
@@ -130,29 +136,29 @@ async function runTool(
     }
     if (name === "search_feed") {
       const p = FeedInput.safeParse(input); if (!p.success) return bad(p.error);
-      emit({ type: "status", text: `Searching our Signal Feed for ${p.data.query}` });
+      emit({ type: "status", text: `Searching our Signal Feed for ${p.data.query}`, via });
       const { createClient } = await import("@supabase/supabase-js");
       const url = process.env["SUPABASE_URL"] || import.meta.env["VITE_SUPABASE_URL"];
       const key = process.env["SUPABASE_PUBLISHABLE_KEY"] || import.meta.env["VITE_SUPABASE_PUBLISHABLE_KEY"];
       const sb = createClient(url as string, key as string, { auth: { persistSession: false } });
-      const { data: rows } = await sb
+      // GitHub pushes outnumber stories many times over, so they are left out: this tool answers news questions.
+      let q = sb
         .from("feed_items")
-        .select("title,description,host,published_at,fetched_at")
-        .order("fetched_at", { ascending: false, nullsFirst: false })
-        .limit(600);
-      const terms = p.data.query.toLowerCase().match(/[a-z0-9]{2,}/g) ?? [];
-      const scored = (rows ?? [])
-        .map((r) => {
-          const hay = `${r.title ?? ""} ${r.description ?? ""}`.toLowerCase();
-          const s = terms.reduce((acc, t) => acc + (hay.includes(t) ? 1 : 0), 0);
-          return { r, s };
-        })
-        .filter((x) => x.s > 0)
-        .sort((a, b) => b.s - a.s)
-        .slice(0, p.data.limit ?? 8);
-      const stories = scored.map(({ r }) => {
+        .select("url,title,description,host,source_type,published_at,fetched_at")
+        .neq("source_type", "github")
+        .order("published_at", { ascending: false, nullsFirst: false })
+        .limit(1000);
+      if (p.data.days) q = q.gte("published_at", new Date(Date.now() - p.data.days * 86_400_000).toISOString());
+      const { data: rows } = await q;
+      const ranked = rankSignals((rows ?? []) as FeedRow[], p.data.query, !!p.data.days);
+      // Only signals with a finished article have a page to cite.
+      const near = ranked.slice(0, 60);
+      const { data: done } = await sb.rpc("feed_rewritten_urls", { _urls: near.map((r) => r.url) });
+      const ready = new Set(((done ?? []) as (string | { feed_rewritten_urls: string })[]).map((d) => (typeof d === "string" ? d : d.feed_rewritten_urls)));
+      const scored = near.filter((r) => isPublishedSignal(r, ready)).slice(0, p.data.limit ?? 8);
+      const stories = scored.map((r) => {
         const storyUrl = `https://canton.w3ai.io/signals/${feedSlug(r.title || "")}`;
-        cite(r.title || "Signal", storyUrl);
+        cite(r.title || "Signal", storyUrl, r.published_at || r.fetched_at);
         return {
           title: r.title,
           date: r.published_at || r.fetched_at,
@@ -165,7 +171,7 @@ async function runTool(
     }
     if (name === "you_search") {
       const p = YouSearchInput.safeParse(input); if (!p.success) return bad(p.error);
-      emit({ type: "status", text: `Searching the web for ${p.data.query}` });
+      emit({ type: "status", text: `Searching the web for ${p.data.query}`, via });
       const results = await youSearch({
         query: p.data.query,
         count: p.data.count,
@@ -173,12 +179,12 @@ async function runTool(
         includeDomains: p.data.include_domains,
         extraction: p.data.extraction_mode,
       });
-      for (const r of results) cite(r.title, r.url);
+      for (const r of results) cite(r.title, r.url, r.published);
       return { content: results.length ? JSON.stringify(results) : "No results." };
     }
     if (name === "read_page") {
       const p = ReadInput.safeParse(input); if (!p.success) return bad(p.error);
-      emit({ type: "status", text: `Reading ${new URL(p.data.url).hostname}` });
+      emit({ type: "status", text: `Reading ${new URL(p.data.url).hostname}`, via });
       const page = await readWebPage(p.data.url);
       cite(page.title || new URL(p.data.url).hostname, p.data.url);
       return { content: JSON.stringify(page) };

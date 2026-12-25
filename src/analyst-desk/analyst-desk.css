@@ -1,0 +1,144 @@
+/* Analyst page. Colours are the dashboard's own tokens, so both themes and rebranded copies follow. */
+.ci-dash main.ana-page.dsk.dsk{display:grid;grid-template-columns:minmax(0,1fr) 372px;gap:0;height:100%;max-width:none;padding:0;overflow:hidden;position:relative}
+/* The CIPX page shows the same desk inside a tab, where nothing else gives it a height. */
+.dsk-embed{height:max(560px,calc(100vh - 190px));border-block:1px solid var(--line)}
+.dsk button,.dsk input,.dsk textarea{font:inherit;color:inherit}
+.dsk button{cursor:pointer}
+.dsk button:disabled{cursor:default;opacity:.45}
+.dsk :focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.dsk-main{display:flex;flex-direction:column;min-height:0;min-width:0}
+.dsk-scroll{flex:1;min-height:0;overflow-y:auto;padding:0 clamp(18px,4vw,56px);scrollbar-width:thin;scrollbar-color:var(--line2) transparent}
+.dsk-start,.dsk-thread,.dsk-dock .dsk-ask,.dsk-foot{width:100%;max-width:820px;margin-inline:auto}
+.dsk-start{padding:clamp(28px,8vh,88px) 0 32px}
+.dsk-start h1{margin:0;font-size:clamp(32px,4.4vw,56px);line-height:1.04;font-weight:700;letter-spacing:-.035em;text-wrap:balance}
+.dsk-start h1 span{display:block}
+.dsk-lede{max-width:60ch;margin:18px 0 28px;font-size:16px;line-height:1.55;color:var(--ink2)}
+.dsk-ask{display:block;border:1px solid var(--line2);border-radius:16px;background:var(--panel);transition:border-color .15s}
+.dsk-ask:focus-within{border-color:var(--blue)}
+.dsk-ask textarea{display:block;width:100%;resize:none;border:0;outline:0;background:transparent;padding:16px 18px 8px;font-size:17px;line-height:1.45;field-sizing:content;max-height:200px}
+.dsk-ask textarea:focus-visible{outline:0}
+.dsk-ask textarea::placeholder{color:var(--ink3)}
+.dsk-askbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 10px 10px 12px}
+.dsk-modes{display:flex;flex-wrap:wrap;gap:2px}
+.dsk-modes label{position:relative;cursor:pointer}
+.dsk-modes input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.dsk-modes span{display:block;padding:6px 11px;border-radius:8px;font-size:13px;color:var(--muted)}
+.dsk-modes label:hover span{color:var(--ink)}
+.dsk-modes input:checked+span{background:var(--panel2);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line2)}
+.dsk-modes input:focus-visible+span{outline:2px solid var(--blue);outline-offset:1px}
+.dsk .dsk-send{flex:none;display:grid;place-items:center;width:38px;height:38px;border:0;border-radius:11px;background:var(--brand-y,#e6ff6a);color:#0b0b0c}
+.dsk-send svg{width:18px;height:18px}
+.dsk-jobs{display:grid;gap:0;margin-top:34px;border-top:1px solid var(--line)}
+.dsk-job{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);align-items:center;column-gap:20px;padding:16px 0;border-bottom:1px solid var(--line)}
+.dsk-job h2{margin:0;font-size:15px;font-weight:600;letter-spacing:0;color:var(--ink)}
+.dsk-job p{grid-row:2;margin:2px 0 0;font-size:13px;color:var(--muted)}
+.dsk-job .dsk-row{grid-column:2;grid-row:1/3}
+.dsk-row{display:flex;flex-wrap:wrap;gap:8px}
+.dsk-job input{flex:1 1 110px;min-width:0;height:36px;padding:0 12px;border:1px solid var(--line);border-radius:9px;background:var(--panel);font-size:14px}
+.dsk-job input::placeholder{color:var(--ink3)}
+.dsk .dsk-btn{min-height:36px;padding:0 14px;border:1px solid var(--line2);border-radius:9px;background:transparent;font-size:13.5px;font-weight:500;color:var(--ink);transition:border-color .15s,background .15s}
+.dsk .dsk-btn:hover:not(:disabled){border-color:var(--ink3);background:var(--panel2)}
+.dsk .dsk-btn.solid{border-color:transparent;background:var(--brand-y,#e6ff6a);color:#0b0b0c}
+.dsk .dsk-btn.quiet{border-color:transparent;color:var(--muted);padding:0 10px}
+.dsk .dsk-btn.quiet:hover:not(:disabled){color:var(--ink)}
+
+.dsk-thread{padding:28px 0 60vh}
+.dsk-q{margin:44px 0 18px;scroll-margin-top:22px;font-size:clamp(20px,2.1vw,26px);line-height:1.25;font-weight:600;letter-spacing:-.02em;text-wrap:pretty;overflow-wrap:anywhere;color:var(--ink)}
+.dsk-q:first-child{margin-top:0}
+.dsk-a{font-size:15.5px;line-height:1.65;color:var(--ink);overflow-wrap:anywhere}
+.dsk-a p,.dsk-a ul,.dsk-a ol{margin:0 0 14px;max-width:70ch}
+.dsk-a ul,.dsk-a ol{padding-left:22px}
+.dsk-a li{margin:0 0 8px}
+.dsk-a ul{list-style:disc}.dsk-a ol{list-style:decimal}
+.dsk-a h3,.dsk-a h4{margin:24px 0 8px;font-size:16.5px;font-weight:600;letter-spacing:-.01em}
+.dsk-a a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--blue);text-decoration-thickness:1.5px;text-underline-offset:3px}
+.dsk-a a:hover{color:var(--blue)}
+.dsk-a table{display:block;max-width:100%;overflow-x:auto;border-collapse:collapse;margin:0 0 16px;font-size:14px;line-height:1.5}
+.dsk-a th,.dsk-a td{padding:9px 14px 9px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;min-width:110px}
+.dsk-a th{font-weight:600;color:var(--muted)}
+.dsk-a .dsk-steps,.dsk-a .dsk-trail{max-width:none}
+.dsk-a .dsk-steps{list-style:none;margin:0 0 14px;padding:0;font-size:14px;color:var(--ink3)}
+.dsk-a .dsk-steps li{margin:0;padding:3px 0}
+.dsk-steps li.on{color:var(--ink);display:flex;align-items:center;gap:10px}
+.dsk-steps li.on::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--blue);animation:dsk-beat 1s ease-in-out infinite alternate}
+.dsk-trail{margin:0 0 14px;font-size:13px;color:var(--muted)}
+.dsk-trail summary,.dsk-foot summary{cursor:pointer}
+.dsk-trail summary:hover{color:var(--ink)}
+.dsk-trail .dsk-steps{margin:8px 0 0;font-size:13px}
+.dsk-err{color:var(--bad)}
+.dsk-quiet{margin:0;font-size:14px;line-height:1.55;color:var(--muted)}
+.dsk-after{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:20px}
+.dsk-tools{display:flex;margin-left:auto}
+.dsk-tools button{display:grid;place-items:center;width:36px;height:36px;border:0;border-radius:9px;background:transparent;color:var(--muted)}
+.dsk-tools button:hover{background:var(--panel2);color:var(--ink)}
+.dsk-tools svg{width:17px;height:17px}
+.dsk-dock{padding:0 clamp(18px,4vw,56px)}
+.dsk-dock .dsk-ask textarea{font-size:16px;padding-top:13px}
+.dsk-foot{display:flex;align-items:start;justify-content:space-between;gap:16px;padding:10px clamp(18px,4vw,56px) 14px;max-width:calc(820px + 2*clamp(18px,4vw,56px));font-size:12.5px;color:var(--ink3)}
+.dsk-foot p{margin:6px 0 0;max-width:70ch}
+.dsk-foot button{flex:none;padding:0;border:0;background:none;color:var(--muted)}
+.dsk-foot button:hover{color:var(--ink);text-decoration:underline}
+
+.dsk-side{display:flex;flex-direction:column;min-height:0;border-left:1px solid var(--line);background:var(--panel)}
+.dsk-tabs{display:flex;gap:18px;padding:0 20px;border-bottom:1px solid var(--line)}
+.dsk-tabs button{padding:15px 0 13px;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;background:none;font-size:13.5px;font-weight:500;color:var(--muted);white-space:nowrap}
+.dsk-tabs button:hover{color:var(--ink)}
+.dsk-tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--blue)}
+.dsk-tabs i{font-style:normal;font-variant-numeric:tabular-nums;margin-left:6px;color:var(--muted)}
+.dsk .dsk-close,.dsk-openers{display:none}
+.dsk-pane{flex:1;min-height:0;overflow-y:auto;padding:18px 20px 96px;scrollbar-width:thin;scrollbar-color:var(--line2) transparent}
+.dsk-ev section+section{margin-top:26px}
+.dsk-ev h3{margin:0 0 6px;font-size:13px;font-weight:600;color:var(--ink)}
+.dsk-ev h3 span{margin-left:4px;font-weight:500;color:var(--ink3)}
+.dsk-ev ul{list-style:none;margin:0;padding:0}
+.dsk-ev li{animation:dsk-in .35s ease-out both}
+.dsk-ev a{display:flex;gap:11px;padding:9px 0;color:inherit;text-decoration:none}
+.dsk-ev svg{flex:none;width:15px;height:15px;margin-top:3px;color:var(--muted)}
+.dsk-ev section:first-child svg{color:var(--blue)}
+.dsk-ev a span{min-width:0}
+.dsk-ev b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:13.5px;line-height:1.4;font-weight:500}
+.dsk-ev a:hover b{text-decoration:underline;text-underline-offset:3px}
+.dsk-ev small{display:block;margin-top:2px;font-size:12px;color:var(--ink3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dsk-wire>div{display:grid;grid-template-columns:34px minmax(0,1fr) auto;align-items:start;gap:4px;padding:8px 0;border-bottom:1px solid var(--line)}
+.dsk-wire time{padding-top:9px;font-size:12px;font-variant-numeric:tabular-nums;color:var(--ink3)}
+.dsk-wire a{padding:7px 0;font-size:13.5px;line-height:1.42;color:var(--ink);text-decoration:none}
+.dsk-wire a:hover{text-decoration:underline;text-underline-offset:3px}
+.dsk-score{display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}
+.dsk-score b{margin-left:4px;font-size:17px;font-variant-numeric:tabular-nums;color:var(--ink)}
+.dsk-game h3{margin:22px 0 0;font-size:18px;line-height:1.3;font-weight:600;letter-spacing:-.015em}
+.dsk-game blockquote{margin:12px 0 0;padding:0;border:0;font-size:15px;line-height:1.5;color:var(--ink2)}
+.dsk-options{display:grid;gap:8px;margin-top:18px}
+.dsk-options button{min-height:46px;padding:10px 14px;border:1px solid var(--line2);border-radius:11px;background:transparent;text-align:left;font-size:14.5px;font-weight:500;transition:border-color .15s,background .15s}
+.dsk-options.more{grid-template-columns:1fr 1fr}
+.dsk-options.more button{min-height:88px;text-align:center;overflow-wrap:anywhere}
+.dsk-options button:hover:not(:disabled){border-color:var(--ink3);background:var(--panel2)}
+.dsk .dsk-options button.right{opacity:1;border-color:var(--good);box-shadow:inset 0 0 0 1px var(--good)}
+.dsk .dsk-options button.wrong{opacity:1;border-color:var(--bad)}
+.dsk-verdict p{margin:16px 0 14px;font-size:14px;line-height:1.55;color:var(--ink2)}
+.dsk-verdict b{color:var(--ink)}
+@keyframes dsk-beat{to{opacity:.25}}
+@keyframes dsk-in{from{opacity:0;transform:translateY(6px)}}
+
+@media(max-width:1180px){
+  .ci-dash main.ana-page.dsk.dsk{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+  .dsk-openers{display:flex;gap:18px;order:-1;padding:0 18px;border-bottom:1px solid var(--line)}
+  .dsk-openers button{padding:11px 0;min-height:44px;border:0;background:none;font-size:13.5px;font-weight:500;color:var(--muted)}
+  .dsk-side{position:absolute;inset:0 0 0 auto;z-index:5;width:min(400px,100%);transform:translateX(100%);visibility:hidden;transition:transform .22s ease-out,visibility 0s .22s}
+  .dsk-side.open{transform:none;visibility:visible;transition:transform .22s ease-out}
+  .dsk .dsk-close{display:block;margin-left:auto}
+}
+@media(max-width:640px){
+  .dsk-start{padding-top:26px}
+  .dsk-job{grid-template-columns:minmax(0,1fr);row-gap:0}
+  .dsk-job p{grid-row:auto}
+  .dsk-job .dsk-row{grid-column:1;grid-row:auto;margin-top:12px}
+  .dsk-ask textarea{font-size:16px}
+  .dsk-modes{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-4px}
+  .dsk-modes span{padding:8px 10px;white-space:nowrap}
+  .dsk-tabs{gap:14px;padding:0 16px}
+  .dsk .dsk-btn,.dsk-job input{min-height:42px}
+}
+@media(prefers-reduced-motion:reduce){.dsk *{animation:none!important;transition:none!important}}
+/* The page is the Agent, full size: its floating shortcut would only cover the live wire. */
+.ci-dash:has(main.dsk) .agent-fab{display:none}
+html[data-theme=light] .dsk :is(.dsk-send,.dsk-btn.solid){color:#fff}

@@ -1,5 +1,6 @@
 import { runAgent, type AgentEvent, type ChatTurn } from "./agent";
 import { foldHistory } from "./history";
+import { modeNote, parseMode } from "./modes";
 
 // The filings agent's endpoint: POST { messages: [{role, content}] }, answered as a server-sent event stream of
 // status lines, text, sources and a final "done". Limits: 2,000 characters a question, the last 12 turns, and a
@@ -78,6 +79,7 @@ export async function handleAgent(request: Request): Promise<Response> {
             { error: "Ask a question of up to 2,000 characters." },
             { status: 400 },
           );
+        const mode = parseMode(body?.["answer_mode"]);
         const question = turns.at(-1)?.content ?? "";
         const enc = new TextEncoder();
         const stream = new ReadableStream({
@@ -97,7 +99,7 @@ export async function handleAgent(request: Request): Promise<Response> {
               controller.enqueue(enc.encode(`data: ${JSON.stringify(e)}\n\n`));
             };
             try {
-              await runAgent(turns, emit, request.signal, focus ? focusNote(focus) : undefined);
+              await runAgent(turns, emit, request.signal, [mode ? modeNote(mode) : "", focus ? focusNote(focus) : ""].filter(Boolean).join("\n\n") || undefined);
             } catch {
               emit({
                 type: "error",
