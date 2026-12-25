@@ -17,4 +17,14 @@ export function pageHeadHtml({ eyebrow, primary, secondary, lede, extra = "", ta
 }
 
 declare global { interface Window { CantonPageHead?: typeof pageHeadHtml } }
-if (typeof window !== "undefined") window.CantonPageHead = pageHeadHtml;
+
+/**
+ * Installs the global the legacy static scripts call. Call this from a module whose
+ * bindings are actually used: package.json sets "sideEffects": false, so a bare
+ * `import "..."` taken for this module's startup side effect is dropped from production builds.
+ */
+export function installPageHeadHtml(): void {
+  if (typeof window !== "undefined") window.CantonPageHead = pageHeadHtml;
+}
+
+installPageHeadHtml();

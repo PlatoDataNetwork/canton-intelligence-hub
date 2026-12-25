@@ -4,7 +4,9 @@ import { useEffect, useRef } from "react";
 import { useRouter } from "@tanstack/react-router";
 import { esc, hashToApp, loadLegacy } from "./LegacyMount";
 import { startFeedRefresh } from "@/lib/feed-refresh";
-import "@/components/site/page-head-html";
+import { installPageHeadHtml } from "@/components/site/page-head-html";
+
+installPageHeadHtml();
 
 type Reg = { projects: { id: string; name: string }[]; news: unknown[] };
 declare global { interface Window { CantonFeed?: { render: (c: Record<string, unknown>) => void; destroy: () => void; update?: () => void } } }

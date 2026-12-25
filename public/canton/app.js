@@ -249,7 +249,7 @@ function overview() {
   const OS = window.__ciOverviewStats || {};
   const capDot = { live: 'good', partial: 'warn', off: '' }, capWord = { live: 'Live', partial: 'Partial', off: 'Not connected' };
   view.innerHTML = `
-  ${pageHead({ eyebrow: 'Ecosystem Overview', primary: { raw: '<span class="notranslate" translate="no">Canton Signals.</span>' }, secondary: 'The ecosystem, sourced.', lede: `A sourced registry of the Canton Network ecosystem. Every figure below is extracted from a public source on ${R.generated}; where a source could not be read, the gap is shown instead of a number.` })}
+  ${pageHead({ eyebrow: 'Ecosystem Overview', primary: { raw: '<span class="notranslate" translate="no">Canton Signals.</span>' }, secondary: 'Open Source Intelligence.', lede: `A sourced registry of the Canton Network ecosystem. Every figure below is extracted from a public source on ${R.generated}; where a source could not be read, the gap is shown instead of a number.` })}
   <div class="card"><div class="kpis kpis-overview">
     <a class="kpi kpi-link" href="#/registry"><b data-overview-projects>${num(R.projects.length + (OS.registryAdditions || 0))}</b><span>Projects in Registry</span></a>
     <a class="kpi kpi-link" href="#/github"><b>${num(G.repos.length)}</b><span>Repositories Tracked</span></a>

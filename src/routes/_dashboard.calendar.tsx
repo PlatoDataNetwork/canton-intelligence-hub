@@ -1,6 +1,8 @@
 import { useEffect, useRef } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import "@/components/site/page-head-html";
+import { installPageHeadHtml } from "@/components/site/page-head-html";
+
+installPageHeadHtml();
 
 type Cal = { render: (o: { view: HTMLElement; esc: (s: unknown) => string }) => Promise<void>; destroy: () => void };
 declare global { interface Window { CantonCalendar?: Cal } }
