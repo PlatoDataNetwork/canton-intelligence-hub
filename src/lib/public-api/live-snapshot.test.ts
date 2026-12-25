@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-const store = vi.hoisted(() => ({ run: { started_at: "2026-12-24T06:00:10.000Z" } as { started_at: string } | null, owners: [] as unknown[], fail: false }));
+const store = vi.hoisted(() => ({ run: { started_at: "2099-01-01T06:00:10.000Z" } as { started_at: string } | null, owners: [] as unknown[], fail: false }));
 vi.mock("@/integrations/supabase/client.server", () => ({ supabaseAdmin: { from: (table: string) => {
   const error = store.fail ? { message: "down" } : null;
   const chain: Record<string, unknown> = {};
@@ -18,8 +18,8 @@ describe("live project snapshot", () => {
     const data = await import("./data"), live = await import("./live-snapshot.server");
     const before = data.listProjects({}).total;
     await live.refreshDirectory();
-    expect(data.SNAPSHOT_AT).toBe("2026-12-24T06:00:10.000Z");
-    expect(data.snapshotFreshness(Date.parse("2026-12-24T09:00:00Z"))).toMatchObject({ snapshot_stale: false, profiles_built_at: data.PROFILES_BUILT_AT });
+    expect(data.SNAPSHOT_AT).toBe("2099-01-01T06:00:10.000Z");
+    expect(data.snapshotFreshness(Date.parse("2099-01-01T09:00:00Z"))).toMatchObject({ snapshot_stale: false, profiles_built_at: data.PROFILES_BUILT_AT });
     expect(data.listProjects({}).total).toBe(before + 1);
     expect(data.projectDetail(data.findProject("brand-new")!)).toMatchObject({ name: "Brand New", description: "Found by the daily check." });
   });

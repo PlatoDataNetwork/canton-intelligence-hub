@@ -20,7 +20,7 @@ describe('Calendar refresh persistence during official-source outages', () => {
     state.rows = [{ source: 'Canton Foundation', url: 'https://sv-cal.canton.foundation/', ok: true, checked_at: previousTime, last_success_at: previousTime, events: savedEvents }];
     vi.stubGlobal('fetch', vi.fn(async (url: string) => {
       if (url.includes('canton.foundation')) throw new Error('Simulated official-source outage');
-      return new Response('<script id="__NEXT_DATA__">' + JSON.stringify({ props: { pageProps: { initialData: { data: { upcoming: { entries: [], has_more: false } } } } } }) + '</script>');
+      return new Response('BEGIN:VCALENDAR\r\nVERSION:2.0\r\nEND:VCALENDAR\r\n');
     }));
 
     await runCalendarSync();

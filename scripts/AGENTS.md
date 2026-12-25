@@ -8,4 +8,4 @@
 - Rebuild white-paper directory figures with whitepaper-directory-figures.py after Registry updates; mirror Adoption/Social Pulse rules and preserve underlying snapshot dates so charts remain reproducible rather than appearing freshly measured.
 - Build technical report diagrams with whitepaper-technical-figures.py; keep conceptual flows distinct from the archived-data revenue chart so explanations never masquerade as measured benchmarks.
 
-- Restore ignored public/canton/data/github.json from github.json.asset.json before offline rebuilds; publish the full snapshot through that pointer because it exceeds Git limits. The legacy client reads the same-origin asset URL.
+- Restore ignored public/canton/data/github.json from github.json.asset.json before offline rebuilds; publish it as `github-<date>.json` next to that pointer, under 10 MB (leave out `url` values that only repeat the repository name, and nulls), then update the pointer and remove the previous dated file. The legacy client reads the same-origin URL.

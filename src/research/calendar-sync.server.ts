@@ -1,4 +1,5 @@
-import { normalizeSchedule, normalizeLuma, updateCalendarSource, type CalendarEvent, type CalendarSourceSnapshot } from './calendar-data';
+import { normalizeSchedule, updateCalendarSource, type CalendarEvent, type CalendarSourceSnapshot } from './calendar-data';
+import { icsUrl, lastYearOn, readIcs } from './calendar-feeds';
 
 export async function runCalendarSync() {
   const { supabaseAdmin: db } = await import('@/integrations/supabase/client.server');
@@ -6,14 +7,14 @@ export async function runCalendarSync() {
   if (error) throw new Error('Could not read saved calendar sources');
   const sources = [
     { name: 'Canton Foundation', url: 'https://sv-cal.canton.foundation/', feed: 'https://sv-cal.canton.foundation/schedule.json', parse: async (r: Response) => normalizeSchedule(await r.json()) },
-    { name: 'Canton Network', url: 'https://luma.com/cantonnetwork', feed: 'https://luma.com/cantonnetwork', parse: async (r: Response) => normalizeLuma(await r.text()) },
+    { name: 'Canton Network', url: 'https://luma.com/cantonnetwork', feed: icsUrl('cal-cxPTJBbZipjDb9e'), parse: async (r: Response) => lastYearOn(readIcs(await r.text(), { source: 'Canton Network', url: 'https://luma.com/cantonnetwork' })) },
   ];
   const results = await Promise.all(sources.map(async source => {
     const row = data?.find(s => s.source === source.name);
     const previous: CalendarSourceSnapshot | undefined = row ? { name: row.source, url: row.url, ok: row.ok, checkedAt: row.checked_at, lastSuccessAt: row.last_success_at, events: row.events as unknown as CalendarEvent[] } : undefined;
     let events: CalendarEvent[] = [], ok = false;
     try {
-      const response = await fetch(source.feed, { signal: AbortSignal.timeout(15000), cache: 'no-store' });
+      const response = await fetch(source.feed, { signal: AbortSignal.timeout(15000), cache: 'no-store', headers: { 'User-Agent': 'Mozilla/5.0 (compatible; Signals calendar)' } });
       if (!response.ok) throw new Error('Official source unavailable');
       events = await source.parse(response); ok = true;
     } catch { /* Keep the last successful source snapshot, not an invented cancellation. */ }
