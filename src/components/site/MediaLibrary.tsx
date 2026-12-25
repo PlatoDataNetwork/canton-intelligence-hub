@@ -27,7 +27,7 @@ export function MediaLibrary({ active }: { active?: LibraryVideo }) {
             </Button>
           ))}
         </div>
-        {active && <IntroVideoOverlay open src={active.src} shareUrl={videoShareUrl(active.id)} onClose={() => { void navigate({ to: "/video" }); }} />}
+        {active && <IntroVideoOverlay open src={active.src} shareUrl={videoShareUrl(active.id)} onClose={() => { void navigate({ to: "/media" }); }} />}
       </main>
     </SiteLayout>
   );

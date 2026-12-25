@@ -13,8 +13,8 @@ export const Route = createFileRoute("/video")({
     }
   },
   head: () => ({
-    meta: [{ title }, { name: "description", content: description }, { property: "og:title", content: title }, { property: "og:description", content: description }, { property: "og:type", content: "website" }, { property: "og:url", content: "https://canton.w3ai.io/video" }, { name: "twitter:card", content: "summary_large_image" }],
-    links: [{ rel: "canonical", href: "https://canton.w3ai.io/video" }],
+    meta: [{ title }, { name: "description", content: description }, { property: "og:title", content: title }, { property: "og:description", content: description }, { property: "og:type", content: "website" }, { property: "og:url", content: "https://canton.w3ai.io/media" }, { name: "twitter:card", content: "summary_large_image" }],
+    links: [{ rel: "canonical", href: "https://canton.w3ai.io/media" }],
   }),
   component: MediaLibrary,
 });

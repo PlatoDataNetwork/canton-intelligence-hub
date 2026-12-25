@@ -21,6 +21,7 @@ import { Route as EcosystemRouteImport } from './routes/ecosystem'
 import { Route as FeedRouteImport } from './routes/feed'
 import { Route as IntelligencePreviewRouteImport } from './routes/intelligence-preview'
 import { Route as McpRouteImport } from './routes/mcp'
+import { Route as MediaRouteImport } from './routes/media'
 import { Route as ProjectsRouteImport } from './routes/projects'
 import { Route as ProposalRouteImport } from './routes/proposal'
 import { Route as ResearchDeckRouteImport } from './routes/research-deck'
@@ -251,6 +252,11 @@ const IntelligencePreviewRoute = IntelligencePreviewRouteImport.update({
 const McpRoute = McpRouteImport.update({
   id: '/mcp',
   path: '/mcp',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MediaRoute = MediaRouteImport.update({
+  id: '/media',
+  path: '/media',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ProjectsRoute = ProjectsRouteImport.update({
@@ -1168,6 +1174,7 @@ export interface FileRoutesByFullPath {
   '/feed': typeof FeedRoute
   '/intelligence-preview': typeof IntelligencePreviewRoute
   '/mcp': typeof McpRoute
+  '/media': typeof MediaRoute
   '/projects': typeof ProjectsRouteWithChildren
   '/proposal': typeof ProposalRoute
   '/research-deck': typeof ResearchDeckRoute
@@ -1353,6 +1360,7 @@ export interface FileRoutesByTo {
   '/feed': typeof FeedRoute
   '/intelligence-preview': typeof IntelligencePreviewRoute
   '/mcp': typeof McpRoute
+  '/media': typeof MediaRoute
   '/proposal': typeof ProposalRoute
   '/research-deck': typeof ResearchDeckRoute
   '/research-deck-preview': typeof ResearchDeckPreviewRoute
@@ -1538,6 +1546,7 @@ export interface FileRoutesById {
   '/feed': typeof FeedRoute
   '/intelligence-preview': typeof IntelligencePreviewRoute
   '/mcp': typeof McpRoute
+  '/media': typeof MediaRoute
   '/projects': typeof ProjectsRouteWithChildren
   '/proposal': typeof ProposalRoute
   '/research-deck': typeof ResearchDeckRoute
@@ -1725,6 +1734,7 @@ export interface FileRouteTypes {
     | '/feed'
     | '/intelligence-preview'
     | '/mcp'
+    | '/media'
     | '/projects'
     | '/proposal'
     | '/research-deck'
@@ -1910,6 +1920,7 @@ export interface FileRouteTypes {
     | '/feed'
     | '/intelligence-preview'
     | '/mcp'
+    | '/media'
     | '/proposal'
     | '/research-deck'
     | '/research-deck-preview'
@@ -2094,6 +2105,7 @@ export interface FileRouteTypes {
     | '/feed'
     | '/intelligence-preview'
     | '/mcp'
+    | '/media'
     | '/projects'
     | '/proposal'
     | '/research-deck'
@@ -2281,6 +2293,7 @@ export interface RootRouteChildren {
   FeedRoute: typeof FeedRoute
   IntelligencePreviewRoute: typeof IntelligencePreviewRoute
   McpRoute: typeof McpRoute
+  MediaRoute: typeof MediaRoute
   ProjectsRoute: typeof ProjectsRouteWithChildren
   ProposalRoute: typeof ProposalRoute
   ResearchDeckRoute: typeof ResearchDeckRoute
@@ -2472,6 +2485,13 @@ declare module '@tanstack/react-router' {
       path: '/mcp'
       fullPath: '/mcp'
       preLoaderRoute: typeof McpRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/media': {
+      id: '/media'
+      path: '/media'
+      fullPath: '/media'
+      preLoaderRoute: typeof MediaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/projects': {
@@ -3858,6 +3878,7 @@ const rootRouteChildren: RootRouteChildren = {
   FeedRoute: FeedRoute,
   IntelligencePreviewRoute: IntelligencePreviewRoute,
   McpRoute: McpRoute,
+  MediaRoute: MediaRoute,
   ProjectsRoute: ProjectsRouteWithChildren,
   ProposalRoute: ProposalRoute,
   ResearchDeckRoute: ResearchDeckRoute,

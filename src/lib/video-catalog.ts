@@ -25,5 +25,5 @@ export function legacyVideoDestination(searchStr: string) {
   const video = VIDEOS.find((entry) => entry.id === search.get("video"));
   search.delete("video");
   const query = search.toString();
-  return `${video ? videoPath(video.id) : "/video"}${query ? `?${query}` : ""}`;
+  return `${video ? videoPath(video.id) : "/media"}${query ? `?${query}` : ""}`;
 }

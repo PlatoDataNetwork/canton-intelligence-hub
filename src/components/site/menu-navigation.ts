@@ -21,7 +21,7 @@ export const MENU_SECTIONS: readonly MenuSection[] = [
   { label: "Read & watch", links: [
     { to: "/research", label: "Research", icon: NAV_ICONS["research"]! },
     { to: "/blog", label: "Blog", icon: SITE_ICONS["blog"]! },
-    { to: "/video", label: "Media", icon: NAV_ICONS["videos"]! },
+    { to: "/media", label: "Media", icon: NAV_ICONS["media"]! },
   ] },
   { label: "Build", links: [
     { to: "/developers", label: "Developers", icon: NAV_ICONS["developers"]! },

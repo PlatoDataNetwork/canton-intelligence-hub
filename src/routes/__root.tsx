@@ -165,7 +165,7 @@ const SITE_SCHEMA = {
   ],
 };
 /** Pages that publish their own canonical link in head(). */
-const OWN_CANONICAL = (path: string) => path === "/videos" || path === "/video" || path.startsWith("/video/") || path === "/deepdive" || path === "/network/analytics";
+const OWN_CANONICAL = (path: string) => path === "/videos" || path === "/video" || path === "/media" || path.startsWith("/video/") || path === "/deepdive" || path === "/network/analytics";
 
 function RootShell({ children }: { children: ReactNode }) {
   const { pathname } = useLocation();
@@ -195,7 +195,7 @@ function RootShell({ children }: { children: ReactNode }) {
   );
 }
 
-const SITE_PATHS = new Set(["/", "/about", "/ecosystem", "/research", "/blog", "/intelligence", "/intelligence-preview", "/cip-index", "/cipx-index", "/video", "/deepdive", "/community", "/disclaimer", "/proposal", "/tour", "/ask", "/projects", "/rewards", "/signals-v2"]);
+const SITE_PATHS = new Set(["/", "/about", "/ecosystem", "/research", "/blog", "/intelligence", "/intelligence-preview", "/cip-index", "/cipx-index", "/video", "/media", "/deepdive", "/community", "/disclaimer", "/proposal", "/tour", "/ask", "/projects", "/rewards", "/signals-v2"]);
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
