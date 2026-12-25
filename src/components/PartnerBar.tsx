@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { Link } from "@tanstack/react-router";
 import { sendCiCommand } from "@/lib/ci-frame";
 import { Button } from "@/components/ui/button";
 import { BrandMark } from "@/components/BrandMark";
@@ -245,7 +246,7 @@ export function PartnerBar() {
         </a>
         <span className="pb-spacer" />
         <a href="/signals" className="pb-agent" data-pb-pin-anchor="" title="Canton Signal Feed">Signals <i aria-hidden="true" /></a>
-        <span className="pb-agent" title="Genesis">Genesis <i aria-hidden="true" /></span>
+        <Link to="/genesis" className="pb-agent" title="Genesis">Genesis <i aria-hidden="true" /></Link>
         <button type="button" className="pb-agent" data-ow-agent="" aria-haspopup="dialog" aria-expanded="false" title="Ask the Canton Agent">Agent <i aria-hidden="true" /></button>
         <a href="/signals" className="pb-btn" data-tablet-action="" aria-label="Signals" title="Signals">{SignalsIcon}</a>
         {pinnedPages.length > 0 && <span className="pb-pins">{pinnedPages.map((pin) => (

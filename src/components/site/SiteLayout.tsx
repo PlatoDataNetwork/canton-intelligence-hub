@@ -67,9 +67,9 @@ export function SiteLayout({ children, initialVideo = false, onVideoClose, video
             <a href="/signals" className="site-pill">
               Signals <i className="site-dot" />
             </a>
-            <span className="site-pill">
+            <Link to="/genesis" className="site-pill">
               Genesis <i className="site-dot" />
-            </span>
+            </Link>
             <button type="button" className="site-pill" data-ow-agent="" aria-haspopup="dialog" aria-expanded={false} title="Ask the Canton Agent">
               Agent <i className="site-dot" />
             </button>
