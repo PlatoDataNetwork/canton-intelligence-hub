@@ -15,10 +15,10 @@ export type YouResult = {
 };
 
 const FRESHNESS: Record<Exclude<YouFreshness, "any">, string> = {
-  day: "pd",
-  week: "pw",
-  month: "pm",
-  year: "py",
+  day: "day",
+  week: "week",
+  month: "month",
+  year: "year",
 };
 
 export async function youSearch(opts: {
@@ -44,17 +44,26 @@ export async function youSearch(opts: {
   // extraction_mode maps to how deep the analyst reads before citing:
   // snippets = fast grounding, highlights = preferred livecrawl, full_page = deep read.
   if (opts.extraction === "highlights") {
-    p.set("livecrawl", "preferred");
+    p.set("livecrawl", "web");
     p.set("livecrawl_formats", "markdown");
   } else if (opts.extraction === "full_page") {
-    p.set("livecrawl", "max");
+    p.set("livecrawl", "web");
     p.set("livecrawl_formats", "markdown");
   }
 
-  const res = await fetch(`${ENDPOINT}?${p.toString()}`, {
-    headers: { "X-API-Key": key, Accept: "application/json" },
-    signal: AbortSignal.timeout(25000),
-  });
+  const send = (q: URLSearchParams) =>
+    fetch(`${ENDPOINT}?${q.toString()}`, {
+      headers: { "X-API-Key": key, Accept: "application/json" },
+      signal: AbortSignal.timeout(25000),
+    });
+  let res = await send(p);
+  if (res.status === 422) {
+    // You.com refused one of the optional settings. Say which were sent, then ask again with the query alone.
+    const why = (await res.text().catch(() => "")).slice(0, 300);
+    const { query: _query, ...sent } = Object.fromEntries(p);
+    console.warn("you.com refused the search settings", JSON.stringify(sent), why);
+    res = await send(new URLSearchParams({ query: opts.query, count: p.get("count") ?? "10" }));
+  }
   if (!res.ok) throw new Error(`Web search failed (${res.status}).`);
   const data = (await res.json()) as {
     results?: { web?: Record<string, unknown>[]; news?: Record<string, unknown>[] };
