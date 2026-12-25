@@ -91,7 +91,7 @@ export function AgentLauncher() {
       <section className="owa-panel" role="dialog" aria-label="Agent">
         <header>
           <div>
-            <b>Agent</b>
+            <b>Signals Agent</b>
             <span>Canton data and the live web, cited</span>
           </div>
           <Button type="button" variant="ghost" size="icon" onClick={() => setExpanded((value) => !value)} aria-label={expanded ? "Restore Agent sidebar" : "Expand Agent"} title={expanded ? "Restore sidebar" : "Expand Agent"}>
