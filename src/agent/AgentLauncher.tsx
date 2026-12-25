@@ -16,6 +16,7 @@ export function AgentLauncher() {
   const path = useRouterState({ select: (state) => state.location.pathname });
   const [open, setOpen] = useState(false);
   const [expanded, setExpanded] = useState(false);
+  const [panelTop, setPanelTop] = useState(0);
   const [focus, setFocus] = useState<Focus | null>(null);
   const [prompt, setPrompt] = useState<{ id: number; text: string } | null>(null);
   const visible = open && !HIDDEN.test(path);
@@ -66,9 +67,27 @@ export function AgentLauncher() {
     };
   }, [visible, expanded, path]);
 
+  useEffect(() => {
+    if (!visible) return;
+    const bars = [...document.querySelectorAll<HTMLElement>(".partner-bar, .site-nav, .ci-tape")];
+    const measure = () => setPanelTop(Math.ceil(Math.max(0, ...bars.map((bar) =>
+      bar.getClientRects().length ? bar.getBoundingClientRect().bottom : 0,
+    ))));
+    measure();
+    const observer = new ResizeObserver(measure);
+    bars.forEach((bar) => observer.observe(bar));
+    window.addEventListener("resize", measure);
+    window.addEventListener("scroll", measure, true);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", measure);
+      window.removeEventListener("scroll", measure, true);
+    };
+  }, [visible, expanded, path]);
+
   if (!visible) return null;
   return (
-    <div className={`owa${expanded ? " owa-wide" : ""}`}>
+    <div className={`owa${expanded ? " owa-wide" : ""}`} style={{ top: panelTop }}>
       <section className="owa-panel" role="dialog" aria-label="Agent">
         <header>
           <div>
