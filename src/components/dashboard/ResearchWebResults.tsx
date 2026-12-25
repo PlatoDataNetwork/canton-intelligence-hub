@@ -1,4 +1,4 @@
-import { useEffect, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { createPortal } from "react-dom";
 import { Globe, X } from "lucide-react";
 import "./research-web-results.css";
@@ -15,7 +15,12 @@ type Source = {
   favicon?: string;
   age?: string;
 };
-const MAX_RESULTS = 8;
+const PAGE_SIZE = 8;
+export function researchResultPage<T>(sources: T[], requestedPage: number) {
+  const pages = Math.max(1, Math.ceil(sources.length / PAGE_SIZE));
+  const page = Math.min(Math.max(1, Math.trunc(requestedPage) || 1), pages);
+  return { page, pages, results: sources.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE) };
+}
 const cache = new Map<string, Source[]>();
 
 const isWebUrl = (url: unknown): url is string =>
@@ -82,10 +87,17 @@ function WebResults({ question }: { question: string }) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
   const [retry, setRetry] = useState(0);
+  const [page, setPage] = useState(1);
+  const resultsRef = useRef<HTMLDivElement>(null);
+  const current = researchResultPage(sources, page);
+  useEffect(() => {
+    resultsRef.current?.scrollTo({ top: 0 });
+  }, [page]);
   useEffect(() => {
     const controller = new AbortController();
     setLoading(true);
     setError(false);
+    setPage(1);
     const saved = cache.get(question);
     if (saved && !retry) {
       setSources(saved);
@@ -95,7 +107,7 @@ function WebResults({ question }: { question: string }) {
     fetch("/api/public/research-search", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ question }),
+      body: JSON.stringify({ question, count: 25 }),
       signal: controller.signal,
     })
       .then(async (response) => {
@@ -103,8 +115,7 @@ function WebResults({ question }: { question: string }) {
         if (!response.ok || !Array.isArray(data.sources)) throw new Error("Search unavailable");
         const results = data.sources
           .filter((s) => isWebUrl(s?.url) && !samePage(s.url))
-          .sort((a, b) => Number(b.kind === "news") - Number(a.kind === "news"))
-          .slice(0, MAX_RESULTS);
+          .sort((a, b) => Number(b.kind === "news") - Number(a.kind === "news"));
         cache.set(question, results);
         if (cache.size > 12) {
           const first = cache.keys().next().value;
@@ -147,7 +158,7 @@ function WebResults({ question }: { question: string }) {
           </p>
         </div>
       </header>
-      <div className="research-web-results" aria-busy={loading}>
+      <div ref={resultsRef} className="research-web-results" aria-busy={loading}>
         {loading ? (
           [0, 1, 2].map((n) => (
             <div className="research-web-skeleton" key={n} aria-hidden="true">
@@ -168,7 +179,7 @@ function WebResults({ question }: { question: string }) {
             </button>
           </div>
         ) : (
-          sources.map((source, n) => {
+          current.results.map((source, n) => {
             const age = resultDate(source.age);
             return (
               <a
@@ -191,6 +202,13 @@ function WebResults({ question }: { question: string }) {
           })
         )}
       </div>
+      {!loading && !error && sources.length > 0 && (
+        <nav className="research-web-pagination" aria-label="Web results pagination">
+          <button type="button" disabled={current.page === 1} onClick={() => setPage(current.page - 1)}>Previous</button>
+          <span role="status">Page {current.page} of {current.pages}</span>
+          <button type="button" disabled={current.page === current.pages} onClick={() => setPage(current.page + 1)}>Next</button>
+        </nav>
+      )}
     </div>
   );
 }

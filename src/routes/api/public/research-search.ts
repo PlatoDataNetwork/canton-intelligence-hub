@@ -8,6 +8,7 @@ import { z } from "zod";
 
 const bodySchema = z.object({
   question: z.string().min(1).max(500),
+  count: z.number().int().min(1).max(25).optional(),
 });
 
 function sameOrigin(request: Request) {
@@ -32,7 +33,7 @@ export const Route = createFileRoute("/api/public/research-search")({
 
         const { searchYou, SearchUnavailableError } = await import("@/research/youcom.server");
         try {
-          const sources = await searchYou(parsed.data.question, { count: 10, freshness: "month", maxPerSite: 2 });
+          const sources = await searchYou(parsed.data.question, { count: parsed.data.count ?? 10, freshness: "month", maxPerSite: 2 });
           return Response.json({ sources });
         } catch (error) {
           if (error instanceof SearchUnavailableError) return Response.json({ error: error.message }, { status: 503 });
