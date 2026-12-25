@@ -1161,7 +1161,12 @@ html[data-theme=light] .ci-host .pc-analyse:hover{background:var(--brand-y,#e6ff
 .ci-host .mm-rel a{display:flex;flex-direction:column;padding:6px 8px;border:1px solid var(--line);border-radius:6px;text-decoration:none}
 .ci-host .mm-rel small{color:var(--ink2);font-size:11px}
 .ci-host .mm2{padding:10px}
-.ci-host .mm2-scroll{overflow-x:auto}
+.ci-host .mm2-scroll{overflow:hidden;touch-action:none;cursor:grab}
+.ci-host .mm2-scroll:active{cursor:grabbing}
+.ci-host .mm-filters{align-items:end;gap:12px}
+.ci-host .mm-filter{display:flex;flex-direction:column;gap:6px;font-size:12px;color:var(--ink2);flex:1 1 180px;min-width:0}
+.ci-host .mm-filter select,.ci-host .mm-filter input{width:100%;min-width:0}
+.ci-host .mm2 .tools{flex-wrap:wrap}
 .ci-host .mm2-b,.ci-host .mm2-i{cursor:pointer}
 .ci-host .mm2-b:hover rect,.ci-host .mm2-b:focus rect{stroke-width:3}
 .ci-host .mm2-i:hover rect{stroke:var(--brand-y,#e6ff6a)}

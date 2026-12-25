@@ -177,7 +177,7 @@ function projGh(id) {
 
 /* ---------- navigation ---------- */
 const ROUTES = [
-  ['Ecosystem', [['', 'Overview'], ['registry', 'Registry'], ['universe', 'Galaxy'], ['graph', 'MindMap'], ['network', 'Graph']]],
+  ['Ecosystem', [['', 'Overview'], ['registry', 'Registry'], ['universe', 'Galaxy'], ['mindmap', 'MindMap'], ['network', 'Graph']]],
   ['Markets & Chain', [['index', 'CIPX Index'], ['explorer', 'Explorer']]],
   ['Analytics', [['feed', 'Signals'], ['divergence', 'Divergence'], ['github', 'GitHub']]],
   ['Signals & Events', [['adoption', 'Adoption'], ['calendar', 'Calendar'], ['community', 'Community']]],
@@ -197,7 +197,7 @@ const NAV_ICONS = {
   whitepapers: '<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>',
   universe: '<circle cx="12" cy="12" r="3.2"/><ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(-24 12 12)"/>',
   network: '<circle cx="12" cy="12" r="3"/><circle cx="5" cy="5" r="2.2"/><circle cx="19" cy="5" r="2.2"/><circle cx="5" cy="19" r="2.2"/><circle cx="19" cy="19" r="2.2"/><path d="m7 7 3.4 3.4M17 7l-3.4 3.4M7 17l3.4-3.4M17 17l-3.4-3.4"/>',
-  graph: '<path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/><path d="M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4"/><path d="M17.599 6.5a3 3 0 0 0 .399-1.375"/><path d="M6.003 5.125A3 3 0 0 0 6.401 6.5"/><path d="M3.477 10.896a4 4 0 0 1 .585-.396"/><path d="M19.938 10.5a4 4 0 0 1 .585.396"/><path d="M6 18a4 4 0 0 1-1.967-.516"/><path d="M19.967 17.484A4 4 0 0 1 18 18"/>',
+  mindmap: '<path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/><path d="M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4"/><path d="M17.599 6.5a3 3 0 0 0 .399-1.375"/><path d="M6.003 5.125A3 3 0 0 0 6.401 6.5"/><path d="M3.477 10.896a4 4 0 0 1 .585-.396"/><path d="M19.938 10.5a4 4 0 0 1 .585.396"/><path d="M6 18a4 4 0 0 1-1.967-.516"/><path d="M19.967 17.484A4 4 0 0 1 18 18"/>',
   adoption: '<path d="M3 22h18"/><path d="M6 18v-7"/><path d="M10 18v-7"/><path d="M14 18v-7"/><path d="M18 18v-7"/><path d="m12 2 9 5H3z"/>',
   divergence: '<path d="M22 12h-4l-3 9L9 3l-3 9H2"/>',
   community: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
@@ -234,7 +234,7 @@ function overview() {
     ['Project pages', 'live', 'Multi-angle research briefings, website captures, engineering, token markets, exports and evidence', 'registry'],
     ['GitHub intelligence', 'live', `${num(an.length)} repositories analysed from commit history; ${num(an.filter(r => r.activity).length)} with PR/issue data (API quota-limited)`, 'github'],
     ['Website & market intelligence', 'live', 'On-demand public metadata, screenshots and verified token markets for every registry project', 'registry'],
-    ['Ecosystem MindMap', 'live', `${num(R.relationships.length)} evidence-cited relationships + repository ownership`, 'graph'],
+    ['Ecosystem MindMap', 'live', `${num(R.relationships.length)} evidence-cited relationships + repository ownership`, 'mindmap'],
     ['Institutional adoption index', 'live', 'Evidence ladder from official directory text and news; each stage quotes its source sentence', 'adoption'],
     ['Divergence monitor', 'live', 'Engineering trend vs official-announcement trend, per project', 'divergence'],
     ['Community intelligence', 'live', `Canton Forum statistics plus ${num(R.projects.filter(p => p.links.some(l => /twitter|x\.com|linkedin|discord|telegram|youtube/i.test(l.type + ' ' + (l.url || '')))).length)} projects' social profiles`, 'community'],
@@ -257,7 +257,7 @@ function overview() {
     <a class="kpi kpi-link" href="#/developers" aria-label="Open Developers"><b data-overview-developers>${DEV ? num(DEV.developers) : '—'}</b><span>Developers Identified</span></a>
     <a class="kpi kpi-link" href="#/developers" aria-label="Open Developers"><b data-overview-dev-commits>${num(commitsAll)}</b><span>Developer Commits</span></a>
     <a class="kpi kpi-link" href="#/signals"><b data-overview-news>${num(OS.news ?? R.news.length)}</b><span>News Items Indexed</span></a>
-    <a class="kpi kpi-link" href="#/graph"><b>${num(R.relationships.length)}</b><span>Relationships Mapped</span></a>
+    <a class="kpi kpi-link" href="#/mindmap"><b>${num(R.relationships.length)}</b><span>Relationships Mapped</span></a>
     <a class="kpi kpi-link" href="#/research"><b>${num(RESEARCH_DOCS.length)}</b><span>Research Papers</span></a>
     <a class="kpi kpi-link" href="#/index"><b data-overview-constituents>${ixIn != null ? num(ixIn) : '—'}</b><span>Index Constituents</span></a>
     <a class="kpi kpi-link" href="#/signals"><b data-overview-signals>${OS.signals != null ? num(OS.signals) : '—'}</b><span>Signals</span></a>
@@ -425,7 +425,7 @@ function legacyProject(id) {
     <h1 style="margin:0">${esc(p.name)}</h1>
     <p class="lede" style="margin:4px 0 10px">${esc(p.tagline?.text || '')}${p.tagline ? ` <span class="src">· ${esc(p.tagline.source)}</span>` : ''}</p>
     <div style="display:flex;gap:6px;flex-wrap:wrap">${pill(dot(v[1]) + ' ' + v[0], '', 'Which directory lists this project')}${p.roles.map(r => pill(esc(r), 'blue', 'Role per canton.network')).join('')}${p.utilities.map(r => pill(esc(r), '', 'Utility tag per canton.network')).join('')}${p.categories.map(r => pill(esc(r), '', 'Category per canton.wiki')).join('')}
-    ${pill('Last verified ' + esc(p.last_verified))} <a class="pill" href="#/graph?focus=${id}">Open in graph →</a></div>
+    ${pill('Last verified ' + esc(p.last_verified))} <a class="pill" href="#/mindmap?focus=${id}">Open in graph →</a></div>
     ${(p.aliases || []).map(a => `<p class="src" style="margin:8px 0 0">Also listed as “${esc(a.name)}” on ${esc(a.source)} — merged on ${esc(a.merge_basis)}.</p>`).join('')}
   </div></div>
   <div class="grid g2">
@@ -446,7 +446,7 @@ function legacyProject(id) {
       <div class="card"><h2>Links</h2><p class="sub">Published by the cited directory; website, docs and code links are machine-checked.</p><div class="links">
         ${links.map(l => { const s = LINK_STATUS[l.status]; return `<div><span class="ty">${esc(l.type)}</span>${ext(l.url, l.url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '').slice(0, 46))}<span class="pill" data-tip="${esc(s[2])}${l.checked_at ? '<br>Checked ' + esc(l.checked_at) : ''}${l.http ? ' · HTTP ' + l.http : ''}">${dot(s[1])} ${s[0]}</span><span class="src">via ${esc(l.source)}</span></div>`; }).join('')}
         ${missingLinks.length ? `<div class="src">Not published by either directory: ${missingLinks.join(', ')}.</div>` : ''}</div></div>
-      <div class="card"><h2>Relationships</h2><p class="sub">${rel.length} evidence-cited link${rel.length === 1 ? '' : 's'}. <a href="#/graph?focus=${id}">View as graph</a></p>
+      <div class="card"><h2>Relationships</h2><p class="sub">${rel.length} evidence-cited link${rel.length === 1 ? '' : 's'}. <a href="#/mindmap?focus=${id}">View as graph</a></p>
         ${rel.slice(0, 14).map(e => { const o = P[e.a === id ? e.b : e.a]; return `<div style="margin:10px 0"><a href="#/project/${o.id}"><b style="font-weight:600">${esc(o.name)}</b></a> ${pill(KIND[e.kind])}<div class="src">${esc(e.evidence)}${e.url ? ' · ' + ext(e.url, 'source') : ''}</div></div>`; }).join('') || '<p class="src">No relationship found in the crawled sources.</p>'}
         ${rel.length > 14 ? `<p class="src">+ ${rel.length - 14} more in the graph.</p>` : ''}</div>
     </div>
@@ -610,58 +610,105 @@ function repo(full) {
   <div class="card"><h2>Pull requests & issues · 90 days</h2>${r.activity && r.activity.prs_opened_90d != null ? `<div class="kpis">${[['prs_opened_90d', 'PRs opened'], ['prs_merged_90d', 'PRs merged'], ['issues_opened_90d', 'Issues opened'], ['issues_closed_90d', 'Issues closed'], ['prs_open_now', 'Open PRs now'], ['issues_open_now', 'Open issues now']].map(([k, l]) => `<div class="kpi"><b>${num(r.activity[k])}</b><span>${l}</span></div>`).join('')}<div class="kpi"><b>${r.activity.pr_merge_hours_median != null ? r.activity.pr_merge_hours_median + ' h' : '—'}</b><span>Median time to merge</span><small>${r.activity.pr_merge_sample || 0} merged PRs sampled</small></div></div>` : `<p>${na(MISSING_WHY.responsiveness)} — not collected for this repository.</p>`}</div>`}`;
 }
 
+/* Category peers are contextual membership, never inferred business relationships. */
+function mindmapSelection(registry, q) {
+  const category = q.get('cat') || '', role = q.get('role') || '', utility = q.get('util') || '', text = (q.get('q') || '').trim().toLowerCase();
+  const focus = registry.projects.find(x => x.id === q.get('focus'));
+  const members = registry.projects.filter(x => (!category || (x.categories || []).includes(category)) && (!role || (x.roles || []).includes(role)) && (!utility || (x.utilities || []).includes(utility)) && (!text || (x.name + ' ' + (x.tagline?.text || '')).toLowerCase().includes(text)));
+  const ids = new Set((focus ? [focus] : members).map(x => x.id));
+  const edges = registry.relationships.filter(e => (ids.has(e.a) || ids.has(e.b)) && (!q.get('kind') || e.kind === q.get('kind')));
+  const linked = new Set(edges.flatMap(e => [e.a, e.b]).filter(id => !ids.has(id)));
+  const peers = focus ? members.filter(x => x.id !== focus.id && (x.categories || []).some(c => (focus.categories || []).includes(c))) : members;
+  return { members, peers, edges, external: registry.projects.filter(x => linked.has(x.id)), focus };
+}
 function graph(q) {
   const KIND = { same_legal_entity: 'Same legal entity', shares_domain: 'Shares website domain', mentioned_in_profile: 'Mentioned in profile', co_announced: 'Named together in news', canton_network: 'Canton Network' };
   const M = state.mm || (state.mm = { open: {} });
-  const id = P[q.get('focus')] ? q.get('focus') : '', p = P[id];
-  const go = x => `#/graph${x ? '?focus=' + x : ''}`;
-  const top = (arr, n) => arr.sort((a, b) => (b.relationship_count || 0) - (a.relationship_count || 0)).slice(0, n);
+  const selected = mindmapSelection(R, q), p = selected.focus, id = p?.id || '';
+  const go = x => { const next = new URLSearchParams(q); next.delete('focus'); if (x) next.set('focus', x); return '#/mindmap' + (next.size ? '?' + next : ''); };
+  const byName = arr => [...arr].sort((a,b) => a.name.localeCompare(b.name));
+  const item = x => ({ label: x.name, href: go(x.id), tip: x.tagline?.text || (x.categories || []).join(', ') });
   let center, branches;
-  if (!p) {
-    const g = {}; R.projects.forEach(x => (x.categories || []).forEach(c => (g[c] ||= []).push(x)));
-    center = { title: 'Canton Network', sub: `${R.projects.length} projects · pick a branch or a project` };
-    branches = Object.keys(g).sort((a, b) => g[b].length - g[a].length).slice(0, 10).map(c => ({ key: c, label: c, count: g[c].length, items: top(g[c], 6).map(x => ({ label: x.name, href: go(x.id), tip: x.tagline?.text || '' })), more: `#/registry?cat=${encodeURIComponent(c)}` }));
+  if (!p && !['cat','role','util','q','kind'].some(k => q.get(k))) {
+    const g = {}; selected.members.forEach(x => (x.categories?.length ? x.categories : ['Uncategorized']).forEach(c => (g[c] ||= []).push(x)));
+    center = { title: 'Canton Network', sub: `${selected.members.length} companies · all sections` };
+    branches = Object.keys(g).sort((a,b) => g[b].length-g[a].length).map(c => ({ key:c, label:c, count:g[c].length, items:byName(g[c]).map(item) }));
   } else {
-    const rel = R.relationships.filter(e => e.a === p.id || e.b === p.id);
-    const peers = top(R.projects.filter(x => x.id !== p.id && (x.categories || []).some(c => (p.categories || []).includes(c))), 6);
-    const repos = (repoBy[p.id] || []).slice(0, 6);
-    center = { title: p.name, sub: (p.tagline && p.tagline.text) || (p.categories || []).join(' · ') };
+    center = { title: p?.name || q.get('cat') || q.get('role') || q.get('util') || 'Filtered companies', sub: p ? p.tagline?.text : `${selected.members.length} companies · ${selected.edges.length} sourced links` };
     branches = [
-      { key: 'conn', label: 'Connections', count: rel.length, items: rel.slice(0, 6).map(e => { const o = P[e.a === p.id ? e.b : e.a]; return { label: o.name, href: go(o.id), tip: KIND[e.kind] + ' — ' + e.evidence }; }) },
-      { key: 'peers', label: 'Similar projects', count: peers.length, items: peers.map(x => ({ label: x.name, href: go(x.id), tip: (x.categories || []).join(', ') })) },
-      { key: 'cat', label: 'Categories', count: (p.categories || []).length, items: (p.categories || []).map(c => ({ label: c, href: `#/registry?cat=${encodeURIComponent(c)}` })) },
-      { key: 'roles', label: 'Canton roles', count: p.roles.length + p.utilities.length, items: [...p.roles, ...p.utilities].slice(0, 6).map(r => ({ label: r, href: `#/registry?role=${encodeURIComponent(r)}` })) },
-      { key: 'repos', label: 'Repositories', count: (repoBy[p.id] || []).length, items: repos.map(r => ({ label: r.name, href: `#/repo/${r.full_name}`, tip: r.full_name })) },
-      { key: 'news', label: 'Recent news', count: (p.news || []).length, items: (p.news || []).slice(0, 6).map(n => ({ label: n.title || n.headline || 'News item', href: n.url, ext: 1, tip: n.date || '' })) },
+      { key:'members', label:p ? 'Category peers' : 'Section companies', count:selected.peers.length, items:byName(selected.peers).map(item) },
+      ...Object.entries(KIND).filter(([kind]) => !q.get('kind') || q.get('kind') === kind).map(([kind,label]) => {
+        const edges = selected.edges.filter(e => e.kind === kind), ids = new Set(edges.flatMap(e => [e.a,e.b]).filter(x => x !== id));
+        const companies = R.projects.filter(x => ids.has(x.id));
+        return { key:kind, label, count:companies.length, items:byName(companies).map(x => ({ ...item(x), tip:edges.filter(e => e.a === x.id || e.b === x.id).map(e => e.evidence).join(' · ') })) };
+      }),
     ];
   }
   const cut = (s, n) => s.length > n ? s.slice(0, n - 1) + '…' : s;
   const W = 1180, CX = W / 2, BX = 255, KX = 475, ROW = 30;
   const sides = [branches.filter((_, i) => i % 2 === 0), branches.filter((_, i) => i % 2 === 1)];
-  const isOpen = b => b.items.length && M.open[(p ? 'p:' : 'o:') + b.key] !== false;
+  const isOpen = b => b.items.length && (M.open[(p ? 'p:' : 'o:') + b.key] ?? (b.key !== 'canton_network' && (!!p || ['cat','role','util','q','kind'].some(k => q.get(k)))));
   const hOf = b => Math.max(1, isOpen(b) ? b.items.length : 1) * ROW + 26;
   const H = Math.max(420, ...sides.map(s => s.reduce((t, b) => t + hOf(b), 0))) + 40, CY = H / 2;
   let out = '';
   sides.forEach((s, si) => { const dir = si ? 1 : -1, bx = CX + dir * BX, kx = CX + dir * KX; let y = CY - s.reduce((t, b) => t + hOf(b), 0) / 2;
-    s.forEach((b, bi) => { const h = hOf(b), by = y + h / 2, hue = (branches.indexOf(b) * 47 + 70) % 360, c = `hsl(${hue} 80% 66%)`;
+    s.forEach((b, bi) => { const h = hOf(b), by = y + h / 2, c = branches.indexOf(b) % 2 ? "var(--ink2)" : "var(--brand-y,#e6ff6a)";
       out += `<path d="M${CX + dir * 110},${CY} C${CX + dir * 200},${CY} ${bx - dir * 120},${by} ${bx - dir * 85},${by}" stroke="${c}" stroke-width="3" fill="none" opacity=".8"/>`;
-      out += `<g class="mm2-b" data-k="${b.key}" tabindex="0" role="button" aria-label="${esc(b.label)}"><rect x="${bx - 85}" y="${by - 17}" width="170" height="34" rx="17" fill="var(--panel,#16161a)" stroke="${c}" stroke-width="2"/>
+      out += `<g class="mm2-b" data-k="${esc(b.key)}" tabindex="0" role="button" aria-label="${esc(b.label)}"><rect x="${bx - 85}" y="${by - 17}" width="170" height="34" rx="17" fill="var(--panel,#16161a)" stroke="${c}" stroke-width="2"/>
         <text x="${bx}" y="${by + 5}" text-anchor="middle" font-size="13.5" font-weight="600" fill="var(--ink)">${esc(cut(b.label, 18))} <tspan fill="${c}">${b.count}</tspan></text></g>`;
       if (isOpen(b)) b.items.forEach((it, j) => { const iy = y + 13 + ROW * (j + .5) + (h - 26 - b.items.length * ROW) / 2;
         out += `<path d="M${bx + dir * 85},${by} C${bx + dir * 140},${by} ${kx - dir * 120},${iy} ${kx - dir * 100},${iy}" stroke="${c}" stroke-width="1.3" fill="none" opacity=".45"/>`;
-        out += `<a href="${esc(safeHref(it.href))}"${it.ext ? ' target="_blank" rel="noopener"' : ''}><g class="mm2-i"${it.tip ? ` data-tip="${esc(`<b>${esc(it.label)}</b><br><span>${esc(it.tip)}</span>`)}"` : ''}><rect x="${kx - 100}" y="${iy - 12}" width="200" height="24" rx="12" fill="color-mix(in oklab, ${c} 14%, transparent)" stroke="color-mix(in oklab, ${c} 40%, transparent)"/>
+        out += `<a href="${esc(safeHref(it.href))}"${it.ext ? ' target="_blank" rel="noopener"' : ''}><g class="mm2-i"${it.tip ? ` data-tip="${esc(`<b>${esc(it.label)}</b><br><span>${esc(it.tip)}</span>`)}"` : ''}><rect x="${kx - 100}" y="${iy - 12}" width="200" height="24" rx="12" fill="var(--panel)" stroke="${c}"/>
           <text x="${kx}" y="${iy + 4}" text-anchor="middle" font-size="12" fill="var(--ink)">${esc(cut(it.label, 28))}</text></g></a>`; });
       else if (!b.items.length) out += `<text x="${kx}" y="${by + 4}" text-anchor="middle" font-size="11.5" fill="var(--ink2)">None recorded</text>`;
       y += h; }); });
   const opts = [...R.projects].sort((a, b) => a.name.localeCompare(b.name)).map(x => `<option value="${x.id}"${x.id === id ? ' selected' : ''}>${esc(x.name)}</option>`).join('');
-  view.innerHTML = `${pageHead({ eyebrow: 'Ecosystem MindMap', primary: p ? p.name : 'The Canton ecosystem.', secondary: 'One map per project.', lede: p ? 'Everything linked to this project on one map. Click any bubble to jump there; click a branch to fold it.' : 'Choose a project from the dropdown, or click any project below to see its own map.' })}
-  <div class="tools"><select id="mmp" aria-label="Choose a project" style="min-width:260px"><option value="">Whole ecosystem</option>${opts}</select>
-    ${p ? `<a class="pill" href="#/project/${p.id}">Open profile →</a><a class="pill" href="#/graph">← Whole ecosystem</a>` : ''}</div>
-  <div class="card mm2"><div class="mm2-scroll"><svg viewBox="0 0 ${W} ${H}" width="100%" style="min-width:820px;display:block">${out}
+  const filter = (key, label, values) => `<label class="mm-filter">${label}<select data-filter="${key}" aria-label="${label}"><option value="">All ${label.toLowerCase()}</option>${values.map(value => `<option value="${esc(value)}"${q.get(key) === value ? ' selected' : ''}>${esc(value)}</option>`).join('')}</select></label>`;
+  const values = key => [...new Set(R.projects.flatMap(x => x[key] || []))].sort();
+  view.innerHTML = `${pageHead({ eyebrow: 'Ecosystem MindMap', primary: p ? p.name : 'The Canton ecosystem.', secondary: 'Explore every connection.', lede: 'Filter a section to see all its companies and sourced connections across the Registry. Category peers share a category — not necessarily a business relationship.' })}
+  <div class="tools mm-filters">
+    ${filter('cat','Category',values('categories'))}${filter('role','Role',values('roles'))}${filter('util','Utility',values('utilities'))}
+    <label class="mm-filter">Relationship<select data-filter="kind" aria-label="Relationship"><option value="">All relationships</option>${Object.entries(KIND).map(([k,v]) => `<option value="${k}"${q.get('kind') === k ? ' selected' : ''}>${v}</option>`).join('')}</select></label>
+    <label class="mm-filter">Company search<input id="mmq" aria-label="Company search" placeholder="Company name or description" value="${esc(q.get('q') || '')}"></label>
+    <label class="mm-filter">Choose a project<select id="mmp" aria-label="Choose a project"><option value="">Whole section</option>${opts}</select></label>
+    <a class="pill" href="#/mindmap">Clear filters</a>${p ? `<a class="pill" href="#/project/${p.id}">Open profile →</a><a class="pill" href="${esc(go(''))}">← Whole section</a>` : ''}
+  </div>
+  <p class="sub" role="status">${selected.members.length} matching companies · ${selected.external.length} connected entities · ${selected.edges.length} evidenced relationships. All matches included; fold branches to simplify the map.</p>
+  ${!selected.members.length && !p ? '<div class="banner">No companies match these filters. Clear filters or choose another section.</div>' : ''}
+  <div class="card mm2"><div class="tools"><button id="mm-in" aria-label="Zoom in">+</button><button id="mm-out" aria-label="Zoom out">−</button><button id="mm-fit">Fit map</button><span class="sub">Scroll or pinch to zoom · drag to pan · select a company to focus</span></div><div class="mm2-scroll" aria-label="Company relationship map"><svg role="img" aria-label="Filtered Canton company mindmap" viewBox="0 0 ${W} ${H}" width="100%" style="display:block"><g id="mm-world">${out}
     <g><rect x="${CX - 110}" y="${CY - 38}" width="220" height="76" rx="38" fill="#e6ff6a"/><text x="${CX}" y="${CY - 2}" text-anchor="middle" font-size="17" font-weight="700" fill="#0b0b0c">${esc(cut(center.title, 22))}</text>
-    <text x="${CX}" y="${CY + 18}" text-anchor="middle" font-size="11" fill="#2a2a20">${esc(cut(center.sub || '', 34))}</text></g></svg></div></div>`;
-  $('#mmp').onchange = e => CIH.hash = go(e.target.value);
-  view.querySelectorAll('.mm2-b').forEach(g => { const t = () => { const k = (p ? 'p:' : 'o:') + g.dataset.k; M.open[k] = M.open[k] === false; graph(q); }; g.onclick = t; g.onkeydown = e => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), t()); });
+    <text x="${CX}" y="${CY + 18}" text-anchor="middle" font-size="11" fill="#0b0b0c">${esc(cut(center.sub || '', 34))}</text></g></g></svg></div></div>
+  <div class="card"><h2>Relationship evidence</h2><p class="sub">Sourced links touching the selected companies. Category membership is shown separately above.</p><div style="overflow-x:auto"><table><thead><tr><th>Company</th><th>Related entity</th><th>Relationship</th><th>Evidence</th></tr></thead><tbody>${selected.edges.map(e => `<tr><td><a href="${esc(go(e.a))}">${esc(P[e.a]?.name || e.a)}</a></td><td><a href="${esc(go(e.b))}">${esc(P[e.b]?.name || e.b)}</a></td><td>${esc(KIND[e.kind] || e.kind)}</td><td>${esc(e.evidence)} ${e.url ? ext(e.url,'Source ↗') : ''}</td></tr>`).join('') || '<tr><td colspan="4">No sourced relationships recorded for this selection.</td></tr>'}</tbody></table></div></div>`;
+  const update = (key,value) => { const next = new URLSearchParams(q); value ? next.set(key,value) : next.delete(key); if (key !== 'focus') next.delete('focus'); CIH.hash = '#/mindmap' + (next.size ? '?' + next : ''); };
+  $('#mmp').onchange = e => update('focus',e.target.value);
+  view.querySelectorAll('[data-filter]').forEach(el => el.onchange = e => update(el.dataset.filter,e.target.value));
+  $('#mmq').onchange = e => update('q',e.target.value);
+  bindMindmapZoom(view, W, H);
+  view.querySelectorAll('.mm2-b').forEach(g => { const t = () => { const k = (p ? 'p:' : 'o:') + g.dataset.k; M.open[k] = !isOpen(branches.find(b => b.key === g.dataset.k)); graph(q); }; g.onclick = t; g.onkeydown = e => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), t()); });
+}
+
+function bindMindmapZoom(root, W, H) {
+  const surface = root.querySelector('.mm2-scroll'), svg = surface.querySelector('svg'), world = svg.querySelector('#mm-world');
+  // Use SVG coordinates, not CSS pixels, to keep the cursor anchored at every aspect ratio.
+  svg.setAttribute('viewBox', `0 0 ${W} 700`); svg.style.height = 'min(70vh, 700px)';
+  let z = 1.2, x = W * (1-z)/2, y = (700-H*z)/2;
+  const paint = () => world.setAttribute('transform', `translate(${x} ${y}) scale(${z})`);
+  const point = (cx,cy) => { const p = new DOMPoint(cx,cy).matrixTransform(svg.getScreenCTM().inverse()); return p; };
+  const zoom = (next,p) => { next=Math.max(.015,Math.min(8,next)); const k=next/z; x=p.x-(p.x-x)*k; y=p.y-(p.y-y)*k; z=next; paint(); };
+  surface.addEventListener('wheel',e => { e.preventDefault(); const dy=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?100:1); zoom(z*Math.exp(-dy*.0015),point(e.clientX,e.clientY)); },{passive:false});
+  root.querySelector('#mm-in').onclick = () => zoom(z*1.25,{x:W/2,y:350});
+  root.querySelector('#mm-out').onclick = () => zoom(z/1.25,{x:W/2,y:350});
+  root.querySelector('#mm-fit').onclick = () => { z=Math.min(1,660/H); x=W*(1-z)/2; y=(700-H*z)/2; paint(); };
+  const pointers = new Map(); let distance=0, moved=false;
+  surface.onpointerdown = e => { if (e.button !== 0) return; pointers.set(e.pointerId,point(e.clientX,e.clientY)); moved=false; distance=0; };
+  surface.onpointermove = e => { if (!pointers.has(e.pointerId)) return; const old=pointers.get(e.pointerId), next=point(e.clientX,e.clientY); pointers.set(e.pointerId,next); const list=[...pointers.values()];
+    if (list.length===2) { const d=Math.hypot(list[0].x-list[1].x,list[0].y-list[1].y); if(distance) zoom(z*d/distance,{x:(list[0].x+list[1].x)/2,y:(list[0].y+list[1].y)/2}); distance=d; moved=true; }
+    else { x+=next.x-old.x; y+=next.y-old.y; if(Math.hypot(next.x-old.x,next.y-old.y)>2) moved=true; paint(); }
+    if(moved && !surface.hasPointerCapture(e.pointerId)) surface.setPointerCapture(e.pointerId);
+  };
+  surface.onpointerup = surface.onpointercancel = e => { pointers.delete(e.pointerId); distance=0; };
+  surface.addEventListener('click',e => { if(moved){e.preventDefault();e.stopPropagation();moved=false;} },true);
+  paint();
 }
 
 function network(q) {
@@ -1387,7 +1434,7 @@ function route() {
   drawNav({ project: 'registry', repo: 'github' }[seg0] || seg0);
   tip.style.display = 'none';
   ({ '': overview, registry: () => registry(q), project: () => project(decodeURIComponent(path.slice(8)), q), github, repo: () => repo(decodeURIComponent(path.slice(5))),
-     search: () => search(q), feed, calendar: () => window.CantonCalendar?.render({ view, esc }), research: () => research(path.split('/')[1]), showcase, graph: () => graph(q), network: () => network(q), adoption, divergence, community, coverage, whitepapers: () => (path.split('/')[2] === 'deck' && window.CantonDeck) ? window.CantonDeck.render({ view, esc, slug: path.split('/')[1], n: path.split('/')[3] }) : whitepapers(path.split('/')[1]), method, 'old-index': () => window.CantonIndex ? window.CantonIndex.render({ view, esc }) : (view.innerHTML = '<h1>Canton Index</h1><p class="lede">Refresh to load.</p>'), index: () => window.CantonIndex ? window.CantonIndex.render({ view, esc }) : (view.innerHTML = '<h1>Canton Index</h1><p class="lede">Refresh to load.</p>'), explorer: () => window.CantonExplorer ? window.CantonExplorer.render({ view, esc }) : (view.innerHTML = '<h1>Canton Explorer</h1><p class="lede">Refresh to load.</p>'), galaxy: () => window.CantonUniverse?.render({ view, esc, registry: R }), universe: () => window.CantonUniverse ? window.CantonUniverse.render({ view, esc, registry: R }) : (view.innerHTML = '<h1>Canton Universe</h1><p class="lede">Refresh to load.</p>') }[seg0] || overview)();
+     search: () => search(q), feed, calendar: () => window.CantonCalendar?.render({ view, esc }), research: () => research(path.split('/')[1]), showcase, mindmap: () => graph(q), graph: () => graph(q), network: () => network(q), adoption, divergence, community, coverage, whitepapers: () => (path.split('/')[2] === 'deck' && window.CantonDeck) ? window.CantonDeck.render({ view, esc, slug: path.split('/')[1], n: path.split('/')[3] }) : whitepapers(path.split('/')[1]), method, 'old-index': () => window.CantonIndex ? window.CantonIndex.render({ view, esc }) : (view.innerHTML = '<h1>Canton Index</h1><p class="lede">Refresh to load.</p>'), index: () => window.CantonIndex ? window.CantonIndex.render({ view, esc }) : (view.innerHTML = '<h1>Canton Index</h1><p class="lede">Refresh to load.</p>'), explorer: () => window.CantonExplorer ? window.CantonExplorer.render({ view, esc }) : (view.innerHTML = '<h1>Canton Explorer</h1><p class="lede">Refresh to load.</p>'), galaxy: () => window.CantonUniverse?.render({ view, esc, registry: R }), universe: () => window.CantonUniverse ? window.CantonUniverse.render({ view, esc, registry: R }) : (view.innerHTML = '<h1>Canton Universe</h1><p class="lede">Refresh to load.</p>') }[seg0] || overview)();
   if (window.__ciKeepScroll) window.__ciKeepScroll = false; else if (CIH.scroller) CIH.scroller.scrollTo(0, 0); else window.scrollTo(0, 0);
   try { if (parent !== window) parent.postMessage({ type: 'ci:route', path: CIH.hash.replace(/^#\/?/, '') }, location.origin); } catch (e) {}
 }

@@ -1,5 +1,6 @@
 /** Old dashboard slugs map here once; navigation, legacy links and catch-all redirects share this table. */
 export const DASHBOARD_SLUG_REDIRECTS: Readonly<Record<string, string>> = {
+  graph: "mindmap",
   community: "social",
   feed: "signals",
   signal: "signals",
@@ -34,5 +35,5 @@ export function dashboardLocationHref(path: string, search = "", hash = ""): str
 export function dashboardKey(pathname: string): string {
   const path = pathname.replace(/^\/app(?:\/|$)/, "/").replace(/^\//, "").replace(/\/$/, "");
   if (path === "overview") return "";
-  return path.replace(/^registry\/(?=[^/?]+)/, "project/").replace(/^social(?=[/?]|$)/, "community").replace(/^signals?(?=[/?]|$)/, "feed");
+  return path.replace(/^mindmap(?=[/?]|$)/, "graph").replace(/^registry\/(?=[^/?]+)/, "project/").replace(/^social(?=[/?]|$)/, "community").replace(/^signals?(?=[/?]|$)/, "feed");
 }

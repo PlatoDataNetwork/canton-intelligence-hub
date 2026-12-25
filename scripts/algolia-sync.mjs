@@ -126,7 +126,7 @@ const PAGES = [
   ['/calendar', 'Calendar', 'Canton ecosystem events'],
   ['/social', 'Community', 'Community links and channels'],
   ['/analyst', 'Ask the Analyst', 'AI analyst chat'],
-  ['/graph', 'MindMap', 'Ecosystem graph'],
+  ['/mindmap', 'MindMap', 'Ecosystem graph'],
   ['/showcase', 'Showcase', 'Company profiles'],
   ['/whitepapers', 'White papers', 'White paper library'],
   ['/backtest', 'Backtest', 'Index backtesting'],

@@ -9,6 +9,11 @@ function shapeMarks(markup: string): string[] {
 }
 
 describe("navKey", () => {
+  it("keeps MindMap active on the canonical and legacy renderer keys", () => {
+    expect(navKey("graph?cat=Finance")).toBe("mindmap");
+    expect(navKey("mindmap")).toBe("mindmap");
+    expect(NAV_ICONS["mindmap"]).toBeTruthy();
+  });
   it("lists the CRM pages as one sidebar group and keeps each page active", () => {
     const crm = NAV_GROUPS.find(([g]) => g === "CRM")?.[1] ?? [];
     expect(crm.map(([, l]) => l)).toEqual(["Developer Directory", "Pipeline", "Tasks", "Campaigns"]);

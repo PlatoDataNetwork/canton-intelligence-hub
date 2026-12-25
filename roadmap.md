@@ -423,3 +423,8 @@
 - [x] Matched dark/light screens; added canonical site URL and short closing disclaimer.
 - [x] Research downloads the two report pages as PDF with clickable source/site links and full disclosure appendix.
 - [x] Verified both themes, actual downloads, 15 canonical link annotations, three PDF pages, phone layout and five report tests. Fixed stretched export text by preserving proportions and compacting PDF spacing. Preview only.
+
+## MindMap section filters (25 Dec 2026)
+- [x] Move the canonical map to /mindmap, preserving old graph links and updating navigation/discovery.
+- [x] Add complete section filters, peer and external relationship views, and map zoom/pan.
+- [x] Verify filter rules, redirects, retained filter state and desktop/phone interactions.

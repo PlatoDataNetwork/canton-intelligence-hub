@@ -26,7 +26,7 @@ const TOOLS = [
   ["Canton Universe", "Fly through 300+ Canton Network pages arranged as an interactive 3D map.", "/universe"],
   ["Whitepapers", "Long-form papers on the Canton Network, starting with our ecosystem deep dive.", "/whitepapers"],
   ["Divergence Monitor", "Where engineering activity and official announcements move in different directions.", "/divergence"],
-  ["Knowledge Graph", "Evidence-cited relationships between projects, repos and categories, mapped visually.", "/graph"],
+  ["Knowledge Graph", "Evidence-cited relationships between projects, repos and categories, mapped visually.", "/mindmap"],
   ["Canton Index", "A daily-rebalanced reference basket of Canton Coin and the ecosystem's publicly traded tokens, priced from live market data.", "/index"],
 ];
 

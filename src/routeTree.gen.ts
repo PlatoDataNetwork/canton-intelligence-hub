@@ -64,6 +64,7 @@ import { Route as DashboardExportsRouteImport } from './routes/_dashboard.export
 import { Route as DashboardGithubRouteImport } from './routes/_dashboard.github'
 import { Route as DashboardGraphRouteImport } from './routes/_dashboard.graph'
 import { Route as DashboardMethodRouteImport } from './routes/_dashboard.method'
+import { Route as DashboardMindmapRouteImport } from './routes/_dashboard.mindmap'
 import { Route as DashboardOverviewRouteImport } from './routes/_dashboard.overview'
 import { Route as DashboardOverviewDigitalRouteImport } from './routes/_dashboard.overview-digital'
 import { Route as DashboardOverviewOriginalRouteImport } from './routes/_dashboard.overview-original'
@@ -470,6 +471,11 @@ const DashboardGraphRoute = DashboardGraphRouteImport.update({
 const DashboardMethodRoute = DashboardMethodRouteImport.update({
   id: '/method',
   path: '/method',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardMindmapRoute = DashboardMindmapRouteImport.update({
+  id: '/mindmap',
+  path: '/mindmap',
   getParentRoute: () => DashboardRoute,
 } as any)
 const DashboardOverviewRoute = DashboardOverviewRouteImport.update({
@@ -1217,6 +1223,7 @@ export interface FileRoutesByFullPath {
   '/graph': typeof DashboardGraphRoute
   '/index': typeof DashboardChar91indexChar93Route
   '/method': typeof DashboardMethodRoute
+  '/mindmap': typeof DashboardMindmapRoute
   '/overview': typeof DashboardOverviewRoute
   '/overview-digital': typeof DashboardOverviewDigitalRoute
   '/overview-original': typeof DashboardOverviewOriginalRoute
@@ -1401,6 +1408,7 @@ export interface FileRoutesByTo {
   '/graph': typeof DashboardGraphRoute
   '/index': typeof DashboardChar91indexChar93Route
   '/method': typeof DashboardMethodRoute
+  '/mindmap': typeof DashboardMindmapRoute
   '/overview': typeof DashboardOverviewRoute
   '/overview-digital': typeof DashboardOverviewDigitalRoute
   '/overview-original': typeof DashboardOverviewOriginalRoute
@@ -1589,6 +1597,7 @@ export interface FileRoutesById {
   '/_dashboard/graph': typeof DashboardGraphRoute
   '/_dashboard/index': typeof DashboardChar91indexChar93Route
   '/_dashboard/method': typeof DashboardMethodRoute
+  '/_dashboard/mindmap': typeof DashboardMindmapRoute
   '/_dashboard/overview': typeof DashboardOverviewRoute
   '/_dashboard/overview-digital': typeof DashboardOverviewDigitalRoute
   '/_dashboard/overview-original': typeof DashboardOverviewOriginalRoute
@@ -1777,6 +1786,7 @@ export interface FileRouteTypes {
     | '/graph'
     | '/index'
     | '/method'
+    | '/mindmap'
     | '/overview'
     | '/overview-digital'
     | '/overview-original'
@@ -1961,6 +1971,7 @@ export interface FileRouteTypes {
     | '/graph'
     | '/index'
     | '/method'
+    | '/mindmap'
     | '/overview'
     | '/overview-digital'
     | '/overview-original'
@@ -2148,6 +2159,7 @@ export interface FileRouteTypes {
     | '/_dashboard/graph'
     | '/_dashboard/index'
     | '/_dashboard/method'
+    | '/_dashboard/mindmap'
     | '/_dashboard/overview'
     | '/_dashboard/overview-digital'
     | '/_dashboard/overview-original'
@@ -2786,6 +2798,13 @@ declare module '@tanstack/react-router' {
       path: '/method'
       fullPath: '/method'
       preLoaderRoute: typeof DashboardMethodRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/_dashboard/mindmap': {
+      id: '/_dashboard/mindmap'
+      path: '/mindmap'
+      fullPath: '/mindmap'
+      preLoaderRoute: typeof DashboardMindmapRouteImport
       parentRoute: typeof DashboardRoute
     }
     '/_dashboard/overview': {
@@ -3752,6 +3771,7 @@ interface DashboardRouteChildren {
   DashboardGraphRoute: typeof DashboardGraphRoute
   DashboardChar91indexChar93Route: typeof DashboardChar91indexChar93Route
   DashboardMethodRoute: typeof DashboardMethodRoute
+  DashboardMindmapRoute: typeof DashboardMindmapRoute
   DashboardOverviewRoute: typeof DashboardOverviewRoute
   DashboardOverviewDigitalRoute: typeof DashboardOverviewDigitalRoute
   DashboardOverviewOriginalRoute: typeof DashboardOverviewOriginalRoute
@@ -3813,6 +3833,7 @@ const DashboardRouteChildren: DashboardRouteChildren = {
   DashboardGraphRoute: DashboardGraphRoute,
   DashboardChar91indexChar93Route: DashboardChar91indexChar93Route,
   DashboardMethodRoute: DashboardMethodRoute,
+  DashboardMindmapRoute: DashboardMindmapRoute,
   DashboardOverviewRoute: DashboardOverviewRoute,
   DashboardOverviewDigitalRoute: DashboardOverviewDigitalRoute,
   DashboardOverviewOriginalRoute: DashboardOverviewOriginalRoute,
