@@ -186,6 +186,8 @@ import { Route as ApiPublicV2SignalsIndexRouteImport } from './routes/api/public
 import { Route as ApiPublicV2SignalsSignalIdRouteImport } from './routes/api/public/v2/signals.$signalId'
 import { Route as ApiPublicV2SignalsContextRouteImport } from './routes/api/public/v2/signals.context'
 import { Route as ApiPublicV2SignalsSyncRouteImport } from './routes/api/public/v2/signals.sync'
+import { Route as DashboardInfinitiSignalsResearchBriefingIndexRouteImport } from './routes/_dashboard.infiniti.signals.research.briefing.index'
+import { Route as DashboardInfinitiSignalsResearchBriefingCompanyRouteImport } from './routes/_dashboard.infiniti.signals.research.briefing.$company'
 import { Route as ApiPublicV1ProjectsProjectIdIndexRouteImport } from './routes/api/public/v1/projects.$projectId.index'
 import { Route as ApiPublicV1ProjectsProjectIdActivityRouteImport } from './routes/api/public/v1/projects.$projectId.activity'
 import { Route as ApiPublicV1ProjectsProjectIdReposRouteImport } from './routes/api/public/v1/projects.$projectId.repos'
@@ -1113,6 +1115,18 @@ const ApiPublicV2SignalsSyncRoute = ApiPublicV2SignalsSyncRouteImport.update({
   path: '/api/public/v2/signals/sync',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DashboardInfinitiSignalsResearchBriefingIndexRoute =
+  DashboardInfinitiSignalsResearchBriefingIndexRouteImport.update({
+    id: '/infiniti/signals/research/briefing/',
+    path: '/infiniti/signals/research/briefing/',
+    getParentRoute: () => DashboardRoute,
+  } as any)
+const DashboardInfinitiSignalsResearchBriefingCompanyRoute =
+  DashboardInfinitiSignalsResearchBriefingCompanyRouteImport.update({
+    id: '/infiniti/signals/research/briefing/$company',
+    path: '/infiniti/signals/research/briefing/$company',
+    getParentRoute: () => DashboardRoute,
+  } as any)
 const ApiPublicV1ProjectsProjectIdIndexRoute =
   ApiPublicV1ProjectsProjectIdIndexRouteImport.update({
     id: '/api/public/v1/projects/$projectId/',
@@ -1351,6 +1365,7 @@ export interface FileRoutesByFullPath {
   '/api/public/v1/projects/': typeof ApiPublicV1ProjectsIndexRoute
   '/api/public/v2/projects/': typeof ApiPublicV2ProjectsIndexRoute
   '/api/public/v2/signals/': typeof ApiPublicV2SignalsIndexRoute
+  '/infiniti/signals/research/briefing/$company': typeof DashboardInfinitiSignalsResearchBriefingCompanyRoute
   '/api/public/v1/projects/$projectId/activity': typeof ApiPublicV1ProjectsProjectIdActivityRoute
   '/api/public/v1/projects/$projectId/repos': typeof ApiPublicV1ProjectsProjectIdReposRoute
   '/api/public/v1/projects/$projectId/sources': typeof ApiPublicV1ProjectsProjectIdSourcesRoute
@@ -1359,6 +1374,7 @@ export interface FileRoutesByFullPath {
   '/api/public/v2/projects/$projectId/sources': typeof ApiPublicV2ProjectsProjectIdSourcesRoute
   '/api/public/v2/signals/articles/sync': typeof ApiPublicV2SignalsArticlesSyncRoute
   '/api/public/v2/signals/download/$format': typeof ApiPublicV2SignalsDownloadFormatRoute
+  '/infiniti/signals/research/briefing/': typeof DashboardInfinitiSignalsResearchBriefingIndexRoute
   '/api/public/v1/projects/$projectId/': typeof ApiPublicV1ProjectsProjectIdIndexRoute
   '/api/public/v2/projects/$projectId/': typeof ApiPublicV2ProjectsProjectIdIndexRoute
 }
@@ -1537,6 +1553,7 @@ export interface FileRoutesByTo {
   '/api/public/v1/projects': typeof ApiPublicV1ProjectsIndexRoute
   '/api/public/v2/projects': typeof ApiPublicV2ProjectsIndexRoute
   '/api/public/v2/signals': typeof ApiPublicV2SignalsIndexRoute
+  '/infiniti/signals/research/briefing/$company': typeof DashboardInfinitiSignalsResearchBriefingCompanyRoute
   '/api/public/v1/projects/$projectId/activity': typeof ApiPublicV1ProjectsProjectIdActivityRoute
   '/api/public/v1/projects/$projectId/repos': typeof ApiPublicV1ProjectsProjectIdReposRoute
   '/api/public/v1/projects/$projectId/sources': typeof ApiPublicV1ProjectsProjectIdSourcesRoute
@@ -1545,6 +1562,7 @@ export interface FileRoutesByTo {
   '/api/public/v2/projects/$projectId/sources': typeof ApiPublicV2ProjectsProjectIdSourcesRoute
   '/api/public/v2/signals/articles/sync': typeof ApiPublicV2SignalsArticlesSyncRoute
   '/api/public/v2/signals/download/$format': typeof ApiPublicV2SignalsDownloadFormatRoute
+  '/infiniti/signals/research/briefing': typeof DashboardInfinitiSignalsResearchBriefingIndexRoute
   '/api/public/v1/projects/$projectId': typeof ApiPublicV1ProjectsProjectIdIndexRoute
   '/api/public/v2/projects/$projectId': typeof ApiPublicV2ProjectsProjectIdIndexRoute
 }
@@ -1727,6 +1745,7 @@ export interface FileRoutesById {
   '/api/public/v1/projects/': typeof ApiPublicV1ProjectsIndexRoute
   '/api/public/v2/projects/': typeof ApiPublicV2ProjectsIndexRoute
   '/api/public/v2/signals/': typeof ApiPublicV2SignalsIndexRoute
+  '/_dashboard/infiniti/signals/research/briefing/$company': typeof DashboardInfinitiSignalsResearchBriefingCompanyRoute
   '/api/public/v1/projects/$projectId/activity': typeof ApiPublicV1ProjectsProjectIdActivityRoute
   '/api/public/v1/projects/$projectId/repos': typeof ApiPublicV1ProjectsProjectIdReposRoute
   '/api/public/v1/projects/$projectId/sources': typeof ApiPublicV1ProjectsProjectIdSourcesRoute
@@ -1735,6 +1754,7 @@ export interface FileRoutesById {
   '/api/public/v2/projects/$projectId/sources': typeof ApiPublicV2ProjectsProjectIdSourcesRoute
   '/api/public/v2/signals/articles/sync': typeof ApiPublicV2SignalsArticlesSyncRoute
   '/api/public/v2/signals/download/$format': typeof ApiPublicV2SignalsDownloadFormatRoute
+  '/_dashboard/infiniti/signals/research/briefing/': typeof DashboardInfinitiSignalsResearchBriefingIndexRoute
   '/api/public/v1/projects/$projectId/': typeof ApiPublicV1ProjectsProjectIdIndexRoute
   '/api/public/v2/projects/$projectId/': typeof ApiPublicV2ProjectsProjectIdIndexRoute
 }
@@ -1917,6 +1937,7 @@ export interface FileRouteTypes {
     | '/api/public/v1/projects/'
     | '/api/public/v2/projects/'
     | '/api/public/v2/signals/'
+    | '/infiniti/signals/research/briefing/$company'
     | '/api/public/v1/projects/$projectId/activity'
     | '/api/public/v1/projects/$projectId/repos'
     | '/api/public/v1/projects/$projectId/sources'
@@ -1925,6 +1946,7 @@ export interface FileRouteTypes {
     | '/api/public/v2/projects/$projectId/sources'
     | '/api/public/v2/signals/articles/sync'
     | '/api/public/v2/signals/download/$format'
+    | '/infiniti/signals/research/briefing/'
     | '/api/public/v1/projects/$projectId/'
     | '/api/public/v2/projects/$projectId/'
   fileRoutesByTo: FileRoutesByTo
@@ -2103,6 +2125,7 @@ export interface FileRouteTypes {
     | '/api/public/v1/projects'
     | '/api/public/v2/projects'
     | '/api/public/v2/signals'
+    | '/infiniti/signals/research/briefing/$company'
     | '/api/public/v1/projects/$projectId/activity'
     | '/api/public/v1/projects/$projectId/repos'
     | '/api/public/v1/projects/$projectId/sources'
@@ -2111,6 +2134,7 @@ export interface FileRouteTypes {
     | '/api/public/v2/projects/$projectId/sources'
     | '/api/public/v2/signals/articles/sync'
     | '/api/public/v2/signals/download/$format'
+    | '/infiniti/signals/research/briefing'
     | '/api/public/v1/projects/$projectId'
     | '/api/public/v2/projects/$projectId'
   id:
@@ -2292,6 +2316,7 @@ export interface FileRouteTypes {
     | '/api/public/v1/projects/'
     | '/api/public/v2/projects/'
     | '/api/public/v2/signals/'
+    | '/_dashboard/infiniti/signals/research/briefing/$company'
     | '/api/public/v1/projects/$projectId/activity'
     | '/api/public/v1/projects/$projectId/repos'
     | '/api/public/v1/projects/$projectId/sources'
@@ -2300,6 +2325,7 @@ export interface FileRouteTypes {
     | '/api/public/v2/projects/$projectId/sources'
     | '/api/public/v2/signals/articles/sync'
     | '/api/public/v2/signals/download/$format'
+    | '/_dashboard/infiniti/signals/research/briefing/'
     | '/api/public/v1/projects/$projectId/'
     | '/api/public/v2/projects/$projectId/'
   fileRoutesById: FileRoutesById
@@ -3667,6 +3693,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicV2SignalsSyncRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_dashboard/infiniti/signals/research/briefing/': {
+      id: '/_dashboard/infiniti/signals/research/briefing/'
+      path: '/infiniti/signals/research/briefing'
+      fullPath: '/infiniti/signals/research/briefing/'
+      preLoaderRoute: typeof DashboardInfinitiSignalsResearchBriefingIndexRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/_dashboard/infiniti/signals/research/briefing/$company': {
+      id: '/_dashboard/infiniti/signals/research/briefing/$company'
+      path: '/infiniti/signals/research/briefing/$company'
+      fullPath: '/infiniti/signals/research/briefing/$company'
+      preLoaderRoute: typeof DashboardInfinitiSignalsResearchBriefingCompanyRouteImport
+      parentRoute: typeof DashboardRoute
+    }
     '/api/public/v1/projects/$projectId/': {
       id: '/api/public/v1/projects/$projectId/'
       path: '/api/public/v1/projects/$projectId'
@@ -3824,6 +3864,8 @@ interface DashboardRouteChildren {
   DashboardSignalsIndexRoute: typeof DashboardSignalsIndexRoute
   DashboardSpotlightIndexRoute: typeof DashboardSpotlightIndexRoute
   DashboardWhitepapersIndexRoute: typeof DashboardWhitepapersIndexRoute
+  DashboardInfinitiSignalsResearchBriefingCompanyRoute: typeof DashboardInfinitiSignalsResearchBriefingCompanyRoute
+  DashboardInfinitiSignalsResearchBriefingIndexRoute: typeof DashboardInfinitiSignalsResearchBriefingIndexRoute
 }
 
 const DashboardRouteChildren: DashboardRouteChildren = {
@@ -3886,6 +3928,10 @@ const DashboardRouteChildren: DashboardRouteChildren = {
   DashboardSignalsIndexRoute: DashboardSignalsIndexRoute,
   DashboardSpotlightIndexRoute: DashboardSpotlightIndexRoute,
   DashboardWhitepapersIndexRoute: DashboardWhitepapersIndexRoute,
+  DashboardInfinitiSignalsResearchBriefingCompanyRoute:
+    DashboardInfinitiSignalsResearchBriefingCompanyRoute,
+  DashboardInfinitiSignalsResearchBriefingIndexRoute:
+    DashboardInfinitiSignalsResearchBriefingIndexRoute,
 }
 
 const DashboardRouteWithChildren = DashboardRoute._addFileChildren(

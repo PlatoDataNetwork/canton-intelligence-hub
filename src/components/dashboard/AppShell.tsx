@@ -36,7 +36,7 @@ function framePath(pathname: string, search: string) {
 /** Native pages handle exactly their list path; sub-pages (readers, decks) still use the legacy view. */
 export function isNativePath(pathname: string) {
   const p = pathname.replace(/^\//, "").replace(/\/$/, "");
-  return p === "company-preview" || NATIVE_PAGES.has(p) || p.startsWith("signals/") || p.startsWith("signal/") || p.startsWith("feed/") || p.startsWith("signals-v2/") || p.startsWith("developers/") || p === "crm" || p.startsWith("crm/") || p.startsWith("asset/") || p.startsWith("intelligence/") || p.startsWith("sip-");
+  return p === "company-preview" || NATIVE_PAGES.has(p) || p.startsWith("signals/") || p.startsWith("signal/") || p.startsWith("feed/") || p.startsWith("signals-v2/") || p.startsWith("developers/") || p === "crm" || p.startsWith("crm/") || p.startsWith("asset/") || p.startsWith("intelligence/") || p.startsWith("infiniti/signals/research/briefing") || p.startsWith("sip-");
 }
 
 const NAV_LABELS = new Map(NAV_GROUPS.flatMap(([, items]) => items));
@@ -59,7 +59,8 @@ function PageHeading({ pageKey }: { pageKey: string }) {
   }, [pageKey]);
   const seg = pageKey.split(/[/?]/)[0] ?? "";
   const text = PAGE_HEADINGS[pageKey] ?? PAGE_HEADINGS[seg] ?? `${NAV_LABELS.get(seg) ?? seg.replace(/-/g, " ")} — Canton Signals`;
-  if (own && ownH2) return null;
+  // Briefings send their own headings with the first response, so they need no stand-in.
+  if ((own && ownH2) || pageKey.startsWith("infiniti/signals/research/briefing")) return null;
   return <>
     {!own && <h1 className="ci-fallback-h1 sr-only">{text}</h1>}
     {!ownH2 && <h2 className="ci-fallback-h2 sr-only">{text}: live data and analysis</h2>}

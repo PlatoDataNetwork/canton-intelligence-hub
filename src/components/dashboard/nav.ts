@@ -4,7 +4,7 @@ export const NAV_GROUPS: Array<[string, Array<[string, string]>]> = [
   ['Developers', [['developers', 'Developers'], ['github', 'GitHub'], ['divergence', 'Divergence'], ['roadmap', 'Roadmap'], ['dev-fund', 'Dev Fund']]],
   ['Signals & Events', [['signals', 'Signals'], ['calendar', 'Calendar'], ['social', 'Social'], ['network/analytics', 'Analytics'], ['x-data', 'X Data']]],
   ['Markets & Chain', [['index', 'CIPX Index'], ['explorer', 'Explorer'], ['validators', 'Validators'], ['adoption', 'Adoption']]],
-  ['Research', [['wiki', 'Canton Wiki'], ['research', 'Research'], ['whitepapers', 'Whitepapers'], ['media', 'Media'], ['deepdive', 'DeepDive'], ['deck', 'Deck'], ['teaser', 'Teaser'], ['method', 'Methodology']]],
+  ['Research', [['wiki', 'Canton Wiki'], ['research', 'Research'], ['infiniti/signals/research/briefing', 'Briefings'], ['whitepapers', 'Whitepapers'], ['media', 'Media'], ['deepdive', 'DeepDive'], ['deck', 'Deck'], ['teaser', 'Teaser'], ['method', 'Methodology']]],
   ['Assistant', [['analyst', 'Analyst'], ['rewards', 'Rewards']]],
   ['Data & API', [['coverage', 'Sources'], ['api', 'API']]],
   ['CRM', [['crm', 'Developer Directory'], ['crm/pipeline', 'Pipeline'], ['crm/tasks', 'Tasks'], ['crm/campaigns', 'Campaigns']]],
@@ -12,6 +12,7 @@ export const NAV_GROUPS: Array<[string, Array<[string, string]>]> = [
 
 /** Inline SVG bodies (24x24, stroke) for each menu item. */
 export const NAV_ICONS: Record<string, string> = {
+  'infiniti/signals/research/briefing': '<path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h8M9 17h5"/>',
   'dev-fund': '<path d="m12 3 10 5H2zM3 21h18M5 10v8m5-8v8m4-8v8m5-8v8"/>',
   'x-data': '<path d="M4 4l16 16"/><path d="M20 4 4 20"/>',
   'company-intelligence': '<circle cx="12" cy="12" r="3"/><circle cx="4" cy="6" r="2"/><circle cx="20" cy="6" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="m6 7 3 3m6 0 3-3M10 14l-3 3m8-3 3 3"/>',
@@ -73,6 +74,7 @@ export const NATIVE_PAGES = new Set(["network", "dev-fund", "wiki", "whitepapers
 export function navKey(current: string): string {
   if (current.startsWith("backtest") || current.startsWith("asset/")) return "index";
   if (current.startsWith("network/analytics")) return "network/analytics";
+  if (current.startsWith("infiniti/signals/research/briefing")) return "infiniti/signals/research/briefing";
   if (/^crm(?:[/?]|$)/.test(current)) {
     const sub = current.split(/[?#]/)[0]!.split("/")[1];
     return sub === "pipeline" || sub === "tasks" ? `crm/${sub}` : sub?.startsWith("campaigns") ? "crm/campaigns" : "crm";
