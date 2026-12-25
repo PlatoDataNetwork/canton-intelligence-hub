@@ -24,6 +24,11 @@ export function AgentLauncher() {
   const visible = open && !HIDDEN.test(path);
 
   useEffect(() => {
+    setOpen(path === "/network");
+    setExpanded(false);
+  }, [path]);
+
+  useEffect(() => {
     const onClick = (e: MouseEvent) => {
       const btn = e.target instanceof Element ? e.target.closest("[data-ow-agent]") : null;
       if (!btn) return;
