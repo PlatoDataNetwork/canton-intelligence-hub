@@ -408,3 +408,8 @@
 - [x] Build the interactive Company Intelligence dashboard with acquisition, actions, Registry/GitHub joins and golden-angle mapping.
 - [x] Add daily retention, governance controls, focused tests and signed-out/admin browser verification; test records and test role removed.
 - [ ] Grant the first permanent administrator after the owner nominates a signed-in email.
+
+## Registry company research tearsheet (25 Dec 2026)
+- [x] Replace Product research with structured company research in Intelligence; add a Canton Signals yellow-accented single-page Research tab beside Social.
+- [x] Rename Export research to Research; add a refresh action immediately to its right; verified navigation, refresh, Markdown download with disclosure, sparse records and mobile/light/dark layout. Three company tests pass; build OK. Preview only.
+- [x] Use the supplied weekly-page screenshot’s dark masthead, yellow rule, metric strip, numbered paired research blocks and source footer in a continuous company tearsheet.

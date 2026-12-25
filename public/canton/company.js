@@ -24,7 +24,7 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
     'houdini-swap': { id: 'houdini-swap', note: 'LOCK — Houdini Swap' },
     'monerium': { id: 'monerium-eur-money-2', note: 'EURe — Monerium EUR emoney' },
   };
-  const TABS = [['brief', 'Intelligence'], ['github', 'GitHub'], ['market', 'Market'], ['web', 'Web'], ['social', 'Social'], ['evidence', 'Evidence & sources']];
+  const TABS = [['brief', 'Intelligence'], ['github', 'GitHub'], ['market', 'Market'], ['web', 'Web'], ['social', 'Social'], ['research', 'Research'], ['evidence', 'Evidence & sources']];
   const cache = { web: new Map(), market: new Map(), chart: new Map() };
   const selectedAssets = {};
   let assetCatalog;
@@ -72,7 +72,7 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
           <p>${esc(p.tagline?.text || p.descriptions[0]?.text || 'No public summary has been collected.')}</p>
           <div class="company-tags">${h.pill(h.dot(v[1]) + ' ' + v[0])}${p.roles.slice(0, 2).map(r => h.pill(esc(r), 'blue')).join('')}${p.utilities.slice(0, 2).map(r => h.pill(esc(r))).join('')}${p.categories.slice(0, 2).map(r => h.pill(esc(r))).join('')}</div>
         </div></div>
-        <div class="company-actions">${website ? `<a class="action-btn primary" href="${esc(safeHref(website.url))}" target="_blank" rel="noopener noreferrer">Visit website ↗</a>` : ''}${gh ? `<a class="action-btn" href="${esc(safeHref(gh))}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>` : ''}${WP ? wpBtn(id) : (loadWP(), '')}<button class="action-btn" id="exportResearch">Export research</button></div>
+        <div class="company-actions">${website ? `<a class="action-btn primary" href="${esc(safeHref(website.url))}" target="_blank" rel="noopener noreferrer">Visit website ↗</a>` : ''}${gh ? `<a class="action-btn" href="${esc(safeHref(gh))}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>` : ''}${WP ? wpBtn(id) : (loadWP(), '')}<button class="action-btn" id="exportResearch" title="Download company research as Markdown">Research</button><button class="action-btn" id="refreshResearch" title="Reload the latest available company snapshots">↻ Refresh</button></div>
       </header>
       ${companyTabs()}`;
   }
@@ -115,8 +115,36 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
       <section class="card web-mini" id="webMount">${loading('Website intelligence queued', 'Preparing public metadata and a fresh visual capture…')}</section>
     </div>
     <section class="card"><div class="section-heading"><div><div class="section-label">Multi-angle view</div><h2>Research matrix</h2></div><span class="src">Live and snapshot evidence, clearly separated</span></div>${researchMatrix()}</section>
-    ${p.wiki_sections?.['Key Features'] ? `<section class="card"><div class="section-label">Product research</div><h2>Published capabilities</h2><p class="research-copy">${h.esc(p.wiki_sections['Key Features'])}</p><p class="src">Source wording from canton.wiki; not independently validated.</p></section>` : ''}
+    <section class="card company-research-summary"><div class="section-heading"><div><div class="section-label">Company research</div><h2>Business, evidence & diligence</h2></div><button class="action-btn" id="openTearsheet">Open tearsheet →</button></div>${researchSections()}<p class="src">Directory-sourced research · not independently validated. Read the complete company file in the Research tab.</p></section>
     <div class="grid g2"><section class="card"><div class="section-heading"><h2>Latest announcements</h2><span class="pill">${p.news.length} indexed</span></div>${newsBlock()}</section><section class="card"><div class="section-heading"><h2>Relationship radar</h2><span class="pill">${p.relationship_count} links</span></div>${relationshipsBlock()}</section></div>`;
+  }
+  function researchSections() {
+    const { p, h } = C, w = p.wiki_sections || {};
+    return `<div class="company-research-sections"><section><h3>Business & capabilities</h3><p>${h.esc(w['Key Features'] || p.descriptions[0]?.text || 'No sourced business description is available.')}</p></section><section><h3>Commercial model</h3><p>${h.esc(w['Fee Breakdown'] || 'No fee schedule or revenue model is recorded. Verify directly with the company; missing data does not mean no fees or revenue.')}</p></section><section><h3>Competitive context</h3><p>${h.esc(w['Alternatives'] || 'No sourced peer comparison is recorded. Directory categories alone do not establish direct competitors.')}</p></section></div>`;
+  }
+  function drawTearsheet() {
+    const { p, g, R, G, h } = C;
+    const facts = ['Legal Name', 'Founded', 'Headquarters', 'Founders', 'Team Size', 'Status'];
+    const section = (n, label, title, body, wide = false) => `<section class="tear-section${wide ? ' tear-wide' : ''}"><div class="tear-label">${n} — ${label}</div><h3>${title}</h3>${body}</section>`;
+    const metrics = [[p.completeness + '%', 'Record coverage'], [p.sources.length, 'Profile sources'], [g.repos.length, 'Public repos'], [g.an.length ? h.num(g.c90) : '—', 'Human commits · 90d'], [p.news.length, 'Indexed news'], [p.relationship_count, 'Graph links']];
+    const narrative = researchNarrative();
+    const provenance = p.sources.map(s => `<li><a href="${h.esc(safeHref(s.url))}" target="_blank" rel="noopener noreferrer">${h.esc(s.name || s.kind)} ↗</a><span>${h.esc(s.kind)} · fetched ${h.esc(s.fetched_at || 'date unavailable')}</span></li>`).join('');
+    return `<article class="company-tearsheet" aria-label="${h.esc(p.name)} company research tearsheet">
+      <header class="tear-masthead"><b>Canton Signals<span>Company Research</span></b><span>Independent intelligence<br>Infiniti Markets LLC</span></header>
+      <div class="tear-body"><div class="tear-edition">Company tearsheet · ${h.esc(p.id)}<span>Registry ${h.esc(R.generated)}</span></div>
+      <div class="tear-title"><div><h2>${h.esc(p.name)}</h2><p>${h.esc(p.tagline?.text || p.categories.join(' · ') || 'Canton ecosystem company')}</p></div><span class="tear-category">${h.esc(p.categories[0] || 'Ecosystem')}</span></div>
+      <section class="tear-inbrief"><div class="tear-label">01 — The company in brief</div><h3>${h.esc(p.tagline?.text || p.name + ' at a glance')}</h3><p>${h.esc(narrative[0])}</p><span>Published source claims, not independently audited company fundamentals.</span></section>
+      <div class="tear-metrics">${metrics.map(([v, l]) => `<div><b>${v}</b><span>${l}</span></div>`).join('')}</div>
+      <div class="tear-grid">
+      ${section('02', 'Company profile', 'The public record', `<dl class="tear-facts">${facts.map(k => `<div><dt>${k}</dt><dd>${p.facts[k] ? `${h.esc(p.facts[k].value)} <a href="${h.esc(safeHref(p.facts[k].url))}" target="_blank" rel="noopener noreferrer" aria-label="Source for ${k}">↗</a>` : 'Not disclosed in this record'}</dd></div>`).join('')}</dl>`)}
+      ${section('03', 'Network position', 'Where it fits', `<p>${h.esc([...p.roles, ...p.utilities].join(' · ') || 'No official role or utility classification is recorded.')}</p><p>Adoption language: <b>${h.esc(h.STAGE_LABEL[p.adoption.stage])}</b>. This classifies a source claim, not independently verified production usage.</p><p class="tear-note">${h.esc(h.VERIF[p.verification][0])} · record last verified ${h.esc(p.last_verified || 'date unavailable')}</p>`)}
+      ${section('04', 'Business research', 'What the company does', researchSections(), true)}
+      ${section('05', 'Public engineering', 'What the code shows', `<p>${h.esc(narrative[1])}</p><p class="tear-note">GitHub snapshot ${h.esc(G.generated)} · ${g.an.length} analysed / ${g.repos.length} attributed repositories. Missing history is not zero development.</p>`)}
+      ${section('06', 'Company events', 'Latest indexed announcements', newsBlock(4))}
+      ${section('07', 'Ecosystem connections', 'Relationship evidence', relationshipsBlock(4))}
+      ${section('08', 'Diligence agenda', 'What to verify next', `<ul class="tear-watch"><li>Confirm current ownership, leadership and regulatory status with primary records.</li><li>Check deployment and customer claims against dated announcements, not directory labels.</li><li>Request current commercial terms; do not treat published token prices as company valuation.</li><li>${h.esc(p.unavailable?.length ? `${p.unavailable.length} profile fields remain unrecorded, including ${p.unavailable.slice(0, 4).map(k => k.replace(/_/g, ' ')).join(', ')}.` : 'Reconfirm the freshness of recorded facts before relying on them.')}</li></ul>`)}
+      ${section('09', 'Sources & method', 'Where the research comes from', `<ul class="tear-sources">${provenance}</ul><p class="tear-note">Compiled from the shared Registry, GitHub and indexed-news snapshots. Refresh reloads available snapshots; it does not commission new research or independently verify company claims.</p>`, true)}
+      </div><footer class="tear-footer"><b>Canton Signals · Company Research</b><span>Published by Infiniti Markets LLC · Information only, not investment advice. <a href="/disclaimer">Disclosures ↗</a></span></footer></div></article>`;
   }
   const ghUI = { q: '', lang: '', sort: 'stars', dir: -1, repo: '', arch: true };
   const PAL = ['#e6ff6a', '#9be15d', '#5ee7c4', '#57c7ff', '#a78bfa', '#f472b6', '#fb923c', '#facc15', '#94a3b8', '#64748b'];
@@ -422,7 +450,8 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
     lines.push('', '## Provenance', ''); p.sources.forEach(s => lines.push(`- ${s.kind}: ${s.url} (fetched ${s.fetched_at})`));
     const web = p.website && cache.web.get(p.website)?.data; if (web) lines.push('', '## Live website metadata', '', `- Title: ${web.title || 'not detected'}`, `- Description: ${web.description || 'not detected'}`, `- Publisher: ${web.publisher || 'not detected'}`);
     const asset = selectedAssets[id] || MARKET_ASSETS[id], market = asset && cache.market.get(asset.id)?.data; if (market) lines.push('', '## Market snapshot', '', `- Asset: ${market.name} (${String(market.symbol).toUpperCase()})`, `- Price: ${money(market.current_price)}`, `- Market cap: ${money(market.market_cap)}`, `- 24h volume: ${money(market.total_volume)}`, `- Updated: ${market.last_updated}`, '- Token market data is not company fundamentals or investment advice.');
-    lines.push('', '---', 'Generated from sourced public records. Missing data is not zero. Adoption labels classify published claims and are not independent verification.');
+    lines.push('', '## Business & capabilities', '', p.wiki_sections?.['Key Features'] || 'No sourced capabilities recorded.', '', '## Commercial model', '', p.wiki_sections?.['Fee Breakdown'] || 'No sourced commercial terms recorded.', '', '## Competitive context', '', p.wiki_sections?.['Alternatives'] || 'No sourced peer comparison recorded.');
+    lines.push('', '---', 'Generated from sourced public records. Missing data is not zero. Adoption labels classify published claims and are not independent verification.', '', '## Research Disclaimer & Important Disclosures', '', window.CantonResearchDisclosure || 'For information only; not investment advice. Full disclosures: https://canton.w3ai.io/disclaimer.');
     const blob = new Blob([lines.join('\n')], { type: 'text/markdown;charset=utf-8' }), a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `${p.id}-canton-research.md`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   }
   function ghOrgs() {
@@ -511,8 +540,10 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
     const mount = document.getElementById('companyContent'); if (!mount) return;
     const tab = C.state.companyTab;
     if (tab === 'analyst') { if (window.CIResearch) window.CIResearch.render(C); else mount.innerHTML = '<div class="empty-research"><h3>Analyst workspace unavailable</h3><p>The research module did not load.</p></div>'; return; }
-    const markup = tab === 'github' ? drawEngineering() : tab === 'social' ? drawSocial() : tab === 'market' ? drawMarket() : tab === 'web' ? drawWeb() : tab === 'evidence' ? drawEvidence() : drawBrief();
+    const markup = tab === 'research' ? drawTearsheet() : tab === 'github' ? drawEngineering() : tab === 'social' ? drawSocial() : tab === 'market' ? drawMarket() : tab === 'web' ? drawWeb() : tab === 'evidence' ? drawEvidence() : drawBrief();
     mount.innerHTML = window.CantonImages?.html(markup) || markup;
+    const openTearsheet = document.getElementById('openTearsheet');
+    if (openTearsheet) openTearsheet.onclick = () => document.querySelector('.company-tabs [data-tab="research"]').click();
     document.querySelectorAll('.company-tabs button').forEach(b => { b.classList.toggle('on', b.dataset.tab === tab); b.setAttribute('aria-selected', b.dataset.tab === tab); });
     if (tab === 'social') loadSocial(renderVersion);
     if (tab === 'github') { bindGh(); const s = document.getElementById('companyPeriod'); if (s) s.onclick = e => { const b = e.target.closest('button'); if (!b) return; C.state.companyPeriod = b.dataset.v; drawBody(); }; }
@@ -526,6 +557,8 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
     document.querySelectorAll('.company-tabs button').forEach(b => b.onclick = () => { C.state.companyTab = b.dataset.tab; const h = CIH.hash.split('?')[0] + '?tab=' + b.dataset.tab; if (CIH.hash !== h && /^#\/project\//.test(CIH.hash)) { window.__ciKeepScroll = true; CIH.hash = h; } else render(context); });
     const exportButton = document.getElementById('exportResearch');
     if (exportButton) exportButton.onclick = exportResearch;
+    const refreshButton = document.getElementById('refreshResearch');
+    if (refreshButton) refreshButton.onclick = () => { refreshButton.disabled = true; refreshButton.textContent = '↻ Reloading…'; location.reload(); };
     drawBody(version);
   }
   window.CompanyDashboard = { render };
