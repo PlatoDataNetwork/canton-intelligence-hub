@@ -70,8 +70,8 @@ function upgrade(root: HTMLElement) {
     const on = isPagePinned(here());
     btn.className = `page-pin-btn${on ? " is-pinned" : ""}`;
     btn.setAttribute("aria-pressed", String(on));
-    btn.title = on ? "Unpin from topbar" : "Pin to topbar";
-    btn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${PIN_ICON_PATHS}</svg><span>${on ? "Unpin" : "Pin to topbar"}</span>`;
+    btn.title = on ? "Unpin from topbar" : "Add to favorites";
+    btn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${PIN_ICON_PATHS}</svg><span>${on ? "Unpin" : "Add to favorites"}</span>`;
   };
   paint();
   actions.repaint = paint;
