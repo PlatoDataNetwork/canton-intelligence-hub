@@ -1,3 +1,6 @@
+## Canton InTokenization cover corrections (25 Dec 2026)
+- [x] Correct first two video titles and thumbnails, the first film’s opening cover, online report cover and 49-page report download; browser checks and seven compatibility tests pass. Preview only.
+
 # Roadmap
 
 ## Signals archive optimization (17 Dec 2026)
