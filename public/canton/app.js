@@ -910,21 +910,62 @@ function divergence() {
   redraw();
 }
 
+function socialXHandle(url) {
+  try { const u = new URL(url); if (!/^(www\.)?(x|twitter)\.com$/i.test(u.hostname)) return null;
+    const parts = u.pathname.split('/').filter(Boolean), h = (parts[0] || '').replace(/^@/, '');
+    return parts.length === 1 && /^[A-Za-z0-9_]{1,15}$/.test(h) && !/^(intent|share|home|i|search|explore|settings)$/i.test(h) ? h.toLowerCase() : null;
+  } catch { return null; }
+}
+function socialXAccounts(projects) {
+  const accounts = new Map();
+  projects.forEach(p => (p.links || []).forEach(l => { const h = socialXHandle(l.url); if (!h) return;
+    if (!accounts.has(h)) accounts.set(h, { handle: h, companies: [] });
+    const a = accounts.get(h); if (!a.companies.some(c => c.id === p.id)) a.companies.push({ id: p.id, name: p.name });
+  }));
+  return [...accounts.values()].sort((a,b) => a.companies[0].name.localeCompare(b.companies[0].name));
+}
+let socialWidgetsPromise;
+function socialXDeadline(promise) {
+  let timer;
+  return Promise.race([promise, new Promise((_, reject) => { timer = setTimeout(() => reject(new Error('X unavailable')), 10000); })]).finally(() => clearTimeout(timer));
+}
+function socialWidgets() {
+  if (window.twttr?.widgets) return Promise.resolve(window.twttr.widgets);
+  if (!socialWidgetsPromise) socialWidgetsPromise = new Promise((resolve, reject) => {
+    const script = document.createElement('script'); script.src = 'https://platform.x.com/widgets.js'; script.async = true;
+    script.onload = () => window.twttr?.widgets ? resolve(window.twttr.widgets) : reject(new Error('X unavailable'));
+    script.onerror = () => reject(new Error('X unavailable')); document.head.appendChild(script);
+  }).catch(e => { socialWidgetsPromise = null; throw e; });
+  return socialWidgetsPromise;
+}
+
 function community() {
-  const C = state.comm || (state.comm = { q: '', cat: '', plat: '', seg: '', sort: 'reach' });
+  const C = state.comm || (state.comm = { q: '', cat: '', plat: '', seg: '', sort: 'reach', xpage: 0 });
   const PL = [['x', 'X'], ['linkedin', 'LinkedIn'], ['github', 'GitHub'], ['docs', 'Docs'], ['discord', 'Discord'], ['telegram', 'Telegram'], ['youtube', 'YouTube'], ['medium', 'Medium']];
   const SOC = ['x', 'linkedin', 'discord', 'telegram', 'youtube', 'medium'], LBL = Object.fromEntries(PL), D = 864e5, now = Date.now();
   const cats = [...new Set(R.projects.flatMap(p => p.categories || []))].sort();
   const opt = (v, l, cur) => `<option value="${esc(v)}"${v === cur ? ' selected' : ''}>${esc(l)}</option>`;
-  const handle = u => { const m = String(u || '').match(/(?:x|twitter)\.com\/(?:#!\/)?@?([A-Za-z0-9_]{1,15})/i); return m && !/^(intent|share|home|i)$/i.test(m[1]) ? m[1].toLowerCase() : null; };
+  const handle = socialXHandle;
   const pct = (arr, v) => arr.length ? Math.round(100 * (arr.filter(x => x < v).length + .5 * arr.filter(x => x === v).length) / arr.length) : 0;
   const SEG = { amplified: ['Amplified', 'Social channels and public code — talking and building in the open.'], broadcast: ['Broadcasters', 'Social channels but no public code linked — narrative ahead of visible engineering.'], quiet: ['Quiet builders', 'Public code but no social channel — building without a megaphone.'], dark: ['Dark', 'Neither social channels nor public code linked from any directory.'] };
   view.innerHTML = `${pageHead({ eyebrow: 'Community intelligence', primary: 'Canton Social Pulse.', secondary: 'Every channel, cross-read.', lede: `The whole ecosystem seen through its social footprint: every channel each of the ${R.projects.length} registry companies publishes, cross-read against Canton Signal Feed activity, public code and the Canton Forum.` })}
-  <div class="card" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
-    <input id="cq" type="search" placeholder="Search companies" aria-label="Search companies" value="${esc(C.q)}" style="flex:1;min-width:160px">
-    <select id="ccat" aria-label="Filter by category">${opt('', 'All categories', C.cat)}${cats.map(c => opt(c, c, C.cat)).join('')}</select>
-    <select id="cplat" aria-label="Filter by platform">${opt('', 'Any platform', C.plat)}${PL.map(([k, l]) => opt(k, 'Has ' + l, C.plat)).join('')}${opt('none', 'No social channel', C.plat)}</select>
-    <select id="cseg" aria-label="Filter by segment">${opt('', 'All segments', C.seg)}${Object.entries(SEG).map(([k, v]) => opt(k, v[0], C.seg)).join('')}</select>
+  <style>
+  .social-filterbar{display:grid;grid-template-columns:minmax(170px,1.4fr) repeat(3,minmax(140px,1fr)) auto;gap:12px;align-items:end}
+  .social-filterbar label{display:flex;flex-direction:column;gap:7px;min-width:0;font-size:12px;color:var(--ink2)}
+  .social-filterbar input,.social-filterbar select{width:100%;min-width:0!important;box-sizing:border-box;height:40px}
+  .social-filterbar #ccount{grid-column:1/-1}.social-stream-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .social-stream-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:16px 0}
+  .social-account{border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0;background:var(--panel)}
+  .social-account h3{margin:0 0 6px;overflow-wrap:anywhere}.social-timeline{margin-top:12px;min-height:80px}.social-account iframe{max-width:100%!important}
+  .social-stream-pager{display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap}.social-stream-pager button:disabled{opacity:.4;cursor:not-allowed}
+  @media(max-width:1100px){.social-filterbar{grid-template-columns:repeat(2,minmax(0,1fr))}.social-filterbar #creset{justify-self:start}}
+  @media(max-width:600px){.social-filterbar{grid-template-columns:minmax(0,1fr)}.social-stream-grid{grid-template-columns:minmax(0,1fr)}}
+  </style>
+  <div class="card social-filterbar" role="region" aria-label="Social filters">
+    <label>Company or X account<input id="cq" type="search" placeholder="Search companies" aria-label="Search companies" value="${esc(C.q)}"></label>
+    <label>Category<select id="ccat" aria-label="Filter by category">${opt('', 'All categories', C.cat)}${cats.map(c => opt(c, c, C.cat)).join('')}</select></label>
+    <label>Platform<select id="cplat" aria-label="Filter by platform">${opt('', 'Any platform', C.plat)}${PL.map(([k, l]) => opt(k, 'Has ' + l, C.plat)).join('')}${opt('none', 'No social channel', C.plat)}</select></label>
+    <label>Social posture<select id="cseg" aria-label="Filter by segment">${opt('', 'All segments', C.seg)}${Object.entries(SEG).map(([k, v]) => opt(k, v[0], C.seg)).join('')}</select></label>
     <button id="creset" class="btn">Reset</button><span id="ccount" class="src"></span></div>
   <div id="cout"><div class="card"><p class="sub">Loading signal activity…</p></div></div>`;
   const out = document.getElementById('cout');
@@ -939,7 +980,7 @@ function community() {
     });
     const chA = base.map(b => b.types.size), s9 = base.map(b => b.s90), nw = base.map(b => b.news);
     base.forEach(b => b.reach = Math.round((pct(chA, b.types.size) + pct(s9, b.s90) + pct(nw, b.news)) / 3));
-    const F = base.filter(b => (!C.q || b.p.name.toLowerCase().includes(C.q.toLowerCase())) && (!C.cat || (b.p.categories || []).includes(C.cat)) && (!C.plat || (C.plat === 'none' ? !b.soc.length : b.types.has(C.plat))) && (!C.seg || b.seg === C.seg));
+    const F = base.filter(b => (!C.q || (b.p.name + ' ' + (b.h || '')).toLowerCase().includes(C.q.toLowerCase().replace(/^@/, ''))) && (!C.cat || (b.p.categories || []).includes(C.cat)) && (!C.plat || (C.plat === 'none' ? !b.soc.length : b.types.has(C.plat))) && (!C.seg || b.seg === C.seg));
     const n = F.length || 1, has = t => F.filter(b => b.types.has(t)).length;
     document.getElementById('ccount').textContent = `${F.length} of ${R.projects.length} companies`;
     const sigs = F.reduce((a, b) => a + b.s90, 0), avg = (F.reduce((a, b) => a + b.soc.length, 0) / n).toFixed(1);
@@ -970,7 +1011,17 @@ function community() {
     const xNoH = F.filter(b => b.types.has('x') && !b.h).length, socNoWeb = F.filter(b => b.soc.length && !b.types.has('website')).length;
     const rows = F.slice().sort((a, b) => C.sort === 'name' ? a.p.name.localeCompare(b.p.name) : C.sort === 's90' ? b.s90 - a.s90 : C.sort === 'ch' ? b.types.size - a.types.size : b.reach - a.reach).slice(0, 60);
     const f = R.community?.forum, s = f?.stats;
-    out.innerHTML = `<div class="kpis">${kpi(Math.round(100 * F.filter(b => b.soc.length).length / n) + '%', 'Socially present', `${F.filter(b => b.soc.length).length} companies`, 'Share of companies linking at least one social channel (X, LinkedIn, Discord, Telegram, YouTube, Medium) from the official or wiki directory.')}
+    const accounts = socialXAccounts(F.map(b => b.p)), allAccounts = socialXAccounts(R.projects);
+    const pages = Math.max(1, Math.ceil(accounts.length / 6)); C.xpage = Math.max(0, Math.min(C.xpage || 0, pages - 1));
+    const visibleAccounts = accounts.slice(C.xpage * 6, C.xpage * 6 + 6);
+    const previousStream = out.querySelector('[aria-label="Directory X stream"]');
+    const streamKey = visibleAccounts.map(a => a.handle).join(',');
+    out.innerHTML = `<section class="card" aria-label="Directory X stream" data-stream-key="${esc(streamKey)}">
+      <div class="social-stream-head"><div><h2>X account stream</h2><p class="sub">${accounts.length} matching accounts · ${allAccounts.length} unique directory accounts. Shared company handles appear once.</p></div><button id="cxload" class="btn" ${accounts.length ? '' : 'disabled'}>Load X timelines</button></div>
+      <p class="src">Latest public posts from X, grouped by account — not a merged or complete archive. Loading connects to X; X controls which posts appear and may require sign-in. No paid X API collection is run.</p>
+      <div class="social-stream-grid">${visibleAccounts.map(a => `<article class="social-account"><h3>${ext('https://x.com/' + a.handle, '@' + a.handle)}</h3><p class="src">${a.companies.map(p => `<a href="#/project/${esc(p.id)}?tab=social">${esc(p.name)}</a>`).join(' · ')}</p><div class="social-timeline" data-x-handle="${esc(a.handle)}"><p class="sub">Load this page’s timelines to read posts here, or ${ext('https://x.com/' + a.handle, 'open account on X')}.</p></div></article>`).join('') || '<p class="sub">No directory X accounts match these filters.</p>'}</div>
+      <nav class="social-stream-pager" aria-label="X account pages"><button id="cxprev" class="btn" ${C.xpage ? '' : 'disabled'}>Previous accounts</button><span class="src">Page ${C.xpage + 1} of ${pages}</span><button id="cxnext" class="btn" ${C.xpage + 1 < pages ? '' : 'disabled'}>Next accounts</button></nav>
+    </section><div class="kpis">${kpi(Math.round(100 * F.filter(b => b.soc.length).length / n) + '%', 'Socially present', `${F.filter(b => b.soc.length).length} companies`, 'Share of companies linking at least one social channel (X, LinkedIn, Discord, Telegram, YouTube, Medium) from the official or wiki directory.')}
       ${kpi(Math.round(100 * has('x') / n) + '%', 'On X', num(has('x')) + ' handles', 'Share of companies whose directory profile links an X/Twitter account.')}
       ${kpi(Math.round(100 * has('linkedin') / n) + '%', 'On LinkedIn', num(has('linkedin')) + ' pages', 'Share of companies whose directory profile links a LinkedIn page.')}
       ${kpi(avg, 'Social channels / co.', 'of 6 tracked', 'Average number of distinct social platforms each company publishes.')}
@@ -992,14 +1043,31 @@ function community() {
     <div class="card" style="padding:6px 8px"><div style="display:flex;justify-content:space-between;align-items:center;padding:8px"><h2 style="margin:0">Company social ledger</h2><select id="csort" aria-label="Sort">${[['reach', 'Sort: Reach'], ['s90', 'Sort: Signals 90d'], ['ch', 'Sort: Channels'], ['name', 'Sort: Name']].map(([v, l]) => opt(v, l, C.sort)).join('')}</select></div><div class="scroll"><table><tr><th>Company</th><th>Channels</th><th data-tip="Talking-vs-building segment.">Posture</th><th class="n" data-tip="Signal Feed items in the last 90 days.">Signals 90d</th><th class="n" data-tip="Average percentile of channel count, 90-day signals and news mentions vs all registry companies (0–100).">Reach</th></tr>
       ${rows.map(b => `<tr class="row" onclick="CIH.hash='#/project/${b.p.id}?tab=social'"><td><div class="namecell">${logo(b.p)}<b style="font-weight:600">${esc(b.p.name)}</b></div></td><td>${PL.filter(([k]) => b.types.has(k)).map(([k, l]) => pill(l)).join(' ') || '<span class="na">none</span>'}</td><td>${SEG[b.seg][0]}</td><td class="n">${b.s90}</td><td class="n"><b>${b.reach}</b></td></tr>`).join('')}</table></div>${F.length > 60 ? `<p class="src" style="padding:8px">Showing top 60 of ${F.length}. Narrow with the filters above.</p>` : ''}</div>
     <p class="src">Channel data comes from links published on canton.network and canton.wiki profiles. Follower, engagement and sentiment figures are not shown — platforms don't expose them publicly. Signals come from the Canton Signal Feed.</p>`;
+    // Supplemental Signal activity must not discard already loading/loaded X embeds.
+    if (previousStream?.dataset.streamKey === streamKey) out.querySelector('[aria-label="Directory X stream"]').replaceWith(previousStream);
+    document.getElementById('cxprev').onclick = () => { C.xpage--; draw(); };
+    document.getElementById('cxnext').onclick = () => { C.xpage++; draw(); };
+    document.getElementById('cxload').onclick = async e => {
+      const button = e.currentTarget, slots = [...out.querySelectorAll('[data-x-handle]')];
+      button.disabled = true; button.textContent = 'Loading X timelines…';
+      try { const widgets = await socialXDeadline(socialWidgets());
+        await Promise.all(slots.map(async slot => { if (!slot.isConnected) return; slot.innerHTML = '';
+          try { const frame = await socialXDeadline(widgets.createTimeline({ sourceType: 'profile', screenName: slot.dataset.xHandle }, slot, { height: 520, theme: document.documentElement.dataset.theme === 'light' ? 'light' : 'dark', dnt: true, showReplies: true }));
+            if (!frame && slot.isConnected) slot.innerHTML = '<p class="sub">X did not return an embedded timeline. Use the account link above.</p>';
+          } catch { if (slot.isConnected) slot.innerHTML = '<p class="sub">X timeline unavailable. Use the account link above.</p>'; }
+        }));
+        if (button.isConnected) button.textContent = 'Reload X timelines';
+      } catch { slots.forEach(slot => { if (slot.isConnected) slot.innerHTML = '<p class="sub">X timelines could not load. Use the account links above.</p>'; }); if (button.isConnected) button.textContent = 'Retry X timelines'; }
+      finally { if (button.isConnected) button.disabled = false; }
+    };
     out.querySelectorAll('[data-seg]').forEach(e => e.onclick = () => { C.seg = C.seg === e.dataset.seg ? '' : e.dataset.seg; community(); });
     out.querySelectorAll('[data-cat]').forEach(e => e.onclick = () => { C.cat = e.dataset.cat; community(); });
     document.getElementById('csort').onchange = e => { C.sort = e.target.value; draw(); };
   };
-  document.getElementById('cq').oninput = e => { C.q = e.target.value; draw(); };
-  document.getElementById('ccat').onchange = e => { C.cat = e.target.value; draw(); };
-  document.getElementById('cplat').onchange = e => { C.plat = e.target.value; draw(); };
-  document.getElementById('cseg').onchange = e => { C.seg = e.target.value; draw(); };
+  document.getElementById('cq').oninput = e => { C.q = e.target.value; C.xpage = 0; draw(); };
+  document.getElementById('ccat').onchange = e => { C.cat = e.target.value; C.xpage = 0; draw(); };
+  document.getElementById('cplat').onchange = e => { C.plat = e.target.value; C.xpage = 0; draw(); };
+  document.getElementById('cseg').onchange = e => { C.seg = e.target.value; C.xpage = 0; draw(); };
   document.getElementById('creset').onclick = () => { state.comm = null; community(); };
   const cached = window.__ciFeedItems;
   if (cached) { items = cached; draw(); }

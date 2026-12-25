@@ -433,3 +433,8 @@
 - [x] Add searchable multi-select choices with counts and removable active filters.
 - [x] Add peer/external relationship scope and broad Canton membership controls; preserve peers when focused after search.
 - [x] Test selection rules, share/reload state, keyboard controls, and desktop/phone layouts.
+
+## Social directory stream (25 Dec 2026)
+- [x] Arrange Social filters side by side with phone wrapping.
+- [x] Add filtered, deduplicated directory X timelines with account pagination and honest availability notices.
+- [x] Verify filters, coverage, paging and phone layout; owner selected embedded timelines. Six focused tests pass; real X embed timed out and the fallback link was verified. Nothing published.
