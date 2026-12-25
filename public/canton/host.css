@@ -1160,6 +1160,24 @@ html[data-theme=light] .ci-host .pc-analyse:hover{background:var(--brand-y,#e6ff
 .ci-host .mm-rel{display:flex;flex-direction:column;gap:4px}
 .ci-host .mm-rel a{display:flex;flex-direction:column;padding:6px 8px;border:1px solid var(--line);border-radius:6px;text-decoration:none}
 .ci-host .mm-rel small{color:var(--ink2);font-size:11px}
+.ci-host .mm-multi{position:relative;flex:1 1 180px;min-width:0;color:var(--ink);font-size:13px}
+.ci-host .mm-multi summary{cursor:pointer;list-style:none;border:1px solid var(--line);border-radius:8px;background:var(--panel);padding:10px 12px;display:flex;justify-content:space-between;gap:12px}
+.ci-host .mm-multi summary span{color:var(--ink2);font-size:11px}
+.ci-host .mm-multi[open]{z-index:12}
+.ci-host .mm-options{position:absolute;top:calc(100% + 6px);left:0;width:320px;max-width:calc(100vw - 40px);background:var(--panel);border:1px solid var(--line2);border-radius:10px;padding:12px;box-shadow:0 14px 32px #0005}
+.ci-host .mm-options input[type=search]{width:100%;margin-bottom:8px}
+.ci-host .mm-choice-list{max-height:260px;overflow:auto}
+.ci-host .mm-choice{display:flex;align-items:center;gap:9px;padding:9px 5px;cursor:pointer}
+.ci-host .mm-choice[hidden]{display:none}
+.ci-host .mm-choice span{flex:1;min-width:0;overflow-wrap:anywhere}
+.ci-host .mm-choice small{color:var(--ink2)}
+.ci-host .mm-choice input,.ci-host .mm-membership input{accent-color:var(--brand-y,#e6ff6a);width:16px;height:16px}
+.ci-host .mm-membership{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--ink2)}
+.ci-host .mm-active{margin:12px 0;flex-wrap:wrap}
+.ci-host .mm-options .tools{margin:10px 0 0}
+.ci-host .mm-options button{font-size:12px}
+.ci-host .mm-multi summary:focus-visible{outline:2px solid var(--brand-y,#e6ff6a);outline-offset:3px}
+@media(max-width:680px){.ci-host .mm-multi{flex-basis:100%}.ci-host .mm-options{position:static;width:100%;box-sizing:border-box;margin-top:6px;box-shadow:none}.ci-host .mm-filter{flex-basis:100%}}
 .ci-host .mm2{padding:10px}
 .ci-host .mm2-scroll{overflow:hidden;touch-action:none;cursor:grab}
 .ci-host .mm2-scroll:active{cursor:grabbing}

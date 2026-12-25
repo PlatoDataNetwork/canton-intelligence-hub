@@ -611,15 +611,23 @@ function repo(full) {
 }
 
 /* Category peers are contextual membership, never inferred business relationships. */
+function mindmapValues(q, key) {
+  const raw = q.get(key); if (!raw) return [];
+  try { const values = JSON.parse(raw); if (Array.isArray(values)) return [...new Set(values.filter(x => typeof x === 'string'))]; } catch {}
+  return [raw];
+}
 function mindmapSelection(registry, q) {
-  const category = q.get('cat') || '', role = q.get('role') || '', utility = q.get('util') || '', text = (q.get('q') || '').trim().toLowerCase();
-  const focus = registry.projects.find(x => x.id === q.get('focus'));
-  const members = registry.projects.filter(x => (!category || (x.categories || []).includes(category)) && (!role || (x.roles || []).includes(role)) && (!utility || (x.utilities || []).includes(utility)) && (!text || (x.name + ' ' + (x.tagline?.text || '')).toLowerCase().includes(text)));
-  const ids = new Set((focus ? [focus] : members).map(x => x.id));
-  const edges = registry.relationships.filter(e => (ids.has(e.a) || ids.has(e.b)) && (!q.get('kind') || e.kind === q.get('kind')));
-  const linked = new Set(edges.flatMap(e => [e.a, e.b]).filter(id => !ids.has(id)));
-  const peers = focus ? members.filter(x => x.id !== focus.id && (x.categories || []).some(c => (focus.categories || []).includes(c))) : members;
-  return { members, peers, edges, external: registry.projects.filter(x => linked.has(x.id)), focus };
+  const text = (q.get('q') || '').trim().toLowerCase(), focus = registry.projects.find(x => x.id === q.get('focus'));
+  const matches = x => [['cat','categories'],['role','roles'],['util','utilities']].every(([key,field]) => { const values = mindmapValues(q,key); return !values.length || values.some(v => (x[field] || []).includes(v)); });
+  const section = registry.projects.filter(matches);
+  const members = section.filter(x => !text || (x.name + ' ' + (x.tagline?.text || '')).toLowerCase().includes(text));
+  // Search locates the focus; it must not erase that company's contextual peers.
+  const peers = focus ? section.filter(x => x.id !== focus.id && (x.categories || []).some(c => (focus.categories || []).includes(c))) : members;
+  const ids = new Set((focus ? [focus] : members).map(x => x.id)), sectionIds = new Set((focus ? [focus,...peers] : members).map(x => x.id));
+  const kinds = mindmapValues(q,'kind'), scope = ['peers','external'].includes(q.get('scope')) ? q.get('scope') : 'both';
+  const edges = registry.relationships.filter(e => (ids.has(e.a) || ids.has(e.b)) && (!kinds.length || kinds.includes(e.kind)) && (q.get('membership') !== 'hide' || e.kind !== 'canton_network') && (scope === 'both' || (scope === 'peers' ? sectionIds.has(e.a) && sectionIds.has(e.b) : !sectionIds.has(e.a) || !sectionIds.has(e.b))));
+  const linked = new Set(edges.flatMap(e => [e.a,e.b]).filter(id => !sectionIds.has(id)));
+  return { members, peers, edges, external: registry.projects.filter(x => linked.has(x.id)), focus, scope };
 }
 function graph(q) {
   const KIND = { same_legal_entity: 'Same legal entity', shares_domain: 'Shares website domain', mentioned_in_profile: 'Mentioned in profile', co_announced: 'Named together in news', canton_network: 'Canton Network' };
@@ -629,15 +637,15 @@ function graph(q) {
   const byName = arr => [...arr].sort((a,b) => a.name.localeCompare(b.name));
   const item = x => ({ label: x.name, href: go(x.id), tip: x.tagline?.text || (x.categories || []).join(', ') });
   let center, branches;
-  if (!p && !['cat','role','util','q','kind'].some(k => q.get(k))) {
+  if (!p && !['cat','role','util','q','kind','scope','membership'].some(k => q.get(k))) {
     const g = {}; selected.members.forEach(x => (x.categories?.length ? x.categories : ['Uncategorized']).forEach(c => (g[c] ||= []).push(x)));
     center = { title: 'Canton Network', sub: `${selected.members.length} companies · all sections` };
     branches = Object.keys(g).sort((a,b) => g[b].length-g[a].length).map(c => ({ key:c, label:c, count:g[c].length, items:byName(g[c]).map(item) }));
   } else {
     center = { title: p?.name || q.get('cat') || q.get('role') || q.get('util') || 'Filtered companies', sub: p ? p.tagline?.text : `${selected.members.length} companies · ${selected.edges.length} sourced links` };
     branches = [
-      { key:'members', label:p ? 'Category peers' : 'Section companies', count:selected.peers.length, items:byName(selected.peers).map(item) },
-      ...Object.entries(KIND).filter(([kind]) => !q.get('kind') || q.get('kind') === kind).map(([kind,label]) => {
+      ...(selected.scope !== 'external' ? [{ key:'members', label:p ? 'Category peers' : 'Section companies', count:selected.peers.length, items:byName(selected.peers).map(item) }] : []),
+      ...Object.entries(KIND).filter(([kind]) => (!mindmapValues(q,'kind').length || mindmapValues(q,'kind').includes(kind)) && (q.get('membership') !== 'hide' || kind !== 'canton_network')).map(([kind,label]) => {
         const edges = selected.edges.filter(e => e.kind === kind), ids = new Set(edges.flatMap(e => [e.a,e.b]).filter(x => x !== id));
         const companies = R.projects.filter(x => ids.has(x.id));
         return { key:kind, label, count:companies.length, items:byName(companies).map(x => ({ ...item(x), tip:edges.filter(e => e.a === x.id || e.b === x.id).map(e => e.evidence).join(' · ') })) };
@@ -647,7 +655,7 @@ function graph(q) {
   const cut = (s, n) => s.length > n ? s.slice(0, n - 1) + '…' : s;
   const W = 1180, CX = W / 2, BX = 255, KX = 475, ROW = 30;
   const sides = [branches.filter((_, i) => i % 2 === 0), branches.filter((_, i) => i % 2 === 1)];
-  const isOpen = b => b.items.length && (M.open[(p ? 'p:' : 'o:') + b.key] ?? (b.key !== 'canton_network' && (!!p || ['cat','role','util','q','kind'].some(k => q.get(k)))));
+  const isOpen = b => b.items.length && (M.open[(p ? 'p:' : 'o:') + b.key] ?? (b.key !== 'canton_network' && (!!p || ['cat','role','util','q','kind','scope','membership'].some(k => q.get(k)))));
   const hOf = b => Math.max(1, isOpen(b) ? b.items.length : 1) * ROW + 26;
   const H = Math.max(420, ...sides.map(s => s.reduce((t, b) => t + hOf(b), 0))) + 40, CY = H / 2;
   let out = '';
@@ -663,25 +671,43 @@ function graph(q) {
       else if (!b.items.length) out += `<text x="${kx}" y="${by + 4}" text-anchor="middle" font-size="11.5" fill="var(--ink2)">None recorded</text>`;
       y += h; }); });
   const opts = [...R.projects].sort((a, b) => a.name.localeCompare(b.name)).map(x => `<option value="${x.id}"${x.id === id ? ' selected' : ''}>${esc(x.name)}</option>`).join('');
-  const filter = (key, label, values) => `<label class="mm-filter">${label}<select data-filter="${key}" aria-label="${label}"><option value="">All ${label.toLowerCase()}</option>${values.map(value => `<option value="${esc(value)}"${q.get(key) === value ? ' selected' : ''}>${esc(value)}</option>`).join('')}</select></label>`;
-  const values = key => [...new Set(R.projects.flatMap(x => x[key] || []))].sort();
+  const filter = (key,label,choices) => {
+    const chosen = mindmapValues(q,key), base = new URLSearchParams(q); base.delete(key);
+    const context = mindmapSelection(R,base), count = value => key === 'kind' ? context.edges.filter(e => e.kind === value).length : (p ? context.peers : context.members).filter(x => (x[{cat:'categories',role:'roles',util:'utilities'}[key]] || []).includes(value)).length;
+    return `<details class="mm-multi" data-multi="${key}"><summary aria-label="Filter by ${label}">${label}<span>${chosen.length ? chosen.length + ' selected' : 'All'} ▾</span></summary><div class="mm-options"><input type="search" aria-label="Search ${label.toLowerCase()} choices" placeholder="Search choices…"><div class="mm-choice-list">${choices.map(([value,name]) => `<label class="mm-choice" data-choice="${esc(name.toLowerCase())}"><input type="checkbox" value="${esc(value)}" aria-label="${esc(name)}"${chosen.includes(value) ? ' checked' : ''}><span>${esc(name)}</span><small>${count(value)}</small></label>`).join('')}</div><p class="sub mm-no-options" hidden>No choices match your search.</p><div class="tools"><button type="button" data-apply="${key}">Apply ${label.toLowerCase()}</button><button type="button" data-clear="${key}">Clear ${label.toLowerCase()}</button></div></div></details>`;
+  };
+  const values = key => [...new Set(R.projects.flatMap(x => x[key] || []))].sort().map(v => [v,v]);
+  const active = [['cat','Category'],['role','Role'],['util','Utility'],['kind','Relationship']].flatMap(([key,label]) => mindmapValues(q,key).map(value => `<button class="pill" type="button" data-remove-key="${key}" data-remove-value="${esc(value)}" aria-label="Remove ${esc(label.toLowerCase())} ${esc(KIND[value] || value)}">${label}: ${esc(KIND[value] || value)} ×</button>`)).join('');
   view.innerHTML = `${pageHead({ eyebrow: 'Ecosystem MindMap', primary: p ? p.name : 'The Canton ecosystem.', secondary: 'Explore every connection.', lede: 'Filter a section to see all its companies and sourced connections across the Registry. Category peers share a category — not necessarily a business relationship.' })}
   <div class="tools mm-filters">
     ${filter('cat','Category',values('categories'))}${filter('role','Role',values('roles'))}${filter('util','Utility',values('utilities'))}
-    <label class="mm-filter">Relationship<select data-filter="kind" aria-label="Relationship"><option value="">All relationships</option>${Object.entries(KIND).map(([k,v]) => `<option value="${k}"${q.get('kind') === k ? ' selected' : ''}>${v}</option>`).join('')}</select></label>
+    ${filter('kind','Relationship',Object.entries(KIND))}
+    <label class="mm-filter">Relationship scope<select id="mm-scope" aria-label="Relationship scope"><option value="both"${selected.scope === 'both' ? ' selected' : ''}>Peers and external connections</option><option value="peers"${selected.scope === 'peers' ? ' selected' : ''}>Section peers only</option><option value="external"${selected.scope === 'external' ? ' selected' : ''}>External connections only</option></select></label>
+    <label class="mm-membership"><input id="mm-membership" type="checkbox"${q.get('membership') !== 'hide' ? ' checked' : ''}>Include broad Canton membership</label>
     <label class="mm-filter">Company search<input id="mmq" aria-label="Company search" placeholder="Company name or description" value="${esc(q.get('q') || '')}"></label>
     <label class="mm-filter">Choose a project<select id="mmp" aria-label="Choose a project"><option value="">Whole section</option>${opts}</select></label>
     <a class="pill" href="#/mindmap">Clear filters</a>${p ? `<a class="pill" href="#/project/${p.id}">Open profile →</a><a class="pill" href="${esc(go(''))}">← Whole section</a>` : ''}
   </div>
-  <p class="sub" role="status">${selected.members.length} matching companies · ${selected.external.length} connected entities · ${selected.edges.length} evidenced relationships. All matches included; fold branches to simplify the map.</p>
+  <div class="tools mm-active" aria-label="Active filters">${active}${q.get('scope') ? `<button class="pill" data-remove-key="scope" type="button" aria-label="Remove relationship scope">Scope: ${selected.scope === 'peers' ? 'Section peers' : 'External connections'} ×</button>` : ''}${q.get('membership') === 'hide' ? '<button class="pill" data-remove-key="membership" type="button" aria-label="Remove membership filter">Broad membership hidden ×</button>' : ''}${q.get('q') ? `<button class="pill" data-remove-key="q" type="button" aria-label="Remove company search">Search: ${esc(q.get('q'))} ×</button>` : ''}</div>
+  <p class="sub">Choose any matching value within each filter; different filters combine. Choice counts reflect the other filters. ${p ? 'Company search locates your focus; category peers remain visible.' : ''}</p>
+  <p class="sub" role="status">${selected.members.length} matching companies · ${selected.peers.length} ${p ? 'category peers' : 'section companies'} · ${selected.external.length} connected entities · ${selected.edges.length} evidenced relationships. All matches included; fold branches to simplify the map.</p>
   ${!selected.members.length && !p ? '<div class="banner">No companies match these filters. Clear filters or choose another section.</div>' : ''}
   <div class="card mm2"><div class="tools"><button id="mm-in" aria-label="Zoom in">+</button><button id="mm-out" aria-label="Zoom out">−</button><button id="mm-fit">Fit map</button><span class="sub">Scroll or pinch to zoom · drag to pan · select a company to focus</span></div><div class="mm2-scroll" aria-label="Company relationship map"><svg role="img" aria-label="Filtered Canton company mindmap" viewBox="0 0 ${W} ${H}" width="100%" style="display:block"><g id="mm-world">${out}
     <g><rect x="${CX - 110}" y="${CY - 38}" width="220" height="76" rx="38" fill="#e6ff6a"/><text x="${CX}" y="${CY - 2}" text-anchor="middle" font-size="17" font-weight="700" fill="#0b0b0c">${esc(cut(center.title, 22))}</text>
     <text x="${CX}" y="${CY + 18}" text-anchor="middle" font-size="11" fill="#0b0b0c">${esc(cut(center.sub || '', 34))}</text></g></g></svg></div></div>
   <div class="card"><h2>Relationship evidence</h2><p class="sub">Sourced links touching the selected companies. Category membership is shown separately above.</p><div style="overflow-x:auto"><table><thead><tr><th>Company</th><th>Related entity</th><th>Relationship</th><th>Evidence</th></tr></thead><tbody>${selected.edges.map(e => `<tr><td><a href="${esc(go(e.a))}">${esc(P[e.a]?.name || e.a)}</a></td><td><a href="${esc(go(e.b))}">${esc(P[e.b]?.name || e.b)}</a></td><td>${esc(KIND[e.kind] || e.kind)}</td><td>${esc(e.evidence)} ${e.url ? ext(e.url,'Source ↗') : ''}</td></tr>`).join('') || '<tr><td colspan="4">No sourced relationships recorded for this selection.</td></tr>'}</tbody></table></div></div>`;
-  const update = (key,value) => { const next = new URLSearchParams(q); value ? next.set(key,value) : next.delete(key); if (key !== 'focus') next.delete('focus'); CIH.hash = '#/mindmap' + (next.size ? '?' + next : ''); };
+  const update = (key,value) => { const next = new URLSearchParams(q); value ? next.set(key,value) : next.delete(key);  CIH.hash = '#/mindmap' + (next.size ? '?' + next : ''); };
   $('#mmp').onchange = e => update('focus',e.target.value);
-  view.querySelectorAll('[data-filter]').forEach(el => el.onchange = e => update(el.dataset.filter,e.target.value));
+  view.querySelectorAll('[data-multi]').forEach(panel => {
+    panel.querySelector('input[type=search]').oninput = e => { const term=e.target.value.trim().toLowerCase(); panel.querySelectorAll('[data-choice]').forEach(row => row.hidden=!row.dataset.choice.includes(term)); panel.querySelector('.mm-no-options').hidden=!!panel.querySelector('[data-choice]:not([hidden])'); };
+    panel.querySelector('[data-apply]').onclick = () => { const chosen=[...panel.querySelectorAll('input[type=checkbox]:checked')].map(el => el.value); update(panel.dataset.multi,chosen.length ? JSON.stringify(chosen) : ''); };
+    panel.querySelector('[data-clear]').onclick = () => update(panel.dataset.multi,'');
+    panel.onkeydown = e => { if(e.key === 'Escape') { panel.open=false; panel.querySelector('summary').focus(); } };
+    panel.ontoggle = () => { if(panel.open) view.querySelectorAll('[data-multi]').forEach(other => { if(other !== panel) other.open=false; }); };
+  });
+  view.querySelectorAll('[data-remove-key]').forEach(btn => btn.onclick = () => { const key=btn.dataset.removeKey, remaining=mindmapValues(q,key).filter(v => v !== btn.dataset.removeValue); update(key,['q','scope','membership'].includes(key) ? '' : remaining.length ? JSON.stringify(remaining) : ''); });
+  $('#mm-scope').onchange = e => update('scope',e.target.value === 'both' ? '' : e.target.value);
+  $('#mm-membership').onchange = e => update('membership',e.target.checked ? '' : 'hide');
   $('#mmq').onchange = e => update('q',e.target.value);
   bindMindmapZoom(view, W, H);
   view.querySelectorAll('.mm2-b').forEach(g => { const t = () => { const k = (p ? 'p:' : 'o:') + g.dataset.k; M.open[k] = !isOpen(branches.find(b => b.key === g.dataset.k)); graph(q); }; g.onclick = t; g.onkeydown = e => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), t()); });

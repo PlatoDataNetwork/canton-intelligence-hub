@@ -428,3 +428,8 @@
 - [x] Move the canonical map to /mindmap, preserving old graph links and updating navigation/discovery.
 - [x] Add complete section filters, peer and external relationship views, and map zoom/pan.
 - [x] Verify filter rules, redirects, retained filter state and desktop/phone interactions.
+
+## Enhanced MindMap filters (25 Dec 2026)
+- [x] Add searchable multi-select choices with counts and removable active filters.
+- [x] Add peer/external relationship scope and broad Canton membership controls; preserve peers when focused after search.
+- [x] Test selection rules, share/reload state, keyboard controls, and desktop/phone layouts.
