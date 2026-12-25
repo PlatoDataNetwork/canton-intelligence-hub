@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 
 import { AgentChat } from "./AgentChat";
 import type { Focus } from "./useAgent";
+import { useNetworkBridge } from "@/network/agent-bridge";
 import "./agent.css";
 
 // The filings assistant's panel, opened from the header's "Agent" button (any [data-ow-agent] element). On /ask
@@ -14,6 +15,7 @@ const HIDDEN = /^\/__none__$/;
 
 export function AgentLauncher() {
   const path = useRouterState({ select: (state) => state.location.pathname });
+  const onNetwork = !!useNetworkBridge();
   const [open, setOpen] = useState(false);
   const [expanded, setExpanded] = useState(false);
   const [panelTop, setPanelTop] = useState(0);
@@ -92,7 +94,7 @@ export function AgentLauncher() {
         <header>
           <div>
             <b>Signals Agent</b>
-            <span>Canton data and the live web, cited</span>
+            <span>{onNetwork ? "Live Canton network data, cited" : "Canton data and the live web, cited"}</span>
           </div>
           <Button type="button" variant="ghost" size="icon" onClick={() => setExpanded((value) => !value)} aria-label={expanded ? "Restore Agent sidebar" : "Expand Agent"} title={expanded ? "Restore sidebar" : "Expand Agent"}>
             {expanded ? <Minimize2 /> : <Maximize2 />}

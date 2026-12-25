@@ -4,6 +4,7 @@ import { errorMessage } from "@/lib/error-message";
 
 import type { AgentEvent, Via } from "./agent";
 import type { AnalystMode } from "./modes";
+import { networkBridge } from "@/network/agent-bridge";
 
 // Chat state for the Canton Agent: posts the conversation to /api/agent and folds the server-sent events into the
 // last assistant turn as they arrive. The conversation survives page changes within the tab (sessionStorage).
@@ -97,6 +98,7 @@ export function useAgent(focus?: Focus | null, persist = false) {
               : {
                   messages: history.map(({ role, content }) => ({ role, content })),
                   ...(focus ? { focus } : {}),
+                  ...(networkBridge() ? { network: { search: networkBridge()!.search() } } : {}),
                   ...(mode ? { answer_mode: mode } : {}),
                 },
           ),
@@ -139,6 +141,7 @@ export function useAgent(focus?: Focus | null, persist = false) {
               patchLast((t) => ({ ...t, steps: [...(t.steps ?? []), { text: e.text, via: e.via }] }));
             }
             else if (e.type === "text") patchLast((t) => ({ ...t, content: t.content + e.delta }));
+            else if (e.type === "view") networkBridge()?.apply(e.search);
             else if (e.type === "source")
               patchLast((t) => ({
                 ...t,

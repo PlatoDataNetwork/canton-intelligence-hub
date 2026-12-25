@@ -84,6 +84,8 @@ export type Via = "site" | "web" | "page";
 export type AgentEvent =
   | { type: "status"; text: string; via?: Via }
   | { type: "text"; delta: string }
+  /** The Agent moved the open Network page: its new address query. */
+  | { type: "view"; search: string }
   | { type: "source"; title: string; url: string; via?: Via; date?: string }
   | { type: "done"; text: string; sources: { title: string; url: string }[] }
   | { type: "error"; message: string };
@@ -195,26 +197,30 @@ async function runTool(
   }
 }
 
-export async function runAgent(history: ChatTurn[], emit: (e: AgentEvent) => void, signal?: AbortSignal, focus?: string): Promise<void> {
+/** Page-specific tools and limits. `without` removes tools the page should not use, such as paid web search. */
+export type AgentExtras = { tools: ToolSet; without: string[]; steps: number; tokens: number };
+
+export async function runAgent(history: ChatTurn[], emit: (e: AgentEvent) => void, signal?: AbortSignal, focus?: string, extras?: AgentExtras): Promise<void> {
   const gw = aiGateway();
   if (!gw) {
     emit({ type: "error", message: "The Canton Agent is not configured yet." });
     return;
   }
   const sources = new Map<string, string>();
-  const tools: ToolSet = Object.fromEntries(TOOLS.map((t) => [t.name, tool({
+  const site: ToolSet = Object.fromEntries(TOOLS.filter((t) => !extras?.without.includes(t.name)).map((t) => [t.name, tool({
     description: t.description,
     inputSchema: jsonSchema(t.input_schema),
     strict: false,
     execute: async (input: unknown) => (await runTool(t.name, input, emit, sources)).content,
   })]));
+  const tools: ToolSet = { ...site, ...extras?.tools };
   const result = streamText({
     model: openaiModel({ ...gw, model: RESEARCH_MODEL }),
     instructions: [SYSTEM, `Today is ${new Date().toISOString().slice(0, 10)}.`, focus].filter(Boolean).join("\n\n"),
     messages: history.map((t) => ({ role: t.role, content: t.content })),
     tools,
-    stopWhen: isStepCount(MAX_TURNS),
-    maxOutputTokens: 16000,
+    stopWhen: isStepCount(extras?.steps ?? MAX_TURNS),
+    maxOutputTokens: extras?.tokens ?? 16000,
     maxRetries: 1,
     providerOptions: OPENAI_OPTIONS,
     onError: () => {},

@@ -215,6 +215,12 @@ export const API_ROUTE_METHODS = [
     ]
   },
   {
+    "path": "/api/public/network",
+    "methods": [
+      "GET"
+    ]
+  },
+  {
     "path": "/api/public/overview-stats",
     "methods": [
       "GET"

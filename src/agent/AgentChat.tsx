@@ -4,12 +4,14 @@ import { DISCLAIMER, STARTERS } from "./copy";
 import { Markdown } from "./markdown";
 import { ProjectCard } from "./ProjectCard";
 import { useAgent, type Focus } from "./useAgent";
+import { useNetworkBridge } from "@/network/agent-bridge";
 
 
 // The filings assistant's chat panel, shared by the /ask page and the floating launcher.
 
 export function AgentChat({ compact = false, focus = null, onClearFocus, persist = false, prompt = null }: { prompt?: { id: number; text: string } | null; compact?: boolean; focus?: Focus | null; onClearFocus?: () => void; persist?: boolean }) {
   const { turns, busy, status, ask, stop, reset } = useAgent(focus, persist);
+  const page = useNetworkBridge();
   const [draft, setDraft] = useState("");
   const [panel, setPanel] = useState<{ title: string; url: string } | null>(null);
   const log = useRef<HTMLDivElement>(null);
@@ -95,11 +97,12 @@ export function AgentChat({ compact = false, focus = null, onClearFocus, persist
         {!turns.length && !focus && (
           <div className="owa-intro">
             <p>
-              Ask about the Canton Network: companies, validators, apps, GitHub activity,
-              white papers, news and the CIPX index.
+              {page
+                ? "Ask about what is on the Network page. I read the same data, keep your filters in mind, and can change the view for you."
+                : "Ask about the Canton Network: companies, validators, apps, GitHub activity, white papers, news and the CIPX index."}
             </p>
             <div className="owa-starters">
-              {STARTERS.map((s) => (
+              {(page?.starters ?? STARTERS).map((s) => (
                 <button key={s} type="button" onClick={() => void ask(s)} disabled={busy}>
                   {s}
                 </button>
@@ -155,12 +158,13 @@ export function AgentChat({ compact = false, focus = null, onClearFocus, persist
           </div>
         )}
       </div>
+      {page && !focus && <p className="owa-context" title="Sent with each question">Looking at: {page.label}</p>}
       <form className="owa-form" onSubmit={send}>
         <textarea
           value={draft}
           onChange={(e) => setDraft(e.target.value.slice(0, 2000))}
           onKeyDown={onKey}
-          placeholder={focus ? `Ask about ${focus.name}` : "Ask about Canton"}
+          placeholder={focus ? `Ask about ${focus.name}` : page ? "Ask about this view" : "Ask about Canton"}
           rows={compact ? 2 : 3}
           aria-label="Your question"
         />

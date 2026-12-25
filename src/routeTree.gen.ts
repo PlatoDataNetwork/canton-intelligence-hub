@@ -142,6 +142,7 @@ import { Route as ApiPublicHealthRouteImport } from './routes/api/public/health'
 import { Route as ApiPublicMarketAlertsRouteImport } from './routes/api/public/market-alerts'
 import { Route as ApiPublicMarketDataRouteImport } from './routes/api/public/market-data'
 import { Route as ApiPublicMarketMonitorRouteImport } from './routes/api/public/market-monitor'
+import { Route as ApiPublicNetworkRouteImport } from './routes/api/public/network'
 import { Route as ApiPublicOverviewStatsRouteImport } from './routes/api/public/overview-stats'
 import { Route as ApiPublicOverviewStatsSyncRouteImport } from './routes/api/public/overview-stats-sync'
 import { Route as ApiPublicProjectsRouteImport } from './routes/api/public/projects'
@@ -877,6 +878,11 @@ const ApiPublicMarketMonitorRoute = ApiPublicMarketMonitorRouteImport.update({
   path: '/api/public/market-monitor',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicNetworkRoute = ApiPublicNetworkRouteImport.update({
+  id: '/api/public/network',
+  path: '/api/public/network',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicOverviewStatsRoute = ApiPublicOverviewStatsRouteImport.update({
   id: '/api/public/overview-stats',
   path: '/api/public/overview-stats',
@@ -1289,6 +1295,7 @@ export interface FileRoutesByFullPath {
   '/api/public/market-alerts': typeof ApiPublicMarketAlertsRoute
   '/api/public/market-data': typeof ApiPublicMarketDataRoute
   '/api/public/market-monitor': typeof ApiPublicMarketMonitorRoute
+  '/api/public/network': typeof ApiPublicNetworkRoute
   '/api/public/overview-stats': typeof ApiPublicOverviewStatsRoute
   '/api/public/overview-stats-sync': typeof ApiPublicOverviewStatsSyncRoute
   '/api/public/projects': typeof ApiPublicProjectsRoute
@@ -1474,6 +1481,7 @@ export interface FileRoutesByTo {
   '/api/public/market-alerts': typeof ApiPublicMarketAlertsRoute
   '/api/public/market-data': typeof ApiPublicMarketDataRoute
   '/api/public/market-monitor': typeof ApiPublicMarketMonitorRoute
+  '/api/public/network': typeof ApiPublicNetworkRoute
   '/api/public/overview-stats': typeof ApiPublicOverviewStatsRoute
   '/api/public/overview-stats-sync': typeof ApiPublicOverviewStatsSyncRoute
   '/api/public/projects': typeof ApiPublicProjectsRoute
@@ -1663,6 +1671,7 @@ export interface FileRoutesById {
   '/api/public/market-alerts': typeof ApiPublicMarketAlertsRoute
   '/api/public/market-data': typeof ApiPublicMarketDataRoute
   '/api/public/market-monitor': typeof ApiPublicMarketMonitorRoute
+  '/api/public/network': typeof ApiPublicNetworkRoute
   '/api/public/overview-stats': typeof ApiPublicOverviewStatsRoute
   '/api/public/overview-stats-sync': typeof ApiPublicOverviewStatsSyncRoute
   '/api/public/projects': typeof ApiPublicProjectsRoute
@@ -1852,6 +1861,7 @@ export interface FileRouteTypes {
     | '/api/public/market-alerts'
     | '/api/public/market-data'
     | '/api/public/market-monitor'
+    | '/api/public/network'
     | '/api/public/overview-stats'
     | '/api/public/overview-stats-sync'
     | '/api/public/projects'
@@ -2037,6 +2047,7 @@ export interface FileRouteTypes {
     | '/api/public/market-alerts'
     | '/api/public/market-data'
     | '/api/public/market-monitor'
+    | '/api/public/network'
     | '/api/public/overview-stats'
     | '/api/public/overview-stats-sync'
     | '/api/public/projects'
@@ -2225,6 +2236,7 @@ export interface FileRouteTypes {
     | '/api/public/market-alerts'
     | '/api/public/market-data'
     | '/api/public/market-monitor'
+    | '/api/public/network'
     | '/api/public/overview-stats'
     | '/api/public/overview-stats-sync'
     | '/api/public/projects'
@@ -2359,6 +2371,7 @@ export interface RootRouteChildren {
   ApiPublicMarketAlertsRoute: typeof ApiPublicMarketAlertsRoute
   ApiPublicMarketDataRoute: typeof ApiPublicMarketDataRoute
   ApiPublicMarketMonitorRoute: typeof ApiPublicMarketMonitorRoute
+  ApiPublicNetworkRoute: typeof ApiPublicNetworkRoute
   ApiPublicOverviewStatsRoute: typeof ApiPublicOverviewStatsRoute
   ApiPublicOverviewStatsSyncRoute: typeof ApiPublicOverviewStatsSyncRoute
   ApiPublicProjectsRoute: typeof ApiPublicProjectsRoute
@@ -3346,6 +3359,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicMarketMonitorRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/network': {
+      id: '/api/public/network'
+      path: '/api/public/network'
+      fullPath: '/api/public/network'
+      preLoaderRoute: typeof ApiPublicNetworkRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/overview-stats': {
       id: '/api/public/overview-stats'
       path: '/api/public/overview-stats'
@@ -3954,6 +3974,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicMarketAlertsRoute: ApiPublicMarketAlertsRoute,
   ApiPublicMarketDataRoute: ApiPublicMarketDataRoute,
   ApiPublicMarketMonitorRoute: ApiPublicMarketMonitorRoute,
+  ApiPublicNetworkRoute: ApiPublicNetworkRoute,
   ApiPublicOverviewStatsRoute: ApiPublicOverviewStatsRoute,
   ApiPublicOverviewStatsSyncRoute: ApiPublicOverviewStatsSyncRoute,
   ApiPublicProjectsRoute: ApiPublicProjectsRoute,

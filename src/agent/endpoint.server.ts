@@ -81,6 +81,10 @@ export async function handleAgent(request: Request): Promise<Response> {
           );
         const mode = parseMode(body?.["answer_mode"]);
         const question = turns.at(-1)?.content ?? "";
+        const net = body?.["network"] ? await import("@/network/agent-tools.server") : null;
+        const page = net?.parseNetworkContext(body?.["network"]) ?? null;
+        // Filter values come from the address bar, so they join the visitor's message as data, never the instructions.
+        const asked = net && page ? turns.map((t, i) => (i === turns.length - 1 ? { ...t, content: `${t.content}\n\n${net.pageStateText(page)}` } : t)) : turns;
         const enc = new TextEncoder();
         const stream = new ReadableStream({
           async start(controller) {
@@ -99,7 +103,8 @@ export async function handleAgent(request: Request): Promise<Response> {
               controller.enqueue(enc.encode(`data: ${JSON.stringify(e)}\n\n`));
             };
             try {
-              await runAgent(turns, emit, request.signal, [mode ? modeNote(mode) : "", focus ? focusNote(focus) : ""].filter(Boolean).join("\n\n") || undefined);
+              await runAgent(asked, emit, request.signal, [mode ? modeNote(mode) : "", focus ? focusNote(focus) : "", net && page ? net.NETWORK_NOTE : ""].filter(Boolean).join("\n\n") || undefined,
+                net && page ? { tools: net.networkTools(page, emit), without: ["you_search", "read_page"], ...net.NETWORK_LIMITS } : undefined);
             } catch {
               emit({
                 type: "error",
