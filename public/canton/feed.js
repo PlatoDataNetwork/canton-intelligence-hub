@@ -12,6 +12,11 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
   let C = null, root = null, controller = null, articleController = null, articleFor = '';
   let newsFor = '', newsShown = '', prefetchTimer = 0;
   const newsCache = new Map(), newsPending = new Map();
+  /* One paid You.com search per headline fetches NEWS_FETCH results; the rail queues up to NEWS_QUEUE of
+     what survives de-duplication and shows NEWS_PER_PAGE at a time. Paging is client-side, so turning a
+     page costs nothing. newsPages remembers the page per query. */
+  const NEWS_FETCH = 100, NEWS_QUEUE = 50, NEWS_PER_PAGE = 8;
+  const newsPages = new Map();
   // Layout choice (cards or list) survives visits; a blocked storage read just keeps the default.
   const readView = () => { try { return localStorage.getItem(VIEW_KEY) === 'card' ? 'card' : 'list'; } catch { return 'list'; } };
   const state = { synced: false, items: [], q: '', source: 'gen:infiniti', pub: '', project: '', topic: '', cat: '', ver: '', imp: '', time: '', selected: '', limit: 60, loading: false, error: '', cursor: 0, lastRefresh: 0, scanned: 0, total: 0, article: null, articleLoading: false, articleError: '', view: readView() };
@@ -414,17 +419,25 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
   }
   function paintNews(item, sources) {
     const box = $('#feedNewsResults'); if (!box || !item || newsQuery(item) !== newsFor) return;
-    const results = sources.filter(s => s && safeHref(s.url) && canon(s.url) !== canon(item.url)).sort((a, b) => Number(b.kind === 'news') - Number(a.kind === 'news')).slice(0, 8);
-    const label = $('#feedNewsQuery'); if (label) label.textContent = `${results.length} result${results.length === 1 ? '' : 's'} for “${newsQuery(item)}”`;
+    const results = sources.filter(s => s && safeHref(s.url) && canon(s.url) !== canon(item.url)).sort((a, b) => Number(b.kind === 'news') - Number(a.kind === 'news')).slice(0, NEWS_QUEUE);
+    const pages = Math.max(1, Math.ceil(results.length / NEWS_PER_PAGE));
+    const page = Math.min(Math.max(newsPages.get(newsFor) || 0, 0), pages - 1);
+    newsPages.set(newsFor, page);
+    const from = page * NEWS_PER_PAGE, shown = results.slice(from, from + NEWS_PER_PAGE);
+    const pager = pages > 1 ? `<nav class="feed-news-pager" aria-label="Web result pages"><button type="button" class="action-btn" data-news-page="${page - 1}"${page === 0 ? ' disabled' : ''}>Previous</button><span>Page ${page + 1} of ${pages}</span><button type="button" class="action-btn" data-news-page="${page + 1}"${page >= pages - 1 ? ' disabled' : ''}>More</button></nav>` : '';
+    const label = $('#feedNewsQuery');
+    if (label) label.textContent = pages > 1
+      ? `${from + 1}–${from + shown.length} of ${results.length} results for “${newsQuery(item)}”`
+      : `${results.length} result${results.length === 1 ? '' : 's'} for “${newsQuery(item)}”`;
     box.setAttribute('aria-busy', 'false');
     // Results cascade in the first time they show for a story; a background repaint of the same story stays still.
     const reveal = newsShown !== newsFor && !reduceMotion();
     newsShown = newsFor;
     box.classList.toggle('feed-news-reveal', reveal);
-    box.innerHTML = results.length ? results.map((source, n) => {
+    box.innerHTML = results.length ? shown.map((source, n) => {
       const href = safeHref(source.url), favicon = safeHref(source.favicon), age = newsStamp(source);
       return `<a class="feed-news-result" style="--i:${n}" href="${esc(href)}" target="_blank" rel="nofollow noopener noreferrer"><span class="feed-news-source"><span class="feed-news-favicon">${favicon ? `<img src="${esc(favicon)}" alt="" loading="lazy" referrerpolicy="no-referrer" data-news-favicon>` : NEWS_ICON}</span><span class="feed-news-host">${esc(source.host || hostOf(href))}</span>${age ? `<time>${esc(age)}</time>` : ''}</span><strong>${esc(source.title || source.host || href)}</strong>${source.description ? `<p>${esc(source.description)}</p>` : ''}</a>`;
-    }).join('') : '<div class="feed-news-empty"><p>No related news was found for this headline.</p><button type="button" class="action-btn" data-news-retry>Search again</button></div>';
+    }).join('') + pager : '<div class="feed-news-empty"><p>No related news was found for this headline.</p><button type="button" class="action-btn" data-news-retry>Search again</button></div>';
   }
   function paintNewsLoading(item) {
     const box = $('#feedNewsResults'); if (!box) return;
@@ -438,7 +451,7 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
   function fetchNews(query) {
     if (newsCache.has(query)) return Promise.resolve(newsCache.get(query));
     if (newsPending.has(query)) return newsPending.get(query);
-    const pending = fetch('/api/public/research-search', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ question: query }) })
+    const pending = fetch('/api/public/research-search', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ question: query, count: NEWS_FETCH }) })
       .then(async response => {
         const data = await response.json().catch(() => null);
         if (!response.ok || !Array.isArray(data?.sources)) throw new Error('News search unavailable');
@@ -462,7 +475,7 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
   async function loadNews(item, force = false) {
     if (!fullView || !item || !newsQuery(item)) return;
     const query = newsQuery(item);
-    if (force) newsCache.delete(query);
+    if (force) { newsCache.delete(query); newsPages.set(query, 0); }
     newsFor = query;
     if (newsCache.has(query)) { paintNews(item, newsCache.get(query)); return; }
     paintNewsLoading(item);
@@ -722,6 +735,13 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
       if (e.target.closest('[data-news-close]')) { setFull(false); return; }
       if (e.target.closest('#feedRefresh')) { if (frozen) { reloadList({ list: 0, y: 0 }); return; } refresh(); return; }
       if (e.target.closest('[data-article-retry]')) { loadArticle(state.items.find(i => i.id === state.selected), true); return; }
+      const newsPageBtn = e.target.closest('[data-news-page]');
+      if (newsPageBtn) {
+        const want = Number(newsPageBtn.getAttribute('data-news-page'));
+        const story = state.items.find(i => i.id === state.selected);
+        if (Number.isFinite(want) && story && newsCache.has(newsFor)) { newsPages.set(newsFor, Math.max(0, want)); paintNews(story, newsCache.get(newsFor)); }
+        return;
+      }
       if (e.target.closest('[data-news-retry]')) { loadNews(state.items.find(i => i.id === state.selected), true); return; }
       const analyse = e.target.closest('[data-feed-analyse]');
       if (analyse) { const h = `#/project/${encodeURIComponent(analyse.dataset.feedAnalyse)}?tab=analyst&new=1`; if (C.go) C.go(h); else CIH.hash = h; }

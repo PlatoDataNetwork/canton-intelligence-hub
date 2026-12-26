@@ -14,6 +14,8 @@ export type ResearchSource = {
 
 export type YouSearchOptions = {
   count?: number;
+  /** Page of results, in multiples of `count`. You.com allows 0-9. */
+  offset?: number;
   maxPerSite?: number;
   freshness?: string;
   signal?: AbortSignal;
@@ -113,18 +115,26 @@ export async function searchYou(
   if (!apiKey) {
     throw new SearchUnavailableError("Web search isn't set up. Add a YOU_API_KEY.", 503);
   }
-  const count = Math.min(Math.max(options.count ?? 10, 1), 25);
+  // POST /v1/search takes `count` (1-100, default 10) and pages with `offset` (0-9, in multiples of count).
+  // This used to send num_results / include_news / time_range. None of those are in the current schema, so
+  // You.com ignored all three: every search came back with the default 10 results and no freshness filter.
+  const count = Math.min(Math.max(Math.round(options.count ?? 10), 1), 100);
+  const offset = Math.min(Math.max(Math.round(options.offset ?? 0), 0), 9);
   const maxPerSite = Math.min(Math.max(options.maxPerSite ?? 2, 1), 5);
-  const freshness = /^[a-z]+$/i.test(options.freshness ?? "month") ? options.freshness : "month";
+  // An unknown value now reaches the API and would be refused with a 422, so only documented ones are sent.
+  const asked = (options.freshness ?? "month").trim().toLowerCase();
+  const freshness = /^(day|week|month|year)$/.test(asked) || /^\d{4}-\d{2}-\d{2}to\d{4}-\d{2}-\d{2}$/.test(asked)
+    ? asked
+    : "month";
 
   const response = await fetch("https://ydc-index.io/v1/search", {
     method: "POST",
     headers: { "X-API-Key": apiKey, "Content-Type": "application/json" },
     body: JSON.stringify({
       query: query.slice(0, 400),
-      num_results: count,
-      include_news: true,
-      time_range: freshness,
+      count,
+      offset,
+      freshness,
     }),
     signal: options.signal ?? null,
   });
