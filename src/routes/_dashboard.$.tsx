@@ -2,6 +2,7 @@ import { createFileRoute, notFound, redirect } from "@tanstack/react-router";
 import { NAV_GROUPS, NAV_ICONS, NATIVE_PAGES } from "@/components/dashboard/nav";
 import { dashboardRedirect } from "@/lib/dashboard-path";
 import { getProjectSeo } from "@/lib/project-seo/project-seo.functions";
+import { researchSeo } from "@/research/research-seo";
 import deepDives from "../../public/canton/research/deepdives-2026.json";
 
 const SITE = "https://canton.w3ai.io";
@@ -85,6 +86,18 @@ export const Route = createFileRoute("/_dashboard/$")({
         ],
       };
     }
+    const rs = rid ? researchSeo(rid.replace(/\/+$/, "")) : null;
+    if (rs) return {
+      meta: [
+        { title: rs.title },
+        { name: "description", content: rs.description },
+        { property: "og:title", content: rs.title },
+        { property: "og:description", content: rs.description },
+        { property: "og:type", content: "article" },
+        { property: "og:url", content: `${SITE}/research/${rid.replace(/\/+$/, "")}` },
+        { name: "twitter:card", content: "summary_large_image" }, { property: "og:image", content: "https://canton.w3ai.io/og-image.jpg?v=5" }, { name: "twitter:image", content: "https://canton.w3ai.io/og-image.jpg?v=5" },
+      ],
+    };
     if (params._splat === "whitepapers/canton-network-ecosystem-deep-dive") return {
       meta: [
         { title: "The Canton Network Ecosystem — Updated Deep Dive | Canton Signals" },

@@ -17,3 +17,6 @@ export const SITE_PAGE_PATHS: readonly string[] = [
 
 /** Pages that change every day (live feeds, indexes); the rest are weekly. */
 export const SITE_DAILY_PATHS: readonly string[] = ["/", "/signals", "/blog", "/overview", "/registry", "/calendar", "/index", "/cipx-index", "/research"];
+
+/** Whether the sitemap index lists the GitHub activity pages (sitemap-activity.xml). Off here: these pages are a line or two each and are marked noindex. */
+export const SITE_LIST_GITHUB_ACTIVITY: boolean = false;

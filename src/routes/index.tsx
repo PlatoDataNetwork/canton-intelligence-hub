@@ -2,14 +2,14 @@ import { createFileRoute } from "@tanstack/react-router";
 import { SOCIAL_SITE } from "@/lib/share-meta";
 import { socialTags } from "@/lib/story-social-meta";
 import { HomePage, DESKTOP_HERO, MOBILE_HERO } from "@/components/site/HomePage";
-import { HOME_DESCRIPTION, HOME_SCHEMA, HOME_TITLE, HOME_URL } from "@/components/site/home-geo";
+import { HOME_DESCRIPTION, HOME_PAGE_TITLE, HOME_SCHEMA, HOME_TITLE, HOME_URL } from "@/components/site/home-geo";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: HOME_TITLE },
+      { title: HOME_PAGE_TITLE },
       { name: "description", content: HOME_DESCRIPTION },
-      ...socialTags(SOCIAL_SITE, { path: "/", title: HOME_TITLE, description: HOME_DESCRIPTION }),
+      ...socialTags(SOCIAL_SITE, { path: "/", title: HOME_PAGE_TITLE, description: HOME_DESCRIPTION }),
     ],
     scripts: [{ type: "application/ld+json", children: JSON.stringify(HOME_SCHEMA) }],
     links: [

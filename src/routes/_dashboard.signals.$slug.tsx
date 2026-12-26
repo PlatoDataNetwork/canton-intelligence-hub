@@ -26,6 +26,8 @@ export const Route = createFileRoute("/_dashboard/signals/$slug")({
       meta: [
         { title: s ? `${s.title} | Canton Signals` : FEED_TITLE },
         { name: "description", content: summary },
+        // Automated GitHub events (stars, forks, commits …) are a line or two of text: readable, but kept out of search.
+        ...(s?.sourceType === "github" ? [{ name: "robots", content: "noindex, follow" }] : []),
         ...socialTags(SOCIAL_SITE, { path, title, description: summary, image: s?.image, type: s ? "article" : "website" }),
       ],
       links: [{ rel: "canonical", href: SHARE_SITE + path }],
