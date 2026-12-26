@@ -24,7 +24,7 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { ImageLoading } from '@/components/ImageLoading';
 import { HOME_DESCRIPTION } from "@/components/site/home-geo";
 import { alternatesOf, pageLocales, splitLocale } from "@/lib/site-locales";
-import { defaultCanonical, suppliesCanonical } from "@/lib/canonical";
+import { defaultCanonical, suppliesCanonical, isNotFoundPage, isNotFoundOrErrorPage } from "@/lib/canonical";
 import { CompanyAnalyticsTracker } from "@/company-analytics/CompanyAnalyticsTracking";
 
 function NotFoundComponent() {
@@ -88,14 +88,15 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
-  head: () => ({
+  head: ({ matches }) => ({
     // Replace these placeholders with the app's name and description when first building the app.
     // Each content route, / included, must still set its own head(). Never add og:image or
     // twitter:image here: every page without its own would inherit the root's preview image.
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" },
-      { title: "Canton Signals" },
+      { title: isNotFoundPage(matches) ? "Page not found | Canton Signals" : "Canton Signals" },
+      ...(isNotFoundPage(matches) ? [{ name: "robots", content: "noindex" }] : []),
       { name: "description", content: "Canton Signals — research and analytics across the Canton ecosystem" },
       { name: "author", content: "Infiniti Markets LLC" },
       { name: "msvalidate.01", content: "DC302E7D5FFA7B0CFE00C9EA944E8F08" },
@@ -172,12 +173,13 @@ function RootShell({ children }: { children: ReactNode }) {
   // A route that returns its own canonical from head() keeps it; the default is printed only when
   // no matched route does, so every page has exactly one (server HTML and after client navigation).
   const ownCanonical = useRouterState({ select: (state) => suppliesCanonical(state.matches) });
+  const failedPage = useRouterState({ select: (state) => isNotFoundOrErrorPage(state.matches) });
   return (
     <html lang="en">
       <head>
         <script dangerouslySetInnerHTML={{ __html: ASSET_HEAL }} />
         <HeadContent />
-        {!ownCanonical && <link rel="canonical" href={defaultCanonical(SITE_URL, pathname)} />}
+        {!failedPage && !ownCanonical && <link rel="canonical" href={defaultCanonical(SITE_URL, pathname)} />}
         {/* Language versions of this page; empty until a language is enabled in site-locales.ts. */}
         {alternatesOf(splitLocale(clean, pageLocales()).path, pageLocales()).map((a) => <link key={a.hreflang} rel="alternate" hrefLang={a.hreflang} href={SITE_URL + (a.path === "/" ? "/" : a.path)} />)}
       </head>
