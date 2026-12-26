@@ -3,6 +3,10 @@
 
 # Roadmap
 
+## Featured X video results
+- [x] Show the supplied CantonSignals X video with a distinct public-results panel, preserving website campaign activity.
+- [x] Verify public-only metrics, missing-value honesty, cache behavior and desktop/phone rendering; real X returned 2,347 impressions, 18 video views and one reply. One original embedded player, refresh and 22 tests pass. Preview only.
+
 ## Signals archive optimization (17 Dec 2026)
 - [x] Replace dozens of archive row/rewrite requests with one read-only published-archive database result and a completed-article index.
 - [x] Stream the archive without retaining it in server memory; retain 30-second HTTP/edge caching and existing publication rules.

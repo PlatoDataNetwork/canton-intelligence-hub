@@ -160,6 +160,7 @@ import { Route as ApiPublicValidatorNetworkRouteImport } from './routes/api/publ
 import { Route as ApiPublicWhitepaperPdfRouteImport } from './routes/api/public/whitepaper-pdf'
 import { Route as ApiPublicXDataRouteImport } from './routes/api/public/x-data'
 import { Route as ApiPublicXOauthRouteImport } from './routes/api/public/x-oauth'
+import { Route as ApiPublicXVideoResultsRouteImport } from './routes/api/public/x-video-results'
 import { Route as DashboardCrmCampaignsIdRouteImport } from './routes/_dashboard.crm.campaigns_.$id'
 import { Route as DashboardCrmContactsLoginRouteImport } from './routes/_dashboard.crm.contacts.$login'
 import { Route as ApiPublicIntelCollectRouteImport } from './routes/api/public/intel/collect'
@@ -976,6 +977,11 @@ const ApiPublicXOauthRoute = ApiPublicXOauthRouteImport.update({
   path: '/api/public/x-oauth',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicXVideoResultsRoute = ApiPublicXVideoResultsRouteImport.update({
+  id: '/api/public/x-video-results',
+  path: '/api/public/x-video-results',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DashboardCrmCampaignsIdRoute = DashboardCrmCampaignsIdRouteImport.update({
   id: '/campaigns_/$id',
   path: '/campaigns/$id',
@@ -1333,6 +1339,7 @@ export interface FileRoutesByFullPath {
   '/api/public/whitepaper-pdf': typeof ApiPublicWhitepaperPdfRoute
   '/api/public/x-data': typeof ApiPublicXDataRoute
   '/api/public/x-oauth': typeof ApiPublicXOauthRoute
+  '/api/public/x-video-results': typeof ApiPublicXVideoResultsRoute
   '/cip-media/': typeof DashboardCipMediaIndexRoute
   '/crm/': typeof DashboardCrmIndexRoute
   '/developers/': typeof DashboardDevelopersIndexRoute
@@ -1522,6 +1529,7 @@ export interface FileRoutesByTo {
   '/api/public/whitepaper-pdf': typeof ApiPublicWhitepaperPdfRoute
   '/api/public/x-data': typeof ApiPublicXDataRoute
   '/api/public/x-oauth': typeof ApiPublicXOauthRoute
+  '/api/public/x-video-results': typeof ApiPublicXVideoResultsRoute
   '/cip-media': typeof DashboardCipMediaIndexRoute
   '/crm': typeof DashboardCrmIndexRoute
   '/developers': typeof DashboardDevelopersIndexRoute
@@ -1715,6 +1723,7 @@ export interface FileRoutesById {
   '/api/public/whitepaper-pdf': typeof ApiPublicWhitepaperPdfRoute
   '/api/public/x-data': typeof ApiPublicXDataRoute
   '/api/public/x-oauth': typeof ApiPublicXOauthRoute
+  '/api/public/x-video-results': typeof ApiPublicXVideoResultsRoute
   '/_dashboard/cip-media/': typeof DashboardCipMediaIndexRoute
   '/_dashboard/crm/': typeof DashboardCrmIndexRoute
   '/_dashboard/developers/': typeof DashboardDevelopersIndexRoute
@@ -1908,6 +1917,7 @@ export interface FileRouteTypes {
     | '/api/public/whitepaper-pdf'
     | '/api/public/x-data'
     | '/api/public/x-oauth'
+    | '/api/public/x-video-results'
     | '/cip-media/'
     | '/crm/'
     | '/developers/'
@@ -2097,6 +2107,7 @@ export interface FileRouteTypes {
     | '/api/public/whitepaper-pdf'
     | '/api/public/x-data'
     | '/api/public/x-oauth'
+    | '/api/public/x-video-results'
     | '/cip-media'
     | '/crm'
     | '/developers'
@@ -2289,6 +2300,7 @@ export interface FileRouteTypes {
     | '/api/public/whitepaper-pdf'
     | '/api/public/x-data'
     | '/api/public/x-oauth'
+    | '/api/public/x-video-results'
     | '/_dashboard/cip-media/'
     | '/_dashboard/crm/'
     | '/_dashboard/developers/'
@@ -2427,6 +2439,7 @@ export interface RootRouteChildren {
   ApiPublicWhitepaperPdfRoute: typeof ApiPublicWhitepaperPdfRoute
   ApiPublicXDataRoute: typeof ApiPublicXDataRoute
   ApiPublicXOauthRoute: typeof ApiPublicXOauthRoute
+  ApiPublicXVideoResultsRoute: typeof ApiPublicXVideoResultsRoute
   ApiPublicIndexRoute: typeof ApiPublicIndexRoute
   ApiPublicIntelCollectRoute: typeof ApiPublicIntelCollectRoute
   ApiPublicIntelDiscoverRoute: typeof ApiPublicIntelDiscoverRoute
@@ -3524,6 +3537,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicXOauthRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/x-video-results': {
+      id: '/api/public/x-video-results'
+      path: '/api/public/x-video-results'
+      fullPath: '/api/public/x-video-results'
+      preLoaderRoute: typeof ApiPublicXVideoResultsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/_dashboard/crm/campaigns_/$id': {
       id: '/_dashboard/crm/campaigns_/$id'
       path: '/campaigns/$id'
@@ -4058,6 +4078,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicWhitepaperPdfRoute: ApiPublicWhitepaperPdfRoute,
   ApiPublicXDataRoute: ApiPublicXDataRoute,
   ApiPublicXOauthRoute: ApiPublicXOauthRoute,
+  ApiPublicXVideoResultsRoute: ApiPublicXVideoResultsRoute,
   ApiPublicIndexRoute: ApiPublicIndexRoute,
   ApiPublicIntelCollectRoute: ApiPublicIntelCollectRoute,
   ApiPublicIntelDiscoverRoute: ApiPublicIntelDiscoverRoute,

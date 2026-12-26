@@ -7,6 +7,7 @@ import { KitSelect } from "@/components/ui/kit-select";
 import { Copy, Check, ExternalLink, RefreshCw, Download, ArrowLeft, ArrowRight } from "lucide-react";
 import { AnalyticsChart } from "./AnalyticsChart";
 import { VIDEO_CAMPAIGNS, campaignEvents, campaignStats, campaignDays } from "./video-campaign-data";
+import { XVideoResults } from "./XVideoResults";
 
 const METRICS = [{ key: "pageViews", label: "Recorded page views" }, { key: "sessions", label: "Recorded sessions" }, { key: "outboundClicks", label: "Outbound clicks" }, { key: "downloads", label: "Downloads" }] as const;
 export function VideoCampaigns() {
@@ -33,6 +34,7 @@ export function VideoCampaigns() {
     const url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" })); const a = document.createElement("a"); a.href = url; a.download = "video-campaign-events.csv"; a.click(); URL.revokeObjectURL(url);
   }
   return <section className="seo-video-campaigns seo-grid" aria-label="Video campaigns">
+    <XVideoResults />
     <div className="seo-section-heading"><div><h2>Video campaigns</h2><p className="seo-mut">First-party UTM activity · {snapshot ? `Snapshot ${new Date(snapshot).toLocaleString("en-US")}` : "Loading activity"}</p></div><Button variant="outline" disabled={q.isFetching} onClick={() => void q.refetch()}><RefreshCw className={q.isFetching ? "animate-spin" : ""} />Refresh activity</Button></div>
     <div className="seo-campaign-filters">
       <KitSelect aria-label="Video campaign" value={campaign} onChange={(e) => { setCampaign(e.target.value); setPage(1); }}><option value="all">Both campaigns</option>{VIDEO_CAMPAIGNS.map((v) => <option key={v.campaign} value={v.campaign}>{v.title}</option>)}</KitSelect>

@@ -8,6 +8,10 @@
 .seo-tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--lime)}
 .seo-tabs .n{font-size:11px;border:1px solid var(--line2);border-radius:10px;padding:0 6px;color:var(--ink3)}
 .seo-grid{display:grid;gap:24px;min-width:0}
+.seo-x-video{border-bottom:1px solid var(--line);padding-bottom:28px}
+.seo-x-embed{min-height:320px;min-width:0;overflow:hidden}
+.seo-x-summary{align-content:start}
+.seo-x-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px;align-content:start}
 .g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
 .g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
 .g5{grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}

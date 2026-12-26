@@ -17,6 +17,10 @@
       "destination": "https://project--0010867a-6723-40dc-979c-6835a3042bf7.lovable.app/api/public/x-data"
     },
     {
+      "source": "/api/public/x-video-results",
+      "destination": "https://project--0010867a-6723-40dc-979c-6835a3042bf7.lovable.app/api/public/x-video-results"
+    },
+    {
       "source": "/api/public/market-alerts",
       "destination": "https://project--0010867a-6723-40dc-979c-6835a3042bf7.lovable.app/api/public/market-alerts"
     },

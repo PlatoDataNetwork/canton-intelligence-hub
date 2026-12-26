@@ -531,6 +531,12 @@ export const API_ROUTE_METHODS = [
     ]
   },
   {
+    "path": "/api/public/x-video-results",
+    "methods": [
+      "GET"
+    ]
+  },
+  {
     "path": "/api/workflows/$workflowId/steps",
     "methods": [
       "POST"
