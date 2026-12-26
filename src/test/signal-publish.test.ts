@@ -173,7 +173,7 @@ describe("only a published article counts", () => {
   });
   const fellThrough = async (step: string) => {
     const result = await publish();
-    expect(result).toMatchObject({ published: { type: "github" }, aiCalls: 1, steps: { intel: step, article: "skipped: one AI call per run", briefing: "skipped: one AI call per run", github: "published" } });
+    expect(result).toMatchObject({ published: { type: "github" }, aiCalls: 1, steps: { intel: step, article: "skipped: one writing job per run", briefing: "skipped: one writing job per run", github: "published" } });
     expect(ai.prompts).toHaveLength(1);
     expect(visible()).toHaveLength(1);
   };

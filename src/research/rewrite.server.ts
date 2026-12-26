@@ -2,7 +2,10 @@
    Used on first read (canton-article route) and by the background rewrite job. */
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
 import { hasArticleBody } from "@/lib/feed-publication";
+import { copiedPassages, numberChanges } from "./originality";
+import { citedAddresses } from "./published-sources.server";
 import { untilAborted, type PublishRun } from "./publish-run";
+import { sourceAddress } from "./source-address";
 import { GATE_MAX_AGE_MS, type Candidate, type GateStory } from "./story-gate";
 import { pickWithinLimits, roomNow, storyTally, type Written } from "./story-limits.server";
 import { feedItemStory, judgeSignal, type FeedItemRow } from "./story-select";
@@ -13,10 +16,15 @@ const DECLINE = "DECLINE";
 const MAX_ATTEMPTS = 3;
 /** Stored on a story the gate or the writer turned down; with MAX_ATTEMPTS it is final and never retried. */
 export const HELD_PREFIX = "Rewrite rejected: held - ";
+/** Counted in a run's result for a source page that is already out through another writing job. */
+export const DUPLICATE = "source page already published";
 
 const INSTRUCTIONS =
   "You are an editor at Canton Signals. Rewrite the source article as an original news report in your own words: " +
   "do not copy sentences, keep every fact, figure, name and date accurate, add nothing that is not in the source. " +
+  "Originality is checked by a program: never use more than 8 consecutive words from the source. " +
+  "Do not quote: put every quotation into reported speech with the speaker named. " +
+  "Re-order and re-phrase lists of names, tokens and figures, keeping each one exact. " +
   "Use a neutral, professional tone, a short lede paragraph, then 3-6 sections with '## ' headings, and short bullet lists where useful. " +
   "Drop navigation, ads, cookie text, author bios and image captions. " +
   "Start with one line '# ' followed by a NEW headline written by you: never reuse the source headline or its wording order, keep it factual and under 110 characters. " +
@@ -109,16 +117,33 @@ export async function getCachedArticle(url: string) {
   return data?.status === "ok" && hasArticleBody(data.article) ? data.article : null;
 }
 
-/* Rejects rewrites that are empty, too thin, unstructured, or copy long runs of the source verbatim. */
+const COPIED = "copies source text verbatim";
+/* Rejects rewrites that are empty, too thin, unstructured, or copy long runs of the source verbatim.
+   The copy check is `copiedPassages` (originality.ts): the same matching names the passages for the one correction. */
 export function validateRewrite(markdown: string, source: string): string | null {
   if (!markdown || markdown.length < 400) return "too short";
   if (!/^## /m.test(markdown)) return "missing section headings";
-  const words = (t: string) => t.toLowerCase().replace(/[^a-z0-9 ]+/g, " ").split(/\s+/).filter(Boolean);
-  const src = words(source), out = words(markdown), N = 14, seen = new Set<string>();
-  for (let i = 0; i + N <= src.length; i++) seen.add(src.slice(i, i + N).join(" "));
-  for (let i = 0; i + N <= out.length; i++) if (seen.has(out.slice(i, i + N).join(" "))) return "copies source text verbatim";
-  return null;
+  return copiedPassages(markdown, source).length ? COPIED : null;
 }
+
+/** A correction is not started with less than this left before the request's own deadline. Measured with the real
+    AI on a short cantonnews story: 7.4 seconds for the corrected text, so a start with less is a paid call that cannot finish. */
+export const CORRECTION_MIN_MS = 8_000;
+const CORRECTION =
+  "You are an editor at Canton Signals. The article below is ours, but the listed passages repeat the publisher's wording. " +
+  "Reword only those passages in your own words, so that no more than 8 consecutive words of a listed passage stay together: " +
+  "change the sentence structure and the word choice, put any quotation into reported speech with the speaker named, " +
+  "and re-order lists of names, tokens and figures while keeping each one exact. " +
+  "Leave the rest of the article as it is. Every fact, name, figure, date and heading and the meaning stay unchanged: " +
+  "write every number exactly as it stands, add nothing and leave nothing out. " +
+  "Return the full corrected article as markdown only, starting with its '# ' headline line.";
+
+type Report = { headline: string; markdown: string };
+function reportOf(raw: string): Report {
+  const head = raw.match(/^#\s+(.+)\n/);
+  return { headline: head?.[1]?.trim() ?? "", markdown: head ? raw.slice(head[0].length).trim() : raw };
+}
+const rejected = (problem: string) => Object.assign(new Error(`Rewrite rejected: ${problem}`), { statusCode: 502 });
 
 /** Stores a refusal as final (no page read, no AI call ever again) and reports it to the batch. */
 async function hold(url: string, reason: string): Promise<never> {
@@ -127,7 +152,10 @@ async function hold(url: string, reason: string): Promise<never> {
   throw Object.assign(new Error(HELD_PREFIX + reason), { held: reason });
 }
 
-export async function rewriteAndStore(request: Request, url: string, story: GateStory, run?: PublishRun) {
+/* `deadline` (epoch ms) is when `request.signal` ends the wait; the caller that set that limit passes it in. A caller
+   without one has no time limit of its own and behaves as before. A rewrite whose only fault is copied passages gets
+   ONE correction, as part of the same article: no new write turn, no new place in the story limits. */
+export async function rewriteAndStore(request: Request, url: string, story: GateStory, run?: PublishRun, opts: { deadline?: number; onCorrected?: () => void } = {}) {
   const { scrapeArticle } = await import("./article.server");
   const source = await scrapeArticle(url);
   // The gate again, now with the full source text, before anything is spent on the AI.
@@ -146,12 +174,34 @@ export async function rewriteAndStore(request: Request, url: string, story: Gate
   const raw = (await untilAborted(result.text, request.signal)).trim();
   // The writer may decline a weak story; that is final too.
   if (/^\W*DECLINE\W*$/i.test(raw.slice(0, 40))) await hold(url, "declined by the writer");
-  const head = raw.match(/^#\s+(.+)\n/);
-  const headline = head?.[1]?.trim() ?? "";
-  const markdown = head ? raw.slice(head[0].length).trim() : raw;
-  if (!isOwnHeadline(headline, source.title)) throw Object.assign(new Error("Rewrite rejected: headline matches the source title"), { statusCode: 502 });
-  const problem = validateRewrite(markdown, source.markdown);
-  if (problem) throw Object.assign(new Error(`Rewrite rejected: ${problem}`), { statusCode: 502 });
+  let report = reportOf(raw), corrected = false;
+  /** Every check a rewrite must pass, the first version and a corrected one alike. */
+  const problemOf = (r: Report) => (isOwnHeadline(r.headline, source.title) ? validateRewrite(r.markdown, source.markdown) : "headline matches the source title");
+  let problem = problemOf(report);
+  // Copied passages as the only fault (headline and structure are fine), and time for it: one correction, never a second.
+  if (problem === COPIED && (opts.deadline === undefined || opts.deadline - Date.now() >= CORRECTION_MIN_MS) && !request.signal.aborted) {
+    const first = `# ${report.headline}\n\n${report.markdown}`;
+    const passages = copiedPassages(report.markdown, source.markdown);
+    run?.wrote();
+    let answer: string;
+    try {
+      const again = createResponsesCall(request, { apiKey, model: RESEARCH_MODEL },
+        [{ role: "user", content: `Passages to reword:\n${passages.map((p, i) => `${i + 1}. """${p}"""`).join("\n")}\n\nOur article:\n${first}` }], CORRECTION);
+      answer = (await untilAborted(again.result.text, request.signal)).trim();
+    } catch (e) {
+      const code = statusOf(e);
+      if (code === 402 || code === 403 || code === 429) throw e; // the AI account, not the story
+      throw rejected(COPIED); // no answer in time: rejected as it stood
+    }
+    report = reportOf(answer);
+    problem = problemOf(report);
+    // The facts must survive the rewording: no figure of the first version lost, none new.
+    const figures = numberChanges(first, `# ${report.headline}\n\n${report.markdown}`);
+    if (!problem && (figures.missing.length || figures.added.length)) problem = "correction changed the figures";
+    corrected = !problem;
+  }
+  if (problem) throw rejected(problem);
+  const { headline, markdown } = report;
   // Attribution travels with every rewrite: original URL, publisher host and author.
   const publisher = (() => { try { return new URL(source.sourceUrl || url).hostname.replace(/^www\./, ""); } catch { return ""; } })();
   const article = { ...source, title: headline, sourceTitle: source.title, sourceUrl: source.sourceUrl || url, publisher, author: source.author || publisher, markdown, truncated: false, rewritten: true };
@@ -162,6 +212,7 @@ export async function rewriteAndStore(request: Request, url: string, story: Gate
   // Lists and story pages read the item title, so it carries our headline; the publisher's stays in meta.
   const { data: item } = await supabaseAdmin.from("feed_items").select("id,title,meta").eq("url", url).in("source_type", ["web", "news"]).maybeSingle();
   if (item) await supabaseAdmin.from("feed_items").update({ title: headline, meta: { ...(item.meta as Record<string, unknown> ?? {}), source_title: item.title, retitled: true } as never }).eq("id", item.id);
+  if (corrected) opts.onCorrected?.();
   return article;
 }
 
@@ -205,7 +256,7 @@ export async function runRewriteBatch(request: Request, opts: { resume?: boolean
   const tally = storyTally(db, "rewrite", state.written, (written) => save({ ...locked, written }));
   await save({ ...locked, written: tally.list() });
 
-  let ok = 0, failed = 0, held = 0, retitled = 0, restored = 0, eligible = 0, retitleFrom = state.retitleFrom ?? 0, pausedReason: string | undefined, crashed = true;
+  let ok = 0, corrected = 0, failed = 0, held = 0, retitled = 0, restored = 0, eligible = 0, retitleFrom = state.retitleFrom ?? 0, pausedReason: string | undefined, crashed = true;
   const heldByReason: Record<string, number> = {};
   try {
     // Only outside stories young enough to be news are read (the gate refuses older and undated ones anyway),
@@ -244,11 +295,17 @@ export async function runRewriteBatch(request: Request, opts: { resume?: boolean
       if (error) throw error; // without it a finished story could be written again
       for (const r of data ?? []) if (r.status === "ok" || r.attempts >= MAX_ATTEMPTS) done.add(r.url);
     }
-    const passing = judged.filter((c) => !done.has(c.url));
-    eligible = passing.length;
+    const open = judged.filter((c) => !done.has(c.url));
     // Explicit URLs (e.g. official posts) are rewritten on request even while the background job is paused. They
     // count towards the limits but are not held back by them.
     const today = await tally.today();
+    // The same source page is never published twice: a page another writing job took in the last 24 hours, or one a
+    // published intel article or briefing already cites, is left out here, in plain code. Titles alone do not show it.
+    const taken = new Set(today.map((w) => sourceAddress(w.url)));
+    if (open.length) for (const address of await citedAddresses(db, new Date(now - GATE_MAX_AGE_MS).toISOString())) taken.add(address);
+    const passing = open.filter((c) => !taken.has(sourceAddress(c.url)));
+    if (passing.length < open.length) heldByReason[DUPLICATE] = open.length - passing.length;
+    eligible = passing.length;
     const picked = opts.urls ? passing.slice(0, batch) : pickWithinLimits(passing, today, Math.min(batch, roomNow(today)));
 
     let started = 0;
@@ -260,7 +317,9 @@ export async function runRewriteBatch(request: Request, opts: { resume?: boolean
       started++;
       opts.run?.wrote();
       try {
-        const written = await rewriteAndStore(new Request(request.url, { signal: AbortSignal.timeout(Math.max(250, left() - SAVE_MS)) }), url, stories.get(url)!, opts.run);
+        // The story's own time limit; the same moment is handed over as its deadline, so a correction knows what is left.
+        const ms = Math.max(250, left() - SAVE_MS);
+        const written = await rewriteAndStore(new Request(request.url, { signal: AbortSignal.timeout(ms) }), url, stories.get(url)!, opts.run, { deadline: Date.now() + ms, onCorrected: () => { corrected++; } });
         ok++; writtenStories.push({ url, title: written.title });
         await tally.confirm({ url, host, title }); // saved now: it counts even if the run ends here
       } catch (e) {
@@ -282,10 +341,10 @@ export async function runRewriteBatch(request: Request, opts: { resume?: boolean
       catch (e) { console.error("Retitle failed", (e as Error).message); }
     }
     crashed = false;
-    return { ok, failed, retitled, restored, remaining: Math.max(0, eligible - ok - failed - held), heldByReason, pausedReason, stories: writtenStories };
+    return { ok, corrected, failed, retitled, restored, remaining: Math.max(0, eligible - ok - failed - held), heldByReason, pausedReason, stories: writtenStories };
   } finally {
     // Always written, whatever happened above: the lock is released and the run is on record.
-    const lastResult = { ok, failed, retitled, restored, remaining: Math.max(0, eligible - ok - failed - held), heldByReason, ...(crashed ? { error: "run ended early" } : {}) };
+    const lastResult = { ok, corrected, failed, retitled, restored, remaining: Math.max(0, eligible - ok - failed - held), heldByReason, ...(crashed ? { error: "run ended early" } : {}) };
     await save(opts.urls ? { ...state, written: tally.list(), lockUntil: 0 } : { lockUntil: 0, written: tally.list(), retitleFrom, lastRun: new Date().toISOString(), lastResult, ...(pausedReason ? { pausedReason, pausedAt: new Date().toISOString() } : {}) });
   }
 }

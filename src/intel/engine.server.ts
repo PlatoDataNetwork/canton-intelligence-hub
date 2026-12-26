@@ -11,6 +11,9 @@ import { deliverMissingArticles } from "./feed-delivery.server";
 import type { Candidate, GateStory } from "@/research/story-gate";
 import { pickWithinLimits, roomNow, storyTally } from "@/research/story-limits.server";
 import { untilAborted, type PublishRun } from "@/research/publish-run";
+import { rewrittenAddresses } from "@/research/published-sources.server";
+import { sourceAddress } from "@/research/source-address";
+import { GATE_MAX_AGE_MS } from "@/research/story-gate";
 import { judgeSignal } from "@/research/story-select";
 import { takeWriteTurn, writeWait } from "@/research/write-clock.server";
 import { companiesNamedIn } from "@/site/story-gate-site";
@@ -130,6 +133,8 @@ const FULL_COVERAGE_SCORE = 50;
 const LOCK_MS = 55_000;
 /** A story that failed for a technical reason waits this long, so the strongest one is not paid for again every run. */
 const RETRY_MS = 6 * 3600_000;
+/** Counted in a run's result for a source page that is already out through the article writer. */
+const DUPLICATE = "source page already published";
 
 /** A queued item as the gate sees it. A Registry site speaks for its own company; anyone else must name one. */
 function storyOf(it: any): GateStory {
@@ -182,9 +187,26 @@ export async function processItems(request: Request, opts: { resume?: boolean; r
     if (verdict.ok || FULL_COVERAGE.has(it.source_id)) passing.push({ url: it.url, host: story.host, title: it.title, score: verdict.ok ? verdict.score : FULL_COVERAGE_SCORE, publishedAt: it.published_at ?? "" });
     else { offTopic.push(it.id); heldByReason[verdict.reason] = (heldByReason[verdict.reason] ?? 0) + 1; }
   }
+  const today = await tally.today();
+  // The same source page is never published twice. A page the article writer already published is refused for good;
+  // one it is writing right now only waits for a later run. Plain code, before any page read or AI call.
+  const fresh = (queue as any[]).filter((it) => !it.article_slug && passing.some((c) => c.url === it.url));
+  if (fresh.length) {
+    const own = new Set(tally.list());
+    const others = today.filter((w) => !own.has(w));
+    const out = await rewrittenAddresses(db, fresh.map((it) => it.url), new Date(now.getTime() - GATE_MAX_AGE_MS).toISOString());
+    for (const w of others) if (!w.pending) out.add(sourceAddress(w.url));
+    const writing = new Set(others.filter((w) => w.pending).map((w) => sourceAddress(w.url)));
+    for (const it of fresh) {
+      const address = sourceAddress(it.url);
+      if (!out.has(address) && !writing.has(address)) continue;
+      passing.splice(passing.findIndex((c) => c.url === it.url), 1);
+      heldByReason[DUPLICATE] = (heldByReason[DUPLICATE] ?? 0) + 1;
+      if (out.has(address)) offTopic.push(it.id);
+    }
+  }
   if (offTopic.length) await reject(offTopic);
   const gated = { eligible: passing.length, heldByReason };
-  const today = await tally.today();
   const [picked] = pickWithinLimits(passing.filter((c) => !failed[c.url]), today, Math.min(1, roomNow(today)));
   // Passing stories the limits leave out stay queued for a later run.
   if (!picked) return done({ published: 0, review: 0, rejected: offTopic.length, ...gated });

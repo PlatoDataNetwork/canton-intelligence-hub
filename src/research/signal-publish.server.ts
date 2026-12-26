@@ -1,6 +1,7 @@
 /* The one place a new signal becomes visible: at most ONE per quarter-hour slot, whoever calls and however often.
    Order: a waiting Muse briefing, the intel desk, one article rewrite, a briefing, otherwise one waiting GitHub
-   activity. The first that really makes a signal visible ends the run. At most one AI call per run.
+   activity. The first that really makes a signal visible ends the run. At most one writing job per run
+   (`aiCalls` is 2 when the article writer had to reword copied passages: still the same job and the same article).
    The gate, the shared story limits and each job's 30-minute writing clock are the jobs' own and are not touched here. */
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
 import { publishGate, type PublishRun } from "./publish-run";
@@ -82,10 +83,10 @@ export async function runSignalPublish(request: Request, opts: Options = {}) {
   let uncertain = "";
   const onWrite = () => { record.aiCalls++; };
   const done = (type: PublishedSignal["type"], title: unknown, url: unknown) => { record.published = { type, title: String(title ?? "").slice(0, 200), url: String(url ?? "") }; };
-  /** One writing job, unless a signal is out already, an AI call was made, or too little time is left for one. */
+  /** One writing job, unless a signal is out already, a writing job already ran, or too little time is left for one. */
   const write = async <T extends Json>(name: string, task: (run: PublishRun, ms: number) => Promise<T>, published: (r: T) => boolean): Promise<T | undefined> => {
     if (record.published || uncertain) return undefined;
-    if (record.aiCalls) { record.steps[name] = "skipped: one AI call per run"; return undefined; }
+    if (record.aiCalls) { record.steps[name] = "skipped: one writing job per run"; return undefined; }
     const ms = left() - reserve;
     if (ms < Math.min(MIN_WRITE_MS, budget / 4)) { record.steps[name] = "skipped: too little time left"; return undefined; }
     const out = await attempt(ms, onWrite, (run) => task(run, ms), published);

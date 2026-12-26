@@ -26,6 +26,12 @@ function from(name: string) {
       const v = alias ? r[col!]?.[path!] : r[c.trim()];
       return [alias ?? c.trim(), alias ? (v == null ? null : String(v)) : v];
     })));
+    // "id,source:meta->>source_url,links:meta->source_links": values read out of a JSON column of any other table.
+    else if (cols.includes("->")) hit = hit.map((r) => Object.fromEntries(cols.split(",").map((c) => {
+      const [, alias, col, op, path] = c.trim().match(/^(\w+):(\w+)(->>?)(\w+)$/) ?? [];
+      const v = alias ? r[col!]?.[path!] ?? null : r[c.trim()];
+      return [alias ?? c.trim(), alias && op === "->>" && v != null ? String(v) : v];
+    })));
     const data = clone(window ? hit.slice(window[0], window[1] + 1) : hit);
     return single ? { data: data[0] ?? null, error: null } : { data, error: null };
   };
