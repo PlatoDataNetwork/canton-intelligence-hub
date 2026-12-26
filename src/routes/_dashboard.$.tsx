@@ -35,8 +35,19 @@ export const Route = createFileRoute("/_dashboard/$")({
     const splat = params._splat ?? "";
     const m = /^registry\/([^/]+)\/?$/.exec(splat);
     const r = /^research\/([a-z0-9]+(?:-[a-z0-9]+)*)\/?$/.exec(splat);
+    if (m?.[1]) {
+      // "error" keeps today's page: an id that cannot be decoded, or a failed or slow lookup, answers 200.
+      let found: Awaited<ReturnType<typeof getProjectSeo>> = { status: "error" };
+      try {
+        found = await getProjectSeo({ data: { id: decodeURIComponent(m[1]) } });
+      } catch {
+        // keep "error"
+      }
+      // A real 404 only from the server, and only when every lookup worked and none knows the company.
+      if (found.status === "missing" && typeof window === "undefined") throw notFound();
+      return { projectSeo: found.status === "ok" ? found.seo : null, researchSeo: null };
+    }
     try {
-      if (m?.[1]) return { projectSeo: await getProjectSeo({ data: { id: decodeURIComponent(m[1]) } }), researchSeo: null };
       if (r?.[1] && !DEEP_DIVES.some((x) => x.id === r[1])) return { projectSeo: null, researchSeo: await getResearchSeo({ data: { id: r[1] } }) };
     } catch {
       // fall through to the generic tags

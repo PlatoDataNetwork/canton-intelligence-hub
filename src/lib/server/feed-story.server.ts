@@ -1,6 +1,7 @@
 import { publicDb } from "@/lib/server/public-db";
 import { FOLDED_TITLE, SLUG_SEARCH_LIMIT, feedSlug, slugPattern, slugSearchComplete } from "@/lib/feed-slug";
 import { hasArticleBody } from "@/lib/feed-publication";
+import { socialSummary } from "@/lib/story-social-meta";
 
 export type FeedStoryItem = { id: string; url: string; title: string | null; description: string | null; host: string | null; source_type: string; project_ids: unknown; published_at: string | null; fetched_at: string | null; meta: unknown };
 export type FeedStoryResult =
@@ -26,7 +27,9 @@ export async function findFeedStory(slug: string): Promise<FeedStoryResult> {
     if (!data || data.length < 1000) break;
   }
   if (!id) return { status: "missing" };
-  const { data: item } = await db.from("feed_items").select("id,url,title,description,host,source_type,project_ids,published_at,fetched_at,meta").eq("id", id).maybeSingle();
+  const { data: item, error: itemError } = await db.from("feed_items").select("id,url,title,description,host,source_type,project_ids,published_at,fetched_at,meta").eq("id", id).maybeSingle();
+  // A failed read is not a missing story: the story page must keep answering 200 through an outage.
+  if (itemError) return { status: "error" };
   if (!item) return { status: "missing" };
   let article: (Record<string, unknown> & { markdown: string }) | null = null;
   if (item.source_type !== "github") {
@@ -36,4 +39,28 @@ export async function findFeedStory(slug: string): Promise<FeedStoryResult> {
     article = data;
   }
   return { status: "ok", item: item as FeedStoryItem, article };
+}
+
+export type FeedStoryShare =
+  | { status: "ok"; title: string; summary: string; image: string | null }
+  | { status: "missing" }
+  | { status: "error" };
+
+/** Longest the story page waits for its lookup; a slower one counts as failed, never as missing. */
+export const SHARE_TIMEOUT_MS = 8000;
+
+/** Link-preview fields for a story. "missing" only when the whole lookup worked and found no public story;
+    a failed, thrown or slow lookup is "error", so the page keeps status 200 through an outage. */
+export async function feedStoryShare(slug: string, find: (slug: string) => Promise<FeedStoryResult> = findFeedStory, ms = SHARE_TIMEOUT_MS): Promise<FeedStoryShare> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const late = new Promise<null>((done) => { timer = setTimeout(() => done(null), ms); });
+  const r = await Promise.race([find(slug).catch(() => null), late]);
+  clearTimeout(timer);
+  if (!r || r.status === "error") return { status: "error" };
+  if (r.status === "missing") return { status: "missing" };
+  const title = String(r.item.title ?? "").trim();
+  if (!title) return { status: "error" };
+  const meta = (r.item.meta ?? {}) as Record<string, unknown>;
+  const image = typeof meta["image"] === "string" ? (meta["image"] as string) : null;
+  return { status: "ok", title, summary: socialSummary(r.item.description), image };
 }

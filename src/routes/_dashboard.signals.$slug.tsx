@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, notFound } from "@tanstack/react-router";
 import { FeedMount } from "@/components/dashboard/FeedMount";
 import { getFeedStoryShare } from "@/lib/feed-story.functions";
 import { SHARE_SITE, SOCIAL_SITE } from "@/lib/share-meta";
@@ -9,13 +9,17 @@ const FEED_TITLE = "Canton Signal Feed — Canton Signals";
 
 export const Route = createFileRoute("/_dashboard/signals/$slug")({
   // The loader runs on the server so X and other link-preview crawlers get the story's own tags; the page
-  // itself still renders in the browser only. A failed lookup keeps the generic tags.
+  // itself still renders in the browser only. A failed or slow lookup keeps the generic tags.
   loader: async ({ params }) => {
+    let share: Awaited<ReturnType<typeof getFeedStoryShare>> = { status: "error" };
     try {
-      return { share: await getFeedStoryShare({ data: { slug: params.slug } }) };
+      share = await getFeedStoryShare({ data: { slug: params.slug } });
     } catch {
-      return { share: null };
+      // keep "error": the page answers 200 with the generic tags
     }
+    // A real 404 only from the server, and only when the lookup worked and found no story.
+    if (share.status === "missing" && typeof window === "undefined") throw notFound();
+    return { share: share.status === "ok" ? share : null };
   },
   head: ({ params, loaderData }) => {
     const s = loaderData?.share;
