@@ -51,11 +51,12 @@ export function IntroVideoOverlay({ open, onClose, src, shareUrl }: { open: bool
   );
 }
 
-// Some browsers (Safari, many phones) refuse to start a video with sound by itself and
-// leave a black, paused player. Retry muted so the clip always starts; the viewer can unmute.
+// Keep sound enabled. If a browser blocks audible autoplay, its Play control starts
+// playback after a tap rather than silently switching the viewer to muted playback.
 function startPlayback(v: HTMLVideoElement | null) {
   if (!v) return;
-  v.play().catch(() => { v.muted = true; v.play().catch(() => {}); });
+  v.muted = false;
+  v.play().catch(() => {});
 }
 
 // Shares the dedicated clip address, not the media library.
