@@ -15,7 +15,8 @@ type Source = {
   favicon?: string;
   age?: string;
 };
-const PAGE_SIZE = 8;
+// Ten a page, and one search deep enough to fill several -- the same as the feed rail.
+const PAGE_SIZE = 10;
 export function researchResultPage<T>(sources: T[], requestedPage: number) {
   const pages = Math.max(1, Math.ceil(sources.length / PAGE_SIZE));
   const page = Math.min(Math.max(1, Math.trunc(requestedPage) || 1), pages);
@@ -107,7 +108,7 @@ function WebResults({ question }: { question: string }) {
     fetch("/api/public/research-search", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ question, count: 25 }),
+      body: JSON.stringify({ question, count: 100 }),
       signal: controller.signal,
     })
       .then(async (response) => {

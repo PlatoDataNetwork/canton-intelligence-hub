@@ -360,7 +360,9 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
       const sres = await fetch("/api/public/research-search", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ question: run.question }),
+        /* The Analyst hands its sources to the model, and /api/public/research refuses more than
+           twenty, so this asks for twenty rather than taking the rail's deeper default. */
+        body: JSON.stringify({ question: run.question, count: 20 }),
       });
       const sj = await sres.json().catch(() => null);
       if (!sres.ok || !Array.isArray(sj?.sources)) throw new Error(sj?.error || "Web search could not be reached. Try again in a moment.");
@@ -376,7 +378,7 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
         const res = await fetch("/api/public/research", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ projectId: C.id, tab: tabKey, question: run.question, project: fields(C), sources: sj.sources }),
+          body: JSON.stringify({ projectId: C.id, tab: tabKey, question: run.question, project: fields(C), sources: sj.sources.slice(0, 20) }),
         });
         if (!res.ok || !res.body) {
           const j = await res.json().catch(() => null);
