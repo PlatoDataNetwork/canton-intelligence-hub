@@ -3,6 +3,8 @@ import { NAV_GROUPS, NAV_ICONS, NATIVE_PAGES } from "@/components/dashboard/nav"
 import { dashboardRedirect } from "@/lib/dashboard-path";
 import { getProjectSeo } from "@/lib/project-seo/project-seo.functions";
 import { getResearchSeo } from "@/lib/research-seo.functions";
+import { catchAllPlan } from "@/lib/real-address/catch-all";
+import { checkResearchAddress, type AddressStatus } from "@/lib/real-address/address.functions";
 import deepDives from "../../public/canton/research/deepdives-2026.json";
 
 const SITE = "https://canton.w3ai.io";
@@ -33,6 +35,14 @@ export const Route = createFileRoute("/_dashboard/$")({
   // Research reports outside the deep-dive list get their catalogue title and summary the same way.
   loader: async ({ params }) => {
     const splat = params._splat ?? "";
+    // A real 404 only from the server: a sub-address this page cannot open, or a report no catalogue knows.
+    // A failed or slow catalogue read keeps today's page. Company addresses are looked up below.
+    if (typeof window === "undefined") {
+      const plan = catchAllPlan(splat);
+      let status: AddressStatus = plan.kind === "missing" ? "missing" : "ok";
+      if (plan.kind === "research") status = await checkResearchAddress({ data: { id: plan.id } }).catch((): AddressStatus => "error");
+      if (status === "missing") throw notFound();
+    }
     const m = /^registry\/([^/]+)\/?$/.exec(splat);
     const r = /^research\/([a-z0-9]+(?:-[a-z0-9]+)*)\/?$/.exec(splat);
     if (m?.[1]) {

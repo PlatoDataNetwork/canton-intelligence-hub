@@ -1,8 +1,9 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 
 import { SiteLayout, meta } from "@/components/site/SiteLayout";
 import "@/site/oi.css";
+import { checkWebsiteProject, type AddressStatus } from "@/lib/real-address/address.functions";
 
 // Project detail: description, linked repositories with star counts, recent signals and related whitepapers.
 
@@ -20,6 +21,13 @@ const fmt = (iso: string | null) =>
   iso ? new Date(iso).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }) : "";
 
 export const Route = createFileRoute("/projects/$slug")({
+  // A real 404 only from the server, and only when the lookup worked and found no such project; a failed or
+  // slow lookup keeps today's page. In the browser the page loads the project itself, as before.
+  loader: async ({ params }) => {
+    if (typeof window !== "undefined") return;
+    const status = await checkWebsiteProject({ data: { slug: params.slug } }).catch((): AddressStatus => "error");
+    if (status === "missing") throw notFound();
+  },
   head: () =>
     meta(
       "Project — Canton Signals",
