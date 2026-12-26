@@ -14,8 +14,9 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
   const newsCache = new Map(), newsPending = new Map();
   /* One paid You.com search per headline fetches NEWS_FETCH results; the rail queues up to NEWS_QUEUE of
      what survives de-duplication and shows NEWS_PER_PAGE at a time. Paging is client-side, so turning a
-     page costs nothing. newsPages remembers the page per query. */
-  const NEWS_FETCH = 100, NEWS_QUEUE = 50, NEWS_PER_PAGE = 8;
+     page costs nothing. newsPages remembers the page per query. The numbers match TAO's rail, so every
+     instance queues and pages the same way. */
+  const NEWS_FETCH = 100, NEWS_QUEUE = 100, NEWS_PER_PAGE = 10;
   const newsPages = new Map();
   // Layout choice (cards or list) survives visits; a blocked storage read just keeps the default.
   const readView = () => { try { return localStorage.getItem(VIEW_KEY) === 'card' ? 'card' : 'list'; } catch { return 'list'; } };
@@ -424,7 +425,7 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
     const page = Math.min(Math.max(newsPages.get(newsFor) || 0, 0), pages - 1);
     newsPages.set(newsFor, page);
     const from = page * NEWS_PER_PAGE, shown = results.slice(from, from + NEWS_PER_PAGE);
-    const pager = pages > 1 ? `<nav class="feed-news-pager" aria-label="Web result pages"><button type="button" class="action-btn" data-news-page="${page - 1}"${page === 0 ? ' disabled' : ''}>Previous</button><span>Page ${page + 1} of ${pages}</span><button type="button" class="action-btn" data-news-page="${page + 1}"${page >= pages - 1 ? ' disabled' : ''}>More</button></nav>` : '';
+    const pager = pages > 1 ? `<nav class="feed-news-pager" aria-label="Web result pages"><button type="button" class="action-btn" data-news-page="${page - 1}"${page === 0 ? ' disabled' : ''}>Previous results</button><span>Page ${page + 1} of ${pages}</span><button type="button" class="action-btn" data-news-page="${page + 1}"${page >= pages - 1 ? ' disabled' : ''}>Next results</button></nav>` : '';
     const label = $('#feedNewsQuery');
     if (label) label.textContent = pages > 1
       ? `${from + 1}–${from + shown.length} of ${results.length} results for “${newsQuery(item)}”`
