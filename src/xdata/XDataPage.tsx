@@ -63,11 +63,11 @@ export function XDataPage() {
   const loaded = data.accounts.reduce((sum, a) => sum + (a.posts?.length ?? 0), 0);
   const invalidRange = filters.days === "custom" && (!filters.start || !filters.end || filters.start > filters.end);
   return <div className="site intel-app-shell"><main>
-    <PageHeader eyebrow="Canton Signals · Social intelligence" primary="X Data." secondary="Audience. Activity. Impact.">
+    <PageHeader className="xd-head" eyebrow="Canton Signals · Social intelligence" primary="X Data." secondary="Audience. Activity. Impact.">
       <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
         <p className="site-page-lede !mt-0">Snapshot {when(data.generatedAt)} · {loaded} recent posts · {data.accounts.length} accounts</p>
-        <Button variant="outline" disabled={busy} onClick={async () => { setBusy(true); setError(null); try { qc.setQueryData(xDataQuery.queryKey, await refreshXData()); } catch { setError("Refresh failed. The previous snapshot is still available."); } finally { setBusy(false); } }}><RefreshCw className={busy ? "animate-spin" : ""} />{busy ? "Refreshing…" : "Refresh data"}</Button>
       </div>
+      <button type="button" className="page-pin-btn xd-refresh-button" disabled={busy} onClick={async () => { setBusy(true); setError(null); try { qc.setQueryData(xDataQuery.queryKey, await refreshXData()); } catch { setError("Refresh failed. The previous snapshot is still available."); } finally { setBusy(false); } }}><RefreshCw className={busy ? "animate-spin" : ""} />{busy ? "Refreshing…" : "Refresh data"}</button>
     </PageHeader>
     <div className="xd-workspace">
       {error && <p role="alert" className="xd-subtle mb-4">{error}</p>}

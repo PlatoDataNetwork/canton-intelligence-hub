@@ -1,4 +1,11 @@
 .xd-workspace{max-width:1400px;margin:auto;padding:0 24px 48px;color:var(--foreground)}
+.xd-refresh-button{margin-top:12px}
+.xd-refresh-button:disabled{opacity:.5;cursor:wait}
+@media(min-width:1181px){
+.site-page-head.xd-head.has-actions{grid-template-columns:minmax(0,1fr) auto auto;column-gap:8px}
+.site-page-head.xd-head.has-actions>.xd-refresh-button{grid-column:2;grid-row:1;margin-top:0}
+.site-page-head.xd-head.has-actions>.page-head-actions{grid-column:3}
+}
 .xd-accounts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:24px}
 .xd-account{border:1px solid var(--border);border-radius:8px;padding:16px;min-width:0}
 .xd-account[data-active=true]{border-color:var(--primary)}
