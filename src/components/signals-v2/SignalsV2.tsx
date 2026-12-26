@@ -27,7 +27,7 @@ function Card({ a, base, big }: { a: V2Article; base: string; big?: boolean }) {
 }
 
 export function SignalsV2List({ data, search, base }: { data: { items: V2Article[]; featured: V2Article[]; total: number; pages: number }; search: V2Search; base: "/signals-v2" }) {
-  const navigate = useNavigate();
+  const navigate = useNavigate({ from: "/signals-v2/" });
   const router = useRouter();
   useEffect(() => startFeedRefresh(() => router.invalidate({ filter: (match) => match.pathname === base || match.pathname === base + "/" })), [router, base]);
   const [q, setQ] = useState(search.q ?? "");

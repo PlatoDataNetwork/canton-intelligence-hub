@@ -9,7 +9,7 @@ const PER = 100;
 
 /** Every company and publisher the Infiniti feed watches, searchable by name, website or host. */
 export function SourcesPanel({ search, base }: { search: V2Search; base: "/signals-v2" }) {
-  const navigate = useNavigate();
+  const navigate = useNavigate({ from: "/signals-v2/" });
   const [q, setQ] = useState(search.sq ?? "");
   const [page, setPage] = useState(1);
   useEffect(() => setQ(search.sq ?? ""), [search.sq]);

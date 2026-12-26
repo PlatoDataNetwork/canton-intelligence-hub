@@ -1,5 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { useState, type ReactNode } from "react";
+import { getRouteApi, Link } from "@tanstack/react-router";
+import { ANALYTICS_TABS as TABS, analyticsTabFromSlug, analyticsTabSlug, type AnalyticsTab as Tab } from "./analytics-tabs";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { getBotric, getLiveAnalyticsHealth, refreshBotricNow, type BotricBundle } from "./botric.functions";
@@ -22,8 +24,7 @@ const pct = (v: any, d = 1) => (typeof v === "number" ? `${(v * 100).toFixed(d)}
 const tone = (s: number) => (s >= 70 ? "good" : s >= 45 ? "warn" : "bad");
 const day = (s?: string) => (s ? new Date(s).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }) : "—");
 
-const TABS = ["Overview", "GEO", "Network", "Traffic", "Video", "Prompts", "Competitors", "Citations", "Brand Perception", "Audit"] as const;
-type Tab = (typeof TABS)[number];
+const analyticsRoute = getRouteApi("/_dashboard/analytics");
 
 function Card({ title, sub, children }: { title?: ReactNode; sub?: ReactNode; children: ReactNode }) {
   return <section className="seo-card">{title && <h3>{title}{sub && <small>{sub}</small>}</h3>}{children}</section>;
@@ -52,7 +53,10 @@ function Line({ pts, y }: { pts: any[]; y: string }) {
 export function SeoPage() {
   const fn = useServerFn(getBotric);
   const q = useQuery({ queryKey: ["botric"], queryFn: () => fn(), staleTime: 60 * 60_000, gcTime: 24 * 60 * 60_000 });
-  const [tab, setTab] = useState<Tab>("Overview");
+  const search = analyticsRoute.useSearch();
+  const tab = analyticsTabFromSlug(search.tab);
+  const navigate = analyticsRoute.useNavigate();
+  const setTab = (next: Tab) => { void navigate({ search: (prev) => ({ ...prev, tab: analyticsTabSlug(next) }), resetScroll: false }); };
   const d = q.data;
   const qc = useQueryClient();
   const refreshFn = useServerFn(refreshBotricNow);
@@ -73,7 +77,7 @@ export function SeoPage() {
       {note && <p className="seo-refresh-note seo-sub" role="status">{note}</p>}
     </PageHeader>
     <nav className="seo-tabs" role="tablist" aria-label="Analytics views">
-      {TABS.map((t) => <Button variant="ghost" key={t} id={`analytics-tab-${t.replaceAll(" ", "-")}`} role="tab" aria-selected={tab === t} aria-controls="analytics-content" onClick={() => setTab(t)}>{t}</Button>)}
+      {TABS.map((t) => <Button variant="ghost" asChild key={t}><Link to="/analytics" search={(prev) => ({ ...prev, tab: analyticsTabSlug(t) })} resetScroll={false} id={`analytics-tab-${t.replaceAll(" ", "-")}`} role="tab" aria-selected={tab === t} aria-controls="analytics-content">{t}</Link></Button>)}
     </nav>
     <div id="analytics-content" role="tabpanel" aria-labelledby={`analytics-tab-${tab.replaceAll(" ", "-")}`}>
     {tab === "Video" ? <VideoCampaigns /> : tab === "Audit" ? <WebAudit /> : <>

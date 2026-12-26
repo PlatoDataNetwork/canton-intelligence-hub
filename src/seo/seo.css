@@ -4,8 +4,8 @@
 .seo-snapshot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-top:16px}
 .seo-snapshot .seo-sub{margin:0;overflow-wrap:anywhere}
 .seo-tabs{display:flex;gap:2px;border-bottom:1px solid var(--line);margin:18px 0 20px;overflow-x:auto;position:sticky;top:0;background:var(--bg);z-index:5}
-.seo-tabs button{background:none;border:0;border-bottom:2px solid transparent;border-radius:0;color:var(--ink2);padding:10px 14px;font:inherit;font-size:13px;cursor:pointer;white-space:nowrap;display:flex;gap:6px;align-items:center;height:44px;flex-shrink:0}
-.seo-tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--lime)}
+.seo-tabs [role=tab]{background:none;border:0;border-bottom:2px solid transparent;border-radius:0;color:var(--ink2);padding:10px 14px;font:inherit;font-size:13px;cursor:pointer;white-space:nowrap;display:flex;gap:6px;align-items:center;height:44px;flex-shrink:0}
+.seo-tabs [role=tab][aria-selected=true]{color:var(--ink);border-bottom-color:var(--lime)}
 .seo-tabs .n{font-size:11px;border:1px solid var(--line2);border-radius:10px;padding:0 6px;color:var(--ink3)}
 .seo-grid{display:grid;gap:24px;min-width:0}
 .seo-x-video{border-bottom:1px solid var(--line);padding-bottom:28px}

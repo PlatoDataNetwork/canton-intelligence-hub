@@ -1,10 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SeoPage } from "@/seo/SeoPage";
+import { analyticsSearchSchema } from "@/seo/analytics-tabs";
 
 const T = "Canton Signals. Open Source Intelligence. Network Analytics.";
 const D = "Canton Signals. Open Source Intelligence. Network Analytics.";
 const URL = "https://canton.w3ai.io/analytics";
 export const Route = createFileRoute("/_dashboard/analytics")({
+  validateSearch: analyticsSearchSchema,
   head: () => ({
     meta: [
       { title: T },
