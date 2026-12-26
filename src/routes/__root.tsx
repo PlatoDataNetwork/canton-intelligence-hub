@@ -26,6 +26,7 @@ import { HOME_DESCRIPTION } from "@/components/site/home-geo";
 import { alternatesOf, pageLocales, splitLocale } from "@/lib/site-locales";
 import { defaultCanonical, suppliesCanonical, isNotFoundPage, isNotFoundOrErrorPage } from "@/lib/canonical";
 import { CompanyAnalyticsTracker } from "@/company-analytics/CompanyAnalyticsTracking";
+import { Analytics } from "@vercel/analytics/react";
 
 function NotFoundComponent() {
   return (
@@ -193,6 +194,9 @@ function RootShell({ children }: { children: ReactNode }) {
     k.async = 1, k.src = p + "?request_id=" + i + "&t=" + t, a.parentNode.insertBefore(k, a);
     s.pixelClientId = i;
 })(window, "https://app.datamoon.com/script", "cantonsignals", document, "script");` }} />
+        {/* Vercel Web Analytics. The dashboard toggle alone collects nothing on this
+            framework -- the page has to load the script, which this does. */}
+        <Analytics />
         <Scripts />
       </body>
     </html>
