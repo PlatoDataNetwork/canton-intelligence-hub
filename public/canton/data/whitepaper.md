@@ -286,7 +286,7 @@ The most useful next step is a repeatable evidence checklist, not a single compo
 
 The research agenda follows directly: obtain longitudinal, comparable application metrics; document operator concentration with named entities; verify deployment progression; and separate token-market observations from cash-flow claims. These are proposed research priorities, not assertions that Canton Signals already has complete answers.
 
-Readers can triangulate the [Project Registry](https://canton.w3ai.io/registry), [Signals](https://canton.w3ai.io/signals), [Network Analytics](https://canton.w3ai.io/network/analytics), [API documentation](https://canton.w3ai.io/api) and [Data Exports](https://canton.w3ai.io/exports). Network Analytics describes the site's observed network and traffic context; it is not a comprehensive chain audit. API access depends on endpoint scope and authorization, and an export preserves the source's limits rather than removing them. This framework is informational research, not investment, legal or tax advice.
+Readers can triangulate the [Project Registry](https://canton.w3ai.io/registry), [Signals](https://canton.w3ai.io/signals), [Network Analytics](https://canton.w3ai.io/analytics), [API documentation](https://canton.w3ai.io/api) and [Data Exports](https://canton.w3ai.io/exports). Network Analytics describes the site's observed network and traffic context; it is not a comprehensive chain audit. API access depends on endpoint scope and authorization, and an export preserves the source's limits rather than removing them. This framework is informational research, not investment, legal or tax advice.
 
 ## 17. Canton Power 25 — An Editorial Ecosystem Map
 
@@ -622,7 +622,7 @@ These same-application resources support discovery and reproducibility. They are
 - [Developers — Public contributor profiles and research coverage](https://canton.w3ai.io/developers)
 - [Calendar — Official-source event snapshots](https://canton.w3ai.io/calendar)
 - [CIPX Index — Modeled market basket, not verified backing](https://canton.w3ai.io/index)
-- [Network Analytics — Site traffic and observed network context](https://canton.w3ai.io/network/analytics)
+- [Network Analytics — Site traffic and observed network context](https://canton.w3ai.io/analytics)
 - [API — Endpoint documentation and access requirements](https://canton.w3ai.io/api)
 - [Data Exports — Supported research downloads](https://canton.w3ai.io/exports)
 - [Registry snapshot — November 10, 2026 research inventory](https://canton.w3ai.io/canton/data/registry.json)

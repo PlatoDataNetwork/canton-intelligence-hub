@@ -165,7 +165,7 @@ const SITE_SCHEMA = {
   ],
 };
 /** Pages that publish their own canonical link in head(). */
-const OWN_CANONICAL = (path: string) => path === "/videos" || path === "/video" || path === "/media" || path.startsWith("/video/") || path === "/deepdive" || path === "/network/analytics";
+const OWN_CANONICAL = (path: string) => path === "/videos" || path === "/video" || path === "/media" || path.startsWith("/video/") || path === "/deepdive" || path === "/analytics";
 
 function RootShell({ children }: { children: ReactNode }) {
   const { pathname } = useLocation();

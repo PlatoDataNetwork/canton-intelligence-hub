@@ -346,7 +346,7 @@
         ],
         [
           "Network Analytics",
-          "https://canton.w3ai.io/network/analytics"
+          "https://canton.w3ai.io/analytics"
         ]
       ]
     },

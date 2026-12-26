@@ -12,7 +12,7 @@ export const SITE_PAGE_PATHS: readonly string[] = [
   "/", "/media", "/video/canton-intokenization-2min", "/video/canton-in-tokenization", "/video/deepdive", "/video/teaser", "/deepdive", "/about", "/cipx-index", "/research", "/community", "/disclaimer", "/signals", "/blog", "/projects",
   "/overview", "/registry", "/whitepapers", "/calendar", "/backtest", "/social", "/rewards", "/index",
   "/developers", "/dev-fund", "/validators", "/api", "/adoption", "/analyst", "/coverage", "/data-export", "/deck", "/divergence", "/explorer",
-  "/wiki", "/github", "/mindmap", "/network", "/universe", "/roadmap", "/method", "/network/analytics",
+  "/wiki", "/github", "/mindmap", "/network", "/universe", "/roadmap", "/method", "/analytics",
 ];
 
 /** Pages that change every day (live feeds, indexes); the rest are weekly. */

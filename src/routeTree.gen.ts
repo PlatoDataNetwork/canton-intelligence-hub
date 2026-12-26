@@ -43,6 +43,7 @@ import { Route as Char91DotwellKnownChar93OauthProtectedResourceRouteImport } fr
 import { Route as DashboardSplatRouteImport } from './routes/_dashboard.$'
 import { Route as DashboardAdoptionRouteImport } from './routes/_dashboard.adoption'
 import { Route as DashboardAnalystRouteImport } from './routes/_dashboard.analyst'
+import { Route as DashboardAnalyticsRouteImport } from './routes/_dashboard.analytics'
 import { Route as DashboardApiRouteImport } from './routes/_dashboard.api'
 import { Route as DashboardApiDocsRouteImport } from './routes/_dashboard.api-docs'
 import { Route as DashboardBacktestRouteImport } from './routes/_dashboard.backtest'
@@ -370,6 +371,11 @@ const DashboardAdoptionRoute = DashboardAdoptionRouteImport.update({
 const DashboardAnalystRoute = DashboardAnalystRouteImport.update({
   id: '/analyst',
   path: '/analyst',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardAnalyticsRoute = DashboardAnalyticsRouteImport.update({
+  id: '/analytics',
+  path: '/analytics',
   getParentRoute: () => DashboardRoute,
 } as any)
 const DashboardApiRoute = DashboardApiRouteImport.update({
@@ -1233,6 +1239,7 @@ export interface FileRoutesByFullPath {
   '/$': typeof DashboardSplatRoute
   '/adoption': typeof DashboardAdoptionRoute
   '/analyst': typeof DashboardAnalystRoute
+  '/analytics': typeof DashboardAnalyticsRoute
   '/api': typeof DashboardApiRoute
   '/api-docs': typeof DashboardApiDocsRoute
   '/backtest': typeof DashboardBacktestRoute
@@ -1424,6 +1431,7 @@ export interface FileRoutesByTo {
   '/$': typeof DashboardSplatRoute
   '/adoption': typeof DashboardAdoptionRoute
   '/analyst': typeof DashboardAnalystRoute
+  '/analytics': typeof DashboardAnalyticsRoute
   '/api': typeof DashboardApiRoute
   '/api-docs': typeof DashboardApiDocsRoute
   '/backtest': typeof DashboardBacktestRoute
@@ -1617,6 +1625,7 @@ export interface FileRoutesById {
   '/_dashboard/$': typeof DashboardSplatRoute
   '/_dashboard/adoption': typeof DashboardAdoptionRoute
   '/_dashboard/analyst': typeof DashboardAnalystRoute
+  '/_dashboard/analytics': typeof DashboardAnalyticsRoute
   '/_dashboard/api': typeof DashboardApiRoute
   '/_dashboard/api-docs': typeof DashboardApiDocsRoute
   '/_dashboard/backtest': typeof DashboardBacktestRoute
@@ -1811,6 +1820,7 @@ export interface FileRouteTypes {
     | '/$'
     | '/adoption'
     | '/analyst'
+    | '/analytics'
     | '/api'
     | '/api-docs'
     | '/backtest'
@@ -2002,6 +2012,7 @@ export interface FileRouteTypes {
     | '/$'
     | '/adoption'
     | '/analyst'
+    | '/analytics'
     | '/api'
     | '/api-docs'
     | '/backtest'
@@ -2194,6 +2205,7 @@ export interface FileRouteTypes {
     | '/_dashboard/$'
     | '/_dashboard/adoption'
     | '/_dashboard/analyst'
+    | '/_dashboard/analytics'
     | '/_dashboard/api'
     | '/_dashboard/api-docs'
     | '/_dashboard/backtest'
@@ -2716,6 +2728,13 @@ declare module '@tanstack/react-router' {
       path: '/analyst'
       fullPath: '/analyst'
       preLoaderRoute: typeof DashboardAnalystRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/_dashboard/analytics': {
+      id: '/_dashboard/analytics'
+      path: '/analytics'
+      fullPath: '/analytics'
+      preLoaderRoute: typeof DashboardAnalyticsRouteImport
       parentRoute: typeof DashboardRoute
     }
     '/_dashboard/api': {
@@ -3848,6 +3867,7 @@ interface DashboardRouteChildren {
   DashboardSplatRoute: typeof DashboardSplatRoute
   DashboardAdoptionRoute: typeof DashboardAdoptionRoute
   DashboardAnalystRoute: typeof DashboardAnalystRoute
+  DashboardAnalyticsRoute: typeof DashboardAnalyticsRoute
   DashboardApiRoute: typeof DashboardApiRoute
   DashboardApiDocsRoute: typeof DashboardApiDocsRoute
   DashboardBacktestRoute: typeof DashboardBacktestRoute
@@ -3912,6 +3932,7 @@ const DashboardRouteChildren: DashboardRouteChildren = {
   DashboardSplatRoute: DashboardSplatRoute,
   DashboardAdoptionRoute: DashboardAdoptionRoute,
   DashboardAnalystRoute: DashboardAnalystRoute,
+  DashboardAnalyticsRoute: DashboardAnalyticsRoute,
   DashboardApiRoute: DashboardApiRoute,
   DashboardApiDocsRoute: DashboardApiDocsRoute,
   DashboardBacktestRoute: DashboardBacktestRoute,
