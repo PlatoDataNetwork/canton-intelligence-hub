@@ -36,6 +36,6 @@ describe("sitemap signals", () => {
       then: (resolve: (value: unknown) => void) => resolve({ count: 1, error: null }),
       range: async () => ({ data: null, error: new Error("date unavailable") }),
     };
-    await expect(activityFileDates({ from: () => query } as unknown as SupabaseClient)).rejects.toThrow("date unavailable");
+    await expect(activityFileDates({ from: () => query } as unknown as SupabaseClient, true)).rejects.toThrow("date unavailable");
   });
 });

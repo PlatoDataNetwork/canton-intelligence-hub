@@ -2,9 +2,11 @@ import { createFileRoute, notFound, redirect } from "@tanstack/react-router";
 import { NAV_GROUPS, NAV_ICONS, NATIVE_PAGES } from "@/components/dashboard/nav";
 import { dashboardRedirect } from "@/lib/dashboard-path";
 import { getProjectSeo } from "@/lib/project-seo/project-seo.functions";
+import { getResearchSeo } from "@/lib/research-seo.functions";
 import deepDives from "../../public/canton/research/deepdives-2026.json";
 
 const SITE = "https://canton.w3ai.io";
+const DEEP_DIVES = deepDives as Array<{ id: string; title: string; desc: string }>;
 
 /** First path segments the legacy dashboard (public/canton/app.js route()) actually renders. */
 const LEGACY_PAGES = ["", "overview", "registry", "project", "github", "repo", "search", "feed", "calendar", "research", "showcase", "graph", "network", "adoption", "divergence", "community", "social", "coverage", "whitepapers", "whitepaper", "method", "old-index", "index", "explorer", "galaxy", "universe", "teaser", "deepdive"];
@@ -28,14 +30,18 @@ export const Route = createFileRoute("/_dashboard/$")({
     if (!KNOWN.has(seg) && !seg.startsWith("sip-")) throw notFound();
   },
   // Registry company pages get their own title, description and Schema.org data; a failed lookup falls back to the generic tags.
+  // Research reports outside the deep-dive list get their catalogue title and summary the same way.
   loader: async ({ params }) => {
-    const m = /^registry\/([^/]+)\/?$/.exec(params._splat ?? "");
-    if (!m?.[1]) return { projectSeo: null };
+    const splat = params._splat ?? "";
+    const m = /^registry\/([^/]+)\/?$/.exec(splat);
+    const r = /^research\/([a-z0-9]+(?:-[a-z0-9]+)*)\/?$/.exec(splat);
     try {
-      return { projectSeo: await getProjectSeo({ data: { id: decodeURIComponent(m[1]) } }) };
+      if (m?.[1]) return { projectSeo: await getProjectSeo({ data: { id: decodeURIComponent(m[1]) } }), researchSeo: null };
+      if (r?.[1] && !DEEP_DIVES.some((x) => x.id === r[1])) return { projectSeo: null, researchSeo: await getResearchSeo({ data: { id: r[1] } }) };
     } catch {
-      return { projectSeo: null };
+      // fall through to the generic tags
     }
+    return { projectSeo: null, researchSeo: null };
   },
   head: ({ params, loaderData }) => {
     const ps = loaderData?.projectSeo;
@@ -66,7 +72,7 @@ export const Route = createFileRoute("/_dashboard/$")({
       { property: 'og:type', content: 'website' }, { name: 'twitter:card', content: 'summary_large_image' }, { property: "og:image", content: "https://canton.w3ai.io/og-image.jpg?v=5" }, { name: "twitter:image", content: "https://canton.w3ai.io/og-image.jpg?v=5" },
     ] };
     const rid = params._splat?.startsWith("research/") ? params._splat.slice(9) : "";
-    const dd = rid ? (deepDives as Array<{ id: string; title: string; desc: string }>).find((x) => x.id === rid) : undefined;
+    const dd = rid ? DEEP_DIVES.find((x) => x.id === rid) : undefined;
     if (dd) {
       const img = `${SITE}/canton/research/og/${dd.id}.png`;
       return {
@@ -85,6 +91,18 @@ export const Route = createFileRoute("/_dashboard/$")({
         ],
       };
     }
+    const rs = loaderData?.researchSeo;
+    if (rs) return {
+      meta: [
+        { title: rs.title },
+        { name: "description", content: rs.description },
+        { property: "og:title", content: rs.title },
+        { property: "og:description", content: rs.description },
+        { property: "og:type", content: "article" },
+        { property: "og:url", content: rs.url },
+        { name: "twitter:card", content: "summary_large_image" }, { property: "og:image", content: "https://canton.w3ai.io/og-image.jpg?v=5" }, { name: "twitter:image", content: "https://canton.w3ai.io/og-image.jpg?v=5" },
+      ],
+    };
     if (params._splat === "whitepapers/canton-network-ecosystem-deep-dive") return {
       meta: [
         { title: "The Canton Network Ecosystem — Updated Deep Dive | Canton Signals" },

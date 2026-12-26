@@ -17,3 +17,11 @@ export const SITE_PAGE_PATHS: readonly string[] = [
 
 /** Pages that change every day (live feeds, indexes); the rest are weekly. */
 export const SITE_DAILY_PATHS: readonly string[] = ["/", "/signals", "/blog", "/overview", "/registry", "/calendar", "/index", "/cipx-index", "/research"];
+
+/**
+ * Whether automated GitHub-activity pages (commits, pull requests, releases) are listed in the
+ * sitemap. When false, /sitemap.xml leaves the sitemap-activity files out, the reads that only
+ * served them are skipped, and /sitemap-activity.xml answers with an empty <urlset>.
+ * The pages themselves stay reachable and indexable; this only stops advertising them.
+ */
+export const SITE_ACTIVITY_IN_SITEMAP: boolean = false;

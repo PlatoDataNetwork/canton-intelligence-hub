@@ -7,6 +7,7 @@ import {
   useRouter,
   useLocation,
   useMatches,
+  useRouterState,
   HeadContent,
   Scripts,
   type ErrorComponentProps,
@@ -23,6 +24,7 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { ImageLoading } from '@/components/ImageLoading';
 import { HOME_DESCRIPTION } from "@/components/site/home-geo";
 import { alternatesOf, pageLocales, splitLocale } from "@/lib/site-locales";
+import { defaultCanonical, suppliesCanonical } from "@/lib/canonical";
 import { CompanyAnalyticsTracker } from "@/company-analytics/CompanyAnalyticsTracking";
 
 function NotFoundComponent() {
@@ -164,18 +166,18 @@ const SITE_SCHEMA = {
     },
   ],
 };
-/** Pages that publish their own canonical link in head(). */
-const OWN_CANONICAL = (path: string) => path === "/videos" || path === "/video" || path === "/media" || path.startsWith("/video/") || path === "/deepdive" || path === "/analytics";
-
 function RootShell({ children }: { children: ReactNode }) {
   const { pathname } = useLocation();
   const clean = pathname.replace(/\/+$/, "") || "/";
+  // A route that returns its own canonical from head() keeps it; the default is printed only when
+  // no matched route does, so every page has exactly one (server HTML and after client navigation).
+  const ownCanonical = useRouterState({ select: (state) => suppliesCanonical(state.matches) });
   return (
     <html lang="en">
       <head>
         <script dangerouslySetInnerHTML={{ __html: ASSET_HEAL }} />
         <HeadContent />
-        {!OWN_CANONICAL(clean) && <link rel="canonical" href={SITE_URL + (clean === "/" ? "/" : clean)} />}
+        {!ownCanonical && <link rel="canonical" href={defaultCanonical(SITE_URL, pathname)} />}
         {/* Language versions of this page; empty until a language is enabled in site-locales.ts. */}
         {alternatesOf(splitLocale(clean, pageLocales()).path, pageLocales()).map((a) => <link key={a.hreflang} rel="alternate" hrefLang={a.hreflang} href={SITE_URL + (a.path === "/" ? "/" : a.path)} />)}
       </head>

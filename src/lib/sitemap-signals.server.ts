@@ -2,6 +2,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { feedSlug } from "@/lib/feed-slug";
 import { ACTIVITY_PAGE_SIZE, SIGNALS_PAGE_SIZE } from "@/lib/sitemap-content";
 import { SIGNALS_SOURCE } from "@/site/signals-db";
+import { SITE_ACTIVITY_IN_SITEMAP } from "@/site/site.config";
 
 /*
  * SHARED FILE: identical in every site's repo. Which tables to read comes from src/site/signals-db.ts.
@@ -148,13 +149,19 @@ export function activitySignals(db: Db): Promise<SignalRow[]> {
 }
 
 /** Newest date of each activity sitemap file (the first row of each file). */
-export async function activityFileDates(db: Db): Promise<(string | null)[]> {
+/** No files, and no database read, when the site keeps GitHub activity out of its sitemap. */
+export async function activityFileDates(db: Db, listed: boolean = SITE_ACTIVITY_IN_SITEMAP): Promise<(string | null)[]> {
+  if (!listed) return [];
   const all = await activitySignals(db);
   return Array.from({ length: Math.ceil(all.length / ACTIVITY_PAGE_SIZE) }, (_, i) => all[i * ACTIVITY_PAGE_SIZE]?.published_at ?? null);
 }
 
-/** One file of GitHub activity (1-based), or null past the end. */
-export async function activityPage(db: Db, page: number): Promise<SignalRow[] | null> {
+/**
+ * One file of GitHub activity (1-based), or null past the end. A site that keeps GitHub activity
+ * out of its sitemap gets an empty file for any page, without a database read.
+ */
+export async function activityPage(db: Db, page: number, listed: boolean = SITE_ACTIVITY_IN_SITEMAP): Promise<SignalRow[] | null> {
+  if (!listed) return [];
   const all = await activitySignals(db);
   const rows = all.slice((page - 1) * ACTIVITY_PAGE_SIZE, page * ACTIVITY_PAGE_SIZE);
   return rows.length || page === 1 ? rows : null;
