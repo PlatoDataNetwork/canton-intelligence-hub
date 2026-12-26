@@ -371,14 +371,15 @@ describe("collecting no longer publishes", () => {
     expect(table("feed_items").find((r) => r["id"] === hashId("gh:e1"))).toMatchObject({ source_type: "github", published_at: new Date(START - 60_000).toISOString() }); // its true original date, not the time it was listed;
   });
 
-  it("still finishes inside its 3.5 second budget when GitHub does not answer", async () => {
+  it("still finishes inside its budget when GitHub does not answer", async () => {
     vi.useRealTimers();
     const hang = (_input: RequestInfo | URL, init?: RequestInit) => new Promise<Response>((_, reject) => init?.signal?.addEventListener("abort", () => reject(new Error("aborted"))));
     vi.stubGlobal("fetch", vi.fn((input: RequestInfo | URL, init?: RequestInit) => (String(input).includes("canton-infiniti-feed") ? Promise.resolve(new Response(JSON.stringify(museFeed))) : hang(input, init))));
     await memoryDb.from("feed_sync_state")["upsert"]({ key: "main", value: { phase: "web", rssAt: Date.now() } }); // next: the GitHub phase
     const started = Date.now();
-    const report = await runFeedSync() as Row;
-    expect(Date.now() - started).toBeLessThan(RUN_BUDGET_MS);
+    const report = await runFeedSync({ budgetMs: 2_000, readMs: 400, reserveMs: 700 }) as Row;
+    expect(Date.now() - started).toBeLessThan(2_000);
+    expect(RUN_BUDGET_MS).toBeLessThan(25_000); // the host stops background work about 30 seconds after the answer
     expect(report).toMatchObject({ muse: 2, github: 0 });
     expect(stateOf("main")["lockUntil"]).toBe(0);
     expect(table("feed_items")).toHaveLength(0);

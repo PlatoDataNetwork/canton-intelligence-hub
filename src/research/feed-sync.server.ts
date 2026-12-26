@@ -8,14 +8,22 @@ import { GITHUB_MAX_AGE_MS, enqueueSignals, githubRank, isAutomated, type Waitin
 
 type GhOwner = { login: string; projectIds: string[] };
 type Row = { id: string; url: string; title: string; description: string; host: string; source_type: string; project_ids: string[]; published_at: string | null; meta: Record<string, unknown> };
-type State = { webCursor?: number; ghSynced?: Record<string, string>; lockUntil?: number; lastRun?: string; phase?: "web" | "github"; rssAt?: number };
+/** What the last run did. The run answers the scheduler before it finishes, so this row is the only place it shows.
+    `failures` counts GitHub reads that failed, by kind: "timeout", "rate-limit", "network" or the status code. */
+export type LastReport = { at: string; phase: "web" | "github" | null; ms: number; rss: number; web: number; github: number; owners: number; muse: number; errors: number; due: number; failures: Record<string, number>; rateLimited: boolean; error?: string };
+type State = { webCursor?: number; ghSynced?: Record<string, string>; lockUntil?: number; lastRun?: string; phase?: "web" | "github"; rssAt?: number; lastReport?: LastReport };
 
 export const GITHUB_OWNERS_PER_RUN = 40;
 export const GITHUB_RESYNC_MS = 55 * 60_000;
-/** The scheduler stops waiting about 4.5s after it fires, so a run has to finish inside that. */
-export const RUN_BUDGET_MS = 3500;
-/** A run that dies mid-flight must not block the next one for ten minutes. */
+/** The run finishes after the scheduler is answered (runInBackground in the route). The host stops background work
+    about 30 seconds later, so the whole run, its last save included, ends inside this. */
+export const RUN_BUDGET_MS = 20_000;
+/** Longer than a run, so two never overlap; short enough that a run that dies mid-flight blocks no later schedule. */
 export const RUN_LOCK_MS = 90_000;
+/** One account's activity: both address forms and the body. A healthy read takes about a second and can be 500 KB. */
+export const GITHUB_READ_MS = 5_000;
+/** The website scan keeps the time it always had; the longer run is for GitHub reads. */
+export const WEB_BUDGET_MS = 3_300;
 export const WEB_BATCH = 6;
 const PROJECTS = (sources as { projects: FeedProject[] }).projects;
 const OWNERS = githubOwners();
@@ -35,8 +43,8 @@ export function dueOwners(owners: GhOwner[], synced: Record<string, string>, now
 }
 
 type GhEvent = { id: string; type: string; created_at: string; actor?: { login?: string }; repo: { name: string }; payload: any };
-/** Time kept at the end of a run for the waiting-list reads and its one write. */
-export const QUEUE_SAVE_MS = 900;
+/** Time kept at the end of a run for the waiting-list reads and writes and the state save; reads never use it. */
+export const QUEUE_SAVE_MS = 4_000;
 
 /** A GitHub event as a waiting signal, or null when it is not one: another kind of event, a repository unrelated to
     Canton, a bot or an automated dependency update, or activity older than 24 hours. */
@@ -68,27 +76,47 @@ export function eventToRow(e: GhEvent, owner: GhOwner): Row | null {
   return null;
 }
 
-async function ghFetch(path: string, anonymous = false, timeoutMs = 15_000) {
+async function ghFetch(path: string, signal: AbortSignal) {
   const lov = process.env["LOVABLE_API_KEY"], gh = process.env["GITHUB_API_KEY"];
-  if (!anonymous && (!lov || !gh)) throw new Error("GitHub connection is not configured");
-  const headers: Record<string, string> = { Accept: "application/vnd.github+json", "User-Agent": "canton-signal-feed" };
-  if (!anonymous && gh) { headers["Authorization"] = `Bearer ${lov}`; headers["X-Connection-Api-Key"] = gh; }
-  return fetch(`${anonymous ? "https://api.github.com/" : "https://connector-gateway.lovable.dev/github/"}${path}`, { headers, signal: AbortSignal.timeout(timeoutMs) });
+  if (!lov || !gh) throw new Error("GitHub connection is not configured");
+  const headers: Record<string, string> = { Accept: "application/vnd.github+json", "User-Agent": "canton-signal-feed", Authorization: `Bearer ${lov}`, "X-Connection-Api-Key": gh };
+  return fetch(`https://connector-gateway.lovable.dev/github/${path}`, { headers, signal });
 }
 
-/** Organisation activity lives under /orgs/{org}/events; personal accounts under /users. */
-export async function githubEvents(login: string, timeoutMs = 15_000): Promise<GhEvent[] | null> {
-  const name = encodeURIComponent(login);
-  for (const path of [`orgs/${name}/events?per_page=100`, `users/${name}/events/public?per_page=100`]) {
-    let res = await ghFetch(path, false, timeoutMs);
-    if (res.status === 404) continue;
-    if (!res.ok) { console.error(`GitHub events ${login} [${res.status}]: ${(await res.text()).slice(0, 160)}`); return null; }
-    return res.json();
+export type GithubRead = { events: GhEvent[] } | { fail: string };
+export const RATE_LIMIT = "rate-limit";
+
+/** GitHub refuses with 429, or with 403 plus an empty allowance, a wait time or a rate-limit message. */
+export function isRateLimit(status: number, headers: Headers, body: string) {
+  if (status === 429) return true;
+  return status === 403 && (headers.get("x-ratelimit-remaining") === "0" || headers.has("retry-after") || /rate limit/i.test(body));
+}
+
+/** One account's public activity, or why it could not be read: "timeout", "rate-limit", "network" or the status code.
+    Organisation activity lives under /orgs/{org}/events; personal accounts under /users. One deadline covers both. */
+export async function readGithubEvents(login: string, timeoutMs = GITHUB_READ_MS): Promise<GithubRead> {
+  const name = encodeURIComponent(login), signal = AbortSignal.timeout(timeoutMs);
+  try {
+    for (const path of [`orgs/${name}/events?per_page=100`, `users/${name}/events/public?per_page=100`]) {
+      const res = await ghFetch(path, signal);
+      if (res.status === 404) continue;
+      if (!res.ok) {
+        const body = (await res.text()).slice(0, 160);
+        console.error(`GitHub events ${login} [${res.status}]: ${body}`);
+        return { fail: isRateLimit(res.status, res.headers, body) ? RATE_LIMIT : String(res.status) };
+      }
+      const events = await res.json();
+      return Array.isArray(events) ? { events } : { fail: "network" };
+    }
+    return { events: [] };
+  } catch (e) {
+    const name = (e as Error)?.name;
+    return { fail: signal.aborted || name === "TimeoutError" || name === "AbortError" ? "timeout" : "network" };
   }
-  return [];
 }
 
-export async function runFeedSync() {
+export async function runFeedSync(limits: { budgetMs?: number; readMs?: number; reserveMs?: number } = {}) {
+  const budgetMs = limits.budgetMs ?? RUN_BUDGET_MS, readMs = limits.readMs ?? GITHUB_READ_MS, reserveMs = limits.reserveMs ?? QUEUE_SAVE_MS;
   const { supabaseAdmin: db } = await import("@/integrations/supabase/client.server");
   const { data: st } = await db.from("feed_sync_state").select("value").eq("key", "main").maybeSingle();
   const state = ((st?.value as State) ?? {}) as State;
@@ -98,7 +126,9 @@ export async function runFeedSync() {
 
   const report = { rss: 0, web: 0, github: 0, owners: 0, muse: 0, errors: 0 };
   const started = Date.now();
-  const left = () => RUN_BUDGET_MS - (Date.now() - started);
+  const left = () => budgetMs - (Date.now() - started);
+  const failures: Record<string, number> = {};
+  let ran: "web" | "github" | null = null, dueCount = 0, rateLimited = false, failed: string | undefined;
   try {
     // 0a. CantonNews.org + canton.network articles, hourly, only new ones.
     if (now - (state.rssAt ?? 0) > 3_600_000) {
@@ -106,16 +136,16 @@ export async function runFeedSync() {
       catch (e) { console.error("RSS sync failed", (e as Error).message); report.errors++; }
     }
     // 0. Muse briefings, stored verbatim (never rewritten) — only what is new or changed.
-    try { const { syncMuse } = await import("./muse-sync.server"); report.muse = await syncMuse(db, hashId, Math.max(500, Math.min(15_000, left()))); }
+    try { const { syncMuse } = await import("./muse-sync.server"); report.muse = await syncMuse(db, hashId, Math.max(500, Math.min(5_000, left() - reserveMs))); }
     catch (e) { console.error("Muse sync failed", (e as Error).message); report.errors++; }
 
-    // The two slow phases alternate: one run scans registry websites, the next pulls
-    // GitHub activity, so no single run needs more time than the scheduler will wait.
+    // The two slow phases alternate: one run scans registry websites, the next pulls GitHub activity.
     const phase: "web" | "github" = state.phase === "web" ? "github" : "web";
+    ran = phase;
     if (phase === "web") {
       // 1. Registry websites + Canton Network news, one rotating batch per run.
       if (left() > 500) {
-        const web = await scanCantonFeed(PROJECTS, state.webCursor ?? 0, { batchSize: WEB_BATCH, budgetMs: Math.max(400, left() - 200) });
+        const web = await scanCantonFeed(PROJECTS, state.webCursor ?? 0, { batchSize: WEB_BATCH, budgetMs: Math.max(400, Math.min(WEB_BUDGET_MS, left() - 200)) });
         const webRows: Row[] = web.items.map((i) => ({ id: hashId(i.url.split("#")[0]!.split("?")[0]!.replace(/\/$/, "").toLowerCase()), url: i.url, title: i.title, description: i.description, host: i.host, source_type: i.kind === "news" ? "news" : "web", project_ids: i.projectIds, published_at: Date.parse(i.age) ? new Date(i.age).toISOString() : null, meta: { favicon: i.favicon } }));
         // Insert only stories not stored yet: a rescan must never overwrite a finished row, or our headline and its
         // `retitled`/`source_title` meta are lost and the headline is bought again on the next rewrite run.
@@ -126,27 +156,38 @@ export async function runFeedSync() {
     } else {
       // 2. GitHub contributions: each connected account about hourly.
       const synced = { ...(state.ghSynced ?? {}) };
-      // Accounts are fetched in parallel so every account refreshes about hourly.
-      const due = left() > QUEUE_SAVE_MS + 600 ? dueOwners(OWNERS, synced, now, GITHUB_OWNERS_PER_RUN) : [];
-      // Every request ends by the same moment, however late in the run it starts, so the waiting list is always saved in time.
-      const readsEnd = started + RUN_BUDGET_MS - QUEUE_SAVE_MS;
+      // Six at once (githubPool), so 40 accounts need about ten seconds when each read takes one.
+      const due = left() > reserveMs + 600 ? dueOwners(OWNERS, synced, now, GITHUB_OWNERS_PER_RUN) : [];
+      dueCount = due.length;
+      // Every read ends by the same moment, however late it starts, so the waiting list is always saved in time.
+      const readsEnd = started + budgetMs - reserveMs;
       const results = await githubPool(due, async (owner) => {
-        try { return { owner, events: await githubEvents(owner.login, Math.max(250, Math.min(1800, readsEnd - Date.now()))) }; } catch { return { owner, events: null }; }
+        // After a rate limit nothing more is asked: the accounts left stay due and are read on a later run.
+        if (rateLimited) return { owner, read: null };
+        const read = await readGithubEvents(owner.login, Math.max(250, Math.min(readMs, readsEnd - Date.now())));
+        if ("fail" in read && read.fail === RATE_LIMIT) rateLimited = true;
+        return { owner, read };
       }, readsEnd);
       const found: Waiting[] = [];
-      for (const { owner, events } of results) {
-        if (events === null) { report.errors++; continue; }
-        found.push(...events.map((e) => githubWaiting(e, owner, now)).filter((w): w is Waiting => !!w));
+      for (const { owner, read } of results) {
+        if (!read) continue;
+        if ("fail" in read) { report.errors++; failures[read.fail] = (failures[read.fail] ?? 0) + 1; continue; }
+        found.push(...read.events.map((e) => githubWaiting(e, owner, now)).filter((w): w is Waiting => !!w));
         synced[owner.login] = new Date().toISOString(); report.owners++;
       }
       // Collected activity waits for the publishing step; nothing is written to feed_items here. The accounts count
       // as read only once their activity is safely on the list, so a failed save is collected again next time.
       report.github = await enqueueSignals(db, found, now);
       state.ghSynced = synced;
+      if (report.errors) console.error(`GitHub events: ${report.errors} of ${due.length} reads failed ${JSON.stringify(failures)}`);
     }
     state.phase = phase;
+  } catch (e) {
+    failed = (e instanceof Error ? e.message : String(e)).slice(0, 200);
+    throw e;
   } finally {
     state.lockUntil = 0; state.lastRun = new Date().toISOString();
+    state.lastReport = { at: state.lastRun, phase: ran, ms: Date.now() - started, ...report, due: dueCount, failures, rateLimited, ...(failed ? { error: failed } : {}) };
     await db.from("feed_sync_state").upsert({ key: "main", value: state as never, updated_at: new Date().toISOString() });
   }
   return report;
