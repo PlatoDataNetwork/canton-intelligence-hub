@@ -9,7 +9,6 @@ import { currentLang, ensureTranslator, setLanguage } from "@/lib/translate";
 import { LANGUAGES } from "@/lib/languages";
 import { MarketAlertsBell } from "@/components/dashboard/MarketAlertsBell";
 import { HeaderSearch } from "@/components/site/HeaderSearch";
-import { IntroVideoOverlay } from "@/components/site/IntroVideo";
 import { SignalsIcon, IndexIcon, RegistryIcon, MediaIcon, TabletExtraLinks } from "@/components/site/header-icons";
 import { MOBILE_HEADER_ACTIONS } from "@/components/mobile/mobile-navigation";
 import { readPinnedPages, PINS_CHANGED, type PinnedPage } from "@/lib/topbar-pins";
@@ -177,7 +176,6 @@ export function PartnerBar() {
   const [lang, setLang] = useState("en");
   useEffect(() => { ensureTranslator(); setLang(currentLang()); }, []);
   const [sideHidden, setSideHidden] = useState(false);
-  const [videoOpen, setVideoOpen] = useState(false);
   const langRef = useRef<HTMLDivElement>(null);
   const { btnRef: langBtnRef, style: langMenuStyle } = useFixedMenu(langOpen);
 
@@ -198,7 +196,6 @@ export function PartnerBar() {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key !== "Escape") return;
       setLangOpen(false);
-      setVideoOpen(false);
       sendCiCommand({ type: "ci:cmd", cmd: "close-drawer" });
     };
     document.addEventListener("pointerdown", onPointerDown);
@@ -257,7 +254,7 @@ export function PartnerBar() {
         <a href="/index" className="pb-btn" data-tablet-action="" aria-label="CIPX Index" title="CIPX Index">{IndexIcon}</a>
         <a href="/registry" className="pb-btn" data-tablet-action="" aria-label="Project Registry" title="Project Registry">{RegistryIcon}</a>
         <TabletExtraLinks className="pb-btn" />
-        <Button variant="ghost" size="icon" className="pb-btn" data-tablet-action="" aria-label="Play the Canton Signals intro video" title="Watch the Canton Signals intro" onClick={() => setVideoOpen(true)}>{MediaIcon}</Button>
+        <Link to="/video" className="pb-btn" data-tablet-action="" aria-label="Video" title="Video">{MediaIcon}</Link>
         <div className="pb-group">
           <div className="pb-lang" ref={langRef} data-mobile-action={MOBILE_HEADER_ACTIONS[0]}>
             <button
@@ -310,7 +307,6 @@ export function PartnerBar() {
           </Button>
         </div>
       </div>
-      <IntroVideoOverlay open={videoOpen} onClose={() => setVideoOpen(false)} />
     </div>
   );
 }
