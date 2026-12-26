@@ -72,8 +72,8 @@ export function SeoPage() {
     <PageHeader as="header" className="page-head-inset" eyebrow="Canton Signals · Network intelligence" primary="Network Analytics." secondary="How AI and search see us.">
       <div className="seo-snapshot">
         <p className="seo-sub">{d?.workspace?.url ?? "canton.w3ai.io"} · Botric snapshot{d ? ` · ${new Date(d.fetchedAt).toLocaleString("en-US")}` : ""}</p>
-        <Button variant="outline" onClick={refresh} disabled={busy}><RefreshCw className={busy ? "animate-spin" : ""} />{busy ? "Refreshing…" : "Refresh now"}</Button>
       </div>
+      <button type="button" className="page-pin-btn seo-refresh-button" onClick={refresh} disabled={busy}><RefreshCw className={busy ? "animate-spin" : ""} />{busy ? "Refreshing…" : "Refresh now"}</button>
       {note && <p className="seo-refresh-note seo-sub" role="status">{note}</p>}
     </PageHeader>
     <nav className="seo-tabs" role="tablist" aria-label="Analytics views">

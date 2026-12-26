@@ -3,6 +3,13 @@
 .seo-sub{color:var(--ink3);font-size:12px;line-height:1.6;margin-top:4px}
 .seo-snapshot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-top:16px}
 .seo-snapshot .seo-sub{margin:0;overflow-wrap:anywhere}
+.seo-refresh-button{margin-top:12px}
+.seo-refresh-button:disabled{opacity:.5;cursor:wait}
+@media(min-width:1181px){
+.seo .site-page-head.has-actions{grid-template-columns:minmax(0,1fr) auto auto;column-gap:8px}
+.seo .site-page-head.has-actions>.seo-refresh-button{grid-column:2;grid-row:1;margin-top:0}
+.seo .site-page-head.has-actions>.page-head-actions{grid-column:3}
+}
 .seo-tabs{display:flex;gap:2px;border-bottom:1px solid var(--line);margin:18px 0 20px;overflow-x:auto;position:sticky;top:0;background:var(--bg);z-index:5}
 .seo-tabs [role=tab]{background:none;border:0;border-bottom:2px solid transparent;border-radius:0;color:var(--ink2);padding:10px 14px;font:inherit;font-size:13px;cursor:pointer;white-space:nowrap;display:flex;gap:6px;align-items:center;height:44px;flex-shrink:0}
 .seo-tabs [role=tab][aria-selected=true]{color:var(--ink);border-bottom-color:var(--lime)}
