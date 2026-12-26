@@ -85,3 +85,12 @@ export function navKey(current: string): string {
   if (seg === "research" && /^research\/(spotlight-|showcase-)/.test(current)) return "showcase";
   return seg;
 }
+
+/**
+ * Addresses a React page draws itself; everything else is handed to the static dashboard, which shows the
+ * Overview for an address it does not know. Every native page with a sub-address needs its prefix here.
+ */
+export function isNativePath(pathname: string) {
+  const p = pathname.replace(/^\//, "").replace(/\/$/, "");
+  return p === "company-preview" || NATIVE_PAGES.has(p) || p.startsWith("signals/") || p.startsWith("signal/") || p.startsWith("feed/") || p.startsWith("signals-v2/") || p.startsWith("developers/") || p === "crm" || p.startsWith("crm/") || p.startsWith("asset/") || p.startsWith("cip-media/") || p.startsWith("intelligence/") || p.startsWith("infiniti/signals/research/briefing") || p.startsWith("sip-");
+}

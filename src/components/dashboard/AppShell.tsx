@@ -5,7 +5,7 @@ import { AgentFab } from "@/agent/AgentFab";
 import TickerTape from "@/cip-protocol/TickerTape";
 import { ConstituentPricingOverlay } from "@/cip-protocol/ConstituentPricingOverlay";
 import { installBridge, startLegacy, goLegacy } from "./legacy-host";
-import { NAV_GROUPS, NAV_ICONS, NATIVE_PAGES, navKey } from "./nav";
+import { NAV_GROUPS, NAV_ICONS, isNativePath, navKey } from "./nav";
 import "./dashboard.css";
 import "./terminal-frame.css";
 import EvidenceAtlas from '@/components/evidence-atlas/EvidenceAtlas';
@@ -31,12 +31,6 @@ const VIDEO_ITEMS: Record<string, { src: string; shareUrl: string }> = {
 /** Browser addresses map back to the static dashboard's original keys. */
 function framePath(pathname: string, search: string) {
   return dashboardKey(pathname) + (search || "");
-}
-
-/** Native pages handle exactly their list path; sub-pages (readers, decks) still use the legacy view. */
-export function isNativePath(pathname: string) {
-  const p = pathname.replace(/^\//, "").replace(/\/$/, "");
-  return p === "company-preview" || NATIVE_PAGES.has(p) || p.startsWith("signals/") || p.startsWith("signal/") || p.startsWith("feed/") || p.startsWith("signals-v2/") || p.startsWith("developers/") || p === "crm" || p.startsWith("crm/") || p.startsWith("asset/") || p.startsWith("intelligence/") || p.startsWith("infiniti/signals/research/briefing") || p.startsWith("sip-");
 }
 
 const NAV_LABELS = new Map(NAV_GROUPS.flatMap(([, items]) => items));

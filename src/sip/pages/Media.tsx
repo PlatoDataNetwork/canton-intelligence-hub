@@ -205,7 +205,7 @@ const Media = () => {
             return (
               <button
                 key={t.key}
-                onClick={() => navigate(t.key === "all" ? "/media" : `/media/${keyToSlug(t.key)}`)}
+                onClick={() => navigate(`/media/${keyToSlug(t.key)}`)}
                 style={{ backgroundColor: p.bg, color: p.color, opacity: isActive ? 1 : 0.6 }}
                 className="px-3 py-1.5 rounded-full text-xs font-bold transition-opacity hover:opacity-100"
               >

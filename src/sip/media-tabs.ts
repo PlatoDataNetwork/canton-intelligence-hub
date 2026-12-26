@@ -114,3 +114,17 @@ export function channelKey(slug: string): string | null {
   const norm = slug.toLowerCase().replace(/-/g, "_");
   return TABS.some((t) => t.key === norm) ? norm : null;
 }
+
+/** The clean spelling of a channel in its address: lower case, hyphens. */
+export const channelSlug = (key: string) => key.replace(/_/g, "-");
+
+/** Page title, description and the one canonical address of a channel page, or null for a made-up channel. */
+export function channelHead(slug: string, site: string): { title: string; description: string; canonical: string } | null {
+  const tab = TABS.find((t) => t.key === channelKey(slug));
+  if (!tab) return null;
+  return {
+    title: tab.key === "all" ? "CIP Media — All channels" : `${tab.title} — CIP Media`,
+    description: tab.description,
+    canonical: `${site}/cip-media/${channelSlug(tab.key)}`,
+  };
+}
