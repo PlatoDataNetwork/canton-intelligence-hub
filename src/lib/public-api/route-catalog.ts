@@ -269,6 +269,12 @@ export const API_ROUTE_METHODS = [
     ]
   },
   {
+    "path": "/api/public/signal-publish",
+    "methods": [
+      "POST"
+    ]
+  },
+  {
     "path": "/api/public/signals",
     "methods": [
       "GET"

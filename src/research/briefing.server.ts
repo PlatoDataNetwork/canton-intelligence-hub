@@ -5,6 +5,7 @@ import { feedSlug } from "@/lib/feed-slug";
 import { hashId } from "./feed-sync.server";
 import { BRIEF_MIN, buildBriefing, gateCandidates, parseBullets, pickCandidates, sourceNameOf, type BriefCandidate } from "./briefing";
 
+import { untilAborted, type PublishRun } from "./publish-run";
 import { OWN_HOST, roomNow, storyTally, type Written } from "./story-limits.server";
 import { takeWriteTurn, writeWait } from "./write-clock.server";
 
@@ -18,7 +19,8 @@ const INSTRUCTIONS =
 
 const statusOf = (e: unknown) => { const x = e as { statusCode?: number; status?: number; cause?: { statusCode?: number } }; return x?.statusCode ?? x?.status ?? x?.cause?.statusCode; };
 
-export async function runBriefing(request: Request, opts: { resume?: boolean } = {}) {
+/* `opts.run` comes from the quarter-hour publishing step (see publish-run.ts); `request.signal` ends the wait for the AI. */
+export async function runBriefing(request: Request, opts: { resume?: boolean; run?: PublishRun } = {}) {
   const db = supabaseAdmin;
   const now = new Date();
   const { data: st } = await db.from("feed_sync_state").select("value").eq("key", "briefing").maybeSingle();
@@ -57,11 +59,12 @@ export async function runBriefing(request: Request, opts: { resume?: boolean } =
   if (!await tally.reserve(place)) return finish({ skipped: "story limits reached" });
   const giveUp: typeof finish = (result, extra) => { tally.release(place.url); return finish(result, extra); };
   if (!await takeWriteTurn(db, "feed_sync_state", "briefing", now.getTime())) return giveUp({ skipped: "interval" });
+  opts.run?.wrote();
   const prompt = cands.map((c, i) => `${i + 1}. Source: ${sourceNameOf(c)}\nTitle: ${c.title}\nDetails: ${(c.description || "").slice(0, 900)}\nURL: ${c.url}`).join("\n\n");
   let text: string;
   try {
     const { result } = createResponsesCall(request, { ...gw, model: RESEARCH_MODEL }, [{ role: "user", content: prompt }], INSTRUCTIONS);
-    text = await result.text;
+    text = await untilAborted(result.text, request.signal);
   } catch (e) {
     const code = statusOf(e);
     if (code === 402 || code === 403) return giveUp({ paused: code }, { pausedReason: `AI gateway ${code}: ${(e as Error).message}`, pausedAt: now.toISOString() });
@@ -78,10 +81,11 @@ export async function runBriefing(request: Request, opts: { resume?: boolean } =
   const item = { id: hashId("brief:" + url), url, title: brief.title, description, host: "canton.w3ai.io", source_type: "muse", project_ids: brief.projects, published_at: published,
     meta: { muse: true, kind: "briefing", generator: "canton-signals", slug, tags: ["Canton Network"], image: null, source_name: brief.sourceName, source_url: brief.sourceUrl, source_links: brief.links } };
   const article = { url, status: "ok", error: null, attempts: 1, article: { title: brief.title, description, language: "en", sourceUrl: brief.sourceUrl, publisher: brief.sourceName, statusCode: 200, publishedTime: published, modifiedTime: published, author: "Canton Signals", markdown: brief.markdown, truncated: false, rewritten: true, muse: true } };
+  if (opts.run && !opts.run.enter()) return giveUp({ skipped: "run closed" });
   const b = await db.from("feed_articles").upsert(article as never, { onConflict: "url" });
   if (b.error) return giveUp({ error: b.error.message });
   await tally.confirm({ ...place, title: brief.title });
   const a = await db.from("feed_items").upsert(item as never, { onConflict: "id" });
   if (a.error) return finish({ error: a.error.message });
-  return finish({ published: url, headlines: brief.links.length });
+  return finish({ published: url, title: brief.title, headlines: brief.links.length });
 }

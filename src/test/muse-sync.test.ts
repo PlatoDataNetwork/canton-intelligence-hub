@@ -1,6 +1,8 @@
-import { describe, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import { hashId } from "@/research/feed-sync.server";
-import { MUSE_UPSERT_CHUNK, freshMuseRows, museFingerprint, museRows, syncMuse } from "@/research/muse-sync.server";
+import { freshMuseRows, museFingerprint, museRows, syncMuse } from "@/research/muse-sync.server";
+import { WAIT_PREFIX } from "@/research/signal-queue.server";
+import { memoryDb, resetDb, table } from "./memory-db";
 
 const item = (n: number, text = `body ${n}`) => ({
   id: `m-${n}`,
@@ -16,29 +18,16 @@ const feed = (count: number, text?: (n: number) => string) => ({
   items: Array.from({ length: count }, (_, i) => item(i + 1, text ? text(i + 1) : undefined)),
 });
 
-/** Records every write and answers the "what is already stored" read. */
-function fakeDb(stored: { id: string; meta: { muse_hash?: string } }[]) {
-  const writes: { table: string; rows: { id?: string; url?: string }[] }[] = [];
-  return {
-    writes,
-    from: (table: string) => ({
-      select: () => ({ in: async (_key: string, ids: string[]) => ({ data: table === "feed_items" ? stored.filter((r) => ids.includes(r.id)).map((r) => ({ id: r.id, muse_hash: r.meta.muse_hash ?? null })) : null, error: null }) }),
-      upsert: async (rows: { id?: string; url?: string }[]) => {
-        writes.push({ table, rows });
-        return { error: null };
-      },
-    }),
-  };
-}
-
 const serve = (payload: unknown) => {
   vi.stubGlobal("fetch", vi.fn(async () => new Response(JSON.stringify(payload), { status: 200 })));
 };
 
-const storedFrom = (rows: ReturnType<typeof museRows>) =>
-  rows.map((r) => ({ id: r.item.id, meta: { muse_hash: String(r.item.meta.muse_hash) } }));
+/** Briefings that are already listed in the feed. */
+const list = (rows: ReturnType<typeof museRows>) => { for (const r of rows) table("feed_items").push({ ...r.item }); };
+const waiting = () => table("feed_sync_state").filter((r) => String(r["key"]).startsWith(WAIT_PREFIX));
 
 describe("Muse briefings", () => {
+  beforeEach(() => { resetDb(); });
   it("stores a briefing verbatim with its own source type and a ready article", () => {
     const [row] = museRows(feed(1), hashId);
     expect(row!.item.source_type).toBe("muse");
@@ -49,40 +38,39 @@ describe("Muse briefings", () => {
     expect(row!.article.article.markdown).toBe("body 1");
   });
 
-  it("writes nothing when every briefing is already stored unchanged", async () => {
-    const rows = museRows(feed(3), hashId);
-    const db = fakeDb(storedFrom(rows));
+  it("writes nothing when every briefing is already listed", async () => {
+    list(museRows(feed(3), hashId));
     serve(feed(3));
-    await expect(syncMuse(db, hashId)).resolves.toBe(0);
-    expect(db.writes).toEqual([]);
+    await expect(syncMuse(memoryDb, hashId)).resolves.toBe(0);
+    expect(waiting()).toEqual([]);
+    expect(table("feed_items")).toHaveLength(3);
   });
 
-  it("writes only the briefing that is new", async () => {
-    const stored = storedFrom(museRows(feed(2), hashId));
-    const db = fakeDb(stored);
+  it("puts only the new briefing on the waiting list, with its finished article, and lists nothing itself", async () => {
+    list(museRows(feed(2), hashId));
     serve(feed(3));
-    await expect(syncMuse(db, hashId)).resolves.toBe(1);
-    expect(db.writes.map((w) => w.table)).toEqual(["feed_items", "feed_articles"]);
-    expect(db.writes[0]!.rows.map((r) => r.id)).toEqual([hashId("muse:m-3")]);
-    expect(db.writes[1]!.rows.map((r) => r.url)).toEqual(["https://canton.w3ai.io/feed/story-3"]);
+    await expect(syncMuse(memoryDb, hashId)).resolves.toBe(1);
+    expect(waiting().map((r) => r["key"])).toEqual([WAIT_PREFIX + hashId("muse:m-3")]);
+    expect(waiting()[0]!["value"]).toMatchObject({ state: "waiting", kind: "muse", row: { id: hashId("muse:m-3"), source_type: "muse" }, article: { url: "https://canton.w3ai.io/feed/story-3", status: "ok" } });
+    expect(table("feed_items")).toHaveLength(2);
+    expect(table("feed_articles")).toHaveLength(0);
+    // Collected again before it is published: still one entry.
+    await expect(syncMuse(memoryDb, hashId)).resolves.toBe(0);
+    expect(waiting()).toHaveLength(1);
   });
 
-  it("rewrites a briefing whose text changed", async () => {
-    const stored = storedFrom(museRows(feed(1), hashId));
-    const db = fakeDb(stored);
+  it("leaves a listed briefing alone when its text changed: collecting never writes to the feed", async () => {
+    list(museRows(feed(1), hashId));
     serve(feed(1, () => "corrected body"));
-    await expect(syncMuse(db, hashId)).resolves.toBe(1);
-    expect(db.writes[0]!.rows).toHaveLength(1);
+    await expect(syncMuse(memoryDb, hashId)).resolves.toBe(0);
+    expect(waiting()).toEqual([]);
   });
 
-  it("keeps every write small by chunking a first full refresh", async () => {
-    const db = fakeDb([]);
+  it("queues a first full feed without listing any of it", async () => {
     serve(feed(60));
-    await expect(syncMuse(db, hashId)).resolves.toBe(60);
-    expect(db.writes.map((w) => w.rows.length)).toEqual([
-      MUSE_UPSERT_CHUNK, MUSE_UPSERT_CHUNK, 10,
-      MUSE_UPSERT_CHUNK, MUSE_UPSERT_CHUNK, 10,
-    ]);
+    await expect(syncMuse(memoryDb, hashId)).resolves.toBe(60);
+    expect(waiting()).toHaveLength(60);
+    expect(table("feed_items")).toHaveLength(0);
   });
 
   it("treats a different publication time or body as a different briefing", () => {

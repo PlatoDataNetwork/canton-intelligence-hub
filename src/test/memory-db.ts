@@ -13,17 +13,34 @@ export const stateOf = (key: string): Row => table("feed_sync_state").find((r) =
 
 function from(name: string) {
   const filters: ((r: Row) => boolean)[] = [];
-  let cols = "*", patch: Row | null = null, single = false, window: [number, number] | null = null, sort: [string, boolean] | null = null;
+  let cols = "*", patch: Row | null = null, remove = false, returning = false, single = false, window: [number, number] | null = null, sort: [string, boolean] | null = null;
   const run = () => {
     let hit = table(name).filter((r) => filters.every((f) => f(r)));
-    if (patch) { for (const r of hit) Object.assign(r, clone(patch)); return { data: null, error: null }; }
+    if (remove) { tables[name] = table(name).filter((r) => !hit.includes(r)); return { data: null, error: null }; }
+    if (patch) { for (const r of hit) Object.assign(r, clone(patch)); return { data: returning ? clone(hit) : null, error: null }; }
     if (sort) { const [k, asc] = sort; hit = [...hit].sort((a, b) => (String(a[k]) < String(b[k]) ? -1 : 1) * (asc ? 1 : -1)); }
     if (cols === "written:value->written") hit = hit.map((r) => ({ written: r["value"]?.written ?? null }));
+    // "key,state:value->>state": plain columns plus text values read out of a JSON column, as the database returns them.
+    else if (name === "feed_sync_state" && cols.includes("->>")) hit = hit.map((r) => Object.fromEntries(cols.split(",").map((c) => {
+      const [, alias, col, path] = c.trim().match(/^(\w+):(\w+)->>(\w+)$/) ?? [];
+      const v = alias ? r[col!]?.[path!] : r[c.trim()];
+      return [alias ?? c.trim(), alias ? (v == null ? null : String(v)) : v];
+    })));
     const data = clone(window ? hit.slice(window[0], window[1] + 1) : hit);
     return single ? { data: data[0] ?? null, error: null } : { data, error: null };
   };
   const q: Row = {
-    select: (c: string) => { cols = c; return q; },
+    select: (c: string) => { if (patch) returning = true; else cols = c; return q; },
+    like: (k: string, v: string) => { filters.push((r) => String(r[k]).startsWith(v.replace(/%$/, ""))); return q; },
+    lt: (k: string, v: string) => { filters.push((r) => r[k] != null && r[k] < v); return q; },
+    delete: () => { remove = true; return q; },
+    /** Like the database: a second row with the same key is refused. */
+    insert: async (value: Row) => {
+      const key = KEYS[name] ?? "id", rows = table(name);
+      if (rows.some((r) => r[key] === value[key])) return { error: { code: "23505", message: "duplicate key value violates unique constraint" } };
+      rows.push(clone(value));
+      return { error: null };
+    },
     eq: (k: string, v: unknown) => { filters.push((r) => r[k] === v); return q; },
     neq: (k: string, v: unknown) => { filters.push((r) => r[k] !== v); return q; },
     is: (k: string, v: unknown) => { const [col, key] = k.split("->>"); filters.push((r) => (key ? r[col!]?.[key] ?? null : r[k] ?? null) === v); return q; },
@@ -34,13 +51,15 @@ function from(name: string) {
     limit: (n: number) => { window = [0, n - 1]; return q; },
     maybeSingle: () => { single = true; return q; },
     update: (p: Row) => { patch = p; return q; },
-    upsert: async (value: Row | Row[], o: { ignoreDuplicates?: boolean } = {}) => {
-      const key = KEYS[name] ?? "id", rows = table(name);
+    // Written at once; `.select()` afterwards returns the rows that were written (only the new ones with ignoreDuplicates).
+    upsert: (value: Row | Row[], o: { ignoreDuplicates?: boolean } = {}) => {
+      const key = KEYS[name] ?? "id", rows = table(name), written: Row[] = [];
       for (const v of clone(Array.isArray(value) ? value : [value])) {
         const at = rows.findIndex((r) => r[key] === v[key]);
-        if (at < 0) rows.push(v); else if (!o.ignoreDuplicates) rows[at] = { ...rows[at], ...v };
+        if (at < 0) { rows.push(v); written.push(v); } else if (!o.ignoreDuplicates) { rows[at] = { ...rows[at], ...v }; written.push(rows[at]!); }
       }
-      return { error: null };
+      const saved = Promise.resolve({ error: null });
+      return { select: async () => ({ data: clone(written), error: null }), then: saved.then.bind(saved) };
     },
     then: (ok: (v: unknown) => unknown, no?: (e: unknown) => unknown) => Promise.resolve(run()).then(ok, no),
   };

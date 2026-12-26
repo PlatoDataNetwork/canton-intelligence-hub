@@ -1,8 +1,10 @@
-/* Scheduled Canton Signal Feed sync: rotates registry website scans and pulls
-   daily public GitHub activity for every connected account into feed_items. */
+/* Scheduled Canton Signal Feed sync: rotates registry website scans into feed_items (hidden until their article
+   is complete) and collects GitHub activity and Muse briefings into the waiting list. It never makes a GitHub or
+   Muse signal visible itself: only the quarter-hour publishing step (signal-publish.server.ts) does. */
 import sources from "./feed-sources.json";
 import { scanCantonFeed, type FeedProject } from "./feed.server";
 import { githubOwners, githubPool, isCantonRepo } from "./github-policy";
+import { GITHUB_MAX_AGE_MS, enqueueSignals, githubRank, isAutomated, type Waiting } from "./signal-queue.server";
 
 type GhOwner = { login: string; projectIds: string[] };
 type Row = { id: string; url: string; title: string; description: string; host: string; source_type: string; project_ids: string[]; published_at: string | null; meta: Record<string, unknown> };
@@ -32,7 +34,18 @@ export function dueOwners(owners: GhOwner[], synced: Record<string, string>, now
     .slice(0, limit);
 }
 
-type GhEvent = { id: string; type: string; created_at: string; repo: { name: string }; payload: any };
+type GhEvent = { id: string; type: string; created_at: string; actor?: { login?: string }; repo: { name: string }; payload: any };
+/** Time kept at the end of a run for the waiting-list reads and its one write. */
+export const QUEUE_SAVE_MS = 900;
+
+/** A GitHub event as a waiting signal, or null when it is not one: another kind of event, a repository unrelated to
+    Canton, a bot or an automated dependency update, or activity older than 24 hours. */
+export function githubWaiting(e: GhEvent, owner: GhOwner, now = Date.now()): Waiting | null {
+  const rank = githubRank(e);
+  if (rank === null || isAutomated(e) || !(now - Date.parse(e.created_at) <= GITHUB_MAX_AGE_MS)) return null;
+  const row = eventToRow(e, owner);
+  return row && row.url && row.title ? { kind: "github", rank, at: new Date(e.created_at).toISOString(), repo: e.repo.name.toLowerCase(), row } : null;
+}
 export function eventToRow(e: GhEvent, owner: GhOwner): Row | null {
   const repo = e.repo?.name; if (!repo || !isCantonRepo(repo)) return null;
   const base = { host: "github.com", source_type: "github", project_ids: owner.projectIds, published_at: e.created_at, meta: { repo, event: e.type, login: owner.login } };
@@ -114,20 +127,21 @@ export async function runFeedSync() {
       // 2. GitHub contributions: each connected account about hourly.
       const synced = { ...(state.ghSynced ?? {}) };
       // Accounts are fetched in parallel so every account refreshes about hourly.
-      const due = left() > 600 ? dueOwners(OWNERS, synced, now, GITHUB_OWNERS_PER_RUN) : [];
-      const timeout = Math.max(300, Math.min(1800, left() - 900));
+      const due = left() > QUEUE_SAVE_MS + 600 ? dueOwners(OWNERS, synced, now, GITHUB_OWNERS_PER_RUN) : [];
+      // Every request ends by the same moment, however late in the run it starts, so the waiting list is always saved in time.
+      const readsEnd = started + RUN_BUDGET_MS - QUEUE_SAVE_MS;
       const results = await githubPool(due, async (owner) => {
-        try { return { owner, events: await githubEvents(owner.login, timeout) }; } catch { return { owner, events: null }; }
-      }, started + RUN_BUDGET_MS - 300);
-      const rows: Row[] = [];
+        try { return { owner, events: await githubEvents(owner.login, Math.max(250, Math.min(1800, readsEnd - Date.now()))) }; } catch { return { owner, events: null }; }
+      }, readsEnd);
+      const found: Waiting[] = [];
       for (const { owner, events } of results) {
         if (events === null) { report.errors++; continue; }
-        rows.push(...events.map((e) => eventToRow(e, owner)).filter((r): r is Row => !!r && !!r.url && !!r.title));
+        found.push(...events.map((e) => githubWaiting(e, owner, now)).filter((w): w is Waiting => !!w));
         synced[owner.login] = new Date().toISOString(); report.owners++;
       }
-      const unique = [...new Map(rows.map((r) => [r.id, r])).values()];
-      if (unique.length) { const { error } = await db.from("feed_items").upsert(unique as never, { onConflict: "id" }); if (error) throw error; }
-      report.github = unique.length;
+      // Collected activity waits for the publishing step; nothing is written to feed_items here. The accounts count
+      // as read only once their activity is safely on the list, so a failed save is collected again next time.
+      report.github = await enqueueSignals(db, found, now);
       state.ghSynced = synced;
     }
     state.phase = phase;

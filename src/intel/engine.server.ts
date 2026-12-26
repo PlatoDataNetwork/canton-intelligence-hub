@@ -10,6 +10,7 @@ export const FULL_COVERAGE = new Set(["hypernative"]);
 import { deliverMissingArticles } from "./feed-delivery.server";
 import type { Candidate, GateStory } from "@/research/story-gate";
 import { pickWithinLimits, roomNow, storyTally } from "@/research/story-limits.server";
+import { untilAborted, type PublishRun } from "@/research/publish-run";
 import { judgeSignal } from "@/research/story-select";
 import { takeWriteTurn, writeWait } from "@/research/write-clock.server";
 import { companiesNamedIn } from "@/site/story-gate-site";
@@ -143,7 +144,9 @@ const reject = (ids: string[]) => db.from("intel_items").update({ status: "rejec
 
 /** Writes at most one story: the strongest queued item that passes the gate, within the hour's, day's and publisher's
     limits shared with the rewrite and briefing jobs. Off-topic items are rejected in plain code, before any page read or AI call. */
-export async function processItems(request: Request, opts: { resume?: boolean } = {}) {
+/* `opts.run` comes from the quarter-hour publishing step: it is told about the AI call and can close the run, after
+   which nothing more is saved. `request.signal` ends the wait for the AI. */
+export async function processItems(request: Request, opts: { resume?: boolean; run?: PublishRun } = {}) {
   const now = new Date();
   const { data: st } = await db.from("feed_sync_state").select("value").eq("key", "intel-process").maybeSingle();
   const state = (st?.value ?? {}) as { lockUntil?: number; pausedReason?: string; written?: unknown; failed?: Record<string, string> };
@@ -165,10 +168,11 @@ export async function processItems(request: Request, opts: { resume?: boolean } 
   if (retry) {
     const { data: saved } = await db.from("intel_articles").select("slug,title,summary,body,category,verification,impact,entities,sources,published_at").eq("slug", retry.article_slug).eq("status", "published").maybeSingle();
     if (saved?.body?.trim()) {
+      if (opts.run && !opts.run.enter()) return done({ skipped: "run closed" });
       try { await publishToFeed(saved); }
       catch { return done({ error: "Feed delivery failed; saved article remains queued." }); }
       await db.from("intel_items").update({ status: "used", relevance: "relevant" }).eq("id", retry.id);
-      return done({ published: 1, recovered: true });
+      return done({ published: 1, recovered: true, article: { title: saved.title, url: `https://canton.w3ai.io/signals-v2/${saved.slug}` } });
     }
   }
   // The gate, before any page is read or AI call is made. Hypernative is covered in full but counts in the limits.
@@ -217,6 +221,7 @@ export async function processItems(request: Request, opts: { resume?: boolean } 
     return done(r, extra);
   };
   if (!await takeWriteTurn(db, "feed_sync_state", "intel", now.getTime())) return giveUp({ skipped: "interval" });
+  opts.run?.wrote();
   const prompt = items.map((it: any, i: number) => {
     const o = originals[i];
     const full = o && o.text.length > (it.summary || "").length + 200 ? `\nOriginal article:\n${o.text}` : "";
@@ -228,7 +233,8 @@ export async function processItems(request: Request, opts: { resume?: boolean } 
   let out: AiOut[] = [];
   try {
     const { result } = createResponsesCall(request, { ...gw, model: RESEARCH_MODEL }, [{ role: "user", content: prompt }], INSTRUCTIONS);
-    const text = await result.text;
+    // The run's own deadline ends the wait, so a slow answer can never be saved after the run has moved on.
+    const text = await untilAborted(result.text, request.signal);
     out = (JSON.parse(text.slice(text.indexOf("{"), text.lastIndexOf("}") + 1)) as { items: AiOut[] }).items ?? [];
   } catch (e) {
     const code = statusOf(e);
@@ -240,7 +246,7 @@ export async function processItems(request: Request, opts: { resume?: boolean } 
   // (P0) source is "Official source" whatever they say, so nothing is read for it.
   const needsRecent = (items as any[]).some((it) => (it.intel_sources?.priority ?? "P1") !== "P0");
   const { data: recent } = needsRecent ? await db.from("intel_items").select("id,title,source_id,url,published_at,intel_sources(name)").gte("first_detected_at", since).limit(2000) : { data: [] };
-  let published = 0, review = 0, rejected = offTopic.length;
+  let published = 0, review = 0, rejected = offTopic.length, article: { title: string; url: string } | undefined;
   for (const [i, it] of (items as any[]).entries()) {
     const o = out.find((x) => x.n === i + 1);
     if (o?.body) o.body = capWords(limitBodyLinks(o.body, cited[i] ?? [], it.url), BRIEFING_MAX_WORDS);
@@ -255,6 +261,7 @@ export async function processItems(request: Request, opts: { resume?: boolean } 
     const sources = [{ name: it.intel_sources?.name, url: it.url, published_at: sourceDate }, ...support.map((r: any) => ({ name: r.intel_sources?.name, url: r.url, published_at: r.published_at }))];
     const slug = feedSlug(o.headline);
     const status = needsReview(impact, v) ? "review" : "published";
+    if (opts.run && !opts.run.enter(status === "published")) return giveUp({ skipped: "run closed" });
     if (it.source_id === "hypernative") await db.from("intel_items").update({ published_at: articleDates[i] }).eq("id", it.id);
     const { error } = await db.from("intel_articles").upsert({ slug, title: o.headline, summary: o.summary ?? "", body: o.body, category, verification: v, impact, entities: (o.entities ?? []).slice(0, 12), sources, item_ids: [it.id, ...support.map((r: any) => r.id)], status, published_at: articleDates[i]!, updated_at: now.toISOString() }, { onConflict: "slug", ignoreDuplicates: true });
     if (error) return giveUp({ error: "Article save failed; source retained for retry." });
@@ -270,9 +277,9 @@ export async function processItems(request: Request, opts: { resume?: boolean } 
       }
     }
     await db.from("intel_items").update({ status: "used", relevance: "relevant", article_slug: slug }).eq("id", it.id);
-    status === "review" ? review++ : published++;
+    if (status === "review") review++; else { published++; article = { title: o.headline, url: `https://canton.w3ai.io/signals-v2/${slug}` }; }
   }
-  return done({ published, review, rejected, ...gated });
+  return done({ published, review, rejected, ...gated, ...(article ? { article } : {}) });
 }
 
 type FeedArticle = { slug: string; title: string; summary: string; body: string; category: string; verification: string; impact: string; entities: string[]; sources: { name?: string; url: string; published_at?: string | null }[]; published_at: string };

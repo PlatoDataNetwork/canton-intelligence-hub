@@ -153,6 +153,7 @@ import { Route as ApiPublicRegistrySyncRouteImport } from './routes/api/public/r
 import { Route as ApiPublicResearchRouteImport } from './routes/api/public/research'
 import { Route as ApiPublicResearchSearchRouteImport } from './routes/api/public/research-search'
 import { Route as ApiPublicResearchSuggestRouteImport } from './routes/api/public/research-suggest'
+import { Route as ApiPublicSignalPublishRouteImport } from './routes/api/public/signal-publish'
 import { Route as ApiPublicSignalsRouteImport } from './routes/api/public/signals'
 import { Route as ApiPublicSiteCaptureRouteImport } from './routes/api/public/site-capture'
 import { Route as ApiPublicSiteCaptureImageRouteImport } from './routes/api/public/site-capture-image'
@@ -941,6 +942,11 @@ const ApiPublicResearchSuggestRoute =
     path: '/api/public/research-suggest',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiPublicSignalPublishRoute = ApiPublicSignalPublishRouteImport.update({
+  id: '/api/public/signal-publish',
+  path: '/api/public/signal-publish',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicSignalsRoute = ApiPublicSignalsRouteImport.update({
   id: '/api/public/signals',
   path: '/api/public/signals',
@@ -1338,6 +1344,7 @@ export interface FileRoutesByFullPath {
   '/api/public/research': typeof ApiPublicResearchRoute
   '/api/public/research-search': typeof ApiPublicResearchSearchRoute
   '/api/public/research-suggest': typeof ApiPublicResearchSuggestRoute
+  '/api/public/signal-publish': typeof ApiPublicSignalPublishRoute
   '/api/public/signals': typeof ApiPublicSignalsRoute
   '/api/public/site-capture': typeof ApiPublicSiteCaptureRoute
   '/api/public/site-capture-image': typeof ApiPublicSiteCaptureImageRoute
@@ -1529,6 +1536,7 @@ export interface FileRoutesByTo {
   '/api/public/research': typeof ApiPublicResearchRoute
   '/api/public/research-search': typeof ApiPublicResearchSearchRoute
   '/api/public/research-suggest': typeof ApiPublicResearchSuggestRoute
+  '/api/public/signal-publish': typeof ApiPublicSignalPublishRoute
   '/api/public/signals': typeof ApiPublicSignalsRoute
   '/api/public/site-capture': typeof ApiPublicSiteCaptureRoute
   '/api/public/site-capture-image': typeof ApiPublicSiteCaptureImageRoute
@@ -1724,6 +1732,7 @@ export interface FileRoutesById {
   '/api/public/research': typeof ApiPublicResearchRoute
   '/api/public/research-search': typeof ApiPublicResearchSearchRoute
   '/api/public/research-suggest': typeof ApiPublicResearchSuggestRoute
+  '/api/public/signal-publish': typeof ApiPublicSignalPublishRoute
   '/api/public/signals': typeof ApiPublicSignalsRoute
   '/api/public/site-capture': typeof ApiPublicSiteCaptureRoute
   '/api/public/site-capture-image': typeof ApiPublicSiteCaptureImageRoute
@@ -1919,6 +1928,7 @@ export interface FileRouteTypes {
     | '/api/public/research'
     | '/api/public/research-search'
     | '/api/public/research-suggest'
+    | '/api/public/signal-publish'
     | '/api/public/signals'
     | '/api/public/site-capture'
     | '/api/public/site-capture-image'
@@ -2110,6 +2120,7 @@ export interface FileRouteTypes {
     | '/api/public/research'
     | '/api/public/research-search'
     | '/api/public/research-suggest'
+    | '/api/public/signal-publish'
     | '/api/public/signals'
     | '/api/public/site-capture'
     | '/api/public/site-capture-image'
@@ -2304,6 +2315,7 @@ export interface FileRouteTypes {
     | '/api/public/research'
     | '/api/public/research-search'
     | '/api/public/research-suggest'
+    | '/api/public/signal-publish'
     | '/api/public/signals'
     | '/api/public/site-capture'
     | '/api/public/site-capture-image'
@@ -2443,6 +2455,7 @@ export interface RootRouteChildren {
   ApiPublicResearchRoute: typeof ApiPublicResearchRoute
   ApiPublicResearchSearchRoute: typeof ApiPublicResearchSearchRoute
   ApiPublicResearchSuggestRoute: typeof ApiPublicResearchSuggestRoute
+  ApiPublicSignalPublishRoute: typeof ApiPublicSignalPublishRoute
   ApiPublicSignalsRoute: typeof ApiPublicSignalsRoute
   ApiPublicSiteCaptureRoute: typeof ApiPublicSiteCaptureRoute
   ApiPublicSiteCaptureImageRoute: typeof ApiPublicSiteCaptureImageRoute
@@ -3500,6 +3513,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicResearchSuggestRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/signal-publish': {
+      id: '/api/public/signal-publish'
+      path: '/api/public/signal-publish'
+      fullPath: '/api/public/signal-publish'
+      preLoaderRoute: typeof ApiPublicSignalPublishRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/signals': {
       id: '/api/public/signals'
       path: '/api/public/signals'
@@ -4091,6 +4111,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicResearchRoute: ApiPublicResearchRoute,
   ApiPublicResearchSearchRoute: ApiPublicResearchSearchRoute,
   ApiPublicResearchSuggestRoute: ApiPublicResearchSuggestRoute,
+  ApiPublicSignalPublishRoute: ApiPublicSignalPublishRoute,
   ApiPublicSignalsRoute: ApiPublicSignalsRoute,
   ApiPublicSiteCaptureRoute: ApiPublicSiteCaptureRoute,
   ApiPublicSiteCaptureImageRoute: ApiPublicSiteCaptureImageRoute,

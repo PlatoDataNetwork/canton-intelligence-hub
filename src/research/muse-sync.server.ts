@@ -1,10 +1,8 @@
-/* Muse briefings: pulled verbatim from the Muse GitHub repo's JSON Feed and stored
-   in feed_items + feed_articles (status ok) so they are never AI-rewritten.
-   Only items that are new or whose text changed are written, so a routine run
-   costs a few kilobytes instead of the whole feed. */
+/* Muse briefings: pulled verbatim from the Muse GitHub repo's JSON Feed, never AI-rewritten. Collecting puts the new
+   ones on the waiting list (signal-queue.server.ts); they reach feed_items + feed_articles (status ok) only when the
+   quarter-hour publishing step lists one. Only briefings not seen before are written. */
 export const MUSE_FEED_URL = "https://raw.githubusercontent.com/PlatoDataNetwork/canton-infiniti-feed/main/feed.json";
 export const MUSE_REPO = "https://github.com/PlatoDataNetwork/canton-infiniti-feed";
-export const MUSE_UPSERT_CHUNK = 25;
 
 type MuseLink = { source?: string; url?: string };
 type MuseItem = { id?: string; slug?: string; url?: string; title?: string; content_text?: string; body?: string; date_published?: string; published?: string; date_modified?: string; tags?: string[]; image?: string | null; image_url?: string | null; kind?: string; authors?: { name?: string }[]; source?: string; publisher?: string; source_url?: string; original_url?: string; external_url?: string; links?: MuseLink[]; source_links?: MuseLink[] };
@@ -36,29 +34,14 @@ export function freshMuseRows(rows: ReturnType<typeof museRows>, stored: Map<str
   return rows.filter((r) => stored.get(r.item.id) !== r.item.meta.muse_hash);
 }
 
-async function upsertChunked(db: any, table: string, rows: any[], onConflict: string, chunk = MUSE_UPSERT_CHUNK) {
-  for (let i = 0; i < rows.length; i += chunk) {
-    const { error } = await db.from(table).upsert(rows.slice(i, i + chunk), { onConflict });
-    if (error) throw error;
-  }
-}
-
+/** Collects new Muse briefings into the waiting list; the quarter-hour publishing step lists them, one at a time,
+    as these same rows. A briefing that is already listed, waiting or released is left alone. Returns how many were new. */
 export async function syncMuse(db: any, hashId: (s: string) => string, timeoutMs = 15_000) {
   const res = await fetch(MUSE_FEED_URL + "?t=" + Date.now(), { headers: { "User-Agent": "canton-signal-feed" }, signal: AbortSignal.timeout(timeoutMs) });
   if (!res.ok) throw new Error(`Muse feed [${res.status}]`);
   const rows = museRows(await res.json(), hashId);
   if (!rows.length) return 0;
-  // Only the fingerprints of the briefings in this feed are read, never every stored briefing.
-  const known = new Map<string, string>();
-  const ids = rows.map((r) => r.item.id);
-  for (let i = 0; i < ids.length; i += 100) {
-    const { data: stored, error: readError } = await db.from("feed_items").select("id, muse_hash:meta->>muse_hash").in("id", ids.slice(i, i + 100));
-    if (readError) throw readError;
-    for (const r of (stored ?? []) as { id: string; muse_hash?: string | null }[]) known.set(r.id, String(r.muse_hash ?? ""));
-  }
-  const fresh = freshMuseRows(rows, known);
-  if (!fresh.length) return 0;
-  await upsertChunked(db, "feed_articles", fresh.map((r) => r.article), "url");
-  await upsertChunked(db, "feed_items", fresh.map((r) => r.item), "id");
-  return fresh.length;
+  const { enqueueSignals } = await import("./signal-queue.server");
+  const now = Date.now();
+  return enqueueSignals(db, rows.map((r) => ({ kind: "muse" as const, rank: 0, at: r.item.published_at ?? new Date(now).toISOString(), row: r.item, article: r.article })), now);
 }
