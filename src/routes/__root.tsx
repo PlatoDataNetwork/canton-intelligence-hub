@@ -123,7 +123,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     scripts: [
       { type: "application/ld+json", children: JSON.stringify(SITE_SCHEMA) },
       { defer: true, src: "https://zephyr.w3ai.io/analytics/tracker.js", "data-site-id": "wa_68d1fe5f92f7" },
-      { async: true, src: "https://www.googletagmanager.com/gtm.js?id=GTM-KN58V8VP" },
+      // Google Tag Manager on the w3ai.io hosts only, so localhost and preview builds never reach Analytics.
+      { children: "if(/(^|\\.)w3ai\\.io$/.test(location.hostname)){var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtm.js?id=GTM-KN58V8VP';document.head.appendChild(s)}" },
       {
         children:
           "window.dataLayer = window.dataLayer || [];\nfunction gtag(){dataLayer.push(arguments);}\ngtag('js', new Date());",
@@ -164,18 +165,18 @@ const SITE_SCHEMA = {
     },
   ],
 };
-/** Pages that publish their own canonical link in head(). */
-const OWN_CANONICAL = (path: string) => path === "/videos" || path === "/video" || path === "/media" || path.startsWith("/video/") || path === "/deepdive" || path === "/network/analytics";
 
 function RootShell({ children }: { children: ReactNode }) {
   const { pathname } = useLocation();
   const clean = pathname.replace(/\/+$/, "") || "/";
+  // A page that sets its own canonical in head() keeps it; every other page gets one here, never both.
+  const ownCanonical = useMatches({ select: (ms) => ms.some((m) => (m.links as ({ rel?: string } | undefined)[] | undefined)?.some((l) => l?.rel === "canonical")) });
   return (
     <html lang="en">
       <head>
         <script dangerouslySetInnerHTML={{ __html: ASSET_HEAL }} />
         <HeadContent />
-        {!OWN_CANONICAL(clean) && <link rel="canonical" href={SITE_URL + (clean === "/" ? "/" : clean)} />}
+        {!ownCanonical && <link rel="canonical" href={SITE_URL + (clean === "/" ? "/" : clean)} />}
         {/* Language versions of this page; empty until a language is enabled in site-locales.ts. */}
         {alternatesOf(splitLocale(clean, pageLocales()).path, pageLocales()).map((a) => <link key={a.hreflang} rel="alternate" hrefLang={a.hreflang} href={SITE_URL + (a.path === "/" ? "/" : a.path)} />)}
       </head>

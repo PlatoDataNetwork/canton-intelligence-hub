@@ -13,5 +13,5 @@ export const getFeedStoryShare = createServerFn({ method: "GET" })
     if (!title) return null;
     const meta = (r.item.meta ?? {}) as Record<string, unknown>;
     const image = typeof meta["image"] === "string" ? (meta["image"] as string) : null;
-    return { title, summary: socialSummary(r.item.description), image };
+    return { title, summary: socialSummary(r.item.description), image, sourceType: r.item.source_type };
   });

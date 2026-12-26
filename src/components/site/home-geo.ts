@@ -1,5 +1,7 @@
 export const HOME_URL = "https://canton.w3ai.io/";
 export const HOME_TITLE = "Canton Signals";
+/** <title> of the home page: the brand first, then what the site is. */
+export const HOME_PAGE_TITLE = "Canton Signals — Canton Network Registry & Intelligence";
 export const HOME_DESCRIPTION = "Open Source Intelligence across the Canton Ecosystem. Full Privacy. Free Forever.";
 export const HOME_MODIFIED = "2026-12-06";
 
