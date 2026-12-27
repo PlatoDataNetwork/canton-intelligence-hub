@@ -55,6 +55,7 @@
     "@tanstack/router-plugin": "1.168.42",
     "@types/turndown": "^5.0.6",
     "@vercel/analytics": "^2.0.1",
+    "@vercel/speed-insights": "^2",
     "ai": "^7.0.166",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",

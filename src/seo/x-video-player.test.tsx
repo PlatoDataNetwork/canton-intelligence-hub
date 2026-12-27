@@ -18,14 +18,20 @@ async function start() {
   await act(async () => { await vi.advanceTimersByTimeAsync(1); });
   return X_VIDEO_IDS.map((id) => within(screen.getByRole("region", { name: `X video post results ${id}` })));
 }
-it("loads only on Play, waits 30 seconds, keeps preview and retries", async () => {
-  create.mockImplementation(() => new Promise(() => {}));
+it("loads only on Play with a visible container, waits 30 seconds and retries", async () => {
+  create.mockImplementation((_id: string, box: HTMLElement) => {
+    expect(box).toBeVisible();
+    expect(box).not.toHaveAttribute("hidden");
+    expect(box.parentElement).toBeVisible();
+    expect(box.parentElement).not.toHaveAttribute("hidden");
+    return new Promise(() => {});
+  });
   const posts = await start();
   expect(mocks.load).not.toHaveBeenCalled();
   fireEvent.click(posts[0]!.getByRole("button", { name: "Play video" }));
   await act(async () => {});
-  expect(posts[0]!.getByText("Loading X's player")).toBeVisible();
-  expect(posts[0]!.getByAltText("Video preview")).toBeVisible();
+  expect(posts[0]!.getByRole("status")).toHaveTextContent("Loading video from X");
+  expect(posts[0]!.queryByAltText("Video preview")).toBeNull();
   await act(async () => { await vi.advanceTimersByTimeAsync(29_999); });
   expect(posts[0]!.queryByText("This video could not be played here.")).toBeNull();
   await act(async () => { await vi.advanceTimersByTimeAsync(1); });

@@ -52,9 +52,10 @@ function PostCard({ url, data, first, active, onPlay }: { url: string; data: XVi
   const preview = xImageUrl(media?.previewUrl), avatar = xImageUrl(author?.avatar);
   const ratio = media?.width && media.height ? media.width / media.height : undefined;
   const openOnX = <a href={url} target="_blank" rel="noreferrer">Open post on X</a>;
-  const play = () => { onPlay(); setAttempt((n) => n + 1); };
+  const loading = active && (status === "idle" || status === "loading");
+  const play = () => { setStatus("loading"); onPlay(); setAttempt((n) => n + 1); };
   return <div className="xv-player-slot">
-    <div ref={target} className="xv-embed" hidden={status !== "ready" || !active} />
+    {active && status !== "failed" ? <div ref={target} className="xv-embed" /> : null}
     <article className="xv-card" hidden={active && status === "ready"}>
     {author && <div className="xv-head">
       <a className="xv-author" href={`https://x.com/${author.username}`} target="_blank" rel="noreferrer">
@@ -65,9 +66,9 @@ function PostCard({ url, data, first, active, onPlay }: { url: string; data: XVi
     </div>}
     {data?.text && <p className="xv-text">{xPostParts(data.text, Boolean(media)).map((part, i) => part.href ? <a key={i} href={part.href} target="_blank" rel="noreferrer nofollow">{part.text}</a> : part.text)}</p>}
     {preview && media ? <div className="xv-media" style={ratio ? { ["--xv-ratio" as string]: String(ratio) } : undefined}>
-      <img src={xImageSized(preview, "small")} srcSet={`${xImageSized(preview, "small")} 680w, ${xImageSized(preview, "medium")} 1200w`} sizes="(max-width: 900px) 100vw, 640px" alt="Video preview" width={media.width ?? 1280} height={media.height ?? 720} loading={first ? "eager" : "lazy"} fetchPriority={first ? "high" : "auto"} decoding="async" />
+      {!loading && <img src={xImageSized(preview, "small")} srcSet={`${xImageSized(preview, "small")} 680w, ${xImageSized(preview, "medium")} 1200w`} sizes="(max-width: 900px) 100vw, 640px" alt="Video preview" width={media.width ?? 1280} height={media.height ?? 720} loading={first ? "eager" : "lazy"} fetchPriority={first ? "high" : "auto"} decoding="async" />}
       {active && status === "failed" ? <div className="xv-note xv-overlay" role="alert"><span>This video could not be played here.</span>{openOnX}<Button variant="outline" onClick={play}>Try again</Button></div>
-        : active && status === "loading" ? <div className="xv-note xv-overlay" role="status"><RefreshCw className="animate-spin" aria-hidden="true" /><span>Loading X's player</span>{openOnX}</div>
+        : loading ? <div className="xv-note" role="status"><RefreshCw className="animate-spin" aria-hidden="true" /><span>Loading video from X</span>{openOnX}</div>
         : <><button type="button" className="xv-play" aria-label="Play video" onClick={play}><span><Play aria-hidden="true" /></span></button>
           {media.durationMs ? <span className="xv-duration">{xDuration(media.durationMs)}</span> : null}</>}
     </div> : <div className="xv-media xv-plain"><div className="xv-note"><span>{data?.fetchedAt ? "The video preview is not available yet." : "The post could not be loaded here."}</span>{openOnX}</div></div>}

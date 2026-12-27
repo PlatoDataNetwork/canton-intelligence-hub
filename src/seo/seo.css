@@ -40,10 +40,11 @@
 .xv-note{display:grid;place-content:center;gap:8px;justify-items:center;text-align:center;padding:16px;height:100%;color:var(--ink2);font-size:13px}
 .xv-note a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 .xv-overlay{position:absolute;inset:0;height:auto;background:color-mix(in srgb,var(--panel) 88%,transparent)}
-.xv-player-slot,.xv-embed{min-width:0;max-width:100%}
-.xv-embed{display:flex;justify-content:center;overflow:hidden}
+.xv-player-slot{min-width:0;max-width:100%}
+.xv-embed{display:flex;justify-content:center;width:100%;max-width:550px;min-height:250px;margin-inline:auto;overflow:hidden}
+.xv-embed>div{width:100%;min-width:0}
 .xv-embed iframe{max-width:100%!important}
-.xv-embed[hidden],.xv-card[hidden]{display:none}
+.xv-card[hidden]{display:none}
 .xv-plain{aspect-ratio:auto;width:100%;min-height:120px}
 .xv-skel{background:var(--panel2);border-radius:6px}
 .xv-skel-line{height:12px}

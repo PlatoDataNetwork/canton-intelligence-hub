@@ -2,6 +2,7 @@ import { TopProgress } from "@/components/TopProgress";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
+  ClientOnly,
   Link,
   createRootRouteWithContext,
   useRouter,
@@ -27,6 +28,7 @@ import { alternatesOf, pageLocales, splitLocale } from "@/lib/site-locales";
 import { defaultCanonical, suppliesCanonical, isNotFoundPage, isNotFoundOrErrorPage } from "@/lib/canonical";
 import { CompanyAnalyticsTracker } from "@/company-analytics/CompanyAnalyticsTracking";
 import { Analytics } from "@vercel/analytics/react";
+import { SpeedInsights } from "@vercel/speed-insights/react";
 
 function NotFoundComponent() {
   return (
@@ -197,6 +199,7 @@ function RootShell({ children }: { children: ReactNode }) {
         {/* Vercel Web Analytics. The dashboard toggle alone collects nothing on this
             framework -- the page has to load the script, which this does. */}
         <Analytics />
+        <ClientOnly><SpeedInsights /></ClientOnly>
         <Scripts />
       </body>
     </html>
