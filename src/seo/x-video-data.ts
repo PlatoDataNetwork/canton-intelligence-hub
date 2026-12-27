@@ -1,5 +1,5 @@
 export const X_VIDEO_ID = "2136524866698293428";
-export const X_VIDEO_IDS = ["2136915600178061381", X_VIDEO_ID] as const;
+export const X_VIDEO_IDS = ["2136915600178061381", "2136790390917193815", X_VIDEO_ID] as const;
 export type XVideoId = (typeof X_VIDEO_IDS)[number];
 export const isXVideoId = (id: string): id is XVideoId => X_VIDEO_IDS.some((allowed) => allowed === id);
 export const X_VIDEO_URL = `https://x.com/cantonsignals/status/${X_VIDEO_ID}`;

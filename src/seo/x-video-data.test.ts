@@ -1,5 +1,5 @@
 import { expect, it, vi } from "vitest";
-import { publicXVideo, X_VIDEO_ID, isXVideoId } from "./x-video-data";
+import { publicXVideo, X_VIDEO_ID, X_VIDEO_IDS, isXVideoId } from "./x-video-data";
 import { fetchXVideo } from "./x-video.server";
 const payload = () => ({ data: { id: X_VIDEO_ID, author_id: "1", text: "The video", public_metrics: { like_count: 0, impression_count: 120, retweet_count: 4 }, non_public_metrics: { url_link_clicks: 90 }, promoted_metrics: { impression_count: 800 } }, includes: { users: [{ id: "1", username: "CantonSignals", protected: false }], media: [{ type: "video", public_metrics: { view_count: 45 } }] } });
 it("returns only public post counts and public video views, including real zeros", () => {
@@ -34,8 +34,14 @@ it("reads the additional CantonSignals post without mixing the original post's c
   expect(() => publicXVideo(p)).toThrow();
 });
 
-it("allows only the two configured public post IDs", () => {
+it("allows only the three configured public post IDs", () => {
   expect(isXVideoId("2136915600178061381")).toBe(true);
+  expect(isXVideoId("2136790390917193815")).toBe(true);
   expect(isXVideoId(X_VIDEO_ID)).toBe(true);
   expect(isXVideoId("unrelated")).toBe(false);
+});
+it("places the new video immediately below the top post", () => {
+  expect(X_VIDEO_IDS).toEqual(["2136915600178061381", "2136790390917193815", X_VIDEO_ID]);
+  const p = payload(); p.data.id = "2136790390917193815";
+  expect(publicXVideo(p, "2136790390917193815").metrics.impressions).toBe(120);
 });
