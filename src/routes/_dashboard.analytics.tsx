@@ -1,12 +1,16 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, redirect } from "@tanstack/react-router";
 import { SeoPage } from "@/seo/SeoPage";
-import { analyticsSearchSchema } from "@/seo/analytics-tabs";
+import { analyticsMovedTab, analyticsSearchSchema } from "@/seo/analytics-tabs";
 
 const T = "Canton Signals. Open Source Intelligence. Network Analytics.";
 const D = "Canton Signals. Open Source Intelligence. Network Analytics.";
 const URL = "https://canton.w3ai.io/analytics";
 export const Route = createFileRoute("/_dashboard/analytics")({
   validateSearch: analyticsSearchSchema,
+  beforeLoad: ({ search }) => {
+    const moved = analyticsMovedTab(search.tab);
+    if (moved) throw redirect({ ...moved, statusCode: 301 });
+  },
   head: () => ({
     meta: [
       { title: T },

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ANALYTICS_TABS, analyticsSearchSchema, analyticsTabFromSlug, analyticsTabSlug } from "./analytics-tabs";
+import { ANALYTICS_TABS, analyticsMovedTab, analyticsSearchSchema, analyticsTabFromSlug, analyticsTabSlug } from "./analytics-tabs";
 
 describe("shareable Analytics tabs", () => {
   it.each(ANALYTICS_TABS)("restores %s from its shareable URL", (tab) => {
@@ -12,5 +12,12 @@ describe("shareable Analytics tabs", () => {
   it("defaults absent or unknown tabs to Overview", () => {
     expect(analyticsTabFromSlug(analyticsSearchSchema.parse({}).tab)).toBe("Overview");
     expect(analyticsTabFromSlug("unknown")).toBe("Overview");
+  });
+  it("no longer lists Video, and sends its old link to X Data", () => {
+    expect(ANALYTICS_TABS).not.toContain("Video");
+    expect(analyticsMovedTab("video")).toEqual({ to: "/x-data", search: { tab: "video" } });
+    expect(analyticsMovedTab("Video")).toEqual({ to: "/x-data", search: { tab: "video" } });
+    expect(analyticsMovedTab("geo")).toBeNull();
+    expect(analyticsMovedTab(undefined)).toBeNull();
   });
 });

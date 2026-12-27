@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { useQueryClient, useSuspenseQuery, queryOptions } from "@tanstack/react-query";
 import { getXData, refreshXData } from "./x-data.functions";
 import { engagement, summarize, totalAccountPosts } from "./x-data";
@@ -44,7 +44,7 @@ function ActivityChart({ posts, metric }: { posts: AccountPost[]; metric: "impre
     <text x="42" y="212">{days[0]?.[0]}</text><text x="958" y="212" textAnchor="end">{days.at(-1)?.[0]}</text>
   </svg>;
 }
-export function XDataPage() {
+export function XDataPage({ tabs }: { tabs?: ReactNode } = {}) {
   const { data } = useSuspenseQuery(xDataQuery);
   const qc = useQueryClient();
   const [busy, setBusy] = useState(false);
@@ -74,6 +74,7 @@ export function XDataPage() {
       </div>
       <button type="button" className="page-pin-btn xd-refresh-button" disabled={busy} onClick={async () => { setBusy(true); setError(null); try { qc.setQueryData(xDataQuery.queryKey, await refreshXData()); } catch { setError("Refresh failed. The previous snapshot is still available."); } finally { setBusy(false); } }}><RefreshCw className={busy ? "animate-spin" : ""} />{busy ? "Refreshing…" : "Refresh data"}</button>
     </PageHeader>
+    {tabs}
     <div className="xd-workspace">
       {error && <p role="alert" className="xd-subtle mb-4">{error}</p>}
       <nav className="xd-accounts" aria-label="X accounts">

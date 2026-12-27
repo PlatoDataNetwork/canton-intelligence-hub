@@ -13,7 +13,6 @@ import "./seo.css";
 import { PageHeader } from "@/components/site/PageHeader";
 import { Button } from "@/components/ui/button";
 import { RefreshCw, ArrowRight } from "lucide-react";
-import { VideoCampaigns } from "./VideoCampaigns";
 import { TrafficSeries } from "./TrafficSeries";
 import { AnalyticsChart } from "./AnalyticsChart";
 import { WebAudit } from "./WebAudit";
@@ -80,7 +79,7 @@ export function SeoPage() {
       {TABS.map((t) => <Button variant="ghost" asChild key={t}><Link to="/analytics" search={(prev) => ({ ...prev, tab: analyticsTabSlug(t) })} resetScroll={false} id={`analytics-tab-${t.replaceAll(" ", "-")}`} role="tab" aria-selected={tab === t} aria-controls="analytics-content">{t}</Link></Button>)}
     </nav>
     <div id="analytics-content" role="tabpanel" aria-labelledby={`analytics-tab-${tab.replaceAll(" ", "-")}`}>
-    {tab === "Video" ? <VideoCampaigns /> : tab === "Audit" ? <WebAudit /> : <>
+    {tab === "Audit" ? <WebAudit /> : <>
       {q.isLoading && <div className="canton-loader" style={{ padding: 40, textAlign: "center" }}><span className="spinner" /> Loading…</div>}
       {q.error && <Card title="Couldn't load data"><p className="seo-mut">{String((q.error as Error).message)}</p></Card>}
       {d && <Body tab={tab} d={d} go={setTab} />}
@@ -100,7 +99,6 @@ function Body({ tab, d, go }: { tab: Tab; d: BotricBundle; go: (t: Tab) => void 
     case "Audit": return <WebAudit />;
     case "Network": return <NetworkTab />;
     case "GEO": return <GeoTab d={d} />;
-    case "Video": return <VideoCampaigns />;
   }
 }
 
@@ -317,7 +315,7 @@ function GA({ d }: { d: BotricBundle }) {
       <Card title="Sources"><table className="seo-t"><tbody>{(g.sources ?? []).map((s: any) => <tr key={s.sourceMedium}><td>{s.sourceMedium}</td><td className="r">{n(s.sessions)}</td></tr>)}</tbody></table></Card>
       <Card title="Events"><table className="seo-t"><tbody>{(g.events ?? []).map((e: any) => <tr key={e.eventName}><td>{e.eventName}</td><td className="r">{n(e.eventCount)}</td><td className="r seo-mut">{n(e.activeUsers)} users</td></tr>)}</tbody></table></Card>
     </div>
-    <VideoCampaigns />
+    <p className="seo-mut"><Link to="/x-data" search={{ tab: "video" }} className="seo-moved-link">Video results are on X Data</Link></p>
   </div>;
 }
 

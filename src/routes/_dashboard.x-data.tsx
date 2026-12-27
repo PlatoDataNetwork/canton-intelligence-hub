@@ -1,10 +1,15 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { XDataPage, xDataQuery } from "@/xdata/XDataPage";
+import { xDataQuery } from "@/xdata/XDataPage";
+import { XDataTabsPage } from "@/xdata/XDataTabs";
+import { xDataSearchSchema, xDataTabFromSlug } from "@/xdata/x-data-tabs";
 
 const T = "X Data — Canton Signals & Infiniti Markets X Analytics";
 const D = "Followers, impressions, engagement, replies, reposts, bookmarks and click analytics for @infinitimarkets, @CantonSignals and @infinitisignals.";
 export const Route = createFileRoute("/_dashboard/x-data")({
-  loader: ({ context }) => context.queryClient.ensureQueryData(xDataQuery),
+  validateSearch: xDataSearchSchema,
+  loaderDeps: ({ search }) => ({ tab: xDataTabFromSlug(search.tab) }),
+  // The Video tab never waits for the X account bundle.
+  loader: async ({ context, deps }) => { if (deps.tab === "posts") await context.queryClient.ensureQueryData(xDataQuery); },
   head: () => ({
     meta: [
       { title: T }, { name: "description", content: D },
@@ -13,5 +18,5 @@ export const Route = createFileRoute("/_dashboard/x-data")({
     ],
     links: [{ rel: "canonical", href: "https://canton.w3ai.io/x-data" }],
   }),
-  component: XDataPage,
+  component: XDataTabsPage,
 });
