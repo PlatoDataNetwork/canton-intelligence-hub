@@ -137,3 +137,26 @@
 .sp-linkish:hover{text-decoration:underline}
 .sp-post .sp-linkish{margin-top:10px}
 .sp-detail-text{font-size:14px;line-height:1.65;margin:18px 0;white-space:pre-wrap}
+
+/* Compact X account cards only; the shared Registry cards remain unchanged. */
+.sp-cards .sp-account .rwc-inner{display:grid;height:100%}
+.sp-cards .sp-account .rwc-face{grid-area:1 / 1;position:relative;inset:auto;height:auto;padding:16px;gap:10px;min-width:0}
+.sp-cards .sp-account .rwc-back{overflow:visible;justify-content:flex-start}
+.sp-cards .sp-account .rwc-head{margin:0}
+.sp-cards .sp-account .rwc-row{margin-top:auto;padding-top:4px}
+.sp-cards .sp-account .rwc-cta{font-family:inherit;cursor:pointer}
+.sp-cards .sp-account .rwc-facts{margin:0}
+.sp-score-total{display:flex;align-items:center;gap:14px}
+.sp-score-total>b{font-size:34px;line-height:1.1;color:var(--rl)}
+.sp-score-total small{font-size:13px;color:var(--rmut);font-weight:400;margin-left:3px}
+.sp-score-total>span{font-size:12px;color:var(--rmut);max-width:18ch}
+.sp-score-axes{display:grid;gap:10px;margin:0}
+.sp-score-axes>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 10px}
+.sp-score-axes dt{font-size:12px;font-weight:600}
+.sp-score-axes dt small{display:block;font-size:10.5px;font-weight:400;color:var(--rmut);margin-top:2px}
+.sp-score-axes dd{margin:0;font-size:16px;font-weight:600;color:var(--rl)}
+.sp-score-axes dd small{font-size:10px;color:var(--rmut);font-weight:400}
+.sp-score-axes i{grid-column:1 / -1;height:4px;border-radius:3px;background:var(--rline);overflow:hidden}
+.sp-score-axes i span{display:block;height:100%;background:var(--rl)}
+.sp-score-formula{font-size:11px;color:var(--rmut);margin:0}
+.sp-cards .sp-account .sp-note{font-size:11px;line-height:1.45;margin:0}

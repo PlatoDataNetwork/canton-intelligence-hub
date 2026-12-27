@@ -79,6 +79,15 @@ describe("postureOf", () => {
 });
 
 describe("percentile", () => {
+  it("keeps the Pulse breakdown equal to the existing three-axis average", () => {
+    const accounts = socialAccounts([
+      project("a", { links: [{ type: "x", url: "https://x.com/alpha" }] }),
+      project("b", { links: [{ type: "x", url: "https://x.com/beta" }, { type: "docs", url: "https://beta.test/docs" }], adoption: { news_mentions: 4 }, relationship_count: 2 }),
+    ]);
+    expect(accounts[0]!.pulseBreakdown).toEqual({ channels: 25, news: 25, relationships: 25, population: 2 });
+    expect(accounts[1]!.pulseBreakdown).toEqual({ channels: 75, news: 75, relationships: 75, population: 2 });
+    expect(accounts.map((a) => a.pulse)).toEqual([25, 75]);
+  });
   it("counts ties as half and handles an empty population", () => {
     expect(percentile([1, 2, 3, 4], 3)).toBe(63);
     expect(percentile([5, 5, 5], 5)).toBe(50);

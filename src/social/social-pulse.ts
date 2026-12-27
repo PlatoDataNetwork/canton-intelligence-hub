@@ -81,6 +81,8 @@ export type BrandAccount = {
   owned: boolean;
   /** 0–100 percentile blend; see scoreAccounts. */
   pulse: number;
+  /** The three percentiles averaged into pulse; absent for brands outside the directory. */
+  pulseBreakdown?: { channels: number; news: number; relationships: number; population: number };
   /** Live X metrics, present only for a tracked account. */
   live?: LiveAccount | undefined;
 };
@@ -143,8 +145,9 @@ export function scoreAccounts(accounts: BrandAccount[]): BrandAccount[] {
   const axes: Array<(a: BrandAccount) => number> = [(a) => a.channels.length, (a) => a.news, (a) => a.relationships];
   const sorted = axes.map((f) => accounts.map(f).sort((x, y) => x - y));
   for (const a of accounts) {
-    let total = 0;
-    for (let i = 0; i < axes.length; i++) total += percentile(sorted[i]!, axes[i]!(a));
+    const components = axes.map((axis, i) => percentile(sorted[i]!, axis(a)));
+    const total = components.reduce((sum, value) => sum + value, 0);
+    a.pulseBreakdown = { channels: components[0]!, news: components[1]!, relationships: components[2]!, population: accounts.length };
     a.pulse = accounts.length ? Math.round(total / axes.length) : 0;
   }
   return accounts;
