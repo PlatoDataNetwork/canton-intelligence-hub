@@ -117,7 +117,9 @@ export function SocialPulsePage() {
   // Posture is counted over every registry company, not over the accounts: an account is in this
   // directory only because a directory published its handle, so it always has a channel.
   const postures = useMemo(() => companyPostures(projects, (id) => (registry.gh[id]?.repos ?? 0) > 0), [projects, registry.gh]);
-  const tracked = useMemo(() => accounts.filter((a) => a.live), [accounts]);
+  // One definition of "tracked", matching pulseSummary: an account that errored is not measured,
+  // so counting it here made the lane header and the lede disagree on the same screen.
+  const tracked = useMemo(() => accounts.filter((a) => a.live && !a.live.error), [accounts]);
   const cadence = useMemo(() => publishingCadence(accounts, 28), [accounts]);
   const best = useMemo(() => topPosts(accounts, 10), [accounts]);
   const allPosts = useMemo(() => accounts.flatMap((a) => (a.live?.posts ?? []).map((post) => ({ handle: a.handle, post })))
@@ -425,11 +427,11 @@ export function SocialPulsePage() {
       {lane === "Publishing" && (
         <>
           <Lane title="Live post stream" lede={sq.data
-            ? `Posts from two sources, filtered and ranked by the X Data page's own logic. The ${n(tracked.length)} accounts we own are read in full every 30 minutes, with impressions and click metrics. Registry companies are read on a paid rotation — ${n(sq.data.cap)} accounts a day, ${n(sq.data.covered)} of ${n(summary.accounts)} covered so far — and X returns only public metrics for them, so those rows carry likes, reposts, replies, quotes and saves but no impressions.`
+            ? `Posts from two sources, filtered and ranked by the X Data page's own logic. The ${n(tracked.length)} accounts we own are read in full every 30 minutes, with impressions and click metrics. Registry companies are read on a paid rotation — ${n(sq.data.cap)} accounts a day, ${n(sq.data.covered)} of ${n(sq.data.handles)} covered so far — and X returns only public metrics for them, so those rows carry likes, reposts, replies, quotes and saves but no impressions.`
             : `Every post X returned for the ${n(tracked.length)} accounts we own, with the metrics it returned for each one — the same record as the X Data page's post performance, filtered and ranked the same way. The directory rotation has not reported yet.`} />
           <div className="sp-kpis">
             <Kpi l="Posts in stream" v={n(streamPosts.length)} accent s={`of ${n(streamAccounts.reduce((t, a) => t + (a.posts?.length ?? 0), 0))} held · ${n(streamAccounts.length)} accounts`} />
-            {sq.data && <Kpi l="Directory coverage" v={`${n(sq.data.covered)} / ${n(summary.accounts)}`} s={`${n(sq.data.cap)} read a day · ${n(sq.data.totalReads)} reads so far · about $${sq.data.estimatedSpendUsd.toFixed(2)} spent`} />}
+            {sq.data && <Kpi l="Directory coverage" v={`${n(sq.data.covered)} / ${n(sq.data.handles)}`} s={`registry companies · ${n(sq.data.cap)} read a day · ${n(sq.data.totalReads)} reads so far · about $${sq.data.estimatedSpendUsd.toFixed(2)} spent`} />}
             <Kpi l="Engagements" v={n(streamSummary.engagements)} s="likes, reposts, replies, quotes and saves — every row in the stream" />
             <Kpi l="Impressions" v={n(ownedSummary.impressions)} s={sweptHandles.size ? `owned accounts only — X does not return impressions for the other ${n(sweptHandles.size)}` : "cumulative at snapshot time"} />
             <Kpi l="Engagement rate" v={ownedSummary.impressions ? pct(ownedSummary.rate, 2) : "—"} s="owned accounts only, so the rate is not diluted by rows with no impression count" />

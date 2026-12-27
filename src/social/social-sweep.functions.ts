@@ -9,7 +9,7 @@ export type SweptBundle = {
   generatedAt: string;
   accounts: Array<{ handle: string; name?: string; avatar?: string; followers?: number; postCount?: number; fetchedAt: string }>;
   posts: Array<{ handle: string; post: XPost }>;
-  covered: number; totalReads: number; readToday: number; cap: number; estimatedSpendUsd: number;
+  covered: number; handles: number; totalReads: number; readToday: number; cap: number; estimatedSpendUsd: number;
 };
 
 export const getSocialSweep = createServerFn({ method: "GET" }).handler(async (): Promise<SweptBundle> => {
@@ -18,9 +18,9 @@ export const getSocialSweep = createServerFn({ method: "GET" }).handler(async ()
     if (!r.ok) throw new Error(`Social posts unavailable (${r.status})`);
     return (await r.json()) as SweptBundle;
   }
-  const { loadSweep } = await import("./social-sweep.server");
+  const { loadSweep, registryHandles } = await import("./social-sweep.server");
   const { sweptPosts, DAILY_CAP, estimatedSpend } = await import("./sweep-plan");
-  const state = await loadSweep();
+  const [state, handles] = await Promise.all([loadSweep(), registryHandles()]);
   return {
     generatedAt: new Date().toISOString(),
     accounts: Object.values(state.accounts).map((a) => ({
@@ -29,6 +29,7 @@ export const getSocialSweep = createServerFn({ method: "GET" }).handler(async ()
     })) as SweptBundle["accounts"],
     posts: sweptPosts(state),
     covered: Object.keys(state.accounts).length,
+    handles: handles.length,
     totalReads: state.totalReads,
     readToday: state.readToday,
     cap: DAILY_CAP,
