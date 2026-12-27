@@ -2,10 +2,10 @@ import { useEffect, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { BadgeCheck, ExternalLink, Play, RefreshCw } from "lucide-react";
-import { X_VIDEO_IDS, type XVideoId, X_VIDEO_CACHE_MS, X_VIDEO_METRICS, type XVideoSnapshot, pickXVideoVariant, xDuration, xImageSized, xImageUrl, xPostParts, xVideoUrl } from "./x-video-data";
+import { X_VIDEO_IDS, type XVideoId, X_VIDEO_CACHE_MS, X_VIDEO_METRICS, type XVideoSnapshot, loadXWidgets, xDuration, xImageSized, xImageUrl, xPostParts } from "./x-video-data";
 
 export function XVideoResults() {
-  // Only one video plays at a time: starting one pauses the others.
+  // Only one video plays at a time: starting one removes the previous embed.
   const [active, setActive] = useState<XVideoId | null>(null);
   return <div className="seo-grid">
     <link rel="preconnect" href="https://pbs.twimg.com" />
@@ -24,21 +24,38 @@ function PostSkeleton() {
 }
 
 function PostCard({ url, data, first, active, onPlay }: { url: string; data: XVideoSnapshot | undefined; first: boolean; active: boolean; onPlay: () => void }) {
-  const video = useRef<HTMLVideoElement>(null);
-  // The file is chosen once at Play, so a later refresh never restarts playback.
-  const [src, setSrc] = useState<string | null>(null);
-  const [failed, setFailed] = useState(false);
-  useEffect(() => { if (src) void video.current?.play().catch(() => undefined); }, [src]);
-  useEffect(() => { if (!active) video.current?.pause(); }, [active]);
+  const target = useRef<HTMLDivElement>(null);
+  const [status, setStatus] = useState<"idle" | "loading" | "ready" | "failed">("idle");
+  const [attempt, setAttempt] = useState(0);
+  useEffect(() => {
+    const container = target.current;
+    if (!active || !container) { setStatus("idle"); return; }
+    const box = document.createElement("div");
+    box.style.width = "100%";
+    container.append(box);
+    let cancelled = false;
+    setStatus("loading");
+    const fail = () => { if (!cancelled) { cancelled = true; box.replaceChildren(); setStatus("failed"); } };
+    const timer = setTimeout(fail, 30_000);
+    void loadXWidgets().then((x) => {
+      if (cancelled) return undefined;
+      return x.widgets.createTweet(url.split("/").pop()!, box, { conversation: "none", dnt: true, align: "center", theme: document.documentElement.dataset["theme"] === "light" ? "light" : "dark" });
+    }).then((post) => {
+      if (cancelled) { box.replaceChildren(); return; }
+      clearTimeout(timer);
+      if (!post) { fail(); return; }
+      setStatus("ready");
+    }).catch(fail);
+    return () => { cancelled = true; clearTimeout(timer); box.replaceChildren(); box.remove(); };
+  }, [active, attempt, url]);
   const author = data?.author, media = data?.media;
   const preview = xImageUrl(media?.previewUrl), avatar = xImageUrl(author?.avatar);
   const ratio = media?.width && media.height ? media.width / media.height : undefined;
   const openOnX = <a href={url} target="_blank" rel="noreferrer">Open post on X</a>;
-  const play = () => {
-    const file = xVideoUrl(pickXVideoVariant(media?.variants ?? [], window.matchMedia("(max-width: 640px)").matches ? 720 : 1280));
-    if (file) { setSrc(file); onPlay(); } else setFailed(true);
-  };
-  return <article className="xv-card">
+  const play = () => { onPlay(); setAttempt((n) => n + 1); };
+  return <div className="xv-player-slot">
+    <div ref={target} className="xv-embed" hidden={status !== "ready" || !active} />
+    <article className="xv-card" hidden={active && status === "ready"}>
     {author && <div className="xv-head">
       <a className="xv-author" href={`https://x.com/${author.username}`} target="_blank" rel="noreferrer">
         {avatar ? <img src={avatar.replace("_normal.", "_bigger.")} alt="" width={40} height={40} loading={first ? "eager" : "lazy"} decoding="async" /> : <span className="xv-avatar" />}
@@ -48,13 +65,13 @@ function PostCard({ url, data, first, active, onPlay }: { url: string; data: XVi
     </div>}
     {data?.text && <p className="xv-text">{xPostParts(data.text, Boolean(media)).map((part, i) => part.href ? <a key={i} href={part.href} target="_blank" rel="noreferrer nofollow">{part.text}</a> : part.text)}</p>}
     {preview && media ? <div className="xv-media" style={ratio ? { ["--xv-ratio" as string]: String(ratio) } : undefined}>
-      {failed ? <div className="xv-note" role="alert"><span>This video could not be played here.</span>{openOnX}</div>
-        : src ? <video ref={video} src={src} poster={xImageSized(preview, "medium")} controls playsInline preload="none" onPlay={onPlay} onError={() => setFailed(true)} />
-        : <><img src={xImageSized(preview, "small")} srcSet={`${xImageSized(preview, "small")} 680w, ${xImageSized(preview, "medium")} 1200w`} sizes="(max-width: 900px) 100vw, 640px" alt="Video preview" width={media.width ?? 1280} height={media.height ?? 720} loading={first ? "eager" : "lazy"} fetchPriority={first ? "high" : "auto"} decoding="async" />
-          <button type="button" className="xv-play" aria-label="Play video" onClick={play}><span><Play aria-hidden="true" /></span></button>
+      <img src={xImageSized(preview, "small")} srcSet={`${xImageSized(preview, "small")} 680w, ${xImageSized(preview, "medium")} 1200w`} sizes="(max-width: 900px) 100vw, 640px" alt="Video preview" width={media.width ?? 1280} height={media.height ?? 720} loading={first ? "eager" : "lazy"} fetchPriority={first ? "high" : "auto"} decoding="async" />
+      {active && status === "failed" ? <div className="xv-note xv-overlay" role="alert"><span>This video could not be played here.</span>{openOnX}<Button variant="outline" onClick={play}>Try again</Button></div>
+        : active && status === "loading" ? <div className="xv-note xv-overlay" role="status"><RefreshCw className="animate-spin" aria-hidden="true" /><span>Loading X's player</span>{openOnX}</div>
+        : <><button type="button" className="xv-play" aria-label="Play video" onClick={play}><span><Play aria-hidden="true" /></span></button>
           {media.durationMs ? <span className="xv-duration">{xDuration(media.durationMs)}</span> : null}</>}
     </div> : <div className="xv-media xv-plain"><div className="xv-note"><span>{data?.fetchedAt ? "The video preview is not available yet." : "The post could not be loaded here."}</span>{openOnX}</div></div>}
-  </article>;
+  </article></div>;
 }
 
 function XVideoPost({ id, first, active, onPlay }: { id: XVideoId; first: boolean; active: boolean; onPlay: () => void }) {

@@ -15,8 +15,7 @@ export const X_VIDEO_METRICS = [
   { key: "bookmarks", label: "Bookmarks" },
 ] as const;
 export type XVideoMetric = (typeof X_VIDEO_METRICS)[number]["key"] | "videoViews";
-export type XVideoVariant = { url: string; bitRate: number };
-export type XVideoMedia = { previewUrl: string; durationMs?: number; width?: number; height?: number; variants: XVideoVariant[] };
+export type XVideoMedia = { previewUrl: string; durationMs?: number; width?: number; height?: number };
 export type XVideoAuthor = { name: string; username: string; avatar?: string; verified: boolean };
 export type XVideoSnapshot = {
   shape?: number;
@@ -39,23 +38,15 @@ function httpsOn(value: unknown, host: string): string | undefined {
 }
 /** Only X's own image host may supply avatars and previews. */
 export const xImageUrl = (value: unknown) => httpsOn(value, "pbs.twimg.com");
-/** Only X's own video host may supply playable files. */
-export const xVideoUrl = (value: unknown) => httpsOn(value, "video.twimg.com");
 const positive = (n: unknown): n is number => typeof n === "number" && Number.isFinite(n) && n > 0;
 
-type RawMedia = { type?: string; public_metrics?: { view_count?: unknown }; preview_image_url?: unknown; duration_ms?: unknown; width?: unknown; height?: unknown; variants?: unknown };
+type RawMedia = { type?: string; public_metrics?: { view_count?: unknown }; preview_image_url?: unknown; duration_ms?: unknown; width?: unknown; height?: unknown };
 function videoMedia(list: RawMedia[] | undefined): XVideoMedia | undefined {
   for (const m of list ?? []) {
     if (m.type !== "video") continue;
     const previewUrl = xImageUrl(m.preview_image_url);
     if (!previewUrl) continue;
-    const variants: XVideoVariant[] = [];
-    for (const v of Array.isArray(m.variants) ? (m.variants as { content_type?: unknown; url?: unknown; bit_rate?: unknown }[]) : []) {
-      const url = v?.content_type === "video/mp4" ? xVideoUrl(v.url) : undefined;
-      if (url && positive(v.bit_rate)) variants.push({ url, bitRate: v.bit_rate });
-    }
-    variants.sort((a, b) => a.bitRate - b.bitRate);
-    return { previewUrl, variants, ...(positive(m.duration_ms) ? { durationMs: m.duration_ms } : {}), ...(positive(m.width) && positive(m.height) ? { width: m.width, height: m.height } : {}) };
+    return { previewUrl, ...(positive(m.duration_ms) ? { durationMs: m.duration_ms } : {}), ...(positive(m.width) && positive(m.height) ? { width: m.width, height: m.height } : {}) };
   }
   return undefined;
 }
@@ -82,19 +73,6 @@ export function publicXVideo(payload: unknown, id: XVideoId = X_VIDEO_ID): Pick<
     author: { name: typeof author.name === "string" && author.name.trim() ? author.name.trim() : author.username, username: author.username, verified: author.verified === true, ...(avatar ? { avatar } : {}) },
     ...(media ? { media } : {}),
   };
-}
-
-/** Largest mp4 no wider than `maxWidth`; file widths come from X's `/1280x720/` path segment. */
-export function pickXVideoVariant(variants: XVideoVariant[], maxWidth = 1280): string | undefined {
-  const sized = variants.map((v) => ({ ...v, width: Number(/\/(\d{2,4})x\d{2,4}\//.exec(v.url)?.[1] ?? 0) }));
-  const known = sized.filter((v) => v.width > 0);
-  if (known.length) {
-    const fit = known.filter((v) => v.width <= maxWidth).sort((a, b) => b.width - a.width || b.bitRate - a.bitRate)[0];
-    return (fit ?? [...known].sort((a, b) => a.width - b.width || a.bitRate - b.bitRate)[0])?.url;
-  }
-  const cap = maxWidth >= 1280 ? 2_500_000 : 1_000_000;
-  const byRate = [...variants].sort((a, b) => a.bitRate - b.bitRate);
-  return (byRate.filter((v) => v.bitRate <= cap).at(-1) ?? byRate[0])?.url;
 }
 
 /** X image at one of its named sizes (small ≈ 680px, medium ≈ 1200px wide). */
@@ -126,4 +104,37 @@ export function xPostParts(text: string, hasMedia: boolean): XPostPart[] {
     if (tail) parts.push({ text: tail });
   }
   return parts;
+}
+
+/** Strip obsolete playable files from older durable snapshots without losing their card data. */
+export function withoutXVideoVariants(snapshot: XVideoSnapshot): XVideoSnapshot {
+  if (!snapshot.media) return snapshot;
+  const { previewUrl, durationMs, width, height } = snapshot.media;
+  return { ...snapshot, media: { previewUrl, ...(durationMs !== undefined ? { durationMs } : {}), ...(width !== undefined ? { width } : {}), ...(height !== undefined ? { height } : {}) } };
+}
+
+export type XWidgets = { widgets: { createTweet: (id: string, target: HTMLElement, options: { conversation: "none"; dnt: true; align: "center"; theme: "light" | "dark" }) => Promise<HTMLElement | undefined> } };
+let widgetsLoading: Promise<XWidgets> | undefined;
+/** Called only after Play. Share one official script, including one already installed by another reader. */
+export function loadXWidgets(): Promise<XWidgets> {
+  const current = () => (window as Window & { twttr?: XWidgets }).twttr;
+  if (current()?.widgets?.createTweet) return Promise.resolve(current()!);
+  if (widgetsLoading) return widgetsLoading;
+  widgetsLoading = new Promise<XWidgets>((resolve, reject) => {
+    const existing = document.querySelector<HTMLScriptElement>('script[src="https://platform.x.com/widgets.js"],script[src="https://platform.twitter.com/widgets.js"]');
+    const script = existing ?? document.createElement("script");
+    const finish = (error?: Error) => {
+      clearTimeout(timer);
+      script.removeEventListener("load", loaded);
+      script.removeEventListener("error", failed);
+      if (error) { script.remove(); reject(error); } else resolve(current()!);
+    };
+    const loaded = () => finish(current()?.widgets?.createTweet ? undefined : new Error("X player unavailable"));
+    const failed = () => finish(new Error("X player script failed"));
+    const timer = setTimeout(() => finish(new Error("X player timed out")), 30_000);
+    script.addEventListener("load", loaded);
+    script.addEventListener("error", failed);
+    if (!existing) { script.src = "https://platform.x.com/widgets.js"; script.async = true; document.head.append(script); }
+  }).catch((error: unknown) => { widgetsLoading = undefined; throw error; });
+  return widgetsLoading;
 }

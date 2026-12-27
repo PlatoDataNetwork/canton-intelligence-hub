@@ -1,5 +1,5 @@
 import { expect, it, vi } from "vitest";
-import { publicXVideo, X_VIDEO_ID, X_VIDEO_IDS, isXVideoId, pickXVideoVariant, xDuration, xImageSized, xImageUrl, xPostParts, xVideoUrl } from "./x-video-data";
+import { publicXVideo, X_VIDEO_ID, X_VIDEO_IDS, isXVideoId, withoutXVideoVariants, xDuration, xImageSized, xImageUrl, xPostParts } from "./x-video-data";
 import { fetchXVideo } from "./x-video.server";
 const payload = () => ({ data: { id: X_VIDEO_ID, author_id: "1", text: "The video", public_metrics: { like_count: 0, impression_count: 120, retweet_count: 4 }, non_public_metrics: { url_link_clicks: 90 }, promoted_metrics: { impression_count: 800 } }, includes: { users: [{ id: "1", username: "CantonSignals", protected: false }], media: [{ type: "video", public_metrics: { view_count: 45 } }] } });
 it("returns only public post counts and public video views, including real zeros", () => {
@@ -64,7 +64,7 @@ it("returns the post card fields from the same X response", () => {
   expect(post.createdAt).toBe("2026-12-26T15:04:00.000Z");
   expect(post.author).toEqual({ name: "Canton Signals", username: "CantonSignals", verified: true, avatar: "https://pbs.twimg.com/profile_images/1/a_normal.jpg" });
   expect(post.media).toMatchObject({ previewUrl: "https://pbs.twimg.com/amplify_video_thumb/1/img/a.jpg", durationMs: 118_400, width: 1920, height: 1080 });
-  expect(post.media?.variants.map((v) => v.bitRate)).toEqual([288_000, 832_000, 2_176_000, 10_368_000]);
+  expect(post.media).not.toHaveProperty("variants");
 });
 it("asks X for the card fields in the one existing request", async () => {
   const fetcher = vi.fn<typeof fetch>().mockResolvedValue(Response.json(rich()));
@@ -73,23 +73,20 @@ it("asks X for the card fields in the one existing request", async () => {
   const q = new URL(String(fetcher.mock.calls[0]![0])).searchParams;
   expect(q.get("tweet.fields")).toContain("created_at");
   expect(q.get("user.fields")).toBe("username,protected,name,profile_image_url,verified");
-  expect(q.get("media.fields")).toBe("type,public_metrics,preview_image_url,duration_ms,width,height,variants");
+  expect(q.get("media.fields")).toBe("type,public_metrics,preview_image_url,duration_ms,width,height");
 });
-it("accepts only https addresses on X's own image and video hosts", () => {
+it("accepts only https addresses on X's own image host", () => {
   expect(xImageUrl("https://pbs.twimg.com/a.jpg")).toBe("https://pbs.twimg.com/a.jpg");
   for (const bad of ["http://pbs.twimg.com/a.jpg", "https://pbs.twimg.com.evil.test/a.jpg", "https://evil.test/pbs.twimg.com/a.jpg", "https://user@pbs.twimg.com/a.jpg", "https://pbs.twimg.com:8443/a.jpg", "javascript:alert(1)", "//pbs.twimg.com/a.jpg", 5, null]) expect(xImageUrl(bad)).toBeUndefined();
-  expect(xVideoUrl("https://video.twimg.com/a.mp4")).toBe("https://video.twimg.com/a.mp4");
-  expect(xVideoUrl("https://pbs.twimg.com/a.mp4")).toBeUndefined();
-  expect(xVideoUrl("http://video.twimg.com/a.mp4")).toBeUndefined();
+
 });
-it("drops media and avatars from other hosts and non-mp4 files", () => {
+it("drops media and avatars from other hosts and ignores playable files", () => {
   const p = rich();
   p.includes.users[0].profile_image_url = "https://evil.test/a.jpg";
   p.includes.media[0].variants.push({ content_type: "video/mp4", bit_rate: 5, url: "https://evil.test/vid/100x100/a.mp4" });
   const post = publicXVideo(p);
   expect(post.author?.avatar).toBeUndefined();
-  expect(post.media?.variants.every((v) => v.url.startsWith("https://video.twimg.com/") && v.url.endsWith(".mp4"))).toBe(true);
-  expect(post.media?.variants).toHaveLength(4);
+  expect(post.media).not.toHaveProperty("variants");
   p.includes.media[0].preview_image_url = "https://evil.test/a.jpg";
   expect(publicXVideo(p).media).toBeUndefined();
 });
@@ -99,15 +96,10 @@ it("returns no media when the post has none or only a photo", () => {
   delete p.includes.media;
   expect(publicXVideo(p).media).toBeUndefined();
 });
-it("plays at most a 1280px file on desktop and a smaller one on phones", () => {
-  const variants = publicXVideo(rich()).media!.variants;
-  expect(pickXVideoVariant(variants, 1280)).toContain("/1280x720/");
-  expect(pickXVideoVariant(variants, 720)).toContain("/640x360/");
-  expect(pickXVideoVariant(variants.slice(3), 1280)).toContain("/1920x1080/");
-  expect(pickXVideoVariant([], 1280)).toBeUndefined();
-  const unsized = [{ url: "https://video.twimg.com/a.mp4", bitRate: 5_000_000 }, { url: "https://video.twimg.com/b.mp4", bitRate: 2_000_000 }, { url: "https://video.twimg.com/c.mp4", bitRate: 600_000 }];
-  expect(pickXVideoVariant(unsized, 1280)).toBe("https://video.twimg.com/b.mp4");
-  expect(pickXVideoVariant(unsized, 720)).toBe("https://video.twimg.com/c.mp4");
+it("reads older stored snapshots without returning their video variants", () => {
+  const snapshot = { fetchedAt: null, attemptedAt: "2026-12-27", metrics: { likes: 9 }, media: { previewUrl: "https://pbs.twimg.com/a.jpg", width: 1280, variants: [{ url: "https://video.twimg.com/a.mp4", bitRate: 1000 }] } };
+  expect(withoutXVideoVariants(snapshot)).toEqual({ ...snapshot, media: { previewUrl: snapshot.media.previewUrl, width: 1280 } });
+  expect(snapshot.media.variants).toHaveLength(1);
 });
 it("drops the trailing media link, keeps line breaks and links the rest", () => {
   expect(xPostParts("Line one\n\nRead https://t.co/abc123. Now &amp; later https://t.co/media99", true)).toEqual([
@@ -119,4 +111,43 @@ it("sizes previews and formats the duration", () => {
   expect(xImageSized("https://pbs.twimg.com/amplify_video_thumb/1/img/a.jpg", "small")).toBe("https://pbs.twimg.com/amplify_video_thumb/1/img/a.jpg?name=small");
   expect(xDuration(118_400)).toBe("1:58");
   expect(xDuration(9_000)).toBe("0:09");
+});
+
+it("shares one click-loaded official script and reuses an already loaded player", async () => {
+  vi.resetModules();
+  const { loadXWidgets } = await import("./x-video-data");
+  const w = window as Window & { twttr?: import("./x-video-data").XWidgets };
+  delete w.twttr;
+  const first = loadXWidgets(), second = loadXWidgets();
+  expect(first).toBe(second);
+  const scripts = document.querySelectorAll('script[src="https://platform.x.com/widgets.js"]');
+  expect(scripts).toHaveLength(1);
+  w.twttr = { widgets: { createTweet: vi.fn() } };
+  scripts[0]!.dispatchEvent(new Event("load"));
+  expect(await first).toBe(w.twttr);
+  expect(await loadXWidgets()).toBe(w.twttr);
+  scripts[0]!.remove(); delete w.twttr;
+});
+it("reuses an existing script and permits retry after a script error", async () => {
+  vi.resetModules();
+  const { loadXWidgets } = await import("./x-video-data");
+  const script = document.createElement("script"); script.src = "https://platform.twitter.com/widgets.js"; document.head.append(script);
+  const loading = loadXWidgets();
+  expect(document.querySelector('script[src="https://platform.x.com/widgets.js"]')).toBeNull();
+  const rejected = expect(loading).rejects.toThrow("script failed");
+  script.dispatchEvent(new Event("error")); await rejected;
+  const retry = loadXWidgets();
+  const next = document.querySelector('script[src="https://platform.x.com/widgets.js"]')!;
+  const again = expect(retry).rejects.toThrow("script failed");
+  next.dispatchEvent(new Event("error")); await again;
+});
+it("does not give up on the script until thirty seconds", async () => {
+  vi.resetModules(); vi.useFakeTimers();
+  try {
+    const { loadXWidgets } = await import("./x-video-data");
+    let failed = false;
+    const loading = loadXWidgets().catch(() => { failed = true; });
+    await vi.advanceTimersByTimeAsync(29_999); expect(failed).toBe(false);
+    await vi.advanceTimersByTimeAsync(1); await loading; expect(failed).toBe(true);
+  } finally { vi.useRealTimers(); }
 });

@@ -1,8 +1,8 @@
-import { X_VIDEO_ID, X_VIDEO_CACHE_MS, X_VIDEO_SHAPE, publicXVideo, type XVideoSnapshot, type XVideoId } from "./x-video-data";
+import { X_VIDEO_ID, X_VIDEO_CACHE_MS, X_VIDEO_SHAPE, publicXVideo, withoutXVideoVariants, type XVideoSnapshot, type XVideoId } from "./x-video-data";
 
 // Allow-listed public posts only: never request or return organic/private/promoted metrics.
 export async function fetchXVideo(token: string, fetcher: typeof fetch = fetch, id: XVideoId = X_VIDEO_ID) {
-  const params = new URLSearchParams({ "tweet.fields": "public_metrics,author_id,created_at", expansions: "author_id,attachments.media_keys", "user.fields": "username,protected,name,profile_image_url,verified", "media.fields": "type,public_metrics,preview_image_url,duration_ms,width,height,variants" });
+  const params = new URLSearchParams({ "tweet.fields": "public_metrics,author_id,created_at", expansions: "author_id,attachments.media_keys", "user.fields": "username,protected,name,profile_image_url,verified", "media.fields": "type,public_metrics,preview_image_url,duration_ms,width,height" });
   const r = await fetcher(`https://api.x.com/2/tweets/${id}?${params}`, { headers: { Authorization: `Bearer ${token}` }, signal: AbortSignal.timeout(12_000) });
   if (!r.ok) {
     const body = await r.text();
@@ -18,7 +18,7 @@ export async function readXVideo(id: XVideoId = X_VIDEO_ID): Promise<XVideoSnaps
   const key = `x_video_public_${id}`;
   const { data, error } = await db.from("feed_sync_state").select("value,updated_at").eq("key", key).maybeSingle();
   if (error) throw new Error("X results cache is unavailable.");
-  const cached = data?.value as XVideoSnapshot | undefined;
+  const cached = data?.value ? withoutXVideoVariants(data.value as XVideoSnapshot) : undefined;
   // A snapshot saved before the post card fields existed is due once, whatever its age.
   if (cached && cached.shape === X_VIDEO_SHAPE && Date.now() - Date.parse(cached.attemptedAt) < X_VIDEO_CACHE_MS) return cached;
   const attemptedAt = new Date().toISOString();

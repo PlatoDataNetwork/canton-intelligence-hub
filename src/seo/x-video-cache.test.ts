@@ -49,7 +49,7 @@ it("refreshes a fresh snapshot saved before the post card fields existed, once",
   mocks.bearer.mockResolvedValue("token"); mocks.fetch.mockResolvedValue(xReply());
   const result = await readXVideo();
   expect(mocks.fetch).toHaveBeenCalledTimes(1);
-  expect(result.shape).toBe(X_VIDEO_SHAPE); expect(result.media).toEqual(media); expect(result.metrics).toEqual({ likes: 9 });
+  expect(result.shape).toBe(X_VIDEO_SHAPE); expect(result.media).toEqual({ previewUrl: media.previewUrl }); expect(result.metrics).toEqual({ likes: 9 });
   mocks.from.mockReturnValue(query({ data: { value: result }, error: null }));
   expect(await readXVideo()).toEqual(result);
   expect(mocks.fetch).toHaveBeenCalledTimes(1);
@@ -68,6 +68,14 @@ it("keeps the last good media as well as the counts when a refresh fails", async
   mocks.from.mockReturnValueOnce(query({ data: { value: snapshot, updated_at: date }, error: null })).mockReturnValueOnce(query({ data: [{ key: "claim" }], error: null })).mockReturnValueOnce(query({ error: null }));
   mocks.bearer.mockResolvedValue("token"); mocks.fetch.mockResolvedValue(new Response("down", { status: 503 }));
   const result = await readXVideo();
-  expect(result.media).toEqual(media); expect(result.author?.username).toBe("CantonSignals"); expect(result.metrics).toEqual({ likes: 5 });
+  expect(result.media).toEqual({ previewUrl: media.previewUrl }); expect(result.author?.username).toBe("CantonSignals"); expect(result.metrics).toEqual({ likes: 5 });
   expect(result.error).toContain("currently unavailable");
+});
+
+it("returns old fresh cached card data without exposing its playable variants", async () => {
+  const now = new Date().toISOString();
+  const snapshot = { shape: X_VIDEO_SHAPE, metrics: { likes: 7 }, media, attemptedAt: now, fetchedAt: now };
+  mocks.from.mockReturnValue(query({ data: { value: snapshot }, error: null }));
+  expect((await readXVideo()).media).toEqual({ previewUrl: media.previewUrl });
+  expect(mocks.fetch).not.toHaveBeenCalled();
 });
