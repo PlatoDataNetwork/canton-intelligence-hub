@@ -163,3 +163,17 @@
 .seo-traffic-kpi[aria-pressed="true"]{border-color:var(--lime,#e6ff6a);box-shadow:inset 3px 0 0 var(--lime,#e6ff6a)}
 .seo-traffic-chart{height:320px;width:100%;min-width:0}
 @media (max-width:700px){.seo-traffic-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.seo-traffic-chart{height:240px}}
+/* Network tab: honest states, a legible map and an axis on the velocity chart. */
+.net-state-live{color:var(--n1)}.net-state-live i{background:var(--n1)}
+.net-state-quiet{color:var(--ink2)}.net-state-quiet i{background:var(--ink2);animation:none}
+.net-state-paused{color:var(--warn)}.net-state-paused i{background:var(--warn);animation:none}
+.net-state-unknown{color:var(--ink3)}.net-state-unknown i{background:var(--ink3);animation:none}
+.net-rescue{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:13px 16px;border:1px dashed var(--line2);border-radius:12px;font-size:13px;color:var(--ink2);line-height:1.6}
+.net-rescue button{background:none;border:1px solid var(--line2);border-radius:8px;color:var(--ink);padding:7px 13px;font:inherit;font-size:13px;cursor:pointer;white-space:nowrap}
+.net-rescue button:hover{border-color:var(--n1);color:var(--n1)}
+.net-empty{margin:14px 0 0;font-size:13px;line-height:1.6}
+.net-axis{display:flex;justify-content:space-between;font-size:11px;color:var(--ink3);margin-top:6px}
+.net-node-n{fill:var(--ink3);font-size:10px;pointer-events:none}
+/* Equal values get no bar: a chart of identical bars ranks nothing. */
+.net-flat{height:1px;background:var(--line2);align-self:center}
+.net-ranked .net-proj span{color:var(--ink2)}
