@@ -35,7 +35,7 @@ export function CipIndexCharts({ showContribution = true }: { showContribution?:
   const [range, setRange] = useState<CipxRange>("All");
   const [start, setStart] = useState("");
   const [end, setEnd] = useState("");
-  const [compare, setCompare] = useState(true);
+  const [compare, setCompare] = useState(false);
   const [enabled, setEnabled] = useState<string[]>([]);
   const live = useLiveCip();
   const assets = useMemo(() => (live?.constituents ?? []).filter((c) => (c.units ?? 0) > 0).map((c, i) => ({ symbol: c.symbol, name: c.name ?? c.symbol, color: i === 0 ? "var(--primary)" : `var(--cip-chart-${(i - 1) % 6 + 1})`, chg: c.changeSinceInception, weight: c.weight ?? c.target ?? null, id: c.id ?? CANDIDATES.find((x) => x.symbol === c.symbol)?.id ?? null })), [live]);
