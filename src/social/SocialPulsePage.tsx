@@ -2,20 +2,23 @@ import { useMemo, useState } from "react";
 import { getRouteApi, Link } from "@tanstack/react-router";
 import { queryOptions, useSuspenseQuery, useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
-import { Activity, Download, Eye, Heart, LayoutGrid, Link2, List, MessageCircle, Radio, Repeat2, Search, Send, Users } from "lucide-react";
+import { Activity, Download, ExternalLink, Eye, Heart, LayoutGrid, Link2, List, MessageCircle, Radio, Repeat2, Search, Send, Users } from "lucide-react";
 import { PageHeader } from "@/components/site/PageHeader";
 import { Input } from "@/components/ui/input";
 import { KitSelect } from "@/components/ui/kit-select";
 import { Button } from "@/components/ui/button";
 import { loadRegistryData, type Project } from "@/components/dashboard/registry-data";
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription } from "@/components/ui/sheet";
 import { getXData } from "@/xdata/x-data.functions";
-import { engagement } from "@/xdata/x-data";
+import { engagement, summarize } from "@/xdata/x-data";
+import { filterPosts, type AccountPost, type PostFilters } from "@/xdata/x-filters";
 import { projectHref } from "@/site/registry-site";
 import { SocialAccountCard } from "./SocialAccountCard";
 import { SOCIAL_LANES, socialLaneFromSlug, socialLaneSlug, type SocialLane } from "./social-lanes";
 import {
-  POSTURES, PLATFORMS, attachLive, companyPostures, filterAccounts, linkHosts, ownedOnlyAccounts, platformLabel,
-  publishingCadence, pulseSummary, socialAccounts, sortAccounts, topPosts, SORTS,
+  POSTURES, PLATFORMS, attachLive, channelCoverage, companyPostures, filterAccounts, linkHosts,
+  ownedOnlyAccounts, platformLabel, postingClock, publishingCadence, pulseSummary, sectorPresence,
+  socialAccounts, sortAccounts, topPosts, SORTS,
   type BrandAccount, type Posture, type SocialProject,
 } from "./social-pulse";
 import "./social-pulse.css";
@@ -27,46 +30,22 @@ const n = (v: number | null | undefined) => (typeof v === "number" ? v.toLocaleS
 const pct = (v: number, d = 1) => `${(v * 100).toFixed(d)}%`;
 const when = (s?: string) => (s ? new Date(s).toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) : "—");
 
-/** Deterministic angle per handle, so the pulse field is stable between renders and deploys. */
-function hashAngle(handle: string) {
-  let h = 2166136261;
-  for (let i = 0; i < handle.length; i++) { h ^= handle.charCodeAt(i); h = Math.imul(h, 16777619); }
-  return ((h >>> 0) % 36000) / 36000 * Math.PI * 2;
-}
+/** The same ranking choices the X Data page offers, so a post ranks identically on both pages. */
+const RANKS = [["recent", "Newest"], ["engagement", "Most engaged"], ["impressions", "Most viewed"],
+  ["likes", "Most liked"], ["reposts", "Most reposted"], ["replies", "Most replies"],
+  ["saves", "Most saved"], ["clicks", "Most clicked"], ["rate", "Top rate"]] as const;
 
-/**
- * The pulse field: every X account we hold, placed by its pulse percentile — the strongest signals
- * pull to the centre. Lime means we read this account live from X; grey means directory-listed only.
- */
-function PulseField({ accounts, onPick }: { accounts: BrandAccount[]; onPick: (handle: string) => void }) {
-  const dots = useMemo(() => accounts.map((a) => {
-    const angle = hashAngle(a.handle);
-    const radius = 46 - (a.pulse / 100) * 38;
-    return {
-      a, cx: 86 + Math.cos(angle) * radius * 1.72, cy: 50 + Math.sin(angle) * radius,
-      r: 0.7 + Math.min(3, a.channels.length) * 0.42 + (a.live ? 1.2 : 0),
-    };
-  }).sort((x, y) => Number(!!x.a.live) - Number(!!y.a.live)), [accounts]);
-  return (
-    <div className="sp-field">
-      <svg viewBox="0 0 172 100" role="img" aria-label={`Pulse field of ${accounts.length} Canton X accounts`}>
-        {[38, 27, 16, 8].map((r) => <ellipse key={r} cx="86" cy="50" rx={r * 1.72} ry={r} fill="none" stroke="var(--line)" strokeWidth=".25" />)}
-        {dots.map(({ a, cx, cy, r }) => (
-          <circle key={a.handle} cx={cx} cy={cy} r={r}
-            fill={a.live ? "var(--lime)" : "var(--ink3, #7d7d86)"}
-            opacity={a.live ? 0.95 : 0.3 + (a.pulse / 100) * 0.4}
-            onClick={() => onPick(a.handle)}>
-            <title>{`@${a.handle}${a.companies[0] ? ` · ${a.companies[0].name}` : ""} · pulse ${a.pulse}${a.live ? " · read live from X" : " · directory listed"}`}</title>
-          </circle>
-        ))}
-      </svg>
-      <div className="sp-legend">
-        <span><i style={{ background: "var(--lime)" }} /> Read live from X ({accounts.filter((a) => a.live).length})</span>
-        <span><i style={{ background: "var(--ink3, #7d7d86)" }} /> Directory-listed ({accounts.filter((a) => !a.live).length})</span>
-        <span>Nearer the centre = higher pulse percentile · dot size = channels published</span>
-      </div>
-    </div>
-  );
+/** Exports the stream exactly as filtered and ranked on screen. */
+function exportStream(posts: AccountPost[]) {
+  const keys = ["handle", "id", "createdAt", "kind", "text", "impressions", "engagements", "likes", "reposts", "replies", "quotes", "bookmarks", "linkClicks", "profileClicks"] as const;
+  const quote = (v: unknown) => `"${String(v ?? "").replaceAll('"', '""')}"`;
+  const rows = posts.map((p) => [p.handle, p.id, p.createdAt, p.reply ? "reply" : "post", p.text, p.impressions,
+    engagement(p), p.likes, p.reposts, p.replies, p.quotes, p.bookmarks, p.linkClicks ?? "", p.profileClicks ?? ""]);
+  const csv = [keys.join(","), ...rows.map((r) => r.map(quote).join(","))].join("\r\n");
+  const url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
+  const a = document.createElement("a");
+  a.href = url; a.download = "canton-social-pulse-posts.csv"; a.click();
+  URL.revokeObjectURL(url);
 }
 
 function Kpi({ l, v, s, accent }: { l: string; v: React.ReactNode; s?: React.ReactNode; accent?: boolean }) {
@@ -136,6 +115,29 @@ export function SocialPulsePage() {
   // that is only t.co is correct but says nothing — label it rather than let it read as a bug.
   const shortenedOnly = allHosts.length > 0 && allHosts.every((h) => h.host === "t.co");
   const sectors = useMemo(() => [...new Set(accounts.flatMap((a) => a.companies.map((c) => c.focus).filter(Boolean)))].sort() as string[], [accounts]);
+  const coverage = useMemo(() => channelCoverage(projects), [projects]);
+  const sectors2 = useMemo(() => sectorPresence(projects, 10), [projects]);
+  const leaders = useMemo(() => [...accounts].sort((a, b) => b.pulse - a.pulse || a.handle.localeCompare(b.handle)).slice(0, 12), [accounts]);
+  const clock = useMemo(() => postingClock(allPosts.map(({ post }) => post)), [allPosts]);
+  const clockMax = Math.max(1, ...clock);
+
+  // The post stream reuses the X Data page's own filter + summary logic, so the two pages can never
+  // disagree about what a post scored. Filter state is local: the lane is already in the URL.
+  const [pf, setPf] = useState<PostFilters>({ account: "all", query: "", days: "all", start: "", end: "", kind: "all", sort: "recent" });
+  const setPf1 = (k: keyof PostFilters, v: string) => { setPf((o) => ({ ...o, [k]: v })); setPage(1); };
+  const [postView, setPostView] = useState<"table" | "cards">("table");
+  const [perPage, setPerPage] = useState<number | "all">("all");
+  const [page, setPage] = useState(1);
+  const [detail, setDetail] = useState<AccountPost | null>(null);
+  const streamPosts = useMemo(
+    () => (xq.data ? filterPosts(xq.data.accounts, pf, xq.data.generatedAt) : []),
+    [xq.data, pf],
+  );
+  const streamSummary = useMemo(() => summarize(streamPosts), [streamPosts]);
+  const size = perPage === "all" ? Math.max(1, streamPosts.length) : perPage;
+  const pages = Math.max(1, Math.ceil(streamPosts.length / size));
+  const curPage = Math.min(page, pages);
+  const streamShown = perPage === "all" ? streamPosts : streamPosts.slice((curPage - 1) * size, curPage * size);
 
   const rows = useMemo(() => sortAccounts(filterAccounts(accounts, search), search.sort || "pulse"), [accounts, search]);
   const channelCounts = useMemo(() => PLATFORMS.filter(([k]) => accounts.some((a) => a.channels.includes(k))), [accounts]);
@@ -164,8 +166,7 @@ export function SocialPulsePage() {
 
       {lane === "Pulse" && (
         <>
-          <Lane title="The ecosystem's social footprint" lede="One dot per X account we hold for a Canton company, placed by its pulse percentile — channel breadth, indexed news and relationships, ranked against every other account. A percentile is a research prompt, not a verdict, and it measures no audience figure." />
-          <PulseField accounts={accounts} onPick={jumpTo} />
+          <Lane title="The ecosystem's social footprint" lede="Every X account the Canton directories publish, counted against the whole registry. Identifying an account is free — the handle is already in a published link — so these figures cover all of it, while the live metrics further down cover only the accounts we pay to read." />
           <div className="sp-kpis">
             <Kpi l="X accounts held" v={n(summary.accounts)} accent s={`across ${n(summary.companies)} registry companies`} />
             <Kpi l="Companies with a channel" v={pct(summary.socialShare, 0)} s={`of ${n(summary.projects)} registry companies publish at least one of ${PLATFORMS.length} channels`} />
@@ -173,6 +174,44 @@ export function SocialPulsePage() {
             <Kpi l="Audience tracked" v={n(summary.followers)} s="followers across tracked accounts; not unique people" />
             <Kpi l="Engagements in sample" v={n(summary.metrics.engagements)} s={`${n(summary.metrics.impressions)} impressions · ${summary.metrics.impressions ? pct(summary.metrics.rate, 2) : "—"} rate`} />
           </div>
+
+          <div className="sp-split">
+            <section>
+              <Lane title="Channel coverage" lede={`Which of the ${PLATFORMS.length} channels the ecosystem actually publishes, by company. Click a bar to filter the directory.`} />
+              <div className="sp-bars">{coverage.map((c) => (
+                <button key={c.key} type="button" aria-pressed={search.channel === c.key}
+                  onClick={() => { set("channel", search.channel === c.key ? "" : c.key); setLimit(48); setLane("Identify"); }}>
+                  <span>{c.label}</span>
+                  <i><em style={{ width: `${(c.companies / (coverage[0]?.companies || 1)) * 100}%` }} /></i>
+                  <b>{n(c.companies)}</b><small>{pct(c.share, 0)}</small>
+                </button>
+              ))}</div>
+            </section>
+            <section>
+              <Lane title="Presence by sector" lede="How much of each sector publishes an X account. A big sector that is nearly silent on X is the gap worth knowing about." />
+              <div className="sp-list"><div className="sp-scroll"><table>
+                <thead><tr><th>Sector</th><th className="n">Companies</th><th className="n">On X</th><th className="n">Share</th></tr></thead>
+                <tbody>{sectors2.map((r) => (
+                  <tr key={r.focus}>
+                    <td><button type="button" className="sp-linkish" onClick={() => { set("focus", search.focus === r.focus ? "" : r.focus); setLimit(48); setLane("Identify"); }}>{r.focus}</button></td>
+                    <td className="n">{n(r.companies)}</td><td className="n">{n(r.onX)}</td>
+                    <td className="n"><span className="sp-mini"><i style={{ width: `${r.share * 100}%` }} /></span>{pct(r.share, 0)}</td>
+                  </tr>
+                ))}</tbody>
+              </table></div></div>
+            </section>
+          </div>
+
+          <Lane title="Highest pulse" lede="The accounts that rank highest on channel breadth, indexed news and mapped relationships. Pulse is a percentile against the other accounts here — a research prompt, not a verdict, and it measures no audience figure." />
+          <div className="sp-rank">{leaders.map((a, i) => (
+            <button key={a.handle} type="button" onClick={() => jumpTo(a.handle)}>
+              <span className="r">{i + 1}</span>
+              <span className="h">@{a.handle}{a.live ? <em>live</em> : null}</span>
+              <span className="c">{a.companies[0]?.name ?? "—"}{a.companies.length > 1 ? ` +${a.companies.length - 1}` : ""}</span>
+              <span className="b"><i style={{ width: `${a.pulse}%` }} /></span>
+              <b>{a.pulse}</b>
+            </button>
+          ))}</div>
 
           <Lane title="Posture — talking against building" lede={`All ${n(summary.projects)} registry companies, social channels cross-read against public code. The first two quadrants filter the account directory; the last two have no X account to list, which is the point of them.`} />
           <div className="sp-quad">
@@ -322,14 +361,88 @@ export function SocialPulsePage() {
 
       {lane === "Publishing" && (
         <>
-          <Lane title="What we published" lede="Every post read from the tracked accounts, newest first, with the metrics X returned for it. This is the publishing record behind the pulse above." />
+          <Lane title="Live post stream" lede="Every post X returned for the tracked accounts, with the metrics it returned for each one — the same record as the X Data page's post performance, filtered and ranked the same way. Figures are cumulative at snapshot time, and X returns a recent sample, never a full history." />
           <div className="sp-kpis">
-            <Kpi l="Posts in record" v={n(allPosts.length)} accent s={`across ${n(tracked.length)} accounts`} />
-            <Kpi l="Original posts" v={n(allPosts.filter((p) => !p.post.reply).length)} s={`${n(allPosts.filter((p) => p.post.reply).length)} replies`} />
-            <Kpi l="Links published" v={n(summary.entities.links.length)} s={shortenedOnly ? "all via X's t.co shortener, which we do not resolve" : `to ${n(allHosts.length)} hosts`} />
-            <Kpi l="Hashtags used" v={n(summary.entities.hashtags.length)} s={summary.entities.hashtags.slice(0, 4).join(" ") || "none"} />
-            <Kpi l="Accounts mentioned" v={n(summary.entities.mentions.length)} s="distinct @handles across the sample" />
+            <Kpi l="Posts in stream" v={n(streamPosts.length)} accent s={`of ${n(allPosts.length)} read · ${n(tracked.length)} accounts`} />
+            <Kpi l="Impressions" v={n(streamSummary.impressions)} s="cumulative at snapshot time" />
+            <Kpi l="Engagements" v={n(streamSummary.engagements)} s="likes, reposts, replies, quotes and saves" />
+            <Kpi l="Engagement rate" v={streamSummary.impressions ? pct(streamSummary.rate, 2) : "—"} s="engagements per impression" />
+            <Kpi l="Link clicks" v={streamSummary.linkClicks == null ? "—" : n(streamSummary.linkClicks)} s={streamSummary.linkClicks == null ? "not returned by X" : `${streamSummary.profileClicks == null ? "—" : n(streamSummary.profileClicks)} profile clicks`} />
           </div>
+
+          <div className="sp-tools sp-tools-wide">
+            <Input type="search" aria-label="Search posts" placeholder="Search post text or handle" value={pf.query} onChange={(e) => setPf1("query", e.target.value)} />
+            <KitSelect aria-label="Account" value={pf.account} onChange={(e) => setPf1("account", e.target.value)}>
+              <option value="all">All tracked accounts</option>
+              {tracked.map((a) => <option key={a.handle} value={a.handle}>@{a.handle}</option>)}
+            </KitSelect>
+            <KitSelect aria-label="Date range" value={pf.days} onChange={(e) => setPf1("days", e.target.value)}>
+              <option value="all">All loaded posts</option><option value="7">Last 7 days</option>
+              <option value="14">Last 14 days</option><option value="30">Last 30 days</option>
+            </KitSelect>
+            <KitSelect aria-label="Post type" value={pf.kind} onChange={(e) => setPf1("kind", e.target.value)}>
+              <option value="all">Posts &amp; replies</option><option value="posts">Original posts</option><option value="replies">Replies only</option>
+            </KitSelect>
+            <KitSelect aria-label="Posts per page" value={String(perPage)} onChange={(e) => { setPerPage(e.target.value === "all" ? "all" : Number(e.target.value)); setPage(1); }}>
+              <option value="all">Show all posts</option><option value="25">25 per page</option>
+              <option value="50">50 per page</option><option value="100">100 per page</option>
+            </KitSelect>
+            <div className="sp-view">
+              <Button variant="outline" size="icon" aria-label="Table view" aria-pressed={postView === "table"} onClick={() => setPostView("table")}><List size={15} /></Button>
+              <Button variant="outline" size="icon" aria-label="Card view" aria-pressed={postView === "cards"} onClick={() => setPostView("cards")}><LayoutGrid size={15} /></Button>
+              <Button variant="outline" size="sm" disabled={!streamPosts.length} onClick={() => exportStream(streamPosts)}><Download size={15} />CSV</Button>
+            </div>
+          </div>
+          <div className="sp-ranks" role="group" aria-label="Rank posts by">
+            {RANKS.map(([v, l]) => <button key={v} type="button" aria-pressed={pf.sort === v} onClick={() => setPf1("sort", v)}>{l}</button>)}
+          </div>
+
+          {!streamPosts.length ? (
+            <div className="sp-empty">{xq.isPending ? "Loading the post stream…" : allPosts.length ? "No post matches these filters." : "No posts in the current snapshot."}</div>
+          ) : postView === "table" ? (
+            <div className="sp-list"><div className="sp-scroll"><table className="sp-stream">
+              <thead><tr><th>Post</th>{["Views", "Engagements", "Likes", "Reposts", "Replies", "Saves", "Link clicks", "Rate"].map((h) => <th key={h} className="n">{h}</th>)}</tr></thead>
+              <tbody>{streamShown.map((p) => (
+                <tr key={`${p.handle}-${p.id}`}>
+                  <td className="sp-stream-copy">
+                    <button type="button" onClick={() => setDetail(p)}>{p.text}</button>
+                    <small>@{p.handle} · {when(p.createdAt)} · {p.reply ? "Reply" : "Post"}</small>
+                  </td>
+                  <td className="n">{n(p.impressions)}</td><td className="n">{n(engagement(p))}</td>
+                  <td className="n">{n(p.likes)}</td><td className="n">{n(p.reposts)}</td>
+                  <td className="n">{n(p.replies)}</td><td className="n">{n(p.bookmarks)}</td>
+                  <td className="n">{p.linkClicks == null ? "—" : n(p.linkClicks)}</td>
+                  <td className="n">{p.impressions ? pct(engagement(p) / p.impressions, 1) : "—"}</td>
+                </tr>
+              ))}</tbody>
+            </table></div></div>
+          ) : (
+            <div className="sp-posts">{streamShown.map((p) => (
+              <article className="sp-post" key={`${p.handle}-${p.id}`}>
+                <div className="sp-post-head"><span>@{p.handle} · {when(p.createdAt)}{p.reply ? " · Reply" : " · Post"}</span>
+                  <a href={`https://x.com/${p.handle}/status/${p.id}`} target="_blank" rel="noopener noreferrer">Open on X</a></div>
+                <p>{p.text}</p>
+                <footer>
+                  <span><Eye size={13} /> {n(p.impressions)}</span><span><Heart size={13} /> {n(p.likes)}</span>
+                  <span><Repeat2 size={13} /> {n(p.reposts)}</span><span><MessageCircle size={13} /> {n(p.replies)}</span>
+                  <span><Users size={13} /> {p.profileClicks == null ? "—" : n(p.profileClicks)} profile</span>
+                  <span><Link2 size={13} /> {p.linkClicks == null ? "—" : n(p.linkClicks)} link</span>
+                </footer>
+                <button type="button" className="sp-linkish" onClick={() => setDetail(p)}>View every metric</button>
+              </article>
+            ))}</div>
+          )}
+          <div className="sp-pager">
+            <span>{perPage === "all" ? `All ${n(streamPosts.length)} matching post${streamPosts.length === 1 ? "" : "s"}` : `${streamPosts.length ? (curPage - 1) * size + 1 : 0}\u2013${Math.min(curPage * size, streamPosts.length)} of ${n(streamPosts.length)}`}</span>
+            {perPage !== "all" && (
+              <span className="sp-view">
+                <Button variant="outline" size="sm" disabled={curPage === 1} onClick={() => setPage(curPage - 1)}>Previous</Button>
+                <em>Page {curPage} of {pages}</em>
+                <Button variant="outline" size="sm" disabled={curPage >= pages} onClick={() => setPage(curPage + 1)}>Next</Button>
+              </span>
+            )}
+          </div>
+
           <Lane title="Cadence · 28 days" lede="Posts and replies per UTC day across every tracked account." />
           <div className="sp-field">
             <div className="sp-cadence">{cadence.map((d) => {
@@ -338,19 +451,39 @@ export function SocialPulsePage() {
             })}</div>
             <div className="sp-cadence-axis"><span>{cadence[0]?.day}</span><span>{cadence.at(-1)?.day}</span></div>
           </div>
-          {allPosts.length ? <div className="sp-posts">{allPosts.map(({ handle, post }) => (
-            <article className="sp-post" key={`${handle}-${post.id}`}>
-              <div className="sp-post-head"><span>@{handle} · {when(post.createdAt)}{post.reply ? " · Reply" : " · Post"}</span>
-                <a href={`https://x.com/${handle}/status/${post.id}`} target="_blank" rel="noopener noreferrer">Open on X</a></div>
-              <p>{post.text}</p>
-              <footer>
-                <span><Eye size={13} /> {n(post.impressions)}</span><span><Heart size={13} /> {n(post.likes)}</span>
-                <span><Repeat2 size={13} /> {n(post.reposts)}</span><span><MessageCircle size={13} /> {n(post.replies)}</span>
-                <span><Users size={13} /> {post.profileClicks == null ? "—" : n(post.profileClicks)} profile</span>
-                <span><Link2 size={13} /> {post.linkClicks == null ? "—" : n(post.linkClicks)} link</span>
-              </footer>
-            </article>
-          ))}</div> : <div className="sp-empty">No posts in the current snapshot.</div>}
+
+          <Lane title="Publishing clock · UTC" lede="Which hours these accounts actually post in, across the whole loaded sample." />
+          <div className="sp-field">
+            <div className="sp-clock">{clock.map((c, h) => (
+              <i key={h} data-empty={c === 0} style={{ height: `${Math.max(3, (c / clockMax) * 100)}%` }} title={`${String(h).padStart(2, "0")}:00 UTC — ${c} post${c === 1 ? "" : "s"}`} />
+            ))}</div>
+            <div className="sp-cadence-axis"><span>00:00</span><span>12:00</span><span>23:00</span></div>
+          </div>
+
+          <div className="sp-kpis" style={{ marginTop: 22 }}>
+            <Kpi l="Links published" v={n(summary.entities.links.length)} s={shortenedOnly ? "all via X's t.co shortener, which we do not resolve" : `to ${n(allHosts.length)} hosts`} />
+            <Kpi l="Hashtags used" v={n(summary.entities.hashtags.length)} s={summary.entities.hashtags.slice(0, 4).join(" ") || "none"} />
+            <Kpi l="Accounts mentioned" v={n(summary.entities.mentions.length)} s="distinct @handles across the sample" />
+          </div>
+
+          <Sheet open={!!detail} onOpenChange={(open) => { if (!open) setDetail(null); }}>
+            <SheetContent className="sp-detail w-full sm:max-w-xl">
+              {detail && <>
+                <SheetHeader><SheetTitle>Post details</SheetTitle>
+                  <SheetDescription>@{detail.handle} · {when(detail.createdAt)} · {detail.reply ? "Reply" : "Post"}</SheetDescription></SheetHeader>
+                <p className="sp-detail-text">{detail.text}</p>
+                <div className="sp-kpis">
+                  {([["Impressions", detail.impressions], ["Engagements", engagement(detail)], ["Likes", detail.likes],
+                     ["Reposts", detail.reposts], ["Replies", detail.replies], ["Quotes", detail.quotes],
+                     ["Saves", detail.bookmarks], ["Link clicks", detail.linkClicks], ["Profile clicks", detail.profileClicks]] as const)
+                    .map(([l, v]) => <Kpi key={l} l={l} v={v == null ? "—" : n(v)} />)}
+                </div>
+                <a className="sp-linkish" href={`https://x.com/${detail.handle}/status/${detail.id}`} target="_blank" rel="noopener noreferrer">
+                  <ExternalLink size={14} /> Open the original post on X
+                </a>
+              </>}
+            </SheetContent>
+          </Sheet>
         </>
       )}
 

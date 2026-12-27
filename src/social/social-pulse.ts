@@ -319,3 +319,52 @@ export function publishingCadence(accounts: BrandAccount[], days = 28, now = Dat
   }
   return out;
 }
+
+/**
+ * Channel coverage across the registry: how many companies publish each of the eight channels.
+ * Free — every figure comes from links already on disk, so this costs no X API read.
+ */
+export function channelCoverage(projects: SocialProject[]): Array<{ key: string; label: string; companies: number; share: number }> {
+  const counts = new Map<string, Set<string>>();
+  for (const p of projects) {
+    for (const l of p.links ?? []) {
+      const k = l?.type ?? "";
+      if (!PLATFORM_KEYS.has(k)) continue;
+      (counts.get(k) ?? counts.set(k, new Set()).get(k)!).add(p.id);
+    }
+  }
+  return PLATFORMS
+    .map(([key, label]) => ({ key, label, companies: counts.get(key)?.size ?? 0, share: projects.length ? (counts.get(key)?.size ?? 0) / projects.length : 0 }))
+    .filter((r) => r.companies > 0)
+    .sort((a, b) => b.companies - a.companies);
+}
+
+/**
+ * X presence by sector. Shows where the ecosystem is loud and where it is silent, which the
+ * headline "452 accounts" hides: a sector can be large and almost entirely absent from X.
+ */
+export function sectorPresence(projects: SocialProject[], limit = 10): Array<{ focus: string; companies: number; onX: number; share: number }> {
+  const rows = new Map<string, { companies: number; onX: number }>();
+  for (const p of projects) {
+    const focus = (p.focus || "").trim();
+    if (!focus) continue;
+    const row = rows.get(focus) ?? { companies: 0, onX: 0 };
+    row.companies++;
+    if ((p.links ?? []).some((l) => l?.type === "x" && xHandle(l.url))) row.onX++;
+    rows.set(focus, row);
+  }
+  return [...rows.entries()]
+    .map(([focus, r]) => ({ focus, ...r, share: r.companies ? r.onX / r.companies : 0 }))
+    .sort((a, b) => b.companies - a.companies)
+    .slice(0, limit);
+}
+
+/** Posts per UTC hour across the tracked sample — when this desk actually publishes. */
+export function postingClock(posts: Iterable<{ createdAt: string }>): number[] {
+  const hours = Array.from({ length: 24 }, () => 0);
+  for (const p of posts) {
+    const h = new Date(p.createdAt).getUTCHours();
+    if (Number.isInteger(h) && h >= 0 && h < 24) hours[h]!++;
+  }
+  return hours;
+}

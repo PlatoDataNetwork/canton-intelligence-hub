@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
 import {
   attachLive, companyPostures, extractEntities, filterAccounts, linkHosts, ownedOnlyAccounts, percentile,
-  postureOf, publishingCadence, pulseSummary, socialAccounts, sortAccounts, topPosts, xHandle,
+  channelCoverage, postingClock, postureOf, publishingCadence, pulseSummary, sectorPresence,
+  socialAccounts, sortAccounts, topPosts, xHandle,
   type SocialProject,
 } from "./social-pulse";
 import type { XDataBundle, XPost } from "@/xdata/x-data";
@@ -236,5 +237,44 @@ describe("companyPostures", () => {
     ];
     expect(companyPostures(projects, (id) => id === "a" || id === "c"))
       .toEqual({ amplified: 1, broadcast: 1, quiet: 1, dark: 1 });
+  });
+});
+
+describe("channelCoverage", () => {
+  it("counts a company once per channel and sorts by reach", () => {
+    const rows = channelCoverage([
+      project("a", { links: [{ type: "x", url: "https://x.com/a" }, { type: "linkedin", url: "l" }, { type: "github", url: "g" }, { type: "x", url: "https://x.com/a2" }] }),
+      project("b", { links: [{ type: "x", url: "https://x.com/b" }] }),
+    ]);
+    expect(rows[0]).toMatchObject({ key: "x", companies: 2, share: 1 });
+    expect(rows.find((r) => r.key === "linkedin")).toMatchObject({ companies: 1 });
+    expect(rows.find((r) => r.key === "github")).toBeUndefined();
+  });
+  it("leaves out a channel nobody publishes", () => {
+    expect(channelCoverage([project("a", { links: [{ type: "x", url: "https://x.com/a" }] })]).map((r) => r.key)).toEqual(["x"]);
+  });
+});
+
+describe("sectorPresence", () => {
+  it("reports how much of each sector is on X", () => {
+    const rows = sectorPresence([
+      project("a", { focus: "Custody", links: [{ type: "x", url: "https://x.com/a" }] }),
+      project("b", { focus: "Custody" }),
+      project("c", { focus: "Trading", links: [{ type: "x", url: "https://x.com/c" }] }),
+    ]);
+    expect(rows[0]).toMatchObject({ focus: "Custody", companies: 2, onX: 1, share: 0.5 });
+    expect(rows[1]).toMatchObject({ focus: "Trading", onX: 1, share: 1 });
+  });
+  it("ignores a company with no sector", () => {
+    expect(sectorPresence([project("a")])).toEqual([]);
+  });
+});
+
+describe("postingClock", () => {
+  it("buckets posts by UTC hour", () => {
+    const clock = postingClock([{ createdAt: "2026-12-01T09:30:00Z" }, { createdAt: "2026-12-02T09:05:00Z" }, { createdAt: "2026-12-02T23:00:00Z" }]);
+    expect(clock[9]).toBe(2);
+    expect(clock[23]).toBe(1);
+    expect(clock).toHaveLength(24);
   });
 });

@@ -17,3 +17,20 @@
 - The per-company tab is a React portal into the one empty slot the legacy company page leaves in its
   Social tab (`data-company-social` in `public/canton/company.js`). React owns the slot only; the
   channel links, evidence and forum stats in that tab stay legacy.
+
+## The Publishing lane reuses the X Data page's filters — do not fork them
+
+`SocialPulsePage` imports `filterPosts` and `summarize` from `src/xdata/`. Both
+pages therefore rank and total a post identically. If you need a new sort or a
+new metric here, add it in `src/xdata/x-filters.ts` so `/x-data` gets it too;
+a second copy of that logic will drift and the two pages will disagree about
+what a post scored.
+
+## No decorative chart where a figure will do
+
+The first build opened on a dot field — one dot per account, placed by pulse
+percentile. It looked like a galaxy and answered no question: you could not read
+a name, a rank or a number off it. It was replaced (2026-12-27) with channel
+coverage, sector presence and a pulse ranking, all of which are readable and all
+of which filter the directory on click. Prefer the same trade here: a figure
+someone can act on over a shape.

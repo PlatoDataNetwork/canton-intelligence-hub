@@ -93,3 +93,47 @@
 .sp-quad-static b{display:block;font-size:22px;font-weight:600;color:var(--ink3)}
 .sp-quad-static em{display:block;font-style:normal;font-size:13px;margin-top:2px}
 .sp-quad-static small{display:block;font-size:11.5px;color:var(--ink3);margin-top:5px;line-height:1.5}
+
+/* Pulse lane, galaxy replaced by figures: channel coverage, sector presence, a pulse ranking. */
+.sp-split{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:26px;margin-bottom:26px;align-items:start}
+.sp-bars{display:flex;flex-direction:column;gap:1px;border:1px solid var(--sp-line);border-radius:12px;overflow:hidden;background:var(--sp-line)}
+.sp-bars button{display:grid;grid-template-columns:86px 1fr 54px 44px;gap:12px;align-items:center;padding:11px 14px;background:var(--panel,#121216);border:0;color:var(--ink);font:inherit;font-size:13px;text-align:left;cursor:pointer}
+.sp-bars button:hover{background:rgb(var(--brand-y-rgb,230 255 106) / .05)}
+.sp-bars button[aria-pressed=true]{background:rgb(var(--brand-y-rgb,230 255 106) / .1)}
+.sp-bars i{display:block;height:7px;border-radius:4px;background:var(--sp-line);overflow:hidden}
+.sp-bars em{display:block;height:100%;border-radius:4px;background:var(--lime);font-style:normal}
+.sp-bars b{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.sp-bars small{text-align:right;color:var(--ink3);font-size:11px;font-variant-numeric:tabular-nums}
+.sp-mini{display:inline-block;width:46px;height:5px;border-radius:3px;background:var(--sp-line);margin-right:8px;vertical-align:middle;overflow:hidden}
+.sp-mini i{display:block;height:100%;background:var(--lime);border-radius:3px}
+.sp-rank{display:flex;flex-direction:column;gap:1px;border:1px solid var(--sp-line);border-radius:12px;overflow:hidden;background:var(--sp-line);margin-bottom:26px}
+.sp-rank button{display:grid;grid-template-columns:28px minmax(140px,1fr) minmax(0,1.1fr) 110px 38px;gap:12px;align-items:center;padding:10px 14px;background:var(--panel,#121216);border:0;color:var(--ink);font:inherit;font-size:13px;text-align:left;cursor:pointer}
+.sp-rank button:hover{background:rgb(var(--brand-y-rgb,230 255 106) / .05)}
+.sp-rank .r{color:var(--ink3);font-variant-numeric:tabular-nums;font-size:12px}
+.sp-rank .h{font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sp-rank .h em{font-style:normal;font-size:9.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--lime);border:1px solid var(--lime);border-radius:4px;padding:1px 5px;margin-left:7px}
+.sp-rank .c{color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sp-rank .b{height:6px;border-radius:3px;background:var(--sp-line);overflow:hidden}
+.sp-rank .b i{display:block;height:100%;background:var(--lime);border-radius:3px}
+.sp-rank b{text-align:right;font-variant-numeric:tabular-nums}
+
+/* Live post stream — the X Data post-performance controls, on this page. */
+.sp-tools-wide{grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));margin-bottom:12px}
+.sp-view{display:flex;gap:7px;align-items:center}
+.sp-view em{font-style:normal;font-size:12px;color:var(--ink3);padding:0 4px;white-space:nowrap}
+.sp-ranks{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:16px}
+.sp-ranks button{background:none;border:1px solid var(--sp-line);border-radius:7px;color:var(--ink2);font:inherit;font-size:12px;padding:6px 11px;cursor:pointer}
+.sp-ranks button:hover{border-color:var(--lime);color:var(--ink)}
+.sp-ranks button[aria-pressed=true]{border-color:var(--lime);color:var(--lime)}
+.sp-stream-copy{max-width:min(46vw,520px)}
+.sp-stream-copy button{background:none;border:0;padding:0;color:var(--ink);font:inherit;font-size:13px;text-align:left;cursor:pointer;display:-webkit-box;-webkit-line-clamp:2;line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.sp-stream-copy button:hover{color:var(--lime)}
+.sp-stream-copy small{display:block;color:var(--ink3);font-size:11px;margin-top:4px}
+.sp-pager{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--ink3);margin-top:12px;margin-bottom:26px}
+.sp-clock{display:flex;align-items:flex-end;gap:4px;height:84px;margin-top:10px}
+.sp-clock i{flex:1;border-radius:3px 3px 0 0;background:var(--lime);display:block}
+.sp-clock i[data-empty=true]{opacity:.14}
+.sp-linkish{background:none;border:0;padding:0;color:var(--lime);font:inherit;font-size:12.5px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+.sp-linkish:hover{text-decoration:underline}
+.sp-post .sp-linkish{margin-top:10px}
+.sp-detail-text{font-size:14px;line-height:1.65;margin:18px 0;white-space:pre-wrap}
