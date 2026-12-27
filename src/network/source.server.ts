@@ -3,20 +3,13 @@
  * Reads public Canton chain data for /network and shapes it for the page and the Agent.
  * Validator contact e-mails and other fields the page does not need are dropped here.
  *
- * Each read uses this host's Lighthouse key through the shared cached proxy. Hosts without a working key
- * (the Vercel custom domain) read the Lovable host's public route instead, as X Data does. If neither
- * answers, the last good copy is returned and marked stale with the time it was observed.
+ * Each read goes through the same reader as /api/public/explorer (src/lib/explorer-live.server.ts): this host's
+ * Lighthouse key, then the Lovable host's public route, then the last good copy, marked stale with the time it
+ * was observed.
  */
-import { createExplorerProxy } from "@/lib/explorer-proxy";
+import { readExplorer } from "@/lib/explorer-live.server";
 import seedChain from "../../public/canton/data/explorer-startup.json";
-import seedFund from "../../public/canton/data/devfund-startup.json";
-import seedRewards from "../../public/canton/data/sv-rewards-startup.json";
 import { functionOf, type Beneficiary, type Core, type Day, type Economy, type FnId, type Governance, type Grant, type LedgerEvent, type Operator, type Proposal, type Pulse, type RewardNode, type Round, type Stamp, type Totals, type Transfer, type TransferPage, type Update, type ValidatorRow } from "./model";
-
-const UPSTREAM = "https://canton-signals.lovable.app/api/public/explorer";
-const chain = createExplorerProxy(seedChain as never);
-const fund = createExplorerProxy(seedFund as never);
-const rewards = createExplorerProxy(seedRewards as never);
 
 type Read = { data: any; stamp: Stamp };
 type Kept = { until: number; read: Read };
@@ -36,16 +29,11 @@ function read(p: string, params: Record<string, string> = {}): Promise<Read> {
   queue = next.catch(() => undefined);
   return next;
 }
-async function fetchOne(p: string, params: Record<string, string>, qs: string): Promise<Read> {
+async function fetchOne(p: string, _params: Record<string, string>, qs: string): Promise<Read> {
   const hit = kept.get(qs);
   if (hit && hit.until > Date.now()) return hit.read;
-  const proxy = p === "svs/rewards" ? rewards : p === "svs" || p.startsWith("dev-fund") ? fund : chain;
-  const local = await open(await proxy(new Request(`https://local.invalid/?${qs}`), process.env["LIGHTHOUSE_API_KEY"]));
-  let best = local;
-  if (!local || local.stamp.stale) {
-    const away = await fetch(`${UPSTREAM}?${qs}`, { signal: AbortSignal.timeout(12_000) }).then(open).catch(() => null);
-    if (away && (!best || away.stamp.at > best.stamp.at)) best = away;
-  }
+  // The shared reader checks the request, then tries this host's key, the Lovable host and the snapshot, in that order.
+  let best = await open(await readExplorer(new Request(`https://local.invalid/?${qs}`), process.env["LIGHTHOUSE_API_KEY"])).catch(() => null);
   // A copy this server read earlier beats an older snapshot.
   if (hit && (!best || hit.read.stamp.at > best.stamp.at)) best = { data: hit.read.data, stamp: { ...hit.read.stamp, stale: true } };
   if (!best) throw new Error(`No ${p} data`);

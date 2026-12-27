@@ -18,17 +18,20 @@
 .nx-btn:hover:not(:disabled){border-color:var(--nx-accent)}
 .nx-btn.main{background:var(--nx-accent);border-color:var(--nx-accent);color:var(--bg);font-weight:600}
 
-.nx-head{display:grid;grid-template-columns:minmax(260px,1.1fr) 3fr;border-block:1px solid var(--line2);margin:22px 0 0}
+/* The headline follows the width it is given, not the window: the docked Agent narrows the page. */
+.nx-headbox{container-type:inline-size;container-name:nxhead;margin:22px 0 0}
+.nx-head{display:grid;grid-template-columns:minmax(260px,1.1fr) minmax(0,3fr);border-block:1px solid var(--line2)}
 .nx-head button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;background:none;border:0;padding:16px 18px;text-align:left;min-width:0}
 .nx-head button:hover{background:var(--panel2)}
 .nx-head span{font-size:13px;color:var(--ink2)}
 .nx-head small{font-size:12px;color:var(--ink3);min-height:18px}
 .nx-head small.up{color:var(--good)}.nx-head small.down{color:var(--bad)}
-.nx-head b{font-size:22px;line-height:1.25;font-weight:650;font-variant-numeric:tabular-nums}
+.nx-head b{font-size:22px;line-height:1.25;font-weight:650;font-variant-numeric:tabular-nums;max-width:100%;overflow-wrap:anywhere}
+.nx-head :is(span,small){max-width:100%;overflow-wrap:anywhere}
 .nx-lead{border-right:1px solid var(--line)!important;padding-left:0!important}
 .nx-lead b{font-size:46px;line-height:1.1;letter-spacing:-.02em}
 .nx-lead .nx-spark{margin-top:auto;padding-top:8px}
-.nx-tiles{display:grid;grid-template-columns:repeat(3,1fr)}
+.nx-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));min-width:0}
 .nx-tiles button:nth-child(-n+3){border-bottom:1px solid var(--line)}
 .nx-spark{width:100%;height:36px;display:block}
 .nx-spark polyline{fill:none;stroke:var(--nx-accent);stroke-width:1.75;vector-effect:non-scaling-stroke;stroke-linejoin:round}
@@ -51,7 +54,7 @@
 .nx-chip:hover{background:var(--panel2)}
 
 .nx-body{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:28px;margin-top:20px;align-items:start}
-.nx-side{display:grid;gap:20px;min-width:0}
+.nx-side{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;min-width:0}
 .nx-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .nx-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--nx-r);padding:18px;min-width:0}
 .nx-card>h3+:not(.nx-note){margin-top:12px}
@@ -185,7 +188,34 @@
 /* The docked Agent sits beside the page instead of over it; an open record moves above the view. */
 @media(min-width:901px){body.owa-docked .ci-page:has(>.nx){right:380px}}
 @media(min-width:901px) and (max-width:1750px){body.owa-docked .nx-body{grid-template-columns:minmax(0,1fr)}body.owa-docked .nx-side{display:contents}body.owa-docked .nx-detail{position:static;order:-1;max-height:none;box-shadow:none;border-width:1px;border-radius:var(--nx-r);padding-bottom:18px}body.owa-docked .nx-multiples{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:820px){.nx-head{grid-template-columns:1fr}.nx-lead{border-right:0!important;border-bottom:1px solid var(--line)!important}.nx-tiles{grid-template-columns:repeat(2,1fr)}.nx-tiles button{border-bottom:1px solid var(--line)!important;padding-inline:0 12px}.nx-grid,.nx-stackcol{grid-template-columns:minmax(0,1fr)}.nx-facts.big{grid-template-columns:repeat(2,1fr)}}
+@container nxhead (max-width:760px){.nx-head{grid-template-columns:minmax(0,1fr)}.nx-lead{border-right:0!important;border-bottom:1px solid var(--line)!important}.nx-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.nx-tiles button{border-bottom:1px solid var(--line)!important;padding-inline:0 12px}}
+@container nxhead (max-width:300px){.nx-tiles{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:820px){.nx-grid,.nx-stackcol{grid-template-columns:minmax(0,1fr)}.nx-facts.big{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:900px){.nx-detail{padding-bottom:calc(84px + env(safe-area-inset-bottom))}}
 @media(max-width:640px){.nx-filters{position:static}.nx-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.nx-search{width:auto;grid-column:1/-1}.nx .nx-select{max-width:none;width:100%}.nx-share{margin:0;justify-content:center}.nx-table .h{display:none}.nx-table td{max-width:170px}.nx-card{padding:16px 14px}.nx-cols{margin-left:36px}.nx-yaxis span{left:-36px}.nx-multiples{grid-template-columns:minmax(0,1fr)}.nx-bars :is(button,div){padding-block:9px}.nx-lead b{font-size:40px}}
+.nx-body.full{grid-template-columns:minmax(0,1fr)}
+.nx-body.full .nx-insights{max-width:720px}
+
+/* Explorer tab: the Explorer page's own module (public/canton/explorer.js), given the Network look. No layout of its own here. */
+.nx-explorer{min-width:0}
+.nx-explorer-box{min-width:0}
+.nx .cx-root{font-size:13px;color:var(--ink)}
+.nx .cx-root h3{font-size:16px}
+.nx .cx-root .src{margin:0 0 12px;color:var(--ink2);font-size:13px;line-height:1.5}
+.nx .cx-root .pill{display:inline-flex;align-items:center;min-height:28px;padding:0 10px;border:1px solid var(--line2);border-radius:99px;background:none;font-size:12px;color:var(--ink2)}
+.nx .cx-root :is(.cx-stat,.cx-spark,.cx-feed,.cx-side,.cx-card,.cx-round){border-radius:var(--nx-r)}
+.nx .cx-root .cx-stat{padding:16px 18px}
+.nx .cx-root .cx-stat small,.nx .cx-root .cx-mini small{font:inherit;font-size:13px;letter-spacing:0;text-transform:none;color:var(--ink2)}
+.nx .cx-root .cx-stat b{font-weight:650}
+.nx .cx-root .cx-tab{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border:1px solid var(--line2);border-radius:var(--nx-r);background:none;font-size:13px;color:var(--ink);white-space:nowrap}
+.nx .cx-root .cx-tab:hover{border-color:var(--nx-accent)}
+.nx .cx-root .cx-tab.on{background:var(--nx-accent);border-color:var(--nx-accent);color:var(--bg);font-weight:600}
+.nx .cx-root .cx-bar input{flex:1 1 260px;height:36px;min-width:0;padding:0 12px;border:1px solid var(--line2);border-radius:var(--nx-r);background:var(--panel);font-size:13px}
+.nx .cx-root .cx-live{font:inherit;font-size:12px;color:var(--ink2)}
+.nx .cx-root :is(.cx-row,.cx-kv,.cx-hb,.cx-round,.cx-disc,.cx-sparkl){font-family:inherit;font-variant-numeric:tabular-nums}
+.nx .cx-root .cx-head{letter-spacing:0;text-transform:none;font-size:12px}
+.nx .cx-root .cx-side{top:124px;max-height:calc(100dvh - 148px);overflow:auto;padding:18px}
+.nx .cx-root .cx-card{padding:18px}
+.nx .cx-root a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--line2);text-underline-offset:3px}
+@media(max-width:640px){.nx .cx-root .cx-side{max-height:none}}
 @media(prefers-reduced-motion:reduce){.nx-loading span{animation:none}}

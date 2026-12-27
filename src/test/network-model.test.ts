@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { SELF, activeFilters, applyPatch, coreInsights, countBy, filterGrants, filterTransfers, filterValidators, functionOf, parseState, plainChoice, sizeOf, toSearch, toValidators, weekTrend, type Core, type Transfer, type ValidatorRow } from "@/network/model";
+import { APPLIES, SELF, VIEWS, VIEW_LABEL, activeFilters, applyPatch, coreInsights, countBy, filterGrants, filterTransfers, filterValidators, functionOf, parseState, plainChoice, sizeOf, toSearch, toValidators, weekTrend, type Core, type Transfer, type ValidatorRow } from "@/network/model";
 import { layout } from "@/network/NetworkMap";
 
 const state = (q: string) => parseState(Object.fromEntries(new URLSearchParams(q)));
@@ -20,6 +20,15 @@ describe("network view address", () => {
     expect(state("?q=<script>alert(1)</script>").q).not.toMatch(/[<>]/);
   });
   it("keeps old company links working", () => { expect(state("?focus=5-north")).toMatchObject({ view: "ecosystem", sel: { kind: "project", id: "5-north" } }); });
+  it("opens the Explorer tab from its address, last in the list, with no page filter narrowing it", () => {
+    expect(VIEWS.at(-1)).toBe("explorer");
+    expect(VIEWS.indexOf("explorer")).toBe(VIEWS.indexOf("ecosystem") + 1);
+    expect(VIEW_LABEL.explorer).toBe("Explorer");
+    expect(state("?view=explorer")).toEqual({ view: "explorer", days: 180 });
+    expect(toSearch(state("?view=explorer"))).toBe("?view=explorer");
+    expect(toSearch(applyPatch(state("?view=ecosystem&cat=Custody"), { view: "explorer", sel: null }))).toBe("?view=explorer&cat=Custody");
+    expect(Object.values(APPLIES).some((views) => views.includes("explorer"))).toBe(false);
+  });
   it("clears a filter with null", () => { const s = applyPatch(state("?op=x&days=7"), { op: null, days: null }); expect(s).toEqual({ view: "map", days: 180 }); expect(activeFilters(s)).toEqual([]); });
 });
 describe("network figures", () => {

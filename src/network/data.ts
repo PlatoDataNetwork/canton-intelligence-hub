@@ -11,7 +11,8 @@ async function get<T>(query: string, signal: AbortSignal): Promise<T> {
 /** An older copy is shown at once, then checked again until a live read answers. */
 const heal = (q: { state: { data?: { asOf: Record<string, Stamp> } | undefined } }) => (q.state.data && Object.values(q.state.data.asOf).some((a) => a.stale) ? 25_000 : false);
 const calm = { refetchOnWindowFocus: false, retry: 1, gcTime: 30 * 60_000 } as const;
-export const useCore = () => useQuery({ queryKey: ["network", "core"], queryFn: ({ signal }) => get<Core>("part=core", signal), staleTime: 5 * 60_000, refetchInterval: heal, ...calm });
+/** `live` keeps the headline within a minute of the chain while a live view (the Explorer tab) is open and the browser tab is visible. */
+export const useCore = (live = false) => useQuery({ queryKey: ["network", "core"], queryFn: ({ signal }) => get<Core>("part=core", signal), staleTime: live ? 45_000 : 5 * 60_000, refetchInterval: live ? 60_000 : heal, refetchIntervalInBackground: false, ...calm });
 export const useEconomy = (enabled: boolean) => useQuery({ queryKey: ["network", "economy"], queryFn: ({ signal }) => get<Economy>("part=economy", signal), staleTime: 10 * 60_000, refetchInterval: heal, enabled, ...calm });
 export const useGovernance = (enabled: boolean) => useQuery({ queryKey: ["network", "governance"], queryFn: ({ signal }) => get<Governance>("part=governance", signal), staleTime: 10 * 60_000, refetchInterval: heal, enabled, ...calm });
 export const useLookup = (q: string) => useQuery({ queryKey: ["network", "lookup", q], queryFn: ({ signal }) => get<Lookup>(`part=lookup&q=${encodeURIComponent(q)}`, signal), staleTime: 5 * 60_000, enabled: q.length > 2, ...calm });

@@ -29,9 +29,9 @@ export type TransferPage = { rows: Transfer[]; next: number | null; asOf: Record
 
 /* ---------- view state ---------- */
 
-export const VIEWS = ["map", "activity", "transfers", "validators", "operators", "governance", "economy", "ecosystem"] as const;
+export const VIEWS = ["map", "activity", "transfers", "validators", "operators", "governance", "economy", "ecosystem", "explorer"] as const;
 export type View = (typeof VIEWS)[number];
-export const VIEW_LABEL: Record<View, string> = { map: "Map", activity: "Activity", transfers: "Transfers", validators: "Validators", operators: "Super validators", governance: "Governance", economy: "Rewards and fund", ecosystem: "Ecosystem" };
+export const VIEW_LABEL: Record<View, string> = { map: "Map", activity: "Activity", transfers: "Transfers", validators: "Validators", operators: "Super validators", governance: "Governance", economy: "Rewards and fund", ecosystem: "Ecosystem", explorer: "Explorer" };
 
 export const STATUSES: Status[] = ["live", "recent", "idle", "dormant"];
 export const STATUS_LABEL: Record<Status, string> = { live: "Active in the last hour", recent: "Active in the last day", idle: "Active in the last 30 days", dormant: "Quiet over 30 days or never seen" };
