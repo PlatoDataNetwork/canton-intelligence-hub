@@ -50,6 +50,36 @@ export function namesCompany(title: string, c: { id: string; name: string }): bo
   return re.test(title);
 }
 
+export const roleNames = (c: Company) => [...new Set((c.roles ?? []).map((x) => ROLES[x] ?? x))];
+
+/** Official Canton news plus the site's own stories, one per headline, newest first. The briefing and its index card both read this list. */
+export function mergeStories(c: Company, r: RegistryData, stories: Story[] = []): Story[] {
+  const seen = new Set<string>();
+  return [...(c.news ?? []).flatMap((i): Story[] => { const n = r.news[i]; return n && web(n.url) ? [{ title: tidy(n.title), url: n.url, date: (n.published ?? "").slice(0, 10), source: "Canton Network" }] : []; }), ...stories]
+    .filter((s) => { const k = s.title.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim().slice(0, 60); return k && !seen.has(k) && !!seen.add(k); }).sort((a, b) => b.date.localeCompare(a.date));
+}
+
+/** How many of a company's newest stored stories a briefing reads. The index reads the same number, so it never shows an older one. */
+export const STORY_ROWS = 30;
+export type FeedRow = { title: string | null; url: string; host: string | null; published_at: string | null; project_ids?: string[] | null };
+/** The site's own stories that name the company in the headline. Search-result titles cut with "..." or "|" are left out. */
+export function feedStories(rows: FeedRow[], c: { id: string; name: string }): Story[] {
+  const host = (h: string | null) => (h ?? "").replace(/^www\./, "");
+  return rows.filter((x) => x.title && /^https?:\/\//.test(x.url) && namesCompany(x.title, c))
+    .map((x) => ({ title: x.title ?? "", url: x.url, date: (x.published_at ?? "").slice(0, 10), source: host(x.host) === "canton.w3ai.io" ? "Canton Signals" : host(x.host) }));
+}
+
+export type BriefingRow = { slug: string; name: string; category: string; line: string; logo: string | null; website: string | null; roles: string[]; headline: Story | null };
+/** The index cards. `feed` is the newest stored stories across all companies, newest first; each company reads only its newest STORY_ROWS, as its briefing does. */
+export function briefingRows(r: RegistryData, feed: FeedRow[] = []): BriefingRow[] {
+  const by = new Map(r.projects.map((p) => [p.id, p])), mine = new Map<string, FeedRow[]>(COMPANIES.map((e) => [e.id, []]));
+  for (const row of feed) for (const id of row.project_ids ?? []) { const list = mine.get(id); if (list && list.length < STORY_ROWS) list.push(row); }
+  return COMPANIES.flatMap((e) => {
+    const c = by.get(e.id); if (!c) return [];
+    return [{ slug: e.slug, name: c.name, category: c.categories?.[0] ?? "Uncategorised", line: tidy(c.tagline?.text), logo: web(c.logo), website: web(c.website), roles: roleNames(c), headline: mergeStories(c, r, feedStories(mine.get(e.id) ?? [], c))[0] ?? null }];
+  });
+}
+
 export function buildBriefing(entry: { id: string; slug: string }, r: RegistryData, extra: { stories?: Story[]; github?: Github | null; now?: number } = {}): Briefing | null {
   const c = r.projects.find((p) => p.id === entry.id); if (!c) return null;
   const said = (c.descriptions ?? []).filter((d) => tidy(d.text)), official = said.find((d) => d.source === "canton.network");
@@ -57,15 +87,14 @@ export function buildBriefing(entry: { id: string; slug: string }, r: RegistryDa
   const about = best ? { text: sentences(best.text ?? "", 620), source: best.source ?? "" } : { text: tagline || "The registry holds no description for this company yet.", source: tagline ? "canton.network" : "" };
   const canton = official && official !== best ? sentences(official.text ?? "", 260) : null;
   const facts = FACTS.flatMap((k) => { const v = c.facts?.[k]?.value; return typeof v === "string" && tidy(v) ? [{ label: LABEL[k] ?? k, value: sentences(v, 110) }] : []; });
-  const seen = new Set<string>(), all = [...(c.news ?? []).flatMap((i): Story[] => { const n = r.news[i]; return n && web(n.url) ? [{ title: tidy(n.title), url: n.url, date: (n.published ?? "").slice(0, 10), source: "Canton Network" }] : []; }), ...(extra.stories ?? [])]
-    .filter((s) => { const k = s.title.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim().slice(0, 60); return k && !seen.has(k) && !!seen.add(k); }).sort((a, b) => b.date.localeCompare(a.date));
+  const all = mergeStories(c, r, extra.stories);
   const near = new Map<string, number>();
   for (const e of r.relationships) if (e.kind !== "canton_network" && e.kind !== "mentioned_in_profile" && (e.a === c.id || e.b === c.id)) { const o = e.a === c.id ? e.b : e.a; if (!NETWORK.has(o)) near.set(o, (near.get(o) ?? 0) + 1); }
   const peers = [...near].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 8).flatMap(([id]) => { const p = r.projects.find((x) => x.id === id); return p ? [{ name: p.name, slug: COMPANIES.find((x) => x.id === id)?.slug ?? null }] : []; });
   const have = new Set(facts.map((f) => f.label)), dates = (c.sources ?? []).map((s) => (s.checked_at ?? s.fetched_at ?? "").slice(0, 10)).filter(Boolean).sort();
   return {
     slug: entry.slug, name: c.name, registryId: c.id, tagline, category: c.categories?.[0] ?? "Uncategorised", website: web(c.website), logo: web(c.logo), about, canton,
-    listing: LISTING[c.verification ?? ""] ?? "Listed in the Canton registry.", roles: [...new Set((c.roles ?? []).map((x) => ROLES[x] ?? x))], facts,
+    listing: LISTING[c.verification ?? ""] ?? "Listed in the Canton registry.", roles: roleNames(c), facts,
     missing: FACTS.map((k) => LABEL[k] ?? k).filter((k) => !have.has(k)), stories: all.slice(0, 5), storyTotal: all.length, peers, github: extra.github ?? null,
     sources: (c.sources ?? []).flatMap((s) => (web(s.url) ? [{ name: s.name ?? "Source", url: s.url as string }] : [])), profileDate: dates.at(-1) ?? c.last_verified ?? null, builtAt: new Date(extra.now ?? Date.now()).toISOString(),
   };

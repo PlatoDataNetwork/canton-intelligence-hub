@@ -1,6 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
-import { COMPANIES, buildBriefing, findCompany, namesCompany, type Briefing, type Github, type RegistryData, type Story } from "./build";
+import { COMPANIES, STORY_ROWS, briefingRows, buildBriefing, feedStories, findCompany, type BriefingRow, type Briefing, type FeedRow, type Github, type RegistryData, type Story } from "./build";
 
 const registry = async () => (await import("../../public/canton/data/registry.json")).default as unknown as RegistryData;
 
@@ -13,14 +13,22 @@ async function githubOf(id: string): Promise<Github | null> {
   return { accounts: rows.length, repos: rows.reduce((n, x) => n + (x.repos ?? 0), 0), stars: rows.reduce((n, x) => n + (x.stars ?? 0), 0), lastPush: last((x) => x.last_push), observedAt: last((x) => x.observed_at), url: first.url };
 }
 
-/** The site's own stories that name the company in the headline. Search-result titles cut with "..." or "|" are left out. */
+const STORY_COLUMNS = "title,url,host,published_at";
 async function storiesOf(id: string, name: string): Promise<Story[]> {
   const { supabase } = await import("@/integrations/supabase/client");
-  const { data, error } = await supabase.from("feed_items").select("title,url,host,published_at").in("source_type", ["web", "muse"]).contains("project_ids", [id])
-    .not("published_at", "is", null).order("published_at", { ascending: false }).limit(30);
+  const { data, error } = await supabase.from("feed_items").select(STORY_COLUMNS).in("source_type", ["web", "muse"]).contains("project_ids", [id])
+    .not("published_at", "is", null).order("published_at", { ascending: false }).limit(STORY_ROWS);
   if (error) throw new Error("stories unavailable");
-  return (data ?? []).filter((x) => x.title && /^https?:\/\//.test(x.url) && namesCompany(x.title, { id, name }))
-    .map((x) => ({ title: x.title, url: x.url, date: (x.published_at ?? "").slice(0, 10), source: (x.host ?? "").replace(/^www\./, "") === "canton.w3ai.io" ? "Canton Signals" : (x.host ?? "").replace(/^www\./, "") }));
+  return feedStories(data ?? [], { id, name });
+}
+
+/** One read for every card: the newest stored stories that tag any of the 100 companies. */
+async function recentStories(): Promise<FeedRow[]> {
+  const { supabase } = await import("@/integrations/supabase/client");
+  const { data, error } = await supabase.from("feed_items").select(`${STORY_COLUMNS},project_ids`).in("source_type", ["web", "muse"]).overlaps("project_ids", COMPANIES.map((c) => c.id))
+    .not("published_at", "is", null).order("published_at", { ascending: false }).limit(1000);
+  if (error) throw new Error("stories unavailable");
+  return data ?? [];
 }
 
 const quiet = async <T>(what: string, p: Promise<T>, none: T): Promise<T> => { try { return await p; } catch (e) { console.error(`briefing ${what} unavailable`, e instanceof Error ? e.message : ""); return none; } };
@@ -34,8 +42,9 @@ export const getBriefing = createServerFn({ method: "GET" })
     return buildBriefing(entry, r, { stories, github });
   });
 
-export type BriefingRow = { slug: string; name: string; category: string; line: string };
+/** The index cards. Shared caches and the browser keep the reply for ten minutes; a reply without stories is not kept, so it recovers on the next visit. */
 export const listBriefings = createServerFn({ method: "GET" }).handler(async (): Promise<BriefingRow[]> => {
-  const by = new Map((await registry()).projects.map((p) => [p.id, p]));
-  return COMPANIES.flatMap((e) => { const p = by.get(e.id); return p ? [{ slug: e.slug, name: p.name, category: p.categories?.[0] ?? "Uncategorised", line: p.tagline?.text ?? "" }] : []; });
+  const r = await registry(), feed = await quiet<FeedRow[] | null>("stories", recentStories(), null);
+  if (feed) { const { getRequest, setResponseHeader } = await import("@tanstack/react-start/server"); if (new URL(getRequest().url).pathname.startsWith("/_serverFn")) setResponseHeader("Cache-Control", "public, max-age=600, s-maxage=600"); }
+  return briefingRows(r, feed ?? []);
 });

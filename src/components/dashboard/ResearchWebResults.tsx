@@ -83,7 +83,25 @@ function Favicon({ src }: { src?: string | undefined }) {
   );
 }
 
-function WebResults({ question }: { question: string }) {
+export type WebResultsProps = {
+  /** What the search is asked. */
+  question: string;
+  /** What the status line calls it, when the search text is not fit to show. */
+  label?: string;
+  /** How far back to look; the route defaults to a month. */
+  freshness?: "month" | "year";
+  emptyText?: string;
+  /** A close button instead of the link back to all research. */
+  onClose?: () => void;
+  closeHref?: string;
+  closeLabel?: string;
+  /** Wait this long before searching, so flicking between subjects sends nothing for the ones passed over. */
+  delayMs?: number;
+};
+
+export function WebResults({ question, label, freshness, emptyText, onClose, closeHref, closeLabel, delayMs }: WebResultsProps) {
+  const shown = label ?? question;
+  const cacheKey = freshness ? `${freshness}|${question}` : question;
   const [sources, setSources] = useState<Source[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
@@ -99,16 +117,16 @@ function WebResults({ question }: { question: string }) {
     setLoading(true);
     setError(false);
     setPage(1);
-    const saved = cache.get(question);
+    const saved = cache.get(cacheKey);
     if (saved && !retry) {
       setSources(saved);
       setLoading(false);
       return;
     }
-    fetch("/api/public/research-search", {
+    const search = () => fetch("/api/public/research-search", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ question, count: 100 }),
+      body: JSON.stringify({ question, count: 100, ...(freshness ? { freshness } : {}) }),
       signal: controller.signal,
     })
       .then(async (response) => {
@@ -117,8 +135,8 @@ function WebResults({ question }: { question: string }) {
         const results = data.sources
           .filter((s) => isWebUrl(s?.url) && !samePage(s.url))
           .sort((a, b) => Number(b.kind === "news") - Number(a.kind === "news"));
-        cache.set(question, results);
-        if (cache.size > 12) {
+        cache.set(cacheKey, results);
+        if (cache.size > 60) {
           const first = cache.keys().next().value;
           if (first) cache.delete(first);
         }
@@ -130,31 +148,47 @@ function WebResults({ question }: { question: string }) {
       .finally(() => {
         if (!controller.signal.aborted) setLoading(false);
       });
-    return () => controller.abort();
-  }, [question, retry]);
+    const timer = delayMs ? setTimeout(search, delayMs) : (search(), undefined);
+    return () => {
+      if (timer) clearTimeout(timer);
+      controller.abort();
+    };
+  }, [question, cacheKey, freshness, delayMs, retry]);
 
   const status = loading
-    ? `Searching for “${question}”`
+    ? `Searching for “${shown}”`
     : error
       ? "Search temporarily unavailable"
-      : `${sources.length} result${sources.length === 1 ? "" : "s"} for “${question}”`;
+      : `${sources.length} result${sources.length === 1 ? "" : "s"} for “${shown}”`;
   return (
     <div className="research-web-panel">
       <header className="research-web-head">
-        <a
-          className="research-web-close"
-          href="/research"
-          aria-label="Close and return to all research"
-          title="Close"
-        >
-          <X size={14} aria-hidden="true" />
-        </a>
+        {onClose ? (
+          <button
+            type="button"
+            className="research-web-close"
+            onClick={onClose}
+            aria-label={closeLabel ?? "Close web results"}
+            title="Close"
+          >
+            <X size={14} aria-hidden="true" />
+          </button>
+        ) : (
+          <a
+            className="research-web-close"
+            href={closeHref ?? "/research"}
+            aria-label={closeLabel ?? "Close and return to all research"}
+            title="Close"
+          >
+            <X size={14} aria-hidden="true" />
+          </a>
+        )}
         <span className="research-web-globe">
           <Globe size={18} strokeWidth={1.8} aria-hidden="true" />
         </span>
         <div>
           <h2>Web results</h2>
-          <p role="status" title={question}>
+          <p role="status" title={shown}>
             {status}
           </p>
         </div>
@@ -173,7 +207,7 @@ function WebResults({ question }: { question: string }) {
             <p>
               {error
                 ? "Related web results could not be loaded."
-                : "No related results were found for this report."}
+                : (emptyText ?? "No related results were found for this report.")}
             </p>
             <button type="button" className="action-btn" onClick={() => setRetry((n) => n + 1)}>
               {error ? "Try again" : "Search again"}

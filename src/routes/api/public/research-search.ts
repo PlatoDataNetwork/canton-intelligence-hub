@@ -1,17 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { z } from "zod";
+import { researchSearchBody as bodySchema } from "@/research/research-search-schema";
 
 /* Fast first step of a research run: search the web and return the source cards.
    The answer is written by /api/public/research, which reuses this list so the
    citation numbers in the answer match the cards on screen.
    Public by prefix, so the caller is verified here: same-origin only. */
-
-const bodySchema = z.object({
-  question: z.string().min(1).max(500),
-  // The rail queues a deep set and pages through it on the client; You.com allows 1-100 per call.
-  count: z.number().int().min(1).max(100).optional(),
-  offset: z.number().int().min(0).max(9).optional(),
-});
 
 function sameOrigin(request: Request) {
   const host = new URL(request.url).host;
@@ -35,7 +28,7 @@ export const Route = createFileRoute("/api/public/research-search")({
 
         const { searchYou, SearchUnavailableError } = await import("@/research/youcom.server");
         try {
-          const sources = await searchYou(parsed.data.question, { count: parsed.data.count ?? 50, offset: parsed.data.offset ?? 0, freshness: "month", maxPerSite: 2 });
+          const sources = await searchYou(parsed.data.question, { count: parsed.data.count ?? 50, offset: parsed.data.offset ?? 0, freshness: parsed.data.freshness ?? "month", maxPerSite: 2 });
           return Response.json({ sources });
         } catch (error) {
           if (error instanceof SearchUnavailableError) return Response.json({ error: error.message }, { status: 503 });
