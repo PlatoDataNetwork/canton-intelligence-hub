@@ -17,6 +17,7 @@ import { useCipIndexFeed } from "./useCipIndexFeed";
 import { FundamentalsTab, PerformanceTab } from "./IndexTabs";
 import CipSensitivityPanel from "./CipSensitivityPanel";
 import LiveHeroCard from "./LiveHeroCard";
+import { HeroBasket } from "./HeroBasket";
 import SixMonthBacktest from "./SixMonthBacktest";
 import { ConstituentPricingOverlay } from "./ConstituentPricingOverlay";
 import { CANDIDATES } from "@/research/cip-basket";
@@ -98,30 +99,6 @@ function FormulaConstituents() {
 }
 
 
-/** The basket's three sleeves, as a bar rather than a sentence. Same figures as the methodology. */
-const SLEEVES = [
-  ["50%", "Canton Coin", "The anchor. One holding, half the basket.", "var(--primary)"],
-  // Lime, cyan, violet: the site's own neon set. The chart palette's #ff8a5c reads as a warning
-  // on a weight bar, and warm tones are out across this site.
-  ["40%", "Criteria-met tokens", "Official Canton Registry and ecosystem-partner tokens that clear the liquidity and market-cap screens, weighted equally.", "var(--cip-neon-2, #22e6ff)"],
-  ["10%", "Other registered", "Other publicly traded Canton registered tokens, weighted equally.", "var(--cip-neon-6, #a06bff)"],
-] as const;
-
-function WeightSplit() {
-  return <div className="mt-5">
-    <div className="flex h-2 overflow-hidden rounded-full" role="img" aria-label="Basket weights: 50% Canton Coin, 40% criteria-met tokens, 10% other registered tokens">
-      {SLEEVES.map(([w, label, , color]) => <span key={label} style={{ width: w, background: color }} title={`${w} ${label}`} />)}
-    </div>
-    <dl className="mt-3 grid gap-x-5 gap-y-2 sm:grid-cols-3">
-      {SLEEVES.map(([w, label, note, color]) => <div key={label}>
-        <dt className="flex items-baseline gap-2"><span className="h-2 w-2 shrink-0 rounded-full" style={{ background: color }} /><span className="text-sm font-bold tabular-nums">{w}</span><span className="text-xs font-semibold">{label}</span></dt>
-        <dd className="mt-1 text-[11px] leading-relaxed text-muted-foreground">{note}</dd>
-      </div>)}
-    </dl>
-    <p className="mt-3 text-[11px] text-muted-foreground">Weights reset daily at 00:00 UTC. A missing price pauses the reset rather than being booked as zero, so the level never moves on a gap. No CIPX token has been issued. <Link to="/index?tab=methodology" className="underline decoration-dotted underline-offset-4">How it is priced →</Link></p>
-  </div>;
-}
-
 const TABS = [
   ["overview", "Overview"], ["technicals", "Technicals"], ["constituents", "Constituents"], ["fundamentals", "Fundamentals"],
   ["performance", "Performance"], ["sensitivity", "Sensitivity"], ["methodology", "Methodology"], ["shock", "Canton Shock"], ["lab", "Analyst"],
@@ -157,9 +134,13 @@ export default function CipIndexExperience() {
     window.history.replaceState(window.history.state, "", url.toString());
   };
   return <main className="min-w-0 text-foreground">
-    <section className="border-b border-border bg-background"><div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10"><div className="grid gap-8 lg:grid-cols-[1.22fr_1fr] lg:items-start"><div className="flex flex-col"><PageHeader as="div" className="page-head-inset !pt-0" eyebrow="Canton Index Protocol" primary="Canton Index" secondary="Protocol." lede="A daily-rebalanced reference basket for the Canton ecosystem, priced live from public market data." /><WeightSplit /><div className="pt-6"><Button asChild size="lg" variant="outline"><AssetLink to="/$" params={{ _splat: "whitepapers/canton-index-protocol" }}><BookOpen className="mr-2 h-4 w-4" />Whitepaper</AssetLink></Button></div></div>
-      <LiveHeroCard idx={idx} ticks={ticks} onRefresh={refresh} refreshing={refreshing} />
-    </div></div></section>
+    <section className="border-b border-border bg-background"><div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10">
+      <HeroBasket idx={idx}
+        header={<PageHeader as="div" className="page-head-inset !pt-0" eyebrow="Canton Index Protocol" primary="Canton Index" secondary="Protocol." lede="A daily-rebalanced reference basket for the Canton ecosystem, priced live from public market data." />}
+        indexCard={<LiveHeroCard idx={idx} ticks={ticks} onRefresh={refresh} refreshing={refreshing} />}
+        footer={<><p className="text-[11px] text-muted-foreground">Weights reset daily at 00:00 UTC. A missing price pauses the reset rather than being booked as zero, so the level never moves on a gap. No CIPX token has been issued. <Link to="/index?tab=methodology" className="underline decoration-dotted underline-offset-4">How it is priced →</Link></p><div className="pt-3"><Button asChild size="lg" variant="outline"><AssetLink to="/$" params={{ _splat: "whitepapers/canton-index-protocol" }}><BookOpen className="mr-2 h-4 w-4" />Whitepaper</AssetLink></Button></div></>}
+      />
+    </div></section>
     <Tabs value={scenario} onValueChange={chooseScenario} className="mx-auto max-w-7xl px-4 pt-6 sm:px-6"><TabsList aria-label="Index scenarios" className="h-auto w-full justify-start gap-1 bg-transparent p-0"><TabsTrigger value="observed" className={TAB_TRIGGER}>Observed Index</TabsTrigger><TabsTrigger value="backtested" className={TAB_TRIGGER}>Six-Month Backtest</TabsTrigger></TabsList></Tabs>
     {scenario === "backtested" ? <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6"><SixMonthBacktest /></div> : <>
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
