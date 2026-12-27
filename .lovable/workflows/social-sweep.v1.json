@@ -1,0 +1,47 @@
+{
+  "manifestVersion": 1,
+  "sdkVersion": "1.4.0",
+  "workflowId": "social-sweep",
+  "description": "Reads at most one registry company's X timeline each hour and saves the rotating Social Pulse sweep state.",
+  "workflowVersion": "v1",
+  "triggers": [
+    {
+      "id": "social-sweep-hourly",
+      "schedule": {
+        "cadence": {
+          "hourly": {}
+        },
+        "timeZone": "UTC",
+        "enabled": true,
+        "overlapPolicy": "skip",
+        "input": {}
+      }
+    }
+  ],
+  "graph": {
+    "source": "inferred",
+    "scope": "handler",
+    "complete": true,
+    "nodes": [
+      {
+        "id": "node-0",
+        "label": "Sweep next X account",
+        "step": {
+          "stepId": "read-next-registry-x-account",
+          "description": "Reads the next registry company's public X timeline and saves its posts for Social Pulse.\n- Reads at most one account per run, up to the existing daily cap of 25 accounts.\n- Requests at most 10 posts for the selected account.\n- Skips the read when the daily cap or minimum gap has been reached.\n- Advances the rotation after a failed account read instead of retrying it.",
+          "executionPolicy": {
+            "maxAttempts": 1,
+            "retryBackoffStrategy": "WORKFLOW_MANIFEST_RETRY_BACKOFF_STRATEGY_V1_EXPONENTIAL",
+            "retryBaseMs": 500,
+            "hasCustomShouldRetry": false,
+            "timeoutMs": 120000
+          }
+        }
+      }
+    ],
+    "edges": [],
+    "diagnostics": []
+  },
+  "current": true,
+  "routePath": "/api/workflows"
+}
