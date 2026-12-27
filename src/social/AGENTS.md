@@ -34,3 +34,33 @@ a name, a rank or a number off it. It was replaced (2026-12-27) with channel
 coverage, sector presence and a pulse ranking, all of which are readable and all
 of which filter the directory on click. Prefer the same trade here: a figure
 someone can act on over a shape.
+
+## The directory sweep is metered — the cap is the budget
+
+`src/social/sweep-plan.ts` holds `DAILY_CAP` (25 accounts/day) and
+`POSTS_PER_ACCOUNT` (10). Together they fix the spend at roughly **$45/month**
+at X's pay-per-use rates (~$0.005/post returned, ~$0.010/account looked up).
+The user approved that figure on 2026-12-27.
+
+**Do not raise either constant to make the stream fill faster.** That is
+spending someone's money, and the page fills on its own: 452 handles at 25/day
+is full coverage in about 19 days. If it genuinely needs to go faster, say so
+and let the user decide, exactly as with the session-sync size guards.
+
+The sweep runs on its own hourly schedule against
+`POST /api/public/social-sweep` (cron-authenticated, like every other sync).
+
+It deliberately does **not** ride `/api/public/feed-sync`: that run has a
+20-second total budget (`RUN_BUDGET_MS`) and a single X read can hang for its
+whole 15-second timeout, which would starve the feed's own website and GitHub
+phases. One tick reads at most one account, and the cap and gap in
+`sweep-plan.ts` decide whether it reads at all, so a scheduler firing more
+often than hourly still cannot overspend.
+
+## A swept row has no impressions, and must not show a zero
+
+X returns `non_public_metrics` only for accounts we own. For the other 449 the
+stream has likes, reposts, replies, quotes and saves and nothing else. Those
+rows render an em dash, never `0` — a zero reads as "nobody saw this". The
+engagement-rate KPI is computed over owned rows alone; mixing them would divide
+the whole stream's engagements by only part of its impressions.

@@ -70,6 +70,39 @@ async function account(handle: string, call: Caller | null, lookup = false): Pro
   }
 }
 
+/**
+ * Reads one PUBLIC account we do not own — used by the rotating directory sweep.
+ * Only public metrics come back: impressions, link clicks and profile clicks are owner-only, so
+ * those stay null rather than being guessed. Billed per post returned, so `max` is the budget.
+ */
+export async function readPublicAccount(handle: string, max: number): Promise<XAccountData> {
+  const call = oauth1Caller() ?? bearerCaller;
+  const base = { handle, fetchedAt: new Date().toISOString() };
+  try {
+    const me = await call(`/2/users/by/username/${encodeURIComponent(handle)}?user.fields=${USER_FIELDS}`);
+    const u = me.data;
+    if (!u?.id) return { ...base, error: "No such account" };
+    const limit = Math.max(5, Math.min(100, max));
+    const tweets = await call(`/2/users/${u.id}/tweets?max_results=${limit}&exclude=retweets&tweet.fields=public_metrics,created_at,referenced_tweets`);
+    const posts: XPost[] = (tweets.data ?? []).map((t: any) => ({
+      id: t.id, text: String(t.text).replaceAll("&gt;", ">").replaceAll("&lt;", "<").replaceAll("&amp;", "&"), createdAt: t.created_at,
+      likes: t.public_metrics?.like_count ?? 0, reposts: t.public_metrics?.retweet_count ?? 0,
+      replies: t.public_metrics?.reply_count ?? 0, quotes: t.public_metrics?.quote_count ?? 0,
+      bookmarks: t.public_metrics?.bookmark_count ?? 0,
+      impressions: t.public_metrics?.impression_count ?? 0,
+      reply: Boolean(t.referenced_tweets?.some((r: any) => r.type === "replied_to")),
+      profileClicks: null, linkClicks: null,
+    }));
+    return {
+      ...base, handle: u.username, name: u.name, avatar: u.profile_image_url, description: u.description,
+      followers: u.public_metrics?.followers_count ?? 0, following: u.public_metrics?.following_count ?? 0,
+      postCount: u.public_metrics?.tweet_count ?? 0, listed: u.public_metrics?.listed_count ?? 0, posts,
+    };
+  } catch (e) {
+    return { ...base, error: e instanceof Error ? e.message.replace(/[A-Za-z0-9_-]{30,}/g, "[redacted]") : "Unavailable" };
+  }
+}
+
 export async function readXData(force = false): Promise<XDataBundle> {
   const { data } = await db.from("feed_sync_state").select("value").eq("key", KEY).maybeSingle();
   const cached = data?.value as XDataBundle | undefined;

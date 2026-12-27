@@ -157,7 +157,9 @@ import { Route as ApiPublicSignalPublishRouteImport } from './routes/api/public/
 import { Route as ApiPublicSignalsRouteImport } from './routes/api/public/signals'
 import { Route as ApiPublicSiteCaptureRouteImport } from './routes/api/public/site-capture'
 import { Route as ApiPublicSiteCaptureImageRouteImport } from './routes/api/public/site-capture-image'
+import { Route as ApiPublicSocialPostsRouteImport } from './routes/api/public/social-posts'
 import { Route as ApiPublicSocialPublishRouteImport } from './routes/api/public/social-publish'
+import { Route as ApiPublicSocialSweepRouteImport } from './routes/api/public/social-sweep'
 import { Route as ApiPublicValidatorNetworkRouteImport } from './routes/api/public/validator-network'
 import { Route as ApiPublicWhitepaperPdfRouteImport } from './routes/api/public/whitepaper-pdf'
 import { Route as ApiPublicXDataRouteImport } from './routes/api/public/x-data'
@@ -963,9 +965,19 @@ const ApiPublicSiteCaptureImageRoute =
     path: '/api/public/site-capture-image',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiPublicSocialPostsRoute = ApiPublicSocialPostsRouteImport.update({
+  id: '/api/public/social-posts',
+  path: '/api/public/social-posts',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicSocialPublishRoute = ApiPublicSocialPublishRouteImport.update({
   id: '/api/public/social-publish',
   path: '/api/public/social-publish',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicSocialSweepRoute = ApiPublicSocialSweepRouteImport.update({
+  id: '/api/public/social-sweep',
+  path: '/api/public/social-sweep',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiPublicValidatorNetworkRoute =
@@ -1348,7 +1360,9 @@ export interface FileRoutesByFullPath {
   '/api/public/signals': typeof ApiPublicSignalsRoute
   '/api/public/site-capture': typeof ApiPublicSiteCaptureRoute
   '/api/public/site-capture-image': typeof ApiPublicSiteCaptureImageRoute
+  '/api/public/social-posts': typeof ApiPublicSocialPostsRoute
   '/api/public/social-publish': typeof ApiPublicSocialPublishRoute
+  '/api/public/social-sweep': typeof ApiPublicSocialSweepRoute
   '/api/public/validator-network': typeof ApiPublicValidatorNetworkRoute
   '/api/public/whitepaper-pdf': typeof ApiPublicWhitepaperPdfRoute
   '/api/public/x-data': typeof ApiPublicXDataRoute
@@ -1540,7 +1554,9 @@ export interface FileRoutesByTo {
   '/api/public/signals': typeof ApiPublicSignalsRoute
   '/api/public/site-capture': typeof ApiPublicSiteCaptureRoute
   '/api/public/site-capture-image': typeof ApiPublicSiteCaptureImageRoute
+  '/api/public/social-posts': typeof ApiPublicSocialPostsRoute
   '/api/public/social-publish': typeof ApiPublicSocialPublishRoute
+  '/api/public/social-sweep': typeof ApiPublicSocialSweepRoute
   '/api/public/validator-network': typeof ApiPublicValidatorNetworkRoute
   '/api/public/whitepaper-pdf': typeof ApiPublicWhitepaperPdfRoute
   '/api/public/x-data': typeof ApiPublicXDataRoute
@@ -1736,7 +1752,9 @@ export interface FileRoutesById {
   '/api/public/signals': typeof ApiPublicSignalsRoute
   '/api/public/site-capture': typeof ApiPublicSiteCaptureRoute
   '/api/public/site-capture-image': typeof ApiPublicSiteCaptureImageRoute
+  '/api/public/social-posts': typeof ApiPublicSocialPostsRoute
   '/api/public/social-publish': typeof ApiPublicSocialPublishRoute
+  '/api/public/social-sweep': typeof ApiPublicSocialSweepRoute
   '/api/public/validator-network': typeof ApiPublicValidatorNetworkRoute
   '/api/public/whitepaper-pdf': typeof ApiPublicWhitepaperPdfRoute
   '/api/public/x-data': typeof ApiPublicXDataRoute
@@ -1932,7 +1950,9 @@ export interface FileRouteTypes {
     | '/api/public/signals'
     | '/api/public/site-capture'
     | '/api/public/site-capture-image'
+    | '/api/public/social-posts'
     | '/api/public/social-publish'
+    | '/api/public/social-sweep'
     | '/api/public/validator-network'
     | '/api/public/whitepaper-pdf'
     | '/api/public/x-data'
@@ -2124,7 +2144,9 @@ export interface FileRouteTypes {
     | '/api/public/signals'
     | '/api/public/site-capture'
     | '/api/public/site-capture-image'
+    | '/api/public/social-posts'
     | '/api/public/social-publish'
+    | '/api/public/social-sweep'
     | '/api/public/validator-network'
     | '/api/public/whitepaper-pdf'
     | '/api/public/x-data'
@@ -2319,7 +2341,9 @@ export interface FileRouteTypes {
     | '/api/public/signals'
     | '/api/public/site-capture'
     | '/api/public/site-capture-image'
+    | '/api/public/social-posts'
     | '/api/public/social-publish'
+    | '/api/public/social-sweep'
     | '/api/public/validator-network'
     | '/api/public/whitepaper-pdf'
     | '/api/public/x-data'
@@ -2459,7 +2483,9 @@ export interface RootRouteChildren {
   ApiPublicSignalsRoute: typeof ApiPublicSignalsRoute
   ApiPublicSiteCaptureRoute: typeof ApiPublicSiteCaptureRoute
   ApiPublicSiteCaptureImageRoute: typeof ApiPublicSiteCaptureImageRoute
+  ApiPublicSocialPostsRoute: typeof ApiPublicSocialPostsRoute
   ApiPublicSocialPublishRoute: typeof ApiPublicSocialPublishRoute
+  ApiPublicSocialSweepRoute: typeof ApiPublicSocialSweepRoute
   ApiPublicValidatorNetworkRoute: typeof ApiPublicValidatorNetworkRoute
   ApiPublicWhitepaperPdfRoute: typeof ApiPublicWhitepaperPdfRoute
   ApiPublicXDataRoute: typeof ApiPublicXDataRoute
@@ -3541,11 +3567,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicSiteCaptureImageRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/social-posts': {
+      id: '/api/public/social-posts'
+      path: '/api/public/social-posts'
+      fullPath: '/api/public/social-posts'
+      preLoaderRoute: typeof ApiPublicSocialPostsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/social-publish': {
       id: '/api/public/social-publish'
       path: '/api/public/social-publish'
       fullPath: '/api/public/social-publish'
       preLoaderRoute: typeof ApiPublicSocialPublishRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/social-sweep': {
+      id: '/api/public/social-sweep'
+      path: '/api/public/social-sweep'
+      fullPath: '/api/public/social-sweep'
+      preLoaderRoute: typeof ApiPublicSocialSweepRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/public/validator-network': {
@@ -4115,7 +4155,9 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicSignalsRoute: ApiPublicSignalsRoute,
   ApiPublicSiteCaptureRoute: ApiPublicSiteCaptureRoute,
   ApiPublicSiteCaptureImageRoute: ApiPublicSiteCaptureImageRoute,
+  ApiPublicSocialPostsRoute: ApiPublicSocialPostsRoute,
   ApiPublicSocialPublishRoute: ApiPublicSocialPublishRoute,
+  ApiPublicSocialSweepRoute: ApiPublicSocialSweepRoute,
   ApiPublicValidatorNetworkRoute: ApiPublicValidatorNetworkRoute,
   ApiPublicWhitepaperPdfRoute: ApiPublicWhitepaperPdfRoute,
   ApiPublicXDataRoute: ApiPublicXDataRoute,

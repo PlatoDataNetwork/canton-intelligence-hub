@@ -301,7 +301,19 @@ export const API_ROUTE_METHODS = [
     ]
   },
   {
+    "path": "/api/public/social-posts",
+    "methods": [
+      "GET"
+    ]
+  },
+  {
     "path": "/api/public/social-publish",
+    "methods": [
+      "POST"
+    ]
+  },
+  {
+    "path": "/api/public/social-sweep",
     "methods": [
       "POST"
     ]

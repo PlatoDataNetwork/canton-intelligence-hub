@@ -10,8 +10,9 @@ import { Button } from "@/components/ui/button";
 import { loadRegistryData, type Project } from "@/components/dashboard/registry-data";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription } from "@/components/ui/sheet";
 import { getXData } from "@/xdata/x-data.functions";
-import { engagement, summarize } from "@/xdata/x-data";
+import { engagement, summarize, type XAccountData, type XPost } from "@/xdata/x-data";
 import { filterPosts, type AccountPost, type PostFilters } from "@/xdata/x-filters";
+import { getSocialSweep } from "./social-sweep.functions";
 import { projectHref } from "@/site/registry-site";
 import { SocialAccountCard } from "./SocialAccountCard";
 import { SOCIAL_LANES, socialLaneFromSlug, socialLaneSlug, type SocialLane } from "./social-lanes";
@@ -77,6 +78,10 @@ export function SocialPulsePage() {
   const xFn = useServerFn(getXData);
   // The live bundle is metered and may be unavailable; the directory must still render without it.
   const xq = useQuery({ queryKey: ["x-data"], queryFn: () => xFn(), staleTime: 30 * 60_000, retry: false });
+  // The rotating directory sweep: posts read from registry companies we do not own, accumulated a
+  // few accounts a day. Optional — the lane must still render when it is empty or unavailable.
+  const sweepFn = useServerFn(getSocialSweep);
+  const sq = useQuery({ queryKey: ["social-sweep"], queryFn: () => sweepFn(), staleTime: 30 * 60_000, retry: false });
   const search = route.useSearch();
   const navigate = route.useNavigate();
   const lane = socialLaneFromSlug(search.tab);
@@ -137,11 +142,41 @@ export function SocialPulsePage() {
   const [perPage, setPerPage] = useState<number | "all">("all");
   const [page, setPage] = useState(1);
   const [detail, setDetail] = useState<AccountPost | null>(null);
+  /**
+   * Owned accounts plus every company the rotation has read so far, as one list, so the stream
+   * filters and ranks them all through the X Data page's own filterPosts.
+   */
+  const streamAccounts = useMemo(() => {
+    const owned = xq.data?.accounts ?? [];
+    if (!sq.data?.posts?.length) return owned;
+    const byHandle = new Map<string, XPost[]>();
+    for (const { handle, post } of sq.data.posts) {
+      const k = handle.toLowerCase();
+      (byHandle.get(k) ?? byHandle.set(k, []).get(k)!).push(post);
+    }
+    const meta = new Map(sq.data.accounts.map((a) => [a.handle.toLowerCase(), a]));
+    const swept = [...byHandle.entries()]
+      .filter(([k]) => !owned.some((o) => o.handle.toLowerCase() === k))
+      .map(([k, posts]) => {
+        const m = meta.get(k);
+        return { handle: m?.handle ?? k, name: m?.name, avatar: m?.avatar, followers: m?.followers,
+          postCount: m?.postCount, fetchedAt: m?.fetchedAt ?? sq.data!.generatedAt, posts } as XAccountData;
+      })
+      .sort((a, b) => a.handle.localeCompare(b.handle));
+    return [...owned, ...swept];
+  }, [xq.data, sq.data]);
+  const sweptHandles = useMemo(() => new Set(streamAccounts.slice(tracked.length).map((a) => a.handle)), [streamAccounts, tracked.length]);
   const streamPosts = useMemo(
-    () => (xq.data ? filterPosts(xq.data.accounts, pf, xq.data.generatedAt) : []),
-    [xq.data, pf],
+    () => filterPosts(streamAccounts, pf, xq.data?.generatedAt ?? sq.data?.generatedAt ?? new Date().toISOString()),
+    [streamAccounts, pf, xq.data, sq.data],
   );
   const streamSummary = useMemo(() => summarize(streamPosts), [streamPosts]);
+  // X returns impressions only for accounts we own, so a swept row's impression count is absent,
+  // not zero. Rate is therefore computed over the owned rows alone — mixing them would divide the
+  // whole stream's engagements by only part of its impressions and report a rate that is too high.
+  const ownedStreamPosts = useMemo(() => streamPosts.filter((p) => !sweptHandles.has(p.handle)), [streamPosts, sweptHandles]);
+  const ownedSummary = useMemo(() => summarize(ownedStreamPosts), [ownedStreamPosts]);
+  const seen = (p: AccountPost) => !sweptHandles.has(p.handle);
   const size = perPage === "all" ? Math.max(1, streamPosts.length) : perPage;
   const pages = Math.max(1, Math.ceil(streamPosts.length / size));
   const curPage = Math.min(page, pages);
@@ -154,7 +189,8 @@ export function SocialPulsePage() {
   const cadenceMax = Math.max(1, ...cadence.map((d) => d.posts + d.replies));
 
   const counts: Record<SocialLane, number> = {
-    Pulse: summary.accounts, Identify: rows.length, Tracking: tracked.length, Publishing: allPosts.length,
+    Pulse: summary.accounts, Identify: rows.length, Tracking: tracked.length,
+    Publishing: streamAccounts.reduce((t, a) => t + (a.posts?.length ?? 0), 0),
   };
 
   return (
@@ -388,20 +424,29 @@ export function SocialPulsePage() {
 
       {lane === "Publishing" && (
         <>
-          <Lane title="Live post stream" lede="Every post X returned for the tracked accounts, with the metrics it returned for each one — the same record as the X Data page's post performance, filtered and ranked the same way. Figures are cumulative at snapshot time, and X returns a recent sample, never a full history." />
+          <Lane title="Live post stream" lede={sq.data
+            ? `Posts from two sources, filtered and ranked by the X Data page's own logic. The ${n(tracked.length)} accounts we own are read in full every 30 minutes, with impressions and click metrics. Registry companies are read on a paid rotation — ${n(sq.data.cap)} accounts a day, ${n(sq.data.covered)} of ${n(summary.accounts)} covered so far — and X returns only public metrics for them, so those rows carry likes, reposts, replies, quotes and saves but no impressions.`
+            : `Every post X returned for the ${n(tracked.length)} accounts we own, with the metrics it returned for each one — the same record as the X Data page's post performance, filtered and ranked the same way. The directory rotation has not reported yet.`} />
           <div className="sp-kpis">
-            <Kpi l="Posts in stream" v={n(streamPosts.length)} accent s={`of ${n(allPosts.length)} read · ${n(tracked.length)} accounts`} />
-            <Kpi l="Impressions" v={n(streamSummary.impressions)} s="cumulative at snapshot time" />
-            <Kpi l="Engagements" v={n(streamSummary.engagements)} s="likes, reposts, replies, quotes and saves" />
-            <Kpi l="Engagement rate" v={streamSummary.impressions ? pct(streamSummary.rate, 2) : "—"} s="engagements per impression" />
-            <Kpi l="Link clicks" v={streamSummary.linkClicks == null ? "—" : n(streamSummary.linkClicks)} s={streamSummary.linkClicks == null ? "not returned by X" : `${streamSummary.profileClicks == null ? "—" : n(streamSummary.profileClicks)} profile clicks`} />
+            <Kpi l="Posts in stream" v={n(streamPosts.length)} accent s={`of ${n(streamAccounts.reduce((t, a) => t + (a.posts?.length ?? 0), 0))} held · ${n(streamAccounts.length)} accounts`} />
+            {sq.data && <Kpi l="Directory coverage" v={`${n(sq.data.covered)} / ${n(summary.accounts)}`} s={`${n(sq.data.cap)} read a day · ${n(sq.data.totalReads)} reads so far · about $${sq.data.estimatedSpendUsd.toFixed(2)} spent`} />}
+            <Kpi l="Engagements" v={n(streamSummary.engagements)} s="likes, reposts, replies, quotes and saves — every row in the stream" />
+            <Kpi l="Impressions" v={n(ownedSummary.impressions)} s={sweptHandles.size ? `owned accounts only — X does not return impressions for the other ${n(sweptHandles.size)}` : "cumulative at snapshot time"} />
+            <Kpi l="Engagement rate" v={ownedSummary.impressions ? pct(ownedSummary.rate, 2) : "—"} s="owned accounts only, so the rate is not diluted by rows with no impression count" />
           </div>
 
           <div className="sp-tools sp-tools-wide">
             <Input type="search" aria-label="Search posts" placeholder="Search post text or handle" value={pf.query} onChange={(e) => setPf1("query", e.target.value)} />
             <KitSelect aria-label="Account" value={pf.account} onChange={(e) => setPf1("account", e.target.value)}>
-              <option value="all">All tracked accounts</option>
-              {tracked.map((a) => <option key={a.handle} value={a.handle}>@{a.handle}</option>)}
+              <option value="all">All accounts in the stream</option>
+              <optgroup label="Owned — full metrics">
+                {streamAccounts.filter((a) => !sweptHandles.has(a.handle)).map((a) => <option key={a.handle} value={a.handle}>@{a.handle}</option>)}
+              </optgroup>
+              {sweptHandles.size > 0 && (
+                <optgroup label="Registry companies — public metrics only">
+                  {streamAccounts.filter((a) => sweptHandles.has(a.handle)).map((a) => <option key={a.handle} value={a.handle}>@{a.handle}</option>)}
+                </optgroup>
+              )}
             </KitSelect>
             <KitSelect aria-label="Date range" value={pf.days} onChange={(e) => setPf1("days", e.target.value)}>
               <option value="all">All loaded posts</option><option value="7">Last 7 days</option>
@@ -435,11 +480,11 @@ export function SocialPulsePage() {
                     <button type="button" onClick={() => setDetail(p)}>{p.text}</button>
                     <small>@{p.handle} · {when(p.createdAt)} · {p.reply ? "Reply" : "Post"}</small>
                   </td>
-                  <td className="n">{n(p.impressions)}</td><td className="n">{n(engagement(p))}</td>
+                  <td className="n">{seen(p) ? n(p.impressions) : <span className="na" title="X does not return impressions for an account we do not own">—</span>}</td><td className="n">{n(engagement(p))}</td>
                   <td className="n">{n(p.likes)}</td><td className="n">{n(p.reposts)}</td>
                   <td className="n">{n(p.replies)}</td><td className="n">{n(p.bookmarks)}</td>
                   <td className="n">{p.linkClicks == null ? "—" : n(p.linkClicks)}</td>
-                  <td className="n">{p.impressions ? pct(engagement(p) / p.impressions, 1) : "—"}</td>
+                  <td className="n">{seen(p) && p.impressions ? pct(engagement(p) / p.impressions, 1) : "—"}</td>
                 </tr>
               ))}</tbody>
             </table></div></div>
@@ -450,10 +495,12 @@ export function SocialPulsePage() {
                   <a href={`https://x.com/${p.handle}/status/${p.id}`} target="_blank" rel="noopener noreferrer">Open on X</a></div>
                 <p>{p.text}</p>
                 <footer>
-                  <span><Eye size={13} /> {n(p.impressions)}</span><span><Heart size={13} /> {n(p.likes)}</span>
+                  <span><Eye size={13} /> {seen(p) ? n(p.impressions) : "—"}</span><span><Heart size={13} /> {n(p.likes)}</span>
                   <span><Repeat2 size={13} /> {n(p.reposts)}</span><span><MessageCircle size={13} /> {n(p.replies)}</span>
-                  <span><Users size={13} /> {p.profileClicks == null ? "—" : n(p.profileClicks)} profile</span>
-                  <span><Link2 size={13} /> {p.linkClicks == null ? "—" : n(p.linkClicks)} link</span>
+                  {seen(p)
+                    ? <><span><Users size={13} /> {p.profileClicks == null ? "—" : n(p.profileClicks)} profile</span>
+                        <span><Link2 size={13} /> {p.linkClicks == null ? "—" : n(p.linkClicks)} link</span></>
+                    : <span className="na">public metrics only</span>}
                 </footer>
                 <button type="button" className="sp-linkish" onClick={() => setDetail(p)}>View every metric</button>
               </article>
@@ -500,9 +547,10 @@ export function SocialPulsePage() {
                   <SheetDescription>@{detail.handle} · {when(detail.createdAt)} · {detail.reply ? "Reply" : "Post"}</SheetDescription></SheetHeader>
                 <p className="sp-detail-text">{detail.text}</p>
                 <div className="sp-kpis">
-                  {([["Impressions", detail.impressions], ["Engagements", engagement(detail)], ["Likes", detail.likes],
+                  {([["Impressions", seen(detail) ? detail.impressions : null], ["Engagements", engagement(detail)], ["Likes", detail.likes],
                      ["Reposts", detail.reposts], ["Replies", detail.replies], ["Quotes", detail.quotes],
-                     ["Saves", detail.bookmarks], ["Link clicks", detail.linkClicks], ["Profile clicks", detail.profileClicks]] as const)
+                     ["Saves", detail.bookmarks], ["Link clicks", seen(detail) ? detail.linkClicks : null],
+                     ["Profile clicks", seen(detail) ? detail.profileClicks : null]] as const)
                     .map(([l, v]) => <Kpi key={l} l={l} v={v == null ? "—" : n(v)} />)}
                 </div>
                 <a className="sp-linkish" href={`https://x.com/${detail.handle}/status/${detail.id}`} target="_blank" rel="noopener noreferrer">
