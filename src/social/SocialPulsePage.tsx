@@ -21,6 +21,8 @@ import {
   socialAccounts, sortAccounts, topPosts, SORTS,
   type BrandAccount, type Posture, type SocialProject,
 } from "./social-pulse";
+import { mergeDeveloperAccounts, socialDevelopersQuery } from "./developer-accounts";
+import { SCOPES, SCOPE_LABELS } from "@/developers/data";
 import "./social-pulse.css";
 
 const route = getRouteApi("/_dashboard/social");
@@ -58,9 +60,9 @@ function Lane({ title, lede, children }: { title: string; lede: string; children
 
 /** Downloads the directory exactly as filtered, so the identify lane is portable. */
 function exportAccounts(accounts: BrandAccount[]) {
-  const keys = ["handle", "companies", "channels", "posture", "pulse", "owned", "tracked", "followers", "posts_read", "likes", "reposts", "replies", "impressions"] as const;
+  const keys = ["handle", "companies", "developers", "developer_scopes", "organizations", "channels", "posture", "pulse", "owned", "tracked", "followers", "posts_read", "likes", "reposts", "replies", "impressions"] as const;
   const quote = (v: unknown) => `"${String(v ?? "").replaceAll('"', '""')}"`;
-  const rows = accounts.map((a) => [a.handle, a.companies.map((c) => c.name).join("; "), a.channels.join("; "), a.posture, a.pulse, a.owned, !!a.live,
+  const rows = accounts.map((a) => [a.handle, a.companies.map((c) => c.name).join("; "), (a.developers ?? []).map((d) => d.name).join("; "), [...new Set((a.developers ?? []).map((d) => d.scope))].join("; "), [...new Set((a.developers ?? []).flatMap((d) => d.organizations))].join("; "), a.channels.join("; "), a.posture, a.pulseBreakdown ? a.pulse : "", a.owned, !!a.live,
     a.live?.followers ?? "", a.live?.posts.length ?? "", a.live?.metrics.likes ?? "", a.live?.metrics.reposts ?? "", a.live?.metrics.replies ?? "", a.live?.metrics.impressions ?? ""]);
   const csv = [keys.join(","), ...rows.map((r) => r.map(quote).join(","))].join("\r\n");
   const url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
@@ -71,6 +73,7 @@ function exportAccounts(accounts: BrandAccount[]) {
 
 export function SocialPulsePage() {
   const registry = useSuspenseQuery(regQuery).data;
+  const developersQuery = useQuery({ ...socialDevelopersQuery, retry: false });
   const xFn = useServerFn(getXData);
   // The live bundle is metered and may be unavailable; the directory must still render without it.
   const xq = useQuery({ queryKey: ["x-data"], queryFn: () => xFn(), staleTime: 30 * 60_000, retry: false });
@@ -78,7 +81,7 @@ export function SocialPulsePage() {
   const navigate = route.useNavigate();
   const lane = socialLaneFromSlug(search.tab);
   const setLane = (next: SocialLane) => void navigate({ search: (p) => ({ ...p, tab: socialLaneSlug(next) }), resetScroll: false });
-  const set = (k: "q" | "posture" | "channel" | "focus" | "tracked" | "sort", v: string) =>
+  const set = (k: "q" | "posture" | "channel" | "focus" | "tracked" | "sort" | "type" | "scope" | "organization", v: string) =>
     void navigate({ search: (p) => ({ ...p, [k]: v || undefined }), replace: true, resetScroll: false });
 
   const [view, setView] = useState<"grid" | "list">(() => (typeof localStorage !== "undefined" && localStorage.getItem("ci-socview") === "list" ? "list" : "grid"));
@@ -96,11 +99,16 @@ export function SocialPulsePage() {
 
   const accounts = useMemo(() => {
     const built = socialAccounts(projects, (id) => (registry.gh[id]?.repos ?? 0) > 0);
-    attachLive(built, xq.data);
-    return [...ownedOnlyAccounts(built, xq.data), ...built];
-  }, [projects, registry.gh, xq.data]);
+    const merged = mergeDeveloperAccounts(built, developersQuery.data ?? []);
+    attachLive(merged, xq.data);
+    return [...ownedOnlyAccounts(merged, xq.data), ...merged];
+  }, [projects, registry.gh, xq.data, developersQuery.data]);
+  const filteredAccounts = useMemo(() => filterAccounts(accounts, search), [accounts, search]);
+  const organizations = useMemo(() => [...new Set((developersQuery.data ?? []).flatMap((d) => d.organizations))].sort(), [developersQuery.data]);
+  const developerCount = new Set(accounts.flatMap((a) => (a.developers ?? []).map((d) => d.id))).size;
 
-  const summary = useMemo(() => pulseSummary(accounts, projects), [accounts, projects]);
+  const allSummary = useMemo(() => pulseSummary(accounts, projects), [accounts, projects]);
+  const summary = lane === "Pulse" ? pulseSummary(filteredAccounts, projects) : allSummary;
   // Posture is counted over every registry company, not over the accounts: an account is in this
   // directory only because a directory published its handle, so it always has a channel.
   const postures = useMemo(() => companyPostures(projects, (id) => (registry.gh[id]?.repos ?? 0) > 0), [projects, registry.gh]);
@@ -117,7 +125,7 @@ export function SocialPulsePage() {
   const sectors = useMemo(() => [...new Set(accounts.flatMap((a) => a.companies.map((c) => c.focus).filter(Boolean)))].sort() as string[], [accounts]);
   const coverage = useMemo(() => channelCoverage(projects), [projects]);
   const sectors2 = useMemo(() => sectorPresence(projects, 10), [projects]);
-  const leaders = useMemo(() => [...accounts].sort((a, b) => b.pulse - a.pulse || a.handle.localeCompare(b.handle)).slice(0, 12), [accounts]);
+  const leaders = useMemo(() => filteredAccounts.filter((a) => a.pulseBreakdown).sort((a, b) => b.pulse - a.pulse || a.handle.localeCompare(b.handle)).slice(0, 12), [filteredAccounts]);
   const clock = useMemo(() => postingClock(allPosts.map(({ post }) => post)), [allPosts]);
   const clockMax = Math.max(1, ...clock);
 
@@ -139,7 +147,7 @@ export function SocialPulsePage() {
   const curPage = Math.min(page, pages);
   const streamShown = perPage === "all" ? streamPosts : streamPosts.slice((curPage - 1) * size, curPage * size);
 
-  const rows = useMemo(() => sortAccounts(filterAccounts(accounts, search), search.sort || "pulse"), [accounts, search]);
+  const rows = useMemo(() => sortAccounts(filteredAccounts, search.sort || "pulse"), [filteredAccounts, search.sort]);
   const channelCounts = useMemo(() => PLATFORMS.filter(([k]) => accounts.some((a) => a.channels.includes(k))), [accounts]);
 
   const jumpTo = (handle: string) => { setLane("Identify"); set("q", handle); };
@@ -153,7 +161,7 @@ export function SocialPulsePage() {
     <main className="sp">
       <PageHeader as="header" eyebrow="Community intelligence" primary="Canton Social Pulse."
         secondary="Identify. Track. Publish."
-        lede={`Every X account the Canton directories publish, read as one system: ${n(summary.accounts)} accounts across ${n(summary.companies)} of ${n(summary.projects)} registry companies. ${summary.tracked ? `Live post metrics cover the ${n(summary.tracked)} accounts we read from the X API; the rest are identified, not measured.` : "Live post metrics are unavailable right now, so every account is shown as identified, not measured."}`} />
+        lede={`Recorded company and developer X accounts, read as one system: ${n(accounts.length)} unique accounts, representing ${n(developerCount)} developers and ${n(new Set(accounts.flatMap((a) => a.companies.map((c) => c.id))).size)} registry companies. ${allSummary.tracked ? `Live post metrics cover the ${n(allSummary.tracked)} accounts we read from the X API; the rest are identified, not measured.` : "Live post metrics are unavailable right now, so every account is shown as identified, not measured."}`} />
 
       <div className="sp-tabs" role="tablist" aria-label="Social Pulse lanes">
         {SOCIAL_LANES.map((l) => (
@@ -164,11 +172,29 @@ export function SocialPulsePage() {
         ))}
       </div>
 
+      {(lane === "Pulse" || lane === "Identify") && <>
+        <div className="sp-filters" role="group" aria-label="Account directory filters">
+          <KitSelect aria-label="Filter by account type" value={search.type || ""} onChange={(e) => { setLimit(48); set("type", e.target.value); }}>
+            <option value="">Companies and developers</option><option value="companies">Company accounts</option><option value="developers">Developer accounts</option>
+          </KitSelect>
+          <KitSelect aria-label="Filter by developer scope" value={search.scope || ""} onChange={(e) => { setLimit(48); set("scope", e.target.value); }}>
+            <option value="">All developer scopes</option>{SCOPES.map((scope) => <option key={scope} value={scope}>{SCOPE_LABELS[scope]}</option>)}
+          </KitSelect>
+          <KitSelect aria-label="Filter by developer organization" value={search.organization || ""} onChange={(e) => { setLimit(48); set("organization", e.target.value); }}>
+            <option value="">All developer organizations</option>{organizations.map((org) => <option key={org} value={org}>{org}</option>)}
+          </KitSelect>
+          <Button variant="outline" onClick={() => { setLimit(48); void navigate({ search: { tab: socialLaneSlug(lane) }, replace: true, resetScroll: false }); }}>Clear filters</Button>
+        </div>
+        {developersQuery.isPending && <p className="sp-note">Loading recorded developer X accounts… Company accounts remain available.</p>}
+        {developersQuery.isError && <p className="sp-note">Developer X accounts could not be loaded. Company accounts remain available.</p>}
+      </>}
+
       {lane === "Pulse" && (
         <>
-          <Lane title="The ecosystem's social footprint" lede="Every X account the Canton directories publish, counted against the whole registry. Identifying an account is free — the handle is already in a published link — so these figures cover all of it, while the live metrics further down cover only the accounts we pay to read." />
+          <Lane title="The ecosystem's social footprint" lede="Company and developer X accounts from the public directories. Account filters apply to the totals and ranking; channel, sector and posture panels describe registry companies. Identifying an account is free — the handle is already in a published link — so these figures cover all of it, while the live metrics further down cover only the accounts we pay to read." />
+          <div className="sp-tools"><Button variant="outline" onClick={() => setLane("Identify")}>Browse matching accounts ({n(rows.length)})</Button></div>
           <div className="sp-kpis">
-            <Kpi l="X accounts held" v={n(summary.accounts)} accent s={`across ${n(summary.companies)} registry companies`} />
+            <Kpi l="X accounts held" v={n(summary.accounts)} accent s={`${n(summary.companies)} companies · ${n(new Set(filteredAccounts.flatMap((a) => (a.developers ?? []).map((d) => d.id))).size)} developers`} />
             <Kpi l="Companies with a channel" v={pct(summary.socialShare, 0)} s={`of ${n(summary.projects)} registry companies publish at least one of ${PLATFORMS.length} channels`} />
             <Kpi l="Read live from X" v={n(summary.tracked)} s="accounts whose posts, likes and impressions are pulled from the X API" />
             <Kpi l="Audience tracked" v={n(summary.followers)} s="followers across tracked accounts; not unique people" />
@@ -203,6 +229,7 @@ export function SocialPulsePage() {
           </div>
 
           <Lane title="Highest pulse" lede="The accounts that rank highest on channel breadth, indexed news and mapped relationships. Pulse is a percentile against the other accounts here — a research prompt, not a verdict, and it measures no audience figure." />
+          {!leaders.length && <p className="sp-note">No company Pulse scores match these filters. Developer-only accounts are identified, not ranked against company news and relationships.</p>}
           <div className="sp-rank">{leaders.map((a, i) => (
             <button key={a.handle} type="button" onClick={() => jumpTo(a.handle)}>
               <span className="r">{i + 1}</span>
@@ -245,7 +272,7 @@ export function SocialPulsePage() {
             </div>
           </Lane>
           <div className="sp-tools" style={{ gridTemplateColumns: "1fr" }}>
-            <Input type="search" placeholder="Search handle, company or profile name…" value={search.q || ""} onChange={(e) => { setLimit(48); set("q", e.target.value); }} />
+            <Input type="search" placeholder="Search handle, company, developer or organization…" value={search.q || ""} onChange={(e) => { setLimit(48); set("q", e.target.value); }} />
           </div>
           <div className="sp-filters">
             <KitSelect aria-label="Filter by posture" value={search.posture || ""} onChange={(e) => { setLimit(48); set("posture", e.target.value); }}>
@@ -276,7 +303,7 @@ export function SocialPulsePage() {
             </div></div>
           ) : (
             <div className="sp-list"><div className="sp-scroll"><table>
-              <thead><tr><th>Account</th><th>Companies</th><th>Channels</th><th>Posture</th><th className="n">Followers</th><th className="n">Likes</th><th className="n">Reposts</th><th className="n">Replies</th><th className="n">Impressions</th><th className="n">Pulse</th></tr></thead>
+              <thead><tr><th>Account</th><th>Directory records</th><th>Channels</th><th>Posture</th><th className="n">Followers</th><th className="n">Likes</th><th className="n">Reposts</th><th className="n">Replies</th><th className="n">Impressions</th><th className="n">Pulse</th></tr></thead>
               <tbody>{rows.slice(0, limit).map((a) => {
                 const live = a.live && !a.live.error ? a.live : undefined;
                 return (
@@ -286,17 +313,17 @@ export function SocialPulsePage() {
                         ? <img src={live?.avatar?.replace("_normal", "_400x400") || a.companies[0]!.logo} alt="" loading="lazy" />
                         : <span className="ph">{(a.companies[0]?.name ?? a.handle)[0]!.toUpperCase()}</span>}
                       <div><b><a href={`https://x.com/${a.handle}`} target="_blank" rel="noopener noreferrer">@{a.handle}</a></b>
-                        <small>{live?.name || a.companies[0]?.name || "Unlisted brand"}</small></div>
+                        <small>{live?.name || a.companies[0]?.name || a.developers?.[0]?.name || "Unlisted brand"}</small></div>
                     </div></td>
                     <td>{a.companies.length
                       ? a.companies.slice(0, 2).map((c) => <Link key={c.id} className="sp-pill" to={projectHref(c.id) as "/"} search={{ tab: "social" }}>{c.name}</Link>)
-                      : <span className="sp-pill own">Owned brand</span>}{a.companies.length > 2 && <span className="sp-pill">+{a.companies.length - 2}</span>}</td>
+                      : !a.developers?.length && <span className="sp-pill own">Owned brand</span>}{(a.developers ?? []).slice(0, 2).map((d) => <Link key={d.id} className="sp-pill" to="/developers/$devId" params={{ devId: d.id }}>{d.name}</Link>)}{a.companies.length > 2 && <span className="sp-pill">+{a.companies.length - 2}</span>}</td>
                     <td>{a.channels.map((c) => <span key={c} className="sp-pill">{platformLabel(c)}</span>)}</td>
                     <td>{POSTURES[a.posture][0]}</td>
                     {live
                       ? <><td className="n">{n(live.followers)}</td><td className="n">{n(live.metrics.likes)}</td><td className="n">{n(live.metrics.reposts)}</td><td className="n">{n(live.metrics.replies)}</td><td className="n">{n(live.metrics.impressions)}</td></>
                       : <td className="n na" colSpan={5}>Not read from X</td>}
-                    <td className="n"><b>{a.pulse}</b></td>
+                    <td className="n"><b>{a.pulseBreakdown ? a.pulse : "—"}</b></td>
                   </tr>
                 );
               })}</tbody>
@@ -488,9 +515,9 @@ export function SocialPulsePage() {
       )}
 
       <p className="sp-count" style={{ marginTop: 26 }}>
-        Accounts are identified from links the official Canton directory, the Canton Wiki and CCTools publish; none is guessed from a company name.
+        Company accounts come from published Registry links; developer accounts come from recorded X handles or X profile links in the public developer directory. No account is guessed from a name or GitHub login.
         Live figures come from the X API and cover only the accounts we read — X returns a recent post sample, not a full history, and impressions are cumulative at snapshot time.
-        Pulse is a percentile against the other accounts here, not a verdict.
+        Pulse compares company accounts on directory evidence, not audience size. Developer-only accounts have no company Pulse score.
       </p>
     </main>
   );

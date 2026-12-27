@@ -8,6 +8,7 @@ export const socialSearchSchema = z.object({
   tab: z.string().optional(), q: z.string().optional(), posture: z.string().optional(),
   channel: z.string().optional(), focus: z.string().optional(), tracked: z.string().optional(),
   sort: z.string().optional(),
+  type: z.string().optional(), scope: z.string().optional(), organization: z.string().optional(),
 });
 export type SocialSearch = z.infer<typeof socialSearchSchema>;
 

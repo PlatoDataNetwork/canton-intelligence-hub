@@ -9,6 +9,7 @@
  */
 import type { XAccountData, XDataBundle, XPost } from "@/xdata/x-data";
 import { engagement, summarize } from "@/xdata/x-data";
+import type { SocialDeveloper } from "./developer-accounts";
 
 export type SocialLink = { type: string; url: string };
 export type SocialProject = {
@@ -70,6 +71,7 @@ export const OWNED_HANDLES = new Set(["cantonsignals", "infinitimarkets", "infin
 
 export type BrandAccount = {
   handle: string;
+  developers?: SocialDeveloper[];
   /** Every registry company that publishes this handle; shared handles appear once. */
   companies: Array<{ id: string; name: string; logo?: string | undefined; focus?: string | undefined; blurb?: string | undefined }>;
   /** Distinct platform keys published across those companies. */
@@ -246,18 +248,21 @@ export function companyPostures(projects: SocialProject[], hasCode: (id: string)
   return counts;
 }
 
-export type Filters = { q?: string | undefined; posture?: string | undefined; channel?: string | undefined; focus?: string | undefined; tracked?: string | undefined };
+export type Filters = { q?: string | undefined; posture?: string | undefined; channel?: string | undefined; focus?: string | undefined; tracked?: string | undefined; type?: string | undefined; scope?: string | undefined; organization?: string | undefined };
 
 export function filterAccounts(accounts: BrandAccount[], f: Filters): BrandAccount[] {
   const q = (f.q ?? "").trim().toLowerCase();
   return accounts.filter((a) => {
+    if (f.type === "developers" && !a.developers?.length) return false;
+    if (f.type === "companies" && !a.companies.length) return false;
+    if ((f.scope || f.organization) && !a.developers?.some((d) => (!f.scope || d.scope === f.scope) && (!f.organization || d.organizations.includes(f.organization)))) return false;
     if (f.posture && a.posture !== f.posture) return false;
     if (f.channel && !a.channels.includes(f.channel)) return false;
     if (f.focus && !a.companies.some((c) => c.focus === f.focus)) return false;
     if (f.tracked === "tracked" && !a.live) return false;
     if (f.tracked === "owned" && !a.owned) return false;
     if (f.tracked === "untracked" && a.live) return false;
-    if (q && !`@${a.handle} ${a.companies.map((c) => c.name).join(" ")} ${a.live?.name ?? ""}`.toLowerCase().includes(q)) return false;
+    if (q && !`@${a.handle} ${a.companies.map((c) => c.name).join(" ")} ${a.live?.name ?? ""} ${(a.developers ?? []).map((d) => `${d.name} ${d.login ?? ""} ${d.organizations.join(" ")}`).join(" ")}`.toLowerCase().includes(q)) return false;
     return true;
   });
 }
@@ -265,7 +270,7 @@ export function filterAccounts(accounts: BrandAccount[], f: Filters): BrandAccou
 export const SORTS = [["pulse", "Sort: pulse score"], ["handle", "Sort: handle"], ["company", "Sort: company"], ["channels", "Sort: channels"], ["followers", "Sort: audience (tracked)"], ["engagement", "Sort: engagement (tracked)"]] as const;
 
 export function sortAccounts(accounts: BrandAccount[], sort: string): BrandAccount[] {
-  const name = (a: BrandAccount) => a.companies[0]?.name ?? a.live?.name ?? a.handle;
+  const name = (a: BrandAccount) => a.companies[0]?.name ?? a.developers?.[0]?.name ?? a.live?.name ?? a.handle;
   const cmp: Record<string, (a: BrandAccount, b: BrandAccount) => number> = {
     pulse: (a, b) => b.pulse - a.pulse || name(a).localeCompare(name(b)),
     handle: (a, b) => a.handle.localeCompare(b.handle),

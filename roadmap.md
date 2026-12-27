@@ -442,3 +442,7 @@
 - [x] Arrange Social filters side by side with phone wrapping.
 - [x] Add filtered, deduplicated directory X timelines with account pagination and honest availability notices.
 - [x] Verify filters, coverage, paging and phone layout; owner selected embedded timelines. Six focused tests pass; real X embed timed out and the fallback link was verified. Nothing published.
+
+## Developer accounts in Social Pulse
+- [x] Include recorded developer X handles with shared-handle deduplication and honest presence-only cards.
+- [x] Add shareable developer/type/scope/organization filters; 40 tests and real-developer desktop/mobile checks passed. Preview only.

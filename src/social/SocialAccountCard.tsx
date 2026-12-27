@@ -38,6 +38,8 @@ export function SocialAccountCard({ a, flipped, onFlip, saved, onSave, onPosture
 }) {
   const live = a.live && !a.live.error ? a.live : undefined;
   const primary = a.companies[0];
+  const developer = a.developers?.[0];
+  const developerOnly = !!developer && !primary;
   const url = `https://x.com/${a.handle}`;
   const posture = POSTURES[a.posture];
   const rate = live?.metrics.impressions ? live.metrics.engagements / live.metrics.impressions : 0;
@@ -45,7 +47,7 @@ export function SocialAccountCard({ a, flipped, onFlip, saved, onSave, onPosture
   const bar = live?.metrics.impressions ? Math.min(100, Math.round(rate * 1000)) : a.pulse;
   const facts: Array<[string, string]> = live
     ? [["Followers", n(live.followers)], ["Posts on X", n(live.postCount)], ["Likes in sample", n(live.metrics.likes)], ["Reposts", n(live.metrics.reposts)]]
-    : [["Companies", n(a.companies.length)], ["Public code", a.code ? "Linked" : "None linked"], ["Indexed news", a.news ? n(a.news) : "None yet"], ["Relationships", n(a.relationships)]];
+    : developerOnly ? [["Developer scope", developer.scope === "canton_core" ? "Canton core" : developer.scope], ["GitHub", developer.login || "Not recorded"], ["Organization", developer.organizations[0] || "Not recorded"], ["X metrics", "Not collected"]] : [["Companies", n(a.companies.length)], ["Public code", a.code ? "Linked" : "None linked"], ["Indexed news", a.news ? n(a.news) : "None yet"], ["Relationships", n(a.relationships)]];
   const breakdown = a.pulseBreakdown;
   const stop = (e: React.SyntheticEvent) => e.stopPropagation();
   const flipIcon = (
@@ -66,7 +68,7 @@ export function SocialAccountCard({ a, flipped, onFlip, saved, onSave, onPosture
       <div className="rwc-inner">
         <article className="rwc-face rwc-front" aria-hidden={flipped} inert={flipped}>
           <div className="rwc-icons">
-            <span className={`rwc-badge${a.owned ? " feat" : ""}`}>{a.owned && <Star size={12} fill="currentColor" />}{a.owned ? "Owned brand" : live ? "Tracked" : "Directory listed"}</span>
+            <span className={`rwc-badge${a.owned ? " feat" : ""}`}>{a.owned && <Star size={12} fill="currentColor" />}{a.owned ? "Owned brand" : live ? "Tracked" : developerOnly ? "Developer" : developer ? "Company + Developer" : "Directory listed"}</span>
             <div className="pc-icons">
               <a className="pc-icon" href={url} target="_blank" rel="noopener noreferrer" aria-label={`@${a.handle} on X`} title={`Open @${a.handle} on X`} onClick={stop}><XMark size={14} /></a>
               <button type="button" className="pc-flip" aria-label={`Flip the @${a.handle} card`} title={flipped ? "Show the summary" : "Show the Pulse breakdown"} onClick={(e) => { stop(e); onFlip(); }}>{flipIcon}</button>
@@ -76,18 +78,18 @@ export function SocialAccountCard({ a, flipped, onFlip, saved, onSave, onPosture
             <div className="rwc-logo"><Avatar a={a} /></div>
             <div className="rwc-co">
               <a className="rwc-name" href={url} target="_blank" rel="noopener noreferrer" tabIndex={flipped ? -1 : 0}><b>@{a.handle}</b></a>
-              <span>{live?.name || primary?.name || "Unlisted brand"}</span>
+              <span>{live?.name || primary?.name || developer?.name || "Unlisted brand"}</span>
             </div>
           </div>
           <div className="rwc-chips">
             <button type="button" className={`rwc-chip rew sp-chip-btn${postureOn ? " on" : ""}`} aria-pressed={postureOn} title={posture[1]} onClick={onPosture}><Layers size={15} /> {posture[0]}</button>
             <button type="button" onClick={onFlip} className="rwc-chip sp-chip-btn" aria-label={`Show @${a.handle} score breakdown`} title={live ? `${pct(rate)} engagement rate across the loaded post sample` : "Percentile against every other directory account on channel breadth, indexed news and relationships"}>
-              <BarChart3 size={15} /> {live ? `${pct(rate)} eng.` : `Pulse ${a.pulse}`}
+              <BarChart3 size={15} /> {live ? `${pct(rate)} eng.` : breakdown ? `Pulse ${a.pulse}` : "Presence only"}
             </button>
           </div>
           <dl className="rwc-facts">{facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd title={v}>{v}</dd></div>)}</dl>
           <div className="rwc-meta">
-            <span><Users size={15} /> {live ? `${n(live.followers)} followers` : `${a.companies.length || 1} compan${a.companies.length === 1 ? "y" : "ies"}`}</span>
+            <span><Users size={15} /> {live ? `${n(live.followers)} followers` : developerOnly ? `${a.developers!.length} developer${a.developers!.length === 1 ? "" : "s"}` : `${a.companies.length || 1} compan${a.companies.length === 1 ? "y" : "ies"}`}</span>
             <span className={`rwc-status ${live ? "s-active" : "s-ended"}`}>{live ? `${n(live.posts.length)} posts read` : "Presence only"}</span>
           </div>
           <div className="rwc-bar" title={live ? `${pct(rate)} engagement rate` : `Pulse percentile ${a.pulse} of 100`}><i style={{ width: `${Math.max(bar ? 4 : 0, bar)}%` }} /></div>
@@ -121,7 +123,7 @@ export function SocialAccountCard({ a, flipped, onFlip, saved, onSave, onPosture
             <p className="sp-note">Compared with {n(breakdown.population)} directory X accounts, including ties at half weight. A public-evidence ranking—not an X audience or engagement score.</p>
           </> : <>
             <div className="sp-score-total"><b>—</b><span>Not ranked in the directory</span></div>
-            <p className="sp-note">This tracked brand has no directory record to compare. X engagement and followers are shown on the summary, not substituted for a Pulse score.</p>
+            <p className="sp-note">{developerOnly ? "Developer X presence comes from the public developer directory. Company news and relationship evidence are not comparable, so no developer Pulse score is assigned. X metrics appear only when this account is tracked." : "This tracked brand has no directory record to compare. X engagement and followers are shown on the summary, not substituted for a Pulse score."}</p>
           </>}
           {actions(flipped)}
         </article>

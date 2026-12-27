@@ -11,7 +11,7 @@ describe("social lanes", () => {
     expect(socialLaneFromSlug("IDENTIFY")).toBe("Identify");
   });
   it("keeps every filter in the address and drops unknown keys", () => {
-    const parsed = socialSearchSchema.parse({ tab: "identify", q: "canton", posture: "amplified", channel: "x", focus: "Banking", tracked: "owned", sort: "followers", junk: 1 });
-    expect(parsed).toEqual({ tab: "identify", q: "canton", posture: "amplified", channel: "x", focus: "Banking", tracked: "owned", sort: "followers" });
+    const parsed = socialSearchSchema.parse({ tab: "identify", q: "canton", posture: "amplified", channel: "x", focus: "Banking", tracked: "owned", sort: "followers", type: "developers", scope: "canton_core", organization: "Digital Asset", junk: 1 });
+    expect(parsed).toEqual({ tab: "identify", q: "canton", posture: "amplified", channel: "x", focus: "Banking", tracked: "owned", sort: "followers", type: "developers", scope: "canton_core", organization: "Digital Asset" });
   });
 });
