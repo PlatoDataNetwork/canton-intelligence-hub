@@ -1,5 +1,6 @@
-import { daily, defineSchedule, registerWorkflows } from "@lovable.dev/workflows-sdk";
+import { daily, defineSchedule, hourly, registerWorkflows } from "@lovable.dev/workflows-sdk";
 import { companyAnalyticsRetention } from "./company-analytics-retention";
+import { socialSweep } from "./social-sweep";
 
 const companyAnalyticsRetentionSchedule = defineSchedule({
   id: "company-analytics-retention-daily",
@@ -11,7 +12,16 @@ const companyAnalyticsRetentionSchedule = defineSchedule({
   enabled: true,
 });
 
+const socialSweepSchedule = defineSchedule({
+  id: "social-sweep-hourly",
+  workflow: socialSweep,
+  cadence: hourly(),
+  timeZone: "UTC",
+  input: {},
+  overlapPolicy: "skip",
+});
+
 export default registerWorkflows({
-  workflows: [companyAnalyticsRetention],
-  triggers: [companyAnalyticsRetentionSchedule],
+  workflows: [companyAnalyticsRetention, socialSweep],
+  triggers: [companyAnalyticsRetentionSchedule, socialSweepSchedule],
 });
