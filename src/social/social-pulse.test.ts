@@ -3,7 +3,7 @@ import {
   attachLive, companyPostures, extractEntities, filterAccounts, linkHosts, ownedOnlyAccounts, percentile,
   channelCoverage, postingClock, postureOf, publishingCadence, pulseSummary, sectorPresence,
   socialAccounts, sortAccounts, topPosts, xHandle,
-  type SocialProject,
+  type BrandAccount, type SocialProject,
 } from "./social-pulse";
 import type { XDataBundle, XPost } from "@/xdata/x-data";
 
@@ -285,5 +285,20 @@ describe("postingClock", () => {
     expect(clock[9]).toBe(2);
     expect(clock[23]).toBe(1);
     expect(clock).toHaveLength(24);
+  });
+});
+
+describe("pinning this desk", () => {
+  const acct = (handle: string, pulse: number): BrandAccount => ({
+    handle, companies: [], channels: [], posture: "broadcast", code: false,
+    news: 0, relationships: 0, owned: false, pulse,
+  });
+  it("puts Canton Signals first whatever the sort, without touching the rest of the order", () => {
+    const list = [acct("zeta", 99), acct("cantonsignals", 1), acct("alpha", 50)];
+    expect(sortAccounts(list, "pulse").map((a) => a.handle)).toEqual(["cantonsignals", "zeta", "alpha"]);
+    expect(sortAccounts(list, "handle").map((a) => a.handle)).toEqual(["cantonsignals", "alpha", "zeta"]);
+  });
+  it("leaves the order alone when the pinned account is absent", () => {
+    expect(sortAccounts([acct("zeta", 99), acct("alpha", 50)], "pulse").map((a) => a.handle)).toEqual(["zeta", "alpha"]);
   });
 });

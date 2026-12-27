@@ -17,7 +17,7 @@ import { projectHref } from "@/site/registry-site";
 import { SocialAccountCard } from "./SocialAccountCard";
 import { SOCIAL_LANES, socialLaneFromSlug, socialLaneSlug, type SocialLane } from "./social-lanes";
 import {
-  POSTURES, PLATFORMS, attachLive, channelCoverage, companyPostures, filterAccounts, linkHosts,
+  PINNED_HANDLES, POSTURES, PLATFORMS, attachLive, channelCoverage, companyPostures, filterAccounts, linkHosts,
   ownedOnlyAccounts, platformLabel, postingClock, publishingCadence, pulseSummary, sectorPresence,
   socialAccounts, sortAccounts, topPosts, SORTS,
   type BrandAccount, type Posture, type SocialProject,
@@ -130,6 +130,31 @@ export function SocialPulsePage() {
   // that is only t.co is correct but says nothing — label it rather than let it read as a bug.
   const shortenedOnly = allHosts.length > 0 && allHosts.every((h) => h.host === "t.co");
   const sectors = useMemo(() => [...new Set(accounts.flatMap((a) => a.companies.map((c) => c.focus).filter(Boolean)))].sort() as string[], [accounts]);
+  const siteQ = useQuery({ queryKey: ["site-stats"], queryFn: () => fetch("/canton/data/site-stats.json").then((r) => r.json()), staleTime: 60 * 60_000, retry: false });
+  const overQ = useQuery({ queryKey: ["overview-stats"], queryFn: () => fetch("/api/public/overview-stats").then((r) => r.json()), staleTime: 10 * 60_000, retry: false });
+  /**
+   * What this desk publishes, read live from the same endpoints the Overview and Network tabs use,
+   * so the card can never drift from them. A figure a source does not return is left out rather
+   * than guessed, which is why each row is only added when it has a value.
+   */
+  const deskStats = useMemo(() => {
+    const site = siteQ.data ?? {}, over = overQ.data?.stats ?? {};
+    const own = accounts.find((x) => PINNED_HANDLES.has(x.handle.toLowerCase()));
+    const rows: Array<[string, string]> = [];
+    const add = (label: string, v: unknown) => { if (typeof v === "number" && isFinite(v)) rows.push([label, n(v)]); };
+    add("Signals indexed", over.signals);
+    add("News stories", over.news);
+    add("Registry companies", site.projects);
+    add("Repositories tracked", site.repositories);
+    add("Developers", site.developers);
+    add("X accounts mapped", summary.accounts);
+    if (own?.live && !own.live.error) {
+      add("Followers", own.live.followers);
+      rows.push(["Engagement rate", own.live.metrics.impressions ? pct(own.live.metrics.engagements / own.live.metrics.impressions, 2) : "—"]);
+    }
+    return rows;
+  }, [siteQ.data, overQ.data, accounts, summary.accounts]);
+
   const coverage = useMemo(() => channelCoverage(projects), [projects]);
   const sectors2 = useMemo(() => sectorPresence(projects, 10), [projects]);
   const leaders = useMemo(() => filteredAccounts.filter((a) => a.pulseBreakdown).sort((a, b) => b.pulse - a.pulse || a.handle.localeCompare(b.handle)).slice(0, 12), [filteredAccounts]);
@@ -336,7 +361,8 @@ export function SocialPulsePage() {
                   onFlip={() => setFlipped(flipped === a.handle ? null : a.handle)}
                   saved={!!saved[a.handle]} onSave={() => toggleSave(a.handle)}
                   postureOn={search.posture === a.posture}
-                  onPosture={() => { setLimit(48); set("posture", search.posture === a.posture ? "" : a.posture); }} />
+                  onPosture={() => { setLimit(48); set("posture", search.posture === a.posture ? "" : a.posture); }}
+                  deskStats={PINNED_HANDLES.has(a.handle.toLowerCase()) ? deskStats : undefined} />
               ))}
             </div></div>
           ) : (

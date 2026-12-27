@@ -269,6 +269,13 @@ export function filterAccounts(accounts: BrandAccount[], f: Filters): BrandAccou
 
 export const SORTS = [["pulse", "Sort: pulse score"], ["handle", "Sort: handle"], ["company", "Sort: company"], ["channels", "Sort: channels"], ["followers", "Sort: audience (tracked)"], ["engagement", "Sort: engagement (tracked)"]] as const;
 
+/**
+ * Accounts pinned to the head of every sort: the desk that publishes this page. Pinning is a
+ * stated editorial choice, not a score — the card says so, so a reader is never left to think
+ * the ranking put us first.
+ */
+export const PINNED_HANDLES = new Set(["cantonsignals"]);
+
 export function sortAccounts(accounts: BrandAccount[], sort: string): BrandAccount[] {
   const name = (a: BrandAccount) => a.companies[0]?.name ?? a.developers?.[0]?.name ?? a.live?.name ?? a.handle;
   const cmp: Record<string, (a: BrandAccount, b: BrandAccount) => number> = {
@@ -280,7 +287,9 @@ export function sortAccounts(accounts: BrandAccount[], sort: string): BrandAccou
     followers: (a, b) => (b.live?.followers ?? -1) - (a.live?.followers ?? -1) || name(a).localeCompare(name(b)),
     engagement: (a, b) => (b.live?.metrics.engagements ?? -1) - (a.live?.metrics.engagements ?? -1) || name(a).localeCompare(name(b)),
   };
-  return [...accounts].sort(cmp[sort] ?? cmp["pulse"]!);
+  const order = cmp[sort] ?? cmp["pulse"]!;
+  const pin = (a: BrandAccount) => (PINNED_HANDLES.has(a.handle.toLowerCase()) ? 0 : 1);
+  return [...accounts].sort((a, b) => pin(a) - pin(b) || order(a, b));
 }
 
 /** Ecosystem totals for the Pulse lane. Live figures count tracked accounts only. */

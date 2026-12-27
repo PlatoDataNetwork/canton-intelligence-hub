@@ -174,3 +174,5 @@
 .sp-cards .sp-account .sp-score-formula{margin:0;font-size:10px;line-height:1.35}
 .sp-cards .sp-account .sp-note{font-size:10.5px;line-height:1.35}
 .sp-cards .sp-account .rwc-back{gap:6px}
+/* This desk's own card: first place is an editorial choice, so the card says so. */
+.sp-pinned-note{font-size:10.5px;color:var(--ink3);letter-spacing:.02em}

@@ -32,9 +32,11 @@ const XMark = ({ size = 15 }: { size?: number }) => (
  * A tracked account carries real X figures. An untracked account shows presence and directory
  * evidence instead — never a hand-entered audience number.
  */
-export function SocialAccountCard({ a, flipped, onFlip, saved, onSave, onPosture, postureOn }: {
+export function SocialAccountCard({ a, flipped, onFlip, saved, onSave, onPosture, postureOn, deskStats }: {
   a: BrandAccount; flipped: boolean; onFlip: () => void; saved: boolean; onSave: () => void;
   onPosture: () => void; postureOn: boolean;
+  /** Live platform figures, passed only for the desk that publishes this page. */
+  deskStats?: Array<[string, string]> | undefined;
 }) {
   const live = a.live && !a.live.error ? a.live : undefined;
   const primary = a.companies[0];
@@ -45,7 +47,8 @@ export function SocialAccountCard({ a, flipped, onFlip, saved, onSave, onPosture
   const rate = live?.metrics.impressions ? live.metrics.engagements / live.metrics.impressions : 0;
   // The bar reads the one number the card can defend: engagement rate when tracked, else the pulse percentile.
   const bar = live?.metrics.impressions ? Math.min(100, Math.round(rate * 1000)) : a.pulse;
-  const facts: Array<[string, string]> = live
+  // This desk's own card leads with what it publishes, not with its follower count.
+  const facts: Array<[string, string]> = deskStats?.length ? deskStats : live
     ? [["Followers", n(live.followers)], ["Posts on X", n(live.postCount)], ["Likes in sample", n(live.metrics.likes)], ["Reposts", n(live.metrics.reposts)]]
     : developerOnly ? [["Developer scope", developer.scope === "canton_core" ? "Canton core" : developer.scope], ["GitHub", developer.login || "Not recorded"], ["Organization", developer.organizations[0] || "Not recorded"], ["X metrics", "Not collected"]] : [["Public code", a.code ? "Linked" : "None linked"], ["Indexed news", a.news ? n(a.news) : "None yet"]];
   const breakdown = a.pulseBreakdown;
@@ -68,7 +71,7 @@ export function SocialAccountCard({ a, flipped, onFlip, saved, onSave, onPosture
       <div className="rwc-inner">
         <article className="rwc-face rwc-front" aria-hidden={flipped} inert={flipped}>
           <div className="rwc-icons">
-            <span className={`rwc-badge${a.owned ? " feat" : ""}`}>{a.owned && <Star size={12} fill="currentColor" />}{a.owned ? "Owned brand" : live ? "Tracked" : developerOnly ? "Developer" : developer ? "Company + Developer" : "Directory listed"}</span>
+            <span className={`rwc-badge${a.owned ? " feat" : ""}`}>{a.owned && <Star size={12} fill="currentColor" />}{deskStats?.length ? "This desk" : a.owned ? "Owned brand" : live ? "Tracked" : developerOnly ? "Developer" : developer ? "Company + Developer" : "Directory listed"}</span>
             <div className="pc-icons sp-card-controls">
               <a className="pc-icon" href={url} target="_blank" rel="noopener noreferrer" aria-label={`@${a.handle} on X`} title={`Open @${a.handle} on X`} onClick={stop}><XMark size={14} /></a>
               <button type="button" className={`rwc-bm${saved ? " on" : ""}`} onClick={onSave} aria-label={saved ? "Remove from the watchlist" : "Add to the watchlist"}><Bookmark size={14} fill={saved ? "currentColor" : "none"} /></button>
@@ -89,7 +92,10 @@ export function SocialAccountCard({ a, flipped, onFlip, saved, onSave, onPosture
             </button>
           </div>
           <dl className="rwc-facts">{facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd title={v}>{v}</dd></div>)}</dl>
-          <div className="rwc-meta"><span className={`rwc-status ${live ? "s-active" : "s-ended"}`}>{live ? `${n(live.posts.length)} posts read` : "Presence only"}</span></div>
+          <div className="rwc-meta">
+            <span className={`rwc-status ${live ? "s-active" : "s-ended"}`}>{live ? `${n(live.posts.length)} posts read` : "Presence only"}</span>
+            {deskStats?.length ? <span className="sp-pinned-note">Pinned first — we publish this page</span> : null}
+          </div>
           <div className="rwc-bar" title={live ? `${pct(rate)} engagement rate` : breakdown ? `Pulse percentile ${a.pulse} of 100` : "Presence only"}><i style={{ width: `${Math.max(bar ? 4 : 0, bar)}%` }} /></div>
           {actions(!flipped)}
         </article>
