@@ -1,0 +1,95 @@
+/* Social Pulse. Brand colour is the site's lime; warm colours are never used as a fill (no-brown.test.ts). */
+.sp{--sp-line:var(--line,#26262c);padding:20px 24px 48px;max-width:1400px;margin:0 auto;color:var(--ink)}
+.sp-tabs{display:flex;gap:2px;border-bottom:1px solid var(--sp-line);margin:18px 0 22px;overflow-x:auto;position:sticky;top:0;background:var(--bg);z-index:5}
+.sp-tabs [role=tab]{background:none;border:0;border-bottom:2px solid transparent;border-radius:0;color:var(--ink2);padding:10px 14px;font:inherit;font-size:13px;cursor:pointer;white-space:nowrap;display:flex;gap:7px;align-items:center;height:44px;flex-shrink:0}
+.sp-tabs [role=tab][aria-selected=true]{color:var(--ink);border-bottom-color:var(--lime)}
+.sp-tabs .n{font-size:11px;border:1px solid var(--line2,#2e2e34);border-radius:10px;padding:0 6px;color:var(--ink3)}
+
+/* Lane header: the one line that says what this lane does. */
+.sp-lane{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:0 0 14px}
+.sp-lane h2{margin:0;font-size:17px;font-weight:600}
+.sp-lane p{margin:3px 0 0;font-size:12.5px;line-height:1.6;color:var(--ink3);max-width:70ch}
+
+.sp-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:1px;background:var(--sp-line);border:1px solid var(--sp-line);border-radius:12px;overflow:hidden;margin-bottom:26px}
+.sp-kpi{background:var(--bg);padding:16px 18px;min-width:0}
+.sp-kpi .l{font-size:11px;text-transform:uppercase;letter-spacing:.09em;color:var(--ink3)}
+.sp-kpi .v{font-size:25px;font-weight:600;line-height:1.2;margin-top:6px;overflow-wrap:anywhere}
+.sp-kpi .v.accent{color:var(--lime)}
+.sp-kpi .s{font-size:11.5px;color:var(--ink3);margin-top:4px;line-height:1.5}
+
+/* The pulse field: one dot per account, size by reach, lime where we read it live. */
+.sp-field{border:1px solid var(--sp-line);border-radius:14px;padding:18px;margin-bottom:26px;background:var(--panel,#121216)}
+.sp-field svg{width:100%;height:auto;display:block;overflow:visible}
+.sp-field circle{cursor:pointer;transition:opacity .2s}
+.sp-field circle:hover{opacity:1!important}
+.sp-legend{display:flex;gap:18px;flex-wrap:wrap;font-size:11.5px;color:var(--ink3);margin-top:14px}
+.sp-legend span{display:inline-flex;align-items:center;gap:7px}
+.sp-legend i{width:9px;height:9px;border-radius:50%;display:inline-block}
+
+/* Posture quadrant: talking against building. */
+.sp-quad{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.sp-quad button{text-align:left;padding:15px 16px;border:1px solid var(--sp-line);border-radius:12px;background:none;color:inherit;font:inherit;cursor:pointer;min-width:0}
+.sp-quad button:hover{border-color:var(--lime)}
+.sp-quad button[aria-pressed=true]{border-color:var(--lime);background:rgb(var(--brand-y-rgb,230 255 106) / .07)}
+.sp-quad b{display:block;font-size:22px;font-weight:600}
+.sp-quad em{display:block;font-style:normal;font-size:13px;margin-top:2px}
+.sp-quad small{display:block;font-size:11.5px;color:var(--ink3);margin-top:5px;line-height:1.5}
+
+/* Cadence: posts a day across tracked accounts. */
+.sp-cadence{display:flex;align-items:flex-end;gap:3px;height:96px;margin-top:10px}
+.sp-cadence i{flex:1;min-width:2px;border-radius:3px 3px 0 0;background:var(--lime);display:block}
+.sp-cadence i[data-empty=true]{opacity:.14}
+.sp-cadence-axis{display:flex;justify-content:space-between;font-size:11px;color:var(--ink3);margin-top:6px}
+
+.sp-tools{display:grid;grid-template-columns:minmax(220px,1.3fr) auto;gap:12px;align-items:center;margin-bottom:12px}
+.sp-filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin-bottom:16px}
+.sp-count{font-size:12.5px;color:var(--ink3);margin:0 0 12px}
+.sp-more{display:flex;justify-content:center;margin-top:22px}
+
+/* Card grid reuses the Registry card's own grid and faces (.reg-rwc), so both directories match. */
+.sp-cards .rw-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:1100px){.sp-cards .rw-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){.sp-cards .rw-grid{grid-template-columns:1fr}}
+.sp-chip-btn{cursor:pointer;font:inherit;font-size:13.5px;font-weight:600}
+.sp-chip-btn.on{background:rgb(var(--brand-y-rgb,230 255 106) / .12)}
+.sp-hosts{list-style:none;margin:6px 0 0;padding:0;font-size:13px}
+.sp-hosts li{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px solid var(--rline,var(--sp-line));min-width:0}
+.sp-hosts li span,.sp-hosts li a{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sp-hosts li b{color:var(--rmut,var(--ink3));font-weight:500;flex:none;font-size:12px}
+.sp-back-tags{margin-top:10px}
+.sp-note{margin:10px 0 0;font-size:12px;line-height:1.55;color:var(--rmut,var(--ink3))}
+
+/* List view. */
+.sp-list{border:1px solid var(--sp-line);border-radius:12px;overflow:hidden}
+.sp-scroll{overflow-x:auto}
+.sp-list table{width:100%;border-collapse:collapse;font-size:13px}
+.sp-list th{text-align:left;font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink3);font-weight:500;padding:11px 14px;border-bottom:1px solid var(--sp-line);white-space:nowrap}
+.sp-list td{padding:11px 14px;border-bottom:1px solid var(--sp-line);vertical-align:middle}
+.sp-list tr:last-child td{border-bottom:0}
+.sp-list tbody tr:hover{background:rgb(var(--brand-y-rgb,230 255 106) / .05)}
+.sp-list .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sp-list .na{color:var(--ink3)}
+.sp-handle{display:flex;align-items:center;gap:10px;min-width:0}
+.sp-handle img,.sp-handle .ph{width:30px;height:30px;border-radius:8px;flex:none;object-fit:cover;background:#1c1d22;display:grid;place-items:center;font-weight:700;font-size:13px;color:var(--lime)}
+.sp-handle b{font-weight:600;display:block;overflow-wrap:anywhere}
+.sp-handle small{display:block;font-size:11.5px;color:var(--ink3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:34ch}
+.sp-pill{display:inline-block;font-size:11px;border:1px solid var(--sp-line);border-radius:7px;padding:2px 7px;color:var(--ink2);margin-right:4px;white-space:nowrap}
+.sp-pill.own{color:var(--lime);border-color:rgb(var(--brand-y-rgb,230 255 106) / .4)}
+
+/* Posts: the published record, newest first. */
+.sp-posts{display:grid;gap:1px;background:var(--sp-line);border:1px solid var(--sp-line);border-radius:12px;overflow:hidden}
+.sp-post{background:var(--bg);padding:15px 17px;min-width:0}
+.sp-post .sp-post-head{display:flex;justify-content:space-between;gap:12px;font-size:11.5px;color:var(--ink3);flex-wrap:wrap}
+.sp-post p{margin:7px 0 0;font-size:13.5px;line-height:1.6;overflow-wrap:anywhere}
+.sp-post footer{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;font-size:12px;color:var(--ink3)}
+.sp-post footer span{display:inline-flex;align-items:center;gap:5px}
+.sp-empty{border:1px solid var(--sp-line);border-radius:12px;padding:30px;text-align:center;color:var(--ink3);font-size:13px}
+
+/* Company tab, portalled into the company page's own social slot. */
+.sp-company{display:grid;gap:22px}
+.sp-company .sp-kpis{margin-bottom:0}
+.sp-company .sp-field{margin-bottom:0}
+.sp-quad-static{padding:15px 16px;border:1px dashed var(--sp-line);border-radius:12px;min-width:0;color:var(--ink2)}
+.sp-quad-static b{display:block;font-size:22px;font-weight:600;color:var(--ink3)}
+.sp-quad-static em{display:block;font-style:normal;font-size:13px;margin-top:2px}
+.sp-quad-static small{display:block;font-size:11.5px;color:var(--ink3);margin-top:5px;line-height:1.5}

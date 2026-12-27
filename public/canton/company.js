@@ -500,7 +500,10 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
     const groups = {}; links.forEach(l => (groups[SOCIAL[l.type][1]] ||= []).push(l));
     const mentions = (p.news || []).filter(n => /x\.com|twitter|linkedin|medium|youtube/i.test(n.url || ''));
     const forum = R.community?.forum;
-    const intel = `<section class="card" id="socialIntel"><div class="section-label">Community intelligence</div><h2>Consolidated social & signal activity</h2><p class="sub">Loading activity across ${h.esc(p.name)}'s channels and the Canton Signal Feed…</p></section>`;
+    // React mounts this company's Social Pulse here (src/social/CompanySocialPulse.tsx); the rest of
+    // this tab — channel links, evidence and forum stats — stays as it is.
+    const pulseSlot = `<div data-company-social="${h.esc(p.id)}"></div>`;
+    const intel = pulseSlot + `<section class="card" id="socialIntel"><div class="section-label">Community intelligence</div><h2>Consolidated social & signal activity</h2><p class="sub">Loading activity across ${h.esc(p.name)}'s channels and the Canton Signal Feed…</p></section>`;
     const kpis = intel + `<section class="card"><div class="kpis"><div class="kpi"><b>${links.length}</b><span>Public channels</span><small>published by source profiles</small></div><div class="kpi"><b>${links.filter(l => ['x', 'linkedin', 'youtube', 'medium'].includes(l.type)).length}</b><span>Social networks</span><small>X, LinkedIn, video & blogs</small></div><div class="kpi"><b>${links.filter(l => ['discord', 'telegram'].includes(l.type)).length}</b><span>Community chats</span><small>Discord & Telegram</small></div><div class="kpi"><b>${(p.news || []).length}</b><span>Indexed announcements</span><small>${mentions.length} from social platforms</small></div></div></section>`;
     if (!links.length) return kpis + `<section class="card">${errorState('No public social channels are published', 'Neither source profile lists social accounts for this company. No accounts are guessed from the name.', '')}</section>`;
     const order = ['Social network', 'Community', 'Content', 'Developer'];
