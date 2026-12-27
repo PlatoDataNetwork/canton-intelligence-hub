@@ -1,7 +1,9 @@
 /* The one place a new signal becomes visible: at most ONE per quarter-hour slot, whoever calls and however often.
    Order: a waiting Muse briefing, the intel desk, one article rewrite, a briefing, otherwise one waiting GitHub
    activity. The first that really makes a signal visible ends the run. At most one writing job per run
-   (`aiCalls` is 2 when the article writer had to reword copied passages: still the same job and the same article).
+   (`aiCalls` is more than 1 when the article writer had to reword copied passages, or tried a second story after its
+   first draft was refused: still the same job and at most one article). An article run in which no page could be read
+   calls no AI and is no writing job, so the briefing may still follow it.
    The gate, the shared story limits and each job's 30-minute writing clock are the jobs' own and are not touched here. */
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
 import { publishGate, type PublishRun } from "./publish-run";
@@ -50,15 +52,16 @@ async function attempt<T>(ms: number, onWrite: () => void, task: (run: PublishRu
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type Json = Record<string, any>;
-/** Why a job published nothing, in a few words, for the run's record. */
-function why(r: Json | undefined): string {
+/** Why a job published nothing, in a few words, for the run's record. `drafted`: it called the AI. */
+function why(r: Json | undefined, drafted: boolean): string {
   if (!r) return "no result";
   if (r["error"]) return `error: ${String(r["error"]).slice(0, 120)}`;
   if (r["skipped"]) return `skipped: ${r["skipped"]}`;
   if (r["paused"]) return `paused: ${r["paused"]}`;
   if (r["waiting"]) return `waiting: ${r["waiting"]}`;
   if (r["review"]) return "written, held for review";
-  if (r["failed"]) return "failed";
+  if (r["unreadable"] && !drafted) return "no readable source";
+  if (Number(r["failed"] ?? 0) > Number(r["unreadable"] ?? 0)) return "failed";
   if (r["rejected"] || Object.keys(r["heldByReason"] ?? {}).length) return "declined or refused";
   return "nothing to write";
 }
@@ -92,7 +95,7 @@ export async function runSignalPublish(request: Request, opts: Options = {}) {
     const out = await attempt(ms, onWrite, (run) => task(run, ms), published);
     if (out.uncertain) uncertain = name;
     const ok = !!out.result && published(out.result);
-    record.steps[name] = ok ? "published" : out.late ? "stopped: time limit" : out.error ? `error: ${out.error}` : why(out.result);
+    record.steps[name] = ok ? "published" : out.late ? "stopped: time limit" : out.error ? `error: ${out.error}` : why(out.result, record.aiCalls > 0);
     return ok ? out.result : undefined;
   };
   const origin = request.url;

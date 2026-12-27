@@ -3,10 +3,13 @@
 
 export class ArticleScrapeError extends Error {
   readonly status: number;
-  constructor(message: string, status: number) {
+  /** The HTTP status the publisher itself answered with, when the page was refused. Never one of ours or the AI's. */
+  readonly publisherStatus: number | undefined;
+  constructor(message: string, status: number, publisherStatus?: number) {
     super(message);
     this.name = "ArticleScrapeError";
     this.status = status;
+    this.publisherStatus = publisherStatus;
   }
 }
 
@@ -74,18 +77,19 @@ export function htmlToArticle(html: string, url: string) {
   return normaliseArticle({ markdown, metadata: { title: decodeHtml(meta(html, "og:title") || html.match(/<title>([^<]*)/i)?.[1] || ""), description: decodeHtml(meta(html, "og:description") || meta(html, "description")), language: "en", sourceURL: url, statusCode: 200, publishedTime: meta(html, "article:published_time"), author: meta(html, "author") } }, url);
 }
 
-export async function scrapeArticle(url: string): Promise<ReturnType<typeof normaliseArticle>> {
+/** `limit` is the caller's own time limit; without one a read ends after 10 seconds. */
+export async function scrapeArticle(url: string, limit?: AbortSignal): Promise<ReturnType<typeof normaliseArticle>> {
   let host = ""; try { host = new URL(url).hostname; } catch { /* invalid */ }
   if (OFFICIAL_HOSTS.has(host)) {
-    const r = await fetch(url, { headers: { "User-Agent": "Mozilla/5.0 (compatible; CantonSignals/1.0)" }, signal: AbortSignal.timeout(10_000) });
-    if (!r.ok) throw new ArticleScrapeError(`The publisher returned ${r.status}.`, 502);
+    const r = await fetch(url, { headers: { "User-Agent": "Mozilla/5.0 (compatible; CantonSignals/1.0)" }, signal: limit ?? AbortSignal.timeout(10_000) });
+    if (!r.ok) throw new ArticleScrapeError(`The publisher returned ${r.status}.`, 502, r.status);
     return htmlToArticle(await r.text(), url);
   }
   // Third-party publishers (crypto outlets, company sites) are read with a plain fetch too — still no
   // paid scraping service — so their stories can be summarised with attribution.
   if (!/^https:/.test(url)) throw new ArticleScrapeError("This signal is not available yet.", 404);
-  const r = await fetch(url, { headers: { "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36", Accept: "text/html" }, redirect: "follow", signal: AbortSignal.timeout(10_000) });
-  if (!r.ok) throw new ArticleScrapeError(`The publisher returned ${r.status}.`, 502);
+  const r = await fetch(url, { headers: { "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36", Accept: "text/html" }, redirect: "follow", signal: limit ?? AbortSignal.timeout(10_000) });
+  if (!r.ok) throw new ArticleScrapeError(`The publisher returned ${r.status}.`, 502, r.status);
   const article = htmlToArticle(await r.text(), url);
   if (article.markdown.length < 400) throw new ArticleScrapeError("The publisher page had no readable article.", 422);
   return article;

@@ -1,6 +1,6 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { normaliseArticle } from "@/research/article.server";
+import { normaliseArticle, scrapeArticle } from "@/research/article.server";
 
 describe("Canton Signal Feed full-article retrieval", () => {
   it("preserves the complete article body and canonical source attribution", () => {
@@ -26,5 +26,27 @@ describe("Canton Signal Feed full-article retrieval", () => {
   it("uses the requested article URL when the provider omits its canonical URL", () => {
     const article = normaliseArticle({ markdown: "Full article text. ".repeat(30), metadata: {} }, "https://publisher.example/original");
     expect(article.sourceUrl).toBe("https://publisher.example/original");
+  });
+});
+
+describe("reading a publisher's page", () => {
+  afterEach(() => { vi.unstubAllGlobals(); vi.restoreAllMocks(); });
+
+  it.each(["https://publisher.example/a", "https://cantonnews.org/a"])("keeps the publisher's own status apart from ours (%s)", async (url) => {
+    vi.stubGlobal("fetch", vi.fn(async () => new Response("no", { status: 403 })));
+    await expect(scrapeArticle(url)).rejects.toMatchObject({ status: 502, publisherStatus: 403, message: "The publisher returned 403." });
+    vi.stubGlobal("fetch", vi.fn(async () => new Response("<main>Short.</main>")));
+    await expect(scrapeArticle(url)).rejects.toMatchObject({ status: 422, publisherStatus: undefined });
+  });
+
+  it("uses the caller's time limit, and its own ten seconds without one", async () => {
+    const read = vi.fn(async (_url: string, _init: RequestInit) => new Response(`<main>${"Full article text. ".repeat(30)}</main>`));
+    vi.stubGlobal("fetch", read);
+    const timeout = vi.spyOn(AbortSignal, "timeout"), limit = new AbortController().signal;
+    await scrapeArticle("https://publisher.example/a", limit);
+    expect(read.mock.calls[0]![1].signal).toBe(limit);
+    expect(timeout).not.toHaveBeenCalled();
+    await scrapeArticle("https://publisher.example/a");
+    expect(timeout).toHaveBeenCalledWith(10_000);
   });
 });
