@@ -61,11 +61,11 @@ export function HeroBasket({ idx, header, indexCard, footer }: { idx: CipIdx | n
           <dd className="mt-1 text-[11px] tabular-nums">{s.target * 100}% target · {heroPercent(s.live)} now{s.count != null ? ` · ${s.count} ${s.count === 1 ? 'holding' : 'holdings'}` : ''}</dd>
           <dd className="mt-0.5 text-[10px] text-muted-foreground">{s.note}</dd>
         </div>)}</dl>
-        <p className="mt-2 min-h-[14px] text-[10px] text-muted-foreground">{stats.loading ? 'Loading basket observations…' : stats.stale ? 'Prices are the last stored ones.' : !stats.reliable ? 'Sleeve split unavailable for this reset.' : 'Shared holdings appear in both sleeves; live weights are allocated by reset targets.'}</p>
+        <p className="mt-2 min-h-[14px] text-[10px] text-muted-foreground">{stats.loading ? 'Loading basket observations…' : stats.stale ? 'Prices are the last stored ones.' : !stats.reliable ? 'The split between the groups is unavailable right now.' : stats.sleeves.reduce((total, s) => total + (s.count ?? 0), 0) > stats.held.length ? `Most tokens count in both the 40% and 10% groups, so the counts add up to more than ${stats.held.length}.` : ''}</p>
       </section>
       <dl aria-label="Basket key figures · daily levels since launch" className="mt-3 grid grid-cols-2 gap-x-3 gap-y-3 border-y border-border py-3 sm:grid-cols-4">
         <div><dt className="text-[10px] text-muted-foreground">Holdings</dt><dd className="mt-1 text-lg font-semibold leading-6">{stats.loading ? '—' : stats.held.length}</dd><dd className="text-[10px] text-muted-foreground">Held now</dd></div>
-        <div><dt className="text-[10px] text-muted-foreground">Rising / falling · 24h</dt><dd className="mt-1 text-xs font-semibold leading-7">{stats.loading ? '—' : `${stats.up} up · ${stats.down} down`}</dd><dd className="text-[10px] text-muted-foreground">Available changes only</dd></div>
+        <div><dt className="text-[10px] text-muted-foreground">Rising / falling</dt><dd className="mt-1 whitespace-nowrap text-xs font-semibold leading-7">{stats.loading ? '—' : `${stats.up} up · ${stats.down} down`}</dd><dd className="text-[10px] text-muted-foreground">Tokens, past 24h</dd></div>
         <div><dt className="text-[10px] text-muted-foreground">Highest daily level</dt><dd className="mt-1 text-lg font-semibold leading-6">{heroLevel(stats.high?.v)}</dd><dd className="text-[10px] text-muted-foreground">{heroDay(stats.high?.d)}</dd></div>
         <div><dt className="text-[10px] text-muted-foreground">Lowest daily level</dt><dd className="mt-1 text-lg font-semibold leading-6">{heroLevel(stats.low?.v)}</dd><dd className="text-[10px] text-muted-foreground">{heroDay(stats.low?.d)}</dd></div>
       </dl>
