@@ -8,3 +8,17 @@
 @keyframes cip-chart-pulse { 0% { transform: scale(1); opacity: .65; } 85%, 100% { transform: scale(3); opacity: 0; } }
 @media (min-width: 640px) { .cip-chart-surface { height: 280px; } }
 @media (prefers-reduced-motion: reduce) { .cip-chart-pulse { animation: none; opacity: .3; } }
+/* Constituent overlay rail: the legend IS the control, so every line on the chart can be
+   switched from the same place the reader reads it. Presets answer a question each; see
+   overlay-picks.ts for why none of them is a random sample. */
+.cipx-preset{border:1px solid var(--border);background:transparent;color:var(--muted-foreground);border-radius:999px;padding:3px 10px;font-size:11px;font-weight:600;line-height:1.5;cursor:pointer;transition:background .12s,color .12s,border-color .12s}
+.cipx-preset:hover{color:var(--foreground);border-color:var(--primary)}
+.cipx-preset.on{background:var(--primary);border-color:var(--primary);color:var(--primary-foreground)}
+.cipx-chips{display:flex;flex-wrap:wrap;gap:5px}
+.cipx-chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--border);background:transparent;border-radius:7px;padding:4px 8px;font-size:11px;line-height:1.4;cursor:pointer;transition:background .12s,border-color .12s}
+.cipx-chip:hover:not(.off){border-color:var(--primary)}
+.cipx-chip.off{opacity:.38;cursor:not-allowed}
+.cipx-chip.on{border-color:var(--primary);background:rgb(var(--brand-y-rgb,230 255 106) / .1)}
+.cipx-chip .cipx-dot{width:8px;height:8px;border-radius:999px;background:var(--border);flex:none}
+.cipx-chip.on .cipx-dot{box-shadow:0 0 6px currentColor}
+@media (prefers-reduced-motion:reduce){.cipx-preset,.cipx-chip{transition:none}}

@@ -16,6 +16,8 @@ import { useLiveCip, type LiveCip } from "./useLiveCip";
 import { chartAxis, chartTooltip, chartTooltipProps } from "./chartTheme";
 import "./index-chart.css";
 import { CIPX_RANGES, cipxWindow, type CipxRange } from "./cipx-range";
+import { OVERLAY_PRESETS, PRESET_COPY, matchesPreset, overlayPicks, type OverlayPreset } from "./overlay-picks";
+import { overlaySeries, type OverlayHistory } from "./overlay-series";
 
 const axis = chartAxis;
 export { chartAxis, chartTooltip };
@@ -36,25 +38,50 @@ export function CipIndexCharts({ showContribution = true }: { showContribution?:
   const [compare, setCompare] = useState(true);
   const [enabled, setEnabled] = useState<string[]>([]);
   const live = useLiveCip();
-  const assets = useMemo(() => (live?.constituents ?? []).filter((c) => (c.units ?? 0) > 0).map((c, i) => ({ symbol: c.symbol, name: c.name ?? c.symbol, color: i === 0 ? "var(--primary)" : `var(--cip-chart-${(i - 1) % 6 + 1})`, chg: c.changeSinceInception })), [live]);
+  const assets = useMemo(() => (live?.constituents ?? []).filter((c) => (c.units ?? 0) > 0).map((c, i) => ({ symbol: c.symbol, name: c.name ?? c.symbol, color: i === 0 ? "var(--primary)" : `var(--cip-chart-${(i - 1) % 6 + 1})`, chg: c.changeSinceInception, weight: c.weight ?? c.target ?? null, id: c.id ?? CANDIDATES.find((x) => x.symbol === c.symbol)?.id ?? null })), [live]);
+  const [history, setHistory] = useState<OverlayHistory | null>(null);
+  useEffect(() => {
+    const stop = new AbortController();
+    fetch("/canton/data/canton-index-history.json", { signal: stop.signal })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((v) => { if (v?.prices) setHistory(v as OverlayHistory); })
+      .catch(() => {});
+    return () => stop.abort();
+  }, []);
+  const daily = useMemo(() => live?.series ?? [{ d: CIP.inception, v: CIP.base }], [live]);
+  /**
+   * Constituent lines come from the archived price file, drawn only on the days it actually
+   * carries. A constituent it does not cover gets no line and is marked unavailable in the rail;
+   * it is never drawn flat at 100, which is what the old filler did.
+   */
+  const overlay = useMemo(() => overlaySeries(daily.map((p) => p.d), history, assets), [daily, history, assets]);
+  const [preset, setPreset] = useState<OverlayPreset>("movers");
   const seeded = useRef(false);
   useEffect(() => {
-    if (seeded.current || assets.length === 0) return;
+    // The price archive is fetched separately, so wait for it: seeding while `covered` is still
+    // empty would pick nothing and then latch, leaving the chart bare once the archive arrived.
+    if (seeded.current || assets.length === 0 || overlay.covered.length === 0) return;
     seeded.current = true;
-    setEnabled([...assets].sort(() => Math.random() - 0.5).slice(0, 6).map((a) => a.symbol));
-  }, [assets]);
+    setEnabled(overlayPicks(assets.filter((a) => overlay.covered.includes(a.symbol)), "movers"));
+  }, [assets, overlay]);
+  const applyPreset = (p: OverlayPreset) => { setPreset(p); setEnabled(overlayPicks(assets.filter((a) => overlay.covered.includes(a.symbol)), p)); };
+  /** A preset stays lit only while the lines on the chart are still the ones it chose. */
+  const livePreset = useMemo(() => { const drawable = assets.filter((a) => overlay.covered.includes(a.symbol)); return OVERLAY_PRESETS.find((p) => matchesPreset(enabled, drawable, p)) ?? null; }, [enabled, assets, overlay]);
   const [query, setQuery] = useState("");
   const fmt = (n: number) => n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const allRows = useMemo(() => {
-    const out: Record<string, number | string>[] = (live?.series ?? [{ d: CIP.inception, v: CIP.base }]).map((p) => ({ date: p.d, value: p.v, ...Object.fromEntries(assets.map((a) => [a.symbol, 100])) }));
+    const out: Record<string, number | string | null>[] = daily.map((p) => ({
+      date: p.d, value: p.v,
+      ...Object.fromEntries(assets.map((a) => [a.symbol, overlay.values.get(a.symbol)?.get(p.d) ?? null])),
+    }));
     if (live && !live.liveError && Number.isFinite(live.currentLevel)) {
       const today = live.generated.slice(0, 10);
-      const marks = Object.fromEntries(assets.map((a) => [a.symbol, Number.isFinite(a.chg as number) ? 100 + (a.chg as number) : null]));
-      const point = { date: today, value: live.currentLevel, ...marks } as Record<string, number | string>;
-      if (out.at(-1)?.["date"] === today) out[out.length - 1] = point; else out.push(point);
+      const last = out.at(-1);
+      const point = { ...(last?.["date"] === today ? last : {}), date: today, value: live.currentLevel } as Record<string, number | string | null>;
+      if (last?.["date"] === today) out[out.length - 1] = point; else out.push(point);
     }
     return out;
-  }, [live, assets]);
+  }, [live, assets, daily, overlay]);
   const win = useMemo(() => cipxWindow(allRows, range, start, end), [allRows, range, start, end]);
   const rows = win.rows;
   const level = live?.currentLevel ?? CIP.base;
@@ -88,7 +115,26 @@ export function CipIndexCharts({ showContribution = true }: { showContribution?:
       </div>
       {range === "Custom" && <div className="mt-3 flex flex-wrap items-center gap-2 text-xs"><label className="flex items-center gap-2">From<Input type="date" value={start} min={String(allRows[0]?.["date"] ?? "")} max={end || undefined} onChange={(e) => setStart(e.target.value)} className="h-8 w-40 text-xs" aria-label="Start date" /></label><label className="flex items-center gap-2">To<Input type="date" value={end} min={start || undefined} max={String(allRows.at(-1)?.["date"] ?? "")} onChange={(e) => setEnd(e.target.value)} className="h-8 w-40 text-xs" aria-label="End date" /></label>{win.error && <span className="text-destructive">{win.error}</span>}</div>}
       <p className="mt-3 text-xs text-muted-foreground">{rows.length ? <>Showing <span className="font-semibold text-foreground">{dateLabel(String(rows[0]?.["date"]))} – {dateLabel(String(rows.at(-1)?.["date"]))}</span> · {rows.length} observation{rows.length === 1 ? "" : "s"} · <span className={periodChg >= 0 ? "font-semibold text-primary" : "font-semibold text-destructive"}>{periodChg >= 0 ? "+" : ""}{periodChg.toFixed(2)}% in range</span></> : "No observations in this range."}</p>
-      <div className="mt-4 flex flex-wrap gap-4 text-xs"><span className="flex items-center gap-2"><span className="h-0.5 w-5 bg-primary" />CIPX Index · points</span>{compare && assets.filter((a) => enabled.includes(a.symbol)).map((a) => <span key={a.symbol} className="flex items-center gap-2"><span className="h-0.5 w-5" style={{ background: a.color }} />{a.symbol} · base 100</span>)}</div>
+      {compare && assets.length > 0 && <div className="cipx-rail mt-4">
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="flex items-center gap-2 text-xs font-semibold"><span className="h-0.5 w-5 bg-primary" />CIPX Index · points</span>
+          <span className="text-[11px] text-muted-foreground">overlay, each indexed to 100 —</span>
+          <div role="group" aria-label="Overlay preset" className="flex flex-wrap gap-1">
+            {OVERLAY_PRESETS.map((p) => <button key={p} type="button" onClick={() => applyPreset(p)} aria-pressed={livePreset === p} title={PRESET_COPY[p][1]} className={`cipx-preset${livePreset === p ? " on" : ""}`}>{PRESET_COPY[p][0]}</button>)}
+            <button type="button" onClick={() => setEnabled([])} className="cipx-preset" aria-pressed={enabled.length === 0}>None</button>
+          </div>
+        </div>
+        <p className="mt-2 text-[11px] text-muted-foreground">{enabled.length === 0 ? "No constituents overlaid — pick any below, or choose a set above." : livePreset ? PRESET_COPY[livePreset][1] : `${enabled.length} hand-picked constituent${enabled.length === 1 ? "" : "s"} overlaid.`}{overlay.missing.length > 0 && ` The price archive covers ${overlay.covered.length} of ${assets.length} holdings${overlay.lastDate ? ` to ${dateLabel(overlay.lastDate)}` : ""}; the rest are dimmed because there is no history to draw.`}</p>
+        <div className="cipx-chips mt-2" role="group" aria-label="Constituents to overlay">
+          {assets.map((a) => { const on = enabled.includes(a.symbol); const c = a.chg as number; const drawable = overlay.covered.includes(a.symbol);
+            return <button key={a.symbol} type="button" disabled={!drawable} onClick={() => { toggle(a.symbol); setPreset("movers"); }} aria-pressed={on && drawable} title={drawable ? `${a.name}${Number.isFinite(c) ? ` · ${c >= 0 ? "+" : ""}${c.toFixed(2)}% since inception` : " · no change figure"} — click to ${on ? "remove from" : "add to"} the chart` : `${a.name} · the price archive carries no history for it, so it cannot be drawn`} className={`cipx-chip${on && drawable ? " on" : ""}${drawable ? "" : " off"}`}>
+              <span className="cipx-dot" style={on ? { background: a.color } : undefined} />
+              <span className="font-semibold">{a.symbol}</span>
+              <span className="tabular-nums" style={{ color: Number.isFinite(c) ? (c >= 0 ? "var(--primary)" : "#ef4444") : "var(--muted-foreground)" }}>{Number.isFinite(c) ? `${c >= 0 ? "+" : ""}${c.toFixed(1)}%` : "—"}</span>
+            </button>; })}
+        </div>
+      </div>}
+      {!compare && <div className="mt-4 flex flex-wrap gap-4 text-xs"><span className="flex items-center gap-2"><span className="h-0.5 w-5 bg-primary" />CIPX Index · points</span></div>}
       <div className="mt-4 h-[300px] min-w-0 w-full sm:h-[360px]" role="img" aria-label={`CIPX index chart, currently ${fmt(level)}`}>
         <ResponsiveContainer width="100%" height="100%"><ComposedChart data={rows} margin={{ top: 10, right: 0, bottom: 4, left: -4 }}>
           <defs><linearGradient id="cip-index-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="var(--primary)" stopOpacity={0.35} /><stop offset="100%" stopColor="var(--primary)" stopOpacity={0} /></linearGradient></defs>
@@ -103,7 +149,7 @@ export function CipIndexCharts({ showContribution = true }: { showContribution?:
         </ComposedChart></ResponsiveContainer>
       </div>
       <div className="grid grid-cols-2 gap-4 border-t border-border pt-4 sm:grid-cols-5">{[["Index value", fmt(level)], ["Since previous close", prev ? `${level >= prev ? "+" : ""}${((level / prev - 1) * 100).toFixed(2)}%` : "Unavailable"], ["Range change", rows.length > 1 ? `${periodChg >= 0 ? "+" : ""}${periodChg.toFixed(2)}%` : "Insufficient history"], ["Range high · low", `${fmt(high)} · ${fmt(low)}`], ["Max drawdown", rows.length > 1 ? `${dd < -5e-5 ? (dd * 100).toFixed(2) : "0.00"}%` : "Insufficient history"]].map(([label, value]) => <div key={label}><p className="text-[11px] text-muted-foreground">{label}</p><p className="mt-1 text-sm font-semibold tabular-nums">{value}</p></div>)}</div>
-      <p className="mt-4 text-[11px] text-muted-foreground">Component lines are each coin's own price indexed to 100 at inception; they are not CIPX basket performance. Refreshes every 30 seconds.</p>
+      <p className="mt-4 text-[11px] text-muted-foreground">Component lines are each coin's own archived daily price, indexed to 100 at its first day in view; they are not CIPX basket performance. A line stops where the archive stops{history?.generated ? `, last observed ${history.generated}` : ""} — the gap to today is left visible rather than carried forward. The index itself refreshes every 30 seconds.</p>
     </div>
     {showContribution && <WeightedContribution live={live} />}
   </div>;
