@@ -5,15 +5,14 @@ export const isXVideoId = (id: string): id is XVideoId => X_VIDEO_IDS.some((allo
 export const X_VIDEO_URL = `https://x.com/cantonsignals/status/${X_VIDEO_ID}`;
 export const X_VIDEO_CACHE_MS = 5 * 60_000;
 export const X_VIDEO_METRICS = [
-  { key: "impressions", label: "Post impressions" },
-  { key: "videoViews", label: "Video views" },
+  { key: "impressions", label: "Post Views" },
   { key: "likes", label: "Likes" },
   { key: "reposts", label: "Reposts" },
   { key: "replies", label: "Replies" },
   { key: "quotes", label: "Quotes" },
   { key: "bookmarks", label: "Bookmarks" },
 ] as const;
-export type XVideoMetric = (typeof X_VIDEO_METRICS)[number]["key"];
+export type XVideoMetric = (typeof X_VIDEO_METRICS)[number]["key"] | "videoViews";
 export type XVideoSnapshot = {
   fetchedAt: string | null;
   attemptedAt: string;
