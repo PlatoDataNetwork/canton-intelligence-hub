@@ -31,3 +31,11 @@ it("does not make a second X lookup when another visitor owns the claim", async 
   expect((await readXVideo()).error).toContain("refreshing");
   expect(mocks.bearer).not.toHaveBeenCalled(); expect(mocks.fetch).not.toHaveBeenCalled();
 });
+it("uses a separate cache key for the additional post", async () => {
+  const snapshot: XVideoSnapshot = { metrics: { likes: 7 }, attemptedAt: new Date().toISOString(), fetchedAt: new Date().toISOString() };
+  const chain = query({ data: { value: snapshot }, error: null });
+  mocks.from.mockReturnValue(chain);
+  expect((await readXVideo("2136915600178061381")).metrics.likes).toBe(7);
+  expect(chain.eq).toHaveBeenCalledWith("key", "x_video_public_2136915600178061381");
+  expect(mocks.fetch).not.toHaveBeenCalled();
+});

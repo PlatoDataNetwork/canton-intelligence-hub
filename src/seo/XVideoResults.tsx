@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { ExternalLink, RefreshCw } from "lucide-react";
-import { X_VIDEO_ID, X_VIDEO_URL, X_VIDEO_CACHE_MS, X_VIDEO_METRICS, type XVideoSnapshot } from "./x-video-data";
+import { X_VIDEO_IDS, type XVideoId, X_VIDEO_CACHE_MS, X_VIDEO_METRICS, type XVideoSnapshot } from "./x-video-data";
 
 type XWidgets = { widgets: { createTweet: (id: string, target: HTMLElement, options: Record<string, unknown>) => Promise<HTMLElement | undefined> } };
 let widgetLoader: Promise<XWidgets> | undefined;
@@ -21,11 +21,16 @@ function widgets(): Promise<XWidgets> {
 }
 
 export function XVideoResults() {
+  return <div className="seo-grid">{X_VIDEO_IDS.map((id) => <XVideoPost key={id} id={id} />)}</div>;
+}
+
+function XVideoPost({ id }: { id: XVideoId }) {
+  const url = `https://x.com/cantonsignals/status/${id}`;
   const host = useRef<HTMLDivElement>(null);
   const [embedError, setEmbedError] = useState(false);
   const [embedLoaded, setEmbedLoaded] = useState(false);
-  const q = useQuery({ queryKey: ["x-video-results", X_VIDEO_ID], queryFn: async (): Promise<XVideoSnapshot> => {
-    const r = await fetch("/api/public/x-video-results", { signal: AbortSignal.timeout(20_000) });
+  const q = useQuery({ queryKey: ["x-video-results", id], queryFn: async (): Promise<XVideoSnapshot> => {
+    const r = await fetch(`/api/public/x-video-results?id=${id}`, { signal: AbortSignal.timeout(20_000) });
     if (!r.ok) throw new Error("X results are unavailable on this host.");
     return r.json();
   }, staleTime: X_VIDEO_CACHE_MS, retry: false, refetchOnWindowFocus: true });
@@ -33,11 +38,11 @@ export function XVideoResults() {
     let cancelled = false;
     const target = host.current;
     if (!target) return;
-    void widgets().then((x) => cancelled ? undefined : x.widgets.createTweet(X_VIDEO_ID, target, { conversation: "none", dnt: true, align: "center", theme: document.documentElement.classList.contains("dark") ? "dark" : "light" })).then((el) => { if (!cancelled) { setEmbedError(!el); setEmbedLoaded(Boolean(el)); } }).catch(() => { if (!cancelled) setEmbedError(true); });
+    void widgets().then((x) => cancelled ? undefined : x.widgets.createTweet(id, target, { conversation: "none", dnt: true, align: "center", theme: document.documentElement.classList.contains("dark") ? "dark" : "light" })).then((el) => { if (!cancelled) { setEmbedError(!el); setEmbedLoaded(Boolean(el)); } }).catch(() => { if (!cancelled) setEmbedError(true); });
     return () => { cancelled = true; target.replaceChildren(); };
-  }, []);
-  return <section className="seo-x-video seo-grid" aria-label="X video post results">
-    <div className="seo-section-heading"><div><h2>Featured X video</h2><p className="seo-mut">@CantonSignals · Public post results from X</p></div><div className="seo-traffic-controls"><Button asChild variant="outline"><a href={X_VIDEO_URL} target="_blank" rel="noreferrer"><ExternalLink />Open post on X</a></Button><Button variant="outline" disabled={q.isFetching} onClick={() => void q.refetch()}><RefreshCw className={q.isFetching ? "animate-spin" : ""} />Refresh X results</Button></div></div>
+  }, [id]);
+  return <section className="seo-x-video seo-grid" aria-label={`X video post results ${id}`}>
+    <div className="seo-section-heading"><div><h2>{id === X_VIDEO_IDS[0] ? "Latest X video" : "Featured X video"}</h2><p className="seo-mut">@CantonSignals · Public post results from X</p></div><div className="seo-traffic-controls"><Button asChild variant="outline"><a href={url} target="_blank" rel="noreferrer"><ExternalLink />Open post on X</a></Button><Button variant="outline" disabled={q.isFetching} onClick={() => void q.refetch()}><RefreshCw className={q.isFetching ? "animate-spin" : ""} />Refresh X results</Button></div></div>
     <div className="seo-grid g2"><div className="seo-x-embed"><div ref={host} />{!embedLoaded && <p className="seo-mut" role="status">{embedError ? "X could not load the video here. Use Open post on X to watch it." : "Loading the original X post and video…"}</p>}</div><div className="seo-grid seo-x-summary">
       {q.isLoading && <p role="status" className="seo-mut">Loading X results…</p>}
       {(q.error || q.data?.error) && <p role="alert" className="seo-mut">{q.data?.error ?? "X results are unavailable on this host. Try Refresh X results."}{q.data?.fetchedAt ? " Last successful counts are retained below." : " No counts are being estimated."}</p>}
