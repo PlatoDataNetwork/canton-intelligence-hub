@@ -13,6 +13,10 @@
       "destination": "https://project--0010867a-6723-40dc-979c-6835a3042bf7.lovable.app/api/public/github-owner"
     },
     {
+      "source": "/api/public/social-posts",
+      "destination": "https://project--0010867a-6723-40dc-979c-6835a3042bf7.lovable.app/api/public/social-posts"
+    },
+    {
       "source": "/api/public/x-data",
       "destination": "https://project--0010867a-6723-40dc-979c-6835a3042bf7.lovable.app/api/public/x-data"
     },
