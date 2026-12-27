@@ -21,7 +21,7 @@ export function XDataTabsPage() {
   const tabs = <XDataTabs tab={tab} />;
   if (tab === "posts") return <XDataPage tabs={tabs} />;
   return <div className="site intel-app-shell"><main>
-    <PageHeader className="xd-head" eyebrow="Canton Signals · Social intelligence" primary="X Data." secondary="Audience. Activity. Impact." />
+    <PageHeader className="xd-head" eyebrow="Canton Signals · X analytics" primary="X Data." secondary="@CantonSignals." />
     {tabs}
     <div className="seo xd-video" role="tabpanel" aria-labelledby="x-data-tab-video"><VideoCampaigns /></div>
   </main></div>;

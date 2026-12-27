@@ -1,19 +1,36 @@
 import { createServerFn } from "@tanstack/react-start";
-import type { XDataBundle } from "./x-data";
+import { z } from "zod";
+import type { XDataView, XPostsPage, XRefreshOutcome } from "./x-history";
 
-// External hosts (e.g. the Vercel custom domain) lack backend admin credentials; read the cached
-// snapshot from the Lovable host's public route instead of failing the whole page.
+// External hosts (canton.w3ai.io on Vercel) lack backend admin credentials; read the same public
+// route on the Lovable host instead, passing the same query (paging and ?refresh=1 included).
 const UPSTREAM = "https://canton-signals.lovable.app/api/public/x-data";
-
-async function load(force: boolean): Promise<XDataBundle> {
-  if (!process.env["SUPABASE_SERVICE_ROLE_KEY"] || !process.env["SUPABASE_URL"]) {
-    const r = await fetch(UPSTREAM, { signal: AbortSignal.timeout(20_000) });
-    if (!r.ok) throw new Error(`X Data unavailable (${r.status})`);
-    return (await r.json()) as XDataBundle;
-  }
-  const { readXData } = await import("./x-data.server");
-  return readXData(force);
+const local = () => !!process.env["SUPABASE_SERVICE_ROLE_KEY"] && !!process.env["SUPABASE_URL"];
+async function upstream<T>(query: string): Promise<T> {
+  const r = await fetch(UPSTREAM + query, { signal: AbortSignal.timeout(30_000), headers: { accept: "application/json" } });
+  if (!r.ok) throw new Error("X Data is unavailable right now.");
+  return (await r.json()) as T;
 }
 
-export const getXData = createServerFn({ method: "GET" }).handler(async (): Promise<XDataBundle> => load(false));
-export const refreshXData = createServerFn({ method: "POST" }).handler(async (): Promise<XDataBundle> => load(true));
+export const getXData = createServerFn({ method: "GET" }).handler(async (): Promise<XDataView> => {
+  if (!local()) return upstream<XDataView>("");
+  const m = await import("./x-history.server");
+  const view = await m.readXView();
+  await m.kickXStep();
+  return view;
+});
+
+export const getXPosts = createServerFn({ method: "GET" })
+  .inputValidator((d) => z.object({ before: z.string().regex(/^\d{1,25}$/), limit: z.number().int().min(1).max(1000) }).parse(d))
+  .handler(async ({ data }): Promise<XPostsPage> => {
+    if (!local()) return upstream<XPostsPage>(`?before=${data.before}&limit=${data.limit}`);
+    const { readXPosts } = await import("./x-history.server");
+    return readXPosts(data.before, data.limit);
+  });
+
+/** Forced refresh, at most every 5 minutes (the server enforces it). */
+export const refreshXData = createServerFn({ method: "POST" }).handler(async (): Promise<XDataView & { refresh: XRefreshOutcome | null }> => {
+  if (!local()) return upstream<XDataView & { refresh: XRefreshOutcome | null }>("?refresh=1");
+  const { refreshXView } = await import("./x-history.server");
+  return refreshXView();
+});

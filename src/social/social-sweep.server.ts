@@ -8,7 +8,7 @@
  */
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
 import { readPublicAccount } from "@/xdata/x-data.server";
-import { OWNED_HANDLES, xHandle } from "./social-pulse";
+import { SWEEP_SKIP_HANDLES, xHandle } from "./social-pulse";
 import {
   DAILY_CAP, POSTS_PER_ACCOUNT, advance, daysToCover, dueNow, emptySweep, estimatedSpend,
   mergeAccount, nextHandle, noteError, prune, rollDay, type SweepState,
@@ -66,7 +66,7 @@ export async function runSocialSweep(now = Date.now()): Promise<SweepReport> {
     await saveSweep(state);
     return summary({ skipped: state.readToday >= DAILY_CAP ? "daily cap reached" : "too soon since the last read" });
   }
-  const handle = nextHandle(handles, state, OWNED_HANDLES);
+  const handle = nextHandle(handles, state, SWEEP_SKIP_HANDLES);
   if (!handle) { await saveSweep(state); return summary({ skipped: "no handle to read" }); }
 
   const account = await readPublicAccount(handle, POSTS_PER_ACCOUNT);

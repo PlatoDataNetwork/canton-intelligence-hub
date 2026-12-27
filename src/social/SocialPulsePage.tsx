@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import { loadRegistryData, type Project } from "@/components/dashboard/registry-data";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription } from "@/components/ui/sheet";
 import { getXData } from "@/xdata/x-data.functions";
+import { legacyBundle } from "@/xdata/x-history";
 import { engagement, summarize, type XAccountData, type XPost } from "@/xdata/x-data";
 import { filterPosts, type AccountPost, type PostFilters } from "@/xdata/x-filters";
 import { getSocialSweep } from "./social-sweep.functions";
@@ -77,7 +78,8 @@ export function SocialPulsePage() {
   const developersQuery = useQuery({ ...socialDevelopersQuery, retry: false });
   const xFn = useServerFn(getXData);
   // The live bundle is metered and may be unavailable; the directory must still render without it.
-  const xq = useQuery({ queryKey: ["x-data"], queryFn: () => xFn(), staleTime: 30 * 60_000, retry: false });
+  // The @CantonSignals record (the only tracked account), seen as the one-account bundle this page reads.
+  const xq = useQuery({ queryKey: ["x-data"], queryFn: () => xFn(), select: legacyBundle, staleTime: 30 * 60_000, retry: false });
   // The rotating directory sweep: posts read from registry companies we do not own, accumulated a
   // few accounts a day. Optional — the lane must still render when it is empty or unavailable.
   const sweepFn = useServerFn(getSocialSweep);
@@ -348,7 +350,7 @@ export function SocialPulsePage() {
               <option value="">Any sector</option>{sectors.map((f) => <option key={f}>{f}</option>)}
             </KitSelect>
             <KitSelect aria-label="Filter by tracking state" value={search.tracked || ""} onChange={(e) => { setLimit(48); set("tracked", e.target.value); }}>
-              <option value="">Tracked and listed</option><option value="tracked">Read live from X</option><option value="owned">Our own brands</option><option value="untracked">Directory-listed only</option>
+              <option value="">Tracked and listed</option><option value="tracked">Read live from X</option><option value="owned">Tracked brand (@CantonSignals)</option><option value="untracked">Directory-listed only</option>
             </KitSelect>
             <KitSelect aria-label="Sort accounts" value={search.sort || "pulse"} onChange={(e) => set("sort", e.target.value === "pulse" ? "" : e.target.value)}>
               {SORTS.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
@@ -406,7 +408,7 @@ export function SocialPulsePage() {
             <>
               <div className="sp-kpis">
                 <Kpi l="Accounts tracked" v={n(tracked.length)} accent s={`snapshot ${when(xq.data?.generatedAt)}`} />
-                <Kpi l="Posts read" v={n(summary.metrics.posts)} s="X returns a recent sample, never a full history" />
+                <Kpi l="Posts read" v={n(summary.metrics.posts)} s="newest stored @CantonSignals posts; the full record is on the X Data page" />
                 <Kpi l="Impressions" v={n(summary.metrics.impressions)} s="cumulative at snapshot time" />
                 <Kpi l="Engagement rate" v={summary.metrics.impressions ? pct(summary.metrics.rate, 2) : "—"} s={`${n(summary.metrics.engagements)} engagements`} />
                 <Kpi l="Extractions" v={n(summary.entities.links.length)} s={`links · ${n(summary.entities.hashtags.length)} hashtags · ${n(summary.entities.mentions.length)} mentions`} />
@@ -453,21 +455,21 @@ export function SocialPulsePage() {
       {lane === "Publishing" && (
         <>
           <Lane title="Live post stream" lede={sq.data
-            ? `Posts from two sources, filtered and ranked by the X Data page's own logic. The ${n(tracked.length)} accounts we own are read in full every 30 minutes, with impressions and click metrics. Registry companies are read on a paid rotation — ${n(sq.data.cap)} accounts a day, ${n(sq.data.covered)} of ${n(sq.data.handles)} covered so far — and X returns only public metrics for them, so those rows carry likes, reposts, replies, quotes and saves but no impressions.`
-            : `Every post X returned for the ${n(tracked.length)} accounts we own, with the metrics it returned for each one — the same record as the X Data page's post performance, filtered and ranked the same way. The directory rotation has not reported yet.`} />
+            ? `Posts from two sources, filtered and ranked by the X Data page's own logic. @CantonSignals, the one account we track, is read every 30 minutes with impressions and click metrics. Registry companies are read on a paid rotation — ${n(sq.data.cap)} accounts a day, ${n(sq.data.covered)} of ${n(sq.data.handles)} covered so far — and X returns only public metrics for them, so those rows carry likes, reposts, replies, quotes and saves but no impressions.`
+            : `The newest stored @CantonSignals posts, with the metrics it returned for each one — the same record as the X Data page's post performance, filtered and ranked the same way. The directory rotation has not reported yet.`} />
           <div className="sp-kpis">
             <Kpi l="Posts in stream" v={n(streamPosts.length)} accent s={`of ${n(streamAccounts.reduce((t, a) => t + (a.posts?.length ?? 0), 0))} held · ${n(streamAccounts.length)} accounts`} />
             {sq.data && <Kpi l="Directory coverage" v={`${n(sq.data.covered)} / ${n(sq.data.handles)}`} s={`registry companies · ${n(sq.data.cap)} read a day · ${n(sq.data.totalReads)} reads so far · about $${sq.data.estimatedSpendUsd.toFixed(2)} spent`} />}
             <Kpi l="Engagements" v={n(streamSummary.engagements)} s="likes, reposts, replies, quotes and saves — every row in the stream" />
-            <Kpi l="Impressions" v={n(ownedSummary.impressions)} s={sweptHandles.size ? `owned accounts only — X does not return impressions for the other ${n(sweptHandles.size)}` : "cumulative at snapshot time"} />
-            <Kpi l="Engagement rate" v={ownedSummary.impressions ? pct(ownedSummary.rate, 2) : "—"} s="owned accounts only, so the rate is not diluted by rows with no impression count" />
+            <Kpi l="Impressions" v={n(ownedSummary.impressions)} s={sweptHandles.size ? `@CantonSignals only — X does not return impressions for the other ${n(sweptHandles.size)}` : "cumulative at snapshot time"} />
+            <Kpi l="Engagement rate" v={ownedSummary.impressions ? pct(ownedSummary.rate, 2) : "—"} s="@CantonSignals only, so the rate is not diluted by rows with no impression count" />
           </div>
 
           <div className="sp-tools sp-tools-wide">
             <Input type="search" aria-label="Search posts" placeholder="Search post text or handle" value={pf.query} onChange={(e) => setPf1("query", e.target.value)} />
             <KitSelect aria-label="Account" value={pf.account} onChange={(e) => setPf1("account", e.target.value)}>
               <option value="all">All accounts in the stream</option>
-              <optgroup label="Owned — full metrics">
+              <optgroup label="Tracked — full metrics">
                 {streamAccounts.filter((a) => !sweptHandles.has(a.handle)).map((a) => <option key={a.handle} value={a.handle}>@{a.handle}</option>)}
               </optgroup>
               {sweptHandles.size > 0 && (

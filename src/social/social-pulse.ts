@@ -66,8 +66,12 @@ export function xHandle(url: unknown): string | null {
 }
 const RESERVED = new Set(["home", "search", "explore", "i", "intent", "share", "hashtag", "settings", "login", "signup", "messages", "notifications", "compose", "about", "privacy", "tos", "status"]);
 
-/** Accounts Infiniti owns and can read live from the X API. */
-export const OWNED_HANDLES = new Set(["cantonsignals", "infinitimarkets", "infinitisignals"]);
+/** The one account tracked and read live from the X API (its own sign-in). */
+export const OWNED_HANDLES = new Set(["cantonsignals"]);
+/** Our accounts that are never read at all: not tracked, and never picked by the paid directory sweep either. */
+export const UNREAD_HANDLES = new Set(["infinitimarkets", "infinitisignals"]);
+/** Handles the directory sweep skips: the tracked one (read in full elsewhere) and the ones we deliberately do not pay to read. */
+export const SWEEP_SKIP_HANDLES = new Set([...OWNED_HANDLES, ...UNREAD_HANDLES]);
 
 export type BrandAccount = {
   handle: string;

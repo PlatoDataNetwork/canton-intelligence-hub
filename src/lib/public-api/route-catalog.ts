@@ -539,6 +539,7 @@ export const API_ROUTE_METHODS = [
   {
     "path": "/api/public/x-data",
     "methods": [
+      "OPTIONS",
       "GET"
     ]
   },

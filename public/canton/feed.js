@@ -20,7 +20,7 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
   const newsPages = new Map();
   // Layout choice (cards or list) survives visits; a blocked storage read just keeps the default.
   const readView = () => { try { return localStorage.getItem(VIEW_KEY) === 'card' ? 'card' : 'list'; } catch { return 'list'; } };
-  const state = { synced: false, items: [], q: '', source: 'gen:infiniti', pub: '', project: '', topic: '', cat: '', ver: '', imp: '', time: '', selected: '', limit: 60, loading: false, error: '', cursor: 0, lastRefresh: 0, scanned: 0, total: 0, article: null, articleLoading: false, articleError: '', view: readView() };
+  const state = { synced: false, items: [], q: '', source: '', pub: '', project: '', topic: '', cat: '', ver: '', imp: '', time: '', selected: '', limit: 60, loading: false, error: '', cursor: 0, lastRefresh: 0, scanned: 0, total: 0, article: null, articleLoading: false, articleError: '', view: readView() };
   const $ = (s, el = root) => el && el.querySelector(s);
   const esc = value => C.esc(value);
   /* Inline SVG so the refresh mark never depends on a system glyph fallback. */
@@ -34,6 +34,33 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
   const fullBtn = () => `<button type="button" class="feed-full-btn" data-feed-full aria-label="${fullView ? 'Exit full screen' : 'Open signal in full screen'}" title="${fullView ? 'Exit full screen (Esc)' : 'Open in full screen'}">${fullView ? COLLAPSE_ICON : EXPAND_ICON}</button>`;
   const BACK_ICON = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>';
   const CLOSE_ICON = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>';
+  const SOURCE_VALUES = ['gen:infiniti', 'type:web', 'type:github', 'host:canton.network'];
+  const SOURCE_ALIASES = { infiniti: 'gen:infiniti', signals: 'gen:infiniti', 'canton-signals': 'gen:infiniti', web: 'type:web', news: 'type:web', github: 'type:github', canton: 'host:canton.network', 'canton.network': 'host:canton.network' };
+  /* The list opens on All sources. A link may still name one: ?source=infiniti (or web, github, canton). */
+  const sourceFromLink = () => { try { const v = (new URLSearchParams(location.search).get('source') || '').trim().toLowerCase(); return SOURCE_VALUES.includes(v) ? v : (SOURCE_ALIASES[v] || ''); } catch { return ''; } };
+  /* Card and list summaries are plain text. GitHub release notes arrive as markdown (fences, headings,
+     links, tables); only their words are shown. */
+  const plainText = value => String(value == null ? '' : value)
+    .replace(/\r\n?/g, '\n')
+    .replace(/```[^\n`]*\n?([\s\S]*?)(```|$)/g, ' $1 ')
+    .replace(/<!--[\s\S]*?-->/g, ' ')
+    .replace(/<\/?[a-z][^>\n]*>/gi, ' ')
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, ' ')
+    .replace(/\[([^\]]+)\]\((?:[^()]|\([^)]*\))*\)/g, '$1')
+    .replace(/\[([^\]]+)\]\[[^\]]*\]/g, '$1')
+    .replace(/^\s{0,3}\[[^\]]+\]:\s*\S+.*$/gm, ' ')
+    .replace(/^\s{0,3}#{1,6}\s+/gm, '')
+    .replace(/^\s{0,3}>+\s?/gm, '')
+    .replace(/^\s*\|?[\s:|-]*-{3,}[\s:|-]*$/gm, ' ')
+    .replace(/^\s{0,3}(?:[-*+]|\d+[.)])\s+(?:\[[ xX]\]\s+)?/gm, '')
+    .replace(/^\s*([-*_])(?:\s*\1){2,}\s*$/gm, ' ')
+    .replace(/(\*\*|__)(?=\S)([\s\S]*?\S)\1/g, '$2')
+    .replace(/(^|[\s(])([*_])(?=\S)([^*_\n]*?\S)\2(?=[\s).,;:!?]|$)/g, '$1$3')
+    .replace(/~~(?=\S)([\s\S]*?\S)~~/g, '$1')
+    .replace(/`+([^`\n]*)`+/g, '$1')
+    .replace(/\s*\|\s*/g, ' ')
+    .replace(/\s+/g, ' ').trim();
+  const summaryOf = item => plainText(item.description);
   const reduceMotion = () => !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   let fullTimer = 0;
   /* Translation. Google's page translator translates what is on the page when it runs and never
@@ -42,12 +69,12 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
      redrawn: a story opens as an ordinary page load of its own address, a filter change reloads
      the list with the same settings, and new stories wait behind a "new signals" button.
      Without a language, everything stays instant and in place. */
-  const NAV_KEY = 'ci-canton-feed-nav';
+  const NAV_KEY = 'ci-canton-feed-nav-v2';
   const translating = () => { const m = document.cookie.match(/(?:^|;\s*)googtrans=\/[^/]*\/([^;]+)/); return (!!m && decodeURIComponent(m[1]) !== 'en') || /translated-(ltr|rtl)/.test(document.documentElement.className); };
   let frozen = false, readySent = false, readyTimer = 0, registryReady = false, archiveLoaded = false, archiveJob = null, frozenTop = 0, restoreScroll = null;
   let lastListSig = '', detailFor = null, tickerSig = '', chromeSig = '';
   // The full archive is only needed for search, other filters and older pages; the first view reads recent stories.
-  const needsArchive = () => !!(state.q || state.source !== 'gen:infiniti' || state.pub || state.project || state.topic || state.cat || state.ver || state.time || state.limit > 60);
+  const needsArchive = () => !!(state.q || state.source || state.pub || state.project || state.topic || state.cat || state.ver || state.time || state.limit > 60);
   function ensureArchive() {
     if (archiveLoaded) return Promise.resolve();
     if (!archiveJob) archiveJob = loadSynced(false).finally(() => { archiveJob = null; });
@@ -558,7 +585,7 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
       <button type="button" class="feed-back-btn" data-feed-back aria-label="Back to all signals" title="Back to all signals (Esc)">${BACK_ICON}<span>All signals</span></button>
       <h2 style="margin-top:0;padding-right:40px">${esc(item.title)}</h2>
       <hr class="feed-story-rule">
-      <p class="feed-summary"><b class="feed-dateline">Canton Signals · ${esc(bylineStamp(item))}</b> ${item.description ? linkifyUrls(esc(summary)) : ''}</p>
+      <p class="feed-summary"><b class="feed-dateline">Canton Signals · ${esc(bylineStamp(item))}</b> ${item.description ? linkifyUrls(esc(item.kind === 'github' ? plainText(summary) : summary)) : ''}</p>
       <section class="feed-full-article"><div id="feedArticleBody"></div></section>
       <section class="feed-meta-grid">${intelOf(item) ? `<div><span>Category</span><b>${esc(intelOf(item).category)}</b></div><div><span>Verification</span><b>${esc(intelOf(item).verification)}</b></div><div><span>Impact</span><b>${esc(intelOf(item).impact)}</b></div><div><span>Provenance</span><b>Infiniti original analysis of the cited sources</b></div>${(intelOf(item).entities || []).length ? `<div class="wide"><span>Involved</span><div class="feed-meta-chips">${intelOf(item).entities.map(e => `<span class="feed-chip">${esc(e)}</span>`).join('')}</div></div>` : ''}` : `<div><span>Topic</span><b>${esc(topicOf(item))}</b></div><div><span>Provenance</span><b>${esc(provenance)}</b></div>`}<div class="wide"><span>${projects.length ? 'Related projects' : 'Scope'}</span><div class="feed-meta-chips">${projectChips(item, 12)}</div></div></section>
       <section class="feed-attribution"><h3>Sources, Attribution &amp; Disclaimer</h3><dl><div><dt>Published</dt><dd class="fa-strong">${esc(stamp(item, true))}</dd></div><div><dt>Source</dt><dd class="fa-name">${esc(attr.sourceName)}</dd></div><div><dt>Publisher</dt><dd>${attr.publisherHost ? `<a href="${esc(safeHref(attr.sourceUrl || 'https://' + attr.publisherHost))}" target="_blank" rel="nofollow noopener noreferrer">${esc(attr.publisherLabel || attr.publisherHost)}</a>` : 'The publisher did not list a web address.'}</dd></div><div><dt>Source page</dt><dd>${attr.sourceUrl || item.url ? `<a id="feedCanonicalUrl" href="${esc(safeHref(attr.sourceUrl || item.url))}" target="_blank" rel="nofollow noopener noreferrer">${esc(attr.sourceUrl || item.url)}</a>` : "The feed did not publish this signal's article address."}</dd></div>${attr.links.length > 0 ? `<div><dt>Cited sources</dt><dd>${attr.links.map((l, i) => `${i > 0 ? ' · ' : ''}<a href="${esc(safeHref(l.url))}" target="_blank" rel="nofollow noopener noreferrer">${esc(l.source || l.url)}</a>`).join('')}</dd></div>` : ''}</dl>${item.kind === 'muse' && !attr.sourceUrl ? '<p class="feed-dmca-note">Original publisher article links were not supplied with this briefing.</p>' : ''}<p class="feed-dmca-note">Full attribution under the Digital Millennium Copyright Act (DMCA), 17 U.S.C. § 512: this signal is published by Canton Signals, owned and published by Infiniti Markets LLC, and summarizes the reporting of the publishers named above, links to their original work where an address is supplied, and reproduces no protected expression beyond brief factual reference and in-line attribution (“according to ${esc(attr.sourceName)}”). All rights in the underlying reporting remain with the publishers listed; nothing here implies endorsement by or affiliation with them. Rights holders may request correction, update or removal at <a href="mailto:Infiniiti@w3ai.io">Infiniiti@w3ai.io</a>.</p><p class="feed-dmca-note"><strong>Disclaimer:</strong> For information only; not investment, legal or tax advice. Canton Signals and Infiniti Markets LLC are independent and not affiliated with the Global Synchronizer Foundation or Digital Asset. Check the original sources before relying on any figure.</p></section>
@@ -574,7 +601,7 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
     (root || document).querySelectorAll('.feed-item-desc[data-full]').forEach(el => {
       const full = el.dataset.full.replace(/\s+/g, ' ').trim();
       el.style.webkitLineClamp = 'unset'; el.style.display = 'block';
-      const lh = parseFloat(getComputedStyle(el).lineHeight) || 21, max = el.closest('.feed-list-cards') ? Infinity : lh * 3 + 2;
+      const lh = parseFloat(getComputedStyle(el).lineHeight) || 21, max = lh * (el.closest('.feed-list-cards') ? 4 : 3) + 2;
       const fits = t => { el.textContent = t; return el.scrollHeight <= max; };
       const end = t => /[.!?]["”’)]?$/.test(t) ? t : t.replace(/[,;:\s–—-]+$/, '') + '.';
       const sents = full.split(/(?<=[.!?]["”’)]?)\s+(?=[A-Z0-9"“‘(])/).map(x => x.trim()).filter(Boolean);
@@ -583,19 +610,58 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
       el.textContent = end(out);
     });
   }
-  let fitTimer; window.addEventListener('resize', () => { clearTimeout(fitTimer); fitTimer = setTimeout(() => fitDescs(document.getElementById('feedList')), 150); });
+  /* Card layout. A plain grid stretches every row to its tallest card, which leaves blank areas in and
+     under shorter cards. Each card keeps its natural height instead and goes to the column that is
+     free first (leftmost on a tie), so the top row reads newest-first left to right and no row leaves
+     a hole. The order in the page (and so keyboard focus) stays newest first. Placement depends only
+     on the cards before a card and uses a fixed 4px step, so loading more does not move the ones
+     already shown (only a list several hundred cards long switches to a coarser step, once). */
+  function packCards(list) {
+    if (!list) return;
+    const kids = [...list.children];
+    const clear = () => { list.classList.remove('feed-packed'); list.style.removeProperty('--feed-unit'); kids.forEach(k => { k.style.gridColumn = ''; k.style.gridRow = ''; }); };
+    if (!list.classList.contains('feed-list-cards') || !kids.some(k => k.classList.contains('feed-card'))) { clear(); return; }
+    const top = list.scrollTop;
+    clear();
+    list.dataset.packedWidth = String(list.clientWidth);
+    const cs = getComputedStyle(list);
+    const cols = Math.max(1, cs.gridTemplateColumns.split(' ').filter(Boolean).length);
+    const gap = parseFloat(cs.columnGap) || 10;
+    // One column has no neighbours to leave a hole beside: the plain grid is already tight.
+    if (cols < 2) return;
+    const heights = kids.map(k => Math.ceil(k.getBoundingClientRect().height));
+    // Browsers cap the number of grid lines (10,000 in Firefox), so a long list uses a coarser unit.
+    const total = heights.reduce((s, h) => s + h + gap, 0) / cols + Math.max(0, ...heights);
+    let unit = 4; while (total / unit > 9000) unit *= 2;
+    const free = new Array(cols).fill(0);
+    kids.forEach((k, i) => {
+      const span = Math.max(1, Math.ceil((heights[i] + gap) / unit));
+      if (!k.classList.contains('feed-card')) { const at = Math.max(...free); k.style.gridColumn = '1 / -1'; k.style.gridRow = `${at + 1} / span ${span}`; free.fill(at + span); return; }
+      let c = 0; for (let n = 1; n < cols; n++) if (free[n] < free[c]) c = n;
+      k.style.gridColumn = String(c + 1); k.style.gridRow = `${free[c] + 1} / span ${span}`; free[c] += span;
+    });
+    list.style.setProperty('--feed-unit', unit + 'px');
+    list.classList.add('feed-packed');
+    if (list.scrollTop !== top) list.scrollTop = top;
+  }
+  const layoutList = list => { fitDescs(list); packCards(list); list.dataset.fitWidth = String(list.clientWidth); };
+  let fitTimer, fitWidth = 0; const refit = () => { clearTimeout(fitTimer); fitTimer = setTimeout(() => { const list = document.getElementById('feedList'); if (list) { fitWidth = list.clientWidth; layoutList(list); } }, 150); };
+  window.addEventListener('resize', refit);
+  // The list also changes width without a window resize (sidebar, full-screen story), and text reflows once web fonts arrive.
+  const listWatch = typeof ResizeObserver === 'function' ? new ResizeObserver(entries => { const w = entries[0].target.clientWidth; if (!w || w === fitWidth) return; fitWidth = w; /* re-place at once, before the next paint, so cards never overlap; the text fit follows */ packCards(entries[0].target); refit(); }) : null;
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { const list = document.getElementById('feedList'); if (list) packCards(list); }).catch(() => {});
   function listItem(item) {
     return `<button type="button" class="feed-item ${state.selected === item.id ? 'on' : ''}" data-feed-id="${esc(item.id)}" aria-pressed="${state.selected === item.id}">
       <span class="feed-item-meta"><i>Canton Signal Feed</i><time datetime="${esc(item.published || '')}">${esc(stamp(item))}</time></span>
       <span class="feed-item-title">${esc(item.title)}</span>
-      ${item.description ? `<span class="feed-item-desc" data-full="${esc(item.description)}">${esc(item.description)}</span>` : ''}
+      ${summaryOf(item) ? `<span class="feed-item-desc" data-full="${esc(summaryOf(item))}">${esc(summaryOf(item))}</span>` : ''}
     </button>`;
   }
   // Card layout: same signal, framed as a panel. Title first, tray names the feed with the timestamp at the right.
   function cardItem(item) {
     return `<button type="button" class="feed-item feed-card ${state.selected === item.id ? 'on' : ''}" data-feed-id="${esc(item.id)}" aria-pressed="${state.selected === item.id}">
       <span class="feed-item-title">${esc(item.title)}</span>
-      ${item.description ? `<span class="feed-item-desc" data-full="${esc(item.description)}">${esc(item.description)}</span>` : ''}
+      ${summaryOf(item) ? `<span class="feed-item-desc" data-full="${esc(summaryOf(item))}">${esc(summaryOf(item))}</span>` : ''}
       <span class="feed-card-foot"><i>Canton Signal Feed</i><em>${esc(stamp(item))}</em></span>
     </button>`;
   }
@@ -628,7 +694,7 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
         lastListSig = sig;
         listEl.classList.toggle('feed-list-cards', card);
         listEl.innerHTML = !rows.length && !state.synced ? '<div class="feed-article-skeleton" aria-busy="true" aria-label="Loading signals" style="padding:16px"><i></i><i></i><i></i><i></i><i></i><i></i></div>' : rows.length ? rows.slice(0, state.limit).map(item => (card ? cardItem(item) : listItem(item))).join('') + (rows.length > state.limit ? `<button type="button" class="feed-show-more" data-feed-more>Show ${Math.min(60, rows.length - state.limit)} more signals</button>` : !archiveLoaded && state.synced ? '<button type="button" class="feed-show-more" data-feed-more>Load older signals</button>' : '') : '<div class="feed-no-results"><h3>No signals match these filters</h3><p>Try a wider time range or clear the company and topic filters.</p><button type="button" class="action-btn" data-feed-clear>Clear filters</button></div>';
-        fitDescs(listEl);
+        fitWidth = listEl.clientWidth; layoutList(listEl); if (listWatch) { listWatch.disconnect(); listWatch.observe(listEl); }
       }
       listEl.querySelectorAll('.feed-item[data-feed-id]').forEach(b => { const on = b.dataset.feedId === state.selected; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
       if (restoreScroll && state.synced) { const at = restoreScroll; restoreScroll = null; listEl.scrollTop = at.list; requestAnimationFrame(() => window.scrollTo(0, at.y)); }
@@ -765,6 +831,7 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
       if (nav.view === 'card' || nav.view === 'list') state.view = nav.view;
       restoreScroll = { list: Number(nav.list) || 0, y: Number(nav.y) || 0 };
     }
+    const linked = sourceFromLink(); if (linked && !(nav && typeof nav.source === 'string')) state.source = linked;
     root.innerHTML = `<section class="feed-page">
       <header class="feed-head">${pageHead({ tag: 'div', eyebrow: 'Research signals', primary: 'Canton Signal Feed.', secondary: 'Intel across 35 languages.', lede: 'Network and registry-company intelligence, discovered from official sites and the live web.' })}<div class="feed-head-actions"><span class="feed-live" id="feedLive"><i></i>LIVE</span><button type="button" class="action-btn" id="feedRefresh">${REFRESH_ICON}<span>Refresh feed</span></button></div></header>
       <div class="feed-provenance"><span id="feedCoverage"></span><span>Only Canton Network and project-registry matches are included.</span></div>
@@ -789,7 +856,7 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
   let autoTimer = null;
   let stopRefresh = null;
   const onVisible = () => { if (!document.hidden) loadSynced(true); };
-  function destroy() { frozen = false; readySent = false; clearTimeout(readyTimer); lastListSig = ''; detailFor = null; tickerSig = ''; chromeSig = ''; restoreScroll = null; stopRefresh?.(); stopRefresh = null; clearInterval(autoTimer); autoTimer = null; document.removeEventListener('visibilitychange', onVisible); document.removeEventListener('keydown', onKey); fullView = false; clearTimeout(fullTimer); clearTimeout(prefetchTimer); if (controller) controller.abort(); if (articleController) articleController.abort(); controller = null; articleController = null; articleFor = ''; newsFor = ''; newsShown = ''; state.article = null; state.articleLoading = false; state.articleError = ''; state.loading = false; root = null; }
+  function destroy() { frozen = false; readySent = false; clearTimeout(readyTimer); lastListSig = ''; detailFor = null; tickerSig = ''; chromeSig = ''; restoreScroll = null; stopRefresh?.(); stopRefresh = null; clearInterval(autoTimer); autoTimer = null; document.removeEventListener('visibilitychange', onVisible); document.removeEventListener('keydown', onKey); fullView = false; if (listWatch) listWatch.disconnect(); clearTimeout(fullTimer); clearTimeout(prefetchTimer); if (controller) controller.abort(); if (articleController) articleController.abort(); controller = null; articleController = null; articleFor = ''; newsFor = ''; newsShown = ''; state.article = null; state.articleLoading = false; state.articleError = ''; state.loading = false; root = null; }
   // Registry arrives after first paint; refresh names and filter lists once it does.
   function update() { registryReady = true; if (!root || frozen) return; syncOptions(); $('#feedProject').value = state.project; $('#feedPub').value = state.pub; detailFor = null; lastListSig = ''; paint(); }
   window.CantonFeed = { render, destroy, update };

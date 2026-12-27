@@ -3,8 +3,8 @@ import { xDataQuery } from "@/xdata/XDataPage";
 import { XDataTabsPage } from "@/xdata/XDataTabs";
 import { xDataSearchSchema, xDataTabFromSlug } from "@/xdata/x-data-tabs";
 
-const T = "X Data — Canton Signals & Infiniti Markets X Analytics";
-const D = "Followers, impressions, engagement, replies, reposts, bookmarks and click analytics for @infinitimarkets, @CantonSignals and @infinitisignals.";
+const T = "X Data — @CantonSignals X Analytics";
+const D = "Followers, impressions, engagement, replies, reposts, saves, clicks and video analytics for @CantonSignals, from its full post history on X.";
 export const Route = createFileRoute("/_dashboard/x-data")({
   validateSearch: xDataSearchSchema,
   loaderDeps: ({ search }) => ({ tab: xDataTabFromSlug(search.tab) }),

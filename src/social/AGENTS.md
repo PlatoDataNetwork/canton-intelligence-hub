@@ -5,8 +5,10 @@
 - IDENTIFY is free and must stay free: accounts come from links already in `public/canton/data/registry.json`.
   Never guess a handle from a company name, and never add an X API read to build the directory —
   441 accounts × a timeline read would cost more than the page is worth.
-- TRACK is metered. Only accounts in the `x_data_snapshot` bundle (see `src/xdata/AGENTS.md`) carry
-  likes, reposts, impressions or followers. Every other card states presence and directory evidence.
+- TRACK is metered. Only @CantonSignals (the X Data record, see `src/xdata/AGENTS.md`; `OWNED_HANDLES`)
+  carries likes, reposts, impressions or followers. @infinitimarkets and @infinitisignals are not tracked
+  and are never read: `SWEEP_SKIP_HANDLES` keeps the paid directory sweep off them too. The pages read the
+  record through `legacyBundle` (`select` on the shared `["x-data"]` query). Every other card states presence and directory evidence.
   Never show a hand-entered audience figure, and never fill a gap with an estimate — leave it blank
   and say why.
 - Pulse is a percentile against the other accounts on the page (channel breadth, indexed news,
