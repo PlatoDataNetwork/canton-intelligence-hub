@@ -140,7 +140,7 @@
 
 /* Compact X account cards only; the shared Registry cards remain unchanged. */
 .sp-cards .sp-account .rwc-inner{display:grid;height:100%}
-.sp-cards .sp-account .rwc-face{grid-area:1 / 1;position:relative;inset:auto;height:auto;padding:16px;gap:10px;min-width:0}
+.sp-cards .sp-account .rwc-face{grid-area:1 / 1;position:relative;inset:auto;height:auto;padding:12px;gap:8px;min-width:0}
 .sp-cards .sp-account .rwc-back{overflow:visible;justify-content:flex-start}
 .sp-cards .sp-account .rwc-head{margin:0}
 .sp-cards .sp-account .rwc-row{margin-top:auto;padding-top:4px}
@@ -150,7 +150,7 @@
 .sp-score-total>b{font-size:34px;line-height:1.1;color:var(--rl)}
 .sp-score-total small{font-size:13px;color:var(--rmut);font-weight:400;margin-left:3px}
 .sp-score-total>span{font-size:12px;color:var(--rmut);max-width:18ch}
-.sp-score-axes{display:grid;gap:10px;margin:0}
+.sp-score-axes{display:grid;gap:6px;margin:0}
 .sp-score-axes>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 10px}
 .sp-score-axes dt{font-size:12px;font-weight:600}
 .sp-score-axes dt small{display:block;font-size:10.5px;font-weight:400;color:var(--rmut);margin-top:2px}
@@ -160,3 +160,17 @@
 .sp-score-axes i span{display:block;height:100%;background:var(--rl)}
 .sp-score-formula{font-size:11px;color:var(--rmut);margin:0}
 .sp-cards .sp-account .sp-note{font-size:11px;line-height:1.45;margin:0}
+
+/* Keep flip controls in normal flow, including inside the legacy company Social tab. */
+.sp-cards .sp-account .sp-card-controls{position:static;display:flex;align-items:center;gap:6px;flex:none}
+.sp-cards .sp-account .sp-card-flip{position:static;inset:auto;display:inline-flex;align-items:center;justify-content:center;flex:0 0 28px;width:28px;height:28px;padding:5px;border:1px solid var(--rline);border-radius:50%;background:none;color:var(--rl);cursor:pointer}
+.sp-cards .sp-account .sp-card-flip svg{width:16px;height:16px;flex:none}
+.sp-cards .sp-account .rwc-back .rwc-head{display:grid;grid-template-columns:minmax(0,1fr) 28px;align-items:start;gap:8px;padding-right:0}
+.sp-cards .sp-account .rwc-back .rwc-co{min-width:0}
+.sp-cards .sp-account .rwc-row .rwc-cta,.sp-cards .sp-account .rwc-row .rwc-agent{height:36px;font-size:12px;padding-inline:10px}
+.sp-cards .sp-account .rwc-facts div{padding:5px 7px}
+.sp-cards .sp-account .sp-score-total>b{font-size:28px}
+.sp-cards .sp-account .sp-score-axes dt small{font-size:10px;margin-top:0}
+.sp-cards .sp-account .sp-score-formula{margin:0;font-size:10px;line-height:1.35}
+.sp-cards .sp-account .sp-note{font-size:10.5px;line-height:1.35}
+.sp-cards .sp-account .rwc-back{gap:6px}

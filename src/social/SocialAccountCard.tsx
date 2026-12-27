@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { BarChart3, Bookmark, Heart, Layers, Megaphone, MessageCircle, Repeat2, Star, Users } from "lucide-react";
+import { BarChart3, Bookmark, Layers, Star } from "lucide-react";
 import { LogoImage } from "@/components/LogoImage";
 import { POSTURES, type BrandAccount } from "./social-pulse";
 import "@/rewards/rewards.css";
@@ -47,7 +47,7 @@ export function SocialAccountCard({ a, flipped, onFlip, saved, onSave, onPosture
   const bar = live?.metrics.impressions ? Math.min(100, Math.round(rate * 1000)) : a.pulse;
   const facts: Array<[string, string]> = live
     ? [["Followers", n(live.followers)], ["Posts on X", n(live.postCount)], ["Likes in sample", n(live.metrics.likes)], ["Reposts", n(live.metrics.reposts)]]
-    : developerOnly ? [["Developer scope", developer.scope === "canton_core" ? "Canton core" : developer.scope], ["GitHub", developer.login || "Not recorded"], ["Organization", developer.organizations[0] || "Not recorded"], ["X metrics", "Not collected"]] : [["Companies", n(a.companies.length)], ["Public code", a.code ? "Linked" : "None linked"], ["Indexed news", a.news ? n(a.news) : "None yet"], ["Relationships", n(a.relationships)]];
+    : developerOnly ? [["Developer scope", developer.scope === "canton_core" ? "Canton core" : developer.scope], ["GitHub", developer.login || "Not recorded"], ["Organization", developer.organizations[0] || "Not recorded"], ["X metrics", "Not collected"]] : [["Public code", a.code ? "Linked" : "None linked"], ["Indexed news", a.news ? n(a.news) : "None yet"]];
   const breakdown = a.pulseBreakdown;
   const stop = (e: React.SyntheticEvent) => e.stopPropagation();
   const flipIcon = (
@@ -69,9 +69,10 @@ export function SocialAccountCard({ a, flipped, onFlip, saved, onSave, onPosture
         <article className="rwc-face rwc-front" aria-hidden={flipped} inert={flipped}>
           <div className="rwc-icons">
             <span className={`rwc-badge${a.owned ? " feat" : ""}`}>{a.owned && <Star size={12} fill="currentColor" />}{a.owned ? "Owned brand" : live ? "Tracked" : developerOnly ? "Developer" : developer ? "Company + Developer" : "Directory listed"}</span>
-            <div className="pc-icons">
+            <div className="pc-icons sp-card-controls">
               <a className="pc-icon" href={url} target="_blank" rel="noopener noreferrer" aria-label={`@${a.handle} on X`} title={`Open @${a.handle} on X`} onClick={stop}><XMark size={14} /></a>
-              <button type="button" className="pc-flip" aria-label={`Flip the @${a.handle} card`} title={flipped ? "Show the summary" : "Show the Pulse breakdown"} onClick={(e) => { stop(e); onFlip(); }}>{flipIcon}</button>
+              <button type="button" className={`rwc-bm${saved ? " on" : ""}`} onClick={onSave} aria-label={saved ? "Remove from the watchlist" : "Add to the watchlist"}><Bookmark size={14} fill={saved ? "currentColor" : "none"} /></button>
+              <button type="button" className="pc-flip sp-card-flip" aria-label={`Flip the @${a.handle} card`} title={flipped ? "Show the summary" : "Show the Pulse breakdown"} onClick={(e) => { stop(e); onFlip(); }}>{flipIcon}</button>
             </div>
           </div>
           <div className="rwc-head">
@@ -88,23 +89,14 @@ export function SocialAccountCard({ a, flipped, onFlip, saved, onSave, onPosture
             </button>
           </div>
           <dl className="rwc-facts">{facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd title={v}>{v}</dd></div>)}</dl>
-          <div className="rwc-meta">
-            <span><Users size={15} /> {live ? `${n(live.followers)} followers` : developerOnly ? `${a.developers!.length} developer${a.developers!.length === 1 ? "" : "s"}` : `${a.companies.length || 1} compan${a.companies.length === 1 ? "y" : "ies"}`}</span>
-            <span className={`rwc-status ${live ? "s-active" : "s-ended"}`}>{live ? `${n(live.posts.length)} posts read` : "Presence only"}</span>
-          </div>
-          <div className="rwc-bar" title={live ? `${pct(rate)} engagement rate` : `Pulse percentile ${a.pulse} of 100`}><i style={{ width: `${Math.max(bar ? 4 : 0, bar)}%` }} /></div>
-          <div className="rwc-meta sm">
-            <span>{live
-              ? <><Heart size={14} /> {n(live.metrics.likes)} · <Repeat2 size={14} /> {n(live.metrics.reposts)} · <MessageCircle size={14} /> {n(live.metrics.replies)}</>
-              : <><Megaphone size={14} /> Metrics need an X read for this account</>}</span>
-            <button type="button" className={`rwc-bm${saved ? " on" : ""}`} onClick={onSave} aria-label={saved ? "Remove from the watchlist" : "Add to the watchlist"}><Bookmark size={16} fill={saved ? "currentColor" : "none"} /></button>
-          </div>
+          <div className="rwc-meta"><span className={`rwc-status ${live ? "s-active" : "s-ended"}`}>{live ? `${n(live.posts.length)} posts read` : "Presence only"}</span></div>
+          <div className="rwc-bar" title={live ? `${pct(rate)} engagement rate` : breakdown ? `Pulse percentile ${a.pulse} of 100` : "Presence only"}><i style={{ width: `${Math.max(bar ? 4 : 0, bar)}%` }} /></div>
           {actions(!flipped)}
         </article>
         <article className="rwc-face rwc-back" aria-hidden={!flipped} inert={!flipped}>
           <div className="rwc-head">
             <div className="rwc-co"><span className="rwc-eyebrow">Pulse breakdown</span><b>@{a.handle}</b></div>
-            <button type="button" className="pc-flip rwc-backflip" onClick={onFlip} aria-label={`Flip the @${a.handle} card back`} title="Show the summary" tabIndex={flipped ? 0 : -1}>{flipIcon}</button>
+            <button type="button" className="pc-flip sp-card-flip" onClick={onFlip} aria-label={`Flip the @${a.handle} card back`} title="Show the summary" tabIndex={flipped ? 0 : -1}>{flipIcon}</button>
           </div>
           {breakdown ? <>
             <div className="sp-score-total"><b>{a.pulse}<small>/100</small></b><span>Directory evidence percentile</span></div>
@@ -112,7 +104,6 @@ export function SocialAccountCard({ a, flipped, onFlip, saved, onSave, onPosture
               {([
                 ["Channel breadth", a.channels.length, breakdown.channels],
                 ["Indexed news", a.news, breakdown.news],
-                ["Relationships", a.relationships, breakdown.relationships],
               ] as const).map(([label, count, score]) => <div key={label}>
                 <dt>{label}<small>{n(count)} recorded · equal weight</small></dt>
                 <dd>{score}<small>/100</small></dd>
@@ -120,10 +111,10 @@ export function SocialAccountCard({ a, flipped, onFlip, saved, onSave, onPosture
               </div>)}
             </dl>
             <p className="sp-score-formula">({breakdown.channels} + {breakdown.news} + {breakdown.relationships}) ÷ 3 = {a.pulse} (rounded)</p>
-            <p className="sp-note">Compared with {n(breakdown.population)} directory X accounts, including ties at half weight. A public-evidence ranking—not an X audience or engagement score.</p>
+            <p className="sp-note">Company evidence percentile across {n(breakdown.population)} accounts. Three equally weighted inputs; not an X audience score.</p>
           </> : <>
             <div className="sp-score-total"><b>—</b><span>Not ranked in the directory</span></div>
-            <p className="sp-note">{developerOnly ? "Developer X presence comes from the public developer directory. Company news and relationship evidence are not comparable, so no developer Pulse score is assigned. X metrics appear only when this account is tracked." : "This tracked brand has no directory record to compare. X engagement and followers are shown on the summary, not substituted for a Pulse score."}</p>
+            <p className="sp-note">{developerOnly ? "Recorded developer X profile. No comparable company Pulse score; audience metrics appear only when tracked." : "No comparable company directory record. Tracked X metrics do not substitute for a Pulse score."}</p>
           </>}
           {actions(flipped)}
         </article>
