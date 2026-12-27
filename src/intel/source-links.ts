@@ -1,6 +1,8 @@
 /* Original-article reading for Infiniti Briefings: extracts readable text plus the outbound links the
    original article itself cites (never the publisher's own pages), and limits the rewrite to at most
    MAX_BODY_LINKS of those links so posts can link onward without promoting the publisher. */
+import { untilAborted } from "@/research/publish-run";
+
 export const MAX_BODY_LINKS = 2;
 
 const host = (u: string) => { try { return new URL(u).hostname.replace(/^www\./, "").toLowerCase(); } catch { return ""; } };
@@ -74,11 +76,25 @@ export function limitBodyLinks(body: string, allowed: SourceLink[], articleUrl: 
     .replace(/(?<!\]\()\bhttps?:\/\/[^\s)]+/g, "").replace(/[ \t]{2,}/g, " ");
 }
 
-/** Fetches the original article quickly; failures fall back to the feed summary. */
-export async function readOriginal(url: string, timeoutMs = 5000) {
-  try {
-    const r = await fetch(url, { headers: { "User-Agent": "Mozilla/5.0 (compatible; CantonSignals/2.0; +https://canton.w3ai.io)" }, signal: AbortSignal.timeout(timeoutMs) });
-    if (!r.ok || !(r.headers.get("content-type") ?? "").includes("html")) return null;
-    return extractArticle(await r.text(), url);
-  } catch { return null; }
+/** Less readable text than this is not an article. */
+export const MIN_ARTICLE_CHARS = 400;
+/** Publisher answers that will not change: the page is given up after the first try. */
+const PERMANENT_STATUS = new Set([401, 402, 403, 404, 410, 451]);
+export type OriginalArticle = ReturnType<typeof extractArticle>;
+/** `permanent`: the page will never be readable. Otherwise (429, 5xx, no answer in time, network) a later try may work.
+    `status` is the publisher's own answer; it says nothing about the AI account. */
+export type OriginalPage = { ok: true; article: OriginalArticle } | { ok: false; permanent: boolean; status?: number };
+
+/** Fetches the original article inside `timeoutMs`, whatever the fetch itself does with the signal. Never throws. */
+export async function readOriginal(url: string, timeoutMs = 5000): Promise<OriginalPage> {
+  const signal = AbortSignal.timeout(timeoutMs);
+  const read = async (): Promise<OriginalPage> => {
+    const r = await fetch(url, { headers: { "User-Agent": "Mozilla/5.0 (compatible; CantonSignals/2.0; +https://canton.w3ai.io)" }, signal });
+    if (!r.ok) return { ok: false, permanent: PERMANENT_STATUS.has(r.status), status: r.status };
+    if (!(r.headers.get("content-type") ?? "").includes("html")) return { ok: false, permanent: true, status: r.status };
+    const article = extractArticle(await r.text(), url);
+    return article.text.length < MIN_ARTICLE_CHARS ? { ok: false, permanent: true, status: r.status } : { ok: true, article };
+  };
+  try { return await untilAborted(read(), signal); }
+  catch { return { ok: false, permanent: false }; }
 }

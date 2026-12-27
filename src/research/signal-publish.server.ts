@@ -2,8 +2,8 @@
    Order: a waiting Muse briefing, the intel desk, one article rewrite, a briefing, otherwise one waiting GitHub
    activity. The first that really makes a signal visible ends the run. At most one writing job per run
    (`aiCalls` is more than 1 when the article writer had to reword copied passages, or tried a second story after its
-   first draft was refused: still the same job and at most one article). An article run in which no page could be read
-   calls no AI and is no writing job, so the briefing may still follow it.
+   first draft was refused: still the same job and at most one article). An intel or article run in which no page
+   could be read calls no AI and is no writing job, so the next step may still follow it.
    The gate, the shared story limits and each job's 30-minute writing clock are the jobs' own and are not touched here. */
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
 import { publishGate, type PublishRun } from "./publish-run";
@@ -109,7 +109,7 @@ export async function runSignalPublish(request: Request, opts: Options = {}) {
     if (muse.uncertain) uncertain = "muse";
 
     // 2. The intel desk. "Published" only: an article held for review, a declined story or a failure moves on.
-    const intel = await write("intel", async (run, ms) => (await import("@/intel/engine.server")).processItems(until(ms), { run }) as Promise<Json>, (r) => r["published"] === 1);
+    const intel = await write("intel", async (run, ms) => (await import("@/intel/engine.server")).processItems(until(ms), { run, deadline: Date.now() + ms }) as Promise<Json>, (r) => r["published"] === 1);
     if (intel) done("intel", intel["article"]?.title, intel["article"]?.url);
 
     // 3. One article rewrite, without headline repair.

@@ -69,7 +69,7 @@ describe("intelligence job", () => {
 
   it("rejects a story whose original page fails the gate, without an AI call", async () => {
     queue(1, { title: headline(1) });
-    page = "<main><p>Only a teaser.</p></main>";
+    page = `<main><p>${"Readable, but only a teaser. ".repeat(16)}</p></main>`; // under 400 characters it would be unreadable (intel-reading.test.ts)
     expect(await run()).toMatchObject({ published: 0, rejected: 1, heldByReason: { "too little source text": 1 } });
     expect(pageReads).toHaveBeenCalledTimes(1);
     expect(ai.prompts).toHaveLength(0);

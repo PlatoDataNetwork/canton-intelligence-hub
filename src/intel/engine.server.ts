@@ -17,7 +17,7 @@ import { GATE_MAX_AGE_MS } from "@/research/story-gate";
 import { judgeSignal } from "@/research/story-select";
 import { takeWriteTurn, writeWait } from "@/research/write-clock.server";
 import { companiesNamedIn } from "@/site/story-gate-site";
-import { MAX_BODY_LINKS, limitBodyLinks, readOriginal, type SourceLink } from "./source-links";
+import { MAX_BODY_LINKS, limitBodyLinks, readOriginal, type OriginalArticle, type SourceLink } from "./source-links";
 
 const db = supabaseAdmin as any;
 const UA = { "User-Agent": "Mozilla/5.0 (compatible; CantonSignals/2.0; +https://canton.w3ai.io)" };
@@ -135,6 +135,16 @@ const LOCK_MS = 55_000;
 const RETRY_MS = 6 * 3600_000;
 /** Counted in a run's result for a source page that is already out through the article writer. */
 const DUPLICATE = "source page already published";
+/** Original pages read per run at most, readable or not. */
+export const MAX_PAGE_READS = 4;
+/** One page read gets at most this long. */
+export const READ_MS = 4_000;
+/** All page reads of a run together, so the article writer that follows in the same slot still has its time. */
+export const READ_TOTAL_MS = 8_000;
+/** Shorter than this a page read is not worth starting. */
+const MIN_READ_MS = 1_000;
+/** Kept free for the AI article and its saving after another page read. */
+export const WRITE_RESERVE_MS = 9_000;
 
 /** A queued item as the gate sees it. A Registry site speaks for its own company; anyone else must name one. */
 function storyOf(it: any): GateStory {
@@ -144,14 +154,20 @@ function storyOf(it: any): GateStory {
     projectIds: ownSite ? [it.source_id] : companiesNamedIn(`${it.title}\n${it.summary ?? ""}`), publishedAt: it.published_at,
   };
 }
-/** A refused item is final: it leaves the queue and is never judged, read or paid for again. */
-const reject = (ids: string[]) => db.from("intel_items").update({ status: "rejected", relevance: "unrelated" }).in("id", ids);
+/** A refused item is final: it leaves the queue and is never judged, read or paid for again. "unreadable": its page
+    cannot be read, which says nothing about its subject. */
+const reject = (ids: string[], relevance: "unrelated" | "unreadable" = "unrelated") => db.from("intel_items").update({ status: "rejected", relevance }).in("id", ids);
 
 /** Writes at most one story: the strongest queued item that passes the gate, within the hour's, day's and publisher's
     limits shared with the rewrite and briefing jobs. Off-topic items are rejected in plain code, before any page read or AI call. */
-/* `opts.run` comes from the quarter-hour publishing step: it is told about the AI call and can close the run, after
-   which nothing more is saved. `request.signal` ends the wait for the AI. */
-export async function processItems(request: Request, opts: { resume?: boolean; run?: PublishRun } = {}) {
+/* The original page is read and judged before anything is taken for the story: its place, the half-hour write turn and
+   the run's writing job. A story whose page cannot be read is skipped, never written from the feed summary, and the run
+   moves on to the next best one. `unreadable` in the result counts those pages.
+   `opts.run` comes from the quarter-hour publishing step: it is told about the AI call and can close the run, after
+   which nothing more is saved but the released lock. `request.signal` ends the wait for the AI; `opts.deadline`
+   (epoch ms) is when the step itself ends. */
+type ProcessOptions = { resume?: boolean; run?: PublishRun; deadline?: number };
+export async function processItems(request: Request, opts: ProcessOptions = {}) {
   const now = new Date();
   const { data: st } = await db.from("feed_sync_state").select("value").eq("key", "intel-process").maybeSingle();
   const state = (st?.value ?? {}) as { lockUntil?: number; pausedReason?: string; written?: unknown; failed?: Record<string, string> };
@@ -164,7 +180,18 @@ export async function processItems(request: Request, opts: { resume?: boolean; r
   const tally = storyTally(db, "intel-process", state.written, (written) => save({ lockUntil, written, failed }));
   await save({ lockUntil, written: tally.list(), failed });
   const done = async (r: Record<string, unknown>, extra: object = {}) => { await save({ lockUntil: 0, written: tally.list(), failed, lastRun: now.toISOString(), lastResult: r, ...extra }); return r; };
+  try { return await writeOne(request, opts, { now, failed, tally, done }); }
+  catch (e) {
+    // Whatever went wrong, the lock and a place that led to nothing are given back.
+    for (const w of tally.list()) if (w.pending) tally.release(w.url);
+    await done({ error: String((e as Error)?.message ?? e).slice(0, 300) });
+    throw e;
+  }
+}
 
+type ProcessJob = { now: Date; failed: Record<string, string>; tally: ReturnType<typeof storyTally>; done: (r: Record<string, unknown>, extra?: object) => Promise<Record<string, unknown>> };
+async function writeOne(request: Request, opts: ProcessOptions, { now, failed, tally, done }: ProcessJob): Promise<Record<string, unknown>> {
+  const closed = () => !!opts.run && !opts.run.enter(false);
   const { data: queue } = await db.from("intel_items").select("id,source_id,url,title,summary,published_at,article_slug,intel_sources(name,website,priority,category)").eq("status", "new").order("published_at", { ascending: false, nullsFirst: false }).limit(GATE_QUEUE);
   // An empty queue ends the run here: no article read, no AI call.
   if (!queue?.length) return done({ skipped: "nothing new" });
@@ -206,47 +233,67 @@ export async function processItems(request: Request, opts: { resume?: boolean; r
     }
   }
   if (offTopic.length) await reject(offTopic);
-  const gated = { eligible: passing.length, heldByReason };
-  const [picked] = pickWithinLimits(passing.filter((c) => !failed[c.url]), today, Math.min(1, roomNow(today)));
+  let rejected = offTopic.length;
+  const gated = { eligible: passing.length, heldByReason, unreadable: 0 };
+  /** The best story not tried in this run, within the limits. */
+  const tried = new Set<string>();
+  const pick = (written: typeof today) => pickWithinLimits(passing.filter((c) => !failed[c.url] && !tried.has(c.url)), written, Math.min(1, roomNow(written)))[0];
+  let picked = pick(today);
   // Passing stories the limits leave out stay queued for a later run.
-  if (!picked) return done({ published: 0, review: 0, rejected: offTopic.length, ...gated });
+  if (!picked) return done({ published: 0, review: 0, rejected, ...gated });
   const nextAfter = await writeWait(db, "feed_sync_state", "intel", now.getTime());
-  if (nextAfter) return done({ published: 0, review: 0, rejected: offTopic.length, waiting: "interval", nextAfter, ...gated });
-  const items = (queue as any[]).filter((it) => it.url === picked.url).slice(0, 1);
+  if (nextAfter) return done({ published: 0, review: 0, rejected, waiting: "interval", nextAfter, ...gated });
 
   const gw = (await import("@/lib/server/ai-gateway")).aiGateway();
   if (!gw) return done({ error: "AI not configured" });
   const { createResponsesCall, RESEARCH_MODEL } = await import("@/research/responses");
-  // Read each original article so the rewrite has the full story and the links it cites.
-  const originals = await Promise.all((items as any[]).map((it) => readOriginal(it.url)));
-  const cited: SourceLink[][] = originals.map((o) => o?.links ?? []);
-  const articleDates = (items as any[]).map((it, i) => articlePublishedAt(it.source_id, originals[i]?.published_at ?? null, now.toISOString()));
-  if (articleDates.some((date) => !date)) {
-    failed[picked.url] = now.toISOString();
-    return done({ error: "Hypernative original publication date unavailable; source retained for retry." });
-  }
-  // The gate again with the original's text, still before the AI call.
-  if (originals[0] && !FULL_COVERAGE.has(items[0].source_id)) {
-    const verdict = judgeSignal(storyOf(items[0]), originals[0].text);
-    if (!verdict.ok) {
-      await reject([items[0].id]);
-      heldByReason[verdict.reason] = (heldByReason[verdict.reason] ?? 0) + 1;
-      return done({ published: 0, review: 0, rejected: offTopic.length + 1, ...gated });
+  // Read the original article, so the rewrite has the full story and the links it cites. Nothing is taken for a story
+  // yet; one whose page is unreadable, off topic or undated costs a read, and the next best one is tried.
+  let ready: { item: any; original: OriginalArticle; date: string } | undefined, reads = 0, spent = 0, undated = 0;
+  while (picked && !ready && reads < MAX_PAGE_READS) {
+    // After the first read another one starts only when the time for writing stays free.
+    const spare = reads && opts.deadline !== undefined ? opts.deadline - Date.now() - WRITE_RESERVE_MS : READ_MS;
+    const readMs = Math.floor(Math.min(READ_MS, READ_TOTAL_MS - spent, spare));
+    if (readMs < MIN_READ_MS) break;
+    const url: string = picked.url, same = (queue as any[]).filter((it) => it.url === url), item = same[0], started = Date.now();
+    tried.add(url); reads++;
+    const page = await readOriginal(url, readMs);
+    spent += Date.now() - started;
+    if (closed()) return done({ skipped: "run closed", ...gated });
+    if (!page.ok) {
+      gated.unreadable++;
+      if (page.permanent) { await reject(same.map((it) => it.id), "unreadable"); rejected++; }
+      else failed[url] = now.toISOString();
+    } else {
+      const date = articlePublishedAt(item.source_id, page.article.published_at, now.toISOString());
+      // The gate again with the original's text, still before the AI call.
+      const verdict = FULL_COVERAGE.has(item.source_id) ? undefined : judgeSignal(storyOf(item), page.article.text);
+      if (!date) { undated++; failed[url] = now.toISOString(); }
+      else if (verdict && !verdict.ok) {
+        await reject([item.id]); rejected++;
+        heldByReason[verdict.reason] = (heldByReason[verdict.reason] ?? 0) + 1;
+      } else { ready = { item, original: page.article, date }; break; }
     }
+    if (reads < MAX_PAGE_READS) picked = pick(await tally.today());
   }
+  if (!picked || !ready) return done({ published: 0, review: 0, rejected, ...gated, ...(undated && !gated.unreadable ? { error: "Hypernative original publication date unavailable; source retained for retry." } : {}) });
+  // No time is left for an answer: the story keeps its place in the queue and nothing is paid for.
+  if (request.signal.aborted) return done({ skipped: "no time left to write", ...gated });
+  const items = [ready.item], originals = [ready.original], articleDates = [ready.date];
+  const cited: SourceLink[][] = originals.map((o) => o.links);
   const story = { url: picked.url, host: picked.host, title: picked.title };
-  if (!await tally.reserve(story)) return done({ published: 0, review: 0, rejected: offTopic.length, waiting: "another job used the last place", ...gated });
+  if (!await tally.reserve(story)) return done({ published: 0, review: 0, rejected, waiting: "another job used the last place", ...gated });
   /** Ends a run that wrote nothing: its place is free again. */
   const giveUp = (r: Record<string, unknown>, extra: object = {}) => {
     tally.release(story.url);
-    if (r["error"]) failed[story.url] = now.toISOString();
-    return done(r, extra);
+    if (r["error"] && !closed()) failed[story.url] = now.toISOString();
+    return done({ unreadable: gated.unreadable, ...r }, extra);
   };
+  if (closed()) return giveUp({ skipped: "run closed" });
   if (!await takeWriteTurn(db, "feed_sync_state", "intel", now.getTime())) return giveUp({ skipped: "interval" });
   opts.run?.wrote();
   const prompt = items.map((it: any, i: number) => {
-    const o = originals[i];
-    const full = o && o.text.length > (it.summary || "").length + 200 ? `\nOriginal article:\n${o.text}` : "";
+    const full = `\nOriginal article:\n${originals[i]!.text}`;
     const links = cited[i]?.length ? `\nCited links:\n${cited[i]!.map((l) => `- ${l.text}: ${l.url}`).join("\n")}` : "\nCited links: none";
     const full_ = FULL_COVERAGE.has(it.source_id) ? "\nEditorial note: Canton Signals covers this source in full; treat this item as relevant." : "";
     const promptDate = it.source_id === "hypernative" ? articleDates[i] : it.published_at;
@@ -268,12 +315,12 @@ export async function processItems(request: Request, opts: { resume?: boolean; r
   // (P0) source is "Official source" whatever they say, so nothing is read for it.
   const needsRecent = (items as any[]).some((it) => (it.intel_sources?.priority ?? "P1") !== "P0");
   const { data: recent } = needsRecent ? await db.from("intel_items").select("id,title,source_id,url,published_at,intel_sources(name)").gte("first_detected_at", since).limit(2000) : { data: [] };
-  let published = 0, review = 0, rejected = offTopic.length, article: { title: string; url: string } | undefined;
+  let published = 0, review = 0, article: { title: string; url: string } | undefined;
   for (const [i, it] of (items as any[]).entries()) {
     const o = out.find((x) => x.n === i + 1);
     if (o?.body) o.body = capWords(limitBodyLinks(o.body, cited[i] ?? [], it.url), BRIEFING_MAX_WORDS);
     // The writer may decline a weak story: it is rejected for good and its place is free again.
-    if (!(o?.relevant || FULL_COVERAGE.has(it.source_id)) || !o?.headline || !o?.body) { rejected++; tally.release(it.url); await reject([it.id]); continue; }
+    if (!(o?.relevant || FULL_COVERAGE.has(it.source_id)) || !o?.headline || !o?.body) { if (closed()) return giveUp({ skipped: "run closed" }); rejected++; tally.release(it.url); await reject([it.id]); continue; }
     const pri = it.intel_sources?.priority ?? "P1";
     const v = verificationOf(pri, it.title, recent ?? [], it.source_id);
     const impact = o.impact && ["High", "Medium", "Low"].includes(o.impact) ? o.impact : "Medium";
@@ -295,7 +342,7 @@ export async function processItems(request: Request, opts: { resume?: boolean; r
         if (readError || !saved) throw new Error("Saved article unavailable");
         await publishToFeed(saved);
       } catch {
-        return done({ error: "Feed delivery failed; completed article retained for reconciliation." });
+        return done({ error: "Feed delivery failed; completed article retained for reconciliation.", unreadable: gated.unreadable });
       }
     }
     await db.from("intel_items").update({ status: "used", relevance: "relevant", article_slug: slug }).eq("id", it.id);
