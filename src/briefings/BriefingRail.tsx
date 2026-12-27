@@ -32,7 +32,7 @@ const FOCUSABLE = 'a[href],button:not([disabled]),input,select,[tabindex]:not([t
 /** The panel a card opens: who the company is, then what the web says about it on Canton. A dialog on narrow screens, a column beside the grid on wide ones. */
 export function CompanyRail({ row, modal, prev, next, onGo, onClose }: { row: BriefingRow; modal: boolean; prev: BriefingRow | null; next: BriefingRow | null; onGo: (slug: string) => void; onClose: () => void }) {
   const ref = useRef<HTMLElement>(null);
-  useEffect(() => { if (modal) ref.current?.querySelector<HTMLElement>(".research-web-close")?.focus(); }, [modal]);
+  useEffect(() => { if (modal) ref.current?.querySelector<HTMLElement>(".research-web-close")?.focus({ preventScroll: true }); }, [modal]);
   const trap = (e: KeyboardEvent) => {
     if (!modal || e.key !== "Tab" || !ref.current) return;
     const all = [...ref.current.querySelectorAll<HTMLElement>(FOCUSABLE)].filter((el) => el.offsetParent !== null), first = all[0], last = all.at(-1);

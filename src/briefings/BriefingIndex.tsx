@@ -38,14 +38,18 @@ export function BriefingIndex({ rows }: { rows: BriefingRow[] }) {
   const modal = useMedia("(max-width:1279px)"), around = neighbours(shown, slug);
 
   // Focus goes back to the card that opened the panel, however it was closed: the X, Esc, the backdrop or Back.
-  const from = useRef<HTMLElement | null>(null), was = useRef("");
+  const from = useRef<HTMLElement | null>(null), was = useRef(""), clicked = useRef("");
   useEffect(() => {
     if (!slug && was.current) { const card = from.current?.isConnected ? from.current : document.querySelector<HTMLElement>(`[data-bf-card="${was.current}"]`); card?.focus({ preventScroll: true }); }
-    // The grid loses a column beside the panel, so the chosen card is brought back into view.
-    if (slug && !modal) document.querySelector<HTMLElement>(`.bfx-grid [data-bf-card="${slug}"]`)?.scrollIntoView({ block: "nearest" });
+    // Card clicks preserve the list; direct links and Previous/Next reveal offscreen cards only.
+    if (slug && slug !== was.current && slug !== clicked.current && !modal) {
+      const card = document.querySelector<HTMLElement>(`.bfx-grid [data-bf-card="${slug}"]`), rect = card?.getBoundingClientRect();
+      if (rect && (rect.top < 0 || rect.bottom > window.innerHeight)) card?.scrollIntoView({ block: "nearest" });
+    }
+    clicked.current = "";
     was.current = slug;
   }, [slug, modal]);
-  const open: Open = (next, el) => { from.current = el; if (next !== slug) go({ company: next }, !!slug); };
+  const open: Open = (next, el) => { from.current = el; if (next !== slug) { clicked.current = next; go({ company: next }, !!slug); } };
   const close = () => go({ company: "" }, true);
   useEffect(() => {
     if (!slug) return;
