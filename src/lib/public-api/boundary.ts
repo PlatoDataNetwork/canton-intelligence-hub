@@ -1,8 +1,10 @@
 import { API_ROUTE_METHODS } from "./route-catalog";
 import { apiError } from "./core";
+/** The generated catalogue plus routes added since it was last rebuilt; drop an entry here once the catalogue lists it. */
+export const API_ROUTES: readonly { path: string; methods: readonly string[] }[] = [...API_ROUTE_METHODS, { path: "/api/public/crypto-briefings", methods: ["POST"] }];
 export function apiMethods(path: string): readonly string[] | undefined {
   const clean = path.replace(/\/$/, "") || "/";
-  const found = API_ROUTE_METHODS.find(route => {
+  const found = API_ROUTES.find(route => {
     const pattern = route.path.replace(/\/$/, "").split("/").map(segment => segment === "$" ? ".*" : segment.startsWith("$") ? "[^/]+" : segment.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("/");
     return new RegExp(`^${pattern}$`).test(clean);
   });

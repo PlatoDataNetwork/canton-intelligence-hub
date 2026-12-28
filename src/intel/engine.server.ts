@@ -4,7 +4,7 @@ import { supabaseAdmin } from "@/integrations/supabase/client.server";
 import { feedSlug } from "@/lib/feed-slug";
 import { hashId } from "@/research/feed-sync.server";
 import FEED_SOURCES from "@/research/feed-sources.json";
-import { CATEGORIES, FULL_COVERAGE, articlePublishedAt, canonicalUrl, feedCandidates, hostOf, isGithub, keepsItem, needsReview, parseFeed, parseSitemap, verificationOf } from "./intel";
+import { CANTON_RX, CATEGORIES, CRYPTO_SOURCE, FULL_COVERAGE, articlePublishedAt, canonicalUrl, deskOf, feedCandidates, hostOf, isGithub, keepsItem, needsReview, parseFeed, parseSitemap, verificationOf } from "./intel";
 export { FULL_COVERAGE };
 import { deliverMissingArticles } from "./feed-delivery.server";
 import type { Candidate, GateStory } from "@/research/story-gate";
@@ -84,6 +84,8 @@ export async function discover(batch = 8) {
   return { seeded, tested: results.length, withFeed: results.filter(Boolean).length };
 }
 
+/** Rows kept per read of the general crypto feed: all of it. Every other source keeps its first 30. */
+const CRYPTO_ROWS = 200;
 /** Pulls due verified endpoints and stores new items with full provenance. */
 export async function collect(batch = 15) {
   const now = new Date();
@@ -96,7 +98,7 @@ export async function collect(batch = 15) {
       const parsed = e.kind === "sitemap" ? parseSitemap(r.text, e.url) : parseFeed(r.text, e.url).items;
       const items = parsed.filter((i) => !isGithub(i.url) && keepsItem({ ...e.intel_sources, id: e.source_id }, i));
       const cutoff = now.getTime() - 14 * 86400_000;
-      const rows = items.filter((i) => !i.published_at || Date.parse(i.published_at) > cutoff).slice(0, 30).map((i) => {
+      const rows = items.filter((i) => !i.published_at || Date.parse(i.published_at) > cutoff).slice(0, e.source_id === CRYPTO_SOURCE ? CRYPTO_ROWS : 30).map((i) => {
         const canon = canonicalUrl(i.url);
         return { id: hashId("it:" + canon), source_id: e.source_id, endpoint_id: e.id, url: i.url, canonical_url: canon, title: i.title, summary: i.summary, published_at: i.published_at, content_hash: hashId(i.title + "|" + i.summary), collection_method: e.kind };
       });
@@ -110,9 +112,12 @@ export async function collect(batch = 15) {
   return { endpoints: eps?.length ?? 0, added };
 }
 
-const INSTRUCTIONS = `You are the Canton Signals intelligence desk. For each numbered source item decide if it is about the Canton Network, its institutions, Canton governance, Daml/Canton developers, tokenization/settlement on institutional blockchain infrastructure, or related regulation. An item that mentions Canton or a Registry company only in passing, or is a guide, advertisement or price prediction, is not relevant; decline it. Never give trading advice or price predictions. Prefer a short complete report to a padded one. Use only facts in the item; never invent names, figures, dates or quotes; write as a genuine news article in direct, factual reporting voice; never use "according to" or any in-line attribution phrase (sources are credited in a separate attribution section) and never name "Crypto Compass" or any other outlet in the text. Distinguish announcements, proposals, pilots, tests and production.
+const SCOPE = `You are the Canton Signals intelligence desk. For each numbered source item decide if it is about the Canton Network, its institutions, Canton governance, Daml/Canton developers, tokenization/settlement on institutional blockchain infrastructure, or related regulation. An item that mentions Canton or a Registry company only in passing, or is a guide, advertisement or price prediction, is not relevant; decline it.`;
+/** What every article of ours obeys, whichever desk writes it, and the answer's format. */
+export const WRITING_RULES = `Never give trading advice or price predictions. Prefer a short complete report to a padded one. Use only facts in the item; never invent names, figures, dates or quotes; write as a genuine news article in direct, factual reporting voice; never use "according to" or any in-line attribution phrase (sources are credited in a separate attribution section) and never name "Crypto Compass" or any other outlet in the text. Distinguish announcements, proposals, pilots, tests and production.
 Return JSON only: {"items":[{"n":number,"relevant":boolean,"category":one of ${JSON.stringify(CATEGORIES)},"impact":"High"|"Medium"|"Low","entities":[string],"headline":string (max 14 words, original wording),"summary":string (2 sentences),"body":string}]}
 "body" is a news article of up to ${BRIEFING_MAX_WORDS} words, written from the perspective of a journalist: a faithful reinterpretation and rewrite of the original identified article in your own words, as plain Markdown paragraphs (no bold section labels). Let the source set the length: cover its reported facts, figures, names and context in depth when it has them, write a shorter article when it has fewer, and never pad or repeat content. Report only facts stated in the item; do not embellish, speculate, add context, opinions, predictions or anything not in the source, and take no liberties with the truth. Do not add a sources or links section; attribution is shown separately. You may include up to ${MAX_BODY_LINKS} inline Markdown links [descriptive words](url) inside the body, using ONLY URLs from the item's "Cited links" list (links the original article itself references); never link to the publisher or to any other URL. For irrelevant items return only n and relevant:false.`;
+const INSTRUCTIONS = `${SCOPE} ${WRITING_RULES}`;
 
 export function capWords(text: string, max: number): string {
   const words = text.trim().split(/\s+/);
@@ -122,16 +127,16 @@ export function capWords(text: string, max: number): string {
   return end > 0 ? cut.slice(0, end + 1) : cut.replace(/[,;:\s]*$/, "") + ".";
 }
 
-type AiOut = { n: number; relevant: boolean; category?: string; impact?: string; entities?: string[]; headline?: string; summary?: string; body?: string };
-const statusOf = (e: unknown) => { const x = e as { statusCode?: number; status?: number; cause?: { statusCode?: number } }; return x?.statusCode ?? x?.status ?? x?.cause?.statusCode; };
+export type AiOut = { n: number; relevant: boolean; category?: string; impact?: string; entities?: string[]; headline?: string; summary?: string; body?: string };
+export const statusOf = (e: unknown) => { const x = e as { statusCode?: number; status?: number; cause?: { statusCode?: number } }; return x?.statusCode ?? x?.status ?? x?.cause?.statusCode; };
 /** Newest queued items judged per run; the gate costs nothing, so off-topic items leave the queue quickly. */
 const GATE_QUEUE = 60;
 /** Rank of a FULL_COVERAGE post the gate would have turned down: level with ordinary company news. */
 const FULL_COVERAGE_SCORE = 50;
 /** Longer than a slow AI answer, shorter than the one-minute schedule. */
-const LOCK_MS = 55_000;
+export const LOCK_MS = 55_000;
 /** A story that failed for a technical reason waits this long, so the strongest one is not paid for again every run. */
-const RETRY_MS = 6 * 3600_000;
+export const RETRY_MS = 6 * 3600_000;
 /** Counted in a run's result for a source page that is already out through the article writer. */
 const DUPLICATE = "source page already published";
 /** Original pages read per run at most, readable or not. */
@@ -141,7 +146,7 @@ export const READ_MS = 4_000;
 /** All page reads of a run together, so the article writer that follows in the same slot still has its time. */
 export const READ_TOTAL_MS = 8_000;
 /** Shorter than this a page read is not worth starting. */
-const MIN_READ_MS = 1_000;
+export const MIN_READ_MS = 1_000;
 /** Kept free for the AI article and its saving after another page read. */
 export const WRITE_RESERVE_MS = 9_000;
 
@@ -154,8 +159,25 @@ function storyOf(it: any): GateStory {
   };
 }
 /** A refused item is final: it leaves the queue and is never judged, read or paid for again. "unreadable": its page
-    cannot be read, which says nothing about its subject. */
-const reject = (ids: string[], relevance: "unrelated" | "unreadable" = "unrelated") => db.from("intel_items").update({ status: "rejected", relevance }).in("id", ids);
+    cannot be read, which says nothing about its subject. "declined": turned down by the Crypto Briefings job. */
+export const reject = (ids: string[], relevance: "unrelated" | "unreadable" | "declined" = "unrelated") => db.from("intel_items").update({ status: "rejected", relevance }).in("id", ids);
+
+/** One source item as the writer sees it, always with the original page's text. */
+export function sourcePrompt(n: number, it: any, original: OriginalArticle, note = "", date: string | null | undefined = it.published_at) {
+  const links = original.links.length ? `\nCited links:\n${original.links.map((l) => `- ${l.text}: ${l.url}`).join("\n")}` : "\nCited links: none";
+  return `${n}. Source: ${it.intel_sources?.name}${note}\nPublished: ${date ?? "unknown"}\nTitle: ${it.title}\nDetails: ${(it.summary || "").slice(0, 900)}\nURL: ${it.url}\nOriginal article:\n${original.text}${links}`;
+}
+/** One AI call. `request.signal` ends the wait, so a slow answer can never be saved after the run has moved on. */
+export async function askWriter(request: Request, gw: { apiKey: string }, instructions: string, prompt: string): Promise<AiOut[]> {
+  const { createResponsesCall, RESEARCH_MODEL } = await import("@/research/responses");
+  const { result } = createResponsesCall(request, { ...gw, model: RESEARCH_MODEL }, [{ role: "user", content: prompt }], instructions);
+  const text = await untilAborted(result.text, request.signal);
+  return (JSON.parse(text.slice(text.indexOf("{"), text.lastIndexOf("}") + 1)) as { items: AiOut[] }).items ?? [];
+}
+/** The article text within the link and length limits. */
+export const finishBody = (body: string, cited: SourceLink[], url: string) => capWords(limitBodyLinks(body, cited, url), BRIEFING_MAX_WORDS);
+export const impactOf = (o: AiOut) => (o.impact && ["High", "Medium", "Low"].includes(o.impact) ? o.impact : "Medium");
+export const categoryOf = (o: AiOut) => (o.category && CATEGORIES.includes(o.category as never) ? o.category : "Ecosystem & Markets");
 
 /** Writes at most one story: the strongest queued item that passes the gate, within the hour's, day's and publisher's
     limits shared with the rewrite and briefing jobs. Off-topic items are rejected in plain code, before any page read or AI call. */
@@ -191,7 +213,9 @@ export async function processItems(request: Request, opts: ProcessOptions = {}) 
 type ProcessJob = { now: Date; failed: Record<string, string>; tally: ReturnType<typeof storyTally>; done: (r: Record<string, unknown>, extra?: object) => Promise<Record<string, unknown>> };
 async function writeOne(request: Request, opts: ProcessOptions, { now, failed, tally, done }: ProcessJob): Promise<Record<string, unknown>> {
   const closed = () => !!opts.run && !opts.run.enter(false);
-  const { data: queue } = await db.from("intel_items").select("id,source_id,url,title,summary,published_at,article_slug,intel_sources(name,website,priority,category)").eq("status", "new").order("published_at", { ascending: false, nullsFirst: false }).limit(GATE_QUEUE);
+  const { data: queue } = await db.from("intel_items").select("id,source_id,url,title,summary,published_at,article_slug,intel_sources(name,website,priority,category)").eq("status", "new")
+    .neq("source_id", CRYPTO_SOURCE) // general crypto news belongs to the Crypto Briefings job: neither written nor refused here
+    .order("published_at", { ascending: false, nullsFirst: false }).limit(GATE_QUEUE);
   // An empty queue ends the run here: no article read, no AI call.
   if (!queue?.length) return done({ skipped: "nothing new" });
   // A saved article is retried as delivery, not another paid rewrite.
@@ -245,7 +269,6 @@ async function writeOne(request: Request, opts: ProcessOptions, { now, failed, t
 
   const gw = (await import("@/lib/server/ai-gateway")).aiGateway();
   if (!gw) return done({ error: "AI not configured" });
-  const { createResponsesCall, RESEARCH_MODEL } = await import("@/research/responses");
   // Read the original article, so the rewrite has the full story and the links it cites. Nothing is taken for a story
   // yet; one whose page is unreadable, off topic or undated costs a read, and the next best one is tried.
   let ready: { item: any; original: OriginalArticle; date: string } | undefined, reads = 0, spent = 0, undated = 0;
@@ -292,18 +315,13 @@ async function writeOne(request: Request, opts: ProcessOptions, { now, failed, t
   if (!await takeWriteTurn(db, "feed_sync_state", "intel", now.getTime())) return giveUp({ skipped: "interval" });
   opts.run?.wrote();
   const prompt = items.map((it: any, i: number) => {
-    const full = `\nOriginal article:\n${originals[i]!.text}`;
-    const links = cited[i]?.length ? `\nCited links:\n${cited[i]!.map((l) => `- ${l.text}: ${l.url}`).join("\n")}` : "\nCited links: none";
-    const full_ = FULL_COVERAGE.has(it.source_id) ? "\nEditorial note: Canton Signals covers this source in full; treat this item as relevant." : "";
+    const note = FULL_COVERAGE.has(it.source_id) ? "\nEditorial note: Canton Signals covers this source in full; treat this item as relevant." : "";
     const promptDate = it.source_id === "hypernative" ? articleDates[i] : it.published_at;
-    return `${i + 1}. Source: ${it.intel_sources?.name}${full_}\nPublished: ${promptDate ?? "unknown"}\nTitle: ${it.title}\nDetails: ${(it.summary || "").slice(0, 900)}\nURL: ${it.url}${full}${links}`;
+    return sourcePrompt(i + 1, it, originals[i]!, note, promptDate);
   }).join("\n\n");
   let out: AiOut[] = [];
   try {
-    const { result } = createResponsesCall(request, { ...gw, model: RESEARCH_MODEL }, [{ role: "user", content: prompt }], INSTRUCTIONS);
-    // The run's own deadline ends the wait, so a slow answer can never be saved after the run has moved on.
-    const text = await untilAborted(result.text, request.signal);
-    out = (JSON.parse(text.slice(text.indexOf("{"), text.lastIndexOf("}") + 1)) as { items: AiOut[] }).items ?? [];
+    out = await askWriter(request, gw, INSTRUCTIONS, prompt);
   } catch (e) {
     const code = statusOf(e);
     if (code === 402 || code === 403) return giveUp({ paused: code }, { pausedReason: `AI ${code}`, pausedAt: now.toISOString() });
@@ -313,18 +331,25 @@ async function writeOne(request: Request, opts: ProcessOptions, { now, failed, t
   // The week's other items are only needed to see whether another source reports the same event; an official
   // (P0) source is "Official source" whatever they say, so nothing is read for it.
   const needsRecent = (items as any[]).some((it) => (it.intel_sources?.priority ?? "P1") !== "P0");
-  const { data: recent } = needsRecent ? await db.from("intel_items").select("id,title,source_id,url,published_at,intel_sources(name)").gte("first_detected_at", since).limit(2000) : { data: [] };
+  // Crypto Compass is read apart and only with the stories the broad collection rule keeps: its general crypto news must
+  // not push the other sources out of this read, or count as a second source where it never did.
+  const RECENT = "id,title,source_id,url,published_at,intel_sources(name)";
+  const [others, crypto] = needsRecent ? await Promise.all([
+    db.from("intel_items").select(RECENT).neq("source_id", CRYPTO_SOURCE).gte("first_detected_at", since).limit(2000),
+    db.from("intel_items").select(`${RECENT},summary`).eq("source_id", CRYPTO_SOURCE).gte("first_detected_at", since).order("first_detected_at", { ascending: false }).limit(1000),
+  ]) : [{ data: [] }, { data: [] }];
+  const recent: any[] = [...(others.data ?? []), ...(crypto.data ?? []).filter((r: any) => CANTON_RX.test(`${r.title} ${r.summary ?? ""}`))];
   let published = 0, review = 0, article: { title: string; url: string } | undefined;
   for (const [i, it] of (items as any[]).entries()) {
     const o = out.find((x) => x.n === i + 1);
-    if (o?.body) o.body = capWords(limitBodyLinks(o.body, cited[i] ?? [], it.url), BRIEFING_MAX_WORDS);
+    if (o?.body) o.body = finishBody(o.body, cited[i] ?? [], it.url);
     // The writer may decline a weak story: it is rejected for good and its place is free again.
     if (!(o?.relevant || FULL_COVERAGE.has(it.source_id)) || !o?.headline || !o?.body) { if (closed()) return giveUp({ skipped: "run closed" }); rejected++; tally.release(it.url); await reject([it.id]); continue; }
     const pri = it.intel_sources?.priority ?? "P1";
-    const v = verificationOf(pri, it.title, recent ?? [], it.source_id);
-    const impact = o.impact && ["High", "Medium", "Low"].includes(o.impact) ? o.impact : "Medium";
-    const category = o.category && CATEGORIES.includes(o.category as never) ? o.category : "Ecosystem & Markets";
-    const support = v === "Corroborated" ? (recent ?? []).filter((r: any) => r.source_id !== it.source_id && r.id !== it.id && [...new Set(r.title.toLowerCase().split(/\W+/))].filter((w) => (w as string).length > 3 && it.title.toLowerCase().includes(w as string)).length >= 3).slice(0, 4) : [];
+    const v = verificationOf(pri, it.title, recent, it.source_id);
+    const impact = impactOf(o);
+    const category = categoryOf(o);
+    const support = v === "Corroborated" ? recent.filter((r) => r.source_id !== it.source_id && r.id !== it.id && [...new Set(r.title.toLowerCase().split(/\W+/))].filter((w) => (w as string).length > 3 && it.title.toLowerCase().includes(w as string)).length >= 3).slice(0, 4) : [];
     const sourceDate = it.source_id === "hypernative" ? articleDates[i] : it.published_at;
     const sources = [{ name: it.intel_sources?.name, url: it.url, published_at: sourceDate }, ...support.map((r: any) => ({ name: r.intel_sources?.name, url: r.url, published_at: r.published_at }))];
     const slug = feedSlug(o.headline);
@@ -350,16 +375,16 @@ async function writeOne(request: Request, opts: ProcessOptions, { now, failed, t
   return done({ published, review, rejected, ...gated, ...(article ? { article } : {}) });
 }
 
-type FeedArticle = { slug: string; title: string; summary: string; body: string; category: string; verification: string; impact: string; entities: string[]; sources: { name?: string; url: string; published_at?: string | null }[]; published_at: string };
+export type FeedArticle = { slug: string; title: string; summary: string; body: string; category: string; verification: string; impact: string; entities: string[]; sources: { name?: string; url: string; published_at?: string | null }[]; published_at: string };
 /** Mirrors a published V2 article into the Canton Signal Feed (source "Infiniti") with a ready article row. */
 export async function publishToFeed(a: FeedArticle) {
   if (!a.body.trim()) throw new Error("Cannot publish an article without a completed body.");
   const url = `https://canton.w3ai.io/signals-v2/${a.slug}`;
-  const lead = a.sources[0];
+  const lead = a.sources[0], desk = deskOf(lead?.url);
   const links = a.sources.map((s) => ({ source: s.name || hostOf(s.url), url: s.url }));
   const markdown = a.body; // sources live in the attribution box, never repeated in the body
   const item = { id: hashId("infiniti:" + a.slug), url, title: a.title, description: a.summary, host: "canton.w3ai.io", source_type: "muse", project_ids: [], published_at: a.published_at,
-    meta: { muse: true, generator: "infiniti", kind: "intelligence", slug: a.slug, source_name: lead?.name || "Infiniti", source_url: lead?.url || null, source_links: links, intel: { category: a.category, verification: a.verification, impact: a.impact, entities: a.entities } } };
+    meta: { muse: true, generator: "infiniti", kind: "intelligence", ...(desk ? { desk } : {}), slug: a.slug, source_name: lead?.name || "Infiniti", source_url: lead?.url || null, source_links: links, intel: { category: a.category, verification: a.verification, impact: a.impact, entities: a.entities } } };
   const article = { url, status: "ok", error: null, attempts: 1, article: { title: a.title, description: a.summary, language: "en", sourceUrl: lead?.url, publisher: lead?.name, statusCode: 200, publishedTime: a.published_at, modifiedTime: a.published_at, author: "Infiniti Research", markdown, truncated: false, rewritten: true, muse: true } };
   const saved = await db.from("feed_articles").upsert(article, { onConflict: "url" });
   if (saved.error) throw saved.error;

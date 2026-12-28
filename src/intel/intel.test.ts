@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { articlePublishedAt, canonicalUrl, feedCandidates, isGithub, keepsItem, needsReview, parseFeed, verificationOf } from "./intel";
+import { CRYPTO_SOURCE, articlePublishedAt, canonicalUrl, deskOf, feedCandidates, isGithub, judgeCrypto, keepsItem, needsReview, parseFeed, verificationOf } from "./intel";
 
 describe("Signals V2 rules", () => {
   it("never collects GitHub", () => {
@@ -62,5 +62,36 @@ describe("collection source rules", () => {
     expect(keepsItem({ id: "coindesk", priority: "P2", category: "publication" }, story("Stablecoin settlement grows on Ethereum"))).toBe(true);
     expect(keepsItem({ id: "canton-network", priority: "P0", category: "official" }, story("A general market update"))).toBe(true);
     expect(keepsItem({ id: "hypernative", priority: "P2", category: "publication" }, story("A general security update"))).toBe(true);
+  });
+});
+
+describe("Crypto Compass rules", () => {
+  const source = { id: CRYPTO_SOURCE, priority: "P1", category: "infiniti" };
+  const story = (title: string, summary = "", over = {}) => ({ url: "https://cryptocompass.com/articles/a", title, summary, published_at: new Date().toISOString(), ...over });
+  const NEWS = ["Mt. Gox wallets transfer around $1.66B in Bitcoin to new, unidentified wallets", "Vietnam grants first crypto exchange license to SCEX under five-year pilot", "Coinbase Exploit: Did Hacker Test a 99% Script Before $80M Losses?", "Binance-owned GOPAX resumes limited service 52 days after hack threat", "UK clarifies when 0.5% transfer tax applies to tokenized funds"];
+  const LOW = ["Aster Price Prediction: Can Buybacks Help ASTER Break $0.4106?", "How to Check Meme Coin Token Distribution Before Buying", "3 Promising Crypto Coins to Stack Now: DOGE, LUNA, BNB", "Crypto Summit 2027 Moscow: Ticket Prices and 10% Discount Offer", "Geoff Kendrick Puts a $250 Target on Solana for End of 2026, Down From $310", "Mt. Gox Moves Bitcoin: Asia Session Roundup", "Enter long BTC/USDT with 80% confidence", "Bitcoin Faces Bearish Pressure as Long-Term Moving Averages Put $42,000 Support in Focus", "XRP vs. XLM vs. HBAR: Institutional Adoption"];
+
+  it("collects digital-asset news that never names Canton, and nothing of low value or about other things", () => {
+    for (const t of NEWS) expect(keepsItem(source, story(t)), t).toBe(true);
+    for (const t of [...LOW, "Disney World's $499 perk is now sold out into 2027", "Gold wipes out Christmas Eve gains as the dollar firms ahead of Fed minutes"]) expect(keepsItem(source, story(t)), t).toBe(false);
+    expect(keepsItem(source, story(NEWS[0]!, "", { published_at: null }))).toBe(false);
+    expect(keepsItem({ ...source, id: "coindesk" }, story(NEWS[0]!))).toBe(false); // every other source as before
+    expect(keepsItem({ ...source, category: "canton-only" }, story(NEWS[0]!))).toBe(false);
+  });
+
+  it("refuses relisted and undated stories, thin pages and pages filed as guides", () => {
+    const reason = (over = {}, body?: string) => judgeCrypto(story(NEWS[1]!, "", over), body).reason;
+    expect(reason()).toBe("digital-asset news");
+    expect(reason({ published_at: null })).toBe("undated");
+    expect(reason({ url: "https://bitrss.com/a" })).toBe("relisted from another publisher");
+    expect(reason({}, "Short text.")).toBe("too little source text");
+    expect(reason({}, "A complete report. ".repeat(80))).toBe("digital-asset news");
+    expect(reason({}, `Home / Articles / Guides \n Guides\n${"A complete report. ".repeat(80)}`)).toBe("guide, list, promotion or price talk");
+  });
+
+  it("knows the desk of an article from its source", () => {
+    expect(deskOf("https://www.cryptocompass.com/articles/a")).toBe("crypto");
+    expect(deskOf("https://coindesk.com/a")).toBeUndefined();
+    expect(deskOf(undefined)).toBeUndefined();
   });
 });

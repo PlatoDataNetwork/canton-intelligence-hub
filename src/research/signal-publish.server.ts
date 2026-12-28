@@ -17,7 +17,7 @@ export const FALLBACK_RESERVE_MS = 3_000;
 /** A writing job is not started with less than this left for it. */
 const MIN_WRITE_MS = 6_000;
 /** Kept back inside a writing job for saving what the AI returned. */
-const SAVE_MS = 2_500;
+export const SAVE_MS = 2_500;
 /** One feed_sync_state row per slot: its insert is the claim, its value the run's record. */
 export const SLOT_PREFIX = "signal-slot:";
 export const RUNS_KEPT = 200;
@@ -33,7 +33,7 @@ const message = (e: unknown) => String((e as Error)?.message ?? e).slice(0, 200)
 
 /** Runs one step with a hard end. A step that is still running then is closed: it can no longer make anything
     visible. `uncertain` is true only when it had already begun a visible write, or began one and did not finish it. */
-async function attempt<T>(ms: number, onWrite: () => void, task: (run: PublishRun) => Promise<T>, published: (r: T) => boolean): Promise<Outcome<T>> {
+export async function attempt<T>(ms: number, onWrite: () => void, task: (run: PublishRun) => Promise<T>, published: (r: T) => boolean): Promise<Outcome<T>> {
   const gate = publishGate(onWrite);
   let timer: ReturnType<typeof setTimeout> | undefined;
   const late = new Promise<"late">((resolve) => { timer = setTimeout(() => resolve("late"), Math.max(0, ms)); });

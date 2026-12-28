@@ -33,6 +33,15 @@ export function pickWithinLimits(candidates: Candidate[], today: { host: string;
     .map((c) => byUrl.get(c.url)!);
 }
 
+/** Everything the writing jobs under these limits wrote or are writing, without `except`'s own list. Throws when it
+    cannot be read. The Crypto Briefings job reads it to avoid a page or event, but is never counted in it. */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export async function writtenLastDay(db: any, except?: WriterKey): Promise<Written[]> {
+  const { data, error } = await db.from("feed_sync_state").select("written:value->written").in("key", WRITERS.filter((k) => k !== except));
+  if (error) throw new Error(`Story count read failed: ${error.message}`);
+  return ((data ?? []) as { written: unknown }[]).flatMap((r) => lastDay(r.written));
+}
+
 type Result = { error?: { message: string } | null };
 /** `persist` must save the job's state row with the given list; `stored` is the list that row held when the run started. */
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -47,11 +56,7 @@ export function storyTally(db: any, key: WriterKey, stored: unknown, persist: (w
   const drop = (url: string) => { own = own.filter((w) => w.url !== url); };
 
   /** Everything written in the last 24 hours, by any job. Throws when it cannot be read: no count, no writing. */
-  const today = async (): Promise<Written[]> => {
-    const { data, error } = await db.from("feed_sync_state").select("written:value->written").in("key", WRITERS.filter((k) => k !== key));
-    if (error) throw new Error(`Story count read failed: ${error.message}`);
-    return [...own, ...((data ?? []) as { written: unknown }[]).flatMap((r) => lastDay(r.written))];
-  };
+  const today = async (): Promise<Written[]> => { const others = await writtenLastDay(db, key); return [...own, ...others]; };
 
   return {
     today,

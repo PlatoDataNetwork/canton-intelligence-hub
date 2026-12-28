@@ -38,16 +38,18 @@ function from(name: string) {
   const q: Row = {
     select: (c: string) => { if (patch) returning = true; else cols = c; return q; },
     like: (k: string, v: string) => { filters.push((r) => String(r[k]).startsWith(v.replace(/%$/, ""))); return q; },
+    lte: (k: string, v: string) => { filters.push((r) => r[k] != null && r[k] <= v); return q; },
     lt: (k: string, v: string) => { filters.push((r) => r[k] != null && r[k] < v); return q; },
     delete: () => { remove = true; return q; },
     /** Like the database: a second row with the same key is refused. */
-    insert: async (value: Row) => {
-      const key = KEYS[name] ?? "id", rows = table(name);
-      if (rows.some((r) => r[key] === value[key])) return { error: { code: "23505", message: "duplicate key value violates unique constraint" } };
-      rows.push(clone(value));
-      return { error: null };
+    insert: (value: Row) => {
+      const key = KEYS[name] ?? "id", rows = table(name), row = key === "id" ? { id: `${name}-${rows.length}`, ...clone(value) } : clone(value);
+      const taken = rows.some((r) => r[key] === row[key]);
+      if (!taken) rows.push(row);
+      const error = taken ? { code: "23505", message: "duplicate key value violates unique constraint" } : null, saved = Promise.resolve({ error });
+      return { select: () => ({ maybeSingle: async () => ({ data: taken ? null : clone(row), error }) }), then: saved.then.bind(saved) };
     },
-    eq: (k: string, v: unknown) => { filters.push((r) => r[k] === v); return q; },
+    eq: (k: string, v: unknown) => { const [col, path] = k.split("->>"); filters.push((r) => (path ? r[col!]?.[path] : r[k]) === v); return q; },
     neq: (k: string, v: unknown) => { filters.push((r) => r[k] !== v); return q; },
     is: (k: string, v: unknown) => { const [col, key] = k.split("->>"); filters.push((r) => (key ? r[col!]?.[key] ?? null : r[k] ?? null) === v); return q; },
     gte: (k: string, v: string) => { filters.push((r) => r[k] != null && r[k] >= v); return q; },
@@ -61,6 +63,7 @@ function from(name: string) {
     upsert: (value: Row | Row[], o: { ignoreDuplicates?: boolean } = {}) => {
       const key = KEYS[name] ?? "id", rows = table(name), written: Row[] = [];
       for (const v of clone(Array.isArray(value) ? value : [value])) {
+        if (name === "feed_articles") v["updated_at"] = new Date().toISOString(); // the table's own trigger
         const at = rows.findIndex((r) => r[key] === v[key]);
         if (at < 0) { rows.push(v); written.push(v); } else if (!o.ignoreDuplicates) { rows[at] = { ...rows[at], ...v }; written.push(rows[at]!); }
       }

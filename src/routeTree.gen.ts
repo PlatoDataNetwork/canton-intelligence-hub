@@ -133,6 +133,7 @@ import { Route as ApiPublicCipPortfolioRouteImport } from './routes/api/public/c
 import { Route as ApiPublicCipSyncRouteImport } from './routes/api/public/cip-sync'
 import { Route as ApiPublicCompanyAnalyticsRouteImport } from './routes/api/public/company-analytics'
 import { Route as ApiPublicCrawlerVisitsRouteImport } from './routes/api/public/crawler-visits'
+import { Route as ApiPublicCryptoBriefingsRouteImport } from './routes/api/public/crypto-briefings'
 import { Route as ApiPublicExplorerRouteImport } from './routes/api/public/explorer'
 import { Route as ApiPublicFeedItemsRouteImport } from './routes/api/public/feed-items'
 import { Route as ApiPublicFeedRewriteRouteImport } from './routes/api/public/feed-rewrite'
@@ -841,6 +842,12 @@ const ApiPublicCrawlerVisitsRoute = ApiPublicCrawlerVisitsRouteImport.update({
   path: '/api/public/crawler-visits',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicCryptoBriefingsRoute =
+  ApiPublicCryptoBriefingsRouteImport.update({
+    id: '/api/public/crypto-briefings',
+    path: '/api/public/crypto-briefings',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiPublicExplorerRoute = ApiPublicExplorerRouteImport.update({
   id: '/api/public/explorer',
   path: '/api/public/explorer',
@@ -1342,6 +1349,7 @@ export interface FileRoutesByFullPath {
   '/api/public/cip-sync': typeof ApiPublicCipSyncRoute
   '/api/public/company-analytics': typeof ApiPublicCompanyAnalyticsRoute
   '/api/public/crawler-visits': typeof ApiPublicCrawlerVisitsRoute
+  '/api/public/crypto-briefings': typeof ApiPublicCryptoBriefingsRoute
   '/api/public/explorer': typeof ApiPublicExplorerRoute
   '/api/public/feed-items': typeof ApiPublicFeedItemsRoute
   '/api/public/feed-rewrite': typeof ApiPublicFeedRewriteRoute
@@ -1537,6 +1545,7 @@ export interface FileRoutesByTo {
   '/api/public/cip-sync': typeof ApiPublicCipSyncRoute
   '/api/public/company-analytics': typeof ApiPublicCompanyAnalyticsRoute
   '/api/public/crawler-visits': typeof ApiPublicCrawlerVisitsRoute
+  '/api/public/crypto-briefings': typeof ApiPublicCryptoBriefingsRoute
   '/api/public/explorer': typeof ApiPublicExplorerRoute
   '/api/public/feed-items': typeof ApiPublicFeedItemsRoute
   '/api/public/feed-rewrite': typeof ApiPublicFeedRewriteRoute
@@ -1736,6 +1745,7 @@ export interface FileRoutesById {
   '/api/public/cip-sync': typeof ApiPublicCipSyncRoute
   '/api/public/company-analytics': typeof ApiPublicCompanyAnalyticsRoute
   '/api/public/crawler-visits': typeof ApiPublicCrawlerVisitsRoute
+  '/api/public/crypto-briefings': typeof ApiPublicCryptoBriefingsRoute
   '/api/public/explorer': typeof ApiPublicExplorerRoute
   '/api/public/feed-items': typeof ApiPublicFeedItemsRoute
   '/api/public/feed-rewrite': typeof ApiPublicFeedRewriteRoute
@@ -1935,6 +1945,7 @@ export interface FileRouteTypes {
     | '/api/public/cip-sync'
     | '/api/public/company-analytics'
     | '/api/public/crawler-visits'
+    | '/api/public/crypto-briefings'
     | '/api/public/explorer'
     | '/api/public/feed-items'
     | '/api/public/feed-rewrite'
@@ -2130,6 +2141,7 @@ export interface FileRouteTypes {
     | '/api/public/cip-sync'
     | '/api/public/company-analytics'
     | '/api/public/crawler-visits'
+    | '/api/public/crypto-briefings'
     | '/api/public/explorer'
     | '/api/public/feed-items'
     | '/api/public/feed-rewrite'
@@ -2328,6 +2340,7 @@ export interface FileRouteTypes {
     | '/api/public/cip-sync'
     | '/api/public/company-analytics'
     | '/api/public/crawler-visits'
+    | '/api/public/crypto-briefings'
     | '/api/public/explorer'
     | '/api/public/feed-items'
     | '/api/public/feed-rewrite'
@@ -2471,6 +2484,7 @@ export interface RootRouteChildren {
   ApiPublicCipSyncRoute: typeof ApiPublicCipSyncRoute
   ApiPublicCompanyAnalyticsRoute: typeof ApiPublicCompanyAnalyticsRoute
   ApiPublicCrawlerVisitsRoute: typeof ApiPublicCrawlerVisitsRoute
+  ApiPublicCryptoBriefingsRoute: typeof ApiPublicCryptoBriefingsRoute
   ApiPublicExplorerRoute: typeof ApiPublicExplorerRoute
   ApiPublicFeedItemsRoute: typeof ApiPublicFeedItemsRoute
   ApiPublicFeedRewriteRoute: typeof ApiPublicFeedRewriteRoute
@@ -3412,6 +3426,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicCrawlerVisitsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/crypto-briefings': {
+      id: '/api/public/crypto-briefings'
+      path: '/api/public/crypto-briefings'
+      fullPath: '/api/public/crypto-briefings'
+      preLoaderRoute: typeof ApiPublicCryptoBriefingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/explorer': {
       id: '/api/public/explorer'
       path: '/api/public/explorer'
@@ -4151,6 +4172,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicCipSyncRoute: ApiPublicCipSyncRoute,
   ApiPublicCompanyAnalyticsRoute: ApiPublicCompanyAnalyticsRoute,
   ApiPublicCrawlerVisitsRoute: ApiPublicCrawlerVisitsRoute,
+  ApiPublicCryptoBriefingsRoute: ApiPublicCryptoBriefingsRoute,
   ApiPublicExplorerRoute: ApiPublicExplorerRoute,
   ApiPublicFeedItemsRoute: ApiPublicFeedItemsRoute,
   ApiPublicFeedRewriteRoute: ApiPublicFeedRewriteRoute,

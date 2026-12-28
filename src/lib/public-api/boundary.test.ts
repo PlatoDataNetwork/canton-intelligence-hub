@@ -1,8 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { apiBoundary, apiMethods } from "./boundary";
+import { API_ROUTES, apiBoundary, apiMethods } from "./boundary";
 import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
-import { API_ROUTE_METHODS } from "./route-catalog";
 
 describe("API routes never fall through to website HTML", () => {
   it.each(["/api/public/v2/not-a-real-endpoint", "/api/public/v1/signals", "/api/typo", "/api/"])("returns typed 404 for %s", async path => {
@@ -31,7 +30,7 @@ describe("API routes never fall through to website HTML", () => {
       const source = readFileSync(path, "utf8");
       const route = source.match(/createFileRoute\(["']([^"']+)["']\)/)?.[1];
       const methods = [...new Set([...source.matchAll(/\b(GET|POST|PUT|PATCH|DELETE|HEAD|OPTIONS)\s*:/g)].map(match => match[1]))];
-      expect(API_ROUTE_METHODS.find(row => row.path === route)?.methods).toEqual(methods);
+      expect(API_ROUTES.find(row => row.path === route)?.methods).toEqual(methods);
     }
   });
 });

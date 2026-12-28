@@ -82,7 +82,9 @@ export async function runSocial(now = new Date(), onlyChannel?: Channel) {
   if (!channels.length) { await save({ ...state, lockUntil: 0, lastRun: now.toISOString(), lastResult: "no connected channels" }); return { skipped: "no connected channels", paused: state.paused ?? {} }; }
 
   const since = new Date(now.getTime() - 6 * 3600_000).toISOString();
-  const { data: rows } = await db.from("feed_items").select("url,title,description,source_type,published_at").neq("source_type", "github").gte("published_at", since).order("published_at", { ascending: false }).limit(200);
+  const { data: rows } = await db.from("feed_items").select("url,title,description,source_type,published_at").neq("source_type", "github")
+    .is("meta->>desk", null) // general crypto news (desk "crypto") is never posted, nor does it take up any of these rows
+    .gte("published_at", since).order("published_at", { ascending: false }).limit(200);
   const feed = (rows ?? []) as FeedRow[];
   const paused = { ...(state.paused ?? {}) };
   let seq = state.seq ?? 0;
