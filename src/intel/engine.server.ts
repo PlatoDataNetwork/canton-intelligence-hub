@@ -4,9 +4,8 @@ import { supabaseAdmin } from "@/integrations/supabase/client.server";
 import { feedSlug } from "@/lib/feed-slug";
 import { hashId } from "@/research/feed-sync.server";
 import FEED_SOURCES from "@/research/feed-sources.json";
-import { CANTON_RX, CATEGORIES, articlePublishedAt, canonicalUrl, feedCandidates, hostOf, isGithub, needsReview, parseFeed, parseSitemap, verificationOf } from "./intel";
-/** Sources whose every post is rewritten and published, even when it is not about Canton. */
-export const FULL_COVERAGE = new Set(["hypernative"]);
+import { CATEGORIES, FULL_COVERAGE, articlePublishedAt, canonicalUrl, feedCandidates, hostOf, isGithub, keepsItem, needsReview, parseFeed, parseSitemap, verificationOf } from "./intel";
+export { FULL_COVERAGE };
 import { deliverMissingArticles } from "./feed-delivery.server";
 import type { Candidate, GateStory } from "@/research/story-gate";
 import { pickWithinLimits, roomNow, storyTally } from "@/research/story-limits.server";
@@ -88,14 +87,14 @@ export async function discover(batch = 8) {
 /** Pulls due verified endpoints and stores new items with full provenance. */
 export async function collect(batch = 15) {
   const now = new Date();
-  const { data: eps } = await db.from("intel_endpoints").select("id,source_id,url,kind,interval_minutes,intel_sources(priority)").eq("enabled", true).eq("verified", true).lte("next_check_at", now.toISOString()).order("next_check_at").limit(batch);
+  const { data: eps } = await db.from("intel_endpoints").select("id,source_id,url,kind,interval_minutes,intel_sources(priority,category)").eq("enabled", true).eq("verified", true).lte("next_check_at", now.toISOString()).order("next_check_at").limit(batch);
   let added = 0;
   await Promise.all((eps ?? []).map(async (e: any) => {
     const next = new Date(now.getTime() + e.interval_minutes * 60_000).toISOString();
     try {
       const r = await get(e.url, 2500);
       const parsed = e.kind === "sitemap" ? parseSitemap(r.text, e.url) : parseFeed(r.text, e.url).items;
-      const items = parsed.filter((i) => !isGithub(i.url) && (e.intel_sources?.priority === "P0" || FULL_COVERAGE.has(e.source_id) || CANTON_RX.test(`${i.title} ${i.summary}`)));
+      const items = parsed.filter((i) => !isGithub(i.url) && keepsItem({ ...e.intel_sources, id: e.source_id }, i));
       const cutoff = now.getTime() - 14 * 86400_000;
       const rows = items.filter((i) => !i.published_at || Date.parse(i.published_at) > cutoff).slice(0, 30).map((i) => {
         const canon = canonicalUrl(i.url);

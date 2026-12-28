@@ -1,4 +1,5 @@
 /* Signals V2 pure helpers: feed parsing, endpoint discovery, canonical URLs, scoring. No I/O. */
+import { GATE_CONFIG } from "@/site/story-gate-site";
 export type FeedEntry = { url: string; title: string; summary: string; published_at: string | null };
 export const CATEGORIES = ["Breaking News", "Institutional Adoption", "Tokenization & RWA", "Canton Network", "Governance & CIP", "Developer & Technology", "Regulatory Intelligence", "Ecosystem & Markets", "Research & Analysis"] as const;
 /** Hypernative rewrites retain the original post's date; other rewrites retain their publication time. */
@@ -73,6 +74,15 @@ export function feedCandidates(html: string, site: string) {
 
 /** Keyword pre-filter so only plausibly Canton-related items reach the AI. */
 export const CANTON_RX = /\bcanton\b|\bdaml\b|digital asset|global synchronizer|\bsplice\b|tokeni[sz]|real[- ]world asset|\brwa\b|settlement|on-?chain|blockchain|stablecoin|custody|distributed ledger|\bdlt\b/i;
+
+/** Sources whose every post is rewritten and published, even when it is not about Canton. */
+export const FULL_COVERAGE = new Set(["hypernative"]);
+export type CollectionSource = { id: string; priority?: string; category?: string };
+/** Keep canton-only sources on the publishing network rule; every other source keeps the broad collection rule. */
+export function keepsItem(source: CollectionSource, item: Pick<FeedEntry, "title" | "summary">): boolean {
+  if (source.category === "canton-only") return GATE_CONFIG.network.test(item.title) || GATE_CONFIG.network.test(item.summary);
+  return source.priority === "P0" || FULL_COVERAGE.has(source.id) || CANTON_RX.test(`${item.title} ${item.summary}`);
+}
 
 const STOP = new Set("the a an and or of to in on for with by at from is are as its new this that be has have will canton network".split(" "));
 export const titleWords = (t: string) => new Set(t.toLowerCase().replace(/[^a-z0-9 ]/g, " ").split(/\s+/).filter((w) => w.length > 3 && !STOP.has(w)));

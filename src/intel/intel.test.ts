@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { articlePublishedAt, canonicalUrl, feedCandidates, isGithub, needsReview, parseFeed, verificationOf } from "./intel";
+import { articlePublishedAt, canonicalUrl, feedCandidates, isGithub, keepsItem, needsReview, parseFeed, verificationOf } from "./intel";
 
 describe("Signals V2 rules", () => {
   it("never collects GitHub", () => {
@@ -37,5 +37,30 @@ describe("parseSitemap", () => {
     const out = parseSitemap(xml, "https://x.io/sitemap.xml#/insights/blog/");
     expect(out.map((i) => i.url)).toEqual(["https://x.io/insights/blog/a-post"]);
     expect(out[0]!.title).toBe("A post");
+  });
+});
+
+describe("collection source rules", () => {
+  const story = (title: string, summary = "") => ({ title, summary });
+
+  it("keeps only network stories for canton-only sources, even for P0 and full coverage", () => {
+    const source = { id: "canton-only", priority: "P0", category: "canton-only" };
+    expect(keepsItem(source, story("Canton: Native USDC goes live - 18 Dec 2026"))).toBe(true);
+    expect(keepsItem(source, story("Institutional settlement update", "Canton Network"))).toBe(true);
+    for (const title of [
+      "Stablecoin settlement grows on Ethereum",
+      "Tokenized treasuries hit a record",
+      "Canton of Zurich adopts blockchain",
+      "Canton, Ohio opens a blockchain lab",
+    ]) {
+      expect(keepsItem(source, story(title)), title).toBe(false);
+      expect(keepsItem({ ...source, id: "hypernative" }, story(title)), title).toBe(false);
+    }
+  });
+
+  it("keeps publication, P0 and Hypernative collection behavior unchanged", () => {
+    expect(keepsItem({ id: "coindesk", priority: "P2", category: "publication" }, story("Stablecoin settlement grows on Ethereum"))).toBe(true);
+    expect(keepsItem({ id: "canton-network", priority: "P0", category: "official" }, story("A general market update"))).toBe(true);
+    expect(keepsItem({ id: "hypernative", priority: "P2", category: "publication" }, story("A general security update"))).toBe(true);
   });
 });
