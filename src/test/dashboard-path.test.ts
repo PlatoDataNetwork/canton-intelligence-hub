@@ -28,14 +28,14 @@ describe("prefix-free dashboard addresses", () => {
     expect(dashboardKey("/signal/example")).toBe("feed/example");
     expect(dashboardLocationHref("feed/example", "?source=infiniti", "#story")).toBe("/signals/example?source=infiniti#story");
   });
-  it("moves dashboard Analytics into the administrator area", () => {
-    expect(dashboardHref("/app/seo")).toBe("/admin/analytics");
-    expect(dashboardHref("#/seo")).toBe("/admin/analytics");
-    expect(dashboardRedirect("seo")).toBe("/admin/analytics");
-    expect(dashboardRedirect("network/analytics")).toBe("/admin/analytics");
-    expect(dashboardRedirect("admin/analytics")).toBeNull();
-    expect(dashboardHref("/app/network/analytics?view=video#results")).toBe("/admin/analytics?view=video#results");
-    expect(dashboardLocationHref("network/analytics/", "?view=video", "#results")).toBe("/admin/analytics?view=video#results");
+  it("moves dashboard Analytics to /analytics", () => {
+    expect(dashboardHref("/app/seo")).toBe("/analytics");
+    expect(dashboardHref("#/seo")).toBe("/analytics");
+    expect(dashboardRedirect("seo")).toBe("/analytics");
+    expect(dashboardRedirect("network/analytics")).toBe("/analytics");
+    expect(dashboardRedirect("analytics")).toBeNull();
+    expect(dashboardHref("/app/network/analytics?view=video#results")).toBe("/analytics?view=video#results");
+    expect(dashboardLocationHref("network/analytics/", "?view=video", "#results")).toBe("/analytics?view=video#results");
   });
   it("uses the shared slug map for permanent catch-all redirects", () => {
     expect(dashboardRedirect("signal/example")).toBe("/signals/example");

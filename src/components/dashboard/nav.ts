@@ -2,7 +2,7 @@
 export const NAV_GROUPS: Array<[string, Array<[string, string]>]> = [
   ['Ecosystem', [['', 'Overview'], ['registry', 'Registry'], ['universe', 'Galaxy'], ['mindmap', 'MindMap'], ['network', 'Network']]],
   ['Developers', [['developers', 'Developers'], ['github', 'GitHub'], ['divergence', 'Divergence'], ['roadmap', 'Roadmap'], ['dev-fund', 'Dev Fund']]],
-  ['Signals & Events', [['signals', 'Signals'], ['calendar', 'Calendar'], ['social', 'Social']]],
+  ['Signals & Events', [['signals', 'Signals'], ['calendar', 'Calendar'], ['social', 'Social'], ['analytics', 'Analytics'], ['x-data', 'X Data']]],
   ['Markets & Chain', [['index', 'CIPX Index'], ['explorer', 'Explorer'], ['validators', 'Validators'], ['adoption', 'Adoption']]],
   ['Research', [['wiki', 'Canton Wiki'], ['research', 'Research'], ['infiniti/signals/research/briefing', 'Briefings'], ['whitepapers', 'Whitepapers'], ['media', 'Media'], ['genesis', 'Genesis'], ['deepdive', 'DeepDive'], ['deck', 'Deck'], ['teaser', 'Teaser'], ['method', 'Methodology']]],
   ['Assistant', [['analyst', 'Analyst'], ['rewards', 'Rewards']]],
@@ -10,16 +10,11 @@ export const NAV_GROUPS: Array<[string, Array<[string, string]>]> = [
   ['CRM', [['crm', 'Developer Directory'], ['crm/pipeline', 'Pipeline'], ['crm/tasks', 'Tasks'], ['crm/campaigns', 'Campaigns']]],
 ];
 
-/** Kept out of NAV_ICONS, whose keys count as public dashboard addresses. */
-export const ADMIN_ICON = '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><circle cx="12" cy="10" r="2.5"/><path d="M8 16a4 4 0 0 1 8 0"/>';
-
-/** The menu as this visitor sees it: "Admin" is there only for a signed-in administrator. */
-export const navGroupsFor = (admin: boolean): typeof NAV_GROUPS => (admin ? [...NAV_GROUPS, ['Admin', [['admin', 'Admin']]]] : NAV_GROUPS);
-
 /** Inline SVG bodies (24x24, stroke) for each menu item. */
 export const NAV_ICONS: Record<string, string> = {
   'infiniti/signals/research/briefing': '<path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h8M9 17h5"/>',
   'dev-fund': '<path d="m12 3 10 5H2zM3 21h18M5 10v8m5-8v8m4-8v8m5-8v8"/>',
+  'x-data': '<path d="M4 4l16 16"/><path d="M20 4 4 20"/>',
   'company-intelligence': '<circle cx="12" cy="12" r="3"/><circle cx="4" cy="6" r="2"/><circle cx="20" cy="6" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="m6 7 3 3m6 0 3-3M10 14l-3 3m8-3 3 3"/>',
   'cip-sentiment': '<path d="M12 2a10 10 0 1 0 10 10"/><path d="M12 12 19 5"/>',
   'cip-index': '<path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/>',
@@ -49,6 +44,7 @@ export const NAV_ICONS: Record<string, string> = {
   divergence: '<path d="M22 12h-4l-3 9L9 3l-3 9H2"/>',
   social: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
   coverage: '<path d="m16 6 4 14"/><path d="M12 6v14"/><path d="M8 8v12"/><path d="M4 4v16"/>',
+  'analytics': '<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/><path d="M8 13l2-3 2 2 2-3"/>',
   exports: '<path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/>',
   'api-docs': '<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/>',
   'data-export': '<path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/>',
@@ -69,7 +65,7 @@ export const NAV_ICONS: Record<string, string> = {
 };
 
 /** Dashboard pages rendered natively in React; everything else still loads the legacy view. */
-export const NATIVE_PAGES = new Set(["network", "dev-fund", "wiki", "whitepapers", "research", "showcase", "calendar", "signals", "signal", "feed", "search", "registry", "backtest", "index", "cip-sentiment", "cip-index", "cipx-index", "cip-media", "cip-stack", "cip-oracle", "validators", "developers", "deck", "intelligence", "roadmap", "analyst", "rewards", "signals-v2", "api", "exports", "data-export", "api-docs", "api/documentation", "social", "rss", "company-intelligence", "crm", "crm/pipeline", "crm/tasks", "crm/campaigns"]);
+export const NATIVE_PAGES = new Set(["network", "dev-fund", "wiki", "whitepapers", "research", "showcase", "calendar", "signals", "signal", "feed", "search", "registry", "backtest", "index", "cip-sentiment", "cip-index", "cipx-index", "cip-media", "cip-stack", "cip-oracle", "validators", "developers", "deck", "intelligence", "roadmap", "analyst", "rewards", "signals-v2", "api", "exports", "data-export", "api-docs", "api/documentation", "analytics", "x-data", "social", "rss", "company-intelligence", "crm", "crm/pipeline", "crm/tasks", "crm/campaigns"]);
 
 /**
  * Which sidebar entry a dashboard path belongs to.
@@ -78,6 +74,7 @@ export const NATIVE_PAGES = new Set(["network", "dev-fund", "wiki", "whitepapers
  */
 export function navKey(current: string): string {
   if (current.startsWith("backtest") || current.startsWith("asset/")) return "index";
+  if (current.startsWith("analytics")) return "analytics";
   if (current.startsWith("infiniti/signals/research/briefing")) return "infiniti/signals/research/briefing";
   if (/^crm(?:[/?]|$)/.test(current)) {
     const sub = current.split(/[?#]/)[0]!.split("/")[1];

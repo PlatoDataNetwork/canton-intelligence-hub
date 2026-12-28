@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { BadgeCheck, ExternalLink, Play, RefreshCw } from "lucide-react";
-import { adminFetch } from "@/admin/admin-fetch";
 import { X_VIDEO_IDS, type XVideoId, X_VIDEO_CACHE_MS, X_VIDEO_METRICS, type XVideoSnapshot, loadXWidgets, xDuration, xImageSized, xImageUrl, xPostParts } from "./x-video-data";
 
 export function XVideoResults() {
@@ -79,7 +78,7 @@ function PostCard({ url, data, first, active, onPlay }: { url: string; data: XVi
 function XVideoPost({ id, first, active, onPlay }: { id: XVideoId; first: boolean; active: boolean; onPlay: () => void }) {
   const url = `https://x.com/cantonsignals/status/${id}`;
   const q = useQuery({ queryKey: ["x-video-results", id], queryFn: async (): Promise<XVideoSnapshot> => {
-    const r = await adminFetch(`/api/public/x-video-results?id=${id}`, { signal: AbortSignal.timeout(20_000) });
+    const r = await fetch(`/api/public/x-video-results?id=${id}`, { signal: AbortSignal.timeout(20_000) });
     if (!r.ok) throw new Error("X results are unavailable on this host.");
     return r.json();
   }, staleTime: X_VIDEO_CACHE_MS, retry: false, refetchOnWindowFocus: true });

@@ -51,14 +51,14 @@ describe("navKey", () => {
     expect(navKey("research")).toBe("research");
   });
 
-  it("puts Developers directly under Ecosystem and keeps the requested funding page", () => {
+  it("puts Developers directly under Ecosystem and keeps the requested analytics and funding pages", () => {
     const order = NAV_GROUPS.map(([g]) => g);
     expect(order).toEqual([
       "Ecosystem", "Developers", "Signals & Events", "Markets & Chain",
       "Research", "Assistant", "Data & API", "CRM",
     ]);
     expect(NAV_GROUPS.find(([g]) => g === "Signals & Events")?.[1]).toEqual([
-      ["signals", "Signals"], ["calendar", "Calendar"], ["social", "Social"],
+      ["signals", "Signals"], ["calendar", "Calendar"], ["social", "Social"], ["analytics", "Analytics"], ["x-data", "X Data"],
     ]);
     expect(NAV_GROUPS.find(([g]) => g === 'Developers')?.[1]).toContainEqual(['dev-fund','Dev Fund']);
     expect(NATIVE_PAGES.has('dev-fund')).toBe(true);

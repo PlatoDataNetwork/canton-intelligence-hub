@@ -9,7 +9,8 @@ import { KitSelect } from "@/components/ui/kit-select";
 import { Button } from "@/components/ui/button";
 import { loadRegistryData, type Project } from "@/components/dashboard/registry-data";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription } from "@/components/ui/sheet";
-import { getXSocial } from "./x-social.functions";
+import { getXData } from "@/xdata/x-data.functions";
+import { legacyBundle } from "@/xdata/x-history";
 import { engagement, summarize, type XAccountData, type XPost } from "@/xdata/x-data";
 import { filterPosts, type AccountPost, type PostFilters } from "@/xdata/x-filters";
 import { getSocialSweep } from "./social-sweep.functions";
@@ -75,10 +76,10 @@ function exportAccounts(accounts: BrandAccount[]) {
 export function SocialPulsePage() {
   const registry = useSuspenseQuery(regQuery).data;
   const developersQuery = useQuery({ ...socialDevelopersQuery, retry: false });
-  const xFn = useServerFn(getXSocial);
+  const xFn = useServerFn(getXData);
   // The live bundle is metered and may be unavailable; the directory must still render without it.
   // The @CantonSignals record (the only tracked account), seen as the one-account bundle this page reads.
-  const xq = useQuery({ queryKey: ["x-social"], queryFn: () => xFn(), staleTime: 30 * 60_000, retry: false });
+  const xq = useQuery({ queryKey: ["x-data"], queryFn: () => xFn(), select: legacyBundle, staleTime: 30 * 60_000, retry: false });
   // The rotating directory sweep: posts read from registry companies we do not own, accumulated a
   // few accounts a day. Optional — the lane must still render when it is empty or unavailable.
   const sweepFn = useServerFn(getSocialSweep);

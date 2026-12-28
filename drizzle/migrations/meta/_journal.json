@@ -379,6 +379,13 @@
       "when": 1798471350112,
       "tag": "0053_admin_only_analytics_reads",
       "breakpoints": true
+    },
+    {
+      "idx": 54,
+      "version": "7",
+      "when": 1798479151572,
+      "tag": "0054_restore_public_analytics_reads",
+      "breakpoints": true
     }
   ]
 }

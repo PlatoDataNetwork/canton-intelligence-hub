@@ -1,13 +1,22 @@
-import { loadBotric, type BotricBundle } from "./botric.server";
+import { createClient } from "@supabase/supabase-js";
+import { loadBotric, readBotricForHost, type BotricBundle } from "./botric.server";
 import { isSnapshotUsable } from "./snapshot-age";
 
 const SOURCE = "botric";
 
-/* The table is closed to the public key and to signed-in accounts: only the server reads it. */
+/* Public reader: works on every host (including the external live domain) with the
+   publishable configuration; RLS allows read-only access to the saved snapshot. */
 async function readStoredSnapshot(): Promise<BotricBundle | null> {
-  if (!process.env["SUPABASE_SERVICE_ROLE_KEY"]) return null;
-  const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-  const { data, error } = await supabaseAdmin.from("analytics_snapshots").select("data").eq("source", SOURCE).maybeSingle();
+  const key = process.env["SUPABASE_PUBLISHABLE_KEY"] || import.meta.env["VITE_SUPABASE_PUBLISHABLE_KEY"];
+  const url = process.env["SUPABASE_URL"] || import.meta.env["VITE_SUPABASE_URL"];
+  if (!key || !url) return null;
+  const db = createClient(url, key, { auth: { persistSession: false }, global: { fetch: (input, init) => {
+    const headers = new Headers(init?.headers);
+    if (key.startsWith("sb_") && headers.get("Authorization") === `Bearer ${key}`) headers.delete("Authorization");
+    headers.set("apikey", key);
+    return fetch(input, { ...init, headers });
+  } } });
+  const { data, error } = await db.from("analytics_snapshots").select("data").eq("source", SOURCE).maybeSingle();
   if (error) { console.error("Analytics snapshot read failed", error.message); return null; }
   return (data?.data as unknown as BotricBundle) ?? null;
 }
@@ -53,7 +62,7 @@ export async function readAnalytics(): Promise<BotricBundle> {
   const stored = await readStoredSnapshot();
   if (stored && isSnapshotUsable(stored.fetchedAt, Date.now())) return stored;
   try {
-    const live = await loadBotric();
+    const live = await readBotricForHost();
     if (!live.errors.length) await saveSnapshot(live, null).catch((e) => console.error(String(e)));
     return live;
   } catch (error) {
@@ -64,8 +73,8 @@ export async function readAnalytics(): Promise<BotricBundle> {
 
 export const MANUAL_REFRESH_COOLDOWN_MS = 10 * 60_000;
 
-/* "Refresh now" from the administrator page: limited to one pull per cooldown window
-   (checked against the last attempt) so repeated clicks cannot hammer Botric. */
+/* "Refresh now" from the public page: limited to one pull per cooldown window
+   (checked against the last attempt) so visitors cannot hammer Botric. */
 export async function manualRefreshAnalytics(): Promise<{ ok: boolean; message: string; fetchedAt?: string }> {
   if (!process.env["SUPABASE_SERVICE_ROLE_KEY"]) return { ok: false, message: "Refreshing isn't available on this site yet." };
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");

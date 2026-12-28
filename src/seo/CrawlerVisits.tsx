@@ -1,5 +1,4 @@
 import { useQuery } from "@tanstack/react-query";
-import { adminFetch } from "@/admin/admin-fetch";
 import { engineOf } from "./crawler-match";
 
 type Stats = {
@@ -17,7 +16,7 @@ const when = (iso: string) => new Date(iso).toLocaleString("en-US", { month: "sh
 export function CrawlerVisits() {
   const q = useQuery({
     queryKey: ["geo", "visits"],
-    queryFn: async () => { const r = await adminFetch("/api/public/crawler-visits?days=30"); if (!r.ok) throw new Error(String(r.status)); return (await r.json()) as Stats; },
+    queryFn: async () => { const r = await fetch("/api/public/crawler-visits?days=30", { cache: "no-store" }); if (!r.ok) throw new Error(String(r.status)); return (await r.json()) as Stats; },
     staleTime: 60_000, retry: false,
   });
   const d = q.data;

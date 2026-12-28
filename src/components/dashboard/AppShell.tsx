@@ -5,8 +5,7 @@ import { AgentFab } from "@/agent/AgentFab";
 import TickerTape from "@/cip-protocol/TickerTape";
 import { ConstituentPricingOverlay } from "@/cip-protocol/ConstituentPricingOverlay";
 import { installBridge, startLegacy, goLegacy } from "./legacy-host";
-import { ADMIN_ICON, NAV_GROUPS, NAV_ICONS, isNativePath, navGroupsFor, navKey } from "./nav";
-import { useAdminAccess } from "@/admin/use-admin-access";
+import { NAV_GROUPS, NAV_ICONS, isNativePath, navKey } from "./nav";
 import "./dashboard.css";
 import "./terminal-frame.css";
 import EvidenceAtlas from '@/components/evidence-atlas/EvidenceAtlas';
@@ -36,7 +35,7 @@ function framePath(pathname: string, search: string) {
 }
 
 const NAV_LABELS = new Map(NAV_GROUPS.flatMap(([, items]) => items));
-const PAGE_HEADINGS: Record<string, string> = { "": "Canton Ecosystem Overview", backtest: "CIPX Basket Backtesting", "cipx-index": "CIPX Index", index: "CIPX Index", whitepapers: "Canton Network Whitepapers", research: "Canton Network Research", showcase: "Canton Company Showcase", calendar: "Canton Calendar", registry: "Canton Project Registry", rss: "RSS Feed", "company-intelligence": "IPX Data" };
+const PAGE_HEADINGS: Record<string, string> = { "": "Canton Ecosystem Overview", backtest: "CIPX Basket Backtesting", "cipx-index": "CIPX Index", index: "CIPX Index", whitepapers: "Canton Network Whitepapers", research: "Canton Network Research", showcase: "Canton Company Showcase", calendar: "Canton Calendar", registry: "Canton Project Registry", "analytics": "Analytics", "x-data": "X Data", rss: "RSS Feed", "company-intelligence": "IPX Data" };
 
 /** Fallback main heading for crawlers: shown only until the page renders its own H1. */
 function PageHeading({ pageKey }: { pageKey: string }) {
@@ -74,7 +73,6 @@ export function AppShell({ children }: { children: ReactNode }) {
   const [atlas, setAtlas] = useState<AtlasData | null>(null);
   const [collapsed, setCollapsed] = useState(false);
   const [closedGroups, setClosedGroups] = useState<Record<string, boolean>>({});
-  const admin = useAdminAccess().status === "admin";
   const [mobileOpen, setMobileOpen] = useState(false);
   const hostRef = useRef<HTMLDivElement>(null);
   const [legacyOn, setLegacyOn] = useState(!native);
@@ -160,7 +158,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         <div className="ci-side-scroll">
           {/* Phone/tablet drawer: the same Find box as the desktop sidebar. Language and theme live in the header. */}
           <div className="mobile-drawer-tools"><HeaderSearch sidebar /></div>
-          {navGroupsFor(admin).map(([group, items], gi) => {
+          {NAV_GROUPS.map(([group, items], gi) => {
             const isOpen = collapsed || !closedGroups[group];
             const hasActive = items.some(([key]) => active === key);
             const secId = `ci-sec-${gi}`;
@@ -180,8 +178,8 @@ export function AppShell({ children }: { children: ReactNode }) {
                           <span>{label}</span>
                         </button>
                       ) : (
-                        <a key={key} href={dashboardHref(key)} onClick={key === "admin" ? undefined : go(key)} title={label} className={`ci-nav${active === key ? " on" : ""}`} aria-current={active === key ? "page" : undefined}>
-                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" dangerouslySetInnerHTML={{ __html: NAV_ICONS[key] ?? ADMIN_ICON }} />
+                        <a key={key} href={dashboardHref(key)} onClick={go(key)} title={label} className={`ci-nav${active === key ? " on" : ""}`} aria-current={active === key ? "page" : undefined}>
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" dangerouslySetInnerHTML={{ __html: NAV_ICONS[key] ?? "" }} />
                           <span>{label}</span>
                         </a>
                       )

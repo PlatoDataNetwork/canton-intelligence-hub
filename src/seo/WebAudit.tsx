@@ -1,8 +1,14 @@
 import { useMemo, useState } from "react";
-import { useQuery } from "@tanstack/react-query";
-import { useServerFn } from "@tanstack/react-start";
-import { getWebAudit } from "./botric.functions";
-import { buildWebAudit, webAuditPagePath, type WebAuditIssue, type WebAuditModel } from "./web-audit-data";
+import {
+  filterWebAuditPages,
+  HOMEPAGE_GEO_AUDIT,
+  WEB_AUDIT,
+  webAuditCategories,
+  webAuditChecks,
+  webAuditIssues,
+  webAuditPagePath,
+  type WebAuditIssue,
+} from "./web-audit-data";
 import "./web-audit.css";
 
 const TABS = ["Overview", "Technical audit", "Priority fixes", "Page reports"] as const;
@@ -32,18 +38,18 @@ function download(name: string, body: string, type: string) {
   window.setTimeout(() => URL.revokeObjectURL(url), 30_000);
 }
 
-function exportPagesCsv(WEB_AUDIT: WebAuditModel["WEB_AUDIT"]) {
+function exportPagesCsv() {
   const q = (v: unknown) => `"${String(v ?? "").replaceAll('"', '""')}"`;
   const rows = [["URL", "Final URL", "HTTP status", "Score", "Grade", ...Object.keys(WEB_AUDIT.pages[0]?.scores ?? {})],
     ...WEB_AUDIT.pages.map((p) => [p.url, p.redirected_url, p.status, p.score, p.grade, ...Object.values(p.scores)])];
   download("canton-signals-web-audit-pages-2026-12-14.csv", rows.map((r) => r.map(q).join(",")).join("\n"), "text/csv;charset=utf-8");
 }
 
-function countByPage(issues: WebAuditIssue[]) {
+const issuesByPage = (() => {
   const m = new Map<string, number>();
-  for (const i of issues) for (const u of i.pages) m.set(u, (m.get(u) ?? 0) + 1);
+  for (const i of webAuditIssues) for (const u of i.pages) m.set(u, (m.get(u) ?? 0) + 1);
   return m;
-}
+})();
 
 const BOT_LABEL: Record<string, string> = {
   "OAI-SearchBot": "ChatGPT", "ChatGPT-User": "ChatGPT", GPTBot: "ChatGPT", "Claude-SearchBot": "Claude", "Claude-User": "Claude",
@@ -67,18 +73,7 @@ function IssueRow({ issue, n }: { issue: WebAuditIssue; n?: number }) {
   </details>;
 }
 
-/** The Audit tab: loads the imported report for administrators, then shows it. */
 export function WebAudit() {
-  const read = useServerFn(getWebAudit);
-  const q = useQuery({ queryKey: ["web-audit"], queryFn: () => read(), staleTime: Infinity });
-  const model = useMemo(() => (q.data ? buildWebAudit(q.data) : null), [q.data]);
-  if (model) return <WebAuditView model={model} />;
-  return q.error ? <p className="seo-mut" role="alert">The audit could not be loaded. Reload the page to try again.</p> : <p className="seo-mut" role="status">Loading audit…</p>;
-}
-
-function WebAuditView({ model }: { model: WebAuditModel }) {
-  const { WEB_AUDIT, HOMEPAGE_GEO_AUDIT, webAuditCategories, webAuditChecks, webAuditIssues, filterWebAuditPages } = model;
-  const issuesByPage = useMemo(() => countByPage(webAuditIssues), [webAuditIssues]);
   const [tab, setTab] = useState<Tab>("Overview");
   const [query, setQuery] = useState("");
   const [score, setScore] = useState("all");
@@ -92,8 +87,8 @@ function WebAuditView({ model }: { model: WebAuditModel }) {
   const ix = webAuditCategories.find((c) => c.key === "indexability");
   const ai = webAuditCategories.find((c) => c.key === "ai_readiness");
   const aiCrawlCat = webAuditCategories.find((c) => c.key === "ai_crawlability");
-  const pages = useMemo(() => filterWebAuditPages(query, score, sort), [filterWebAuditPages, query, score, sort]);
-  const lowest = useMemo(() => filterWebAuditPages("", "all", "score-asc").slice(0, 5), [filterWebAuditPages]);
+  const pages = useMemo(() => filterWebAuditPages(query, score, sort), [query, score, sort]);
+  const lowest = useMemo(() => filterWebAuditPages("", "all", "score-asc").slice(0, 5), []);
   const shownIssues = webAuditIssues.filter((i) => sev === "all" || i.priority === sev);
   const searchG = group(D.ai_access.search_bots), fetchG = group(D.ai_access.user_fetchers), trainG = group(D.ai_access.training_bots);
   const cloak = D.ai_access.cloaking;
@@ -130,7 +125,7 @@ function WebAuditView({ model }: { model: WebAuditModel }) {
     {tab === "Overview" && <>
       <section className="panel"><header><div><h3>Audit overview</h3></div><div className="meta">{run}
         <button type="button" className="path" onClick={() => download("canton-signals-web-audit-2026-12-14.json", JSON.stringify(WEB_AUDIT, null, 2), "application/json")}>Report JSON</button>
-        <button type="button" className="path" onClick={() => exportPagesCsv(WEB_AUDIT)}>Pages CSV</button></div></header>
+        <button type="button" className="path" onClick={exportPagesCsv}>Pages CSV</button></div></header>
         <div className="cols">
           <div><p className="lab">Site audit</p><Gauge value={S.avg_score} /><p className="dim">Excellent. Held at {S.cap.value} because of {S.cap.reason}. Fixing every scored item takes the site to {S.ladder.at(-1)?.score ?? 100}.</p></div>
           <div><p className="lab">Domain health</p><div className="kv">

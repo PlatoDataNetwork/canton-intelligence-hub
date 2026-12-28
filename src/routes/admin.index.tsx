@@ -1,7 +1,7 @@
-import { createFileRoute, Navigate } from "@tanstack/react-router";
-import { ADMIN_PAGES } from "@/admin/pages";
+import { createFileRoute, redirect } from "@tanstack/react-router";
 
-/** Shown only once an administrator is signed in: opens the first page of the menu. */
 export const Route = createFileRoute("/admin/")({
-  component: () => <Navigate to={ADMIN_PAGES[0].to} replace />,
+  beforeLoad: () => {
+    throw redirect({ href: "/", statusCode: 307 });
+  },
 });

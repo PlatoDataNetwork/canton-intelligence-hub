@@ -9,5 +9,5 @@ export function analyticsTabFromSlug(value?: string): AnalyticsTab {
 }
 /** Tabs that moved to another page; old shared links are redirected there. */
 export function analyticsMovedTab(value?: string) {
-  return value?.toLowerCase() === "video" ? ({ to: "/admin/x-data", search: { tab: "video" } } as const) : null;
+  return value?.toLowerCase() === "video" ? ({ to: "/x-data", search: { tab: "video" } } as const) : null;
 }

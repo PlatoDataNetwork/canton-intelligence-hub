@@ -2,7 +2,6 @@ import { act, cleanup, fireEvent, render, screen, within } from "@testing-librar
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { X_VIDEO_IDS } from "./x-video-data";
-vi.mock("@/admin/admin-fetch", () => ({ adminFetch: (path: string, init?: RequestInit) => fetch(path, init) }));
 const mocks = vi.hoisted(() => ({ load: vi.fn() }));
 vi.mock("./x-video-data", async (original) => ({ ...await original<typeof import("./x-video-data")>(), loadXWidgets: mocks.load }));
 import { XVideoResults } from "./XVideoResults";

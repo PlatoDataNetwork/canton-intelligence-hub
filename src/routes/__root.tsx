@@ -29,7 +29,6 @@ import { defaultCanonical, suppliesCanonical, isNotFoundPage, isNotFoundOrErrorP
 import { CompanyAnalyticsTracker } from "@/company-analytics/CompanyAnalyticsTracking";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/react";
-import { isAdminPath } from "@/admin/pages";
 
 function NotFoundComponent() {
   return (
@@ -129,15 +128,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     ],
     scripts: [
       { type: "application/ld+json", children: JSON.stringify(SITE_SCHEMA) },
-      // Visitor tracking stays out of the administrator area: its addresses and reset links are private.
-      ...(matches.some((m) => isAdminPath(m.pathname)) ? [] : [
       { defer: true, src: "https://zephyr.w3ai.io/analytics/tracker.js", "data-site-id": "wa_68d1fe5f92f7" },
       { async: true, src: "https://www.googletagmanager.com/gtm.js?id=GTM-KN58V8VP" },
       {
         children:
           "window.dataLayer = window.dataLayer || [];\nfunction gtag(){dataLayer.push(arguments);}\ngtag('js', new Date());",
       },
-      ]),
     ],
   }),
   shellComponent: RootShell,
@@ -192,7 +188,7 @@ function RootShell({ children }: { children: ReactNode }) {
       </head>
       <body>
         {children}
-        {!isAdminPath(pathname) && <><script type="text/javascript" data-testid="datamoon-bootstrap" dangerouslySetInnerHTML={{ __html: `(function(s, p, i, c, e) {
+        <script type="text/javascript" data-testid="datamoon-bootstrap" dangerouslySetInnerHTML={{ __html: `(function(s, p, i, c, e) {
     s[e] = s[e] || function() { (s[e].a = s[e].a || []).push(arguments); };
     s[e].l = 1 * new Date();
     var t = new Date().getTime();
@@ -203,7 +199,7 @@ function RootShell({ children }: { children: ReactNode }) {
         {/* Vercel Web Analytics. The dashboard toggle alone collects nothing on this
             framework -- the page has to load the script, which this does. */}
         <Analytics />
-        <ClientOnly><SpeedInsights /></ClientOnly></>}
+        <ClientOnly><SpeedInsights /></ClientOnly>
         <Scripts />
       </body>
     </html>
@@ -219,7 +215,7 @@ function RootComponent() {
   const dashboard = useMatches().some((match) => match.routeId === "/_dashboard");
   const isSite = !dashboard && (clean === "/videos" || clean.startsWith("/video/") || clean.startsWith("/blog/") || SITE_PATHS.has(clean) || clean.startsWith("/projects/") || clean.startsWith("/rewards/") || clean.startsWith("/signals-v2/"));
 
-  const bare = isAdminPath(clean) || clean === "/genesis" || clean === "/signal-wave" || clean === "/research-deck-preview" || clean === "/research-deck";
+  const bare = clean === "/genesis" || clean === "/signal-wave" || clean === "/research-deck-preview" || clean === "/research-deck";
   // rewards.canton.w3ai.io opens the in-app Rewards page.
   useEffect(() => {
     if (location.hostname.startsWith("rewards.") && clean === "/") location.replace("/rewards");

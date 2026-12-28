@@ -55,16 +55,6 @@ const securityHeadersMiddleware = createMiddleware().server(async ({ next, reque
   }
 });
 
-// A refused server function (401, 403 or a failure) must never be kept by a shared cache; the framework drops headers set before an error.
-const refusedCallMiddleware = createMiddleware().server(async ({ next, request }) => {
-  const result = await next();
-  const { response } = result;
-  if (response.status < 400 || !new URL(request.url).pathname.startsWith("/_serverFn/") || response.headers.has("cache-control")) return result;
-  const headers = new Headers(response.headers);
-  headers.set("Cache-Control", "private, no-store");
-  return { ...result, response: new Response(response.body, { status: response.status, statusText: response.statusText, headers }) };
-});
-
 // Records page reads by catalogued AI and search crawlers for the GEO tab. Everyone else passes straight through.
 const crawlerVisitMiddleware = createMiddleware().server(async ({ next, request }) => {
   const result = await next();
@@ -98,6 +88,6 @@ const attachAuth = createMiddleware({ type: "function" }).client(async ({ next }
 });
 
 export const startInstance = createStart(() => ({
-  requestMiddleware: [errorMiddleware, apiBoundaryMiddleware, csrfMiddleware, refusedCallMiddleware, crawlerVisitMiddleware, securityHeadersMiddleware],
+  requestMiddleware: [errorMiddleware, apiBoundaryMiddleware, csrfMiddleware, crawlerVisitMiddleware, securityHeadersMiddleware],
   functionMiddleware: [attachAuth],
 }));
