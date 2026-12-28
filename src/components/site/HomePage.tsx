@@ -60,6 +60,7 @@ export function HomePage({ video = false, videoSrc, videoShareUrl }: { video?: b
           </p>
           <div className="site-ctas">
             <a href="/overview" className="site-btn yellow" {...{ toolname: "explore_canton_intelligence", tooldescription: "Open the free Canton Signals Terminal to explore projects, signals, research and network data." }}>Explore the Terminal</a>
+            <Link to="/blog" search={{}} className="site-btn ghost">Read the blog</Link>
           </div>
           <p className="site-freshness">Homepage updated <time dateTime={HOME_MODIFIED}>December 6, 2026</time></p>
         </div>

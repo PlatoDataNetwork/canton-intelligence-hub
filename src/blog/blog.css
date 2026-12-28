@@ -46,3 +46,18 @@ html[data-theme=light] .bl-kicker,html[data-theme=light] .bl-topic{color:var(--s
 @media (max-width:560px){.bl-near{grid-template-columns:1fr;gap:22px}}
 /* In light mode the brand fill is near-black, so its label turns light. */
 html[data-theme=light] .bl-search button,html[data-theme=light] .bl-pages a[aria-current=page]{color:#fff}
+/* A post beside its You.com results. The panel's own styles read the dashboard tokens, so map them to the site's. */
+.bl-read{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,388px);max-width:1360px;margin:0 auto}
+.bl-read>.bl-article{width:100%}
+.bl-web{--line:var(--s-line);--line2:var(--s-line);--ink:var(--s-ink);--ink2:var(--s-ink2);--ink3:var(--s-ink2);--panel:var(--s-panel);--panel2:var(--s-panel);--blue2:var(--s-accent);position:sticky;top:77px;align-self:start;height:calc(100dvh - 77px);min-width:0;border-left:1px solid var(--s-line)}
+.bl-web .research-web-head h2{margin:0;font-size:18px;font-weight:600;line-height:1.3;letter-spacing:-.01em}
+.bl-web .research-web-result:hover strong{text-decoration:underline;text-underline-offset:3px}
+.bl-web .action-btn{min-height:44px;padding:0 16px;border:1px solid var(--s-line);border-radius:12px;background:var(--s-panel);color:inherit;font-size:14px;cursor:pointer}
+/* The Agent orb floats over the bottom right corner; keep Next clear of it. */
+.bl-web .research-web-pagination{padding-right:92px}
+.bl-web .research-web-pagination button{min-height:44px;border-radius:12px;padding:0 14px}
+@media (max-width:1100px){
+.bl-read{display:block}.bl-read>.bl-article{padding-bottom:0}
+.bl-web{position:static;height:auto;min-height:140px;max-width:760px;margin:48px auto 72px;padding:28px 24px 0;border-left:0}
+.bl-web .research-web-panel{height:auto}.bl-web .research-web-head{padding:0 0 16px}
+.bl-web .research-web-results{overflow:visible;padding:4px 0 16px}.bl-web .research-web-pagination{padding:14px 0}}

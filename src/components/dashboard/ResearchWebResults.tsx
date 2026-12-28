@@ -95,11 +95,14 @@ export type WebResultsProps = {
   onClose?: () => void;
   closeHref?: string;
   closeLabel?: string;
+  /** Panel heading; a page with nothing to close back to hides the close control. */
+  title?: string;
+  hideClose?: boolean;
   /** Wait this long before searching, so flicking between subjects sends nothing for the ones passed over. */
   delayMs?: number;
 };
 
-export function WebResults({ question, label, freshness, emptyText, onClose, closeHref, closeLabel, delayMs }: WebResultsProps) {
+export function WebResults({ question, label, freshness, emptyText, onClose, closeHref, closeLabel, title = "Web results", hideClose = false, delayMs }: WebResultsProps) {
   const shown = label ?? question;
   const cacheKey = freshness ? `${freshness}|${question}` : question;
   const [sources, setSources] = useState<Source[]>([]);
@@ -163,7 +166,7 @@ export function WebResults({ question, label, freshness, emptyText, onClose, clo
   return (
     <div className="research-web-panel">
       <header className="research-web-head">
-        {onClose ? (
+        {hideClose ? null : onClose ? (
           <button
             type="button"
             className="research-web-close"
@@ -187,7 +190,7 @@ export function WebResults({ question, label, freshness, emptyText, onClose, clo
           <Globe size={18} strokeWidth={1.8} aria-hidden="true" />
         </span>
         <div>
-          <h2>Web results</h2>
+          <h2>{title}</h2>
           <p role="status" title={shown}>
             {status}
           </p>

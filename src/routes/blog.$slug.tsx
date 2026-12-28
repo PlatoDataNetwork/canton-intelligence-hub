@@ -6,6 +6,7 @@ import { getBlogPost } from "@/blog/blog.functions";
 import { SHARE_SITE, SOCIAL_SITE } from "@/lib/share-meta";
 import { socialSummary, socialTags } from "@/lib/story-social-meta";
 import { stripFeedPrefix } from "@/lib/feed-stamp";
+import { BlogWebResults } from "@/blog/BlogWebResults";
 import "@/blog/blog.css";
 
 const back = (
@@ -73,6 +74,7 @@ function Post() {
   const d = Route.useLoaderData();
   return (
     <SiteLayout>
+      <div className="bl-read">
       <article className="bl bl-article">
         <nav className="bl-crumb" aria-label="Breadcrumb">
           <Link to="/blog" search={{}}>
@@ -114,6 +116,8 @@ function Post() {
           </section>
         )}
       </article>
+      <BlogWebResults key={d.item.id} title={d.item.title} />
+      </div>
     </SiteLayout>
   );
 }
