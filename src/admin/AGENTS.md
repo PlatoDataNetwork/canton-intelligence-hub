@@ -1,0 +1,6 @@
+- `/admin` holds pages for accounts with `public.has_role(user, 'admin')`; CRM membership does not count. Add a page with `src/routes/admin.<name>.tsx` and one line in `pages.ts`, so the menu stays one list.
+- The layout only decides what is shown. Every server function or API route behind an admin page reads through `adminCall` or `adminRoute` (`admin.server.ts`): no valid token 401, no role 403, check unavailable 503, always `private, no-store`. Data is never read before the check.
+- Hosts without the service role key (canton.w3ai.io) pass the caller's own token in the Authorization header to `ADMIN_UPSTREAM` only, where it is checked. Never put it in an address, log it, send it elsewhere or follow a redirect with it. Never add a protected address to the `vercel.json` rewrites.
+- Admin tables and functions stay closed to `anon` and `authenticated`: the public browser key could otherwise read them directly.
+- Admin pages use `ssr: false` and have no loader, because a loader would run before the sign-in check.
+- Visitor tracking and third-party scripts stay off `/admin` (`__root.tsx`); links into it are full page loads for the same reason. The reset page removes the link's token from the address before the sign-in client starts.

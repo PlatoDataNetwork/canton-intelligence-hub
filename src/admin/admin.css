@@ -1,0 +1,29 @@
+/* The administrator area reuses the dashboard's palette and page rules (.ci-dash, .ci-main, .ci-page) in its own frame. */
+html .ci-dash.adm{position:fixed;inset:0;display:flex;flex-direction:column;background:var(--bg)}
+.adm-top{flex:none;display:flex;align-items:center;gap:20px;min-height:53px;padding:0 24px;border-bottom:1px solid var(--line);background:var(--bg)}
+.adm-brand{display:inline-flex;align-items:center;flex:none;text-decoration:none}
+.adm-menu{display:flex;gap:4px;min-width:0;flex:1;overflow-x:auto;align-self:stretch;scrollbar-width:none}
+.adm-menu a{display:flex;align-items:center;flex:none;min-height:44px;padding:0 12px;border-bottom:2px solid transparent;color:var(--ink2);font-size:13px;text-decoration:none;white-space:nowrap}
+.adm-menu a:hover{color:var(--ink)}
+.adm-menu a[aria-current=page]{color:var(--ink);border-bottom-color:var(--lime)}
+.adm-account{display:flex;align-items:center;gap:12px;margin-left:auto;min-width:0}
+.adm-email{color:var(--ink2);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:240px}
+.ci-dash.adm .ci-main{position:relative;inset:auto;left:0!important;flex:1;min-height:0}
+.ci-dash.adm .ci-page{inset:0}
+.adm-gate{max-width:400px;margin:0 auto;padding:clamp(40px,12vh,120px) 20px 48px;color:var(--ink2)}
+.ci-dash.adm .adm-gate h1{margin:0 0 8px;color:var(--ink);font-size:30px!important;font-weight:700;line-height:1.2;overflow-wrap:normal}
+.adm-gate>p{margin:0 0 24px;overflow-wrap:anywhere}
+.adm-form{display:grid;gap:16px}
+.adm-form label{display:grid;gap:6px;color:var(--ink);font-size:13px}
+.adm-form input{height:44px;font-size:16px}
+.adm-form button[type=submit]{height:44px;margin-top:4px}
+.adm-form .adm-switch{justify-self:start;margin-top:-4px;padding-inline:0;color:var(--ink)}
+.adm-ok,.adm-err{margin:0;font-size:13px}
+.adm-ok{color:var(--ink)}
+.adm-err{color:var(--bad)}
+.adm-row{display:flex;gap:10px}
+@media(max-width:700px){
+  .adm-top{flex-wrap:wrap;gap:0 12px;padding:4px 16px 0}
+  .adm-menu{order:3;flex:1 0 100%}
+  .adm-account{min-height:44px;flex:1;justify-content:flex-end}
+}

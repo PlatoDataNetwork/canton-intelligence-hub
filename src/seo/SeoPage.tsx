@@ -23,7 +23,7 @@ const pct = (v: any, d = 1) => (typeof v === "number" ? `${(v * 100).toFixed(d)}
 const tone = (s: number) => (s >= 70 ? "good" : s >= 45 ? "warn" : "bad");
 const day = (s?: string) => (s ? new Date(s).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }) : "—");
 
-const analyticsRoute = getRouteApi("/_dashboard/analytics");
+const analyticsRoute = getRouteApi("/admin/analytics");
 
 function Card({ title, sub, children }: { title?: ReactNode; sub?: ReactNode; children: ReactNode }) {
   return <section className="seo-card">{title && <h3>{title}{sub && <small>{sub}</small>}</h3>}{children}</section>;
@@ -76,7 +76,7 @@ export function SeoPage() {
       {note && <p className="seo-refresh-note seo-sub" role="status">{note}</p>}
     </PageHeader>
     <nav className="seo-tabs" role="tablist" aria-label="Analytics views">
-      {TABS.map((t) => <Button variant="ghost" asChild key={t}><Link to="/analytics" search={(prev) => ({ ...prev, tab: analyticsTabSlug(t) })} resetScroll={false} id={`analytics-tab-${t.replaceAll(" ", "-")}`} role="tab" aria-selected={tab === t} aria-controls="analytics-content">{t}</Link></Button>)}
+      {TABS.map((t) => <Button variant="ghost" asChild key={t}><Link to="/admin/analytics" search={(prev) => ({ ...prev, tab: analyticsTabSlug(t) })} resetScroll={false} id={`analytics-tab-${t.replaceAll(" ", "-")}`} role="tab" aria-selected={tab === t} aria-controls="analytics-content">{t}</Link></Button>)}
     </nav>
     <div id="analytics-content" role="tabpanel" aria-labelledby={`analytics-tab-${tab.replaceAll(" ", "-")}`}>
     {tab === "Audit" ? <WebAudit /> : <>
@@ -315,7 +315,7 @@ function GA({ d }: { d: BotricBundle }) {
       <Card title="Sources"><table className="seo-t"><tbody>{(g.sources ?? []).map((s: any) => <tr key={s.sourceMedium}><td>{s.sourceMedium}</td><td className="r">{n(s.sessions)}</td></tr>)}</tbody></table></Card>
       <Card title="Events"><table className="seo-t"><tbody>{(g.events ?? []).map((e: any) => <tr key={e.eventName}><td>{e.eventName}</td><td className="r">{n(e.eventCount)}</td><td className="r seo-mut">{n(e.activeUsers)} users</td></tr>)}</tbody></table></Card>
     </div>
-    <p className="seo-mut"><Link to="/x-data" search={{ tab: "video" }} className="seo-moved-link">Video results are on X Data</Link></p>
+    <p className="seo-mut"><Link to="/admin/x-data" search={{ tab: "video" }} className="seo-moved-link">Video results are on X Data</Link></p>
   </div>;
 }
 

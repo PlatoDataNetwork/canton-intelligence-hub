@@ -4,13 +4,16 @@ export type PinnedPage = { path: string; label: string };
 export const PIN_STORAGE_KEY = "ci-pinned-pages";
 export const PINS_CHANGED = "ci:pins-changed";
 
+/** Pages that left the public site; an old pin to one is no longer shown. */
+const MOVED_TO_ADMIN = /^\/(?:analytics|x-data|network\/analytics|seo)(?:\/|$)/;
+
 export function readPinnedPages(): PinnedPage[] {
   if (typeof window === "undefined") return [];
   try {
     const raw = localStorage.getItem(PIN_STORAGE_KEY);
     const parsed: unknown = raw ? JSON.parse(raw) : [];
     return Array.isArray(parsed)
-      ? parsed.filter((p): p is PinnedPage => Boolean(p && typeof p.path === "string" && typeof p.label === "string"))
+      ? parsed.filter((p): p is PinnedPage => Boolean(p && typeof p.path === "string" && typeof p.label === "string") && !MOVED_TO_ADMIN.test(p.path))
       : [];
   } catch {
     return [];

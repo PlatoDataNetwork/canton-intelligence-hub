@@ -1,13 +1,9 @@
 import { describe, expect, it } from "vitest";
-import {
-  filterWebAuditPages,
-  HOMEPAGE_GEO_AUDIT,
-  WEB_AUDIT,
-  webAuditCategories,
-  webAuditChecks,
-  webAuditIssues,
-  webAuditPagePath,
-} from "./web-audit-data";
+import web from "./web-audit.json";
+import geo from "./web-audit-geo.json";
+import { buildWebAudit, webAuditPagePath } from "./web-audit-data";
+
+const { filterWebAuditPages, HOMEPAGE_GEO_AUDIT, WEB_AUDIT, webAuditCategories, webAuditChecks, webAuditIssues } = buildWebAudit({ web, geo });
 
 describe("imported Web Audit snapshot", () => {
   it("preserves the supplied December 14 report totals", () => {

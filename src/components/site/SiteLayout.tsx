@@ -14,6 +14,7 @@ import "@/agent/agent.css";
 import { useScrollMotion } from "@/components/site/useScrollMotion";
 import { Button } from "@/components/ui/button";
 import { MOBILE_HEADER_ACTIONS } from "@/components/mobile/mobile-navigation";
+import { AdminMenuEntry } from "@/admin/AdminMenuEntry";
 import { MENU_SECTIONS } from "@/components/site/menu-navigation";
 
 const HEADER_LINKS = [
@@ -102,6 +103,7 @@ export function SiteLayout({ children, initialVideo = false, onVideoClose, video
                   {section.links.map((l) => <a key={l.to} href={l.to} className={pathname === l.to ? "active" : undefined} aria-current={pathname === l.to ? "page" : undefined}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" dangerouslySetInnerHTML={{ __html: l.icon }} /><span>{l.label}</span></a>)}
                 </section>
               ))}
+              <AdminMenuEntry />
           </nav>
         </>
       )}

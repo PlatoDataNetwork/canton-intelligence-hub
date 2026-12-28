@@ -4,8 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { Activity, Eye, Heart, Link2, MessageCircle, Repeat2 } from "lucide-react";
 import { loadRegistryData, type Project } from "@/components/dashboard/registry-data";
-import { getXData } from "@/xdata/x-data.functions";
-import { legacyBundle } from "@/xdata/x-history";
+import { getXSocial } from "./x-social.functions";
 import { engagement } from "@/xdata/x-data";
 import { SocialAccountCard } from "./SocialAccountCard";
 import { POSTURES, PLATFORMS, attachLive, linkHosts, platformLabel, socialAccounts, type SocialProject } from "./social-pulse";
@@ -28,9 +27,9 @@ const toSocial = (p: Project): SocialProject => ({
  */
 export function CompanySocialPulse({ id }: { id: string }) {
   const reg = useQuery({ queryKey: ["registry-data"], queryFn: loadRegistryData, staleTime: 60 * 60_000 });
-  const xFn = useServerFn(getXData);
+  const xFn = useServerFn(getXSocial);
   // The @CantonSignals record (the only tracked account), seen as the one-account bundle this page reads.
-  const xq = useQuery({ queryKey: ["x-data"], queryFn: () => xFn(), select: legacyBundle, staleTime: 30 * 60_000, retry: false });
+  const xq = useQuery({ queryKey: ["x-social"], queryFn: () => xFn(), staleTime: 30 * 60_000, retry: false });
 
   const built = useMemo(() => {
     const projects = (reg.data?.projects ?? []).map(toSocial);

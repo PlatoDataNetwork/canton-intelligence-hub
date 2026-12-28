@@ -3,7 +3,7 @@ import { ANALYTICS_TABS, analyticsMovedTab, analyticsSearchSchema, analyticsTabF
 
 describe("shareable Analytics tabs", () => {
   it.each(ANALYTICS_TABS)("restores %s from its shareable URL", (tab) => {
-    const url = new URL(`https://canton.w3ai.io/analytics?tab=${analyticsTabSlug(tab)}`);
+    const url = new URL(`https://canton.w3ai.io/admin/analytics?tab=${analyticsTabSlug(tab)}`);
     const search = analyticsSearchSchema.parse(Object.fromEntries(url.searchParams));
     expect(analyticsTabFromSlug(search.tab)).toBe(tab);
   });
@@ -15,8 +15,8 @@ describe("shareable Analytics tabs", () => {
   });
   it("no longer lists Video, and sends its old link to X Data", () => {
     expect(ANALYTICS_TABS).not.toContain("Video");
-    expect(analyticsMovedTab("video")).toEqual({ to: "/x-data", search: { tab: "video" } });
-    expect(analyticsMovedTab("Video")).toEqual({ to: "/x-data", search: { tab: "video" } });
+    expect(analyticsMovedTab("video")).toEqual({ to: "/admin/x-data", search: { tab: "video" } });
+    expect(analyticsMovedTab("Video")).toEqual({ to: "/admin/x-data", search: { tab: "video" } });
     expect(analyticsMovedTab("geo")).toBeNull();
     expect(analyticsMovedTab(undefined)).toBeNull();
   });

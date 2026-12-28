@@ -40,7 +40,8 @@ export const API_ROUTE_METHODS = [
   {
     "path": "/api/public/botric-proxy",
     "methods": [
-      "GET"
+      "GET",
+      "POST"
     ]
   },
   {
@@ -539,12 +540,17 @@ export const API_ROUTE_METHODS = [
   {
     "path": "/api/public/x-data",
     "methods": [
-      "OPTIONS",
       "GET"
     ]
   },
   {
     "path": "/api/public/x-oauth",
+    "methods": [
+      "GET"
+    ]
+  },
+  {
+    "path": "/api/public/x-social",
     "methods": [
       "GET"
     ]

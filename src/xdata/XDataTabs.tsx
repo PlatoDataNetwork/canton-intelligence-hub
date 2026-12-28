@@ -7,15 +7,15 @@ import { X_DATA_TABS, xDataTabFromSlug, type XDataTab } from "./x-data-tabs";
 import "@/seo/seo.css";
 import "./x-data-tabs.css";
 
-const route = getRouteApi("/_dashboard/x-data");
+const route = getRouteApi("/admin/x-data");
 
 function XDataTabs({ tab }: { tab: XDataTab }) {
   return <div className="xd-tabs-wrap"><nav className="seo-tabs" role="tablist" aria-label="X Data views">
-    {X_DATA_TABS.map((t) => <Button variant="ghost" asChild key={t.slug}><Link to="/x-data" search={t.slug === "posts" ? {} : { tab: t.slug }} resetScroll={false} id={`x-data-tab-${t.slug}`} role="tab" aria-selected={tab === t.slug}>{t.label}</Link></Button>)}
+    {X_DATA_TABS.map((t) => <Button variant="ghost" asChild key={t.slug}><Link to="/admin/x-data" search={t.slug === "posts" ? {} : { tab: t.slug }} resetScroll={false} id={`x-data-tab-${t.slug}`} role="tab" aria-selected={tab === t.slug}>{t.label}</Link></Button>)}
   </nav></div>;
 }
 
-/** /x-data: Posts (the account dashboard) or Video; each view reads its own data only when open. */
+/** /admin/x-data: Posts (the account dashboard) or Video; each view reads its own data only when open. */
 export function XDataTabsPage() {
   const tab = xDataTabFromSlug(route.useSearch().tab);
   const tabs = <XDataTabs tab={tab} />;

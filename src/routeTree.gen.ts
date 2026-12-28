@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as DashboardRouteImport } from './routes/_dashboard'
 import { Route as AboutRouteImport } from './routes/about'
+import { Route as AdminRouteImport } from './routes/admin'
 import { Route as AskRouteImport } from './routes/ask'
 import { Route as CommunityRouteImport } from './routes/community'
 import { Route as DeepdiveRouteImport } from './routes/deepdive'
@@ -42,7 +43,6 @@ import { Route as Char91DotwellKnownChar93OauthProtectedResourceRouteImport } fr
 import { Route as DashboardSplatRouteImport } from './routes/_dashboard.$'
 import { Route as DashboardAdoptionRouteImport } from './routes/_dashboard.adoption'
 import { Route as DashboardAnalystRouteImport } from './routes/_dashboard.analyst'
-import { Route as DashboardAnalyticsRouteImport } from './routes/_dashboard.analytics'
 import { Route as DashboardApiRouteImport } from './routes/_dashboard.api'
 import { Route as DashboardApiDocsRouteImport } from './routes/_dashboard.api-docs'
 import { Route as DashboardBacktestRouteImport } from './routes/_dashboard.backtest'
@@ -79,7 +79,10 @@ import { Route as DashboardSocialRouteImport } from './routes/_dashboard.social'
 import { Route as DashboardUniverseRouteImport } from './routes/_dashboard.universe'
 import { Route as DashboardValidatorsRouteImport } from './routes/_dashboard.validators'
 import { Route as DashboardWikiRouteImport } from './routes/_dashboard.wiki'
-import { Route as DashboardXDataRouteImport } from './routes/_dashboard.x-data'
+import { Route as AdminIndexRouteImport } from './routes/admin.index'
+import { Route as AdminAnalyticsRouteImport } from './routes/admin.analytics'
+import { Route as AdminXDataRouteImport } from './routes/admin.x-data'
+import { Route as AdminResetPasswordRouteImport } from './routes/admin_.reset-password'
 import { Route as ApiAgentRouteImport } from './routes/api/agent'
 import { Route as AppIndexRouteImport } from './routes/app.index'
 import { Route as AppSplatRouteImport } from './routes/app.$'
@@ -105,7 +108,6 @@ import { Route as DashboardDevelopersDevIdRouteImport } from './routes/_dashboar
 import { Route as DashboardIntelligenceIndexRouteImport } from './routes/_dashboard.intelligence.index'
 import { Route as DashboardIntelligenceSlugRouteImport } from './routes/_dashboard.intelligence.$slug'
 import { Route as DashboardNetworkIndexRouteImport } from './routes/_dashboard.network.index'
-import { Route as DashboardNetworkAnalyticsRouteImport } from './routes/_dashboard.network.analytics'
 import { Route as DashboardResearchIndexRouteImport } from './routes/_dashboard.research.index'
 import { Route as DashboardShowcaseIndexRouteImport } from './routes/_dashboard.showcase.index'
 import { Route as DashboardSignalsV2IndexRouteImport } from './routes/_dashboard.signals-v2.index'
@@ -166,6 +168,7 @@ import { Route as ApiPublicValidatorNetworkRouteImport } from './routes/api/publ
 import { Route as ApiPublicWhitepaperPdfRouteImport } from './routes/api/public/whitepaper-pdf'
 import { Route as ApiPublicXDataRouteImport } from './routes/api/public/x-data'
 import { Route as ApiPublicXOauthRouteImport } from './routes/api/public/x-oauth'
+import { Route as ApiPublicXSocialRouteImport } from './routes/api/public/x-social'
 import { Route as ApiPublicXVideoResultsRouteImport } from './routes/api/public/x-video-results'
 import { Route as DashboardCrmCampaignsIdRouteImport } from './routes/_dashboard.crm.campaigns_.$id'
 import { Route as DashboardCrmContactsLoginRouteImport } from './routes/_dashboard.crm.contacts.$login'
@@ -219,6 +222,11 @@ const DashboardRoute = DashboardRouteImport.update({
 const AboutRoute = AboutRouteImport.update({
   id: '/about',
   path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminRoute = AdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AskRoute = AskRouteImport.update({
@@ -371,11 +379,6 @@ const DashboardAdoptionRoute = DashboardAdoptionRouteImport.update({
 const DashboardAnalystRoute = DashboardAnalystRouteImport.update({
   id: '/analyst',
   path: '/analyst',
-  getParentRoute: () => DashboardRoute,
-} as any)
-const DashboardAnalyticsRoute = DashboardAnalyticsRouteImport.update({
-  id: '/analytics',
-  path: '/analytics',
   getParentRoute: () => DashboardRoute,
 } as any)
 const DashboardApiRoute = DashboardApiRouteImport.update({
@@ -562,10 +565,25 @@ const DashboardWikiRoute = DashboardWikiRouteImport.update({
   path: '/wiki',
   getParentRoute: () => DashboardRoute,
 } as any)
-const DashboardXDataRoute = DashboardXDataRouteImport.update({
+const AdminIndexRoute = AdminIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminAnalyticsRoute = AdminAnalyticsRouteImport.update({
+  id: '/analytics',
+  path: '/analytics',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminXDataRoute = AdminXDataRouteImport.update({
   id: '/x-data',
   path: '/x-data',
-  getParentRoute: () => DashboardRoute,
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminResetPasswordRoute = AdminResetPasswordRouteImport.update({
+  id: '/admin_/reset-password',
+  path: '/admin/reset-password',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const ApiAgentRoute = ApiAgentRouteImport.update({
   id: '/api/agent',
@@ -698,12 +716,6 @@ const DashboardNetworkIndexRoute = DashboardNetworkIndexRouteImport.update({
   path: '/network/',
   getParentRoute: () => DashboardRoute,
 } as any)
-const DashboardNetworkAnalyticsRoute =
-  DashboardNetworkAnalyticsRouteImport.update({
-    id: '/network/analytics',
-    path: '/network/analytics',
-    getParentRoute: () => DashboardRoute,
-  } as any)
 const DashboardResearchIndexRoute = DashboardResearchIndexRouteImport.update({
   id: '/research/',
   path: '/research/',
@@ -1014,6 +1026,11 @@ const ApiPublicXOauthRoute = ApiPublicXOauthRouteImport.update({
   path: '/api/public/x-oauth',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicXSocialRoute = ApiPublicXSocialRouteImport.update({
+  id: '/api/public/x-social',
+  path: '/api/public/x-social',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicXVideoResultsRoute = ApiPublicXVideoResultsRouteImport.update({
   id: '/api/public/x-video-results',
   path: '/api/public/x-video-results',
@@ -1240,6 +1257,7 @@ const ApiPublicV2SignalsDownloadFormatRoute =
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/admin': typeof AdminRouteWithChildren
   '/ask': typeof AskRoute
   '/community': typeof CommunityRoute
   '/deepdive': typeof DeepdiveRoute
@@ -1269,7 +1287,6 @@ export interface FileRoutesByFullPath {
   '/$': typeof DashboardSplatRoute
   '/adoption': typeof DashboardAdoptionRoute
   '/analyst': typeof DashboardAnalystRoute
-  '/analytics': typeof DashboardAnalyticsRoute
   '/api': typeof DashboardApiRoute
   '/api-docs': typeof DashboardApiDocsRoute
   '/backtest': typeof DashboardBacktestRoute
@@ -1307,7 +1324,9 @@ export interface FileRoutesByFullPath {
   '/universe': typeof DashboardUniverseRoute
   '/validators': typeof DashboardValidatorsRoute
   '/wiki': typeof DashboardWikiRoute
-  '/x-data': typeof DashboardXDataRoute
+  '/admin/analytics': typeof AdminAnalyticsRoute
+  '/admin/x-data': typeof AdminXDataRoute
+  '/admin/reset-password': typeof AdminResetPasswordRoute
   '/api/agent': typeof ApiAgentRoute
   '/app/$': typeof AppSplatRoute
   '/blog/$slug': typeof BlogSlugRoute
@@ -1316,6 +1335,7 @@ export interface FileRoutesByFullPath {
   '/rewards/$programId': typeof RewardsProgramIdRoute
   '/rewards/submit': typeof RewardsSubmitRoute
   '/video/$videoId': typeof VideoVideoIdRoute
+  '/admin/': typeof AdminIndexRoute
   '/app/': typeof AppIndexRoute
   '/blog/': typeof BlogIndexRoute
   '/projects/': typeof ProjectsIndexRoute
@@ -1328,7 +1348,6 @@ export interface FileRoutesByFullPath {
   '/crm/tasks': typeof DashboardCrmTasksRoute
   '/developers/$devId': typeof DashboardDevelopersDevIdRoute
   '/intelligence/$slug': typeof DashboardIntelligenceSlugRoute
-  '/network/analytics': typeof DashboardNetworkAnalyticsRoute
   '/signals-v2/$slug': typeof DashboardSignalsV2SlugRoute
   '/signals/$slug': typeof DashboardSignalsSlugRoute
   '/api/public/agents': typeof ApiPublicAgentsRoute
@@ -1382,6 +1401,7 @@ export interface FileRoutesByFullPath {
   '/api/public/whitepaper-pdf': typeof ApiPublicWhitepaperPdfRoute
   '/api/public/x-data': typeof ApiPublicXDataRoute
   '/api/public/x-oauth': typeof ApiPublicXOauthRoute
+  '/api/public/x-social': typeof ApiPublicXSocialRoute
   '/api/public/x-video-results': typeof ApiPublicXVideoResultsRoute
   '/cip-media/': typeof DashboardCipMediaIndexRoute
   '/crm/': typeof DashboardCrmIndexRoute
@@ -1466,7 +1486,6 @@ export interface FileRoutesByTo {
   '/$': typeof DashboardSplatRoute
   '/adoption': typeof DashboardAdoptionRoute
   '/analyst': typeof DashboardAnalystRoute
-  '/analytics': typeof DashboardAnalyticsRoute
   '/api': typeof DashboardApiRoute
   '/api-docs': typeof DashboardApiDocsRoute
   '/backtest': typeof DashboardBacktestRoute
@@ -1503,7 +1522,9 @@ export interface FileRoutesByTo {
   '/universe': typeof DashboardUniverseRoute
   '/validators': typeof DashboardValidatorsRoute
   '/wiki': typeof DashboardWikiRoute
-  '/x-data': typeof DashboardXDataRoute
+  '/admin/analytics': typeof AdminAnalyticsRoute
+  '/admin/x-data': typeof AdminXDataRoute
+  '/admin/reset-password': typeof AdminResetPasswordRoute
   '/api/agent': typeof ApiAgentRoute
   '/app/$': typeof AppSplatRoute
   '/blog/$slug': typeof BlogSlugRoute
@@ -1512,6 +1533,7 @@ export interface FileRoutesByTo {
   '/rewards/$programId': typeof RewardsProgramIdRoute
   '/rewards/submit': typeof RewardsSubmitRoute
   '/video/$videoId': typeof VideoVideoIdRoute
+  '/admin': typeof AdminIndexRoute
   '/app': typeof AppIndexRoute
   '/blog': typeof BlogIndexRoute
   '/projects': typeof ProjectsIndexRoute
@@ -1524,7 +1546,6 @@ export interface FileRoutesByTo {
   '/crm/tasks': typeof DashboardCrmTasksRoute
   '/developers/$devId': typeof DashboardDevelopersDevIdRoute
   '/intelligence/$slug': typeof DashboardIntelligenceSlugRoute
-  '/network/analytics': typeof DashboardNetworkAnalyticsRoute
   '/signals-v2/$slug': typeof DashboardSignalsV2SlugRoute
   '/signals/$slug': typeof DashboardSignalsSlugRoute
   '/api/public/agents': typeof ApiPublicAgentsRoute
@@ -1578,6 +1599,7 @@ export interface FileRoutesByTo {
   '/api/public/whitepaper-pdf': typeof ApiPublicWhitepaperPdfRoute
   '/api/public/x-data': typeof ApiPublicXDataRoute
   '/api/public/x-oauth': typeof ApiPublicXOauthRoute
+  '/api/public/x-social': typeof ApiPublicXSocialRoute
   '/api/public/x-video-results': typeof ApiPublicXVideoResultsRoute
   '/cip-media': typeof DashboardCipMediaIndexRoute
   '/crm': typeof DashboardCrmIndexRoute
@@ -1636,6 +1658,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/_dashboard': typeof DashboardRouteWithChildren
   '/about': typeof AboutRoute
+  '/admin': typeof AdminRouteWithChildren
   '/ask': typeof AskRoute
   '/community': typeof CommunityRoute
   '/deepdive': typeof DeepdiveRoute
@@ -1665,7 +1688,6 @@ export interface FileRoutesById {
   '/_dashboard/$': typeof DashboardSplatRoute
   '/_dashboard/adoption': typeof DashboardAdoptionRoute
   '/_dashboard/analyst': typeof DashboardAnalystRoute
-  '/_dashboard/analytics': typeof DashboardAnalyticsRoute
   '/_dashboard/api': typeof DashboardApiRoute
   '/_dashboard/api-docs': typeof DashboardApiDocsRoute
   '/_dashboard/backtest': typeof DashboardBacktestRoute
@@ -1703,7 +1725,9 @@ export interface FileRoutesById {
   '/_dashboard/universe': typeof DashboardUniverseRoute
   '/_dashboard/validators': typeof DashboardValidatorsRoute
   '/_dashboard/wiki': typeof DashboardWikiRoute
-  '/_dashboard/x-data': typeof DashboardXDataRoute
+  '/admin/analytics': typeof AdminAnalyticsRoute
+  '/admin/x-data': typeof AdminXDataRoute
+  '/admin_/reset-password': typeof AdminResetPasswordRoute
   '/api/agent': typeof ApiAgentRoute
   '/app/$': typeof AppSplatRoute
   '/blog/$slug': typeof BlogSlugRoute
@@ -1712,6 +1736,7 @@ export interface FileRoutesById {
   '/rewards/$programId': typeof RewardsProgramIdRoute
   '/rewards/submit': typeof RewardsSubmitRoute
   '/video_/$videoId': typeof VideoVideoIdRoute
+  '/admin/': typeof AdminIndexRoute
   '/app/': typeof AppIndexRoute
   '/blog/': typeof BlogIndexRoute
   '/projects/': typeof ProjectsIndexRoute
@@ -1724,7 +1749,6 @@ export interface FileRoutesById {
   '/_dashboard/crm/tasks': typeof DashboardCrmTasksRoute
   '/_dashboard/developers/$devId': typeof DashboardDevelopersDevIdRoute
   '/_dashboard/intelligence/$slug': typeof DashboardIntelligenceSlugRoute
-  '/_dashboard/network/analytics': typeof DashboardNetworkAnalyticsRoute
   '/_dashboard/signals-v2/$slug': typeof DashboardSignalsV2SlugRoute
   '/_dashboard/signals/$slug': typeof DashboardSignalsSlugRoute
   '/api/public/agents': typeof ApiPublicAgentsRoute
@@ -1778,6 +1802,7 @@ export interface FileRoutesById {
   '/api/public/whitepaper-pdf': typeof ApiPublicWhitepaperPdfRoute
   '/api/public/x-data': typeof ApiPublicXDataRoute
   '/api/public/x-oauth': typeof ApiPublicXOauthRoute
+  '/api/public/x-social': typeof ApiPublicXSocialRoute
   '/api/public/x-video-results': typeof ApiPublicXVideoResultsRoute
   '/_dashboard/cip-media/': typeof DashboardCipMediaIndexRoute
   '/_dashboard/crm/': typeof DashboardCrmIndexRoute
@@ -1836,6 +1861,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/about'
+    | '/admin'
     | '/ask'
     | '/community'
     | '/deepdive'
@@ -1865,7 +1891,6 @@ export interface FileRouteTypes {
     | '/$'
     | '/adoption'
     | '/analyst'
-    | '/analytics'
     | '/api'
     | '/api-docs'
     | '/backtest'
@@ -1903,7 +1928,9 @@ export interface FileRouteTypes {
     | '/universe'
     | '/validators'
     | '/wiki'
-    | '/x-data'
+    | '/admin/analytics'
+    | '/admin/x-data'
+    | '/admin/reset-password'
     | '/api/agent'
     | '/app/$'
     | '/blog/$slug'
@@ -1912,6 +1939,7 @@ export interface FileRouteTypes {
     | '/rewards/$programId'
     | '/rewards/submit'
     | '/video/$videoId'
+    | '/admin/'
     | '/app/'
     | '/blog/'
     | '/projects/'
@@ -1924,7 +1952,6 @@ export interface FileRouteTypes {
     | '/crm/tasks'
     | '/developers/$devId'
     | '/intelligence/$slug'
-    | '/network/analytics'
     | '/signals-v2/$slug'
     | '/signals/$slug'
     | '/api/public/agents'
@@ -1978,6 +2005,7 @@ export interface FileRouteTypes {
     | '/api/public/whitepaper-pdf'
     | '/api/public/x-data'
     | '/api/public/x-oauth'
+    | '/api/public/x-social'
     | '/api/public/x-video-results'
     | '/cip-media/'
     | '/crm/'
@@ -2062,7 +2090,6 @@ export interface FileRouteTypes {
     | '/$'
     | '/adoption'
     | '/analyst'
-    | '/analytics'
     | '/api'
     | '/api-docs'
     | '/backtest'
@@ -2099,7 +2126,9 @@ export interface FileRouteTypes {
     | '/universe'
     | '/validators'
     | '/wiki'
-    | '/x-data'
+    | '/admin/analytics'
+    | '/admin/x-data'
+    | '/admin/reset-password'
     | '/api/agent'
     | '/app/$'
     | '/blog/$slug'
@@ -2108,6 +2137,7 @@ export interface FileRouteTypes {
     | '/rewards/$programId'
     | '/rewards/submit'
     | '/video/$videoId'
+    | '/admin'
     | '/app'
     | '/blog'
     | '/projects'
@@ -2120,7 +2150,6 @@ export interface FileRouteTypes {
     | '/crm/tasks'
     | '/developers/$devId'
     | '/intelligence/$slug'
-    | '/network/analytics'
     | '/signals-v2/$slug'
     | '/signals/$slug'
     | '/api/public/agents'
@@ -2174,6 +2203,7 @@ export interface FileRouteTypes {
     | '/api/public/whitepaper-pdf'
     | '/api/public/x-data'
     | '/api/public/x-oauth'
+    | '/api/public/x-social'
     | '/api/public/x-video-results'
     | '/cip-media'
     | '/crm'
@@ -2231,6 +2261,7 @@ export interface FileRouteTypes {
     | '/'
     | '/_dashboard'
     | '/about'
+    | '/admin'
     | '/ask'
     | '/community'
     | '/deepdive'
@@ -2260,7 +2291,6 @@ export interface FileRouteTypes {
     | '/_dashboard/$'
     | '/_dashboard/adoption'
     | '/_dashboard/analyst'
-    | '/_dashboard/analytics'
     | '/_dashboard/api'
     | '/_dashboard/api-docs'
     | '/_dashboard/backtest'
@@ -2298,7 +2328,9 @@ export interface FileRouteTypes {
     | '/_dashboard/universe'
     | '/_dashboard/validators'
     | '/_dashboard/wiki'
-    | '/_dashboard/x-data'
+    | '/admin/analytics'
+    | '/admin/x-data'
+    | '/admin_/reset-password'
     | '/api/agent'
     | '/app/$'
     | '/blog/$slug'
@@ -2307,6 +2339,7 @@ export interface FileRouteTypes {
     | '/rewards/$programId'
     | '/rewards/submit'
     | '/video_/$videoId'
+    | '/admin/'
     | '/app/'
     | '/blog/'
     | '/projects/'
@@ -2319,7 +2352,6 @@ export interface FileRouteTypes {
     | '/_dashboard/crm/tasks'
     | '/_dashboard/developers/$devId'
     | '/_dashboard/intelligence/$slug'
-    | '/_dashboard/network/analytics'
     | '/_dashboard/signals-v2/$slug'
     | '/_dashboard/signals/$slug'
     | '/api/public/agents'
@@ -2373,6 +2405,7 @@ export interface FileRouteTypes {
     | '/api/public/whitepaper-pdf'
     | '/api/public/x-data'
     | '/api/public/x-oauth'
+    | '/api/public/x-social'
     | '/api/public/x-video-results'
     | '/_dashboard/cip-media/'
     | '/_dashboard/crm/'
@@ -2431,6 +2464,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   DashboardRoute: typeof DashboardRouteWithChildren
   AboutRoute: typeof AboutRoute
+  AdminRoute: typeof AdminRouteWithChildren
   AskRoute: typeof AskRoute
   CommunityRoute: typeof CommunityRoute
   DeepdiveRoute: typeof DeepdiveRoute
@@ -2457,6 +2491,7 @@ export interface RootRouteChildren {
   VideoRoute: typeof VideoRoute
   VideosRoute: typeof VideosRoute
   Char91DotwellKnownChar93OauthProtectedResourceRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
+  AdminResetPasswordRoute: typeof AdminResetPasswordRoute
   ApiAgentRoute: typeof ApiAgentRoute
   AppSplatRoute: typeof AppSplatRoute
   BlogSlugRoute: typeof BlogSlugRoute
@@ -2517,6 +2552,7 @@ export interface RootRouteChildren {
   ApiPublicWhitepaperPdfRoute: typeof ApiPublicWhitepaperPdfRoute
   ApiPublicXDataRoute: typeof ApiPublicXDataRoute
   ApiPublicXOauthRoute: typeof ApiPublicXOauthRoute
+  ApiPublicXSocialRoute: typeof ApiPublicXSocialRoute
   ApiPublicXVideoResultsRoute: typeof ApiPublicXVideoResultsRoute
   ApiPublicIndexRoute: typeof ApiPublicIndexRoute
   ApiPublicIntelCollectRoute: typeof ApiPublicIntelCollectRoute
@@ -2577,6 +2613,13 @@ declare module '@tanstack/react-router' {
       path: '/about'
       fullPath: '/about'
       preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/ask': {
@@ -2787,13 +2830,6 @@ declare module '@tanstack/react-router' {
       path: '/analyst'
       fullPath: '/analyst'
       preLoaderRoute: typeof DashboardAnalystRouteImport
-      parentRoute: typeof DashboardRoute
-    }
-    '/_dashboard/analytics': {
-      id: '/_dashboard/analytics'
-      path: '/analytics'
-      fullPath: '/analytics'
-      preLoaderRoute: typeof DashboardAnalyticsRouteImport
       parentRoute: typeof DashboardRoute
     }
     '/_dashboard/api': {
@@ -3048,12 +3084,33 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardWikiRouteImport
       parentRoute: typeof DashboardRoute
     }
-    '/_dashboard/x-data': {
-      id: '/_dashboard/x-data'
+    '/admin/': {
+      id: '/admin/'
+      path: '/'
+      fullPath: '/admin/'
+      preLoaderRoute: typeof AdminIndexRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/analytics': {
+      id: '/admin/analytics'
+      path: '/analytics'
+      fullPath: '/admin/analytics'
+      preLoaderRoute: typeof AdminAnalyticsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/x-data': {
+      id: '/admin/x-data'
       path: '/x-data'
-      fullPath: '/x-data'
-      preLoaderRoute: typeof DashboardXDataRouteImport
-      parentRoute: typeof DashboardRoute
+      fullPath: '/admin/x-data'
+      preLoaderRoute: typeof AdminXDataRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin_/reset-password': {
+      id: '/admin_/reset-password'
+      path: '/admin/reset-password'
+      fullPath: '/admin/reset-password'
+      preLoaderRoute: typeof AdminResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/api/agent': {
       id: '/api/agent'
@@ -3228,13 +3285,6 @@ declare module '@tanstack/react-router' {
       path: '/network'
       fullPath: '/network/'
       preLoaderRoute: typeof DashboardNetworkIndexRouteImport
-      parentRoute: typeof DashboardRoute
-    }
-    '/_dashboard/network/analytics': {
-      id: '/_dashboard/network/analytics'
-      path: '/network/analytics'
-      fullPath: '/network/analytics'
-      preLoaderRoute: typeof DashboardNetworkAnalyticsRouteImport
       parentRoute: typeof DashboardRoute
     }
     '/_dashboard/research/': {
@@ -3657,6 +3707,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicXOauthRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/x-social': {
+      id: '/api/public/x-social'
+      path: '/api/public/x-social'
+      fullPath: '/api/public/x-social'
+      preLoaderRoute: typeof ApiPublicXSocialRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/x-video-results': {
       id: '/api/public/x-video-results'
       path: '/api/public/x-video-results'
@@ -3968,7 +4025,6 @@ interface DashboardRouteChildren {
   DashboardSplatRoute: typeof DashboardSplatRoute
   DashboardAdoptionRoute: typeof DashboardAdoptionRoute
   DashboardAnalystRoute: typeof DashboardAnalystRoute
-  DashboardAnalyticsRoute: typeof DashboardAnalyticsRoute
   DashboardApiRoute: typeof DashboardApiRoute
   DashboardApiDocsRoute: typeof DashboardApiDocsRoute
   DashboardBacktestRoute: typeof DashboardBacktestRoute
@@ -4006,13 +4062,11 @@ interface DashboardRouteChildren {
   DashboardUniverseRoute: typeof DashboardUniverseRoute
   DashboardValidatorsRoute: typeof DashboardValidatorsRoute
   DashboardWikiRoute: typeof DashboardWikiRoute
-  DashboardXDataRoute: typeof DashboardXDataRoute
   DashboardApiDocumentationRoute: typeof DashboardApiDocumentationRoute
   DashboardAssetIdRoute: typeof DashboardAssetIdRoute
   DashboardCipMediaChannelRoute: typeof DashboardCipMediaChannelRoute
   DashboardDevelopersDevIdRoute: typeof DashboardDevelopersDevIdRoute
   DashboardIntelligenceSlugRoute: typeof DashboardIntelligenceSlugRoute
-  DashboardNetworkAnalyticsRoute: typeof DashboardNetworkAnalyticsRoute
   DashboardSignalsV2SlugRoute: typeof DashboardSignalsV2SlugRoute
   DashboardSignalsSlugRoute: typeof DashboardSignalsSlugRoute
   DashboardCipMediaIndexRoute: typeof DashboardCipMediaIndexRoute
@@ -4033,7 +4087,6 @@ const DashboardRouteChildren: DashboardRouteChildren = {
   DashboardSplatRoute: DashboardSplatRoute,
   DashboardAdoptionRoute: DashboardAdoptionRoute,
   DashboardAnalystRoute: DashboardAnalystRoute,
-  DashboardAnalyticsRoute: DashboardAnalyticsRoute,
   DashboardApiRoute: DashboardApiRoute,
   DashboardApiDocsRoute: DashboardApiDocsRoute,
   DashboardBacktestRoute: DashboardBacktestRoute,
@@ -4071,13 +4124,11 @@ const DashboardRouteChildren: DashboardRouteChildren = {
   DashboardUniverseRoute: DashboardUniverseRoute,
   DashboardValidatorsRoute: DashboardValidatorsRoute,
   DashboardWikiRoute: DashboardWikiRoute,
-  DashboardXDataRoute: DashboardXDataRoute,
   DashboardApiDocumentationRoute: DashboardApiDocumentationRoute,
   DashboardAssetIdRoute: DashboardAssetIdRoute,
   DashboardCipMediaChannelRoute: DashboardCipMediaChannelRoute,
   DashboardDevelopersDevIdRoute: DashboardDevelopersDevIdRoute,
   DashboardIntelligenceSlugRoute: DashboardIntelligenceSlugRoute,
-  DashboardNetworkAnalyticsRoute: DashboardNetworkAnalyticsRoute,
   DashboardSignalsV2SlugRoute: DashboardSignalsV2SlugRoute,
   DashboardSignalsSlugRoute: DashboardSignalsSlugRoute,
   DashboardCipMediaIndexRoute: DashboardCipMediaIndexRoute,
@@ -4100,6 +4151,20 @@ const DashboardRouteWithChildren = DashboardRoute._addFileChildren(
   DashboardRouteChildren,
 )
 
+interface AdminRouteChildren {
+  AdminAnalyticsRoute: typeof AdminAnalyticsRoute
+  AdminXDataRoute: typeof AdminXDataRoute
+  AdminIndexRoute: typeof AdminIndexRoute
+}
+
+const AdminRouteChildren: AdminRouteChildren = {
+  AdminAnalyticsRoute: AdminAnalyticsRoute,
+  AdminXDataRoute: AdminXDataRoute,
+  AdminIndexRoute: AdminIndexRoute,
+}
+
+const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
+
 interface ProjectsRouteChildren {
   ProjectsSlugRoute: typeof ProjectsSlugRoute
   ProjectsIndexRoute: typeof ProjectsIndexRoute
@@ -4118,6 +4183,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   DashboardRoute: DashboardRouteWithChildren,
   AboutRoute: AboutRoute,
+  AdminRoute: AdminRouteWithChildren,
   AskRoute: AskRoute,
   CommunityRoute: CommunityRoute,
   DeepdiveRoute: DeepdiveRoute,
@@ -4145,6 +4211,7 @@ const rootRouteChildren: RootRouteChildren = {
   VideosRoute: VideosRoute,
   Char91DotwellKnownChar93OauthProtectedResourceRoute:
     Char91DotwellKnownChar93OauthProtectedResourceRoute,
+  AdminResetPasswordRoute: AdminResetPasswordRoute,
   ApiAgentRoute: ApiAgentRoute,
   AppSplatRoute: AppSplatRoute,
   BlogSlugRoute: BlogSlugRoute,
@@ -4205,6 +4272,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicWhitepaperPdfRoute: ApiPublicWhitepaperPdfRoute,
   ApiPublicXDataRoute: ApiPublicXDataRoute,
   ApiPublicXOauthRoute: ApiPublicXOauthRoute,
+  ApiPublicXSocialRoute: ApiPublicXSocialRoute,
   ApiPublicXVideoResultsRoute: ApiPublicXVideoResultsRoute,
   ApiPublicIndexRoute: ApiPublicIndexRoute,
   ApiPublicIntelCollectRoute: ApiPublicIntelCollectRoute,

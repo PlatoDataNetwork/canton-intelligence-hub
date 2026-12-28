@@ -1,22 +1,31 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-/* Authenticated server-to-server reader for the externally hosted live domain.
-   The shared proxy secret is never sent to browsers or included in the page. */
+/* Everything /admin/analytics loads, for administrators only. The externally hosted live domain has no backend
+   credentials and asks this address with the administrator's own token (src/admin/admin.server.ts).
+   GET answers the saved Analytics bundle, `?part=audit` the imported Web Audit, `?part=health` the live-site check;
+   POST asks for a refresh, at most one per cooldown window. */
 export const Route = createFileRoute("/api/public/botric-proxy")({
   server: {
     handlers: {
       GET: async ({ request }) => {
-        const { validProxyToken } = await import("@/agent/proxy.server");
-        if (!validProxyToken(request.headers.get("X-AI-Proxy-Secret"), process.env["AI_PROXY_SECRET"]))
-          return Response.json({ error: "Unauthorized" }, { status: 401 });
-        try {
-          const { readAnalytics } = await import("@/seo/botric-snapshot.server");
-          const data = await readAnalytics();
-          return Response.json(data, { headers: { "Cache-Control": "no-store" } });
-        } catch (error) {
-          console.error("Botric proxy failed", error);
-          return Response.json({ error: "Analytics data is temporarily unavailable" }, { status: 502 });
-        }
+        const { adminRoute } = await import("@/admin/admin.server");
+        return adminRoute(request, async () => {
+          const part = new URL(request.url).searchParams.get("part");
+          try {
+            const m = await import("@/seo/admin-analytics.server");
+            return Response.json(part === "audit" ? m.webAudit() : part === "health" ? await m.liveHealth() : await m.analyticsBundle());
+          } catch (error) {
+            console.error("Analytics read failed", error instanceof Error ? error.message : "unknown");
+            return Response.json({ error: "Analytics data is temporarily unavailable" }, { status: 502 });
+          }
+        });
+      },
+      POST: async ({ request }) => {
+        const { adminRoute } = await import("@/admin/admin.server");
+        return adminRoute(request, async () => {
+          const { refreshNow } = await import("@/seo/admin-analytics.server");
+          return Response.json(await refreshNow());
+        });
       },
     },
   },
