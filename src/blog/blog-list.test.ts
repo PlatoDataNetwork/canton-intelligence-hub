@@ -3,6 +3,7 @@ import {
   BLOG_PER_PAGE,
   around,
   blogPage,
+  cleanTitle,
   pickFeatured,
   sameStory,
   summaryText,
@@ -46,6 +47,21 @@ describe("blog list", () => {
       }).matches,
     ).toBe(1);
     expect(blogPage(all, { page: 1, q: "zzz", topic: "" }).posts).toEqual([]);
+  });
+  it("fills every page but the last, beside the lead post", () => {
+    const d = blogPage(all, { page: 1, q: "", topic: "" });
+    expect([d.lead?.slug, d.posts.length]).toEqual(["p0", BLOG_PER_PAGE]);
+    expect(blogPage(all.slice(0, 1), { page: 1, q: "", topic: "" })).toMatchObject({
+      pages: 1,
+      posts: [],
+    });
+    expect(blogPage([], { page: 1, q: "", topic: "" })).toMatchObject({ pages: 1, lead: null });
+  });
+  it("shows headlines without a feed time stamp", () => {
+    expect(cleanTitle("Signatures on Mainnet · Dec 24, 2026 07:35 AM EST")).toBe(
+      "Signatures on Mainnet",
+    );
+    expect(cleanTitle("Temple · a venue for 2026")).toBe("Temple · a venue for 2026");
   });
   it("features one post per event", () => {
     expect(

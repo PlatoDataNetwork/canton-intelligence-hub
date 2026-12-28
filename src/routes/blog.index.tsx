@@ -1,4 +1,5 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { LayoutGrid, List } from "lucide-react";
 import { SiteLayout, meta } from "@/components/site/SiteLayout";
 import { PageHeader } from "@/components/site/PageHeader";
 import { fmt } from "@/components/site/IntelStoryContent";
@@ -6,7 +7,12 @@ import { getBlogPage } from "@/blog/blog.functions";
 import type { BlogCard } from "@/blog/blog-list";
 import "@/blog/blog.css";
 
-type Search = { page?: number | undefined; q?: string | undefined; topic?: string | undefined };
+type Search = {
+  page?: number | undefined;
+  q?: string | undefined;
+  topic?: string | undefined;
+  view?: "list" | undefined;
+};
 
 export const Route = createFileRoute("/blog/")({
   validateSearch: (s: Record<string, unknown>): Search => {
@@ -19,9 +25,11 @@ export const Route = createFileRoute("/blog/")({
       ...(page > 1 && page < 10000 ? { page } : {}),
       ...(q ? { q } : {}),
       ...(topic ? { topic } : {}),
+      ...(s["view"] === "list" ? { view: "list" as const } : {}),
     };
   },
-  loaderDeps: ({ search }) => search,
+  // Cards or list is only a layout, so switching never reads the posts again.
+  loaderDeps: ({ search: { page, q, topic } }) => ({ page, q, topic }),
   loader: ({ deps }) =>
     getBlogPage({ data: { page: deps.page ?? 1, q: deps.q ?? "", topic: deps.topic ?? "" } }),
   headers: () => ({
@@ -50,11 +58,13 @@ export const Route = createFileRoute("/blog/")({
   component: Blog,
 });
 
+/** Links differ only in their search, so the router may mark one as current only when all of it matches. */
+const EXACT = { exact: true } as const;
+
 function Meta({ p }: { p: BlogCard }) {
   return (
     <div className="bl-meta">
-      {p.publishedAt && <span>{fmt(p.publishedAt)}</span>}
-      {p.topic && <span className="bl-topic">{p.topic}</span>}
+      {p.publishedAt && <time dateTime={p.publishedAt}>{fmt(p.publishedAt)}</time>}
       {p.source && <span>{p.source}</span>}
     </div>
   );
@@ -62,24 +72,24 @@ function Meta({ p }: { p: BlogCard }) {
 
 function Blog() {
   const d = Route.useLoaderData();
-  const { q, topic } = Route.useSearch();
+  const { q, topic, view } = Route.useSearch();
   const navigate = useNavigate({ from: "/blog/" });
   const n = (x: number) => x.toLocaleString("en-US");
   const nums = [...new Set([1, d.page - 1, d.page, d.page + 1, d.pages])]
     .filter((x) => x >= 1 && x <= d.pages)
     .sort((a, b) => a - b);
-  const filtered = !!(q || topic);
+  const here = d.page > 1 ? d.page : undefined;
   return (
     <SiteLayout>
       <PageHeader
         eyebrow="Blog"
         primary="Canton Signals Blog."
         secondary="Articles and briefings."
-        lede={`Every article and briefing from Canton Signals, newest first. ${n(d.total)} posts.`}
+        lede={`Canton Network news and sourced briefings, newest first. ${n(d.total)} posts.`}
       />
       <div className="bl">
         {d.lead && (
-          <section className="bl-front">
+          <section className="bl-front" aria-label="Top stories">
             <Link to="/blog/$slug" params={{ slug: d.lead.slug }} className="bl-lead">
               <span className="bl-kicker">Latest</span>
               <h2>{d.lead.title}</h2>
@@ -99,96 +109,144 @@ function Blog() {
             )}
           </section>
         )}
-        <div className="bl-cols">
-          <section aria-label="Posts">
-            <h2 className="bl-h">
-              {topic || (q ? "Search results" : d.page > 1 ? `Page ${n(d.page)}` : "More posts")}
-            </h2>
-            {filtered && (
-              <p className="bl-note">
-                {n(d.matches)} {d.matches === 1 ? "post" : "posts"}
-                {q ? ` for “${q}”` : ""}.{" "}
-                <Link to="/blog" search={{}}>
-                  Show all posts
-                </Link>
-              </p>
-            )}
-            {d.posts.map((p) => (
-              <Link key={p.slug} to="/blog/$slug" params={{ slug: p.slug }} className="bl-post">
-                <h3>{p.title}</h3>
-                {p.description && <p>{p.description}</p>}
-                <Meta p={p} />
-              </Link>
-            ))}
-            {!d.posts.length && !d.lead && (
-              <p className="bl-note">No posts match. Try fewer words or another topic.</p>
-            )}
-            {d.pages > 1 && (
-              <nav className="bl-pages" aria-label="Pages">
-                {d.page > 1 && (
-                  <Link
-                    to="/blog"
-                    search={{ q, topic, page: d.page - 1 > 1 ? d.page - 1 : undefined }}
-                  >
-                    Newer
-                  </Link>
-                )}
-                {nums.map((x, k) => (
-                  <span key={x}>
-                    {k > 0 && x - nums[k - 1]! > 1 && <i>…</i>}
-                    <Link
-                      to="/blog"
-                      search={{ q, topic, page: x > 1 ? x : undefined }}
-                      aria-label={`Page ${x}`}
-                      aria-current={x === d.page ? "page" : undefined}
-                    >
-                      {n(x)}
-                    </Link>
-                  </span>
-                ))}
-                {d.page < d.pages && (
-                  <Link to="/blog" search={{ q, topic, page: d.page + 1 }}>
-                    Older
-                  </Link>
-                )}
-              </nav>
-            )}
-          </section>
-          <aside>
+        {/* Not a section: the site fades sections in once 15% is on screen, which this list is too tall for on a phone. */}
+        <div className="bl-all" role="region" aria-label="Posts">
+          <div className="bl-bar">
+            <h2 className="bl-h">{topic || (q ? "Search results" : "All posts")}</h2>
             <form
               action="/blog"
               method="get"
               role="search"
               key={q ?? ""}
+              className="bl-search"
               onSubmit={(e) => {
                 e.preventDefault();
                 const v = String(new FormData(e.currentTarget).get("q") ?? "").trim();
-                void navigate({ search: v ? { q: v, topic } : { topic } });
+                void navigate({ search: { q: v || undefined, topic, view }, resetScroll: false });
               }}
             >
-              <label className="bl-h" htmlFor="bl-q">
-                Search the blog
-              </label>
-              <div className="bl-search">
-                <input id="bl-q" name="q" type="search" defaultValue={q ?? ""} maxLength={120} />
-                <button type="submit">Search</button>
-              </div>
+              <input
+                name="q"
+                type="search"
+                aria-label="Search the blog"
+                placeholder="Search posts"
+                defaultValue={q ?? ""}
+                maxLength={120}
+              />
+              {topic && <input type="hidden" name="topic" value={topic} />}
+              {view && <input type="hidden" name="view" value={view} />}
+              <button type="submit">Search</button>
             </form>
-            <h2 className="bl-h">Topics</h2>
-            <nav className="bl-topics" aria-label="Topics">
-              {d.topics.map((t) => (
-                <Link
-                  key={t.name}
-                  to="/blog"
-                  search={{ topic: t.name }}
-                  aria-current={t.name === topic ? "true" : undefined}
-                >
-                  <span>{t.name}</span>
-                  <span>{n(t.count)}</span>
+            <nav className="bl-view" aria-label="Layout">
+              <Link
+                to="/blog"
+                activeOptions={EXACT}
+                search={{ q, topic, page: here }}
+                resetScroll={false}
+                replace
+                aria-current={view ? undefined : "true"}
+              >
+                <LayoutGrid size={16} aria-hidden="true" />
+                Cards
+              </Link>
+              <Link
+                to="/blog"
+                activeOptions={EXACT}
+                search={{ q, topic, page: here, view: "list" }}
+                resetScroll={false}
+                replace
+                aria-current={view ? "true" : undefined}
+              >
+                <List size={16} aria-hidden="true" />
+                List
+              </Link>
+            </nav>
+          </div>
+          <nav className="bl-topics" aria-label="Topics">
+            <Link
+              to="/blog"
+              activeOptions={EXACT}
+              search={{ q, view }}
+              resetScroll={false}
+              aria-current={topic ? undefined : "true"}
+            >
+              All topics
+            </Link>
+            {d.topics.map((t) => (
+              <Link
+                key={t.name}
+                to="/blog"
+                activeOptions={EXACT}
+                search={{ q, topic: t.name, view }}
+                resetScroll={false}
+                aria-current={t.name === topic ? "true" : undefined}
+              >
+                {t.name} <span>{n(t.count)}</span>
+              </Link>
+            ))}
+          </nav>
+          {(q || topic) && (
+            <p className="bl-note" role="status">
+              {n(d.matches)} {d.matches === 1 ? "post" : "posts"}
+              {q ? ` for “${q}”` : ""}.{" "}
+              <Link to="/blog" activeOptions={EXACT} search={{ view }} resetScroll={false}>
+                Clear filters
+              </Link>
+            </p>
+          )}
+          {!!d.posts.length && (
+            <div className={view ? "bl-list" : "bl-grid"}>
+              {d.posts.map((p) => (
+                <Link key={p.slug} to="/blog/$slug" params={{ slug: p.slug }} className="bl-post">
+                  {p.topic && <span className="bl-topic">{p.topic}</span>}
+                  <div className="bl-text">
+                    <h3>{p.title}</h3>
+                    {p.description && <p>{p.description}</p>}
+                  </div>
+                  <Meta p={p} />
                 </Link>
               ))}
+            </div>
+          )}
+          {!d.posts.length && !d.lead && (
+            <p className="bl-note">No posts match. Try fewer words or another topic.</p>
+          )}
+          {d.pages > 1 && (
+            <nav className="bl-pages" aria-label="Pages">
+              {d.page > 1 && (
+                <Link
+                  to="/blog"
+                  activeOptions={EXACT}
+                  search={{ q, topic, view, page: d.page - 1 > 1 ? d.page - 1 : undefined }}
+                >
+                  Newer
+                </Link>
+              )}
+              {nums.map((x, k) => (
+                <span key={x}>
+                  {k > 0 && x - nums[k - 1]! > 1 && <i>…</i>}
+                  <Link
+                    to="/blog"
+                    activeOptions={EXACT}
+                    search={{ q, topic, view, page: x > 1 ? x : undefined }}
+                    aria-label={`Page ${x}`}
+                    aria-current={x === d.page ? "page" : undefined}
+                  >
+                    {n(x)}
+                  </Link>
+                </span>
+              ))}
+              {d.page < d.pages && (
+                <Link
+                  to="/blog"
+                  activeOptions={EXACT}
+                  search={{ q, topic, view, page: d.page + 1 }}
+                >
+                  Older
+                </Link>
+              )}
             </nav>
-          </aside>
+          )}
         </div>
       </div>
     </SiteLayout>

@@ -39,7 +39,15 @@ export function summaryText(text: string, title: string) {
   return out;
 }
 
-const card = ({ sortAt: _s, impact: _i, ...rest }: BlogPost): BlogCard => rest;
+/** A headline without the time stamp some feeds append; the date is shown beside it anyway. */
+export function cleanTitle(title: string) {
+  return title.replace(/\s*·\s*[A-Z][a-z]{2} \d{1,2}, \d{4}\b.*$/, "").trim() || title;
+}
+
+const card = ({ sortAt: _s, impact: _i, ...rest }: BlogPost): BlogCard => ({
+  ...rest,
+  title: cleanTitle(rest.title),
+});
 const words = (t: string) => new Set(t.toLowerCase().match(/[a-z0-9]{4,}/g) ?? []);
 /** Two headlines about the same event share most of their longer words. */
 export function sameStory(a: string, b: string) {
@@ -78,17 +86,16 @@ export function blogPage(
         const text = `${p.title} ${p.description} ${p.source}`.toLowerCase();
         return terms.every((t) => text.includes(t));
       });
-  const pages = Math.max(1, Math.ceil(hits.length / BLOG_PER_PAGE));
+  // The newest post leads page 1 on its own, so every page still holds a full set of cards.
+  const skip = plain && hits.length ? 1 : 0;
+  const pages = Math.max(1, Math.ceil((hits.length - skip) / BLOG_PER_PAGE));
   const page = Math.min(Math.max(1, opts.page), pages);
   const front = plain && page === 1;
   const lead = front ? hits[0] : undefined;
   const counts = new Map<string, number>();
   for (const p of all) if (p.topic) counts.set(p.topic, (counts.get(p.topic) ?? 0) + 1);
   return {
-    posts: hits
-      .slice((page - 1) * BLOG_PER_PAGE, page * BLOG_PER_PAGE)
-      .filter((p) => p !== lead)
-      .map(card),
+    posts: hits.slice(skip + (page - 1) * BLOG_PER_PAGE, skip + page * BLOG_PER_PAGE).map(card),
     lead: lead ? card(lead) : null,
     featured: front ? pickFeatured(all, lead?.slug).map(card) : [],
     topics: [...counts].map(([name, count]) => ({ name, count })).sort((a, b) => b.count - a.count),
