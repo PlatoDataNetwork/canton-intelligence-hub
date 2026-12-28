@@ -17,7 +17,9 @@ html .ci-dash.adm{position:fixed;inset:0;display:flex;flex-direction:column;back
 .adm-form label{display:grid;gap:6px;color:var(--ink);font-size:13px}
 .adm-form input{height:44px;font-size:16px}
 .adm-form button[type=submit]{height:44px;margin-top:4px}
-.adm-form .adm-switch{justify-self:start;margin-top:-4px;padding-inline:0;color:var(--ink)}
+.adm-switches{display:grid;justify-items:start;margin-top:-4px}
+.adm-form .adm-switch{padding-inline:0;color:var(--ink)}
+.adm-form .adm-quiet{color:var(--ink2)}
 .adm-ok,.adm-err{margin:0;font-size:13px}
 .adm-ok{color:var(--ink)}
 .adm-err{color:var(--bad)}

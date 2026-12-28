@@ -3,4 +3,4 @@
 - Hosts without the service role key (canton.w3ai.io) pass the caller's own token in the Authorization header to `ADMIN_UPSTREAM` only, where it is checked. Never put it in an address, log it, send it elsewhere or follow a redirect with it. Never add a protected address to the `vercel.json` rewrites.
 - Admin tables and functions stay closed to `anon` and `authenticated`: the public browser key could otherwise read them directly.
 - Admin pages use `ssr: false` and have no loader, because a loader would run before the sign-in check.
-- Visitor tracking and third-party scripts stay off `/admin` (`__root.tsx`); links into it are full page loads for the same reason. The reset page removes the link's token from the address before the sign-in client starts.
+- Visitor tracking and third-party scripts stay off `/admin` (`__root.tsx`); links into it are full page loads for the same reason. The password page serves reset and first-time setup links (`recovery`, `magiclink`, `signup`), never a session alone; setup grants no role. It removes the link's token from the address before the sign-in client starts.

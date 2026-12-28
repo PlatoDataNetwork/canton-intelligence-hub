@@ -71,8 +71,16 @@ export function AdminLayout({ children }: { children: ReactNode }) {
   );
 }
 
+type Mode = "password" | "forgot" | "setup";
+const COPY: Record<Mode, { title: string; intro: string }> = {
+  password: { title: "Administrator sign-in", intro: "For Canton Signals administrators." },
+  forgot: { title: "Reset your password", intro: "We'll email you a link to set a new password." },
+  setup: { title: "Set up your account", intro: "We'll email you a one-time link to choose your password." },
+};
+
 function SignIn() {
-  const [mode, setMode] = useState<"password" | "forgot">("password");
+  const [mode, setMode] = useState<Mode>("password");
+  const show = (next: Mode) => { setMode(next); setNote(null); };
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
@@ -87,10 +95,13 @@ function SignIn() {
         const { error } = await supabase.auth.signInWithPassword({ email: address, password });
         if (error) setNote({ ok: false, text: error.code === "invalid_credentials" ? "That email and password don't match." : error.code === "email_not_confirmed" ? "Confirm your email address first, using the link you were sent." : "Sign-in failed. Try again in a moment." });
       } else {
-        const { error } = await supabase.auth.resetPasswordForEmail(address, { redirectTo: `${window.location.origin}/admin/reset-password` });
+        const back = `${window.location.origin}/admin/reset-password`;
+        // First-time setup only proves the address and creates a plain account; it never grants a role.
+        const { error } = mode === "forgot" ? await supabase.auth.resetPasswordForEmail(address, { redirectTo: back })
+          : await supabase.auth.signInWithOtp({ email: address, options: { shouldCreateUser: true, emailRedirectTo: back } });
         // The same answer whether or not the account exists.
         setNote(error ? { ok: false, text: error.status === 429 ? "Too many requests. Wait a minute, then try again." : "The email could not be sent. Try again in a moment." }
-          : { ok: true, text: `If ${address} has an account, a link to set a new password is on its way.` });
+          : { ok: true, text: mode === "forgot" ? `If ${address} has an account, a link to set a new password is on its way.` : `Check ${address} for a link to choose your password.` });
       }
     } catch {
       setNote({ ok: false, text: "The connection failed. Try again in a moment." });
@@ -101,16 +112,19 @@ function SignIn() {
 
   return (
     <div className="adm-gate">
-      <h1>{mode === "password" ? "Administrator sign-in" : "Reset your password"}</h1>
-      <p>{mode === "password" ? "For Canton Signals administrators." : "We'll email you a link to set a new password."}</p>
+      <h1>{COPY[mode].title}</h1>
+      <p>{COPY[mode].intro}</p>
       <form onSubmit={submit} className="adm-form">
         <label>Email<Input type="email" name="email" autoComplete="username" spellCheck={false} required value={email} onChange={(e) => setEmail(e.target.value)} /></label>
         {mode === "password" && <label>Password<Input type="password" name="password" autoComplete="current-password" required value={password} onChange={(e) => setPassword(e.target.value)} /></label>}
         {note && <p role={note.ok ? "status" : "alert"} className={note.ok ? "adm-ok" : "adm-err"}>{note.text}</p>}
         <Button type="submit" disabled={busy}>{busy ? "Please wait…" : mode === "password" ? "Sign in" : "Email me a link"}</Button>
-        <Button type="button" variant="link" className="adm-switch" onClick={() => { setMode(mode === "password" ? "forgot" : "password"); setNote(null); }}>
-          {mode === "password" ? "Forgot password?" : "Back to sign-in"}
-        </Button>
+        <div className="adm-switches">
+          {mode === "password" ? <>
+            <Button type="button" variant="link" className="adm-switch" onClick={() => show("forgot")}>Forgot password?</Button>
+            <Button type="button" variant="link" className="adm-switch adm-quiet" onClick={() => show("setup")}>First time here? Set up your account</Button>
+          </> : <Button type="button" variant="link" className="adm-switch" onClick={() => show("password")}>Back to sign-in</Button>}
+        </div>
       </form>
     </div>
   );
