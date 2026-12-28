@@ -1,5 +1,5 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { LayoutGrid, List } from "lucide-react";
+import { LayoutGrid, List, Pin } from "lucide-react";
 import { SiteLayout, meta } from "@/components/site/SiteLayout";
 import { PageHeader } from "@/components/site/PageHeader";
 import { fmt } from "@/components/site/IntelStoryContent";
@@ -58,6 +58,38 @@ export const Route = createFileRoute("/blog/")({
   component: Blog,
 });
 
+/** The research report kept under the latest story on the first page. */
+const PINNED = {
+  href: "/research/canton-ecosystem-intokenization",
+  title: "Canton InTokenization: 2026 Year in Review and Outlook for 2027",
+  text: "An independent review of tokenization on Canton: what is live, what is a pilot and what is scheduled for 2027.",
+  image: "/media/blog/canton-intokenization",
+};
+
+function Pinned() {
+  return (
+    <a href={PINNED.href} className="bl-pin">
+      <img
+        src={`${PINNED.image}-720.webp`}
+        srcSet={`${PINNED.image}-720.webp 720w, ${PINNED.image}-1280.webp 1280w`}
+        sizes="(max-width: 720px) 100vw, 360px"
+        width={1280}
+        height={720}
+        alt="Cover of the Canton InTokenization report"
+      />
+      <div>
+        <span className="bl-kicker">
+          <Pin size={14} aria-hidden="true" />
+          Pinned research
+        </span>
+        <h2>{PINNED.title}</h2>
+        <p>{PINNED.text}</p>
+        <span className="bl-go">Read the report</span>
+      </div>
+    </a>
+  );
+}
+
 /** Links differ only in their search, so the router may mark one as current only when all of it matches. */
 const EXACT = { exact: true } as const;
 
@@ -90,12 +122,15 @@ function Blog() {
       <div className="bl">
         {d.lead && (
           <section className="bl-front" aria-label="Top stories">
-            <Link to="/blog/$slug" params={{ slug: d.lead.slug }} className="bl-lead">
-              <span className="bl-kicker">Latest</span>
-              <h2>{d.lead.title}</h2>
-              {d.lead.description && <p>{d.lead.description}</p>}
-              <Meta p={d.lead} />
-            </Link>
+            <div className="bl-main">
+              <Link to="/blog/$slug" params={{ slug: d.lead.slug }} className="bl-lead">
+                <span className="bl-kicker">Latest</span>
+                <h2>{d.lead.title}</h2>
+                {d.lead.description && <p>{d.lead.description}</p>}
+                <Meta p={d.lead} />
+              </Link>
+              <Pinned />
+            </div>
             {!!d.featured.length && (
               <div className="bl-featured">
                 <h2>Featured</h2>

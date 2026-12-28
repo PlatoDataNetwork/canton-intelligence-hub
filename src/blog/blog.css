@@ -30,6 +30,16 @@ html[data-theme=light] .bl-kicker,html[data-theme=light] .bl-topic{color:var(--s
 @media (max-width:560px){.bl-near{grid-template-columns:1fr;gap:22px}}
 .bl-front{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:56px;padding:20px 0 48px}
 .bl .bl-lead h2{font-size:clamp(30px,3.6vw,48px);font-weight:700;line-height:1.08;letter-spacing:-.03em;margin:12px 0 18px;overflow-wrap:anywhere}
+/* The pinned report sits at the foot of the lead column, level with the end of Featured. */
+.bl-main{display:flex;flex-direction:column;gap:32px;min-width:0}
+.bl-pin{display:grid;grid-template-columns:minmax(0,45fr) minmax(0,55fr);align-items:center;gap:24px;margin-top:auto;padding:14px;border:1px solid var(--s-line,#232327);border-radius:16px;background:var(--s-panel,#111113);transition:border-color .15s}
+.bl-pin:hover{border-color:var(--s-ink2,#a8a8b0)}
+.bl-pin img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:8px}
+.bl-pin .bl-kicker{display:flex;align-items:center;gap:6px;font-size:13px}
+.bl .bl-pin h2{margin:8px 0 6px;font-size:19px;font-weight:700;line-height:1.28;letter-spacing:-.015em}
+.bl-pin p{margin:0;font-size:14.5px;line-height:1.5;color:var(--s-ink2,#a8a8b0)}
+.bl-go{display:inline-block;margin-top:10px;font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.bl-featured{display:flex;flex-direction:column}.bl-featured a{flex:1 0 auto}
 /* All posts: one bar (title, search, layout), topics, then cards or rows. */
 .bl-all{padding-top:36px;border-top:1px solid var(--s-line,#232327)}
 .bl-bar{display:flex;align-items:center;gap:12px}
@@ -65,7 +75,7 @@ html[data-theme=light] .bl-kicker,html[data-theme=light] .bl-topic{color:var(--s
 .bl-list .bl-meta{grid-area:1/1;flex-direction:column;margin:0;overflow-wrap:anywhere}
 .bl-pages{border-top:0;padding-top:0;justify-content:center}
 @media (max-width:1020px){.bl-front{grid-template-columns:minmax(0,1fr);gap:36px}.bl-featured{border-left:0;padding-left:0}.bl-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.bl-list .bl-post{grid-template-columns:minmax(0,1fr);gap:6px}.bl-list .bl-text,.bl-list .bl-meta,.bl-list .bl-topic{grid-area:auto}.bl-list .bl-meta{flex-direction:row;margin-top:4px}}
-@media (max-width:720px){.bl-bar{flex-wrap:wrap}.bl-search{order:3;flex:1 0 100%}.bl-grid{grid-template-columns:minmax(0,1fr);gap:14px}
+@media (max-width:720px){.bl-pin{grid-template-columns:minmax(0,1fr);gap:16px;padding:14px 14px 20px}.bl-bar{flex-wrap:wrap}.bl-search{order:3;flex:1 0 100%}.bl-grid{grid-template-columns:minmax(0,1fr);gap:14px}
 /* One swipeable row, so posts stay near the top on a phone. */
 .bl-topics{flex-wrap:nowrap;overflow-x:auto;margin:16px -24px 22px;padding:3px 24px;scrollbar-width:none}.bl-topics::-webkit-scrollbar{display:none}.bl-topics a{flex:none;min-height:44px}}
 /* In light mode the brand fill is near-black, so its label turns light. */
