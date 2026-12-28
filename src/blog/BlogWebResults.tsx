@@ -25,7 +25,7 @@ export function BlogWebResults({ title }: { title: string }) {
       {near && (
         <WebResults
           question={webQuestion(title)}
-          title="Web results from You.com"
+          title="Canton Signals"
           hideClose
           delayMs={400}
           emptyText="No related results were found for this story."
