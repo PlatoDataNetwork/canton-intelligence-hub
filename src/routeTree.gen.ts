@@ -13,7 +13,6 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as DashboardRouteImport } from './routes/_dashboard'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as AskRouteImport } from './routes/ask'
-import { Route as BlogRouteImport } from './routes/blog'
 import { Route as CommunityRouteImport } from './routes/community'
 import { Route as DeepdiveRouteImport } from './routes/deepdive'
 import { Route as DisclaimerRouteImport } from './routes/disclaimer'
@@ -84,6 +83,8 @@ import { Route as DashboardXDataRouteImport } from './routes/_dashboard.x-data'
 import { Route as ApiAgentRouteImport } from './routes/api/agent'
 import { Route as AppIndexRouteImport } from './routes/app.index'
 import { Route as AppSplatRouteImport } from './routes/app.$'
+import { Route as BlogIndexRouteImport } from './routes/blog.index'
+import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
 import { Route as FeedSlugRouteImport } from './routes/feed_.$slug'
 import { Route as ProjectsIndexRouteImport } from './routes/projects.index'
 import { Route as ProjectsSlugRouteImport } from './routes/projects.$slug'
@@ -222,11 +223,6 @@ const AboutRoute = AboutRouteImport.update({
 const AskRoute = AskRouteImport.update({
   id: '/ask',
   path: '/ask',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const BlogRoute = BlogRouteImport.update({
-  id: '/blog',
-  path: '/blog',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CommunityRoute = CommunityRouteImport.update({
@@ -583,6 +579,16 @@ const AppIndexRoute = AppIndexRouteImport.update({
 const AppSplatRoute = AppSplatRouteImport.update({
   id: '/app/$',
   path: '/app/$',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlogIndexRoute = BlogIndexRouteImport.update({
+  id: '/blog/',
+  path: '/blog/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlogSlugRoute = BlogSlugRouteImport.update({
+  id: '/blog/$slug',
+  path: '/blog/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 const FeedSlugRoute = FeedSlugRouteImport.update({
@@ -1228,7 +1234,6 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/ask': typeof AskRoute
-  '/blog': typeof BlogRoute
   '/community': typeof CommunityRoute
   '/deepdive': typeof DeepdiveRoute
   '/disclaimer': typeof DisclaimerRoute
@@ -1298,12 +1303,14 @@ export interface FileRoutesByFullPath {
   '/x-data': typeof DashboardXDataRoute
   '/api/agent': typeof ApiAgentRoute
   '/app/$': typeof AppSplatRoute
+  '/blog/$slug': typeof BlogSlugRoute
   '/feed/$slug': typeof FeedSlugRoute
   '/projects/$slug': typeof ProjectsSlugRoute
   '/rewards/$programId': typeof RewardsProgramIdRoute
   '/rewards/submit': typeof RewardsSubmitRoute
   '/video/$videoId': typeof VideoVideoIdRoute
   '/app/': typeof AppIndexRoute
+  '/blog/': typeof BlogIndexRoute
   '/projects/': typeof ProjectsIndexRoute
   '/api/documentation': typeof DashboardApiDocumentationRoute
   '/asset/$id': typeof DashboardAssetIdRoute
@@ -1424,7 +1431,6 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/ask': typeof AskRoute
-  '/blog': typeof BlogRoute
   '/community': typeof CommunityRoute
   '/deepdive': typeof DeepdiveRoute
   '/disclaimer': typeof DisclaimerRoute
@@ -1492,12 +1498,14 @@ export interface FileRoutesByTo {
   '/x-data': typeof DashboardXDataRoute
   '/api/agent': typeof ApiAgentRoute
   '/app/$': typeof AppSplatRoute
+  '/blog/$slug': typeof BlogSlugRoute
   '/feed/$slug': typeof FeedSlugRoute
   '/projects/$slug': typeof ProjectsSlugRoute
   '/rewards/$programId': typeof RewardsProgramIdRoute
   '/rewards/submit': typeof RewardsSubmitRoute
   '/video/$videoId': typeof VideoVideoIdRoute
   '/app': typeof AppIndexRoute
+  '/blog': typeof BlogIndexRoute
   '/projects': typeof ProjectsIndexRoute
   '/api/documentation': typeof DashboardApiDocumentationRoute
   '/asset/$id': typeof DashboardAssetIdRoute
@@ -1620,7 +1628,6 @@ export interface FileRoutesById {
   '/_dashboard': typeof DashboardRouteWithChildren
   '/about': typeof AboutRoute
   '/ask': typeof AskRoute
-  '/blog': typeof BlogRoute
   '/community': typeof CommunityRoute
   '/deepdive': typeof DeepdiveRoute
   '/disclaimer': typeof DisclaimerRoute
@@ -1690,12 +1697,14 @@ export interface FileRoutesById {
   '/_dashboard/x-data': typeof DashboardXDataRoute
   '/api/agent': typeof ApiAgentRoute
   '/app/$': typeof AppSplatRoute
+  '/blog/$slug': typeof BlogSlugRoute
   '/feed_/$slug': typeof FeedSlugRoute
   '/projects/$slug': typeof ProjectsSlugRoute
   '/rewards/$programId': typeof RewardsProgramIdRoute
   '/rewards/submit': typeof RewardsSubmitRoute
   '/video_/$videoId': typeof VideoVideoIdRoute
   '/app/': typeof AppIndexRoute
+  '/blog/': typeof BlogIndexRoute
   '/projects/': typeof ProjectsIndexRoute
   '/_dashboard/api_/documentation': typeof DashboardApiDocumentationRoute
   '/_dashboard/asset/$id': typeof DashboardAssetIdRoute
@@ -1818,7 +1827,6 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/ask'
-    | '/blog'
     | '/community'
     | '/deepdive'
     | '/disclaimer'
@@ -1888,12 +1896,14 @@ export interface FileRouteTypes {
     | '/x-data'
     | '/api/agent'
     | '/app/$'
+    | '/blog/$slug'
     | '/feed/$slug'
     | '/projects/$slug'
     | '/rewards/$programId'
     | '/rewards/submit'
     | '/video/$videoId'
     | '/app/'
+    | '/blog/'
     | '/projects/'
     | '/api/documentation'
     | '/asset/$id'
@@ -2014,7 +2024,6 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/ask'
-    | '/blog'
     | '/community'
     | '/deepdive'
     | '/disclaimer'
@@ -2082,12 +2091,14 @@ export interface FileRouteTypes {
     | '/x-data'
     | '/api/agent'
     | '/app/$'
+    | '/blog/$slug'
     | '/feed/$slug'
     | '/projects/$slug'
     | '/rewards/$programId'
     | '/rewards/submit'
     | '/video/$videoId'
     | '/app'
+    | '/blog'
     | '/projects'
     | '/api/documentation'
     | '/asset/$id'
@@ -2209,7 +2220,6 @@ export interface FileRouteTypes {
     | '/_dashboard'
     | '/about'
     | '/ask'
-    | '/blog'
     | '/community'
     | '/deepdive'
     | '/disclaimer'
@@ -2279,12 +2289,14 @@ export interface FileRouteTypes {
     | '/_dashboard/x-data'
     | '/api/agent'
     | '/app/$'
+    | '/blog/$slug'
     | '/feed_/$slug'
     | '/projects/$slug'
     | '/rewards/$programId'
     | '/rewards/submit'
     | '/video_/$videoId'
     | '/app/'
+    | '/blog/'
     | '/projects/'
     | '/_dashboard/api_/documentation'
     | '/_dashboard/asset/$id'
@@ -2407,7 +2419,6 @@ export interface RootRouteChildren {
   DashboardRoute: typeof DashboardRouteWithChildren
   AboutRoute: typeof AboutRoute
   AskRoute: typeof AskRoute
-  BlogRoute: typeof BlogRoute
   CommunityRoute: typeof CommunityRoute
   DeepdiveRoute: typeof DeepdiveRoute
   DisclaimerRoute: typeof DisclaimerRoute
@@ -2435,11 +2446,13 @@ export interface RootRouteChildren {
   Char91DotwellKnownChar93OauthProtectedResourceRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   ApiAgentRoute: typeof ApiAgentRoute
   AppSplatRoute: typeof AppSplatRoute
+  BlogSlugRoute: typeof BlogSlugRoute
   FeedSlugRoute: typeof FeedSlugRoute
   RewardsProgramIdRoute: typeof RewardsProgramIdRoute
   RewardsSubmitRoute: typeof RewardsSubmitRoute
   VideoVideoIdRoute: typeof VideoVideoIdRoute
   AppIndexRoute: typeof AppIndexRoute
+  BlogIndexRoute: typeof BlogIndexRoute
   ApiPublicAgentsRoute: typeof ApiPublicAgentsRoute
   ApiPublicAnalystChatRoute: typeof ApiPublicAnalystChatRoute
   ApiPublicAnalyticsHealthRoute: typeof ApiPublicAnalyticsHealthRoute
@@ -2557,13 +2570,6 @@ declare module '@tanstack/react-router' {
       path: '/ask'
       fullPath: '/ask'
       preLoaderRoute: typeof AskRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/blog': {
-      id: '/blog'
-      path: '/blog'
-      fullPath: '/blog'
-      preLoaderRoute: typeof BlogRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/community': {
@@ -3054,6 +3060,20 @@ declare module '@tanstack/react-router' {
       path: '/app/$'
       fullPath: '/app/$'
       preLoaderRoute: typeof AppSplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/': {
+      id: '/blog/'
+      path: '/blog'
+      fullPath: '/blog/'
+      preLoaderRoute: typeof BlogIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/$slug': {
+      id: '/blog/$slug'
+      path: '/blog/$slug'
+      fullPath: '/blog/$slug'
+      preLoaderRoute: typeof BlogSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/feed_/$slug': {
@@ -4078,7 +4098,6 @@ const rootRouteChildren: RootRouteChildren = {
   DashboardRoute: DashboardRouteWithChildren,
   AboutRoute: AboutRoute,
   AskRoute: AskRoute,
-  BlogRoute: BlogRoute,
   CommunityRoute: CommunityRoute,
   DeepdiveRoute: DeepdiveRoute,
   DisclaimerRoute: DisclaimerRoute,
@@ -4107,11 +4126,13 @@ const rootRouteChildren: RootRouteChildren = {
     Char91DotwellKnownChar93OauthProtectedResourceRoute,
   ApiAgentRoute: ApiAgentRoute,
   AppSplatRoute: AppSplatRoute,
+  BlogSlugRoute: BlogSlugRoute,
   FeedSlugRoute: FeedSlugRoute,
   RewardsProgramIdRoute: RewardsProgramIdRoute,
   RewardsSubmitRoute: RewardsSubmitRoute,
   VideoVideoIdRoute: VideoVideoIdRoute,
   AppIndexRoute: AppIndexRoute,
+  BlogIndexRoute: BlogIndexRoute,
   ApiPublicAgentsRoute: ApiPublicAgentsRoute,
   ApiPublicAnalystChatRoute: ApiPublicAnalystChatRoute,
   ApiPublicAnalyticsHealthRoute: ApiPublicAnalyticsHealthRoute,

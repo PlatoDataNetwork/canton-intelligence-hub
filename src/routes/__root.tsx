@@ -213,7 +213,7 @@ function RootComponent() {
   const { pathname } = useLocation();
   const clean = pathname.replace(/\/$/, "") || "/";
   const dashboard = useMatches().some((match) => match.routeId === "/_dashboard");
-  const isSite = !dashboard && (clean === "/videos" || clean.startsWith("/video/") || SITE_PATHS.has(clean) || clean.startsWith("/projects/") || clean.startsWith("/rewards/") || clean.startsWith("/signals-v2/"));
+  const isSite = !dashboard && (clean === "/videos" || clean.startsWith("/video/") || clean.startsWith("/blog/") || SITE_PATHS.has(clean) || clean.startsWith("/projects/") || clean.startsWith("/rewards/") || clean.startsWith("/signals-v2/"));
 
   const bare = clean === "/genesis" || clean === "/signal-wave" || clean === "/research-deck-preview" || clean === "/research-deck";
   // rewards.canton.w3ai.io opens the in-app Rewards page.
