@@ -1,6 +1,6 @@
 import { feedStamp, stripFeedPrefix } from "./feed-stamp";
 import { feedSlug } from "./feed-slug";
-import { xLength } from "./social-x";
+import { xLength, xPostParts } from "./social-x";
 import { socialHashtags } from "./social-hashtags";
 
 /* Provider-independent social copy. Never publishes; the server publisher sends what these return. */
@@ -10,6 +10,11 @@ export const BRIEFING_HEADLINES = 6;
 /** X briefing threads carry two stories, each with headline, summary and link. */
 export const X_BRIEFING_HEADLINES = 2;
 export const SOCIAL_DEDUPE_WINDOW_MS = 24 * 60 * 60 * 1000;
+/** X briefings come from every published story of this many days that the account has never carried. */
+export const QUEUE_LOOKBACK_MS = 7 * 24 * 60 * 60 * 1000;
+/** With nothing new to post, an older Canton story is used, unless the account carried it this recently. */
+export const ARCHIVE_REST_MS = 30 * 24 * 60 * 60 * 1000;
+export const ARCHIVE_LABEL = "From the archive";
 export type Channel = "telegram" | "linkedin" | "x" | "x_canton" | "x_infiniti" | "facebook";
 /** All three X accounts share X formatting and rules. */
 export const isXChannel = (c: Channel) => c === "x" || c === "x_canton" || c === "x_infiniti";
@@ -77,10 +82,12 @@ export function pickSignals(rows: FeedRow[], posted: Set<string>, n = SIGNALS_PE
     .slice(0, n);
 }
 
-/** Six newest articles from the past hour. */
+/** Articles published in the last `ms` before `now`. */
+export const publishedWithin = (rows: FeedRow[], now: Date, ms: number) => rows.filter((r) => { const t = Date.parse(r.published_at ?? ""); return t > now.getTime() - ms && t <= now.getTime(); });
+
+/** Newest unposted articles from the past hour (six unless told otherwise): the Telegram and LinkedIn briefing. */
 export function briefingRows(rows: FeedRow[], now: Date, used: Set<string> = new Set(), n = BRIEFING_HEADLINES): FeedRow[] {
-  const from = now.getTime() - 3600_000;
-  return pickSignals(rows.filter((r) => { const t = Date.parse(r.published_at ?? ""); return t > from && t <= now.getTime(); }), used, n);
+  return pickSignals(publishedWithin(rows, now, 3600_000), used, n);
 }
 
 export function formatSignalPost(r: FeedRow, at: Date, channel: Channel): string {
@@ -98,8 +105,11 @@ export function formatSignalPost(r: FeedRow, at: Date, channel: Channel): string
   return [head, r.title.trim(), summarySentence(r.description), url, tags].filter(Boolean).join("\n\n");
 }
 
-export function formatBriefingPost(rows: FeedRow[], at: Date, channel: Channel): string {
-  const head = `Canton Briefings >> ${feedStamp(at.toISOString())}`;
+/** False when the headline is too long to post whole on X. */
+export const fitsX = (r: FeedRow, at: Date, channel: Channel, archive = false) => xPostParts(formatBriefingPost([r], at, channel, archive)).length > 0;
+
+export function formatBriefingPost(rows: FeedRow[], at: Date, channel: Channel, archive = false): string {
+  const head = `Canton Briefings >> ${archive ? `${ARCHIVE_LABEL} · ` : ""}${feedStamp(at.toISOString())}`;
   // X sends this complete briefing as a six-headline reply thread.
   const x = isXChannel(channel);
   return `${head}\n\n${rows.map((r, i) => `${i + 1}. ${r.title.trim()}\n${articleUrl(r.title)}${x ? `\n${stripFeedPrefix(r.description).replace(/\s+/g, " ").trim()}` : ""}`).join("\n\n")}\n\nAll signals: ${SITE}/signals\n\n${socialHashtags(rows.map((r) => `${r.title} ${r.description}`).join(" "))}`;

@@ -1,8 +1,13 @@
 /* Social publisher: at :00 each X account gets one "Canton Briefings" thread (no single
-   "Canton Signals" posts on X); Telegram/LinkedIn also get up to 4 single signals and an hourly briefing. Bounded, single-flight, deduplicated per channel in social_posts; a channel that rejects its
+   "Canton Signals" posts on X), from a week-long queue of stories it never carried, else one older Canton story
+   labelled "From the archive". Only stories whose page opens are posted, on every channel. Telegram/LinkedIn also get up to 4 single signals and an hourly briefing. Bounded, single-flight, deduplicated per channel in social_posts; a channel that rejects its
    credentials is paused until it is reconnected. No AI is used: copy comes from the published feed. */
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
-import { briefingRows, briefingSlotKey, isXChannel, postsSignals, usedStories, SOCIAL_DEDUPE_WINDOW_MS, X_BRIEFING_HEADLINES, formatBriefingPost, formatSignalPost, pickSignals, rowsForChannel, type Channel, type FeedRow } from "@/lib/social-briefing";
+import { ARCHIVE_REST_MS, BRIEFING_HEADLINES, QUEUE_LOOKBACK_MS, SIGNALS_PER_RUN, SOCIAL_DEDUPE_WINDOW_MS, X_BRIEFING_HEADLINES, articleUrl, briefingSlotKey, fitsX, formatBriefingPost, formatSignalPost, isXChannel, pickSignals, postsSignals, publishedWithin, rowsForChannel, storyKeys, usedStories, type Channel, type FeedRow } from "@/lib/social-briefing";
+import { feedSlug } from "@/lib/feed-slug";
+import { findFeedStory, readyFeedUrls } from "@/lib/server/feed-story.server";
+import { GATE_CONFIG } from "@/site/story-gate-site";
+import { xPostParts } from "@/lib/social-x";
 import { socialBriefingImage } from "@/lib/social-media";
 import { createXPublisher } from "./social-x.server";
 import { xBearer } from "./x-oauth2.server";
@@ -71,6 +76,156 @@ function senders(): Partial<Record<Channel, Sender>> {
   return out;
 }
 
+const HOUR = 3600_000;
+/** Telegram and LinkedIn single signals come from the last six hours. */
+const SIGNAL_LOOKBACK_MS = 6 * HOUR;
+const PAGE = 1000;
+const ARCHIVE_PAGE = 200;
+const ARCHIVE_PAGES = 15;
+/** Link checks for one post, the time each may take, and the time all choosing in a run may take: sending needs the rest. */
+const MAX_CHECKS = 12;
+const CHECK_MS = 6_000;
+const CHOOSE_MS = 12_000;
+
+type Prior = { kind: string; dedupe_key: string; item_urls: string[] | null; body: string | null; status: string; created_at: string };
+type Skipped = { title: string; link: string; reason: string };
+type Job = { kind: "signal" | "briefing"; key: string; urls: string[]; text: string };
+type Plan = { jobs: Job[]; source: "queue" | "past hour" | "archive" | "none"; waiting: number; stories: FeedRow[]; skipped: Skipped[] };
+/** What one run shares between its channels, so a story is looked up once. */
+type Run = { now: Date; feed: FeedRow[]; deadline: number; checks: Map<string, Promise<string | null>> };
+
+/** Published stories (never GitHub, never the crypto desk) in a span of time, newest first. A failed read stops the run: it must not look like "nothing to post". */
+async function readStories(from: Date | null, to: Date, start = 0, size = PAGE): Promise<{ read: number; rows: FeedRow[] }> {
+  let q = db.from("feed_items").select("url,title,description,source_type,published_at").neq("source_type", "github")
+    .is("meta->>desk", null) // general crypto news (desk "crypto") is never posted, nor does it take up any of these rows
+    .lte("published_at", to.toISOString());
+  if (from) q = q.gte("published_at", from.toISOString());
+  const { data, error } = await q.order("published_at", { ascending: false }).order("id").range(start, start + size - 1);
+  if (error) throw new Error(`Stories could not be read: ${error.message}`);
+  const rows = (data ?? []) as FeedRow[];
+  const ready = await readyFeedUrls(rows.map((r) => r.url));
+  return { read: rows.length, rows: rows.filter((r) => ready.has(r.url)) };
+}
+
+/** Posts of one account, all of them or since a moment. A failed read throws, so an unknown history never leads to a repeat. */
+async function readPrior(channel: Channel, statuses: string[], since?: Date): Promise<Prior[]> {
+  const out: Prior[] = [];
+  for (;;) {
+    let q = db.from("social_posts").select("kind,dedupe_key,item_urls,body,status,created_at").eq("channel", channel).in("status", statuses);
+    if (since) q = q.gte("created_at", since.toISOString());
+    const { data, error } = await q.order("created_at", { ascending: false }).order("id").range(out.length, out.length + PAGE - 1);
+    if (error) throw new Error(`Earlier posts could not be read: ${error.message}`);
+    if (!data?.length) return out;
+    out.push(...data);
+  }
+}
+
+/** Why a story cannot be linked, or null when its public page opens: the page's own lookup must choose this very story, and the live address must answer 200. */
+async function linkProblem(row: FeedRow): Promise<string | null> {
+  const story = await findFeedStory(feedSlug(row.title));
+  if (story.status !== "ok") return story.status === "missing" ? "no published article at this address" : "story lookup failed";
+  if (story.item.url !== row.url) return "the address opens another story";
+  const r = await fetch(articleUrl(row.title), { headers: { "User-Agent": "CantonSignals-LinkCheck/1.0" }, redirect: "follow", signal: AbortSignal.timeout(CHECK_MS) });
+  await r.body?.cancel();
+  return r.status === 200 ? null : `page answered ${r.status}`;
+}
+
+function checkLink(run: Run, row: FeedRow): Promise<string | null> {
+  const known = run.checks.get(row.url);
+  if (known) return known;
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const late = new Promise<string>((done) => { timer = setTimeout(() => done("page check timed out"), CHECK_MS); });
+  const check = Promise.race([linkProblem(row).catch((e) => `page check failed: ${e instanceof Error ? e.message : e}`), late]).finally(() => clearTimeout(timer));
+  run.checks.set(row.url, check);
+  return check;
+}
+
+/** The newest `n` unposted stories whose pages open. One that fails is passed over, and does not block another copy of the same story. */
+async function chooseOpen(run: Run, rows: FeedRow[], used: Set<string>, n: number, skipped: Skipped[]): Promise<FeedRow[]> {
+  const chosen: FeedRow[] = [];
+  let left = rows;
+  for (let checks = 0; chosen.length < n && checks < MAX_CHECKS && Date.now() < run.deadline;) {
+    const next = pickSignals(left, new Set([...used, ...chosen.flatMap(storyKeys)]), n - chosen.length);
+    if (!next.length) break;
+    checks += next.length;
+    const problems = await Promise.all(next.map((row) => checkLink(run, row)));
+    next.forEach((row, i) => {
+      const reason = problems[i];
+      if (reason) skipped.push({ title: row.title, link: articleUrl(row.title), reason });
+      else chosen.push(row);
+    });
+    left = left.filter((row) => !next.includes(row));
+  }
+  return chosen;
+}
+
+/** One older Canton story the account has not carried lately, newest first. */
+async function chooseArchive(run: Run, channel: Channel, used: Set<string>, skipped: Skipped[]): Promise<FeedRow[]> {
+  const before = new Date(run.now.getTime() - QUEUE_LOOKBACK_MS);
+  for (let page = 0, start = 0; page < ARCHIVE_PAGES && Date.now() < run.deadline; page++) {
+    const { read, rows } = await readStories(null, before, start, ARCHIVE_PAGE);
+    if (!read) break;
+    start += read;
+    const canton = rowsForChannel(rows, channel).filter((r) => (GATE_CONFIG.network.test(r.title) || GATE_CONFIG.network.test(r.description ?? "")) && fitsX(r, run.now, channel, true));
+    const chosen = await chooseOpen(run, canton, used, 1, skipped);
+    if (chosen.length) return chosen;
+  }
+  return [];
+}
+
+/** What an account would post now. Reads only: nothing is claimed, saved or sent. */
+async function planChannel(run: Run, channel: Channel): Promise<Plan> {
+  const { now } = run, rows = rowsForChannel(run.feed, channel), skipped: Skipped[] = [];
+  if (isXChannel(channel)) {
+    // A failed thread may have been posted in part, so its stories count as carried too.
+    const prior = await readPrior(channel, ["sent", "pending", "failed"]);
+    const used = usedStories(prior);
+    const queue = pickSignals(rows.filter((r) => fitsX(r, now, channel)), used, Infinity);
+    let source: Plan["source"] = "queue";
+    let stories = await chooseOpen(run, rows.filter((r) => fitsX(r, now, channel)), used, X_BRIEFING_HEADLINES, skipped);
+    if (!stories.length) {
+      const rest = now.getTime() - ARCHIVE_REST_MS;
+      stories = await chooseArchive(run, channel, usedStories(prior.filter((p) => Date.parse(p.created_at) >= rest)), skipped);
+      source = stories.length ? "archive" : "none";
+    }
+    const jobs: Job[] = stories.length ? [{ kind: "briefing", key: briefingSlotKey(now), urls: stories.map((r) => r.url), text: formatBriefingPost(stories, now, channel, source === "archive") }] : [];
+    return { jobs, source, waiting: queue.length, stories, skipped };
+  }
+  // Never repeat a story this account carried in any format during the past 24 hours.
+  const used = usedStories(await readPrior(channel, ["sent", "pending"], new Date(now.getTime() - SOCIAL_DEDUPE_WINDOW_MS)));
+  const hour = publishedWithin(rows, now, HOUR);
+  const brief = await chooseOpen(run, hour, used, BRIEFING_HEADLINES, skipped);
+  const signals = postsSignals(channel) ? await chooseOpen(run, publishedWithin(rows, now, SIGNAL_LOOKBACK_MS), new Set([...used, ...brief.flatMap(storyKeys)]), SIGNALS_PER_RUN, skipped) : [];
+  // Briefing first: it is the post every account must get this slot.
+  const jobs: Job[] = brief.length ? [{ kind: "briefing", key: now.toISOString().slice(0, 13), urls: brief.map((r) => r.url), text: formatBriefingPost(brief, now, channel) }] : [];
+  for (const r of signals) jobs.push({ kind: "signal", key: r.url, urls: [r.url], text: formatSignalPost(r, now, channel) });
+  return { jobs, source: brief.length ? "past hour" : "none", waiting: pickSignals(hour, used, Infinity).length, stories: [...brief, ...signals], skipped };
+}
+
+const startRun = async (now: Date): Promise<Run> => {
+  const deadline = Date.now() + CHOOSE_MS;
+  return { now, feed: (await readStories(new Date(now.getTime() - QUEUE_LOOKBACK_MS), now)).rows, deadline, checks: new Map() };
+};
+
+/** Dry run: what the next hourly run would post on one account. Never sends, claims a slot, takes the lock or saves anything. */
+export async function previewSocial(channel: Channel = "x_canton", now = new Date()) {
+  const at = new Date((Math.floor(now.getTime() / HOUR) + 1) * HOUR);
+  const slot = isXChannel(channel) ? briefingSlotKey(at) : at.toISOString().slice(0, 13);
+  const [{ data: st }, { data: claimed }, plan] = await Promise.all([
+    db.from("feed_sync_state").select("value").eq("key", "social").maybeSingle(),
+    db.from("social_posts").select("id").eq("channel", channel).eq("kind", "briefing").eq("dedupe_key", slot).maybeSingle(),
+    startRun(at).then((run) => planChannel(run, channel)),
+  ]);
+  return {
+    dryRun: true, channel, slot, slotAlreadyClaimed: !!claimed,
+    connected: !!senders()[channel], paused: ((st?.value ?? {}) as State).paused?.[channel] ?? null,
+    source: plan.source, waiting: plan.waiting,
+    stories: plan.stories.map((r) => ({ title: r.title, link: articleUrl(r.title), source_url: r.url, published_at: r.published_at })),
+    skipped: plan.skipped,
+    posts: plan.jobs.flatMap((job) => (isXChannel(channel) ? xPostParts(job.text) : [job.text])),
+  };
+}
+
 export async function runSocial(now = new Date(), onlyChannel?: Channel) {
   const { data: st } = await db.from("feed_sync_state").select("value").eq("key", "social").maybeSingle();
   const state = (st?.value ?? {}) as State;
@@ -81,31 +236,32 @@ export async function runSocial(now = new Date(), onlyChannel?: Channel) {
   const channels = Object.entries(senders()).filter(([c]) => (!onlyChannel || c === onlyChannel) && !state.paused?.[c as Channel]) as [Channel, Sender][];
   if (!channels.length) { await save({ ...state, lockUntil: 0, lastRun: now.toISOString(), lastResult: "no connected channels" }); return { skipped: "no connected channels", paused: state.paused ?? {} }; }
 
-  const since = new Date(now.getTime() - 6 * 3600_000).toISOString();
-  const { data: rows } = await db.from("feed_items").select("url,title,description,source_type,published_at").neq("source_type", "github")
-    .is("meta->>desk", null) // general crypto news (desk "crypto") is never posted, nor does it take up any of these rows
-    .gte("published_at", since).order("published_at", { ascending: false }).limit(200);
-  const feed = (rows ?? []) as FeedRow[];
+  let run: Run;
+  try {
+    run = await startRun(now);
+  } catch (e) {
+    await save({ ...state, lockUntil: 0, lastRun: now.toISOString(), lastResult: String((e as Error).message ?? e).slice(0, 300) });
+    throw e;
+  }
   const paused = { ...(state.paused ?? {}) };
   let seq = state.seq ?? 0;
-  const result: Record<string, { sent: number; failed: number; lastError: string | null }> = {};
+  type Tally = { sent: number; failed: number; lastError: string | null; source?: Plan["source"]; waiting?: number; skipped?: Skipped[] };
+  const result: Record<string, Tally> = {};
 
   // The hourly slot key plus the unique channel+kind+key claim gives each account exactly one
   // briefing per slot, even on retries/overlaps.
-  const slotKey = briefingSlotKey(now);
-  
   // Channels run side by side so one slow account cannot use up the run and starve the others.
   await Promise.all(channels.map(async ([channel, send]) => {
-    const rows = rowsForChannel(feed, channel);
-    // Never repeat a story this account carried in any format during the past 24 hours.
-    const { data: prior } = await db.from("social_posts").select("kind,dedupe_key,item_urls,body").eq("channel", channel).in("status", ["sent", "pending"]).gte("created_at", new Date(now.getTime() - SOCIAL_DEDUPE_WINDOW_MS).toISOString());
-    const used = usedStories(prior ?? []);
-    const brief = briefingRows(rows, now, used, isXChannel(channel) ? X_BRIEFING_HEADLINES : undefined);
-    const tally: { sent: number; failed: number; lastError: string | null } = (result[channel] = { sent: 0, failed: 0, lastError: null });
-    const jobs: { kind: "signal" | "briefing"; key: string; urls: string[]; text: string }[] = [];
-    // Briefing first: it is the post every account must get this slot.
-    if (brief.length) jobs.push({ kind: "briefing", key: isXChannel(channel) ? slotKey : now.toISOString().slice(0, 13), urls: brief.map((r) => r.url), text: formatBriefingPost(brief, now, channel) });
-    if (postsSignals(channel)) for (const r of pickSignals(rows, new Set([...used, ...brief.map((b) => b.url)]))) jobs.push({ kind: "signal", key: r.url, urls: [r.url], text: formatSignalPost(r, now, channel) });
+    const tally: Tally = (result[channel] = { sent: 0, failed: 0, lastError: null });
+    let jobs: Job[] = [];
+    try {
+      const plan = await planChannel(run, channel);
+      jobs = plan.jobs;
+      Object.assign(tally, { source: plan.source, waiting: plan.waiting, skipped: plan.skipped });
+    } catch (e) {
+      tally.lastError = String((e as Error).message ?? e).slice(0, 500);
+      console.error("Social post could not be chosen", { channel, error: tally.lastError });
+    }
     for (const job of jobs) {
       const image = socialBriefingImage(seq++);
       // Claim first: the unique key makes a second run skip this post instead of duplicating it.

@@ -1,8 +1,9 @@
-import { createFileRoute, notFound } from "@tanstack/react-router";
+import { createFileRoute, notFound, redirect } from "@tanstack/react-router";
 import { FeedMount } from "@/components/dashboard/FeedMount";
 import { getFeedStoryShare } from "@/lib/feed-story.functions";
 import { SHARE_SITE, SOCIAL_SITE } from "@/lib/share-meta";
 import { socialTags } from "@/lib/story-social-meta";
+import { MOVED_SIGNALS } from "@/lib/moved-signals";
 import { POST_TAGLINE } from "@/lib/site-meta";
 
 const FEED_TITLE = "Canton Signal Feed — Canton Signals";
@@ -17,6 +18,9 @@ export const Route = createFileRoute("/_dashboard/signals/$slug")({
     } catch {
       // keep "error": the page answers 200 with the generic tags
     }
+    // Addresses already shared for a story that never got its article; a stored article takes over by itself.
+    const moved = share.status === "missing" ? MOVED_SIGNALS.get(params.slug) : undefined;
+    if (moved) throw moved.slug ? redirect({ to: "/signals/$slug", params: { slug: moved.slug }, statusCode: 307 }) : redirect({ to: "/signals", statusCode: 307 });
     // A real 404 only from the server, and only when the lookup worked and found no story.
     if (share.status === "missing" && typeof window === "undefined") throw notFound();
     return { share: share.status === "ok" ? share : null };

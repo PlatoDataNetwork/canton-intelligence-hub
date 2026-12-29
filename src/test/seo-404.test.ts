@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { isNotFound } from "@tanstack/react-router";
+import { isNotFound, isRedirect } from "@tanstack/react-router";
 import type { FeedStoryResult } from "@/lib/server/feed-story.server";
 import type { RegistryProject } from "@/lib/project-seo/build";
 
@@ -89,6 +89,17 @@ describe("server-rendered 404s", () => {
   it("a missing story answers 404", async () => {
     mocks.share.mockResolvedValue({ status: "missing" });
     expect(isNotFound(await thrown(storyLoader("zz-none")))).toBe(true);
+  });
+  it.each([
+    ["stellar-xlm-just-beat-xrp-ledger-by-1-6-billion-in-2026-tokenized-fund-growth", "/signals/$slug"],
+    ["lido-begins-launchnodes-validator-exits-after-breach", "/signals"],
+  ])("a shared address without an article leads on, until it has one: %s", async (slug, to) => {
+    mocks.share.mockResolvedValue({ status: "missing" });
+    const moved = await thrown(storyLoader(slug));
+    expect(isRedirect(moved) && [moved.options.to, moved.status]).toEqual([to, 307]);
+    const share = { status: "ok", title: "Now written", summary: "", image: null };
+    mocks.share.mockResolvedValue(share);
+    expect(await storyLoader(slug)).toEqual({ share });
   });
   it("a failed, timed-out or thrown story lookup keeps the page", async () => {
     mocks.share.mockResolvedValue({ status: "error" });

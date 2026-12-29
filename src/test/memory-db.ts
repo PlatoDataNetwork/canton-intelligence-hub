@@ -3,6 +3,10 @@
 export type Row = Record<string, any>;
 export const tables: Record<string, Row[]> = {};
 const KEYS: Record<string, string> = { feed_articles: "url", feed_sync_state: "key", intel_articles: "slug" };
+/** Unique over several columns, and the values a new row starts with. */
+const UNIQUE: Record<string, string[]> = { social_posts: ["channel", "kind", "dedupe_key"] };
+const DEFAULTS: Record<string, () => Row> = { social_posts: () => ({ status: "pending", created_at: new Date().toISOString() }) };
+const ilike = (value: unknown, pattern: string) => new RegExp(`^${pattern.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/%/g, "[\\s\\S]*")}$`, "i").test(String(value ?? ""));
 const clone = <T,>(v: T): T => JSON.parse(JSON.stringify(v));
 
 export function resetDb() { for (const t of Object.keys(tables)) delete tables[t]; }
@@ -38,13 +42,18 @@ function from(name: string) {
   const q: Row = {
     select: (c: string) => { if (patch) returning = true; else cols = c; return q; },
     like: (k: string, v: string) => { filters.push((r) => String(r[k]).startsWith(v.replace(/%$/, ""))); return q; },
+    ilike: (k: string, v: string) => { filters.push((r) => ilike(r[k], v)); return q; },
+    /** Only "title.ilike.%a%b%,title.ilike.%c%", the one form the app sends. */
+    or: (v: string) => { const parts = v.split(",").map((p) => p.split(".ilike.")); filters.push((r) => parts.some(([k, pattern]) => ilike(r[k!], pattern!))); return q; },
+    filter: (k: string, _op: "match", v: string) => { filters.push((r) => new RegExp(v).test(String(r[k] ?? ""))); return q; },
+    not: (k: string, _op: "is", _v: null) => { filters.push((r) => r[k] != null); return q; },
     lte: (k: string, v: string) => { filters.push((r) => r[k] != null && r[k] <= v); return q; },
     lt: (k: string, v: string) => { filters.push((r) => r[k] != null && r[k] < v); return q; },
     delete: () => { remove = true; return q; },
     /** Like the database: a second row with the same key is refused. */
     insert: (value: Row) => {
-      const key = KEYS[name] ?? "id", rows = table(name), row = key === "id" ? { id: `${name}-${rows.length}`, ...clone(value) } : clone(value);
-      const taken = rows.some((r) => r[key] === row[key]);
+      const key = KEYS[name] ?? "id", rows = table(name), row = key === "id" ? { id: `${name}-${rows.length}`, ...DEFAULTS[name]?.(), ...clone(value) } : clone(value);
+      const taken = rows.some((r) => (UNIQUE[name] ?? [key]).every((k) => r[k] === row[k]));
       if (!taken) rows.push(row);
       const error = taken ? { code: "23505", message: "duplicate key value violates unique constraint" } : null, saved = Promise.resolve({ error });
       return { select: () => ({ maybeSingle: async () => ({ data: taken ? null : clone(row), error }) }), then: saved.then.bind(saved) };
@@ -74,4 +83,11 @@ function from(name: string) {
   };
   return q;
 }
-export const memoryDb = { from };
+/** The two public article readers, with the database's own rule for a finished article. */
+const finished = (r: Row) => r["status"] === "ok" && typeof r["article"]?.markdown === "string" && r["article"].markdown.trim().length > 0;
+const rpc = async (name: string, args: Row) => ({
+  error: null,
+  data: name === "get_feed_article" ? clone(table("feed_articles").find((r) => r["url"] === args["_url"] && finished(r))?.["article"] ?? null)
+    : name === "feed_rewritten_urls" ? table("feed_articles").filter((r) => args["_urls"].includes(r["url"]) && finished(r)).map((r) => r["url"]) : null,
+});
+export const memoryDb = { from, rpc };

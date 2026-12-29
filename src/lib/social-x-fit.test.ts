@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { xBriefingFit, xLength } from "./social-x";
+import { completeSentences, xBriefingFit, xLength } from "./social-x";
 
 const head = "Canton Briefings >> Dec 8, 2026 · 10:30 AM EST";
 const tags = "#InfinitiMarkets #CantonNetwork #Tokenization";
@@ -27,4 +27,8 @@ describe("X briefing fit", () => {
     expect(f.summary).toBe("The network added five new validators today.");
     expect(f.summary).not.toContain("…");
   });
+});
+
+it("does not start a sentence inside a decimal number", () => {
+  expect(completeSentences("RLUSD grew to $1.15 billion in 2026 as custody uses expanded. A second sentence follows it here.")[0]).toBe("RLUSD grew to $1.15 billion in 2026 as custody uses expanded.");
 });

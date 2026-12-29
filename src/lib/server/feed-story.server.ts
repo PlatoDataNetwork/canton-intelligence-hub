@@ -41,6 +41,51 @@ export async function findFeedStory(slug: string): Promise<FeedStoryResult> {
   return { status: "ok", item: item as FeedStoryItem, article };
 }
 
+const RESOLVE_BATCH = 10;
+const RESOLVE_ROWS = 1000;
+const READY_BATCH = 200;
+
+/** The URLs (of `urls`) with a stored, published article body: the same rule as get_feed_article, many at once. Throws when the read fails. */
+export async function readyFeedUrls(urls: string[]): Promise<Set<string>> {
+  const db = publicDb();
+  const parts = Array.from({ length: Math.ceil(urls.length / READY_BATCH) }, (_, i) => urls.slice(i * READY_BATCH, (i + 1) * READY_BATCH));
+  const ready = new Set<string>();
+  for (const { data, error } of await Promise.all(parts.map((part) => db.rpc("feed_rewritten_urls", { _urls: part })))) {
+    if (error) throw error;
+    for (const url of (data ?? []) as string[]) ready.add(url);
+  }
+  return ready;
+}
+
+/** The slugs (of `slugs`, all of them stories') whose page opens, by the same choice of row as findFeedStory, read in batches.
+    GitHub rows are left out to keep the search quick: one found first would open its page anyway. Throws when a read fails. */
+export async function openFeedSlugs(slugs: string[]): Promise<Set<string>> {
+  const db = publicDb();
+  const unique = [...new Set(slugs)];
+  const first = new Map<string, string>();
+  const single: string[] = [];
+  const batches = Array.from({ length: Math.ceil(unique.length / RESOLVE_BATCH) }, (_, i) => unique.slice(i * RESOLVE_BATCH, (i + 1) * RESOLVE_BATCH));
+  await Promise.all(batches.map(async (batch) => {
+    // A slug holds only letters, digits and hyphens, so its pattern needs no quoting in this filter.
+    const { data, error } = await db.from("feed_items").select("id,title,url").neq("source_type", "github").or(batch.map((s) => `title.ilike.${slugPattern(s)}`).join(",")).order("id").limit(RESOLVE_ROWS);
+    if (error) throw error;
+    if ((data?.length ?? 0) < RESOLVE_ROWS) for (const row of data ?? []) {
+      const slug = feedSlug(row.title || "");
+      if (batch.includes(slug) && !first.has(slug)) first.set(slug, row.url);
+    }
+    // Titles with folded letters, and searches too wide to trust, take the page's own lookup.
+    single.push(...batch.filter((s) => !first.has(s)));
+  }));
+  const ready = await readyFeedUrls([...first.values()]);
+  const open = new Set([...first].filter(([, url]) => ready.has(url)).map(([slug]) => slug));
+  for (const slug of single) {
+    const story = await findFeedStory(slug);
+    if (story.status === "error") throw new Error("Story lookup failed");
+    if (story.status === "ok") open.add(slug);
+  }
+  return open;
+}
+
 export type FeedStoryShare =
   | { status: "ok"; title: string; summary: string; image: string | null }
   | { status: "missing" }

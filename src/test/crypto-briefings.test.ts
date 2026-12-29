@@ -11,6 +11,7 @@ vi.mock("@/research/responses", () => ({
   RESEARCH_MODEL: "test-model",
   createResponsesCall: (_r: Request, _c: unknown, input: { content: string }[], instructions: string) => { ai.calls.push({ prompt: input[0]!.content, instructions }); return { result: { text: Promise.resolve().then(() => ai.reply(input[0]!.content)) } }; },
 }));
+vi.mock("@/lib/server/public-db", async () => ({ publicDb: () => memoryDb }));
 vi.mock("@/lib/server/background", () => ({ runInBackground: (task: () => Promise<unknown>) => task() })); // no Worker runtime here
 vi.mock("@/research/social-x.server", () => ({ createXPublisher: () => ({ send: async (text: string) => { sent.push(text); return "1"; } }) }));
 
@@ -328,6 +329,8 @@ describe("the posting job", () => {
     await runSocial(new Date(START + MIN), "x");
     expect(sent).toHaveLength(0);
     table("feed_items").push({ id: "c", url: "https://canton.w3ai.io/feed/c", title: "Canton Network adds a settlement bank", description: "A bank joined.", source_type: "muse", published_at: new Date(START).toISOString(), meta: { muse: true } });
+    table("feed_articles").push({ url: "https://canton.w3ai.io/feed/c", status: "ok", article: { markdown: "Full text." } }); // only finished stories are posted
+    pages["https://canton.w3ai.io/signals/canton-network-adds-a-settlement-bank"] = () => new Response("page");
     await runSocial(new Date(START + 2 * MIN), "x");
     expect(sent).toHaveLength(1);
     expect(sent[0]).toContain("Canton Network adds a settlement bank");

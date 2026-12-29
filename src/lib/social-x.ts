@@ -35,10 +35,10 @@ export function xPostParts(text: string): string[] {
   });
 }
 
-/** Complete sentences (and complete semicolon clauses) of a summary, never fragments. */
+/** Complete sentences (and complete semicolon clauses) of a summary, never fragments: a point inside "$1.15" ends nothing. */
 export function completeSentences(text: string): string[] {
   const s = text.replace(/\s+/g, " ").trim();
-  const sentences = s.match(/[^.!?]+[.!?]["')\]]?(?=\s|$)/g)?.map((x) => x.trim()) ?? [];
+  const sentences = s.match(/(?:[^.!?]|[.!?](?!["')\]]?(?:\s|$)))+[.!?]["')\]]?(?=\s|$)/g)?.map((x) => x.trim()) ?? [];
   const clauses = sentences.flatMap((x) => (x.includes("; ") ? [x.split("; ")[0]!.trim() + "."] : []));
   return [...sentences, ...clauses].filter((x) => x.split(" ").length >= 5);
 }
