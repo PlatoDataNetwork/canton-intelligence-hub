@@ -157,7 +157,7 @@ describe("a page that cannot be read", () => {
     expect(net.reads).toEqual([url(0), url(3)]);
 
     resetDb(); stories(2); net.reads.length = 0;
-    await memoryDb.from("feed_sync_state")["upsert"]({ key: "briefing", value: { written: [1, 2, 3].map((n) => ({ at: new Date(START - n * 60_000).toISOString(), url: `https://w${n}.com`, host: `w${n}.com`, title: `Earlier ${n}` })) } });
+    await memoryDb.from("feed_sync_state")["upsert"]({ key: "briefing", value: { written: [1, 2, 3, 4, 5].map((n) => ({ at: new Date(START - n * 60_000).toISOString(), url: `https://w${n}.com`, host: `w${n}.com`, title: `Earlier ${n}` })) } });
     expect(await once()).toMatchObject({ ok: 0, failed: 0, remaining: 2 });
     expect(net.reads).toEqual([]);
   });

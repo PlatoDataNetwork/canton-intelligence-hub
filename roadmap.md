@@ -1,3 +1,8 @@
+## Article production and CantonSignals half-hour briefings (29 Dec 2026)
+- [x] Update writer gap/rolling cap, ten-minute publisher slots, shared story limits, rolling Crypto Briefings limit and x_canton half-hour slot keys; preserve quality gates, dedupe and posting safeguards.
+- [x] Verify 113 focused cadence tests and the corrected 29-test rewrite suite; platform build/typecheck passes.
+- [ ] Complete the final full-suite run and report its counts against the seven existing failures; no real posts, cron changes or deployment.
+
 ## Canton InTokenization cover corrections (25 Dec 2026)
 - [x] Correct first two video titles and thumbnails, the first film’s opening cover, online report cover and 49-page report download; browser checks and seven compatibility tests pass. Preview only.
 
