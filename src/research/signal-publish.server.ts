@@ -1,15 +1,15 @@
-/* The one place a new signal becomes visible: at most ONE per quarter-hour slot, whoever calls and however often.
+/* The one place a new signal becomes visible: at most ONE per 10-minute slot, whoever calls and however often.
    Order: a waiting Muse briefing, the intel desk, one article rewrite, a briefing, otherwise one waiting GitHub
    activity. The first that really makes a signal visible ends the run. At most one writing job per run
    (`aiCalls` is more than 1 when the article writer had to reword copied passages, or tried a second story after its
    first draft was refused: still the same job and at most one article). An intel or article run in which no page
    could be read calls no AI and is no writing job, so the next step may still follow it.
-   The gate, the shared story limits and each job's 30-minute writing clock are the jobs' own and are not touched here. */
+   The gate, the shared story limits and each job's 20-minute writing clock are the jobs' own and are not touched here. */
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
 import { publishGate, type PublishRun } from "./publish-run";
 import { releaseWaiting } from "./signal-queue.server";
 
-export const SLOT_MS = 15 * 60_000;
+export const SLOT_MS = 10 * 60_000;
 /** The host stops background work about 30 seconds after the scheduler is answered; the run ends itself before that. */
 export const PUBLISH_BUDGET_MS = 24_000;
 /** Always kept back for the GitHub fallback and the run's own record. */
@@ -66,7 +66,7 @@ function why(r: Json | undefined, drafted: boolean): string {
   return "nothing to write";
 }
 
-/** Publishes at most one signal for the current 15-minute UTC slot. A second call in the same slot does nothing. */
+/** Publishes at most one signal for the current 10-minute UTC slot. A second call in the same slot does nothing. */
 export async function runSignalPublish(request: Request, opts: Options = {}) {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const db = supabaseAdmin as any;

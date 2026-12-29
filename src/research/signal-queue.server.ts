@@ -1,4 +1,4 @@
-/* The waiting list between collecting and publishing. Collecting (feed-sync) only adds to it; the quarter-hour
+/* The waiting list between collecting and publishing. Collecting (feed-sync) only adds to it; the 10-minute
    publishing step (signal-publish.server.ts) is the only thing that moves an item into feed_items.
    One feed_sync_state row per item (`signal-wait:<feed_items id>`), so two jobs writing at the same time never
    overwrite each other: collecting only inserts rows that do not exist, publishing only changes the one row it released. */

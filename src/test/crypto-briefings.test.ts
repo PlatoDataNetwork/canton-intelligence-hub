@@ -1,5 +1,5 @@
-/* Crypto Briefings: at most one article per call and three per half hour, only from Crypto Compass, and never at the
-   expense of the quarter-hour Canton signal. In-memory database, simulated pages and AI. */
+/* Crypto Briefings: at most one article per call and nine per rolling hour, only from Crypto Compass, and never at the
+   expense of the 10-minute Canton signal. In-memory database, simulated pages and AI. */
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { memoryDb, resetDb, stateOf, table, type Row } from "./memory-db";
 
@@ -54,19 +54,19 @@ beforeEach(() => {
 });
 afterEach(() => { vi.useRealTimers(); vi.unstubAllGlobals(); vi.unstubAllEnvs(); });
 
-describe("three per half hour", () => {
-  it("publishes one per call, three in a window, and starts again in the next window", async () => {
-    for (let i = 0; i < 8; i++) queue(i);
-    for (let call = 0; call < 4; call++) {
+describe("nine per rolling hour", () => {
+  it("publishes one per call, nine in a rolling hour, and starts again when the oldest expires", async () => {
+    for (let i = 0; i < 12; i++) queue(i);
+    for (let call = 0; call < 10; call++) {
+      vi.setSystemTime(START + call * 6 * MIN);
       const result = await run();
-      expect(result).toMatchObject(call < WINDOW_MAX ? { published: 1 } : { published: 0, skipped: "half-hour limit reached" });
-      vi.setSystemTime(Date.now() + 9 * MIN); // :00, :09, :18, :27
+      expect(result).toMatchObject(call < WINDOW_MAX ? { published: 1 } : { published: 0, skipped: "rolling-hour limit reached" });
     }
-    expect(listed()).toHaveLength(3);
-    expect(ai.calls).toHaveLength(3);
+    expect(listed()).toHaveLength(9);
+    expect(ai.calls).toHaveLength(9);
     vi.setSystemTime(START + WINDOW_MS);
     expect(await run()).toMatchObject({ published: 1 });
-    expect(listed()).toHaveLength(4);
+    expect(listed()).toHaveLength(10);
   });
 
   it("lets one of several overlapping calls write, also on the very first run", async () => {
@@ -78,17 +78,21 @@ describe("three per half hour", () => {
     }
     expect(listed()).toHaveLength(2);
     await Promise.all([run(), run()]); await run(); await Promise.all([run(), run()]);
-    expect(listed()).toHaveLength(3);
+    expect(listed()).toHaveLength(5);
   });
 
-  it("counts an article in the window it is published in, not the one its run started in", async () => {
-    for (let i = 0; i < 8; i++) queue(i);
-    vi.setSystemTime(START + WINDOW_MS - 5_000);
-    ai.reply = () => { vi.setSystemTime(START + WINDOW_MS + 5_000); return answer(); };
+  it("does not reset at a fixed half-hour boundary", async () => {
+    for (let i = 0; i < 12; i++) queue(i);
+    for (let i = 0; i < 9; i++) {
+      vi.setSystemTime(START + (29 + i) * MIN);
+      expect(await run()).toMatchObject({ published: 1 });
+    }
+    expect(listed()).toHaveLength(9);
+    vi.setSystemTime(START + 38 * MIN);
+    expect(await run()).toMatchObject({ published: 0, skipped: "rolling-hour limit reached" });
+    vi.setSystemTime(START + 89 * MIN);
     expect(await run()).toMatchObject({ published: 1 });
-    ai.reply = () => answer();
-    for (let call = 0; call < 4; call++) await run();
-    expect(listed().filter((r) => Date.parse(r["published_at"]) >= START + WINDOW_MS)).toHaveLength(3);
+    expect(listed()).toHaveLength(10);
   });
 
   it("takes over an expired lock, and the run that lost it publishes nothing", async () => {
@@ -277,20 +281,20 @@ describe("the Canton jobs", () => {
     table("intel_items").push({ id: "canton", source_id: "coindesk", url: "https://coindesk.com/a", title: "Canton Network validators approve upgrade", summary: "", published_at: new Date(START - HOUR).toISOString(), status: "new", relevance: null, article_slug: null, intel_sources: { name: "CoinDesk", priority: "P2", category: "publication" } });
   };
 
-  it("leaves the shared limits, the writing clock and the quarter-hour slot untouched", async () => {
+  it("leaves the shared limits, the writing clock and the 10-minute slot untouched", async () => {
     for (let i = 0; i < 5; i++) queue(i);
     coindesk();
     for (let i = 0; i < 4; i++) await run();
-    expect(listed()).toHaveLength(3); // as many as the shared limits allow per hour and per publisher
+    expect(listed()).toHaveLength(4); // crypto has its own rolling-hour limit
     expect(table("feed_sync_state").map((r) => r["key"])).toEqual([CRYPTO_KEY]);
     expect(await runSignalPublish(request)).toMatchObject({ published: { type: "intel" }, aiCalls: 1 });
     expect(stateOf("intel-process")["written"]).toHaveLength(1);
-    expect(state()["written"]).toHaveLength(3);
+    expect(state()["written"]).toHaveLength(4);
   });
 
   it("is not held back by full shared limits or the writing clock", async () => {
     const at = new Date(START - MIN).toISOString();
-    await setState("rewrite", { written: [1, 2, 3, 4].map((n) => ({ at, url: `https://a.com/${n}`, host: "cryptocompass.com", title: `Earlier ${n}` })) });
+    await setState("rewrite", { written: [1, 2, 3, 4, 5].map((n) => ({ at, url: `https://a.com/${n}`, host: "cryptocompass.com", title: `Earlier ${n}` })) });
     await setState("write-clock:intel", { lastWriteAt: at });
     queue(0);
     expect(await run()).toMatchObject({ published: 1 });

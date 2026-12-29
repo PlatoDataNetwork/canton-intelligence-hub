@@ -109,7 +109,7 @@ export function sameEvent(a: string, b: string) {
   return shared / small >= 0.7;
 }
 
-export const DAILY_MAX = 40;
+export const DAILY_MAX = 60;
 export const DAILY_MAX_PER_HOST = 3;
 export type Candidate = { url: string; host: string; title: string; score: number; publishedAt: string };
 /** Best stories first, within the day's limits, one per event. `today` holds what was already written in the last 24 hours. */

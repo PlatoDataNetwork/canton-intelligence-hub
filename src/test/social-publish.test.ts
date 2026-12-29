@@ -61,10 +61,19 @@ describe("the hourly X briefing queue", () => {
     await run();
     expect(urls()).toEqual([src("c")]);
   });
-  it("posts once per hour however often it is called", async () => {
-    for (const id of ["a", "b", "c", "d"]) story(id, HOUR);
+  it("uses different :00 and :30 slots and never repeats the first thread's stories", async () => {
+    ["a", "b", "c", "d"].forEach((id, i) => story(id, (i + 1) * HOUR));
     await run(); await run();
     expect(sent.texts).toHaveLength(1);
+    await runSocial(new Date(NOW + 30 * 60_000), "x_canton");
+    await runSocial(new Date(NOW + 30 * 60_000), "x_canton");
+    expect(sent.texts).toHaveLength(2);
+    const posts = latest();
+    expect(posts.map((r) => r["dedupe_key"])).toEqual(["2026-12-29T11:00", "2026-12-29T11:30"]);
+    const first = posts[0]!["item_urls"] as string[], second = posts[1]!["item_urls"] as string[];
+    expect(first).toHaveLength(2);
+    expect(second).toHaveLength(2);
+    expect(second.filter((url) => first.includes(url))).toEqual([]);
   });
   it("keeps GitHub, crypto desk and trade stories out", async () => {
     story("a", HOUR, { source_type: "github" }); story("b", HOUR, { meta: { desk: "crypto" } }); story("c", HOUR, { title: "Canton Coin price surges" });
@@ -145,13 +154,14 @@ describe("dry run", () => {
     story("a", HOUR);
     const before = JSON.stringify(tables);
     for (const response of [await call('{"dryRun":true}'), await call("{}", "?dryRun=1"), await call("", "?dryRun")]) {
-      expect(await response.json()).toMatchObject({ dryRun: true, channel: "x_canton", slot: "2026-12-29T12:00", slotAlreadyClaimed: false, source: "queue", stories: [{ link: articleUrl(titleOf("a")) }] });
+      expect(await response.json()).toMatchObject({ dryRun: true, channel: "x_canton", slot: "2026-12-29T11:30", slotAlreadyClaimed: false, source: "queue", stories: [{ link: articleUrl(titleOf("a")) }] });
     }
     expect({ ...JSON.parse(before), social_posts: [], feed_sync_state: [] }).toEqual({ ...tables, social_posts: table("social_posts"), feed_sync_state: table("feed_sync_state") });
     expect(table("social_posts")).toHaveLength(0);
     expect(stateOf("social")).toEqual({});
     expect(sent.texts).toHaveLength(0);
     expect((await previewSocial()).posts[0]).toContain(titleOf("a"));
+    expect((await previewSocial("x_canton", new Date(NOW + 30 * 60_000))).slot).toBe("2026-12-29T12:00");
   });
   it("needs the scheduler's key, and a broken request never posts", async () => {
     story("a", HOUR);

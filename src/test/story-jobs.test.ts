@@ -32,7 +32,7 @@ function queue(i: number | string, over: Row = {}) {
   table("intel_items").push({ id: `item-${i}`, source_id: "coindesk", url: `https://example${i}.com/news/${i}`, title: "", summary: "", published_at: new Date(Date.now() - 60_000).toISOString(), status: "new", article_slug: null, ...over, intel_sources: source });
 }
 const item = (i: number | string) => table("intel_items").find((r) => r["id"] === `item-${i}`)!;
-// These tests are about the other rules; the half-hour rule has its own (write-clock.test.ts).
+// These tests are about the other rules; the 20-minute rule has its own (write-clock.test.ts).
 const run = () => { clearWriteClock(); return processItems(request) as Promise<Row>; };
 const runRewriteBatch: typeof rewriteBatch = (...args) => { clearWriteClock(); return rewriteBatch(...args); };
 
@@ -85,13 +85,13 @@ describe("intelligence job", () => {
     expect(ai.prompts[1]).toContain("Fireblocks launches");
   });
 
-  it("writes at most three stories in any rolling hour, counted between runs", async () => {
-    for (let i = 0; i < 5; i++) queue(i, { title: headline(i) });
-    await run(); await run(); await run();
-    expect(ai.prompts).toHaveLength(3);
+  it("writes at most five stories in any rolling hour, counted between runs", async () => {
+    for (let i = 0; i < 7; i++) queue(i, { title: headline(i) });
+    for (let i = 0; i < 5; i++) await run();
+    expect(ai.prompts).toHaveLength(5);
     vi.setSystemTime(START + HOUR - 60_000);
     expect(await run()).toMatchObject({ published: 0, eligible: 2 });
-    expect(ai.prompts).toHaveLength(3);
+    expect(ai.prompts).toHaveLength(5);
     expect(table("intel_items").filter((r) => r["status"] === "new")).toHaveLength(2); // held back, not rejected
     vi.setSystemTime(START + HOUR + 60_000);
     expect(await run()).toMatchObject({ published: 1 });
@@ -124,9 +124,9 @@ describe("intelligence job", () => {
     expect(await run()).toMatchObject({ published: 1 });
   });
 
-  it("writes at most forty stories in 24 hours", async () => {
+  it("writes at most sixty stories in 24 hours", async () => {
     const entry = (i: number) => ({ at: new Date(START - (2 + i / 10) * HOUR).toISOString(), url: `https://w${i}.com`, host: `w${i}.com`, title: `Earlier ${i}` });
-    await memoryDb.from("feed_sync_state")["upsert"]({ key: "intel-process", value: { written: Array.from({ length: 39 }, (_, i) => entry(i)) } });
+    await memoryDb.from("feed_sync_state")["upsert"]({ key: "intel-process", value: { written: Array.from({ length: 59 }, (_, i) => entry(i)) } });
     queue(1, { title: headline(1) }); queue(2, { title: headline(2) });
     expect(await run()).toMatchObject({ published: 1 });
     expect(await run()).toMatchObject({ published: 0, eligible: 1 });
@@ -152,11 +152,10 @@ describe("limits across jobs", () => {
     const save = (key: string) => (written: unknown[]) => memoryDb.from("feed_sync_state")["upsert"]({ key, value: { written } });
     const story = (n: number) => ({ url: `https://a${n}.com/1`, host: `a${n}.com`, title: headline(n) });
     const intel = storyTally(memoryDb, "intel-process", [], save("intel-process")), rewrite = storyTally(memoryDb, "rewrite", [], save("rewrite"));
-    expect(await intel.reserve(story(1))).toBe(true);
-    expect(await intel.reserve(story(2))).toBe(true);
-    const together = await Promise.all([intel.reserve(story(3)), rewrite.reserve(story(4))]);
+    for (let n = 1; n <= 4; n++) expect(await intel.reserve(story(n))).toBe(true);
+    const together = await Promise.all([intel.reserve(story(5)), rewrite.reserve(story(6))]);
     expect(together.filter(Boolean).length).toBeLessThanOrEqual(1);
-    expect((await intel.today()).length).toBeLessThanOrEqual(3);
+    expect((await intel.today()).length).toBeLessThanOrEqual(5);
   });
 });
 
@@ -171,9 +170,11 @@ describe("feed rewrite job", () => {
 
   it("never sends an off-topic or GitHub item to the AI, and shares the hour with the intelligence job", async () => {
     queue(1, { title: headline(1) });
-    const intelReply = JSON.stringify({ items: [{ n: 1, relevant: true, headline: "Fresh report from our desk today", summary: "S.", body: "A report." }] });
+    queue("extra-1", { title: "Canton Network validator clients adopt a new recovery module" });
+    queue("extra-2", { title: "Canton Network settlement banks complete a reserve audit" });
+    const intelReply = () => JSON.stringify({ items: [{ n: 1, relevant: true, headline: `Fresh report number ${ai.prompts.length} from our desk`, summary: "S.", body: "A report." }] });
     const rewriteReply = ai.reply;
-    ai.reply = () => intelReply; await run(); ai.reply = rewriteReply; ai.prompts.length = 0;
+    ai.reply = intelReply; await run(); await run(); await run(); ai.reply = rewriteReply; ai.prompts.length = 0;
     feedItem("off", { title: "Bitcoin slides as traders await inflation data" });
     feedItem("git", { title: "digital-asset/daml released v3 today", host: "github.com", source_type: "github" });
     feedItem("a", { title: headline(2), host: "a.com" });

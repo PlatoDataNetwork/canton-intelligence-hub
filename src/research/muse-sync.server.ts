@@ -1,6 +1,6 @@
 /* Muse briefings: pulled verbatim from the Muse GitHub repo's JSON Feed, never AI-rewritten. Collecting puts the new
    ones on the waiting list (signal-queue.server.ts); they reach feed_items + feed_articles (status ok) only when the
-   quarter-hour publishing step lists one. Only briefings not seen before are written. */
+   10-minute publishing step lists one. Only briefings not seen before are written. */
 export const MUSE_FEED_URL = "https://raw.githubusercontent.com/PlatoDataNetwork/canton-infiniti-feed/main/feed.json";
 export const MUSE_REPO = "https://github.com/PlatoDataNetwork/canton-infiniti-feed";
 
@@ -34,7 +34,7 @@ export function freshMuseRows(rows: ReturnType<typeof museRows>, stored: Map<str
   return rows.filter((r) => stored.get(r.item.id) !== r.item.meta.muse_hash);
 }
 
-/** Collects new Muse briefings into the waiting list; the quarter-hour publishing step lists them, one at a time,
+/** Collects new Muse briefings into the waiting list; the 10-minute publishing step lists them, one at a time,
     as these same rows. A briefing that is already listed, waiting or released is left alone. Returns how many were new. */
 export async function syncMuse(db: any, hashId: (s: string) => string, timeoutMs = 15_000) {
   const res = await fetch(MUSE_FEED_URL + "?t=" + Date.now(), { headers: { "User-Agent": "canton-signal-feed" }, signal: AbortSignal.timeout(timeoutMs) });

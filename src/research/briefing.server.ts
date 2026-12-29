@@ -1,4 +1,4 @@
-/* Writes at most once every 30 minutes (write-clock.server.ts): turns the newest Registry/Canton signals into one Canton Signals Briefing
+/* Writes at most once every 20 minutes (write-clock.server.ts): turns the newest Registry/Canton signals into one Canton Signals Briefing
    (3-4 headlines) stored like a Muse briefing so every feed view, page and attribution box shows it. */
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
 import { feedSlug } from "@/lib/feed-slug";
@@ -19,7 +19,7 @@ const INSTRUCTIONS =
 
 const statusOf = (e: unknown) => { const x = e as { statusCode?: number; status?: number; cause?: { statusCode?: number } }; return x?.statusCode ?? x?.status ?? x?.cause?.statusCode; };
 
-/* `opts.run` comes from the quarter-hour publishing step (see publish-run.ts); `request.signal` ends the wait for the AI. */
+/* `opts.run` comes from the 10-minute publishing step (see publish-run.ts); `request.signal` ends the wait for the AI. */
 export async function runBriefing(request: Request, opts: { resume?: boolean; run?: PublishRun } = {}) {
   const db = supabaseAdmin;
   const now = new Date();

@@ -68,17 +68,25 @@ describe("@CantonSignals X channel", () => {
   });
 });
 
-import { briefingSlotKey, SOCIAL_DEDUPE_WINDOW_MS } from "@/lib/social-briefing";
+import { briefingSlotKey, briefingSlotKeyFor, SOCIAL_DEDUPE_WINDOW_MS } from "@/lib/social-briefing";
 describe("social story retention", () => {
   it("keeps per-account story dedupe history for exactly 24 hours", () => {
     expect(SOCIAL_DEDUPE_WINDOW_MS).toBe(24 * 60 * 60 * 1000);
   });
 });
-describe("hourly briefing slots", () => {
+describe("briefing slots", () => {
   it("maps every minute to its hourly :00 slot", () => {
     expect(briefingSlotKey(new Date("2026-12-08T11:00:04Z"))).toBe("2026-12-08T11:00");
     expect(briefingSlotKey(new Date("2026-12-08T11:15:00Z"))).toBe("2026-12-08T11:00");
     expect(briefingSlotKey(new Date("2026-12-08T11:30:00Z"))).toBe("2026-12-08T11:00");
     expect(briefingSlotKey(new Date("2026-12-08T11:59:59Z"))).toBe("2026-12-08T11:00");
+  });
+  it("gives only @CantonSignals separate :00 and :30 slots", () => {
+    expect(briefingSlotKeyFor("x_canton", new Date("2026-12-08T11:00:04Z"))).toBe("2026-12-08T11:00");
+    expect(briefingSlotKeyFor("x_canton", new Date("2026-12-08T11:29:59Z"))).toBe("2026-12-08T11:00");
+    expect(briefingSlotKeyFor("x_canton", new Date("2026-12-08T11:30:00Z"))).toBe("2026-12-08T11:30");
+    expect(briefingSlotKeyFor("x_canton", new Date("2026-12-08T11:59:59Z"))).toBe("2026-12-08T11:30");
+    expect(briefingSlotKeyFor("x", new Date("2026-12-08T11:30:00Z"))).toBe("2026-12-08T11:00");
+    expect(briefingSlotKeyFor("x_infiniti", new Date("2026-12-08T11:30:00Z"))).toBe("2026-12-08T11:00");
   });
 });

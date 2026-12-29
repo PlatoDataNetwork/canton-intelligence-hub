@@ -181,10 +181,10 @@ export const categoryOf = (o: AiOut) => (o.category && CATEGORIES.includes(o.cat
 
 /** Writes at most one story: the strongest queued item that passes the gate, within the hour's, day's and publisher's
     limits shared with the rewrite and briefing jobs. Off-topic items are rejected in plain code, before any page read or AI call. */
-/* The original page is read and judged before anything is taken for the story: its place, the half-hour write turn and
+/* The original page is read and judged before anything is taken for the story: its place, the 20-minute write turn and
    the run's writing job. A story whose page cannot be read is skipped, never written from the feed summary, and the run
    moves on to the next best one. `unreadable` in the result counts those pages.
-   `opts.run` comes from the quarter-hour publishing step: it is told about the AI call and can close the run, after
+   `opts.run` comes from the 10-minute publishing step: it is told about the AI call and can close the run, after
    which nothing more is saved but the released lock. `request.signal` ends the wait for the AI; `opts.deadline`
    (epoch ms) is when the step itself ends. */
 type ProcessOptions = { resume?: boolean; run?: PublishRun; deadline?: number };

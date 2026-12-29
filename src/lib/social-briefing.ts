@@ -20,6 +20,13 @@ export type Channel = "telegram" | "linkedin" | "x" | "x_canton" | "x_infiniti" 
 export const isXChannel = (c: Channel) => c === "x" || c === "x_canton" || c === "x_infiniti";
 /** Hourly briefing slot (UTC ISO hour), e.g. "2026-12-13T11:00". */
 export const briefingSlotKey = (now: Date) => { const d = new Date(now); d.setUTCMinutes(0, 0, 0); return d.toISOString().slice(0, 16); };
+/** @CantonSignals posts at :00 and :30; every other X account keeps its hourly :00 slot. */
+export const briefingSlotKeyFor = (channel: Channel, now: Date) => {
+  if (channel !== "x_canton") return briefingSlotKey(now);
+  const d = new Date(now);
+  d.setUTCMinutes(d.getUTCMinutes() < 30 ? 0 : 30, 0, 0);
+  return d.toISOString().slice(0, 16);
+};
 /** X accounts get only the "Canton Briefings" thread; single "Canton Signals" posts stay on Telegram/LinkedIn. */
 export const postsSignals = (c: Channel) => !isXChannel(c);
 export type FeedRow = { url: string; title: string; description: string; source_type: string; published_at: string | null };

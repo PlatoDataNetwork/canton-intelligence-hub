@@ -5,7 +5,7 @@ import { GATE_CONFIG } from "@/site/story-gate-site";
 import { DAILY_MAX, DAILY_MAX_PER_HOST, pickStories, type Candidate } from "./story-gate";
 
 /** Spreads the day's stories: at most this many in any rolling hour. */
-export const HOURLY_MAX = 3;
+export const HOURLY_MAX = 5;
 /** Our own briefings count towards the hour and the day; the publisher limit is for the sources we write about. */
 export const OWN_HOST = "canton.w3ai.io";
 

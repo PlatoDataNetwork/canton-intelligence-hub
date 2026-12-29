@@ -1,5 +1,5 @@
-/* Crypto Briefings: general crypto news from Crypto Compass, in addition to the quarter-hour Canton signal.
-   At most one article per call and WINDOW_MAX per half-hour window, whoever calls and however often. The job has its
+/* Crypto Briefings: general crypto news from Crypto Compass, in addition to the 10-minute Canton signal.
+   At most one article per call and WINDOW_MAX in any rolling 60 minutes, whoever calls and however often. The job has its
    own feed_sync_state row (lock, written stories, last result) and never takes or counts a place in the limits, the
    writing clock or the slot of the Canton jobs. It only reads their lists, so no page or event is published twice. */
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
@@ -18,9 +18,9 @@ import { readOriginal, type OriginalArticle } from "./source-links";
 const db = supabaseAdmin as any;
 const TABLE = "feed_sync_state";
 export const CRYPTO_KEY = "crypto-briefings";
-export const WINDOW_MS = 30 * 60_000;
-/** Articles per half-hour window (:00-:29, :30-:59), the owner's limit. */
-export const WINDOW_MAX = 3;
+export const WINDOW_MS = 60 * 60_000;
+/** Articles in any rolling 60 minutes, the owner's limit. */
+export const WINDOW_MAX = 9;
 const DAY_MS = 86_400_000;
 /** Only stories this young are used. */
 const ITEM_MAX_AGE_MS = DAY_MS;
@@ -40,8 +40,7 @@ type State = { rev: string; lockUntil: number; written: CryptoWritten[]; failed:
 type Item = { id: string; url: string; title: string; summary: string | null; published_at: string; status: string; relevance: string | null; article_slug: string | null; intel_sources?: { name?: string; priority?: string } };
 type Result = Record<string, unknown>;
 
-const windowOf = (at: number) => Math.floor(at / WINDOW_MS);
-const inWindow = (written: CryptoWritten[], now: number) => written.filter((w) => windowOf(Date.parse(w.at)) === windowOf(now)).length;
+const inWindow = (written: CryptoWritten[], now: number) => written.filter((w) => now - Date.parse(w.at) < WINDOW_MS).length;
 const entry = (it: Item) => ({ url: it.url, title: it.title, summary: it.summary ?? "", published_at: it.published_at });
 
 /** The job's state row. Every save is made only if the row is still the one this run last saw, so of two calls that
@@ -99,7 +98,7 @@ async function readPublished(urls: string[], own: CryptoWritten[], now: number, 
   };
 }
 
-/** Writes at most one Crypto Briefing inside the same time budget as the quarter-hour step. */
+/** Writes at most one Crypto Briefing inside the same time budget as the 10-minute step. */
 export async function runCryptoBriefing(request: Request, opts: { budgetMs?: number } = {}): Promise<Result> {
   const budget = opts.budgetMs ?? PUBLISH_BUDGET_MS, deadline = Date.now() + budget;
   const out = await attempt(budget, () => {}, (run) => locked(request, run, deadline), (r) => r["published"] === 1);
@@ -112,7 +111,7 @@ async function locked(request: Request, run: PublishRun, deadline: number): Prom
   const now = Date.now(), store = await openState(now);
   if (store.pausedUntil > now) return { published: 0, skipped: "paused", reason: store.pausedReason };
   if (store.lockUntil > now) return { published: 0, skipped: "locked" };
-  if (inWindow(store.written(), now) >= WINDOW_MAX) return { published: 0, skipped: "half-hour limit reached" };
+  if (inWindow(store.written(), now) >= WINDOW_MAX) return { published: 0, skipped: "rolling-hour limit reached" };
   if (!await store.save({ lockUntil: now + LOCK_MS, written: store.written(), failed: store.failed, pausedUntil: 0 })) return { published: 0, skipped: "locked" };
   const close = (lastResult: Result, extra: Partial<State> = {}) => store.save({ lockUntil: 0, failed: store.failed, lastRun: new Date(now).toISOString(), lastResult, ...extra });
   try {
@@ -218,11 +217,11 @@ function promptOf(it: Item, original: OriginalArticle, headlines: string[]) {
   return `${sourcePrompt(1, it, original)}\n\nAlready published:\n${related.map((h) => `- ${h}`).join("\n") || "none"}`;
 }
 
-/** Makes one article visible. Its place in the half hour is counted first, at the moment it is published: if anything
+/** Makes one article visible. Its place in the rolling hour is counted first, at the moment it is published: if anything
     after that fails the place stays used, so the limit can never be passed. */
 async function deliver(it: Item, article: FeedArticle, run: PublishRun, store: Store, fresh = false): Promise<Result> {
   const at = Date.now(), others = store.written().filter((w) => w.url !== it.url);
-  if (inWindow(others, at) >= WINDOW_MAX) return { published: 0, skipped: "half-hour limit reached" };
+  if (inWindow(others, at) >= WINDOW_MAX) return { published: 0, skipped: "rolling-hour limit reached" };
   if (!run.enter()) return { published: 0, skipped: "run closed" };
   const time = new Date(at).toISOString();
   if (!await store.save({ written: [...others, { at: time, url: it.url, title: it.title, headline: article.title }] })) return { published: 0, skipped: "lock lost" };

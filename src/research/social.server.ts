@@ -1,9 +1,9 @@
-/* Social publisher: at :00 each X account gets one "Canton Briefings" thread (no single
-   "Canton Signals" posts on X), from a week-long queue of stories it never carried, else one older Canton story
+/* Social publisher: each X account gets one "Canton Briefings" thread at :00, and @CantonSignals also at :30
+   (no single "Canton Signals" posts on X), from a week-long queue of stories it never carried, else one older Canton story
    labelled "From the archive". Only stories whose page opens are posted, on every channel. Telegram/LinkedIn also get up to 4 single signals and an hourly briefing. Bounded, single-flight, deduplicated per channel in social_posts; a channel that rejects its
    credentials is paused until it is reconnected. No AI is used: copy comes from the published feed. */
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
-import { ARCHIVE_REST_MS, BRIEFING_HEADLINES, QUEUE_LOOKBACK_MS, SIGNALS_PER_RUN, SOCIAL_DEDUPE_WINDOW_MS, X_BRIEFING_HEADLINES, articleUrl, briefingSlotKey, fitsX, formatBriefingPost, formatSignalPost, isXChannel, pickSignals, postsSignals, publishedWithin, rowsForChannel, storyKeys, usedStories, type Channel, type FeedRow } from "@/lib/social-briefing";
+import { ARCHIVE_REST_MS, BRIEFING_HEADLINES, QUEUE_LOOKBACK_MS, SIGNALS_PER_RUN, SOCIAL_DEDUPE_WINDOW_MS, X_BRIEFING_HEADLINES, articleUrl, briefingSlotKeyFor, fitsX, formatBriefingPost, formatSignalPost, isXChannel, pickSignals, postsSignals, publishedWithin, rowsForChannel, storyKeys, usedStories, type Channel, type FeedRow } from "@/lib/social-briefing";
 import { feedSlug } from "@/lib/feed-slug";
 import { findFeedStory, readyFeedUrls } from "@/lib/server/feed-story.server";
 import { GATE_CONFIG } from "@/site/story-gate-site";
@@ -53,7 +53,7 @@ function senders(): Partial<Record<Channel, Sender>> {
   if (consumerKey && consumerSecret && accessToken && accessSecret) {
     out.x = createXPublisher({ consumerKey, consumerSecret, accessToken, accessSecret }).send;
   }
-  // @CantonSignals: same schedule and copy as @infinitimarkets; may reuse the same X developer app keys.
+  // @CantonSignals: the same copy as @infinitimarkets, at :00 and :30; may reuse the same X developer app keys.
   const cToken = process.env["CANTON_X_ACCESS_TOKEN"];
   const cSecret = process.env["CANTON_X_ACCESS_TOKEN_SECRET"];
   const cKey = process.env["CANTON_X_CONSUMER_KEY"] || consumerKey;
@@ -188,7 +188,7 @@ async function planChannel(run: Run, channel: Channel): Promise<Plan> {
       stories = await chooseArchive(run, channel, usedStories(prior.filter((p) => Date.parse(p.created_at) >= rest)), skipped);
       source = stories.length ? "archive" : "none";
     }
-    const jobs: Job[] = stories.length ? [{ kind: "briefing", key: briefingSlotKey(now), urls: stories.map((r) => r.url), text: formatBriefingPost(stories, now, channel, source === "archive") }] : [];
+    const jobs: Job[] = stories.length ? [{ kind: "briefing", key: briefingSlotKeyFor(channel, now), urls: stories.map((r) => r.url), text: formatBriefingPost(stories, now, channel, source === "archive") }] : [];
     return { jobs, source, waiting: queue.length, stories, skipped };
   }
   // Never repeat a story this account carried in any format during the past 24 hours.
@@ -207,10 +207,11 @@ const startRun = async (now: Date): Promise<Run> => {
   return { now, feed: (await readStories(new Date(now.getTime() - QUEUE_LOOKBACK_MS), now)).rows, deadline, checks: new Map() };
 };
 
-/** Dry run: what the next hourly run would post on one account. Never sends, claims a slot, takes the lock or saves anything. */
+/** Dry run: what the next run would post on one account. Never sends, claims a slot, takes the lock or saves anything. */
 export async function previewSocial(channel: Channel = "x_canton", now = new Date()) {
-  const at = new Date((Math.floor(now.getTime() / HOUR) + 1) * HOUR);
-  const slot = isXChannel(channel) ? briefingSlotKey(at) : at.toISOString().slice(0, 13);
+  const interval = channel === "x_canton" ? HOUR / 2 : HOUR;
+  const at = new Date((Math.floor(now.getTime() / interval) + 1) * interval);
+  const slot = isXChannel(channel) ? briefingSlotKeyFor(channel, at) : at.toISOString().slice(0, 13);
   const [{ data: st }, { data: claimed }, plan] = await Promise.all([
     db.from("feed_sync_state").select("value").eq("key", "social").maybeSingle(),
     db.from("social_posts").select("id").eq("channel", channel).eq("kind", "briefing").eq("dedupe_key", slot).maybeSingle(),
@@ -248,7 +249,7 @@ export async function runSocial(now = new Date(), onlyChannel?: Channel) {
   type Tally = { sent: number; failed: number; lastError: string | null; source?: Plan["source"]; waiting?: number; skipped?: Skipped[] };
   const result: Record<string, Tally> = {};
 
-  // The hourly slot key plus the unique channel+kind+key claim gives each account exactly one
+  // The slot key plus the unique channel+kind+key claim gives each account exactly one
   // briefing per slot, even on retries/overlaps.
   // Channels run side by side so one slow account cannot use up the run and starve the others.
   await Promise.all(channels.map(async ([channel, send]) => {

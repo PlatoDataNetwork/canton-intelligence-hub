@@ -280,11 +280,11 @@ function statusOf(e: unknown): number | undefined {
 /* Bounded, single-flight batch: rewrites up to BATCH stories that pass the gate and have no stored rewrite yet,
    within the limits shared with the other writing jobs. Stories are written one at a time and each result is saved
    as soon as it exists; the run stops itself inside the host's time limit and always writes its state.
-   A page is read and judged before anything is taken for it: the story's place, the half-hour write turn and the
+   A page is read and judged before anything is taken for it: the story's place, the 20-minute write turn and the
    run's writing job are used only once a readable, accepted page goes to the AI. An unreadable or refused page
    costs a read and the run moves on to the next best story.
    In the result `failed` counts every failed story and `unreadable` those of them whose page could not be read. */
-/* `limit`, `retitle: false` and `run` are for the quarter-hour publishing step: one story, no headline repair, and a
+/* `limit`, `retitle: false` and `run` are for the 10-minute publishing step: one story, no headline repair, and a
    run it can close. Without them the job behaves as before. */
 export async function runRewriteBatch(request: Request, opts: { resume?: boolean; urls?: string[]; budgetMs?: number; limit?: number; retitle?: boolean; run?: PublishRun } = {}) {
   const db = supabaseAdmin;

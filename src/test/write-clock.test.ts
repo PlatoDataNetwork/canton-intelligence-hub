@@ -1,4 +1,4 @@
-/* One rule for every job that writes with the AI: at most once every 30 minutes, whoever starts it. */
+/* One rule for every job that writes with the AI: 20 minutes apart and at most three turns in a rolling hour. */
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { memoryDb, resetDb, stateOf, table, type Row } from "./memory-db";
 
@@ -34,15 +34,33 @@ beforeEach(() => {
 afterEach(() => { vi.useRealTimers(); vi.unstubAllGlobals(); });
 
 describe("the writing clock", () => {
-  it("is set to 30 minutes, for each job on its own", async () => {
-    expect(WRITE_EVERY_MINUTES).toBe(30);
+  it("allows turns at 0, 20 and 40 minutes, refuses an early or fourth turn, and keeps jobs separate", async () => {
+    expect(WRITE_EVERY_MINUTES).toBe(20);
     expect(await takeWriteTurn(memoryDb, TABLE, "rewrite")).toBe(true);
     expect(await takeWriteTurn(memoryDb, TABLE, "rewrite")).toBe(false);
     expect(await takeWriteTurn(memoryDb, TABLE, "briefing")).toBe(true);
-    vi.setSystemTime(START + 28 * MINUTE);
-    expect(await writeWait(memoryDb, TABLE, "rewrite")).toBeTruthy();
-    vi.setSystemTime(START + 30 * MINUTE);
+    vi.setSystemTime(START + 10 * MINUTE);
+    expect(await takeWriteTurn(memoryDb, TABLE, "rewrite")).toBe(false);
+    expect(await writeWait(memoryDb, TABLE, "rewrite")).toBe(new Date(START + 19 * MINUTE).toISOString());
+    vi.setSystemTime(START + 20 * MINUTE);
     expect(await takeWriteTurn(memoryDb, TABLE, "rewrite")).toBe(true);
+    vi.setSystemTime(START + 40 * MINUTE);
+    expect(await takeWriteTurn(memoryDb, TABLE, "rewrite")).toBe(true);
+    vi.setSystemTime(START + 59 * MINUTE);
+    expect(await takeWriteTurn(memoryDb, TABLE, "rewrite")).toBe(false);
+    expect(await writeWait(memoryDb, TABLE, "rewrite")).toBe(new Date(START + 60 * MINUTE).toISOString());
+    vi.setSystemTime(START + 60 * MINUTE);
+    expect(await takeWriteTurn(memoryDb, TABLE, "rewrite")).toBe(true);
+    expect(stateOf("write-clock:rewrite")["turns"]).toHaveLength(3);
+  });
+
+  it("treats an old lastWriteAt value as one turn", async () => {
+    await memoryDb.from(TABLE)["upsert"]({ key: "write-clock:rewrite", value: { lastWriteAt: new Date(START).toISOString() } });
+    vi.setSystemTime(START + 10 * MINUTE);
+    expect(await takeWriteTurn(memoryDb, TABLE, "rewrite")).toBe(false);
+    vi.setSystemTime(START + 20 * MINUTE);
+    expect(await takeWriteTurn(memoryDb, TABLE, "rewrite")).toBe(true);
+    expect(stateOf("write-clock:rewrite")).toMatchObject({ lastWriteAt: new Date(START + 20 * MINUTE).toISOString(), turns: [new Date(START).toISOString(), new Date(START + 20 * MINUTE).toISOString()] });
   });
 
   it("writes nothing when the clock cannot be read or saved", async () => {
@@ -61,7 +79,7 @@ describe("every writing job keeps to it", () => {
     vi.setSystemTime(START + 5 * MINUTE);
     for (const opts of [{}, { resume: true }, { urls: ["https://h5.com/news/5"] }]) expect(await runRewriteBatch(request, opts)).toMatchObject({ skipped: "interval" });
     expect(ai.prompts).toHaveLength(calls);
-    vi.setSystemTime(START + 30 * MINUTE);
+    vi.setSystemTime(START + 20 * MINUTE);
     await runRewriteBatch(request);
     expect(ai.prompts.length).toBeGreaterThan(calls);
   });
@@ -73,7 +91,7 @@ describe("every writing job keeps to it", () => {
     add(2);
     expect(await retitleBatch(request)).toMatchObject({ attempted: 0, skipped: "interval", next: 0 });
     expect(ai.prompts).toHaveLength(1);
-    vi.setSystemTime(START + 30 * MINUTE);
+    vi.setSystemTime(START + 20 * MINUTE);
     expect(await retitleBatch(request)).toMatchObject({ attempted: 1 });
   });
 
@@ -94,7 +112,7 @@ describe("every writing job keeps to it", () => {
     expect(await processItems(request, { resume: true })).toMatchObject({ published: 0, waiting: "interval" });
     expect(ai.prompts).toHaveLength(1);
     expect(table("intel_items").filter((r) => r["status"] === "new")).toHaveLength(2);
-    vi.setSystemTime(START + 30 * MINUTE);
+    vi.setSystemTime(START + 20 * MINUTE);
     await processItems(request);
     expect(ai.prompts).toHaveLength(2);
   });

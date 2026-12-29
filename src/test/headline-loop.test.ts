@@ -18,7 +18,7 @@ import { hashId, runFeedSync } from "@/research/feed-sync.server";
 import { syncRss } from "@/research/rss-sync.server";
 import { retitleBatch as repair } from "@/research/rewrite.server";
 
-// These tests are about paying once per story; the half-hour rule has its own (write-clock.test.ts).
+// These tests are about paying once per story; the 20-minute rule has its own (write-clock.test.ts).
 const retitleBatch: typeof repair = (...args) => { clearWriteClock(); return repair(...args); };
 const request = new Request("https://canton-signals.lovable.app/api/public/feed-rewrite");
 const URL_A = "https://example.com/news/a";

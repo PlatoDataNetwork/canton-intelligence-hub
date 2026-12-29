@@ -1,4 +1,4 @@
-/* What the quarter-hour publishing step hands to a writing job so the job can be stopped safely. Pure; no I/O.
+/* What the 10-minute publishing step hands to a writing job so the job can be stopped safely. Pure; no I/O.
    A job that is started without it (its own route, a request by hand) behaves exactly as before. */
 
 /** `wrote`: an AI call is about to be made. `enter`: called right before a write that can make a signal visible;

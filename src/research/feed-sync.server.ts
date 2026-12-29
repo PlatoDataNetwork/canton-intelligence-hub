@@ -1,6 +1,6 @@
 /* Scheduled Canton Signal Feed sync: rotates registry website scans into feed_items (hidden until their article
    is complete) and collects GitHub activity and Muse briefings into the waiting list. It never makes a GitHub or
-   Muse signal visible itself: only the quarter-hour publishing step (signal-publish.server.ts) does. */
+   Muse signal visible itself: only the 10-minute publishing step (signal-publish.server.ts) does. */
 import sources from "./feed-sources.json";
 import { scanCantonFeed, type FeedProject } from "./feed.server";
 import { githubOwners, githubPool, isCantonRepo } from "./github-policy";

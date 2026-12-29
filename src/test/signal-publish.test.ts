@@ -1,4 +1,4 @@
-/* One new visible signal per quarter-hour slot, never a burst: the publishing step, the waiting list between
+/* One new visible signal per 10-minute slot, never a burst: the publishing step, the waiting list between
    collecting and publishing, and collecting that no longer publishes by itself. In-memory database only. */
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { clearWriteClock, memoryDb, resetDb, stateOf, table, type Row } from "./memory-db";
@@ -67,7 +67,7 @@ beforeEach(() => {
 });
 afterEach(() => { vi.useRealTimers(); vi.unstubAllGlobals(); });
 
-describe("one signal per quarter-hour slot", () => {
+describe("one signal per 10-minute slot", () => {
   it("publishes one signal for two calls in the same slot, also when they arrive together", async () => {
     await enqueueSignals(memoryDb, [gh(push(1)), gh(push(2, { repo: { name: "0xsend/nix-dpm" } })), gh(push(3, { repo: { name: "0xsend/homebrew-canton" } }))]);
     const [a, b] = await Promise.all([publish(), publish()]);
@@ -199,7 +199,7 @@ describe("only a published article counts", () => {
   });
 
   it("falls through to GitHub with no AI call when the shared limits are reached", async () => {
-    const written = [1, 2, 3].map((n) => ({ at: new Date(START - n * 60_000).toISOString(), url: `https://w${n}.com/1`, host: `w${n}.com`, title: `Earlier story ${n}` }));
+    const written = [1, 2, 3, 4, 5].map((n) => ({ at: new Date(START - n * 60_000).toISOString(), url: `https://w${n}.com/1`, host: `w${n}.com`, title: `Earlier story ${n}` }));
     await memoryDb.from("feed_sync_state")["upsert"]({ key: "briefing", value: { written } });
     expect(await publish()).toMatchObject({ published: { type: "github" }, aiCalls: 0 });
     expect(ai.prompts).toHaveLength(0);
@@ -207,9 +207,9 @@ describe("only a published article counts", () => {
     expect(table("intel_items")[0]!["status"]).toBe("new"); // held back, not rejected
   });
 
-  it("falls through to GitHub while a job waits for its half hour, and keeps the clock", async () => {
+  it("falls through to GitHub while a job waits for its 20-minute gap, and keeps the clock", async () => {
     await publish(); // intel writes now
-    vi.setSystemTime(Date.now() + SLOT_MS); // the clocks are not cleared: 15 minutes later every job that wrote still waits
+    vi.setSystemTime(Date.now() + SLOT_MS); // the clocks are not cleared: 10 minutes later every job that wrote still waits
     intelItem(5);
     await enqueueSignals(memoryDb, [gh(release(2, "0xsend/nix-dpm"))]);
     const calls = ai.prompts.length;
