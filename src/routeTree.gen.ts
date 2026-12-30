@@ -43,8 +43,11 @@ import { Route as DashboardChar91indexChar93RouteImport } from './routes/_dashbo
 import { Route as Char91DotwellKnownChar93OauthProtectedResourceRouteImport } from './routes/[.well-known]/oauth-protected-resource'
 import { Route as DashboardSplatRouteImport } from './routes/_dashboard.$'
 import { Route as DashboardAdoptionRouteImport } from './routes/_dashboard.adoption'
+import { Route as DashboardAgentSdkRouteImport } from './routes/_dashboard.agent-sdk'
+import { Route as DashboardAlertsRouteImport } from './routes/_dashboard.alerts'
 import { Route as DashboardAnalystRouteImport } from './routes/_dashboard.analyst'
 import { Route as DashboardApiRouteImport } from './routes/_dashboard.api'
+import { Route as DashboardApiAnalyticsRouteImport } from './routes/_dashboard.api-analytics'
 import { Route as DashboardApiDocsRouteImport } from './routes/_dashboard.api-docs'
 import { Route as DashboardBacktestRouteImport } from './routes/_dashboard.backtest'
 import { Route as DashboardCalendarRouteImport } from './routes/_dashboard.calendar'
@@ -64,9 +67,13 @@ import { Route as DashboardDivergenceRouteImport } from './routes/_dashboard.div
 import { Route as DashboardExplorerRouteImport } from './routes/_dashboard.explorer'
 import { Route as DashboardExportsRouteImport } from './routes/_dashboard.exports'
 import { Route as DashboardGithubRouteImport } from './routes/_dashboard.github'
+import { Route as DashboardGovernanceRouteImport } from './routes/_dashboard.governance'
 import { Route as DashboardGraphRouteImport } from './routes/_dashboard.graph'
+import { Route as DashboardLearnRouteImport } from './routes/_dashboard.learn'
 import { Route as DashboardMethodRouteImport } from './routes/_dashboard.method'
 import { Route as DashboardMindmapRouteImport } from './routes/_dashboard.mindmap'
+import { Route as DashboardNetworkStatusRouteImport } from './routes/_dashboard.network-status'
+import { Route as DashboardOracleRouteImport } from './routes/_dashboard.oracle'
 import { Route as DashboardOverviewRouteImport } from './routes/_dashboard.overview'
 import { Route as DashboardOverviewDigitalRouteImport } from './routes/_dashboard.overview-digital'
 import { Route as DashboardOverviewOriginalRouteImport } from './routes/_dashboard.overview-original'
@@ -83,6 +90,7 @@ import { Route as DashboardWikiRouteImport } from './routes/_dashboard.wiki'
 import { Route as AdminIndexRouteImport } from './routes/admin.index'
 import { Route as AdminResetPasswordRouteImport } from './routes/admin.reset-password'
 import { Route as ApiAgentRouteImport } from './routes/api/agent'
+import { Route as ApiTelemetryRouteImport } from './routes/api/telemetry'
 import { Route as AppIndexRouteImport } from './routes/app.index'
 import { Route as AppSplatRouteImport } from './routes/app.$'
 import { Route as BlogIndexRouteImport } from './routes/blog.index'
@@ -132,6 +140,7 @@ import { Route as ApiPublicChatRouteImport } from './routes/api/public/chat'
 import { Route as ApiPublicCipCompareRouteImport } from './routes/api/public/cip-compare'
 import { Route as ApiPublicCipPortfolioRouteImport } from './routes/api/public/cip-portfolio'
 import { Route as ApiPublicCipSyncRouteImport } from './routes/api/public/cip-sync'
+import { Route as ApiPublicCipsRouteImport } from './routes/api/public/cips'
 import { Route as ApiPublicCompanyAnalyticsRouteImport } from './routes/api/public/company-analytics'
 import { Route as ApiPublicCrawlerVisitsRouteImport } from './routes/api/public/crawler-visits'
 import { Route as ApiPublicCryptoBriefingsRouteImport } from './routes/api/public/crypto-briefings'
@@ -157,6 +166,7 @@ import { Route as ApiPublicResearchRouteImport } from './routes/api/public/resea
 import { Route as ApiPublicResearchSearchRouteImport } from './routes/api/public/research-search'
 import { Route as ApiPublicResearchSuggestRouteImport } from './routes/api/public/research-suggest'
 import { Route as ApiPublicSignalPublishRouteImport } from './routes/api/public/signal-publish'
+import { Route as ApiPublicSignalSearchRouteImport } from './routes/api/public/signal-search'
 import { Route as ApiPublicSignalsRouteImport } from './routes/api/public/signals'
 import { Route as ApiPublicSiteCaptureRouteImport } from './routes/api/public/site-capture'
 import { Route as ApiPublicSiteCaptureImageRouteImport } from './routes/api/public/site-capture-image'
@@ -379,6 +389,16 @@ const DashboardAdoptionRoute = DashboardAdoptionRouteImport.update({
   path: '/adoption',
   getParentRoute: () => DashboardRoute,
 } as any)
+const DashboardAgentSdkRoute = DashboardAgentSdkRouteImport.update({
+  id: '/agent-sdk',
+  path: '/agent-sdk',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardAlertsRoute = DashboardAlertsRouteImport.update({
+  id: '/alerts',
+  path: '/alerts',
+  getParentRoute: () => DashboardRoute,
+} as any)
 const DashboardAnalystRoute = DashboardAnalystRouteImport.update({
   id: '/analyst',
   path: '/analyst',
@@ -387,6 +407,11 @@ const DashboardAnalystRoute = DashboardAnalystRouteImport.update({
 const DashboardApiRoute = DashboardApiRouteImport.update({
   id: '/api',
   path: '/api',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardApiAnalyticsRoute = DashboardApiAnalyticsRouteImport.update({
+  id: '/api-analytics',
+  path: '/api-analytics',
   getParentRoute: () => DashboardRoute,
 } as any)
 const DashboardApiDocsRoute = DashboardApiDocsRouteImport.update({
@@ -485,9 +510,19 @@ const DashboardGithubRoute = DashboardGithubRouteImport.update({
   path: '/github',
   getParentRoute: () => DashboardRoute,
 } as any)
+const DashboardGovernanceRoute = DashboardGovernanceRouteImport.update({
+  id: '/governance',
+  path: '/governance',
+  getParentRoute: () => DashboardRoute,
+} as any)
 const DashboardGraphRoute = DashboardGraphRouteImport.update({
   id: '/graph',
   path: '/graph',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardLearnRoute = DashboardLearnRouteImport.update({
+  id: '/learn',
+  path: '/learn',
   getParentRoute: () => DashboardRoute,
 } as any)
 const DashboardMethodRoute = DashboardMethodRouteImport.update({
@@ -498,6 +533,16 @@ const DashboardMethodRoute = DashboardMethodRouteImport.update({
 const DashboardMindmapRoute = DashboardMindmapRouteImport.update({
   id: '/mindmap',
   path: '/mindmap',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardNetworkStatusRoute = DashboardNetworkStatusRouteImport.update({
+  id: '/network-status',
+  path: '/network-status',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardOracleRoute = DashboardOracleRouteImport.update({
+  id: '/oracle',
+  path: '/oracle',
   getParentRoute: () => DashboardRoute,
 } as any)
 const DashboardOverviewRoute = DashboardOverviewRouteImport.update({
@@ -581,6 +626,11 @@ const AdminResetPasswordRoute = AdminResetPasswordRouteImport.update({
 const ApiAgentRoute = ApiAgentRouteImport.update({
   id: '/api/agent',
   path: '/api/agent',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiTelemetryRoute = ApiTelemetryRouteImport.update({
+  id: '/api/telemetry',
+  path: '/api/telemetry',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AppIndexRoute = AppIndexRouteImport.update({
@@ -836,6 +886,11 @@ const ApiPublicCipSyncRoute = ApiPublicCipSyncRouteImport.update({
   path: '/api/public/cip-sync',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicCipsRoute = ApiPublicCipsRouteImport.update({
+  id: '/api/public/cips',
+  path: '/api/public/cips',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicCompanyAnalyticsRoute =
   ApiPublicCompanyAnalyticsRouteImport.update({
     id: '/api/public/company-analytics',
@@ -965,6 +1020,11 @@ const ApiPublicResearchSuggestRoute =
 const ApiPublicSignalPublishRoute = ApiPublicSignalPublishRouteImport.update({
   id: '/api/public/signal-publish',
   path: '/api/public/signal-publish',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicSignalSearchRoute = ApiPublicSignalSearchRouteImport.update({
+  id: '/api/public/signal-search',
+  path: '/api/public/signal-search',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiPublicSignalsRoute = ApiPublicSignalsRouteImport.update({
@@ -1275,8 +1335,11 @@ export interface FileRoutesByFullPath {
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/$': typeof DashboardSplatRoute
   '/adoption': typeof DashboardAdoptionRoute
+  '/agent-sdk': typeof DashboardAgentSdkRoute
+  '/alerts': typeof DashboardAlertsRoute
   '/analyst': typeof DashboardAnalystRoute
   '/api': typeof DashboardApiRoute
+  '/api-analytics': typeof DashboardApiAnalyticsRoute
   '/api-docs': typeof DashboardApiDocsRoute
   '/backtest': typeof DashboardBacktestRoute
   '/calendar': typeof DashboardCalendarRoute
@@ -1296,10 +1359,14 @@ export interface FileRoutesByFullPath {
   '/explorer': typeof DashboardExplorerRoute
   '/exports': typeof DashboardExportsRoute
   '/github': typeof DashboardGithubRoute
+  '/governance': typeof DashboardGovernanceRoute
   '/graph': typeof DashboardGraphRoute
   '/index': typeof DashboardChar91indexChar93Route
+  '/learn': typeof DashboardLearnRoute
   '/method': typeof DashboardMethodRoute
   '/mindmap': typeof DashboardMindmapRoute
+  '/network-status': typeof DashboardNetworkStatusRoute
+  '/oracle': typeof DashboardOracleRoute
   '/overview': typeof DashboardOverviewRoute
   '/overview-digital': typeof DashboardOverviewDigitalRoute
   '/overview-original': typeof DashboardOverviewOriginalRoute
@@ -1315,6 +1382,7 @@ export interface FileRoutesByFullPath {
   '/wiki': typeof DashboardWikiRoute
   '/admin/reset-password': typeof AdminResetPasswordRoute
   '/api/agent': typeof ApiAgentRoute
+  '/api/telemetry': typeof ApiTelemetryRoute
   '/app/$': typeof AppSplatRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/feed/$slug': typeof FeedSlugRoute
@@ -1353,6 +1421,7 @@ export interface FileRoutesByFullPath {
   '/api/public/cip-compare': typeof ApiPublicCipCompareRoute
   '/api/public/cip-portfolio': typeof ApiPublicCipPortfolioRoute
   '/api/public/cip-sync': typeof ApiPublicCipSyncRoute
+  '/api/public/cips': typeof ApiPublicCipsRoute
   '/api/public/company-analytics': typeof ApiPublicCompanyAnalyticsRoute
   '/api/public/crawler-visits': typeof ApiPublicCrawlerVisitsRoute
   '/api/public/crypto-briefings': typeof ApiPublicCryptoBriefingsRoute
@@ -1378,6 +1447,7 @@ export interface FileRoutesByFullPath {
   '/api/public/research-search': typeof ApiPublicResearchSearchRoute
   '/api/public/research-suggest': typeof ApiPublicResearchSuggestRoute
   '/api/public/signal-publish': typeof ApiPublicSignalPublishRoute
+  '/api/public/signal-search': typeof ApiPublicSignalSearchRoute
   '/api/public/signals': typeof ApiPublicSignalsRoute
   '/api/public/site-capture': typeof ApiPublicSiteCaptureRoute
   '/api/public/site-capture-image': typeof ApiPublicSiteCaptureImageRoute
@@ -1473,8 +1543,11 @@ export interface FileRoutesByTo {
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/$': typeof DashboardSplatRoute
   '/adoption': typeof DashboardAdoptionRoute
+  '/agent-sdk': typeof DashboardAgentSdkRoute
+  '/alerts': typeof DashboardAlertsRoute
   '/analyst': typeof DashboardAnalystRoute
   '/api': typeof DashboardApiRoute
+  '/api-analytics': typeof DashboardApiAnalyticsRoute
   '/api-docs': typeof DashboardApiDocsRoute
   '/backtest': typeof DashboardBacktestRoute
   '/calendar': typeof DashboardCalendarRoute
@@ -1493,10 +1566,14 @@ export interface FileRoutesByTo {
   '/explorer': typeof DashboardExplorerRoute
   '/exports': typeof DashboardExportsRoute
   '/github': typeof DashboardGithubRoute
+  '/governance': typeof DashboardGovernanceRoute
   '/graph': typeof DashboardGraphRoute
   '/index': typeof DashboardChar91indexChar93Route
+  '/learn': typeof DashboardLearnRoute
   '/method': typeof DashboardMethodRoute
   '/mindmap': typeof DashboardMindmapRoute
+  '/network-status': typeof DashboardNetworkStatusRoute
+  '/oracle': typeof DashboardOracleRoute
   '/overview': typeof DashboardOverviewRoute
   '/overview-digital': typeof DashboardOverviewDigitalRoute
   '/overview-original': typeof DashboardOverviewOriginalRoute
@@ -1512,6 +1589,7 @@ export interface FileRoutesByTo {
   '/wiki': typeof DashboardWikiRoute
   '/admin/reset-password': typeof AdminResetPasswordRoute
   '/api/agent': typeof ApiAgentRoute
+  '/api/telemetry': typeof ApiTelemetryRoute
   '/app/$': typeof AppSplatRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/feed/$slug': typeof FeedSlugRoute
@@ -1550,6 +1628,7 @@ export interface FileRoutesByTo {
   '/api/public/cip-compare': typeof ApiPublicCipCompareRoute
   '/api/public/cip-portfolio': typeof ApiPublicCipPortfolioRoute
   '/api/public/cip-sync': typeof ApiPublicCipSyncRoute
+  '/api/public/cips': typeof ApiPublicCipsRoute
   '/api/public/company-analytics': typeof ApiPublicCompanyAnalyticsRoute
   '/api/public/crawler-visits': typeof ApiPublicCrawlerVisitsRoute
   '/api/public/crypto-briefings': typeof ApiPublicCryptoBriefingsRoute
@@ -1575,6 +1654,7 @@ export interface FileRoutesByTo {
   '/api/public/research-search': typeof ApiPublicResearchSearchRoute
   '/api/public/research-suggest': typeof ApiPublicResearchSuggestRoute
   '/api/public/signal-publish': typeof ApiPublicSignalPublishRoute
+  '/api/public/signal-search': typeof ApiPublicSignalSearchRoute
   '/api/public/signals': typeof ApiPublicSignalsRoute
   '/api/public/site-capture': typeof ApiPublicSiteCaptureRoute
   '/api/public/site-capture-image': typeof ApiPublicSiteCaptureImageRoute
@@ -1673,8 +1753,11 @@ export interface FileRoutesById {
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/_dashboard/$': typeof DashboardSplatRoute
   '/_dashboard/adoption': typeof DashboardAdoptionRoute
+  '/_dashboard/agent-sdk': typeof DashboardAgentSdkRoute
+  '/_dashboard/alerts': typeof DashboardAlertsRoute
   '/_dashboard/analyst': typeof DashboardAnalystRoute
   '/_dashboard/api': typeof DashboardApiRoute
+  '/_dashboard/api-analytics': typeof DashboardApiAnalyticsRoute
   '/_dashboard/api-docs': typeof DashboardApiDocsRoute
   '/_dashboard/backtest': typeof DashboardBacktestRoute
   '/_dashboard/calendar': typeof DashboardCalendarRoute
@@ -1694,10 +1777,14 @@ export interface FileRoutesById {
   '/_dashboard/explorer': typeof DashboardExplorerRoute
   '/_dashboard/exports': typeof DashboardExportsRoute
   '/_dashboard/github': typeof DashboardGithubRoute
+  '/_dashboard/governance': typeof DashboardGovernanceRoute
   '/_dashboard/graph': typeof DashboardGraphRoute
   '/_dashboard/index': typeof DashboardChar91indexChar93Route
+  '/_dashboard/learn': typeof DashboardLearnRoute
   '/_dashboard/method': typeof DashboardMethodRoute
   '/_dashboard/mindmap': typeof DashboardMindmapRoute
+  '/_dashboard/network-status': typeof DashboardNetworkStatusRoute
+  '/_dashboard/oracle': typeof DashboardOracleRoute
   '/_dashboard/overview': typeof DashboardOverviewRoute
   '/_dashboard/overview-digital': typeof DashboardOverviewDigitalRoute
   '/_dashboard/overview-original': typeof DashboardOverviewOriginalRoute
@@ -1713,6 +1800,7 @@ export interface FileRoutesById {
   '/_dashboard/wiki': typeof DashboardWikiRoute
   '/admin/reset-password': typeof AdminResetPasswordRoute
   '/api/agent': typeof ApiAgentRoute
+  '/api/telemetry': typeof ApiTelemetryRoute
   '/app/$': typeof AppSplatRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/feed_/$slug': typeof FeedSlugRoute
@@ -1751,6 +1839,7 @@ export interface FileRoutesById {
   '/api/public/cip-compare': typeof ApiPublicCipCompareRoute
   '/api/public/cip-portfolio': typeof ApiPublicCipPortfolioRoute
   '/api/public/cip-sync': typeof ApiPublicCipSyncRoute
+  '/api/public/cips': typeof ApiPublicCipsRoute
   '/api/public/company-analytics': typeof ApiPublicCompanyAnalyticsRoute
   '/api/public/crawler-visits': typeof ApiPublicCrawlerVisitsRoute
   '/api/public/crypto-briefings': typeof ApiPublicCryptoBriefingsRoute
@@ -1776,6 +1865,7 @@ export interface FileRoutesById {
   '/api/public/research-search': typeof ApiPublicResearchSearchRoute
   '/api/public/research-suggest': typeof ApiPublicResearchSuggestRoute
   '/api/public/signal-publish': typeof ApiPublicSignalPublishRoute
+  '/api/public/signal-search': typeof ApiPublicSignalSearchRoute
   '/api/public/signals': typeof ApiPublicSignalsRoute
   '/api/public/site-capture': typeof ApiPublicSiteCaptureRoute
   '/api/public/site-capture-image': typeof ApiPublicSiteCaptureImageRoute
@@ -1874,8 +1964,11 @@ export interface FileRouteTypes {
     | '/.well-known/oauth-protected-resource'
     | '/$'
     | '/adoption'
+    | '/agent-sdk'
+    | '/alerts'
     | '/analyst'
     | '/api'
+    | '/api-analytics'
     | '/api-docs'
     | '/backtest'
     | '/calendar'
@@ -1895,10 +1988,14 @@ export interface FileRouteTypes {
     | '/explorer'
     | '/exports'
     | '/github'
+    | '/governance'
     | '/graph'
     | '/index'
+    | '/learn'
     | '/method'
     | '/mindmap'
+    | '/network-status'
+    | '/oracle'
     | '/overview'
     | '/overview-digital'
     | '/overview-original'
@@ -1914,6 +2011,7 @@ export interface FileRouteTypes {
     | '/wiki'
     | '/admin/reset-password'
     | '/api/agent'
+    | '/api/telemetry'
     | '/app/$'
     | '/blog/$slug'
     | '/feed/$slug'
@@ -1952,6 +2050,7 @@ export interface FileRouteTypes {
     | '/api/public/cip-compare'
     | '/api/public/cip-portfolio'
     | '/api/public/cip-sync'
+    | '/api/public/cips'
     | '/api/public/company-analytics'
     | '/api/public/crawler-visits'
     | '/api/public/crypto-briefings'
@@ -1977,6 +2076,7 @@ export interface FileRouteTypes {
     | '/api/public/research-search'
     | '/api/public/research-suggest'
     | '/api/public/signal-publish'
+    | '/api/public/signal-search'
     | '/api/public/signals'
     | '/api/public/site-capture'
     | '/api/public/site-capture-image'
@@ -2072,8 +2172,11 @@ export interface FileRouteTypes {
     | '/.well-known/oauth-protected-resource'
     | '/$'
     | '/adoption'
+    | '/agent-sdk'
+    | '/alerts'
     | '/analyst'
     | '/api'
+    | '/api-analytics'
     | '/api-docs'
     | '/backtest'
     | '/calendar'
@@ -2092,10 +2195,14 @@ export interface FileRouteTypes {
     | '/explorer'
     | '/exports'
     | '/github'
+    | '/governance'
     | '/graph'
     | '/index'
+    | '/learn'
     | '/method'
     | '/mindmap'
+    | '/network-status'
+    | '/oracle'
     | '/overview'
     | '/overview-digital'
     | '/overview-original'
@@ -2111,6 +2218,7 @@ export interface FileRouteTypes {
     | '/wiki'
     | '/admin/reset-password'
     | '/api/agent'
+    | '/api/telemetry'
     | '/app/$'
     | '/blog/$slug'
     | '/feed/$slug'
@@ -2149,6 +2257,7 @@ export interface FileRouteTypes {
     | '/api/public/cip-compare'
     | '/api/public/cip-portfolio'
     | '/api/public/cip-sync'
+    | '/api/public/cips'
     | '/api/public/company-analytics'
     | '/api/public/crawler-visits'
     | '/api/public/crypto-briefings'
@@ -2174,6 +2283,7 @@ export interface FileRouteTypes {
     | '/api/public/research-search'
     | '/api/public/research-suggest'
     | '/api/public/signal-publish'
+    | '/api/public/signal-search'
     | '/api/public/signals'
     | '/api/public/site-capture'
     | '/api/public/site-capture-image'
@@ -2271,8 +2381,11 @@ export interface FileRouteTypes {
     | '/.well-known/oauth-protected-resource'
     | '/_dashboard/$'
     | '/_dashboard/adoption'
+    | '/_dashboard/agent-sdk'
+    | '/_dashboard/alerts'
     | '/_dashboard/analyst'
     | '/_dashboard/api'
+    | '/_dashboard/api-analytics'
     | '/_dashboard/api-docs'
     | '/_dashboard/backtest'
     | '/_dashboard/calendar'
@@ -2292,10 +2405,14 @@ export interface FileRouteTypes {
     | '/_dashboard/explorer'
     | '/_dashboard/exports'
     | '/_dashboard/github'
+    | '/_dashboard/governance'
     | '/_dashboard/graph'
     | '/_dashboard/index'
+    | '/_dashboard/learn'
     | '/_dashboard/method'
     | '/_dashboard/mindmap'
+    | '/_dashboard/network-status'
+    | '/_dashboard/oracle'
     | '/_dashboard/overview'
     | '/_dashboard/overview-digital'
     | '/_dashboard/overview-original'
@@ -2311,6 +2428,7 @@ export interface FileRouteTypes {
     | '/_dashboard/wiki'
     | '/admin/reset-password'
     | '/api/agent'
+    | '/api/telemetry'
     | '/app/$'
     | '/blog/$slug'
     | '/feed_/$slug'
@@ -2349,6 +2467,7 @@ export interface FileRouteTypes {
     | '/api/public/cip-compare'
     | '/api/public/cip-portfolio'
     | '/api/public/cip-sync'
+    | '/api/public/cips'
     | '/api/public/company-analytics'
     | '/api/public/crawler-visits'
     | '/api/public/crypto-briefings'
@@ -2374,6 +2493,7 @@ export interface FileRouteTypes {
     | '/api/public/research-search'
     | '/api/public/research-suggest'
     | '/api/public/signal-publish'
+    | '/api/public/signal-search'
     | '/api/public/signals'
     | '/api/public/site-capture'
     | '/api/public/site-capture-image'
@@ -2472,6 +2592,7 @@ export interface RootRouteChildren {
   Char91DotwellKnownChar93OauthProtectedResourceRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   AdminResetPasswordRoute: typeof AdminResetPasswordRoute
   ApiAgentRoute: typeof ApiAgentRoute
+  ApiTelemetryRoute: typeof ApiTelemetryRoute
   AppSplatRoute: typeof AppSplatRoute
   BlogSlugRoute: typeof BlogSlugRoute
   FeedSlugRoute: typeof FeedSlugRoute
@@ -2497,6 +2618,7 @@ export interface RootRouteChildren {
   ApiPublicCipCompareRoute: typeof ApiPublicCipCompareRoute
   ApiPublicCipPortfolioRoute: typeof ApiPublicCipPortfolioRoute
   ApiPublicCipSyncRoute: typeof ApiPublicCipSyncRoute
+  ApiPublicCipsRoute: typeof ApiPublicCipsRoute
   ApiPublicCompanyAnalyticsRoute: typeof ApiPublicCompanyAnalyticsRoute
   ApiPublicCrawlerVisitsRoute: typeof ApiPublicCrawlerVisitsRoute
   ApiPublicCryptoBriefingsRoute: typeof ApiPublicCryptoBriefingsRoute
@@ -2522,6 +2644,7 @@ export interface RootRouteChildren {
   ApiPublicResearchSearchRoute: typeof ApiPublicResearchSearchRoute
   ApiPublicResearchSuggestRoute: typeof ApiPublicResearchSuggestRoute
   ApiPublicSignalPublishRoute: typeof ApiPublicSignalPublishRoute
+  ApiPublicSignalSearchRoute: typeof ApiPublicSignalSearchRoute
   ApiPublicSignalsRoute: typeof ApiPublicSignalsRoute
   ApiPublicSiteCaptureRoute: typeof ApiPublicSiteCaptureRoute
   ApiPublicSiteCaptureImageRoute: typeof ApiPublicSiteCaptureImageRoute
@@ -2811,6 +2934,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardAdoptionRouteImport
       parentRoute: typeof DashboardRoute
     }
+    '/_dashboard/agent-sdk': {
+      id: '/_dashboard/agent-sdk'
+      path: '/agent-sdk'
+      fullPath: '/agent-sdk'
+      preLoaderRoute: typeof DashboardAgentSdkRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/_dashboard/alerts': {
+      id: '/_dashboard/alerts'
+      path: '/alerts'
+      fullPath: '/alerts'
+      preLoaderRoute: typeof DashboardAlertsRouteImport
+      parentRoute: typeof DashboardRoute
+    }
     '/_dashboard/analyst': {
       id: '/_dashboard/analyst'
       path: '/analyst'
@@ -2823,6 +2960,13 @@ declare module '@tanstack/react-router' {
       path: '/api'
       fullPath: '/api'
       preLoaderRoute: typeof DashboardApiRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/_dashboard/api-analytics': {
+      id: '/_dashboard/api-analytics'
+      path: '/api-analytics'
+      fullPath: '/api-analytics'
+      preLoaderRoute: typeof DashboardApiAnalyticsRouteImport
       parentRoute: typeof DashboardRoute
     }
     '/_dashboard/api-docs': {
@@ -2958,11 +3102,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardGithubRouteImport
       parentRoute: typeof DashboardRoute
     }
+    '/_dashboard/governance': {
+      id: '/_dashboard/governance'
+      path: '/governance'
+      fullPath: '/governance'
+      preLoaderRoute: typeof DashboardGovernanceRouteImport
+      parentRoute: typeof DashboardRoute
+    }
     '/_dashboard/graph': {
       id: '/_dashboard/graph'
       path: '/graph'
       fullPath: '/graph'
       preLoaderRoute: typeof DashboardGraphRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/_dashboard/learn': {
+      id: '/_dashboard/learn'
+      path: '/learn'
+      fullPath: '/learn'
+      preLoaderRoute: typeof DashboardLearnRouteImport
       parentRoute: typeof DashboardRoute
     }
     '/_dashboard/method': {
@@ -2977,6 +3135,20 @@ declare module '@tanstack/react-router' {
       path: '/mindmap'
       fullPath: '/mindmap'
       preLoaderRoute: typeof DashboardMindmapRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/_dashboard/network-status': {
+      id: '/_dashboard/network-status'
+      path: '/network-status'
+      fullPath: '/network-status'
+      preLoaderRoute: typeof DashboardNetworkStatusRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/_dashboard/oracle': {
+      id: '/_dashboard/oracle'
+      path: '/oracle'
+      fullPath: '/oracle'
+      preLoaderRoute: typeof DashboardOracleRouteImport
       parentRoute: typeof DashboardRoute
     }
     '/_dashboard/overview': {
@@ -3089,6 +3261,13 @@ declare module '@tanstack/react-router' {
       path: '/api/agent'
       fullPath: '/api/agent'
       preLoaderRoute: typeof ApiAgentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/telemetry': {
+      id: '/api/telemetry'
+      path: '/api/telemetry'
+      fullPath: '/api/telemetry'
+      preLoaderRoute: typeof ApiTelemetryRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/app/': {
@@ -3434,6 +3613,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicCipSyncRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/cips': {
+      id: '/api/public/cips'
+      path: '/api/public/cips'
+      fullPath: '/api/public/cips'
+      preLoaderRoute: typeof ApiPublicCipsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/company-analytics': {
       id: '/api/public/company-analytics'
       path: '/api/public/company-analytics'
@@ -3607,6 +3793,13 @@ declare module '@tanstack/react-router' {
       path: '/api/public/signal-publish'
       fullPath: '/api/public/signal-publish'
       preLoaderRoute: typeof ApiPublicSignalPublishRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/signal-search': {
+      id: '/api/public/signal-search'
+      path: '/api/public/signal-search'
+      fullPath: '/api/public/signal-search'
+      preLoaderRoute: typeof ApiPublicSignalSearchRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/public/signals': {
@@ -3989,8 +4182,11 @@ const DashboardCrmRouteWithChildren = DashboardCrmRoute._addFileChildren(
 interface DashboardRouteChildren {
   DashboardSplatRoute: typeof DashboardSplatRoute
   DashboardAdoptionRoute: typeof DashboardAdoptionRoute
+  DashboardAgentSdkRoute: typeof DashboardAgentSdkRoute
+  DashboardAlertsRoute: typeof DashboardAlertsRoute
   DashboardAnalystRoute: typeof DashboardAnalystRoute
   DashboardApiRoute: typeof DashboardApiRoute
+  DashboardApiAnalyticsRoute: typeof DashboardApiAnalyticsRoute
   DashboardApiDocsRoute: typeof DashboardApiDocsRoute
   DashboardBacktestRoute: typeof DashboardBacktestRoute
   DashboardCalendarRoute: typeof DashboardCalendarRoute
@@ -4010,10 +4206,14 @@ interface DashboardRouteChildren {
   DashboardExplorerRoute: typeof DashboardExplorerRoute
   DashboardExportsRoute: typeof DashboardExportsRoute
   DashboardGithubRoute: typeof DashboardGithubRoute
+  DashboardGovernanceRoute: typeof DashboardGovernanceRoute
   DashboardGraphRoute: typeof DashboardGraphRoute
   DashboardChar91indexChar93Route: typeof DashboardChar91indexChar93Route
+  DashboardLearnRoute: typeof DashboardLearnRoute
   DashboardMethodRoute: typeof DashboardMethodRoute
   DashboardMindmapRoute: typeof DashboardMindmapRoute
+  DashboardNetworkStatusRoute: typeof DashboardNetworkStatusRoute
+  DashboardOracleRoute: typeof DashboardOracleRoute
   DashboardOverviewRoute: typeof DashboardOverviewRoute
   DashboardOverviewDigitalRoute: typeof DashboardOverviewDigitalRoute
   DashboardOverviewOriginalRoute: typeof DashboardOverviewOriginalRoute
@@ -4051,8 +4251,11 @@ interface DashboardRouteChildren {
 const DashboardRouteChildren: DashboardRouteChildren = {
   DashboardSplatRoute: DashboardSplatRoute,
   DashboardAdoptionRoute: DashboardAdoptionRoute,
+  DashboardAgentSdkRoute: DashboardAgentSdkRoute,
+  DashboardAlertsRoute: DashboardAlertsRoute,
   DashboardAnalystRoute: DashboardAnalystRoute,
   DashboardApiRoute: DashboardApiRoute,
+  DashboardApiAnalyticsRoute: DashboardApiAnalyticsRoute,
   DashboardApiDocsRoute: DashboardApiDocsRoute,
   DashboardBacktestRoute: DashboardBacktestRoute,
   DashboardCalendarRoute: DashboardCalendarRoute,
@@ -4072,10 +4275,14 @@ const DashboardRouteChildren: DashboardRouteChildren = {
   DashboardExplorerRoute: DashboardExplorerRoute,
   DashboardExportsRoute: DashboardExportsRoute,
   DashboardGithubRoute: DashboardGithubRoute,
+  DashboardGovernanceRoute: DashboardGovernanceRoute,
   DashboardGraphRoute: DashboardGraphRoute,
   DashboardChar91indexChar93Route: DashboardChar91indexChar93Route,
+  DashboardLearnRoute: DashboardLearnRoute,
   DashboardMethodRoute: DashboardMethodRoute,
   DashboardMindmapRoute: DashboardMindmapRoute,
+  DashboardNetworkStatusRoute: DashboardNetworkStatusRoute,
+  DashboardOracleRoute: DashboardOracleRoute,
   DashboardOverviewRoute: DashboardOverviewRoute,
   DashboardOverviewDigitalRoute: DashboardOverviewDigitalRoute,
   DashboardOverviewOriginalRoute: DashboardOverviewOriginalRoute,
@@ -4165,6 +4372,7 @@ const rootRouteChildren: RootRouteChildren = {
     Char91DotwellKnownChar93OauthProtectedResourceRoute,
   AdminResetPasswordRoute: AdminResetPasswordRoute,
   ApiAgentRoute: ApiAgentRoute,
+  ApiTelemetryRoute: ApiTelemetryRoute,
   AppSplatRoute: AppSplatRoute,
   BlogSlugRoute: BlogSlugRoute,
   FeedSlugRoute: FeedSlugRoute,
@@ -4190,6 +4398,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicCipCompareRoute: ApiPublicCipCompareRoute,
   ApiPublicCipPortfolioRoute: ApiPublicCipPortfolioRoute,
   ApiPublicCipSyncRoute: ApiPublicCipSyncRoute,
+  ApiPublicCipsRoute: ApiPublicCipsRoute,
   ApiPublicCompanyAnalyticsRoute: ApiPublicCompanyAnalyticsRoute,
   ApiPublicCrawlerVisitsRoute: ApiPublicCrawlerVisitsRoute,
   ApiPublicCryptoBriefingsRoute: ApiPublicCryptoBriefingsRoute,
@@ -4215,6 +4424,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicResearchSearchRoute: ApiPublicResearchSearchRoute,
   ApiPublicResearchSuggestRoute: ApiPublicResearchSuggestRoute,
   ApiPublicSignalPublishRoute: ApiPublicSignalPublishRoute,
+  ApiPublicSignalSearchRoute: ApiPublicSignalSearchRoute,
   ApiPublicSignalsRoute: ApiPublicSignalsRoute,
   ApiPublicSiteCaptureRoute: ApiPublicSiteCaptureRoute,
   ApiPublicSiteCaptureImageRoute: ApiPublicSiteCaptureImageRoute,

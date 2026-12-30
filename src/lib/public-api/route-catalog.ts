@@ -113,6 +113,12 @@ export const API_ROUTE_METHODS = [
     ]
   },
   {
+    "path": "/api/public/cips",
+    "methods": [
+      "GET"
+    ]
+  },
+  {
     "path": "/api/public/company-analytics",
     "methods": [
       "POST"
@@ -122,6 +128,12 @@ export const API_ROUTE_METHODS = [
     "path": "/api/public/crawler-visits",
     "methods": [
       "GET"
+    ]
+  },
+  {
+    "path": "/api/public/crypto-briefings",
+    "methods": [
+      "POST"
     ]
   },
   {
@@ -272,6 +284,12 @@ export const API_ROUTE_METHODS = [
     "path": "/api/public/signal-publish",
     "methods": [
       "POST"
+    ]
+  },
+  {
+    "path": "/api/public/signal-search",
+    "methods": [
+      "GET"
     ]
   },
   {
@@ -551,6 +569,12 @@ export const API_ROUTE_METHODS = [
   },
   {
     "path": "/api/public/x-video-results",
+    "methods": [
+      "GET"
+    ]
+  },
+  {
+    "path": "/api/telemetry",
     "methods": [
       "GET"
     ]

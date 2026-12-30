@@ -2,6 +2,7 @@ import { createStart, createCsrfMiddleware, createMiddleware } from "@tanstack/r
 
 import { apiBoundary, isApiHtmlPage } from "./lib/public-api/boundary";
 import { apiError } from "./lib/public-api/core";
+import { isLoggedRequest } from "./lib/public-api/request-log";
 
 import { renderErrorPage } from "./lib/error-page";
 
@@ -65,6 +66,16 @@ const crawlerVisitMiddleware = createMiddleware().server(async ({ next, request 
   return result;
 });
 
+// Counts V2 API requests for the API Telemetry page. Outermost, so refusals and errors are counted too.
+const apiRequestLogMiddleware = createMiddleware().server(async ({ next, request }) => {
+  if (!isLoggedRequest(request.method, new URL(request.url).pathname)) return next();
+  const startedAt = Date.now();
+  const result = await next();
+  const { recordApiRequest } = await import("./lib/public-api/request-log.server");
+  await recordApiRequest(request, result instanceof Response ? result : result.response, startedAt);
+  return result;
+});
+
 // Start installs this automatically when src/start.ts is absent; defining the
 // file opts out, so re-add it explicitly to keep server functions protected
 // from cross-site requests.
@@ -88,6 +99,6 @@ const attachAuth = createMiddleware({ type: "function" }).client(async ({ next }
 });
 
 export const startInstance = createStart(() => ({
-  requestMiddleware: [errorMiddleware, apiBoundaryMiddleware, csrfMiddleware, crawlerVisitMiddleware, securityHeadersMiddleware],
+  requestMiddleware: [apiRequestLogMiddleware, errorMiddleware, apiBoundaryMiddleware, csrfMiddleware, crawlerVisitMiddleware, securityHeadersMiddleware],
   functionMiddleware: [attachAuth],
 }));

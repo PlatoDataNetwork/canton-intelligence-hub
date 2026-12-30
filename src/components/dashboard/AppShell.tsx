@@ -36,7 +36,7 @@ function framePath(pathname: string, search: string) {
 }
 
 const NAV_LABELS = new Map(NAV_GROUPS.flatMap(([, items]) => items));
-const PAGE_HEADINGS: Record<string, string> = { "": "Canton Ecosystem Overview", backtest: "CIPX Basket Backtesting", "cipx-index": "CIPX Index", index: "CIPX Index", whitepapers: "Canton Network Whitepapers", research: "Canton Network Research", showcase: "Canton Company Showcase", calendar: "Canton Calendar", registry: "Canton Project Registry", rss: "RSS Feed", "company-intelligence": "IPX Data" };
+const PAGE_HEADINGS: Record<string, string> = { "": "Canton Ecosystem Overview", backtest: "CIPX Basket Backtesting", "cipx-index": "CIPX Index", index: "CIPX Index", whitepapers: "Canton Network Whitepapers", research: "Canton Network Research", showcase: "Canton Company Showcase", calendar: "Canton Calendar", registry: "Canton Project Registry", rss: "RSS Feed", "company-intelligence": "IPX Data", "network-status": "Canton Network Live Status", governance: "Canton Network Governance", learn: "Learn DeFi on Canton", alerts: "Canton Alerts", oracle: "Oracle: Canton Search", "agent-sdk": "Agent SDK for the Canton Signals API", "api-analytics": "API Telemetry" };
 
 /** Fallback main heading for crawlers: shown only until the page renders its own H1. */
 function PageHeading({ pageKey }: { pageKey: string }) {

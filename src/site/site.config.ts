@@ -13,6 +13,7 @@ export const SITE_PAGE_PATHS: readonly string[] = [
   "/overview", "/registry", "/whitepapers", "/calendar", "/backtest", "/social", "/rewards", "/index",
   "/developers", "/dev-fund", "/validators", "/api", "/adoption", "/analyst", "/coverage", "/data-export", "/deck", "/divergence", "/explorer",
   "/wiki", "/github", "/mindmap", "/network", "/universe", "/roadmap", "/method",
+  "/agent-sdk", "/learn", "/alerts", "/oracle", "/governance", "/network-status",
 ];
 
 /** Pages that change every day (live feeds, indexes); the rest are weekly. */

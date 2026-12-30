@@ -393,6 +393,13 @@
       "when": 1798645632323,
       "tag": "0055_open_crm_to_confirmed_accounts",
       "breakpoints": true
+    },
+    {
+      "idx": 56,
+      "version": "7",
+      "when": 1798650175086,
+      "tag": "0056_api_request_logs",
+      "breakpoints": true
     }
   ]
 }

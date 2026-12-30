@@ -1,0 +1,5 @@
+.or-search{max-width:760px}
+.or-group{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;padding-top:4px}
+.or-group+.or-group{border-top:1px solid var(--line2);padding-top:22px}
+.or-more{background:none;border:0;padding:6px 0;font:inherit;font-size:13.5px;cursor:pointer}
+.or-text{max-width:90ch;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}

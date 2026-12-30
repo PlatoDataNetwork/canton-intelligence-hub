@@ -58,7 +58,7 @@ describe("navKey", () => {
       "Research", "Assistant", "Data & API", "CRM",
     ]);
     expect(NAV_GROUPS.find(([g]) => g === "Signals & Events")?.[1]).toEqual([
-      ["signals", "Signals"], ["calendar", "Calendar"], ["social", "Social"],
+      ["signals", "Signals"], ["calendar", "Calendar"], ["social", "Social"], ["alerts", "Alerts"],
     ]);
     expect(NAV_GROUPS.find(([g]) => g === 'Developers')?.[1]).toContainEqual(['dev-fund','Dev Fund']);
     expect(NATIVE_PAGES.has('dev-fund')).toBe(true);
@@ -69,7 +69,7 @@ describe("navKey", () => {
     const research = NAV_GROUPS.find(([g]) => g === "Research")?.[1] ?? [];
     const data = NAV_GROUPS.find(([g]) => g === "Data & API")?.[1] ?? [];
     expect(research).toContainEqual(["method", "Methodology"]);
-    expect(data).toEqual([["coverage", "Sources"], ["api", "API"]]);
+    expect(data).toEqual([["coverage", "Sources"], ["api", "API"], ["agent-sdk", "Agent SDK"], ["api-analytics", "API Telemetry"]]);
   });
 
   it("maps every other page to its own section", () => {

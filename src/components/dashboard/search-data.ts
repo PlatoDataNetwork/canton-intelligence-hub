@@ -55,4 +55,5 @@ export async function localSearch(F: Filters): Promise<Results> {
   };
 }
 
-export const PAGES = NAV_GROUPS.flatMap(([g, items]) => items.map(([k, l]) => ({ k, l, g })));
+/** Internal pages are in the menu but not in search. */
+export const PAGES = NAV_GROUPS.flatMap(([g, items]) => items.map(([k, l]) => ({ k, l, g }))).filter((p) => p.k !== "api-analytics");

@@ -2,11 +2,11 @@
 export const NAV_GROUPS: Array<[string, Array<[string, string]>]> = [
   ['Ecosystem', [['', 'Overview'], ['registry', 'Registry'], ['universe', 'Galaxy'], ['mindmap', 'MindMap'], ['network', 'Network']]],
   ['Developers', [['developers', 'Developers'], ['github', 'GitHub'], ['divergence', 'Divergence'], ['roadmap', 'Roadmap'], ['dev-fund', 'Dev Fund']]],
-  ['Signals & Events', [['signals', 'Signals'], ['calendar', 'Calendar'], ['social', 'Social']]],
-  ['Markets & Chain', [['index', 'CIPX Index'], ['explorer', 'Explorer'], ['validators', 'Validators'], ['adoption', 'Adoption']]],
-  ['Research', [['wiki', 'Canton Wiki'], ['research', 'Research'], ['infiniti/signals/research/briefing', 'Briefings'], ['whitepapers', 'Whitepapers'], ['media', 'Media'], ['genesis', 'Genesis'], ['deepdive', 'DeepDive'], ['deck', 'Deck'], ['teaser', 'Teaser'], ['method', 'Methodology']]],
-  ['Assistant', [['analyst', 'Analyst'], ['rewards', 'Rewards']]],
-  ['Data & API', [['coverage', 'Sources'], ['api', 'API']]],
+  ['Signals & Events', [['signals', 'Signals'], ['calendar', 'Calendar'], ['social', 'Social'], ['alerts', 'Alerts']]],
+  ['Markets & Chain', [['index', 'CIPX Index'], ['explorer', 'Explorer'], ['network-status', 'Live Status'], ['validators', 'Validators'], ['governance', 'Governance'], ['adoption', 'Adoption']]],
+  ['Research', [['wiki', 'Canton Wiki'], ['learn', 'Learn DeFi'], ['research', 'Research'], ['infiniti/signals/research/briefing', 'Briefings'], ['whitepapers', 'Whitepapers'], ['media', 'Media'], ['genesis', 'Genesis'], ['deepdive', 'DeepDive'], ['deck', 'Deck'], ['teaser', 'Teaser'], ['method', 'Methodology']]],
+  ['Assistant', [['analyst', 'Analyst'], ['oracle', 'Oracle'], ['rewards', 'Rewards']]],
+  ['Data & API', [['coverage', 'Sources'], ['api', 'API'], ['agent-sdk', 'Agent SDK'], ['api-analytics', 'API Telemetry']]],
   ['CRM', [['crm', 'Developer Directory'], ['crm/pipeline', 'Pipeline'], ['crm/tasks', 'Tasks'], ['crm/campaigns', 'Campaigns']]],
 ];
 
@@ -59,11 +59,18 @@ export const NAV_ICONS: Record<string, string> = {
   'crm/pipeline': '<rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="11" rx="1.5"/><rect x="17" y="4" width="4" height="7" rx="1.5"/>',
   'crm/tasks': '<rect x="3" y="5" width="6" height="6" rx="1"/><path d="m3 17 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/>',
   'crm/campaigns': '<path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/>',
+  alerts: '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
+  'network-status': '<path d="M3 12h3l3-7 5 14 3-7h4"/>',
+  governance: '<path d="M12 3v18"/><path d="M7 21h10"/><path d="M5 7h14"/><path d="m5 7-3 7a3.5 3.5 0 0 0 6 0z"/><path d="m19 7-3 7a3.5 3.5 0 0 0 6 0z"/>',
+  learn: '<path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5"/><path d="M22 9v6"/>',
+  oracle: '<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/><path d="M11 8v6M8 11h6"/>',
+  'agent-sdk': '<rect x="4" y="8" width="16" height="12" rx="2"/><path d="M12 8V4"/><circle cx="12" cy="3" r="1"/><path d="M9 13v2M15 13v2"/>',
+  'api-analytics': '<path d="M4 19a9 9 0 1 1 16 0"/><path d="m12 15 4-5"/><circle cx="12" cy="15" r="1.5"/>',
   method: '<path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/>'
 };
 
 /** Dashboard pages rendered natively in React; everything else still loads the legacy view. */
-export const NATIVE_PAGES = new Set(["network", "dev-fund", "wiki", "whitepapers", "research", "showcase", "calendar", "signals", "signal", "feed", "search", "registry", "backtest", "index", "cip-sentiment", "cip-index", "cipx-index", "cip-media", "cip-stack", "cip-oracle", "validators", "developers", "deck", "intelligence", "roadmap", "analyst", "rewards", "signals-v2", "api", "exports", "data-export", "api-docs", "api/documentation", "social", "rss", "company-intelligence", "crm", "crm/pipeline", "crm/tasks", "crm/campaigns"]);
+export const NATIVE_PAGES = new Set(["agent-sdk", "learn", "alerts", "oracle", "governance", "network-status", "api-analytics", "network", "dev-fund", "wiki", "whitepapers", "research", "showcase", "calendar", "signals", "signal", "feed", "search", "registry", "backtest", "index", "cip-sentiment", "cip-index", "cipx-index", "cip-media", "cip-stack", "cip-oracle", "validators", "developers", "deck", "intelligence", "roadmap", "analyst", "rewards", "signals-v2", "api", "exports", "data-export", "api-docs", "api/documentation", "social", "rss", "company-intelligence", "crm", "crm/pipeline", "crm/tasks", "crm/campaigns"]);
 
 /**
  * Which sidebar entry a dashboard path belongs to.

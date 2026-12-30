@@ -18,6 +18,9 @@ Updated: 2026-12-06. Every article links back to its original source. Correction
 - [GitHub](https://canton.w3ai.io/github): repository activity, contributors and releases
 - [Validators](https://canton.w3ai.io/validators): Canton validator rankings and status
 - [Explorer](https://canton.w3ai.io/explorer): Canton network totals and recent transfers
+- [Live Status](https://canton.w3ai.io/network-status): latest ledger update, round, validators and version, with record lookup
+- [Governance](https://canton.w3ai.io/governance): super validator votes and official Canton Improvement Proposals
+- [Oracle](https://canton.w3ai.io/oracle): search across companies, repositories, developers, research and signals
 
 ## News and research
 
@@ -26,6 +29,8 @@ Updated: 2026-12-06. Every article links back to its original source. Correction
 - [Research](https://canton.w3ai.io/research): long-form research and company deep dives
 - [Whitepapers](https://canton.w3ai.io/whitepapers): white papers from Canton and registry companies
 - [Calendar](https://canton.w3ai.io/calendar): official Canton events and network upgrades
+- [Learn DeFi](https://canton.w3ai.io/learn): source-checked guides to Canton privacy, fees, settlement and governance
+- [Alerts](https://canton.w3ai.io/alerts): keyword, price and network alerts checked in the browser
 
 ## Markets
 
@@ -35,6 +40,7 @@ Updated: 2026-12-06. Every article links back to its original source. Correction
 ## API
 
 - [API documentation](https://canton.w3ai.io/api): v1 and v2 REST endpoints and the MCP server, free API key
+- [Agent SDK](https://canton.w3ai.io/agent-sdk): TypeScript and Python clients, MCP setup and tool schemas
 - [OpenAPI v2 spec](https://canton.w3ai.io/api/public/v2/openapi.json): machine-readable API description
 - [Data Exports](https://canton.w3ai.io/data-export): download datasets as JSON or CSV
 
