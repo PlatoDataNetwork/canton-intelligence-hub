@@ -72,8 +72,8 @@ async function buildIndex(origin: string) {
   const oiPromise = Promise.race([fetchPerpsOI(), new Promise<Record<string, number>>(resolve => setTimeout(() => resolve({}), 750))]);
   const { data: archived, error } = await client.from("cip_market_snapshots").select("day,captured_at,markets").order("day").limit(2000);
   if (error) throw new Error("Market archive could not be read");
-  const { INCEPTION_DAY } = await import("./cip-math");
-  const snapshots = ((archived ?? []) as unknown as Snapshot[]).filter(s => s.day >= INCEPTION_DAY);
+  const { currentRun, RESET_DAY } = await import("./cip-math");
+  const snapshots = currentRun((archived ?? []) as unknown as Snapshot[]);
   let live: Market[] = [], liveError = false;
   // Derivatives supplement the basket; never hold ready prices for this provider.
   let liveAt = Date.now();
@@ -101,6 +101,6 @@ async function buildIndex(origin: string) {
   const history = referenceHistory;
   const cc = (history.prices['canton-network'] ?? []).flatMap(point => { const [t, p] = point; return typeof t === 'number' && typeof p === 'number' ? [{ d: new Date(t).toISOString().slice(0,10), p }] : []; });
   if (quotes["canton-network"]) cc.push({ d: today, p: quotes["canton-network"].current_price });
-  const value = { generated: liveError ? basis.at(-1)?.captured_at ?? new Date().toISOString() : new Date(liveAt).toISOString(), rules: RULES, ...built, lastMarkets: undefined, cc, constituents, currentLevel, liveError, provisional: !snapshots.length, lastRebalance: last?.d ?? null, nextRebalance: new Date(Date.parse(today + "T00:00:00Z") + 86400_000).toISOString(), archivedDays: snapshots.length, token: { issued: false, reserveVerified: false, nav: null } };
+  const value = { generated: liveError ? basis.at(-1)?.captured_at ?? new Date().toISOString() : new Date(liveAt).toISOString(), rules: RULES, ...built, lastMarkets: undefined, cc, constituents, currentLevel, liveError, provisional: !snapshots.length, restartedAt: basis[0] && basis[0].day >= RESET_DAY ? basis[0].captured_at : null, lastRebalance: last?.d ?? null, nextRebalance: new Date(Date.parse(today + "T00:00:00Z") + 86400_000).toISOString(), archivedDays: snapshots.length, token: { issued: false, reserveVerified: false, nav: null } };
   return { value, observation: { providerFailed, source: quoteSource, generated: value.generated } };
 }
