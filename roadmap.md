@@ -1,3 +1,7 @@
+## CRM sign-in page (30 Dec 2026)
+- [x] /auth, /reset-password, CRM gate and sign-out, migration 0055, safe links and CSV cells, tests.
+- [ ] Waits on the owner: a sender domain (for 6-digit codes), Google sign-in in the auth settings, and one admin account.
+
 ## Article production and CantonSignals half-hour briefings (29 Dec 2026)
 - [x] Update writer gap/rolling cap, ten-minute publisher slots, shared story limits, rolling Crypto Briefings limit and x_canton half-hour slot keys; preserve quality gates, dedupe and posting safeguards.
 - [x] Verify 113 focused cadence tests and the corrected 29-test rewrite suite; platform build/typecheck passes.

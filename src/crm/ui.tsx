@@ -3,6 +3,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import type { Session } from "@supabase/supabase-js";
 import { Github, Mail, Globe, AtSign } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
+import { safeImage } from "./links";
 import { channels, loadTeam, logTouch, STAGE_LABEL, type Contact, type Stage } from "./api";
 
 export function useSession() {
@@ -65,7 +66,8 @@ export function Avatar({
   size?: number;
 }) {
   const [broken, setBroken] = useState(false);
-  if (!src || broken)
+  const image = safeImage(src);
+  if (!image || broken)
     return (
       <span
         className="crm-avatar crm-avatar-fallback"
@@ -78,7 +80,7 @@ export function Avatar({
   return (
     <img
       className="crm-avatar"
-      src={`${src}${src.includes("?") ? "&" : "?"}s=${size * 2}`}
+      src={`${image}${image.includes("?") ? "&" : "?"}s=${size * 2}`}
       alt=""
       width={size}
       height={size}

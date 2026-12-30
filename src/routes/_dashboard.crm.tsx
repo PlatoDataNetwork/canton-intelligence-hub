@@ -1,171 +1,139 @@
-import { useEffect, useState, type FormEvent } from "react";
-import { createFileRoute, Outlet } from "@tanstack/react-router";
+import { useEffect, useRef, useState } from "react";
+import {
+  createFileRoute,
+  Outlet,
+  useRouter,
+  type ErrorComponentProps,
+} from "@tanstack/react-router";
+import { useQueryClient } from "@tanstack/react-query";
 import { LogOut } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
+import { crmAccess, endSession } from "@/crm/access";
+import { leaveToSignIn } from "@/crm/leave";
 import { useSession } from "@/crm/ui";
+import { CRM_HOME, safeNext } from "@/lib/safe-next";
 import "@/crm/crm.css";
 
-/** Internal CRM inside the dashboard. Pages are listed in the sidebar's CRM group; only the team can open them. */
+/**
+ * CRM inside the dashboard, for any signed-in account with a confirmed email. Every CRM page waits here until the
+ * database confirms the session, so nothing from the CRM shows before that. The database enforces the same rule.
+ */
 export const Route = createFileRoute("/_dashboard/crm")({
   ssr: false,
   head: () => ({
     meta: [{ title: "CRM · Canton Signals" }, { name: "robots", content: "noindex, nofollow" }],
   }),
-  component: CrmLayout,
+  beforeLoad: async () => ({ access: await crmAccess() }),
+  pendingComponent: Waiting,
+  errorComponent: GateError,
+  component: CrmGate,
 });
 
-/** Emails that may create a team account with a sign-in link. The database checks this again. */
-export const TEAM_DOMAIN = "@platodata.io";
-
-function useIsMember(signedIn: boolean) {
-  const [member, setMember] = useState<boolean | undefined>(undefined);
-  useEffect(() => {
-    if (!signedIn) {
-      setMember(undefined);
-      return;
-    }
-    let live = true;
-    supabase.rpc("is_crm_member").then(({ data, error }) => {
-      if (live) setMember(!error && data === true);
-    });
-    return () => {
-      live = false;
-    };
-  }, [signedIn]);
-  return member;
+function Waiting() {
+  return (
+    <div className="crm">
+      <p className="crm-gate" role="status">
+        Loading…
+      </p>
+    </div>
+  );
 }
 
-function CrmLayout() {
-  const session = useSession();
-  const member = useIsMember(!!session);
+const here = () => safeNext(window.location.pathname + window.location.search) ?? CRM_HOME;
 
-  if (session === undefined || (session && member === undefined)) {
-    return (
-      <div className="crm">
-        <p className="crm-gate" role="status">
-          Loading…
-        </p>
-      </div>
-    );
-  }
-  if (!session) {
-    return (
-      <div className="crm">
-        <SignIn />
-      </div>
-    );
-  }
-  if (!member) {
-    return (
-      <div className="crm">
-        <div className="crm-gate">
-          <h1>No CRM access</h1>
-          <p>
-            {session.user.email} isn't on the CRM team. Sign in with your {TEAM_DOMAIN} address, or
-            ask an admin to add you.
-          </p>
-          <button className="crm-btn" onClick={() => void supabase.auth.signOut()}>
-            <LogOut size={15} aria-hidden="true" /> Sign out
-          </button>
-        </div>
-      </div>
-    );
-  }
-  // Signed-in team members stay signed in (the session refreshes itself); the top bar's account icon shows who.
+/** Signed out: go to sign-in once the page has started (a redirect during startup can leave it blank). */
+function CrmGate() {
+  const { access } = Route.useRouteContext();
+  useEffect(() => {
+    if (access === "out") leaveToSignIn(here());
+  }, [access]);
+  return access === "out" ? <Waiting /> : <CrmLayout />;
+}
+
+function GateError({ error, reset }: ErrorComponentProps) {
+  const router = useRouter();
   return (
-    <div className="crm crm-in-dash">
-      <div className="crm-main">
-        <Outlet />
+    <div className="crm">
+      <div className="crm-gate">
+        <h1>The CRM didn't open</h1>
+        <p role="alert">{error instanceof Error ? error.message : "Try again in a moment."}</p>
+        <button
+          className="crm-btn"
+          onClick={() => {
+            void router.invalidate();
+            reset();
+          }}
+        >
+          Try again
+        </button>
       </div>
     </div>
   );
 }
 
-function SignIn() {
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [mode, setMode] = useState<"link" | "password">("link");
-  const [busy, setBusy] = useState(false);
-  const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
+function CrmLayout() {
+  const { access } = Route.useRouteContext();
+  const session = useSession();
+  const qc = useQueryClient();
+  const leaving = useRef(false);
+  const [err, setErr] = useState<string | null>(null);
 
-  const submit = async (e: FormEvent) => {
-    e.preventDefault();
-    const addr = email.trim().toLowerCase();
-    if (mode === "link" && !addr.endsWith(TEAM_DOMAIN)) {
-      setMsg({ ok: false, text: `Use your ${TEAM_DOMAIN} work email.` });
+  // The session ended while a page was open: it expired, or another tab signed out.
+  useEffect(() => {
+    const { data } = supabase.auth.onAuthStateChange((event) => {
+      if (event !== "SIGNED_OUT" || leaving.current) return;
+      qc.removeQueries({ queryKey: ["crm"] });
+      leaveToSignIn(here());
+    });
+    return () => data.subscription.unsubscribe();
+  }, [qc]);
+
+  const signOut = async () => {
+    leaving.current = true;
+    setErr(null);
+    await qc.cancelQueries({ queryKey: ["crm"] });
+    const { error } = await endSession();
+    if (error) {
+      leaving.current = false;
+      setErr("You're still signed in. Check your connection and try again.");
       return;
     }
-    setBusy(true);
-    setMsg(null);
-    const { error } =
-      mode === "password"
-        ? await supabase.auth.signInWithPassword({ email: addr, password })
-        : await supabase.auth.signInWithOtp({
-            email: addr,
-            options: { shouldCreateUser: true, emailRedirectTo: `${window.location.origin}/crm` },
-          });
-    setBusy(false);
-    if (error)
-      setMsg({
-        ok: false,
-        text:
-          error.message === "Invalid login credentials"
-            ? "That email and password don't match a team account."
-            : error.message,
-      });
-    else if (mode === "link") setMsg({ ok: true, text: `Check ${addr} for a sign-in link.` });
+    qc.removeQueries({ queryKey: ["crm"] });
+    leaveToSignIn();
   };
 
+  const account = (
+    <div className="crm-account">
+      {err && (
+        <span className="crm-err" role="alert">
+          {err}
+        </span>
+      )}
+      <span className="crm-account-email" title={session?.user.email}>
+        {session?.user.email}
+      </span>
+      <button className="crm-btn" onClick={() => void signOut()}>
+        <LogOut size={15} aria-hidden="true" /> Sign out
+      </button>
+    </div>
+  );
+
+  if (access === "unconfirmed")
+    return (
+      <div className="crm">
+        <div className="crm-gate">
+          <h1>Confirm your email first</h1>
+          <p>Open the confirmation link we emailed you, then come back to the CRM.</p>
+          {account}
+        </div>
+      </div>
+    );
   return (
-    <div className="crm-gate">
-      <h1>Canton Signals CRM</h1>
-      <p>Internal developer outreach for the team. Sign in with your {TEAM_DOMAIN} email.</p>
-      <form onSubmit={submit} className="crm-form">
-        <label>
-          Work email
-          <input
-            type="email"
-            name="email"
-            spellCheck={false}
-            autoComplete="email"
-            placeholder={`name${TEAM_DOMAIN}`}
-            required
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-          />
-        </label>
-        {mode === "password" && (
-          <label>
-            Password
-            <input
-              type="password"
-              name="password"
-              autoComplete="current-password"
-              required
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-            />
-          </label>
-        )}
-        {msg && (
-          <p className={msg.ok ? "crm-ok" : "crm-err"} role={msg.ok ? "status" : "alert"}>
-            {msg.text}
-          </p>
-        )}
-        <button className="crm-btn crm-btn-primary" type="submit" disabled={busy}>
-          {busy ? "Please wait…" : mode === "password" ? "Sign in" : "Email me a sign-in link"}
-        </button>
-        <button
-          className="crm-link"
-          type="button"
-          onClick={() => {
-            setMode(mode === "password" ? "link" : "password");
-            setMsg(null);
-          }}
-        >
-          {mode === "password" ? "Use a sign-in link instead" : "Use a password instead"}
-        </button>
-      </form>
+    <div className="crm crm-in-dash">
+      <div className="crm-main">
+        {account}
+        <Outlet />
+      </div>
     </div>
   );
 }

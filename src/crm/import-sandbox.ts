@@ -1,11 +1,12 @@
 import { createClient } from "@supabase/supabase-js";
 import { supabase } from "@/integrations/supabase/client";
 import { SANDBOX_KEY, SANDBOX_URL } from "./sandbox-source";
+import { crmAdmin } from "./access";
 import { ensureRows, loadDirectory } from "./directory";
 
 /**
- * One-time copy of the sandbox CRM into this site's CRM. Runs in a signed-in team member's browser, so every
- * write goes through the team-only access rules. Developers themselves come from the /developers directory;
+ * One-time copy of the sandbox CRM into this site's CRM. Runs in a signed-in admin's browser: the
+ * database accepts records without an author (all of these) from admins only. Developers themselves come from the /developers directory;
  * only CRM work is copied, matched by GitHub login. Re-running it never creates duplicates and never overwrites
  * work done here; notes, activity, tasks,
  * campaigns and campaign members are skipped when an identical one already exists. People ids from the sandbox
@@ -57,6 +58,7 @@ function dedupe(rows: Row[], key: (r: Row) => string) {
 const minute = (t: unknown) => String(t ?? "").slice(0, 16);
 
 export async function importSandboxCrm(progress: Progress): Promise<ImportReport> {
+  if (!(await crmAdmin())) throw new Error("Only CRM admins can copy data from the sandbox.");
   const report: ImportReport = {};
 
   // Developers come from the /developers directory, not from the sandbox. Only CRM work moves across:

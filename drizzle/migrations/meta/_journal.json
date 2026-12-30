@@ -386,6 +386,13 @@
       "when": 1798479151572,
       "tag": "0054_restore_public_analytics_reads",
       "breakpoints": true
+    },
+    {
+      "idx": 55,
+      "version": "7",
+      "when": 1798645632323,
+      "tag": "0055_open_crm_to_confirmed_accounts",
+      "breakpoints": true
     }
   ]
 }

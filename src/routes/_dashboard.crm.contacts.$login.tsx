@@ -10,6 +10,7 @@ import { supabase } from "@/integrations/supabase/client";
 import {
   ACTIVITY_KINDS,
   ACTIVITY_LABEL,
+  channels,
   getContact,
   logActivity,
   setStage,
@@ -83,29 +84,28 @@ function ContactView({ c }: { c: Contact }) {
   const detail = (Array.isArray(c.contributions_detail)
     ? c.contributions_detail
     : []) as unknown as Detail[];
+  const link = channels(c);
   const facts: [string, React.ReactNode][] = [
     ["Company", c.company],
     ["Location", c.location],
     [
       "Website",
-      c.blog ? (
-        <a
-          href={/^https?:/i.test(c.blog) ? c.blog : `https://${c.blog}`}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
+      c.blog && link.site ? (
+        <a href={link.site} target="_blank" rel="noopener noreferrer">
           {c.blog.replace(/^https?:\/\//, "")}
         </a>
-      ) : null,
+      ) : (
+        c.blog
+      ),
     ],
     [
       "Public email",
-      c.public_email ? <a href={`mailto:${c.public_email}`}>{c.public_email}</a> : null,
+      link.email ? <a href={link.email}>{c.public_email}</a> : c.public_email,
     ],
     [
       "X",
-      c.twitter_username ? (
-        <a href={`https://x.com/${c.twitter_username}`} target="_blank" rel="noopener noreferrer">
+      link.x ? (
+        <a href={link.x} target="_blank" rel="noopener noreferrer">
           @{c.twitter_username}
         </a>
       ) : null,

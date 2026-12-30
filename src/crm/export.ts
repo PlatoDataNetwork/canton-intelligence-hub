@@ -53,8 +53,12 @@ function row(c: Contact, team: TeamMember[] | undefined) {
   };
 }
 
-const cell = (v: unknown) => {
-  const s = v == null ? "" : Array.isArray(v) ? v.join(";") : String(v);
+/** Spreadsheets run a cell that starts like a formula; a leading apostrophe makes them show it as text. */
+const plain = (v: unknown) =>
+  typeof v === "string" && /^[=+\-@\t\r]/.test(v) ? `'${v}` : String(v);
+
+export const cell = (v: unknown) => {
+  const s = v == null ? "" : Array.isArray(v) ? v.map(plain).join(";") : plain(v);
   return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
 };
 

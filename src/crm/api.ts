@@ -1,6 +1,7 @@
 import { supabase } from "@/integrations/supabase/client";
 import type { Tables, TablesInsert } from "@/integrations/supabase/types";
 import { allDirectoryContacts, directoryContact, realIds } from "./directory";
+import { mailLink, safeLink } from "./links";
 
 export type Contact = Tables<"crm_contacts">;
 export type Note = Tables<"crm_notes">;
@@ -273,7 +274,7 @@ export async function loadTeam(): Promise<TeamMember[]> {
 export const teamLabel = (team: TeamMember[] | undefined, id: string | null | undefined) => {
   if (!id) return "Unassigned";
   const m = team?.find((t) => t.user_id === id);
-  return m ? m.display_name || "Team member" : "Former member";
+  return m ? m.display_name || "Team member" : "Another member";
 };
 
 export async function addToCampaign(campaignId: string, given: string[]) {
@@ -290,11 +291,10 @@ export async function addToCampaign(campaignId: string, given: string[]) {
 export function channels(
   c: Pick<Contact, "profile_url" | "twitter_username" | "public_email" | "blog" | "github_login">,
 ) {
-  const site = c.blog ? (/^https?:\/\//i.test(c.blog) ? c.blog : `https://${c.blog}`) : null;
   return {
-    github: c.profile_url || `https://github.com/${c.github_login}`,
-    x: c.twitter_username ? `https://x.com/${c.twitter_username}` : null,
-    email: c.public_email ? `mailto:${c.public_email}` : null,
-    site,
+    github: safeLink(c.profile_url) ?? `https://github.com/${encodeURIComponent(c.github_login)}`,
+    x: c.twitter_username ? `https://x.com/${encodeURIComponent(c.twitter_username)}` : null,
+    email: mailLink(c.public_email),
+    site: safeLink(c.blog),
   };
 }

@@ -1,0 +1,227 @@
+/* Sign-in and password reset. Site palette: near-black or white, Inter, lime for the one main action. */
+.auth {
+  --a-bg: #0b0b0c;
+  --a-ink: #f2f2ee;
+  --a-muted: #a5a5ad;
+  --a-line: #3a3a41;
+  --a-field: #131315;
+  --a-err: #ff8585;
+  --a-lime: #e6ff6a;
+  --a-focus: #e6ff6a;
+  display: grid;
+  min-height: 100dvh;
+  background: var(--a-bg);
+  color: var(--a-ink);
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+}
+html[data-theme="light"] .auth {
+  --a-bg: #ffffff;
+  --a-ink: #111113;
+  --a-muted: #5c5c65;
+  --a-line: #c4c4ca;
+  --a-field: #ffffff;
+  --a-err: #b3123f;
+  --a-focus: #111113;
+}
+.auth-side {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 24px 20px 40px;
+}
+.auth-side header a {
+  display: inline-flex;
+  color: var(--a-ink);
+}
+.auth .brand-name b {
+  color: var(--a-ink);
+}
+.auth .brand-name i {
+  color: var(--a-muted);
+}
+/* Anchored from the top, not centred, so a longer step never moves the heading or the email box. */
+.auth-form {
+  width: 100%;
+  max-width: 384px;
+  margin: clamp(48px, 15vh, 180px) auto 0;
+}
+/* The site-wide page heading (60px) would wrap here and push the form down between steps. */
+.auth .auth-form h1 {
+  margin: 0 0 8px;
+  font-size: 30px !important;
+  font-weight: 700;
+  line-height: 1.15 !important;
+  letter-spacing: 0 !important;
+  outline: none;
+}
+.auth-lead {
+  min-height: 45px;
+  margin: 0 0 24px;
+  color: var(--a-muted);
+  overflow-wrap: anywhere;
+}
+.auth-lead b {
+  color: var(--a-ink);
+  font-weight: 600;
+}
+.auth label {
+  display: block;
+  margin: 0 0 6px;
+  font-size: 13px;
+  font-weight: 500;
+}
+.auth-input {
+  display: block;
+  width: 100%;
+  height: 46px;
+  margin: 0 0 14px;
+  padding: 0 14px;
+  border: 1px solid var(--a-line);
+  border-radius: 8px;
+  background: var(--a-field);
+  color: var(--a-ink);
+  font: inherit;
+  font-size: 16px;
+}
+.auth-input::placeholder {
+  color: var(--a-muted);
+}
+.auth-input[aria-invalid="true"] {
+  border-color: var(--a-err);
+}
+.auth-code {
+  font-size: 22px;
+  letter-spacing: 0.3em;
+  font-variant-numeric: tabular-nums;
+}
+.auth-pw {
+  position: relative;
+  display: block;
+}
+.auth-pw .auth-input {
+  padding-right: 50px;
+}
+.auth-pw button {
+  position: absolute;
+  top: 1px;
+  right: 1px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--a-muted);
+  cursor: pointer;
+}
+.auth-msg {
+  min-height: 42px;
+  margin: -4px 0 8px;
+  font-size: 13.5px;
+}
+.auth-msg p {
+  margin: 0;
+}
+.auth-msg [role="alert"] {
+  color: var(--a-err);
+}
+.auth-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 46px;
+  margin: 0 0 12px;
+  padding: 0 16px;
+  border: 1px solid var(--a-line);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--a-ink);
+  font: inherit;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-decoration: none;
+  cursor: pointer;
+}
+.auth-btn:hover:not(:disabled) {
+  border-color: var(--a-ink);
+}
+.auth-btn.is-primary {
+  border-color: var(--a-lime);
+  background: var(--a-lime);
+  color: #111113;
+}
+.auth-btn.is-primary:hover:not(:disabled) {
+  background: #f0ff9e;
+}
+.auth-btn:disabled {
+  color: var(--a-muted);
+  cursor: default;
+}
+.auth-btn.is-primary:disabled {
+  color: #4a4a4f;
+}
+.auth-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0 20px;
+  margin: 0;
+  color: var(--a-muted);
+  font-size: 14px;
+}
+.auth-links button {
+  min-height: 40px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--a-ink);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+.auth-foot {
+  margin: 20px 0 0;
+  color: var(--a-muted);
+  font-size: 13px;
+  text-align: center;
+}
+.auth-foot a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.auth :is(a, button, input):focus-visible {
+  outline: 2px solid var(--a-focus);
+  outline-offset: 2px;
+}
+.auth-art {
+  display: none;
+}
+@media (min-width: 960px) {
+  .auth {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .auth-side {
+    padding: 28px 32px 40px;
+  }
+  .auth-art {
+    position: sticky;
+    top: 0;
+    display: block;
+    height: 100dvh;
+    background: #050506;
+  }
+  .auth-art img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 84% 50%;
+  }
+}

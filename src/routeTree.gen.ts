@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as DashboardRouteImport } from './routes/_dashboard'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as AskRouteImport } from './routes/ask'
+import { Route as AuthRouteImport } from './routes/auth'
 import { Route as CommunityRouteImport } from './routes/community'
 import { Route as DeepdiveRouteImport } from './routes/deepdive'
 import { Route as DisclaimerRouteImport } from './routes/disclaimer'
@@ -26,6 +27,7 @@ import { Route as ProjectsRouteImport } from './routes/projects'
 import { Route as ProposalRouteImport } from './routes/proposal'
 import { Route as ResearchDeckRouteImport } from './routes/research-deck'
 import { Route as ResearchDeckPreviewRouteImport } from './routes/research-deck-preview'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as RssDotxmlRouteImport } from './routes/rss[.]xml'
 import { Route as SignalWaveRouteImport } from './routes/signal-wave'
 import { Route as SitemapActivityDotxmlRouteImport } from './routes/sitemap-activity[.]xml'
@@ -225,6 +227,11 @@ const AskRoute = AskRouteImport.update({
   path: '/ask',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CommunityRoute = CommunityRouteImport.update({
   id: '/community',
   path: '/community',
@@ -288,6 +295,11 @@ const ResearchDeckRoute = ResearchDeckRouteImport.update({
 const ResearchDeckPreviewRoute = ResearchDeckPreviewRouteImport.update({
   id: '/research-deck-preview',
   path: '/research-deck-preview',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RssDotxmlRoute = RssDotxmlRouteImport.update({
@@ -1234,6 +1246,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/ask': typeof AskRoute
+  '/auth': typeof AuthRoute
   '/community': typeof CommunityRoute
   '/deepdive': typeof DeepdiveRoute
   '/disclaimer': typeof DisclaimerRoute
@@ -1247,6 +1260,7 @@ export interface FileRoutesByFullPath {
   '/proposal': typeof ProposalRoute
   '/research-deck': typeof ResearchDeckRoute
   '/research-deck-preview': typeof ResearchDeckPreviewRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/rss.xml': typeof RssDotxmlRoute
   '/signal-wave': typeof SignalWaveRoute
   '/sitemap-activity.xml': typeof SitemapActivityDotxmlRoute
@@ -1431,6 +1445,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/ask': typeof AskRoute
+  '/auth': typeof AuthRoute
   '/community': typeof CommunityRoute
   '/deepdive': typeof DeepdiveRoute
   '/disclaimer': typeof DisclaimerRoute
@@ -1443,6 +1458,7 @@ export interface FileRoutesByTo {
   '/proposal': typeof ProposalRoute
   '/research-deck': typeof ResearchDeckRoute
   '/research-deck-preview': typeof ResearchDeckPreviewRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/rss.xml': typeof RssDotxmlRoute
   '/signal-wave': typeof SignalWaveRoute
   '/sitemap-activity.xml': typeof SitemapActivityDotxmlRoute
@@ -1628,6 +1644,7 @@ export interface FileRoutesById {
   '/_dashboard': typeof DashboardRouteWithChildren
   '/about': typeof AboutRoute
   '/ask': typeof AskRoute
+  '/auth': typeof AuthRoute
   '/community': typeof CommunityRoute
   '/deepdive': typeof DeepdiveRoute
   '/disclaimer': typeof DisclaimerRoute
@@ -1641,6 +1658,7 @@ export interface FileRoutesById {
   '/proposal': typeof ProposalRoute
   '/research-deck': typeof ResearchDeckRoute
   '/research-deck-preview': typeof ResearchDeckPreviewRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/rss.xml': typeof RssDotxmlRoute
   '/signal-wave': typeof SignalWaveRoute
   '/sitemap-activity.xml': typeof SitemapActivityDotxmlRoute
@@ -1827,6 +1845,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/ask'
+    | '/auth'
     | '/community'
     | '/deepdive'
     | '/disclaimer'
@@ -1840,6 +1859,7 @@ export interface FileRouteTypes {
     | '/proposal'
     | '/research-deck'
     | '/research-deck-preview'
+    | '/reset-password'
     | '/rss.xml'
     | '/signal-wave'
     | '/sitemap-activity.xml'
@@ -2024,6 +2044,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/ask'
+    | '/auth'
     | '/community'
     | '/deepdive'
     | '/disclaimer'
@@ -2036,6 +2057,7 @@ export interface FileRouteTypes {
     | '/proposal'
     | '/research-deck'
     | '/research-deck-preview'
+    | '/reset-password'
     | '/rss.xml'
     | '/signal-wave'
     | '/sitemap-activity.xml'
@@ -2220,6 +2242,7 @@ export interface FileRouteTypes {
     | '/_dashboard'
     | '/about'
     | '/ask'
+    | '/auth'
     | '/community'
     | '/deepdive'
     | '/disclaimer'
@@ -2233,6 +2256,7 @@ export interface FileRouteTypes {
     | '/proposal'
     | '/research-deck'
     | '/research-deck-preview'
+    | '/reset-password'
     | '/rss.xml'
     | '/signal-wave'
     | '/sitemap-activity.xml'
@@ -2419,6 +2443,7 @@ export interface RootRouteChildren {
   DashboardRoute: typeof DashboardRouteWithChildren
   AboutRoute: typeof AboutRoute
   AskRoute: typeof AskRoute
+  AuthRoute: typeof AuthRoute
   CommunityRoute: typeof CommunityRoute
   DeepdiveRoute: typeof DeepdiveRoute
   DisclaimerRoute: typeof DisclaimerRoute
@@ -2432,6 +2457,7 @@ export interface RootRouteChildren {
   ProposalRoute: typeof ProposalRoute
   ResearchDeckRoute: typeof ResearchDeckRoute
   ResearchDeckPreviewRoute: typeof ResearchDeckPreviewRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
   RssDotxmlRoute: typeof RssDotxmlRoute
   SignalWaveRoute: typeof SignalWaveRoute
   SitemapActivityDotxmlRoute: typeof SitemapActivityDotxmlRoute
@@ -2575,6 +2601,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AskRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/community': {
       id: '/community'
       path: '/community'
@@ -2664,6 +2697,13 @@ declare module '@tanstack/react-router' {
       path: '/research-deck-preview'
       fullPath: '/research-deck-preview'
       preLoaderRoute: typeof ResearchDeckPreviewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/rss.xml': {
@@ -4095,6 +4135,7 @@ const rootRouteChildren: RootRouteChildren = {
   DashboardRoute: DashboardRouteWithChildren,
   AboutRoute: AboutRoute,
   AskRoute: AskRoute,
+  AuthRoute: AuthRoute,
   CommunityRoute: CommunityRoute,
   DeepdiveRoute: DeepdiveRoute,
   DisclaimerRoute: DisclaimerRoute,
@@ -4108,6 +4149,7 @@ const rootRouteChildren: RootRouteChildren = {
   ProposalRoute: ProposalRoute,
   ResearchDeckRoute: ResearchDeckRoute,
   ResearchDeckPreviewRoute: ResearchDeckPreviewRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
   RssDotxmlRoute: RssDotxmlRoute,
   SignalWaveRoute: SignalWaveRoute,
   SitemapActivityDotxmlRoute: SitemapActivityDotxmlRoute,

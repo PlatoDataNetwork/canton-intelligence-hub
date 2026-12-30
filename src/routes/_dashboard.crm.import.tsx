@@ -1,9 +1,26 @@
 import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { crmAdmin } from "@/crm/access";
+import { Empty } from "@/crm/ui";
 import { importSandboxCrm, type ImportReport } from "@/crm/import-sandbox";
 
-/** One-time copy of the sandbox CRM. Not in the sidebar; safe to run again (it never duplicates). */
-export const Route = createFileRoute("/_dashboard/crm/import")({ component: ImportPage });
+/** One-time copy of the sandbox CRM, for admins. Not in the sidebar; safe to run again (it never duplicates). */
+export const Route = createFileRoute("/_dashboard/crm/import")({
+  beforeLoad: async () => ({ admin: await crmAdmin() }),
+  component: ImportGate,
+});
+
+function ImportGate() {
+  const { admin } = Route.useRouteContext();
+  if (admin) return <ImportPage />;
+  return (
+    <div className="crm-page">
+      <Empty title="Only CRM admins can copy data here">
+        <Link to="/crm">Back to the Developer Directory</Link>
+      </Empty>
+    </div>
+  );
+}
 
 function ImportPage() {
   const [busy, setBusy] = useState(false);

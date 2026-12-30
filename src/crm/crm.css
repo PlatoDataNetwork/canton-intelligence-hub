@@ -1195,3 +1195,29 @@ html[data-theme="light"] .crm {
 .crm-in-dash .crm-main {
   padding-top: 8px;
 }
+
+/* Who is signed in, and the way out. */
+.crm-account {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  max-width: 1440px;
+  min-height: var(--crm-ctl);
+  margin: 0 auto 16px;
+}
+.crm-account-email {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--ink3);
+  font-size: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.crm-account .crm-btn {
+  flex: none;
+}
+.crm-gate .crm-account {
+  justify-content: flex-start;
+  flex-direction: row-reverse;
+}
