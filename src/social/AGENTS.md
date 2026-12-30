@@ -5,7 +5,7 @@
 - IDENTIFY is free and must stay free: accounts come from links already in `public/canton/data/registry.json`.
   Never guess a handle from a company name, and never add an X API read to build the directory —
   441 accounts × a timeline read would cost more than the page is worth.
-- TRACK is metered. Only @CantonSignals (the X Data record, see `src/xdata/AGENTS.md`; `OWNED_HANDLES`)
+- TRACK is metered. Only @CantonSignals (the stored X record, see `src/xdata/AGENTS.md`; `OWNED_HANDLES`)
   carries likes, reposts, impressions or followers. @infinitimarkets and @infinitisignals are not tracked
   and are never read: `SWEEP_SKIP_HANDLES` keeps the paid directory sweep off them too. The pages read the
   record through `legacyBundle` (`select` on the shared `["x-data"]` query). Every other card states presence and directory evidence.
@@ -20,13 +20,11 @@
   Social tab (`data-company-social` in `public/canton/company.js`). React owns the slot only; the
   channel links, evidence and forum stats in that tab stay legacy.
 
-## The Publishing lane reuses the X Data page's filters — do not fork them
+## The Publishing lane uses the shared X filters — do not fork them
 
-`SocialPulsePage` imports `filterPosts` and `summarize` from `src/xdata/`. Both
-pages therefore rank and total a post identically. If you need a new sort or a
-new metric here, add it in `src/xdata/x-filters.ts` so `/x-data` gets it too;
-a second copy of that logic will drift and the two pages will disagree about
-what a post scored.
+`SocialPulsePage` imports `filterPosts` and `summarize` from `src/xdata/`, which stayed when the `/x-data`
+page was removed. If you need a new sort or a new metric, add it in `src/xdata/x-filters.ts`; a second
+copy of that logic will drift.
 
 ## No decorative chart where a figure will do
 

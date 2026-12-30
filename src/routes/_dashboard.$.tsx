@@ -1,6 +1,6 @@
 import { createFileRoute, notFound, redirect } from "@tanstack/react-router";
 import { NAV_GROUPS, NAV_ICONS, NATIVE_PAGES } from "@/components/dashboard/nav";
-import { dashboardRedirect } from "@/lib/dashboard-path";
+import { dashboardRedirect, isRemovedPage } from "@/lib/dashboard-path";
 import { getProjectSeo } from "@/lib/project-seo/project-seo.functions";
 import { getResearchSeo } from "@/lib/research-seo.functions";
 import { catchAllPlan } from "@/lib/real-address/catch-all";
@@ -29,6 +29,7 @@ export const Route = createFileRoute("/_dashboard/$")({
     if (to) throw redirect({ href: to + location.searchStr + (location.hash ? "#" + location.hash : ""), statusCode: 301 });
     // Unknown addresses must answer 404, not an empty dashboard page with status 200.
     const seg = splat.replace(/\/+$/, "").split("/")[0] ?? "";
+    if (isRemovedPage(splat)) throw notFound();
     if (!KNOWN.has(seg) && !seg.startsWith("sip-")) throw notFound();
   },
   // Registry company pages get their own title, description and Schema.org data; a failed lookup falls back to the generic tags.

@@ -7,13 +7,14 @@ export const DASHBOARD_SLUG_REDIRECTS: Readonly<Record<string, string>> = {
   spotlight: "showcase",
   "index-compare": "index",
   exports: "data-export",
-  seo: "analytics",
 };
+
+/** Pages taken off the site, with their old aliases. They answer 404 and are never forwarded. */
+export const isRemovedPage = (path: string): boolean => /^\/?(?:analytics|x-data|seo|network\/analytics)(?=[/?#]|$)/.test(path);
 
 /** Translate dashboard keys without changing public Community or public Feed articles. */
 export function dashboardHref(path: string): string {
   const raw = path.replace(/^#\/?/, "").replace(/^\/app(?:\/|$)/, "").replace(/^\//, "");
-  if (/^network\/analytics(?=[/?#]|$)/.test(raw)) return "/analytics" + raw.slice("network/analytics".length);
   const [key = ""] = raw.split(/[/?#]/);
   const mapped = key === "project" && raw.length > 8 ? "registry" : DASHBOARD_SLUG_REDIRECTS[key] ?? key;
   return raw ? "/" + mapped + raw.slice(key.length) : "/overview";

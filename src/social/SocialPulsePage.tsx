@@ -34,7 +34,7 @@ const n = (v: number | null | undefined) => (typeof v === "number" ? v.toLocaleS
 const pct = (v: number, d = 1) => `${(v * 100).toFixed(d)}%`;
 const when = (s?: string) => (s ? new Date(s).toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) : "—");
 
-/** The same ranking choices the X Data page offers, so a post ranks identically on both pages. */
+/** Ranking choices for the post stream. */
 const RANKS = [["recent", "Newest"], ["engagement", "Most engaged"], ["impressions", "Most viewed"],
   ["likes", "Most liked"], ["reposts", "Most reposted"], ["replies", "Most replies"],
   ["saves", "Most saved"], ["clicks", "Most clicked"], ["rate", "Top rate"]] as const;
@@ -163,8 +163,7 @@ export function SocialPulsePage() {
   const clock = useMemo(() => postingClock(allPosts.map(({ post }) => post)), [allPosts]);
   const clockMax = Math.max(1, ...clock);
 
-  // The post stream reuses the X Data page's own filter + summary logic, so the two pages can never
-  // disagree about what a post scored. Filter state is local: the lane is already in the URL.
+  // The post stream uses the shared filter + summary logic in src/xdata. Filter state is local: the lane is already in the URL.
   const [pf, setPf] = useState<PostFilters>({ account: "all", query: "", days: "all", start: "", end: "", kind: "all", sort: "recent" });
   const setPf1 = (k: keyof PostFilters, v: string) => { setPf((o) => ({ ...o, [k]: v })); setPage(1); };
   const [postView, setPostView] = useState<"table" | "cards">("table");
@@ -173,7 +172,7 @@ export function SocialPulsePage() {
   const [detail, setDetail] = useState<AccountPost | null>(null);
   /**
    * Owned accounts plus every company the rotation has read so far, as one list, so the stream
-   * filters and ranks them all through the X Data page's own filterPosts.
+   * filters and ranks them all through the shared filterPosts.
    */
   const streamAccounts = useMemo(() => {
     const owned = xq.data?.accounts ?? [];
@@ -408,7 +407,7 @@ export function SocialPulsePage() {
             <>
               <div className="sp-kpis">
                 <Kpi l="Accounts tracked" v={n(tracked.length)} accent s={`snapshot ${when(xq.data?.generatedAt)}`} />
-                <Kpi l="Posts read" v={n(summary.metrics.posts)} s="newest stored @CantonSignals posts; the full record is on the X Data page" />
+                <Kpi l="Posts read" v={n(summary.metrics.posts)} s="newest stored @CantonSignals posts" />
                 <Kpi l="Impressions" v={n(summary.metrics.impressions)} s="cumulative at snapshot time" />
                 <Kpi l="Engagement rate" v={summary.metrics.impressions ? pct(summary.metrics.rate, 2) : "—"} s={`${n(summary.metrics.engagements)} engagements`} />
                 <Kpi l="Extractions" v={n(summary.entities.links.length)} s={`links · ${n(summary.entities.hashtags.length)} hashtags · ${n(summary.entities.mentions.length)} mentions`} />
@@ -455,8 +454,8 @@ export function SocialPulsePage() {
       {lane === "Publishing" && (
         <>
           <Lane title="Live post stream" lede={sq.data
-            ? `Posts from two sources, filtered and ranked by the X Data page's own logic. @CantonSignals, the one account we track, is read every 30 minutes with impressions and click metrics. Registry companies are read on a paid rotation — ${n(sq.data.cap)} accounts a day, ${n(sq.data.covered)} of ${n(sq.data.handles)} covered so far — and X returns only public metrics for them, so those rows carry likes, reposts, replies, quotes and saves but no impressions.`
-            : `The newest stored @CantonSignals posts, with the metrics it returned for each one — the same record as the X Data page's post performance, filtered and ranked the same way. The directory rotation has not reported yet.`} />
+            ? `Posts from two sources, filtered and ranked the same way. @CantonSignals, the one account we track, is read every 30 minutes with impressions and click metrics. Registry companies are read on a paid rotation — ${n(sq.data.cap)} accounts a day, ${n(sq.data.covered)} of ${n(sq.data.handles)} covered so far — and X returns only public metrics for them, so those rows carry likes, reposts, replies, quotes and saves but no impressions.`
+            : `The newest stored @CantonSignals posts, with the metrics it returned for each one. The directory rotation has not reported yet.`} />
           <div className="sp-kpis">
             <Kpi l="Posts in stream" v={n(streamPosts.length)} accent s={`of ${n(streamAccounts.reduce((t, a) => t + (a.posts?.length ?? 0), 0))} held · ${n(streamAccounts.length)} accounts`} />
             {sq.data && <Kpi l="Directory coverage" v={`${n(sq.data.covered)} / ${n(sq.data.handles)}`} s={`registry companies · ${n(sq.data.cap)} read a day · ${n(sq.data.totalReads)} reads so far · about $${sq.data.estimatedSpendUsd.toFixed(2)} spent`} />}

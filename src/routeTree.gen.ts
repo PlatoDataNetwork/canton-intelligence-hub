@@ -42,7 +42,6 @@ import { Route as Char91DotwellKnownChar93OauthProtectedResourceRouteImport } fr
 import { Route as DashboardSplatRouteImport } from './routes/_dashboard.$'
 import { Route as DashboardAdoptionRouteImport } from './routes/_dashboard.adoption'
 import { Route as DashboardAnalystRouteImport } from './routes/_dashboard.analyst'
-import { Route as DashboardAnalyticsRouteImport } from './routes/_dashboard.analytics'
 import { Route as DashboardApiRouteImport } from './routes/_dashboard.api'
 import { Route as DashboardApiDocsRouteImport } from './routes/_dashboard.api-docs'
 import { Route as DashboardBacktestRouteImport } from './routes/_dashboard.backtest'
@@ -79,11 +78,8 @@ import { Route as DashboardSocialRouteImport } from './routes/_dashboard.social'
 import { Route as DashboardUniverseRouteImport } from './routes/_dashboard.universe'
 import { Route as DashboardValidatorsRouteImport } from './routes/_dashboard.validators'
 import { Route as DashboardWikiRouteImport } from './routes/_dashboard.wiki'
-import { Route as DashboardXDataRouteImport } from './routes/_dashboard.x-data'
 import { Route as AdminIndexRouteImport } from './routes/admin.index'
-import { Route as AdminAnalyticsRouteImport } from './routes/admin.analytics'
 import { Route as AdminResetPasswordRouteImport } from './routes/admin.reset-password'
-import { Route as AdminXDataRouteImport } from './routes/admin.x-data'
 import { Route as ApiAgentRouteImport } from './routes/api/agent'
 import { Route as AppIndexRouteImport } from './routes/app.index'
 import { Route as AppSplatRouteImport } from './routes/app.$'
@@ -109,7 +105,6 @@ import { Route as DashboardDevelopersDevIdRouteImport } from './routes/_dashboar
 import { Route as DashboardIntelligenceIndexRouteImport } from './routes/_dashboard.intelligence.index'
 import { Route as DashboardIntelligenceSlugRouteImport } from './routes/_dashboard.intelligence.$slug'
 import { Route as DashboardNetworkIndexRouteImport } from './routes/_dashboard.network.index'
-import { Route as DashboardNetworkAnalyticsRouteImport } from './routes/_dashboard.network.analytics'
 import { Route as DashboardResearchIndexRouteImport } from './routes/_dashboard.research.index'
 import { Route as DashboardShowcaseIndexRouteImport } from './routes/_dashboard.showcase.index'
 import { Route as DashboardSignalsV2IndexRouteImport } from './routes/_dashboard.signals-v2.index'
@@ -377,11 +372,6 @@ const DashboardAnalystRoute = DashboardAnalystRouteImport.update({
   path: '/analyst',
   getParentRoute: () => DashboardRoute,
 } as any)
-const DashboardAnalyticsRoute = DashboardAnalyticsRouteImport.update({
-  id: '/analytics',
-  path: '/analytics',
-  getParentRoute: () => DashboardRoute,
-} as any)
 const DashboardApiRoute = DashboardApiRouteImport.update({
   id: '/api',
   path: '/api',
@@ -566,29 +556,14 @@ const DashboardWikiRoute = DashboardWikiRouteImport.update({
   path: '/wiki',
   getParentRoute: () => DashboardRoute,
 } as any)
-const DashboardXDataRoute = DashboardXDataRouteImport.update({
-  id: '/x-data',
-  path: '/x-data',
-  getParentRoute: () => DashboardRoute,
-} as any)
 const AdminIndexRoute = AdminIndexRouteImport.update({
   id: '/admin/',
   path: '/admin/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AdminAnalyticsRoute = AdminAnalyticsRouteImport.update({
-  id: '/admin/analytics',
-  path: '/admin/analytics',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const AdminResetPasswordRoute = AdminResetPasswordRouteImport.update({
   id: '/admin/reset-password',
   path: '/admin/reset-password',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AdminXDataRoute = AdminXDataRouteImport.update({
-  id: '/admin/x-data',
-  path: '/admin/x-data',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiAgentRoute = ApiAgentRouteImport.update({
@@ -722,12 +697,6 @@ const DashboardNetworkIndexRoute = DashboardNetworkIndexRouteImport.update({
   path: '/network/',
   getParentRoute: () => DashboardRoute,
 } as any)
-const DashboardNetworkAnalyticsRoute =
-  DashboardNetworkAnalyticsRouteImport.update({
-    id: '/network/analytics',
-    path: '/network/analytics',
-    getParentRoute: () => DashboardRoute,
-  } as any)
 const DashboardResearchIndexRoute = DashboardResearchIndexRouteImport.update({
   id: '/research/',
   path: '/research/',
@@ -1293,7 +1262,6 @@ export interface FileRoutesByFullPath {
   '/$': typeof DashboardSplatRoute
   '/adoption': typeof DashboardAdoptionRoute
   '/analyst': typeof DashboardAnalystRoute
-  '/analytics': typeof DashboardAnalyticsRoute
   '/api': typeof DashboardApiRoute
   '/api-docs': typeof DashboardApiDocsRoute
   '/backtest': typeof DashboardBacktestRoute
@@ -1331,10 +1299,7 @@ export interface FileRoutesByFullPath {
   '/universe': typeof DashboardUniverseRoute
   '/validators': typeof DashboardValidatorsRoute
   '/wiki': typeof DashboardWikiRoute
-  '/x-data': typeof DashboardXDataRoute
-  '/admin/analytics': typeof AdminAnalyticsRoute
   '/admin/reset-password': typeof AdminResetPasswordRoute
-  '/admin/x-data': typeof AdminXDataRoute
   '/api/agent': typeof ApiAgentRoute
   '/app/$': typeof AppSplatRoute
   '/blog/$slug': typeof BlogSlugRoute
@@ -1356,7 +1321,6 @@ export interface FileRoutesByFullPath {
   '/crm/tasks': typeof DashboardCrmTasksRoute
   '/developers/$devId': typeof DashboardDevelopersDevIdRoute
   '/intelligence/$slug': typeof DashboardIntelligenceSlugRoute
-  '/network/analytics': typeof DashboardNetworkAnalyticsRoute
   '/signals-v2/$slug': typeof DashboardSignalsV2SlugRoute
   '/signals/$slug': typeof DashboardSignalsSlugRoute
   '/api/public/agents': typeof ApiPublicAgentsRoute
@@ -1494,7 +1458,6 @@ export interface FileRoutesByTo {
   '/$': typeof DashboardSplatRoute
   '/adoption': typeof DashboardAdoptionRoute
   '/analyst': typeof DashboardAnalystRoute
-  '/analytics': typeof DashboardAnalyticsRoute
   '/api': typeof DashboardApiRoute
   '/api-docs': typeof DashboardApiDocsRoute
   '/backtest': typeof DashboardBacktestRoute
@@ -1531,10 +1494,7 @@ export interface FileRoutesByTo {
   '/universe': typeof DashboardUniverseRoute
   '/validators': typeof DashboardValidatorsRoute
   '/wiki': typeof DashboardWikiRoute
-  '/x-data': typeof DashboardXDataRoute
-  '/admin/analytics': typeof AdminAnalyticsRoute
   '/admin/reset-password': typeof AdminResetPasswordRoute
-  '/admin/x-data': typeof AdminXDataRoute
   '/api/agent': typeof ApiAgentRoute
   '/app/$': typeof AppSplatRoute
   '/blog/$slug': typeof BlogSlugRoute
@@ -1556,7 +1516,6 @@ export interface FileRoutesByTo {
   '/crm/tasks': typeof DashboardCrmTasksRoute
   '/developers/$devId': typeof DashboardDevelopersDevIdRoute
   '/intelligence/$slug': typeof DashboardIntelligenceSlugRoute
-  '/network/analytics': typeof DashboardNetworkAnalyticsRoute
   '/signals-v2/$slug': typeof DashboardSignalsV2SlugRoute
   '/signals/$slug': typeof DashboardSignalsSlugRoute
   '/api/public/agents': typeof ApiPublicAgentsRoute
@@ -1697,7 +1656,6 @@ export interface FileRoutesById {
   '/_dashboard/$': typeof DashboardSplatRoute
   '/_dashboard/adoption': typeof DashboardAdoptionRoute
   '/_dashboard/analyst': typeof DashboardAnalystRoute
-  '/_dashboard/analytics': typeof DashboardAnalyticsRoute
   '/_dashboard/api': typeof DashboardApiRoute
   '/_dashboard/api-docs': typeof DashboardApiDocsRoute
   '/_dashboard/backtest': typeof DashboardBacktestRoute
@@ -1735,10 +1693,7 @@ export interface FileRoutesById {
   '/_dashboard/universe': typeof DashboardUniverseRoute
   '/_dashboard/validators': typeof DashboardValidatorsRoute
   '/_dashboard/wiki': typeof DashboardWikiRoute
-  '/_dashboard/x-data': typeof DashboardXDataRoute
-  '/admin/analytics': typeof AdminAnalyticsRoute
   '/admin/reset-password': typeof AdminResetPasswordRoute
-  '/admin/x-data': typeof AdminXDataRoute
   '/api/agent': typeof ApiAgentRoute
   '/app/$': typeof AppSplatRoute
   '/blog/$slug': typeof BlogSlugRoute
@@ -1760,7 +1715,6 @@ export interface FileRoutesById {
   '/_dashboard/crm/tasks': typeof DashboardCrmTasksRoute
   '/_dashboard/developers/$devId': typeof DashboardDevelopersDevIdRoute
   '/_dashboard/intelligence/$slug': typeof DashboardIntelligenceSlugRoute
-  '/_dashboard/network/analytics': typeof DashboardNetworkAnalyticsRoute
   '/_dashboard/signals-v2/$slug': typeof DashboardSignalsV2SlugRoute
   '/_dashboard/signals/$slug': typeof DashboardSignalsSlugRoute
   '/api/public/agents': typeof ApiPublicAgentsRoute
@@ -1901,7 +1855,6 @@ export interface FileRouteTypes {
     | '/$'
     | '/adoption'
     | '/analyst'
-    | '/analytics'
     | '/api'
     | '/api-docs'
     | '/backtest'
@@ -1939,10 +1892,7 @@ export interface FileRouteTypes {
     | '/universe'
     | '/validators'
     | '/wiki'
-    | '/x-data'
-    | '/admin/analytics'
     | '/admin/reset-password'
-    | '/admin/x-data'
     | '/api/agent'
     | '/app/$'
     | '/blog/$slug'
@@ -1964,7 +1914,6 @@ export interface FileRouteTypes {
     | '/crm/tasks'
     | '/developers/$devId'
     | '/intelligence/$slug'
-    | '/network/analytics'
     | '/signals-v2/$slug'
     | '/signals/$slug'
     | '/api/public/agents'
@@ -2102,7 +2051,6 @@ export interface FileRouteTypes {
     | '/$'
     | '/adoption'
     | '/analyst'
-    | '/analytics'
     | '/api'
     | '/api-docs'
     | '/backtest'
@@ -2139,10 +2087,7 @@ export interface FileRouteTypes {
     | '/universe'
     | '/validators'
     | '/wiki'
-    | '/x-data'
-    | '/admin/analytics'
     | '/admin/reset-password'
-    | '/admin/x-data'
     | '/api/agent'
     | '/app/$'
     | '/blog/$slug'
@@ -2164,7 +2109,6 @@ export interface FileRouteTypes {
     | '/crm/tasks'
     | '/developers/$devId'
     | '/intelligence/$slug'
-    | '/network/analytics'
     | '/signals-v2/$slug'
     | '/signals/$slug'
     | '/api/public/agents'
@@ -2304,7 +2248,6 @@ export interface FileRouteTypes {
     | '/_dashboard/$'
     | '/_dashboard/adoption'
     | '/_dashboard/analyst'
-    | '/_dashboard/analytics'
     | '/_dashboard/api'
     | '/_dashboard/api-docs'
     | '/_dashboard/backtest'
@@ -2342,10 +2285,7 @@ export interface FileRouteTypes {
     | '/_dashboard/universe'
     | '/_dashboard/validators'
     | '/_dashboard/wiki'
-    | '/_dashboard/x-data'
-    | '/admin/analytics'
     | '/admin/reset-password'
-    | '/admin/x-data'
     | '/api/agent'
     | '/app/$'
     | '/blog/$slug'
@@ -2367,7 +2307,6 @@ export interface FileRouteTypes {
     | '/_dashboard/crm/tasks'
     | '/_dashboard/developers/$devId'
     | '/_dashboard/intelligence/$slug'
-    | '/_dashboard/network/analytics'
     | '/_dashboard/signals-v2/$slug'
     | '/_dashboard/signals/$slug'
     | '/api/public/agents'
@@ -2505,9 +2444,7 @@ export interface RootRouteChildren {
   VideoRoute: typeof VideoRoute
   VideosRoute: typeof VideosRoute
   Char91DotwellKnownChar93OauthProtectedResourceRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
-  AdminAnalyticsRoute: typeof AdminAnalyticsRoute
   AdminResetPasswordRoute: typeof AdminResetPasswordRoute
-  AdminXDataRoute: typeof AdminXDataRoute
   ApiAgentRoute: typeof ApiAgentRoute
   AppSplatRoute: typeof AppSplatRoute
   BlogSlugRoute: typeof BlogSlugRoute
@@ -2841,13 +2778,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardAnalystRouteImport
       parentRoute: typeof DashboardRoute
     }
-    '/_dashboard/analytics': {
-      id: '/_dashboard/analytics'
-      path: '/analytics'
-      fullPath: '/analytics'
-      preLoaderRoute: typeof DashboardAnalyticsRouteImport
-      parentRoute: typeof DashboardRoute
-    }
     '/_dashboard/api': {
       id: '/_dashboard/api'
       path: '/api'
@@ -3100,13 +3030,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardWikiRouteImport
       parentRoute: typeof DashboardRoute
     }
-    '/_dashboard/x-data': {
-      id: '/_dashboard/x-data'
-      path: '/x-data'
-      fullPath: '/x-data'
-      preLoaderRoute: typeof DashboardXDataRouteImport
-      parentRoute: typeof DashboardRoute
-    }
     '/admin/': {
       id: '/admin/'
       path: '/admin'
@@ -3114,25 +3037,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/admin/analytics': {
-      id: '/admin/analytics'
-      path: '/admin/analytics'
-      fullPath: '/admin/analytics'
-      preLoaderRoute: typeof AdminAnalyticsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/admin/reset-password': {
       id: '/admin/reset-password'
       path: '/admin/reset-password'
       fullPath: '/admin/reset-password'
       preLoaderRoute: typeof AdminResetPasswordRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/admin/x-data': {
-      id: '/admin/x-data'
-      path: '/admin/x-data'
-      fullPath: '/admin/x-data'
-      preLoaderRoute: typeof AdminXDataRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/agent': {
@@ -3308,13 +3217,6 @@ declare module '@tanstack/react-router' {
       path: '/network'
       fullPath: '/network/'
       preLoaderRoute: typeof DashboardNetworkIndexRouteImport
-      parentRoute: typeof DashboardRoute
-    }
-    '/_dashboard/network/analytics': {
-      id: '/_dashboard/network/analytics'
-      path: '/network/analytics'
-      fullPath: '/network/analytics'
-      preLoaderRoute: typeof DashboardNetworkAnalyticsRouteImport
       parentRoute: typeof DashboardRoute
     }
     '/_dashboard/research/': {
@@ -4048,7 +3950,6 @@ interface DashboardRouteChildren {
   DashboardSplatRoute: typeof DashboardSplatRoute
   DashboardAdoptionRoute: typeof DashboardAdoptionRoute
   DashboardAnalystRoute: typeof DashboardAnalystRoute
-  DashboardAnalyticsRoute: typeof DashboardAnalyticsRoute
   DashboardApiRoute: typeof DashboardApiRoute
   DashboardApiDocsRoute: typeof DashboardApiDocsRoute
   DashboardBacktestRoute: typeof DashboardBacktestRoute
@@ -4086,13 +3987,11 @@ interface DashboardRouteChildren {
   DashboardUniverseRoute: typeof DashboardUniverseRoute
   DashboardValidatorsRoute: typeof DashboardValidatorsRoute
   DashboardWikiRoute: typeof DashboardWikiRoute
-  DashboardXDataRoute: typeof DashboardXDataRoute
   DashboardApiDocumentationRoute: typeof DashboardApiDocumentationRoute
   DashboardAssetIdRoute: typeof DashboardAssetIdRoute
   DashboardCipMediaChannelRoute: typeof DashboardCipMediaChannelRoute
   DashboardDevelopersDevIdRoute: typeof DashboardDevelopersDevIdRoute
   DashboardIntelligenceSlugRoute: typeof DashboardIntelligenceSlugRoute
-  DashboardNetworkAnalyticsRoute: typeof DashboardNetworkAnalyticsRoute
   DashboardSignalsV2SlugRoute: typeof DashboardSignalsV2SlugRoute
   DashboardSignalsSlugRoute: typeof DashboardSignalsSlugRoute
   DashboardCipMediaIndexRoute: typeof DashboardCipMediaIndexRoute
@@ -4113,7 +4012,6 @@ const DashboardRouteChildren: DashboardRouteChildren = {
   DashboardSplatRoute: DashboardSplatRoute,
   DashboardAdoptionRoute: DashboardAdoptionRoute,
   DashboardAnalystRoute: DashboardAnalystRoute,
-  DashboardAnalyticsRoute: DashboardAnalyticsRoute,
   DashboardApiRoute: DashboardApiRoute,
   DashboardApiDocsRoute: DashboardApiDocsRoute,
   DashboardBacktestRoute: DashboardBacktestRoute,
@@ -4151,13 +4049,11 @@ const DashboardRouteChildren: DashboardRouteChildren = {
   DashboardUniverseRoute: DashboardUniverseRoute,
   DashboardValidatorsRoute: DashboardValidatorsRoute,
   DashboardWikiRoute: DashboardWikiRoute,
-  DashboardXDataRoute: DashboardXDataRoute,
   DashboardApiDocumentationRoute: DashboardApiDocumentationRoute,
   DashboardAssetIdRoute: DashboardAssetIdRoute,
   DashboardCipMediaChannelRoute: DashboardCipMediaChannelRoute,
   DashboardDevelopersDevIdRoute: DashboardDevelopersDevIdRoute,
   DashboardIntelligenceSlugRoute: DashboardIntelligenceSlugRoute,
-  DashboardNetworkAnalyticsRoute: DashboardNetworkAnalyticsRoute,
   DashboardSignalsV2SlugRoute: DashboardSignalsV2SlugRoute,
   DashboardSignalsSlugRoute: DashboardSignalsSlugRoute,
   DashboardCipMediaIndexRoute: DashboardCipMediaIndexRoute,
@@ -4225,9 +4121,7 @@ const rootRouteChildren: RootRouteChildren = {
   VideosRoute: VideosRoute,
   Char91DotwellKnownChar93OauthProtectedResourceRoute:
     Char91DotwellKnownChar93OauthProtectedResourceRoute,
-  AdminAnalyticsRoute: AdminAnalyticsRoute,
   AdminResetPasswordRoute: AdminResetPasswordRoute,
-  AdminXDataRoute: AdminXDataRoute,
   ApiAgentRoute: ApiAgentRoute,
   AppSplatRoute: AppSplatRoute,
   BlogSlugRoute: BlogSlugRoute,

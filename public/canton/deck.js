@@ -343,10 +343,6 @@
         [
           "CIPX Index",
           "https://canton.w3ai.io/index"
-        ],
-        [
-          "Network Analytics",
-          "https://canton.w3ai.io/analytics"
         ]
       ]
     },

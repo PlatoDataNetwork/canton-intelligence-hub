@@ -3,8 +3,7 @@ import { readFileSync } from "node:fs";
 import { memoryStateStore } from "@/lib/server/state-store.memory";
 import { xBearer, startAuthorize, XSignInStorageError } from "@/research/x-oauth2.server";
 import { claim, readXPosts, readXView, runXStep, LEDGER, META } from "./x-history.server";
-import { BACKFILL_CAP, DAILY_POST_CAP, chunkKey, mergePost, parsePosts, stopReason, type XHistoryPost } from "./x-history";
-import { headline } from "./x-insights";
+import { BACKFILL_CAP, DAILY_POST_CAP, chunkKey, engagementOf, mergePost, ownPost, parsePosts, stopReason, type XHistoryPost } from "./x-history";
 
 const T0 = Date.parse("2026-12-27T12:00:00Z");
 const idAt = (ms: number, n = 0) => ((BigInt(ms - 1288834974657) << 22n) + BigInt(n)).toString();
@@ -175,14 +174,14 @@ describe("X post record", () => {
   it("marks reposts and keeps them out of engagement totals", () => {
     const posts = parsePosts({ data: [tweet(T0, 1), tweet(T0, 2, { referenced_tweets: [{ type: "retweeted", id: "1" }], public_metrics: { like_count: 500, retweet_count: 900, reply_count: 0, quote_count: 0, bookmark_count: 0, impression_count: 5 } })] }, "now", false);
     expect(posts.map((p) => p.kind)).toEqual(["post", "repost"]);
-    const h = headline(posts);
-    expect(h.posts).toBe(1); expect(h.reposts).toBe(1);
-    expect(h.engagements.value).toBe(4);
+    const own = posts.filter(ownPost);
+    expect(own).toHaveLength(1);
+    expect(own.map(engagementOf)).toEqual([4]);
   });
   it("a metric X did not return stays null, never zero", () => {
     const [p] = parsePosts({ data: [{ id: "5", text: "x", created_at: "2026-12-01T00:00:00Z" }] }, "now", true);
     expect(p).toMatchObject({ likes: null, impressions: null, linkClicks: null, privateAt: null });
-    expect(headline([p!]).impressions).toEqual({ value: null, covered: 0 });
+    expect(engagementOf(p!)).toBeNull();
   });
   it("reads long-post text, links, hashtags, mentions and video quartiles", () => {
     const [p] = parsePosts({
