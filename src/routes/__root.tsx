@@ -27,6 +27,7 @@ import { HOME_DESCRIPTION } from "@/components/site/home-geo";
 import { alternatesOf, pageLocales, splitLocale } from "@/lib/site-locales";
 import { defaultCanonical, suppliesCanonical, isNotFoundPage, isNotFoundOrErrorPage } from "@/lib/canonical";
 import { CompanyAnalyticsTracker } from "@/company-analytics/CompanyAnalyticsTracking";
+import { isBarePage } from "@/lib/bare-pages";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/react";
 
@@ -215,7 +216,7 @@ function RootComponent() {
   const dashboard = useMatches().some((match) => match.routeId === "/_dashboard");
   const isSite = !dashboard && (clean === "/videos" || clean.startsWith("/video/") || clean.startsWith("/blog/") || SITE_PATHS.has(clean) || clean.startsWith("/projects/") || clean.startsWith("/rewards/") || clean.startsWith("/signals-v2/"));
 
-  const bare = clean === "/genesis" || clean === "/signal-wave" || clean === "/research-deck-preview" || clean === "/research-deck" || clean === "/auth" || clean === "/reset-password";
+  const bare = isBarePage(pathname);
   // rewards.canton.w3ai.io opens the in-app Rewards page.
   useEffect(() => {
     if (location.hostname.startsWith("rewards.") && clean === "/") location.replace("/rewards");

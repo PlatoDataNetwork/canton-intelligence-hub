@@ -1,6 +1,7 @@
 import { dashboardHref, dashboardKey } from "@/lib/dashboard-path";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useLocation, useRouter } from "@tanstack/react-router";
+import { AccountBox } from "@/auth/AccountControls";
 import { AgentFab } from "@/agent/AgentFab";
 import TickerTape from "@/cip-protocol/TickerTape";
 import { ConstituentPricingOverlay } from "@/cip-protocol/ConstituentPricingOverlay";
@@ -157,7 +158,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         <div className="ci-side-search-row"><HeaderSearch sidebar /></div>
         <div className="ci-side-scroll">
           {/* Phone/tablet drawer: the same Find box as the desktop sidebar. Language and theme live in the header. */}
-          <div className="mobile-drawer-tools"><HeaderSearch sidebar /></div>
+          <div className="mobile-drawer-tools"><AccountBox drawer /><HeaderSearch sidebar /></div>
           {NAV_GROUPS.map(([group, items], gi) => {
             const isOpen = collapsed || !closedGroups[group];
             const hasActive = items.some(([key]) => active === key);
@@ -201,7 +202,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             };
             el.addEventListener("pointerup", up);
           }} />
-        <div className="ci-acct"><i>G</i><div><b>Guest</b><span>Free Forever</span></div></div>
+        <AccountBox />
       </nav>
       <div className="ci-scrim" onClick={() => setMobileOpen(false)} />
       <div className="ci-main">

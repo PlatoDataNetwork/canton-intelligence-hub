@@ -4,7 +4,7 @@ import { sendCiCommand } from "@/lib/ci-frame";
 import { Button } from "@/components/ui/button";
 import { BrandMark } from "@/components/BrandMark";
 import { HeaderVoucher } from "@/components/dashboard/VoucherOrb";
-import { supabase } from "@/integrations/supabase/client";
+import { AccountMenu } from "@/auth/AccountControls";
 import { currentLang, ensureTranslator, setLanguage } from "@/lib/translate";
 import { LANGUAGES } from "@/lib/languages";
 import { MarketAlertsBell } from "@/components/dashboard/MarketAlertsBell";
@@ -39,8 +39,6 @@ span.pb-agent{cursor:default}
 .pb-btn:hover{border-color:#e6ff6a;color:#f2f2f3}
 .pb-btn:focus-visible{outline:2px solid #e6ff6a;outline-offset:2px}
 .pb-btn svg{width:18px;height:18px}
-.pb-profile{position:relative}
-.pb-profile-btn{cursor:default;font:700 13px Inter,sans-serif;color:#0b0b0c;background:#e6ff6a;border-color:#e6ff6a;border-radius:50%}
 .pb-group{display:flex;align-items:center;gap:10px}
 .pb-lang{position:relative}
 .pb-lang-menu{position:absolute;right:0;top:42px;z-index:80;display:grid;min-width:170px;max-height:360px;overflow:auto;padding:6px;background:#111113;border:1px solid #2e2e34;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
@@ -80,7 +78,6 @@ html[data-theme=light] .partner-bar .pb-btn{background:#111113;border-color:#2e2
 html[data-theme=light] .partner-bar .pb-btn:hover{border-color:#e6ff6a;color:#f2f2f3}
 html[data-theme=light] .partner-bar .pb-btn:focus-visible{outline-color:#e6ff6a}
 html[data-theme=light] .partner-bar .pb-btn.pb-orb-btn{border:0;background:none}
-html[data-theme=light] .partner-bar .pb-profile-btn{background:#e6ff6a;border-color:#e6ff6a;color:#0b0b0c}
 html[data-theme=light] .partner-bar .pb-lang-menu{background:#111113;border-color:#2e2e34;box-shadow:0 10px 30px rgba(0,0,0,.35)}
 html[data-theme=light] .partner-bar .pb-lang-menu button{color:#b4b4ba}
 html[data-theme=light] .partner-bar .pb-lang-menu button:hover{background:#17171a;color:#f2f2f3}
@@ -137,28 +134,6 @@ function useFixedMenu(open: boolean) {
     return () => window.removeEventListener("resize", place);
   }, [open]);
   return { btnRef, style: pos ? ({ position: "fixed", top: pos.top, right: pos.right } as const) : undefined };
-}
-
-/** Profile icon shown after the voucher orb once the visitor has an account. */
-function ProfileMenu() {
-  const [email, setEmail] = useState<string | null>(null);
-
-  useEffect(() => {
-    let live = true;
-    supabase.auth.getUser().then(({ data }) => { if (live) setEmail(data.user?.email ?? null); });
-    const { data: sub } = supabase.auth.onAuthStateChange((_e, session) => setEmail(session?.user?.email ?? null));
-    return () => { live = false; sub.subscription.unsubscribe(); };
-  }, []);
-
-  // No sign-out menu: once signed in, people stay signed in. The icon only shows who is signed in.
-  if (!email) return null;
-  return (
-    <div className="pb-profile">
-      <span className="pb-btn pb-profile-btn" role="img" aria-label={`Signed in as ${email}`} title={email}>
-        {email[0]!.toUpperCase()}
-      </span>
-    </div>
-  );
 }
 
 /** Global header: brand on the left, menu / language / theme controls on the right. */
@@ -291,7 +266,7 @@ export function PartnerBar() {
           </button>
           <a className="pb-btn" href="/rss" aria-label="RSS feed" title="RSS feed"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></svg></a>
           <MarketAlertsBell />
-          <ProfileMenu />
+          <AccountMenu />
           <HeaderVoucher />
           <Button
             variant="ghost"

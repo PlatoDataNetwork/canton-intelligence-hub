@@ -139,3 +139,28 @@ html[data-theme=light] { --mobile-surface: var(--s-bg, #ffffff); --mobile-ink: v
   .site .site-actions .site-globe:hover { border-color: var(--s-lime); }
   html[data-theme=light] .site .site-actions .site-globe:hover { border-color: var(--s-accent); }
 }
+
+/* Account control. The header has room for it from 375px; narrower phones find it first in the opened menu. */
+.acct-drawer { display: none; min-width: 0; }
+@media (max-width: 1180px), (max-height: 500px) and (pointer: coarse) {
+  .site .site-actions > .acct.acct, .partner-bar .pb-group > .acct.acct { display: inline-flex !important; order: 2; }
+  .site .site-actions > [data-mobile-action=menu], .partner-bar .pb-group > [data-mobile-action=menu] { order: 3; }
+  .partner-bar .acct .acct-btn, .site .acct .acct-btn { height: 40px; }
+}
+@media (min-width: 641px) and (max-width: 679px) {
+  .site .site-actions, .partner-bar .pb-in, .partner-bar .pb-group { gap: 5px !important; }
+}
+@media (max-width: 409px) {
+  .site .site-nav-in, .partner-bar .pb-in { padding-inline: 8px !important; }
+  .site .site-actions, .partner-bar .pb-in { gap: 4px !important; }
+  .partner-bar .acct .acct-btn, .site .acct .acct-btn { width: 62px; }
+  .acct .acct-btn::after { inset: -2px; }
+}
+@media (max-width: 374px) {
+  .site .site-actions > .acct.acct, .partner-bar .pb-group > .acct.acct { display: none !important; }
+  .acct-drawer { display: flex; }
+  .ci-side > .ci-acct { display: none; }
+}
+@media (max-width: 900px), (max-height: 500px) and (pointer: coarse) {
+  .ci-acct .ci-acct-act, .acct .acct-pop [role=menuitem] { min-height: 44px; }
+}

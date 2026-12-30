@@ -1,0 +1,41 @@
+/* Header account control: the header stays dark in both themes, so these colours do too. */
+.acct { position: relative; display: inline-flex; flex: none; }
+.acct .acct-btn { position: relative; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; gap: 6px; width: 72px; height: 36px; padding: 0; border: 1px solid #2e2e34; border-radius: 10px; background: #111113; color: #b4b4ba; font: 600 13px/1 Inter, system-ui, sans-serif; white-space: nowrap; cursor: pointer; }
+.partner-bar .acct .acct-btn { height: 34px; border-radius: 8px; }
+.acct .acct-btn::after { content: ""; position: absolute; inset: -5px -4px; }
+.acct .acct-btn:hover { border-color: #e6ff6a; }
+.acct .acct-signin { border-color: #e6ff6a; background: #e6ff6a; color: #0b0b0c; text-decoration: none; }
+.acct .acct-signin:hover { background: #f2ffb0; }
+.acct .acct-wait { cursor: default; }
+.acct .acct-wait:hover { border-color: #2e2e34; }
+.acct .acct-btn:focus-visible { outline: 2px solid #e6ff6a; outline-offset: 2px; }
+.acct .acct-signin:focus-visible { outline-color: #ffffff; }
+.acct-initial { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: #e6ff6a; color: #0b0b0c; font: 700 12px/1 Inter, system-ui, sans-serif; }
+.acct-pop { position: fixed; z-index: 80; box-sizing: border-box; width: min(260px, calc(100vw - 16px)); padding: 6px; border: 1px solid #2e2e34; border-radius: 10px; background: #111113; box-shadow: 0 10px 30px rgb(0 0 0 / .35); color: #f2f2f3; text-align: left; }
+.acct-email { margin: 0 0 6px; padding: 8px 10px 10px; border-bottom: 1px solid #2e2e34; color: #b4b4ba; font: 13px/1.4 Inter, system-ui, sans-serif; overflow-wrap: anywhere; }
+.acct .acct-pop [role=menuitem] { box-sizing: border-box; display: flex; align-items: center; width: 100%; min-height: 38px; padding: 0 10px; border: 0; border-radius: 6px; background: none; color: #f2f2f3; font: 500 13.5px/1.2 Inter, system-ui, sans-serif; text-align: left; text-decoration: none; cursor: pointer; }
+.acct .acct-pop [role=menuitem]:hover { background: #1d1d21; }
+.acct .acct-pop [role=menuitem]:focus { background: #1d1d21; outline: 2px solid #e6ff6a; outline-offset: -2px; }
+.acct .acct-pop [aria-disabled=true] { opacity: .6; cursor: default; }
+.acct-err { margin: 6px 0 0; padding: 8px 10px; border: 1px solid #ff6b6b; border-radius: 6px; color: #ff8a8a; font: 13px/1.4 Inter, system-ui, sans-serif; }
+
+/* Account row: dashboard sidebar, and the top of the phone menus. Follows the theme. */
+.ci-acct { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 10px 12px; border-top: 1px solid #1f1f24; color: #f2f2f3; font-family: Inter, system-ui, sans-serif; }
+.ci-acct > i { flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 7px; background: #e6ff6a; color: #0b0b0c; font: 700 13px Inter, sans-serif; }
+.ci-acct > div { flex: 1 1 0; min-width: 0; }
+.ci-acct b { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; font-weight: 700; line-height: 1.25; }
+.ci-acct div > span { display: block; color: #8a8a93; font-size: 11.5px; line-height: 1.25; }
+.ci-acct .ci-acct-act { display: inline-flex; align-items: center; padding: 0; border: 0; border-radius: 4px; background: none; color: #e6ff6a; font: 600 12.5px/1.4 Inter, system-ui, sans-serif; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; cursor: pointer; }
+.ci-acct .ci-acct-act:focus-visible { outline: 2px solid #e6ff6a; outline-offset: 2px; }
+.ci-acct .ci-acct-act:disabled { opacity: .6; cursor: default; }
+.ci-acct a.ci-acct-act + button.ci-acct-act { margin-left: 16px; }
+.ci-acct .acct-err { flex: 1 1 100%; margin: 0; }
+.ci-acct[data-state=wait] > :is(div, a) { visibility: hidden; }
+.ci-acct[data-state=wait] > i { background: #1d1d21; }
+.ci-acct.acct-drawer { margin-bottom: 10px; padding: 6px 10px; border: 1px solid #2e2e34; border-radius: 10px; }
+html[data-theme=light] .ci-acct { border-color: #e2e2dc; color: #141416; }
+html[data-theme=light] .ci-acct div > span { color: #6a6a72; }
+html[data-theme=light] .ci-acct .ci-acct-act { color: #141416; }
+html[data-theme=light] .ci-acct .ci-acct-act:focus-visible { outline-color: #141416; }
+html[data-theme=light] .ci-acct .acct-err { border-color: #c62828; color: #b3202c; }
+html[data-theme=light] .ci-acct[data-state=wait] > i { background: #e2e2dc; }

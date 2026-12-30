@@ -1,6 +1,7 @@
 import { Link, useLocation } from "@tanstack/react-router";
 import { useEffect, useState, type ReactNode } from "react";
 import { Menu, X } from "lucide-react";
+import { AccountBox, AccountMenu } from "@/auth/AccountControls";
 import { ThemeToggle } from "@/components/site/ThemeToggle";
 import { LangMenu } from "@/components/site/LangMenu";
 import { AgentFab } from "@/agent/AgentFab";
@@ -81,6 +82,7 @@ export function SiteLayout({ children, initialVideo = false, onVideoClose, video
             <span className="site-lang-slot" data-mobile-action={MOBILE_HEADER_ACTIONS[0]}><LangMenu /></span>
             <span className="site-search-slot" data-tablet-action=""><HeaderSearch compact /></span>
             <span className="site-theme-slot" data-mobile-action={MOBILE_HEADER_ACTIONS[1]}><ThemeToggle /></span>
+            <AccountMenu />
             <span className="site-orb-slot"><HeaderVoucher /></span>
             <Button variant="ghost" size="icon" className="site-globe site-burger" data-mobile-action={MOBILE_HEADER_ACTIONS[2]} aria-label={menu ? "Close menu" : "Open menu"} aria-controls="site-menu" aria-expanded={menu} onClick={() => setMenu((m) => !m)}>
               {menu ? <X size={18} /> : <Menu size={18} />}
@@ -93,6 +95,7 @@ export function SiteLayout({ children, initialVideo = false, onVideoClose, video
         <>
           <div className="site-drawer-backdrop" aria-hidden="true" onClick={() => setMenu(false)} />
           <nav id="site-menu" className="site-drawer" aria-label="Main menu" onClick={(e) => (e.target as Element).closest("a") && setMenu(false)}>
+              <AccountBox drawer />
               <div onClick={(e) => e.stopPropagation()}>
                 <HeaderSearch fullWidth />
               </div>

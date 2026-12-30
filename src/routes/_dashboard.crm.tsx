@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect } from "react";
 import {
   createFileRoute,
   Outlet,
@@ -8,7 +8,8 @@ import {
 import { useQueryClient } from "@tanstack/react-query";
 import { LogOut } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
-import { crmAccess, endSession } from "@/crm/access";
+import { isSigningOut, useSignOut } from "@/auth/account";
+import { crmAccess } from "@/crm/access";
 import { leaveToSignIn } from "@/crm/leave";
 import { useSession } from "@/crm/ui";
 import { CRM_HOME, safeNext } from "@/lib/safe-next";
@@ -75,32 +76,17 @@ function CrmLayout() {
   const { access } = Route.useRouteContext();
   const session = useSession();
   const qc = useQueryClient();
-  const leaving = useRef(false);
-  const [err, setErr] = useState<string | null>(null);
+  const { signOut, error: err } = useSignOut();
 
   // The session ended while a page was open: it expired, or another tab signed out.
   useEffect(() => {
     const { data } = supabase.auth.onAuthStateChange((event) => {
-      if (event !== "SIGNED_OUT" || leaving.current) return;
+      if (event !== "SIGNED_OUT" || isSigningOut()) return;
       qc.removeQueries({ queryKey: ["crm"] });
       leaveToSignIn(here());
     });
     return () => data.subscription.unsubscribe();
   }, [qc]);
-
-  const signOut = async () => {
-    leaving.current = true;
-    setErr(null);
-    await qc.cancelQueries({ queryKey: ["crm"] });
-    const { error } = await endSession();
-    if (error) {
-      leaving.current = false;
-      setErr("You're still signed in. Check your connection and try again.");
-      return;
-    }
-    qc.removeQueries({ queryKey: ["crm"] });
-    leaveToSignIn();
-  };
 
   const account = (
     <div className="crm-account">
