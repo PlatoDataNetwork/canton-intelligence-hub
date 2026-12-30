@@ -35,7 +35,7 @@ export function LiveStatusPage({ q }: { q: string }) {
       {pulse.isPending ? <div className="ap-skel" style={{ height: 84 }} aria-busy="true" aria-label="Reading the network" /> : <div className={`ap-banner ${TONE[state]}`} role="status">
         <span className={`ap-state ${TONE[state]}`} style={{ fontSize: 18 }}>{TEXT[state]}</span>
         <span>{state === "live" ? `The latest ledger update was recorded ${ago(newest!.at, now)}.` : state === "delayed" ? `The data source is behind or not answering. The last good reading was ${stampLabel(stamp!.at)}, and the latest update it knew was ${stampLabel(newest!.at)}.` : "The data source is not answering and there is no earlier reading to show. This does not mean the network itself is down."}</span></div>}
-      {p && <dl className="ap-facts">
+      {p && <dl className="ap-facts six">
         <div><dt>Latest ledger update</dt><dd>{newest ? ago(newest.at, now) : "Not reported"}<small>{newest ? `${plainChoice(newest.choice)}, ${stampLabel(newest.at)}` : "The source sent no updates"}</small></dd></div>
         <div><dt>Latest finished round</dt><dd>{rounds.isPending ? "…" : closed ? num(closed.round) : "Not reported"}<small>{closed ? `Closed ${stampLabel(closed.close_at)}${roundsOld ? `. Older reading from ${stampLabel(rounds.data!.at)}` : ""}` : rounds.isPending ? "Reading" : "Rounds are not answering"}</small></dd></div>
         <div><dt>Validator licences</dt><dd>{known(p.totals.validators)}<small><Link to="/validators" className="ap-link">See every validator</Link></small></dd></div>

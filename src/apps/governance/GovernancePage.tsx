@@ -19,8 +19,8 @@ const get = async <T,>(url: string, signal: AbortSignal): Promise<T> => {
 const once = { refetchOnWindowFocus: false, retry: 1, staleTime: 5 * 60_000 } as const;
 const TONE: Record<string, string> = { executed: "good", rejected: "bad", in_progress: "warn" };
 const detail = (p: Proposal) => `/network?view=governance&sel=${encodeURIComponent(`proposal~${p.id}`)}`;
-/** Vote titles end in a long party ID; the name before it is enough here, and the full record is one click away. */
-const plain = (t: string) => t.replace(/::1220[0-9a-f]{20,}/gi, "");
+/** Vote titles can carry a long party or contract ID; a short form is enough here, and the full record is one click away. */
+const plain = (t: string) => t.replace(/::1220[0-9a-f]{20,}/gi, "").replace(/\b([0-9a-f]{8})[0-9a-f]{32,}\b/gi, "$1…");
 
 export function GovernancePage() {
   return <main className="ap">
@@ -33,11 +33,11 @@ function Votes() {
   const q = useGovernance(true), g = q.data, now = useNow(30_000), [size, setSize] = useState(10);
   if (q.isPending) return <section className="ap-panel"><h2>On-chain votes</h2><div className="ap-skel" aria-busy="true" /></section>;
   if (!g) return <section className="ap-panel"><h2>On-chain votes</h2><Failed retry={() => void q.refetch()}>Governance votes are not answering right now, and there is no earlier reading to show.</Failed></section>;
-  const open = g.proposals.filter((p) => p.status === "in_progress").sort((a, b) => a.before.localeCompare(b.before)), closed = g.proposals.filter((p) => p.status !== "in_progress"), stamp = g.asOf.governance;
+  const open = g.proposals.filter((p) => p.status === "in_progress").sort((a, b) => a.before.localeCompare(b.before)), closed = g.proposals.filter((p) => p.status !== "in_progress"), stamp = g.asOf.governance, running = open.filter((p) => !(Date.parse(p.before) <= now)).length, waiting = open.length - running;
   const votes = (p: Proposal) => `${p.yes} for, ${p.no} against${g.operators > 0 ? `, of ${g.operators}` : ""}`;
   return <section className="ap-panel"><div className="ap-head"><h2>On-chain votes</h2><span className="ap-fine">Read {stampLabel(stamp.at)}</span></div>
     {stamp.stale && <div className="ap-banner warn"><span>The data source is not answering. These votes are from {stampLabel(stamp.at)} and newer ones may exist.</span></div>}
-    <h3>{open.length ? `${open.length} open ${open.length === 1 ? "vote" : "votes"}` : "No votes are open in this reading"}</h3>
+    <h3>{running ? `${running} open ${running === 1 ? "vote" : "votes"}` : "No votes are open in this reading"}{waiting > 0 && `, ${waiting} awaiting a result`}</h3>
     {open.length > 0 && <ul className="ap-list">{open.map((p) => { const over = Date.parse(p.before) <= now; return <li key={p.id}><a href={detail(p)}>{plain(p.title)}</a>{p.reason && <p>{p.reason.length > 260 ? `${p.reason.slice(0, 260).replace(/\s+\S*$/, "")}…` : p.reason}</p>}<p className="ap-fine">{votes(p)}. Raised by {pretty(p.requester)}. {over ? `Voting closed ${stampLabel(p.before)}; result not recorded yet.` : `Closes ${stampLabel(p.before)}.`}{p.url && <> <Out href={p.url}>Announcement</Out></>}</p></li>; })}</ul>}
     <h3>Recent results</h3>
     {closed.length ? <><div className="ap-scroll" tabIndex={0} role="region" aria-label="Recent vote results"><table className="ap-table"><thead><tr><th scope="col">Proposal</th><th scope="col">Result</th><th scope="col">Votes</th><th scope="col" className="ap-hide">Raised</th></tr></thead><tbody>{closed.slice(0, size).map((p) => <tr key={p.id}><td><a className="ap-link" href={detail(p)}>{plain(p.title)}</a></td><td><span className={`ap-state ${TONE[p.status] ?? ""}`}>{OUTCOME_LABEL[p.status] ?? p.status}</span></td><td style={{ whiteSpace: "nowrap" }}>{p.yes} for, {p.no} against</td><td className="ap-hide" style={{ whiteSpace: "nowrap" }}>{dayLabel(p.created)}</td></tr>)}</tbody></table></div>

@@ -52,7 +52,7 @@ describe("Agent SDK matches the published API", () => {
   const shape = (p: string) => p.replace(/\$?\{[^}]*\}/g, "{}");
   const shapes = new Set(known.map(shape));
   it.each([["TypeScript", typescriptClient()], ["Python", pythonClient()], ["OpenAI", openaiTools()], ["Anthropic", anthropicTools()], ["runner", toolRunner()]])("%s names only endpoints in the OpenAPI description", (_name, code) => {
-    const used = [...code.matchAll(/["`\s](\/v2\/[^\s"`']*(?:\{[^}]*\}[^\s"`']*)*)/g)].map((m) => shape(m[1]!.replace(/\{quote\([^)]*\)\}/g, "{}")));
+    const used = [...code.replace(/\{quote\([^)]*\)\}/g, "{}").matchAll(/["`\s](\/v2\/[^\s"`']*)/g)].map((m) => shape(m[1]!));
     if (/client|PATHS/i.test(code)) expect(used.length).toBeGreaterThan(5);
     for (const path of used) expect(shapes, path).toContain(path);
   });
@@ -199,6 +199,17 @@ describe("Governance", () => {
       { id: "CIP-0047", title: "Featured App Activity Markers", author: "Moritz Kiefer", type: "Tokenomics", status: "Final", url: "https://github.com/canton-foundation/cips/blob/main/cip-0047/cip-0047.md" },
       { id: "CIP-0023", title: "A | B thing…", author: "Eric", type: "Governance", status: "Withdrawn", url: null },
     ]);
+  });
+});
+
+describe("page addresses", () => {
+  it("clear values the pages can't use, instead of passing them on", async () => {
+    const [oracle, status, learn] = await Promise.all([import("@/routes/_dashboard.oracle"), import("@/routes/_dashboard.network-status"), import("@/routes/_dashboard.learn")]);
+    const read = (r: { options: { validateSearch?: unknown } }, s: object) => ({ ...s, ...(r.options.validateSearch as (x: object) => object)(s) });
+    expect(read(oracle.Route, { q: ["a"], tab: "projects" })).toEqual({ q: undefined, tab: undefined });
+    expect(read(oracle.Route, { q: 42, tab: "repo" })).toEqual({ q: "42", tab: "repo" });
+    expect(read(status.Route, { q: { a: 1 } })).toEqual({ q: undefined });
+    expect(read(learn.Route, { guide: "nope" })).toEqual({ guide: undefined });
   });
 });
 
