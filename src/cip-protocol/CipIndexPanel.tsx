@@ -1,3 +1,4 @@
+import { startedOnLong } from "./start-date";
 import { useState } from "react";
 import { ArrowUpRight, BookOpen, Download, LineChart } from "lucide-react";
 import { CipLink as Link } from "./link";
@@ -11,7 +12,7 @@ export function CipSummaryCard() {
     <div className="flex flex-wrap items-center gap-2 text-sm font-semibold"><LineChart className="w-4 h-4 text-primary" /> CIPX Index <span className="ml-auto text-xs text-muted-foreground">Inception observation</span></div>
     <div className="text-4xl font-bold tabular-nums">1,000.00</div>
     <p className="text-sm text-muted-foreground">50% Canton Coin · 29 ecosystem assets · Daily reset at 00:00 UTC</p>
-    <p className="text-xs text-muted-foreground">Inception 19 November 2026, 10:34 UTC · base 1,000 · No simulated performance history</p>
+    <p className="text-xs text-muted-foreground">Inception {startedOnLong()} · base 1,000 · No simulated performance history</p>
     <Button asChild variant="outline" size="sm" className="mt-auto self-start"><Link to="/index">View CIPX Index <ArrowUpRight className="w-4 h-4 ml-2" /></Link></Button>
   </div>;
 }
@@ -29,14 +30,14 @@ export default function CipIndexPanel() {
     <div className="grid grid-cols-2 lg:grid-cols-4 gap-5 border-y border-border py-6">
       {[ ["Index level · inception", "1,000.00"], ["Canton Coin target", "50.0000%"], ["Ecosystem sleeve", "25 × 2%"], ["Rebalance · UTC", "Daily / 00:00"] ].map(([label, value]) => <div key={label}><p className="text-xs text-muted-foreground mb-2">{label}</p><p className="text-xl sm:text-2xl font-semibold tabular-nums break-words">{value}</p></div>)}
     </div>
-    <div className="flex flex-wrap items-center gap-3 text-xs text-muted-foreground"><span>Inception: 19 November 2026, 10:34 UTC</span><span>Live-run inception</span><span>Live endpoint unavailable</span><Button variant="outline" size="sm" onClick={download}><Download className="w-4 h-4 mr-2" /> Export observation</Button></div>
+    <div className="flex flex-wrap items-center gap-3 text-xs text-muted-foreground"><span>Inception: {startedOnLong()}</span><span>Live-run inception</span><span>Live endpoint unavailable</span><Button variant="outline" size="sm" onClick={download}><Download className="w-4 h-4 mr-2" /> Export observation</Button></div>
     <Tabs defaultValue="included">
       <TabsList><TabsTrigger value="included">Constituents (13)</TabsTrigger><TabsTrigger value="excluded">Screened out (9)</TabsTrigger><TabsTrigger value="method">Methodology</TabsTrigger></TabsList>
       <TabsContent value="included" className="mt-5"><div className="overflow-x-auto"><table className="w-full text-sm text-left"><thead className="text-xs text-muted-foreground border-b border-border"><tr>{["Asset", "Name", "Target weight", "USD · 19 Nov 2026", "Class"].map((h) => <th key={h} className="py-3 pr-4 whitespace-nowrap">{h}</th>)}</tr></thead><tbody>{CIP_CONSTITUENTS.map((c) => <tr key={c.symbol} className="border-b border-border/60"><td className="py-3 pr-4 font-semibold text-primary">{c.symbol}</td><td className="py-3 pr-4 whitespace-nowrap">{c.name}</td><td className="py-3 pr-4 tabular-nums">{(targetWeight(c.symbol) * 100).toFixed(4)}%</td><td className="py-3 pr-4 tabular-nums">${c.price.toLocaleString("en-US", { maximumSignificantDigits: 8 })}</td><td className="py-3 whitespace-nowrap text-muted-foreground">{c.native ? "Canton native" : "Registry"}</td></tr>)}</tbody></table></div><p className="text-xs text-muted-foreground mt-3">Prices are the supplied whitepaper’s observation, not fresh market quotes. Targets apply at the reset; intraday weights drift.</p></TabsContent>
       <TabsContent value="excluded" className="mt-5"><div className="divide-y divide-border">{CIP_EXCLUDED.map((c) => <div className="py-3 flex flex-col sm:flex-row sm:items-center gap-2" key={c.symbol}><span className="font-semibold w-20">{c.symbol}</span><span className="sm:w-44 text-sm">{c.name}</span><span className="text-sm text-muted-foreground">{c.verdict}</span></div>)}</div></TabsContent>
       <TabsContent value="method" className="mt-5 space-y-5 text-sm leading-relaxed">
         <h2 className="text-xl font-semibold">Observation → Value → Reset → Publish</h2>
-        <p>Canton Coin holds 50% of net asset value. The other half is split 40% equally across every criteria-met ecosystem asset, 5% across those with an Official Canton Registry profile and 5% across the named small-cap sleeve. The base is 1,000 at the first observation on 19 November 2026; there is no backfilled index history.</p>
+        <p>Canton Coin holds 50% of net asset value. The other half is split 40% equally across every criteria-met ecosystem asset, 5% across those with an Official Canton Registry profile and 5% across the named small-cap sleeve. The base is 1,000 at the first observation on {startedOnLong()}; there is no backfilled index history.</p>
         <p>Registry tokens require a public USD price, at least $100,000 in 24-hour volume and at least $1,000,000 market capitalisation. Stablecoins are excluded. Canton-native assets are exempt from liquidity and size tests, but must still be priceable and not stablecoins.</p>
         <pre className="overflow-x-auto bg-muted p-4 rounded-md text-xs">I(d) = I(d−1) × [0.50 × P(CC,d)/P(CC,d−1) + (0.50/N) × Σ P(i,d)/P(i,d−1)]</pre>
         <p>Value yesterday’s holdings before resetting the weights. If any held asset lacks a price, pause the reset, retain the previous units and record the skipped day; never mark it to zero.</p>

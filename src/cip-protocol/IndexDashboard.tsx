@@ -1,3 +1,4 @@
+import { startedOn } from "./start-date";
 import { useMemo, useState } from "react";
 import { Area, Bar, Cell, ComposedChart, Line, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { Button } from "@/components/ui/button";
@@ -60,7 +61,7 @@ export default function IndexDashboard({ ticks, level, constituents, daily = [],
     <div>
       <header>
         <h2 className="grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-3 text-xl font-bold sm:flex sm:flex-wrap"><span className="min-w-0">CIPX Index · Technicals</span><span className="shrink-0 text-3xl font-bold tabular-nums" style={{ color: tone(inc) }}>{level != null ? f2(level) : "—"}</span><span className="text-sm font-semibold" style={{ color: tone(inc) }}>{pct(inc)} since inception</span></h2>
-        <p className="mt-1 text-sm text-muted-foreground">{generated ? `Updated ${time(Date.parse(generated))} UTC` : "Live"} · base 1,000 at 19 Nov 2026 10:34 UTC · rebalanced daily{lastRebalance ? ` (last ${lastRebalance})` : ""}</p>
+        <p className="mt-1 text-sm text-muted-foreground">{generated ? `Updated ${time(Date.parse(generated))} UTC` : "Live"} · base 1,000 at {startedOn()} · rebalanced daily{lastRebalance ? ` (last ${lastRebalance})` : ""}</p>
       </header>
 
       <div className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-4">

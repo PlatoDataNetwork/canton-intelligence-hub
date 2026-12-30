@@ -1,3 +1,4 @@
+import { startedOn } from "./start-date";
 import { Fragment, useEffect, useState, type ReactNode } from "react";
 import { PageHeader } from "@/components/site/PageHeader";
 import { AnalystDesk } from "@/analyst-desk/AnalystDesk";
@@ -77,7 +78,7 @@ function FormulaConstituents() {
       <p className="text-xs text-muted-foreground">CIPX · daily-rebalanced reference basket</p>
       <p className="mt-3 break-words">I(d) = I(d−1) × Σ w(i,d−1) × P(i,d)/P(i,d−1)</p>
       <p className="mt-2 text-xs text-muted-foreground">The sum includes every held constituent below. w is its prior reset weight; P is its observed USD price.</p>
-      <p className="mt-3 text-xs text-muted-foreground">Base = 1,000 on 19 Nov 2026, 10:34 UTC · N = {ecosystemCount} at inception</p>
+      <p className="mt-3 text-xs text-muted-foreground">Base = 1,000 on {startedOn()} · N = {ecosystemCount} at inception</p>
     </div>
     <div>
       <div className="flex items-center justify-between gap-2">

@@ -1,6 +1,14 @@
 export const CC_ID = "canton-network";
 /** Live run inception: earlier archived days are kept but never enter the index. */
 export const INCEPTION_DAY = "2026-11-19";
+/** Owner's decision, 2026-12-30: the index restarts at 1,000 with the 2027-01-01 00:00 UTC close. */
+export const RESET_DAY = "2027-01-01";
+/** The stored days that make up the current run. The earlier run stays in force until the first close on or
+ *  after RESET_DAY is stored; its days are kept in the archive and never joined to the new run. */
+export function currentRun<T extends { day: string }>(snapshots: T[]): T[] {
+  const restarted = snapshots.filter(s => s.day >= RESET_DAY);
+  return restarted.length ? restarted : snapshots.filter(s => s.day >= INCEPTION_DAY);
+}
 export const RULES = { minVolume: 100_000, minMarketCap: 1_000_000, base: 1000, ccWeight: 0.5, rebalance: "daily", timezone: "UTC" };
 export type Market = { id: string; current_price: number; market_cap: number; total_volume: number; price_change_percentage_24h: number | null };
 export type Candidate = { id: string; pid: string | null; name: string; symbol: string; native?: boolean; stable?: boolean; source?: string; connection?: string; smallCap?: boolean };

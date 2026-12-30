@@ -1,3 +1,4 @@
+import { startedOnLong } from "./start-date";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { Area, CartesianGrid, ComposedChart, Line, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { ChartArea, ChartLine, RefreshCw } from "lucide-react";
@@ -84,7 +85,7 @@ export default function LiveHeroCard({ idx, ticks, onRefresh, refreshing = false
       <span className="text-muted-foreground">{day24.points} {day24.points === 1 ? "reading" : "readings"} · {spanLabel(day24.spanMs)} of history</span>
     </div>}
     <div className="mt-2 flex flex-wrap items-center justify-between gap-3 border-t border-border py-3">
-      <div><p className="text-sm font-semibold text-muted-foreground">Since CIPX inception</p><p className="mt-1 text-xs text-muted-foreground">19 November 2026, 10:34 UTC · base 1,000</p></div>
+      <div><p className="text-sm font-semibold text-muted-foreground">Since CIPX inception</p><p className="mt-1 text-xs text-muted-foreground">{startedOnLong()} · base 1,000</p></div>
       <span className="text-base font-semibold tabular-nums transition-colors duration-500" style={{ color: incShown == null ? undefined : incShown >= 0 ? UP : DOWN }}>{incShown != null ? `${sign(incShown)} (${sign(incShown / 10)}%)` : "—"}</span>
     </div>
     <p className="mt-2 text-xs text-muted-foreground">{idx ? <>Updated {time(Date.parse(idx.generated))} UTC · basket last rebalanced <span className="whitespace-nowrap">{idx.lastRebalance ?? "—"}</span> · next 00:00 UTC</> : "Daily-rebalanced basket, priced live."}</p>

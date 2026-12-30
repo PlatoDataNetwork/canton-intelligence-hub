@@ -7,6 +7,8 @@ export type CipIdx = {
   currentLevel: number;
   liveError: boolean;
   lastRebalance?: string;
+  /** Set once the index has restarted at 1,000: when the first close of the new run was stored. */
+  restartedAt?: string | null;
   nextRebalance?: string;
   constituents?: { symbol: string; units?: number; price?: number | null; change24h?: number | null; [k: string]: unknown }[];
 };
@@ -88,7 +90,8 @@ export function useCipIndexFeed() {
         return;
       }
       setTicks((cur) => {
-        const next = [...cur, { t: Math.max(Date.now(), (cur.at(-1)?.t ?? 0) + 1), v: j.currentLevel }].slice(-MAX_TICKS);
+        const run = Date.parse(j.restartedAt ?? "") || 0;
+        const next = [...cur.filter((p) => p.t >= run), { t: Math.max(Date.now(), (cur.at(-1)?.t ?? 0) + 1), v: j.currentLevel }].slice(-MAX_TICKS);
         writeCache(j.currentLevel, j.generated, next, j);
         return next;
       });
