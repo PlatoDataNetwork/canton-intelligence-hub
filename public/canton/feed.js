@@ -22,7 +22,8 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
   const readView = () => { try { return localStorage.getItem(VIEW_KEY) === 'card' ? 'card' : 'list'; } catch { return 'list'; } };
   const state = { synced: false, items: [], q: '', source: '', pub: '', project: '', topic: '', cat: '', ver: '', imp: '', time: '', selected: '', limit: 60, loading: false, error: '', cursor: 0, lastRefresh: 0, scanned: 0, total: 0, article: null, articleLoading: false, articleError: '', view: readView() };
   const $ = (s, el = root) => el && el.querySelector(s);
-  const esc = value => C.esc(value);
+  // Backticks are escaped too, so a value is safe in any attribute.
+  const esc = value => C.esc(value).replace(/`/g, '&#96;');
   /* Inline SVG so the refresh mark never depends on a system glyph fallback. */
   const REFRESH_ICON = '<svg class="feed-refresh-icon" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="21 4 21 10 15 10"></polyline><path d="M19.06 14.5a8 8 0 1 1-1.88-8.31L21 10"></path></svg>';
   const EXPAND_ICON = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>';
@@ -301,21 +302,71 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
       localStorage.setItem(ARTICLE_CACHE_KEY, JSON.stringify(Object.fromEntries(keep)));
     } catch { /* large articles and private browsing can exceed storage limits */ }
   }
-  // Turn bare web addresses into links, skipping URLs already inside tags.
+  // Turn bare web addresses into links, skipping URLs already inside tags. Input is escaped text.
   function linkifyUrls(html) {
-    return String(html).split(/(<[^>]+>)/g).map(part => part.startsWith('<') ? part : part.replace(/https?:\/\/[^\s<]+|www\.[^\s<]+/g, (m) => {
-      const trail = (m.match(/[.,;:!?)\]]+$/) || [''])[0];
+    return String(html).split(/(<[^>]+>)/g).map(part => part.startsWith('<') ? part : part.replace(/(?:https?:\/\/|www\.)(?:(?!&(?:quot|lt|gt|#96);)[^\s<`\uE000\uE001])+/g, (m) => {
+      const trail = (m.match(/(?:&#39;|&amp;|[.,;:!?)\]])+$/) || [''])[0];
       const url = m.slice(0, m.length - trail.length);
-      const href = url.startsWith('www.') ? 'https://' + url : url;
-      return `<a href="${href}" target="_blank" rel="nofollow noopener noreferrer">${url}</a>${trail}`;
+      const href = articleHref(unesc(url.startsWith('www.') ? 'https://' + url : url), true);
+      return href ? `<a href="${esc(href)}" target="_blank" rel="nofollow noopener noreferrer">${url}</a>${trail}` : m;
     })).join('');
   }
-  function inlineMarkdown(value) {
-    let text = esc(value);
-    text = text.replace(/!\[([^\]]*)\]\((https?:\/\/[^\s)]+)(?:\s+&quot;[^\n]*?&quot;)?\)/g, '<img src="$2" alt="$1" loading="lazy" referrerpolicy="no-referrer">');
-    text = text.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)(?:\s+&quot;[^\n]*?&quot;)?\)/g, '<a href="$2" target="_blank" rel="nofollow noopener noreferrer">$1</a>');
-    text = text.replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>').replace(/__([^_]+)__/g, '<strong>$1</strong>').replace(/\*([^*]+)\*/g, '<em>$1</em>');
-    return linkifyUrls(text);
+  const unesc = value => value.replace(/&(amp|lt|gt|quot|#39|#96);/g, (m, k) => ({ amp: '&', lt: '<', gt: '>', quot: '"', '#39': "'", '#96': '`' }[k]));
+  /* The only addresses an article may use: http(s), plus mailto and this site's own pages for links.
+     Anything else (javascript:, data:, control characters, encoded schemes) returns '' and stays text. */
+  function articleHref(raw, webOnly) {
+    if (/[\u0000-\u0020\u007f-\u009f\\]/.test(raw)) return '';
+    try {
+      if (/^https?:\/\//i.test(raw)) return /^https?:$/.test(new URL(raw).protocol) ? raw : '';
+      if (webOnly) return '';
+      if (/^mailto:[^@:]+@[^@]+$/i.test(raw)) return new URL(raw).protocol === 'mailto:' ? raw : '';
+      if (/^(?:\/(?!\/)|#|\?|\.\/)/.test(raw)) return new URL(raw, location.origin).origin === location.origin ? raw : '';
+    } catch { /* not an address */ }
+    return '';
+  }
+  const TARGET = /\]\(([^\s)]+)(?:\s+"[^\n]*?")?\)/y, TOKEN_LIMIT = 2000;
+  function targetAt(text, at) { TARGET.lastIndex = at; const m = TARGET.exec(text); return m && { url: m[1], end: TARGET.lastIndex }; }
+  // ![description](address): brackets inside the description, a link included, are part of its text.
+  function imageAt(text, i) {
+    const first = text.indexOf(']', i + 2); if (first < 0) return null;
+    for (let j = i + 2, depth = 0; j < text.length && j < i + TOKEN_LIMIT; j++) {
+      if (text[j] === '[') depth++;
+      else if (text[j] === ']' && !depth--) { const t = targetAt(text, j); if (t) return { ...t, alt: text.slice(i + 2, j) }; break; }
+    }
+    const t = targetAt(text, first); return t && { ...t, alt: text.slice(i + 2, first) };
+  }
+  // [label](address): the label may hold images.
+  function linkAt(text, i, image) {
+    if (text.indexOf(']', i + 1) < 0) return null;
+    for (let j = i + 1; j < text.length && j < i + TOKEN_LIMIT; j++) {
+      if (text[j] === '!' && text[j + 1] === '[') { const img = image(j); if (img) { j = img.end - 1; continue; } }
+      if (text[j] === ']') { const t = j > i + 1 && targetAt(text, j); return t ? { ...t, label: text.slice(i + 1, j) } : null; }
+    }
+    return null;
+  }
+  /* Images and links are cut out of the raw text in one pass, built from escaped parts and put back
+     at the very end, so markup already produced is never read as markdown again. */
+  function inlineMarkdown(value, inLink) {
+    const text = String(value == null ? '' : value).replace(/[\uE000\uE001]/g, ''), built = [], images = new Map();
+    const image = i => {
+      if (!images.has(i)) { const t = imageAt(text, i); images.set(i, t && articleHref(t.url, true) ? t : null); }
+      return images.get(i);
+    };
+    const keep = html => { built.push(html); return `\uE000${built.length - 1}\uE001`; };
+    let rest = '', from = 0;
+    for (let i = text.indexOf('['); i >= 0; i = text.indexOf('[', Math.max(i + 1, from))) {
+      const img = i > from && text[i - 1] === '!' ? image(i - 1) : null;
+      const link = img || inLink ? null : linkAt(text, i, image), href = link && articleHref(link.url);
+      if (img) { rest += text.slice(from, i - 1) + keep(`<img src="${esc(img.url)}" alt="${esc(img.alt)}" loading="lazy" referrerpolicy="no-referrer">`); from = img.end; }
+      else if (href) {
+        const away = /^https?:/i.test(href) ? ' target="_blank" rel="nofollow noopener noreferrer"' : '';
+        rest += text.slice(from, i) + keep(`<a href="${esc(href)}"${away}>${inlineMarkdown(link.label, true)}</a>`); from = link.end;
+      }
+    }
+    let html = C.esc(rest + text.slice(from));
+    html = html.replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>').replace(/__([^_]+)__/g, '<strong>$1</strong>').replace(/\*([^*]+)\*/g, '<em>$1</em>');
+    if (!inLink) html = linkifyUrls(html);
+    return html.replace(/\uE000(\d+)\uE001/g, (m, n) => built[n]);
   }
   function renderMarkdown(markdown, articleTitle) {
     const lines = String(markdown || '').replace(/\r/g, '').split('\n'), out = [];
@@ -374,7 +425,7 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
     if (!state.article) { body.innerHTML = '<p class="feed-article-placeholder">Full-article retrieval will begin when this signal is selected.</p>'; return; }
     body.innerHTML = `<div class="feed-article-markdown">${renderMarkdown(state.article.markdown, item.title)}</div>${state.article.truncated ? '<p class="feed-article-truncated">This source exceeded the reader’s size limit. Open the original for the complete page.</p>' : ''}`;
     const canonical = state.article.sourceUrl || item.url, link = $('#feedCanonicalUrl');
-    if (link) { link.href = canonical; link.textContent = canonical; }
+    if (link) { link.href = safeHref(canonical); link.textContent = canonical; }
     const author = $('#feedArticleAuthor'); if (author) author.textContent = state.article.author || 'Not listed by the source';
   }
   const prefetching = new Map();

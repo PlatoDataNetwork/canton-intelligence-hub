@@ -14,7 +14,7 @@ const pageHead = (o) => window.CantonPageHead ? window.CantonPageHead(o)
 // Old iframe links load these helpers here; the native host already loaded them.
 const imagesReady = window.CantonImages ? Promise.resolve() : new Promise(resolve => {
   const loadImageScript = (name, done) => { const s = document.createElement('script'); s.src = '/canton/' + name; s.onload = done; s.onerror = resolve; document.head.appendChild(s); };
-  loadImageScript('images-data.js?v=2', () => loadImageScript('images.js?v=2', resolve));
+  loadImageScript('images-data.js?v=2', () => loadImageScript('images.js?v=3', resolve));
 });
 const num = n => n == null ? '—' : Number(n).toLocaleString('en-US');
 const na = why => `<span class="na" data-tip="${esc(why || 'Not published by any crawled source')}">unavailable</span>`;
@@ -85,11 +85,23 @@ function autoTip(el) {
   return null;
 }
 /* ---------- tooltip ---------- */
+/* Reading data-tip undoes one level of escaping, so names and labels in it could become markup again.
+   It is parsed in an inert template and only bare b, br, i and span tags are kept. */
+function tipHtml(value) {
+  const box = document.createElement('template'); box.innerHTML = value;
+  const walk = node => [...node.childNodes].map(n => {
+    if (n.nodeType === 3) return esc(n.data);
+    if (n.nodeType !== 1) return '';
+    const tag = n.localName;
+    return tag === 'br' ? '<br>' : /^(?:b|i|span)$/.test(tag) ? `<${tag}>${walk(n)}</${tag}>` : walk(n);
+  }).join('');
+  return walk(box.content);
+}
 document.addEventListener('mousemove', e => {
   let t = e.target.closest('[data-tip]');
   if (!t) t = autoTip(e.target);
   if (!t) { tip.style.display = 'none'; return; }
-  tip.innerHTML = t.dataset.tip; tip.style.display = 'block';
+  tip.innerHTML = tipHtml(t.dataset.tip); tip.style.display = 'block';
   const w = tip.offsetWidth, hh = tip.offsetHeight;
   tip.style.left = Math.min(window.innerWidth - w - 8, e.clientX + 14) + 'px';
   tip.style.top = (e.clientY + hh + 24 > window.innerHeight ? e.clientY - hh - 10 : e.clientY + 16) + 'px';

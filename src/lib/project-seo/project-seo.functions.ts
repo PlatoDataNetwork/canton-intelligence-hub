@@ -1,5 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
+import { jsonLd } from "@/lib/json-ld";
 import type { RegistryProject } from "./build";
 import { lookupProject, type ProjectSeoResult } from "./lookup.server";
 
@@ -12,6 +13,6 @@ export const getProjectSeo = createServerFn({ method: "GET" })
     projects: async () => ((await import("../../../public/canton/data/registry.json")).default as unknown as { projects: RegistryProject[] }).projects,
     build: async (p) => {
       const seo = (await import("./build")).buildProjectSeo(p);
-      return { title: seo.title, description: seo.description, url: seo.url, jsonLd: JSON.stringify(seo.jsonLd).replace(/</g, "\\u003c") };
+      return { title: seo.title, description: seo.description, url: seo.url, jsonLd: jsonLd(seo.jsonLd) };
     },
   }));

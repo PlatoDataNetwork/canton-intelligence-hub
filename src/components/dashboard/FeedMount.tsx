@@ -39,7 +39,7 @@ export function FeedMount({ slug }: { slug?: string }) {
     const R: Reg = { projects: [], news: [] };
     const P: Record<string, Reg["projects"][number]> = {};
     (window as unknown as { CantonFeedRefresh: typeof startFeedRefresh }).CantonFeedRefresh = startFeedRefresh;
-    loadLegacy("/canton/feed.js?v=75", "/canton/feed.css?v=32").then(() => {
+    loadLegacy("/canton/feed.js?v=76", "/canton/feed.css?v=32").then(() => {
       if (!live || !window.CantonFeed) return;
       window.CantonFeed.render({
         view: el, R, P, esc, slug: slug ?? "",

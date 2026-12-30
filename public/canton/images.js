@@ -3,7 +3,7 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
 (function () {
   const catalog = window.CantonImageCatalog || {};
   const host = 'https://project--0010867a-6723-40dc-979c-6835a3042bf7.lovable.app';
-  const escape = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+  const escape = s => String(s).replace(/[&<>"'`]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;', '`': '&#96;' }[c]));
   const key = src => {
     try { const u = new URL(src, location.origin); return u.pathname.startsWith('/__l5e/') || u.origin === location.origin ? u.pathname : src; }
     catch { return src; }
@@ -28,17 +28,21 @@ var safeHref = function (u) { var s = String(u == null ? '' : u).trim(); if (!s)
     // srcset comes before src so the browser doesn't fetch the original first.
     return `decoding="async" loading="${eager ? 'eager' : 'lazy'}"${srcset ? ` srcset="${escape(srcset)}" sizes="${escape(sizes || '100vw')}"` : ''}${w ? ` width="${w}"` : ''}${h ? ` height="${h}"` : ''} data-image-original="${escape(src)}" src="${escape(chosen)}"`;
   }
+  const decode = s => s.replace(/&(amp|lt|gt|quot|#39|#96);/g, (m, k) => ({ amp: '&', lt: '<', gt: '>', quot: '"', '#39': "'", '#96': '`' }[k]));
   function html(markup) {
-    // Process only img tags; no remote fetching or arbitrary HTML execution here.
-    return markup.replace(/<img\b[^>]*>/gi, tag => {
-      if (/\bsrcset=|data-image-original=/.test(tag)) return tag;
-      const match = tag.match(/\bsrc="([^"]+)"/i); if (!match) return tag;
-      const src = match[1].replace(/&amp;/g, '&');
-      const image = catalog[key(src)];
-      const w = Number(tag.match(/\bwidth="(\d+)"/)?.[1]) || (/(?:logo|avatar)/i.test(tag) ? 48 : undefined);
-      const h = Number(tag.match(/\bheight="(\d+)"/)?.[1]) || (w && !image ? w : undefined);
+    // Process only img tags; no remote fetching or arbitrary HTML execution here. Tags and attributes are
+    // read with their quotes, so text inside a description is never mistaken for an attribute or a tag end.
+    return markup.replace(/<img\b(?:"[^"]*"|'[^']*'|[^"'>])*>/gi, tag => {
+      const parts = [...tag.slice(4, -1).matchAll(/\s+([^\s"'=<>\/]+)(?:=("[^"]*"|'[^']*'|[^\s"'>]+))?/g)];
+      const value = name => { const p = parts.find(x => x[1].toLowerCase() === name); return p?.[2]?.replace(/^(["'])([\s\S]*)\1$/, '$2'); };
+      if (value('srcset') !== undefined || value('data-image-original') !== undefined) return tag;
+      const raw = value('src'); if (!raw) return tag;
+      const src = decode(raw), image = catalog[key(src)];
+      const w = Number(value('width')) || (/(?:logo|avatar)/i.test(tag) ? 48 : undefined);
+      const h = Number(value('height')) || (w && !image ? w : undefined);
       const sizes = w && w <= 192 ? `${w}px` : '(max-width: 900px) calc(100vw - 48px), 880px';
-      return tag.replace(/\s(?:src|width|height|loading|decoding)="[^"]*"/gi, '').replace(/>$/, ` ${attributes(src, w, h, sizes, false)}>`);
+      const kept = parts.filter(p => !/^(?:src|width|height|loading|decoding)$/i.test(p[1])).map(p => p[0]).join('');
+      return `<img${kept} ${attributes(src, w, h, sizes, false)}>`;
     });
   }
   function resolve(src, width) {
