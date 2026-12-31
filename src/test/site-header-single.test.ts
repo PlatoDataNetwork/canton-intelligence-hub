@@ -23,7 +23,7 @@ function sitePrefixes(): string[] {
 
 /** Route files that end up rendering the shared site header. */
 function headerRoutes(): string[] {
-  const layoutUsers = new Set(["SiteLayout", "HomePage", "IntelligencePage", "DataExports"]);
+  const layoutUsers = new Set(["SiteLayout", "HomePage", "IntelligencePage", "DataExports", "MediaLibrary"]);
   const out: string[] = [];
   for (const file of readdirSync("src/routes").filter((f) => f.endsWith(".tsx"))) {
     if (file.startsWith("_dashboard") || file === "__root.tsx" || file.startsWith("app.")) continue;
@@ -52,6 +52,11 @@ describe("single header on site pages", () => {
   const prefixes = sitePrefixes();
   const covers = (clean: string) =>
     clean === "/videos" || paths.has(clean) || prefixes.some((p) => clean.startsWith(p));
+
+  it("covers the media library and each video page", () => {
+    expect(covers("/media")).toBe(true);
+    expect(covers("/media/contemporary-money")).toBe(true);
+  });
 
   it("every page rendering the shared site header is treated as a site page", () => {
     const offenders = headerRoutes()

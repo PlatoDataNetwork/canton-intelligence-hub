@@ -78,7 +78,7 @@ export function SiteLayout({ children, initialVideo = false, onVideoClose, video
             <a href="/index" className="site-icon-btn" data-tablet-action="" aria-label="CIPX Index" title="CIPX Index">{IndexIcon}</a>
             <a href="/registry" className="site-icon-btn" data-tablet-action="" aria-label="Project Registry" title="Project Registry">{RegistryIcon}</a>
             <TabletExtraLinks className="site-icon-btn" />
-            <Link to="/video" className="site-icon-btn site-media-btn" data-tablet-action="" aria-label="Video" title="Video">{MediaIcon}</Link>
+            <Link to="/media" className="site-icon-btn site-media-btn" data-tablet-action="" aria-label="Video" title="Video">{MediaIcon}</Link>
             <span className="site-lang-slot" data-mobile-action={MOBILE_HEADER_ACTIONS[0]}><LangMenu /></span>
             <span className="site-search-slot" data-tablet-action=""><HeaderSearch compact /></span>
             <span className="site-theme-slot" data-mobile-action={MOBILE_HEADER_ACTIONS[1]}><ThemeToggle /></span>

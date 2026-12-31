@@ -229,7 +229,7 @@ export function PartnerBar() {
         <a href="/index" className="pb-btn" data-tablet-action="" aria-label="CIPX Index" title="CIPX Index">{IndexIcon}</a>
         <a href="/registry" className="pb-btn" data-tablet-action="" aria-label="Project Registry" title="Project Registry">{RegistryIcon}</a>
         <TabletExtraLinks className="pb-btn" />
-        <Link to="/video" className="pb-btn" data-tablet-action="" aria-label="Video" title="Video">{MediaIcon}</Link>
+        <Link to="/media" className="pb-btn" data-tablet-action="" aria-label="Video" title="Video">{MediaIcon}</Link>
         <div className="pb-group">
           <div className="pb-lang" ref={langRef} data-mobile-action={MOBILE_HEADER_ACTIONS[0]}>
             <button

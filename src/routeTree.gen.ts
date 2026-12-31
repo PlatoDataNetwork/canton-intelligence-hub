@@ -96,6 +96,7 @@ import { Route as AppSplatRouteImport } from './routes/app.$'
 import { Route as BlogIndexRouteImport } from './routes/blog.index'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
 import { Route as FeedSlugRouteImport } from './routes/feed_.$slug'
+import { Route as MediaVideoIdRouteImport } from './routes/media_.$videoId'
 import { Route as ProjectsIndexRouteImport } from './routes/projects.index'
 import { Route as ProjectsSlugRouteImport } from './routes/projects.$slug'
 import { Route as RewardsProgramIdRouteImport } from './routes/rewards.$programId'
@@ -656,6 +657,11 @@ const BlogSlugRoute = BlogSlugRouteImport.update({
 const FeedSlugRoute = FeedSlugRouteImport.update({
   id: '/feed_/$slug',
   path: '/feed/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MediaVideoIdRoute = MediaVideoIdRouteImport.update({
+  id: '/media_/$videoId',
+  path: '/media/$videoId',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ProjectsIndexRoute = ProjectsIndexRouteImport.update({
@@ -1386,6 +1392,7 @@ export interface FileRoutesByFullPath {
   '/app/$': typeof AppSplatRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/feed/$slug': typeof FeedSlugRoute
+  '/media/$videoId': typeof MediaVideoIdRoute
   '/projects/$slug': typeof ProjectsSlugRoute
   '/rewards/$programId': typeof RewardsProgramIdRoute
   '/rewards/submit': typeof RewardsSubmitRoute
@@ -1593,6 +1600,7 @@ export interface FileRoutesByTo {
   '/app/$': typeof AppSplatRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/feed/$slug': typeof FeedSlugRoute
+  '/media/$videoId': typeof MediaVideoIdRoute
   '/projects/$slug': typeof ProjectsSlugRoute
   '/rewards/$programId': typeof RewardsProgramIdRoute
   '/rewards/submit': typeof RewardsSubmitRoute
@@ -1804,6 +1812,7 @@ export interface FileRoutesById {
   '/app/$': typeof AppSplatRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/feed_/$slug': typeof FeedSlugRoute
+  '/media_/$videoId': typeof MediaVideoIdRoute
   '/projects/$slug': typeof ProjectsSlugRoute
   '/rewards/$programId': typeof RewardsProgramIdRoute
   '/rewards/submit': typeof RewardsSubmitRoute
@@ -2015,6 +2024,7 @@ export interface FileRouteTypes {
     | '/app/$'
     | '/blog/$slug'
     | '/feed/$slug'
+    | '/media/$videoId'
     | '/projects/$slug'
     | '/rewards/$programId'
     | '/rewards/submit'
@@ -2222,6 +2232,7 @@ export interface FileRouteTypes {
     | '/app/$'
     | '/blog/$slug'
     | '/feed/$slug'
+    | '/media/$videoId'
     | '/projects/$slug'
     | '/rewards/$programId'
     | '/rewards/submit'
@@ -2432,6 +2443,7 @@ export interface FileRouteTypes {
     | '/app/$'
     | '/blog/$slug'
     | '/feed_/$slug'
+    | '/media_/$videoId'
     | '/projects/$slug'
     | '/rewards/$programId'
     | '/rewards/submit'
@@ -2596,6 +2608,7 @@ export interface RootRouteChildren {
   AppSplatRoute: typeof AppSplatRoute
   BlogSlugRoute: typeof BlogSlugRoute
   FeedSlugRoute: typeof FeedSlugRoute
+  MediaVideoIdRoute: typeof MediaVideoIdRoute
   RewardsProgramIdRoute: typeof RewardsProgramIdRoute
   RewardsSubmitRoute: typeof RewardsSubmitRoute
   VideoVideoIdRoute: typeof VideoVideoIdRoute
@@ -3303,6 +3316,13 @@ declare module '@tanstack/react-router' {
       path: '/feed/$slug'
       fullPath: '/feed/$slug'
       preLoaderRoute: typeof FeedSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/media_/$videoId': {
+      id: '/media_/$videoId'
+      path: '/media/$videoId'
+      fullPath: '/media/$videoId'
+      preLoaderRoute: typeof MediaVideoIdRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/projects/': {
@@ -4376,6 +4396,7 @@ const rootRouteChildren: RootRouteChildren = {
   AppSplatRoute: AppSplatRoute,
   BlogSlugRoute: BlogSlugRoute,
   FeedSlugRoute: FeedSlugRoute,
+  MediaVideoIdRoute: MediaVideoIdRoute,
   RewardsProgramIdRoute: RewardsProgramIdRoute,
   RewardsSubmitRoute: RewardsSubmitRoute,
   VideoVideoIdRoute: VideoVideoIdRoute,

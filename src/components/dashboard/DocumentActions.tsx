@@ -139,6 +139,6 @@ export function DocumentActions({ path }: { path: string }) {
         </div>
       </DialogContent>
     </Dialog>
-    <IntroVideoOverlay open={open === "teaser" || open === "deepdive"} onClose={() => setOpen(null)} src={open === "deepdive" ? deepDiveVideo.url : teaserVideo.url} shareUrl={open === "deepdive" ? "https://canton.w3ai.io/deepdive" : "https://canton.w3ai.io/video"} />
+    <IntroVideoOverlay open={open === "teaser" || open === "deepdive"} onClose={() => setOpen(null)} src={open === "deepdive" ? deepDiveVideo.url : teaserVideo.url} shareUrl={open === "deepdive" ? "https://canton.w3ai.io/media/deepdive" : "https://canton.w3ai.io/media/teaser"} />
   </>;
 }

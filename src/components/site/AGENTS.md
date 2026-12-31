@@ -1,6 +1,6 @@
 # Video navigation
 
-- The video library uses `/video` and distinct `/video/<id>` routes from the browser-safe video catalog; the shared player resolves each clip to its canonical share address and old `/videos?video=...` links redirect without losing campaign parameters, preventing ambiguous video shares.
+- The video library uses `/media` and distinct `/media/<id>` routes from the browser-safe video catalog; the shared player resolves each clip to its canonical share address and old `/video`, `/video/<id>` and `/videos?video=...` links permanently redirect in one hop without losing campaign parameters, preventing ambiguous video shares.
 
 # Shared page heading
 

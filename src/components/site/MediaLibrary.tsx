@@ -15,13 +15,13 @@ export function MediaLibrary({ active }: { active?: LibraryVideo }) {
         <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
           {VIDEOS.map((v) => (
             <Button key={v.id} asChild variant="outline" className="h-auto min-w-0 flex-col items-stretch overflow-hidden rounded-lg p-0 text-left whitespace-normal">
-              <Link to="/video/$videoId" params={{ videoId: v.id }}>
+              <Link to="/media/$videoId" params={{ videoId: v.id }}>
                 <span className="relative flex aspect-video w-full items-center justify-center overflow-hidden bg-muted">
                   <img src={assetUrl(v.poster)} alt={`${v.title} video cover`} loading="lazy" className="h-full w-full object-cover" />
                 </span>
                 <span className="flex min-h-24 flex-col gap-2 p-4">
                   <span className="text-base font-semibold text-foreground">{v.title}</span>
-                  <span className="flex items-center justify-between text-sm text-muted-foreground"><span>Canton Signals</span><span>{v.duration}</span></span>
+                  <span className="flex items-center justify-between text-sm text-muted-foreground"><span>{v.publisher}</span><span>{v.duration}</span></span>
                 </span>
               </Link>
             </Button>

@@ -26,8 +26,8 @@ import { CompanySocialPulseMount } from "@/social/CompanySocialPulse";
 
 /** Sidebar entries that play a video in place instead of opening a page. */
 const VIDEO_ITEMS: Record<string, { src: string; shareUrl: string }> = {
-  teaser: { src: teaserVideo.url, shareUrl: "https://canton.w3ai.io/video" },
-  deepdive: { src: deepdiveVideo.url, shareUrl: "https://canton.w3ai.io/deepdive" },
+  teaser: { src: teaserVideo.url, shareUrl: "https://canton.w3ai.io/media/teaser" },
+  deepdive: { src: deepdiveVideo.url, shareUrl: "https://canton.w3ai.io/media/deepdive" },
 };
 
 /** Browser addresses map back to the static dashboard's original keys. */
