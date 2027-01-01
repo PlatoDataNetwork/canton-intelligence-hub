@@ -5,9 +5,9 @@ describe("video addresses", () => {
   it("gives every video a distinct address beneath /media", () => {
     expect(VIDEOS.map((video) => videoPath(video.id))).toEqual([
       "/media/canton-intokenization-2min", "/media/canton-in-tokenization", "/media/deepdive", "/media/teaser", "/media/x",
-      "/media/contemporary-canton", "/media/contemporary-money", "/media/contemporary-consensus", "/media/contemporary-satoshi", "/media/contemporary-exchange", "/media/contemporary-collectibles", "/media/contemporary-agents", "/media/contemporary-assets", "/media/contemporary-pivot",
+      "/media/contemporary-canton", "/media/contemporary-money", "/media/contemporary-consensus", "/media/contemporary-satoshi", "/media/contemporary-exchange", "/media/contemporary-collectibles", "/media/contemporary-agents", "/media/contemporary-assets", "/media/contemporary-pivot", "/media/contemporary-bitcoin", "/media/contemporary-meat", "/media/contemporary-cardano", "/media/contemporary-solana", "/media/contemporary-casper", "/media/contemporary-bittensor", "/media/contemporary-avalanche",
     ]);
-    expect(new Set(VIDEOS.map((video) => videoShareUrl(video.id))).size).toBe(14);
+    expect(new Set(VIDEOS.map((video) => videoShareUrl(video.id))).size).toBe(21);
     expect(videoShareUrl("teaser")).toBe("https://canton.w3ai.io/media/teaser");
     expect(videoShareUrl("x")).toBe("https://canton.w3ai.io/media/x");
   });
@@ -23,6 +23,13 @@ describe("video addresses", () => {
       ["contemporary-agents", "Infiniti Markets", "1:01"],
       ["contemporary-assets", "Infiniti Markets", "1:03"],
       ["contemporary-pivot", "Infiniti Markets", "1:04"],
+      ["contemporary-bitcoin", "Infiniti Markets", "1:07"],
+      ["contemporary-meat", "Infiniti Markets", "0:54"],
+      ["contemporary-cardano", "Infiniti Markets", "1:06"],
+      ["contemporary-solana", "Infiniti Markets", "1:06"],
+      ["contemporary-casper", "Infiniti Markets", "1:07"],
+      ["contemporary-bittensor", "Infiniti Markets", "1:05"],
+      ["contemporary-avalanche", "Infiniti Markets", "1:04"],
     ]);
   });
   it("sends unselected legacy links to /media", () => {

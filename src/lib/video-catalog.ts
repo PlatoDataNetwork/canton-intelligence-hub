@@ -40,6 +40,13 @@ export const VIDEOS = [
   { id: "contemporary-agents", title: "Contemporary Agents", src: agentsVideo.url, poster: agentsCover.url, publisher: "Infiniti Markets", duration: "1:01" },
   { id: "contemporary-assets", title: "Contemporary Assets", src: assetsVideo.url, poster: assetsCover.url, publisher: "Infiniti Markets", duration: "1:03" },
   { id: "contemporary-pivot", title: "Contemporary Pivot", src: pivotVideo.url, poster: pivotCover.url, publisher: "Infiniti Markets", duration: "1:04" },
+  { id: "contemporary-bitcoin", title: "Contemporary Bitcoin", src: "https://markets.w3ai.io/media/video/contemporary-bitcoin.mp4", poster: "https://markets.w3ai.io/media/video/contemporary-bitcoin.jpg", publisher: "Infiniti Markets", duration: "1:07" },
+  { id: "contemporary-meat", title: "Contemporary Meat", src: "https://markets.w3ai.io/media/video/contemporary-meat.mp4", poster: "https://markets.w3ai.io/media/video/contemporary-meat.jpg", publisher: "Infiniti Markets", duration: "0:54" },
+  { id: "contemporary-cardano", title: "Contemporary Cardano", src: "https://cardano.w3ai.io/media/video/contemporary-cardano.mp4", poster: "https://cardano.w3ai.io/media/video/contemporary-cardano.jpg", publisher: "Infiniti Markets", duration: "1:06" },
+  { id: "contemporary-solana", title: "Contemporary Solana", src: "https://solana.w3ai.io/media/video/contemporary-solana.mp4", poster: "https://solana.w3ai.io/media/video/contemporary-solana.jpg", publisher: "Infiniti Markets", duration: "1:06" },
+  { id: "contemporary-casper", title: "Contemporary Casper", src: "https://casper.w3ai.io/media/video/contemporary-casper.mp4", poster: "https://casper.w3ai.io/media/video/contemporary-casper.jpg", publisher: "Infiniti Markets", duration: "1:07" },
+  { id: "contemporary-bittensor", title: "Contemporary Bittensor", src: "https://tao.w3ai.io/media/video/contemporary-bittensor.mp4", poster: "https://tao.w3ai.io/media/video/contemporary-bittensor.jpg", publisher: "Infiniti Markets", duration: "1:05" },
+  { id: "contemporary-avalanche", title: "Contemporary Avalanche", src: "https://avax.w3ai.io/media/video/contemporary-avalanche.mp4", poster: "https://avax.w3ai.io/media/video/contemporary-avalanche.jpg", publisher: "Infiniti Markets", duration: "1:04" },
 ] as const;
 
 export type LibraryVideo = (typeof VIDEOS)[number];
