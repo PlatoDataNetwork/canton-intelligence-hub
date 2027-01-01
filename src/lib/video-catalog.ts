@@ -31,6 +31,7 @@ export const VIDEOS = [
   { id: "deepdive", title: "Canton Signals Deep Dive", src: deepdiveVideo.url, poster: deepdiveCover.url, publisher: "Canton Signals", duration: "4:16" },
   { id: "teaser", title: "Canton Signals Teaser", src: teaserVideo.url, poster: teaserCover.url, publisher: "Canton Signals", duration: "1:00" },
   { id: "x", title: "Canton Signals X", src: "/media/video/CantonX.mp4", poster: introducingCover.url, publisher: "Canton Signals", duration: "0:40" },
+  { id: "contemporary-canton", title: "Contemporary Canton", src: "/media/video/contemporary-canton.mp4", poster: "/media/video/contemporary-canton.jpg", publisher: "Infiniti Markets", duration: "1:06" },
   { id: "contemporary-money", title: "Contemporary Money", src: moneyVideo.url, poster: moneyCover.url, publisher: "Infiniti Markets", duration: "1:06" },
   { id: "contemporary-consensus", title: "Contemporary Consensus", src: consensusVideo.url, poster: consensusCover.url, publisher: "Infiniti Markets", duration: "1:06" },
   { id: "contemporary-satoshi", title: "Contemporary Satoshi", src: satoshiVideo.url, poster: satoshiCover.url, publisher: "Infiniti Markets", duration: "1:09" },

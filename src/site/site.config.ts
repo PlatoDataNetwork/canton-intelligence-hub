@@ -9,7 +9,7 @@ export const SITE_URL = "https://canton.w3ai.io";
 // Public, indexable pages that answer 200 without a redirect. Add new public pages here.
 // Search results (/search) and redirecting aliases (/exports → /data-export) stay out.
 export const SITE_PAGE_PATHS: readonly string[] = [
-  "/", "/media", "/media/canton-intokenization-2min", "/media/canton-in-tokenization", "/media/deepdive", "/media/teaser", "/media/x", "/media/contemporary-money", "/media/contemporary-consensus", "/media/contemporary-satoshi", "/media/contemporary-exchange", "/media/contemporary-collectibles", "/media/contemporary-agents", "/media/contemporary-assets", "/media/contemporary-pivot", "/deepdive", "/about", "/cipx-index", "/research", "/community", "/disclaimer", "/signals", "/blog", "/projects",
+  "/", "/media", "/media/canton-intokenization-2min", "/media/canton-in-tokenization", "/media/deepdive", "/media/teaser", "/media/x", "/media/contemporary-canton", "/media/contemporary-money", "/media/contemporary-consensus", "/media/contemporary-satoshi", "/media/contemporary-exchange", "/media/contemporary-collectibles", "/media/contemporary-agents", "/media/contemporary-assets", "/media/contemporary-pivot", "/deepdive", "/about", "/cipx-index", "/research", "/community", "/disclaimer", "/signals", "/blog", "/projects",
   "/overview", "/registry", "/whitepapers", "/calendar", "/backtest", "/social", "/rewards", "/index",
   "/developers", "/dev-fund", "/validators", "/api", "/adoption", "/analyst", "/coverage", "/data-export", "/deck", "/divergence", "/explorer",
   "/wiki", "/github", "/mindmap", "/network", "/universe", "/roadmap", "/method",
