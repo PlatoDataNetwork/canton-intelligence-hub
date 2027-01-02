@@ -163,3 +163,33 @@ export async function searchYou(
 
   return filterSources(merged, maxPerSite);
 }
+
+const wordsOf = (text: string) => text.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+
+/** What to ask for a page title, best first. You.com answers some exact titles with an empty list ("Solana Ecosystem:
+    2026 Year in Review and Outlook for 2027"), while the same title without its tail finds dozens of pages. */
+export function titleQueries(title: string): string[] {
+  const full = title.replace(/\s+/g, " ").trim();
+  const noTail = full.replace(/[\s,:–—-]*(?:\band\s+)?\boutlook for \d{4}\b/i, "").trim();
+  const plain = noTail
+    .replace(/\bin-?tokenization\b/gi, "tokenization")
+    .replace(/\becosystem\b:?/gi, "")
+    .replace(/\s+/g, " ")
+    .trim();
+  const seen = new Set<string>();
+  return [full, noTail, plain].filter((q) => {
+    const key = wordsOf(q);
+    if (seen.has(key) || (seen.size > 0 && !key.includes(" "))) return false;
+    seen.add(key);
+    return true;
+  });
+}
+
+/** Search for a page by its title. Each search is paid, so a plainer wording is asked only when the last one found nothing. */
+export async function searchTitle(title: string, options: YouSearchOptions = {}): Promise<ResearchSource[]> {
+  for (const query of titleQueries(title)) {
+    const sources = await searchYou(query, options);
+    if (sources.length) return sources;
+  }
+  return [];
+}

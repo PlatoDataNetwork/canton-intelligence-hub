@@ -26,9 +26,9 @@ export const Route = createFileRoute("/api/public/research-search")({
         const parsed = bodySchema.safeParse(await request.json().catch(() => null));
         if (!parsed.success) return Response.json({ error: "The search request was incomplete." }, { status: 400 });
 
-        const { searchYou, SearchUnavailableError } = await import("@/research/youcom.server");
+        const { searchTitle, SearchUnavailableError } = await import("@/research/youcom.server");
         try {
-          const sources = await searchYou(parsed.data.question, { count: parsed.data.count ?? 50, offset: parsed.data.offset ?? 0, freshness: parsed.data.freshness ?? "month", maxPerSite: 2 });
+          const sources = await searchTitle(parsed.data.question, { count: parsed.data.count ?? 50, offset: parsed.data.offset ?? 0, freshness: parsed.data.freshness ?? "month", maxPerSite: 2 });
           return Response.json({ sources });
         } catch (error) {
           if (error instanceof SearchUnavailableError) return Response.json({ error: error.message }, { status: 503 });
